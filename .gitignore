@@ -1,0 +1,6 @@
+# Keep secrets private
+.env
+node_modules/
+out/
+__pycache__/
+/episode*.mp4

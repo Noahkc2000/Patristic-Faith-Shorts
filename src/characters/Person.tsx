@@ -1,0 +1,620 @@
+import React, {useId} from 'react';
+import {C} from '../theme';
+
+/*
+  ONE base body for every character, so everyone belongs in the same world.
+  Local coordinates: feet at (0,0), the figure is ~740 units tall (head centre at y=-545).
+  Big round head, thick ink outlines, flat colours + one soft shadow tone.
+  Eyebrows + eyelids do most of the acting; mouth only moves while `talking` is true.
+*/
+
+export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined';
+export type Pose =
+  | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
+  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing';
+
+export type Look = {
+  skin: string;
+  skinShade: string;
+  robe: string;
+  robeShade: string;
+  sleeves?: 'wide' | 'normal' | 'bare';
+  sleeveColor?: string;
+  hair?: string;
+  hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long';
+  beard?: 'none' | 'short' | 'medium' | 'long';
+  beardColor?: string;
+  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band';
+  headColor?: string;
+  headShade?: string;
+  headBand?: string;
+  belt?: string;
+  stripes?: string; // vertical robe stripes colour
+  bishop?: boolean; // phelonion + omophorion (4th-c. Byzantine bishop)
+  phelonion?: string;
+  kilt?: boolean; // Egyptian soldier: bare chest + white linen kilt
+  collar?: string; // Egyptian broad collar
+  chlamys?: string; // emperor's cloak
+  prayerRope?: boolean;
+  halo?: boolean;
+  feet?: string;
+};
+
+export type PersonProps = {
+  look: Look;
+  x?: number;
+  y?: number;
+  scale?: number;
+  flip?: boolean;
+  expression?: Expression;
+  pose?: Pose;
+  talking?: boolean;
+  t: number; // seconds (drives blink, breath, gestures)
+  seed?: number;
+  walking?: boolean;
+  lookX?: number; // -1..1 pupils
+  lookY?: number;
+  hideBelow?: boolean; // skip legs/feet (when standing in a chariot/water)
+  extra?: (hands: {l: Pt; r: Pt}) => React.ReactNode; // draw items in hands
+  opacity?: number;
+  expressions?: [number, Expression][]; // timed changes, each eases in over ~0.9 s
+  poses?: [number, Pose][]; // timed pose changes, arms ease over ~0.6 s
+};
+
+type Pt = [number, number];
+const INK = C.ink;
+const OUT = 8; // outline width
+const HY = -545;
+const HR = 125;
+const L1 = 98;
+const L2 = 92;
+const HEAD_SCALE = 1.3; // big round heads
+const headT = `translate(0 -420) scale(${HEAD_SCALE}) translate(0 420)`;
+
+// expression -> brows [innerDy, outerDy, arch] (negative = up), lids [top, angle, bottom],
+// mouth [halfWidth, curve(+smile/-frown), open, sideShift]. Kept gentle so changes read as natural.
+type Face = {bl: number[]; br: number[]; lid: number[]; pupil: number; m: number[]};
+const FACES: Record<Expression, Face> = {
+  neutral: {bl: [0, 0, -7], br: [0, 0, -7], lid: [0.12, 0, 0], pupil: 15, m: [20, 4, 0, 0]},
+  smile: {bl: [-6, -2, -10], br: [-6, -2, -10], lid: [0.1, 0, 0.2], pupil: 15, m: [30, 18, 0, 0]},
+  surprised: {bl: [-18, -12, -13], br: [-18, -12, -13], lid: [0.02, 0, 0], pupil: 12, m: [13, 0, 16, 0]},
+  awe: {bl: [-14, -8, -12], br: [-14, -8, -12], lid: [0.04, 0, 0.08], pupil: 13, m: [12, 3, 9, 0]},
+  serious: {bl: [5, -5, -4], br: [5, -5, -4], lid: [0.2, 5, 0], pupil: 14, m: [20, 0, 0, 0]},
+  thinking: {bl: [-14, -10, -12], br: [6, 1, -2], lid: [0.18, 0, 0], pupil: 13, m: [16, -2, 0, 14]},
+  sad: {bl: [-13, 7, -3], br: [-13, 7, -3], lid: [0.26, -10, 0], pupil: 14, m: [20, -10, 0, 0]},
+  angry: {bl: [16, -8, -1], br: [16, -8, -1], lid: [0.32, 16, 0], pupil: 13, m: [22, -8, 0, 0]},
+  determined: {bl: [12, -6, -2], br: [12, -6, -2], lid: [0.28, 12, 0], pupil: 14, m: [20, -3, 0, 0]},
+  fear: {bl: [-16, -2, -6], br: [-16, -2, -6], lid: [0.02, 0, 0], pupil: 11, m: [22, -5, 3, 0]},
+};
+const smooth = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+const lerpArr = (a: number[], b: number[], p: number) => a.map((v, i) => v + (b[i] - v) * p);
+function blendFace(a: Face, b: Face, p: number): Face {
+  return {bl: lerpArr(a.bl, b.bl, p), br: lerpArr(a.br, b.br, p), lid: lerpArr(a.lid, b.lid, p), pupil: a.pupil + (b.pupil - a.pupil) * p, m: lerpArr(a.m, b.m, p)};
+}
+/** keyframe track: value changes ease in over `dur` seconds starting at each key time */
+function trackAt<T>(keys: [number, T][], t: number, dur: number): {prev: T; cur: T; p: number} {
+  let i = 0;
+  for (let k = 0; k < keys.length; k++) if (t >= keys[k][0]) i = k;
+  const prev = keys[Math.max(0, i - 1)][1];
+  return {prev, cur: keys[i][1], p: i === 0 ? 1 : smooth((t - keys[i][0]) / dur)};
+}
+
+const deg = Math.PI / 180;
+
+// two-bone IK: shoulder S to hand target T, elbow bends outward
+function ik(S: Pt, T: Pt, side: number): {E: Pt; H: Pt} {
+  const dx = T[0] - S[0];
+  const dy = T[1] - S[1];
+  const d = Math.hypot(dx, dy);
+  const maxD = L1 + L2 - 0.5;
+  const minD = Math.abs(L1 - L2) + 1;
+  const dc = Math.min(Math.max(d, minD), maxD);
+  const ux = dx / (d || 1);
+  const uy = dy / (d || 1);
+  const H: Pt = [S[0] + ux * dc, S[1] + uy * dc];
+  const a = Math.acos((L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc));
+  const cand = (sgn: number): Pt => {
+    const c = Math.cos(sgn * a);
+    const s = Math.sin(sgn * a);
+    return [S[0] + L1 * (ux * c - uy * s), S[1] + L1 * (ux * s + uy * c)];
+  };
+  const e1 = cand(1);
+  const e2 = cand(-1);
+  // prefer elbow further outward (side) and lower
+  const score = (e: Pt) => e[0] * side + e[1] * 0.3;
+  return {E: score(e1) > score(e2) ? e1 : e2, H};
+}
+
+function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l: Pt; r: Pt} {
+  const s1 = Math.sin(t * 2.1 + seed);
+  const s2 = Math.sin(t * 1.3 + seed * 2);
+  switch (pose) {
+    case 'talking': {
+      const g = talking ? 1 : 0.35;
+      return {l: [-104, -250], r: [150 + 14 * s2 * g, -335 - 30 * s1 * g]};
+    }
+    case 'pointing':
+      return {l: [-108, -240], r: [262, -420 + 6 * s2]};
+    case 'scroll':
+      return {l: [-78, -305 + 3 * s2], r: [78, -305 + 3 * s2]};
+    case 'book':
+      return {l: [-44, -300], r: [52, -312]};
+    case 'writing':
+      return {l: [-70, -300], r: [52 + 10 * Math.sin(t * 9), -292 + 4 * Math.sin(t * 13)]};
+    case 'praying':
+      return {l: [-14, -345], r: [14, -345]};
+    case 'carry':
+      return {l: [-110, -235], r: [98, -480]};
+    case 'staff':
+      return {l: [-108, -235], r: [132, -330]};
+    case 'reins':
+      return {l: [120, -325 + 6 * s1], r: [170, -330 + 6 * s1]};
+    case 'armsUp':
+      return {l: [-160, -640 + 10 * s1], r: [160, -640 - 10 * s1]};
+    case 'baptize':
+      return {l: [-100, -260], r: [175, -470]};
+    case 'blessing':
+      return {l: [-60, -300], r: [140, -470 + 6 * s2]};
+    case 'hold':
+      return {l: [-60, -300], r: [60, -300]};
+    case 'spear':
+      return {l: [-110, -240], r: [125, -360]};
+    case 'tambourine':
+      return {l: [-120, -250], r: [165, -650 + 18 * Math.sin(t * 9)]};
+    case 'idle':
+    default:
+      return {l: [-118, -215 + 3 * s2], r: [118, -215 + 3 * s1]};
+  }
+}
+
+// mouth openness from a gentle "speech" oscillation
+function speech(t: number, seed: number) {
+  const a = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI * 4.1 + seed);
+  const b = 0.55 + 0.45 * Math.sin(t * 2 * Math.PI * 1.6 + seed * 3);
+  return Math.max(0, a * b);
+}
+
+export const Person: React.FC<PersonProps> = ({
+  look,
+  x = 0,
+  y = 0,
+  scale = 1,
+  flip = false,
+  expression = 'neutral',
+  pose = 'idle',
+  talking = false,
+  t,
+  seed = 0,
+  walking = false,
+  lookX = 0,
+  lookY = 0,
+  hideBelow = false,
+  extra,
+  opacity = 1,
+  expressions,
+  poses,
+}) => {
+  const uid = useId().replace(/:/g, '');
+  const ex = trackAt(expressions ?? [[-1e9, expression]], t, 0.9);
+  const F = blendFace(FACES[ex.prev], FACES[ex.cur], ex.p);
+  const ps = trackAt(poses ?? [[-1e9, pose]], t, 0.6);
+  pose = ps.p > 0.5 ? ps.cur : ps.prev;
+
+  // --- life: breathing, walking bob, blinking ---
+  const breath = Math.sin((t + seed) * 2 * Math.PI / 3.6);
+  const walkPh = (t + seed * 0.37) * 2 * Math.PI * 1.6;
+  const bob = walking ? -Math.abs(Math.sin(walkPh)) * 10 : breath * 2.5;
+  const sway = walking ? Math.sin(walkPh) * 1.6 : 0;
+  const period = 3.1 + (seed % 5) * 0.37;
+  const ph = ((t + seed * 1.13) % period) / period;
+  const blinkT = ph * period; // seconds into cycle
+  const blink = blinkT < 0.13 ? Math.sin((blinkT / 0.13) * Math.PI) : 0;
+  const mouthOpen = talking ? speech(t, seed) : 0;
+  const browTalk = talking ? Math.max(0, Math.sin(t * 1.6 + seed)) * -3 : 0;
+
+  const hA = handTargets(ps.prev, t, seed, talking);
+  const hB = handTargets(ps.cur, t, seed, talking);
+  const hands = {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt};
+  const shoulderY = -405;
+  const SL: Pt = [-80, shoulderY];
+  const SR: Pt = [80, shoulderY];
+  const armL = ik(SL, hands.l, -1);
+  const armR = ik(SR, hands.r, 1);
+
+  const robeW = (yy: number) => 84 + (135 - 84) * ((yy + 430) / 430);
+  const robePath = `M -84 -432 Q -112 -425 -122 -300 L -138 -8 Q 0 10 138 -8 L 122 -300 Q 112 -425 84 -432 Z`;
+  const sleeveCol = look.sleeveColor ?? (look.bishop ? look.phelonion ?? C.parchment : look.robe);
+
+  // --- pieces ---
+  const feet = () => {
+    if (hideBelow) return null;
+    const lift = (k: number) => (walking ? Math.max(0, Math.sin(walkPh + k * Math.PI)) * 14 : 0);
+    const col = look.feet ?? '#5a3a22';
+    if (look.kilt) {
+      return (
+        <g>
+          {[-1, 1].map((sd, k) => (
+            <g key={sd}>
+              <line x1={sd * 38} y1={-80} x2={sd * 44} y2={-14 - lift(k)} stroke={INK} strokeWidth={42} strokeLinecap="round" />
+              <line x1={sd * 38} y1={-80} x2={sd * 44} y2={-14 - lift(k)} stroke={look.skin} strokeWidth={28} strokeLinecap="round" />
+              <ellipse cx={sd * 50} cy={-6 - lift(k)} rx={30} ry={13} fill={col} stroke={INK} strokeWidth={6} />
+            </g>
+          ))}
+        </g>
+      );
+    }
+    return (
+      <g>
+        {[-1, 1].map((sd, k) => (
+          <ellipse key={sd} cx={sd * 52} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />
+        ))}
+      </g>
+    );
+  };
+
+  const body = () => {
+    if (look.kilt) {
+      // Egyptian soldier: bare torso, broad collar, white linen kilt with apron
+      return (
+        <g>
+          <path d="M -80 -432 Q -104 -420 -100 -330 L -86 -215 L 86 -215 L 100 -330 Q 104 -420 80 -432 Z" fill={look.skin} stroke={INK} strokeWidth={OUT} />
+          <path d="M 30 -425 Q 95 -415 98 -330 L 86 -220 L 40 -220 Q 60 -320 30 -425 Z" fill={look.skinShade} />
+          <path d="M -80 -430 Q 0 -360 80 -430 L 70 -440 Q 0 -400 -70 -440 Z" fill={look.collar ?? C.gold} stroke={INK} strokeWidth={5} />
+          <path d="M -76 -428 Q 0 -340 76 -428" fill="none" stroke={C.blue} strokeWidth={10} />
+          <path d="M -94 -232 L 94 -232 L 112 -70 Q 0 -50 -112 -70 Z" fill="#F4EFE4" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+          <path d="M -24 -228 L 24 -228 L 36 -66 L -36 -66 Z" fill="#E2D9C6" stroke={INK} strokeWidth={5} />
+          <rect x={-96} y={-244} width={192} height={20} rx={6} fill={look.belt ?? C.red} stroke={INK} strokeWidth={5} />
+        </g>
+      );
+    }
+    return (
+      <g>
+        <clipPath id={`${uid}robe`}>
+          <path d={robePath} />
+        </clipPath>
+        <path d={robePath} fill={look.robe} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+        <g clipPath={`url(#${uid}robe)`}>
+          {look.stripes && (
+            <g>
+              <rect x={-60} y={-440} width={16} height={460} fill={look.stripes} transform="rotate(-4)" />
+              <rect x={44} y={-440} width={16} height={460} fill={look.stripes} transform="rotate(4)" />
+            </g>
+          )}
+          <path d="M 42 -440 Q 70 -250 52 20 L 200 20 L 200 -440 Z" fill={look.robeShade} opacity={0.9} />
+          {look.belt && <rect x={-200} y={-262} width={400} height={22} fill={look.belt} stroke={INK} strokeWidth={5} />}
+        </g>
+        {look.bishop && bishopVestments()}
+        {look.chlamys && (
+          <g>
+            <path d="M -88 -432 Q -150 -300 -146 -60 L -100 -50 Q -110 -300 -40 -420 Z" fill={look.chlamys} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 88 -432 Q 150 -300 146 -60 L 100 -50 Q 110 -300 40 -420 Z" fill={look.chlamys} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <rect x={-52} y={-300} width={44} height={60} fill={C.gold} stroke={INK} strokeWidth={5} />
+            <circle cx={76} cy={-420} r={14} fill={C.gold} stroke={INK} strokeWidth={5} />
+          </g>
+        )}
+      </g>
+    );
+  };
+
+  const bishopVestments = () => {
+    const ph = look.phelonion ?? C.parchment;
+    const phPath = 'M -88 -434 Q -168 -300 -152 -120 Q 0 -84 152 -120 Q 168 -300 88 -434 Z';
+    return (
+      <g>
+        <clipPath id={`${uid}ph`}>
+          <path d={phPath} />
+        </clipPath>
+        <path d={phPath} fill={ph} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+        <g clipPath={`url(#${uid}ph)`}>
+          {/* polystavrion: small crosses on the phelonion */}
+          {[-120, -60, 0, 60, 120].flatMap((cx, i) =>
+            [-360, -280, -200].map((cy, j) => (
+              <g key={`${i}-${j}`} transform={`translate(${cx + (j % 2) * 30} ${cy})`} opacity={0.75}>
+                <rect x={-3} y={-12} width={6} height={24} fill={INK} />
+                <rect x={-10} y={-5} width={20} height={6} fill={INK} />
+              </g>
+            )),
+          )}
+          <path d="M 50 -440 Q 90 -300 70 -80 L 220 -80 L 220 -440 Z" fill="#000" opacity={0.12} />
+        </g>
+        {/* omophorion: wide white band round the shoulders with a long strip down the front */}
+        <path d="M -92 -432 Q 0 -350 92 -432 L 76 -455 Q 0 -390 -76 -455 Z" fill="#FBF8F0" stroke={INK} strokeWidth={6} />
+        <path d="M -30 -392 L 30 -392 L 34 -140 L -34 -140 Z" fill="#FBF8F0" stroke={INK} strokeWidth={6} />
+        {[-350, -270, -190].map((cy) => (
+          <g key={cy} transform={`translate(0 ${cy})`}>
+            <rect x={-5} y={-18} width={10} height={36} fill={C.red} />
+            <rect x={-16} y={-6} width={32} height={10} fill={C.red} />
+          </g>
+        ))}
+        {[-30, -18, -6, 6, 18, 30].map((fx) => (
+          <line key={fx} x1={fx} y1={-140} x2={fx} y2={-126} stroke={INK} strokeWidth={4} />
+        ))}
+      </g>
+    );
+  };
+
+  const veilBack = () => {
+    if (look.head === 'klobuk') {
+      const hc = look.headColor ?? '#1d1b22';
+      return <path d="M -116 -700 L -158 -420 Q -160 -300 -150 -230 L 150 -230 Q 160 -300 158 -420 L 116 -700 Z" fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />;
+    }
+    if (look.head === 'headcloth' || look.head === 'mantle') {
+      const hc = look.headColor ?? C.parchment;
+      const lowY = look.head === 'mantle' ? -260 : -390;
+      return <path d={`M -132 -600 L -168 ${lowY} Q 0 ${lowY + 30} 168 ${lowY} L 132 -600 Z`} fill={look.headShade ?? hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />;
+    }
+    if (look.hairStyle === 'bob') {
+      return <path d="M -136 -560 Q -140 -470 -120 -430 L 120 -430 Q 140 -470 136 -560 Z" fill={look.hair ?? '#1a1410'} stroke={INK} strokeWidth={OUT} />;
+    }
+    return null;
+  };
+
+  const eye = (cx: number, side: number) => {
+    const cy = HY - 4;
+    const rx = 31;
+    const ry = 38 + Math.max(0, 15 - F.pupil) * 1.2;
+    const top = Math.min(1, F.lid[0] + blink * (1 - F.lid[0]));
+    const bottom = blink > 0 ? F.lid[2] * (1 - blink) : F.lid[2];
+    const ang = F.lid[1] * -side; // inner corner lower when positive
+    const px = cx + lookX * 11;
+    const py = cy + lookY * 11;
+    const id = `${uid}e${side}`;
+    return (
+      <g key={side}>
+        <clipPath id={id}>
+          <ellipse cx={cx} cy={cy} rx={rx} ry={ry} />
+        </clipPath>
+        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="#FFFDF7" />
+        <g clipPath={`url(#${id})`}>
+          <circle cx={px} cy={py} r={F.pupil} fill={INK} />
+          <circle cx={px + 5} cy={py - 6} r={F.pupil * 0.3} fill="#fff" />
+          <rect
+            x={cx - rx - 20}
+            y={cy - ry - 80}
+            width={rx * 2 + 40}
+            height={80 + top * ry * 2}
+            fill={look.skin}
+            transform={`rotate(${ang} ${cx} ${cy})`}
+          />
+          {top > 0.02 && (
+            <line
+              x1={cx - rx - 10}
+              x2={cx + rx + 10}
+              y1={cy - ry + top * ry * 2}
+              y2={cy - ry + top * ry * 2}
+              stroke={INK}
+              strokeWidth={6}
+              transform={`rotate(${ang} ${cx} ${cy})`}
+            />
+          )}
+          {bottom > 0 && <ellipse cx={cx} cy={cy + ry + 22 - bottom * ry * 2} rx={rx + 10} ry={26} fill={look.skin} stroke={INK} strokeWidth={5} />}
+        </g>
+        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={6} />
+      </g>
+    );
+  };
+
+  const brow = (side: number, b: number[]) => {
+    const by = HY - 66;
+    const ix = side * 16;
+    const ox = side * 80;
+    const iy = by + b[0] + browTalk;
+    const oy = by + b[1] + browTalk * 0.6;
+    const mx = (ix + ox) / 2;
+    const my = (iy + oy) / 2 + b[2];
+    return <path key={side} d={`M ${ix} ${iy} Q ${mx} ${my} ${ox} ${oy}`} fill="none" stroke={look.beard !== 'none' && look.beardColor ? shadeBrow(look) : INK} strokeWidth={15} strokeLinecap="round" />;
+  };
+
+  const mouth = () => {
+    const [w, curve, open0, dx] = F.m;
+    const my = HY + 78;
+    const open = open0 + mouthOpen * 20; // talking opens it a little
+    if (open > 3) {
+      const ww = Math.max(w * 0.85, 12);
+      return (
+        <g transform={`translate(${dx} 0)`}>
+          <path d={`M ${-ww} ${my} Q 0 ${my + curve * 0.5} ${ww} ${my} Q 0 ${my + open * 2 + curve * 0.8} ${-ww} ${my} Z`} fill="#3B1512" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        </g>
+      );
+    }
+    return <path d={`M ${dx - w} ${my + 2 - curve * 0.25} Q ${dx} ${my + 2 + curve} ${dx + w} ${my + 2 - curve * 0.25}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />;
+  };
+
+  const beard = () => {
+    if (!look.beard || look.beard === 'none') return null;
+    const bc = look.beardColor ?? '#3a2a1e';
+    const bottom = look.beard === 'long' ? -255 : look.beard === 'medium' ? -330 : -405;
+    const tipW = look.beard === 'long' ? 40 : look.beard === 'medium' ? 22 : 60;
+    const d = `M -116 -500 C -128 ${(-500 + bottom) / 2 - 10}, ${-tipW - 40} ${bottom + 10}, 0 ${bottom} C ${tipW + 40} ${bottom + 10}, 128 ${(-500 + bottom) / 2 - 10}, 116 -500 C 84 -450, 44 -436, 0 -438 C -44 -436, -84 -450, -116 -500 Z`;
+    return (
+      <g>
+        <path d={d} fill={bc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+        {look.beard !== 'short' &&
+          [-50, -18, 18, 50].map((bx) => (
+            <path key={bx} d={`M ${bx} -430 Q ${bx * 1.2} ${(-430 + bottom) / 2} ${bx * 0.5} ${bottom + 30}`} fill="none" stroke={INK} strokeOpacity={0.22} strokeWidth={5} strokeLinecap="round" />
+          ))}
+      </g>
+    );
+  };
+
+  const mustache = () => {
+    if (!look.beard || look.beard === 'none') return null;
+    const bc = look.beardColor ?? '#3a2a1e';
+    const my = HY + 70;
+    return (
+      <g fill={bc} stroke={INK} strokeWidth={5} strokeLinejoin="round">
+        <path d={`M -2 ${my - 6} Q -30 ${my - 22} -58 ${my + 4} Q -30 ${my - 2} -2 ${my + 4} Z`} />
+        <path d={`M 2 ${my - 6} Q 30 ${my - 22} 58 ${my + 4} Q 30 ${my - 2} 2 ${my + 4} Z`} />
+      </g>
+    );
+  };
+
+  const hairFront = () => {
+    const hc = look.hair ?? '#2b1d14';
+    switch (look.hairStyle) {
+      case 'baldSides':
+        return (
+          <g fill={hc} stroke={INK} strokeWidth={6}>
+            <path d="M -126 -520 Q -140 -600 -96 -640 Q -110 -580 -104 -520 Z" />
+            <path d="M 126 -520 Q 140 -600 96 -640 Q 110 -580 104 -520 Z" />
+            <path d="M -18 -668 Q 0 -690 16 -668" fill="none" />
+          </g>
+        );
+      case 'short':
+        return <path d="M -124 -560 Q -130 -680 0 -684 Q 130 -680 124 -560 Q 100 -640 0 -640 Q -100 -640 -124 -560 Z" fill={hc} stroke={INK} strokeWidth={OUT} />;
+      case 'bob':
+        return (
+          <path d="M -134 -540 Q -142 -690 0 -692 Q 142 -690 134 -540 L 112 -540 Q 108 -616 0 -622 Q -108 -616 -112 -540 Z" fill={hc} stroke={INK} strokeWidth={OUT} />
+        );
+      case 'long':
+        return <path d="M -128 -540 Q -132 -684 0 -688 Q 132 -684 128 -540 Q 98 -630 0 -636 Q -98 -630 -128 -540 Z" fill={hc} stroke={INK} strokeWidth={OUT} />;
+      default:
+        return null;
+    }
+  };
+
+  const headwear = () => {
+    const hc = look.headColor ?? C.parchment;
+    switch (look.head) {
+      case 'klobuk': {
+        const k = look.headColor ?? '#1d1b22';
+        return (
+          <g>
+            <path d="M -110 -606 L -118 -742 Q 0 -760 118 -742 L 110 -606 Q 0 -622 -110 -606 Z" fill={k} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 52 -612 L 58 -750 Q 100 -748 118 -742 L 110 -606 Z" fill="#000" opacity={0.25} />
+            <path d="M -96 -740 Q 0 -752 96 -740" fill="none" stroke="#5a5866" strokeWidth={4} opacity={0.6} />
+          </g>
+        );
+      }
+      case 'headcloth':
+        return (
+          <g>
+            <path d="M -134 -556 Q -138 -704 0 -708 Q 138 -704 134 -556 Q 104 -616 0 -620 Q -104 -616 -134 -556 Z" fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 50 -700 Q 128 -690 134 -556 Q 116 -590 70 -608 Z" fill={look.headShade ?? '#000'} opacity={look.headShade ? 1 : 0.15} />
+            {look.headBand && <path d="M -128 -592 Q 0 -640 128 -592" fill="none" stroke={look.headBand} strokeWidth={14} />}
+          </g>
+        );
+      case 'mantle':
+        return (
+          <g>
+            <path d="M -138 -500 Q -146 -712 0 -716 Q 146 -712 138 -500 L 124 -440 Q 116 -606 0 -616 Q -116 -606 -124 -440 Z" fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 60 -706 Q 140 -690 138 -500 L 124 -440 Q 122 -580 80 -608 Z" fill={look.headShade ?? '#000'} opacity={look.headShade ? 1 : 0.15} />
+          </g>
+        );
+      case 'diadem':
+        return (
+          <g>
+            <path d="M -122 -600 Q 0 -640 122 -600 L 118 -568 Q 0 -606 -118 -568 Z" fill={C.gold} stroke={INK} strokeWidth={6} />
+            {[-80, -40, 0, 40, 80].map((dx) => (
+              <circle key={dx} cx={dx} cy={-598 + Math.abs(dx) * 0.12} r={8} fill={dx === 0 ? C.red : '#FBF8F0'} stroke={INK} strokeWidth={3} />
+            ))}
+          </g>
+        );
+      case 'band':
+        return <path d="M -130 -590 Q 0 -640 130 -590" fill="none" stroke={look.headBand ?? C.red} strokeWidth={16} />;
+      default:
+        return null;
+    }
+  };
+
+  const arm = (A: {E: Pt; H: Pt}, S: Pt, side: number) => {
+    const sleeve = look.sleeves ?? 'normal';
+    const col = sleeve === 'bare' ? look.skin : sleeveCol;
+    const upperW = sleeve === 'bare' ? 30 : 44;
+    const [ex, ey] = A.E;
+    const [hx, hy] = A.H;
+    // forearm direction
+    const fx = hx - ex;
+    const fy = hy - ey;
+    const fl = Math.hypot(fx, fy) || 1;
+    const nx = -fy / fl;
+    const ny = fx / fl;
+    const wristW = sleeve === 'wide' ? 40 : sleeve === 'bare' ? 14 : 22;
+    const elbowW = sleeve === 'bare' ? 15 : 22;
+    const wx = hx - (fx / fl) * 14;
+    const wy = hy - (fy / fl) * 14;
+    const forearm = `M ${ex + nx * elbowW} ${ey + ny * elbowW} L ${wx + nx * wristW} ${wy + ny * wristW} L ${wx - nx * wristW} ${wy - ny * wristW} L ${ex - nx * elbowW} ${ey - ny * elbowW} Z`;
+    return (
+      <g key={side}>
+        <line x1={S[0]} y1={S[1]} x2={ex} y2={ey} stroke={INK} strokeWidth={upperW + OUT * 2} strokeLinecap="round" />
+        <path d={forearm} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
+        <line x1={S[0]} y1={S[1]} x2={ex} y2={ey} stroke={col} strokeWidth={upperW} strokeLinecap="round" />
+        <path d={forearm} fill={col} />
+        <circle cx={ex} cy={ey} r={elbowW} fill={col} />
+        {pose === 'pointing' && side === 1 ? (
+          <g>
+            <line x1={hx} y1={hy} x2={hx + (fx / fl) * 40} y2={hy + (fy / fl) * 40} stroke={INK} strokeWidth={22} strokeLinecap="round" />
+            <line x1={hx} y1={hy} x2={hx + (fx / fl) * 40} y2={hy + (fy / fl) * 40} stroke={look.skin} strokeWidth={10} strokeLinecap="round" />
+          </g>
+        ) : null}
+        <circle cx={hx} cy={hy} r={26} fill={look.skin} stroke={INK} strokeWidth={7} />
+      </g>
+    );
+  };
+
+  const prayerRope = (h: Pt) => {
+    const beads = 16;
+    return (
+      <g>
+        {Array.from({length: beads}).map((_, i) => {
+          const a = (i / beads) * Math.PI * 2;
+          return <circle key={i} cx={h[0] + Math.sin(a) * 24} cy={h[1] + 44 + Math.cos(a) * 40} r={7} fill="#2a1d16" stroke={INK} strokeWidth={2} />;
+        })}
+        <rect x={h[0] - 5} y={h[1] + 84} width={10} height={26} fill="#2a1d16" />
+        <rect x={h[0] - 12} y={h[1] + 92} width={24} height={8} fill="#2a1d16" />
+        <path d={`M ${h[0] - 6} ${h[1] + 110} L ${h[0] - 10} ${h[1] + 140} L ${h[0] + 10} ${h[1] + 140} L ${h[0] + 6} ${h[1] + 110} Z`} fill="#7a1f1a" />
+      </g>
+    );
+  };
+
+  const breathScale = 1 + breath * 0.008;
+
+  return (
+    <g
+      transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`}
+      opacity={opacity}
+    >
+      <g transform={`translate(0 ${bob}) rotate(${sway})`}>
+        <g transform={headT}>
+          {look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}
+          {look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
+          {veilBack()}
+        </g>
+        {feet()}
+        <g transform={`scale(1 ${breathScale})`}>{body()}</g>
+        <g transform={`translate(0 ${-breath * 2}) ${headT}`}>
+          {/* head */}
+          <circle cx={0} cy={HY} r={HR} fill={look.skin} stroke={INK} strokeWidth={OUT} />
+          <clipPath id={`${uid}head`}>
+            <circle cx={0} cy={HY} r={HR - 4} />
+          </clipPath>
+          <path d={`M 60 ${HY - 108} A ${HR} ${HR} 0 0 1 60 ${HY + 110} Q 112 ${HY} 60 ${HY - 108} Z`} fill={look.skinShade} clipPath={`url(#${uid}head)`} />
+          <circle cx={0} cy={HY} r={HR} fill="none" stroke={INK} strokeWidth={OUT} />
+          {hairFront()}
+          {beard()}
+          {/* cheeks */}
+          <ellipse cx={-70} cy={HY + 40} rx={18} ry={10} fill="#E58C76" opacity={0.35} />
+          <ellipse cx={70} cy={HY + 40} rx={18} ry={10} fill="#E58C76" opacity={0.35} />
+          {mouth()}
+          {mustache()}
+          {eye(-46, -1)}
+          {eye(46, 1)}
+          {/* nose */}
+          <path d={`M 4 ${HY + 18} Q 18 ${HY + 40} 2 ${HY + 46}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeOpacity={0.7} />
+          {brow(-1, F.bl)}
+          {brow(1, F.br)}
+          {headwear()}
+        </g>
+        {arm(armL, SL, -1)}
+        {arm(armR, SR, 1)}
+        {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : prayerRope(armL.H))}
+        {extra && extra({l: armL.H, r: armR.H})}
+      </g>
+    </g>
+  );
+};
+
+function shadeBrow(look: Look) {
+  // grey-bearded elders get grey brows with an ink core
+  return look.beardColor && /^#[cdef]/i.test(look.beardColor) ? '#6b6560' : INK;
+}

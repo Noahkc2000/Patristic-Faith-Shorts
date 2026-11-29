@@ -1,0 +1,13 @@
+import React from 'react';
+import {Composition} from 'remotion';
+import './fonts';
+import {CharacterSheet} from './CharacterSheet';
+import {Episode1, episode1Duration} from './Episode1';
+import {FPS, H, W} from './theme';
+
+export const RemotionRoot: React.FC = () => (
+  <>
+    <Composition id="Episode1" component={Episode1} durationInFrames={episode1Duration} fps={FPS} width={W} height={H} />
+    <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={150} fps={FPS} width={W} height={H} />
+  </>
+);

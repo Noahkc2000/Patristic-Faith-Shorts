@@ -1,0 +1,772 @@
+[
+  {
+    "word": "The",
+    "start": 0.0,
+    "end": 0.139
+  },
+  {
+    "word": "early",
+    "start": 0.186,
+    "end": 0.418
+  },
+  {
+    "word": "Church",
+    "start": 0.476,
+    "end": 0.743
+  },
+  {
+    "word": "said",
+    "start": 0.778,
+    "end": 0.94
+  },
+  {
+    "word": "Pharaoh's",
+    "start": 0.987,
+    "end": 1.347
+  },
+  {
+    "word": "army",
+    "start": 1.382,
+    "end": 1.591
+  },
+  {
+    "word": "drowns",
+    "start": 1.649,
+    "end": 1.927
+  },
+  {
+    "word": "again",
+    "start": 1.962,
+    "end": 2.218
+  },
+  {
+    "word": "at",
+    "start": 2.276,
+    "end": 2.368
+  },
+  {
+    "word": "every",
+    "start": 2.426,
+    "end": 2.624
+  },
+  {
+    "word": "baptism.",
+    "start": 2.682,
+    "end": 3.274
+  },
+  {
+    "word": "You",
+    "start": 3.437,
+    "end": 3.553
+  },
+  {
+    "word": "know",
+    "start": 3.587,
+    "end": 3.715
+  },
+  {
+    "word": "the",
+    "start": 3.773,
+    "end": 3.843
+  },
+  {
+    "word": "story.",
+    "start": 3.889,
+    "end": 4.319
+  },
+  {
+    "word": "Israel",
+    "start": 4.574,
+    "end": 5.004
+  },
+  {
+    "word": "trapped",
+    "start": 5.062,
+    "end": 5.352
+  },
+  {
+    "word": "at",
+    "start": 5.375,
+    "end": 5.433
+  },
+  {
+    "word": "the",
+    "start": 5.468,
+    "end": 5.538
+  },
+  {
+    "word": "Red",
+    "start": 5.596,
+    "end": 5.735
+  },
+  {
+    "word": "Sea.",
+    "start": 5.793,
+    "end": 6.211
+  },
+  {
+    "word": "Egypt's",
+    "start": 6.397,
+    "end": 6.745
+  },
+  {
+    "word": "chariots",
+    "start": 6.792,
+    "end": 7.187
+  },
+  {
+    "word": "closing",
+    "start": 7.221,
+    "end": 7.558
+  },
+  {
+    "word": "in.",
+    "start": 7.616,
+    "end": 7.941
+  },
+  {
+    "word": "The",
+    "start": 8.197,
+    "end": 8.324
+  },
+  {
+    "word": "sea",
+    "start": 8.382,
+    "end": 8.545
+  },
+  {
+    "word": "splits",
+    "start": 8.591,
+    "end": 8.975
+  },
+  {
+    "word": "\u2014",
+    "start": 9.114,
+    "end": 9.207
+  },
+  {
+    "word": "Israel",
+    "start": 9.253,
+    "end": 9.613
+  },
+  {
+    "word": "walks",
+    "start": 9.671,
+    "end": 9.927
+  },
+  {
+    "word": "through",
+    "start": 9.95,
+    "end": 10.147
+  },
+  {
+    "word": "on",
+    "start": 10.182,
+    "end": 10.252
+  },
+  {
+    "word": "dry",
+    "start": 10.286,
+    "end": 10.461
+  },
+  {
+    "word": "ground",
+    "start": 10.519,
+    "end": 10.855
+  },
+  {
+    "word": "\u2014",
+    "start": 10.937,
+    "end": 10.995
+  },
+  {
+    "word": "and",
+    "start": 11.099,
+    "end": 11.238
+  },
+  {
+    "word": "the",
+    "start": 11.285,
+    "end": 11.355
+  },
+  {
+    "word": "waters",
+    "start": 11.401,
+    "end": 11.726
+  },
+  {
+    "word": "crash",
+    "start": 11.784,
+    "end": 12.039
+  },
+  {
+    "word": "down",
+    "start": 12.097,
+    "end": 12.283
+  },
+  {
+    "word": "on",
+    "start": 12.33,
+    "end": 12.399
+  },
+  {
+    "word": "the",
+    "start": 12.434,
+    "end": 12.504
+  },
+  {
+    "word": "army.",
+    "start": 12.55,
+    "end": 12.933
+  },
+  {
+    "word": "But",
+    "start": 13.224,
+    "end": 13.363
+  },
+  {
+    "word": "St.",
+    "start": 13.409,
+    "end": 13.595
+  },
+  {
+    "word": "Paul",
+    "start": 13.618,
+    "end": 13.851
+  },
+  {
+    "word": "saw",
+    "start": 13.92,
+    "end": 14.083
+  },
+  {
+    "word": "something",
+    "start": 14.141,
+    "end": 14.443
+  },
+  {
+    "word": "more.",
+    "start": 14.501,
+    "end": 14.849
+  },
+  {
+    "word": "He",
+    "start": 15.104,
+    "end": 15.197
+  },
+  {
+    "word": "wrote",
+    "start": 15.244,
+    "end": 15.464
+  },
+  {
+    "word": "that",
+    "start": 15.499,
+    "end": 15.627
+  },
+  {
+    "word": "Israel",
+    "start": 15.685,
+    "end": 16.01
+  },
+  {
+    "word": "was",
+    "start": 16.068,
+    "end": 16.207
+  },
+  {
+    "word": "\"baptized",
+    "start": 16.242,
+    "end": 16.8
+  },
+  {
+    "word": "unto",
+    "start": 16.846,
+    "end": 16.997
+  },
+  {
+    "word": "Moses",
+    "start": 17.055,
+    "end": 17.426
+  },
+  {
+    "word": "in",
+    "start": 17.473,
+    "end": 17.543
+  },
+  {
+    "word": "the",
+    "start": 17.589,
+    "end": 17.659
+  },
+  {
+    "word": "cloud",
+    "start": 17.693,
+    "end": 18.03
+  },
+  {
+    "word": "and",
+    "start": 18.088,
+    "end": 18.204
+  },
+  {
+    "word": "in",
+    "start": 18.262,
+    "end": 18.32
+  },
+  {
+    "word": "the",
+    "start": 18.367,
+    "end": 18.437
+  },
+  {
+    "word": "sea.\"",
+    "start": 18.495,
+    "end": 18.924
+  },
+  {
+    "word": "Centuries",
+    "start": 19.272,
+    "end": 19.679
+  },
+  {
+    "word": "later,",
+    "start": 19.748,
+    "end": 20.132
+  },
+  {
+    "word": "St.",
+    "start": 20.248,
+    "end": 20.468
+  },
+  {
+    "word": "Gregory",
+    "start": 20.491,
+    "end": 20.828
+  },
+  {
+    "word": "of",
+    "start": 20.875,
+    "end": 20.921
+  },
+  {
+    "word": "Nyssa",
+    "start": 20.979,
+    "end": 21.223
+  },
+  {
+    "word": "took",
+    "start": 21.281,
+    "end": 21.432
+  },
+  {
+    "word": "it",
+    "start": 21.478,
+    "end": 21.548
+  },
+  {
+    "word": "further.",
+    "start": 21.594,
+    "end": 22.047
+  },
+  {
+    "word": "The",
+    "start": 22.303,
+    "end": 22.43
+  },
+  {
+    "word": "army",
+    "start": 22.488,
+    "end": 22.709
+  },
+  {
+    "word": "chasing",
+    "start": 22.767,
+    "end": 23.081
+  },
+  {
+    "word": "you,",
+    "start": 23.127,
+    "end": 23.255
+  },
+  {
+    "word": "he",
+    "start": 23.278,
+    "end": 23.348
+  },
+  {
+    "word": "said,",
+    "start": 23.406,
+    "end": 23.789
+  },
+  {
+    "word": "is",
+    "start": 23.951,
+    "end": 24.091
+  },
+  {
+    "word": "your",
+    "start": 24.149,
+    "end": 24.276
+  },
+  {
+    "word": "sins",
+    "start": 24.334,
+    "end": 24.671
+  },
+  {
+    "word": "\u2014",
+    "start": 24.857,
+    "end": 24.915
+  },
+  {
+    "word": "pride,",
+    "start": 25.054,
+    "end": 25.553
+  },
+  {
+    "word": "greed,",
+    "start": 25.739,
+    "end": 26.273
+  },
+  {
+    "word": "anger.",
+    "start": 26.459,
+    "end": 26.9
+  },
+  {
+    "word": "In",
+    "start": 27.248,
+    "end": 27.376
+  },
+  {
+    "word": "baptism,",
+    "start": 27.434,
+    "end": 28.119
+  },
+  {
+    "word": "they",
+    "start": 28.224,
+    "end": 28.375
+  },
+  {
+    "word": "go",
+    "start": 28.433,
+    "end": 28.526
+  },
+  {
+    "word": "under",
+    "start": 28.584,
+    "end": 28.735
+  },
+  {
+    "word": "the",
+    "start": 28.781,
+    "end": 28.851
+  },
+  {
+    "word": "water\u2026",
+    "start": 28.897,
+    "end": 29.385
+  },
+  {
+    "word": "and",
+    "start": 29.675,
+    "end": 29.93
+  },
+  {
+    "word": "they",
+    "start": 29.988,
+    "end": 30.128
+  },
+  {
+    "word": "don't",
+    "start": 30.209,
+    "end": 30.476
+  },
+  {
+    "word": "come",
+    "start": 30.534,
+    "end": 30.801
+  },
+  {
+    "word": "back",
+    "start": 30.848,
+    "end": 31.08
+  },
+  {
+    "word": "up.",
+    "start": 31.161,
+    "end": 31.405
+  },
+  {
+    "word": "St.",
+    "start": 32.148,
+    "end": 32.38
+  },
+  {
+    "word": "Cyril",
+    "start": 32.403,
+    "end": 32.659
+  },
+  {
+    "word": "of",
+    "start": 32.717,
+    "end": 32.763
+  },
+  {
+    "word": "Jerusalem",
+    "start": 32.798,
+    "end": 33.262
+  },
+  {
+    "word": "told",
+    "start": 33.309,
+    "end": 33.495
+  },
+  {
+    "word": "his",
+    "start": 33.553,
+    "end": 33.657
+  },
+  {
+    "word": "newly",
+    "start": 33.715,
+    "end": 33.947
+  },
+  {
+    "word": "baptized:",
+    "start": 34.005,
+    "end": 34.644
+  },
+  {
+    "word": "\"The",
+    "start": 34.667,
+    "end": 34.853
+  },
+  {
+    "word": "tyrant",
+    "start": 34.911,
+    "end": 35.213
+  },
+  {
+    "word": "of",
+    "start": 35.248,
+    "end": 35.294
+  },
+  {
+    "word": "old",
+    "start": 35.352,
+    "end": 35.515
+  },
+  {
+    "word": "was",
+    "start": 35.573,
+    "end": 35.7
+  },
+  {
+    "word": "drowned",
+    "start": 35.759,
+    "end": 36.049
+  },
+  {
+    "word": "in",
+    "start": 36.084,
+    "end": 36.142
+  },
+  {
+    "word": "the",
+    "start": 36.188,
+    "end": 36.258
+  },
+  {
+    "word": "sea;",
+    "start": 36.316,
+    "end": 36.722
+  },
+  {
+    "word": "and",
+    "start": 36.827,
+    "end": 36.966
+  },
+  {
+    "word": "this",
+    "start": 37.012,
+    "end": 37.152
+  },
+  {
+    "word": "present",
+    "start": 37.21,
+    "end": 37.512
+  },
+  {
+    "word": "one",
+    "start": 37.57,
+    "end": 37.709
+  },
+  {
+    "word": "disappears",
+    "start": 37.744,
+    "end": 38.243
+  },
+  {
+    "word": "in",
+    "start": 38.278,
+    "end": 38.336
+  },
+  {
+    "word": "the",
+    "start": 38.371,
+    "end": 38.44
+  },
+  {
+    "word": "water",
+    "start": 38.487,
+    "end": 38.766
+  },
+  {
+    "word": "of",
+    "start": 38.812,
+    "end": 38.87
+  },
+  {
+    "word": "salvation.\"",
+    "start": 38.928,
+    "end": 39.706
+  },
+  {
+    "word": "Israel",
+    "start": 40.344,
+    "end": 40.693
+  },
+  {
+    "word": "didn't",
+    "start": 40.739,
+    "end": 40.937
+  },
+  {
+    "word": "defeat",
+    "start": 40.971,
+    "end": 41.25
+  },
+  {
+    "word": "Pharaoh.",
+    "start": 41.308,
+    "end": 41.738
+  },
+  {
+    "word": "They",
+    "start": 41.877,
+    "end": 42.028
+  },
+  {
+    "word": "just",
+    "start": 42.086,
+    "end": 42.237
+  },
+  {
+    "word": "walked",
+    "start": 42.283,
+    "end": 42.516
+  },
+  {
+    "word": "through",
+    "start": 42.539,
+    "end": 42.748
+  },
+  {
+    "word": "the",
+    "start": 42.783,
+    "end": 42.852
+  },
+  {
+    "word": "water",
+    "start": 42.887,
+    "end": 43.189
+  },
+  {
+    "word": "\u2014",
+    "start": 43.351,
+    "end": 43.398
+  },
+  {
+    "word": "and",
+    "start": 43.584,
+    "end": 43.827
+  },
+  {
+    "word": "God",
+    "start": 43.897,
+    "end": 44.094
+  },
+  {
+    "word": "did",
+    "start": 44.129,
+    "end": 44.245
+  },
+  {
+    "word": "the",
+    "start": 44.269,
+    "end": 44.338
+  },
+  {
+    "word": "rest.",
+    "start": 44.396,
+    "end": 44.745
+  },
+  {
+    "word": "That's",
+    "start": 45.0,
+    "end": 45.244
+  },
+  {
+    "word": "why,",
+    "start": 45.279,
+    "end": 45.476
+  },
+  {
+    "word": "for",
+    "start": 45.511,
+    "end": 45.615
+  },
+  {
+    "word": "the",
+    "start": 45.65,
+    "end": 45.72
+  },
+  {
+    "word": "Fathers,",
+    "start": 45.778,
+    "end": 46.358
+  },
+  {
+    "word": "every",
+    "start": 46.579,
+    "end": 46.811
+  },
+  {
+    "word": "baptism",
+    "start": 46.869,
+    "end": 47.345
+  },
+  {
+    "word": "is",
+    "start": 47.45,
+    "end": 47.717
+  },
+  {
+    "word": "a",
+    "start": 47.786,
+    "end": 47.821
+  },
+  {
+    "word": "Red",
+    "start": 47.891,
+    "end": 48.042
+  },
+  {
+    "word": "Sea.",
+    "start": 48.1,
+    "end": 48.622
+  }
+]

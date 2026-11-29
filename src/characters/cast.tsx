@@ -1,0 +1,86 @@
+import React from 'react';
+import {C} from '../theme';
+import {Look, Person, PersonProps} from './Person';
+
+// ---- Looks (costumes) — all on the same base body ----
+
+/** YOUR narrator: Orthodox monk — long grey beard, black klobuk with veil, black riassa with wide sleeves, prayer rope. */
+export const MONK: Look = {
+  skin: '#F0C9A0', skinShade: '#D9A97E',
+  robe: '#2A2730', robeShade: '#18161D', sleeves: 'wide',
+  beard: 'long', beardColor: '#C9C4BC', hairStyle: 'none',
+  head: 'klobuk', headColor: '#1F1C24', prayerRope: true, feet: '#1a1714',
+};
+
+/** St. Gregory of Nyssa (4th c.): bare head, grey beard, white polystavrion phelonion + omophorion, halo. */
+export const GREGORY: Look = {
+  skin: '#EDC39A', skinShade: '#D2A274',
+  robe: C.blue, robeShade: C.blueDeep, sleeves: 'wide',
+  beard: 'medium', beardColor: '#D8D3CB', hair: '#D8D3CB', hairStyle: 'baldSides',
+  bishop: true, phelonion: '#F2EAD8', halo: true, feet: '#3a2a1e',
+};
+
+/** St. Cyril of Jerusalem (4th c.): darker beard, same bishop vestments. */
+export const CYRIL: Look = {...GREGORY, beard: 'medium', beardColor: '#8A8178', hair: '#8A8178', hairStyle: 'baldSides'};
+
+/** Generic 4th-c. bishop (no halo) for liturgical scenes. */
+export const BISHOP: Look = {...GREGORY, halo: false, beardColor: '#9a9088', hair: '#9a9088'};
+
+/** St. Paul: iconographic — balding, dark pointed beard, blue chiton + red himation. */
+export const PAUL: Look = {
+  skin: '#E8BC90', skinShade: '#CC9C6E',
+  robe: C.blue, robeShade: C.blueDeep, sleeves: 'normal', sleeveColor: C.red,
+  beard: 'medium', beardColor: '#3b2a1f', hair: '#3b2a1f', hairStyle: 'baldSides', halo: true,
+};
+
+/** Israelites: simple robes, head coverings, earthy colours. */
+export const ISRAELITE_MAN: Look = {
+  skin: '#D9A577', skinShade: '#BC8758',
+  robe: '#B08A5A', robeShade: '#8E6C42', belt: '#6B4A2B', stripes: '#8A5A36',
+  beard: 'short', beardColor: '#3a2618', head: 'headcloth', headColor: '#E6D8B8', headShade: '#C9B88E', headBand: '#6B4A2B',
+};
+export const ISRAELITE_ELDER: Look = {
+  ...ISRAELITE_MAN, robe: '#7E6A55', robeShade: '#5F4F3E', stripes: undefined,
+  beard: 'long', beardColor: '#DCD6CC', headColor: '#D7CBB0', headShade: '#B8A982', headBand: undefined,
+};
+export const ISRAELITE_WOMAN: Look = {
+  skin: '#DDAA7E', skinShade: '#C08B5E',
+  robe: '#4F6C8F', robeShade: '#3A5170', belt: '#B08A5A',
+  beard: 'none', head: 'mantle', headColor: '#A64B3C', headShade: '#843A2E',
+};
+export const ISRAELITE_CHILD: Look = {
+  skin: '#E0AE80', skinShade: '#C69062',
+  robe: '#C9A878', robeShade: '#A88A5E', belt: '#7A5232',
+  beard: 'none', hair: '#2a1a10', hairStyle: 'short',
+};
+export const ISRAELITE_YOUTH: Look = {
+  ...ISRAELITE_MAN, robe: '#8C5A3C', robeShade: '#6E4530', stripes: '#C9A878', headColor: '#EFE3C8', headShade: '#D2C29E', beard: 'none',
+};
+
+/** Egyptian chariot soldier (New Kingdom): bare chest, broad collar, linen kilt, black bob. */
+export const EGYPTIAN: Look = {
+  skin: '#B97A4C', skinShade: '#99603A',
+  robe: '#F4EFE4', robeShade: '#E2D9C6', kilt: true, sleeves: 'bare',
+  hair: '#141010', hairStyle: 'bob', head: 'band', headBand: C.red, collar: C.gold, belt: C.red, beard: 'none',
+};
+
+/** Second Egyptian soldier: white linen headcloth (khat-style), different face colouring. */
+export const EGYPTIAN_2: Look = {
+  ...EGYPTIAN, skin: '#A86C42', skinShade: '#8A5534', hairStyle: 'none', head: 'headcloth', headColor: '#F4EFE4', headShade: '#DCD3BF', headBand: C.blue,
+};
+
+/** Byzantine emperor (for later episodes): diadem, purple robe, chlamys. */
+export const EMPEROR: Look = {
+  skin: '#EBC197', skinShade: '#D0A070',
+  robe: '#5B2A6E', robeShade: '#42204F', sleeves: 'normal',
+  beard: 'short', beardColor: '#5a3a22', hair: '#5a3a22', hairStyle: 'short',
+  head: 'diadem', chlamys: '#6E3383',
+};
+
+/** Newly baptised / catechumen: plain white garment. */
+export const NEOPHYTE: Look = {
+  skin: '#E2B184', skinShade: '#C79466',
+  robe: '#F7F3EA', robeShade: '#E0D8C6', beard: 'short', beardColor: '#3a2618', hair: '#3a2618', hairStyle: 'short',
+};
+
+export const Monk: React.FC<Omit<PersonProps, 'look'>> = (p) => <Person look={MONK} {...p} />;
