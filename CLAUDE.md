@@ -79,3 +79,4 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 - Water recipe (researched): depth gradient (hazy far → deep near), several wave rhythms summed, foam only at crests as
   thinning clumps, lit face + shadowed trough per wave, sun glitter. See `src/props/Sea.tsx` and `src/props/Flood.tsx`.
 - Voice changed by the owner to `eVbXsk380msCd98VvvmQ` (the earlier voice `zfc8CJQpe8Kqyl0vvCzo` is retired).
+- Gregory: no smiling on "they don't come back up" — keep him calm and solemn (owner request).

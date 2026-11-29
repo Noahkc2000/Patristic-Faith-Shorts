@@ -45,7 +45,7 @@ export const Scene4: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const calm = ramp(t, tUp, tUp + 1.0);
   const skyDark = dark * (1 - calm);
 
-  const exprs: [number, Expression][] = [[start - 1, 'thinking'], [tArmy, 'serious'], [tUnder, 'neutral'], [tBack, 'smile']];
+  const exprs: [number, Expression][] = [[start - 1, 'thinking'], [tArmy, 'serious'], [tUnder, 'neutral'], [tBack, 'serious']];
   const poses: [number, Pose][] = [[start - 1, 'talking'], [tArmy, 'pointing'], [tUnder, 'talking'], [tBack, 'blessing']];
   const pose: Pose = t >= tBack ? 'blessing' : 'talking';
 
