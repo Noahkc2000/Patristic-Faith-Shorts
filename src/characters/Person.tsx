@@ -68,6 +68,8 @@ const HY = -545;
 const HR = 125;
 const L1 = 98;
 const L2 = 92;
+// Owner request (2026-11-29): no halos on anyone. Flip to true only if the owner asks for halos again.
+const SHOW_HALOS = false;
 const HEAD_SCALE = 1.3; // big round heads
 const headT = `translate(0 -420) scale(${HEAD_SCALE}) translate(0 420)`;
 
@@ -578,8 +580,8 @@ export const Person: React.FC<PersonProps> = ({
     >
       <g transform={`translate(0 ${bob}) rotate(${sway})`}>
         <g transform={headT}>
-          {look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}
-          {look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
+          {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}
+          {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
           {veilBack()}
         </g>
         {feet()}

@@ -52,7 +52,7 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
   broad collars, black bob or white headcloth. Israelites in simple robes with head coverings.
 - 4th-century Fathers: bare-headed bishops (no mitre) in phelonion (polystavrion) + white omophorion with crosses;
   stone churches with ROUND arches, octagonal sunken fonts, scrolls and codices, clay oil lamps.
-- No Gothic cathedrals, no medieval Western monks, nothing modern. Saints get a gold halo.
+- No Gothic cathedrals, no medieval Western monks, nothing modern. NO halos on anyone — not on saints, not on Christ (owner request 2026-11-29).
 
 ## Reusable pieces
 - Characters: `src/characters/cast.tsx` — MONK (narrator: long grey beard, black klobuk + veil, black riassa,
@@ -114,7 +114,7 @@ The channel covers Bible stories, lives of the Church Fathers, arguments for God
 ## 2. Reverence rules (always follow)
 
 * Christ, the Theotokos (the Virgin Mary), and the saints are never shown in a silly, slapstick, or mocking way. No exaggerated cartoon reactions on holy figures.
-* Christ's halo has a cross drawn inside it. Saints' halos are plain gold circles. Ordinary people have no halo.
+* ~~Christ's halo has a cross drawn inside it. Saints' halos are plain gold circles.~~ SUPERSEDED 2026-11-29: NO halos on anyone (owner request). Ordinary people have no halo either.
 * Do not depict God the Father as an old man. In Orthodox tradition, show His presence with light from above, a hand from a cloud, or rays.
 * The Holy Spirit can be shown as a dove or as tongues of flame, as in Scripture.
 * Demons and evil are shown through shadow, darkness, or shapes, never as gory or frightening imagery.
@@ -130,7 +130,7 @@ General
 
 Recurring figures (follow traditional icon features)
 
-* Jesus Christ: dark hair to the shoulders, beard, red or purple inner robe with a blue outer robe, halo with a cross.
+* Jesus Christ: dark hair to the shoulders, beard, red or purple inner robe with a blue outer robe, no halo (owner request).
 * The Theotokos: deep red or maroon veil over a blue dress, three small stars on the veil (forehead and shoulders).
 * St. Basil the Great: tall and thin, long dark pointed beard, bishop's vestments.
 * St. Gregory the Theologian: older, balding, full white bushy beard.
@@ -139,7 +139,7 @@ Recurring figures (follow traditional icon features)
 * St. Nicholas: bald on top, short rounded white beard, kind face.
 * Bishops: wear the omophorion (a white band with black crosses over the shoulders).
 * Monks: black habit, hood up or down. The storyteller monk (from the channel banner) wears a black hood and sits by an oil lamp.
-* Church Fathers (all built on the St. Gregory design: halo, vestments, a beard that fits the saint; robe colours vary per saint — see `src/characters/cast.tsx` and the `FathersSheet` composition):
+* Church Fathers (all built on the St. Gregory design: vestments (no halo), a beard that fits the saint; robe colours vary per saint — see `src/characters/cast.tsx` and the `FathersSheet` composition):
    * St. Gregory of Nyssa — grey beard, white phelonion, blue inner robe.
    * St. Cyril of Jerusalem — darker beard, white phelonion.
    * St. Basil the Great — tall and thin (draw narrower), long dark pointed beard, deep blue robe, cream phelonion.
@@ -248,4 +248,5 @@ Add a new line each time I correct something, with the date:
 * [2026-11-29] Captions are hand-lettered phrases like the owner's reference screenshots (Bible Fix style): a short phrase (about 3–7 words, 2–3 lines) at a time, dark ink #1B1611 with a cream outline, Patrick Hand ~100 px, the spoken word in red #9E2B22, key lines/emphasis in red Permanent Marker capitals, upper part of the screen (top ≈ 350 px), quick 3-frame pop. Name cards sit above the captions (y ≈ 250).
 * [2026-11-29] Add the St. Gregory design (halo, vestments, fitting beard) to many Church Fathers; colours may differ per saint but the beard and robe must suit each saint.
 * [2026-11-29] Overall look moves toward the reference videos: warm paper tint, hand-drawn line wobble ("boil", ~10 fps) over the scenes, hand-lettered text. Painterly AI-art quality needs AI images; the code route gives a simpler, consistent version.
+* [2026-11-29] Never draw halos on anyone's head (saints, Christ, anyone). `SHOW_HALOS` is false in `src/characters/Person.tsx`.
 * [YYYY-MM-DD] [the rule]
