@@ -17,7 +17,7 @@ const endsSentence = (w: string) => !ABBR.test(w) && /[.!?…]["”]?$/.test(w);
 const endsClause = (w: string) => /[,;:—]["”]?$/.test(w);
 const show = (w: string) => w.replace(/^[“"]+/, '').replace(/[”"]+$/, '');
 
-export function buildPhrases(tl: Timeline, opt: CaptionOptions): Phrase[] {
+export function buildPhrases(tl: Timeline, opt: CaptionOptions, maxChars = 36, maxWords = 7): Phrase[] {
   const sp = tl.spoken;
   const hidden = new Set<number>();
   for (const [a, b] of opt.hide ?? []) {
@@ -52,7 +52,7 @@ export function buildPhrases(tl: Timeline, opt: CaptionOptions): Phrase[] {
     if (prev && w.start - prev.end > 0.55) flush();
     cur.push(w);
     const chars = cur.reduce((n, x) => n + x.word.length + 1, 0);
-    if (endsSentence(w.word) || (endsClause(w.word) && cur.length >= 3) || cur.length >= 7 || chars > 36) flush();
+    if (endsSentence(w.word) || (endsClause(w.word) && cur.length >= 3) || cur.length >= maxWords || chars > maxChars) flush();
   }
   flush();
   for (let i = 0; i < out.length; i++) {
@@ -72,11 +72,11 @@ const inkStyle = (size: number, color: string, font = FONT.hand): React.CSSPrope
   textShadow: '0 4px 14px rgba(40,25,10,0.35)',
 });
 
-export const PhraseCaptions: React.FC<{tl: Timeline; options: CaptionOptions; top?: number}> = ({tl, options, top = 350}) => {
+export const PhraseCaptions: React.FC<{tl: Timeline; options: CaptionOptions; top?: number; size?: number; maxChars?: number; maxWords?: number}> = ({tl, options, top = 350, size = 100, maxChars = 36, maxWords = 7}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
-  const phrases = React.useMemo(() => buildPhrases(tl, options), [tl, options]);
+  const phrases = React.useMemo(() => buildPhrases(tl, options, maxChars, maxWords), [tl, options, maxChars, maxWords]);
   const emph = React.useMemo(() => new Set((options.emphasis ?? []).map(norm)), [options]);
   const p = phrases.find((x) => t >= x.start && t < x.end);
   if (!p) return null;
@@ -114,7 +114,7 @@ export const PhraseCaptions: React.FC<{tl: Timeline; options: CaptionOptions; to
   })();
   return (
     <div style={box}>
-      <div style={{...inkStyle(100, C.ink), display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 22}}>
+      <div style={{...inkStyle(size, C.ink), display: 'flex', flexWrap: 'wrap', justifyContent: 'center', columnGap: 22}}>
         {p.words.map((w, k) => {
           const big = emph.has(norm(w.word));
           return (
