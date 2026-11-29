@@ -14,20 +14,17 @@ import {PhraseCaptions} from './components/PhraseCaptions';
 */
 
 const tl = new Timeline(wordsJson as Word[], FPS);
-const TOTAL = 52.4;
-export const clipsEditDuration = Math.ceil(TOTAL * FPS);
-const X = 0.4; // crossfade (s)
+const TOTAL = 30.0; // voice is 30.04 s; the three clips are 10 s each
+export const clipsEditDuration = Math.round(TOTAL * FPS);
+const X = 0.25; // short crossfade (s) at the two clip joins
 const f = (s: number) => Math.max(0, Math.round(s * FPS));
 
 type Seg = {clip: 1 | 2 | 3; src0: number; src1: number; start: number; end: number; zoom: [number, number]; pan: [number, number]};
 const SEGS: Seg[] = [
-  {clip: 1, src0: 0, src1: 9.83, start: 0, end: 9.83, zoom: [1.0, 1.07], pan: [0, 0]},
-  {clip: 2, src0: 1.0, src1: 2.95, start: 9.83, end: 11.78, zoom: [1.0, 1.04], pan: [0, 0]}, // waves crash shut, then parchment at "But St. Paul"
-  {clip: 2, src0: 2.95, src1: 8.3, start: 11.78, end: 19.42, zoom: [1.0, 1.1], pan: [0, -1.5]}, // Paul writes; font with the Israelites
-  {clip: 2, src0: 8.3, src1: 10.0, start: 19.42, end: 21.5, zoom: [1.0, 1.06], pan: [0, 0]}, // bishops appear: "Centuries later"
-  {clip: 3, src0: 0, src1: 10.0, start: 21.5, end: 33.3, zoom: [1.0, 1.1], pan: [2, -2]}, // chariots in the water: "The army chasing you"
-  {clip: 3, src0: 0, src1: 10.0, start: 33.3, end: 45.0, zoom: [1.14, 1.24], pan: [-4, 3]}, // St. Cyril quote (closer framing)
-  {clip: 3, src0: 2.4, src1: 10.0, start: 45.0, end: 52.6, zoom: [1.0, 1.06], pan: [0, 0]}, // the sea in the font: "every baptism is a Red Sea"
+  // Natural speed, in order — the shortened voiceover fits the clips exactly.
+  {clip: 1, src0: 0, src1: 10.0, start: 0, end: 10.0, zoom: [1.0, 1.04], pan: [0, 0]}, // Red Sea crossing; chariots in the waves on "crashing down"
+  {clip: 2, src0: 0, src1: 10.0, start: 10.0, end: 20.0, zoom: [1.0, 1.0], pan: [0, 0]}, // wave crash, Paul writes (13s), font + Israelites (16s), bishops (18.5s)
+  {clip: 3, src0: 0, src1: 10.0, start: 20.0, end: 30.0, zoom: [1.0, 1.0], pan: [0, 0]}, // bishops at the font; chariots in the water; the sea splits in the font
 ];
 
 const SegView: React.FC<{seg: Seg; i: number}> = ({seg, i}) => {
@@ -57,7 +54,7 @@ const SegView: React.FC<{seg: Seg; i: number}> = ({seg, i}) => {
 
 const EndFade: React.FC = () => {
   const frame = useCurrentFrame();
-  const o = interpolate(frame, [clipsEditDuration - 24, clipsEditDuration - 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const o = interpolate(frame, [clipsEditDuration - 15, clipsEditDuration - 1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return <AbsoluteFill style={{background: '#0B1638', opacity: o}} />;
 };
 
@@ -73,6 +70,6 @@ export const ClipsEdit: React.FC = () => (
     })}
     <PhraseCaptions tl={tl} options={{}} top={150} size={92} maxChars={26} maxWords={5} />
     <EndFade />
-    <Audio src={staticFile('clips/voice.mp3')} />
+    <Audio src={staticFile('clips/voice2.mp3')} volume={(fr) => interpolate(fr, [clipsEditDuration - 12, clipsEditDuration], [1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
   </AbsoluteFill>
 );
