@@ -11,11 +11,13 @@
     "@fontsource/cinzel": "^5.0.0",
     "@fontsource/eb-garamond": "^5.0.0",
     "@fontsource/montserrat": "^5.0.0",
+    "@fontsource/patrick-hand": "^5.3.0",
+    "@fontsource/permanent-marker": "^5.3.0",
     "@remotion/cli": "4.0.547",
     "@remotion/media-utils": "4.0.547",
-    "remotion": "4.0.547",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
   },
   "devDependencies": {
     "@types/react": "18.3.12",

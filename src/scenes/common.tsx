@@ -16,7 +16,7 @@ export const useT = (from: number) => {
 };
 
 /** Cinzel name card (e.g. ST. GREGORY OF NYSSA), gold on a dark plaque near the top. */
-export const NameCard: React.FC<{title: string; sub?: string; o: number; y?: number}> = ({title, sub, o, y = 300}) => (
+export const NameCard: React.FC<{title: string; sub?: string; o: number; y?: number}> = ({title, sub, o, y = 250}) => (
   <g opacity={o} transform={`translate(500 ${y + (1 - o) * 14})`}>
     <rect x={-400} y={-70} width={800} height={sub ? 150 : 110} rx={18} fill={C.ink} opacity={0.72} />
     <rect x={-388} y={-58} width={776} height={sub ? 126 : 86} rx={12} fill="none" stroke={C.gold} strokeWidth={3} />

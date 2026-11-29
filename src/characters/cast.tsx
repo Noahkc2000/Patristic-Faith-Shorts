@@ -84,3 +84,36 @@ export const NEOPHYTE: Look = {
 };
 
 export const Monk: React.FC<Omit<PersonProps, 'look'>> = (p) => <Person look={MONK} {...p} />;
+
+// ---- More Church Fathers (all on the St. Gregory design: halo, bishop's vestments or monastic habit,
+// ---- a beard that fits the saint; robe colours vary from saint to saint) ----
+
+/** St. Basil the Great: tall and thin (draw at a slightly narrower scale), long dark pointed beard. */
+export const BASIL: Look = {...GREGORY, skin: '#DDB088', skinShade: '#C08F66', robe: '#1F3A5F', robeShade: '#132A47', phelonion: '#E9DFC8',
+  beard: 'long', beardColor: '#3A2A1E', hair: '#3A2A1E', hairStyle: 'baldSides'};
+
+/** St. Gregory the Theologian: older, balding, full white bushy beard. */
+export const GREGORY_THEOLOGIAN: Look = {...GREGORY, robe: '#7A1F1F', robeShade: '#5A1616', phelonion: '#E9DFC8',
+  beard: 'long', beardColor: '#EEEAE2', hair: '#EEEAE2', hairStyle: 'baldSides'};
+
+/** St. John Chrysostom: high forehead, balding, short dark-to-grey beard, thin face. */
+export const CHRYSOSTOM: Look = {...GREGORY, skin: '#E6BC95', skinShade: '#C99A73', robe: '#141414', robeShade: '#0A0A0A', phelonion: '#1F3A5F',
+  beard: 'short', beardColor: '#7C746B', hair: '#7C746B', hairStyle: 'baldSides'};
+
+/** St. Athanasius: older, white beard, bishop's vestments. */
+export const ATHANASIUS: Look = {...GREGORY, skin: '#D9A97E', skinShade: '#BC8A5E', robe: '#1F3A5F', robeShade: '#132A47', phelonion: '#F2EAD8',
+  beard: 'medium', beardColor: '#F2EFE8', hair: '#F2EFE8', hairStyle: 'baldSides'};
+
+/** St. Nicholas: bald on top, short rounded white beard, kind face. */
+export const NICHOLAS: Look = {...GREGORY, robe: '#7A1F1F', robeShade: '#5A1616', phelonion: '#E0D2A8',
+  beard: 'short', beardColor: '#F2EFE8', hair: '#F2EFE8', hairStyle: 'none'};
+
+/** St. Anthony the Great (monk): black habit with a hood, long white beard, prayer rope. */
+export const ANTHONY: Look = {
+  skin: '#D9A97E', skinShade: '#BC8A5E', robe: '#1B1816', robeShade: '#0F0D0C', sleeves: 'wide',
+  beard: 'long', beardColor: '#EEEAE2', hairStyle: 'none', head: 'headcloth', headColor: '#1B1816', headShade: '#0F0D0C',
+  prayerRope: true, halo: true, feet: '#3a2a1e',
+};
+
+/** St. Ephrem the Syrian (monk-deacon): thin grey beard, dark habit, prayer rope. */
+export const EPHREM: Look = {...ANTHONY, skin: '#DDB088', skinShade: '#C08F66', beard: 'medium', beardColor: '#8A847B', headColor: '#2A2730', headShade: '#18161D', robe: '#2A2730', robeShade: '#18161D'};

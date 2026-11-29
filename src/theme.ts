@@ -22,6 +22,8 @@ export const FONT = {
   caption: "'Montserrat', sans-serif",
   title: "'Cinzel', serif",
   quote: "'EB Garamond', serif",
+  hand: "'Patrick Hand', cursive", // hand-lettered captions (Bible-Fix-style)
+  marker: "'Permanent Marker', cursive", // big marker headings
 };
 export const W = 1080;
 export const H = 1920;

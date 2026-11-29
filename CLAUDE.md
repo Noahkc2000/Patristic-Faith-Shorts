@@ -91,7 +91,7 @@ The channel covers Bible stories, lives of the Church Fathers, arguments for God
 
 > **UNRESOLVED — where this Style Bible differs from the earlier rules above.** Ask the owner which one wins before applying either:
 > - Character proportions: earlier rules = big round cartoon heads (head scaled 1.3×); Style Bible = about 7 heads tall, realistic.
-> - Captions: earlier = Montserrat ExtraBold ALL CAPS, 1–3 words, spoken word highlighted gold #E6C65C, thick outline; Style Bible = serif (Cinzel / EB Garamond / Lora), cream #E9DFC8, soft shadow.
+> - ~~Captions~~ RESOLVED 2026-11-29: the owner chose captions like the reference screenshots — hand-lettered phrase captions (see "Captions" below).
 > - Audio: earlier (owner request for Episode 1) = voice only, no sound effects; Style Bible = soft sacred/ambient music kept below the voice.
 > - Look and lighting: earlier (owner request for Episode 1) = sunny afternoon, light clouds; Style Bible = dark candlelit palette with one warm light and a vignette.
 > - Expression changes: earlier = ease in over about 0.9 s; Style Bible = about 0.3–0.5 s.
@@ -139,6 +139,16 @@ Recurring figures (follow traditional icon features)
 * St. Nicholas: bald on top, short rounded white beard, kind face.
 * Bishops: wear the omophorion (a white band with black crosses over the shoulders).
 * Monks: black habit, hood up or down. The storyteller monk (from the channel banner) wears a black hood and sits by an oil lamp.
+* Church Fathers (all built on the St. Gregory design: halo, vestments, a beard that fits the saint; robe colours vary per saint — see `src/characters/cast.tsx` and the `FathersSheet` composition):
+   * St. Gregory of Nyssa — grey beard, white phelonion, blue inner robe.
+   * St. Cyril of Jerusalem — darker beard, white phelonion.
+   * St. Basil the Great — tall and thin (draw narrower), long dark pointed beard, deep blue robe, cream phelonion.
+   * St. Gregory the Theologian — older, balding, full white bushy beard, deep red robe, cream phelonion.
+   * St. John Chrysostom — high forehead, balding, short dark-grey beard, black robe, blue phelonion.
+   * St. Athanasius — older, white beard, blue robe, cream phelonion.
+   * St. Nicholas — bald on top, short rounded white beard, deep red robe.
+   * St. Anthony the Great (monk) — black habit and hood, long white beard, prayer rope.
+   * St. Ephrem the Syrian (monk-deacon) — dark habit, thin grey beard, prayer rope.
 * Add new characters here as I approve them: [name — description].
 
 ## 4. Faces and expressions
@@ -235,4 +245,7 @@ Long-form (later — my own voice)
 
 Add a new line each time I correct something, with the date:
 
+* [2026-11-29] Captions are hand-lettered phrases like the owner's reference screenshots (Bible Fix style): a short phrase (about 3–7 words, 2–3 lines) at a time, dark ink #1B1611 with a cream outline, Patrick Hand ~100 px, the spoken word in red #9E2B22, key lines/emphasis in red Permanent Marker capitals, upper part of the screen (top ≈ 350 px), quick 3-frame pop. Name cards sit above the captions (y ≈ 250).
+* [2026-11-29] Add the St. Gregory design (halo, vestments, fitting beard) to many Church Fathers; colours may differ per saint but the beard and robe must suit each saint.
+* [2026-11-29] Overall look moves toward the reference videos: warm paper tint, hand-drawn line wobble ("boil", ~10 fps) over the scenes, hand-lettered text. Painterly AI-art quality needs AI images; the code route gives a simpler, consistent version.
 * [YYYY-MM-DD] [the rule]

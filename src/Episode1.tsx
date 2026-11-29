@@ -4,7 +4,8 @@ import wordsJson from './data/episode1_words.json';
 import meta from './data/episode1_meta.json';
 import {Timeline, Word} from './lib/timing';
 import {FPS} from './theme';
-import {Captions, CaptionOptions} from './components/Captions';
+import type {CaptionOptions} from './components/Captions';
+import {PhraseCaptions} from './components/PhraseCaptions';
 import {PaperAndVignette} from './components/Look';
 import {SceneProps} from './scenes/common';
 import {Scene1} from './scenes/Scene1';
@@ -54,8 +55,18 @@ const EndFade: React.FC = () => {
 
 export const Episode1: React.FC = () => {
   const f = (s: number) => Math.max(0, Math.round(s * FPS));
+  const boilSeed = 1 + (Math.floor(useCurrentFrame() / 3) % 5); // lines 'boil' ~10 times a second, like hand-drawn animation
   return (
     <AbsoluteFill style={{background: '#0B1638'}}>
+      <svg width={0} height={0} style={{position: 'absolute'}}>
+        <defs>
+          <filter id="ink-boil" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves={2} seed={boilSeed} result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale={7} xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </defs>
+      </svg>
+      <AbsoluteFill style={{filter: 'url(#ink-boil) saturate(0.92) sepia(0.12)'}}>
       {SCENES.map(({C}, i) => {
         const from = i === 0 ? 0 : f(starts[i]) - Math.round(FADE / 2);
         const endSec = i < SCENES.length - 1 ? starts[i + 1] : total;
@@ -68,8 +79,9 @@ export const Episode1: React.FC = () => {
           </Sequence>
         );
       })}
+      </AbsoluteFill>
       <PaperAndVignette />
-      <Captions tl={tl} options={CAPTIONS} />
+      <PhraseCaptions tl={tl} options={CAPTIONS} />
       <EndFade />
 
       {/* ---- sound ---- */}
