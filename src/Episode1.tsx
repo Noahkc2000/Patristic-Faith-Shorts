@@ -45,6 +45,13 @@ const Fade: React.FC<{children: React.ReactNode; first: boolean}> = ({children, 
   return <AbsoluteFill style={{opacity: o}}>{children}</AbsoluteFill>;
 };
 
+/** Gentle fade to the deep brand blue over the last ~1 s. */
+const EndFade: React.FC = () => {
+  const f = useCurrentFrame();
+  const o = interpolate(f, [episode1Duration - 30, episode1Duration - 3], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  return <AbsoluteFill style={{background: '#0B1638', opacity: o}} />;
+};
+
 export const Episode1: React.FC = () => {
   const f = (s: number) => Math.max(0, Math.round(s * FPS));
   return (
@@ -63,6 +70,7 @@ export const Episode1: React.FC = () => {
       })}
       <PaperAndVignette />
       <Captions tl={tl} options={CAPTIONS} />
+      <EndFade />
 
       {/* ---- sound ---- */}
       {meta.hasAudio && <Audio src={staticFile('audio/episode1.mp3')} />}

@@ -17,7 +17,7 @@ export const Scene6: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const light = ramp(t, tGod - 0.4, tGod + 1.2);
   const part = ramp(t, tJust, tGod + 1.0);
 
-  const ex: [number, Expression][] = [[start - 1, 'thinking'], [tJust, 'awe'], [tGod, 'smile']];
+  const ex: [number, Expression][] = [[start - 1, 'thinking'], [tJust, 'awe'], [tGod, 'relief']];
   const [ly] = track([[start - 1, [-0.1]], [tGod, [-0.7]]], t, 1.0);
 
   return (

@@ -8,7 +8,7 @@ import {C} from '../theme';
   Eyebrows + eyelids do most of the acting; mouth only moves while `talking` is true.
 */
 
-export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined';
+export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief';
 export type Pose =
   | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
   | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing';
@@ -76,7 +76,9 @@ const headT = `translate(0 -420) scale(${HEAD_SCALE}) translate(0 420)`;
 type Face = {bl: number[]; br: number[]; lid: number[]; pupil: number; m: number[]};
 const FACES: Record<Expression, Face> = {
   neutral: {bl: [0, 0, -7], br: [0, 0, -7], lid: [0.12, 0, 0], pupil: 15, m: [20, 4, 0, 0]},
-  smile: {bl: [-6, -2, -10], br: [-6, -2, -10], lid: [0.1, 0, 0.2], pupil: 15, m: [30, 18, 0, 0]},
+  smile: {bl: [-5, -2, -9], br: [-5, -2, -9], lid: [0.1, 0, 0.03], pupil: 15, m: [24, 10, 0, 0]},
+  // relief: brows lift gently in the middle, lids soften, a tiny exhale of a mouth — not a grin
+  relief: {bl: [-9, 3, -5], br: [-9, 3, -5], lid: [0.24, -3, 0.01], pupil: 14, m: [19, 5, 0, 0]},
   surprised: {bl: [-18, -12, -13], br: [-18, -12, -13], lid: [0.02, 0, 0], pupil: 12, m: [13, 0, 16, 0]},
   awe: {bl: [-14, -8, -12], br: [-14, -8, -12], lid: [0.04, 0, 0.08], pupil: 13, m: [12, 3, 9, 0]},
   serious: {bl: [5, -5, -4], br: [5, -5, -4], lid: [0.2, 5, 0], pupil: 14, m: [20, 0, 0, 0]},

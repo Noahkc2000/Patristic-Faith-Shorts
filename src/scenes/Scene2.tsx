@@ -30,7 +30,7 @@ export const Scene2: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const charZ = ramp(t, tChar - 0.3, tCrash - 0.4, (x) => x);
 
   // expression beats
-  const exprs: [number, Expression][] = [[start - 1, 'serious'], [tChar, 'fear'], [tSplit, 'awe'], [tWalk + 0.3, 'smile'], [tCrash + 0.2, 'surprised']];
+  const exprs: [number, Expression][] = [[start - 1, 'serious'], [tChar, 'fear'], [tSplit, 'awe'], [tWalk + 0.3, 'relief'], [tCrash + 0.1, 'surprised'], [tCrash + 1.0, 'relief']];
   const [lx, ly] = track([[start - 1, [0, 0]], [tChar, [0.7, -0.1]], [tSplit, [0, -0.9]], [tWalk, [0, -0.2]], [tCrash, [0, -0.4]]], t, 1.0);
   const b = {lx, ly};
 
