@@ -80,3 +80,4 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
   thinning clumps, lit face + shadowed trough per wave, sun glitter. See `src/props/Sea.tsx` and `src/props/Flood.tsx`.
 - Voice changed by the owner to `eVbXsk380msCd98VvvmQ` (the earlier voice `zfc8CJQpe8Kqyl0vvCzo` is retired).
 - Gregory: no smiling on "they don't come back up" — keep him calm and solemn (owner request).
+- Smiles are slight (lower eyelids barely lifted). When the Egyptians are wiped out, people show RELIEF (soft raised brows, relaxed eyes), not a smile. The video fades to deep blue over its last ~1 s (EndFade in Episode1.tsx).
