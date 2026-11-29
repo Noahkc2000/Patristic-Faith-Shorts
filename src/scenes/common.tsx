@@ -1,8 +1,9 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {C, FONT} from '../theme';
+import {C, DAY_SKY, FONT} from '../theme';
 import {Timeline} from '../lib/timing';
-import {Cloud, SeaBands, Sky} from '../props/Nature';
+import {Cloud, Sky} from '../props/Nature';
+import {SeaBands, Sun} from '../props/Sea';
 import {Stage} from '../components/Look';
 
 export type SceneProps = {tl: Timeline; from: number; start: number; end: number};
@@ -33,10 +34,11 @@ export const NameCard: React.FC<{title: string; sub?: string; o: number; y?: num
 /** The stormy Red Sea establishing shot — used at the very start and the very end so the Short loops. */
 export const RedSeaWaves: React.FC<{wt: number}> = ({wt}) => (
   <Stage>
-    <Sky top="#22386F" mid="#5B70A6" bottom="#E9B97A" horizon={880} glow="#FAD9A0" glowX={620} />
+    <Sky {...DAY_SKY} horizon={880} glowX={700} />
+    <Sun x={700} y={320} r={70} />
     <Cloud x={200} y={330} s={1.6} color="#6E7AA8" light="#BEC4DC" seed={1} drift={wt * 6} />
     <Cloud x={820} y={240} s={1.9} color="#6A75A4" light="#B8BFD9" seed={2} drift={-wt * 5} />
     <Cloud x={560} y={560} s={1.2} color="#8A8FB4" light="#D8D6E4" seed={3} drift={wt * 4} opacity={0.85} />
-    <SeaBands t={wt} horizon={880} rows={11} />
+    <SeaBands t={wt} horizon={880} rows={12} sunX={700} />
   </Stage>
 );

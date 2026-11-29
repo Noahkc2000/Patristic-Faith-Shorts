@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = Path(__file__).resolve().parent
-DEFAULT_VOICE = "zfc8CJQpe8Kqyl0vvCzo"  # Patristic Faith Animated narrator
+DEFAULT_VOICE = "eVbXsk380msCd98VvvmQ"  # Patristic Faith Animated narrator
 # Spoken respellings (word -> what the voice is sent). Captions keep the real spelling.
 PRONUNCIATIONS = {"Nyssa": "Nissa", "Cyril": "Seerul"}
 DEFAULT_MODEL = "eleven_multilingual_v2"

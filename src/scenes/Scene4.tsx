@@ -1,9 +1,10 @@
 import React from 'react';
 import {AbsoluteFill, random} from 'remotion';
-import {C, FONT} from '../theme';
+import {C, DAY_SKY, FONT} from '../theme';
 import {ramp, window01} from '../lib/anim';
 import {Camera, Stage} from '../components/Look';
-import {Cloud, SeaBands, Sky, mix, uidOf} from '../props/Nature';
+import {Cloud, Sky, mix, uidOf} from '../props/Nature';
+import {SeaBands, Sun} from '../props/Sea';
 import {SideChariot} from '../props/Chariot';
 import {Expression, Person, Pose} from '../characters/Person';
 import {GREGORY} from '../characters/cast';
@@ -58,10 +59,11 @@ export const Scene4: React.FC<SceneProps> = ({tl, from, start, end}) => {
     <AbsoluteFill>
       <Camera p={(t - start) / (end - start)} zoom={[1.0, 1.07]} x={[0, -10]}>
         <Stage>
-          <Sky top={mix('#355192', '#1A2448', skyDark)} mid={mix('#7489BC', '#3A4266', skyDark)} bottom={mix('#F2CB8C', '#8A7280', skyDark)} horizon={HZ} glow={mix('#F7D594', '#8A6A7A', skyDark)} glowX={760} />
+          <Sky {...DAY_SKY} horizon={HZ} glowX={760} />
+          <Sun x={760} y={330} r={64} o={1 - skyDark * 0.5} />
           <Cloud x={300} y={260} s={1.5} color={mix('#7E89B4', '#2E3456', skyDark)} light={mix('#C9CEE3', '#5A5F80', skyDark)} seed={11} drift={t * 5} />
           <Cloud x={860} y={420} s={1.3} color={mix('#7E89B4', '#2E3456', skyDark)} light={mix('#C9CEE3', '#5A5F80', skyDark)} seed={12} drift={-t * 4} />
-          <SeaBands t={t} horizon={HZ} rows={8} dark={skyDark * 0.8} calm={calm * 0.6} />
+          <SeaBands t={t} horizon={HZ} rows={9} dark={skyDark * 0.45} calm={calm * 0.6} sunX={760} />
           {chariots.map((c) => {
             const ws = c.y - 70 * c.s; // waterline
             const rise = (1 - ramp(appear, c.delay * 0.8, Math.min(1, c.delay * 0.8 + 0.7))) * 500 * c.s; // rise up out of the waves

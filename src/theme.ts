@@ -29,3 +29,6 @@ export const FPS = 30;
 // YouTube Shorts safe zone: keep faces/text above this line and left of SAFE_RIGHT
 export const SAFE_BOTTOM = H * 0.8; // 1536
 export const SAFE_RIGHT = 940;
+
+// Sunny afternoon sky (Episode 1 daylight look)
+export const DAY_SKY = {top: '#2F86D6', mid: '#7CBEEB', bottom: '#DCEFF6', glow: '#FFF3C8'};

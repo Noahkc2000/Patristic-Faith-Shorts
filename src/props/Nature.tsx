@@ -45,10 +45,10 @@ export const Cloud: React.FC<{x: number; y: number; s?: number; color: string; l
       </defs>
       <g filter={`url(#${id}b)`}>
         {puffs.map((p, i) => (
-          <circle key={i} cx={p.cx} cy={p.cy} r={p.r} fill={color} />
+          <circle key={i} cx={p.cx} cy={p.cy + 18} r={p.r} fill="#BCD0E8" />
         ))}
         {puffs.map((p, i) => (
-          <circle key={`l${i}`} cx={p.cx - 8} cy={p.cy - 16} r={p.r * 0.7} fill={light} opacity={0.6} />
+          <circle key={`l${i}`} cx={p.cx - 8} cy={p.cy - 14} r={p.r * 0.82} fill="#FFFFFF" opacity={0.92} />
         ))}
       </g>
     </g>
@@ -94,42 +94,8 @@ export function waveLine(y: number, amp: number, len: number, phase: number, x0 
   return pts;
 }
 
-/** Rows of rolling sea from the horizon to the bottom of the frame. */
-export const SeaBands: React.FC<{t: number; horizon: number; rows?: number; dark?: number; calm?: number; colors?: [string, string]}> = ({t, horizon, rows = 9, dark = 0, calm = 0, colors = [C.blueDeep, C.sea]}) => {
-  const id = uidOf();
-  const bands = Array.from({length: rows}).map((_, i) => {
-    const d = i / (rows - 1); // 0 far .. 1 near
-    const y = horizon + Math.pow(d, 1.6) * (1980 - horizon);
-    const amp = (8 + d * 95) * (1 - calm * 0.7);
-    const len = 60 + d * 260;
-    const phase = t * (0.5 + d * 0.8) * (i % 2 ? 1 : -0.8) + i * 1.3;
-    return {y, amp, len, phase, d};
-  });
-  return (
-    <g>
-      <defs>
-        <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={colors[0]} />
-          <stop offset="1" stopColor={colors[1]} />
-        </linearGradient>
-      </defs>
-      <rect x={-200} y={horizon} width={1480} height={1920 - horizon + 400} fill={`url(#${id}s)`} />
-      {bands.map((b, i) => {
-        const pts = waveLine(b.y, b.amp, b.len, b.phase);
-        const body = `M ${pts.join(' L ')} L 1280 2400 L -200 2400 Z`;
-        const lightness = 0.2 + b.d * 0.5 + (i % 2 ? 0.12 : -0.04);
-        return (
-          <g key={i}>
-            <path d={body} fill={mix(C.blueNight, C.seaLight, lightness * (1 - dark * 0.7))} opacity={0.75} />
-            <path d={`M ${pts.join(' L ')}`} fill="none" stroke={C.foam} strokeWidth={2 + b.d * 9} strokeOpacity={0.55 + b.d * 0.35} strokeDasharray={`${40 + b.d * 140} ${30 + b.d * 90}`} strokeDashoffset={-t * 20 * (1 + b.d)} strokeLinecap="round" />
-          </g>
-        );
-      })}
-    </g>
-  );
-};
-
 /** One vertical wall of water (inner face) seen from inside the corridor. */
+const bx0 = (a: number, b: number, u: number) => (b - a) * u;
 export const WaterWall: React.FC<{poly: [number, number][]; t: number; side: -1 | 1; topEdge: [[number, number], [number, number]]; surge?: number}> = ({poly, t, side, topEdge, surge = 0}) => {
   const id = uidOf();
   const d = `M ${poly.map((p) => p.join(' ')).join(' L ')} Z`;
@@ -145,9 +111,9 @@ export const WaterWall: React.FC<{poly: [number, number][]; t: number; side: -1 
     <g>
       <defs>
         <linearGradient id={`${id}w`} x1={side < 0 ? '0' : '1'} y1="0" x2={side < 0 ? '1' : '0'} y2="1">
-          <stop offset="0" stopColor="#3A86C0" />
-          <stop offset="0.45" stopColor={C.sea} />
-          <stop offset="1" stopColor={C.blueNight} />
+          <stop offset="0" stopColor="#5CC8DE" />
+          <stop offset="0.45" stopColor="#1C86B4" />
+          <stop offset="1" stopColor="#0A3A64" />
         </linearGradient>
         <clipPath id={`${id}c`}>
           <path d={d} />
@@ -163,7 +129,7 @@ export const WaterWall: React.FC<{poly: [number, number][]; t: number; side: -1 
           {Array.from({length: 9}).map((_, i) => {
             const x = ax + ((i + 0.5) / 9) * (bx - ax);
             const off = ((t * 40 + i * 140) % 1400) - 300;
-            return <path key={i} d={`M ${x - 30} ${off} Q ${x + 30 * side} ${off + 300} ${x - 10} ${off + 650}`} stroke="#9FD3F0" strokeWidth={18 + (i % 3) * 8} fill="none" />;
+            return <path key={i} d={`M ${x - 30} ${off} Q ${x + 30 * side} ${off + 300} ${x - 10} ${off + 650}`} stroke="#C8F5F8" strokeWidth={18 + (i % 3) * 8} fill="none" />;
           })}
         </g>
         {/* faint fish shapes */}
@@ -175,6 +141,12 @@ export const WaterWall: React.FC<{poly: [number, number][]; t: number; side: -1 
               <path d="M -40 0 Q 0 -22 34 0 Q 0 22 -40 0 Z M 34 0 L 56 -16 L 56 16 Z" fill={C.blueNight} />
             </g>
           );
+        })}
+        {/* bubbles rising inside the wall */}
+        {Array.from({length: 16}).map((_, i) => {
+          const life = (t * 0.35 + random(`wb${side}${i}`)) % 1;
+          const bxx = ax + bx0(ax, bx, random(`wx${side}${i}`));
+          return <circle key={`b${i}`} cx={bxx + Math.sin(t * 2 + i) * 6} cy={1500 - life * 1100} r={3 + random(`wr${side}${i}`) * 7} fill="none" stroke="#E6FBFD" strokeWidth={2.5} opacity={0.5 * Math.sin(life * Math.PI)} />;
         })}
         {/* inner face shading towards the far end */}
         <path d={d} fill={C.blueNight} opacity={0.15} />
@@ -208,10 +180,10 @@ export const GiantWave: React.FC<{t: number; p: number; y?: number}> = ({t, p, y
     <g>
       <defs>
         <linearGradient id={`${id}gw`} x1="0" y1="0" x2="0.3" y2="1">
-          <stop offset="0" stopColor="#5BA8D8" />
-          <stop offset="0.3" stopColor="#2F72AE" />
-          <stop offset="0.75" stopColor={C.blueDeep} />
-          <stop offset="1" stopColor={C.blueNight} />
+          <stop offset="0" stopColor="#8DE6E8" />
+          <stop offset="0.28" stopColor="#2A9CC8" />
+          <stop offset="0.7" stopColor="#12629A" />
+          <stop offset="1" stopColor="#0A3560" />
         </linearGradient>
         <filter id={`${id}b`}>
           <feGaussianBlur stdDeviation={9} />
@@ -230,10 +202,12 @@ export const GiantWave: React.FC<{t: number; p: number; y?: number}> = ({t, p, y
           ))}
         </g>
       </g>
+      {/* sunlight glowing through the thin lip */}
+      <path d={crest} fill="none" stroke="#B8F4F0" strokeWidth={84} strokeLinecap="round" opacity={0.45} />
       {/* thick foam crest + curling lip */}
       <path d={crest} fill="none" stroke={C.foam} strokeWidth={46} strokeLinecap="round" />
       <path d={crest} fill="none" stroke="#fff" strokeWidth={14} strokeLinecap="round" strokeDasharray="80 60" strokeDashoffset={t * 90} />
-      {Array.from({length: 30}).map((_, i) => {
+      {Array.from({length: 70}).map((_, i) => {
         const u = random(`gw${i}`);
         const life = (t * 0.55 + random(`gwl${i}`)) % 1;
         const bx = -150 + u * 1150;

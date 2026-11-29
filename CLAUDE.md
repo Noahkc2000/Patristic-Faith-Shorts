@@ -10,7 +10,7 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 - Frame numbers for phrases: `node tools/key_frames.mjs "crash down@0.5"`
 
 ## Voice (ElevenLabs)
-- Voice ID: `zfc8CJQpe8Kqyl0vvCzo` (default in `voiceover/make_voiceover.py`). Model: eleven_multilingual_v2.
+- Voice ID: `eVbXsk380msCd98VvvmQ` (default in `voiceover/make_voiceover.py`). Model: eleven_multilingual_v2.
 - Pronunciations (sent as respellings; captions keep the real spelling):
   - "Nyssa" = NISS-uh (sent as "Nissa")
   - "Cyril" = SEER-ul (sent as "Seerul")
@@ -73,3 +73,9 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 - Show supporting elements (e.g. the army in Gregory's scene) only while they're being talked about, then remove them.
 - Underwater: the part of a person below the surface is drawn faint and blue-tinted under a water layer.
 - Still to do: match the monk to the owner's avatar/banner once those images are uploaded.
+- **The flood only hits the Egyptian army.** The Israelites are never flooded or covered: the surging water, sheets and
+  waterline stay at the far end behind them (front y ≤ ~1055), and the Israelites are drawn in front of it.
+- Daylight look: sunny afternoon (DAY_SKY, sun disc, white clouds, turquoise sea with glitter) — set by the owner.
+- Water recipe (researched): depth gradient (hazy far → deep near), several wave rhythms summed, foam only at crests as
+  thinning clumps, lit face + shadowed trough per wave, sun glitter. See `src/props/Sea.tsx` and `src/props/Flood.tsx`.
+- Voice changed by the owner to `eVbXsk380msCd98VvvmQ` (the earlier voice `zfc8CJQpe8Kqyl0vvCzo` is retired).
