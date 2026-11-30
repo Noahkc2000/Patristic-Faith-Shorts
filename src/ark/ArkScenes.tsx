@@ -59,7 +59,7 @@ export const A1: React.FC<SceneProps> = ({tl, from, start, end}) => {
             const [ax, ay] = pos(u);
             return <Animal key={`${i}${j}`} kind={k.kind} x={ax + j * 18} y={ay + j * 10} s={k.s * (1 - 0.18 * u)} flip t={t} seed={i * 2 + j} opacity={u > 0.9 ? (1 - u) * 10 : 1} />;
           }))}
-          <Person look={NOAH} x={900} y={1830} scale={0.78} flip t={t} seed={2} expressions={[[start - 1, 'neutral'], [tDoor, 'relief']]} poses={[[start - 1, 'idle']]} lookX={-0.7} />
+          <Person look={NOAH} x={175} y={1800} scale={0.78} t={t} seed={2} expressions={[[start - 1, 'peaceful'], [tl.at('two by two'), 'smile']]} poses={[[start - 1, 'idle']]} lookX={0.7} turn={0.4} />
         </Stage>
       </Camera>
     </AbsoluteFill>
@@ -93,9 +93,9 @@ export const A2: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <path d="M 170 1560 L 170 760 Q 540 380 910 760 L 910 1560 Z" fill="url(#a2in)" stroke={INK} strokeWidth={14} />
             <g clipPath="url(#a2door)">
               {[260, 820].map((ax, i) => <Animal key={i} kind="sheep" x={ax} y={1380} s={0.5} t={t} seed={i} walking={false} />)}
-              <Person look={ISRAELITE_WOMAN} x={380} y={1560} scale={0.82} t={t} seed={3} expressions={[[start - 1, 'serious'], [tRose, 'fear']]} poses={[[start - 1, 'praying']]} />
-              <Person look={ISRAELITE_YOUTH} x={550} y={1580} scale={0.78} t={t} seed={4} expressions={[[start - 1, 'serious'], [tRose, 'fear']]} poses={[[start - 1, 'idle']]} />
-              <Person look={NOAH} x={720} y={1560} scale={0.82} t={t} seed={5} expressions={[[start - 1, 'serious'], [tRose, 'awe']]} poses={[[start - 1, 'praying']]} />
+              <Person look={ISRAELITE_WOMAN} x={380} y={1560} scale={0.82} t={t} seed={3} expressions={[[start - 1, 'solemn'], [tShut + 0.3, 'concern']]} lookX={0.3} lookY={-0.2} poses={[[start - 1, 'idle']]} />
+              <Person look={ISRAELITE_YOUTH} x={550} y={1580} scale={0.78} t={t} seed={4} expressions={[[start - 1, 'solemn'], [tShut + 0.5, 'concern']]} lookX={0.4} lookY={-0.2} poses={[[start - 1, 'idle']]} />
+              <Person look={NOAH} x={720} y={1560} scale={0.82} t={t} seed={5} expressions={[[start - 1, 'solemn'], [tShut + 0.2, 'awe']]} lookY={-0.7} poses={[[start - 1, 'idle']]} />
               {/* door leaf swinging shut from the right */}
               <g transform={`translate(${HX} 0) scale(${close} 1) translate(${-HX} 0)`}>
                 <path d="M 170 1560 L 170 760 Q 540 380 910 760 L 910 1560 Z" fill="#7A5230" stroke={INK} strokeWidth={10} />
@@ -154,9 +154,9 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <rect x={-200} y={1420} width={1480} height={700} fill="#C9BBA0" />
             {Array.from({length: 9}).map((_, i) => <line key={i} x1={-200} y1={1440 + i * 70} x2={1280} y2={1440 + i * 70} stroke="#9C8E74" strokeWidth={4} opacity={0.6} />)}
             <ChurchFront x={540} y={1430} s={1.1} glow={0.8 + 0.2 * ramp(t, tChrist - 0.3, tChrist + 0.8)} t={t} />
-            {crowd.map((c, i) => <Person key={i} look={c.look} x={c.x + Math.sin(t * 0.5 + i) * 6} y={c.y - ramp(t, start, tChrist) * 110} scale={c.s} t={t} seed={c.seed} walking={t < tChrist} expressions={[[start - 1, 'neutral'], [tChrist + 0.5, 'relief']]} lookY={-0.3} />)}
+            {crowd.map((c, i) => <Person key={i} look={c.look} x={c.x + Math.sin(t * 0.5 + i) * 6} y={c.y - ramp(t, start, tChrist) * 110} scale={c.s} t={t} seed={c.seed} walking={t < tChrist} expressions={[[start - 1, 'peaceful'], [tChrist + 0.4, 'awe']]} lookY={-0.3} />)}
             <g opacity={ramp(t, tChrist - 0.5, tChrist + 0.7)}>
-              <Person look={CHRIST} x={540} y={1430} scale={0.98} t={t} seed={9} expressions={[[start - 1, 'neutral'], [tChrist + 0.8, 'smile']]} poses={[[start - 1, 'talking']]} />
+              <Person look={CHRIST} x={540} y={1430} scale={0.98} t={t} seed={9} expressions={[[start - 1, 'peaceful'], [tChrist + 0.8, 'smile']]} poses={[[start - 1, 'talking']]} />
             </g>
           </Stage>
         </Camera>
@@ -173,12 +173,9 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <path d="M -200 1500 Q 300 1380 540 1420 Q 800 1360 1280 1480 L 1280 2000 L -200 2000 Z" fill="#2A1E18" />
             <rect x={510} y={620} width={60} height={800} fill="#6B4426" stroke={INK} strokeWidth={8} />
             <rect x={340} y={800} width={400} height={56} fill="#6B4426" stroke={INK} strokeWidth={8} />
-            {/* spear tip enters from the right */}
-            <g transform={`translate(${lin(1000, 640, spear)} ${lin(1080, 880, spear)}) rotate(-160)`} opacity={spear > 0 ? 1 : 0}>
-              <line x1={0} y1={0} x2={420} y2={0} stroke="#5A4630" strokeWidth={14} strokeLinecap="round" />
-              <polygon points="0,-18 -64,0 0,18" fill="#B8BEC4" stroke={INK} strokeWidth={5} />
-            </g>
-            <Streams t={t} o={ramp(t, tBlood - 0.1, tBlood + 0.5)} x={560} y0={870} y1={1960} />
+            {/* soft light rising behind the cross as it is named */}
+            <circle cx={540} cy={830} r={300} fill="url(#cglow)" opacity={0.9 * spear} />
+            <Streams t={t} o={ramp(t, tBlood - 0.1, tBlood + 0.5)} x={540} y0={860} y1={1960} />
           </Stage>
         </Camera>
       </AbsoluteFill>
@@ -204,11 +201,13 @@ export const A4: React.FC<SceneProps> = ({tl, from, start, end}) => {
           <Streams t={t} o={ramp(t, start, start + 0.5) * (1 - ramp(t, tAug + 0.8, tAug + 1.8))} x={540} y0={-40} y1={1300} />
           <Font x={540} y={1330} t={t} rippleStart={start - 1} ripples={1 + 0.4 * ramp(t, tFont, tFont + 1)} />
           {/* the ark floats in the font */}
-          <g transform={`translate(0 ${-lift * 26})`}>
-            <Ark x={540} y={1332 + Math.sin(t * 1.6) * 5} s={0.19} rock={Math.sin(t * 1.1) * 3} doorClose={1} />
+          <defs><clipPath id="a4water"><rect x={-200} y={-400} width={1480} height={1742} /></clipPath></defs>
+          <g clipPath="url(#a4water)">
+            <g transform={`translate(0 ${sink * (1 - lift) * 70 - lift * 26})`}>
+              <Ark x={540} y={1332 + Math.sin(t * 1.6) * 5} s={0.19} rock={Math.sin(t * 1.1) * 3} doorClose={1} />
+            </g>
           </g>
-          {/* the old life goes under */}
-          {sink > 0 && sink < 1 && <ellipse cx={440 + sink * 40} cy={1310 + sink * 40} rx={70 * (1 - sink * 0.6)} ry={26 * (1 - sink * 0.6)} fill="#2A1E30" opacity={0.7 * (1 - sink)} />}
+          {sink > 0.05 && <ellipse cx={540} cy={1340} rx={50 + sink * 60} ry={10 + sink * 6} fill="none" stroke="#E6F6FB" strokeWidth={5} opacity={0.9 * (1 - lift)} />}
           {/* a new life is lifted up */}
           {lift > 0 && (
             <g opacity={lift * (1 - ramp(t, end - 0.4, end))}>
@@ -219,7 +218,7 @@ export const A4: React.FC<SceneProps> = ({tl, from, start, end}) => {
               })}
             </g>
           )}
-          <Person look={AUGUSTINE} x={190} y={1800} scale={0.86} t={t} seed={7} expressions={[[start - 1, 'neutral'], [tNew, 'relief']]} poses={[[start - 1, 'idle'], [tAug, 'pointing']]} lookX={0.6} />
+          <Person look={AUGUSTINE} x={190} y={1800} scale={0.86} t={t} seed={7} expressions={[[start - 1, 'peaceful'], [tNew, 'smile']]} poses={[[start - 1, 'idle'], [tAug, 'pointing']]} lookX={0.6} />
         </Stage>
       </Camera>
     </AbsoluteFill>
@@ -249,11 +248,11 @@ export const A5: React.FC<SceneProps> = ({tl, from, start, end}) => {
               <path d="M 700 1180 L 700 700 Q 790 600 880 700 L 880 1180 Z" fill="#7A5230" stroke={INK} strokeWidth={9} />
               {[740, 790, 840].map((lx) => <line key={lx} x1={lx} y1={1180} x2={lx} y2={680} stroke={INK} strokeOpacity={0.4} strokeWidth={4} />)}
             </g>
-            <Animal kind="wolf" x={790} y={1180} s={0.62} t={t} seed={3} walking={false} opacity={wolf} glow={0.2} />
+            <Animal kind="wolf" x={790} y={1180} s={0.74} flip t={t} seed={3} walking={false} opacity={wolf} />
             <Font x={300} y={1400} t={t} s={0.85} rippleStart={start - 1} />
             <Altar x={930} y={1560} s={1.35} t={t} glow={ramp(t, tFed - 0.2, tFed + 0.8)} />
-            <Person look={BISHOP} x={560} y={1740} scale={0.88} t={t} seed={5} expressions={[[start - 1, 'neutral'], [tLives, 'relief']]} poses={[[start - 1, 'baptize'], [tFed, 'blessing']]} />
-            {[0, 1].map((i) => <Person key={i} look={NEOPHYTE} x={lin(250 + i * 90, 760 + i * 70, ramp(t, tLives - 0.2, tLives + 2.0))} y={1840 + i * 40} scale={0.66} walking={t > tLives - 0.2 && t < tLives + 2.2} t={t} seed={10 + i} expressions={[[start - 1, 'neutral'], [tLives, 'relief']]} lookY={-0.2} />)}
+            <Person look={BISHOP} x={630} y={1740} scale={0.88} t={t} seed={5} expressions={[[start - 1, 'peaceful']]} poses={[[start - 1, 'baptize'], [tFed, 'blessing']]} lookX={t > tWolf ? 0.8 : 0.2} />
+            {[0, 1].map((i) => <Person key={i} look={NEOPHYTE} x={lin(40 + i * 95, 190 + i * 110, ramp(t, tLives - 0.2, tLives + 2.0))} y={1840 + i * 40} scale={0.66} walking={t > tLives - 0.2 && t < tLives + 2.2} t={t} seed={10 + i} expressions={[[start - 1, 'peaceful'], [tLives + 0.3, 'smile'], [tWolf + 0.2, 'concern']]} lookY={-0.2} lookX={t > tWolf ? 0.8 : 0} />)}
           </g>
         </Stage>
       </Camera>
@@ -295,8 +294,8 @@ export const A6: React.FC<SceneProps> = ({tl, from, start, end}) => {
               <Lightning t={t} times={[tStorm + 0.4, tStorm + 1.6]} x={860} />
             </g>
             <Lamp x={140} y={760} t={t} s={1.1} seed={1} />
-            <Person look={NOAH} x={120} y={1700} scale={0.5} t={t} seed={5} expressions={[[start - 1, 'serious'], [tLamb + 0.6, 'relief']]} poses={[[start - 1, 'idle']]} lookX={0.5} />
-            <Person look={ISRAELITE_WOMAN} x={235} y={1720} scale={0.48} t={t} seed={6} expressions={[[start - 1, 'serious'], [tLamb + 0.6, 'relief']]} lookX={0.5} />
+            <Person look={NOAH} x={140} y={1780} scale={0.64} t={t} seed={5} expressions={[[start - 1, 'concern'], [tLamb + 0.3, 'awe'], [tLamb + 1.8, 'smile']]} poses={[[start - 1, 'idle']]} lookX={0.5} />
+            <Person look={ISRAELITE_WOMAN} x={290} y={1795} scale={0.6} t={t} seed={6} expressions={[[start - 1, 'concern'], [tLamb + 0.3, 'awe'], [tLamb + 1.8, 'smile']]} lookX={0.5} />
             <Animal kind="wolf" x={wx} y={1700} s={1.5} flip t={t} seed={2} walking={t < tIn + 1.6} opacity={1 - morph} glow={ramp(t, tLamb, tLamb + 0.8)} />
             <Animal kind="sheep" x={wx} y={1700} s={1.5} flip t={t} seed={2} walking={false} opacity={morph} glow={ramp(t, tLamb + 0.2, tLamb + 1.0) * (1 - ramp(t, tLamb + 1.6, tLamb + 2.4))} />
             {morph > 0 && morph < 1 && <ellipse cx={wx} cy={1710} rx={230 + morph * 60} ry={36} fill="none" stroke="#FFE9A8" strokeWidth={10} opacity={0.8} />}

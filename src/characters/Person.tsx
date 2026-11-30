@@ -8,7 +8,7 @@ import {C} from '../theme';
   Eyebrows + eyelids do most of the acting; mouth only moves while `talking` is true.
 */
 
-export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief';
+export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief' | 'peaceful' | 'concern' | 'solemn';
 /** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
 /** Lets a whole video choose its character style once (face style, head size/shape) without touching every Person. */
 export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]}>({});
@@ -91,6 +91,12 @@ const FACES: Record<Expression, Face> = {
   smile: {bl: [-5, -2, -9], br: [-5, -2, -9], lid: [0.1, 0, 0.03], pupil: 15, m: [24, 10, 0, 0]},
   // relief: brows lift gently in the middle, lids soften, a tiny exhale of a mouth — not a grin
   relief: {bl: [-9, 3, -5], br: [-9, 3, -5], lid: [0.24, -3, 0.01], pupil: 14, m: [19, 5, 0, 0]},
+  // peaceful: the calm default for holy/good characters — level, slightly lifted brows, soft closed smile
+  peaceful: {bl: [-4, -1, -9], br: [-4, -1, -9], lid: [0.14, 0, 0.02], pupil: 15, m: [18, 7, 0, 0]},
+  // concern: worried but trusting — inner brow ends RISE (never drop), mouth gently down; never sinister
+  concern: {bl: [-11, 3, -4], br: [-11, 3, -4], lid: [0.12, -5, 0], pupil: 14, m: [17, -3, 0, 0]},
+  // solemn: reverent seriousness without anger — level brows, still mouth (replaces 'serious' for good characters)
+  solemn: {bl: [-2, 0, -6], br: [-2, 0, -6], lid: [0.18, 0, 0], pupil: 15, m: [18, 0, 0, 0]},
   surprised: {bl: [-18, -12, -13], br: [-18, -12, -13], lid: [0.02, 0, 0], pupil: 12, m: [13, 0, 16, 0]},
   awe: {bl: [-14, -8, -12], br: [-14, -8, -12], lid: [0.04, 0, 0.08], pupil: 13, m: [12, 3, 9, 0]},
   serious: {bl: [5, -5, -4], br: [5, -5, -4], lid: [0.2, 5, 0], pupil: 14, m: [20, 0, 0, 0]},

@@ -249,6 +249,11 @@ Add a new line each time I correct something, with the date:
 * [2026-11-29] Add the St. Gregory design (halo, vestments, fitting beard) to many Church Fathers; colours may differ per saint but the beard and robe must suit each saint.
 * [2026-11-29] Overall look moves toward the reference videos: warm paper tint, hand-drawn line wobble ("boil", ~10 fps) over the scenes, hand-lettered text. Painterly AI-art quality needs AI images; the code route gives a simpler, consistent version.
 * [2026-11-29] Never draw halos on anyone's head (saints, Christ, anyone). `SHOW_HALOS` is false in `src/characters/Person.tsx`.
+* [2026-11-30] Facial expressions must match the moment — never sinister or "plotting". For good/holy characters the INNER ends of the eyebrows must never drop below level (that reads as scheming/angry). Do NOT use `serious`, `angry`, `determined` or `fear` on them; use:
+  `peaceful` (calm default), `solemn` (reverent seriousness), `concern` (worried but trusting — inner brows RISE), `awe` (wonder), `smile` (slight), `relief`.
+  Don't smile during solemn or judgment moments (e.g. the door shutting before the flood). Avoid the `praying` pose in wide shots (reads as folded/crossed arms); arms at the sides (`idle`) instead.
+  Before rendering, crop full-size close-ups of every face at each expression change and check them against what is happening in the story.
+* [2026-11-30] Staging: characters never block the action (e.g. Noah stands beside the ramp, not in front of it); people never walk through each other; important animals/props are large enough to read; no symbolic action that looks odd (e.g. a spear stabbing an empty cross).
 * [YYYY-MM-DD] [the rule]
 
 
