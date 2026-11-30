@@ -8,3 +8,4 @@ __pycache__/
 # Owner-supplied clips and voice files (kept out of the public repo)
 public/clips/
 chatgpt_clips/
+chatgpt_clips2/
