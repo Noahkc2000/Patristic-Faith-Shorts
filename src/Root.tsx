@@ -4,6 +4,7 @@ import './fonts';
 import {CharacterSheet} from './CharacterSheet';
 import {FathersSheet} from './FathersSheet';
 import {ClipsEdit, clipsEditDuration} from './ClipsEdit';
+import {ArkEdit, arkEditDuration} from './ArkEdit';
 import {MonkStudy} from './experiments/MonkStudy';
 import {Episode1, episode1Duration} from './Episode1';
 import {FPS, H, W} from './theme';
@@ -14,6 +15,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={150} fps={FPS} width={W} height={H} />
     <Composition id="FathersSheet" component={FathersSheet} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="ClipsEdit" component={ClipsEdit} durationInFrames={clipsEditDuration} fps={FPS} width={W} height={H} />
+    <Composition id="ArkEdit" component={ArkEdit} durationInFrames={arkEditDuration} fps={FPS} width={W} height={H} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>
 );
