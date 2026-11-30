@@ -9,6 +9,9 @@ import {C} from '../theme';
 */
 
 export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief';
+/** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
+export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond';
+export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
   | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
   | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing';
@@ -57,6 +60,7 @@ export type PersonProps = {
   hideBelow?: boolean; // skip legs/feet (when standing in a chariot/water)
   extra?: (hands: {l: Pt; r: Pt}) => React.ReactNode; // draw items in hands
   opacity?: number;
+  faceStyle?: FaceStyle;
   expressions?: [number, Expression][]; // timed changes, each eases in over ~0.9 s
   poses?: [number, Pose][]; // timed pose changes, arms ease over ~0.6 s
 };
@@ -197,6 +201,7 @@ export const Person: React.FC<PersonProps> = ({
   opacity = 1,
   expressions,
   poses,
+  faceStyle = DEFAULT_FACE_STYLE,
 }) => {
   const uid = useId().replace(/:/g, '');
   const ex = trackAt(expressions ?? [[-1e9, expression]], t, 0.9);
@@ -354,6 +359,46 @@ export const Person: React.FC<PersonProps> = ({
   };
 
   const eye = (cx: number, side: number) => {
+    if (faceStyle !== 'classic') {
+      const ex = side * 50;
+      const cy2 = HY + 2;
+      const k = 1 + (15 - F.pupil) * 0.03; // eyes widen slightly when surprised
+      const bs = 1 - blink * 0.92; // blink squashes the eye
+      const px2 = ex + lookX * 5;
+      const py2 = cy2 + lookY * 4;
+      if (faceStyle === 'dots') {
+        return (
+          <g key={side} transform={`translate(${px2} ${py2}) scale(${k} ${k * bs})`}>
+            <ellipse cx={0} cy={0} rx={11} ry={15} fill={INK} />
+            <circle cx={3.5} cy={-5} r={4} fill="#fff" />
+          </g>
+        );
+      }
+      if (faceStyle === 'storybook') {
+        return (
+          <g key={side} transform={`translate(${px2} ${py2}) scale(${k} ${k * bs})`}>
+            <ellipse cx={0} cy={0} rx={17} ry={21} fill="#2A1A12" />
+            <circle cx={5} cy={-7} r={6.5} fill="#fff" />
+            <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />
+          </g>
+        );
+      }
+      const w = 34;
+      const hh = 17 * (1 - blink * 0.92) * (1 - F.lid[0] * 0.5) * k;
+      const shape = `M ${ex - w} ${cy2} Q ${ex} ${cy2 - hh * 1.6} ${ex + w} ${cy2} Q ${ex} ${cy2 + hh * 1.2} ${ex - w} ${cy2} Z`;
+      return (
+        <g key={side}>
+          <clipPath id={`${uid}al${side}`}><path d={shape} /></clipPath>
+          <path d={shape} fill="#FFFDF7" />
+          <g clipPath={`url(#${uid}al${side})`}>
+            <circle cx={px2} cy={py2} r={14} fill="#3A2416" />
+            <circle cx={px2 + 4} cy={py2 - 4} r={4} fill="#fff" />
+          </g>
+          <path d={shape} fill="none" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <path d={`M ${ex - w - 2} ${cy2 + 1} Q ${ex} ${cy2 - hh * 1.7} ${ex + w + 2} ${cy2 + 1}`} fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+        </g>
+      );
+    }
     const cy = HY - 4;
     const rx = 31;
     const ry = 38 + Math.max(0, 15 - F.pupil) * 1.2;
@@ -399,19 +444,24 @@ export const Person: React.FC<PersonProps> = ({
   };
 
   const brow = (side: number, b: number[]) => {
-    const by = HY - 66;
-    const ix = side * 16;
-    const ox = side * 80;
-    const iy = by + b[0] + browTalk;
-    const oy = by + b[1] + browTalk * 0.6;
+    const soft = faceStyle !== 'classic';
+    const by = soft ? HY - 52 : HY - 66;
+    const ix = soft ? side * 22 : side * 16;
+    const ox = soft ? side * 76 : side * 80;
+    const sc = soft ? 0.75 : 1;
+    const iy = by + b[0] * sc + browTalk;
+    const oy = by + b[1] * sc + browTalk * 0.6;
     const mx = (ix + ox) / 2;
-    const my = (iy + oy) / 2 + b[2];
-    return <path key={side} d={`M ${ix} ${iy} Q ${mx} ${my} ${ox} ${oy}`} fill="none" stroke={look.beard !== 'none' && look.beardColor ? shadeBrow(look) : INK} strokeWidth={15} strokeLinecap="round" />;
+    const my = (iy + oy) / 2 + b[2] * sc;
+    return <path key={side} d={`M ${ix} ${iy} Q ${mx} ${my} ${ox} ${oy}`} fill="none" stroke={look.beard !== 'none' && look.beardColor ? shadeBrow(look) : INK} strokeWidth={faceStyle === 'classic' ? 15 : 10} strokeLinecap="round" />;
   };
 
   const mouth = () => {
-    const [w, curve, open0, dx] = F.m;
-    const my = HY + 78;
+    const soft = faceStyle !== 'classic';
+    const [w0, curve0, open0, dx] = F.m;
+    const w = soft ? w0 * 0.85 : w0;
+    const curve = soft ? curve0 + 5 : curve0;
+    const my = soft ? HY + 76 : HY + 78;
     const open = open0 + mouthOpen * 20; // talking opens it a little
     if (open > 3) {
       const ww = Math.max(w * 0.85, 12);
@@ -421,7 +471,7 @@ export const Person: React.FC<PersonProps> = ({
         </g>
       );
     }
-    return <path d={`M ${dx - w} ${my + 2 - curve * 0.25} Q ${dx} ${my + 2 + curve} ${dx + w} ${my + 2 - curve * 0.25}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />;
+    return <path d={`M ${dx - w} ${my + 2 - curve * 0.25} Q ${dx} ${my + 2 + curve} ${dx + w} ${my + 2 - curve * 0.25}`} fill="none" stroke={INK} strokeWidth={soft ? 9 : 8} strokeLinecap="round" />;
   };
 
   const beard = () => {
@@ -597,14 +647,18 @@ export const Person: React.FC<PersonProps> = ({
           {hairFront()}
           {beard()}
           {/* cheeks */}
-          <ellipse cx={-70} cy={HY + 40} rx={18} ry={10} fill="#E58C76" opacity={0.35} />
-          <ellipse cx={70} cy={HY + 40} rx={18} ry={10} fill="#E58C76" opacity={0.35} />
+          <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : 0.5} />
+          <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : 0.5} />
           {mouth()}
-          {mustache()}
+          {faceStyle === 'classic' && mustache()}
           {eye(-46, -1)}
           {eye(46, 1)}
           {/* nose */}
-          <path d={`M 4 ${HY + 18} Q 18 ${HY + 40} 2 ${HY + 46}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeOpacity={0.7} />
+          {faceStyle === 'classic' ? (
+            <path d={`M 4 ${HY + 18} Q 18 ${HY + 40} 2 ${HY + 46}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeOpacity={0.7} />
+          ) : (
+            <ellipse cx={0} cy={HY + 32} rx={9} ry={7} fill={look.skinShade} opacity={0.9} />
+          )}
           {brow(-1, F.bl)}
           {brow(1, F.br)}
           {headwear()}
