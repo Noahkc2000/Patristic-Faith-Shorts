@@ -274,3 +274,25 @@ Add a new line each time I correct something, with the date:
 - Owner likes the cartoon animals and the animation style; keep them.
 - Quiet ambient music (code-generated, `tools/make_music.py`) under the voice is approved; voice must stay clearly on top.
 - Captions: never cover faces; hand-lettered phrases at top (≈150 px), size 92, max ~26 characters / 5 words per phrase.
+
+
+# PERIOD ACCURACY NOTES (researched 2026-11-30; sources are general overviews, so verify before publishing)
+- **Bishops (4th c.):** linen tunic base; the paenula/phelonion cloak; the omophorion is the earliest distinctive bishop's
+  vestment (Eastern bishops, 4th c.). I found NO reliable date for the polystavrion (crossed-pattern phelonion) — it is an
+  icon convention, probably later. Use `BISHOP_HIST` (plain phelonion) for historical scenes, `BISHOP_ICON` for icon style.
+- **Everyday dress (Late Roman East):** the tunic is the main garment of nearly everyone; clavi (stripes) on tunics; pallium/
+  paenula cloaks; women wear long tunics with a mantle (palla) — my search found nothing specific on women's head coverings.
+- **Old Testament people:** evidence is scarce (textiles rarely survive). Wool, linen and goat hair; cloak pins; dress close to
+  neighbouring Canaanite/Egyptian art. Keep Israelites simple: undyed/earthy wool tunic, striped mantle, rope belt, headcloth.
+- **Beards:** Church Fathers praised beards as manly; Apostolic Constitutions (late 4th c.) forbids shaving. Constantine is
+  often said to be clean-shaven (popular sources, uncertain). Christ was often beardless in the earliest art, bearded later.
+  I found nothing specific on Basil's or Gregory's beards — follow icon convention (see Church Fathers list).
+- **Desert Fathers (Egypt):** sleeveless/short linen tunic, sheepskin melote on one shoulder, hood, belt, staff.
+- **Rig controls added** (`src/characters/Person.tsx`): `faceStyle` (classic | dots | storybook | almond), `headScale`,
+  `headStretch`, `turn` (face toward a side), beard styles (trimmed/short/medium/long/pointed/forked) with strands and
+  highlights, thumbs on hands, an elbow-reach limit so arms cannot fold into zigzags.
+- **Known limits:** `turn` only slides the face features (not a true 3/4 view). Some poses (carry, armsUp, tambourine) still
+  bring a hand across the face/beard — avoid those on bearded characters or check the frame. Preview sheets: compositions
+  `HeadShapes`, `BeardSheet`, `CostumeSheet`, `PoseTest`, `TurnTest`, `FaceStyles`.
+- **Direction rule:** a character walking or pointing toward something faces it (`flip`), looks at what they speak to
+  (`lookX`), and arms only reach toward the front or sides — never behind the back or through the body.

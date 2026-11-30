@@ -25,7 +25,7 @@ export type Look = {
   sleeveColor?: string;
   hair?: string;
   hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long';
-  beard?: 'none' | 'short' | 'medium' | 'long';
+  beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked';
   beardColor?: string;
   head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band';
   headColor?: string;
@@ -35,6 +35,8 @@ export type Look = {
   stripes?: string; // vertical robe stripes colour
   bishop?: boolean; // phelonion + omophorion (4th-c. Byzantine bishop)
   phelonion?: string;
+  bishopPattern?: 'polystavrion' | 'plain'; // 4th–5th c. bishops: plain phelonion; icons show the crossed (polystavrion) pattern
+  melote?: string; // sheepskin cape (Desert Fathers)
   kilt?: boolean; // Egyptian soldier: bare chest + white linen kilt
   collar?: string; // Egyptian broad collar
   chlamys?: string; // emperor's cloak
@@ -61,6 +63,9 @@ export type PersonProps = {
   extra?: (hands: {l: Pt; r: Pt}) => React.ReactNode; // draw items in hands
   opacity?: number;
   faceStyle?: FaceStyle;
+  headScale?: number; // default 1.3 (big round heads); ~1.05 = more realistic proportions
+  headStretch?: [number, number]; // [width, height] multipliers: oval/egg/wide heads
+  turn?: number; // -1..1: turns the face toward left/right (3/4-view feel)
   expressions?: [number, Expression][]; // timed changes, each eases in over ~0.9 s
   poses?: [number, Pose][]; // timed pose changes, arms ease over ~0.6 s
 };
@@ -75,7 +80,6 @@ const L2 = 92;
 // Owner request (2026-11-29): no halos on anyone. Flip to true only if the owner asks for halos again.
 const SHOW_HALOS = false;
 const HEAD_SCALE = 1.3; // big round heads
-const headT = `translate(0 -420) scale(${HEAD_SCALE}) translate(0 420)`;
 
 // expression -> brows [innerDy, outerDy, arch] (negative = up), lids [top, angle, bottom],
 // mouth [halfWidth, curve(+smile/-frown), open, sideShift]. Kept gentle so changes read as natural.
@@ -115,7 +119,7 @@ function ik(S: Pt, T: Pt, side: number): {E: Pt; H: Pt} {
   const dy = T[1] - S[1];
   const d = Math.hypot(dx, dy);
   const maxD = L1 + L2 - 0.5;
-  const minD = Math.abs(L1 - L2) + 1;
+  const minD = Math.max(Math.abs(L1 - L2) + 1, 0.66 * (L1 + L2)); // elbow can't fold into a sharp zigzag
   const dc = Math.min(Math.max(d, minD), maxD);
   const ux = dx / (d || 1);
   const uy = dy / (d || 1);
@@ -202,7 +206,12 @@ export const Person: React.FC<PersonProps> = ({
   expressions,
   poses,
   faceStyle = DEFAULT_FACE_STYLE,
+  headScale = HEAD_SCALE,
+  headStretch = [1, 1],
+  turn = 0,
 }) => {
+  const headT = `translate(0 -420) scale(${headScale}) translate(0 420)`;
+  const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
   const uid = useId().replace(/:/g, '');
   const ex = trackAt(expressions ?? [[-1e9, expression]], t, 0.9);
   const F = blendFace(FACES[ex.prev], FACES[ex.cur], ex.p);
@@ -293,6 +302,12 @@ export const Person: React.FC<PersonProps> = ({
           {look.belt && <rect x={-200} y={-262} width={400} height={22} fill={look.belt} stroke={INK} strokeWidth={5} />}
         </g>
         {look.bishop && bishopVestments()}
+        {look.melote && (
+          <g>
+            <path d="M -92 -432 Q -152 -380 -150 -230 Q -118 -206 -84 -236 Q -66 -330 -30 -424 Z" fill={look.melote} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            {[-300, -270, -240].map((cy, i) => <path key={cy} d={`M ${-140 + i * 8} ${cy} q 12 -14 26 0 q 12 -14 26 0`} fill="none" stroke={INK} strokeOpacity={0.35} strokeWidth={4} strokeLinecap="round" />)}
+          </g>
+        )}
         {look.chlamys && (
           <g>
             <path d="M -88 -432 Q -150 -300 -146 -60 L -100 -50 Q -110 -300 -40 -420 Z" fill={look.chlamys} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
@@ -315,8 +330,8 @@ export const Person: React.FC<PersonProps> = ({
         </clipPath>
         <path d={phPath} fill={ph} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
         <g clipPath={`url(#${uid}ph)`}>
-          {/* polystavrion: small crosses on the phelonion */}
-          {[-120, -60, 0, 60, 120].flatMap((cx, i) =>
+          {/* polystavrion: small crosses on the phelonion (icon convention; later than the 4th c.) */}
+          {look.bishopPattern !== 'plain' && [-120, -60, 0, 60, 120].flatMap((cx, i) =>
             [-360, -280, -200].map((cy, j) => (
               <g key={`${i}-${j}`} transform={`translate(${cx + (j % 2) * 30} ${cy})`} opacity={0.75}>
                 <rect x={-3} y={-12} width={6} height={24} fill={INK} />
@@ -477,16 +492,32 @@ export const Person: React.FC<PersonProps> = ({
   const beard = () => {
     if (!look.beard || look.beard === 'none') return null;
     const bc = look.beardColor ?? '#3a2a1e';
-    const bottom = look.beard === 'long' ? -255 : look.beard === 'medium' ? -330 : -405;
-    const tipW = look.beard === 'long' ? 40 : look.beard === 'medium' ? 22 : 60;
-    const d = `M -116 -500 C -128 ${(-500 + bottom) / 2 - 10}, ${-tipW - 40} ${bottom + 10}, 0 ${bottom} C ${tipW + 40} ${bottom + 10}, 128 ${(-500 + bottom) / 2 - 10}, 116 -500 C 84 -450, 44 -436, 0 -438 C -44 -436, -84 -450, -116 -500 Z`;
+    const hi = mixHex(bc, '#FFFFFF', 0.38);
+    const lo = mixHex(bc, '#000000', 0.3);
+    const st = look.beard;
+    // jaw-hugging shapes that start at the sideburns, leave the mouth clear, and end in a natural taper
+    const bottom = {trimmed: -452, short: -400, medium: -335, long: -262, pointed: -240, forked: -290}[st];
+    const tipW = {trimmed: 90, short: 62, medium: 34, long: 34, pointed: 6, forked: 20}[st];
+    const w = {trimmed: 118, short: 114, medium: 100, long: 90, pointed: 86, forked: 90}[st];
+    const mid = (-452 + bottom) / 2;
+    const left = `M -120 -528 C -128 -490, -${w} ${mid - 20}, -${w * 0.82} ${mid + 8} C -${w * 0.62} ${bottom - 24}, -${tipW + 10} ${bottom + 8}, `;
+    const bottomPart = st === 'forked'
+      ? `${-tipW} ${bottom} L ${-tipW * 0.2} ${bottom - 40} L ${tipW * 0.2} ${bottom - 40} L ${tipW} ${bottom} `
+      : `0 ${bottom} `;
+    const right = `C ${tipW + 10} ${bottom + 8}, ${w * 0.62} ${bottom - 24}, ${w * 0.82} ${mid + 8} C ${w} ${mid - 20}, 128 -490, 120 -528 C 96 -470, 50 -452, 0 -454 C -50 -452, -96 -470, -120 -528 Z`;
+    const d = left + bottomPart + right;
+    const strands = st === 'trimmed' ? [] : [-58, -28, 0, 28, 58];
     return (
       <g>
-        <path d={d} fill={bc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
-        {look.beard !== 'short' &&
-          [-50, -18, 18, 50].map((bx) => (
-            <path key={bx} d={`M ${bx} -430 Q ${bx * 1.2} ${(-430 + bottom) / 2} ${bx * 0.5} ${bottom + 30}`} fill="none" stroke={INK} strokeOpacity={0.22} strokeWidth={5} strokeLinecap="round" />
+        <clipPath id={`${uid}bd`}><path d={d} /></clipPath>
+        <path d={d} fill={bc} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <g clipPath={`url(#${uid}bd)`}>
+          <rect x={30} y={-540} width={120} height={300} fill={lo} opacity={0.35} />
+          {strands.map((bx, i) => (
+            <path key={bx} d={`M ${bx * 1.3} -450 Q ${bx * 1.25} ${(-450 + bottom) / 2} ${bx * 0.45} ${bottom + 14}`} fill="none" stroke={i % 2 ? hi : lo} strokeOpacity={i % 2 ? 0.7 : 0.45} strokeWidth={i % 2 ? 5 : 4} strokeLinecap="round" />
           ))}
+          {st !== 'trimmed' && st !== 'short' && <path d={`M -70 -470 Q -88 ${mid} -52 ${bottom - 30}`} fill="none" stroke={hi} strokeOpacity={0.55} strokeWidth={7} strokeLinecap="round" />}
+        </g>
       </g>
     );
   };
@@ -494,11 +525,12 @@ export const Person: React.FC<PersonProps> = ({
   const mustache = () => {
     if (!look.beard || look.beard === 'none') return null;
     const bc = look.beardColor ?? '#3a2a1e';
-    const my = HY + 70;
+    const my = HY + 66;
+    const k = faceStyle === 'classic' ? 1 : 0.9;
     return (
-      <g fill={bc} stroke={INK} strokeWidth={5} strokeLinejoin="round">
-        <path d={`M -2 ${my - 6} Q -30 ${my - 22} -58 ${my + 4} Q -30 ${my - 2} -2 ${my + 4} Z`} />
-        <path d={`M 2 ${my - 6} Q 30 ${my - 22} 58 ${my + 4} Q 30 ${my - 2} 2 ${my + 4} Z`} />
+      <g fill={bc} stroke={INK} strokeWidth={5} strokeLinejoin="round" transform={`translate(0 ${my}) scale(${k}) translate(0 ${-my})`}>
+        <path d={`M -2 ${my - 8} C -22 ${my - 26}, -54 ${my - 16}, -66 ${my + 8} C -46 ${my - 2}, -22 ${my + 2}, -2 ${my + 4} Z`} />
+        <path d={`M 2 ${my - 8} C 22 ${my - 26}, 54 ${my - 16}, 66 ${my + 8} C 46 ${my - 2}, 22 ${my + 2}, 2 ${my + 4} Z`} />
       </g>
     );
   };
@@ -601,6 +633,7 @@ export const Person: React.FC<PersonProps> = ({
             <line x1={hx} y1={hy} x2={hx + (fx / fl) * 40} y2={hy + (fy / fl) * 40} stroke={look.skin} strokeWidth={10} strokeLinecap="round" />
           </g>
         ) : null}
+        <ellipse cx={hx - side * 21} cy={hy + 8} rx={10} ry={16} fill={look.skin} stroke={INK} strokeWidth={6} transform={`rotate(${side * 24} ${hx - side * 21} ${hy + 8})`} />
         <circle cx={hx} cy={hy} r={26} fill={look.skin} stroke={INK} strokeWidth={7} />
       </g>
     );
@@ -636,7 +669,7 @@ export const Person: React.FC<PersonProps> = ({
         </g>
         {feet()}
         <g transform={`scale(1 ${breathScale})`}>{body()}</g>
-        <g transform={`translate(0 ${-breath * 2}) ${headT}`}>
+        <g transform={`translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
           {/* head */}
           <circle cx={0} cy={HY} r={HR} fill={look.skin} stroke={INK} strokeWidth={OUT} />
           <clipPath id={`${uid}head`}>
@@ -645,12 +678,13 @@ export const Person: React.FC<PersonProps> = ({
           <path d={`M 60 ${HY - 108} A ${HR} ${HR} 0 0 1 60 ${HY + 110} Q 112 ${HY} 60 ${HY - 108} Z`} fill={look.skinShade} clipPath={`url(#${uid}head)`} />
           <circle cx={0} cy={HY} r={HR} fill="none" stroke={INK} strokeWidth={OUT} />
           {hairFront()}
-          {beard()}
+          <g transform={`translate(${turn * 8} 0)`}>{beard()}</g>
+          <g transform={`translate(${turn * 26} 0) scale(${1 - 0.1 * Math.abs(turn)} 1)`}>
           {/* cheeks */}
           <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : 0.5} />
           <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : 0.5} />
           {mouth()}
-          {faceStyle === 'classic' && mustache()}
+          {mustache()}
           {eye(-46, -1)}
           {eye(46, 1)}
           {/* nose */}
@@ -661,6 +695,7 @@ export const Person: React.FC<PersonProps> = ({
           )}
           {brow(-1, F.bl)}
           {brow(1, F.br)}
+          </g>
           {headwear()}
         </g>
         {arm(armL, SL, -1)}
@@ -671,6 +706,14 @@ export const Person: React.FC<PersonProps> = ({
     </g>
   );
 };
+
+function mixHex(a: string, b: string, p: number) {
+  const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+  const c = (v: number) => [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  const [r1, g1, b1] = c(pa), [r2, g2, b2] = c(pb);
+  const h = (x: number) => Math.round(x).toString(16).padStart(2, '0');
+  return `#${h(r1 + (r2 - r1) * p)}${h(g1 + (g2 - g1) * p)}${h(b1 + (b2 - b1) * p)}`;
+}
 
 function shadeBrow(look: Look) {
   // grey-bearded elders get grey brows with an ink core

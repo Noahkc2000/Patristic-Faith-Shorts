@@ -133,3 +133,32 @@ export const CHRIST: Look = {
 /** St. Augustine of Hippo: dark short beard, bishop's vestments (cream phelonion over maroon). */
 export const AUGUSTINE: Look = {...GREGORY, robe: '#7A1F1F', robeShade: '#5A1616', phelonion: '#E9DFC8',
   beard: 'medium', beardColor: '#3A2A1E', hair: '#3A2A1E', hairStyle: 'baldSides'};
+
+// ---- Period-accurate looks (researched: see CLAUDE.md "Period accuracy") ----
+/** Bronze-Age patriarch (Noah, Abraham…): undyed wool tunic, striped mantle, belt of rope, headcloth held by a cord. */
+export const PATRIARCH: Look = {
+  skin: '#D6A074', skinShade: '#B98456', robe: '#D8C8A0', robeShade: '#B8A67E', stripes: '#8A5A36', belt: '#6B4A2B', sleeves: 'normal',
+  beard: 'long', beardColor: '#8A7C6A', head: 'headcloth', headColor: '#EFE3C8', headShade: '#D2C29E', headBand: '#3A2A1C',
+};
+/** 4th-century layman (Roman East): cream linen tunic with two dark-red clavi stripes, rope belt, short hair, trimmed beard. */
+export const LAYMAN_4C: Look = {
+  skin: '#D9A577', skinShade: '#BC8758', robe: '#EFE6D2', robeShade: '#D6C9AC', stripes: '#7A1F1F', belt: '#6B4A2B', sleeves: 'normal',
+  beard: 'trimmed', beardColor: '#3A2A1E', hair: '#3A2A1E', hairStyle: 'short',
+};
+/** 4th-century woman: long tunic with a palla (mantle) drawn over the head. */
+export const WOMAN_4C: Look = {
+  skin: '#E2B184', skinShade: '#C79466', robe: '#5E7A6A', robeShade: '#465F51', belt: '#8A6A3A', sleeves: 'normal',
+  head: 'mantle', headColor: '#E9DFC8', headShade: '#CBBF9F', beard: 'none',
+};
+/** Bishop, historically careful (4th–5th c.): white linen tunic, PLAIN phelonion, white omophorion with crosses. */
+export const BISHOP_HIST: Look = {
+  ...GREGORY, robe: '#F4EFE4', robeShade: '#DDD5C2', phelonion: '#7A1F1F', bishopPattern: 'plain',
+  beard: 'medium', beardColor: '#B8B0A4', hair: '#B8B0A4', hairStyle: 'baldSides', halo: false,
+};
+/** Bishop as shown in icons (crossed polystavrion pattern) — what many Orthodox viewers expect. */
+export const BISHOP_ICON: Look = {...GREGORY, beard: 'medium', beardColor: '#D8D3CB', halo: false};
+/** Desert Father (Egypt, 4th c.): undyed linen tunic, sheepskin melote on one shoulder, hood, rope belt. */
+export const DESERT_FATHER: Look = {
+  skin: '#C99A6E', skinShade: '#AE7F55', robe: '#D9CBB0', robeShade: '#B8A98A', belt: '#6B4A2B', sleeves: 'normal',
+  melote: '#8A6A3C', head: 'headcloth', headColor: '#CDBB98', headShade: '#AE9C78', beard: 'long', beardColor: '#D8D3CB',
+};

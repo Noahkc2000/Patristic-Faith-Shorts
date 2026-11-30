@@ -7,6 +7,7 @@ import {ClipsEdit, clipsEditDuration} from './ClipsEdit';
 import {ArkEdit, arkEditDuration} from './ArkEdit';
 import {ArkCode, arkCodeDuration} from './ark/ArkCode';
 import {FaceStyles} from './FaceStyles';
+import {BeardSheet, CostumeSheet, HeadShapes, PoseTest, TurnTest} from './StyleLab';
 import {MonkStudy} from './experiments/MonkStudy';
 import {Episode1, episode1Duration} from './Episode1';
 import {FPS, H, W} from './theme';
@@ -20,6 +21,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ArkEdit" component={ArkEdit} durationInFrames={arkEditDuration} fps={FPS} width={W} height={H} />
     <Composition id="ArkCode" component={ArkCode} durationInFrames={arkCodeDuration} fps={FPS} width={W} height={H} />
     <Composition id="FaceStyles" component={FaceStyles} durationInFrames={60} fps={FPS} width={W} height={H} />
+    <Composition id="HeadShapes" component={HeadShapes} durationInFrames={60} fps={FPS} width={W} height={H} />
+    <Composition id="BeardSheet" component={BeardSheet} durationInFrames={60} fps={FPS} width={W} height={H} />
+    <Composition id="CostumeSheet" component={CostumeSheet} durationInFrames={60} fps={FPS} width={W} height={H} />
+    <Composition id="PoseTest" component={PoseTest} durationInFrames={60} fps={FPS} width={W} height={H} />
+    <Composition id="TurnTest" component={TurnTest} durationInFrames={60} fps={FPS} width={W} height={H} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>
 );
