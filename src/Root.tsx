@@ -8,6 +8,7 @@ import {ArkEdit, arkEditDuration} from './ArkEdit';
 import {ArkCode, arkCodeDuration} from './ark/ArkCode';
 import {FaceStyles} from './FaceStyles';
 import {SignatureLooks} from './SignatureLooks';
+import {EyeOptions} from './EyeOptions';
 import {BeardSheet, CostumeSheet, HeadShapes, PoseTest, TurnTest} from './StyleLab';
 import {MonkStudy} from './experiments/MonkStudy';
 import {Episode1, episode1Duration} from './Episode1';
@@ -28,6 +29,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PoseTest" component={PoseTest} durationInFrames={60} fps={FPS} width={W} height={H} />
     <Composition id="TurnTest" component={TurnTest} durationInFrames={60} fps={FPS} width={W} height={H} />
     <Composition id="SignatureLooks" component={SignatureLooks} durationInFrames={60} fps={FPS} width={W} height={H} />
+    <Composition id="EyeOptions" component={EyeOptions} durationInFrames={60} fps={FPS} width={W} height={H} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>
 );

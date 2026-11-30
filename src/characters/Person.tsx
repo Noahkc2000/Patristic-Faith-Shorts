@@ -12,7 +12,7 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
 /** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
 /** Lets a whole video choose its character style once (face style, head size/shape) without touching every Person. */
 export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]}>({});
-export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond';
+export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
   | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
@@ -409,6 +409,57 @@ export const Person: React.FC<PersonProps> = ({
           <g key={side} transform={`translate(${px2} ${py2}) scale(${k} ${k * bs})`}>
             <ellipse cx={0} cy={0} rx={11} ry={15} fill={INK} />
             <circle cx={3.5} cy={-5} r={4} fill="#fff" />
+          </g>
+        );
+      }
+      const IRIS = '#6B3F1F';
+      if (faceStyle === 'iris') {
+        // storybook shape, but with a warm brown iris around a dark pupil (less "doll-like")
+        return (
+          <g key={side} transform={`translate(${px2} ${py2}) scale(${k} ${k * bs})`}>
+            <ellipse cx={0} cy={0} rx={17} ry={21} fill={IRIS} stroke="#2A1A12" strokeWidth={3} />
+            <ellipse cx={0} cy={1} rx={9} ry={11.5} fill="#160C07" />
+            <circle cx={5} cy={-7} r={5.5} fill="#fff" />
+            <circle cx={-6} cy={8} r={2.4} fill="#fff" opacity={0.7} />
+          </g>
+        );
+      }
+      if (faceStyle === 'lidded') {
+        // same iris eye with a soft upper eyelid resting over the top — calm and natural; lids carry expression
+        const rx = 17 * k, ry = 21 * k;
+        const lid = Math.min(1, 0.15 + F.lid[0] * 0.7 + blink * 0.9);
+        const ang = F.lid[1] * -side * 0.7;
+        const ly = cy2 - ry + lid * ry * 2;
+        return (
+          <g key={side}>
+            <clipPath id={`${uid}ld${side}`}><ellipse cx={ex} cy={cy2} rx={rx} ry={ry} /></clipPath>
+            <g clipPath={`url(#${uid}ld${side})`}>
+              <ellipse cx={ex} cy={cy2} rx={rx} ry={ry} fill={IRIS} />
+              <ellipse cx={px2} cy={py2 + 2} rx={9 * k} ry={11 * k} fill="#160C07" />
+              <circle cx={px2 + 5} cy={py2 - 2} r={5} fill="#fff" />
+              <rect x={ex - 40} y={cy2 - ry - 40} width={80} height={40 + lid * ry * 2} fill={look.skin} transform={`rotate(${ang} ${ex} ${cy2})`} />
+            </g>
+            <ellipse cx={ex} cy={cy2} rx={rx} ry={ry} fill="none" stroke="#2A1A12" strokeWidth={3} />
+            <path d={`M ${ex - rx - 4} ${ly + 2} Q ${ex} ${ly - 5} ${ex + rx + 4} ${ly + 2}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" transform={`rotate(${ang} ${ex} ${cy2})`} />
+          </g>
+        );
+      }
+      if (faceStyle === 'soft') {
+        // a small almond eye: a little white, a big brown iris that fills its height, a lid line and crease — the most realistic
+        const w = 28;
+        const hh = 15 * (1 - blink * 0.92) * (1 - F.lid[0] * 0.45) * k;
+        const shape = `M ${ex - w} ${cy2 + 2} Q ${ex - 4} ${cy2 - hh * 1.7} ${ex + w} ${cy2} Q ${ex + 2} ${cy2 + hh * 1.25} ${ex - w} ${cy2 + 2} Z`;
+        return (
+          <g key={side}>
+            <clipPath id={`${uid}sf${side}`}><path d={shape} /></clipPath>
+            <path d={shape} fill="#FBF6EC" />
+            <g clipPath={`url(#${uid}sf${side})`}>
+              <circle cx={px2} cy={py2 + 1} r={14.5} fill={IRIS} />
+              <circle cx={px2} cy={py2 + 1} r={7.5} fill="#160C07" />
+              <circle cx={px2 + 4.5} cy={py2 - 4} r={4} fill="#fff" />
+              <path d={`M ${ex - w} ${cy2 - 30} H ${ex + w} V ${cy2 - hh * 1.2} Q ${ex} ${cy2 - hh * 1.9} ${ex - w} ${cy2 - hh * 1.2} Z`} fill="#000" opacity={0.12} />
+            </g>
+            <path d={`M ${ex - w - 3} ${cy2 + 3} Q ${ex - 4} ${cy2 - hh * 1.8} ${ex + w + 3} ${cy2}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
           </g>
         );
       }
