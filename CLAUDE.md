@@ -255,6 +255,9 @@ Add a new line each time I correct something, with the date:
   Before rendering, crop full-size close-ups of every face at each expression change and check them against what is happening in the story.
 * [2026-11-30] Staging: characters never block the action (e.g. Noah stands beside the ramp, not in front of it); people never walk through each other; important animals/props are large enough to read; no symbolic action that looks odd (e.g. a spear stabbing an empty cross).
 * [2026-11-30] Eyes: the owner compared five eye styles (`EyeOptions` composition) and chose to KEEP the current `storybook` eyes (glossy dark ovals with a highlight). Don't switch eye styles unless asked; `iris`, `lidded`, `soft` and `almond` stay available as options.
+* [2026-11-30] No borders: the manuscript-page frame at the start/end was removed (the video opens full-screen), and Living Icon cards have no red/black frame lines (gold mosaic, green ground and red name only).
+* [2026-11-30] "And the door is Christ": show Christ by Himself in soft light (not standing in front of a church door).
+* [2026-11-30] Saints on icon cards: moderate, adult smile (`gentle` expression), adult head proportions (headScale 1.0), lighter cheek blush on bearded men — never "kiddish".
 * [YYYY-MM-DD] [the rule]
 
 

@@ -156,6 +156,7 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const tBlood = tl.at('blood and water');
   const cross = ramp(t, tPierced - 0.25, tPierced - 0.08); // quick, clean cut to the cross
   const spear = ramp(t, tPierced + 0.2, tBlood - 0.2);
+  const christView = ramp(t, tChrist - 0.35, tChrist + 0.1);
   const peterCard = 1 - ramp(t, tl.at('baptism, which') - 0.2, tl.at('baptism, which') + 0.25);
   const crowd = [
     {look: NEOPHYTE, x: 330, y: 1760, s: 0.62, seed: 1}, {look: ISRAELITE_MAN, x: 760, y: 1790, s: 0.62, seed: 2},
@@ -177,9 +178,23 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <OliveTree x={60} y={1450} s={0.9} t={t} seed={1} />
             <OliveTree x={1030} y={1460} s={0.8} t={t} seed={2} />
             {crowd.map((c, i) => <Person key={i} look={c.look} x={c.x + Math.sin(t * 0.5 + i) * 6} y={c.y - ramp(t, start, tChrist) * 110} scale={c.s} t={t} seed={c.seed} walking={t < tChrist} expressions={[[start - 1, 'peaceful'], [tChrist + 0.4, 'awe']]} lookY={-0.3} />)}
-            <g opacity={ramp(t, tChrist - 0.5, tChrist + 0.7)}>
-              <Person look={CHRIST} x={540} y={1430} scale={0.98} t={t} seed={9} expressions={[[start - 1, 'peaceful'], [tChrist + 0.8, 'smile']]} poses={[[start - 1, 'talking']]} />
-            </g>
+          </Stage>
+        </Camera>
+      </AbsoluteFill>
+      {/* "And the door is Christ": Christ by Himself, in soft light */}
+      <AbsoluteFill style={{opacity: christView * (1 - cross)}}>
+        <Camera p={(t - tChrist + 0.4) / 3} zoom={[1.0, 1.05]}>
+          <Stage>
+            <defs>
+              <linearGradient id="a3cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E9D6A8" /><stop offset="0.6" stopColor="#F6E8C4" /><stop offset="1" stopColor="#D9C08A" /></linearGradient>
+              <radialGradient id="a3cg"><stop offset="0" stopColor="#FFF6D8" stopOpacity={0.95} /><stop offset="1" stopColor="#FFF6D8" stopOpacity={0} /></radialGradient>
+            </defs>
+            <rect x={-200} y={-200} width={1480} height={2400} fill="url(#a3cs)" />
+            <circle cx={540} cy={820} r={560} fill="url(#a3cg)" />
+            <LightRays x={540} y={-80} opacity={0.5} t={t} color="#FFF1C2" />
+            <Hills y={1520} amp={36} color="#C9B48A" shade="#AE9A70" seed={11} />
+            <rect x={-200} y={1500} width={1480} height={600} fill="#BFA676" />
+            <Person look={CHRIST} x={540} y={1640} scale={1.1} t={t} seed={9} expressions={[[start - 1, 'peaceful'], [tChrist + 0.5, 'gentle']]} poses={[[start - 1, 'idle']]} />
           </Stage>
         </Camera>
       </AbsoluteFill>

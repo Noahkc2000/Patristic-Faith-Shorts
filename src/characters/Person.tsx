@@ -8,7 +8,7 @@ import {C} from '../theme';
   Eyebrows + eyelids do most of the acting; mouth only moves while `talking` is true.
 */
 
-export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief' | 'peaceful' | 'concern' | 'solemn';
+export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief' | 'peaceful' | 'concern' | 'solemn' | 'gentle';
 /** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
 /** Lets a whole video choose its character style once (face style, head size/shape) without touching every Person. */
 export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]}>({});
@@ -95,6 +95,8 @@ const FACES: Record<Expression, Face> = {
   relief: {bl: [-9, 3, -5], br: [-9, 3, -5], lid: [0.24, -3, 0.01], pupil: 14, m: [19, 5, 0, 0]},
   // peaceful: the calm default for holy/good characters — level, slightly lifted brows, soft closed smile
   peaceful: {bl: [-4, -1, -9], br: [-4, -1, -9], lid: [0.14, 0, 0.02], pupil: 15, m: [18, 7, 0, 0]},
+  // gentle: a moderate, adult smile — calm brows, mouth only slightly turned up
+  gentle: {bl: [-3, -1, -8], br: [-3, -1, -8], lid: [0.16, 0, 0.02], pupil: 15, m: [16, 2, 0, 0]},
   // concern: worried but trusting — inner brow ends RISE (never drop), mouth gently down; never sinister
   concern: {bl: [-11, 3, -4], br: [-11, 3, -4], lid: [0.12, -5, 0], pupil: 14, m: [17, -3, 0, 0]},
   // solemn: reverent seriousness without anger — level brows, still mouth (replaces 'serious' for good characters)
@@ -765,8 +767,8 @@ export const Person: React.FC<PersonProps> = ({
           <g transform={`translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
           <g transform={`translate(${turn * 42} 0) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
           {/* cheeks */}
-          <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : 0.5} />
-          <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : 0.5} />
+          <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5} />
+          <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5} />
           {mouth()}
           {mustache()}
           <g transform={turn > 0.15 ? `translate(-50 ${HY}) scale(${1 - 0.2 * turn}) translate(50 ${-HY})` : ''}>{eye(-46, -1)}</g>

@@ -43,11 +43,9 @@ export const IconCard: React.FC<{look: Look; name: string; t: number; o: number;
         <rect width={1080} height={1920} fill={`url(#${id}gl)`} />
         <rect x={0} y={1440} width={1080} height={480} fill="#3E5A3A" />
         <rect x={0} y={1440} width={1080} height={14} fill="#2E4430" />
-        <rect x={60} y={300} width={960} height={1500} fill="none" stroke="#9E2B22" strokeWidth={18} />
-        <rect x={86} y={326} width={908} height={1448} fill="none" stroke={C.ink} strokeWidth={4} />
         <text x={540} y={560} textAnchor="middle" fontFamily={FONT.title} fontWeight={700} fontSize={84} fill="#9E2B22" letterSpacing={4}>{name}</text>
         {sub && <text x={540} y={630} textAnchor="middle" fontFamily={FONT.quote} fontStyle="italic" fontSize={46} fill="#5A3A1A">{sub}</text>}
-        <Person look={look} x={540} y={1560} scale={1.15} t={t} seed={3} expression="peaceful" pose={pose} />
+        <Person look={look} x={540} y={1560} scale={1.15} t={t} seed={3} expression="gentle" pose={pose} headScale={1.0} headStretch={[0.92, 1.08]} />
       </svg>
     </AbsoluteFill>
   );
