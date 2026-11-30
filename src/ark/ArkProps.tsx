@@ -2,6 +2,7 @@ import React from 'react';
 import {random} from 'remotion';
 import {C} from '../theme';
 import {uidOf} from '../props/Nature';
+import {WoodGrain} from '../props/Scenery';
 
 const INK = C.ink;
 const WOOD = '#8B5A2B';
@@ -149,6 +150,7 @@ export const Ark: React.FC<{x: number; y: number; s?: number; rock?: number; doo
         {planks.map((py) => <line key={py} x1={-500} y1={py} x2={500} y2={py} />)}
         {Array.from({length: 18}).map((_, i) => <line key={`v${i}`} x1={-460 + i * 54} y1={-300 + (i % 2) * 20} x2={-460 + i * 54} y2={-250 + (i % 2) * 20} />)}
       </g>
+      <g clipPath={`url(#${id}hull)`}><WoodGrain x0={-480} x1={460} y0={-300} y1={-6} seed={1} /></g>
       {/* the single door (arched), with warm light inside */}
       <g transform="translate(150 0)">
         <path d="M -70 0 L -70 -200 Q 0 -270 70 -200 L 70 0 Z" fill="#2a1a10" stroke={INK} strokeWidth={8} />

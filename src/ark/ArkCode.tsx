@@ -12,7 +12,7 @@ import {A1, A2, A3, A4, A5, A6} from './ArkScenes';
 
 /* The Noah's Ark short, drawn entirely in code (no AI clips): same narration, same captions, same timing. */
 const tl = new Timeline(wordsJson as Word[], FPS);
-const TOTAL = 56.45;
+const TOTAL = 57.6; // voice ends at 55.95 s; the closing page holds about 1.5 s
 export const arkCodeDuration = Math.round(TOTAL * FPS);
 const FADE = 12;
 const SCENES: {start: number; C: React.FC<SceneProps>}[] = [

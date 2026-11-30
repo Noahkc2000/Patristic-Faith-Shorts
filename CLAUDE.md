@@ -314,3 +314,9 @@ Add a new line each time I correct something, with the date:
   gold initial + title at the bottom), zooms into the picture by the second line, and pulls back out on the last line.
 - **Shadow play (F):** for dramatic moments (the cross, judgment, martyrdom): dark silhouettes against a warm sky.
 - Next ideas, not built yet: the monk narrator at his lamp as host; a hidden recurring lamb for kids.
+- **Scenery kit** (`src/props/Scenery.tsx`): `Hills` (parallax layers via `dx`), `PalmTree`, `OliveTree`, `Rock`, `Bush` (sways),
+  `Birds`, `SandRipples`, `RainSplashes`, `DustMotes`, `StoneCracks`, `WoodGrain`. Background pieces use thinner outlines (4)
+  than characters (~8). Every scene should have depth layers and some ambient life.
+- **Rig motion:** characters cast a soft ground shadow, shift their weight and tilt their heads slightly when standing (different
+  per `seed`), robe hems and beards trail the body (follow-through), and `turn` gives a stronger 3/4 look (far eye smaller).
+- **Scale:** the ark is huge (Genesis 6:15, ~300 cubits): it towers over Noah and the animals.

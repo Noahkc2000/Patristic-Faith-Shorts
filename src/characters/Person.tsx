@@ -240,7 +240,10 @@ export const Person: React.FC<PersonProps> = ({
   const breath = Math.sin((t + seed) * 2 * Math.PI / 3.6);
   const walkPh = (t + seed * 0.37) * 2 * Math.PI * 1.6;
   const bob = walking ? -Math.abs(Math.sin(walkPh)) * 10 : breath * 2.5;
-  const sway = walking ? Math.sin(walkPh) * 1.6 : 0;
+  const sway = walking ? Math.sin(walkPh) * 1.6 : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // gentle weight shift when standing
+  const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 + turn * 3; // small natural head tilt, different for everyone
+  const hemSway = walking ? Math.sin(walkPh - 0.6) * 4 : Math.sin(t * 0.6 + seed) * 1.0; // robe hem trails the body
+  const beardSway = Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 3 : 0);
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
   const blinkT = ph * period; // seconds into cycle
@@ -735,21 +738,22 @@ export const Person: React.FC<PersonProps> = ({
       transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`}
       opacity={opacity}
     >
+      {!hideBelow && <ellipse cx={0} cy={2} rx={135 * build} ry={20} fill="#1B1208" opacity={0.18} />}
       <g transform={`translate(0 ${bob}) rotate(${sway})`}>
-        <g transform={`${lift} ${headT}`}>
+        <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
           {veilBack()}
         </g>
         {feet()}
-        <g transform={`scale(${build} ${breathScale})`}>{body()}</g>
+        <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build} ${breathScale})`}>{body()}</g>
         {neckLen > 0 && !look.kilt && (
           <g>
             <rect x={-26} y={-440 - neckLen} width={52} height={neckLen + 22} rx={10} fill={look.skinShade} stroke={INK} strokeWidth={7} />
             <path d={`M -78 -432 Q 0 ${-392} 78 -432`} fill={look.bishop ? "#FBF8F0" : look.robe} stroke={INK} strokeWidth={7} />
           </g>
         )}
-        <g transform={`${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+        <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
           {/* head */}
           <circle cx={0} cy={HY} r={HR} fill={look.skin} stroke={INK} strokeWidth={OUT} />
           <clipPath id={`${uid}head`}>
@@ -758,15 +762,15 @@ export const Person: React.FC<PersonProps> = ({
           <path d={`M 60 ${HY - 108} A ${HR} ${HR} 0 0 1 60 ${HY + 110} Q 112 ${HY} 60 ${HY - 108} Z`} fill={look.skinShade} clipPath={`url(#${uid}head)`} />
           <circle cx={0} cy={HY} r={HR} fill="none" stroke={INK} strokeWidth={OUT} />
           {hairFront()}
-          <g transform={`translate(${turn * 8} 0)`}>{beard()}</g>
-          <g transform={`translate(${turn * 26} 0) scale(${1 - 0.1 * Math.abs(turn)} 1)`}>
+          <g transform={`translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
+          <g transform={`translate(${turn * 42} 0) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
           {/* cheeks */}
           <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : 0.5} />
           <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : 0.5} />
           {mouth()}
           {mustache()}
-          {eye(-46, -1)}
-          {eye(46, 1)}
+          <g transform={turn > 0.15 ? `translate(-50 ${HY}) scale(${1 - 0.2 * turn}) translate(50 ${-HY})` : ''}>{eye(-46, -1)}</g>
+          <g transform={turn < -0.15 ? `translate(50 ${HY}) scale(${1 + 0.2 * turn}) translate(-50 ${-HY})` : ''}>{eye(46, 1)}</g>
           {/* nose */}
           {faceStyle === 'classic' ? (
             <path d={`M 4 ${HY + 18} Q 18 ${HY + 40} 2 ${HY + 46}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeOpacity={0.7} />
