@@ -11,3 +11,6 @@ chatgpt_clips/
 chatgpt_clips2/
 public/ark/
 music/
+
+# Finished videos stay out of the public repo (they contain owner-supplied clips and narration)
+*.mp4
