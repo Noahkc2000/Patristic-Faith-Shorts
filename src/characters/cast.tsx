@@ -117,3 +117,19 @@ export const ANTHONY: Look = {
 
 /** St. Ephrem the Syrian (monk-deacon): thin grey beard, dark habit, prayer rope. */
 export const EPHREM: Look = {...ANTHONY, skin: '#DDB088', skinShade: '#C08F66', beard: 'medium', beardColor: '#8A847B', headColor: '#2A2730', headShade: '#18161D', robe: '#2A2730', robeShade: '#18161D'};
+
+
+// ---- Noah's Ark short (code-drawn version) ----
+/** Noah: weathered elder, grey-brown beard, green-brown robe, simple head covering. */
+export const NOAH: Look = {
+  skin: '#D9A577', skinShade: '#BC8758', robe: '#7A8F5A', robeShade: '#5E7044', belt: '#6B4A2B', sleeves: 'normal',
+  beard: 'long', beardColor: '#9A8E80', head: 'headcloth', headColor: '#D7CBB0', headShade: '#B8A982', headBand: '#6B4A2B',
+};
+/** Christ, shown reverently (no halo): long dark hair, short beard, red robe with a blue cloak. */
+export const CHRIST: Look = {
+  skin: '#E8BC90', skinShade: '#CC9C6E', robe: '#8C2A24', robeShade: '#6A1F1B', sleeves: 'normal', sleeveColor: '#8C2A24',
+  beard: 'medium', beardColor: '#4A3224', hair: '#4A3224', hairStyle: 'bob', chlamys: '#1F3A5F',
+};
+/** St. Augustine of Hippo: dark short beard, bishop's vestments (cream phelonion over maroon). */
+export const AUGUSTINE: Look = {...GREGORY, robe: '#7A1F1F', robeShade: '#5A1616', phelonion: '#E9DFC8',
+  beard: 'medium', beardColor: '#3A2A1E', hair: '#3A2A1E', hairStyle: 'baldSides'};
