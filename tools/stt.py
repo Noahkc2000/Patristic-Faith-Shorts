@@ -2,10 +2,10 @@
 """Step 1 of the standard format: get exact word timings from a voiceover (ElevenLabs speech-to-text).
 Usage: python3 tools/stt.py voice.mp3 src/data/NAME_words.json
 Small fixes are applied so captions read correctly: "Saint" -> "St.", "church" -> "Church", "fathers" -> "Fathers"."""
-import json, re, subprocess, sys
+import json, os, re, subprocess, sys
 audio, out = sys.argv[1], sys.argv[2]
 r = subprocess.run(['curl', '-s', '-m', '180', '-X', 'POST', 'https://api.elevenlabs.io/v1/speech-to-text',
-                    '-H', 'xi-api-key: proxy-injected', '--form-string', 'model_id=scribe_v1',
+                    '-H', 'xi-api-key: ' + os.environ.get('ELEVENLABS_API_KEY', 'proxy-injected'), '--form-string', 'model_id=scribe_v1',
                     '--form-string', 'timestamps_granularity=word', '--form-string', 'language_code=eng',
                     '-F', f'file=@{audio}'], capture_output=True, text=True)
 d = json.loads(r.stdout)
