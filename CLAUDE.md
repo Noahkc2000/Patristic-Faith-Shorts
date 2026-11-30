@@ -301,3 +301,15 @@ Add a new line each time I correct something, with the date:
   `HeadShapes`, `BeardSheet`, `CostumeSheet`, `PoseTest`, `TurnTest`, `FaceStyles`.
 - **Direction rule:** a character walking or pointing toward something faces it (`flip`), looks at what they speak to
   (`lookX`), and arms only reach toward the front or sides — never behind the back or through the body.
+
+
+# SIGNATURE LOOK (owner approved 2026-11-30: "go with your recommendation")
+- **Characters:** Storybook faces, smaller oval heads (`CharacterStyleContext` value `{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}`),
+  visible necks, soft robe folds, `build` for body type (thin St. Basil ≈ 0.88, round St. Nicholas ≈ 1.1). Context-matched expressions (see corrections).
+- **Lamplight (C):** indoor scenes are lit by real light sources (`Lamplit` in `src/ark/Signature.tsx`): lamps, windows, glowing doors.
+- **Living Icon cards (B):** each saint or Father is introduced on a full-screen icon card (`IconCard`): gold mosaic, red frame,
+  green ground, name in red Cinzel, and the source (e.g. "1 Peter 3:20–21") under the name. About 2–3 s, then the scene.
+- **Illuminated Page (E):** every short opens inside a manuscript page (`ManuscriptFrame`: "PATRISTIC FAITH ANIMATED" at top,
+  gold initial + title at the bottom), zooms into the picture by the second line, and pulls back out on the last line.
+- **Shadow play (F):** for dramatic moments (the cross, judgment, martyrdom): dark silhouettes against a warm sky.
+- Next ideas, not built yet: the monk narrator at his lamp as host; a hidden recurring lamb for kids.

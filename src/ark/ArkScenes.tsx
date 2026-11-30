@@ -10,6 +10,8 @@ import {Person} from '../characters/Person';
 import {AUGUSTINE, BISHOP, CHRIST, ISRAELITE_MAN, ISRAELITE_WOMAN, ISRAELITE_YOUTH, NEOPHYTE, PATRIARCH as NOAH} from '../characters/cast';
 import {SceneProps, useT} from '../scenes/common';
 import {Altar, Animal, AnimalKind, Ark, ChurchFront, Lightning, Rain, Streams} from './ArkProps';
+import {IconCard, Lamplit} from './Signature';
+import {PETER} from '../characters/cast';
 
 const INK = C.ink;
 const lin = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
@@ -139,6 +141,7 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const tBlood = tl.at('blood and water');
   const cross = ramp(t, tPierced - 0.25, tPierced - 0.08); // quick, clean cut to the cross
   const spear = ramp(t, tPierced + 0.2, tBlood - 0.2);
+  const peterCard = 1 - ramp(t, tl.at('baptism, which') - 0.2, tl.at('baptism, which') + 0.25);
   const crowd = [
     {look: NEOPHYTE, x: 330, y: 1760, s: 0.62, seed: 1}, {look: ISRAELITE_MAN, x: 760, y: 1790, s: 0.62, seed: 2},
     {look: ISRAELITE_WOMAN, x: 220, y: 1840, s: 0.7, seed: 3}, {look: NEOPHYTE, x: 860, y: 1870, s: 0.7, seed: 4},
@@ -179,6 +182,7 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
           </Stage>
         </Camera>
       </AbsoluteFill>
+      <IconCard look={PETER} name="ST. PETER" sub="1 Peter 3:20–21" t={t} o={peterCard} pose="book" />
     </AbsoluteFill>
   );
 };
@@ -193,6 +197,7 @@ export const A4: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const tNew = tl.at('a new life');
   const sink = ramp(t, tOld, tOld + 1.5);
   const lift = ramp(t, tNew - 0.1, tNew + 1.2);
+  const augCard = 1 - ramp(t, tFont - 0.6, tFont - 0.15);
   return (
     <AbsoluteFill>
       <Camera p={p} zoom={[1.0, 1.06]} y={[0, -20]}>
@@ -219,8 +224,10 @@ export const A4: React.FC<SceneProps> = ({tl, from, start, end}) => {
             </g>
           )}
           <Person look={AUGUSTINE} x={190} y={1800} scale={0.86} t={t} seed={7} expressions={[[start - 1, 'peaceful'], [tNew, 'smile']]} poses={[[start - 1, 'idle'], [tAug, 'pointing']]} lookX={0.6} />
+          <Lamplit lights={[{x: 540, y: 600, r: 640}, {x: 200, y: 740, r: 300}, {x: 820, y: 740, r: 300}, {x: 540, y: 1330, r: 420}]} darkness={0.42} />
         </Stage>
       </Camera>
+      <IconCard look={AUGUSTINE} name="ST. AUGUSTINE" sub="City of God 15.26" t={t} o={augCard} pose="book" />
     </AbsoluteFill>
   );
 };
@@ -253,6 +260,7 @@ export const A5: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <Altar x={930} y={1560} s={1.35} t={t} glow={ramp(t, tFed - 0.2, tFed + 0.8)} />
             <Person look={BISHOP} x={630} y={1740} scale={0.88} t={t} seed={5} expressions={[[start - 1, 'peaceful']]} poses={[[start - 1, 'baptize'], [tFed, 'blessing']]} lookX={t > tWolf ? 0.8 : 0.2} />
             {[0, 1].map((i) => <Person key={i} look={NEOPHYTE} x={lin(40 + i * 95, 190 + i * 110, ramp(t, tLives - 0.2, tLives + 2.0))} y={1840 + i * 40} scale={0.66} walking={t > tLives - 0.2 && t < tLives + 2.2} t={t} seed={10 + i} expressions={[[start - 1, 'peaceful'], [tLives + 0.3, 'smile'], [tWolf + 0.2, 'concern']]} lookY={-0.2} lookX={t > tWolf ? 0.8 : 0} />)}
+            <Lamplit lights={[{x: 540, y: 600, r: 640}, {x: 200, y: 740, r: 300}, {x: 820, y: 740, r: 300}, {x: 790, y: 950, r: 360 * (0.4 + door)}, {x: 930, y: 1450, r: 360}]} darkness={0.4} />
           </g>
         </Stage>
       </Camera>
@@ -299,6 +307,7 @@ export const A6: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <Animal kind="wolf" x={wx} y={1700} s={1.5} flip t={t} seed={2} walking={t < tIn + 1.6} opacity={1 - morph} glow={ramp(t, tLamb, tLamb + 0.8)} />
             <Animal kind="sheep" x={wx} y={1700} s={1.5} flip t={t} seed={2} walking={false} opacity={morph} glow={ramp(t, tLamb + 0.2, tLamb + 1.0) * (1 - ramp(t, tLamb + 1.6, tLamb + 2.4))} />
             {morph > 0 && morph < 1 && <ellipse cx={wx} cy={1710} rx={230 + morph * 60} ry={36} fill="none" stroke="#FFE9A8" strokeWidth={10} opacity={0.8} />}
+            <Lamplit lights={[{x: 140, y: 760, r: 420}, {x: wx, y: 1550, r: 300 + 200 * ramp(t, tLamb, tLamb + 0.8)}]} darkness={0.42} />
           </Stage>
         </Camera>
       </AbsoluteFill>

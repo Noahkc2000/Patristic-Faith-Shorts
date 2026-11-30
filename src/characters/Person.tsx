@@ -68,6 +68,8 @@ export type PersonProps = {
   headScale?: number; // default 1.3 (big round heads); ~1.05 = more realistic proportions
   headStretch?: [number, number]; // [width, height] multipliers: oval/egg/wide heads
   turn?: number; // -1..1: turns the face toward left/right (3/4-view feel)
+  build?: number; // body width: 0.85 = thin (St. Basil), 1 = normal, 1.12 = broad/round (St. Nicholas)
+  neck?: number; // visible neck length in rig units (default: shown automatically when heads are smaller)
   expressions?: [number, Expression][]; // timed changes, each eases in over ~0.9 s
   poses?: [number, Pose][]; // timed pose changes, arms ease over ~0.6 s
 };
@@ -217,11 +219,15 @@ export const Person: React.FC<PersonProps> = ({
   headScale: headScaleProp,
   headStretch: headStretchProp,
   turn = 0,
+  build = 1,
+  neck,
 }) => {
   const styleCtx = React.useContext(CharacterStyleContext);
   const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
   const headScale = headScaleProp ?? styleCtx.headScale ?? HEAD_SCALE;
   const headStretch = headStretchProp ?? styleCtx.headStretch ?? [1, 1];
+  const neckLen = neck ?? (headScale < 1.2 ? 24 : 0);
+  const lift = `translate(0 ${-neckLen})`;
   const headT = `translate(0 -420) scale(${headScale}) translate(0 420)`;
   const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
   const uid = useId().replace(/:/g, '');
@@ -246,8 +252,8 @@ export const Person: React.FC<PersonProps> = ({
   const hB = handTargets(ps.cur, t, seed, talking);
   const hands = {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt};
   const shoulderY = -405;
-  const SL: Pt = [-80, shoulderY];
-  const SR: Pt = [80, shoulderY];
+  const SL: Pt = [-80 * build, shoulderY];
+  const SR: Pt = [80 * build, shoulderY];
   const armL = ik(SL, hands.l, -1);
   const armR = ik(SR, hands.r, 1);
 
@@ -311,6 +317,11 @@ export const Person: React.FC<PersonProps> = ({
             </g>
           )}
           <path d="M 42 -440 Q 70 -250 52 20 L 200 20 L 200 -440 Z" fill={look.robeShade} opacity={0.9} />
+          {/* soft folds */}
+          <path d="M -52 -250 Q -62 -130 -74 -12" fill="none" stroke={look.robeShade} strokeWidth={6} strokeLinecap="round" opacity={0.75} />
+          <path d="M -12 -210 Q -16 -110 -22 -10" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.55} />
+          <path d="M 24 -240 Q 30 -120 36 -12" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.5} />
+          <path d="M -120 -40 Q -60 -22 0 -26 Q 60 -22 120 -40" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.45} />
           {look.belt && <rect x={-200} y={-262} width={400} height={22} fill={look.belt} stroke={INK} strokeWidth={5} />}
         </g>
         {look.bishop && bishopVestments()}
@@ -674,14 +685,20 @@ export const Person: React.FC<PersonProps> = ({
       opacity={opacity}
     >
       <g transform={`translate(0 ${bob}) rotate(${sway})`}>
-        <g transform={headT}>
+        <g transform={`${lift} ${headT}`}>
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
           {veilBack()}
         </g>
         {feet()}
-        <g transform={`scale(1 ${breathScale})`}>{body()}</g>
-        <g transform={`translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+        <g transform={`scale(${build} ${breathScale})`}>{body()}</g>
+        {neckLen > 0 && !look.kilt && (
+          <g>
+            <rect x={-26} y={-440 - neckLen} width={52} height={neckLen + 22} rx={10} fill={look.skinShade} stroke={INK} strokeWidth={7} />
+            <path d={`M -78 -432 Q 0 ${-392} 78 -432`} fill={look.bishop ? "#FBF8F0" : look.robe} stroke={INK} strokeWidth={7} />
+          </g>
+        )}
+        <g transform={`${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
           {/* head */}
           <circle cx={0} cy={HY} r={HR} fill={look.skin} stroke={INK} strokeWidth={OUT} />
           <clipPath id={`${uid}head`}>

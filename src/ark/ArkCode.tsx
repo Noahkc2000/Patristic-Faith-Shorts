@@ -7,6 +7,7 @@ import {PhraseCaptions} from '../components/PhraseCaptions';
 
 import {SceneProps} from '../scenes/common';
 import {CharacterStyleContext} from '../characters/Person';
+import {ManuscriptFrame} from './Signature';
 import {A1, A2, A3, A4, A5, A6} from './ArkScenes';
 
 /* The Noah's Ark short, drawn entirely in code (no AI clips): same narration, same captions, same timing. */
@@ -30,7 +31,7 @@ const FadeIn: React.FC<{children: React.ReactNode; first: boolean}> = ({children
 };
 const EndFade: React.FC = () => {
   const fr = useCurrentFrame();
-  const o = interpolate(fr, [arkCodeDuration - 18, arkCodeDuration - 2], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+  const o = interpolate(fr, [arkCodeDuration - 12, arkCodeDuration - 1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
   return <AbsoluteFill style={{background: '#0B1638', opacity: o}} />;
 };
 
@@ -38,6 +39,7 @@ export const ArkCode: React.FC = () => {
   return (
     <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
     <AbsoluteFill style={{background: '#0B1638'}}>
+      <ManuscriptFrame inEnd={tl.at('a boat that') + 0.2} outStart={tl.at('The ark was never') + 0.3} outEnd={tl.at('The ark was never') + 1.6} title={['N', "OAH'S ARK"]}>
       <AbsoluteFill>
         {SCENES.map(({start, C}, i) => {
           const from = i === 0 ? 0 : f(start) - FADE / 2;
@@ -53,6 +55,7 @@ export const ArkCode: React.FC = () => {
         })}
       </AbsoluteFill>
       <SoftVignette />
+      </ManuscriptFrame>
       <PhraseCaptions tl={tl} options={{}} top={150} size={92} maxChars={26} maxWords={5} />
       <EndFade />
       <Audio src={staticFile('ark/voice.mp3')} />

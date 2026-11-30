@@ -162,3 +162,9 @@ export const DESERT_FATHER: Look = {
   skin: '#C99A6E', skinShade: '#AE7F55', robe: '#D9CBB0', robeShade: '#B8A98A', belt: '#6B4A2B', sleeves: 'normal',
   melote: '#8A6A3C', head: 'headcloth', headColor: '#CDBB98', headShade: '#AE9C78', beard: 'long', beardColor: '#D8D3CB',
 };
+
+/** St. Peter (icon features): short curly grey hair and beard, blue tunic with an ochre outer garment. */
+export const PETER: Look = {
+  skin: '#E2B184', skinShade: '#C79466', robe: '#C9963A', robeShade: '#A87A2A', sleeves: 'normal', sleeveColor: '#2D4A8A',
+  beard: 'short', beardColor: '#CFCAC2', hair: '#CFCAC2', hairStyle: 'short', belt: '#6B4A2B',
+};
