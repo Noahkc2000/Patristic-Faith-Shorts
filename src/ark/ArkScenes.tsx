@@ -42,7 +42,7 @@ export const A1: React.FC<SceneProps> = ({tl, from, start, end}) => {
     <AbsoluteFill>
       <Camera p={p} zoom={[1.0, 1.07]} x={[0, -14]}>
         <Stage>
-          <Sky {...DAY_SKY} horizon={1100} glowX={800} />
+          <Sky top={DAY_SKY.top} mid={DAY_SKY.mid} bottom={DAY_SKY.bottom} horizon={1100} />
           <Sun x={820} y={330} r={60} />
           <Cloud x={260} y={420} s={1.5} color="#fff" light="#fff" seed={3} drift={t * 5} />
           <Cloud x={900} y={620} s={1.2} color="#fff" light="#fff" seed={4} drift={-t * 4} />
@@ -137,7 +137,7 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const tChrist = tl.at('door is Christ');
   const tPierced = tl.at('pierced');
   const tBlood = tl.at('blood and water');
-  const cross = ramp(t, tPierced - 0.5, tPierced + 0.3);
+  const cross = ramp(t, tPierced - 0.4, tPierced - 0.1); // quick, clean cut to the cross
   const spear = ramp(t, tPierced + 0.2, tBlood - 0.2);
   const crowd = [
     {look: NEOPHYTE, x: 330, y: 1760, s: 0.62, seed: 1}, {look: ISRAELITE_MAN, x: 760, y: 1790, s: 0.62, seed: 2},
@@ -148,7 +148,7 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
       <AbsoluteFill style={{opacity: 1 - cross}}>
         <Camera p={p * 2.2} zoom={[1.0, 1.08]} y={[0, -20]}>
           <Stage>
-            <Sky {...DAY_SKY} horizon={1000} glowX={540} />
+            <Sky top={DAY_SKY.top} mid={DAY_SKY.mid} bottom={DAY_SKY.bottom} horizon={1000} />
             <Cloud x={300} y={330} s={1.4} color="#fff" light="#fff" seed={6} drift={t * 4} />
             <Cloud x={860} y={450} s={1.1} color="#fff" light="#fff" seed={7} drift={-t * 3} />
             <rect x={-200} y={1420} width={1480} height={700} fill="#C9BBA0" />
@@ -272,7 +272,7 @@ export const A6: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const morph = ramp(t, tLamb + 0.2, tLamb + 1.3);
   const church = ramp(t, tFlock - 0.6, tFlock + 0.3);
   const rainO = ramp(t, tStorm - 0.3, tStorm + 0.5);
-  const wx = lin(860, 520, ramp(t, tIn - 0.2, tIn + 1.4));
+  const wx = lin(880, 640, ramp(t, tIn - 0.2, tIn + 1.4));
   const flock = Array.from({length: 8}).map((_, i) => ({x0: 120 + (i * 140) % 880, y0: 1880 + (i % 3) * 60, d: i * 0.18}));
   return (
     <AbsoluteFill>
@@ -295,8 +295,8 @@ export const A6: React.FC<SceneProps> = ({tl, from, start, end}) => {
               <Lightning t={t} times={[tStorm + 0.4, tStorm + 1.6]} x={860} />
             </g>
             <Lamp x={140} y={760} t={t} s={1.1} seed={1} />
-            <Person look={NOAH} x={170} y={1700} scale={0.5} t={t} seed={5} expressions={[[start - 1, 'serious'], [tLamb + 0.6, 'relief']]} poses={[[start - 1, 'idle']]} lookX={0.5} />
-            <Person look={ISRAELITE_WOMAN} x={290} y={1720} scale={0.48} t={t} seed={6} expressions={[[start - 1, 'serious'], [tLamb + 0.6, 'relief']]} lookX={0.5} />
+            <Person look={NOAH} x={120} y={1700} scale={0.5} t={t} seed={5} expressions={[[start - 1, 'serious'], [tLamb + 0.6, 'relief']]} poses={[[start - 1, 'idle']]} lookX={0.5} />
+            <Person look={ISRAELITE_WOMAN} x={235} y={1720} scale={0.48} t={t} seed={6} expressions={[[start - 1, 'serious'], [tLamb + 0.6, 'relief']]} lookX={0.5} />
             <Animal kind="wolf" x={wx} y={1700} s={1.5} flip t={t} seed={2} walking={t < tIn + 1.6} opacity={1 - morph} glow={ramp(t, tLamb, tLamb + 0.8)} />
             <Animal kind="sheep" x={wx} y={1700} s={1.5} flip t={t} seed={2} walking={false} opacity={morph} glow={ramp(t, tLamb + 0.2, tLamb + 1.0) * (1 - ramp(t, tLamb + 1.6, tLamb + 2.4))} />
             {morph > 0 && morph < 1 && <ellipse cx={wx} cy={1710} rx={230 + morph * 60} ry={36} fill="none" stroke="#FFE9A8" strokeWidth={10} opacity={0.8} />}

@@ -4,7 +4,7 @@ import wordsJson from '../data/arkedit_words.json';
 import {Timeline, Word} from '../lib/timing';
 import {FPS} from '../theme';
 import {PhraseCaptions} from '../components/PhraseCaptions';
-import {PaperAndVignette} from '../components/Look';
+
 import {SceneProps} from '../scenes/common';
 import {A1, A2, A3, A4, A5, A6} from './ArkScenes';
 
@@ -18,6 +18,11 @@ const SCENES: {start: number; C: React.FC<SceneProps>}[] = [
 ];
 const f = (s: number) => Math.round(s * FPS);
 
+/** Very light edge darkening only — no paper texture, no tint, no wobble (those made the picture hazy). */
+const SoftVignette: React.FC = () => (
+  <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 62%, rgba(10,6,2,0.16) 100%)'}} />
+);
+
 const FadeIn: React.FC<{children: React.ReactNode; first: boolean}> = ({children, first}) => {
   const fr = useCurrentFrame();
   return <AbsoluteFill style={{opacity: first ? 1 : interpolate(fr, [0, FADE], [0, 1], {extrapolateRight: 'clamp'})}}>{children}</AbsoluteFill>;
@@ -29,18 +34,9 @@ const EndFade: React.FC = () => {
 };
 
 export const ArkCode: React.FC = () => {
-  const boilSeed = 1 + (Math.floor(useCurrentFrame() / 3) % 5);
   return (
     <AbsoluteFill style={{background: '#0B1638'}}>
-      <svg width={0} height={0} style={{position: 'absolute'}}>
-        <defs>
-          <filter id="ink-boil2" x="0" y="0" width="100%" height="100%">
-            <feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves={2} seed={boilSeed} result="n" />
-            <feDisplacementMap in="SourceGraphic" in2="n" scale={6} xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </defs>
-      </svg>
-      <AbsoluteFill style={{filter: 'url(#ink-boil2) saturate(0.95) sepia(0.1)'}}>
+      <AbsoluteFill>
         {SCENES.map(({start, C}, i) => {
           const from = i === 0 ? 0 : f(start) - FADE / 2;
           const endSec = i < SCENES.length - 1 ? SCENES[i + 1].start : TOTAL;
@@ -54,7 +50,7 @@ export const ArkCode: React.FC = () => {
           );
         })}
       </AbsoluteFill>
-      <PaperAndVignette />
+      <SoftVignette />
       <PhraseCaptions tl={tl} options={{}} top={150} size={92} maxChars={26} maxWords={5} />
       <EndFade />
       <Audio src={staticFile('ark/voice.mp3')} />

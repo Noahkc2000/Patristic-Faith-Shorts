@@ -28,7 +28,7 @@ export const Sun: React.FC<{x: number; y: number; r?: number; o?: number}> = ({x
           <stop offset="1" stopColor="#FFE9A0" stopOpacity={0} />
         </radialGradient>
       </defs>
-      <circle cx={x} cy={y} r={r * 7} fill={`url(#${id}g)`} />
+      <circle cx={x} cy={y} r={r * 4} fill={`url(#${id}g)`} />
       <circle cx={x} cy={y} r={r} fill="#FFFDF2" />
     </g>
   );

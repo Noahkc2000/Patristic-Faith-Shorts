@@ -91,7 +91,7 @@ export const Animal: React.FC<{kind: AnimalKind; x: number; y: number; s?: numbe
   }
   return (
     <g transform={`translate(${x} ${y + bob}) scale(${(flip ? -1 : 1) * s} ${s})`} opacity={opacity}>
-      {glow > 0 && <ellipse cx={0} cy={-90} rx={180} ry={130} fill="#FFE9A8" opacity={0.55 * glow} />}
+      {glow > 0 && (<><defs><radialGradient id="animalGlow"><stop offset="0" stopColor="#FFF1BE" stopOpacity={0.85} /><stop offset="1" stopColor="#FFE9A8" stopOpacity={0} /></radialGradient></defs><ellipse cx={0} cy={-90} rx={210} ry={160} fill="url(#animalGlow)" opacity={glow} /></>)}
       <ellipse cx={0} cy={4} rx={110} ry={12} fill="#000" opacity={0.18} />
       {body}
     </g>

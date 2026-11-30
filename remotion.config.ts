@@ -1,4 +1,5 @@
 import {Config} from '@remotion/cli/config';
 Config.setVideoImageFormat('jpeg');
+Config.setJpegQuality(95); // crisp frames (the default 80 adds visible compression haze)
 Config.setOverwriteOutput(true);
 Config.setBrowserExecutable('/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell');

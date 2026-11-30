@@ -250,3 +250,27 @@ Add a new line each time I correct something, with the date:
 * [2026-11-29] Overall look moves toward the reference videos: warm paper tint, hand-drawn line wobble ("boil", ~10 fps) over the scenes, hand-lettered text. Painterly AI-art quality needs AI images; the code route gives a simpler, consistent version.
 * [2026-11-29] Never draw halos on anyone's head (saints, Christ, anyone). `SHOW_HALOS` is false in `src/characters/Person.tsx`.
 * [YYYY-MM-DD] [the rule]
+
+
+# STANDARD PRODUCTION FORMAT (use this for every new short)
+
+1. **Script** — 6 short paragraphs, one idea each (about 10 s each), calm and credible, with sources. Owner approves the script.
+2. **Voiceover** — owner records it in ElevenLabs (voice `eVbXsk380msCd98VvvmQ`) and uploads the MP3.
+3. **Word timings** — `python3 tools/stt.py voice.mp3 src/data/NAME_words.json` (exact time of every word).
+4. **Scene list** — one scene per paragraph; each scene's key image is placed on its words with `tl.at("phrase")`.
+5. **Visuals** — either (a) the owner's AI clips (Google Flow etc.), cut to the paragraphs with small speed changes, or
+   (b) scenes drawn in code (`src/ark/` is the model). Mix both when useful.
+6. **Captions** — `PhraseCaptions` (hand-lettered phrases, top of screen, above faces).
+7. **Check stills** at full size before the long render: look for haze, ripples, overlaps, captions over faces.
+8. **Render** — `npx remotion render <Comp> out/x.mp4 --concurrency=4` (run in the background).
+9. **Finish** — `tools/finish_video.sh out/x.mp4 final.mp4` (quiet music that ducks under the voice, high-quality encode,
+   completeness check). NEVER send a video until this prints "OK ... is complete".
+10. **YouTube** — title, description with references, 3–5 hashtags, pinned comment with sources.
+
+## Picture-quality rules (owner complaint 2026-11-30: "hazy, ripples like water")
+- NO wobble/"boil" displacement filter, NO paper-texture overlay, NO sepia/saturation tint, NO sky glow gradients.
+  Lines must be crisp and straight. Only a very light edge vignette is allowed (`SoftVignette` in `src/ark/ArkCode.tsx`).
+- Frames render at JPEG quality 95 (`remotion.config.ts`); final encode at CRF 18.
+- Owner likes the cartoon animals and the animation style; keep them.
+- Quiet ambient music (code-generated, `tools/make_music.py`) under the voice is approved; voice must stay clearly on top.
+- Captions: never cover faces; hand-lettered phrases at top (≈150 px), size 92, max ~26 characters / 5 words per phrase.
