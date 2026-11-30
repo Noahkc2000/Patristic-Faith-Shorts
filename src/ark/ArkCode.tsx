@@ -6,6 +6,7 @@ import {FPS} from '../theme';
 import {PhraseCaptions} from '../components/PhraseCaptions';
 
 import {SceneProps} from '../scenes/common';
+import {CharacterStyleContext} from '../characters/Person';
 import {A1, A2, A3, A4, A5, A6} from './ArkScenes';
 
 /* The Noah's Ark short, drawn entirely in code (no AI clips): same narration, same captions, same timing. */
@@ -35,6 +36,7 @@ const EndFade: React.FC = () => {
 
 export const ArkCode: React.FC = () => {
   return (
+    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
     <AbsoluteFill style={{background: '#0B1638'}}>
       <AbsoluteFill>
         {SCENES.map(({start, C}, i) => {
@@ -55,5 +57,6 @@ export const ArkCode: React.FC = () => {
       <EndFade />
       <Audio src={staticFile('ark/voice.mp3')} />
     </AbsoluteFill>
+    </CharacterStyleContext.Provider>
   );
 };

@@ -10,6 +10,8 @@ import {C} from '../theme';
 
 export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief';
 /** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
+/** Lets a whole video choose its character style once (face style, head size/shape) without touching every Person. */
+export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -205,11 +207,15 @@ export const Person: React.FC<PersonProps> = ({
   opacity = 1,
   expressions,
   poses,
-  faceStyle = DEFAULT_FACE_STYLE,
-  headScale = HEAD_SCALE,
-  headStretch = [1, 1],
+  faceStyle: faceStyleProp,
+  headScale: headScaleProp,
+  headStretch: headStretchProp,
   turn = 0,
 }) => {
+  const styleCtx = React.useContext(CharacterStyleContext);
+  const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
+  const headScale = headScaleProp ?? styleCtx.headScale ?? HEAD_SCALE;
+  const headStretch = headStretchProp ?? styleCtx.headStretch ?? [1, 1];
   const headT = `translate(0 -420) scale(${headScale}) translate(0 420)`;
   const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
   const uid = useId().replace(/:/g, '');

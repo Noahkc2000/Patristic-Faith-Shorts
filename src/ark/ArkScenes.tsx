@@ -7,7 +7,7 @@ import {Cloud, LightRays, Sky} from '../props/Nature';
 import {SeaBands, Sun} from '../props/Sea';
 import {Baptistery, Font, Lamp} from '../props/Objects';
 import {Person} from '../characters/Person';
-import {AUGUSTINE, BISHOP, CHRIST, ISRAELITE_MAN, ISRAELITE_WOMAN, ISRAELITE_YOUTH, NEOPHYTE, NOAH} from '../characters/cast';
+import {AUGUSTINE, BISHOP, CHRIST, ISRAELITE_MAN, ISRAELITE_WOMAN, ISRAELITE_YOUTH, NEOPHYTE, PATRIARCH as NOAH} from '../characters/cast';
 import {SceneProps, useT} from '../scenes/common';
 import {Altar, Animal, AnimalKind, Ark, ChurchFront, Lightning, Rain, Streams} from './ArkProps';
 
@@ -59,7 +59,7 @@ export const A1: React.FC<SceneProps> = ({tl, from, start, end}) => {
             const [ax, ay] = pos(u);
             return <Animal key={`${i}${j}`} kind={k.kind} x={ax + j * 18} y={ay + j * 10} s={k.s * (1 - 0.18 * u)} flip t={t} seed={i * 2 + j} opacity={u > 0.9 ? (1 - u) * 10 : 1} />;
           }))}
-          <Person look={NOAH} x={940} y={1800} scale={0.6} flip t={t} seed={2} expressions={[[start - 1, 'neutral'], [tDoor, 'relief']]} poses={[[start - 1, 'blessing']]} />
+          <Person look={NOAH} x={900} y={1830} scale={0.78} flip t={t} seed={2} expressions={[[start - 1, 'neutral'], [tDoor, 'relief']]} poses={[[start - 1, 'idle']]} lookX={-0.7} />
         </Stage>
       </Camera>
     </AbsoluteFill>
@@ -137,7 +137,7 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const tChrist = tl.at('door is Christ');
   const tPierced = tl.at('pierced');
   const tBlood = tl.at('blood and water');
-  const cross = ramp(t, tPierced - 0.4, tPierced - 0.1); // quick, clean cut to the cross
+  const cross = ramp(t, tPierced - 0.25, tPierced - 0.08); // quick, clean cut to the cross
   const spear = ramp(t, tPierced + 0.2, tBlood - 0.2);
   const crowd = [
     {look: NEOPHYTE, x: 330, y: 1760, s: 0.62, seed: 1}, {look: ISRAELITE_MAN, x: 760, y: 1790, s: 0.62, seed: 2},
