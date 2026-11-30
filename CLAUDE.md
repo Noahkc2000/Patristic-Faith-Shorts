@@ -254,6 +254,7 @@ Add a new line each time I correct something, with the date:
   Don't smile during solemn or judgment moments (e.g. the door shutting before the flood). Avoid the `praying` pose in wide shots (reads as folded/crossed arms); arms at the sides (`idle`) instead.
   Before rendering, crop full-size close-ups of every face at each expression change and check them against what is happening in the story.
 * [2026-11-30] Staging: characters never block the action (e.g. Noah stands beside the ramp, not in front of it); people never walk through each other; important animals/props are large enough to read; no symbolic action that looks odd (e.g. a spear stabbing an empty cross).
+* [2026-11-30] Eyes: the owner compared five eye styles (`EyeOptions` composition) and chose to KEEP the current `storybook` eyes (glossy dark ovals with a highlight). Don't switch eye styles unless asked; `iris`, `lidded`, `soft` and `almond` stay available as options.
 * [YYYY-MM-DD] [the rule]
 
 
