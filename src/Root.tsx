@@ -16,6 +16,8 @@ import {JonahThumb} from './JonahThumb';
 import {JonahThumbCode} from './JonahThumbCode';
 import {MoralVideo, moralDuration} from './moral/MoralVideo';
 import {MoralThumb} from './moral/MoralThumb';
+import {GodVideo, godDuration} from './god/GodVideo';
+import {GodThumb} from './god/GodThumb';
 import {JonahCode, jonahCodeDuration} from './jonah/JonahCode';
 import {JonahT1, JonahT2, JonahT3, JonahT4, JonahT5} from './JonahThumbs';
 import {BeardSheet, CostumeSheet, HeadShapes, PoseTest, TurnTest} from './StyleLab';
@@ -44,6 +46,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ThumbnailWide" component={ThumbnailWide} durationInFrames={1} fps={FPS} width={1280} height={720} />
     <Composition id="JonahEdit" component={JonahEdit} durationInFrames={jonahEditDuration} fps={FPS} width={W} height={H} />
     <Composition id="JonahThumb" component={JonahThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="GodThumb" component={GodThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="CanGodDie" component={GodVideo} durationInFrames={godDuration} fps={FPS} width={W} height={H} />
     <Composition id="MoralThumb" component={MoralThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="MoralArgument" component={MoralVideo} durationInFrames={moralDuration} fps={FPS} width={W} height={H} />
     <Composition id="JonahThumbCode" component={JonahThumbCode} durationInFrames={1} fps={FPS} width={W} height={H} />

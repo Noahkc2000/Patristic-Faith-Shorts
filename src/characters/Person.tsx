@@ -16,7 +16,7 @@ export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | '
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
   | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
-  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing' | 'orans' | 'outstretch' | 'reach';
+  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing' | 'orans' | 'outstretch' | 'reach' | 'grief' | 'cross' | 'chop';
 
 export type Look = {
   skin: string;
@@ -40,6 +40,7 @@ export type Look = {
   bishopPattern?: 'polystavrion' | 'plain'; // 4th–5th c. bishops: plain phelonion; icons show the crossed (polystavrion) pattern
   melote?: string; // sheepskin cape (Desert Fathers)
   kilt?: boolean; // Egyptian soldier: bare chest + white linen kilt
+  loincloth?: boolean; // with kilt: plain linen loincloth, no collar (Christ on the cross, icon style)
   collar?: string; // Egyptian broad collar
   chlamys?: string; // emperor's cloak
   himation?: string;
@@ -67,6 +68,9 @@ export type PersonProps = {
   back?: boolean; // seen from behind (walking away from the camera): no face, back of the head and hair, veil hangs over the back
   extra?: (hands: {l: Pt; r: Pt}) => React.ReactNode; // draw items in hands
   opacity?: number;
+  hands?: {l: [number, number]; r: [number, number]}; // exact hand targets in rig units (overrides the pose), e.g. gripping a wrist
+  eyesClosed?: number; // 0..1: eyes gently closed (sleep, prayer, death)
+  tilt?: number; // extra head tilt in degrees (e.g. the inclined head of the Crucifixion icon)
   faceStyle?: FaceStyle;
   headScale?: number; // default 1.3 (big round heads); ~1.05 = more realistic proportions
   headStretch?: [number, number]; // [width, height] multipliers: oval/egg/wide heads
@@ -194,6 +198,12 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
       return {l: [-245, -400], r: [245, -400]};
     case 'reach': // right hand reaching up toward someone
       return {l: [-110, -235], r: [232, -500 + 4 * s2]};
+    case 'grief': // icon gesture of sorrow: right hand raised to the cheek
+      return {l: [-70, -300], r: [60, -545]};
+    case 'cross': // arms straight out along the crossbeam (Crucifixion icon)
+      return {l: [-272, -440], r: [272, -440]};
+    case 'chop': // both hands together on an axe handle, raised over the right shoulder
+      return {l: [120, -560 + 6 * s1], r: [160, -600 + 6 * s1]};
     case 'idle':
     default:
       return {l: [-118, -215 + 3 * s2], r: [118, -215 + 3 * s1]};
@@ -233,6 +243,9 @@ export const Person: React.FC<PersonProps> = ({
   turn = 0,
   build = 1,
   neck,
+  eyesClosed = 0,
+  tilt = 0,
+  hands: handsProp,
 }) => {
   const styleCtx = React.useContext(CharacterStyleContext);
   const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
@@ -253,19 +266,19 @@ export const Person: React.FC<PersonProps> = ({
   const walkPh = (t + seed * 0.37) * 2 * Math.PI * 1.6;
   const bob = walking ? -Math.abs(Math.sin(walkPh)) * 10 : breath * 2.5;
   const sway = walking ? Math.sin(walkPh) * 1.6 : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // gentle weight shift when standing
-  const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 + turn * 3; // small natural head tilt, different for everyone
+  const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt; // small natural head tilt, different for everyone
   const hemSway = walking ? Math.sin(walkPh - 0.6) * 4 : Math.sin(t * 0.6 + seed) * 1.0; // robe hem trails the body
   const beardSway = Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 3 : 0);
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
   const blinkT = ph * period; // seconds into cycle
-  const blink = blinkT < 0.13 ? Math.sin((blinkT / 0.13) * Math.PI) : 0;
+  const blink = Math.max(eyesClosed, blinkT < 0.13 ? Math.sin((blinkT / 0.13) * Math.PI) : 0);
   const mouthOpen = talking ? speech(t, seed) : 0;
   const browTalk = talking ? Math.max(0, Math.sin(t * 1.6 + seed)) * -3 : 0;
 
   const hA = handTargets(ps.prev, t, seed, talking);
   const hB = handTargets(ps.cur, t, seed, talking);
-  const hands = {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt};
+  const hands = handsProp ?? {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt};
   const shoulderY = -405;
   const SL: Pt = [-80 * build, shoulderY];
   const SR: Pt = [80 * build, shoulderY];
@@ -301,8 +314,8 @@ export const Person: React.FC<PersonProps> = ({
         <g>
           {[-1, 1].map((sd, k) => (
             <g key={sd}>
-              <line x1={sd * 38} y1={-80} x2={sd * 44} y2={-14 - lift(k)} stroke={INK} strokeWidth={42} strokeLinecap="round" />
-              <line x1={sd * 38} y1={-80} x2={sd * 44} y2={-14 - lift(k)} stroke={look.skin} strokeWidth={28} strokeLinecap="round" />
+              <line x1={sd * 38} y1={look.loincloth ? -130 : -80} x2={sd * 44} y2={-14 - lift(k)} stroke={INK} strokeWidth={42} strokeLinecap="round" />
+              <line x1={sd * 38} y1={look.loincloth ? -130 : -80} x2={sd * 44} y2={-14 - lift(k)} stroke={look.skin} strokeWidth={28} strokeLinecap="round" />
               <ellipse cx={sd * 50} cy={-6 - lift(k)} rx={30} ry={13} fill={col} stroke={INK} strokeWidth={6} />
             </g>
           ))}
@@ -344,11 +357,21 @@ export const Person: React.FC<PersonProps> = ({
         <g>
           <path d="M -80 -432 Q -104 -420 -100 -330 L -86 -215 L 86 -215 L 100 -330 Q 104 -420 80 -432 Z" fill={look.skin} stroke={INK} strokeWidth={OUT} />
           <path d="M 30 -425 Q 95 -415 98 -330 L 86 -220 L 40 -220 Q 60 -320 30 -425 Z" fill={look.skinShade} />
-          <path d="M -80 -430 Q 0 -360 80 -430 L 70 -440 Q 0 -400 -70 -440 Z" fill={look.collar ?? C.gold} stroke={INK} strokeWidth={5} />
-          <path d="M -76 -428 Q 0 -340 76 -428" fill="none" stroke={C.blue} strokeWidth={10} />
-          <path d="M -94 -232 L 94 -232 L 112 -70 Q 0 -50 -112 -70 Z" fill="#F4EFE4" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
-          <path d="M -24 -228 L 24 -228 L 36 -66 L -36 -66 Z" fill="#E2D9C6" stroke={INK} strokeWidth={5} />
-          <rect x={-96} y={-244} width={192} height={20} rx={6} fill={look.belt ?? C.red} stroke={INK} strokeWidth={5} />
+          {!look.loincloth && <path d="M -80 -430 Q 0 -360 80 -430 L 70 -440 Q 0 -400 -70 -440 Z" fill={look.collar ?? C.gold} stroke={INK} strokeWidth={5} />}
+          {!look.loincloth && <path d="M -76 -428 Q 0 -340 76 -428" fill="none" stroke={C.blue} strokeWidth={10} />}
+          {look.loincloth ? (
+            <g>
+              <path d="M -96 -236 Q 0 -250 96 -236 L 104 -120 Q 40 -96 0 -110 Q -40 -96 -104 -120 Z" fill="#F4EFE4" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+              <path d="M -60 -230 Q -50 -170 -70 -116 M 10 -236 Q 20 -170 6 -108 M 60 -232 Q 72 -170 66 -114" fill="none" stroke="#C9BFA8" strokeWidth={5} strokeLinecap="round" />
+              <path d="M 70 -236 Q 110 -230 118 -200 L 96 -150 Z" fill="#E6DDC8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            </g>
+          ) : (
+            <g>
+              <path d="M -94 -232 L 94 -232 L 112 -70 Q 0 -50 -112 -70 Z" fill="#F4EFE4" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+              <path d="M -24 -228 L 24 -228 L 36 -66 L -36 -66 Z" fill="#E2D9C6" stroke={INK} strokeWidth={5} />
+              <rect x={-96} y={-244} width={192} height={20} rx={6} fill={look.belt ?? C.red} stroke={INK} strokeWidth={5} />
+            </g>
+          )}
         </g>
       );
     }

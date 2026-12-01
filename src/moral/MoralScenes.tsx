@@ -28,7 +28,7 @@ const SilDefs: React.FC<{id: string; col?: [number, number, number]}> = ({id, co
 );
 
 /* ======================= the storyteller's cell (lamplight) ======================= */
-const MonkCell: React.FC<{t: number; lit: number; bookOpen: number; lookY: number; expressions: [number, any][]; talk: boolean; turn?: number; glow?: number}> = ({t, lit, bookOpen, lookY, expressions, talk, turn = 0, glow = 0}) => {
+export const MonkCell: React.FC<{t: number; lit: number; bookOpen: number; lookY: number; expressions: [number, any][]; talk: boolean; turn?: number; glow?: number}> = ({t, lit, bookOpen, lookY, expressions, talk, turn = 0, glow = 0}) => {
   const id = uidOf();
   const lampX = 750, lampY = 1434;
   return (

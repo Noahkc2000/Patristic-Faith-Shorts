@@ -1,0 +1,842 @@
+[
+ {
+  "word": "Every",
+  "start": 0.16,
+  "end": 0.38
+ },
+ {
+  "word": "Sunday,",
+  "start": 0.5,
+  "end": 0.94
+ },
+ {
+  "word": "Orthodox",
+  "start": 1.24,
+  "end": 1.72
+ },
+ {
+  "word": "Christians",
+  "start": 1.78,
+  "end": 2.26
+ },
+ {
+  "word": "sing",
+  "start": 2.36,
+  "end": 2.56
+ },
+ {
+  "word": "something",
+  "start": 2.62,
+  "end": 2.92
+ },
+ {
+  "word": "shocking,",
+  "start": 3.12,
+  "end": 3.62
+ },
+ {
+  "word": "that",
+  "start": 4.2,
+  "end": 4.34
+ },
+ {
+  "word": "Christ,",
+  "start": 4.4,
+  "end": 4.9
+ },
+ {
+  "word": "one",
+  "start": 5.3,
+  "end": 5.38
+ },
+ {
+  "word": "of",
+  "start": 5.44,
+  "end": 5.5
+ },
+ {
+  "word": "the",
+  "start": 5.54,
+  "end": 5.62
+ },
+ {
+  "word": "Holy",
+  "start": 5.68,
+  "end": 5.92
+ },
+ {
+  "word": "Trinity,",
+  "start": 6.06,
+  "end": 6.48
+ },
+ {
+  "word": "was",
+  "start": 6.78,
+  "end": 6.92
+ },
+ {
+  "word": "crucified.",
+  "start": 7.0,
+  "end": 7.68
+ },
+ {
+  "word": "So,",
+  "start": 8.38,
+  "end": 8.68
+ },
+ {
+  "word": "can",
+  "start": 9.24,
+  "end": 9.38
+ },
+ {
+  "word": "God",
+  "start": 9.48,
+  "end": 9.72
+ },
+ {
+  "word": "die?",
+  "start": 9.86,
+  "end": 10.16
+ },
+ {
+  "word": "If",
+  "start": 10.96,
+  "end": 11.04
+ },
+ {
+  "word": "God",
+  "start": 11.1,
+  "end": 11.3
+ },
+ {
+  "word": "died,",
+  "start": 11.42,
+  "end": 11.8
+ },
+ {
+  "word": "who",
+  "start": 12.18,
+  "end": 12.3
+ },
+ {
+  "word": "held",
+  "start": 12.36,
+  "end": 12.52
+ },
+ {
+  "word": "the",
+  "start": 12.56,
+  "end": 12.66
+ },
+ {
+  "word": "universe",
+  "start": 12.74,
+  "end": 13.1
+ },
+ {
+  "word": "together",
+  "start": 13.14,
+  "end": 13.44
+ },
+ {
+  "word": "for",
+  "start": 13.5,
+  "end": 13.64
+ },
+ {
+  "word": "three",
+  "start": 13.7,
+  "end": 13.9
+ },
+ {
+  "word": "days?",
+  "start": 13.98,
+  "end": 14.38
+ },
+ {
+  "word": "But",
+  "start": 15.14,
+  "end": 15.38
+ },
+ {
+  "word": "if",
+  "start": 15.46,
+  "end": 15.54
+ },
+ {
+  "word": "only",
+  "start": 15.6,
+  "end": 15.8
+ },
+ {
+  "word": "a",
+  "start": 15.86,
+  "end": 15.92
+ },
+ {
+  "word": "man",
+  "start": 16.04,
+  "end": 16.32
+ },
+ {
+  "word": "died,",
+  "start": 16.4,
+  "end": 16.74
+ },
+ {
+  "word": "how",
+  "start": 17.32,
+  "end": 17.46
+ },
+ {
+  "word": "could",
+  "start": 17.48,
+  "end": 17.66
+ },
+ {
+  "word": "one",
+  "start": 17.78,
+  "end": 17.9
+ },
+ {
+  "word": "man's",
+  "start": 17.96,
+  "end": 18.22
+ },
+ {
+  "word": "death",
+  "start": 18.34,
+  "end": 18.58
+ },
+ {
+  "word": "save",
+  "start": 18.7,
+  "end": 18.9
+ },
+ {
+  "word": "the",
+  "start": 18.94,
+  "end": 19.02
+ },
+ {
+  "word": "world?",
+  "start": 19.08,
+  "end": 19.44
+ },
+ {
+  "word": "Christ",
+  "start": 20.2,
+  "end": 20.6
+ },
+ {
+  "word": "is",
+  "start": 20.66,
+  "end": 20.8
+ },
+ {
+  "word": "one",
+  "start": 20.9,
+  "end": 21.08
+ },
+ {
+  "word": "person,",
+  "start": 21.18,
+  "end": 21.56
+ },
+ {
+  "word": "the",
+  "start": 21.96,
+  "end": 22.02
+ },
+ {
+  "word": "eternal",
+  "start": 22.08,
+  "end": 22.56
+ },
+ {
+  "word": "Son,",
+  "start": 22.7,
+  "end": 22.96
+ },
+ {
+  "word": "with",
+  "start": 23.28,
+  "end": 23.44
+ },
+ {
+  "word": "two",
+  "start": 23.52,
+  "end": 23.64
+ },
+ {
+  "word": "natures,",
+  "start": 23.74,
+  "end": 24.18
+ },
+ {
+  "word": "fully",
+  "start": 24.7,
+  "end": 24.92
+ },
+ {
+  "word": "God",
+  "start": 25.02,
+  "end": 25.34
+ },
+ {
+  "word": "and",
+  "start": 25.58,
+  "end": 25.68
+ },
+ {
+  "word": "fully",
+  "start": 25.82,
+  "end": 26.04
+ },
+ {
+  "word": "man,",
+  "start": 26.14,
+  "end": 26.42
+ },
+ {
+  "word": "united",
+  "start": 27.06,
+  "end": 27.54
+ },
+ {
+  "word": "but",
+  "start": 27.98,
+  "end": 28.14
+ },
+ {
+  "word": "never",
+  "start": 28.26,
+  "end": 28.46
+ },
+ {
+  "word": "mixed.",
+  "start": 28.56,
+  "end": 28.94
+ },
+ {
+  "word": "So",
+  "start": 29.7,
+  "end": 29.82
+ },
+ {
+  "word": "who",
+  "start": 29.9,
+  "end": 30.06
+ },
+ {
+  "word": "died",
+  "start": 30.12,
+  "end": 30.32
+ },
+ {
+  "word": "on",
+  "start": 30.34,
+  "end": 30.42
+ },
+ {
+  "word": "the",
+  "start": 30.44,
+  "end": 30.5
+ },
+ {
+  "word": "cross?",
+  "start": 30.56,
+  "end": 30.98
+ },
+ {
+  "word": "The",
+  "start": 31.52,
+  "end": 31.64
+ },
+ {
+  "word": "Son",
+  "start": 31.72,
+  "end": 31.86
+ },
+ {
+  "word": "of",
+  "start": 31.92,
+  "end": 31.98
+ },
+ {
+  "word": "God,",
+  "start": 32.06,
+  "end": 32.38
+ },
+ {
+  "word": "truly.",
+  "start": 32.86,
+  "end": 33.22
+ },
+ {
+  "word": "But",
+  "start": 33.82,
+  "end": 33.96
+ },
+ {
+  "word": "what",
+  "start": 34.16,
+  "end": 34.38
+ },
+ {
+  "word": "died?",
+  "start": 34.42,
+  "end": 34.74
+ },
+ {
+  "word": "Not",
+  "start": 35.36,
+  "end": 35.52
+ },
+ {
+  "word": "His",
+  "start": 35.58,
+  "end": 35.7
+ },
+ {
+  "word": "divinity.",
+  "start": 35.74,
+  "end": 36.22
+ },
+ {
+  "word": "God",
+  "start": 36.74,
+  "end": 36.98
+ },
+ {
+  "word": "cannot",
+  "start": 37.12,
+  "end": 37.48
+ },
+ {
+  "word": "die.",
+  "start": 37.56,
+  "end": 37.84
+ },
+ {
+  "word": "He",
+  "start": 38.46,
+  "end": 38.58
+ },
+ {
+  "word": "died",
+  "start": 38.62,
+  "end": 38.94
+ },
+ {
+  "word": "in",
+  "start": 38.98,
+  "end": 39.06
+ },
+ {
+  "word": "His",
+  "start": 39.12,
+  "end": 39.26
+ },
+ {
+  "word": "humanity.",
+  "start": 39.32,
+  "end": 39.9
+ },
+ {
+  "word": "St.",
+  "start": 40.64,
+  "end": 40.86
+ },
+ {
+  "word": "John",
+  "start": 40.9,
+  "end": 41.06
+ },
+ {
+  "word": "of",
+  "start": 41.1,
+  "end": 41.16
+ },
+ {
+  "word": "Damascus",
+  "start": 41.2,
+  "end": 41.72
+ },
+ {
+  "word": "said,",
+  "start": 41.8,
+  "end": 42.0
+ },
+ {
+  "word": "\"Chop",
+  "start": 42.4,
+  "end": 42.64
+ },
+ {
+  "word": "down",
+  "start": 42.7,
+  "end": 42.82
+ },
+ {
+  "word": "a",
+  "start": 42.86,
+  "end": 42.94
+ },
+ {
+  "word": "tree",
+  "start": 43.0,
+  "end": 43.24
+ },
+ {
+  "word": "while",
+  "start": 43.32,
+  "end": 43.44
+ },
+ {
+  "word": "the",
+  "start": 43.48,
+  "end": 43.58
+ },
+ {
+  "word": "sun",
+  "start": 43.64,
+  "end": 43.84
+ },
+ {
+  "word": "shines",
+  "start": 43.9,
+  "end": 44.18
+ },
+ {
+  "word": "on",
+  "start": 44.24,
+  "end": 44.34
+ },
+ {
+  "word": "it.",
+  "start": 44.38,
+  "end": 44.48
+ },
+ {
+  "word": "The",
+  "start": 44.9,
+  "end": 45.0
+ },
+ {
+  "word": "tree",
+  "start": 45.04,
+  "end": 45.2
+ },
+ {
+  "word": "falls,",
+  "start": 45.34,
+  "end": 45.76
+ },
+ {
+  "word": "but",
+  "start": 46.14,
+  "end": 46.24
+ },
+ {
+  "word": "the",
+  "start": 46.28,
+  "end": 46.38
+ },
+ {
+  "word": "sunlight",
+  "start": 46.46,
+  "end": 46.9
+ },
+ {
+  "word": "is",
+  "start": 46.96,
+  "end": 47.08
+ },
+ {
+  "word": "never",
+  "start": 47.18,
+  "end": 47.36
+ },
+ {
+  "word": "cut.\"",
+  "start": 47.48,
+  "end": 47.74
+ },
+ {
+  "word": "And",
+  "start": 48.3,
+  "end": 48.38
+ },
+ {
+  "word": "when",
+  "start": 48.44,
+  "end": 48.56
+ },
+ {
+  "word": "His",
+  "start": 48.6,
+  "end": 48.76
+ },
+ {
+  "word": "soul",
+  "start": 48.84,
+  "end": 49.08
+ },
+ {
+  "word": "left",
+  "start": 49.12,
+  "end": 49.3
+ },
+ {
+  "word": "His",
+  "start": 49.34,
+  "end": 49.5
+ },
+ {
+  "word": "body,",
+  "start": 49.54,
+  "end": 49.82
+ },
+ {
+  "word": "His",
+  "start": 50.16,
+  "end": 50.28
+ },
+ {
+  "word": "divinity",
+  "start": 50.32,
+  "end": 50.8
+ },
+ {
+  "word": "never",
+  "start": 50.94,
+  "end": 51.18
+ },
+ {
+  "word": "left",
+  "start": 51.22,
+  "end": 51.42
+ },
+ {
+  "word": "either",
+  "start": 51.52,
+  "end": 51.74
+ },
+ {
+  "word": "one.",
+  "start": 51.88,
+  "end": 52.08
+ },
+ {
+  "word": "As",
+  "start": 52.7,
+  "end": 52.78
+ },
+ {
+  "word": "the",
+  "start": 52.82,
+  "end": 52.9
+ },
+ {
+  "word": "Church",
+  "start": 52.96,
+  "end": 53.2
+ },
+ {
+  "word": "sings,",
+  "start": 53.28,
+  "end": 53.62
+ },
+ {
+  "word": "\"In",
+  "start": 54.1,
+  "end": 54.2
+ },
+ {
+  "word": "the",
+  "start": 54.24,
+  "end": 54.34
+ },
+ {
+  "word": "tomb",
+  "start": 54.4,
+  "end": 54.68
+ },
+ {
+  "word": "with",
+  "start": 54.72,
+  "end": 54.84
+ },
+ {
+  "word": "His",
+  "start": 54.86,
+  "end": 54.98
+ },
+ {
+  "word": "body,",
+  "start": 55.08,
+  "end": 55.4
+ },
+ {
+  "word": "in",
+  "start": 55.86,
+  "end": 55.98
+ },
+ {
+  "word": "Hades",
+  "start": 56.06,
+  "end": 56.48
+ },
+ {
+  "word": "with",
+  "start": 56.52,
+  "end": 56.62
+ },
+ {
+  "word": "His",
+  "start": 56.66,
+  "end": 56.8
+ },
+ {
+  "word": "soul,",
+  "start": 56.88,
+  "end": 57.16
+ },
+ {
+  "word": "on",
+  "start": 57.74,
+  "end": 57.82
+ },
+ {
+  "word": "the",
+  "start": 57.86,
+  "end": 57.96
+ },
+ {
+  "word": "throne",
+  "start": 58.0,
+  "end": 58.42
+ },
+ {
+  "word": "with",
+  "start": 58.46,
+  "end": 58.58
+ },
+ {
+  "word": "the",
+  "start": 58.62,
+  "end": 58.7
+ },
+ {
+  "word": "Father,",
+  "start": 58.78,
+  "end": 59.12
+ },
+ {
+  "word": "all",
+  "start": 59.64,
+  "end": 59.76
+ },
+ {
+  "word": "at",
+  "start": 59.8,
+  "end": 59.92
+ },
+ {
+  "word": "once.\"",
+  "start": 59.98,
+  "end": 60.32
+ },
+ {
+  "word": "Death",
+  "start": 61.08,
+  "end": 61.28
+ },
+ {
+  "word": "swallowed",
+  "start": 61.42,
+  "end": 61.74
+ },
+ {
+  "word": "a",
+  "start": 61.78,
+  "end": 61.86
+ },
+ {
+  "word": "body",
+  "start": 61.9,
+  "end": 62.24
+ },
+ {
+  "word": "and",
+  "start": 62.64,
+  "end": 62.78
+ },
+ {
+  "word": "found",
+  "start": 62.84,
+  "end": 63.06
+ },
+ {
+  "word": "God",
+  "start": 63.18,
+  "end": 63.4
+ },
+ {
+  "word": "inside.",
+  "start": 63.46,
+  "end": 63.98
+ },
+ {
+  "word": "That's",
+  "start": 64.62,
+  "end": 64.819
+ },
+ {
+  "word": "why",
+  "start": 64.86,
+  "end": 65.0
+ },
+ {
+  "word": "we",
+  "start": 65.04,
+  "end": 65.16
+ },
+ {
+  "word": "sing,",
+  "start": 65.239,
+  "end": 65.48
+ },
+ {
+  "word": "\"He",
+  "start": 65.88,
+  "end": 66.04
+ },
+ {
+  "word": "trampled",
+  "start": 66.12,
+  "end": 66.54
+ },
+ {
+  "word": "down",
+  "start": 66.6,
+  "end": 66.82
+ },
+ {
+  "word": "death",
+  "start": 66.92,
+  "end": 67.24
+ },
+ {
+  "word": "by",
+  "start": 67.58,
+  "end": 67.78
+ },
+ {
+  "word": "death.\"",
+  "start": 67.88,
+  "end": 68.2
+ }
+]
