@@ -15,3 +15,5 @@ music/
 # Finished videos stay out of the public repo (they contain owner-supplied clips and narration)
 *.mp4
 /*.png
+jonah_clips/
+public/jonah/
