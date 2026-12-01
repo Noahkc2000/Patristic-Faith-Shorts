@@ -270,7 +270,7 @@ export const J2: React.FC<SceneProps> = ({tl, from, start, end}) => {
     <AbsoluteFill>
       <View o={1 - vIn}>
         <Camera p={(t - start) / 6} zoom={[1.0, 1.05]} shake={(t > tSw - 0.05 && t < tSw + 0.7) || (t > tSplash && t < tSplash + 0.25) ? 3 : 0} t={t}>
-          <Stage><Shot t={t} keys={[[start, 540, 960, 1], [tThrown - 0.2, 540, 960, 1], [tSplash, 400, 1250, 1.15], [tUp + 0.2, 420, 1200, 1.25], [tSw, 330, 1330, 1.4], [tSw + 0.25, 330, 1330, 1.4], [tSw + 1.0, 540, 1100, 1.05]]}>
+          <Stage><Shot t={t} keys={[[start, 540, 960, 1], [tThrown - 0.2, 540, 960, 1], [tSplash, 400, 1150, 1.15], [tUp + 0.2, 420, 1100, 1.25], [tSw, 330, 1330, 1.4], [tSw + 0.25, 330, 1330, 1.4], [tSw + 1.0, 540, 1100, 1.05]]}>
             <Sky top="#141C2E" mid="#2C3850" bottom="#56667E" horizon={1150} />
             {[[220, 300, 1.8], [800, 240, 2.0], [520, 520, 1.5]].map(([cx, cy, cs], i) => (
               <g key={i} transform={`translate(${(cx as number) + Math.sin(t * 0.4 + i) * 20} ${cy}) scale(${cs})`}>
@@ -597,7 +597,7 @@ export const J5: React.FC<SceneProps> = ({tl, from, start, end}) => {
   return (
     <AbsoluteFill>
       <Camera p={(t - start) / (end - start)} zoom={[1.0, 1.05]} y={[0, -20]}>
-        <Stage><Shot t={t} keys={[[start - 0.5, 540, 1600, 2.0], [start + 0.6, 540, 1600, 2.0], [tGates - 0.2, 540, 1250, 1.2], [tLocks, 540, 1560, 1.35], [tLocks + 1.0, 540, 1560, 1.35], [tRaise - 0.3, 540, 1150, 1.0]]}>
+        <Stage><Shot t={t} keys={[[start - 0.5, 540, 1100, 1.35], [tGates - 0.2, 540, 1150, 1.2], [tRaise - 0.3, 540, 1150, 1.0]]}>
           <defs>
             <pattern id={`${id}m`} width="30" height="30" patternUnits="userSpaceOnUse">
               <rect width="30" height="30" fill="#D7B04A" /><rect x="1.5" y="1.5" width="12.5" height="12.5" fill="#DDB852" /><rect x="16" y="1.5" width="12.5" height="12.5" fill="#D3AA44" />
@@ -689,8 +689,8 @@ export const J6: React.FC<SceneProps> = ({tl, from, start, end}) => {
           <Stage><Shot t={t} keys={[[tJW - 1.1, 540, 1200, 1.0], [tLand - 0.3, 540, 1200, 1.0], [tLand + 0.2, 420, 1330, 1.3], [tTomb, 420, 1330, 1.3]]}>
             <Sky top="#F2A86A" mid="#F7CE96" bottom="#FCE6BE" horizon={1100} />
             <Sun x={760} y={1020} r={70} />
-            <Cloud x={250} y={420} s={1.1} color="#FFF4E0" light="#fff" seed={4} drift={t * 5} />
-            <Birds t={t + 20} y={380} n={4} seed={7} dir={-1} />
+            <Cloud x={250} y={270} s={1.0} color="#FFF4E0" light="#fff" seed={4} drift={t * 5} />
+            <Birds t={t + 20} y={640} n={4} seed={7} dir={-1} />
             <SeaBands t={t} horizon={1100} rows={7} calm={0.6} sunX={760} colors={['#E6B48A', '#2E6E99']} />
             {/* the great fish, lying in the shallows */}
             <GreatFish x={860} y={1290} s={1.12} t={t} mouth={mouth} rot={-4} wink={wink} spout={spout} />

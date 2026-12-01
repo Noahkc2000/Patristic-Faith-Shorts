@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame}
 import wordsJson from '../data/jonah_words.json';
 import {Timeline, Word} from '../lib/timing';
 import {FPS} from '../theme';
-import {PhraseCaptions} from '../components/PhraseCaptions';
+import {Captions} from '../components/Captions';
 import {SceneProps} from '../scenes/common';
 import {CharacterStyleContext} from '../characters/Person';
 import {J1, J2, J3, J4, J5, J6} from './JonahScenes';
@@ -29,6 +29,8 @@ const SoftVignette: React.FC = () => (
   <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 62%, rgba(10,6,2,0.16) 100%)'}} />
 );
 
+const CAPTIONS = {maxWords: 3, maxChars: 12, emphasis: ['swallowed', 'risen']};
+
 export const JonahCode: React.FC = () => (
   <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
     <AbsoluteFill style={{background: '#0B1638'}}>
@@ -43,7 +45,8 @@ export const JonahCode: React.FC = () => (
         );
       })}
       <SoftVignette />
-      <PhraseCaptions tl={tl} options={{}} top={150} size={92} maxChars={26} maxWords={5} />
+      {/* bold Shorts captions: 2–3 words, spoken word in yellow, upper third (below YouTube's top bar, above faces) */}
+      <Captions tl={tl} options={CAPTIONS} top={430} size={112} highlight="#FFD93B" base="#FFFFFF" />
       <EndFade />
       <Audio src={staticFile('jonah/voice.mp3')} />
     </AbsoluteFill>

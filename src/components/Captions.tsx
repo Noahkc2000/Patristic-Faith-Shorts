@@ -164,7 +164,12 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
     );
   }
 
-  const size = chunk.emphasis ? Math.round(baseSize * 1.25) : baseSize;
+  // auto-fit: shrink the font if the caption would be wider than the safe area (so letters are never cut off)
+  const want = chunk.emphasis ? Math.round(baseSize * 1.2) : baseSize;
+  const letters = chunk.words.reduce((n, w) => n + clean(w.word).length, 0);
+  const est = letters * want * 0.8 + (chunk.words.length - 1) * 22 + want * 0.35;
+  const avail = 1080 - 50 - 150 - 20;
+  const size = est > avail ? Math.floor((want * avail) / est) : want;
   return (
     <div style={container}>
       <div style={{display: 'flex', gap: 22, flexWrap: 'nowrap'}}>
