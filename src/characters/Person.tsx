@@ -188,7 +188,7 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
     case 'tambourine':
       return {l: [-120, -250], r: [165, -650 + 18 * Math.sin(t * 9)]};
     case 'orans': // prayer with hands raised, palms open (icon gesture)
-      return {l: [-185, -470 + 4 * s2], r: [185, -470 + 4 * s1]};
+      return {l: [-215, -525 + 4 * s2], r: [215, -525 + 4 * s1]};
     case 'outstretch': // arms out to both sides (Christ raising Adam and Eve)
       return {l: [-245, -400], r: [245, -400]};
     case 'reach': // right hand reaching up toward someone
@@ -598,11 +598,13 @@ export const Person: React.FC<PersonProps> = ({
     const tipW = {trimmed: 90, short: 62, medium: 34, long: 34, pointed: 6, forked: 20}[st];
     const w = {trimmed: 118, short: 114, medium: 100, long: 90, pointed: 86, forked: 90}[st];
     const mid = (-452 + bottom) / 2;
-    const left = `M -120 -528 C -128 -490, -${w} ${mid - 20}, -${w * 0.82} ${mid + 8} C -${w * 0.62} ${bottom - 24}, -${tipW + 10} ${bottom + 8}, `;
+    // with short hair the sideburns start lower and lie on the cheek, so skin and ears show between hair and beard
+    const sy = look.hairStyle === 'short' ? -500 : -528, sx = look.hairStyle === 'short' ? 116 : 120;
+    const left = `M -${sx} ${sy} C -128 -470, -${w} ${mid - 20}, -${w * 0.82} ${mid + 8} C -${w * 0.62} ${bottom - 24}, -${tipW + 10} ${bottom + 8}, `;
     const bottomPart = st === 'forked'
       ? `${-tipW} ${bottom} L ${-tipW * 0.2} ${bottom - 40} L ${tipW * 0.2} ${bottom - 40} L ${tipW} ${bottom} `
       : `0 ${bottom} `;
-    const right = `C ${tipW + 10} ${bottom + 8}, ${w * 0.62} ${bottom - 24}, ${w * 0.82} ${mid + 8} C ${w} ${mid - 20}, 128 -490, 120 -528 C 96 -470, 50 -452, 0 -454 C -50 -452, -96 -470, -120 -528 Z`;
+    const right = `C ${tipW + 10} ${bottom + 8}, ${w * 0.62} ${bottom - 24}, ${w * 0.82} ${mid + 8} C ${w} ${mid - 20}, 128 -470, ${sx} ${sy} C 96 -462, 50 -452, 0 -454 C -50 -452, -96 -462, -${sx} ${sy} Z`;
     const d = left + bottomPart + right;
     const strands = st === 'trimmed' ? [] : [-58, -28, 0, 28, 58];
     return (
@@ -645,7 +647,13 @@ export const Person: React.FC<PersonProps> = ({
           </g>
         );
       case 'short':
-        return <path d="M -124 -560 Q -130 -680 0 -684 Q 130 -680 124 -560 Q 100 -640 0 -640 Q -100 -640 -124 -560 Z" fill={hc} stroke={INK} strokeWidth={OUT} />;
+        // natural short hair: rounded crown, a soft uneven fringe of locks, sides that taper to points above the ears
+        return (
+          <g>
+            <path d="M -121 -582 C -136 -650, -90 -696, 0 -698 C 90 -696, 136 -650, 121 -582 C 114 -604, 104 -614, 90 -620 C 76 -600, 50 -608, 30 -626 C 12 -606, -16 -612, -36 -628 C -56 -608, -86 -612, -100 -606 C -110 -600, -117 -592, -121 -582 Z" fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M -60 -680 Q -30 -660 -20 -632 M 20 -684 Q 46 -664 52 -636 M 80 -664 Q 100 -640 104 -612" fill="none" stroke="#fff" strokeOpacity={0.16} strokeWidth={6} strokeLinecap="round" />
+          </g>
+        );
       case 'bob':
         return (
           <path d="M -134 -540 Q -142 -690 0 -692 Q 142 -690 134 -540 L 112 -540 Q 108 -616 0 -622 Q -108 -616 -112 -540 Z" fill={hc} stroke={INK} strokeWidth={OUT} />
@@ -863,6 +871,12 @@ export const Person: React.FC<PersonProps> = ({
           </g>
         )}
         <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+          {!back && look.hairStyle === 'short' && (!look.head || look.head === 'none' || look.head === 'band') && [-1, 1].map((sd) => (
+            <g key={`fear${sd}`}>
+              <ellipse cx={sd * (HR + 2)} cy={HY + 4} rx={16} ry={26} fill={look.skin} stroke={INK} strokeWidth={6} />
+              <ellipse cx={sd * (HR + 4)} cy={HY + 4} rx={6} ry={14} fill={look.skinShade} />
+            </g>
+          ))}
           {/* head */}
           <circle cx={0} cy={HY} r={HR} fill={look.skin} stroke={INK} strokeWidth={OUT} />
           <clipPath id={`${uid}head`}>
