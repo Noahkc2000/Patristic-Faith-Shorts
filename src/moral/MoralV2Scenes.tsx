@@ -164,7 +164,7 @@ export const S2: React.FC<ShotProps> = ({t, T}) => {
       <Platform x={440} y={1560} t={t} />
       <Shade lights={[{x: 440, y: 1200, r: 700}]} dark={0.35} />
       <Person look={MODERN_MAN} x={440} y={1560} scale={0.92} t={t} seed={31} lookX={0.35} lookY={-0.1} tilt={shrugTilt}
-        expressions={[[-1, 'neutral'], [T.your - 0.1, 'gentle']]} poses={[[-1, 'idle'], [T.your - 0.25, 'shrug']]} />
+        expressions={[[-1, 'neutral'], [T.your - 0.1, 'concern']]} poses={[[-1, 'idle'], [T.your - 0.25, 'shrug']]} />
       <OpinionBubble x={770} y={990} s={1.0} phase={phase} />
     </Cam>
   );
@@ -524,12 +524,22 @@ export const S12: React.FC<ShotProps> = ({t, T}) => {
         <LightRays x={540} y={1380} opacity={0.35 + 0.45 * rays} t={t} color="#FFF6D8" spread={1.6} />
         <rect x={-300} y={1640} width={1680} height={700} fill="#7A5A2A" opacity={0.55} />
         <Person look={CHRIST} x={540} y={1900} scale={1.28} t={t} seed={61} viseme={lip(t, T, 'christ')} lookY={0.18} tilt={t > T.goodness ? 3 : 0}
-          expressions={[[-1, 'peaceful'], [T.goodness, 'gentle']]} pose="blessing" hold={{l: <Codex x={4} y={0} s={1.1} r={-6} />}} />
+          expressions={[[-1, 'peaceful'], [T.goodness, 'gentle']]} pose="blessing" hold={{l: <GospelHeld />}} />
       </Cam>
       {flash > 0 && <rect x={0} y={0} width={1080} height={1920} fill="#FFF4D0" opacity={flash} />}
     </g>
   );
 };
+
+/* The Gospel book resting ON Christ's left palm (icon style): the book sits above the hand, its lower edge in the palm,
+   the fingers wrap over the bottom front edge (drawn on top by the grip layering), and a strip of page edges shows its thickness. */
+const GospelHeld: React.FC = () => (
+  <g transform="translate(14 -60) rotate(-6)">
+    <rect x={-50} y={56} width={100} height={14} rx={4} fill="#EFE3C8" stroke="#1B1611" strokeWidth={5} />
+    <path d="M -40 62 L 40 62 M -40 66 L 40 66" stroke="#B9A57E" strokeWidth={2} />
+    <Codex x={0} y={0} s={1.0} />
+  </g>
+);
 
 /* ======================= 14–15. St. John Chrysostom and the conscience ======================= */
 const SilDefs: React.FC<{id: string}> = ({id}) => (

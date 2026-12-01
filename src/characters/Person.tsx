@@ -282,8 +282,8 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
       return {l: [-272, -440], r: [272, -440]};
     case 'chop': // both hands together on an axe handle, raised over the right shoulder
       return {l: [120, -560 + 6 * s1], r: [160, -600 + 6 * s1]};
-    case 'shrug': // "I don't know": elbows tucked at the sides, forearms out to the sides, palms up, shoulders raised
-      return {l: [-190, -305], r: [190, -305]};
+    case 'shrug': // "I don't know": elbows out to the sides in a V, forearms angled up and out, hands wide at chest height, palms up
+      return {l: [-228, -382], r: [228, -382]};
     case 'teach': // open palm out to the left while the right hand holds a book at the chest
       return {l: [-190, -330 + 4 * s2], r: [44, -318]};
     case 'idle':
@@ -1036,7 +1036,7 @@ export const Person: React.FC<PersonProps> = ({
     const cuffW = sleeve === 'wide' ? ww * 1.75 : ww * 1.18;
     const cuffBack: Pt = [W[0] - ux * (sleeve === 'wide' ? 46 : 16), W[1] - uy * (sleeve === 'wide' ? 46 : 16)];
     const cuff = `M ${cuffBack[0] + nx * ww} ${cuffBack[1] + ny * ww} L ${W[0] + nx * cuffW} ${W[1] + ny * cuffW} Q ${W[0] + ux * 6} ${W[1] + uy * 6} ${W[0] - nx * cuffW} ${W[1] - ny * cuffW} L ${cuffBack[0] - nx * ww} ${cuffBack[1] - ny * ww} Z`;
-    const hand = handLayers(A.H, ang, side);
+    const hand = shrug > 0.5 ? handLayers(A.H, side > 0 ? -12 : 192, -side) : handLayers(A.H, ang, side);
     const held = side < 0 ? hold?.l : hold?.r;
     return (
       <g key={side}>
