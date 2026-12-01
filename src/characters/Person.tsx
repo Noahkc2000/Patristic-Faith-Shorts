@@ -684,6 +684,42 @@ export const Person: React.FC<PersonProps> = ({
     }
   };
 
+
+  // Back view of a mantle (palla) or headcloth: one piece of cloth that sits on the crown, follows the round of the head,
+  // narrows onto the shoulders and falls straight down the back with soft folds. Drawn OVER the arms, because the cloth
+  // covers the shoulders and upper arms; only the forearms and hands show below it.
+  const backDrape = () => {
+    const isMantle = look.head === 'mantle';
+    const col = look.headColor ?? '#EFE3C8';
+    const sh = look.headShade ?? mixHex(col, '#000000', 0.18);
+    const top = HY - HR - 8;
+    const sW = isMantle ? 108 : 100; // width over the shoulders
+    const hem = isMantle ? -250 : -372; // mantle reaches the middle of the back; headcloth the shoulder blades
+    const d = `M 0 ${top} C 82 ${top}, ${HR + 9} ${HY - 72}, ${HR + 9} ${HY + 8} C ${HR + 9} ${HY + 66}, ${sW + 4} -446, ${sW} -404 `
+      + `L ${sW + 6} ${hem} Q 0 ${hem + 34} ${-sW - 6} ${hem} L ${-sW} -404 C ${-sW - 4} -446, ${-HR - 9} ${HY + 66}, ${-HR - 9} ${HY + 8} `
+      + `C ${-HR - 9} ${HY - 72}, -82 ${top}, 0 ${top} Z`;
+    return (
+      <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+        <clipPath id={`${uid}drape`}><path d={d} /></clipPath>
+        <path d={d} fill={col} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+        <g clipPath={`url(#${uid}drape)`}>
+          {/* shadow side, away from the light */}
+          <path d={`M 52 ${top} C 120 ${HY - 60}, 140 ${HY + 40}, 150 ${hem + 40} L 260 ${hem + 40} L 260 ${top} Z`} fill={sh} opacity={0.85} />
+          {/* soft folds falling from the head */}
+          <path d={`M -38 ${HY + 70} Q -54 ${(HY + hem) / 2} -64 ${hem + 18}`} fill="none" stroke={sh} strokeWidth={9} strokeLinecap="round" />
+          <path d={`M 6 ${HY + 90} Q 10 ${(HY + hem) / 2 + 20} 4 ${hem + 26}`} fill="none" stroke={sh} strokeWidth={7} strokeLinecap="round" opacity={0.8} />
+          <path d={`M 52 ${HY + 80} Q 66 ${(HY + hem) / 2} 72 ${hem + 18}`} fill="none" stroke={sh} strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+          {/* gentle crease where the cloth bends from the head onto the shoulders */}
+          <path d={`M ${-HR + 10} ${HY + 66} Q 0 ${HY + 96} ${HR - 10} ${HY + 66}`} fill="none" stroke={sh} strokeWidth={6} strokeLinecap="round" opacity={0.7} />
+          {/* a light edge on the top of the head */}
+          <path d={`M -54 ${top + 18} Q 0 ${top + 4} 40 ${top + 16}`} fill="none" stroke="#fff" strokeOpacity={0.22} strokeWidth={9} strokeLinecap="round" />
+          {/* headcloth cord seen from behind */}
+          {!isMantle && look.headBand && <path d={`M ${-HR - 9} ${HY - 26} Q 0 ${HY - 6} ${HR + 9} ${HY - 26}`} fill="none" stroke={look.headBand} strokeWidth={14} />}
+        </g>
+      </g>
+    );
+  };
+
   const arm = (A: {E: Pt; H: Pt}, S: Pt, side: number) => {
     const sleeve = look.sleeves ?? 'normal';
     const col = sleeve === 'bare' ? look.skin : sleeveCol;
@@ -751,7 +787,7 @@ export const Person: React.FC<PersonProps> = ({
         </g>
         {feet()}
         <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build} ${breathScale})`}>{body()}</g>
-        {back && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{veilBack()}</g>}
+        {back && !(look.head === 'headcloth' || look.head === 'mantle') && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{veilBack()}</g>}
         {neckLen > 0 && !look.kilt && (
           <g>
             <rect x={-26} y={-440 - neckLen} width={52} height={neckLen + 22} rx={10} fill={look.skinShade} stroke={INK} strokeWidth={7} />
@@ -787,20 +823,39 @@ export const Person: React.FC<PersonProps> = ({
           {brow(1, F.br)}
           </g>
           </>)}
-          {back && (look.head === 'headcloth' || look.head === 'mantle' || look.head === 'klobuk') && (
-            // from behind, the head covering hides the whole head
+          {back && look.head === 'klobuk' && (
+            // from behind, the klobuk hides the whole head
             <g>
               <circle cx={0} cy={HY} r={HR + 4} fill={look.head === 'klobuk' ? (look.headColor ?? '#1f1c24') : (look.headColor ?? '#EFE3C8')} stroke={INK} strokeWidth={OUT} />
               <path d={`M 40 ${HY - 110} Q 110 ${HY - 20} 70 ${HY + 110}`} fill="none" stroke={look.headShade ?? '#000'} strokeOpacity={look.headShade ? 0.9 : 0.15} strokeWidth={22} strokeLinecap="round" />
               <path d={`M -50 ${HY - 60} Q -20 ${HY + 20} -40 ${HY + 110}`} fill="none" stroke={INK} strokeOpacity={0.18} strokeWidth={5} strokeLinecap="round" />
             </g>
           )}
+          {back && !(look.head === 'headcloth' || look.head === 'mantle' || look.head === 'klobuk') && [-1, 1].map((sd) => (
+            <g key={`ear${sd}`}>
+              <ellipse cx={sd * (HR + 4)} cy={HY + 14} rx={17} ry={27} fill={look.skin} stroke={INK} strokeWidth={6} />
+              <ellipse cx={sd * (HR + 6)} cy={HY + 14} rx={7} ry={15} fill={look.skinShade} />
+            </g>
+          ))}
           {back && !(look.head === 'headcloth' || look.head === 'mantle' || look.head === 'klobuk') && (() => {
             const hc = look.hair ?? '#2b1d14';
-            if (look.hairStyle === 'short' || look.hairStyle === 'bob' || look.hairStyle === 'long') {
+            if (look.hairStyle === 'short') {
+              // natural hairline: tapers behind the ears, gentle curve at the nape, a few strands
+              const hl = `M ${-HR} ${HY} A ${HR} ${HR} 0 0 1 ${HR} ${HY} L ${HR - 5} ${HY + 26} C ${HR - 28} ${HY + 58}, 44 ${HY + 74}, 0 ${HY + 82} C -44 ${HY + 74}, ${-HR + 28} ${HY + 58}, ${-HR + 5} ${HY + 26} Z`;
               return (
                 <g>
-                  <path d={`M ${-HR} ${HY} A ${HR} ${HR} 0 0 1 ${HR} ${HY} L ${HR - 4} ${HY + (look.hairStyle === 'short' ? 70 : 120)} Q 0 ${HY + (look.hairStyle === 'short' ? 100 : 150)} ${-HR + 4} ${HY + (look.hairStyle === 'short' ? 70 : 120)} Z`} fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+                  <path d={hl} fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+                  <path d={`M -10 ${HY - 112} Q 30 ${HY - 40} 18 ${HY + 60}`} fill="none" stroke="#000" strokeOpacity={0.25} strokeWidth={4} strokeLinecap="round" />
+                  <path d={`M -60 ${HY - 90} Q -40 ${HY - 10} -46 ${HY + 52}`} fill="none" stroke="#000" strokeOpacity={0.22} strokeWidth={4} strokeLinecap="round" />
+                  <path d={`M 60 ${HY - 92} Q 76 ${HY - 20} 70 ${HY + 40}`} fill="none" stroke="#000" strokeOpacity={0.22} strokeWidth={4} strokeLinecap="round" />
+                  <path d={`M -44 ${HY - 96} Q 0 ${HY - 112} 44 ${HY - 96}`} fill="none" stroke="#fff" strokeOpacity={0.18} strokeWidth={8} strokeLinecap="round" />
+                </g>
+              );
+            }
+            if (look.hairStyle === 'bob' || look.hairStyle === 'long') {
+              return (
+                <g>
+                  <path d={`M ${-HR} ${HY} A ${HR} ${HR} 0 0 1 ${HR} ${HY} L ${HR - 4} ${HY + 120} Q 0 ${HY + 150} ${-HR + 4} ${HY + 120} Z`} fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
                   <path d={`M -40 ${HY - 90} Q 0 ${HY - 105} 40 ${HY - 90}`} fill="none" stroke="#fff" strokeOpacity={0.18} strokeWidth={8} strokeLinecap="round" />
                 </g>
               );
@@ -822,6 +877,7 @@ export const Person: React.FC<PersonProps> = ({
         {arm(armR, SR, 1)}
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : prayerRope(armL.H))}
         {extra && extra({l: armL.H, r: armR.H})}
+        {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
       </g>
     </g>
   );
