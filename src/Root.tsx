@@ -13,6 +13,7 @@ import {HoodSample} from './HoodSample';
 import {ThumbnailVertical, ThumbnailWide} from './Thumbnail';
 import {JonahEdit, jonahEditDuration} from './JonahEdit';
 import {JonahThumb} from './JonahThumb';
+import {JonahCode, jonahCodeDuration} from './jonah/JonahCode';
 import {JonahT1, JonahT2, JonahT3, JonahT4, JonahT5} from './JonahThumbs';
 import {BeardSheet, CostumeSheet, HeadShapes, PoseTest, TurnTest} from './StyleLab';
 import {MonkStudy} from './experiments/MonkStudy';
@@ -45,6 +46,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="JonahT3" component={JonahT3} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="JonahT4" component={JonahT4} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="JonahT5" component={JonahT5} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="JonahCode" component={JonahCode} durationInFrames={jonahCodeDuration} fps={FPS} width={W} height={H} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>
 );

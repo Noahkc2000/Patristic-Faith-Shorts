@@ -16,7 +16,7 @@ export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | '
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
   | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
-  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing';
+  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing' | 'orans' | 'outstretch' | 'reach';
 
 export type Look = {
   skin: string;
@@ -186,6 +186,12 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
       return {l: [-110, -240], r: [125, -360]};
     case 'tambourine':
       return {l: [-120, -250], r: [165, -650 + 18 * Math.sin(t * 9)]};
+    case 'orans': // prayer with hands raised, palms open (icon gesture)
+      return {l: [-185, -470 + 4 * s2], r: [185, -470 + 4 * s1]};
+    case 'outstretch': // arms out to both sides (Christ raising Adam and Eve)
+      return {l: [-245, -400], r: [245, -400]};
+    case 'reach': // right hand reaching up toward someone
+      return {l: [-110, -235], r: [232, -500 + 4 * s2]};
     case 'idle':
     default:
       return {l: [-118, -215 + 3 * s2], r: [118, -215 + 3 * s1]};
