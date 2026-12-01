@@ -264,6 +264,7 @@ Add a new line each time I correct something, with the date:
   rendered with `npx remotion render <Comp> out/sample.mp4 --frames=START-END` and finished with `tools/finish_video.sh`.
   Only render the full video after the owner says it looks good.
 * [2026-12-01] Back views must be realistic: a mantle/headcloth is ONE piece of cloth that sits on the crown, follows the round of the head, narrows onto the shoulders and falls straight down the back with soft folds (never a flat box flaring out around the head); it covers the shoulders and upper arms (drawn over the arms, hands show below); a headcloth shows its cord around the back of the head. Bare heads show ears and a natural hairline that tapers behind the ears and curves at the nape (never a bowl/helmet).
+* [2026-12-01] Front views of mantles/headcloths match the back views: the cloth sits on the crown, frames the face (forehead and cheeks, inner edge in shadow), falls down both sides of the head onto the shoulders (drawn over the upper arms), and behind the head follows the head/shoulder shape — never a flat panel flaring out. Mantle ends hang a little way down the chest; headcloths show a two-turn cord. Sample sheet: `HoodSample` composition.
 * [YYYY-MM-DD] [the rule]
 
 

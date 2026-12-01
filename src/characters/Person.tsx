@@ -393,9 +393,12 @@ export const Person: React.FC<PersonProps> = ({
       return <path d="M -116 -700 L -158 -420 Q -160 -300 -150 -230 L 150 -230 Q 160 -300 158 -420 L 116 -700 Z" fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />;
     }
     if (look.head === 'headcloth' || look.head === 'mantle') {
+      // seen from the front, the back of the cloth hangs behind the head and shoulders, following their shape
       const hc = look.headColor ?? C.parchment;
-      const lowY = look.head === 'mantle' ? -260 : -390;
-      return <path d={`M -132 -600 L -168 ${lowY} Q 0 ${lowY + 30} 168 ${lowY} L 132 -600 Z`} fill={look.headShade ?? hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />;
+      const isM = look.head === 'mantle';
+      const top = HY - HR - 8, sW = isM ? 108 : 100, hem = isM ? -250 : -372;
+      const d = `M 0 ${top} C 82 ${top}, ${HR + 9} ${HY - 72}, ${HR + 9} ${HY + 8} C ${HR + 9} ${HY + 66}, ${sW + 4} -446, ${sW} -404 L ${sW + 6} ${hem} Q 0 ${hem + 34} ${-sW - 6} ${hem} L ${-sW} -404 C ${-sW - 4} -446, ${-HR - 9} ${HY + 66}, ${-HR - 9} ${HY + 8} C ${-HR - 9} ${HY - 72}, -82 ${top}, 0 ${top} Z`;
+      return <path d={d} fill={look.headShade ?? mixHex(hc, '#000000', 0.2)} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />;
     }
     if (look.hairStyle === 'bob') {
       return <path d="M -136 -560 Q -140 -470 -120 -430 L 120 -430 Q 140 -470 136 -560 Z" fill={look.hair ?? '#1a1410'} stroke={INK} strokeWidth={OUT} />;
@@ -654,6 +657,7 @@ export const Person: React.FC<PersonProps> = ({
         );
       }
       case 'headcloth':
+        if (true) return null; // drawn by frontDrape()
         return (
           <g>
             <path d="M -134 -556 Q -138 -704 0 -708 Q 138 -704 134 -556 Q 104 -616 0 -620 Q -104 -616 -134 -556 Z" fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
@@ -662,6 +666,7 @@ export const Person: React.FC<PersonProps> = ({
           </g>
         );
       case 'mantle':
+        if (true) return null; // drawn by frontDrape()
         return (
           <g>
             <path d="M -138 -500 Q -146 -712 0 -716 Q 146 -712 138 -500 L 124 -440 Q 116 -606 0 -616 Q -116 -606 -124 -440 Z" fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
@@ -684,6 +689,55 @@ export const Person: React.FC<PersonProps> = ({
     }
   };
 
+
+
+  // Front view of a mantle (palla) or headcloth: the cloth sits on the head, frames the face (forehead and cheeks),
+  // falls down both sides of the head and neck onto the shoulders, and (mantle) hangs a little way down the chest.
+  // Drawn over the arms, because it covers the shoulders and upper arms.
+  const frontDrape = () => {
+    const isMantle = look.head === 'mantle';
+    const col = look.headColor ?? '#EFE3C8';
+    const sh = look.headShade ?? mixHex(col, '#000000', 0.18);
+    const top = HY - HR - 8;
+    const sW = isMantle ? 108 : 100;
+    const fy = HY - 50; // where the face opening meets the forehead line at the sides
+    const hood = `M ${sW} -404 C ${sW + 4} -446, ${HR + 9} ${HY + 66}, ${HR + 9} ${HY + 8} C ${HR + 9} ${HY - 72}, 82 ${top}, 0 ${top} `
+      + `C -82 ${top}, ${-HR - 9} ${HY - 72}, ${-HR - 9} ${HY + 8} C ${-HR - 9} ${HY + 66}, ${-sW - 4} -446, ${-sW} -404 `
+      + `L ${-sW + 32} -398 C -100 ${HY + 62}, -106 ${HY - 14}, -92 ${fy} Q 0 ${HY - 110} 92 ${fy} C 106 ${HY - 14}, 100 ${HY + 62}, ${sW - 32} -398 Z`;
+    const ends = isMantle
+      ? [-1, 1].map((sd) => `M ${sd * (sW - 32)} -400 L ${sd * sW} -404 Q ${sd * (sW + 8)} -350 ${sd * (sW - 2)} -300 Q ${sd * (sW - 24)} -292 ${sd * (sW - 44)} -300 Q ${sd * (sW - 40)} -350 ${sd * (sW - 32)} -400 Z`)
+      : [];
+    return (
+      <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+        {ends.map((d, i) => (
+          <g key={i}>
+            <path d={d} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            <path d={`M ${(i ? 1 : -1) * (sW - 18)} -396 Q ${(i ? 1 : -1) * (sW - 14)} -350 ${(i ? 1 : -1) * (sW - 22)} -304`} fill="none" stroke={sh} strokeWidth={6} strokeLinecap="round" />
+          </g>
+        ))}
+        <clipPath id={`${uid}hood`}><path d={hood} /></clipPath>
+        <path d={hood} fill={col} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+        <g clipPath={`url(#${uid}hood)`}>
+          {/* shadow side, away from the light */}
+          <path d={`M 56 ${top} C 124 ${HY - 60}, 150 ${HY + 30}, 150 -380 L 260 -380 L 260 ${top} Z`} fill={sh} opacity={0.85} />
+          {/* depth: the inside edge round the face is in shadow */}
+          <path d={`M ${-sW + 32} -398 C -100 ${HY + 62}, -106 ${HY - 14}, -92 ${fy} Q 0 ${HY - 110} 92 ${fy} C 106 ${HY - 14}, 100 ${HY + 62}, ${sW - 32} -398`} fill="none" stroke={sh} strokeWidth={14} />
+          {/* soft folds where the cloth falls past the cheeks onto the shoulders */}
+          <path d={`M -118 ${HY + 20} Q -122 ${HY + 80} -100 -410`} fill="none" stroke={sh} strokeWidth={6} strokeLinecap="round" opacity={0.8} />
+          <path d={`M 118 ${HY + 20} Q 122 ${HY + 80} 100 -410`} fill="none" stroke={sh} strokeWidth={6} strokeLinecap="round" opacity={0.6} />
+          {/* light on the top of the head */}
+          <path d={`M -60 ${top + 20} Q 0 ${top + 4} 44 ${top + 18}`} fill="none" stroke="#fff" strokeOpacity={0.22} strokeWidth={9} strokeLinecap="round" />
+        </g>
+        {/* headcloth cord (two turns) sitting on the head */}
+        {!isMantle && look.headBand && (
+          <g fill="none" stroke={look.headBand} strokeLinecap="round">
+            <path d={`M ${-HR - 6} ${HY - 52} Q 0 ${HY - 96} ${HR + 6} ${HY - 52}`} strokeWidth={11} />
+            <path d={`M ${-HR - 6} ${HY - 38} Q 0 ${HY - 82} ${HR + 6} ${HY - 38}`} strokeWidth={9} opacity={0.9} />
+          </g>
+        )}
+      </g>
+    );
+  };
 
   // Back view of a mantle (palla) or headcloth: one piece of cloth that sits on the crown, follows the round of the head,
   // narrows onto the shoulders and falls straight down the back with soft folds. Drawn OVER the arms, because the cloth
@@ -878,6 +932,7 @@ export const Person: React.FC<PersonProps> = ({
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : prayerRope(armL.H))}
         {extra && extra({l: armL.H, r: armR.H})}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
+        {!back && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}
       </g>
     </g>
   );
