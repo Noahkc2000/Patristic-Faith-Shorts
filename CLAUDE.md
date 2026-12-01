@@ -330,3 +330,16 @@ Add a new line each time I correct something, with the date:
 - **Rig motion:** characters cast a soft ground shadow, shift their weight and tilt their heads slightly when standing (different
   per `seed`), robe hems and beards trail the body (follow-through), and `turn` gives a stronger 3/4 look (far eye smaller).
 - **Scale:** the ark is huge (Genesis 6:15, ~300 cubits): it towers over Noah and the animals.
+
+
+# IMAGE GENERATION (Google Gemini API) — set up 2026-12-01
+- The owner's Google AI Studio key is saved as a network secret on the Default cloud environment for
+  `generativelanguage.googleapis.com` (sent as `Authorization: Bearer`). Use Google's OpenAI-compatible endpoint:
+  `POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions` with header `Authorization: Bearer proxy-injected`
+  (the proxy replaces it). Image models available: gemini-3.1-flash-image, gemini-3-pro-image, gemini-2.5-flash-image.
+  The generated image comes back as `data:image/...;base64,...` in the response.
+- STATUS: billing NOT yet enabled (free tier returns 429 "limit: 0" for image models). The owner is enabling billing; once
+  they say "billing is on", make ONE sample background (ark in the desert, polished stylized-3D cartoon look, no people/
+  animals/text, lower third open for characters), composite the owner's code characters on it, and send the still for approval.
+- Plan: AI backgrounds (rich lighting/texture like the reference channels) + the owner's consistent code characters,
+  captions, timing and music on top in Remotion. Keep one fixed style prompt for all backgrounds so they match.
