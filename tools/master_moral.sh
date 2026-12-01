@@ -14,7 +14,7 @@ ffmpeg -loglevel error -y -i "$IN" -i public/moral/voice.mp3 -i out/moral_sfx.wa
 M=$(ffmpeg -hide_banner -i out/moral_mix.wav -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 gv() { echo "$M" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
 ffmpeg -loglevel error -y -i "$IN" -i out/moral_mix.wav -map 0:v -map 1:a \
-  -af "loudnorm=I=-14:TP=-1:LRA=11:measured_I=$(gv input_i):measured_TP=$(gv input_tp):measured_LRA=$(gv input_lra):measured_thresh=$(gv input_thresh):offset=$(gv target_offset):linear=true,aresample=48000" \
+  -af "loudnorm=I=-14:TP=-1.6:LRA=11:measured_I=$(gv input_i):measured_TP=$(gv input_tp):measured_LRA=$(gv input_lra):measured_thresh=$(gv input_thresh):offset=$(gv target_offset):linear=true,aresample=48000" \
   -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$OUT"
 echo "Loudness of the final file:"
 ffmpeg -hide_banner -i "$OUT" -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p' | python3 -c "import json,sys; d=json.load(sys.stdin); print(f\"  integrated {d['input_i']} LUFS, true peak {d['input_tp']} dBTP\")"

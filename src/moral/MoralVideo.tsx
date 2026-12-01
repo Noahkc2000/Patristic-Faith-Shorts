@@ -116,15 +116,16 @@ export const MoralVideo: React.FC = () => {
   const talk = tl.speaking(t);
   let idx = 0;
   for (let i = 0; i < SHOTS.length; i++) if (t >= SHOTS[i].s) idx = i;
-  const cur = SHOTS[idx], next = SHOTS[idx + 1];
+  const cur = SHOTS[idx];
   const layers: React.ReactNode[] = [];
   const easeIO = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
-  if (next?.whip && t > next.s - WHIP) {
-    const u = easeIO((t - (next.s - WHIP)) / WHIP);
-    layers.push(<g key="out" transform={`translate(${-1100 * u} 0)`} filter="url(#whipBlur)"><cur.C t={t} T={T} talk={talk} /></g>);
-  } else if (cur.whip && t < cur.s + WHIP) {
-    const u = easeIO((t - cur.s) / WHIP);
-    layers.push(<g key="in" transform={`translate(${1100 * (1 - u)} 0)`} filter="url(#whipBlur)"><cur.C t={t} T={T} talk={talk} /></g>);
+  // whip pan: the old and new shots slide together, edge to edge, so the frame is never empty
+  const wi = SHOTS.findIndex((sh, i) => i > 0 && sh.whip && Math.abs(t - sh.s) < WHIP);
+  if (wi > 0) {
+    const A0 = SHOTS[wi - 1], B0 = SHOTS[wi];
+    const u = easeIO((t - (B0.s - WHIP)) / (2 * WHIP));
+    layers.push(<g key="out" transform={`translate(${-1080 * u} 0)`} filter="url(#whipBlur)"><A0.C t={Math.min(t, B0.s - 0.001)} T={T} talk={talk} /></g>);
+    layers.push(<g key="in" transform={`translate(${1080 * (1 - u)} 0)`} filter="url(#whipBlur)"><B0.C t={Math.max(t, B0.s)} T={T} talk={talk} /></g>);
   } else {
     layers.push(<cur.C key="cur" t={t} T={T} talk={talk} />);
   }
