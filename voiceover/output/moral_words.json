@@ -1,0 +1,812 @@
+[
+  {
+    "word": "If",
+    "start": 0.0,
+    "end": 0.116
+  },
+  {
+    "word": "there's",
+    "start": 0.163,
+    "end": 0.36
+  },
+  {
+    "word": "no",
+    "start": 0.418,
+    "end": 0.557
+  },
+  {
+    "word": "God...",
+    "start": 0.639,
+    "end": 1.184
+  },
+  {
+    "word": "who",
+    "start": 1.463,
+    "end": 1.614
+  },
+  {
+    "word": "decides",
+    "start": 1.66,
+    "end": 1.985
+  },
+  {
+    "word": "what's",
+    "start": 2.032,
+    "end": 2.218
+  },
+  {
+    "word": "evil?",
+    "start": 2.264,
+    "end": 2.647
+  },
+  {
+    "word": "You?",
+    "start": 3.17,
+    "end": 3.611
+  },
+  {
+    "word": "Then",
+    "start": 4.563,
+    "end": 4.737
+  },
+  {
+    "word": "evil",
+    "start": 4.841,
+    "end": 5.132
+  },
+  {
+    "word": "is",
+    "start": 5.19,
+    "end": 5.271
+  },
+  {
+    "word": "just",
+    "start": 5.341,
+    "end": 5.538
+  },
+  {
+    "word": "your",
+    "start": 5.573,
+    "end": 5.677
+  },
+  {
+    "word": "opinion.",
+    "start": 5.724,
+    "end": 6.269
+  },
+  {
+    "word": "Society?",
+    "start": 6.699,
+    "end": 7.477
+  },
+  {
+    "word": "Then",
+    "start": 8.081,
+    "end": 8.243
+  },
+  {
+    "word": "slavery",
+    "start": 8.324,
+    "end": 8.742
+  },
+  {
+    "word": "was",
+    "start": 8.777,
+    "end": 8.882
+  },
+  {
+    "word": "good...",
+    "start": 8.928,
+    "end": 9.381
+  },
+  {
+    "word": "until",
+    "start": 9.892,
+    "end": 10.136
+  },
+  {
+    "word": "the",
+    "start": 10.17,
+    "end": 10.228
+  },
+  {
+    "word": "vote",
+    "start": 10.275,
+    "end": 10.449
+  },
+  {
+    "word": "changed.",
+    "start": 10.484,
+    "end": 11.041
+  },
+  {
+    "word": "Evolution?",
+    "start": 11.854,
+    "end": 12.597
+  },
+  {
+    "word": "Then",
+    "start": 13.119,
+    "end": 13.293
+  },
+  {
+    "word": "cruelty",
+    "start": 13.363,
+    "end": 13.793
+  },
+  {
+    "word": "is",
+    "start": 13.851,
+    "end": 13.944
+  },
+  {
+    "word": "just",
+    "start": 13.99,
+    "end": 14.187
+  },
+  {
+    "word": "a",
+    "start": 14.234,
+    "end": 14.257
+  },
+  {
+    "word": "survival",
+    "start": 14.303,
+    "end": 14.71
+  },
+  {
+    "word": "strategy.",
+    "start": 14.756,
+    "end": 15.383
+  },
+  {
+    "word": "But",
+    "start": 15.975,
+    "end": 16.103
+  },
+  {
+    "word": "you",
+    "start": 16.138,
+    "end": 16.208
+  },
+  {
+    "word": "don't",
+    "start": 16.266,
+    "end": 16.451
+  },
+  {
+    "word": "just",
+    "start": 16.486,
+    "end": 16.637
+  },
+  {
+    "word": "feel",
+    "start": 16.684,
+    "end": 16.893
+  },
+  {
+    "word": "that",
+    "start": 16.939,
+    "end": 17.055
+  },
+  {
+    "word": "torturing",
+    "start": 17.101,
+    "end": 17.496
+  },
+  {
+    "word": "a",
+    "start": 17.542,
+    "end": 17.566
+  },
+  {
+    "word": "child",
+    "start": 17.624,
+    "end": 17.949
+  },
+  {
+    "word": "is",
+    "start": 17.995,
+    "end": 18.077
+  },
+  {
+    "word": "evil.",
+    "start": 18.146,
+    "end": 18.599
+  },
+  {
+    "word": "You",
+    "start": 19.029,
+    "end": 19.145
+  },
+  {
+    "word": "know",
+    "start": 19.214,
+    "end": 19.342
+  },
+  {
+    "word": "it.",
+    "start": 19.4,
+    "end": 19.69
+  },
+  {
+    "word": "Everywhere.",
+    "start": 20.05,
+    "end": 20.7
+  },
+  {
+    "word": "Always.",
+    "start": 21.281,
+    "end": 22.024
+  },
+  {
+    "word": "So",
+    "start": 22.941,
+    "end": 23.092
+  },
+  {
+    "word": "where",
+    "start": 23.15,
+    "end": 23.336
+  },
+  {
+    "word": "does",
+    "start": 23.371,
+    "end": 23.487
+  },
+  {
+    "word": "that",
+    "start": 23.522,
+    "end": 23.707
+  },
+  {
+    "word": "\"always\"",
+    "start": 23.823,
+    "end": 24.59
+  },
+  {
+    "word": "come",
+    "start": 24.636,
+    "end": 24.845
+  },
+  {
+    "word": "from?",
+    "start": 24.88,
+    "end": 25.251
+  },
+  {
+    "word": "The",
+    "start": 26.169,
+    "end": 26.308
+  },
+  {
+    "word": "early",
+    "start": 26.412,
+    "end": 26.691
+  },
+  {
+    "word": "Church's",
+    "start": 26.749,
+    "end": 27.097
+  },
+  {
+    "word": "answer:",
+    "start": 27.144,
+    "end": 27.666
+  },
+  {
+    "word": "no",
+    "start": 28.34,
+    "end": 28.502
+  },
+  {
+    "word": "one",
+    "start": 28.572,
+    "end": 28.711
+  },
+  {
+    "word": "decides",
+    "start": 28.746,
+    "end": 29.21
+  },
+  {
+    "word": "what's",
+    "start": 29.257,
+    "end": 29.489
+  },
+  {
+    "word": "evil...",
+    "start": 29.547,
+    "end": 29.977
+  },
+  {
+    "word": "because",
+    "start": 30.337,
+    "end": 30.627
+  },
+  {
+    "word": "evil",
+    "start": 30.708,
+    "end": 30.975
+  },
+  {
+    "word": "isn't",
+    "start": 31.045,
+    "end": 31.242
+  },
+  {
+    "word": "a",
+    "start": 31.265,
+    "end": 31.3
+  },
+  {
+    "word": "thing.",
+    "start": 31.37,
+    "end": 31.799
+  },
+  {
+    "word": "Saint",
+    "start": 32.717,
+    "end": 33.007
+  },
+  {
+    "word": "Basil",
+    "start": 33.065,
+    "end": 33.425
+  },
+  {
+    "word": "the",
+    "start": 33.483,
+    "end": 33.553
+  },
+  {
+    "word": "Great",
+    "start": 33.599,
+    "end": 33.913
+  },
+  {
+    "word": "taught",
+    "start": 34.18,
+    "end": 34.47
+  },
+  {
+    "word": "that",
+    "start": 34.505,
+    "end": 34.632
+  },
+  {
+    "word": "evil",
+    "start": 34.714,
+    "end": 35.015
+  },
+  {
+    "word": "has",
+    "start": 35.074,
+    "end": 35.201
+  },
+  {
+    "word": "no",
+    "start": 35.317,
+    "end": 35.468
+  },
+  {
+    "word": "existence",
+    "start": 35.538,
+    "end": 36.025
+  },
+  {
+    "word": "of",
+    "start": 36.049,
+    "end": 36.095
+  },
+  {
+    "word": "its",
+    "start": 36.141,
+    "end": 36.258
+  },
+  {
+    "word": "own.",
+    "start": 36.304,
+    "end": 36.652
+  },
+  {
+    "word": "It's",
+    "start": 37.442,
+    "end": 37.651
+  },
+  {
+    "word": "a",
+    "start": 37.686,
+    "end": 37.709
+  },
+  {
+    "word": "lack...",
+    "start": 37.79,
+    "end": 38.324
+  },
+  {
+    "word": "the",
+    "start": 38.614,
+    "end": 38.707
+  },
+  {
+    "word": "way",
+    "start": 38.754,
+    "end": 38.858
+  },
+  {
+    "word": "darkness",
+    "start": 38.939,
+    "end": 39.357
+  },
+  {
+    "word": "is",
+    "start": 39.415,
+    "end": 39.508
+  },
+  {
+    "word": "just",
+    "start": 39.566,
+    "end": 39.764
+  },
+  {
+    "word": "the",
+    "start": 39.799,
+    "end": 39.868
+  },
+  {
+    "word": "absence",
+    "start": 39.949,
+    "end": 40.367
+  },
+  {
+    "word": "of",
+    "start": 40.391,
+    "end": 40.449
+  },
+  {
+    "word": "light.",
+    "start": 40.518,
+    "end": 40.925
+  },
+  {
+    "word": "And",
+    "start": 42.086,
+    "end": 42.237
+  },
+  {
+    "word": "the",
+    "start": 42.271,
+    "end": 42.33
+  },
+  {
+    "word": "Good",
+    "start": 42.422,
+    "end": 42.655
+  },
+  {
+    "word": "isn't",
+    "start": 42.724,
+    "end": 42.968
+  },
+  {
+    "word": "a",
+    "start": 42.98,
+    "end": 43.015
+  },
+  {
+    "word": "rulebook",
+    "start": 43.073,
+    "end": 43.456
+  },
+  {
+    "word": "God",
+    "start": 43.502,
+    "end": 43.711
+  },
+  {
+    "word": "made",
+    "start": 43.769,
+    "end": 43.943
+  },
+  {
+    "word": "up.",
+    "start": 43.978,
+    "end": 44.292
+  },
+  {
+    "word": "Christ",
+    "start": 45.278,
+    "end": 45.569
+  },
+  {
+    "word": "said,",
+    "start": 45.615,
+    "end": 46.08
+  },
+  {
+    "word": "\"No",
+    "start": 46.463,
+    "end": 46.869
+  },
+  {
+    "word": "one",
+    "start": 46.939,
+    "end": 47.066
+  },
+  {
+    "word": "is",
+    "start": 47.113,
+    "end": 47.182
+  },
+  {
+    "word": "good",
+    "start": 47.252,
+    "end": 47.542
+  },
+  {
+    "word": "but",
+    "start": 47.833,
+    "end": 47.995
+  },
+  {
+    "word": "God",
+    "start": 48.053,
+    "end": 48.297
+  },
+  {
+    "word": "alone.\"",
+    "start": 48.332,
+    "end": 48.866
+  },
+  {
+    "word": "Goodness",
+    "start": 50.015,
+    "end": 50.457
+  },
+  {
+    "word": "is",
+    "start": 50.526,
+    "end": 50.665
+  },
+  {
+    "word": "who",
+    "start": 50.7,
+    "end": 50.816
+  },
+  {
+    "word": "He",
+    "start": 50.863,
+    "end": 50.921
+  },
+  {
+    "word": "is.",
+    "start": 50.991,
+    "end": 51.467
+  },
+  {
+    "word": "Saint",
+    "start": 52.628,
+    "end": 52.871
+  },
+  {
+    "word": "John",
+    "start": 52.929,
+    "end": 53.138
+  },
+  {
+    "word": "Chrysostom",
+    "start": 53.208,
+    "end": 53.777
+  },
+  {
+    "word": "said",
+    "start": 53.847,
+    "end": 54.032
+  },
+  {
+    "word": "God",
+    "start": 54.102,
+    "end": 54.323
+  },
+  {
+    "word": "planted",
+    "start": 54.381,
+    "end": 54.787
+  },
+  {
+    "word": "the",
+    "start": 54.811,
+    "end": 54.88
+  },
+  {
+    "word": "knowledge",
+    "start": 54.938,
+    "end": 55.287
+  },
+  {
+    "word": "of",
+    "start": 55.31,
+    "end": 55.368
+  },
+  {
+    "word": "good",
+    "start": 55.449,
+    "end": 55.716
+  },
+  {
+    "word": "and",
+    "start": 55.798,
+    "end": 55.995
+  },
+  {
+    "word": "evil",
+    "start": 56.088,
+    "end": 56.413
+  },
+  {
+    "word": "in",
+    "start": 56.506,
+    "end": 56.61
+  },
+  {
+    "word": "us.",
+    "start": 56.691,
+    "end": 57.167
+  },
+  {
+    "word": "That's",
+    "start": 57.864,
+    "end": 58.143
+  },
+  {
+    "word": "your",
+    "start": 58.178,
+    "end": 58.294
+  },
+  {
+    "word": "conscience.",
+    "start": 58.34,
+    "end": 59.083
+  },
+  {
+    "word": "So",
+    "start": 59.78,
+    "end": 59.942
+  },
+  {
+    "word": "every",
+    "start": 60.035,
+    "end": 60.279
+  },
+  {
+    "word": "time",
+    "start": 60.325,
+    "end": 60.569
+  },
+  {
+    "word": "you",
+    "start": 60.604,
+    "end": 60.685
+  },
+  {
+    "word": "call",
+    "start": 60.767,
+    "end": 60.964
+  },
+  {
+    "word": "something",
+    "start": 61.022,
+    "end": 61.312
+  },
+  {
+    "word": "evil...",
+    "start": 61.382,
+    "end": 61.928
+  },
+  {
+    "word": "you're",
+    "start": 62.369,
+    "end": 62.566
+  },
+  {
+    "word": "measuring",
+    "start": 62.624,
+    "end": 63.019
+  },
+  {
+    "word": "it",
+    "start": 63.077,
+    "end": 63.17
+  },
+  {
+    "word": "against",
+    "start": 63.24,
+    "end": 63.565
+  },
+  {
+    "word": "Someone.",
+    "start": 63.611,
+    "end": 64.203
+  },
+  {
+    "word": "The",
+    "start": 64.9,
+    "end": 65.039
+  },
+  {
+    "word": "real",
+    "start": 65.132,
+    "end": 65.341
+  },
+  {
+    "word": "question",
+    "start": 65.411,
+    "end": 65.875
+  },
+  {
+    "word": "isn't",
+    "start": 65.991,
+    "end": 66.27
+  },
+  {
+    "word": "whether",
+    "start": 66.316,
+    "end": 66.572
+  },
+  {
+    "word": "evil",
+    "start": 66.653,
+    "end": 66.943
+  },
+  {
+    "word": "exists.",
+    "start": 67.013,
+    "end": 67.86
+  },
+  {
+    "word": "It's",
+    "start": 68.464,
+    "end": 68.65
+  },
+  {
+    "word": "whether",
+    "start": 68.708,
+    "end": 68.963
+  },
+  {
+    "word": "you'll",
+    "start": 69.01,
+    "end": 69.195
+  },
+  {
+    "word": "follow",
+    "start": 69.277,
+    "end": 69.579
+  },
+  {
+    "word": "it",
+    "start": 69.637,
+    "end": 69.706
+  },
+  {
+    "word": "back",
+    "start": 69.764,
+    "end": 69.985
+  },
+  {
+    "word": "to",
+    "start": 70.055,
+    "end": 70.124
+  },
+  {
+    "word": "the",
+    "start": 70.194,
+    "end": 70.264
+  },
+  {
+    "word": "Good.",
+    "start": 70.31,
+    "end": 70.914
+  }
+]

@@ -1,0 +1,204 @@
+# Shot list for "If There's No God, Who Decides What's Evil?" (times = word starts in public/moral/voice.mp3)
+video: moral_argument_v1.mp4
+fps: 30
+shots:
+  - id: 1
+    start_word: "If there's"
+    start_s: 0.08
+    framing: "ECU→MCU"
+    angle: "low"
+    camera: "match strikes, lamp lights; fast expo pull-back; punch-in on "evil""
+    action: "Monk (solemn), eyes lift to camera"
+    background: "cell: stone wall, arched night window, codex shelf, table, oil lamp"
+    transition_in: "cut (frame 1 = flare)"
+    sfx: "match strike, low drone"
+  - id: 2
+    start_word: "You?"
+    start_s: 3.18
+    framing: "WS→MS"
+    angle: "eye"
+    camera: "push-in; punch on "opinion""
+    action: "Modern man (neutral→thinking), thumb bubble spins like a coin"
+    background: "cold stage, hazy skyline, fog band, spotlight"
+    transition_in: "hard cut"
+    sfx: "coin ticks"
+  - id: 3
+    start_word: "Society?"
+    start_s: 5.92
+    framing: "high WS"
+    angle: "high + dutch 5–7°"
+    camera: "drift; punch + shake on the flip"
+    action: "modern crowd (back view) raising hands in two votes; split-flap board GOOD→EVIL"
+    background: "cold hall, pillars, spotlights"
+    transition_in: "whip pan"
+    sfx: "murmur, split-flap clatter, thud"
+  - id: 4
+    start_word: "Evolution?"
+    start_s: 10.2
+    framing: "WS"
+    angle: "eye"
+    camera: "helix → hunt; slow-mo on the lunge"
+    action: "DNA dissolves into wolf + deer silhouettes; wolf lunges (slow motion)"
+    background: "parallax plain: mountains 0.2, hills 0.5, ground 1.0, grass 1.4"
+    transition_in: "whip pan"
+    sfx: "wind, heartbeat"
+  - id: 4b
+    start_word: "(freeze)"
+    start_s: 13.34
+    framing: "3-panel"
+    angle: "—"
+    camera: "freeze; cracks spread"
+    action: "the three answers frozen together"
+    background: "—"
+    transition_in: "white flash"
+    sfx: "impact, glass cracks"
+  - id: 5
+    start_word: "But you"
+    start_s: 13.84
+    framing: "CU→tighter CU"
+    angle: "eye"
+    camera: "shatter reveals the monk; expo punch on "know it""
+    action: "Monk (concern→solemn), speaking"
+    background: "cell (new angle)"
+    transition_in: "shatter toward camera"
+    sfx: "glass shatter; drone drops out"
+  - id: 6a
+    start_word: "Everywhere"
+    start_s: 17.76
+    framing: "insert"
+    angle: "eye"
+    camera: "drift + tilt"
+    action: "spinning globe"
+    background: "starfield"
+    transition_in: "hard cut"
+    sfx: "deep hit"
+  - id: 6b
+    start_word: "Always"
+    start_s: 18.82
+    framing: "insert"
+    angle: "eye"
+    camera: "pull-back"
+    action: "stone tablet + scroll"
+    background: "warm side light"
+    transition_in: "hard cut"
+    sfx: "deep hit"
+  - id: 7
+    start_word: "So where"
+    start_s: 20.1
+    framing: "overhead"
+    angle: "overhead"
+    camera: "slow rotation; dive into the page"
+    action: "book opens, pages glow, monk's hands"
+    background: "wood table, lamp from above"
+    transition_in: "hard cut → vertical dive"
+    sfx: "page turn, whoosh"
+  - id: 8
+    start_word: "The early"
+    start_s: 22.68
+    framing: "WS symmetrical"
+    angle: "eye"
+    camera: "descend from above; slow push"
+    action: "one candle; a shadow drifts in and thins away"
+    background: "dark hall of round arches, dust motes"
+    transition_in: "gold flash"
+    sfx: "room tone"
+  - id: 9
+    start_word: "Saint Basil"
+    start_s: 28.22
+    framing: "MS→MCU"
+    angle: "low"
+    camera: "drift; expo push on "evil has""
+    action: "St. Basil (peaceful→solemn), Gospel book → teaching hand"
+    background: "same hall, candlelit"
+    transition_in: "hard cut"
+    sfx: "choir pad"
+  - id: 10
+    start_word: "It's a lack"
+    start_s: 32.36
+    framing: "CU→black→MS"
+    angle: "eye"
+    camera: "candle CU; black 0.5 s; light blooms"
+    action: "Basil's hands cup the flame; it goes out; a point of light returns; Basil revealed"
+    background: "hall"
+    transition_in: "hard cut / smash to black"
+    sfx: "flame out, swell"
+  - id: 11
+    start_word: "And the Good"
+    start_s: 36.32
+    framing: "MS→tilt up"
+    angle: "eye"
+    camera: "tilt up with the particles"
+    action: "rule scroll unrolls, dissolves into rising light"
+    background: "warm hall, arches, rays"
+    transition_in: "hard cut"
+    sfx: "paper rustle, shimmer"
+  - id: 12
+    start_word: "Christ said"
+    start_s: 38.82
+    framing: "MS"
+    angle: "low, symmetrical"
+    camera: "slow push; punch on "God alone""
+    action: "Christ (Pantocrator pose: blessing + Gospel), mouth moves on His quote; "Mark 10:18""
+    background: "gold apse, light behind"
+    transition_in: "light flash"
+    sfx: "bell"
+  - id: 13
+    start_word: "Goodness"
+    start_s: 42.84
+    framing: "CU"
+    angle: "low"
+    camera: "expo punch on "is"; bloom"
+    action: "golden light radiates in rings"
+    background: "same"
+    transition_in: "continuous"
+    sfx: "choir swell"
+  - id: 14
+    start_word: "Saint John"
+    start_s: 44.86
+    framing: "MS→OTS"
+    angle: "eye"
+    camera: "move to over-the-shoulder"
+    action: "St. John Chrysostom (peaceful→solemn) points at a human silhouette"
+    background: "stone church, round arches, hanging oil lamps"
+    transition_in: "match cut from gold"
+    sfx: "soft pad"
+  - id: 15
+    start_word: "That's your"
+    start_s: 49.66
+    framing: "CU"
+    angle: "eye"
+    camera: "push into the chest"
+    action: "warm light glows in the chest, pulses once"
+    background: "same"
+    transition_in: "continuous"
+    sfx: "heartbeat + warm tone"
+  - id: 16
+    start_word: "So every"
+    start_s: 51.18
+    framing: "low WS→CU"
+    angle: "low"
+    camera: "push; expo punch on "Someone""
+    action: "Modern man looks up (concern→awe); golden plumb line descends"
+    background: "cold stage warming, light from above"
+    transition_in: "hard cut"
+    sfx: "shimmer, tick"
+  - id: 17
+    start_word: "The real"
+    start_s: 55.78
+    framing: "MCU"
+    angle: "eye"
+    camera: "slow push; small shake on the thump"
+    action: "Monk closes the book"
+    background: "cell (third angle)"
+    transition_in: "hard cut"
+    sfx: "book thump"
+  - id: 18
+    start_word: "It's whether"
+    start_s: 59.02
+    framing: "WS"
+    angle: "eye"
+    camera: "slow push toward the door; held final frame"
+    action: "Monk lifts the lamp toward an Orthodox church door, turns back to camera; lamp dims (loops to frame 1)"
+    background: "night, domed church, three-bar cross, icons inside"
+    transition_in: "hard cut"
+    sfx: "church bell rings out"

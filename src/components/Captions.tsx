@@ -15,6 +15,7 @@ export type CaptionOptions = {
   titles?: {phrase: string; lines: string[]}[]; // a phrase shown as a big stacked title block
   maxWords?: number; // words per caption (default 3)
   maxChars?: number; // characters per caption when it has 2+ words (default 15)
+  keep?: string[]; // names / set phrases that must never be split across captions (shown together, on two lines if long)
 };
 
 const ABBR = /^(st|sts|mt|dr)\.$/i;
@@ -33,6 +34,19 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
   for (const t of opt.titles ?? []) {
     const [i0, i1] = tl.range(t.phrase);
     titleAt.set(i0, {len: i1 - i0 + 1, lines: t.lines});
+  }
+  const keepAt = new Map<number, number>();
+  for (const ph of opt.keep ?? []) {
+    let after = 0;
+    for (;;) {
+      try {
+        const [i0, i1] = tl.range(ph, after);
+        keepAt.set(i0, i1 - i0 + 1);
+        after = sp[i1].end + 0.001;
+      } catch {
+        break;
+      }
+    }
   }
   const emph = new Set((opt.emphasis ?? []).map(norm));
   const chunks: Chunk[] = [];
@@ -58,6 +72,14 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
       const {len} = titleAt.get(k)!;
       cur = sp.slice(k, k + len);
       flush(true);
+      k += len - 1;
+      continue;
+    }
+    if (keepAt.has(k)) {
+      flush();
+      const len = keepAt.get(k)!;
+      cur = sp.slice(k, k + len);
+      flush();
       k += len - 1;
       continue;
     }
@@ -105,11 +127,12 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
   const chunk = chunks.find((c) => t >= c.start && t < c.end);
   if (!chunk) return null;
   const since = (t - chunk.start) * fps;
-  const pop = interpolate(since, [0, 3.5], [0.78, 1], {
+  // hard swap (no fade, no ghost text) with a quick 3-frame pop
+  const pop = interpolate(since, [0, 3], [0.9, 1], {
     extrapolateRight: 'clamp',
     easing: Easing.out(Easing.quad),
   });
-  const opacity = interpolate(since, [0, 2], [0, 1], {extrapolateRight: 'clamp'});
+  const opacity = 1;
   const activeIdx = (() => {
     let a = 0;
     chunk.words.forEach((w, k) => {
@@ -166,19 +189,34 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
 
   // auto-fit: shrink the font if the caption would be wider than the safe area (so letters are never cut off)
   const want = chunk.emphasis ? Math.round(baseSize * 1.2) : baseSize;
-  const letters = chunk.words.reduce((n, w) => n + clean(w.word).length, 0);
-  const est = letters * want * 0.8 + (chunk.words.length - 1) * 22 + want * 0.35;
   const avail = 1080 - 50 - 150 - 20;
-  const size = est > avail ? Math.floor((want * avail) / est) : want;
+  const width = (ws: typeof chunk.words, sz: number) => ws.reduce((n, w) => n + clean(w.word).length, 0) * sz * 0.8 + (ws.length - 1) * 22 + sz * 0.35;
+  // long names go on two lines instead of shrinking too far
+  let lines = [chunk.words];
+  if (chunk.words.length > 1 && width(chunk.words, want) > avail * 1.25) {
+    let best = 1, bestW = Infinity;
+    for (let c = 1; c < chunk.words.length; c++) {
+      const w = Math.max(width(chunk.words.slice(0, c), want), width(chunk.words.slice(c), want));
+      if (w < bestW) { bestW = w; best = c; }
+    }
+    lines = [chunk.words.slice(0, best), chunk.words.slice(best)];
+  }
+  const widest = Math.max(...lines.map((l) => width(l, want)));
+  const size = widest > avail ? Math.floor((want * avail) / widest) : want;
   return (
     <div style={container}>
-      <div style={{display: 'flex', gap: 22, flexWrap: 'nowrap'}}>
-        {chunk.words.map((w, k) => (
-          <span key={w.i} style={textStyle(size, chunk.emphasis || k === activeIdx ? highlight : base)}>
-            {clean(w.word)}
-          </span>
-        ))}
-      </div>
+      {lines.map((line, li) => (
+        <div key={li} style={{display: 'flex', gap: 22, flexWrap: 'nowrap'}}>
+          {line.map((w) => {
+            const k = chunk.words.indexOf(w);
+            return (
+              <span key={w.i} style={textStyle(size, chunk.emphasis || k === activeIdx ? highlight : base)}>
+                {clean(w.word)}
+              </span>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 };

@@ -42,7 +42,8 @@ export type Look = {
   kilt?: boolean; // Egyptian soldier: bare chest + white linen kilt
   collar?: string; // Egyptian broad collar
   chlamys?: string; // emperor's cloak
-  himation?: string; // outer robe draped over the left shoulder and round the body (Christ, apostles in icons)
+  himation?: string;
+  modern?: {pants: string; shoes?: string; hood?: boolean}; // present-day clothes: shirt/hoodie (robe colours) + trousers and shoes // outer robe draped over the left shoulder and round the body (Christ, apostles in icons)
   prayerRope?: boolean;
   halo?: boolean;
   feet?: string;
@@ -280,6 +281,21 @@ export const Person: React.FC<PersonProps> = ({
     if (hideBelow) return null;
     const lift = (k: number) => (walking ? Math.max(0, Math.sin(walkPh + k * Math.PI)) * 14 : 0);
     const col = look.feet ?? '#5a3a22';
+    if (look.modern) {
+      const pc = look.modern.pants, sc = look.modern.shoes ?? '#2A2A30';
+      return (
+        <g>
+          {[-1, 1].map((sd, k) => (
+            <g key={sd}>
+              <path d={`M ${sd * 8} -236 L ${sd * 92} -236 L ${sd * 74} ${-20 - lift(k)} L ${sd * 22} ${-20 - lift(k)} Z`} fill={pc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+              <path d={`M ${sd * 40} -200 L ${sd * 46} ${-30 - lift(k)}`} stroke="#000" strokeOpacity={0.15} strokeWidth={5} />
+              <ellipse cx={sd * 52} cy={-10 - lift(k)} rx={40} ry={16} fill={sc} stroke={INK} strokeWidth={6} />
+              <path d={`M ${sd * 24} ${-8 - lift(k)} L ${sd * 84} ${-8 - lift(k)}`} stroke="#E8E8EC" strokeWidth={5} />
+            </g>
+          ))}
+        </g>
+      );
+    }
     if (look.kilt) {
       return (
         <g>
@@ -303,6 +319,25 @@ export const Person: React.FC<PersonProps> = ({
   };
 
   const body = () => {
+    if (look.modern) {
+      // present-day shirt or hoodie down to the hips (trousers are drawn with the feet)
+      return (
+        <g>
+          <path d="M -86 -434 Q -112 -420 -106 -320 L -98 -222 Q 0 -206 98 -222 L 106 -320 Q 112 -420 86 -434 Z" fill={look.robe} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+          <path d="M 34 -428 Q 100 -416 102 -320 L 94 -224 L 44 -220 Q 66 -320 34 -428 Z" fill={look.robeShade} opacity={0.9} />
+          <path d="M -98 -236 Q 0 -220 98 -236" fill="none" stroke={look.robeShade} strokeWidth={10} />
+          {look.modern.hood ? (
+            <g>
+              <path d="M -84 -436 Q -60 -470 0 -470 Q 60 -470 84 -436 Q 40 -404 0 -404 Q -40 -404 -84 -436 Z" fill={look.robeShade} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+              <path d="M -18 -410 L -22 -340 M 18 -410 L 22 -340" stroke="#E8E8EC" strokeWidth={5} strokeLinecap="round" />
+              <path d="M -54 -300 L 54 -300 L 46 -250 L -46 -250 Z" fill="none" stroke={look.robeShade} strokeWidth={6} strokeLinejoin="round" />
+            </g>
+          ) : (
+            <path d="M -40 -432 Q 0 -400 40 -432" fill="none" stroke={look.robeShade} strokeWidth={8} />
+          )}
+        </g>
+      );
+    }
     if (look.kilt) {
       // Egyptian soldier: bare torso, broad collar, white linen kilt with apron
       return (
