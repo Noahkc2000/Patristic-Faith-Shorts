@@ -62,6 +62,7 @@ export type PersonProps = {
   lookX?: number; // -1..1 pupils
   lookY?: number;
   hideBelow?: boolean; // skip legs/feet (when standing in a chariot/water)
+  back?: boolean; // seen from behind (walking away from the camera): no face, back of the head and hair, veil hangs over the back
   extra?: (hands: {l: Pt; r: Pt}) => React.ReactNode; // draw items in hands
   opacity?: number;
   faceStyle?: FaceStyle;
@@ -213,6 +214,7 @@ export const Person: React.FC<PersonProps> = ({
   lookX = 0,
   lookY = 0,
   hideBelow = false,
+  back = false,
   extra,
   opacity = 1,
   expressions,
@@ -745,10 +747,11 @@ export const Person: React.FC<PersonProps> = ({
         <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
-          {veilBack()}
+          {!back && veilBack()}
         </g>
         {feet()}
         <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build} ${breathScale})`}>{body()}</g>
+        {back && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{veilBack()}</g>}
         {neckLen > 0 && !look.kilt && (
           <g>
             <rect x={-26} y={-440 - neckLen} width={52} height={neckLen + 22} rx={10} fill={look.skinShade} stroke={INK} strokeWidth={7} />
@@ -763,6 +766,7 @@ export const Person: React.FC<PersonProps> = ({
           </clipPath>
           <path d={`M 60 ${HY - 108} A ${HR} ${HR} 0 0 1 60 ${HY + 110} Q 112 ${HY} 60 ${HY - 108} Z`} fill={look.skinShade} clipPath={`url(#${uid}head)`} />
           <circle cx={0} cy={HY} r={HR} fill="none" stroke={INK} strokeWidth={OUT} />
+          {!back && (<>
           {hairFront()}
           <g transform={`translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
           <g transform={`translate(${turn * 42} 0) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
@@ -782,7 +786,37 @@ export const Person: React.FC<PersonProps> = ({
           {brow(-1, F.bl)}
           {brow(1, F.br)}
           </g>
-          {headwear()}
+          </>)}
+          {back && (look.head === 'headcloth' || look.head === 'mantle' || look.head === 'klobuk') && (
+            // from behind, the head covering hides the whole head
+            <g>
+              <circle cx={0} cy={HY} r={HR + 4} fill={look.head === 'klobuk' ? (look.headColor ?? '#1f1c24') : (look.headColor ?? '#EFE3C8')} stroke={INK} strokeWidth={OUT} />
+              <path d={`M 40 ${HY - 110} Q 110 ${HY - 20} 70 ${HY + 110}`} fill="none" stroke={look.headShade ?? '#000'} strokeOpacity={look.headShade ? 0.9 : 0.15} strokeWidth={22} strokeLinecap="round" />
+              <path d={`M -50 ${HY - 60} Q -20 ${HY + 20} -40 ${HY + 110}`} fill="none" stroke={INK} strokeOpacity={0.18} strokeWidth={5} strokeLinecap="round" />
+            </g>
+          )}
+          {back && !(look.head === 'headcloth' || look.head === 'mantle' || look.head === 'klobuk') && (() => {
+            const hc = look.hair ?? '#2b1d14';
+            if (look.hairStyle === 'short' || look.hairStyle === 'bob' || look.hairStyle === 'long') {
+              return (
+                <g>
+                  <path d={`M ${-HR} ${HY} A ${HR} ${HR} 0 0 1 ${HR} ${HY} L ${HR - 4} ${HY + (look.hairStyle === 'short' ? 70 : 120)} Q 0 ${HY + (look.hairStyle === 'short' ? 100 : 150)} ${-HR + 4} ${HY + (look.hairStyle === 'short' ? 70 : 120)} Z`} fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+                  <path d={`M -40 ${HY - 90} Q 0 ${HY - 105} 40 ${HY - 90}`} fill="none" stroke="#fff" strokeOpacity={0.18} strokeWidth={8} strokeLinecap="round" />
+                </g>
+              );
+            }
+            if (look.hairStyle === 'baldSides') {
+              return <path d={`M ${-HR + 4} ${HY + 10} Q 0 ${HY + 60} ${HR - 4} ${HY + 10} L ${HR - 10} ${HY + 60} Q 0 ${HY + 112} ${-HR + 10} ${HY + 60} Z`} fill={hc} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
+            }
+            return null;
+          })()}
+          {back && look.beard && look.beard !== 'none' && ['long', 'medium', 'pointed', 'forked'].includes(look.beard) && (
+            <g fill={look.beardColor ?? '#3a2a1e'} stroke={INK} strokeWidth={5}>
+              <path d={`M ${-HR + 6} ${HY + 50} Q ${-HR - 6} ${HY + 110} ${-HR + 30} ${HY + 140} Z`} />
+              <path d={`M ${HR - 6} ${HY + 50} Q ${HR + 6} ${HY + 110} ${HR - 30} ${HY + 140} Z`} />
+            </g>
+          )}
+          {!(back && (look.head === 'headcloth' || look.head === 'mantle')) && headwear()}
         </g>
         {arm(armL, SL, -1)}
         {arm(armR, SR, 1)}

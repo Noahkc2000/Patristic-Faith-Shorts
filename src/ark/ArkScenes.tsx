@@ -157,6 +157,7 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const cross = ramp(t, tPierced - 0.25, tPierced - 0.08); // quick, clean cut to the cross
   const spear = ramp(t, tPierced + 0.2, tBlood - 0.2);
   const christView = ramp(t, tChrist - 0.35, tChrist + 0.1);
+  const tWalk0 = tl.at('baptism, which') - 0.5;
   const peterCard = 1 - ramp(t, tl.at('baptism, which') - 0.2, tl.at('baptism, which') + 0.25);
   const crowd = [
     {look: NEOPHYTE, x: 330, y: 1760, s: 0.62, seed: 1}, {look: ISRAELITE_MAN, x: 760, y: 1790, s: 0.62, seed: 2},
@@ -177,7 +178,11 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <ChurchFront x={540} y={1430} s={1.1} glow={0.8 + 0.2 * ramp(t, tChrist - 0.3, tChrist + 0.8)} t={t} />
             <OliveTree x={60} y={1450} s={0.9} t={t} seed={1} />
             <OliveTree x={1030} y={1460} s={0.8} t={t} seed={2} />
-            {crowd.map((c, i) => <Person key={i} look={c.look} x={c.x + Math.sin(t * 0.5 + i) * 6} y={c.y - ramp(t, start, tChrist) * 110} scale={c.s} t={t} seed={c.seed} walking={t < tChrist} expressions={[[start - 1, 'peaceful'], [tChrist + 0.4, 'awe']]} lookY={-0.3} />)}
+            {crowd.map((c, i) => {
+              // the faithful walk up toward the church, seen from behind, getting smaller as they go
+              const w = ramp(t, tWalk0 + i * 0.12, tChrist + 0.2, (x) => x);
+              return <Person key={i} look={c.look} back x={lin(c.x, 540 + (c.x - 540) * 0.55, w)} y={c.y - w * 180} scale={c.s * (1 - 0.24 * w)} t={t} seed={c.seed} walking={w > 0 && w < 0.99} />;
+            })}
           </Stage>
         </Camera>
       </AbsoluteFill>

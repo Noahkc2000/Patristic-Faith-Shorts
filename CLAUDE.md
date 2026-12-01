@@ -258,6 +258,7 @@ Add a new line each time I correct something, with the date:
 * [2026-11-30] No borders: the manuscript-page frame at the start/end was removed (the video opens full-screen), and Living Icon cards have no red/black frame lines (gold mosaic, green ground and red name only).
 * [2026-11-30] "And the door is Christ": show Christ by Himself in soft light (not standing in front of a church door).
 * [2026-11-30] Saints on icon cards: moderate, adult smile (`gentle` expression), adult head proportions (headScale 1.0), lighter cheek blush on bearded men — never "kiddish".
+* [2026-12-01] People walking AWAY from the camera (e.g. toward a church) must be drawn from behind (`back` prop on `Person`: no face, hair or head covering over the back of the head, veil over the back) and get smaller as they go. Never move a front-facing character upward — it reads as walking backwards.
 * [YYYY-MM-DD] [the rule]
 
 
