@@ -7,8 +7,8 @@ IN="$1"; OUT="$2"; VOICE="$3"; SFX="$4"; NAME="${5:-short}"; SFXWAV="out/${NAME}
 DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
 python3 "$SFX" "$DUR"
 MIX="[1:a]aformat=sample_rates=44100:channel_layouts=stereo,apad,atrim=0:${DUR}[vo];[vo]asplit=3[v1][v2][v3];\
-[3:a]atrim=0:${DUR},volume=0.55[bed];[bed][v2]sidechaincompress=threshold=0.02:ratio=6:attack=60:release=600:makeup=1[bd];\
-[2:a]atrim=0:${DUR},volume=0.55[fx];[fx][v3]sidechaincompress=threshold=0.05:ratio=2.5:attack=30:release=400[fxd];\
+[3:a]atrim=0:${DUR},volume=${BEDVOL:-0.55}[bed];[bed][v2]sidechaincompress=threshold=0.02:ratio=6:attack=60:release=600:makeup=1[bd];\
+[2:a]atrim=0:${DUR},volume=${FXVOL:-0.55}[fx];[fx][v3]sidechaincompress=threshold=0.05:ratio=2.5:attack=30:release=400[fxd];\
 [v1][bd][fxd]amix=inputs=3:duration=first:normalize=0[mix]"
 ffmpeg -loglevel error -y -i "$IN" -i "$VOICE" -i "$SFXWAV" -i "$BEDWAV" -filter_complex "$MIX" -map "[mix]" -c:a pcm_s16le out/short_mix.wav
 M=$(ffmpeg -hide_banner -i out/short_mix.wav -af loudnorm=I=-14:TP=-1:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
