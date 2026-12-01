@@ -17,6 +17,28 @@ const INK = C.ink;
 const lin = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
 const View: React.FC<{o: number; children: React.ReactNode}> = ({o, children}) => (o <= 0.001 ? null : <AbsoluteFill style={{opacity: Math.min(1, o)}}>{children}</AbsoluteFill>);
 
+/* ======================= camera shots =======================
+   A crisp vector camera (zooms the SVG itself, so lines stay sharp). keys = [time, centreX, centreY, zoom];
+   it eases smoothly from one key to the next and never shows past the picture's edges. */
+type Key = [number, number, number, number];
+const shot = (t: number, keys: Key[]) => {
+  let k = keys[0];
+  if (t >= keys[keys.length - 1][0]) k = keys[keys.length - 1];
+  else for (let i = 0; i < keys.length - 1; i++) {
+    const [t0, x0, y0, z0] = keys[i], [t1, x1, y1, z1] = keys[i + 1];
+    if (t >= t0 && t < t1) {
+      const u = (t - t0) / (t1 - t0), e = u * u * (3 - 2 * u);
+      k = [t, x0 + (x1 - x0) * e, y0 + (y1 - y0) * e, z0 + (z1 - z0) * e];
+      break;
+    }
+  }
+  const z = Math.max(1, k[3]);
+  const cx = Math.min(1080 - 540 / z, Math.max(540 / z, k[1]));
+  const cy = Math.min(1920 - 960 / z, Math.max(960 / z, k[2]));
+  return `translate(540 960) scale(${z}) translate(${-cx} ${-cy})`;
+};
+const Shot: React.FC<{t: number; keys: Key[]; children: React.ReactNode}> = ({t, keys, children}) => <g transform={shot(t, keys)}>{children}</g>;
+
 /* ======================= shared views ======================= */
 
 /** Deep sea: light from the surface, bubbles, swaying seaweed. */
@@ -156,7 +178,8 @@ const WaveFront: React.FC<{t: number; y: number; color: string; o?: number}> = (
   return (
     <g>
       <path d={`M ${pts.join(' L ')} L 1280 2400 L -200 2400 Z`} fill={color} opacity={o} />
-      <path d={`M ${pts.join(' L ')}`} fill="none" stroke="#E8F2F5" strokeWidth={10} strokeLinecap="round" opacity={0.85} strokeDasharray="70 40" strokeDashoffset={-t * 60} />
+      {/* one smooth crest line riding the waves */}
+      <path d={`M ${pts.join(' L ')}`} fill="none" stroke="#E8F2F5" strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" opacity={0.8} />
     </g>
   );
 };
@@ -247,7 +270,7 @@ export const J2: React.FC<SceneProps> = ({tl, from, start, end}) => {
     <AbsoluteFill>
       <View o={1 - vIn}>
         <Camera p={(t - start) / 6} zoom={[1.0, 1.05]} shake={(t > tSw - 0.05 && t < tSw + 0.7) || (t > tSplash && t < tSplash + 0.25) ? 3 : 0} t={t}>
-          <Stage>
+          <Stage><Shot t={t} keys={[[start, 540, 960, 1], [tThrown - 0.2, 540, 960, 1], [tSplash, 400, 1250, 1.15], [tUp + 0.2, 420, 1200, 1.25], [tSw, 330, 1330, 1.4], [tSw + 0.25, 330, 1330, 1.4], [tSw + 1.0, 540, 1100, 1.05]]}>
             <Sky top="#141C2E" mid="#2C3850" bottom="#56667E" horizon={1150} />
             {[[220, 300, 1.8], [800, 240, 2.0], [520, 520, 1.5]].map(([cx, cy, cs], i) => (
               <g key={i} transform={`translate(${(cx as number) + Math.sin(t * 0.4 + i) * 20} ${cy}) scale(${cs})`}>
@@ -287,19 +310,19 @@ export const J2: React.FC<SceneProps> = ({tl, from, start, end}) => {
             {splash(JX - 40, tIn, 1.5, 'si')}
             <Rain t={t} o={0.8} />
             <RainSplashes t={t} y0={1180} y1={1900} n={24} o={0.8} />
-          </Stage>
+          </Shot></Stage>
         </Camera>
       </View>
       <View o={vIn}>
         <Camera p={(t - tDark) / 5} zoom={[1.0, 1.07]}>
-          <Stage>
+          <Stage><Shot t={t} keys={[[tDark, 540, 960, 1], [tCried, 540, 1150, 1.2]]}>
             <FishInterior t={t} />
             <Person look={JONAH} x={540} y={1660} scale={0.92} t={t} seed={7} hideBelow lookY={lin(0, -0.8, ramp(t, tPray - 0.4, tPray + 0.4))}
               expressions={[[start - 1, 'concern'], [tPray, 'awe'], [tCried + 0.3, 'peaceful']]} poses={[[start - 1, 'idle'], [tPray - 0.2, 'orans']]} />
             <path d={`M -200 1520 Q 540 ${1500 + Math.sin(t * 1.5) * 8} 1280 1520 L 1280 2400 L -200 2400 Z`} fill="#3A1A1A" opacity={0.92} />
             <path d={`M 300 1528 Q 540 ${1516 + Math.sin(t * 1.5) * 6} 780 1528`} fill="none" stroke="#C98A6A" strokeWidth={6} opacity={0.6} />
             <Lamplit lights={[{x: 540, y: 600, r: 700}]} darkness={0.35} warmth={0.2} />
-          </Stage>
+          </Shot></Stage>
         </Camera>
       </View>
     </AbsoluteFill>
@@ -347,7 +370,7 @@ export const J3: React.FC<SceneProps> = ({tl, from, start, end}) => {
     <AbsoluteFill>
       <View o={1 - vCut}>
         <Camera p={(t - start) / 7} zoom={[1.0, 1.05]}>
-          <Stage>
+          <Stage><Shot t={t} keys={[[start, 540, 960, 1], [tPoint - 0.3, 540, 960, 1], [tPoint + 0.8, 420, 1240, 1.15], [tAs, 420, 1240, 1.15], [tAs + 0.5, 770, 1150, 1.6], [tAs + 1.9, 770, 1150, 1.6], [tSon, 600, 1150, 1.2]]}>
             <Sky top={DAY_SKY.top} mid={DAY_SKY.mid} bottom={DAY_SKY.bottom} horizon={1060} />
             <Sun x={860} y={330} r={52} />
             <Cloud x={260} y={360} s={1.3} color="#fff" light="#fff" seed={3} drift={t * 4} />
@@ -383,7 +406,7 @@ export const J3: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <Person look={CHRIST} x={300} y={1620} scale={0.86} t={t} seed={9} turn={0.4} lookX={0.7}
               expressions={[[start - 1, 'peaceful'], [tAs, 'solemn']]} poses={[[start - 1, 'talking'], [tPoint, 'pointing']]} />
             {crowd.map((c, i) => <Person key={i} look={c.look} back x={c.x} y={c.y} scale={c.s} t={t} seed={c.seed} pose="idle" />)}
-          </Stage>
+          </Shot></Stage>
         </Camera>
       </View>
       <View o={vCut}>
@@ -489,7 +512,7 @@ export const J4: React.FC<SceneProps> = ({tl, from, start, end}) => {
   return (
     <AbsoluteFill>
       <Camera p={(t - start) / (end - start)} zoom={[1.0, 1.06]} shake={(burst > 0 && burst < 1) || (t > tSnap[0] && t < tSnap[1] + 0.3) ? 3 : 0} t={t}>
-        <Stage>
+        <Stage><Shot t={t} keys={[[start, 540, 980, 1.7], [tNot - 0.8, 540, 1150, 1.0], [tPris - 0.3, 540, 1350, 1.2], [tPris + 0.6, 540, 1350, 1.2], [tConq - 0.3, 540, 1100, 1.0]]}>
           <defs>
             <linearGradient id={`${id}d`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1C2238" /><stop offset="0.55" stopColor="#100E18" /><stop offset="1" stopColor="#1A0806" /></linearGradient>
             <radialGradient id={`${id}l`}><stop offset="0" stopColor="#FFF4CC" stopOpacity={0.95} /><stop offset="0.45" stopColor="#FFD98A" stopOpacity={0.45} /><stop offset="1" stopColor="#FFD98A" stopOpacity={0} /></radialGradient>
@@ -550,7 +573,7 @@ export const J4: React.FC<SceneProps> = ({tl, from, start, end}) => {
               })()}
             </g>
           ))}
-        </Stage>
+        </Shot></Stage>
       </Camera>
     </AbsoluteFill>
   );
@@ -574,7 +597,7 @@ export const J5: React.FC<SceneProps> = ({tl, from, start, end}) => {
   return (
     <AbsoluteFill>
       <Camera p={(t - start) / (end - start)} zoom={[1.0, 1.05]} y={[0, -20]}>
-        <Stage>
+        <Stage><Shot t={t} keys={[[start - 0.5, 540, 1600, 2.0], [start + 0.6, 540, 1600, 2.0], [tGates - 0.2, 540, 1250, 1.2], [tLocks, 540, 1560, 1.35], [tLocks + 1.0, 540, 1560, 1.35], [tRaise - 0.3, 540, 1150, 1.0]]}>
           <defs>
             <pattern id={`${id}m`} width="30" height="30" patternUnits="userSpaceOnUse">
               <rect width="30" height="30" fill="#D7B04A" /><rect x="1.5" y="1.5" width="12.5" height="12.5" fill="#DDB852" /><rect x="16" y="1.5" width="12.5" height="12.5" fill="#D3AA44" />
@@ -582,22 +605,40 @@ export const J5: React.FC<SceneProps> = ({tl, from, start, end}) => {
             </pattern>
             <radialGradient id={`${id}g`}><stop offset="0" stopColor="#FFF6D8" stopOpacity={1} /><stop offset="0.5" stopColor="#FFE9A8" stopOpacity={0.6} /><stop offset="1" stopColor="#FFE9A8" stopOpacity={0} /></radialGradient>
           </defs>
-          {/* icon gold above, the dark mouth of Hades below */}
-          <rect x={-200} y={-200} width={1480} height={2400} fill={`url(#${id}m)`} />
+          {/* smooth icon-gold sky, soft rays, and terraced icon mountains on both sides (as in the Resurrection icon) */}
+          <defs>
+            <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C99A3A" /><stop offset="0.45" stopColor="#E8C46E" /><stop offset="0.75" stopColor="#F6E2AE" /><stop offset="1" stopColor="#F2D898" /></linearGradient>
+          </defs>
+          <rect x={-200} y={-200} width={1480} height={2400} fill={`url(#${id}sky)`} />
+          <LightRays x={540} y={1150} opacity={0.45} t={t} color="#FFF6D8" spread={1.4} />
+          {Array.from({length: 26}).map((_, i) => <circle key={`gs${i}`} cx={random(`gx${i}`) * 1080} cy={150 + random(`gy${i}`) * 700} r={1.5 + random(`gr${i}`) * 2.5} fill="#FFF8E0" opacity={0.3 + 0.5 * Math.abs(Math.sin(t * 1.5 + i))} />)}
+          {[-1, 1].map((sd) => (
+            <g key={`mt${sd}`} transform={sd > 0 ? 'translate(1080 0) scale(-1 1)' : ''}>
+              {[[-200, 70, 610, 200], [-200, 150, 740, 210], [-200, 210, 880, 220], [-200, 250, 1030, 240]].map(([x0, x1, y0, h], k) => (
+                <g key={k}>
+                  <path d={`M ${x0} ${y0} L ${x1} ${y0} L ${x1 + 46} ${y0 + h} L ${x0} ${y0 + h} Z`} fill={k % 2 ? '#A88C62' : '#B09468'} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                  <path d={`M ${x1 - 70} ${y0} L ${x1} ${y0} L ${x1 + 46} ${y0 + h} L ${x1 - 24} ${y0 + h} Z`} fill="#7E6646" opacity={0.55} />
+                  <path d={`M ${x0} ${y0} L ${x1} ${y0} L ${x1 + 6} ${y0 + 18} L ${x0} ${y0 + 18} Z`} fill="#F2E2B0" />
+                  <path d={`M ${x0} ${y0} L ${x1} ${y0}`} stroke={INK} strokeWidth={5} />
+                  {[0.3, 0.6].map((u) => <path key={u} d={`M ${x0 + (x1 - x0) * u + 60} ${y0 + 40} l 18 30 l -8 26`} fill="none" stroke={INK} strokeOpacity={0.25} strokeWidth={3} />)}
+                </g>
+              ))}
+            </g>
+          ))}
           <path d="M -200 1250 Q -60 1030 160 1060 Q 300 900 540 920 Q 780 900 920 1060 Q 1140 1030 1280 1250 L 1280 2400 L -200 2400 Z" fill="#6E5A44" stroke={INK} strokeWidth={8} />
           <path d="M 40 2400 L 60 1400 Q 140 1150 540 1120 Q 940 1150 1020 1400 L 1040 2400 Z" fill="#120C0A" />
           <circle cx={540} cy={1180} r={560} fill={`url(#${id}g)`} />
-          <defs><clipPath id={`${id}tc`}><rect x={-200} y={-400} width={1480} height={2000} /></clipPath></defs>
-          <SarcophagusBack x={152} y={1400} lidSide={-1} />
-          <SarcophagusBack x={928} y={1400} lidSide={1} />
+          <defs><clipPath id={`${id}tc`}><rect x={-200} y={-400} width={1480} height={1972} /></clipPath></defs>
+          <SarcophagusBack x={186} y={1400} s={0.9} lidSide={-1} />
+          <SarcophagusBack x={894} y={1400} s={0.9} lidSide={1} />
           <g clipPath={`url(#${id}tc)`}>
-          <Person look={ADAM} x={152} y={lin(1935, 1515, rise)} scale={0.75} t={t} seed={11} hideBelow lookX={0.7} lookY={-0.3}
+          <Person look={ADAM} x={186} y={lin(1935, 1515, rise)} scale={0.75} t={t} seed={11} hideBelow lookX={0.7} lookY={-0.3}
             expressions={[[start - 1, 'awe'], [tRaise + 1.0, 'relief']]} poses={[[start - 1, 'idle'], [tRaise - 0.3, 'reach']]} />
-          <Person look={EVE} flip x={928} y={lin(1935, 1515, rise)} scale={0.75} t={t} seed={12} hideBelow lookX={-0.7} lookY={-0.3}
+          <Person look={EVE} flip x={894} y={lin(1935, 1515, rise)} scale={0.75} t={t} seed={12} hideBelow lookX={-0.7} lookY={-0.3}
             expressions={[[start - 1, 'awe'], [tRaise + 1.0, 'relief']]} poses={[[start - 1, 'idle'], [tRaise - 0.3, 'reach']]} />
           </g>
-          <SarcophagusFront x={152} y={1390} />
-          <SarcophagusFront x={928} y={1390} />
+          <SarcophagusFront x={186} y={1390} s={0.9} />
+          <SarcophagusFront x={894} y={1390} s={0.9} />
           <BrokenDoors x={540} y={1590} s={0.95} shake={shake} />
           {t > tGates && t < tGates + 0.8 && Array.from({length: 10}).map((_, i) => {
             const life = (t - tGates) / 0.8;
@@ -610,7 +651,7 @@ export const J5: React.FC<SceneProps> = ({tl, from, start, end}) => {
           })}
           <Person look={CHRIST} x={540} y={1530} scale={0.9} t={t} seed={9}
             expressions={[[start - 1, 'peaceful'], [tRaise, 'gentle']]} poses={[[start - 1, 'idle'], [tRaise - 0.3, 'outstretch']]} />
-        </Stage>
+        </Shot></Stage>
       </Camera>
     </AbsoluteFill>
   );
@@ -645,7 +686,7 @@ export const J6: React.FC<SceneProps> = ({tl, from, start, end}) => {
       <View o={1 - vShore}><PaschaNight t={t} p={(t - start) / 4 + 0.4} /></View>
       <View o={vShore * (1 - vTomb)}>
         <Camera p={(t - tJW + 1) / 3} zoom={[1.0, 1.04]}>
-          <Stage>
+          <Stage><Shot t={t} keys={[[tJW - 1.1, 540, 1200, 1.0], [tLand - 0.3, 540, 1200, 1.0], [tLand + 0.2, 420, 1330, 1.3], [tTomb, 420, 1330, 1.3]]}>
             <Sky top="#F2A86A" mid="#F7CE96" bottom="#FCE6BE" horizon={1100} />
             <Sun x={760} y={1020} r={70} />
             <Cloud x={250} y={420} s={1.1} color="#FFF4E0" light="#fff" seed={4} drift={t * 5} />
@@ -655,7 +696,7 @@ export const J6: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <GreatFish x={860} y={1290} s={1.12} t={t} mouth={mouth} rot={-4} wink={wink} spout={spout} />
             {/* shallow water over its belly */}
             <path d={`M 300 ${1420 + Math.sin(t * 1.8) * 6} Q 700 ${1400 + Math.sin(t * 2.1) * 8} 1280 ${1415} L 1280 2400 L 300 2400 Z`} fill="#3E86A8" opacity={0.85} />
-            <path d={`M 300 ${1420 + Math.sin(t * 1.8) * 6} Q 700 ${1400 + Math.sin(t * 2.1) * 8} 1280 ${1415}`} fill="none" stroke="#F2FAFC" strokeWidth={8} strokeDasharray="50 26" strokeDashoffset={-t * 40} opacity={0.8} />
+            <path d={`M 300 ${1420 + Math.sin(t * 1.8) * 6} Q 700 ${1400 + Math.sin(t * 2.1) * 8} 1280 ${1415}`} fill="none" stroke="#F2FAFC" strokeWidth={7} strokeLinecap="round" opacity={0.8} />
             {/* the beach */}
             <path d="M -200 1390 Q 260 1380 460 1470 Q 700 1590 1280 1640 L 1280 2400 L -200 2400 Z" fill="#E2C48E" />
             <path d={`M -200 1390 Q 260 ${1380 + Math.sin(t * 1.5) * 6} 460 1470 Q 700 ${1590 + Math.sin(t * 1.5 + 1) * 6} 1280 1640`} fill="none" stroke="#fff" strokeWidth={12} opacity={0.75} />
@@ -688,12 +729,12 @@ export const J6: React.FC<SceneProps> = ({tl, from, start, end}) => {
                 })}
               </g>
             )}
-          </Stage>
+          </Shot></Stage>
         </Camera>
       </View>
       <View o={vTomb}>
         <Camera p={(t - tTomb) / 4} zoom={[1.0, 1.06]}>
-          <Stage>
+          <Stage><Shot t={t} keys={[[tTomb, 540, 1100, 1], [tRisen - 0.5, 540, 1100, 1], [tRisen + 1.2, 560, 1300, 1.35]]}>
             <Sky top="#7EA8D8" mid="#F2CFA0" bottom="#FCE6BE" horizon={1150} />
             <Sun x={300} y={1040} r={60} />
             <Birds t={t} y={420} n={3} seed={5} />
@@ -721,7 +762,7 @@ export const J6: React.FC<SceneProps> = ({tl, from, start, end}) => {
             {Array.from({length: 14}).map((_, i) => <circle key={i} cx={random(`fl${i}`) * 1080} cy={1480 + random(`fm${i}`) * 400} r={8} fill={i % 2 ? '#F2E6C8' : '#E8A0A8'} stroke={INK} strokeWidth={2} />)}
             <DustMotes t={t} x0={420} x1={700} y0={900} y1={1420} n={30} o={0.6 + 0.4 * bloom} />
             <rect x={-200} y={-200} width={1480} height={2400} fill="#FFF4D0" opacity={0.25 * bloom} style={{mixBlendMode: 'screen'}} />
-          </Stage>
+          </Shot></Stage>
         </Camera>
       </View>
     </AbsoluteFill>

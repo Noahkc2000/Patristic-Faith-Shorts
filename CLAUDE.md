@@ -269,8 +269,25 @@ Add a new line each time I correct something, with the date:
 * [2026-12-01] REAL-WORLD LOGIC CHECK before every render (owner: "these are no-brainer mistakes"): animals/fish move in the direction they face (a leaping fish travels nose-first: nose up leaving the water, nose down entering, splash at both ends); things fall downward and land; lightning stays in the sky behind objects; costumes fit the person (no imperial insignia on Christ: He wears a red chiton with a blue HIMATION draped over the left shoulder, `himation` on the Look); tombs of Christ's time are cut into rock hillsides; people face what they look at or walk toward. Use camera zooms to show small important details (e.g. zoom into Jonah inside the fish).
 * [2026-12-01] Boats float IN the water: half or more of the hull sits below the surface (use `Ship`'s `water` prop, which tints the submerged hull). Ships match the period: for Jonah, a Phoenician round merchant ship (curved stern post with goose head, steering oar, wicker rail, square sail with brails, amphorae). Short hair must end above the ears with ears showing; beards start on the cheeks (no dark "boxes" down the sides of the face).
 * [2026-12-01] Action beats are shown in full, step by step (e.g. Jonah goes completely under, pops his head up, then the whale breaches nose-first and swallows him). Light comic touches are welcome in happy moments (whale wink and spout, seaweed on Jonah's head, a crab walking sideways) but never on holy figures.
+* [2026-12-01] Water edges are ONE smooth solid line that rides the waves (never dashed lines). The owner liked the storm sea with the half-submerged boat.
+* [2026-12-01] No checkered/mosaic pattern fills for large backgrounds (they read as pixelated). Icon scenes use a smooth gold gradient sky, soft light rays, faint sparkles and terraced icon mountains on both sides.
+* [2026-12-01] Use camera moves to make videos more gripping (owner approved): a sharp vector camera `Shot` (keys `[time, centreX, centreY, zoom]`, eases smoothly, never shows past the edges; see `src/jonah/JonahScenes.tsx`). Recipes: push in on a face at a dramatic beat; follow the action (dive, catch, splash) then pull back wide; zoom in on small important details (a leaping fish, chains snapping); tilt-up reveals (start tight on the ground/gates, rise to the main figure); start close on a face and pull back to reveal a place; slow push into a doorway on the closing line.
 * [YYYY-MM-DD] [the rule]
 
+
+# TOOLKIT THAT WORKED WELL (owner: "remember these changes for future videos", 2026-12-01)
+Reuse these in every new video (all in `src/jonah/` unless noted):
+- `Shot` camera (vector zoom/pan with eased keys) — push-ins, follow-the-action, detail zooms, tilt-up reveals.
+- `Ship` (`JonahProps.tsx`): period merchant ship with a `water` prop that sinks half the hull under a tinted water layer.
+- `GreatFish`: whale with `mouth` (opens wide), `rot` (point the nose along its path), `wink`, `spout` (blowhole), `tailSpeed`.
+  Leaps follow a curved path and the body turns to face the direction of travel (`leapAt` in J2).
+- `ChainAlong`, `ChainBit`, `Anchor`: realistic iron chains (alternating ring and edge-on links) that can snap and swing down.
+- `Amphora` (clay jars), `WaveFront` (front sea surface, slightly see-through so things under water show faintly), splash helper.
+- Hades/cave recipe (J4): far + near rock layers moving at different speeds, rim light on the edges facing the light,
+  stalactites under jutting rock, drifting mist bands, rising embers + falling ash, a dull red glow from below.
+- Life details: fish schools swimming the way they face, crabs walking sideways, starfish, gulls, wildflowers, small boats.
+- Short hair (`hairStyle: 'short'`): natural hairline with ears showing; beard sideburns start on the cheeks.
+- Step-by-step action beats, a light joke in happy moments (never on holy figures), and a full-size frame audit before rendering.
 
 # STANDARD PRODUCTION FORMAT (use this for every new short)
 

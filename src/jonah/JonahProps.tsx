@@ -178,7 +178,9 @@ export const Ship: React.FC<{x: number; y: number; s?: number; t: number; rock?:
       )}
       {water !== undefined && (
         // foam where the hull meets the water
-        <path d={`M ${x - 470 * s} ${water + 2} Q ${x} ${water + 14 + Math.sin(t * 3) * 6} ${x + 440 * s} ${water}`} fill="none" stroke="#E8F2F5" strokeWidth={9} strokeDasharray="40 22" strokeDashoffset={-t * 50} strokeLinecap="round" opacity={0.85} />
+        <g clipPath={`url(#${id}u)`}>
+          <path d={`M ${x - 700} ${water + Math.sin(t * 2.2) * 6} Q ${x - 300} ${water - 12 + Math.sin(t * 2.6) * 6} ${x} ${water + Math.sin(t * 2.2 + 1) * 6} T ${x + 700} ${water}`} fill="none" stroke="#E8F2F5" strokeWidth={7} strokeLinecap="round" opacity={0.8} />
+        </g>
       )}
     </g>
   );
