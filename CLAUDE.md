@@ -96,7 +96,7 @@ The channel covers Bible stories, lives of the Church Fathers, arguments for God
 > - Look and lighting: earlier (owner request for Episode 1) = sunny afternoon, light clouds; Style Bible = dark candlelit palette with one warm light and a vignette.
 > - Expression changes: earlier = ease in over about 0.9 s; Style Bible = about 0.3–0.5 s.
 > - Folders: earlier = `src/characters`, `src/props`, `src/scenes`; Style Bible = `characters/`, `backgrounds/`, `props/`, `audio/`, `scenes/`, `renders/`.
-> - Workflow: earlier (owner request) = build the whole video without a sample; Style Bible section 12 = scene list and a still frame for approval first.
+> - ~~Workflow~~ RESOLVED 2026-12-01: the owner wants SAMPLES BEFORE every full video (see Corrections log).
 
 ## 1. Overall look
 
@@ -259,6 +259,10 @@ Add a new line each time I correct something, with the date:
 * [2026-11-30] "And the door is Christ": show Christ by Himself in soft light (not standing in front of a church door).
 * [2026-11-30] Saints on icon cards: moderate, adult smile (`gentle` expression), adult head proportions (headScale 1.0), lighter cheek blush on bearded men — never "kiddish".
 * [2026-12-01] People walking AWAY from the camera (e.g. toward a church) must be drawn from behind (`back` prop on `Person`: no face, hair or head covering over the back of the head, veil over the back) and get smaller as they go. Never move a front-facing character upward — it reads as walking backwards.
+* [2026-12-01] SAMPLES FIRST: before rendering any full video, send the owner samples and WAIT for approval:
+  (1) still frames of every changed moment (and every scene for a new video), and (2) a short sample clip of the changed moment(s),
+  rendered with `npx remotion render <Comp> out/sample.mp4 --frames=START-END` and finished with `tools/finish_video.sh`.
+  Only render the full video after the owner says it looks good.
 * [YYYY-MM-DD] [the rule]
 
 
