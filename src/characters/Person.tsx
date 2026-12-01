@@ -42,6 +42,7 @@ export type Look = {
   kilt?: boolean; // Egyptian soldier: bare chest + white linen kilt
   collar?: string; // Egyptian broad collar
   chlamys?: string; // emperor's cloak
+  himation?: string; // outer robe draped over the left shoulder and round the body (Christ, apostles in icons)
   prayerRope?: boolean;
   halo?: boolean;
   feet?: string;
@@ -330,6 +331,13 @@ export const Person: React.FC<PersonProps> = ({
             </g>
           )}
           <path d="M 42 -440 Q 70 -250 52 20 L 200 20 L 200 -440 Z" fill={look.robeShade} opacity={0.9} />
+          {look.himation && (
+            <g>
+              <path d="M -200 -450 L -30 -450 Q 10 -330 150 -230 L 220 -230 L 220 40 L -200 40 Z" fill={look.himation} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+              <path d="M -40 -440 Q 0 -320 140 -222" fill="none" stroke="#000" strokeOpacity={0.25} strokeWidth={10} />
+              <path d="M -110 -300 Q -60 -120 -90 20 M -20 -200 Q 20 -80 0 20 M 80 -200 Q 110 -80 90 20" fill="none" stroke="#000" strokeOpacity={0.2} strokeWidth={6} />
+            </g>
+          )}
           {/* soft folds */}
           <path d="M -52 -250 Q -62 -130 -74 -12" fill="none" stroke={look.robeShade} strokeWidth={6} strokeLinecap="round" opacity={0.75} />
           <path d="M -12 -210 Q -16 -110 -22 -10" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.55} />

@@ -128,7 +128,7 @@ export const NOAH: Look = {
 /** Christ, shown reverently (no halo): long dark hair, short beard, red robe with a blue cloak. */
 export const CHRIST: Look = {
   skin: '#E8BC90', skinShade: '#CC9C6E', robe: '#8C2A24', robeShade: '#6A1F1B', sleeves: 'normal', sleeveColor: '#8C2A24',
-  beard: 'medium', beardColor: '#4A3224', hair: '#4A3224', hairStyle: 'bob', chlamys: '#1F3A5F',
+  beard: 'medium', beardColor: '#4A3224', hair: '#4A3224', hairStyle: 'bob', himation: '#1F3A5F',
 };
 /** St. Augustine of Hippo: dark short beard, bishop's vestments (cream phelonion over maroon). */
 export const AUGUSTINE: Look = {...GREGORY, robe: '#7A1F1F', robeShade: '#5A1616', phelonion: '#E9DFC8',

@@ -102,15 +102,22 @@ export const J1: React.FC<SceneProps> = ({tl, from, start, end}) => {
   const tChurch = tl.at('and the Orthodox');
   const vChrist = ramp(t, tChrist - 0.4, tChrist);
   const vChurch = ramp(t, tChurch - 0.4, tChurch);
-  const fx = lin(820, 470, (t - start) / (tChrist - start));
+  const fx = lin(760, 520, (t - start) / (tChrist - start));
+  const fy = 1030 + Math.sin(t * 1.2) * 14;
+  const zk = ramp(t, start + 1.2, tChrist - 0.5);
+  const z = 1 + 1.6 * zk;
+  const wx = fx + 60 * 1.12, wy = fy + 8 * 1.12;
+  const cx = lin(540, wx, zk), cy = lin(1000, wy, zk), sy = lin(1000, 1080, zk);
   return (
     <AbsoluteFill>
       <View o={1 - vChrist}>
         <Camera p={(t - start) / 4} zoom={[1.0, 1.05]}>
           <Stage>
-            <Underwater t={t}>
-              <GreatFish x={fx} y={1030 + Math.sin(t * 1.2) * 14} s={1.12} t={t} cutaway={ramp(t, start + 0.6, start + 1.4)} rot={Math.sin(t * 0.8) * 2} />
-            </Underwater>
+            <g transform={`translate(540 ${sy}) scale(${z}) translate(${-cx} ${-cy})`}>
+              <Underwater t={t}>
+                <GreatFish x={fx} y={fy} s={1.12} t={t} cutaway={ramp(t, start + 0.5, start + 1.2)} rot={Math.sin(t * 0.8) * 2} />
+              </Underwater>
+            </g>
           </Stage>
         </Camera>
       </View>
@@ -159,6 +166,7 @@ export const J2: React.FC<SceneProps> = ({tl, from, start, end}) => {
                 {[-120, -50, 20, 90, 150].map((dx, k) => <circle key={k} cx={dx} cy={Math.sin(k * 2) * 20} r={60 + (k % 3) * 14} fill="#232C40" />)}
               </g>
             ))}
+            <Lightning t={t} times={[start + 0.6, tSw - 0.3]} x={880} />
             <SeaBands t={t} horizon={1150} rows={8} dark={0.6} colors={['#4E6A84', '#0E2A44']} glitter={0} />
             <Ship x={640} y={1210} s={0.78} t={t} rock={rock}>
               <Person look={SAILOR} x={110} y={-30} scale={0.62} t={t} seed={4} expression="concern" pose="hold" hideBelow lookX={-0.6} />
@@ -181,7 +189,6 @@ export const J2: React.FC<SceneProps> = ({tl, from, start, end}) => {
             })}
             <Rain t={t} o={0.8} />
             <RainSplashes t={t} y0={1180} y1={1900} n={24} o={0.8} />
-            <Lightning t={t} times={[start + 0.6, tSw - 0.3]} x={760} />
           </Stage>
         </Camera>
       </View>
@@ -249,8 +256,10 @@ export const J3: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <Birds t={t} y={460} n={3} seed={2} />
             <Hills y={1060} amp={50} color="#A8B89A" shade="#8E9E80" seed={8} />
             <SeaBands t={t} horizon={1060} rows={6} calm={0.6} sunX={860} />
-            {jump > 0 && jump < 1 && <GreatFish x={lin(700, 860, jump)} y={1180 - Math.sin(jump * Math.PI) * 120} s={0.16} t={t} rot={lin(-30, 30, jump)} />}
-            {jump > 0.05 && jump < 1 && <ellipse cx={700 + 160 * jump} cy={1190} rx={60 * jump} ry={10} fill="none" stroke="#fff" strokeWidth={4} opacity={1 - jump} />}
+            {jump > 0 && jump < 1 && <GreatFish x={lin(880, 680, jump)} y={1180 - Math.sin(jump * Math.PI) * 130} s={0.16} t={t} rot={lin(40, -40, jump)} />}
+            {jump > 0 && jump < 0.5 && <ellipse cx={880} cy={1190} rx={20 + 90 * jump} ry={8 + 10 * jump} fill="none" stroke="#fff" strokeWidth={4} opacity={1 - jump * 2} />}
+            {jump > 0.85 && <ellipse cx={680} cy={1190} rx={20 + 80 * (jump - 0.85) * 6} ry={10} fill="none" stroke="#fff" strokeWidth={5} opacity={Math.max(0, 1 - (jump - 0.85) * 4)} />}
+            {jump > 0.88 && jump < 1 && Array.from({length: 6}).map((_, i) => <circle key={i} cx={680 + (i - 2.5) * 14} cy={1180 - Math.sin(((jump - 0.88) / 0.12) * Math.PI) * (30 + (i % 3) * 14)} r={4} fill="#fff" />)}
             <path d="M -200 1300 Q 300 1220 700 1290 Q 950 1330 1280 1300 L 1280 2400 L -200 2400 Z" fill="#8FA866" />
             <path d="M -200 1360 Q 400 1300 1280 1380 L 1280 2400 L -200 2400 Z" fill="#7E9858" opacity={0.6} />
             <OliveTree x={90} y={1330} s={0.9} t={t} seed={1} />
@@ -444,8 +453,12 @@ export const J6: React.FC<SceneProps> = ({tl, from, start, end}) => {
             <Hills y={1180} amp={60} color="#A8B89A" shade="#8E9E80" seed={9} />
             <rect x={-200} y={1300} width={1480} height={900} fill="#8FA866" />
             {/* rock-cut tomb in the garden; the round stone rolled away */}
-            <path d="M 260 1420 Q 240 820 560 760 Q 900 740 980 1000 L 1000 1420 Z" fill="#A8987C" stroke={INK} strokeWidth={9} />
-            <path d="M 820 820 Q 960 860 990 1000 L 1000 1420 L 900 1420 Q 920 1000 820 820 Z" fill="#000" opacity={0.15} />
+            <path d="M 230 1420 Q 210 980 380 820 Q 560 700 1280 720 L 1280 1420 Z" fill="#A8987C" stroke={INK} strokeWidth={9} />
+            <path d="M 380 820 Q 560 700 1280 720 L 1280 790 Q 600 770 420 880 Z" fill="#7E9858" />
+            {[[330, 980], [760, 900], [980, 1060], [880, 1250], [320, 1240], [1080, 900]].map(([cx, cy], i) => <path key={i} d={`M ${cx} ${cy} l 20 18 l -6 24 m 6 -24 l 22 -6`} fill="none" stroke={INK} strokeOpacity={0.3} strokeWidth={4} strokeLinecap="round" />)}
+            {[[560, 950, 90], [900, 1150, 70], [360, 1100, 60]].map(([cx, cy, r], i) => <ellipse key={`s${i}`} cx={cx} cy={cy} rx={r} ry={r * 0.45} fill="#000" opacity={0.08} />)}
+            <Bush x={460} y={830} s={0.7} t={t} seed={9} color="#6E8A4A" />
+            <Bush x={780} y={760} s={0.6} t={t} seed={10} color="#6E8A4A" />
             <defs><radialGradient id={`${id}t`}><stop offset="0" stopColor="#FFF6D0" /><stop offset="1" stopColor="#FFD98A" /></radialGradient></defs>
             <path d="M 470 1420 L 470 1150 Q 560 1060 650 1150 L 650 1420 Z" fill={`url(#${id}t)`} stroke={INK} strokeWidth={9} />
             <LightRays x={560} y={1250} opacity={0.6 + 0.4 * bloom} t={t} color="#FFF1C2" spread={1.3} />
