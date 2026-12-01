@@ -325,7 +325,7 @@ const PanelTomb: React.FC<{t: number; pulse: number}> = ({t, pulse}) => (
     <path d="M 0 1500 L 0 820 Q 180 640 360 820 L 360 1500 Z" fill="#1A140E" stroke="#4A3A2A" strokeWidth={10} />
     <rect x={20} y={1180} width={320} height={60} fill="#7A6A54" stroke={INK} strokeWidth={6} />
     <DivineLight x={180} y={1140} s={0.42} o={0.8 + 0.6 * pulse} t={t} rays={false} />
-    <WrappedBody x={190} y={1150} s={0.55} />
+    <WrappedBody x={192} y={1150} s={0.57} />
     <rect x={0} y={1240} width={360} height={700} fill="#3A2E22" />
   </g>
 );
@@ -334,15 +334,15 @@ const PanelHades: React.FC<{t: number; pulse: number; k: number}> = ({t, pulse, 
     <rect x={0} y={0} width={360} height={1920} fill="#0E0A10" />
     {Array.from({length: 12}).map((_, i) => <path key={i} d={`M ${i % 2 ? 0 : 360} ${200 + i * 140 - k * 200} l ${i % 2 ? 60 : -60} 40 l ${i % 2 ? -20 : 20} 60`} stroke="#2A1E26" strokeWidth={30} fill="none" />)}
     {[0, 1, 2].map((i) => <ChainBit key={i} x={60 + i * 120} y={1500 + i * 60 + k * 100} r={i * 50 + k * 90} s={0.8} />)}
-    <DivineLight x={180} y={1000 + k * 60} s={0.5} o={0.8 + 0.6 * pulse} t={t} rays={false} />
-    <Person look={CHRIST} x={180} y={1330 + k * 60} scale={0.55} t={t} seed={61} expression="solemn" pose="outstretch" />
+    <DivineLight x={180} y={960 + k * 60} s={0.6} o={0.8 + 0.6 * pulse} t={t} rays={false} />
+    <Person look={CHRIST} x={180} y={1360 + k * 60} scale={0.68} t={t} seed={61} expression="solemn" pose="outstretch" />
   </g>
 );
 const PanelThrone: React.FC<{t: number; pulse: number}> = ({t, pulse}) => (
   <g>
     <rect x={0} y={0} width={360} height={1920} fill="#C99A3A" />
     <rect x={0} y={0} width={360} height={1920} fill="#FFF4CC" opacity={0.15 + 0.2 * pulse} />
-    <PreparedThrone x={180} y={1420} s={0.55} t={t} glow={0.8 + 0.6 * pulse} />
+    <PreparedThrone x={180} y={1440} s={0.64} t={t} glow={0.8 + 0.6 * pulse} />
   </g>
 );
 export const G13: React.FC<ShotProps> = ({t, T}) => {
@@ -377,7 +377,7 @@ export const G14: React.FC<ShotProps> = ({t, T}) => {
     <g>
       <Cam t={t} keys={[{t: T.death1, x: 540, y: 960, z: 1.05}, {t: T.found, z: 1.15, ease: 'sine'}, {t: T.inside + 0.3, z: 1.3, ease: 'expo'}, {t: T.thats, z: 1.34, ease: 'sine'}]}
         shake={[[T.body - 0.05, 12, 0.4], [T.found + 0.1, 6, 0.3], [T.inside, 18, 0.5]]}>
-        <Maw t={t} close={close} crack={crack} />
+        <Maw t={t} close={close} crack={crack} seep={ramp(t, T.body + 0.1, T.found + 0.05)} />
         {close < 0.98 && (
           <g>
             <DivineLight x={540} y={lin(300, 960, drop)} s={0.5} o={0.5} t={t} rays={false} />

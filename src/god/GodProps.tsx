@@ -129,20 +129,20 @@ export const Chalice: React.FC<{x: number; y: number; s?: number}> = ({x, y, s =
 /* ---------- cosmos ---------- */
 export const Galaxy: React.FC<{x: number; y: number; s?: number; t: number; hold?: number}> = ({x, y, s = 1, t, hold = 0}) => {
   const pts: React.ReactNode[] = [];
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 520; i++) {
     const arm = i % 2;
-    const r = 20 + (i / 260) * 520;
+    const r = 20 + (i / 520) * 560;
     const a = r * 0.012 + arm * Math.PI + t * 0.12 + (random(`gx${i}`) - 0.5) * 0.5;
     const px = x + Math.cos(a) * r * s, py = y + Math.sin(a) * r * s * 0.55;
-    pts.push(<circle key={i} cx={px} cy={py} r={(1.5 + random(`gr${i}`) * 3) * s} fill={i % 7 ? '#DDE6FF' : '#FFE2A8'} opacity={0.5 + 0.5 * random(`go${i}`)} />);
+    pts.push(<circle key={i} cx={px} cy={py} r={(2 + random(`gr${i}`) * 3.5) * s} fill={i % 7 ? '#E8EEFF' : '#FFE2A8'} opacity={0.6 + 0.4 * random(`go${i}`)} />);
   }
   // gold threads: the universe held together
   const threads = Array.from({length: 18}).map((_, i) => {
     const a = (i / 18) * Math.PI * 2 + t * 0.05;
     const r = 120 + random(`th${i}`) * 420;
-    return <line key={`t${i}`} x1={x} y1={y} x2={x + Math.cos(a) * r * s} y2={y + Math.sin(a) * r * s * 0.55} stroke={GOLD_LIGHT} strokeWidth={2.5} opacity={0.55 * hold} />;
+    return <line key={`t${i}`} x1={x} y1={y} x2={x + Math.cos(a) * r * s} y2={y + Math.sin(a) * r * s * 0.55} stroke={GOLD_LIGHT} strokeWidth={4} opacity={0.75 * hold} />;
   });
-  return <g>{pts}<circle cx={x} cy={y} r={70 * s} fill="#FFF4CC" opacity={0.5} />{threads}</g>;
+  return <g><ellipse cx={x} cy={y} rx={480 * s} ry={260 * s} fill="#6A5AB0" opacity={0.18} /><ellipse cx={x} cy={y} rx={260 * s} ry={140 * s} fill="#B8A0E0" opacity={0.18} />{pts}<circle cx={x} cy={y} r={120 * s} fill="#FFF4CC" opacity={0.25} /><circle cx={x} cy={y} r={55 * s} fill="#FFF8E0" opacity={0.85} />{threads}</g>;
 };
 
 /* ---------- the Crucifixion (icon composition) ---------- */
@@ -262,7 +262,7 @@ export const PreparedThrone: React.FC<{x: number; y: number; s?: number; t: numb
 );
 
 /** Hades as a dark maw of stone that closes (close 0..1) and then cracks open with gold light (crack 0..1). */
-export const Maw: React.FC<{t: number; close: number; crack: number}> = ({t, close, crack}) => {
+export const Maw: React.FC<{t: number; close: number; crack: number; seep?: number}> = ({t, close, crack, seep = 0}) => {
   const gap = (1 - close) * 520 + 10 + crack * 700;
   const jaw = (top: boolean) => {
     const sgn = top ? -1 : 1;
@@ -277,6 +277,15 @@ export const Maw: React.FC<{t: number; close: number; crack: number}> = ({t, clo
       {crack > 0 && <circle cx={540} cy={960} r={300 + crack * 900} fill="#FFF8E0" opacity={0.8} />}
       {jaw(true)}
       {jaw(false)}
+      {seep > 0 && crack <= 0 && (
+        // God inside: gold light leaks out along the seam of the closed jaws, growing until they burst
+        <g style={{mixBlendMode: 'screen'}}>
+          <defs><radialGradient id="mawSeep"><stop offset="0" stopColor="#FFF4CC" stopOpacity={0.9} /><stop offset="0.5" stopColor={GOLD_LIGHT} stopOpacity={0.35} /><stop offset="1" stopColor={GOLD_LIGHT} stopOpacity={0} /></radialGradient></defs>
+          <ellipse cx={540} cy={960} rx={260 + 560 * seep} ry={50 + 90 * seep} fill="url(#mawSeep)" opacity={seep} />
+          <path d={`M -200 960 ${Array.from({length: 9}).map((_, i) => { const x = -100 + i * 160; return `L ${x} 960 L ${x + 80} ${960 - (i % 2 ? 1 : -1) * 22} L ${x + 160} 960`; }).join(' ')} L 1280 960`} fill="none" stroke="#FFF4CC" strokeWidth={4 + 8 * seep} opacity={seep} strokeLinejoin="round" />
+        </g>
+      )}
+      {seep > 0 && crack <= 0 && Array.from({length: 9}).map((_, i) => <circle key={`sp${i}`} cx={-20 + i * 160} cy={960} r={14 + 10 * seep * (0.6 + 0.4 * Math.sin(t * 9 + i))} fill="#FFE7A8" opacity={seep} style={{mixBlendMode: 'screen'}} />)}
       {crack > 0 && Array.from({length: 10}).map((_, i) => {
         const a = (i / 10) * Math.PI * 2;
         const L = crack * 1200;
