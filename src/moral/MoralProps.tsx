@@ -323,10 +323,15 @@ export const RuleScroll: React.FC<{x: number; y: number; h: number; unroll: numb
   const id = uidOf();
   const len = 60 + (h - 60) * unroll;
   const W = 420;
+  // it burns away into light from the bottom up: a glowing edge rises, the paper above stays solid (no transparent ghosting)
+  const edge = len + 60 - dissolve * (len + 140);
   return (
     <g transform={`translate(${x} ${y})`}>
-      <defs><clipPath id={`${id}c`}><rect x={-W / 2} y={0} width={W} height={len} /></clipPath></defs>
-      <g opacity={1 - dissolve}>
+      <defs>
+        <clipPath id={`${id}c`}><rect x={-W / 2} y={0} width={W} height={len} /></clipPath>
+        <clipPath id={`${id}e`}><rect x={-W / 2 - 60} y={-80} width={W + 120} height={Math.max(0, edge + 80)} /></clipPath>
+      </defs>
+      <g clipPath={`url(#${id}e)`}>
         <rect x={-W / 2} y={0} width={W} height={len} fill="#EFE2BE" stroke={INK} strokeWidth={8} />
         <g clipPath={`url(#${id}c)`}>
           {Array.from({length: Math.floor(h / 70)}).map((_, i) => (
@@ -340,10 +345,14 @@ export const RuleScroll: React.FC<{x: number; y: number; h: number; unroll: numb
         <rect x={-W / 2 - 30} y={-30} width={W + 60} height={50} rx={25} fill="#8A5A2B" stroke={INK} strokeWidth={8} />
         <rect x={-W / 2 - 30} y={len - 20} width={W + 60} height={50} rx={25} fill="#8A5A2B" stroke={INK} strokeWidth={8} />
       </g>
-      {dissolve > 0 && Array.from({length: 90}).map((_, i) => {
-        const px = (random(`rp${i}`) - 0.5) * W, py = random(`rq${i}`) * len;
-        const d = Math.max(0, dissolve - random(`rr${i}`) * 0.4) / 0.6;
-        return <circle key={i} cx={px + Math.sin(t * 2 + i) * 30 * d} cy={py - d * (500 + random(`rv${i}`) * 900)} r={3 + random(`rw${i}`) * 6} fill={i % 3 ? '#FFE7A8' : '#FFF8E0'} opacity={Math.min(1, dissolve * 3) * (1 - Math.max(0, d - 0.7) / 0.3)} />;
+      {dissolve > 0 && dissolve < 1 && <rect x={-W / 2 - 40} y={edge - 8} width={W + 80} height={16} rx={8} fill="#FFF4CC" />}
+      {dissolve > 0 && Array.from({length: 110}).map((_, i) => {
+        const py0 = random(`rq${i}`) * (len + 60);
+        const born = (len + 60 - py0) / (len + 140); // when the rising edge reaches this point
+        const d = Math.max(0, (dissolve - born) / 0.5);
+        if (d <= 0 || d >= 1) return null;
+        const e = d * d * (3 - 2 * d);
+        return <circle key={i} cx={(random(`rp${i}`) - 0.5) * W + Math.sin(t * 2 + i) * 24 * e} cy={py0 - e * (420 + random(`rv${i}`) * 520)} r={3 + random(`rw${i}`) * 6} fill={i % 3 ? '#FFE7A8' : '#FFF8E0'} />;
       })}
     </g>
   );

@@ -209,7 +209,7 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
       {/* soft dark backing on bright frames so the words stay readable */}
       {sc > 0.01 && <div style={{position: 'absolute', left: '50%', top: '50%', width: Math.min(900, widest + 120), height: lines.length * size * 1.12 + 70, transform: 'translate(-50%, -50%)', borderRadius: 60, background: `rgba(10,8,6,${0.55 * sc})`, filter: 'blur(18px)'}} />}
       {lines.map((line, li) => (
-        <div key={li} style={{display: 'flex', gap: 22, flexWrap: 'nowrap'}}>
+        <div key={li} style={{display: 'flex', gap: 22, flexWrap: 'nowrap', position: 'relative'}}>
           {line.map((w) => {
             const k = chunk.words.indexOf(w);
             return (

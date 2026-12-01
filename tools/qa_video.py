@@ -29,15 +29,21 @@ ok &= not spans
 
 f30 = frames(30)
 flag = np.zeros(len(f30), bool)
-for k in range(3, len(f30) - 3):
-    A, B, F = f30[k - 3], f30[k + 3], f30[k]
-    AB = A - B
-    dd = np.abs(AB).mean()
-    if dd < 14: continue
-    a = float(((F - B) * AB).sum() / ((AB ** 2).sum() + 1e-9))
-    res = np.abs(F - (a * A + (1 - a) * B)).mean()
-    if 0.15 < a < 0.85 and res < 0.25 * dd and np.abs(F - A).mean() > 0.2 * dd and np.abs(F - B).mean() > 0.2 * dd:
-        flag[k] = True
+def coarse(X): return X.reshape(12, 8, 6, 9).mean(axis=(1, 3)).ravel()
+for k in range(12, len(f30) - 12):
+    F = f30[k]
+    for gap in (4, 8, 12):
+        A, B = f30[k - gap], f30[k + gap]
+        AB = A - B
+        dd = np.abs(AB).mean()
+        if dd < 12: continue
+        # a crossfade joins two DIFFERENT shots: their coarse layouts must not match (a zoom or pan keeps them alike)
+        if np.corrcoef(coarse(A), coarse(B))[0, 1] > 0.8: continue
+        a = float(((F - B) * AB).sum() / ((AB ** 2).sum() + 1e-9))
+        res = np.abs(F - (a * A + (1 - a) * B)).mean()
+        if 0.15 < a < 0.85 and res < 0.25 * dd:
+            flag[k] = True
+            break
 runs, cur = [], 0
 for i, fl in enumerate(flag):
     cur = cur + 1 if fl else 0
