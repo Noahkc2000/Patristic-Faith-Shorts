@@ -6,6 +6,7 @@ import {Cam, CamKey, Layer} from '../components/Cam';
 import {LightRays, uidOf} from '../props/Nature';
 import {Codex} from '../props/Objects';
 import {DustMotes} from '../props/Scenery';
+import {CryptDetails, NightCityLife, ScrollLibrary} from './MoralBackgrounds';
 import {Hand, Person} from '../characters/Person';
 import {BASIL, CHRIST, CHRYSOSTOM, MONK} from '../characters/cast';
 import mouthJson from '../data/moral_mouth.json';
@@ -135,11 +136,13 @@ const ColdStage: React.FC<{t: number}> = ({t}) => {
   return (
     <g>
       <defs><linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0E1624" /><stop offset="0.6" stopColor="#1C2A3E" /><stop offset="1" stopColor="#0A0F18" /></linearGradient></defs>
+      <Layer depth={0.3}><rect x={-300} y={-300} width={1680} height={2600} fill={`url(#${id}b)`} /></Layer>
+      <NightCityLife t={t} part="sky" />
       <Layer depth={0.3}>
-        <rect x={-300} y={-300} width={1680} height={2600} fill={`url(#${id}b)`} />
         <path d={`M -300 1300 ${Array.from({length: 20}).map((_, i) => { const x = -300 + i * 90; const h = 140 + random(`sk${i}`) * 260; return `L ${x} ${1300 - h} L ${x + 70} ${1300 - h}`; }).join(' ')} L 1500 1300 Z`} fill="#26364C" opacity={0.85} />
         {Array.from({length: 46}).map((_, i) => <rect key={i} x={-280 + random(`wx${i}`) * 1640} y={1080 + random(`wy${i}`) * 200} width={8} height={10} fill="#8FA8C8" opacity={0.25 + 0.2 * Math.sin(t + i)} />)}
       </Layer>
+      <NightCityLife t={t} part="near" />
       <Layer depth={0.6}><ellipse cx={540 + Math.sin(t * 0.3) * 80} cy={1330} rx={900} ry={90} fill="#9AB0C8" opacity={0.12} /></Layer>
       <rect x={-300} y={1330} width={1680} height={1000} fill="#121A26" />
     </g>
@@ -400,6 +403,7 @@ const Crypt: React.FC<{t: number}> = ({t}) => {
       <Layer depth={0.4}>{[-2, -1, 0, 1, 2].map((k) => <path key={k} d={`M ${540 + k * 470 - 190} 1500 L ${540 + k * 470 - 190} 780 Q ${540 + k * 470 - 190} 560 ${540 + k * 470} 560 Q ${540 + k * 470 + 190} 560 ${540 + k * 470 + 190} 780 L ${540 + k * 470 + 190} 1500`} fill="none" stroke="#3A2E22" strokeWidth={36} opacity={0.55} />)}</Layer>
       <Layer depth={0.7}>{[-1, 1].map((sd) => <rect key={sd} x={540 + sd * 420 - 50} y={500} width={100} height={1000} fill="#2A2018" stroke="#1A120C" strokeWidth={8} />)}</Layer>
       <rect x={-300} y={1500} width={1680} height={900} fill="#0E0B08" />
+      <CryptDetails t={t} />
       <Layer depth={1.3}><path d="M -300 1900 Q 540 1840 1380 1900 L 1380 2400 L -300 2400 Z" fill="#070605" /></Layer>
       <DustMotes t={t} x0={300} x1={780} y0={700} y1={1450} n={26} o={0.5} />
     </g>
@@ -474,6 +478,17 @@ export const S10: React.FC<ShotProps> = ({t, T}) => {
         );
       })}
       <Shade lights={[{x: 540, y: 1090, r: R}]} dark={t < tOut ? 0.68 : 1} />
+      {t > tOut && t < tBack && (() => {
+        const e = 1 - ramp(t, tOut, tOut + 0.9); // the wick's ember fades; a thin curl of smoke rises in its faint glow
+        const u = ramp(t, tOut, tBack);
+        return (
+          <g>
+            <circle cx={540} cy={1088} r={26} fill="#FF8A3A" opacity={0.18 * e} />
+            <circle cx={540} cy={1088} r={5} fill="#FFB060" opacity={0.95 * e} />
+            <path d={`M 540 1082 C ${528 + u * 12} ${1040 - u * 30}, ${560 - u * 20} ${1000 - u * 60}, ${536 + Math.sin(t * 2) * 10} ${960 - u * 120}`} fill="none" stroke="#B8B0B8" strokeWidth={6} strokeLinecap="round" opacity={0.35 * (1 - u * 0.7)} />
+          </g>
+        );
+      })()}
       {t >= tBack && t < T.light + 0.9 && <Flame x={540} y={1092} s={0.9 * lit} t={t} o={1} glow={0.5} />}
     </Cam>
   );
@@ -491,6 +506,7 @@ export const S11: React.FC<ShotProps> = ({t, T}) => {
       <rect x={-300} y={-300} width={1680} height={2600} fill={`url(#${id}g)`} />
       <Layer depth={0.5}>{[-1, 1].map((k) => <path key={k} d={`M ${540 + k * 420 - 120} 1800 L ${540 + k * 420 - 120} 600 Q ${540 + k * 420 - 120} 440 ${540 + k * 420} 440 Q ${540 + k * 420 + 120} 440 ${540 + k * 420 + 120} 600 L ${540 + k * 420 + 120} 1800`} fill="none" stroke="#4A3824" strokeWidth={30} opacity={0.6} />)}</Layer>
       <Glow x={540} y={300} r={600} o={0.3 + 0.6 * dissolve} col="#FFE7A8" />
+      <ScrollLibrary t={t} />
       <RuleScroll x={540} y={760} h={980} unroll={unroll} dissolve={dissolve} t={t} />
       <LightRays x={540} y={-100} opacity={0.25 + 0.5 * dissolve} t={t} color="#FFF1C2" spread={0.9} />
     </Cam>
