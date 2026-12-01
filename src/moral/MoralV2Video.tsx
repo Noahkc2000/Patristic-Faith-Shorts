@@ -37,7 +37,7 @@ type Shot = {s: number; C: React.FC<ShotProps>; whip?: boolean; name: string};
 export const SHOTS2: Shot[] = [
   {s: 0, C: S1, name: 'S1 hook: lampada + monk'}, {s: T.you, C: S2, name: 'S2 you'}, {s: T.society, C: S3, whip: true, name: 'S3 society'},
   {s: T.evolution, C: S4, whip: true, name: 'S4 evolution'}, {s: T.freeze, C: () => <Triptych T={T} />, name: 'freeze'},
-  {s: T.but, C: () => null, name: 'shatter'}, {s: T.shatterEnd, C: S5, name: 'S5 monk: you know it'},
+  {s: T.but, C: S5, name: 'shatter (the monk shows through the gaps)'}, {s: T.shatterEnd, C: S5, name: 'S5 monk: you know it'},
   {s: T.everywhere, C: S6a, name: 'S6a globe'}, {s: T.always, C: S6b, name: 'S6b tablet'}, {s: T.so, C: S7, name: 'S7 overhead book'},
   {s: T.answer, C: S8, name: 'S8 one candle'}, {s: T.basil, C: S9, name: 'S9 Basil'}, {s: T.lack0, C: S10, name: 'S10 darkness and light'},
   {s: T.and2, C: S11, name: 'S11 rulebook'}, {s: T.christ1, C: S12, name: 'S12 Christ'}, {s: T.chrys, C: S14, name: 'S14 Chrysostom + conscience'},
@@ -49,16 +49,17 @@ const easeIO = (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2
 const Shatter: React.FC<{t: number}> = ({t}) => {
   const k = Math.max(0, (t - T.but) / 0.5);
   if (k >= 1) return null;
-  const e = k * k;
+  // a fast outward burst (ease-out) plus gravity, so every shard has left the frame by the end; the next shot shows in the gaps
+  const eo = 1 - Math.pow(1 - k, 3), g = k * k;
   return (
     <g>
-      <rect x={0} y={0} width={1080} height={1920} fill="#000" />
       <defs><g id="tripG2"><Triptych T={T} /></g></defs>
       {SHARDS.map((sh, i) => {
         const [cx, cy] = sh.c;
-        const dx = (cx - 540) * e * 2.2, dy = (cy - 1270) * e * 2.2 + e * 260;
-        const rot = (i % 2 ? 1 : -1) * e * (24 + (i % 5) * 9);
-        const sc = 1 + e * (1.6 + (i % 3) * 0.6);
+        const out = eo * 0.9 + g * 1.6;
+        const dx = (cx - 540) * out, dy = (cy - 1270) * out + g * 1500;
+        const rot = (i % 2 ? 1 : -1) * (eo * 10 + g * (24 + (i % 5) * 9));
+        const sc = 1 + eo * 0.35 + g * (1.4 + (i % 3) * 0.5);
         return (
           <g key={i} transform={`translate(${cx + dx} ${cy + dy}) rotate(${rot}) scale(${sc}) translate(${-cx} ${-cy})`}>
             <defs><clipPath id={`shard2${i}`}><polygon points={sh.pts.map((p) => p.join(',')).join(' ')} /></clipPath></defs>
