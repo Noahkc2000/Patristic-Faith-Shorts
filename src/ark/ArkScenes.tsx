@@ -181,7 +181,7 @@ export const A3: React.FC<SceneProps> = ({tl, from, start, end}) => {
             {crowd.map((c, i) => {
               // the faithful walk up toward the church, seen from behind, getting smaller as they go
               const w = ramp(t, tWalk0 + i * 0.12, tChrist + 0.2, (x) => x);
-              return <Person key={i} look={c.look} back x={lin(c.x, 540 + (c.x - 540) * 0.55, w)} y={c.y - w * 180} scale={c.s * (1 - 0.24 * w)} t={t} seed={c.seed} walking={w > 0 && w < 0.99} />;
+              return <Person key={i} look={c.look} back x={lin(c.x, 540 + (c.x - 540) * 0.4, w)} y={c.y - w * 300} scale={c.s * (1 - 0.32 * w)} t={t} seed={c.seed} walking={w > 0 && w < 0.99} />;
             })}
           </Stage>
         </Camera>
