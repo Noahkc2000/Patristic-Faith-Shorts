@@ -116,7 +116,7 @@ const Crucifixion: React.FC<{t: number; light?: number; beam?: number; descend?:
       )}
       <DivineLight x={x} y={cy - 520} s={1.1} o={light} t={t} />
       <OrthodoxCross x={x} y={base} s={1} />
-      <Person look={CHRIST_CROSS} x={x} y={cy} scale={sc} t={t} seed={61} pose="cross" eyesClosed={1} tilt={14}
+      <Person look={CHRIST_CROSS} x={x} y={cy} scale={sc} t={t} seed={61} pose="cross" eyesClosed={1} tilt={14} expression="repose"
         extra={({l, r}) => <g>{[l, r].map((h, i) => <circle key={i} cx={h[0]} cy={h[1] + 4} r={6} fill="#3A2A20" />)}</g>} />
       {[-1, 1].map((sd) => <circle key={sd} cx={x + sd * 52 * sc} cy={cy - 8 * sc} r={7} fill="#3A2A20" />)}
       {/* the Theotokos and St. John at the foot of the cross */}

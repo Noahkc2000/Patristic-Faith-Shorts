@@ -18,7 +18,7 @@ export const GodThumb: React.FC = () => (
         <g transform="translate(540 1380) scale(1.1) translate(-540 -1000)">
           <DivineLight x={540} y={1000} s={1.0} o={1.3} t={0.5} />
           <OrthodoxCross x={540} y={1820} s={1} />
-          <Person look={CHRIST_CROSS} x={540} y={1590} scale={1.29} t={0.5} seed={61} pose="cross" eyesClosed={1} tilt={14} />
+          <Person look={CHRIST_CROSS} x={540} y={1590} scale={1.29} t={0.5} seed={61} pose="cross" eyesClosed={1} tilt={14} expression="repose" />
         </g>
         <g transform="translate(92 150) scale(0.9)">
           <rect x={-8} y={-70} width={16} height={150} fill={C.gold} stroke={INK} strokeWidth={4} />
