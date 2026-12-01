@@ -216,14 +216,37 @@ export const S4: React.FC<ShotProps> = ({t, T}) => {
   const deer = {x: 760 + Math.sin(g * 0.5) * 8, y: 1380 - Math.abs(Math.sin(g * Math.PI)) * 24, s: 1.2};
   return (
     <Cam t={t} keys={keys}>
-      <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5E6E82" /><stop offset="0.55" stopColor="#9AA8B6" /><stop offset="1" stopColor="#6E7A86" /></linearGradient></defs>
+      <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4E6A8A" /><stop offset="0.45" stopColor="#8EA6BE" /><stop offset="0.62" stopColor="#D8DCD8" /><stop offset="1" stopColor="#B8BEC0" /></linearGradient></defs>
       <rect x={-300} y={-300} width={1680} height={2600} fill={`url(#${id}s)`} />
-      {[0, 1080, 2160].map((o) => (
-        <g key={o}>
-          <path transform={`translate(${layer(0.2) + o - 300} 0)`} d="M 0 1180 L 120 980 L 220 1060 L 360 900 L 500 1050 L 640 940 L 800 1080 L 940 960 L 1080 1180 Z" fill="#7A8696" />
-          <path transform={`translate(${layer(0.5) + o - 300} 0)`} d="M 0 1300 Q 200 1180 420 1260 Q 640 1200 860 1270 Q 980 1230 1080 1300 L 1080 1420 L 0 1420 Z" fill="#5E6A74" />
+      {/* soft layered clouds drifting slowly */}
+      {[[200, 520, 420, 50], [760, 640, 520, 60], [420, 820, 600, 44], [980, 900, 380, 36]].map(([cx, cy, rx, ry], i) => (
+        <g key={`cl${i}`} opacity={0.5}>
+          <ellipse cx={cx - dist * 8 * (i + 1)} cy={cy} rx={rx} ry={ry} fill="#E4E8EC" />
+          <ellipse cx={cx - dist * 8 * (i + 1) + rx * 0.3} cy={cy - ry * 0.6} rx={rx * 0.55} ry={ry * 0.8} fill="#EEF1F4" />
+          <ellipse cx={cx - dist * 8 * (i + 1)} cy={cy + ry * 0.5} rx={rx * 0.9} ry={ry * 0.4} fill="#C8D0D8" opacity={0.6} />
         </g>
       ))}
+      {[0, 1080, 2160].map((o) => (
+        <g key={o}>
+          {/* far range: pale and hazy (atmospheric perspective), snow on the peaks, a lit face and a shadow face */}
+          <g transform={`translate(${layer(0.15) + o - 300} 0)`}>
+            <path d="M 0 1190 L 90 1040 L 150 1080 L 260 900 L 330 960 L 420 860 L 520 1000 L 600 950 L 700 1060 L 800 920 L 900 1010 L 1000 970 L 1080 1190 Z" fill="#A9B4C0" />
+            <path d="M 260 900 L 300 1190 L 420 860 L 360 1190 Z M 800 920 L 840 1190 L 900 1010 Z" fill="#8E9AA8" opacity={0.7} />
+            <path d="M 240 934 L 260 900 L 282 932 L 270 926 L 258 940 Z M 400 894 L 420 860 L 444 892 L 430 886 L 418 900 Z M 784 948 L 800 920 L 818 946 L 806 942 Z" fill="#F2F5F8" />
+          </g>
+          {/* middle range: darker, with ridges and shading */}
+          <g transform={`translate(${layer(0.35) + o - 300} 0)`}>
+            <path d="M 0 1260 L 120 1110 L 200 1160 L 330 1040 L 460 1150 L 560 1090 L 680 1180 L 790 1080 L 920 1170 L 1000 1130 L 1080 1260 Z" fill="#76828E" />
+            <path d="M 330 1040 L 380 1260 L 460 1150 Z M 790 1080 L 830 1260 L 920 1170 Z M 120 1110 L 150 1260 L 200 1160 Z" fill="#5E6A76" opacity={0.75} />
+          </g>
+          {/* rolling hills with a scatter of pines */}
+          <g transform={`translate(${layer(0.6) + o - 300} 0)`}>
+            <path d="M 0 1330 Q 200 1230 420 1290 Q 640 1230 860 1300 Q 980 1260 1080 1330 L 1080 1440 L 0 1440 Z" fill="#5C6A62" />
+            {Array.from({length: 9}).map((_, i) => { const px = 40 + i * 118 + random(`pn${i}`) * 40, py = 1300 + random(`po${i}`) * 30; return <path key={i} d={`M ${px} ${py} l 14 -46 l 14 46 Z`} fill="#3E4A44" />; })}
+          </g>
+        </g>
+      ))}
+      <rect x={-300} y={1120} width={1680} height={180} fill="#C8D2DA" opacity={0.18} />
       <rect x={-300} y={1400} width={1680} height={1000} fill="#4A545C" />
       {[0, 1080, 2160].map((o) => Array.from({length: 14}).map((_, i) => (
         <path key={`${o}${i}`} transform={`translate(${layer(1.0) + o - 300 + random(`gr${i}`) * 1080} ${1430 + random(`gs${i}`) * 300})`} d="M 0 0 l 6 -26 l 6 26 m 4 0 l 8 -20 l 4 20" stroke="#3A4248" strokeWidth={4} fill="none" />
@@ -263,7 +286,7 @@ export const S4: React.FC<ShotProps> = ({t, T}) => {
 
 /* ======================= the freeze: three bands below the captions, then glass flies at the camera ======================= */
 export const Triptych: React.FC<{T: Times}> = ({T}) => {
-  const bands = [{C: S2, t: T.opinion + 0.3, fx: 520, fy: 1150}, {C: S3, t: T.vote + 0.85, fx: 540, fy: 1100}, {C: S4, t: T.survival + 0.5, fx: 580, fy: 1300}];
+  const bands = [{C: S2, t: T.you + 0.6, fx: 520, fy: 1150}, {C: S3, t: T.vote + 0.85, fx: 540, fy: 1100}, {C: S4, t: T.survival + 0.5, fx: 580, fy: 1300}];
   const top = 620, h = (1920 - top) / 3;
   return (
     <g>
@@ -566,7 +589,7 @@ export const S16: React.FC<ShotProps> = ({t, T}) => {
       <Shade lights={[{x: 700, y: 200, r: 1100}]} dark={0.35} />
       {/* drawn after the scene light so his skin keeps the same colour as in shot 2 */}
       <Person look={MODERN_MAN} x={430} y={1960} scale={1.3} t={t} seed={31} lookY={lin(0, -1, eyes)} pitch={lin(0, -0.9, head)} lookX={0.3} turn={0.15} tilt={-3 * head}
-        expressions={[[-1, 'concern'], [T.measuring - 0.2, 'awe'], [T.someone + 0.3, 'gentle']]} poses={[[-1, 'idle'], [T.measuring - 0.2, 'shrug'], [T.someone - 0.2, 'idle']]} />
+        expressions={[[-1, 'concern'], [T.measuring - 0.2, 'awe'], [T.someone + 0.3, 'gentle']]} pose="idle" />
     </Cam>
   );
 };

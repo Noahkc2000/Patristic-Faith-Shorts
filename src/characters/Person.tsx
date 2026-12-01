@@ -282,8 +282,8 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
       return {l: [-272, -440], r: [272, -440]};
     case 'chop': // both hands together on an axe handle, raised over the right shoulder
       return {l: [120, -560 + 6 * s1], r: [160, -600 + 6 * s1]};
-    case 'shrug': // shoulders up, palms up, open hands
-      return {l: [-165, -300], r: [165, -300]};
+    case 'shrug': // "I don't know": elbows tucked at the sides, forearms out to the sides, palms up, shoulders raised
+      return {l: [-190, -305], r: [190, -305]};
     case 'teach': // open palm out to the left while the right hand holds a book at the chest
       return {l: [-190, -330 + 4 * s2], r: [44, -318]};
     case 'idle':
