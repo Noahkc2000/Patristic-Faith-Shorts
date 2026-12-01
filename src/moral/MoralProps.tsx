@@ -3,6 +3,10 @@ import {random} from 'remotion';
 import {C} from '../theme';
 import {uidOf} from '../props/Nature';
 import {Look} from '../characters/Person';
+import {geoGraticule10, geoOrthographic, geoPath} from 'd3-geo';
+import {feature} from 'topojson-client';
+import land110 from 'world-atlas/land-110m.json';
+
 
 const INK = C.ink;
 
@@ -11,6 +15,7 @@ const INK = C.ink;
 export const MODERN_MAN: Look = {
   skin: '#D8A47A', skinShade: '#BD8A60', robe: '#56687C', robeShade: '#3E4E60', sleeves: 'normal', sleeveColor: '#56687C',
   hair: '#2A1E16', hairStyle: 'short', beard: 'none', modern: {pants: '#2E3E5C', shoes: '#ECECEC', hood: true},
+  face: {eyeScale: 1.05, nose: 'button', brow: 0.9},
 };
 const crowdCols = [['#7A4A3A', '#3A3A44'], ['#3E6A5A', '#2A2A30'], ['#8A7A5A', '#3A4A6A'], ['#5A4A7A', '#2E2E36'], ['#9A5A3A', '#44444E'], ['#4A5A6A', '#30303A']];
 export const crowdLook = (i: number): Look => ({
@@ -400,3 +405,65 @@ export const OrthodoxDoor: React.FC<{x: number; y: number; s?: number; glow: num
     </g>
   );
 };
+
+/* ---------- v2 props ---------- */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const LAND = feature(land110 as any, (land110 as any).objects.land) as any;
+/** Globe with real continent shapes (Natural Earth, public domain), slow rotation, atmosphere rim. */
+export const RealGlobe: React.FC<{x: number; y: number; r: number; t: number}> = ({x, y, r, t}) => {
+  const id = uidOf();
+  const proj = geoOrthographic().rotate([-20 - t * 24, -18]).translate([x, y]).scale(r).clipAngle(90);
+  const path = geoPath(proj);
+  return (
+    <g>
+      <defs>
+        <radialGradient id={`${id}a`}><stop offset="0.86" stopColor="#7FC4F0" stopOpacity={0} /><stop offset="0.93" stopColor="#9AD4FA" stopOpacity={0.45} /><stop offset="1" stopColor="#9AD4FA" stopOpacity={0} /></radialGradient>
+        <radialGradient id={`${id}o`} cx="0.38" cy="0.32"><stop offset="0" stopColor="#4A90C8" /><stop offset="1" stopColor="#123A6A" /></radialGradient>
+        <radialGradient id={`${id}d`} cx="0.35" cy="0.3"><stop offset="0.55" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.5} /></radialGradient>
+      </defs>
+      <circle cx={x} cy={y} r={r * 1.16} fill={`url(#${id}a)`} />
+      <circle cx={x} cy={y} r={r} fill={`url(#${id}o)`} />
+      <path d={path(geoGraticule10()) ?? ''} fill="none" stroke="#fff" strokeOpacity={0.12} strokeWidth={2} />
+      <path d={path(LAND) ?? ''} fill="#7AA868" stroke="#3E6A3A" strokeWidth={3} strokeLinejoin="round" />
+      <circle cx={x} cy={y} r={r} fill={`url(#${id}d)`} />
+      <circle cx={x} cy={y} r={r} fill="none" stroke={INK} strokeWidth={7} />
+    </g>
+  );
+};
+
+/** Orthodox vigil lamp (lampada): red glass cup on chains, hanging before an icon. `lit` 0..1. */
+export const Lampada: React.FC<{x: number; y: number; s?: number; t: number; lit: number}> = ({x, y, s = 1, t, lit}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    {[-34, 0, 34].map((cx) => <line key={cx} x1={cx * 0.2} y1={-260} x2={cx} y2={-40} stroke="#8A6A2A" strokeWidth={3} />)}
+    <path d="M -46 -40 L 46 -40 L 40 -30 L -40 -30 Z" fill="#C9A24A" stroke={INK} strokeWidth={5} />
+    <path d="M -40 -30 Q -42 30 0 40 Q 42 30 40 -30 Z" fill="#B8221E" stroke={INK} strokeWidth={6} />
+    <path d="M -28 -24 Q -30 14 -10 26" fill="none" stroke="#F08A7A" strokeWidth={6} opacity={0.6} />
+    <path d="M -8 40 L 8 40 L 4 58 L -4 58 Z" fill="#C9A24A" stroke={INK} strokeWidth={4} />
+    {lit > 0.01 && <circle cx={0} cy={0} r={60 + 30 * lit} fill="#FF6A4A" opacity={0.18 * lit} />}
+    <Flame x={0} y={-30} s={0.42} t={t} o={lit} glow={0.9} />
+  </g>
+);
+
+/** An icon of Christ on the wall (gold ground, red/blue robes, no halo). */
+export const WallIcon: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <rect x={-90} y={-120} width={180} height={240} rx={6} fill="#5A3A1E" stroke={INK} strokeWidth={7} />
+    <rect x={-76} y={-106} width={152} height={212} fill="#D9B04A" />
+    <path d="M -56 106 Q -58 10 0 -2 Q 58 10 56 106 Z" fill="#8C2A24" />
+    <path d="M -56 106 Q -60 30 -10 6 L 30 106 Z" fill="#1F3A5F" />
+    <circle cx={0} cy={-40} r={30} fill="#E8BC90" />
+    <path d="M -30 -46 Q -32 -76 0 -78 Q 32 -76 30 -46 L 30 -10 Q 24 -40 0 -44 Q -24 -40 -30 -10 Z" fill="#4A3224" />
+    <path d="M -18 -18 Q 0 6 18 -18 Q 10 -4 0 -2 Q -10 -4 -18 -18 Z" fill="#4A3224" />
+  </g>
+);
+
+/** Two-hand grip on a lamp: a clay oil lamp held by its ring handle. */
+export const HeldLamp: React.FC<{t: number; lit?: number}> = ({t, lit = 1}) => (
+  <g transform="translate(46 -8) scale(0.62)">
+    <path d="M -60 0 Q -66 -50 0 -54 L 58 -44 Q 76 -40 72 -22 Q 60 0 0 6 Q -54 6 -60 0 Z" fill="#B5643A" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <ellipse cx={-6} cy={-46} rx={22} ry={7} fill="#6A3420" />
+    <path d="M -64 -26 Q -100 -36 -94 -6 Q -86 8 -62 -4" fill="none" stroke={INK} strokeWidth={10} />
+    <path d="M -64 -26 Q -100 -36 -94 -6 Q -86 8 -62 -4" fill="none" stroke="#B5643A" strokeWidth={5} />
+    <Flame x={64} y={-44} s={0.62} t={t} o={lit} glow={0.8} />
+  </g>
+);

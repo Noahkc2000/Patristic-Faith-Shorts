@@ -16,7 +16,11 @@ export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | '
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
   | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
-  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing' | 'orans' | 'outstretch' | 'reach' | 'grief' | 'cross' | 'chop';
+  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing' | 'orans' | 'outstretch' | 'reach' | 'grief' | 'cross' | 'chop' | 'shrug' | 'teach';
+
+/** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
+export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean};
+export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup';
 
 export type Look = {
   skin: string;
@@ -44,7 +48,8 @@ export type Look = {
   collar?: string; // Egyptian broad collar
   chlamys?: string; // emperor's cloak
   himation?: string;
-  modern?: {pants: string; shoes?: string; hood?: boolean}; // present-day clothes: shirt/hoodie (robe colours) + trousers and shoes // outer robe draped over the left shoulder and round the body (Christ, apostles in icons)
+  modern?: {pants: string; shoes?: string; hood?: boolean};
+  face?: FaceShape; // per-character face: no two men share the same template // present-day clothes: shirt/hoodie (robe colours) + trousers and shoes // outer robe draped over the left shoulder and round the body (Christ, apostles in icons)
   prayerRope?: boolean;
   halo?: boolean;
   feet?: string;
@@ -68,6 +73,10 @@ export type PersonProps = {
   back?: boolean; // seen from behind (walking away from the camera): no face, back of the head and hair, veil hangs over the back
   extra?: (hands: {l: Pt; r: Pt}) => React.ReactNode; // draw items in hands
   opacity?: number;
+  hold?: {l?: React.ReactNode; r?: React.ReactNode}; // props parented to a hand (drawn between the palm and the fingers = real grip)
+  handShape?: {l?: HandKind; r?: HandKind}; // override the pose's hand shapes
+  viseme?: string; // Rhubarb mouth shape (A–H, X) — only for the character who is speaking
+  pitch?: number; // -1 looks up … 1 looks down (face features slide, eyes lead)
   hands?: {l: [number, number]; r: [number, number]}; // exact hand targets in rig units (overrides the pose), e.g. gripping a wrist
   eyesClosed?: number; // 0..1: eyes gently closed (sleep, prayer, death)
   tilt?: number; // extra head tilt in degrees (e.g. the inclined head of the Crucifixion icon)
@@ -140,7 +149,7 @@ function ik(S: Pt, T: Pt, side: number): {E: Pt; H: Pt} {
   const dy = T[1] - S[1];
   const d = Math.hypot(dx, dy);
   const maxD = L1 + L2 - 0.5;
-  const minD = Math.max(Math.abs(L1 - L2) + 1, 0.66 * (L1 + L2)); // elbow can't fold into a sharp zigzag
+  const minD = Math.max(Math.abs(L1 - L2) + 1, 0.5 * (L1 + L2)); // elbow bends at most ~145°, never backward
   const dc = Math.min(Math.max(d, minD), maxD);
   const ux = dx / (d || 1);
   const uy = dy / (d || 1);
@@ -153,10 +162,77 @@ function ik(S: Pt, T: Pt, side: number): {E: Pt; H: Pt} {
   };
   const e1 = cand(1);
   const e2 = cand(-1);
-  // prefer elbow further outward (side) and lower
-  const score = (e: Pt) => e[0] * side + e[1] * 0.3;
+  // pole vector: the elbow points DOWN (and a little outward), never up — no "chicken-wing" arms
+  const score = (e: Pt) => e[1] + e[0] * side * 0.25;
   return {E: score(e1) > score(e2) ? e1 : e2, H};
 }
+
+/** Big gestures that may lift the upper arm above 60° (arms open wide, orans, the cross, reaching up). */
+export const BIG_POSES: Pose[] = ['orans', 'outstretch', 'armsUp', 'cross', 'reach', 'tambourine', 'baptize', 'chop'];
+const REST: Pt = [92, -217];
+/** Shoulder abduction in degrees (0 = arm hanging straight down, 90 = straight out to the side). */
+export const abduction = (S: Pt, E: Pt, side: number) => (Math.atan2(side * (E[0] - S[0]), E[1] - S[1]) * 180) / Math.PI;
+/** IK with joint limits: outside big gestures the upper arm stays within 60° of the body and the elbow below the shoulder. */
+export function ikLimited(S: Pt, T: Pt, side: number, big: boolean): {E: Pt; H: Pt} {
+  let tgt: Pt = [T[0], T[1]];
+  let A = ik(S, tgt, side);
+  if (big) return A;
+  const rest: Pt = [side * REST[0] * (Math.abs(S[0]) / 80), REST[1]];
+  for (let i = 0; i < 14 && (abduction(S, A.E, side) > 60 || A.E[1] < S[1] - 4); i++) {
+    tgt = [tgt[0] + (rest[0] - tgt[0]) * 0.15, tgt[1] + (rest[1] - tgt[1]) * 0.1];
+    A = ik(S, tgt, side);
+  }
+  return A;
+}
+
+type Cap = [number, number, number, number, number]; // x1 y1 x2 y2 width (hand-local: fingers toward +x, thumb toward +y)
+export const HANDS: Record<HandKind, {caps: Cap[]; front?: Cap[]; palm?: boolean}> = {
+  relaxed: {caps: [[32, -13, 45, -9, 13], [34, -4, 49, 0, 13], [34, 5, 48, 8, 13], [32, 13, 43, 15, 12], [8, 17, 24, 26, 13]]},
+  open: {caps: [[30, -15, 62, -22, 12], [32, -5, 70, -6, 12], [32, 5, 68, 8, 12], [30, 14, 58, 22, 11], [8, 18, 28, 40, 13]]},
+  point: {caps: [[30, -14, 74, -16, 12], [32, -3, 40, 0, 13], [32, 7, 40, 9, 13], [30, 15, 37, 17, 12], [10, 16, 30, 8, 13]]},
+  fist: {caps: [[30, -14, 38, -13, 13], [32, -4, 40, -3, 13], [32, 6, 40, 7, 13], [30, 15, 37, 16, 12], [12, 15, 30, 6, 13]]},
+  grip: {caps: [[8, 18, 34, 30, 13]], front: [[18, -22, 22, 18, 11], [28, -22, 32, 18, 11], [38, -21, 41, 16, 11], [47, -18, 49, 12, 10]]},
+  pinch: {caps: [[30, -14, 52, -4, 11], [32, -2, 40, 2, 13], [32, 8, 40, 10, 13], [30, 16, 37, 18, 12], [10, 18, 50, 2, 12]]},
+  bless: {caps: [[30, -15, 68, -18, 12], [32, -5, 60, 5, 12], [32, 5, 44, 16, 12], [30, 15, 58, 27, 11], [10, 18, 42, 18, 12]]},
+  pray: {caps: [[30, -12, 70, -12, 12], [32, -4, 74, -4, 12], [32, 4, 72, 4, 12], [30, 12, 66, 12, 11], [8, 18, 36, 22, 12]]},
+  cup: {caps: [[30, -15, 54, -28, 12], [32, -5, 60, -16, 12], [32, 5, 58, -4, 12], [30, 14, 52, 6, 11], [8, 18, 34, 34, 13]]},
+};
+const capsDraw = (cs: Cap[], fill: string, key: string) => (
+  <g key={key}>
+    {cs.map((c, i) => <line key={`o${i}`} x1={c[0]} y1={c[1]} x2={c[2]} y2={c[3]} stroke={INK} strokeWidth={c[4] + 10} strokeLinecap="round" />)}
+    {cs.map((c, i) => <line key={`f${i}`} x1={c[0]} y1={c[1]} x2={c[2]} y2={c[3]} stroke={fill} strokeWidth={c[4]} strokeLinecap="round" />)}
+  </g>
+);
+
+/** A cartoon hand from the hand library, on its own (for close-ups): fingers point along `ang` (degrees). */
+export const Hand: React.FC<{x: number; y: number; ang: number; side?: 1 | -1; kind: HandKind; skin: string; shade?: string; s?: number; children?: React.ReactNode}> = ({x, y, ang, side = 1, kind, skin, shade, s = 1, children}) => {
+  const def = HANDS[kind];
+  return (
+    <g transform={`translate(${x} ${y}) rotate(${ang}) scale(${s} ${s * side})`}>
+      <rect x={-6} y={-21} width={44} height={42} rx={16} fill={INK} stroke={INK} strokeWidth={10} />
+      {capsDraw(def.caps, skin, 'c')}
+      <rect x={-6} y={-21} width={44} height={42} rx={16} fill={skin} />
+      {shade && <path d="M 6 -14 Q 20 -8 34 -14" fill="none" stroke={shade} strokeWidth={4} strokeLinecap="round" />}
+      {children}
+      {def.front && capsDraw(def.front, skin, 'f')}
+    </g>
+  );
+};
+
+/** QA helper: solve both arms for a pose (with the same limits the renderer uses) and report shoulder angles / elbow height. */
+export function poseArmsReport(pose: Pose, build = 1, t = 0, seed = 0) {
+  const h = handTargets(pose, t, seed, true);
+  const big = BIG_POSES.includes(pose);
+  const out: {side: string; abduction: number; elbowUp: boolean; big: boolean}[] = [];
+  for (const [side, tgt] of [[-1, h.l], [1, h.r]] as [number, Pt][]) {
+    const S: Pt = [side * 80 * build, -405];
+    const A = ikLimited(S, tgt, side, big);
+    out.push({side: side < 0 ? 'left' : 'right', abduction: Math.round(abduction(S, A.E, side)), elbowUp: A.E[1] < S[1] - 4, big});
+  }
+  return out;
+}
+
+const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 
 function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l: Pt; r: Pt} {
   const s1 = Math.sin(t * 2.1 + seed);
@@ -167,7 +243,7 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
       return {l: [-104, -250], r: [150 + 14 * s2 * g, -335 - 30 * s1 * g]};
     }
     case 'pointing':
-      return {l: [-108, -240], r: [262, -420 + 6 * s2]};
+      return {l: [-92, -240], r: [215, -360 + 6 * s2]};
     case 'scroll':
       return {l: [-78, -305 + 3 * s2], r: [78, -305 + 3 * s2]};
     case 'book':
@@ -206,9 +282,14 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
       return {l: [-272, -440], r: [272, -440]};
     case 'chop': // both hands together on an axe handle, raised over the right shoulder
       return {l: [120, -560 + 6 * s1], r: [160, -600 + 6 * s1]};
+    case 'shrug': // shoulders up, palms up, open hands
+      return {l: [-165, -300], r: [165, -300]};
+    case 'teach': // open palm out to the left while the right hand holds a book at the chest
+      return {l: [-190, -330 + 4 * s2], r: [44, -318]};
     case 'idle':
     default:
-      return {l: [-118, -215 + 3 * s2], r: [118, -215 + 3 * s1]};
+      // rest: upper arms close to the body, elbows slightly bent, hands near the thighs
+      return {l: [-92, -217 + 2 * s2], r: [92, -217 + 2 * s1]};
   }
 }
 
@@ -248,6 +329,10 @@ export const Person: React.FC<PersonProps> = ({
   eyesClosed = 0,
   tilt = 0,
   hands: handsProp,
+  hold,
+  handShape,
+  viseme,
+  pitch = 0,
 }) => {
   const styleCtx = React.useContext(CharacterStyleContext);
   const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
@@ -274,18 +359,27 @@ export const Person: React.FC<PersonProps> = ({
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
   const blinkT = ph * period; // seconds into cycle
-  const blink = Math.max(eyesClosed, blinkT < 0.13 ? Math.sin((blinkT / 0.13) * Math.PI) : 0);
-  const mouthOpen = talking ? speech(t, seed) : 0;
+  const dbl = Math.floor((t + seed * 1.13) / period) % 3 === 1; // every third blink is a double blink
+  const blink = Math.max(eyesClosed, blinkT < 0.13 ? Math.sin((blinkT / 0.13) * Math.PI) : dbl && blinkT > 0.22 && blinkT < 0.35 ? Math.sin(((blinkT - 0.22) / 0.13) * Math.PI) : 0);
+  // small eye darts (saccades) every ~1.5 s
+  const sacN = Math.floor((t + seed * 0.7) / 1.6);
+  const sacX = (rnd(seed * 31 + sacN) - 0.5) * 0.35 * (1 - eyesClosed);
+  const sacY = (rnd(seed * 17 + sacN * 3) - 0.5) * 0.2 * (1 - eyesClosed);
+  lookX = lookX + sacX;
+  lookY = lookY + sacY + pitch * 0.6;
+  const mouthOpen = talking && !viseme ? speech(t, seed) : 0;
   const browTalk = talking ? Math.max(0, Math.sin(t * 1.6 + seed)) * -3 : 0;
 
   const hA = handTargets(ps.prev, t, seed, talking);
   const hB = handTargets(ps.cur, t, seed, talking);
   const hands = handsProp ?? {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt};
-  const shoulderY = -405;
+  const shrug = (ps.cur === 'shrug' ? ps.p : 0) + (ps.prev === 'shrug' ? 1 - ps.p : 0);
+  const shoulderY = -405 - 16 * shrug;
   const SL: Pt = [-80 * build, shoulderY];
   const SR: Pt = [80 * build, shoulderY];
-  const armL = ik(SL, hands.l, -1);
-  const armR = ik(SR, hands.r, 1);
+  const big = !!handsProp || BIG_POSES.includes(pose);
+  const armL = ikLimited(SL, hands.l, -1, big);
+  const armR = ikLimited(SR, hands.r, 1, big);
 
   const robeW = (yy: number) => 84 + (135 - 84) * ((yy + 430) / 430);
   const robePath = `M -84 -432 Q -112 -425 -122 -300 L -138 -8 Q 0 10 138 -8 L 122 -300 Q 112 -425 84 -432 Z`;
@@ -482,12 +576,13 @@ export const Person: React.FC<PersonProps> = ({
 
   const eye = (cx: number, side: number) => {
     if (faceStyle !== 'classic') {
-      const ex = side * 50;
+      const fc = look.face ?? {};
+      const ex = side * (fc.eyeGap ?? 50);
       const cy2 = HY + 2;
       const k = 1 + (15 - F.pupil) * 0.03; // eyes widen slightly when surprised
       const bs = 1 - blink * 0.92; // blink squashes the eye
-      const px2 = ex + lookX * 5;
-      const py2 = cy2 + lookY * 4;
+      const px2 = ex + lookX * 8;
+      const py2 = cy2 + lookY * 9;
       if (faceStyle === 'dots') {
         return (
           <g key={side} transform={`translate(${px2} ${py2}) scale(${k} ${k * bs})`}>
@@ -548,11 +643,18 @@ export const Person: React.FC<PersonProps> = ({
         );
       }
       if (faceStyle === 'storybook') {
+        const es = fc.eyeScale ?? 1;
+        const almond = fc.eyeShape === 'almond', deep = fc.eyeShape === 'deep';
         return (
-          <g key={side} transform={`translate(${px2} ${py2}) scale(${k} ${k * bs})`}>
-            <ellipse cx={0} cy={0} rx={17} ry={21} fill="#2A1A12" />
-            <circle cx={5} cy={-7} r={6.5} fill="#fff" />
-            <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />
+          <g key={side}>
+            {deep && <path d={`M ${ex - 26} ${cy2 - 14} Q ${ex} ${cy2 - 34} ${ex + 26} ${cy2 - 14}`} fill="none" stroke={look.skinShade} strokeWidth={9} strokeLinecap="round" />}
+            <g transform={`translate(${px2} ${py2}) scale(${k * es} ${k * es * bs * (almond ? 0.72 : deep ? 0.85 : 1)})`}>
+              <ellipse cx={0} cy={0} rx={17} ry={21} fill="#2A1A12" />
+              <circle cx={5} cy={-7} r={6.5} fill="#fff" />
+              <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />
+            </g>
+            {almond && bs > 0.3 && <path d={`M ${ex - 20} ${cy2 - 10} Q ${ex} ${cy2 - 20} ${ex + 20} ${cy2 - 10}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
+            {fc.lines && <path d={`M ${ex + side * 26} ${cy2 - 4} l ${side * 12} -6 M ${ex + side * 27} ${cy2 + 4} l ${side * 13} 4`} stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
           </g>
         );
       }
@@ -626,11 +728,24 @@ export const Person: React.FC<PersonProps> = ({
     const oy = by + b[1] * sc + browTalk * 0.6;
     const mx = (ix + ox) / 2;
     const my = (iy + oy) / 2 + b[2] * sc;
-    return <path key={side} d={`M ${ix} ${iy} Q ${mx} ${my} ${ox} ${oy}`} fill="none" stroke={look.beard !== 'none' && look.beardColor ? shadeBrow(look) : INK} strokeWidth={faceStyle === 'classic' ? 15 : 10} strokeLinecap="round" />;
+    return <path key={side} d={`M ${ix} ${iy} Q ${mx} ${my} ${ox} ${oy}`} fill="none" stroke={look.beard !== 'none' && look.beardColor ? shadeBrow(look) : INK} strokeWidth={(faceStyle === 'classic' ? 15 : 10) * (look.face?.brow ?? 1)} strokeLinecap="round" />;
   };
 
   const mouth = () => {
     const soft = faceStyle !== 'classic';
+    if (viseme && viseme !== 'X') {
+      // Rhubarb Lip Sync shapes: A closed (M/B/P), B slightly open, C open, D wide, E round, F pucker (OO/W), G F/V, H L
+      const my0 = soft ? HY + 76 : HY + 78;
+      const D: Record<string, [number, number]> = {B: [14, 6], C: [16, 11], D: [19, 16], E: [13, 13], F: [8, 9], G: [15, 6], H: [16, 10]};
+      if (viseme === 'A') return <path d={`M -15 ${my0 + 2} Q 0 ${my0 + 4} 15 ${my0 + 2}`} fill="none" stroke={INK} strokeWidth={10} strokeLinecap="round" />;
+      const [rx, ry] = D[viseme] ?? D.B;
+      return (
+        <g>
+          <ellipse cx={0} cy={my0 + 4} rx={rx} ry={ry} fill="#3B1512" stroke={INK} strokeWidth={6} />
+          {(viseme === 'G' || viseme === 'D' || viseme === 'C') && <rect x={-rx * 0.6} y={my0 + 4 - ry + 2} width={rx * 1.2} height={Math.min(6, ry * 0.5)} rx={2} fill="#F4EEE4" />}
+        </g>
+      );
+    }
     const [w0, curve0, open0, dx] = F.m;
     const w = soft ? w0 * 0.85 : w0;
     const curve = soft ? curve0 + 5 : curve0;
@@ -687,8 +802,19 @@ export const Person: React.FC<PersonProps> = ({
     const bc = look.beardColor ?? '#3a2a1e';
     const my = HY + 66;
     const k = faceStyle === 'classic' ? 1 : 0.9;
+    const st = look.face?.stache ?? 'full';
+    if (st === 'droop') {
+      // long ends drooping down past the mouth into the beard (elderly monk)
+      return (
+        <g fill={bc} stroke={INK} strokeWidth={5} strokeLinejoin="round" transform={`translate(0 ${my}) scale(${k}) translate(0 ${-my})`}>
+          <path d={`M -2 ${my - 8} C -24 ${my - 24}, -50 ${my - 10}, -58 ${my + 34} C -44 ${my + 6}, -22 ${my + 2}, -2 ${my + 4} Z`} />
+          <path d={`M 2 ${my - 8} C 24 ${my - 24}, 50 ${my - 10}, 58 ${my + 34} C 44 ${my + 6}, 22 ${my + 2}, 2 ${my + 4} Z`} />
+        </g>
+      );
+    }
+    const sy = st === 'thin' ? 0.55 : 1, sx = st === 'thin' ? 0.8 : 1;
     return (
-      <g fill={bc} stroke={INK} strokeWidth={5} strokeLinejoin="round" transform={`translate(0 ${my}) scale(${k}) translate(0 ${-my})`}>
+      <g fill={bc} stroke={INK} strokeWidth={5} strokeLinejoin="round" transform={`translate(0 ${my}) scale(${k * sx} ${k * sy}) translate(0 ${-my})`}>
         <path d={`M -2 ${my - 8} C -22 ${my - 26}, -54 ${my - 16}, -66 ${my + 8} C -46 ${my - 2}, -22 ${my + 2}, -2 ${my + 4} Z`} />
         <path d={`M 2 ${my - 8} C 22 ${my - 26}, 54 ${my - 16}, 66 ${my + 8} C 46 ${my - 2}, 22 ${my + 2}, 2 ${my + 4} Z`} />
       </g>
@@ -856,38 +982,76 @@ export const Person: React.FC<PersonProps> = ({
     );
   };
 
+  /* ---------- arms: tapered, softly curved, rounded elbow, cuffs; hands from the hand library ---------- */
+  const DEFAULT_HAND: Partial<Record<Pose, [HandKind, HandKind]>> = {
+    idle: ['relaxed', 'relaxed'], talking: ['relaxed', 'open'], pointing: ['relaxed', 'point'], scroll: ['grip', 'grip'], book: ['grip', 'grip'],
+    writing: ['relaxed', 'pinch'], praying: ['pray', 'pray'], carry: ['relaxed', 'grip'], staff: ['relaxed', 'grip'], reins: ['grip', 'grip'],
+    armsUp: ['open', 'open'], baptize: ['relaxed', 'open'], blessing: ['relaxed', 'bless'], hold: ['grip', 'grip'], spear: ['relaxed', 'grip'],
+    tambourine: ['relaxed', 'open'], orans: ['open', 'open'], outstretch: ['open', 'open'], reach: ['relaxed', 'open'], grief: ['relaxed', 'relaxed'],
+    cross: ['open', 'open'], chop: ['fist', 'fist'], shrug: ['open', 'open'], teach: ['open', 'grip'],
+  };
+  const handKind = (side: number): HandKind => {
+    const o = side < 0 ? handShape?.l : handShape?.r;
+    if (o) return o;
+    if ((side < 0 ? hold?.l : hold?.r) !== undefined) return 'grip';
+    const d = DEFAULT_HAND[pose] ?? ['relaxed', 'relaxed'];
+    return side < 0 ? d[0] : d[1];
+  };
+  const handLayers = (H: Pt, ang: number, side: number) => {
+    const k = handKind(side);
+    const def = HANDS[k];
+    const tr = `translate(${H[0]} ${H[1]}) rotate(${ang}) scale(1.3 ${1.3 * side}) translate(-12 0)`;
+    const back = (
+      <g transform={tr}>
+        <rect x={-6} y={-21} width={44} height={42} rx={16} fill={INK} stroke={INK} strokeWidth={10} />
+        {capsDraw(def.caps, look.skin, 'c')}
+        <rect x={-6} y={-21} width={44} height={42} rx={16} fill={look.skin} />
+        <path d="M 6 -14 Q 20 -8 34 -14" fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />
+      </g>
+    );
+    const front = def.front ? <g transform={tr}>{capsDraw(def.front, look.skin, 'f')}</g> : null;
+    return {back, front};
+  };
   const arm = (A: {E: Pt; H: Pt}, S: Pt, side: number) => {
     const sleeve = look.sleeves ?? 'normal';
     const col = sleeve === 'bare' ? look.skin : sleeveCol;
-    const upperW = sleeve === 'bare' ? 30 : 44;
     const [ex, ey] = A.E;
     const [hx, hy] = A.H;
-    // forearm direction
-    const fx = hx - ex;
-    const fy = hy - ey;
+    const fx = hx - ex, fy = hy - ey;
     const fl = Math.hypot(fx, fy) || 1;
-    const nx = -fy / fl;
-    const ny = fx / fl;
-    const wristW = sleeve === 'wide' ? 40 : sleeve === 'bare' ? 14 : 22;
-    const elbowW = sleeve === 'bare' ? 15 : 22;
-    const wx = hx - (fx / fl) * 14;
-    const wy = hy - (fy / fl) * 14;
-    const forearm = `M ${ex + nx * elbowW} ${ey + ny * elbowW} L ${wx + nx * wristW} ${wy + ny * wristW} L ${wx - nx * wristW} ${wy - ny * wristW} L ${ex - nx * elbowW} ${ey - ny * elbowW} Z`;
+    const ux = fx / fl, uy = fy / fl;
+    const ang = (Math.atan2(fy, fx) * 180) / Math.PI;
+    const W: Pt = [hx - ux * 16, hy - uy * 16];
+    const [ws, we, ww] = sleeve === 'bare' ? [16, 13, 10] : sleeve === 'wide' ? [27, 26, 24] : [24, 20, 16];
+    const seg = (P: Pt, Q: Pt, w0: number, w1: number) => {
+      const dx = Q[0] - P[0], dy = Q[1] - P[1], l = Math.hypot(dx, dy) || 1;
+      const nx = -dy / l, ny = dx / l;
+      // a soft, slightly bowed limb (curved outline) that tapers from w0 to w1
+      const mx = (P[0] + Q[0]) / 2 + nx * 3, my = (P[1] + Q[1]) / 2 + ny * 3;
+      return `M ${P[0] + nx * w0} ${P[1] + ny * w0} Q ${mx + nx * (w0 + w1) / 2} ${my + ny * (w0 + w1) / 2} ${Q[0] + nx * w1} ${Q[1] + ny * w1} L ${Q[0] - nx * w1} ${Q[1] - ny * w1} Q ${mx - nx * (w0 + w1) / 2} ${my - ny * (w0 + w1) / 2} ${P[0] - nx * w0} ${P[1] - ny * w0} Z`;
+    };
+    const upper = seg(S, A.E, ws, we);
+    const fore = seg(A.E, W, we, ww);
+    const nx = -uy, ny = ux;
+    const cuffW = sleeve === 'wide' ? ww * 1.75 : ww * 1.18;
+    const cuffBack: Pt = [W[0] - ux * (sleeve === 'wide' ? 46 : 16), W[1] - uy * (sleeve === 'wide' ? 46 : 16)];
+    const cuff = `M ${cuffBack[0] + nx * ww} ${cuffBack[1] + ny * ww} L ${W[0] + nx * cuffW} ${W[1] + ny * cuffW} Q ${W[0] + ux * 6} ${W[1] + uy * 6} ${W[0] - nx * cuffW} ${W[1] - ny * cuffW} L ${cuffBack[0] - nx * ww} ${cuffBack[1] - ny * ww} Z`;
+    const hand = handLayers(A.H, ang, side);
+    const held = side < 0 ? hold?.l : hold?.r;
     return (
       <g key={side}>
-        <line x1={S[0]} y1={S[1]} x2={ex} y2={ey} stroke={INK} strokeWidth={upperW + OUT * 2} strokeLinecap="round" />
-        <path d={forearm} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
-        <line x1={S[0]} y1={S[1]} x2={ex} y2={ey} stroke={col} strokeWidth={upperW} strokeLinecap="round" />
-        <path d={forearm} fill={col} />
-        <circle cx={ex} cy={ey} r={elbowW} fill={col} />
-        {pose === 'pointing' && side === 1 ? (
-          <g>
-            <line x1={hx} y1={hy} x2={hx + (fx / fl) * 40} y2={hy + (fy / fl) * 40} stroke={INK} strokeWidth={22} strokeLinecap="round" />
-            <line x1={hx} y1={hy} x2={hx + (fx / fl) * 40} y2={hy + (fy / fl) * 40} stroke={look.skin} strokeWidth={10} strokeLinecap="round" />
-          </g>
-        ) : null}
-        <ellipse cx={hx - side * 21} cy={hy + 8} rx={10} ry={16} fill={look.skin} stroke={INK} strokeWidth={6} transform={`rotate(${side * 24} ${hx - side * 21} ${hy + 8})`} />
-        <circle cx={hx} cy={hy} r={26} fill={look.skin} stroke={INK} strokeWidth={7} />
+        {/* the hand sits behind the sleeve cuff */}
+        {hand.back}
+        <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
+        <path d={fore} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
+        <circle cx={ex} cy={ey} r={we + OUT} fill={INK} />
+        <path d={upper} fill={col} />
+        <path d={fore} fill={col} />
+        <circle cx={ex} cy={ey} r={we} fill={col} />
+        {sleeve !== 'bare' && <path d={cuff} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
+        {/* a held prop is parented to the hand: drawn over the palm, under the wrapping fingers */}
+        {held !== undefined && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
+        {hand.front}
       </g>
     );
   };
@@ -947,7 +1111,7 @@ export const Person: React.FC<PersonProps> = ({
           {!back && (<>
           {hairFront()}
           <g transform={`translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
-          <g transform={`translate(${turn * 42} 0) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
+          <g transform={`translate(${turn * 42} ${pitch * 24}) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
           {/* cheeks */}
           <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5} />
           <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5} />
@@ -959,8 +1123,16 @@ export const Person: React.FC<PersonProps> = ({
           {faceStyle === 'classic' ? (
             <path d={`M 4 ${HY + 18} Q 18 ${HY + 40} 2 ${HY + 46}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeOpacity={0.7} />
           ) : (
-            <ellipse cx={0} cy={HY + 32} rx={9} ry={7} fill={look.skinShade} opacity={0.9} />
+            (() => {
+              const n = look.face?.nose ?? 'dot';
+              if (n === 'long') return <path d={`M 2 ${HY + 2} Q 8 ${HY + 24} 4 ${HY + 38} Q -4 ${HY + 42} -8 ${HY + 36}`} fill="none" stroke={look.skinShade} strokeWidth={6} strokeLinecap="round" />;
+              if (n === 'hook') return <path d={`M 0 ${HY + 4} Q 16 ${HY + 26} 6 ${HY + 40} Q -2 ${HY + 42} -6 ${HY + 36}`} fill="none" stroke={look.skinShade} strokeWidth={7} strokeLinecap="round" />;
+              if (n === 'button') return <ellipse cx={0} cy={HY + 32} rx={13} ry={10} fill={look.skinShade} opacity={0.95} />;
+              return <ellipse cx={0} cy={HY + 32} rx={9} ry={7} fill={look.skinShade} opacity={0.9} />;
+            })()
           )}
+          {look.face?.lines && <path d={`M -44 ${HY - 78} Q 0 ${HY - 88} 44 ${HY - 78} M -32 ${HY - 66} Q 0 ${HY - 74} 32 ${HY - 66}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
+          {look.face?.hollow && [-1, 1].map((sd) => <path key={`hc${sd}`} d={`M ${sd * 84} ${HY + 14} Q ${sd * 70} ${HY + 44} ${sd * 80} ${HY + 72}`} fill="none" stroke={look.skinShade} strokeWidth={7} strokeLinecap="round" />)}
           {brow(-1, F.bl)}
           {brow(1, F.br)}
           </g>

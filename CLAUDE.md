@@ -43,11 +43,29 @@ Hard cut on the beat (default) · match cut · vertical dive/rise · whip pan wi
 white/gold) · smash to black (4–8 frames + hit) · shatter / page dive / iris wipe (sparingly).
 
 ## 5. Character rig and acting
+- ARMS (rebuilt 2026-12-01, `src/characters/Person.tsx`): 2-bone IK with a pole vector so elbows point DOWN and back, never up or
+  out. Joint limits (`ikLimited`): shoulder ≤ 60° sideways except tagged big gestures (`BIG_POSES`: orans, outstretch, armsUp, cross,
+  reach, tambourine, baptize, chop); elbow bends 0–145°, never backward. Rest pose (`idle`): upper arms 5–15° from the torso, elbows
+  bent 10–25°, hands near the thighs. Arms are tapered soft curves with a rounded elbow and a cuff (bell cuff for wide sleeves).
+  **No chicken-wing arms** (upper arm out at shoulder height with the forearm hanging down).
+- HAND LIBRARY (`HANDS`, `<Hand>`): 4 fingers + thumb in poses relaxed / open / point / fist / grip / pinch / bless (Orthodox) /
+  pray / cup; each pose picks a default (`handShape` overrides). Hands are drawn about 1/3 of the head width, rotate with the forearm.
+- PROPS are held, never floating: pass them with `hold={{l, r}}` — they are parented to the hand and drawn over the palm, under the
+  wrapping fingers (grip layering). Books at the chest, lamps by the handle with the elbow down. (`extra` is legacy; don't use it.)
+- Faces: every man gets a unique `face` on his Look (eyeGap, eyeScale, eyeShape round/almond/deep, brow, nose dot/long/hook/button,
+  stache full/droop/thin, age lines, hollow cheeks). No shared face templates.
 - Jointed parts with pivots; never tilt a whole character as one sprite for actions like falling or being thrown.
 - Idle life always on: breathing (torso 1.0→1.015 on 3–4 s), blinks every 2.5–5 s (occasional double), ±2° head bob, weight shifts,
   hair/beard/robe follow-through.
 - Anticipation, overshoot and settle; squash/stretch only on non-holy cartoon elements; secondary motion.
 - Mouths move with the VO whenever a character's own words are spoken or quoted (a frozen mouth on a quoted speaker is a bug).
+  LIP SYNC: Rhubarb Lip Sync (`tools/lipsync.sh voice.mp3 script.txt src/data/<name>_mouth.json`) → `viseme` prop (A–H, X).
+  ONLY the speaking character's mouth moves: narrator lines → the monk (when on screen); a quote → only the person quoted, only
+  during the quote; everyone else closed. Never use the generic `talking` flapping.
+- Beat gestures peak on stressed syllables (open palm on questions, down-beat on emphatic words, a small nod on statements, a brow
+  raise on "So…" questions), about one every 1.5–3 s for the speaking character, then a recovery back to rest.
+- Eyes: characters look at what matters (`lookX/lookY`; `pitch` = look up/down with the head following the eyes); eye darts and
+  occasional double blinks are built in. The narrator looks down at his book on calm lines and up into camera on hook/punch lines.
 - Gestures with intent, held ≥ 0.5 s. Distinct silhouettes: no two main characters share a face/hair/beard template.
 - Background characters act too. Eyes look at what they react to; eyes dart before the head turns.
 
@@ -59,6 +77,8 @@ relief, surprised, smile — map to these; good characters' inner brows never dr
 ## 7. Backgrounds, depth, lighting
 No empty voids or flat backdrops; 3–5 parallax layers; ambient motion everywhere; atmospheric perspective; ONE motivated light
 source per scene with rim light from it; no unexplained light shapes; vignette (stronger in dark scenes).
+SKIN-HUE PROTECTION: scene light must never change a character's skin colour. Darkness overlays are hue-neutral black (`Shade`),
+warm glows are drawn BEHIND characters (`Glow`); light changes brightness only (hue within ±5°, saturation within ±10%).
 
 ## 8. Color script
 Plan the arc per video. Default: sin/danger cold blue-grey → death/depths deep red/brown/near-black → divine intervention darkness
@@ -67,15 +87,23 @@ with growing gold → resurrection/resolution warm gold, white, dawn, bloom.
 ## 9. Captions — see the caption note at the top of this section.
 
 ## 10. Audio
-−14 LUFS, TP ≤ −1 dBTP; music ducks 8–12 dB under the VO; SFX for every visible event; VO environment processing where it fits
-(muffled + reverb in belly/tomb/cave, echo in Hades); royalty-free/public-domain only (generate SFX in code); no silent tail.
+**No music by default** (only if the owner asks for it in a specific video). Continuous room tone/ambience matched to each space
+under the whole video, crossfaded 300–500 ms at scene changes — never digital silence. Sound effects only for VISIBLE actions,
+about 8–12 per minute, 10–14 dB under the VO, high-passed at 120–150 Hz, gentle above ~9 kHz, ducked a further 4–6 dB under speech,
+10–30 ms fades on every clip, one shared reverb per space. No generic hits/booms/risers/whooshes on cuts. VO: light 2:1 compression,
+mild de-ess. Audio fades out naturally (~1.5 s) BEFORE the last frame. −14 LUFS, TP ≤ −1 dBTP. Pipeline: `tools/sfx_<name>.py` →
+`tools/mix_moral2.py` (level rules) → `tools/master_moral2.sh` (master + `tools/qa_audio.py`).
 
 ## 11. Orthodox visual rules
 - No halo/nimbus on Christ ever; by default none on anyone. Christ identified by design: long centre-parted hair, full beard, dark red
   chiton, blue himation, serene face, light from behind/above, low angles, central placement. Radiant white/gold allowed at Resurrection.
 - Anastasis: Christ on the broken gates laid in a cross, scattered locks/keys/nails/chains, Adam (white-haired) and Eve (red) pulled up
   BY THE WRISTS.
-- Saints from their icons (Basil: long dark pointed beard; Chrysostom: gaunt, high balding forehead, short beard), omophorion.
+- Saints from their icons: St. Basil = FULL DARK HAIR, long dark pointed beard, thin face; St. John Chrysostom = balding, high
+  forehead, short SPARSE beard, gaunt narrow face with hollow cheeks. Their silhouettes must be clearly different. Omophorion.
+- **No ring, disc or circular glow centred on any holy figure's head** (it reads as a halo). Divine light = broad rays or a soft
+  bloom from behind the whole figure.
+- Every character gets a unique face; no shared templates.
 - Orthodox churches: Byzantine/onion domes and a THREE-BAR cross; never Western steeples/chapels.
 - Present-day Church scenes: modern parishioners, proper vestments, icons, candles, bells. Pascha: midnight procession, Paschal
   vestments, flame passed candle to candle, "Christ is risen!" → "Truly He is risen!"
@@ -83,7 +111,11 @@ with growing gold → resurrection/resolution warm gold, white, dawn, bloom.
 - No slapstick on holy figures; light comedy on animals/props only, never in a solemn beat.
 - Never depict graphic violence, violence against children, slavery imagery of people, or degrading imagery: show ideas symbolically.
 
-## 12. QA checklist (every draft)
+## 12. QA checklist (every draft) — run the automated checks on EVERY render:
+`python3 tools/qa_audio.py final.mp4` (silence / effects vs voice / <120 Hz / sustained tones / LUFS+TP) ·
+`npx tsx tools/qa_pose.ts <scenes.tsx>` + the `PoseSheet` still (shoulder >60°, elbows up, floating props) ·
+`python3 tools/qa_lipsync.py <scenes.tsx>` (who moves their mouth per shot) · `python3 tools/qa_video.py draft.mp4` (static shots
+> 4 s, crossfades) · `python3 tools/qa_captions.py <Comp> <frames>` (faces under captions) · 2 fps contact sheet + full-res stills.
 2 fps sheet: nothing unchanged > 4 s, ≥3 angles, ≥4 framings · striking moving hook, held payoff end with sound · no crossfade
 double exposures, no ghost captions · speakers visible with moving mouths · everyone blinks/breathes, no rigid sprite tilts ·
 distinct faces, Christ identifiable without a halo · captions in safe zone, off faces, exact to VO · continuity matches narration ·
@@ -97,6 +129,16 @@ showing the empty shroud before the narration reaches the resurrection · Christ
 parishioners in 1st-century robes · identical reused callback shot · ending on an empty set with ~1 s silence · audio at −24.6 LUFS.
 Keep: clean consistent vector art and colour storytelling · the x-ray cutaway · lightning, bubbles, small details (crab, seaweed) ·
 word-highlight captions · theologically precise script choices.
+
+From moral_argument v1_1 (owner's frame-by-frame review): music/pads/an 82 Hz drone under the voice, a final chord louder than the
+voice and cut off at the last frame · four holes of digital silence · a sound on nearly every cut, several effects above the voice,
+a sub-bass boom · chicken-wing arms, tube arms, blob/circle hands, props floating near hands · the generic mouth flapping (Christ's
+mouth moving on narrator lines) · bald St. Basil; Basil and Chrysostom with the same face; one face template for every man · a ring
+behind Christ's head · skin colour changing between shots; Basil's cuffs changing colour · an unreadable hook (beige blob + floating
+match) · the same monk framing three times · empty board for ~2 s · DNA ghosted over the animals; wolf and deer merged into one blob
+· caption on a face in the triptych · shatter ending in a crossfade · green-oval continents · tiny crown fists · a 1.5 s white
+page-dive washout · static shots of 3.5–5 s · the light returning as a grey disc and Basil appearing as a ghost · a frozen person
+staring ahead instead of looking up · a 1 s white washout after Christ · a floating lamp and a fade to black with a leftover glow.
 
 ## Format
 - Vertical 1080×1920, 30 fps. Remotion 4 project in `src/`. Compositions: `Episode1`, `CharacterSheet`.

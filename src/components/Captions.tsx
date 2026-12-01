@@ -119,7 +119,7 @@ const textStyle = (size: number, color: string): React.CSSProperties => ({
   whiteSpace: 'nowrap',
 });
 
-export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: number; size?: number; highlight?: string; base?: string}> = ({tl, options, top = 560, size: baseSize = 92, highlight = C.goldBright, base = C.offWhite}) => {
+export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: number; size?: number; highlight?: string; base?: string; scrim?: (t: number) => number}> = ({tl, options, top = 560, size: baseSize = 92, highlight = C.goldBright, base = C.offWhite, scrim}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -203,8 +203,11 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
   }
   const widest = Math.max(...lines.map((l) => width(l, want)));
   const size = widest > avail ? Math.floor((want * avail) / widest) : want;
+  const sc = scrim ? scrim(t) : 0;
   return (
     <div style={container}>
+      {/* soft dark backing on bright frames so the words stay readable */}
+      {sc > 0.01 && <div style={{position: 'absolute', left: '50%', top: '50%', width: Math.min(900, widest + 120), height: lines.length * size * 1.12 + 70, transform: 'translate(-50%, -50%)', borderRadius: 60, background: `rgba(10,8,6,${0.55 * sc})`, filter: 'blur(18px)'}} />}
       {lines.map((line, li) => (
         <div key={li} style={{display: 'flex', gap: 22, flexWrap: 'nowrap'}}>
           {line.map((w) => {

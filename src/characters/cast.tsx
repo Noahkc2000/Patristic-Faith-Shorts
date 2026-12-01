@@ -10,6 +10,7 @@ export const MONK: Look = {
   robe: '#2A2730', robeShade: '#18161D', sleeves: 'wide',
   beard: 'long', beardColor: '#C9C4BC', hairStyle: 'none',
   head: 'klobuk', headColor: '#1F1C24', prayerRope: true, feet: '#1a1714',
+  face: {eyeScale: 0.85, brow: 1.35, nose: 'button', stache: 'droop', lines: true},
 };
 
 /** St. Gregory of Nyssa (4th c.): bare head, grey beard, white polystavrion phelonion + omophorion, halo. */
@@ -89,16 +90,18 @@ export const Monk: React.FC<Omit<PersonProps, 'look'>> = (p) => <Person look={MO
 // ---- a beard that fits the saint; robe colours vary from saint to saint) ----
 
 /** St. Basil the Great: tall and thin (draw at a slightly narrower scale), long dark pointed beard. */
-export const BASIL: Look = {...GREGORY, skin: '#DDB088', skinShade: '#C08F66', robe: '#1F3A5F', robeShade: '#132A47', phelonion: '#E9DFC8',
-  beard: 'long', beardColor: '#3A2A1E', hair: '#3A2A1E', hairStyle: 'baldSides'};
+export const BASIL: Look = {...GREGORY, skin: '#DDB088', skinShade: '#C08F66', robe: '#1F3A5F', robeShade: '#132A47', phelonion: '#E9DFC8', sleeveColor: '#E9DFC8',
+  beard: 'pointed', beardColor: '#2E2018', hair: '#2E2018', hairStyle: 'bob', // icons: full dark hair, long dark pointed beard, thin face
+  face: {eyeShape: 'almond', eyeGap: 44, nose: 'long', stache: 'thin', brow: 1.15}};
 
 /** St. Gregory the Theologian: older, balding, full white bushy beard. */
 export const GREGORY_THEOLOGIAN: Look = {...GREGORY, robe: '#7A1F1F', robeShade: '#5A1616', phelonion: '#E9DFC8',
   beard: 'long', beardColor: '#EEEAE2', hair: '#EEEAE2', hairStyle: 'baldSides'};
 
 /** St. John Chrysostom: high forehead, balding, short dark-to-grey beard, thin face. */
-export const CHRYSOSTOM: Look = {...GREGORY, skin: '#E6BC95', skinShade: '#C99A73', robe: '#141414', robeShade: '#0A0A0A', phelonion: '#1F3A5F',
-  beard: 'short', beardColor: '#7C746B', hair: '#7C746B', hairStyle: 'baldSides'};
+export const CHRYSOSTOM: Look = {...GREGORY, skin: '#E6BC95', skinShade: '#C49670', robe: '#141414', robeShade: '#0A0A0A', phelonion: '#1F3A5F',
+  beard: 'trimmed', beardColor: '#5A4A3E', hair: '#5A4A3E', hairStyle: 'baldSides', // icons: balding, high forehead, short sparse beard, gaunt
+  face: {eyeShape: 'deep', eyeGap: 46, nose: 'hook', stache: 'thin', lines: true, hollow: true}};
 
 /** St. Athanasius: older, white beard, bishop's vestments. */
 export const ATHANASIUS: Look = {...GREGORY, skin: '#D9A97E', skinShade: '#BC8A5E', robe: '#1F3A5F', robeShade: '#132A47', phelonion: '#F2EAD8',
@@ -129,6 +132,7 @@ export const NOAH: Look = {
 export const CHRIST: Look = {
   skin: '#E8BC90', skinShade: '#CC9C6E', robe: '#8C2A24', robeShade: '#6A1F1B', sleeves: 'normal', sleeveColor: '#8C2A24',
   beard: 'medium', beardColor: '#4A3224', hair: '#4A3224', hairStyle: 'bob', himation: '#1F3A5F',
+  face: {eyeShape: 'almond', eyeGap: 46, nose: 'long', stache: 'full'},
 };
 /** St. Augustine of Hippo: dark short beard, bishop's vestments (cream phelonion over maroon). */
 export const AUGUSTINE: Look = {...GREGORY, robe: '#7A1F1F', robeShade: '#5A1616', phelonion: '#E9DFC8',

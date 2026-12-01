@@ -57,6 +57,18 @@ export const camTransform = (t: number, keys: CamKey[], shake: [number, number, 
   return `translate(${540 + s.dx} ${960 + s.dy}) rotate(${c.r + s.dr}) scale(${z}) translate(${-cx} ${-cy})`;
 };
 
-export const Cam: React.FC<{t: number; keys: CamKey[]; shake?: [number, number, number][]; children: React.ReactNode}> = ({t, keys, shake, children}) => (
-  <g transform={camTransform(t, keys, shake)}>{children}</g>
-);
+const CamCtx = React.createContext<{x: number; y: number}>({x: 540, y: 960});
+export const Cam: React.FC<{t: number; keys: CamKey[]; shake?: [number, number, number][]; children: React.ReactNode}> = ({t, keys, shake, children}) => {
+  const c = camAt(t, keys);
+  return (
+    <CamCtx.Provider value={{x: c.x, y: c.y}}>
+      <g transform={camTransform(t, keys, shake)}>{children}</g>
+    </CamCtx.Provider>
+  );
+};
+/** Parallax layer: depth < 1 = farther away (moves less with the camera), > 1 = nearer (moves more). */
+export const Layer: React.FC<{depth: number; children: React.ReactNode}> = ({depth, children}) => {
+  const c = React.useContext(CamCtx);
+  const k = 1 - depth;
+  return <g transform={`translate(${(c.x - 540) * k} ${(c.y - 960) * k})`}>{children}</g>;
+};
