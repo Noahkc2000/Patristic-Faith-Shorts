@@ -21,7 +21,7 @@ export const JonahSingle: React.FC<Props> = ({img, pos, top, gold, kicker, kicke
   </AbsoluteFill>
 );
 
-export const JonahT1: React.FC = () => <JonahSingle img="thumb_whale.png" pos="50% 60%" top={["JONAH'S", '3 DAYS']} gold={1} kicker="WHAT THEY MEANT" kickerTop={1700} />;
+export const JonahT1: React.FC = () => <JonahSingle img="thumb_whale.png" pos="50% 60%" top={["JONAH'S", '3 DAYS']} gold={1} />;
 export const JonahT2: React.FC = () => <JonahSingle img="thumb_christ.png" pos="50% 30%" shift={300} dark={0.85} top={['JESUS SAID', 'JONAH', 'WAS ABOUT HIM']} gold={1} kicker="MATTHEW 12:40" kickerTop={1720} />;
 export const JonahT3: React.FC = () => <JonahSingle img="thumb_pray.png" pos="50% 35%" top={['OUT OF THE', 'BELLY', 'OF HADES']} gold={1} kicker="JONAH 2:2" kickerTop={1500} />;
 export const JonahT4: React.FC = () => <JonahSingle img="thumb_descend.png" pos="50% 45%" top={['HE WENT DOWN', 'LIKE JONAH']} gold={1} kicker="NOT AS A PRISONER" kickerTop={1500} />;
