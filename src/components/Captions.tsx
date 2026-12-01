@@ -13,6 +13,8 @@ export type CaptionOptions = {
   emphasis?: string[]; // single words to emphasise (bigger + fully gold)
   hide?: [string, string][]; // phrase ranges with no captions (e.g. a quote shown on screen)
   titles?: {phrase: string; lines: string[]}[]; // a phrase shown as a big stacked title block
+  maxWords?: number; // words per caption (default 3)
+  maxChars?: number; // characters per caption when it has 2+ words (default 15)
 };
 
 const ABBR = /^(st|sts|mt|dr)\.$/i;
@@ -63,8 +65,8 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
     const prev = cur[cur.length - 1];
     const chars = cur.reduce((n, x) => n + clean(x.word).length, 0) + clean(w.word).length;
     const breakBefore =
-      cur.length >= 3 ||
-      (cur.length >= 2 && chars > 15) ||
+      cur.length >= (opt.maxWords ?? 3) ||
+      (cur.length >= (opt.maxChars ? 1 : 2) && chars > (opt.maxChars ?? 15)) ||
       (prev && !ABBR.test(prev.word) && /[.,;:!?…—"”]$/.test(prev.word)) ||
       (prev && w.start - prev.end > 0.35) ||
       emph.has(norm(w.word)) ||
@@ -95,7 +97,7 @@ const textStyle = (size: number, color: string): React.CSSProperties => ({
   whiteSpace: 'nowrap',
 });
 
-export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: number}> = ({tl, options, top = 560}) => {
+export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: number; size?: number; highlight?: string; base?: string}> = ({tl, options, top = 560, size: baseSize = 92, highlight = C.goldBright, base = C.offWhite}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -162,12 +164,12 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
     );
   }
 
-  const size = chunk.emphasis ? 118 : 92;
+  const size = chunk.emphasis ? Math.round(baseSize * 1.25) : baseSize;
   return (
     <div style={container}>
       <div style={{display: 'flex', gap: 22, flexWrap: 'nowrap'}}>
         {chunk.words.map((w, k) => (
-          <span key={w.i} style={textStyle(size, chunk.emphasis || k === activeIdx ? C.goldBright : C.offWhite)}>
+          <span key={w.i} style={textStyle(size, chunk.emphasis || k === activeIdx ? highlight : base)}>
             {clean(w.word)}
           </span>
         ))}
