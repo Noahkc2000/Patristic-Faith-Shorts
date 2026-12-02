@@ -620,59 +620,81 @@ export const S16: React.FC<ShotProps> = ({t, T}) => {
   );
 };
 
-/* ======================= 17. Overhead insert: the monk's own hands close the book ======================= */
-// His black sleeves reach in from the top of frame (he sits across the table), so both hands are clearly his. The right hand slides off
-// the right page to hold the book's edge; the left hand takes the cover's edge and carries it over the spine; then it settles on the cover.
+/* ======================= 17. POV insert: the monk's own forearms turn the pages ======================= */
+// Seen through his eyes: short forearms come in from the bottom of frame (about two hand-lengths visible, like looking down at a book
+// on your own table). The left hand holds the book open; the right hand lifts a page corner and turns it, twice, then rests.
 export const S17: React.FC<ShotProps> = ({t, T}) => {
   const id = uidOf();
   const eio = (x: number) => x * x * (3 - 2 * x);
-  const slide = ramp(t, T.exists - 1.0, T.exists - 0.62, eio);
-  const close = ramp(t, T.exists - 0.55, T.exists + 0.06, eio);
-  const settle = ramp(t, T.exists + 0.12, T.exists + 0.6, eio);
-  const cover = Math.cos((1 - close) * Math.PI);
-  const BX = 540, BY = 1200, S = 0.95, W = 330 * S;
-  const lift = Math.sin(close * Math.PI);
+  const BX = 540, BY = 1150, S = 1.05, W = 330 * S, HH = 300 * S;
+  const turns = [T.real + 0.35, T.exists - 0.55];
+  const DUR = 0.75, BACK = 0.35;
+  // which turn is active, and its progress
+  let page = -1, back = 1, k = -1;
+  turns.forEach((t0, i) => {
+    if (t >= t0 - 0.25) { k = i; page = ramp(t, t0, t0 + DUR, eio); back = ramp(t, t0 + DUR, t0 + DUR + BACK, eio); }
+  });
+  const reach = k >= 0 ? ramp(t, turns[k] - 0.25, turns[k], eio) : 0; // the hand moves to the page corner just before lifting it
+  const pageX = Math.cos(page * Math.PI); // 1 = flat on the right, -1 = landed on the left
+  const lift = Math.sin(Math.max(0, page) * Math.PI);
+  const turning = page > 0 && page < 1;
   const breathe = Math.sin(t * 1.8) * 3;
-  // screen-left hand (on the leaf): rests on the left page, then rides the cover's outer edge, then settles on the shut cover
-  const aOpen: [number, number] = [BX - 0.58 * W, BY - 120 + breathe];
-  const aEdge: [number, number] = [BX + cover * 0.9 * W, BY - 110 - 40 * lift];
-  const aRest: [number, number] = [BX + 0.38 * W, BY - 70 + breathe];
-  const A: [number, number] = close <= 0 ? aOpen : settle > 0 ? [lin(aEdge[0], aRest[0], settle), lin(aEdge[1], aRest[1], settle)]
-    : [lin(aOpen[0], aEdge[0], Math.min(1, close * 6)), lin(aOpen[1], aEdge[1], Math.min(1, close * 6))];
-  const aScale = 2.4 * (1 + 0.15 * lift);
-  // screen-right hand: rests on the right page, slides to hold the right edge before the cover lands
-  const B: [number, number] = [lin(BX + 0.5 * W, BX + 1.0 * W, slide), lin(BY - 100, BY - 40, slide) - breathe];
-  const fromA: [number, number] = [255, 470], fromB: [number, number] = [830, 470];
+  // right hand: rests on the right page → takes the bottom-right corner → rides the page edge over → lets go on the left → comes back
+  const rest: [number, number] = [BX + 0.62 * W, BY + HH - 40 + breathe];
+  const corner: [number, number] = [BX + 0.96 * W, BY + HH - 20];
+  const edge: [number, number] = [BX + pageX * 0.96 * W, BY + HH - 20 - 70 * lift];
+  const leftEnd: [number, number] = [BX + 0.08 * W, BY + HH - 90]; // he lets go just past the spine; the page falls the rest of the way
+  let R: [number, number] = rest;
+  if (k >= 0) {
+    if (page <= 0) R = [lin(rest[0], corner[0], reach), lin(rest[1], corner[1], reach)];
+    else if (pageX >= 0) R = edge;
+    else if (page < 1) R = [lin(BX, leftEnd[0], -pageX * 2), lin(edge[1], leftEnd[1], -pageX * 2)];
+    else R = [lin(leftEnd[0], rest[0], back), lin(leftEnd[1], rest[1], back) - 60 * Math.sin(back * Math.PI)];
+  }
+  const rScale = 2.3 * (1 + 0.16 * lift + 0.08 * Math.sin(back * Math.PI) * (page >= 1 && back < 1 ? 1 : 0));
+  // left hand: holds the left page down at its bottom-outer corner (thumb on the page)
+  const L: [number, number] = [BX - 0.7 * W, BY + HH - 30 - breathe];
+  const fromL: [number, number] = [250, 2060], fromR: [number, number] = [860, 2060];
   const ang = (f: [number, number], h: [number, number]) => (Math.atan2(h[1] - f[1], h[0] - f[0]) * 180) / Math.PI;
   const wrist = (f: [number, number], h: [number, number]): [number, number] => {
     const dx = h[0] - f[0], dy = h[1] - f[1], l = Math.hypot(dx, dy);
     return [h[0] - (dx / l) * 18, h[1] - (dy / l) * 18];
   };
-  const keys: CamKey[] = [{t: T.real, x: 540, y: 1040, z: 1.0, r: -2}, {t: T.exists - 0.4, x: 560, y: 1050, z: 1.05, r: -1, ease: 'sine'}, {t: T.exists + 0.6, x: 640, y: 1080, z: 1.1, r: 0, ease: 'cubic'}, {t: T.whether2, x: 650, y: 1085, z: 1.12, ease: 'sine'}];
+  const lines = (key: string) => Array.from({length: 12}).map((_, i) => (
+    <path key={key + i} d={`M 34 ${-236 + i * 40} L ${230 + random(`pv${key}${i}`) * 60} ${-236 + i * 40}`} stroke="#6A4A2E" strokeWidth={5} strokeLinecap="round" strokeDasharray={`${16 + random(`pw${key}${i}`) * 22} 9`} opacity={0.55} />
+  ));
+  const keys: CamKey[] = [{t: T.real, x: 540, y: 1090, z: 1.2, r: -2}, {t: T.exists, x: 545, y: 1100, z: 1.25, r: 0, ease: 'sine'}, {t: T.whether2, x: 550, y: 1105, z: 1.28, r: 1, ease: 'sine'}];
   return (
-    <Cam t={t} keys={keys} shake={[[T.exists + 0.08, 4, 0.2]]}>
+    <Cam t={t} keys={keys}>
       <defs><linearGradient id={`${id}t`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6A4428" /><stop offset="1" stopColor="#3A2414" /></linearGradient></defs>
-      {/* the wooden table, seen from above: planks with grain */}
+      {/* his wooden table, from above */}
       <rect x={-300} y={-300} width={1680} height={2600} fill={`url(#${id}t)`} />
       {Array.from({length: 9}).map((_, i) => <line key={i} x1={-300 + i * 230} y1={-300} x2={-420 + i * 230} y2={2300} stroke="#2A180C" strokeWidth={6} opacity={0.7} />)}
       {Array.from({length: 30}).map((_, i) => <path key={i} d={`M ${-260 + (i % 9) * 230 + random(`gx${i}`) * 120} ${random(`gy${i}`) * 2200 - 200} q ${-10} 120 ${-18} 260`} stroke="#4A2E18" strokeWidth={4} opacity={0.6} fill="none" />)}
-      {/* his prayer rope lying on the table */}
-      <g opacity={0.95}>{Array.from({length: 22}).map((_, i) => { const a = (i / 22) * Math.PI * 2; return <circle key={i} cx={210 + Math.cos(a) * 70} cy={1680 + Math.sin(a) * 46} r={10} fill="#2A1D16" stroke={INK} strokeWidth={3} />; })}
-        <path d="M 270 1712 L 300 1770 L 284 1776 L 260 1720 Z" fill="#2A1D16" stroke={INK} strokeWidth={3} /><path d="M 296 1770 L 316 1820 L 294 1826 Z" fill="#7a1f1a" /></g>
-      {/* the monk across the table, seen from above as he leans over the book: shoulders, the top of his klobuk, veil and beard tip */}
-      <path d={`M 90 -300 L 90 380 Q 110 560 300 600 Q 540 640 780 600 Q 970 560 990 380 L 990 -300 Z`} fill="#1C1A22" stroke={INK} strokeWidth={8} />
-      <path d="M 330 -300 L 330 330 Q 540 400 750 330 L 750 -300 Z" fill="#141218" />
-      <ellipse cx={540} cy={170 + breathe} rx={150} ry={92} fill="#22202A" stroke={INK} strokeWidth={7} />
-      <ellipse cx={540} cy={160 + breathe} rx={118} ry={66} fill="#2C2A34" />
-      <path d={`M 470 ${300 + breathe} Q 540 ${330 + breathe} 610 ${300 + breathe} L 588 ${470 + breathe} Q 540 ${560 + breathe} 492 ${470 + breathe} Z`} fill="#BDB7AE" stroke={INK} strokeWidth={6} />
-      {[-18, 0, 18].map((bx) => <path key={bx} d={`M ${540 + bx} ${320 + breathe} Q ${540 + bx * 0.6} ${430 + breathe} ${540 + bx * 0.3} ${520 + breathe}`} stroke="#8E8880" strokeWidth={4} fill="none" />)}
-      <OverheadCodex x={BX} y={BY} s={S} r={-2} close={close} />
-      <Sleeve from={fromB} to={wrist(fromB, B)} w0={96} w1={50} />
-      <Hand x={B[0]} y={B[1]} ang={ang(fromB, B)} side={-1} kind={slide > 0.6 ? 'grip' : 'open'} skin={MONK.skin} shade={MONK.skinShade} s={2.4} />
-      <Sleeve from={fromA} to={wrist(fromA, A)} w0={96} w1={50} />
-      <Hand x={A[0]} y={A[1]} ang={ang(fromA, A)} side={1} kind={close > 0 && settle < 0.5 ? 'grip' : 'open'} skin={MONK.skin} shade={MONK.skinShade} s={aScale} />
+      {/* his prayer rope lying beside the book */}
+      <g>{Array.from({length: 22}).map((_, i) => { const a = (i / 22) * Math.PI * 2; return <circle key={i} cx={960 + Math.cos(a) * 60} cy={760 + Math.sin(a) * 40} r={9} fill="#2A1D16" stroke={INK} strokeWidth={3} />; })}
+        <path d="M 1010 784 L 1040 836 L 1024 842 L 1000 790 Z" fill="#2A1D16" stroke={INK} strokeWidth={3} /></g>
+      <OverheadCodex x={BX} y={BY} s={S} close={0} />
+      {/* a red ribbon bookmark from the spine */}
+      <path d={`M ${BX + 4} ${BY - HH + 10} Q ${BX + 30} ${BY} ${BX + 18} ${BY + HH + 70}`} fill="none" stroke="#9E2B22" strokeWidth={10} strokeLinecap="round" />
+      {/* the page being turned: it lifts at the corner and swings over the spine (curved edges while in the air) */}
+      {turning && (
+        <g transform={`translate(${BX} ${BY}) scale(${S})`}>
+          <g transform={`scale(${pageX} 1)`}>
+            <path d={`M 2 -290 Q 160 ${-304 - 30 * lift} 322 ${-290 + 10 * lift} L 322 ${290 - 30 * lift} Q 160 ${278 - 20 * lift} 2 290 Z`} fill={pageX > 0 ? '#F7EED8' : '#EFE3C8'} stroke={INK} strokeWidth={6} />
+            {Math.abs(pageX) > 0.1 && lines('t')}
+          </g>
+          {/* a soft shadow the lifted page casts on the page below */}
+          <path d={`M 0 -290 L ${pageX * 300} -280 L ${pageX * 300} 280 L 0 290 Z`} fill="#000" opacity={0.08 * lift} />
+        </g>
+      )}
+      {/* the forearms: short, coming in from the bottom of frame (his own arms, seen from his eyes) */}
+      <Sleeve from={fromL} to={wrist(fromL, L)} w0={120} w1={62} />
+      <Hand x={L[0]} y={L[1]} ang={ang(fromL, L)} side={1} kind="open" skin={MONK.skin} shade={MONK.skinShade} s={2.3} />
+      <Sleeve from={fromR} to={wrist(fromR, R)} w0={120} w1={62} />
+      <Hand x={R[0]} y={R[1]} ang={ang(fromR, R)} side={-1} kind={(turning && pageX > -0.15) || (page <= 0 && reach > 0.6) ? 'pinch' : 'open'} skin={MONK.skin} shade={MONK.skinShade} s={rScale} />
       <Glow x={1100} y={300} r={900} o={0.5} />
-      <Shade lights={[{x: 980, y: 420, r: 1500}]} dark={0.42} />
+      <Shade lights={[{x: 980, y: 420, r: 1500}]} dark={0.4} />
     </Cam>
   );
 };

@@ -163,8 +163,9 @@ for k, f in enumerate([1568, 2093, 2349, 2637, 3136]):
 put(T['absence'] + 0.2, sh, 0.35, 'soft shimmer (light returns)', 0.8)
 # 8. paper rustle as the scroll dissolves
 put(T['made'] - 0.1, filt(noise(0.8), 'band', [1500, 7000]) * (0.5 + 0.5 * np.abs(np.sin(np.arange(int(0.8 * SR)) / SR * 40))) * np.sin(np.linspace(0, np.pi, int(0.8 * SR))), 0.45, 'paper rustle')
-# 9. a book closing
-put(T['exists'] + 0.1, filt(noise(0.25), 'band', [200, 1500]) * env(int(0.25 * SR), 0.002, 0.05), 0.6, 'book closes')
+# 9. two soft page turns (the monk's hand turns the pages in the closing insert)
+for k, t0 in enumerate([T['real'] + 0.4, T['exists'] - 0.5]):
+    put(t0, filt(noise(0.45), 'band', [1200, 6000]) * np.sin(np.linspace(0, np.pi, int(0.45 * SR))) ** 3, 0.5, f'page turn {k + 2}')
 # 10. one gentle, short, high church bell at the end
 n = int(2.2 * SR); tt = np.arange(n) / SR
 bl = sum(a * np.sin(2 * np.pi * 784 * m * tt) * np.exp(-tt / (0.9 * d)) for m, a, d in ((1, 1, 1), (2.0, 0.4, 0.6), (2.76, 0.25, 0.45)))
