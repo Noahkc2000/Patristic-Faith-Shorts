@@ -33,7 +33,14 @@ uvx = uvx ? real(uvx) : 'uvx';
 log(`start: node ${process.version}, uvx=${uvx}, cwd=${process.cwd()}`);
 log(`candidates: ${candidates.map(c => `${c}${found(c) ? ' [ok]' : ''}`).join(' | ')}`);
 
-const child = spawn(uvx, ['mcp-for-blender'], { stdio: ['inherit', 'inherit', 'pipe'], windowsHide: true, env: process.env });
+// v1.0.2: RELAY stdin/stdout through pipes. Handing our stdin straight to the child ('inherit') does not survive inside
+// the Microsoft Store Claude app: the server saw end-of-input at once and shut down cleanly ("Connection closed").
+const child = spawn(uvx, ['mcp-for-blender'], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true, env: process.env });
+process.stdin.pipe(child.stdin);
+child.stdout.pipe(process.stdout);
+process.stdin.on('end', () => { log('client closed stdin'); try { child.stdin.end(); } catch {} });
+child.stdin.on('error', (e) => log(`child stdin error: ${e.message}`));
+process.stdout.on('error', (e) => log(`stdout error: ${e.message}`));
 child.stderr.on('data', (b) => { const s = b.toString(); log(`server stderr: ${s.trimEnd()}`); try { process.stderr.write(s); } catch {} });
 child.on('error', (err) => { log(`spawn error: ${err.message}`); process.exit(1); });
 child.on('exit', (code, sig) => { log(`server exited: code=${code} signal=${sig}`); process.exit(code === null ? 0 : code); });
