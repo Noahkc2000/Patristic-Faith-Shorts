@@ -92,3 +92,23 @@ and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argume
 `RuleScroll` (burns away, no fade), `Lampada`, `WallIcon`, `PlumbLine` + crooked wall, `ByzantineChurch`, `OverheadCodex`,
 `Sleeve`, `ClayLampHeld`, `NightCityLife`, `CryptDetails`, `ScrollLibrary` · captions `Captions` with `keep` phrases and `scrim` ·
 QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` compositions for rig checks.
+
+## Pack 2 + "Can God Die?" v5 (2026-12-02)
+- Blender sets: a flat dark ceiling reads as a black void — paint vaults (deep blue + gold stars) and light the drum/dome
+  (shadowless points). Keep holy images in domes BELOW the shell surface or they vanish. Check `--preview --still` first.
+- Freestyle in Blender 4.0 can crash on some frames (`FEdgeSmooth … normal_left`); `toon.outlines()` now patches it. If a
+  parallel render chunk dies, list the missing frame numbers and re-render only those.
+- Background jobs stop after 30 min: split long renders into chunks and check the frame count before using them.
+- Engine: never draw many semi-transparent shapes one by one on the main canvas (each is a full-size composite = 50× slower);
+  draw them on ONE overlay and merge once.
+- Falling things in 2D: rotating a flat picture of a tree makes a wall/pole. Move each part in 3D (`OliveTree.draw(xf=…)`):
+  the trunk hinges at the stump, the crown falls AWAY from camera (foreshortened, smaller, higher), leaf clumps stay round.
+- Woodcutter/axe swings: cock the axe at the shoulder, strike over the top, recover LOW past the hip — never bring the arms
+  back across the face. Check mid-swing frames at full size.
+- Composite order for 3D sets: Blender bg image → characters placed with `cam.placePerson` (same camera.json) → fg layer.
+  Media (mp4 / png frames) go inside the SVG camera with `<foreignObject>` + `<OffthreadVideo>`/`<Img>` so a 2D camera move
+  carries picture and characters together.
+- Pull-backs must never show the picture's edges: pan into extra drawn world (e.g. the dark shaft below the tomb) instead
+  of scaling below 1.
+- The rock-tomb set still looks like a stage (flat face, box hill): improve it (displaced curved hillside, sky) before using it
+  in a wide shot. The interior bench works with a hue-neutral Shade + gold glow.

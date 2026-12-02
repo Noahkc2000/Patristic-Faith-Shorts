@@ -76,13 +76,15 @@ for fr in range(N):
         p2 = ((540 + L * math.cos(a + w)) * S, (900 + L * math.sin(a + w)) * S)
         o.d.polygon([p0, p1, p2], fill=(255, 226, 150, int(16 * LIGHT * breathe)))
     cv.merge(o)
+    co = cv.overlay()                                # all clouds on ONE layer, merged once (fast)
     for i, (cx, cy, rr_, sp) in enumerate(clouds):   # storm clouds drifting with the wind; nearer = darker, bigger, faster
         x = ((cx + t * 0.022 * sp) % 1.4 - 0.2) * 1080
         y = cy * 1500
         near_gap = max(0.0, 1 - math.hypot(x - 540, y - 900) / 560)
         col = lerp(lerp(hexc('#252e36'), hexc('#3f4a53'), sp - 0.6), (214, 170, 102), near_gap * 0.55 * LIGHT)
         col = lerp(col, (220, 226, 240), flash * 0.4)
-        puffs(cv, x, y, rr_, col, near_gap, i)
+        puffs(co, x, y, rr_, col, near_gap, i)
+    cv.merge(co)
     bolt.draw_bolt(cv, t)
     cv.poly([(0, HY - 40), (1080, HY - 40), (1080, 1920), (0, 1920)], hexc('#2a2824'))   # dark ground (the hill is drawn on top)
     city(cv, 30, 520, HY - 34, hexc('#4a4f54'))

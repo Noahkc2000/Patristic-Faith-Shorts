@@ -45,7 +45,29 @@ def setup_scene(res=(1080, 1920), fps=30, frames=1, preview=False):
     return sc
 
 
+def _patch_freestyle_border_bug():
+    """Blender 4.0 Freestyle crashes on a BORDER edge that is an FEdgeSmooth (no .normal_left) — skip the flip for those."""
+    try:
+        import parameter_editor as pe
+    except Exception:
+        try:
+            from freestyle.modules import parameter_editor as pe   # noqa
+        except Exception:
+            return
+    orig = pe.ThicknessModifierMixIn.set_thickness
+    if getattr(orig, '_patched', False):
+        return
+    def safe(self, sv, outer, inner):
+        try:
+            return orig(self, sv, outer, inner)
+        except AttributeError:
+            sv.attribute.thickness = (outer, inner)
+    safe._patched = True
+    pe.ThicknessModifierMixIn.set_thickness = safe
+
+
 def outlines(thickness=3.0, crease=140):
+    _patch_freestyle_border_bug()
     """Freestyle ink lines (background objects use thinner lines than the ~8 px character outlines)."""
     sc = bpy.context.scene
     sc.render.use_freestyle = True

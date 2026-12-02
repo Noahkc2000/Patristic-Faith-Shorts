@@ -26,11 +26,11 @@ for name, body in zip(blocks[1::2], blocks[2::2]):
         if v:
             who = v.group(1)
             movers.append(f'{look}<-{who}')
-            if (who == 'narrator' and look != 'MONK') or (who == 'christ' and look != 'CHRIST'): ok = False
+            if (who == 'narrator' and look != 'MONK') or (who == 'christ' and look != 'CHRIST') or (who == 'damascene' and look != 'JOHN_DAMASCENE'): ok = False
     # MonkCell carries the monk with the narrator's lip sync
     if '<MonkCell' in body: movers.append('MONK<-narrator (MonkCell)')
     print(f'   {name:<9} {", ".join(movers) if movers else "no moving mouths (narrator off screen)"}')
 mc = re.search(r'const MonkCell[\s\S]*?</g>\n  \);', src)
-if not mc or "viseme={lip(t, T, 'narrator')}" not in mc.group(0): ok = False
+if 'const MonkCell' in src and (not mc or "viseme={lip(t, T, 'narrator')}" not in mc.group(0)): ok = False
 print('LIP-SYNC QA: PASS' if ok else 'LIP-SYNC QA: FAIL')
 sys.exit(0 if ok else 1)
