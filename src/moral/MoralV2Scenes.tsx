@@ -658,7 +658,7 @@ export const S16: React.FC<ShotProps> = ({t, T}) => {
       {/* drawn after the scene light so his skin keeps the same colour as in shot 2 */}
       <Person look={MODERN_MAN} x={400} y={1960} scale={1.3} t={t} seed={31}
         lookX={lin(lin(0.3, 0.85, look), 0.3, up)} lookY={lin(lin(0, 0.15, look), -1, up)} pitch={lin(0, -0.9, head)} turn={lin(lin(0.15, 0.35, look), 0.15, up)} tilt={-3 * head}
-        expressions={[[-1, 'concern'], [T.measuring + 0.3, 'surprised'], [T.someone - 0.2, 'awe'], [T.someone + 0.5, 'gentle']]} pose="idle" />
+        expressions={[[-1, 'concern'], [T.measuring + 0.3, 'thinking'], [T.someone - 0.3, 'wonder']]} pose="idle" />
     </Cam>
   );
 };
