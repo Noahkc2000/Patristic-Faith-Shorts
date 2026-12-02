@@ -4,6 +4,10 @@ Stories of the saints and Church Fathers, arguments for God, and the Orthodox Ch
 The owner is a beginner: explain what you're doing in plain, simple sentences.
 
 
+# ★ SKILL: `.claude/skills/apostolic-shorts/` — the organised working method for every video (workflow, acting/gesture/
+# head-angle/background references from the owner, reference-name → rig tables, and LESSONS.md from every video so far).
+# Load it for any new video or fix. Add every new owner correction there (LESSONS.md) as well as to the Corrections log below.
+
 # ★ ANIMATION STANDARDS v2 — owner, 2026-12-01. READ FIRST. These WIN over every older rule below where they conflict.
 Channel name in the owner's new standards: "Apostolic Faith Animated". Default: Shorts 1080x1920, 30 fps, 45–62 s, ElevenLabs VO.
 Captions: keep the Jonah v5 bold style (owner: "as of now make that the way you do captions") — see the 2026-12-01 caption rule

@@ -8,7 +8,9 @@ import {C} from '../theme';
   Eyebrows + eyelids do most of the acting; mouth only moves while `talking` is true.
 */
 
-export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief' | 'peaceful' | 'concern' | 'solemn' | 'gentle' | 'repose' | 'wonder';
+export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief' | 'peaceful' | 'concern' | 'solemn' | 'gentle' | 'repose' | 'wonder'
+  // reference names (.claude/skills/apostolic-shorts/references/01_expressions.png)
+  | 'serene' | 'warm' | 'joy' | 'grief' | 'worried' | 'afraid' | 'shocked' | 'stern' | 'disgust' | 'smug' | 'curious' | 'confused' | 'ashamed' | 'prayerful' | 'realization';
 /** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
 /** Lets a whole video choose its character style once (face style, head size/shape) without touching every Person. */
 export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]}>({});
@@ -16,7 +18,9 @@ export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | '
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
   | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
-  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing' | 'orans' | 'outstretch' | 'reach' | 'grief' | 'cross' | 'chop' | 'shrug' | 'teach';
+  | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing' | 'orans' | 'outstretch' | 'reach' | 'grief' | 'cross' | 'chop' | 'shrug' | 'teach'
+  // reference gestures (.claude/skills/apostolic-shorts/references/02_gestures.png)
+  | 'explain' | 'thinkChin' | 'welcome' | 'handOnHeart' | 'reachUp' | 'reachDown' | 'headInHands' | 'handsToCheeks' | 'recoil' | 'stop' | 'comfort';
 
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
 export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean};
@@ -129,6 +133,22 @@ const FACES: Record<Expression, Face> = {
   angry: {bl: [16, -8, -1], br: [16, -8, -1], lid: [0.32, 16, 0], pupil: 13, m: [22, -8, 0, 0]},
   determined: {bl: [12, -6, -2], br: [12, -6, -2], lid: [0.28, 12, 0], pupil: 14, m: [20, -3, 0, 0]},
   fear: {bl: [-16, -2, -6], br: [-16, -2, -6], lid: [0.02, 0, 0], pupil: 11, m: [22, -5, 3, 0]},
+  // ---- reference names (01_expressions.png). Brows carry the emotion first, eyes second, mouth third. ----
+  serene: {bl: [-4, -1, -9], br: [-4, -1, -9], lid: [0.3, 0, 0.02], pupil: 15, m: [17, 5, 0, 0]},          // Christ, saints at rest
+  warm: {bl: [-6, 0, -8], br: [-6, 0, -8], lid: [0.1, 0, 0.22], pupil: 15, m: [21, 10, 0, 0]},             // welcome, compassion (eyes smile too)
+  joy: {bl: [-12, -6, -11], br: [-12, -6, -11], lid: [0.1, 0, 0.4], pupil: 15, m: [24, 13, 11, 0]},         // Pascha, good news (never on Christ)
+  grief: {bl: [-19, 10, -2], br: [-19, 10, -2], lid: [0.95, -12, 0], pupil: 14, m: [17, -12, 6, 0]},       // death, Holy Friday
+  worried: {bl: [-12, 4, -4], br: [-12, 4, -4], lid: [0.08, -5, 0], pupil: 13, m: [16, -5, 0, 0]},          // danger approaching
+  afraid: {bl: [-18, -4, -6], br: [-18, -4, -6], lid: [0, 0, 0], pupil: 10, m: [12, -2, 9, 0]},             // threat present
+  shocked: {bl: [-20, -14, -14], br: [-20, -14, -14], lid: [0, 0, 0], pupil: 12, m: [10, 0, 15, 0]},        // sudden reveal
+  stern: {bl: [0, 0, -3], br: [0, 0, -3], lid: [0.26, 2, 0], pupil: 14, m: [18, -7, 0, 0]},                 // firm truth; level brows, so OK for good characters
+  disgust: {bl: [10, -4, -2], br: [8, -2, -2], lid: [0.32, 8, 0.14], pupil: 13, m: [17, -8, 0, 9]},          // villains / sin shown only
+  smug: {bl: [-10, -12, -11], br: [4, 1, -4], lid: [0.42, 0, 0], pupil: 14, m: [17, 4, 0, 11]},             // skeptic, mocker (never holy figures)
+  curious: {bl: [-14, -10, -12], br: [4, 1, -3], lid: [0.12, 0, 0], pupil: 14, m: [14, -4, 0, 6]},          // a question is posed
+  confused: {bl: [-13, -8, -10], br: [8, 3, -2], lid: [0.12, 0, 0], pupil: 13, m: [15, -6, 0, -10]},        // paradox, "how can that be?"
+  ashamed: {bl: [-11, 6, -3], br: [-11, 6, -3], lid: [0.52, -8, 0], pupil: 13, m: [14, -7, 0, 0]},          // repentance (pair with lookY down)
+  prayerful: {bl: [-5, 2, -6], br: [-5, 2, -6], lid: [0.92, 0, 0], pupil: 15, m: [13, -4, 0, 0]},           // prayer, contrition (eyes closed)
+  realization: {bl: [-14, -7, -11], br: [-14, -7, -11], lid: [0.03, 0, 0.02], pupil: 13, m: [8, -2, 6, 0]}, // "Oh... I see it now"
 };
 const smooth = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const lerpArr = (a: number[], b: number[], p: number) => a.map((v, i) => v + (b[i] - v) * p);
@@ -170,7 +190,7 @@ function ik(S: Pt, T: Pt, side: number): {E: Pt; H: Pt} {
 }
 
 /** Big gestures that may lift the upper arm above 60° (arms open wide, orans, the cross, reaching up). */
-export const BIG_POSES: Pose[] = ['orans', 'outstretch', 'armsUp', 'cross', 'reach', 'tambourine', 'baptize', 'chop'];
+export const BIG_POSES: Pose[] = ['orans', 'outstretch', 'armsUp', 'cross', 'reach', 'tambourine', 'baptize', 'chop', 'welcome', 'reachUp', 'comfort', 'recoil', 'handsToCheeks'];
 const REST: Pt = [92, -217];
 /** Shoulder abduction in degrees (0 = arm hanging straight down, 90 = straight out to the side). */
 export const abduction = (S: Pt, E: Pt, side: number) => (Math.atan2(side * (E[0] - S[0]), E[1] - S[1]) * 180) / Math.PI;
@@ -288,6 +308,29 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
       return {l: [-228, -382], r: [228, -382]};
     case 'teach': // open palm out to the left while the right hand holds a book at the chest
       return {l: [-190, -330 + 4 * s2], r: [44, -318]};
+    // ---- reference gestures (02_gestures.png); 'r' = the screen-right hand ----
+    case 'explain': // one open palm out at chest height, on the stressed word
+      return {l: [-92, -222 + 2 * s2], r: [178, -350 + 4 * s1]};
+    case 'thinkChin': // hand to chin, the other arm across the body under the elbow
+      return {l: [42, -318], r: [26, -488]};
+    case 'welcome': // arms open wide at chest height: invitation, "come and see"
+      return {l: [-250, -345 + 3 * s2], r: [250, -345 + 3 * s1]};
+    case 'handOnHeart': // sincerity, conscience, "I believe"
+      return {l: [-92, -222 + 2 * s2], r: [-18, -380]};
+    case 'reachUp': // longing toward the light / heaven
+      return {l: [-100, -230], r: [150, -690 + 6 * s2]};
+    case 'reachDown': // lifting someone (Anastasis: by the wrist)
+      return {l: [-110, -250], r: [232, -205]};
+    case 'headInHands': // grief, despair, shame
+      return {l: [-46, -500], r: [46, -500]};
+    case 'handsToCheeks': // shock, horror
+      return {l: [-98, -468], r: [98, -468]};
+    case 'recoil': // fear: palms out between self and the threat
+      return {l: [-130, -440], r: [170, -500]};
+    case 'stop': // warning, rebuke, "do not": one palm raised out
+      return {l: [-92, -222 + 2 * s2], r: [178, -515]};
+    case 'comfort': // hand on a neighbour's shoulder (the neighbour stands to screen-right)
+      return {l: [-92, -222 + 2 * s2], r: [262, -420]};
     case 'idle':
     default:
       // rest: upper arms close to the body, elbows slightly bent, hands near the thighs
@@ -647,14 +690,36 @@ export const Person: React.FC<PersonProps> = ({
       if (faceStyle === 'storybook') {
         const es = fc.eyeScale ?? 1;
         const almond = fc.eyeShape === 'almond', deep = fc.eyeShape === 'deep';
+        // lids carry the expression (01_expressions.png): the upper lid lowers over the eye (serene, smug, ashamed, sad),
+        // closes into an arc (prayerful, grief), and the lower lid pushes up into smiling eyes (warm, joy).
+        const cover = Math.min(1, Math.max(0, (F.lid[0] - 0.16) / 0.72));
+        const lower = Math.max(0, F.lid[2] - 0.05);
+        const lidAng = -side * F.lid[1] * 0.9;
+        const sy = k * es * (almond ? 0.72 : deep ? 0.85 : 1);
+        const closedArc = cover > 0.82 && bs > 0.3; // eyes closed in prayer / grief: a soft downward arc
+        const happyArc = lower > 0.3 && bs > 0.3;   // real smile: the eyes smile too (an upward arc)
         return (
           <g key={side}>
             {deep && <path d={`M ${ex - 26} ${cy2 - 14} Q ${ex} ${cy2 - 34} ${ex + 26} ${cy2 - 14}`} fill="none" stroke={look.skinShade} strokeWidth={9} strokeLinecap="round" />}
+            {closedArc ? (
+              <path d={`M ${ex - 18} ${cy2 + 2} Q ${ex} ${cy2 + 14} ${ex + 18} ${cy2 + 2}`} fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" transform={`rotate(${lidAng * 0.6} ${ex} ${cy2})`} />
+            ) : happyArc ? (
+              <path d={`M ${ex - 18} ${cy2 + 6} Q ${ex} ${cy2 - 12} ${ex + 18} ${cy2 + 6}`} fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+            ) : (
             <g transform={`translate(${px2} ${py2}) scale(${k * es} ${k * es * bs * (almond ? 0.72 : deep ? 0.85 : 1)})`}>
+              <clipPath id={`${uid}sbl${side}`}><ellipse cx={0} cy={0} rx={19.5} ry={23.5} /></clipPath>
               <ellipse cx={0} cy={0} rx={17} ry={21} fill="#2A1A12" />
               <circle cx={5} cy={-7} r={6.5} fill="#fff" />
               <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />
+              {(cover > 0.02 || lower > 0.02) && (
+                <g clipPath={`url(#${uid}sbl${side})`}>
+                  {cover > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + cover * 42} fill={look.skin} />
+                    <line x1={-24} x2={24} y1={-21 + cover * 42} y2={-21 + cover * 42} stroke={INK} strokeWidth={5 / Math.max(0.5, sy)} /></g>}
+                  {lower > 0.02 && <ellipse cx={0} cy={21 + 22 - lower * 60} rx={26} ry={22} fill={look.skin} stroke={INK} strokeWidth={4} />}
+                </g>
+              )}
             </g>
+            )}
             {almond && bs > 0.3 && <path d={`M ${ex - 20} ${cy2 - 10} Q ${ex} ${cy2 - 20} ${ex + 20} ${cy2 - 10}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
             {fc.lines && <path d={`M ${ex + side * 26} ${cy2 - 4} l ${side * 12} -6 M ${ex + side * 27} ${cy2 + 4} l ${side * 13} 4`} stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
           </g>
@@ -753,6 +818,28 @@ export const Person: React.FC<PersonProps> = ({
     const curve = soft ? curve0 + 5 : curve0;
     const my = soft ? HY + 76 : HY + 78;
     const open = open0 + mouthOpen * 20; // talking opens it a little
+    if (open > 3 && !mouthOpen && curve0 < -6) {
+      // grief / crying: an open, down-turned mouth (a dome)
+      const ww = Math.max(w * 0.8, 12);
+      return <path d={`M ${dx - ww} ${my + 8} Q ${dx} ${my - 10} ${dx + ww} ${my + 8} Q ${dx} ${my + 8 + open * 0.8} ${dx - ww} ${my + 8} Z`} fill="#3B1512" stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
+    }
+    if (open > 3 && !mouthOpen && curve0 <= 4) {
+      // a round "O" (shocked, afraid, awe, realization) instead of a V notch
+      const rx = Math.max(w * 0.42, 7), ry = Math.max(open * 0.85, 6);
+      return <ellipse cx={dx} cy={my + ry * 0.6} rx={rx} ry={ry} fill="#3B1512" stroke={INK} strokeWidth={6} />;
+    }
+    if (open > 3 && !mouthOpen && curve0 > 8) {
+      // an open, real smile (joy): wide top edge, round bottom, a strip of teeth
+      const ww = Math.max(w * 0.95, 14);
+      return (
+        <g transform={`translate(${dx} 0)`}>
+          <clipPath id={`${uid}jm`}><path d={`M ${-ww} ${my} Q 0 ${my + 6} ${ww} ${my} Q 0 ${my + open * 2.4 + curve0} ${-ww} ${my} Z`} /></clipPath>
+          <path d={`M ${-ww} ${my} Q 0 ${my + 6} ${ww} ${my} Q 0 ${my + open * 2.4 + curve0} ${-ww} ${my} Z`} fill="#3B1512" />
+          <g clipPath={`url(#${uid}jm)`}><rect x={-ww} y={my - 2} width={ww * 2} height={9} fill="#F4EEE4" /><ellipse cx={0} cy={my + open * 2 + curve0 * 0.6} rx={ww * 0.55} ry={9} fill="#C2544A" /></g>
+          <path d={`M ${-ww} ${my} Q 0 ${my + 6} ${ww} ${my} Q 0 ${my + open * 2.4 + curve0} ${-ww} ${my} Z`} fill="none" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        </g>
+      );
+    }
     if (open > 3) {
       const ww = Math.max(w * 0.85, 12);
       return (
@@ -991,6 +1078,8 @@ export const Person: React.FC<PersonProps> = ({
     armsUp: ['open', 'open'], baptize: ['relaxed', 'open'], blessing: ['relaxed', 'bless'], hold: ['grip', 'grip'], spear: ['relaxed', 'grip'],
     tambourine: ['relaxed', 'open'], orans: ['open', 'open'], outstretch: ['open', 'open'], reach: ['relaxed', 'open'], grief: ['relaxed', 'relaxed'],
     cross: ['open', 'open'], chop: ['fist', 'fist'], shrug: ['open', 'open'], teach: ['open', 'grip'],
+    explain: ['relaxed', 'open'], thinkChin: ['relaxed', 'fist'], welcome: ['open', 'open'], handOnHeart: ['relaxed', 'open'], reachUp: ['relaxed', 'open'],
+    reachDown: ['relaxed', 'open'], headInHands: ['open', 'open'], handsToCheeks: ['open', 'open'], recoil: ['open', 'open'], stop: ['relaxed', 'open'], comfort: ['relaxed', 'open'],
   };
   const handKind = (side: number): HandKind => {
     const o = side < 0 ? handShape?.l : handShape?.r;
@@ -1191,7 +1280,7 @@ export const Person: React.FC<PersonProps> = ({
         </g>
         {arm(armL, SL, -1)}
         {arm(armR, SR, 1)}
-        {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined ? prayerRope(armL.H) : null)}
+        {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined && armL.H[1] > -330 ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!back && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}

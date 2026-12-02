@@ -19,6 +19,7 @@ import {MoralThumb} from './moral/MoralThumb';
 import {GodVideo, godDuration} from './god/GodVideo';
 import {GodThumb} from './god/GodThumb';
 import {PoseSheet} from './moral/PoseSheet';
+import {ExpressionSheet, GestureSheet} from './sheets/ReferenceSheets';
 import {MoralV2Video, moral2Duration} from './moral/MoralV2Video';
 import {JonahCode, jonahCodeDuration} from './jonah/JonahCode';
 import {JonahT1, JonahT2, JonahT3, JonahT4, JonahT5} from './JonahThumbs';
@@ -50,6 +51,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="JonahThumb" component={JonahThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="MoralV2" component={MoralV2Video} durationInFrames={moral2Duration} fps={FPS} width={W} height={H} defaultProps={{hideCaptions: false}} />
     <Composition id="PoseSheet" component={PoseSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="ExpressionSheet" component={ExpressionSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="GestureSheet" component={GestureSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="GodThumb" component={GodThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="CanGodDie" component={GodVideo} durationInFrames={godDuration} fps={FPS} width={W} height={H} />
     <Composition id="MoralThumb" component={MoralThumb} durationInFrames={1} fps={FPS} width={W} height={H} />

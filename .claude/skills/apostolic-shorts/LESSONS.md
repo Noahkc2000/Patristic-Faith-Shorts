@@ -1,0 +1,94 @@
+# Lessons learned — every video so far (keep adding; newest owner corrections win)
+
+Videos: Episode 1 "Pharaoh's army drowns again" (Exodus/baptism, Gregory of Nyssa & Cyril) · Noah's Ark · Jonah (AI-clip edit
+and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argument, v1→v9). Full dated rules: CLAUDE.md.
+
+## Working with the owner
+- Explain simply; show stills / a short sample before any full render and WAIT for "looks good" (unless told to render).
+- Protect their weekly usage: re-render only changed frame ranges and splice; check on half-size stills first; don't over-iterate.
+- Always actually send the file (SendUserFile) and put deliverables in /home/user; keep previous versions (`_vN`).
+- When they correct something: fix it, then add a dated rule (CLAUDE.md Corrections log + this file).
+- When they ask "should I post it?": give an honest verdict; point out the weakest beat (e.g. a symbol viewers won't understand).
+
+## Story and meaning
+- Show abstract ideas as a visible comparison, not a symbol (a plumb line alone read as "an arrow"; a crooked wall beside the
+  straight line, with the gap glowing, made "measuring against Someone" clear).
+- Show supporting elements only while they're being talked about; show the payoff only when the narration reaches it (no empty
+  shroud before "resurrection").
+- Action beats step by step (Jonah fully under → head up → whale breaches nose-first → swallows). Use camera zooms for small
+  important details.
+- REAL-WORLD LOGIC CHECK every render: animals/fish move the way they face (leaps nose-first, splash at both ends); things fall
+  down and land; lightning stays in the sky behind objects; boats sit half in the water; tombs cut into rock hillsides; people face
+  what they look at or walk toward; walking away = drawn from behind and shrinking (never a front-facing figure moving up).
+- The flood hits only the Egyptians; the Israelites stay in front, dry.
+- Never depict violence against children etc. — symbolize (the moral video used an opinion bubble / crowd / board, not the act).
+
+## Faces and expressions
+- Reactions match the weight of the moment: a realization about God, sin or conscience is sober — worried → thinking ("hmm",
+  mouth closed) → quiet wonder looking up (`wonder`) — never joyous, no open-mouthed surprise or smiles there.
+- Storybook mouths have a built-in smile: use `repose` (Christ on the cross, the dead), `wonder`, `stern` where a smile is wrong;
+  check every holy face at full size in the video AND the thumbnail.
+- Good/holy characters: inner brows never below level (no sinister "plotting" look). No tongues or shouting mouths.
+- Expressions change gradually; relief (soft raised brows) instead of smiles when enemies are defeated; no smiling at judgment.
+- Every man has a unique face (`face` on the Look); Basil (full dark hair, long pointed beard, thin) and Chrysostom (balding, high
+  forehead, short sparse beard, gaunt) must look clearly different; never one face template for everyone.
+- Lip sync: only the speaker's mouth moves (narrator → the monk on screen; a quote → only the person quoted, only during it).
+- Keep the `storybook` eyes (owner chose them); lids now carry expression (serene, smug, ashamed, prayerful, joy).
+
+## Arms, hands, props
+- No chicken-wing, tube or T-pose arms; no blob/circle hands; no tiny fists. 2-bone IK with elbows down; hands ~1/3 head width.
+- Shrug = elbows out in a V, forearms up and out, palms up at chest height (owner's reference).
+- Props are held, never floating: a held book RESTS ON THE PALM with fingers over its bottom edge and a page-edge strip
+  (`GospelHeld`); lamps by the handle, elbow down; carried things go in the hand that is NOT pointing.
+- Pointing at a place: look at it first, point with the index finger, turn back to the viewer on the key word while pointing.
+- Hands in close-ups belong to someone. Best: a POV insert with short forearms from the bottom edge (1.5–2 hand-lengths), open
+  hands flat, pinch for page corners; page turns let go just past the spine and the page falls; never long arms across the frame.
+- Don't add gestures a moment doesn't need; frozen frames (shatter triptych) show a natural rest pose.
+- Prayer rope only on a free, lowered left hand.
+
+## Holy figures and Orthodox correctness
+- No halos on anyone, and no ring/disc/circular glow at a holy figure's head (divine light = broad rays or a bloom behind the figure).
+- Christ: long centre-parted hair, full beard, dark red chiton, blue himation over the left shoulder, no imperial insignia; serene,
+  low angles, central; never panned out during His own quote; "the door is Christ" → Christ alone in soft light.
+- Anastasis: on broken gates laid as a cross, scattered locks/keys, Adam and Eve pulled up by the wrists.
+- Churches: Byzantine/onion domes, THREE-BAR cross, never Western steeples; modern parishioners in present-day scenes.
+- 4th-c. bishops bare-headed, phelonion + omophorion (`BISHOP_HIST` for historical, `BISHOP_ICON` for icon style); clay lamps,
+  codices, round arches; OT wording follows the Septuagint; Jonah's ship = Phoenician round merchant ship.
+- No slapstick on holy figures; light jokes only on animals/props in happy moments (whale wink, crab, seaweed).
+
+## Camera, pacing, transitions
+- Never a calm wide opener: frame 1 = striking, moving, readable (an unreadable beige blob + floating match failed).
+- No near-static shots (an 11 s Resurrection shot and 3.5–5 s holds were flagged); something changes every 1.5–3 s.
+- Big beats: anticipation → impact (shake/flash/smash) → brief slow-mo → reaction.
+- No crossfades (muddy doubles, ghost captions); a shatter must not end in a crossfade; no long white washouts (1–1.5 s flagged).
+- Don't reuse the same framing (the monk framed identically 3×); callbacks need a new angle.
+- End on a strong held image with sound — never an empty set, silence, or a fade with a leftover glow.
+
+## Backgrounds and light
+- No empty voids, flat backdrops or checkered/mosaic fills; give every space personality (night city: moon, stars, clouds, windows
+  on/off, antenna lamp, plane; crypt: stone courses, niches with an icon and codices, cobweb, flagstones, incense; study: shelves
+  of scrolls). A "darkness" beat keeps a fading ember + smoke, never pure black.
+- Landscapes: layered clouds, snow-capped peaks with lit/shadow faces, haze, darker mid ridges, pines in front.
+- Water: depth gradient, several wave rhythms, foam only at crests, one smooth solid waterline (never dashed); storm sea with a
+  half-submerged boat was liked.
+- Skin hue never changes between shots: darkness = neutral black `Shade`, warm light = `Glow` behind characters.
+- Picture quality: crisp lines; no wobble/boil filter, paper overlay, sepia tint or sky glow haze ("hazy, ripples like water").
+
+## Captions
+- Current style (owner chose it): bold white caps, black outline, yellow spoken word, ≤3 words/12 letters, top ≈ 430, pop with no
+  fade, 2–4 emphasis words, never over faces or split names; captions hidden or scrimmed on bright frames; check every 0.5 s.
+
+## Audio and voice
+- NO music by default ("too intense / too loud"); no drones, pads, booms, risers or a sound on every cut; never digital silence —
+  continuous room tone; effects only for visible actions, well under the voice; −14 LUFS, TP ≤ −1; fade before the last frame.
+- Voice glitches = a sentence far faster than the rest (moral v4: 20 vs 12 letters/s). Re-generate ONLY that sentence with
+  ElevenLabs (same voice/model, `previous_text`/`next_text`, a few seeds), verify the transcript with STT, splice into the
+  surrounding silence so nothing else moves, update word timings, re-run Rhubarb, keep `voice_v1_original.mp3`.
+- Pronunciations: "Nyssa" sent as "Nissa", "Cyril" as "Seerul" (captions keep the real spelling).
+
+## Toolkit that worked (reuse)
+`Cam`/`Shot` cameras (push-ins, follow-the-action, tilt-up reveals, detail zooms) · Jonah: `Ship` (water prop), `GreatFish`
+(mouth/rot/wink/spout), chains & anchor, `WaveFront`, Hades/cave recipe · Moral: `RealGlobe` (real continents), `SplitFlap`,
+`RuleScroll` (burns away, no fade), `Lampada`, `WallIcon`, `PlumbLine` + crooked wall, `ByzantineChurch`, `OverheadCodex`,
+`Sleeve`, `ClayLampHeld`, `NightCityLife`, `CryptDetails`, `ScrollLibrary` · captions `Captions` with `keep` phrases and `scrim` ·
+QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` compositions for rig checks.

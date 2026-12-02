@@ -1,0 +1,174 @@
+---
+name: apostolic-shorts
+description: Make, fix or post a YouTube Short for the owner's Orthodox channel (Apostolic / Patristic Faith Animated) — code-drawn Remotion animation of saints, Church Fathers, Bible stories and arguments for God. Use for ANY new video, any change to an existing one (scenes, characters, faces, gestures, backgrounds, captions, audio, voice), thumbnails, and titles/descriptions. Holds the channel's acting, gesture, head-angle and background references plus every lesson learned so far.
+---
+
+# Apostolic Faith Animated — how to make a video
+
+The owner is a beginner: explain in plain, simple sentences. CLAUDE.md (repo root) is the full rulebook; this skill is the
+organised working method. If they conflict, the newest dated rule in CLAUDE.md wins. **One rule above all: every expression,
+gesture, angle and background choice must be justified by the script at that moment.**
+
+Files in this skill (open them when the step needs them):
+- `references/ACTING_AND_ENVIRONMENTS.md` — the owner's full acting + environment guide (mood tables, FACS-style expression
+  table, gesture meanings, camera↔emotion, background recipes, palettes, background QA). Read it before planning a new video.
+- `references/01_expressions.png`, `02_gestures.png`, `03_head_angles.png`, `04_backgrounds.png`, `bg_1…bg_6.png` — the owner's
+  own reference sheets = the STYLE TARGET. Look at the relevant one before building a character beat or a background.
+- `references/rig_expressions.png`, `rig_gestures.png` — what our rig actually draws for every reference name (re-render with
+  `npx remotion still ExpressionSheet …` / `GestureSheet …` after changing the rig).
+- `references/REFERENCE_LIBRARY.md` — free CC0 sources (Kenney, Poly Haven, OpenGameArt, CMU mocap). Study structure only;
+  only CC0 material may enter the project, recorded in a LICENSES.md.
+- `LESSONS.md` — everything learned from every video so far (Exodus, Jonah, Can God Die, Who Decides What's Evil). Skim it
+  before every new video and before every render.
+
+## 1. Workflow (in order)
+1. **Script** — ~6 short paragraphs, one idea each, 45–62 s, calm and credible, theologically precise, with sources. Owner approves.
+2. **Voiceover** — ElevenLabs voice `eVbXsk380msCd98VvvmQ`, model eleven_multilingual_v2 (`voiceover/make_voiceover.py`), or the
+   owner's upload. Check the uploaded audio is really this video's script (once it was the wrong video's VO).
+3. **Word timings** — `python3 tools/stt.py voice.mp3 src/data/<name>_words.json`. Then check speaking speed per sentence
+   (letters/s); a sentence far faster than the rest sounds glitchy → re-generate just that sentence (LESSONS: Voice).
+4. **Lip sync** — `tools/lipsync.sh public/<name>/voice.mp3 voiceover/scripts/<name>.txt src/data/<name>_mouth.json` → `viseme`.
+5. **Shot list** (`shotlist.yaml`): per shot id, start/end word, framing, angle, camera move + easing, transition, SFX, and per
+   character: `emotion` (a reference name below), `intensity`, `reason` (MANDATORY, from the narration line), `gaze`,
+   `gesture`, `speaking`. Run the **director pass** (§2.4) and show the owner the table.
+6. **Samples first** — stills of every scene (full-size face crops at every expression change) + a short sample clip; WAIT for
+   approval before the full render.
+7. **Draft render** → 2 fps contact sheet → automated QA (§7) → fix → final.
+8. **Audio last** — room tone + soft visible-action SFX, NO music unless asked; −14 LUFS, TP ≤ −1 dBTP; print the numbers.
+9. **Deliver** — `<topic>_v<N>.mp4` in /home/user (keep old versions), send with SendUserFile (never claim a file was sent
+   without calling it), commit + push. Then title / description with sources / 3–5 hashtags / pinned comment / thumbnail.
+10. **Every correction** from the owner → fix it AND add a dated rule to the CLAUDE.md Corrections log (and LESSONS.md here).
+
+**Save the owner's usage:** small changes = re-render only the changed frame range
+(`npx remotion render <Comp> out/seg.mp4 --frames=A-B --concurrency=4`), splice with ffmpeg trim+concat (`-an`, check the
+frame count matches), re-master. Check ideas on half-size stills (`node tools/stills.mjs <Comp> out/<newdir> f1,f2 0.5`)
+before rendering video. When a sample clip is needed, render exactly the segment that will be spliced, so it is reused.
+
+## 2. Acting — choosing and animating emotion
+### 2.1 Pick the emotion
+Read the line AND the line before. Characters react AFTER the cause (0.2–0.5 s). Set the scene mood first; characters match it
+unless the story needs contrast. Lowest intensity that reads on a phone. Default = neutral-attentive, never a frozen smile.
+Listeners react too (nods, eye contact, small brow moves).
+
+| Scene mood | Allowed | Forbidden unless the script says so |
+|---|---|---|
+| Grief / death / Holy Friday | sad, grief, prayerful, serene (Christ), ashamed | any smile, joy, smug |
+| Danger / storm / chase | worried, afraid, shocked, determined | smiles; serene except Christ/saint whose calm is the point |
+| Solemn teaching | neutral, serene, warm (light), curious, stern | joy, silly faces |
+| Revelation / miracle | awe, shocked, prayerful, joy (after the reveal) | boredom, smug |
+| Repentance / realization about God, sin, conscience | ashamed, sad, prayerful, realization, curious, wonder | joy, smug, open-mouthed delight |
+| Conflict / rebuke / sin shown | stern, angry (villain), disgust, worried | warm smile on the rebuker |
+| Joy / Pascha / healing | joy, warm, awe | sad, worried, stern |
+| Skeptic set-up | smug, confused, curious, stern | grief, terror |
+| Quiet ending / invitation | warm, serene, determined | shocked, angry |
+
+### 2.2 Expression names → rig (`expression=` / `expressions={[[t,'name'],…]}` on `<Person>`)
+The reference names ARE rig names now (added 2026-12-02, `FACES` in `src/characters/Person.tsx`):
+`neutral · serene · warm · joy · sad · grief · worried · afraid · shocked · angry · stern · disgust · smug · curious · confused ·
+ashamed · awe · prayerful · determined · realization` — plus older ones: `peaceful` (calm default), `gentle` (adult smile),
+`concern` (≈worried), `solemn`, `repose` (no-smile still face: Christ on the cross, the dead), `wonder` (sober wonder, closed
+level mouth), `relief`, `surprised`, `fear`, `thinking`, `smile`.
+- Lids carry expression in the storybook face: upper lid lowers (serene/smug/ashamed), closes into an arc (prayerful/grief, or
+  `eyesClosed`), lower lid pushes up into smiling eyes (warm/joy). Open mouths: round O (shocked/afraid/awe/realization),
+  open smile with teeth (joy), down-turned dome (grief).
+- Storybook mouths add a slight smile to everything → use `repose`/`wonder`/`stern` where any smile would be wrong.
+- **Holy/good characters:** inner brow ends never below level → never `angry`, `determined`, `serious`, `fear`, `smug`, `disgust`;
+  firmness = `stern` (level brows). Christ: serene / warm / stern / sorrowful; never goofy, toothy, grinning, confused, panicked
+  (joy = `warm`, never a laugh). Theotokos & saints: serene, warm, prayerful, sorrowful. Narrator monk: thoughtful and warm —
+  concerned on dark lines, firm on truths, inviting at the end. Villains/mockers may be angry/smug/disgusted, never graphic.
+- Pair `ashamed`/`sad` with `lookY` down, `awe`/`reachUp` moments with `lookY` up + `pitch`.
+
+### 2.3 Timing
+Expressions blend over the rig's ease (~0.9 s for `expressions` lists); shock fast, sadness slow. Never snap between opposite
+emotions without an in-between beat (realization, surprise, relief). Asymmetry only for smug/curious/confused. Real smiles
+include the eyes (`warm`, `joy`). Blinks: calm = slow and rare, anxiety = faster.
+
+### 2.4 Director pass (before every render) — flag and fix
+emotion not allowed for the mood · smile in grief/danger/repentance · reaction before its cause · gaze at nothing · gesture
+contradicting the line · non-speaking mouth moving · reverence violation. Print the flags, then the final table.
+
+## 3. Gestures → rig poses (`pose=` / `poses={[[t,'name'],…]}`; 'r' = the screen-right hand)
+| Reference gesture | Rig pose | Use when |
+|---|---|---|
+| Rest | `idle` | default; weight shift + breathing are automatic |
+| Explain (open palm) | `explain` (or `teach` with a book in the other hand, `talking`) | a point is made; peak on the stressed word |
+| Point / show | `pointing` | directing attention to something ON screen; look at it first |
+| Shrug | `shrug` (+ `concern`) | "who knows" / "just your opinion" — elbows out in a V, palms up, chest height |
+| Thinking | `thinkChin` | a question is posed |
+| Welcome | `welcome` | invitation, "come and see", ending call |
+| Orans | `orans` | liturgical prayer, praise |
+| Hands clasped | `praying` (avoid in wide shots — reads as crossed arms) | personal prayer, pleading |
+| Hand on heart | `handOnHeart` | sincerity, conscience, "I believe" |
+| Blessing + Gospel | `blessing` + `hold={{l: <GospelHeld/>}}` | Christ / bishop only |
+| Book at chest | `book` + `hold` | reading, carrying Scripture |
+| Raise lamp | `carry` + `hold={{r: lamp}}`; carried at the side: `ClayLampHeld` in the other hand | lighting the way |
+| Reach up to light | `reachUp` | longing for God |
+| Reach down to lift | `reachDown` (Anastasis: by the WRIST) | rescue, raising |
+| Head in hands | `headInHands` | grief, despair, shame |
+| Hands to cheeks | `handsToCheeks` | shock, horror |
+| Recoil | `recoil` (+ a slight `tilt` back) | fear |
+| Stop / warning | `stop` | rebuke, "do not" |
+| Triumph | `armsUp` | Resurrection joy |
+| Comfort | `comfort` (neighbour to screen-right) | consoling |
+| Also | `outstretch`, `cross`, `grief` (hand to cheek, icon), `scroll`, `writing`, `staff`, `baptize`, `spear`, `chop`, `reins`, `tambourine` | as named |
+Not yet in the rig: kneeling, cowering (need leg poses) — build once when a script needs them.
+Mechanics: eyes → head (2–4 f) → torso → arms; arcs; anticipation → action → overshoot → settle; hold ≥ 0.5 s with idle life on;
+speaker makes a beat gesture every 1.5–3 s peaking on the stressed syllable; only gestures the moment needs (someone looking up
+into the light keeps his arms relaxed). Arms: 2-bone IK, elbows down/back, shoulder ≤ 60° except `BIG_POSES`; never chicken-wing,
+T-pose, glued arms or floating props. Props always via `hold` (parented to the hand). Prayer rope only shows on a free, low left hand.
+Close-ups of hands: POV insert (forearms from the BOTTOM edge, 1.5–2 hand-lengths visible, `Sleeve` + `<Hand>`), never floating fists.
+
+## 4. Heads, eyes, angles (`references/03_head_angles.png`)
+Rig controls: `turn` (−1…1, face toward a side: features slide, far eye smaller), `pitch` (look up/down, head follows the eyes),
+`lookX`/`lookY` (eyes), `tilt` (degrees), `flip`, `back` (seen from behind). Rules: prefer 3/4 views; straight-front only for the
+narrator to camera and icon-like symmetric shots. Turn in stages over 6–10 frames, eyes first. Two people talking face each other
+in 3/4. Match eyelines across cuts; keep the 180° rule. Screen direction: toward God / the Church / progress = LEFT → RIGHT;
+fleeing/resisting = right → left. Known limit: `turn` slides features (not a true 3/4 head); the up/down eye-line arch isn't
+drawn — check faces at full size when using strong `turn`/`pitch`.
+
+## 5. Camera and transitions
+`Cam` (`src/components/Cam.tsx`): keys `{t, x, y, z, r, ease: 'cubic'|'expo'|'sine'}`, `shake`, `Layer depth` for parallax.
+Never static (2–4% drift); punch-ins 8–15% over 6–10 f on key words (expo); shake 6–15 f on impacts. Angle by meaning: low =
+power (Christ, saints teaching); high/overhead = smallness; dutch 5–12° = chaos; POV = immersion; CU/ECU = emotion and details.
+≥3 angle types and ≥4 framings per video; something changes every 1.5–3 s; no shot unchanged > 4 s. Hook: the most striking
+moving image + sound on frame 1. Ending: strong held payoff 1–1.5 s with sound. Callbacks use a new angle.
+Transitions: hard cut (default), match cut, whip pan with blur, 2–4 f light flash, smash to black, shatter (shards burst outward
+and fall, the NEXT shot shows through the gaps, all shards gone before the cut). Plain crossfades are banned.
+
+## 6. Backgrounds (`references/04_backgrounds.png`, recipes in ACTING_AND_ENVIRONMENTS.md Part 3)
+Recipe: 3-stop sky gradient + one light source with bloom → 4–6 depth layers, far = lighter/hazier toward the sky colour, near =
+darker, saturated, detailed → mist bands between far layers → one light direction (rim light on edges facing it, characters too)
+→ a dark foreground framing element in wide shots → parallax (`Layer depth`) → ambient motion in every layer → horizon at eye
+height, objects shrink toward it. Never empty voids; give every space PERSONALITY (small living details that fit it).
+Palettes (zenith → horizon → shadow): dawn `#2b3a67→#e9a27a→#1f2a44` · day `#5aa9e6→#eaf6fb→#3f5e3a` · golden hour
+`#f2a65a→#fbe7b8→#9a5a34` · sunset `#3d3b6e→#ffc98f→#1e3558` · night city `#1b1f3b→#e3906b→#151627` · storm
+`#2e3a46→#7d8b93→#141b22` · divine light: warm gold `#f6c85f` bloom, never a ring/disc at a holy figure's head.
+Existing pieces to reuse: `src/props/Scenery.tsx` (Hills, PalmTree, OliveTree, Rock, Bush, Birds, SandRipples, DustMotes…),
+`src/props/Nature.tsx` (Sky, Cloud, LightRays, Sea…), `src/props/Sea.tsx`, `Flood.tsx`, `src/jonah/*` (Ship, GreatFish, chains,
+Hades/cave), `src/moral/MoralBackgrounds.tsx` (`NightCityLife`, `CryptDetails`, `ScrollLibrary`, `ByzantineChurch`, `Cypress`,
+`ClayLampHeld`, `Sleeve`, `OverheadCodex`), `src/moral/MoralV2Scenes.tsx` (`Shade` hue-neutral darkness, `Glow` warm light
+BEHIND characters, `MonkCell`, `Candlestick`, `ColdStage`). Build missing biome modules ONCE and reuse (fBm/ridged ridgelines,
+Poisson scatter, tree/cloud/water/sky generators, interior perspective helper). Holy Land = limestone hills, olives, scrub (not
+Sahara dunes). Churches: Byzantine domes + THREE-BAR cross. Skin-hue protection: light changes brightness only.
+Background QA: ≥4 value-separated layers, haze toward the sky, one light direction, framing element, motion in every layer,
+feet on the ground at the right scale, low contrast behind faces, darker/clean behind captions.
+
+## 7. Captions, audio, QA
+Captions: `Captions` bold white ALL-CAPS Montserrat ExtraBold, black outline, spoken word yellow `#FFD93B`, max 3 words / 12
+letters, size 112 auto-shrink, top ≈ 430, 2–4 emphasis words, hard swap + 3-frame pop (no fades), never split a name, never on a
+face, safe zone (not bottom ~22%, right ~15%, top ~8%), exact to the VO; `scrim` on bright frames.
+Audio: no music by default; continuous room tone per space (300–500 ms crossfades, never digital silence); ~8–12 SFX/min only for
+VISIBLE actions, 10–14 dB under the VO, high-passed 120–150 Hz, ducked under speech; VO 2:1 compression + mild de-ess; fade out
+~1.5 s before the end. Pipeline (copy the moral versions per video and rename): `tools/sfx_<name>.py` → `tools/mix_moral2.py`
+→ `tools/master_moral2.sh` (hard-codes `public/moral/voice.mp3` and `out/moral2_*` — parameterise when copying).
+Automated QA on EVERY render: `python3 tools/qa_audio.py final.mp4` · `python3 tools/qa_video.py final.mp4` ·
+`npx --yes tsx tools/qa_pose.ts <scenes.tsx>` · `python3 tools/qa_lipsync.py <scenes.tsx>` · `python3 tools/qa_captions.py <Comp> <frames>`
+· 2 fps contact sheet · full-size face/hand crops · real-world logic check (LESSONS) · section-11 Orthodox rules (CLAUDE.md).
+
+## 8. Thumbnail and posting
+Signature thumbnail (`src/moral/MoralThumb.tsx`): dark background, ONE warm light (a lamp) lighting ONE big face (monk/saint/
+Christ) looking at the viewer, an honest question in Montserrat ExtraBold caps — lead-in white, KEY word huge in `#FFD93B` —
+small gold three-bar cross top-left; no arrows, red circles, shock faces; warm glow behind the face, neutral dark vignette; check
+it at feed size (~180 px wide). Posting text: honest title (the video's own opening question works well), description that
+retells the argument + sources (verse references, Father + work), 3–5 hashtags (#Shorts first), a pinned question comment;
+audience "not made for kids" for mature topics. Flag any citation you haven't verified.
