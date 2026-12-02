@@ -22,6 +22,14 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   fits in 4 GB, else CPU 12 threads). Update the NVIDIA driver (installed one is from 2023-03) before GPU renders.
 #   Cloud workspace = CPU only, 2 cores: fine for building/previews; 4K finals are slow there (~1 h+ per frame).
 #   BlenderMCP = "MCP for Blender" (github.com/ahujasid/blender-mcp, package `mcp-for-blender`; old `blender-mcp` still works).
+#   ✅ WORKING 2026-12-02 in cloud chats via the Claude DESKTOP EXTENSION `setup/mcp-for-blender-1.0.2.mcpb` (Settings →
+#   Extensions → Advanced settings → Install extension). Tools appear as mcp__remote-devices__MCP_for_Blender__* (look,
+#   get_scene_info, execute_blender_code, search_assets/import_asset for Poly Haven). Owner's Claude is the MICROSOFT STORE app:
+#   it ignores %APPDATA%\Claude\claude_desktop_config.json (its real file is LocalAppData\Packages\Claude_*\LocalCache\Roaming\
+#   Claude\...) and only loads local tools as Extensions; the launcher must RELAY stdin/stdout (inherited stdin closed at once).
+#   Debug log: setup/mcp_debug/launcher.log. In Blender press N → "MCP for Blender" tab → Connect. Telemetry OFF.
+#   `look` mode=viewport can return a blank image if Blender is behind other windows — use mode=angles/camera instead.
+#   Owner currently has Blender 5.3.0 installed (not the pinned 5.2 LTS) — recommend adding 5.2 LTS side by side.
 #   Shader cost switches (master_materials.py): AFA_AO_SAMPLES (6), AFA_BEVEL_SAMPLES (4), AFA_EDGE_NORMAL (0 = off).
 #   LIBRARY BUILT 2026-12-02: materials/master_materials.blend (44 presets on 23 masters), lighting/<10 rigs>.blend,
 #   cameras/camera_rigs.blend, props/<category>/*.blend, sets/lookdev_benchmark.blend. Rebuild: build_library.py.

@@ -142,3 +142,10 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   as an "unexplained light patch"). Probe odd pixels with a camera ray-cast before blaming the lighting.
 - Cloud CPU (2 cores): a 4K Cycles still ≈ 40–50 min at 40 samples. Review at 1080x1920 first; at 4K re-render only the
   changed region (`--border` + `paste_tile.py`) instead of the whole frame.
+
+## BlenderMCP on the owner's PC (2026-12-02)
+- The owner's Claude desktop app is the Microsoft Store version: it does NOT read %APPDATA%\Claude\claude_desktop_config.json
+  and only loads local MCP tools as Extensions (.mcpb). Use `setup/mcp-for-blender-1.0.2.mcpb`.
+- An extension launcher must relay stdin/stdout through pipes; passing stdio straight through ('inherit') made the server see
+  end-of-input and shut down ("Connection closed"). Always log the launcher (setup/mcp_debug/launcher.log) before guessing.
+- An interactive installer that is still waiting for an answer looks like "it didn't work" — read the terminal screenshot.
