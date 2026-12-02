@@ -8,6 +8,12 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 # head-angle/background references from the owner, reference-name → rig tables, and LESSONS.md from every video so far).
 # Load it for any new video or fix. Add every new owner correction there (LESSONS.md) as well as to the Corrections log below.
 
+# ★★ 3D STANDARD (owner, 2026-12-02): BEFORE ANY 3D WORK (Blender set, prop, material, light, camera, 3D render) READ IN FULL
+#   `BLENDER_PRO_PIPELINE.md` (repo root; copy in the skill's references/). It is the permanent standard and WINS over every
+#   other file on 3D. Also read INTERIORS_AND_3D.md, NATURE_MOTION.md and ACTING_AND_ENVIRONMENTS.md for the scene.
+#   Character style: 2D rig characters inside 3D sets (option A). A full-3D character test on one script is planned — not built yet.
+#   Blender LTS pinned: (to be recorded after the machine check, Part 0.1). Library: blender/library/, scripts: blender/scripts/.
+
 # ★ BEFORE building ANY interior, building, solid 3D object, water or wind scene, READ IN FULL (owner, 2026-12-02):
 #   `.claude/skills/apostolic-shorts/references/pack2/INTERIORS_AND_3D.md` (rooms/buildings in real 3D coordinates through ONE
 #   camera; Blender Path A or engine/camera.py Path B; sizes; 3-tone shading, contact shadows, thickness; church/cell/upper room/
