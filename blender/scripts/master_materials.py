@@ -23,6 +23,7 @@ tags, into library/materials/master_materials.blend.
 Procedural only (no image textures): stays sharp at any distance, so the texel-density rule (Part 1.6) is always met.
 """
 import math
+import os
 
 import bpy
 
@@ -304,14 +305,14 @@ def build_group(master, spec=None):
     color = mix_rgb(nt, (-450, 400), math_node(nt, (-550, 400), 'MINIMUM', var, 1.0), I('Base Color'), I('Color 2'))
 
     # grime in crevices (ambient occlusion)
-    ao = node(nt, 'ShaderNodeAmbientOcclusion', (-900, -500), samples=8, only_local=True)
+    ao = node(nt, 'ShaderNodeAmbientOcclusion', (-900, -500), samples=int(os.environ.get('AFA_AO_SAMPLES', 6)), only_local=True)
     ao.inputs['Distance'].default_value = 0.03
     grime = math_node(nt, (-650, -500), 'MULTIPLY', math_node(nt, (-750, -500), 'SUBTRACT', 1.0, ao.outputs['AO']), I('Grime Amount'))
     grime = math_node(nt, (-550, -500), 'MULTIPLY', grime, 1.6, clamp=True)
     color = mix_rgb(nt, (-250, 300), grime, color, I('Grime Color'))
 
     # wear on edges (bevel normal vs true normal)
-    bev = node(nt, 'ShaderNodeBevel', (-900, -800), samples=6)
+    bev = node(nt, 'ShaderNodeBevel', (-900, -800), samples=int(os.environ.get('AFA_BEVEL_SAMPLES', 4)))
     bev.inputs['Radius'].default_value = 0.004
     geo = node(nt, 'ShaderNodeNewGeometry', (-900, -1000))
     dot = node(nt, 'ShaderNodeVectorMath', (-700, -850), operation='DOT_PRODUCT')
@@ -349,9 +350,10 @@ def build_group(master, spec=None):
     link(nt, height, bump.inputs['Height'])
     link(nt, I('Normal Strength'), bump.inputs['Strength'])
     bump.inputs['Distance'].default_value = 0.002
-    bev2 = node(nt, 'ShaderNodeBevel', (-50, -700), samples=6)
-    bev2.inputs['Radius'].default_value = 0.0015
-    link(nt, bev2.outputs['Normal'], bump.inputs['Normal'])
+    if os.environ.get('AFA_EDGE_NORMAL', '0') == '1':      # off by default: geometry is bevelled (Part 1.3); saves ~30 % render time
+        bev2 = node(nt, 'ShaderNodeBevel', (-50, -700), samples=int(os.environ.get('AFA_BEVEL_SAMPLES', 4)))
+        bev2.inputs['Radius'].default_value = 0.0015
+        link(nt, bev2.outputs['Normal'], bump.inputs['Normal'])
 
     p = node(nt, 'ShaderNodeBsdfPrincipled', (450, 0), subsurface_method='RANDOM_WALK')
     link(nt, color, p.inputs['Base Color'])

@@ -342,6 +342,7 @@ def area_light(name, loc, target, energy, size, kelvin=5500, color=None, shape='
     o = bpy.data.objects.new(name, ld)
     (collection or bpy.context.scene.collection).objects.link(o)
     o.location = loc
+    o.visible_camera = False             # the light lights the scene; it is never seen as a panel in frame
     aim(o, target)
     return o
 
@@ -354,6 +355,7 @@ def point_light(name, loc, energy, radius=0.01, kelvin=1850, color=None, collect
     o = bpy.data.objects.new(name, ld)
     (collection or bpy.context.scene.collection).objects.link(o)
     o.location = loc
+    o.visible_camera = False
     return o
 
 
