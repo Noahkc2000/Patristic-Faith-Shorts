@@ -17,7 +17,7 @@ N = int(T * FPS)
 S = 2
 HY = 1060
 wind = WindField(base=0.32, direction_deg=0).add_gust(0.5, 0.95, 640, 260).add_gust(2.6, 1.15, 700, 300).add_gust(4.6, 0.9, 620, 240)
-olive = OliveTree(360, 1680, 600, seed=2, palette=('#4f6747', '#839b6e', '#c3cfb0'), trunk='#6a5440')
+olive = OliveTree(250, 1690, 520, seed=2, palette=('#4f6747', '#839b6e', '#c3cfb0'), trunk='#6a5440')
 cyp = Cypress(905, 1290, 330, seed=4)
 cyp2 = Cypress(960, 1300, 260, seed=5)
 grass = GrassField(620, y0=1470, y1=1980, height=(60, 150), seed=11, cols=('#5e7d3a', '#9cbc5c'), flowers=0.08)
