@@ -198,7 +198,9 @@ def gospel_book(coll_parent, loc=(0, 0, 0), rot_z=0.0):
     W, H, T = 0.232, 0.305, 0.072
     board = 0.0065
     inset = 0.004
-    velvet = mm.material('Fabric_Velvet_Red')
+    # oxblood leather with a visible grain and worn, lighter edges (velvet read as flat plastic at close range)
+    velvet = mm.material('Leather_Oxblood', **{'Pattern Scale': 260.0, 'Normal Strength': 0.35, 'Wear Amount': 0.75,
+                                              'Color Variation': 0.55, 'Roughness Min': 0.38, 'Roughness Max': 0.62})
     gold = mm.material('Metal_Gold')
     parts = []
     # page block with a slightly concave fore-edge (real books), gilt edges with fine page lines
@@ -213,8 +215,8 @@ def gospel_book(coll_parent, loc=(0, 0, 0), rot_z=0.0):
             v.co.x -= 0.0028 * (1 - (2 * v.co.y / (H - 2 * inset)) ** 2)            # concave fore-edge
     bm.to_mesh(me)
     bm.free()
-    mm.PRESETS.setdefault('Metal_GiltPageEdge', ('Metal', dict(base='#E7C25A', c2='#B9903A', var=0.4, rough=(0.22, 0.4),
-                                                        pattern='pages', scale=1800.0, bump=0.25, grime_c='#5A4214', grime=0.5)))
+    mm.PRESETS.setdefault('Metal_GiltPageEdge', ('Metal', dict(base='#EBC660', c2='#B48A36', var=0.45, rough=(0.28, 0.48),
+                                                        pattern='pages', scale=800.0, bump=0.45, grime_c='#6A4E1A', grime=0.35)))
     mat(pb, 'Metal_GiltPageEdge')
     parts.append(pb)
     # boards (front + back), velvet covered
@@ -329,10 +331,13 @@ def prosphora(coll_parent, loc=(0, 0, 0), rot_z=0.0, seal_png=None):
     c = new_coll('PROP_prosphora', coll_parent)
     R1, H1 = 0.0625, 0.034
     R2, H2 = 0.052, 0.030
-    crust = mm.material('Bread_Crust', **{'Base Color': pt.hex_lin('#D9AE70'), 'Color 2': pt.hex_lin('#A9773E'), 'Color Variation': 0.7,
-                                          'Dust Amount': 0.3, 'Dust Color': pt.hex_lin('#F1E8D6'), 'Grime Amount': 0.15, 'Normal Strength': 0.45})
-    side = mm.material('Bread_Crust', **{'Base Color': pt.hex_lin('#E4C48A'), 'Color 2': pt.hex_lin('#C2965A'), 'Color Variation': 0.65,
-                                         'Grime Amount': 0.2, 'Normal Strength': 0.45})
+    # crust: pores ~1-2 mm (Pattern Scale 600), golden-brown blotches, flour on the top
+    crust = mm.material('Bread_Crust', **{'Base Color': pt.hex_lin('#D8A869'), 'Color 2': pt.hex_lin('#9A6430'), 'Color Variation': 0.8,
+                                          'Dust Amount': 0.4, 'Dust Color': pt.hex_lin('#F3ECDD'), 'Grime Amount': 0.12,
+                                          'Normal Strength': 0.6, 'Pattern Scale': 600.0})
+    side = mm.material('Bread_Crust', **{'Base Color': pt.hex_lin('#E6C690'), 'Color 2': pt.hex_lin('#B98A50'), 'Color Variation': 0.75,
+                                         'Grime Amount': 0.15, 'Normal Strength': 0.6, 'Pattern Scale': 600.0, 'Dust Amount': 0.15,
+                                         'Dust Color': pt.hex_lin('#F3ECDD')})
 
     def loaf(name, R, H, z0, n_top=170, flat_top=0.8, belly=0.10):
         """Profile = flat bottom -> round bulging side -> soft shoulder -> almost flat domed top (one continuous curve)."""
@@ -472,7 +477,7 @@ def candle_with_stick(coll_parent, loc=(0, 0, 0), candle_h=0.15, seed=3):
     blue.location = (0.0004, 0, top + 0.0040)
     blue.data.materials.append(mm.emissive_material('M_FlameBlue', '#3A5BFF', 0.6))
     blue.visible_shadow = False
-    light = pt.point_light('candle_light', (0.0005, 0, top + 0.016), 0.9, radius=0.0045, kelvin=1850, collection=c)
+    light = pt.point_light('candle_light', (0.0005, 0, top + 0.016), 0.9, radius=0.0045, kelvin=1950, collection=c)
     root = bpy.data.objects.new('beeswax_candle', None)
     c.objects.link(root)
     for o in c.objects:
@@ -523,7 +528,7 @@ def lampada(coll_parent, loc=(0, 0, 0)):
     flame.location = (0, 0, zf + 0.0055)
     flame.data.materials.append(mm.flame_material())
     flame.visible_shadow = False
-    l_in = pt.point_light('lampada_glow', (0, 0, zf + 0.010), 0.6, radius=0.006, color=pt.hex_lin('#FF3A22')[:3], collection=c)
+    l_in = pt.point_light('lampada_glow', (0, 0, zf + 0.010), 0.4, radius=0.006, color=pt.hex_lin('#FF3A22')[:3], collection=c)
     l_up = pt.point_light('lampada_up', (0, 0, z0 + 0.075), 0.25, radius=0.004, kelvin=1900, collection=c)
     root = bpy.data.objects.new('lampada', None)
     c.objects.link(root)
@@ -642,7 +647,7 @@ def olives_bowl(coll_parent, loc=(0, 0, 0), seed=11, sprig_loc=(0.09, -0.02, 0),
     prof = [(0, 0.0045), (0.024, 0.0045), (0.025, 0.0), (0.028, 0.0), (0.030, 0.006), (0.044, 0.016), (0.054, 0.031), (R, 0.042),
             (R - 0.0012, 0.0445), (R - 0.0035, 0.0425), (0.050, 0.031), (0.040, 0.019), (0.026, 0.0115), (0, 0.0105)]
     bowl = lathe('olive_bowl', prof, 256, c)
-    bowl.data.materials.append(mm.material('Ceramic_Glazed_Blue'))
+    bowl.data.materials.append(mm.material('Clay_Terracotta', **{'Pattern Scale': 300.0}))   # light enough that dark olives read
     def inner_z(r):                                                      # bowl inner surface height at radius r
         pts = [(0, 0.0105), (0.026, 0.0115), (0.040, 0.019), (0.050, 0.031), (R - 0.0035, 0.0425)]
         for (r0, z0), (r1, z1) in zip(pts, pts[1:]):

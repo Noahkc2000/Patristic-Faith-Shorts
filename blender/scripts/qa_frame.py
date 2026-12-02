@@ -16,11 +16,27 @@ from PIL import Image, ImageFilter
 
 
 def load(path):
-    im = Image.open(path)
-    if im.mode in ('I;16', 'I;16B', 'I'):
-        a = np.asarray(im).astype(np.float32) / 65535.0
-        im = Image.fromarray((a * 255).clip(0, 255).astype(np.uint8))
-    return im.convert('RGB')
+    """Read 8- or 16-bit PNGs correctly (Pillow truncates 16-bit RGB, which shows fake banding). 16-bit -> 8-bit with a
+    tiny dither so smooth gradients stay smooth."""
+    try:
+        import cv2
+        a = cv2.imread(str(path), cv2.IMREAD_UNCHANGED)
+        if a is not None:
+            a = a[..., :3][..., ::-1]
+            if a.dtype == np.uint16:
+                f = a.astype(np.float32) / 257.0
+                f += np.random.default_rng(0).uniform(-0.5, 0.5, f.shape).astype(np.float32)
+                a = np.clip(np.round(f), 0, 255).astype(np.uint8)
+            return Image.fromarray(a, 'RGB')
+    except ImportError:
+        pass
+    return Image.open(path).convert('RGB')
+
+
+def to8(src, dst):
+    """Save an 8-bit sRGB copy of a 16-bit render (for review / sharing)."""
+    load(src).save(dst)
+    return dst
 
 
 def noise_and_sharpness(crop):

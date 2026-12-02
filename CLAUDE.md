@@ -12,7 +12,17 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   `BLENDER_PRO_PIPELINE.md` (repo root; copy in the skill's references/). It is the permanent standard and WINS over every
 #   other file on 3D. Also read INTERIORS_AND_3D.md, NATURE_MOTION.md and ACTING_AND_ENVIRONMENTS.md for the scene.
 #   Character style: 2D rig characters inside 3D sets (option A). A full-3D character test on one script is planned — not built yet.
-#   Blender LTS pinned: (to be recorded after the machine check, Part 0.1). Library: blender/library/, scripts: blender/scripts/.
+#   Blender LTS PINNED: **Blender 5.2 LTS** (5.2.5; supported to July 2028). Owner PC: setup/install_blender.ps1 (portable,
+#   %LOCALAPPDATA%\Programs\Blender Foundation\Blender 5.2). Cloud: `pip install --break-system-packages bpy==5.2.5`
+#   (Cycles needs `addon_utils.enable('cycles')` — pro_tools does it). Library: blender/library/, scripts: blender/scripts/.
+#   MACHINE (Part 0.1, 2026-12-02, setup/machine_report.txt): Win 11, i7-8750H 6c/12t, 16 GB RAM, GTX 1050 Ti Max-Q 4 GB VRAM
+#   (+ Intel UHD 630), 117 GB free on C:. Project folder is inside OneDrive: keep blender/renders/ out of sync if it fills up.
+#   RENDERER: weak GPU (4 GB, no RT cores) → **EEVEE is the main renderer for animated shots**; **Cycles for stills, backgrounds
+#   rendered once behind a static camera (Part 8), hero close-ups and the lookdev benchmark** (GPU via CUDA/OptiX when the scene
+#   fits in 4 GB, else CPU 12 threads). Update the NVIDIA driver (installed one is from 2023-03) before GPU renders.
+#   Cloud workspace = CPU only, 2 cores: fine for building/previews; 4K finals are slow there (~1 h+ per frame).
+#   BlenderMCP = "MCP for Blender" (github.com/ahujasid/blender-mcp, package `mcp-for-blender`; old `blender-mcp` still works).
+#   Shader cost switches (master_materials.py): AFA_AO_SAMPLES (6), AFA_BEVEL_SAMPLES (4), AFA_EDGE_NORMAL (0 = off).
 
 # ★ BEFORE building ANY interior, building, solid 3D object, water or wind scene, READ IN FULL (owner, 2026-12-02):
 #   `.claude/skills/apostolic-shorts/references/pack2/INTERIORS_AND_3D.md` (rooms/buildings in real 3D coordinates through ONE

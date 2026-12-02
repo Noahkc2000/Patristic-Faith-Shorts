@@ -95,7 +95,7 @@ PRESETS = {
     'Paper_Parchment':      ('Paper', dict(base='#E9DCBC', c2='#CDB98E', var=0.5, grime_c='#7A6440', grime=0.5)),
     'Paper_PageEdge':       ('Paper', dict(base='#EFE3C8', c2='#D9C79E', var=0.35, pattern='pages', scale=1800.0, bump=0.35, grime_c='#8A7448', grime=0.45)),
     # light / wax
-    'Wax_Beeswax':          ('Wax', dict(base='#D9A23E', c2='#B97C25', var=0.35, rough=(0.36, 0.50), sss_r=(1.0, 0.72, 0.35), sss_s=0.006)),
+    'Wax_Beeswax':          ('Wax', dict(base='#C98E2E', c2='#A86E1E', var=0.35, rough=(0.36, 0.50), sss_r=(1.0, 0.72, 0.35), sss_s=0.006)),
     # food (SSS essential)
     'Bread_Crust':          ('Bread_SSS', dict(base='#C98F4E', c2='#9A6232', var=0.55, rough=(0.50, 0.72), sss=0.35, sss_r=(1.0, 0.6, 0.35), sss_s=0.004, dust=0.0)),
     'Bread_Crumb':          ('Bread_SSS', dict(base='#EED9AE', c2='#D9BF8A', var=0.35, rough=(0.55, 0.75), sss=0.7, sss_r=(1.0, 0.75, 0.5), sss_s=0.006)),

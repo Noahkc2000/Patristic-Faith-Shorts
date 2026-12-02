@@ -77,7 +77,8 @@ def window_wall():
         bpy.data.objects.remove(cutter)
     pt.apply_pro_bevel(w, width=0.012, segments=3, angle_deg=40)          # plaster edges are rounded, never knife-sharp
     w.data.materials.clear()
-    w.data.materials.append(mm.material('Plaster_Whitewash', **{'Grime Amount': 0.75, 'Dust Amount': 0.15, 'Pattern Scale': 2.5}))
+    w.data.materials.append(mm.material('Plaster_Whitewash', **{'Grime Amount': 0.75, 'Dust Amount': 0.15, 'Pattern Scale': 2.5,
+                                                                'Normal Strength': 0.3, 'Color Variation': 0.55}))
     return w
 
 
@@ -96,11 +97,31 @@ rnd = random.Random(4)
 for ix in range(8):                                                      # limestone flagstones, each slightly different
     for iy in range(6):
         w, d = 0.52 + rnd.uniform(-0.04, 0.04), 0.47 + rnd.uniform(-0.04, 0.04)
-        f = ph.box(f'flag_{ix}_{iy}', (w - 0.012, d - 0.012, 0.06), (-0.45 + ix * 0.5 + w / 2 - 0.25 + rnd.uniform(-0.01, 0.01),
+        f = ph.box(f'flag_{ix}_{iy}', (w - 0.006, d - 0.006, 0.06), (-0.45 + ix * 0.5 + w / 2 - 0.25 + rnd.uniform(-0.01, 0.01),
                    -1.3 + iy * 0.5 + 0.25, -0.03 + rnd.uniform(-0.002, 0.002)), room, bevel=0.01, rot=(0, 0, rnd.uniform(-0.02, 0.02)))
         ph.mat(f, 'Stone_Limestone', **{'Pattern Scale': 5.0 + rnd.random(), 'Base Color': pt.hex_lin('#A89C84'), 'Color 2': pt.hex_lin('#8C7F68')})
 grout = ph.box('floor_grout', (4.2, 3.0, 0.05), (1.5, 0, -0.04), room, bevel=False)
-ph.mat(grout, 'Soil_Earth', **{'Base Color': pt.hex_lin('#4A4034')})
+ph.mat(grout, 'Soil_Earth', **{'Base Color': pt.hex_lin('#6E6252'), 'Color 2': pt.hex_lin('#5A4E40')})
+grout.location.z = -0.034                      # top just below the flagstones: joints read as shallow, not black
+
+# a small wall shelf (personality, Part 4.1 set dressing): two codices and a clay jug
+shelf_y, shelf_z = 0.70, 1.62
+shelf = ph.box('wall_shelf', (0.20, 0.48, 0.03), (WALL_X + 0.10, shelf_y, shelf_z), room, bevel=0.003)
+ph.mat(shelf, 'Wood_Raw_Oak', **{'Base Color': pt.hex_lin('#5E4228')})
+for k, yy in enumerate((shelf_y - 0.06, shelf_y + 0.06)):
+    br = ph.box(f'shelf_bracket_{k * 2}', (0.16, 0.025, 0.12), (WALL_X + 0.08, yy + (-0.15 if k == 0 else 0.15), shelf_z - 0.075), room, bevel=0.003)
+    ph.mat(br, 'Wood_Raw_Oak', **{'Base Color': pt.hex_lin('#4E3620')})
+for k, (dy, h, th, col) in enumerate([(-0.16, 0.22, 0.05, '#4A2A1A'), (-0.105, 0.19, 0.045, '#5C1E18')]):
+    cv = ph.box(f'shelf_codex_{k}', (0.15, th, h), (WALL_X + 0.09, shelf_y + dy, shelf_z + 0.015 + h / 2), room, bevel=0.0025,
+                rot=(0.0, 0.0, 0.0) if k == 0 else (math.radians(-6), 0, 0))
+    ph.mat(cv, 'Leather_Brown', **{'Base Color': pt.hex_lin(col), 'Pattern Scale': 200.0, 'Wear Amount': 0.7})
+jug = ph.lathe('shelf_jug', [(0, 0), (0.035, 0), (0.05, 0.03), (0.055, 0.07), (0.045, 0.11), (0.022, 0.135), (0.02, 0.16),
+                             (0.027, 0.17), (0.025, 0.175), (0.016, 0.168), (0, 0.168)], 128, room)
+jug.location = (WALL_X + 0.10, shelf_y + 0.10, shelf_z + 0.015)
+ph.mat(jug, 'Clay_Terracotta', **{'Pattern Scale': 300.0})
+handle = ph.curve_obj('shelf_jug_handle', [(WALL_X + 0.10, shelf_y + 0.152, shelf_z + 0.17), (WALL_X + 0.10, shelf_y + 0.19, shelf_z + 0.15),
+                                           (WALL_X + 0.10, shelf_y + 0.185, shelf_z + 0.09), (WALL_X + 0.10, shelf_y + 0.152, shelf_z + 0.07)],
+                      0.0065, room, res=12, material=mm.material('Clay_Terracotta', **{'Pattern Scale': 300.0}))
 
 # open wooden shutters folded flat against the inner wall either side of the window, iron hinges
 for sy in (-1, 1):
@@ -140,35 +161,115 @@ skyp.data.materials.append(sky)
 skyp.visible_shadow = False
 
 
-def hills(name, x, base_col, height, rough, seed, emit):
+def haze_material(name, top_hex, bottom_hex, emit, mottle=0.15):
+    """Hill layer colour: lighter and hazier along the ridge, darker toward the foot, with soft mottling (never one flat fill)."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    t = m.node_tree
+    t.nodes.clear()
+    tc = pt.node(t, 'ShaderNodeTexCoord', (-900, 0))
+    sp = pt.node(t, 'ShaderNodeSeparateXYZ', (-700, 0))
+    pt.link(t, tc.outputs['Object'], sp.inputs[0])
+    mr = pt.node(t, 'ShaderNodeMapRange', (-500, 0))
+    pt.link(t, sp.outputs['Z'], mr.inputs['Value'])
+    mr.inputs['From Min'].default_value = -1.0
+    mr.inputs['From Max'].default_value = 3.0
+    nz = pt.node(t, 'ShaderNodeTexNoise', (-700, -250))
+    pt.link(t, tc.outputs['Object'], nz.inputs['Vector'])
+    nz.inputs['Scale'].default_value = 0.6
+    nz.inputs['Detail'].default_value = 6.0
+    f = pt.math_node(t, (-300, 0), 'ADD', mr.outputs['Result'], pt.math_node(t, (-450, -250), 'MULTIPLY', nz.outputs['Fac'], mottle))
+    col = pt.mix_rgb(t, (-100, 0), f, pt.hex_lin(bottom_hex), pt.hex_lin(top_hex))
+    em = pt.node(t, 'ShaderNodeEmission', (100, 0))
+    pt.link(t, col, em.inputs['Color'])
+    em.inputs['Strength'].default_value = emit
+    o = pt.node(t, 'ShaderNodeOutputMaterial', (300, 0))
+    pt.link(t, em.outputs[0], o.inputs['Surface'])
+    return m
+
+
+def ridge(y, height, rough, phase):
+    return height * (0.7 + 0.18 * math.sin(y * 0.21 + phase[0]) + 0.1 * math.sin(y * 0.55 + phase[1]) + rough * math.sin(y * 1.7 + phase[2]))
+
+
+def hills(name, x, top_hex, bottom_hex, height, rough, seed, emit):
     rnd = random.Random(seed)
     bm = bmesh.new()
-    n = 160
+    n = 240
     top, bot = [], []
     phase = [rnd.uniform(0, 6) for _ in range(4)]
     for i in range(n + 1):
         y = -30 + 60 * i / n
-        h = height * (0.7 + 0.18 * math.sin(y * 0.21 + phase[0]) + 0.1 * math.sin(y * 0.55 + phase[1]) + rough * math.sin(y * 1.7 + phase[2]))
-        top.append(bm.verts.new((x, y, h)))
+        top.append(bm.verts.new((x, y, ridge(y, height, rough, phase))))
         bot.append(bm.verts.new((x, y, -6)))
     for i in range(n):
         bm.faces.new((bot[i], bot[i + 1], top[i + 1], top[i]))
     o = ph.mesh_obj(name, bm, outside)
-    m = mm.emissive_material(f'M_{name}', base_col, emit)
-    o.data.materials.append(m)
+    o.data.materials.append(haze_material(f'M_{name}', top_hex, bottom_hex, emit))
     o.visible_shadow = False
-    return o
+    return o, phase
 
 
-hills('hills_far', -30, '#A88296', 3.4, 0.05, 1, 0.75)                  # far = lighter, toward the sky colour (haze)
-hills('hills_mid', -16, '#76648A', 1.7, 0.06, 2, 0.65)
-hills('hills_near', -8, '#4A4062', 1.0, 0.04, 3, 0.55)
-cyp = mm.emissive_material('M_cypress', '#24222E', 0.35)
+_, ph_far = hills('hills_far', -30, '#C4A0B0', '#9C7E98', 3.4, 0.05, 1, 0.75)       # far = lightest, closest to the sky (haze)
+_, ph_mid = hills('hills_mid', -16, '#8E7AA0', '#5E5078', 1.7, 0.06, 2, 0.7)
+_, ph_near = hills('hills_near', -8, '#5E5278', '#2E2A42', 1.0, 0.04, 3, 0.65)
+# mist band between the far and mid hills
+mist = ph.box('mist_band', (0.05, 60, 0.9), (-20, 0, 1.25), outside, bevel=False)
+mist_m = bpy.data.materials.new('M_mist')
+mist_m.use_nodes = True
+mt = mist_m.node_tree
+mt.nodes.clear()
+tcm = pt.node(mt, 'ShaderNodeTexCoord', (-600, 0))
+sxm = pt.node(mt, 'ShaderNodeSeparateXYZ', (-450, 0))
+pt.link(mt, tcm.outputs['Generated'], sxm.inputs[0])
+fade = pt.math_node(mt, (-300, 0), 'SINE', pt.math_node(mt, (-380, 0), 'MULTIPLY', sxm.outputs['Z'], math.pi))
+emm = pt.node(mt, 'ShaderNodeEmission', (-150, 100))
+emm.inputs['Color'].default_value = pt.hex_lin('#D8A8B0')
+emm.inputs['Strength'].default_value = 0.8
+trm = pt.node(mt, 'ShaderNodeBsdfTransparent', (-150, -100))
+mxm = pt.node(mt, 'ShaderNodeMixShader', (50, 0))
+pt.link(mt, pt.math_node(mt, (-150, -250), 'MULTIPLY', fade, 0.35), mxm.inputs['Fac'])
+pt.link(mt, trm.outputs[0], mxm.inputs[1])
+pt.link(mt, emm.outputs[0], mxm.inputs[2])
+om = pt.node(mt, 'ShaderNodeOutputMaterial', (250, 0))
+pt.link(mt, mxm.outputs[0], om.inputs['Surface'])
+mist.data.materials.append(mist_m)
+mist.visible_shadow = False
+# olive-tree silhouettes along the near ridge, cypresses, and a few lit windows of a far village (personality)
+tree_m = mm.emissive_material('M_tree_sil', '#2A2638', 0.45)
+cyp = mm.emissive_material('M_cypress', '#24222E', 0.4)
+rt = random.Random(9)
+for i in range(22):                                                     # olive trees: a trunk + 3-5 irregular clumps each
+    y = rt.uniform(-7, 7)
+    zr = ridge(y, 1.0, 0.04, ph_near)
+    s_ = rt.uniform(0.45, 0.8)
+    tr = ph.box(f'olive_trunk_sil_{i}', (0.05, 0.07 * s_, 0.45 * s_), (-7.6, y, zr - 0.15 + 0.2 * s_), outside, bevel=False, rot=(rt.uniform(-0.2, 0.2), 0, 0))
+    tr.data.materials.append(tree_m)
+    tr.visible_shadow = False
+    for k in range(rt.randint(3, 5)):
+        bmc = bmesh.new()
+        bmesh.ops.create_icosphere(bmc, subdivisions=2, radius=1.0)
+        for v in bmc.verts:
+            v.co *= 1 + rt.uniform(-0.18, 0.18)
+        cl = ph.mesh_obj(f'olive_clump_sil_{i}_{k}', bmc, outside)
+        r = s_ * rt.uniform(0.18, 0.3)
+        cl.scale = (r * 0.7, r * rt.uniform(1.0, 1.5), r * 0.75)
+        cl.location = (-7.62, y + rt.uniform(-0.3, 0.3) * s_, zr - 0.15 + s_ * rt.uniform(0.5, 0.8))
+        cl.data.materials.append(tree_m)
+        cl.visible_shadow = False
 for i, (y, h) in enumerate([(-1.6, 1.9), (-1.15, 1.45), (2.2, 1.7)]):
-    c = ph.lathe(f'cypress_{i}', [(0, 0), (0.26, 0.2), (0.3, h * 0.35), (0.22, h * 0.7), (0.08, h * 0.95), (0, h)], 32, outside)
+    prof = [(0, 0)] + [(0.30 * math.sin(math.pi * (k / 16) ** 0.8) * (1 - 0.55 * k / 16), h * k / 16) for k in range(1, 16)] + [(0, h)]
+    c = ph.lathe(f'cypress_{i}', prof, 48, outside)
     c.location = (-7.2, y, 0.55)
     c.data.materials.append(cyp)
     c.visible_shadow = False
+lit = mm.emissive_material('M_village_window', '#FFB860', 25.0)
+for i in range(9):
+    y = rt.uniform(-3.5, 2.5)
+    zr = ridge(y, 1.7, 0.06, ph_mid)
+    win = ph.box(f'village_window_{i}', (0.05, 0.05, 0.06), (-15.9, y, zr - rt.uniform(0.25, 0.7)), outside, bevel=False)
+    win.data.materials.append(lit)
+    win.visible_shadow = False
 star = ph.lathe('evening_star', [(0, -0.03), (0.03, 0), (0, 0.03)], 16, outside)
 star.location = (-40, 3.2, 10.5)
 star.data.materials.append(mm.emissive_material('M_star', '#FFF4D8', 40.0))
@@ -196,7 +297,10 @@ lights = ph.new_coll('LIGHTS', root)
 # horizon strip; both seen by the room only through the opening
 pt.area_light('DuskSky', (-2.6, 0.0, 2.3), (0.0, 0.0, 0.85), 520, 2.6, color=pt.hex_lin('#7E98D0')[:3], size_y=2.6, collection=lights)
 pt.area_light('HorizonGlow', (-3.2, 0.0, 1.15), (0.0, 0.0, 0.85), 140, 3.2, color=pt.hex_lin('#F0A060')[:3], size_y=0.6, collection=lights)
-pt.area_light('CandleBounce', (2.6, -0.2, 1.3), (0, 0, TABLE_Z), 3.0, 1.5, kelvin=3000, collection=lights)    # faint warm bounce behind camera
+# the candle-lit wall behind the camera: a big, dim warm panel. It fills the front of the props (Part 5.3) and gives the gilt
+# and brass something warm to reflect (Part 2.4: metal needs an environment)
+bounce = pt.area_light('CandleBounce', (2.4, -0.15, 1.25), (0, 0, TABLE_Z), 7.0, 2.6, kelvin=3000, size_y=1.8, collection=lights)
+bounce.data.spread = math.radians(28)          # aimed at the table only: the walls keep their dark corners
 w = bpy.data.worlds.new('W_dusk_interior')
 w.use_nodes = True
 w.node_tree.nodes['Background'].inputs['Color'].default_value = pt.hex_lin('#151A2A')
