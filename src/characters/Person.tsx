@@ -1189,7 +1189,7 @@ export const Person: React.FC<PersonProps> = ({
         </g>
         {arm(armL, SL, -1)}
         {arm(armR, SR, 1)}
-        {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : prayerRope(armL.H))}
+        {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!back && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}

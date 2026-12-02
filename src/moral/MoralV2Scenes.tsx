@@ -6,7 +6,7 @@ import {Cam, CamKey, Layer} from '../components/Cam';
 import {LightRays, uidOf} from '../props/Nature';
 import {Codex} from '../props/Objects';
 import {DustMotes} from '../props/Scenery';
-import {CryptDetails, NightCityLife, ScrollLibrary} from './MoralBackgrounds';
+import {ByzantineChurch, ClayLampHeld, CryptDetails, Cypress, NightCityLife, OverheadCodex, ScrollLibrary, Sleeve} from './MoralBackgrounds';
 import {Hand, Person} from '../characters/Person';
 import {BASIL, CHRIST, CHRYSOSTOM, MONK} from '../characters/cast';
 import mouthJson from '../data/moral_mouth.json';
@@ -620,50 +620,101 @@ export const S16: React.FC<ShotProps> = ({t, T}) => {
   );
 };
 
-/* ======================= 17. High angle: the monk closes the book ======================= */
+/* ======================= 17. Overhead insert: the monk's own hands close the book ======================= */
+// His black sleeves reach in from the top of frame (he sits across the table), so both hands are clearly his. The right hand slides off
+// the right page to hold the book's edge; the left hand takes the cover's edge and carries it over the spine; then it settles on the cover.
 export const S17: React.FC<ShotProps> = ({t, T}) => {
   const id = uidOf();
-  const close = ramp(t, T.exists - 0.35, T.exists + 0.12, (x) => x * x);
-  const keys: CamKey[] = [{t: T.real, x: 540, y: 1180, z: 1.05}, {t: T.exists, x: 540, y: 1210, z: 1.13, ease: 'sine'}, {t: T.whether2, z: 1.16, ease: 'sine'}];
+  const eio = (x: number) => x * x * (3 - 2 * x);
+  const slide = ramp(t, T.exists - 1.0, T.exists - 0.62, eio);
+  const close = ramp(t, T.exists - 0.55, T.exists + 0.06, eio);
+  const settle = ramp(t, T.exists + 0.12, T.exists + 0.6, eio);
+  const cover = Math.cos((1 - close) * Math.PI);
+  const BX = 540, BY = 1200, S = 0.95, W = 330 * S;
+  const lift = Math.sin(close * Math.PI);
+  const breathe = Math.sin(t * 1.8) * 3;
+  // screen-left hand (on the leaf): rests on the left page, then rides the cover's outer edge, then settles on the shut cover
+  const aOpen: [number, number] = [BX - 0.58 * W, BY - 120 + breathe];
+  const aEdge: [number, number] = [BX + cover * 0.9 * W, BY - 110 - 40 * lift];
+  const aRest: [number, number] = [BX + 0.38 * W, BY - 70 + breathe];
+  const A: [number, number] = close <= 0 ? aOpen : settle > 0 ? [lin(aEdge[0], aRest[0], settle), lin(aEdge[1], aRest[1], settle)]
+    : [lin(aOpen[0], aEdge[0], Math.min(1, close * 6)), lin(aOpen[1], aEdge[1], Math.min(1, close * 6))];
+  const aScale = 2.4 * (1 + 0.15 * lift);
+  // screen-right hand: rests on the right page, slides to hold the right edge before the cover lands
+  const B: [number, number] = [lin(BX + 0.5 * W, BX + 1.0 * W, slide), lin(BY - 100, BY - 40, slide) - breathe];
+  const fromA: [number, number] = [255, 470], fromB: [number, number] = [830, 470];
+  const ang = (f: [number, number], h: [number, number]) => (Math.atan2(h[1] - f[1], h[0] - f[0]) * 180) / Math.PI;
+  const wrist = (f: [number, number], h: [number, number]): [number, number] => {
+    const dx = h[0] - f[0], dy = h[1] - f[1], l = Math.hypot(dx, dy);
+    return [h[0] - (dx / l) * 18, h[1] - (dy / l) * 18];
+  };
+  const keys: CamKey[] = [{t: T.real, x: 540, y: 1040, z: 1.0, r: -2}, {t: T.exists - 0.4, x: 560, y: 1050, z: 1.05, r: -1, ease: 'sine'}, {t: T.exists + 0.6, x: 640, y: 1080, z: 1.1, r: 0, ease: 'cubic'}, {t: T.whether2, x: 650, y: 1085, z: 1.12, ease: 'sine'}];
   return (
-    <Cam t={t} keys={keys} shake={[[T.exists + 0.12, 4, 0.2]]}>
-      <defs><linearGradient id={`${id}f`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1E1610" /><stop offset="1" stopColor="#3A281A" /></linearGradient></defs>
-      <rect x={-300} y={-300} width={1680} height={2600} fill={`url(#${id}f)`} />
-      {/* seen from above: the floor stones, the monk lower in frame looking down, the big table top in front */}
-      <Layer depth={0.6}>{Array.from({length: 12}).map((_, i) => <path key={i} d={`M -300 ${300 + i * 90} L 1380 ${280 + i * 90}`} stroke="#14100A" strokeWidth={4} opacity={0.6} />)}</Layer>
-      <Glow x={LAMPADA.x} y={700} r={700} />
-      <Person look={MONK} x={540} y={1500} scale={0.95} t={t} seed={21} hideBelow viseme={lip(t, T, 'narrator')} lookY={lin(0.8, 0.1, ramp(t, T.exists + 0.1, T.exists + 0.5))} pitch={lin(0.6, 0.1, ramp(t, T.exists + 0.1, T.exists + 0.5))}
-        expressions={[[-1, 'solemn'], [T.exists + 0.2, 'peaceful']]} poses={[[-1, 'hold']]} />
-      <path d="M -100 1380 L 1180 1380 L 1380 2300 L -300 2300 Z" fill="#5A3A22" stroke={INK} strokeWidth={8} />
-      {Array.from({length: 7}).map((_, i) => <path key={i} d={`M ${-60 + i * 190} 1400 L ${-200 + i * 230} 2300`} stroke="#4A2E1A" strokeWidth={4} />)}
-      <g transform="translate(540 1650) scale(1 0.62)"><BookTop x={0} y={0} s={0.8} open={1 - close} glow={0} t={t} /></g>
-      {[-1, 1].map((sd) => <Hand key={sd} x={540 + sd * 250} y={1700} ang={-90 + sd * 10} side={sd as 1 | -1} kind="grip" skin={MONK.skin} shade={MONK.skinShade} s={1.3} />)}
-      <Shade lights={[{x: LAMPADA.x, y: 700, r: 1300}]} dark={0.5} />
+    <Cam t={t} keys={keys} shake={[[T.exists + 0.08, 4, 0.2]]}>
+      <defs><linearGradient id={`${id}t`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#6A4428" /><stop offset="1" stopColor="#3A2414" /></linearGradient></defs>
+      {/* the wooden table, seen from above: planks with grain */}
+      <rect x={-300} y={-300} width={1680} height={2600} fill={`url(#${id}t)`} />
+      {Array.from({length: 9}).map((_, i) => <line key={i} x1={-300 + i * 230} y1={-300} x2={-420 + i * 230} y2={2300} stroke="#2A180C" strokeWidth={6} opacity={0.7} />)}
+      {Array.from({length: 30}).map((_, i) => <path key={i} d={`M ${-260 + (i % 9) * 230 + random(`gx${i}`) * 120} ${random(`gy${i}`) * 2200 - 200} q ${-10} 120 ${-18} 260`} stroke="#4A2E18" strokeWidth={4} opacity={0.6} fill="none" />)}
+      {/* his prayer rope lying on the table */}
+      <g opacity={0.95}>{Array.from({length: 22}).map((_, i) => { const a = (i / 22) * Math.PI * 2; return <circle key={i} cx={210 + Math.cos(a) * 70} cy={1680 + Math.sin(a) * 46} r={10} fill="#2A1D16" stroke={INK} strokeWidth={3} />; })}
+        <path d="M 270 1712 L 300 1770 L 284 1776 L 260 1720 Z" fill="#2A1D16" stroke={INK} strokeWidth={3} /><path d="M 296 1770 L 316 1820 L 294 1826 Z" fill="#7a1f1a" /></g>
+      {/* the monk across the table, seen from above as he leans over the book: shoulders, the top of his klobuk, veil and beard tip */}
+      <path d={`M 90 -300 L 90 380 Q 110 560 300 600 Q 540 640 780 600 Q 970 560 990 380 L 990 -300 Z`} fill="#1C1A22" stroke={INK} strokeWidth={8} />
+      <path d="M 330 -300 L 330 330 Q 540 400 750 330 L 750 -300 Z" fill="#141218" />
+      <ellipse cx={540} cy={170 + breathe} rx={150} ry={92} fill="#22202A" stroke={INK} strokeWidth={7} />
+      <ellipse cx={540} cy={160 + breathe} rx={118} ry={66} fill="#2C2A34" />
+      <path d={`M 470 ${300 + breathe} Q 540 ${330 + breathe} 610 ${300 + breathe} L 588 ${470 + breathe} Q 540 ${560 + breathe} 492 ${470 + breathe} Z`} fill="#BDB7AE" stroke={INK} strokeWidth={6} />
+      {[-18, 0, 18].map((bx) => <path key={bx} d={`M ${540 + bx} ${320 + breathe} Q ${540 + bx * 0.6} ${430 + breathe} ${540 + bx * 0.3} ${520 + breathe}`} stroke="#8E8880" strokeWidth={4} fill="none" />)}
+      <OverheadCodex x={BX} y={BY} s={S} r={-2} close={close} />
+      <Sleeve from={fromB} to={wrist(fromB, B)} w0={96} w1={50} />
+      <Hand x={B[0]} y={B[1]} ang={ang(fromB, B)} side={-1} kind={slide > 0.6 ? 'grip' : 'open'} skin={MONK.skin} shade={MONK.skinShade} s={2.4} />
+      <Sleeve from={fromA} to={wrist(fromA, A)} w0={96} w1={50} />
+      <Hand x={A[0]} y={A[1]} ang={ang(fromA, A)} side={1} kind={close > 0 && settle < 0.5 ? 'grip' : 'open'} skin={MONK.skin} shade={MONK.skinShade} s={aScale} />
+      <Glow x={1100} y={300} r={900} o={0.5} />
+      <Shade lights={[{x: 980, y: 420, r: 1500}]} dark={0.42} />
     </Cam>
   );
 };
 
-/* ======================= 18. He takes the lamp by its handle, steps toward the church door, looks back ======================= */
+/* ======================= 18. He steps toward the church, the clay lamp at his side, and points to its open door ======================= */
 export const S18: React.FC<ShotProps> = ({t, T}) => {
   const id = uidOf();
   const step = ramp(t, T.whether2 + 0.2, T.whether2 + 0.9);
   const back = ramp(t, T.good3 - 0.45, T.good3 + 0.1);
-  const keys: CamKey[] = [{t: T.whether2, x: 600, y: 1200, z: 1.0}, {t: T.good3 - 0.1, x: 630, y: 1190, z: 1.1, ease: 'sine'}, {t: T.good3 + 0.2, x: 600, y: 1180, z: 1.2, ease: 'expo'}, {t: T.end, z: 1.22, ease: 'sine'}];
+  const keys: CamKey[] = [{t: T.whether2, x: 600, y: 1130, z: 1.0}, {t: T.good3 - 0.1, x: 620, y: 1115, z: 1.1, ease: 'sine'}, {t: T.good3 + 0.2, x: 600, y: 1105, z: 1.2, ease: 'expo'}, {t: T.end, z: 1.22, ease: 'sine'}];
+  const mx = lin(300, 360, step);
+  const lampX = mx - 92 * 1.02 - 70, lampY = 1840 - 240 * 1.02 + 30;
   return (
     <Cam t={t} keys={keys}>
       <defs><linearGradient id={`${id}n`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0A1024" /><stop offset="1" stopColor="#1E2236" /></linearGradient></defs>
       <Layer depth={0.2}><rect x={-300} y={-300} width={1680} height={2600} fill={`url(#${id}n)`} />
-        {Array.from({length: 46}).map((_, i) => <circle key={i} cx={random(`ns${i}`) * 1280 - 100} cy={random(`nt${i}`) * 760} r={1.5 + random(`nu${i}`) * 2} fill="#FFF8E0" opacity={0.4 + 0.5 * Math.sin(t * 2 + i)} />)}
+        {Array.from({length: 60}).map((_, i) => <circle key={i} cx={random(`ns${i}`) * 1280 - 100} cy={random(`nt${i}`) * 1000} r={1.5 + random(`nu${i}`) * 2} fill="#FFF8E0" opacity={0.35 + 0.5 * Math.sin(t * 2 + i)} />)}
+        {[0, 1].map((k) => { const cx = ((k * 700 + t * 12) % 1700) - 300; return <ellipse key={k} cx={cx} cy={620 + k * 160} rx={240} ry={26} fill="#2A3450" opacity={0.35} />; })}
       </Layer>
-      <Layer depth={0.5}><path d="M -300 1470 Q 100 1300 400 1380 Q 800 1300 1380 1420 L 1380 1500 L -300 1500 Z" fill="#14182A" /></Layer>
-      <OrthodoxDoor x={760} y={1470} s={0.78} glow={0.6 + 0.4 * step} t={t} />
+      {/* far hills with a little village, windows lit */}
+      <Layer depth={0.45}>
+        <path d="M -300 1470 Q 0 1290 330 1360 Q 700 1270 1100 1340 Q 1300 1320 1380 1350 L 1380 1500 L -300 1500 Z" fill="#161B2E" />
+        {[[-120, 1370], [-30, 1352], [70, 1345], [160, 1362], [1180, 1338]].map(([hx, hy], i) => (
+          <g key={i}><rect x={hx} y={hy - 46} width={70} height={50} fill="#1E2438" stroke={INK} strokeWidth={3} /><path d={`M ${hx - 8} ${hy - 44} L ${hx + 35} ${hy - 74} L ${hx + 78} ${hy - 44} Z`} fill="#242A40" stroke={INK} strokeWidth={3} />
+            <rect x={hx + 26} y={hy - 30} width={16} height={18} fill="#F2C46D" opacity={random(`vw${i}-${Math.floor(t * 0.4 + i)}`) > 0.25 ? 0.8 : 0.15} /></g>
+        ))}
+      </Layer>
+      <Cypress x={455} y={1478} h={330} t={t} seed={1} />
+      <Cypress x={1060} y={1480} h={380} t={t} seed={2} />
+      <ByzantineChurch x={760} y={1470} s={0.66} glow={0.6 + 0.4 * step} t={t} />
       <rect x={-300} y={1466} width={1680} height={900} fill="#2A2630" />
-      <path d="M 520 1466 L 640 1466 L 900 1920 L 300 1920 Z" fill="#FFE7A8" opacity={0.1 + 0.06 * step} />
-      <Glow x={430} y={1260} r={420} />
-      <Shade lights={[{x: 440, y: 1240, r: 560}, {x: 760, y: 1250, r: 600}]} dark={0.5} />
-      <Person look={MONK} x={lin(320, 380, step)} y={1840} scale={1.02} t={t} seed={21} walking={step > 0.02 && step < 0.98} viseme={lip(t, T, 'narrator')}
-        turn={lin(0.55, 0, back)} lookX={lin(0.9, 0, back)} lookY={0} pitch={t > T.good3 && t < T.good3 + 0.35 ? 0.2 : 0}
-        expressions={[[-1, 'solemn'], [T.good3 - 0.3, 'gentle']]} pose="carry" hold={{r: <HeldLamp t={t} />}} />
+      {/* a stone path from the steps, lit by the open door */}
+      <path d="M 690 1500 L 830 1500 L 1010 1920 L 470 1920 Z" fill="#3A3540" />
+      <path d="M 690 1500 L 830 1500 L 1010 1920 L 470 1920 Z" fill="#FFE7A8" opacity={0.1 + 0.07 * step} />
+      {[1560, 1650, 1770].map((py, i) => <line key={i} x1={lin(680, 470, (py - 1500) / 420)} y1={py} x2={lin(840, 1010, (py - 1500) / 420)} y2={py} stroke="#24202A" strokeWidth={4} />)}
+      <Glow x={lampX} y={lampY} r={380} />
+      <Shade lights={[{x: lampX, y: lampY, r: 460}, {x: 760, y: 1320, r: 680}]} dark={0.5} />
+      {/* drawn after the scene light so his skin keeps its colour; the lamp hangs from his left hand, his right hand points to the door */}
+      <Person look={MONK} x={mx} y={1840} scale={1.02} t={t} seed={21} walking={step > 0.02 && step < 0.98} viseme={lip(t, T, 'narrator')}
+        turn={lin(0.55, 0, back)} lookX={lin(0.9, 0, back)} lookY={lin(0.15, 0, back)} pitch={t > T.good3 && t < T.good3 + 0.35 ? 0.2 : 0}
+        expressions={[[-1, 'solemn'], [T.good3 - 0.3, 'gentle']]} poses={[[-1, 'idle'], [T.whether2 + 0.4, 'pointing']]}
+        hold={{l: <ClayLampHeld t={t} flame={<Flame x={0} y={0} s={0.55} t={t} o={1} glow={0.8} />} />}} />
     </Cam>
   );
 };
