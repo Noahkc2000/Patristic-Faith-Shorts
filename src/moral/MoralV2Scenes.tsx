@@ -600,22 +600,65 @@ export const S14: React.FC<ShotProps> = ({t, T}) => {
 /* ======================= 16. The person looks up: a plumb line from the light ======================= */
 export const S16: React.FC<ShotProps> = ({t, T}) => {
   const id = uidOf();
-  const drop = ramp(t, T.so2 + 0.2, T.measuring + 0.1, (x) => 1 - Math.pow(1 - x, 3));
-  const eyes = ramp(t, T.so2 + 0.1, T.so2 + 0.4);
-  const head = ramp(t, T.so2 + 0.35, T.so2 + 1.1);
-  const keys: CamKey[] = [{t: T.so2, x: 540, y: 1100, z: 1.0}, {t: T.measuring, x: 560, y: 1060, z: 1.08, ease: 'sine'}, {t: T.someone - 0.1, z: 1.12, ease: 'sine'}, {t: T.someone + 0.2, x: 470, y: 1110, z: 1.42, ease: 'expo'}, {t: T.real, z: 1.46, ease: 'sine'}];
+  const eio = (x: number) => x * x * (3 - 2 * x);
+  // 1. "something evil": a crooked stone wall stacks up beside him, leaning; he looks over at it
+  const build = ramp(t, T.callEvil - 0.1, T.callEvil + 0.55);
+  const lean = 9 * eio(ramp(t, T.callEvil + 0.2, T.callEvil + 0.8));
+  // 2. "measuring": the straight line drops from the light right beside the wall's foot, swings, settles
+  const drop = ramp(t, T.measuring - 0.35, T.measuring + 0.25, (x) => 1 - Math.pow(1 - x, 3));
+  // 3. the gap between straight and crooked lights up
+  const gap = ramp(t, T.measuring + 0.3, T.measuring + 0.7, eio);
+  // 4. "against Someone": he looks up into the light
+  const look = ramp(t, T.callEvil, T.callEvil + 0.4, eio);
+  const up = ramp(t, T.someone - 0.45, T.someone + 0.25, eio);
+  const head = ramp(t, T.someone - 0.3, T.someone + 0.5);
+  const WX = 700, WY = 1662, WW = 130, WH = 640; // wall foot (left corner) and size
+  const rows = 10, rh = WH / rows;
+  const topShift = Math.tan((lean * Math.PI) / 180) * WH; // how far the top has leaned right
+  const keys: CamKey[] = [{t: T.so2, x: 560, y: 1150, z: 1.0}, {t: T.measuring, x: 600, y: 1170, z: 1.06, ease: 'sine'}, {t: T.someone - 0.1, x: 590, y: 1160, z: 1.1, ease: 'sine'}, {t: T.someone + 0.2, x: 470, y: 1110, z: 1.42, ease: 'expo'}, {t: T.real, z: 1.46, ease: 'sine'}];
   return (
     <Cam t={t} keys={keys}>
       <defs><radialGradient id={`${id}l`}><stop offset="0" stopColor="#FFF8E0" /><stop offset="0.4" stopColor="#FFE08A" stopOpacity={0.6} /><stop offset="1" stopColor="#FFE08A" stopOpacity={0} /></radialGradient></defs>
       <ColdStage t={t} />
-      <circle cx={700} cy={-40} r={560} fill={`url(#${id}l)`} opacity={0.6 + 0.4 * drop} />
-      <LightRays x={700} y={-120} opacity={0.3 + 0.4 * drop} t={t} color="#FFF1C2" spread={0.8} />
+      <circle cx={760} cy={-40} r={560} fill={`url(#${id}l)`} opacity={0.6 + 0.4 * drop} />
+      <LightRays x={760} y={-120} opacity={0.3 + 0.4 * drop} t={t} color="#FFF1C2" spread={0.8} />
       <path d="M -300 1660 Q 540 1590 1380 1660 L 1380 2300 L -300 2300 Z" fill="#2A3444" stroke={INK} strokeWidth={8} />
-      <PlumbLine x={760} y0={-120} len={1500} drop={drop} t={t} />
-      <Shade lights={[{x: 700, y: 200, r: 1100}]} dark={0.35} />
+      {/* the crooked wall: rows of stones stack up, then the whole wall leans (pivoting on its foot) */}
+      {build > 0 && (
+        <g transform={`rotate(${lean} ${WX} ${WY})`}>
+          {Array.from({length: rows}).map((_, r) => {
+            const shown = Math.min(1, Math.max(0, build * rows - r));
+            if (shown <= 0) return null;
+            const y = WY - (r + 1) * rh;
+            const drop2 = (1 - eio(shown)) * -60;
+            return (
+              <g key={r} transform={`translate(0 ${drop2})`} opacity={Math.min(1, shown * 2)}>
+                {(r % 2 ? [0, 0.5] : [0, 0.62]).map((f, j) => {
+                  const x0 = WX + (j === 0 ? 0 : WW * f), x1 = j === 0 ? WX + WW * (r % 2 ? 0.5 : 0.62) : WX + WW;
+                  return <rect key={j} x={x0 + 2} y={y + 2} width={x1 - x0 - 4} height={rh - 4} rx={6} fill={(r + j) % 3 ? '#9098AA' : '#A3AABA'} stroke={INK} strokeWidth={4} />;
+                })}
+              </g>
+            );
+          })}
+          {/* light from the right catches the wall's right edge */}
+          {build >= 1 && <line x1={WX + WW - 5} y1={WY - 4} x2={WX + WW - 5} y2={WY - WH + 4} stroke="#D8DEE8" strokeWidth={6} opacity={0.8} />}
+          {/* a crack and a chipped stone: it is failing */}
+          {build >= 1 && <path d={`M ${WX + 96} ${WY - 4 * rh} L ${WX + 78} ${WY - 5 * rh + 10} L ${WX + 104} ${WY - 6 * rh} L ${WX + 86} ${WY - 7 * rh + 6}`} fill="none" stroke={INK} strokeWidth={4} opacity={eio(ramp(t, T.callEvil + 0.6, T.callEvil + 1))} />}
+          {/* the leaning face glows red once it is measured */}
+          {gap > 0 && <line x1={WX} y1={WY} x2={WX} y2={WY - WH} stroke="#E0503A" strokeWidth={9} opacity={0.85 * gap} strokeLinecap="round" />}
+        </g>
+      )}
+      {build > 0 && <ellipse cx={WX + WW / 2 + 20} cy={WY + 6} rx={120} ry={16} fill="#000" opacity={0.35} />}
+      {/* a couple of stones that fell off, on the ground */}
+      {build >= 1 && <g opacity={eio(ramp(t, T.callEvil + 0.6, T.callEvil + 1))}><rect x={WX + 190} y={WY - 30} width={46} height={30} rx={6} fill="#9098AA" stroke={INK} strokeWidth={4} transform={`rotate(14 ${WX + 213} ${WY - 15})`} /> <rect x={WX + 250} y={WY - 22} width={30} height={22} rx={5} fill="#A3AABA" stroke={INK} strokeWidth={4} /></g>}
+      {/* the gap between the straight line and the leaning wall, lit up */}
+      {gap > 0 && <path d={`M ${WX} ${WY} L ${WX} ${WY - WH * Math.cos((lean * Math.PI) / 180)} L ${WX + topShift} ${WY - WH * Math.cos((lean * Math.PI) / 180)} Z`} fill="#E0503A" opacity={(0.28 + 0.1 * Math.sin(t * 6)) * gap} />}
+      <PlumbLine x={WX} y0={-160} len={WY - 64 + 160} drop={drop} t={t} />
+      <Shade lights={[{x: 760, y: 200, r: 1200}]} dark={0.35} />
       {/* drawn after the scene light so his skin keeps the same colour as in shot 2 */}
-      <Person look={MODERN_MAN} x={430} y={1960} scale={1.3} t={t} seed={31} lookY={lin(0, -1, eyes)} pitch={lin(0, -0.9, head)} lookX={0.3} turn={0.15} tilt={-3 * head}
-        expressions={[[-1, 'concern'], [T.measuring - 0.2, 'awe'], [T.someone + 0.3, 'gentle']]} pose="idle" />
+      <Person look={MODERN_MAN} x={400} y={1960} scale={1.3} t={t} seed={31}
+        lookX={lin(lin(0.3, 0.85, look), 0.3, up)} lookY={lin(lin(0, 0.15, look), -1, up)} pitch={lin(0, -0.9, head)} turn={lin(lin(0.15, 0.35, look), 0.15, up)} tilt={-3 * head}
+        expressions={[[-1, 'concern'], [T.measuring + 0.3, 'surprised'], [T.someone - 0.2, 'awe'], [T.someone + 0.5, 'gentle']]} pose="idle" />
     </Cam>
   );
 };

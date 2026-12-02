@@ -19,7 +19,7 @@ Object.assign(T, {
   because: A('because'), isnt: A("isn't a thing"), thing: A('thing'), basil: A('St. Basil'), taught: A('taught'), evilHas: A('evil has'),
   lack0: A("It's a lack"), darkness: A('darkness'), absence: A('absence'), light: A('light'), and2: A('And the Good'), rulebook: A('rulebook'),
   made: A('made up'), christ1: A('Christ said'), no: A('No one is good'), godAlone: A('God alone'), goodness: A('Goodness'), chrys: A('St. John'),
-  planted: A('planted'), thats: A("That's your"), conscience: A('conscience'), so2: A('So every'), measuring: A('measuring'), someone: A('Someone'),
+  planted: A('planted'), thats: A("That's your"), conscience: A('conscience'), so2: A('So every'), callEvil: A('something evil', 50), measuring: A('measuring'), someone: A('Someone'),
   real: A('The real'), exists: A('exists'), whether2: A("It's whether"),
 });
 T.good = A('good', T.society);
