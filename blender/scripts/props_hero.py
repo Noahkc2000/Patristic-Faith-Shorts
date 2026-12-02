@@ -242,8 +242,8 @@ def gospel_book(coll_parent, loc=(0, 0, 0), rot_z=0.0):
         parts.append(band)
     # front oklad: gilt plate with a raised frame, three-bar cross, IC XC / NI KA, four corner medallions
     zt = T
-    plate = box('oklad_plate', (0.142, 0.196, 0.0022), (0.006, 0, zt + 0.0011), c, bevel=0.0007)
-    plate.data.materials.append(gold)
+    # (no solid gilt plate behind the cross: the gold cross + frame read far better on the leather — and the plate was
+    #  never parented, so it fell to the floor under the table. Every part below is parented to the book root.)
     frame_parts = []
     for nm, s, l in (('oklad_frame_t', (0.142, 0.009, 0.0016), (0.006, 0.0935, zt + 0.003)),
                      ('oklad_frame_b', (0.142, 0.009, 0.0016), (0.006, -0.0935, zt + 0.003)),
@@ -416,7 +416,7 @@ def candle_with_stick(coll_parent, loc=(0, 0, 0), candle_h=0.15, seed=3):
     stick.data.materials.append(brass)
     z0 = 0.110
     r = 0.0115
-    wax = mm.material('Wax_Beeswax')
+    wax = mm.material('Wax_Beeswax', **{'Grime Amount': 0.04})        # wax has no dirty crevices: drips must read as wax, not cracks
     # candle body with a melted, uneven top and a melt pool
     prof = [(0, z0), (r, z0)]
     for i in range(1, 9):
@@ -440,15 +440,15 @@ def candle_with_stick(coll_parent, loc=(0, 0, 0), candle_h=0.15, seed=3):
         pts = []
         for k in range(7):
             t = k / 6
-            rr = r + 0.0011 * (1 - t * 0.3)
+            rr = r + 0.0009 * (1 - t * 0.3)                                # half-sunk into the candle
             aa = a + 0.05 * math.sin(t * 4 + i)
             pts.append((rr * math.cos(aa), rr * math.sin(aa), zt - L * t))
-        d = curve_obj(f'drip_{i}', pts, 0.0016, c, res=10, material=wax)
-        d.data.bevel_depth = 0.0016
+        d = curve_obj(f'drip_{i}', pts, 0.0021, c, res=10, material=wax)
+        d.data.bevel_depth = 0.0021
         d.data.taper_radius_mode = 'MULTIPLY'
         drips.append(d)
         bm = bmesh.new()                                                  # rounded drop at the end
-        bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=0.0021)
+        bmesh.ops.create_uvsphere(bm, u_segments=24, v_segments=12, radius=0.0026)
         dr = mesh_obj(f'drip_end_{i}', bm, c)
         dr.location = pts[-1]
         dr.scale = (1, 1, 1.35)

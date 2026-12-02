@@ -13,4 +13,8 @@ Notes
 - The owner's reference sheets and motion clips in `.claude/skills/apostolic-shorts/references/` are the channel's own
   (style targets, not shipped in videos).
 - Fonts (Montserrat, Cinzel, EB Garamond) come from Google Fonts (SIL Open Font License).
-- Tools: Blender 4.0.2 (GPL, Ubuntu package), Rhubarb Lip Sync (MIT), Remotion (see Remotion's own license terms).
+- Tools: Blender 5.2 LTS (GPL; `bpy` 5.2.5 in the cloud, portable 5.2.x on the owner's PC; older sets were built with 4.0.2),
+  Rhubarb Lip Sync (MIT), Remotion (see Remotion's own license terms).
+- BlenderMCP / "MCP for Blender" add-on + server (github.com/ahujasid/blender-mcp, MIT) — a tool, downloaded to
+  `tools/blender-mcp/addon.py` on the owner's PC by `setup/setup_windows.ps1`; not shipped in videos.
+- Lookdev benchmark text (IC XC NI KA on the Gospel cover and prosphora seal) uses DejaVu Serif Bold (free licence, Bitstream Vera derivative).

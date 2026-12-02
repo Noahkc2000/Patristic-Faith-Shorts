@@ -105,11 +105,11 @@ ph.mat(grout, 'Soil_Earth', **{'Base Color': pt.hex_lin('#6E6252'), 'Color 2': p
 grout.location.z = -0.034                      # top just below the flagstones: joints read as shallow, not black
 
 # a small wall shelf (personality, Part 4.1 set dressing): two codices and a clay jug
-shelf_y, shelf_z = 0.70, 1.62
+shelf_y, shelf_z = 0.70, 2.00          # above the open right shutter (top at z 1.88) — never through it
 shelf = ph.box('wall_shelf', (0.20, 0.48, 0.03), (WALL_X + 0.10, shelf_y, shelf_z), room, bevel=0.003)
 ph.mat(shelf, 'Wood_Raw_Oak', **{'Base Color': pt.hex_lin('#5E4228')})
 for k, yy in enumerate((shelf_y - 0.06, shelf_y + 0.06)):
-    br = ph.box(f'shelf_bracket_{k * 2}', (0.16, 0.025, 0.12), (WALL_X + 0.08, yy + (-0.15 if k == 0 else 0.15), shelf_z - 0.075), room, bevel=0.003)
+    br = ph.box(f'shelf_bracket_{k * 2}', (0.16, 0.025, 0.09), (WALL_X + 0.08, yy + (-0.11 if k == 0 else 0.11), shelf_z - 0.06), room, bevel=0.003)
     ph.mat(br, 'Wood_Raw_Oak', **{'Base Color': pt.hex_lin('#4E3620')})
 for k, (dy, h, th, col) in enumerate([(-0.16, 0.22, 0.05, '#4A2A1A'), (-0.105, 0.19, 0.045, '#5C1E18')]):
     cv = ph.box(f'shelf_codex_{k}', (0.15, th, h), (WALL_X + 0.09, shelf_y + dy, shelf_z + 0.015 + h / 2), room, bevel=0.0025,
@@ -288,7 +288,8 @@ _, candle, candle_light = ph.candle_with_stick(props, loc=(-0.245, -0.150, TABLE
 _, lamp = ph.lampada(props, loc=(-0.285, 0.170, TABLE_Z))
 _, pros = ph.prosphora(props, loc=(0.105, -0.095, TABLE_Z), rot_z=math.radians(90 + 4), seal_png=seal_png)
 _, grape = ph.grapes(props, loc=(0.045, 0.165, TABLE_Z), rot_z=math.radians(205))
-_, olive = ph.olives_bowl(props, loc=(0.235, 0.125, TABLE_Z), sprig_loc=(0.085, -0.10, 0), sprig_rot=math.radians(12))
+# sprig lies ALONG the front edge (pointing +Y), fully on the table — it used to point at the camera and hang off the edge
+_, olive = ph.olives_bowl(props, loc=(0.235, 0.125, TABLE_Z), sprig_loc=(0.095, -0.135, 0), sprig_rot=math.radians(80))
 _, rope = ph.prayer_rope(props, loc=(0.235, -0.105, TABLE_Z), rot_z=math.radians(-20))
 
 # ------------------------------------------------------------------ lights (dusk_window rig, fitted to this window)
