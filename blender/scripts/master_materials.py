@@ -386,7 +386,10 @@ def material(preset, **overrides):
     master, p = PRESETS[preset]
     name = f'M_{preset}'
     if overrides:
-        name += '__' + '_'.join(f'{k[:4]}{v}' for k, v in sorted(overrides.items()) if not isinstance(v, tuple))[:40]
+        # every override (colours too) goes into the name, so two copies that differ only in colour never share a material
+        import hashlib
+        key = repr(sorted((k, tuple(round(x, 5) for x in v) if isinstance(v, tuple) else v) for k, v in overrides.items()))
+        name += '__' + '_'.join(f'{k[:4]}{v}' for k, v in sorted(overrides.items()) if not isinstance(v, tuple))[:28] + '_' + hashlib.md5(key.encode()).hexdigest()[:8]
     mat = bpy.data.materials.get(name)
     if mat:
         return mat

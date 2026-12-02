@@ -1,0 +1,43 @@
+# "One Letter" 3D rebuild — owner's Mark voiceover public/iota/voice.mp3 (77.5 s), timings src/data/iota_words.json.
+# Option A: the 2D rig characters inside Blender 5.2 sets (Cycles stills, same camera JSON → cam.placePerson); teaching
+# graphics (Greek words, line diagram, maps, coins) stay 2D because they worked. No narrator on screen in this version:
+# the monk shots of v1 become scenes in Athanasius's cell (3D) and the council hall (3D), so the story stays in its places.
+# 3D sets: council_hall (Nicaea 325, imperial basilica hall), athan_cell (exile cell = lookdev benchmark set + icon corner),
+# nave (present-day Sunday Liturgy). Angles used: overhead, eye, low, high, side; framings: ECU, CU, MCU, MS, WS, EWS, insert.
+- {id: S1,  at: "One letter",            set: 2D parchment,  frame: ECU→MS, angle: overhead, move: push-out (expo) on "smallest", what: "golden iota written in its place in α…μ (hook on frame 1)"}
+- {id: S1b, at: "and it almost",         set: 2D icon,       frame: MS→CU,  angle: eye,      move: punch-in on "Jesus",     what: "crack runs through the icon's gold, stops short of Christ"}
+- {id: S2,  at: "Listen",                set: 3D athan_cell, frame: insert, angle: high,     move: drift,                   what: "candle, Gospel and prosphora on the exile desk (quiet beat before the words)"}
+- {id: S3,  at: "homoousios",            set: 2D parchment,  frame: insert, angle: overhead, move: drift,                   what: "the two words written by quill"}
+- {id: S4,  at: "Hear",                  set: 2D parchment,  frame: CU,     angle: overhead, move: punch-in on "I",         what: "extra iota glows/lifts, dotted gap in the other word"}
+- {id: S5,  at: "In the 300s",           set: 2D Alexandria, frame: EWS,    angle: eye,      move: drift,                   what: "harbour, Pharos, title ALEXANDRIA · AD 300s"}
+- {id: S6,  at: "priest",                set: 2D portico,    frame: MS,     angle: low,      move: punch-in on "Arius",     what: "Arius teaching listeners (period dress)"}
+- {id: S7,  at: "taught",                set: 2D diagram,    frame: WS,     angle: eye,      move: push,                    what: "line diagram: the Son placed BELOW the line"}
+- {id: S8,  at: "In 325",                set: 3D council_hall cam A, frame: EWS, angle: high, move: slow push,              what: "the hall: bishops on benches both sides, Gospel enthroned, title NICAEA · AD 325"}
+- {id: S9,  at: "the Church answered",   set: 3D council_hall cam B, frame: MS,  angle: low,  move: push to the scroll,     what: "presiding bishop raises the written confession, Gospel enthroned behind, Constantine on a low stool"}
+- {id: S10, at: "homoousios (2)",        set: 2D parchment,  frame: CU,     angle: overhead, move: drift,                   what: "ὁμοούσιος, 'of one essence'"}
+- {id: S11, at: "the same essence as",   set: 2D lamps,      frame: MS,     angle: eye,      move: drift,                   what: "Light from Light: one flame passes to the second lamp"}
+- {id: S12, at: "fully God",             set: 2D diagram,    frame: WS,     angle: eye,      move: push, flash in,           what: "the Son rises ABOVE the line beside the Father"}
+- {id: S13, at: "Then compromise",       set: 2D map,        frame: EWS,    angle: overhead, move: pull,                    what: "compromise creeds spread from Sirmium, Antioch, Ariminum, Seleucia"}
+- {id: S14, at: "homoiousios (2)",       set: 2D parchment,  frame: CU,     angle: overhead, move: drift,                   what: "ὁμοιούσιος, 'of similar essence'"}
+- {id: S15, at: "not the same",          set: 2D coins,      frame: CU,     angle: eye,      move: punch to the copy,       what: "gold solidus vs gilded copy; scratch shows lead"}
+- {id: S16, at: "One extra",             set: 2D parchment,  frame: ECU,    angle: overhead, move: drift,                   what: "the iota hops"}
+- {id: S17, at: "Harmless",              set: 3D council_hall cam C, frame: MS, angle: side,  move: drift,                  what: "a compromising bishop shrugs among his neighbours"}
+- {id: S18, at: "Wrong",                 set: 3D athan_cell cam MCU, frame: CU, angle: low,   move: punch-in + flash,        what: "Athanasius looks up, stern (narration line; his mouth stays closed)"}
+- {id: S19, at: "Similar leaves",        set: 2D diagram,    frame: WS,     angle: eye,      move: push,                    what: "the Son wobbles on the line and slips under: NOT QUITE"}
+- {id: S20, at: "And for a while",       set: 2D map,        frame: EWS,    angle: overhead, move: drift,                   what: "city lights go grey one by one"}
+- {id: S21, at: "St. Jerome",            set: 2D Jerome cell,frame: MS,     angle: eye,      move: push,                    what: "Jerome writing at Bethlehem"}
+- {id: S22, at: "groaned",               set: 2D map,        frame: EWS,    angle: high,     move: tilt,                    what: "the grey world, Jerome's quote on screen"}
+- {id: S23, at: "One bishop",            set: 3D council_hall cam C', frame: WS, angle: side, move: punch to Athanasius on "bend", what: "bishops bow heads to sign before Constantius; Athanasius stands upright with the Gospel"}
+- {id: S24, at: "St. Athanasius",        set: 3D athan_cell cam wide, frame: WS, angle: eye,  move: slow push,               what: "Athanasius in his exile cell by the dusk window, name card"}
+- {id: S25, at: "exiled",                set: 2D map,        frame: EWS,    angle: overhead, move: drift,                   what: "the five exiles with years"}
+- {id: S26, at: "Athanasius against",    set: 2D rock,       frame: WS,     angle: low,      move: push,                    what: "alone on the rock, the dark world opposite; ATHANASIUS CONTRA MUNDUM"}
+- {id: S27, at: "Why fight",             set: 3D athan_cell cam MCU', frame: MCU, angle: eye, move: drift,                   what: "Athanasius by candlelight, hand to chin over his writing"}
+- {id: S28, at: "Because",               set: 2D pit,        frame: WS,     angle: high,     move: drift,                   what: "two men in a pit: both are creatures"}
+- {id: S29, at: "Only God",              set: 2D pit + light,frame: WS,     angle: low,      move: rise,                    what: "Christ comes down the light and takes the man's hand"}
+- {id: S30, at: "And if Christ",         set: 2D light,      frame: MS→CU,  angle: low,      move: punch-in on "truly",     what: "Christ in light (soft eye highlights)"}
+- {id: S31, at: "God became",            set: 2D Nativity,   frame: WS,     angle: eye,      move: drift,                   what: "cave, manger, Theotokos, ox and donkey"}
+- {id: S32, at: "so that man",           set: 2D light,      frame: MS,     angle: eye,      move: push,                    what: "the man glows in Christ's light: BY GRACE"}
+- {id: S33, at: "Every Sunday",          set: 3D nave,       frame: WS,     angle: low,      move: slow push,               what: "Sunday Liturgy: modern parishioners, iconostasis, candles; Creed line in English + Greek"}
+- {id: S34, at: "One letter (end)",      set: 2D parchment,  frame: ECU,    angle: overhead, move: push-in, held 1.6 s,       what: "the golden iota again (loops to frame 1)"}
+captions: Jonah v5 bold (white caps, yellow spoken word, top 430, max 3 words); hidden while words/quotes are on screen; emphasis TINY, WRONG, GRACE
+audio: no music; room tone per space (cell, hall, harbour, church…); ~11 visible-action SFX/min; −14 LUFS, TP ≤ −1
