@@ -7,7 +7,8 @@ camera JSON written here (cam.placePerson), standing at the north end of the tab
 
 Shots (9:16, 1080x1920, Cycles): wide (the benchmark wide), close (the benchmark insert: candle, Gospel, prosphora seal),
 mcu (new: Athanasius 3/4 front by the candle, north wall behind).
-Run:  python3 blender/scripts/build_athan_cell.py --shots wide,close,mcu [--pct 25 --samples 16]
+ms (new: Athanasius standing by the table, window behind, room around him).
+Run:  python3 blender/scripts/build_athan_cell.py --shots wide,close,mcu,ms [--pct 25 --samples 16]
 """
 import argparse
 import json
@@ -33,7 +34,8 @@ pt.ensure_cycles()
 sc = bpy.context.scene
 cams = {o.name: o for o in sc.objects if o.type == 'CAMERA'}
 mcu = pt.setup_camera('closeup', (1.75, 0.10, 1.45), (0.0, 0.62, 1.35), focus=(0.55, 0.85, 1.5), lens=30, fstop=4.0, name='CAM_mcu')
-CAMS = {'wide': cams['CAM_wide'], 'close': cams['CAM_close'], 'mcu': mcu}
+ms = pt.setup_camera('wide_character', (2.35, -0.75, 1.45), (0.05, 0.45, 1.2), focus=(0.0, 0.95, 1.4), lens=24, fstop=5.6, name='CAM_ms')
+CAMS = {'wide': cams['CAM_wide'], 'close': cams['CAM_close'], 'mcu': mcu, 'ms': ms}
 
 
 def export_c3d(cam, path, res=(1080, 1920)):

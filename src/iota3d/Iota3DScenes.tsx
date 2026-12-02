@@ -117,10 +117,10 @@ export const C17: React.FC<ShotProps> = ({t, T}) => (
 );
 /* S23 (50.9–52.7 s) "One bishop wouldn't bend": before the Arian emperor Constantius the bishops bow their heads; Athanasius stands upright */
 export const C23: React.FC<ShotProps> = ({t, T}) => (
-  <Set3D dir="council_C" t={t} keys={[{t: T.bishop, x: 520, y: 1100, z: 1.0}, {t: T.bend - 0.1, x: 540, y: 1100, z: 1.04, ease: 'sine'}, {t: T.bend + 0.25, x: 700, y: 1060, z: 1.38, ease: 'expo'}, {t: T.athan, z: 1.4, ease: 'sine'}]}>
+  <Set3D dir="council_C" t={t} keys={[{t: T.bishop, x: 520, y: 1100, z: 1.0}, {t: T.bend - 0.1, x: 540, y: 1100, z: 1.04, ease: 'sine'}, {t: T.bend + 0.25, x: 380, y: 1060, z: 1.42, ease: 'expo'}, {t: T.athan, z: 1.45, ease: 'sine'}]}>
     {(cam) => {
-      const emp = cam.placePerson([-4.4, 16.6]);
-      const bowed = sortFar([[-3.2, 14.9, 1], [-2.6, 14.0, 3], [-3.5, 13.2, 2], [-2.5, 15.6, 6]].map(([x, y, i], k) => ({k, i, p: cam.placePerson([x, y])})));
+      const emp = cam.placePerson([-2.9, 17.0]);
+      const bowed = sortFar([[-3.2, 14.9, 1], [-2.6, 14.0, 3], [-3.5, 13.2, 2], [-3.9, 15.7, 6]].map(([x, y, i], k) => ({k, i, p: cam.placePerson([x, y])})));
       const ath = cam.placePerson([-1.0, 12.1]);
       return (
         <Dim id="c23dim" k={0.93}>
@@ -140,11 +140,11 @@ export const C2: React.FC<ShotProps> = ({t, T}) => (
 const athanAt = (cam: Camera3D, xy: [number, number]) => cam.placePerson(xy);
 /** S24 (52.7–54.1 s) St. Athanasius in his cell by the dusk window, name card. */
 export const C24: React.FC<ShotProps> = ({t, T}) => (
-  <Set3D dir="athan_wide" t={t} keys={[{t: T.athan, x: 560, y: 1000, z: 1.05}, {t: T.exiled, x: 600, y: 990, z: 1.14, ease: 'sine'}]}
-    over={<g opacity={ramp(t, T.athan + 0.15, T.athan + 0.35)}><rect x={140} y={720} width={800} height={120} rx={14} fill="#1B1611" opacity={0.72} />
-      <text x={540} y={798} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={50} fill="#F2D27A">ST. ATHANASIUS</text></g>}>
+  <Set3D dir="athan_ms" t={t} keys={[{t: T.athan, x: 600, y: 1000, z: 1.04}, {t: T.exiled, x: 640, y: 1000, z: 1.12, ease: 'sine'}]}
+    over={<g opacity={ramp(t, T.athan + 0.15, T.athan + 0.35)}><rect x={140} y={1330} width={800} height={120} rx={14} fill="#1B1611" opacity={0.72} />
+      <text x={540} y={1408} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={50} fill="#F2D27A">ST. ATHANASIUS</text></g>}>
     {(cam) => {
-      const p = athanAt(cam, [0.78, 0.6]);
+      const p = athanAt(cam, [0.0, 0.95]);
       return p.visible ? (
         <g>
           <Glow x={p.x - 120 * p.scale / 0.5} y={p.y - 560 * p.scale} r={460 * p.scale / 0.5} o={0.45} />
@@ -158,7 +158,7 @@ export const C24: React.FC<ShotProps> = ({t, T}) => (
 export const C18: React.FC<ShotProps> = ({t, T}) => (
   <Set3D dir="athan_mcu" t={t} keys={[{t: T.wrong, x: 600, y: 1000, z: 1.0}, {t: T.wrong + 0.18, x: 640, y: 940, z: 1.14, ease: 'expo'}, {t: T.similar2, z: 1.16, ease: 'sine'}]} shake={[[T.wrong + 0.05, 6, 0.25]]}>
     {(cam) => {
-      const p = athanAt(cam, [0.55, 0.85]);
+      const p = athanAt(cam, [-0.05, 0.95]);
       return p.visible ? (
         <g>
           <Glow x={p.x - 160 * p.scale / 0.5} y={p.y - 560 * p.scale} r={420 * p.scale / 0.5} o={0.5} />
@@ -172,7 +172,7 @@ export const C18: React.FC<ShotProps> = ({t, T}) => (
 export const C27: React.FC<ShotProps> = ({t, T}) => (
   <Set3D dir="athan_mcu" t={t} keys={[{t: T.why, x: 560, y: 1000, z: 1.0, r: 1}, {t: T.because, x: 580, y: 990, z: 1.06, r: 0, ease: 'sine'}]}>
     {(cam) => {
-      const p = athanAt(cam, [0.55, 0.85]);
+      const p = athanAt(cam, [-0.05, 0.95]);
       return p.visible ? (
         <g>
           <Glow x={p.x - 160 * p.scale / 0.5} y={p.y - 560 * p.scale} r={420 * p.scale / 0.5} o={0.5} />
@@ -198,10 +198,10 @@ export const C33: React.FC<ShotProps> = ({t, T}) => {
   return (
     <Set3D dir="nave_people" t={t} keys={[{t: T.ofOne - 0.05, x: 540, y: 1060, z: 1.12}, {t: T.oneEnd, x: 540, y: 1040, z: 1.2, ease: 'sine'}]}
       over={<g opacity={txt}>
-        <rect x={90} y={700} width={900} height={250} rx={20} fill="#1B1611" opacity={0.72} />
-        <text x={540} y={800} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={62} fill="#FFF1C4">“of one essence with the Father”</text>
-        <text x={540} y={880} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={56} fill="#E0BE4A">ὁμοούσιον τῷ Πατρί</text>
-        <text x={540} y={928} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={28} fill="#C9B48A">THE NICENE CREED</text>
+        <rect x={90} y={420} width={900} height={250} rx={20} fill="#1B1611" opacity={0.72} />
+        <text x={540} y={520} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={62} fill="#FFF1C4">“of one essence with the Father”</text>
+        <text x={540} y={600} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={56} fill="#E0BE4A">ὁμοούσιον τῷ Πατρί</text>
+        <text x={540} y={648} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={28} fill="#C9B48A">THE NICENE CREED</text>
       </g>}>
       {(cam) => <Dim id="c33b" k={0.96}>{sortFar(FACING_EAST.map((xy, i) => ({i, p: cam.placePerson(xy)}))).map(({i, p}) =>
         <Person key={i} look={crowdLook(i + 1)} x={p.x} y={p.y} scale={p.scale} t={t + i} seed={140 + i} turn={(random(`tn${i}`) - 0.5) * 0.5} lookY={-0.15}

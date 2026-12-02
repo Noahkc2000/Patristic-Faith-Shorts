@@ -149,3 +149,18 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - An extension launcher must relay stdin/stdout through pipes; passing stdio straight through ('inherit') made the server see
   end-of-input and shut down ("Connection closed"). Always log the launcher (setup/mcp_debug/launcher.log) before guessing.
 - An interactive installer that is still waiting for an answer looks like "it didn't work" — read the terminal screenshot.
+
+## "One Letter" 3D rebuild (option A, 2026-12-02)
+- master_materials.material(): colour-only overrides used to collide on one name (every tinted copy got the FIRST copy's
+  colour — porphyry and cream marble came out grey-green). Fixed: the name now includes a hash of all overrides.
+- Boolean-cut walls (cut()/cutters_boolean()/join) keep EMPTY material slots → Blender default white. Always
+  `o.data.materials.clear()` after the cut, then assign the real material (the benchmark already did this).
+- A flat object placed "inside" a semi-dome must sit in front of the CURVE: the dome leans forward at the top (a cross at the
+  back plane disappeared behind the shell). Check the inner surface position at the object's top height.
+- Symbols must read at a glance: a Chi-Rho in the apse read as an arrow → a jewelled gold cross on a starred blue semi-dome.
+- Strong checkerboards read as a modern kitchen; Byzantine floors = large warm marble slabs + a porphyry roundel.
+- 3D shots in Remotion: `<foreignObject>` + `<Img>` of the Cycles still inside `<Cam>`, characters via the set's camera.json
+  (`cam.placePerson([x, y])`), hue-neutral `<Dim>` in dim rooms, `Glow` behind them near candles. Test placement on 25 %
+  preview renders (same camera) before the slow finals.
+- Icon textures for 3D sets are rendered from the channel's own 2D rig (src/iota3d/IconTextures.tsx) so they match the style.
+- Close cameras with a person ~1.4 m away already frame the whole body at 30 mm: keep the 2D zoom ≈1.0–1.15, not 1.5+.
