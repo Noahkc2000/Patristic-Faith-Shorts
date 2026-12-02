@@ -124,3 +124,21 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   advances (ι is narrow) or the word looks broken apart.
 - Frame 1 must already show the hook image (the iota half-written and glowing), never an empty page.
 - Remotion copies all of public/ into every bundle: delete Blender `composite/` folders and /tmp/remotion-* when disk fills.
+
+## 3D lookdev benchmark (Blender 5.2 LTS, Cycles, 2026-12-02) — self-review findings
+- Light panels (area/point) must have `visible_camera = False` (pro_tools does it) or they show up as black/bright boxes
+  in a window. Put window lights OUTSIDE the wall, large and soft, or the recess and sill blow out to white.
+- Read 16-bit renders with OpenCV (`qa_frame.load`), not Pillow: Pillow truncates 16-bit RGB and shows fake banding.
+- A flat dark landscape outside a window reads as a void: give hill layers a haze gradient (lighter ridge, darker foot),
+  a mist band, irregular tree clumps (never lollipops) and a few lit village windows.
+- Dark props in a dark dish disappear (olives in a navy bowl) — keep value contrast (terracotta bowl).
+- Wax has no dirty crevices: AO grime on wax made the drips read as cracks (Grime Amount ≈ 0.04 on wax).
+- Velvet reads as flat plastic at close range; pebble-grain leather with worn edges reads as a real Gospel cover.
+- Page-edge lines finer than ~3 px vanish; out-of-focus props lose them anyway — take detail crops from the shot that is
+  focused on that prop.
+- REAL-WORLD LOGIC for props: nothing hangs over a table edge or passes through another object (the olive sprig pointed at
+  the camera and hung in the air; a wall shelf went through the open shutter). Measure bounds in world space before 4K.
+- Parent EVERY part of a prop to its root and run the orphan check (an unparented gilt plate fell to the floor and showed
+  as an "unexplained light patch"). Probe odd pixels with a camera ray-cast before blaming the lighting.
+- Cloud CPU (2 cores): a 4K Cycles still ≈ 40–50 min at 40 samples. Review at 1080x1920 first; at 4K re-render only the
+  changed region (`--border` + `paste_tile.py`) instead of the whole frame.

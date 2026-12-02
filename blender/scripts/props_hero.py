@@ -253,7 +253,8 @@ def gospel_book(coll_parent, loc=(0, 0, 0), rot_z=0.0):
         f.data.materials.append(gold)
         frame_parts.append(f)
     cx, cz = 0.006, zt + 0.0022
-    cross = [('cross_v', (0.0105, 0.150, 0.0026), (cx, -0.004, cz + 0.0013), 0),
+    # the upright stands 0.4 mm proud of the bars: equal heights gave coincident top faces = black squares at the crossings
+    cross = [('cross_v', (0.0105, 0.150, 0.0030), (cx, -0.004, cz + 0.0015), 0),
              ('cross_main', (0.090, 0.0105, 0.0026), (cx, 0.033, cz + 0.0013), 0),
              ('cross_title', (0.044, 0.0085, 0.0026), (cx, 0.058, cz + 0.0013), 0),
              # foot-rest: slants UP on the viewer's left (the Good Thief's side)
@@ -432,6 +433,9 @@ def candle_with_stick(coll_parent, loc=(0, 0, 0), candle_h=0.15, seed=3):
             v.co.z += 0.0014 * math.sin(3 * a + 0.7) + 0.0008 * math.sin(7 * a)
     body.data.materials.append(wax)
     subsurf(body, 1, 2)
+    # drips overlap the candle body: subsurface scattering inside two intersecting volumes goes dark (they read as brown
+    # cracks), so the thin drips use the same wax WITHOUT SSS
+    drip_wax = mm.material('Wax_Beeswax', **{'Grime Amount': 0.04, 'SSS Amount': 0.0, 'Roughness Min': 0.3, 'Roughness Max': 0.42})
     drips = []
     for i in range(4):                                                    # wax drips running down the side
         a = rnd.uniform(0, 2 * math.pi)
@@ -443,7 +447,7 @@ def candle_with_stick(coll_parent, loc=(0, 0, 0), candle_h=0.15, seed=3):
             rr = r + 0.0009 * (1 - t * 0.3)                                # half-sunk into the candle
             aa = a + 0.05 * math.sin(t * 4 + i)
             pts.append((rr * math.cos(aa), rr * math.sin(aa), zt - L * t))
-        d = curve_obj(f'drip_{i}', pts, 0.0021, c, res=10, material=wax)
+        d = curve_obj(f'drip_{i}', pts, 0.0021, c, res=10, material=drip_wax)
         d.data.bevel_depth = 0.0021
         d.data.taper_radius_mode = 'MULTIPLY'
         drips.append(d)
@@ -453,7 +457,7 @@ def candle_with_stick(coll_parent, loc=(0, 0, 0), candle_h=0.15, seed=3):
         dr.location = pts[-1]
         dr.scale = (1, 1, 1.35)
         pt.shade_smooth(dr, 80)
-        dr.data.materials.append(wax)
+        dr.data.materials.append(drip_wax)
     # wick: curled, black, glowing tip
     wick_pts = [(0, 0, top - 0.002), (0.0002, 0, top + 0.004), (0.0009, 0.0002, top + 0.008), (0.0018, 0.0004, top + 0.0105)]
     wick = curve_obj('wick', wick_pts, 0.00055, c, res=12)
