@@ -1,0 +1,857 @@
+[
+ {
+  "word": "One",
+  "start": 0.2,
+  "end": 0.38
+ },
+ {
+  "word": "letter,",
+  "start": 0.48,
+  "end": 0.72
+ },
+ {
+  "word": "the",
+  "start": 1.24,
+  "end": 1.34
+ },
+ {
+  "word": "smallest",
+  "start": 1.46,
+  "end": 1.94
+ },
+ {
+  "word": "letter",
+  "start": 2.02,
+  "end": 2.22
+ },
+ {
+  "word": "in",
+  "start": 2.3,
+  "end": 2.42
+ },
+ {
+  "word": "Greek,",
+  "start": 2.48,
+  "end": 2.8
+ },
+ {
+  "word": "and",
+  "start": 3.26,
+  "end": 3.32
+ },
+ {
+  "word": "it",
+  "start": 3.36,
+  "end": 3.56
+ },
+ {
+  "word": "almost",
+  "start": 3.66,
+  "end": 4.019
+ },
+ {
+  "word": "changed",
+  "start": 4.08,
+  "end": 4.38
+ },
+ {
+  "word": "who",
+  "start": 4.42,
+  "end": 4.54
+ },
+ {
+  "word": "Christians",
+  "start": 4.58,
+  "end": 5.0
+ },
+ {
+  "word": "believe",
+  "start": 5.08,
+  "end": 5.32
+ },
+ {
+  "word": "Jesus",
+  "start": 5.42,
+  "end": 5.78
+ },
+ {
+  "word": "is.",
+  "start": 5.86,
+  "end": 6.06
+ },
+ {
+  "word": "Listen,",
+  "start": 6.64,
+  "end": 6.92
+ },
+ {
+  "word": "homoousios,",
+  "start": 7.56,
+  "end": 8.52
+ },
+ {
+  "word": "homoiousios.",
+  "start": 9.28,
+  "end": 10.42
+ },
+ {
+  "word": "Hear",
+  "start": 11.04,
+  "end": 11.16
+ },
+ {
+  "word": "the",
+  "start": 11.2,
+  "end": 11.26
+ },
+ {
+  "word": "difference?",
+  "start": 11.3,
+  "end": 11.7
+ },
+ {
+  "word": "One",
+  "start": 12.28,
+  "end": 12.48
+ },
+ {
+  "word": "tiny",
+  "start": 12.62,
+  "end": 13.06
+ },
+ {
+  "word": "I.",
+  "start": 13.2,
+  "end": 13.42
+ },
+ {
+  "word": "In",
+  "start": 14.02,
+  "end": 14.06
+ },
+ {
+  "word": "the",
+  "start": 14.1,
+  "end": 14.18
+ },
+ {
+  "word": "300s,",
+  "start": 14.22,
+  "end": 14.94
+ },
+ {
+  "word": "a",
+  "start": 15.12,
+  "end": 15.18
+ },
+ {
+  "word": "priest",
+  "start": 15.24,
+  "end": 15.52
+ },
+ {
+  "word": "named",
+  "start": 15.56,
+  "end": 15.74
+ },
+ {
+  "word": "Arius",
+  "start": 15.94,
+  "end": 16.32
+ },
+ {
+  "word": "taught",
+  "start": 16.42,
+  "end": 16.6
+ },
+ {
+  "word": "that",
+  "start": 16.64,
+  "end": 16.76
+ },
+ {
+  "word": "Jesus",
+  "start": 16.84,
+  "end": 17.18
+ },
+ {
+  "word": "was",
+  "start": 17.24,
+  "end": 17.38
+ },
+ {
+  "word": "created,",
+  "start": 17.46,
+  "end": 18.0
+ },
+ {
+  "word": "glorious,",
+  "start": 18.48,
+  "end": 19.12
+ },
+ {
+  "word": "but",
+  "start": 19.56,
+  "end": 19.72
+ },
+ {
+  "word": "not",
+  "start": 19.82,
+  "end": 20.08
+ },
+ {
+  "word": "God.",
+  "start": 20.14,
+  "end": 20.46
+ },
+ {
+  "word": "In",
+  "start": 21.0,
+  "end": 21.1
+ },
+ {
+  "word": "325,",
+  "start": 21.28,
+  "end": 21.96
+ },
+ {
+  "word": "the",
+  "start": 22.12,
+  "end": 22.22
+ },
+ {
+  "word": "Church",
+  "start": 22.26,
+  "end": 22.5
+ },
+ {
+  "word": "answered",
+  "start": 22.64,
+  "end": 22.88
+ },
+ {
+  "word": "at",
+  "start": 22.92,
+  "end": 23.0
+ },
+ {
+  "word": "Nicaea",
+  "start": 23.04,
+  "end": 23.5
+ },
+ {
+  "word": "with",
+  "start": 23.56,
+  "end": 23.68
+ },
+ {
+  "word": "one",
+  "start": 23.88,
+  "end": 24.04
+ },
+ {
+  "word": "word,",
+  "start": 24.14,
+  "end": 24.4
+ },
+ {
+  "word": "homoousios,",
+  "start": 24.9,
+  "end": 25.84
+ },
+ {
+  "word": "the",
+  "start": 26.32,
+  "end": 26.44
+ },
+ {
+  "word": "same",
+  "start": 26.56,
+  "end": 26.9
+ },
+ {
+  "word": "essence",
+  "start": 26.96,
+  "end": 27.34
+ },
+ {
+  "word": "as",
+  "start": 27.4,
+  "end": 27.5
+ },
+ {
+  "word": "the",
+  "start": 27.54,
+  "end": 27.64
+ },
+ {
+  "word": "Father,",
+  "start": 27.68,
+  "end": 28.0
+ },
+ {
+  "word": "fully",
+  "start": 28.58,
+  "end": 28.86
+ },
+ {
+  "word": "God.",
+  "start": 29.0,
+  "end": 29.34
+ },
+ {
+  "word": "Then",
+  "start": 29.92,
+  "end": 30.14
+ },
+ {
+  "word": "compromise",
+  "start": 30.36,
+  "end": 30.94
+ },
+ {
+  "word": "words",
+  "start": 30.98,
+  "end": 31.22
+ },
+ {
+  "word": "spread,",
+  "start": 31.32,
+  "end": 31.58
+ },
+ {
+  "word": "homoiousios,",
+  "start": 32.1,
+  "end": 33.06
+ },
+ {
+  "word": "not",
+  "start": 33.56,
+  "end": 33.72
+ },
+ {
+  "word": "the",
+  "start": 33.76,
+  "end": 33.9
+ },
+ {
+  "word": "same",
+  "start": 34.0,
+  "end": 34.28
+ },
+ {
+  "word": "essence,",
+  "start": 34.34,
+  "end": 34.76
+ },
+ {
+  "word": "just",
+  "start": 35.12,
+  "end": 35.38
+ },
+ {
+  "word": "similar.",
+  "start": 35.48,
+  "end": 35.84
+ },
+ {
+  "word": "One",
+  "start": 36.38,
+  "end": 36.48
+ },
+ {
+  "word": "extra",
+  "start": 36.54,
+  "end": 36.78
+ },
+ {
+  "word": "letter.",
+  "start": 36.82,
+  "end": 37.08
+ },
+ {
+  "word": "Harmless,",
+  "start": 37.54,
+  "end": 37.94
+ },
+ {
+  "word": "right?",
+  "start": 38.04,
+  "end": 38.22
+ },
+ {
+  "word": "Wrong.",
+  "start": 38.84,
+  "end": 39.22
+ },
+ {
+  "word": "Similar",
+  "start": 39.8,
+  "end": 40.22
+ },
+ {
+  "word": "leaves",
+  "start": 40.38,
+  "end": 40.64
+ },
+ {
+  "word": "room",
+  "start": 40.7,
+  "end": 40.9
+ },
+ {
+  "word": "for",
+  "start": 40.94,
+  "end": 41.04
+ },
+ {
+  "word": "a",
+  "start": 41.08,
+  "end": 41.14
+ },
+ {
+  "word": "Christ",
+  "start": 41.18,
+  "end": 41.5
+ },
+ {
+  "word": "who",
+  "start": 41.54,
+  "end": 41.74
+ },
+ {
+  "word": "isn't",
+  "start": 41.82,
+  "end": 42.08
+ },
+ {
+  "word": "quite",
+  "start": 42.16,
+  "end": 42.36
+ },
+ {
+  "word": "God.",
+  "start": 42.46,
+  "end": 42.78
+ },
+ {
+  "word": "And",
+  "start": 43.18,
+  "end": 43.28
+ },
+ {
+  "word": "for",
+  "start": 43.34,
+  "end": 43.42
+ },
+ {
+  "word": "a",
+  "start": 43.48,
+  "end": 43.52
+ },
+ {
+  "word": "while,",
+  "start": 43.58,
+  "end": 43.88
+ },
+ {
+  "word": "the",
+  "start": 44.16,
+  "end": 44.24
+ },
+ {
+  "word": "compromises",
+  "start": 44.3,
+  "end": 44.94
+ },
+ {
+  "word": "were",
+  "start": 44.98,
+  "end": 45.12
+ },
+ {
+  "word": "winning.",
+  "start": 45.18,
+  "end": 45.48
+ },
+ {
+  "word": "St.",
+  "start": 46.0,
+  "end": 46.16
+ },
+ {
+  "word": "Jerome",
+  "start": 46.22,
+  "end": 46.56
+ },
+ {
+  "word": "wrote",
+  "start": 46.6,
+  "end": 46.78
+ },
+ {
+  "word": "that",
+  "start": 46.82,
+  "end": 46.92
+ },
+ {
+  "word": "the",
+  "start": 46.96,
+  "end": 47.1
+ },
+ {
+  "word": "whole",
+  "start": 47.22,
+  "end": 47.48
+ },
+ {
+  "word": "world",
+  "start": 47.62,
+  "end": 47.9
+ },
+ {
+  "word": "groaned",
+  "start": 48.04,
+  "end": 48.58
+ },
+ {
+  "word": "and",
+  "start": 48.92,
+  "end": 49.02
+ },
+ {
+  "word": "found",
+  "start": 49.14,
+  "end": 49.34
+ },
+ {
+  "word": "itself",
+  "start": 49.38,
+  "end": 49.78
+ },
+ {
+  "word": "Arian.",
+  "start": 49.94,
+  "end": 50.34
+ },
+ {
+  "word": "One",
+  "start": 50.88,
+  "end": 51.02
+ },
+ {
+  "word": "bishop",
+  "start": 51.12,
+  "end": 51.46
+ },
+ {
+  "word": "wouldn't",
+  "start": 51.66,
+  "end": 51.9
+ },
+ {
+  "word": "bend,",
+  "start": 51.98,
+  "end": 52.26
+ },
+ {
+  "word": "St.",
+  "start": 52.74,
+  "end": 52.94
+ },
+ {
+  "word": "Athanasius,",
+  "start": 53.02,
+  "end": 53.68
+ },
+ {
+  "word": "exiled",
+  "start": 54.12,
+  "end": 54.54
+ },
+ {
+  "word": "five",
+  "start": 54.78,
+  "end": 55.08
+ },
+ {
+  "word": "times.",
+  "start": 55.18,
+  "end": 55.64
+ },
+ {
+  "word": "Athanasius",
+  "start": 56.18,
+  "end": 56.88
+ },
+ {
+  "word": "against",
+  "start": 57.32,
+  "end": 57.7
+ },
+ {
+  "word": "the",
+  "start": 57.76,
+  "end": 57.84
+ },
+ {
+  "word": "world.",
+  "start": 57.9,
+  "end": 58.22
+ },
+ {
+  "word": "Why",
+  "start": 58.78,
+  "end": 58.94
+ },
+ {
+  "word": "fight",
+  "start": 59.08,
+  "end": 59.28
+ },
+ {
+  "word": "over",
+  "start": 59.34,
+  "end": 59.52
+ },
+ {
+  "word": "one",
+  "start": 59.74,
+  "end": 59.9
+ },
+ {
+  "word": "letter?",
+  "start": 59.96,
+  "end": 60.24
+ },
+ {
+  "word": "Because",
+  "start": 60.68,
+  "end": 60.92
+ },
+ {
+  "word": "a",
+  "start": 60.96,
+  "end": 61.02
+ },
+ {
+  "word": "creature",
+  "start": 61.1,
+  "end": 61.5
+ },
+ {
+  "word": "can't",
+  "start": 61.64,
+  "end": 61.96
+ },
+ {
+  "word": "save",
+  "start": 62.04,
+  "end": 62.3
+ },
+ {
+  "word": "you.",
+  "start": 62.36,
+  "end": 62.48
+ },
+ {
+  "word": "Only",
+  "start": 62.9,
+  "end": 63.16
+ },
+ {
+  "word": "God",
+  "start": 63.3,
+  "end": 63.56
+ },
+ {
+  "word": "can",
+  "start": 63.64,
+  "end": 63.76
+ },
+ {
+  "word": "unite",
+  "start": 63.82,
+  "end": 64.12
+ },
+ {
+  "word": "us",
+  "start": 64.18,
+  "end": 64.28
+ },
+ {
+  "word": "to",
+  "start": 64.319,
+  "end": 64.42
+ },
+ {
+  "word": "God.",
+  "start": 64.459,
+  "end": 64.78
+ },
+ {
+  "word": "And",
+  "start": 65.16,
+  "end": 65.22
+ },
+ {
+  "word": "if",
+  "start": 65.26,
+  "end": 65.36
+ },
+ {
+  "word": "Christ",
+  "start": 65.4,
+  "end": 65.72
+ },
+ {
+  "word": "is",
+  "start": 65.78,
+  "end": 65.92
+ },
+ {
+  "word": "truly",
+  "start": 66.0,
+  "end": 66.36
+ },
+ {
+  "word": "God,",
+  "start": 66.44,
+  "end": 66.72
+ },
+ {
+  "word": "then",
+  "start": 67.04,
+  "end": 67.16
+ },
+ {
+  "word": "God",
+  "start": 67.26,
+  "end": 67.5
+ },
+ {
+  "word": "became",
+  "start": 67.56,
+  "end": 67.94
+ },
+ {
+  "word": "man",
+  "start": 68.02,
+  "end": 68.34
+ },
+ {
+  "word": "so",
+  "start": 68.64,
+  "end": 68.72
+ },
+ {
+  "word": "that",
+  "start": 68.76,
+  "end": 68.92
+ },
+ {
+  "word": "man",
+  "start": 69.0,
+  "end": 69.26
+ },
+ {
+  "word": "could",
+  "start": 69.32,
+  "end": 69.44
+ },
+ {
+  "word": "become",
+  "start": 69.48,
+  "end": 69.8
+ },
+ {
+  "word": "God",
+  "start": 69.9,
+  "end": 70.24
+ },
+ {
+  "word": "by",
+  "start": 70.56,
+  "end": 70.7
+ },
+ {
+  "word": "grace.",
+  "start": 70.76,
+  "end": 71.2
+ },
+ {
+  "word": "Every",
+  "start": 71.72,
+  "end": 71.94
+ },
+ {
+  "word": "Sunday,",
+  "start": 72.04,
+  "end": 72.42
+ },
+ {
+  "word": "the",
+  "start": 72.56,
+  "end": 72.64
+ },
+ {
+  "word": "Church",
+  "start": 72.72,
+  "end": 72.98
+ },
+ {
+  "word": "still",
+  "start": 73.16,
+  "end": 73.36
+ },
+ {
+  "word": "confesses",
+  "start": 73.42,
+  "end": 73.92
+ },
+ {
+  "word": "it,",
+  "start": 73.96,
+  "end": 74.08
+ },
+ {
+  "word": "of",
+  "start": 74.46,
+  "end": 74.64
+ },
+ {
+  "word": "one",
+  "start": 74.78,
+  "end": 74.92
+ },
+ {
+  "word": "essence",
+  "start": 75.06,
+  "end": 75.44
+ },
+ {
+  "word": "with",
+  "start": 75.48,
+  "end": 75.6
+ },
+ {
+  "word": "the",
+  "start": 75.62,
+  "end": 75.72
+ },
+ {
+  "word": "Father.",
+  "start": 75.78,
+  "end": 76.12
+ },
+ {
+  "word": "One",
+  "start": 76.76,
+  "end": 76.92
+ },
+ {
+  "word": "letter.",
+  "start": 77.0,
+  "end": 77.26
+ }
+]

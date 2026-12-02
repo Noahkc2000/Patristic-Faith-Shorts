@@ -23,7 +23,7 @@ export type Pose =
   | 'explain' | 'thinkChin' | 'welcome' | 'handOnHeart' | 'reachUp' | 'reachDown' | 'headInHands' | 'handsToCheeks' | 'recoil' | 'stop' | 'comfort';
 
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean};
+export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup';
 
 export type Look = {
@@ -709,8 +709,8 @@ export const Person: React.FC<PersonProps> = ({
             <g transform={`translate(${px2} ${py2}) scale(${k * es} ${k * es * bs * (almond ? 0.72 : deep ? 0.85 : 1)})`}>
               <clipPath id={`${uid}sbl${side}`}><ellipse cx={0} cy={0} rx={19.5} ry={23.5} /></clipPath>
               <ellipse cx={0} cy={0} rx={17} ry={21} fill="#2A1A12" />
-              <circle cx={5} cy={-7} r={6.5} fill="#fff" />
-              <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />
+              <circle cx={5} cy={-7} r={6.5 * (0.45 + 0.55 * (fc.shine ?? 1))} fill="#fff" opacity={0.55 + 0.45 * (fc.shine ?? 1)} />
+              {(fc.shine ?? 1) > 0.6 && <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />}
               {(cover > 0.02 || lower > 0.02) && (
                 <g clipPath={`url(#${uid}sbl${side})`}>
                   {cover > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + cover * 42} fill={look.skin} />

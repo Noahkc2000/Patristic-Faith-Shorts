@@ -14,6 +14,7 @@ Promise.all([
   document.fonts.load("700 90px 'Cinzel'"),
   document.fonts.load("900 90px 'Cinzel'"),
   document.fonts.load("500 60px 'EB Garamond'"),
+  document.fonts.load("500 60px 'EB Garamond'", 'ὁμοούσιος ὁμοιούσιος τῷ Πατρί'),   // Greek + polytonic (greek-ext) subsets
   document.fonts.load("italic 500 60px 'EB Garamond'"),
   document.fonts.load("400 70px 'Patrick Hand'"),
   document.fonts.load("400 70px 'Permanent Marker'"),

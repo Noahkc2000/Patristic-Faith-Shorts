@@ -112,3 +112,15 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   of scaling below 1.
 - The rock-tomb set still looks like a stage (flat face, box hill): improve it (displaced curved hillside, sky) before using it
   in a wide shot. The interior bench works with a hue-neutral Shade + gold glow.
+
+## "One Letter" (homoousios, 2026-12-02)
+- Owner: Christ's eyes must not "sparkle" — `face.shine: 0.3` on CHRIST (smaller, softer highlight, no second dot).
+- Teaching devices that worked on stills: the two Greek words with the extra iota lit + a dotted gap in the other word;
+  the Creator/creation LINE diagram (Son below the line = Arius, above with the Father = Nicaea, wobbling on it = "similar");
+  a real map (world-atlas land-50m) for councils, compromise creeds spreading, cities going grey and the five exiles;
+  a gold solidus vs a gilded lead copy for "similar, not the same essence"; "Light from Light" with two clay lamps.
+- `crowdLook()` is modern dress — never in 4th-century scenes. Check every crowd for anachronisms.
+- Greek text: EB Garamond has Greek + polytonic; load it with a Greek sample string in fonts.ts. Space letters by real glyph
+  advances (ι is narrow) or the word looks broken apart.
+- Frame 1 must already show the hook image (the iota half-written and glowing), never an empty page.
+- Remotion copies all of public/ into every bundle: delete Blender `composite/` folders and /tmp/remotion-* when disk fills.

@@ -19,6 +19,7 @@ import {MoralThumb} from './moral/MoralThumb';
 import {GodVideo, godDuration} from './god/GodVideo';
 import {GodThumb} from './god/GodThumb';
 import {God5Video, god5Duration} from './god2/God2Video';
+import {IotaVideo, iotaDuration} from './iota/IotaVideo';
 import {PoseSheet} from './moral/PoseSheet';
 import {ExpressionSheet, GestureSheet} from './sheets/ReferenceSheets';
 import {CellTest, ChurchDollyTest} from './sets/SetTests';
@@ -59,6 +60,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="GestureSheet" component={GestureSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="GodThumb" component={GodThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="CanGodDie" component={GodVideo} durationInFrames={godDuration} fps={FPS} width={W} height={H} />
+    <Composition id="OneLetter" component={IotaVideo} durationInFrames={iotaDuration} fps={FPS} width={W} height={H} />
     <Composition id="CanGodDie5" component={God5Video} durationInFrames={god5Duration} fps={FPS} width={W} height={H} />
     <Composition id="MoralThumb" component={MoralThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="MoralArgument" component={MoralVideo} durationInFrames={moralDuration} fps={FPS} width={W} height={H} />
