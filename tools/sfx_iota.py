@@ -14,7 +14,7 @@ from scipy.signal import butter, lfilter, fftconvolve
 SR = 44100
 TOTAL = float(sys.argv[1])
 N = int(TOTAL * SR)
-rng = np.random.default_rng(21)
+rng = np.random.default_rng(7)
 W = json.load(open('src/data/iota_words.json'))
 nrm = lambda s: re.sub(r"[^a-z0-9]", '', s.lower().replace("'", ''))
 

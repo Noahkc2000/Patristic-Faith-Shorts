@@ -5,7 +5,7 @@
   3. Energy below 120 Hz in the mix does not exceed the voice's own low end (no rumble / drone).
   4. Spectral-peak list per 5 s window of everything that is NOT the voice; fail on sustained tones (music).
   5. Integrated loudness and true peak.
-Usage: python3 tools/qa_audio.py final.mp4   (stems from tools/mix_moral2.py are read from out/)"""
+Usage: python3 tools/qa_audio.py final.mp4 [stem_prefix]   (stems out/<prefix>_stem_*.wav from the mix script; default moral2)"""
 import json, subprocess, sys, wave
 import numpy as np
 
@@ -40,13 +40,14 @@ for i, q in enumerate(quiet):
 print(f'1. digital silence (>50 ms below -70 dBFS before the final fade): {"none" if not runs else runs}')
 ok &= not runs
 
-vo, fx, room = rd('out/moral2_stem_vo.wav'), rd('out/moral2_stem_fx.wav'), rd('out/moral2_stem_room.wav')
+PFX = sys.argv[2] if len(sys.argv) > 2 else 'moral2'          # which video's stems (moral2 / god5 / iota …)
+vo, fx, room = rd(f'out/{PFX}_stem_vo.wav'), rd(f'out/{PFX}_stem_fx.wav'), rd(f'out/{PFX}_stem_room.wav')
 w50 = int(0.05 * SR)
 r = lambda x: np.sqrt(np.convolve(x ** 2, np.ones(w50) / w50, mode='same'))
 vo_r, fx_r = r(vo), r(fx)
 speech = vo_r > np.max(vo_r) * 0.08
 typ = db(np.percentile(vo_r[speech], 95))
-events = json.load(open('out/moral2_fx_list.json'))
+events = json.load(open(f'out/{PFX}_fx_list.json'))
 worst = []
 for k, (t0, name) in enumerate(events):
     a = int(t0 * SR); b = int((events[k + 1][0] if k + 1 < len(events) else dur) * SR)

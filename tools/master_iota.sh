@@ -13,6 +13,6 @@ gv() { echo "$M" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1']
 ffmpeg -loglevel error -y -i "$IN" -i out/iota_mix.wav -map 0:v -map 1:a \
   -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(gv input_i):measured_TP=$(gv input_tp):measured_LRA=$(gv input_lra):measured_thresh=$(gv input_thresh):offset=$(gv target_offset):linear=true,aresample=48000" \
   -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$OUT"
-python3 tools/qa_audio.py "$OUT"
+python3 tools/qa_audio.py "$OUT" iota
 ffprobe -v error -show_entries format=duration:stream=codec_type -of compact "$OUT" | tr '\n' ' '
 echo; echo "OK: $OUT is complete"

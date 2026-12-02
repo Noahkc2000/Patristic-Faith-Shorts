@@ -324,7 +324,7 @@ const MonkShot: React.FC<ShotProps & {start: number; frame: {dx: number; dy: num
   );
 };
 export const S2: React.FC<ShotProps> = ({t, T}) => (
-  <MonkShot t={t} T={T} start={T.listen} frame={{dx: 60, dy: 30, z: 1.7, z2: 1.78}} expressions={[[-1, 'curious']]} hands={{l: [-120, -330], r: [96, -640]}} turn={0.2} />
+  <MonkShot t={t} T={T} start={T.listen} frame={{dx: 60, dy: -40, z: 1.7, z2: 1.78}} expressions={[[-1, 'curious']]} hands={{l: [-120, -330], r: [96, -640]}} turn={0.2} />
 );
 /* S3 (7.6–11 s): the two words written one under the other */
 export const S3: React.FC<ShotProps> = ({t, T}) => {
@@ -609,7 +609,7 @@ export const S16: React.FC<ShotProps> = ({t, T}) => {
 };
 /* S17 / S18: "Harmless, right?" (shrug) → "Wrong." (stern, punch-in) */
 export const S17: React.FC<ShotProps> = ({t, T}) => (
-  <MonkShot t={t} T={T} start={T.harmless} frame={{dx: -30, dy: 120, z: 1.25, z2: 1.3}} expressions={[[-1, 'confused']]} poses={[[-1, 'shrug']]} turn={-0.1} />
+  <MonkShot t={t} T={T} start={T.harmless} frame={{dx: -30, dy: 40, z: 1.25, z2: 1.3}} expressions={[[-1, 'confused']]} poses={[[-1, 'shrug']]} turn={-0.1} />
 );
 export const S18: React.FC<ShotProps> = ({t, T}) => (
   <MonkShot t={t} T={T} start={T.wrong} frame={{dx: 30, dy: -40, z: 1.9, z2: 2.25}} expressions={[[-1, 'stern']]} poses={[[-1, 'stop']]} turn={0} punch={T.wrong + 0.05} />
@@ -744,7 +744,7 @@ export const S25: React.FC<ShotProps> = ({t, T}) => {
 export const S26: React.FC<ShotProps> = ({t, T}) => {
   const id = uidOf();
   return (
-    <Cam t={t} keys={[{t: T.against, x: 640, y: 1150, z: 1.15, r: 0}, {t: T.why, x: 600, y: 1120, z: 1.25, ease: 'sine'}]}>
+    <Cam t={t} keys={[{t: T.against, x: 640, y: 940, z: 1.15, r: 0}, {t: T.why, x: 600, y: 930, z: 1.22, ease: 'sine'}]}>
       <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#141820" /><stop offset="1" stopColor="#3A3A44" /></linearGradient></defs>
       <rect x={-200} y={-200} width={1480} height={2400} fill={`url(#${id}s)`} />
       {/* storm clouds over the world (left), dawn behind the saint (right) */}
@@ -757,15 +757,15 @@ export const S26: React.FC<ShotProps> = ({t, T}) => {
       <path d="M 640 1600 L 700 1380 L 860 1340 L 1000 1400 L 1080 1600 Z" fill="#4A4038" stroke={INK} strokeWidth={6} />
       <Person look={ATHAN} x={850} y={1380} scale={0.82} t={t} seed={220} build={0.9} turn={-0.4} lookX={-0.6} expression="stern" pose="book" hold={{l: <GospelHeld />}} />
       <g opacity={ramp(t, T.against + 0.3, T.against + 0.6)}>
-        <text x={540} y={1760} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={58} fill="#F2D27A" letterSpacing={4}>ATHANASIUS</text>
-        <text x={540} y={1830} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={46} fill="#EFE3C8" letterSpacing={6}>CONTRA MUNDUM</text>
+        <text x={560} y={480} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={58} fill="#F2D27A" letterSpacing={4}>ATHANASIUS</text>
+        <text x={560} y={545} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={46} fill="#EFE3C8" letterSpacing={6}>CONTRA MUNDUM</text>
       </g>
     </Cam>
   );
 };
 /* S27: the monk asks "Why fight over one letter?" */
 export const S27: React.FC<ShotProps> = ({t, T}) => (
-  <MonkShot t={t} T={T} start={T.why} frame={{dx: 90, dy: 60, z: 1.5, z2: 1.58, r: 2}} expressions={[[-1, 'curious']]} poses={[[-1, 'thinkChin']]} turn={0.25} />
+  <MonkShot t={t} T={T} start={T.why} frame={{dx: 90, dy: -30, z: 1.5, z2: 1.58, r: 2}} expressions={[[-1, 'curious']]} poses={[[-1, 'thinkChin']]} turn={0.25} />
 );
 /* S28 (60.7–62.9 s): "a creature can't save you" — a man in a pit; another man (a creature too) tries to lift him and both slide back */
 const Pit: React.FC<{t: number; light?: number}> = ({t, light = 0}) => (
@@ -799,19 +799,19 @@ export const S28: React.FC<ShotProps> = ({t, T}) => {
 };
 /* S29 (62.9–65.2 s): "Only God can unite us to God" — light opens above, Christ comes down and takes him by the wrist */
 export const S29: React.FC<ShotProps> = ({t, T}) => {
-  const down = ramp(t, T.only - 0.1, T.only + 0.6, eo), up = ramp(t, T.unite, T.unite + 0.9, (x) => x * x * (3 - 2 * x));
+  const down = ramp(t, T.only - 0.25, T.only + 0.3, eo), up = ramp(t, T.unite, T.unite + 0.9, (x) => x * x * (3 - 2 * x));
   const ms = 0.72, mx = 420, my = 1760 - up * 330;                 // the man
-  const wrist: [number, number] = [mx + 70 * ms, my - 900 * ms];     // his raised right hand (rig units → screen)
-  const cs = 0.78, cx = 610, cy = lin(-300, wrist[1] + 330 * cs, down);   // Christ comes down the light to that hand
+  const wrist: [number, number] = [mx + 150 * ms, my - 690 * ms];    // his raised right hand (the reachUp target, rig units → screen)
+  const cs = 0.78, cx = wrist[0] + 230 * cs, cy = lin(-300, wrist[1] + 200 * cs, down);   // Christ comes down the light to that hand
   const toC = (p: [number, number]): [number, number] => [(p[0] - cx) / cs, (p[1] - cy) / cs];
   const grip = down > 0.95;
   return (
-    <Cam t={t} keys={[{t: T.only, x: 540, y: 1300, z: 1.15}, {t: T.unite, x: 540, y: 1180, z: 1.1, ease: 'sine'}, {t: T.andIf, x: 540, y: 1000, z: 1.06, ease: 'sine'}]}>
+    <Cam t={t} keys={[{t: T.only, x: 540, y: 1150, z: 1.15}, {t: T.unite, x: 540, y: 1010, z: 1.1, ease: 'sine'}, {t: T.andIf, x: 540, y: 860, z: 1.06, ease: 'sine'}]}>
       <Pit t={t} light={down} />
       <Person look={ISRAELITE_MAN} x={mx} y={my} scale={ms} t={t} seed={231} turn={0.3} lookX={0.5} lookY={-0.7} pitch={-0.25} expression={up > 0.3 ? 'awe' : 'worried'}
-        hands={{l: [-130, -360], r: [70, -900]}} handShape={{r: 'open'}} />
+        hands={{l: [-100, -230], r: [150, -690]}} handShape={{r: grip ? 'grip' : 'open'}} />
       <Person look={CHRIST} x={cx} y={cy} scale={cs} t={t} seed={61} turn={-0.2} lookX={-0.4} lookY={0.55} pitch={0.15} expression="warm"
-        hands={{l: grip ? toC(wrist) : [-200, -420], r: [140, -420]}} handShape={{l: grip ? 'grip' : 'open'}} />
+        hands={{l: grip ? toC(wrist) : [-210, -300], r: [110, -330]}} handShape={{l: grip ? 'grip' : 'open'}} />
     </Cam>
   );
 };

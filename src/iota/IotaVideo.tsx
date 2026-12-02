@@ -54,7 +54,7 @@ export const SHOTS_I: Shot[] = [
 
 /** Captions step aside while the words / a quote are written on screen. */
 const hideCaps = (t: number) => (t >= T.homo1 - 0.05 && t < T.in300) || (t >= T.homo2 && t < T.same) || (t >= T.homoi2 && t < T.notSame)
-  || (t >= T.whole - 0.1 && t < T.bishop) || (t >= T.ofOne - 0.1 && t < T.oneEnd);
+  || (t >= T.whole - 0.1 && t < T.bishop) || (t >= T.against + 0.3 && t < T.why) || (t >= T.ofOne - 0.1 && t < T.oneEnd);
 const scrimAt = (t: number) => (t < T.listen || (t >= T.homo1 && t < T.in300) || (t >= T.extra && t < T.harmless) || t >= T.oneEnd ? 0.6 : (t >= T.in300 && t < T.taught) || (t >= T.in325 && t < T.church) ? 0.7 : 0);
 
 export const IotaVideo: React.FC<{hideCaptions?: boolean}> = ({hideCaptions}) => {
