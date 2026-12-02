@@ -8,6 +8,14 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 # head-angle/background references from the owner, reference-name → rig tables, and LESSONS.md from every video so far).
 # Load it for any new video or fix. Add every new owner correction there (LESSONS.md) as well as to the Corrections log below.
 
+# ★ BEFORE building ANY interior, building, solid 3D object, water or wind scene, READ IN FULL (owner, 2026-12-02):
+#   `.claude/skills/apostolic-shorts/references/pack2/INTERIORS_AND_3D.md` (rooms/buildings in real 3D coordinates through ONE
+#   camera; Blender Path A or engine/camera.py Path B; sizes; 3-tone shading, contact shadows, thickness; church/cell/upper room/
+#   tomb layouts) and `.../pack2/NATURE_MOTION.md` (sums of deep-water waves, Gerstner storms, perspective water, reflections,
+#   spring-damper floaters; traveling gusts, spring sway, base-to-tip hierarchy, cloth/hair/flame/smoke). Study the matching
+#   sheet/clip in `.../pack2/assets/reference/` first, then use the modules: `engine/water.py`, `engine/wind.py`,
+#   `engine/camera.py`, `blender/` (sets + toon/outline render + camera JSON). Never fake perspective by eye.
+
 # ★ ANIMATION STANDARDS v2 — owner, 2026-12-01. READ FIRST. These WIN over every older rule below where they conflict.
 Channel name in the owner's new standards: "Apostolic Faith Animated". Default: Shorts 1080x1920, 30 fps, 45–62 s, ElevenLabs VO.
 Captions: keep the Jonah v5 bold style (owner: "as of now make that the way you do captions") — see the 2026-12-01 caption rule

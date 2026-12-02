@@ -22,3 +22,8 @@ voiceover/output/*.mp3
 public/god/
 tools/bin/
 review_v2/
+
+# Blender / engine renders (regenerate from the scripts)
+blender/renders/
+public/sets/
+engine/out/

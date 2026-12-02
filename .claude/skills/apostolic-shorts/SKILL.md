@@ -18,6 +18,11 @@ Files in this skill (open them when the step needs them):
   `npx remotion still ExpressionSheet …` / `GestureSheet …` after changing the rig).
 - `references/REFERENCE_LIBRARY.md` — free CC0 sources (Kenney, Poly Haven, OpenGameArt, CMU mocap). Study structure only;
   only CC0 material may enter the project, recorded in a LICENSES.md.
+- `references/pack2/INTERIORS_AND_3D.md` + `references/pack2/NATURE_MOTION.md` — READ IN FULL before any interior, building,
+  solid object, water or wind scene. Style targets: `pack2/assets/reference/05_interiors_3d.png`, `interior_church_onepoint.png`,
+  `interior_cell_twopoint.png`, and the clips + source in `pack2/assets/reference/motion/`. Tools built from them:
+  `blender/` (Path A: headless sets, toon + outlines, layered renders, camera JSON), `engine/camera.py` (Path B), `engine/water.py`,
+  `engine/wind.py` — see `engine/README.md`.
 - `LESSONS.md` — everything learned from every video so far (Exodus, Jonah, Can God Die, Who Decides What's Evil). Skim it
   before every new video and before every render.
 
@@ -152,6 +157,23 @@ Poisson scatter, tree/cloud/water/sky generators, interior perspective helper). 
 Sahara dunes). Churches: Byzantine domes + THREE-BAR cross. Skin-hue protection: light changes brightness only.
 Background QA: ≥4 value-separated layers, haze toward the sky, one light direction, framing element, motion in every layer,
 feet on the ground at the right scale, low contrast behind faces, darker/clean behind captions.
+
+## 6b. Interiors, buildings, water and wind (pack 2 — read the two guides in full first)
+- **Rooms/buildings = real 3D through ONE camera.** Path A (camera moves, complex rooms): Blender sets in `blender/sets/`
+  (`church_nave` — §7 layout exactly, `monastery_cell`, `upper_room`, `rock_tomb`), rendered headless as bg/fg layers +
+  `camera.json` (`blender/README.md`); composite in Remotion with `<SetShot dir>` and place characters with
+  `cam.placePerson([x, y])` so feet stay on the floor at the right scale and they can stand behind foreground objects.
+  Path B (quick static rooms): `src/lib/camera3d.ts` (`Camera3D.look`, `boxFaces`, `projectFaces` far → near) in Remotion,
+  or `engine/camera.py` in Python. Horizon = eye height (1.6 m standing, 1.2 m seated); one-point for iconic calm shots,
+  two-point for most rooms, three-point only looking up into a dome / down from height; verticals stay vertical; 18–24 mm
+  for interiors, 28–35 mm characters in a room, 50–85 mm close-ups; sizes from the §3 table; walls show thickness;
+  contact shadows; one key light; warm candles vs cool windows; light pools; dark corners.
+- **Water** (`engine/water.py`): sums of directional deep-water waves (never one sine), Gerstner for storms, perspective
+  spacing, highlights only on lit crests, glitter column, wobbling darker+bluer reflections, floaters on springs sitting IN
+  the water, perspective ripple ellipses, gravity splashes. **Wind** (`engine/wind.py`): gusts that travel; everything that
+  sways is a spring (heavy slow/small, light fast/big, nothing in sync); base→tip hierarchy; cloth waves grow to the free
+  edge; one wind direction for clouds/rain/smoke/cloth/leaves; `sway_track()` for robes/hair. Demos: `engine/demos/*`.
+- Blender renders are slow (~25–45 s/frame with Freestyle): test with `--preview --still N`, render the final range once.
 
 ## 7. Captions, audio, QA
 Captions: `Captions` bold white ALL-CAPS Montserrat ExtraBold, black outline, spoken word yellow `#FFD93B`, max 3 words / 12
