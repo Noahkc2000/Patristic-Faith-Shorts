@@ -9,7 +9,10 @@
 $ErrorActionPreference = 'Stop'
 $Root    = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $Report  = Join-Path $Root 'setup\machine_report.txt'
-$cfgPath = Join-Path $env:APPDATA 'Claude\claude_desktop_config.json'
+# The Microsoft Store version of Claude keeps its settings inside its own package folder, not in %APPDATA%\Claude
+$store = Get-ChildItem "$env:LOCALAPPDATA\Packages\Claude_*\LocalCache\Roaming\Claude" -Directory -ErrorAction SilentlyContinue | Select-Object -First 1
+$cfgPath = if ($store) { Join-Path $store.FullName 'claude_desktop_config.json' } else { Join-Path $env:APPDATA 'Claude\claude_desktop_config.json' }
+Write-Host "Claude settings file: $cfgPath"
 $uvx = (Get-Command uvx -ErrorAction SilentlyContinue).Source
 if (-not $uvx) { $uvx = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Links\uvx.exe","$env:USERPROFILE\.local\bin\uvx.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }
 if (-not $uvx) { throw 'uvx not found - run setup_windows.ps1 first (it installs uv).' }
