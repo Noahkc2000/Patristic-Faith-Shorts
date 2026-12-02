@@ -83,25 +83,30 @@ class OliveTree(_Tree):
         self.pal = [hexc(c) for c in palette]
         self.trunk_col = hexc(trunk)
 
-    def draw(self, cv: Canvas, wind, t, dt, outline=4.0):
+    def draw(self, cv: Canvas, wind, t, dt, outline=4.0, shadow=True, xf=None):
+        """xf: optional (x, y) -> (x, y, scale) transform about the tree (e.g. a 3D fall); clumps stay round, only move/scale."""
         a = self.sway(wind, t, dt)
+        X = (lambda x, y: xf(x, y)[:2]) if xf else (lambda x, y: (x, y))
+        SC = (lambda x, y: xf(x, y)[2]) if xf else (lambda x, y: 1.0)
         x, gy, H = self.x, self.gy, self.h
         wv = wind.at(x, t)
         top = (x + math.sin(a) * H * 0.62, gy - math.cos(a) * H * 0.62)
-        cv.ellipse(x, gy + 2, H * 0.36, H * 0.045, fill=(0, 0, 0, 60))          # contact shadow
+        if shadow:
+            cv.ellipse(x, gy + 2, H * 0.36, H * 0.045, fill=(0, 0, 0, 60))      # contact shadow
         # twisted trunk in two strands, splitting into branches
         for side, w0 in ((-1, 0.07), (1, 0.06)):
             mid = (x + side * H * 0.05 + math.sin(a) * H * 0.3, gy - H * 0.32)
             end = (top[0] + side * H * 0.22 + math.sin(a * 1.6) * H * 0.08, top[1] + H * 0.05)
             pts = [(x + side * H * w0, gy), (mid[0] + side * H * 0.035, mid[1]), (end[0] + side * H * 0.015, end[1]),
                    (end[0] - side * H * 0.015, end[1] - H * 0.02), (mid[0] - side * H * 0.02, mid[1] - H * 0.02), (x - side * H * 0.01, gy)]
-            cv.poly(pts, self.trunk_col, INK, outline)
+            cv.poly([X(px, py) for px, py in pts], self.trunk_col, INK, outline)
         for dx, dy, r, ph in self.clumps:
             hfac = -dy
             off = math.sin(a * 1.4) * H * 0.22 * hfac + math.sin(t * 5.5 + ph) * 2.2 * wv + math.sin(t * 2.1 + ph) * 1.4
             cx = x + dx * H + off
             cy = gy + dy * H * 0.92 + abs(off) * 0.06
-            R = r * H
+            R = r * H * SC(cx, cy)
+            cx, cy = X(cx, cy)
             cv.ellipse(cx, cy, R * 1.25, R * 0.82, fill=(*self.pal[0], 255), outline=INK, width=outline * 0.75)
             cv.ellipse(cx - R * 0.18, cy - R * 0.16, R * 1.0, R * 0.6, fill=(*self.pal[1], 255))
             # silver flicker: leaves flip their pale undersides in the gust

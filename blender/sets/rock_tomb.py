@@ -99,6 +99,13 @@ def shot(name, frames):
     elif name == 'interior_out':               # inside, looking out through the low entrance into the dawn
         key_camera(cam, [(1, (-0.6, 3.2, 1.2), (0.2, -2.0, 0.9)), (frames, (-0.55, 3.1, 1.2), (0.2, -2.0, 0.9))])
         cam.data.lens = 20
+    elif name == 'exterior_high':               # high and far: one small grave in a rocky hillside (smallness)
+        cam.location = (7.5, -17.0, 7.5); look_at(cam, (-0.6, 0.5, 1.2)); cam.data.lens = 32
+    elif name == 'bench_glow':                  # wide on the burial bench; a gentle gold light rests on it (Can God Die? v5)
+        cam.location = (-1.45, 0.8, 1.45); look_at(cam, (1.9, 2.25, 0.55)); cam.data.lens = 17
+        from lib.geo import point_light
+        from lib.toon import srgb
+        point_light('divine_L', (1.2, 2.0, 1.4), srgb('#FFD98A'), 60, 0.6, None)
     elif name == 'bench':                       # the empty bench with the grave cloths
         key_camera(cam, [(1, (-0.8, 1.2, 1.4), (1.9, 2.1, 0.6)), (frames, (-0.7, 1.3, 1.38), (1.9, 2.1, 0.6))])
     return cam

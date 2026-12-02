@@ -17,7 +17,7 @@ const INK = C.ink;
 const lin = (a: number, b: number, p: number) => a + (b - a) * Math.min(1, Math.max(0, p));
 export type Times = Record<string, number>;
 export type ShotProps = {t: number; T: Times; talk: boolean};
-const CHRIST_RISEN = {...CHRIST, robe: '#F7F2E4', robeShade: '#E2D8C0', sleeveColor: '#F7F2E4', himation: '#EADBA8'};
+export const CHRIST_RISEN = {...CHRIST, robe: '#F7F2E4', robeShade: '#E2D8C0', sleeveColor: '#F7F2E4', himation: '#EADBA8'};
 
 /* ======================= 1. The Divine Liturgy today ======================= */
 export const G1: React.FC<ShotProps> = ({t, T}) => {
@@ -101,11 +101,11 @@ export const G2: React.FC<ShotProps> = ({t, T}) => {
 
 /* ======================= Crucifixion (icon composition) ======================= */
 const CRUX = {x: 540, base: 1820, cy: 1590, sc: 1.29};
-const Crucifixion: React.FC<{t: number; light?: number; beam?: number; descend?: number; sun?: boolean}> = ({t, light = 1, beam = 0, descend = 0, sun = false}) => {
+export const Crucifixion: React.FC<{t: number; light?: number; beam?: number; descend?: number; sun?: boolean; noBg?: boolean}> = ({t, light = 1, beam = 0, descend = 0, sun = false, noBg = false}) => {
   const {x, base, cy, sc} = CRUX;
   return (
     <g>
-      <Golgotha t={t} sun={sun} />
+      {!noBg && <Golgotha t={t} sun={sun} />}
       {beam > 0 && <SunBeam x0={1060} y0={-120} x1={x + 30} y1={base - 300} w={150} o={beam} />}
       {/* the divinity (gold light) never leaves: on the body, and going down into the earth with the soul */}
       {descend > 0 && (

@@ -27,7 +27,7 @@ export const ChurchDollyTest: React.FC = () => {
       <AbsoluteFill style={{background: '#000'}}>
         <SetShot dir="church_dolly">
           {(cam) => {
-            const p = cam.placePerson([-1.75, 9.9]);
+            const p = cam.placePerson([-0.8, 10.2]);
             return p.visible ? (
               <Dim id="dimMonk" k={0.86}>
                 <Person look={MONK} x={p.x} y={p.y} scale={p.scale} t={t + 2} seed={21} expression="serene" pose="idle" turn={0.35} lookX={0.5} lookY={-0.05} />

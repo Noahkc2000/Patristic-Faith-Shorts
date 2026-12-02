@@ -549,7 +549,7 @@ export const S12: React.FC<ShotProps> = ({t, T}) => {
 
 /* The Gospel book resting ON Christ's left palm (icon style): the book sits above the hand, its lower edge in the palm,
    the fingers wrap over the bottom front edge (drawn on top by the grip layering), and a strip of page edges shows its thickness. */
-const GospelHeld: React.FC = () => (
+export const GospelHeld: React.FC = () => (
   <g transform="translate(14 -60) rotate(-6)">
     <rect x={-50} y={56} width={100} height={14} rx={4} fill="#EFE3C8" stroke="#1B1611" strokeWidth={5} />
     <path d="M -40 62 L 40 62 M -40 66 L 40 66" stroke="#B9A57E" strokeWidth={2} />

@@ -15,7 +15,7 @@ from lib import props as P
 
 WALL = '#C2A27A'      # warm stone
 WALL_D = '#8E7052'
-CEIL = '#3A281C'
+CEIL = '#22406A'   # vaults painted deep blue with gold stars (common in Orthodox churches)
 WOOD = '#5A3A22'
 GOLD = P.GOLD
 
@@ -25,16 +25,39 @@ def pantocrator(cx, cy, z, r, c):
     def disc(name, x, y, rr, col, dz, n=24):
         prism(name, [(x + rr * math.cos(2 * math.pi * i / n), y + rr * math.sin(2 * math.pi * i / n)) for i in range(n)], 0.01, 'xy', z - dz,
               toon(f'pc_{col}', col), c)
-    disc('pc_ground', cx, cy, r * 0.62, '#E0BE4A', 0.0)
+    disc('pc_ground', cx, cy, r * 0.46, '#E0BE4A', 0.0)
     # bust: red chiton, blue himation over the left shoulder; his head toward the WEST (y−) so he is upright when seen from the doors
     prism('pc_robe', [(cx - r * 0.42, cy + r * 0.28), (cx + r * 0.42, cy + r * 0.28), (cx + r * 0.26, cy - r * 0.02), (cx - r * 0.26, cy - r * 0.02)],
           0.01, 'xy', z - 0.02, toon('pc_red', '#7A1F1F'), c)
     prism('pc_mantle', [(cx - r * 0.42, cy + r * 0.28), (cx - r * 0.05, cy + r * 0.28), (cx + r * 0.2, cy + r * 0.02), (cx - r * 0.26, cy - r * 0.02)],
           0.01, 'xy', z - 0.03, toon('pc_blue', '#1F3A5F'), c)
-    disc('pc_hair', cx, cy - r * 0.12, r * 0.17, '#3B2416', 0.035)
-    disc('pc_face', cx, cy - r * 0.13, r * 0.12, P.SKIN, 0.045)
-    prism('pc_beard', [(cx - r * 0.09, cy - r * 0.06), (cx + r * 0.09, cy - r * 0.06), (cx, cy + r * 0.06)], 0.01, 'xy', z - 0.055,
+    disc('pc_hair', cx, cy - r * 0.13, r * 0.2, '#3B2416', 0.035)
+    disc('pc_face', cx, cy - r * 0.15, r * 0.135, P.SKIN, 0.045)
+    prism('pc_beard', [(cx - r * 0.11, cy - r * 0.08), (cx + r * 0.11, cy - r * 0.08), (cx, cy + r * 0.07)], 0.01, 'xy', z - 0.055,
           toon('pc_hairm', '#3B2416'), c)
+
+
+def star_field(name, rects, z, c, mat, n=60, size=0.09, seed=3):
+    """Small gold 4-point stars painted on the underside of flat ceilings (one mesh, facing down)."""
+    import random, bpy
+    rnd = random.Random(seed)
+    verts, faces = [], []
+    for (x0, x1, y0, y1) in rects:
+        k = int(n * (x1 - x0) * (y1 - y0) / 30) + 4
+        for _ in range(k):
+            cx, cy, s = rnd.uniform(x0 + 0.2, x1 - 0.2), rnd.uniform(y0 + 0.2, y1 - 0.2), size * rnd.uniform(0.7, 1.3)
+            b = len(verts)
+            for j in range(8):
+                a = math.pi * j / 4
+                r = s if j % 2 == 0 else s * 0.32
+                verts.append((cx + r * math.cos(a), cy + r * math.sin(a), z))
+            faces.append(tuple(range(b + 7, b - 1, -1)))
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(verts, [], faces)
+    me.materials.append(mat)
+    ob = bpy.data.objects.new(name, me)
+    c.objects.link(ob)
+    return ob
 
 
 def build(frames=1):
@@ -75,11 +98,14 @@ def build(frames=1):
     box('ceil_e', -5.6, 5.6, 10.7, 22.8, 10, 10.4, dark, BG)
     box('ceil_l', -5.6, -2.6, 5.3, 10.7, 10, 10.4, dark, BG)
     box('ceil_r', 2.6, 5.6, 5.3, 10.7, 10, 10.4, dark, BG)
+    star_field('stars', [(-5.6, 5.6, -0.6, 4.4), (-5.6, 5.6, 11.3, 22.8), (-5.6, -3.2, 5.3, 10.7), (3.2, 5.6, 5.3, 10.7)], 9.995, NOL,
+               glow('star_gold', '#E0BE4A', 0.9))
+    point_light('vault_L', (0, 13.0, 7.5), srgb('#FFE2B0'), 140, 2.0, BG, shadow=False)   # warm candle glow up onto the east vault
     for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):   # pendentives: the corners between the square bay and the round drum
         a0 = math.atan2(sy, sx) - math.pi / 4
         arc = [(2.6 * math.cos(a0 + (math.pi / 2) * i / 8), 8 + 2.6 * math.sin(a0 + (math.pi / 2) * i / 8)) for i in range(9)]
         corner = (2.62 * sx, 8 + 2.72 * sy)
-        prism(f'pend{sx}{sy}', arc + [corner], 0.4, 'xy', 10.0, dark, BG)
+        prism(f'pend{sx}{sy}', arc + [corner], 0.4, 'xy', 10.0, plain, BG)
     n = 16
     for i in range(n):   # drum: wall segments with 8 window gaps (light enters from above)
         a0, a1 = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
@@ -93,8 +119,9 @@ def build(frames=1):
             ob.location = (2.585 * math.cos(am), 8 + 2.585 * math.sin(am), 0)
             ob.rotation_euler = (0, 0, am + math.pi / 2)
     dome('dome', 0, 8, 12.2, 2.8, toon('dome_in', '#2F5A8A'), BG)
-    pantocrator(0, 8, 14.95, 2.6, BG)
-    point_light('dome_L', (0, 8, 12.0), srgb('#DDE8F6'), 30, 1.5, BG)
+    pantocrator(0, 8, 14.62, 2.4, BG)
+    point_light('dome_L', (0, 8, 12.4), srgb('#DDE8F6'), 220, 2.0, BG, shadow=False)   # daylight from the drum windows
+    point_light('drum_L', (0, 8, 9.2), srgb('#FFE2B0'), 120, 2.0, BG, shadow=False)    # horos candles lighting the drum and pendentives
     # ---------- iconostasis (y = 16), standing on the solea ----------
     y = 16.0
     z0 = 0.3
@@ -200,6 +227,13 @@ def shot(name, frames):
         cam.location = (4.2, 2.0, 1.6); look_at(cam, (-1.5, 12.0, 1.6)); cam.data.lens = 24
     elif name == 'low_dome':            # low angle up into the dome (awe) — three-point on purpose
         cam.location = (0, 6.2, 0.5); look_at(cam, (0, 8.0, 14.0)); cam.data.lens = 18
+    elif name == 'crane_down':          # hook: start looking up at Christ Pantocrator in the dome, crane down + tilt to the nave
+        cam.data.lens = 18
+        key_camera(cam, [(1, (0.0, 5.6, 1.9), (0.0, 7.6, 14.5)), (int(frames * 0.25), (0.0, 5.3, 2.2), (0.0, 8.6, 12.0)),
+                         (frames, (0.0, 2.2, 2.4), (0.0, 16.0, 1.2))],
+                   lens_keys=[(1, 34.0), (int(frames * 0.3), 22.0), (frames, 18.0)])
+    elif name == 'pascha_side':         # the ending: low, from the solea looking back west at the people's faces (new angle on the people of S1)
+        cam.location = (0.9, 13.4, 1.25); look_at(cam, (-0.4, 4.0, 2.2)); cam.data.lens = 20
     elif name == 'side_iconostasis':    # side view along the iconostasis (pan)
         key_camera(cam, [(1, (-4.2, 12.6, 1.6), (0.5, 16.0, 1.8)), (frames, (-1.0, 12.6, 1.6), (3.5, 16.0, 1.8))])
         cam.data.lens = 28
