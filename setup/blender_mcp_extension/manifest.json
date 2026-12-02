@@ -1,0 +1,19 @@
+{
+  "manifest_version": "0.2",
+  "name": "mcp-for-blender",
+  "display_name": "MCP for Blender",
+  "version": "1.0.0",
+  "description": "Lets Claude see and build in your open Blender (BlenderMCP / MCP for Blender by ahujasid). Needs uv installed and the Blender add-on connected (MCP for Blender tab, press N).",
+  "author": { "name": "Apostolic Faith Animated (wrapper)", "url": "https://github.com/ahujasid/blender-mcp" },
+  "homepage": "https://github.com/ahujasid/blender-mcp",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "compatibility": { "platforms": ["win32", "darwin"] },
+  "license": "MIT"
+}
