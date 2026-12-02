@@ -1,0 +1,86 @@
+# "Can God Die?" v5 — owner's Mark voiceover (68.4 s). Built with everything from the apostolic-shorts skill + pack 2.
+# Colour script: warm church gold (hook) → cold cosmic dark (the questions) → icon gold (one person, two natures) →
+# storm grey-blue + blood-dark (the Cross) → dawn sunlight (the tree) → dark tomb / red Hades with growing gold →
+# Paschal gold-white bloom (trampled down death) → back to the church (loop to frame 1).
+# Holy figures: no halos, no rings at heads; Christ never smiling on the Cross (repose); light = rays / bloom behind figures.
+
+- id: S1_hook
+  words: "Every Sunday, Orthodox Christians sing something shocking,"   # 0.16–4.20
+  framing: WS → MS · angle: LOW (up into the dome) → eye level
+  camera: Blender church_nave 'crane_down' — start on Christ Pantocrator in the dome (frame 1 = striking + moving), crane down
+          past the horos to the congregation; the chandelier passes the lens (parallax)
+  characters: 4 modern parishioners (unique faces) holding candles, singing — mouths closed (narrator speaks, not them);
+              a chanter at the kliros; emotion: serene/prayerful, intensity 0.5, reason "Sunday Liturgy, worship"
+  background: church nave (bg) + near candle stand (fg layer); candle flames flicker; incense haze
+  sfx: church room tone, a soft censer chain clink on frame 1
+- id: S2_crucified
+  words: "that Christ, one of the Holy Trinity, was crucified."         # 4.20–8.38
+  framing: MS → CU (punch-in on "crucified") · angle: low
+  camera: icon-style Golgotha: shadow-play silhouette of the Cross against a storm sky (engine storm clouds + wind),
+          smash-cut feel on "crucified" (no crossfade)
+  characters: Christ on the Cross in silhouette/icon style, repose (no smile), reason "the shocking statement"
+  sfx: wind gust
+- id: S3_question
+  words: "So, can God die?"                                              # 8.38–10.96
+  framing: MCU · angle: eye level, slight push · narrator speaks (lip sync)
+  camera: monastery_cell 'desk_close' bg; the MONK at his desk lifts his eyes to camera on "die" (punch-in 10%)
+  emotion: curious → stern (level brows), reason "poses the question"; gesture: thinkChin then explain on "die"
+- id: S4_universe
+  words: "If God died, who held the universe together for three days?"   # 10.96–15.14
+  framing: EWS · angle: overhead-ish cosmic
+  camera: slow push into a galaxy; the Earth turns through THREE sunrises (one per "day") — the stars stay held in order
+  sfx: soft deep air (no boom)
+- id: S5_one_man
+  words: "But if only a man died, how could one man's death save the world?"  # 15.14–20.20
+  framing: CU → EWS (pull back) · angle: high (smallness)
+  camera: one small rock grave on a hill (rock_tomb exterior, far) → pull back to the whole world full of tiny lights (people)
+  emotion: none on screen; reason "the scale problem"
+- id: S6_one_person
+  words: "Christ is one person, the eternal Son,"                        # 20.20–23.28
+  framing: MS, symmetric (iconic) · angle: low
+  camera: Christ standing (blessing + Gospel resting on His palm), broad gold rays behind His whole figure (never a disc)
+  emotion: serene, reason "who He is"
+- id: S7_two_natures
+  words: "with two natures, fully God and fully man, united but never mixed."  # 23.28–29.70
+  framing: CU insert · angle: eye level
+  camera: the Fathers' image — iron in the fire: an iron bar glows in the forge flame (united), yet iron stays iron and fire stays
+          fire (never mixed): two-tone split on "never mixed"; return to Christ's face within 2 s ("fully man" = His hands)
+  sfx: forge breath, a soft ring of iron
+- id: S8_who_died
+  words: "So who died on the cross? The Son of God, truly."              # 29.70–33.82
+  framing: WS Golgotha → MCU · angle: low · storm engine sky, wind in the Theotokos' veil and St John's mantle (springs)
+  characters: Christ (repose, head bowed), the Theotokos (grief), St John (sorrow) — no smiles; punch-in on "truly"
+- id: S9_what_died
+  words: "But what died? Not His divinity. God cannot die. He died in His humanity."  # 33.82–40.64
+  framing: CU · angle: eye level → low
+  camera: the light behind the Cross stays steady and unbroken while the body hangs in death (divinity untouched);
+          on "humanity": His bowed head and the linen
+- id: S10_damascene
+  words: "St. John of Damascus said, \"Chop down a tree while the sun shines on it. The tree falls, but the sunlight is never cut.\""  # 40.64–48.30
+  framing: name card → WS hillside · angle: eye level
+  camera: St John of Damascus (monk's headwrap, unique face) on a short icon card; then the WIND engine hillside at dawn:
+          an olive in sunbeams; an axe (anticipation → chop → shake), the tree falls on a hinge with weight (not a sprite tilt),
+          leaves burst, the sunbeams pass straight through the empty space, uncut
+  sfx: three chops, creak, soft crash, birds
+- id: S11_soul_left
+  words: "And when His soul left His body, His divinity never left either one."  # 48.30–52.70
+  framing: MS · Blender rock_tomb 'bench': the body wrapped in linen on the bench lit by a gentle gold glow (divinity with the body);
+           the soul (Christ in white, serene) descends below with the same gold light (divinity with the soul)
+- id: S12_all_at_once
+  words: "As the Church sings, \"In the tomb with His body, in Hades with His soul, on the throne with the Father, all at once.\""  # 52.70–61.08
+  framing: three vertical panels appearing ON their words (hard cuts in): tomb (Blender) · Hades (cave recipe, red) · the throne
+           in light (the Father shown only as light, never an old man) → on "all at once" one gold light runs through all three
+- id: S13_swallowed
+  words: "Death swallowed a body and found God inside."                  # 61.08–64.62
+  framing: WS → impact · Hades as a dark maw closes (anticipation) — light bursts from inside (shake + gold flash 3 f + 6 f slow-mo),
+           the gates break
+  sfx: deep crack (high-passed), chains falling
+- id: S14_trampled
+  words: "That's why we sing, \"He trampled down death by death.\""      # 64.62–68.36
+  framing: LOW, symmetric icon (Anastasis) → back to the church
+  camera: Christ in radiant white on the broken gates laid as a cross, locks/keys scattered, raising Adam (white-haired) and Eve (red)
+          BY THE WRISTS; on "death by death" cut to the Paschal church: candles lit hand to hand, the congregation (same people as S1,
+          new angle) — held image 1.2 s with sound, loops into frame 1
+  emotion: Christ serene-triumphant (no grin), Adam & Eve awe → joy (after the reveal)
+captions: bold white caps / yellow spoken word, top 430, max 3 words; emphasis: SHOCKING, DIE, NEVER MIXED, TRAMPLED
+audio: no music; room tone per space (church, cell, cosmos air, hill wind, storm wind, tomb, Hades, church); ~10 visible-action SFX

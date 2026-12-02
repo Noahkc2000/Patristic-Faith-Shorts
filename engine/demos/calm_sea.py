@@ -17,11 +17,11 @@ HY = 860
 SUN = (600, HY - 70)
 
 field = WaveField.calm(1.1)
-sea = Sea(field, eye=1.6, horizon_y=HY, focal=640, far_col='#e2a07f', near_col='#1f3a60', hi_far='#ffd9b4', hi_near='#a9cbe9', light_x=SUN[0])
+sea = Sea(field, eye=1.9, horizon_y=HY, focal=640, far_col='#e2a07f', near_col='#1f3a60', hi_far='#ffd9b4', hi_near='#a9cbe9', light_x=SUN[0])
 glit = Glitter(180)
 rip = Ripples()
 boat = Floater(k_heave=26, c_heave=6.5, k_pitch=18, c_pitch=5.5)   # a heavy wooden boat: slow, smooth, slight lag
-ZB, BX = 22.0, 760.0
+ZB, BX = 13.0, 740.0
 # a fish leaps (nose first): ballistic arc, splash out and splash in, rings after each
 FX0, FZ, FT0, FVX, FVY = -1.4, 4.2, 2.3, 1.3, 3.3
 FT1 = FT0 + 2 * FVY / 9.81

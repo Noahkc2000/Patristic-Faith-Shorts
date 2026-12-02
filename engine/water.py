@@ -140,8 +140,8 @@ class Sea:
             for i in np.where(crest)[0] + 1:
                 # brighter and longer under the light (the glitter column), thin and dim elsewhere
                 under = math.exp(-((xs[i] - self.light_x) / (90 + 900 / z)) ** 2)
-                L = min(60, (10 + 90 / z) * (0.6 + h[i] * 4)) * (0.7 + 0.6 * under)
-                wdt = max(1.0, min(5, 1 + 3 / z))
+                L = min(80, (14 + 120 / z) * (0.6 + h[i] * 4)) * (0.7 + 0.6 * under)
+                wdt = max(1.2, min(6, 1.4 + 4 / z))
                 c = lerp(lerp(col, hi, 0.55), hi, under)
                 cv.line([(xs[i] - L / 2, ys[i] + wdt), (xs[i] + L / 2, ys[i] + wdt)], c, wdt)
             if z < 8:
@@ -288,7 +288,7 @@ class StormSea:
                     r2 = random.Random(j * 7 + k + i * 100)
                     fx = X[j] + r2.uniform(-28, 28) * (i / 2 + 0.5)
                     fy = Yp[j] + abs(fx - X[j]) * 0.25 + r2.uniform(0, 8)
-                    rr = 2.5 + i * 1.6
+                    rr = 5 + i * 4.5
                     o.ellipse(fx, fy, rr, rr * 0.6, fill=(226, 236, 240, 245))
                 if self.rng.random() < 0.3 * self.wind:
                     self.spray.append([X[j], Yp[j], self.rng.uniform(60, 180) * self.wind, -self.rng.uniform(70, 220), 0.0, i])
@@ -318,20 +318,20 @@ class StormSea:
 class Rain:
     """Thin streaks at the wind angle, falling fast, varied lengths and speeds, 30–50 % opacity."""
 
-    def __init__(self, n=280, angle_deg=17, seed=9):
+    def __init__(self, n=340, angle_deg=17, seed=9):
         r = random.Random(seed)
         self.d = [(r.uniform(0, 1180), r.uniform(0, 1920), r.uniform(0.7, 1.3)) for _ in range(n)]
         self.ang = math.radians(angle_deg)
 
-    def draw(self, cv: Canvas, t, col=(205, 218, 228, 105)):
+    def draw(self, cv: Canvas, t, col=(205, 218, 228, 120)):
         o = cv.overlay()
         sp = 1500
         vx, vy = math.sin(self.ang), math.cos(self.ang)
         for x, y, s in self.d:
             yy = (y + t * sp * s * vy) % 1920
             xx = (x + t * sp * s * vx) % 1180 - 50
-            L = 30 * s
-            o.line([(xx, yy), (xx - vx * L, yy - vy * L)], col, 1.2)
+            L = 62 * s
+            o.line([(xx, yy), (xx - vx * L, yy - vy * L)], col, 2.2)
         cv.merge(o)
 
 
@@ -430,7 +430,7 @@ class River:
             _, sp = self.depth_speed(sy)
             cx = sx + self.dir * rt * sp * 0.25
             for k in range(4):
-                rr = (rt - k * 0.22) * 55 * (0.5 + (sy - self.hy) / 900)
+                rr = (rt - k * 0.22) * 90 * (0.5 + (sy - self.hy) / 900)
                 if rr > 0:
-                    o.ellipse(cx, sy, rr, rr * 0.25, outline=(*col, int(200 * (1 - rt / 2.5) * (1 - k * 0.2))), width=1.6)
+                    o.ellipse(cx, sy, rr, rr * 0.25, outline=(*col, int(230 * (1 - rt / 2.5) * (1 - k * 0.2))), width=3.0)
         cv.merge(o)
