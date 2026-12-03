@@ -115,7 +115,7 @@ export const GreekWord: React.FC<{x: number; y: number; word: 'homo' | 'homoi'; 
   });
   return <g>{nodes}</g>;
 };
-const Translit: React.FC<{x: number; y: number; text: string; sub?: string; o?: number; hi?: [number, number]}> = ({x, y, text, sub, o = 1, hi}) => (
+export const Translit: React.FC<{x: number; y: number; text: string; sub?: string; o?: number; hi?: [number, number]}> = ({x, y, text, sub, o = 1, hi}) => (
   <g opacity={o}>
     <text x={x} y={y} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={54} letterSpacing={4} fill="#5A3A22">
       {hi ? <>{text.slice(0, hi[0])}<tspan fill="#B8231A">{text.slice(hi[0], hi[1])}</tspan>{text.slice(hi[1])}</> : text}

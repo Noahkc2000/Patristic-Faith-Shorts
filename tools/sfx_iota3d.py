@@ -97,7 +97,7 @@ def space(kind, n):
 
 plan = [(0, 'desk'), (T['and1'], 'church'), (T['listen'], 'cell'), (T['homo1'], 'desk'), (T['in300'], 'harbour'), (T['taught'], 'space'),
         (T['in325'], 'hall'), (T['same'], 'desk'), (T['then'], 'space'), (T['harmless'], 'hall'), (T['harmless'] + 1.3, 'cell'), (T['while1'] - 3.4, 'space'),
-        (T['jerome'], 'desk'), (T['bishop'], 'hall'), (T['bishop'] + 1.86, 'cell'), (T['exiled'], 'space'), (T['against'], 'wind'), (T['why'], 'cell'),
+        (T['jerome'], 'desk'), (T['bishop'], 'hall'), (T['bishop'] + 1.86, 'cell'), (T['exiled'], 'harbour'), (T['exiled'] + 0.88, 'space'), (T['against'], 'wind'), (T['why'], 'cell'),
         (T['because'], 'pit'), (T['became'], 'space'), (T['every'], 'church'), (T['oneend'], 'desk')]
 room = np.zeros(N)
 XF = int(0.4 * SR)
@@ -161,6 +161,9 @@ tt = np.arange(n_(0.35)) / SR
 put(T['extra'], np.sin(2 * np.pi * (500 + 500 * tt) * tt) * env(n_(0.35), 0.005, 0.08), 0.35, 'iota hop (soft pluck)', 0.3)
 put(T['jerome'] + 0.2, scratch(1.2, 4), 0.5, 'Jerome writing', 0.5)
 # (no signing is shown in the 3D version, so no pen sound here)
+cr = np.zeros(n_(0.8)); tt = np.arange(len(cr)) / SR
+cr += np.sin(2 * np.pi * (180 + 60 * tt) * tt) * (0.4 + 0.6 * np.abs(np.sin(tt * 35))) * np.sin(np.linspace(0, np.pi, len(cr)))
+put(T['exiled'] + 0.1, filt(cr, 'band', [150, 1500]), 0.4, 'ship timbers creak (night departure)', 0.5)
 put(T['because'] + 0.6, filt(noise(0.9), 'band', [200, 2000]) * env(n_(0.9), 0.02, 0.3), 0.6, 'earth slides (pit)', 0.4)
 put(T['every'] + 0.05, ring(784, 2.0, 0.8), 0.45, 'church bell', 1.0)
 put(T['oneend'] + 0.05, scratch(0.3, 1), 0.5, 'quill touches the iota', 0.3)

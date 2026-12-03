@@ -11,7 +11,8 @@ import {Dim} from '../sets/SetTests';
 import {crowdLook} from '../moral/MoralProps';
 import {GospelHeld} from '../moral/MoralV2Scenes';
 import {Glow, Shade} from '../god2/God2Scenes';
-import {ARIUS, ATHAN, Times, ShotProps} from '../iota/IotaScenes';
+import {ARIUS, ATHAN, GreekWord, Translit, S25, Times, ShotProps} from '../iota/IotaScenes';
+import exileTrack from '../../public/iota/bg/exile_night.json';
 import {BgVideo} from '../god2/God2Scenes';
 import {ISRAELITE_MAN, ISRAELITE_YOUTH} from '../characters/cast';
 
@@ -233,4 +234,66 @@ export const C6: React.FC<ShotProps> = ({t, T}) => (
     <Person look={{...ISRAELITE_YOUTH, robe: '#7A5A3A', robeShade: '#5E442C', sleeveColor: '#7A5A3A', hair: '#2A1E16'}} x={520} y={1960} scale={0.8} t={t} seed={172} turn={-0.5} lookX={-0.6} lookY={-0.1} pose="idle" expression="curious" />
   </Cam>
 );
+/* S10 (24.9–26.3 s) "homoousios": the presiding bishop holds the written confession open toward the hall; the word is on it.
+   Low angle, the hall soft behind him (shallow depth of field). Both hands grip the rollers (no floating scroll). */
+const OpenScroll: React.FC<{p: number}> = ({p}) => (
+  <g transform="translate(-180 -10)">
+    <rect x={-170} y={-100} width={340} height={200} fill="#F1E4C2" stroke={INK} strokeWidth={5} />
+    <rect x={-170} y={-100} width={340} height={200} fill="url(#scrollShade)" />
+    {[-178, 178].map((x) => <g key={x}><rect x={x - 10} y={-116} width={20} height={232} rx={10} fill="#B98A52" stroke={INK} strokeWidth={5} />
+      <circle cx={x} cy={-120} r={12} fill="#8A5E30" stroke={INK} strokeWidth={4} /><circle cx={x} cy={120} r={12} fill="#8A5E30" stroke={INK} strokeWidth={4} /></g>)}
+    <GreekWord x={0} y={6} word="homo" p={p} size={58} />
+    <text x={0} y={46} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={20} fill="#6A4A2E" opacity={Math.min(1, p * 1.5)}>HOMOOUSIOS</text>
+    <text x={0} y={74} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={20} fill="#6A4A2E" opacity={Math.min(1, p * 1.5)}>“of one essence”</text>
+    <text x={0} y={-62} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={16} fill="#7A5A3A" opacity={0.75}>ΠΙΣΤΕΥΟΜΕΝ ΕΙΣ ΕΝΑ ΘΕΟΝ</text>
+  </g>
+);
+export const C10: React.FC<ShotProps> = ({t, T}) => {
+  const p = ramp(t, T.homo2 - 0.05, T.homo2 + 0.55);
+  return (
+    <Cam t={t} keys={[{t: T.homo2, x: 540, y: 960, z: 1.0}, {t: T.same, x: 540, y: 950, z: 1.05, ease: 'sine'}]}>
+      <defs><linearGradient id="scrollShade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.12} /><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.12} /></linearGradient></defs>
+      <foreignObject x={-60} y={-60} width={1200} height={2040}><Img src={staticFile('sets/council_B/bg/0001.png')} style={{width: 1200, height: 2040, display: 'block', filter: 'blur(9px) brightness(0.92)'}} /></foreignObject>
+      <Glow x={540} y={900} r={700} o={0.35} />
+      {/* medium close-up: he holds the confession open at his chest, toward the hall */}
+      <Person look={NICAEA_BISHOPS[0]} x={540} y={1950} scale={2.0} t={t} seed={191} lookX={0} lookY={0.05} expression="serene"
+        hands={{l: [-180, -360], r: [180, -360]}} handShape={{l: 'grip', r: 'grip'}} hold={{r: <OpenScroll p={p} />}} />
+    </Cam>
+  );
+};
+/* S14 (32.1–33.6 s) "homoiousios": overhead on a scribe's table — the compromise formula, signed and sealed (3D insert) */
+export const C14: React.FC<ShotProps> = ({t, T}) => (
+  <Set3D dir="council_D" t={t} keys={[{t: T.homoi2, x: 540, y: 900, z: 1.0}, {t: T.notSame, x: 540, y: 880, z: 1.12, ease: 'sine'}]}>
+    {() => (
+      <g style={{mixBlendMode: 'multiply'}}>
+        <GreekWord x={540} y={790} word="homoi" size={128} col="#2A1A10" glow={ramp(t, T.homoi2 + 0.5, T.homoi2 + 0.9)} lift={ramp(t, T.homoi2 + 0.6, T.homoi2 + 1.0) * 14} />
+        <Translit x={540} y={880} text="HOMOIOUSIOS" hi={[4, 5]} sub="“of similar essence”" />
+        {[[300, 1120, 1], [520, 1170, 0.8], [330, 1240, 0.9]].map(([x, y, k], i) => (
+          <path key={i} d={`M ${x} ${y} q 30 -40 60 0 t 60 0 q 20 -30 40 -6 t 50 4 q 18 -24 ${40 * k} 0`} stroke="#3A2618" strokeWidth={4} fill="none" strokeLinecap="round" />
+        ))}
+        <text x={300} y={1080} fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={30} fill="#5A3E26">subscripsi —</text>
+      </g>
+    )}
+  </Set3D>
+);
+/* S25a (54.1–55.0 s) "exiled…": by night Athanasius's ship slips out of Alexandria under the Pharos fire (engine), his small dark
+   figure at the stern rail looking back at the city; then the map counts the five exiles fast. */
+const EXILE_SPLIT = 0.88;
+export const C25: React.FC<ShotProps> = ({t, T}) => {
+  if (t < T.exiled + EXILE_SPLIT) {
+    const tr = (exileTrack as {x: number; y: number; scale: number}[]);
+    const k = tr[Math.min(tr.length - 1, Math.max(0, Math.round((t - T.exiled) * 30)))];
+    return (
+      <Cam t={t} keys={[{t: T.exiled, x: 520, y: 1000, z: 1.05}, {t: T.exiled + EXILE_SPLIT, x: 480, y: 980, z: 1.22, ease: 'sine'}]}>
+        <BgVideo src="iota/bg/exile_night.mp4" from={T.exiled} />
+        <Dim id="exdim" k={0.35}>
+          <Person look={ATHAN} x={k.x} y={k.y} scale={k.scale * 1.7 / 25 * 300 / 780} t={t} seed={220} back pose="idle" />
+        </Dim>
+      </Cam>
+    );
+  }
+  const t0 = T.exiled + EXILE_SPLIT;
+  const warped = t0 + (t - t0) * 1.9;                // the five arcs land within the remaining second
+  return <S25 t={warped} T={{...T, exiled: t0}} />;
+};
 export {Shade};

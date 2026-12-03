@@ -310,6 +310,51 @@ CAMS = {
     'C': pt.setup_camera('wide_character', (4.3, 11.2, 1.65), (-5.2, 14.6, 1.6), focus=(-4.6, 14.2, 1.4), lens=26, fstop=6.3, name='CAM_C', collection=cams),
 }
 sc.view_settings.exposure = 0.0
+if 'D' in a.shots.split(','):
+    # overhead insert on the scribe's table: a parchment sheet (the compromise formula is written on it in Remotion), an inkpot,
+    # a reed pen, a lump of red sealing wax, two rolled scrolls and an oil lamp — the camera looks straight down
+    TX, TY, TZ = -2.6, thr_y - 3.0, 0.785
+    for k in range(3):                         # the hall's loose scrolls would lie across the sheet: take them off this table
+        o = bpy.data.objects.get(f'scroll_{k}')
+        if o:
+            bpy.data.objects.remove(o)
+    bm = bmesh.new()
+    nx, ny = 24, 32
+    for j in range(ny + 1):
+        for i in range(nx + 1):
+            u, v = i / nx, j / ny
+            bm.verts.new((TX - 0.11 + 0.22 * u, TY - 0.15 + 0.30 * v, TZ + 0.0015 + 0.004 * (u - 0.5) ** 2 + 0.006 * max(0, v - 0.85) ** 1.5 * 8))
+    bm.verts.ensure_lookup_table()
+    uvl = bm.loops.layers.uv.new('UVMap')
+    for j in range(ny):
+        for i in range(nx):
+            f = bm.faces.new([bm.verts[j * (nx + 1) + i], bm.verts[j * (nx + 1) + i + 1], bm.verts[(j + 1) * (nx + 1) + i + 1], bm.verts[(j + 1) * (nx + 1) + i]])
+    sheet = ph.mesh_obj('parchment_sheet', bm, furn)
+    sheet.data.materials.append(mm.material('Paper_Parchment'))
+    pt.shade_smooth(sheet, 60)
+    ink = ph.lathe('inkpot', [(0, 0), (0.028, 0), (0.03, 0.01), (0.026, 0.04), (0.012, 0.05), (0.013, 0.058), (0.0, 0.058)], 96, furn)
+    ink.location = (TX + 0.085, TY + 0.215, TZ)
+    ink.data.materials.append(mm.material('Ceramic_Glazed_Blue', **{'Base Color': pt.hex_lin('#2A2A30'), 'Color 2': pt.hex_lin('#1A1A20')}))
+    pen = ph.cylinder('reed_pen', 0.0035, 0.19, (TX + 0.13, TY + 0.06, TZ + 0.004), furn, segs=24, bevel=False)
+    pen.rotation_euler = (math.radians(90), 0, math.radians(18))
+    pen.data.materials.append(mm.material('Wood_Raw_Oak', **{'Base Color': pt.hex_lin('#B89A62')}))
+    wax = ph.lathe('sealing_wax', [(0, 0), (0.018, 0), (0.016, 0.008), (0, 0.01)], 48, furn)
+    wax.location = (TX + 0.06, TY - 0.125, TZ + 0.0015)
+    wax.data.materials.append(mm.material('Fabric_Velvet_Red', **{'Roughness Min': 0.3, 'Roughness Max': 0.45}))
+    for k, (dx, dy, rz) in enumerate(((-0.02, -0.215, 84), (0.0, -0.245, 92))):
+        sc_ = ph.cylinder(f'table_scroll_{k}', 0.014, 0.2, (TX + dx - 0.1, TY + dy, TZ + 0.014), furn, segs=64, bevel=0.002)
+        sc_.rotation_euler = (math.radians(90), 0, math.radians(rz))
+        sc_.data.materials.append(mm.material('Paper_Parchment'))
+    lamp = ph.lathe('table_oil_lamp', [(0, 0), (0.03, 0), (0.042, 0.012), (0.036, 0.022), (0.012, 0.026), (0, 0.026)], 96, furn)
+    lamp.location = (TX - 0.095, TY + 0.215, TZ)
+    lamp.data.materials.append(mm.material('Clay_Terracotta'))
+    pt.point_light('table_lamp_light', (TX - 0.055, TY + 0.215, TZ + 0.05), 3, radius=0.01, kelvin=1900, collection=lights)
+    fl = ph.lathe('table_lamp_flame', [(0, 0), (0.005, 0.008), (0.004, 0.02), (0, 0.032)], 20, furn)
+    fl.location = (TX - 0.055, TY + 0.215, TZ + 0.024)
+    fl.data.materials.append(mm.emissive_material('M_table_flame', '#FFB45A', 30.0))
+    pt.area_light('InsertKey', (TX - 0.9, TY + 0.4, TZ + 1.4), (TX, TY, TZ), 22, 0.8, kelvin=5200, collection=lights)
+    CAMS['D'] = pt.setup_camera('insert', (TX, TY - 0.01, TZ + 0.78), (TX, TY - 0.01, TZ), focus=(TX, TY, TZ), lens=50, fstop=8.0, name='CAM_D', collection=cams)
+    CAMS['D'].rotation_euler = (0, 0, 0)
 
 
 def export_c3d(cam, path, res=(1080, 1920)):

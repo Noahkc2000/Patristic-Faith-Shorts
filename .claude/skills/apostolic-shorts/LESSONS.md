@@ -177,3 +177,8 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - On-screen quote text must sit clear of the caption band (y 430–690) or captions must hide while it shows.
 - Maps: keep every labelled city inside the frame (re-centre / rescale the projection), anchor labels near the right edge to
   the END, offset labels of neighbouring cities so they never overlap.
+- v3 (owner approved the ideas): repeated parchment word shots → put the words on real objects in the story (the confession held
+  open at the bishop's chest, both hands on the rollers; a signed and sealed formula on a 3D scribe's table, overhead insert).
+  A held document must sit BELOW the chin (hands ≈ −360 rig) or it hides the face.
+- Night scenes in the engine: darken drawn LAYERS toward blue (numpy on the layer's pixels), never with rectangles (they leave
+  visible box edges in the sky). Ships sail bow-first (roman_merchant's bow points left → move it left).
