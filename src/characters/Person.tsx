@@ -23,7 +23,7 @@ export type Pose =
   | 'iconBlessing' | 'explain' | 'thinkChin' | 'welcome' | 'handOnHeart' | 'reachUp' | 'reachDown' | 'headInHands' | 'handsToCheeks' | 'recoil' | 'stop' | 'comfort';
 
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */};
+export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup';
 
 export type Look = {
@@ -37,7 +37,10 @@ export type Look = {
   hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long';
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked';
   beardColor?: string;
-  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band';
+  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap';
+  helm?: 'nasal'; // a conical steel helmet with a nose guard, worn over a mail coif (head: 'headcloth' in mail grey)
+  chestCross?: string; // a cross on the surcoat (crusaders), this colour
+  chest?: 'panagia' | 'pectoral'; // bishop's round icon medallion (Orthodox) / pectoral cross on a chain (pope, bishops)
   headColor?: string;
   headShade?: string;
   headBand?: string;
@@ -552,6 +555,27 @@ export const Person: React.FC<PersonProps> = ({
           {look.belt && <rect x={-200} y={-262} width={400} height={22} fill={look.belt} stroke={INK} strokeWidth={5} />}
         </g>
         {look.bishop && bishopVestments()}
+        {look.chestCross && !back && (
+          <g>
+            <rect x={-18} y={-390} width={36} height={170} fill={look.chestCross} stroke={INK} strokeWidth={5} />
+            <rect x={-70} y={-340} width={140} height={34} fill={look.chestCross} stroke={INK} strokeWidth={5} />
+          </g>
+        )}
+        {look.chest === 'pectoral' && !back && (
+          <g>
+            <path d="M -46 -420 Q 0 -330 46 -420" fill="none" stroke={C.gold} strokeWidth={4} />
+            <path d="M -9 -340 L 9 -340 L 9 -318 L 26 -318 L 26 -302 L 9 -302 L 9 -262 L -9 -262 L -9 -302 L -26 -302 L -26 -318 L -9 -318 Z" fill={C.gold} stroke={INK} strokeWidth={4} />
+          </g>
+        )}
+        {look.chest === 'panagia' && !back && (
+          <g transform={`translate(0 ${look.beard === 'long' || look.beard === 'pointed' ? 78 : 0})`}>
+            <path d={`M -50 ${-420 - (look.beard === 'long' || look.beard === 'pointed' ? 78 : 0)} Q 0 -330 50 ${-420 - (look.beard === 'long' || look.beard === 'pointed' ? 78 : 0)}`} fill="none" stroke={C.gold} strokeWidth={4} />
+            <ellipse cx={0} cy={-300} rx={30} ry={36} fill={C.gold} stroke={INK} strokeWidth={5} />
+            <ellipse cx={0} cy={-300} rx={20} ry={25} fill="#1F3A5F" />
+            <circle cx={0} cy={-307} r={8} fill="#E2B184" />
+            <path d="M -12 -300 Q 0 -318 12 -300 L 14 -282 Q 0 -278 -14 -282 Z" fill="#7A1F1F" />
+          </g>
+        )}
         {look.melote && (
           <g>
             <path d="M -92 -432 Q -152 -380 -150 -230 Q -118 -206 -84 -236 Q -66 -330 -30 -424 Z" fill={look.melote} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
@@ -715,9 +739,10 @@ export const Person: React.FC<PersonProps> = ({
             ) : (
             <g transform={`translate(${px2} ${py2}) scale(${k * es} ${k * es * bs * (almond ? 0.72 : deep ? 0.85 : 1)})`}>
               <clipPath id={`${uid}sbl${side}`}><ellipse cx={0} cy={0} rx={19.5} ry={23.5} /></clipPath>
-              <ellipse cx={0} cy={0} rx={17} ry={21} fill="#2A1A12" />
-              <circle cx={5} cy={-7} r={6.5 * (0.45 + 0.55 * (fc.shine ?? 1))} fill="#fff" opacity={0.55 + 0.45 * (fc.shine ?? 1)} />
-              {(fc.shine ?? 1) > 0.6 && <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />}
+              <ellipse cx={0} cy={0} rx={17} ry={21} fill={fc.blind ? '#C9D0D4' : '#2A1A12'} stroke={fc.blind ? '#8E979C' : 'none'} strokeWidth={3} />
+              {fc.blind && <ellipse cx={0} cy={2} rx={7} ry={8} fill="#A7B0B6" />}
+              {!fc.blind && <circle cx={5} cy={-7} r={6.5 * (0.45 + 0.55 * (fc.shine ?? 1))} fill="#fff" opacity={0.55 + 0.45 * (fc.shine ?? 1)} />}
+              {(fc.shine ?? 1) > 0.6 && !fc.blind && <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />}
               {(cover > 0.02 || lower > 0.02) && (
                 <g clipPath={`url(#${uid}sbl${side})`}>
                   {cover > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + cover * 42} fill={look.skin} />
@@ -988,6 +1013,26 @@ export const Person: React.FC<PersonProps> = ({
         );
       case 'band':
         return <path d="M -130 -590 Q 0 -640 130 -590" fill="none" stroke={look.headBand ?? C.red} strokeWidth={16} />;
+      case 'zucchetto': // small round skullcap on the crown (pope: white)
+        return <path d="M -70 -652 Q 0 -700 70 -652 Q 0 -664 -70 -652 Z" fill={look.headColor ?? '#F6F4EE'} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
+      case 'papalCap': // c. 1200: a tall white conical cap (camelaucum) with one gold band at the rim — no triple tiara (later)
+        return (
+          <g>
+            <path d="M -104 -612 Q -92 -720 -40 -800 Q 0 -840 40 -800 Q 92 -720 104 -612 Q 0 -632 -104 -612 Z" fill={look.headColor ?? '#F4F1E8'} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 30 -808 Q 84 -724 104 -612 L 70 -618 Q 60 -720 18 -800 Z" fill="#000" opacity={0.08} />
+            <path d="M -106 -618 Q 0 -642 106 -618 L 104 -598 Q 0 -620 -104 -598 Z" fill={C.gold} stroke={INK} strokeWidth={5} />
+            <circle cx={0} cy={-842} r={10} fill={C.gold} stroke={INK} strokeWidth={4} />
+          </g>
+        );
+      case 'dogeCap': // the doge's corno: a stiff brocade cap rising to a horn at the back, over a white linen coif
+        return (
+          <g>
+            <path d="M -122 -560 Q -132 -640 -100 -668 L 100 -668 Q 132 -640 122 -560 Q 0 -590 -122 -560 Z" fill="#F4F1E8" stroke={INK} strokeWidth={6} />
+            <path d="M -108 -616 Q -112 -700 -60 -728 Q 30 -770 96 -760 Q 118 -700 108 -616 Q 0 -640 -108 -616 Z" fill={look.headColor ?? '#B8862E'} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            {[-70, -30, 10, 50, 86].map((dx) => <circle key={dx} cx={dx} cy={-660 - (dx + 70) * 0.18} r={6} fill="#F2D27A" />)}
+            <path d="M -110 -620 Q 0 -646 110 -620" fill="none" stroke="#F2D27A" strokeWidth={8} />
+          </g>
+        );
       default:
         return null;
     }
@@ -1291,6 +1336,15 @@ export const Person: React.FC<PersonProps> = ({
         {extra && extra({l: armL.H, r: armR.H})}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!back && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}
+        {look.helm === 'nasal' && (
+          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+            <path d="M -126 -612 Q -120 -740 0 -790 Q 120 -740 126 -612 Q 0 -640 -126 -612 Z" fill="#8E949A" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 20 -786 Q 112 -730 126 -612 L 92 -620 Q 84 -720 10 -778 Z" fill="#5E646A" opacity={0.6} />
+            <path d="M -60 -760 Q -20 -784 10 -786" fill="none" stroke="#D6DCE0" strokeWidth={6} strokeLinecap="round" />
+            <path d="M -128 -616 Q 0 -646 128 -616 L 126 -596 Q 0 -624 -126 -596 Z" fill="#6E747A" stroke={INK} strokeWidth={5} />
+            {!back && <path d="M -11 -604 L 11 -604 L 9 -520 Q 0 -510 -9 -520 Z" fill="#8E949A" stroke={INK} strokeWidth={5} />}
+          </g>
+        )}
       </g>
     </g>
   );
