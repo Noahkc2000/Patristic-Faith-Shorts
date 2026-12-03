@@ -36,6 +36,13 @@ Subscribe for more stories of the saints, the Church Fathers and the Orthodox fa
 
 #Shorts #Crusades #Constantinople #HagiaSophia #ChurchHistory
 
+## Short description (owner's choice, brief)
+In 1204, an army wearing crosses looted the greatest Christian city on earth. It took 800 years to say sorry. ☦️
+
+Sources: Niketas Choniates (eyewitness) · Pope Innocent III, 1204 · John Paul II, Athens 2001 · Patriarch Bartholomew, 2004
+
+#Shorts #Crusades #Constantinople #HagiaSophia #ChurchHistory
+
 ## Tags (YouTube Studio "Tags" box)
 fourth crusade, sack of constantinople, 1204, crusades, hagia sophia, constantinople, byzantine empire, enrico dandolo,
 venice, orthodox church, catholic orthodox, great schism, john paul ii apology, patriarch bartholomew, church history,
