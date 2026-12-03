@@ -170,6 +170,8 @@ def scratch(sec, strokes):
         x[s0:s0 + len(c)] += c[:len(x) - s0]
     return x
 
+clank = ring(1400, 0.6, 0.12) * 0.7 + ring(2100, 0.6, 0.08) * 0.5 + filt(noise(0.6), 'band', [300, 4000]) * env(n_(0.6), 0.001, 0.04) * 1.2
+put(0.13, clank, 0.65, 'shield snaps up into place (frame 1)', 0.5)
 put(T['wearing'] + 0.1, ring(1900, 0.7, 0.18) + ring(2700, 0.7, 0.12) * 0.6 + filt(noise(0.7), 'band', [1500, 6000]) * env(n_(0.7), 0.002, 0.05), 0.7, 'shields and mail clank (reveal)', 0.5)
 cn = np.zeros(n_(1.0)); c1 = ring(2600, 0.5, 0.1) + ring(3300, 0.5, 0.08) * 0.6; cn[:len(c1)] += c1; s1 = int((T['fortune'] - T['venice'] - 0.05) * SR); cn[s1:s1 + len(c1)] += ring(2400, 0.5, 0.1)[:len(cn) - s1] * 0.9
 put(T['venice'] + 0.1, cn, 0.55, 'coins drop on the stacks', 0.35)

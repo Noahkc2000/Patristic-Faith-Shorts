@@ -37,25 +37,71 @@ export const PlaceStamp: React.FC<{t: number; t0: number; t1: number; text: stri
 };
 
 /* ============================== S1 hook: shield → the city in glory → fire → the army ============================== */
-const HookShield: React.FC<{t: number}> = ({t}) => {
-  const f = 0.75 + 0.25 * Math.sin(t * 11) * Math.sin(t * 7.3);
+/** Kite shield seen from the FRONT: no hand shows (it is held by straps on the back). Painted wood under a worn red cross,
+    iron rim with rivets, sword gouges, a scorch mark, curved-surface shading and the fire's rim light on its edge. */
+export const KiteShieldPro: React.FC<{x: number; y: number; s?: number; r?: number; fire?: number}> = ({x, y, s = 1, r = 0, fire = 1}) => {
+  const id = uidOf();
+  const d = 'M 0 -120 Q 76 -118 84 -66 Q 82 44 0 158 Q -82 44 -84 -66 Q -76 -118 0 -120 Z';
   return (
-    <Cam t={t} keys={[{t: 0, x: 540, y: 1040, z: 1.0}, {t: 1.4, x: 548, y: 1020, z: 1.14, ease: 'sine'}]} shake={[[0.02, 6, 0.3]]}>
-      <rect x={-200} y={-200} width={1480} height={2400} fill="#120A0A" />
-      <Glow x={900} y={1500} r={1100} col="#FF6A1A" o={0.75 * f} />
-      <Glow x={150} y={600} r={700} col="#FF8A3A" o={0.35} />
-      <g opacity={0.5} filter="url(#hsil)"><defs><SilFilter id="hsil" col={[0.05, 0.03, 0.03]} /></defs>
-        {[120, 960].map((x, i) => <Person key={i} look={KNIGHT(i + 2)} x={x} y={2300} scale={1.4} t={t} seed={200 + i} hideBelow expression="determined" />)}
+    <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
+      <defs>
+        <clipPath id={`${id}c`}><path d={d} /></clipPath>
+        <linearGradient id={`${id}cv`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.45} /><stop offset="0.3" stopColor="#000" stopOpacity={0.05} /><stop offset="0.42" stopColor="#FFF" stopOpacity={0.12} /><stop offset="0.62" stopColor="#000" stopOpacity={0.08} /><stop offset="1" stopColor="#000" stopOpacity={0.5} /></linearGradient>
+        <linearGradient id={`${id}fl`} x1="1" y1="0" x2="0" y2="0.4"><stop offset="0" stopColor="#FF8A30" stopOpacity={0.6 * fire} /><stop offset="0.35" stopColor="#FF8A30" stopOpacity={0} /></linearGradient>
+      </defs>
+      <path d={d} fill="#E4D9C2" />
+      <g clipPath={`url(#${id}c)`}>
+        <TexPath d="M -100 -140 L 100 -140 L 100 180 L -100 180 Z" name="wood" s={0.18} rot={90} blend="multiply" o={0.32} />
+        {/* the painted cross, its edges chipped */}
+        <path d="M -15 -130 L 15 -130 L 15 -62 L 90 -62 L 90 -32 L 15 -32 L 15 170 L -15 170 L -15 -32 L -90 -32 L -90 -62 L -15 -62 Z" fill="#A81E16" />
+        <TexPath d="M -15 -130 L 15 -130 L 15 -62 L 90 -62 L 90 -32 L 15 -32 L 15 170 L -15 170 L -15 -32 L -90 -32 L -90 -62 L -15 -62 Z" name="cloth" s={0.12} blend="multiply" o={0.35} />
+        {[[14, -100, 5], [-15, -10, 6], [60, -33, 5], [-70, -60, 4], [15, 60, 7], [-14, 120, 5], [40, -62, 4]].map(([cx, cy, rr], i) => <ellipse key={i} cx={cx} cy={cy} rx={rr} ry={rr * 0.6} fill="#D8CBB0" />)}
+        <TexPath d="M -100 -140 L 100 -140 L 100 180 L -100 180 Z" name="grime" s={0.25} blend="multiply" o={0.55} />
+        {/* sword gouges (dark cut + lit lip) and a scorch at the lower right */}
+        {[[-64, -90, -20, -70], [30, 10, 70, -14], [-40, 70, -6, 96], [10, -110, 44, -96]].map(([x1, y1, x2, y2], i) => (
+          <g key={i}><path d={`M ${x1} ${y1} L ${x2} ${y2}`} stroke="#3A2A1C" strokeWidth={3.5} strokeLinecap="round" /><path d={`M ${x1} ${y1 - 2.5} L ${x2} ${y2 - 2.5}`} stroke="#FFF4DC" strokeWidth={1.4} opacity={0.7} strokeLinecap="round" /></g>
+        ))}
+        <ellipse cx={46} cy={100} rx={44} ry={36} fill="#2A1A10" opacity={0.35} />
+        <rect x={-100} y={-140} width={200} height={320} fill={`url(#${id}cv)`} />
+        <rect x={-100} y={-140} width={200} height={320} fill={`url(#${id}fl)`} />
       </g>
-      <g transform="translate(540 1060)">
-        <Sleeve from={[-560, 640]} to={[-150, -160]} col="#6E737A" w0={190} w1={120} />
-        <TexPath d="M -620 700 L -220 -220 L -60 -120 L -440 760 Z" name="mail" s={0.3} blend="multiply" o={0.7} />
-        <KiteShield x={0} y={0} s={2.7} r={-4 + Math.sin(t * 2) * 1.5} fire={f} />
-        <Hand x={-150} y={-190} ang={-30} kind="fist" skin="#D2A07A" shade="#B5825C" s={2.2} />
+      {/* iron rim + rivets, fire catching the right edge */}
+      <path d={d} fill="none" stroke={INK} strokeWidth={12} />
+      <path d={d} fill="none" stroke="#7E848A" strokeWidth={7} />
+      <path d="M 0 -120 Q 76 -118 84 -66 Q 82 44 0 158" fill="none" stroke="#FFB060" strokeWidth={3} opacity={0.8 * fire} />
+      {[[-60, -100], [60, -100], [-80, -40], [80, -40], [-60, 40], [60, 40], [-30, 100], [30, 100]].map(([a, b], i) => (
+        <g key={i}><circle cx={a} cy={b} r={4.5} fill="#5A5E64" stroke={INK} strokeWidth={1.5} /><circle cx={a - 1.2} cy={b - 1.2} r={1.6} fill="#E8ECEF" /></g>
+      ))}
+    </g>
+  );
+};
+/** Hook (0–1.4 s): a crusader stares at the viewer, red-cross shield up, Hagia Sophia burning behind him (its cross still
+    on the dome) — the whole paradox in frame 1. The shield is snapped up into place on frame 1 (clank), then a punch-in
+    to his eyes at 0.7 s. */
+const HookShield: React.FC<{t: number}> = ({t}) => {
+  const id = uidOf();
+  const f = 0.8 + 0.2 * Math.sin(t * 11) * Math.sin(t * 7.3);
+  const up = t < 0.17 ? 1 - eo(t / 0.17) : 0;
+  const settle = Math.sin(p01(t, 0.17, 0.4) * Math.PI) * 6;
+  const shY = 1830 + up * 70 - settle;
+  return (
+    <Cam t={t} keys={[{t: 0, x: 540, y: 1010, z: 1.06}, {t: 0.66, x: 540, y: 1000, z: 1.12, ease: 'sine'}, {t: 0.86, x: 545, y: 1290, z: 1.6, ease: 'expo'}, {t: 1.4, x: 548, y: 1295, z: 1.66, ease: 'sine'}]}
+      shake={[[0.16, 9, 0.3], [0.84, 7, 0.25]]}>
+      <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0E0506" /><stop offset="0.3" stopColor="#3A0E0A" /><stop offset="0.5" stopColor="#B83A14" /><stop offset="0.6" stopColor="#FF8A30" /><stop offset="0.66" stopColor="#FFC060" /></linearGradient></defs>
+      <rect x={-200} y={-200} width={1480} height={2400} fill={`url(#${id}s)`} />
+      {[[160, 420, 0], [900, 360, 1], [420, 300, 2], [700, 480, 3]].map(([x, y, k]) => <SmokeColumn key={k} x={x} y={y + 700} t={t + k * 2.1 + 3} s={0.9} o={0.7} seed={k + 30} lean={-0.4} h={1100} col="#1A1012" />)}
+      {/* Hagia Sophia burning, its three-bar cross still on the dome */}
+      <g filter={`url(#${id}dk)`}><defs><filter id={`${id}dk`}><feColorMatrix type="matrix" values="0.32 0 0 0 0.02  0 0.22 0 0 0  0 0 0.2 0 0  0 0 0 1 0" /></filter></defs>
+        <HagiaSophiaExt cx={540} by={1250} s={1.05} t={t} burn={1} haze={0} />
       </g>
-      <Embers t={t} n={50} seed="hk" />
-      <Smoke t={t} x={950} y={1900} s={1.4} col="#1A1214" o={0.4} seed="hk" lean={-90} />
-      <Shade lights={[{x: 600, y: 1000, r: 900}]} dark={0.3} />
+      {/* fire rising from the streets around its base (mostly behind the knight) */}
+      {Array.from({length: 18}, (_, i) => <Flame key={i} x={150 + R('hfx' + i) * 780} y={1250 + R('hfy' + i) * 60} s={1.4 + R('hfs' + i) * 2.8} t={t + i * 0.37} seed={i} glow={0.12} />)}
+      <Embers t={t + 2} n={70} seed="hk4" y0={1900} y1={200} />
+      {/* the knight, backlit by the fire: rim glow behind him, eyes on the viewer */}
+      <Glow x={540} y={1330} r={420} col="#FF8A3A" o={0.55 * f} />
+      <Person look={KNIGHT(0)} x={540} y={2290} scale={1.4} t={t} seed={201} hideBelow expression="stern" hands={{l: [-60, -330], r: [60, -330]}} lookX={0} lookY={0} />
+      <Shade lights={[{x: 540, y: 700, r: 650}]} dark={0.18} />
+      <KiteShieldPro x={560} y={shY} s={2.55} r={-5} fire={f} />
     </Cam>
   );
 };
