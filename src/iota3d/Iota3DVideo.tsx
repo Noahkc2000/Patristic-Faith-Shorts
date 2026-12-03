@@ -5,7 +5,7 @@ import {Captions} from '../components/Captions';
 import {CharacterStyleContext} from '../characters/Person';
 import * as S from '../iota/IotaScenes';
 import {T, tlI, IOTA_TOTAL} from '../iota/IotaVideo';
-import {C2, C8, C9, C17, C18, C23, C24, C27, C33} from './Iota3DScenes';
+import {C2, C5, C6, C8, C9, C17, C18, C23, C24, C27, C33} from './Iota3DScenes';
 
 /* "One Letter" — 3D rebuild (owner, 2026-12-02): the full script (77 s, the original Mark recording), 2D rig characters inside
    Blender 5.2 sets (council hall at Nicaea, Athanasius's exile cell, a present-day nave), the teaching graphics kept 2D.
@@ -15,7 +15,7 @@ type Shot = {s: number; C: React.FC<S.ShotProps>; flash?: boolean; name: string}
 export const SHOTS_3D: Shot[] = [
   {s: 0, C: S.S1, name: 'S1 hook: the golden iota'}, {s: T.and1, C: S.S1b, name: 'S1b crack stops before Christ'},
   {s: T.listen, C: C2, name: 'S2 3D: candle on the exile desk'}, {s: T.homo1, C: S.S3, name: 'S3 the two words'}, {s: T.hear, C: S.S4, name: 'S4 the extra iota'},
-  {s: T.in300, C: S.S5, name: 'S5 Alexandria'}, {s: T.priest, C: S.S6, name: 'S6 Arius'}, {s: T.taught, C: S.S7, name: 'S7 line: below'},
+  {s: T.in300, C: C5, name: 'S5 Alexandria harbour (engine water)'}, {s: T.priest, C: C6, name: 'S6 Arius on the quay'}, {s: T.taught, C: S.S7, name: 'S7 line: below'},
   {s: T.in325, C: C8, name: 'S8 3D: the hall at Nicaea'}, {s: T.church, C: C9, name: 'S9 3D: the confession raised'}, {s: T.homo2, C: S.S10, name: 'S10 homoousios'},
   {s: T.same, C: S.S11, name: 'S11 light from light'}, {s: T.fully, C: S.S12, flash: true, name: 'S12 line: above'},
   {s: T.then, C: S.S13, name: 'S13 compromise creeds'}, {s: T.homoi2, C: S.S14, name: 'S14 homoiousios'}, {s: T.notSame, C: S.S15, name: 'S15 coins'},
@@ -29,7 +29,7 @@ export const SHOTS_3D: Shot[] = [
 ];
 const hideCaps = (t: number) => (t >= T.homo1 - 0.05 && t < T.in300) || (t >= T.homo2 && t < T.same) || (t >= T.homoi2 && t < T.notSame)
   || (t >= T.whole - 0.1 && t < T.bishop) || (t >= T.against + 0.3 && t < T.why) || (t >= T.ofOne - 0.1 && t < T.oneEnd);
-const scrimAt = (t: number) => (t < T.listen || (t >= T.extra && t < T.harmless) || t >= T.oneEnd ? 0.6 : (t >= T.in300 && t < T.taught) || (t >= T.in325 && t < T.homo2) ? 0.7 : (t >= T.harmless && t < T.wrong) ? 0.6 : 0);
+const scrimAt = (_t: number) => 0;   // no box behind captions (owner: it read as a border); the thick outline carries them
 
 export const Iota3DVideo: React.FC<{hideCaptions?: boolean}> = ({hideCaptions}) => {
   const frame = useCurrentFrame();
@@ -46,12 +46,11 @@ export const Iota3DVideo: React.FC<{hideCaptions?: boolean}> = ({hideCaptions}) 
           <cur.C t={t} T={T} />
           {cur.flash && since < 0.1 && <rect x={0} y={0} width={1080} height={1920} fill="#FFF4D0" opacity={1 - since / 0.1} />}
           {q > 0 && (
-            <g opacity={q} transform={`translate(0 ${(1 - q) * 20})`}>
-              <rect x={70} y={440} width={940} height={330} rx={22} fill="#1B1611" opacity={0.78} />
-              <text x={540} y={540} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={58} fill="#FFF1C4">“The whole world groaned,</text>
-              <text x={540} y={612} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={58} fill="#FFF1C4">and was astonished to find</text>
-              <text x={540} y={684} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={58} fill="#FFF1C4">itself Arian.”</text>
-              <text x={540} y={740} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={28} fill="#C9B48A">ST. JEROME · AGAINST THE LUCIFERIANS 19</text>
+            <g opacity={q} transform={`translate(0 ${(1 - q) * 20})`} style={{filter: 'drop-shadow(0 3px 8px rgba(0,0,0,0.9))'}}>
+              <text x={540} y={540} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={58} fill="#FFF1C4" stroke="#1B1611" strokeWidth={7} paintOrder="stroke">“The whole world groaned,</text>
+              <text x={540} y={612} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={58} fill="#FFF1C4" stroke="#1B1611" strokeWidth={7} paintOrder="stroke">and was astonished to find</text>
+              <text x={540} y={684} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={58} fill="#FFF1C4" stroke="#1B1611" strokeWidth={7} paintOrder="stroke">itself Arian.”</text>
+              <text x={540} y={740} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={28} fill="#E8D8B0" stroke="#1B1611" strokeWidth={5} paintOrder="stroke">ST. JEROME · AGAINST THE LUCIFERIANS 19</text>
             </g>
           )}
         </svg>

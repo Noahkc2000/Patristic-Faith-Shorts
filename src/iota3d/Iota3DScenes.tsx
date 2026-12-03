@@ -11,7 +11,9 @@ import {Dim} from '../sets/SetTests';
 import {crowdLook} from '../moral/MoralProps';
 import {GospelHeld} from '../moral/MoralV2Scenes';
 import {Glow, Shade} from '../god2/God2Scenes';
-import {ATHAN, Times, ShotProps} from '../iota/IotaScenes';
+import {ARIUS, ATHAN, Times, ShotProps} from '../iota/IotaScenes';
+import {BgVideo} from '../god2/God2Scenes';
+import {ISRAELITE_MAN, ISRAELITE_YOUTH} from '../characters/cast';
 
 /* "One Letter" in 3D (option A): Blender 5.2 sets rendered once in Cycles (static cameras; the 2D camera moves on top, Part 8),
    the channel's 2D rig placed at real floor points with the SAME camera (cam.placePerson), hue-neutral dimming in dim rooms. */
@@ -63,7 +65,7 @@ const TitleCard: React.FC<{place: string; year: string; o: number}> = ({place, y
 /* S8 (21.0–22.1 s) the hall at Nicaea, high and wide: bishops before their benches, the Gospel enthroned, the emperor at the side */
 export const C8: React.FC<ShotProps> = ({t, T}) => (
   <Set3D dir="council_A" t={t} keys={[{t: T.in325, x: 540, y: 1000, z: 1.0}, {t: T.church, x: 540, y: 1040, z: 1.08, ease: 'sine'}]}
-    over={<TitleCard place="NICAEA" year="AD 325" o={ramp(t, T.in325 + 0.05, T.in325 + 0.25)} />}>
+    over={<PlaceTitle place="NICAEA" year="AD 325" o={ramp(t, T.in325 + 0.05, T.in325 + 0.25)} />}>
     {(cam) => (
       <Dim id="c8dim" k={0.94}>
         {sortFar([...BENCH.map(([x, y, i], k) => ({k, i, x, p: cam.placePerson([x, y])})), {k: 99, i: -1, x: 2.0, p: cam.placePerson([2.0, 20.6])}]).map(({k, i, x, p}) =>
@@ -140,9 +142,7 @@ export const C2: React.FC<ShotProps> = ({t, T}) => (
 const athanAt = (cam: Camera3D, xy: [number, number]) => cam.placePerson(xy);
 /** S24 (52.7–54.1 s) St. Athanasius in his cell by the dusk window, name card. */
 export const C24: React.FC<ShotProps> = ({t, T}) => (
-  <Set3D dir="athan_ms" t={t} keys={[{t: T.athan, x: 600, y: 1000, z: 1.04}, {t: T.exiled, x: 640, y: 1000, z: 1.12, ease: 'sine'}]}
-    over={<g opacity={ramp(t, T.athan + 0.15, T.athan + 0.35)}><rect x={140} y={1330} width={800} height={120} rx={14} fill="#1B1611" opacity={0.72} />
-      <text x={540} y={1408} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={50} fill="#F2D27A">ST. ATHANASIUS</text></g>}>
+  <Set3D dir="athan_ms" t={t} keys={[{t: T.athan, x: 600, y: 1000, z: 1.04}, {t: T.exiled, x: 640, y: 1000, z: 1.12, ease: 'sine'}]}>
     {(cam) => {
       const p = athanAt(cam, [0.0, 0.95]);
       return p.visible ? (
@@ -197,11 +197,10 @@ export const C33: React.FC<ShotProps> = ({t, T}) => {
   }
   return (
     <Set3D dir="nave_people" t={t} keys={[{t: T.ofOne - 0.05, x: 540, y: 1060, z: 1.12}, {t: T.oneEnd, x: 540, y: 1040, z: 1.2, ease: 'sine'}]}
-      over={<g opacity={txt}>
-        <rect x={90} y={420} width={900} height={250} rx={20} fill="#1B1611" opacity={0.72} />
-        <text x={540} y={520} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={62} fill="#FFF1C4">“of one essence with the Father”</text>
-        <text x={540} y={600} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={56} fill="#E0BE4A">ὁμοούσιον τῷ Πατρί</text>
-        <text x={540} y={648} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={28} fill="#C9B48A">THE NICENE CREED</text>
+      over={<g opacity={txt} style={{filter: 'drop-shadow(0 3px 8px rgba(0,0,0,0.9))'}}>
+        <text x={540} y={520} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={62} fill="#FFF1C4" stroke="#1B1611" strokeWidth={7} paintOrder="stroke">“of one essence with the Father”</text>
+        <text x={540} y={600} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={56} fill="#F2D27A" stroke="#1B1611" strokeWidth={6} paintOrder="stroke">ὁμοούσιον τῷ Πατρί</text>
+        <text x={540} y={648} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={28} fill="#E8D8B0" stroke="#1B1611" strokeWidth={5} paintOrder="stroke">THE NICENE CREED</text>
       </g>}>
       {(cam) => <Dim id="c33b" k={0.96}>{sortFar(FACING_EAST.map((xy, i) => ({i, p: cam.placePerson(xy)}))).map(({i, p}) =>
         <Person key={i} look={crowdLook(i + 1)} x={p.x} y={p.y} scale={p.scale} t={t + i} seed={140 + i} turn={(random(`tn${i}`) - 0.5) * 0.5} lookY={-0.15}
@@ -209,4 +208,29 @@ export const C33: React.FC<ShotProps> = ({t, T}) => {
     </Set3D>
   );
 };
+/* ---- Alexandria, AD 300s: the nature engine's harbour (real perspective sea, the Pharos, a Roman merchant ship on a spring) ---- */
+/** Borderless place/year title: lettering with a soft shadow, no box (the boxed card read as a frame). */
+const PlaceTitle: React.FC<{place: string; year: string; o: number; y?: number}> = ({place, year, o, y = 1290}) => (
+  <g opacity={o} style={{filter: 'drop-shadow(0 4px 10px rgba(0,0,0,0.75))'}}>
+    <text x={540} y={y} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={76} fill="#F6DC86" stroke="#1B1611" strokeWidth={8} paintOrder="stroke" letterSpacing={8}>{place}</text>
+    <text x={540} y={y + 62} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={44} fill="#FFF4DC" stroke="#1B1611" strokeWidth={6} paintOrder="stroke" letterSpacing={6}>{year}</text>
+  </g>
+);
+export const C5: React.FC<ShotProps> = ({t, T}) => (
+  <g>
+    <Cam t={t} keys={[{t: T.in300, x: 540, y: 960, z: 1.04}, {t: T.priest, x: 520, y: 980, z: 1.1, ease: 'sine'}]}>
+      <BgVideo src="iota/bg/alexandria.mp4" from={T.in300} />
+    </Cam>
+    <PlaceTitle place="ALEXANDRIA" year="AD 300s" o={ramp(t, T.in300 + 0.05, T.in300 + 0.2)} />
+  </g>
+);
+/** Arius teaching on the quay (the same harbour behind him: the Pharos, the ship), two listeners in period dress. */
+export const C6: React.FC<ShotProps> = ({t, T}) => (
+  <Cam t={t} keys={[{t: T.priest, x: 430, y: 1460, z: 1.32}, {t: T.arius - 0.05, x: 420, y: 1450, z: 1.36, ease: 'sine'}, {t: T.arius + 0.25, x: 360, y: 1400, z: 1.62, ease: 'expo'}, {t: T.taught, z: 1.65, ease: 'sine'}]}>
+    <BgVideo src="iota/bg/alexandria.mp4" from={T.in300} />
+    <Person look={{...ISRAELITE_MAN, robe: '#8A6A4A', robeShade: '#6A5038'}} x={640} y={1905} scale={0.72} t={t + 1} seed={173} back pose="idle" />
+    <Person look={ARIUS} x={330} y={1850} scale={0.78} t={t} seed={171} build={0.88} turn={0.35} lookX={0.5} lookY={0.05} expression="stern" poses={[[-1, 'idle'], [T.priest + 0.2, 'explain']]} />
+    <Person look={{...ISRAELITE_YOUTH, robe: '#7A5A3A', robeShade: '#5E442C', sleeveColor: '#7A5A3A', hair: '#2A1E16'}} x={520} y={1960} scale={0.8} t={t} seed={172} turn={-0.5} lookX={-0.6} lookY={-0.1} pose="idle" expression="curious" />
+  </Cam>
+);
 export {Shade};

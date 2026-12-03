@@ -192,7 +192,7 @@ export const LineDiagram: React.FC<{t: number; sonY: number; sonShine?: number; 
 
 /** The Roman world: real coastlines (Natural Earth 1:50m via world-atlas), old-map colours. */
 const landGeo = feature(land50 as never, (land50 as never as {objects: {land: never}}).objects.land) as never;
-const proj = geoMercator().center([20, 39.5]).scale(2150).translate([540, 1000]);
+const proj = geoMercator().center([21.4, 39.5]).scale(2040).translate([540, 1000]);   // Trier (W) to Antioch (E) all in frame
 const mapPath = geoPath(proj);
 const LAND_D = mapPath(landGeo) ?? '';
 export const P = (lon: number, lat: number) => proj([lon, lat]) as [number, number];
@@ -220,7 +220,7 @@ export const RomanMap: React.FC<{t: number; children?: React.ReactNode; labels?:
         return (
           <g key={n}>
             <circle cx={x} cy={y} r={12} fill="#5A3A22" stroke="#F4E8CC" strokeWidth={4} />
-            <text x={x + 14} y={y - 12} fontFamily="'Cinzel', serif" fontWeight={900} fontSize={40} fill="#3A2614" stroke="#F4E8CC" strokeWidth={8} paintOrder="stroke">{n.toUpperCase()}</text>
+            <text x={x > 700 ? x - 14 : x + 14} y={n === 'Ariminum' ? y + 44 : y - 12} textAnchor={x > 700 ? 'end' : 'start'} fontFamily="'Cinzel', serif" fontWeight={900} fontSize={40} fill="#3A2614" stroke="#F4E8CC" strokeWidth={8} paintOrder="stroke">{n.toUpperCase()}</text>
           </g>
         );
       })}
@@ -523,8 +523,8 @@ export const S11: React.FC<ShotProps> = ({t, T}) => {
       {lit2 > 0.02 && lit2 < 0.98 && <Flame x={lin(354, 834, lit2)} y={1250 - Math.sin(lit2 * Math.PI) * 160} s={0.6} t={t} seed={7} />}
       <text x={260} y={1440} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={40} fill="#F4E8CC">THE FATHER</text>
       <text x={740} y={1440} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={40} fill="#F4E8CC" opacity={lit2}>THE SON</text>
-      <text x={540} y={800} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={64} fill="#FFE7A8" opacity={ramp(t, T.essence, T.essence + 0.3)}>“Light from Light”</text>
-      <text x={540} y={860} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={32} fill="#C9B48A" opacity={ramp(t, T.essence, T.essence + 0.3)}>THE NICENE CREED</text>
+      <text x={540} y={1010} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={72} fill="#FFE7A8" opacity={ramp(t, T.essence, T.essence + 0.3)}>“Light from Light”</text>
+      <text x={540} y={1070} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={32} fill="#C9B48A" opacity={ramp(t, T.essence, T.essence + 0.3)}>THE NICENE CREED</text>
       <text x={540} y={1560} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={46} fill="#FFD93B" opacity={ramp(t, T.father, T.father + 0.25)}>THE SAME FIRE</text>
     </Cam>
   );
@@ -733,7 +733,7 @@ export const S25: React.FC<ShotProps> = ({t, T}) => {
             </g>
           );
         })}
-        <text x={540} y={1540} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={64} fill="#FFD93B" stroke={INK} strokeWidth={10} paintOrder="stroke">
+        <text x={430} y={1690} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={64} fill="#FFD93B" stroke={INK} strokeWidth={10} paintOrder="stroke">
           {`EXILED ${Math.min(5, Math.max(0, Math.floor((t - T.exiled) / 0.36) + 1))}×`}
         </text>
       </RomanMap>

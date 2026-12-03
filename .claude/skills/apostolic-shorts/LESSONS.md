@@ -164,3 +164,16 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   preview renders (same camera) before the slow finals.
 - Icon textures for 3D sets are rendered from the channel's own 2D rig (src/iota3d/IconTextures.tsx) so they match the style.
 - Close cameras with a person ~1.4 m away already frame the whole body at 30 mm: keep the 2D zoom ≈1.0–1.15, not 1.5+.
+
+## One Letter 3D v2 (owner review, 2026-12-03)
+- Owner: the Alexandria boat/water at 0:14 looked cartoonish next to the engine water clips. Any sea, river or harbour shot uses
+  the nature engine (engine/water.py Sea + Glitter + Floater; demos/alexandria_harbor.py), never flat 2D wave squiggles.
+  New engine pieces: `roman_merchant` (corbita: swan-neck stern, steering oars, brailed mainsail, artemon), `pharos`
+  (square → octagonal → round tiers, fire, stone courses), `city_skyline` (hazy late-Roman shore).
+- Owner: "there's a border around it" — the dark rounded caption scrim and boxed title/name cards read as frames. Default now:
+  NO caption scrim (the thick outline is enough), place/name titles as outlined lettering with a soft shadow, quotes as
+  outlined text — no boxes.
+- Don't show the same name twice (caption + name card at the same moment): drop the card.
+- On-screen quote text must sit clear of the caption band (y 430–690) or captions must hide while it shows.
+- Maps: keep every labelled city inside the frame (re-centre / rescale the projection), anchor labels near the right edge to
+  the END, offset labels of neighbouring cities so they never overlap.
