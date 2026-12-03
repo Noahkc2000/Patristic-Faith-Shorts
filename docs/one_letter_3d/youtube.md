@@ -24,3 +24,18 @@ Every Sunday, Orthodox Christians still confess it in the Nicene Creed: "of one 
 
 ## Pinned comment
 Would you have stood with Athanasius against the whole world over one letter? 🤔 Sources are in the description.
+
+## Thumbnail (2026-12-03) — `IotaThumb1/2/3` in src/iota/IotaThumb.tsx, PNGs in docs/one_letter_3d/thumbs/
+- **A (recommended): Christ, "WAS JESUS / CREATED?"** — the exact question the video answers (Arius said yes, Nicaea said no).
+  It doesn't repeat the title, it adds to it: title = "one letter", thumbnail = what was at stake.
+- B: Christ, "ONE LETTER / FROM HERESY?" · C: St. Athanasius, "ONE LETTER / WORTH EXILE?" (exiled five times).
+- Christ uses the `solemn` face: with His drooping moustache, `serene` looks sleepy and `warm`/`gentle` look worried at
+  thumbnail size. Shorts thumbnail size to upload: 1080×1920 PNG (vertical).
+
+## Search keywords (put them in the title and the first two lines of the description, in natural sentences)
+- Title: **One Letter Almost Changed Who Jesus Is | Council of Nicaea**
+- Description opening: "Was Jesus created, or is He God? At the Council of Nicaea in 325, the Church answered Arius with one
+  word — homoousios — and one letter almost changed it. The story of St. Athanasius and the Nicene Creed."
+- Hashtags (3–5): #Shorts #NiceneCreed #ChurchHistory #OrthodoxChristianity #Athanasius
+- Tags (for spelling variants only): Nicaea, Nicea, Council of Nicea, Nicene Creed, Arius, Arianism, Athanasius,
+  homoousios, homoiousios, iota, is Jesus God, was Jesus created, Trinity, Orthodox Christianity, church history

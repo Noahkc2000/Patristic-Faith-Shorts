@@ -212,3 +212,10 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   no minarets, byz_skyline, zara) and `engine/demos/sack_fleet.py` (zara / const modes). Use eye ≈ 8 m and z_far 1500 for
   fleets so ships sit IN the sea, not on the horizon.
 - `tools/qa_lipsync.py` now understands `lip(t, 'who')` and maps dandolo/jp2/bartholomew to their looks.
+
+## Thumbnails (One Letter, 2026-12-03)
+- Christ looking straight at the viewer at thumbnail size: use `solemn` (level brows, open eyes). With His drooping full
+  moustache, `serene` reads sleepy and `warm`/`gentle`/`peaceful` read worried. Compare faces at full size before choosing.
+- A symbol most viewers don't know (a lone Greek iota) doesn't read at feed size — use the honest question it stands for
+  ("WAS JESUS CREATED?"). Let the thumbnail ADD to the title rather than repeat it.
+- Building in the cloud: public/iota/ (3D renders) is git-ignored; a stub public/iota/bg/exile_night.json lets the bundle build.
