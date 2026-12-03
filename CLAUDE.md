@@ -8,6 +8,10 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 # head-angle/background references from the owner, reference-name → rig tables, and LESSONS.md from every video so far).
 # Load it for any new video or fix. Add every new owner correction there (LESSONS.md) as well as to the Corrections log below.
 
+# ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, read `.claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md`
+#   first — turn the owner's idea into an engaging brief + script (3 hooks, scorecard) and plan visual retention (retention audit)
+#   before any shot list or code. Honest hooks only; reverence rules still win.
+
 # ★★ 3D STANDARD (owner, 2026-12-02): BEFORE ANY 3D WORK (Blender set, prop, material, light, camera, 3D render) READ IN FULL
 #   `BLENDER_PRO_PIPELINE.md` (repo root; copy in the skill's references/). It is the permanent standard and WINS over every
 #   other file on 3D. Also read INTERIORS_AND_3D.md, NATURE_MOTION.md and ACTING_AND_ENVIRONMENTS.md for the scene.

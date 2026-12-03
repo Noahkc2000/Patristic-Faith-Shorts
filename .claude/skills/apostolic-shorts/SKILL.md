@@ -10,6 +10,9 @@ organised working method. If they conflict, the newest dated rule in CLAUDE.md w
 gesture, angle and background choice must be justified by the script at that moment.**
 
 Files in this skill (open them when the step needs them):
+- **`references/ENGAGEMENT_PLAYBOOK.md` — READ FIRST for every NEW video (owner, 2026-12-03): turns the owner's idea into an
+  engaging brief + script (surprise core, 3 hooks, open loops, scorecard ≥16/20) and plans visual retention (change every
+  1.5–3 s, say-it-see-it, pacing curve, speed ramps, shot-by-meaning, reaction cuts, loop ending, retention audit).**
 - `references/ACTING_AND_ENVIRONMENTS.md` — the owner's full acting + environment guide (mood tables, FACS-style expression
   table, gesture meanings, camera↔emotion, background recipes, palettes, background QA). Read it before planning a new video.
 - `references/01_expressions.png`, `02_gestures.png`, `03_head_angles.png`, `04_backgrounds.png`, `bg_1…bg_6.png` — the owner's
@@ -27,13 +30,14 @@ Files in this skill (open them when the step needs them):
   before every new video and before every render.
 
 ## 1. Workflow (in order)
-1. **Script** — ~6 short paragraphs, one idea each, 45–62 s, calm and credible, theologically precise, with sources. Owner approves.
+1. **Script** — follow `references/ENGAGEMENT_PLAYBOOK.md` §1–2 (brief, 3 hooks, scorecard) → ~125–145 words, 45–62 s, credible,
+   theologically precise, with sources. Owner approves.
 2. **Voiceover** — ElevenLabs voice `eVbXsk380msCd98VvvmQ`, model eleven_multilingual_v2 (`voiceover/make_voiceover.py`), or the
    owner's upload. Check the uploaded audio is really this video's script (once it was the wrong video's VO).
 3. **Word timings** — `python3 tools/stt.py voice.mp3 src/data/<name>_words.json`. Then check speaking speed per sentence
    (letters/s); a sentence far faster than the rest sounds glitchy → re-generate just that sentence (LESSONS: Voice).
 4. **Lip sync** — `tools/lipsync.sh public/<name>/voice.mp3 voiceover/scripts/<name>.txt src/data/<name>_mouth.json` → `viseme`.
-5. **Shot list** (`shotlist.yaml`): per shot id, start/end word, framing, angle, camera move + easing, transition, SFX, and per
+5. **Shot list** (`shotlist.yaml`) + the retention audit table (ENGAGEMENT_PLAYBOOK §4): per shot id, start/end word, framing, angle, camera move + easing, transition, SFX, and per
    character: `emotion` (a reference name below), `intensity`, `reason` (MANDATORY, from the narration line), `gaze`,
    `gesture`, `speaking`. Run the **director pass** (§2.4) and show the owner the table.
 6. **Samples first** — stills of every scene (full-size face crops at every expression change) + a short sample clip; WAIT for
