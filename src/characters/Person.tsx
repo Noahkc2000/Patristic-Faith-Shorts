@@ -77,6 +77,7 @@ export type PersonProps = {
   lookX?: number; // -1..1 pupils
   lookY?: number;
   hideBelow?: boolean; // skip legs/feet (when standing in a chariot/water)
+  beardOverArms?: boolean; // redraw the beard (below the chin) over resting arms, so a long beard falls IN FRONT of the sleeves
   back?: boolean; // seen from behind (walking away from the camera): no face, back of the head and hair, veil hangs over the back
   extra?: (hands: {l: Pt; r: Pt}) => React.ReactNode; // draw items in hands
   opacity?: number;
@@ -365,6 +366,7 @@ export const Person: React.FC<PersonProps> = ({
   lookX = 0,
   lookY = 0,
   hideBelow = false,
+  beardOverArms = false,
   back = false,
   extra,
   opacity = 1,
@@ -1332,6 +1334,12 @@ export const Person: React.FC<PersonProps> = ({
         </g>
         {arm(armL, SL, -1)}
         {arm(armR, SR, 1)}
+        {beardOverArms && !back && look.beard && look.beard !== 'none' && (
+          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+            <clipPath id={`${uid}bchin`}><rect x={-700} y={HY + HR - 12} width={1400} height={1400} /></clipPath>
+            <g clipPath={`url(#${uid}bchin)`}><g transform={`translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g></g>
+          </g>
+        )}
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined && armL.H[1] > -330 ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}

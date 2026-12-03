@@ -219,3 +219,4 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - A symbol most viewers don't know (a lone Greek iota) doesn't read at feed size — use the honest question it stands for
   ("WAS JESUS CREATED?"). Let the thumbnail ADD to the title rather than repeat it.
 - Building in the cloud: public/iota/ (3D renders) is git-ignored; a stub public/iota/bg/exile_night.json lets the bundle build.
+- Owner correction: sleeves were drawn over Christ's long beard. Use `beardOverArms` on `<Person>` whenever arms rest at the sides in a close-up or thumbnail (not when a hand is raised in front of the chest).
