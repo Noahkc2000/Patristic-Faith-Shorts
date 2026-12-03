@@ -612,18 +612,64 @@ const Solidus: React.FC<{x: number; y: number; t: number; scratch?: number; fake
     <ellipse cx={-70} cy={-90} rx={40} ry={18} fill="#FFF1C4" opacity={0.35 + 0.1 * Math.sin(t * 2)} transform="rotate(-30 -70 -90)" />
   </g>
 );
-export const S15: React.FC<ShotProps> = ({t, T}) => {
-  const sc = ramp(t, T.similar - 0.2, T.similar + 0.5);
+/** One coin, face on; `split` cuts it across the middle and pulls the halves apart to show what it is made of inside. */
+const CutCoin: React.FC<{x: number; y: number; t: number; split: number; core: string; skin?: boolean}> = ({x, y, t, split, core, skin}) => {
+  const R = 160, gap = split * 46, th = 34;
+  const id = uidOf();
+  const face = (
+    <g>
+      <circle cx={0} cy={0} r={R} fill="#D9A93A" stroke="#7A5A1A" strokeWidth={10} />
+      <circle cx={0} cy={0} r={R - 28} fill="none" stroke="#B88A2A" strokeWidth={5} strokeDasharray="4 8" />
+      <path d="M -38 96 Q -82 34 -54 -26 Q -36 -98 26 -90 Q 72 -72 62 -18 L 80 9 L 58 18 Q 62 54 36 62 L 44 96 Z" fill="#C9962E" stroke="#7A5A1A" strokeWidth={6} />
+      <path d="M -46 -54 Q 8 -90 62 -54" stroke="#F2D27A" strokeWidth={8} fill="none" />
+      <ellipse cx={-62} cy={-82} rx={36} ry={16} fill="#FFF1C4" opacity={0.35 + 0.1 * Math.sin(t * 2)} transform="rotate(-30 -62 -82)" />
+    </g>
+  );
   return (
-    <Cam t={t} keys={[{t: T.notSame, x: 540, y: 1060, z: 1.0}, {t: T.similar - 0.1, x: 540, y: 1060, z: 1.05, ease: 'sine'}, {t: T.similar + 0.3, x: 760, y: 1080, z: 1.35, ease: 'expo'}, {t: T.extra, z: 1.38, ease: 'sine'}]}>
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx={0} cy={R + 18 + gap} rx={R * 0.9} ry={14} fill="#000" opacity={0.3} />
+      <defs>
+        <clipPath id={`${id}t`}><rect x={-R - 12} y={-R - 12} width={2 * R + 24} height={R + 12} /></clipPath>
+        <clipPath id={`${id}b`}><rect x={-R - 12} y={0} width={2 * R + 24} height={R + 12} /></clipPath>
+      </defs>
+      {/* the cut face: what the coin is made of, all the way across */}
+      {split > 0.02 && (
+        <g>
+          <rect x={-R + 4} y={-gap} width={2 * R - 8} height={2 * gap} fill={core} stroke={INK} strokeWidth={6} />
+          {skin && <rect x={-R + 4} y={-gap} width={2 * R - 8} height={Math.min(th / 4, gap)} fill="#E0B44A" />}
+          {skin && <rect x={-R + 4} y={gap - Math.min(th / 4, gap)} width={2 * R - 8} height={Math.min(th / 4, gap)} fill="#E0B44A" />}
+          {!skin && <rect x={-R + 20} y={-gap + 6} width={2 * R - 40} height={Math.max(0, 2 * gap - 12)} fill="#F2CF6A" opacity={0.35} />}
+        </g>
+      )}
+      <g transform={`translate(0 ${-gap})`}><g clipPath={`url(#${id}t)`}>{face}</g></g>
+      <g transform={`translate(0 ${gap})`}><g clipPath={`url(#${id}b)`}>{face}</g></g>
+    </g>
+  );
+};
+export const S15: React.FC<ShotProps> = ({t, T}) => {
+  const sp = ramp(t, T.similar - 0.25, T.similar + 0.25, eo);
+  const lab = (x: number, y: number, txt: string, col: string, size = 44) =>
+    <text x={x} y={y} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={size} fill={col} stroke={INK} strokeWidth={8} paintOrder="stroke">{txt}</text>;
+  const sweep = ramp(t, T.similar - 0.3, T.similar - 0.05);
+  return (
+    <Cam t={t} keys={[{t: T.notSame, x: 540, y: 1040, z: 1.0}, {t: T.extra, x: 540, y: 1030, z: 1.05, ease: 'sine'}]}>
       <rect x={-200} y={-200} width={1480} height={2400} fill="#2A1E14" />
-      <rect x={-200} y={1300} width={1480} height={900} fill="#4A3424" />
-      {Array.from({length: 10}).map((_, i) => <line key={i} x1={-200} x2={1280} y1={1310 + i * 60} y2={1330 + i * 60} stroke="#3A281A" strokeWidth={4} />)}
-      <Solidus x={300} y={1080} t={t} />
-      <Solidus x={780} y={1080} t={t} fake scratch={sc} />
-      <text x={300} y={1350} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={42} fill="#F2D27A" stroke={INK} strokeWidth={7} paintOrder="stroke">REAL GOLD</text>
-      <text x={780} y={1350} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={42} fill={sc > 0.5 ? '#C9CED4' : '#F2D27A'} stroke={INK} strokeWidth={7} paintOrder="stroke">{sc > 0.5 ? 'LEAD INSIDE' : 'LOOKS THE SAME'}</text>
-      <Glow x={540} y={700} r={700} o={0.5} />
+      <rect x={-200} y={1380} width={1480} height={900} fill="#4A3424" />
+      {Array.from({length: 10}).map((_, i) => <line key={i} x1={-200} x2={1280} y1={1390 + i * 60} y2={1410 + i * 60} stroke="#3A281A" strokeWidth={4} />)}
+      <Glow x={540} y={900} r={700} o={0.5} />
+      <text x={540} y={770} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={54} fill="#FFFFFF" stroke={INK} strokeWidth={9} paintOrder="stroke" letterSpacing={3}>SAME vs SIMILAR</text>
+      <CutCoin x={290} y={1040} t={t} split={sp} core="#D9A93A" />
+      <CutCoin x={790} y={1040} t={t} split={sp} core="#7C8086" skin />
+      {/* the blade's light sweeping across both coins just before they part */}
+      {sweep > 0 && sweep < 1 && <line x1={80 + sweep * 900} y1={1040} x2={160 + sweep * 900} y2={1040} stroke="#FFFFFF" strokeWidth={6} strokeLinecap="round" opacity={0.9} />}
+      {lab(290, 1300, 'SAME', '#F2D27A', 50)}
+      <text x={290} y={1346} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={40} fill="#F4E8CC" stroke={INK} strokeWidth={6} paintOrder="stroke">ὁμοούσιος</text>
+      {lab(790, 1300, 'SIMILAR', '#D9DDE2', 50)}
+      <text x={790} y={1346} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={40} fill="#F4E8CC" stroke={INK} strokeWidth={6} paintOrder="stroke">ὁμοιούσιος</text>
+      <g opacity={ramp(t, T.similar + 0.1, T.similar + 0.4)}>
+        {lab(290, 1418, 'GOLD ALL THE', '#F2D27A', 34)}{lab(290, 1458, 'WAY THROUGH', '#F2D27A', 34)}
+        {lab(790, 1418, 'GOLD ON THE', '#FF9A8A', 34)}{lab(790, 1458, 'OUTSIDE ONLY', '#FF9A8A', 34)}
+      </g>
     </Cam>
   );
 };

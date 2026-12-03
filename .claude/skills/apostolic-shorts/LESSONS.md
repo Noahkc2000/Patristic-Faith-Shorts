@@ -193,3 +193,6 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - Teaching diagrams (owner 2026-12-03): title + labels on both sides of the line + the figure in its own slot + one action per
   word + one verdict label; check at phone size that nothing overlaps (title vs card, labels vs captions, camera crop).
   JSX attributes don't process "\n": pass multi-line strings as {'line one\nline two'}.
+- "Essence" comparisons (owner 2026-12-03): show what a thing IS inside — cut both objects open (gold all the way through vs a
+  lead core under a gold skin), label them with the actual terms (SAME ὁμοούσιος / SIMILAR ὁμοιούσιος), keep both in frame.
+  A grey bar "scratch" with no one scratching read as a sticker. Spelling kept: Nicaea (standard; Nicea is a variant).
