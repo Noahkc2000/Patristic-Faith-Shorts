@@ -26,7 +26,8 @@ Every Sunday, Orthodox Christians still confess it in the Nicene Creed: "of one 
 Would you have stood with Athanasius against the whole world over one letter? 🤔 Sources are in the description.
 
 ## Thumbnail (2026-12-03) — `IotaThumb1/2/3` in src/iota/IotaThumb.tsx, PNGs in docs/one_letter_3d/thumbs/
-- **A (recommended): Christ, "WAS JESUS / CREATED?"** — the exact question the video answers (Arius said yes, Nicaea said no).
+- **CHOSEN by the owner (2026-12-03): Christ, "WAS CHRIST / CREATED?"** (`IotaThumb4`, one_letter_thumb_was_christ_created.png).
+- A: Christ, "WAS JESUS / CREATED?" — the exact question the video answers (Arius said yes, Nicaea said no).
   It doesn't repeat the title, it adds to it: title = "one letter", thumbnail = what was at stake.
 - B: Christ, "ONE LETTER / FROM HERESY?" · C: St. Athanasius, "ONE LETTER / WORTH EXILE?" (exiled five times).
 - Christ uses the `solemn` face: with His drooping moustache, `serene` looks sleepy and `warm`/`gentle` look worried at

@@ -23,7 +23,7 @@ const Cross: React.FC = () => (
   </g>
 );
 
-export const IotaThumb: React.FC<{v?: 1 | 2 | 3; expr?: string}> = ({v = 1, expr = 'solemn'}) => {
+export const IotaThumb: React.FC<{v?: 1 | 2 | 3; expr?: string; who?: string}> = ({v = 1, expr = 'solemn', who = 'JESUS'}) => {
   const saint = v === 2;
   const faceX = 540;
   const glowX = 0.66;        // warm light source to the right, behind the figure
@@ -64,7 +64,7 @@ export const IotaThumb: React.FC<{v?: 1 | 2 | 3; expr?: string}> = ({v = 1, expr
           <rect width={1080} height={720} fill="url(#itop)" />
           <Cross />
         </svg>
-        <div style={{...TX, top: 250, fontSize: 138, color: '#FFFFFF', WebkitTextStroke: '18px #000'}}>{v === 3 ? 'WAS JESUS' : 'ONE LETTER'}</div>
+        <div style={{...TX, top: 250, fontSize: 138, color: '#FFFFFF', WebkitTextStroke: '18px #000'}}>{v === 3 ? `WAS ${who}` : 'ONE LETTER'}</div>
         {v === 1 && <div style={{...TX, top: 410, fontSize: 124, color: '#FFD93B', WebkitTextStroke: '20px #000', letterSpacing: -3}}>FROM HERESY?</div>}
         {v === 3 && <div style={{...TX, top: 405, fontSize: 168, color: '#FFD93B', WebkitTextStroke: '24px #000', letterSpacing: -4}}>CREATED?</div>}
         {v === 2 && <div style={{...TX, top: 410, fontSize: 124, color: '#FFD93B', WebkitTextStroke: '20px #000', letterSpacing: -3}}>WORTH EXILE?</div>}
@@ -75,3 +75,4 @@ export const IotaThumb: React.FC<{v?: 1 | 2 | 3; expr?: string}> = ({v = 1, expr
 export const IotaThumb1: React.FC = () => <IotaThumb v={1} />;
 export const IotaThumb2: React.FC = () => <IotaThumb v={2} />;
 export const IotaThumb3: React.FC<{expr?: string}> = (p) => <IotaThumb v={3} {...p} />;
+export const IotaThumb4: React.FC = () => <IotaThumb v={3} who="CHRIST" />;
