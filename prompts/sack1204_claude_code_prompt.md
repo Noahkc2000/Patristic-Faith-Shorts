@@ -12,7 +12,7 @@ that a terrible wound was finally addressed, NOT Catholic-bashing.
 
 ## Files
 - Narration (real spellings — use THIS for captions and lip-sync text): `voiceover/scripts/sack1204.txt`
-- What I typed into ElevenLabs (years as words, respellings, pauses): `voiceover/scripts/sack1204_elevenlabs.txt`
+- What I typed into ElevenLabs (years as words, respellings, pauses made with "..." — no break tags): `voiceover/scripts/sack1204_elevenlabs.txt`
 - The voice MP3: I'm attaching it. Save it as `public/sack1204/voice.mp3` (add it with `git add -f`).
 
 ## Steps (stop where it says WAIT)
