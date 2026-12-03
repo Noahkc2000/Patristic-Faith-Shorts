@@ -1,30 +1,45 @@
 # sack1204 — YouTube text
 
-## Title (pick one)
-1. **It Took 800 Years to Say Sorry** ← recommended (honest, and it promises the ending, not just the violence)
-2. The Day Crusaders Sacked a Christian City
-3. Why Did Crusaders Loot Constantinople?
+## Title (v4 options, paired with thumbnails — see out/thumbs/sack_thumb_A..D.png)
+1. **Crusaders Sacked the Greatest Christian City (1204)** + thumbnail A ← recommended
+2. It Took 800 Years to Apologize for This + thumbnail C
+3. Why Did Crusaders Attack Constantinople? + thumbnail B
+4. They Smashed Hagia Sophia's Altar for Loot + thumbnail D
 
-## Description
-In April 1204, the Fourth Crusade, sworn to free Jerusalem, turned on Constantinople, the greatest Christian city on earth.
-Deep in debt to Venice, the crusaders first attacked Zara, a Catholic city, against the pope's orders. Then they sailed for
-Constantinople. For three days the city was stripped. In Hagia Sophia the altar was smashed for loot, mules were led into the
-sanctuary, and the patriarch's throne was mocked. Pope Innocent III, who had called the crusade, condemned what they did.
+## Description (v4)
+In 1204, an army wearing crosses looted the greatest Christian city on earth. Why? And why did it take 800 years to say sorry?
 
-Eight hundred years later the wound was finally named. In Athens in 2001, Pope John Paul II said Catholics feel deep regret.
-On the 800th anniversary in 2004, Patriarch Bartholomew of Constantinople accepted: "the spirit of reconciliation is stronger
-than hatred."
+The Fourth Crusade swore to free Jerusalem, but it owed Venice a fortune. Venice's blind old Doge, Enrico Dandolo, offered a
+deal: pay me in plunder. First they attacked Zara, a Catholic city, even though the pope forbade it. Then they sailed for
+Constantinople.
+
+For three days the city was stripped bare. In Hagia Sophia the holy altar was smashed for its gold and silver, mules were led
+into the sanctuary, and a prostitute sat on the patriarch's throne, singing (Niketas Choniates, an eyewitness). Pope Innocent
+III, who had called the crusade, condemned what they did.
+
+The wound stayed open for eight centuries. In Athens in 2001, Pope John Paul II said the sack "fills Catholics with deep
+regret." In 2004, on the 800th anniversary, Patriarch Bartholomew of Constantinople answered: "the spirit of reconciliation is
+stronger than hatred."
+
+Even the hatred of 1204.
 
 Sources:
 • Niketas Choniates, eyewitness account of the sack (Fordham Medieval Sourcebook): https://sourcebooks.web.fordham.edu/source/choniates1.asp
 • Innocent III, reprimand of his legate, 1204 (Fordham): https://sourcebooks.web.fordham.edu/Halsall/source/1204innocent.asp
 • John Paul II to Archbishop Christodoulos, Athens, 4 May 2001: https://www.vatican.va/content/john-paul-ii/en/speeches/2001/may/documents/hf_jp-ii_spe_20010504_archbishop-athens.html
 • John Paul II to Patriarch Bartholomew I, 29 June 2004: https://www.vatican.va/content/john-paul-ii/en/speeches/2004/june/documents/hf_jp-ii_spe_20040629_bartholomew-i.html
-• Patriarch Bartholomew accepts the apology on the 800th anniversary (AP, April 2004): https://wwrn.org/articles/7316
+• Patriarch Bartholomew on the 800th anniversary (AP, April 2004): https://wwrn.org/articles/7316
 • Britannica, The Fourth Crusade: https://www.britannica.com/event/Crusades/The-Fourth-Crusade-and-the-Latin-empire-of-Constantinople
 • Britannica, Siege of Zara: https://www.britannica.com/event/Siege-of-Zara
 
-#Shorts #Orthodox #ChurchHistory #Constantinople #HagiaSophia
+Subscribe for more stories of the saints, the Church Fathers and the Orthodox faith. ☦️
+
+#Shorts #Crusades #Constantinople #HagiaSophia #ChurchHistory
+
+## Tags (YouTube Studio "Tags" box)
+fourth crusade, sack of constantinople, 1204, crusades, hagia sophia, constantinople, byzantine empire, enrico dandolo,
+venice, orthodox church, catholic orthodox, great schism, john paul ii apology, patriarch bartholomew, church history,
+orthodox christianity
 
 ## Pinned comment
 The Fourth Crusade was called to recover Jerusalem; debt to Venice diverted it first to Zara, then to Constantinople.
