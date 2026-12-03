@@ -196,3 +196,19 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - "Essence" comparisons (owner 2026-12-03): show what a thing IS inside — cut both objects open (gold all the way through vs a
   lead core under a gold skin), label them with the actual terms (SAME ὁμοούσιος / SIMILAR ὁμοιούσιος), keep both in frame.
   A grey bar "scratch" with no one scratching read as a sticker. Spelling kept: Nicaea (standard; Nicea is a variant).
+
+## sack1204 — "The Day Crusaders Sacked Constantinople" (2026-12-03, built end-to-end without stops at the owner's request)
+- **Hands on a desk:** a `hideBelow` person behind a desk hides his own hands. Draw the desk top as a PERSPECTIVE slab over the
+  person (back edge at his waist), lay papers on it as flat trapezoids (`scale(1 0.55)`), and draw the working forearm on top
+  with `Sleeve` + `<Hand>` (+ the prop as the Hand's child, e.g. a quill) coming forward from his body. Used for the doge and
+  Innocent III (`DogeArm`, `S10` in src/sack/SackScenes.tsx).
+- **Camera clamp:** `Cam` never shows past the 1080×1920 world, so a zoomed shot cannot centre on something near the bottom
+  edge (max centre y = 1920 − 960/zoom). Put ECU subjects (the hook shield) at least 960/zoom from the edge.
+- **Parallax layers move things into a close-up:** check the ECU frame for back-row faces pushed into view by `Layer depth`.
+- **Every `T.xxx` a scene uses must exist in the times table** — an undefined key gives NaN coordinates and the whole object
+  silently disappears (the mule in S8). Search the scenes for `T\.\w+` and compare with the table before rendering.
+- Long white moustaches with the `full` stache read as a grimace/frown on a speaking face; `thin` keeps an elder serene.
+- Medieval engine pieces now exist: `engine/medieval.py` (round_ship with flying bridge, galley, sea_walls, hagia_sophia —
+  no minarets, byz_skyline, zara) and `engine/demos/sack_fleet.py` (zara / const modes). Use eye ≈ 8 m and z_far 1500 for
+  fleets so ships sit IN the sea, not on the horizon.
+- `tools/qa_lipsync.py` now understands `lip(t, 'who')` and maps dandolo/jp2/bartholomew to their looks.

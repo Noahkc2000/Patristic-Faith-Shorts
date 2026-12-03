@@ -5,7 +5,7 @@ everyone else's mouth stays closed; the old generic `talking` flapping is not al
 Usage: python3 tools/qa_lipsync.py src/moral/MoralV2Scenes.tsx"""
 import re, sys
 src = open(sys.argv[1]).read()
-blocks = re.split(r'\nexport const (S\w+|Triptych)', src)
+blocks = re.split(r'\n(?:export )?const (S\w+|Triptych|doge)\b', src)
 ok = True
 print('H3 lip sync — shot: characters with moving mouths')
 for name, body in zip(blocks[1::2], blocks[2::2]):
@@ -22,11 +22,12 @@ for name, body in zip(blocks[1::2], blocks[2::2]):
         props = body[m.end():i]
         if re.search(r'(^|\s)talking(=|\s|$)', props):
             movers.append(f'{look}(generic flapping!)'); ok = False
-        v = re.search(r"viseme=\{lip\(t, T, '(\w+)'\)\}", props)
+        v = re.search(r"viseme=\{lip\(t,(?: T,)? '(\w+)'\)\}", props)
         if v:
             who = v.group(1)
             movers.append(f'{look}<-{who}')
-            if (who == 'narrator' and look != 'MONK') or (who == 'christ' and look != 'CHRIST') or (who == 'damascene' and look != 'JOHN_DAMASCENE'): ok = False
+            owner = {'narrator': 'MONK', 'christ': 'CHRIST', 'damascene': 'JOHN_DAMASCENE', 'dandolo': 'DANDOLO', 'jp2': 'JPII', 'bartholomew': 'BARTHOLOMEW'}
+            if who in owner and look != owner[who]: ok = False
     # MonkCell carries the monk with the narrator's lip sync
     if '<MonkCell' in body: movers.append('MONK<-narrator (MonkCell)')
     print(f'   {name:<9} {", ".join(movers) if movers else "no moving mouths (narrator off screen)"}')

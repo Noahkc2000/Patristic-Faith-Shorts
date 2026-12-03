@@ -8,7 +8,7 @@ export type ShotProps = {t: number; T: Times};
 export const tlS = new Timeline(wordsJson as Word[], FPS);
 const A = (p: string, after = 0) => tlS.at(p, after);
 export const T: Times = {
-  wearing: A('wearing crosses'), crusaders: A('Crusaders sworn'), jerusalem: A('Jerusalem'), but: A('But they owed'), venice: A('Venice a fortune'),
+  looted: A('looted'),   wearing: A('wearing crosses'), crusaders: A('Crusaders sworn'), jerusalem: A('Jerusalem'), but: A('But they owed'), venice: A('Venice a fortune'),
   fortune: A('fortune'), so: A("So Venice's"), blind: A('blind'), deal: A('deal'), pay: A('pay me'), plunder: A('plunder'), first: A('First'),
   zara: A('Zara'), pope1: A('The pope forbade'), forbade: A('forbade'), they: A('They did it'), anyway: A('anyway'), then: A('Then Constantinople'),
   constantinople: A('Constantinople'), for3: A('For three days'), stripped: A('stripped'), inHagia: A('In Hagia Sophia'), smashed: A('smashed'),

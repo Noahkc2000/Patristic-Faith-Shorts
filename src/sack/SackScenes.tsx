@@ -130,7 +130,7 @@ export const S1: React.FC<ShotProps> = ({t, T}) => {
   const front = [[200, 0], [880, 2]] as const;
   return (
     <g>
-      <Cam t={t} keys={[{t: 0, x: 548, y: 1566, z: 3.3}, {t: T.wearing - 0.15, x: 550, y: 1562, z: 3.1, ease: 'sine'}, {t: T.wearing + 0.75, x: 540, y: 1180, z: 1.04, ease: 'expo'}, {t: T.crusaders, x: 540, y: 1160, z: 1.0, ease: 'sine'}]}
+      <Cam t={t} keys={[{t: 0, x: 548, y: 1566, z: 3.3}, {t: T.looted - 0.05, x: 550, y: 1564, z: 3.18, ease: 'sine'}, {t: T.looted + 0.25, x: 552, y: 1540, z: 3.55, ease: 'expo'}, {t: T.wearing - 0.15, x: 554, y: 1544, z: 3.45, ease: 'sine'}, {t: T.wearing + 0.75, x: 540, y: 1180, z: 1.04, ease: 'expo'}, {t: T.crusaders, x: 540, y: 1160, z: 1.0, ease: 'sine'}]}
         shake={[[T.wearing + 0.1, 9, 0.4]]}>
         <defs><linearGradient id="s1sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#07060C" /><stop offset="0.45" stopColor="#2A1218" /><stop offset="0.66" stopColor="#8A3218" /><stop offset="0.7" stopColor="#C2541E" /></linearGradient></defs>
         <rect x={-100} y={-100} width={1280} height={2120} fill="url(#s1sky)" />
@@ -157,6 +157,7 @@ export const S1: React.FC<ShotProps> = ({t, T}) => {
         <KiteShield x={548} y={1560} s={1.22} r={3} fire={0.9} />
         <Smoke t={t} x={900} y={1900} s={1.2} col="#2A1E1E" o={0.35} seed="fg" lean={-90} />
         <Embers t={t} n={46} seed="s1" />
+        {t < T.wearing + 0.3 && <ellipse cx={1000 - (t - 2.2) * 260} cy={1500} rx={260} ry={150} fill="#1A1214" opacity={0.55 * Math.sin(cl((t - 2.2) / 2.6) * Math.PI)} />}
         <Shade lights={[{x: 540, y: 900, r: 900}]} dark={0.28} />
       </Cam>
     </g>
@@ -231,9 +232,9 @@ const VeniceTable: React.FC<{t: number; T: ShotProps['T']; slide: number; coins:
     <rect x={120} y={1300} width={40} height={180} fill="#EADBB4" stroke={INK} strokeWidth={5} />
     <path d="M 90 1480 L 190 1480 L 176 1500 L 104 1500 Z" fill="#9A7A40" stroke={INK} strokeWidth={4} />
     <Flame x={140} y={1300} s={1.0} t={t} />
-    <CoinStack x={250} y={1600} n={coins[0]} s={1.1} />
-    <CoinStack x={380} y={1690} n={coins[1]} s={1.15} silver />
-    <CoinStack x={880} y={1600} n={coins[2]} s={1.1} />
+    <CoinStack x={430} y={1600} n={coins[0]} s={1.1} />
+    <CoinStack x={300} y={1690} n={coins[1]} s={1.15} silver />
+    <CoinStack x={780} y={1590} n={coins[2]} s={1.1} />
     <CoinStack x={960} y={1720} n={6} s={1.15} silver />
     <g transform={`translate(${620 + slide * 10} ${1560 + slide * 110}) scale(1 0.55)`}><Contract x={0} y={0} s={0.5 + slide * 0.06} r={-3 + slide * 2} /></g>
     <DogeArm slide={slide} />
@@ -249,13 +250,13 @@ export const S3a: React.FC<ShotProps> = ({t, T}) => {
   const slide = eio(p01(t, T.fortune + 0.25, T.so + 0.2));
   const drop = (a: number) => (t >= a ? 1 : 0);
   return (
-    <Cam t={t} keys={[{t: T.but, x: 560, y: 1760, z: 2.4}, {t: T.so, x: 590, y: 1780, z: 2.5, ease: 'sine'}]}>
+    <Cam t={t} keys={[{t: T.but, x: 580, y: 1700, z: 2.75}, {t: T.so, x: 600, y: 1720, z: 2.85, ease: 'sine'}]}>
       <VeniceRoom t={t} />
       <Glow x={140} y={1280} r={520} />
       {doge(t, T, slide)}
       <VeniceTable t={t} T={T} slide={slide} coins={[5 + drop(T.venice + 0.1), 4, 7 + drop(T.fortune + 0.05)]} />
       {[T.venice + 0.1, T.fortune + 0.05].map((a, i) => t > a - 0.25 && t < a && (
-        <ellipse key={i} cx={i ? 880 : 250} cy={(i ? 1540 : 1546) - (a - t) * 900} rx={38 * 1.2} ry={10 * 1.2} fill="#E8C25A" stroke={INK} strokeWidth={3} />
+        <ellipse key={i} cx={i ? 780 : 430} cy={(i ? 1530 : 1546) - (a - t) * 900} rx={38 * 1.2} ry={10 * 1.2} fill="#E8C25A" stroke={INK} strokeWidth={3} />
       ))}
       <Shade lights={[{x: 140, y: 1300, r: 1000}]} dark={0.35} />
     </Cam>

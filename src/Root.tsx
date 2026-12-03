@@ -22,6 +22,7 @@ import {God5Video, god5Duration} from './god2/God2Video';
 import {IotaVideo, iotaDuration} from './iota/IotaVideo';
 import {IconTextures} from './iota3d/IconTextures';
 import {SackCastSheet} from './sack/SackCast';
+import {SackThumb} from './sack/SackThumb';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {Iota3DVideo, iota3dDuration} from './iota3d/Iota3DVideo';
 import {PoseSheet} from './moral/PoseSheet';
@@ -67,6 +68,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="IconTextures" component={IconTextures} durationInFrames={4} fps={FPS} width={600} height={800} />
     <Composition id="OneLetter3D" component={Iota3DVideo} durationInFrames={iota3dDuration} fps={FPS} width={W} height={H} />
     <Composition id="Sack1204" component={SackVideo} durationInFrames={sackDuration} fps={FPS} width={W} height={H} />
+    <Composition id="SackThumb" component={SackThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="SackCastSheet" component={SackCastSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="OneLetter" component={IotaVideo} durationInFrames={iotaDuration} fps={FPS} width={W} height={H} />
     <Composition id="CanGodDie5" component={God5Video} durationInFrames={god5Duration} fps={FPS} width={W} height={H} />
