@@ -10,6 +10,9 @@ organised working method. If they conflict, the newest dated rule in CLAUDE.md w
 gesture, angle and background choice must be justified by the script at that moment.**
 
 Files in this skill (open them when the step needs them):
+- **`references/ENGAGEMENT_TOOLBOX.md` — the MENU of engagement/retention methods (12 hooks, 12 structures, endings, script
+  devices, ~60 visual devices with evidence level, when to use / avoid). Choose per script; vary between videos
+  (`docs/engagement_log.md`). Command: `/engage <idea>`.**
 - **`references/ENGAGEMENT_PLAYBOOK.md` — READ FIRST for every NEW video (owner, 2026-12-03): turns the owner's idea into an
   engaging brief + script (surprise core, 3 hooks, open loops, scorecard ≥16/20) and plans visual retention (change every
   1.5–3 s, say-it-see-it, pacing curve, speed ramps, shot-by-meaning, reaction cuts, loop ending, retention audit).**

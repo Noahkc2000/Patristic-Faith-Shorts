@@ -1,7 +1,12 @@
 # ENGAGEMENT PLAYBOOK — Apostolic Faith Animated (owner request, 2026-12-03)
 
 Purpose: whenever the owner gives a topic or rough idea ("make a video about X"), turn it into the most engaging HONEST
-Short possible — script AND visuals — before building anything. Read this whole file at the start of every new video,
+Short possible — script AND visuals — before building anything.
+
+**This file is the PROCESS. The METHODS are a menu in `ENGAGEMENT_TOOLBOX.md` (owner, 2026-12-03: "I don't want it to be
+commanded to do every video the same way"). Choose the hooks, structures and visual devices that fit each script, vary them
+between videos (see `docs/engagement_log.md`), and explain each choice. The examples below are examples, not a formula.
+The owner can run the whole process with the `/engage <idea>` command.** Read this whole file at the start of every new video,
 together with SKILL.md, LESSONS.md and CLAUDE.md. Where this file and CLAUDE.md disagree, the newest dated CLAUDE.md rule
 wins (reverence, no music, no crossfades, samples first, etc. still apply).
 
@@ -44,7 +49,7 @@ Write a short brief and show it to the owner with the script:
 Rules: ≤ 12–15 words, a concrete picture in it, the twist or the stakes inside the FIRST sentence. Never open with
 "Did you know", "In this video", "Hey guys", the channel name, a date alone, or a slow scene-setter.
 
-Hook patterns that fit this channel (always true, always delivered):
+Hook patterns (a few examples — the full menu of 12 hook types is in ENGAGEMENT_TOOLBOX.md §2A):
 | Pattern | Example from our videos / style |
 |---|---|
 | Twist at the end of the sentence | "In 1204, the greatest Christian city on earth was looted… by an army wearing crosses." |
@@ -82,11 +87,11 @@ Write **3 hook options**, recommend one, and say why in a sentence.
 Years as words ("twelve oh four"), respellings for hard names ("Hah-yuh So-fee-uh"), "…" and blank lines for pauses — no
 `<break>` tags. Keep a clean copy with real spellings for captions. Check the length: ~133–150 words per minute.
 
-### 2.5 Script scorecard — score before showing the owner (0–2 each, need ≥ 16/20)
+### 2.5 Script self-check (a guide, not a formula — 0–2 each; aim high and fix weak spots before showing the owner)
 1 Twist/stakes in the first sentence · 2 concrete image in the first 3 s · 3 open question by 5 s · 4 a turn every ~10 s ·
 5 every line drawable · 6 ≤ 4 names · 7 clear payoff that keeps the promise · 8 loop or comment question at the end ·
 9 every fact sourced, quotes short and exact · 10 reverent and fair.
-Show the score table with the script. Fix anything below 2.
+Show the self-check with the script. A low item is fine if you explain why this script doesn't need it.
 
 ---------------------------------------------------------------------------------------------------------------------------
 ## 3. Visual retention — what the picture must do
@@ -198,7 +203,7 @@ shot repeated. Fix before rendering. Include the table when you show the owner t
 - Pinned comment: the honest question from the ending + "Sources are in the description."
 
 ---------------------------------------------------------------------------------------------------------------------------
-## 6. Channel formats that fit (suggest one for each idea; series make people come back)
+## 6. Channel formats that fit (suggest one when it fits; series make people come back; see also ENGAGEMENT_TOOLBOX.md §4 mixes)
 | Format | What it is | Example |
 |---|---|---|
 | One Word That Changed Everything | a word/letter/phrase and the fight behind it | homoousios, Theotokos, filioque, "Christ is risen" |
