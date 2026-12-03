@@ -71,7 +71,7 @@ T = {k: at(p) for k, p in {
     'first': 'First', 'pope1': 'The pope forbade', 'they': 'They did it', 'then': 'Then Constantinople', 'const': 'Constantinople',
     'for3': 'For three days', 'inhagia': 'In Hagia Sophia', 'smashed': 'smashed', 'led': 'led mules', 'mules': 'mules', 'anda': 'and a prostitute',
     'even1': 'Even the pope', 'furious': 'furious', 'pope2': 'Pope John Paul', 'and2004': 'And in 2004', 'patriarch': 'the Patriarch of',
-    'even2': 'Even the hatred'}.items()}
+    'even2': 'Even the hatred', 'looted': 'looted', 'stripped': 'stripped'}.items()}
 T['smash'] = T['furious'] + 0.72
 
 
@@ -179,11 +179,17 @@ for k in range(9):
 put(T['they'] + 0.3, cr, 0.6, 'letter crumpled', 0.35)
 tt = np.arange(n_(1.6)) / SR
 horn = (np.sin(2 * np.pi * 233 * tt) + 0.5 * np.sin(2 * np.pi * 466 * tt) + 0.25 * np.sin(2 * np.pi * 699 * tt)) * np.minimum(1, tt / 0.15) * np.exp(-np.maximum(0, tt - 1.0) / 0.2)
-put(T['const'] + 0.85, horn, 0.5, 'far war horn across the water', 1.0)
+fw = filt(noise(1.2), 'band', [200, 2500]) * np.minimum(1, np.arange(n_(1.2)) / SR / 0.25) * np.exp(-np.arange(n_(1.2)) / SR / 0.5) + crackle(n_(1.2), 20) * 0.3
+put(T['looted'], fw, 0.45, 'the city catches fire (whoosh + crackle)', 0.8)
 crk = np.sin(2 * np.pi * (220 + 80 * np.sin(np.arange(n_(1.0)) / SR * 6)) * np.arange(n_(1.0)) / SR) * (0.4 + 0.6 * np.abs(np.sin(np.arange(n_(1.0)) / SR * 40)))
-put(T['for3'] + 0.35, filt(crk, 'band', [180, 1500]) * np.sin(np.linspace(0, np.pi, n_(1.0))), 0.4, 'rope creaks (horse lowered)', 0.5)
+pry = np.zeros(n_(1.9)); c = filt(crk, 'band', [300, 2500]) * np.sin(np.linspace(0, np.pi, n_(1.0))) * 0.5; pry[:len(c)] += c
+s0 = int(1.25 * SR); cl_ = ring(1700, 0.6, 0.15) + ring(2350, 0.6, 0.1) * 0.6 + filt(noise(0.6), 'band', [1500, 6000]) * env(n_(0.6), 0.001, 0.03); pry[s0:s0 + len(cl_)] += cl_[:len(pry) - s0]
+put(T['stripped'] - 0.9, pry, 0.55, 'crowbar prises the silver plate, it clangs down', 0.6)
+thud = lambda f: filt(noise(0.5), 'band', [180, 2500]) * env(n_(0.5), 0.001, 0.07) + ring(f, 0.5, 0.12) * 0.5
+put(T['smashed'], thud(1250), 0.75, 'axe bites into the gold altar', 1.2)
+put(T['smashed'] + 0.6, thud(950), 0.85, 'war hammer splits the altar', 1.2)
 crash = filt(noise(1.4), 'band', [150, 3000]) * env(n_(1.4), 0.003, 0.35) + ring(900, 1.4, 0.3) * 0.3 + ring(1500, 1.4, 0.2) * 0.2
-put(T['smashed'] + 0.04, crash, 0.95, 'altar topples and breaks', 1.2)
+put(T['smashed'] + 1.12, crash, 0.95, 'altar halves crash to the floor, jewels scatter', 1.2)
 hv = np.zeros(n_(1.9))
 for k, tk in enumerate([0.0, 0.42, 0.84, 1.26]):
     s0 = int(tk * SR); c = filt(noise(0.09), 'band', [400, 3500]) * env(n_(0.09), 0.001, 0.025) + ring(700 + 60 * k, 0.09, 0.02) * 0.3
@@ -194,7 +200,7 @@ jg = np.zeros(n_(0.9))
 for k in range(7):
     s0 = int((0.02 + k * 0.11) * SR * (1 + k * 0.05)); c = ring(4200 + 300 * (k % 3), 0.2, 0.05) * (1 - k / 8)
     jg[s0:s0 + len(c)] += c[:len(jg) - s0]
-put(T['anda'] + 0.02, jg, 0.4, 'tambourine settles', 1.0)
+# (tambourine dropped in v3 to keep ~12 effects per minute)
 put(T['even1'] + 0.1, scratch(1.6, 6), 0.55, 'quill scratching hard', 0.35)
 put(T['furious'], filt(noise(0.1), 'band', [2000, 8000]) * env(n_(0.1), 0.001, 0.015) + ring(3800, 0.1, 0.02) * 0.4, 0.6, 'nib splits', 0.35)
 ign = np.zeros(n_(2.6))

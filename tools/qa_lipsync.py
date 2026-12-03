@@ -27,7 +27,8 @@ for name, body in zip(blocks[1::2], blocks[2::2]):
             who = v.group(1)
             movers.append(f'{look}<-{who}')
             owner = {'narrator': 'MONK', 'christ': 'CHRIST', 'damascene': 'JOHN_DAMASCENE', 'dandolo': 'DANDOLO', 'jp2': 'JPII', 'bartholomew': 'BARTHOLOMEW'}
-            if who in owner and look != owner[who]: ok = False
+            alias = {'BART': 'BARTHOLOMEW'}  # per-video variants of a cast look
+            if who in owner and alias.get(look, look) != owner[who]: ok = False
     # MonkCell carries the monk with the narrator's lip sync
     if '<MonkCell' in body: movers.append('MONK<-narrator (MonkCell)')
     print(f'   {name:<9} {", ".join(movers) if movers else "no moving mouths (narrator off screen)"}')

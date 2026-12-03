@@ -4,6 +4,7 @@ import {FPS} from '../theme';
 import {Captions} from '../components/Captions';
 import {CharacterStyleContext} from '../characters/Person';
 import * as S from './SackScenes';
+import * as V3 from './SackScenes3';
 import {SACK_TOTAL, ShotProps, T, tlS} from './sackTimes';
 
 /* "The Day Crusaders Sacked Constantinople" (sack1204). Hard cuts on words, punch-ins on key words, a smash to black after
@@ -11,15 +12,15 @@ import {SACK_TOTAL, ShotProps, T, tlS} from './sackTimes';
 export const sackDuration = Math.round(SACK_TOTAL * FPS);
 type Shot = {s: number; C: React.FC<ShotProps>; name: string};
 export const SHOTS_SACK: Shot[] = [
-  {s: 0, C: S.S1, name: 'S1 hook: the red cross → an army wearing crosses'}, {s: T.crusaders, C: S.S2, name: 'S2 sworn to free Jerusalem'},
+  {s: 0, C: V3.S1v3, name: 'S1 hook: shield → Constantinople in glory → fire → the army wearing crosses'}, {s: T.crusaders, C: V3.S2v3, name: 'S2 the oath before the vision of Jerusalem'},
   {s: T.but, C: S.S3a, name: 'S3a coins + contract'}, {s: T.so, C: S.S3b, name: 'S3b the blind doge'}, {s: T.pay, C: S.S3c, name: 'S3c pay me in plunder'},
   {s: T.first, C: S.S4a, name: 'S4a fleet off Zara (engine)'}, {s: T.pope1, C: S.S4b, name: 'S4b the forbidden letter crumpled'},
-  {s: T.then, C: S.S5, name: 'S5 Constantinople at dusk (engine)'}, {s: T.for3, C: S.S6, name: 'S6 the bronze horses'},
-  {s: T.inHagia, C: S.S7, name: 'S7 Hagia Sophia: the altar smashed'}, {s: T.led, C: S.S8, name: 'S8 mules on the marble'},
-  {s: T.andA, C: S.S9, name: "S9 the patriarch's throne (shadow)"}, {s: T.even1, C: S.S10, name: 'S10 Innocent III: the nib splits'},
-  {s: T.smash, C: S.S11, name: 'S11 ember → dust'}, {s: T.pope2, C: S.S12a, name: 'S12a Athens OTS'}, {s: T.said, C: S.S12b, name: 'S12b deep regret'},
-  {s: T.and2004, C: S.S13, name: 'S13 1204 → 2004'}, {s: T.patriarch, C: S.S14a, name: 'S14a Patriarch Bartholomew'}, {s: T.spirit, C: S.S14b, name: 'S14b stronger than hatred'},
-  {s: T.even2, C: S.S15, name: 'S15 dawn over Hagia Sophia'},
+  {s: T.then, C: V3.S5v3, name: 'S5 Constantinople burning (engine)'}, {s: T.for3, C: V3.S6v3, name: 'S6 stripped bare (before → after)'},
+  {s: T.inHagia, C: V3.S7v3, name: 'S7 Hagia Sophia: the altar smashed'}, {s: T.led, C: V3.S8v3, name: 'S8 mules led into the sanctuary'},
+  {s: T.andA, C: V3.S9v3, name: "S9 the patriarch's throne amid the wreckage"}, {s: T.even1, C: V3.S10v3, name: 'S10 Innocent III, furious'},
+  {s: T.smash, C: V3.S11v3, name: 'S11 ember → 1204…2001 over the ruins'}, {s: T.pope2, C: V3.S12aV3, name: 'S12a Athens'}, {s: T.said, C: V3.S12bV3, name: 'S12b deep regret'},
+  {s: T.and2004, C: S.S13, name: 'S13 1204 → 2004'}, {s: T.patriarch, C: V3.S14aV3, name: 'S14a Patriarch Bartholomew'}, {s: T.spirit, C: V3.S14bV3, name: 'S14b stronger than hatred'},
+  {s: T.even2, C: V3.S15v3, name: 'S15 dawn over Hagia Sophia'},
 ];
 const CAPTIONS = {maxWords: 3, maxChars: 12, emphasis: ['crosses', 'plunder', 'stronger'], keep: ['Hagia Sophia', 'John Paul', 'stronger than hatred', 'eight hundred']};
 const hideCaps = (t: number) => t >= T.smash && t < T.smash + 0.2;

@@ -49,7 +49,7 @@ export const KiteShield: React.FC<{x?: number; y?: number; s?: number; r?: numbe
 const ShieldHeld: React.FC<{fire?: number}> = ({fire}) => <KiteShield x={10} y={70} s={0.72} r={-4} fire={fire} />;
 
 /** Rising embers and drifting smoke for the fire scenes (one overlay, many small shapes). */
-const Embers: React.FC<{t: number; n?: number; seed?: string; y0?: number; y1?: number; col?: string}> = ({t, n = 40, seed = 'e', y0 = 1900, y1 = 300, col = '#FFB050'}) => (
+export const Embers: React.FC<{t: number; n?: number; seed?: string; y0?: number; y1?: number; col?: string}> = ({t, n = 40, seed = 'e', y0 = 1900, y1 = 300, col = '#FFB050'}) => (
   <g>
     {Array.from({length: n}, (_, i) => {
       const sp = 0.12 + R(seed + i) * 0.18;
@@ -60,7 +60,7 @@ const Embers: React.FC<{t: number; n?: number; seed?: string; y0?: number; y1?: 
     })}
   </g>
 );
-const Smoke: React.FC<{t: number; x: number; y: number; s?: number; col?: string; o?: number; seed?: string; lean?: number}> = ({t, x, y, s = 1, col = '#2A2224', o = 0.5, seed = 's', lean = -60}) => (
+export const Smoke: React.FC<{t: number; x: number; y: number; s?: number; col?: string; o?: number; seed?: string; lean?: number}> = ({t, x, y, s = 1, col = '#2A2224', o = 0.5, seed = 's', lean = -60}) => (
   <g>
     {Array.from({length: 9}, (_, i) => {
       const u = (t * 0.22 + i / 9) % 1;
@@ -69,7 +69,7 @@ const Smoke: React.FC<{t: number; x: number; y: number; s?: number; col?: string
   </g>
 );
 /** Coin stack (gold ducats/silver marks) with `n` coins; the top coin can be falling in (drop 0..1). */
-const CoinStack: React.FC<{x: number; y: number; n: number; s?: number; silver?: boolean}> = ({x, y, n, s = 1, silver}) => (
+export const CoinStack: React.FC<{x: number; y: number; n: number; s?: number; silver?: boolean}> = ({x, y, n, s = 1, silver}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <ellipse cx={0} cy={6} rx={46} ry={12} fill="#000" opacity={0.3} />
     {Array.from({length: n}, (_, i) => (
@@ -81,7 +81,7 @@ const CoinStack: React.FC<{x: number; y: number; n: number; s?: number; silver?:
   </g>
 );
 /** Parchment contract with Latin lines, a ribbon and a red wax seal. */
-const Contract: React.FC<{x: number; y: number; s?: number; r?: number; lines?: string[]; seal?: string}> = ({x, y, s = 1, r = 0, lines, seal = '#A3221A'}) => (
+export const Contract: React.FC<{x: number; y: number; s?: number; r?: number; lines?: string[]; seal?: string}> = ({x, y, s = 1, r = 0, lines, seal = '#A3221A'}) => (
   <g transform={`translate(${x} ${y}) rotate(${r}) scale(${s})`}>
     <path d="M -170 -230 L 170 -230 Q 180 0 170 230 L -170 230 Q -180 0 -170 -230 Z" fill="#EADDBE" stroke={INK} strokeWidth={5} />
     <path d="M -170 -230 L 170 -230 L 166 -200 L -166 -200 Z" fill="#000" opacity={0.06} />
@@ -115,7 +115,7 @@ const BurningWalls: React.FC<{t: number; hy: number}> = ({t, hy}) => (
     ))}
   </g>
 );
-const Banner: React.FC<{x: number; y: number; h: number; t: number; seed: number}> = ({x, y, h, t, seed}) => {
+export const Banner: React.FC<{x: number; y: number; h: number; t: number; seed: number}> = ({x, y, h, t, seed}) => {
   const w = Math.sin(t * 2.4 + seed) * 10;
   return (
     <g>
@@ -250,7 +250,7 @@ export const S3a: React.FC<ShotProps> = ({t, T}) => {
   const slide = eio(p01(t, T.fortune + 0.25, T.so + 0.2));
   const drop = (a: number) => (t >= a ? 1 : 0);
   return (
-    <Cam t={t} keys={[{t: T.but, x: 580, y: 1700, z: 2.75}, {t: T.so, x: 600, y: 1720, z: 2.85, ease: 'sine'}]}>
+    <Cam t={t} keys={[{t: T.but, x: 580, y: 1254, z: 1.5}, {t: T.fortune - 0.15, x: 585, y: 1262, z: 1.55, ease: 'sine'}, {t: T.fortune + 0.12, x: 600, y: 1600, z: 2.5, ease: 'expo'}, {t: T.so, x: 604, y: 1610, z: 2.6, ease: 'sine'}]}>
       <VeniceRoom t={t} />
       <Glow x={140} y={1280} r={520} />
       {doge(t, T, slide)}
@@ -363,7 +363,7 @@ const SilverCart: React.FC<{x: number; y: number; s?: number; t: number}> = ({x,
     ))}
   </g>
 );
-const SilFilter: React.FC<{id: string; col?: [number, number, number]}> = ({id, col = [0.08, 0.05, 0.05]}) => (
+export const SilFilter: React.FC<{id: string; col?: [number, number, number]}> = ({id, col = [0.08, 0.05, 0.05]}) => (
   <filter id={id} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={`0 0 0 0 ${col[0]}  0 0 0 0 ${col[1]}  0 0 0 0 ${col[2]}  0 0 0 1 0`} /></filter>
 );
 export const S6: React.FC<ShotProps> = ({t, T}) => {
@@ -608,7 +608,7 @@ export const S9: React.FC<ShotProps> = ({t, T}) => {
 };
 
 /* ============================== S10 Innocent III: furious ============================== */
-const QuillHeld: React.FC<{split: number}> = ({split}) => (
+export const QuillHeld: React.FC<{split: number}> = ({split}) => (
   <g transform="rotate(28)">
     <path d="M 0 30 L 8 0 L 16 -200 Q 60 -320 30 -440 Q -10 -320 -6 -200 L -2 0 Z" fill="#F4EEE2" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
     <path d="M 6 0 L 12 -420" stroke="#C9BFA8" strokeWidth={3} />
@@ -703,7 +703,7 @@ const AthensRoom: React.FC<{t: number}> = ({t}) => (
     <circle cx={220} cy={470} r={34} fill="#E2B184" />
   </g>
 );
-const Lectern: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+export const Lectern: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <path d="M -220 0 L 220 0 L 180 520 L -180 520 Z" fill="#6A4428" stroke={INK} strokeWidth={8} />
     <path d="M -250 -40 L 250 -40 L 220 10 L -220 10 Z" fill="#8A5C36" stroke={INK} strokeWidth={7} />
@@ -764,7 +764,7 @@ export const S13: React.FC<ShotProps> = ({t, T}) => {
 };
 
 /* ============================== S14 Patriarch Bartholomew: stronger than hatred ============================== */
-const ByzChurch: React.FC<{t: number; gold: number}> = ({t, gold}) => (
+export const ByzChurch: React.FC<{t: number; gold: number}> = ({t, gold}) => (
   <g>
     <rect x={-200} y={-200} width={1480} height={2400} fill="#3A2618" />
     {/* iconostasis: gilded screen with arched icon panels (no halos), central Royal Doors */}
@@ -793,7 +793,7 @@ const ByzChurch: React.FC<{t: number; gold: number}> = ({t, gold}) => (
     {Array.from({length: 5}, (_, k) => <path key={k} d={`M ${400 + k * 70} 200 L ${460 + k * 70} 200 L ${300 + k * 140} 1900 L ${200 + k * 140} 1900 Z`} fill="#FFE6A0" opacity={0.05 + 0.08 * gold} />)}
   </g>
 );
-const CandleStand: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => (
+export const CandleStand: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => (
   <g>
     <path d={`M ${x - 120} ${y} L ${x + 120} ${y} L ${x + 100} ${y + 30} L ${x - 100} ${y + 30} Z`} fill="#B8902E" stroke={INK} strokeWidth={5} />
     <rect x={x - 10} y={y + 30} width={20} height={600} fill="#9A7428" stroke={INK} strokeWidth={4} />
