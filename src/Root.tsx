@@ -24,6 +24,7 @@ import {IconTextures} from './iota3d/IconTextures';
 import {SackCastSheet} from './sack/SackCast';
 import {SackThumb} from './sack/SackThumb';
 import {IotaThumb1, IotaThumb2, IotaThumb3, IotaThumb4} from './iota/IotaThumb';
+import {BeardLayerTest} from './BeardLayerTest';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {Iota3DVideo, iota3dDuration} from './iota3d/Iota3DVideo';
 import {PoseSheet} from './moral/PoseSheet';
@@ -73,6 +74,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="IotaThumb1" component={IotaThumb1} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="IotaThumb2" component={IotaThumb2} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="IotaThumb3" component={IotaThumb3} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="BeardLayerTest" component={BeardLayerTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="IotaThumb4" component={IotaThumb4} durationInFrames={1} fps={FPS} width={W} height={H} />
 
     <Composition id="SackCastSheet" component={SackCastSheet} durationInFrames={1} fps={FPS} width={W} height={H} />

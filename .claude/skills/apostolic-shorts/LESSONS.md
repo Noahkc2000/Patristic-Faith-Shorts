@@ -220,3 +220,4 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   ("WAS JESUS CREATED?"). Let the thumbnail ADD to the title rather than repeat it.
 - Building in the cloud: public/iota/ (3D renders) is git-ignored; a stub public/iota/bg/exile_night.json lets the bundle build.
 - Owner correction: sleeves were drawn over Christ's long beard. Use `beardOverArms` on `<Person>` whenever arms rest at the sides in a close-up or thumbnail (not when a hand is raised in front of the chest).
+- Beard layering is now AUTOMATIC in the rig (owner 2026-12-03: applies to every video): resting arms behind long beards, raised hands in front of the chest on top. Check 'what is in front of what' like real life in every render. QA sheet: `BeardLayerTest`.

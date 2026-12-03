@@ -56,8 +56,8 @@ export const IotaThumb: React.FC<{v?: 1 | 2 | 3; expr?: string; who?: string}> =
           {/* the face: big, head-and-shoulders, eyes to the viewer */}
           <g transform={`translate(${faceX} 2700) scale(2.6) translate(-540 -1760)`}>
             {saint
-              ? <Person look={ATHAN} x={540} y={1760} scale={1} t={1.3} seed={44} hideBelow beardOverArms expression="solemn" pose="idle" lookX={0} lookY={0} turn={-0.05} />
-              : <Person look={CHRIST} x={540} y={1760} scale={1} t={1.3} seed={61} hideBelow beardOverArms expression={expr as never} pose="idle" lookX={0} lookY={0} turn={0} />}
+              ? <Person look={ATHAN} x={540} y={1760} scale={1} t={1.3} seed={44} hideBelow expression="solemn" pose="idle" lookX={0} lookY={0} turn={-0.05} />
+              : <Person look={CHRIST} x={540} y={1760} scale={1} t={1.3} seed={61} hideBelow expression={expr as never} pose="idle" lookX={0} lookY={0} turn={0} />}
           </g>
                     <rect width={1080} height={1920} fill="url(#idk)" />
           {/* darker band behind the words so they read on a phone */}
