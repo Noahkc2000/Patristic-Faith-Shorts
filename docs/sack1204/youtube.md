@@ -33,5 +33,9 @@ John Paul II to Patriarch Bartholomew, 29 June 2004 · AP report on the 800th an
 Question for you: what do you think finally made reconciliation possible after 800 years?
 
 ## Notes
+- Quotes checked (2026-12-03, by web search; the source sites are blocked from this cloud workspace, so the links were not opened):
+  John Paul II's "fills Catholics with deep regret" is in the Vatican transcript of the 4 May 2001 Athens address;
+  Bartholomew's "the spirit of reconciliation is stronger than hatred" is reported by AP/UPI, April 2004 (800th anniversary).
+  Click each link once before posting.
 - Audience: "not made for kids" (war and looting, shown symbolically).
 - The video shows the sack only through objects, fire, shadows and silhouettes; no people are hurt on screen.

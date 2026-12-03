@@ -843,7 +843,7 @@ const HagiaSophia: React.FC<{cx: number; by: number; s: number; gold: number}> =
       <polygon points={P([[-130, -230], [-130, -280], [130, -280], [130, -230]])} fill={lit} />
       {Array.from({length: 17}, (_, k) => <polygon key={k} points={P([[-122 + k * 15, -270], [-122 + k * 15, -244], [-115 + k * 15, -244], [-115 + k * 15, -270]])} fill="#4A3228" stroke="none" />)}
       <polygon points={P(arc(-138, 138, -280, 92))} fill={dome} />
-      <polygon points={P([...arc(-138, 0, -280, 92, 15).map(([x, y]) => [x, y] as [number, number]).slice(0, 12), [-40, -286]])} fill={domeHi} stroke="none" />
+      <polygon points={P([...Array.from({length: 13}, (_, a) => { const x = -134 + a * 9; return [x, -280 - 88 * Math.sin((Math.PI * (x + 138)) / 276)] as [number, number]; }), [-30, -284], [-120, -284]])} fill={domeHi} stroke="none" />
       <path d={`M ${cx} ${by - 372 * s} L ${cx} ${by - 420 * s} M ${cx - 14 * s} ${by - 404 * s} L ${cx + 14 * s} ${by - 404 * s}`} stroke="#E8C24A" strokeWidth={5 * s} strokeLinecap="round" />
     </g>
   );
