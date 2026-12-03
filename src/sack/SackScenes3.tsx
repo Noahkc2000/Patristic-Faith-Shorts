@@ -489,7 +489,7 @@ const swingAt = (sw: Swing, t: number, tHit: number, ready: {l: Pt; r: Pt}) => {
   else { l = lerp2(sw.strike.l, lerp2(sw.strike.l, ready.l, 0.6), rec); r = lerp2(sw.strike.r, lerp2(sw.strike.r, ready.r, 0.6), rec); }
   return {h: {l, r}, blur: t > tHit - 0.12 && t < tHit ? 1 : 0};
 };
-const AltarV3: React.FC<{t: number; crack: number; brk: number; x: number; top: number; floor: number}> = ({t, crack, brk, x, top, floor}) => {
+export const AltarV3: React.FC<{t: number; crack: number; brk: number; x: number; top: number; floor: number}> = ({t, crack, brk, x, top, floor}) => {
   const w = 200, h = floor - top;
   const jewels: [number, number, string][] = [[-130, 70, '#B8231A'], [-65, 120, '#2E5AA8'], [0, 80, '#2E8A4E'], [65, 120, '#2E5AA8'], [130, 70, '#B8231A'], [-100, 190, '#2E8A4E'], [100, 190, '#B8231A']];
   const fall = (k: number) => Math.pow(cl(brk * 1.2 - k * 0.1), 2);

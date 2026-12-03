@@ -16,13 +16,14 @@ import {JonahThumb} from './JonahThumb';
 import {JonahThumbCode} from './JonahThumbCode';
 import {MoralVideo, moralDuration} from './moral/MoralVideo';
 import {MoralThumb} from './moral/MoralThumb';
+import {SackThumbA, SackThumbB, SackThumbC, SackThumbD} from './sack/SackThumb';
 import {GodVideo, godDuration} from './god/GodVideo';
 import {GodThumb} from './god/GodThumb';
 import {God5Video, god5Duration} from './god2/God2Video';
 import {IotaVideo, iotaDuration} from './iota/IotaVideo';
 import {IconTextures} from './iota3d/IconTextures';
 import {SackCastSheet} from './sack/SackCast';
-import {SackThumb} from './sack/SackThumb';
+import {SackThumb} from './sack/SackThumbV1';
 import {IotaThumb1, IotaThumb2, IotaThumb3, IotaThumb4} from './iota/IotaThumb';
 import {BeardLayerTest} from './BeardLayerTest';
 import {SackVideo, sackDuration} from './sack/SackVideo';
@@ -81,6 +82,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="OneLetter" component={IotaVideo} durationInFrames={iotaDuration} fps={FPS} width={W} height={H} />
     <Composition id="CanGodDie5" component={God5Video} durationInFrames={god5Duration} fps={FPS} width={W} height={H} />
     <Composition id="MoralThumb" component={MoralThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="SackThumbA" component={SackThumbA} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="SackThumbB" component={SackThumbB} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="SackThumbC" component={SackThumbC} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="SackThumbD" component={SackThumbD} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="MoralArgument" component={MoralVideo} durationInFrames={moralDuration} fps={FPS} width={W} height={H} />
     <Composition id="JonahThumbCode" component={JonahThumbCode} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="JonahT1" component={JonahT1} durationInFrames={1} fps={FPS} width={W} height={H} />
