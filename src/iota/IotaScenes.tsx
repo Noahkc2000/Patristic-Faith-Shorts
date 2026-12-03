@@ -49,6 +49,7 @@ export const ARIUS: Look = {skin: '#D2A07A', skinShade: '#B5825C', robe: '#5E544
   face: {eyeShape: 'almond', eyeGap: 40, nose: 'long', stache: 'thin', hollow: true, brow: 1.2}};
 export const JEROME: Look = {skin: '#E2B48C', skinShade: '#C49670', robe: '#5A3E2A', robeShade: '#3F2B1D', sleeves: 'wide', sleeveColor: '#5A3E2A',
   beard: 'long', beardColor: '#E8E4DC', hair: '#E8E4DC', hairStyle: 'baldSides', face: {eyeShape: 'deep', nose: 'hook', stache: 'droop', lines: true, hollow: true}};
+export const PIT_MAN: Look = {...ISRAELITE_MAN, head: 'none', hairStyle: 'short', hair: '#3A2A1C', face: {eyeShape: 'round', eyeGap: 44, nose: 'long', stache: 'full'}};
 export const ATHAN: Look = {...ATHANASIUS, face: {eyeShape: 'round', eyeGap: 42, nose: 'button', stache: 'full', lines: true}};
 const CONSTANTINE: Look = {...EMPEROR, beard: 'none', face: {eyeShape: 'round', eyeGap: 48, nose: 'long', brow: 0.9}};
 const CONSTANTIUS: Look = {...EMPEROR, beard: 'none', robe: '#4A2A5E', robeShade: '#341E43', chlamys: '#5B2A6E', hair: '#3A2A1C', face: {eyeShape: 'almond', eyeGap: 44, nose: 'dot'}};
@@ -133,15 +134,23 @@ const SonCard: React.FC<{x: number; y: number; s?: number; t: number; shine?: nu
       <rect x={-104} y={-134} width={208} height={268} rx={8} fill="#7A4A1E" stroke={INK} strokeWidth={6} />
       <defs><clipPath id={`${id}c`}><rect x={-90} y={-120} width={180} height={240} /></clipPath></defs>
       <rect x={-90} y={-120} width={180} height={240} fill="#D9B04A" />
-      <g clipPath={`url(#${id}c)`}><Person look={CHRIST} x={0} y={340} scale={0.5} t={t} seed={61} expression="serene" pose="blessing" hold={{l: <GospelHeld />}} /></g>
+      <g clipPath={`url(#${id}c)`}><Person look={CHRIST} x={0} y={340} scale={0.5} t={t} seed={61} expression="serene" pose="iconBlessing" hold={{r: <GospelHeld />}} /></g>
       {label && <text x={0} y={190} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={40} fill="#F4E8CC" stroke={INK} strokeWidth={8} paintOrder="stroke">THE SON</text>}
     </g>
   );
 };
 /** The line between the uncreated God (above) and everything created (below). sonY = where the Son is placed. */
-export const LineDiagram: React.FC<{t: number; sonY: number; sonShine?: number; lock?: number; wobble?: number; gapMark?: number; father?: number}> = ({t, sonY, sonShine = 0, lock = 0, wobble = 0, gapMark = 0, father = 1}) => {
+/** The line between the uncreated God (above) and everything made (below) — the channel's diagram for WHO the Son is.
+ *  Clear by design (owner 2026-12-03): a title naming whose view it is, big labels on BOTH sides of the line, the Son's card in
+ *  its own empty slot (x 720, never on top of other creatures), and one verdict label under the card.
+ *  sonY = card centre; raise = gold pedestal under the card (Arius: "the greatest creature"); glory = broad rays behind the card;
+ *  bump = the card pushes up against the line and is stopped; lock = the line becomes a solid barrier; verdict = label text. */
+export const LineDiagram: React.FC<{t: number; sonY: number; sonShine?: number; lock?: number; wobble?: number; gapMark?: number; father?: number;
+  title?: string; titleO?: number; raise?: number; glory?: number; bump?: number; verdict?: string; verdictO?: number; verdictCol?: string; verdictAt?: 'left' | 'between'}> =
+  ({t, sonY, sonShine = 0, lock = 0, wobble = 0, gapMark = 0, father = 1, title, titleO = 1, raise = 0, glory = 0, bump = 0, verdict, verdictO = 0, verdictCol = '#FF8A7A', verdictAt = 'left'}) => {
   const id = uidOf();
-  const LY = 1080;
+  const LY = DIAG.LY, SX = DIAG.SX, K = 1.15;
+  const cy = sonY - raise * 60 - Math.max(0, Math.sin(Math.min(1, bump) * Math.PI)) * 40;
   return (
     <g>
       <defs>
@@ -150,45 +159,64 @@ export const LineDiagram: React.FC<{t: number; sonY: number; sonShine?: number; 
       </defs>
       <rect x={-300} y={-300} width={1680} height={LY + 300} fill={`url(#${id}u)`} />
       <rect x={-300} y={LY} width={1680} height={1200} fill={`url(#${id}d)`} />
-      {/* above: the Father, shown only as light (never as an old man) */}
+      {/* above the line: the Father, shown only as light (never as an old man) */}
       <g opacity={father}>
         {Array.from({length: 14}).map((_, i) => {
           const a = (i / 14) * Math.PI * 2 + t * 0.05;
-          return <path key={i} d={`M 330 860 L ${330 + Math.cos(a - 0.06) * 420} ${860 + Math.sin(a - 0.06) * 420} L ${330 + Math.cos(a + 0.06) * 420} ${860 + Math.sin(a + 0.06) * 420} Z`} fill="#FFE7A0" opacity={0.12} />;
+          return <path key={i} d={`M 250 900 L ${250 + Math.cos(a - 0.06) * 280} ${900 + Math.sin(a - 0.06) * 280} L ${250 + Math.cos(a + 0.06) * 280} ${900 + Math.sin(a + 0.06) * 280} Z`} fill="#FFE7A0" opacity={0.12} />;
         })}
-        <ellipse cx={330} cy={860} rx={170} ry={150} fill="#FFF1C4" opacity={0.55} />
-        <ellipse cx={330} cy={860} rx={80} ry={72} fill="#FFFBEA" opacity={0.9} />
-        <text x={330} y={1040} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={40} fill="#FFF1C4" stroke={INK} strokeWidth={7} paintOrder="stroke">THE FATHER</text>
+        <ellipse cx={250} cy={900} rx={120} ry={108} fill="#FFF1C4" opacity={0.55} />
+        <ellipse cx={250} cy={900} rx={58} ry={52} fill="#FFFBEA" opacity={0.9} />
+        <text x={250} y={1036} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={36} fill="#FFF1C4" stroke={INK} strokeWidth={7} paintOrder="stroke">THE FATHER</text>
       </g>
-      <text x={60} y={700} fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={44} fill="#F2D27A" stroke={INK} strokeWidth={8} paintOrder="stroke">GOD · UNCREATED</text>
-      <text x={60} y={1160} fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={44} fill="#9FB8D0" stroke={INK} strokeWidth={8} paintOrder="stroke">CREATED THINGS</text>
-      {/* created things: sun, moon, stars, an angel, people, a sheep, a tree */}
-      <g transform="translate(0 0)">
-        <circle cx={130} cy={1330} r={46} fill="#F2C24A" stroke={INK} strokeWidth={5} />
-        <path d="M 260 1290 A 44 44 0 1 0 300 1370 A 34 34 0 1 1 260 1290 Z" fill="#E8E4D0" stroke={INK} strokeWidth={5} />
-        {[[380, 1280], [430, 1350], [470, 1300]].map(([x, y], i) => <path key={i} d={`M ${x} ${y - 14} L ${x + 4} ${y - 4} L ${x + 14} ${y} L ${x + 4} ${y + 4} L ${x} ${y + 14} L ${x - 4} ${y + 4} L ${x - 14} ${y} L ${x - 4} ${y - 4} Z`} fill="#F4E8B0" />)}
-        <g transform="translate(560 1450) scale(0.42)">
-          <path d="M -40 -330 Q -260 -420 -300 -200 Q -180 -260 -60 -250 Z M 40 -330 Q 260 -420 300 -200 Q 180 -260 60 -250 Z" fill="#E8E0CC" stroke={INK} strokeWidth={10} />
-          <Person look={{...ISRAELITE_YOUTH, robe: '#E8E4DA', robeShade: '#CFC8B8', sleeveColor: '#E8E4DA', hair: '#C99A5A'}} x={0} y={0} scale={0.9} t={t} seed={88} pose="praying" expression="serene" />
-        </g>
-        <Person look={ISRAELITE_MAN} x={700} y={1530} scale={0.27} t={t} seed={89} pose="idle" lookY={-0.4} />
-        <Person look={ISRAELITE_WOMAN} x={770} y={1530} scale={0.25} t={t} seed={90} pose="idle" lookY={-0.4} />
-        <g transform="translate(880 1500)"><ellipse cx={0} cy={0} rx={52} ry={34} fill="#F2EEE4" stroke={INK} strokeWidth={5} /><ellipse cx={52} cy={-12} rx={20} ry={16} fill="#3A3430" />{[-30, -10, 20, 36].map((lx) => <rect key={lx} x={lx} y={26} width={8} height={26} fill="#3A3430" />)}</g>
-        <g transform="translate(990 1520)"><rect x={-10} y={-90} width={20} height={90} fill="#6A4A2A" stroke={INK} strokeWidth={4} /><circle cx={0} cy={-120} r={56} fill="#5E7D3A" stroke={INK} strokeWidth={5} /></g>
+      {title && <text x={540} y={752} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={52} fill="#FFFFFF" stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={titleO} letterSpacing={3}>{title}</text>}
+      {/* created things along the bottom-left (the Son's column on the right stays clear) */}
+      <circle cx={95} cy={1590} r={40} fill="#F2C24A" stroke={INK} strokeWidth={5} />
+      <path d="M 190 1552 A 38 38 0 1 0 226 1622 A 30 30 0 1 1 190 1552 Z" fill="#E8E4D0" stroke={INK} strokeWidth={5} />
+      {[[275, 1545], [300, 1610], [250, 1640]].map(([x, y], i) => <path key={i} d={`M ${x} ${y - 13} L ${x + 4} ${y - 4} L ${x + 13} ${y} L ${x + 4} ${y + 4} L ${x} ${y + 13} L ${x - 4} ${y + 4} L ${x - 13} ${y} L ${x - 4} ${y - 4} Z`} fill="#F4E8B0" />)}
+      <g transform="translate(400 1760) scale(0.4)">
+        <path d="M -40 -330 Q -260 -420 -300 -200 Q -180 -260 -60 -250 Z M 40 -330 Q 260 -420 300 -200 Q 180 -260 60 -250 Z" fill="#E8E0CC" stroke={INK} strokeWidth={10} />
+        <Person look={{...ISRAELITE_YOUTH, robe: '#E8E4DA', robeShade: '#CFC8B8', sleeveColor: '#E8E4DA', hair: '#C99A5A'}} x={0} y={0} scale={0.9} t={t} seed={88} pose="idle" expression="serene" />
       </g>
-      {/* THE LINE */}
-      <rect x={-300} y={LY - 7 - lock * 6} width={1680} height={14 + lock * 12} fill={lock > 0 ? '#E0BE4A' : '#E6D6A8'} />
-      {lock > 0 && <rect x={-300} y={LY - 30} width={1680} height={60} fill="#FFE7A0" opacity={0.25 * lock} />}
-      {gapMark > 0 && (
-        <g opacity={gapMark}>
-          <line x1={720} y1={LY + 14} x2={720} y2={sonY - 140} stroke="#E8574A" strokeWidth={6} strokeDasharray="12 10" />
-          <text x={760} y={(LY + sonY - 140) / 2 + 16} fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={40} fill="#FF8A7A" stroke={INK} strokeWidth={7} paintOrder="stroke">NOT QUITE</text>
+      <Person look={ISRAELITE_MAN} x={520} y={1760} scale={0.26} t={t} seed={89} pose="idle" lookY={-0.4} />
+      <Person look={ISRAELITE_WOMAN} x={585} y={1760} scale={0.24} t={t} seed={90} pose="idle" lookY={-0.4} />
+      <g transform="translate(140 1760)"><ellipse cx={0} cy={0} rx={46} ry={30} fill="#F2EEE4" stroke={INK} strokeWidth={5} /><ellipse cx={46} cy={-10} rx={18} ry={14} fill="#3A3430" />{[-28, -10, 18, 32].map((lx) => <rect key={lx} x={lx} y={24} width={7} height={22} fill="#3A3430" />)}</g>
+      <g transform="translate(270 1780)"><rect x={-9} y={-80} width={18} height={80} fill="#6A4A2A" stroke={INK} strokeWidth={4} /><circle cx={0} cy={-104} r={48} fill="#5E7D3A" stroke={INK} strokeWidth={5} /></g>
+      {/* the two labels that explain the line, one on each side of it */}
+      <text x={70} y={LY - 26} fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={42} fill="#F2D27A" stroke={INK} strokeWidth={8} paintOrder="stroke">GOD · UNCREATED</text>
+      <text x={70} y={LY + 62} fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={42} fill="#9FB8D0" stroke={INK} strokeWidth={8} paintOrder="stroke">CREATION · MADE</text>
+      {/* glory: broad rays fanning UP behind the whole card (never a disc at the head) */}
+      {glory > 0 && (
+        <g opacity={glory}>
+          {Array.from({length: 9}).map((_, i) => {
+            const a = -Math.PI / 2 + (i - 4) * 0.22 + Math.sin(t * 0.8 + i) * 0.02;
+            return <path key={i} d={`M ${SX} ${cy + 40} L ${SX + Math.cos(a - 0.07) * 380} ${cy + 40 + Math.sin(a - 0.07) * 380} L ${SX + Math.cos(a + 0.07) * 380} ${cy + 40 + Math.sin(a + 0.07) * 380} Z`} fill="#FFE7A0" opacity={0.3} />;
+          })}
         </g>
       )}
-      <SonCard x={720 + Math.sin(t * 7) * 10 * wobble} y={sonY} t={t} shine={sonShine} />
+      {/* the gold pedestal: highest of all creatures, still below the line */}
+      {raise > 0 && (
+        <g opacity={Math.min(1, raise * 2)}>
+          <rect x={SX - 130} y={cy + 178} width={260} height={36} fill="#C9A227" stroke={INK} strokeWidth={5} />
+          <rect x={SX - 165} y={cy + 214} width={330} height={36} fill="#B88A1A" stroke={INK} strokeWidth={5} />
+        </g>
+      )}
+      {/* THE LINE (a solid gold barrier when locked) */}
+      <rect x={-300} y={LY - 7 - lock * 8} width={1680} height={14 + lock * 16} fill={lock > 0 ? '#E0BE4A' : '#E6D6A8'} />
+      {lock > 0 && <rect x={-300} y={LY - 34} width={1680} height={68} fill="#FFE7A0" opacity={0.22 * lock} />}
+      {bump > 0 && bump < 1 && <path d={`M ${SX - 80} ${LY + 24} l 22 -14 M ${SX + 80} ${LY + 24} l -22 -14 M ${SX} ${LY + 20} l 0 -18`} stroke="#FFF1C4" strokeWidth={7} strokeLinecap="round" opacity={Math.sin(bump * Math.PI)} />}
+      {gapMark > 0 && <line x1={SX - 150} y1={LY + 14} x2={SX - 150} y2={cy - 100} stroke="#E8574A" strokeWidth={6} strokeDasharray="12 10" opacity={gapMark} />}
+      <SonCard x={SX + Math.sin(t * 7) * 10 * wobble} y={cy} s={K} t={t} shine={sonShine} />
+      {verdict && verdictO > 0 && (
+        <text x={verdictAt === 'left' ? 330 : 470} y={verdictAt === 'left' ? 1330 : 826} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={48}
+          fill={verdictCol} stroke={INK} strokeWidth={10} paintOrder="stroke" opacity={verdictO}>
+          {verdict.split('\n').map((ln, i) => <tspan key={i} x={verdictAt === 'left' ? 330 : 470} dy={i ? 58 : 0}>{ln}</tspan>)}
+        </text>
+      )}
     </g>
   );
 };
+export const DIAG = {LY: 1150, SX: 770, ABOVE: 930, BELOW: 1420};
 
 /** The Roman world: real coastlines (Natural Earth 1:50m via world-atlas), old-map colours. */
 const landGeo = feature(land50 as never, (land50 as never as {objects: {land: never}}).objects.land) as never;
@@ -285,7 +313,7 @@ export const S1b: React.FC<ShotProps> = ({t, T}) => {
       <rect x={110} y={240} width={860} height={1180} rx={10} fill="#5A3A1E" stroke={INK} strokeWidth={10} />
       <rect x={150} y={280} width={780} height={1100} fill="#D9B04A" />
       {Array.from({length: 40}).map((_, i) => <rect key={i} x={150 + (i % 8) * 97.5} y={280 + Math.floor(i / 8) * 220} width={97.5} height={220} fill="none" stroke="#C99A3A" strokeWidth={1.5} opacity={0.4} />)}
-      <Person look={CHRIST} x={560} y={1760} scale={1.25} t={t} seed={61} expression="serene" pose="blessing" hold={{l: <GospelHeld />}} />
+      <Person look={CHRIST} x={560} y={1760} scale={1.25} t={t} seed={61} expression="serene" pose="iconBlessing" hold={{r: <GospelHeld />}} />
       <text x={330} y={420} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={70} fill="#7A1F1F">IC</text>
       <text x={790} y={420} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={70} fill="#7A1F1F">XC</text>
       <g transform="translate(150 280)">
@@ -408,12 +436,14 @@ export const S6: React.FC<ShotProps> = ({t, T}) => (
 );
 /* S7 (16.4–21 s): Arius' idea on the line diagram: the Son made, glorious — but placed below the line, with creatures */
 export const S7: React.FC<ShotProps> = ({t, T}) => {
-  const drop = ramp(t, T.taught, T.created + 0.3, eo);
-  const keys: CamKey[] = [{t: T.taught, x: 540, y: 1060, z: 1.0}, {t: T.glorious, x: 540, y: 1090, z: 1.04, ease: 'sine'}, {t: T.notGod + 0.2, x: 560, y: 1110, z: 1.1, ease: 'expo'}, {t: T.in325, z: 1.11, ease: 'sine'}];
+  const drop = ramp(t, T.created - 0.1, T.created + 0.45, eo);
+  const gl = ramp(t, T.glorious - 0.05, T.glorious + 0.35);
+  const ng = ramp(t, T.notGod, T.notGod + 0.3);
+  const keys: CamKey[] = [{t: T.taught, x: 540, y: 1000, z: 1.0}, {t: T.created, x: 540, y: 1010, z: 1.02, ease: 'sine'}, {t: T.notGod - 0.05, x: 540, y: 1030, z: 1.03, ease: 'sine'}, {t: T.notGod + 0.2, x: 545, y: 1050, z: 1.08, ease: 'expo'}, {t: T.in325, z: 1.09, ease: 'sine'}];
   return (
-    <Cam t={t} keys={keys}>
-      <LineDiagram t={t} sonY={lin(560, 1290, drop)} sonShine={ramp(t, T.glorious, T.glorious + 0.4) * (1 - 0.6 * ramp(t, T.notGod, T.notGod + 0.3))} lock={ramp(t, T.notGod, T.notGod + 0.25)} />
-      <text x={540} y={1690} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={42} fill="#F4E8CC" opacity={0.9}>ARIUS: “THE SON WAS MADE”</text>
+    <Cam t={t} keys={keys} shake={[[T.notGod + 0.08, 6, 0.3]]}>
+      <LineDiagram t={t} sonY={lin(DIAG.ABOVE, DIAG.BELOW, drop)} title="ARIUS TAUGHT:" raise={gl} glory={gl * (1 - 0.7 * ng)} bump={ramp(t, T.notGod - 0.25, T.notGod + 0.2)} lock={ng}
+        verdict={ng > 0 ? '✕ NOT GOD' : 'THE GREATEST\nCREATURE'} verdictO={ng > 0 ? ng : gl} verdictCol={ng > 0 ? '#FF7A6A' : '#F2D27A'} />
     </Cam>
   );
 };
@@ -533,8 +563,8 @@ export const S11: React.FC<ShotProps> = ({t, T}) => {
 export const S12: React.FC<ShotProps> = ({t, T}) => {
   const up = ramp(t, T.fully - 0.15, T.fully + 0.45, eo);
   return (
-    <Cam t={t} keys={[{t: T.fully, x: 540, y: 1060, z: 1.05}, {t: T.then, x: 540, y: 1000, z: 1.12, ease: 'sine'}]}>
-      <LineDiagram t={t} sonY={lin(1290, 860, up)} sonShine={up} />
+    <Cam t={t} keys={[{t: T.fully, x: 540, y: 1000, z: 1.02}, {t: T.then, x: 545, y: 980, z: 1.07, ease: 'sine'}]}>
+      <LineDiagram t={t} sonY={lin(DIAG.BELOW, DIAG.ABOVE, up)} sonShine={up} title="NICAEA:" glory={up * 0.6} verdict="✓ FULLY GOD" verdictAt="between" verdictO={ramp(t, T.fully + 0.2, T.fully + 0.45)} verdictCol="#8EE68A" />
     </Cam>
   );
 };
@@ -618,8 +648,9 @@ export const S18: React.FC<ShotProps> = ({t, T}) => (
 export const S19: React.FC<ShotProps> = ({t, T}) => {
   const slip = ramp(t, T.isnt - 0.1, T.quite + 0.3, eo);
   return (
-    <Cam t={t} keys={[{t: T.similar2, x: 540, y: 1060, z: 1.02}, {t: T.quite, x: 560, y: 1100, z: 1.1, ease: 'sine'}, {t: T.while1, z: 1.12, ease: 'sine'}]}>
-      <LineDiagram t={t} sonY={lin(1060, 1300, slip)} wobble={1 - slip} gapMark={ramp(t, T.quite, T.quite + 0.3)} />
+    <Cam t={t} keys={[{t: T.similar2, x: 540, y: 1000, z: 1.02}, {t: T.quite, x: 545, y: 1030, z: 1.07, ease: 'sine'}, {t: T.while1, z: 1.08, ease: 'sine'}]}>
+      <LineDiagram t={t} sonY={lin(DIAG.LY, DIAG.BELOW, slip)} wobble={1 - slip} title="“SIMILAR” MEANS:" gapMark={ramp(t, T.quite, T.quite + 0.3)}
+        verdict={'✕ NOT QUITE\nGOD'} verdictO={ramp(t, T.quite, T.quite + 0.3)} />
     </Cam>
   );
 };
@@ -789,7 +820,7 @@ export const S28: React.FC<ShotProps> = ({t, T}) => {
   return (
     <Cam t={t} keys={[{t: T.because, x: 540, y: 1300, z: 1.2, r: 0}, {t: T.only, x: 540, y: 1360, z: 1.28, r: 2, ease: 'sine'}]}>
       <Pit t={t} />
-      <Person look={ISRAELITE_MAN} x={420} y={1760 + slip * 20} scale={0.72} t={t} seed={231} turn={0.3} lookX={0.3} lookY={-0.7} pitch={-0.3} expression="worried" pose="reachUp" />
+      <Person look={PIT_MAN} x={420} y={1760 + slip * 20} scale={0.72} t={t} seed={231} turn={0.3} lookX={0.3} lookY={-0.7} pitch={-0.3} expression="worried" pose="reachUp" />
       <Person look={{...ISRAELITE_YOUTH, robe: '#5A6A3A', robeShade: '#44522C', sleeveColor: '#5A6A3A'}} x={660} y={1745 + slip * 30} scale={0.7} t={t + 0.7} seed={232} turn={-0.3} lookX={-0.2} lookY={-0.7} pitch={-0.3} expression="afraid" pose="reachUp" />
       {/* scrape marks where they tried to climb and slid back */}
       {[[250, 1300], [262, 1360], [830, 1280], [842, 1340]].map(([x, y], i) => <path key={i} d={`M ${x} ${y} l 8 90`} stroke="#5A4630" strokeWidth={6} strokeLinecap="round" opacity={ramp(t, T.creature, T.creature + 0.3)} />)}
@@ -801,17 +832,17 @@ export const S28: React.FC<ShotProps> = ({t, T}) => {
 export const S29: React.FC<ShotProps> = ({t, T}) => {
   const down = ramp(t, T.only - 0.25, T.only + 0.3, eo), up = ramp(t, T.unite, T.unite + 0.9, (x) => x * x * (3 - 2 * x));
   const ms = 0.72, mx = 420, my = 1760 - up * 330;                 // the man
-  const wrist: [number, number] = [mx + 150 * ms, my - 690 * ms];    // his raised right hand (the reachUp target, rig units → screen)
+  const wrist: [number, number] = [mx + 120 * ms, my - 680 * ms];    // his raised right hand (the reachUp target, rig units → screen)
   const cs = 0.78, cx = wrist[0] + 230 * cs, cy = lin(-300, wrist[1] + 200 * cs, down);   // Christ comes down the light to that hand
   const toC = (p: [number, number]): [number, number] => [(p[0] - cx) / cs, (p[1] - cy) / cs];
   const grip = down > 0.95;
   return (
     <Cam t={t} keys={[{t: T.only, x: 540, y: 1150, z: 1.15}, {t: T.unite, x: 540, y: 1010, z: 1.1, ease: 'sine'}, {t: T.andIf, x: 540, y: 860, z: 1.06, ease: 'sine'}]}>
       <Pit t={t} light={down} />
-      <Person look={ISRAELITE_MAN} x={mx} y={my} scale={ms} t={t} seed={231} turn={0.3} lookX={0.5} lookY={-0.7} pitch={-0.25} expression={up > 0.3 ? 'awe' : 'worried'}
-        hands={{l: [-100, -230], r: [150, -690]}} handShape={{r: grip ? 'grip' : 'open'}} />
+      <Person look={PIT_MAN} x={mx} y={my} scale={ms} t={t} seed={231} turn={0.3} lookX={0.5} lookY={-0.7} pitch={-0.25} expression={up > 0.3 ? 'awe' : 'worried'}
+        hands={{l: [-100, -230], r: [120, -680]}} handShape={{r: grip ? 'grip' : 'open'}} />
       <Person look={CHRIST} x={cx} y={cy} scale={cs} t={t} seed={61} turn={-0.2} lookX={-0.4} lookY={0.55} pitch={0.15} expression="warm"
-        hands={{l: grip ? toC(wrist) : [-210, -300], r: [110, -330]}} handShape={{l: grip ? 'grip' : 'open'}} />
+        hands={{l: grip ? toC(wrist) : [-210, -300], r: [92, -245]}} handShape={{l: grip ? 'grip' : 'open'}} />
     </Cam>
   );
 };
@@ -825,7 +856,7 @@ export const S30: React.FC<ShotProps> = ({t, T}) => {
       {Array.from({length: 16}).map((_, i) => { const a = (i / 16) * Math.PI * 2 + t * 0.04; return <path key={i} d={`M 540 1250 L ${540 + Math.cos(a - 0.05) * 1200} ${1250 + Math.sin(a - 0.05) * 1200} L ${540 + Math.cos(a + 0.05) * 1200} ${1250 + Math.sin(a + 0.05) * 1200} Z`} fill="#FFE7A0" opacity={0.08} />; })}
       <ellipse cx={540} cy={1300} rx={420} ry={600} fill="#FFE7A0" opacity={0.25} />
       <rect x={-200} y={1700} width={1480} height={500} fill="#3A2A22" />
-      <Person look={CHRIST} x={540} y={1880} scale={1.22} t={t} seed={61} lookY={0.12} expression="serene" pose="blessing" hold={{l: <GospelHeld />}} />
+      <Person look={CHRIST} x={540} y={1880} scale={1.22} t={t} seed={61} lookY={0.12} expression="serene" pose="iconBlessing" hold={{r: <GospelHeld />}} />
     </Cam>
   );
 };
@@ -875,8 +906,8 @@ export const S32: React.FC<ShotProps> = ({t, T}) => {
       <Glow x={740} y={1180} r={520 * (0.3 + g)} o={0.8 * g} col="#FFD27A" />
       {Array.from({length: 7}).map((_, i) => <path key={i} d={`M 380 ${1000 + i * 30} L 720 ${1100 + i * 30 - 60}`} stroke="#FFE7A0" strokeWidth={10} opacity={0.18 * ramp(t, T.grace - 0.2, T.grace + 0.3)} strokeLinecap="round" />)}
       <rect x={-200} y={1700} width={1480} height={500} fill="#4A3A30" />
-      <Person look={CHRIST} x={330} y={1880} scale={1.0} t={t} seed={61} turn={0.35} lookX={0.5} lookY={0.1} expression="warm" pose="blessing" />
-      <Person look={ISRAELITE_MAN} x={760} y={1880} scale={0.95} t={t} seed={231} turn={-0.35} lookX={-0.5} lookY={-0.1} expression={g > 0.5 ? 'wonder' : 'awe'} pose="handOnHeart" />
+      <Person look={CHRIST} x={330} y={1880} scale={1.0} t={t} seed={61} turn={0.35} lookX={0.5} lookY={0.1} expression="warm" pose="iconBlessing" hold={{r: <GospelHeld />}} />
+      <Person look={PIT_MAN} x={760} y={1880} scale={0.95} t={t} seed={231} turn={-0.35} lookX={-0.5} lookY={-0.1} expression={g > 0.5 ? 'wonder' : 'awe'} pose="handOnHeart" />
       <text x={760} y={1560} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={44} fill="#FFE7A8" stroke={INK} strokeWidth={8} paintOrder="stroke" opacity={ramp(t, T.grace, T.grace + 0.25)}>BY GRACE</text>
     </Cam>
   );

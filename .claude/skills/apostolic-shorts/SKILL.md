@@ -104,7 +104,7 @@ contradicting the line · non-speaking mouth moving · reverence violation. Prin
 | Orans | `orans` | liturgical prayer, praise |
 | Hands clasped | `praying` (avoid in wide shots — reads as crossed arms) | personal prayer, pleading |
 | Hand on heart | `handOnHeart` | sincerity, conscience, "I believe" |
-| Blessing + Gospel | `blessing` + `hold={{l: <GospelHeld/>}}` | Christ / bishop only |
+| Blessing + Gospel | **`iconBlessing` + `hold={{r: <GospelHeld/>}}`** (as in the icons: the figure's RIGHT hand — screen-left — blesses, the LEFT holds the Gospel). Old `blessing` is mirrored: don't use it for Christ or saints | Christ / bishop / saints |
 | Book at chest | `book` + `hold` | reading, carrying Scripture |
 | Raise lamp | `carry` + `hold={{r: lamp}}`; carried at the side: `ClayLampHeld` in the other hand | lighting the way |
 | Reach up to light | `reachUp` | longing for God |

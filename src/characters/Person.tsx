@@ -20,10 +20,10 @@ export type Pose =
   | 'idle' | 'talking' | 'pointing' | 'scroll' | 'writing' | 'praying' | 'carry' | 'staff'
   | 'reins' | 'armsUp' | 'baptize' | 'book' | 'hold' | 'spear' | 'tambourine' | 'blessing' | 'orans' | 'outstretch' | 'reach' | 'grief' | 'cross' | 'chop' | 'shrug' | 'teach'
   // reference gestures (.claude/skills/apostolic-shorts/references/02_gestures.png)
-  | 'explain' | 'thinkChin' | 'welcome' | 'handOnHeart' | 'reachUp' | 'reachDown' | 'headInHands' | 'handsToCheeks' | 'recoil' | 'stop' | 'comfort';
+  | 'iconBlessing' | 'explain' | 'thinkChin' | 'welcome' | 'handOnHeart' | 'reachUp' | 'reachDown' | 'headInHands' | 'handsToCheeks' | 'recoil' | 'stop' | 'comfort';
 
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */};
+export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup';
 
 export type Look = {
@@ -286,6 +286,8 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
       return {l: [-100, -260], r: [175, -470]};
     case 'blessing':
       return {l: [-60, -300], r: [140, -470 + 6 * s2]};
+    case 'iconBlessing': // as in the icons: the figure's RIGHT hand (screen-left) raised in blessing, the LEFT (screen-right) holds the Gospel
+      return {l: [-140, -470 + 6 * s2], r: [60, -300]};
     case 'hold':
       return {l: [-60, -300], r: [60, -300]};
     case 'spear':
@@ -382,14 +384,19 @@ export const Person: React.FC<PersonProps> = ({
   const styleCtx = React.useContext(CharacterStyleContext);
   const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
   const headScale = headScaleProp ?? styleCtx.headScale ?? HEAD_SCALE;
-  const headStretch = headStretchProp ?? styleCtx.headStretch ?? [1, 1];
+  const hs0 = headStretchProp ?? styleCtx.headStretch ?? [1, 1];
+  const headStretch: [number, number] = look.face?.long ? [hs0[0] / Math.sqrt(look.face.long), hs0[1] * look.face.long] : [hs0[0], hs0[1]];
   const neckLen = neck ?? (headScale < 1.2 ? 24 : 0);
   const lift = `translate(0 ${-neckLen})`;
   const headT = `translate(0 -420) scale(${headScale}) translate(0 420)`;
   const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
   const uid = useId().replace(/:/g, '');
   const ex = trackAt(expressions ?? [[-1e9, expression]], t, 0.9);
-  const F = blendFace(FACES[ex.prev], FACES[ex.cur], ex.p);
+  const F0 = blendFace(FACES[ex.prev], FACES[ex.cur], ex.p);
+  // per-character face temperament: some faces smile less (Christ), some have heavier lids — applied on top of every expression
+  const F = look.face && (look.face.smile !== undefined || look.face.lids)
+    ? {...F0, m: [F0.m[0], F0.m[1] > 0 ? F0.m[1] * (look.face.smile ?? 1) : F0.m[1], F0.m[2], F0.m[3]], lid: [Math.min(0.85, F0.lid[0] + (look.face.lids ?? 0)), F0.lid[1], F0.lid[2] * (look.face.smile ?? 1)]}
+    : F0;
   const ps = trackAt(poses ?? [[-1e9, pose]], t, 0.6);
   pose = ps.p > 0.5 ? ps.cur : ps.prev;
 
@@ -815,7 +822,7 @@ export const Person: React.FC<PersonProps> = ({
     }
     const [w0, curve0, open0, dx] = F.m;
     const w = soft ? w0 * 0.85 : w0;
-    const curve = soft ? curve0 + 5 : curve0;
+    const curve = soft ? curve0 + 5 * (look.face?.smile ?? 1) : curve0;   // the storybook built-in smile scales with the character's temperament
     const my = soft ? HY + 76 : HY + 78;
     const open = open0 + mouthOpen * 20; // talking opens it a little
     if (open > 3 && !mouthOpen && curve0 < -6) {
@@ -1075,7 +1082,7 @@ export const Person: React.FC<PersonProps> = ({
   const DEFAULT_HAND: Partial<Record<Pose, [HandKind, HandKind]>> = {
     idle: ['relaxed', 'relaxed'], talking: ['relaxed', 'open'], pointing: ['relaxed', 'point'], scroll: ['grip', 'grip'], book: ['grip', 'grip'],
     writing: ['relaxed', 'pinch'], praying: ['pray', 'pray'], carry: ['relaxed', 'grip'], staff: ['relaxed', 'grip'], reins: ['grip', 'grip'],
-    armsUp: ['open', 'open'], baptize: ['relaxed', 'open'], blessing: ['relaxed', 'bless'], hold: ['grip', 'grip'], spear: ['relaxed', 'grip'],
+    armsUp: ['open', 'open'], baptize: ['relaxed', 'open'], blessing: ['relaxed', 'bless'], iconBlessing: ['bless', 'relaxed'], hold: ['grip', 'grip'], spear: ['relaxed', 'grip'],
     tambourine: ['relaxed', 'open'], orans: ['open', 'open'], outstretch: ['open', 'open'], reach: ['relaxed', 'open'], grief: ['relaxed', 'relaxed'],
     cross: ['open', 'open'], chop: ['fist', 'fist'], shrug: ['open', 'open'], teach: ['open', 'grip'],
     explain: ['relaxed', 'open'], thinkChin: ['relaxed', 'fist'], welcome: ['open', 'open'], handOnHeart: ['relaxed', 'open'], reachUp: ['relaxed', 'open'],

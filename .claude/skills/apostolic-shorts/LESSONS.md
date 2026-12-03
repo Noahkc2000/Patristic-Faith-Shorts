@@ -182,3 +182,14 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   A held document must sit BELOW the chin (hands ≈ −360 rig) or it hides the face.
 - Night scenes in the engine: darken drawn LAYERS toward blue (numpy on the layer's pixels), never with rectangles (they leave
   visible box edges in the sky). Ships sail bow-first (roman_merchant's bow points left → move it left).
+
+## Christ's arms and face (owner, 2026-12-03)
+- The rig's old `blessing` raised the screen-RIGHT hand = the figure's LEFT hand → mirrored vs the icons, His right arm sat bent
+  across the body (and in one shot held an invisible book). New `iconBlessing`: right hand blesses (screen-left), left holds the
+  Gospel (`hold={{r: <GospelHeld/>}}`). Use it for Christ, bishops and saints, also in icon textures for 3D sets.
+- Christ barely smiles (`face.smile: 0.25`), slightly longer face (`face.long: 1.06`), eyes the same as everyone's.
+- New Look face controls: `smile` (0..1 mouth upturn), `lids` (extra lid weight), `long` (face length).
+- Characters who reach up get bare heads: a mantle/headcloth drawn over the upper arms hid the raised arm completely.
+- Teaching diagrams (owner 2026-12-03): title + labels on both sides of the line + the figure in its own slot + one action per
+  word + one verdict label; check at phone size that nothing overlaps (title vs card, labels vs captions, camera crop).
+  JSX attributes don't process "\n": pass multi-line strings as {'line one\nline two'}.

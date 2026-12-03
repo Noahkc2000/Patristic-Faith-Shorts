@@ -11,10 +11,10 @@ import {GospelHeld} from '../moral/MoralV2Scenes';
 const BAPTIST: Look = {skin: '#C99A70', skinShade: '#A87C54', robe: '#7A5A3A', robeShade: '#5A4028', sleeves: 'normal', sleeveColor: '#7A5A3A',
   himation: '#4E6A3A', beard: 'long', beardColor: '#3A2A1E', hair: '#3A2A1E', hairStyle: 'long', face: {eyeShape: 'deep', nose: 'long', stache: 'droop', hollow: true}};
 const ICONS: {look: Look; label: [string, string]; pose: string; hold?: boolean; turn?: number}[] = [
-  {look: CHRIST, label: ['IC', 'XC'], pose: 'blessing', hold: true},
+  {look: CHRIST, label: ['IC', 'XC'], pose: 'iconBlessing', hold: true},
   {look: THEOTOKOS, label: ['ΜΡ', 'ΘΥ'], pose: 'orans', turn: 0.3},
-  {look: BAPTIST, label: ['Ο ΑΓ.', 'ΙΩΑΝΝΗΣ'], pose: 'blessing', turn: -0.3},
-  {look: NICHOLAS, label: ['Ο ΑΓ.', 'ΝΙΚΟΛΑΟΣ'], pose: 'blessing', hold: true},
+  {look: BAPTIST, label: ['Ο ΑΓ.', 'ΙΩΑΝΝΗΣ'], pose: 'iconBlessing', turn: -0.3},
+  {look: NICHOLAS, label: ['Ο ΑΓ.', 'ΝΙΚΟΛΑΟΣ'], pose: 'iconBlessing', hold: true},
 ];
 export const IconTextures: React.FC = () => {
   const f = useCurrentFrame();
@@ -28,7 +28,7 @@ export const IconTextures: React.FC = () => {
           <rect x={30} y={30} width={540} height={740} fill="none" stroke="#9E2B22" strokeWidth={6} />
           <rect x={30} y={640} width={540} height={130} fill="#5E6E3E" />
           <Person look={ic.look} x={300} y={890} scale={0.92} t={2.0} seed={61 + f} expression="serene" pose={ic.pose as never} turn={ic.turn ?? 0}
-            lookY={0.1} hold={ic.hold ? {l: <GospelHeld />} : undefined} />
+            lookY={0.1} hold={ic.hold ? {r: <GospelHeld />} : undefined} />
           <text x={120} y={110} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={ic.label[0].length > 3 ? 30 : 64} fill="#9E2B22">{ic.label[0]}</text>
           <text x={480} y={110} textAnchor="middle" fontFamily="'EB Garamond', serif" fontSize={ic.label[1].length > 3 ? 30 : 64} fill="#9E2B22">{ic.label[1]}</text>
         </svg>
