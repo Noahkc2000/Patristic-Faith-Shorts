@@ -310,31 +310,113 @@ export const NightHills: React.FC<{y: number; t: number; village?: boolean}> = (
   <g>
     <path d={ridge('h1', y - 160, 70)} fill="#2C3260" />
     <path d={ridge('h1', y - 160, 70)} fill="none" stroke="#5A64A0" strokeWidth={3} opacity={0.5} />
-    {village && <Village x={300} y={y - 190} t={t} />}
+    {village && <Village x={470} y={y - 200} t={t} s={0.95} />}
     <path d={ridge('h2', y - 70, 90)} fill="#1E2248" />
     <path d={ridge('h2', y - 70, 90)} fill="none" stroke="#4A5290" strokeWidth={3} opacity={0.45} />
     {[[120, y - 60], [860, y - 40], [980, y - 70]].map(([ox, oy], i) => <OliveSil key={i} x={ox} y={oy} s={0.7 + i * 0.1} t={t} seed={i} col="#151838" />)}
     <path d={ridge('h3', y + 30, 60)} fill="#14162E" />
   </g>
 );
-/** Bethlehem: a small village of flat-roofed stone houses on the far ridge; a few lamp-lit windows breathe on and off. */
-export const Village: React.FC<{x: number; y: number; t: number; s?: number}> = ({x, y, t, s = 1}) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    {Array.from({length: 11}).map((_, i) => {
-      const w = 40 + random(`vw${i}`) * 40, h = 26 + random(`vh${i}`) * 34;
-      const hx = i * 42 - 40 + random(`vx${i}`) * 14, hy = -h + Math.sin(i * 0.9) * 10;
-      const lit = random(`vl${i}`) > 0.45;
-      const on = lit && Math.sin(t * 0.6 + i * 2.1) > -0.7;
-      return (
-        <g key={i}>
-          <rect x={hx} y={hy} width={w} height={h + 30} fill={i % 2 ? '#3A3E6A' : '#34385F'} stroke="#1A1C38" strokeWidth={2} />
-          <rect x={hx} y={hy} width={w} height={4} fill="#5A609A" opacity={0.6} />
-          {lit && <rect x={hx + w * 0.4} y={hy + h * 0.35} width={7} height={9} fill="#FFC870" opacity={on ? 0.95 : 0.25} />}
+/** Bethlehem (1st century): a small hill village of flat-roofed limestone / mud-brick houses climbing ITS OWN hill, so every
+    house stands on the ground (the hill is drawn in front of the house bases). Period details: roof parapets, protruding roof
+    beams, small high windows, low arched doorways, an outside stair, an upper room on a roof, a tabun-oven
+    smoke curl, olive trees and a cypress. Moonlit from the right (the star): lit fronts, darker left side faces, a few lamp-lit
+    windows breathing on and off. No domes, towers or churches (those came centuries later). `x, y` = foot of the hill centre. */
+const hillTop = (u: number) => -120 * Math.exp(-((u / 300) ** 2)) - 14 * Math.sin(u * 0.02);   // village hill contour (y offset)
+const HOUSES = (() => {
+  const out: {cx: number; w: number; h: number; d: number; row: number; up: boolean; stair: boolean; door: boolean; win: number; lit: boolean; k: number}[] = [];
+  const rows = [[-330, 330, 20], [-250, 260, -12], [-150, 160, -42]];   // back rows sit higher up the hill
+  let k = 0;
+  rows.forEach(([x0, x1, dy], row) => {
+    let x = x0 + random(`vr${row}`) * 20;
+    while (x < x1) {
+      const w = 34 + random(`vw${k}`) * 30;
+      out.push({cx: x + w / 2, w, h: 26 + random(`vh${k}`) * 22 + (row === 2 ? 6 : 0), d: 8 + random(`vd${k}`) * 6, row: dy as number,
+        up: random(`vu${k}`) > 0.78, stair: random(`vs${k}`) > 0.82, door: random(`vo${k}`) > 0.5, win: Math.floor(random(`vn${k}`) * 3),
+        lit: random(`vl${k}`) > 0.55, k});
+      x += w + 4 + random(`vg${k}`) * 10; k++;
+    }
+  });
+  return out;
+})();
+export const Village: React.FC<{x: number; y: number; t: number; s?: number}> = ({x, y, t, s = 1}) => {
+  const hill = (() => {
+    let d = 'M -520 160 L -520 40';
+    for (let u = -520; u <= 520; u += 20) d += ` L ${u} ${(hillTop(u) + 40).toFixed(1)}`;
+    return d + ' L 520 40 L 520 160 Z';
+  })();
+  // draw back rows first (higher up = further away)
+  const order = [...HOUSES].sort((p, q) => p.row - q.row);
+  const House = ({hh}: {hh: typeof HOUSES[number]}) => {
+    const g = hillTop(hh.cx) + 40 + hh.row;              // ground of this terrace under the house
+    const base = g + 16;                                  // bases continue below ground (hidden by the terrace drawn in front)
+    const top = g - hh.h;
+    const L = hh.cx - hh.w / 2, R = hh.cx + hh.w / 2;
+    const tone = ['#4A4E7E', '#454978', '#50548A'][hh.k % 3];
+    const on = hh.lit && Math.sin(t * 0.55 + hh.k * 2.3) > -0.6;
+    return (
+      <g>
+        {/* shadowed side face (left: away from the starlight) */}
+        <path d={`M ${L} ${top} L ${L - hh.d} ${top + hh.d * 0.45} L ${L - hh.d} ${base} L ${L} ${base} Z`} fill="#2A2D52" stroke="#151732" strokeWidth={1.6} strokeLinejoin="round" />
+        {/* lit front face */}
+        <rect x={L} y={top} width={hh.w} height={base - top} fill={tone} stroke="#151732" strokeWidth={1.8} />
+        {/* stone courses + plaster patches */}
+        {[0.35, 0.68].map((f) => <line key={f} x1={L + 2} y1={top + (g - top) * f} x2={R - 2} y2={top + (g - top) * f} stroke="#3A3E6C" strokeWidth={1} opacity={0.6} />)}
+        {/* roof: parapet lip + beam ends */}
+        <rect x={L - 1.5} y={top - 3.5} width={hh.w + 3} height={4.5} fill="#6A70A8" stroke="#151732" strokeWidth={1.2} />
+        {Array.from({length: Math.max(2, Math.floor(hh.w / 11))}).map((_, i, arr) => <rect key={i} x={L + 4 + i * ((hh.w - 10) / (arr.length - 1 || 1))} y={top + 3} width={2.6} height={2.6} fill="#1A1C3A" />)}
+        {/* upper room on the roof */}
+        {hh.up && (
+          <g>
+            <rect x={L + hh.w * 0.45} y={top - 17} width={hh.w * 0.42} height={16} fill="#4C5084" stroke="#151732" strokeWidth={1.5} />
+            <rect x={L + hh.w * 0.43} y={top - 19.5} width={hh.w * 0.46} height={3.5} fill="#6A70A8" stroke="#151732" strokeWidth={1} />
+            <rect x={L + hh.w * 0.6} y={top - 12} width={4} height={6} fill={on ? '#FFC870' : '#1A1C3A'} opacity={on ? 0.9 : 1} />
+          </g>
+        )}
+        {/* outside stair up to the roof */}
+        {hh.stair && <path d={`M ${R - 2} ${g - 1} L ${R + 9} ${g - 1} L ${R - 2} ${top + 4} Z`} fill="#3E4270" stroke="#151732" strokeWidth={1.3} strokeLinejoin="round" />}
+        {/* low arched doorway */}
+        {hh.door && <path d={`M ${L + hh.w * 0.2} ${g} L ${L + hh.w * 0.2} ${g - 12} Q ${L + hh.w * 0.2 + 5} ${g - 18} ${L + hh.w * 0.2 + 10} ${g - 12} L ${L + hh.w * 0.2 + 10} ${g} Z`} fill="#141630" />}
+        {/* small high windows */}
+        {Array.from({length: hh.win + 1}).map((_, i) => {
+          const wx = L + hh.w * (0.55 + i * 0.18) - 2;
+          if (wx > R - 6) return null;
+          const lit = hh.lit && i === 0;
+          return <rect key={i} x={wx} y={top + 8} width={4.5} height={6} fill={lit ? '#FFC870' : '#181A36'} opacity={lit ? (on ? 0.95 : 0.3) : 1} />;
+        })}
+        {/* starlight rim on the right edge of the roof */}
+        <line x1={R} y1={top - 3} x2={R} y2={g - 2} stroke="#8A92D0" strokeWidth={1.4} opacity={0.55} />
+      </g>
+    );
+  };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {/* the hill behind (back slope) */}
+      <path d={hill} fill="#2F3566" transform="translate(0 -46)" opacity={0.9} />
+      {/* olive trees and a cypress among the houses */}
+      <OliveSil x={-300} y={hillTop(-300) + 30} s={0.32} t={t} seed={4} col="#1B1E40" />
+      <OliveSil x={236} y={hillTop(236) + 10} s={0.3} t={t} seed={5} col="#1B1E40" />
+      <path d={`M 120 ${hillTop(120) - 20} Q 112 ${hillTop(120) - 60} 120 ${hillTop(120) - 92} Q 128 ${hillTop(120) - 60} 120 ${hillTop(120) - 20} Z`} fill="#171A3A" />
+      {[-42, -12, 20].map((off, r) => (
+        <g key={r}>
+          {order.filter((hh) => hh.row === off).map((hh) => <House key={hh.k} hh={hh} />)}
+          {/* this row's terrace of ground, in front of its house bases */}
+          <path d={(() => { let d = `M -520 200 L -520 ${(hillTop(-520) + 42 + off).toFixed(1)}`; for (let u = -520; u <= 520; u += 20) d += ` L ${u} ${(hillTop(u) + 42 + off + 2 * Math.sin(u * 0.05 + r)).toFixed(1)}`; return d + ' L 520 200 Z'; })()}
+            fill={['#343A6C', '#30366A', '#2C3260'][r]} />
+          <path d={(() => { let d = ''; for (let u = -520; u <= 520; u += 20) d += `${u === -520 ? 'M' : ' L'} ${u} ${(hillTop(u) + 42 + off + 2 * Math.sin(u * 0.05 + r)).toFixed(1)}`; return d; })()} fill="none" stroke="#565E9A" strokeWidth={1.6} opacity={0.5} />
         </g>
-      );
-    })}
-  </g>
-);
+      ))}
+      {/* tabun-oven smoke curl from a courtyard */}
+      <path d={`M -120 ${hillTop(-120) + 20} q ${-8 + 4 * Math.sin(t * 0.7)} -22 2 -40 q ${10 + 4 * Math.sin(t * 0.9)} -18 -2 -38 q -10 -16 4 -32`} stroke="#8A90C0" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.22} />
+      {/* the hill in front: covers every house base, so all houses stand on the slope */}
+      <path d={hill} fill="#2C3260" transform="translate(0 22)" />
+      <path d={(() => { let d = ''; for (let u = -520; u <= 520; u += 20) d += `${u === -520 ? 'M' : ' L'} ${u} ${(hillTop(u) + 62).toFixed(1)}`; return d; })()} fill="none" stroke="#5A64A0" strokeWidth={2.4} opacity={0.45} />
+      {/* terraces and a path winding up */}
+      {[-260, -120, 60, 220].map((u, i) => <path key={i} d={`M ${u - 50} ${hillTop(u) + 86 + i * 4} q 50 -6 100 0`} stroke="#3A4078" strokeWidth={2} fill="none" opacity={0.7} />)}
+      <path d={`M 40 160 Q 10 ${hillTop(20) + 120} 30 ${hillTop(30) + 70}`} stroke="#4A5088" strokeWidth={4} fill="none" opacity={0.5} />
+    </g>
+  );
+};
 export const OliveSil: React.FC<{x: number; y: number; s?: number; t: number; seed?: number; col?: string}> = ({x, y, s = 1, t, seed = 0, col = '#141630'}) => {
   const sw = Math.sin(t * 0.9 + seed) * 2;
   return (
@@ -439,7 +521,10 @@ export const OxHead: React.FC<{x: number; y: number; s?: number; t: number; flip
   const ear = Math.max(0, Math.sin(t * 1.1 + seed * 3) - 0.92) * 120;
   return (
     <g transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`}>
-      <path d="M -260 160 Q -190 20 -70 -10 L 0 60 Q -80 120 -120 220 Z" fill="#6E4630" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M -640 620 Q -620 260 -470 120 Q -330 0 -150 -24 Q -100 -28 -70 -10 L 0 60 Q -60 120 -96 200 Q -150 380 -300 640 Z" fill="#6E4630" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <path d="M -150 -24 Q -330 0 -470 120 Q -560 200 -600 340" stroke="#8A5A3C" strokeWidth={22} fill="none" opacity={0.55} strokeLinecap="round" />
+      <path d="M -96 200 Q -150 380 -300 640 L -380 640 Q -230 380 -170 190 Z" fill="#4E301F" opacity={0.6} />
+      <path d="M -60 120 Q -70 200 -110 260" stroke="#5A3A26" strokeWidth={5} fill="none" opacity={0.7} />
       <g transform={`rotate(${nod} -60 0)`}>
         {/* horns */}
         <path d="M -66 -52 Q -110 -96 -86 -150 Q -74 -110 -40 -76 Z" fill="#EADBB8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />

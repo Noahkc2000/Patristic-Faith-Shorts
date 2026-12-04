@@ -476,67 +476,83 @@ export const S8a: React.FC<ShotProps> = ({t, T}) => {
 
 /* ===================================== S8b (26.64 – T.loop): "…were holding His mother's finger" ===================================== */
 const BABY = '#EDC29C', BABY_SH = '#D29E74', MOM = '#E2B488', MOM_SH = '#C6956A';
+/* The newborn holding His mother's finger, staged so it reads at a glance (owner 2026-12-04): the baby's FACE is in the shot,
+   looking up; her WHOLE hand comes in from above (sleeve, back of the hand, knuckles, folded fingers, thumb, nail) and offers
+   one slender finger; His tiny hand comes out of the swaddling by His chin and closes around the finger near its tip. */
 const FingerGrip: React.FC<{t: number; curl: number}> = ({t, curl}) => {
-  const front = curl >= 0.45;
-  const bases = [84, 132, 180, 224];
-  const lens = [92, 104, 98, 80];
-  const babyFinger = (bx: number, i: number) => {
-    const L = lens[i];
-    const w = [38, 40, 39, 33][i];
-    // open: rising up-left from behind her finger; curled: over the top edge and down the front face
-    const openTip: [number, number] = [bx - 34 - i * 4, -52 - L];
-    const wrapTip: [number, number] = [bx - 16, 18 - (i === 3 ? 10 : 0) - (i === 0 ? 6 : 0)];
-    const c = curl;
-    const tip: [number, number] = [openTip[0] + (wrapTip[0] - openTip[0]) * c, openTip[1] + (wrapTip[1] - openTip[1]) * c];
-    const ctrl: [number, number] = [bx - 10 - 14 * (1 - c), -60 - (L * 0.55) * (1 - c) - 34 * c];
-    const d = `M ${bx} -30 Q ${ctrl[0]} ${ctrl[1]} ${tip[0]} ${tip[1]}`;
+  const c = curl;
+  const cap = (d: string, w: number, fill: string, k?: string | number) => (
+    <g key={k}>
+      <path d={d} stroke={INK} strokeWidth={w + 8} fill="none" strokeLinecap="round" />
+      <path d={d} stroke={fill} strokeWidth={w} fill="none" strokeLinecap="round" />
+    </g>
+  );
+  const fx = [62, 83, 104, 124];
+  const babyFingers = fx.map((x, i) => {
+    const L = [44, 50, 48, 40][i];
+    const open: [number, number] = [x - 6, -28 - L], wrap: [number, number] = [x + 3, 4 - (i === 3 ? 4 : 0)];
+    const tip: [number, number] = [open[0] + (wrap[0] - open[0]) * c, open[1] + (wrap[1] - open[1]) * c];
+    const ctrl: [number, number] = [x - 3 - 4 * c, -28 - L * 0.5 * (1 - c) - 34 * c];
+    const d = `M ${x} -26 Q ${ctrl[0]} ${ctrl[1]} ${tip[0]} ${tip[1]}`;
     return (
       <g key={i}>
-        <path d={d} stroke={INK} strokeWidth={w + 9} fill="none" strokeLinecap="round" />
-        <path d={d} stroke={BABY} strokeWidth={w} fill="none" strokeLinecap="round" />
-        <path d={d} stroke="#FFE6CC" strokeWidth={w * 0.22} fill="none" strokeLinecap="round" transform="translate(-6 -3)" opacity={0.45} />
-        {c > 0.55 && <ellipse cx={tip[0]} cy={tip[1] - 3} rx={w * 0.3} ry={w * 0.22} fill="#F8E2D2" stroke="#C99A80" strokeWidth={2} opacity={cl((c - 0.55) / 0.3)} />}
-        {c > 0.6 && <path d={`M ${bx - 22} ${-48} q 10 -6 20 0`} stroke={BABY_SH} strokeWidth={3} fill="none" opacity={0.8} />}
+        {cap(d, 19, BABY)}
+        <path d={d} stroke="#FFE6CC" strokeWidth={4} fill="none" strokeLinecap="round" transform="translate(-3 -2)" opacity={0.5} />
+        {c > 0.6 && <ellipse cx={tip[0]} cy={tip[1] - 2} rx={5.5} ry={4.5} fill="#F8E2D2" stroke="#C99A80" strokeWidth={1.4} opacity={cl((c - 0.6) / 0.3)} />}
       </g>
     );
-  };
-  const thumbTip: [number, number] = [8 + 56 * curl, 86 - 70 * curl];
-  const thumb = `M 92 128 Q ${30 + 10 * curl} ${120 - 20 * curl} ${thumbTip[0]} ${thumbTip[1]}`;
-  const FINGER = 'M 430 -56 L 252 -52 Q 190 -58 120 -50 Q 64 -48 30 -46 Q -8 -42 -10 0 Q -8 42 30 48 Q 70 52 120 50 Q 190 56 252 52 L 430 58';
+  });
+  const thumbTip: [number, number] = [158 - 34 * c, 24 - 12 * c];
   return (
-    <g transform="translate(330 1120) rotate(-8) scale(1.18)">
-      {/* swaddling cloth, the baby's forearm and the heel of the palm */}
-      <path d="M -520 980 L -520 520 Q -260 380 -40 340 Q 60 322 150 300 Q 230 300 270 380 Q 320 520 300 980 Z" fill="#F1E8D6" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-      <TexPath d="M -520 980 L -520 520 Q -260 380 -40 340 Q 60 322 150 300 Q 230 300 270 380 Q 320 520 300 980 Z" name="cloth" s={0.6} blend="multiply" o={0.35} />
-      {[[-420, 560, -100, 980], [-200, 430, 120, 900], [40, 360, 260, 760]].map(([a, b, c, d], i) => <line key={i} x1={a} y1={b} x2={c} y2={d} stroke="#CDBB94" strokeWidth={24} opacity={0.75} />)}
-      <path d="M 40 360 Q 70 250 96 160 L 226 170 Q 210 260 226 350 Z" fill={BABY} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-      <path d="M 196 190 Q 190 260 206 340" stroke={BABY_SH} strokeWidth={10} fill="none" opacity={0.6} />
-      <path d="M 20 352 Q 140 316 250 360" stroke="#E6D9BC" strokeWidth={30} fill="none" strokeLinecap="round" />
-      <path d="M 20 370 Q 140 334 250 378" stroke={INK} strokeWidth={5} fill="none" opacity={0.5} />
-      <ellipse cx={156} cy={92} rx={98} ry={74} fill={BABY} stroke={INK} strokeWidth={9} />
-      <path d="M 110 120 Q 156 140 206 112" stroke={BABY_SH} strokeWidth={5} fill="none" opacity={0.7} />
-      {!front && bases.map((b, i) => babyFinger(b, i))}
-      {/* her hand: the index finger offered across the baby's palm, the other fingers curled under, blue sleeve with gold cuff */}
-      <path d={`${FINGER} Q 450 120 500 128 Q 540 134 562 104 Q 590 142 632 138 Q 682 134 694 98 Q 734 124 774 106 L 900 96 L 900 -66 L 640 -72 Q 520 -82 430 -56 Z`} fill={MOM} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-      <path d="M 30 44 Q 70 50 120 48 Q 190 54 252 50 L 430 56" stroke={MOM_SH} strokeWidth={14} fill="none" opacity={0.55} />
-      <path d="M 40 -38 Q 120 -44 252 -44 L 430 -48" stroke="#F4D2B0" strokeWidth={6} fill="none" opacity={0.6} />
-      <path d="M 6 -40 Q 30 -50 66 -44 L 64 -22 Q 34 -24 12 -16 Z" fill="#F6DED0" stroke="#B88A70" strokeWidth={3} strokeLinejoin="round" />
-      {[118, 250].map((x) => <path key={x} d={`M ${x - 4} -30 Q ${x + 6} 0 ${x - 4} 30`} stroke={MOM_SH} strokeWidth={4} fill="none" opacity={0.85} />)}
-      <path d="M 440 -50 Q 470 -70 520 -62" stroke={MOM_SH} strokeWidth={5} fill="none" opacity={0.7} />
-      <path d="M 562 104 Q 560 84 548 70 M 694 98 Q 690 80 680 68" stroke={MOM_SH} strokeWidth={5} fill="none" opacity={0.8} />
-      <path d="M 860 -110 L 1300 -130 L 1300 220 L 880 190 Q 840 40 860 -110 Z" fill="#1F3A6A" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-      <path d="M 860 -110 Q 840 40 880 190" stroke="#D8A93A" strokeWidth={16} fill="none" />
-      <path d="M 900 -100 Q 884 40 916 180" stroke="#2A4A80" strokeWidth={6} fill="none" opacity={0.7} />
-      <path d="M 980 -240 L 1300 -260 L 1300 300 L 1100 290 Q 1010 30 980 -240 Z" fill="#7A1F2A" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-      <path d="M 980 -240 Q 1010 30 1100 290" stroke="#D8A93A" strokeWidth={12} fill="none" />
-      <M.GoldStar x={1150} y={40} r={26} />
-      {front && bases.map((b, i) => babyFinger(b, i))}
-      <path d={thumb} stroke={INK} strokeWidth={50} fill="none" strokeLinecap="round" />
-      <path d={thumb} stroke={BABY} strokeWidth={41} fill="none" strokeLinecap="round" />
-      {curl > 0.6 && <ellipse cx={thumbTip[0] + 4} cy={thumbTip[1] + 2} rx={11} ry={9} fill="#F8E2D2" stroke="#C99A80" strokeWidth={2} />}
-      {/* warm rim light from the lamp (left) */}
-      <path d="M -10 0 Q -8 42 30 48" stroke="#FFE2B0" strokeWidth={6} fill="none" opacity={0.65} />
-      <path d="M 60 190 Q 50 130 96 160" stroke="#FFE2B0" strokeWidth={5} fill="none" opacity={0.5} />
+    <g>
+      {/* a bed of hay in the manger */}
+      <rect x={-200} y={1240} width={1500} height={900} fill="#9A7436" />
+      {Array.from({length: 90}).map((_, i) => {
+        const x = -100 + random(`hy${i}`) * 1280, y = 1260 + random(`hz${i}`) * 680, a = (random(`ha${i}`) - 0.5) * 1.6, L = 50 + random(`hl${i}`) * 90;
+        return <line key={i} x1={x} y1={y} x2={x + Math.cos(a) * L} y2={y + Math.sin(a) * L} stroke={['#E2BE68', '#C99A48', '#F0D488', '#B08438'][i % 4]} strokeWidth={5} strokeLinecap="round" />;
+      })}
+      {/* the newborn, swaddled, head lower-left, looking up at her hand */}
+      <M.Infant x={822} y={1258} s={3.2} t={t} eyes={1} lookX={0.35} lookY={-0.35} glow={0.25} />
+      <g transform="translate(790 1080) scale(-1 1) rotate(-50)">
+        {/* His forearm out of the swaddling + palm (behind her finger) */}
+        {cap('M 100 170 Q 94 100 86 52', 60, BABY)}
+        <ellipse cx={88} cy={30} rx={48} ry={54} fill={BABY} stroke={INK} strokeWidth={7} />
+        {/* the swaddling cloth folded open where His arm comes out */}
+        <path d="M 42 176 Q 68 132 102 140 Q 140 132 162 176 Q 134 196 102 190 Q 68 198 42 176 Z" fill="#F1E8D6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M 60 172 Q 102 156 146 172" stroke="#CDBB94" strokeWidth={6} fill="none" strokeLinecap="round" />
+        {/* her folded fingers, back of the hand, sleeve and maphorion */}
+        {cap('M 226 52 L 178 60', 40, MOM)}
+        {cap('M 220 96 L 174 102', 38, MOM)}
+        {cap('M 206 136 L 168 140', 32, MOM)}
+        <path d="M 214 -27 Q 270 -44 340 -50 L 480 -52 L 500 -38 L 500 168 Q 430 176 370 168 Q 270 160 204 152 Q 186 118 196 80 Q 204 30 214 -27 Z" fill={MOM} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 210 150 Q 300 162 380 166 Q 440 172 500 166 L 500 130 Q 380 140 214 120 Z" fill={MOM_SH} opacity={0.5} />
+        {[[226, 0], [232, 50], [226, 94], [212, 134]].map(([kx, ky], i) => (
+          <g key={i}>
+            <path d={`M ${kx + 6} ${ky - 14} Q ${kx + 14} ${ky} ${kx + 6} ${ky + 14}`} stroke="#F4D2B0" strokeWidth={5} fill="none" opacity={0.7} strokeLinecap="round" />
+            <path d={`M ${kx + 30} ${ky} L ${kx + 190} ${ky * 0.6 + 20}`} stroke={MOM_SH} strokeWidth={3} fill="none" opacity={0.4} />
+          </g>
+        ))}
+        <path d="M 488 -128 L 900 -170 L 900 280 L 488 236 Q 470 60 488 -128 Z" fill="#1F3A6A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 488 -128 Q 470 60 488 236" stroke="#D8A93A" strokeWidth={16} fill="none" />
+        <path d="M 530 -120 Q 514 60 530 228" stroke="#2A4A80" strokeWidth={6} fill="none" opacity={0.7} />
+        <path d="M 640 -230 L 960 -260 L 960 340 L 760 320 Q 670 60 640 -230 Z" fill="#7A1F2A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 640 -230 Q 670 60 760 320" stroke="#D8A93A" strokeWidth={12} fill="none" />
+        <M.GoldStar x={800} y={30} r={24} />
+        {/* her thumb along the side */}
+        {cap('M 440 -40 Q 370 -86 286 -70', 36, MOM)}
+        <path d="M 300 -84 Q 288 -70 298 -58 L 318 -60 Q 312 -72 320 -84 Z" fill="#F6DED0" stroke="#B88A70" strokeWidth={2} />
+        {/* her offered index finger: slender, with a nail and two joint creases */}
+        <path d="M 222 -26 L 34 -21 C 10 -21 -2 -11 -2 0 C -2 11 10 21 34 21 L 222 26 Z" fill={MOM} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 30 16 L 222 22" stroke={MOM_SH} strokeWidth={9} opacity={0.5} />
+        <path d="M 8 -13 Q 3 0 8 13 L 40 14 Q 46 0 40 -14 Z" fill="#F6DED0" stroke="#B88A70" strokeWidth={2.5} strokeLinejoin="round" />
+        <path d="M 14 -8 Q 26 -11 36 -8" stroke="#FFFFFF" strokeWidth={2.5} fill="none" opacity={0.7} strokeLinecap="round" />
+        {[78, 150].map((x) => <path key={x} d={`M ${x} -17 Q ${x + 5} 0 ${x} 17`} stroke={MOM_SH} strokeWidth={3.5} fill="none" opacity={0.85} />)}
+        {/* warm rim light from the lamp */}
+        <path d="M 34 -21 L 222 -26" stroke="#FFE2B0" strokeWidth={4} opacity={0.6} />
+        {/* His tiny fingers closing over it, and His thumb */}
+        {babyFingers}
+        {cap(`M 130 50 Q ${154 - 8 * c} ${40 - 6 * c} ${thumbTip[0]} ${thumbTip[1]}`, 21, BABY)}
+      </g>
     </g>
   );
 };
@@ -544,7 +560,7 @@ export const S8b: React.FC<ShotProps> = ({t, T}) => {
   const curl = eio(p01(t, T.holding2 - 0.05, T.holding2 + 0.6));
   const id = uidOf();
   return (
-    <Cam t={t} keys={[{t: T.were, x: 560, y: 1150, z: 1.04}, {t: T.finger, x: 580, y: 1160, z: 1.12, ease: 'sine'}, {t: T.loop, x: 586, y: 1162, z: 1.14, ease: 'sine'}]}>
+    <Cam t={t} keys={[{t: T.were, x: 520, y: 1080, z: 1.04}, {t: T.finger, x: 530, y: 1080, z: 1.11, ease: 'sine'}, {t: T.loop, x: 534, y: 1078, z: 1.13, ease: 'sine'}]}>
       <defs><filter id={`${id}b`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={16} /></filter></defs>
       <g filter={`url(#${id}b)`}>
         <CaveInterior t={t} glow={0.7} lamp={false} />
