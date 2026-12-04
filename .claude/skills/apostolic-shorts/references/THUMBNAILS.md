@@ -14,7 +14,7 @@ built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbTex
   proves ("NEWBORN. / ALMIGHTY?" over a baby's hand under a galaxy).
 
 ## 1. The idea: the video's paradox or stakes in ONE image
-- One picture that shows the surprising tension of the video at a glance (a newborn's tiny raised hand with a whole galaxy resting
+- One picture that shows the surprising tension of the video at a glance (the Christ Child lying in a stone manger, ox and donkey beside Him, His tiny raised hand under a whole galaxy resting
   just above the palm; a crusader over a cross shield with Hagia Sophia burning). Use the video's own characters,
   sets and colour script so the thumbnail matches the video (and ideally frame 1).
 - ONE big face, lit warm by ONE light, eyes to the viewer. The face is what stops the scroll: at feed size (~180 px wide)
@@ -42,3 +42,5 @@ built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbTex
 4. Real-world logic: things sit where they should (baby IN the manger, nothing floating, nothing cut off awkwardly).
 5. Word test: cover the text — does the picture alone make you curious? Then count the words (≤ 3).
 6. Save as `<topic>_thumbnail.png` in the project root, send with SendUserFile, commit the code.
+- WHO IS IT? (owner, manger v3): a holy figure must be recognisable at feed size — show the identifying context (the Christ
+  Child IN the manger with the ox and donkey, not a close-up of a baby). Zoom out enough to include it, keep the face readable.

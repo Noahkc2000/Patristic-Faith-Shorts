@@ -157,7 +157,7 @@ export const Infant: React.FC<InfantProps> = ({x, y, s = 1, rot = 0, t, eyes = 1
                 <ellipse cx={ex + lookX * 2.5} cy={-2 + lookY * 2} rx={7.2 + 0.6 * wide} ry={(8.8 + 1.2 * wide) * open} fill="#2A1A12" />
                 <circle cx={ex + 2 + lookX * 2.5} cy={-4.5 + lookY * 2} r={2.6 * open} fill="#fff" />
                 {wide < 0.5 && <path d={`M ${ex - 8} ${-7 + (1 - open) * 6} Q ${ex} ${-11 + (1 - open) * 8} ${ex + 8} ${-7 + (1 - open) * 6}`} fill="none" stroke={INK} strokeWidth={2.2} strokeLinecap="round" />}
-                {wide >= 0.5 && <path d={`M ${ex - 8} -9 Q ${ex} -14 ${ex + 8} -9`} fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" opacity={0.8} />}
+                {wide >= 0.5 && <path d={`M ${ex - 7} -14 Q ${ex} -18 ${ex + 7} -14`} fill="none" stroke="#6A4A34" strokeWidth={1.6} strokeLinecap="round" opacity={0.55} />}
               </g>
             ) : (
               <path d={`M ${ex - 7} -1 Q ${ex} 4 ${ex + 7} -1`} fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />
