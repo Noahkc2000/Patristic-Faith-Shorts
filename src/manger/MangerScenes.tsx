@@ -480,31 +480,37 @@ const BABY = '#EDC29C', BABY_SH = '#D29E74', MOM = '#E2B488', MOM_SH = '#C6956A'
    looking up; her WHOLE hand comes in from above (sleeve, back of the hand, knuckles, folded fingers, thumb, nail) and offers
    one slender finger; His tiny hand comes out of the swaddling by His chin and closes around the finger near its tip. */
 const FingerGrip: React.FC<{t: number; curl: number}> = ({t, curl}) => {
+  // Real-looking hands (owner 2026-12-04): NO lines drawn inside the hands (no tendons, knuckle arcs or creases — they read as
+  // carved wood); form comes only from one soft, blurred shadow tone and a soft highlight, like skin in lamplight.
+  // Mary's hand is a young woman's: slender finger, narrow wrist, ~1.4x the baby's head from fingertip to wrist.
   const c = curl;
-  const cap = (d: string, w: number, fill: string, k?: string | number) => (
-    <g key={k}>
-      <path d={d} stroke={INK} strokeWidth={w + 8} fill="none" strokeLinecap="round" />
-      <path d={d} stroke={fill} strokeWidth={w} fill="none" strokeLinecap="round" />
-    </g>
-  );
-  const fx = [62, 83, 104, 124];
-  const babyFingers = fx.map((x, i) => {
-    const L = [44, 50, 48, 40][i];
-    const open: [number, number] = [x - 6, -28 - L], wrap: [number, number] = [x + 3, 4 - (i === 3 ? 4 : 0)];
+  const id = uidOf();
+  const HAND = 'M 178 -19 C 226 -27 300 -32 372 -30 L 372 92 C 320 100 266 134 222 138 C 198 140 180 134 172 122 C 156 124 144 112 148 98 C 134 96 128 80 136 68 C 128 56 136 40 152 38 C 162 30 170 24 178 20 Z';
+  const FINGER = 'M 186 -19 L 30 -15 C 9 -15 -1 -8 -1 0 C -1 8 9 15 30 15 L 186 21 Z';
+  const FINGER_EDGE = 'M 188 -19 L 30 -15 C 9 -15 -1 -8 -1 0 C -1 8 9 15 30 15 L 180 21';
+  const THUMB = 'M 352 -26 C 320 -48 278 -56 236 -50 C 222 -48 216 -40 222 -34 C 228 -28 250 -30 268 -30 C 300 -30 330 -24 352 -12 Z';
+  const soft = `url(#${id}f)`;
+  const babyFinger = (x: number, i: number) => {
+    const L = [32, 36, 35, 29][i];
+    const open: [number, number] = [x - 4, -22 - L], wrap: [number, number] = [x + 2, 3 - (i === 3 ? 3 : 0)];
     const tip: [number, number] = [open[0] + (wrap[0] - open[0]) * c, open[1] + (wrap[1] - open[1]) * c];
-    const ctrl: [number, number] = [x - 3 - 4 * c, -28 - L * 0.5 * (1 - c) - 34 * c];
-    const d = `M ${x} -26 Q ${ctrl[0]} ${ctrl[1]} ${tip[0]} ${tip[1]}`;
+    const ctrl: [number, number] = [x - 2 - 3 * c, -22 - L * 0.5 * (1 - c) - 24 * c];
+    const d = `M ${x} -20 Q ${ctrl[0]} ${ctrl[1]} ${tip[0]} ${tip[1]}`;
     return (
       <g key={i}>
-        {cap(d, 19, BABY)}
-        <path d={d} stroke="#FFE6CC" strokeWidth={4} fill="none" strokeLinecap="round" transform="translate(-3 -2)" opacity={0.5} />
-        {c > 0.6 && <ellipse cx={tip[0]} cy={tip[1] - 2} rx={5.5} ry={4.5} fill="#F8E2D2" stroke="#C99A80" strokeWidth={1.4} opacity={cl((c - 0.6) / 0.3)} />}
+        <path d={d} stroke={INK} strokeWidth={21} fill="none" strokeLinecap="round" />
+        <path d={d} stroke={BABY} strokeWidth={15} fill="none" strokeLinecap="round" />
       </g>
     );
-  });
-  const thumbTip: [number, number] = [158 - 34 * c, 24 - 12 * c];
+  };
+  const thumbTip: [number, number] = [124 - 26 * c, 20 - 10 * c];
   return (
     <g>
+      <defs>
+        <filter id={`${id}f`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={7} /></filter>
+        <clipPath id={`${id}h`}><path d={HAND} /><path d={FINGER} /></clipPath>
+        <clipPath id={`${id}t`}><path d={THUMB} /></clipPath>
+      </defs>
       {/* a bed of hay in the manger */}
       <rect x={-200} y={1240} width={1500} height={900} fill="#9A7436" />
       {Array.from({length: 90}).map((_, i) => {
@@ -515,43 +521,43 @@ const FingerGrip: React.FC<{t: number; curl: number}> = ({t, curl}) => {
       <M.Infant x={822} y={1258} s={3.2} t={t} eyes={1} lookX={0.35} lookY={-0.35} glow={0.25} />
       <g transform="translate(790 1080) scale(-1 1) rotate(-50)">
         {/* His forearm out of the swaddling + palm (behind her finger) */}
-        {cap('M 100 170 Q 94 100 86 52', 60, BABY)}
-        <ellipse cx={88} cy={30} rx={48} ry={54} fill={BABY} stroke={INK} strokeWidth={7} />
+        <path d="M 92 156 Q 88 100 82 48" stroke={INK} strokeWidth={56} fill="none" strokeLinecap="round" />
+        <path d="M 92 156 Q 88 100 82 48" stroke={BABY} strokeWidth={46} fill="none" strokeLinecap="round" />
+        <path d="M 104 150 Q 102 104 98 60" stroke={BABY_SH} strokeWidth={12} fill="none" strokeLinecap="round" opacity={0.5} filter={soft} />
+        <ellipse cx={82} cy={22} rx={38} ry={44} fill={BABY} stroke={INK} strokeWidth={6} />
         {/* the swaddling cloth folded open where His arm comes out */}
-        <path d="M 42 176 Q 68 132 102 140 Q 140 132 162 176 Q 134 196 102 190 Q 68 198 42 176 Z" fill="#F1E8D6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-        <path d="M 60 172 Q 102 156 146 172" stroke="#CDBB94" strokeWidth={6} fill="none" strokeLinecap="round" />
-        {/* her folded fingers, back of the hand, sleeve and maphorion */}
-        {cap('M 226 52 L 178 60', 40, MOM)}
-        {cap('M 220 96 L 174 102', 38, MOM)}
-        {cap('M 206 136 L 168 140', 32, MOM)}
-        <path d="M 214 -27 Q 270 -44 340 -50 L 480 -52 L 500 -38 L 500 168 Q 430 176 370 168 Q 270 160 204 152 Q 186 118 196 80 Q 204 30 214 -27 Z" fill={MOM} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <path d="M 210 150 Q 300 162 380 166 Q 440 172 500 166 L 500 130 Q 380 140 214 120 Z" fill={MOM_SH} opacity={0.5} />
-        {[[226, 0], [232, 50], [226, 94], [212, 134]].map(([kx, ky], i) => (
-          <g key={i}>
-            <path d={`M ${kx + 6} ${ky - 14} Q ${kx + 14} ${ky} ${kx + 6} ${ky + 14}`} stroke="#F4D2B0" strokeWidth={5} fill="none" opacity={0.7} strokeLinecap="round" />
-            <path d={`M ${kx + 30} ${ky} L ${kx + 190} ${ky * 0.6 + 20}`} stroke={MOM_SH} strokeWidth={3} fill="none" opacity={0.4} />
-          </g>
-        ))}
-        <path d="M 488 -128 L 900 -170 L 900 280 L 488 236 Q 470 60 488 -128 Z" fill="#1F3A6A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <path d="M 488 -128 Q 470 60 488 236" stroke="#D8A93A" strokeWidth={16} fill="none" />
-        <path d="M 530 -120 Q 514 60 530 228" stroke="#2A4A80" strokeWidth={6} fill="none" opacity={0.7} />
-        <path d="M 640 -230 L 960 -260 L 960 340 L 760 320 Q 670 60 640 -230 Z" fill="#7A1F2A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <path d="M 640 -230 Q 670 60 760 320" stroke="#D8A93A" strokeWidth={12} fill="none" />
-        <M.GoldStar x={800} y={30} r={24} />
-        {/* her thumb along the side */}
-        {cap('M 440 -40 Q 370 -86 286 -70', 36, MOM)}
-        <path d="M 300 -84 Q 288 -70 298 -58 L 318 -60 Q 312 -72 320 -84 Z" fill="#F6DED0" stroke="#B88A70" strokeWidth={2} />
-        {/* her offered index finger: slender, with a nail and two joint creases */}
-        <path d="M 222 -26 L 34 -21 C 10 -21 -2 -11 -2 0 C -2 11 10 21 34 21 L 222 26 Z" fill={MOM} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <path d="M 30 16 L 222 22" stroke={MOM_SH} strokeWidth={9} opacity={0.5} />
-        <path d="M 8 -13 Q 3 0 8 13 L 40 14 Q 46 0 40 -14 Z" fill="#F6DED0" stroke="#B88A70" strokeWidth={2.5} strokeLinejoin="round" />
-        <path d="M 14 -8 Q 26 -11 36 -8" stroke="#FFFFFF" strokeWidth={2.5} fill="none" opacity={0.7} strokeLinecap="round" />
-        {[78, 150].map((x) => <path key={x} d={`M ${x} -17 Q ${x + 5} 0 ${x} 17`} stroke={MOM_SH} strokeWidth={3.5} fill="none" opacity={0.85} />)}
-        {/* warm rim light from the lamp */}
-        <path d="M 34 -21 L 222 -26" stroke="#FFE2B0" strokeWidth={4} opacity={0.6} />
+        <path d="M 46 164 Q 66 128 94 134 Q 126 128 144 164 Q 120 182 94 177 Q 66 184 46 164 Z" fill="#F1E8D6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        {/* Mary's sleeve and maphorion */}
+        <path d="M 360 -96 L 860 -150 L 860 270 L 360 176 Q 344 40 360 -96 Z" fill="#1F3A6A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 360 -96 Q 344 40 360 176" stroke="#D8A93A" strokeWidth={14} fill="none" />
+        <path d="M 540 -200 L 920 -240 L 920 330 L 660 300 Q 570 60 540 -200 Z" fill="#7A1F2A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d="M 540 -200 Q 570 60 660 300" stroke="#D8A93A" strokeWidth={11} fill="none" />
+        <M.GoldStar x={720} y={30} r={22} />
+        {/* her hand: one smooth silhouette (back of the hand + the fingers folded under), then the offered finger */}
+        <path d={HAND} fill={MOM} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d={FINGER} fill={MOM} />
+        <path d={FINGER_EDGE} fill="none" stroke={INK} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+        {/* soft form shading, clipped to the hand: shadow on the side away from the lamp, a warm highlight along the top */}
+        <g clipPath={`url(#${id}h)`}>
+          <path d="M -20 10 L 190 16 C 170 60 160 110 210 150 L 380 110 L 380 160 L -20 160 Z" fill={MOM_SH} opacity={0.55} filter={soft} />
+          <path d="M 150 60 C 170 90 200 110 240 112" stroke={MOM_SH} strokeWidth={18} fill="none" opacity={0.35} filter={soft} />
+          <path d="M 20 -12 L 190 -16 C 250 -22 320 -24 372 -20" stroke="#F6D6B4" strokeWidth={14} fill="none" opacity={0.6} filter={soft} />
+          <ellipse cx={210} cy={30} rx={40} ry={28} fill="#F0CCA6" opacity={0.45} filter={soft} />
+          {[[152, 72], [162, 102], [184, 128]].map(([x, y], i) => <circle key={i} cx={x + 8} cy={y - 4} r={9} fill={MOM_SH} opacity={0.35} filter={soft} />)}
+        </g>
+        {/* her slim thumb along the side */}
+        <path d={THUMB} fill={MOM} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <g clipPath={`url(#${id}t)`}><path d="M 230 -32 C 270 -26 320 -22 352 -12" stroke={MOM_SH} strokeWidth={12} fill="none" opacity={0.5} filter={soft} /></g>
+        <path d="M 226 -44 C 232 -50 248 -50 252 -44 C 248 -38 232 -38 226 -44 Z" fill="#F4DCD0" opacity={0.85} />
+        {/* two faint knuckle creases in a soft skin tone (never dark ink lines) */}
+        {[72, 130].map((x) => <path key={x} d={`M ${x} -9 Q ${x + 3} 0 ${x} 9`} stroke={MOM_SH} strokeWidth={2.4} fill="none" opacity={0.45} strokeLinecap="round" />)}
+        {/* small almond nail at the fingertip */}
+        <path d="M 6 -9 C 4 -3 4 3 6 9 C 16 12 28 11 34 7 C 37 2 37 -2 34 -7 C 28 -11 16 -12 6 -9 Z" fill="#F4DCD0" stroke="#C49A82" strokeWidth={1.6} />
+        <path d="M 12 -5 Q 22 -7 30 -4" stroke="#FFFFFF" strokeWidth={2.2} fill="none" opacity={0.6} strokeLinecap="round" />
         {/* His tiny fingers closing over it, and His thumb */}
-        {babyFingers}
-        {cap(`M 130 50 Q ${154 - 8 * c} ${40 - 6 * c} ${thumbTip[0]} ${thumbTip[1]}`, 21, BABY)}
+        {[60, 76, 92, 107].map((x, i) => babyFinger(x, i))}
+        <path d={`M 114 42 Q ${130 - 6 * c} ${34 - 4 * c} ${thumbTip[0]} ${thumbTip[1]}`} stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" />
+        <path d={`M 114 42 Q ${130 - 6 * c} ${34 - 4 * c} ${thumbTip[0]} ${thumbTip[1]}`} stroke={BABY} strokeWidth={16} fill="none" strokeLinecap="round" />
       </g>
     </g>
   );
