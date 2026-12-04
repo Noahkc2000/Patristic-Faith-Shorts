@@ -1,20 +1,32 @@
 # THE CHANNEL THUMBNAIL STANDARD (owner, 2026-12-04: "an engaging thumbnail which I want every time I ask for a thumbnail")
-Whenever the owner asks for a thumbnail, make it THIS way. Model: `src/manger/MangerThumb.tsx` (composition `MangerThumb`),
+Whenever the owner asks for a thumbnail, make it THIS way. Model: `src/manger/MangerThumb2.tsx` (composition `MangerThumb2`; v1 `MangerThumb` kept for comparison),
 built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbText`, `ThumbVignette`, `ThumbMark`).
 
+## 0. What research says (checked 2026-12-04; the owner asked "do big channels use text?")
+- SHORTS: the thumbnail is NOT shown in the swipe feed (most Shorts views) — there FRAME 1 is the thumbnail, so the opening
+  image matters most. The custom thumbnail shows in the channel grid, search and subscriptions (YouTube Partner Program
+  creators, set in YouTube Studio on a computer). YouTube's Test & Compare A/B tool doesn't cover Shorts.
+- TEXT: big channels use little or none (MrBeast: rarely, a few words). vidIQ's 2026 study of ~500 breakout thumbnails: most
+  use 3 words or fewer; 140 had none; the common winner is a short bold hook beside a face. Evidence is correlational/vendor
+  data, so the rule is: AT MOST 3 WORDS, and the PICTURE must carry the curiosity on its own (test: cover the words — is it
+  still intriguing?).
+- A question the viewer can't decode without the title ("WHO HELD THE STARS?") is weaker than a 2-word PARADOX the picture
+  proves ("NEWBORN. / ALMIGHTY?" over a baby's hand under a galaxy).
+
 ## 1. The idea: the video's paradox or stakes in ONE image
-- One picture that shows the surprising tension of the video at a glance (a newborn under the whole universe with gold threads
-  running from Him to the stars; a crusader over a cross shield with Hagia Sophia burning). Use the video's own characters,
+- One picture that shows the surprising tension of the video at a glance (a newborn's tiny raised hand with a whole galaxy resting
+  just above the palm; a crusader over a cross shield with Hagia Sophia burning). Use the video's own characters,
   sets and colour script so the thumbnail matches the video (and ideally frame 1).
 - ONE big face, lit warm by ONE light, eyes to the viewer. The face is what stops the scroll: at feed size (~180 px wide)
   the face must still read (aim for a face ≥ 1/4 of the frame width; frame close, let props run off the edges like a close-up).
 - Strong value contrast: a bright, warm subject against a dark background. No glow wash over the face.
 
 ## 2. The words: an honest question that ADDS to the title
-- 2 short lines, max ~4 words: a white lead-in (112 px) + the KEY word huge in caption yellow #FFD93B (≈230 px), Montserrat
+- 1–3 words on 2 short lines (a 2-word paradox is best): a white lead-in (112–124 px) + the KEY word huge in caption yellow
+  #FFD93B (≈150–230 px, as big as fits inside x 30–1050), Montserrat
   ExtraBold caps, thick black outline, in the top third (y ≈ 230–620) — never over a face.
 - It adds a new angle to the title, never repeats it (title: "If Jesus Was God, Who Ran the Universe When He Was a Baby?" →
-  thumbnail: "WHO HELD THE / STARS?"). Honest: the video must answer it. No clickbait, arrows, red circles or shock faces.
+  thumbnail v2: "NEWBORN. / ALMIGHTY?" — v1 "WHO HELD THE / STARS?" was too long and too cryptic). Honest: the video must answer it. No clickbait, arrows, red circles or shock faces.
 
 ## 3. Channel marks and reverence
 - The small gold three-bar cross top-left (`ThumbMark`, automatic in `ThumbFrame`).
@@ -28,4 +40,5 @@ built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbTex
 2. Feed-size check: scale to 180 px wide — can you read the words and see the face? If not, frame closer / fewer words.
 3. Full-size face crop: expression right for the moment (see 3).
 4. Real-world logic: things sit where they should (baby IN the manger, nothing floating, nothing cut off awkwardly).
-5. Save as `<topic>_thumbnail.png` in the project root, send with SendUserFile, commit the code.
+5. Word test: cover the text — does the picture alone make you curious? Then count the words (≤ 3).
+6. Save as `<topic>_thumbnail.png` in the project root, send with SendUserFile, commit the code.

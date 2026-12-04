@@ -29,6 +29,7 @@ import {BeardLayerTest} from './BeardLayerTest';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {MangerTest} from './manger/MangerTest';
 import {MangerThumb} from './manger/MangerThumb';
+import {MangerThumb2} from './manger/MangerThumb2';
 import {MangerVideo, mangerDuration} from './manger/MangerVideo';
 import {Iota3DVideo, iota3dDuration} from './iota3d/Iota3DVideo';
 import {PoseSheet} from './moral/PoseSheet';
@@ -74,6 +75,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="IconTextures" component={IconTextures} durationInFrames={4} fps={FPS} width={600} height={800} />
     <Composition id="OneLetter3D" component={Iota3DVideo} durationInFrames={iota3dDuration} fps={FPS} width={W} height={H} />
     <Composition id="MangerThumb" component={MangerThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="MangerThumb2" component={MangerThumb2} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Manger" component={MangerVideo} durationInFrames={mangerDuration} fps={FPS} width={W} height={H} />
     <Composition id="MangerTest" component={MangerTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{part: 0}} />
     <Composition id="Sack1204" component={SackVideo} durationInFrames={sackDuration} fps={FPS} width={W} height={H} />

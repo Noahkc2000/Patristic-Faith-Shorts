@@ -5,7 +5,7 @@ import {CharacterStyleContext} from '../characters/Person';
 
 /* THE CHANNEL THUMBNAIL KIT — use for EVERY thumbnail (owner 2026-12-04: "an engaging thumbnail which I want every time").
    Recipe: .claude/skills/apostolic-shorts/references/THUMBNAILS.md. Pieces:
-   <ThumbFrame text={<ThumbText lead="WHO HELD THE" keyWord="STARS?" />}> …picture… </ThumbFrame>
+   <ThumbFrame text={<ThumbText lead="NEWBORN." keyWord="ALMIGHTY?" />}> …picture… (≤ 3 words) </ThumbFrame>
    - ThumbFrame: 1080x1920, storybook character style, the gold three-bar cross mark top-left, picture then text on top.
    - ThumbText: 2 short lines in Montserrat ExtraBold caps with a thick black outline — lead-in white, the KEY word huge in
      caption yellow #FFD93B — in the top third (y ≈ 230–620), so faces sit below it.
