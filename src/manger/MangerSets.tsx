@@ -91,11 +91,12 @@ export const GoldStar: React.FC<{x: number; y: number; r: number; o?: number}> =
 };
 /* ===================================== THE INFANT CHRIST (swaddled) ===================================== */
 type InfantProps = {x: number; y: number; s?: number; rot?: number; t: number; eyes?: number /* 1 open … 0 closed */; lookX?: number; lookY?: number;
-  hand?: number /* 0 tucked … 1 out of the swaddling */; grip?: number /* 0 open … 1 curled */; glow?: number; seed?: number};
+  hand?: number /* 0 tucked … 1 out of the swaddling */; grip?: number /* 0 open … 1 curled */; glow?: number; seed?: number;
+  wide?: number /* 0 … 1: softly raised brows + wide-open eyes (innocent wonder, e.g. thumbnails) */};
 /** The newborn Christ wrapped in swaddling bands as in the Nativity icon: head to the left, cream linen with crossed bands,
     a soft hood of cloth behind the head, dark hair. Breathes, blinks; one tiny hand can come out (`hand`) and curl (`grip`).
     `glow` = a broad warm bloom behind the WHOLE bundle (never a ring at the head). */
-export const Infant: React.FC<InfantProps> = ({x, y, s = 1, rot = 0, t, eyes = 1, lookX = 0, lookY = 0, hand = 0, grip = 0, glow = 0, seed = 3}) => {
+export const Infant: React.FC<InfantProps> = ({x, y, s = 1, rot = 0, t, eyes = 1, lookX = 0, lookY = 0, hand = 0, grip = 0, glow = 0, seed = 3, wide = 0}) => {
   const id = uidOf();
   const br = 1 + 0.014 * Math.sin((t + seed) * 2 * Math.PI / 2.2); // a baby breathes faster than an adult
   const period = 3.4 + (seed % 3) * 0.5;
@@ -147,15 +148,16 @@ export const Infant: React.FC<InfantProps> = ({x, y, s = 1, rot = 0, t, eyes = 1
         <path d="M -8 -36 Q -2 -28 6 -36" fill="none" stroke="#3A2416" strokeWidth={5} strokeLinecap="round" />
         <circle cx={-26} cy={14} r={10} fill="#EE9C88" opacity={0.35} />
         <circle cx={26} cy={14} r={10} fill="#EE9C88" opacity={0.35} />
-        <path d="M -24 -16 Q -17 -20 -10 -17" fill="none" stroke="#9A6A46" strokeWidth={2.6} strokeLinecap="round" />
-        <path d="M 10 -17 Q 17 -20 24 -16" fill="none" stroke="#9A6A46" strokeWidth={2.6} strokeLinecap="round" />
+        <path d={`M -24 ${-16 - 4 * wide} Q -17 ${-21 - 5 * wide} -10 ${-18 - 3 * wide}`} fill="none" stroke="#9A6A46" strokeWidth={2.6} strokeLinecap="round" />
+        <path d={`M 10 ${-18 - 3 * wide} Q 17 ${-21 - 5 * wide} 24 ${-16 - 4 * wide}`} fill="none" stroke="#9A6A46" strokeWidth={2.6} strokeLinecap="round" />
         {[-17, 17].map((ex) => (
           <g key={ex}>
             {open > 0.15 ? (
               <g>
-                <ellipse cx={ex + lookX * 2.5} cy={-2 + lookY * 2} rx={7.2} ry={8.8 * open} fill="#2A1A12" />
+                <ellipse cx={ex + lookX * 2.5} cy={-2 + lookY * 2} rx={7.2 + 0.6 * wide} ry={(8.8 + 1.2 * wide) * open} fill="#2A1A12" />
                 <circle cx={ex + 2 + lookX * 2.5} cy={-4.5 + lookY * 2} r={2.6 * open} fill="#fff" />
-                <path d={`M ${ex - 8} ${-7 + (1 - open) * 6} Q ${ex} ${-11 + (1 - open) * 8} ${ex + 8} ${-7 + (1 - open) * 6}`} fill="none" stroke={INK} strokeWidth={2.2} strokeLinecap="round" />
+                {wide < 0.5 && <path d={`M ${ex - 8} ${-7 + (1 - open) * 6} Q ${ex} ${-11 + (1 - open) * 8} ${ex + 8} ${-7 + (1 - open) * 6}`} fill="none" stroke={INK} strokeWidth={2.2} strokeLinecap="round" />}
+                {wide >= 0.5 && <path d={`M ${ex - 8} -9 Q ${ex} -14 ${ex + 8} -9`} fill="none" stroke={INK} strokeWidth={2} strokeLinecap="round" opacity={0.8} />}
               </g>
             ) : (
               <path d={`M ${ex - 7} -1 Q ${ex} 4 ${ex + 7} -1`} fill="none" stroke={INK} strokeWidth={2.6} strokeLinecap="round" />

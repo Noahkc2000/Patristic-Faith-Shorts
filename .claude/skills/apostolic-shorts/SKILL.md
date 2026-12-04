@@ -195,6 +195,7 @@ Automated QA on EVERY render: `python3 tools/qa_audio.py final.mp4` · `python3 
 · 2 fps contact sheet · full-size face/hand crops · real-world logic check (LESSONS) · section-11 Orthodox rules (CLAUDE.md).
 
 ## 8. Thumbnail and posting
+**Every thumbnail: follow `references/THUMBNAILS.md` (the owner's standard, 2026-12-04) with `src/components/ThumbKit.tsx`; model `src/manger/MangerThumb.tsx`.**
 Signature thumbnail (`src/moral/MoralThumb.tsx`): dark background, ONE warm light (a lamp) lighting ONE big face (monk/saint/
 Christ) looking at the viewer, an honest question in Montserrat ExtraBold caps — lead-in white, KEY word huge in `#FFD93B` —
 small gold three-bar cross top-left; no arrows, red circles, shock faces; warm glow behind the face, neutral dark vignette; check
