@@ -30,3 +30,6 @@ blender/renders/
 public/sets/
 engine/out/
 voiceover/incoming/
+
+# sound-effects library (downloaded by tools/get_sfx_library.sh; not re-shared)
+public/sfx_lib/

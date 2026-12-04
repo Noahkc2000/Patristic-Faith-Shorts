@@ -133,7 +133,7 @@ with growing gold → resurrection/resolution warm gold, white, dawn, bloom.
 ## 9. Captions — see the caption note at the top of this section.
 
 ## 10. Audio
-**No music by default** (only if the owner asks for it in a specific video). Continuous room tone/ambience matched to each space
+**SFX LIBRARY (2026-12-03): run `bash tools/get_sfx_library.sh` first (3,816 real FilmCow recordings → public/sfx_lib/, not committed); pick sounds via docs/SFX_LIBRARY.md (channel picks table + gaps: horses, crowds, bells, fire, thunder, wind, sea). Prefer these real recordings over code-generated sounds.** **No music by default** (only if the owner asks for it in a specific video). Continuous room tone/ambience matched to each space
 under the whole video, crossfaded 300–500 ms at scene changes — never digital silence. Sound effects only for VISIBLE actions,
 about 8–12 per minute, 10–14 dB under the VO, high-passed at 120–150 Hz, gentle above ~9 kHz, ducked a further 4–6 dB under speech,
 10–30 ms fades on every clip, one shared reverb per space. No generic hits/booms/risers/whooshes on cuts. VO: light 2:1 compression,

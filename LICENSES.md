@@ -18,3 +18,6 @@ Notes
 - BlenderMCP / "MCP for Blender" add-on + server (github.com/ahujasid/blender-mcp, MIT) — a tool, downloaded to
   `tools/blender-mcp/addon.py` on the owner's PC by `setup/setup_windows.ps1`; not shipped in videos.
 - Lookdev benchmark text (IC XC NI KA on the Gospel cover and prosphora seal) uses DejaVu Serif Bold (free licence, Bitstream Vera derivative).
+
+## Sound effects
+- FilmCow Recorded Sounds (https://filmcow.itch.io/filmcow-sfx) — royalty-free for personal and commercial projects, no credit required (not for national-government, law-enforcement or hate-group projects). Downloaded on demand by tools/get_sfx_library.sh; raw files not committed to this public repo.
