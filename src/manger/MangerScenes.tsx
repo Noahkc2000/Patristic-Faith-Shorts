@@ -560,7 +560,7 @@ export const S8b: React.FC<ShotProps> = ({t, T}) => {
   const curl = eio(p01(t, T.holding2 - 0.05, T.holding2 + 0.6));
   const id = uidOf();
   return (
-    <Cam t={t} keys={[{t: T.were, x: 520, y: 1080, z: 1.04}, {t: T.finger, x: 530, y: 1080, z: 1.11, ease: 'sine'}, {t: T.loop, x: 534, y: 1078, z: 1.13, ease: 'sine'}]}>
+    <Cam t={t} keys={[{t: T.were, x: 520, y: 1010, z: 1.04}, {t: T.finger, x: 530, y: 1006, z: 1.11, ease: 'sine'}, {t: T.loop, x: 534, y: 1004, z: 1.13, ease: 'sine'}]}>
       <defs><filter id={`${id}b`} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={16} /></filter></defs>
       <g filter={`url(#${id}b)`}>
         <CaveInterior t={t} glow={0.7} lamp={false} />
