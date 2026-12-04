@@ -14,44 +14,46 @@ const t = 1.3;
 const SKY = M.makeStars('thm2', 300, -40, 0, 1160, 1500);
 const SKIN = '#EDC29C', SHADE = '#D9A985', INK = '#1B1611';
 
-/* a small, soft baby arm + open hand, palm toward the viewer. Outline-then-fill so no ink lines run inside the hand. */
+/* a NEWBORN's arm + hand, sized to His head (head ≈ 210 px tall → hand ≈ 0.45 of that, forearm ≈ 0.5): short, chubby
+   forearm with a soft wrist crease, a broad little palm, short tapering fingers splayed a little as babies do when they
+   reach, a short thumb. Outline-then-fill so no ink lines run inside; one blurred shadow tone, a soft highlight. */
 const RaisedHand: React.FC = () => {
   const fingers = [
-    {x: -19, a: -24, l: 32}, {x: -6, a: -8, l: 38}, {x: 7, a: 7, l: 36}, {x: 19, a: 23, l: 29},
+    {x: -15, a: -20, l: 19}, {x: -5, a: -7, l: 23}, {x: 5, a: 5, l: 22}, {x: 14, a: 17, l: 18},
   ];
+  const arm = 'M -24 128 Q -28 70 -19 18 L 19 18 Q 30 70 26 128 Z';
   const parts = (stroke: boolean) => (
-    <g fill={stroke ? INK : SKIN} stroke={stroke ? INK : 'none'} strokeWidth={stroke ? 10 : 0} strokeLinejoin="round">
-      {/* forearm (chubby, tapering to the wrist) */}
-      <path d="M -38 184 Q -44 110 -20 24 L 20 24 Q 38 110 40 184 Z" />
-      <ellipse cx={0} cy={8} rx={32} ry={30} />
+    <g fill={stroke ? INK : SKIN} stroke={stroke ? INK : 'none'} strokeWidth={stroke ? 8 : 0} strokeLinejoin="round">
+      <path d={arm} />
+      {/* soft roll at the wrist (baby fat) */}
+      <ellipse cx={0} cy={24} rx={22} ry={9} />
+      <ellipse cx={0} cy={0} rx={25} ry={23} />
       {fingers.map((f, i) => (
-        <rect key={i} x={f.x - 6.5} y={-12 - f.l} width={13} height={f.l + 14} rx={6.5} transform={`rotate(${f.a} ${f.x} -4)`} />
+        <rect key={i} x={f.x - 6} y={-14 - f.l} width={12} height={f.l + 12} rx={6} transform={`rotate(${f.a} ${f.x} -6)`} />
       ))}
-      {/* thumb out to the side */}
-      <rect x={-54} y={-2} width={34} height={16} rx={8} transform="rotate(-42 -24 8)" />
+      <rect x={-38} y={-2} width={22} height={13} rx={6.5} transform="rotate(-40 -20 5)" />
     </g>
   );
   return (
     <g>
       <defs>
-        <clipPath id="rhc"><path d="M -38 184 Q -44 110 -20 24 L 20 24 Q 38 110 40 184 Z" /><ellipse cx={0} cy={8} rx={32} ry={30} /></clipPath>
-        <filter id="rhb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={6} /></filter>
+        <clipPath id="rhc"><path d={arm} /><ellipse cx={0} cy={0} rx={25} ry={23} /><ellipse cx={0} cy={24} rx={22} ry={9} /></clipPath>
+        <filter id="rhb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={4} /></filter>
       </defs>
       {parts(true)}
       {parts(false)}
-      {/* one soft shadow tone: the side away from the galaxy light + the wrist crease (blurred, clipped — no ink) */}
       <g clipPath="url(#rhc)" filter="url(#rhb)" opacity={0.75}>
-        <path d="M 14 40 Q 34 110 34 184 L 60 184 L 60 30 Z" fill={SHADE} />
-        <ellipse cx={0} cy={44} rx={26} ry={5} fill={SHADE} />
+        <path d="M 10 10 Q 24 70 22 130 L 40 130 L 40 0 Z" fill={SHADE} />
+        <ellipse cx={0} cy={33} rx={20} ry={3.5} fill={SHADE} />
+        <ellipse cx={4} cy={6} rx={10} ry={8} fill={SHADE} opacity={0.5} />
       </g>
-      {/* warm highlight on the fingertips from the galaxy just above */}
-      <g filter="url(#rhb)" opacity={0.55}>
-        {fingers.map((f, i) => <circle key={i} cx={f.x + Math.sin(f.a * Math.PI / 180) * f.l} cy={-6 - f.l} r={7} fill="#FFF4DC" />)}
+      <g filter="url(#rhb)" opacity={0.5}>
+        {fingers.map((f, i) => <circle key={i} cx={f.x + Math.sin(f.a * Math.PI / 180) * f.l} cy={-8 - f.l} r={5} fill="#FFF4DC" />)}
       </g>
-      {/* linen swaddle cuff around the forearm */}
-      <path d="M -50 160 Q -4 140 50 156 Q 56 178 62 196 Q 0 200 -56 196 Q -52 178 -50 160 Z" fill="#F3EAD6" />
-      <path d="M -82 228 Q -58 200 -50 160 Q -4 140 50 156 Q 64 196 92 226" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M -46 186 Q 0 170 56 186" fill="none" stroke="#CDBB94" strokeWidth={6} strokeLinecap="round" />
+      {/* the swaddling band the little arm has worked free of */}
+      <path d="M -38 96 Q -2 84 36 94 Q 42 120 48 136 Q 0 128 -46 136 Q -40 118 -38 96 Z" fill="#F3EAD6" />
+      <path d="M -58 132 Q -42 118 -38 96 Q -2 84 36 94 Q 44 116 58 130" fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M -34 112 Q 0 102 40 112" fill="none" stroke="#CDBB94" strokeWidth={4} strokeLinecap="round" />
     </g>
   );
 };
@@ -165,7 +167,7 @@ export const MangerThumb2: React.FC = () => (
     <MangerFront />
     <M.Galaxy x={560} y={830} r={220} t={0} rot={30} />
     <M.Galaxy x={560} y={830} r={220} t={0} rot={30} />
-    <g transform="translate(500 1040) rotate(6) scale(1.12)"><RaisedHand /></g>
+    <g transform="translate(468 1104) rotate(9) scale(1.12)"><RaisedHand /></g>
     <ThumbVignette cy={0.6} k={0.6} />
   </ThumbFrame>
 );
