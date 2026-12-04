@@ -8,3 +8,4 @@ Fill the first columns when the video ships; ask the owner for the numbers 2–3
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-12 | One Letter (Nicaea) | H2 tiny cause → huge effect | S11 contrast pair (Arius vs Nicaea) | E3 quiet revelation | live line diagram · 3D church sets · split SAME/SIMILAR | – | – | – | – |
 | 2026-12 | 1204 Sack (planned) | H1 twist-ender | S2 rise–fall–redemption | E1 loop line | dutch chaos shots · smash cut 1204→2004 · match-cut loop to the cross | – | – | – | – |
+| 2026-12 | Manger (Who ran the universe?) | H3 question hook (the title question) | S5 question → authority → answer | E1 loop (cave wide = frame 1) | cosmic zoom-out (cave → Earth → solar system → galaxy) · 1700 count-up · star that wanders and returns · finger-grip ECU payoff · FilmCow SFX | – | – | – | – |
