@@ -1,6 +1,6 @@
 ---
 name: apostolic-shorts
-description: Make, fix or post a YouTube Short for the owner's Orthodox channel (Apostolic / Patristic Faith Animated) — code-drawn Remotion animation of saints, Church Fathers, Bible stories and arguments for God. Use for ANY new video, any change to an existing one (scenes, characters, faces, gestures, backgrounds, captions, audio, voice), thumbnails, and titles/descriptions. Holds the channel's acting, gesture, head-angle and background references plus every lesson learned so far.
+description: Make, fix or post a YouTube Short for the owner's Christian channel (Apostolic / Patristic Faith Animated; for every Christian, Orthodox in substance) — code-drawn Remotion animation of Bible mysteries, church history, hard and controversial questions, moral issues, saints and arguments for God. Use for ANY new video, any change to an existing one (scenes, characters, faces, gestures, backgrounds, captions, audio, voice), thumbnails, and titles/descriptions. Holds the channel's acting, gesture, head-angle and background references plus every lesson learned so far.
 ---
 
 # Apostolic Faith Animated — how to make a video
@@ -8,6 +8,11 @@ description: Make, fix or post a YouTube Short for the owner's Orthodox channel 
 The owner is a beginner: explain in plain, simple sentences. CLAUDE.md (repo root) is the full rulebook; this skill is the
 organised working method. If they conflict, the newest dated rule in CLAUDE.md wins. **One rule above all: every expression,
 gesture, angle and background choice must be justified by the script at that moment.**
+
+**NEW NORMAL (owner, 2026-12-05): read `docs/CHANNEL_DIRECTION.md` before any idea, script, title or thumbnail — the channel
+is for ALL Christians and never presents itself as Orthodox (wording table), Scripture on screen in every video, controversial and
+political questions answered from Scripture, and HIDDEN ENDINGS (payoff = last line, no wrap-up, no fade, unresolved score, loop).
+Idea bank: `docs/VIDEO_IDEAS.md`.**
 
 Files in this skill (open them when the step needs them):
 - **`references/ENGAGEMENT_TOOLBOX.md` — the MENU of engagement/retention methods (12 hooks, 12 structures, endings, script

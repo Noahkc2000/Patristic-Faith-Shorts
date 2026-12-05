@@ -14,8 +14,15 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   its finished work to `main` (pull --rebase first) so the other account sees it; if a session started on a `claude/...` branch,
 #   merge it into main and push main. Never leave rules, lessons or video code only on a side branch.
 
-# ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked, and the
-#   possible broader-audience direction (Protestants/Catholics; NOT decided). Read it for any strategy or direction question.
+# ★★ CHANNEL DIRECTION — "FOR EVERY CHRISTIAN" (owner, 2026-12-05) — THE NEW NORMAL, read `docs/CHANNEL_DIRECTION.md` before
+#   EVERY idea/script/title/thumbnail. The channel is for ALL Christians (Protestant, Catholic, Orthodox) and never presents itself
+#   as Orthodox: no topics about the Orthodox Church/liturgy/Orthodox audience; no "in the Orthodox Church we…"; "in the 300s, a
+#   bishop named Arius…" wording; Scripture on screen in every video; Church Fathers as witnesses, not the answer to everything;
+#   controversial, denominational and political questions WANTED, answered from Scripture + early history (Orthodox in substance,
+#   never labelled), fair to every side. HIDDEN ENDINGS (crucial): payoff = last line, no wrap-up words/recap/fade/held tableau,
+#   unresolved score, loop into frame 1 (§5 there). Church/bishops shown on screen stay Orthodox (owner's choice). Idea bank:
+#   `docs/VIDEO_IDEAS.md` (50 ideas). This WINS over older rules below where they conflict.
+# ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked.
 
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
 #   `.claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md` (menu of methods + evidence) and ENGAGEMENT_PLAYBOOK.md
@@ -90,7 +97,8 @@ phrase, 2–4 emphasis words per video, never on faces, safe zone (not in bottom
 - The speaker stays on screen while their words play; cut-aways return within 2 s; never pan a speaker out mid-quote.
 - Hook (first 1.5 s): the most striking image, motion + sound on frame 1; frame 1 works as the feed thumbnail. Never a calm wide opener.
 - Big action: anticipation → impact (shake + flash or smash to black + SFX) → 4–8 frames slow-mo → reaction.
-- Ending: strong held image 1–1.5 s with sound, no dead air; show the payoff; prefer loops into frame 1.
+- Ending (UPDATED 2026-12-05 — HIDDEN ENDING, docs/CHANNEL_DIRECTION.md §5): the payoff is the LAST line; cut 0.3–0.6 s after it
+  with the camera still moving; no held tableau, no fade, no wrap-up words; loop into frame 1. Never dead air.
 - Callbacks use a new angle/framing; never reuse an identical shot.
 
 ## 4. Transitions — plain crossfades are BANNED (except deliberate dream/memory)
@@ -146,7 +154,7 @@ with growing gold → resurrection/resolution warm gold, white, dawn, bloom.
 under the whole video, crossfaded 300–500 ms at scene changes — never digital silence. Sound effects only for VISIBLE actions,
 about 8–12 per minute, 10–14 dB under the VO, high-passed at 120–150 Hz, gentle above ~9 kHz, ducked a further 4–6 dB under speech,
 10–30 ms fades on every clip, one shared reverb per space. No generic hits/booms/risers/whooshes on cuts. VO: light 2:1 compression,
-mild de-ess. Audio fades out naturally (~1.5 s) BEFORE the last frame. −14 LUFS, TP ≤ −1 dBTP. Pipeline: `tools/sfx_<name>.py` →
+mild de-ess. Audio runs to the last frame with a 0.25 s micro-fade (HIDDEN ENDING 2026-12-05; was a ~1.5 s fade). −14 LUFS, TP ≤ −1 dBTP. Pipeline: `tools/sfx_<name>.py` →
 `tools/mix_moral2.py` (level rules) → `tools/master_moral2.sh` (master + `tools/qa_audio.py`).
 
 ## 11. Orthodox visual rules
@@ -162,7 +170,8 @@ mild de-ess. Audio fades out naturally (~1.5 s) BEFORE the last frame. −14 LUF
 - Orthodox churches: Byzantine/onion domes and a THREE-BAR cross; never Western steeples/chapels.
 - Present-day Church scenes: modern parishioners, proper vestments, icons, candles, bells. Pascha: midnight procession, Paschal
   vestments, flame passed candle to candle, "Christ is risen!" → "Truly He is risen!"
-- OT wording follows the Septuagint; sea creatures may be an awe-inspiring ketos.
+- OT visuals follow the Septuagint (sea creatures may be an awe-inspiring ketos). NARRATION quotes the OT wording most viewers know;
+  a Septuagint difference may be the topic, explained (2026-12-05, CHANNEL_DIRECTION.md §3).
 - No slapstick on holy figures; light comedy on animals/props only, never in a solemn beat.
 - Never depict graphic violence, violence against children, slavery imagery of people, or degrading imagery: show ideas symbolically.
 
@@ -507,6 +516,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-05] THUMBNAIL v3/v4 (owner): (1) MAKE THE HOLY FIGURE RECOGNISABLE — zoom out enough to show what identifies them (the Christ Child lying IN a carved stone manger with hay, the ox and donkey beside Him), not a close-up of an anonymous baby. (2) BODY PARTS SIZED TO THE PERSON — a newborn's hand is about 0.45 of His head height and the forearm about 0.5: short, chubby, a soft wrist roll, broad palm, short tapering fingers splayed a little when reaching, the arm coming free of the swaddling near the chest. Never adult-length limbs on a baby. Model: `RaisedHand` in src/manger/MangerThumb2.tsx.
 * [2026-12-05] STORY SCORE — THE NEW STANDARD (owner 2026-12-05, testing it "for a while"; supersedes "no music by default"): every new video gets a soft piano + strings cinematic score COMPOSED TO ITS VOICEOVER with ElevenLabs Music — curious hook → building → a soft swell on the key line → tender resolution (owner picked "number 2" of the manger music test; reference: afa-sfx-private/music/manger_score_piano_strings_30s.mp3). `python3 tools/make_score.py NAME --peak "key line" --mood wonder|tension|sorrow|triumph|peace` → pick a variant → `python3 tools/add_score.py premix.wav voice.mp3 score.mp3 out.wav --prefix NAME` (score 20 dB under the voice, ducked 4 dB more under speech, HPF 150 Hz, LPF 8 kHz, 1.5 s fades) → master → `SCORE=1 python3 tools/qa_audio.py final.mp4 NAME`. Effects rules stay the same. Music is chosen for ENGAGEMENT, not an Orthodox-only sound (broad Christian audience, docs/CHANNEL_OVERVIEW.md). Keep the chosen score in afa-sfx-private/music/.
 * [2026-12-05] NARRATOR VOICE = MARCUS FOR ALL VIDEOS FROM NOW ON (owner wanted a more unique storytelling voice than Mark – Natural Conversations, the library's most-cloned voice): `C9fbwSpEaejywLWx722Z` "Marcus – Classic Audiobook Narrator" on **Eleven v4**, saved to the owner's account as "Marcus - AFA Narrator". Owner did NOT like Jon (Warm & Grounded Storyteller). For a voice nobody else has later: Voice Design (API key now has Voice Generation + Voices Write) — several descriptions, audition over the story score.
+* [2026-12-05] NEW DIRECTION "FOR EVERY CHRISTIAN" + HIDDEN ENDINGS (owner: "this is the new normal"): see docs/CHANNEL_DIRECTION.md (wording table, topic mix, political guardrails, hidden-ending checklist) and docs/VIDEO_IDEAS.md. Tools changed to match: make_score.py composes an UNRESOLVED last section by default (`--ending resolve` = old tender resolution); add_score.py `--end-fade 0.25 --start-fade 0.3`; mix_moral2.py `END_FADE=0.25`. Open questions for the owner (don't change until he decides): three-bar cross channel mark → plain cross; the narrator monk on screen; plain Greek cross on Byzantine domes; channel name.
 * [YYYY-MM-DD] [the rule]
 
 

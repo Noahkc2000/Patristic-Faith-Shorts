@@ -2,6 +2,7 @@
 
 Purpose: keep videos varied and learn what works for THIS channel (ENGAGEMENT_TOOLBOX.md §6).
 Fill the first columns when the video ships; ask the owner for the numbers 2–3 days after upload
+(From 2026-12-05 also note in 'Lesson' whether the HIDDEN ENDING held: did the retention graph drop before the last 3 s?)
 (YouTube Studio → the Short → Analytics: "Viewed (vs. swiped away)", average percentage viewed, retention graph).
 
 | Date | Video | Hook type (H#) | Structure (S#) | Ending (E#) | 3 signature visual devices | Viewed vs swiped | Avg % viewed | Biggest drop (time · what was on screen) | Lesson / try next |

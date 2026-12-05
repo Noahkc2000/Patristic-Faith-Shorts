@@ -69,13 +69,13 @@ L10 **Rewatches count** [D]. Shorts replay automatically and replays count, so a
 | H2 | Tiny cause, huge effect | small thing → giant consequence | doctrine, councils, words | the link is shaky | "One letter almost changed who Jesus is." |
 | H3 | Stakes question | the deepest question, plainly | apologetics, Christology | the video doesn't answer it clearly | "Was Christ created?" |
 | H4 | In medias res | start mid-action, explain later | Bible stories, martyr stories | the action needs context to read | "The sailors threw him into the storm." |
-| H5 | You already do it | ties a daily practice to a hidden story | liturgy, prayers, feasts, the Creed | the viewer isn't Christian (then H3/H7) | "You say this word every Sunday. It cost a man five exiles." |
+| H5 | You already do it | ties a daily practice to a hidden story (practices ALL Christians share: the Lord's Prayer, Christmas, Sunday, communion, baptism — not Orthodox-only customs, 2026-12-05) | prayers, feasts, the Creed | the viewer isn't Christian (then H3/H7) | "You say this word every Sunday. It cost a man five exiles." |
 | H6 | Myth vs truth | a common belief, then "here's what happened" | misconceptions, history myths | it sounds like mockery of others | "Constantine didn't choose the Bible. Here's what Nicaea actually did." |
 | H7 | Impossible choice | a person faces two costly options | saints, confessors, martyrs | the choice is unclear | "Sign one word, or lose everything." |
 | H8 | Skeptic's challenge | the strongest objection, said fairly | arguments for God | it's a strawman | "If there's no God, who decides what's evil?" |
 | H9 | Shocking number/detail | one concrete, true, surprising specific | history, Scripture details | the number needs context | "Eight hundred years. That's how long one apology took." |
 | H10 | Object mystery | an object on screen + "this changed everything" | icons, relics, artefacts | the object isn't visually striking | "This piece of bread has a seal. Here's why." |
-| H11 | Direct address | the narrator monk looks up from his book at you | reflective/invitation videos | the topic needs action to hook | "Have you ever wondered why we face east?" |
+| H11 | Direct address | the narrator looks up from his book at you (the monk host is under review — CHANNEL_DIRECTION.md §7) | reflective/invitation videos | the topic needs action to hook | "Have you ever wondered why we face east?" |
 | H12 | Contradiction | two true things that seem impossible together | theology (God became man), paradoxes | it becomes abstract | "The One who made the stars learned to walk." |
 Rules: the hook is ≤ 12–15 words, a picture is in it, and the video delivers on it [D]. Write 3, pick 1, say why.
 
@@ -113,7 +113,15 @@ Rules: the hook is ≤ 12–15 words, a picture is in it, and the video delivers
 - **Plain language** [D] — top Shorts read at a very low reading level; short words, short sentences, one idea each.
 - **Rhythm** [C] — vary sentence length; a one-line paragraph or a "…" pause right before a reveal.
 
-### 2D. Endings (pick ONE)
+### 2D. Endings (pick ONE) — and ALWAYS make it a HIDDEN ending (owner 2026-12-05, "crucial")
+Every ending type below is delivered as a hidden ending (full checklist: docs/CHANNEL_DIRECTION.md §5): the payoff IS the last
+line, no wrap-up words ("So…", "In the end…", "That's why…", "Remember…"), no recap/moral, no slow-down, no held tableau, no
+fade, unresolved score, camera still moving, loop into frame 1. Best shape: SECOND TWIST — answer the hook at 60–75% (it sounds
+like it could end), open a bigger turn, land it on the final words. E5 (invitation) and E4 (comment question) only if they are
+ONE short line that is itself surprising; otherwise use them in the pinned comment instead.
+Research note [D] (2026-12-05): creator guides agree that spoken outros, end cards and "follow for more" give viewers a reason
+to swipe and break the loop; endings that run straight into the opening keep them. Claims that loops push retention above
+100% are creator-reported, not confirmed by YouTube — judge by the owner's own retention graphs.
 | # | Ending | Use when |
 |---|---|---|
 | E1 | Loop line — last words flow into the first | a strong first line exists (best for replays, L10) |
@@ -228,7 +236,7 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
 - **Value contrast for focus** [R/C]: the subject is the lightest or darkest thing against its surroundings.
 - **Warm = hope/holiness, cold = threat/sin** [C] (CLAUDE.md §8), skin hue protected.
 
-### 3K. Sound with picture (no music by default)
+### 3K. Sound with picture (plus the quiet STORY SCORE, 2026-12-05 — its last section is UNRESOLVED for the hidden ending)
 - **A visible-action sound on frame 1** [D].
 - **Hit sync** [C]: the sound lands on the frame the action lands.
 - **Near-silence before a reveal** [C]: drop to ambience for ~0.5 s, then the reveal.
@@ -260,7 +268,9 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
 | Saint portrait | H7 / H5 | S3 | close-ups + reaction shots, gaze steering, a recurring prop, held final portrait |
 | Argument for God | H8 / H3 | S7 | visible comparison, POV, the narrator to camera on the key line, invitation ending |
 | Bible story | H4 | S10 | follow-the-action camera, x-ray cutaway, step-by-step action beats, light comic touch on animals only |
-| Liturgy / practice ("why do we…") | H5 / H10 | S5 or S1 | then-&-now match cuts, ECU of objects, warm candlelight, comment-question ending |
+| Shared practice ("why do Christians…") | H5 / H10 | S5 or S1 | then-&-now match cuts, ECU of objects, warm candlelight, second-twist hidden ending |
+| Controversy between Christians | H6 / H8 / H3 | S11 or S4 | fair side-by-side split screen with real quotes, dates on screen, the oldest source as the reveal |
+| Moral / political issue | H8 / H3 | S7 or S4 | both sides' verses on screen, the Scripture that reframes it, a concrete solution image, last-line twist |
 | Myth-bust | H6 | S4 | source on screen, map, split screen, calm confident narrator |
 | Icon decoded | H10 | S1 | slow camera across the icon, detail ECUs, labels popping, final pull-out to the whole icon |
 
@@ -293,3 +303,5 @@ other Christians or real people · anything irreverent toward holy figures.
 - YouTube Help: Shorts "Viewed (vs. swiped away)"; Paddy Galloway's 3.3-billion-view Shorts study; Jenny Hoyos interviews
   (first-frame hook, hook + last line written first, "but/so" storytelling, low reading level, rewatchability).
 - Parker & Stone, NYU talk — "but / therefore".
+- Ending/loop guides (2026-12-05, creator-marketing sources — anecdotal): asendify.co/blog/short-form-retention-editing,
+  falconvid.ai/blog/youtube-shorts-loop-ending, creatorssuite.ai/blog/youtube-shorts-editing-tips, vidiq.com/blog/post/double-youtube-watch-time-looping-shorts.

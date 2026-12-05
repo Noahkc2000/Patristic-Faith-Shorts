@@ -258,3 +258,9 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - Why it works for the owner: the old bed was a loud generic pad; the new score is very quiet (≈27 dB under the voice while speaking) and SHAPED to the story, so it pulls viewers along instead of competing with the voice.
 
 - [2026-12-05] Narrator voice for ALL videos is now Marcus (`C9fbwSpEaejywLWx722Z`, Eleven v4). Owner wants a unique storytelling voice; rejected Jon; Mark was too common. Voice tests: same script, same pace, over the story score.
+
+- [2026-12-05] NEW DIRECTION (owner): for every Christian, not presented as Orthodox; topics are Bible mysteries, how it happened,
+  hard/controversial/denominational/political questions, church history, comparisons. Wording: "in the 300s, a bishop named…",
+  never "in the Orthodox Church we…". Church/bishops shown on screen stay Orthodox. HIDDEN ENDINGS are crucial: the payoff is the
+  last line; no "So…/In the end…/That's why…"; no recap, held tableau or fade; score unresolved; loop to frame 1. Write the last
+  line first. Full rules: docs/CHANNEL_DIRECTION.md; ideas: docs/VIDEO_IDEAS.md.

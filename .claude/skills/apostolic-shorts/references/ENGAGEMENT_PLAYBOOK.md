@@ -1,5 +1,8 @@
 # ENGAGEMENT PLAYBOOK — Apostolic Faith Animated (owner request, 2026-12-03)
 
+**2026-12-05: read `docs/CHANNEL_DIRECTION.md` first (broad Christian audience, wording table, political guardrails, HIDDEN
+ENDINGS). It wins over this file where they differ. Idea bank: `docs/VIDEO_IDEAS.md`.**
+
 Purpose: whenever the owner gives a topic or rough idea ("make a video about X"), turn it into the most engaging HONEST
 Short possible — script AND visuals — before building anything.
 
@@ -30,7 +33,7 @@ wait for the answer").
 
 Write a short brief and show it to the owner with the script:
 
-1. **Research** the topic (primary sources first: Scripture (Septuagint for the OT), the Fathers' own works, conciliar
+1. **Research** the topic (primary sources first: Scripture (standard English wording in narration; check the Septuagint), the Fathers' own works, conciliar
    texts, vatican.va / patriarchate statements, eyewitness chronicles; then good overviews). Note every source.
 2. **Find the SURPRISE CORE** — the one true fact that breaks what a normal viewer expects. Ask:
    - What's the twist? (the crusaders were Christians; one letter = heresy vs orthodoxy; Jonah's story points to the Resurrection)

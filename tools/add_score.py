@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Mix the video's STORY SCORE (tools/make_score.py) under the voice + effects mix, at the level the owner approved
 (manger music test, 2026-12-05): score RMS = 20 dB under the voice's speech level (MUSIC_DB), ducked a further 4 dB while
-the voice speaks, high-passed at 150 Hz (no low drone), low-passed at 8 kHz, 1.5 s fade-in and fade-out with the video.
+the voice speaks, high-passed at 150 Hz (no low drone), low-passed at 8 kHz. HIDDEN ENDING (owner 2026-12-05): the score
+does NOT fade out — it plays to the last frame with a 0.25 s micro-fade, and starts at level (0.3 s fade-in) so the loop back
+to frame 1 is seamless. --end-fade 1.5 --start-fade 1.5 gives the old fades.
 Run it on the PRE-MASTER mix, then master as usual (-14 LUFS, TP <= -1) and check with
   SCORE=1 python3 tools/qa_audio.py final.mp4 PREFIX      (allows the score; checks it stays >= 16 dB under the voice).
-  python3 tools/add_score.py MIX.wav VOICE.mp3 SCORE.mp3 OUT.wav --prefix NAME [--db -20] [--offset 0]
+  python3 tools/add_score.py MIX.wav VOICE.mp3 SCORE.mp3 OUT.wav --prefix NAME [--db -20] [--offset 0] [--end-fade 0.25]
 Writes OUT.wav, out/NAME_stem_score.wav and out/NAME_stem_premix.wav (both for qa_audio)."""
 import argparse, subprocess, wave
 import numpy as np
@@ -16,6 +18,8 @@ ap.add_argument('mix'); ap.add_argument('voice'); ap.add_argument('score'); ap.a
 ap.add_argument('--prefix', required=True)
 ap.add_argument('--db', type=float, default=-20)
 ap.add_argument('--offset', type=float, default=0, help='seconds into the score file to start from')
+ap.add_argument('--start-fade', type=float, default=0.3)
+ap.add_argument('--end-fade', type=float, default=0.25)
 a = ap.parse_args()
 dbf = lambda d: 10 ** (d / 20)
 
@@ -52,9 +56,9 @@ sc = sc[:N]
 sc = filt(filt(filt(sc, 'high', 150), 'high', 150), 'low', 8000)
 sc *= speech_rms / (np.sqrt(np.mean(sc ** 2)) + 1e-9) * dbf(a.db)
 env = np.ones(N)
-f = int(1.5 * SR)
-env[:f] = np.linspace(0, 1, f)
-env[-f:] *= np.linspace(1, 0, f)
+f0, f1 = max(1, int(a.start_fade * SR)), max(1, int(a.end_fade * SR))
+env[:f0] = np.linspace(0, 1, f0)
+env[-f1:] *= np.linspace(1, 0, f1)
 sc *= (duck * env)[:, None]
 
 

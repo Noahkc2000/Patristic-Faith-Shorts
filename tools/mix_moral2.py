@@ -57,9 +57,13 @@ side = lfilter([alpha], [1, alpha - 1], side)
 fx *= 10 ** (-5 * np.clip(side, 0, 1) / 20)
 
 mix = vo + room + fx
-# natural ending: fade out over 1.5 s, finished just before the last frame
-fe = int((TOTAL - 0.1) * SR); fs = fe - int(1.5 * SR)
-fade = np.ones(N); fade[fs:fe] = np.linspace(1, 0, fe - fs) ** 1.5; fade[fe:] = 0.0005
+# HIDDEN ENDING (owner 2026-12-05, docs/CHANNEL_DIRECTION.md §5): no audible wind-down — the sound keeps going to the
+# cut and only a 0.25 s micro-fade removes the click, so the loop back to frame 1 feels continuous.
+# END_FADE=1.5 restores the old "natural fade before the last frame".
+import os
+END_FADE = float(os.environ.get('END_FADE', 0.25))
+fe = int((TOTAL - (0.1 if END_FADE > 0.5 else 0.0)) * SR); fs = fe - int(END_FADE * SR)
+fade = np.ones(N); fade[fs:fe] = np.linspace(1, 0, fe - fs) ** 1.5; fade[fe:] = 0.0005 if fe < N else 1
 for x in (mix,): x *= fade
 vo_s, room_s, fx_s = vo * fade, room * fade, fx * fade
 peak = np.max(np.abs(mix)); k = 0.5 / peak

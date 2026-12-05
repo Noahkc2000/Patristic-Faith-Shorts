@@ -3,7 +3,9 @@
 ## What it is
 - **Name:** Patristic Faith Animated (the newer standards also say "Apostolic Faith Animated"). YouTube Shorts: 1080×1920,
   about 45–60 s, ElevenLabs narrator voice Marcus `C9fbwSpEaejywLWx722Z` on Eleven v4 (from 2026-12-05), story score (piano + strings), quiet real sound effects.
-- **Content:** stories of the saints and Church Fathers, Bible stories, arguments for God, and the Orthodox Christian faith.
+- **Content (from 2026-12-05, docs/CHANNEL_DIRECTION.md):** for ALL Christians — Bible mysteries and meanings, how things really
+  happened, hard and controversial questions, church history, comparisons between people/denominations, moral and political
+  issues answered from Scripture, arguments for God. Orthodox in substance, never labelled. (Earlier videos: saints, Church Fathers, Orthodox faith.)
 - **Tone:** reverent, warm, calm and credible. A storyteller by lamplight, not a cartoon. Honest hooks with sources, never clickbait.
 - **Look:** code-drawn 2D storybook characters (shared rig, unique faces) in rich layered sets, with some 3D (Blender) sets.
   Byzantine/icon-inspired, no halos, Christ identified by design. Bold yellow-highlight captions.
@@ -19,7 +21,7 @@ Each video's hook/structure is in docs/engagement_log.md (ask the owner for view
 Clean consistent art, colour storytelling, small living details, realistic water and hands, step-by-step action, strong hook
 frames (the sack1204 opening was "perfect"), the manger look, theologically precise scripts.
 
-## Audience direction — DECIDED by the owner 2026-12-05
+## Audience direction — DECIDED by the owner 2026-12-05 (expanded the same day into docs/CHANNEL_DIRECTION.md — that file wins)
 The owner wants the videos to appeal to a BROAD Christian audience (Catholic and Protestant as well as Orthodox) while still
 holding Orthodox views. Presentation (music, look, framing) should not be "Orthodox-only"; content stays faithful.
 Music follows the same idea: chosen for ENGAGEMENT (cinematic story score that follows the narration), not denominational

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compose the video's STORY SCORE with ElevenLabs Music (owner's standard from 2026-12-05: "number 2" of the manger music
 test — a soft piano + strings cinematic score that follows the narration: curious hook → building wonder → a soft swell on
-the key line → tender resolution). One score per video, timed to that video's voiceover.
+the key line → (default) an UNRESOLVED, still-moving last section so the ending can't be heard coming). One score per video, timed to that video's voiceover.
   python3 tools/make_score.py NAME [--peak "holding every star"] [--mood "wonder"] [--variants 2]
 Reads src/data/NAME_words.json for the length and (with --peak) where the swell lands. Writes public/sfx_lib/scores/
 NAME_score_v1.mp3 … (git-ignored: keep the chosen one in the private repo afa-sfx-private/music/ too).
@@ -15,6 +15,9 @@ ap.add_argument('name')
 ap.add_argument('--peak', help='phrase where the soft swell should land (default: about 70%% through)')
 ap.add_argument('--mood', default='wonder', choices=['wonder', 'tension', 'sorrow', 'triumph', 'peace'])
 ap.add_argument('--variants', type=int, default=2)
+ap.add_argument('--ending', default='open', choices=['open', 'resolve'],
+                help='open (default, owner 2026-12-05): no final cadence, no slowing, no fade — ends mid-phrase so the viewer '
+                     "can't hear the end coming and the loop is seamless; resolve = the old tender resolution")
 a = ap.parse_args()
 
 W = json.load(open(f'src/data/{a.name}_words.json'))
@@ -41,8 +44,11 @@ colour = {
 prompt = (f"Cinematic storytelling underscore for a {length:.0f}-second narrated short. "
           f"0-{hook:.0f} s: {colour[0]}, soft high piano notes over a hushed string pad, a quiet pulse. "
           f"{hook:.0f}-{swell0:.0f} s: {colour[1]}, warm cellos enter, gentle rising motion. "
-          f"{swell0:.0f}-{swell1:.0f} s: {colour[2]} with full warm strings, no drums. "
-          f"{swell1:.0f}-{length:.0f} s: {colour[3]} resolution, solo piano with soft strings, settling. "
+          f"{swell0:.0f}-{swell1:.0f} s: {colour[2]} with full warm strings, no drums. " +
+          (f"{swell1:.0f}-{length:.0f} s: {colour[3]} resolution, solo piano with soft strings, settling. " if a.ending == 'resolve' else
+           f"{swell1:.0f}-{length:.0f} s: still moving forward with the same energy and pulse, {colour[3]} but UNRESOLVED: "
+           "no final cadence, no slowing down, no fade-out, no ending feeling at all; the last bar stops mid-phrase on a "
+           "suspended chord, in the same key and texture as the opening so it can loop seamlessly back to the start. ") +
           "Emotional but restrained, no vocals, no heavy percussion, no epic trailer hits, background under a narrator.")
 print(prompt)
 out = Path('public/sfx_lib/scores'); out.mkdir(parents=True, exist_ok=True)
