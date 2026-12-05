@@ -203,7 +203,7 @@ Automated QA on EVERY render: `python3 tools/qa_audio.py final.mp4` · `python3 
 **Every thumbnail: follow `references/THUMBNAILS.md` (the owner's standard, 2026-12-04) with `src/components/ThumbKit.tsx`; model `src/manger/MangerThumb.tsx`.**
 Signature thumbnail (`src/moral/MoralThumb.tsx`): dark background, ONE warm light (a lamp) lighting ONE big face (monk/saint/
 Christ) looking at the viewer, an honest question in Montserrat ExtraBold caps — lead-in white, KEY word huge in `#FFD93B` —
-small gold three-bar cross top-left; no arrows, red circles, shock faces; warm glow behind the face, neutral dark vignette; check
+NO cross mark (owner 2026-12-05: no Orthodox crosses on thumbnails); no arrows, red circles, shock faces; warm glow behind the face, neutral dark vignette; check
 it at feed size (~180 px wide). Posting text: honest title (the video's own opening question works well), description that
 retells the argument + sources (verse references, Father + work), 3–5 hashtags (#Shorts first), a pinned question comment;
 audience "not made for kids" for mature topics. Flag any citation you haven't verified.

@@ -107,8 +107,8 @@ watching the loop. (Research notes and sources: ENGAGEMENT_TOOLBOX.md §2D/§3N.
 - Christ, Mary, saints and reverence rules: unchanged (CLAUDE.md §11).
 
 ## 7. Open questions for the owner (recommendations made 2026-12-05 — don't change these until he decides)
-1. **Channel mark on thumbnails** (the small gold three-bar cross): recommend a plain gold cross — every Christian reads it
-   as "Christian"; the three-bar cross reads as "Orthodox/Russian" to those who know it.
+1. ~~Channel mark on thumbnails~~ DECIDED 2026-12-05 (owner: "i want to make all thumbnails without orthodox crosses now"):
+   NO three-bar/Orthodox cross on any thumbnail. `ThumbFrame` draws no mark; a plain gold cross (`mark`) only if he asks.
 2. **The narrator monk** (black klobuk and riassa) as on-screen host: recommend using him rarely or not at all — he is the
    strongest "Orthodox channel" signal. Alternatives: no on-screen host, or a neutral storyteller by lamplight.
 3. **Cross on historical church domes**: recommend the plain Greek cross for Byzantine-era scenes (more accurate);

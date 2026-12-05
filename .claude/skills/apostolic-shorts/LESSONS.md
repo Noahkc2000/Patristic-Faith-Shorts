@@ -281,3 +281,6 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   real detail, not colour bands: layered hills with lit/shaded faces + haze, a perspective lake with glitter, broken wave
   patches, reflections and floating boats, the city's real features, a textured, moving foreground — model
   src/canon/NicaeaScene.tsx.
+- [2026-12-05] THUMBNAILS: no Orthodox/three-bar cross on any thumbnail (owner) — ThumbFrame draws no mark now. Canon thumb v2:
+  yellow words over a gold wall lost contrast → darken the whole background, light only the face + key prop; mild `curious`
+  reaction instead of an O-mouth shock face. Model src/canon/CanonThumb2.tsx.

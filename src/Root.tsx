@@ -43,6 +43,7 @@ import {MonkStudy} from './experiments/MonkStudy';
 import {Episode1, episode1Duration} from './Episode1';
 import {CanonVideo, canonDuration} from './canon/CanonVideo';
 import {CanonThumb} from './canon/CanonThumb';
+import {CanonThumb2} from './canon/CanonThumb2';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot: React.FC = () => (
@@ -105,6 +106,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="JonahT5" component={JonahT5} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="JonahCode" component={JonahCode} durationInFrames={jonahCodeDuration} fps={FPS} width={W} height={H} />
     <Composition id="CanonThumb" component={CanonThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="CanonThumb2" component={CanonThumb2} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Canon" component={CanonVideo} durationInFrames={canonDuration} fps={FPS} width={W} height={H} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>

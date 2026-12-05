@@ -1,6 +1,6 @@
 # THE CHANNEL THUMBNAIL STANDARD (owner, 2026-12-04: "an engaging thumbnail which I want every time I ask for a thumbnail")
 Whenever the owner asks for a thumbnail, make it THIS way. Model: `src/manger/MangerThumb2.tsx` (composition `MangerThumb2`; v1 `MangerThumb` kept for comparison),
-built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbText`, `ThumbVignette`, `ThumbMark`).
+built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbText`, `ThumbVignette`; `ThumbMark` = optional plain cross, off).
 
 ## 0. What research says (checked 2026-12-04; the owner asked "do big channels use text?")
 - SHORTS: the thumbnail is NOT shown in the swipe feed (most Shorts views) — there FRAME 1 is the thumbnail, so the opening
@@ -29,7 +29,8 @@ built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbTex
   thumbnail v2: "NEWBORN. / ALMIGHTY?" — v1 "WHO HELD THE / STARS?" was too long and too cryptic). Honest: the video must answer it. No clickbait, arrows, red circles or shock faces.
 
 ## 3. Channel marks and reverence
-- The small gold three-bar cross top-left (`ThumbMark`, automatic in `ThumbFrame`).
+- NO Orthodox/three-bar cross on any thumbnail (owner 2026-12-05: "all thumbnails without orthodox crosses now"). `ThumbFrame`
+  draws no mark; `<ThumbFrame mark>` adds a plain gold cross only if the owner asks. Model for the new look: `src/canon/CanonThumb2.tsx`.
 - Holy faces: innocent/serene, never smug, sly, grinning or sparkly — check the face at FULL size (a lid line or angled brows
   can read sly; the infant has `wide` for open, wondering eyes; Christ uses `solemn`). No ring or disc of light at a holy head:
   divine light = a broad bloom behind the whole figure, rays or threads.
