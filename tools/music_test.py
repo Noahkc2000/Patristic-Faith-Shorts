@@ -4,7 +4,8 @@
 Music processing: high-pass 150 Hz (no low drone — the moral v1 82 Hz drone was a complaint), low-pass 8 kHz, 1.5 s fades,
 level = MUSIC_DB under the voice's speech level, ducked a further 4 dB while the voice speaks. Each version is mastered the
 same way (two-pass loudnorm -14 LUFS / TP -1.5) and labelled on screen; all versions are joined into one video.
-Usage: python3 tools/music_test.py VOICE START END OUT.mp4 "Label=bed.mp3" ...   (a label with no '=' = no music)
+Usage: python3 tools/music_test.py VOICE START END OUT.mp4 "Label=bed.mp3[@dB]" ...   (a label with no '=' = no music;
+       @dB overrides MUSIC_DB for that version, e.g. "LOUDER=ison.mp3@-17")
        MUSIC_DB=-24 by default."""
 import json, os, subprocess, sys, tempfile
 import numpy as np
@@ -44,12 +45,16 @@ tmp = tempfile.mkdtemp()
 parts = []
 for i, v in enumerate(versions):
     label, bed = (v.split('=', 1) + [None])[:2]
+    level = MUSIC_DB
+    if bed and '@' in bed:
+        bed, level = bed.rsplit('@', 1)
+        level = float(level)
     mix = vo.copy()
     if bed:
         m = load(bed, 3.0, dur)                       # skip the track's own fade-in
         m = np.resize(m, N)
         m = filt(filt(filt(m, 'high', 150), 'high', 150), 'low', 8000)
-        m *= vo_speech_rms / (np.sqrt(np.mean(m ** 2)) + 1e-9) * dbf(MUSIC_DB)
+        m *= vo_speech_rms / (np.sqrt(np.mean(m ** 2)) + 1e-9) * dbf(level)
         ramp = np.minimum(1, np.arange(N) / (1.5 * SR))
         mix = mix + m * duck * ramp
     mix *= fade
