@@ -51,7 +51,7 @@ for i, v in enumerate(versions):
         level = float(level)
     mix = vo.copy()
     if bed:
-        m = load(bed, 3.0, dur)                       # skip the track's own fade-in
+        m = load(bed, float(os.environ.get('MUSIC_OFFSET', 3.0)), dur)   # default: skip the track's fade-in; 0 for scores timed to the VO
         m = np.resize(m, N)
         m = filt(filt(filt(m, 'high', 150), 'high', 150), 'low', 8000)
         m *= vo_speech_rms / (np.sqrt(np.mean(m ** 2)) + 1e-9) * dbf(level)

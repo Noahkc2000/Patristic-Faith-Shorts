@@ -19,7 +19,11 @@ Each video's hook/structure is in docs/engagement_log.md (ask the owner for view
 Clean consistent art, colour storytelling, small living details, realistic water and hands, step-by-step action, strong hook
 frames (the sack1204 opening was "perfect"), the manger look, theologically precise scripts.
 
-## Audience direction (NOT decided: discuss with the owner before changing anything)
+## Audience direction — DECIDED by the owner 2026-12-05
+The owner wants the videos to appeal to a BROAD Christian audience (Catholic and Protestant as well as Orthodox) while still
+holding Orthodox views. Presentation (music, look, framing) should not be "Orthodox-only"; content stays faithful.
+Music follows the same idea: chosen for ENGAGEMENT (cinematic story score that follows the narration), not denominational
+sound (owner: "I don't want my background to have to be related to orthodoxy"). Earlier notes below:
 The owner is considering a BROADER appeal: Protestants and Catholics as well as Orthodox viewers. If they ask, help them
 think it through and propose options; don't rewrite the rules until they decide. Useful starting points:
 - **Common ground that already fits:** the Church Fathers as the shared early Church of all Christians, Bible stories,
