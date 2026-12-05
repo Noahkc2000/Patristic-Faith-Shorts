@@ -46,7 +46,9 @@ def load(path, start=0.0, sec=None):
         cmd += ['-t', str(sec)]
     raw = subprocess.run(cmd + ['-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout
     x = np.frombuffer(raw, dtype=np.float32).astype(np.float64)
-    return x / (np.sqrt(np.mean(x ** 2)) + 1e-9)          # RMS-normalised; levels are set below in dB
+    w = int(0.05 * SR)
+    pk = np.sqrt(np.max(np.convolve(x ** 2, np.ones(w) / w, mode='same'))) if len(x) > w else np.max(np.abs(x))
+    return x / (pk + 1e-9)          # loudest 50 ms = 1.0, so each level below is "peak dB under the voice"
 
 
 def filt(x, kind, f, order=2):
@@ -83,20 +85,20 @@ vo_rms = np.sqrt(np.mean(vo[vo != 0] ** 2))
 
 # --- room bed: distant city / crowd murmur, continuous under everything
 room = np.zeros(N)
-bed = load(pick('crowds', 'murmur', 'walla', 'market', 'crowd', avoid=('cheer', 'battle', 'shout')), 0, DUR + 0.5)
+bed = load(pick('crowds', 'dense', 'exterior', 'walla', avoid=('cheer', 'pub', 'dinner')), 0, DUR + 0.5)
 bed = np.resize(bed, N) * env(N, 0.03, 1.5)
-place(room, fades(bed), 0, -27)
+place(room, fades(bed), 0, -24)
 # --- effects keyed to the words
 fx = np.zeros(N)
-bell = load(pick('bells', 'church', 'toll', 'distant', 'large', avoid=('hand', 'small')), 0, 5.0)
-place(fx, fades(bell * env(len(bell), 0.01, 2.0)), at('greatest') - 0.15, -14)        # the great city: a far bell
-fire = load(pick('fire', 'crackl', 'burn', 'large', 'fire', avoid=('torch', 'whoosh', 'candle')), 0, DUR)
-fire = fire * env(len(fire), 1.2, 1.5)
-place(fx, fades(fire), at('looted') - 0.3, -16)                                          # city set alight on "looted"
-hooves = load(pick('horses', 'gallop', 'trot', 'hoof', 'horse', avoid=('whinny', 'neigh', 'snort')), 0, 4.0)
-place(fx, fades(hooves * env(len(hooves), 0.4, 1.0)), at('army') - 0.2, -15)            # the army rides in
-mail = load(pick('swords_armour', 'unsheath', 'draw', 'sword', 'mail', 'armour', 'armor', avoid=('hit', 'impact', 'clash')), 0, 1.6)
-place(fx, fades(mail * env(len(mail), 0.005, 0.4)), at('Crusaders') - 0.1, -15)         # a crusader draws his sword
+bell = load(pick('bells', 'far distance', 'hills', avoid=('hand', 'small')), 0, 2.3)
+place(fx, fades(bell * env(len(bell), 0.01, 1.0)), at('greatest') - 0.15, -10)        # the great city: a far bell
+fire = load(pick('fire', 'pine', 'crackling', avoid=('putting out', 'cauldron')), 0, DUR)
+fire = fire * env(len(fire), 0.5, 1.5)
+place(fx, fades(fire), at('looted') - 0.3, -7)                                          # city set alight on "looted"
+spears = load(pick('swords_armour', 'spear', 'stick', avoid=('whip',)), 0, 1.7)
+place(fx, fades(spears * env(len(spears), 0.02, 0.6)), at('army') - 0.2, -11)           # the army: spears and staffs knocking
+mail = load(pick('swords_armour', 'sword slide', 'sword', avoid=('whip', 'spear', 'shield')), 0, 1.6)
+place(fx, fades(mail * env(len(mail), 0.005, 0.4)), at('Crusaders') - 0.1, -12)         # a crusader draws his sword
 
 # --- processing: band-limit effects + bed, shared reverb, duck under speech
 def tidy(x):
@@ -112,10 +114,12 @@ duck = 1 - (1 - dbf(-5)) * np.clip(speech * 4, 0, 1)
 duck = lfilter([0.0015], [1, -0.9985], duck)            # smooth ~15 ms
 fx *= duck
 room *= duck
-# levels relative to the voice
-vo_level = np.sqrt(np.mean(vo ** 2))
-fx *= vo_level / max(np.sqrt(np.mean(fx[fx != 0] ** 2)), 1e-9) * dbf(-12)
-room *= vo_level / max(np.sqrt(np.mean(room ** 2)), 1e-9) * dbf(-20)
+# levels relative to the voice: each clip was placed at (its peak) dB under 0; 0 = the voice's typical loud level
+w50 = int(0.05 * SR)
+vo_r = np.sqrt(np.convolve(vo ** 2, np.ones(w50) / w50, mode='same'))
+vo_ref = np.percentile(vo_r[vo_r > 0.08 * vo_r.max()], 95)
+fx *= vo_ref
+room *= vo_ref
 mix = vo + fx + room
 fade = np.ones(N)
 fade[-int(1.5 * SR):] = np.linspace(1, 0, int(1.5 * SR))
@@ -133,7 +137,7 @@ def wr(path, x):
 
 
 wr('out/sfxpro_mix.wav', mix)
-json.dump([[round(at('greatest') - 0.15, 2), 'bell'], [round(at('looted') - 0.3, 2), 'fire'], [round(at('army') - 0.2, 2), 'hooves'],
+json.dump([[round(at('greatest') - 0.15, 2), 'bell'], [round(at('looted') - 0.3, 2), 'fire'], [round(at('army') - 0.2, 2), 'spears'],
            [round(at('Crusaders') - 0.1, 2), 'sword']], open('out/sfxpro_fx_list.json', 'w'))
 wr('out/sfxpro_stem_vo.wav', vo_s); wr('out/sfxpro_stem_fx.wav', fx_s); wr('out/sfxpro_stem_room.wav', room_s)
 # two-pass loudnorm to -14 LUFS / -1 dBTP

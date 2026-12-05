@@ -42,9 +42,18 @@ bash tools/get_sfx_pro.sh          # → public/sfx_lib/pro/  (git-ignored)
 grep -i "gallop" public/sfx_lib/pro/catalog.csv     # find sounds (columns: category,file,seconds,mb,pack,original)
 ```
 - Cloud sessions: attach the private repo first (`add_repo` owner=Noahkc2000 repo=afa-sfx-private), then run the script.
-- Folders (`library/<category>/`): horses · crowds · bells · fire · thunder · wind · rain · sea · storms · water · birds ·
-  farm_animals · footsteps · coins · doors · chains · cloth · swords_armour · stone_wood · amb_desert · amb_city ·
-  amb_church · amb_cave · amb_nature. Files are lossless FLAC (ffmpeg/`load()` read them like WAV). Full list: `FILES.md`.
+- WHAT'S IN IT (2026-12-05): 52 hand-picked sounds, 181 MB, from the GDC 2026 bundle — which is only a SAMPLER (2–4 files
+  from each of ~120 libraries, mostly modern). Folders (`library/<category>/`): bells 2 (near tower / far hills) · fire 3 ·
+  storms 4 · thunder 1 · rain 2 · wind 2 · sea 3 (pebble beach, cliffs, lake rocks) · water 1 · crowds 8 (walla; feast) ·
+  swords_armour 7 (sword, spear/staff, shield, whip) · books_paper 4 · cloth 3 · doors_locks 4 (old lock, leather chest,
+  latch) · baskets 2 (wicker) · amb_nature 2 (meadow, forest night) · animals 1 (dogs) · human 3 (whistle, panting, weeping).
+  Each is trimmed to ≤ 90 s, stereo 48 kHz 16-bit FLAC (loop for longer beds). Full list with notes: `FILES.md`.
+- STILL MISSING: horses, chains, sheep/goats, birds (other than the meadow), coins, footsteps on stone, desert/church/cave
+  ambiences. Next step if the owner wants them: an OLDER Sonniss bundle (GDC 2024 = 23.5 GB of full libraries; 2021–23,
+  2020…) — same steps: owner downloads + extracts on the PC, a local Claude Code session runs curate.py (pick list) + push.
+- Level tip (learned in the test): set each clip by its LOUDEST 50 ms, not its average (sharp sounds like a sword otherwise
+  end up near the voice), and keep tails short so one effect doesn't ring into the next (qa_audio measures each effect
+  until the next one starts).
 - Picked by `tools/curate.py` in the private repo (keyword rules per category; drops anything modern / sci-fi / cartoon /
   "cinematic sound design"). To add a newer bundle: owner downloads + extracts it on the PC, then
   `python tools/curate.py "C:\SFX\Sonniss20XX" --copy --push` (a local Claude Code session can do this).
