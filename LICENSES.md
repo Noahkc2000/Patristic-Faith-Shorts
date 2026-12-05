@@ -21,4 +21,5 @@ Notes
 
 ## Sound effects
 - FilmCow Recorded Sounds (https://filmcow.itch.io/filmcow-sfx) — royalty-free for personal and commercial projects, no credit required (not for national-government, law-enforcement or hate-group projects). Downloaded on demand by tools/get_sfx_library.sh; raw files not committed to this public repo.
+- Sonniss #GameAudioGDC 2026 bundle (https://gdc.sonniss.com) — licence v2.0 (27 Aug 2026): royalty-free, commercial, unlimited projects, no attribution required; the sound files must NOT be redistributed/shared outside our own team, sold as sounds, or used for AI training. Curated subset kept ONLY in the private repo Noahkc2000/afa-sfx-private (licence text: its LICENSE_SONNISS.md), fetched by tools/get_sfx_pro.sh into git-ignored public/sfx_lib/pro/. Never commit these files here.
 - manger video (2026-12-04): FilmCow Recorded SFX clips (night insects "ambience - swamp", "ambience - dripping water 2", "fiber bundle moved", "clothes ruffle", "clothing movement", "paper handled", "ding 2", "glass ding 6", "clicky button") — trimmed locally by tools/prep_sfx_manger.sh, not committed. Licence text: docs/FilmCow_license.pdf.

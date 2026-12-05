@@ -33,18 +33,35 @@ required. Not allowed: national-government (e.g. military recruitment) or law-en
 Search the catalog: `grep -i "keyword" docs/sfx_catalog_filmcow.txt`
 Skip anything modern-sounding in ancient scenes (car, phone, printer, plastic, elevator, gun, game controller…).
 
-## 2. What FilmCow does NOT have (fill these gaps next)
-Horses/hooves, crowds and battle shouts, church bells, chant, big fire/burning city, thunder, wind gusts, rain, open sea
-and storms, sheep/goats/birds, coins, Byzantine/medieval ambience. Options, best first:
-1. **Sonniss GDC Game Audio Bundles** (sonniss.com/gameaudiogdc) — professional libraries, royalty-free, commercial use,
-   no attribution; 7–50 GB per year's bundle. Its licence forbids re-sharing the raw files, so NEVER put them in this public
-   repo. The owner downloads on his PC; put a curated subset (e.g. horses, crowds, bells, fire, wind, sea, storms, ~1–2 GB)
-   in a PRIVATE GitHub repo (e.g. `afa-sfx-private`) so cloud sessions can use it.
-2. **Free itch.io packs with clear commercial licences** (e.g. thowsenmedia "Video Game Natural Ambience Sounds": 41
-   loops — rain, birdsong, thunder, fire, wind, ocean, rivers). Check each pack's licence page before use.
-3. **Code-generated sounds** (`tools/make_assets.py`, `tools/sfx_*.py`) as a last resort — less realistic.
-These sites are blocked from the cloud workspace; the owner downloads them, or adds the domains to the environment's
-allowed hosts.
+## 2. PRO library (private) — Sonniss GDC 2026 picks that fill FilmCow's gaps (set up 2026-12-05)
+FilmCow lacks horses, crowds, bells, big fire, thunder, wind, rain, sea/storms, birds, sheep/goats, coins and period
+ambiences. These come from the free **Sonniss #GameAudioGDC 2026 bundle** (5 zips, ~7.5 GB, https://gdc.sonniss.com),
+curated to ~1–1.5 GB of fitting sounds and kept in the owner's **PRIVATE** repo `Noahkc2000/afa-sfx-private`.
+```
+bash tools/get_sfx_pro.sh          # → public/sfx_lib/pro/  (git-ignored)
+grep -i "gallop" public/sfx_lib/pro/catalog.csv     # find sounds (columns: category,file,seconds,mb,pack,original)
+```
+- Cloud sessions: attach the private repo first (`add_repo` owner=Noahkc2000 repo=afa-sfx-private), then run the script.
+- Folders (`library/<category>/`): horses · crowds · bells · fire · thunder · wind · rain · sea · storms · water · birds ·
+  farm_animals · footsteps · coins · doors · chains · cloth · swords_armour · stone_wood · amb_desert · amb_city ·
+  amb_church · amb_cave · amb_nature. Files are lossless FLAC (ffmpeg/`load()` read them like WAV). Full list: `FILES.md`.
+- Picked by `tools/curate.py` in the private repo (keyword rules per category; drops anything modern / sci-fi / cartoon /
+  "cinematic sound design"). To add a newer bundle: owner downloads + extracts it on the PC, then
+  `python tools/curate.py "C:\SFX\Sonniss20XX" --copy --push` (a local Claude Code session can do this).
+- Download note: sonniss.com, gdc.sonniss.com and downloads.sonniss.com are allowed in this project's cloud environment, but
+  all three sit behind a Cloudflare human check, so the zips must be downloaded in the owner's own browser.
+- Listening test / example of use: `tools/sfx_pro_test.py` (pro sounds under the sack1204 opening, full §10 rules, then
+  `python3 tools/qa_audio.py out/sfx_pro_test.mp4 sfxpro`).
+
+### ⚠️ Sonniss licence (v2.0, 27 Aug 2026) in plain words — full text in afa-sfx-private/LICENSE_SONNISS.md
+- ✅ Free, forever, unlimited videos, monetised OK, no credit needed, edit freely.
+- ✅ Share only within our own team on our projects (the owner's Claude accounts/sessions, via the private repo).
+- ❌ NEVER commit these files to this public repo or give the sound files to anyone (modified or not). Finished videos are fine.
+- ❌ Never sell the raw sounds or claim we recorded them. ❌ Never use them to train/improve AI or feed them to AI generators.
+
+### Still missing after this (fallbacks)
+Chant/choir (we use no music anyway). Otherwise: free itch.io packs with clear commercial licences (check each page), then
+code-generated sounds (`tools/make_assets.py`) as a last resort.
 
 ## Rules (CLAUDE.md §10 still applies)
 Sounds only for VISIBLE actions, ~8–12 per minute, 10–14 dB under the voice, high-passed 120–150 Hz, 10–30 ms fades, no
