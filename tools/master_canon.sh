@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# canon audio: voice (light 2:1 compression, gentle de-ess) + continuous room tone + 11 soft effects + the STORY SCORE
+# (owner standard 2026-12-05; open ending, 0.25 s micro-fade: HIDDEN ENDING). Mastered to -14 LUFS, TP <= -1 dBTP, then QA.
+# Usage: tools/master_canon.sh rendered.mp4 final.mp4 [score.mp3]
+# The chosen score is kept in the private repo: afa-sfx-private/music/canon_score_piano_strings_52s.mp3
+set -e
+IN="$1"; OUT="$2"; SCORE="${3:-public/sfx_lib/scores/canon_score_v2.mp3}"
+DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$IN")
+python3 tools/sfx_canon.py "$DUR"
+ffmpeg -loglevel error -y -i public/canon/voice.mp3 -af "aresample=44100,acompressor=threshold=-20dB:ratio=2:attack=10:release=150:makeup=1.5,deesser=i=0.3,apad" -t "$DUR" -ac 2 out/canon_vo.wav
+PREFIX=canon END_FADE=0.25 python3 tools/mix_moral2.py out/canon_vo.wav "$DUR"
+python3 tools/add_score.py out/canon_mix.wav public/canon/voice.mp3 "$SCORE" out/canon_mix_score.wav --prefix canon
+M=$(ffmpeg -hide_banner -i out/canon_mix_score.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+gv() { echo "$M" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
+ffmpeg -loglevel error -y -i "$IN" -i out/canon_mix_score.wav -map 0:v -map 1:a \
+  -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(gv input_i):measured_TP=$(gv input_tp):measured_LRA=$(gv input_lra):measured_thresh=$(gv input_thresh):offset=$(gv target_offset):linear=true,aresample=48000" \
+  -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -shortest "$OUT"
+SCORE=1 python3 tools/qa_audio.py "$OUT" canon
+ffprobe -v error -show_entries format=duration:stream=codec_type -of compact "$OUT" | tr '\n' ' '
+echo; echo "OK: $OUT is complete"

@@ -1,0 +1,637 @@
+[
+ {
+  "word": "You've",
+  "start": 0.12,
+  "end": 0.34
+ },
+ {
+  "word": "probably",
+  "start": 0.36,
+  "end": 0.82
+ },
+ {
+  "word": "heard",
+  "start": 0.88,
+  "end": 1.12
+ },
+ {
+  "word": "Constantine",
+  "start": 1.24,
+  "end": 2.0
+ },
+ {
+  "word": "picked",
+  "start": 2.12,
+  "end": 2.34
+ },
+ {
+  "word": "the",
+  "start": 2.4,
+  "end": 2.46
+ },
+ {
+  "word": "books",
+  "start": 2.54,
+  "end": 2.74
+ },
+ {
+  "word": "of",
+  "start": 2.78,
+  "end": 2.84
+ },
+ {
+  "word": "the",
+  "start": 2.88,
+  "end": 2.94
+ },
+ {
+  "word": "Bible.",
+  "start": 3.0,
+  "end": 3.38
+ },
+ {
+  "word": "He",
+  "start": 3.74,
+  "end": 3.86
+ },
+ {
+  "word": "didn't.",
+  "start": 3.92,
+  "end": 4.28
+ },
+ {
+  "word": "The",
+  "start": 4.64,
+  "end": 4.72
+ },
+ {
+  "word": "story",
+  "start": 4.8,
+  "end": 5.06
+ },
+ {
+  "word": "says",
+  "start": 5.18,
+  "end": 5.46
+ },
+ {
+  "word": "bishops",
+  "start": 5.72,
+  "end": 6.12
+ },
+ {
+  "word": "voted",
+  "start": 6.16,
+  "end": 6.42
+ },
+ {
+  "word": "on",
+  "start": 6.5,
+  "end": 6.6
+ },
+ {
+  "word": "them",
+  "start": 6.64,
+  "end": 6.82
+ },
+ {
+  "word": "at",
+  "start": 6.88,
+  "end": 7.0
+ },
+ {
+  "word": "Nicaea",
+  "start": 7.04,
+  "end": 7.6
+ },
+ {
+  "word": "in",
+  "start": 7.86,
+  "end": 7.98
+ },
+ {
+  "word": "325,",
+  "start": 8.04,
+  "end": 9.02
+ },
+ {
+  "word": "but",
+  "start": 9.38,
+  "end": 9.48
+ },
+ {
+  "word": "Nicaea",
+  "start": 9.52,
+  "end": 10.04
+ },
+ {
+  "word": "wrote",
+  "start": 10.1,
+  "end": 10.26
+ },
+ {
+  "word": "a",
+  "start": 10.3,
+  "end": 10.36
+ },
+ {
+  "word": "creed",
+  "start": 10.44,
+  "end": 10.92
+ },
+ {
+  "word": "and",
+  "start": 10.96,
+  "end": 11.12
+ },
+ {
+  "word": "20",
+  "start": 11.2,
+  "end": 11.6
+ },
+ {
+  "word": "rules,",
+  "start": 11.74,
+  "end": 12.12
+ },
+ {
+  "word": "not",
+  "start": 12.48,
+  "end": 12.68
+ },
+ {
+  "word": "one",
+  "start": 12.9,
+  "end": 13.08
+ },
+ {
+  "word": "word",
+  "start": 13.24,
+  "end": 13.5
+ },
+ {
+  "word": "about",
+  "start": 13.56,
+  "end": 13.74
+ },
+ {
+  "word": "the",
+  "start": 13.78,
+  "end": 13.86
+ },
+ {
+  "word": "books.",
+  "start": 13.92,
+  "end": 14.28
+ },
+ {
+  "word": "So",
+  "start": 14.64,
+  "end": 15.02
+ },
+ {
+  "word": "who",
+  "start": 15.1,
+  "end": 15.26
+ },
+ {
+  "word": "chose",
+  "start": 15.32,
+  "end": 15.58
+ },
+ {
+  "word": "them?",
+  "start": 15.64,
+  "end": 15.8
+ },
+ {
+  "word": "Around",
+  "start": 16.16,
+  "end": 16.42
+ },
+ {
+  "word": "the",
+  "start": 16.46,
+  "end": 16.54
+ },
+ {
+  "word": "year",
+  "start": 16.6,
+  "end": 16.76
+ },
+ {
+  "word": "155,",
+  "start": 16.9,
+  "end": 17.86
+ },
+ {
+  "word": "a",
+  "start": 18.14,
+  "end": 18.2
+ },
+ {
+  "word": "Christian",
+  "start": 18.24,
+  "end": 18.66
+ },
+ {
+  "word": "named",
+  "start": 18.72,
+  "end": 18.94
+ },
+ {
+  "word": "Justin",
+  "start": 19.14,
+  "end": 19.58
+ },
+ {
+  "word": "described",
+  "start": 19.72,
+  "end": 20.24
+ },
+ {
+  "word": "Sunday",
+  "start": 20.34,
+  "end": 20.64
+ },
+ {
+  "word": "worship.",
+  "start": 20.72,
+  "end": 21.14
+ },
+ {
+  "word": "They",
+  "start": 21.5,
+  "end": 21.64
+ },
+ {
+  "word": "read",
+  "start": 21.68,
+  "end": 21.82
+ },
+ {
+  "word": "the",
+  "start": 21.86,
+  "end": 21.96
+ },
+ {
+  "word": "memoirs",
+  "start": 22.02,
+  "end": 22.44
+ },
+ {
+  "word": "of",
+  "start": 22.48,
+  "end": 22.54
+ },
+ {
+  "word": "the",
+  "start": 22.58,
+  "end": 22.64
+ },
+ {
+  "word": "apostles,",
+  "start": 22.7,
+  "end": 23.34
+ },
+ {
+  "word": "the",
+  "start": 23.66,
+  "end": 23.74
+ },
+ {
+  "word": "Gospels,",
+  "start": 23.78,
+  "end": 24.3
+ },
+ {
+  "word": "right",
+  "start": 24.66,
+  "end": 24.84
+ },
+ {
+  "word": "beside",
+  "start": 24.88,
+  "end": 25.24
+ },
+ {
+  "word": "the",
+  "start": 25.26,
+  "end": 25.36
+ },
+ {
+  "word": "prophets.",
+  "start": 25.4,
+  "end": 25.9
+ },
+ {
+  "word": "Peter",
+  "start": 26.26,
+  "end": 26.62
+ },
+ {
+  "word": "had",
+  "start": 26.68,
+  "end": 26.86
+ },
+ {
+  "word": "already",
+  "start": 26.98,
+  "end": 27.36
+ },
+ {
+  "word": "called",
+  "start": 27.42,
+  "end": 27.66
+ },
+ {
+  "word": "Paul's",
+  "start": 27.78,
+  "end": 28.1
+ },
+ {
+  "word": "letters",
+  "start": 28.16,
+  "end": 28.5
+ },
+ {
+  "word": "scripture.",
+  "start": 28.78,
+  "end": 29.22
+ },
+ {
+  "word": "A",
+  "start": 29.58,
+  "end": 29.64
+ },
+ {
+  "word": "few",
+  "start": 29.7,
+  "end": 29.879
+ },
+ {
+  "word": "books",
+  "start": 29.919,
+  "end": 30.16
+ },
+ {
+  "word": "were",
+  "start": 30.199,
+  "end": 30.32
+ },
+ {
+  "word": "debated",
+  "start": 30.34,
+  "end": 30.78
+ },
+ {
+  "word": "for",
+  "start": 30.84,
+  "end": 30.92
+ },
+ {
+  "word": "a",
+  "start": 30.98,
+  "end": 31.02
+ },
+ {
+  "word": "while.",
+  "start": 31.08,
+  "end": 31.36
+ },
+ {
+  "word": "Most",
+  "start": 31.72,
+  "end": 32.08
+ },
+ {
+  "word": "never",
+  "start": 32.28,
+  "end": 32.48
+ },
+ {
+  "word": "needed",
+  "start": 32.54,
+  "end": 32.76
+ },
+ {
+  "word": "a",
+  "start": 32.78,
+  "end": 32.86
+ },
+ {
+  "word": "vote.",
+  "start": 32.9,
+  "end": 33.18
+ },
+ {
+  "word": "Then",
+  "start": 33.54,
+  "end": 33.82
+ },
+ {
+  "word": "in",
+  "start": 34.08,
+  "end": 34.2
+ },
+ {
+  "word": "367,",
+  "start": 34.26,
+  "end": 35.2
+ },
+ {
+  "word": "a",
+  "start": 35.56,
+  "end": 35.6
+ },
+ {
+  "word": "bishop",
+  "start": 35.68,
+  "end": 35.98
+ },
+ {
+  "word": "in",
+  "start": 36.02,
+  "end": 36.18
+ },
+ {
+  "word": "Egypt",
+  "start": 36.26,
+  "end": 36.6
+ },
+ {
+  "word": "named",
+  "start": 36.72,
+  "end": 36.98
+ },
+ {
+  "word": "Athanasius",
+  "start": 37.06,
+  "end": 37.78
+ },
+ {
+  "word": "listed",
+  "start": 38.06,
+  "end": 38.4
+ },
+ {
+  "word": "the",
+  "start": 38.44,
+  "end": 38.54
+ },
+ {
+  "word": "27",
+  "start": 38.6,
+  "end": 39.22
+ },
+ {
+  "word": "books",
+  "start": 39.3,
+  "end": 39.6
+ },
+ {
+  "word": "of",
+  "start": 39.66,
+  "end": 39.72
+ },
+ {
+  "word": "the",
+  "start": 39.76,
+  "end": 39.82
+ },
+ {
+  "word": "New",
+  "start": 39.88,
+  "end": 40.0
+ },
+ {
+  "word": "Testament,",
+  "start": 40.08,
+  "end": 40.56
+ },
+ {
+  "word": "the",
+  "start": 40.92,
+  "end": 41.04
+ },
+ {
+  "word": "same",
+  "start": 41.14,
+  "end": 41.4
+ },
+ {
+  "word": "27",
+  "start": 41.46,
+  "end": 42.14
+ },
+ {
+  "word": "you",
+  "start": 42.24,
+  "end": 42.34
+ },
+ {
+  "word": "have",
+  "start": 42.42,
+  "end": 42.62
+ },
+ {
+  "word": "today.",
+  "start": 42.66,
+  "end": 43.04
+ },
+ {
+  "word": "He",
+  "start": 43.7,
+  "end": 43.84
+ },
+ {
+  "word": "didn't",
+  "start": 43.88,
+  "end": 44.22
+ },
+ {
+  "word": "vote",
+  "start": 44.28,
+  "end": 44.5
+ },
+ {
+  "word": "the",
+  "start": 44.52,
+  "end": 44.6
+ },
+ {
+  "word": "books",
+  "start": 44.64,
+  "end": 44.88
+ },
+ {
+  "word": "in.",
+  "start": 44.98,
+  "end": 45.2
+ },
+ {
+  "word": "He",
+  "start": 45.56,
+  "end": 45.68
+ },
+ {
+  "word": "wrote",
+  "start": 45.72,
+  "end": 45.96
+ },
+ {
+  "word": "down",
+  "start": 46.0,
+  "end": 46.24
+ },
+ {
+  "word": "what",
+  "start": 46.28,
+  "end": 46.38
+ },
+ {
+  "word": "the",
+  "start": 46.42,
+  "end": 46.5
+ },
+ {
+  "word": "churches",
+  "start": 46.56,
+  "end": 47.0
+ },
+ {
+  "word": "had",
+  "start": 47.06,
+  "end": 47.24
+ },
+ {
+  "word": "already",
+  "start": 47.34,
+  "end": 47.68
+ },
+ {
+  "word": "been",
+  "start": 47.72,
+  "end": 47.88
+ },
+ {
+  "word": "reading",
+  "start": 47.94,
+  "end": 48.32
+ },
+ {
+  "word": "for",
+  "start": 48.38,
+  "end": 48.56
+ },
+ {
+  "word": "200",
+  "start": 48.64,
+  "end": 49.28
+ },
+ {
+  "word": "years.",
+  "start": 49.38,
+  "end": 49.8
+ }
+]

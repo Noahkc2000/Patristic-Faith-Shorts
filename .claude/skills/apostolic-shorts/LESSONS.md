@@ -269,3 +269,9 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   known drop-off points (context dump, 40-50% sag, the answer moment, the end signal); one honest comment question in the pinned
   comment; fast but never brainrot (CHANNEL_DIRECTION.md §8E). Run qa_pacing.py on every voiceover. Past videos all had 8-36
   pauses > 0.45 s (manger: 1.9 s of dead air in 28 s).
+- [2026-12-05] OWNER WAIVED SAMPLES for the canon video ("i dont need samples just follow what you know with precision, be
+  meticulous and put alot of effort into each video ... render this one now with no stops"): build, self-QA every frame
+  (stills sheet + full-size crops + all QA tools), render and deliver the final without stopping for approval. Self-QA catches
+  from canon: labels must never sit in the caption zone (430-700) while a caption shows; a raised voting hand needs
+  handShape 'open' (the default fist reads as a protest); place/date stamps REPLACE the caption words (hide) so a name is never
+  shown twice; hook text that must stay readable through a punch-in goes in SCREEN space, not inside the Cam.

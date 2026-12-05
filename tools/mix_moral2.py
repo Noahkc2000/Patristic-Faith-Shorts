@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Mixes voice + room tone + effects with exact level rules, writes the mix and the level-matched stems for QA.
 Usage: python3 tools/mix_moral2.py vo_processed.wav TOTAL_SECONDS"""
-import json, sys, wave
+import json, os, sys, wave
 import numpy as np
 from scipy.signal import lfilter
 
 SR = 44100
 vo_path, TOTAL = sys.argv[1], float(sys.argv[2])
 N = int(TOTAL * SR)
+P = os.environ.get('PREFIX', 'moral2')   # which video's room/fx files to mix (out/<P>_room.wav …)
 
 
 def read(p):
@@ -27,7 +28,7 @@ def write(p, x):
 
 
 db = lambda x: 20 * np.log10(np.maximum(x, 1e-9))
-vo, room, fx = read(vo_path), read('out/moral2_room.wav'), read('out/moral2_fx.wav')
+vo, room, fx = read(vo_path), read(f'out/{P}_room.wav'), read(f'out/{P}_fx.wav')
 win = int(0.05 * SR)
 rms = lambda x: np.sqrt(np.convolve(x ** 2, np.ones(win) / win, mode='same'))
 vo_r = rms(vo)
@@ -39,7 +40,7 @@ vo_peak_db = db(np.percentile(vo_r[speech], 95))
 room *= (vo_level * 10 ** (-38 / 20)) / (np.sqrt(np.mean(room ** 2)) + 1e-12)
 
 # effects: each event 12 dB under the voice level around it (or under typical speech level in pauses)
-events = json.load(open('out/moral2_fx_list.json'))
+events = json.load(open(f'out/{P}_fx_list.json'))
 fx_r = rms(fx)
 gain = np.ones(N)
 for k, (t0, name) in enumerate(events):
@@ -67,6 +68,6 @@ fade = np.ones(N); fade[fs:fe] = np.linspace(1, 0, fe - fs) ** 1.5; fade[fe:] = 
 for x in (mix,): x *= fade
 vo_s, room_s, fx_s = vo * fade, room * fade, fx * fade
 peak = np.max(np.abs(mix)); k = 0.5 / peak
-write('out/moral2_mix.wav', mix * k)
-write('out/moral2_stem_vo.wav', vo_s * k); write('out/moral2_stem_room.wav', room_s * k); write('out/moral2_stem_fx.wav', fx_s * k)
+write(f'out/{P}_mix.wav', mix * k)
+write(f'out/{P}_stem_vo.wav', vo_s * k); write(f'out/{P}_stem_room.wav', room_s * k); write(f'out/{P}_stem_fx.wav', fx_s * k)
 print(f'mixed: room tone at -38 dB, {len(events)} effects at -12 dB under the voice (+5 dB ducking under speech)')
