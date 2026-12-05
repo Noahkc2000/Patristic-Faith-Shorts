@@ -44,3 +44,6 @@ Shots (9:16, 2160x3840, 16-bit PNG, Cycles 40 samples + adaptive 0.02 + OpenImag
 
 Known limits / next improvements: prayer-rope knots read as round beads beyond close range (a dedicated close-up would show
 the weave); the outside landscape is a stylised layered backdrop (fine through a window, not for an exterior shot).
+
+## Owner decision
+**2026-12-05: APPROVED** ("yes you have my okay for the 3D lighting test"). This benchmark is the reference look for 3D sets; the church nave is unblocked.

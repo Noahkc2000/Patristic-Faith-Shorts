@@ -48,8 +48,8 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   Shader cost switches (master_materials.py): AFA_AO_SAMPLES (6), AFA_BEVEL_SAMPLES (4), AFA_EDGE_NORMAL (0 = off).
 #   LIBRARY BUILT 2026-12-02: materials/master_materials.blend (44 presets on 23 masters), lighting/<10 rigs>.blend,
 #   cameras/camera_rigs.blend, props/<category>/*.blend, sets/lookdev_benchmark.blend. Rebuild: build_library.py.
-#   LOOKDEV BENCHMARK 2026-12-02 rendered at 4K (docs/lookdev/2026-12-02/REVIEW.md) — AWAITING OWNER APPROVAL.
-#   ⛔ Do NOT build the church nave until the owner approves the benchmark (owner instruction 2026-12-02).
+#   LOOKDEV BENCHMARK 2026-12-02 rendered at 4K (docs/lookdev/2026-12-02/REVIEW.md) — ✅ APPROVED by the owner 2026-12-05.
+#   It is now the reference look for 3D sets; the church nave may be built (still follow BLENDER_PRO_PIPELINE.md).
 
 # ★ BEFORE building ANY interior, building, solid 3D object, water or wind scene, READ IN FULL (owner, 2026-12-02):
 #   `.claude/skills/apostolic-shorts/references/pack2/INTERIORS_AND_3D.md` (rooms/buildings in real 3D coordinates through ONE
