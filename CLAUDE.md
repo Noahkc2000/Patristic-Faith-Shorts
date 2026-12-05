@@ -14,6 +14,9 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   its finished work to `main` (pull --rebase first) so the other account sees it; if a session started on a `claude/...` branch,
 #   merge it into main and push main. Never leave rules, lessons or video code only on a side branch.
 
+# ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked, and the
+#   possible broader-audience direction (Protestants/Catholics; NOT decided). Read it for any strategy or direction question.
+
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
 #   `.claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md` (menu of methods + evidence) and ENGAGEMENT_PLAYBOOK.md
 #   (process), CHOOSE the hooks/structure/visual devices that fit THIS script (don't make every video the same — check
