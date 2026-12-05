@@ -18,10 +18,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HERE = Path(__file__).resolve().parent
-DEFAULT_VOICE = "eVbXsk380msCd98VvvmQ"  # Patristic Faith Animated narrator
+DEFAULT_VOICE = "C9fbwSpEaejywLWx722Z"  # Marcus - Classic Audiobook Narrator (owner pick 2026-12-05; old voices: eVbXsk380msCd98VvvmQ, zfc8CJQpe8Kqyl0vvCzo)
 # Spoken respellings (word -> what the voice is sent). Captions keep the real spelling.
 PRONUNCIATIONS = {"Nyssa": "Nissa", "Cyril": "Seerul"}
-DEFAULT_MODEL = "eleven_multilingual_v2"
+DEFAULT_MODEL = "eleven_v4"
 
 
 def load_env():

@@ -35,7 +35,7 @@ Files in this skill (open them when the step needs them):
 ## 1. Workflow (in order)
 1. **Script** — follow `references/ENGAGEMENT_PLAYBOOK.md` §1–2 (brief, 3 hooks, scorecard) → ~125–145 words, 45–62 s, credible,
    theologically precise, with sources. Owner approves.
-2. **Voiceover** — ElevenLabs voice `eVbXsk380msCd98VvvmQ`, model eleven_multilingual_v2 (`voiceover/make_voiceover.py`), or the
+2. **Voiceover** — ElevenLabs voice Marcus `C9fbwSpEaejywLWx722Z`, model eleven_v4 (owner pick 2026-12-05) (`voiceover/make_voiceover.py`), or the
    owner's upload. Check the uploaded audio is really this video's script (once it was the wrong video's VO).
 3. **Word timings** — `python3 tools/stt.py voice.mp3 src/data/<name>_words.json`. Then check speaking speed per sentence
    (letters/s); a sentence far faster than the rest sounds glitchy → re-generate just that sentence (LESSONS: Voice).

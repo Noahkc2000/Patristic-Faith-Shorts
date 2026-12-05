@@ -2,7 +2,7 @@
 
 ## What it is
 - **Name:** Patristic Faith Animated (the newer standards also say "Apostolic Faith Animated"). YouTube Shorts: 1080×1920,
-  about 45–60 s, ElevenLabs narrator voice `eVbXsk380msCd98VvvmQ`, no music, quiet real sound effects.
+  about 45–60 s, ElevenLabs narrator voice Marcus `C9fbwSpEaejywLWx722Z` on Eleven v4 (from 2026-12-05), story score (piano + strings), quiet real sound effects.
 - **Content:** stories of the saints and Church Fathers, Bible stories, arguments for God, and the Orthodox Christian faith.
 - **Tone:** reverent, warm, calm and credible. A storyteller by lamplight, not a cartoon. Honest hooks with sources, never clickbait.
 - **Look:** code-drawn 2D storybook characters (shared rig, unique faces) in rich layered sets, with some 3D (Blender) sets.

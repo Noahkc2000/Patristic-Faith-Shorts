@@ -202,7 +202,7 @@ staring ahead instead of looking up · a 1 s white washout after Christ · a flo
 - Frame numbers for phrases: `node tools/key_frames.mjs "crash down@0.5"`
 
 ## Voice (ElevenLabs)
-- Voice ID: `eVbXsk380msCd98VvvmQ` (default in `voiceover/make_voiceover.py`). Model: eleven_multilingual_v2.
+- Voice ID: `C9fbwSpEaejywLWx722Z` = **Marcus – Classic Audiobook Narrator** (owner pick 2026-12-05, saved in the owner's ElevenLabs account as "Marcus - AFA Narrator"; default in `voiceover/make_voiceover.py`). Model: **eleven_v4** (owner uses v4; "..." pauses work). Old voices retired: `eVbXsk380msCd98VvvmQ` (Brady J), Mark – Natural Conversations (owner's UI voice before; too common).
 - Pronunciations (sent as respellings; captions keep the real spelling):
   - "Nyssa" = NISS-uh (sent as "Nissa")
   - "Cyril" = SEER-ul (sent as "Seerul")
@@ -506,6 +506,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-04] THUMBNAIL TEXT (owner: "do big channels use text… we could do better"): research — Shorts thumbnails don't show in the swipe feed (frame 1 does; the custom thumbnail shows in channel grid/search/subscriptions); big channels use 0–3 words. So: AT MOST 3 WORDS, ideally a 2-word paradox the PICTURE proves, and the picture must intrigue with the words covered. Model now `src/manger/MangerThumb2.tsx` ("NEWBORN. / ALMIGHTY?" over the baby's tiny raised hand under a galaxy). Details in THUMBNAILS.md §0.
 * [2026-12-05] THUMBNAIL v3/v4 (owner): (1) MAKE THE HOLY FIGURE RECOGNISABLE — zoom out enough to show what identifies them (the Christ Child lying IN a carved stone manger with hay, the ox and donkey beside Him), not a close-up of an anonymous baby. (2) BODY PARTS SIZED TO THE PERSON — a newborn's hand is about 0.45 of His head height and the forearm about 0.5: short, chubby, a soft wrist roll, broad palm, short tapering fingers splayed a little when reaching, the arm coming free of the swaddling near the chest. Never adult-length limbs on a baby. Model: `RaisedHand` in src/manger/MangerThumb2.tsx.
 * [2026-12-05] STORY SCORE — THE NEW STANDARD (owner 2026-12-05, testing it "for a while"; supersedes "no music by default"): every new video gets a soft piano + strings cinematic score COMPOSED TO ITS VOICEOVER with ElevenLabs Music — curious hook → building → a soft swell on the key line → tender resolution (owner picked "number 2" of the manger music test; reference: afa-sfx-private/music/manger_score_piano_strings_30s.mp3). `python3 tools/make_score.py NAME --peak "key line" --mood wonder|tension|sorrow|triumph|peace` → pick a variant → `python3 tools/add_score.py premix.wav voice.mp3 score.mp3 out.wav --prefix NAME` (score 20 dB under the voice, ducked 4 dB more under speech, HPF 150 Hz, LPF 8 kHz, 1.5 s fades) → master → `SCORE=1 python3 tools/qa_audio.py final.mp4 NAME`. Effects rules stay the same. Music is chosen for ENGAGEMENT, not an Orthodox-only sound (broad Christian audience, docs/CHANNEL_OVERVIEW.md). Keep the chosen score in afa-sfx-private/music/.
+* [2026-12-05] NARRATOR VOICE = MARCUS FOR ALL VIDEOS FROM NOW ON (owner wanted a more unique storytelling voice than Mark – Natural Conversations, the library's most-cloned voice): `C9fbwSpEaejywLWx722Z` "Marcus – Classic Audiobook Narrator" on **Eleven v4**, saved to the owner's account as "Marcus - AFA Narrator". Owner did NOT like Jon (Warm & Grounded Storyteller). For a voice nobody else has later: Voice Design (API key now has Voice Generation + Voices Write) — several descriptions, audition over the story score.
 * [YYYY-MM-DD] [the rule]
 
 
@@ -526,7 +527,7 @@ Reuse these in every new video (all in `src/jonah/` unless noted):
 # STANDARD PRODUCTION FORMAT (use this for every new short)
 
 1. **Script** — 6 short paragraphs, one idea each (about 10 s each), calm and credible, with sources. Owner approves the script.
-2. **Voiceover** — owner records it in ElevenLabs (voice `eVbXsk380msCd98VvvmQ`) and uploads the MP3.
+2. **Voiceover** — owner records it in ElevenLabs (voice Marcus `C9fbwSpEaejywLWx722Z`, model Eleven v4) and uploads the MP3.
 3. **Word timings** — `python3 tools/stt.py voice.mp3 src/data/NAME_words.json` (exact time of every word).
 4. **Scene list** — one scene per paragraph; each scene's key image is placed on its words with `tl.at("phrase")`.
 5. **Visuals** — either (a) the owner's AI clips (Google Flow etc.), cut to the paragraphs with small speed changes, or
