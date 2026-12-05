@@ -87,6 +87,7 @@ export type PersonProps = {
   handShape?: {l?: HandKind; r?: HandKind}; // override the pose's hand shapes
   viseme?: string; // Rhubarb mouth shape (A–H, X) — only for the character who is speaking
   pitch?: number; // -1 looks up … 1 looks down (face features slide, eyes lead)
+  layer?: 'all' | 'body' | 'arms'; // desk scenes: draw 'body' behind the desk and 'arms' on top of it (forearms resting on the desk)
   hands?: {l: [number, number]; r: [number, number]}; // exact hand targets in rig units (overrides the pose), e.g. gripping a wrist
   eyesClosed?: number; // 0..1: eyes gently closed (sleep, prayer, death)
   tilt?: number; // extra head tilt in degrees (e.g. the inclined head of the Crucifixion icon)
@@ -369,6 +370,7 @@ export const Person: React.FC<PersonProps> = ({
   lookY = 0,
   hideBelow = false,
   beardOverArms,
+  layer = 'all',
   back = false,
   extra,
   opacity = 1,
@@ -1220,6 +1222,13 @@ export const Person: React.FC<PersonProps> = ({
 
   const breathScale = 1 + breath * 0.008;
 
+  if (layer === 'arms') {
+    return (
+      <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
+        <g transform={`translate(0 ${bob}) rotate(${sway})`}>{arm(armL, SL, -1)}{arm(armR, SR, 1)}</g>
+      </g>
+    );
+  }
   return (
     <g
       transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`}
@@ -1336,6 +1345,7 @@ export const Person: React.FC<PersonProps> = ({
         </g>
         {(() => {
           // AUTO beard layering (owner 2026-12-03): long beards fall in front of resting arms; raised hands in front of the chest stay on top.
+          if (layer === 'body') return null;
           const hasBeard = !back && !!look.beard && look.beard !== 'none' && beardOverArms !== false;
           const inFront = (A: {H: Pt}) => beardOverArms !== true && A.H[1] < -290 && Math.abs(A.H[0]) < 200;
           const under = hasBeard ? [[armL, SL, -1], [armR, SR, 1]].filter(([A]) => !inFront(A as {H: Pt})) : [];

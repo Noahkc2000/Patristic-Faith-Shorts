@@ -275,3 +275,9 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   from canon: labels must never sit in the caption zone (430-700) while a caption shows; a raised voting hand needs
   handShape 'open' (the default fist reads as a protest); place/date stamps REPLACE the caption words (hide) so a name is never
   shown twice; hook text that must stay readable through a punch-in goes in SCREEN space, not inside the Cam.
+- [2026-12-05] CANON v1 OWNER FIXES: (1) writers at a desk — draw `<Person layer="body">`, then a deep desk top, then
+  `<Person layer="arms">` so the forearms REST on the desk (never hand circles pasted over a thin desk strip: the arms looked
+  like they fell through the table); hand targets `deskHands()` in src/canon/CanonScenes.tsx. (2) Place-establishing shots need
+  real detail, not colour bands: layered hills with lit/shaded faces + haze, a perspective lake with glitter, broken wave
+  patches, reflections and floating boats, the city's real features, a textured, moving foreground — model
+  src/canon/NicaeaScene.tsx.

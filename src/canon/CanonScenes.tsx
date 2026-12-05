@@ -10,6 +10,7 @@ import {QuillHeld} from '../sack/SackScenes';
 import {uidOf} from '../props/Nature';
 import {CityDot, HangingLamp, INK, Label, MP, MedMap, PLACES, ReaderScroll, ScrollHeld, ScrollOpen, ScrollRolled, Stamp, cl, eio, eo, lin, p01, pop} from './CanonProps';
 import {ShotProps, Times} from './canonTimes';
+import {NicaeaExt} from './NicaeaScene';
 
 /* "Who actually chose the books of the Bible?" — 50 s. Hook H6 (myth vs truth) · S4 myth-bust + time travel · E3 quiet revelation
    as a HIDDEN ENDING (cut while the camera still moves, loop into frame 1).
@@ -212,30 +213,6 @@ export const S3: React.FC<ShotProps> = ({t, T}) => (
   </g>
 );
 /** Nicaea, AD 325 — the lake, the walls, the hall. The place stamp replaces the caption (no name shown twice). */
-const NicaeaExt: React.FC<{t: number}> = ({t}) => {
-  const id = uidOf();
-  return (
-    <g>
-      <defs><linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3E6E9E" /><stop offset="0.6" stopColor="#8AB8D8" /><stop offset="1" stopColor="#DCEAF0" /></linearGradient></defs>
-      <rect x={-300} y={-300} width={1680} height={1400} fill={`url(#${id}s)`} />
-      {Array.from({length: 5}).map((_, i) => <ellipse key={i} cx={((random(`nc${i}`) * 1300 + t * 14) % 1500) - 200} cy={760 + random(`nd${i}`) * 140} rx={170} ry={34} fill="#F4F8FA" opacity={0.55} />)}
-      <path d="M -300 980 Q 100 820 400 900 Q 700 800 1380 940 L 1380 1100 L -300 1100 Z" fill="#8FA88A" />
-      <path d="M -300 1040 Q 300 960 700 1010 Q 1000 980 1380 1020 L 1380 1100 L -300 1100 Z" fill="#7A9A6E" />
-      <rect x={-300} y={1100} width={1680} height={300} fill="#5E8EAE" />
-      {Array.from({length: 16}).map((_, i) => <path key={i} d={`M ${random(`lx${i}`) * 1080} ${1130 + random(`ly${i}`) * 240} q 12 -6 24 0 t 24 0`} stroke="#B8DCEC" strokeWidth={3} fill="none" opacity={0.4 + 0.3 * Math.sin(t * 2 + i)} />)}
-      <rect x={-300} y={1400} width={1680} height={1000} fill="#CDB892" />
-      <TexRect x={-300} y={1400} w={1680} h={1000} name="dirt" s={0.8} blend="multiply" o={0.5} />
-      <path d={`M -300 1520 ${Array.from({length: 16}).map((_, i) => `L ${-300 + i * 110} 1440 L ${-260 + i * 110} 1440 L ${-260 + i * 110} 1470 L ${-190 + i * 110} 1470 L ${-190 + i * 110} 1440`).join(' ')} L 1380 1440 L 1380 1520 Z`} fill="#BFA77E" stroke={INK} strokeWidth={5} />
-      {[60, 420, 800].map((x) => <g key={x}><TexRect x={x} y={1380} w={90} h={140} name="stone_ashlar" s={0.4} /><rect x={x} y={1380} width={90} height={140} fill="none" stroke={INK} strokeWidth={5} /></g>)}
-      <TexPath d="M 260 1440 L 260 1250 L 840 1250 L 840 1440 Z" name="marble_white" s={0.5} />
-      <path d="M 260 1440 L 260 1250 L 840 1250 L 840 1440 Z" fill="none" stroke={INK} strokeWidth={6} />
-      <TexPath d="M 230 1255 L 550 1110 L 870 1255 Z" name="roof" s={0.4} />
-      <path d="M 230 1255 L 550 1110 L 870 1255 Z" fill="none" stroke={INK} strokeWidth={6} />
-      {Array.from({length: 6}).map((_, i) => <path key={i} d={`M ${310 + i * 90} 1420 L ${310 + i * 90} 1320 Q ${345 + i * 90} 1280 ${380 + i * 90} 1320 L ${380 + i * 90} 1420 Z`} fill="#4A3A2C" />)}
-      {Array.from({length: 4}).map((_, i) => <path key={i} d={`M ${150 + i * 230 + Math.sin(t + i) * 10 + t * 18} ${880 + (i % 2) * 40} q 12 -10 24 0 q 12 -10 24 0`} stroke={INK} strokeWidth={3} fill="none" />)}
-    </g>
-  );
-};
 export const S4: React.FC<ShotProps> = ({t, T}) => (
   <g>
     <Cam t={t} keys={[{t: T.nicaea1, x: 540, y: 1200, z: 1.05}, {t: T.but, x: 540, y: 1260, z: 1.16, ease: 'sine'}]}>
@@ -354,29 +331,55 @@ const RomeRoom: React.FC<{t: number; dawn?: number}> = ({t, dawn = 0}) => {
     </g>
   );
 };
+
+/* A writing desk seen from the front and a little above: a deep top surface the forearms REST on (owner 2026-12-05: arms
+   must never dip through the table). Draw order: room → <Person layer="body"> → <DeskTop> → paper/props → <Person layer="arms">. */
+const DESK_BACK = 1428;
+const DESK_FRONT = 1548;
+const DeskTop: React.FC = () => (
+  <g>
+    <path d={`M -120 ${DESK_BACK} L 1200 ${DESK_BACK} L 1220 ${DESK_FRONT} L -140 ${DESK_FRONT} Z`} fill="#6A4A2A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    <TexPath d={`M -120 ${DESK_BACK} L 1200 ${DESK_BACK} L 1220 ${DESK_FRONT} L -140 ${DESK_FRONT} Z`} name="wood" s={0.5} blend="multiply" o={0.6} />
+    <rect x={-120} y={DESK_BACK + 3} width={1320} height={10} fill="#1B1208" opacity={0.25} />
+    <line x1={-140} x2={1220} y1={DESK_FRONT - 4} y2={DESK_FRONT - 4} stroke="#B08458" strokeWidth={4} opacity={0.5} />
+    <rect x={-140} y={DESK_FRONT} width={1360} height={500} fill="#3E2A18" stroke={INK} strokeWidth={6} />
+    <TexRect x={-140} y={DESK_FRONT} w={1360} h={500} name="wood" s={0.6} blend="multiply" o={0.7} />
+  </g>
+);
+/** A sheet lying on the desk, under the writer's hands; `prog` = how much of the last line is written. */
+const DeskPaper: React.FC<{cx: number; prog?: number}> = ({cx, prog = 1}) => (
+  <g>
+    <path d={`M ${cx - 175} ${DESK_FRONT - 22} L ${cx + 195} ${DESK_FRONT - 22} L ${cx + 180} ${DESK_BACK + 22} L ${cx - 165} ${DESK_BACK + 22} Z`} fill="#1B1208" opacity={0.18} transform="translate(6 5)" />
+    <path d={`M ${cx - 175} ${DESK_FRONT - 22} L ${cx + 195} ${DESK_FRONT - 22} L ${cx + 180} ${DESK_BACK + 22} L ${cx - 165} ${DESK_BACK + 22} Z`} fill="#F2E6C8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    {[0, 1, 2, 3, 4].map((k) => {
+      const y = DESK_BACK + 36 + k * 13;
+      const w = 300 + k * 4;
+      return <line key={k} x1={cx - 140 - k * 2} x2={cx - 140 - k * 2 + w * (k < 4 ? 1 : prog)} y1={y} y2={y} stroke="#6A5034" strokeWidth={3} />;
+    })}
+  </g>
+);
+/** Hand targets (rig units) for writing at the desk: forearms lie on the desk, elbows out and down, hands on the sheet. */
+const deskHands = (wr: number): {l: [number, number]; r: [number, number]} => ({l: [-75, -290], r: [70 + wr, -288]});
+
 export const S8: React.FC<ShotProps> = ({t, T}) => {
   const writing = t < T.justin + 0.15 || t > T.described ? Math.sin(t * 19) * 7 : 0;
   const up = p01(t, T.justin - 0.1, T.justin + 0.25) * (1 - p01(t, T.described - 0.1, T.described + 0.2));
-  const justin = (
-    <Person look={JUSTIN} x={500} y={1780} scale={1.0} t={t} seed={155} hideBelow turn={0.15} lookX={0.1 + 0.2 * up} lookY={0.75 * (1 - up)} pitch={0.4 * (1 - up)}
-      expressions={[[-1, 'neutral'], [T.justin, 'serene']]} hands={{l: [-110, -372], r: [62 + writing, -368]}} handShape={{l: 'open', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
+  const justin = (layer: 'body' | 'arms') => (
+    <Person look={JUSTIN} x={500} y={1780} scale={1.0} t={t} seed={155} hideBelow turn={0.15} lookX={0.1 + 0.2 * up} lookY={0.75 * (1 - up)} pitch={0.4 * (1 - up)} layer={layer}
+      expressions={[[-1, 'neutral'], [T.justin, 'serene']]} hands={deskHands(writing)} handShape={{l: 'open', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
   );
   return (
     <g>
       <Cam t={t} keys={[{t: T.christian, x: 560, y: 1170, z: 1.3}, {t: T.justin - 0.05, x: 560, y: 1160, z: 1.33, ease: 'sine'}, {t: T.justin + 0.2, x: 540, y: 1150, z: 1.45, ease: 'expo'}, {t: T.sunday, x: 560, y: 1140, z: 1.48, ease: 'sine'}]}>
         <RomeRoom t={t} />
-        {justin}
-        <rect x={-100} y={1440} width={1280} height={56} fill="#6A4A2A" stroke={INK} strokeWidth={6} />
-        <TexRect x={-100} y={1440} w={1280} h={56} name="wood" s={0.5} blend="multiply" o={0.6} />
-        <rect x={-80} y={1494} width={1240} height={500} fill="#3E2A18" stroke={INK} strokeWidth={6} />
-        <path d="M 300 1442 L 780 1442 L 790 1406 L 290 1406 Z" fill="#F2E6C8" stroke={INK} strokeWidth={5} />
-        {[0, 1, 2].map((k) => <line key={k} x1={320} x2={320 + 420 * (k < 2 ? 1 : p01(t, T.christian, T.sunday))} y1={1416 + k * 9} y2={1416 + k * 9} stroke="#6A5034" strokeWidth={3} />)}
-        <rect x={210} y={1392} width={40} height={50} rx={6} fill="#2A2630" stroke={INK} strokeWidth={4} />
-        <defs><clipPath id="jHands"><circle cx={500 - 110} cy={1780 - 372} r={54} /><circle cx={500 + 62 + writing} cy={1780 - 368} r={54} /></clipPath></defs>
-        <g clipPath="url(#jHands)">{justin}</g>
+        {justin('body')}
+        <DeskTop />
+        <DeskPaper cx={510} prog={p01(t, T.christian, T.sunday)} />
+        <rect x={250} y={1446} width={40} height={50} rx={6} fill="#2A2630" stroke={INK} strokeWidth={4} />
+        {justin('arms')}
         <Shade lights={[{x: 800, y: 740, r: 900}]} dark={0.25} />
       </Cam>
-      <Label x={540} y={1330} text="ROME · AD 155" t={t} at={T.justin + 0.1} size={64} col="#F2D27A" />
+      <Label x={540} y={660} text="ROME · AD 155" t={t} at={T.justin + 0.1} size={64} col="#F2D27A" />
     </g>
   );
 };
@@ -451,23 +454,20 @@ export const S11: React.FC<ShotProps> = ({t, T}) => {
 /* =============================== S12 – S13: Peter calls Paul's letters Scripture (2 Peter 3:16) =============================== */
 export const S12: React.FC<ShotProps> = ({t, T}) => {
   const writing = Math.sin(t * 17) * 6;
-  const peter = (
-    <Person look={PETER_L} x={560} y={1800} scale={1.05} t={t} seed={316} hideBelow turn={-0.1} lookX={0} lookY={0.75} pitch={0.4}
-      expression="serene" hands={{l: [-110, -372], r: [60 + writing, -368]}} handShape={{l: 'open', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
+  const peter = (layer: 'body' | 'arms') => (
+    <Person look={PETER_L} x={560} y={1800} scale={1.05} t={t} seed={316} hideBelow turn={-0.1} lookX={0} lookY={0.75} pitch={0.4} layer={layer}
+      expression="serene" hands={deskHands(writing)} handShape={{l: 'open', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
   );
   return (
     <Cam t={t} keys={[{t: T.peter, x: 560, y: 1200, z: 1.4}, {t: T.pauls, x: 570, y: 1180, z: 1.48, ease: 'sine'}]}>
       <rect x={-300} y={-300} width={1680} height={2520} fill="#3A2A20" />
       <TexRect x={-300} y={-300} w={1680} h={2520} name="stone_ashlar" s={0.7} blend="multiply" o={0.6} />
       <Glow x={880} y={1300} r={700} o={0.6} />
-      {peter}
-      <rect x={-100} y={1440} width={1280} height={56} fill="#6A4A2A" stroke={INK} strokeWidth={6} />
-      <rect x={-80} y={1494} width={1240} height={500} fill="#3E2A18" stroke={INK} strokeWidth={6} />
-      <path d="M 340 1442 L 800 1442 L 810 1406 L 330 1406 Z" fill="#F2E6C8" stroke={INK} strokeWidth={5} />
-      {[0, 1, 2].map((k) => <line key={k} x1={360} x2={360 + 400 * (k < 2 ? 1 : p01(t, T.peter, T.pauls))} y1={1416 + k * 9} y2={1416 + k * 9} stroke="#6A5034" strokeWidth={3} />)}
-      <OilLamp x={900} y={1440} s={0.9} t={t} />
-      <defs><clipPath id="pHands"><circle cx={560 - 110 * 1.05} cy={1800 - 372 * 1.05} r={56} /><circle cx={560 + (60 + writing) * 1.05} cy={1800 - 368 * 1.05} r={56} /></clipPath></defs>
-      <g clipPath="url(#pHands)">{peter}</g>
+      {peter('body')}
+      <DeskTop />
+      <DeskPaper cx={570} prog={p01(t, T.peter, T.pauls)} />
+      <OilLamp x={900} y={1480} s={0.9} t={t} />
+      {peter('arms')}
       <Shade lights={[{x: 900, y: 1350, r: 900}]} dark={0.4} />
     </Cam>
   );
@@ -602,9 +602,9 @@ const AlexWindow: React.FC<{t: number}> = ({t}) => {
 /** The study (`write` 0/1: writing or looking up). Drawn twice: the figure, then his hands again over the desk (clip). */
 const Study: React.FC<{t: number; write: number; lookUp?: number; expr?: [number, string][]}> = ({t, write, lookUp = 0, expr}) => {
   const wr = write * Math.sin(t * 21) * 7;
-  const athan = (
-    <Person look={ATHAN} x={520} y={1790} scale={1.02} t={t} seed={367} hideBelow build={0.9} turn={0.1 * (1 - lookUp)} lookX={0.05 + 0.35 * lookUp} lookY={lin(0.75, -0.15, lookUp)} pitch={lin(0.4, -0.05, lookUp)}
-      expressions={(expr as never) ?? [[-1, 'serene']]} hands={{l: [-100, -372], r: [62 + wr, -368]}} handShape={{l: 'open', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
+  const athan = (layer: 'body' | 'arms') => (
+    <Person look={ATHAN} x={520} y={1790} scale={1.02} t={t} seed={367} hideBelow build={0.9} turn={0.1 * (1 - lookUp)} lookX={0.05 + 0.35 * lookUp} lookY={lin(0.75, -0.15, lookUp)} pitch={lin(0.4, -0.05, lookUp)} layer={layer}
+      expressions={(expr as never) ?? [[-1, 'serene']]} hands={deskHands(wr)} handShape={{l: 'open', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
   );
   return (
     <g>
@@ -617,17 +617,12 @@ const Study: React.FC<{t: number; write: number; lookUp?: number; expr?: [number
       {[0, 1].map((k) => <ellipse key={k} cx={110 + k * 70} cy={936} rx={36} ry={22} fill="#E8D8B0" stroke={INK} strokeWidth={4} />)}
       <rect x={60} y={958} width={260} height={16} fill="#5A3A22" stroke={INK} strokeWidth={4} />
       <AlexWindow t={t} />
-      {athan}
-      <rect x={-100} y={1440} width={1280} height={56} fill="#6A4A2A" stroke={INK} strokeWidth={6} />
-      <TexRect x={-100} y={1440} w={1280} h={56} name="wood" s={0.5} blend="multiply" o={0.6} />
-      <rect x={-80} y={1494} width={1240} height={500} fill="#3E2A18" stroke={INK} strokeWidth={6} />
-      <TexRect x={-80} y={1494} w={1240} h={500} name="wood" s={0.6} blend="multiply" o={0.7} />
-      <path d="M 300 1442 L 800 1442 L 810 1404 L 290 1404 Z" fill="#F2E6C8" stroke={INK} strokeWidth={5} />
-      {[0, 1, 2].map((k) => <line key={k} x1={315 + k * 6} x2={780 - k * 4} y1={1414 + k * 9} y2={1414 + k * 9} stroke="#6A5034" strokeWidth={3} />)}
-      <rect x={210} y={1392} width={40} height={50} rx={6} fill="#2A2630" stroke={INK} strokeWidth={4} />
-      <OilLamp x={900} y={1440} s={0.9} t={t} />
-      <defs><clipPath id="aHands"><circle cx={520 - 100 * 1.02} cy={1790 - 372 * 1.02} r={52} /><circle cx={520 + (62 + wr) * 1.02} cy={1790 - 368 * 1.02} r={52} /></clipPath></defs>
-      <g clipPath="url(#aHands)">{athan}</g>
+      {athan('body')}
+      <DeskTop />
+      <DeskPaper cx={530} />
+      <rect x={260} y={1446} width={40} height={50} rx={6} fill="#2A2630" stroke={INK} strokeWidth={4} />
+      <OilLamp x={900} y={1480} s={0.9} t={t} />
+      {athan('arms')}
       <Shade lights={[{x: 940, y: 1380, r: 900}, {x: 860, y: 900, r: 360}]} dark={0.42} />
     </g>
   );
@@ -637,8 +632,8 @@ export const S16: React.FC<ShotProps> = ({t, T}) => (
     <Cam t={t} keys={[{t: T.aBishop, x: 560, y: 1180, z: 1.28}, {t: T.athanasius - 0.05, x: 560, y: 1170, z: 1.32, ease: 'sine'}, {t: T.athanasius + 0.22, x: 540, y: 1150, z: 1.46, ease: 'expo'}, {t: T.listed, x: 560, y: 1140, z: 1.48, ease: 'sine'}]}>
       <Study t={t} write={1} />
     </Cam>
-    <Label x={540} y={1300} text="ALEXANDRIA · AD 367" t={t} at={T.egypt} size={62} col="#F2D27A" />
-    <Label x={540} y={1380} text="HIS EASTER LETTER" t={t} at={T.athanasius + 0.2} size={44} col="#FFFFFF" />
+    <Label x={540} y={650} text="ALEXANDRIA · AD 367" t={t} at={T.egypt} size={62} col="#F2D27A" />
+    <Label x={540} y={718} text="HIS EASTER LETTER" t={t} at={T.athanasius + 0.2} size={44} col="#FFFFFF" />
   </g>
 );
 
