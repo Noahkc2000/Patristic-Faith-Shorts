@@ -46,7 +46,7 @@ Files in this skill (open them when the step needs them):
 6. **Samples first** — stills of every scene (full-size face crops at every expression change) + a short sample clip; WAIT for
    approval before the full render.
 7. **Draft render** → 2 fps contact sheet → automated QA (§7) → fix → final.
-8. **Audio last** — room tone + soft visible-action SFX, NO music unless asked; −14 LUFS, TP ≤ −1 dBTP; print the numbers.
+8. **Audio last** — room tone + soft visible-action SFX + the STORY SCORE (tools/make_score.py → tools/add_score.py; owner standard 2026-12-05, see LESSONS.md); −14 LUFS, TP ≤ −1 dBTP; print the numbers.
 9. **Deliver** — `<topic>_v<N>.mp4` in /home/user (keep old versions), send with SendUserFile (never claim a file was sent
    without calling it), commit + push. Then title / description with sources / 3–5 hashtags / pinned comment / thumbnail.
 10. **Every correction** from the owner → fix it AND add a dated rule to the CLAUDE.md Corrections log (and LESSONS.md here).
@@ -186,7 +186,7 @@ feet on the ground at the right scale, low contrast behind faces, darker/clean b
 Captions: `Captions` bold white ALL-CAPS Montserrat ExtraBold, black outline, spoken word yellow `#FFD93B`, max 3 words / 12
 letters, size 112 auto-shrink, top ≈ 430, 2–4 emphasis words, hard swap + 3-frame pop (no fades), never split a name, never on a
 face, safe zone (not bottom ~22%, right ~15%, top ~8%), exact to the VO; `scrim` on bright frames.
-Audio: no music by default; continuous room tone per space (300–500 ms crossfades, never digital silence); ~8–12 SFX/min only for
+Audio: a quiet STORY SCORE composed to the VO (2026-12-05 standard); continuous room tone per space (300–500 ms crossfades, never digital silence); ~8–12 SFX/min only for
 VISIBLE actions, 10–14 dB under the VO, high-passed 120–150 Hz, ducked under speech; VO 2:1 compression + mild de-ess; fade out
 ~1.5 s before the end. Pipeline (copy the moral versions per video and rename): `tools/sfx_<name>.py` → `tools/mix_moral2.py`
 → `tools/master_moral2.sh` (hard-codes `public/moral/voice.mp3` and `out/moral2_*` — parameterise when copying).

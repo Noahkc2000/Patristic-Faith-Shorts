@@ -72,6 +72,10 @@ grep -i "gallop" public/sfx_lib/pro/catalog.csv     # find sounds (columns: cate
 Chant/choir (we use no music anyway). Otherwise: free itch.io packs with clear commercial licences (check each page), then
 code-generated sounds (`tools/make_assets.py`) as a last resort.
 
+## Music
+Standard since 2026-12-05: one STORY SCORE per video (see CLAUDE.md §10): tools/make_score.py → tools/add_score.py → master →
+`SCORE=1 tools/qa_audio.py`. Test beds and scores live in afa-sfx-private/music/ (README there). Comparison tool: tools/music_test.py.
+
 ## Rules (CLAUDE.md §10 still applies)
 Sounds only for VISIBLE actions, ~8–12 per minute, 10–14 dB under the voice, high-passed 120–150 Hz, 10–30 ms fades, no
 music by default, no whooshes on cuts. Record every library used in LICENSES.md.

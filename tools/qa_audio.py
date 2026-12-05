@@ -6,7 +6,7 @@
   4. Spectral-peak list per 5 s window of everything that is NOT the voice; fail on sustained tones (music).
   5. Integrated loudness and true peak.
 Usage: python3 tools/qa_audio.py final.mp4 [stem_prefix]   (stems out/<prefix>_stem_*.wav from the mix script; default moral2)"""
-import json, subprocess, sys, wave
+import json, os, subprocess, sys, wave
 import numpy as np
 
 SR = 44100
@@ -85,7 +85,20 @@ for s0 in range(0, int(dur) - 4, 5):
     if prev is not None and any(any(abs(a - b) < 6 for b in prev) for a in strong): tonal.append(s0)
     prev = strong
 print(f'   sustained tones (music) across windows: {"none" if not tonal else tonal}')
-ok &= not tonal
+# The approved story score (owner 2026-12-05, tools/add_score.py) is music on purpose: pass SCORE=1 to allow it.
+# Its level is then checked instead: the score stem must stay >= 16 dB under the voice.
+if os.environ.get('SCORE') == '1':
+    import pathlib
+    sp = f'out/{PFX}_stem_score.wav'
+    if pathlib.Path(sp).exists():
+        sc = rd(sp); pm = rd(f'out/{PFX}_stem_premix.wav'); n2 = min(len(sc), len(pm), len(speech))
+        gap = db(np.sqrt(np.mean(pm[:n2][speech[:n2]] ** 2))) - db(np.sqrt(np.mean(sc[:n2][speech[:n2]] ** 2)) + 1e-12)
+        print(f'   story score allowed (SCORE=1): score is {gap:.1f} dB under the voice while speaking (must be >= 16)')
+        ok &= gap >= 16
+    else:
+        print('   story score allowed (SCORE=1) but no score stem found: ' + sp)
+else:
+    ok &= not tonal
 
 m = subprocess.run(['ffmpeg', '-hide_banner', '-i', final, '-af', 'loudnorm=I=-14:TP=-1:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
 j = json.loads(m[m.index('{', m.rfind('[Parsed_loudnorm')):].split('}')[0] + '}')

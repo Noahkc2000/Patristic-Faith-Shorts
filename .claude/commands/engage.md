@@ -12,7 +12,7 @@ Do this before writing any scene code. Explain everything in plain, simple sente
 1. Read `.claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md` (the menu of methods and why they work),
    `.claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md` (the process), `.claude/skills/apostolic-shorts/LESSONS.md`,
    and `docs/engagement_log.md` (what earlier videos used — don't repeat the last video's hook type, structure or signature
-   device unless the numbers show it works best). CLAUDE.md rules (reverence, honesty, no music, no crossfades, samples first)
+   device unless the numbers show it works best). CLAUDE.md rules (reverence, honesty, the quiet STORY SCORE (no other music), no crossfades, samples first)
    always win.
 2. Research the topic (primary sources first) and note every source.
 3. DIAGNOSE the idea: surprise core, the viewer's question, the peak emotion (aim for awe/wonder, not outrage), the ending
