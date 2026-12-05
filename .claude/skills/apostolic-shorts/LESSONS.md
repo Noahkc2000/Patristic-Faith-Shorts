@@ -264,3 +264,8 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   never "in the Orthodox Church we…". Church/bishops shown on screen stay Orthodox. HIDDEN ENDINGS are crucial: the payoff is the
   last line; no "So…/In the end…/That's why…"; no recap, held tableau or fade; score unresolved; loop to frame 1. Write the last
   line first. Full rules: docs/CHANNEL_DIRECTION.md; ideas: docs/VIDEO_IDEAS.md.
+- [2026-12-05] RETENTION ENGINE (owner stressed it): first word <= 0.3 s with motion + sound; hook stack (picture = line 1 =
+  on-screen text, clear on mute); line 1 <= 15 words, no setup; no dead air (tighten_vo.py; one deliberate pause only); fix the
+  known drop-off points (context dump, 40-50% sag, the answer moment, the end signal); one honest comment question in the pinned
+  comment; fast but never brainrot (CHANNEL_DIRECTION.md §8E). Run qa_pacing.py on every voiceover. Past videos all had 8-36
+  pauses > 0.45 s (manger: 1.9 s of dead air in 28 s).

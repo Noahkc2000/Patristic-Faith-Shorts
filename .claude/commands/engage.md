@@ -24,11 +24,16 @@ Do this before writing any scene code. Explain everything in plain, simple sente
 4. CHOOSE from the toolbox — only what this script needs: 1 hook type, 1 structure, 1 ending, 4–8 script devices,
    8–15 visual devices. For each choice give a one-line reason tied to this script. Also list 2–3 strong methods you chose
    NOT to use, and why (so the owner can ask for them).
-5. WRITE the LAST LINE FIRST (the hidden-ending payoff), then 3 hook options (say which you'd pick and why), the script with real spellings (~125–145 words, 45–62 s), and the
+5. WRITE the LAST LINE FIRST (the hidden-ending payoff), then 3 hook options built as a HOOK STACK (picture + line 1 + on-screen
+   text say the same tension; line 1 ≤ 15 words; readable on mute by ~1 s; CHANNEL_DIRECTION.md §8A) — say which you'd pick and why, the script with real spellings (~125–145 words, 45–62 s), and the
    ElevenLabs version (years as words, respellings, "…" pauses, no break tags). Check the script against the wording table
    and the hidden-ending checklist (no wrap-up words in the last 10 s; payoff = last sentence; loop into line 1).
+5b. RETENTION PASS on the script (§8B): delete every sentence that doesn't earn its place; mark the re-hook (~40–50%), the
+   second twist (60–75%), the one deliberate pause; no 3 long sentences in a row; one honest COMMENT QUESTION for the pinned
+   comment (§8D). After the voiceover: `tools/tighten_vo.py` then `tools/qa_pacing.py` — fix every FAIL before building scenes.
 6. PLAN THE PICTURE: a beat map in ~3-second windows — words · what appears/changes on screen · camera · face/gesture ·
-   sound · which toolbox device. Flag any window where nothing changes or a named thing isn't shown, and fix it.
+   sound · which toolbox device. Flag any window where nothing changes or a named thing isn't shown, and fix it. Mark the frame-1 action and the cut by
+   ~1.5 s, on-screen labels for names/dates/verses (mute viewers), and check every device against the brainrot table (§8E).
 7. Title + thumbnail pair (the thumbnail adds to the title), keywords, hashtags, pinned-comment question.
 8. Show the owner all of this in one message and WAIT for his OK before the voiceover, shot list or code.
    After the video ships, add a row to `docs/engagement_log.md`.

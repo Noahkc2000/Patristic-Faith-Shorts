@@ -114,3 +114,67 @@ watching the loop. (Research notes and sources: ENGAGEMENT_TOOLBOX.md §2D/§3N.
 3. **Cross on historical church domes**: recommend the plain Greek cross for Byzantine-era scenes (more accurate);
    CLAUDE.md §11 currently says three-bar cross.
 4. **Channel name**: "Patristic Faith Animated" is unfamiliar to most Protestants; "Apostolic Faith Animated" is broader.
+
+## 8. RETENTION ENGINE — hooks, pacing, mute-proofing, comments (owner, 2026-12-05: "I'm really stressing it")
+An ADDITION to everything above and to the engagement toolbox, not a rework. Goal: quality content with strong watch time
+and rewatches, with no drop-off points. Fast ≠ frantic: the pace comes from the STORY moving, never from noise.
+
+### 8A. The first 3–5 seconds (decide the swipe)
+- **Sound and motion on frame 1.** The first word starts ≤ 0.30 s in (no silent intro, no breath, no logo, no title card).
+  The subject is already on screen and something is already moving.
+- **Hook stack:** the PICTURE, the SPOKEN line and the ON-SCREEN TEXT all say the same tension at once. A muted viewer must
+  understand the question by ~1 s from the captions plus the image.
+- **Line 1 ≤ 15 words, finished by ~4 s**, and it states the tension (a question, a contradiction, a twist, stakes). No
+  setup before it: never "Have you ever wondered…", "In this video…", "Let me tell you a story…", a date or a name first.
+  Context comes AFTER the hook, in one short sentence.
+- **Second beat by ~3–5 s** sharpens it (a stake, a surprising detail, "and the answer isn't what you think"). The first cut
+  or punch-in lands by ~1.5 s.
+- Write 3 hook options, choose with a reason (as before), and test them by reading frame 1 + line 1 on mute.
+
+### 8B. Pacing through the middle (no drop-off points)
+- **No dead air.** No gap between sentences > 0.45 s except ONE deliberate pause (≤ 0.8 s) right before a reveal.
+  `python3 tools/tighten_vo.py voice.mp3 words.json out.mp3 out_words.json --keep <word before the dramatic pause>`
+  shortens every other pause and shifts the word timings exactly (tested: 1.9 s removed from the manger VO, timings ±0.02 s).
+- **Pace** 145–175 words/min overall. Every sentence must earn its place: delete any sentence whose removal doesn't hurt
+  the story. Aim 110–140 words for 45–55 s.
+- **Picture:** a visible change every 1.5–3 s (cut, punch-in, new element, action onset); vary the rhythm (long-short-short-
+  long). Cuts are MOTIVATED by the words (a new idea, a new person, a reveal), never random.
+- **The known drop-off points and the fix for each:**
+  | Where viewers leave | Fix |
+  |---|---|
+  | 2–4 s: the hook promised something but nothing is happening | an action/onset on the first key word; the second beat by 5 s |
+  | the context dump (names, dates, background) | max ONE sentence of context at a time, shown with a stamp/label, never 3 long sentences in a row |
+  | ~40–50%: the "sag" | a re-hook turn ("But that wasn't the strange part.") + a new location/angle/visual idea |
+  | the answer moment (60–75%) — "I got it" | the SECOND TWIST (§5.3): the answer opens a bigger question |
+  | the end signal | the hidden ending (§5) |
+- **Mute-proof:** captions on every spoken word (the bold caption standard); key numbers, names, dates and Bible references
+  as short on-screen labels; every idea SHOWN, not only said. Test: watch the draft muted — the story must still read.
+- **Check it with numbers** before any scene is built and again on the final:
+  `python3 tools/qa_pacing.py src/data/NAME_words.json [VIDEO_SECONDS]` (first word, hook length, dead air, pace,
+  context dumps, wrap-up words, end timing). Plus `qa_video.py` for static shots > 4 s.
+
+### 8C. Endings that earn rewatches
+The hidden ending of §5 (payoff on the last line, cut 0.3–0.6 s after it, loop into frame 1). Prefer endings that change
+the meaning of the opening, so a second watch rewards the viewer (they see the clue they missed).
+
+### 8D. A reason to comment (every video) — honest, never begging
+- Each video has ONE genuine, debatable question for viewers. It is NOT spoken as a wrap-up (that would signal the end). Put it:
+  (a) as the pinned comment (always), (b) in the description, and optionally (c) as the last line itself when the last line
+  naturally IS a question ("If Mary had four other sons, why did her dying Son hand her to John?").
+- Good comment questions: a fair two-sided choice ("Peter or Judas — whose failure is harder to come back from?"), "which
+  verse would you add?", "what did your church teach you about this?", "did you know this before?". Controversial topics
+  bring comments by themselves: mention the strongest opposing view fairly so its defenders want to answer.
+- Never: "comment AMEN", "type 1 if…", "only true Christians will share", guilt or fake urgency.
+- After upload: reply to the first comments quickly (the owner), and pin a good viewer comment if it adds something.
+
+### 8E. Not brainrot — where the line is
+| Quality fast pacing (DO) | Brainrot (NEVER) |
+|---|---|
+| cuts and punch-ins on meaningful words | constant zoom/shake on every word, flashing or strobing |
+| real sound effects for visible actions, 8–12 a minute | a whoosh/boom/meme sound on every cut |
+| captions in the bold standard, 2–4 emphasis words | every word a different colour, emoji spam, giant screaming text |
+| a calm, confident narrator moving briskly | shouting, "you WON'T believe this", fake urgency |
+| true twists and honest hooks the video pays off | fake cliffhangers, bait-and-switch, "part 2" that never comes |
+| one clear subject per shot | clutter, split-screen gameplay, unrelated stock clips |
+| reverence for holy figures | memes or jokes on Christ, Mary, saints or sacred moments |
+The narrator stays warm and credible; the viewer should leave having LEARNED something true and felt something real.

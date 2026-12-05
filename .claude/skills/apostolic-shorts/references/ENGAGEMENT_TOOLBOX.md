@@ -113,6 +113,9 @@ Rules: the hook is ≤ 12–15 words, a picture is in it, and the video delivers
 - **Plain language** [D] — top Shorts read at a very low reading level; short words, short sentences, one idea each.
 - **Rhythm** [C] — vary sentence length; a one-line paragraph or a "…" pause right before a reveal.
 
+### 2C+. RETENTION ENGINE (owner 2026-12-05) — hook stack, dead air, drop-off points, mute-proofing, comment question, the
+brainrot line: docs/CHANNEL_DIRECTION.md §8, checked with tools/qa_pacing.py and fixed with tools/tighten_vo.py.
+
 ### 2D. Endings (pick ONE) — and ALWAYS make it a HIDDEN ending (owner 2026-12-05, "crucial")
 Every ending type below is delivered as a hidden ending (full checklist: docs/CHANNEL_DIRECTION.md §5): the payoff IS the last
 line, no wrap-up words ("So…", "In the end…", "That's why…", "Remember…"), no recap/moral, no slow-down, no held tableau, no
