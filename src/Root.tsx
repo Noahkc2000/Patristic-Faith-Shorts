@@ -45,6 +45,7 @@ import {CanonVideo, canonDuration} from './canon/CanonVideo';
 import {CanonThumb} from './canon/CanonThumb';
 import {CanonThumb2} from './canon/CanonThumb2';
 import {CanonThumbA, CanonThumbB, CanonThumbC} from './canon/CanonThumbs3';
+import {BannerLamplightBible, BannerLamplit, BannerLampstand} from './brand/Banner';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot: React.FC = () => (
@@ -111,6 +112,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CanonThumbA" component={CanonThumbA} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="CanonThumbB" component={CanonThumbB} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="CanonThumbC" component={CanonThumbC} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="BannerLampstand" component={BannerLampstand} durationInFrames={1} fps={FPS} width={2560} height={1440} />
+    <Composition id="BannerLamplit" component={BannerLamplit} durationInFrames={1} fps={FPS} width={2560} height={1440} />
+    <Composition id="BannerLamplightBible" component={BannerLamplightBible} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="Canon" component={CanonVideo} durationInFrames={canonDuration} fps={FPS} width={W} height={H} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>

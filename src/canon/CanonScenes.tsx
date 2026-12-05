@@ -31,14 +31,14 @@ const BISHOPS: Look[] = [
   {...BISHOP_HIST, phelonion: '#E8DCC0', beard: 'medium', beardColor: '#6A5A4A', hair: '#6A5A4A', face: {eyeShape: 'almond', nose: 'button', stache: 'thin', lines: true}},
 ];
 /** Justin (2nd-c. Christian teacher in Rome): the philosopher's pallium over a tunic, dark full beard, short hair. */
-const JUSTIN: Look = {skin: '#D9A577', skinShade: '#BC8758', robe: '#E6DCC6', robeShade: '#CBBFA4', sleeves: 'normal', sleeveColor: '#E6DCC6', himation: '#7A6A52',
+export const JUSTIN: Look = {skin: '#D9A577', skinShade: '#BC8758', robe: '#E6DCC6', robeShade: '#CBBFA4', sleeves: 'normal', sleeveColor: '#E6DCC6', himation: '#7A6A52',
   beard: 'medium', beardColor: '#2E241C', hair: '#2E241C', hairStyle: 'short', face: {eyeShape: 'almond', eyeGap: 44, nose: 'long', stache: 'full', brow: 1.05}};
-const READER: Look = {...LAYMAN_4C, beard: 'short', beardColor: '#5A4030', hair: '#5A4030', face: {eyeShape: 'round', eyeGap: 42, nose: 'button', stache: 'thin'}};
+export const READER: Look = {...LAYMAN_4C, beard: 'short', beardColor: '#5A4030', hair: '#5A4030', face: {eyeShape: 'round', eyeGap: 42, nose: 'button', stache: 'thin'}};
 const ELDER: Look = {...LAYMAN_4C, robe: '#D8CCB2', robeShade: '#BCAE90', stripes: '#1F3A5F', beard: 'long', beardColor: '#D8D2C6', hair: '#D8D2C6', hairStyle: 'baldSides', face: {eyeShape: 'deep', nose: 'hook', stache: 'droop', lines: true}};
 const YOUNG: Look = {...LAYMAN_4C, robe: '#B8A27A', robeShade: '#9A8660', stripes: undefined, beard: 'none', hair: '#2A1E16', skin: '#C9935E', skinShade: '#AA7848', face: {eyeShape: 'round', eyeGap: 46, nose: 'dot'}};
 const WOMAN2: Look = {...WOMAN_4C, robe: '#7A4A3A', robeShade: '#5E382C', headColor: '#D8C8A8', headShade: '#B8A884', skin: '#D49E70', skinShade: '#B5825A'};
 const WOMAN3: Look = {...WOMAN_4C, robe: '#3E5A7A', robeShade: '#2C4460', headColor: '#EFE6D2', headShade: '#D2C6AA'};
-const ATHAN: Look = {...ATHANASIUS, face: {eyeShape: 'round', eyeGap: 42, nose: 'button', stache: 'full', lines: true}};
+export const ATHAN: Look = {...ATHANASIUS, face: {eyeShape: 'round', eyeGap: 42, nose: 'button', stache: 'full', lines: true}};
 const PETER_L: Look = {...PETER, face: {eyeShape: 'deep', eyeGap: 44, nose: 'long', stache: 'full', lines: true}};
 
 /* =============================== S1 + S2: the myth (0 – 4.64 s) =============================== */
@@ -425,7 +425,7 @@ export const S8: React.FC<ShotProps> = ({t, T}) => {
 /* =============================== S9 – S11: Sunday worship — the Gospels read beside the prophets =============================== */
 /** An open scroll held up to read, one hand on EACH roller (owner 2026-12-05: the reader's hands looked "attached to each
     other"). Parented to the LEFT hand (left roller at the palm); the right hand grips the right roller, `w` rig units away. */
-const OpenScrollHeld: React.FC<{w: number}> = ({w}) => (
+export const OpenScrollHeld: React.FC<{w: number}> = ({w}) => (
   <g transform="translate(0 -40)">
     <path d={`M 4 -78 L ${w - 4} -78 L ${w - 4} 92 L 4 92 Z`} fill="#F2E6C8" stroke={INK} strokeWidth={5} />
     <path d={`M 4 -78 L ${w - 4} -78 L ${w - 4} -62 L 4 -62 Z`} fill="#000" opacity={0.08} />
