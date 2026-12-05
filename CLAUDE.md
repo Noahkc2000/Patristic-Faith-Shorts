@@ -592,8 +592,9 @@ Reuse these in every new video (all in `src/jonah/` unless noted):
   `POST https://generativelanguage.googleapis.com/v1beta/openai/chat/completions` with header `Authorization: Bearer proxy-injected`
   (the proxy replaces it). Image models available: gemini-3.1-flash-image, gemini-3-pro-image, gemini-2.5-flash-image.
   The generated image comes back as `data:image/...;base64,...` in the response.
-- STATUS: billing NOT yet enabled (free tier returns 429 "limit: 0" for image models). The owner is enabling billing; once
-  they say "billing is on", make ONE sample background (ark in the desert, polished stylized-3D cartoon look, no people/
-  animals/text, lower third open for characters), composite the owner's code characters on it, and send the still for approval.
+- STATUS (owner decision 2026-12-05): NOT USING AI BACKGROUNDS FOR NOW. Enabling Gemini billing needs a $30 non-refundable
+  prepay (credits expire after 1 year); the owner chose BLENDER 3D SETS instead (lookdev benchmark approved the same day).
+  Don't ask the owner to enable billing again unless they bring it up. Huge landscapes/skies: Blender + code-drawn skies/
+  nature engine. If the owner later says "billing is on": pay only "Prepay – AI Studio", never the Cloud "Postpay" box.
 - Plan: AI backgrounds (rich lighting/texture like the reference channels) + the owner's consistent code characters,
   captions, timing and music on top in Remotion. Keep one fixed style prompt for all backgrounds so they match.
