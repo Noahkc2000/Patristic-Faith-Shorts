@@ -20,10 +20,9 @@ Sources: 2 Peter 3:16 · Justin Martyr, 1 Apology 67 · Eusebius, Church History
 • Eusebius, Church History 3.25: https://www.newadvent.org/fathers/250103.htm
 • Athanasius, Festal Letter 39 (AD 367): https://www.newadvent.org/fathers/2806039.htm
 
-## Tags (YouTube Studio "Tags" box)
-who chose the books of the bible, did constantine choose the bible, council of nicaea, nicaea bible myth, biblical canon,
-new testament canon, how the bible was formed, athanasius 367, festal letter 39, justin martyr, eusebius, early church,
-church history, da vinci code myth, christianity, bible history
+## Tags (optional — YouTube says tags play only a small role; most useful for common misspellings)
+who chose the books of the bible, did constantine choose the bible, council of nicaea, council of nicea, constantine bible myth,
+how the bible was formed, biblical canon, new testament canon, church history, athanasius
 
 ## Pinned comment
 Nicaea (325) produced a creed and 20 canons; none of them concern the books of the Bible. Sources: Justin Martyr, 1 Apology 67 ·
