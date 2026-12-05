@@ -8,6 +8,9 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 # head-angle/background references from the owner, reference-name → rig tables, and LESSONS.md from every video so far).
 # Load it for any new video or fix. Add every new owner correction there (LESSONS.md) as well as to the Corrections log below.
 
+# ★ NEW CLAUDE ACCOUNT / ENVIRONMENT (owner, 2026-12-05): owner steps in `docs/NEW_ACCOUNT_SETUP.md`; Claude's part = `/setup-account`
+#   (.claude/commands/setup-account.md: access check, tools, FilmCow library, API keys via secure form, proof render, setup script).
+
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
 #   `.claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md` (menu of methods + evidence) and ENGAGEMENT_PLAYBOOK.md
 #   (process), CHOOSE the hooks/structure/visual devices that fit THIS script (don't make every video the same — check
