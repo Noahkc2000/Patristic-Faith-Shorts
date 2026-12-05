@@ -24,8 +24,10 @@ Do this before writing any scene code. Explain everything in plain, simple sente
 4. CHOOSE from the toolbox — only what this script needs: 1 hook type, 1 structure, 1 ending, 4–8 script devices,
    8–15 visual devices. For each choice give a one-line reason tied to this script. Also list 2–3 strong methods you chose
    NOT to use, and why (so the owner can ask for them).
+4b. LENGTH EXAMINATION (owner 2026-12-05, CHANNEL_DIRECTION.md §9): list the beats this idea needs, pick 30–60 s (the
+   shortest that delivers the payoff credibly), explain why in plain words, and set the word budget (≈ seconds × 2.5).
 5. WRITE the LAST LINE FIRST (the hidden-ending payoff), then 3 hook options built as a HOOK STACK (picture + line 1 + on-screen
-   text say the same tension; line 1 ≤ 15 words; readable on mute by ~1 s; CHANNEL_DIRECTION.md §8A) — say which you'd pick and why, the script with real spellings (~125–145 words, 45–62 s), and the
+   text say the same tension; line 1 ≤ 15 words; readable on mute by ~1 s; CHANNEL_DIRECTION.md §8A) — say which you'd pick and why, the script with real spellings at the CHOSEN LENGTH (step 4b), and the
    ElevenLabs version (years as words, respellings, "…" pauses, no break tags). Check the script against the wording table
    and the hidden-ending checklist (no wrap-up words in the last 10 s; payoff = last sentence; loop into line 1).
 5b. RETENTION PASS on the script (§8B): delete every sentence that doesn't earn its place; mark the re-hook (~40–50%), the

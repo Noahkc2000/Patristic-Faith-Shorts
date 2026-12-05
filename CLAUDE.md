@@ -70,7 +70,7 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   `engine/camera.py`, `blender/` (sets + toon/outline render + camera JSON). Never fake perspective by eye.
 
 # ★ ANIMATION STANDARDS v2 — owner, 2026-12-01. READ FIRST. These WIN over every older rule below where they conflict.
-Channel name in the owner's new standards: "Apostolic Faith Animated". Default: Shorts 1080x1920, 30 fps, 45–62 s, ElevenLabs VO.
+Channel name in the owner's new standards: "Apostolic Faith Animated". Default: Shorts 1080x1920, 30 fps, LENGTH 30–60 s CHOSEN PER IDEA (CHANNEL_DIRECTION.md §9, 2026-12-05), ElevenLabs VO.
 Captions: keep the Jonah v5 bold style (owner: "as of now make that the way you do captions") — see the 2026-12-01 caption rule
 in the Corrections log — with v2 changes: NO opacity fades (hard swap + pop 0.9→1.0 over 3 frames), never split a name or set
 phrase, 2–4 emphasis words per video, never on faces, safe zone (not in bottom ~22%, right ~15%, top ~8%), match the VO exactly.
@@ -521,6 +521,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-05] NARRATOR VOICE = MARCUS FOR ALL VIDEOS FROM NOW ON (owner wanted a more unique storytelling voice than Mark – Natural Conversations, the library's most-cloned voice): `C9fbwSpEaejywLWx722Z` "Marcus – Classic Audiobook Narrator" on **Eleven v4**, saved to the owner's account as "Marcus - AFA Narrator". Owner did NOT like Jon (Warm & Grounded Storyteller). For a voice nobody else has later: Voice Design (API key now has Voice Generation + Voices Write) — several descriptions, audition over the story score.
 * [2026-12-05] NEW DIRECTION "FOR EVERY CHRISTIAN" + HIDDEN ENDINGS (owner: "this is the new normal"): see docs/CHANNEL_DIRECTION.md (wording table, topic mix, political guardrails, hidden-ending checklist) and docs/VIDEO_IDEAS.md. Tools changed to match: make_score.py composes an UNRESOLVED last section by default (`--ending resolve` = old tender resolution); add_score.py `--end-fade 0.25 --start-fade 0.3`; mix_moral2.py `END_FADE=0.25`. Open questions for the owner (don't change until he decides): three-bar cross channel mark → plain cross; the narrator monk on screen; plain Greek cross on Byzantine domes; channel name.
 * [2026-12-05] RETENTION ENGINE (owner: "I'm really stressing it" — hooks, retention, pacing, mute viewing, comments, rewatches, not brainrot): docs/CHANNEL_DIRECTION.md §8. New tools: `tools/qa_pacing.py` (first word, hook length, dead air, pace, context dumps, wrap-up words, end timing) and `tools/tighten_vo.py` (shortens pauses > 0.40 s, keeps chosen dramatic pauses, shifts word timings exactly; re-run Rhubarb after).
+* [2026-12-05] LENGTH PER IDEA (owner: "I want this to be what you do going forward"): every /engage includes a length examination — beats needed → the shortest 30–60 s length that delivers the payoff credibly, explained to the owner (CHANNEL_DIRECTION.md §9). The owner records the ElevenLabs audio from the plain script (words and punctuation only) and sends it back.
 * [YYYY-MM-DD] [the rule]
 
 
