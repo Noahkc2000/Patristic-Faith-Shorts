@@ -218,7 +218,7 @@ export const S4: React.FC<ShotProps> = ({t, T}) => (
     <Cam t={t} keys={[{t: T.nicaea1, x: 540, y: 1200, z: 1.05}, {t: T.but, x: 540, y: 1260, z: 1.16, ease: 'sine'}]}>
       <NicaeaExt t={t} />
     </Cam>
-    <Label x={540} y={520} text="NICAEA" t={t} at={T.nicaea1} size={120} col="#F2D27A" spacing={8} />
+    <Label x={540} y={520} text="NICAEA" t={t} at={T.nicaea1 + 0.17} size={120} col="#F2D27A" spacing={8} />
     <Label x={540} y={640} text="AD 325" t={t} at={T.n325} size={92} col="#FFFFFF" spacing={6} />
   </g>
 );

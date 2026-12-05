@@ -403,7 +403,7 @@ export const NicaeaExt: React.FC<{t: number}> = ({t}) => {
       <rect x={-300} y={-300} width={1700} height={LAKE_TOP + 320} fill={`url(#${id}s)`} />
       <circle cx={1150} cy={150} r={520} fill={`url(#${id}sun)`} opacity={0.6} />
       {/* high clouds: soft layered puffs with lit tops and grey-blue bellies, drifting */}
-      {[[120, 300, 1.0, 0], [620, 220, 1.3, 1], [980, 380, 0.8, 2], [380, 470, 0.55, 3]].map(([x, y, s, k]) => (
+      {[[120, 300, 1.0, 0], [620, 220, 1.3, 1], [980, 380, 0.8, 2], [400, 300, 0.55, 3]].map(([x, y, s, k]) => (
         <g key={k} transform={`translate(${x + t * (6 + k * 2)} ${y}) scale(${s})`} filter={`url(#${id}cb)`}>
           {Array.from({length: 7}).map((_, i) => <circle key={`b${i}`} cx={(i - 3) * 60 + (R(`cx${k}${i}`) - 0.5) * 30} cy={14 - Math.sin((i / 6) * Math.PI) * 40} r={44 + R(`cr${k}${i}`) * 34} fill="#A9C0D6" />)}
           {Array.from({length: 7}).map((_, i) => <circle key={`w${i}`} cx={(i - 3) * 60 + (R(`cx${k}${i}`) - 0.5) * 30 + 6} cy={-4 - Math.sin((i / 6) * Math.PI) * 40} r={(44 + R(`cr${k}${i}`) * 34) * 0.8} fill="#FBFDFF" opacity={0.95} />)}
