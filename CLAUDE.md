@@ -10,6 +10,9 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 
 # ★ NEW CLAUDE ACCOUNT / ENVIRONMENT (owner, 2026-12-05): owner steps in `docs/NEW_ACCOUNT_SETUP.md`; Claude's part = `/setup-account`
 #   (.claude/commands/setup-account.md: access check, tools, FilmCow library, API keys via secure form, proof render, setup script).
+#   SAVE TO main (owner, 2026-12-05): the owner works from two Claude accounts on this ONE repo. Every session commits and pushes
+#   its finished work to `main` (pull --rebase first) so the other account sees it; if a session started on a `claude/...` branch,
+#   merge it into main and push main. Never leave rules, lessons or video code only on a side branch.
 
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
 #   `.claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md` (menu of methods + evidence) and ENGAGEMENT_PLAYBOOK.md
