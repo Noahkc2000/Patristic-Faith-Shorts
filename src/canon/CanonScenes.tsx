@@ -18,7 +18,10 @@ import {NicaeaExt} from './NicaeaScene';
    night lamplight (Athanasius) → warm dawn map (the payoff). Every change is keyed to a word time. */
 
 /* ---------------- the cast (every man has his own face) ---------------- */
-export const CONSTANTINE: Look = {...EMPEROR, beard: 'none', face: {eyeShape: 'round', eyeGap: 48, nose: 'long', brow: 0.9}};
+/** Constantine as on his coins and the Rome colossus: clean-shaven, strong long face, aquiline nose, short fringe, the pearl
+    diadem with pendilia, the purple chlamys with gold borders, tablion and jewelled fibula (owner 2026-12-05: more detail). */
+export const CONSTANTINE: Look = {...EMPEROR, beard: 'none', imperial: true, chlamys: '#5E2A76', hair: '#4A3020',
+  face: {eyeShape: 'round', eyeGap: 48, nose: 'hook', brow: 0.95, smile: 0.35, long: 1.05}};
 const BISHOPS: Look[] = [
   {...BISHOP_HIST, beardColor: '#D8D2C6', hair: '#D8D2C6', face: {eyeShape: 'deep', nose: 'long', stache: 'full', lines: true}},
   {...BISHOP_HIST, phelonion: '#C9B48A', beard: 'pointed', beardColor: '#4A3A2C', hair: '#4A3A2C', hairStyle: 'short', face: {eyeShape: 'almond', nose: 'hook', stache: 'thin'}},
@@ -113,9 +116,10 @@ export const Pile: React.FC<{x: number; y: number}> = ({x, y}) => (
 /** Scroll A is mid-air on frame 1 (motion + sound on frame 1); B is raised, read, and thrown into the chest on "picked". */
 const S1Scene: React.FC<ShotProps> = ({t, T}) => {
   const throwB = T.picked - 0.12;
-  const handB: [number, number] = t < 0.45 ? [lin(230, 120, p01(t, 0.05, 0.45)), lin(-470, -540, p01(t, 0.05, 0.45))]
-    : t < throwB - 0.25 ? [120, -540 + Math.sin(t * 2) * 6] : t < throwB ? [lin(120, 70, p01(t, throwB - 0.25, throwB)), lin(-540, -600, p01(t, throwB - 0.25, throwB))]
-    : [lin(70, 240, p01(t, throwB, throwB + 0.18)), lin(-600, -440, p01(t, throwB, throwB + 0.18))];
+  // the scroll is held out to the side at reading distance (not against the cheek like a phone), then wound back and thrown
+  const handB: [number, number] = t < 0.45 ? [lin(230, 160, p01(t, 0.05, 0.45)), lin(-470, -548, p01(t, 0.05, 0.45))]
+    : t < throwB - 0.25 ? [160, -548 + Math.sin(t * 2) * 6] : t < throwB ? [lin(160, 140, p01(t, throwB - 0.25, throwB)), lin(-548, -600, p01(t, throwB - 0.25, throwB))]
+    : [lin(140, 240, p01(t, throwB, throwB + 0.18)), lin(-600, -440, p01(t, throwB, throwB + 0.18))];
   const holdingB = t >= 0.45 && t < throwB;
   const aK = p01(t, -0.25, 0.38);                 // scroll A: thrown just before frame 1, lands at 0.38 s
   const bK = p01(t, throwB, throwB + 0.42);
@@ -131,7 +135,7 @@ const S1Scene: React.FC<ShotProps> = ({t, T}) => {
       <ThroneHall t={t} />
       <Person look={CONSTANTINE} x={CX} y={CY} scale={CS} t={t} seed={190} hideBelow turn={0.12} lookX={looks.x} lookY={looks.y}
         expressions={[[-1, 'neutral'], [T.constantine, 'stern'], [throwB + 0.2, 'neutral']]}
-        hands={{l: [-170, -360], r: handB}} handShape={{l: 'open', r: holdingB ? 'grip' : 'open'}} hold={holdingB ? {r: <ScrollHeld a={-60} s={1.5} />} : undefined} />
+        hands={{l: [-170, -360], r: handB}} handShape={{l: 'open', r: holdingB ? 'grip' : 'open'}} hold={holdingB ? {r: <ScrollHeld a={-84} s={1.5} />} : undefined} />
       <Table y={1170} />
       <Pile x={PILE.x} y={PILE.y} />
       <GoldChest x={CHEST.x} y={CHEST.y} t={t} glow={p01(t, T.books1, T.books1 + 0.3)} />
@@ -186,19 +190,53 @@ const CouncilHall: React.FC<{t: number; vote?: number; raise?: number; cool?: bo
       <rect x={-54} y={-128} width={108} height={70} fill="#7A1F1F" stroke={INK} strokeWidth={5} />
       <path d="M 0 -122 L 0 -64 M -20 -100 L 20 -100" stroke="#E0BE4A" strokeWidth={6} />
     </g>
-    {[0, 1].map((row) => [0, 1, 2].map((k) => [-1, 1].map((sd) => {
-      const i = row * 6 + k * 2 + (sd > 0 ? 1 : 0);
-      const x = 540 + sd * (190 + k * 120 + row * 40), y = 1460 - row * 110, s = 0.42 - row * 0.08;
-      const up = vote > 0 && (i % 3 !== 1) ? eo(cl(vote * 1.6 - (i % 5) * 0.12)) : 0;   // staggered show of hands
-      const handUp: [number, number] = [sd < 0 ? lin(110, 150, up) : lin(-110, -150, up), lin(-330, -660, up)];
-      const rest: [number, number] = [sd < 0 ? -110 : 110, -330];
-      return <Person key={`${row}${k}${sd}`} look={BISHOPS[i % 6]} x={x} y={y} scale={s} t={t + i} seed={180 + i} hideBelow turn={-sd * 0.5} lookX={-sd * 0.4} lookY={up > 0 ? -0.1 : 0.1}
-        expression={i % 3 === 0 ? 'serene' : 'neutral'} hands={up > 0 ? (sd < 0 ? {l: rest, r: handUp} : {l: handUp, r: rest}) : undefined} handShape={up > 0 ? {l: 'open', r: 'open'} : undefined} />;
-    })))}
+    {/* the bishops on two tiers (owner 2026-12-05: arms bent the wrong way, the back row floating and overlapping the front):
+        the BACK row is drawn first and stands on a raised stone step whose front face hides them from the waist down; then the
+        front row stands behind a low marble rail. Raised hands rise from the natural rest pose along an arc to a REACHABLE
+        point above the shoulder (elbow out and down); the other arm hangs relaxed. */}
+    {(() => {
+      const bishop = (row: number, k: number, sd: number) => {
+        const i = row * 6 + k * 2 + (sd > 0 ? 1 : 0);
+        const x = 540 + sd * (190 + k * 120 + row * 40), y = row === 0 ? 1460 : 1376, s = row === 0 ? 0.42 : 0.34;
+        const voter = i % 3 !== 1;
+        const up = vote > 0 && voter ? eio(cl(vote * 1.6 - (i % 5) * 0.12)) : 0;   // staggered show of hands
+        const raiseSide = -sd;                                                      // the arm nearer the centre aisle goes up
+        const handUp: [number, number] = [raiseSide * (lin(92, 140, up) + Math.sin(Math.PI * up) * 45), lin(-225, -568, up)];
+        const rest: [number, number] = [-raiseSide * 92, -225];
+        const hands = up > 0 ? (raiseSide < 0 ? {l: handUp, r: rest} : {l: rest, r: handUp}) : undefined;
+        return <Person key={`${row}${k}${sd}`} look={BISHOPS[i % 6]} x={x} y={y} scale={s} t={t + i} seed={180 + i} hideBelow turn={-sd * 0.5} lookX={-sd * 0.4} lookY={up > 0 ? -0.1 : 0.1}
+          expression={i % 3 === 0 ? 'serene' : 'neutral'} hands={hands} handShape={up > 0 ? {l: 'open', r: 'open'} : undefined} />;
+      };
+      const stepD = (sd: number) => sd < 0 ? 'M -300 1318 L 392 1318 L 392 1420 L -300 1420 Z' : 'M 688 1318 L 1380 1318 L 1380 1420 L 688 1420 Z';
+      const railD = (sd: number) => sd < 0 ? 'M -300 1404 L 425 1404 L 425 1500 L -300 1500 Z' : 'M 655 1404 L 1380 1404 L 1380 1500 L 655 1500 Z';
+      return (
+        <g>
+          {[0, 1, 2].map((k) => [-1, 1].map((sd) => bishop(1, k, sd)))}
+          {[-1, 1].map((sd) => (
+            <g key={`st${sd}`}>
+              <path d={stepD(sd)} fill={cool ? '#77706C' : '#8A7458'} stroke={INK} strokeWidth={5} />
+              <TexPath d={stepD(sd)} name="stone_ashlar" s={0.35} blend="multiply" o={0.6} />
+              <path d={sd < 0 ? 'M -300 1318 L 392 1318' : 'M 688 1318 L 1380 1318'} stroke="#B8B0A8" strokeWidth={6} opacity={0.6} />
+              <path d={sd < 0 ? 'M -300 1330 L 392 1330 L 392 1346 L -300 1346 Z' : 'M 688 1330 L 1380 1330 L 1380 1346 L 688 1346 Z'} fill="#000" opacity={0.22} />
+            </g>
+          ))}
+          {[0, 1, 2].map((k) => [-1, 1].map((sd) => bishop(0, k, sd)))}
+          {[-1, 1].map((sd) => (
+            <g key={`rl${sd}`}>
+              <path d={railD(sd)} fill="#D8D0C2" stroke={INK} strokeWidth={5} />
+              <TexPath d={railD(sd)} name="marble_white" s={0.3} blend="multiply" o={0.7} />
+              <path d={sd < 0 ? 'M -300 1404 L 425 1404' : 'M 655 1404 L 1380 1404'} stroke="#F4EEE4" strokeWidth={6} />
+              {Array.from({length: 6}).map((_, q) => { const x = sd < 0 ? -230 + q * 110 : 695 + q * 110; return <rect key={q} x={x} y={1424} width={70} height={60} rx={6} fill="none" stroke="#9A9286" strokeWidth={4} />; })}
+              <path d={sd < 0 ? 'M -300 1500 L 425 1500' : 'M 655 1500 L 1380 1500'} stroke="#000" strokeWidth={10} opacity={0.25} />
+            </g>
+          ))}
+        </g>
+      );
+    })()}
     <rect x={850} y={1560} width={140} height={60} fill="#C9A24A" stroke={INK} strokeWidth={5} />
-    <Person look={CONSTANTINE} x={920} y={1700} scale={0.5} t={t} seed={191} turn={-0.5} lookX={-0.5} hideBelow expression="neutral" />
+    <Person look={CONSTANTINE} x={920} y={1700} scale={0.5} t={t} seed={191} turn={-0.5} lookX={-0.5} expression="neutral" />
     <Person look={BISHOPS[0]} x={330} y={1820} scale={0.62} t={t} seed={192} turn={0.35} lookX={0.4} lookY={-0.2} expression="serene"
-      hands={raise > 0 ? {l: [-120, -330], r: [lin(150, 200, raise), lin(-420, -700, raise)]} : undefined}
+      hands={raise > 0 ? {l: [-92, -225], r: [lin(92, 160, eio(raise)) + Math.sin(Math.PI * raise) * 40, lin(-225, -565, eio(raise))]} : undefined}
       hold={raise > 0 ? {r: <ScrollHeld a={-70} s={2.2} />} : undefined} />
     <Shade lights={[{x: 540, y: 700, r: 900}]} dark={0.28} />
   </g>
@@ -385,7 +423,23 @@ export const S8: React.FC<ShotProps> = ({t, T}) => {
 };
 
 /* =============================== S9 – S11: Sunday worship — the Gospels read beside the prophets =============================== */
-const HouseChurch: React.FC<{t: number; T: Times; reading?: number}> = ({t, T, reading = 1}) => {
+/** An open scroll held up to read, one hand on EACH roller (owner 2026-12-05: the reader's hands looked "attached to each
+    other"). Parented to the LEFT hand (left roller at the palm); the right hand grips the right roller, `w` rig units away. */
+const OpenScrollHeld: React.FC<{w: number}> = ({w}) => (
+  <g transform="translate(0 -40)">
+    <path d={`M 4 -78 L ${w - 4} -78 L ${w - 4} 92 L 4 92 Z`} fill="#F2E6C8" stroke={INK} strokeWidth={5} />
+    <path d={`M 4 -78 L ${w - 4} -78 L ${w - 4} -62 L 4 -62 Z`} fill="#000" opacity={0.08} />
+    {Array.from({length: 7}).map((_, i) => <line key={i} x1={18} x2={w - 18 - (i % 3) * 10} y1={-54 + i * 20} y2={-54 + i * 20} stroke="#7A5E3E" strokeWidth={4} opacity={0.75} />)}
+    {[0, w].map((x) => (
+      <g key={x}>
+        <rect x={x - 11} y={-94} width={22} height={202} rx={10} fill="#D9C69A" stroke={INK} strokeWidth={5} />
+        <rect x={x - 5} y={-110} width={10} height={18} rx={4} fill="#8A6A40" stroke={INK} strokeWidth={3} />
+        <rect x={x - 5} y={106} width={10} height={18} rx={4} fill="#8A6A40" stroke={INK} strokeWidth={3} />
+      </g>
+    ))}
+  </g>
+);
+export const HouseChurch: React.FC<{t: number; T: Times; reading?: number; readerExpr?: string; glow?: number}> = ({t, T, reading = 1, readerExpr = 'serene', glow = 0}) => {
   const id = uidOf();
   const people: [Look, number, number, number, number][] = [   // look, x, y, scale, seed
     [ELDER, 160, 1640, 0.62, 1], [WOMAN2, 300, 1690, 0.6, 2], [YOUNG, 440, 1660, 0.58, 3], [WOMAN3, 900, 1690, 0.6, 4], [LAYMAN_4C, 1010, 1650, 0.6, 5],
@@ -410,8 +464,9 @@ const HouseChurch: React.FC<{t: number; T: Times; reading?: number}> = ({t, T, r
       <rect x={780} y={1324} width={14} height={120} fill="#4A3220" /><rect x={946} y={1324} width={14} height={120} fill="#4A3220" />
       {[200, 880].map((x, i) => <HangingLamp key={x} x={x} y={500} t={t} seed={i + 3} chain={260} />)}
       {/* the reader stands, the people listen and look at him */}
-      <Person look={READER} x={620} y={1560} scale={0.72} t={t} seed={11} turn={-0.2} lookX={-0.1} lookY={0.55 * reading} pitch={0.25 * reading} expression="serene"
-        pose="book" hold={{l: <ReaderScroll />}} />
+      {glow > 0 && <Glow x={600} y={1120} r={420} o={glow} col="#FFD9A0" />}
+      <Person look={READER} x={620} y={1560} scale={0.72} t={t} seed={11} turn={-0.2} lookX={-0.1} lookY={0.55 * reading} pitch={0.25 * reading} expression={readerExpr as never}
+        hands={{l: [-97, -272], r: [97, -272]}} handShape={{l: 'grip', r: 'grip'}} hold={{l: <OpenScrollHeld w={194} />}} />
       {people.map(([lk, x, y, s, sd]) => <Person key={sd} look={lk} x={x} y={y} scale={s} t={t + sd} seed={30 + sd} turn={x < 620 ? 0.4 : -0.4} lookX={x < 620 ? 0.5 : -0.5} lookY={-0.1} expression={sd % 2 ? 'serene' : 'neutral'} />)}
       <Shade lights={[{x: 540, y: 820, r: 1000}]} dark={0.3} />
     </g>
@@ -600,10 +655,10 @@ const AlexWindow: React.FC<{t: number}> = ({t}) => {
   );
 };
 /** The study (`write` 0/1: writing or looking up). Drawn twice: the figure, then his hands again over the desk (clip). */
-const Study: React.FC<{t: number; write: number; lookUp?: number; expr?: [number, string][]}> = ({t, write, lookUp = 0, expr}) => {
+export const Study: React.FC<{t: number; write: number; lookUp?: number; expr?: [number, string][]; page27?: boolean; gaze?: [number, number]}> = ({t, write, lookUp = 0, expr, page27, gaze}) => {
   const wr = write * Math.sin(t * 21) * 7;
   const athan = (layer: 'body' | 'arms') => (
-    <Person look={ATHAN} x={520} y={1790} scale={1.02} t={t} seed={367} hideBelow build={0.9} turn={0.1 * (1 - lookUp)} lookX={0.05 + 0.35 * lookUp} lookY={lin(0.75, -0.15, lookUp)} pitch={lin(0.4, -0.05, lookUp)} layer={layer}
+    <Person look={ATHAN} x={520} y={1790} scale={1.02} t={t} seed={367} hideBelow build={0.9} turn={0.1 * (1 - lookUp)} lookX={gaze ? gaze[0] : 0.05 + 0.35 * lookUp} lookY={gaze ? gaze[1] : lin(0.75, -0.15, lookUp)} pitch={lin(0.4, -0.05, lookUp)} layer={layer}
       expressions={(expr as never) ?? [[-1, 'serene']]} hands={deskHands(wr)} handShape={{l: 'open', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
   );
   return (
@@ -620,6 +675,11 @@ const Study: React.FC<{t: number; write: number; lookUp?: number; expr?: [number
       {athan('body')}
       <DeskTop />
       <DeskPaper cx={530} />
+      {/* thumbnail only: a second leaf of the letter beside the lamp, the number of books in red */}
+      {page27 && <g transform="rotate(-6 790 1490)">
+        <path d="M 700 1532 L 870 1532 L 858 1448 L 712 1448 Z" fill="#F2E6C8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+        <text x={785} y={1525} textAnchor="middle" fontFamily="'EB Garamond', serif" fontWeight={700} fontSize={96} fill="#9E2B22">27</text>
+      </g>}
       <rect x={260} y={1446} width={40} height={50} rx={6} fill="#2A2630" stroke={INK} strokeWidth={4} />
       <OilLamp x={900} y={1480} s={0.9} t={t} />
       {athan('arms')}

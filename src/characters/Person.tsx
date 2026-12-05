@@ -54,6 +54,7 @@ export type Look = {
   loincloth?: boolean; // with kilt: plain linen loincloth, no collar (Christ on the cross, icon style)
   collar?: string; // Egyptian broad collar
   chlamys?: string; // emperor's cloak
+  imperial?: boolean; // 4th-c. imperial regalia detail: pearl diadem with pendilia, jewelled fibula, gold-bordered chlamys + tablion, gold collar
   himation?: string;
   modern?: {pants: string; shoes?: string; hood?: boolean};
   face?: FaceShape; // per-character face: no two men share the same template // present-day clothes: shirt/hoodie (robe colours) + trousers and shoes // outer robe draped over the left shoulder and round the body (Christ, apostles in icons)
@@ -592,8 +593,30 @@ export const Person: React.FC<PersonProps> = ({
           <g>
             <path d="M -88 -432 Q -150 -300 -146 -60 L -100 -50 Q -110 -300 -40 -420 Z" fill={look.chlamys} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
             <path d="M 88 -432 Q 150 -300 146 -60 L 100 -50 Q 110 -300 40 -420 Z" fill={look.chlamys} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
-            <rect x={-52} y={-300} width={44} height={60} fill={C.gold} stroke={INK} strokeWidth={5} />
-            <circle cx={76} cy={-420} r={14} fill={C.gold} stroke={INK} strokeWidth={5} />
+            {look.imperial ? (
+              <g>
+                {/* gold borders along the cloak's front edges */}
+                <path d="M -40 -420 Q -110 -300 -100 -50" fill="none" stroke={C.gold} strokeWidth={9} />
+                <path d="M 40 -420 Q 110 -300 100 -50" fill="none" stroke={C.gold} strokeWidth={9} />
+                {/* gold collar band on the tunic */}
+                <path d="M -70 -430 Q 0 -388 70 -430 L 62 -414 Q 0 -374 -62 -414 Z" fill={C.gold} stroke={INK} strokeWidth={4} />
+                {[-40, -14, 14, 40].map((dx) => <circle key={dx} cx={dx} cy={-404 + Math.abs(dx) * 0.28} r={4.5} fill="#FBF8F0" stroke={INK} strokeWidth={2} />)}
+                {/* the tablion: an embroidered gold panel on the front of the cloak */}
+                <rect x={-78} y={-318} width={58} height={74} fill={C.gold} stroke={INK} strokeWidth={5} />
+                <path d="M -49 -310 L -26 -281 L -49 -252 L -72 -281 Z" fill="none" stroke="#8A5A10" strokeWidth={4} />
+                <circle cx={-49} cy={-281} r={7} fill={C.red} stroke={INK} strokeWidth={2.5} />
+                {/* the jewelled crossbow fibula pinning the cloak on the right shoulder, with three pearl pendants */}
+                {[-10, 0, 10].map((dx) => <g key={dx}><line x1={76 + dx} y1={-410} x2={76 + dx} y2={-384 - Math.abs(dx)} stroke={C.gold} strokeWidth={2.5} /><circle cx={76 + dx} cy={-380 - Math.abs(dx)} r={4.5} fill="#FBF8F0" stroke={INK} strokeWidth={2} /></g>)}
+                <circle cx={76} cy={-422} r={19} fill={C.gold} stroke={INK} strokeWidth={5} />
+                <circle cx={76} cy={-422} r={9} fill="#2E6A4A" stroke={INK} strokeWidth={3} />
+                <circle cx={72} cy={-426} r={3} fill="#E8F4EC" />
+              </g>
+            ) : (
+              <g>
+                <rect x={-52} y={-300} width={44} height={60} fill={C.gold} stroke={INK} strokeWidth={5} />
+                <circle cx={76} cy={-420} r={14} fill={C.gold} stroke={INK} strokeWidth={5} />
+              </g>
+            )}
           </g>
         )}
       </g>
@@ -1009,6 +1032,27 @@ export const Person: React.FC<PersonProps> = ({
           </g>
         );
       case 'diadem':
+        if (look.imperial) {
+          // Constantine's coins: a band set with two rows of pearls and a central gem, pearl strings (pendilia) at the temples
+          const sw = Math.sin(t * 2.1 + seed) * 2.5;
+          return (
+            <g>
+              <path d="M -122 -602 Q 0 -642 122 -602 L 118 -566 Q 0 -606 -118 -566 Z" fill={C.gold} stroke={INK} strokeWidth={6} />
+              <path d="M -120 -596 Q 0 -634 120 -596" fill="none" stroke="#F4DC8A" strokeWidth={3} opacity={0.8} />
+              {Array.from({length: 12}).map((_, i) => { const dx = -110 + i * 20; if (Math.abs(dx) < 22 || Math.abs(Math.abs(dx) - 56) < 12) return null; return <circle key={`a${i}`} cx={dx} cy={-586 + dx * dx * 0.0011} r={5.5} fill="#FBF8F0" stroke={INK} strokeWidth={2} />; })}
+              <rect x={-13} y={-600} width={26} height={26} fill={C.red} stroke={INK} strokeWidth={4} transform="rotate(45 0 -587)" />
+              <circle cx={-3} cy={-592} r={3.2} fill="#FFD8D0" />
+              {[-56, 56].map((dx) => <ellipse key={dx} cx={dx} cy={-587 + dx * dx * 0.0011} rx={7} ry={9} fill="#2E6A4A" stroke={INK} strokeWidth={3} />)}
+              {[-1, 1].map((sd) => (
+                <g key={`p${sd}`} transform={`translate(${sd * 16} 0) rotate(${sw * sd} ${sd * 118} -572)`}>
+                  <line x1={sd * 118} y1={-572} x2={sd * 118} y2={-512} stroke={C.gold} strokeWidth={3} />
+                  {[0, 1, 2].map((k) => <circle key={k} cx={sd * 118} cy={-560 + k * 15} r={6} fill="#FBF8F0" stroke={INK} strokeWidth={2.2} />)}
+                  <path d={`M ${sd * 118} -518 Q ${sd * 118 + 9} -506 ${sd * 118} -494 Q ${sd * 118 - 9} -506 ${sd * 118} -518 Z`} fill={C.red} stroke={INK} strokeWidth={2.5} />
+                </g>
+              ))}
+            </g>
+          );
+        }
         return (
           <g>
             <path d="M -122 -600 Q 0 -640 122 -600 L 118 -568 Q 0 -606 -118 -568 Z" fill={C.gold} stroke={INK} strokeWidth={6} />
