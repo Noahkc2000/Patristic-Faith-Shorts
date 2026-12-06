@@ -31,6 +31,7 @@ import {StickSample, STICK_SAMPLE_FRAMES} from './stickman/StickSample';
 import {TBNAvatarMug, TBNAvatarShrug, TBNAvatarReceipt, TBNBanner, TBNBannerGuides} from './stickman/Brand';
 import {TBNReader, TBNBannerFlat, TBNBannerRoom, TBNBannerDoodles} from './stickman/BrandV2';
 import {TBNChairA, TBNChairB, TBNChairC, TBNFaceSheet} from './stickman/BrandV3';
+import {BatsVideo, BATS_FRAMES} from './stickman/bats/BatsVideo';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {MangerTest} from './manger/MangerTest';
 import {MangerThumb} from './manger/MangerThumb';
@@ -143,6 +144,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="StickExpressions" component={StickExpressions} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StickPoses" component={StickPoses} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StickVisemes" component={StickVisemes} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="BatsVideo" component={BatsVideo} durationInFrames={BATS_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="StickSample" component={StickSample} durationInFrames={STICK_SAMPLE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="TBNAvatarMug" component={TBNAvatarMug} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="TBNAvatarShrug" component={TBNAvatarShrug} durationInFrames={1} fps={FPS} width={800} height={800} />

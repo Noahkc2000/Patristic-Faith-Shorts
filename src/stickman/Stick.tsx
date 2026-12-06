@@ -30,7 +30,8 @@ export type Expr =
   | 'warm' | 'storyteller' | 'beam' | 'content';
 export type HandShape = 'fist' | 'open' | 'point' | 'thumb' | 'hold';
 export type HairStyle = 'none' | 'tufts' | 'puff' | 'bob' | 'short' | 'spiky' | 'combover' | 'bun' | 'curly' | 'long';
-export type HatStyle = 'none' | 'cap' | 'beanie' | 'tricorn' | 'bowler' | 'chef' | 'crown' | 'hardhat' | 'bandana';
+export type HatStyle = 'none' | 'cap' | 'beanie' | 'tricorn' | 'bowler' | 'chef' | 'crown' | 'hardhat' | 'bandana'
+  | 'fedora' | 'garrison' | 'officer'; // 1940s: felt fedora, Army side/overseas cap, Navy officer's peaked cap
 export type TopStyle = 'tee' | 'cardigan' | 'polo' | 'hoodie' | 'suit' | 'coat' | 'dress' | 'apron' | 'stripes' | 'vest';
 export type Pt = [number, number];
 
@@ -57,6 +58,7 @@ export type Look = {
   bottom: string; // trousers / skirt colour
   shoes: string;
   necklace?: string;
+  headMirror?: boolean; // a doctor's/dentist's head mirror on a band across the forehead
   tie?: string; // bow tie / necktie colour on suit/vest
 };
 
@@ -404,6 +406,34 @@ function Hat({style, color, accent}: {style: HatStyle; color: string; accent?: s
           <circle cx={0} cy={-104} r={9} fill={accent ?? '#D2384B'} stroke={INK} strokeWidth={3.5} />
         </g>
       );
+    case 'fedora':
+      return (
+        <g>
+          <path d="M -132 -58 Q -70 -80 0 -80 Q 70 -80 132 -58 Q 112 -44 70 -52 Q 0 -60 -70 -52 Q -112 -44 -132 -58 Z" {...st} />
+          <path d="M -78 -64 Q -86 -150 -36 -156 Q 0 -138 36 -156 Q 86 -150 78 -64 Q 0 -74 -78 -64 Z" {...st} />
+          <path d="M -79 -78 Q 0 -90 79 -78 L 78 -64 Q 0 -74 -78 -64 Z" fill={accent ?? dk} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M -36 -150 Q 0 -128 36 -150" stroke={dk} strokeWidth={5} fill="none" strokeLinecap="round" />
+          <path d="M -56 -128 Q -52 -108 -48 -94" stroke={hi} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.5} />
+        </g>
+      );
+    case 'garrison':
+      return (
+        <g transform="rotate(-6)">
+          <path d="M -88 -66 Q -84 -120 -20 -128 L 70 -122 Q 96 -112 92 -66 Q 0 -80 -88 -66 Z" {...st} />
+          <path d="M -86 -70 Q 0 -84 90 -70" stroke={dk} strokeWidth={6} fill="none" />
+          <path d="M -20 -126 Q 20 -106 70 -120" stroke={dk} strokeWidth={4} fill="none" strokeLinecap="round" />
+          {accent && <circle cx={-56} cy={-86} r={7} fill={accent} stroke={INK} strokeWidth={3} />}
+        </g>
+      );
+    case 'officer':
+      return (
+        <g>
+          <path d="M -100 -96 Q -110 -150 0 -152 Q 110 -150 100 -96 Q 0 -110 -100 -96 Z" fill={accent ?? '#F7F5EE'} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          <rect x={-86} y={-100} width={172} height={36} rx={10} fill={color} stroke={INK} strokeWidth={5} />
+          <path d="M -88 -66 Q 0 -54 88 -66 Q 70 -36 0 -38 Q -70 -36 -88 -66 Z" fill="#1A1A22" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M -12 -94 L 0 -82 L 12 -94 L 6 -72 L -6 -72 Z" fill="#E3B33C" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+        </g>
+      );
     case 'hardhat':
       return (
         <g>
@@ -540,7 +570,8 @@ export type StickProps = {
   noLegs?: boolean; // skip the rig's legs (the scene draws its own, e.g. knees forward in an angled 3D chair)
   armSides?: ('l' | 'r')[]; // with layer 'arms': draw only these arms (e.g. one arm behind a held book, the other in front)
   handOff?: ('l' | 'r')[]; // skip these mittens (the scene draws its own grip, e.g. fingers wrapping a book edge)
-  elbows?: {l?: Pt; r?: Pt}; // place the elbow yourself (body units) instead of IK: lets a forearm come forward toward the camera (foreshortened)
+  elbows?: {l?: Pt; r?: Pt};
+  hatOff?: number; // 0..1: the hat lifts off the head (comedy shock) // place the elbow yourself (body units) instead of IK: lets a forearm come forward toward the camera (foreshortened)
 };
 
 export const Stick: React.FC<StickProps> = (p) => {
@@ -798,7 +829,20 @@ export const Stick: React.FC<StickProps> = (p) => {
           </g>
         )}
         {L.hair && <HairFront style={L.hair.style} color={L.hair.color} accent={L.hair.accent} />}
-        {L.hat && <Hat style={L.hat.style} color={L.hat.color} accent={L.hat.accent} />}
+        {L.headMirror && (
+          <g>
+            <path d="M -104 -58 Q 0 -86 104 -58" stroke="#2C2C34" strokeWidth={12} fill="none" />
+            <circle cx={-34} cy={-82} r={30} fill="#D9E4EC" stroke={INK} strokeWidth={5} />
+            <circle cx={-34} cy={-82} r={20} fill="#F4F8FB" />
+            <circle cx={-34} cy={-82} r={6} fill="#2C2C34" />
+            <path d="M -50 -94 Q -42 -102 -30 -102" stroke="#FFFFFF" strokeWidth={4} fill="none" strokeLinecap="round" />
+          </g>
+        )}
+        {L.hat && (
+          <g transform={`translate(${(p.hatOff ?? 0) * 40} ${-(p.hatOff ?? 0) * 150}) rotate(${(p.hatOff ?? 0) * 24})`}>
+            <Hat style={L.hat.style} color={L.hat.color} accent={L.hat.accent} />
+          </g>
+        )}
         {/* effects */}
         {ex.fx?.includes('sweat') && (
           <path d={`M 84 -44 Q 98 -22 88 -14 Q 76 -12 78 -26 Q 80 -34 84 -44 Z`} fill="#9FD8F5" stroke={INK} strokeWidth={3.5} transform={`translate(0 ${(t * 14) % 10})`} />

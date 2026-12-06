@@ -56,3 +56,25 @@
 - A raised mug ("cheers") goes out to the SIDE at shoulder height, clear of the face (elbow down and out, forearm up).
 - SVG `<image>` is NOT waited for by Remotion: one still rendered without its chair. Preload + decode the images with
   `delayRender`/`continueRender` first (`usePlates` in `src/stickman/BrandV3.tsx`), or use Remotion's `<Img>`.
+
+## 2026-12-06 — video 021 "The bat bomb" (first full Stickman video, owner's own PVC voice)
+- Owner brief: "make everything super clean and double check for small slip ups in the animations". What the audit caught:
+  - ARMS: short reaches make the IK arm bow out into "( )" (President holding a letter at the chest, the tech and the
+    Navy officer holding a clipboard, Fieser's free hand). Fix = hands REST ON a surface far enough out (desk/bench top,
+    ≈ 120 units from the body centre), or ONE hand carries a prop hanging at the side; hand-overs happen at HIP height
+    (tech [118, −196] → Navy reaches down), never at the chest.
+  - LABELS that point at something in the world (NAPALM can) are drawn INSIDE the camera, and the end of every camera
+    move is checked so the thing and its label stay in frame (the lab camera cropped the can at x < 100).
+  - The Clock's date must follow the story (DEC 1941 → 1942 at the memo, not still "DEC 1941" in the 1942 lab).
+  - WHIP entrances: never slide the whole picture 1080 px (black shows at the edge); slide ~70 px under a 1.15× overscan
+    and let the blur sell the speed (`whipIn`).
+  - A soft orange on blue fades to mud: a highlight keeps full opacity and shrinks instead of fading.
+- RETENTION: qa_retention measures coarse light/dark blocks, so a zoom on thin line art (the blueprint) does not count as
+  a change; real viewers also need an event. Fixes used: the hook steps in on three stressed words ("under", "carrying",
+  "bomb"; first change by ~1.1 s), the tiny firebomb flares orange on "firebombs", and the blueprint PAGE PEELS from the
+  corner to sheet 2 on "drop" (`clipHalf` + `reflectOver` in BatsVideo.tsx: reusable page-turn). Score 76 → 89.
+  R7 "captions missing" at the blurred rewind / white-on-blueprint captions is a detector miss — check the sheet by eye.
+- AUDIO: `tools/sfx_stick_bats.py` (every effect = a visible action; true silence drop with only faint room tone;
+  Clock tick every 0.5 s) → voice 2:1 + de-ess, effects +4 dB, HPF 130, side-chain ducked under the voice → +12.4 dB into
+  a 0.78 limiter = −14.1 LUFS, peak −4.5 dB. fx.wav is built from library sounds: git-ignored, rebuild with the script.
+- Sets stay clean 2D vector (no CC0 3D model fitted the base/lab/fridge, and one style reads better than mixed).
