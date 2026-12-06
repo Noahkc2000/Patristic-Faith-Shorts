@@ -18,6 +18,17 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
 - Code for this channel lives ONLY in `src/stickman/`, `blender_scripts/stickman_*`, `public/stickman/`, `tools/*stick*`,
   `voiceover/scripts/stick_*`. Never change `src/characters/Person.tsx` for this channel (that is the Christian rig).
 
+## 0b. Channel name and branding (owner, 2026-12-06 — in progress)
+- Name: **"Told by Noah"** (owner liked it; replaces "Noah's Crazy Stories" — "crazy" contradicts the calm voice).
+  Handle to claim: @ToldByNoah. Tagline: "True stories. Told calmly." Never say the name at the end of a video (loop endings).
+- Narrator = the owner's own cloned voice ("ME", ElevenLabs IVC, Stability ≈ 50) — the name only works if Noah narrates.
+- Host character `NOAH` (`src/stickman/Brand.tsx`) is a PLACEHOLDER look until the owner describes himself.
+- Profile picture: owner's idea = Noah leaning back in a leather reading chair with a story book and a coffee
+  (`TBNReader`, `src/stickman/BrandV2.tsx`). Earlier options: `TBNAvatarReceipt/Mug/Shrug`.
+- Banner: simple lettered logo `TBNLogo` ("Told by" in Caveat + chunky "NOAH" in Fredoka, red underline, small mug) on
+  `TBNBannerFlat` / `TBNBannerRoom` / `TBNBannerDoodles`; keep everything inside the 1546×423 safe strip; no border
+  (each device crops a different part, so a frame gets cut off).
+
 ## 1. Files in this skill
 - **`../original-shorts-storyteller/SKILL.md` — THE SCRIPT STYLE for this channel (owner, 2026-12-06): "Calm Voice, Loud
   Picture" — true stories told as a deadpan thriller, with the Clock, numbered Decisions, Receipts, the Fork comment

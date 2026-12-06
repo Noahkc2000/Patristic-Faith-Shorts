@@ -29,6 +29,7 @@ import {BeardLayerTest} from './BeardLayerTest';
 import {StickCast, StickExpressions, StickPoses, StickVisemes} from './stickman/StickSheets';
 import {StickSample, STICK_SAMPLE_FRAMES} from './stickman/StickSample';
 import {TBNAvatarMug, TBNAvatarShrug, TBNAvatarReceipt, TBNBanner, TBNBannerGuides} from './stickman/Brand';
+import {TBNReader, TBNBannerFlat, TBNBannerRoom, TBNBannerDoodles} from './stickman/BrandV2';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {MangerTest} from './manger/MangerTest';
 import {MangerThumb} from './manger/MangerThumb';
@@ -147,6 +148,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TBNAvatarReceipt" component={TBNAvatarReceipt} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="TBNBanner" component={TBNBanner} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="TBNBannerGuides" component={TBNBannerGuides} durationInFrames={1} fps={FPS} width={2560} height={1440} />
+    <Composition id="TBNReader" component={TBNReader} durationInFrames={1} fps={FPS} width={800} height={800} />
+    <Composition id="TBNBannerFlat" component={TBNBannerFlat} durationInFrames={1} fps={FPS} width={2560} height={1440} />
+    <Composition id="TBNBannerRoom" component={TBNBannerRoom} durationInFrames={1} fps={FPS} width={2560} height={1440} />
+    <Composition id="TBNBannerDoodles" component={TBNBannerDoodles} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>
 );
