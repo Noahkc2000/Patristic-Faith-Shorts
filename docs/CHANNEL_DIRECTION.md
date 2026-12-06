@@ -179,6 +179,20 @@ the meaning of the opening, so a second watch rewards the viewer (they see the c
 | reverence for holy figures | memes or jokes on Christ, Mary, saints or sacred moments |
 The narrator stays warm and credible; the viewer should leave having LEARNED something true and felt something real.
 
+### 8F. Measure it — the retention scorecard and the analytics loop (2026-12-06)
+- **Before delivery:** `python3 tools/qa_retention.py final.mp4 src/data/<name>_words.json` → 9 checks, score /100:
+  R1 frame-1 motion · R2 frame-1 contrast · R3 sound + first word ≤ 0.30 s · R4 first change ≤ 1.5 s · R5 change cadence
+  (no gap > 3.5 s) · R6 rhythm variety (not metronomic, not random) · R7 MUTE TEST: captions on screen through ≥ 85 % of speech
+  · R8 hidden ending (cut 0.3–0.7 s after the last word, still moving, sound to the end) · R9 loop seam (last frame ≈ frame 1).
+  Target ≥ 85 with no FAIL; fix every FAIL before sending. (Canon v3 = 97/100; only the loop seam was weak.)
+- **Hook workshop:** `.claude/skills/apostolic-shorts/references/HOOKS.md` (hook-stack timing, word rules, banned openers,
+  5 hook tests, templates, frame-1 recipes R-A…R-F, worked hooks for the next ideas).
+- **After upload (the only data that is truly "proven" for THIS channel):** 48–72 h later, with ≥ 1,000 feed impressions,
+  read in YouTube Studio → Analytics → Advanced: **viewed vs. swiped away** (target ≥ 70 %), **average % viewed** (target
+  ≥ 70 %; > 100 % = replays), **engaged views**, and the **retention graph** (where is the biggest drop, at which word?).
+  Log them in `docs/engagement_log.md` and change ONE thing in the next video. Evidence and sources:
+  `docs/research/RETENTION_RESEARCH.md`.
+
 ## 9. LENGTH IS CHOSEN PER IDEA — 30 to 60 seconds (owner, 2026-12-05: "I want this to be what you do going forward")
 Every idea gets a LENGTH EXAMINATION before the script, explained to the owner in plain words:
 1. List the beats the idea truly NEEDS (hook, any context, each piece of evidence or story step, the turn/second twist, the

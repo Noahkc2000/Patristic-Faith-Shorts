@@ -15,6 +15,9 @@ political questions answered from Scripture, and HIDDEN ENDINGS (payoff = last l
 Idea bank: `docs/VIDEO_IDEAS.md`.**
 
 Files in this skill (open them when the step needs them):
+- **`references/HOOKS.md` — the HOOK WORKSHOP (2026-12-06): hook-stack timing (0.0 s / 0.3 s / 1.0 s / 1.5 s / 4 s), word
+  rules, banned openers, 5 hook tests, templates per hook type, frame-1 recipes R-A…R-F, worked hooks for the next ideas.
+  Evidence: `docs/research/RETENTION_RESEARCH.md`. Measure with `tools/qa_retention.py` (score ≥ 85, no FAIL).**
 - **`references/ENGAGEMENT_TOOLBOX.md` — the MENU of engagement/retention methods (12 hooks, 12 structures, endings, script
   devices, ~60 visual devices with evidence level, when to use / avoid). Choose per script; vary between videos
   (`docs/engagement_log.md`). Command: `/engage <idea>`.**
@@ -153,6 +156,11 @@ Transitions: hard cut (default), match cut, whip pan with blur, 2–4 f light fl
 and fall, the NEXT shot shows through the gaps, all shards gone before the cut). Plain crossfades are banned.
 
 ## 6. Backgrounds (`references/04_backgrounds.png`, recipes in ACTING_AND_ENVIRONMENTS.md Part 3)
+**FX KIT (2026-12-06, `src/fx`, guide `docs/FX_KIT.md`, research `docs/research/VISUAL_RESEARCH.md`): time-of-day skies
+(`TimeSky`, `SKY`), flat-based clouds (`CloudBank`), fractal ridges with haze + snow (`Ridges`), layered rain, splashes,
+mirror puddles, wet light pillars, lightning with true return-stroke flicker, fog, smoke, embers, window light shafts,
+bloom, Fresnel lake water (far = bright mirror, near = dark), Herodian/Roman/rubble stone walls, columns with entasis,
+voussoir arches, Roman roof tiles. Test scenes: FXStorm, FXDawn, FXInterior, FXCity. Use them before drawing these by hand.**
 Recipe: 3-stop sky gradient + one light source with bloom → 4–6 depth layers, far = lighter/hazier toward the sky colour, near =
 darker, saturated, detailed → mist bands between far layers → one light direction (rim light on edges facing it, characters too)
 → a dark foreground framing element in wide shots → parallax (`Layer depth`) → ambient motion in every layer → horizon at eye
@@ -195,7 +203,8 @@ Audio: a quiet STORY SCORE composed to the VO (2026-12-05 standard); continuous 
 VISIBLE actions, 10–14 dB under the VO, high-passed 120–150 Hz, ducked under speech; VO 2:1 compression + mild de-ess; fade out
 ~1.5 s before the end. Pipeline (copy the moral versions per video and rename): `tools/sfx_<name>.py` → `tools/mix_moral2.py`
 → `tools/master_moral2.sh` (hard-codes `public/moral/voice.mp3` and `out/moral2_*` — parameterise when copying).
-Automated QA on EVERY render: `python3 tools/qa_audio.py final.mp4` · `python3 tools/qa_video.py final.mp4` ·
+Automated QA on EVERY render: `python3 tools/qa_retention.py final.mp4 src/data/<name>_words.json` (hook/pacing/mute/ending
+scorecard, ≥ 85) · `python3 tools/qa_audio.py final.mp4` · `python3 tools/qa_video.py final.mp4` ·
 `npx --yes tsx tools/qa_pose.ts <scenes.tsx>` · `python3 tools/qa_lipsync.py <scenes.tsx>` · `python3 tools/qa_captions.py <Comp> <frames>`
 · 2 fps contact sheet · full-size face/hand crops · real-world logic check (LESSONS) · section-11 Orthodox rules (CLAUDE.md).
 

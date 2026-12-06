@@ -33,6 +33,15 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   docs/engagement_log.md), explain each choice, and get the owner's OK before any shot list or code. Honest hooks only;
 #   reverence rules still win.
 
+# ★ HOOKS + RETENTION SCORECARD + FX KIT (2026-12-06, owner asked for proven retention and richer visuals):
+#   HOOKS: `.claude/skills/apostolic-shorts/references/HOOKS.md` (hook-stack timing, banned openers, 5 hook tests, frame-1
+#   recipes, worked hooks). Evidence with confidence levels: `docs/research/RETENTION_RESEARCH.md`. MEASURE every final with
+#   `python3 tools/qa_retention.py final.mp4 src/data/<name>_words.json` (9 checks, ≥ 85/100, no FAIL). After upload, log
+#   viewed-vs-swiped (≥ 70 %), average % viewed (≥ 70 %), engaged views and the biggest retention drop (CHANNEL_DIRECTION §8F).
+#   FX KIT `src/fx` (guide `docs/FX_KIT.md`, research `docs/research/VISUAL_RESEARCH.md`): time-of-day skies, clouds, fractal
+#   ridges + haze, rain/splashes/puddles/wet pillars, lightning, fog/smoke/embers, light shafts, bloom, Fresnel water,
+#   Herodian/Roman stone, columns, arches, roof tiles. Test comps FXStorm/FXDawn/FXInterior/FXCity. Use it before hand-drawing.
+
 # ★★ 3D STANDARD (owner, 2026-12-02): BEFORE ANY 3D WORK (Blender set, prop, material, light, camera, 3D render) READ IN FULL
 #   `BLENDER_PRO_PIPELINE.md` (repo root; copy in the skill's references/). It is the permanent standard and WINS over every
 #   other file on 3D. Also read INTERIORS_AND_3D.md, NATURE_MOTION.md and ACTING_AND_ENVIRONMENTS.md for the scene.
@@ -179,6 +188,7 @@ mild de-ess. Audio runs to the last frame with a 0.25 s micro-fade (HIDDEN ENDIN
 - Never depict graphic violence, violence against children, slavery imagery of people, or degrading imagery: show ideas symbolically.
 
 ## 12. QA checklist (every draft) — run the automated checks on EVERY render:
+`python3 tools/qa_retention.py final.mp4 <words.json>` (hook, cadence, mute captions, hidden ending, loop; ≥ 85) ·
 `python3 tools/qa_audio.py final.mp4` (silence / effects vs voice / <120 Hz / sustained tones / LUFS+TP) ·
 `npx tsx tools/qa_pose.ts <scenes.tsx>` + the `PoseSheet` still (shoulder >60°, elbows up, floating props) ·
 `python3 tools/qa_lipsync.py <scenes.tsx>` (who moves their mouth per shot) · `python3 tools/qa_video.py draft.mp4` (static shots

@@ -49,6 +49,7 @@ import {CanonThumbA2} from './canon/CanonThumbA2';
 import {BannerLamplightBible, BannerLamplit, BannerLampstand} from './brand/Banner';
 import {BannerLampstand2} from './brand/Banner2';
 import {ProfileLamp, ProfileLampstand} from './brand/ProfilePic';
+import {FXCity, FXDawn, FXInterior, FXStorm} from './fx/FXLab';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot: React.FC = () => (
@@ -119,6 +120,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BannerLampstand" component={BannerLampstand} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="BannerLamplit" component={BannerLamplit} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="BannerLamplightBible" component={BannerLamplightBible} durationInFrames={1} fps={FPS} width={2560} height={1440} />
+    <Composition id="FXStorm" component={FXStorm} durationInFrames={150} fps={FPS} width={W} height={H} />
+    <Composition id="FXDawn" component={FXDawn} durationInFrames={150} fps={FPS} width={W} height={H} />
+    <Composition id="FXInterior" component={FXInterior} durationInFrames={150} fps={FPS} width={W} height={H} />
+    <Composition id="FXCity" component={FXCity} durationInFrames={150} fps={FPS} width={W} height={H} />
     <Composition id="BannerLampstand2" component={BannerLampstand2} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="ProfileLamp" component={ProfileLamp} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="ProfileLampstand" component={ProfileLampstand} durationInFrames={1} fps={FPS} width={800} height={800} />

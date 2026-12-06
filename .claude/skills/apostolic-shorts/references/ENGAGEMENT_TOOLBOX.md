@@ -295,6 +295,10 @@ other Christians or real people · anything irreverent toward holy figures.
 
 ---------------------------------------------------------------------------------------------------------------------------
 ## Sources (for the [R] and [D] items)
+
+Updated research with confidence levels (YouTube-official / study / consensus / folklore) and links, 2026-12-06:
+`docs/research/RETENTION_RESEARCH.md`. Hook building: `HOOKS.md`. Measuring: `tools/qa_retention.py`.
+
 - Loewenstein, "The Psychology of Curiosity" (1994); Golman & Loewenstein, information-gap papers (CMU) — curiosity gaps.
 - Abrams & Christ, "Motion onset captures attention", Psychological Science 2003.
 - Cutting, DeLong & Nothelfer (2010) and Cutting et al. (2011, 2018) — shot lengths, 1/f attention rhythms in film.

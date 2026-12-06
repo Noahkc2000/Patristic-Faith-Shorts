@@ -294,3 +294,17 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - [2026-12-06] Thumbnail full-size review (owner): both arms natural (hand ON a visible table top, no chicken wing), a ✕ only on the false thing (never over BIBLE), no blown-up blurry backgrounds, props inside the frame and on a surface, nothing half-hidden behind the text. Model: CanonThumbA2.
 
 - Banner review (2026-12-06): writers' hands never cross; scroll readers keep elbows down; ink pots on the writing-hand side; no smudgy bokeh on walls; fill empty walls (frieze, stone courses); hide peeking vestment crosses. (src/brand/Banner2.tsx)
+
+## Retention research and FX kit (2026-12-06)
+- Most "Shorts statistics" online are unverified blog numbers. Build on: YouTube's own metrics (viewed vs. swiped, average %
+  viewed, engaged views since 31 Mar 2025), the Verizon/Publicis caption survey (69 % watch muted in public), information-gap
+  research (a SPECIFIC unknown pulls; a vague teaser doesn't), and above all the owner's own Studio numbers per video.
+- Every hook goes through HOOKS.md's 5 tests (mute, one-second, so-what, promise–payoff, honesty) and every final through
+  `tools/qa_retention.py` (canon v3 scored 97; its weak point was the loop seam — make the last frame flow into frame 1).
+- Background realism comes from physics, not detail spam: far water is BRIGHT (Fresnel), far hills are pale (atmospheric
+  perspective), clouds have flat bases, rain is streaks in depth layers lit only near light, lightning flickers in 3–4 strokes,
+  Herodian stones have drafted margins, columns swell (entasis). Use `src/fx` (docs/FX_KIT.md) instead of hand-drawing these.
+- Lessons from building it: cloud bases must be clipped to the puff union (otherwise slabs/strips show); mountain shadows
+  run DIAGONALLY from peaks (vertical stripes look fake); light shafts are the convex hull of the window carried along the
+  light direction (otherwise a thin sliver); scaling a group in SVG moves its base — re-check alignment after any transform.
+
