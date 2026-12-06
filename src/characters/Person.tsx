@@ -8,7 +8,7 @@ import {C} from '../theme';
   Eyebrows + eyelids do most of the acting; mouth only moves while `talking` is true.
 */
 
-export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief' | 'peaceful' | 'concern' | 'solemn' | 'gentle' | 'repose' | 'wonder'
+export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinking' | 'sad' | 'angry' | 'fear' | 'awe' | 'determined' | 'relief' | 'peaceful' | 'concern' | 'solemn' | 'gentle' | 'repose' | 'wonder' | 'anguish'
   // reference names (.claude/skills/apostolic-shorts/references/01_expressions.png)
   | 'serene' | 'warm' | 'joy' | 'grief' | 'worried' | 'afraid' | 'shocked' | 'stern' | 'disgust' | 'smug' | 'curious' | 'confused' | 'ashamed' | 'prayerful' | 'realization';
 /** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
@@ -23,7 +23,7 @@ export type Pose =
   | 'iconBlessing' | 'explain' | 'thinkChin' | 'welcome' | 'handOnHeart' | 'reachUp' | 'reachDown' | 'headInHands' | 'handsToCheeks' | 'recoil' | 'stop' | 'comfort';
 
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */};
+export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup';
 
 export type Look = {
@@ -34,8 +34,8 @@ export type Look = {
   sleeves?: 'wide' | 'normal' | 'bare';
   sleeveColor?: string;
   hair?: string;
-  hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long';
-  beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked';
+  hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long' | 'nazarene'; // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
+  beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
   head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap';
   helm?: 'nasal'; // a conical steel helmet with a nose guard, worn over a mail coif (head: 'headcloth' in mail grey)
@@ -137,6 +137,7 @@ const FACES: Record<Expression, Face> = {
   awe: {bl: [-14, -8, -12], br: [-14, -8, -12], lid: [0.04, 0, 0.08], pupil: 13, m: [12, 3, 9, 0]},
   serious: {bl: [5, -5, -4], br: [5, -5, -4], lid: [0.2, 5, 0], pupil: 14, m: [20, 0, 0, 0]},
   thinking: {bl: [-14, -10, -12], br: [6, 1, -2], lid: [0.18, 0, 0], pupil: 13, m: [16, -2, 0, 14]},
+  anguish: {bl: [-5, 2, -1], br: [-5, 2, -1], lid: [0.22, -3, 0], pupil: 14, m: [18, -9, 0, 0]},      // earnest, intense prayer (Gethsemane): low near-level brows knit together, heavy lids, firm mouth — strong, never pleading puppy brows
   sad: {bl: [-13, 7, -3], br: [-13, 7, -3], lid: [0.26, -10, 0], pupil: 14, m: [20, -10, 0, 0]},
   angry: {bl: [16, -8, -1], br: [16, -8, -1], lid: [0.32, 16, 0], pupil: 13, m: [22, -8, 0, 0]},
   determined: {bl: [12, -6, -2], br: [12, -6, -2], lid: [0.28, 12, 0], pupil: 14, m: [20, -3, 0, 0]},
@@ -407,6 +408,7 @@ export const Person: React.FC<PersonProps> = ({
   const F = look.face && (look.face.smile !== undefined || look.face.lids)
     ? {...F0, m: [F0.m[0], F0.m[1] > 0 ? F0.m[1] * (look.face.smile ?? 1) : F0.m[1], F0.m[2], F0.m[3]], lid: [Math.min(0.85, F0.lid[0] + (look.face.lids ?? 0)), F0.lid[1], F0.lid[2] * (look.face.smile ?? 1)]}
     : F0;
+  const knit = (ex.cur === 'anguish' ? ex.p : 0) + (ex.prev === 'anguish' ? 1 - ex.p : 0); // brow crease of earnest effort
   const ps = trackAt(poses ?? [[-1e9, pose]], t, 0.6);
   pose = ps.p > 0.5 ? ps.cur : ps.prev;
 
@@ -673,6 +675,7 @@ export const Person: React.FC<PersonProps> = ({
       const d = `M 0 ${top} C 82 ${top}, ${HR + 9} ${HY - 72}, ${HR + 9} ${HY + 8} C ${HR + 9} ${HY + 66}, ${sW + 4} -446, ${sW} -404 L ${sW + 6} ${hem} Q 0 ${hem + 34} ${-sW - 6} ${hem} L ${-sW} -404 C ${-sW - 4} -446, ${-HR - 9} ${HY + 66}, ${-HR - 9} ${HY + 8} C ${-HR - 9} ${HY - 72}, -82 ${top}, 0 ${top} Z`;
       return <path d={d} fill={look.headShade ?? mixHex(hc, '#000000', 0.2)} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />;
     }
+    if (look.hairStyle === 'nazarene') return <NazareneBack hc={look.hair ?? '#3a2a1e'} />;
     if (look.hairStyle === 'bob') {
       return <path d="M -136 -560 Q -140 -470 -120 -430 L 120 -430 Q 140 -470 136 -560 Z" fill={look.hair ?? '#1a1410'} stroke={INK} strokeWidth={OUT} />;
     }
@@ -919,16 +922,16 @@ export const Person: React.FC<PersonProps> = ({
     const lo = mixHex(bc, '#000000', 0.3);
     const st = look.beard;
     // jaw-hugging shapes that start at the sideburns, leave the mouth clear, and end in a natural taper
-    const bottom = {trimmed: -452, short: -400, medium: -335, long: -262, pointed: -240, forked: -290}[st];
-    const tipW = {trimmed: 90, short: 62, medium: 34, long: 34, pointed: 6, forked: 20}[st];
-    const w = {trimmed: 118, short: 114, medium: 100, long: 90, pointed: 86, forked: 90}[st];
+    const bottom = {trimmed: -452, short: -400, medium: -335, long: -262, pointed: -240, forked: -290, full: -392}[st];
+    const tipW = {trimmed: 90, short: 62, medium: 34, long: 34, pointed: 6, forked: 20, full: 24}[st];
+    const w = {trimmed: 118, short: 114, medium: 100, long: 90, pointed: 86, forked: 90, full: 108}[st];
     const mid = (-452 + bottom) / 2;
     // with short hair the sideburns start lower and lie on the cheek, so skin and ears show between hair and beard
     const sy = look.hairStyle === 'short' ? -500 : -528, sx = look.hairStyle === 'short' ? 116 : 120;
     const left = `M -${sx} ${sy} C -128 -470, -${w} ${mid - 20}, -${w * 0.82} ${mid + 8} C -${w * 0.62} ${bottom - 24}, -${tipW + 10} ${bottom + 8}, `;
     const bottomPart = st === 'forked'
       ? `${-tipW} ${bottom} L ${-tipW * 0.2} ${bottom - 40} L ${tipW * 0.2} ${bottom - 40} L ${tipW} ${bottom} `
-      : `0 ${bottom} `;
+      : st === 'full' ? `${-tipW} ${bottom} Q 0 ${bottom - 24} ${tipW} ${bottom} ` : `0 ${bottom} `;
     const right = `C ${tipW + 10} ${bottom + 8}, ${w * 0.62} ${bottom - 24}, ${w * 0.82} ${mid + 8} C ${w} ${mid - 20}, 128 -470, ${sx} ${sy} C 96 -462, 50 -452, 0 -454 C -50 -452, -96 -462, -${sx} ${sy} Z`;
     const d = left + bottomPart + right;
     const strands = st === 'trimmed' ? [] : [-58, -28, 0, 28, 58];
@@ -994,6 +997,8 @@ export const Person: React.FC<PersonProps> = ({
         return (
           <path d="M -134 -540 Q -142 -690 0 -692 Q 142 -690 134 -540 L 112 -540 Q 108 -616 0 -622 Q -108 -616 -112 -540 Z" fill={hc} stroke={INK} strokeWidth={OUT} />
         );
+      case 'nazarene':
+        return <NazareneFront hc={hc} />;
       case 'long':
         return <path d="M -128 -540 Q -132 -684 0 -688 Q 132 -684 128 -540 Q 98 -630 0 -636 Q -98 -630 -128 -540 Z" fill={hc} stroke={INK} strokeWidth={OUT} />;
       default:
@@ -1313,8 +1318,8 @@ export const Person: React.FC<PersonProps> = ({
           <g transform={`translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
           <g transform={`translate(${turn * 42} ${pitch * 24}) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
           {/* cheeks */}
-          <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5} />
-          <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5} />
+          <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
+          <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
           {mouth()}
           {mustache()}
           <g transform={turn > 0.15 ? `translate(-50 ${HY}) scale(${1 - 0.2 * turn}) translate(50 ${-HY})` : ''}>{eye(-46, -1)}</g>
@@ -1335,6 +1340,7 @@ export const Person: React.FC<PersonProps> = ({
           {look.face?.hollow && [-1, 1].map((sd) => <path key={`hc${sd}`} d={`M ${sd * 84} ${HY + 14} Q ${sd * 70} ${HY + 44} ${sd * 80} ${HY + 72}`} fill="none" stroke={look.skinShade} strokeWidth={7} strokeLinecap="round" />)}
           {brow(-1, F.bl)}
           {brow(1, F.br)}
+          {knit > 0.02 && <path d={`M -7 ${HY - 64} Q -9 ${HY - 56} -7 ${HY - 48} M 7 ${HY - 64} Q 9 ${HY - 56} 7 ${HY - 48}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" opacity={knit * 0.55} />}
           </g>
           </>)}
           {back && look.head === 'klobuk' && (
@@ -1363,6 +1369,14 @@ export const Person: React.FC<PersonProps> = ({
                   <path d={`M -60 ${HY - 90} Q -40 ${HY - 10} -46 ${HY + 52}`} fill="none" stroke="#000" strokeOpacity={0.22} strokeWidth={4} strokeLinecap="round" />
                   <path d={`M 60 ${HY - 92} Q 76 ${HY - 20} 70 ${HY + 40}`} fill="none" stroke="#000" strokeOpacity={0.22} strokeWidth={4} strokeLinecap="round" />
                   <path d={`M -44 ${HY - 96} Q 0 ${HY - 112} 44 ${HY - 96}`} fill="none" stroke="#fff" strokeOpacity={0.18} strokeWidth={8} strokeLinecap="round" />
+                </g>
+              );
+            }
+            if (look.hairStyle === 'nazarene') {
+              return (
+                <g>
+                  <path d={`M ${-HR - 6} ${HY} A ${HR + 6} ${HR + 6} 0 0 1 ${HR + 6} ${HY} C ${HR + 14} ${HY + 90}, ${HR + 4} ${HY + 160}, ${HR - 6} ${HY + 230} Q 60 ${HY + 250} 30 ${HY + 236} Q 0 ${HY + 256} -30 ${HY + 236} Q -60 ${HY + 250} ${-HR + 6} ${HY + 230} C ${-HR - 4} ${HY + 160}, ${-HR - 14} ${HY + 90}, ${-HR - 6} ${HY} Z`} fill={hc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+                  <path d={`M -40 ${HY - 90} Q 0 ${HY - 105} 40 ${HY - 90} M -50 ${HY + 20} Q -40 ${HY + 120} -56 ${HY + 220} M 46 ${HY + 10} Q 60 ${HY + 120} 50 ${HY + 220}`} fill="none" stroke="#fff" strokeOpacity={0.16} strokeWidth={7} strokeLinecap="round" />
                 </g>
               );
             }
@@ -1426,6 +1440,55 @@ export const Person: React.FC<PersonProps> = ({
   );
 };
 
+
+/* ---- 'nazarene' hair (Christ, owner 2026-12-06: "his hair is like a box") ----
+   Long, centre-parted, gently waved hair as in the icons: a darker back mass that falls BEHIND the shoulders in soft locks,
+   and two front curtains that leave a centre part, frame the forehead and temples and flow down past the cheeks into the beard. */
+const mirrorX = (pts: number[][]) => pts.map(([x, y]) => [-x, y]);
+const NAZ_BACK_R = [[0, -684], [86, -686], [146, -646], [150, -566], [154, -506], [146, -470], [150, -432], [154, -400], [150, -372], [140, -350],
+  [136, -342], [128, -346], [124, -356], [116, -344], [104, -350], [96, -366], [86, -360], [72, -370], [60, -384]];
+function nazBackPath() {
+  // cubic segments: point 0 = start, then groups of 3 control/end points (mirrored for the left side)
+  const R = NAZ_BACK_R, L = mirrorX(R);
+  const seg = (P: number[][]) => { let d = ''; for (let i = 1; i + 2 < P.length + 1 && i + 2 <= P.length - 1; i += 3) d += ` C ${P[i]} ${P[i + 1]} ${P[i + 2]}`; return d; };
+  const Lr = [...L].reverse();
+  return `M ${R[0]}${seg(R)} L 0 -330 L ${Lr[0]}${seg(Lr)} Z`.replace(/,/g, ' ');
+}
+export const NazareneBack: React.FC<{hc: string}> = ({hc}) => {
+  const lo = mixHexN(hc, '#000000', 0.16), hi = mixHexN(hc, '#FFFFFF', 0.3);
+  return (
+    <g>
+      <path d={nazBackPath()} fill={lo} stroke={INK_N} strokeWidth={8} strokeLinejoin="round" />
+      {[-1, 1].map((sd) => (
+        <g key={sd} fill="none" strokeLinecap="round">
+          <path d={`M ${sd * 142} -540 C ${sd * 148} -480, ${sd * 138} -430, ${sd * 146} -380`} stroke={hi} strokeOpacity={0.22} strokeWidth={6} />
+          <path d={`M ${sd * 126} -470 C ${sd * 132} -420, ${sd * 124} -390, ${sd * 130} -356`} stroke="#000" strokeOpacity={0.22} strokeWidth={5} />
+        </g>
+      ))}
+    </g>
+  );
+};
+export const NazareneFront: React.FC<{hc: string}> = ({hc}) => {
+  const hi = mixHexN(hc, '#FFFFFF', 0.34), lo = mixHexN(hc, '#000000', 0.3);
+  const side = (sd: number) => {
+    const X = (x: number) => sd * x;
+    return `M ${X(5)} -674 C ${X(72)} -680, ${X(134)} -646, ${X(138)} -574 C ${X(142)} -528, ${X(136)} -498, ${X(134)} -468 C ${X(132)} -448, ${X(122)} -436, ${X(112)} -446 C ${X(118)} -488, ${X(114)} -538, ${X(102)} -578 C ${X(88)} -618, ${X(48)} -644, ${X(7)} -652 Z`;
+  };
+  return (
+    <g>
+      {[-1, 1].map((sd) => (
+        <g key={sd}>
+          <path d={side(sd)} fill={hc} stroke={INK_N} strokeWidth={8} strokeLinejoin="round" />
+          <path d={`M ${sd * 28} -664 C ${sd * 84} -664, ${sd * 122} -624, ${sd * 126} -560 C ${sd * 128} -526, ${sd * 124} -500, ${sd * 124} -474`} fill="none" stroke={hi} strokeOpacity={0.3} strokeWidth={6} strokeLinecap="round" />
+          <path d={`M ${sd * 60} -652 C ${sd * 100} -640, ${sd * 116} -606, ${sd * 118} -560`} fill="none" stroke={lo} strokeOpacity={0.6} strokeWidth={4} strokeLinecap="round" />
+        </g>
+      ))}
+    </g>
+  );
+};
+
+const INK_N = '#1B1611';
+function mixHexN(a: string, b: string, p: number) { return mixHex(a, b, p); }
 function mixHex(a: string, b: string, p: number) {
   const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
   const c = (v: number) => [(v >> 16) & 255, (v >> 8) & 255, v & 255];

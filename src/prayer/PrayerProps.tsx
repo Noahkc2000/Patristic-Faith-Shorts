@@ -24,7 +24,8 @@ export const lin = (a: number, b: number, u: number) => a + (b - a) * cl(u);
    the ground. The waist sits ~140 rig units above the ground (thighs upright), so feet = ground + 104 units (hidden). `sink`
    lowers the torso into the lap (bowing / falling on His face) while the robe stays on the ground. */
 export const KNEEL_DROP = 104;
-export const Kneeling: React.FC<Omit<PersonProps, 'y' | 'hideBelow'> & {ground: number; sink?: number; drape?: string}> = ({ground, sink = 0, drape, ...p}) => {
+/** part: 'all' (default) · 'body' (no arms, drawn BEHIND a rock/chest) · 'arms' (only the arms, drawn ON TOP of it — forearms resting on it) */
+export const Kneeling: React.FC<Omit<PersonProps, 'y' | 'hideBelow' | 'layer'> & {ground: number; sink?: number; drape?: string; part?: 'all' | 'body' | 'arms'}> = ({ground, sink = 0, drape, part = 'all', ...p}) => {
   const id = uidOf();
   const s = p.scale ?? 1, x = p.x ?? 0;
   const look = p.look;
@@ -32,11 +33,12 @@ export const Kneeling: React.FC<Omit<PersonProps, 'y' | 'hideBelow'> & {ground: 
   const hm = drape ?? look.himation;
   return (
     <g>
-      <ellipse cx={x} cy={ground + 4 * s} rx={190 * s} ry={22 * s} fill="#05070C" opacity={0.35} />
+      {part !== 'arms' && <ellipse cx={x} cy={ground + 4 * s} rx={190 * s} ry={22 * s} fill="#05070C" opacity={0.35} />}
       <defs><clipPath id={`${id}c`}><rect x={-3000} y={-4000} width={6000} height={4000 - 236} /></clipPath></defs>
       <g transform={`translate(${x} ${ground + (KNEEL_DROP + sink) * s}) scale(${s})`}>
-        <g clipPath={`url(#${id}c)`}><Person {...p} x={0} y={0} scale={1} hideBelow /></g>
+        <g clipPath={part === 'arms' ? undefined : `url(#${id}c)`}><Person {...p} x={0} y={0} scale={1} hideBelow layer={part} /></g>
       </g>
+      {part === 'arms' ? null : <>
       {/* the robe pooled over the folded legs (front view): knees forward, folds radiating from the belt */}
       <g transform={`translate(${x} ${ground}) scale(${s})`}>
         <path d="M -116 -150 Q -150 -96 -176 -10 Q -178 6 -150 8 L 150 8 Q 178 6 176 -10 Q 150 -96 116 -150 Q 0 -128 -116 -150 Z" fill={look.robe} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
@@ -49,6 +51,7 @@ export const Kneeling: React.FC<Omit<PersonProps, 'y' | 'hideBelow'> & {ground: 
         {/* the soles of the feet show behind (kneeling) */}
         {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 70} cy={-2} rx={30} ry={14} fill={look.feet ?? '#5a3a22'} stroke={INK} strokeWidth={5} transform={`rotate(${sd * 8} ${sd * 70} -2)`} />)}
       </g>
+      </>}
     </g>
   );
 };
@@ -390,6 +393,32 @@ export const OliveBranch: React.FC<{x: number; y: number; s?: number; t: number;
         {/* a few small olives */}
         {[0.4, 0.62, 0.8].map((u, k) => { const [px, py] = pts(u); return <ellipse key={k} cx={px + 8} cy={py + 18} rx={10} ry={13} fill="#1E1A2A" />; })}
       </g>
+    </g>
+  );
+};
+
+/* ---------------- a low wooden chest in Paul's room: he kneels behind it, his clasped hands resting on the lid ---------------- */
+export const WoodChest: React.FC<{x: number; y: number; s?: number; lamp?: number}> = ({x, y, s = 1, lamp = 1}) => {
+  const id = uidOf();
+  const wood = '#6A4A2E', dark = '#3E2A1A', lit = mixc('#8A6440', '#B48A58', lamp * 0.6);
+  const front = 'M -230 -150 L 230 -150 L 230 0 L -230 0 Z';
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx={0} cy={6} rx={260} ry={20} fill="#05070C" opacity={0.45} />
+      {/* lid (seen slightly from above) */}
+      <path d="M -246 -150 L -214 -196 L 214 -196 L 246 -150 Z" fill={lit} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      <TexPath d="M -246 -150 L -214 -196 L 214 -196 L 246 -150 Z" name="wood" s={0.5} blend="multiply" o={0.45} />
+      <path d={front} fill={wood} stroke={INK} strokeWidth={6} />
+      <TexPath d={front} name="wood" s={0.5} blend="multiply" o={0.55} />
+      <path d="M 120 -150 L 230 -150 L 230 0 L 120 0 Z" fill={dark} opacity={0.35} />
+      <path d="M -246 -150 L 246 -150 L 246 -132 L -246 -132 Z" fill={dark} stroke={INK} strokeWidth={4} />
+      {/* iron bands + a hasp */}
+      {[-150, 150].map((bx) => <rect key={bx} x={bx - 14} y={-150} width={28} height={150} fill="#3A3634" stroke={INK} strokeWidth={4} />)}
+      {[-150, 150].flatMap((bx) => [-120, -60, -20].map((by) => <circle key={`${bx}${by}`} cx={bx} cy={by} r={4} fill="#8A8480" />))}
+      <path d="M -20 -132 L 20 -132 L 20 -86 Q 0 -74 -20 -86 Z" fill="#3A3634" stroke={INK} strokeWidth={4} />
+      <rect x={-230} y={-8} width={460} height={8} fill="#000" opacity={0.3} />
+      <defs><linearGradient id={`${id}l`} x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#FFC46A" stopOpacity={0.18 * lamp} /><stop offset="1" stopColor="#FFC46A" stopOpacity={0} /></linearGradient></defs>
+      <path d="M -246 -150 L -214 -196 L 214 -196 L 246 -150 Z" fill={`url(#${id}l)`} />
     </g>
   );
 };

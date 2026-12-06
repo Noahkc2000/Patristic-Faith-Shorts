@@ -13,9 +13,12 @@ export const PrayerThumb: React.FC = () => (
     <NightGarden t={t} H={1480} moon={{x: 880, y: 1000, r: 46}} cover={0} city={{x: 760, y: 1485, s: 0.5}} trees="none" />
     <Glow x={480} y={1220} r={520} o={0.5} col="#E8B070" />
     <Cup x={800} y={790} s={0.62} o={1} t={0} />
-    <Kneeling look={CHRIST} x={470} ground={1880} scale={1.62} t={t} seed={61} pose="idle" hands={{l: [-24, -404], r: [24, -404]}}
-      handShape={{l: 'pray', r: 'pray'}} lookX={0} lookY={0} pitch={0} expression="sad" />
-    <PrayerRock x={150} y={1975} s={1.6} />
+    {/* owner 2026-12-06: no hands-under-the-chin clasp — His clasped hands rest ON the rock (body behind it, arms over it) */}
+    <Kneeling look={CHRIST} x={470} ground={1880} scale={1.62} t={t} seed={61} pose="idle" hands={{l: [-20, -304], r: [18, -308]}}
+      handShape={{l: 'fist', r: 'grip'}} lookX={0} lookY={0} pitch={0} expression="anguish" part="body" />
+    <PrayerRock x={450} y={1880 + 24 * 1.62} s={1.62 * 1.05} />
+    <Kneeling look={CHRIST} x={470} ground={1880} scale={1.62} t={t} seed={61} pose="idle" hands={{l: [-20, -304], r: [18, -308]}}
+      handShape={{l: 'fist', r: 'grip'}} lookX={0} lookY={0} pitch={0} expression="anguish" part="arms" />
     <ThumbVignette cx={0.45} cy={0.6} k={0.75} />
   </ThumbFrame>
 );

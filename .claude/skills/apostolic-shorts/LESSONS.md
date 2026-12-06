@@ -328,3 +328,17 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   beside the face (never centred behind a holy head) did it.
 - Captions: `emphasisAt` (Captions.tsx) limits emphasis to chosen occurrences of a repeated word (here "no"/"saved" 3×);
   where two `keep` phrases start on the same word, the LATER entry wins — list the longer one last.
+
+## Prayer v2 fixes (owner review, 2026-12-06)
+- **Hands under the chin = "crossed arms / puppy paws".** On our 2D rig, two hands meeting in front of the face make the forearms
+  cross in an X. Pray with the clasped hands RESTING ON something (rock, chest, rail): body behind it, arms drawn over it
+  (`Kneeling part="body"` → surface → `part="arms"`). Paul at a wooden chest rhymes Christ at the rock in the split screen.
+- **Strong, not wimpy:** raised inner brows (`sad`, `concern`) make Christ look helpless and childlike. Use `anguish` (knit,
+  near-level brows, firm mouth). Rosy cheeks + huge round eyes read as a child: Christ has `blush: 0`, `eyeScale: 0.94`.
+- **Hair:** the old `bob` was a helmet with flat side panels ("like a box"). `nazarene` = centre part, front curtains framing the
+  face down into the beard, a slimmer back mass falling behind the shoulders in soft locks (same colour family, not a dark wig).
+- **Arm audit:** qa_pose only checks named poses. Every custom `hands` target gets an `ikLimited` check (scratch script:
+  shoulder angle, elbow bend, elbow below shoulder, hand miss) and a full-size still. Found this way: the cross-beam was too short/low
+  (hands past the wood); Adam/Eve ended too high so Christ's arms bent out sideways; the "relaxed" standing hands were bent 68°.
+- **Don't add arm changes a moment doesn't need:** the open-palms "surrender" and Paul's hand-on-heart both tangled the arms;
+  the head bowing and the face carry those beats better.

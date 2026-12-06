@@ -1,4 +1,4 @@
-# prayer — YouTube text (video: prayer_v1.mp4, 52.0 s)
+# prayer — YouTube text (video: prayer_v2.mp4, 52.0 s — v2: new Christ look + prayer arms on the rock)
 
 ## Title + thumbnail (the thumbnail ADDS to the title, never repeats it)
 **Why Doesn't God Answer Some Prayers?** + thumbnail "GOD SAID / NO?" (Christ praying in Gethsemane under the cup; the
