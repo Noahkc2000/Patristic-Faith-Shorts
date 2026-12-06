@@ -131,7 +131,7 @@ export const NOAH: Look = {
 /** Christ, shown reverently (no halo): long dark hair, short beard, red robe with a blue cloak. */
 export const CHRIST: Look = {
   skin: '#E8BC90', skinShade: '#CC9C6E', robe: '#8C2A24', robeShade: '#6A1F1B', sleeves: 'normal', sleeveColor: '#8C2A24',
-  beard: 'full', beardColor: '#3E2A1E', hair: '#4A3224', hairStyle: 'nazarene', himation: '#1F3A5F',
+  beard: 'full', beardColor: '#3E2A1E', hair: '#4A3224', hairStyle: 'nazarene', hairVariant: 'icon', himation: '#1F3A5F',
   // adult, strong face (owner 2026-12-06: "not wimpy or a little kid"): no cheek blush, slightly heavier lids, firmer brows
   face: {eyeGap: 45, eyeScale: 0.94, nose: 'long', stache: 'full', smile: 0.25, long: 1.06, blush: 0, lids: 0.04, brow: 1.15},
 };

@@ -342,3 +342,8 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   (hands past the wood); Adam/Eve ended too high so Christ's arms bent out sideways; the "relaxed" standing hands were bent 68°.
 - **Don't add arm changes a moment doesn't need:** the open-palms "surrender" and Paul's hand-on-heart both tangled the arms;
   the head bowing and the face carry those beats better.
+- **Hair width (prayer v3):** long hair that hangs down BESIDE the beard reads as pony tails. Keep the back mass close to the head and
+  tucked behind the jaw; one forward lock over the left shoulder (icon) carries the "long hair" read. Draw the lock over the arm
+  and leave its top edge unoutlined so it flows out of the front hair instead of looking like a tab stuck on the shoulder.
+- **Retention check can shift after small changes:** v3's hair change moved R5 (a 3.6 s gap in the Anastasis); a push-in on
+  "reason" fixed it. Re-run qa_retention after every re-render, even for "only the hair".

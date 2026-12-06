@@ -414,7 +414,9 @@ export const S17: React.FC<ShotProps> = ({t, T}) => {
   const adamHand: [number, number] = [adam.x + 232 * SA, adam.y - 500 * SA];
   const eveHand: [number, number] = [eve.x - 232 * SA, eve.y - 500 * SA];
   const toLocal = (p: [number, number], dx: number): [number, number] => [(p[0] + dx - CX) / SC, (p[1] + 14 - CY) / SC];
-  const keys: CamKey[] = [{t: T.and5, x: 540, y: 1050, z: 1.3}, {t: T.saved - 0.1, x: 540, y: 1000, z: 1.14, ease: 'cubic'}, {t: T.end + 0.5, x: 540, y: 960, z: 1.1, ease: 'sine'}];
+  // a push-in beat on "reason" (keeps a visible change every ~1.5 s through the payoff), then the rise to "saved"
+  const keys: CamKey[] = [{t: T.and5, x: 540, y: 1050, z: 1.3}, {t: T.reason - 0.06, x: 540, y: 1030, z: 1.2, ease: 'cubic'},
+    {t: T.reason + 0.2, x: 540, y: 1060, z: 1.34, ease: 'expo'}, {t: T.saved - 0.1, x: 540, y: 1000, z: 1.14, ease: 'cubic'}, {t: T.end + 0.5, x: 540, y: 960, z: 1.1, ease: 'sine'}];
   const items = Array.from({length: 10}).map((_, i) => ({kind: i % 3, x: 540 + (random(`pax${i}`) - 0.5) * 760, y: 1660 + random(`pay${i}`) * 160, r: random(`par${i}`) * 360}));
   return (
     <g>
