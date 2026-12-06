@@ -2,36 +2,27 @@ import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import {CharacterStyleContext, Person} from '../characters/Person';
 import {CHRIST} from '../characters/cast';
-import {Kneeling} from './PrayerProps';
-import {PAUL_L} from './PrayerScenes';
-/* QA sheet (not part of the video): Christ's head + expressions, and praying-arm variants on the kneeling rig. */
-type V = {h?: {l: [number, number]; r: [number, number]}; pose?: any; hs?: any; label: string; paul?: boolean};
-const ARMS: V[] = [
-  {h: {l: [-10, -345], r: [10, -345]}, hs: {l: 'pray', r: 'pray'}, label: 'pray 345'},
-  {h: {l: [-12, -322], r: [12, -322]}, hs: {l: 'pray', r: 'pray'}, label: 'pray 322'},
-  {h: {l: [-16, -300], r: [16, -300]}, hs: {l: 'fist', r: 'grip'}, label: 'clasp 300'},
-  {h: {l: [-10, -345], r: [10, -345]}, hs: {l: 'pray', r: 'pray'}, label: 'P pray 345', paul: true},
-  {h: {l: [-16, -300], r: [16, -300]}, hs: {l: 'fist', r: 'grip'}, label: 'P clasp 300', paul: true},
-  {h: {l: [-40, -350], r: [150, -470]}, hs: {l: 'open', r: 'open'}, label: 'P heart+raise', paul: true},
-];
-const EXPR = ['anguish', 'sad', 'solemn', 'serene'] as const;
+import {Kneeling, PrayerRock} from './PrayerProps';
+/* QA / samples sheet (not part of the video): Christ's hair variants — portrait + kneeling at the rock as in the video. */
+const VARS = [['icon', 'A'], ['behind', 'B'], ['both', 'C']] as const;
+const H = {l: [-20, -304] as [number, number], r: [18, -308] as [number, number]};
 export const PrayerPoseTest: React.FC = () => (
   <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
-    <AbsoluteFill style={{background: '#6A7088'}}>
+    <AbsoluteFill style={{background: '#2A3048'}}>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
-        {EXPR.map((e, i) => (
-          <g key={e}>
-            <Person look={CHRIST} x={135 + i * 270} y={760} scale={0.62} t={1.3} seed={61} expression={e} lookY={i < 2 ? -0.7 : 0} pitch={i < 2 ? -0.2 : 0} />
-            <text x={135 + i * 270} y={800} textAnchor="middle" fontSize={34} fill="#fff">{e}</text>
-          </g>
-        ))}
-        {ARMS.map((v, i) => (
-          <g key={i}>
-            <Kneeling look={v.paul ? PAUL_L : CHRIST} x={190 + (i % 3) * 350} ground={i < 3 ? 1330 : 1840} scale={0.72} t={1} seed={61} pose={v.pose ?? 'idle'} hands={v.h} handShape={v.hs}
-              lookY={-0.6} pitch={-0.2} expressions={[[-1, v.paul ? 'concern' : 'anguish']]} />
-            <text x={190 + (i % 3) * 350} y={(i < 3 ? 1330 : 1840) + 50} textAnchor="middle" fontSize={34} fill="#fff">{v.label}</text>
-          </g>
-        ))}
+        {VARS.map(([v, lab], i) => {
+          const look = {...CHRIST, hairVariant: v};
+          const x = 180 + i * 360;
+          return (
+            <g key={v}>
+              <Person look={look} x={x} y={1080} scale={0.95} t={1.3} seed={61} expression="solemn" hands={{l: [-104, -218], r: [104, -218]}} handShape={{l: 'relaxed', r: 'relaxed'}} />
+              <Kneeling look={look} x={x} ground={1760} scale={0.62} t={1} seed={61} pose="idle" hands={H} handShape={{l: 'fist', r: 'grip'}} lookY={-0.7} pitch={-0.2} expression="anguish" part="body" />
+              <PrayerRock x={x - 8} y={1760 + 24 * 0.62} s={0.62 * 1.05} />
+              <Kneeling look={look} x={x} ground={1760} scale={0.62} t={1} seed={61} pose="idle" hands={H} handShape={{l: 'fist', r: 'grip'}} lookY={-0.7} pitch={-0.2} expression="anguish" part="arms" />
+              <text x={x} y={1880} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={64} fill="#FFD93B" stroke="#000" strokeWidth={6} paintOrder="stroke">{lab}</text>
+            </g>
+          );
+        })}
       </svg>
     </AbsoluteFill>
   </CharacterStyleContext.Provider>

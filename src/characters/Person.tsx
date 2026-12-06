@@ -34,7 +34,8 @@ export type Look = {
   sleeves?: 'wide' | 'normal' | 'bare';
   sleeveColor?: string;
   hair?: string;
-  hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long' | 'nazarene'; // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
+  hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long' | 'nazarene';
+  hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
   head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap';
@@ -998,7 +999,7 @@ export const Person: React.FC<PersonProps> = ({
           <path d="M -134 -540 Q -142 -690 0 -692 Q 142 -690 134 -540 L 112 -540 Q 108 -616 0 -622 Q -108 -616 -112 -540 Z" fill={hc} stroke={INK} strokeWidth={OUT} />
         );
       case 'nazarene':
-        return <NazareneFront hc={hc} />;
+        return <NazareneFront hc={hc} variant={look.hairVariant} />;
       case 'long':
         return <path d="M -128 -540 Q -132 -684 0 -688 Q 132 -684 128 -540 Q 98 -630 0 -636 Q -98 -630 -128 -540 Z" fill={hc} stroke={INK} strokeWidth={OUT} />;
       default:
@@ -1269,12 +1270,19 @@ export const Person: React.FC<PersonProps> = ({
     );
   };
 
+  // nazarene hair: the lock(s) that fall forward over the shoulder lie ON TOP of the arm (icon: over His left shoulder)
+  const nazLocks = () => {
+    if (look.hairStyle !== 'nazarene' || back) return null;
+    const v = look.hairVariant ?? 'icon';
+    const sides = v === 'both' ? [-1, 1] : v === 'icon' ? [1] : [];
+    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})`}><NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} /></g>);
+  };
   const breathScale = 1 + breath * 0.008;
 
   if (layer === 'arms') {
     return (
       <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
-        <g transform={`translate(0 ${bob}) rotate(${sway})`}>{arm(armL, SL, -1)}{arm(armR, SR, 1)}</g>
+        <g transform={`translate(0 ${bob}) rotate(${sway})`}>{arm(armL, SL, -1)}{arm(armR, SR, 1)}{nazLocks()}</g>
       </g>
     );
   }
@@ -1419,6 +1427,7 @@ export const Person: React.FC<PersonProps> = ({
                 </g>
               )}
               {draw(over)}
+              {nazLocks()}
             </>
           );
         })()}
@@ -1444,42 +1453,50 @@ export const Person: React.FC<PersonProps> = ({
 /* ---- 'nazarene' hair (Christ, owner 2026-12-06: "his hair is like a box") ----
    Long, centre-parted, gently waved hair as in the icons: a darker back mass that falls BEHIND the shoulders in soft locks,
    and two front curtains that leave a centre part, frame the forehead and temples and flow down past the cheeks into the beard. */
-const mirrorX = (pts: number[][]) => pts.map(([x, y]) => [-x, y]);
-const NAZ_BACK_R = [[0, -684], [86, -686], [146, -646], [150, -566], [154, -506], [146, -470], [150, -432], [154, -400], [150, -372], [140, -350],
-  [136, -342], [128, -346], [124, -356], [116, -344], [104, -350], [96, -366], [86, -360], [72, -370], [60, -384]];
+/* v2 (owner 2026-12-06: "too wide in the back… pony tails"): as in the icons (Sinai Pantocrator) the hair lies CLOSE to the head,
+   narrows into the neck and falls away BEHIND the shoulders; only a lock (or two) comes forward over the shoulder. */
+export type NazVariant = 'icon' | 'behind' | 'both';
 function nazBackPath() {
-  // cubic segments: point 0 = start, then groups of 3 control/end points (mirrored for the left side)
-  const R = NAZ_BACK_R, L = mirrorX(R);
-  const seg = (P: number[][]) => { let d = ''; for (let i = 1; i + 2 < P.length + 1 && i + 2 <= P.length - 1; i += 3) d += ` C ${P[i]} ${P[i + 1]} ${P[i + 2]}`; return d; };
-  const Lr = [...L].reverse();
-  return `M ${R[0]}${seg(R)} L 0 -330 L ${Lr[0]}${seg(Lr)} Z`.replace(/,/g, ' ');
+  const half = (sd: number) => {
+    const X = (x: number) => sd * x;
+    return `C ${X(84)} -686, ${X(136)} -646, ${X(137)} -568 C ${X(139)} -522, ${X(132)} -488, ${X(118)} -464 C ${X(102)} -446, ${X(80)} -434, ${X(56)} -428`;
+  };
+  // tucks in BEHIND the jaw/beard: nothing hangs down beside the beard
+  return `M 0 -684 ${half(1)} L 0 -426 L -56 -428 C -80 -434, -102 -446, -118 -464 C -132 -488, -139 -522, -137 -568 C -136 -646, -84 -686, 0 -684 Z`;
 }
 export const NazareneBack: React.FC<{hc: string}> = ({hc}) => {
-  const lo = mixHexN(hc, '#000000', 0.16), hi = mixHexN(hc, '#FFFFFF', 0.3);
+  const lo = mixHexN(hc, '#000000', 0.18);
+  return <path d={nazBackPath()} fill={lo} stroke={INK_N} strokeWidth={8} strokeLinejoin="round" />;
+};
+/** a lock of hair falling forward over the shoulder (drawn in front of the robe, under the beard) */
+export const NazLock: React.FC<{hc: string; sd: number}> = ({hc, sd}) => {
+  const X = (x: number) => sd * x;
+  const hi = mixHexN(hc, '#FFFFFF', 0.32), lo = mixHexN(hc, '#000000', 0.28);
+  // the lock CONTINUES the front curtain (its top hides under the curtain's end: filled, but no outline across the top)
+  const edges = `M ${X(134)} -470 C ${X(142)} -430, ${X(140)} -386, ${X(133)} -360 C ${X(128)} -342, ${X(131)} -328, ${X(125)} -312 Q ${X(120)} -318 ${X(118)} -328 Q ${X(113)} -314 ${X(106)} -318 C ${X(109)} -336, ${X(106)} -352, ${X(103)} -368 C ${X(98)} -390, ${X(99)} -420, ${X(108)} -450`;
+  const fill = `${edges} C ${X(112)} -462, ${X(118)} -474, ${X(122)} -482 L ${X(132)} -480 Z`;
   return (
     <g>
-      <path d={nazBackPath()} fill={lo} stroke={INK_N} strokeWidth={8} strokeLinejoin="round" />
-      {[-1, 1].map((sd) => (
-        <g key={sd} fill="none" strokeLinecap="round">
-          <path d={`M ${sd * 142} -540 C ${sd * 148} -480, ${sd * 138} -430, ${sd * 146} -380`} stroke={hi} strokeOpacity={0.22} strokeWidth={6} />
-          <path d={`M ${sd * 126} -470 C ${sd * 132} -420, ${sd * 124} -390, ${sd * 130} -356`} stroke="#000" strokeOpacity={0.22} strokeWidth={5} />
-        </g>
-      ))}
+      <path d={fill} fill={hc} />
+      <path d={edges} fill="none" stroke={INK_N} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={`M ${X(122)} -462 C ${X(130)} -428, ${X(130)} -388, ${X(122)} -334`} fill="none" stroke={hi} strokeOpacity={0.32} strokeWidth={5} strokeLinecap="round" />
+      <path d={`M ${X(110)} -432 C ${X(112)} -404, ${X(114)} -372, ${X(110)} -340`} fill="none" stroke={lo} strokeOpacity={0.6} strokeWidth={3.5} strokeLinecap="round" />
     </g>
   );
 };
-export const NazareneFront: React.FC<{hc: string}> = ({hc}) => {
+export const NazareneFront: React.FC<{hc: string; variant?: NazVariant}> = ({hc, variant = 'icon'}) => {
   const hi = mixHexN(hc, '#FFFFFF', 0.34), lo = mixHexN(hc, '#000000', 0.3);
   const side = (sd: number) => {
     const X = (x: number) => sd * x;
-    return `M ${X(5)} -674 C ${X(72)} -680, ${X(134)} -646, ${X(138)} -574 C ${X(142)} -528, ${X(136)} -498, ${X(134)} -468 C ${X(132)} -448, ${X(122)} -436, ${X(112)} -446 C ${X(118)} -488, ${X(114)} -538, ${X(102)} -578 C ${X(88)} -618, ${X(48)} -644, ${X(7)} -652 Z`;
+    return `M ${X(5)} -674 C ${X(70)} -680, ${X(130)} -646, ${X(133)} -574 C ${X(136)} -530, ${X(131)} -500, ${X(128)} -472 C ${X(126)} -452, ${X(118)} -440, ${X(110)} -448 C ${X(116)} -490, ${X(112)} -538, ${X(101)} -578 C ${X(88)} -618, ${X(48)} -644, ${X(7)} -652 Z`;
   };
+  void variant;
   return (
     <g>
       {[-1, 1].map((sd) => (
         <g key={sd}>
           <path d={side(sd)} fill={hc} stroke={INK_N} strokeWidth={8} strokeLinejoin="round" />
-          <path d={`M ${sd * 28} -664 C ${sd * 84} -664, ${sd * 122} -624, ${sd * 126} -560 C ${sd * 128} -526, ${sd * 124} -500, ${sd * 124} -474`} fill="none" stroke={hi} strokeOpacity={0.3} strokeWidth={6} strokeLinecap="round" />
+          <path d={`M ${sd * 28} -664 C ${sd * 84} -664, ${sd * 118} -624, ${sd * 121} -560 C ${sd * 123} -526, ${sd * 120} -500, ${sd * 119} -476`} fill="none" stroke={hi} strokeOpacity={0.3} strokeWidth={6} strokeLinecap="round" />
           <path d={`M ${sd * 60} -652 C ${sd * 100} -640, ${sd * 116} -606, ${sd * 118} -560`} fill="none" stroke={lo} strokeOpacity={0.6} strokeWidth={4} strokeLinecap="round" />
         </g>
       ))}
