@@ -2,7 +2,7 @@
 
 Style: `original-shorts-storyteller` ("Calm Voice, Loud Picture") · Channel: Stickman videos only · Length 30–45 s.
 **Rule: check this list before any new story — never repeat a story, a person, or the same angle on the same event.**
-Batch 1 files are built by `_build_batch1.py` (edit the story data there and re-run, so every file keeps the same layout).
+Files are built by `_build_batch<N>.py` + the shared template `_builder.py` (edit the story data and re-run, so every file keeps the same layout).
 
 Status key: ✅ script written + fact-checked · 📝 concept (facts are checked again in full when the script is written; any
 claim that fails is softened or the story is swapped and logged here).
@@ -25,16 +25,16 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 | 008 | 8 Heists & Cons | Alves dos Reis orders real banknotes from the real printer (Portugal, 1925) | Fake contract, real money, buys the central bank | Notes printed → 200,000 / CAUGHT? | ✅ |
 | 009 | 9 Survival | Poon Lim, 133 days alone on a raft (Atlantic, 1942–43) | A flashlight spring becomes a fish hook | Day 1 → 133 (counts up) | ✅ |
 | 010 | 10 Medical & Science | Werner Forssmann catheterises his own heart (Germany, 1929) | Fired for it, Nobel for it | Catheter 0 → 65 cm | ✅ |
-| 011 | 1 Inventions & Mistakes | Harry Coover's super glue, rejected twice as "too sticky" (1942, 1951) | The failure that was discovered twice | Years ignored | 📝 |
-| 012 | 2 War & Deception | Operation Bertram: fake water pipeline + tanks made of plywood (El Alamein, 1942) | A pipeline built to be "behind schedule" | Days until the real attack | 📝 |
-| 013 | 3 Accidents & Near-Misses | Gimli Glider: Air Canada 767 runs out of fuel after a metric mix-up (1983) | Landing a jet on a drag-race day | Fuel / altitude | 📝 |
-| 014 | 4 Deep Sea & Maritime | SS Baychimo, the abandoned ghost ship sighted for 38 years (Arctic, 1931–69) | The ship nobody could catch | Years drifting | 📝 |
-| 015 | 5 Animals | Simon the cat of HMS Amethyst, wounded yet hunting rats (Yangtze, 1949) | A cat gets the animal VC | Rats vs ship's food | 📝 |
-| 016 | 6 Space | Gemini 8 spins out of control, Armstrong saves it (1966) | One revolution per second | Spin rate / fuel | 📝 |
-| 017 | 7 Ancient Cities | Vespasian's urine tax — "money doesn't smell" (Rome, 1st c. AD) | An emperor taxes the toilet | Treasury debt | 📝 |
-| 018 | 8 Heists & Cons | Gregor MacGregor sells land in Poyais, a country that doesn't exist (1820s) | Settlers sail to a fake country | Settlers' money / ships | 📝 |
-| 019 | 9 Survival | Juliane Koepcke falls 3 km from a plane, walks 11 days out of the rainforest (Peru, 1971) | She followed the water downhill | Days walking | 📝 |
-| 020 | 10 Medical & Science | Barry Marshall drinks a culture of H. pylori to prove ulcers are bacterial (1984) | He gave himself the disease to win the argument | Days until symptoms | 📝 |
+| 011 | 1 Inventions & Mistakes | Harry Coover's super glue, rejected twice as "too sticky" (1942, 1951) | The failure that was discovered twice | Years ignored | ✅ |
+| 012 | 2 War & Deception | Operation Bertram: fake water pipeline + tanks made of plywood (El Alamein, 1942) | A pipeline built to be "behind schedule" | Days until the real attack | ✅ |
+| 013 | 3 Accidents & Near-Misses | Gimli Glider: Air Canada 767 runs out of fuel after a metric mix-up (1983) | Landing a jet on a drag-race day | Fuel / altitude | ✅ |
+| 014 | 4 Deep Sea & Maritime | SS Baychimo, the abandoned ghost ship sighted for 38 years (Arctic, 1931–69) | The ship nobody could catch | Years drifting | ✅ |
+| 015 | 5 Animals | Simon the cat of HMS Amethyst, wounded yet hunting rats (Yangtze, 1949) | A cat gets the animal VC | Rats vs ship's food | ✅ |
+| 016 | 6 Space | Gemini 8 spins out of control, Armstrong saves it (1966) | One revolution per second | Spin rate / fuel | ✅ |
+| 017 | 7 Ancient Cities | Vespasian's urine tax — "money doesn't smell" (Rome, 1st c. AD) | An emperor taxes the toilet | Treasury debt | ✅ |
+| 018 | 8 Heists & Cons | Gregor MacGregor sells land in Poyais, a country that doesn't exist (1820s) | Settlers sail to a fake country | Settlers' money / ships | ✅ |
+| 019 | 9 Survival | Juliane Koepcke falls 3 km from a plane, walks 11 days out of the rainforest (Peru, 1971) | She followed the water downhill | Days walking | ✅ |
+| 020 | 10 Medical & Science | Barry Marshall drinks a culture of H. pylori to prove ulcers are bacterial (1984) | He gave himself the disease to win the argument | Days until symptoms | ✅ |
 | 021 | 1 Inventions & Mistakes | Project X-Ray "bat bombs" set their own test base on fire (USA, 1943) | Bats with tiny bombs move into the barracks | Bats released | 📝 |
 | 022 | 2 War & Deception | Hannibal's 2,000 oxen with burning torches on their horns (Italy, 217 BC) | Escaping a trap with cattle | Torches lit / hours till dawn | 📝 |
 | 023 | 3 Accidents & Near-Misses | BA Flight 5390: captain half sucked out of the window, crew hold his legs (1990) | 22 minutes holding on | Minutes to landing | 📝 |
@@ -60,3 +60,10 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 - Clocks used in Batch 1: savings, a stuck counter, depth, air, years, mission time, levels, notes printed, day count, length.
   Do not reuse the same Clock type two videos in a row when publishing.
 - Loop types in Batch 1: all "Same second / Handover" cut-offs — use more "Clock wrap" loops in later batches.
+- Batch 2 Clocks: years on a shelf, attack countdown + fake progress bar, altitude, years adrift, rats vs food, spin rate,
+  treasury debt, settlers' savings, days walking, believers. Batch 2 mostly Handover loops again, with Clock rewinds on
+  016 (spin dial) and 013 (altitude) — Batch 3 must use at least 3 "Clock wrap" and 2 "Same second" loops.
+- Tone flags: 015, 018 and 019 involve real deaths → those beats are played straight; 019 has no comedy at all.
+- Facts softened in Batch 2: the El Alamein pipeline has no length in the script (sources differ); the Gimli fuel is "less
+  than half" (sources word it differently); Vespasian's debt is "billions" (translations differ 40 vs 400 billion);
+  Simon "badly hurt" (the "not expected to live" line could not be confirmed).
