@@ -35,16 +35,16 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 | 018 | 8 Heists & Cons | Gregor MacGregor sells land in Poyais, a country that doesn't exist (1820s) | Settlers sail to a fake country | Settlers' money / ships | ✅ |
 | 019 | 9 Survival | Juliane Koepcke falls 3 km from a plane, walks 11 days out of the rainforest (Peru, 1971) | She followed the water downhill | Days walking | ✅ |
 | 020 | 10 Medical & Science | Barry Marshall drinks a culture of H. pylori to prove ulcers are bacterial (1984) | He gave himself the disease to win the argument | Days until symptoms | ✅ |
-| 021 | 1 Inventions & Mistakes | Project X-Ray "bat bombs" set their own test base on fire (USA, 1943) | Bats with tiny bombs move into the barracks | Bats released | 📝 |
-| 022 | 2 War & Deception | Hannibal's 2,000 oxen with burning torches on their horns (Italy, 217 BC) | Escaping a trap with cattle | Torches lit / hours till dawn | 📝 |
-| 023 | 3 Accidents & Near-Misses | BA Flight 5390: captain half sucked out of the window, crew hold his legs (1990) | 22 minutes holding on | Minutes to landing | 📝 |
-| 024 | 4 Deep Sea & Maritime | The Draupner wave, first measured rogue wave (North Sea, 1 Jan 1995) | Scientists said they didn't exist | Wave height metre | 📝 |
-| 025 | 5 Animals | Bobbie the Wonder Dog walks 2,500 miles home (Indiana → Oregon, 1923–24) | Lost on a road trip, home in 6 months | Miles walked | 📝 |
-| 026 | 6 Space | Sergei Krikalev in orbit while the USSR disappears (1991–92) | He launched from a country that's gone | Days in orbit | 📝 |
-| 027 | 7 Ancient Cities | Cahokia, larger than medieval London, then empty (Illinois, c. 1050–1350) | The forgotten city next to St. Louis | Population | 📝 |
-| 028 | 8 Heists & Cons | Ferdinand Demara, "The Great Impostor", operates as a navy surgeon (Korea, 1951) | He learned surgery from a book the night before | Patients on the table | 📝 |
-| 029 | 9 Survival | Mauro Prosperi lost 9 days in a sandstorm in the Sahara (1994) | A marathon runner walks into Algeria | Days / water | 📝 |
-| 030 | 10 Medical & Science | John Paul Stapp rides a rocket sled to 632 mph and stops in 1.4 s (1954) | The fastest man on Earth was a doctor testing seatbelts | G-force meter | 📝 |
+| 021 | 1 Inventions & Mistakes | Bat bombs: armed bats escape and set their own test base on fire (Carlsbad, New Mexico, 1943) | "This man is not a nut" — the bats followed the plan exactly | Months into the project | ✅ |
+| 022 | 2 War & Deception | Hannibal's 2,000 oxen with torches on their horns (Italy, 217 BC) | The Roman guards chase a herd of cattle | Guards on the pass (4,000 → 0) | ✅ |
+| 023 | 3 Accidents & Near-Misses | BA Flight 5390: captain half sucked out of the window, crew hold on (1990) | 22 minutes holding on · wrong bolts by eye | Minutes to landing | ✅ |
+| 024 | 4 Deep Sea & Maritime | The Draupner wave, first measured rogue wave (North Sea, 1 Jan 1995) | The laser doesn't care what the maths says | Wave height metre | ✅ |
+| 025 | 5 Animals | Bobbie the Wonder Dog walks ~2,500 miles home (Indiana → Oregon, 1923–24) | Lost on a road trip, home in about 6 months | Miles walked | ✅ |
+| 026 | 6 Space | Sergei Krikalev in orbit while the USSR dissolves (1991–92) | He took off from one country and landed in another | Days in orbit | ✅ |
+| 027 | 7 Ancient Cities | Cahokia, about as big as London c. 1100, then empty; St. Louis sells its mounds (Illinois/Missouri) | The pyramid next to the road | Population | ✅ |
+| 028 | 8 Heists & Cons | Ferdinand Demara, "The Great Impostor", operates as a navy surgeon (HMCS Cayuga, Korea, 1951) | The only surgeon on the warship never went to medical school | Operations done | ✅ |
+| 029 | 9 Survival | Lincoln Hall, left for dead near the top of Everest, found sitting up next morning (2006) — *replaces Mauro Prosperi* | "I imagine you guys are surprised to see me here" | Hours alone | ✅ |
+| 030 | 10 Medical & Science | John Paul Stapp rides a rocket sled to 632 mph and stops in about 1.4 s (1954) | The fastest man on Earth was a doctor testing seatbelts | Speed (632 → 0 → 632) | ✅ |
 | 031 | 1 Inventions & Mistakes | Cornelis Drebbel's oar-powered submarine under the Thames (1620s) | A submarine before the steam engine | Minutes under water | 📝 |
 | 032 | 2 War & Deception | Operation Wandering Soul — "ghost" tapes broadcast in the jungle (Vietnam, 1960s) | A war fought with haunted speakers | Nights of broadcasting | 📝 |
 | 033 | 3 Accidents & Near-Misses | Goldsboro: two hydrogen bombs fall on North Carolina; one low-voltage switch holds (1961) | One switch away | Safety switches left | 📝 |
@@ -63,6 +63,17 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 - Batch 2 Clocks: years on a shelf, attack countdown + fake progress bar, altitude, years adrift, rats vs food, spin rate,
   treasury debt, settlers' savings, days walking, believers. Batch 2 mostly Handover loops again, with Clock rewinds on
   016 (spin dial) and 013 (altitude) — Batch 3 must use at least 3 "Clock wrap" and 2 "Same second" loops.
+- Batch 3 Clocks: months into a project, guards on a pass, minutes to landing, wave height, miles walked, days in orbit,
+  population, operations done, hours alone, speed. Loops: Same second 021, 024, 028, 029 · Clock wrap 025, 026, 030 ·
+  Handover 022, 023, 027 (rotation rule met). Batch 4 should lean on Handover + Clock wrap again and vary the Fork types.
+- SWAPPED in Batch 3: 029 Mauro Prosperi (Sahara, 1994) failed the truth check — the Marathon des Sables founder called the
+  account "a fabrication" and physiologists doubt it — replaced by Lincoln Hall (Everest, 2006). Never use Prosperi.
+- Facts softened in Batch 3: no "general's car" in the bat-bomb fire (unconfirmed); Demara's "learned surgery from a textbook
+  the night before" is NOT used (unconfirmed) and his patient count is "about sixteen"; Krikalev was not "abandoned" (he
+  agreed to stay, with a crewmate); Cahokia's size is "maybe 10–20 thousand, about as big as London"; Stapp's force is
+  "more than forty times gravity" (sources say 40 g or 46.2 g); Hannibal's numbers are the ancient historians' figures.
+- Tone flags Batch 3: 029 has a "believed dead" beat (played straight, Sherpas never blamed); 028 surgery never shown;
+  022 oxen never shown hurt; 021 targets (Japanese cities) stated plainly, never shown.
 - Tone flags: 015, 018 and 019 involve real deaths → those beats are played straight; 019 has no comedy at all.
 - Facts softened in Batch 2: the El Alamein pipeline has no length in the script (sources differ); the Gimli fuel is "less
   than half" (sources word it differently); Vespasian's debt is "billions" (translations differ 40 vs 400 billion);
