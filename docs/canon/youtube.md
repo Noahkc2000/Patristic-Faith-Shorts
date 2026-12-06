@@ -4,7 +4,7 @@
 1. **Who Actually Chose the Books of the Bible?** + thumbnail A "NOT HIM." (Constantine) ← recommended
 2. Did Constantine Pick the Books of the Bible? + thumbnail C "200 YEARS EARLIER." (the Sunday reader)
 3. The Constantine Bible Myth, Explained + thumbnail B "NO VOTE." (Athanasius and the 27)
-Files: out/canon_thumbnails/thumb_A.png · thumb_B.png · thumb_C.png (1080x1920, composition CanonThumbA/B/C).
+Files: out/canon_thumbnails/thumb_A_v2.png (fixed 2026-12-06, composition CanonThumbA2 — use this one) · thumb_A.png · thumb_B.png · thumb_C.png (1080x1920, composition CanonThumbA/B/C).
 
 ## Description (use this one — owner wants it short)
 Constantine didn't pick the books of the Bible, and Nicaea never voted on them. The Gospels were already being read in church by AD 155.

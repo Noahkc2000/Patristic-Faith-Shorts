@@ -48,7 +48,7 @@ const CHEST = {x: 830, y: 1150};                // the gold chest marked BIBLE (
 const PILE = {x: 200, y: 1150};                 // the pile of unsorted scrolls
 const parab = (a: [number, number], b: [number, number], k: number, h = 260): [number, number] => [lin(a[0], b[0], k), lin(a[1], b[1], k) - Math.sin(Math.PI * cl(k)) * h];
 
-export const ThroneHall: React.FC<{t: number}> = ({t}) => {
+export const ThroneHall: React.FC<{t: number; chiRho?: boolean}> = ({t, chiRho = true}) => {
   const id = uidOf();
   return (
     <g>
@@ -63,10 +63,10 @@ export const ThroneHall: React.FC<{t: number}> = ({t}) => {
       <path d="M 210 1300 L 210 560 Q 540 220 870 560 L 870 1300 Z" fill={`url(#${id}a)`} />
       <path d="M 210 760 L 210 560 Q 540 220 870 560 L 870 760 Z" fill="#1A0E14" opacity={0.45} />
       <path d="M 210 1300 L 210 560 Q 540 220 870 560 L 870 1300" fill="none" stroke="#6A4A1A" strokeWidth={14} />
-      <g transform="translate(540 470)" opacity={0.85}>
+      {chiRho && <g transform="translate(540 470)" opacity={0.85}>
         <path d="M 0 -70 L 0 90 M -55 -30 L 55 50 M 55 -30 L -55 50" stroke="#7A1F1F" strokeWidth={16} strokeLinecap="round" />
         <path d="M 0 -70 Q 46 -70 46 -38 Q 46 -8 0 -8" fill="none" stroke="#7A1F1F" strokeWidth={14} />
-      </g>
+      </g>}
       {/* porphyry columns, gilded capitals */}
       {[70, 1010].map((x) => (
         <g key={x}>
