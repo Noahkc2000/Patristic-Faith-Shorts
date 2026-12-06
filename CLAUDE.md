@@ -13,6 +13,8 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   videos" / "stickman" / "the other channel" → load `.claude/skills/stickman-videos/` and follow ONLY its rules (the
 #   Christian-channel rules below — reverence, Orthodox visuals, CHANNEL_DIRECTION, Marcus, story score, Person rig — do NOT
 #   apply there). Its code lives in src/stickman/, blender_scripts/stickman_*, public/stickman/. Default = the Christian channel.
+#   STICKMAN SCRIPTS use `.claude/skills/original-shorts-storyteller/` ("Calm Voice, Loud Picture": true stories, the Clock,
+#   numbered Decisions, Receipts, the Fork question, loop ending) — Stickman channel ONLY, never for Christian videos.
 # ★ NEW CLAUDE ACCOUNT / ENVIRONMENT (owner, 2026-12-05): owner steps in `docs/NEW_ACCOUNT_SETUP.md`; Claude's part = `/setup-account`
 #   (.claude/commands/setup-account.md: access check, tools, FilmCow library, API keys via secure form, proof render, setup script).
 #   SAVE TO main (owner, 2026-12-05): the owner works from two Claude accounts on this ONE repo. Every session commits and pushes

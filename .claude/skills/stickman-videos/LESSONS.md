@@ -27,3 +27,8 @@
   (`rm -rf /tmp/remotion-webpack-bundle-*`) or the disk fills up.
 - Sample audio: `tools/qa_audio.py` expects the Christian channel's stems; for Stickman finals measure with
   `ffmpeg -i final.mp4 -af ebur128=peak=true -f null -` (target −14 LUFS, peak ≤ −1.5 dB).
+
+## 2026-12-06 — script style
+- The owner gave the storytelling brief: 100 % true stories told like a thriller / dark comedy, a 3-second pattern
+  interrupt, a change every 2–4 s, kinetic text for mute viewers, a loop ending and an honest comment question (never
+  "like and subscribe"), and nothing copied from any creator. It lives in `.claude/skills/original-shorts-storyteller/`.

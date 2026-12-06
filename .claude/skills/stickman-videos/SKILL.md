@@ -19,6 +19,11 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
   `voiceover/scripts/stick_*`. Never change `src/characters/Person.tsx` for this channel (that is the Christian rig).
 
 ## 1. Files in this skill
+- **`../original-shorts-storyteller/SKILL.md` — THE SCRIPT STYLE for this channel (owner, 2026-12-06): "Calm Voice, Loud
+  Picture" — true stories told as a deadpan thriller, with the Clock, numbered Decisions, Receipts, the Fork comment
+  question and a loop ending. Load it for EVERY story/script. It is a separate skill folder only because Claude Code
+  finds skills by folder; it belongs to this channel and is never used for the Christian one. Where it differs from
+  `STORY_FORMULA.md` (e.g. no "You see," line, 35–60 s, the script table), the storyteller skill wins.**
 - `references/BREAKDOWN.md` — the reverse-engineering of the reference videos (owner's two screen recordings, 2026-12-06;
   LEFT = main reference): measured pacing, story structure, shot grammar, captions, sound, sets, how they are made, and the
   honest answer to "is it made with Fable?". Read it before the first video.
@@ -32,7 +37,8 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
 - `LESSONS.md` — everything learned (add the owner's corrections here, dated).
 
 ## 2. Workflow (in order)
-1. **Idea → script** with `STORY_FORMULA.md` (hook ≤ 15 words with a strange specific action + stakes; mocker/obstacle;
+1. **Idea → script** with the `original-shorts-storyteller` skill (house style, truth rules, script table, claim
+   ledger). `STORY_FORMULA.md` stays as background on why the genre works (hook ≤ 15 words with a strange specific action + stakes; mocker/obstacle;
    escalation; "You see," reveal with a TRUE fact; payoff; loop ending). Length 45–75 s (≈ 130–220 words at the genre's
    fast pace). Fact-check every claim and list sources. Show the owner: 3 hooks, the script, the length reason. Wait for OK.
 2. **Voice** — ElevenLabs. Sample narrator so far: Chris `iP95p4xoKVk53GoZ742B` (casual, warm, American). Let the owner
