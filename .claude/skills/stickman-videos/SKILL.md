@@ -22,6 +22,9 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
 - Name: **"Told by Noah"** (owner liked it; replaces "Noah's Crazy Stories" — "crazy" contradicts the calm voice).
   Handle to claim: @ToldByNoah. Tagline: "True stories that sound made up." (banner) Never say the name at the end of a video (loop endings).
 - Narrator = the owner's own cloned voice ("ME", ElevenLabs IVC, Stability ≈ 50) — the name only works if Noah narrates.
+  2026-12-06: the owner made a PROFESSIONAL clone "Told By Noah-Me" (`QL4JVxFmA4c3DWYXrqsd`, ~40 min of audio, verified,
+  training). Use it on **Eleven v4** once `fine_tuning.state.eleven_v4 == "fine_tuned"` (check: GET /v1/voices/<id>);
+  until then the instant clone "ME" (`52sdw2SSyLzd7zFwyCm6`). The owner records the VO himself from the clean voice text.
 - Host character `NOAH` (`src/stickman/Brand.tsx`) is a PLACEHOLDER look until the owner describes himself.
 - ✅ PROFILE PICTURE (owner approved 2026-12-06): `TBNChairA` (`src/stickman/BrandV3.tsx`) — Noah in the 3D mid-century
   lounge chair at a slight angle, book open on his lap (hand wrapping its edge), coffee mug in the other hand, face
