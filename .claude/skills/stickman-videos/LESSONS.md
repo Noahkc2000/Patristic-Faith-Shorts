@@ -32,3 +32,27 @@
 - The owner gave the storytelling brief: 100 % true stories told like a thriller / dark comedy, a 3-second pattern
   interrupt, a change every 2–4 s, kinetic text for mute viewers, a loop ending and an honest comment question (never
   "like and subscribe"), and nothing copied from any creator. It lives in `.claude/skills/original-shorts-storyteller/`.
+
+## 2026-12-06 — channel branding ("Told by Noah")
+- FACES: the owner found the lifted lower eyelids (`proud`, `happy`) funny but also "up to no good". For the host and any
+  friendly moment use the new faces with NO lifted lower lids: `warm` (default friendly), `storyteller` (brows up,
+  "listen to this"), `beam` (open grin), `content` (calm, cosy). Keep `proud`/`smug` for characters who ARE smug.
+- 3D CHAIR + 2D CHARACTER: render the chair in Blender (CC0 Poly Haven model, `blender_scripts/stickman_noah_chair.py`) as a
+  bg plate + a near-armrest fg plate (holdout planes at the arm's inner face and behind the sitter's back) + a JSON of
+  projected anchors (hips, knees, feet, armrest top, px per metre). Stack: bg → `<Stick layer="body" noLegs>` → legs drawn
+  to the projected knee/foot points → props in the lap → fg plate → `<Stick layer="arms">`. Scale: 1 rig unit ≈ 3.1 mm.
+- Poly Haven needs `api.polyhaven.com` + `dl.polyhaven.org` in the environment's allowed hosts (added 2026-12-06).
+  Downloads go to the git-ignored `assets/models/` and `assets/hdris/`.
+- Banner tagline: "True stories that sound made up." (true: every story is real and fact-checked; it says what the channel
+  is and makes people curious). Plain flat warm background (`TBNBannerFlat`), no border.
+- HOLDING A BOOK (owner: "the arms need to be holding the book more realistically… just a tad"): an arm never cuts across
+  the open pages. Book on the lap: the arm hangs relaxed down the side of the torso and the hand wraps the book's OUTER edge
+  (fingers behind, thumb on the page) — draw that arm BEFORE the book (`<Stick layer="arms" armSides={[side]}
+  handOff={[side]} elbows={{…}}>`), then the book, then the hand (`Mitten` shape `hold`) over the edge. Book held up with
+  the cover to the viewer: hands wrap the lower side edges; a big book hides the arms, as in real life. Keep props real
+  size (an open hardcover ≈ 45 cm ≈ 145 rig units wide) — an oversized book is what forces arms to reach across it.
+  New rig options: `armSides` (draw only these arms), `handOff` (skip a mitten), `elbows` (place the elbow yourself; the
+  forearm may then look shorter, as when it points toward the camera).
+- A raised mug ("cheers") goes out to the SIDE at shoulder height, clear of the face (elbow down and out, forearm up).
+- SVG `<image>` is NOT waited for by Remotion: one still rendered without its chair. Preload + decode the images with
+  `delayRender`/`continueRender` first (`usePlates` in `src/stickman/BrandV3.tsx`), or use Remotion's `<Img>`.

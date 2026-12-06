@@ -166,7 +166,7 @@ export const TBNReader: React.FC = () => {
 };
 
 // ───────────────────────── banner lettering ─────────────────────────
-export const TBNLogo: React.FC<{x: number; y: number; dark?: boolean; s?: number}> = ({x, y, dark = false, s = 1}) => {
+export const TBNLogo: React.FC<{x: number; y: number; dark?: boolean; s?: number; tagline?: string | null}> = ({x, y, dark = false, s = 1, tagline = 'True stories. Told calmly.'}) => {
   const lead = dark ? '#F6EBD9' : INK;
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
@@ -183,12 +183,15 @@ export const TBNLogo: React.FC<{x: number; y: number; dark?: boolean; s?: number
         stroke="#FFE7A0" strokeWidth={5} strokeDasharray="0" opacity={0.0}>NOAH</text>
       {/* hand-drawn underline */}
       <path d="M -300 122 Q -40 104 300 116 Q 120 118 -40 134" stroke="#E9553F" strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <text x={0} y={196} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={72} fill={lead}>True stories. Told calmly.</text>
+      {tagline && <text x={0} y={196} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={72} fill={lead}>{tagline}</text>}
     </g>
   );
 };
 
-const CX = 1280, CY = 748, LS = 0.82; // centre of YouTube's safe area (1546×423 in the middle)
+const CX = 1280, CY = 748, LS = 0.82;
+// owner 2026-12-06: replace "True stories. Told calmly." with something better that is TRUE — every story on the channel is
+// real and fact-checked, and each one sounds unbelievable (that is the whole point of the channel)
+export const TAGLINE = 'True stories that sound made up.'; // centre of YouTube's safe area (1546×423 in the middle)
 
 /** 1 — flat warm colour + paper grain + soft vignette. */
 export const TBNBannerFlat: React.FC = () => (
@@ -196,7 +199,7 @@ export const TBNBannerFlat: React.FC = () => (
     <svg viewBox="0 0 2560 1440" width={2560} height={1440}>
       <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={3} /><feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.33  0 0 0 0 0.2  0 0 0 0.10 0" /></filter>
       <rect width={2560} height={1440} filter="url(#grain)" />
-      <TBNLogo x={CX} y={CY} s={LS} />
+      <TBNLogo x={CX} y={CY} s={LS} tagline={TAGLINE} />
     </svg>
   </AbsoluteFill>
 );

@@ -25,7 +25,9 @@ export const LIMB = '#2E2433'; // stick limbs + mittens
 export type Viseme = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'X';
 export type Expr =
   | 'neutral' | 'happy' | 'joy' | 'sad' | 'cry' | 'worried' | 'angry' | 'furious' | 'shocked' | 'smug'
-  | 'tired' | 'determined' | 'love' | 'thinking' | 'scared' | 'curious' | 'proud';
+  | 'tired' | 'determined' | 'love' | 'thinking' | 'scared' | 'curious' | 'proud'
+  // friendly faces with NO raised lower lids (owner 2026-12-06: lifted lower lids read as "up to no good")
+  | 'warm' | 'storyteller' | 'beam' | 'content';
 export type HandShape = 'fist' | 'open' | 'point' | 'thumb' | 'hold';
 export type HairStyle = 'none' | 'tufts' | 'puff' | 'bob' | 'short' | 'spiky' | 'combover' | 'bun' | 'curly' | 'long';
 export type HatStyle = 'none' | 'cap' | 'beanie' | 'tricorn' | 'bowler' | 'chef' | 'crown' | 'hardhat' | 'bandana';
@@ -70,6 +72,10 @@ export const EXPR: Record<Expr, ExprP> = {
   happy: {browY: -5, browA: -3, lid: 0.06, lidA: 0, low: 0.38, pupil: 1, eyeS: 1, mouth: 'smile', smile: 0.9},
   joy: {browY: -11, browA: -4, lid: 0, lidA: 0, low: 0, pupil: 1, eyeS: 1, mouth: 'grin', smile: 1, happyEyes: true},
   proud: {browY: -3, browA: 2, lid: 0.32, lidA: 0, low: 0.3, pupil: 1, eyeS: 1, mouth: 'smile', smile: 0.7},
+  warm: {browY: -6, browA: -4, lid: 0.05, lidA: 0, low: 0.04, pupil: 1.04, eyeS: 1.04, mouth: 'smile', smile: 0.85},
+  storyteller: {browY: -11, browA: -3, browAsym: -5, lid: 0.03, lidA: 0, low: 0.02, pupil: 1.05, eyeS: 1.07, mouth: 'smile', smile: 0.55},
+  beam: {browY: -9, browA: -4, lid: 0.02, lidA: 0, low: 0.06, pupil: 1.05, eyeS: 1.06, mouth: 'grin', smile: 1},
+  content: {browY: -4, browA: -3, lid: 0.2, lidA: -2, low: 0.03, pupil: 1, eyeS: 1, mouth: 'smile', smile: 0.6},
   sad: {browY: -3, browA: -15, lid: 0.36, lidA: -12, low: 0.05, pupil: 1, eyeS: 1, mouth: 'line', smile: -0.7},
   cry: {browY: -4, browA: -17, lid: 0.5, lidA: -14, low: 0.25, pupil: 1, eyeS: 1, mouth: 'open', smile: -0.9, squint: true, fx: ['tears']},
   worried: {browY: -7, browA: -13, lid: 0.04, lidA: 0, low: 0, pupil: 0.8, eyeS: 1.05, mouth: 'wobble', smile: -0.3, fx: ['sweat']},
@@ -531,6 +537,10 @@ export type StickProps = {
   id?: string;
   bounce?: number; // squash/stretch impulse 0..1 (comedy beats)
   layer?: 'all' | 'body' | 'arms'; // draw body and arms in separate passes (a table/desk top can go between them)
+  noLegs?: boolean; // skip the rig's legs (the scene draws its own, e.g. knees forward in an angled 3D chair)
+  armSides?: ('l' | 'r')[]; // with layer 'arms': draw only these arms (e.g. one arm behind a held book, the other in front)
+  handOff?: ('l' | 'r')[]; // skip these mittens (the scene draws its own grip, e.g. fingers wrapping a book edge)
+  elbows?: {l?: Pt; r?: Pt}; // place the elbow yourself (body units) instead of IK: lets a forearm come forward toward the camera (foreshortened)
 };
 
 export const Stick: React.FC<StickProps> = (p) => {
@@ -614,7 +624,12 @@ export const Stick: React.FC<StickProps> = (p) => {
   const arm = (side: 'l' | 'r') => {
     const sg = side === 'l' ? -1 : 1;
     const S: Pt = [sg * shX, shY];
-    const r = ik(S, tgt(side), upper, fore, sg);
+    const eh = p.elbows?.[side];
+    // elbow hint: keep the upper arm its real length in the hinted direction; the forearm may look shorter (pointing at us)
+    const r = eh ? (() => {
+      const dx = eh[0] - S[0], dy = eh[1] - S[1], d = Math.hypot(dx, dy) || 1;
+      return {E: [S[0] + (dx / d) * upper, S[1] + (dy / d) * upper] as Pt, T: tgt(side)};
+    })() : ik(S, tgt(side), upper, fore, sg);
     const Eb = r.E, T = r.T;
     const C: Pt = [2 * Eb[0] - (S[0] + T[0]) / 2, 2 * Eb[1] - (S[1] + T[1]) / 2];
     const ang = Math.atan2(T[1] - Eb[1], T[0] - Eb[0]);
@@ -824,7 +839,7 @@ export const Stick: React.FC<StickProps> = (p) => {
       {(p.shadow ?? true) && (p.layer ?? 'all') !== 'arms' && <ellipse cx={0} cy={2} rx={bw * 0.75} ry={14} fill="#120A18" opacity={0.22} />}
       <g filter={ltRGB ? `url(#${filterId})` : undefined}>
         {(p.layer ?? 'all') !== 'arms' && <>
-        {legs()}
+        {!p.noLegs && legs()}
         {/* torso */}
         {L.top.style === 'hoodie' && <path d={`M -44 ${topY + 6} Q 0 ${topY - 30} 44 ${topY + 6} Z`} fill={shade(L.top.color, -0.15)} stroke={INK} strokeWidth={5} />}
         <path d={`M ${-tw / 2} ${topY + 34} C ${-tw / 2} ${topY - 8} ${tw / 2} ${topY - 8} ${tw / 2} ${topY + 34} L ${bw / 2} ${botY - 30} C ${bw / 2} ${botY + 10} ${-bw / 2} ${botY + 10} ${-bw / 2} ${botY - 30} Z`} fill={L.top.color} />
@@ -838,13 +853,14 @@ export const Stick: React.FC<StickProps> = (p) => {
         {/* arms on top; held props parented to the hand */}
         {(p.layer ?? 'all') !== 'body' && arms.map((a, i) => {
           const side = i === 0 ? 'l' : 'r';
+          if (p.armSides && !p.armSides.includes(side)) return null;
           const shape = shapeOf(side);
           const held = p.hold?.[side];
           return (
             <g key={side}>
               <path d={`M ${a.S[0]} ${a.S[1]} Q ${a.C[0]} ${a.C[1]} ${a.T[0]} ${a.T[1]}`} stroke={LIMB} strokeWidth={kid ? 12 : 13.5} fill="none" strokeLinecap="round" />
               {held && <g transform={`translate(${a.T[0] + Math.cos(a.ang) * 14} ${a.T[1] + Math.sin(a.ang) * 14})`}>{held}</g>}
-              <Mitten W={a.T} ang={a.ang} shape={shape} s={kid ? 1.05 : 1.22} up={-1} />
+              {!p.handOff?.includes(side) && <Mitten W={a.T} ang={a.ang} shape={shape} s={kid ? 1.05 : 1.22} up={-1} />}
             </g>
           );
         })}

@@ -5,10 +5,12 @@ license, date downloaded, where it is used.
 
 | Asset | Source | License | Downloaded | Used in |
 |---|---|---|---|---|
-| — none — | | | | |
+| Mid Century Lounge Chair, Modern Arm Chair 01 (models) | polyhaven.com | CC0 | 2026-12-06 | Stickman "Told by Noah" profile pictures (`public/stickman/brand/*` plates; raw models git-ignored in `assets/models/`) |
+| Studio Small 08 (HDRI) | polyhaven.com | CC0 | 2026-12-06 | lighting for the same chair renders (raw file git-ignored in `assets/hdris/`) |
+| Fredoka, Caveat (fonts) | Google Fonts via @fontsource | SIL Open Font License | 2026-12-06 | "Told by Noah" logo and banner |
 
 Notes
-- 2026-12-02: Poly Haven, Kenney and OpenGameArt are blocked by this cloud environment's network policy, so every 3D set
+- 2026-12-02 (Poly Haven allowed since 2026-12-06): Poly Haven, Kenney and OpenGameArt were blocked by this cloud environment's network policy, so every 3D set
   (`blender/sets/*`), prop and nature element (`engine/*`) is built procedurally by our own scripts. Nothing to attribute.
 - The owner's reference sheets and motion clips in `.claude/skills/apostolic-shorts/references/` are the channel's own
   (style targets, not shipped in videos).
