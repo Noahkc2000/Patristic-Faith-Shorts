@@ -292,3 +292,5 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 ## Posting text
 - [2026-12-05] Short descriptions (owner): 1–2 plain sentences, one line of sources, 3 hashtags. Nobody reads paragraphs under a Short; detailed sources go in the pinned comment.
 - [2026-12-06] Thumbnail full-size review (owner): both arms natural (hand ON a visible table top, no chicken wing), a ✕ only on the false thing (never over BIBLE), no blown-up blurry backgrounds, props inside the frame and on a surface, nothing half-hidden behind the text. Model: CanonThumbA2.
+
+- Banner review (2026-12-06): writers' hands never cross; scroll readers keep elbows down; ink pots on the writing-hand side; no smudgy bokeh on walls; fill empty walls (frieze, stone courses); hide peeking vestment crosses. (src/brand/Banner2.tsx)

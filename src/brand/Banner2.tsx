@@ -62,6 +62,14 @@ const bayWall = (s: number, y0: number, y1: number) => {
   const out: React.ReactNode[] = [];
   const X = s * HW;
   out.push(face([[X, y0, 2.75], [X, y1, 2.75], [X, y1, ZS], [X, y0, ZS]], '#9A7A5A'));
+  // painted frieze on the plaster: a red band between gold lines, with small gold rosettes (fills the empty upper wall)
+  const xp = s * (HW - 0.01);
+  out.push(face([[xp, y0, 2.98], [xp, y1, 2.98], [xp, y1, 3.18], [xp, y0, 3.18]], '#7A2A1E'));
+  for (const z of [2.96, 3.2]) out.push(face([[xp, y0, z], [xp, y1, z], [xp, y1, z + 0.025], [xp, y0, z + 0.025]], '#D9AE52', 1.1));
+  for (let yy = y0 + 0.25; yy < y1 - 0.1; yy += 0.5) {
+    const ring: V3[] = Array.from({length: 10}).map((_, i) => [xp - s * 0.001, yy + 0.06 * Math.cos((i / 10) * Math.PI * 2), 3.08 + 0.06 * Math.sin((i / 10) * Math.PI * 2)] as V3);
+    out.push(face(ring, '#E0BE6A', 1.1));
+  }
   out.push(face([[X, y0, 0], [X, y1, 0], [X, y1, 2.75], [X, y0, 2.75]], '#3A2414'));
   const xs = s * (HW - 0.03);
   for (let j = 0; j < 5; j++) {
@@ -93,6 +101,7 @@ const vault = (y0: number, y1: number) => {
     const a0 = (Math.PI * i) / N, a1 = (Math.PI * (i + 1)) / N;
     const p = (a: number, y: number): V3 => [HW * Math.cos(a), y, ZS + HW * Math.sin(a)];
     out.push(face([p(a0, y0), p(a1, y0), p(a1, y1), p(a0, y1)], '#8A6C50'));
+    if (i % 2 === 1 && i < N - 1) out.push(<path key={`v${FK++}`} d={pathOf([p(a1, y0), p(a1, y1)]).replace(' Z', '')} stroke={tone('#C9A24A', p(a1, (y0 + y1) / 2), 1.1)} strokeWidth={2} opacity={0.6} fill="none" />);
   }
   return out;
 };
@@ -104,6 +113,8 @@ const rib = (y: number) => {
   for (const s of [-1, 1]) {
     out.push(face([[s * HW, yf, 0], [s * Ri, yf, 0], [s * Ri, yf, ZS], [s * HW, yf, ZS]], '#8A7860', 1.05, 3));       // near side
     out.push(face([[s * Ri, yf, 0], [s * Ri, yb, 0], [s * Ri, yb, ZS], [s * Ri, yf, ZS]], '#9A866C', 1, 3));          // face
+    for (let z = 0.45; z < ZS - 0.3; z += 0.45) out.push(<path key={`c${FK++}`} d={pathOf([[s * (Ri - 0.002), yf, z], [s * (Ri - 0.002), yb, z]]).replace(' Z', '')} stroke="#3A2C1E" strokeWidth={2} opacity={0.55} fill="none" />);
+    for (let z = 0.45; z < ZS - 0.3; z += 0.45) out.push(<path key={`c${FK++}`} d={pathOf([[s * HW, yf - 0.002, z], [s * Ri, yf - 0.002, z]]).replace(' Z', '')} stroke="#3A2C1E" strokeWidth={2} opacity={0.55} fill="none" />);
     out.push(face([[s * (Ri - 0.04), yf - 0.04, ZS - 0.22], [s * (Ri - 0.04), yb + 0.04, ZS - 0.22], [s * (Ri - 0.04), yb + 0.04, ZS], [s * (Ri - 0.04), yf - 0.04, ZS]], '#B49C7C', 1, 2));  // capital
   }
   for (let i = 0; i < N; i++) {
@@ -255,6 +266,33 @@ const Sheet: React.FC<{cx: number; w?: number}> = ({cx, w = 230}) => (
   </g>
 );
 
+/** A round clay ink pot with a narrow neck and a dark wet ink surface. */
+const InkPot: React.FC<{x: number; y: number}> = ({x, y}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={4} cy={2} rx={34} ry={7} fill="#000" opacity={0.5} />
+    <path d="M -26 0 C -34 -14 -30 -34 -14 -40 L -12 -50 L 12 -50 L 14 -40 C 30 -34 34 -14 26 0 Z" fill="#5A3A22" stroke="#0E0804" strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -20 -10 C -24 -20 -20 -32 -10 -36" stroke="#C88A52" strokeWidth={4} fill="none" opacity={0.6} strokeLinecap="round" />
+    <path d="M -24 -16 Q 0 -10 24 -16" stroke="#3A2210" strokeWidth={3} fill="none" opacity={0.7} />
+    <ellipse cx={0} cy={-50} rx={14} ry={4.5} fill="#7A5232" stroke="#0E0804" strokeWidth={3} />
+    <ellipse cx={0} cy={-50} rx={8} ry={2.6} fill="#0A0606" />
+  </g>
+);
+
+/** Two closed codices lying on the table: leather covers, page edges, brass corners, a red ribbon. */
+const BookStack: React.FC<{x: number; y: number}> = ({x, y}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={0} cy={2} rx={84} ry={8} fill="#000" opacity={0.5} />
+    <rect x={-70} y={-24} width={140} height={24} rx={4} fill="#24364E" stroke="#0E0804" strokeWidth={4} />
+    <rect x={-62} y={-19} width={124} height={13} fill="#EFE2C2" stroke="#0E0804" strokeWidth={2} />
+    {[0, 1, 2].map((k) => <line key={k} x1={-60} x2={60} y1={-15 + k * 4} y2={-15 + k * 4} stroke="#B8A27C" strokeWidth={1.2} />)}
+    <rect x={-58} y={-48} width={118} height={24} rx={4} fill="#6A2A1E" stroke="#0E0804" strokeWidth={4} transform="rotate(-3 0 -36)" />
+    <rect x={-50} y={-43} width={102} height={12} fill="#EFE2C2" stroke="#0E0804" strokeWidth={2} transform="rotate(-3 0 -36)" />
+    <rect x={-58} y={-48} width={118} height={4} fill="#C9A24A" opacity={0.75} transform="rotate(-3 0 -36)" />
+    {[[-70, -24], [62, -24]].map(([cx, cy]) => <rect key={cx} x={cx} y={cy} width={8} height={8} fill="#C9A24A" stroke="#0E0804" strokeWidth={1.5} />)}
+    <path d="M 20 -30 Q 26 -10 18 8" stroke="#9E2B22" strokeWidth={4} fill="none" strokeLinecap="round" />
+  </g>
+);
+
 /** A capsa: a round leather box of scrolls standing on the table. */
 const Capsa: React.FC<{x: number; y: number}> = ({x, y}) => (
   <g transform={`translate(${x} ${y})`}>
@@ -280,7 +318,7 @@ const HangingLamp2: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) =>
 /** Out-of-focus specks of light near the lens (depth), and fine dust in the lamp's light. */
 const Bokeh: React.FC<{t: number}> = ({t}) => {
   const id = uidOf();
-  const big: [number, number, number, number][] = [[110, 330, 70, 0.16], [2460, 300, 90, 0.14], [1900, 210, 50, 0.1], [640, 180, 40, 0.1], [2230, 470, 36, 0.12], [360, 400, 30, 0.1]];
+  const big: [number, number, number, number][] = [];
   return (
     <g style={{mixBlendMode: 'screen'}}>
       <defs><filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={10} /></filter></defs>
@@ -331,7 +369,7 @@ export type Banner2Props = {name: string; tagline: string; nameSize?: number; ta
 export const ChannelBanner2: React.FC<Banner2Props> = ({name, tagline, nameSize = 152, tagW = 1172, t = 1.3}) => {
   const writer = (look: typeof JUSTIN, x: number, seed: number, layer: 'body' | 'arms', turn: number) => (
     <Person look={look} x={x} y={1092} scale={0.72} t={t + seed} seed={seed} hideBelow build={0.92} turn={turn} lookX={turn * 0.5} lookY={0.75} pitch={0.4} layer={layer}
-      expression="peaceful" hands={{l: [-75, -308], r: [70, -306]}} handShape={{l: 'open', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
+      expression="peaceful" hands={{l: [-96, -297], r: [98, -300]}} handShape={{l: 'relaxed', r: 'pinch'}} hold={{r: <QuillHeld split={0} />}} />
   );
   return (
     <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
@@ -344,30 +382,26 @@ export const ChannelBanner2: React.FC<Banner2Props> = ({name, tagline, nameSize 
           <Glow x={2360} y={760} r={420} o={0.42} col="#FFB050" />
           {/* left: the Sunday reader with the Gospel scroll, and Justin writing down what he saw */}
           <Person look={READER} x={160} y={1015} scale={0.6} t={t + 3} seed={11} turn={0.25} lookX={0.1} lookY={0.55} pitch={0.25} expression="peaceful"
-            hands={{l: [-97, -300], r: [97, -300]}} handShape={{l: 'grip', r: 'grip'}} hold={{l: <OpenScrollHeld w={194} />}} />
+            hands={{l: [-97, -268], r: [97, -268]}} handShape={{l: 'grip', r: 'grip'}} hold={{l: <OpenScrollHeld w={194} />}} />
           {writer(JUSTIN, 392, 155, 'body', 0.2)}
           {/* right: Athanasius writing his Easter letter */}
           {writer(ATHAN, 2196, 367, 'body', -0.15)}
           <Table />
-          <Sheet cx={396} />
-          <Sheet cx={2196} />
-          <rect x={228} y={TB + 4} width={30} height={32} rx={5} fill="#22202A" stroke="#0E0804" strokeWidth={4} />
-          <rect x={2032} y={TB + 4} width={30} height={32} rx={5} fill="#22202A" stroke="#0E0804" strokeWidth={4} />
+          <Sheet cx={400} w={250} />
+          <Sheet cx={2200} w={250} />
+          <InkPot x={560} y={TB + 34} />
+          <InkPot x={2352} y={TB + 36} />
           {writer(JUSTIN, 392, 155, 'arms', 0.2)}
           {writer(ATHAN, 2196, 367, 'arms', -0.15)}
           <OpenCodex x={850} y={TB + 32} s={0.95} />
           <g transform={`translate(1060 ${TB + 24})`}><ScrollRolled x={0} y={0} a={-4} s={0.5} len={140} /></g>
-          <g transform={`translate(1530 ${TB + 30})`}>
-            <rect x={-66} y={-22} width={132} height={22} rx={3} fill="#24364E" stroke="#0E0804" strokeWidth={4} />
-            <rect x={-60} y={-42} width={120} height={20} rx={3} fill="#6A2A1E" stroke="#0E0804" strokeWidth={4} />
-            <rect x={-60} y={-38} width={120} height={3} fill="#C9A24A" opacity={0.7} />
-          </g>
-          <Capsa x={2492} y={TB + 30} />
-          <SceneShade dark={0.42} lights={[{x: CX, y: 640, r: 1050}, {x: 300, y: 620, r: 520}, {x: 2360, y: 760, r: 520}, {x: 650, y: 820, r: 300}]} />
+          <BookStack x={1530} y={TB + 30} />
+          <Capsa x={2510} y={TB + 30} />
+          <SceneShade dark={0.42} lights={[{x: CX, y: 640, r: 1050}, {x: 300, y: 620, r: 520}, {x: 2400, y: 760, r: 520}, {x: 650, y: 820, r: 300}]} />
           {/* the light sources themselves (drawn after the shade: they ARE the light) */}
           <HangingLamp2 x={300} y={492} t={t} />
           <HeroLamp x={650} y={TB + 30} s={0.4} t={t + 0.7} bloom={0.7} />
-          <HeroLamp x={2356} y={TB + 30} s={0.4} t={t + 1.9} bloom={0.75} />
+          <HeroLamp x={2412} y={TB + 32} s={0.36} t={t + 1.9} bloom={0.75} />
           <BronzeStand x={CX} y={TB + 26} h={244} dim={0.5} />
           <HeroLamp x={CX - 8} y={TB + 26 - 254} s={0.98} t={t} bloom={1.25} />
           <Bokeh t={t} />
