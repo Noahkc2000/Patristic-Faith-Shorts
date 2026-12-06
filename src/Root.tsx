@@ -28,6 +28,7 @@ import {IotaThumb1, IotaThumb2, IotaThumb3, IotaThumb4} from './iota/IotaThumb';
 import {BeardLayerTest} from './BeardLayerTest';
 import {StickCast, StickExpressions, StickPoses, StickVisemes} from './stickman/StickSheets';
 import {StickSample, STICK_SAMPLE_FRAMES} from './stickman/StickSample';
+import {TBNAvatarMug, TBNAvatarShrug, TBNAvatarReceipt, TBNBanner, TBNBannerGuides} from './stickman/Brand';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {MangerTest} from './manger/MangerTest';
 import {MangerThumb} from './manger/MangerThumb';
@@ -141,6 +142,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="StickPoses" component={StickPoses} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StickVisemes" component={StickVisemes} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StickSample" component={StickSample} durationInFrames={STICK_SAMPLE_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="TBNAvatarMug" component={TBNAvatarMug} durationInFrames={1} fps={FPS} width={800} height={800} />
+    <Composition id="TBNAvatarShrug" component={TBNAvatarShrug} durationInFrames={1} fps={FPS} width={800} height={800} />
+    <Composition id="TBNAvatarReceipt" component={TBNAvatarReceipt} durationInFrames={1} fps={FPS} width={800} height={800} />
+    <Composition id="TBNBanner" component={TBNBanner} durationInFrames={1} fps={FPS} width={2560} height={1440} />
+    <Composition id="TBNBannerGuides" component={TBNBannerGuides} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>
 );
