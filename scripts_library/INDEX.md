@@ -45,16 +45,16 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 | 028 | 8 Heists & Cons | Ferdinand Demara, "The Great Impostor", operates as a navy surgeon (HMCS Cayuga, Korea, 1951) | The only surgeon on the warship never went to medical school | Operations done | ✅ |
 | 029 | 9 Survival | Lincoln Hall, left for dead near the top of Everest, found sitting up next morning (2006) — *replaces Mauro Prosperi* | "I imagine you guys are surprised to see me here" | Hours alone | ✅ |
 | 030 | 10 Medical & Science | John Paul Stapp rides a rocket sled to 632 mph and stops in about 1.4 s (1954) | The fastest man on Earth was a doctor testing seatbelts | Speed (632 → 0 → 632) | ✅ |
-| 031 | 1 Inventions & Mistakes | Cornelis Drebbel's oar-powered submarine under the Thames (1620s) | A submarine before the steam engine | Minutes under water | 📝 |
-| 032 | 2 War & Deception | Operation Wandering Soul — "ghost" tapes broadcast in the jungle (Vietnam, 1960s) | A war fought with haunted speakers | Nights of broadcasting | 📝 |
-| 033 | 3 Accidents & Near-Misses | Goldsboro: two hydrogen bombs fall on North Carolina; one low-voltage switch holds (1961) | One switch away | Safety switches left | 📝 |
-| 034 | 4 Deep Sea & Maritime | "The Bloop" — a huge ocean sound solved as icequakes (Pacific, 1997→2012) | Was it a sea monster? | Years unexplained | 📝 |
-| 035 | 5 Animals | Bar-tailed godwit 234684 flies 13,560 km non-stop, Alaska → Tasmania (2022) | 11 days without landing, at 5 months old | Km flown / days | 📝 |
-| 036 | 6 Space | Jocelyn Bell Burnell's "LGM-1" — Little Green Men signal = first pulsar (1967) | They labelled it aliens, as a joke-ish | Pulses every 1.33 s | 📝 |
-| 037 | 7 Ancient Cities | Q'eswachaka, the Inca grass bridge rebuilt every year by hand (Peru, 500+ yrs) | A bridge made of grass that lasts centuries | Days to rebuild (4) | 📝 |
-| 038 | 8 Heists & Cons | Banco Central tunnel heist via a fake lawn-care shop (Fortaleza, Brazil, 2005) | They dug 78 m and sold grass to the neighbours | Metres dug | 📝 |
-| 039 | 9 Survival | Ada Blackjack, last survivor on Wrangel Island (Arctic, 1921–23) | Hired as a seamstress, ended as the expedition | Days alone | 📝 |
-| 040 | 10 Medical & Science | Clair Patterson dates the Earth and finds lead everywhere (1953 →) | Measuring the planet exposed leaded petrol | Lead in the lab air | 📝 |
+| 031 | 1 Inventions & Mistakes | Cornelis Drebbel's leather-covered rowing submarine under the Thames (c. 1620–24) | Londoners watch a boat sink on purpose; the King's ride is unproven | Minutes under (by one account 180) | ✅ |
+| 032 | 2 War & Deception | Operation Wandering Soul — "Ghost Tape Number Ten" broadcast over the jungle (Vietnam, late 1960s) | A war fought with a ghost on a loudspeaker | Tape counter | ✅ |
+| 033 | 3 Accidents & Near-Misses | Goldsboro: two hydrogen bombs fall on North Carolina; one low-voltage switch holds (1961) | One switch away · the Air Force buys the field | Safeties holding (→ 1) | ✅ |
+| 034 | 4 Deep Sea & Maritime | "The Bloop" — a huge ocean sound later matched to icequakes (Pacific, 1997→2012) | Everyone wanted a sea monster | Years unexplained | ✅ |
+| 035 | 5 Animals | Bar-tailed godwit 234684 flies ~13,560 km non-stop, Alaska → Tasmania (2022) | 11 days without landing, at 5 months old · guts don't fly | Km flown | ✅ |
+| 036 | 6 Space | Jocelyn Bell's "scruff" → LGM-1 → the first pulsar (1967); the Nobel goes to others | A bit of scruff won a Nobel Prize, not for her | Pulse every 1.33 s · Nobels for Jocelyn: 0 | ✅ |
+| 037 | 7 Ancient Cities | Q'eswachaka, the last Inca grass rope bridge, rebuilt by hand every year (Peru) | Every year they cut their own bridge down; 2021 collapse | Bridge age (365 days) | ✅ |
+| 038 | 8 Heists & Cons | Banco Central tunnel heist behind a fake synthetic-grass shop (Fortaleza, Brazil, 2005) | A lawn shop that dug to a vault | Metres dug | ✅ |
+| 039 | 9 Survival | Ada Blackjack, last one left on Wrangel Island (Arctic, 1921–23) | Hired as a seamstress, the only one to come home | Days alone (≈ 58) | ✅ |
+| 040 | 10 Medical & Science | Clair Patterson dates the Earth (4.55 bn yrs) and finds lead everywhere (1948 →) | To date the Earth he had to clean his lab → leaded petrol ends | Lead meter | ✅ |
 
 ## Rotation check (keep it fresh)
 - Clocks used in Batch 1: savings, a stuck counter, depth, air, years, mission time, levels, notes printed, day count, length.
@@ -74,6 +74,18 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
   "more than forty times gravity" (sources say 40 g or 46.2 g); Hannibal's numbers are the ancient historians' figures.
 - Tone flags Batch 3: 029 has a "believed dead" beat (played straight, Sherpas never blamed); 028 surgery never shown;
   022 oxen never shown hurt; 021 targets (Japanese cities) stated plainly, never shown.
+- Batch 4 Clocks: minutes under water, tape counter, safeties holding, years unexplained, km flown, pulse + Nobel count,
+  bridge age, metres dug, days alone, lead meter. Loops: Handover 031, 036, 040 · Clock wrap 033, 035, 037, 039 ·
+  Same second 032, 034, 038.
+- Facts softened in Batch 4: Drebbel's depth/3 hours/air trick are "by the accounts" and the King's ride is "unproven";
+  Goldsboro "several safety steps" (the "3 of 4 mechanisms" and "250× Hiroshima" figures were not confirmed); the Bloop's
+  microphones are "thousands of km apart" (sources differ); the Fortaleza "sold grass to the neighbours" line is NOT used
+  and the haul is "about 3.5 tonnes / roughly US$65 million"; the "tiger tape" anecdote is NOT used; Ada's rescue date is
+  19 or 20 Aug 1923 (sources differ), shown as "≈ 58 days".
+- Tone flags Batch 4: 039 has NO comedy (four men died); 033 crew deaths played straight; 032 is a real war (no one shown
+  hit, the belief about the dead treated respectfully); 037 is a living tradition (communities drawn respectfully).
+- LIBRARY COMPLETE (2026-12-06): all 40 scripts written and fact-checked. Before animating any script, re-check its facts
+  once more (new sources appear) and log any change here.
 - Tone flags: 015, 018 and 019 involve real deaths → those beats are played straight; 019 has no comedy at all.
 - Facts softened in Batch 2: the El Alamein pipeline has no length in the script (sources differ); the Gimli fuel is "less
   than half" (sources word it differently); Vespasian's debt is "billions" (translations differ 40 vs 400 billion);
