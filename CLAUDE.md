@@ -622,3 +622,22 @@ Reuse these in every new video (all in `src/jonah/` unless noted):
   nature engine. If the owner later says "billing is on": pay only "Prepay – AI Studio", never the Cloud "Postpay" box.
 - Plan: AI backgrounds (rich lighting/texture like the reference channels) + the owner's consistent code characters,
   captions, timing and music on top in Remotion. Keep one fixed style prompt for all backgrounds so they match.
+
+
+# ★★ BLENDER RENDERING RULES — MANDATORY (owner, 2026-12-06). For this asset-library workflow these WIN over the older
+#   "EEVEE is the main renderer" note in the 3D STANDARD section above. Folders: models → ./assets/models/, HDRIs →
+#   ./assets/hdris/, sound → ./assets/sfx/ (git-ignored, never committed), scripts → ./blender_scripts/, renders for Remotion → ./public/.
+- RENDER: always `scene.render.engine = 'CYCLES'`, `scene.cycles.device = 'GPU'` (enable the CUDA/OptiX devices in
+  preferences; if no GPU exists — e.g. the cloud workspace — fall back to CPU and SAY SO), denoising on
+  (`scene.cycles.use_denoising = True`, denoiser `OPENIMAGEDENOISE`), colour management `view_transform = 'AgX'`,
+  `look = 'AgX - Medium High Contrast'`. Samples: 64 for previews/tests, 128–256 for finals.
+- LIGHT: always an `.exr`/`.hdr` from ./assets/hdris/ as the world: Texture Coordinate → `ShaderNodeMapping` →
+  `ShaderNodeTexEnvironment` → `ShaderNodeBackground` (strength 0.8–1.5) → `ShaderNodeOutputWorld`. Rotate the HDRI with the
+  Mapping node's Z rotation to place the key light.
+- MODELS: never build complex real-world objects (furniture, buildings, props, people, vehicles) from basic primitives —
+  import `.glb`/`.gltf` (`bpy.ops.import_scene.gltf`) or append from `.blend` in ./assets/models/; then smooth shading
+  (shade smooth / shade auto smooth) + a Bevel modifier (small width, 2–3 segments, limit method Angle). Primitives only for
+  simple shapes (floor planes, blocking, backdrops).
+- CAMERA: focal length 35–85 mm, depth of field on (`cam.data.dof.use_dof = True`, `aperture_fstop` 1.8–4.0, focus on the
+  subject with `focus_object` or `focus_distance`), and every keyframe interpolation `BEZIER` (never linear/constant).
+- Single-frame test: render `test_frame.png` (64 samples) to ./public/ before any animation render; check it at full size.

@@ -33,3 +33,11 @@ voiceover/incoming/
 
 # sound-effects library (downloaded by tools/get_sfx_library.sh; not re-shared)
 public/sfx_lib/
+
+# 3D asset drop folders (2026-12-06): large downloaded files stay local (public repo); keep the folders
+assets/models/*
+assets/hdris/*
+assets/sfx/*
+!assets/models/.gitkeep
+!assets/hdris/.gitkeep
+!assets/sfx/.gitkeep
