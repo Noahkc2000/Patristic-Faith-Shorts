@@ -18,13 +18,17 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
 - Code for this channel lives ONLY in `src/stickman/`, `blender_scripts/stickman_*`, `public/stickman/`, `tools/*stick*`,
   `voiceover/scripts/stick_*`. Never change `src/characters/Person.tsx` for this channel (that is the Christian rig).
 
-## 0b. Channel name and branding (owner, 2026-12-06 — in progress)
+## 0b. Channel name and branding (owner, 2026-12-06 — APPROVED)
 - Name: **"Told by Noah"** (owner liked it; replaces "Noah's Crazy Stories" — "crazy" contradicts the calm voice).
-  Handle to claim: @ToldByNoah. Tagline: "True stories. Told calmly." Never say the name at the end of a video (loop endings).
+  Handle to claim: @ToldByNoah. Tagline: "True stories that sound made up." (banner) Never say the name at the end of a video (loop endings).
 - Narrator = the owner's own cloned voice ("ME", ElevenLabs IVC, Stability ≈ 50) — the name only works if Noah narrates.
 - Host character `NOAH` (`src/stickman/Brand.tsx`) is a PLACEHOLDER look until the owner describes himself.
-- Profile picture: owner's idea = Noah leaning back in a leather reading chair with a story book and a coffee
-  (`TBNReader`, `src/stickman/BrandV2.tsx`). Earlier options: `TBNAvatarReceipt/Mug/Shrug`.
+- ✅ PROFILE PICTURE (owner approved 2026-12-06): `TBNChairA` (`src/stickman/BrandV3.tsx`) — Noah in the 3D mid-century
+  lounge chair at a slight angle, book open on his lap (hand wrapping its edge), coffee mug in the other hand, face
+  **`warm`** (owner's pick "option 1"). Use `warm` as Noah's default friendly face everywhere. Final file 800×800:
+  `npx remotion still TBNChairA out/brand_final/told_by_noah_profile_800.png`.
+- ✅ BANNER (owner approved 2026-12-06): `TBNBannerFlat` (flat warm colour, no border) with the tagline
+  "True stories that sound made up." Final 2560×1440 (< 6 MB): `npx remotion still TBNBannerFlat out/brand_final/told_by_noah_banner_2560x1440.png`.
 - Banner: simple lettered logo `TBNLogo` ("Told by" in Caveat + chunky "NOAH" in Fredoka, red underline, small mug) on
   `TBNBannerFlat` / `TBNBannerRoom` / `TBNBannerDoodles`; keep everything inside the 1546×423 safe strip; no border
   (each device crops a different part, so a frame gets cut off).
