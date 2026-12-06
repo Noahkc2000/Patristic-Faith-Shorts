@@ -35,7 +35,7 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 | 018 | 8 Heists & Cons | Gregor MacGregor sells land in Poyais, a country that doesn't exist (1820s) | Settlers sail to a fake country | Settlers' money / ships | ✅ |
 | 019 | 9 Survival | Juliane Koepcke falls 3 km from a plane, walks 11 days out of the rainforest (Peru, 1971) | She followed the water downhill | Days walking | ✅ |
 | 020 | 10 Medical & Science | Barry Marshall drinks a culture of H. pylori to prove ulcers are bacterial (1984) | He gave himself the disease to win the argument | Days until symptoms | ✅ |
-| 021 | 1 Inventions & Mistakes | Bat bombs: armed bats escape and set their own test base on fire (Carlsbad, New Mexico, 1943) | "This man is not a nut" — the bats followed the plan exactly | Months into the project | ✅ |
+| 021 | 1 Inventions & Mistakes | Bat bombs: armed bats escape and set their own test base on fire (Carlsbad, New Mexico, 1943) | "This man is not a nut" — the bats followed the plan exactly | Bomb-timer dial + flip date (v2) | ✅ v2 |
 | 022 | 2 War & Deception | Hannibal's 2,000 oxen with torches on their horns (Italy, 217 BC) | The Roman guards chase a herd of cattle | Guards on the pass (4,000 → 0) | ✅ |
 | 023 | 3 Accidents & Near-Misses | BA Flight 5390: captain half sucked out of the window, crew hold on (1990) | 22 minutes holding on · wrong bolts by eye | Minutes to landing | ✅ |
 | 024 | 4 Deep Sea & Maritime | The Draupner wave, first measured rogue wave (North Sea, 1 Jan 1995) | The laser doesn't care what the maths says | Wave height metre | ✅ |
