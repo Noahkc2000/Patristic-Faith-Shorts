@@ -46,7 +46,7 @@ Write a short brief and show it to the owner with the script:
 5. **Pick a format** from §6 (channel formats) and name the series if it fits one.
 
 ---------------------------------------------------------------------------------------------------------------------------
-## 2. The script (45–62 s, about 125–145 spoken words)
+## 2. The script (30–55 s chosen per idea, about 75–135 spoken words — owner 2026-12-06)
 
 ### 2.1 The hook — the first sentence (0–3 s)
 Rules: ≤ 12–15 words, a concrete picture in it, the twist or the stakes inside the FIRST sentence. Never open with

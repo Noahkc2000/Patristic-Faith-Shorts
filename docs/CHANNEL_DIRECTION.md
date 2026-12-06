@@ -193,18 +193,18 @@ The narrator stays warm and credible; the viewer should leave having LEARNED som
   Log them in `docs/engagement_log.md` and change ONE thing in the next video. Evidence and sources:
   `docs/research/RETENTION_RESEARCH.md`.
 
-## 9. LENGTH IS CHOSEN PER IDEA — 30 to 60 seconds (owner, 2026-12-05: "I want this to be what you do going forward")
+## 9. LENGTH IS CHOSEN PER IDEA — 30 to 55 seconds (owner, 2026-12-05; range 30–55 s since 2026-12-06: "I want this to be what you do going forward")
 Every idea gets a LENGTH EXAMINATION before the script, explained to the owner in plain words:
 1. List the beats the idea truly NEEDS (hook, any context, each piece of evidence or story step, the turn/second twist, the
    payoff). A beat takes about 4–8 s.
 2. Pick the SHORTEST length that delivers the payoff without rushing or leaving a claim unsupported. Rough guide:
    | Kind of idea | Usual length |
    |---|---|
-   | one surprising fact or hidden detail with a single twist (e.g. the charcoal fire) | 25–35 s |
+   | one surprising fact or hidden detail with a single twist (e.g. the charcoal fire) | 30–35 s |
    | Bible mystery / meaning-behind with 2–3 clues | 35–45 s |
    | myth-bust with a chain of evidence (dates, sources) | 40–50 s |
-   | story with build-up (a person's choice, a historical drama) | 45–60 s |
-   | argument / controversy that must state the other side fairly | 50–60 s |
+   | story with build-up (a person's choice, a historical drama) | 45–55 s |
+   | argument / controversy that must state the other side fairly | 50–55 s |
 3. Words ≈ seconds × 2.5 (Marcus on Eleven v4 ≈ 150–160 words/min after tighten_vo). Write to the target; cut, don't speed up.
 4. Shorter wins ties: completion and loops favour short videos, but never cut the evidence that makes the payoff credible.
-This replaces the fixed "45–62 s" default wherever it appears.
+This replaces the fixed "45–62 s" default wherever it appears. **RANGE = 30–55 s (owner 2026-12-06): never shorter than 30 s, never longer than 55 s.**

@@ -307,4 +307,4 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - Lessons from building it: cloud bases must be clipped to the puff union (otherwise slabs/strips show); mountain shadows
   run DIAGONALLY from peaks (vertical stripes look fake); light shafts are the convex hull of the window carried along the
   light direction (otherwise a thin sliver); scaling a group in SVG moves its base — re-check alignment after any transform.
-
+- [2026-12-06] LENGTH: every video is 30–55 s, chosen per idea (≈ 2.5 words per second → 75–135 words). Never over 55 s.
