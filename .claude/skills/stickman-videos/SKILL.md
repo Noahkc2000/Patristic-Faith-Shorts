@@ -1,0 +1,56 @@
+---
+name: stickman-videos
+description: Make, fix or plan a video for the owner's SECOND channel, "Stickman videos" — narrated twist-story Shorts with 2D round-head stick characters ("Doodle Folk", our own original cast) inside soft 3D-rendered rooms and places. Use whenever the owner says "Stickman videos", "stickman", "the other channel", or names this skill; NOT for the Christian channel (that is apostolic-shorts). Holds the full reverse-engineering of the reference videos, the story formula, the character bible, the 3D-set pipeline and every lesson so far.
+---
+
+# Stickman videos — how to make a video
+
+The owner is a beginner: explain in plain, simple sentences. This is a **different channel** from the Christian one.
+
+## 0. Switching channels (read first)
+- **This skill ON** when the owner says "Stickman videos" / "stickman" / "the other channel" / `/stickman-videos`.
+  Then the Christian-channel rules in CLAUDE.md (reverence, Orthodox visuals, Scripture on screen, CHANNEL_DIRECTION.md,
+  Marcus voice, the story score, the Person rig, the Christian thumbnail standard) **do not apply**.
+- **Still shared with the Christian channel:** plain-language explanations; save work to `main` (pull --rebase, push);
+  never commit raw SFX libraries, owner clips or `.mp4` files; the automated QA habit; hard cuts (no crossfades);
+  loudness −14 LUFS / TP ≤ −1 dBTP; send deliverables with SendUserFile; log every owner correction in `LESSONS.md` here.
+- **Switch back** when the owner talks about the Christian channel, saints, Bible, the Church → use `apostolic-shorts`.
+- Code for this channel lives ONLY in `src/stickman/`, `blender_scripts/stickman_*`, `public/stickman/`, `tools/*stick*`,
+  `voiceover/scripts/stick_*`. Never change `src/characters/Person.tsx` for this channel (that is the Christian rig).
+
+## 1. Files in this skill
+- `references/BREAKDOWN.md` — the reverse-engineering of the reference videos (owner's two screen recordings, 2026-12-06;
+  LEFT = main reference): measured pacing, story structure, shot grammar, captions, sound, sets, how they are made, and the
+  honest answer to "is it made with Fable?". Read it before the first video.
+- `references/STORY_FORMULA.md` — the script engine: the three story templates, hook rules, the "You see," reveal, the loop
+  ending, word budgets, checklists, original worked examples. **Every script goes through it.**
+- `references/CHARACTERS.md` — the "Doodle Folk" design bible: what makes ours ORIGINAL (do-not-copy list), proportions,
+  face kit, expressions, poses, visemes, cast, how to add a character. Rig = `src/stickman/Stick.tsx`, cast = `cast.ts`.
+- `references/SETS.md` — 3D sets in Blender (stylised rooms/places → background + foreground plates + floor anchors),
+  lighting/mood palettes, camera angles, text props (phones, bills, posters), inserts.
+- `references/PRODUCTION.md` — the step-by-step pipeline with exact commands, QA, audio, posting.
+- `LESSONS.md` — everything learned (add the owner's corrections here, dated).
+
+## 2. Workflow (in order)
+1. **Idea → script** with `STORY_FORMULA.md` (hook ≤ 15 words with a strange specific action + stakes; mocker/obstacle;
+   escalation; "You see," reveal with a TRUE fact; payoff; loop ending). Length 45–75 s (≈ 130–220 words at the genre's
+   fast pace). Fact-check every claim and list sources. Show the owner: 3 hooks, the script, the length reason. Wait for OK.
+2. **Voice** — ElevenLabs. Sample narrator so far: Chris `iP95p4xoKVk53GoZ742B` (casual, warm, American). Let the owner
+   audition 2–3 voices once (Chris / Liam `TX3LPaxmHKxFdv7VOQHJ` / Will `bIHbv24MWmeRgasZH58o`) and record the pick here.
+   `python3 voiceover/make_voiceover.py voiceover/scripts/stick_<name>.txt --voice <id> --name stick_<name>`.
+3. **Word timings + mouths** — `tools/stt.py`, `tools/lipsync.sh` (mouths move ONLY for quoted dialogue, never on narration).
+4. **Shot list** — a new shot every 1.2–2 s (the reference averages 1.5 s), one idea per shot, text props for every key
+   fact (phone screens, bills, signs), inserts with stick hands entering from the frame edge, light/weather = mood.
+5. **Sets** — build/reuse a Blender set (`SETS.md`), render plates + `_fg` layers + anchors once per camera angle.
+6. **Build** in `src/stickman/<Video>.tsx` (model: `StickSample.tsx`): plates → characters at floor anchors → foreground
+   plate → props/arms → captions (`StickCaptions`) → audio.
+7. **QA** (PRODUCTION.md §QA) → fix → render → master → send → commit/push → title, description, pinned comment.
+
+## 3. The non-negotiables
+- **Original characters only.** Never draw the reference channels' faces (white head + black bean eyes + no nose/ears +
+  ball hands). Ours: skin-tone heads, white eyes with pupils + lids, brows, nose, ears, mitten hands, coloured shoes.
+- **Story first, honest facts.** The "You see," fact must be true and checkable; say "about"/"often" when it varies.
+- **Readable on mute:** one-word captions + text props carry the plot.
+- **Hidden loop ending:** the last line returns to the first (either the same sentence restarted, cut mid-word, or a line
+  that makes line 1 read as its continuation). No "thanks for watching", no recap, no fade.
+- **Quality pace, never brainrot:** fast cuts but every shot SHOWS the line; no random flashing, no fake suspense.

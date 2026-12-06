@@ -41,3 +41,7 @@ assets/sfx/*
 !assets/models/.gitkeep
 !assets/hdris/.gitkeep
 !assets/sfx/.gitkeep
+
+# Stickman: mixed SFX contain FilmCow recordings (rebuild with tools/sfx_stick_*.py)
+public/stickman/**/*_fx.wav
+public/stickman/*_fx.wav

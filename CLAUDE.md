@@ -8,6 +8,11 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 # head-angle/background references from the owner, reference-name → rig tables, and LESSONS.md from every video so far).
 # Load it for any new video or fix. Add every new owner correction there (LESSONS.md) as well as to the Corrections log below.
 
+# ★★ TWO CHANNELS (owner, 2026-12-06): this repo also makes videos for the owner's SECOND channel, "STICKMAN VIDEOS"
+#   (narrated twist-story Shorts, 2D "Doodle Folk" stick characters in Blender 3D rooms). When the owner says "Stickman
+#   videos" / "stickman" / "the other channel" → load `.claude/skills/stickman-videos/` and follow ONLY its rules (the
+#   Christian-channel rules below — reverence, Orthodox visuals, CHANNEL_DIRECTION, Marcus, story score, Person rig — do NOT
+#   apply there). Its code lives in src/stickman/, blender_scripts/stickman_*, public/stickman/. Default = the Christian channel.
 # ★ NEW CLAUDE ACCOUNT / ENVIRONMENT (owner, 2026-12-05): owner steps in `docs/NEW_ACCOUNT_SETUP.md`; Claude's part = `/setup-account`
 #   (.claude/commands/setup-account.md: access check, tools, FilmCow library, API keys via secure form, proof render, setup script).
 #   SAVE TO main (owner, 2026-12-05): the owner works from two Claude accounts on this ONE repo. Every session commits and pushes

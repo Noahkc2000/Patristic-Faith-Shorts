@@ -26,6 +26,8 @@ import {SackCastSheet} from './sack/SackCast';
 import {SackThumb} from './sack/SackThumbV1';
 import {IotaThumb1, IotaThumb2, IotaThumb3, IotaThumb4} from './iota/IotaThumb';
 import {BeardLayerTest} from './BeardLayerTest';
+import {StickCast, StickExpressions, StickPoses, StickVisemes} from './stickman/StickSheets';
+import {StickSample, STICK_SAMPLE_FRAMES} from './stickman/StickSample';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {MangerTest} from './manger/MangerTest';
 import {MangerThumb} from './manger/MangerThumb';
@@ -134,6 +136,11 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="PrayerPoseTest" component={PrayerPoseTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="PrayerThumb" component={PrayerThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="PrayerVideo" component={PrayerVideo} durationInFrames={prayerDuration} fps={FPS} width={W} height={H} />
+    <Composition id="StickCast" component={StickCast} durationInFrames={90} fps={FPS} width={W} height={H} />
+    <Composition id="StickExpressions" component={StickExpressions} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="StickPoses" component={StickPoses} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="StickVisemes" component={StickVisemes} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="StickSample" component={StickSample} durationInFrames={STICK_SAMPLE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>
 );
