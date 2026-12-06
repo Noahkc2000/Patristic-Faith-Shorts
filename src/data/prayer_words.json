@@ -1,0 +1,682 @@
+[
+{
+"word": "God",
+"start": 0.12,
+"end": 0.38
+},
+{
+"word": "said",
+"start": 0.48,
+"end": 0.68
+},
+{
+"word": "no",
+"start": 0.88,
+"end": 1.12
+},
+{
+"word": "to",
+"start": 1.24,
+"end": 1.34
+},
+{
+"word": "Jesus.",
+"start": 1.42,
+"end": 1.9
+},
+{
+"word": "The",
+"start": 2.3,
+"end": 2.36
+},
+{
+"word": "night",
+"start": 2.42,
+"end": 2.6
+},
+{
+"word": "before",
+"start": 2.64,
+"end": 2.9
+},
+{
+"word": "the",
+"start": 2.94,
+"end": 3.02
+},
+{
+"word": "cross",
+"start": 3.08,
+"end": 3.52
+},
+{
+"word": "in",
+"start": 3.719,
+"end": 3.8
+},
+{
+"word": "Gethsemane,",
+"start": 3.84,
+"end": 4.48
+},
+{
+"word": "he",
+"start": 4.86,
+"end": 5.02
+},
+{
+"word": "fell",
+"start": 5.1,
+"end": 5.28
+},
+{
+"word": "on",
+"start": 5.34,
+"end": 5.44
+},
+{
+"word": "his",
+"start": 5.48,
+"end": 5.66
+},
+{
+"word": "face",
+"start": 5.76,
+"end": 6.1
+},
+{
+"word": "and",
+"start": 6.14,
+"end": 6.26
+},
+{
+"word": "begged,",
+"start": 6.42,
+"end": 6.78
+},
+{
+"word": "\"Father,",
+"start": 7.18,
+"end": 7.559
+},
+{
+"word": "if",
+"start": 7.959,
+"end": 8.039
+},
+{
+"word": "it",
+"start": 8.079,
+"end": 8.159
+},
+{
+"word": "is",
+"start": 8.199,
+"end": 8.339
+},
+{
+"word": "possible,",
+"start": 8.419,
+"end": 8.939
+},
+{
+"word": "let",
+"start": 9.279,
+"end": 9.439
+},
+{
+"word": "this",
+"start": 9.499,
+"end": 9.679
+},
+{
+"word": "cup",
+"start": 9.759,
+"end": 9.959
+},
+{
+"word": "pass",
+"start": 10.039,
+"end": 10.339
+},
+{
+"word": "from",
+"start": 10.379,
+"end": 10.519
+},
+{
+"word": "me.",
+"start": 10.579,
+"end": 10.739
+},
+{
+"word": "Nevertheless,",
+"start": 11.139,
+"end": 11.799
+},
+{
+"word": "not",
+"start": 12.179,
+"end": 12.339
+},
+{
+"word": "as",
+"start": 12.399,
+"end": 12.539
+},
+{
+"word": "I",
+"start": 12.719,
+"end": 12.779
+},
+{
+"word": "will,",
+"start": 12.839,
+"end": 13.039
+},
+{
+"word": "but",
+"start": 13.439,
+"end": 13.539
+},
+{
+"word": "as",
+"start": 13.599,
+"end": 13.759
+},
+{
+"word": "you",
+"start": 13.859,
+"end": 13.979
+},
+{
+"word": "will.\"",
+"start": 14.039,
+"end": 14.279
+},
+{
+"word": "Three",
+"start": 14.679,
+"end": 14.939
+},
+{
+"word": "times",
+"start": 15.099,
+"end": 15.539
+},
+{
+"word": "he",
+"start": 15.579,
+"end": 15.679
+},
+{
+"word": "prayed",
+"start": 15.739,
+"end": 15.979
+},
+{
+"word": "it.",
+"start": 16.019,
+"end": 16.159
+},
+{
+"word": "Years",
+"start": 16.559,
+"end": 16.799
+},
+{
+"word": "later,",
+"start": 16.879,
+"end": 17.159
+},
+{
+"word": "Paul",
+"start": 17.519,
+"end": 17.839
+},
+{
+"word": "begged",
+"start": 17.919,
+"end": 18.159
+},
+{
+"word": "God",
+"start": 18.219,
+"end": 18.499
+},
+{
+"word": "three",
+"start": 18.559,
+"end": 18.879
+},
+{
+"word": "times",
+"start": 18.979,
+"end": 19.419
+},
+{
+"word": "to",
+"start": 19.479,
+"end": 19.559
+},
+{
+"word": "take",
+"start": 19.639,
+"end": 19.799
+},
+{
+"word": "away",
+"start": 19.859,
+"end": 20.119
+},
+{
+"word": "his",
+"start": 20.179,
+"end": 20.519
+},
+{
+"word": "thorn",
+"start": 20.579,
+"end": 20.899
+},
+{
+"word": "in",
+"start": 20.959,
+"end": 21.019
+},
+{
+"word": "the",
+"start": 21.059,
+"end": 21.159
+},
+{
+"word": "flesh.",
+"start": 21.239,
+"end": 21.619
+},
+{
+"word": "Same",
+"start": 22.019,
+"end": 22.199
+},
+{
+"word": "answer,",
+"start": 22.259,
+"end": 22.559
+},
+{
+"word": "no.",
+"start": 23.219,
+"end": 23.479
+},
+{
+"word": "Instead,",
+"start": 23.879,
+"end": 24.379
+},
+{
+"word": "God",
+"start": 24.679,
+"end": 24.859
+},
+{
+"word": "told",
+"start": 24.939,
+"end": 25.139
+},
+{
+"word": "him,",
+"start": 25.179,
+"end": 25.339
+},
+{
+"word": "\"My",
+"start": 25.739,
+"end": 25.959
+},
+{
+"word": "grace",
+"start": 26.039,
+"end": 26.439
+},
+{
+"word": "is",
+"start": 26.499,
+"end": 26.599
+},
+{
+"word": "sufficient",
+"start": 26.639,
+"end": 27.159
+},
+{
+"word": "for",
+"start": 27.219,
+"end": 27.339
+},
+{
+"word": "you,",
+"start": 27.419,
+"end": 27.539
+},
+{
+"word": "for",
+"start": 27.939,
+"end": 28.039
+},
+{
+"word": "my",
+"start": 28.099,
+"end": 28.259
+},
+{
+"word": "power",
+"start": 28.359,
+"end": 28.739
+},
+{
+"word": "is",
+"start": 28.819,
+"end": 28.919
+},
+{
+"word": "made",
+"start": 28.959,
+"end": 29.159
+},
+{
+"word": "perfect",
+"start": 29.259,
+"end": 29.739
+},
+{
+"word": "in",
+"start": 29.819,
+"end": 29.899
+},
+{
+"word": "weakness.\"",
+"start": 29.979,
+"end": 30.478
+},
+{
+"word": "So",
+"start": 30.878,
+"end": 31.238
+},
+{
+"word": "was",
+"start": 31.298,
+"end": 31.498
+},
+{
+"word": "Jesus",
+"start": 31.558,
+"end": 31.898
+},
+{
+"word": "ignored?",
+"start": 31.958,
+"end": 32.418
+},
+{
+"word": "Hebrews",
+"start": 32.818,
+"end": 33.218
+},
+{
+"word": "says",
+"start": 33.298,
+"end": 33.518
+},
+{
+"word": "he",
+"start": 33.578,
+"end": 33.698
+},
+{
+"word": "prayed",
+"start": 33.758,
+"end": 34.058
+},
+{
+"word": "with",
+"start": 34.098,
+"end": 34.238
+},
+{
+"word": "loud",
+"start": 34.378,
+"end": 34.678
+},
+{
+"word": "cries",
+"start": 34.778,
+"end": 35.218
+},
+{
+"word": "and",
+"start": 35.258,
+"end": 35.378
+},
+{
+"word": "tears,",
+"start": 35.458,
+"end": 35.918
+},
+{
+"word": "and",
+"start": 36.318,
+"end": 36.718
+},
+{
+"word": "he",
+"start": 36.818,
+"end": 36.978
+},
+{
+"word": "was",
+"start": 37.078,
+"end": 37.298
+},
+{
+"word": "heard.",
+"start": 37.358,
+"end": 37.718
+},
+{
+"word": "Yet",
+"start": 38.118,
+"end": 38.298
+},
+{
+"word": "hours",
+"start": 38.418,
+"end": 38.738
+},
+{
+"word": "later,",
+"start": 38.818,
+"end": 39.118
+},
+{
+"word": "they",
+"start": 39.458,
+"end": 39.618
+},
+{
+"word": "nailed",
+"start": 39.698,
+"end": 39.978
+},
+{
+"word": "him",
+"start": 39.998,
+"end": 40.158
+},
+{
+"word": "to",
+"start": 40.238,
+"end": 40.318
+},
+{
+"word": "a",
+"start": 40.358,
+"end": 40.418
+},
+{
+"word": "cross.",
+"start": 40.498,
+"end": 40.938
+},
+{
+"word": "God",
+"start": 41.338,
+"end": 41.538
+},
+{
+"word": "didn't",
+"start": 41.598,
+"end": 41.838
+},
+{
+"word": "save",
+"start": 41.918,
+"end": 42.118
+},
+{
+"word": "him",
+"start": 42.158,
+"end": 42.378
+},
+{
+"word": "from",
+"start": 42.458,
+"end": 42.678
+},
+{
+"word": "death,",
+"start": 42.758,
+"end": 43.038
+},
+{
+"word": "he",
+"start": 43.418,
+"end": 43.538
+},
+{
+"word": "saved",
+"start": 43.638,
+"end": 43.878
+},
+{
+"word": "him",
+"start": 43.918,
+"end": 44.158
+},
+{
+"word": "out",
+"start": 44.258,
+"end": 44.378
+},
+{
+"word": "of",
+"start": 44.418,
+"end": 44.518
+},
+{
+"word": "it.",
+"start": 44.558,
+"end": 44.718
+},
+{
+"word": "\"Let",
+"start": 45.22,
+"end": 45.518
+},
+{
+"word": "this",
+"start": 45.578,
+"end": 45.778
+},
+{
+"word": "cup",
+"start": 45.858,
+"end": 46.098
+},
+{
+"word": "pass",
+"start": 46.198,
+"end": 46.518
+},
+{
+"word": "from",
+"start": 46.558,
+"end": 46.698
+},
+{
+"word": "me.\"",
+"start": 46.778,
+"end": 46.918
+},
+{
+"word": "It",
+"start": 47.538,
+"end": 47.618
+},
+{
+"word": "didn't.",
+"start": 47.678,
+"end": 48.038
+},
+{
+"word": "And",
+"start": 48.438,
+"end": 48.558
+},
+{
+"word": "that",
+"start": 48.618,
+"end": 48.818
+},
+{
+"word": "no",
+"start": 49.058,
+"end": 49.578
+},
+{
+"word": "is",
+"start": 49.658,
+"end": 49.758
+},
+{
+"word": "the",
+"start": 49.798,
+"end": 49.938
+},
+{
+"word": "reason",
+"start": 50.018,
+"end": 50.478
+},
+{
+"word": "you",
+"start": 50.598,
+"end": 50.778
+},
+{
+"word": "can",
+"start": 50.838,
+"end": 50.958
+},
+{
+"word": "be",
+"start": 50.998,
+"end": 51.118
+},
+{
+"word": "saved.",
+"start": 51.198,
+"end": 51.598
+}
+]

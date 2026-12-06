@@ -1,0 +1,682 @@
+[
+ {
+  "word": "God",
+  "start": 0.16,
+  "end": 0.42
+ },
+ {
+  "word": "said",
+  "start": 0.52,
+  "end": 0.72
+ },
+ {
+  "word": "no",
+  "start": 0.92,
+  "end": 1.16
+ },
+ {
+  "word": "to",
+  "start": 1.28,
+  "end": 1.38
+ },
+ {
+  "word": "Jesus.",
+  "start": 1.46,
+  "end": 1.94
+ },
+ {
+  "word": "The",
+  "start": 2.6,
+  "end": 2.66
+ },
+ {
+  "word": "night",
+  "start": 2.72,
+  "end": 2.9
+ },
+ {
+  "word": "before",
+  "start": 2.94,
+  "end": 3.2
+ },
+ {
+  "word": "the",
+  "start": 3.24,
+  "end": 3.32
+ },
+ {
+  "word": "cross",
+  "start": 3.38,
+  "end": 3.82
+ },
+ {
+  "word": "in",
+  "start": 4.019,
+  "end": 4.1
+ },
+ {
+  "word": "Gethsemane,",
+  "start": 4.14,
+  "end": 4.78
+ },
+ {
+  "word": "he",
+  "start": 5.16,
+  "end": 5.32
+ },
+ {
+  "word": "fell",
+  "start": 5.4,
+  "end": 5.58
+ },
+ {
+  "word": "on",
+  "start": 5.64,
+  "end": 5.74
+ },
+ {
+  "word": "his",
+  "start": 5.78,
+  "end": 5.96
+ },
+ {
+  "word": "face",
+  "start": 6.06,
+  "end": 6.4
+ },
+ {
+  "word": "and",
+  "start": 6.44,
+  "end": 6.56
+ },
+ {
+  "word": "begged,",
+  "start": 6.72,
+  "end": 7.08
+ },
+ {
+  "word": "\"Father,",
+  "start": 7.66,
+  "end": 8.039
+ },
+ {
+  "word": "if",
+  "start": 8.44,
+  "end": 8.52
+ },
+ {
+  "word": "it",
+  "start": 8.56,
+  "end": 8.64
+ },
+ {
+  "word": "is",
+  "start": 8.68,
+  "end": 8.82
+ },
+ {
+  "word": "possible,",
+  "start": 8.9,
+  "end": 9.42
+ },
+ {
+  "word": "let",
+  "start": 9.76,
+  "end": 9.92
+ },
+ {
+  "word": "this",
+  "start": 9.98,
+  "end": 10.16
+ },
+ {
+  "word": "cup",
+  "start": 10.24,
+  "end": 10.44
+ },
+ {
+  "word": "pass",
+  "start": 10.52,
+  "end": 10.82
+ },
+ {
+  "word": "from",
+  "start": 10.86,
+  "end": 11.0
+ },
+ {
+  "word": "me.",
+  "start": 11.06,
+  "end": 11.22
+ },
+ {
+  "word": "Nevertheless,",
+  "start": 11.8,
+  "end": 12.46
+ },
+ {
+  "word": "not",
+  "start": 12.84,
+  "end": 13.0
+ },
+ {
+  "word": "as",
+  "start": 13.06,
+  "end": 13.2
+ },
+ {
+  "word": "I",
+  "start": 13.38,
+  "end": 13.44
+ },
+ {
+  "word": "will,",
+  "start": 13.5,
+  "end": 13.7
+ },
+ {
+  "word": "but",
+  "start": 14.1,
+  "end": 14.2
+ },
+ {
+  "word": "as",
+  "start": 14.26,
+  "end": 14.42
+ },
+ {
+  "word": "you",
+  "start": 14.52,
+  "end": 14.64
+ },
+ {
+  "word": "will.\"",
+  "start": 14.7,
+  "end": 14.94
+ },
+ {
+  "word": "Three",
+  "start": 15.62,
+  "end": 15.88
+ },
+ {
+  "word": "times",
+  "start": 16.04,
+  "end": 16.48
+ },
+ {
+  "word": "he",
+  "start": 16.52,
+  "end": 16.62
+ },
+ {
+  "word": "prayed",
+  "start": 16.68,
+  "end": 16.92
+ },
+ {
+  "word": "it.",
+  "start": 16.96,
+  "end": 17.1
+ },
+ {
+  "word": "Years",
+  "start": 17.76,
+  "end": 18.0
+ },
+ {
+  "word": "later,",
+  "start": 18.08,
+  "end": 18.36
+ },
+ {
+  "word": "Paul",
+  "start": 18.72,
+  "end": 19.04
+ },
+ {
+  "word": "begged",
+  "start": 19.12,
+  "end": 19.36
+ },
+ {
+  "word": "God",
+  "start": 19.42,
+  "end": 19.7
+ },
+ {
+  "word": "three",
+  "start": 19.76,
+  "end": 20.08
+ },
+ {
+  "word": "times",
+  "start": 20.18,
+  "end": 20.62
+ },
+ {
+  "word": "to",
+  "start": 20.68,
+  "end": 20.76
+ },
+ {
+  "word": "take",
+  "start": 20.84,
+  "end": 21.0
+ },
+ {
+  "word": "away",
+  "start": 21.06,
+  "end": 21.32
+ },
+ {
+  "word": "his",
+  "start": 21.38,
+  "end": 21.72
+ },
+ {
+  "word": "thorn",
+  "start": 21.78,
+  "end": 22.1
+ },
+ {
+  "word": "in",
+  "start": 22.16,
+  "end": 22.22
+ },
+ {
+  "word": "the",
+  "start": 22.26,
+  "end": 22.36
+ },
+ {
+  "word": "flesh.",
+  "start": 22.44,
+  "end": 22.82
+ },
+ {
+  "word": "Same",
+  "start": 23.44,
+  "end": 23.62
+ },
+ {
+  "word": "answer,",
+  "start": 23.68,
+  "end": 23.98
+ },
+ {
+  "word": "no.",
+  "start": 24.64,
+  "end": 24.9
+ },
+ {
+  "word": "Instead,",
+  "start": 25.56,
+  "end": 26.06
+ },
+ {
+  "word": "God",
+  "start": 26.36,
+  "end": 26.54
+ },
+ {
+  "word": "told",
+  "start": 26.62,
+  "end": 26.82
+ },
+ {
+  "word": "him,",
+  "start": 26.86,
+  "end": 27.02
+ },
+ {
+  "word": "\"My",
+  "start": 27.52,
+  "end": 27.74
+ },
+ {
+  "word": "grace",
+  "start": 27.82,
+  "end": 28.22
+ },
+ {
+  "word": "is",
+  "start": 28.28,
+  "end": 28.38
+ },
+ {
+  "word": "sufficient",
+  "start": 28.42,
+  "end": 28.94
+ },
+ {
+  "word": "for",
+  "start": 29.0,
+  "end": 29.12
+ },
+ {
+  "word": "you,",
+  "start": 29.2,
+  "end": 29.32
+ },
+ {
+  "word": "for",
+  "start": 29.72,
+  "end": 29.82
+ },
+ {
+  "word": "my",
+  "start": 29.88,
+  "end": 30.04
+ },
+ {
+  "word": "power",
+  "start": 30.14,
+  "end": 30.52
+ },
+ {
+  "word": "is",
+  "start": 30.6,
+  "end": 30.7
+ },
+ {
+  "word": "made",
+  "start": 30.74,
+  "end": 30.94
+ },
+ {
+  "word": "perfect",
+  "start": 31.04,
+  "end": 31.52
+ },
+ {
+  "word": "in",
+  "start": 31.6,
+  "end": 31.68
+ },
+ {
+  "word": "weakness.\"",
+  "start": 31.76,
+  "end": 32.259
+ },
+ {
+  "word": "So",
+  "start": 33.06,
+  "end": 33.42
+ },
+ {
+  "word": "was",
+  "start": 33.48,
+  "end": 33.68
+ },
+ {
+  "word": "Jesus",
+  "start": 33.74,
+  "end": 34.08
+ },
+ {
+  "word": "ignored?",
+  "start": 34.14,
+  "end": 34.6
+ },
+ {
+  "word": "Hebrews",
+  "start": 35.2,
+  "end": 35.6
+ },
+ {
+  "word": "says",
+  "start": 35.68,
+  "end": 35.9
+ },
+ {
+  "word": "he",
+  "start": 35.96,
+  "end": 36.08
+ },
+ {
+  "word": "prayed",
+  "start": 36.14,
+  "end": 36.44
+ },
+ {
+  "word": "with",
+  "start": 36.48,
+  "end": 36.62
+ },
+ {
+  "word": "loud",
+  "start": 36.76,
+  "end": 37.06
+ },
+ {
+  "word": "cries",
+  "start": 37.16,
+  "end": 37.6
+ },
+ {
+  "word": "and",
+  "start": 37.64,
+  "end": 37.76
+ },
+ {
+  "word": "tears,",
+  "start": 37.84,
+  "end": 38.3
+ },
+ {
+  "word": "and",
+  "start": 38.74,
+  "end": 39.14
+ },
+ {
+  "word": "he",
+  "start": 39.24,
+  "end": 39.4
+ },
+ {
+  "word": "was",
+  "start": 39.5,
+  "end": 39.72
+ },
+ {
+  "word": "heard.",
+  "start": 39.78,
+  "end": 40.14
+ },
+ {
+  "word": "Yet",
+  "start": 40.7,
+  "end": 40.88
+ },
+ {
+  "word": "hours",
+  "start": 41.0,
+  "end": 41.32
+ },
+ {
+  "word": "later,",
+  "start": 41.4,
+  "end": 41.7
+ },
+ {
+  "word": "they",
+  "start": 42.04,
+  "end": 42.2
+ },
+ {
+  "word": "nailed",
+  "start": 42.28,
+  "end": 42.56
+ },
+ {
+  "word": "him",
+  "start": 42.58,
+  "end": 42.74
+ },
+ {
+  "word": "to",
+  "start": 42.82,
+  "end": 42.9
+ },
+ {
+  "word": "a",
+  "start": 42.94,
+  "end": 43.0
+ },
+ {
+  "word": "cross.",
+  "start": 43.08,
+  "end": 43.52
+ },
+ {
+  "word": "God",
+  "start": 44.12,
+  "end": 44.32
+ },
+ {
+  "word": "didn't",
+  "start": 44.38,
+  "end": 44.62
+ },
+ {
+  "word": "save",
+  "start": 44.7,
+  "end": 44.9
+ },
+ {
+  "word": "him",
+  "start": 44.94,
+  "end": 45.16
+ },
+ {
+  "word": "from",
+  "start": 45.24,
+  "end": 45.46
+ },
+ {
+  "word": "death,",
+  "start": 45.54,
+  "end": 45.82
+ },
+ {
+  "word": "he",
+  "start": 46.2,
+  "end": 46.32
+ },
+ {
+  "word": "saved",
+  "start": 46.42,
+  "end": 46.66
+ },
+ {
+  "word": "him",
+  "start": 46.7,
+  "end": 46.94
+ },
+ {
+  "word": "out",
+  "start": 47.04,
+  "end": 47.16
+ },
+ {
+  "word": "of",
+  "start": 47.2,
+  "end": 47.3
+ },
+ {
+  "word": "it.",
+  "start": 47.34,
+  "end": 47.5
+ },
+ {
+  "word": "\"Let",
+  "start": 47.52,
+  "end": 48.3
+ },
+ {
+  "word": "this",
+  "start": 48.36,
+  "end": 48.56
+ },
+ {
+  "word": "cup",
+  "start": 48.64,
+  "end": 48.88
+ },
+ {
+  "word": "pass",
+  "start": 48.98,
+  "end": 49.3
+ },
+ {
+  "word": "from",
+  "start": 49.34,
+  "end": 49.48
+ },
+ {
+  "word": "me.\"",
+  "start": 49.56,
+  "end": 49.7
+ },
+ {
+  "word": "It",
+  "start": 50.32,
+  "end": 50.4
+ },
+ {
+  "word": "didn't.",
+  "start": 50.46,
+  "end": 50.82
+ },
+ {
+  "word": "And",
+  "start": 51.36,
+  "end": 51.48
+ },
+ {
+  "word": "that",
+  "start": 51.54,
+  "end": 51.74
+ },
+ {
+  "word": "no",
+  "start": 51.98,
+  "end": 52.5
+ },
+ {
+  "word": "is",
+  "start": 52.58,
+  "end": 52.68
+ },
+ {
+  "word": "the",
+  "start": 52.72,
+  "end": 52.86
+ },
+ {
+  "word": "reason",
+  "start": 52.94,
+  "end": 53.4
+ },
+ {
+  "word": "you",
+  "start": 53.52,
+  "end": 53.7
+ },
+ {
+  "word": "can",
+  "start": 53.76,
+  "end": 53.88
+ },
+ {
+  "word": "be",
+  "start": 53.92,
+  "end": 54.04
+ },
+ {
+  "word": "saved.",
+  "start": 54.12,
+  "end": 54.52
+ }
+]

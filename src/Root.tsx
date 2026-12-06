@@ -42,6 +42,9 @@ import {BeardSheet, CostumeSheet, HeadShapes, PoseTest, TurnTest} from './StyleL
 import {MonkStudy} from './experiments/MonkStudy';
 import {Episode1, episode1Duration} from './Episode1';
 import {CanonVideo, canonDuration} from './canon/CanonVideo';
+import {PrayerVideo, prayerDuration} from './prayer/PrayerVideo';
+import {PrayerPoseTest} from './prayer/PrayerTest';
+import {PrayerThumb} from './prayer/PrayerThumb';
 import {CanonThumb} from './canon/CanonThumb';
 import {CanonThumb2} from './canon/CanonThumb2';
 import {CanonThumbA, CanonThumbB, CanonThumbC} from './canon/CanonThumbs3';
@@ -128,6 +131,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ProfileLamp" component={ProfileLamp} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="ProfileLampstand" component={ProfileLampstand} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="Canon" component={CanonVideo} durationInFrames={canonDuration} fps={FPS} width={W} height={H} />
+    <Composition id="PrayerPoseTest" component={PrayerPoseTest} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="PrayerThumb" component={PrayerThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="PrayerVideo" component={PrayerVideo} durationInFrames={prayerDuration} fps={FPS} width={W} height={H} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
   </>
 );

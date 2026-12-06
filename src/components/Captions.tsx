@@ -11,6 +11,7 @@ type Chunk = {words: (Word & {i: number})[]; start: number; end: number; emphasi
 
 export type CaptionOptions = {
   emphasis?: string[]; // single words to emphasise (bigger + fully gold)
+  emphasisAt?: number[]; // optional: only the occurrences of those words that start at these times (±0.1 s) are emphasised
   hide?: [string, string][]; // phrase ranges with no captions (e.g. a quote shown on screen)
   titles?: {phrase: string; lines: string[]}[]; // a phrase shown as a big stacked title block
   maxWords?: number; // words per caption (default 3)
@@ -48,7 +49,8 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
       }
     }
   }
-  const emph = new Set((opt.emphasis ?? []).map(norm));
+  const emphWords = new Set((opt.emphasis ?? []).map(norm));
+  const isEmph = (w: Word) => emphWords.has(norm(w.word)) && (!opt.emphasisAt || opt.emphasisAt.some((a) => Math.abs(a - w.start) < 0.1));
   const chunks: Chunk[] = [];
   let cur: Chunk['words'] = [];
   const flush = (title = false) => {
@@ -57,7 +59,7 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
       words: cur,
       start: cur[0].start - 0.04,
       end: cur[cur.length - 1].end,
-      emphasis: cur.some((w) => emph.has(norm(w.word))),
+      emphasis: cur.some((w) => isEmph(w)),
       title,
     });
     cur = [];
@@ -91,8 +93,8 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
       (cur.length >= (opt.maxChars ? 1 : 2) && chars > (opt.maxChars ?? 15)) ||
       (prev && !ABBR.test(prev.word) && /[.,;:!?…—"”]$/.test(prev.word)) ||
       (prev && w.start - prev.end > 0.35) ||
-      emph.has(norm(w.word)) ||
-      (prev && emph.has(norm(prev.word)));
+      isEmph(w) ||
+      (prev && isEmph(prev));
     if (breakBefore) flush();
     cur.push(w);
   }

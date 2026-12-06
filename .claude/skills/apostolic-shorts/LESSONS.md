@@ -308,3 +308,23 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   run DIAGONALLY from peaks (vertical stripes look fake); light shafts are the convex hull of the window carried along the
   light direction (otherwise a thin sliver); scaling a group in SVG moves its base — re-check alignment after any transform.
 - [2026-12-06] LENGTH: every video is 30–55 s, chosen per idea (≈ 2.5 words per second → 75–135 words). Never over 55 s.
+
+## Prayer video ("Why doesn't God answer some prayers?", 2026-12-06) — what building it taught
+- KNEELING exists now: `Kneeling` in src/prayer/PrayerProps.tsx (the rig torso clipped at the belt over a pooled robe with the
+  soles showing; `sink` = bowing / "fell on His face"). Reuse it for any prayer, repentance or adoration scene.
+- PRAYING HANDS: the rig's `praying` pose reads as FOLDED ARMS at every framing. Use clasped hands under the chin instead:
+  `pose="idle" hands={{l: [-12, -402], r: [12, -402]}} handShape={{l: 'pray', r: 'pray'}}` (PRAY_H in PrayerScenes.tsx).
+  Wide-open palms at waist height (orans-low) read as a shrug or "ta-da"; raised orans reads as "hands up" — avoid both.
+- HEAD TILT: with bob hair (Christ), `pitch` below about −0.3 slides the eyebrows under the fringe and the face goes blank.
+  Keep pitch ≥ −0.25 and let `lookY` carry the upward look.
+- SILHOUETTES of storybook figures (big round heads) read as scarecrows/tombstones, even with correct cross geometry. For the
+  Crucifixion use the coloured, reverent figure (`StormCross`: plain cross + title board, CHRIST_CROSS, head bowed) dimmed by a
+  hue-neutral Shade, never a shadow-play cut-out.
+- A tomb must read as ROCK: no masonry texture (`stone_grey`/ashlar has brick lines) — use grime + cracks + bedding lines,
+  a sky line above the outcrop, scrub on the crest, and a LOW door (John 20:5 "stooping").
+- Foreground framing branches (`OliveBranch`) must never cross a face or head — check every shot at full size.
+- RETENTION: qa_retention R5 counts a cut-in (instant zoom jump) as a change, but a slow push or a slow light fade is not —
+  any shot over ~3.3 s needs a hard cut-in on a stressed word. Frame-1 contrast (R2) needs ~15 % bright area: a big moon
+  beside the face (never centred behind a holy head) did it.
+- Captions: `emphasisAt` (Captions.tsx) limits emphasis to chosen occurrences of a repeated word (here "no"/"saved" 3×);
+  where two `keep` phrases start on the same word, the LATER entry wins — list the longer one last.
