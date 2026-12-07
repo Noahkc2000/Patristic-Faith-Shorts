@@ -121,7 +121,11 @@ def build():
             if o.name.startswith('court_pave'):
                 o.is_shadow_catcher = True
             else:
-                o.is_holdout = True
+                # v2 review: holdouts return NO indirect light — the table lost all bounce from the sunlit paving, columns and
+                # roof and rendered near-black (rgb ~15/255 vs ~90 for the plate's stools). Hide the set from the CAMERA only:
+                # it still casts shadows and bounces light, and camera rays pass through to the transparent film
+                o.visible_camera = False
+                o['afa_set'] = True
     fwd, right = axes()
     yaw = math.atan2(right.y, right.x)               # table long axis along the camera's right vector (seen side-on)
     bpy.ops.rigidbody.world_add()
@@ -263,7 +267,7 @@ if __name__ == '__main__':
         # with every moving object hidden → tools/fig_shadow_fix.py keeps only the EXTRA shadow (table, coins, baskets)
         sc.frame_set(1)
         for o in sc.objects:
-            if o.type in ('MESH', 'CURVE') and not o.is_holdout and not getattr(o, 'is_shadow_catcher', False):
+            if o.type in ('MESH', 'CURVE') and not o.is_holdout and not o.get('afa_set') and not getattr(o, 'is_shadow_catcher', False):
                 o.hide_render = True
         pt.render_still(OUT / 'ref.png', cam)
         print('REF done')
