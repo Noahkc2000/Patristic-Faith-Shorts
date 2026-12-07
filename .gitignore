@@ -60,3 +60,4 @@ stickman_sound_signature_demo.mp3
 
 # tightened working copy of each voiceover (the committed voice.mp3 is the same audio)
 public/*/voice.wav
+assets/reference/figtree/

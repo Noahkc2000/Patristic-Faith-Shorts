@@ -75,7 +75,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="LoreLightingLab" component={LoreLightingLab} durationInFrames={150} fps={FPS} width={W} height={H} />
     <Composition id="FigVideo" component={FigVideo} durationInFrames={figDuration} fps={FPS} width={W} height={H} />
     <Composition id="EngineTest" component={EngineTest} durationInFrames={30} fps={FPS} width={W} height={H} />
-    <Composition id="FigTest" component={FigTest} durationInFrames={8} fps={FPS} width={W} height={H} />
+    <Composition id="FigTest" component={FigTest} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="LoreCastSheet" component={LoreCastSheet} durationInFrames={3} fps={FPS} width={W} height={H} />
     <Composition id="Episode1" component={Episode1} durationInFrames={episode1Duration} fps={FPS} width={W} height={H} />
     <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={150} fps={FPS} width={W} height={H} />

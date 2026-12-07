@@ -123,9 +123,12 @@ export const ACTING_PRESETS: Record<Emotion, ActingState> = {
 
 /** REVERENCE GUARD: what holy figures (Christ, the Theotokos, saints, angels) do instead. Inner brows never below level. */
 export const HOLY_OVERRIDES: Partial<Record<Emotion, ActingState>> = {
-  // holy zeal (Christ cleansing the Temple): firm, level, lowered brows, steady eyes, closed firm mouth, upright, no flush/snarl
-  righteousAnger: S(face([6, 6, -2], [6, 6, -2], [0.28, 3, 0], 14, [18, -8, 0, 0]),
-    {head: {pitch: 0.05}, gaze: {x: 0.5}, body: {lean: 4, rise: 6, breathRate: 0.3, breathDepth: 0.45}, fx: {furrow: 0.45}, pose: 'stop'}),
+  // HOLY ANGER (owner 2026-12-07: "Jesus doesn't even look angry" in the Temple; Mark 3:5 "He looked around at them with
+  // anger", John 2:17 "zeal for your house"): CLEARLY angry — brows pulled down and together into a V, deep furrow, narrowed
+  // hard eyes, flared nostrils, jaw set and mouth pressed firm, head forward, chest up. Still never a snarl, teeth, an open
+  // shouting mouth or a sneer (reverence), and never out of control.
+  righteousAnger: S(face([13, 2, -1], [13, 2, -1], [0.34, 11, 0], 13, [19, -10, 0, 0]),
+    {head: {pitch: 0.12, recoil: -4}, gaze: {x: 0.5}, body: {lean: 7, rise: 6, breathRate: 0.5, breathDepth: 0.7}, fx: {furrow: 0.95, nostril: 0.6, flush: 0.12}, pose: 'stop'}),
   contempt: S(F('stern'), {gaze: {x: 0.3}}),
   fear: S(F('concern'), {head: {drop: 2}, body: {breathRate: 0.4}}),
   joy: S(F('warm'), {head: {pitch: -0.08}, body: {rise: 3}}),

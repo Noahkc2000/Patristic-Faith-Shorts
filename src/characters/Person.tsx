@@ -1,5 +1,6 @@
 import React, {useId} from 'react';
 import {C} from '../theme';
+import {plantedStride} from '../engine/PhysicsEngine';
 
 /*
   ONE base body for every character, so everyone belongs in the same world.
@@ -86,6 +87,8 @@ export type PersonProps = {
   t: number; // seconds (drives blink, breath, gestures)
   seed?: number;
   walking?: boolean;
+  /** walking speed in rig units per second (screen px/s = walkSpeed × scale); move the figure at the same speed so feet stay planted */
+  walkSpeed?: number;
   lookX?: number; // -1..1 pupils
   lookY?: number;
   hideBelow?: boolean; // skip legs/feet (when standing in a chariot/water)
@@ -392,6 +395,7 @@ export const Person: React.FC<PersonProps> = ({
   t,
   seed = 0,
   walking = false,
+  walkSpeed = 110,
   lookX = 0,
   lookY = 0,
   hideBelow = false,
@@ -442,11 +446,15 @@ export const Person: React.FC<PersonProps> = ({
   // --- life: breathing, walking bob, blinking ---
   const breath = Math.sin((t + seed) * 2 * Math.PI / 3.6);
   const walkPh = (t + seed * 0.37) * 2 * Math.PI * 1.6;
-  const bob = walking ? -Math.abs(Math.sin(walkPh)) * 10 : breath * 2.5;
-  const sway = walking ? Math.sin(walkPh) * 1.6 : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // gentle weight shift when standing
+  // REAL WALK (owner 2026-12-07): planted stance foot, swing foot in an arc, 2 hip bobs per stride, arms opposite the legs,
+  // a constant small lean into the walk — and NO side-to-side rocking. Move the figure at walkSpeed·scale px/s (walkTravel).
+  const wDir = turn < 0 ? -1 : 1;
+  const stride = plantedStride(t, {speed: walkSpeed, seed});
+  const bob = walking ? stride.hipBob : breath * 2.5;
+  const sway = walking ? wDir * stride.lean : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // walking: steady lean, never a rock
   const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt; // small natural head tilt, different for everyone
-  const hemSway = walking ? Math.sin(walkPh - 0.6) * 4 : Math.sin(t * 0.6 + seed) * 1.0; // robe hem trails the body
-  const beardSway = Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 3 : 0);
+  const hemSway = walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 : Math.sin(t * 0.6 + seed) * 1.0; // robe hem trails the body
+  const beardSway = Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 : 0);
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
   const blinkT = ph * period; // seconds into cycle
@@ -463,7 +471,10 @@ export const Person: React.FC<PersonProps> = ({
 
   const hA = handTargets(ps.prev, t, seed, talking);
   const hB = handTargets(ps.cur, t, seed, talking);
-  const hands = handsProp ?? {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt};
+  const hands0 = handsProp ?? {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt};
+  // walking arm swing (only on free resting arms): forward/back along the walk, opposite the same-side leg
+  const swingK = walking && !handsProp && pose === 'idle' ? 1 : 0;
+  const hands = swingK ? {l: [hands0.l[0] + wDir * stride.armL, hands0.l[1] - Math.abs(stride.armL) * 0.25] as Pt, r: [hands0.r[0] + wDir * stride.armR, hands0.r[1] - Math.abs(stride.armR) * 0.25] as Pt} : hands0;
   const shrug = (ps.cur === 'shrug' ? ps.p : 0) + (ps.prev === 'shrug' ? 1 - ps.p : 0);
   const shoulderY = -405 - 16 * shrug;
   const SL: Pt = [-80 * build, shoulderY];
@@ -482,7 +493,10 @@ export const Person: React.FC<PersonProps> = ({
   // --- pieces ---
   const feet = () => {
     if (hideBelow) return null;
-    const lift = (k: number) => (walking ? Math.max(0, Math.sin(walkPh + k * Math.PI)) * 14 : 0);
+    const fs = (k: number) => (k === 0 ? stride.footL : stride.footR);
+    const lift = (k: number) => (walking ? fs(k).lift : 0);
+    const fdx = (k: number) => (walking ? wDir * fs(k).fwd : 0);           // planted foot slides back at −speed = still on screen
+    const fw = 1 - 0.45 * Math.min(1, Math.abs(turn));                       // feet closer together in a 3/4 view
     const col = look.feet ?? '#5a3a22';
     if (look.modern) {
       const pc = look.modern.pants, sc = look.modern.shoes ?? '#2A2A30';
@@ -505,11 +519,11 @@ export const Person: React.FC<PersonProps> = ({
         <g>
           {[-1, 1].map((sd, k) => (
             <g key={sd}>
-              <line x1={sd * 40} y1={-130} x2={sd * 46} y2={-16 - lift(k)} stroke={INK} strokeWidth={44} strokeLinecap="round" />
-              <line x1={sd * 40} y1={-130} x2={sd * 46} y2={-16 - lift(k)} stroke={look.skin} strokeWidth={30} strokeLinecap="round" />
-              <line x1={sd * 40 + sd * 8} y1={-128} x2={sd * 48 + sd * 6} y2={-24 - lift(k)} stroke={look.skinShade} strokeWidth={8} strokeLinecap="round" opacity={0.7} />
-              {[0, 1, 2].map((j) => <line key={j} x1={sd * 46 - 15} y1={-26 - j * 13 - lift(k)} x2={sd * 46 + 15} y2={-32 - j * 13 - lift(k)} stroke={col} strokeWidth={5} strokeLinecap="round" />)}
-              <ellipse cx={sd * 52} cy={-6 - lift(k)} rx={32} ry={13} fill={col} stroke={INK} strokeWidth={6} />
+              <line x1={sd * 40} y1={-130} x2={sd * 46 + fdx(k)} y2={-16 - lift(k)} stroke={INK} strokeWidth={44} strokeLinecap="round" />
+              <line x1={sd * 40} y1={-130} x2={sd * 46 + fdx(k)} y2={-16 - lift(k)} stroke={look.skin} strokeWidth={30} strokeLinecap="round" />
+              <line x1={sd * 40 + sd * 8} y1={-128} x2={sd * 48 + sd * 6 + fdx(k)} y2={-24 - lift(k)} stroke={look.skinShade} strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+              {[0, 1, 2].map((j) => <line key={j} x1={sd * 46 - 15 + fdx(k)} y1={-26 - j * 13 - lift(k)} x2={sd * 46 + 15 + fdx(k)} y2={-32 - j * 13 - lift(k)} stroke={col} strokeWidth={5} strokeLinecap="round" />)}
+              <ellipse cx={sd * 52 + fdx(k)} cy={-6 - lift(k)} rx={32} ry={13} fill={col} stroke={INK} strokeWidth={6} />
             </g>
           ))}
         </g>
@@ -520,9 +534,9 @@ export const Person: React.FC<PersonProps> = ({
         <g>
           {[-1, 1].map((sd, k) => (
             <g key={sd}>
-              <line x1={sd * 38} y1={look.loincloth ? -130 : -80} x2={sd * 44} y2={-14 - lift(k)} stroke={INK} strokeWidth={42} strokeLinecap="round" />
-              <line x1={sd * 38} y1={look.loincloth ? -130 : -80} x2={sd * 44} y2={-14 - lift(k)} stroke={look.skin} strokeWidth={28} strokeLinecap="round" />
-              <ellipse cx={sd * 50} cy={-6 - lift(k)} rx={30} ry={13} fill={col} stroke={INK} strokeWidth={6} />
+              <line x1={sd * 38} y1={look.loincloth ? -130 : -80} x2={sd * 44 + fdx(k)} y2={-14 - lift(k)} stroke={INK} strokeWidth={42} strokeLinecap="round" />
+              <line x1={sd * 38} y1={look.loincloth ? -130 : -80} x2={sd * 44 + fdx(k)} y2={-14 - lift(k)} stroke={look.skin} strokeWidth={28} strokeLinecap="round" />
+              <ellipse cx={sd * 50 + fdx(k)} cy={-6 - lift(k)} rx={30} ry={13} fill={col} stroke={INK} strokeWidth={6} />
             </g>
           ))}
         </g>
@@ -531,7 +545,8 @@ export const Person: React.FC<PersonProps> = ({
     return (
       <g>
         {[-1, 1].map((sd, k) => (
-          <ellipse key={sd} cx={sd * 52} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />
+          <ellipse key={sd} cx={sd * 52 * fw + fdx(k)} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6}
+            transform={walking ? `rotate(${wDir * fs(k).pitch} ${sd * 52 * fw + fdx(k)} ${-4 - lift(k)})` : undefined} />
         ))}
       </g>
     );
@@ -1467,8 +1482,8 @@ export const Person: React.FC<PersonProps> = ({
   const nazLocks = () => {
     if (look.hairStyle !== 'nazarene' || back) return null;
     const v = look.hairVariant ?? 'icon';
-    const sides = v === 'both' ? [-1, 1] : v === 'icon' ? [1] : [];
-    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})`}><NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} /></g>);
+    const sides = v === 'both' || v === 'even' ? [-1, 1] : v === 'icon' ? [1] : [];
+    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})`}><NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} /></g>);
   };
   const breathScale = 1 + breath * 0.008;
 
@@ -1683,7 +1698,7 @@ export const Person: React.FC<PersonProps> = ({
    and two front curtains that leave a centre part, frame the forehead and temples and flow down past the cheeks into the beard. */
 /* v2 (owner 2026-12-06: "too wide in the back… pony tails"): as in the icons (Sinai Pantocrator) the hair lies CLOSE to the head,
    narrows into the neck and falls away BEHIND the shoulders; only a lock (or two) comes forward over the shoulder. */
-export type NazVariant = 'icon' | 'behind' | 'both';
+export type NazVariant = 'icon' | 'behind' | 'both' | 'even';
 function nazBackPath() {
   const half = (sd: number) => {
     const X = (x: number) => sd * x;
@@ -1697,7 +1712,26 @@ export const NazareneBack: React.FC<{hc: string}> = ({hc}) => {
   return <path d={nazBackPath()} fill={lo} stroke={INK_N} strokeWidth={8} strokeLinejoin="round" />;
 };
 /** a lock of hair falling forward over the shoulder (drawn in front of the robe, under the beard) */
-export const NazLock: React.FC<{hc: string; sd: number}> = ({hc, sd}) => {
+/* 'even' (owner 2026-12-07: "fix Jesus's hair… long on one side… make it obviously how his hair is depicted"): the familiar
+   depiction — centre parting, waves falling EVENLY on both sides to rest on the shoulders (both locks, shortened to the shoulder). */
+export const NazLock: React.FC<{hc: string; sd: number; len?: number}> = ({hc, sd, len = 1}) => (len === 1 ? <NazLockShape hc={hc} sd={sd} /> : <NazEvenLock hc={hc} sd={sd} />);
+/** the even side mass: continues the front curtain beside the beard and rests on the shoulder in soft wave tips */
+const NazEvenLock: React.FC<{hc: string; sd: number}> = ({hc, sd}) => {
+  // starts at the TEMPLE (y −540) exactly over the front curtain (same width, no outline across the top) so the hair reads as
+  // one continuous fall from the parting to the shoulder, then rests on the shoulder in soft wave tips
+  const X = (x: number) => sd * x;
+  const hi = mixHexN(hc, '#FFFFFF', 0.3), lo = mixHexN(hc, '#000000', 0.3);
+  const edges = `M ${X(137)} -548 C ${X(139)} -510, ${X(142)} -474, ${X(148)} -446 C ${X(153)} -424, ${X(157)} -408, ${X(155)} -396 C ${X(154)} -388, ${X(150)} -384, ${X(146)} -382 Q ${X(142)} -390 ${X(136)} -386 Q ${X(131)} -378 ${X(124)} -384 Q ${X(119)} -390 ${X(113)} -387 C ${X(116)} -404, ${X(121)} -430, ${X(121)} -456 C ${X(120)} -490, ${X(113)} -520, ${X(108)} -548`;
+  return (
+    <g>
+      <path d={`${edges} Z`} fill={hc} />
+      <path d={edges} fill="none" stroke={INK_N} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+      <path d={`M ${X(124)} -530 C ${X(128)} -490, ${X(136)} -444, ${X(140)} -400`} fill="none" stroke={hi} strokeOpacity={0.3} strokeWidth={5} strokeLinecap="round" />
+      <path d={`M ${X(116)} -520 C ${X(118)} -480, ${X(122)} -440, ${X(126)} -396`} fill="none" stroke={lo} strokeOpacity={0.5} strokeWidth={3.5} strokeLinecap="round" />
+    </g>
+  );
+};
+const NazLockShape: React.FC<{hc: string; sd: number}> = ({hc, sd}) => {
   const X = (x: number) => sd * x;
   const hi = mixHexN(hc, '#FFFFFF', 0.32), lo = mixHexN(hc, '#000000', 0.28);
   // the lock CONTINUES the front curtain (its top hides under the curtain's end: filled, but no outline across the top)

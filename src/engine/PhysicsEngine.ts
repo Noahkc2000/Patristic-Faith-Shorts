@@ -421,3 +421,149 @@ export function shakeAt(t: number, impacts: {at: number; amp?: number; frames?: 
   impacts.forEach((im, i) => { const s = impactShake(t - im.at, {amp: im.amp, frames: im.frames, fps, seed: `imp${i}`}); x += s.x; y += s.y; rot += s.rot; });
   return {x, y, rot, transform: `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${rot.toFixed(3)} 540 960)`};
 }
+
+/* =============================== 8. PLANTED WALKING, PARALLAX TRAVEL, 2D RIGID BODIES (owner, 2026-12-07 v2) =============================== */
+/** A real walk for a figure travelling at `speed` (rig units per second, + = toward the figure's front).
+ *  • The stance foot is PLANTED: it slides backward under the body at exactly −speed, so on screen it stays still.
+ *  • The swing foot lifts in an arc and lands one step ahead. Step length = speed / stepsPerSec (no skating).
+ *  • The hips rise and fall TWICE per stride (high at mid-stance, low at heel strike). NO side-to-side rocking.
+ *  • Arms swing opposite to the legs; a small constant lean into the walk (bigger when faster).
+ *  Returns foot offsets along the walk (fwd, + = ahead of the hips), lift, foot pitch, hip bob, arm swing. */
+export function plantedStride(t: number, o: {speed?: number; stepsPerSec?: number; seed?: number; liftH?: number} = {}) {
+  const sps = o.stepsPerSec ?? 1.7, speed = o.speed ?? 110;
+  const L = Math.max(10, Math.abs(speed) / sps);                      // step length (rig units)
+  const ph = t * sps / 2 + (o.seed ?? 0) * 0.137;                     // one stride = 2 steps
+  const duty = 0.62;                                                  // each foot is on the ground 62 % of the stride
+  const H = L * duty;                                                 // half the foot's travel: stance covers speed × stanceTime = 2·L·duty
+  const foot = (off: number) => {
+    const p = (((ph + off) % 1) + 1) % 1;
+    if (p < duty) {                                                   // stance: from +H (heel strike) back to −H (toe off) at exactly −speed
+      const q = p / duty;
+      return {fwd: H * (1 - 2 * q), lift: 0, pitch: q < 0.12 ? -12 * (1 - q / 0.12) : q > 0.8 ? 18 * ((q - 0.8) / 0.2) : 0, planted: true};
+    }
+    const q = (p - duty) / (1 - duty);                                 // swing: eased forward, lifted in an arc
+    const e = 0.5 - 0.5 * Math.cos(Math.PI * q);
+    return {fwd: H * (-1 + 2 * e), lift: Math.sin(Math.PI * q) * (o.liftH ?? 12), pitch: 10 * Math.sin(Math.PI * q), planted: false};
+  };
+  const a = ph * 2 * Math.PI;
+  return {
+    stepLen: L,
+    footL: foot(0), footR: foot(0.5),
+    hipBob: -(0.5 - 0.5 * Math.cos(2 * a + Math.PI * 2 * 0.31)) * 7,  // 2 bobs per stride, peak at mid-stance (≈31 % in)
+    armL: -Math.sin(a + 0.6) * 18, armR: Math.sin(a + 0.6) * 18,       // opposite to the same-side leg, a touch late
+    lean: Math.min(4, 1 + Math.abs(speed) / 90),
+  };
+}
+/** Where a walker is after t0: x = x0 + speed·(t−t0)·scale (rig units → screen px). Use the SAME speed for plantedStride. */
+export const walkTravel = (t: number, t0: number, x0: number, speed: number, scale: number) => x0 + Math.max(0, t - t0) * speed * scale;
+
+/** Motion parallax (pinhole camera): a camera that moves sideways by `camMove` (px at the focus distance) shifts an object
+ *  at distance `dist` by camMove × focusDist / dist on screen. Far mountains barely move, grass at your feet streams past
+ *  (like the verge seen from a car). Returns the screen shift for that object (opposite to the camera's move). */
+export const parallaxShift = (camMove: number, dist: number, focusDist = 1) => -camMove * focusDist / Math.max(1e-3, dist);
+/** layered version: give each layer its distance (in the same units as focusDist) and get the x/y shift for each */
+export const parallaxLayers = (camDX: number, camDY: number, dists: number[], focusDist = 1) =>
+  dists.map((d) => ({x: parallaxShift(camDX, d, focusDist), y: parallaxShift(camDY, d, focusDist)}));
+
+export type RigidState = {x: number; y: number; a: number; vx: number; vy: number; w: number; contact: boolean; impact: number};
+/** 2D rigid box (a table, a crate, a block) under gravity, with real corner contacts on a floor line: impulse response with
+ *  restitution e and Coulomb friction mu, so it tips about an edge, lands on a corner, rocks and settles — never passes
+ *  through the floor. `drive(t)` (optional) moves it kinematically (e.g. hands heaving a table) until `release`; it then
+ *  continues with the velocity it had. Units px, s, degrees out. Precomputed once (memoised) and sampled per frame.
+ *  Returns states at 1/fps steps from t0 and `impacts` (times of hard floor hits for shake + SFX). */
+const _rigidCache = new Map<string, {states: RigidState[]; impacts: {t: number; v: number}[]}>();
+export function rigidBox2D(key: string, o: {w: number; h: number; x0: number; y0: number; a0?: number; vx0?: number; vy0?: number; w0?: number;
+  floorY: number; e?: number; mu?: number; g?: number; t0: number; t1: number; fps?: number; release?: number;
+  drive?: (t: number) => {x: number; y: number; a: number}}) {
+  const hit = _rigidCache.get(key);
+  if (hit) return hit;
+  const fps = o.fps ?? 30, sub = 16, dt = 1 / fps / sub;
+  const g = o.g ?? G_EARTH, e = o.e ?? RESTITUTION.wood, mu = o.mu ?? 0.5;
+  const m = 1, I = (m * (o.w * o.w + o.h * o.h)) / 12;
+  let x = o.x0, y = o.y0, a = ((o.a0 ?? 0) * Math.PI) / 180, vx = o.vx0 ?? 0, vy = o.vy0 ?? 0, w = ((o.w0 ?? 0) * Math.PI) / 180;
+  const states: RigidState[] = [], impacts: {t: number; v: number}[] = [];
+  const corners = [[-o.w / 2, -o.h / 2], [o.w / 2, -o.h / 2], [o.w / 2, o.h / 2], [-o.w / 2, o.h / 2]];
+  let lastImpact = -1;
+  const N = Math.ceil((o.t1 - o.t0) * fps);
+  for (let f = 0; f <= N; f++) {
+    let contact = false, impact = 0;
+    for (let s = 0; s < sub && f > 0; s++) {
+      const t = o.t0 + ((f - 1) * sub + s + 1) * dt;
+      if (o.drive && (o.release === undefined || t < o.release)) {
+        const d = o.drive(t), ar = (d.a * Math.PI) / 180;
+        vx = (d.x - x) / dt; vy = (d.y - y) / dt; w = (ar - a) / dt;
+        x = d.x; y = d.y; a = ar;
+        continue;
+      }
+      vy += g * dt;
+      x += vx * dt; y += vy * dt; a += w * dt;
+      for (let it = 0; it < 2; it++) {
+        const ca = Math.cos(a), sa = Math.sin(a);
+        for (const [cx, cy] of corners) {
+          const rx = cx * ca - cy * sa, ry = cx * sa + cy * ca;
+          const py = y + ry;
+          if (py <= o.floorY) continue;
+          contact = true;
+          const pvx = vx - w * ry, pvy = vy + w * rx;                  // velocity of the corner
+          if (pvy > 0) {
+            const rn = rx;                                              // normal = (0,1): r × n = rx
+            const jn = (-(1 + e) * pvy) / (1 / m + (rn * rn) / I);
+            vy += jn / m; w += (jn * rn) / I;
+            if (pvy > 150 && t - lastImpact > 0.08) { impacts.push({t, v: pvy}); lastImpact = t; impact = Math.max(impact, pvy); }
+            const tvx = vx - w * ry;                                    // friction along the floor (tangent (1,0)): r × t = −ry
+            const rt = -ry;
+            let jt = -tvx / (1 / m + (rt * rt) / I);
+            const maxF = mu * Math.abs(jn);
+            jt = Math.max(-maxF, Math.min(maxF, jt));
+            vx += jt / m; w += (jt * rt) / I;
+          }
+          y -= (py - o.floorY) * 0.8;                                   // push out of the floor (no sinking)
+        }
+      }
+      if (contact) { w *= 0.995; vx *= 0.995; }                        // rolling / air losses
+    }
+    states.push({x, y, a: (a * 180) / Math.PI, vx, vy, w: (w * 180) / Math.PI, contact, impact});
+  }
+  const res = {states, impacts};
+  _rigidCache.set(key, res);
+  return res;
+}
+export const rigidAt = (sim: {states: RigidState[]}, t: number, t0: number, fps = 30) => {
+  const f = Math.max(0, Math.min(sim.states.length - 1, (t - t0) * fps));
+  const i = Math.floor(f), k = f - i, A = sim.states[i], B = sim.states[Math.min(sim.states.length - 1, i + 1)];
+  return {...A, x: lerp(A.x, B.x, k), y: lerp(A.y, B.y, k), a: lerp(A.a, B.a, k)};
+};
+
+/** Coins / pebbles / grain spilled from a moving surface: each is a small body launched with the surface's velocity plus a
+ *  scatter, flies ballistically, bounces on the floor with restitution (metal 0.2 → 2–3 small hops), skids, then lies flat.
+ *  depth z (0 near … 1 far) puts each on its own floor line (floorY − z·depthPx) so they spread in perspective, never
+ *  through each other's spot. spin = tumble angle (draw the coin as an ellipse with rx·|cos(spin)|). */
+export function spill(o: {seed: string | number; t: number; t0: number; n: number; x: number; y: number; vx: number; vy: number;
+  floorY: number; depthPx?: number; spread?: number; e?: number; g?: number; mu?: number}) {
+  const out: {x: number; y: number; spin: number; z: number; rest: boolean; landed: number}[] = [];
+  const g = o.g ?? G_EARTH, e = o.e ?? RESTITUTION.metal, mu = o.mu ?? 0.35;
+  for (let i = 0; i < o.n; i++) {
+    const s = `${o.seed}${i}`;
+    const z = rand(`${s}z`), fy = o.floorY - z * (o.depthPx ?? 60);
+    let vx = o.vx + (rand(`${s}vx`) - 0.5) * (o.spread ?? 500), vy = o.vy - rand(`${s}vy`) * 380;
+    const delay = rand(`${s}d`) * 0.12;
+    let x = o.x + (rand(`${s}x`) - 0.5) * 90, y = o.y - rand(`${s}y`) * 10, spin = rand(`${s}sp`) * 6, ws = 14 + rand(`${s}w`) * 18;
+    const T = o.t - o.t0 - delay;
+    let landed = -1, rest = false;
+    if (T > 0) {
+      const dt = 1 / 240;
+      for (let tt = 0; tt < T; tt += dt) {
+        if (rest) break;
+        vy += g * dt; x += vx * dt; y += vy * dt; spin += ws * dt;
+        if (y > fy) {
+          y = fy;
+          if (landed < 0) landed = tt;
+          if (Math.abs(vy) < 90) { vy = 0; vx *= 1 - mu * 0.2; ws *= 0.9; if (Math.abs(vx) < 8) { rest = true; spin = Math.round(spin / Math.PI) * Math.PI + Math.PI / 2; } }
+          else { vy = -vy * e; vx *= 1 - mu * 0.5; ws *= 0.6; }
+        }
+      }
+    }
+    out.push({x, y, spin, z, rest, landed});
+  }
+  return out;
+}
