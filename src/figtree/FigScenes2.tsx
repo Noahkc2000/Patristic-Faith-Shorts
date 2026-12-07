@@ -553,7 +553,7 @@ export const S15: React.FC<ShotProps> = ({t, T}) => {
       <Art depth={0.4}>
         {[160, 520, 880].map((sx, i) => <Smoke key={i} t={t} x={sx} y={1100} height={1100} o={0.6} wind={70} width={120} seed={`s15${i}`} />)}
       </Art>
-      <Seq dir="s15" f={f} first={17} last={91} />
+      <Seq dir="s15" f={f} first={17} last={83} />
       <Art><Embers t={t} x={540} y={1900} spread={500} height={1500} n={40} wind={60} seed="e15" /></Art>
       <Grade sat={1.08} con={1.07} vig={0.34} />
       <Screen><Label x={470} y={360} text="MARK 13:2" t={t} at={T.not} until={99} size={50} col="#F2D27A" /></Screen>

@@ -259,37 +259,59 @@ def plate_crown(preview):
 
 
 def plate_macro(preview):
-    land = setup(groves=False)
-    br, lv, tips, z = fig(land, 'leaf')
-    # pick a shoot tip on the camera side (−Y), about 2–2.6 m up
-    cand = sorted([tp for tp in tips if 1.8 < (tp[0].z - z) < 2.8], key=lambda tp: tp[0].y)
-    tip = cand[0] if cand else tips[0]
-    P, D = tip[0], tip[1]
-    # the early figs (paggim): small green pear-shaped fruit in the leaf axils along the last shoot
-    figs = []
+    """S4 "little early figs": a REAL macro — one fig shoot (its own twig, big lobed leaves on petioles, the paggim in the
+    leaf axils) in the open air, the sunlit valley, Temple and sky melting into soft bokeh behind it at f/2.8.
+    v2/v3 previews put the lens inside or beside the hero crown: 25 layers of shaded leaves behind the figs = a black frame."""
+    land = setup()
+    dress(land, 4, keep_clear=lambda x, y: math.hypot(x - TREE[0], y - TREE[1]) < 3.0)
+    zg = ground_of(land, TREE[0], TREE[1])[0]
+    Cm = Vector((TREE[0], TREE[1] - 1.0, zg + 1.75))
+    fwd = Vector((fl.TX - Cm.x, fl.TY - Cm.y, 0)).normalized()       # looking across the valley toward the Temple
+    right = Vector((fwd.y, -fwd.x, 0))
+    up = Vector((0, 0, 1))
+    ctr = Cm + fwd * 1.0 + up * 0.02          # at 60 mm the frame is ~0.34 × 0.6 m one metre out: the figs' 0.4 m of twig fills it
+    import bmesh
+    mats = fk.tree_mats('fig')
+    # the twig: rises from lower-left (an off-frame branch) to the growing tip upper-right, gently curved, tapering
+    base, tip = ctr - right * 0.34 - up * 0.42 + fwd * 0.04, ctr + right * 0.10 + up * 0.26 - fwd * 0.02
+    bend = right * -0.05 + up * 0.03
+    path = [base.lerp(tip, k / 12) + bend * math.sin(math.pi * k / 12) for k in range(13)]
+    cu = bpy.data.curves.new('shoot', 'CURVE')
+    cu.dimensions = '3D'
+    cu.bevel_depth, cu.bevel_resolution = 0.011, 3
+    sp = cu.splines.new('BEZIER')
+    sp.bezier_points.add(len(path) - 1)
+    for k, (bp, q) in enumerate(zip(sp.bezier_points, path)):
+        bp.co = q
+        bp.handle_left_type = bp.handle_right_type = 'AUTO'
+        bp.radius = 1.15 - 0.55 * k / 12                       # thick at the base, thin at the green tip
+    sh = bpy.data.objects.new('shoot', cu)
+    kit.COL.objects.link(sh)
+    cu.materials.append(mats['bark'])
+    D = (tip - base).normalized()
+    # leaves: alternate along the twig on long petioles, the youngest small and pale at the tip
+    tips = [(path[k], D, 0.01) for k in (3, 6, 9, 11)]
+    rng = random.Random(21)
+    lv = fk.leaves('fig', tips, rng, 'leaf', 0.0, 0.0, mats, 'shoot', base, 1.0, 0.13)
+    # the paggim: small green pear-shaped figs in the leaf axils along the last part of the twig
     fm = bpy.data.materials.new('Paggim')
     fm.use_nodes = True
-    b = fm.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = pt.hex_lin('#7E9A3A')
-    b.inputs['Roughness'].default_value = 0.5
-    b.inputs['Subsurface Weight'].default_value = 0.08
-    rng = random.Random(4)
-    me = None
-    import bmesh
-    for k in range(7):
-        q = P - D * (0.06 + k * 0.07) + Vector((rng.uniform(-0.04, 0.04), rng.uniform(-0.04, 0.04), rng.uniform(-0.02, 0.03)))
+    b_ = fm.node_tree.nodes['Principled BSDF']
+    b_.inputs['Base Color'].default_value = pt.hex_lin('#7E9A3A')
+    b_.inputs['Roughness'].default_value = 0.5
+    b_.inputs['Subsurface Weight'].default_value = 0.08
+    figs = []
+    for k, kk in enumerate((5, 6, 7, 8, 9, 10, 11)):
+        side = (1 if k % 2 else -1)
+        q = path[kk] + right.cross(D).normalized() * 0.0 + (right * side * 0.024) - fwd * 0.012
         bm = bmesh.new()
         prof = [(0.0, 0.0), (0.009, 0.004), (0.016, 0.014), (0.018, 0.026), (0.014, 0.036), (0.006, 0.043), (0.0, 0.046)]
-        verts = []
-        for i, (r, h) in enumerate(prof):
-            ring = []
+        rings = []
+        for (r, h) in prof:
+            rings.append([bm.verts.new((r * math.cos(j / 16 * 6.283), r * math.sin(j / 16 * 6.283), -h)) for j in range(16)])
+        for i in range(len(rings) - 1):
             for j in range(16):
-                a = j / 16 * 6.283
-                ring.append(bm.verts.new((r * math.cos(a), r * math.sin(a), -h)))
-            verts.append(ring)
-        for i in range(len(verts) - 1):
-            for j in range(16):
-                bm.faces.new((verts[i][j], verts[i][(j + 1) % 16], verts[i + 1][(j + 1) % 16], verts[i + 1][j]))
+                bm.faces.new((rings[i][j], rings[i][(j + 1) % 16], rings[i + 1][(j + 1) % 16], rings[i + 1][j]))
         m2 = bpy.data.meshes.new(f'paggim{k}')
         bm.to_mesh(m2)
         bm.free()
@@ -299,23 +321,15 @@ def plate_macro(preview):
         kit.COL.objects.link(o)
         m2.materials.append(fm)
         o.location = q
-        o.rotation_euler = (rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), rng.uniform(0, 6.28))
-        s = rng.uniform(0.9, 1.25)
-        o.scale = (s, s, s)
+        o.rotation_euler = (rng.uniform(-0.4, 0.4) + 0.5 * side, rng.uniform(-0.4, 0.4), rng.uniform(0, 6.28))
+        s_ = rng.uniform(0.9, 1.25) * (0.75 + 0.05 * k)          # smaller toward the tip
+        o.scale = (s_, s_, s_)
         figs.append(o)
-    # v2 preview: the camera sat INSIDE the crown (leaves between lens and shoot → a green blur). Stand OUTSIDE the canopy on
-    # the shoot's side, and open a photographer's gap: delete leaf cards inside a thin capsule round the lens→subject line
-    tgt = P - D * 0.2
-    out = Vector((P.x - TREE[0], P.y - TREE[1], 0)).normalized()
-    # v3 preview: looking INWARD from outside = the shaded heart of the crown behind the figs (a black frame). Look UP at the shoot
-    # from just outside and below it instead: behind the figs = the sunlit outer crown, leaves glowing with light through them, sky
-    C = tgt + out * 0.45 + Vector((0, 0, -0.4))
-    tgt = tgt + Vector((0, 0, 0.05))
-    cam = fk.camera('CAM_macro', C, tgt, lens=60, fstop=4.0, focus=tgt)
+    tgt = sum((o.location for o in figs), Vector()) / len(figs)
+    C = Cm
+    cam = fk.camera('CAM_macro', C, tgt, lens=60, fstop=2.8, focus=tgt)
     if lv is not None:
-        # v3: the capsule test missed (big fig blades reach far past their centres): cast rays from the LENS through the
-        # middle ~75 % of the frame and pull aside every whole leaf card that is hit before the subject (a photographer's
-        # hand), keeping the leaves at the frame edges as soft foreground bokeh
+        # keep the figs readable: pull aside any of the shoot's own leaves that cover them (rays from the lens, middle 75 %)
         import bmesh as _bm
         sc = kit.SC
         sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
@@ -326,13 +340,13 @@ def plate_macro(preview):
         dg = bpy.context.evaluated_depsgraph_get()
         for j in range(60):
             for i in range(34):
-                u, v = 0.12 + 0.76 * i / 33, 0.12 + 0.76 * j / 59
+                u, v = 0.2 + 0.6 * i / 33, 0.2 + 0.6 * j / 59
                 top, bot = fr[3].lerp(fr[0], u), fr[2].lerp(fr[1], u)
                 d = (top.lerp(bot, v) - C).normalized()
                 o = C.copy()
                 for _ in range(60):
                     hit, wl, nor, idx, ob, _m = sc.ray_cast(dg, o, d)
-                    if not hit or (wl - C).length > dsub - 0.06:
+                    if not hit or (wl - C).length > dsub - 0.03:
                         break
                     if ob.original.name == lv.name:
                         cards.add(idx // 9)
