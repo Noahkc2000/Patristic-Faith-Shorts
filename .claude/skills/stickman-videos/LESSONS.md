@@ -163,3 +163,13 @@
   Stickman captions (thin outline): it reported 63 % while every flagged second had a caption on screen — check flagged
   times by eye; `CAP_BAND=1300,1500` points the band at our caption row. Final: video QA PASS, −14.1 LUFS, peak −1.7 dB.
 - Render speed: the full 1672-frame render took 3 min 20 s with Blender paused (`kill -STOP` / `kill -CONT` the Blender pid).
+
+## 2026-12-07 — SOUND RULE (owner, after 044 pig: "i dont like the music or the background noise … those sounds you added to
+## my newest video"; "you can do the sound effects. those were good … still use all sounds we downloaded the other day")
+- NO MUSIC / NO SCORE on Stickman videos (the A/B score test is over: the owner did not like it). Don't run make_stick_score.
+- Sound effects stay, but only from the DOWNLOADED libraries (FilmCow `public/sfx_lib/filmcow`, the private pro pack
+  `public/sfx_lib/pro`) — the way the bats and surgeon videos were made. Don't add ElevenLabs-generated effects or the
+  generated signature pack (stamp/receipt/whip/tick/grade) unless the owner asks; use library stand-ins (stamp → 'punch
+  soft thud', receipt → 'paper picked up', grade → 'ding', whip → 'swoosh').
+- No constant background beds (sea/wind/meadow/crowd walla) under the whole video like in 044; keep any ambience very low
+  and only where the picture shows its source. When unsure, ask before the full mix.

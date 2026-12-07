@@ -23,7 +23,7 @@ in the project root (git-ignored).
    Tools: `python3 tools/qa_video.py out.mp4` (static shots, crossfades), `python3 tools/qa_retention.py final.mp4
    src/data/stick_<name>_words.json` (hook timing, cadence, hidden ending, loop), 2 fps contact sheet.
 9. **Render:** `npx remotion render <Comp> out/stick_<name>.mp4 --concurrency=4`.
-10. **Audio:** room tone/weather bed always on (FilmCow library `public/sfx_lib/filmcow`, never committed) + SFX only for
+10. **Audio:** (2026-12-07 owner: NO music; library SFX only; no constant background beds — see LESSONS.md "SOUND RULE") room tone/weather bed only where its source is visible, very low (FilmCow library `public/sfx_lib/filmcow`, never committed) + SFX only for
     visible actions, 12–16 dB under the voice; optional light music bed (cosy piano/pizzicato for kind stories, tension
     strings for clever-trick stories) 18–22 dB under. Model: `tools/sfx_stick_sample.py`.
     Master: `ffmpeg -i out/stick_<name>.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11 -c:v copy -c:a aac -b:a 192k stick_<name>_v1.mp4`

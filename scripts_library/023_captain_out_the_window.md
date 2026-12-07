@@ -112,3 +112,31 @@
 - **Loop ending:** Handover: the last words ("…back in the captain's seat. Right next to the window.") hand over to frame 1 ("The captain of this plane is halfway out of the window.").
 - **Pinned comment (the Fork):** "The mechanic matched the bolts by eye after a long night shift. His fault, or the system's fault for letting one tired person decide?"
 - **Never:** no "like and subscribe", no recap, no fade-out.
+
+---
+## v2 — final ElevenLabs script (owner's prompt, 2026-12-07; "aim for a high retention rating")
+Fact fixes to the owner's draft: the windscreen went in ~27 h before the flight (not "the night before" / "next morning" →
+"A day earlier" / "Sunday morning", 10 June 1990 was a Sunday); "most" → "eighty-four of ninety" (AAIB 1/92); "twenty-two
+minutes" rests on one weak timeline → "about twenty minutes"; "when his arms give out" → "when Ogden starts to freeze"
+(sources: frostbite, then two crewmates took over); "months later" → "within five months".
+
+**Clean voice text (≈ 145 words, ≈ 50–54 s at the owner's pace):**
+The captain of this plane is halfway out of the window. At seventeen thousand feet.
+A day earlier, a manager replaces this windscreen. He matches the bolts by eye, not from the manual. Close enough.
+Eighty-four of the ninety are too thin. By less than a millimetre.
+Sunday morning, Flight fifty-three ninety takes off for Spain. Climbing past seventeen thousand feet, the windscreen blows out.
+Out goes the captain, head first. His knees catch on the controls.
+Flight attendant Nigel Ogden grabs his belt, and doesn't let go.
+When Ogden starts to freeze, two crewmates take over. By their own accounts, they think he may be dead.
+They hold on anyway.
+Co-pilot Alastair Atchison flies on alone, to Southampton. About twenty minutes after the bang, they land.
+The captain? Frostbite. Broken bones. Alive.
+Within five months, he's back in the captain's seat. Right next to the window.
+
+**Clock:** ALTITUDE gauge (17,300 ft on frame 1 → "ON THE GROUND" on the rewind → climbs → 17,300 at the bang → falls to 0
+at the landing) + a small HOLDING ON stopwatch from Ogden's grab to touchdown. **Decisions:** 1 MATCH BOLTS BY EYE ("Close
+enough.") · 2 GRAB THE BELT · 3 HOLD ON ANYWAY · 4 FLY ON ALONE. **Receipts:** "84 OF 90 BOLTS · 0.66 MM TOO THIN · AAIB
+1992" · "HELD FOR ~20 MINUTES" · "BACK FLYING IN UNDER 5 MONTHS". **Silence drop:** right after "blows out." (wind roar
+cuts to nothing for ~0.5 s). **Loop:** handover — "…Right next to the window." → "The captain of this plane is halfway out
+of the window." **Fork:** "He matched the bolts by eye on a short-staffed night shift. His fault, or the system's?"
+**Title:** The Captain Outside His Own Plane · **Hashtags:** #Shorts #aviation #history
