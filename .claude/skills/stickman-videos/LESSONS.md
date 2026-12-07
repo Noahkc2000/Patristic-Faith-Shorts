@@ -158,3 +158,8 @@
   RMS every 0.5 s before using it; pick a continuous one and let `SCORE_MUTE` make the silence drop. `make_stick_score.py`
   now takes `--after` (custom colour after the twist, e.g. a comic release) and `--first` (keep earlier variants).
 - Blender: an interrupted batch resumes with `--skip-existing` (set kit), and `--only` now takes a comma list.
+- QA notes (044): `qa_audio.py` only reads the Christian pipeline's stems — for Stickman measure with ebur128 +
+  silencedetect + a drop-window RMS (drop −45 dB = quiet, not dead air). `qa_retention.py` R7 (mute test) misses the
+  Stickman captions (thin outline): it reported 63 % while every flagged second had a caption on screen — check flagged
+  times by eye; `CAP_BAND=1300,1500` points the band at our caption row. Final: video QA PASS, −14.1 LUFS, peak −1.7 dB.
+- Render speed: the full 1672-frame render took 3 min 20 s with Blender paused (`kill -STOP` / `kill -CONT` the Blender pid).

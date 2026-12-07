@@ -16,7 +16,7 @@ Checks (PASS / WARN / FAIL, plus a 0–100 score):
   R8 hidden ending: the video ends 0.3–0.7 s after the last word, the picture is still moving, sound runs to the end
   R9 loop: how much the last frame resembles frame 1 (higher = smoother loop into the replay)
 Exit code 1 if any FAIL."""
-import json, subprocess, sys, warnings
+import json, os, subprocess, sys, warnings
 import numpy as np
 warnings.filterwarnings('ignore', category=RuntimeWarning)
 
@@ -27,7 +27,9 @@ path = args[0]
 words = json.load(open(args[1])) if len(args) > 1 else None
 
 W, H, FPS = 108, 192, 15
-CAP0, CAP1 = int(380 / 1920 * H), int(800 / 1920 * H)            # caption band (top ≈ 430, 2 lines)
+_band = [int(v) for v in os.environ.get('CAP_BAND', '380,800').split(',')]   # caption band in 1920-px video rows
+CAP0, CAP1 = int(_band[0] / 1920 * H), int(_band[1] / 1920 * H)  # default: Christian channel (top ≈ 430, 2 lines);
+# Stickman one-word captions sit at y ≈ 1440 → CAP_BAND=1300,1500
 
 
 def probe(key):
