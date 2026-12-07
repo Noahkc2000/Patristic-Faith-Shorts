@@ -6,6 +6,8 @@ hours sooner. The owner is a beginner: explain each step in one plain sentence a
 
 PC (setup/machine_report.txt): Windows 11, i7-8750H 6 cores / 12 threads, 16 GB RAM, GTX 1050 Ti Max-Q 4 GB, inside OneDrive.
 
+**First open `docs/pc_render/STATUS.md`: if it says HOLD for a job, do the setup steps but wait (git pull now and then) until it says GO.**
+
 ## 0. Rules that still apply
 - Read `CLAUDE.md` (the ★★ BLENDER RENDERING RULES and "SAVE TO main") and
   `.claude/skills/apostolic-shorts/LESSONS.md` (the "fig v2" rounds) before rendering.
