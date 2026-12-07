@@ -112,3 +112,12 @@
   Victorian sofa), a pink washed-out rug (sheen), blotchy walls (raw plaster scan), mirror floor (scan roughness 0.1), a window
   frame floating mid-room (baked location), panelling texture reading as tiny tiles (build raised panels instead), blown-out
   white desk (too-strong sun), black frosted door glass (unlit hall). Always render all camera angles as previews and look.
+
+## 2026-12-07 — Who writes the script (owner: "i just wanted the prompt or the video idea then you make the script … going forward")
+- The owner gives the IDEA or a short prompt (a story, a person, an event, or "something about X"). Claude writes the full
+  script from it with `original-shorts-storyteller` (fact-check, hook options, script table, clean voice text) and shows it
+  for OK before the owner records. Don't ask the owner for a finished script.
+- `scripts_library/` (001–040) = an idea bank of already-written, fact-checked DRAFTS — not finished videos (only 021 bats
+  and 028 surgeon are made). When the owner picks a number, re-check the draft and polish it; when he brings his own idea,
+  write it fresh (check INDEX.md first so a story is never repeated). When listing ideas, show title + one-line hook, not
+  the whole narration, unless he asks for the full text.

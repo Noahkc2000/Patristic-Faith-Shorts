@@ -60,7 +60,7 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
 - `LESSONS.md` — everything learned (add the owner's corrections here, dated).
 
 ## 2. Workflow (in order)
-1. **Idea → script** with the `original-shorts-storyteller` skill (house style, truth rules, script table, claim
+1. **Idea → script** (the owner gives only the idea/prompt; Claude WRITES the script — owner 2026-12-07) with the `original-shorts-storyteller` skill (house style, truth rules, script table, claim
    ledger). `STORY_FORMULA.md` stays as background on why the genre works (hook ≤ 15 words with a strange specific action + stakes; mocker/obstacle;
    escalation; "You see," reveal with a TRUE fact; payoff; loop ending). Length 45–75 s (≈ 130–220 words at the genre's
    fast pace). Fact-check every claim and list sources. Show the owner: 3 hooks, the script, the length reason. Wait for OK.
