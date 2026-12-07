@@ -503,8 +503,10 @@ def write_anchors(set_name, cams, floor_pts, extra_pts, res):
 
 def render_all(set_name, cams, only, preview, fg_objs=None, do_fg=False):
     sfx = '_preview' if preview else ''
+    keep = '--skip-existing' in sys.argv   # resume after an interrupted run: don't redo finished plates
+    pick = lambda k: not only or k in only.split(',')
     for k, cam in cams.items():
-        if only and only != k:
+        if not pick(k) or (keep and (OUT / f'{set_name}_{k}{sfx}.png').exists()):
             continue
         pt.render_still(OUT / f'{set_name}_{k}{sfx}.png', cam)
         print('rendered', k)
@@ -516,7 +518,7 @@ def render_all(set_name, cams, only, preview, fg_objs=None, do_fg=False):
             if o.type == 'MESH' and o.name not in FG:
                 o.is_holdout = True
         for k, cam in cams.items():
-            if only and only != k:
+            if not pick(k) or (keep and (OUT / f'{set_name}_{k}_fg{sfx}.png').exists()):
                 continue
             pt.render_still(OUT / f'{set_name}_{k}_fg{sfx}.png', cam)
             print('rendered fg', k)

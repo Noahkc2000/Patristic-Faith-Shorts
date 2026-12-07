@@ -74,6 +74,9 @@ def main():
     p.add_argument("--model", default=os.environ.get("ELEVENLABS_MODEL_ID", DEFAULT_MODEL))
     p.add_argument("--name", help="output file name (default: script file name)")
     p.add_argument("--out", default=str(HERE / "output"))
+    p.add_argument("--speed", type=float, help="voice speed 0.7-1.2 (default: the voice's own setting)")
+    p.add_argument("--stability", type=float, help="0-1 (owner's Stickman clone: 0.5)")
+    p.add_argument("--similarity", type=float, help="0-1 (owner's Stickman clone: 0.75)")
     a = p.parse_args()
 
     text = Path(a.script).read_text().strip()
@@ -88,11 +91,15 @@ def main():
         spoken.append(w)
     spoken_text = " ".join(spoken)
 
+    body = {"text": spoken_text, "model_id": a.model}
+    vs = {k: v for k, v in (("speed", a.speed), ("stability", a.stability), ("similarity_boost", a.similarity)) if v is not None}
+    if vs:
+        body["voice_settings"] = vs
     url = (f"https://api.elevenlabs.io/v1/text-to-speech/{a.voice}/with-timestamps"
            "?output_format=mp3_44100_128")
     req = urllib.request.Request(
         url, method="POST",
-        data=json.dumps({"text": spoken_text, "model_id": a.model}).encode(),
+        data=json.dumps(body).encode(),
         headers={"xi-api-key": key, "Content-Type": "application/json", "Accept": "application/json"})
     try:
         with urllib.request.urlopen(req, timeout=300) as r:

@@ -32,7 +32,8 @@ export type HandShape = 'fist' | 'open' | 'point' | 'thumb' | 'hold';
 export type HairStyle = 'none' | 'tufts' | 'puff' | 'bob' | 'short' | 'spiky' | 'combover' | 'bun' | 'curly' | 'long';
 export type HatStyle = 'none' | 'cap' | 'beanie' | 'tricorn' | 'bowler' | 'chef' | 'crown' | 'hardhat' | 'bandana'
   | 'fedora' | 'garrison' | 'officer' // 1940s: felt fedora, Army side/overseas cap, Navy officer's peaked cap
-  | 'surgical'; // a cloth surgeon's cap
+  | 'surgical' // a cloth surgeon's cap
+  | 'kepi' | 'tophat' | 'slouch' | 'pickelhaube' | 'shako'; // 1850s–1870s: US Army 1858 forage cap, top hat, farmer's slouch hat, Prussian spiked helmet, Royal Marines shako
 export type TopStyle = 'tee' | 'cardigan' | 'polo' | 'hoodie' | 'suit' | 'coat' | 'dress' | 'apron' | 'stripes' | 'vest';
 export type Pt = [number, number];
 
@@ -121,6 +122,7 @@ export const POSES: Record<string, PoseDef> = {
   reach: {l: [-16, 171], r: [174, -40], hl: 'fist', hr: 'open'},
   presentL: {l: [-132, 50], r: [16, 171], hl: 'open', hr: 'fist'},
   pointL: {l: [-172, 8], r: [16, 171], hl: 'point', hr: 'fist'},
+  pointUpL: {l: [-124, -112], r: [16, 171], hl: 'point', hr: 'fist'},
   waveL: {l: [-124, -100], r: [16, 171], hl: 'open', hr: 'fist'},
 };
 
@@ -459,6 +461,59 @@ function Hat({style, color, accent}: {style: HatStyle; color: string; accent?: s
           <path d="M -98 -40 Q -100 -116 0 -116 Q 100 -116 98 -40 Q 0 -60 -98 -40 Z" {...st} />
           <path d="M 92 -50 Q 128 -40 138 -6 Q 116 -14 104 -28 Q 112 4 96 24 Q 92 -10 86 -38 Z" {...st} />
           {[-60, -20, 20, 60].map((x) => <circle key={x} cx={x} cy={-84 + Math.abs(x) * 0.15} r={6} fill={accent ?? '#FFFFFF'} />)}
+        </g>
+      );
+    case 'kepi':
+      return (
+        <g>
+          <path d="M -86 -66 L -94 -150 Q -90 -176 -40 -178 L 52 -172 Q 92 -166 90 -140 L 86 -66 Z" {...st} />
+          <path d="M -90 -150 Q -4 -160 90 -140" stroke={dk} strokeWidth={4} fill="none" opacity={0.6} />
+          <rect x={-90} y={-100} width={180} height={36} rx={8} fill={dk} stroke={INK} strokeWidth={5} />
+          <path d="M -86 -66 Q 0 -54 86 -66 Q 64 -40 0 -42 Q -64 -40 -86 -66 Z" fill="#17141C" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          {accent && <path d="M -22 -122 q 10 -14 22 -2 q 12 12 24 -2 M -10 -112 l 20 0" stroke={accent} strokeWidth={5} fill="none" strokeLinecap="round" />}
+          <path d="M -70 -150 Q -66 -124 -66 -104" stroke={hi} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.45} />
+        </g>
+      );
+    case 'tophat':
+      return (
+        <g>
+          <path d="M -124 -60 Q -120 -80 -84 -78 L 84 -78 Q 120 -80 124 -60 Q 100 -66 0 -66 Q -100 -66 -124 -60 Z" {...st} />
+          <path d="M -76 -76 L -82 -232 Q 0 -244 82 -232 L 76 -76 Q 0 -86 -76 -76 Z" {...st} />
+          <ellipse cx={0} cy={-234} rx={82} ry={13} fill={hi} stroke={INK} strokeWidth={5} />
+          <path d="M -78 -104 Q 0 -114 78 -104 L 77 -82 Q 0 -92 -77 -82 Z" fill={accent ?? dk} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M -50 -210 Q -52 -160 -50 -116" stroke={hi} strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.35} />
+        </g>
+      );
+    case 'slouch':
+      return (
+        <g>
+          <path d="M -150 -46 Q -146 -78 -80 -84 Q 0 -92 80 -84 Q 146 -78 154 -40 Q 128 -30 96 -48 Q 0 -66 -96 -48 Q -130 -28 -150 -46 Z" {...st} />
+          <path d="M -80 -76 Q -92 -150 -20 -150 Q 0 -140 22 -150 Q 92 -150 80 -76 Q 0 -86 -80 -76 Z" {...st} />
+          <path d="M -81 -92 Q 0 -102 81 -92 L 80 -76 Q 0 -86 -80 -76 Z" fill={accent ?? dk} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M -20 -148 Q 0 -128 22 -148" stroke={dk} strokeWidth={4} fill="none" strokeLinecap="round" />
+        </g>
+      );
+    case 'pickelhaube':
+      return (
+        <g>
+          <path d="M -6 -150 L 0 -214 L 6 -150 Z" fill="#D9B24A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <rect x={-18} y={-160} width={36} height={18} rx={5} fill="#D9B24A" stroke={INK} strokeWidth={4} />
+          <path d="M -92 -60 Q -100 -152 0 -152 Q 100 -152 92 -60 Z" {...st} />
+          <path d="M -26 -128 Q 0 -140 26 -128 L 22 -86 Q 0 -74 -22 -86 Z" fill="#D9B24A" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+          <path d="M -12 -112 L 0 -100 L 12 -112" stroke={INK} strokeWidth={3} fill="none" />
+          <path d="M -96 -62 Q 0 -48 96 -62 Q 76 -40 0 -42 Q -76 -40 -96 -62 Z" fill={dk} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          <path d="M -60 -132 Q -70 -110 -70 -82" stroke={hi} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.45} />
+        </g>
+      );
+    case 'shako':
+      return (
+        <g>
+          <path d="M -84 -66 L -92 -176 Q 0 -190 92 -176 L 84 -66 Z" {...st} />
+          <ellipse cx={0} cy={-178} rx={92} ry={12} fill={hi} stroke={INK} strokeWidth={4.5} />
+          <circle cx={0} cy={-196} r={13} fill={accent ?? '#F2EEE4'} stroke={INK} strokeWidth={4} />
+          <path d="M -86 -96 Q 0 -106 86 -96 L 85 -74 Q 0 -84 -85 -74 Z" fill={dk} stroke={INK} strokeWidth={4} />
+          <path d="M 0 -150 L 14 -128 L 0 -106 L -14 -128 Z" fill="#D9B24A" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+          <path d="M -86 -66 Q 0 -54 86 -66 Q 64 -42 0 -44 Q -64 -42 -86 -66 Z" fill="#17141C" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
         </g>
       );
     default:

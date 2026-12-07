@@ -8,6 +8,8 @@ window + the ceiling lamp. Renders background plates for 2–3 cameras, a foregr
 sit/stand behind it, and the anchors JSON (floor points → pixels + pixels per metre, sofa seat points).
 
 Run:   python3 blender_scripts/stickman_living_room.py [--preview] [--samples N] [--only wide|sofa|window] [--anchors-only]
+       [--period1859]  = the same room as an 1859 Victorian PARLOUR (no electric lamps, radio or modern clock: candles, a
+                         mantel clock and an extra oil painting instead) → public/stickman/parlour_<cam>.png, parlour_cams.json
 Needs: python3 tools/get_polyhaven.py model ... / texture ... / hdri autumn_park  (see MODELS / TEX below)
 Out:   public/stickman/living_<cam>.png, living_<cam>_fg.png, living_cams.json
 
@@ -34,6 +36,8 @@ PREVIEW = '--preview' in ARGS
 SAMPLES = int(ARGS[ARGS.index('--samples') + 1]) if '--samples' in ARGS else (16 if PREVIEW else 96)
 RES = (1350, 2400)
 ONLY = ARGS[ARGS.index('--only') + 1] if '--only' in ARGS else None
+P1859 = '--period1859' in ARGS            # Victorian parlour variant (no electricity)
+PFX = 'parlour' if P1859 else 'living'
 
 # room (metres): x right, y into the room, z up. Front (y < Y0) is open toward the camera.
 X0, X1, Y0, Y1, H = -2.5, 2.5, -2.4, 2.0, 2.6
@@ -360,7 +364,8 @@ SOFA_X = -0.5
 SOFA_Y = Y1 - 0.36 - 0.05
 sofa, sofa_m = imp('Sofa_01', (SOFA_X, SOFA_Y, 0))
 seat_z = top_z(sofa_m, SOFA_X, SOFA_Y - 0.12) or 0.42
-pil, pil_m = imp('throw_pillows_01', (SOFA_X, SOFA_Y + 0.02, seat_z - 0.03), rot=0, scale=0.92)
+if not P1859:  # the chevron cushions read as modern
+    pil, pil_m = imp('throw_pillows_01', (SOFA_X, SOFA_Y + 0.02, seat_z - 0.03), rot=0, scale=0.92)
 table, table_m = imp('gothic_coffee_table', (-0.5, 0.5, 0.012), scale=0.7)
 tt = top_z(table_m, -0.5, 0.5) or 0.4
 tea, tea_m = imp('tea_set_01', (-0.6, 0.5, tt), rot=12, scale=0.62)
@@ -409,7 +414,10 @@ def table_lamp(x, y, z):
     return z + 0.47
 
 
-lamp_top = table_lamp(0.78, Y1 - 0.22, st)
+if P1859:
+    imp('brass_candleholders', (0.8, Y1 - 0.24, st), rot=10, scale=0.3)
+else:
+    lamp_top = table_lamp(0.78, Y1 - 0.22, st)
 shelf, shelf_m = imp('wooden_bookshelf_worn', (1.72, Y1 - 0.29 - 0.03, 0))
 lv = sorted(set(levels(shelf_m, 1.72, Y1 - 0.32)))
 print('shelf levels', lv)
@@ -429,14 +437,20 @@ for i, z in enumerate(lv):
             imp(aid, (1.36, Y1 - 0.3, z), rot=15, scale=sc_)
 cons, cons_m = imp('ClassicConsole_01', (X1 - 0.34, 0.35, 0), rot=-90)
 ct = top_z(cons_m, X1 - 0.3, 0.35) or 0.95
-imp('vintage_radio_transceiver', (X1 - 0.3, 0.55, ct), rot=-90, scale=0.85)
+if P1859:
+    imp('mantel_clock_01', (X1 - 0.3, 0.6, ct), rot=-90, scale=0.9)
+else:
+    imp('vintage_radio_transceiver', (X1 - 0.3, 0.55, ct), rot=-90, scale=0.85)
 imp('brass_candleholders', (X1 - 0.3, -0.05, ct), rot=-90, scale=0.32)
 # art: a big gilt frame over the sofa (right of the pendant's line of sight), a small one left of it, one on the right wall
 imp('fancy_picture_frame_02', (SOFA_X + 0.32, Y1 - 0.003, 1.48), scale=0.85)
 imp('fancy_picture_frame_01', (SOFA_X - 0.62, Y1 - 0.003, 1.42), scale=0.7)
 imp('fancy_picture_frame_01', (X1 - 0.003, 0.35, 1.62), rot=-90, scale=0.9)
-imp('wall_clock', (0.72, Y1 - 0.005, 1.86), scale=1.1)
-lamp, _ = imp('modern_ceiling_lamp_01', (-0.5, 0.5, H - 1.17 + 0.25))
+if P1859:
+    imp('fancy_picture_frame_01', (0.74, Y1 - 0.003, 1.62), scale=0.62)
+else:
+    imp('wall_clock', (0.72, Y1 - 0.005, 1.86), scale=1.1)
+    lamp, _ = imp('modern_ceiling_lamp_01', (-0.5, 0.5, H - 1.17 + 0.25))
 # plaster ceiling rose (lathe profile): rings of mouldings around the pendant's cord
 prof = [(0.0, 0.0), (0.26, 0.0), (0.26, -0.008), (0.24, -0.018), (0.2, -0.022), (0.185, -0.035), (0.15, -0.04), (0.12, -0.034),
         (0.1, -0.045), (0.06, -0.05), (0.04, -0.062), (0.0, -0.064)]
@@ -451,7 +465,7 @@ bm.to_mesh(me)
 bm.free()
 rose = bpy.data.objects.new('CeilingRose', me)
 col.objects.link(rose)
-rose.location = (-0.5, 0.5, H - 0.001)
+rose.location = (-0.5, 0.5, H - 0.001)  # (1859: a plain plaster rose, as in gaslit-era parlours)
 rose.data.materials.append(M['trim'])
 pt.shade_smooth(rose, 40)
 
@@ -534,7 +548,8 @@ pt.aim(sun, (0.2, 0.2, 0.0))
 pt.area_light('WindowSky', (X0 + 0.05, wy, wz), (1.5, wy, 0.6), 120, 1.2, kelvin=7000, size_y=1.3)
 # soft bounce from the open (camera) side so faces of furniture aren't black
 pt.area_light('OpenSideFill', (0.6, -3.2, 1.9), (-0.4, 1.0, 0.8), 160, 3.0, kelvin=5600)
-pt.point_light('LampBulb', (-0.5, 0.5, H - 0.92), 35, radius=0.06, kelvin=2700)
+if not P1859:
+    pt.point_light('LampBulb', (-0.5, 0.5, H - 0.92), 35, radius=0.06, kelvin=2700)
 
 # ───────────────────────── cameras ─────────────────────────
 cams = {
@@ -566,7 +581,7 @@ for k, cam in cams.items():
         pts[nm] = {'x': a[0] * f, 'y': a[1] * f, 'pxPerM': (a[1] - b[1]) * f, 'world': P}
     anchors[k] = pts
 OUT.mkdir(parents=True, exist_ok=True)
-(OUT / 'living_cams.json').write_text(json.dumps(anchors, indent=1))
+(OUT / f'{PFX}_cams.json').write_text(json.dumps(anchors, indent=1))
 if '--anchors-only' in ARGS:
     sys.exit(0)
 if '--save' in ARGS:
@@ -574,9 +589,9 @@ if '--save' in ARGS:
 
 sfx = '_preview' if PREVIEW else ''
 for k, cam in cams.items():
-    if ONLY and ONLY != k:
+    if ONLY and k not in ONLY.split(','):
         continue
-    pt.render_still(OUT / f'living_{k}{sfx}.png', cam)
+    pt.render_still(OUT / f'{PFX}_{k}{sfx}.png', cam)
     print('rendered', k)
 # foreground layer: the coffee table + tea set only (everything else held out) so characters can stand/sit behind it
 if '--fg' in ARGS:
@@ -587,7 +602,7 @@ if '--fg' in ARGS:
         if o.type == 'MESH' and o.name not in FG:
             o.is_holdout = True
     for k, cam in cams.items():
-        if ONLY and ONLY != k:
+        if ONLY and k not in ONLY.split(','):
             continue
-        pt.render_still(OUT / f'living_{k}_fg{sfx}.png', cam)
+        pt.render_still(OUT / f'{PFX}_{k}_fg{sfx}.png', cam)
         print('rendered fg', k)
