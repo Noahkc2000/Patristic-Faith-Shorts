@@ -32,6 +32,8 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   SAVE TO main (owner, 2026-12-05): the owner works from two Claude accounts on this ONE repo. Every session commits and pushes
 #   its finished work to `main` (pull --rebase first) so the other account sees it; if a session started on a `claude/...` branch,
 #   merge it into main and push main. Never leave rules, lessons or video code only on a side branch.
+#   UNVERIFIED-COMMIT WARNING (owner, 2026-12-07): commits the owner makes from his own GitHub account (e.g. 1be5a9c) are
+#   flagged "Unverified" by a Stop hook. LEAVE THEM — never rewrite/re-sign the owner's commits or force-push main for it.
 
 # ★★ CHANNEL DIRECTION — "FOR EVERY CHRISTIAN" (owner, 2026-12-05) — THE NEW NORMAL, read `docs/CHANNEL_DIRECTION.md` before
 #   EVERY idea/script/title/thumbnail. The channel is for ALL Christians (Protestant, Catholic, Orthodox) and never presents itself
