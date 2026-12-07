@@ -198,6 +198,45 @@ e.g. from Caesarea and Sebaste), not legionaries; legions came in force for the 
 
 ---
 
+### 3.6 The sects and parties of the Jews in Jesus's day (researched 2026-12-07)
+Josephus names **"three philosophies"** — Pharisees, Sadducees, Essenes — plus a **"fourth philosophy"** (Judas the Galilean,
+6 AD) [A: *Ant.* 13.171–173, 18.11–25; *War* 2.119–166]. The Gospels and Acts add scribes, Herodians, Zealots and Samaritans.
+**Important honesty point:** apart from the Essenes' white clothing, **no ancient source describes a sect UNIFORM.** Most of
+these men dressed like any Judean of their class: tunic + mantle with tassels. On screen we tell them apart by CLASS, by the
+religious items the sources DO mention, and by what they hold and where they stand. Never invent a costume and call it fact.
+
+**Shared Jewish men's dress (all groups below) [A for the 2nd-c. finds, B for applying them to the 1st c.]:** a tunic sewn from
+two sheets with a neck slit and two vertical bands (*clavi*) down from the shoulders; a rectangular mantle (*tallit/himation*)
+with **notched "gamma" bands woven near its four corners** (Masada and Cave of Letters textiles, Yadin) in red, yellow, blue,
+black or purple; **tassels (tzitzit) at the four corners with a blue thread** (Num 15:38; Jesus's own garment had them, Matt
+9:20); wool OR linen, never mixed (Deut 22:11). Men's clothing mostly undyed white/cream/brown with coloured bands; women's
+more colourful. Bearded, hair short to moderate (Paul, 1 Cor 11:14).
+
+| Group | Who they were (sources) | How they looked — evidence | On screen (rig look in `src/lore/loreCast.tsx`) |
+|---|---|---|---|
+| **Pharisees** (*perushim*, "separated ones") | Lay teachers, popular with ordinary people; oral tradition of the elders, resurrection, angels, purity at meals, tithing (Josephus *Ant.* 13.297–298, 18.12–15; Mark 7:3–4; Acts 23:6–8). Paul was one (Phil 3:5). Nicodemus (John 3) and Gamaliel (Acts 5:34) were Pharisees | Jesus: "they make their **phylacteries broad** and their **tassels long**" (Matt 23:5) [A]; stood praying in public (Matt 6:5; Luke 18:11) [A]. Tefillin capsules from Qumran are tiny (one ≈ 1.3 × 1.9 cm closed) [A] — keep them small | `PHARISEE`: fine cream tunic with blue clavi, white mantle with blue gamma bands, LONG tassels (`tasselLen` 125), head tefillin; `PHARISEE_PRAYING`: mantle drawn over the head **[C]** (head covering in prayer is attested later, Talmud) |
+| **Scribes** (*grammateis*, "experts in the Law") | Professional copyists and lawyers; many were Pharisees ("scribes of the Pharisees", Mark 2:16) | "walk about in **long robes** (*stolai*), love greetings in the markets and the best seats" (Mark 12:38–39; Luke 20:46) [A]; a writing case/inkhorn at the waist (Ezek 9:2, OT) [A for the object] | `SCRIBE`: ankle-length robe, darker mantle, tassels, scroll in hand; older, thin, `lines` face |
+| **Sadducees** (*tseduqim*, from Zadok?) | The priestly and lay ARISTOCRACY around the Temple; only the written Law; NO resurrection, angels or spirits (Acts 23:8; Matt 22:23; Josephus *Ant.* 18.16–17). High priests Annas and Caiaphas belonged to this circle (Acts 5:17) | No description of dress. Wealthy Jerusalem houses (the "Burnt House", the Herodian mansions) show luxury [A]: finer, DYED cloth fits them [B] | `SADDUCEE`: rich white linen tunic with purple clavi, deep blue mantle with gold bands, trimmed beard, upright and aloof |
+| **Caiaphas** (High Priest 18–36 AD) | Presided at Jesus's trial (Matt 26:57–66; John 18:13–24); his family ossuary ("Joseph son of Caiaphas") was found in Jerusalem in 1990 [A] | At the trial he wore HIS OWN rich clothes, which he tore (Matt 26:65) [A]. The high-priestly vestments were kept under Roman seal in the Antonia fortress and handed out only for festivals until Vitellius returned them in 36/37 AD (Josephus *Ant.* 18.90–95) [A] | `CAIAPHAS`: costly cream linen, deep purple-blue mantle with gold bands, tassels, white headcloth with a blue band **[C]**; NEVER the full Exodus 28 vestments at the night trial |
+| **High Priest in the Temple** | Exodus 28 and 39; Josephus *Ant.* 3.159–178 | All-blue robe with pomegranates and gold bells on the hem; ephod of gold, blue, purple, scarlet; breastpiece with 12 stones; onyx shoulder stones; linen turban with a gold plate "Holy to the LORD" tied by a blue cord [A]. **On the Day of Atonement, inside the Holy of Holies, plain white linen only** (Lev 16:4) [A] | `HIGH_PRIEST` (`priest: 'high'`, `head: 'turban'`, `tzitz`). For Yom Kippur use `TEMPLE_PRIEST` colours (all white) |
+| **Ordinary priests** (*kohanim*) | 24 courses served a week at a time (1 Chr 24; Luke 1:5–9, Zechariah) | White linen tunic, woven sash of linen with blue, purple and scarlet, linen cap, linen breeches (Ex 28:40–42; 39:27–29) [A]; served barefoot [B, Mishnah tradition] | `TEMPLE_PRIEST` (`priest: 'ordinary'`, `head: 'turban'`, barefoot `feet` = skin) |
+| **Levites** | Temple singers, gatekeepers, assistants | Ordinary dress; under Agrippa II the singers won the right to wear linen like priests (Josephus *Ant.* 20.216–218) [A] | `LEVITE`: plain undyed tunic, headcloth |
+| **Essenes** | Community life, shared property, strict purity, daily immersion, celibate (most) (Josephus *War* 2.119–161; Philo *Every Good Man Is Free* 75–91; Pliny *Natural History* 5.73, near the Dead Sea). Many scholars link them with Qumran [B] | **"always clothed in WHITE"** (*War* 2.123); new members get a white garment, a loin-cloth and a small HATCHET (*War* 2.137, 148); they avoid anointing oil — "a dry skin" (2.123); they wear clothes until worn out (2.126) [A] | `ESSENE`: all-white plain tunic and mantle, rope belt, matte face, long plain beard, no gamma colour (simplicity) |
+| **Zealots / Sicarii** ("Fourth Philosophy") | Judas the Galilean (6 AD, against the census): "God alone is master" (*Ant.* 18.23–25; Acts 5:37). The Sicarii stabbed opponents in crowds with small daggers hidden under their cloaks (*War* 2.254–257, 50s AD). The Zealot PARTY as such appears in the war of 66–70 AD (*War* 4.160–161) [A]. The apostle Simon "the Zealot" (Luke 6:15) — the word may mean his zeal, not the later party [B] | No uniform. A peasant/Galilean look; the defining object is the curved dagger (*sica*) kept HIDDEN [A] | `ZEALOT`: rough brown tunic, dark mantle, headcloth, intense deep eyes; show the dagger only symbolically (no violence shown) |
+| **Herodians** | Supporters of the Herod family's rule (Mark 3:6; 12:13; Matt 22:16) [A] | No description. Herod's court was Greco-Roman in taste (Josephus; the palaces of Masada and Herodium) [A]; dress them as Hellenised courtiers [C] | `HERODIAN`: saffron-dyed tunic, wine-red mantle, short trimmed beard, short hair |
+| **Samaritans** | Worship on Mount Gerizim; the Torah only (John 4:9, 20; Luke 10:33, 17:16; Josephus *Ant.* 18.85–89) [A] | No different costume known; same Levantine dress [B] | `SAMARITAN`: headcloth with a cord, striped mantle, tassels (Samaritans keep the Torah's tassel law) |
+| **Tax collectors** (Matthew/Levi, Zacchaeus) | Toll farmers working for Herod Antipas or Rome (Mark 2:14; Luke 19:1–10) | No uniform; better-off dress, a toll booth with a table, coin bags, a stylus and wax tablets [B] | Use `HERODIAN` colours on a seated figure + coins and tablets |
+
+**Telling them apart without inventing costumes (staging rules):** Pharisee = long tassels + tefillin + standing to pray in a
+public place; scribe = scroll/inkhorn + long robe, often seated teaching; Sadducee/priestly aristocrat = the richest dyed cloth,
+near the Temple; Essene = pure white, plain, apart from the city (desert, Qumran cliffs); Zealot = rough peasant cloth, a hidden
+dagger implied; Herodian = Greco-Roman courtier colours. Group scenes in the Sanhedrin seat 71 men in a semicircle (Mishnah
+*Sanhedrin* 1:6, 4:3) with scribes at the ends recording votes [A].
+
+**Reverence/fairness note (CHANNEL_DIRECTION):** show Pharisees as serious, devout men (Paul, Nicodemus, Gamaliel were Pharisees;
+Jesus shared their belief in the resurrection) — never cartoon villains, never with "evil" faces or sinister grins. The Gospel
+criticism is of hypocrisy, not of Jewish devotion.
+
 ## 4. Iconographic continuity — recognisable holy figures (use the existing rig looks)
 These are the traditional Eastern Christian identifiers (Hermeneia of Dionysius of Fourna, 18th c., compiles the older painter
 tradition; the Sinai icons of the 6th c. are the oldest major examples) [A for the tradition]. The channel **never draws halos or
@@ -205,12 +244,12 @@ any ring/disc at a holy head** (owner rule) — recognition comes from these fea
 | Figure | Icon identifiers | Our rig look / rule |
 |---|---|---|
 | **Christ** | long dark centre-parted hair, full beard, red/dark-red *chiton* with a gold/dark **clavus** stripe on the right shoulder, blue *himation* over the left shoulder, Gospel book, blessing hand; cruciform halo inscribed ὁ ὤν in icons | `CHRIST` in cast.tsx (`nazarene` hair, `icon` variant, red chiton + blue himation). **NO halo.** Light from behind/above, low angles. Never sparkly eyes, barely smiles |
-| **Theotokos** | dark red/maroon *maphorion* (veil-mantle) over a blue tunic and cap, **three stars** (forehead and both shoulders: virginity before, during, after), gold fringe | existing Theotokos look (manger video) |
-| **St. Peter** | short, **curly grey/white hair and short round curly grey beard**, broad face; keys; yellow-ochre himation over blue/green chiton | ordinary rig + these features |
-| **St. Paul** | **balding/receding hairline with a high forehead**, **long dark pointed beard**, thin face; a sword (martyrdom) or a book of epistles; red/purple himation over blue | (Acts of Paul and Thecla 3 gives the earliest description: short, bald, bow-legged, eyebrows meeting, slightly hooked nose) [A text, 2nd c.] |
-| **St. John the Theologian** | elderly, bald with a long white beard, writing, an eagle (icon convention); as a young apostle beardless in some images | |
-| **St. Andrew** | dishevelled white/grey hair and beard, an X-shaped cross (later tradition) | |
-| **St. John the Baptist** | wild long hair and beard, camel-hair garment under a green-brown himation, sometimes wings (angel of the desert) in icons | **no wings** on our channel unless the topic is the icon itself; rough camel-hair garment + leather belt |
+| **Theotokos** | dark red/maroon *maphorion* (veil-mantle) over a blue tunic and cap, **three stars** (forehead and both shoulders: virginity before, during, after), gold fringe | `THEOTOKOS` (God video; manger video uses a hand-drawn maphorion with stars) |
+| **St. Peter** | short, **curly grey/white hair and short round curly grey beard**, broad face; keys; yellow-ochre himation over blue/green chiton | `PETER_ICON` (loreCast; = the canon-video Peter) |
+| **St. Paul** | **balding/receding hairline with a high forehead**, **long dark pointed beard**, thin face; a sword (martyrdom) or a book of epistles; red/purple himation over blue | `PAUL_ICON` (loreCast; = the prayer-video Paul). Acts of Paul and Thecla 3 gives the earliest description: short, bald, bow-legged, eyebrows meeting, slightly hooked nose [A text, 2nd c.] |
+| **St. John the Theologian** | elderly, bald with a long white beard, writing, an eagle (icon convention); as a young apostle beardless in some images | `JOHN_APOSTLE` (young, God video) · `JOHN_ELDER` (Patmos, loreCast) |
+| **St. Andrew** | dishevelled white/grey hair and beard, an X-shaped cross (later tradition) | `ANDREW` (loreCast) |
+| **St. John the Baptist** | wild long hair and beard, camel-hair garment under a green-brown himation, sometimes wings (angel of the desert) in icons | `JOHN_BAPTIST` (loreCast; = the iota3d icon Baptist + camel-hair melote). **No wings** unless the topic is the icon itself; leather belt |
 | **Moses** | grey beard, the tablets, a staff; often young and beardless at the Burning Bush | |
 | **Elijah** | white wild hair and beard, sheepskin/hair mantle, the fiery chariot | |
 | **Church Fathers** | see CLAUDE.md "Church Fathers" list (Basil full dark hair + long dark pointed beard; Chrysostom balding, sparse short beard, gaunt) | cast.tsx; omophorion, bare-headed |

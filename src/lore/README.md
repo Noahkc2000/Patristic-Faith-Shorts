@@ -11,9 +11,13 @@ needs BEFORE designing characters, sets, landscapes or a scene's staging. Stickm
 | `04_iconic_bible_scenes_staging.md` | 25 staging blueprints (Creation → Road to Damascus): time, setting, props, blocking, beats, light, watch-outs |
 | `historicalPalettes.ts` | 7 palettes (`judeanLimestone`, `galileanGoldenHour`, `romanMarbleTerracotta`, `templeGoldPurple`, `candlelitUpperRoom`, `catacombTorchlight`, `desertTwilight`) with sky/light/haze/stone/ground/textile/accent colours, a matching light preset and FX sky; `paletteCSSVars()`, `crowdTextile()` |
 | `../components/environment/AtmosphericLighting.tsx` | `<LightRig preset>` (dawn, harshNoon, goldenHour, torchlight, moonlight) · `shadowFor()` · `<ContactShadow>` · `<CastShadow>` (the real silhouette laid on the ground) · `<Grounded>` · `<GodRays>` · `<DustMotes>` · `<LightGrade>` · `torchFlicker()` |
+| `loreCast.tsx` | **the cast in the CURRENT style**: holy figures exactly as in the finished videos (`CHRIST`, `THEOTOKOS`, `PETER_ICON`, `PAUL_ICON`, `JOHN_APOSTLE`, `JOHN_ELDER`, `ANDREW`, `JOHN_BAPTIST`) + period people (`PHARISEE`, `PHARISEE_PRAYING`, `SCRIBE`, `SADDUCEE`, `CAIAPHAS`, `HIGH_PRIEST`, `TEMPLE_PRIEST`, `LEVITE`, `ESSENE`, `ZEALOT`, `HERODIAN`, `SAMARITAN`, `FISHERMAN`, `GALILEAN_WOMAN`, `ROMAN_AUXILIARY`, `CENTURION`, `PILATE`), props (`ScrollRolled`, `SpearHeld`, `VitisHeld`, `OvalShield`), `LoreStyle` wrapper; sheet composition `LoreCastSheet` (frames 0/1/2) |
 | `LoreLightingLab.tsx` | test composition `LoreLightingLab` — one chunk per preset (stills at frames 15/45/75/105/135) |
 
 ## The rules that matter most (also linked from CLAUDE.md)
+0. **Character STYLE:** every scene renders people inside `<LoreStyle>` (or a video's `CharacterStyleContext.Provider value={{faceStyle:
+   'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}`). The rig's bare default is the retired big-eyed 'classic' face
+   (2026-12-07: the first lighting lab forgot the wrapper and drew everyone in the old style).
 1. **Two layers of accuracy:** holy figures keep their ICON features and existing cast looks (never redesigned from this base;
    no halos ever); everyone else is dressed and housed by period evidence.
 2. **Right century, right place:** Bronze-Age patriarch ≠ 1st-c. Galilean ≠ New Kingdom Egyptian ≠ 4th-c. bishop. Capernaum is
@@ -29,17 +33,19 @@ needs BEFORE designing characters, sets, landscapes or a scene's staging. Stickm
 
 ## Using the engine (minimal example)
 ```tsx
+<LoreStyle>{/* ALWAYS: the channel's storybook faces (src/lore/loreCast.tsx). Without it Person draws the OLD big-eyed face */}
 <svg viewBox="0 0 1080 1920">
   <LightRig preset="goldenHour" t={t}>
     {/* background, sky (src/fx/Sky.tsx TimeSky tod={PALETTES.galileanGoldenHour.fxSky}) … */}
     <GodRays x={60} y={1000} angle={20} spread={50} />
     <Grounded x={430} y={1600} h={520} w={170}>
-      <Person look={PETER} x={430} y={1600} t={t} />
+      <Person look={PETER_ICON} x={430} y={1600} t={t} />
     </Grounded>
     <DustMotes kind="pollen" />
     <LightGrade vignette={PALETTES.galileanGoldenHour.vignette} />
   </LightRig>
 </svg>
+</LoreStyle>
 ```
 Torchlight: `<LightRig preset="torchlight" lightX={flameGroundX} lightY={flameGroundY} lightHeight={flameHeightPx}>` — shadows
 then radiate away from the flame and lengthen with distance.

@@ -38,8 +38,18 @@ export type Look = {
   hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
-  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap';
-  helm?: 'nasal'; // a conical steel helmet with a nose guard, worn over a mail coif (head: 'headcloth' in mail grey)
+  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban'; // turban = priestly linen turban (Exodus 28:39–40)
+  helm?: 'nasal' | 'roman' | 'romanCrest'; // roman = 1st-c. iron helmet (brow ridge, cheek pieces, neck guard); romanCrest = + a centurion's TRANSVERSE crest
+  // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
+  short?: boolean; // knee-length tunic with bare shins + sandals (soldiers, fishermen at work)
+  armor?: 'mail'; // Roman mail shirt (lorica hamata) to the hips, short mail sleeves, belt with a studded strap apron
+  phalerae?: boolean; // centurion's medal discs on a chest harness
+  tassels?: string; // tzitzit at the mantle corners (Numbers 15:38), this colour, with one blue thread
+  tasselLen?: number; // default 70 rig units; Pharisees "make their tassels long" (Matthew 23:5) → ~125
+  tefillin?: boolean; // a small black leather box on the forehead with its strap (Qumran capsules are about 1.5–2 cm)
+  gammadia?: string; // notched (gamma-shaped) bands woven at the mantle corners (Masada / Cave of Letters textiles)
+  priest?: 'high' | 'ordinary'; // Exodus 28: high = ephod, breastpiece of 12 stones, onyx shoulder stones, pomegranates + bells on the hem; ordinary = woven sash
+  tzitz?: boolean; // with head 'turban': the High Priest's gold plate "Holy to the LORD" tied with a blue cord (Exodus 28:36–38) // a conical steel helmet with a nose guard, worn over a mail coif (head: 'headcloth' in mail grey)
   chestCross?: string; // a cross on the surcoat (crusaders), this colour
   chest?: 'panagia' | 'pectoral'; // bishop's round icon medallion (Orthodox) / pectoral cross on a chain (pope, bishops)
   headColor?: string;
@@ -108,6 +118,7 @@ const INK = C.ink;
 const OUT = 8; // outline width
 const HY = -545;
 const HR = 125;
+const MAIL = '#8C9298', MAIL_D = '#4E545A';
 const L1 = 98;
 const L2 = 92;
 // Owner request (2026-11-29): no halos on anyone. Flip to true only if the owner asks for halos again.
@@ -447,7 +458,10 @@ export const Person: React.FC<PersonProps> = ({
   const armR = ikLimited(SR, hands.r, 1, big);
 
   const robeW = (yy: number) => 84 + (135 - 84) * ((yy + 430) / 430);
-  const robePath = `M -84 -432 Q -112 -425 -122 -300 L -138 -8 Q 0 10 138 -8 L 122 -300 Q 112 -425 84 -432 Z`;
+  const robePath = look.short
+    ? `M -84 -432 Q -112 -425 -122 -300 L -132 -122 Q 0 -104 132 -122 L 122 -300 Q 112 -425 84 -432 Z`
+    : `M -84 -432 Q -112 -425 -122 -300 L -138 -8 Q 0 10 138 -8 L 122 -300 Q 112 -425 84 -432 Z`;
+  const hemY = look.short ? -114 : 0;
   const sleeveCol = look.sleeveColor ?? (look.bishop ? look.phelonion ?? C.parchment : look.robe);
 
   // --- pieces ---
@@ -465,6 +479,22 @@ export const Person: React.FC<PersonProps> = ({
               <path d={`M ${sd * 40} -200 L ${sd * 46} ${-30 - lift(k)}`} stroke="#000" strokeOpacity={0.15} strokeWidth={5} />
               <ellipse cx={sd * 52} cy={-10 - lift(k)} rx={40} ry={16} fill={sc} stroke={INK} strokeWidth={6} />
               <path d={`M ${sd * 24} ${-8 - lift(k)} L ${sd * 84} ${-8 - lift(k)}`} stroke="#E8E8EC" strokeWidth={5} />
+            </g>
+          ))}
+        </g>
+      );
+    }
+    if (look.short && !look.kilt) {
+      // bare shins + strapped sandals (caligae for soldiers)
+      return (
+        <g>
+          {[-1, 1].map((sd, k) => (
+            <g key={sd}>
+              <line x1={sd * 40} y1={-130} x2={sd * 46} y2={-16 - lift(k)} stroke={INK} strokeWidth={44} strokeLinecap="round" />
+              <line x1={sd * 40} y1={-130} x2={sd * 46} y2={-16 - lift(k)} stroke={look.skin} strokeWidth={30} strokeLinecap="round" />
+              <line x1={sd * 40 + sd * 8} y1={-128} x2={sd * 48 + sd * 6} y2={-24 - lift(k)} stroke={look.skinShade} strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+              {[0, 1, 2].map((j) => <line key={j} x1={sd * 46 - 15} y1={-26 - j * 13 - lift(k)} x2={sd * 46 + 15} y2={-32 - j * 13 - lift(k)} stroke={col} strokeWidth={5} strokeLinecap="round" />)}
+              <ellipse cx={sd * 52} cy={-6 - lift(k)} rx={32} ry={13} fill={col} stroke={INK} strokeWidth={6} />
             </g>
           ))}
         </g>
@@ -490,6 +520,107 @@ export const Person: React.FC<PersonProps> = ({
         ))}
       </g>
     );
+  };
+
+  // ---- 1st-century Judea costume pieces (Exodus 28; Numbers 15:38; Matthew 23:5; Josephus; added 2026-12-07) ----
+  const judeanKit = () => {
+    const longBeard = look.beard === 'long' || look.beard === 'pointed' || look.beard === 'forked';
+    const out: React.ReactNode[] = [];
+    if (look.priest === 'high') {
+      // the robe (me'il) is all tekhelet blue = look.robe; its hem carries pomegranates of blue, purple, scarlet and gold bells (Ex 28:31–35)
+      const hem = (x: number) => -8 + 18 * (1 - (x / 138) ** 2) * 0.55 + 2;
+      out.push(
+        <g key="hem">
+          {Array.from({length: 11}).map((_, i) => {
+            const x = -120 + i * 24;
+            const y = hem(x);
+            return i % 2 === 0
+              ? <g key={i}><circle cx={x} cy={y + 8} r={8} fill={['#2E4E9A', '#5B2A6E', '#9E1F2A'][(i / 2) % 3]} stroke={INK} strokeWidth={3} /><path d={`M ${x - 4} ${y} l 4 -5 l 4 5`} fill="none" stroke={INK} strokeWidth={2.5} /></g>
+              : <path key={i} d={`M ${x - 7} ${y + 14} Q ${x - 7} ${y} ${x} ${y} Q ${x + 7} ${y} ${x + 7} ${y + 14} Z`} fill={C.gold} stroke={INK} strokeWidth={3} />;
+          })}
+        </g>,
+      );
+      // ephod: gold woven with blue, purple and scarlet (Ex 28:6–8), shoulder pieces with onyx stones, and its woven band
+      out.push(
+        <g key="ephod">
+          <path d="M -104 -420 L -64 -446 L -40 -300 L 40 -300 L 64 -446 L 104 -420 L 112 -236 Q 0 -222 -112 -236 Z" fill={C.gold} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          {['#2E4E9A', '#5B2A6E', '#9E1F2A'].map((c, i) => <path key={c} d={`M ${-108 + i * 3} ${-300 + i * 18} Q 0 ${-290 + i * 18} ${108 - i * 3} ${-300 + i * 18}`} fill="none" stroke={c} strokeWidth={5} opacity={0.9} />)}
+          <path d="M -114 -262 Q 0 -248 114 -262 L 114 -236 Q 0 -222 -114 -236 Z" fill="#E0BE4A" stroke={INK} strokeWidth={5} />
+          {[-1, 1].map((sd) => <g key={sd}><ellipse cx={sd * 82} cy={-432} rx={15} ry={12} fill={C.gold} stroke={INK} strokeWidth={4} /><ellipse cx={sd * 82} cy={-432} rx={9} ry={7} fill="#22302A" /></g>)}
+        </g>,
+      );
+      // breastpiece (hoshen): a square of 12 stones in four rows (Ex 28:15–21), tied to the shoulder stones with gold chains
+      const by = longBeard ? -330 : -392;
+      const stones = ['#B3262A', '#C8B23A', '#2E8A4E', '#2A9A8A', '#2E4EA8', '#E8ECEE', '#D8762A', '#8A6A5A', '#7A3E9A', '#D8C04A', '#1E1E22', '#3E7A3E'];
+      out.push(
+        <g key="hoshen">
+          {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 82} -424 Q ${sd * 70} ${by - 20} ${sd * 44} ${by}`} fill="none" stroke={C.gold} strokeWidth={4} strokeDasharray="5 3" />)}
+          <rect x={-46} y={by} width={92} height={98} rx={5} fill={C.gold} stroke={INK} strokeWidth={5} />
+          {stones.map((c, i) => <rect key={i} x={-36 + (i % 3) * 26} y={by + 8 + Math.floor(i / 3) * 22} width={20} height={17} rx={4} fill={c} stroke={INK} strokeWidth={2.5} />)}
+        </g>,
+      );
+    }
+    if (look.priest === 'ordinary') {
+      // woven sash of fine linen, blue, purple and scarlet (Ex 39:29), its ends hanging down the front
+      out.push(
+        <g key="sash">
+          <path d="M -124 -270 Q 0 -254 124 -270 L 124 -238 Q 0 -222 -124 -238 Z" fill="#3A2E6A" stroke={INK} strokeWidth={5} />
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <path key={i} d={`M ${-118 + i * 25} -266 l 12 26`} stroke={['#9E1F2A', '#2E4E9A', '#C9A227'][i % 3]} strokeWidth={6} />)}
+          <path d="M -42 -244 L -58 -108 L -28 -106 L -20 -244 Z" fill="#3A2E6A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+          {[-226, -196, -166, -136].map((y, i) => <path key={y} d={`M ${-41 + (y + 244) * 0.11} ${y} l 18 2`} stroke={['#9E1F2A', '#2E4E9A', '#C9A227', '#9E1F2A'][i]} strokeWidth={6} />)}
+          <path d="M -58 -108 l -2 12 M -48 -107 l 0 12 M -38 -107 l 1 12 M -30 -106 l 2 12" stroke="#3A2E6A" strokeWidth={3} strokeLinecap="round" />
+        </g>,
+      );
+    }
+    if (look.armor === 'mail') {
+      // military belt (cingulum) with a studded strap apron
+      out.push(
+        <g key="belt">
+          <path d="M -122 -206 Q 0 -192 122 -206 L 122 -184 Q 0 -170 -122 -184 Z" fill="#5A3A22" stroke={INK} strokeWidth={5} />
+          {[-90, -50, 50, 90].map((x) => <rect key={x} x={x - 9} y={-204 + Math.abs(x) * 0.05} width={18} height={16} rx={3} fill="#C9A24A" stroke={INK} strokeWidth={2.5} />)}
+          {[-30, -10, 10, 30].map((x, i) => (
+            <g key={`s${x}`}>
+              <path d={`M ${x - 5} -182 L ${x - 5} -104 L ${x + 5} -104 L ${x + 5} -182 Z`} fill="#4A2E1A" stroke={INK} strokeWidth={2.5} />
+              {[-168, -148, -128].map((yy) => <circle key={yy} cx={x} cy={yy + (i % 2) * 4} r={3.6} fill="#D8B45A" stroke={INK} strokeWidth={1.5} />)}
+              <path d={`M ${x - 6} -106 L ${x + 6} -106 L ${x} -94 Z`} fill="#D8B45A" stroke={INK} strokeWidth={1.5} />
+            </g>
+          ))}
+        </g>,
+      );
+    }
+    if (look.phalerae) {
+      out.push(
+        <g key="phal">
+          <path d="M -86 -420 L -70 -250 M 86 -420 L 70 -250 M -78 -350 L 78 -350 M -74 -290 L 74 -290" stroke="#4A2E1A" strokeWidth={9} fill="none" strokeLinecap="round" />
+          {[[-46, -350], [0, -350], [46, -350], [-24, -290], [24, -290]].map(([x, y], i) => (
+            <g key={i}><circle cx={x} cy={y} r={15} fill={C.gold} stroke={INK} strokeWidth={4} /><circle cx={x - 3} cy={y - 3} r={6} fill="#F4DC8A" opacity={0.8} /></g>
+          ))}
+        </g>,
+      );
+    }
+    if (look.tassels) {
+      // tzitzit: a knotted, wound tassel at each visible mantle corner with one blue (tekhelet) thread
+      const L = look.tasselLen ?? 70;
+      const top = look.short ? hemY - 100 : -170;
+      out.push(
+        <g key="tz">
+          {[-1, 1].map((sd) => {
+            const x = sd * (look.short ? 124 : 132);
+            return (
+              <g key={sd}>
+                <path d={`M ${x} ${top} L ${x + sd * 2} ${top + L * 0.45}`} stroke={INK} strokeWidth={12} strokeLinecap="round" />
+                <path d={`M ${x} ${top} L ${x + sd * 2} ${top + L * 0.45}`} stroke={look.tassels} strokeWidth={7} strokeLinecap="round" />
+                {[0.12, 0.24, 0.36].map((k) => <circle key={k} cx={x + sd * 2 * k} cy={top + L * k} r={5.5} fill={look.tassels} stroke={INK} strokeWidth={2.5} />)}
+                {[-6, -2, 2, 6].map((dx, j) => (
+                  <path key={dx} d={`M ${x + sd * 2} ${top + L * 0.45} Q ${x + dx * 0.6} ${top + L * 0.72} ${x + dx} ${top + L}`} fill="none" stroke={j === 1 ? '#2E4E9A' : look.tassels} strokeWidth={3} strokeLinecap="round" />
+                ))}
+              </g>
+            );
+          })}
+        </g>,
+      );
+    }
+    return out.length ? <g>{out}</g> : null;
   };
 
   const body = () => {
@@ -550,11 +681,34 @@ export const Person: React.FC<PersonProps> = ({
             </g>
           )}
           <path d="M 42 -440 Q 70 -250 52 20 L 200 20 L 200 -440 Z" fill={look.robeShade} opacity={0.9} />
+          {look.armor === 'mail' && (
+            <g>
+              <defs>
+                <pattern id={`${uid}mail`} width={14} height={11} patternUnits="userSpaceOnUse">
+                  <rect width={14} height={11} fill={MAIL} />
+                  <path d="M 1 6 q 6 -7 12 0 M -6 0.5 q 6 -7 12 0 M 8 0.5 q 6 -7 12 0" fill="none" stroke={MAIL_D} strokeWidth={2.4} />
+                </pattern>
+              </defs>
+              <path d="M -210 -460 L 210 -460 L 210 -176 Q 0 -160 -210 -176 Z" fill={`url(#${uid}mail)`} />
+              <path d="M 44 -460 Q 72 -300 60 -170 L 210 -176 L 210 -460 Z" fill="#000" opacity={0.22} />
+              <path d="M -210 -176 Q 0 -160 210 -176" fill="none" stroke={INK} strokeWidth={6} />
+              {/* shoulder doubling (humeralia) */}
+              <path d="M -120 -446 Q -60 -404 -10 -440 L -14 -470 L -120 -470 Z M 120 -446 Q 60 -404 10 -440 L 14 -470 L 120 -470 Z" fill={`url(#${uid}mail)`} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            </g>
+          )}
           {look.himation && (
             <g>
               <path d="M -200 -450 L -30 -450 Q 10 -330 150 -230 L 220 -230 L 220 40 L -200 40 Z" fill={look.himation} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
               <path d="M -40 -440 Q 0 -320 140 -222" fill="none" stroke="#000" strokeOpacity={0.25} strokeWidth={10} />
               <path d="M -110 -300 Q -60 -120 -90 20 M -20 -200 Q 20 -80 0 20 M 80 -200 Q 110 -80 90 20" fill="none" stroke="#000" strokeOpacity={0.2} strokeWidth={6} />
+              {look.gammadia && (
+                // small notched "gamma" bands woven near the mantle's lower corners (Masada, Cave of Letters), mirrored on both sides
+                <g fill={look.gammadia} stroke={INK} strokeWidth={2.5} strokeLinejoin="round" opacity={0.92}>
+                  {[-1, 1].map((sd) => (
+                    <path key={sd} d={`M ${sd * 112} ${hemY - 84} L ${sd * 102} ${hemY - 84} L ${sd * 102} ${hemY - 44} L ${sd * 78} ${hemY - 44} L ${sd * 72} ${hemY - 39} L ${sd * 78} ${hemY - 34} L ${sd * 112} ${hemY - 34} Z`} />
+                  ))}
+                </g>
+              )}
             </g>
           )}
           {/* soft folds */}
@@ -565,6 +719,7 @@ export const Person: React.FC<PersonProps> = ({
           {look.belt && <rect x={-200} y={-262} width={400} height={22} fill={look.belt} stroke={INK} strokeWidth={5} />}
         </g>
         {look.bishop && bishopVestments()}
+        {!back && judeanKit()}
         {look.chestCross && !back && (
           <g>
             <rect x={-18} y={-390} width={36} height={170} fill={look.chestCross} stroke={INK} strokeWidth={5} />
@@ -1067,6 +1222,24 @@ export const Person: React.FC<PersonProps> = ({
             ))}
           </g>
         );
+      case 'turban': {
+        // priestly linen turban wound round the head (Exodus 28:39–40); the High Priest's carries the gold plate (tzitz)
+        const tc = look.headColor ?? '#F4EFE2', ts = look.headShade ?? '#D8D0BC';
+        return (
+          <g>
+            <path d="M -132 -588 Q -150 -690 -70 -726 Q 0 -748 70 -726 Q 150 -690 132 -588 Q 0 -620 -132 -588 Z" fill={tc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 60 -722 Q 146 -688 132 -588 Q 112 -602 92 -606 Q 104 -680 50 -716 Z" fill={ts} />
+            {[-608, -642, -676, -704].map((yy, i) => <path key={yy} d={`M ${-128 + i * 14} ${yy + 10} Q 0 ${yy - 26 + i * 4} ${128 - i * 14} ${yy + 10}`} fill="none" stroke={ts} strokeWidth={5} strokeLinecap="round" />)}
+            {look.tzitz && (
+              <g>
+                <path d="M -126 -598 Q 0 -632 126 -598" fill="none" stroke="#2E4E9A" strokeWidth={6} />
+                <rect x={-40} y={-630} width={80} height={24} rx={4} fill={C.gold} stroke={INK} strokeWidth={4} />
+                <path d="M -28 -618 L 28 -618" stroke="#7A5A1E" strokeWidth={3} strokeDasharray="5 4" />
+              </g>
+            )}
+          </g>
+        );
+      }
       case 'band':
         return <path d="M -130 -590 Q 0 -640 130 -590" fill="none" stroke={look.headBand ?? C.red} strokeWidth={16} />;
       case 'zucchetto': // small round skullcap on the crown (pope: white)
@@ -1248,6 +1421,11 @@ export const Person: React.FC<PersonProps> = ({
         <path d={fore} fill={col} />
         <circle cx={ex} cy={ey} r={we} fill={col} />
         {sleeve !== 'bare' && <path d={cuff} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
+        {sleeve === 'bare' && (look.armor === 'mail' || look.short) && (() => {
+          // short sleeve over the upper arm: mail (soldiers) or the tunic's own sleeve
+          const P: Pt = [S[0] + (ex - S[0]) * 0.42, S[1] + (ey - S[1]) * 0.42];
+          return <path d={seg(S, P, ws + 9, we + 9)} fill={look.armor === 'mail' ? MAIL : look.robe} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
+        })()}
         {/* a held prop is parented to the hand: drawn over the palm, under the wrapping fingers */}
         {held !== undefined && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
         {hand.front}
@@ -1435,6 +1613,40 @@ export const Person: React.FC<PersonProps> = ({
         {extra && extra({l: armL.H, r: armR.H})}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!back && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}
+        {look.tefillin && !back && (
+          // head tefillin: a small black leather box above the hairline, held by a strap round the head
+          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+            <path d={`M ${-HR + 2} ${HY - 52} Q 0 ${HY - 112} ${HR - 2} ${HY - 52}`} fill="none" stroke="#141214" strokeWidth={7} />
+            <rect x={-15} y={HY - 120} width={30} height={28} rx={3} fill="#1A1718" stroke={INK} strokeWidth={4} />
+            <path d="M -9 -652 L 9 -652" stroke="#4A4448" strokeWidth={3} />
+          </g>
+        )}
+        {(look.helm === 'roman' || look.helm === 'romanCrest') && (
+          // 1st-c. Roman iron helmet (Imperial-Gallic type): bowl, brass-trimmed brow ridge, neck-guard flanges, hinged cheek pieces
+          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+            {look.helm === 'romanCrest' && (
+              // centurion: a TRANSVERSE crest (side to side) of red horsehair
+              <g>
+                <path d="M -190 -742 Q -160 -858 0 -868 Q 160 -858 190 -742 Q 100 -766 0 -768 Q -100 -766 -190 -742 Z" fill="#B0262A" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+                {[-150, -100, -50, 0, 50, 100, 150].map((x) => <path key={x} d={`M ${x * 0.85} -770 Q ${x * 0.95} -812 ${x} -${850 - Math.abs(x) * 0.5}`} fill="none" stroke="#7A161A" strokeWidth={4} strokeLinecap="round" />)}
+                <rect x={-14} y={-772} width={28} height={26} fill="#C9A24A" stroke={INK} strokeWidth={4} />
+              </g>
+            )}
+            {[-1, 1].map((sd) => <path key={`ng${sd}`} d={`M ${sd * 118} -612 L ${sd * 176} -596 Q ${sd * 180} -580 ${sd * 166} -574 L ${sd * 120} -586 Z`} fill={MAIL} stroke={INK} strokeWidth={6} strokeLinejoin="round" />)}
+            <path d="M -130 -604 Q -128 -744 0 -756 Q 128 -744 130 -604 Q 0 -632 -130 -604 Z" fill={MAIL} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 30 -752 Q 124 -730 130 -604 L 96 -612 Q 92 -712 22 -744 Z" fill={MAIL_D} opacity={0.55} />
+            <path d="M -70 -726 Q -30 -748 10 -750" fill="none" stroke="#D6DCE0" strokeWidth={6} strokeLinecap="round" />
+            <path d="M -128 -646 Q 0 -680 128 -646" fill="none" stroke="#C9A24A" strokeWidth={9} />
+            <path d="M -132 -616 Q 0 -646 132 -616 L 130 -598 Q 0 -626 -130 -598 Z" fill="#6E747A" stroke={INK} strokeWidth={5} />
+            {look.helm === 'roman' && <circle cx={0} cy={-758} r={11} fill="#C9A24A" stroke={INK} strokeWidth={4} />}
+            {!back && [-1, 1].map((sd) => (
+              <g key={`ck${sd}`}>
+                <path d={`M ${sd * 104} -606 L ${sd * 134} -604 Q ${sd * 136} -520 ${sd * 120} -478 Q ${sd * 104} -474 ${sd * 96} -490 Q ${sd * 92} -560 ${sd * 104} -606 Z`} fill={MAIL} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+                <circle cx={sd * 116} cy={-560} r={4} fill="#C9A24A" />
+              </g>
+            ))}
+          </g>
+        )}
         {look.helm === 'nasal' && (
           <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
             <path d="M -126 -612 Q -120 -740 0 -790 Q 120 -740 126 -612 Q 0 -640 -126 -612 Z" fill="#8E949A" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />

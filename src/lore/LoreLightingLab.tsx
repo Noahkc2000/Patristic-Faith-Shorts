@@ -5,7 +5,7 @@
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Person} from '../characters/Person';
-import {PETER} from '../characters/cast';
+import {LoreStyle, PETER_ICON} from './loreCast';
 import {Column} from '../fx/Architecture';
 import {OliveTree} from '../props/Scenery';
 import {ContactShadow, CastShadow, DustMotes, GodRays, LightGrade, LightRig, LightPresetName, torchFlicker} from '../components/environment/AtmosphericLighting';
@@ -30,11 +30,13 @@ export const LoreLightingLab: React.FC = () => {
   const torch = c.preset === 'torchlight';
   const lampX = 770, lampY = 1560;
   const fl = torchFlicker(t);
-  const person = <Person look={PETER} x={430} y={1600} scale={0.95} t={t} seed={11} expression="neutral" />;
+  const person = <Person look={PETER_ICON} x={430} y={1600} scale={0.95} t={t} seed={11} expression="neutral" />;
   const column = <Column x={830} yBase={1500} h={520} d={70} order="ionic" col={P.stone.lit} light={torch ? 'left' : c.preset === 'goldenHour' ? 'left' : 'right'} />;
   const tree = <OliveTree x={200} y={1420} s={1.1} t={t} seed={3} />;
   return (
     <AbsoluteFill style={{background: '#000'}}>
+      {/* the channel's signature storybook faces (without this wrapper Person falls back to the old big-eyed 'classic' face) */}
+      <LoreStyle>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
         <LightRig preset={c.preset} t={t} lightX={lampX} lightY={lampY} lightHeight={90} foreshorten={0.36}>
           <defs>
@@ -74,6 +76,7 @@ export const LoreLightingLab: React.FC = () => {
           <text x={540} y={370} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={34} fill="#fff" stroke="#000" strokeWidth={6} paintOrder="stroke">{P.name}</text>
         </LightRig>
       </svg>
+      </LoreStyle>
     </AbsoluteFill>
   );
 };

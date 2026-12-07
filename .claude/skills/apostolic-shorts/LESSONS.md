@@ -359,3 +359,9 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - `src/lore/` holds the researched reference (people/attire, architecture, landscapes/plants, 25 scene blueprints, palettes) and
   `src/components/environment/AtmosphericLighting.tsx` the light/shadow/air engine (test comp `LoreLightingLab`). Holy figures keep
   their cast looks; no halos. CastShadow flattens the real drawing onto the ground — pass the same element you draw.
+
+
+## 2026-12-07 — Old big-eyed faces in a test render (owner)
+- Cause: the lore lighting lab rendered `<Person>` without the storybook `CharacterStyleContext` wrapper, so the rig fell back to its retired 'classic' big-eyed face. The styles were never lost — every finished video wraps its scenes (CanonVideo, PrayerVideo, God2Video, ThumbKit).
+- Rule: wrap EVERY scene, test and sheet in `<LoreStyle>` (src/lore/loreCast.tsx) or the video's provider; build holy figures from the finished videos' looks (`PETER_ICON`, `PAUL_ICON`, `THEOTOKOS`, `JOHN_APOSTLE`, `CHRIST`), not older cast.tsx entries.
+- New: the 1st-century cast + Jewish sects research (src/lore/01 §3.6, src/lore/loreCast.tsx, sheet `LoreCastSheet`). No source describes a sect uniform except the Essenes' white — tell groups apart by class, tassels/tefillin, props and staging, and label conventions [C].
