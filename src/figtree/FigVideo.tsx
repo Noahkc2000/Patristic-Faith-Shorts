@@ -3,8 +3,7 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {FPS} from '../theme';
 import {Captions} from '../components/Captions';
 import {CharacterStyleContext} from '../characters/Person';
-import {Label} from '../canon/CanonProps';
-import * as S from './FigScenes';
+import * as S from './FigScenes2';
 import {FIG_TOTAL, ShotProps, T, tlF} from './figTimes';
 
 /* "Why did Jesus kill a fig tree out of season?" — Mark 11:12–25; Jeremiah 7:11; 8:13; Mark 13:2; Josephus, Jewish War 6.
@@ -39,16 +38,7 @@ const CAPTIONS = {
     'By morning', 'from the roots', 'Within 40 years', 'the Temple fell', 'not one stone', 'on another'],
   hide: [] as [string, string][],
 };
-/* Scripture and places on screen (mute viewers): outlined lettering, no boxes, above the caption band. */
-const VERSES: {at: number; until: number; text: string; size?: number; y?: number}[] = [
-  {at: T.spring, until: T.those, text: 'SPRING · PASSOVER WEEK', size: 44, y: 360},
-  {at: T.overturns, until: T.my, text: 'MARK 11:15', size: 50, y: 360},
-  {at: T.my, until: T.a1, text: 'MARK 11:17', size: 50, y: 360},
-  {at: T.temple3, until: T.by, text: 'BABYLON · 586 BC', size: 50, y: 360},
-  {at: T.morning, until: T.within, text: 'MARK 11:20', size: 50, y: 360},
-  {at: T.temple4, until: T.not, text: 'JOSEPHUS · JEWISH WAR 6', size: 40, y: 360},
-  {at: T.not, until: 99, text: 'MARK 13:2', size: 50, y: 360},
-];
+/* Scripture references and places are drawn INSIDE each shot (v2: Screen labels in FigScenes2), above the caption band. */
 
 export const FigVideo: React.FC<{hideCaptions?: boolean}> = ({hideCaptions}) => {
   const frame = useCurrentFrame();
@@ -59,14 +49,7 @@ export const FigVideo: React.FC<{hideCaptions?: boolean}> = ({hideCaptions}) => 
   return (
     <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
       <AbsoluteFill style={{background: '#000'}}>
-        <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-          <Cur t={t} T={T} />
-        </svg>
-        <AbsoluteFill style={{pointerEvents: 'none', background: 'radial-gradient(ellipse 80% 65% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.32) 100%)'}} />
-        <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-          {VERSES.map((v, i) => <Label key={i} x={470} y={v.y ?? 800} text={v.text} t={t} at={v.at} until={v.until} size={v.size ?? 50} col="#F2D27A" />)}
-        </svg>
-        {t >= T.within && t < T.not && <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}><S.Counter t={t} a={T.forty - 0.05} b={T.years + 0.5} /></svg>}
+        <Cur t={t} T={T} />
         {!hideCaptions && <Captions tl={tlF} options={CAPTIONS} top={430} size={112} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />}
         <Audio src={staticFile('figtree/voice.mp3')} />
       </AbsoluteFill>

@@ -45,6 +45,19 @@ export const shakeAt = (t: number, events: [number, number, number][]) => {
   return {dx, dy, dr};
 };
 
+/** the camera as numbers: screen = translate(tx ty) rotate(r) scale(z) translate(−cx −cy) · world (for CSS layers too) */
+export const camParts = (t: number, keys: CamKey[], shake: [number, number, number][] = []) => {
+  const c = camAt(t, keys);
+  const s = shakeAt(t, shake);
+  const rr = Math.abs(((c.r + s.dr) * Math.PI) / 180);
+  const cover = Math.max(Math.cos(rr) + (1920 / 1080) * Math.sin(rr), Math.cos(rr) + (1080 / 1920) * Math.sin(rr));
+  const z = Math.max(c.z, cover * 1.002);
+  const zx = z / cover;
+  const cx = Math.min(1080 - 540 / zx, Math.max(540 / zx, c.x));
+  const cy = Math.min(1920 - 960 / zx, Math.max(960 / zx, c.y));
+  return {tx: 540 + s.dx, ty: 960 + s.dy, r: c.r + s.dr, z, cx, cy, rawX: c.x, rawY: c.y};
+};
+
 export const camTransform = (t: number, keys: CamKey[], shake: [number, number, number][] = []) => {
   const c = camAt(t, keys);
   const s = shakeAt(t, shake);

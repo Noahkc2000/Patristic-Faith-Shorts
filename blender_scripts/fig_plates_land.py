@@ -1,0 +1,345 @@
+"""FIG TREE v2 — the outdoor plates on the Mount of Olives (Bethphage road), all in one real landscape (fig_land.py).
+
+  python3 blender_scripts/fig_plates_land.py --plate road --preview
+  python3 blender_scripts/fig_plates_land.py --plate road              (final)
+
+The fig tree always stands at TREE (same seed → the SAME tree in every shot: leafy, withering, dead with its roots bare).
+Plates
+  road     S3 EWS (+ S6 panel): the road runs ACROSS the frame in front of the tree, Jerusalem across the Kidron behind.
+           DEPTH LAYERS road_L0..L3 (near → far) so a 2D camera pan gives true parallax (near grass races by, the city crawls).
+  hook     S1: low angle up at the tree (two leaf states hook_a / hook_b = wither 0.3 / 0.62; leaves fall in 2D on top).
+  leafy    S5a + S9: the tree in full leaf, Christ looks up into it (MCU).
+  crown    S5b: POV up through the crown into the morning light — leaves, no figs.
+  macro    S4: a shoot tip with its leaves, 60 mm f/2.8; `macro_figs` = only the little early figs (paggim) for the 2D pop.
+  dead     S13: grey overcast morning, the same tree dead from the roots (roots exposed), Jerusalem dim across the valley.
+  olives14 S14: 85 mm from our slope across the Kidron to the Temple (golden-smoky light); the dead fig blurred in front.
+"""
+import json
+import math
+import pathlib
+import random
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fig_kit as fk  # noqa: E402
+import fig_plates as fp  # noqa: E402
+import fig_land as fl  # noqa: E402
+import bpy  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+kit, pt = fk.kit, fk.pt
+OUT = fp.OUT
+TREE = (6.0, 14.0)
+TREE_SEED = 7
+SUN_AZ = -80.0            # morning: the sun in the east = −Y (behind our usual west-looking cameras, a little to the left)
+
+
+def road_pts():
+    return [(x, 11.2 + 0.9 * math.sin(x * 0.05) - 0.012 * (x - 6) ** 2 * 0.1) for x in range(-60, 61, 2)]
+
+
+def on_road(x, y, w=3.4):
+    yr = 11.2 + 0.9 * math.sin(x * 0.05) - 0.0012 * (x - 6) ** 2
+    return abs(y - yr) < w / 2
+
+
+def setup(hdr='qwantani_morning_puresky_4k.hdr', sun_az=SUN_AZ, strength=1.0, haze=('#C6CCD0', 3600.0, 0.75), grassy=1.0, groves=True):
+    kit.init()
+    fp.world(hdr, sun_az, strength)
+    fk.HAZE.update(col=haze[0], d0=40, d1=haze[1], amt=haze[2])
+    land = fl.build(grassy=grassy, groves=groves)
+    # memory (the cloud box has ~14 GB for everything): cap textures at 2K for render — at 1080 × 1920 a 4K ground scan
+    # is never seen at full resolution, and it cuts texture memory ~4× (a road preview hit 10.6 GB with 4K maps)
+    kit.SC.render.use_simplify = True
+    kit.SC.cycles.texture_limit_render = '2048'
+    return land
+
+
+def ground_of(land, x, y):
+    return fk.ground_z(land['near'], x, y)
+
+
+def fig(land, state='leaf', wither=0.0, fall=0.0, roots=0.0, leaf_mult=1.0):
+    z = ground_of(land, *TREE)[0]
+    mats = fk.tree_mats('dead_fig' if state == 'dead' else 'fig')
+    br, lv, tips = fk.tree('fig', (TREE[0], TREE[1], z - 0.05), TREE_SEED, scale=1.15, state=state, wither=wither, fall=fall, roots=roots,
+                           mats=mats, name='fig_hero', leaf_mult=leaf_mult)
+    return br, lv, tips, z
+
+
+def dress(land, seed=5, grass=1.0, flowers=1.0, dry=0.0, road=True, keep_clear=None):
+    """grass, anemones, field stones, terrace walls, shrubs, a few near olives/carobs, the road."""
+    rng = random.Random(seed)
+    clear = lambda x, y: (road and on_road(x, y, 3.0)) or (keep_clear and keep_clear(x, y)) or (math.hypot(x - TREE[0], y - TREE[1]) < 0.9)
+    stoneM = kit.tex_mat('FieldStone', 'rock_boulder_dry', scale=1.2, tint='#E4DACA', tint_amt=0.4)
+    if land['lines']:
+        sp = fk.stone_protos(8, seed, stoneM)
+        for k, L in enumerate(land['lines'][:7]):
+            ch = land['near'][4] if L(0) > 55 else land['near'][3] if L(0) > 22 else land['near'][2]
+            fk.dry_wall(ch, sp, -58, 58, lambda x, L=L: L(x) - 0.05, height=0.9, seed=seed * 7 + k)
+    gp = [fk.proto('grass_medium_01'), fk.proto('grass_medium_02')]
+    gcol = fk.inst_collection('GrassInst', gp)
+    fl_ = [fk.anemone(i, c) for i, c in enumerate(['#C8202A', '#D02A2E', '#B81C26', '#E8C030', '#F2D040', '#EDE6D8'])]
+    fcol = fk.inst_collection('FlowerInst', fl_)
+    dens = [14000, 9000, 9000, 9000, 9000]          # per chunk (near → far)
+    for k, ch in enumerate(land['near']):
+        def gw(x, y, z, nz, k=k):
+            if nz < 0.8 or clear(x, y):
+                return 0.0
+            return grass * (0.5 + 0.5 * fk.noise.noise(fk.V(x * 0.15, y * 0.15, seed)))
+        fk.particles(ch, gcol, int(dens[k] * grass), gw, f'grass{k}', size=2.0 if k < 3 else 2.6, size_rand=0.6, seed=seed + k)
+        if flowers > 0:
+            fk.particles(ch, fcol, int(dens[k] * 0.12 * flowers), lambda x, y, z, nz, gw=gw: gw(x, y, z, nz) * max(0.0, fk.noise.noise(fk.V(x * 0.09, y * 0.09, seed + 5)) + 0.2),
+                         f'flowers{k}', size=1.25, size_rand=0.4, seed=seed + 20 + k)
+    rk = [fk.proto('stone_01'), fk.proto('rock_07'), fk.proto('rock_09')]          # NOT coast_land_rocks_02: 1.3 M faces per copy (blew 10 GB)
+    for k, ch in enumerate(land['near'][:4]):
+        y0 = land['edges'][k]
+        fk.scatter(rk, ch, 40, (-50, 50, y0, land['edges'][k + 1]), seed + 30 + k, scale=(1.0, 4.0) if k < 2 else (2, 6), max_slope=0.3, avoid=clear, sink=0.05, tilt=0.4)
+    sh = [fk.proto(a) for a in ('shrub_01', 'shrub_02', 'shrub_03', 'shrub_04', 'weed_plant_02', 'nettle_plant')]
+    for k, ch in enumerate(land['near'][1:5]):
+        fk.scatter(sh, ch, 24, (-55, 55, land['edges'][k + 1], land['edges'][k + 2]), seed + 40 + k, scale=(0.6, 1.4), max_slope=0.3, avoid=clear, sink=0.02, tilt=0.1)
+    # near olives (each grown from its own seed) and a carob, varied sizes — never in front of the hero tree
+    om, cm = fk.tree_mats('olive'), fk.tree_mats('olive')
+    spots = [(-22, 30, 1.25), (-9, 44, 0.9), (18, 38, 1.1), (34, 26, 1.35), (-38, 18, 1.0), (28, 70, 1.2), (-30, 80, 0.8), (46, 52, 0.95), (-50, 50, 1.3), (8, 95, 1.0)]
+    for i, (x, y, s) in enumerate(spots):
+        if keep_clear and keep_clear(x, y):
+            continue
+        z, _ = ground_of(land, x, y)
+        if z is None:
+            continue
+        kind = 'carob' if i in (3, 7) else 'olive'
+        fk.tree(kind, (x, y, z - 0.1), 300 + i * 13 + seed, scale=s * rng.uniform(0.85, 1.15), mats=om if kind == 'olive' else cm, name=f'olv{i}')
+    for i, (x, y) in enumerate([(-44, 64), (40, 88), (-14, 120)]):
+        z, _ = ground_of(land, x, y)
+        if z is not None:
+            fk.cypress((x, y, z - 0.2), seed * 10 + i, height=rng.uniform(8, 13), width=rng.uniform(1.4, 2.0))
+    if road:
+        pts = [(x, 11.2 + 0.9 * math.sin(x * 0.05) - 0.0012 * (x - 6) ** 2) for x in range(-58, 59, 1)]
+        _road(land, pts)
+
+
+def _road(land, pts):
+    import bmesh
+    m = fl.road_mat()
+    me = bpy.data.meshes.new('road')
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new()
+    rows, acc = [], 0.0
+    for i, p in enumerate(pts):
+        a, b = pts[max(0, i - 1)], pts[min(len(pts) - 1, i + 1)]
+        d = (Vector(b) - Vector(a)).normalized()
+        n = Vector((-d.y, d.x))
+        if i:
+            acc += (Vector(p) - Vector(pts[i - 1])).length
+        row = []
+        for k in range(9):
+            v = k / 8
+            q = Vector(p) + n * (v - 0.5) * 3.6
+            z, _ = ground_of(land, q.x, q.y)
+            row.append((bm.verts.new((q.x, q.y, (z or 0) + 0.025)), (acc / 3.6, v)))
+        rows.append(row)
+    for i in range(len(rows) - 1):
+        for k in range(8):
+            f = bm.faces.new((rows[i][k][0], rows[i][k + 1][0], rows[i + 1][k + 1][0], rows[i + 1][k][0]))
+            for lp, uv in zip(f.loops, (rows[i][k][1], rows[i][k + 1][1], rows[i + 1][k + 1][1], rows[i + 1][k][1])):
+                lp[uvl].uv = uv
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new('road', me)
+    kit.COL.objects.link(o)
+    me.materials.append(m)
+    for p in me.polygons:
+        p.use_smooth = True
+    return o
+
+
+def depth_layers(name, cam, groups):
+    """groups: list (near → far) of object lists. Layer k = group k visible, nearer groups hidden, farther groups held out
+    (alpha 0); the farthest layer is rendered opaque with everything nearer hidden. → <name>_L0.png … _L{n-1}.png"""
+    sc = kit.SC
+    allg = [o for g in groups for o in g]
+    for k, g in enumerate(groups):
+        last = k == len(groups) - 1
+        sc.render.film_transparent = not last
+        for j, gg in enumerate(groups):
+            for o in gg:
+                o.hide_render = j < k
+                o.is_holdout = (j > k) and not last
+        pt.render_still(OUT / f'{name}_L{k}.png', cam)
+        print('LAYER', name, k, flush=True)
+    for o in allg:
+        o.hide_render, o.is_holdout = False, False
+    sc.render.film_transparent = False
+
+
+def classify(cam, edges):
+    """split scene meshes into distance groups by their nearest bounding-box point to the camera."""
+    cpos = cam.matrix_world.translation
+    groups = [[] for _ in range(len(edges) + 1)]
+    for o in kit.SC.objects:
+        if o.type not in ('MESH', 'CURVE') or o.hide_render:
+            continue
+        if o.name.startswith('near'):
+            k = int(o.name[4:]) if o.name[4:].isdigit() else None
+            if k is not None:
+                groups[min(k, len(edges))].append(o)
+                continue
+        bb = [o.matrix_world @ Vector(c) for c in o.bound_box]
+        d = min((p - cpos).length for p in bb)
+        k = sum(1 for e in edges if d > e)
+        groups[k].append(o)
+    return groups
+
+
+def done(name, cam, pts, samples, preview, res=(1080, 1920)):
+    fk.haze_all()
+    kit.SC.render.resolution_x, kit.SC.render.resolution_y = res        # anchors are measured at the plate's real size
+    kit.SC.render.resolution_percentage = 50 if preview else 100
+    fp.anchors(name, cam, pts)
+    return fp.render(name, cam, 24 if preview else samples, preview, res)
+
+
+# ─────────────────────────────── plates ───────────────────────────────
+def plate_road(preview):
+    land = setup()
+    fig(land)
+    dress(land, 5)
+    C, T = (-3.0, -7.5, 2.0), (3.0, 40.0, -1.4)
+    cam = fk.camera('CAM_road', C, T, lens=30, fstop=8.0, focus=(4, 12, 0.5))
+    g = lambda x: (x, 11.2 + 0.9 * math.sin(x * 0.05) - 0.0012 * (x - 6) ** 2 + 0.3, ground_of(land, x, 11.5)[0])
+    # 1440 wide (sensor fit is VERTICAL, so the framing is the same, plus 180 px each side): the near layers slide FASTER
+    # than the frame when the camera tracks the walkers (parallax), so they need picture beyond the frame edges
+    done('road', cam, {'tree': (TREE[0], TREE[1], ground_of(land, *TREE)[0]), 'roadL': g(-14), 'roadM': g(-4), 'roadR': g(4), 'roadC': g(0)}, 96, preview, (1440, 1920))
+    if not preview:
+        # 4 depth slices: near grass (< 6 m), the road + tree band (< 30 m), our slope (< 160 m), valley/Temple/city/hills
+        groups = classify(cam, [6.0, 30.0, 160.0])
+        depth_layers('road', cam, groups)
+
+
+def plate_hook(preview):
+    land = setup()
+    for tag, w, fa in (('hook_a', 0.3, 0.05), ('hook_b', 0.62, 0.22)) if not preview else (('hook', 0.45, 0.12),):
+        for o in [o for o in kit.SC.objects if o.name.startswith('fig_hero')]:
+            bpy.data.objects.remove(o)
+        br, lv, tips, z = fig(land, 'wither', wither=w, fall=fa)
+        if tag in ('hook_a', 'hook'):
+            dress(land, 6)
+        C, T = (TREE[0] + 2.2, TREE[1] - 5.2, 0.55), (TREE[0] - 0.4, TREE[1] + 0.6, 3.3)
+        cam = fk.camera('CAM_hook', C, T, lens=24, fstop=5.6, focus=(TREE[0], TREE[1], 1.8))
+        done(tag, cam, {'tree': (TREE[0], TREE[1], z), 'christ': (TREE[0] + 1.9, TREE[1] - 2.0, ground_of(land, TREE[0] + 1.9, TREE[1] - 2.0)[0])}, 96, preview)
+
+
+def plate_leafy(preview):
+    land = setup()
+    br, lv, tips, z = fig(land, 'leaf')
+    dress(land, 7)
+    C, T = (TREE[0] + 3.0, TREE[1] - 4.6, 1.55), (TREE[0] - 0.5, TREE[1] + 0.4, 2.6)
+    cam = fk.camera('CAM_leafy', C, T, lens=35, fstop=4.0, focus=(TREE[0], TREE[1], 2.0))
+    done('leafy', cam, {'tree': (TREE[0], TREE[1], z), 'christ': (TREE[0] + 1.5, TREE[1] - 2.3, ground_of(land, TREE[0] + 1.5, TREE[1] - 2.3)[0])}, 96, preview)
+
+
+def plate_crown(preview):
+    land = setup(groves=False)
+    br, lv, tips, z = fig(land, 'leaf', leaf_mult=1.15)
+    C, T = (TREE[0] + 0.3, TREE[1] - 0.7, z + 1.35), (TREE[0] - 0.2, TREE[1] - 1.8, z + 8.0)
+    cam = fk.camera('CAM_crown', C, T, lens=20, fstop=5.6, focus=(TREE[0], TREE[1] - 0.6, z + 3.5))
+    done('crown', cam, {}, 96, preview)
+
+
+def plate_macro(preview):
+    land = setup(groves=False)
+    br, lv, tips, z = fig(land, 'leaf')
+    # pick a shoot tip on the camera side (−Y), about 2–2.6 m up
+    cand = sorted([tp for tp in tips if 1.8 < (tp[0].z - z) < 2.8], key=lambda tp: tp[0].y)
+    tip = cand[0] if cand else tips[0]
+    P, D = tip[0], tip[1]
+    # the early figs (paggim): small green pear-shaped fruit in the leaf axils along the last shoot
+    figs = []
+    fm = bpy.data.materials.new('Paggim')
+    fm.use_nodes = True
+    b = fm.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = pt.hex_lin('#7E9A3A')
+    b.inputs['Roughness'].default_value = 0.5
+    b.inputs['Subsurface Weight'].default_value = 0.08
+    rng = random.Random(4)
+    me = None
+    import bmesh
+    for k in range(7):
+        q = P - D * (0.06 + k * 0.07) + Vector((rng.uniform(-0.04, 0.04), rng.uniform(-0.04, 0.04), rng.uniform(-0.02, 0.03)))
+        bm = bmesh.new()
+        prof = [(0.0, 0.0), (0.009, 0.004), (0.016, 0.014), (0.018, 0.026), (0.014, 0.036), (0.006, 0.043), (0.0, 0.046)]
+        verts = []
+        for i, (r, h) in enumerate(prof):
+            ring = []
+            for j in range(16):
+                a = j / 16 * 6.283
+                ring.append(bm.verts.new((r * math.cos(a), r * math.sin(a), -h)))
+            verts.append(ring)
+        for i in range(len(verts) - 1):
+            for j in range(16):
+                bm.faces.new((verts[i][j], verts[i][(j + 1) % 16], verts[i + 1][(j + 1) % 16], verts[i + 1][j]))
+        m2 = bpy.data.meshes.new(f'paggim{k}')
+        bm.to_mesh(m2)
+        bm.free()
+        for pp in m2.polygons:
+            pp.use_smooth = True
+        o = bpy.data.objects.new(f'paggim{k}', m2)
+        kit.COL.objects.link(o)
+        m2.materials.append(fm)
+        o.location = q
+        o.rotation_euler = (rng.uniform(-0.5, 0.5), rng.uniform(-0.5, 0.5), rng.uniform(0, 6.28))
+        s = rng.uniform(0.9, 1.25)
+        o.scale = (s, s, s)
+        figs.append(o)
+    C = P + Vector((0.25, -0.55, 0.06))
+    cam = fk.camera('CAM_macro', C, P - D * 0.2, lens=60, fstop=2.8, focus=P - D * 0.2)
+    pts = {f'fig{k}': tuple(o.location) for k, o in enumerate(figs)}
+    for o in figs:
+        o.hide_render = True
+    done('macro', cam, pts, 128, preview)
+    if not preview:
+        # only the figs, everything else held out (alpha) → popped one by one in Remotion on "little early figs"
+        for o in kit.SC.objects:
+            if o.type in ('MESH', 'CURVE') and not o.name.startswith('paggim'):
+                o.is_holdout = True
+        for o in figs:
+            o.hide_render = False
+        kit.SC.render.film_transparent = True
+        pt.render_still(OUT / 'macro_figs.png', cam)
+
+
+def plate_dead(preview):
+    land = setup('kloofendal_overcast_puresky_4k.hdr', SUN_AZ, 0.9, haze=('#9AA2A8', 2200.0, 0.85), grassy=0.75)
+    br, lv, tips, z = fig(land, 'dead', roots=1.0, leaf_mult=1.0)
+    dress(land, 8, grass=0.8, flowers=0.35)
+    C, T = (TREE[0] - 5.5, TREE[1] - 8.5, 1.7), (TREE[0] + 1.5, TREE[1] + 10.0, 0.2)
+    cam = fk.camera('CAM_dead', C, T, lens=30, fstop=5.6, focus=(TREE[0], TREE[1], 1.0))
+    g = lambda x, y: (x, y, ground_of(land, x, y)[0])
+    done('dead', cam, {'tree': (TREE[0], TREE[1], z), 'christ': g(TREE[0] - 4.0, 11.2), 'peter': g(TREE[0] - 1.6, 11.6),
+                       'andrew': g(TREE[0] + 2.4, 11.0), 'john': g(TREE[0] + 4.0, 10.6)}, 96, preview)
+
+
+def plate_olives14(preview):
+    land = setup('industrial_sunset_02_puresky_4k.hdr', 200.0, 0.8, haze=('#B88A64', 2600.0, 0.6), grassy=0.9)
+    zt = fl.TZ
+    C = (-30.0, 134.0, ground_of(land, -30, 134)[0] + 1.8)
+    T = (fl.TX, fl.TY + 20, zt + 18)
+    d = (Vector(T) - Vector(C)).xy.normalized()
+    fx, fy = C[0] + d.x * 6.0 - d.y * 0.55, C[1] + d.y * 6.0 + d.x * 0.55        # 6 m in front, at the left edge of frame
+    fk.tree('fig', (fx, fy, ground_of(land, fx, fy)[0]), TREE_SEED, scale=1.15, state='dead', roots=0.7, mats=fk.tree_mats('dead_fig'), name='fig_dead14')
+    dress(land, 9, grass=0.9, flowers=0.5, road=False)
+    cam = fk.camera('CAM_olives14', C, T, lens=85, fstop=4.0, focus=T)
+    done('olives14', cam, {'temple': (fl.TX, fl.TY + 10, zt), 'sanctuary_top': (fl.TX, fl.TY + 8, zt + 58), 'porch': (fl.TX, fl.TY, zt + 30)}, 96, preview)
+    if not preview:
+        # the same view WITHOUT the sanctuary: the collapse sequence (fig_temple_fall.py) is laid over it
+        for o in kit.SC.objects:
+            if o.get('sanct'):
+                o.hide_render = True
+        pt.render_still(OUT / 'olives14_bg.png', cam)
+
+
+PLATES = {'road': plate_road, 'hook': plate_hook, 'leafy': plate_leafy, 'crown': plate_crown, 'macro': plate_macro,
+          'dead': plate_dead, 'olives14': plate_olives14}
+
+if __name__ == '__main__':
+    PLATES[kit.arg('--plate', 'road')](kit.flag('--preview'))

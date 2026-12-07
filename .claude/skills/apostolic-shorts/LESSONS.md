@@ -370,3 +370,15 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - New core modules: `src/engine/FacialActingController.tsx` (`ActingPerson`, `actingAt`, 12 presets + reverence guard, automatic 4-frame anticipation before each cue word, tears/sweat/flush/furrow micro-details) and `src/engine/PhysicsEngine.ts` (gravity + squash, bounce/restitution, Gerstner sea + buoyancy pitch, flight/wings/wind/cloth, biped + quadruped gaits, heavy objects, thermal particles, impact shake). Rule block at the top of CLAUDE.md.
 - They drive the SAME `<Person>` rig (new optional props `faceParams`, `faceExtras`, `headOffset`) — character looks never change.
 - QA: `npx remotion still EngineTest out/engine_test.png --frame=12` (frame 0 can catch a natural blink — check two frames before judging eyes). Squints come from the LOWER lid (`lid[2]`) in the storybook face: keep it ≤ 0.05 unless you want smiling eyes.
+
+## 2026-12-07 — Fig tree v2: REAL places + REAL physics (owner review of v1) → `references/REALISM_STANDARD.md`
+- v1 failures the owner named: an undetailed temple with nothing behind it (0:25), backgrounds that did not say where we were,
+  grass that did not stream past a moving camera, walkers rocking side to side, a cartoon burning temple, a cartoon wall at the
+  end, Christ's hair long on one side, a table "flip" where Christ didn't look angry or flip anything and objects passed through
+  each other, flat colour, copy-pasted trees.
+- Fixes (now the standard): Blender plates for every place, characters on measured ground (`groundScale`), Bullet rigid bodies
+  for the table/coins/wall/Temple in the plate's camera, depth-slice parallax for tracking shots (plates 1440 wide), planted
+  walk at a real 1.3 m/s, `righteousAnger` + holy on Christ with His hands on the simulated table edge, even centre-parted hair,
+  scan textures + per-shot grade, 5+ tree prototypes with varied scale.
+- Cloud-box limits learned: 14.3 GB memory for everything — one heavy land plate at a time; convert grove curves to meshes;
+  no 1.3 M-face scans in scatters; textures capped at 2K. Use `AFA_SEQ=1` (fewer bounces) + persistent data for sequences.

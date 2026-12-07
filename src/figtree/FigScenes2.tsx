@@ -1,0 +1,559 @@
+/* FIG TREE v2 — every shot is a REAL place: a Blender plate (photoreal Cycles render, Poly Haven scans, HDRI sky) with the
+   2D cast standing ON its measured ground (anchors + perspective ground scale), real rigid-body sequences (the table flip,
+   the wall and the Temple collapsing) and 2D effects on top. Owner, 2026-12-07: "always make the background accurate in each
+   scene … detailed and filled in", "physics of the camera moving past objects", "realistic walking", "temples look good",
+   "Jesus doesn't even look angry … objects falling through each other", "fix Jesus's hair".
+   Colour script: spring morning (Bethany road) → lamplit parchment (Mark) → bright limestone (Temple) → lamplit scroll
+   (Jeremiah) → red night (586 BC) → grey dawn (the dead tree) → sunset smoke (AD 70). */
+import React from 'react';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
+import {CamKey} from '../components/Cam';
+import {Look} from '../characters/Person';
+import {CHRIST} from '../characters/cast';
+import {ActingPerson} from '../engine/FacialActingController';
+import {Cue} from '../engine/FacialActingController';
+import {flight, wingFlap, thermalParticles, flameFlicker, rand, randRange} from '../engine/PhysicsEngine';
+import {ANDREW, JOHN_APOSTLE, PETER_ICON, HERODIAN, SAMARITAN, LEVITE, GALILEAN_WOMAN, PHARISEE, FISHERMAN, TEMPLE_PRIEST} from '../lore/loreCast';
+import {Smoke, Embers} from '../fx/Weather';
+import {Label} from '../canon/CanonProps';
+import {christLip, ShotProps} from './figTimes';
+import {Art, Grade, Panel, Plate, Quad, Screen, Seq, Stage, anchors, groundScale, personAt} from './FigStage';
+import S7TRACK from '../../public/figtree/s7/s7_track.json';
+
+const p01 = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+const eio = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
+const eo = (k: number) => 1 - Math.pow(1 - k, 3);
+const lin = (a: number, b: number, k: number) => a + (b - a) * k;
+const FPS = 30;
+/** a short impact shake (CLAUDE.md: 3–6 px decaying over 5 frames) in Cam's [start, amp, duration] form */
+const hit = (at: number, amp = 5): [number, number, number] => [at, amp, 5 / FPS];
+
+/* ---------------- the cast ---------------- */
+const CHANGER: Look = {...SAMARITAN, robe: '#4E5E7A', robeShade: '#3A475E', sleeveColor: '#4E5E7A', himation: '#B89A6A', stripes: '#2A3448',
+  headColor: '#7A5A3A', headShade: '#5E4428', gammadia: undefined, tassels: undefined, beard: 'short', beardColor: '#3A2A1E',
+  face: {eyeShape: 'round', eyeGap: 50, nose: 'button', stache: 'thin', brow: 1.0}};
+const CHANGER2: Look = {...HERODIAN, robe: '#8A6A3E', robeShade: '#6E5230', sleeveColor: '#8A6A3E', himation: '#5A3A2A', beard: 'medium', beardColor: '#1E1610',
+  face: {eyeShape: 'almond', eyeGap: 44, nose: 'long', stache: 'full', brow: 1.05, lines: true}};
+const DOVE_SELLER: Look = {...FISHERMAN, short: false, sleeves: 'normal', robe: '#A8905E', robeShade: '#8A7448', sleeveColor: '#A8905E',
+  face: {eyeShape: 'deep', eyeGap: 46, nose: 'hook', stache: 'droop', brow: 1.1, lines: true}};
+const CROWD: Look[] = [LEVITE, GALILEAN_WOMAN, PHARISEE, SAMARITAN, FISHERMAN, HERODIAN, GALILEAN_WOMAN, LEVITE, TEMPLE_PRIEST];
+
+type CP = {t: number; x: number; y: number; s: number; acting?: Cue[]; pose?: any; poses?: [number, any][]; lookX?: number; lookY?: number; pitch?: number; turn?: number;
+  flip?: boolean; hands?: {l: [number, number]; r: [number, number]}; hs?: any; viseme?: string; walking?: boolean; walkSpeed?: number; layer?: 'all' | 'body' | 'arms'; aim?: [number, number]};
+/** Christ: ALWAYS holy (reverence guard: zeal, never a snarl); mouth moves only on His own quoted words */
+const Christ: React.FC<CP> = ({t, x, y, s, acting = [[-1, 'calm']], pose, poses, lookX, lookY, pitch = 0, turn = 0, flip, hands, hs, viseme = 'X', walking, walkSpeed, layer, aim}) => (
+  <ActingPerson look={CHRIST} t={t} x={x} y={y} scale={s} seed={61} holy acting={acting} autoPose={!pose && !poses && !hands} pose={pose} poses={poses}
+    lookX={lookX} lookY={lookY} pitch={pitch} turn={turn} flip={flip} hands={hands} handShape={hs} viseme={viseme} walking={walking} walkSpeed={walkSpeed} layer={layer} aim={aim} />
+);
+const P: React.FC<CP & {look: Look; seed: number; holy?: boolean}> = ({look, seed, holy, acting = [[-1, 'neutral']], ...p}) => (
+  <ActingPerson look={look} t={p.t} x={p.x} y={p.y} scale={p.s} seed={seed} holy={holy} acting={acting} autoPose={!p.pose && !p.poses && !p.hands}
+    pose={p.pose} poses={p.poses} lookX={p.lookX} lookY={p.lookY} pitch={p.pitch} turn={p.turn} flip={p.flip} hands={p.hands} handShape={p.hs}
+    walking={p.walking} walkSpeed={p.walkSpeed} layer={p.layer} aim={p.aim} />
+);
+/** a person standing on a plate's ground at screen point (x, y): scale from the measured perspective (never guessed) */
+const onGround = (plate: string, x: number, y: number, h = 1.72) => ({x, y, s: groundScale(plate, y, h)});
+
+/* ---------------- doves: real flight (banking into turns, fast downstroke / slow upstroke) ---------------- */
+const DoveR: React.FC<{x: number; y: number; s: number; heading: number; bank: number; t: number; seed: number}> = ({x, y, s, heading, bank, t, seed}) => {
+  const f = wingFlap(t, {hz: 7.5, amp: 60, seed});
+  const dir = Math.cos((heading * Math.PI) / 180) >= 0 ? 1 : -1;
+  const tilt = Math.max(-35, Math.min(35, heading * (dir > 0 ? 1 : 0) + (dir < 0 ? heading - 180 * Math.sign(heading || 1) : 0)));
+  const w = f.wing;
+  return (
+    <g transform={`translate(${x} ${y + f.bodyDy * s * 0.4}) rotate(${tilt * 0.5 + bank * 0.15}) scale(${s * dir} ${s})`}>
+      <path d={`M -4 0 Q -26 ${-w * 0.55} -44 ${-w * 0.8} Q -20 ${-w * 0.2} -4 4 Z`} fill="#D9D6CF" stroke="#4A4640" strokeWidth={2} />
+      <ellipse cx={0} cy={2} rx={22} ry={9} fill="#ECEAE4" stroke="#4A4640" strokeWidth={2} />
+      <circle cx={19} cy={-3} r={6.5} fill="#ECEAE4" stroke="#4A4640" strokeWidth={2} />
+      <path d="M 25 -3 L 31 -1 L 25 0 Z" fill="#C7A07A" />
+      <circle cx={21} cy={-4} r={1.4} fill="#1B1611" />
+      <path d="M -20 2 L -34 -2 L -34 8 Z" fill="#D9D6CF" stroke="#4A4640" strokeWidth={2} />
+      <path d={`M 2 0 Q -14 ${-w * 0.7} -30 ${-w}`} fill="none" stroke="#4A4640" strokeWidth={2} opacity={0.6} />
+    </g>
+  );
+};
+/** a flock bursting out of a basket at (x, y) at time t0: each dove climbs and curves away on its own seeded path */
+const DoveBurst: React.FC<{t: number; t0: number; x: number; y: number; n?: number; s?: number; seed?: string}> = ({t, t0, x, y, n = 6, s = 1, seed = 'db'}) => {
+  if (t < t0) return null;
+  return (
+    <g>
+      {Array.from({length: n}).map((_, i) => {
+        const vx = randRange(`${seed}${i}vx`, -1, 1) * 420 * s, up = randRange(`${seed}${i}up`, 520, 820) * s, curl = randRange(`${seed}${i}c`, -1, 1) * 240 * s;
+        const d = randRange(`${seed}${i}d`, 0, 0.18);
+        const path = (tt: number): [number, number] => {
+          const u = Math.max(0, tt - t0 - d);
+          return [x + vx * u + curl * u * u, y - up * u + 120 * s * u * u * (1 - Math.min(1, u))];
+        };
+        if (t < t0 + d) return null;
+        const fl = flight(path, t);
+        return <DoveR key={i} x={fl.x} y={fl.y} s={s * randRange(`${seed}${i}s`, 0.85, 1.1)} heading={fl.heading} bank={fl.bank} t={t} seed={i} />;
+      })}
+    </g>
+  );
+};
+
+/* ---------------- fire light, smoke and embers over a plate (motivated by the fire in the render) ---------------- */
+const FireLight: React.FC<{t: number; x: number; y: number; r: number; o?: number; seed?: string}> = ({t, x, y, r, o = 0.5, seed = 'fl'}) => {
+  const f = flameFlicker(t, seed, 1.2);
+  return <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'screen', opacity: o * f.bright,
+    background: `radial-gradient(circle ${r * f.sy}px at ${x}px ${y}px, rgba(255,150,60,0.55), rgba(255,90,20,0.18) 55%, rgba(0,0,0,0) 100%)`}} />;
+};
+const SmokeColumn: React.FC<{t: number; x: number; y: number; n?: number; o?: number; size?: number; wind?: number; seed: string; col?: string}> = ({t, x, y, n = 14, o = 0.55, size = 40, wind = 0.6, seed, col = '#2A2420'}) => (
+  <g>
+    {thermalParticles({seed, t, x, y, count: n, life: 4.5, rise: 160, curl: 60, spread: 60, grow: 4, size, wind}).map((p, i) =>
+      <circle key={i} cx={p.x} cy={p.y} r={p.r} fill={col} opacity={p.alpha * o} style={{filter: `blur(${Math.round(p.r * 0.35)}px)`}} />)}
+  </g>
+);
+
+/* =============================== S1 HOOK "Jesus killed a tree for having no fruit." =============================== */
+/* low angle in the real tree's shade; the leaves are ALREADY curling and the tree withers further on "killed" (two renders of
+   the same tree, wither 0.30 → 0.62, blended over 0.45 s = a time-lapse, not a crossfade between shots). Christ reaches up. */
+export const S1: React.FC<ShotProps> = ({t, T}) => {
+  const c = personAt('hook_a', 'christ', 1.78);
+  const w = eio(p01(t, T.killed - 0.05, T.killed + 0.4));
+  const keys: CamKey[] = [{t: 0, x: 560, y: 1000, z: 1.06}, {t: 1.15, x: 540, y: 980, z: 1.1, ease: 'sine'}, {t: 1.45, x: 470, y: 900, z: 1.26, ease: 'expo'}, {t: T.mark1, x: 460, y: 890, z: 1.3, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys} shake={[hit(T.killed, 4)]}>
+      <Plate src="hook_a" />
+      <Plate src="hook_b" opacity={w} />
+      <Art>
+        <Christ t={t} x={c.x} y={c.y} s={c.s} pose="reach" flip turn={0.6} lookX={0.9} lookY={-0.7} pitch={-0.35}
+          acting={[[-1, 'calm'], [T.killed, 'conviction'], [T.fruit1, 'humility']]} />
+      </Art>
+      <Grade sat={1.08} con={1.06} vig={0.3} />
+    </Stage>
+  );
+};
+
+/* =============================== S2 "Mark admits it wasn't even fig season." (the words ON the real parchment) =============================== */
+const MARK = ['Seeing in the distance a fig tree in leaf,', 'he went to see if he could find anything', 'on it. When he came to it, he found', 'nothing but leaves,', 'for it was not the season for figs.'];
+const PageText: React.FC<{title: string; lines: string[]; hl: number[]; key0: number[]; size?: number; top?: number; gap?: number}> = ({title, lines, hl, key0, size = 25, top = 70, gap = 1.55}) => (
+  <div style={{position: 'absolute', inset: 0, padding: '0 38px', fontFamily: "'EB Garamond', serif", color: '#2B1B0E'}}>
+    <div style={{position: 'absolute', top: top - 44, left: 38, fontFamily: "'Cinzel', serif", fontWeight: 700, fontSize: size * 0.8, color: '#7A1E14', letterSpacing: 2}}>{title}</div>
+    {lines.map((ln, i) => {
+      const k = key0.indexOf(i);
+      const h = k >= 0 ? hl[k] : 0;
+      return (
+        <div key={i} style={{position: 'absolute', top: top + i * size * gap, left: 38, right: 30, fontSize: size, fontStyle: 'italic', lineHeight: 1.1,
+          color: h > 0.5 ? '#8E1F14' : '#2B1B0E', opacity: 0.92}}>
+          {ln}
+          {k >= 0 && <div style={{position: 'absolute', left: 0, top: size * 1.16, height: 3, width: `${h * 100}%`, background: '#8E1F14', borderRadius: 2, opacity: 0.85}} />}
+        </div>
+      );
+    })}
+  </div>
+);
+export const S2: React.FC<ShotProps> = ({t, T}) => {
+  const hl = eio(p01(t, T.admits + 0.25, T.season + 0.4));
+  const keys: CamKey[] = [{t: T.mark1, x: 540, y: 960, z: 1.04}, {t: T.season - 0.3, x: 560, y: 1010, z: 1.12, ease: 'sine'}, {t: T.season + 0.1, x: 580, y: 1080, z: 1.26, ease: 'expo'}, {t: T.but1, x: 584, y: 1086, z: 1.28, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="desk" />
+      <Quad plate="desk" w={460} h={620}><PageText title="MARK 11:13" lines={MARK} hl={[hl, hl]} key0={[3, 4]} /></Quad>
+      <Grade sat={1.05} con={1.05} warm={0.04} vig={0.42} />
+    </Stage>
+  );
+};
+
+/* =============================== S3 EWS "But it was spring, and the tree was in full leaf." (walking, real parallax) =============================== */
+/* Four depth slices of ONE render (near grass < 6 m · the road band < 30 m · our slope < 160 m · valley, Temple, hills).
+   The camera tracks the walkers: near grass streams past FASTER than the frame, the far hills barely move (depth ∝ 1/distance
+   — the "grass past a car window" physics). Walk = planted feet at 1.3 m/s; the figures move exactly at that speed. */
+const ROAD_DEPTH = [2.0, 1.0, 0.5, 0.12];
+export const S3: React.FC<ShotProps> = ({t, T}) => {
+  const A = anchors.road ?? {};
+  const roadY = (x: number) => {
+    const L = A.roadM, R = A.roadR;
+    if (!L || !R) return 1125;
+    return lin(L.y, R.y, (x - L.x) / (R.x - L.x));
+  };
+  const s0 = groundScale('road', roadY(300), 1.76);
+  const mps = 1.3, speed = (mps * 740) / 1.76;                       // rig units per second for 1.3 m/s
+  const x0 = (A.roadM?.x ?? 250) - 40;
+  const lead = (tt: number) => x0 + Math.max(0, tt - T.but1) * speed * s0;
+  const camX = (tt: number) => lead(tt) + 60;
+  const keys: CamKey[] = [{t: T.but1, x: camX(T.but1), y: roadY(lead(T.but1)) - 70, z: 1.42}, {t: T.full1, x: camX(T.full1), y: roadY(lead(T.full1)) - 80, z: 1.38, ease: 'sine'},
+    {t: T.those, x: camX(T.those), y: roadY(lead(T.those)) - 90, z: 1.36, ease: 'sine'}];
+  const walkers: [Look, number, number, number][] = [[JOHN_APOSTLE, 13, -150, -6], [ANDREW, 23, -100, -2], [PETER_ICON, 33, -52, 3]];
+  return (
+    <Stage t={t} keys={keys}>
+      {[3, 2, 1].map((k) => <Plate key={k} src={`road_L${k}`} depth={ROAD_DEPTH[k]} w={1440} x={-180} />)}
+      <Art>
+        {walkers.map(([lk, sd, dx, dy]) => {
+          const x = lead(t) + dx * s0 * 3.2, y = roadY(x) + dy;
+          return <P key={sd} look={lk} seed={sd} t={t} x={x} y={y} s={groundScale('road', y, 1.72)} walking walkSpeed={speed} turn={0.35} lookX={0.5} acting={[[-1, 'calm']]} />;
+        })}
+        {(() => { const x = lead(t) + 20, y = roadY(x) + 6; return <Christ t={t} x={x} y={y} s={groundScale('road', y, 1.78)} walking walkSpeed={speed} turn={0.4} lookX={0.7} lookY={-0.25} acting={[[-1, 'calm']]} />; })()}
+      </Art>
+      <Plate src="road_L0" depth={ROAD_DEPTH[0]} w={1440} x={-180} />
+      <Grade sat={1.1} con={1.05} vig={0.26} />
+      <Screen><Label x={470} y={360} text="SPRING · PASSOVER WEEK" t={t} at={T.spring} until={T.those} size={44} col="#F2D27A" /></Screen>
+    </Stage>
+  );
+};
+
+/* =============================== S4 macro "Those leaves come with little early figs." (paggim pop in the leaf bases) =============================== */
+export const S4: React.FC<ShotProps> = ({t, T}) => {
+  const A = anchors.macro ?? {};
+  const figs = Object.keys(A).filter((k) => k.startsWith('fig')).sort();
+  const keys: CamKey[] = [{t: T.those, x: 540, y: 960, z: 1.05}, {t: T.little, x: 560, y: 980, z: 1.1, ease: 'sine'}, {t: T.figs1 + 0.15, x: 580, y: 1000, z: 1.24, ease: 'expo'}, {t: T.this, x: 584, y: 1004, z: 1.26, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="macro" />
+      {figs.map((k, i) => {
+        const a = A[k];
+        const at = lin(T.little - 0.05, T.figs1 + 0.1, i / Math.max(1, figs.length - 1));
+        const u = p01(t, at, at + 0.22);
+        if (u <= 0) return null;
+        // the fig swells into view from its own spot (a spring: quick overshoot of the reveal radius, then settles)
+        const r = 70 * (u >= 1 ? 1 : eo(u) * (1 + 0.25 * Math.sin(u * Math.PI) * (1 - u)));
+        return <Plate key={k} src="macro_figs" style={{clipPath: `circle(${Math.max(1, r)}px at ${a.x}px ${a.y}px)`}} />;
+      })}
+      <Grade sat={1.12} con={1.05} vig={0.3} />
+    </Stage>
+  );
+};
+
+/* =============================== S5a "This tree was all leaves…" (He looks up into the leaves) =============================== */
+export const S5a: React.FC<ShotProps> = ({t, T}) => {
+  const c = personAt('leafy', 'christ', 1.78);
+  const keys: CamKey[] = [{t: T.this, x: 560, y: 1000, z: 1.12}, {t: T.nothing, x: 540, y: 950, z: 1.2, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="leafy" />
+      <Art>
+        <Christ t={t} x={c.x} y={c.y} s={c.s} turn={-0.35} lookX={-0.6} lookY={-1} pitch={-0.55} acting={[[-1, 'calm'], [T.all, 'conviction', 0.6]]} />
+      </Art>
+      <Grade sat={1.1} con={1.05} vig={0.28} />
+    </Stage>
+  );
+};
+
+/* =============================== S5b POV up into the crown: "…and nothing to eat." =============================== */
+export const S5b: React.FC<ShotProps> = ({t, T}) => {
+  const keys: CamKey[] = [{t: T.nothing - 0.2, x: 540, y: 960, z: 1.12, r: -3}, {t: T.then, x: 540, y: 900, z: 1.22, r: 2, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="crown" />
+      <Grade sat={1.08} con={1.06} vig={0.3} />
+    </Stage>
+  );
+};
+
+/* =============================== S6 THE SPLIT: "Then Mark does something strange. He cuts the story in half." =============================== */
+const TreePanel: React.FC<{t: number}> = ({t}) => {
+  const c = personAt('leafy', 'christ', 1.78);
+  return (
+    <Stage t={t} keys={[{t: 0, x: 540, y: 960, z: 1}]}>
+      <Plate src="leafy" />
+      <Art><Christ t={t} x={c.x} y={c.y} s={c.s} turn={-0.35} lookX={-0.6} lookY={-1} pitch={-0.5} acting={[[-1, 'calm']]} /></Art>
+    </Stage>
+  );
+};
+const CourtCrowd: React.FC<{t: number; n?: number; busy?: boolean}> = ({t, n = 12, busy = true}) => {
+  const spots = Array.from({length: n}).map((_, i) => {
+    const y = lin(1300, 1640, rand(`cc${i}y`) ** 0.8);
+    const x = lin(-40, 1120, rand(`cc${i}x`));
+    return {x, y, i};
+  }).sort((a, b) => a.y - b.y);
+  return (
+    <g>
+      {spots.map(({x, y, i}) => {
+        const s = groundScale('courtwide', y, 1.7);
+        const walking = i % 3 === 0;
+        const dir = i % 2 ? 1 : -1;
+        const sp = 1.1 * 740 / 1.7;
+        const xx = walking ? x + dir * (t % 30) * sp * s : x;
+        return <P key={i} look={CROWD[i % CROWD.length]} seed={100 + i} t={t} x={xx} y={y} s={s} walking={walking} walkSpeed={sp} flip={dir < 0 && walking}
+          turn={walking ? 0.35 : (i % 2 ? 0.3 : -0.3)} pose={busy && !walking && i % 4 === 1 ? 'explain' : undefined} lookX={i % 2 ? 0.5 : -0.5} acting={[[-1, 'neutral']]} />;
+      })}
+    </g>
+  );
+};
+const TemplePanel: React.FC<{t: number; n?: number}> = ({t, n}) => (
+  <Stage t={t} keys={[{t: 0, x: 540, y: 960, z: 1}]}>
+    <Plate src="courtwide" />
+    <Art><CourtCrowd t={t} n={n} /></Art>
+  </Stage>
+);
+export const S6: React.FC<ShotProps> = ({t, T}) => {
+  const K = 0.42, PW = 1080 * K, top = 560;
+  const slash = p01(t, T.cuts - 0.02, T.cuts + 0.16);
+  const part = eio(p01(t, T.cuts + 0.18, T.half + 0.25));
+  const grow = eo(p01(t, T.cuts + 0.4, T.half + 0.45));
+  const gap = part * (PW / 2 + 24);
+  const cx = 540 - PW / 2;
+  const zoom = lin(1.6, 1.0, eio(p01(t, T.then, T.then + 0.8))) * (1 + 0.03 * p01(t, T.then + 0.8, T.in));
+  const gk = K * lin(0.55, 1, grow);
+  return (
+    <AbsoluteFill style={{background: '#1A120A'}}>
+      <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: `540px ${top + 960 * K}px`}}>
+        {/* Mark's page: the real parchment, out of focus behind the two stories */}
+        <Img src={staticFile('figtree/plates/desk.png')} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: 'blur(10px) brightness(0.75)'}} />
+        {grow > 0 && <Panel x={540 - (1080 * gk) / 2} y={top + 960 * K - 960 * gk} k={gk}><TemplePanel t={t} n={9} /></Panel>}
+        <Panel x={cx - gap} y={top} k={K} x0={0} x1={540}><TreePanel t={t} /></Panel>
+        <Panel x={cx + gap} y={top} k={K} x0={540} x1={1080}><TreePanel t={t} /></Panel>
+        <Screen>
+          {slash > 0 && slash < 1 && <path d={`M 540 ${top - 30} L 540 ${top - 30 + (1920 * K + 60) * slash}`} stroke="#FFE07A" strokeWidth={10} strokeLinecap="round" />}
+          <Label x={540} y={top + 1920 * K + 90} text="MARK 11" t={t} at={T.strange} until={T.cuts + 0.2} size={64} col="#F2D27A" />
+          <Label x={cx - gap + PW / 4} y={top + 1920 * K + 70} text={'FIG TREE\n11:12–14'} t={t} at={T.half} size={38} col="#CFE3A0" />
+          <Label x={cx + gap + (PW * 3) / 4} y={top + 1920 * K + 70} text={'FIG TREE\n11:20–21'} t={t} at={T.half + 0.1} size={38} col="#CFE3A0" />
+          {grow > 0.8 && <Label x={540} y={top + 1920 * K + 70} text={'TEMPLE\n11:15–19'} t={t} at={T.half + 0.25} size={38} col="#F2D27A" />}
+        </Screen>
+      </AbsoluteFill>
+    </AbsoluteFill>
+  );
+};
+
+/* =============================== S7 "In the middle, Jesus overturns the Temple tables:" =============================== */
+/* The table, the coins and the dove bench are a REAL Bullet simulation rendered in the same camera as the court plate
+   (fig_table_flip.py): Christ stands BEHIND the money table facing us, His two hands follow the table's far edge exactly
+   (the track), heave it up and over TOWARD the camera, let go, and follow through. Layering = real depth: His body is
+   behind the table, His arms and hands on top of it; the money-changer recoils, doves burst from the baskets on the crash. */
+type Tr = {T0: number; fps: number; events: Record<string, number>; frames: Record<string, {gripNear: number[]; gripFar: number[]; tableA: number[]; tableA_rot: number[]}>};
+const TR = S7TRACK as unknown as Tr;
+const trF = (t: number) => Math.max(1, Math.round((t - TR.T0) * TR.fps) + 1);
+const LAST7 = Math.max(...Object.keys(TR.frames).map(Number));
+const LAND7 = (() => { for (let f = TR.events.go; f <= LAST7; f++) if (Math.abs(TR.frames[f]?.tableA_rot?.[0] ?? 0) > 172) return f; return TR.events.go + 12; })();
+export const S7: React.FC<ShotProps> = ({t, T}) => {
+  const f = Math.min(LAST7, trF(t));
+  const fr = TR.frames[f] ?? TR.frames[1];
+  const ev = TR.events;
+  const tAt = (ff: number) => TR.T0 + (ff - 1) / TR.fps;
+  const tLand = tAt(LAND7);
+  // Christ behind the table (0.66 m behind its centre), on the floor; scale from the measured court perspective
+  const t1 = TR.frames[1];
+  const cx = t1.tableA[0];
+  const cy = 1472;
+  const s = groundScale('court', cy, 1.78);
+  const g0 = [fr.gripNear, fr.gripFar].sort((a, b) => a[0] - b[0]);
+  const toRig = (p: number[]): [number, number] => [(p[0] - cx) / s, (p[1] - cy) / s];
+  const holding = f >= ev.grip && f < ev.go + 1;
+  const reachIn = p01(t, tAt(ev.grip) - 0.35, tAt(ev.grip));
+  const rest: {l: [number, number]; r: [number, number]} = {l: [-104, -218], r: [104, -218]};
+  const g1 = TR.frames[ev.grip];
+  const gs = [g1.gripNear, g1.gripFar].sort((a, b) => a[0] - b[0]);
+  // after letting go: hands carry on forward + up (follow-through), then settle into the open "stop" of His rebuke
+  const after = p01(t, tAt(ev.go), tAt(ev.go) + 0.5);
+  const gl = [g0[0], g0[1]].map(toRig);
+  let hands: {l: [number, number]; r: [number, number]} | undefined;
+  if (f < ev.grip) hands = {l: [lin(rest.l[0], toRig(gs[0])[0], eio(reachIn)), lin(rest.l[1], toRig(gs[0])[1], eio(reachIn))], r: [lin(rest.r[0], toRig(gs[1])[0], eio(reachIn)), lin(rest.r[1], toRig(gs[1])[1], eio(reachIn))]};
+  else if (holding) hands = {l: gl[0], r: gl[1]};
+  else if (after < 1) {
+    const goF = TR.frames[ev.go];
+    const gg = [goF.gripNear, goF.gripFar].sort((a, b) => a[0] - b[0]).map(toRig);
+    hands = {l: [gg[0][0] - 20 * eo(after), gg[0][1] - 60 * eo(after)], r: [gg[1][0] + 20 * eo(after), gg[1][1] - 60 * eo(after)]};
+  }
+  const dip = Math.sin(Math.PI * p01(t, tAt(ev.heave) - 0.18, tAt(ev.heave) + 0.05)) * 8;     // anticipation: dip before the heave
+  const keys: CamKey[] = [{t: T.in, x: 560, y: 1180, z: 1.08}, {t: tAt(ev.heave), x: 552, y: 1240, z: 1.14, ease: 'sine'}, {t: tAt(ev.go) + 0.1, x: 548, y: 1290, z: 1.24, r: 2, ease: 'expo'},
+    {t: tLand + 0.2, x: 546, y: 1320, z: 1.22, r: 2.5, ease: 'sine'}, {t: T.my, x: 544, y: 1318, z: 1.23, r: 2.5, ease: 'sine'}];
+  const ch = onGround('court', 150, 1500, 1.7);
+  const acting: Cue[] = [[-1, 'conviction'], [tAt(ev.grip) - 0.25, 'righteousAnger'], [tLand + 0.6, 'righteousAnger', 0.8]];
+  const christ = (layer: 'body' | 'arms') => (
+    <Christ t={t} x={cx} y={cy + dip} s={s} turn={0} lookX={0} lookY={0.35} pitch={0.15} hands={hands} layer={layer}
+      hs={holding ? {l: 'grip', r: 'grip'} : after < 1 ? {l: 'open', r: 'open'} : undefined} pose={hands ? undefined : 'stop'} acting={acting} />
+  );
+  return (
+    <Stage t={t} keys={keys} shake={[hit(tLand, 6), hit(tLand + 0.2, 3)]}>
+      <Plate src="court" />
+      <Art>
+        <P look={CHANGER} seed={73} t={t} x={ch.x} y={ch.y} s={ch.s} poses={[[-1, 'explain'], [tAt(ev.heave), 'recoil']]} turn={0.4} lookX={0.6}
+          acting={[[-1, 'neutral'], [tAt(ev.heave), 'shock'], [tLand + 0.3, 'fear']]} />
+        {christ('body')}
+      </Art>
+      <Seq dir="s7" f={f} first={1} last={LAST7} />
+      <Art>
+        {christ('arms')}
+        <DoveBurst t={t} t0={tLand - 0.02} x={840} y={1250} n={7} s={0.9} seed="s7" />
+      </Art>
+      <Grade sat={1.08} con={1.06} vig={0.3} />
+      <Screen><Label x={470} y={360} text="MARK 11:15" t={t} at={T.overturns} until={T.my} size={50} col="#F2D27A" /></Screen>
+    </Stage>
+  );
+};
+
+/* =============================== S8a "My house shall be called a house of prayer…" (low angle MCU under the Royal Stoa) =============================== */
+export const S8a: React.FC<ShotProps> = ({t, T}) => {
+  const keys: CamKey[] = [{t: T.my, x: 560, y: 1000, z: 1.1}, {t: T.prayer1 + 0.2, x: 556, y: 980, z: 1.17, ease: 'sine'}, {t: T.but2, x: 554, y: 976, z: 1.18, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="courtside" depth={0.85} />
+      <Art>
+        <DoveBurst t={t} t0={T.my - 0.4} x={-60} y={980} n={4} s={0.75} seed="s8" />
+        <Christ t={t} x={560} y={2060} s={1.22} poses={[[-1, 'stop'], [T.house1, 'explain']]} turn={-0.12} lookX={-0.15} lookY={-0.1} pitch={-0.12}
+          acting={[[-1, 'righteousAnger'], [T.house1 + 0.2, 'conviction']]} viseme={christLip(t)} />
+      </Art>
+      <Grade sat={1.06} con={1.06} vig={0.3} />
+      <Screen><Label x={470} y={360} text="MARK 11:17" t={t} at={T.my} until={T.a1} size={50} col="#F2D27A" /></Screen>
+    </Stage>
+  );
+};
+
+/* =============================== S8b "…but you have made it a den of robbers." (He points at the traders) =============================== */
+export const S8b: React.FC<ShotProps> = ({t, T}) => {
+  const keys: CamKey[] = [{t: T.but2, x: 540, y: 1180, z: 1.08}, {t: T.den1 - 0.05, x: 560, y: 1190, z: 1.12, ease: 'sine'}, {t: T.robbers1 + 0.15, x: 610, y: 1220, z: 1.26, ease: 'expo'}, {t: T.a1, x: 614, y: 1222, z: 1.27, ease: 'sine'}];
+  const c = onGround('courtwide', 250, 1760, 1.78);
+  const a = onGround('courtwide', 760, 1560, 1.72), b = onGround('courtwide', 930, 1600, 1.72);
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="courtwide" />
+      <Art>
+        <CourtCrowd t={t} n={7} busy={false} />
+        <P look={CHANGER2} seed={71} t={t} x={a.x} y={a.y} s={a.s} pose="recoil" flip turn={0.35} lookX={0.7} acting={[[-1, 'shock'], [T.robbers1, 'fear']]} />
+        <P look={DOVE_SELLER} seed={74} t={t} x={b.x} y={b.y} s={b.s} pose="handsToCheeks" flip turn={0.35} lookX={0.7} acting={[[-1, 'fear']]} />
+        <Christ t={t} x={c.x} y={c.y} s={c.s} poses={[[-1, 'idle'], [T.made - 0.15, 'pointing']]} turn={0.35} lookX={0.7} acting={[[-1, 'righteousAnger']]} viseme={christLip(t)} />
+      </Art>
+      <Grade sat={1.06} con={1.06} vig={0.28} />
+    </Stage>
+  );
+};
+
+/* =============================== S9 SPLIT SCREEN: "A tree full of leaves, with no fruit. A Temple full of people, with no prayer." =============================== */
+export const S9: React.FC<ShotProps> = ({t, T}) => {
+  const w = eio(p01(t, T.a2 - 0.12, T.a2 + 0.22));
+  const zl = 1 + 0.05 * p01(t, T.a1, T.den2), zr = 1 + 0.06 * p01(t, T.a2, T.den2);
+  const lw = lin(1080, 540, w);
+  return (
+    <AbsoluteFill style={{background: '#000'}}>
+      <div style={{position: 'absolute', left: 0, top: 0, width: lw, height: 1920, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: lin(0, -270, w), top: 0, width: 1080, height: 1920, transform: `scale(${zl})`, transformOrigin: '540px 900px'}}>
+          <Stage t={t} keys={[{t: 0, x: 540, y: 960, z: 1}]}><Plate src="leafy" /></Stage>
+        </div>
+      </div>
+      {w > 0 && <div style={{position: 'absolute', left: lw, top: 0, width: 1080 - lw, height: 1920, overflow: 'hidden'}}>
+        <div style={{position: 'absolute', left: -270, top: 0, width: 1080, height: 1920, transform: `scale(${zr})`, transformOrigin: '540px 1300px'}}>
+          <TemplePanel t={t} n={16} />
+        </div>
+      </div>}
+      {w > 0 && <Screen><path d={`M ${lw} 0 L ${lw} 1920`} stroke="#F2D27A" strokeWidth={8} /></Screen>}
+      <Grade sat={1.08} con={1.05} vig={0.25} />
+    </AbsoluteFill>
+  );
+};
+
+/* =============================== S10/S11 Jeremiah 7:11 and 8:13 ON the real scroll sheet (lamplight) =============================== */
+const JER = ['“Has this house, which is called', 'by my name, become', 'a den of robbers in your eyes?”', '', '“When I would gather them,', 'declares the LORD, there are', 'no grapes on the vine,', 'no figs on the fig tree;', 'even the leaves are withered.”'];
+const JerPage: React.FC<{h7: number; h8a: number; h8b: number}> = ({h7, h8a, h8b}) => (
+  <div style={{position: 'absolute', inset: 0}}>
+    <PageText title="JEREMIAH 7:11" lines={JER.slice(0, 3)} hl={[h7]} key0={[2]} size={24} top={64} />
+    <div style={{position: 'absolute', left: 0, right: 0, top: 250, bottom: 0}}>
+      <PageText title="JEREMIAH 8:13" lines={JER.slice(4)} hl={[h8a, h8b]} key0={[3, 4]} size={24} top={64} />
+    </div>
+  </div>
+);
+export const S10: React.FC<ShotProps> = ({t, T}) => {
+  const h7 = eio(p01(t, T.den2 - 0.05, T.jeremiahs + 0.2));
+  const keys: CamKey[] = [{t: T.den2, x: 520, y: 900, z: 1.18}, {t: T.jeremiahs, x: 530, y: 890, z: 1.26, ease: 'sine'}, {t: T.jer2, x: 534, y: 892, z: 1.28, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="desk2" />
+      <Quad plate="desk2" w={460} h={620}><JerPage h7={h7} h8a={0} h8b={0} /></Quad>
+      <Grade sat={1.05} con={1.06} warm={0.04} vig={0.45} />
+    </Stage>
+  );
+};
+export const S11: React.FC<ShotProps> = ({t, T}) => {
+  const h8a = eio(p01(t, T.nofigs - 0.05, T.figTree + 0.45)), h8b = eio(p01(t, T.even - 0.05, T.withered + 0.5));
+  const keys: CamKey[] = [{t: T.jer2, x: 534, y: 892, z: 1.28}, {t: T.nofigs, x: 560, y: 1060, z: 1.3, ease: 'cubic'}, {t: T.withered + 0.3, x: 570, y: 1110, z: 1.4, ease: 'sine'}, {t: T.and3, x: 572, y: 1114, z: 1.42, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="desk2" />
+      <Quad plate="desk2" w={460} h={620}><JerPage h7={1} h8a={h8a} h8b={h8b} /></Quad>
+      <Grade sat={1.05} con={1.06} warm={0.04} vig={0.45} />
+    </Stage>
+  );
+};
+
+/* =============================== S12 SMASH CUT: "And Jeremiah's Temple burned." (Solomon's Temple, 586 BC, 1 Kings 6–7) =============================== */
+export const S12: React.FC<ShotProps> = ({t, T}) => {
+  const A = anchors.solomon ?? {};
+  const keys: CamKey[] = [{t: T.and3, x: 540, y: 980, z: 1.12, r: 4}, {t: T.burned, x: 540, y: 960, z: 1.2, r: 5, ease: 'sine'}, {t: T.by, x: 540, y: 950, z: 1.24, r: 5.5, ease: 'sine'}];
+  const px = A.porch?.x ?? 540, py = A.porch?.y ?? 1100, ry = A.roof?.y ?? 700;
+  return (
+    <Stage t={t} keys={keys} shake={[hit(T.and3, 6), hit(T.burned, 5)]}>
+      <Plate src="solomon" />
+      <Art>
+        {[-260, -90, 80, 240].map((dx, i) => <SmokeColumn key={i} t={t} x={px + dx} y={ry + 40} n={12} o={0.5} size={46} wind={0.5} seed={`sol${i}`} />)}
+        <Embers t={t} x={px} y={py} spread={420} height={1100} n={70} wind={50} seed="b586" />
+      </Art>
+      <FireLight t={t} x={px} y={py - 200} r={700} o={0.45} seed="sol" />
+      <Grade sat={1.12} con={1.08} vig={0.45} />
+      <Screen><Label x={470} y={360} text="BABYLON · 586 BC" t={t} at={T.temple3} until={T.by} size={50} col="#F2D27A" /></Screen>
+    </Stage>
+  );
+};
+
+/* =============================== S13 grey dawn: "By morning, the tree was dead from the roots." (Mark 11:20–21) =============================== */
+export const S13: React.FC<ShotProps> = ({t, T}) => {
+  const c = personAt('dead', 'christ', 1.78), pe = personAt('dead', 'peter', 1.74), an = personAt('dead', 'andrew', 1.72), jo = personAt('dead', 'john', 1.7);
+  const tree = anchors.dead?.tree;
+  const keys: CamKey[] = [{t: T.by, x: 540, y: 1060, z: 1.06}, {t: T.dead, x: 530, y: 1100, z: 1.12, ease: 'sine'}, {t: T.roots + 0.3, x: tree?.x ?? 480, y: (tree?.y ?? 1500) - 120, z: 1.42, ease: 'cubic'}, {t: T.within, x: tree?.x ?? 480, y: (tree?.y ?? 1500) - 116, z: 1.45, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="dead" />
+      <Art>
+        <P look={JOHN_APOSTLE} seed={13} t={t} x={jo.x} y={jo.y} s={jo.s} flip turn={0.4} lookX={0.7} acting={[[-1, 'calm'], [T.dead, 'awe', 0.7]]} />
+        <P look={ANDREW} seed={23} t={t} x={an.x} y={an.y} s={an.s} flip turn={0.4} lookX={0.7} acting={[[-1, 'awe', 0.6]]} />
+        <Christ t={t} x={c.x} y={c.y} s={c.s} turn={0.4} lookX={0.7} lookY={0.2} acting={[[-1, 'calm'], [T.dead, 'humility']]} />
+        <P look={PETER_ICON} seed={33} t={t} x={pe.x} y={pe.y} s={pe.s} poses={[[-1, 'idle'], [T.dead - 0.3, 'pointing']]} turn={0.5} lookX={0.8} lookY={0.3}
+          acting={[[-1, 'calm'], [T.dead, 'shock', 0.7], [T.roots, 'awe']]} />
+      </Art>
+      <Grade sat={0.92} con={1.04} vig={0.3} />
+      <Screen><Label x={470} y={360} text="MARK 11:20" t={t} at={T.morning} until={T.within} size={50} col="#F2D27A" /></Screen>
+    </Stage>
+  );
+};
+
+/* =============================== S14 "Within forty years, the Temple fell," (85 mm across the Kidron, past the dead tree) =============================== */
+export const Counter: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
+  if (t < a) return null;
+  const k = eio(p01(t, a, b));
+  const yr = Math.round(lin(30, 70, k));
+  const pop = 0.9 + 0.1 * eo(Math.min(1, (t - a) / 0.1));
+  return (
+    <g transform={`translate(690 1290) scale(${pop})`}>
+      <text x={4} y={6} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={120} fill="#000" opacity={0.35} stroke="#000" strokeWidth={18} strokeLinejoin="round">AD {yr}</text>
+      <text x={0} y={0} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={120} fill={k >= 1 ? '#FF9A4A' : '#F2D27A'} stroke="#1B1611" strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">AD {yr}</text>
+    </g>
+  );
+};
+const S14_T0 = (T: Record<string, number>) => T.fell - 0.2;
+export const S14: React.FC<ShotProps> = ({t, T}) => {
+  const A = anchors.olives14 ?? {};
+  const top = A.sanctuary_top ?? {x: 600, y: 900}, porch = A.porch ?? {x: 600, y: 1100};
+  const f = Math.round((t - S14_T0(T)) * FPS) + 1;
+  const fire = eio(p01(t, T.years, T.fell + 0.2));
+  const keys: CamKey[] = [{t: T.within, x: 560, y: 1040, z: 1.06}, {t: T.fell - 0.05, x: porch.x, y: porch.y - 40, z: 1.16, ease: 'sine'}, {t: T.fell + 0.15, x: porch.x, y: porch.y - 30, z: 1.3, ease: 'expo'}, {t: T.not, x: porch.x, y: porch.y - 28, z: 1.33, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys} shake={[hit(T.fell + 0.35, 5), hit(T.fell + 0.7, 4)]}>
+      <Plate src="olives14_bg" />
+      <Seq dir="s14" f={f} first={1} last={40} />
+      <Art>
+        {fire > 0.05 && [-140, 0, 150].map((dx, i) => <SmokeColumn key={i} t={t} x={top.x + dx} y={top.y + 80} n={12} o={0.55 * fire} size={38} wind={0.7} seed={`s70${i}`} />)}
+        {fire > 0.05 && <Embers t={t} x={porch.x} y={porch.y} spread={300} height={900} n={40} wind={40} seed="e70" o={fire} />}
+      </Art>
+      <FireLight t={t} x={porch.x} y={porch.y} r={520} o={0.4 * fire} seed="s14" />
+      <Grade sat={1.1} con={1.06} warm={0.03} vig={0.32} />
+      <Screen><Counter t={t} a={T.forty - 0.05} b={T.years + 0.5} /><Label x={470} y={360} text="JOSEPHUS · JEWISH WAR 6" t={t} at={T.temple4} until={T.not} size={40} col="#F2D27A" /></Screen>
+    </Stage>
+  );
+};
+
+/* =============================== S15 PAYOFF: "not one stone left on another." (the real limestone wall collapses — cut mid-fall) =============================== */
+const S15_T0 = (T: Record<string, number>) => T.not - 0.6;
+export const S15: React.FC<ShotProps> = ({t, T}) => {
+  const f = Math.round((t - S15_T0(T)) * FPS) + 1;
+  const keys: CamKey[] = [{t: T.not, x: 540, y: 960, z: 1.04, r: -1.5}, {t: T.another, x: 556, y: 1000, z: 1.1, r: 1, ease: 'cubic'}, {t: T.another + 1.2, x: 570, y: 1040, z: 1.14, r: 2, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys} shake={[hit(T.not + 0.3, 4), hit(T.stone + 0.3, 5), hit(T.another + 0.25, 6)]} bg="#2A1A14">
+      {/* the burning city's sky behind the wall (smoke lit from below) */}
+      <AbsoluteFill style={{background: 'linear-gradient(180deg, #1E1412 0%, #5A2A18 38%, #B85A24 66%, #4A2A1A 100%)'}} />
+      <Art depth={0.4}>
+        {[160, 520, 880].map((sx, i) => <Smoke key={i} t={t} x={sx} y={1100} height={1100} o={0.6} wind={70} width={120} seed={`s15${i}`} />)}
+      </Art>
+      <Seq dir="s15" f={f} first={17} last={91} />
+      <Art><Embers t={t} x={540} y={1900} spread={500} height={1500} n={40} wind={60} seed="e15" /></Art>
+      <Grade sat={1.08} con={1.07} vig={0.34} />
+      <Screen><Label x={470} y={360} text="MARK 13:2" t={t} at={T.not} until={99} size={50} col="#F2D27A" /></Screen>
+    </Stage>
+  );
+};

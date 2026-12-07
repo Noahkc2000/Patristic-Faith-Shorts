@@ -1,0 +1,240 @@
+"""FIG TREE v2 — S12 "And Jeremiah's Temple burned." Solomon's Temple on the night Babylon burned it (586 BC; 2 Kings 25:9,
+Jeremiah 52:13), built from 1 Kings 6–7 (1 cubit ≈ 0.52 m).
+
+  • The house: 60 cubits long, 20 wide, 30 high (31 × 10.4 × 15.6 m) of dressed limestone, facing EAST; the porch ('ulam)
+    20 cubits wide, 10 deep in front; three storeys of side chambers round the sides and back, each wider than the one
+    below (5, 6, 7 cubits), narrow recessed windows high up (1 Kings 6:4–10); a flat cedar roof.
+  • Jachin and Boaz: two hollow bronze pillars 18 cubits high, 12 in girth, with 5-cubit capitals of lily-work and rows of
+    pomegranates under bronze network (1 Kings 7:15–22) — they stood free in front of the porch.
+  • The inner court of three courses of hewn stone and a course of cedar beams (1 Kings 6:36); the bronze altar; the bronze
+    Sea on twelve oxen (1 Kings 7:23–26) south-east of the house; Jerusalem's walls and houses round it on the hill.
+  • NIGHT FIRE: the cedar roof and side chambers burning — fire light glowing out of every window and doorway (emission +
+    orange point lights inside), flames licking the roof line (emissive flame cards), smoke lit from below, a red sky.
+2D flames, smoke and embers are added on top in Remotion.
+
+  python3 blender_scripts/fig_solomon.py --preview
+  python3 blender_scripts/fig_solomon.py              → public/figtree/plates/solomon.png + solomon.json
+"""
+import math
+import pathlib
+import random
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fig_kit as fk  # noqa: E402
+import fig_plates as fp  # noqa: E402
+import fig_temple as ft  # noqa: E402
+import fig_wall_collapse as fwc  # noqa: E402
+import bpy  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+kit, pt = fk.kit, fk.pt
+C_ = 0.52          # metres per cubit
+
+
+def emit(name, col, strength):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type == 'BSDF_PRINCIPLED':
+            nt.nodes.remove(n)
+    e = pt.node(nt, 'ShaderNodeEmission', (0, 0))
+    e.inputs['Color'].default_value = pt.hex_lin(col)
+    e.inputs['Strength'].default_value = strength
+    nt.links.new(e.outputs['Emission'], nt.nodes['Material Output'].inputs['Surface'])
+    return m
+
+
+def bronze():
+    m = bpy.data.materials.new('Bronze')
+    m.use_nodes = True
+    b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = pt.hex_lin('#B07040')
+    b.inputs['Metallic'].default_value = 1.0
+    b.inputs['Roughness'].default_value = 0.38
+    return m
+
+
+def flame_card(name, x, y, z, w, h, rot, mat):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(x, y, z + h / 2))
+    o = bpy.context.active_object
+    o.name = name
+    o.scale = (w, 1, h)
+    o.rotation_euler = (math.radians(90), 0, rot)
+    o.data.materials.append(mat)
+    o.visible_shadow = False
+    return o
+
+
+def flame_mat():
+    """a soft procedural flame: emission whose strength follows a vertical gradient × wavy noise, alpha-faded at the edges."""
+    m = bpy.data.materials.new('Flame')
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type == 'BSDF_PRINCIPLED':
+            nt.nodes.remove(n)
+    out = nt.nodes['Material Output']
+    tc = pt.node(nt, 'ShaderNodeTexCoord', (-1200, 0))
+    sep = pt.node(nt, 'ShaderNodeSeparateXYZ', (-1000, 100))
+    nt.links.new(tc.outputs['Generated'], sep.inputs['Vector'])
+    mp = pt.node(nt, 'ShaderNodeMapping', (-1000, -150))
+    mp.inputs['Scale'].default_value = (3.0, 1.0, 1.2)
+    nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
+    ns = pt.node(nt, 'ShaderNodeTexNoise', (-800, -150))
+    ns.inputs['Scale'].default_value = 3.5
+    ns.inputs['Detail'].default_value = 6
+    ns.inputs['Distortion'].default_value = 1.4
+    nt.links.new(mp.outputs['Vector'], ns.inputs['Vector'])
+    # vertical falloff (1 at the base → 0 at the top) and side falloff
+    vf = pt.node(nt, 'ShaderNodeMapRange', (-800, 150))
+    vf.inputs['From Min'].default_value, vf.inputs['From Max'].default_value = 1.0, 0.0
+    nt.links.new(sep.outputs['Y'], vf.inputs['Value'])
+    sx = pt.node(nt, 'ShaderNodeMath', (-800, 300))
+    sx.operation = 'PINGPONG'
+    sx.inputs[1].default_value = 0.5
+    nt.links.new(sep.outputs['X'], sx.inputs[0])
+    sm = pt.node(nt, 'ShaderNodeMapRange', (-600, 300))
+    sm.inputs['From Min'].default_value, sm.inputs['From Max'].default_value = 0.0, 0.35
+    nt.links.new(sx.outputs['Value'], sm.inputs['Value'])
+    a = pt.node(nt, 'ShaderNodeMath', (-450, 150))
+    a.operation = 'MULTIPLY'
+    nt.links.new(vf.outputs['Result'], a.inputs[0])
+    nt.links.new(sm.outputs['Result'], a.inputs[1])
+    b = pt.node(nt, 'ShaderNodeMath', (-300, 100))
+    b.operation = 'MULTIPLY'
+    nt.links.new(a.outputs['Value'], b.inputs[0])
+    nt.links.new(ns.outputs['Fac'], b.inputs[1])
+    th = pt.node(nt, 'ShaderNodeMapRange', (-150, 100))
+    th.inputs['From Min'].default_value, th.inputs['From Max'].default_value = 0.18, 0.55
+    nt.links.new(b.outputs['Value'], th.inputs['Value'])
+    ramp = pt.node(nt, 'ShaderNodeValToRGB', (0, 250))
+    cr = ramp.color_ramp
+    cr.elements[0].color = (0.35, 0.03, 0.0, 1)
+    cr.elements[1].color = (1.0, 0.85, 0.45, 1)
+    cr.elements.new(0.5).color = (1.0, 0.36, 0.04, 1)
+    nt.links.new(th.outputs['Result'], ramp.inputs['Fac'])
+    em = pt.node(nt, 'ShaderNodeEmission', (200, 250))
+    nt.links.new(ramp.outputs['Color'], em.inputs['Color'])
+    st = pt.node(nt, 'ShaderNodeMath', (50, 50))
+    st.operation = 'MULTIPLY'
+    st.inputs[1].default_value = 28.0
+    nt.links.new(th.outputs['Result'], st.inputs[0])
+    nt.links.new(st.outputs['Value'], em.inputs['Strength'])
+    tr = pt.node(nt, 'ShaderNodeBsdfTransparent', (200, 0))
+    mx = pt.node(nt, 'ShaderNodeMixShader', (400, 100))
+    nt.links.new(th.outputs['Result'], mx.inputs['Fac'])
+    nt.links.new(tr.outputs['BSDF'], mx.inputs[1])
+    nt.links.new(em.outputs['Emission'], mx.inputs[2])
+    nt.links.new(mx.outputs['Shader'], out.inputs['Surface'])
+    return m
+
+
+def build(preview):
+    kit.init()
+    fp.world('qwantani_night_puresky_4k.hdr', 30.0, 0.35)
+    fk.HAZE.update(col='#3A1A10', d0=30, d1=900.0, amt=0.6)
+    stone = fwc.limestone('SolStone', 13.0)                  # soot streaks high on the walls
+    m = ft.mats()
+    cedar = m['wood']
+    br = bronze()
+    glow = emit('FireGlow', '#FF7A20', 18.0)
+    fire_win = emit('FireWindow', '#FFB050', 30.0)
+    box = ft.box
+    L, Wd, H = 60 * C_, 20 * C_, 30 * C_           # the house (front at y = 0, facing −Y = east = camera side)
+    # platform (the Temple hill, dressed stone) and the inner court paving
+    box('sol_platform', -60, 60, -70, 70, -4, 0.0, stone, bevel=0.05)
+    box('sol_pave', -40, 40, -40, 50, 0.0, 0.05, m['pave'], bevel=0)
+    # the house + porch
+    box('sol_house', -Wd / 2, Wd / 2, 0, L, 0, H, stone, bevel=0.06)
+    box('sol_porch', -Wd / 2, Wd / 2, -10 * C_, 0, 0, H, stone, bevel=0.06)
+    box('sol_porch_door', -2.6, 2.6, -10 * C_ - 0.05, -10 * C_ + 0.3, 0.6, 10.5, glow, bevel=0)          # the burning doorway
+    # side chambers: three storeys, each wider than the one below (rebated walls), windows glowing with fire
+    for k, w in enumerate((5, 6, 7)):
+        z0 = 0.4 + k * 5 * C_ + 0.1
+        z1 = z0 + 5 * C_
+        for sx in (-1, 1):
+            xa, xb = sorted((sx * Wd / 2, sx * (Wd / 2 + w * C_ + 1.0)))
+            box(f'sol_side{k}{sx}', xa, xb, 0.5, L - 0.5, z0, z1, stone, bevel=0.04)
+            for j in range(9):
+                yy = 2.2 + j * (L - 4.4) / 8
+                xw = sx * (Wd / 2 + w * C_ + 1.0) + sx * 0.02
+                box(f'sol_win{k}{sx}{j}', xw - 0.05, xw + 0.05, yy - 0.35, yy + 0.35, z0 + 0.8, z0 + 1.8, fire_win, bevel=0)
+    # clerestory windows of the house ("windows of narrow lights", 1 Kings 6:4)
+    for sx in (-1, 1):
+        for j in range(10):
+            yy = 2 + j * (L - 4) / 9
+            box(f'sol_clere{sx}{j}', sx * Wd / 2 - 0.05, sx * Wd / 2 + 0.05, yy - 0.3, yy + 0.3, H - 3.2, H - 1.4, fire_win, bevel=0)
+    # the cedar roof beams burning through: dark beams + glowing gaps
+    for j in range(16):
+        yy = 0.5 + j * L / 16
+        box(f'sol_beam{j}', -Wd / 2 - 0.3, Wd / 2 + 0.3, yy, yy + 0.9, H, H + 0.6, cedar if j % 3 else glow, bevel=0.03)
+    # Jachin (south, left as we face west... here x<0 = south) and Boaz: 18 cubits shaft, 12 cubits round, 5-cubit capitals
+    r = 12 * C_ / (2 * math.pi)
+    for name, xc in (('Jachin', -3.6), ('Boaz', 3.6)):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=40, radius=r, depth=18 * C_, location=(xc, -10 * C_ - 2.2, 18 * C_ / 2))
+        o = bpy.context.active_object
+        o.name = name
+        o.data.materials.append(br)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r * 1.35, location=(xc, -10 * C_ - 2.2, 18 * C_ + 5 * C_ * 0.45))
+        cap = bpy.context.active_object
+        cap.scale = (1, 1, 1.15)
+        cap.data.materials.append(br)
+        for i in range(24):                  # two rows of pomegranates round the capital
+            a = i / 24 * 6.283
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.16, location=(xc + math.cos(a) * r * 1.38, -10 * C_ - 2.2 + math.sin(a) * r * 1.38, 18 * C_ + 0.3 + (i % 2) * 0.35))
+            bpy.context.active_object.data.materials.append(br)
+    # the bronze altar (20 × 20 × 10 cubits, 2 Chron 4:1) and the bronze Sea on twelve oxen (here: a great basin on a plinth)
+    box('sol_altar', -5.2 - 0, 5.2, -40, -29.6, 0, 10 * C_, br, bevel=0.05)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=5 * C_, depth=5 * C_, location=(16, -22, 1.5 + 2.6 / 2))
+    sea = bpy.context.active_object
+    sea.data.materials.append(br)
+    box('sol_sea_base', 13, 19, -25, -19, 0, 1.5, br, bevel=0.03)
+    # the court wall: three courses of hewn stone and a course of cedar (1 Kings 6:36)
+    for (a, b, c, d) in ((-40, -40, 40, -39), (-40, 49, 40, 50), (-40, -40, -39, 50), (39, -40, 40, 50)):
+        box('court_wall', min(a, c), max(a, c), min(b, d), max(b, d), 0, 2.6, stone, bevel=0.03)
+        box('court_cedar', min(a, c), max(a, c), min(b, d), max(b, d), 2.6, 3.1, cedar, bevel=0.02)
+    # flames along the roof and out of the side chambers
+    fm = flame_mat()
+    rng = random.Random(586)
+    for j in range(26):
+        yy = rng.uniform(0, L)
+        flame_card(f'fl{j}', rng.uniform(-Wd / 2, Wd / 2), yy, H + 0.4, rng.uniform(3, 6), rng.uniform(5, 11), rng.uniform(-0.5, 0.5), fm)
+    for j in range(10):
+        sx = rng.choice((-1, 1))
+        flame_card(f'fls{j}', sx * (Wd / 2 + 8), rng.uniform(3, L - 3), 3 * 5 * C_ + 0.5, rng.uniform(2.5, 4.5), rng.uniform(3, 7), rng.uniform(-0.6, 0.6), fm)
+    # fire light: warm point lights inside + above the roof
+    for j, (x, y, z, e) in enumerate(((0, 8, 6, 40000), (0, 22, 10, 50000), (-9, 15, 6, 15000), (9, 15, 6, 15000), (0, 15, H + 6, 90000), (0, -8, 4, 12000))):
+        ld = bpy.data.lights.new(f'fire{j}', 'POINT')
+        ld.energy = e
+        ld.color = pt.kelvin_rgb(1700)
+        ld.shadow_soft_size = 2.5
+        lo = bpy.data.objects.new(f'fire{j}', ld)
+        kit.COL.objects.link(lo)
+        lo.location = (x, y, z)
+    # Jerusalem around on the hill: houses (dark, some burning windows)
+    rng2 = random.Random(9)
+    for k in range(260):
+        x, y = rng2.uniform(-260, 260), rng2.uniform(-60, 420)
+        if -70 < x < 70 and -75 < y < 75:
+            continue
+        w, d, h = rng2.uniform(6, 14), rng2.uniform(6, 12), rng2.uniform(4, 8)
+        zg = -6 - 0.02 * abs(x) + (0.04 * (y - 70) if y > 70 else -0.12 * (-y + 70) * 0.3)
+        box('house', x - w / 2, x + w / 2, y - d / 2, y + d / 2, zg - 4, zg + h, m['plaster'], bevel=0)
+        if rng2.random() < 0.25:
+            box('hwin', x - 0.5, x + 0.5, y - d / 2 - 0.05, y - d / 2, zg + h * 0.4, zg + h * 0.4 + 1.1, fire_win, bevel=0)
+    # the city wall in front (broken by the siege)
+    for k in range(18):
+        x0 = -120 + k * 14
+        if 4 <= k <= 6:
+            continue
+        box('citywall', x0, x0 + 13.6, -150, -146, -14, 4 + (k % 3) * 1.2, stone, bevel=0.1)
+    fk.haze_all()
+    cam = fk.camera('CAM_solomon', (14.0, -82.0, 6.0), (0.0, 0.0, 14.0), lens=40, fstop=5.6, focus=(0, -6, 10))
+    fp.anchors('solomon', cam, {'porch': (0, -10 * C_, 0), 'roof': (0, 15, H), 'jachin': (-3.6, -7.4, 9.4), 'boaz': (3.6, -7.4, 9.4)})
+    fp.render('solomon', cam, 24 if preview else 96, preview)
+
+
+if __name__ == '__main__':
+    build(kit.flag('--preview'))

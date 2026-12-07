@@ -15,6 +15,7 @@ Rules (CLAUDE.md Blender rules): Cycles + OpenImageDenoise + AgX (pro_tools.rend
 node, imported models for real objects (primitives only for architecture/simple shapes), smooth shading + small angle
 bevel, depth of field on every camera, nothing floats (ray casts).
 """
+import os
 import json
 import math
 import pathlib
@@ -477,6 +478,11 @@ def render_setup(res, samples, preview):
     SC.render.resolution_x, SC.render.resolution_y = res
     SC.render.resolution_percentage = 50 if preview else 100
     SC.cycles.adaptive_threshold = 0.02
+    SC.render.use_persistent_data = True          # sequences: keep the scene in memory between frames (no re-sync)
+    if os.environ.get('AFA_SEQ'):                 # animated sequences: fewer bounces (≈ invisible in motion, ~30 % faster)
+        cy = SC.cycles
+        cy.max_bounces, cy.diffuse_bounces, cy.glossy_bounces = 6, 2, 2
+        cy.transmission_bounces, cy.transparent_max_bounces = 4, 8
     print('device', SC.cycles.device, '(no GPU in the cloud workspace: CPU render)' if SC.cycles.device == 'CPU' else '')
 
 

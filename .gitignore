@@ -61,3 +61,8 @@ stickman_sound_signature_demo.mp3
 # tightened working copy of each voiceover (the committed voice.mp3 is the same audio)
 public/*/voice.wav
 assets/reference/figtree/
+# Fig tree v2 Blender renders (16-bit RGBA plates and sequences: hundreds of MB, rebuilt by blender_scripts/fig_*.py)
+public/figtree/plates/*.png
+public/figtree/s7/*.png
+public/figtree/s14/*.png
+public/figtree/s15/*.png

@@ -1,0 +1,408 @@
+"""FIG TREE v2 — Herod's Temple (AD 30) and the Jerusalem around it, built to the Holyland Model / Josephus / Mishnah Middot.
+
+Plain English: real proportions in metres (1 cubit ≈ 0.5 m). The sanctuary faces EAST, toward the Mount of Olives.
+Temple frame used here: −Y = east (toward the Mount of Olives), +Y = west, +X = south, z 0 = the Court of the Gentiles.
+  • Sanctuary (Naos): front 100×100 cubits (50 m wide, 50 m tall) of white marble, a deep porch opening 20×70 cubits with
+    golden doors, engaged columns with gilded Corinthian capitals, a gold frieze and gold spikes along the roof
+    (Josephus, War 5.5.4–6; Middot 4); the body behind is narrower (70 cubits).
+  • The altar of unhewn stone with its ramp (Middot 3), the Court of Priests/Israel and the Court of Women with crenellated
+    gate towers, the 15 semicircular steps to the Nicanor Gate, the soreg balustrade.
+  • The Court of the Gentiles paved with great flagstones; double colonnades on all sides (Solomon's Porch on the east) and the
+    ROYAL STOA on the south (4 rows of 162 Corinthian columns, a taller central nave — Josephus, Antiquities 15.11.5).
+  • The platform walls of Herodian ashlar (drafted margins, pilasters on the upper courses), the Antonia fortress (NW) and a
+    city of flat-roofed limestone houses.
+detail = 'near' (court shots) | 'far' (seen from the Mount of Olives).
+"""
+import math
+import random
+import sys
+import pathlib
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import fig_kit as fk  # noqa: E402
+import bpy  # noqa: E402
+import bmesh  # noqa: E402
+import mathutils  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+kit, pt = fk.kit, fk.pt
+M = {}
+
+
+def mats():
+    if M:
+        return M
+    M['ashlar'] = kit.tex_mat('Ashlar', 'marble_01', scale=0.12, tint='#F4EADA', tint_amt=0.3)
+    M['ashlar_fine'] = kit.tex_mat('AshlarFine', 'marble_01', scale=0.32, tint='#F8F0E2', tint_amt=0.25)
+    M['marble'] = kit.tex_mat('Marble', 'rock_boulder_dry', scale=0.08, paint='#F6F2EA', paint_amt=0.78)
+    M['marble_pink'] = kit.tex_mat('MarblePink', 'rock_boulder_dry', scale=0.15, paint='#E6C2B4', paint_amt=0.7)
+    M['plaster'] = kit.tex_mat('Plaster', 'white_plaster_rough_01', scale=0.3, tint='#EFE6D4', tint_amt=0.4)
+    M['plaster2'] = kit.tex_mat('Plaster2', 'clay_plaster', scale=0.3, tint='#E6D8BE', tint_amt=0.3)
+    M['pave'] = kit.tex_mat('Paving', 'marble_01', scale=0.22, tint='#E2D6C0', tint_amt=0.4)
+    M['roof_tile'] = kit.tex_mat('RoofTile', 'clay_roof_tiles', scale=0.3)
+    M['wood'] = kit.tex_mat('Cedar', 'rough_wood', scale=0.6, tint='#8A5A34', tint_amt=0.6)
+    g = bpy.data.materials.new('Gold')
+    g.use_nodes = True
+    b = g.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = pt.hex_lin('#F0C060')
+    b.inputs['Metallic'].default_value = 1.0
+    b.inputs['Roughness'].default_value = 0.28
+    M['gold'] = g
+    d = bpy.data.materials.new('Dark')
+    d.use_nodes = True
+    d.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = pt.hex_lin('#1A140E')
+    M['dark'] = d
+    M['unhewn'] = kit.tex_mat('Unhewn', 'rock_boulder_dry', scale=0.4)
+    return M
+
+
+# ───────────────────────── primitives (architecture: plain boxes are fine; real objects come from models) ─────────────────────────
+def box(name, x0, x1, y0, y1, z0, z1, mat, bevel=0.03, parent=None):
+    me = bpy.data.meshes.new(name)
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector(((v.co.x + 0.5) * (x1 - x0) + x0, (v.co.y + 0.5) * (y1 - y0) + y0, (v.co.z + 0.5) * (z1 - z0) + z0))
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name, me)
+    kit.COL.objects.link(o)
+    me.materials.append(mat)
+    if bevel:
+        b = o.modifiers.new('Bevel', 'BEVEL')
+        b.width = bevel
+        b.segments = 2
+        b.limit_method = 'ANGLE'
+    if parent:
+        o.parent = parent
+    return o
+
+
+_LATHE = {}
+
+
+def lathe_mesh(key, prof, seg=24):
+    """a round body from a profile [(r, z), ...] (column shafts, bases, capitals). Cached so duplicates share data."""
+    if key in _LATHE:
+        return _LATHE[key]
+    me = bpy.data.meshes.new(key)
+    bm = bmesh.new()
+    rings = []
+    for r, z in prof:
+        rings.append([bm.verts.new((r * math.cos(2 * math.pi * k / seg), r * math.sin(2 * math.pi * k / seg), z)) for k in range(seg)])
+    for a, b in zip(rings, rings[1:]):
+        for k in range(seg):
+            bm.faces.new((a[k], a[(k + 1) % seg], b[(k + 1) % seg], b[k]))
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bm.to_mesh(me)
+    bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    _LATHE[key] = me
+    return me
+
+
+def column_parts(h, r, detail):
+    """Corinthian-style column (Attic base, plain shaft with entasis, bell capital + abacus) as three shared meshes."""
+    seg = 28 if detail == 'near' else 10
+    base = lathe_mesh(f'cbase{h:.1f}_{seg}', [(r * 1.45, 0), (r * 1.45, r * 0.25), (r * 1.3, r * 0.35), (r * 1.25, r * 0.5), (r * 1.12, r * 0.62), (r * 1.08, r * 0.75), (r, r * 0.8)], seg)
+    sh = [(r * (1 - 0.15 * (k / 8) ** 1.5), r * 0.8 + (h - r * 3.2) * k / 8) for k in range(9)]
+    shaft = lathe_mesh(f'cshaft{h:.1f}_{seg}', sh, seg)
+    top = r * 0.8 + (h - r * 3.2)
+    cap = lathe_mesh(f'ccap{h:.1f}_{seg}', [(r * 0.85, top), (r * 0.95, top + r * 0.15), (r * 0.9, top + r * 0.3), (r * 1.05, top + r * 1.0), (r * 1.35, top + r * 1.8), (r * 1.4, top + r * 1.9), (r * 1.55, top + r * 1.95), (r * 1.55, top + r * 2.4)], seg)
+    return base, shaft, cap
+
+
+def column(x, y, z, h, r, detail, mat_shaft, mat_cap, mat_base=None, acanthus=True):
+    parts = column_parts(h, r, detail)
+    objs = []
+    for me, m in zip(parts, (mat_base or mat_shaft, mat_shaft, mat_cap)):
+        o = bpy.data.objects.new('col', me)
+        kit.COL.objects.link(o)
+        if not me.materials:
+            me.materials.append(m)
+        o.location = (x, y, z)
+        objs.append(o)
+    return objs
+
+
+def colonnade(x0, y0, x1, y1, z, h, r, spacing, detail, mat, cap_mat):
+    L = math.hypot(x1 - x0, y1 - y0)
+    n = max(2, int(L / spacing) + 1)
+    for k in range(n):
+        f = k / (n - 1)
+        column(x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, z, h, r, detail, mat, cap_mat)
+
+
+def merlons(x0, y0, x1, y1, z, size=1.0, gap=0.8, depth=0.9, mat=None, h=1.1):
+    """crenellations along a wall top."""
+    L = math.hypot(x1 - x0, y1 - y0)
+    n = int(L / (size + gap))
+    ux, uy = (x1 - x0) / L, (y1 - y0) / L
+    for k in range(n):
+        cx, cy = x0 + ux * (k + 0.5) * (size + gap), y0 + uy * (k + 0.5) * (size + gap)
+        hx = abs(ux) * size / 2 + abs(uy) * depth / 2
+        hy = abs(uy) * size / 2 + abs(ux) * depth / 2
+        box('merlon', cx - hx, cx + hx, cy - hy, cy + hy, z, z + h, mat, bevel=0.04)
+
+
+def spikes(x0, y0, x1, y1, z, h=1.6, gap=1.2, mat=None):
+    """the golden spikes on the sanctuary roof that kept birds off (Josephus, War 5.5.6)."""
+    L = math.hypot(x1 - x0, y1 - y0)
+    n = int(L / gap)
+    me = _LATHE.get('spike') or lathe_mesh('spike', [(0.16, 0), (0.2, 0.15), (0.06, h * 0.7), (0.0, h)], 8)
+    if not me.materials:
+        me.materials.append(mat)
+    for k in range(n + 1):
+        o = bpy.data.objects.new('spike', me)
+        kit.COL.objects.link(o)
+        o.location = (x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n, z)
+
+
+def tower(cx, cy, w, d, z0, h, mat, detail):
+    box('tower', cx - w / 2, cx + w / 2, cy - d / 2, cy + d / 2, z0, z0 + h, mat)
+    box('tower_cap', cx - w / 2 - 0.4, cx + w / 2 + 0.4, cy - d / 2 - 0.4, cy + d / 2 + 0.4, z0 + h - 0.6, z0 + h, mat)
+    if detail == 'near':
+        for (a, b, c, e) in ((cx - w / 2, cy - d / 2, cx + w / 2, cy - d / 2), (cx + w / 2, cy - d / 2, cx + w / 2, cy + d / 2), (cx + w / 2, cy + d / 2, cx - w / 2, cy + d / 2), (cx - w / 2, cy + d / 2, cx - w / 2, cy - d / 2)):
+            merlons(a, b, c, e, z0 + h, size=1.1, gap=0.9, mat=mat)
+        # small windows high up (dark recesses)
+        for sx in (-1, 1):
+            box('win', cx + sx * w * 0.2 - 0.5, cx + sx * w * 0.2 + 0.5, cy - d / 2 - 0.05, cy - d / 2 + 0.3, z0 + h - 5, z0 + h - 3.4, M['dark'], bevel=0)
+
+
+def wall_run(x0, y0, x1, y1, z0, h, thick, mat, detail, crenel=True):
+    xa, xb = sorted((x0, x1))
+    ya, yb = sorted((y0, y1))
+    if xa == xb:
+        xa, xb = xa - thick / 2, xb + thick / 2
+    if ya == yb:
+        ya, yb = ya - thick / 2, yb + thick / 2
+    box('wall', xa, xb, ya, yb, z0, z0 + h, mat)
+    if crenel and detail == 'near':
+        merlons(x0, y0, x1, y1, z0 + h, size=1.0, gap=0.8, mat=mat, depth=thick * 0.6)
+
+
+# ───────────────────────── the sanctuary ─────────────────────────
+SANCT_MODE = 'solid'      # 'solid' | 'none' (the fall sequence builds its own block-by-block sanctuary)
+
+
+def sanctuary(z0, detail):
+    if SANCT_MODE == 'none':
+        return
+    before = set(bpy.data.objects)
+    _sanctuary(z0, detail)
+    for o in set(bpy.data.objects) - before:
+        o['sanct'] = 1
+
+
+def _sanctuary(z0, detail):
+    m = mats()
+    W, H, D = 50.0, 50.0, 50.0
+    porch_d = 11.0
+    # the wide front (porch "shoulders") and the narrower body behind
+    box('naos_front', -W / 2, W / 2, 0, porch_d, z0, z0 + H, m['marble'], bevel=0.08)
+    box('naos_body', -17.5, 17.5, porch_d, D, z0, z0 + H * 0.82, m['marble'], bevel=0.08)
+    # the deep porch opening (20 × 70 cubits) with a stepped frame, golden doors at the back
+    ow, oh = 10.0, 35.0
+    box('porch_void', -ow / 2, ow / 2, -0.2, porch_d - 2.0, z0, z0 + oh, m['dark'], bevel=0)
+    for k, (dw, dh) in enumerate(((1.6, 1.4), (0.8, 0.7))):
+        box(f'porch_frame{k}', -ow / 2 - dw, -ow / 2, -0.4 - 0.2 * k, 0.6, z0, z0 + oh + dh, m['marble'], bevel=0.05)
+        box(f'porch_frame{k}b', ow / 2, ow / 2 + dw, -0.4 - 0.2 * k, 0.6, z0, z0 + oh + dh, m['marble'], bevel=0.05)
+        box(f'porch_lintel{k}', -ow / 2 - dw, ow / 2 + dw, -0.4 - 0.2 * k, 0.6, z0 + oh, z0 + oh + dh, m['marble'], bevel=0.05)
+    # golden doors + the golden vine above them (Josephus, War 5.5.4)
+    box('doors', -3.2, 3.2, porch_d - 2.2, porch_d - 1.9, z0, z0 + 14, m['gold'], bevel=0.02)
+    box('door_seam', -0.06, 0.06, porch_d - 2.3, porch_d - 2.15, z0, z0 + 14, m['dark'], bevel=0)
+    rng = random.Random(7)
+    for k in range(70):
+        x = rng.uniform(-4.6, 4.6)
+        zz = z0 + 15 + rng.uniform(0, 3.5)
+        me = _LATHE.get('grape') or lathe_mesh('grape', [(0.0, -0.5), (0.35, -0.35), (0.42, 0), (0.3, 0.3), (0.0, 0.4)], 8)
+        if not me.materials:
+            me.materials.append(m['gold'])
+        o = bpy.data.objects.new('vine', me)
+        kit.COL.objects.link(o)
+        o.location = (x, porch_d - 2.3, zz)
+        o.scale = [rng.uniform(0.5, 1.0)] * 3
+    # engaged columns (2 pink-marble beside the opening, 2 at the corners) with gilded capitals
+    for x in (-W / 2 + 1.6, -ow / 2 - 4.2, ow / 2 + 4.2, W / 2 - 1.6):
+        column(x, -0.9, z0, H * 0.78, 1.4, detail, m['marble_pink'] if abs(x) < 15 else m['marble'], m['gold'], m['marble'])
+    # gold frieze band, cornice, parapet + golden spikes
+    zf = z0 + H * 0.8
+    box('frieze', -W / 2 - 0.3, W / 2 + 0.3, -1.6, porch_d + 0.3, zf, zf + 3.0, m['gold'], bevel=0.04)
+    box('cornice', -W / 2 - 1.0, W / 2 + 1.0, -2.3, porch_d + 1.0, zf + 3.0, zf + 4.2, m['marble'], bevel=0.1)
+    box('attic', -W / 2, W / 2, -1.2, porch_d, zf + 4.2, z0 + H, m['marble'], bevel=0.06)
+    box('parapet_gold', -W / 2 - 0.4, W / 2 + 0.4, -1.6, porch_d + 0.4, z0 + H, z0 + H + 0.8, m['gold'], bevel=0.03)
+    for (a, b, c, d) in ((-W / 2, -1.4, W / 2, -1.4), (-W / 2, -1.4, -W / 2, porch_d), (W / 2, -1.4, W / 2, porch_d)):
+        spikes(a, b, c, d, z0 + H + 0.8, h=1.8, gap=1.3, mat=m['gold'])
+    spikes(-17.5, D, 17.5, D, z0 + H * 0.82, h=1.6, gap=1.4, mat=m['gold'])
+    spikes(-17.5, porch_d, -17.5, D, z0 + H * 0.82, h=1.6, gap=1.4, mat=m['gold'])
+    spikes(17.5, porch_d, 17.5, D, z0 + H * 0.82, h=1.6, gap=1.4, mat=m['gold'])
+    box('body_gold', -17.8, 17.8, porch_d, D + 0.3, z0 + H * 0.82 - 2.2, z0 + H * 0.82, m['gold'], bevel=0.03)
+    # the 12 steps up to the porch
+    for k in range(12):
+        box(f'step{k}', -16, 16, -2.4 - 12 * 0.55 + k * 0.55, -2.4, z0 - 6 + k * 0.5, z0 - 6 + (k + 1) * 0.5, m['marble'], bevel=0.02)
+
+
+def altar(cx, cy, z0):
+    m = mats()
+    # the great altar of UNHEWN stones (Exodus 20:25; Middot 3): 32 cubits square at the base, stepped, horns at the corners
+    for k, (s, h) in enumerate(((16, 1.0), (14, 2.5), (12.5, 2.5))):
+        zb = z0 + sum(hh for _, hh in ((16, 1.0), (14, 2.5), (12.5, 2.5))[:k])
+        box(f'altar{k}', cx - s / 2, cx + s / 2, cy - s / 2, cy + s / 2, zb, zb + h, m['unhewn'], bevel=0.12)
+    top = z0 + 6.0
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            box('horn', cx + sx * 5.6 - 0.5, cx + sx * 5.6 + 0.5, cy + sy * 5.6 - 0.5, cy + sy * 5.6 + 0.5, top, top + 1.0, m['unhewn'], bevel=0.2)
+    # the ramp on the south side
+    me = bpy.data.meshes.new('ramp')
+    bm = bmesh.new()
+    x0, x1 = cx + 6.25, cx + 6.25 + 16
+    vs = [bm.verts.new(v) for v in ((x0, cy - 4, top), (x0, cy + 4, top), (x1, cy + 4, z0), (x1, cy - 4, z0), (x0, cy - 4, z0), (x0, cy + 4, z0))]
+    bm.faces.new((vs[0], vs[1], vs[2], vs[3]))
+    bm.faces.new((vs[0], vs[3], vs[4]))
+    bm.faces.new((vs[1], vs[5], vs[2]))
+    bm.faces.new((vs[4], vs[3], vs[2], vs[5]))
+    bm.faces.new((vs[0], vs[4], vs[5], vs[1]))
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new('ramp', me)
+    kit.COL.objects.link(o)
+    me.materials.append(m['unhewn'])
+
+
+def inner_courts(detail):
+    """Court of Priests/Israel around the sanctuary + the Court of Women to the east, walls, gate towers, Nicanor steps."""
+    m = mats()
+    zi, zw = 5.5, 3.0
+    # raised platforms
+    box('court_israel', -46, 46, -60, 72, 0, zi, m['ashlar_fine'], bevel=0.05)
+    box('court_women', -34, 34, -128, -60, 0, zw, m['ashlar_fine'], bevel=0.05)
+    box('pave_israel', -45, 45, -59, 71, zi, zi + 0.05, m['pave'], bevel=0)
+    box('pave_women', -33, 33, -127, -61, zw, zw + 0.05, m['pave'], bevel=0)
+    H = 18.0
+    for (a, b, c, d) in ((-46, -60, -46, 72), (46, -60, 46, 72), (-46, 72, 46, 72)):
+        wall_run(a, b, c, d, zi, H, 2.5, m['ashlar'], detail)
+    wall_run(-46, -60, -8, -60, zi, H, 2.5, m['ashlar'], detail)
+    wall_run(8, -60, 46, -60, zi, H, 2.5, m['ashlar'], detail)
+    for (a, b, c, d) in ((-34, -128, -34, -60), (34, -128, 34, -60)):
+        wall_run(a, b, c, d, zw, 14, 2.2, m['ashlar'], detail)
+    wall_run(-34, -128, -6, -128, zw, 14, 2.2, m['ashlar'], detail)
+    wall_run(6, -128, 34, -128, zw, 14, 2.2, m['ashlar'], detail)
+    # gate towers (square, crenellated) on the inner court
+    for (cx, cy) in ((-46, -60), (46, -60), (-46, 72), (46, 72), (-46, -10), (46, -10), (-46, 30), (46, 30), (-34, -128), (34, -128)):
+        tower(cx, cy, 11, 11, zi if cy > -61 else zw, 24 if cy > -61 else 19, m['ashlar'], detail)
+    # the Nicanor gate (bronze doors) with its 15 semicircular steps
+    box('nicanor', -10, 10, -63, -57, zw, zw + 20, m['ashlar_fine'])
+    box('nicanor_door', -4, 4, -63.15, -62.8, zw + 3, zw + 15, m['gold'], bevel=0.02)
+    for k in range(15):
+        r = 10 - k * 0.45
+        me = lathe_mesh(f'nstep{k}', [(0, 0), (r, 0), (r, 0.17), (0, 0.17)], 40)
+        if not me.materials:
+            me.materials.append(m['marble'])
+        o = bpy.data.objects.new('nstep', me)
+        kit.COL.objects.link(o)
+        o.location = (0, -66, zw + k * 0.17)
+        o.scale = (1, 0.6, 1)
+    # the Beautiful Gate (east, Acts 3:2) — Corinthian bronze doors
+    box('beautiful', -8, 8, -131, -125, 0, 18, m['ashlar_fine'])
+    box('beautiful_door', -3.5, 3.5, -131.2, -130.9, 1.5, 13, m['gold'], bevel=0.02)
+    # inner colonnades along the Court of Women
+    if detail == 'near':
+        for x in (-30, 30):
+            colonnade(x, -124, x, -64, zw, 7, 0.45, 3.6, detail, m['marble'], m['marble'])
+    # the soreg: a low lattice balustrade warning Gentiles not to go further
+    for (a, b, c, d) in ((-58, -140, -58, 84), (58, -140, 58, 84), (-58, -140, 58, -140), (-58, 84, 58, 84)):
+        xa, xb = sorted((a, c))
+        ya, yb = sorted((b, d))
+        box('soreg', xa - 0.25, xb + 0.25, ya - 0.25, yb + 0.25, 0, 1.4, m['marble'], bevel=0.08)
+    sanctuary(zi + 3.0, detail)
+    altar(0, -25, zi)
+
+
+def porticoes(detail, x0=-220, x1=260, y0=-150, y1=130):
+    """double colonnades round the Court of the Gentiles; the Royal Stoa (4 rows, taller nave) along the south side."""
+    m = mats()
+    sp = 4.6 if detail == 'near' else 9.0
+    H, D = 12.0, 15.0
+    # east (Solomon's Porch), west, north: two rows + back wall + flat roof
+    for (ax, ay, bx, by, nx, ny) in ((x0, y0, x1 - 32, y0, 0, 1), (x0, y1, x1 - 32, y1, 0, -1), (x0, y0, x0, y1, 1, 0)):
+        wall_run(ax, ay, bx, by, 0, H + 1.5, 2.0, m['ashlar'], detail, crenel=False)
+        for k in (1, 2):
+            o = k * D / 2.2
+            colonnade(ax + nx * o, ay + ny * o, bx + nx * o, by + ny * o, 0, H, 0.55, sp, detail, m['marble'], m['marble'])
+        xa, xb = sorted((ax, bx + nx * D))
+        ya, yb = sorted((ay, by + ny * D))
+        box('roof', xa - 0.5, xb + 0.5, ya - 0.5, yb + 0.5, H, H + 1.2, m['plaster'], bevel=0.05)
+        box('beams', xa, xb, ya, yb, H - 0.6, H, m['wood'], bevel=0)
+    # the Royal Stoa (south): 4 rows, outer aisles 15 m tall, central nave rising to ~30 m with clerestory
+    sx = x1 - 32
+    wall_run(x1, y0, x1, y1, 0, 22, 2.5, m['ashlar'], detail, crenel=False)
+    for k, (o, h) in enumerate(((7, 15), (16, 22), (25, 22), (32, 15))):
+        colonnade(x1 - o, y0, x1 - o, y1, 0, h, 0.8 if h > 15 else 0.65, sp * 1.1, detail, m['marble'], m['marble'])
+    box('stoa_roof_side1', sx - 0.5, sx + 8, y0, y1, 15, 16.2, m['plaster'])
+    box('stoa_roof_side2', x1 - 8, x1 + 0.5, y0, y1, 15, 16.2, m['plaster'])
+    box('stoa_clerestory', x1 - 25.5, x1 - 15.5, y0, y1, 15, 26, m['ashlar_fine'])
+    box('stoa_roof_nave', x1 - 26.5, x1 - 14.5, y0, y1, 26, 27.5, m['roof_tile'])
+    # paving of the court
+    box('court_pave', x0, x1, y0, y1, -0.3, 0.0, m['pave'], bevel=0)
+
+
+def platform_walls(x0=-220, x1=260, y0=-150, y1=130, depth=34.0):
+    """the Temple Mount retaining walls of Herodian ashlar, with pilasters on the upper courses (as at Hebron)."""
+    m = mats()
+    t = 4.0
+    for (a, b, c, d) in ((x0, y0, x1, y0), (x0, y1, x1, y1), (x0, y0, x0, y1), (x1, y0, x1, y1)):
+        xa, xb = sorted((a, c))
+        ya, yb = sorted((b, d))
+        box('mount_wall', xa - t, xb + t, ya - t, yb + t, -depth, 0.0, m['ashlar'], bevel=0.1)
+    # pilasters along the east face (seen from the Mount of Olives)
+    for k in range(int((x1 - x0) / 7)):
+        x = x0 + 3.5 + k * 7
+        box('pilaster', x - 0.9, x + 0.9, y0 - t - 0.6, y0 - t, -10, -0.5, m['ashlar'], bevel=0.05)
+    # Shushan / Golden gate block in the east wall
+    box('east_gate', -14, 14, y0 - t - 1.5, y0 + 2, -4, 10, m['ashlar'])
+
+
+def antonia(x=-220, y=130):
+    m = mats()
+    box('antonia', x - 10, x + 45, y - 60, y + 8, -10, 22, m['ashlar'])
+    for (dx, dy, h) in ((-10, -60, 34), (45, -60, 48), (-10, 8, 34), (45, 8, 34)):
+        tower(x + dx, y + dy, 12, 12, -10, h, m['ashlar'], 'far')
+
+
+def city(region, seed, z_fn, n=700, avoid=None):
+    """flat-roofed limestone houses (courtyard houses, parapets, a few red-tiled Hellenistic roofs), streets between."""
+    m = mats()
+    rng = random.Random(seed)
+    x0, x1, y0, y1 = region
+    for k in range(n):
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        if avoid and avoid(x, y):
+            continue
+        w, d, h = rng.uniform(6, 16), rng.uniform(6, 14), rng.uniform(4, 9)
+        z = z_fn(x, y)
+        mt = m['plaster'] if rng.random() < 0.55 else m['ashlar_fine'] if rng.random() < 0.6 else m['plaster2']
+        box('house', x - w / 2, x + w / 2, y - d / 2, y + d / 2, z - 3, z + h, mt, bevel=0.05)
+        box('parapet', x - w / 2, x + w / 2, y - d / 2, y + d / 2, z + h, z + h + 0.5, mt, bevel=0.03)
+        if rng.random() < 0.12:     # a Hellenistic-style house with a tiled roof
+            box('tiles', x - w / 2 - 0.3, x + w / 2 + 0.3, y - d / 2 - 0.3, y + d / 2 + 0.3, z + h + 0.5, z + h + 1.6, m['roof_tile'], bevel=0.3)
+
+
+def herod_temple(detail='near', with_city=True, ground_z=None):
+    mats()
+    root = bpy.data.objects.new('TempleRoot', None)
+    kit.COL.objects.link(root)
+    before = set(bpy.data.objects)
+    platform_walls()
+    porticoes(detail)
+    inner_courts(detail)
+    antonia()
+    if with_city:
+        zf = ground_z or (lambda x, y: -12 + 0.02 * (y - 130))
+        city((-260, 420, 160, 620), 11, zf, n=900 if detail == 'far' else 500)
+        city((300, 520, -150, 320), 12, lambda x, y: -18 + 0.03 * (x - 300), n=350)
+    for o in set(bpy.data.objects) - before:
+        if o.parent is None:
+            o.parent = root
+    return root

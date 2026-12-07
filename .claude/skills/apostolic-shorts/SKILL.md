@@ -15,6 +15,9 @@ political questions answered from Scripture, and HIDDEN ENDINGS (payoff = last l
 Idea bank: `docs/VIDEO_IDEAS.md`.**
 
 Files in this skill (open them when the step needs them):
+- **`references/REALISM_STANDARD.md` — READ FOR EVERY VIDEO (owner, 2026-12-07): real detailed places (Blender plates), characters
+  on measured ground, depth-slice parallax for camera moves, planted walking, rigid-body physics for anything that falls/tips,
+  holy anger that reads, Christ's even hair, textures + colour grade, varied trees, research first.**
 - **`src/lore/` (repo) — the VISUAL & HISTORICAL KNOWLEDGE BASE (owner, 2026-12-07): period dress, architecture, landscapes and
   plants, 25 scene staging blueprints, historical palettes, and the lighting/shadow engine (`src/components/environment/
   AtmosphericLighting.tsx`). Read the matching file before designing any biblical or early-Church scene.**
