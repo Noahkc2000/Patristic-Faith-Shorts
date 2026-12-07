@@ -295,8 +295,8 @@ def plate_macro(preview):
     nz = nt.nodes.new('ShaderNodeTexNoise')
     nz.inputs['Scale'].default_value = 60.0
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].color = pt.hex_lin('#7D8A66') + (1,)
-    ramp.color_ramp.elements[1].color = pt.hex_lin('#A9B08E') + (1,)
+    ramp.color_ramp.elements[0].color = pt.hex_lin('#7D8A66')
+    ramp.color_ramp.elements[1].color = pt.hex_lin('#A9B08E')
     nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], bs.inputs['Base Color'])
     bs.inputs['Roughness'].default_value = 0.55

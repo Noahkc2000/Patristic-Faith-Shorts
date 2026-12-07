@@ -270,8 +270,13 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
         chunks.append(fk.terrain(f'near{k}', near[0], near[1], y0, y1 + 0.02, (nx, ny), nf, G))
     near_t = chunks
     FM = far_mat()
-    flank_l = lambda x, y: base(min(y, near[3])) + 0.04 * (near[0] - x) + 3 * fk.noise.noise(fk.V(x * 0.03, y * 0.03, 2))
-    flank_r = lambda x, y: base(min(y, near[3])) + 0.04 * (x - near[1]) + 3 * fk.noise.noise(fk.V(x * 0.03, y * 0.03, 4))
+    # the flanks start EXACTLY at the near slope's height along their join (terrace drops included, 0.6 m under it so the sheets
+    # overlap) and only then rise and roll — v2's flanks ignored the ~6 m of terraces: a raised edge the lens looked UNDER
+    def flank(x, y, edge, dist, seed_):
+        yy = min(y, near[3])
+        return nf(edge, yy) - 0.6 + 0.04 * dist + 3 * fk.noise.noise(fk.V(x * 0.03, y * 0.03, seed_)) * min(1.0, dist / 30.0)
+    flank_l = lambda x, y: flank(x, y, near[0], near[0] - x, 2)
+    flank_r = lambda x, y: flank(x, y, near[1], x - near[1], 4)
     # v2 (fig review): the 12 terraces step the near slope DOWN ~6.6 m, but 'mid' started at base() + noise — a 6–12 m LEDGE
     # with a gap under it: wide lenses looked UNDER the far sheet (its dark underside = an "asphalt band"; it also shadowed the
     # flanks). Now mid starts exactly at the height of whatever ends at the seam and blends into its own shape over 150 m
@@ -281,7 +286,8 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
         return flank_l(x, near[3]) if x < near[0] else flank_r(x, near[3])
     mfn0 = mid_fn(seed)
     def mfn(x, y):
-        s0 = seam(x) - 0.3
+        s0 = seam(x) - 3.0         # 3 m BELOW its neighbours: the flank/near grids sample the bumps differently (19 vs 16 m
+                                   # cells), so −0.3 still left gaps to look under; a drop facing away from the camera is never seen
         return s0 + (mfn0(x, y) - s0) * sstep(near[3], near[3] + 150, y)
     mid = fk.terrain('mid', -1600, 1600, near[3] - 2, 3300, (200, 230), mfn, FM)
     farf = lambda x, y: base(3300) + 40 + 160 * fk.noise.noise(fk.V(x * 0.0009 + seed, y * 0.0009, 0)) + 60 * fk.noise.noise(fk.V(x * 0.003, y * 0.003, seed))
