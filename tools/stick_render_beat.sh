@@ -11,7 +11,7 @@ if(!r.length){console.error('no beat');process.exit(1)}
 console.log(Math.min(...r.map(b=>b.from)), Math.max(...r.map(b=>b.from+b.dur))-1)})")
 echo "beats $IDS → frames $A-$B"
 TMP=$(mktemp -d)
-npx remotion render "$COMP" "$TMP/seg.mp4" --frames="$A-$B" --concurrency=4 --muted
+npx remotion render "$COMP" "$TMP/seg.mp4" --frames="$A-$B" --concurrency=4 --muted ${REMOTION_BROWSER_EXECUTABLE:+--browser-executable=$REMOTION_BROWSER_EXECUTABLE}
 FPS=30
 N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$PREV")
 ffmpeg -loglevel error -y -i "$PREV" -i "$TMP/seg.mp4" -filter_complex \

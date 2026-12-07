@@ -1,6 +1,6 @@
 # 023 — The Captain Outside His Own Plane
 
-**Channel:** Stickman videos · **Style:** Calm Voice, Loud Picture (`original-shorts-storyteller`) · **Category:** 3 · Catastrophic Accidents & Near-Misses · **Length:** 35–45 s · **Status:** script ready, not yet animated
+**Channel:** Stickman videos · **Style:** Calm Voice, Loud Picture (`original-shorts-storyteller`) · **Category:** 3 · Catastrophic Accidents & Near-Misses · **Length:** 35–45 s · **Status:** 🎬 made 2026-12-07 (`CaptainVideo`, src/stickman/captain/, 54.4 s, owner's PVC voice)
 
 **The Clock:** MINUTES TO LANDING — counts down from 22 (the windscreen blows out) to 0 (Southampton runway).  
 **Colour arc:** clean airline blue-white → hangar fluorescent green at night → violent white wind-blast in the cockpit → warm runway sunlight.
@@ -140,3 +140,18 @@ enough.") · 2 GRAB THE BELT · 3 HOLD ON ANYWAY · 4 FLY ON ALONE. **Receipts:*
 cuts to nothing for ~0.5 s). **Loop:** handover — "…Right next to the window." → "The captain of this plane is halfway out
 of the window." **Fork:** "He matched the bolts by eye on a short-staffed night shift. His fault, or the system's?"
 **Title:** The Captain Outside His Own Plane · **Hashtags:** #Shorts #aviation #history
+
+## Made — 2026-12-07 (CaptainVideo)
+Built on the Rick's-Clips beat engine: 30 beats over 54.4 s (avg 1.8 s), `src/stickman/captain/timeline.ts`, one scene
+file per place (Exterior, Cockpit, Hangar, Bolts, Airfield, After). Sound: library effects only, no music
+(`tools/sfx_stick_captain.py`); one silence drop after "blows out.".
+Truth notes kept on screen: the 6 other bolts (right diameter, too short) are neutral grey, never "correct"; the bolt
+cut-away is to scale (4.83 mm vs 4.17 mm); no invented quotes (the crew's fear is narrated, not quoted); the receipts are
+AAIB 1/92 (84 of 90 bolts, 0.66 mm; ~20 minutes) and news reports (back flying in under 5 months).
+
+**Posting text**
+- **Title:** The Captain Outside His Own Plane
+- **Description:** In 1990 a windscreen blew out at 17,000 feet and the captain went with it. The crew held on to him
+  for about 20 minutes, and he lived. Sources: AAIB Aircraft Accident Report 1/92 (BAC One-Eleven G-BJRT).
+  #Shorts #aviation #history
+- **Pinned comment (the Fork):** He matched the bolts by eye on a short-staffed night shift. His fault, or the system's?

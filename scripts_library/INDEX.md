@@ -37,7 +37,7 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 | 020 | 10 Medical & Science | Barry Marshall drinks a culture of H. pylori to prove ulcers are bacterial (1984) | He gave himself the disease to win the argument | Days until symptoms | ✅ |
 | 021 | 1 Inventions & Mistakes | Bat bombs: armed bats escape and set their own test base on fire (Carlsbad, New Mexico, 1943) | "This man is not a nut" — the bats followed the plan exactly | Bomb-timer dial + flip date (v2) | ✅ v2 |
 | 022 | 2 War & Deception | Hannibal's 2,000 oxen with torches on their horns (Italy, 217 BC) | The Roman guards chase a herd of cattle | Guards on the pass (4,000 → 0) | ✅ |
-| 023 | 3 Accidents & Near-Misses | BA Flight 5390: captain half sucked out of the window, crew hold on (1990) | 22 minutes holding on · wrong bolts by eye | Minutes to landing | ✅ |
+| 023 | 3 Accidents & Near-Misses | BA Flight 5390: captain half sucked out of the window, crew hold on (1990) | 22 minutes holding on · wrong bolts by eye | Minutes to landing | 🎬 made |
 | 024 | 4 Deep Sea & Maritime | The Draupner wave, first measured rogue wave (North Sea, 1 Jan 1995) | The laser doesn't care what the maths says | Wave height metre | ✅ |
 | 025 | 5 Animals | Bobbie the Wonder Dog walks ~2,500 miles home (Indiana → Oregon, 1923–24) | Lost on a road trip, home in about 6 months | Miles walked | ✅ |
 | 026 | 6 Space | Sergei Krikalev in orbit while the USSR dissolves (1991–92) | He took off from one country and landed in another | Days in orbit | ✅ |

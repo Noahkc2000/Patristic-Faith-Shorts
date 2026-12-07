@@ -185,3 +185,23 @@
   caption band (1190–1382) sat on faces when characters stood with feet at ~1500 → faces must be above ~1150
   (feet ~1700+, camera centred low, punches aimed AT the face); (4) a Blender plate's foreground desk covered a
   character placed at the 'front' anchor — check what the fg plate covers before placing people.
+
+## 2026-12-07 — 023 "The Captain Outside His Own Plane" (CaptainVideo) — what the self-audit caught
+- A body lying ON a surface (the captain on the roof) must sit ABOVE the surface line, or the "inside" clip eats it: lift
+  the hip onto the frame and rotate the body to the surface's slope; slide the set so the face lands mid-frame.
+- Front-view cockpit = the nose skin with window HOLES over the interior (Front in captain/scenes/Cockpit.tsx): the captain
+  (LEFT seat) is on the VIEWER'S RIGHT. Anything that goes "out" of a window just moves up behind the skin.
+- Reaching hands that grip something in FRONT of the reacher (a belt on legs nearer the camera) must be drawn AFTER that
+  thing, or the grip disappears. Never fake it with stray sleeve bars — draw only the fists over the belt.
+- An arm whose target is above the head crosses the face: move the target or the person (gripping at chest height).
+- When faces fill the top half, DECISION stamps go BELOW the caption band (y ≈ 1462), never over a face or a name label.
+- The Clock must match the picture: the altimeter can't read 6,000 ft while the wheels are still near the runway — keep
+  it low through the lift-off beat and time-lapse the climb in the NEXT beat.
+- Receipts never carry quotation marks unless the exact words are documented ("by their own accounts" ≠ a quote).
+- Planes on runways: tracking camera, marks stream past at ground speed (k px/m × m/s), rotate about the main gear, keep
+  the jet above the caption band (lift the whole set, zoom ~1.15).
+- No jet in the libraries: the pro "Extreme Winds" recording low-passed (~700 Hz) reads as engines; un-filtered it is the gale.
+- [2026-12-07] QA TOOL FIX (023): `tools/qa_retention.py` R7 (mute captions) ignored `CAP_BAND` and always read rows 380–800,
+  so Stickman captions (y ≈ 1290) looked "missing". Now it reads the band you give it — Stickman: `CAP_BAND=1190,1382`.
+  R5 does not see a cut that stays on the same set (b10 → b11 runway): give such a beat a NEW framing on its first frame
+  (023 b11: hard cut to a tight low frame on the nose wheel, pull out as the jet climbs).

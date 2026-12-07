@@ -114,7 +114,7 @@ say('R6', 'PASS' if 0.25 <= cv <= 0.9 else 'WARN', f'rhythm variety: gap CV {cv:
 # R7 mute test — bold caption text = many near-white/yellow pixels next to near-black outline pixels in the band
 # (read the band at 1/4 size so the black outline survives: outlined text = light pixels touching dark pixels)
 BW, BH = 270, 105
-bandraw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-vf', f'fps={FPS},crop=iw:ih*420/1920:0:ih*380/1920,scale={BW}:{BH},format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+bandraw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-vf', f'fps={FPS},crop=iw:ih*{_band[1]-_band[0]}/1920:0:ih*{_band[0]}/1920,scale={BW}:{BH},format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
 bl = np.frombuffer(bandraw, dtype=np.uint8).reshape(-1, BH, BW).astype(np.int16)[:n]
 L = bl > 200
 D = bl < 60

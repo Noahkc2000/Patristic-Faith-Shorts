@@ -36,7 +36,8 @@ export type HatStyle = 'none' | 'cap' | 'beanie' | 'tricorn' | 'bowler' | 'chef'
   | 'fedora' | 'garrison' | 'officer' // 1940s: felt fedora, Army side/overseas cap, Navy officer's peaked cap
   | 'surgical' // a cloth surgeon's cap
   | 'kepi' | 'tophat' | 'slouch' | 'pickelhaube' | 'shako'; // 1850s–1870s: US Army 1858 forage cap, top hat, farmer's slouch hat, Prussian spiked helmet, Royal Marines shako
-export type TopStyle = 'tee' | 'cardigan' | 'polo' | 'hoodie' | 'suit' | 'coat' | 'dress' | 'apron' | 'stripes' | 'vest';
+export type TopStyle = 'tee' | 'cardigan' | 'polo' | 'hoodie' | 'suit' | 'coat' | 'dress' | 'apron' | 'stripes' | 'vest'
+  | 'shirt' | 'overalls'; // collared uniform shirt (pilots, crew, police) · work overalls with a chest pocket (mechanics, ground crew)
 export type Pt = [number, number];
 
 export type Look = {
@@ -64,6 +65,8 @@ export type Look = {
   necklace?: string;
   headMirror?: boolean; // a doctor's/dentist's head mirror on a band across the forehead
   tie?: string; // bow tie / necktie colour on suit/vest
+  epaulettes?: {n: number; color?: string; base?: string}; // rank stripes on the shoulders (airline captain 4, first officer 3; gold on navy)
+  nameTag?: boolean; // small badge on the chest (crew, staff)
   mask?: string; // surgical mask colour (covers nose + mouth, ties go back to the ears)
 };
 
@@ -544,7 +547,7 @@ function Hat({style, color, accent}: {style: HatStyle; color: string; accent?: s
 }
 
 // ───────────────────────── torso clothing ─────────────────────────
-function TorsoClothes({top, bottom, tw, bw, topY, botY, clipId, skirt, tie, necklace}: {top: Look['top']; bottom: string; tw: number; bw: number; topY: number; botY: number; clipId: string; skirt?: boolean; tie?: string; necklace?: string}) {
+function TorsoClothes({top, bottom, tw, bw, topY, botY, clipId, skirt, tie, necklace, epaulettes, nameTag}: {top: Look['top']; bottom: string; tw: number; bw: number; topY: number; botY: number; clipId: string; skirt?: boolean; tie?: string; necklace?: string; epaulettes?: Look['epaulettes']; nameTag?: boolean}) {
   const H = botY - topY;
   const c = top.color, c2 = top.color2 ?? '#F4EEDF', acc = top.accent ?? '#D9A93B';
   const dk = shade(c, -0.22);
@@ -555,6 +558,13 @@ function TorsoClothes({top, bottom, tw, bw, topY, botY, clipId, skirt, tie, neck
       {/* trousers band */}
       <rect x={-bw} y={band} width={bw * 2} height={H} fill={bottom} />
       <path d={`M ${-bw} ${band} L ${bw} ${band}`} stroke={shade(bottom, -0.35)} strokeWidth={5} />
+      {epaulettes && [-1, 1].map((sg) => (
+        <g key={'ep' + sg} transform={`translate(${sg * tw * 0.36} ${topY + 6}) rotate(${sg * 12})`}>
+          <rect x={-17} y={-8} width={34} height={20} rx={3} fill={epaulettes.base ?? '#1C2340'} stroke={INK} strokeWidth={2.6} />
+          {Array.from({length: epaulettes.n}, (_, i) => <rect key={i} x={-15} y={-6 + i * (16 / epaulettes.n)} width={30} height={Math.max(2, 16 / epaulettes.n - 1.6)} fill={epaulettes.color ?? '#E2B33C'} />)}
+        </g>
+      ))}
+      {nameTag && <rect x={-tw * 0.34} y={topY + 40} width={30} height={12} rx={2} fill="#E9E4D6" stroke={INK} strokeWidth={2} />}
       {/* soft form shade on the right side */}
       {top.style === 'cardigan' && (
         <g>
@@ -579,6 +589,23 @@ function TorsoClothes({top, bottom, tw, bw, topY, botY, clipId, skirt, tie, neck
           <path d={`M -34 ${topY + 4} Q 0 ${topY + 40} 34 ${topY + 4}`} fill="none" stroke={dk} strokeWidth={5} />
           <path d={`M -12 ${topY + 22} L -14 ${topY + 66} M 12 ${topY + 22} L 14 ${topY + 66}`} stroke={c2} strokeWidth={4} strokeLinecap="round" />
           <path d={`M ${-tw * 0.32} ${band - 4} L ${-tw * 0.24} ${band - (band - topY) * 0.36} L ${tw * 0.24} ${band - (band - topY) * 0.36} L ${tw * 0.32} ${band - 4}`} fill={dk} stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />
+        </g>
+      )}
+      {top.style === 'shirt' && (
+        <g>
+          {/* pointed collar, button placket, two breast pockets with flaps */}
+          <path d={`M -30 ${topY - 6} L -6 ${topY + 20} L -26 ${topY + 26} L -40 ${topY + 2} Z M 30 ${topY - 6} L 6 ${topY + 20} L 26 ${topY + 26} L 40 ${topY + 2} Z`} fill={shade(c, 0.12)} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+          <path d={`M 0 ${topY + 18} L 0 ${band}`} stroke={dk} strokeWidth={3} />
+          {[-1, 1].map((sg) => <path key={sg} d={`M ${sg * tw * 0.14} ${topY + 52} h ${sg * tw * 0.2} v 26 h ${-sg * tw * 0.2} Z M ${sg * tw * 0.14} ${topY + 52} h ${sg * tw * 0.2} l ${-sg * tw * 0.02} 10 h ${-sg * tw * 0.16} Z`} fill="none" stroke={dk} strokeWidth={2.6} strokeLinejoin="round" />)}
+          {tie && <path d={`M -7 ${topY + 14} L 7 ${topY + 14} L 10 ${topY + 58} L 0 ${topY + 70} L -10 ${topY + 58} Z`} fill={tie} stroke={INK} strokeWidth={3} strokeLinejoin="round" />}
+          {tie && <path d={`M -8 ${topY + 6} L 8 ${topY + 6} L 6 ${topY + 16} L -6 ${topY + 16} Z`} fill={tie} stroke={INK} strokeWidth={2.6} />}
+        </g>
+      )}
+      {top.style === 'overalls' && (
+        <g>
+          <rect x={-tw * 0.28} y={topY + 30} width={tw * 0.56} height={band - topY} fill={shade(c, -0.06)} stroke={INK} strokeWidth={3} />
+          <rect x={-tw * 0.16} y={topY + 44} width={tw * 0.32} height={34} rx={4} fill="none" stroke={dk} strokeWidth={3} />
+          {[-1, 1].map((sg) => <circle key={sg} cx={sg * tw * 0.22} cy={topY + 36} r={5} fill={acc} stroke={INK} strokeWidth={2.2} />)}
         </g>
       )}
       {(top.style === 'suit' || top.style === 'coat' || top.style === 'vest') && (
@@ -999,7 +1026,7 @@ export const Stick: React.FC<StickProps> = (p) => {
         {/* torso */}
         {L.top.style === 'hoodie' && <path d={`M -44 ${topY + 6} Q 0 ${topY - 30} 44 ${topY + 6} Z`} fill={shade(L.top.color, -0.15)} stroke={INK} strokeWidth={5} />}
         <path d={`M ${-tw / 2} ${topY + 34} C ${-tw / 2} ${topY - 8} ${tw / 2} ${topY - 8} ${tw / 2} ${topY + 34} L ${bw / 2} ${botY - 30} C ${bw / 2} ${botY + 10} ${-bw / 2} ${botY + 10} ${-bw / 2} ${botY - 30} Z`} fill={L.top.color} />
-        <TorsoClothes top={L.top} bottom={L.bottom} tw={tw} bw={bw} topY={topY} botY={botY} clipId={`${uid}-tc`} tie={L.tie} necklace={L.necklace} />
+        <TorsoClothes top={L.top} bottom={L.bottom} tw={tw} bw={bw} topY={topY} botY={botY} clipId={`${uid}-tc`} tie={L.tie} necklace={L.necklace} epaulettes={L.epaulettes} nameTag={L.nameTag} />
         {L.top.style === 'dress' && (
           <path d={`M ${-bw / 2 - 2} ${botY - 44} L ${-bw / 2 - 26} ${botY + 26} Q 0 ${botY + 40} ${bw / 2 + 26} ${botY + 26} L ${bw / 2 + 2} ${botY - 44} Z`} fill={L.bottom} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
         )}

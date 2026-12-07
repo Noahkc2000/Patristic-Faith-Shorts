@@ -1,0 +1,717 @@
+[
+ {
+  "word": "The",
+  "start": 0.1,
+  "end": 0.2
+ },
+ {
+  "word": "captain",
+  "start": 0.24,
+  "end": 0.56
+ },
+ {
+  "word": "of",
+  "start": 0.6,
+  "end": 0.66
+ },
+ {
+  "word": "this",
+  "start": 0.7,
+  "end": 0.88
+ },
+ {
+  "word": "plane",
+  "start": 0.94,
+  "end": 1.24
+ },
+ {
+  "word": "is",
+  "start": 1.28,
+  "end": 1.44
+ },
+ {
+  "word": "halfway",
+  "start": 1.52,
+  "end": 1.9
+ },
+ {
+  "word": "out",
+  "start": 1.92,
+  "end": 2.0
+ },
+ {
+  "word": "of",
+  "start": 2.04,
+  "end": 2.08
+ },
+ {
+  "word": "the",
+  "start": 2.12,
+  "end": 2.18
+ },
+ {
+  "word": "window",
+  "start": 2.24,
+  "end": 2.62
+ },
+ {
+  "word": "at",
+  "start": 2.96,
+  "end": 3.1
+ },
+ {
+  "word": "17,000",
+  "start": 3.16,
+  "end": 4.16
+ },
+ {
+  "word": "feet.",
+  "start": 4.3,
+  "end": 4.58
+ },
+ {
+  "word": "A",
+  "start": 5.04,
+  "end": 5.08
+ },
+ {
+  "word": "day",
+  "start": 5.16,
+  "end": 5.3
+ },
+ {
+  "word": "earlier,",
+  "start": 5.4,
+  "end": 5.8
+ },
+ {
+  "word": "a",
+  "start": 6.02,
+  "end": 6.06
+ },
+ {
+  "word": "manager",
+  "start": 6.12,
+  "end": 6.46
+ },
+ {
+  "word": "replaces",
+  "start": 6.52,
+  "end": 7.04
+ },
+ {
+  "word": "this",
+  "start": 7.1,
+  "end": 7.26
+ },
+ {
+  "word": "windscreen.",
+  "start": 7.32,
+  "end": 7.84
+ },
+ {
+  "word": "He",
+  "start": 8.28,
+  "end": 8.34
+ },
+ {
+  "word": "matches",
+  "start": 8.4,
+  "end": 8.7
+ },
+ {
+  "word": "the",
+  "start": 8.74,
+  "end": 8.82
+ },
+ {
+  "word": "bolts",
+  "start": 8.86,
+  "end": 9.08
+ },
+ {
+  "word": "by",
+  "start": 9.12,
+  "end": 9.3
+ },
+ {
+  "word": "eye,",
+  "start": 9.42,
+  "end": 9.66
+ },
+ {
+  "word": "not",
+  "start": 9.94,
+  "end": 10.12
+ },
+ {
+  "word": "from",
+  "start": 10.18,
+  "end": 10.28
+ },
+ {
+  "word": "the",
+  "start": 10.32,
+  "end": 10.38
+ },
+ {
+  "word": "manual.",
+  "start": 10.44,
+  "end": 10.8
+ },
+ {
+  "word": "Close",
+  "start": 11.24,
+  "end": 11.44
+ },
+ {
+  "word": "enough.",
+  "start": 11.48,
+  "end": 11.78
+ },
+ {
+  "word": "84",
+  "start": 12.26,
+  "end": 12.78
+ },
+ {
+  "word": "of",
+  "start": 12.84,
+  "end": 12.9
+ },
+ {
+  "word": "the",
+  "start": 12.94,
+  "end": 13.02
+ },
+ {
+  "word": "90",
+  "start": 13.1,
+  "end": 13.46
+ },
+ {
+  "word": "are",
+  "start": 13.52,
+  "end": 13.66
+ },
+ {
+  "word": "too",
+  "start": 13.76,
+  "end": 13.94
+ },
+ {
+  "word": "thin",
+  "start": 14.08,
+  "end": 14.34
+ },
+ {
+  "word": "by",
+  "start": 14.7,
+  "end": 14.82
+ },
+ {
+  "word": "less",
+  "start": 14.92,
+  "end": 15.16
+ },
+ {
+  "word": "than",
+  "start": 15.22,
+  "end": 15.32
+ },
+ {
+  "word": "a",
+  "start": 15.36,
+  "end": 15.4
+ },
+ {
+  "word": "millimetre.",
+  "start": 15.54,
+  "end": 16.079
+ },
+ {
+  "word": "Sunday",
+  "start": 16.74,
+  "end": 17.02
+ },
+ {
+  "word": "morning,",
+  "start": 17.08,
+  "end": 17.36
+ },
+ {
+  "word": "Flight",
+  "start": 17.7,
+  "end": 17.92
+ },
+ {
+  "word": "5390",
+  "start": 18.12,
+  "end": 18.86
+ },
+ {
+  "word": "takes",
+  "start": 18.96,
+  "end": 19.18
+ },
+ {
+  "word": "off",
+  "start": 19.24,
+  "end": 19.4
+ },
+ {
+  "word": "for",
+  "start": 19.42,
+  "end": 19.54
+ },
+ {
+  "word": "Spain.",
+  "start": 19.6,
+  "end": 19.94
+ },
+ {
+  "word": "Climbing",
+  "start": 20.4,
+  "end": 20.68
+ },
+ {
+  "word": "past",
+  "start": 20.76,
+  "end": 20.98
+ },
+ {
+  "word": "17,000",
+  "start": 21.04,
+  "end": 21.98
+ },
+ {
+  "word": "feet,",
+  "start": 22.12,
+  "end": 22.34
+ },
+ {
+  "word": "the",
+  "start": 22.62,
+  "end": 22.72
+ },
+ {
+  "word": "windscreen",
+  "start": 22.78,
+  "end": 23.24
+ },
+ {
+  "word": "blows",
+  "start": 23.3,
+  "end": 23.54
+ },
+ {
+  "word": "out.",
+  "start": 23.6,
+  "end": 23.78
+ },
+ {
+  "word": "Out",
+  "start": 24.48,
+  "end": 24.62
+ },
+ {
+  "word": "goes",
+  "start": 24.68,
+  "end": 24.86
+ },
+ {
+  "word": "the",
+  "start": 24.9,
+  "end": 24.96
+ },
+ {
+  "word": "captain,",
+  "start": 25.02,
+  "end": 25.42
+ },
+ {
+  "word": "headfirst.",
+  "start": 25.74,
+  "end": 26.4
+ },
+ {
+  "word": "His",
+  "start": 26.72,
+  "end": 26.86
+ },
+ {
+  "word": "knees",
+  "start": 26.9,
+  "end": 27.22
+ },
+ {
+  "word": "catch",
+  "start": 27.28,
+  "end": 27.5
+ },
+ {
+  "word": "on",
+  "start": 27.52,
+  "end": 27.58
+ },
+ {
+  "word": "the",
+  "start": 27.62,
+  "end": 27.66
+ },
+ {
+  "word": "controls.",
+  "start": 27.72,
+  "end": 28.26
+ },
+ {
+  "word": "Flight",
+  "start": 28.66,
+  "end": 28.84
+ },
+ {
+  "word": "attendant",
+  "start": 28.88,
+  "end": 29.26
+ },
+ {
+  "word": "Nigel",
+  "start": 29.32,
+  "end": 29.62
+ },
+ {
+  "word": "Ogden",
+  "start": 29.74,
+  "end": 30.02
+ },
+ {
+  "word": "grabs",
+  "start": 30.14,
+  "end": 30.44
+ },
+ {
+  "word": "his",
+  "start": 30.46,
+  "end": 30.62
+ },
+ {
+  "word": "belt",
+  "start": 30.66,
+  "end": 31.04
+ },
+ {
+  "word": "and",
+  "start": 31.08,
+  "end": 31.24
+ },
+ {
+  "word": "doesn't",
+  "start": 31.28,
+  "end": 31.54
+ },
+ {
+  "word": "let",
+  "start": 31.58,
+  "end": 31.74
+ },
+ {
+  "word": "go.",
+  "start": 31.8,
+  "end": 32.0
+ },
+ {
+  "word": "When",
+  "start": 32.42,
+  "end": 32.54
+ },
+ {
+  "word": "Ogden",
+  "start": 32.6,
+  "end": 32.86
+ },
+ {
+  "word": "starts",
+  "start": 32.939,
+  "end": 33.18
+ },
+ {
+  "word": "to",
+  "start": 33.22,
+  "end": 33.32
+ },
+ {
+  "word": "freeze,",
+  "start": 33.4,
+  "end": 33.76
+ },
+ {
+  "word": "two",
+  "start": 34.06,
+  "end": 34.22
+ },
+ {
+  "word": "crewmates",
+  "start": 34.28,
+  "end": 34.7
+ },
+ {
+  "word": "take",
+  "start": 34.76,
+  "end": 34.92
+ },
+ {
+  "word": "over.",
+  "start": 35.0,
+  "end": 35.24
+ },
+ {
+  "word": "By",
+  "start": 35.62,
+  "end": 35.72
+ },
+ {
+  "word": "their",
+  "start": 35.74,
+  "end": 35.86
+ },
+ {
+  "word": "own",
+  "start": 35.9,
+  "end": 36.0
+ },
+ {
+  "word": "accounts,",
+  "start": 36.04,
+  "end": 36.44
+ },
+ {
+  "word": "they",
+  "start": 36.7,
+  "end": 36.82
+ },
+ {
+  "word": "think",
+  "start": 36.86,
+  "end": 37.04
+ },
+ {
+  "word": "he",
+  "start": 37.06,
+  "end": 37.14
+ },
+ {
+  "word": "may",
+  "start": 37.18,
+  "end": 37.3
+ },
+ {
+  "word": "be",
+  "start": 37.34,
+  "end": 37.46
+ },
+ {
+  "word": "dead.",
+  "start": 37.52,
+  "end": 37.8
+ },
+ {
+  "word": "They",
+  "start": 38.18,
+  "end": 38.3
+ },
+ {
+  "word": "hold",
+  "start": 38.38,
+  "end": 38.58
+ },
+ {
+  "word": "on",
+  "start": 38.66,
+  "end": 38.82
+ },
+ {
+  "word": "anyway.",
+  "start": 38.9,
+  "end": 39.3
+ },
+ {
+  "word": "Co-pilot",
+  "start": 39.74,
+  "end": 40.22
+ },
+ {
+  "word": "Alastair",
+  "start": 40.3,
+  "end": 40.66
+ },
+ {
+  "word": "Atchison",
+  "start": 40.74,
+  "end": 41.18
+ },
+ {
+  "word": "flies",
+  "start": 41.26,
+  "end": 41.54
+ },
+ {
+  "word": "on",
+  "start": 41.58,
+  "end": 41.66
+ },
+ {
+  "word": "alone",
+  "start": 41.74,
+  "end": 42.18
+ },
+ {
+  "word": "to",
+  "start": 42.24,
+  "end": 42.34
+ },
+ {
+  "word": "Southampton.",
+  "start": 42.38,
+  "end": 43.0
+ },
+ {
+  "word": "About",
+  "start": 43.4,
+  "end": 43.58
+ },
+ {
+  "word": "20",
+  "start": 43.66,
+  "end": 43.9
+ },
+ {
+  "word": "minutes",
+  "start": 43.96,
+  "end": 44.22
+ },
+ {
+  "word": "after",
+  "start": 44.3,
+  "end": 44.5
+ },
+ {
+  "word": "the",
+  "start": 44.54,
+  "end": 44.6
+ },
+ {
+  "word": "bang,",
+  "start": 44.7,
+  "end": 45.04
+ },
+ {
+  "word": "they",
+  "start": 45.32,
+  "end": 45.44
+ },
+ {
+  "word": "land.",
+  "start": 45.5,
+  "end": 45.86
+ },
+ {
+  "word": "The",
+  "start": 46.22,
+  "end": 46.28
+ },
+ {
+  "word": "captain?",
+  "start": 46.34,
+  "end": 46.72
+ },
+ {
+  "word": "Frostbite,",
+  "start": 47.16,
+  "end": 47.68
+ },
+ {
+  "word": "broken",
+  "start": 48.08,
+  "end": 48.38
+ },
+ {
+  "word": "bones,",
+  "start": 48.44,
+  "end": 48.84
+ },
+ {
+  "word": "alive.",
+  "start": 49.28,
+  "end": 49.76
+ },
+ {
+  "word": "Within",
+  "start": 50.12,
+  "end": 50.4
+ },
+ {
+  "word": "five",
+  "start": 50.48,
+  "end": 50.7
+ },
+ {
+  "word": "months,",
+  "start": 50.78,
+  "end": 51.06
+ },
+ {
+  "word": "he's",
+  "start": 51.26,
+  "end": 51.44
+ },
+ {
+  "word": "back",
+  "start": 51.5,
+  "end": 51.7
+ },
+ {
+  "word": "in",
+  "start": 51.72,
+  "end": 51.78
+ },
+ {
+  "word": "the",
+  "start": 51.8,
+  "end": 51.86
+ },
+ {
+  "word": "captain's",
+  "start": 51.92,
+  "end": 52.32
+ },
+ {
+  "word": "seat,",
+  "start": 52.36,
+  "end": 52.58
+ },
+ {
+  "word": "right",
+  "start": 53.04,
+  "end": 53.22
+ },
+ {
+  "word": "next",
+  "start": 53.26,
+  "end": 53.46
+ },
+ {
+  "word": "to",
+  "start": 53.5,
+  "end": 53.58
+ },
+ {
+  "word": "the",
+  "start": 53.62,
+  "end": 53.68
+ },
+ {
+  "word": "window.",
+  "start": 53.72,
+  "end": 54.08
+ }
+]
