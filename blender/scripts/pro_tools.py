@@ -511,6 +511,8 @@ def render_still(path, camera=None):
         sc.camera = camera
     pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
     sc.render.filepath = str(path)
+    # transparent film must be SAVED with alpha (fig tree v2: RGB PNGs lost the holdout transparency)
+    sc.render.image_settings.color_mode = 'RGBA' if sc.render.film_transparent else 'RGB'
     bpy.ops.render.render(write_still=True)
     return path
 

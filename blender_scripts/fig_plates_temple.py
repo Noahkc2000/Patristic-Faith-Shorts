@@ -49,7 +49,54 @@ def olives_ridge():
         fk.terrain(nm, x0, x1, y0, y1, (90, 90), g, FM)
 
 
-STALL_ASSETS = ['wicker_basket_01', 'wicker_basket_02', 'jug_01', 'ceramic_pot', 'wooden_bowl_01', 'planter_pot_clay']
+STALL_ASSETS = ['wicker_basket_01', 'wicker_basket_02', 'jug_01', 'ceramic_pot', 'wooden_bowl_01', 'planter_pot_clay',
+                'brass_pot_01', 'wooden_bowl_02']
+# terracotta / wood / wicker only: the Poly Haven 'antique_ceramic_vase_01' is blue-and-white porcelain and ceramic_vase_01/03
+# are white glazed — anachronisms in 1st-century Jerusalem
+FLOOR_ASSETS = ['planter_pot_clay', 'wooden_bucket_01', 'wicker_basket_01', 'wicker_basket_02', 'ceramic_pot']
+AWN = {}
+
+
+def awning(x, y, yaw, w=3.0, d=2.2, h=2.3, seed=0):
+    """a trader's shade: 4 poles + a sagging cloth (hessian or striped linen) — a market in the court, not a showroom."""
+    import bmesh
+    rng = random.Random(seed)
+    if not AWN:
+        AWN['cloth'] = [kit.tex_mat('Hessian', 'hessian_230', scale=1.2, tint='#B89870', tint_amt=0.8),
+                        kit.tex_mat('Linen', 'fabric_pattern_07', scale=0.8, tint='#C49A6A', tint_amt=0.7)]
+        AWN['pole'] = kit.tex_mat('Pole', 'rough_wood', scale=1.5, tint='#6E4A2C', tint_amt=0.6)
+    c, s_ = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    loc = lambda u, v, z: (x + u * c - v * s_, y + u * s_ + v * c, z)
+    for (u, v) in ((-w / 2, -d / 2), (w / 2, -d / 2), (-w / 2, d / 2), (w / 2, d / 2)):
+        hh = h if v > 0 else h - 0.35                   # front edge lower: the cloth slopes
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=hh, location=loc(u, v, hh / 2), vertices=8)
+        po = bpy.context.object
+        po.data.materials.append(AWN['pole'])
+    me = bpy.data.meshes.new('awning')
+    bm = bmesh.new()
+    N, M_ = 10, 8
+    vs = []
+    for i in range(N + 1):
+        row = []
+        for j in range(M_ + 1):
+            u, v = -w / 2 + w * i / N, -d / 2 + d * j / M_
+            z = (h - 0.35) + 0.35 * (j / M_) - 0.16 * math.sin(math.pi * i / N) * math.sin(math.pi * j / M_) + rng.uniform(-0.01, 0.01)
+            row.append(bm.verts.new(loc(u, v, z)))
+        vs.append(row)
+    uv = bm.loops.layers.uv.new()
+    for i in range(N):
+        for j in range(M_):
+            f = bm.faces.new((vs[i][j], vs[i + 1][j], vs[i + 1][j + 1], vs[i][j + 1]))
+            f.smooth = True
+    # a hanging front valance
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new('awning', me)
+    kit.COL.objects.link(o)
+    me.materials.append(AWN['cloth'][seed % 2])
+    sol = o.modifiers.new('Solid', 'SOLIDIFY')
+    sol.thickness = 0.01
+    return o
 
 
 def stalls(spots, seed):
@@ -57,6 +104,9 @@ def stalls(spots, seed):
     rng = random.Random(seed)
     tbl = fk.proto('wooden_table_02')
     pro = [fk.proto(a) for a in STALL_ASSETS]
+    flo = [fk.proto(a) for a in FLOOR_ASSETS]
+    for a, o in zip(FLOOR_ASSETS, flo):
+        o['big'] = 1 if a in ('planter_pot_clay', 'ceramic_pot') else 0      # big storage jars of oil / wine / flour
     placed = []
     for (x, y, yaw) in spots:
         t = tbl.copy()
@@ -75,14 +125,16 @@ def stalls(spots, seed):
             p.rotation_euler = (0, 0, rng.uniform(0, 6.28))
             p.scale = [rng.uniform(0.6, 0.9)] * 3
             placed.append(p)
-        for k in range(rng.randint(2, 4)):          # baskets and jars on the floor round it
-            p = rng.choice(pro).copy()
+        if rng.random() < 0.7:
+            awning(x, y, yaw, w=rng.uniform(2.6, 3.4), d=rng.uniform(2.0, 2.6), h=rng.uniform(2.2, 2.5), seed=seed * 31 + len(placed))
+        for k in range(rng.randint(3, 6)):          # storage jars, buckets and dove baskets on the floor round it
+            p = rng.choice(flo).copy()
             kit.COL.objects.link(p)
             p.hide_render = False
             a = rng.uniform(0, 6.28)
             p.location = (x + math.cos(a) * rng.uniform(0.8, 1.4), y + math.sin(a) * rng.uniform(0.8, 1.4), 0)
             p.rotation_euler = (0, 0, rng.uniform(0, 6.28))
-            p.scale = [rng.uniform(0.9, 1.4)] * 3
+            p.scale = [rng.uniform(1.4, 2.3) if p.get('big') else rng.uniform(0.9, 1.4)] * 3
             placed.append(p)
 
     return placed
@@ -92,6 +144,37 @@ def straw_and_dust(region, seed):
     """the court floor is not a showroom: straw, dung-dark patches and dust near the stalls (a market for animals)."""
     pr = [fk.proto('stone_01'), fk.proto('rock_09')]
     fk.scatter(pr, bpy.data.objects['court_pave'], 180, region, seed, scale=(0.5, 1.4), max_slope=0.3, sink=0.01, tilt=0.3)
+    # trodden straw and dirt: soft-edged decals lying on the paving (texture + noise alpha)
+    rng = random.Random(seed + 77)
+    mats_ = []
+    for k, (tex, tint) in enumerate((('withered_grass', '#C8B080'), ('dry_ground_01', '#8A7458'), ('burned_ground_01', '#6E5E4A'))):
+        m = kit.tex_mat(f'Decal{k}', tex, scale=0.6, tint=tint, tint_amt=0.5)
+        nt = m.node_tree
+        b = nt.nodes['Principled BSDF']
+        tc = pt.node(nt, 'ShaderNodeTexCoord', (-1300, -900))
+        gr = pt.node(nt, 'ShaderNodeTexGradient', (-1100, -900))
+        gr.gradient_type = 'SPHERICAL'
+        nt.links.new(tc.outputs['Object'], gr.inputs['Vector'])
+        ns = pt.node(nt, 'ShaderNodeTexNoise', (-1100, -1100))
+        ns.inputs['Scale'].default_value = 1.5
+        ns.inputs['Detail'].default_value = 8
+        mul = pt.node(nt, 'ShaderNodeMath', (-850, -1000))
+        mul.operation = 'MULTIPLY'
+        nt.links.new(gr.outputs['Fac'], mul.inputs[0])
+        nt.links.new(ns.outputs['Fac'], mul.inputs[1])
+        mr = pt.node(nt, 'ShaderNodeMapRange', (-650, -1000))
+        mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = 0.12, 0.4
+        mr.inputs['To Max'].default_value = 0.85 if k else 0.95
+        nt.links.new(mul.outputs['Value'], mr.inputs['Value'])
+        nt.links.new(mr.outputs['Result'], b.inputs['Alpha'])
+        mats_.append(m)
+    for k in range(int((region[1] - region[0]) * (region[3] - region[2]) / 45)):
+        r = rng.uniform(1.2, 3.2)
+        bpy.ops.mesh.primitive_plane_add(size=2 * r, location=(rng.uniform(region[0], region[1]), rng.uniform(region[2], region[3]), 0.006 + k * 0.0004))
+        o = bpy.context.object
+        o.rotation_euler.z = rng.uniform(0, 6.28)
+        o.scale.y = rng.uniform(0.5, 1.0)
+        o.data.materials.append(mats_[rng.choice((0, 0, 1, 2))])
 
 
 def fg_layer(name, cam, dist):
@@ -145,8 +228,9 @@ def plate_courtwide(preview):
     """S9 right half / S6 Temple panel: from the court near the stalls, the whole inner court + sanctuary in view."""
     setup()
     C, T = (196.0, -52.0, 1.62), (150.0, -32.0, 9.0)
-    sp = [(*at(C, T, 8, -3.5), 20), (*at(C, T, 11, 3.2), -15), (*at(C, T, 15, -1.0), 40), (*at(C, T, 19, 5.0), 10),
-          (*at(C, T, 24, -5.5), 70), (*at(C, T, 30, 2.0), 0)]
+    sp = [(*at(C, T, 4.6, -3.1), 15), (*at(C, T, 8, -3.5), 20), (*at(C, T, 11, 3.2), -15), (*at(C, T, 15, -1.0), 40), (*at(C, T, 19, 5.0), 10),
+          (*at(C, T, 24, -5.5), 70), (*at(C, T, 30, 2.0), 0), (*at(C, T, 36, -8.0), 30), (*at(C, T, 41, 7.5), -20),
+          (*at(C, T, 47, -2.5), 60), (*at(C, T, 55, 4.5), 15), (*at(C, T, 64, -6.0), 45)]
     stalls(sp, 5)
     straw_and_dust((160, 200, -70, -30), 11)
     fk.haze_all()

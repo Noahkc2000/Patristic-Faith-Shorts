@@ -10,7 +10,7 @@ import {CamKey, camParts} from '../components/Cam';
 import PLATES from './plates.json';
 
 type Anchor = {x: number; y: number; pxPerM: number; world: number[]};
-export const anchors = PLATES as unknown as Record<string, Record<string, Anchor>>;
+export const anchors = PLATES as unknown as Record<string, Record<string, Anchor>>;   // ('_files' is not a plate)
 /** the 2D rig is ≈ 740 units from sole to crown at scale 1 → scale for a person `h` metres tall standing on an anchor */
 export const RIG_H = 740;
 export const personAt = (plate: string, key: string, h = 1.72, dx = 0, dy = 0) => {
@@ -18,6 +18,11 @@ export const personAt = (plate: string, key: string, h = 1.72, dx = 0, dy = 0) =
   if (!a) return {x: 540 + dx, y: 1500 + dy, s: 0.6};
   return {x: a.x + dx, y: a.y + dy, s: (a.pxPerM * h) / RIG_H};
 };
+
+/** plate name → image: the final render, else its preview (half size, drawn at full size) while the final renders */
+const FILES = (PLATES as unknown as {_files?: Record<string, string>})._files ?? {};
+export const plateFile = (src: string) => (src.endsWith('.png') || src.endsWith('.jpg') ? src : `figtree/plates/${FILES[src] ?? `${src}.png`}`);
+export const hasPlate = (src: string) => src in FILES;
 
 type Cam = ReturnType<typeof camParts>;
 const StageCtx = React.createContext<{c: Cam; t: number}>({c: {tx: 540, ty: 960, r: 0, z: 1, cx: 540, cy: 960, rawX: 540, rawY: 960}, t: 0});
@@ -42,9 +47,10 @@ export const Plate: React.FC<{src: string; depth?: number; x?: number; y?: numbe
     const {c} = React.useContext(StageCtx);
     const [px, py] = par(c, depth);
     const tf = `translate(${c.tx}px, ${c.ty}px) rotate(${c.r}deg) scale(${c.z}) translate(${-c.cx + px + x}px, ${-c.cy + py + y}px)`;
+    if (!src.includes('/') && !hasPlate(src)) return null;      // not rendered yet (checks only — the final render needs every plate)
     return (
       <AbsoluteFill style={{pointerEvents: 'none'}}>
-        <Img src={staticFile(src.endsWith('.png') || src.endsWith('.jpg') ? src : `figtree/plates/${src}.png`)}
+        <Img src={staticFile(plateFile(src))}
           style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '0 0', transform: tf, opacity, ...style}} />
       </AbsoluteFill>
     );

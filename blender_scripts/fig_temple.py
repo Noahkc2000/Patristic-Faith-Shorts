@@ -29,6 +29,75 @@ kit, pt = fk.kit, fk.pt
 M = {}
 
 
+def herodian_blocks(m, bw=1.9, bh=0.95, margin=0.09, joint=0.012, relief=0.5, var=0.16, boss=True):
+    """Herodian ashlar ON the material (owner: 'no box temples'): courses of big blocks (Western Wall: ~1 m courses, blocks
+    1–3 m long) with a fine joint, a chiselled DRAFTED MARGIN round each face and a slightly raised, rougher boss; every block
+    a little different in tone. Works on axis-aligned walls (pattern coordinates = (x + y, z))."""
+    nt = m.node_tree
+    bsdf = nt.nodes['Principled BSDF']
+    tc = pt.node(nt, 'ShaderNodeTexCoord', (-1600, -700))
+    sep = pt.node(nt, 'ShaderNodeSeparateXYZ', (-1400, -700))
+    nt.links.new(tc.outputs['Object'], sep.inputs['Vector'])
+    add = pt.node(nt, 'ShaderNodeMath', (-1250, -700))
+    nt.links.new(sep.outputs['X'], add.inputs[0])
+    nt.links.new(sep.outputs['Y'], add.inputs[1])
+    cmb = pt.node(nt, 'ShaderNodeCombineXYZ', (-1100, -700))
+    nt.links.new(add.outputs['Value'], cmb.inputs['X'])
+    nt.links.new(sep.outputs['Z'], cmb.inputs['Y'])
+
+    def brick(mortar, y):
+        b = pt.node(nt, 'ShaderNodeTexBrick', (-900, y))
+        b.offset, b.offset_frequency, b.squash, b.squash_frequency = 0.5, 2, 0.7, 3
+        b.inputs['Scale'].default_value = 1.0
+        b.inputs['Brick Width'].default_value = bw
+        b.inputs['Row Height'].default_value = bh
+        b.inputs['Mortar Size'].default_value = mortar
+        b.inputs['Mortar Smooth'].default_value = 0.35
+        b.inputs['Bias'].default_value = 0.0
+        b.inputs['Color1'].default_value = (1, 1, 1, 1)
+        b.inputs['Color2'].default_value = (1 - var, 1 - var * 1.05, 1 - var * 1.15, 1)
+        b.inputs['Mortar'].default_value = (0, 0, 0, 1)
+        nt.links.new(cmb.outputs['Vector'], b.inputs['Vector'])
+        return b
+    bj = brick(joint, -700)
+    bm_ = brick(margin, -1000)
+    # colour: per-block tone × (joints darker, margins a touch lighter/smoother)
+    base_link = bsdf.inputs['Base Color'].links[0].from_socket if bsdf.inputs['Base Color'].links else None
+    tone = pt.node(nt, 'ShaderNodeMix', (-500, -600))
+    tone.data_type, tone.blend_type = 'RGBA', 'MULTIPLY'
+    tone.inputs['Factor'].default_value = 1.0
+    if base_link:
+        nt.links.new(base_link, tone.inputs['A'])
+    else:
+        tone.inputs['A'].default_value = bsdf.inputs['Base Color'].default_value
+    nt.links.new(bj.outputs['Color'], tone.inputs['B'])
+    jd = pt.node(nt, 'ShaderNodeMix', (-300, -600))
+    jd.data_type, jd.blend_type = 'RGBA', 'MULTIPLY'
+    nt.links.new(bj.outputs['Fac'], jd.inputs['Factor'])
+    nt.links.new(tone.outputs['Result'], jd.inputs['A'])
+    jd.inputs['B'].default_value = (0.55, 0.52, 0.48, 1)
+    nt.links.new(jd.outputs['Result'], bsdf.inputs['Base Color'])
+    # relief: joint groove + margin step (+ the boss's own scan normal stays)
+    h = pt.node(nt, 'ShaderNodeMath', (-500, -1000))
+    h.operation = 'MULTIPLY_ADD'
+    nt.links.new(bm_.outputs['Fac'], h.inputs[0])
+    h.inputs[1].default_value = -0.35 if boss else 0.0
+    h.inputs[2].default_value = 1.0
+    h2 = pt.node(nt, 'ShaderNodeMath', (-350, -1000))
+    h2.operation = 'MULTIPLY_ADD'
+    nt.links.new(bj.outputs['Fac'], h2.inputs[0])
+    h2.inputs[1].default_value = -0.65
+    nt.links.new(h.outputs['Value'], h2.inputs[2])
+    bump = pt.node(nt, 'ShaderNodeBump', (-150, -900))
+    bump.inputs['Strength'].default_value = relief
+    bump.inputs['Distance'].default_value = 0.03
+    nt.links.new(h2.outputs['Value'], bump.inputs['Height'])
+    if bsdf.inputs['Normal'].links:
+        nt.links.new(bsdf.inputs['Normal'].links[0].from_socket, bump.inputs['Normal'])
+    nt.links.new(bump.outputs['Normal'], bsdf.inputs['Normal'])
+    return m
+
+
 def mats():
     if M:
         return M
@@ -53,7 +122,40 @@ def mats():
     d.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = pt.hex_lin('#1A140E')
     M['dark'] = d
     M['unhewn'] = kit.tex_mat('Unhewn', 'rock_boulder_dry', scale=0.4)
+    # Jerusalem limestone is warm cream, not paper white; Herodian blocks with drafted margins on every built wall
+    herodian_blocks(M['ashlar'], 2.1, 1.0, 0.1, 0.014, 0.6, 0.15)
+    herodian_blocks(M['ashlar_fine'], 1.4, 0.7, 0.07, 0.012, 0.45, 0.12)
+    herodian_blocks(M['marble'], 3.2, 1.25, 0.0, 0.008, 0.25, 0.07, boss=False)     # the sanctuary: huge white stones, fine joints
+    M['veil'] = veil_mat()
     return M
+
+
+def veil_mat():
+    """the Babylonian curtain before the golden doors: 'embroidered with blue, fine linen, scarlet and purple' (War 5.5.4)."""
+    v = bpy.data.materials.new('Veil')
+    v.use_nodes = True
+    nt = v.node_tree
+    b = nt.nodes['Principled BSDF']
+    tc = pt.node(nt, 'ShaderNodeTexCoord', (-1000, 0))
+    w = pt.node(nt, 'ShaderNodeTexWave', (-800, 0))
+    w.wave_type, w.bands_direction = 'BANDS', 'Z'
+    w.inputs['Scale'].default_value = 0.35
+    w.inputs['Distortion'].default_value = 1.5
+    w.inputs['Detail'].default_value = 3.0
+    nt.links.new(tc.outputs['Object'], w.inputs['Vector'])
+    ramp = pt.node(nt, 'ShaderNodeValToRGB', (-550, 0))
+    cr = ramp.color_ramp
+    cr.elements[0].color = pt.hex_lin('#1F3A6E')
+    cr.elements[1].color = pt.hex_lin('#8A1E22')
+    e = cr.elements.new(0.5)
+    e.color = pt.hex_lin('#4E2A5E')
+    e2 = cr.elements.new(0.72)
+    e2.color = pt.hex_lin('#E6DCC6')
+    nt.links.new(w.outputs['Fac'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], b.inputs['Base Color'])
+    b.inputs['Roughness'].default_value = 0.85
+    b.inputs['Sheen Weight'].default_value = 0.4
+    return v
 
 
 # ───────────────────────── primitives (architecture: plain boxes are fine; real objects come from models) ─────────────────────────
@@ -179,6 +281,22 @@ def wall_run(x0, y0, x1, y1, z0, h, thick, mat, detail, crenel=True):
     if ya == yb:
         ya, yb = ya - thick / 2, yb + thick / 2
     box('wall', xa, xb, ya, yb, z0, z0 + h, mat)
+    # Herodian walls (Hebron enclosure, the Temple Mount's upper courses): a projecting cornice and PILASTERS standing on a
+    # plain lower zone — the wall reads as built architecture, not a slab
+    along_x = (xb - xa) >= (yb - ya)
+    L = (xb - xa) if along_x else (yb - ya)
+    box('cornice', xa - 0.35, xb + 0.35, ya - 0.35, yb + 0.35, z0 + h - 0.7, z0 + h - 0.15, mat, bevel=0.06)
+    box('string', xa - 0.18, xb + 0.18, ya - 0.18, yb + 0.18, z0 + h * 0.42, z0 + h * 0.42 + 0.35, mat, bevel=0.04)
+    if detail == 'near' and L > 8:
+        n = int(L / 4.2)
+        for k in range(n):
+            f = (k + 0.5) / n
+            if along_x:
+                x = xa + f * (xb - xa)
+                box('pilaster', x - 0.55, x + 0.55, ya - 0.3, yb + 0.3, z0 + h * 0.42 + 0.35, z0 + h - 0.7, mat, bevel=0.04)
+            else:
+                y = ya + f * (yb - ya)
+                box('pilaster', xa - 0.3, xb + 0.3, y - 0.55, y + 0.55, z0 + h * 0.42 + 0.35, z0 + h - 0.7, mat, bevel=0.04)
     if crenel and detail == 'near':
         merlons(x0, y0, x1, y1, z0 + h, size=1.0, gap=0.8, mat=mat, depth=thick * 0.6)
 
@@ -207,9 +325,14 @@ def _sanctuary(z0, detail):
     ow, oh = 10.0, 35.0
     box('porch_void', -ow / 2, ow / 2, -0.2, porch_d - 2.0, z0, z0 + oh, m['dark'], bevel=0)
     for k, (dw, dh) in enumerate(((1.6, 1.4), (0.8, 0.7))):
-        box(f'porch_frame{k}', -ow / 2 - dw, -ow / 2, -0.4 - 0.2 * k, 0.6, z0, z0 + oh + dh, m['marble'], bevel=0.05)
-        box(f'porch_frame{k}b', ow / 2, ow / 2 + dw, -0.4 - 0.2 * k, 0.6, z0, z0 + oh + dh, m['marble'], bevel=0.05)
-        box(f'porch_lintel{k}', -ow / 2 - dw, ow / 2 + dw, -0.4 - 0.2 * k, 0.6, z0 + oh, z0 + oh + dh, m['marble'], bevel=0.05)
+        fm = m['gold'] if k == 1 else m['marble']
+        box(f'porch_frame{k}', -ow / 2 - dw, -ow / 2, -0.4 - 0.2 * k, 0.6, z0, z0 + oh + dh, fm, bevel=0.05)
+        box(f'porch_frame{k}b', ow / 2, ow / 2 + dw, -0.4 - 0.2 * k, 0.6, z0, z0 + oh + dh, fm, bevel=0.05)
+        box(f'porch_lintel{k}', -ow / 2 - dw, ow / 2 + dw, -0.4 - 0.2 * k, 0.6, z0 + oh, z0 + oh + dh, fm, bevel=0.05)
+    # the porch's inner walls are gold-plated (War 5.5.4) and the curtain hangs before the golden doors
+    for sx in (-1, 1):
+        box('porch_gold_side', sx * ow / 2 - 0.25 * sx - 0.12, sx * ow / 2 - 0.25 * sx + 0.12, -0.1, porch_d - 2.2, z0, z0 + oh, m['gold'], bevel=0.01)
+    box('veil', -4.4, 4.4, porch_d - 2.6, porch_d - 2.45, z0 + 0.2, z0 + 16.5, m['veil'], bevel=0)
     # golden doors + the golden vine above them (Josephus, War 5.5.4)
     box('doors', -3.2, 3.2, porch_d - 2.2, porch_d - 1.9, z0, z0 + 14, m['gold'], bevel=0.02)
     box('door_seam', -0.06, 0.06, porch_d - 2.3, porch_d - 2.15, z0, z0 + 14, m['dark'], bevel=0)
@@ -239,6 +362,18 @@ def _sanctuary(z0, detail):
     spikes(-17.5, porch_d, -17.5, D, z0 + H * 0.82, h=1.6, gap=1.4, mat=m['gold'])
     spikes(17.5, porch_d, 17.5, D, z0 + H * 0.82, h=1.6, gap=1.4, mat=m['gold'])
     box('body_gold', -17.8, 17.8, porch_d, D + 0.3, z0 + H * 0.82 - 2.2, z0 + H * 0.82, m['gold'], bevel=0.03)
+    # the body: pilasters and a row of small high windows along both sides (the upper storey over the side chambers)
+    for sx in (-1, 1):
+        for k in range(8):
+            y = porch_d + 3 + k * (D - porch_d - 4) / 7
+            box('naos_pil', sx * 17.5 - 0.35, sx * 17.5 + 0.35, y - 0.7, y + 0.7, z0 + 4, z0 + H * 0.82 - 2.2, m['marble'], bevel=0.05)
+            if k < 7:
+                yw = y + (D - porch_d - 4) / 14
+                box('naos_win', sx * 17.5 - 0.3, sx * 17.5 + 0.3, yw - 0.6, yw + 0.6, z0 + H * 0.62, z0 + H * 0.62 + 2.4, m['dark'], bevel=0)
+        box('naos_base', sx * 17.5 - 0.6, sx * 17.5 + 0.6, porch_d, D, z0, z0 + 4, m['marble'], bevel=0.08)
+    # facade: gold plates in the upper zone between the columns (War 5.5.6 'covered all over with plates of gold')
+    for x0_, x1_ in ((-W / 2 + 3.4, -ow / 2 - 5.9), (ow / 2 + 5.9, W / 2 - 3.4), (-ow / 2 - 2.5, -ow / 2 - 1.8), (ow / 2 + 1.8, ow / 2 + 2.5)):
+        box('face_gold', x0_, x1_, -0.32, -0.2, z0 + H * 0.5, z0 + H * 0.78, m['gold'], bevel=0.02)
     # the 12 steps up to the porch
     for k in range(12):
         box(f'step{k}', -16, 16, -2.4 - 12 * 0.55 + k * 0.55, -2.4, z0 - 6 + k * 0.5, z0 - 6 + (k + 1) * 0.5, m['marble'], bevel=0.02)

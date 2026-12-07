@@ -17,7 +17,7 @@ import {ANDREW, JOHN_APOSTLE, PETER_ICON, HERODIAN, SAMARITAN, LEVITE, GALILEAN_
 import {Smoke, Embers} from '../fx/Weather';
 import {Label} from '../canon/CanonProps';
 import {christLip, ShotProps} from './figTimes';
-import {Art, Grade, Panel, Plate, Quad, Screen, Seq, Stage, anchors, groundScale, personAt} from './FigStage';
+import {Art, Grade, Panel, Plate, Quad, Screen, Seq, Stage, anchors, groundScale, personAt, plateFile} from './FigStage';
 import S7TRACK from '../../public/figtree/s7/s7_track.json';
 
 const p01 = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
@@ -158,7 +158,7 @@ export const S2: React.FC<ShotProps> = ({t, T}) => {
 /* Four depth slices of ONE render (near grass < 6 m · the road band < 30 m · our slope < 160 m · valley, Temple, hills).
    The camera tracks the walkers: near grass streams past FASTER than the frame, the far hills barely move (depth ∝ 1/distance
    — the "grass past a car window" physics). Walk = planted feet at 1.3 m/s; the figures move exactly at that speed. */
-const ROAD_DEPTH = [2.0, 1.0, 0.5, 0.12];
+const ROAD_DEPTH = [1.8, 1.0, 0.5, 0.12];      // near layer 1.8 (not 2.0): at the end of the 330 px track a 2.0 layer showed its right edge
 export const S3: React.FC<ShotProps> = ({t, T}) => {
   const A = anchors.road ?? {};
   const roadY = (x: number) => {
@@ -288,7 +288,7 @@ export const S6: React.FC<ShotProps> = ({t, T}) => {
     <AbsoluteFill style={{background: '#1A120A'}}>
       <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: `540px ${top + 960 * K}px`}}>
         {/* Mark's page: the real parchment, out of focus behind the two stories */}
-        <Img src={staticFile('figtree/plates/desk.png')} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: 'blur(10px) brightness(0.75)'}} />
+        <Img src={staticFile(plateFile('desk'))} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: 'blur(10px) brightness(0.75)'}} />
         {grow > 0 && <Panel x={540 - (1080 * gk) / 2} y={top + 960 * K - 960 * gk} k={gk}><TemplePanel t={t} n={9} /></Panel>}
         <Panel x={cx - gap} y={top} k={K} x0={0} x1={540}><TreePanel t={t} /></Panel>
         <Panel x={cx + gap} y={top} k={K} x0={540} x1={1080}><TreePanel t={t} /></Panel>
@@ -471,6 +471,8 @@ export const S12: React.FC<ShotProps> = ({t, T}) => {
   return (
     <Stage t={t} keys={keys} shake={[hit(T.and3, 6), hit(T.burned, 5)]}>
       <Plate src="solomon" />
+      {/* the real volumetric flames (Blender, own layer, 64 frames = the whole 2.1 s shot, rendered at half size) */}
+      <Seq dir="s12" f={(t - T.and3) * FPS + 1} first={1} last={64} />
       <Art>
         {[-260, -90, 80, 240].map((dx, i) => <SmokeColumn key={i} t={t} x={px + dx} y={ry + 40} n={12} o={0.5} size={46} wind={0.5} seed={`sol${i}`} />)}
         <Embers t={t} x={px} y={py} spread={420} height={1100} n={70} wind={50} seed="b586" />

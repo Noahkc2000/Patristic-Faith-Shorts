@@ -105,7 +105,9 @@ def road_mesh(name, pts, width, ground, mat):
 
 def road_mat():
     """packed dirt + limestone grit, wheel/foot-worn centre, edges dissolving into grass (alpha by v + noise)."""
-    m = kit.tex_mat('Road', 'rocky_trail', scale=0.5, tint='#D8C4A4', tint_amt=0.5)
+    # pale limestone dust (a MULTIPLY tint can only darken: the grey scan read as asphalt) → paint it toward packed dust and
+    # keep ~45 % of the scan's grit and stones
+    m = kit.tex_mat('Road', 'rocky_trail', scale=0.5, paint='#C9B48E', paint_amt=0.55)
     nt = m.node_tree
     bsdf = nt.nodes['Principled BSDF']
     uv = pt.node(nt, 'ShaderNodeUVMap', (-1300, -700))
@@ -135,7 +137,8 @@ def road_mat():
 
 
 def far_mat():
-    return fk.blend_mat('FarGround', [('aerial_grass_rock', 0.012, '#A8AC80', 0.4), ('aerial_rocks_02', 0.02, '#E2D8C0', 0.25)],
+    # spring hillside: light olive-green grass over pale limestone (the v2 tint read as a dark asphalt band at grazing angles)
+    return fk.blend_mat('FarGround', [('aerial_grass_rock', 0.012, '#D2D0A4', 0.25), ('aerial_rocks_02', 0.02, '#ECE2CA', 0.2)],
                         lambda nt: [fk.patch_fac(nt, 0.003, 0.45, 0.7)])
 
 
@@ -275,6 +278,9 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
     if groves:
         protos = olive_protos(5, seed)
         # olive groves on our slope and down into the Kidron (the Mount of Olives); thinner across the valley
+        # a real grove is dense (~1 tree / 100–150 m²): thick on the visible band just past our near ground, thinner beyond
+        scatter_trees(protos, mid, 1100, (-500, 500, near[3], 330), seed + 9,
+                      density=lambda x, y: 0.35 + 0.65 * max(0, fk.noise.noise(fk.V(x * 0.01, y * 0.01, 3)) + 0.4), scale=(0.7, 1.35))
         scatter_trees(protos, mid, 260, (-900, 900, near[3], 700), seed + 5,
                       density=lambda x, y: 0.25 + 0.75 * max(0, fk.noise.noise(fk.V(x * 0.006, y * 0.006, 7)) + 0.3), scale=(0.7, 1.35))
         scatter_trees(protos, bpy.data.objects['flankL'], 120, (-700, -62, near[2] - 200, near[3]), seed + 6, scale=(0.7, 1.3))

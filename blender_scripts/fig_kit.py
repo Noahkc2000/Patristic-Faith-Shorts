@@ -129,7 +129,7 @@ def bark_mat(name, tex, tint=None, tint_amt=0.0, scale=1.5, paint=None, paint_am
 # ───────────────────────── trees ─────────────────────────
 TREES = {
     #            trunk h   splits  depth  len0  rad0   spread  up    droop  leafSize  leavesPerTip  cards
-    'fig':     dict(trunk=0.18, stemUp=0.5, stems=(4, 5), depth=4, len0=1.5, rad0=0.15, spread=55, up=0.06, droop=0.04, leaf=0.25, per=26, cards='fig', lspread=0.26, lwidth=1.0),
+    'fig':     dict(trunk=0.18, stemUp=0.5, stems=(4, 5), depth=4, len0=1.5, rad0=0.15, spread=55, up=0.06, droop=0.04, leaf=0.23, per=34, cards='fig', lspread=0.26, lwidth=1.0),
     'olive':   dict(trunk=0.75, stemUp=0.15, stems=(3, 5), depth=4, len0=1.7, rad0=0.24, spread=62, up=0.14, droop=0.1, leaf=0.1, per=110, cards='olive', lspread=0.2, lwidth=0.42),
     'carob':   dict(trunk=1.5, stems=(3, 4), depth=4, len0=2.0, rad0=0.22, spread=52, up=0.15, droop=0.06, leaf=0.11, per=18, cards='olive'),
 }
@@ -251,13 +251,29 @@ def leaves(kind, tips, rng, state, wither, fall, mats, name, loc, scale, mult):
             w = s * P.get('lwidth', 0.5)
             if state == 'dead' or wither > 0.5:
                 w *= 1 - 0.45 * min(1, wither)      # shrivelled, curled leaves are narrower
-            corners = [c - side * w / 2, c + side * w / 2, c + side * w / 2 + fwd * s, c - side * w / 2 + fwd * s]
-            vs = [bm.verts.new(v) for v in corners]
-            f = bm.faces.new(vs)
+            # a real blade is never flat: it CUPS across the midrib and SAGS toward the tip (more when withering) — a 3 × 3 grid
+            cup = (0.18 + 0.5 * wither + (0.5 if state == 'dead' else 0)) * rng.uniform(0.6, 1.3)
+            sag = (0.12 + 0.35 * wither) * rng.uniform(0.5, 1.4)
+            twist = rng.uniform(-0.25, 0.25)
+            G = 3 if kind == 'fig' else 1          # big fig blades curve; tiny olive leaves stay one quad (memory: groves)
+            grid = []
+            for iv in range(G + 1):
+                v = iv / G
+                row = []
+                for iu in range(G + 1):
+                    u = iu / G * 2 - 1
+                    off = up * (cup * u * u * w * 0.3 - sag * v * v * s * 0.35 + twist * u * v * w * 0.3)
+                    row.append(bm.verts.new(c + side * (u * w / 2) + fwd * (v * s) + off))
+                grid.append(row)
             dry = state == 'dead' or rng.random() < wither
-            f.material_index = (nvar + rng.randrange(3)) if dry else rng.randrange(nvar)
-            for lp, uv in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
-                lp[uvl].uv = uv
+            mi = (nvar + rng.randrange(3)) if dry else rng.randrange(nvar)
+            for iv in range(G):
+                for iu in range(G):
+                    f = bm.faces.new((grid[iv][iu], grid[iv][iu + 1], grid[iv + 1][iu + 1], grid[iv + 1][iu]))
+                    f.material_index = mi
+                    f.smooth = True
+                    for lp, (du, dv) in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
+                        lp[uvl].uv = ((iu + du) / G, (iv + dv) / G)
     bm.to_mesh(me)
     bm.free()
     ob = bpy.data.objects.new(f'{name}_leaves', me)

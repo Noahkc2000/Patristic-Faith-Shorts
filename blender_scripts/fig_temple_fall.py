@@ -62,6 +62,13 @@ def build(preview=False):
     C = (-30.0, 134.0, fpl.ground_of(land, -30, 134)[0] + 1.8)
     T = (fl.TX, fl.TY + 20, zt + 18)
     cam = fk.camera('CAM_olives14', C, T, lens=85, fstop=4.0, focus=T)
+    # EXACTLY what stands in front in the olives14 plate (the dead fig at the left edge, the grass, stones, olives) so the
+    # falling blocks are hidden behind them (holdouts) — same seed and placement as fig_plates_land.plate_olives14
+    d = (Vector(T) - Vector(C)).xy.normalized()
+    fx, fy = C[0] + d.x * 6.0 - d.y * 0.55, C[1] + d.y * 6.0 + d.x * 0.55
+    fk.tree('fig', (fx, fy, fpl.ground_of(land, fx, fy)[0]), fpl.TREE_SEED, scale=1.15, state='dead', roots=0.7,
+            mats=fk.tree_mats('dead_fig'), name='fig_dead14')
+    fpl.dress(land, 9, grass=0.9, flowers=0.5, road=False)
     fk.haze_all()
     for o in list(bpy.data.objects):
         if o.type in ('MESH', 'CURVE'):

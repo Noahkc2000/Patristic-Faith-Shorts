@@ -252,6 +252,22 @@ if __name__ == '__main__':
     sc.render.use_motion_blur = True
     sc.render.motion_blur_shutter = 0.5
     OUT.mkdir(parents=True, exist_ok=True)
+    # only the lower 2/3 of the frame can contain the table, its shadow and the coins: render that band (2x faster; the
+    # rest stays transparent). Keep the band identical for the reference frame.
+    sc.render.use_border = True
+    sc.render.use_crop_to_border = False
+    sc.render.border_min_x, sc.render.border_max_x = 0.0, 1.0
+    sc.render.border_min_y, sc.render.border_max_y = 0.0, 1 - 650 / 1920
+    if kit.flag('--ref'):
+        # the shadow catcher also catches the ROOF and COLUMN shadows that the court plate already has; render the catcher
+        # with every moving object hidden → tools/fig_shadow_fix.py keeps only the EXTRA shadow (table, coins, baskets)
+        sc.frame_set(1)
+        for o in sc.objects:
+            if o.type in ('MESH', 'CURVE') and not o.is_holdout and not getattr(o, 'is_shadow_catcher', False):
+                o.hide_render = True
+        pt.render_still(OUT / 'ref.png', cam)
+        print('REF done')
+        sys.exit(0)
     test_f = fr[2] + 6
     for f in range(1, end + 1):
         sc.frame_set(f)

@@ -131,11 +131,164 @@ def flame_mat():
     return m
 
 
+def fire_volume_mat(name, seed, strength=22.0, scale=(1.0, 1.0, 1.0)):
+    """REAL-looking fire as a volume (not a card): 4D noise rising through the box, a vertical falloff, temperature →
+    blackbody colour (dark red at the tips, yellow-white in the core), emission ∝ flame², a little dark density (soot).
+    The noise W and the upward scroll are set per frame (`animate_fire`) so the flames lick and rise."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type == 'BSDF_PRINCIPLED':
+            nt.nodes.remove(n)
+    out = nt.nodes['Material Output']
+    tc = pt.node(nt, 'ShaderNodeTexCoord', (-1600, 0))
+    mp = pt.node(nt, 'ShaderNodeMapping', (-1400, 0))
+    mp.name = 'FireMap'
+    mp.inputs['Scale'].default_value = scale
+    nt.links.new(tc.outputs['Generated'], mp.inputs['Vector'])
+    ns = pt.node(nt, 'ShaderNodeTexNoise', (-1200, 0))
+    ns.name = 'FireNoise'
+    ns.noise_dimensions = '4D'
+    ns.inputs['Scale'].default_value = 2.6
+    ns.inputs['Detail'].default_value = 8.0
+    ns.inputs['Roughness'].default_value = 0.62
+    ns.inputs['Distortion'].default_value = 0.7
+    ns.inputs['W'].default_value = seed * 3.1
+    nt.links.new(mp.outputs['Vector'], ns.inputs['Vector'])
+    sep = pt.node(nt, 'ShaderNodeSeparateXYZ', (-1400, -300))
+    nt.links.new(tc.outputs['Generated'], sep.inputs['Vector'])
+    zf = pt.node(nt, 'ShaderNodeMapRange', (-1200, -300))           # 1 at the base → 0 at the top
+    zf.inputs['From Min'].default_value, zf.inputs['From Max'].default_value = 0.0, 1.0
+    zf.inputs['To Min'].default_value, zf.inputs['To Max'].default_value = 1.0, 0.0
+    nt.links.new(sep.outputs['Z'], zf.inputs['Value'])
+    zp = pt.node(nt, 'ShaderNodeMath', (-1000, -300))
+    zp.operation = 'POWER'
+    zp.inputs[1].default_value = 1.7
+    nt.links.new(zf.outputs['Result'], zp.inputs[0])
+    edge = []
+    for k, ax in enumerate(('X', 'Y')):                               # fade at the sides of the box
+        pp = pt.node(nt, 'ShaderNodeMath', (-1200, -500 - 150 * k))
+        pp.operation = 'PINGPONG'
+        pp.inputs[1].default_value = 0.5
+        nt.links.new(sep.outputs[ax], pp.inputs[0])
+        mr = pt.node(nt, 'ShaderNodeMapRange', (-1000, -500 - 150 * k))
+        mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = 0.0, 0.18
+        nt.links.new(pp.outputs['Value'], mr.inputs['Value'])
+        edge.append(mr)
+    e2 = pt.node(nt, 'ShaderNodeMath', (-800, -550))
+    e2.operation = 'MULTIPLY'
+    nt.links.new(edge[0].outputs['Result'], e2.inputs[0])
+    nt.links.new(edge[1].outputs['Result'], e2.inputs[1])
+    a = pt.node(nt, 'ShaderNodeMath', (-800, -150))                  # noise + base heat
+    a.operation = 'MULTIPLY_ADD'
+    nt.links.new(zp.outputs['Value'], a.inputs[0])
+    a.inputs[1].default_value = 0.75
+    nt.links.new(ns.outputs['Fac'], a.inputs[2])
+    b = pt.node(nt, 'ShaderNodeMath', (-650, -200))
+    b.operation = 'MULTIPLY'
+    nt.links.new(a.outputs['Value'], b.inputs[0])
+    nt.links.new(e2.outputs['Value'], b.inputs[1])
+    fl = pt.node(nt, 'ShaderNodeMapRange', (-500, -200))
+    fl.inputs['From Min'].default_value, fl.inputs['From Max'].default_value = 0.78, 1.15
+    nt.links.new(b.outputs['Value'], fl.inputs['Value'])
+    temp = pt.node(nt, 'ShaderNodeMapRange', (-300, 100))
+    temp.inputs['To Min'].default_value, temp.inputs['To Max'].default_value = 900.0, 2100.0
+    nt.links.new(fl.outputs['Result'], temp.inputs['Value'])
+    bb = pt.node(nt, 'ShaderNodeBlackbody', (-100, 100))
+    nt.links.new(temp.outputs['Result'], bb.inputs['Temperature'])
+    sq = pt.node(nt, 'ShaderNodeMath', (-300, -150))
+    sq.operation = 'POWER'
+    sq.inputs[1].default_value = 2.0
+    nt.links.new(fl.outputs['Result'], sq.inputs[0])
+    es = pt.node(nt, 'ShaderNodeMath', (-100, -150))
+    es.operation = 'MULTIPLY'
+    es.inputs[1].default_value = strength
+    nt.links.new(sq.outputs['Value'], es.inputs[0])
+    dn = pt.node(nt, 'ShaderNodeMath', (-100, -350))
+    dn.operation = 'MULTIPLY'
+    dn.inputs[1].default_value = 0.35
+    nt.links.new(fl.outputs['Result'], dn.inputs[0])
+    pv = pt.node(nt, 'ShaderNodeVolumePrincipled', (150, 0))
+    pv.inputs['Color'].default_value = (0.04, 0.03, 0.025, 1)
+    nt.links.new(dn.outputs['Value'], pv.inputs['Density'])
+    nt.links.new(es.outputs['Value'], pv.inputs['Emission Strength'])
+    nt.links.new(bb.outputs['Color'], pv.inputs['Emission Color'])
+    nt.links.new(pv.outputs['Volume'], out.inputs['Volume'])
+    return m
+
+
+def smoke_volume_mat(name, density=0.09):
+    """the smoke column over the burning house: billowing noise, dense low and thinning upward, lit from below by the fire."""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        if n.type == 'BSDF_PRINCIPLED':
+            nt.nodes.remove(n)
+    out = nt.nodes['Material Output']
+    tc = pt.node(nt, 'ShaderNodeTexCoord', (-1200, 0))
+    ns = pt.node(nt, 'ShaderNodeTexNoise', (-1000, 0))
+    ns.inputs['Scale'].default_value = 2.2
+    ns.inputs['Detail'].default_value = 6.0
+    ns.inputs['Roughness'].default_value = 0.55
+    ns.inputs['Distortion'].default_value = 0.5
+    nt.links.new(tc.outputs['Generated'], ns.inputs['Vector'])
+    sep = pt.node(nt, 'ShaderNodeSeparateXYZ', (-1000, -250))
+    nt.links.new(tc.outputs['Generated'], sep.inputs['Vector'])
+    zf = pt.node(nt, 'ShaderNodeMapRange', (-800, -250))
+    zf.inputs['To Min'].default_value, zf.inputs['To Max'].default_value = 1.0, 0.25
+    nt.links.new(sep.outputs['Z'], zf.inputs['Value'])
+    pp = pt.node(nt, 'ShaderNodeMath', (-1000, -450))
+    pp.operation = 'PINGPONG'
+    pp.inputs[1].default_value = 0.5
+    nt.links.new(sep.outputs['X'], pp.inputs[0])
+    ed = pt.node(nt, 'ShaderNodeMapRange', (-800, -450))
+    ed.inputs['From Min'].default_value, ed.inputs['From Max'].default_value = 0.0, 0.3
+    nt.links.new(pp.outputs['Value'], ed.inputs['Value'])
+    th = pt.node(nt, 'ShaderNodeMapRange', (-800, 0))
+    th.inputs['From Min'].default_value, th.inputs['From Max'].default_value = 0.42, 0.68
+    nt.links.new(ns.outputs['Fac'], th.inputs['Value'])
+    m1 = pt.node(nt, 'ShaderNodeMath', (-600, -100))
+    m1.operation = 'MULTIPLY'
+    nt.links.new(th.outputs['Result'], m1.inputs[0])
+    nt.links.new(zf.outputs['Result'], m1.inputs[1])
+    m2 = pt.node(nt, 'ShaderNodeMath', (-450, -150))
+    m2.operation = 'MULTIPLY'
+    nt.links.new(m1.outputs['Value'], m2.inputs[0])
+    nt.links.new(ed.outputs['Result'], m2.inputs[1])
+    m3 = pt.node(nt, 'ShaderNodeMath', (-300, -150))
+    m3.operation = 'MULTIPLY'
+    m3.inputs[1].default_value = density
+    nt.links.new(m2.outputs['Value'], m3.inputs[0])
+    pv = pt.node(nt, 'ShaderNodeVolumePrincipled', (0, 0))
+    pv.inputs['Color'].default_value = pt.hex_lin('#5A4C44')
+    pv.inputs['Anisotropy'].default_value = 0.25
+    nt.links.new(m3.outputs['Value'], pv.inputs['Density'])
+    nt.links.new(pv.outputs['Volume'], out.inputs['Volume'])
+    return m
+
+
+def vol_box(name, x0, x1, y0, y1, z0, z1, mat):
+    o = ft.box(name, x0, x1, y0, y1, z0, z1, mat, bevel=0)
+    o.visible_shadow = True
+    return o
+
+
+def animate_fire(objs, f):
+    """advance the fire noise for frame f: W evolves (the flame shapes change) and the field scrolls UP (heat rises)."""
+    for o in objs:
+        nt = o.material_slots[0].material.node_tree
+        nt.nodes['FireNoise'].inputs['W'].default_value = o['seed'] * 3.1 + f * 0.045
+        nt.nodes['FireMap'].inputs['Location'].default_value = (0, 0, -f * 0.03)
+
+
 def build(preview):
     kit.init()
     fp.world('qwantani_night_puresky_4k.hdr', 30.0, 0.35)
     fk.HAZE.update(col='#3A1A10', d0=30, d1=900.0, amt=0.6)
     stone = fwc.limestone('SolStone', 13.0)                  # soot streaks high on the walls
+    ft.herodian_blocks(stone, 1.7, 0.85, 0.06, 0.012, 0.5, 0.12)   # dressed, costly hewn stones (1 Kings 5:17; 7:9)
     m = ft.mats()
     cedar = m['wood']
     br = bronze()
@@ -150,6 +303,20 @@ def build(preview):
     box('sol_house', -Wd / 2, Wd / 2, 0, L, 0, H, stone, bevel=0.06)
     box('sol_porch', -Wd / 2, Wd / 2, -10 * C_, 0, 0, H, stone, bevel=0.06)
     box('sol_porch_door', -2.6, 2.6, -10 * C_ - 0.05, -10 * C_ + 0.3, 0.6, 10.5, glow, bevel=0)          # the burning doorway
+    # the doorway frame (stepped jambs + lintel), a plinth round the base, a cornice at the top, 10 steps up to the porch
+    for k, d in enumerate((0.9, 0.45)):
+        box(f'sol_jamb{k}a', -2.6 - d, -2.6, -10 * C_ - 0.25 - 0.15 * k, -10 * C_ + 0.1, 0.6, 10.5 + d, stone, bevel=0.04)
+        box(f'sol_jamb{k}b', 2.6, 2.6 + d, -10 * C_ - 0.25 - 0.15 * k, -10 * C_ + 0.1, 0.6, 10.5 + d, stone, bevel=0.04)
+        box(f'sol_lintel{k}', -2.6 - d, 2.6 + d, -10 * C_ - 0.25 - 0.15 * k, -10 * C_ + 0.1, 10.5, 10.5 + d, stone, bevel=0.04)
+    # the doors of cypress carved with cherubim and palm trees, overlaid with gold (1 Kings 6:32–35) — thrown open, fire behind
+    for sx in (-1, 1):
+        dr = box(f'sol_door{sx}', 0, 2.5, -0.12, 0.0, 0.6, 9.8, m['gold'], bevel=0.02)
+        dr.location = (sx * 2.6, -10 * C_ - 0.05, 0)
+        dr.rotation_euler.z = math.radians(100 if sx < 0 else 80)        # both leaves swung INWARD (hinges at the jambs)
+    box('sol_plinth', -Wd / 2 - 0.45, Wd / 2 + 0.45, -10 * C_ - 0.45, L + 0.45, 0, 1.1, stone, bevel=0.08)
+    box('sol_cornice', -Wd / 2 - 0.6, Wd / 2 + 0.6, -10 * C_ - 0.6, L + 0.6, H - 0.9, H - 0.2, stone, bevel=0.08)
+    for k in range(10):
+        box(f'sol_step{k}', -6.5, 6.5, -10 * C_ - 0.5 - (10 - k) * 0.42, -10 * C_ - 0.5, -0.2 + k * 0.18, -0.2 + (k + 1) * 0.18, stone, bevel=0.02)
     # side chambers: three storeys, each wider than the one below (rebated walls), windows glowing with fire
     for k, w in enumerate((5, 6, 7)):
         z0 = 0.4 + k * 5 * C_ + 0.1
@@ -157,6 +324,7 @@ def build(preview):
         for sx in (-1, 1):
             xa, xb = sorted((sx * Wd / 2, sx * (Wd / 2 + w * C_ + 1.0)))
             box(f'sol_side{k}{sx}', xa, xb, 0.5, L - 0.5, z0, z1, stone, bevel=0.04)
+            box(f'sol_ledge{k}{sx}', xa - 0.25, xb + 0.25, 0.25, L - 0.25, z1 - 0.35, z1, stone, bevel=0.04)     # rebate ledge (6:6)
             for j in range(9):
                 yy = 2.2 + j * (L - 4.4) / 8
                 xw = sx * (Wd / 2 + w * C_ + 1.0) + sx * 0.02
@@ -195,15 +363,19 @@ def build(preview):
     for (a, b, c, d) in ((-40, -40, 40, -39), (-40, 49, 40, 50), (-40, -40, -39, 50), (39, -40, 40, 50)):
         box('court_wall', min(a, c), max(a, c), min(b, d), max(b, d), 0, 2.6, stone, bevel=0.03)
         box('court_cedar', min(a, c), max(a, c), min(b, d), max(b, d), 2.6, 3.1, cedar, bevel=0.02)
-    # flames along the roof and out of the side chambers
-    fm = flame_mat()
-    rng = random.Random(586)
-    for j in range(26):
-        yy = rng.uniform(0, L)
-        flame_card(f'fl{j}', rng.uniform(-Wd / 2, Wd / 2), yy, H + 0.4, rng.uniform(3, 6), rng.uniform(5, 11), rng.uniform(-0.5, 0.5), fm)
-    for j in range(10):
-        sx = rng.choice((-1, 1))
-        flame_card(f'fls{j}', sx * (Wd / 2 + 8), rng.uniform(3, L - 3), 3 * 5 * C_ + 0.5, rng.uniform(2.5, 4.5), rng.uniform(3, 7), rng.uniform(-0.6, 0.6), fm)
+    # FIRE: volumes along the burning cedar roof and the side-chamber roofs (rendered as their own animated layer,
+    # `--fire`); SMOKE: one big billowing column lit from below (in the plate)
+    fires = []
+    for k, (x0, x1, y0, y1, z0, z1, st) in enumerate(((-Wd / 2 - 1, Wd / 2 + 1, -10 * C_, L + 1, H - 1.5, H + 15, 26.0),
+                                                       (-Wd / 2 - 7.5, -Wd / 2 - 1.0, 2, L - 2, 3 * 5 * C_ - 0.5, 3 * 5 * C_ + 8, 18.0),
+                                                       (Wd / 2 + 1.0, Wd / 2 + 7.5, 2, L - 2, 3 * 5 * C_ - 0.5, 3 * 5 * C_ + 8, 18.0))):
+        fo = vol_box(f'fire_vol{k}', x0, x1, y0, y1, z0, z1, fire_volume_mat(f'FireVol{k}', k + 1, st, (1.0, (y1 - y0) / (x1 - x0) * 0.6, 1.0)))
+        fo['seed'] = k + 1
+        fires.append(fo)
+    smoke = vol_box('smoke_vol', -38, 38, -18, 75, H + 6, H + 95, smoke_volume_mat('SmokeVol', 0.08))
+    sc = kit.SC
+    sc.cycles.volume_step_rate = 1.5
+    sc.cycles.volume_max_steps = 256
     # fire light: warm point lights inside + above the roof
     for j, (x, y, z, e) in enumerate(((0, 8, 6, 40000), (0, 22, 10, 50000), (-9, 15, 6, 15000), (9, 15, 6, 15000), (0, 15, H + 6, 90000), (0, -8, 4, 12000))):
         ld = bpy.data.lights.new(f'fire{j}', 'POINT')
@@ -231,9 +403,34 @@ def build(preview):
             continue
         box('citywall', x0, x0 + 13.6, -150, -146, -14, 4 + (k % 3) * 1.2, stone, bevel=0.1)
     fk.haze_all()
-    cam = fk.camera('CAM_solomon', (14.0, -82.0, 6.0), (0.0, 0.0, 14.0), lens=40, fstop=5.6, focus=(0, -6, 10))
+    # inside the court, low 3/4 view: the house fills the frame (v1 stood outside behind the court wall — a box in a void)
+    cam = fk.camera('CAM_solomon', (-15.0, -31.0, 1.7), (0.5, 4.0, 14.0), lens=30, fstop=5.6, focus=(0, -7, 8))
     fp.anchors('solomon', cam, {'porch': (0, -10 * C_, 0), 'roof': (0, 15, H), 'jachin': (-3.6, -7.4, 9.4), 'boaz': (3.6, -7.4, 9.4)})
-    fp.render('solomon', cam, 24 if preview else 96, preview)
+    if kit.flag('--fire'):
+        # the animated flame layer: everything else held out (or hidden: smoke), RGBA at half size, a 2 s loopable run
+        for o in sc.objects:
+            if o.type == 'MESH' and o not in fires:
+                if o is smoke:
+                    o.hide_render = True
+                else:
+                    o.is_holdout = True
+        kit.render_setup((1080, 1920), int(kit.arg('--samples', 16)), False)
+        sc.render.resolution_percentage = 50
+        sc.render.film_transparent = True
+        sc.view_settings.view_transform = 'AgX'
+        sc.view_settings.look = 'AgX - Medium High Contrast'
+        out = kit.ROOT / 'public' / 'figtree' / 's12'
+        out.mkdir(parents=True, exist_ok=True)
+        for f in range(1, int(kit.arg('--frames', 60)) + 1):
+            if '--skip-existing' in sys.argv and (out / f'{f:04d}.png').exists():
+                continue
+            animate_fire(fires, f)
+            pt.render_still(out / f'{f:04d}.png', cam)
+            print('fire frame', f, flush=True)
+        return
+    for o in fires:
+        o.hide_render = True                       # the plate has the glow + smoke; the flames are the animated layer
+    fp.render('solomon', cam, 24 if preview else 64, preview)
 
 
 if __name__ == '__main__':

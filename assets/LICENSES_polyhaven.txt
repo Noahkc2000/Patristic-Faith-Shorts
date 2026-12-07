@@ -166,3 +166,10 @@ model	ceramic_pot	2k	CC0 https://polyhaven.com/a/ceramic_pot
 model	wooden_bowl_01	2k	CC0 https://polyhaven.com/a/wooden_bowl_01
 model	planter_pot_clay	2k	CC0 https://polyhaven.com/a/planter_pot_clay
 model	carved_wooden_plate	2k	CC0 https://polyhaven.com/a/carved_wooden_plate
+model	antique_ceramic_vase_01	1k	CC0 https://polyhaven.com/a/antique_ceramic_vase_01
+model	ceramic_vase_01	1k	CC0 https://polyhaven.com/a/ceramic_vase_01
+model	ceramic_vase_03	1k	CC0 https://polyhaven.com/a/ceramic_vase_03
+model	brass_pot_01	1k	CC0 https://polyhaven.com/a/brass_pot_01
+model	wooden_bucket_01	1k	CC0 https://polyhaven.com/a/wooden_bucket_01
+texture	fabric_pattern_07	1k	CC0 https://polyhaven.com/a/fabric_pattern_07
+texture	hessian_230	1k	CC0 https://polyhaven.com/a/hessian_230

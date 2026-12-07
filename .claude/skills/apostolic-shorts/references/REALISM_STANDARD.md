@@ -75,6 +75,18 @@ This file is the standard for EVERY Christian-channel video from now on. It wins
 - Memory: convert grove prototype CURVES to MESHES before copying (curves re-tessellate per copy: 500 trees blew 10 GB); avoid
   scans over ~300 k faces for scattering (coast_land_rocks_02 = 1.3 M faces); cap render textures at 2K for 1080p plates.
 
+## 8b. Pipeline traps found on fig tree v2 (check every time)
+- **Camera heights are ABOVE THE GROUND UNDER THE CAMERA** (`ground_of(land, x, y)`), never absolute z: the land sits ~1.85 m
+  below zero, so an absolute 0.55 m "low" camera was 2.4 m up aiming over the tree, and using the TREE's ground put the camera
+  inside the hillside. Keep grass/props out of a 1.8 m circle round a low camera (`keep_clear`).
+- **Transparent layers must be SAVED as RGBA** (`render_still` now sets `color_mode='RGBA'` when `film_transparent`): the
+  table-flip and wall frames first came out RGB with a black background. Open one frame and check its mode before a long run.
+- **Leaves**: real silhouettes (fig = 3–5 ROUND-tipped obovate lobes, cordate base, low-contrast pale veins — never white vein
+  lines or flat fills; `tools/make_fig_leaves.py`), and every leaf card is a cupped, sagging 3 × 3 surface, never a flat quad.
+- **Temples**: every built wall gets Herodian blocks with drafted margins (`herodian_blocks` shader), a cornice, a string
+  course and pilasters; the sanctuary porch frame and inner walls gold, the veil (blue/scarlet/purple/linen) before the doors.
+- **Markets**: awnings on poles, storage jars, baskets and buckets round every stall — a court is never an empty showroom.
+
 ## 9. Research first
 - Before modelling a place or object: read src/lore/, look at reference photos/reconstructions (Holyland Model of Jerusalem,
   Herodian street stones at the Western Wall, Royal Stoa reconstructions), note dimensions from the sources, then build.

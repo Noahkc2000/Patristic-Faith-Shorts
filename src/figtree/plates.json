@@ -236,5 +236,69 @@
     0
    ]
   }
+ },
+ "road": {
+  "tree": {
+   "x": 1154.2,
+   "y": 1058.9,
+   "pxPerM": 68.55,
+   "world": [
+    6.0,
+    14.0,
+    -1.85009765625
+   ]
+  },
+  "roadL": {
+   "x": -522.5,
+   "y": 1146.1,
+   "pxPerM": 92.33,
+   "world": [
+    -14,
+    10.440204081486078,
+    -1.4378662109375
+   ]
+  },
+  "roadM": {
+   "x": 437.5,
+   "y": 1080.9,
+   "pxPerM": 83.29,
+   "world": [
+    -4,
+    11.201197602284445,
+    -1.2095947265625
+   ]
+  },
+  "roadR": {
+   "x": 1076.3,
+   "y": 1076.2,
+   "pxPerM": 77.15,
+   "world": [
+    4,
+    11.674002397715556,
+    -1.5008544921875
+   ]
+  },
+  "roadC": {
+   "x": 768.9,
+   "y": 1076.0,
+   "pxPerM": 80.07,
+   "world": [
+    0,
+    11.4568,
+    -1.32818603515625
+   ]
+  }
+ },
+ "_files": {
+  "court": "court.png",
+  "court_fg": "court_fg.png",
+  "courtside": "courtside_preview.png",
+  "courtwide": "courtwide.png",
+  "dbg": "dbg_preview.png",
+  "low": "low_preview.png",
+  "road": "road_preview.png",
+  "test": "test_preview.png",
+  "ttest_court": "ttest_court_preview.png",
+  "ttest_far": "ttest_far_preview.png"
  }
 }

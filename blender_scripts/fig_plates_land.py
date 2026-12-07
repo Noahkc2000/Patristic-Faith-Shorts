@@ -31,7 +31,7 @@ kit, pt = fk.kit, fk.pt
 OUT = fp.OUT
 TREE = (6.0, 14.0)
 TREE_SEED = 7
-SUN_AZ = -80.0            # morning: the sun in the east = −Y (behind our usual west-looking cameras, a little to the left)
+SUN_AZ = 100.0   # the road preview had the morning sun IN FRONT (washed out, backlit): 100 puts it behind the camera (east)
 
 
 def road_pts():
@@ -43,9 +43,9 @@ def on_road(x, y, w=3.4):
     return abs(y - yr) < w / 2
 
 
-def setup(hdr='qwantani_morning_puresky_4k.hdr', sun_az=SUN_AZ, strength=1.0, haze=('#C6CCD0', 3600.0, 0.75), grassy=1.0, groves=True):
+def setup(hdr='kloofendal_48d_partly_cloudy_puresky_4k.hdr', sun_az=None, strength=1.0, haze=('#C6CCD0', 4200.0, 0.5), grassy=1.0, groves=True):
     kit.init()
-    fp.world(hdr, sun_az, strength)
+    fp.world(hdr, SUN_AZ if sun_az is None else sun_az, strength)
     fk.HAZE.update(col=haze[0], d0=40, d1=haze[1], amt=haze[2])
     land = fl.build(grassy=grassy, groves=groves)
     # memory (the cloud box has ~14 GB for everything): cap textures at 2K for render — at 1080 × 1920 a 4K ground scan
@@ -81,13 +81,13 @@ def dress(land, seed=5, grass=1.0, flowers=1.0, dry=0.0, road=True, keep_clear=N
     gcol = fk.inst_collection('GrassInst', gp)
     fl_ = [fk.anemone(i, c) for i, c in enumerate(['#C8202A', '#D02A2E', '#B81C26', '#E8C030', '#F2D040', '#EDE6D8'])]
     fcol = fk.inst_collection('FlowerInst', fl_)
-    dens = [14000, 9000, 9000, 9000, 9000]          # per chunk (near → far)
+    dens = [34000, 22000, 15000, 10000, 9000]       # per chunk (near → far): SPRING = a full green sward, not bare soil
     for k, ch in enumerate(land['near']):
         def gw(x, y, z, nz, k=k):
             if nz < 0.8 or clear(x, y):
                 return 0.0
-            return grass * (0.5 + 0.5 * fk.noise.noise(fk.V(x * 0.15, y * 0.15, seed)))
-        fk.particles(ch, gcol, int(dens[k] * grass), gw, f'grass{k}', size=2.0 if k < 3 else 2.6, size_rand=0.6, seed=seed + k)
+            return grass * (0.8 + 0.2 * fk.noise.noise(fk.V(x * 0.15, y * 0.15, seed)))
+        fk.particles(ch, gcol, int(dens[k] * grass), gw, f'grass{k}', size=(0.85, 1.0, 1.2, 1.5, 1.8)[k], size_rand=0.5, seed=seed + k)   # v1 2.0+ = waist-high reeds
         if flowers > 0:
             fk.particles(ch, fcol, int(dens[k] * 0.12 * flowers), lambda x, y, z, nz, gw=gw: gw(x, y, z, nz) * max(0.0, fk.noise.noise(fk.V(x * 0.09, y * 0.09, seed + 5)) + 0.2),
                          f'flowers{k}', size=1.25, size_rand=0.4, seed=seed + 20 + k)
@@ -100,7 +100,8 @@ def dress(land, seed=5, grass=1.0, flowers=1.0, dry=0.0, road=True, keep_clear=N
         fk.scatter(sh, ch, 24, (-55, 55, land['edges'][k + 1], land['edges'][k + 2]), seed + 40 + k, scale=(0.6, 1.4), max_slope=0.3, avoid=clear, sink=0.02, tilt=0.1)
     # near olives (each grown from its own seed) and a carob, varied sizes — never in front of the hero tree
     om, cm = fk.tree_mats('olive'), fk.tree_mats('olive')
-    spots = [(-22, 30, 1.25), (-9, 44, 0.9), (18, 38, 1.1), (34, 26, 1.35), (-38, 18, 1.0), (28, 70, 1.2), (-30, 80, 0.8), (46, 52, 0.95), (-50, 50, 1.3), (8, 95, 1.0)]
+    spots = [(-22, 30, 1.25), (-9, 44, 0.9), (18, 38, 1.1), (34, 26, 1.35), (-38, 18, 1.0), (28, 70, 1.2), (-30, 80, 0.8), (46, 52, 0.95), (-50, 50, 1.3), (8, 95, 1.0),
+             (-14, 21, 0.85), (24, 20, 0.95), (-31, 33, 1.15), (40, 36, 0.8), (-4, 58, 1.05), (16, 62, 0.75)]     # + a grove on the slope past the road
     for i, (x, y, s) in enumerate(spots):
         if keep_clear and keep_clear(x, y):
             continue
@@ -204,7 +205,7 @@ def plate_road(preview):
     land = setup()
     fig(land)
     dress(land, 5)
-    C, T = (-3.0, -7.5, 2.0), (3.0, 40.0, -1.4)
+    C, T = (-3.0, -7.5, 3.2), (3.0, 40.0, -4.5)       # higher, looking down a little more: the road and walkers read
     cam = fk.camera('CAM_road', C, T, lens=30, fstop=8.0, focus=(4, 12, 0.5))
     g = lambda x: (x, 11.2 + 0.9 * math.sin(x * 0.05) - 0.0012 * (x - 6) ** 2 + 0.3, ground_of(land, x, 11.5)[0])
     # 1440 wide (sensor fit is VERTICAL, so the framing is the same, plus 180 px each side): the near layers slide FASTER
@@ -222,19 +223,26 @@ def plate_hook(preview):
         for o in [o for o in kit.SC.objects if o.name.startswith('fig_hero')]:
             bpy.data.objects.remove(o)
         br, lv, tips, z = fig(land, 'wither', wither=w, fall=fa)
+        # heights are ABOVE THE GROUND UNDER EACH POINT (the slope rises toward the road): v2's absolute 0.55 put the 'low'
+        # camera 2.4 m up; the tree's ground alone put it UNDER the hillside. Keep grass off the lens.
+        cx, cy = TREE[0] + 2.2, TREE[1] - 5.2
+        zc = ground_of(land, cx, cy)[0]
         if tag in ('hook_a', 'hook'):
-            dress(land, 6)
-        C, T = (TREE[0] + 2.2, TREE[1] - 5.2, 0.55), (TREE[0] - 0.4, TREE[1] + 0.6, 3.3)
-        cam = fk.camera('CAM_hook', C, T, lens=24, fstop=5.6, focus=(TREE[0], TREE[1], 1.8))
-        done(tag, cam, {'tree': (TREE[0], TREE[1], z), 'christ': (TREE[0] + 1.9, TREE[1] - 2.0, ground_of(land, TREE[0] + 1.9, TREE[1] - 2.0)[0])}, 96, preview)
+            dress(land, 6, keep_clear=lambda x, y: math.hypot(x - cx, y - cy) < 0.7)
+        C, T = (cx, cy, zc + 0.95), (TREE[0] - 0.4, TREE[1] + 0.6, z + 2.6)
+        cam = fk.camera('CAM_hook', C, T, lens=24, fstop=5.6, focus=(TREE[0], TREE[1], z + 1.8))
+        # Christ 3 m in front of the lens, 0.85 m right of the view line (v2's spot was at the frame edge)
+        done(tag, cam, {'tree': (TREE[0], TREE[1], z), 'christ': (TREE[0] + 1.75, TREE[1] - 2.1, ground_of(land, TREE[0] + 1.75, TREE[1] - 2.1)[0])}, 96, preview)
 
 
 def plate_leafy(preview):
     land = setup()
     br, lv, tips, z = fig(land, 'leaf')
-    dress(land, 7)
-    C, T = (TREE[0] + 3.0, TREE[1] - 4.6, 1.55), (TREE[0] - 0.5, TREE[1] + 0.4, 2.6)
-    cam = fk.camera('CAM_leafy', C, T, lens=35, fstop=4.0, focus=(TREE[0], TREE[1], 2.0))
+    cx, cy = TREE[0] + 3.0, TREE[1] - 4.6
+    zc = ground_of(land, cx, cy)[0]
+    dress(land, 7, keep_clear=lambda x, y: math.hypot(x - cx, y - cy) < 0.7)
+    C, T = (cx, cy, zc + 1.55), (TREE[0] - 0.5, TREE[1] + 0.4, z + 2.8)      # heights above the ground under each point
+    cam = fk.camera('CAM_leafy', C, T, lens=35, fstop=4.0, focus=(TREE[0], TREE[1], z + 2.0))
     done('leafy', cam, {'tree': (TREE[0], TREE[1], z), 'christ': (TREE[0] + 1.5, TREE[1] - 2.3, ground_of(land, TREE[0] + 1.5, TREE[1] - 2.3)[0])}, 96, preview)
 
 
@@ -311,9 +319,10 @@ def plate_macro(preview):
 def plate_dead(preview):
     land = setup('kloofendal_overcast_puresky_4k.hdr', SUN_AZ, 0.9, haze=('#9AA2A8', 2200.0, 0.85), grassy=0.75)
     br, lv, tips, z = fig(land, 'dead', roots=1.0, leaf_mult=1.0)
-    dress(land, 8, grass=0.8, flowers=0.35)
-    C, T = (TREE[0] - 5.5, TREE[1] - 8.5, 1.7), (TREE[0] + 1.5, TREE[1] + 10.0, 0.2)
-    cam = fk.camera('CAM_dead', C, T, lens=30, fstop=5.6, focus=(TREE[0], TREE[1], 1.0))
+    zc = ground_of(land, TREE[0] - 5.5, TREE[1] - 8.5)[0]
+    dress(land, 8, grass=0.8, flowers=0.35, keep_clear=lambda x, y: math.hypot(x - TREE[0] + 5.5, y - TREE[1] + 8.5) < 0.7)
+    C, T = (TREE[0] - 5.5, TREE[1] - 8.5, zc + 1.65), (TREE[0] + 1.5, TREE[1] + 10.0, z + 1.3)   # eye level (ground-relative)
+    cam = fk.camera('CAM_dead', C, T, lens=30, fstop=5.6, focus=(TREE[0], TREE[1], z + 1.2))
     g = lambda x, y: (x, y, ground_of(land, x, y)[0])
     done('dead', cam, {'tree': (TREE[0], TREE[1], z), 'christ': g(TREE[0] - 4.0, 11.2), 'peter': g(TREE[0] - 1.6, 11.6),
                        'andrew': g(TREE[0] + 2.4, 11.0), 'john': g(TREE[0] + 4.0, 10.6)}, 96, preview)
