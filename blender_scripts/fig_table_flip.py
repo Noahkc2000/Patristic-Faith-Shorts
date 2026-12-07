@@ -314,4 +314,5 @@ if __name__ == '__main__':
         print('SIM end tableA z', round(ta.matrix_world.translation.z, 3), 'rot', [round(math.degrees(v)) for v in ta.matrix_world.to_euler()],
               'tableB rot', [round(math.degrees(v)) for v in tb.matrix_world.to_euler()],
               'coins on floor', sum(1 for c in coins if c.matrix_world.translation.z < 0.05), '/', len(coins))
-    (OUT / 's7_track.json').write_text(json.dumps(track))
+    if not kit.flag('--test'):            # a --test run stops early: never overwrite the full track with a partial one
+        (OUT / 's7_track.json').write_text(json.dumps(track))

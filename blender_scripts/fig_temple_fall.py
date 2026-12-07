@@ -204,4 +204,5 @@ if __name__ == '__main__':
             continue
         pt.render_still(OUT / f'{f:04d}.png', cam)
         print('frame', f, '/', END, flush=True)
-    (OUT / 's14_track.json').write_text(json.dumps(track))
+    if not test:                          # a --test run stops early: never overwrite the full track with a partial one
+        (OUT / 's14_track.json').write_text(json.dumps(track))
