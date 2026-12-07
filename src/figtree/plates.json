@@ -384,6 +384,50 @@
    ]
   }
  },
+ "hook_a": {
+  "tree": {
+   "x": 568.8,
+   "y": 1550.1,
+   "pxPerM": 247.68,
+   "world": [
+    6.0,
+    14.0,
+    -1.85009765625
+   ]
+  },
+  "christ": {
+   "x": 935.9,
+   "y": 1760.5,
+   "pxPerM": 474.57,
+   "world": [
+    7.75,
+    11.9,
+    -1.5455322265625
+   ]
+  }
+ },
+ "hook_b": {
+  "tree": {
+   "x": 568.8,
+   "y": 1550.1,
+   "pxPerM": 247.68,
+   "world": [
+    6.0,
+    14.0,
+    -1.85009765625
+   ]
+  },
+  "christ": {
+   "x": 935.9,
+   "y": 1760.5,
+   "pxPerM": 474.57,
+   "world": [
+    7.75,
+    11.9,
+    -1.5455322265625
+   ]
+  }
+ },
  "leafy": {
   "tree": {
    "x": 604.2,
@@ -625,6 +669,7 @@
   "dead": "dead_preview.png",
   "desk2": "desk2_preview.png",
   "desk": "desk_preview.png",
+  "hook_a": "hook_a.png",
   "hook": "hook_preview.png",
   "leafy": "leafy_preview.png",
   "low": "low_preview.png",

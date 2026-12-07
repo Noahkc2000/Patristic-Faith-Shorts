@@ -713,8 +713,8 @@ def stone_protos(n=6, seed=3, mat=None):
         off = V(rng.random() * 50, rng.random() * 50, rng.random() * 50)
         for v in bm.verts:
             c = v.co.copy()
-            c = c.normalized() * (0.5 * (c.length ** 0.35))                   # round the box
-            d = noise.noise(c * 2.2 + off) * 0.08 + noise.noise(c * 6 + off) * 0.025
+            c = c.normalized() * (0.5 * (c.length ** 0.75))                   # soften the box (0.35 = pebble-round 'marshmallows')
+            d = noise.noise(c * 2.2 + off) * 0.11 + noise.noise(c * 6 + off) * 0.035
             c = c + c.normalized() * d
             v.co = V(c.x * sx * 2, c.y * sy * 2, c.z * sz * 2)
         bm.to_mesh(me)

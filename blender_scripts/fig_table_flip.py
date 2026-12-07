@@ -245,7 +245,7 @@ if __name__ == '__main__':
     end = sc.frame_end
     track = {'T0': T0, 'fps': FPS, 'events': dict(zip(['grip', 'heave', 'top', 'go', 'shove0', 'shove1'], fr)), 'frames': {}}
     kit.render_setup((1080, 1920), 64 if kit.flag('--test') else int(kit.arg('--samples', 48)), False)
-    sc.cycles.adaptive_threshold = 0.04
+    sc.cycles.adaptive_threshold = 0.05
     sc.view_settings.view_transform = 'AgX'
     sc.view_settings.look = 'AgX - Medium High Contrast'
     sc.render.film_transparent = True
@@ -291,6 +291,11 @@ if __name__ == '__main__':
             continue
         if 1 < f < fr[1] - 1:
             continue                     # nothing moves before the heave: frame 1 stands for those
+        if f > fr[5] + 16 and (OUT / f'{f - 1:04d}.png').exists():
+            import shutil                # the table and coins have come to rest: the last frame stands (saves ~7 min a frame)
+            shutil.copy(OUT / f'{f - 1:04d}.png', OUT / f'{f:04d}.png')
+            print('frame', f, '/', end, '(rest: copied)', flush=True)
+            continue
         pt.render_still(OUT / f'{f:04d}.png', cam)
         print('frame', f, '/', end, flush=True)
     if kit.flag('--sim'):

@@ -56,7 +56,7 @@ def block(name, cx, cy, cz, sx, sy, sz, mat):
 
 def build(preview=False):
     ft.SANCT_MODE = 'none'
-    land = fpl.setup('industrial_sunset_02_puresky_4k.hdr', 200.0, 0.8, haze=('#B88A64', 2600.0, 0.6), grassy=0.9)
+    land = fpl.setup('industrial_sunset_02_puresky_4k.hdr', 200.0, 0.8, haze=('#B88A64', 2600.0, 0.6), grassy=0.9, temple='near')
     sc = kit.SC
     zt = fl.TZ
     C, T, (fx, fy), corridor = fpl.olives14_view(land)

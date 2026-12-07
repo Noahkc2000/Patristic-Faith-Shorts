@@ -43,11 +43,11 @@ def on_road(x, y, w=3.4):
     return abs(y - yr) < w / 2
 
 
-def setup(hdr='kloofendal_48d_partly_cloudy_puresky_4k.hdr', sun_az=None, strength=1.0, haze=('#C6CCD0', 4200.0, 0.5), grassy=1.0, groves=True):
+def setup(hdr='kloofendal_48d_partly_cloudy_puresky_4k.hdr', sun_az=None, strength=1.0, haze=('#C6CCD0', 4200.0, 0.5), grassy=1.0, groves=True, temple='far'):
     kit.init()
     fp.world(hdr, SUN_AZ if sun_az is None else sun_az, strength)
     fk.HAZE.update(col=haze[0], d0=40, d1=haze[1], amt=haze[2])
-    land = fl.build(grassy=grassy, groves=groves)
+    land = fl.build(grassy=grassy, groves=groves, detail_temple=temple)
     # memory (the cloud box has ~14 GB for everything): cap textures at 2K for render — at 1080 × 1920 a 4K ground scan
     # is never seen at full resolution, and it cuts texture memory ~4× (a road preview hit 10.6 GB with 4K maps)
     kit.SC.render.use_simplify = True
@@ -71,7 +71,7 @@ def dress(land, seed=5, grass=1.0, flowers=1.0, dry=0.0, road=True, keep_clear=N
     """grass, anemones, field stones, terrace walls, shrubs, a few near olives/carobs, the road."""
     rng = random.Random(seed)
     clear = lambda x, y: (road and on_road(x, y, 3.8)) or (keep_clear and keep_clear(x, y)) or (math.hypot(x - TREE[0], y - TREE[1]) < 0.9)
-    stoneM = kit.tex_mat('FieldStone', 'rock_boulder_dry', scale=1.2, tint='#E4DACA', tint_amt=0.4)
+    stoneM = kit.tex_mat('FieldStone', 'rock_boulder_dry', scale=1.2, tint='#A89C88', tint_amt=0.45)   # v2: '#E4DACA' read as white marshmallows in the sun
     if land['lines']:
         sp = fk.stone_protos(8, seed, stoneM)
         for k, L in enumerate(land['lines'][:7]):
@@ -307,7 +307,10 @@ def plate_macro(preview):
     # the shoot's side, and open a photographer's gap: delete leaf cards inside a thin capsule round the lens→subject line
     tgt = P - D * 0.2
     out = Vector((P.x - TREE[0], P.y - TREE[1], 0)).normalized()
-    C = tgt + out * 0.62 + Vector((0, 0, 0.1))
+    # v3 preview: looking INWARD from outside = the shaded heart of the crown behind the figs (a black frame). Look UP at the shoot
+    # from just outside and below it instead: behind the figs = the sunlit outer crown, leaves glowing with light through them, sky
+    C = tgt + out * 0.45 + Vector((0, 0, -0.4))
+    tgt = tgt + Vector((0, 0, 0.05))
     cam = fk.camera('CAM_macro', C, tgt, lens=60, fstop=4.0, focus=tgt)
     if lv is not None:
         # v3: the capsule test missed (big fig blades reach far past their centres): cast rays from the LENS through the
@@ -369,9 +372,10 @@ def plate_dead(preview):
     C, T = (cx, cy, zc + 1.65), (TREE[0] + 0.6, TREE[1] + 10.0, z + 0.7)   # eye level (ground-relative); tree on the right third
     cam = fk.camera('CAM_dead', C, T, lens=30, fstop=5.6, focus=(TREE[0], TREE[1], z + 1.2))
     g = lambda x, y: (x, y, ground_of(land, x, y)[0])
-    # the group stands on the near side of the tree, all inside the frame (≈ x 1.7…8.3 m at this distance)
+    # the group stands on the near side of the tree, all inside the frame (≈ x 1.7…8.3 m at this distance); v3: Andrew was cut
+    # by the left edge → he stands a step BEHIND, between Christ and Peter
     done('dead', cam, {'tree': (TREE[0], TREE[1], z), 'christ': g(TREE[0] - 3.0, 11.6), 'peter': g(TREE[0] - 1.5, 11.0),
-                       'andrew': g(TREE[0] - 3.9, 10.4), 'john': g(TREE[0] + 1.7, 11.2)}, 96, preview)
+                       'andrew': g(TREE[0] - 2.3, 12.6), 'john': g(TREE[0] + 1.7, 11.2)}, 96, preview)
 
 
 def olives14_view(land):
@@ -408,7 +412,8 @@ def olives14_view(land):
 
 
 def plate_olives14(preview):
-    land = setup('industrial_sunset_02_puresky_4k.hdr', 200.0, 0.8, haze=('#B88A64', 2600.0, 0.6), grassy=0.9)
+    # 85 mm makes the sanctuary ~1/3 of the frame wide: the detailed Temple, not the far stand-in (flat yellow panels)
+    land = setup('industrial_sunset_02_puresky_4k.hdr', 200.0, 0.8, haze=('#B88A64', 2600.0, 0.6), grassy=0.9, temple='near')
     zt = fl.TZ
     C, T, (fx, fy), corridor = olives14_view(land)
     fk.tree('fig', (fx, fy, ground_of(land, fx, fy)[0]), TREE_SEED, scale=1.15, state='dead', roots=0.7, mats=fk.tree_mats('dead_fig'), name='fig_dead14')

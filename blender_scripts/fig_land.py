@@ -33,8 +33,12 @@ def base(y):
     z = -0.12 * min(y, 150)
     z += -130 * sstep(150, 640, y)                 # down to the Kidron bed (≈ −150)
     z += 95 * sstep(640, 820, y)                   # up the Ophel / the foot of the east wall (≈ −55 → wall 30 m tall)
-    z += 10 * sstep(1100, 1250, y)                 # the Tyropoeon side, then the Upper City rising west
-    z += 50 * sstep(1250, 2000, y) + 70 * sstep(2000, 3200, y)
+    # v3 (fig review): the Upper City was 18 m BELOW the Temple court, so from the Mount of Olives it hid behind the Temple walls
+    # and only bare far hills showed (orange "dunes"). Real profile: the Tyropoeon valley just west of the Mount, then the Upper
+    # City (Herod's palace quarter) climbing to ~30 m ABOVE the court, the western hills beyond
+    z += -5 * sstep(1000, 1120, y)                 # the Tyropoeon valley
+    z += 63 * sstep(1150, 1450, y)                 # the Upper City climbs (≈ +5 = 30 m over the court at TZ −25)
+    z += 25 * sstep(1450, 2200, y) + 60 * sstep(2200, 3200, y)
     return z
 
 
@@ -266,12 +270,25 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
         chunks.append(fk.terrain(f'near{k}', near[0], near[1], y0, y1 + 0.02, (nx, ny), nf, G))
     near_t = chunks
     FM = far_mat()
-    mid = fk.terrain('mid', -1600, 1600, near[3] - 2, 3300, (200, 230), mid_fn(seed), FM)
+    flank_l = lambda x, y: base(min(y, near[3])) + 0.04 * (near[0] - x) + 3 * fk.noise.noise(fk.V(x * 0.03, y * 0.03, 2))
+    flank_r = lambda x, y: base(min(y, near[3])) + 0.04 * (x - near[1]) + 3 * fk.noise.noise(fk.V(x * 0.03, y * 0.03, 4))
+    # v2 (fig review): the 12 terraces step the near slope DOWN ~6.6 m, but 'mid' started at base() + noise — a 6–12 m LEDGE
+    # with a gap under it: wide lenses looked UNDER the far sheet (its dark underside = an "asphalt band"; it also shadowed the
+    # flanks). Now mid starts exactly at the height of whatever ends at the seam and blends into its own shape over 150 m
+    def seam(x):
+        if near[0] <= x <= near[1]:
+            return nf(x, near[3])
+        return flank_l(x, near[3]) if x < near[0] else flank_r(x, near[3])
+    mfn0 = mid_fn(seed)
+    def mfn(x, y):
+        s0 = seam(x) - 0.3
+        return s0 + (mfn0(x, y) - s0) * sstep(near[3], near[3] + 150, y)
+    mid = fk.terrain('mid', -1600, 1600, near[3] - 2, 3300, (200, 230), mfn, FM)
     farf = lambda x, y: base(3300) + 40 + 160 * fk.noise.noise(fk.V(x * 0.0009 + seed, y * 0.0009, 0)) + 60 * fk.noise.noise(fk.V(x * 0.003, y * 0.003, seed))
     fk.terrain('far', -9000, 9000, 3250, 12000, (150, 90), farf, FM)
     # the Mount of Olives' own flanks left and right of the near ground (so a wide lens never sees an edge)
-    fk.terrain('flankL', -1600, near[0] + 0.5, near[2] - 400, near[3] - 1, (80, 90), lambda x, y: base(min(y, near[3])) + 0.04 * (near[0] - x) + 3 * fk.noise.noise(fk.V(x * 0.03, y * 0.03, 2)), FM)
-    fk.terrain('flankR', near[1] - 0.5, 1600, near[2] - 400, near[3] - 1, (80, 90), lambda x, y: base(min(y, near[3])) + 0.04 * (x - near[1]) + 3 * fk.noise.noise(fk.V(x * 0.03, y * 0.03, 4)), FM)
+    fk.terrain('flankL', -1600, near[0] + 0.5, near[2] - 400, near[3] + 0.5, (80, 90), flank_l, FM)
+    fk.terrain('flankR', near[1] - 0.5, 1600, near[2] - 400, near[3] + 0.5, (80, 90), flank_r, FM)
     fk.terrain('behind', -1600, 1600, near[2] - 900, near[2] - 399, (40, 30), lambda x, y: 0.03 * (near[2] - y), FM)
     temple(detail_temple)
     jerusalem(mid)

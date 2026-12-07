@@ -488,12 +488,13 @@ export const S12: React.FC<ShotProps> = ({t, T}) => {
 export const S13: React.FC<ShotProps> = ({t, T}) => {
   const c = personAt('dead', 'christ', 1.78), pe = personAt('dead', 'peter', 1.74), an = personAt('dead', 'andrew', 1.72), jo = personAt('dead', 'john', 1.7);
   const tree = anchors.dead?.tree;
-  const keys: CamKey[] = [{t: T.by, x: 540, y: 1060, z: 1.06}, {t: T.dead, x: 530, y: 1100, z: 1.12, ease: 'sine'}, {t: T.roots + 0.3, x: tree?.x ?? 480, y: (tree?.y ?? 1500) - 120, z: 1.42, ease: 'cubic'}, {t: T.within, x: tree?.x ?? 480, y: (tree?.y ?? 1500) - 116, z: 1.45, ease: 'sine'}];
+  // v3: tighter — the v2 frame was half grass with small figures (the anchors put the group at y ≈ 1050)
+  const keys: CamKey[] = [{t: T.by, x: 560, y: 1000, z: 1.2}, {t: T.dead, x: 550, y: 1020, z: 1.26, ease: 'sine'}, {t: T.roots + 0.3, x: tree?.x ?? 480, y: (tree?.y ?? 1500) - 120, z: 1.42, ease: 'cubic'}, {t: T.within, x: tree?.x ?? 480, y: (tree?.y ?? 1500) - 116, z: 1.45, ease: 'sine'}];
   return (
     <Stage t={t} keys={keys}>
       <Plate src="dead" />
       <Art>
-        <P look={JOHN_APOSTLE} seed={13} t={t} x={jo.x} y={jo.y} s={jo.s} flip turn={0.4} lookX={0.7} acting={[[-1, 'calm'], [T.dead, 'awe', 0.7]]} />
+        <P look={JOHN_APOSTLE} seed={13} t={t} x={jo.x} y={jo.y} s={jo.s} flip turn={0.4} lookX={0.7} acting={[[-1, 'curious', 0.5], [T.dead, 'awe', 0.7]]} />
         <P look={ANDREW} seed={23} t={t} x={an.x} y={an.y} s={an.s} flip turn={0.4} lookX={0.7} acting={[[-1, 'awe', 0.6]]} />
         <Christ t={t} x={c.x} y={c.y} s={c.s} turn={0.4} lookX={0.7} lookY={0.2} acting={[[-1, 'calm'], [T.dead, 'humility']]} />
         <P look={PETER_ICON} seed={33} t={t} x={pe.x} y={pe.y} s={pe.s} poses={[[-1, 'idle'], [T.dead - 0.3, 'pointing']]} turn={0.5} lookX={0.8} lookY={0.3}
