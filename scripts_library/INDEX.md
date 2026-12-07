@@ -90,3 +90,29 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 - Facts softened in Batch 2: the El Alamein pipeline has no length in the script (sources differ); the Gimli fuel is "less
   than half" (sources word it differently); Vespasian's debt is "billions" (translations differ 40 vs 400 billion);
   Simon "badly hurt" (the "not expected to live" line could not be confirmed).
+
+## Idea lists (💡 = idea only, NO script yet — a script is written only when the owner picks one; see storyteller §3b)
+
+### Idea list 1 — 2026-12-07 (041–060, two per category)
+| # | Category | Story (true) | Title + hook | Status |
+|---|---|---|---|---|
+| 041 | 1 Inventions & Mistakes | Roy Plunkett's "empty" gas cylinder → Teflon (DuPont, 1938) | The Tank Full of Nothing — "The gas tank weighs full. Nothing comes out. So he saws it open." | 💡 |
+| 042 | 1 Inventions & Mistakes | Fielding & Chavannes' textured wallpaper → Bubble Wrap (New Jersey, 1957–60) | Bubble Wrap Was Wallpaper — "Two engineers seal two shower curtains together. They are inventing wallpaper." | 💡 |
+| 043 | 2 War & Deception | Juan Pujol García "Garbo", 27 invented sub-agents (WWII) | The Spy With 27 Fake Spies — "He invents 27 spies. Germany pays their wages. Then gives him a medal." | 💡 |
+| 044 | 2 War & Deception | The Pig War, San Juan Island (1859–72) | The War Over One Pig — "A farmer shoots a pig. Two empires send warships." | 💡 |
+| 045 | 3 Accidents & Near-Misses | Ann Hodges hit by a meteorite; landlady claims it (Sylacauga, Alabama, 1954) | The Meteorite and the Landlady — "A rock from space hits her on the sofa. Then the landlady wants it." | 💡 |
+| 046 | 3 Accidents & Near-Misses | Larry Walters' lawn-chair balloon flight into LAX airspace (1982) | The Lawn Chair at 16,000 Feet — "He ties weather balloons to a lawn chair. Airline pilots report him." | 💡 |
+| 047 | 4 Deep Sea & Maritime | The Friendly Floatees: 28,800 bath toys lost in the North Pacific (1992) | 28,800 Bath Toys Lost at Sea — "A storm drops 28,800 bath toys into the Pacific. Scientists are thrilled." | 💡 |
+| 048 | 4 Deep Sea & Maritime | The Vasa fails its stability test, sails anyway, sinks ~1,300 m out (Stockholm, 1628) (serious beat) | The Warship That Failed Its Test — "Thirty men run across the deck. It nearly tips. They launch it anyway." | 💡 |
+| 049 | 5 Animals | Pickles the dog finds the stolen World Cup trophy (London, 1966) | The Dog Who Found the World Cup — "The World Cup is stolen. A dog called Pickles finds it under a hedge." | 💡 |
+| 050 | 5 Animals | Clever Hans, the "counting" horse (Berlin, 1904–07) | The Horse That Could Count — "A horse does maths. Experts find no trick. He's reading their faces." | 💡 |
+| 051 | 6 Space | Alexei Leonov's ballooning suit on the first spacewalk (Voskhod 2, 1965) | Too Big for His Own Spaceship — "His spacesuit balloons. He no longer fits back through the door." | 💡 |
+| 052 | 6 Space | Skylab falls on Esperance; the $400 littering fine, paid 30 years later (1979/2009) | Australia Fined NASA for Littering — "Skylab falls on an Australian town. The town fines NASA for littering." | 💡 |
+| 053 | 7 Ancient Cities | Farmers digging a well find the Terracotta Army (Xi'an, 1974) | The Well With a Face in It — "Farmers dig a well. They hit a clay head. Then a whole army." | 💡 |
+| 054 | 7 Ancient Cities | Burckhardt reaches Petra disguised, with a goat-sacrifice cover story (1812) | The Goat Excuse — "He invents a promise about a goat. It gets him into a lost city." | 💡 |
+| 055 | 8 Heists & Cons | Vincenzo Peruggia steals the Mona Lisa; nobody notices for about a day (Paris, 1911) | Nobody Noticed It Was Gone — "The Mona Lisa disappears on a Monday. Nobody notices until Tuesday." | 💡 |
+| 056 | 8 Heists & Cons | Colonel Thomas Blood steals the Crown Jewels, then is pardoned and given land (London, 1671) | The Crown Thief the King Rewarded — "He steals the King's crown and flattens it with a mallet. The King gives him land." | 💡 |
+| 057 | 9 Survival | Alexander Selkirk asks to be marooned; the Cinque Ports later sinks (Juan Fernández, 1704–09) (serious beat) | He Asked to Be Left Behind — "He asks to be left on an island because the ship will sink. It sinks." | 💡 |
+| 058 | 9 Survival | Cherry-Garrard, Wilson & Bowers' winter journey for emperor penguin eggs (Antarctica, 1911) | The Worst Journey for Three Eggs — "Three men walk through the Antarctic winter night, at minus 60. For penguin eggs." | 💡 |
+| 059 | 10 Medical & Science | Piltdown Man fools scientists for about 41 years (1912–1953) | The Missing Link Was an Orangutan — "Britain's oldest human fools scientists for 41 years. The jaw is an orangutan's." | 💡 |
+| 060 | 10 Medical & Science | John Harrison's H4 loses ~5 s in 81 days at sea; the prize is withheld for years (1761–73) | The Clock They Wouldn't Pay For — "His clock loses five seconds in 81 days at sea. They still won't pay." | 💡 |
