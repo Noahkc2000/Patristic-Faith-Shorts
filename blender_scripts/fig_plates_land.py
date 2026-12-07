@@ -340,7 +340,7 @@ def plate_macro(preview):
                 f.smooth = True
                 for lp, (du, dv) in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
                     lp[uvl].uv = ((iu + du) / G, (iv + dv) / G)
-        pet.append((n0, lb))
+        pet.append((n0, lb + ax * size * 0.13))            # v6: run the petiole into the blade's sinus (the card's alpha margin left stubs)
     lbm.to_mesh(lme)
     lbm.free()
     lv = bpy.data.objects.new('shoot_leaves', lme)
@@ -357,7 +357,7 @@ def plate_macro(preview):
         pc.bevel_depth, pc.bevel_resolution = 0.0055, 2
         ps = pc.splines.new('BEZIER')
         ps.bezier_points.add(2)
-        for bp, q in zip(ps.bezier_points, (p0, p0.lerp(p1, 0.5) + up * 0.01, p1)):
+        for bp, q in zip(ps.bezier_points, (p0, p0.lerp(p1, 0.5) + up * 0.004, p1)):
             bp.co = q
             bp.handle_left_type = bp.handle_right_type = 'AUTO'
         po = bpy.data.objects.new(f'petiole{k}', pc)
