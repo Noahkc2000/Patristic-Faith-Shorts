@@ -3,7 +3,7 @@
    to flying "less than five months" later. */
 import React from 'react';
 import {Stick, INK} from '../../Stick';
-import {CAPTAIN} from '../cast';
+import {PATIENT} from '../cast';
 import {CameraRig} from '../../engine/CameraRig';
 import type {BeatProps} from '../../timeline';
 
@@ -106,7 +106,7 @@ export const B24Twenty: React.FC<BeatProps> = ({t, beat, w}) => {
 // ───────── hospital ─────────
 const BED = {x: 540, y: 1560, s: 1.3};
 const bH = (p: Pt): Pt => [(p[0] - BED.x) / BED.s, (p[1] - BED.y) / BED.s];
-const HANDS: {l: Pt; r: Pt} = {l: [440, 1215], r: [650, 1215]};
+const HANDS: {l: Pt; r: Pt} = {l: [420, 1270], r: [670, 1270]}; // forearms rest on the blanket (reach ≤ 222)
 
 const Ward: React.FC<{t: number; beatT?: number; open: boolean; alive: number}> = ({t, open, alive}) => {
   // ECG: a flat-ish trace; on "alive" a clear heartbeat spike sweeps across
@@ -118,8 +118,8 @@ const Ward: React.FC<{t: number; beatT?: number; open: boolean; alive: number}> 
   }).join(' L ');
   return (
     <g>
-      <rect x={-200} y={-200} width={1500} height={2400} fill="#CFE0DA" />
-      <rect x={-200} y={1240} width={1500} height={900} fill="#B9CBC4" />
+      <rect x={-200} y={-200} width={1500} height={2800} fill="#CFE0DA" />
+      <rect x={-200} y={1240} width={1500} height={1300} fill="#B9CBC4" />
       {/* daylight window on the left (the one light) */}
       <rect x={60} y={300} width={300} height={420} fill="#E8F4FA" stroke="#8FA6A0" strokeWidth={14} />
       <path d="M 210 300 V 720 M 60 510 H 360" stroke="#8FA6A0" strokeWidth={10} />
@@ -137,29 +137,18 @@ const Ward: React.FC<{t: number; beatT?: number; open: boolean; alive: number}> 
   );
 };
 
-/** bandaged hands (frostbite) — gauze mitts, drawn over the rig's hands; the right forearm in a cast */
-const Bandages: React.FC = () => (
-  <g>
-    {[HANDS.l, HANDS.r].map(([x, y], i) => (
-      <g key={i}>
-        <ellipse cx={x} cy={y} rx={40} ry={34} fill="#FBFBF8" stroke={INK} strokeWidth={5} />
-        <path d={`M ${x - 34} ${y - 10} q 34 10 68 0 M ${x - 36} ${y + 8} q 36 10 72 0`} stroke="#D8D8D0" strokeWidth={3} fill="none" />
-      </g>
-    ))}
-    <rect x={HANDS.r[0] - 30} y={HANDS.r[1] - 120} width={60} height={100} rx={22} fill="#F4F2EA" stroke={INK} strokeWidth={5} transform={`rotate(-28 ${HANDS.r[0]} ${HANDS.r[1]})`} />
-  </g>
-);
-
 const Patient: React.FC<{t: number; awake: boolean; seed?: number}> = ({t, awake}) => (
   <g>
-    <Stick look={CAPTAIN} x={BED.x} y={BED.y} scale={BED.s} t={t} seed={4} id="pat" noLegs layer="body" snap
+    <Stick look={PATIENT} x={BED.x} y={BED.y} scale={BED.s} t={t} seed={4} id="pat" noLegs layer="body" snap
       expression={awake ? 'warm' : 'tired'} eyesClosed={!awake} lookY={-0.1} />
     {/* blanket up to the chest */}
-    <path d="M 180 1150 Q 540 1110 900 1150 L 960 1700 L 120 1700 Z" fill="#7FA6C9" stroke={INK} strokeWidth={7} />
+    <path d="M 180 1150 Q 540 1110 900 1150 L 1000 2500 L 80 2500 Z" fill="#7FA6C9" stroke={INK} strokeWidth={7} />
     <path d="M 180 1150 Q 540 1110 900 1150 L 905 1190 Q 540 1150 175 1190 Z" fill="#FFFFFF" stroke={INK} strokeWidth={5} />
-    <Stick look={CAPTAIN} x={BED.x} y={BED.y} scale={BED.s} t={t} seed={4} id="pat" noLegs layer="arms" snap
-      hands={{l: bH(HANDS.l), r: bH(HANDS.r)}} handShape={{l: 'open', r: 'open'}} />
-    <Bandages />
+    <Stick look={PATIENT} x={BED.x} y={BED.y} scale={BED.s} t={t} seed={4} id="pat" noLegs layer="arms" snap
+      hands={{l: bH(HANDS.l), r: bH(HANDS.r)}} handShape={{l: 'open', r: 'open'}}
+      cast={['l']} bandage={['r']} />
+    {/* he faces us, so HIS RIGHT arm is on the viewer's LEFT: plaster cast along that forearm (right arm + wrist
+        fractured, AAIB 1/92); the left hand (broken thumb) in gauze. The cast is drawn by the rig along the bone. */}
   </g>
 );
 
@@ -180,11 +169,12 @@ const Tag: React.FC<{t: number; t0: number; x: number; y: number; text: string; 
 
 /** b26 — "Frostbite, broken bones," — hospital bed, eyes shut; labels pop onto the hands and the cast. */
 export const B26Hospital: React.FC<BeatProps> = ({t, beat, w}) => (
-  <CameraRig t={t} base={{x: 540, y: 960, z: 1.0}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.0, z1: 1.1, to: [540, 1000]}]}>
+  // v3: view shifted down so the hands + cast sit ABOVE the caption band (y 1190–1382), never under the words
+  <CameraRig t={t} base={{x: 540, y: 1260, z: 1.0}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.0, z1: 1.1, to: [540, 1250]}]}>
     <Ward t={t} open={false} alive={0} />
     <Patient t={t} awake={false} />
-    <Tag t={t} t0={w('frostbite', beat.start)} x={260} y={760} text="FROSTBITE" to={[HANDS.l[0] - 20, HANDS.l[1] - 30]} />
-    <Tag t={t} t0={w('broken', beat.start)} x={800} y={760} text="BROKEN BONES" to={[HANDS.r[0] + 20, HANDS.r[1] - 80]} />
+    <Tag t={t} t0={w('frostbite', beat.start)} x={800} y={760} text="FROSTBITE" to={[HANDS.r[0] + 10, HANDS.r[1] - 30]} />
+    <Tag t={t} t0={w('broken', beat.start)} x={280} y={760} text="BROKEN BONES" to={[HANDS.l[0] + 10, HANDS.l[1] - 60]} />
   </CameraRig>
 );
 
@@ -192,7 +182,7 @@ export const B26Hospital: React.FC<BeatProps> = ({t, beat, w}) => (
 export const B27Alive: React.FC<BeatProps> = ({t, beat, w}) => {
   const al = w('alive', beat.start);
   return (
-    <CameraRig t={t} base={{x: 540, y: 960, z: 1.15}} moves={[{kind: 'punch', t: al, to: [560, 1010], z: 1.4}]}>
+    <CameraRig t={t} base={{x: 540, y: 1250, z: 1.15}} moves={[{kind: 'punch', t: al, to: [560, 1260], z: 1.4}]}>
       <Ward t={t} open alive={t >= al ? 1 : 0} />
       <Patient t={t} awake={t >= al + 0.08} />
     </CameraRig>

@@ -4,6 +4,7 @@
 import React from 'react';
 import {INK} from '../../Stick';
 import {CameraRig} from '../../engine/CameraRig';
+import {BoltHead} from '../Aircraft';
 import type {BeatProps} from '../../timeline';
 
 type Pt = [number, number];
@@ -55,8 +56,8 @@ export const B08Count: React.FC<BeatProps> = ({t, beat, w}) => {
         const s = red ? pulse : 1;
         return (
           <g key={i} transform={`translate(${x} ${y}) scale(${s})`}>
-            <circle r={11} fill={red ? RED : SHORT6.has(i) ? '#9AA3AE' : '#E6EDF5'} stroke={INK} strokeWidth={3} />
-            <path d="M -5 0 H 5" stroke={INK} strokeWidth={2.5} />
+            {/* each bolt as fitted, seen from the front: countersunk head with its cross recess */}
+            <BoltHead x={0} y={0} r={12} col={red ? RED : SHORT6.has(i) ? '#9AA3AE' : '#E6EDF5'} sw={3} />
           </g>
         );
       })}
@@ -93,8 +94,8 @@ const Section: React.FC<{x: number; d: number; hole: number; title: string; good
       <rect x={x - d / 2 - 50} y={top - 170} width={d + 100} height={56} rx={8} fill="#C0C7D0" stroke={INK} strokeWidth={6} />
       {/* the gap glows red when the shank is too thin */}
       {!good && [-1, 1].map((sg) => <rect key={sg} x={sg < 0 ? x - hole / 2 : x + d / 2} y={top} width={(hole - d) / 2} height={bot - top} fill={RED} opacity={0.75} />)}
-      <text x={x - 20} y={top - 290} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={40} letterSpacing={2} fill="#FFFFFF" stroke={INK} strokeWidth={6} paintOrder="stroke">{title}</text>
-      <g transform={`translate(${x + (good ? 175 : 205)} ${top - 304}) scale(0.75)`}>
+      <text x={x - 20} y={top - 236} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={36} letterSpacing={1} fill="#FFFFFF" stroke={INK} strokeWidth={6} paintOrder="stroke">{title}</text>
+      <g transform={`translate(${x + (good ? 160 : 180)} ${top - 250}) scale(0.7)`}>
         <circle r={34} fill={good ? '#3DA35D' : '#D93A2B'} stroke={INK} strokeWidth={5} />
         <path d={good ? 'M -14 0 L -4 11 L 16 -12' : 'M -12 -12 L 12 12 M 12 -12 L -12 12'} stroke="#FFFFFF" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       </g>
@@ -110,12 +111,12 @@ export const B09Macro: React.FC<BeatProps> = ({t, beat, w}) => {
   return (
     <CameraRig t={t} base={{x: 540, y: 900, z: 1.0}} moves={[{kind: 'push', t0: beat.start, t1: m + 0.4, z0: 1.0, z1: 1.1, to: [700, 980]}]}>
       <Blueprint />
-      <Section x={290} d={4.83 * PX} hole={4.83 * PX} title="THE RIGHT ONE" good t={t} />
-      <Section x={790} d={4.17 * PX} hole={4.83 * PX} title="THE ONE FITTED" good={false} t={t} />
+      <Section x={300} d={4.83 * PX} hole={4.83 * PX} title="THE RIGHT ONE" good t={t} />
+      <Section x={780} d={4.17 * PX} hole={4.83 * PX} title="THE ONE FITTED" good={false} t={t} />
       {/* dimension: the difference in diameter */}
       <g opacity={dim}>
-        <path d={`M ${790 - 2.415 * PX} 760 V 706 M ${790 - 2.085 * PX} 760 V 706`} stroke="#FFFFFF" strokeWidth={4} />
-        <text x={790} y={570} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={44} fill="#FFD93B" stroke={INK} strokeWidth={7} paintOrder="stroke">0.66 MM THINNER</text>
+        <path d={`M ${780 - 2.415 * PX} 760 V 706 M ${780 - 2.085 * PX} 760 V 706`} stroke="#FFFFFF" strokeWidth={4} />
+        <text x={780} y={660} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={44} fill="#FFD93B" stroke={INK} strokeWidth={7} paintOrder="stroke">0.66 MM THINNER</text>
       </g>
     </CameraRig>
   );

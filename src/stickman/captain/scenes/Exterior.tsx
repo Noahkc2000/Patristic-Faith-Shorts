@@ -140,11 +140,13 @@ export const B14PulledOut: React.FC<BeatProps> = ({t, beat, w}) => {
 
 /** b20 — "By their own accounts, they think he may be dead." Near-monochrome; he hangs limp; slow push toward the face. */
 export const B20Limp: React.FC<BeatProps> = ({t, beat}) => (
-  <CameraRig t={t} base={{x: 600, y: 960, z: 1.1}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.1, z1: 1.3, to: [720, 860]}]}>
-    <g style={{filter: 'saturate(0.25) brightness(0.92)'}}>
+  // v3: the side-window pose read as a muddy upside-down blob at phone size → he stays folded back over the roof
+  // (the documented position for most of the 20 min), limp, eyes shut; the camera creeps onto his face.
+  <CameraRig t={t} base={{x: 600, y: 900, z: 1.1}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.1, z1: 1.32, to: [600, 800]}]}>
+    <g style={{filter: 'saturate(0.45) brightness(0.95)'}}>
       <AltitudeSky t={t} />
       <Nose t={t} id="b20n" />
-      <CaptainOut t={t} pose={POSE_SIDE} limp expr="tired" id="c20" />
+      <CaptainOut t={t} pose={POSE_ROOF} limp expr="tired" id="c20" />
       <Streaks t={t} o={0.5} />
     </g>
   </CameraRig>

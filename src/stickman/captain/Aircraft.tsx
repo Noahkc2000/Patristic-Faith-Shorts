@@ -191,11 +191,50 @@ export const ControlColumn: React.FC<{x: number; y: number; s?: number; shake?: 
 );
 
 /** simplified bolt, side view (head up). d = shank diameter px, len px */
-export const Bolt: React.FC<{x: number; y: number; d: number; len: number; col?: string; threads?: boolean}> = ({x, y, d, len, col = '#B8BEC6', threads = true}) => (
+/** A211-series windscreen bolt (v3, drawn from the real part): 100° COUNTERSUNK head with a CROSS RECESS, a short plain
+ *  shank, then 10-32 / 8-32 UNF thread to a chamfered tip. Side view with the head's top face tipped a little toward us.
+ *  (x, y) = centre of the head's top face; d = shank diameter px; len = total length under the head px. */
+export const Bolt: React.FC<{x: number; y: number; d: number; len: number; col?: string; threads?: boolean; sw?: number}> = ({x, y, d, len, col = '#B8BEC6', threads = true, sw = 4}) => {
+  const r = d / 2, hh = d * 0.62, plain = hh + len * 0.28, tip = len, pitch = Math.max(4, d * 0.34);
+  const dark = '#6E747C', hi = '#EEF1F5';
+  // thread outline: crests at ±r, roots at ±0.8r
+  const side = (sg: 1 | -1) => {
+    const pts: string[] = [`${sg * r} ${plain}`];
+    for (let yy = plain; yy < tip - pitch; yy += pitch) pts.push(`${sg * r * 0.8} ${yy + pitch / 2}`, `${sg * r} ${yy + pitch}`);
+    pts.push(`${sg * r * 0.7} ${tip}`);
+    return pts;
+  };
+  const L = side(-1), R = side(1).reverse();
+  const body = threads
+    ? `M ${-r} ${hh} L ${L.join(' L ')} L ${R.join(' L ')} L ${r} ${hh} Z`
+    : `M ${-r} ${hh} L ${-r} ${tip - r * 0.3} L ${-r * 0.7} ${tip} L ${r * 0.7} ${tip} L ${r} ${tip - r * 0.3} L ${r} ${hh} Z`;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={body} fill={col} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
+      {threads && Array.from({length: Math.floor((tip - plain) / pitch)}, (_, i) => (
+        <path key={i} d={`M ${-r * 0.85} ${plain + i * pitch + pitch * 0.2} L ${r * 0.85} ${plain + i * pitch + pitch * 0.75}`} stroke={dark} strokeWidth={Math.max(1.2, sw * 0.5)} />
+      ))}
+      <rect x={-r * 0.62} y={hh + 2} width={r * 0.38} height={tip - hh - 6} fill={hi} opacity={0.45} />
+      <rect x={r * 0.45} y={hh + 2} width={r * 0.4} height={tip - hh - 6} fill={dark} opacity={0.35} />
+      {/* countersunk cone */}
+      <path d={`M ${-d} 0 L ${d} 0 L ${r} ${hh} L ${-r} ${hh} Z`} fill={col} stroke={INK} strokeWidth={sw} strokeLinejoin="round" />
+      <path d={`M ${-d * 0.7} ${hh * 0.25} L ${-r * 0.9} ${hh * 0.85}`} stroke={hi} strokeWidth={Math.max(1.5, sw * 0.6)} opacity={0.7} />
+      {/* the top face, tipped toward us, with the cross recess */}
+      <ellipse cx={0} cy={0} rx={d} ry={d * 0.26} fill={shadeHex(col)} stroke={INK} strokeWidth={sw * 0.8} />
+      <path d={`M ${-d * 0.42} 0 L ${d * 0.42} 0 M 0 ${-d * 0.13} L 0 ${d * 0.13}`} stroke={INK} strokeWidth={Math.max(1.5, d * 0.12)} strokeLinecap="round" />
+    </g>
+  );
+};
+/** the same bolt seen from straight above (as fitted, flush in the frame): countersunk disc + cross recess */
+export const BoltHead: React.FC<{x: number; y: number; r: number; col?: string; sw?: number}> = ({x, y, r, col = '#C9CFD6', sw = 3}) => (
   <g transform={`translate(${x} ${y})`}>
-    <path d={`M ${-d * 1.0} 0 L ${d * 1.0} 0 L ${d * 0.85} ${-d * 0.55} L ${-d * 0.85} ${-d * 0.55} Z`} fill={col} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    <rect x={-d / 2} y={0} width={d} height={len} fill={col} stroke={INK} strokeWidth={4} />
-    {threads && Array.from({length: Math.floor(len / 14)}, (_, i) => <path key={i} d={`M ${-d / 2} ${len * 0.35 + i * 12} l ${d} 6`} stroke="#6E747C" strokeWidth={2.5} />)}
-    <rect x={-d / 2 + 3} y={2} width={d * 0.22} height={len - 4} fill="#FFFFFF" opacity={0.35} />
+    <circle r={r} fill={col} stroke={INK} strokeWidth={sw} />
+    <circle r={r * 0.72} fill="none" stroke="#FFFFFF" strokeWidth={Math.max(1, r * 0.1)} opacity={0.5} />
+    <path d={`M ${-r * 0.5} 0 H ${r * 0.5} M 0 ${-r * 0.5} V ${r * 0.5}`} stroke={INK} strokeWidth={Math.max(1.5, r * 0.2)} strokeLinecap="round" />
   </g>
 );
+const shadeHex = (c: string) => {
+  const n = parseInt(c.slice(1), 16);
+  const f = (v: number) => Math.min(255, Math.round(v * 1.08 + 10));
+  return `rgb(${f((n >> 16) & 255)} ${f((n >> 8) & 255)} ${f(n & 255)})`;
+};

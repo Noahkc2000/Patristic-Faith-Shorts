@@ -54,3 +54,5 @@ export const MANAGER: Look = {
   top: {style: 'overalls', color: '#2C3E66', accent: '#C9CED6'},
   bottom: '#2C3E66', shoes: '#2A2420',
 };
+/** the captain in hospital: no headset, no uniform — a pale hospital gown */
+export const PATIENT: Look = {...CAPTAIN_BARE, top: {style: 'tee', color: '#CFE3EE'}, tie: undefined, epaulettes: undefined};
