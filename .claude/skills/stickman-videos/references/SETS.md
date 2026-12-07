@@ -10,18 +10,46 @@ rest held out so the occlusion is exact) and `<set>_cams.json` (anchors: floor p
 corners, seat points). Copy the anchors to `src/data/stick_<set>_cams.json` for the video code.
 Times on the cloud CPU (4 cores): preview (50 %, 16 samples) ≈ 12 s per image; final 1350×2400 at 64 samples ≈ 5–6 min
 per image. Always preview first, look at it, then render the finals once.
+Rooms built so far: `living` (wide/sofa/window), `office` (wide/desk/insert/door), `kitchen2` (wide/table/counter/stove).
 Plates are 1.25× the video size (1350×2400) so pushes stay sharp; convert them to 8-bit (JPG for backgrounds, PNG for
 `_fg`) before using/committing (`tools/stick_plates.sh`).
 
-## 2. Building a set (rules)
-- Real room geometry in metres (x right, y into the room, z up): floor, 2 visible walls, ceiling, real window holes
-  (boolean) with a little outside world (houses, tree, sky) so windows have depth.
-- Stylised modelling: soft bevels on every edge, rounded chunky furniture, simple turned legs/spindles; procedural patterns
-  (planks, polka/flower wallpaper, wainscot boards, checked curtains, braided rug rings). No photoreal clutter.
-  Imported CC0 stylised kits (e.g. Kenney furniture) are welcome when the network allows; no photoreal scans.
-- Personality details: wall clock (set to the story's time!), calendar, frames, shelf with jars, plant, radiator, kettle,
-  mug, door with panels. 6–10 details per room, all at real scale.
-- One readable layout per set; reuse the set across the video with different angles (callbacks with new angles).
+## 2. Building a set (rules) — REALISTIC DETAILED ROOMS (owner, 2026-12-07; replaces "stylised, no photoreal scans")
+Owner: "use Blender as much as makes sense… make objects 3D, crisp, realistic, feel like real-life background by using
+references… more filled-in minor details and more detailed textures". So:
+- **Shared kit:** `blender_scripts/stickman_set_kit.py` (textured materials with an optional clean "coat of paint",
+  architecture boxes + boolean holes, `wall_window`, gathered `curtain`, `venetian_blind`, `lathe` for round things,
+  `imp` model import with the glTF black-model fix, `keep`/`recentre` for multi-item packs, ray-cast `top_z`/`levels`,
+  `hdri_world`, `sun`, `write_anchors`, `render_all`). Models: `blender_scripts/stickman_living_room.py`,
+  `stickman_office.py`, `stickman_kitchen_real.py`.
+- **Assets:** `python3 tools/get_polyhaven.py model|texture|hdri <ids>` (CC0, git-ignored in assets/, logged in
+  assets/LICENSES_polyhaven.txt). Browse with the API list + thumbnails sheet first (cdn.polyhaven.com/asset_img/thumbs/<id>.png)
+  and MEASURE every model (bounding box) before placing it; many scans are not at a sensible size (a 2.6 m dresser, a
+  1.26 m chair, a 0.87 m dining table) → scale to real size.
+- **Look at 6–8 real reference photos first** (Pexels search, saved in the scratchpad as a sheet) and copy what makes
+  them read as real: clean pale walls, warm wood floors, soft curtains by bright windows, a patterned rug with a
+  border, cushions, one warm lamp, objects on every shelf.
+- **Real objects = imported scans** (furniture, lamps, clocks, frames, plants, books, tableware, appliances). Model only
+  architecture and built-in joinery (walls, trims, wainscot with raised panels, window sashes, doors with panels,
+  kitchen cabinets/counter/sink, shelves, blinds, curtains), always bevelled.
+- **Style must match inside a room** (Victorian sofa + armchair → dark carved coffee table, not a turquoise antique;
+  1950s office → steel desk, arm lamp, card-file cabinet, venetian blinds).
+- **Textures:** scans for floors/fabrics/wood; walls = plaster scan under an 80–90 % flat paint mix (pure scans look
+  blotchy); check the scan's roughness map (herringbone_parquet is 0.1 → mirror-shiny; multiply up to ≈0.35).
+  Rugs: procedural border bands + field lattice + medallion, woven through with a fabric scan, a little colour noise
+  (abrash); keep Sheen low (≤0.1) or the colours wash out pink/grey.
+- **Fill every surface:** books + one small object per shelf, things on every table/counter, frames/clock on walls,
+  plants in corners, baskets/boxes on the floor — 15–25 details per room, all at real scale and resting on surfaces.
+
+### Gotchas found building them
+- glTF imports multiply the diffuse texture by a vertex-colour attribute → models render near-black. `kit.fix_base_color`
+  re-links the image straight to Base Color (automatic in `kit.imp`).
+- `box()` bakes location into the mesh (transform_apply), so `obj.location` is 0 — measure positions from vertices.
+- Blender's bmesh/mathutils import only after `import bpy`.
+- Wide 24 mm vertical frames show a lot of ceiling AND floor: tilt down a little, add a ceiling rose/fan, keep the front
+  floor clear for characters. Aim so the window (the light's reason) is in the wide shot.
+- Strong sun on a pale surface blows out to white (desk tops, papers): lower the sun and check inserts at full size.
+- A door to a hallway needs a lit hall behind it (frosted glass goes black otherwise).
 
 ## 3. Light = mood (keep one motivated key)
 | Mood | Recipe |

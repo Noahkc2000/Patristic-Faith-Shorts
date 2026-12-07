@@ -42,6 +42,11 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
   question and a loop ending. Load it for EVERY story/script. It is a separate skill folder only because Claude Code
   finds skills by folder; it belongs to this channel and is never used for the Christian one. Where it differs from
   `STORY_FORMULA.md` (e.g. no "You see," line, 35–60 s, the script table), the storyteller skill wins.**
+- **`references/RIG_ENGINE_SPEC.md` — the owner's rig / physics / emotion build spec (2026-12-07): hierarchical SVG
+  skeleton with IK, walk/run/sneak/sit/jump/fall/push cycles, 12 face+body emotion presets with blending, one-shot
+  reactions (flinch, nod, point, facepalm) and a `StickmanSceneDemo`. Goes with the MASTER REMOTION 2D STICKMAN
+  ANIMATION & ENGAGEMENT SPECIFICATION at the end of CLAUDE.md (no linear motion, 12 principles, contact shadows, rim
+  light, 4 depth planes, idle life, 2.5 s visual reset, CameraRig drift, PropPop). Follow both for every video.**
 - `references/BREAKDOWN.md` — the reverse-engineering of the reference videos (owner's two screen recordings, 2026-12-06;
   LEFT = main reference): measured pacing, story structure, shot grammar, captions, sound, sets, how they are made, and the
   honest answer to "is it made with Fable?". Read it before the first video.

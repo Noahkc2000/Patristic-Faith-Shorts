@@ -103,3 +103,12 @@
   (the reusable master: voice apad so the picture's 0.4 s tail is never cut by `-shortest`; two-pass gain to −14 LUFS).
   Result −14.0 LUFS, peak −1.6 dB. Retention 89/100; R2 frame-1 contrast 0.18 (pale sick bay) — a darker room at
   frame 1 would lift it next time.
+
+## 2026-12-07 — Realistic Blender rooms (owner: "use Blender as much as makes sense… crisp, realistic, real-life background… using references")
+- Background sets are now REALISTIC and DETAILED (supersedes "stylised, no photoreal scans"): CC0 Poly Haven scans for every
+  real object, modelled architecture/joinery only, textured surfaces, 15–25 small details per room. Rules + gotchas: SETS.md §2.
+- Start every room from 6–8 real reference photos; compare the preview with them before finals.
+- Review loop that found real problems: black models (glTF vertex-colour bug), a style clash (turquoise antique table with a
+  Victorian sofa), a pink washed-out rug (sheen), blotchy walls (raw plaster scan), mirror floor (scan roughness 0.1), a window
+  frame floating mid-room (baked location), panelling texture reading as tiny tiles (build raised panels instead), blown-out
+  white desk (too-strong sun), black frosted door glass (unlit hall). Always render all camera angles as previews and look.
