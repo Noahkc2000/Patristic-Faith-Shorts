@@ -15,6 +15,8 @@ Do the steps in order. Don't stop at the first failure: note it, carry on, and r
    `pip install --break-system-packages bpy==5.2.5` (pinned Blender 5.2 LTS; see CLAUDE.md "3D STANDARD").
    Check: `python3 -c "import bpy; print(bpy.app.version_string)"`.
 3. **Sound library.** `bash tools/get_sfx_library.sh` (FilmCow, ~2 GB, never committed).
+   Stickman channel: `bash tools/get_stick_assets.sh` (every Poly Haven model/texture/HDRI the Blender rooms use + the
+   painted rug; git-ignored, so a new container starts without them). The finished room plates are committed in public/stickman/.
 4. **API keys.** Call get_environment. If there is no network secret for `api.elevenlabs.io`, say in your message which key you
    need and why, then call request_credential (host `api.elevenlabs.io`, header_name `xi-api-key`, display_name
    "ElevenLabs API key"). Do the same for `generativelanguage.googleapis.com` (Authorization: Bearer, display_name

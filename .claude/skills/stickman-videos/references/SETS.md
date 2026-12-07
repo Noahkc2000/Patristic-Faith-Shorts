@@ -22,6 +22,9 @@ references… more filled-in minor details and more detailed textures". So:
   `imp` model import with the glTF black-model fix, `keep`/`recentre` for multi-item packs, ray-cast `top_z`/`levels`,
   `hdri_world`, `sun`, `write_anchors`, `render_all`). Models: `blender_scripts/stickman_living_room.py`,
   `stickman_office.py`, `stickman_kitchen_real.py`.
+- **NEW CHAT / CONTAINER:** `bash tools/get_stick_assets.sh` first (assets/ is git-ignored; it re-downloads everything the
+  rooms use + re-paints the rug). The rendered room plates (`public/stickman/{living,office,kitchen2}_*.jpg/png` + `_cams.json`)
+  are committed, so a video can use the rooms WITHOUT re-rendering; re-render only to change a room. Add any new id to that script.
 - **Assets:** `python3 tools/get_polyhaven.py model|texture|hdri <ids>` (CC0, git-ignored in assets/, logged in
   assets/LICENSES_polyhaven.txt). Browse with the API list + thumbnails sheet first (cdn.polyhaven.com/asset_img/thumbs/<id>.png)
   and MEASURE every model (bounding box) before placing it; many scans are not at a sensible size (a 2.6 m dresser, a
