@@ -301,7 +301,7 @@ def plate_macro(preview):
     nt.links.new(ramp.outputs['Color'], bs.inputs['Base Color'])
     bs.inputs['Roughness'].default_value = 0.55
     cu.materials.append(sm)
-    cu.bevel_depth = 0.008
+    cu.bevel_depth = 0.014                       # a fig shoot is a finger-thick stem, not a vine (v4 preview)
     D = (tip - base).normalized()
     # leaves FACE THE LENS (the big lobed fig blade is what says "fig"; v3's tree-style cards were edge-on), each on a petiole
     # from a node on the twig, alternating sides, the youngest small at the tip
@@ -311,7 +311,7 @@ def plate_macro(preview):
     lbm = bmesh.new()
     uvl = lbm.loops.layers.uv.new()
     pet = []
-    spec = [(2, -1, 0.25, 0.30), (5, 1, 0.24, 0.27), (8, -1, 0.21, 0.24), (10, 1, 0.15, 0.18), (12, -1, 0.08, 0.1)]   # node, side, size, petiole
+    spec = [(2, -1, 0.33, 0.16), (5, 1, 0.31, 0.15), (8, -1, 0.27, 0.13), (10, 1, 0.19, 0.1), (12, -1, 0.1, 0.06)]   # node, side, size, petiole (blades ~8× a fig)
     for (kk, side, size, plen) in spec:
         n0 = path[kk]
         outv = (right * side * 0.8 + up * 0.6 - D * 0.25).normalized()
@@ -350,7 +350,7 @@ def plate_macro(preview):
     for k, (p0, p1) in enumerate(pet):                     # petioles: thin green stalks, slightly arched
         pc = bpy.data.curves.new(f'petiole{k}', 'CURVE')
         pc.dimensions = '3D'
-        pc.bevel_depth, pc.bevel_resolution = 0.0028, 2
+        pc.bevel_depth, pc.bevel_resolution = 0.004, 2
         ps = pc.splines.new('BEZIER')
         ps.bezier_points.add(2)
         for bp, q in zip(ps.bezier_points, (p0, p0.lerp(p1, 0.5) + up * 0.01, p1)):
@@ -363,13 +363,26 @@ def plate_macro(preview):
     fm = bpy.data.materials.new('Paggim')
     fm.use_nodes = True
     b_ = fm.node_tree.nodes['Principled BSDF']
-    b_.inputs['Base Color'].default_value = pt.hex_lin('#7E9A3A')
-    b_.inputs['Roughness'].default_value = 0.5
+    # paggim skin: matt green with the fig's pale freckles (lenticels), a touch yellower toward the eye
+    fnt = fm.node_tree
+    vz = fnt.nodes.new('ShaderNodeTexVoronoi')
+    vz.inputs['Scale'].default_value = 900.0
+    fr_ = fnt.nodes.new('ShaderNodeMapRange')
+    fr_.inputs['From Min'].default_value, fr_.inputs['From Max'].default_value = 0.0, 0.12
+    fr_.inputs['To Min'].default_value, fr_.inputs['To Max'].default_value = 1.0, 0.0
+    fnt.links.new(vz.outputs['Distance'], fr_.inputs['Value'])
+    mixc = fnt.nodes.new('ShaderNodeMix')
+    mixc.data_type = 'RGBA'
+    mixc.inputs['A'].default_value = pt.hex_lin('#6F8E32')
+    mixc.inputs['B'].default_value = pt.hex_lin('#C9D69A')
+    fnt.links.new(fr_.outputs['Result'], mixc.inputs['Factor'])
+    fnt.links.new(mixc.outputs['Result'], b_.inputs['Base Color'])
+    b_.inputs['Roughness'].default_value = 0.62
     b_.inputs['Subsurface Weight'].default_value = 0.08
     figs = []
     for k, kk in enumerate((5, 6, 7, 8, 9, 10, 11)):
         side = (1 if k % 2 else -1)
-        q = path[kk] + right.cross(D).normalized() * 0.0 + (right * side * 0.024) - fwd * 0.012
+        q = path[kk] + (right * side * 0.012) - fwd * 0.006            # in the leaf axil, just off the twig surface
         bm = bmesh.new()
         prof = [(0.0, 0.0), (0.009, 0.004), (0.016, 0.014), (0.018, 0.026), (0.014, 0.036), (0.006, 0.043), (0.0, 0.046)]
         rings = []
@@ -387,8 +400,11 @@ def plate_macro(preview):
         kit.COL.objects.link(o)
         m2.materials.append(fm)
         o.location = q
-        o.rotation_euler = (rng.uniform(-0.4, 0.4) + 0.5 * side, rng.uniform(-0.4, 0.4), rng.uniform(0, 6.28))
-        s_ = rng.uniform(0.9, 1.25) * (0.75 + 0.05 * k)          # smaller toward the tip
+        # the narrow (stalk) end at the twig, the round eye end pointing out and a little down
+        outd = (right * side * 0.8 - fwd * 0.3 - up * 0.35 + Vector((rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2), 0))).normalized()
+        o.rotation_euler = Vector((0, 0, 1)).rotation_difference(outd).to_euler()
+        s_ = rng.uniform(0.9, 1.15) * (0.62 - 0.03 * k)          # paggim are small (1.5–2.5 cm), smaller toward the tip
+        o.location = q + outd * (0.046 * s_ + 0.006)          # the mesh's tapered neck (z −0.046) sits on the twig
         o.scale = (s_, s_, s_)
         figs.append(o)
     tgt = sum((o.location for o in figs), Vector()) / len(figs)

@@ -110,12 +110,40 @@ def mats():
     M['pave'] = kit.tex_mat('Paving', 'marble_01', scale=0.22, tint='#E2D6C0', tint_amt=0.4)
     M['roof_tile'] = kit.tex_mat('RoofTile', 'clay_roof_tiles', scale=0.3)
     M['wood'] = kit.tex_mat('Cedar', 'rough_wood', scale=0.6, tint='#8A5A34', tint_amt=0.6)
+    # gold PLATES (War 5.5.6), not a smooth mirror: v2's single metallic colour reflected the sky evenly = flat yellow paint.
+    # A grid of hammered sheets ~1.2 × 0.8 m: each plate a slightly different tone and polish, seams in shadow, hammer dents
     g = bpy.data.materials.new('Gold')
     g.use_nodes = True
-    b = g.node_tree.nodes['Principled BSDF']
-    b.inputs['Base Color'].default_value = pt.hex_lin('#F0C060')
+    nt = g.node_tree
+    b = nt.nodes['Principled BSDF']
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    br_ = nt.nodes.new('ShaderNodeTexBrick')
+    br_.inputs['Scale'].default_value = 1.0
+    br_.inputs['Brick Width'].default_value = 1.2
+    br_.inputs['Row Height'].default_value = 0.8
+    br_.inputs['Mortar Size'].default_value = 0.012
+    br_.inputs['Color1'].default_value = pt.hex_lin('#F2C25E')
+    br_.inputs['Color2'].default_value = pt.hex_lin('#D9A445')
+    br_.inputs['Mortar'].default_value = pt.hex_lin('#7A5622')
+    nt.links.new(tc.outputs['Object'], br_.inputs['Vector'])
+    hz = nt.nodes.new('ShaderNodeTexNoise')
+    hz.inputs['Scale'].default_value = 9.0
+    hz.inputs['Detail'].default_value = 6.0
+    nt.links.new(tc.outputs['Object'], hz.inputs['Vector'])
+    rr = nt.nodes.new('ShaderNodeMapRange')
+    rr.inputs['To Min'].default_value, rr.inputs['To Max'].default_value = 0.14, 0.42
+    nt.links.new(hz.outputs['Fac'], rr.inputs['Value'])
+    nt.links.new(br_.outputs['Color'], b.inputs['Base Color'])
+    nt.links.new(rr.outputs['Result'], b.inputs['Roughness'])
+    bm_ = nt.nodes.new('ShaderNodeBump')
+    bm_.inputs['Strength'].default_value = 0.35
+    mx = nt.nodes.new('ShaderNodeMath')
+    mx.operation = 'ADD'
+    nt.links.new(br_.outputs['Fac'], mx.inputs[0])
+    nt.links.new(hz.outputs['Fac'], mx.inputs[1])
+    nt.links.new(mx.outputs['Value'], bm_.inputs['Height'])
+    nt.links.new(bm_.outputs['Normal'], b.inputs['Normal'])
     b.inputs['Metallic'].default_value = 1.0
-    b.inputs['Roughness'].default_value = 0.28
     M['gold'] = g
     d = bpy.data.materials.new('Dark')
     d.use_nodes = True

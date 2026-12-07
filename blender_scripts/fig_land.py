@@ -313,6 +313,11 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
                            density=lambda x, y: 0.45 + 0.55 * max(0, fk.noise.noise(fk.V(x * 0.008, y * 0.008, 7)) + 0.3), scale=(1.1, 1.7),
                            avoid=lambda x, y: abs(x - TX) < 300 and y > 700)
         print('valley floor olives', nv, flush=True)
+        # …and the hills west of the city (2.25–3.3 km): from the Mount of Olives at 85 mm v2 showed them as bare orange "dunes";
+        # gardens and olive yards covered them. Big scale so they read at 2–3 km through the haze
+        nw = scatter_trees(protos, mid, 1800, (-1500, 1500, TY + 1300, 3250), seed + 29,
+                           density=lambda x, y: 0.4 + 0.6 * max(0, fk.noise.noise(fk.V(x * 0.004, y * 0.004, 9)) + 0.25), scale=(1.4, 2.2))
+        print('western hills olives', nw, flush=True)
         scatter_trees(protos, mid, 2000, (-500, 500, near[3], 330), seed + 9,
                       density=lambda x, y: 0.6 + 0.4 * max(0, fk.noise.noise(fk.V(x * 0.01, y * 0.01, 3)) + 0.4), scale=(0.7, 1.35))
         scatter_trees(protos, mid, 260, (-900, 900, near[3], 700), seed + 5,
