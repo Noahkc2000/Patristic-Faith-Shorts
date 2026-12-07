@@ -11,7 +11,10 @@ export const CAPTAIN: Look = {
   hair: {style: 'short', color: '#5A3E2B'}, brows: {color: '#4A3222', thick: 1.25}, nose: 'long', eyeGap: 31,
   top: {style: 'shirt', color: '#F4F6F8', color2: '#FFFFFF'}, tie: '#1C2340', epaulettes: {n: 4},
   bottom: '#1E2640', shoes: '#15151A',
+  hat: {style: 'headset', color: '#3A3F4A', accent: '#6B7380'}, // flight-deck headset (1990: lightweight band + boom mic)
 };
+/** the captain OUTSIDE the aircraft / in hospital: the headset is gone (torn off by the airflow) */
+export const CAPTAIN_BARE: Look = {...CAPTAIN, hat: undefined};
 /** First Officer Alastair Atchison (right seat) */
 export const ATCHISON: Look = {
   name: 'Atchison', skin: '#F2CCAE', height: 1.0, build: 0.96,
@@ -19,6 +22,7 @@ export const ATCHISON: Look = {
   glasses: 'square',
   top: {style: 'shirt', color: '#F4F6F8', color2: '#FFFFFF'}, tie: '#1C2340', epaulettes: {n: 3},
   bottom: '#1E2640', shoes: '#15151A',
+  hat: {style: 'headset', color: '#3A3F4A', accent: '#6B7380'},
 };
 /** Flight attendant (steward) Nigel Ogden */
 export const OGDEN: Look = {

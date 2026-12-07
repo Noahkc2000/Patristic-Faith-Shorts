@@ -5,8 +5,8 @@
    flapping in slow motion; buffeting = small fast shakes. */
 import React from 'react';
 import {CloudBank} from '../../../fx/Sky';
-import {Stick, snapK} from '../../Stick';
-import {CAPTAIN} from '../cast';
+import {Mitten, LIMB, snapK, type Pt} from '../../Stick';
+import {BentCaptain, lerpPose, type BodyPose} from '../Body';
 import {CameraRig} from '../../engine/CameraRig';
 import {OneEleven} from '../Aircraft';
 import type {BeatProps} from '../../timeline';
@@ -48,38 +48,48 @@ export const Streaks: React.FC<{t: number; o?: number; y0?: number; y1?: number}
   </g>
 );
 
-/** the captain out of the window. out 0 = inside (hidden), 1 = bent back over the roof. limp = arms/face after the fact */
-export const CaptainOut: React.FC<{t: number; out: number; limp?: boolean; expr?: 'scared' | 'shocked' | 'tired'}> = ({t, out, limp = false, expr = 'scared'}) => {
-  const s = 1.12;
-  // out 0: upright inside the cabin behind the (clipped) windscreen; out 1: his back flat on the roof, head toward the tail.
-  // The roof rises ~7° toward the tail, so 'up' on his body points right and a little up (rotate 83°); the hip sits ON the
-  // windscreen's top frame, lifted 30 px so his back rests on the skin instead of sinking into it.
-  const hx = 460 - (1 - out) * 30, hy = 852 + (1 - out) * 260;
-  const rot = 83 * out + Math.sin(t * 23) * 1.4 * out; // buffeting
-  const flap = (k: number) => Math.sin(t * 38 + k) * (limp ? 4 : 8);
+/** The captain outside, in profile (nose LEFT, airflow left → right). Poses are curves of his torso (waist W → neck N):
+    ROOF  = folded back over the top of the windscreen frame, waist ON the frame, back along the roof, head toward the tail
+            (just clear of the skin — the rig's head is bigger than its torso is thick), arms trailing aft;
+    SIDE  = later, slid down the left side: the crew saw his head and torso through the left side (DV) window (AAIB 1/92);
+    IN    = still in his seat behind the windscreen (fully clipped away = inside).
+    His legs are INSIDE the cockpit (knees caught on the controls) — everything below the windscreen line is clipped. */
+const CS = 1.05;
+export const POSE_IN: BodyPose = {W: [300, 1010], K: [305, 905], N: [318, 800]};
+export const POSE_ROOF: BodyPose = {W: [412, 862], K: [470, 760], N: [585, 715]};
+export const POSE_SIDE: BodyPose = {W: [420, 875], K: [520, 905], N: [470, 960]};
+export const CaptainOut: React.FC<{t: number; pose: BodyPose; limp?: boolean; expr?: 'scared' | 'shocked' | 'tired'; id: string; grip?: boolean}> = ({t, pose, limp = false, expr = 'scared', id, grip = true}) => {
+  const j = (k: number) => Math.sin(t * 43 + k) * (limp ? 5 : 10);
+  const side = pose.N[1] > 900;
+  const hands: [Pt, Pt] = side
+    ? [[660 + j(1), 990 + j(2)], [650 + j(3), 1040 + j(4)]]
+    : [[800 + j(1), 700 + j(2)], [792 + j(3), 772 + j(4) * 0.5]];
   return (
-    <g clipPath="url(#capClip)">
-      <defs><clipPath id="capClip"><path d={CLIP} transform={`translate(${DX} 0)`} /></clipPath></defs>
-      <g transform={`translate(${hx} ${hy}) rotate(${rot})`}>
-        {/* shirt tail + tie streaming toward the tail (screen right = toward his head after the rotation) */}
-        <path d={`M -40 -170 Q -70 ${-240 + flap(1)} -30 -300 L 30 -300 Q 70 ${-240 + flap(2)} 40 -170 Z`} fill="#F4F6F8" opacity={0.9} stroke="#2A1F2E" strokeWidth={4} />
-        <Stick look={CAPTAIN} x={0} y={176 * s} scale={s} t={t} seed={4} noLegs snap
-          pose="armsUp" expression={expr} eyesClosed={limp} lookY={-0.6} />
+    <g>
+      <defs><clipPath id={`${id}cc`}><path d={CLIP} transform={`translate(${DX} 0)`} /></clipPath></defs>
+      {/* clip away what is still INSIDE (behind the windscreen line); once he has slid down the side he is all outside */}
+      <g clipPath={side ? undefined : `url(#${id}cc)`}>
+        <BentCaptain t={t} pose={pose} s={CS} id={`${id}b`} expr={expr} limp={limp} hands={hands} away={-1} armsBehind stub={side ? 12 : 60} />
       </g>
+      {grip && <GripHands t={t} at={pose.W} strain={limp ? 0.4 : 1} />}
     </g>
   );
 };
 
-/** two pairs of hands gripping his waistband through the hole (the crew inside) */
-export const GripHands: React.FC<{t: number; strain?: number}> = ({t, strain = 1}) => (
+/** the crew's fists on his waistband at the frame, forearms coming up from inside (rig mittens) */
+export const GripHands: React.FC<{t: number; at: Pt; strain?: number}> = ({t, at, strain = 1}) => (
   <g>
-    {[[392, 918, -40], [432, 900, -52]].map(([x, y, r], i) => (
-      <g key={i} transform={`translate(${x + Math.sin(t * 19 + i) * 2 * strain} ${y}) rotate(${r})`}>
-        <rect x={-70} y={-12} width={70} height={26} rx={10} fill="#F4F6F8" stroke="#2A1F2E" strokeWidth={4} />
-        <ellipse cx={8} cy={0} rx={22} ry={18} fill="#F0C7A6" stroke="#2A1F2E" strokeWidth={4} />
-        <path d="M 0 -10 q 12 4 18 0 M 0 0 q 12 4 18 0 M 0 10 q 12 4 18 0" stroke="#B88A6A" strokeWidth={2.5} fill="none" />
-      </g>
-    ))}
+    {[[-22, 18, -50], [18, 10, -62]].map(([dx, dy, a], i) => {
+      const W: Pt = [at[0] + dx + Math.sin(t * 19 + i) * 2 * strain, at[1] + dy];
+      const ang = (a * Math.PI) / 180;
+      const from: Pt = [W[0] - Math.cos(ang) * 70, W[1] - Math.sin(ang) * 70];
+      return (
+        <g key={i}>
+          <path d={`M ${from[0]} ${from[1]} L ${W[0]} ${W[1]}`} stroke={LIMB} strokeWidth={14} strokeLinecap="round" />
+          <Mitten W={W} ang={ang} shape="fist" s={1.25} up={-1} />
+        </g>
+      );
+    })}
   </g>
 );
 
@@ -92,11 +102,10 @@ const Nose: React.FC<{t: number; id: string}> = ({t, id}) => (
 /** b01 — frame 1: the whole paradox in one image. Motion + wind from frame 1, punch-in onto his face on "captain". */
 export const B01Hook: React.FC<BeatProps> = ({t, w}) => (
   <CameraRig t={t} base={{x: 560, y: 980, z: 1.12}} drift={1.6}
-    moves={[{kind: 'punch', t: w('captain'), to: [700, 880], z: 1.15}, {kind: 'shake', t: 0, amp: 10, dur: 0.4}, {kind: 'shake', t: 0.7, amp: 7, dur: 0.5}]}>
+    moves={[{kind: 'punch', t: w('captain'), to: [620, 800], z: 1.15}, {kind: 'shake', t: 0, amp: 10, dur: 0.4}, {kind: 'shake', t: 0.7, amp: 7, dur: 0.5}]}>
     <AltitudeSky t={t} />
     <Nose t={t} id="b01n" />
-    <CaptainOut t={t} out={1} />
-    <GripHands t={t} />
+    <CaptainOut t={t} pose={POSE_ROOF} id="c01" />
     <Streaks t={t} />
   </CameraRig>
 );
@@ -116,14 +125,14 @@ export const B03Altitude: React.FC<BeatProps> = ({t, beat, w}) => (
 /** b14 — "Out goes the captain, head first": he is pulled OUT through the hole (spring snap: violent, fast). */
 export const B14PulledOut: React.FC<BeatProps> = ({t, beat, w}) => {
   const k0 = w('out', beat.start);
-  const out = Math.min(1, snapK(t - k0 - 0.05, {mass: 0.6, stiffness: 120, damping: 12}));
+  const out = snapK(t - k0 - 0.05, {mass: 0.6, stiffness: 120, damping: 12}); // overshoots a little: slammed back onto the roof
+  const pose = out < 0.5 ? lerpPose(POSE_IN, {W: [380, 900], K: [370, 780], N: [420, 680]}, out / 0.5) : lerpPose({W: [380, 900], K: [370, 780], N: [420, 680]}, POSE_ROOF, Math.min(1.08, (out - 0.5) / 0.5));
   return (
     <CameraRig t={t} base={{x: 560, y: 1000, z: 1.05}} drift={1.8}
-      moves={[{kind: 'shake', t: k0, amp: 20, dur: 0.4}, {kind: 'punch', t: w('headfirst', beat.start), to: [700, 860], z: 1.12}]}>
+      moves={[{kind: 'shake', t: k0, amp: 20, dur: 0.4}, {kind: 'punch', t: w('headfirst', beat.start), to: [600, 800], z: 1.12}, {kind: 'shake', t: k0 + 0.3, amp: 6, dur: 0.17}]}>
       <AltitudeSky t={t} />
       <Nose t={t} id="b14n" />
-      <CaptainOut t={t} out={out} expr="shocked" />
-      {t > k0 + 0.25 && <GripHands t={t} />}
+      <CaptainOut t={t} pose={pose} expr="shocked" id="c14" grip={t > k0 + 0.25} />
       <Streaks t={t} o={0.85} />
     </CameraRig>
   );
@@ -135,8 +144,7 @@ export const B20Limp: React.FC<BeatProps> = ({t, beat}) => (
     <g style={{filter: 'saturate(0.25) brightness(0.92)'}}>
       <AltitudeSky t={t} />
       <Nose t={t} id="b20n" />
-      <CaptainOut t={t} out={1} limp expr="tired" />
-      <GripHands t={t} strain={0.4} />
+      <CaptainOut t={t} pose={POSE_SIDE} limp expr="tired" id="c20" />
       <Streaks t={t} o={0.5} />
     </g>
   </CameraRig>

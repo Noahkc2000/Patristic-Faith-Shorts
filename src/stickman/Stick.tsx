@@ -35,7 +35,8 @@ export type HairStyle = 'none' | 'tufts' | 'puff' | 'bob' | 'short' | 'spiky' | 
 export type HatStyle = 'none' | 'cap' | 'beanie' | 'tricorn' | 'bowler' | 'chef' | 'crown' | 'hardhat' | 'bandana'
   | 'fedora' | 'garrison' | 'officer' // 1940s: felt fedora, Army side/overseas cap, Navy officer's peaked cap
   | 'surgical' // a cloth surgeon's cap
-  | 'kepi' | 'tophat' | 'slouch' | 'pickelhaube' | 'shako'; // 1850s–1870s: US Army 1858 forage cap, top hat, farmer's slouch hat, Prussian spiked helmet, Royal Marines shako
+  | 'kepi' | 'tophat' | 'slouch' | 'pickelhaube' | 'shako' // 1850s–1870s: US Army 1858 forage cap, top hat, farmer's slouch hat, Prussian spiked helmet, Royal Marines shako
+  | 'headset'; // airline pilot's lightweight headset (thin band over the crown, ear cups, boom mic to the mouth) — worn on the flight deck
 export type TopStyle = 'tee' | 'cardigan' | 'polo' | 'hoodie' | 'suit' | 'coat' | 'dress' | 'apron' | 'stripes' | 'vest'
   | 'shirt' | 'overalls'; // collared uniform shirt (pilots, crew, police) · work overalls with a chest pocket (mechanics, ground crew)
 export type Pt = [number, number];
@@ -454,6 +455,25 @@ function Hat({style, color, accent}: {style: HatStyle; color: string; accent?: s
           {accent && <circle cx={-56} cy={-86} r={7} fill={accent} stroke={INK} strokeWidth={3} />}
         </g>
       );
+    case 'headset':
+      // thin steel band over the crown, padded cups OVER the ears (ears at ±99, y 0…20), a boom mic from the left cup to the
+      // corner of the mouth (mouth ≈ y 40), coiled cord dropping from the right cup
+      return (
+        <g>
+          <path d="M -104 -6 Q -112 -118 0 -124 Q 112 -118 104 -6" fill="none" stroke={INK} strokeWidth={13} strokeLinecap="round" />
+          <path d="M -104 -6 Q -112 -118 0 -124 Q 112 -118 104 -6" fill="none" stroke={color} strokeWidth={6} strokeLinecap="round" />
+          <path d="M -60 -112 Q 0 -126 60 -112" fill="none" stroke={hi} strokeWidth={3} strokeLinecap="round" opacity={0.7} />
+          {[-1, 1].map((sg) => (
+            <g key={sg}>
+              <rect x={sg > 0 ? 94 : -120} y={-22} width={26} height={60} rx={12} fill={dk} stroke={INK} strokeWidth={5} />
+              <rect x={sg > 0 ? 92 : -104} y={-14} width={12} height={44} rx={5} fill={accent ?? '#6B7380'} stroke={INK} strokeWidth={3} />
+            </g>
+          ))}
+          <path d="M -110 26 Q -104 64 -46 58" fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+          <path d="M -110 26 Q -104 64 -46 58" fill="none" stroke={dk} strokeWidth={3.5} strokeLinecap="round" />
+          <ellipse cx={-40} cy={57} rx={11} ry={8} fill="#1A1C22" stroke={INK} strokeWidth={3} />
+        </g>
+      );
     case 'officer':
       return (
         <g>
@@ -691,6 +711,8 @@ export type StickProps = {
   elbows?: {l?: Pt; r?: Pt};
   stride?: number; // walking foot swing in units (default 10 = shuffle; 34–40 = a real stride). Travel speed = noSkateSpeed()
   snap?: boolean; // pose + expression changes use the SNAP spring (crisp, ~6 % overshoot) instead of the slow ease — default for timeline videos
+  cast?: ('l' | 'r')[]; // a white plaster cast along the FOREARM (from below the elbow over the wrist onto the hand) — follows the bone, never rotated
+  bandage?: ('l' | 'r')[]; // a gauze-wrapped hand (frostbite / a broken thumb)
   hatOff?: number; // 0..1: the hat lifts off the head (comedy shock) // place the elbow yourself (body units) instead of IK: lets a forearm come forward toward the camera (foreshortened)
 };
 
@@ -1043,7 +1065,22 @@ export const Stick: React.FC<StickProps> = (p) => {
             <g key={side}>
               <path d={`M ${a.S[0]} ${a.S[1]} Q ${a.C[0]} ${a.C[1]} ${a.T[0]} ${a.T[1]}`} stroke={LIMB} strokeWidth={kid ? 12 : 13.5} fill="none" strokeLinecap="round" />
               {held && <g transform={`translate(${a.T[0] + Math.cos(a.ang) * 14} ${a.T[1] + Math.sin(a.ang) * 14})`}>{held}</g>}
-              {!p.handOff?.includes(side) && <Mitten W={a.T} ang={a.ang} shape={shape} s={kid ? 1.05 : 1.22} up={-1} />}
+              {!p.handOff?.includes(side) && <Mitten W={a.T} ang={a.ang} shape={shape} s={kid ? 1.05 : 1.22} up={-1} color={p.bandage?.includes(side) ? '#F2EFE6' : LIMB} />}
+              {p.bandage?.includes(side) && <path d={`M ${a.T[0] - 10} ${a.T[1] - 12} l 20 22 M ${a.T[0] + 8} ${a.T[1] - 14} l -18 26 M ${a.T[0] - 16} ${a.T[1] + 2} l 30 4`} stroke="#C9C3B4" strokeWidth={3} strokeLinecap="round" />}
+              {p.cast?.includes(side) && (() => {
+                // sample the forearm part of the arm curve (u 0.58 → 1) and run past the wrist ~16 units onto the hand
+                const q = (u: number): Pt => [(1 - u) * (1 - u) * a.S[0] + 2 * (1 - u) * u * a.C[0] + u * u * a.T[0], (1 - u) * (1 - u) * a.S[1] + 2 * (1 - u) * u * a.C[1] + u * u * a.T[1]];
+                const pts: Pt[] = [0.6, 0.7, 0.8, 0.9, 1].map(q);
+                pts.push([a.T[0] + Math.cos(a.ang) * 16, a.T[1] + Math.sin(a.ang) * 16]);
+                const d = `M ${pts.map((v) => v.join(' ')).join(' L ')}`;
+                return (
+                  <g>
+                    <path d={d} stroke={INK} strokeWidth={34} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d={d} stroke="#F6F4EE" strokeWidth={26} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d={d} stroke="#DAD4C6" strokeWidth={4} fill="none" strokeLinecap="round" strokeDasharray="2 16" transform="translate(0 6)" />
+                  </g>
+                );
+              })()}
             </g>
           );
         })}

@@ -7,11 +7,14 @@
    Physics: the cabin air rushes OUT through the hole in under a second (fog flash = the air cooling as the pressure
    drops), then a ~300 kt gale roars past the hole; loose paper goes OUT and toward us; everything shakes. */
 import React from 'react';
-import {Stick, snapK, INK, type Look, type Expr} from '../../Stick';
-import {CAPTAIN, ATCHISON, OGDEN, HEWARD, ROGERS} from '../cast';
+import {Stick, Mitten, ik, snapK, INK, LIMB, type Look, type Expr} from '../../Stick';
+import {CAPTAIN, CAPTAIN_BARE, ATCHISON, OGDEN, HEWARD, ROGERS} from '../cast';
 import {CameraRig} from '../../engine/CameraRig';
 import {CockpitInterior, CockpitSkin, Paper, WIN} from '../Aircraft';
 import {AltitudeSky} from './Exterior';
+import {CloudBank} from '../../../fx/Sky';
+import {CaptainPanel} from '../Gauges';
+import {altitude} from '../CaptainHUD';
 import type {BeatProps} from '../../timeline';
 
 type Pt = [number, number];
@@ -24,7 +27,7 @@ export const SEAT_CAP = {x: 748, y: 1290, s: 0.95}, SEAT_FO = {x: 334, y: 1290, 
 const body = (w: Pt, at: {x: number; y: number; s: number}): Pt => [(w[0] - at.x) / at.s, (w[1] - at.y) / at.s];
 
 /** the front of the nose with the cockpit inside. blown: 0 = intact, 1 = the captain's pane gone */
-export const Front: React.FC<{t: number; blown?: number; fog?: number; sun?: number; door?: number; rush?: number; gale?: number; bg?: React.ReactNode; children?: React.ReactNode}> = ({t, blown = 0, fog = 0, sun = 0.6, door = 0.25, rush = 260, gale = 0, bg, children}) => (
+export const Front: React.FC<{t: number; blown?: number; fog?: number; sun?: number; door?: number; rush?: number; gale?: number; bg?: React.ReactNode; children?: React.ReactNode; outside?: React.ReactNode; bolts?: number}> = ({t, blown = 0, fog = 0, sun = 0.6, door = 0.25, rush = 260, gale = 0, bg, children, outside, bolts = 0}) => (
   <g>
     {bg ?? <AltitudeSky t={t} rush={rush} />}
     <defs><clipPath id="noseClip"><path d={NOSE} /></clipPath></defs>
@@ -35,8 +38,38 @@ export const Front: React.FC<{t: number; blown?: number; fog?: number; sun?: num
       <CockpitSkin t={t} blownR={blown} sun={sun} />
     </g>
     <path d="M -200 620 Q 540 400 1280 620" fill="none" stroke={INK} strokeWidth={6} />
+    {bolts > 0 && <BoltRing t={t} glint={bolts} />}
+    {outside}
   </g>
 );
+
+/** the ring of bolt heads that holds the captain's pane in (90 in reality; we draw the ones the frame shows) + a glint
+    that runs around them (the ending callback) */
+export const BoltRing: React.FC<{t: number; glint: number}> = ({t, glint}) => {
+  const P = WIN.R;
+  const pts: Pt[] = [];
+  for (let e = 0; e < 4; e++) {
+    const a = P[e], b = P[(e + 1) % 4];
+    const n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 34);
+    for (let i = 0; i < n; i++) pts.push([a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]);
+  }
+  const head = (glint * pts.length * 1.0) % pts.length;
+  return (
+    <g>
+      {pts.map(([x, y], i) => {
+        const d = Math.min(Math.abs(i - head), pts.length - Math.abs(i - head));
+        const g = glint > 0 && glint < 1 ? Math.max(0, 1 - d / 3) : 0;
+        return (
+          <g key={i}>
+            <circle cx={x} cy={y} r={5.5} fill="#AEB5BF" stroke={INK} strokeWidth={2} />
+            <path d={`M ${x - 3} ${y} H ${x + 3} M ${x} ${y - 3} V ${y + 3}`} stroke="#5C636D" strokeWidth={1.6} />
+            {g > 0 && <circle cx={x} cy={y} r={14 * g} fill="#FFF6D8" opacity={0.85 * g} />}
+          </g>
+        );
+      })}
+    </g>
+  );
+};
 
 /** the gale through the hole: fast streaks + flicker, mostly across the captain's side */
 export const Gale: React.FC<{t: number; o?: number}> = ({t, o = 1}) => (
@@ -53,67 +86,123 @@ export const Gale: React.FC<{t: number; o?: number}> = ({t, o = 1}) => (
   </g>
 );
 
-/** the captain's legs, seen through his empty pane: waist at the top edge (the rest of him is out on the roof),
-    thighs down to the knees, shins back down toward the panel where the knees are caught. */
-export const CapLegs: React.FC<{t: number; shake?: number; held?: number; sleeve?: string}> = ({t, shake = 1, held = 0, sleeve = '#F4F6F8'}) => {
-  const j = (k: number) => Math.sin(t * 31 + k) * 4 * shake;
-  const fl = (k: number) => Math.sin(t * 41 + k) * 10 * shake;
-  const leg = (x0: number, kx: number, fx: number, k: number) => {
-    const d = `M ${x0} 866 L ${kx + j(k)} 1060 L ${fx} 1250`;
+/* ── The captain half out of his window (FRONT view) ──────────────────────────────────────────────────────────────────
+   Facts (AAIB 1/92): pulled out head first; his knees caught on the controls (right leg between the glareshield coaming and
+   the control column, left leg against the seat cushion), so his WAIST stays at the bottom edge of the empty frame and his
+   legs stay INSIDE, below the glareshield — we never see them from out here. Everything above the waist is OUTSIDE: the
+   ~300 kt airflow (dynamic pressure ≈ 10 kPa, many times his weight) pins him back against the frame, shirt, tie and hair
+   streaming UP-and-back over the roof (from the front, "back over the roof" reads as UP), arms flung out and back.
+   He is drawn at ×1.25 the seated pilots because he is ~1.5 m nearer the camera (perspective), with the rig's own
+   proportions — no stretched torso, no legs. */
+export const OUT = {x: 800, y: 1377, s: 1.4}; // belt at y ≈ 1150 (hips in the frame), head reaching the top frame
+const SEATED = {x: SEAT_CAP.x, y: SEAT_CAP.y, s: SEAT_CAP.s};
+/** world y of the captain's belt when he is out (rig botY ≈ −162 units) */
+export const BELT_Y = OUT.y - 162 * OUT.s; // ≈ 1150
+/** everything below the bottom edge of his empty frame is inside, behind the glareshield */
+const SILL_CLIP = 'M -400 -600 L 1500 -600 L 1500 1262 L 884 1264 L 556 1243 L -400 1243 Z';
+
+export const CapOut: React.FC<{t: number; rise?: number; expr?: Expr; limp?: boolean; id: string; flail?: number}> = ({t, rise = 1, expr = 'scared', limp = false, id, flail = 1}) => {
+  const k = clamp(rise, 0, 1.12);
+  const at = {x: SEATED.x + (OUT.x - SEATED.x) * k, y: SEATED.y + (OUT.y - SEATED.y) * k, s: SEATED.s + (OUT.s - SEATED.s) * k};
+  const j = (a: number, f = 43) => Math.sin(t * f + a) * flail * (limp ? 0.5 : 1); // fast, small buffeting (not slow waving)
+  const jx = j(0, 37) * 3;
+  // arms flung OUT and BACK (up, from the front): elbows bent, hands just past head height, flapping fast. Each target is
+  // inside the rig's reach (|hand − shoulder| ≤ 175 of 180 units) — checked by tools/qa_reach.ts.
+  const hL: Pt = limp ? [-96 + j(1) * 5, -430 + j(2) * 5] : [-78 + j(1) * 8, -488 + j(2) * 8];
+  const hR: Pt = limp ? [98 + j(3) * 5, -426 + j(4) * 5] : [80 + j(3) * 8, -484 + j(4) * 8];
+  const wx = at.x + jx, by = at.y - 162 * at.s, hw = 71 * at.s;
+  const collarY = at.y - 358 * at.s;
+  return (
+    <g>
+      <defs><clipPath id={`${id}sill`}><path d={SILL_CLIP} /></clipPath></defs>
+      <g clipPath={`url(#${id}sill)`}>
+        {/* hair streaming up off the crown */}
+        {k > 0.4 && [-0.55, -0.2, 0.15, 0.5].map((o, i) => (
+          <path key={i} d={`M ${wx + o * 100 * at.s} ${at.y - 520 * at.s} q ${j(5 + i) * 14} ${-46 * at.s} ${o * 30 + j(9 + i) * 18} ${-92 * at.s}`}
+            stroke="#5A3E2B" strokeWidth={13 * at.s} fill="none" strokeLinecap="round" opacity={clamp((k - 0.4) * 3, 0, 1)} />
+        ))}
+        {/* arms flung BACK over the roof: from the front they go up BEHIND his head (arms layer drawn first) */}
+        <Stick look={CAPTAIN_BARE} x={wx} y={at.y} scale={at.s} t={t} seed={4} id={`${id}sa`} noLegs shadow={false} snap layer="arms"
+          hands={{l: hL, r: hR}} handShape={{l: 'open', r: 'open'}} />
+        <Stick look={CAPTAIN_BARE} x={wx} y={at.y} scale={at.s} t={t} seed={4} id={`${id}st`} noLegs shadow={false} snap layer="body"
+          expression={limp ? 'tired' : expr} eyesClosed={limp} lookY={-0.85} hands={{l: hL, r: hR}} />
+        {/* shirt flapping hard on both sides of the torso (small, fast ripples running UP = downwind) */}
+        {[-1, 1].map((sg) => [0, 1, 2].map((i) => {
+          const y = by - (40 + i * 52) * at.s, h = (10 + 7 * Math.abs(Math.sin(t * 51 + i * 1.9 + sg))) * at.s * (limp ? 0.6 : 1);
+          const x = wx + sg * (hw - 4 * at.s - i * 4 * at.s);
+          return <path key={`${sg}${i}`} d={`M ${x} ${y + 18 * at.s} L ${x + sg * h} ${y - 6 * at.s} L ${x} ${y - 20 * at.s} Z`} fill="#F4F6F8" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />;
+        }))}
+        {/* tie torn out of the collar, streaming up past his face */}
+        {k > 0.3 && (
+          <g opacity={clamp((k - 0.3) * 3, 0, 1)}>
+            <path d={`M ${wx} ${collarY + 30 * at.s} Q ${wx + 40 * at.s + j(7) * 16} ${collarY - 70 * at.s} ${wx + 70 * at.s + j(8) * 22} ${collarY - 150 * at.s}`} stroke={INK} strokeWidth={22 * at.s} fill="none" strokeLinecap="round" />
+            <path d={`M ${wx} ${collarY + 30 * at.s} Q ${wx + 40 * at.s + j(7) * 16} ${collarY - 70 * at.s} ${wx + 70 * at.s + j(8) * 22} ${collarY - 150 * at.s}`} stroke="#1C2340" strokeWidth={14 * at.s} fill="none" strokeLinecap="round" />
+          </g>
+        )}
+        {/* waistband + belt (the crew hold THIS from inside) */}
+        <rect x={wx - hw - 4} y={by - 16 * at.s} width={(hw + 4) * 2} height={24 * at.s} rx={5} fill="#2B1E18" stroke={INK} strokeWidth={5} />
+        <rect x={wx - 13 * at.s} y={by - 19 * at.s} width={26 * at.s} height={30 * at.s} rx={4} fill="#C9A227" stroke={INK} strokeWidth={3.5} />
+        {/* hips + the tops of the thighs going AWAY from us into the cockpit (foreshortened, in shadow) */}
+        <path d={`M ${wx - hw - 4} ${by + 8 * at.s} L ${wx + hw + 4} ${by + 8 * at.s} L ${wx + hw - 10} ${by + 120} L ${wx - hw + 10} ${by + 120} Z`} fill="#1E2640" stroke={INK} strokeWidth={5} />
+        <path d={`M ${wx - hw + 10} ${by + 70} L ${wx + hw - 10} ${by + 70} L ${wx + hw - 10} ${by + 120} L ${wx - hw + 10} ${by + 120} Z`} fill="#0D1122" opacity={0.6} />
+        <path d={`M ${wx} ${by + 12 * at.s} L ${wx} ${by + 110}`} stroke="#0D1122" strokeWidth={5} />
+      </g>
+    </g>
+  );
+};
+
+/** where a crew member's two fists close on the belt (world px). Reach is checked: |fist − shoulder| ≤ 0.95 × 180 × scale. */
+type Holder = {x: number; y: number; s: number};
+export const OGDEN_AT: Holder = {x: 668, y: 1400, s: 0.95};
+const shoulderW = (h: Holder, side: -1 | 1): Pt => [h.x + side * 50.4 * h.s, h.y - 332 * h.s];
+const toBody = (w: Pt, h: Holder): Pt => [(w[0] - h.x) / h.s, (w[1] - h.y) / h.s];
+export const fistsFor = (h: Holder, dx = 0): [Pt, Pt] => [[OUT.x - 76 + dx, BELT_Y - 8], [OUT.x - 24 + dx, BELT_Y - 4]];
+
+/** a crew member INSIDE, behind the captain, both hands on his belt. part 'body' goes in the cabin layer (behind the
+    skin); part 'fists' goes on top of the captain so the grip reads (the knuckles over the waistband). */
+export const BeltHolder: React.FC<{t: number; look: Look; at: Holder; fists?: [Pt, Pt]; grip: number; expr?: Expr; expressions?: [number, Expr][];
+  part: 'body' | 'fists'; seed: number; id: string; light?: number; shiver?: number; lookX?: number; lookY?: number; white?: number}> =
+  ({t, look, at, fists, grip, expr = 'determined', expressions, part, seed, id, light = 0, shiver = 0, lookX = 0.35, lookY = -0.55, white = 0}) => {
+    const sh = Math.sin(t * 40) * 3 * shiver + Math.sin(t * 23 + seed) * 1.5; // strain tremor
+    const A: Holder = {x: at.x + sh, y: at.y, s: at.s};
+    const F = fists ?? fistsFor(at);
+    // before the grab the hands reach forward from the chest toward the belt
+    const rest: [Pt, Pt] = [[A.x - 30 * A.s, A.y - 250 * A.s], [A.x + 30 * A.s, A.y - 250 * A.s]];
+    const g = clamp(grip, 0, 1.1);
+    const H = (i: 0 | 1): Pt => [rest[i][0] + (F[i][0] + sh - rest[i][0]) * g, rest[i][1] + (F[i][1] - rest[i][1]) * g];
+    if (part === 'body') {
+      return (
+        <Stick look={look} x={A.x} y={A.y} scale={A.s} t={t} seed={seed} id={id} noLegs snap shadow={false}
+          expression={expr} expressions={expressions} lookY={lookY} lookX={lookX}
+          hands={{l: toBody(H(0), A), r: toBody(H(1), A)}} handShape={{l: 'fist', r: 'fist'}}
+          light={light > 0 ? {color: '#8CC4FF', amount: light} : undefined} />
+      );
+    }
+    if (g < 0.9) return null;
+    // redraw the two fists (and the last bit of forearm) over the captain's waistband
     return (
-      <g key={k}>
-        <path d={d} fill="none" stroke={INK} strokeWidth={60} strokeLinejoin="round" strokeLinecap="round" />
-        <path d={d} fill="none" stroke="#1E2640" strokeWidth={48} strokeLinejoin="round" strokeLinecap="round" />
-        <path d={`M ${x0 + 9} 880 L ${kx + j(k) + 9} 1050`} fill="none" stroke="#3A4570" strokeWidth={8} strokeLinecap="round" opacity={0.8} />
+      <g>
+        {[0, 1].map((i) => {
+          const side = i === 0 ? -1 : 1;
+          const S = shoulderW(A, side as -1 | 1);
+          const r = ik(S, H(i as 0 | 1), 92 * A.s, 88 * A.s, side);
+          const ang = Math.atan2(r.T[1] - r.E[1], r.T[0] - r.E[0]);
+          const f0: Pt = [r.T[0] - Math.cos(ang) * 40 * A.s, r.T[1] - Math.sin(ang) * 40 * A.s];
+          return (
+            <g key={i}>
+              <path d={`M ${f0[0]} ${f0[1]} L ${r.T[0]} ${r.T[1]}`} stroke={LIMB} strokeWidth={13.5 * A.s} strokeLinecap="round" />
+              <Mitten W={r.T} ang={ang} shape="fist" s={1.22 * A.s} up={-1} color={white > 0 ? '#5B5060' : LIMB} />
+              {/* knuckles whiten as they squeeze */}
+              {white > 0 && [0, 1, 2].map((k) => (
+                <circle key={k} cx={r.T[0] + Math.cos(ang) * (8 + k * 8) * A.s} cy={r.T[1] + Math.sin(ang) * (8 + k * 8) * A.s - 8 * A.s} r={3.2 * A.s} fill="#FFFFFF" opacity={0.75 * white} />
+              ))}
+            </g>
+          );
+        })}
       </g>
     );
   };
-  return (
-    <g>
-      {/* his shirt runs UP and OUT of the top of the hole — the rest of him is out on the roof; it flutters upward */}
-      <path d={`M 770 560 L 772 852 L 906 852 L 904 560 Z`} fill="#F4F6F8" stroke={INK} strokeWidth={6} />
-      <path d={`M 800 840 Q ${806 + fl(1)} 720 796 590 M 870 840 Q ${876 + fl(2)} 720 866 590`} stroke="#C9CED6" strokeWidth={5} fill="none" />
-      <path d={`M 830 600 L 846 600 L ${840 + fl(3)} 700 Z`} fill="#1C2340" stroke={INK} strokeWidth={3} />
-      {leg(806, 772, 800, 1)}
-      {leg(870, 902, 858, 2)}
-      {/* belt + buckle */}
-      <rect x={764} y={840} width={150} height={30} rx={6} fill="#2B1E18" stroke={INK} strokeWidth={5} />
-      <rect x={826} y={838} width={26} height={34} rx={4} fill="#C9A227" stroke={INK} strokeWidth={3} />
-      {/* the holder's two fists ON the belt, sleeves coming from the left (drawn over the legs so the grip reads) */}
-      {held > 0 && [[790, 856], [872, 860]].map(([x, y], i) => (
-        <g key={i} opacity={held}>
-          <Grip x={x} y={y} t={t} />
-        </g>
-      ))}
-    </g>
-  );
-};
 
-/** two hands clamped on the belt (Ogden's or the relief crew's), arms coming from the person below-left */
-const Grip: React.FC<{x: number; y: number; r?: number; white?: number; t: number}> = ({x, y, r = 0, white = 0, t}) => (
-  <g transform={`translate(${x + Math.sin(t * 27 + x) * 1.5} ${y}) rotate(${r})`}>
-    <ellipse cx={0} cy={0} rx={26} ry={22} fill={white > 0 ? '#F6E7DC' : '#F0C7A6'} stroke={INK} strokeWidth={5} />
-    <path d="M -14 -14 q 6 10 0 24 M 0 -18 q 6 12 0 30 M 14 -14 q 6 10 0 24" stroke={INK} strokeWidth={3} fill="none" opacity={0.6} />
-  </g>
-);
-
-/** Ogden (or anyone) standing behind the captain's seat, both hands on the belt */
-const Holder: React.FC<{t: number; look: Look; x: number; y?: number; s?: number; expr: Expr; grip: number; light?: number; seed: number; id: string; lookY?: number; shiver?: number}> = ({t, look, x, y = 1170, s = 1, expr, grip, light = 0, seed, id, lookY = -0.7, shiver = 0}) => {
-  const at = {x: x + Math.sin(t * 40) * 3 * shiver, y, s};
-  const belt: [Pt, Pt] = [[790, 856], [872, 860]];
-  const rest: [Pt, Pt] = [[x - 60, y - 200], [x + 60, y - 200]];
-  const H = (i: 0 | 1): Pt => {
-    const a = rest[i], b = belt[i];
-    return [a[0] + (b[0] - a[0]) * grip, a[1] + (b[1] - a[1]) * grip];
-  };
-  return (
-    <g>
-      <Stick look={look} x={at.x} y={at.y} scale={s} t={t} seed={seed} id={id} noLegs snap expression={expr} lookY={lookY} lookX={0.4}
-        hands={{l: body(H(0), at), r: body(H(1), at)}} handShape={{l: 'hold', r: 'hold'}}
-        light={light > 0 ? {color: '#8CC4FF', amount: light} : undefined} />
-    </g>
-  );
-};
 
 /** breath steam puffs from a mouth (cold) */
 const Breath: React.FC<{t: number; x: number; y: number; o?: number}> = ({t, x, y, o = 1}) => (
@@ -154,241 +243,426 @@ const FOFlying: React.FC<{t: number; expr?: Expr}> = ({t, expr = 'determined'}) 
 );
 
 // ───────────────────────── beats ─────────────────────────
+// Crew positions (front view, world px). Every fist target is inside the rig's reach (|fist − shoulder| ≤ 0.95 × 180 × s).
+const HEWARD_AT: Holder = {x: 668, y: 1400, s: 0.95};
+const ROGERS_AT: Holder = {x: 935, y: 1400, s: 0.9};
+const ROGERS_FISTS: [Pt, Pt] = [[OUT.x + 40, BELT_Y - 6], [OUT.x + 70, BELT_Y - 2]];
 
-/** b02 — "is halfway out of his window." Inside: his legs in the empty frame, Ogden gripping the belt. */
+/** b02 — "is halfway out of his window." Waist at the bottom of the empty frame, everything above it outside and blown
+    back; Ogden behind him with both fists on the belt; the first officer flying. */
 export const B02Halfway: React.FC<BeatProps> = ({t, beat, w}) => (
-  <CameraRig t={t} base={{x: 600, y: 880, z: 1.1}} drift={1.6}
-    moves={[{kind: 'punch', t: w('halfway', beat.start), to: [780, 820], z: 1.3}, {kind: 'shake', t: beat.start, amp: 8, dur: 1.6}]}>
-    <Front t={t} blown={1} gale={1} rush={900}>
+  <CameraRig t={t} base={{x: 600, y: 900, z: 1.08}} drift={1.6}
+    moves={[{kind: 'punch', t: w('halfway', beat.start), to: [740, 1000], z: 1.28}, {kind: 'shake', t: beat.start, amp: 8, dur: 1.6}]}>
+    <Front t={t} blown={1} gale={1} rush={900}
+      outside={<>
+        <CapOut t={t} id="c02" />
+        <BeltHolder t={t} look={OGDEN} at={OGDEN_AT} grip={1} part="fists" seed={9} id="og2f" />
+      </>}>
       <FOFlying t={t} />
-      <Holder t={t} look={OGDEN} x={650} expr="scared" grip={1} seed={9} id="og2" />
-      <CapLegs t={t} held={1} />
+      <BeltHolder t={t} look={OGDEN} at={OGDEN_AT} grip={1} expr="scared" part="body" seed={9} id="og2" />
     </Front>
   </CameraRig>
 );
 
-/** b12 — "climbing through seventeen thousand feet": calm, sunshine on the glass, both pilots at work. */
-export const B12Calm: React.FC<BeatProps> = ({t, beat}) => (
-  <CameraRig t={t} base={{x: 540, y: 900, z: 1.0}} moves={[{kind: 'push', t0: beat.start, t1: beat.end + 0.3, z0: 1.0, z1: 1.14, to: [620, 880]}]}>
-    <Front t={t} sun={0.9}>
-      <Pilot t={t} who="fo" expr="content" lookX={-0.2} />
-      <Pilot t={t} who="cap" expr="content" lookX={0.15} pose="relaxed" />
-    </Front>
-  </CameraRig>
-);
+/** the inside view (POV from behind the two seats): windscreen, glareshield, the captain's instruments on the LEFT, the
+    first officer's on the right, the backs of their heads with headsets in the foreground. */
+const HeadBack: React.FC<{x: number; y: number; r: number; hair: string; stripes: number; t: number; seed: number}> = ({x, y, r, hair, stripes, t, seed}) => {
+  const bob = Math.sin(t * 1.3 + seed) * 2;
+  return (
+    <g transform={`translate(${x} ${y + bob})`}>
+      {/* shoulders + white shirt + epaulettes */}
+      <path d={`M ${-r * 1.9} ${r * 2.2} Q ${-r * 1.8} ${r * 0.95} ${-r * 0.5} ${r * 0.78} L ${r * 0.5} ${r * 0.78} Q ${r * 1.8} ${r * 0.95} ${r * 1.9} ${r * 2.2} Z`} fill="#F4F6F8" stroke={INK} strokeWidth={6} />
+      {[-1, 1].map((sg) => (
+        <g key={sg} transform={`translate(${sg * r * 1.15} ${r * 1.02}) rotate(${sg * 12})`}>
+          <rect x={-r * 0.42} y={-r * 0.14} width={r * 0.84} height={r * 0.28} rx={r * 0.06} fill="#1E2A4E" stroke={INK} strokeWidth={3} />
+          {Array.from({length: stripes}, (_, i) => <rect key={i} x={-r * 0.34 + i * r * 0.17} y={-r * 0.1} width={r * 0.07} height={r * 0.2} fill="#C9A227" />)}
+        </g>
+      ))}
+      <rect x={-r * 0.36} y={r * 0.55} width={r * 0.72} height={r * 0.4} fill="#E3B08E" stroke={INK} strokeWidth={5} />
+      <path d={`M ${-r * 0.5} ${r * 0.86} Q 0 ${r * 1.02} ${r * 0.5} ${r * 0.86}`} stroke="#DDE2E8" strokeWidth={r * 0.14} fill="none" />
+      {/* ears + the back of the head (hair) */}
+      {[-1, 1].map((sg) => <ellipse key={sg} cx={sg * r * 0.97} cy={r * 0.05} rx={r * 0.17} ry={r * 0.21} fill="#EDC2A0" stroke={INK} strokeWidth={5} />)}
+      <circle r={r} fill={hair} stroke={INK} strokeWidth={6} />
+      <path d={`M ${-r * 0.6} ${-r * 0.2} Q 0 ${-r * 0.45} ${r * 0.6} ${-r * 0.2} M ${-r * 0.5} ${r * 0.25} Q 0 ${r * 0.05} ${r * 0.5} ${r * 0.25}`} stroke="#FFFFFF" strokeWidth={4} fill="none" opacity={0.18} />
+      {/* headset: band over the crown, ear cups over the ears */}
+      <path d={`M ${-r * 1.02} ${r * 0.02} Q ${-r * 1.06} ${-r * 1.12} 0 ${-r * 1.16} Q ${r * 1.06} ${-r * 1.12} ${r * 1.02} ${r * 0.02}`} stroke={INK} strokeWidth={r * 0.16} fill="none" />
+      <path d={`M ${-r * 1.02} ${r * 0.02} Q ${-r * 1.06} ${-r * 1.12} 0 ${-r * 1.16} Q ${r * 1.06} ${-r * 1.12} ${r * 1.02} ${r * 0.02}`} stroke="#3A3F4A" strokeWidth={r * 0.09} fill="none" />
+      {[-1, 1].map((sg) => <rect key={sg} x={sg * r * 1.0 - r * 0.15} y={-r * 0.22} width={r * 0.3} height={r * 0.5} rx={r * 0.12} fill="#3A3F4A" stroke={INK} strokeWidth={5} />)}
+    </g>
+  );
+};
 
-/** b13 — "The windscreen blows out." BANG on "blows": the pane vanishes, fog flash, papers out, he lurches up and is
-    gone through the top of the frame by the end of "out." — then the SILENCE DROP: near-monochrome, camera still. */
+const PANE_C: Pt[] = [[30, 300], [516, 254], [516, 900], [84, 924]];
+const PANE_F: Pt[] = [[564, 254], [1050, 300], [996, 924], [564, 900]];
+const polyD = (p: Pt[]) => `M ${p.map((q) => q.join(' ')).join(' L ')} Z`;
+/** b12 — "Climbing past seventeen thousand feet": over the pilots' shoulders; calm sunshine; the altimeter winds up to
+    17,000 while the camera pushes in on the captain's basic T. */
+export const B12Calm: React.FC<BeatProps> = ({t, beat, w}) => {
+  const v = {kt: 300 + Math.sin(t * 0.7) * 2, ft: altitude(t), pitch: 6.5, roll: Math.sin(t * 0.5) * 1.5, fpm: 2600, hdg: 192, n1: 93.5, jpt: 565, ff: 27};
+  const f = w('feet', beat.start);
+  return (
+    <CameraRig t={t} base={{x: 540, y: 1000, z: 1.0}}
+      moves={[{kind: 'push', t0: beat.start, t1: f + 0.2, z0: 1.0, z1: 1.55, to: [262, 1130]}]}>
+      <rect x={-200} y={-200} width={1500} height={2400} fill="#2C323D" />
+      <defs>
+        <clipPath id="b12w"><path d={`${polyD(PANE_C)} ${polyD(PANE_F)}`} /></clipPath>
+        <linearGradient id="b12s" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1D4E9A" /><stop offset="0.7" stopColor="#6FA6DC" /><stop offset="1" stopColor="#D6E8F5" />
+        </linearGradient>
+        <radialGradient id="b12sun" cx="0.82" cy="0.12" r="0.5"><stop offset="0" stopColor="#FFF8E0" stopOpacity={0.95} /><stop offset="1" stopColor="#FFF8E0" stopOpacity={0} /></radialGradient>
+      </defs>
+      <g clipPath="url(#b12w)">
+        <rect x={0} y={200} width={1080} height={760} fill="url(#b12s)" />
+        <CloudBank tod="day" t={t} y={870} n={8} s={0.6} wind={-30} depth={0.6} seed="b12c" />
+        <rect x={0} y={200} width={1080} height={760} fill="url(#b12sun)" />
+      </g>
+      {/* frames + centre post */}
+      <path d={`${polyD(PANE_C)} ${polyD(PANE_F)}`} fill="none" stroke="#7E8692" strokeWidth={16} strokeLinejoin="round" />
+      <rect x={516} y={240} width={48} height={680} fill="#3A404A" stroke={INK} strokeWidth={5} />
+      <path d="M -200 230 Q 540 170 1280 230 L 1280 -200 L -200 -200 Z" fill="#30363F" />
+      {/* glareshield with the autopilot / flight-director panel */}
+      <path d="M -200 900 Q 540 880 1280 900 L 1280 1030 L -200 1030 Z" fill="#1A1D22" stroke={INK} strokeWidth={6} />
+      <rect x={300} y={930} width={480} height={64} rx={8} fill="#2A2E35" stroke={INK} strokeWidth={4} />
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g key={i} transform={`translate(${334 + i * 78} 962)`}>
+          {i % 2 === 0
+            ? <><rect x={-24} y={-14} width={48} height={28} rx={4} fill="#0D0F12" /><text x={0} y={7} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fontSize={16} fill="#F3B23A">{['290', '192', '170'][i / 2]}</text></>
+            : <><circle r={14} fill="#4A5059" stroke={INK} strokeWidth={3} /><path d="M 0 -12 V -2" stroke="#E8E8E2" strokeWidth={3} /></>}
+        </g>
+      ))}
+      {[[110, 960], [970, 960]].map(([x, y], i) => <rect key={i} x={x - 40} y={y - 16} width={80} height={32} rx={6} fill="#3B0E0E" stroke={INK} strokeWidth={3} />)}
+      {/* main panel: the captain's instruments + centre engine column on the left, the first officer's T on the right */}
+      <rect x={-200} y={1030} width={1500} height={900} fill="#22252B" />
+      <g transform="translate(-14 1046) scale(0.6)"><CaptainPanel v={v} t={t} id="b12p" /></g>
+      <g transform="translate(724 1046) scale(0.6)">
+        <defs><clipPath id="b12fo"><rect x={0} y={0} width={545} height={560} /></clipPath></defs>
+        <g clipPath="url(#b12fo)"><CaptainPanel v={{...v, kt: v.kt + 1}} t={t} id="b12q" /></g>
+      </g>
+      {/* yokes (ram's horns) in front of each pilot */}
+      {[262, 860].map((x, i) => (
+        <g key={i} transform={`translate(${x} ${1500 + Math.sin(t * 1.1 + i) * 2})`}>
+          <path d="M -150 -40 Q -170 40 -100 50 L 100 50 Q 170 40 150 -40" fill="none" stroke={INK} strokeWidth={42} strokeLinecap="round" />
+          <path d="M -150 -40 Q -170 40 -100 50 L 100 50 Q 170 40 150 -40" fill="none" stroke="#3A404A" strokeWidth={28} strokeLinecap="round" />
+          <rect x={-46} y={20} width={92} height={70} rx={10} fill="#3A404A" stroke={INK} strokeWidth={5} />
+        </g>
+      ))}
+      {/* the two pilots from behind, headsets on */}
+      <HeadBack x={210} y={1700} r={150} hair="#5A3E2B" stripes={4} t={t} seed={4} />
+      <HeadBack x={900} y={1710} r={146} hair="#7A6A5A" stripes={3} t={t} seed={7} />
+    </CameraRig>
+  );
+};
+
+/** b13 — "The windscreen blows out." BANG on "blows": the pane vanishes, fog flash, papers out; he is sucked UP and OUT
+    of his seat (spring, violent) until his waist hits the bottom of the frame and his knees catch — then the SILENCE
+    DROP: near-monochrome, camera still. */
 export const B13Blowout: React.FC<BeatProps> = ({t, beat, w, we}) => {
   const k = w('blows', beat.start) - 0.08; // the bang lands a hair before the word's vowel
   const blown = t >= k ? 1 : 0;
   const fog = t >= k ? clamp(0.85 - (t - k) * 1.5, 0, 1) : 0;
-  const lift = t >= k + 0.1 ? snapK(t - k - 0.1, {mass: 0.6, stiffness: 90, damping: 10}) : 0;
+  const rise = t >= k + 0.06 ? snapK(t - k - 0.06, {mass: 0.6, stiffness: 160, damping: 12}) : 0;
   const drop = we('out', beat.start);
   const grey = t >= drop ? clamp((t - drop) / 0.12, 0, 0.88) : 0;
+  const hs = clamp((t - k) / 0.5, 0, 1); // the headset torn off and gone over the roof
   return (
-    <CameraRig t={t} base={{x: 560, y: 900, z: 1.1}} drift={t >= drop ? 0.2 : 1}
-      moves={[{kind: 'shake', t: k, amp: 26, dur: 0.6}, {kind: 'punch', t: k + 0.05, to: [760, 860], z: 1.22}]}>
+    <CameraRig t={t} base={{x: 580, y: 920, z: 1.1}} drift={t >= drop ? 0.2 : 1}
+      moves={[{kind: 'shake', t: k, amp: 26, dur: 0.6}, {kind: 'punch', t: k + 0.05, to: [740, 960], z: 1.22}, {kind: 'shake', t: k + 0.22, amp: 6, dur: 0.17}]}>
       <g style={{filter: grey ? `saturate(${1 - grey}) contrast(1.08)` : undefined}}>
-        <Front t={t} blown={blown} fog={fog} gale={blown}>
+        <Front t={t} blown={blown} fog={fog} gale={blown}
+          outside={<>
+            {t >= k && <CapOut t={t} rise={rise} expr="shocked" id="c13" />}
+            {t >= k && hs < 1 && (
+              <g transform={`translate(${812 + hs * 120} ${760 - hs * 700}) rotate(${hs * 400})`} opacity={1 - hs}>
+                <path d="M -60 10 Q -66 -60 0 -64 Q 66 -60 60 10" stroke="#3A3F4A" strokeWidth={10} fill="none" />
+                <rect x={-74} y={-6} width={26} height={40} rx={9} fill="#3A3F4A" stroke={INK} strokeWidth={3} />
+                <rect x={48} y={-6} width={26} height={40} rx={9} fill="#3A3F4A" stroke={INK} strokeWidth={3} />
+              </g>
+            )}
+          </>}>
           <Pilot t={t} who="fo" expressions={[[beat.start, 'content'], [k + 0.2, 'shocked']]} lookX={0.6} />
-          {/* pulled UP and OUT: he rises through the empty pane; the skin above the hole hides what has gone out */}
-          <g transform={`translate(${lift * 40} ${-lift * 640})`}>
-            {lift < 0.55 && <Pilot t={t} who="cap" expressions={[[beat.start, 'content'], [k + 0.1, 'shocked']]} pose={lift > 0.1 ? 'idle' : 'relaxed'} lookY={-0.6} />}
-          </g>
-          {/* …but his knees catch: the legs stay, the rest of him is out */}
-          {lift >= 0.55 && <CapLegs t={t} />}
+          {t < k && <Pilot t={t} who="cap" expressions={[[beat.start, 'content']]} pose="relaxed" />}
           {[0, 1, 2, 3].map((i) => <Paper key={i} t={t} t0={k + 0.04 * i} x={700 + i * 40} y={1000 - i * 30} vx={140 + i * 120} vy={-420 - i * 90} s={0.9} />)}
         </Front>
-        {/* the bang: a white flash on the impact frames */}
         {t >= k && t < k + 0.1 && <rect x={-200} y={-200} width={1500} height={2400} fill="#FFFFFF" opacity={0.7} />}
       </g>
     </CameraRig>
   );
 };
 
-/** b15 — insert: his knees hooked under the control column (side view, nose LEFT like the exteriors). */
-export const B15Knees: React.FC<BeatProps> = ({t, beat, w}) => {
-  const kn = w('knees', beat.start);
-  const pull = Math.sin(t * 30) * 6;
-  return (
-    <CameraRig t={t} base={{x: 540, y: 960, z: 1.0}} drift={1.5}
-      moves={[{kind: 'punch', t: kn, to: [540, 1000], z: 1.14}, {kind: 'shake', t: kn, amp: 10, dur: 0.5}]}>
-      {/* panel wall + dials */}
-      <rect x={-100} y={-100} width={1300} height={2200} fill="#2E343E" />
-      <rect x={-100} y={300} width={1300} height={360} fill="#1E232B" />
-      {Array.from({length: 10}, (_, i) => (
-        <g key={i} transform={`translate(${80 + (i % 5) * 220} ${380 + Math.floor(i / 5) * 160})`}>
-          <circle r={54} fill="#0C0D11" stroke="#6A727E" strokeWidth={5} />
-          <path d={`M 0 0 L ${Math.cos(i + t * 0.6) * 38} ${Math.sin(i + t * 0.6) * 38}`} stroke="#F2F2F2" strokeWidth={5} strokeLinecap="round" />
-        </g>
-      ))}
-      {/* the gale from the hole (up-left), streaks rushing toward it */}
-      <Gale t={t} o={0.6} />
-      {/* his legs: thighs go UP-LEFT toward the window (he is out there); the knees bend sharply UNDER the yoke; shins
-          hang down behind the column, shoes at the bottom */}
-      {[0, 1].map((i) => {
-        const dx = i * 54, dy = i * 22;
-        const knee: Pt = [640 + dx + pull * 0.4, 1010 + dy + pull];
-        const foot: Pt = [470 + dx, 1520 + dy];
-        const d = `M ${-160 + dx} ${420 + dy} L ${knee[0]} ${knee[1]} L ${foot[0]} ${foot[1]}`;
+/** b15 — insert, side view (nose LEFT like every exterior). One scale for the whole shot (2.6 px per rig unit), so the
+    legs are the rig's own lengths: thigh = shin = 88 units. Facts: RIGHT knee jammed between the glareshield coaming and
+    the control column; LEFT leg against the seat cushion; waist at the sill; the rest of him outside. A red ring points
+    at the knee; the camera punches onto it on "knees". */
+const KS = 2.6;
+export const KneeInsert: React.FC<{t: number; strain?: number; labels?: number}> = ({t, strain = 1, labels = 1}) => {
+  const tug = Math.sin(t * 31) * 5 * strain; // the airflow yanks him outward in fast tugs
+  const hipR: Pt = [395 - tug * 0.6, 662 - tug * 0.4], kneeR: Pt = [620, 705], footR: Pt = [560, 925];
+  const hipL: Pt = [408 - tug * 0.6, 674 - tug * 0.4], kneeL: Pt = [628, 742], footL: Pt = [802, 880];
+  const limb = 13.5 * KS;
+  const leg = (h: Pt, k: Pt, f: Pt, col: string, key: string) => (
+    <g key={key}>
+      <path d={`M ${h[0]} ${h[1]} L ${k[0]} ${k[1]} L ${f[0]} ${f[1]}`} stroke={col} strokeWidth={limb} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {/* shoe (rig shape, ~48 units long), sole across the end of the shin */}
+      {(() => {
+        const a = Math.atan2(f[1] - k[1], f[0] - k[0]) * 180 / Math.PI - 90;
         return (
-          <g key={i}>
-            <path d={d} fill="none" stroke={INK} strokeWidth={96} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={d} fill="none" stroke={i ? '#26305A' : '#1E2640'} strokeWidth={80} strokeLinecap="round" strokeLinejoin="round" />
-            <path d={`M ${-120 + dx} ${430 + dy} L ${knee[0] - 30} ${knee[1] - 30}`} stroke="#3A4570" strokeWidth={10} strokeLinecap="round" />
-            <path d={`M ${foot[0] - 70} ${foot[1] + 10} q 40 -50 120 -20 l 30 50 l -150 0 Z`} fill="#15151A" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-            <rect x={foot[0] - 72} y={foot[1] + 52} width={156} height={14} rx={6} fill="#3A2E28" />
+          <g transform={`translate(${f[0]} ${f[1]}) rotate(${a}) scale(${KS})`}>
+            <path d="M -22 2 Q -22 -22 0 -20 Q 26 -18 26 2 Z" fill="#15151A" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" transform="rotate(180) translate(0 -10)" />
           </g>
         );
-      })}
-      {/* control column: a thick post up from the floor with the ram's-horn yoke */}
-      <g transform={`translate(560 ${980 + Math.sin(t * 25) * 3})`}>
-        <rect x={-26} y={-60} width={52} height={1100} rx={16} fill="#2A2E36" stroke={INK} strokeWidth={7} />
-        <path d="M -230 -170 Q -260 -60 -170 -46 L 170 -46 Q 260 -60 230 -170" fill="none" stroke={INK} strokeWidth={60} strokeLinecap="round" />
-        <path d="M -230 -170 Q -260 -60 -170 -46 L 170 -46 Q 260 -60 230 -170" fill="none" stroke="#3A404A" strokeWidth={42} strokeLinecap="round" />
-        <rect x={-60} y={-80} width={120} height={64} rx={10} fill="#3A404A" stroke={INK} strokeWidth={6} />
+      })()}
+    </g>
+  );
+  return (
+    <g>
+      {/* outside: sky + the airflow (left of the windscreen line and above the roof) */}
+      <rect x={-300} y={-300} width={1700} height={2600} fill="#2B313B" />
+      <path d="M -300 -300 L 1400 -300 L 1400 150 L 600 230 L 400 700 L -300 700 Z" fill="#7FB0E0" />
+      <g opacity={0.8}>
+        {Array.from({length: 14}, (_, i) => {
+          const y = -100 + ((i * 97) % 800), sp = 2400 + (i % 4) * 500;
+          const x = ((i * 211 + t * sp) % 1500) - 400;
+          return <line key={i} x1={x} y1={y} x2={x + 160} y2={y - 6} stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" opacity={0.6} />;
+        })}
       </g>
-      {/* a red strain arrow: the wind pulling him out, the yoke holding the knees */}
-      {t > kn + 0.1 && <path d="M 300 820 L 120 640 M 120 640 l 10 60 M 120 640 l 60 10" stroke="#E8432F" strokeWidth={12} strokeLinecap="round" fill="none" opacity={clamp((t - kn - 0.1) / 0.2, 0, 1)} />}
+      {/* cockpit side wall, roof lining, the raked windscreen frame (pane gone) */}
+      <path d="M 600 230 L 1400 150 L 1400 2300 L 400 2300 L 400 700 Z" fill="#3B4250" />
+      <path d="M 600 230 L 1400 150" stroke="#C9CED6" strokeWidth={26} />
+      <path d="M 400 700 L 600 230" stroke="#7E8692" strokeWidth={30} strokeLinecap="round" />
+      {[0, 1, 2, 3, 4, 5, 6].map((i) => <circle key={i} cx={400 + i * 28.6} cy={700 - i * 67} r={6} fill="#AEB5BF" stroke={INK} strokeWidth={2} />)}
+      {/* seat (right): cushion + back */}
+      <path d="M 790 900 L 1180 900 L 1180 1080 L 800 1080 Z" fill="#2A2F38" stroke="#14171C" strokeWidth={6} />
+      <path d="M 1060 900 L 1120 300 L 1260 300 L 1200 920 Z" fill="#30363F" stroke="#14171C" strokeWidth={6} />
+      {/* LEFT leg (far side, in shadow): thigh over the coaming edge, shin down to the seat cushion */}
+      {leg(hipL, kneeL, footL, '#1B151E', 'L')}
+      {/* glareshield coaming (lip at x 600) over the panel face (x 490): edge-on instrument bezels stick out of the face */}
+      <path d="M -300 700 L 588 700 Q 604 700 604 716 L 604 754 Q 604 770 588 770 L -300 770 Z" fill="#1A1D22" stroke={INK} strokeWidth={6} />
+      <rect x={-300} y={770} width={790} height={900} fill="#22252B" stroke={INK} strokeWidth={6} />
+      {[820, 900, 980, 1060, 1140].map((y, i) => <rect key={i} x={486} y={y} width={22} height={58} rx={4} fill="#2B2F36" stroke={INK} strokeWidth={3} />)}
+      {/* rudder pedal under the panel */}
+      <path d="M 470 1060 L 520 1000 L 540 1012 L 492 1072 Z" fill="#3A404A" stroke={INK} strokeWidth={4} />
+      {/* his torso: from the waist at the sill OUT through the empty windscreen and back over the roof (out of shot) */}
+      <path d={`M ${hipR[0]} ${hipR[1]} Q ${250 + tug} 360 ${520 + tug * 2} -160`} stroke={INK} strokeWidth={212} fill="none" strokeLinecap="round" />
+      <path d={`M ${hipR[0]} ${hipR[1]} Q ${250 + tug} 360 ${520 + tug * 2} -160`} stroke="#F4F6F8" strokeWidth={200} fill="none" strokeLinecap="round" />
+      {[0, 1, 2].map((i) => <path key={i} d={`M ${300 - i * 10} ${560 - i * 120} q ${50 + Math.sin(t * 50 + i) * 14} -20 ${100} -6`} stroke="#C9CED6" strokeWidth={8} fill="none" strokeLinecap="round" />)}
+      {/* belt at the waist (across the torso) */}
+      <path d={`M ${hipR[0] - 98} ${hipR[1] - 8} L ${hipR[0] + 88} ${hipR[1] - 44} L ${hipR[0] + 96} ${hipR[1] - 6} L ${hipR[0] - 90} ${hipR[1] + 30} Z`} fill="#2B1E18" stroke={INK} strokeWidth={6} />
+      {/* RIGHT leg (near side): thigh along the coaming top, knee hooked round its aft lip, shin under it */}
+      {leg(hipR, kneeR, footR, LIMB, 'R')}
+      {/* control column + yoke horn, just aft of the knee: the knee is wedged between the lip and the yoke */}
+      <g transform={`translate(0 ${Math.sin(t * 25) * 2})`}>
+        <path d="M 735 1720 L 672 860" stroke={INK} strokeWidth={60} strokeLinecap="round" />
+        <path d="M 735 1720 L 672 860" stroke="#2A2E36" strokeWidth={48} strokeLinecap="round" />
+        <path d="M 662 640 Q 640 760 668 900" stroke={INK} strokeWidth={46} fill="none" strokeLinecap="round" />
+        <path d="M 662 640 Q 640 760 668 900" stroke="#3A404A" strokeWidth={32} fill="none" strokeLinecap="round" />
+        <rect x={650} y={830} width={56} height={64} rx={10} fill="#3A404A" stroke={INK} strokeWidth={5} />
+      </g>
+      {/* pointers */}
+      {labels > 0 && (
+        <g opacity={labels}>
+          <circle cx={kneeR[0]} cy={kneeR[1]} r={62} fill="none" stroke="#E8432F" strokeWidth={10} />
+          <path d={`M ${kneeR[0] + 48} ${kneeR[1] - 44} L 820 560`} stroke="#E8432F" strokeWidth={8} strokeLinecap="round" />
+          <text x={830} y={556} fontFamily="Montserrat" fontWeight={800} fontSize={50} fill="#FFFFFF" stroke="#1A1220" strokeWidth={12} paintOrder="stroke">KNEE</text>
+          <text x={830} y={612} fontFamily="Montserrat" fontWeight={800} fontSize={34} fill="#FFFFFF" stroke="#1A1220" strokeWidth={9} paintOrder="stroke">CAUGHT HERE</text>
+          <text x={120} y={748} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#C9CED6" stroke="#1A1220" strokeWidth={7} paintOrder="stroke">GLARESHIELD</text>
+          <text x={760} y={1120} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#C9CED6" stroke="#1A1220" strokeWidth={7} paintOrder="stroke">CONTROLS</text>
+        </g>
+      )}
+      {/* outward pull: arrow from the waist out through the frame */}
+      <path d="M 330 560 L 200 330 M 200 330 l 2 58 M 200 330 l 50 30" stroke="#E8432F" strokeWidth={12} strokeLinecap="round" fill="none" opacity={0.9 * labels} />
+    </g>
+  );
+};
+export const B15Knees: React.FC<BeatProps> = ({t, beat, w}) => {
+  const kn = w('knees', beat.start);
+  const lab = clamp((t - kn) / 0.15, 0, 1);
+  return (
+    <CameraRig t={t} base={{x: 560, y: 900, z: 1.0}} drift={1.5}
+      moves={[{kind: 'punch', t: kn, to: [610, 760], z: 1.22}, {kind: 'shake', t: kn, amp: 10, dur: 0.5}]}>
+      <KneeInsert t={t} labels={lab} />
     </CameraRig>
   );
 };
 
-/** b16 — "Flight attendant Nigel Ogden…" bursts in through the flight-deck door (warm cabin light behind him). */
+/** b16 — "Flight attendant Nigel Ogden…" bursts in through the flight-deck door (warm cabin light behind him) and lunges
+    for the belt. */
 export const B16Ogden: React.FC<BeatProps> = ({t, beat, w}) => {
   const k = clamp((t - beat.start) / 0.6, 0, 1);
   const e = 1 - Math.pow(1 - k, 3);
+  const at: Holder = {x: 540 + e * (OGDEN_AT.x - 540), y: 1330 + e * (OGDEN_AT.y - 1330), s: 0.78 + e * (OGDEN_AT.s - 0.78)};
   return (
-    <CameraRig t={t} base={{x: 560, y: 900, z: 1.12}} drift={1.4}
-      moves={[{kind: 'whip', t: beat.start, from: [200, 900], to: [560, 900], dur: 0.24}, {kind: 'punch', t: w('nigel', beat.start), to: [600, 820], z: 1.26}]}>
-      <Front t={t} blown={1} gale={1} door={1} rush={900}>
+    <CameraRig t={t} base={{x: 600, y: 920, z: 1.1}} drift={1.4}
+      moves={[{kind: 'whip', t: beat.start, from: [240, 920], to: [600, 920], dur: 0.24}, {kind: 'punch', t: w('nigel', beat.start), to: [650, 940], z: 1.24}]}>
+      <Front t={t} blown={1} gale={1} door={1} rush={900} outside={<CapOut t={t} id="c16" />}>
         <FOFlying t={t} />
-        <Stick look={OGDEN} x={540 + e * 90} y={1150 + (1 - e) * 60} scale={0.8 + e * 0.2} t={t} seed={9} id="og16" noLegs snap
-          expressions={[[beat.start, 'shocked'], [beat.start + 0.6, 'determined']]} pose={k < 1 ? 'recoil' : 'reach'} lookX={0.6} lookY={-0.5} />
-        <CapLegs t={t} />
+        <BeltHolder t={t} look={OGDEN} at={at} grip={0.55 * e} part="body" seed={9} id="og16"
+          expressions={[[beat.start, 'shocked'], [beat.start + 0.6, 'determined']]} lookX={0.5} lookY={-0.5} />
       </Front>
     </CameraRig>
   );
 };
 
-/** b17 — "grabs the captain's belt." Both hands clamp on the frame "grabs" starts. */
+/** b17 — "grabs the captain's belt." Both fists clamp on the waistband the frame "grabs" starts (SNAP spring). */
 export const B17Grab: React.FC<BeatProps> = ({t, beat, w}) => {
   const g = w('grabs', beat.start);
-  const grip = t < g ? 0.6 : Math.min(1, 0.6 + 0.4 * snapK(t - g));
+  const grip = t < g ? 0.55 : Math.min(1.04, 0.55 + 0.45 * snapK(t - g));
   return (
-    <CameraRig t={t} base={{x: 700, y: 820, z: 1.25}} drift={1.6}
-      moves={[{kind: 'punch', t: g, to: [770, 760], z: 1.5}, {kind: 'shake', t: g, amp: 9, dur: 0.3}]}>
-      <Front t={t} blown={1} gale={1} rush={900}>
+    <CameraRig t={t} base={{x: 700, y: 1000, z: 1.22}} drift={1.6}
+      moves={[{kind: 'punch', t: g, to: [740, 1030], z: 1.42}, {kind: 'shake', t: g, amp: 9, dur: 0.3}]}>
+      <Front t={t} blown={1} gale={1} rush={900}
+        outside={<><CapOut t={t} id="c17" /><BeltHolder t={t} look={OGDEN} at={OGDEN_AT} grip={grip} part="fists" seed={9} id="og17f" /></>}>
         <FOFlying t={t} />
-        <Holder t={t} look={OGDEN} x={650} expr="determined" grip={grip} seed={9} id="og17" />
-        <CapLegs t={t} held={grip > 0.97 ? 1 : 0} />
+        <BeltHolder t={t} look={OGDEN} at={OGDEN_AT} grip={grip} expr="determined" part="body" seed={9} id="og17" />
       </Front>
     </CameraRig>
   );
 };
 
-/** b18 — "…when his arms start to freeze." Frost creeps over Ogden; breath steam; blue cold light; shivering. */
+/** b18 — "When Ogden starts to freeze…" frost creeps over his hair, brows and arms; breath steam; blue cold light. */
 export const B18Freeze: React.FC<BeatProps> = ({t, beat, w}) => {
   const f = w('freeze', beat.start);
   const cold = clamp((t - beat.start) / (f + 0.3 - beat.start), 0, 1);
   return (
-    <CameraRig t={t} base={{x: 660, y: 820, z: 1.3}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.3, z1: 1.45, to: [640, 760]}]}>
-      <Front t={t} blown={1} gale={1} rush={900}>
-        <Holder t={t} look={OGDEN} x={650} expr="worried" grip={1} seed={9} id="og18" light={0.45 * cold} shiver={cold} />
-        <CapLegs t={t} held={1} />
-        <Frost x={560} y={600} w={340} h={260} o={cold} seed={3} />
-        <Frost x={520} y={880} w={300} h={160} o={cold * 0.8} seed={8} />
-        <Breath t={t} x={655} y={760} o={0.4 + 0.6 * cold} />
+    <CameraRig t={t} base={{x: 680, y: 1000, z: 1.3}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.3, z1: 1.45, to: [680, 1010]}]}>
+      <Front t={t} blown={1} gale={1} rush={900}
+        outside={<>
+          <CapOut t={t} id="c18" />
+          <BeltHolder t={t} look={OGDEN} at={OGDEN_AT} grip={1} part="fists" seed={9} id="og18f" shiver={cold} white={cold} />
+          <Frost x={600} y={1110} w={210} h={110} o={cold * 0.9} seed={8} />
+        </>}>
+        <BeltHolder t={t} look={OGDEN} at={OGDEN_AT} grip={1} expr="worried" part="body" seed={9} id="og18" light={0.45 * cold} shiver={cold} />
+        <Frost x={572} y={860} w={200} h={130} o={cold} seed={3} />
+        <Breath t={t} x={672} y={1040} o={0.4 + 0.6 * cold} />
       </Front>
       <rect x={-200} y={-200} width={1500} height={2400} fill="#6FA8E8" opacity={0.18 * cold} style={{mixBlendMode: 'multiply'}} />
     </CameraRig>
   );
 };
 
-/** b19 — "Two crewmates take over." Heward wedges in to hold the belt, Rogers steadies Ogden aside. */
+/** b19 — "two crewmates take over." Ogden, frozen, is eased back; Heward takes his place on the belt; Rogers wedges in
+    on the right and grips the other end (AAIB: they took turns holding him). */
 export const B19TakeOver: React.FC<BeatProps> = ({t, beat, w}) => {
   const k = clamp((t - w('two', beat.start)) / 0.5, 0, 1);
   const e = 1 - Math.pow(1 - k, 3);
+  const he: Holder = {x: HEWARD_AT.x + (1 - e) * 70, y: HEWARD_AT.y, s: HEWARD_AT.s};
+  const ro: Holder = {x: ROGERS_AT.x + (1 - e) * 90, y: ROGERS_AT.y, s: ROGERS_AT.s};
   return (
-    <CameraRig t={t} base={{x: 560, y: 880, z: 1.12}} drift={1.4}
-      moves={[{kind: 'whip', t: beat.start, from: [900, 880], to: [560, 880], dur: 0.24}, {kind: 'push', t0: beat.start + 0.3, t1: beat.end, z0: 1.12, z1: 1.2}]}>
-      <Front t={t} blown={1} gale={1} door={1} rush={900}>
-        {/* Ogden, frosted and exhausted, steps BACK toward the door (smaller = further away) */}
-        <Stick look={OGDEN} x={650 - e * 170} y={1170 - e * 40} scale={1 - e * 0.16} t={t} seed={9} id="og19" noLegs snap
+    <CameraRig t={t} base={{x: 600, y: 940, z: 1.12}} drift={1.4}
+      moves={[{kind: 'whip', t: beat.start, from: [920, 940], to: [600, 940], dur: 0.24}, {kind: 'push', t0: beat.start + 0.3, t1: beat.end, z0: 1.12, z1: 1.2, to: [700, 1000]}]}>
+      <Front t={t} blown={1} gale={1} door={1} rush={900}
+        outside={<>
+          <CapOut t={t} id="c19" />
+          <BeltHolder t={t} look={HEWARD} at={he} grip={e} part="fists" seed={11} id="he19f" />
+          <BeltHolder t={t} look={ROGERS} at={ro} fists={ROGERS_FISTS} grip={e} part="fists" seed={13} id="ro19f" />
+        </>}>
+        {/* Ogden, frosted and exhausted, eased BACK toward the door (smaller = further away) */}
+        <Stick look={OGDEN} x={668 - e * 190} y={1400 - e * 60} scale={0.95 - e * 0.15} t={t} seed={9} id="og19" noLegs snap shadow={false}
           expression="tired" pose="relaxed" light={{color: '#8CC4FF', amount: 0.45}} lookX={0.5} />
-        {/* Heward takes the belt */}
-        <Holder t={t} look={HEWARD} x={650 + (1 - e) * 60} expr="determined" grip={e} seed={11} id="he19" />
-        <CapLegs t={t} held={e > 0.97 ? 1 : 0} />
-        {/* Rogers wedges in on the right and holds the legs */}
-        <Stick look={ROGERS} x={990 - e * 20} y={1230} scale={0.94} t={t} seed={13} id="ro19" noLegs snap expression="determined"
-          hands={{l: body([892, 1000], {x: 970, y: 1230, s: 0.94}), r: body([900, 1080], {x: 970, y: 1230, s: 0.94})}} handShape={{l: 'hold', r: 'hold'}} lookX={-0.6} lookY={-0.4} />
+        <BeltHolder t={t} look={HEWARD} at={he} grip={e} expr="determined" part="body" seed={11} id="he19" />
+        <BeltHolder t={t} look={ROGERS} at={ro} fists={ROGERS_FISTS} grip={e} expr="determined" part="body" seed={13} id="ro19" lookX={-0.5} lookY={-0.5} />
       </Front>
     </CameraRig>
   );
 };
 
-/** b21 — "They hold on anyway." Insert: white knuckles locked on the belt, frost, shaking — two pairs of hands. */
-export const B21Hold: React.FC<BeatProps> = ({t, beat, w}) => {
+/** b21 — "They hold on anyway." Insert from inside, over Heward's shoulder: his two fists hooked into the captain's
+    waistband at the bottom of the empty frame (knuckles toward us, fingers down BEHIND the belt, thumbs over the front),
+    the shirt above whipping up and out, frost on the knuckles, the whole grip shaking. Rig hands: dark mittens, at 4×. */
+export const B21HoldInsert: React.FC<BeatProps> = ({t, beat, w}) => {
   const h = w('hold', beat.start);
-  const tight = t < h ? 0.4 : Math.min(1, 0.4 + 0.6 * snapK(t - h));
+  const tight = t < h ? 0.3 : Math.min(1, 0.3 + 0.7 * snapK(t - h));
   const sh = Math.sin(t * 36) * 3;
-  return (
-    <CameraRig t={t} base={{x: 540, y: 900, z: 1.0}} drift={1.4} moves={[{kind: 'punch', t: h, to: [540, 860], z: 1.22}, {kind: 'shake', t: h, amp: 8, dur: 0.3}]}>
-      <rect x={-100} y={-100} width={1300} height={2200} fill="#3B4250" />
-      <Gale t={t} o={0.8} />
-      {/* his trouser waist + belt, huge, crossing the frame, tugged up-right by the wind */}
-      <g transform={`translate(${sh} ${-8 * Math.sin(t * 9)}) rotate(-8 540 860)`}>
-        <rect x={-100} y={640} width={1300} height={500} fill="#1E2640" stroke={INK} strokeWidth={8} />
-        <rect x={-100} y={560} width={1300} height={90} fill="#F4F6F8" stroke={INK} strokeWidth={8} />
-        <rect x={-100} y={700} width={1300} height={92} fill="#2B1E18" stroke={INK} strokeWidth={8} />
-        <rect x={470} y={690} width={140} height={112} rx={12} fill="#C9A227" stroke={INK} strokeWidth={7} />
-        <rect x={500} y={718} width={80} height={56} rx={6} fill="#2B1E18" />
+  const S = 4;
+  const fist = (x: number, y: number, rot: number, side: -1 | 1, key: string) => {
+    const sx = x + Math.sin(t * 33 + side) * 2;
+    return (
+      <g key={key} transform={`translate(${sx} ${y}) rotate(${rot})`}>
+        {/* forearm from the shoulder below frame */}
+        <path d={`M ${side * -60} 620 Q ${side * -30} 300 0 70`} stroke={LIMB} strokeWidth={13.5 * S} fill="none" strokeLinecap="round" />
+        {/* back of the fist: knuckles up, fingers hooked down behind the belt (the belt is redrawn over them) */}
+        <rect x={-62} y={-62} width={124} height={120} rx={44} fill={LIMB} stroke="#1A141E" strokeWidth={4} />
+        {[-39, -13, 13, 39].map((kx, j) => (
+          <g key={j}>
+            <ellipse cx={kx} cy={-54} rx={15} ry={12} fill="#4A3F52" />
+            <ellipse cx={kx} cy={-56} rx={8} ry={5} fill="#FFFFFF" opacity={0.7 * tight} />
+          </g>
+        ))}
+        <path d="M -40 -18 Q 0 -30 40 -18" stroke="#4A3F52" strokeWidth={5} fill="none" />
       </g>
-      {/* four hands: sleeves from the bottom, fists over the belt; knuckles whiten as they tighten */}
-      {[[220, 760, -10, '#1E2A4E'], [400, 780, 4, '#1E2A4E'], [700, 770, -6, '#F4F6F8'], [880, 750, 8, '#F4F6F8']].map(([x, y, r, sl], i) => (
-        <g key={i} transform={`translate(${(x as number) + Math.sin(t * 33 + i) * 2} ${y}) rotate(${r as number})`}>
-          <path d="M -50 40 L -70 1300 L 70 1300 L 50 40 Z" fill={sl as string} stroke={INK} strokeWidth={7} />
-          <rect x={-74} y={-60} width={148} height={120} rx={46} fill="#F0C7A6" stroke={INK} strokeWidth={7} />
-          {[-45, -15, 15, 45].map((kx, j) => <ellipse key={j} cx={kx} cy={-40} rx={15} ry={13} fill="#FFFFFF" opacity={0.85 * tight} />)}
-          <path d="M -60 -20 q 120 -10 120 0" stroke={INK} strokeWidth={4} fill="none" opacity={0.5} />
-        </g>
-      ))}
-      <Frost x={100} y={600} w={880} h={340} o={0.55} seed={11} />
+    );
+  };
+  const thumb = (x: number, y: number, side: -1 | 1, key: string) => (
+    <ellipse key={key} cx={x + side * 52 + Math.sin(t * 33 + side) * 2} cy={y + 62} rx={22} ry={34} fill={LIMB} stroke="#1A141E" strokeWidth={4} transform={`rotate(${side * -20} ${x + side * 52} ${y + 62})`} />
+  );
+  const BY = 900;
+  return (
+    <CameraRig t={t} base={{x: 540, y: 960, z: 1.0}} drift={1.4} moves={[{kind: 'punch', t: h, to: [540, 920], z: 1.2}, {kind: 'shake', t: h, amp: 8, dur: 0.3}]}>
+      <rect x={-200} y={-200} width={1500} height={2400} fill="#7FB0E0" />
+      <Gale t={t} o={0.9} />
+      <g transform={`translate(${sh} ${-6 * Math.sin(t * 9)})`}>
+        {/* his shirt going UP and OUT of the frame, flapping hard */}
+        <path d={`M 120 ${BY} L 160 -200 L 940 -200 L 960 ${BY} Z`} fill="#F4F6F8" stroke={INK} strokeWidth={8} />
+        {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${230 + i * 170} ${BY - 40} Q ${250 + i * 170 + Math.sin(t * 47 + i) * 26} ${BY - 360} ${220 + i * 170} -180`} stroke="#C9CED6" strokeWidth={9} fill="none" />)}
+        {[-1, 1].map((sg) => [0, 1, 2, 3].map((i) => {
+          const x = sg < 0 ? 128 : 952, y = BY - 120 - i * 230, d = (18 + 14 * Math.abs(Math.sin(t * 53 + i + sg))) * sg;
+          return <path key={`${sg}${i}`} d={`M ${x} ${y + 60} L ${x + d} ${y} L ${x} ${y - 60} Z`} fill="#F4F6F8" stroke={INK} strokeWidth={5} />;
+        }))}
+        {/* trousers below the belt, going down behind the glareshield */}
+        <rect x={100} y={BY + 60} width={880} height={300} fill="#1E2640" stroke={INK} strokeWidth={8} />
+        {/* the hands go in BETWEEN the trouser waist and the belt */}
+        {fist(360, BY - 10, -6, -1, 'f1')}
+        {fist(700, BY - 6, 5, 1, 'f2')}
+        <rect x={100} y={BY} width={880} height={84} fill="#2B1E18" stroke={INK} strokeWidth={8} />
+        <rect x={500} y={BY - 8} width={110} height={100} rx={12} fill="#C9A227" stroke={INK} strokeWidth={7} />
+        <rect x={526} y={BY + 18} width={58} height={48} rx={6} fill="#2B1E18" />
+        {thumb(360, BY - 10, 1, 't1')}
+        {thumb(700, BY - 6, -1, 't2')}
+      </g>
+      {/* the glareshield + frame edge (bottom) the waist rests on */}
+      <path d="M -200 1250 Q 540 1220 1280 1250 L 1280 2200 L -200 2200 Z" fill="#1A1D22" stroke={INK} strokeWidth={8} />
+      <path d="M -200 1250 Q 540 1220 1280 1250" stroke="#7E8692" strokeWidth={26} fill="none" />
+      <Frost x={240} y={780} w={600} h={160} o={0.6} seed={11} />
     </CameraRig>
   );
 };
 
-/** b22 — "Co-pilot Alastair Atchison flies on alone." He alone at the controls, the gale roaring through the hole beside
-    him, papers whipping past; push in to his face. */
+/** b22 — "Co-pilot Alastair Atchison flies on alone…" — the first officer alone at the controls, the gale roaring
+    through the hole beside him; the two stewards still on the belt; push to his face. */
 export const B22Alone: React.FC<BeatProps> = ({t, beat, w}) => (
-  <CameraRig t={t} base={{x: 460, y: 900, z: 1.15}} drift={1.6}
-    moves={[{kind: 'push', t0: beat.start, t1: w('alone', beat.start) + 0.1, z0: 1.15, z1: 1.42, to: [360, 840]}, {kind: 'shake', t: w('alone', beat.start), amp: 6, dur: 0.3}]}>
-    <Front t={t} blown={1} gale={1} rush={900}>
+  <CameraRig t={t} base={{x: 460, y: 920, z: 1.15}} drift={1.6}
+    moves={[{kind: 'push', t0: beat.start, t1: w('alone', beat.start) + 0.1, z0: 1.15, z1: 1.42, to: [360, 860]}, {kind: 'shake', t: w('alone', beat.start), amp: 6, dur: 0.3}]}>
+    <Front t={t} blown={1} gale={1} rush={900}
+      outside={<>
+        <CapOut t={t} id="c22" limp />
+        <BeltHolder t={t} look={HEWARD} at={HEWARD_AT} grip={1} part="fists" seed={11} id="he22f" />
+        <BeltHolder t={t} look={ROGERS} at={ROGERS_AT} fists={ROGERS_FISTS} grip={1} part="fists" seed={13} id="ro22f" />
+      </>}>
       <FOFlying t={t} />
-      <Holder t={t} look={HEWARD} x={650} expr="determined" grip={1} seed={11} id="he22" />
-      <CapLegs t={t} held={1} />
+      <BeltHolder t={t} look={HEWARD} at={HEWARD_AT} grip={1} expr="determined" part="body" seed={11} id="he22" />
+      <BeltHolder t={t} look={ROGERS} at={ROGERS_AT} fists={ROGERS_FISTS} grip={1} expr="determined" part="body" seed={13} id="ro22" lookX={-0.5} />
       {[0, 1].map((i) => <Paper key={i} t={t} t0={beat.start + 0.5 + i * 0.7} x={760} y={900 - i * 60} vx={-300 - i * 80} vy={-200} s={0.7} />)}
     </Front>
   </CameraRig>
 );
 
-/** b29 — "Within five months, he's back in the captain's seat." New windscreen, calm sky, the captain at work. */
+/** b29 — "…he's back in the captain's seat": a new pane, its full ring of bolts, calm morning sky, headsets on. */
 export const B29Back: React.FC<BeatProps> = ({t, beat}) => (
-  <CameraRig t={t} base={{x: 620, y: 880, z: 1.1}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.1, z1: 1.2, to: [700, 860]}]}>
-    <Front t={t} sun={0.9}>
+  <CameraRig t={t} base={{x: 620, y: 900, z: 1.1}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.1, z1: 1.2, to: [700, 880]}]}>
+    <Front t={t} sun={0.9} bolts={0.001}>
       <Pilot t={t} who="fo" expr="content" lookX={-0.1} seed={21} />
       <Pilot t={t} who="cap" expr="content" lookX={-0.1} />
     </Front>
   </CameraRig>
 );
 
-/** b30 — "…right next to his window." He glances at the pane beside him; push toward it; cut while still moving. */
+/** b30 — "…right next to the window." He turns his eyes to the pane beside him; a glint runs round its bolt ring on
+    "window"; push toward it; cut while still moving. */
 export const B30Window: React.FC<BeatProps> = ({t, beat, w}) => {
   const k = w('window', beat.start);
+  const gl = t < k - 0.1 ? 0.001 : clamp((t - k + 0.1) / 0.55, 0.001, 0.999);
   return (
-    <CameraRig t={t} base={{x: 700, y: 860, z: 1.2}} moves={[{kind: 'push', t0: beat.start, t1: beat.end + 0.5, z0: 1.2, z1: 1.55, to: [820, 780]}]}>
-      <Front t={t} sun={0.9}>
+    <CameraRig t={t} base={{x: 700, y: 880, z: 1.2}} moves={[{kind: 'push', t0: beat.start, t1: beat.end + 0.5, z0: 1.2, z1: 1.55, to: [800, 820]}]}>
+      <Front t={t} sun={0.9} bolts={gl}>
         <Pilot t={t} who="fo" expr="content" seed={21} />
         <Pilot t={t} who="cap" expressions={[[beat.start, 'content'], [k - 0.15, 'skeptical']]} lookX={0.95} lookY={-0.15} />
       </Front>
@@ -397,3 +671,26 @@ export const B30Window: React.FC<BeatProps> = ({t, beat, w}) => {
 };
 
 export {WIN};
+
+/** b21 (v3) — "They hold on anyway." Front view, pushed in so the frame holds BOTH his head (limp, out in the gale)
+    and the four white-knuckled fists on his belt; frost on the knuckles. (A side cutaway was tried and rejected: at the
+    rig's head size the cockpit became a cramped slot — see LESSONS.md.) */
+export const B21Hold: React.FC<BeatProps> = ({t, beat, w}) => {
+  const h = w('hold', beat.start);
+  const tight = t < h ? 0.3 : Math.min(1, 0.3 + 0.7 * snapK(t - h));
+  return (
+    <CameraRig t={t} base={{x: 800, y: 1010, z: 1.3}} drift={1.4} moves={[{kind: 'punch', t: h, to: [800, 1020], z: 1.42}, {kind: 'shake', t: h, amp: 8, dur: 0.3}]}>
+      <Front t={t} blown={1} gale={1} rush={900}
+        outside={<>
+          <CapOut t={t} id="c21" limp />
+          <BeltHolder t={t} look={HEWARD} at={HEWARD_AT} grip={1} part="fists" seed={11} id="he21f" white={tight} shiver={0.5} />
+          <BeltHolder t={t} look={ROGERS} at={ROGERS_AT} fists={ROGERS_FISTS} grip={1} part="fists" seed={13} id="ro21f" white={tight} shiver={0.5} />
+          <Frost x={700} y={1150} w={220} h={80} o={0.6} seed={5} />
+        </>}>
+        <BeltHolder t={t} look={HEWARD} at={HEWARD_AT} grip={1} expr="determined" part="body" seed={11} id="he21" shiver={0.5} />
+        <BeltHolder t={t} look={ROGERS} at={ROGERS_AT} fists={ROGERS_FISTS} grip={1} expr="determined" part="body" seed={13} id="ro21" lookX={-0.5} shiver={0.5} />
+        <Breath t={t} x={672} y={1040} o={0.7} />
+      </Front>
+    </CameraRig>
+  );
+};
