@@ -31,7 +31,8 @@ export type Expr =
 export type HandShape = 'fist' | 'open' | 'point' | 'thumb' | 'hold';
 export type HairStyle = 'none' | 'tufts' | 'puff' | 'bob' | 'short' | 'spiky' | 'combover' | 'bun' | 'curly' | 'long';
 export type HatStyle = 'none' | 'cap' | 'beanie' | 'tricorn' | 'bowler' | 'chef' | 'crown' | 'hardhat' | 'bandana'
-  | 'fedora' | 'garrison' | 'officer'; // 1940s: felt fedora, Army side/overseas cap, Navy officer's peaked cap
+  | 'fedora' | 'garrison' | 'officer' // 1940s: felt fedora, Army side/overseas cap, Navy officer's peaked cap
+  | 'surgical'; // a cloth surgeon's cap
 export type TopStyle = 'tee' | 'cardigan' | 'polo' | 'hoodie' | 'suit' | 'coat' | 'dress' | 'apron' | 'stripes' | 'vest';
 export type Pt = [number, number];
 
@@ -60,6 +61,7 @@ export type Look = {
   necklace?: string;
   headMirror?: boolean; // a doctor's/dentist's head mirror on a band across the forehead
   tie?: string; // bow tie / necktie colour on suit/vest
+  mask?: string; // surgical mask colour (covers nose + mouth, ties go back to the ears)
 };
 
 type ExprP = {
@@ -432,6 +434,15 @@ function Hat({style, color, accent}: {style: HatStyle; color: string; accent?: s
           <rect x={-86} y={-100} width={172} height={36} rx={10} fill={color} stroke={INK} strokeWidth={5} />
           <path d="M -88 -66 Q 0 -54 88 -66 Q 70 -36 0 -38 Q -70 -36 -88 -66 Z" fill="#1A1A22" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
           <path d="M -12 -94 L 0 -82 L 12 -94 L 6 -72 L -6 -72 Z" fill="#E3B33C" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+        </g>
+      );
+    case 'surgical':
+      return (
+        <g>
+          <path d="M -100 -46 Q -108 -142 0 -146 Q 108 -142 100 -46 Q 50 -60 0 -60 Q -50 -60 -100 -46 Z" {...st} />
+          <path d="M -98 -50 Q 0 -70 98 -50" stroke={dk} strokeWidth={5} fill="none" />
+          <path d="M -40 -136 Q -20 -96 -30 -64 M 30 -138 Q 40 -100 28 -64" stroke={dk} strokeWidth={3.5} fill="none" opacity={0.55} />
+          <path d="M -70 -118 Q -62 -98 -60 -80" stroke={hi} strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.5} />
         </g>
       );
     case 'hardhat':
@@ -817,6 +828,13 @@ export const Stick: React.FC<StickProps> = (p) => {
             : L.mustache.style === 'handlebar'
               ? <path d={`M ${fx} 36 Q ${fx - 26} 28 ${fx - 36} 40 Q ${fx - 46} 30 ${fx - 40} 24 Q ${fx - 50} 26 ${fx - 48} 40 Q ${fx - 30} 50 ${fx} 42 Q ${fx + 30} 50 ${fx + 48} 40 Q ${fx + 50} 26 ${fx + 40} 24 Q ${fx + 46} 30 ${fx + 36} 40 Q ${fx + 26} 28 ${fx} 36 Z`} fill={L.mustache.color} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
               : <path d={`M ${fx - 22} 38 Q ${fx} 32 ${fx + 22} 38`} stroke={L.mustache.color} strokeWidth={6} fill="none" strokeLinecap="round" />
+        )}
+        {L.mask && (
+          <g>
+            <path d={`M ${fx - 66} 14 L -104 -2 M ${fx + 66} 14 L 104 -2 M ${fx - 64} 62 L -100 52 M ${fx + 64} 62 L 100 52`} stroke={shade(L.mask, -0.3)} strokeWidth={4} />
+            <path d={`M ${fx - 68} 10 Q ${fx} 0 ${fx + 68} 10 L ${fx + 62} 66 Q ${fx} 92 ${fx - 62} 66 Z`} fill={L.mask} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+            <path d={`M ${fx - 58} 30 Q ${fx} 22 ${fx + 58} 30 M ${fx - 56} 48 Q ${fx} 42 ${fx + 56} 48`} stroke={shade(L.mask, -0.18)} strokeWidth={3.5} fill="none" />
+          </g>
         )}
         {L.glasses && (
           <g>

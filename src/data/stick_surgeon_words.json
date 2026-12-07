@@ -1,0 +1,772 @@
+[
+ {
+  "word": "The",
+  "start": 0.12,
+  "end": 0.24
+ },
+ {
+  "word": "only",
+  "start": 0.32,
+  "end": 0.54
+ },
+ {
+  "word": "surgeon",
+  "start": 0.66,
+  "end": 0.98
+ },
+ {
+  "word": "on",
+  "start": 1.02,
+  "end": 1.1
+ },
+ {
+  "word": "this",
+  "start": 1.14,
+  "end": 1.3
+ },
+ {
+  "word": "warship",
+  "start": 1.36,
+  "end": 1.8
+ },
+ {
+  "word": "has",
+  "start": 1.86,
+  "end": 2.04
+ },
+ {
+  "word": "never",
+  "start": 2.22,
+  "end": 2.48
+ },
+ {
+  "word": "been",
+  "start": 2.52,
+  "end": 2.66
+ },
+ {
+  "word": "to",
+  "start": 2.72,
+  "end": 2.78
+ },
+ {
+  "word": "medical",
+  "start": 2.84,
+  "end": 3.14
+ },
+ {
+  "word": "school,",
+  "start": 3.24,
+  "end": 3.52
+ },
+ {
+  "word": "and",
+  "start": 3.88,
+  "end": 3.96
+ },
+ {
+  "word": "the",
+  "start": 4.0,
+  "end": 4.08
+ },
+ {
+  "word": "wounded",
+  "start": 4.14,
+  "end": 4.54
+ },
+ {
+  "word": "are",
+  "start": 4.6,
+  "end": 4.78
+ },
+ {
+  "word": "already",
+  "start": 4.88,
+  "end": 5.28
+ },
+ {
+  "word": "coming",
+  "start": 5.34,
+  "end": 5.56
+ },
+ {
+  "word": "aboard.",
+  "start": 5.62,
+  "end": 6.0
+ },
+ {
+  "word": "Months",
+  "start": 6.36,
+  "end": 6.6
+ },
+ {
+  "word": "earlier,",
+  "start": 6.66,
+  "end": 7.04
+ },
+ {
+  "word": "a",
+  "start": 7.28,
+  "end": 7.36
+ },
+ {
+  "word": "serial",
+  "start": 7.46,
+  "end": 7.78
+ },
+ {
+  "word": "impostor",
+  "start": 7.82,
+  "end": 8.36
+ },
+ {
+  "word": "named",
+  "start": 8.42,
+  "end": 8.68
+ },
+ {
+  "word": "Fred",
+  "start": 8.74,
+  "end": 8.94
+ },
+ {
+  "word": "Demara",
+  "start": 8.98,
+  "end": 9.44
+ },
+ {
+  "word": "meets",
+  "start": 9.56,
+  "end": 9.72
+ },
+ {
+  "word": "a",
+  "start": 9.78,
+  "end": 9.88
+ },
+ {
+  "word": "real",
+  "start": 9.96,
+  "end": 10.16
+ },
+ {
+  "word": "doctor,",
+  "start": 10.22,
+  "end": 10.58
+ },
+ {
+  "word": "Joseph",
+  "start": 10.9,
+  "end": 11.24
+ },
+ {
+  "word": "Cyr.",
+  "start": 11.32,
+  "end": 11.58
+ },
+ {
+  "word": "He",
+  "start": 11.94,
+  "end": 12.04
+ },
+ {
+  "word": "borrows",
+  "start": 12.12,
+  "end": 12.42
+ },
+ {
+  "word": "the",
+  "start": 12.46,
+  "end": 12.54
+ },
+ {
+  "word": "doctor's",
+  "start": 12.58,
+  "end": 12.98
+ },
+ {
+  "word": "name",
+  "start": 13.04,
+  "end": 13.62
+ },
+ {
+  "word": "and",
+  "start": 13.74,
+  "end": 13.94
+ },
+ {
+  "word": "his",
+  "start": 13.98,
+  "end": 14.12
+ },
+ {
+  "word": "papers.",
+  "start": 14.2,
+  "end": 14.7
+ },
+ {
+  "word": "It",
+  "start": 15.06,
+  "end": 15.1
+ },
+ {
+  "word": "is",
+  "start": 15.16,
+  "end": 15.26
+ },
+ {
+  "word": "1951.",
+  "start": 15.32,
+  "end": 16.36
+ },
+ {
+  "word": "There",
+  "start": 16.72,
+  "end": 16.82
+ },
+ {
+  "word": "is",
+  "start": 16.84,
+  "end": 16.92
+ },
+ {
+  "word": "a",
+  "start": 16.98,
+  "end": 17.04
+ },
+ {
+  "word": "war",
+  "start": 17.12,
+  "end": 17.3
+ },
+ {
+  "word": "in",
+  "start": 17.36,
+  "end": 17.46
+ },
+ {
+  "word": "Korea,",
+  "start": 17.52,
+  "end": 17.94
+ },
+ {
+  "word": "and",
+  "start": 18.16,
+  "end": 18.24
+ },
+ {
+  "word": "the",
+  "start": 18.28,
+  "end": 18.36
+ },
+ {
+  "word": "Navy",
+  "start": 18.44,
+  "end": 18.76
+ },
+ {
+  "word": "needs",
+  "start": 18.8,
+  "end": 19.04
+ },
+ {
+  "word": "doctors.",
+  "start": 19.1,
+  "end": 19.62
+ },
+ {
+  "word": "So,",
+  "start": 19.98,
+  "end": 20.14
+ },
+ {
+  "word": "Dr.",
+  "start": 20.36,
+  "end": 20.66
+ },
+ {
+  "word": "Cyr",
+  "start": 20.78,
+  "end": 21.02
+ },
+ {
+  "word": "joins",
+  "start": 21.12,
+  "end": 21.38
+ },
+ {
+  "word": "the",
+  "start": 21.44,
+  "end": 21.52
+ },
+ {
+  "word": "Royal",
+  "start": 21.6,
+  "end": 21.82
+ },
+ {
+  "word": "Canadian",
+  "start": 21.9,
+  "end": 22.32
+ },
+ {
+  "word": "Navy",
+  "start": 22.4,
+  "end": 22.86
+ },
+ {
+  "word": "on",
+  "start": 22.94,
+  "end": 23.0
+ },
+ {
+  "word": "a",
+  "start": 23.06,
+  "end": 23.1
+ },
+ {
+  "word": "destroyer",
+  "start": 23.14,
+  "end": 23.7
+ },
+ {
+  "word": "called",
+  "start": 23.76,
+  "end": 23.92
+ },
+ {
+  "word": "the",
+  "start": 23.96,
+  "end": 24.02
+ },
+ {
+  "word": "Cayuga.",
+  "start": 24.1,
+  "end": 24.58
+ },
+ {
+  "word": "His",
+  "start": 24.94,
+  "end": 25.08
+ },
+ {
+  "word": "first",
+  "start": 25.16,
+  "end": 25.36
+ },
+ {
+  "word": "patient",
+  "start": 25.42,
+  "end": 25.86
+ },
+ {
+  "word": "is",
+  "start": 25.94,
+  "end": 26.02
+ },
+ {
+  "word": "the",
+  "start": 26.06,
+  "end": 26.12
+ },
+ {
+  "word": "captain,",
+  "start": 26.2,
+  "end": 26.62
+ },
+ {
+  "word": "an",
+  "start": 26.98,
+  "end": 27.04
+ },
+ {
+  "word": "infected",
+  "start": 27.1,
+  "end": 27.64
+ },
+ {
+  "word": "tooth.",
+  "start": 27.74,
+  "end": 28.1
+ },
+ {
+  "word": "He",
+  "start": 28.46,
+  "end": 28.56
+ },
+ {
+  "word": "pulls",
+  "start": 28.64,
+  "end": 28.82
+ },
+ {
+  "word": "it",
+  "start": 28.86,
+  "end": 28.94
+ },
+ {
+  "word": "out.",
+  "start": 29.02,
+  "end": 29.2
+ },
+ {
+  "word": "Ambitious.",
+  "start": 29.56,
+  "end": 30.24
+ },
+ {
+  "word": "The",
+  "start": 30.6,
+  "end": 30.7
+ },
+ {
+  "word": "ship",
+  "start": 30.76,
+  "end": 31.019
+ },
+ {
+  "word": "sails",
+  "start": 31.12,
+  "end": 31.379
+ },
+ {
+  "word": "to",
+  "start": 31.42,
+  "end": 31.52
+ },
+ {
+  "word": "Korea.",
+  "start": 31.58,
+  "end": 31.98
+ },
+ {
+  "word": "Wounded",
+  "start": 32.34,
+  "end": 32.64
+ },
+ {
+  "word": "South",
+  "start": 32.72,
+  "end": 32.92
+ },
+ {
+  "word": "Korean",
+  "start": 32.98,
+  "end": 33.28
+ },
+ {
+  "word": "soldiers",
+  "start": 33.36,
+  "end": 33.76
+ },
+ {
+  "word": "are",
+  "start": 33.78,
+  "end": 33.88
+ },
+ {
+  "word": "brought",
+  "start": 33.9,
+  "end": 34.06
+ },
+ {
+  "word": "aboard.",
+  "start": 34.12,
+  "end": 34.5
+ },
+ {
+  "word": "The",
+  "start": 34.86,
+  "end": 34.94
+ },
+ {
+  "word": "story",
+  "start": 35.02,
+  "end": 35.28
+ },
+ {
+  "word": "goes,",
+  "start": 35.34,
+  "end": 35.74
+ },
+ {
+  "word": "he",
+  "start": 35.98,
+  "end": 36.12
+ },
+ {
+  "word": "speed-reads",
+  "start": 36.3,
+  "end": 36.8
+ },
+ {
+  "word": "a",
+  "start": 36.86,
+  "end": 36.9
+ },
+ {
+  "word": "surgery",
+  "start": 36.98,
+  "end": 37.32
+ },
+ {
+  "word": "textbook,",
+  "start": 37.38,
+  "end": 37.86
+ },
+ {
+  "word": "then",
+  "start": 38.22,
+  "end": 38.52
+ },
+ {
+  "word": "he",
+  "start": 38.62,
+  "end": 38.72
+ },
+ {
+  "word": "operates.",
+  "start": 38.84,
+  "end": 39.36
+ },
+ {
+  "word": "One",
+  "start": 39.72,
+  "end": 39.84
+ },
+ {
+  "word": "man",
+  "start": 39.9,
+  "end": 40.12
+ },
+ {
+  "word": "has",
+  "start": 40.16,
+  "end": 40.28
+ },
+ {
+  "word": "a",
+  "start": 40.34,
+  "end": 40.42
+ },
+ {
+  "word": "bullet",
+  "start": 40.48,
+  "end": 40.74
+ },
+ {
+  "word": "near",
+  "start": 40.78,
+  "end": 40.9
+ },
+ {
+  "word": "his",
+  "start": 40.94,
+  "end": 41.06
+ },
+ {
+  "word": "heart.",
+  "start": 41.12,
+  "end": 41.4
+ },
+ {
+  "word": "It",
+  "start": 41.76,
+  "end": 41.84
+ },
+ {
+  "word": "comes",
+  "start": 41.9,
+  "end": 42.12
+ },
+ {
+  "word": "out.",
+  "start": 42.22,
+  "end": 42.38
+ },
+ {
+  "word": "The",
+  "start": 42.74,
+  "end": 42.86
+ },
+ {
+  "word": "Navy",
+  "start": 42.94,
+  "end": 43.3
+ },
+ {
+  "word": "is",
+  "start": 43.38,
+  "end": 43.5
+ },
+ {
+  "word": "delighted,",
+  "start": 43.54,
+  "end": 44.12
+ },
+ {
+  "word": "so",
+  "start": 44.48,
+  "end": 44.58
+ },
+ {
+  "word": "it",
+  "start": 44.62,
+  "end": 44.68
+ },
+ {
+  "word": "tells",
+  "start": 44.72,
+  "end": 44.92
+ },
+ {
+  "word": "the",
+  "start": 44.96,
+  "end": 45.04
+ },
+ {
+  "word": "newspapers.",
+  "start": 45.08,
+  "end": 45.72
+ },
+ {
+  "word": "Less",
+  "start": 46.4,
+  "end": 46.6
+ },
+ {
+  "word": "ideal.",
+  "start": 46.7,
+  "end": 47.06
+ },
+ {
+  "word": "In",
+  "start": 47.42,
+  "end": 47.48
+ },
+ {
+  "word": "New",
+  "start": 47.5,
+  "end": 47.62
+ },
+ {
+  "word": "Brunswick,",
+  "start": 47.66,
+  "end": 48.16
+ },
+ {
+  "word": "a",
+  "start": 48.38,
+  "end": 48.44
+ },
+ {
+  "word": "mother",
+  "start": 48.5,
+  "end": 48.76
+ },
+ {
+  "word": "reads",
+  "start": 48.8,
+  "end": 49.02
+ },
+ {
+  "word": "the",
+  "start": 49.06,
+  "end": 49.14
+ },
+ {
+  "word": "story.",
+  "start": 49.2,
+  "end": 49.54
+ },
+ {
+  "word": "Her",
+  "start": 49.9,
+  "end": 50.04
+ },
+ {
+  "word": "son,",
+  "start": 50.12,
+  "end": 50.4
+ },
+ {
+  "word": "the",
+  "start": 50.64,
+  "end": 50.76
+ },
+ {
+  "word": "real",
+  "start": 50.82,
+  "end": 51.04
+ },
+ {
+  "word": "Dr.",
+  "start": 51.08,
+  "end": 51.2
+ },
+ {
+  "word": "Joseph",
+  "start": 51.44,
+  "end": 51.76
+ },
+ {
+  "word": "Cyr,",
+  "start": 51.82,
+  "end": 52.06
+ },
+ {
+  "word": "is",
+  "start": 52.26,
+  "end": 52.34
+ },
+ {
+  "word": "at",
+  "start": 52.38,
+  "end": 52.48
+ },
+ {
+  "word": "home,",
+  "start": 52.52,
+  "end": 52.76
+ },
+ {
+  "word": "so",
+  "start": 53.12,
+  "end": 53.24
+ },
+ {
+  "word": "she",
+  "start": 53.32,
+  "end": 53.48
+ },
+ {
+  "word": "knows",
+  "start": 53.52,
+  "end": 53.72
+ },
+ {
+  "word": "something",
+  "start": 53.78,
+  "end": 54.14
+ },
+ {
+  "word": "the",
+  "start": 54.2,
+  "end": 54.32
+ },
+ {
+  "word": "whole",
+  "start": 54.42,
+  "end": 54.68
+ },
+ {
+  "word": "ship",
+  "start": 54.78,
+  "end": 55.04
+ },
+ {
+  "word": "doesn't.",
+  "start": 55.12,
+  "end": 55.5
+ }
+]

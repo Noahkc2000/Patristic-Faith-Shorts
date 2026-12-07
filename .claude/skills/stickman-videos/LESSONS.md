@@ -78,3 +78,28 @@
   Clock tick every 0.5 s) → voice 2:1 + de-ess, effects +4 dB, HPF 130, side-chain ducked under the voice → +12.4 dB into
   a 0.78 limiter = −14.1 LUFS, peak −4.5 dB. fx.wav is built from library sounds: git-ignored, rebuild with the script.
 - Sets stay clean 2D vector (no CC0 3D model fitted the base/lab/fridge, and one style reads better than mixed).
+
+## "The navy surgeon who never went to medical school" (2026-12-07, owner's PVC voice, 55.9 s)
+- Owner brief: "try your hardest… double check all of the small details so nothing is out of place… no stops."
+  What the two still audits + the 2 fps contact sheet caught (and the fix):
+  - PAPERS HELD IN FRONT OF THE BODY (newspaper): the IK arms bow round the paper. Draw the full Stick with `handOff`,
+    then the paper, then `GripHands` (mittens on the paper's edges) so the arms sit BEHIND the sheet.
+  - CAPTIONS (y ≈ 1200–1300 on screen) cover more than main faces: a stretcher patient's face, a mother's chin, the
+    sailors carrying stretchers. Work out the world y of every face/prop for each camera key
+    (`screenY = (wy − cy)·z + 960`) and move the people or the set, not just the camera (the camera clamp
+    `cy ≤ 1920 − 960/z` often stops it). Stretcher teams walk at the BACK of the deck so the stretcher is above the band.
+  - White captions over a pale grey hull are hard to read (and qa_retention R7 misses them): raise the set so the
+    caption lands on a dark ground (sea, floor).
+  - HUD vs scenery: the Clock card (top-left, screen x < 312, y < 396) must not cut a poster's title; scale/move the
+    poster per shot (`RecruitOffice posterX/posterS/windowX`).
+  - TOP-DOWN PROPS must read at phone size: an ink bottle seen from above looked like a camera icon / a frying pan →
+    use an object with a clear silhouette (a fountain pen).
+  - Map labels near the edge get cut by the camera's final framing (CHINA, ASIA): check the LAST camera key.
+  - Characters standing in a doorway at the frame edge: keep the whole body in frame (move the camera, not the door).
+  - TRUTH: no invented headline or masthead on a newspaper prop — generic "NEWS" + unreadable bars; a real caption
+    line only when it is sourced ("SURG.-LT. JOSEPH CYR").
+- AUDIO: `tools/sfx_stick_surgeon.py` (ventilation hum on board / soft air on land as room tone, lamp click on frame 3,
+  sea + wind on deck, tooth = fudge pop, bullet = cup on metal tray, true silence drop) → `tools/master_stick.sh`
+  (the reusable master: voice apad so the picture's 0.4 s tail is never cut by `-shortest`; two-pass gain to −14 LUFS).
+  Result −14.0 LUFS, peak −1.6 dB. Retention 89/100; R2 frame-1 contrast 0.18 (pale sick bay) — a darker room at
+  frame 1 would lift it next time.
