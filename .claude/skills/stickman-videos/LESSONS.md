@@ -136,3 +136,25 @@
 - The web-search tool can't see YouTube; saturation is judged by proxies (films, listicles, curiosity sites) + the
   owner's 10-second Shorts search before a script.
 - List 2 = 061–100 in INDEX.md with Fresh labels and watch-outs.
+
+## 2026-12-07 — 044 The War Over One Pig (made with no stops; owner: "work extremely hard… double checks on small details")
+- Clock = an ARMS COUNTER card (OVER: 1 PIG · MEN · WARSHIPS · SHOTS) that only climbs, then the final count = frame 1
+  (Clock-wrap loop). Rows that don't exist yet stay hidden (SHOTS appears on "One shot"); zero turns gold at the end.
+- Slip-ups caught in the still audit (check these every video):
+  · Marchers who start off-frame ("march = 1220 − k·150") are never seen in a 1.4 s shot — put a crowd ON screen from the
+    first frame and let it move; add a smaller second file further back to sell a number like 64.
+  · Toasting cups placed by eye floated at head height — compute the hand target from the shoulder (≈ 55·s out,
+    332·s up from the feet) and keep props at chest height within ~150·s reach; they must actually touch on the clink.
+  · A plate's floor anchor can sit on the edge of furniture (the parlour `byWindow` anchor is on the tea table's back
+    edge) — look at the anchor on the plate and stand the character on clear floor, scaled to the new depth.
+  · A pointing arm must point AT the thing (Douglas pointed at a chair, not the ship in the window) → new `pointUpL` pose.
+  · Big labels (a year box, line labels, camp labels) pile up on maps after the camera punches in: check every map
+    frame at the END zoom; hide labels the line doesn't need, keep 30 px inside the frame edges.
+  · A raised "1872" label clipped the Kaiser's helmet spike — leave ~40 px between labels and hat tops.
+- Rig additions: hats `kepi` / `tophat` / `slouch` / `pickelhaube` / `shako` (head-local, brim ≈ y −60); pose `pointUpL`.
+- Sounds the libraries lack are made once with ElevenLabs (`tools/make_stick_pig_sfx.py` → assets/sfx/pig, git-ignored):
+  pig grunt/snort (never a squeal), one muzzle-loader shot, cannon wheels, tin-cup clink, quill, ship creak, coins on a pan.
+- Score A/B: ElevenLabs Music ignores "stop for one second" and may leave a 15 s hole of silence — always scan a score's
+  RMS every 0.5 s before using it; pick a continuous one and let `SCORE_MUTE` make the silence drop. `make_stick_score.py`
+  now takes `--after` (custom colour after the twist, e.g. a comic release) and `--first` (keep earlier variants).
+- Blender: an interrupted batch resumes with `--skip-existing` (set kit), and `--only` now takes a comma list.

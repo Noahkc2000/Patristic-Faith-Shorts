@@ -26,6 +26,8 @@ ap.add_argument('--twist', help='phrase where the score turns (default ~60 %%)')
 ap.add_argument('--drop', help='phrase where the score falls silent for ~1.2 s')
 ap.add_argument('--mood', default='curious', choices=['curious', 'tense', 'warm'])
 ap.add_argument('--variants', type=int, default=2)
+ap.add_argument('--after', help='custom colour for the part after the twist (e.g. a comic release instead of darker)')
+ap.add_argument('--first', type=int, default=1, help='number of the first variant file (keeps earlier variants)')
 a = ap.parse_args()
 
 W = json.load(open(f'src/data/{a.name}_words.json'))
@@ -55,14 +57,14 @@ parts = [f"Quiet minimalist underscore for a {length:.0f}-second narrated true-s
          f"hi-hat), a soft round bass. 0-{twist:.0f} s: {colour[0]}, {colour[1]}. "]
 if drop is not None:
     parts.append(f"At {drop:.1f} s the music stops completely for about one second of total silence, then resumes quietly. ")
-parts.append(f"{twist:.0f}-{length:.0f} s: {colour[2]}, still moving forward, UNRESOLVED: no final cadence, no slowing down, "
+parts.append(f"{twist:.0f}-{length:.0f} s: {a.after or colour[2]}, still moving forward, UNRESOLVED: no final cadence, no slowing down, "
              "no fade-out, the last bar stops mid-phrase in the same key and texture as the opening so it loops back to the "
              "start. Sparse, understated, no vocals, no drums kit, no risers, no trailer hits, no big swells.")
 prompt = ''.join(parts)
 print(prompt)
 out = Path('public/sfx_lib/scores')
 out.mkdir(parents=True, exist_ok=True)
-for v in range(1, a.variants + 1):
+for v in range(a.first, a.first + a.variants):
     f = out / f'{a.name}_score_v{v}.mp3'
     r = subprocess.run(['curl', '-sS', '--max-time', '400', '-X', 'POST',
                         'https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192',

@@ -4,7 +4,7 @@ Style: `original-shorts-storyteller` ("Calm Voice, Loud Picture") · Channel: St
 **Rule: check this list before any new story — never repeat a story, a person, or the same angle on the same event.**
 Files are built by `_build_batch<N>.py` + the shared template `_builder.py` (edit the story data and re-run, so every file keeps the same layout).
 
-Status key: ✅ script written + fact-checked · 📝 concept (facts are checked again in full when the script is written; any
+Status key: ✅ script written + fact-checked · 🎬 made into a video · 📝 concept (facts are checked again in full when the script is written; any
 claim that fails is softened or the story is swapped and logged here).
 
 Banned clichés (never use): Great Emu War, Titanic, Trojan Horse, Einstein failing maths, Napoleon's height, Mary Celeste,
@@ -99,7 +99,7 @@ Each batch = one story from every category. Batch 1 = 001–010 · Batch 2 = 011
 | 041 | 1 Inventions & Mistakes | Roy Plunkett's "empty" gas cylinder → Teflon (DuPont, 1938) | The Tank Full of Nothing — "The gas tank weighs full. Nothing comes out. So he saws it open." | 💡 |
 | 042 | 1 Inventions & Mistakes | Fielding & Chavannes' textured wallpaper → Bubble Wrap (New Jersey, 1957–60) | Bubble Wrap Was Wallpaper — "Two engineers seal two shower curtains together. They are inventing wallpaper." | 💡 |
 | 043 | 2 War & Deception | Juan Pujol García "Garbo", 27 invented sub-agents (WWII) | The Spy With 27 Fake Spies — "He invents 27 spies. Germany pays their wages. Then gives him a medal." | 💡 |
-| 044 | 2 War & Deception | The Pig War, San Juan Island (1859–72) | The War Over One Pig — "A farmer shoots a pig. Two empires send warships." | 💡 |
+| 044 | 2 War & Deception | The Pig War, San Juan Island (1859–72) | The War Over One Pig — "A farmer shoots a pig. Two empires send warships." | 🎬 made 2026-12-07 (script: 044_war_over_one_pig.md) |
 | 045 | 3 Accidents & Near-Misses | Ann Hodges hit by a meteorite; landlady claims it (Sylacauga, Alabama, 1954) | The Meteorite and the Landlady — "A rock from space hits her on the sofa. Then the landlady wants it." | 💡 |
 | 046 | 3 Accidents & Near-Misses | Larry Walters' lawn-chair balloon flight into LAX airspace (1982) | The Lawn Chair at 16,000 Feet — "He ties weather balloons to a lawn chair. Airline pilots report him." | 💡 |
 | 047 | 4 Deep Sea & Maritime | The Friendly Floatees: 28,800 bath toys lost in the North Pacific (1992) | 28,800 Bath Toys Lost at Sea — "A storm drops 28,800 bath toys into the Pacific. Scientists are thrilled." | 💡 |

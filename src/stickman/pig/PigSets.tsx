@@ -193,8 +193,8 @@ export const IslandMap: React.FC<MapState> = ({t, haro, rosario, both, flags, ca
           <text x={96} y={760} textAnchor="middle" fontSize={34} letterSpacing={3} transform="rotate(-80 96 760)">VANCOUVER ISLAND</text>
           <text x={1010} y={640} textAnchor="middle" fontSize={30} letterSpacing={3} transform="rotate(84 1010 640)">WASHINGTON TERRITORY</text>
           <circle cx={292} cy={1040} r={10} fill="#C8302A" stroke={INK} strokeWidth={3} />
-          <text x={250} y={1086} textAnchor="middle" fontSize={26} letterSpacing={2}>VICTORIA</text>
-          <text x={545} y={1140} textAnchor="middle" fontSize={27} letterSpacing={2} fill="#241A28">SAN JUAN ISLAND</text>
+          <text x={300} y={1086} textAnchor="middle" fontSize={26} letterSpacing={2}>VICTORIA</text>
+          {camps <= 0 && <text x={545} y={1140} textAnchor="middle" fontSize={27} letterSpacing={2} fill="#241A28">SAN JUAN ISLAND</text>}
         </g>
       )}
       {labels && rosario > 0.5 && <g opacity={(rosario - 0.5) * 2 * (1 - award)}><rect x={566} y={494} width={224} height={52} rx={10} fill="#C8302A" stroke={INK} strokeWidth={3} /><text x={678} y={530} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={24} letterSpacing={1.5} fill="#FFFFFF">BRITAIN'S LINE</text></g>}
@@ -216,7 +216,7 @@ export const IslandMap: React.FC<MapState> = ({t, haro, rosario, both, flags, ca
           <g transform={`translate(468 800) scale(${0.32 * easeOut(camps)})`}><Tent x={0} y={0} t={t} seed={2} /></g>
           <g transform={`translate(612 1050) scale(${0.32 * easeOut(camps)})`}><Tent x={0} y={0} t={t} seed={5} /></g>
           <g transform="translate(330 738)"><rect x={-118} y={-30} width={236} height={46} rx={9} fill="#B3302A" stroke={INK} strokeWidth={3} /><text x={0} y={2} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={22} letterSpacing={1.5} fill="#FFFFFF">ENGLISH CAMP</text></g>
-          <g transform="translate(790 1160)"><rect x={-132} y={-30} width={264} height={46} rx={9} fill="#1E2A4E" stroke={INK} strokeWidth={3} /><text x={0} y={2} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={22} letterSpacing={1.5} fill="#FFFFFF">AMERICAN CAMP</text></g>
+          <g transform="translate(612 1110)"><rect x={-132} y={-30} width={264} height={46} rx={9} fill="#1E2A4E" stroke={INK} strokeWidth={3} /><text x={0} y={2} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={22} letterSpacing={1.5} fill="#FFFFFF">AMERICAN CAMP</text></g>
         </g>
       )}
       {/* compass */}

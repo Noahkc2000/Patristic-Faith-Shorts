@@ -57,3 +57,14 @@ Not used (weak sources): Griffin's "keep your potatoes out of my pig" retort (li
 - **Title:** The War Over One Pig
 - **Fork (pinned comment):** He offers $10. They want $100 for the pig that ate his potatoes. Do you pay, or refuse?
 - **Hashtags:** #Shorts #history #PigWar
+
+## 7. Posting text
+- **Description:** In 1859 an American farmer shot a British company's pig on San Juan Island, and two empires sent
+  soldiers and warships. Nobody fired a shot at anyone. Sources: NPS San Juan Island NHP "The Pig War"; HistoryLink 5037.
+  #Shorts #history #PigWar
+- **Pinned comment:** He offers $10. They want $100 for the pig that ate his potatoes. Do you pay, or refuse?
+  (Sources: NPS "The Pig War" and 1983 park brochure; HistoryLink essay 5037; Canadian Encyclopedia "Pig War".)
+
+## 8. Build notes
+Code: `src/stickman/pig/` (PigVideo, PigSets, PigProps, cast) · sound: `tools/sfx_stick_pig.py` + `tools/make_stick_pig_sfx.py`
+· score A/B: `public/sfx_lib/scores/stick_pig_score_v1.mp3` (continuous; v2–v4 had a 15 s hole) muted at the drop.

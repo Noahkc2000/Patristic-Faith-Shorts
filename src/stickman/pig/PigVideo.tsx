@@ -575,8 +575,8 @@ const S_Camps: React.FC<{t: number}> = ({t}) => {
   return (
     <AbsoluteFill {...whipIn(t, T.camps, 1)}>
       <Cam c={c}>
-        <IslandMap t={t} rosario={1} haro={1} both={0} flags={0} camps={ramp(t, cm - 0.15, cm + 0.2)} award={0} />
-        <g transform="translate(540 600)">
+        <IslandMap t={t} rosario={1} haro={1} both={0} flags={0} camps={ramp(t, cm - 0.15, cm + 0.2)} award={0} labels={false} />
+        <g transform="translate(600 600)">
           <rect x={-150} y={-62} width={300} height={100} rx={16} fill="#241A28" stroke="#FFF8EC" strokeWidth={4} />
           <text x={0} y={14} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={66} letterSpacing={4} fill="#FFF8EC">{yr}</text>
         </g>
