@@ -120,16 +120,23 @@ def build(preview=False):
             blocks.append((o, xcol, 1.5 + d * 3.0, -1))
     # every block: Bullet body, kinematic until its release frame (the collapse wave), then dynamic with a small outward nudge
     f_fell = F(T_FELL)
+    # ONE operator for all ~1,000 blocks: a per-object bpy.ops.rigidbody.object_add re-evaluates the whole land scene (tens
+    # of thousands of grass/olive objects) every call — the v2 test sat in this loop for 90+ minutes
+    for ob_ in sc.objects:
+        if ob_.select_get():
+            ob_.select_set(False)
     for o, xc, zrel, k in blocks:
-        bpy.context.view_layer.objects.active = o
         o.select_set(True)
-        bpy.ops.rigidbody.object_add(type='ACTIVE')
+    bpy.context.view_layer.objects.active = blocks[0][0]
+    bpy.ops.rigidbody.objects_add(type='ACTIVE')
+    for o, xc, zrel, k in blocks:
+        o.select_set(False)
+    for o, xc, zrel, k in blocks:
         r = o.rigid_body
         r.collision_shape = 'BOX' if k >= 0 else 'CYLINDER'
         r.mass = 2500 * o.dimensions.x * o.dimensions.y * o.dimensions.z
         r.friction, r.restitution = 0.7, 0.08
         r.collision_margin = 0.02
-        o.select_set(False)
         # wave: starts above the porch (x≈0, z≈38 m), spreads sideways 9 m/s and down 7 m/s; the lower 30 % never goes
         dist = math.hypot(xc / 9.0, max(0.0, 38 - zrel) / 7.0)
         if zrel < 15 or (zrel < 22 and abs(xc) > 14):
