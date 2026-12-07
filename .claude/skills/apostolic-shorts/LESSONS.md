@@ -347,3 +347,10 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   and leave its top edge unoutlined so it flows out of the front hair instead of looking like a tab stuck on the shoulder.
 - **Retention check can shift after small changes:** v3's hair change moved R5 (a 3.6 s gap in the Anastasis); a push-in on
   "reason" fixed it. Re-run qa_retention after every re-render, even for "only the hair".
+
+## 2026-12-07 — Movement, physics, expressions and realistic sets from the Stickman skill (owner request)
+- The owner asked to bring the Stickman skill's new character movements, physics, face+body expressions and realistic Blender
+  background rules into this channel WITHOUT changing the character looks. They are in
+  `references/MOTION_PHYSICS_AND_REALISTIC_SETS.md`, adapted to robed Person characters and the reverence rules (no squash/stretch,
+  ragdoll, laughing, smug, flinch or facepalm on holy figures; no steam puffs; quiet tears only). The new cycles/reactions are
+  built once in `src/characters/motion/` the first time a script needs them — never mixed with `src/stickman/`.

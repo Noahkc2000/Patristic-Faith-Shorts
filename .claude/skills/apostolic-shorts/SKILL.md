@@ -15,6 +15,12 @@ political questions answered from Scripture, and HIDDEN ENDINGS (payoff = last l
 Idea bank: `docs/VIDEO_IDEAS.md`.**
 
 Files in this skill (open them when the step needs them):
+- **`references/MOTION_PHYSICS_AND_REALISTIC_SETS.md` — MOVEMENT, PHYSICS, FACE+BODY EXPRESSIONS and REALISTIC BLENDER SETS
+  (owner, 2026-12-07; taken from the Stickman skill and adapted to the Person rig + reverence rules; character LOOKS unchanged):
+  no linear motion, anticipation/follow-through/arcs, contact shadows + rim light, 4 depth planes, walk/run/sit/stand/jump/
+  fall/push cycles for robed figures, emotion presets with posture (who may use each), one-shot reactions (nod, point, flinch),
+  CameraRig drift, PropPop, and realistic period sets (reference photos, measured CC0 scans, textures, 15–25 details, light =
+  mood, 3D plate + `_fg` + anchors). Read it before planning any character action or building any set.**
 - **`references/HOOKS.md` — the HOOK WORKSHOP (2026-12-06): hook-stack timing (0.0 s / 0.3 s / 1.0 s / 1.5 s / 4 s), word
   rules, banned openers, 5 hook tests, templates per hook type, frame-1 recipes R-A…R-F, worked hooks for the next ideas.
   Evidence: `docs/research/RETENTION_RESEARCH.md`. Measure with `tools/qa_retention.py` (score ≥ 85, no FAIL).**
@@ -203,6 +209,7 @@ Audio: a quiet STORY SCORE composed to the VO (2026-12-05 standard); continuous 
 VISIBLE actions, 10–14 dB under the VO, high-passed 120–150 Hz, ducked under speech; VO 2:1 compression + mild de-ess; fade out
 ~1.5 s before the end. Pipeline (copy the moral versions per video and rename): `tools/sfx_<name>.py` → `tools/mix_moral2.py`
 → `tools/master_moral2.sh` (hard-codes `public/moral/voice.mp3` and `out/moral2_*` — parameterise when copying).
+Also run the motion/set checks in MOTION_PHYSICS_AND_REALISTIC_SETS.md §9.
 Automated QA on EVERY render: `python3 tools/qa_retention.py final.mp4 src/data/<name>_words.json` (hook/pacing/mute/ending
 scorecard, ≥ 85) · `python3 tools/qa_audio.py final.mp4` · `python3 tools/qa_video.py final.mp4` ·
 `npx --yes tsx tools/qa_pose.ts <scenes.tsx>` · `python3 tools/qa_lipsync.py <scenes.tsx>` · `python3 tools/qa_captions.py <Comp> <frames>`

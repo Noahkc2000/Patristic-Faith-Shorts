@@ -34,6 +34,9 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   RETENTION ENGINE (§8 there, owner stressed it): sound+motion+first word ≤0.3 s, hook stack (picture = line 1 = on-screen text,
 #   readable on mute by ~1 s), line 1 ≤15 words; no dead air (`tools/tighten_vo.py`), `tools/qa_pacing.py` on every VO; fix
 #   each known drop-off point; one honest comment question per video (pinned comment); quality pace, NEVER brainrot.
+# ★ MOTION + REALISTIC SETS (owner, 2026-12-07): read `.claude/skills/apostolic-shorts/references/MOTION_PHYSICS_AND_REALISTIC_SETS.md`
+#   before any character action or set: movement/physics cycles, face+body expressions, contact shadows, rim light, CameraRig,
+#   PropPop and realistic Blender period sets — taken from the Stickman skill, adapted to reverence; character looks UNCHANGED.
 # ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked.
 
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
