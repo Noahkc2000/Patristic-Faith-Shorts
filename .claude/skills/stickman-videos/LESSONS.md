@@ -124,3 +124,8 @@
   and 028 surgeon are made). When the owner picks a number, re-check the draft and polish it; when he brings his own idea,
   write it fresh (check INDEX.md first so a story is never repeated). When listing ideas, show title + one-line hook, not
   the whole narration, unless he asks for the full text.
+
+## 2026-12-07 — Idea lists (owner: "do you have this as a skill to make me video ideas a certain way?")
+- The idea-list method now lives in `original-shorts-storyteller` §3b: title + one hook line only, check INDEX.md for
+  repeats, 2 ideas per category, the §3 story test, skip legends, mark "(serious beat)", end with a top 3, and log the
+  list in INDEX.md "Idea lists" (💡). First list: 041–060.

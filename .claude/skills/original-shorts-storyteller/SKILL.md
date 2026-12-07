@@ -51,6 +51,21 @@ Tone in one line: **a disaster report read by someone who has seen worse — tru
 causes the problem, the warning is ignored, the wrong person is right) · ☐ can be SHOWN with stick figures, maps, gauges
 and props · ☐ well sourced. Give the owner 3 candidate stories with one line each and recommend one.
 
+## 3b. When the owner asks for IDEAS (a list, not a script) — owner, 2026-12-07
+1. **Ideas only:** number + honest title (3–7 words) + ONE hook line (≤ 15 words, calm voice, present tense, the
+   strangest true detail + the stake). No narration, no script table, no claim ledger until he asks for a script for
+   ONE particular idea (LESSONS.md 2026-12-07).
+2. **Check `scripts_library/INDEX.md` first:** never repeat a story, a person or the same angle, and never a banned cliché.
+3. **Spread the list over the 10 categories** (Inventions & Mistakes · War & Deception · Accidents & Near-Misses · Deep
+   Sea & Maritime · Animals · Space · Ancient Cities · Heists & Cons · Survival · Medical & Science): 2 each for 20.
+4. **Test each idea silently against §3** (5 of 6) and the truth rules: prefer near-misses, survivals, harmless absurdity
+   and old history. Mark any idea where people died with "(serious beat)" so the owner knows the comedy stops there.
+5. **Only stories already traceable to reliable sources.** Skip legends and disputed stories (e.g. Mauro Prosperi,
+   Unsinkable Sam, Frank Abagnale, the Karánsebes "battle"). Say "about" where sources differ on a number. The full
+   two-source check happens when the script is written; if an idea fails it then, tell the owner and swap it.
+6. **End with "my top 3"** — one line each on why (best Clock, best twist, easiest to show).
+7. **Log the list** in `scripts_library/INDEX.md` under "Idea lists" (status 💡) so later lists don't repeat it.
+
 ## 4. The shape — "THE FUSE" (35–60 s, ≈ 100–165 spoken words; pick the shortest length that lands)
 
 | % | Beat | What happens | Signatures |
