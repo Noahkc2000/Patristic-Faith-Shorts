@@ -376,7 +376,7 @@ const S_Douglas: React.FC<{t: number}> = ({t}) => {
     <Cam c={c}>
       <defs><clipPath id="dgWin"><rect x={WIN.x0} y={WIN.y0} width={WIN.x1 - WIN.x0} height={WIN.y1 - WIN.y0} /></clipPath></defs>
       <Plate src={PLATE('window')} />
-      <g clipPath="url(#dgWin)" opacity={0.92}>
+      <g clipPath="url(#dgWin)" opacity={0.97}>
         <g transform={`translate(${WIN.x0} ${WIN.y0}) scale(${(WIN.x1 - WIN.x0) / 1080})`}>
           <SeaBackdrop t={t} tod="day" horizon={900} sunX={300} seed="dw" />
           <Warship x={1400 - ramp(t, ws - 0.3, T.ships + 0.4) * 1500} y={990} s={0.62} t={t} id="dwS" flip />
