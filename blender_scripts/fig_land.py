@@ -318,6 +318,11 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
         nw = scatter_trees(protos, mid, 1800, (-1500, 1500, TY + 1300, 3250), seed + 29,
                            density=lambda x, y: 0.4 + 0.6 * max(0, fk.noise.noise(fk.V(x * 0.004, y * 0.004, 9)) + 0.25), scale=(1.4, 2.2))
         print('western hills olives', nw, flush=True)
+        # v4 olives14 preview: the ridge seen behind the Temple at 85 mm is the FAR terrain (3.7–4.5 km, ray-cast), past the
+        # western-hills grove → still a bare orange 'dune'. Groves and gardens out there too, big enough to read at 4 km
+        nfar = scatter_trees(protos, bpy.data.objects['far'], 2400, (-1800, 1800, 3250, 5600), seed + 31,
+                             density=lambda x, y: 0.35 + 0.65 * max(0, fk.noise.noise(fk.V(x * 0.003, y * 0.003, 11)) + 0.25), scale=(2.2, 3.4))
+        print('far ridge olives', nfar, flush=True)
         scatter_trees(protos, mid, 2000, (-500, 500, near[3], 330), seed + 9,
                       density=lambda x, y: 0.6 + 0.4 * max(0, fk.noise.noise(fk.V(x * 0.01, y * 0.01, 3)) + 0.4), scale=(0.7, 1.35))
         scatter_trees(protos, mid, 260, (-900, 900, near[3], 700), seed + 5,
