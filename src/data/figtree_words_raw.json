@@ -1,0 +1,702 @@
+[
+ {
+  "word": "Jesus",
+  "start": 0.16,
+  "end": 0.54
+ },
+ {
+  "word": "killed",
+  "start": 0.6,
+  "end": 0.78
+ },
+ {
+  "word": "a",
+  "start": 0.84,
+  "end": 0.92
+ },
+ {
+  "word": "tree",
+  "start": 1.02,
+  "end": 1.32
+ },
+ {
+  "word": "for",
+  "start": 1.4,
+  "end": 1.5
+ },
+ {
+  "word": "having",
+  "start": 1.56,
+  "end": 1.82
+ },
+ {
+  "word": "no",
+  "start": 1.9,
+  "end": 2.04
+ },
+ {
+  "word": "fruit.",
+  "start": 2.2,
+  "end": 2.54
+ },
+ {
+  "word": "Mark",
+  "start": 3.02,
+  "end": 3.18
+ },
+ {
+  "word": "admits",
+  "start": 3.24,
+  "end": 3.6
+ },
+ {
+  "word": "it",
+  "start": 3.68,
+  "end": 3.78
+ },
+ {
+  "word": "wasn't",
+  "start": 3.84,
+  "end": 4.059
+ },
+ {
+  "word": "even",
+  "start": 4.12,
+  "end": 4.34
+ },
+ {
+  "word": "fig",
+  "start": 4.42,
+  "end": 4.62
+ },
+ {
+  "word": "season,",
+  "start": 4.7,
+  "end": 5.04
+ },
+ {
+  "word": "but",
+  "start": 5.46,
+  "end": 5.54
+ },
+ {
+  "word": "it",
+  "start": 5.58,
+  "end": 5.64
+ },
+ {
+  "word": "was",
+  "start": 5.68,
+  "end": 5.8
+ },
+ {
+  "word": "spring",
+  "start": 5.94,
+  "end": 6.5
+ },
+ {
+  "word": "and",
+  "start": 6.56,
+  "end": 6.64
+ },
+ {
+  "word": "the",
+  "start": 6.66,
+  "end": 6.74
+ },
+ {
+  "word": "tree",
+  "start": 6.82,
+  "end": 7.02
+ },
+ {
+  "word": "was",
+  "start": 7.06,
+  "end": 7.16
+ },
+ {
+  "word": "in",
+  "start": 7.2,
+  "end": 7.34
+ },
+ {
+  "word": "full",
+  "start": 7.46,
+  "end": 7.66
+ },
+ {
+  "word": "leaf.",
+  "start": 7.74,
+  "end": 8.1
+ },
+ {
+  "word": "Those",
+  "start": 8.54,
+  "end": 8.74
+ },
+ {
+  "word": "leaves",
+  "start": 8.8,
+  "end": 9.1
+ },
+ {
+  "word": "come",
+  "start": 9.16,
+  "end": 9.28
+ },
+ {
+  "word": "with",
+  "start": 9.3,
+  "end": 9.44
+ },
+ {
+  "word": "little",
+  "start": 9.52,
+  "end": 9.74
+ },
+ {
+  "word": "early",
+  "start": 9.8,
+  "end": 10.08
+ },
+ {
+  "word": "figs.",
+  "start": 10.16,
+  "end": 10.58
+ },
+ {
+  "word": "This",
+  "start": 11.0,
+  "end": 11.18
+ },
+ {
+  "word": "tree",
+  "start": 11.26,
+  "end": 11.46
+ },
+ {
+  "word": "was",
+  "start": 11.52,
+  "end": 11.74
+ },
+ {
+  "word": "all",
+  "start": 11.86,
+  "end": 12.06
+ },
+ {
+  "word": "leaves",
+  "start": 12.12,
+  "end": 12.5
+ },
+ {
+  "word": "and",
+  "start": 12.88,
+  "end": 13.02
+ },
+ {
+  "word": "nothing",
+  "start": 13.08,
+  "end": 13.34
+ },
+ {
+  "word": "to",
+  "start": 13.38,
+  "end": 13.46
+ },
+ {
+  "word": "eat.",
+  "start": 13.56,
+  "end": 13.78
+ },
+ {
+  "word": "Then",
+  "start": 14.44,
+  "end": 14.62
+ },
+ {
+  "word": "Mark",
+  "start": 14.68,
+  "end": 14.88
+ },
+ {
+  "word": "does",
+  "start": 14.94,
+  "end": 15.1
+ },
+ {
+  "word": "something",
+  "start": 15.14,
+  "end": 15.46
+ },
+ {
+  "word": "strange.",
+  "start": 15.6,
+  "end": 16.12
+ },
+ {
+  "word": "He",
+  "start": 16.46,
+  "end": 16.56
+ },
+ {
+  "word": "cuts",
+  "start": 16.62,
+  "end": 16.84
+ },
+ {
+  "word": "the",
+  "start": 16.88,
+  "end": 16.96
+ },
+ {
+  "word": "story",
+  "start": 17.04,
+  "end": 17.32
+ },
+ {
+  "word": "in",
+  "start": 17.34,
+  "end": 17.46
+ },
+ {
+  "word": "half.",
+  "start": 17.56,
+  "end": 17.94
+ },
+ {
+  "word": "In",
+  "start": 18.4,
+  "end": 18.46
+ },
+ {
+  "word": "the",
+  "start": 18.5,
+  "end": 18.56
+ },
+ {
+  "word": "middle,",
+  "start": 18.62,
+  "end": 18.88
+ },
+ {
+  "word": "Jesus",
+  "start": 19.22,
+  "end": 19.58
+ },
+ {
+  "word": "overturns",
+  "start": 19.66,
+  "end": 20.16
+ },
+ {
+  "word": "the",
+  "start": 20.22,
+  "end": 20.3
+ },
+ {
+  "word": "temple",
+  "start": 20.36,
+  "end": 20.62
+ },
+ {
+  "word": "tables.",
+  "start": 20.7,
+  "end": 21.14
+ },
+ {
+  "word": "\"My",
+  "start": 21.52,
+  "end": 21.76
+ },
+ {
+  "word": "house",
+  "start": 21.84,
+  "end": 22.1
+ },
+ {
+  "word": "shall",
+  "start": 22.14,
+  "end": 22.3
+ },
+ {
+  "word": "be",
+  "start": 22.34,
+  "end": 22.42
+ },
+ {
+  "word": "called",
+  "start": 22.5,
+  "end": 22.74
+ },
+ {
+  "word": "a",
+  "start": 22.82,
+  "end": 22.88
+ },
+ {
+  "word": "house",
+  "start": 22.94,
+  "end": 23.16
+ },
+ {
+  "word": "of",
+  "start": 23.22,
+  "end": 23.34
+ },
+ {
+  "word": "prayer,",
+  "start": 23.44,
+  "end": 23.8
+ },
+ {
+  "word": "but",
+  "start": 24.14,
+  "end": 24.32
+ },
+ {
+  "word": "you",
+  "start": 24.44,
+  "end": 24.6
+ },
+ {
+  "word": "have",
+  "start": 24.66,
+  "end": 24.78
+ },
+ {
+  "word": "made",
+  "start": 24.84,
+  "end": 24.98
+ },
+ {
+  "word": "it",
+  "start": 25.02,
+  "end": 25.1
+ },
+ {
+  "word": "a",
+  "start": 25.16,
+  "end": 25.26
+ },
+ {
+  "word": "den",
+  "start": 25.34,
+  "end": 25.46
+ },
+ {
+  "word": "of",
+  "start": 25.52,
+  "end": 25.64
+ },
+ {
+  "word": "robbers.\"",
+  "start": 25.74,
+  "end": 26.26
+ },
+ {
+  "word": "A",
+  "start": 26.74,
+  "end": 26.8
+ },
+ {
+  "word": "tree",
+  "start": 26.92,
+  "end": 27.2
+ },
+ {
+  "word": "full",
+  "start": 27.3,
+  "end": 27.44
+ },
+ {
+  "word": "of",
+  "start": 27.5,
+  "end": 27.6
+ },
+ {
+  "word": "leaves",
+  "start": 27.66,
+  "end": 28.24
+ },
+ {
+  "word": "with",
+  "start": 28.3,
+  "end": 28.48
+ },
+ {
+  "word": "no",
+  "start": 28.58,
+  "end": 28.74
+ },
+ {
+  "word": "fruit,",
+  "start": 28.84,
+  "end": 29.12
+ },
+ {
+  "word": "a",
+  "start": 29.6,
+  "end": 29.66
+ },
+ {
+  "word": "temple",
+  "start": 29.76,
+  "end": 30.18
+ },
+ {
+  "word": "full",
+  "start": 30.28,
+  "end": 30.42
+ },
+ {
+  "word": "of",
+  "start": 30.48,
+  "end": 30.58
+ },
+ {
+  "word": "people",
+  "start": 30.66,
+  "end": 31.22
+ },
+ {
+  "word": "with",
+  "start": 31.28,
+  "end": 31.46
+ },
+ {
+  "word": "no",
+  "start": 31.54,
+  "end": 31.72
+ },
+ {
+  "word": "prayer.",
+  "start": 31.8,
+  "end": 32.14
+ },
+ {
+  "word": "Den",
+  "start": 32.68,
+  "end": 32.8
+ },
+ {
+  "word": "of",
+  "start": 32.86,
+  "end": 32.96
+ },
+ {
+  "word": "robbers",
+  "start": 33.06,
+  "end": 33.48
+ },
+ {
+  "word": "was",
+  "start": 33.54,
+  "end": 33.66
+ },
+ {
+  "word": "Jeremiah's",
+  "start": 33.74,
+  "end": 34.32
+ },
+ {
+  "word": "line.",
+  "start": 34.38,
+  "end": 34.66
+ },
+ {
+  "word": "Jeremiah",
+  "start": 35.04,
+  "end": 35.5
+ },
+ {
+  "word": "also",
+  "start": 35.6,
+  "end": 35.9
+ },
+ {
+  "word": "wrote,",
+  "start": 35.92,
+  "end": 36.2
+ },
+ {
+  "word": "\"No",
+  "start": 36.58,
+  "end": 36.84
+ },
+ {
+  "word": "figs",
+  "start": 36.94,
+  "end": 37.22
+ },
+ {
+  "word": "on",
+  "start": 37.28,
+  "end": 37.34
+ },
+ {
+  "word": "the",
+  "start": 37.38,
+  "end": 37.46
+ },
+ {
+  "word": "fig",
+  "start": 37.54,
+  "end": 37.72
+ },
+ {
+  "word": "tree,",
+  "start": 37.8,
+  "end": 38.02
+ },
+ {
+  "word": "even",
+  "start": 38.42,
+  "end": 38.58
+ },
+ {
+  "word": "the",
+  "start": 38.62,
+  "end": 38.72
+ },
+ {
+  "word": "leaves",
+  "start": 38.82,
+  "end": 39.12
+ },
+ {
+  "word": "are",
+  "start": 39.16,
+  "end": 39.28
+ },
+ {
+  "word": "withered.\"",
+  "start": 39.34,
+  "end": 39.66
+ },
+ {
+  "word": "And",
+  "start": 40.1,
+  "end": 40.2
+ },
+ {
+  "word": "Jeremiah's",
+  "start": 40.28,
+  "end": 40.8
+ },
+ {
+  "word": "temple",
+  "start": 40.88,
+  "end": 41.2
+ },
+ {
+  "word": "burned.",
+  "start": 41.42,
+  "end": 41.82
+ },
+ {
+  "word": "By",
+  "start": 42.2,
+  "end": 42.34
+ },
+ {
+  "word": "morning,",
+  "start": 42.4,
+  "end": 42.72
+ },
+ {
+  "word": "the",
+  "start": 42.94,
+  "end": 43.02
+ },
+ {
+  "word": "tree",
+  "start": 43.1,
+  "end": 43.3
+ },
+ {
+  "word": "was",
+  "start": 43.34,
+  "end": 43.52
+ },
+ {
+  "word": "dead",
+  "start": 43.58,
+  "end": 43.78
+ },
+ {
+  "word": "from",
+  "start": 43.84,
+  "end": 43.94
+ },
+ {
+  "word": "the",
+  "start": 43.98,
+  "end": 44.08
+ },
+ {
+  "word": "roots.",
+  "start": 44.16,
+  "end": 44.48
+ },
+ {
+  "word": "Within",
+  "start": 44.94,
+  "end": 45.22
+ },
+ {
+  "word": "40",
+  "start": 45.32,
+  "end": 45.6
+ },
+ {
+  "word": "years,",
+  "start": 45.68,
+  "end": 46.02
+ },
+ {
+  "word": "the",
+  "start": 46.24,
+  "end": 46.32
+ },
+ {
+  "word": "temple",
+  "start": 46.42,
+  "end": 46.74
+ },
+ {
+  "word": "fell,",
+  "start": 46.82,
+  "end": 47.04
+ },
+ {
+  "word": "not",
+  "start": 47.42,
+  "end": 47.64
+ },
+ {
+  "word": "one",
+  "start": 47.78,
+  "end": 47.98
+ },
+ {
+  "word": "stone",
+  "start": 48.1,
+  "end": 48.4
+ },
+ {
+  "word": "left",
+  "start": 48.46,
+  "end": 48.66
+ },
+ {
+  "word": "on",
+  "start": 48.7,
+  "end": 48.78
+ },
+ {
+  "word": "another.",
+  "start": 48.82,
+  "end": 49.18
+ }
+]

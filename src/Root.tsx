@@ -64,11 +64,17 @@ import {ProfileLamp, ProfileLampstand} from './brand/ProfilePic';
 import {FXCity, FXDawn, FXInterior, FXStorm} from './fx/FXLab';
 import {LoreLightingLab} from './lore/LoreLightingLab';
 import {LoreCastSheet} from './lore/loreCast';
+import {FigTest} from './figtree/FigTest';
+import {EngineTest} from './engine/EngineTest';
+import {FigVideo, figDuration} from './figtree/FigVideo';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot: React.FC = () => (
   <>
     <Composition id="LoreLightingLab" component={LoreLightingLab} durationInFrames={150} fps={FPS} width={W} height={H} />
+    <Composition id="FigVideo" component={FigVideo} durationInFrames={figDuration} fps={FPS} width={W} height={H} />
+    <Composition id="EngineTest" component={EngineTest} durationInFrames={30} fps={FPS} width={W} height={H} />
+    <Composition id="FigTest" component={FigTest} durationInFrames={8} fps={FPS} width={W} height={H} />
     <Composition id="LoreCastSheet" component={LoreCastSheet} durationInFrames={3} fps={FPS} width={W} height={H} />
     <Composition id="Episode1" component={Episode1} durationInFrames={episode1Duration} fps={FPS} width={W} height={H} />
     <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={150} fps={FPS} width={W} height={H} />

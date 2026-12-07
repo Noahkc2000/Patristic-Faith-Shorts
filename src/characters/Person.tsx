@@ -98,6 +98,9 @@ export type PersonProps = {
   hold?: {l?: React.ReactNode; r?: React.ReactNode}; // props parented to a hand (drawn between the palm and the fingers = real grip)
   handShape?: {l?: HandKind; r?: HandKind}; // override the pose's hand shapes
   viseme?: string; // Rhubarb mouth shape (A–H, X) — only for the character who is speaking
+  faceParams?: FaceParams; // continuous face from src/engine/FacialActingController (overrides expression/expressions)
+  faceExtras?: React.ReactNode; // drawn on the face in head coordinates (tears, sweat, flush, brow furrows) — from the controller
+  headOffset?: [number, number]; // head (with hair, beard, headwear) offset in rig units: recoil back, nod down
   pitch?: number; // -1 looks up … 1 looks down (face features slide, eyes lead)
   layer?: 'all' | 'body' | 'arms'; // desk scenes: draw 'body' behind the desk and 'arms' on top of it (forearms resting on the desk)
   hands?: {l: [number, number]; r: [number, number]}; // exact hand targets in rig units (overrides the pose), e.g. gripping a wrist
@@ -118,6 +121,9 @@ const INK = C.ink;
 const OUT = 8; // outline width
 const HY = -545;
 const HR = 125;
+/** head centre / radius in rig units — FacialActingController draws its micro-details (tears, sweat, flush) in this frame */
+export const HEAD_Y = HY;
+export const HEAD_R = HR;
 const MAIL = '#8C9298', MAIL_D = '#4E545A';
 const L1 = 98;
 const L2 = 92;
@@ -127,7 +133,11 @@ const HEAD_SCALE = 1.3; // big round heads
 
 // expression -> brows [innerDy, outerDy, arch] (negative = up), lids [top, angle, bottom],
 // mouth [halfWidth, curve(+smile/-frown), open, sideShift]. Kept gentle so changes read as natural.
-type Face = {bl: number[]; br: number[]; lid: number[]; pupil: number; m: number[]};
+/** A face as numbers: bl/br = brow [inner y, outer y, arch] (negative = raised) · lid = [upper close 0..1, angle (+ = inner corner
+ *  lower = frown), lower-lid lift 0..1 (smiling eyes)] · pupil = radius (smaller = shock/fear) · m = mouth [width, curve (+ smile),
+ *  open, sideways offset]. src/engine/FacialActingController.tsx blends these with springs and passes them as `faceParams`. */
+export type FaceParams = {bl: number[]; br: number[]; lid: number[]; pupil: number; m: number[]};
+type Face = FaceParams;
 const FACES: Record<Expression, Face> = {
   neutral: {bl: [0, 0, -7], br: [0, 0, -7], lid: [0.12, 0, 0], pupil: 15, m: [20, 4, 0, 0]},
   smile: {bl: [-5, -2, -9], br: [-5, -2, -9], lid: [0.1, 0, 0.03], pupil: 15, m: [24, 10, 0, 0]},
@@ -171,6 +181,8 @@ const FACES: Record<Expression, Face> = {
   prayerful: {bl: [-5, 2, -6], br: [-5, 2, -6], lid: [0.92, 0, 0], pupil: 15, m: [13, -4, 0, 0]},           // prayer, contrition (eyes closed)
   realization: {bl: [-14, -7, -11], br: [-14, -7, -11], lid: [0.03, 0, 0.02], pupil: 13, m: [8, -2, 6, 0]}, // "Oh... I see it now"
 };
+/** the rig's own expression presets, read-only (the controller starts from these so faces stay on-model) */
+export const FACE_PRESETS: Readonly<Record<Expression, FaceParams>> = FACES;
 const smooth = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
 const lerpArr = (a: number[], b: number[], p: number) => a.map((v, i) => v + (b[i] - v) * p);
 function blendFace(a: Face, b: Face, p: number): Face {
@@ -403,6 +415,9 @@ export const Person: React.FC<PersonProps> = ({
   handShape,
   viseme,
   pitch = 0,
+  faceParams,
+  faceExtras,
+  headOffset,
 }) => {
   const styleCtx = React.useContext(CharacterStyleContext);
   const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
@@ -410,12 +425,12 @@ export const Person: React.FC<PersonProps> = ({
   const hs0 = headStretchProp ?? styleCtx.headStretch ?? [1, 1];
   const headStretch: [number, number] = look.face?.long ? [hs0[0] / Math.sqrt(look.face.long), hs0[1] * look.face.long] : [hs0[0], hs0[1]];
   const neckLen = neck ?? (headScale < 1.2 ? 24 : 0);
-  const lift = `translate(0 ${-neckLen})`;
+  const lift = `translate(${headOffset?.[0] ?? 0} ${-neckLen + (headOffset?.[1] ?? 0)})`;
   const headT = `translate(0 -420) scale(${headScale}) translate(0 420)`;
   const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
   const uid = useId().replace(/:/g, '');
   const ex = trackAt(expressions ?? [[-1e9, expression]], t, 0.9);
-  const F0 = blendFace(FACES[ex.prev], FACES[ex.cur], ex.p);
+  const F0 = faceParams ?? blendFace(FACES[ex.prev], FACES[ex.cur], ex.p);
   // per-character face temperament: some faces smile less (Christ), some have heavier lids — applied on top of every expression
   const F = look.face && (look.face.smile !== undefined || look.face.lids)
     ? {...F0, m: [F0.m[0], F0.m[1] > 0 ? F0.m[1] * (look.face.smile ?? 1) : F0.m[1], F0.m[2], F0.m[3]], lid: [Math.min(0.85, F0.lid[0] + (look.face.lids ?? 0)), F0.lid[1], F0.lid[2] * (look.face.smile ?? 1)]}
@@ -1527,6 +1542,7 @@ export const Person: React.FC<PersonProps> = ({
           {brow(-1, F.bl)}
           {brow(1, F.br)}
           {knit > 0.02 && <path d={`M -7 ${HY - 64} Q -9 ${HY - 56} -7 ${HY - 48} M 7 ${HY - 64} Q 9 ${HY - 56} 7 ${HY - 48}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" opacity={knit * 0.55} />}
+          {faceExtras}
           </g>
           </>)}
           {back && look.head === 'klobuk' && (

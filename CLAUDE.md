@@ -51,6 +51,32 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   Supper, Passover full moon at Gethsemane, Damascus at noon on foot, flames above heads at Pentecost). Colours:
 #   src/lore/historicalPalettes.ts. Light + shadows: src/components/environment/AtmosphericLighting.tsx (ONE <LightRig> per
 #   scene; contact + cast shadow under every figure; hue-neutral shadows). Holy figures keep their icon/cast looks; no halos.
+# ★★ FACIAL ACTING + PHYSICS ENGINE (owner, 2026-12-07) — PERMANENT for every Christian-channel scene (not the Stickman channel):
+#   1. FACES: every human / angelic / historical figure is drawn with `<ActingPerson>` from `src/engine/FacialActingController.tsx`
+#      (= the same `<Person>` rig and looks, driven by springs mass 0.5 / stiffness 220 / damping 16 — brows, lids, pupils, mouth,
+#      head tilt/nod/recoil, body lean/rise/slump/bounce/shiver/breathing, plus tears, glistening eyes, sweat, flush, furrows,
+#      under-eye shadow, nostril flare). Presets: awe · conviction · shock · skepticism · grief · righteousAnger · fear · joy ·
+#      confusion · exhaustion · humility · contempt (any rig Expression name also works). Cues are keyed to WORDS:
+#      `acting={[[-1,'neutral'], [T.dead,'shock'], [T.roots + 0.4,'grief']]}`. Match the face AND head/body to every emotional beat.
+#      `holy` on Christ, the Theotokos, saints and angels = REVERENCE GUARD (wins over every preset): righteousAnger → holy zeal
+#      (level lowered brows, firm closed mouth), contempt → stern, fear → concern, joy → warm, skepticism/confusion → curious;
+#      never a snarl, smirk, laugh, terror or inner brows below level. QA sheet: composition `EngineTest`.
+#   2. SITUATIONAL REACTION RULE: whenever the narration describes an event, threat, miracle or revelation, the witnesses react —
+#      a 4-frame ANTICIPATION micro-pose (dip/squash, half-blink, head draws in; shock = 3-frame squash) ending exactly on the
+#      spoken word, then the matching face + head recoil ON the word (the controller does both automatically from the cue time;
+#      `REACTION_FOR` maps miracle→awe, threat→fear, revelation/betrayal/heresy→shock, sin/death→grief, etc.). Listeners react too.
+#   3. PHYSICS: every physical motion uses `src/engine/PhysicsEngine.ts` (pure, seeded, frame-accurate — never Math.random(),
+#      never linear CSS/interpolate motion for physical objects): `fall` (½gt², terminal velocity) + `impactSquash` (0.72/1.28 over
+#      3 frames, spring back) + `impactBurst` (debris/dust) · `bounce` with `RESTITUTION` (stone/metal 0.2, wood/scroll 0.45,
+#      rubber 0.8) · `gerstner`/`seaPath`/`seaHeight` + `SEA_PRESETS` + `buoyancy` (heave AND pitch from bow/stern slope) + `splash`
+#      · `flight` (bank ∝ curvature), `projectile` (arrows nose-first), `wingFlap` (fast downstroke lifts, slow upstroke dips),
+#      `wind` (travelling gusts), `clothWave` (robes, banners, sand — base-to-tip), `swayBend` (olive trees, grass) · `walkCycle`
+#      (2× hip bob, arm–leg opposition, heel→toe roll, speed lean), `quadrupedGait` (walk 4-beat, trot diagonal, canter 3-beat,
+#      gallop + spine flex), `heavyMove` (tablets, crosses, temple blocks: slow start, no lift, zero-bounce thud) ·
+#      `thermalParticles` (incense, candle smoke, burning bush, embers, dust), `flameFlicker`.
+#   4. IMPACT SHAKE: every major physical impact (footfall of something heavy, a wave crashing, gates shattering, a table or block
+#      landing, a scroll snapping open) gets a camera micro-shake of 3–6 px decaying over 5 frames (`impactShake` / `shakeAt`, or
+#      `Cam`'s `shake` list with the same numbers).
 # ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked.
 
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
@@ -570,6 +596,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-06] PRAYER ARMS + CHRIST'S LOOK (owner, prayer v1: arms "crossed… puppy dog like", Christ "wimpy… a little kid", "his hair is like a box"; "double check all arm positions"): (1) NEVER clasp hands under the chin / in front of the face on the 2D rig — the forearms cross into an X and read as folded arms or begging paws. Prayer = kneel BEHIND a surface (rock, chest, rail) with the clasped hands RESTING ON its top: `Kneeling part="body"` → the surface → `Kneeling part="arms"` (src/prayer/PrayerProps.tsx; `clasp(top)` + l 'fist' / r 'grip' in PrayerScenes.tsx). Elbows hang at the sides (shoulder 12–20°, elbows ~95 units below the shoulder). (2) Christ's anguish is EARNEST and STRONG — the `anguish` expression (near-level knit brows + a faint crease, slightly heavy lids, firm mouth); never `sad`/`concern`/`worried` (raised inner brows read as helpless). (3) Christ's look is now: `hairStyle: 'nazarene'` (long centre-parted, waved hair falling behind the shoulders, front curtains framing the face), `beard: 'full'` (moderate, soft cleft), face `blush: 0` (no rosy kid cheeks), `long: 1.06`, `brow: 1.15`, `lids: 0.04`, `eyeScale: 0.94` (src/characters/cast.tsx). (4) ARM AUDIT on every render: check every explicit `hands` target with `ikLimited` (shoulder angle, elbow bend, elbow below shoulder, hand reaches) — qa_pose only checks NAMED poses — plus full-size stills of every shot with arms; standing rest hands ≈ [±104, −218] relaxed (14° / 14°); held/clasped/gripping hands always land ON something (rock top, crossbeam, a wrist reached DOWNWARD).
 * [2026-12-06] CHRIST'S HAIR v2 (owner: the back hair was "too wide… pony tails"; picked sample A): as in the icons (Sinai Pantocrator) the hair lies CLOSE to the head (back mass ≤ ~12 units outside the head), tucks in BEHIND the jaw/beard (nothing hangs down beside the beard), and ONE lock falls forward over His LEFT shoulder (viewer's right), drawn over the arm and flowing out of the front curtain with no outline across its top — `hairVariant: 'icon'` on CHRIST ('behind' and 'both' exist). Show the owner hair/face samples (sheet + real video frames) before re-rendering when asked.
 * [2026-12-07] CHARACTER STYLE WRAPPER + 1st-CENTURY CAST (owner: the lore test "built the characters off an old look… why the big eyes?"): `<Person>`'s bare default is the RETIRED big-eyed 'classic' face — EVERY scene/test/sheet must render people inside `CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}` (or `<LoreStyle>` from src/lore/loreCast.tsx). Holy figures come from the FINISHED videos' looks (canon Peter, prayer Paul, God-video Theotokos/John, cast.tsx Christ) — never older cast.tsx entries. `src/lore/loreCast.tsx` holds them plus researched period people (Pharisee with long tassels + small tefillin, scribe, Sadducee, Caiaphas in his own clothes at the trial, High Priest per Exodus 28, priest, Levite, Essene in white, Zealot, Herodian, Samaritan, fisherman, Galilean woman, auxiliary, centurion, Pilate); new optional rig fields: `tassels`, `tasselLen`, `tefillin`, `gammadia`, `priest`, `head: 'turban'`, `tzitz`, `short`, `armor: 'mail'`, `phalerae`, `helm: 'roman'|'romanCrest'`. Research: src/lore/01 §3.6. Pharisees are shown as serious, devout men — never villain faces.
+* [2026-12-07] FACIAL ACTING + PHYSICS ENGINE (owner): every new Christian-channel scene uses `ActingPerson` (src/engine/FacialActingController.tsx) for all people/angels with word-keyed emotion cues + the Situational Reaction Rule (4-frame anticipation, reaction on the exact word), and `src/engine/PhysicsEngine.ts` for gravity, bounce, waves/buoyancy, wind/cloth, flight, walking/animal gaits, heavy objects and fire/smoke — never linear motion for physical things; impacts get a 3–6 px camera shake over 5 frames. Holy figures always pass `holy` (reverence guard). Full rule: the ★★ block at the top.
 * [YYYY-MM-DD] [the rule]
 
 
