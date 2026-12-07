@@ -70,7 +70,7 @@ def fig(land, state='leaf', wither=0.0, fall=0.0, roots=0.0, leaf_mult=1.0):
 def dress(land, seed=5, grass=1.0, flowers=1.0, dry=0.0, road=True, keep_clear=None):
     """grass, anemones, field stones, terrace walls, shrubs, a few near olives/carobs, the road."""
     rng = random.Random(seed)
-    clear = lambda x, y: (road and on_road(x, y, 3.0)) or (keep_clear and keep_clear(x, y)) or (math.hypot(x - TREE[0], y - TREE[1]) < 0.9)
+    clear = lambda x, y: (road and on_road(x, y, 3.8)) or (keep_clear and keep_clear(x, y)) or (math.hypot(x - TREE[0], y - TREE[1]) < 0.9)
     stoneM = kit.tex_mat('FieldStone', 'rock_boulder_dry', scale=1.2, tint='#E4DACA', tint_amt=0.4)
     if land['lines']:
         sp = fk.stone_protos(8, seed, stoneM)
@@ -135,9 +135,9 @@ def _road(land, pts):
         row = []
         for k in range(9):
             v = k / 8
-            q = Vector(p) + n * (v - 0.5) * 3.6
+            q = Vector(p) + n * (v - 0.5) * 4.6
             z, _ = ground_of(land, q.x, q.y)
-            row.append((bm.verts.new((q.x, q.y, (z or 0) + 0.025)), (acc / 3.6, v)))
+            row.append((bm.verts.new((q.x, q.y, (z or 0) + 0.025)), (acc / 4.6, v)))
         rows.append(row)
     for i in range(len(rows) - 1):
         for k in range(8):
@@ -204,8 +204,11 @@ def done(name, cam, pts, samples, preview, res=(1080, 1920)):
 def plate_road(preview):
     land = setup()
     fig(land)
-    dress(land, 5)
-    C, T = (-3.0, -7.5, 3.2), (3.0, 40.0, -4.5)       # higher, looking down a little more: the road and walkers read
+    dress(land, 5, keep_clear=lambda x, y: math.hypot(x + 3.0, y) < 0.7)
+    # v2 preview: 5 m up and 19 m back the road was a thin pale line under a field of grass. Now a person's eye height
+    # (above the ground UNDER the camera), 11 m from the road: the road is a clear band, the walkers read, the tree right
+    zc = ground_of(land, -3.0, 0.0)[0]
+    C, T = (-3.0, 0.0, zc + 2.4), (3.0, 40.0, zc - 2.2)
     cam = fk.camera('CAM_road', C, T, lens=30, fstop=8.0, focus=(4, 12, 0.5))
     g = lambda x: (x, 11.2 + 0.9 * math.sin(x * 0.05) - 0.0012 * (x - 6) ** 2 + 0.3, ground_of(land, x, 11.5)[0])
     # 1440 wide (sensor fit is VERTICAL, so the framing is the same, plus 180 px each side): the near layers slide FASTER
@@ -248,8 +251,9 @@ def plate_leafy(preview):
 
 def plate_crown(preview):
     land = setup(groves=False)
-    br, lv, tips, z = fig(land, 'leaf', leaf_mult=1.15)
-    C, T = (TREE[0] + 0.3, TREE[1] - 0.7, z + 1.35), (TREE[0] - 0.2, TREE[1] - 1.8, z + 8.0)
+    br, lv, tips, z = fig(land, 'leaf', leaf_mult=0.85)       # sky gaps between the leaves (1.15 was a black ceiling)
+    kit.SC.view_settings.exposure = 1.4                          # looking up into shade: expose for the backlit leaves
+    C, T = (TREE[0] + 0.9, TREE[1] - 1.6, z + 1.2), (TREE[0] - 0.2, TREE[1] - 0.2, z + 8.0)
     cam = fk.camera('CAM_crown', C, T, lens=20, fstop=5.6, focus=(TREE[0], TREE[1] - 0.6, z + 3.5))
     done('crown', cam, {}, 96, preview)
 
@@ -317,15 +321,19 @@ def plate_macro(preview):
 
 
 def plate_dead(preview):
-    land = setup('kloofendal_overcast_puresky_4k.hdr', SUN_AZ, 0.9, haze=('#9AA2A8', 2200.0, 0.85), grassy=0.75)
-    br, lv, tips, z = fig(land, 'dead', roots=1.0, leaf_mult=1.0)
-    zc = ground_of(land, TREE[0] - 5.5, TREE[1] - 8.5)[0]
-    dress(land, 8, grass=0.8, flowers=0.35, keep_clear=lambda x, y: math.hypot(x - TREE[0] + 5.5, y - TREE[1] + 8.5) < 0.7)
-    C, T = (TREE[0] - 5.5, TREE[1] - 8.5, zc + 1.65), (TREE[0] + 1.5, TREE[1] + 10.0, z + 1.3)   # eye level (ground-relative)
+    # "in the morning, as they passed by" (Mark 11:20): a low warm morning sun through thin haze, not a flat grey sky
+    # (v2 preview: overcast HDRI = dull grey; the tree small at the right edge and two disciples OUTSIDE the frame)
+    land = setup('qwantani_morning_puresky_4k.hdr', SUN_AZ, 0.9, haze=('#C9B9A2', 2400.0, 0.7), grassy=0.75)
+    br, lv, tips, z = fig(land, 'dead', roots=1.0, leaf_mult=0.75)
+    cx, cy = TREE[0] - 2.0, TREE[1] - 13.0
+    zc = ground_of(land, cx, cy)[0]
+    dress(land, 8, grass=0.8, flowers=0.35, keep_clear=lambda x, y: math.hypot(x - cx, y - cy) < 0.7)
+    C, T = (cx, cy, zc + 1.65), (TREE[0] + 0.6, TREE[1] + 10.0, z + 0.7)   # eye level (ground-relative); tree on the right third
     cam = fk.camera('CAM_dead', C, T, lens=30, fstop=5.6, focus=(TREE[0], TREE[1], z + 1.2))
     g = lambda x, y: (x, y, ground_of(land, x, y)[0])
-    done('dead', cam, {'tree': (TREE[0], TREE[1], z), 'christ': g(TREE[0] - 4.0, 11.2), 'peter': g(TREE[0] - 1.6, 11.6),
-                       'andrew': g(TREE[0] + 2.4, 11.0), 'john': g(TREE[0] + 4.0, 10.6)}, 96, preview)
+    # the group stands on the near side of the tree, all inside the frame (≈ x 1.7…8.3 m at this distance)
+    done('dead', cam, {'tree': (TREE[0], TREE[1], z), 'christ': g(TREE[0] - 3.0, 11.6), 'peter': g(TREE[0] - 1.5, 11.0),
+                       'andrew': g(TREE[0] - 3.9, 10.4), 'john': g(TREE[0] + 1.7, 11.2)}, 96, preview)
 
 
 def plate_olives14(preview):

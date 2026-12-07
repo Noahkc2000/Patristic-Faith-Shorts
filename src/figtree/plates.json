@@ -225,6 +225,103 @@
    ]
   }
  },
+ "crown": {},
+ "dead": {
+  "tree": {
+   "x": 603.4,
+   "y": 1254.5,
+   "pxPerM": 119.42,
+   "world": [
+    6.0,
+    14.0,
+    -1.85009765625
+   ]
+  },
+  "christ": {
+   "x": 209.0,
+   "y": 1299.9,
+   "pxPerM": 150.3,
+   "world": [
+    3.0,
+    11.6,
+    -1.4954833984375
+   ]
+  },
+  "peter": {
+   "x": 441.1,
+   "y": 1309.7,
+   "pxPerM": 156.66,
+   "world": [
+    4.5,
+    11.0,
+    -1.4422607421875
+   ]
+  },
+  "andrew": {
+   "x": 31.3,
+   "y": 1333.3,
+   "pxPerM": 171.32,
+   "world": [
+    2.1,
+    10.4,
+    -1.34112548828125
+   ]
+  },
+  "john": {
+   "x": 918.9,
+   "y": 1286.0,
+   "pxPerM": 148.57,
+   "world": [
+    7.7,
+    11.2,
+    -1.43646240234375
+   ]
+  }
+ },
+ "hook": {
+  "tree": {
+   "x": 568.8,
+   "y": 1550.1,
+   "pxPerM": 247.68,
+   "world": [
+    6.0,
+    14.0,
+    -1.85009765625
+   ]
+  },
+  "christ": {
+   "x": 935.9,
+   "y": 1760.5,
+   "pxPerM": 474.57,
+   "world": [
+    7.75,
+    11.9,
+    -1.5455322265625
+   ]
+  }
+ },
+ "leafy": {
+  "tree": {
+   "x": 604.2,
+   "y": 1930.3,
+   "pxPerM": 366.45,
+   "world": [
+    6.0,
+    14.0,
+    -1.85009765625
+   ]
+  },
+  "christ": {
+   "x": 606.2,
+   "y": 2501.8,
+   "pxPerM": 762.05,
+   "world": [
+    7.5,
+    11.7,
+    -1.50830078125
+   ]
+  }
+ },
  "low": {
   "christ": {
    "x": 98.5,
@@ -289,14 +386,60 @@
    ]
   }
  },
+ "solomon": {
+  "porch": {
+   "x": 728.6,
+   "y": 1577.2,
+   "pxPerM": 61.09,
+   "world": [
+    0,
+    -5.2,
+    0
+   ]
+  },
+  "roof": {
+   "x": 383.1,
+   "y": 1007.7,
+   "pxPerM": 30.52,
+   "world": [
+    0,
+    15,
+    15.600000000000001
+   ]
+  },
+  "jachin": {
+   "x": 590.8,
+   "y": 1000.0,
+   "pxPerM": 55.63,
+   "world": [
+    -3.6,
+    -7.4,
+    9.4
+   ]
+  },
+  "boaz": {
+   "x": 936.4,
+   "y": 1043.8,
+   "pxPerM": 50.99,
+   "world": [
+    3.6,
+    -7.4,
+    9.4
+   ]
+  }
+ },
  "_files": {
   "court": "court.png",
-  "court_fg": "court_fg.png",
   "courtside": "courtside_preview.png",
   "courtwide": "courtwide.png",
+  "crown": "crown_preview.png",
   "dbg": "dbg_preview.png",
+  "dead": "dead_preview.png",
+  "hook": "hook_preview.png",
+  "leafy": "leafy_preview.png",
   "low": "low_preview.png",
   "road": "road_preview.png",
+  "solomon": "solomon.png",
   "test": "test_preview.png",
   "ttest_court": "ttest_court_preview.png",
   "ttest_far": "ttest_far_preview.png"

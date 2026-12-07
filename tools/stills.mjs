@@ -10,8 +10,17 @@ const cloud = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-she
 const browserExecutable = fs.existsSync(cloud) ? cloud : undefined; // on your own computer Remotion uses its own browser
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});
 const composition = await selectComposition({serveUrl, id: comp, browserExecutable, inputProps});
-for (const f of frames.split(',').map(Number)) {
-  const output = path.join(outDir, `${comp}-${String(f).padStart(4, '0')}.png`);
-  await renderStill({composition, serveUrl, frame: f, output, scale: Number(scale), browserExecutable, inputProps});
-  console.log(output);
+try {
+  for (const f of frames.split(',').map(Number)) {
+    const output = path.join(outDir, `${comp}-${String(f).padStart(4, '0')}.png`);
+    try {
+      await renderStill({composition, serveUrl, frame: f, output, scale: Number(scale), browserExecutable, inputProps});
+      console.log(output);
+    } catch (e) {
+      console.log(`FAILED frame ${f}: ${String(e.message ?? e).split('\n')[0]}`);   // keep going: one missing plate ≠ no stills
+    }
+  }
+} finally {
+  // the bundle is a full copy of public/ (sound library included, several GB): delete it, or a few runs fill the disk
+  fs.rmSync(serveUrl, {recursive: true, force: true});
 }

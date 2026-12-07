@@ -107,7 +107,7 @@ def road_mat():
     """packed dirt + limestone grit, wheel/foot-worn centre, edges dissolving into grass (alpha by v + noise)."""
     # pale limestone dust (a MULTIPLY tint can only darken: the grey scan read as asphalt) → paint it toward packed dust and
     # keep ~45 % of the scan's grit and stones
-    m = kit.tex_mat('Road', 'rocky_trail', scale=0.5, paint='#C9B48E', paint_amt=0.55)
+    m = kit.tex_mat('Road', 'rocky_trail', scale=0.5, paint='#BC9C70', paint_amt=0.6)    # warm packed earth: reads apart from the limestone walls
     nt = m.node_tree
     bsdf = nt.nodes['Principled BSDF']
     uv = pt.node(nt, 'ShaderNodeUVMap', (-1300, -700))
@@ -130,7 +130,7 @@ def road_mat():
     nt.links.new(e.outputs['Value'], ad2.inputs[0])
     nt.links.new(ad.outputs['Value'], ad2.inputs[1])
     mr = pt.node(nt, 'ShaderNodeMapRange', (-450, -720))
-    mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = 0.08, 0.26
+    mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = 0.04, 0.18     # wider solid track (the Jericho road)
     nt.links.new(ad2.outputs['Value'], mr.inputs['Value'])
     nt.links.new(mr.outputs['Result'], bsdf.inputs['Alpha'])
     return m
@@ -279,8 +279,9 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
         protos = olive_protos(5, seed)
         # olive groves on our slope and down into the Kidron (the Mount of Olives); thinner across the valley
         # a real grove is dense (~1 tree / 100–150 m²): thick on the visible band just past our near ground, thinner beyond
-        scatter_trees(protos, mid, 1100, (-500, 500, near[3], 330), seed + 9,
-                      density=lambda x, y: 0.35 + 0.65 * max(0, fk.noise.noise(fk.V(x * 0.01, y * 0.01, 3)) + 0.4), scale=(0.7, 1.35))
+        # v2 road preview: the valley floor 150–330 m out read as a bare grey band → the Kidron groves (Gethsemane) thick there
+        scatter_trees(protos, mid, 2000, (-500, 500, near[3], 330), seed + 9,
+                      density=lambda x, y: 0.6 + 0.4 * max(0, fk.noise.noise(fk.V(x * 0.01, y * 0.01, 3)) + 0.4), scale=(0.7, 1.35))
         scatter_trees(protos, mid, 260, (-900, 900, near[3], 700), seed + 5,
                       density=lambda x, y: 0.25 + 0.75 * max(0, fk.noise.noise(fk.V(x * 0.006, y * 0.006, 7)) + 0.3), scale=(0.7, 1.35))
         scatter_trees(protos, bpy.data.objects['flankL'], 120, (-700, -62, near[2] - 200, near[3]), seed + 6, scale=(0.7, 1.3))

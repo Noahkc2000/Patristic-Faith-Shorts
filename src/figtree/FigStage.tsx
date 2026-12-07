@@ -73,9 +73,11 @@ export const Screen: React.FC<{children: React.ReactNode}> = ({children}) => (
 );
 
 /** a numbered image sequence rendered by Blender (public/figtree/<dir>/NNNN.png), frame f (1-based), held at the ends */
-export const Seq: React.FC<{dir: string; f: number; first: number; last: number; depth?: number; opacity?: number}> = ({dir, f, first, last, depth = 1, opacity = 1}) => {
+/** `screen`: for light-only layers rendered over BLACK (volumetric fire, embers) — added as light, never washed white by
+ *  straight-alpha PNG un-premultiplying (fig tree v2 lesson) */
+export const Seq: React.FC<{dir: string; f: number; first: number; last: number; depth?: number; opacity?: number; screen?: boolean}> = ({dir, f, first, last, depth = 1, opacity = 1, screen}) => {
   const k = Math.max(first, Math.min(last, Math.round(f)));
-  return <Plate src={`figtree/${dir}/${String(k).padStart(4, '0')}.png`} depth={depth} opacity={opacity} />;
+  return <Plate src={`figtree/${dir}/${String(k).padStart(4, '0')}.png`} depth={depth} opacity={opacity} style={screen ? {mixBlendMode: 'screen'} : undefined} />;
 };
 
 /** colour grade over the whole frame (CSS, hue-safe): contrast/saturation lift + a soft vignette */

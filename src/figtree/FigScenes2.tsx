@@ -472,7 +472,7 @@ export const S12: React.FC<ShotProps> = ({t, T}) => {
     <Stage t={t} keys={keys} shake={[hit(T.and3, 6), hit(T.burned, 5)]}>
       <Plate src="solomon" />
       {/* the real volumetric flames (Blender, own layer, 64 frames = the whole 2.1 s shot, rendered at half size) */}
-      <Seq dir="s12" f={(t - T.and3) * FPS + 1} first={1} last={64} />
+      <Seq dir="s12" f={(t - T.and3) * FPS + 1} first={1} last={64} screen />
       <Art>
         {[-260, -90, 80, 240].map((dx, i) => <SmokeColumn key={i} t={t} x={px + dx} y={ry + 40} n={12} o={0.5} size={46} wind={0.5} seed={`sol${i}`} />)}
         <Embers t={t} x={px} y={py} spread={420} height={1100} n={70} wind={50} seed="b586" />

@@ -126,8 +126,99 @@ def mats():
     herodian_blocks(M['ashlar'], 2.1, 1.0, 0.1, 0.014, 0.6, 0.15)
     herodian_blocks(M['ashlar_fine'], 1.4, 0.7, 0.07, 0.012, 0.45, 0.12)
     herodian_blocks(M['marble'], 3.2, 1.25, 0.0, 0.008, 0.25, 0.07, boss=False)     # the sanctuary: huge white stones, fine joints
+    # column shafts: veined white marble (not flat paint), drum joints every ~1.3 m, warm dust + hand-polish grime at the foot
+    M['col'] = kit.tex_mat('ColMarble', 'marble_01', scale=0.35, tint='#EFE6D4', tint_amt=0.35)
+    herodian_blocks(M['col'], 40.0, 1.3, 0.0, 0.006, 0.2, 0.05, boss=False)
+    grime_base(M['col'], 0.0, 2.6, '#9C8A6E', 0.42)
+    grime_base(M['ashlar'], 0.0, 3.0, '#9A8868', 0.3)
+    M['cedar'] = kit.tex_mat('CedarCeil', 'dark_wood', scale=0.9, tint='#7A4426', tint_amt=0.55)
+    M['cedar_panel'] = kit.tex_mat('CedarPanel', 'wood_table_worn', scale=0.7, tint='#8E5530', tint_amt=0.6)
     M['veil'] = veil_mat()
     return M
+
+
+def grime_base(m, z0, z1, col, amt):
+    """darken a material toward `col` near the floor (world z0 → none by z1): dust, splashes, hands — real stone is never clean
+    at its foot."""
+    nt = m.node_tree
+    b = nt.nodes['Principled BSDF']
+    src = b.inputs['Base Color'].links[0].from_socket if b.inputs['Base Color'].links else None
+    geo = pt.node(nt, 'ShaderNodeNewGeometry', (-900, -1400))
+    sep = pt.node(nt, 'ShaderNodeSeparateXYZ', (-700, -1400))
+    nt.links.new(geo.outputs['Position'], sep.inputs['Vector'])
+    ns = pt.node(nt, 'ShaderNodeTexNoise', (-700, -1600))
+    ns.inputs['Scale'].default_value = 3.0
+    ns.inputs['Detail'].default_value = 6
+    add = pt.node(nt, 'ShaderNodeMath', (-500, -1450))
+    add.operation = 'MULTIPLY_ADD'
+    nt.links.new(ns.outputs['Fac'], add.inputs[0])
+    add.inputs[1].default_value = (z1 - z0) * 0.5
+    nt.links.new(sep.outputs['Z'], add.inputs[2])
+    mr = pt.node(nt, 'ShaderNodeMapRange', (-350, -1450))
+    mr.inputs['From Min'].default_value, mr.inputs['From Max'].default_value = z1, z0
+    mr.inputs['To Max'].default_value = amt
+    nt.links.new(add.outputs['Value'], mr.inputs['Value'])
+    mx = pt.node(nt, 'ShaderNodeMix', (-150, -1300))
+    mx.data_type, mx.blend_type = 'RGBA', 'MULTIPLY'
+    nt.links.new(mr.outputs['Result'], mx.inputs['Factor'])
+    if src:
+        nt.links.new(src, mx.inputs['A'])
+    else:
+        mx.inputs['A'].default_value = b.inputs['Base Color'].default_value
+    mx.inputs['B'].default_value = pt.hex_lin(col)
+    nt.links.new(mx.outputs['Result'], b.inputs['Base Color'])
+
+
+def coffers(name, x0, x1, y0, y1, z, cell=2.3):
+    """a carved cedar coffered ceiling hung under a roof at height z (Royal Stoa: 'roofs adorned with deep sculptures in
+    wood, representing many sorts of figures' — Josephus, Antiquities 15.11.5): a beam grid, sunk cedar panels and a gilded
+    rosette in every coffer. Built as three meshes (beams / panels / rosettes) so thousands of coffers stay cheap."""
+    m = mats()
+    nx, ny = max(1, round((x1 - x0) / cell)), max(1, round((y1 - y0) / cell))
+    cx, cy = (x1 - x0) / nx, (y1 - y0) / ny
+    bw, bd = 0.34, 0.5
+
+    def add_box(bm, a0, a1, b0, b1, c0, c1):
+        r = bmesh.ops.create_cube(bm, size=1.0)
+        for v in r['verts']:
+            v.co = Vector(((v.co.x + 0.5) * (a1 - a0) + a0, (v.co.y + 0.5) * (b1 - b0) + b0, (v.co.z + 0.5) * (c1 - c0) + c0))
+    bm = bmesh.new()
+    for i in range(nx + 1):
+        x = x0 + i * cx
+        add_box(bm, x - bw / 2, x + bw / 2, y0, y1, z - bd, z)
+    for j in range(ny + 1):
+        y = y0 + j * cy
+        add_box(bm, x0, x1, y - bw / 2, y + bw / 2, z - bd * 0.8, z - 0.02)
+    # a stepped moulding inside each coffer (the 'deep' carving): a smaller frame one step up
+    for i in range(nx):
+        for j in range(ny):
+            ax, ay = x0 + i * cx + bw / 2, y0 + j * cy + bw / 2
+            bx, by = ax + cx - bw, ay + cy - bw
+            t = 0.12
+            add_box(bm, ax, bx, ay, ay + t, z - bd * 0.45, z - 0.02)
+            add_box(bm, ax, bx, by - t, by, z - bd * 0.45, z - 0.02)
+            add_box(bm, ax, ax + t, ay, by, z - bd * 0.45, z - 0.02)
+            add_box(bm, bx - t, bx, ay, by, z - bd * 0.45, z - 0.02)
+    me = bpy.data.meshes.new(name + '_beams')
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name + '_beams', me)
+    kit.COL.objects.link(o)
+    me.materials.append(m['cedar'])
+    box(name + '_panels', x0, x1, y0, y1, z - 0.03, z, m['cedar_panel'], bevel=0)
+    bm = bmesh.new()
+    for i in range(nx):
+        for j in range(ny):
+            px, py = x0 + (i + 0.5) * cx, y0 + (j + 0.5) * cy
+            r1 = bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=min(cx, cy) * 0.2, radius2=min(cx, cy) * 0.07, depth=0.14)
+            for v in r1['verts']:
+                v.co = Vector((v.co.x + px, v.co.y + py, -v.co.z + z - 0.1))
+    me = bpy.data.meshes.new(name + '_ros')
+    bm.to_mesh(me)
+    bm.free()
+    o = bpy.data.objects.new(name + '_ros', me)
+    kit.COL.objects.link(o)
+    me.materials.append(m['gold'])
 
 
 def veil_mat():
@@ -474,11 +565,18 @@ def porticoes(detail, x0=-220, x1=260, y0=-150, y1=130):
     sx = x1 - 32
     wall_run(x1, y0, x1, y1, 0, 22, 2.5, m['ashlar'], detail, crenel=False)
     for k, (o, h) in enumerate(((7, 15), (16, 22), (25, 22), (32, 15))):
-        colonnade(x1 - o, y0, x1 - o, y1, 0, h, 0.8 if h > 15 else 0.65, sp * 1.1, detail, m['marble'], m['marble'])
-    box('stoa_roof_side1', sx - 0.5, sx + 8, y0, y1, 15, 16.2, m['plaster'])
-    box('stoa_roof_side2', x1 - 8, x1 + 0.5, y0, y1, 15, 16.2, m['plaster'])
-    box('stoa_clerestory', x1 - 25.5, x1 - 15.5, y0, y1, 15, 26, m['ashlar_fine'])
-    box('stoa_roof_nave', x1 - 26.5, x1 - 14.5, y0, y1, 26, 27.5, m['roof_tile'])
+        colonnade(x1 - o, y0, x1 - o, y1, 0, h, 0.8 if h > 15 else 0.65, sp * 1.1, detail, m['col'], m['marble'])
+        box('stoa_architrave', x1 - o - 0.9, x1 - o + 0.9, y0, y1, h, h + 1.0, m['ashlar_fine'], bevel=0.04)
+    # two lower aisles (roof at 15 m) either side of the tall nave; the nave's clerestory walls stand on the 22 m rows
+    box('stoa_roof_side1', x1 - 32.9, x1 - 25, y0, y1, 15.9, 17.0, m['plaster'])
+    box('stoa_roof_side2', x1 - 16, x1 + 0.5, y0, y1, 15.9, 17.0, m['plaster'])
+    for o in (25, 16):      # the nave wall rises from the aisle ceilings (the 22 m columns become half-engaged above 15.9 m)
+        box('stoa_clerestory', x1 - o - 0.5, x1 - o + 0.5, y0, y1, 15.9, 27, m['ashlar_fine'])
+    box('stoa_roof_nave', x1 - 26.5, x1 - 14.5, y0, y1, 27, 28.5, m['roof_tile'])
+    if detail == 'near':
+        coffers('stoa_ceil1', x1 - 32, x1 - 25, y0, y1, 15.9, 2.33)
+        coffers('stoa_ceil2', x1 - 16, x1, y0, y1, 15.9, 2.3)
+        coffers('stoa_ceil_nave', x1 - 25, x1 - 16, y0, y1, 27, 2.25)
     # paving of the court
     box('court_pave', x0, x1, y0, y1, -0.3, 0.0, m['pave'], bevel=0)
 

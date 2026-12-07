@@ -243,7 +243,10 @@ def plate_courtwide(preview):
 
 def plate_courtside(preview):
     setup()
-    stalls([(233.0, -12, 90), (232.5, -2, 85), (233.5, 9, 95), (240, -6, 88), (240.5, 6, 92)], 7)
+    # stalls near the lens too (v2 preview: the near floor was an empty plaza) — kept off the actors' anchors
+    # (in the lens's view: at x≈224 the frame spans y≈−6.3…0.6)
+    stalls([(223.6, -6.2, 80), (224.6, 1.0, 100), (229.6, -7.6, 85), (229.8, 3.6, 90),
+            (233.0, -12, 90), (233.5, 8, 95), (240, -6, 88), (240.5, 6, 92)], 7)
     straw_and_dust((205, 245, -25, 20), 10)
     fk.haze_all()
     cam = fk.camera('CAM_courtside', (212.0, -4.0, 1.55), (240.0, -1.0, 5.2), lens=32, fstop=4.0, focus=(222, -3, 1.0))

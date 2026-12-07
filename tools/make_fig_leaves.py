@@ -43,7 +43,7 @@ def silhouette(rng, lobes):
     tips = []
     # lobe angles from straight up (degrees), lengths, widths
     if lobes == 5:
-        spec = [(0, 0.66, 0.34), (-54, 0.56, 0.31), (54, 0.56, 0.31), (-114, 0.32, 0.21), (114, 0.32, 0.21)]
+        spec = [(0, 0.62, 0.30), (-56, 0.54, 0.27), (56, 0.54, 0.27), (-118, 0.32, 0.19), (118, 0.32, 0.19)]
     else:
         spec = [(0, 0.64, 0.40), (-60, 0.54, 0.36), (60, 0.54, 0.36)]
     for ang, L, W in spec:
@@ -54,19 +54,31 @@ def silhouette(rng, lobes):
         ux, uy = math.sin(a), -math.cos(a)
         vx, vy = -uy, ux
         # spatulate lobe = a rounded tip disc + a tapering neck back to the palm (fig lobes are ROUND at the tip)
-        cx, cy = base[0] + ux * L * S * 0.72, base[1] + uy * L * S * 0.72
+        # v2 crown review: round discs read as CLOVER. A fig lobe is an elongated obovate blade (≈1.45× longer than wide)
+        # with a wavy, bluntly toothed (crenate) margin; the big middle lobe often carries two small side lobules.
+        cx, cy = base[0] + ux * L * S * 0.66, base[1] + uy * L * S * 0.66
         R = W * S * 0.5
+        el = 1.45
+        ph1, ph2 = rng.uniform(0, 6), rng.uniform(0, 6)
         pts = []
-        for i in range(97):
-            t = i / 96 * 2 * math.pi
-            wob = 1 + 0.022 * math.sin(t * 7 + rng.uniform(0, 6)) + 0.012 * math.sin(t * 17 + rng.uniform(0, 6))
-            pts.append((cx + math.cos(t) * R * wob, cy + math.sin(t) * R * wob))
+        for i in range(181):
+            t = i / 180 * 2 * math.pi
+            wob = 1 + 0.035 * math.sin(t * 9 + ph1) + 0.03 * max(0, math.sin(t * 23 + ph2)) ** 2
+            lx, ly = math.cos(t) * R * wob, math.sin(t) * R * wob * el      # ly along the lobe axis
+            pts.append((cx + vx * lx + ux * ly, cy + vy * lx + uy * ly))
         d.polygon(pts, fill=255)
+        if abs(ang) < 15 and lobes == 5:                      # side lobules on the middle lobe
+            for sg in (-1, 1):
+                a2 = math.radians(ang + sg * 38)
+                u2x, u2y = math.sin(a2), -math.cos(a2)
+                qx, qy = cx + u2x * R * 0.9, cy + u2y * R * 0.9
+                r2 = R * 0.42
+                d.ellipse([qx - r2, qy - r2, qx + r2, qy + r2], fill=255)
         nb = R * 0.5
         pts = [(base[0] - vx * nb, base[1] - vy * nb), (base[0] + vx * nb, base[1] + vy * nb),
                (cx + vx * R * 0.92, cy + vy * R * 0.92), (cx - vx * R * 0.92, cy - vy * R * 0.92)]
         d.polygon(pts, fill=255)
-        tips.append((base[0] + ux * L * S * 0.97, base[1] + uy * L * S * 0.97, ang))
+        tips.append((base[0] + ux * (L * S * 0.66 + W * S * 0.5 * 1.38), base[1] + uy * (L * S * 0.66 + W * S * 0.5 * 1.38), ang))
     # palm + cordate base (two shoulders either side of the stalk)
     d.ellipse([base[0] - S * 0.19, base[1] - S * 0.36, base[0] + S * 0.19, base[1] - S * 0.02], fill=255)
     for sx in (-1, 1):
@@ -148,7 +160,7 @@ def make(idx, seed, dry=0.0, lobes=5):
 
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
-    for i, (sd, lb) in enumerate([(11, 5), (23, 5), (37, 3), (41, 5)]):
+    for i, (sd, lb) in enumerate([(11, 5), (23, 5), (37, 5), (41, 3)]):
         make(i, sd, 0.0, lb)
     for i, (sd, lb, dr) in enumerate([(51, 5, 0.55), (63, 3, 0.8), (77, 5, 1.0)]):
         make(10 + i, sd, dr, lb)
