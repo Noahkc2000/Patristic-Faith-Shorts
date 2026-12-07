@@ -258,13 +258,13 @@
    ]
   },
   "andrew": {
-   "x": 36.7,
-   "y": 1247.4,
-   "pxPerM": 168.64,
+   "x": 321.9,
+   "y": 1195.4,
+   "pxPerM": 134.56,
    "world": [
-    2.1,
-    10.4,
-    -1.34112548828125
+    3.7,
+    12.6,
+    -1.6414794921875
    ]
   },
   "john": {
@@ -666,7 +666,7 @@
   "courtwide": "courtwide.png",
   "crown": "crown.png",
   "dbg": "dbg_preview.png",
-  "dead": "dead_preview.png",
+  "dead": "dead.png",
   "desk2": "desk2_preview.png",
   "desk": "desk_preview.png",
   "hook_a": "hook_a.png",
