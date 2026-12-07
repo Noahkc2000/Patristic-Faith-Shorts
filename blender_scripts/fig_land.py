@@ -290,7 +290,13 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
                                    # cells), so −0.3 still left gaps to look under; a drop facing away from the camera is never seen
         return s0 + (mfn0(x, y) - s0) * sstep(near[3], near[3] + 150, y)
     mid = fk.terrain('mid', -1600, 1600, near[3] - 2, 3300, (200, 230), mfn, FM)
-    farf = lambda x, y: base(3300) + 40 + 160 * fk.noise.noise(fk.V(x * 0.0009 + seed, y * 0.0009, 0)) + 60 * fk.noise.noise(fk.V(x * 0.003, y * 0.003, seed))
+    farf0 = lambda x, y: base(3300) + 40 + 160 * fk.noise.noise(fk.V(x * 0.0009 + seed, y * 0.0009, 0)) + 60 * fk.noise.noise(fk.V(x * 0.003, y * 0.003, seed))
+    # v4 olives14 (ray-cast: viewdot < 0 at 3.7–4.5 km): 'far' began up to 200 m ABOVE mid's back edge — a cliff with a gap
+    # under it; an 85 mm lens looked UP at its underside (the bare orange 'dune'; its groves sat on top, unseen). Now it starts
+    # 3 m under mid's edge and rises into its own hills over 1.6 km, so the slope we see is the top surface, groves and all
+    def farf(x, y):
+        s0 = mfn0(x, 3250.0) - 3.0
+        return s0 + (farf0(x, y) - s0) * sstep(3250.0, 4850.0, y)
     fk.terrain('far', -9000, 9000, 3250, 12000, (150, 90), farf, FM)
     # the Mount of Olives' own flanks left and right of the near ground (so a wide lens never sees an edge)
     fk.terrain('flankL', -1600, near[0] + 0.5, near[2] - 400, near[3] + 0.5, (80, 90), flank_l, FM)
