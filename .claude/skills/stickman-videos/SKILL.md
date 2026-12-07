@@ -14,6 +14,7 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
 - **Still shared with the Christian channel:** plain-language explanations; save work to `main` (pull --rebase, push);
   never commit raw SFX libraries, owner clips or `.mp4` files; the automated QA habit; hard cuts (no crossfades);
   loudness −14 LUFS / TP ≤ −1 dBTP; send deliverables with SendUserFile; log every owner correction in `LESSONS.md` here.
+- **Shared background tools:** both channels use the background kit `src/fx/` (Sky, Water, Weather, Architecture, noise). Share TOOLS, never RULES or LOOK. A shared tool may gain NEW options, but its default output must never change (add a setting instead), so no video on either channel changes on re-render. When the owner changes a background rule or setting, he names the video(s) or channel: apply it ONLY there, and log it in that channel's LESSONS.md. Check `docs/FX_KIT.md` before drawing a new sky, sea, weather or stone.
 - **Switch back** when the owner talks about the Christian channel, saints, Bible, the Church → use `apostolic-shorts`.
 - Code for this channel lives ONLY in `src/stickman/`, `blender_scripts/stickman_*`, `public/stickman/`, `tools/*stick*`,
   `voiceover/scripts/stick_*`. Never change `src/characters/Person.tsx` for this channel (that is the Christian rig).

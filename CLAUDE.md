@@ -23,6 +23,10 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   scale) and `PEOPLE_AND_DRESS.md` (who wears what, by job and era). Engine code: src/stickman/engine/.
 #   STICKMAN ANIMATION STANDARD (owner, 2026-12-07): the "MASTER REMOTION 2D STICKMAN ANIMATION & ENGAGEMENT SPECIFICATION"
 #   at the END of this file + the rig build spec `.claude/skills/stickman-videos/references/RIG_ENGINE_SPEC.md`.
+#   ★ SHARED BACKGROUND TOOLS (owner, 2026-12-07): both channels use `src/fx/` (Sky, Water, Weather, Architecture, noise) —
+#   share TOOLS, never RULES or LOOK. A shared tool may gain NEW options but its DEFAULT output never changes (add a setting
+#   instead), so no video on either channel changes when re-rendered. When the owner changes a background rule or setting he
+#   names the video(s) or channel: apply it ONLY there (log it in that channel's LESSONS.md); never carry it across on your own.
 # ★ NEW CLAUDE ACCOUNT / ENVIRONMENT (owner, 2026-12-05): owner steps in `docs/NEW_ACCOUNT_SETUP.md`; Claude's part = `/setup-account`
 #   (.claude/commands/setup-account.md: access check, tools, FilmCow library, API keys via secure form, proof render, setup script).
 #   SAVE TO main (owner, 2026-12-05): the owner works from two Claude accounts on this ONE repo. Every session commits and pushes

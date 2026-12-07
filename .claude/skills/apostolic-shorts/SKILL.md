@@ -14,6 +14,9 @@ is for ALL Christians and never presents itself as Orthodox (wording table), Scr
 political questions answered from Scripture, and HIDDEN ENDINGS (payoff = last line, no wrap-up, no fade, unresolved score, loop).
 Idea bank: `docs/VIDEO_IDEAS.md`.**
 
+**Shared background tools (owner, 2026-12-07):** `src/fx/` is also used by the Stickman channel — add new options, never change
+a tool's default look. Background rule changes apply only to the videos/channel the owner names.
+
 Files in this skill (open them when the step needs them):
 - **`references/REALISM_STANDARD.md` — READ FOR EVERY VIDEO (owner, 2026-12-07): real detailed places (Blender plates), characters
   on measured ground, depth-slice parallax for camera moves, planted walking, rigid-body physics for anything that falls/tips,

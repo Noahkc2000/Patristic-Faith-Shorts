@@ -1,5 +1,9 @@
 # FX KIT — skies, weather, water, light and stone (src/fx) — 2026-12-06
 
+> **SHARED BY BOTH CHANNELS (owner, 2026-12-07).** Christian videos AND Stickman videos (captain, Pig War) use this kit.
+> Add new props/options freely, but never change what an existing component draws by default — that would silently change
+> finished videos on the other channel. Background rule changes apply only to the videos or channel the owner names.
+
 A reusable kit of Remotion SVG components for richer backgrounds. It is deterministic (it always draws the same thing for
 the same `t`, in seconds), so every render matches. The research behind every choice is in `docs/research/VISUAL_RESEARCH.md`.
 Test scenes are in `src/fx/FXLab.tsx`, as the compositions **FXStorm, FXDawn, FXInterior and FXCity** (5 s each).
