@@ -405,3 +405,9 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   with a ray-cast: `viewdot < 0` on a hit = you are seeing a backface. (Fixed twice: near→mid at 150 m, mid→far at 3.25 km.)
 - (fig v2, round 4) MACRO PROPORTIONS: fig blade 35–40 cm vs paggim 1.5–2 cm vs twig ~2 cm. Too-big figs read as peas,
   too-small as beads; petioles are leaf-green and run INTO the blade's sinus (alpha margins on leaf cards leave stubs).
+- (fig v2, round 4) HOLDOUTS KILL BOUNCE LIGHT: a set made `is_holdout` returns no indirect light, so a prop rendered over a
+  plate (the S7 table) comes out near-black in shade. Hide the set from the CAMERA only (`o.visible_camera = False`) when
+  nothing in the set must occlude the prop; keep holdouts only where the set has to hide the prop (foreground trees).
+- (fig v2, round 4) NEVER CALL bpy.ops IN A PER-OBJECT LOOP IN A BIG SCENE: each operator re-evaluates the whole scene
+  (tens of thousands of grass/olive objects) — 1,000 `rigidbody.object_add` calls ran 90+ min without finishing. Select
+  them all and call `rigidbody.objects_add` ONCE (or use the data API). If a job is silent for long, `py-spy dump --pid`.
