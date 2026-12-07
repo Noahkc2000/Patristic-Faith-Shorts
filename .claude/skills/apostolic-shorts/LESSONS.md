@@ -382,3 +382,9 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   scan textures + per-shot grade, 5+ tree prototypes with varied scale.
 - Cloud-box limits learned: 14.3 GB memory for everything — one heavy land plate at a time; convert grove curves to meshes;
   no 1.3 M-face scans in scatters; textures capped at 2K. Use `AFA_SEQ=1` (fewer bounces) + persistent data for sequences.
+- Round 2 (my own preview review, before the owner saw it): every new plate gets a half-size preview and a hard look before
+  its final — v2 previews caught a box-like burning temple with a flat white doorway, a starry sky over a burning city, smooth
+  copper pillars, "lava tile" beams, pink-steam fire (transparent PNG un-premultiply → render fire over black + screen blend),
+  clover-shaped fig leaves, a stoa with a plaster ceiling and a sky gap, stalls outside the frame, a road shot 5 m up where the
+  road was a thin line, a dead-tree shot with two disciples outside the frame, and a grey "asphalt" valley band. All fixed;
+  the rules are in REALISM_STANDARD.md §8b. Also: Remotion bundles fill /tmp (stills.mjs now cleans up).

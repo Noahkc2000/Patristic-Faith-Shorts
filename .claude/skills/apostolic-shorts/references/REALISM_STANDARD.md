@@ -86,6 +86,27 @@ This file is the standard for EVERY Christian-channel video from now on. It wins
 - **Temples**: every built wall gets Herodian blocks with drafted margins (`herodian_blocks` shader), a cornice, a string
   course and pilasters; the sanctuary porch frame and inner walls gold, the veil (blue/scarlet/purple/linen) before the doors.
 - **Markets**: awnings on poles, storage jars, baskets and buckets round every stall — a court is never an empty showroom.
+  Put stalls INSIDE the lens's view (work out the frame width at that distance: width ≈ 2·d·tan(hFOV/2); lens 30 on a
+  portrait frame ≈ ±18.6°) — v2's "near" stalls were all outside the frame.
+- **Fig leaves, round 2**: round lobe tips read as CLOVER. Lobes are elongated (≈1.45× longer than wide), the margin wavy and
+  bluntly toothed, the middle lobe with two small side lobules. Check a leaf sheet before any tree render.
+- **Fire** = a Principled Volume in WORLD-METRE noise (tongues ≈ 2.5 m wide, 9 m tall; box-relative coords gave 2–3 milky blobs),
+  noise contrast ×1.5, base ON the roof (not inside it), emission ≈ 3 (≥ 6 clips to white in AgX), blackbody 800–1650 K, a soot
+  rim. Render it as LIGHT OVER BLACK (film not transparent, world strength 0, everything else holdout) and add it in Remotion
+  with `<Seq … screen />` (mix-blend-mode screen). A transparent PNG un-premultiplies thin glowing volume (alpha ≈ 0.05)
+  and turns flames into pink steam.
+- **Glowing doors/windows**: emission 1.5–2.6, never 6+ (AgX turns big emissive areas into flat white panels). A doorway is a
+  real opening with depth (porch walls, inner door, a light inside), never a glowing rectangle on a wall.
+- **Burning places**: the sky is smoke (a big volume over the whole view, lit from below), the floor has charred beams with
+  embers in PATCHES (noise-masked cracks — every crack glowing reads as cartoon lava tiles), scorch decals, knocked-over jars.
+- **Bronze/metal**: tarnish mottling + roughness variation; cast details (lathe-turned capitals, chequer nets, pomegranates
+  with crowns — 1 Kings 7). A smooth uniform metal tube reads as plastic.
+- **Columns** get veined marble + drum joints + dust/grime at the foot (`grime_base`); stoa ceilings are carved coffers
+  (`coffers()`, Josephus Ant. 15.11.5) — never a flat plaster slab. Check roofs for sky gaps between aisles and nave.
+- **Distant land in shadow** (valley floors beyond a brow) reads as a grey asphalt band: break it with dense groves; ray-cast
+  from the camera to find what a band actually is before guessing.
+- **Disk**: every Remotion bundle copies all of public/ (the sound library!) to /tmp — `tools/stills.mjs` now deletes it;
+  any script that calls `bundle()` must do the same. A full disk silently breaks renders.
 
 ## 9. Research first
 - Before modelling a place or object: read src/lore/, look at reference photos/reconstructions (Holyland Model of Jerusalem,
