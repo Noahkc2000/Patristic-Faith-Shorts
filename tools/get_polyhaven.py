@@ -40,6 +40,9 @@ for aid in ids:
     elif kind == 'hdri':
         f = files['hdri'][res]['hdr']
         get(f['url'], ROOT / 'hdris' / f'{aid}_{res}.hdr')
-    with open(ROOT / 'LICENSES_polyhaven.txt', 'a') as fh:
-        fh.write(f'{kind}\t{aid}\t{res}\tCC0 https://polyhaven.com/a/{aid}\n')
+    lic = ROOT / 'LICENSES_polyhaven.txt'
+    line = f'{kind}\t{aid}\t{res}\tCC0 https://polyhaven.com/a/{aid}\n'
+    if not lic.exists() or line not in lic.read_text():          # log each asset once (re-runs don't duplicate)
+        with open(lic, 'a') as fh:
+            fh.write(line)
     print('ok', kind, aid)
