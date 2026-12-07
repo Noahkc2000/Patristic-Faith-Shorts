@@ -37,6 +37,14 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 # ★ MOTION + REALISTIC SETS (owner, 2026-12-07): read `.claude/skills/apostolic-shorts/references/MOTION_PHYSICS_AND_REALISTIC_SETS.md`
 #   before any character action or set: movement/physics cycles, face+body expressions, contact shadows, rim light, CameraRig,
 #   PropPop and realistic Blender period sets — taken from the Stickman skill, adapted to reverence; character looks UNCHANGED.
+# ★ VISUAL & HISTORICAL KNOWLEDGE BASE (owner, 2026-12-07): `src/lore/` (start at src/lore/README.md) — read the matching file
+#   BEFORE any biblical/early-Church character, set, landscape or scene: 01 people & attire (period dress by class, the High
+#   Priest per Exodus 28, Roman auxiliaries vs legionaries, icon identifiers), 02 architecture (basalt Capernaum vs limestone
+#   Judea, flat mud roofs, Herodian margins, the Temple court by court, catacombs, basilicas), 03 landscapes & plants (NEVER
+#   prickly pear/agave/maize/eucalyptus/pine forests; narrow muddy Jordan), 04 staging for 25 iconic scenes (reclining Last
+#   Supper, Passover full moon at Gethsemane, Damascus at noon on foot, flames above heads at Pentecost). Colours:
+#   src/lore/historicalPalettes.ts. Light + shadows: src/components/environment/AtmosphericLighting.tsx (ONE <LightRig> per
+#   scene; contact + cast shadow under every figure; hue-neutral shadows). Holy figures keep their icon/cast looks; no halos.
 # ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked.
 
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read

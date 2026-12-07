@@ -354,3 +354,8 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   `references/MOTION_PHYSICS_AND_REALISTIC_SETS.md`, adapted to robed Person characters and the reverence rules (no squash/stretch,
   ragdoll, laughing, smug, flinch or facepalm on holy figures; no steam puffs; quiet tears only). The new cycles/reactions are
   built once in `src/characters/motion/` the first time a script needs them — never mixed with `src/stickman/`.
+
+## 2026-12-07 — Visual & Historical Knowledge Base (owner request)
+- `src/lore/` holds the researched reference (people/attire, architecture, landscapes/plants, 25 scene blueprints, palettes) and
+  `src/components/environment/AtmosphericLighting.tsx` the light/shadow/air engine (test comp `LoreLightingLab`). Holy figures keep
+  their cast looks; no halos. CastShadow flattens the real drawing onto the ground — pass the same element you draw.

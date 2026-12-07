@@ -15,6 +15,9 @@ political questions answered from Scripture, and HIDDEN ENDINGS (payoff = last l
 Idea bank: `docs/VIDEO_IDEAS.md`.**
 
 Files in this skill (open them when the step needs them):
+- **`src/lore/` (repo) — the VISUAL & HISTORICAL KNOWLEDGE BASE (owner, 2026-12-07): period dress, architecture, landscapes and
+  plants, 25 scene staging blueprints, historical palettes, and the lighting/shadow engine (`src/components/environment/
+  AtmosphericLighting.tsx`). Read the matching file before designing any biblical or early-Church scene.**
 - **`references/MOTION_PHYSICS_AND_REALISTIC_SETS.md` — MOVEMENT, PHYSICS, FACE+BODY EXPRESSIONS and REALISTIC BLENDER SETS
   (owner, 2026-12-07; taken from the Stickman skill and adapted to the Person rig + reverence rules; character LOOKS unchanged):
   no linear motion, anticipation/follow-through/arcs, contact shadows + rim light, 4 depth planes, walk/run/sit/stand/jump/

@@ -60,10 +60,12 @@ import {BannerLamplightBible, BannerLamplit, BannerLampstand} from './brand/Bann
 import {BannerLampstand2} from './brand/Banner2';
 import {ProfileLamp, ProfileLampstand} from './brand/ProfilePic';
 import {FXCity, FXDawn, FXInterior, FXStorm} from './fx/FXLab';
+import {LoreLightingLab} from './lore/LoreLightingLab';
 import {FPS, H, W} from './theme';
 
 export const RemotionRoot: React.FC = () => (
   <>
+    <Composition id="LoreLightingLab" component={LoreLightingLab} durationInFrames={150} fps={FPS} width={W} height={H} />
     <Composition id="Episode1" component={Episode1} durationInFrames={episode1Duration} fps={FPS} width={W} height={H} />
     <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={150} fps={FPS} width={W} height={H} />
     <Composition id="FathersSheet" component={FathersSheet} durationInFrames={90} fps={FPS} width={W} height={H} />
