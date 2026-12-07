@@ -40,7 +40,7 @@ END = F(T_NOT + 0.15)
 def block(name, cx, cy, cz, sx, sy, sz, mat):
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
-    bmesh.ops.create_cube(bm, size=1.0)
+    bmesh.ops.create_cube(bm, size=2.0)          # sx/sy/sz are HALF sizes (v2 test: size=1 built every block at half size → a wall of floating tiles)
     for v in bm.verts:
         v.co = Vector((v.co.x * sx, v.co.y * sy, v.co.z * sz))
     bm.to_mesh(me)
