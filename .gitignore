@@ -49,3 +49,9 @@ public/stickman/bats/fx.wav
 public/stickman/surgeon/fx.wav
 public/stickman/sig/
 assets/textures/*
+# Stickman realistic-room renders: previews + raw 16-bit plates (converted plates are added with `git add -f` after tools/stick_plates.sh)
+public/stickman/*_preview.png
+public/stickman/living_*.png
+public/stickman/office_*.png
+public/stickman/kitchen2_*.png
+stickman_sound_signature_demo.mp3
