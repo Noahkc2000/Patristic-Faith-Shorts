@@ -295,13 +295,13 @@ def plate_macro(preview):
     nz = nt.nodes.new('ShaderNodeTexNoise')
     nz.inputs['Scale'].default_value = 60.0
     ramp = nt.nodes.new('ShaderNodeValToRGB')
-    ramp.color_ramp.elements[0].color = pt.hex_lin('#7D8A66')
-    ramp.color_ramp.elements[1].color = pt.hex_lin('#A9B08E')
+    ramp.color_ramp.elements[0].color = pt.hex_lin('#5E6A4C')   # v6: v5's pale sage read as plastic tubing
+    ramp.color_ramp.elements[1].color = pt.hex_lin('#858C70')
     nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], bs.inputs['Base Color'])
     bs.inputs['Roughness'].default_value = 0.55
     cu.materials.append(sm)
-    cu.bevel_depth = 0.014                       # a fig shoot is a finger-thick stem, not a vine (v4 preview)
+    cu.bevel_depth = 0.0105                      # a fig shoot is a finger-thick stem, not a vine (v4); v5 at 0.014 read as a pipe
     D = (tip - base).normalized()
     # leaves FACE THE LENS (the big lobed fig blade is what says "fig"; v3's tree-style cards were edge-on), each on a petiole
     # from a node on the twig, alternating sides, the youngest small at the tip
@@ -347,6 +347,10 @@ def plate_macro(preview):
     kit.COL.objects.link(lv)
     for mm in mats['leaves']:
         lme.materials.append(mm)
+    pm = bpy.data.materials.new('Petiole')                 # v6: petioles are leaf-green, not the twig's grey (v5 white stubs)
+    pm.use_nodes = True
+    pm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = pt.hex_lin('#5C7434')
+    pm.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = 0.5
     for k, (p0, p1) in enumerate(pet):                     # petioles: thin green stalks, slightly arched
         pc = bpy.data.curves.new(f'petiole{k}', 'CURVE')
         pc.dimensions = '3D'
@@ -358,7 +362,7 @@ def plate_macro(preview):
             bp.handle_left_type = bp.handle_right_type = 'AUTO'
         po = bpy.data.objects.new(f'petiole{k}', pc)
         kit.COL.objects.link(po)
-        pc.materials.append(sm)
+        pc.materials.append(pm)
     # the paggim: small green pear-shaped figs in the leaf axils along the last part of the twig
     fm = bpy.data.materials.new('Paggim')
     fm.use_nodes = True
@@ -403,7 +407,7 @@ def plate_macro(preview):
         # the narrow (stalk) end at the twig, the round eye end pointing out and a little down
         outd = (right * side * 0.8 - fwd * 0.3 - up * 0.35 + Vector((rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2), 0))).normalized()
         o.rotation_euler = Vector((0, 0, 1)).rotation_difference(outd).to_euler()
-        s_ = rng.uniform(0.9, 1.15) * (0.44 - 0.022 * k)        # paggim are small (1–2 cm, v5 preview: v4 read as peas), smaller toward the tip
+        s_ = rng.uniform(0.9, 1.15) * (0.6 - 0.025 * k)         # paggim ~1.5–2.2 cm (v4 read as peas next to small leaves, v5 as beads), smaller toward the tip
         o.location = q + outd * (0.046 * s_ + 0.002)          # the mesh's tapered neck (z −0.046) sits on the twig
         o.scale = (s_, s_, s_)
         figs.append(o)
