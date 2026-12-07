@@ -311,7 +311,7 @@ def plate_macro(preview):
     lbm = bmesh.new()
     uvl = lbm.loops.layers.uv.new()
     pet = []
-    spec = [(2, -1, 0.33, 0.16), (5, 1, 0.31, 0.15), (8, -1, 0.27, 0.13), (10, 1, 0.19, 0.1), (12, -1, 0.1, 0.06)]   # node, side, size, petiole (blades ~8× a fig)
+    spec = [(2, -1, 0.42, 0.09), (5, 1, 0.40, 0.085), (8, -1, 0.34, 0.075), (10, 1, 0.24, 0.06), (12, -1, 0.13, 0.04)]   # node, side, size, petiole (v5: blades ~12× a fig, short thick petioles)
     for (kk, side, size, plen) in spec:
         n0 = path[kk]
         outv = (right * side * 0.8 + up * 0.6 - D * 0.25).normalized()
@@ -350,7 +350,7 @@ def plate_macro(preview):
     for k, (p0, p1) in enumerate(pet):                     # petioles: thin green stalks, slightly arched
         pc = bpy.data.curves.new(f'petiole{k}', 'CURVE')
         pc.dimensions = '3D'
-        pc.bevel_depth, pc.bevel_resolution = 0.004, 2
+        pc.bevel_depth, pc.bevel_resolution = 0.0055, 2
         ps = pc.splines.new('BEZIER')
         ps.bezier_points.add(2)
         for bp, q in zip(ps.bezier_points, (p0, p0.lerp(p1, 0.5) + up * 0.01, p1)):
@@ -403,8 +403,8 @@ def plate_macro(preview):
         # the narrow (stalk) end at the twig, the round eye end pointing out and a little down
         outd = (right * side * 0.8 - fwd * 0.3 - up * 0.35 + Vector((rng.uniform(-0.2, 0.2), rng.uniform(-0.2, 0.2), 0))).normalized()
         o.rotation_euler = Vector((0, 0, 1)).rotation_difference(outd).to_euler()
-        s_ = rng.uniform(0.9, 1.15) * (0.62 - 0.03 * k)          # paggim are small (1.5–2.5 cm), smaller toward the tip
-        o.location = q + outd * (0.046 * s_ + 0.006)          # the mesh's tapered neck (z −0.046) sits on the twig
+        s_ = rng.uniform(0.9, 1.15) * (0.44 - 0.022 * k)        # paggim are small (1–2 cm, v5 preview: v4 read as peas), smaller toward the tip
+        o.location = q + outd * (0.046 * s_ + 0.002)          # the mesh's tapered neck (z −0.046) sits on the twig
         o.scale = (s_, s_, s_)
         figs.append(o)
     tgt = sum((o.location for o in figs), Vector()) / len(figs)
