@@ -12,6 +12,8 @@ import {OneEleven} from '../Aircraft';
 import type {BeatProps} from '../../timeline';
 
 const K = 230, DX = -430, OX = 160 + DX + (32.6 - 16) * K, OY = 1808; // nose tip off-screen left (x −270); main-gear origin far off-screen right
+/** the exterior close-up frame: px per metre and where the aircraft origin (ground under the mid-fuselage) sits */
+export const EXT = {K, OX, OY};
 // the windscreen line in screen coords (front-low → rear-high) and the roof: everything below them is INSIDE the cockpit
 const CLIP = 'M -200 -200 L 1400 -200 L 1400 819 L 895 883 L 845 888 L 606 1077 L 597 1084 Q 300 1120 160 1188 L -200 1188 Z';
 

@@ -20,10 +20,19 @@ export type GrassProps = {
   wind?: number; // m/s — sway amplitude and gust speed
   density?: number; // blades per row multiplier
   lightFrom?: 'left' | 'right';
+  /** ground SCROLL for a camera tracking a moving vehicle: px the ground has moved at depth `refY` (e.g. the runway);
+   *  each row moves ∝ its depth (rows nearer than refY faster, farther slower) — perspective parallax. */
+  scroll?: number; refY?: number; horizon?: number;
+  /** ground speed in px/s at refY → horizontal motion blur per row (fast near rows smear into streaks) */
+  speed?: number;
 };
 
-export const GrassField: React.FC<GrassProps> = ({t, top, bottom = 1980, w = 1080, seed = 1, base = '#6F8B3A', light = '#B9C766', dark = '#3E5A24', far = '#9DB07A', wind = 4, density = 1, lightFrom = 'right'}) => {
+export const GrassField: React.FC<GrassProps> = ({t, top, bottom = 1980, w = 1080, seed = 1, base = '#6F8B3A', light = '#B9C766', dark = '#3E5A24', far = '#9DB07A', wind = 4, density = 1, lightFrom = 'right', scroll = 0, refY, horizon, speed = 0}) => {
   const id = `gf${seed}`;
+  const hz = horizon ?? top - 120, ry = refY ?? top + 80;
+  const par = (y: number) => Math.max(0.2, Math.min(4, (y - hz) / Math.max(1, ry - hz)));
+  const wrap = (x: number) => ((((x + 40) % (w + 80)) + (w + 80)) % (w + 80)) - 40;
+  const blurDefs: React.ReactNode[] = [];
   const H = bottom - top;
   const rows: React.ReactNode[] = [];
   // perspective rows: depth k 0 (far) → 1 (near); blade height ∝ k^1.4
@@ -36,7 +45,7 @@ export const GrassField: React.FC<GrassProps> = ({t, top, bottom = 1980, w = 108
     const blades: string[] = [];
     const tips: string[] = [];
     for (let i = 0; i < n; i++) {
-      const x = (rnd(i, 1, seed + r) * (w + 80)) - 40;
+      const x = wrap((rnd(i, 1, seed + r) * (w + 80)) - 40 - scroll * par(y));
       const h = bh * (0.55 + 0.7 * rnd(i, 2, seed + r));
       // traveling gust: phase along x, slower big sway + fast flutter, tips bend most
       const gust = Math.sin(x * 0.006 - t * (0.8 + wind * 0.15) + r * 0.3) * 0.5 + 0.5;
@@ -48,8 +57,10 @@ export const GrassField: React.FC<GrassProps> = ({t, top, bottom = 1980, w = 108
       if (rnd(i, 4, seed + r) > 0.55) tips.push(`M ${(x + lean * 0.5 + bend * 0.5).toFixed(1)} ${(y - h * 0.6).toFixed(1)} Q ${(x + lean * 0.8 + bend * 0.8).toFixed(1)} ${(y - h * 0.85).toFixed(1)} ${tipX.toFixed(1)} ${tipY.toFixed(1)}`);
     }
     const shade = r % 3 === 0 ? dark : base;
+    const mb = Math.min(70, (speed * par(y)) / 30 * 0.45); // px of smear per frame (shutter ≈ half a frame)
+    if (mb > 1.5) blurDefs.push(<filter key={r} id={`${id}m${r}`} x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation={`${mb.toFixed(1)} 0`} /></filter>);
     rows.push(
-      <g key={r}>
+      <g key={r} filter={mb > 1.5 ? `url(#${id}m${r})` : undefined}>
         <path d={blades.join(' ')} fill={shade} opacity={0.75 + 0.25 * k} />
         <path d={tips.join(' ')} stroke={light} strokeWidth={1 + 2.4 * k} fill="none" strokeLinecap="round" opacity={0.55 + 0.3 * k} />
       </g>,
@@ -59,7 +70,7 @@ export const GrassField: React.FC<GrassProps> = ({t, top, bottom = 1980, w = 108
   const patches = Array.from({length: 14}, (_, i) => {
     const k = rnd(i, 5, seed), y = top + H * Math.pow(k, 1.3);
     const s = 0.2 + k;
-    return <ellipse key={i} cx={rnd(i, 6, seed) * w} cy={y} rx={180 * s} ry={34 * s} fill={i % 3 ? dark : light} opacity={i % 3 ? 0.22 : 0.18} />;
+    return <ellipse key={i} cx={wrap(rnd(i, 6, seed) * w - scroll * par(y))} cy={y} rx={180 * s} ry={34 * s} fill={i % 3 ? dark : light} opacity={i % 3 ? 0.22 : 0.18} />;
   });
   return (
     <g>
@@ -74,6 +85,7 @@ export const GrassField: React.FC<GrassProps> = ({t, top, bottom = 1980, w = 108
           <stop offset="1" stopColor={light} stopOpacity={0} />
         </linearGradient>
         <filter id={`${id}b`}><feGaussianBlur stdDeviation={10} /></filter>
+        {blurDefs}
       </defs>
       <rect x={-60} y={top} width={w + 120} height={H + 60} fill={`url(#${id}g)`} />
       <g filter={`url(#${id}b)`}>{patches}</g>

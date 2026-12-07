@@ -205,3 +205,33 @@
   so Stickman captions (y ≈ 1290) looked "missing". Now it reads the band you give it — Stickman: `CAP_BAND=1190,1382`.
   R5 does not see a cut that stays on the same set (b10 → b11 runway): give such a beat a NEW framing on its first frame
   (023 b11: hard cut to a tight low frame on the nose wheel, pull out as the jet climbs).
+
+## 2026-12-07 — 023 captain v3: the owner's frame-by-frame review (all fixed) → PRE_RENDER_CHECKLIST.md
+- Owner: "i know you can do these things first try … double check and create a rule around this so there are less mess
+  ups" → `references/PRE_RENDER_CHECKLIST.md` (mandatory before every full render).
+- PILOTS LOOK LIKE REAL PILOTS: headsets in the cockpit (rig `hat: 'headset'`), 4/3 epaulette stripes; caps only outside.
+- COCKPIT GAUGES are real instruments (Gauges.tsx: ASI, attitude, altimeter, VSI, HSI, engine column, annunciators, gear
+  lever) — never blank circles. A POV over the shoulders shows them.
+- A MAN HALF OUT OF A WINDOW: no legs outside (they stayed inside, knees caught); arms trail aft BEHIND his head (draw the
+  rig's arms layer first) — otherwise he reads as "standing in the window with his arms up". Wind pins him flat.
+- "HIS KNEES WERE CAUGHT" = show the KNEE joint hooked on the controls in a side insert at the rig's real leg length, with
+  a pointer + label. Don't stretch legs; don't show a shin and call it a knee.
+- CREW HOLDING HIS BELT: every fist target checked numerically for reach; fists drawn over the belt after his body.
+- Tried (owner asked to try): a side cutaway of the cockpit with his head out of the top. Three versions — the crew's
+  heads covered everything / his arm crossed his face / the slot looked cramped and tangled at the rig's head size.
+  Kept the clearer front view (his head and torso out above the frame, the crew's white-knuckle fists on his belt) and
+  said so. Judgement calls are allowed, with the reason.
+- HOSPITAL CASTS: drawn by the rig along the forearm bone (`cast`/`bandage` on Stick) on the correct side — he faces us,
+  so HIS right arm = viewer's LEFT. No headset/tie in bed (hospital gown look `PATIENT`). Hands + cast above the captions.
+- BOLTS: real A211 parts — countersunk head + cross recess + plain shank + thread (`Bolt`, `BoltHead` in Aircraft.tsx);
+  the stores room is a real room (block wall, caged tubes, racking with bins, STORES sign, extinguisher, aisle line); the
+  carousel drawers carry the real part numbers (A211-7D / 8C / 8D); an insert shows the old bolt beside a new one from the
+  8C drawer, "≈" — they looked the same by eye.
+- A SIDE-WINDOW pose (head hanging upside down by the DV window) read as a muddy blob at phone size → kept the folded-
+  over-the-roof pose (also where he was for most of the 20 min) and the same pose in every exterior shot.
+- RUNWAYS: the grass moves at the plane's ground speed (GrassField `scroll/refY/horizon/speed`: per-row parallax + motion
+  blur), real airport buildings (curved-roof hangars, glazed terminal, jet bridges + parked jets, tower, turning radar,
+  fuel tanks, cargo shed, light masts, windsock blowing aft, fence) and patchwork countryside with hedgerows and a farm.
+- LANDING WITH HIM OUTSIDE: wide (mains touch + smoke + shake) → cut to a close tracking shot of the nose at 0.8× so nose,
+  captain and runway fit: nose wheel comes down ~0.67 s later with a puff of smoke and a jolt through his limp body.
+- A pane being fitted is BEHIND the mechanic standing outside the nose — draw it first, his hands over it.

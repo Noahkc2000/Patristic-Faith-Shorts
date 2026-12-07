@@ -187,6 +187,7 @@ put(clip('paper handled 2'), w('20') - 0.05, -32)             # RECEIPT
 TD = w('land') + 0.05
 put(clip('metal hit floor large 1'), TD, -30)                 # main wheels on the runway
 put(clip('rubber wobble 1'), TD + 0.02, -38)
+put(clip('metal hit floor large 1'), TD + 4 / 6, -36)           # v3: the nose wheel comes down (close shot)
 # ── hospital: the monitor beeps with the trace; a clearer beep on "alive" ──
 s = C['b26'] + 0.3
 while s < C['b28'] - 0.1:
