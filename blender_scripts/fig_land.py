@@ -301,6 +301,12 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
         nk = scatter_trees(protos, mid, 1400, (-400, 400, 200, 420), seed + 19,
                            density=lambda x, y: 0.55 + 0.45 * max(0, fk.noise.noise(fk.V(x * 0.012, y * 0.012, 5)) + 0.4), scale=(0.8, 1.4))
         print('kidron slope olives', nk, flush=True)
+        # v3: the valley floor and the far slope below the Temple (330–760 m) read as a bare beige plain from our hill — olive
+        # terraces filled the Kidron in the 1st century; big enough (1.1–1.7) to read as texture at 400–900 m
+        nv = scatter_trees(protos, mid, 1600, (-900, 900, 330, 760), seed + 23,
+                           density=lambda x, y: 0.45 + 0.55 * max(0, fk.noise.noise(fk.V(x * 0.008, y * 0.008, 7)) + 0.3), scale=(1.1, 1.7),
+                           avoid=lambda x, y: abs(x - TX) < 300 and y > 700)
+        print('valley floor olives', nv, flush=True)
         scatter_trees(protos, mid, 2000, (-500, 500, near[3], 330), seed + 9,
                       density=lambda x, y: 0.6 + 0.4 * max(0, fk.noise.noise(fk.V(x * 0.01, y * 0.01, 3)) + 0.4), scale=(0.7, 1.35))
         scatter_trees(protos, mid, 260, (-900, 900, near[3], 700), seed + 5,

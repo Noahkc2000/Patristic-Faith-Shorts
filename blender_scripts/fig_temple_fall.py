@@ -170,9 +170,21 @@ if __name__ == '__main__':
     sc.render.motion_blur_shutter = 0.5
     OUT.mkdir(parents=True, exist_ok=True)
     tf = F(T_FELL + 0.6)
-    track = {'T0': T0, 'fps': FPS, 'fell': F(T_FELL), 'end': END}
+    track = {'T0': T0, 'fps': FPS, 'fell': F(T_FELL), 'end': END, 'impacts': {}}
+    zprev, vprev = {}, {}
     for f in range(1, END + 1):
         sc.frame_set(f)
+        # impacts for the sound: a block that was falling fast and suddenly slows has hit something (energy ∝ v²)
+        e = 0.0
+        for o in blocks:
+            ob = o[0] if isinstance(o, (tuple, list)) else o
+            z = ob.matrix_world.translation.z
+            v = z - zprev.get(ob.name, z)
+            if vprev.get(ob.name, 0.0) < -0.12 and v > vprev[ob.name] * 0.4:
+                e += vprev[ob.name] ** 2
+            zprev[ob.name], vprev[ob.name] = z, v
+        if e > 0:
+            track['impacts'][f] = round(e, 3)
         if test:
             if f == tf:
                 pt.render_still(kit.ROOT / 'public' / 'figtree' / 'plates' / 'test_frame.png', cam)

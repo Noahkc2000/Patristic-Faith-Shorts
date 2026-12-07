@@ -166,8 +166,36 @@ def layer(*parts):
     return out
 
 # ---------- effects: only for things we SEE (11 in 49 s) ----------
-tipAt = T['overturns'] + 0.18
-land = tipAt + 0.5 + 0.13
+# v2: the table, the Temple and the wall are REAL rigid-body simulations — every thud sits on the frame the physics shows it
+def _track(path):
+    try:
+        return json.load(open(path))
+    except Exception:
+        return None
+S7 = _track('public/figtree/s7/s7_track.json')
+if S7:
+    t7 = lambda f: S7['T0'] + (f - 1) / S7['fps']
+    fr7 = S7['frames']
+    landF = next((f for f in range(S7['events']['go'], max(map(int, fr7)) + 1) if abs(fr7[str(f)]['tableA_rot'][0]) > 172), S7['events']['go'] + 12)
+    tipAt, land = t7(S7['events']['go'] + 2), t7(landF)
+    # the bounce: the far edge lifts again after the landing and comes back down
+    zs = [(f, fr7[str(f)]['farEdgeZ']) for f in range(landF, min(landF + 14, max(map(int, fr7))) + 1)]
+    up_ = next((i for i, (f, z) in enumerate(zs) if z > 0.03), None)          # lifted again …
+    settle = next((t7(f) for f, z in zs[up_:] if z < 0.01), None) if up_ is not None else None   # … and knocks back down
+else:
+    tipAt = T['overturns'] + 0.18
+    land, settle = tipAt + 0.63, None
+def impacts_from_positions(trk, min_v=0.08):
+    """[(time, energy)] from per-object [x, y, z] tracks: falling fast, then suddenly slower = a hit."""
+    fr = trk['frames']; fs = sorted(map(int, fr)); out = {}
+    zp, vp = {}, {}
+    for f in fs:
+        for k, p in fr[str(f)].items():
+            z = p[2]; v = z - zp.get(k, z)
+            if vp.get(k, 0) < -min_v and v > vp[k] * 0.4:
+                out[f] = out.get(f, 0) + vp[k] ** 2
+            zp[k], vp[k] = z, v
+    return [(trk['T0'] + (f - 1) / trk['fps'], e) for f, e in sorted(out.items())]
 put(0.0, layer((0, load('leaves_rustle_2.wav')[:n_(1.4)], 1.0), (0.45, load('paper_crunchy_3.wav')[:n_(0.9)], 0.5)), 0.42,
     'frame 1: the leaves shiver and curl (rustle + dry crunch) [FilmCow leaves rustle + paper crunchy]', 0.25)
 put(T['nothing'] - 0.05, load('leaves_rustle_4.wav')[:n_(1.2)], 0.36, 'the crown rustles: nothing to eat [FilmCow leaves rustle]', 0.25)
@@ -175,6 +203,8 @@ put(T['cuts'] - 0.02, load('paper_ripping_4.wav')[:n_(0.7)], 0.4, 'the page is c
 put(T['overturns'] - 0.1, onset(load('wood_friction_5.wav'))[:n_(0.5)], 0.32, 'He grips and heaves the table (wood scrapes) [FilmCow wood bark friction]', 0.35)
 put(land - 0.02, layer((0, onset(load('wood_hit_ground_3.wav')), 1.0), (0.02, onset(load('wood_large_land_2.wav')), 0.6)), 0.55,
     'the table lands upside down [FilmCow wood hitting ground]', 0.4)
+if settle:
+    put(settle - 0.01, onset(load('wood_hit_ground_3.wav'))[:n_(0.4)], 0.22, 'the table rocks back down once (the bounce in the sim) [FilmCow wood hitting ground]', 0.4)
 put(tipAt + 0.22, layer((0, load('coins_many_1.wav'), 1.0), (0.25, load('coins_many_2.wav'), 0.7)), 0.4, 'coins scatter over the paving [FilmCow metal many little hits]', 0.4)
 put(land, layer(*[(k * 0.07, filt(load('wing_flap.wav')[:n_(0.4)], 'high', 400, 2), 0.8) for k in range(5)]), 0.3,
     'the doves burst out of the cage (wing flaps) [Sonniss canvas flap]', 0.35)
@@ -182,12 +212,39 @@ put(T['jer2'] - 0.05, load('scroll_roll.wav')[:n_(1.2)], 0.3, 'the scroll rolls 
 put(T['figTree'] + 0.85, layer((0, load('land_in_leaves_2.wav')[:n_(0.5)], 0.5), (0.4, load('paper_crunchy_6.wav')[:n_(1.4)], 0.9)), 0.3,
     'the fig leaf lands on the scroll, then crinkles brown [FilmCow land in leaves + paper crunchy]', 0.25)
 put(T['and3'] - 0.01, load('fire_flare.wav')[:n_(2.2)], 0.5, 'smash cut: the first Temple in flames (586 BC) [Sonniss fire]', 0.4)
-put(T['fell'] - 0.02, layer((0, onset(load('rock_low_19.wav')), 1.0), (0.12, load('debris_3.wav')[:n_(1.4)], 0.8), (0.3, onset(load('rock_low_23.wav')), 0.6)), 0.55,
-    'the sanctuary collapses (stone + debris) [FilmCow rock low + crashing through debris]', 0.45)
 blocks = [onset(load(f)) for f in ('rock_low_12.wav', 'rock_low_7.wav', 'rock_low_19.wav', 'rock_low_23.wav', 'rock_low_12.wav')]
-put(T['not'] + 0.2, layer(*[(T[w] - T['not'], blocks[i], 0.9 - i * 0.05) for i, w in enumerate(['not', 'one', 'stone', 'left', 'another'])],
-                          (T['another'] - T['not'] + 0.2, load('debris_9.wav')[:n_(1.0)], 0.6)), 0.55,
-    'one stone topples per word, then rubble [FilmCow rock low + debris]', 0.45)
+def hits(imp, t0, t1, most, label, gain):
+    """the strongest physics impacts in [t0, t1], spaced ≥ 0.12 s, loudness by energy (far = softer, through the haze)"""
+    imp = [(t, e) for t, e in imp if t0 <= t <= t1]
+    pick = []
+    for t, e in sorted(imp, key=lambda q: -q[1]):
+        if all(abs(t - u) >= 0.12 for u, _ in pick):
+            pick.append((t, e))
+        if len(pick) >= most:
+            break
+    if not pick:
+        return 0
+    emax = max(e for _, e in pick)
+    for i, (t, e) in enumerate(sorted(pick)):
+        put(t - 0.01, blocks[i % len(blocks)], gain * (0.55 + 0.45 * (e / emax) ** 0.5), f'{label} at {t:.2f}s (sim impact)', 0.45)
+    return len(pick)
+S14 = _track('public/figtree/s14/s14_track.json')
+imp14 = [(S14['T0'] + (int(f) - 1) / S14['fps'], e) for f, e in S14.get('impacts', {}).items()] if S14 else []
+if imp14:
+    # 900 blocks ~900 m away: one deep rumble under the first big hits, then the individual impacts, soft (sound of a far fall)
+    put(min(t for t, _ in imp14) - 0.02, load('debris_3.wav')[:n_(1.6)], 0.45, 'the sanctuary front gives way (far rumble) [FilmCow crashing through debris]', 0.45)
+    hits(imp14, T['fell'] - 0.3, T['not'] - 0.1, 6, 'a block of the sanctuary lands', 0.4)
+else:
+    put(T['fell'] - 0.02, layer((0, onset(load('rock_low_19.wav')), 1.0), (0.12, load('debris_3.wav')[:n_(1.4)], 0.8), (0.3, onset(load('rock_low_23.wav')), 0.6)), 0.55,
+        'the sanctuary collapses (stone + debris) [FilmCow rock low + crashing through debris]', 0.45)
+S15 = _track('public/figtree/s15/s15_track.json')
+imp15 = impacts_from_positions(S15) if S15 else []
+if imp15 and hits(imp15, T['not'] - 0.2, TOTAL, 7, 'a wall stone hits the court', 0.55):
+    put(max(t for t, _ in imp15 if t <= TOTAL) - 0.05, load('debris_9.wav')[:n_(1.0)], 0.4, 'rubble settles [FilmCow debris]', 0.45)
+else:
+    put(T['not'] + 0.2, layer(*[(T[w] - T['not'], blocks[i], 0.9 - i * 0.05) for i, w in enumerate(['not', 'one', 'stone', 'left', 'another'])],
+                              (T['another'] - T['not'] + 0.2, load('debris_9.wav')[:n_(1.0)], 0.6)), 0.55,
+        'one stone topples per word, then rubble [FilmCow rock low + debris]', 0.45)
 
 
 def write(path, x):

@@ -287,12 +287,78 @@ def plate_macro(preview):
         bp.radius = 1.15 - 0.55 * k / 12                       # thick at the base, thin at the green tip
     sh = bpy.data.objects.new('shoot', cu)
     kit.COL.objects.link(sh)
-    cu.materials.append(mats['bark'])
+    # a YOUNG fig shoot is smooth and grey-green (v3 preview: the old-trunk bark scan read as a dark stick)
+    sm = bpy.data.materials.new('YoungShoot')
+    sm.use_nodes = True
+    nt = sm.node_tree
+    bs = nt.nodes['Principled BSDF']
+    nz = nt.nodes.new('ShaderNodeTexNoise')
+    nz.inputs['Scale'].default_value = 60.0
+    ramp = nt.nodes.new('ShaderNodeValToRGB')
+    ramp.color_ramp.elements[0].color = pt.hex_lin('#7D8A66') + (1,)
+    ramp.color_ramp.elements[1].color = pt.hex_lin('#A9B08E') + (1,)
+    nt.links.new(nz.outputs['Fac'], ramp.inputs['Fac'])
+    nt.links.new(ramp.outputs['Color'], bs.inputs['Base Color'])
+    bs.inputs['Roughness'].default_value = 0.55
+    cu.materials.append(sm)
+    cu.bevel_depth = 0.008
     D = (tip - base).normalized()
-    # leaves: alternate along the twig on long petioles, the youngest small and pale at the tip
-    tips = [(path[k], D, 0.01) for k in (3, 6, 9, 11)]
+    # leaves FACE THE LENS (the big lobed fig blade is what says "fig"; v3's tree-style cards were edge-on), each on a petiole
+    # from a node on the twig, alternating sides, the youngest small at the tip
     rng = random.Random(21)
-    lv = fk.leaves('fig', tips, rng, 'leaf', 0.0, 0.0, mats, 'shoot', base, 1.0, 0.13)
+    toC = (Cm - ctr).normalized()
+    lme = bpy.data.meshes.new('shoot_leaves')
+    lbm = bmesh.new()
+    uvl = lbm.loops.layers.uv.new()
+    pet = []
+    spec = [(2, -1, 0.25, 0.30), (5, 1, 0.24, 0.27), (8, -1, 0.21, 0.24), (10, 1, 0.15, 0.18), (12, -1, 0.08, 0.1)]   # node, side, size, petiole
+    for (kk, side, size, plen) in spec:
+        n0 = path[kk]
+        outv = (right * side * 0.8 + up * 0.6 - D * 0.25).normalized()
+        lb = n0 + outv * plen * 0.5                       # leaf base at the end of the petiole
+        ax = (outv + up * 0.3).normalized()               # blade points outward and a little up
+        nrm = (toC + Vector((rng.uniform(-0.35, 0.35), rng.uniform(-0.35, 0.35), rng.uniform(-0.2, 0.3)))).normalized()
+        ax = (ax - nrm * ax.dot(nrm)).normalized()
+        sd = ax.cross(nrm).normalized()
+        w = size
+        cup, sag = rng.uniform(0.12, 0.22), rng.uniform(0.08, 0.16)
+        G = 4
+        grid = []
+        for iv in range(G + 1):
+            v = iv / G
+            row = []
+            for iu in range(G + 1):
+                u = iu / G * 2 - 1
+                off = nrm * (-cup * u * u * w * 0.3 - sag * v * v * size * 0.35)
+                row.append(lbm.verts.new(lb + sd * (u * w / 2) + ax * (v * size) + off))
+            grid.append(row)
+        mi = rng.randrange(len(mats['leaves']))
+        for iv in range(G):
+            for iu in range(G):
+                f = lbm.faces.new((grid[iv][iu], grid[iv][iu + 1], grid[iv + 1][iu + 1], grid[iv + 1][iu]))
+                f.material_index = mi
+                f.smooth = True
+                for lp, (du, dv) in zip(f.loops, [(0, 0), (1, 0), (1, 1), (0, 1)]):
+                    lp[uvl].uv = ((iu + du) / G, (iv + dv) / G)
+        pet.append((n0, lb))
+    lbm.to_mesh(lme)
+    lbm.free()
+    lv = bpy.data.objects.new('shoot_leaves', lme)
+    kit.COL.objects.link(lv)
+    for mm in mats['leaves']:
+        lme.materials.append(mm)
+    for k, (p0, p1) in enumerate(pet):                     # petioles: thin green stalks, slightly arched
+        pc = bpy.data.curves.new(f'petiole{k}', 'CURVE')
+        pc.dimensions = '3D'
+        pc.bevel_depth, pc.bevel_resolution = 0.0028, 2
+        ps = pc.splines.new('BEZIER')
+        ps.bezier_points.add(2)
+        for bp, q in zip(ps.bezier_points, (p0, p0.lerp(p1, 0.5) + up * 0.01, p1)):
+            bp.co = q
+            bp.handle_left_type = bp.handle_right_type = 'AUTO'
+        po = bpy.data.objects.new(f'petiole{k}', pc)
+        kit.COL.objects.link(po)
+        pc.materials.append(sm)
     # the paggim: small green pear-shaped figs in the leaf axils along the last part of the twig
     fm = bpy.data.materials.new('Paggim')
     fm.use_nodes = True
@@ -362,7 +428,7 @@ def plate_macro(preview):
         print('macro: pulled aside', len(cards), 'leaves from the line of sight; hit', sorted(names), flush=True)
     pts = {f'fig{k}': tuple(o.location) for k, o in enumerate(figs)}
     for o in figs:
-        o.hide_render = True
+        o.hide_render = not preview          # the preview shows the figs (for checking); the final plate is the background only
     done('macro', cam, pts, 128, preview)
     if not preview:
         # only the figs, everything else held out (alpha) → popped one by one in Remotion on "little early figs"
