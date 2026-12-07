@@ -27,7 +27,9 @@ export type Expr =
   | 'neutral' | 'happy' | 'joy' | 'sad' | 'cry' | 'worried' | 'angry' | 'furious' | 'shocked' | 'smug'
   | 'tired' | 'determined' | 'love' | 'thinking' | 'scared' | 'curious' | 'proud'
   // friendly faces with NO raised lower lids (owner 2026-12-06: lifted lower lids read as "up to no good")
-  | 'warm' | 'storyteller' | 'beam' | 'content';
+  | 'warm' | 'storyteller' | 'beam' | 'content'
+  // Rick's-Clips pacing controller (owner 2026-12-07): instant readable states
+  | 'skeptical' | 'confused';
 export type HandShape = 'fist' | 'open' | 'point' | 'thumb' | 'hold';
 export type HairStyle = 'none' | 'tufts' | 'puff' | 'bob' | 'short' | 'spiky' | 'combover' | 'bun' | 'curly' | 'long';
 export type HatStyle = 'none' | 'cap' | 'beanie' | 'tricorn' | 'bowler' | 'chef' | 'crown' | 'hardhat' | 'bandana'
@@ -94,6 +96,10 @@ export const EXPR: Record<Expr, ExprP> = {
   love: {browY: -8, browA: -6, lid: 0, lidA: 0, low: 0, pupil: 1, eyeS: 1, mouth: 'smile', smile: 1, happyEyes: true, fx: ['blush']},
   thinking: {browY: -3, browA: 3, browAsym: -10, lid: 0.22, lidA: 0, low: 0.05, pupil: 1, eyeS: 1, mouth: 'small', smile: -0.1},
   curious: {browY: -9, browA: -2, browAsym: -6, lid: 0.04, lidA: 0, low: 0, pupil: 1.05, eyeS: 1.08, mouth: 'small', smile: 0.2},
+  // furrowed inner brows + ONE brow cocked up, narrowed lids, a flat sideways mouth ("yeah, right")
+  skeptical: {browY: 4, browA: 10, browAsym: -14, lid: 0.36, lidA: 7, low: 0.16, pupil: 0.95, eyeS: 1, mouth: 'smirk', smile: -0.15},
+  // brows at odds (one up, one down), small wobbly mouth, pupils a touch small ("wait, what?")
+  confused: {browY: -4, browA: 5, browAsym: -16, lid: 0.08, lidA: 0, low: 0, pupil: 0.85, eyeS: 1.06, mouth: 'wobble', smile: -0.2},
 };
 
 // ───────────────────────── poses (hand targets relative to each shoulder; 'l' = screen-left) ─────────────────────────
@@ -124,6 +130,12 @@ export const POSES: Record<string, PoseDef> = {
   pointL: {l: [-172, 8], r: [16, 171], hl: 'point', hr: 'fist'},
   pointUpL: {l: [-124, -112], r: [16, 171], hl: 'point', hr: 'fist'},
   waveL: {l: [-124, -100], r: [16, 171], hl: 'open', hr: 'fist'},
+  // an OPEN scroll held by both rollers at chest height, hands a scroll-width apart (draw the scroll with StickScroll)
+  holdScroll: {l: [-36, -6], r: [36, -6], hl: 'hold', hr: 'hold', anchor: {l: 'chest', r: 'chest'}},
+  // recoil / "whoa": both palms up in front of the chest, elbows down
+  recoil: {l: [-40, -64], r: [40, -64], hl: 'open', hr: 'open', anchor: {l: 'chest', r: 'chest'}},
+  // walking arm swing is automatic with `walk`; this is the neutral carriage for it (hands slightly forward)
+  walkArms: {l: [-22, 160], r: [22, 160], hl: 'fist', hr: 'fist'},
 };
 
 // ───────────────────────── small maths ─────────────────────────
@@ -136,14 +148,24 @@ const hash = (n: number) => {
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const lerpP = (a: Pt, b: Pt, k: number): Pt => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
 
-/** Blend a keyed timeline [[t, value], …] with smooth transitions of `dur` seconds. Returns [from, to, k]. */
-function keyed<T>(keys: [number, T][] | undefined, t: number, dur: number, fallback: T): [T, T, number] {
+/** SNAP spring (owner 2026-12-07, Rick's-Clips pacing): mass 0.6, stiffness 180, damping 14 → ω0 = 17.3 rad/s, ζ = 0.67:
+    reaches the new pose in ≈ 0.12 s, overshoots ≈ 6 %, settles by ≈ 0.35 s. Closed-form step response (deterministic per frame). */
+export const SNAP = {mass: 0.6, stiffness: 180, damping: 14};
+export function snapK(dt: number, c = SNAP): number {
+  if (dt <= 0) return 0;
+  const w0 = Math.sqrt(c.stiffness / c.mass), z = c.damping / (2 * Math.sqrt(c.stiffness * c.mass));
+  if (z >= 1) return 1 - Math.exp(-w0 * dt) * (1 + w0 * dt);
+  const wd = w0 * Math.sqrt(1 - z * z);
+  return 1 - Math.exp(-z * w0 * dt) * (Math.cos(wd * dt) + (z * w0 / wd) * Math.sin(wd * dt));
+}
+/** Blend a keyed timeline [[t, value], …] with smooth transitions of `dur` seconds (or the SNAP spring). Returns [from, to, k]. */
+function keyed<T>(keys: [number, T][] | undefined, t: number, dur: number, fallback: T, snap = false): [T, T, number] {
   if (!keys || !keys.length) return [fallback, fallback, 1];
   let i = 0;
   while (i + 1 < keys.length && keys[i + 1][0] <= t) i++;
   if (keys[0][0] > t) return [keys[0][1], keys[0][1], 1];
   const prev = i > 0 ? keys[i - 1][1] : keys[i][1];
-  const k = ease((t - keys[i][0]) / dur);
+  const k = snap ? snapK(t - keys[i][0]) : ease((t - keys[i][0]) / dur);
   return [prev, keys[i][1], k];
 }
 
@@ -603,6 +625,9 @@ function TorsoClothes({top, bottom, tw, bw, topY, botY, clipId, skirt, tie, neck
   );
 }
 
+/** px per second the character must move for a walk with no foot-skating: the planted foot slides back at 4·stride·walk */
+export const noSkateSpeed = (walk: number, stride: number, scale: number) => 4 * stride * walk * scale;
+
 /** Static body metrics (standing, no breathing) — for framing close-ups and placing props. Units at scale 1. */
 export function stickMetrics(L: Look) {
   const ht = L.height ?? 1, kid = ht < 0.9;
@@ -637,6 +662,8 @@ export type StickProps = {
   armSides?: ('l' | 'r')[]; // with layer 'arms': draw only these arms (e.g. one arm behind a held book, the other in front)
   handOff?: ('l' | 'r')[]; // skip these mittens (the scene draws its own grip, e.g. fingers wrapping a book edge)
   elbows?: {l?: Pt; r?: Pt};
+  stride?: number; // walking foot swing in units (default 10 = shuffle; 34–40 = a real stride). Travel speed = noSkateSpeed()
+  snap?: boolean; // pose + expression changes use the SNAP spring (crisp, ~6 % overshoot) instead of the slow ease — default for timeline videos
   hatOff?: number; // 0..1: the hat lifts off the head (comedy shock) // place the elbow yourself (body units) instead of IK: lets a forearm come forward toward the camera (foreshortened)
 };
 
@@ -648,7 +675,8 @@ export const Stick: React.FC<StickProps> = (p) => {
   const kid = ht < 0.9;
 
   // ── expression blend ──
-  const [eA, eB, ek] = keyed(p.expressions, t, 0.25, p.expression ?? 'neutral');
+  const [eA, eB, ekRaw] = keyed(p.expressions, t, 0.25, p.expression ?? 'neutral', p.snap);
+  const ek = Math.min(1.04, ekRaw); // faces may overshoot a hair, never more
   const A = EXPR[eA], B = EXPR[eB];
   const E = (key: keyof ExprP) => lerp((A[key] as number) ?? 0, (B[key] as number) ?? 0, ek);
   const ex = ek > 0.5 ? B : A;
@@ -672,7 +700,7 @@ export const Stick: React.FC<StickProps> = (p) => {
   const upper = (kid ? 74 : 92), fore = (kid ? 70 : 88);
 
   // ── pose blend ──
-  const [pA, pB, pk] = keyed(p.poses, t, 0.32, p.pose ?? 'idle');
+  const [pA, pB, pk] = keyed(p.poses, t, 0.32, p.pose ?? 'idle', p.snap);
   const anchorPt = (pd: PoseDef, side: 'l' | 'r'): Pt => {
     const sg = side === 'l' ? -1 : 1;
     const a = pd.anchor?.[side];
@@ -696,7 +724,13 @@ export const Stick: React.FC<StickProps> = (p) => {
     const o = p.hands?.[side];
     if (o) return [o[0], o[1] + bob];
     const q = lerpP(anchorPt(PA, side), anchorPt(PB, side), pk);
-    const idleish = (pk < 1 ? PA : PB) === POSES.idle;
+    const cur = pk < 0.5 ? PA : PB;
+    const idleish = cur === POSES.idle;
+    // walking: arms swing OPPOSITE to the legs (pendulum from the shoulder, ≈ ±22° → ±30 units at the hand)
+    if ((p.walk ?? 0) > 0 && (cur === POSES.idle || cur === POSES.walkArms || cur === POSES.relaxed)) {
+      const ph = walkPh + (side === 'l' ? Math.PI : 0); // left arm moves with the RIGHT leg
+      return [q[0] + Math.sin(ph) * 30, q[1] - Math.abs(Math.sin(ph)) * 8];
+    }
     return [q[0] + (idleish ? sway * (side === 'l' ? -1 : 1) : 0), q[1] + (idleish ? breath * 2 : 0)];
   };
   const shapeOf = (side: 'l' | 'r'): HandShape => p.handShape?.[side] ?? (pk > 0.5 ? (side === 'l' ? PB.hl : PB.hr) : (side === 'l' ? PA.hl : PA.hr));
@@ -745,7 +779,12 @@ export const Stick: React.FC<StickProps> = (p) => {
         foot = [sg * bw * 0.32, 0];
       } else if ((p.walk ?? 0) > 0) {
         const ph = walkPh + (sg > 0 ? Math.PI : 0);
-        foot = [sg * bw * 0.25 + Math.sin(ph) * 10, -Math.max(0, Math.sin(ph)) * 18];
+        const st = p.stride ?? 10; // foot swing (units): realistic walk ≈ 34–40; the body must travel 4·stride·walk·scale px/s or the feet skate
+        // with an explicit stride the foot lifts while it SWINGS FORWARD (velocity > 0), planted while the body passes over it;
+        // the old default shuffle (no stride prop) keeps its original look for earlier videos
+        foot = p.stride == null
+          ? [sg * bw * 0.25 + Math.sin(ph) * 10, -Math.max(0, Math.sin(ph)) * 18]
+          : [sg * bw * 0.25 + Math.sin(ph) * st, -Math.max(0, Math.cos(ph)) * Math.min(28, 8 + st * 0.5)];
       }
       const d = knee ? `M ${hip[0]} ${hip[1]} L ${knee[0]} ${knee[1]} L ${foot[0]} ${foot[1] - 8}` : `M ${hip[0]} ${hip[1]} L ${foot[0]} ${foot[1] - 8}`;
       out.push(<path key={'l' + sg} d={d} stroke={LIMB} strokeWidth={kid ? 12 : 13.5} fill="none" strokeLinecap="round" strokeLinejoin="round" />);

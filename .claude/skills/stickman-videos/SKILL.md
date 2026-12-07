@@ -37,6 +37,22 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
   (each device crops a different part, so a frame gets cut off).
 
 ## 1. Files in this skill
+- **★★ `references/RETENTION_SPEC_RICKS.md` — THE PACING & CLARITY STANDARD (owner, 2026-12-07; WINS over older pacing
+  notes): zero dead air (gaps > 0.7 s → 0.25 s with `tighten_vo.py --over 0.7 --to 0.25`), 1.8–2.5 s micro-beats
+  (18–25 cuts per 45–60 s, nothing static > 3 s), "SHOW EVERY CLAUSE" (an action/prop/expression ON each key word),
+  SNAP spring poses (mass 0.6 / stiffness 180 / damping 14, `snap` prop), 3 depth layers (`DepthStage`), a camera that
+  never stops (`CameraRig`: push 1.0→1.12, whip, 1.25× punch), captions in the y 62–72 % band, faces above y ≈ 1150,
+  and the MODULAR BEAT TIMELINE (`src/stickman/timeline.ts` + `src/stickman/<video>/timeline.ts` + `scenes/`, QA
+  `tools/qa_stick_beats.ts`, one-beat re-render `tools/stick_render_beat.sh`). Template: `src/stickman/demo/`.**
+- **★★ `references/WORLD_PHYSICS.md` — how real things look, move, break and cast shadows: the LEARN-IT protocol (every
+  unknown moving thing → research 2 sources → write it here → helper in `src/stickman/engine/physics.ts`), scale table,
+  SPEED in every way (energy ∝ v², stopping, g-forces, drag, what breaks at what speed, how speed is drawn), SHADOW
+  physics (direction, length h/tan e, penumbra, contact, colour, surfaces only), water/ocean, ships, wind/Beaufort,
+  skies/clouds, grass/dirt, aircraft, people/animals in motion. Engine: `src/stickman/engine/` (physics, CameraRig,
+  DepthStage, Shadows, Speed, Sea, Terrain, TimelineVideo).**
+- **★ `references/PEOPLE_AND_DRESS.md` — what every kind of person wears by job and era (business, sea, military by
+  country/year, aviation, space, medicine, emergency, trades, sport, kids, everyday) with the 3 ★ identifiers each and
+  the rig mapping.**
 - **`../original-shorts-storyteller/SKILL.md` — THE SCRIPT STYLE for this channel (owner, 2026-12-06): "Calm Voice, Loud
   Picture" — true stories told as a deadpan thriller, with the Clock, numbered Decisions, Receipts, the Fork comment
   question and a loop ending. Load it for EVERY story/script. It is a separate skill folder only because Claude Code

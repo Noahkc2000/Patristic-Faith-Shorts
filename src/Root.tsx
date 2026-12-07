@@ -34,6 +34,7 @@ import {TBNChairA, TBNChairB, TBNChairC, TBNFaceSheet} from './stickman/BrandV3'
 import {BatsVideo, BATS_FRAMES} from './stickman/bats/BatsVideo';
 import {SurgeonVideo, SURGEON_FRAMES} from './stickman/surgeon/SurgeonVideo';
 import {PigVideo, PIG_FRAMES} from './stickman/pig/PigVideo';
+import {StickDemoVideo, DEMO_FRAMES} from './stickman/demo/DemoVideo';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {MangerTest} from './manger/MangerTest';
 import {MangerThumb} from './manger/MangerThumb';
@@ -153,6 +154,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BatsVideo" component={BatsVideo} durationInFrames={BATS_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="SurgeonVideo" component={SurgeonVideo} durationInFrames={SURGEON_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="PigVideo" component={PigVideo} durationInFrames={PIG_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="StickDemoVideo" component={StickDemoVideo} durationInFrames={DEMO_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="StickSample" component={StickSample} durationInFrames={STICK_SAMPLE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="TBNAvatarMug" component={TBNAvatarMug} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="TBNAvatarShrug" component={TBNAvatarShrug} durationInFrames={1} fps={FPS} width={800} height={800} />

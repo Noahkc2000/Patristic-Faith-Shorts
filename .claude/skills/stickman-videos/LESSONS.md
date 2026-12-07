@@ -173,3 +173,15 @@
   soft thud', receipt → 'paper picked up', grade → 'ding', whip → 'swoosh').
 - No constant background beds (sea/wind/meadow/crowd walla) under the whole video like in 044; keep any ambience very low
   and only where the picture shows its source. When unsure, ask before the full mix.
+
+## 2026-12-07 — Rick's-Clips pacing + world physics (owner)
+- Owner wants Rick's Clips' pacing, clarity and literal story-to-picture link on every video → RETENTION_SPEC_RICKS.md
+  (built: snap springs, skeptical/confused faces, holdScroll/recoil poses, real walk stride + arm swing, CameraRig,
+  DepthStage, shadows, sea, terrain, beat timeline + QA + one-beat re-render).
+- Owner: "every prompt, if the physics aren't already learned for a thing that moves, analyse it and learn it" →
+  WORLD_PHYSICS.md §0 LEARN-IT protocol. Speed + shadows are priorities.
+- Learned on the engine demo: (1) an off-screen shadow must be CLIPPED to surfaces — it landed on the sky as purple
+  blobs; (2) a blurred dark leaf "frame" drawn as one curved shape read as a scythe → draw leaves as leaves; (3) the
+  caption band (1190–1382) sat on faces when characters stood with feet at ~1500 → faces must be above ~1150
+  (feet ~1700+, camera centred low, punches aimed AT the face); (4) a Blender plate's foreground desk covered a
+  character placed at the 'front' anchor — check what the fg plate covers before placing people.

@@ -15,6 +15,12 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   apply there). Its code lives in src/stickman/, blender_scripts/stickman_*, public/stickman/. Default = the Christian channel.
 #   STICKMAN SCRIPTS use `.claude/skills/original-shorts-storyteller/` ("Calm Voice, Loud Picture": true stories, the Clock,
 #   numbered Decisions, Receipts, the Fork question, loop ending) — Stickman channel ONLY, never for Christian videos.
+#   ★★ STICKMAN PACING + PHYSICS (owner, 2026-12-07, "Rick's Clips" retention spec — WINS over older Stickman pacing):
+#   `.claude/skills/stickman-videos/references/RETENTION_SPEC_RICKS.md` (zero dead air: gaps >0.7 s → 0.25 s; 1.8–2.5 s beats,
+#   18–25 cuts per 45–60 s, nothing static >3 s; an action ON every key word; SNAP spring poses m 0.6/k 180/c 14; 3 depth
+#   layers; camera always moving; captions y 62–72 %; modular beat timeline src/stickman/<video>/timeline.ts + scenes/),
+#   `WORLD_PHYSICS.md` (LEARN-IT protocol for any unknown moving thing; speed, shadows, water, ships, planes, sky, ground,
+#   scale) and `PEOPLE_AND_DRESS.md` (who wears what, by job and era). Engine code: src/stickman/engine/.
 #   STICKMAN ANIMATION STANDARD (owner, 2026-12-07): the "MASTER REMOTION 2D STICKMAN ANIMATION & ENGAGEMENT SPECIFICATION"
 #   at the END of this file + the rig build spec `.claude/skills/stickman-videos/references/RIG_ENGINE_SPEC.md`.
 # ★ NEW CLAUDE ACCOUNT / ENVIRONMENT (owner, 2026-12-05): owner steps in `docs/NEW_ACCOUNT_SETUP.md`; Claude's part = `/setup-account`
