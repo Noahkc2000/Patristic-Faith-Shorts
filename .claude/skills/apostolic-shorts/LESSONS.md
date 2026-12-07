@@ -388,3 +388,14 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   clover-shaped fig leaves, a stoa with a plaster ceiling and a sky gap, stalls outside the frame, a road shot 5 m up where the
   road was a thin line, a dead-tree shot with two disciples outside the frame, and a grey "asphalt" valley band. All fixed;
   the rules are in REALISM_STANDARD.md §8b. Also: Remotion bundles fill /tmp (stills.mjs now cleans up).
+
+**Fig v2, round 3 (2026-12-07).** (1) A macro shot inside a tree: stand OUTSIDE the canopy and clear the sightline by
+RAY-CASTING from the lens through the middle ~75 % of the frame, deleting every whole leaf card hit before the subject — a
+capsule test on card centres misses big leaves. (2) A camera made in a script has an identity `matrix_world` until
+`bpy.context.view_layer.update()`; anything that uses `cam.matrix_world` / `view_frame` right after creating it must update
+first (the rays went the wrong way and "cleared 0 leaves"). (3) A distant landmark seen from eye height: SEARCH for the
+viewpoint — walk the camera up the slope until a ray to the landmark is no longer stopped by terrain (a hollow hid the whole
+Temple). Share that view function with every script that renders layers for the same shot (plate + collapse). (4) At 85 mm a
+foreground framing tree must stand far enough out and to the side (12 m out, 2.3 m aside: trunk just outside the frame, branches
+reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a corridor clear of scattered trees on the sightline.
+(5) A sequence can stop early without an error (S15 ended at frame 83/91): count the frames on disk before compositing.
