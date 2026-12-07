@@ -114,8 +114,11 @@
   white desk (too-strong sun), black frosted door glass (unlit hall). Always render all camera angles as previews and look.
 
 ## 2026-12-07 — Who writes the script (owner: "i just wanted the prompt or the video idea then you make the script … going forward")
-- The owner gives the IDEA or a short prompt (a story, a person, an event, or "something about X"). Claude writes the full
-  script from it with `original-shorts-storyteller` (fact-check, hook options, script table, clean voice text) and shows it
+- Write a script ONLY when the owner explicitly says to make a script for one particular idea (owner, 2026-12-07: "only
+  when i tell you to make a script for a particular video idea"). Never write scripts in advance or in batches; when he
+  asks for ideas, give ideas (title + one-line hook) only.
+- The owner gives the IDEA or a short prompt (a story, a person, an event, or "something about X"). When he asks for the
+  script, Claude writes the full script from it with `original-shorts-storyteller` (fact-check, hook options, script table, clean voice text) and shows it
   for OK before the owner records. Don't ask the owner for a finished script.
 - `scripts_library/` (001–040) = an idea bank of already-written, fact-checked DRAFTS — not finished videos (only 021 bats
   and 028 surgeon are made). When the owner picks a number, re-check the draft and polish it; when he brings his own idea,
