@@ -35,8 +35,8 @@ def parchment_mat():
     n1.inputs['Detail'].default_value = 8
     nt.links.new(tc.outputs['Object'], n1.inputs['Vector'])
     ramp = pt.node(nt, 'ShaderNodeValToRGB', (-650, 200))
-    ramp.color_ramp.elements[0].color = pt.hex_lin('#C8A87A')
-    ramp.color_ramp.elements[1].color = pt.hex_lin('#EEDDB8')
+    ramp.color_ramp.elements[0].color = pt.hex_lin('#A88454')       # aged, uneven skin (v2 preview: plastic-clean)
+    ramp.color_ramp.elements[1].color = pt.hex_lin('#E4CFA2')
     nt.links.new(n1.outputs['Fac'], ramp.inputs['Fac'])
     # darker, worn edges: UV distance from the sheet centre
     uv = pt.node(nt, 'ShaderNodeUVMap', (-1200, -300))
@@ -67,11 +67,41 @@ def parchment_mat():
     for k in ('Red', 'Green', 'Blue'):
         nt.links.new(mr.outputs['Result'], cc.inputs[k])
     nt.links.new(cc.outputs['Color'], mul.inputs['B'])
-    nt.links.new(mul.outputs['Result'], b.inputs['Base Color'])
+    # fibres (stretched noise) + water/oil stains (voronoi blotches) multiplied in
+    mpf = pt.node(nt, 'ShaderNodeMapping', (-1000, 500))
+    mpf.inputs['Scale'].default_value = (90, 6, 90)
+    nt.links.new(tc.outputs['Object'], mpf.inputs['Vector'])
+    fib = pt.node(nt, 'ShaderNodeTexNoise', (-800, 500))
+    fib.inputs['Detail'].default_value = 6
+    nt.links.new(mpf.outputs['Vector'], fib.inputs['Vector'])
+    fr = pt.node(nt, 'ShaderNodeMapRange', (-600, 500))
+    fr.inputs['To Min'].default_value, fr.inputs['To Max'].default_value = 0.9, 1.05
+    nt.links.new(fib.outputs['Fac'], fr.inputs['Value'])
+    st = pt.node(nt, 'ShaderNodeTexNoise', (-800, 700))
+    st.inputs['Scale'].default_value = 3.5
+    st.inputs['Detail'].default_value = 3
+    nt.links.new(tc.outputs['Object'], st.inputs['Vector'])
+    sr = pt.node(nt, 'ShaderNodeMapRange', (-600, 700))
+    sr.inputs['From Min'].default_value, sr.inputs['From Max'].default_value = 0.58, 0.66
+    sr.inputs['To Min'].default_value, sr.inputs['To Max'].default_value = 1.0, 0.8
+    nt.links.new(st.outputs['Fac'], sr.inputs['Value'])
+    m2 = pt.node(nt, 'ShaderNodeMath', (-400, 600))
+    m2.operation = 'MULTIPLY'
+    nt.links.new(fr.outputs['Result'], m2.inputs[0])
+    nt.links.new(sr.outputs['Result'], m2.inputs[1])
+    mul2 = pt.node(nt, 'ShaderNodeMix', (-150, 200))
+    mul2.data_type, mul2.blend_type = 'RGBA', 'MULTIPLY'
+    mul2.inputs['Factor'].default_value = 1.0
+    nt.links.new(mul.outputs['Result'], mul2.inputs['A'])
+    cc2 = pt.node(nt, 'ShaderNodeCombineColor', (-250, 450))
+    for k in ('Red', 'Green', 'Blue'):
+        nt.links.new(m2.outputs['Value'], cc2.inputs[k])
+    nt.links.new(cc2.outputs['Color'], mul2.inputs['B'])
+    nt.links.new(mul2.outputs['Result'], b.inputs['Base Color'])
     b.inputs['Roughness'].default_value = 0.8
     b.inputs['Subsurface Weight'].default_value = 0.15
     bump = pt.node(nt, 'ShaderNodeBump', (-300, -450))
-    bump.inputs['Strength'].default_value = 0.25
+    bump.inputs['Strength'].default_value = 0.45
     n2 = pt.node(nt, 'ShaderNodeTexNoise', (-600, -550))
     n2.inputs['Scale'].default_value = 22
     n2.inputs['Detail'].default_value = 10
@@ -159,7 +189,7 @@ def clay_lamp(x, y, rot, clay):
             nt.nodes.remove(n)
     e = pt.node(nt, 'ShaderNodeEmission', (0, 0))
     e.inputs['Color'].default_value = pt.hex_lin('#FFC060')
-    e.inputs['Strength'].default_value = 60
+    e.inputs['Strength'].default_value = 22
     nt.links.new(e.outputs['Emission'], nt.nodes['Material Output'].inputs['Surface'])
     me2.materials.append(fm)
     fl = bpy.data.objects.new('flame', me2)
@@ -167,12 +197,12 @@ def clay_lamp(x, y, rot, clay):
     fl.location = tip
     fl.visible_shadow = False
     ld = bpy.data.lights.new('lamp', 'POINT')
-    ld.energy = 9.0
+    ld.energy = 10.0
     ld.color = pt.kelvin_rgb(1900)
-    ld.shadow_soft_size = 0.012
+    ld.shadow_soft_size = 0.03
     lo = bpy.data.objects.new('lamp', ld)
     kit.COL.objects.link(lo)
-    lo.location = tip + Vector((0, 0, 0.018))
+    lo.location = tip + Vector((0, 0, 0.03))
     return tip
 
 
@@ -185,6 +215,12 @@ def build(preview):
     handle = kit.tex_mat('Handle', 'dark_wood', scale=4.0)
     clay = kit.tex_mat('Clay', 'clay_plaster', scale=6.0, tint='#B0704A', tint_amt=0.7)
     parch = parchment_mat()
+    # the rolled ends show the OUTSIDE of the skin: darker and handled — not a clean white tube (ring bands read as a rolling pin)
+    proll = parchment_mat()
+    proll.name = 'ParchRoll'
+    rr = [n for n in proll.node_tree.nodes if n.type == 'VALTORGB'][0]
+    rr.color_ramp.elements[0].color = pt.hex_lin('#7A5A34')
+    rr.color_ramp.elements[1].color = pt.hex_lin('#BFA070')
     bpy.ops.mesh.primitive_plane_add(size=3, location=(0, 0, -0.002))
     top = bpy.context.active_object
     top.data.materials.append(wood)
@@ -192,9 +228,18 @@ def build(preview):
     S = sheet('sheet', 0.46, 0.62, parch)
     S.rotation_euler = (0, 0, math.radians(-3))
     for sx in (-1, 1):
-        r = roller(f'roll{sx}', sx * 0.255, 0.0, 0.66, 0.032 if sx < 0 else 0.026, handle, parch)
+        r = roller(f'roll{sx}', sx * 0.255, 0.0, 0.66, 0.032 if sx < 0 else 0.026, handle, proll)
         r.rotation_euler.z += math.radians(-3)
-    tip = clay_lamp(-0.42, 0.24, math.radians(-20), clay)
+    # the lamp ABOVE the sheet's top edge, past the roller ends: v2 preview put it beside the left roller and LOWER than the
+    # roller's top, so the roller shadowed the whole sheet (a black frame)
+    tip = clay_lamp(-0.1, 0.47, math.radians(-75), clay)
+    # faint warm bounce from the room (lamp light off plaster walls) so the shadows are deep brown, not void black
+    ad = bpy.data.lights.new('bounce', 'AREA')
+    ad.energy, ad.size, ad.color = 1.6, 1.2, pt.kelvin_rgb(2600)
+    ao = bpy.data.objects.new('bounce', ad)
+    kit.COL.objects.link(ao)
+    ao.location = (0.3, -0.9, 1.2)
+    pt.aim(ao, (0, 0, 0))
     # inkpot (a small clay pot) + reed pen, a second rolled scroll, a wooden bowl (scanned)
     me = ft.lathe_mesh('inkpot', [(0.0, 0.0), (0.03, 0.0), (0.034, 0.03), (0.026, 0.05), (0.014, 0.056), (0.012, 0.062), (0.0, 0.062)], 32)
     me.materials.append(clay)
@@ -203,11 +248,11 @@ def build(preview):
     ink.location = (0.38, -0.2, 0)
     bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.003, depth=0.22, location=(0.36, -0.06, 0.004), rotation=(0, math.radians(90), math.radians(68)))
     bpy.context.active_object.data.materials.append(kit.tex_mat('Reed', 'rough_wood', scale=8, tint='#C8A060', tint_amt=0.6))
-    roller('scroll2', 0.40, 0.28, 0.4, 0.035, handle, parch, axis='X')
+    roller('scroll2', 0.40, 0.28, 0.4, 0.035, handle, proll, axis='X')
     bw = fk.proto('wooden_bowl_01').copy()
     kit.COL.objects.link(bw)
     bw.hide_render = False
-    bw.location = (-0.42, -0.3, 0)
+    bw.location = (-0.44, -0.12, 0)
     return S, tip
 
 

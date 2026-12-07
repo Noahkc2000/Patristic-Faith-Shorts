@@ -303,8 +303,46 @@ def plate_macro(preview):
         s = rng.uniform(0.9, 1.25)
         o.scale = (s, s, s)
         figs.append(o)
-    C = P + Vector((0.25, -0.55, 0.06))
-    cam = fk.camera('CAM_macro', C, P - D * 0.2, lens=60, fstop=2.8, focus=P - D * 0.2)
+    # v2 preview: the camera sat INSIDE the crown (leaves between lens and shoot → a green blur). Stand OUTSIDE the canopy on
+    # the shoot's side, and open a photographer's gap: delete leaf cards inside a thin capsule round the lens→subject line
+    tgt = P - D * 0.2
+    out = Vector((P.x - TREE[0], P.y - TREE[1], 0)).normalized()
+    C = tgt + out * 0.62 + Vector((0, 0, 0.1))
+    cam = fk.camera('CAM_macro', C, tgt, lens=60, fstop=4.0, focus=tgt)
+    if lv is not None:
+        # v3: the capsule test missed (big fig blades reach far past their centres): cast rays from the LENS through the
+        # middle ~75 % of the frame and pull aside every whole leaf card that is hit before the subject (a photographer's
+        # hand), keeping the leaves at the frame edges as soft foreground bokeh
+        import bmesh as _bm
+        sc = kit.SC
+        sc.render.resolution_x, sc.render.resolution_y = 1080, 1920
+        bpy.context.view_layer.update()          # the new camera's matrix_world is identity until the view layer updates
+        fr = [cam.matrix_world @ v for v in cam.data.view_frame(scene=sc)]   # tr, br, bl, tl
+        dsub = (tgt - C).length
+        cards, names = set(), set()
+        dg = bpy.context.evaluated_depsgraph_get()
+        for j in range(60):
+            for i in range(34):
+                u, v = 0.12 + 0.76 * i / 33, 0.12 + 0.76 * j / 59
+                top, bot = fr[3].lerp(fr[0], u), fr[2].lerp(fr[1], u)
+                d = (top.lerp(bot, v) - C).normalized()
+                o = C.copy()
+                for _ in range(60):
+                    hit, wl, nor, idx, ob, _m = sc.ray_cast(dg, o, d)
+                    if not hit or (wl - C).length > dsub - 0.06:
+                        break
+                    if ob.original.name == lv.name:
+                        cards.add(idx // 9)
+                    names.add(ob.original.name)
+                    o = wl + d * 0.002
+        bmL = _bm.new()
+        bmL.from_mesh(lv.data)
+        bmL.faces.ensure_lookup_table()
+        kill = [f for f in bmL.faces if f.index // 9 in cards]
+        _bm.ops.delete(bmL, geom=kill, context='FACES')
+        bmL.to_mesh(lv.data)
+        bmL.free()
+        print('macro: pulled aside', len(cards), 'leaves from the line of sight; hit', sorted(names), flush=True)
     pts = {f'fig{k}': tuple(o.location) for k, o in enumerate(figs)}
     for o in figs:
         o.hide_render = True
@@ -336,15 +374,45 @@ def plate_dead(preview):
                        'andrew': g(TREE[0] - 3.9, 10.4), 'john': g(TREE[0] + 1.7, 11.2)}, 96, preview)
 
 
+def olives14_view(land):
+    """The S14 camera + the dead fig that frames it — shared with fig_temple_fall.py so the collapse layer matches exactly."""
+    T = (fl.TX, fl.TY + 20, fl.TZ + 18)
+    # v2 preview: at y 134 the camera stood in a hollow — the slope in front rose above the eye line and hid the whole Temple.
+    # Walk back UP the Mount of Olives until a ray from eye height is no longer stopped by the ground before the Temple
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    C = None
+    for yy in range(134, -40, -6):
+        gz = ground_of(land, -30.0, yy)[0]
+        if gz is None:
+            continue
+        c = Vector((-30.0, yy, gz + 1.8))
+        dv = Vector(T) - c
+        hit, loc, nor, idx, ob, _m = kit.SC.ray_cast(dg, c, dv.normalized(), distance=dv.length)
+        terrain = hit and (ob.name in ('mid', 'far') or ob in land['near'] or ob.name.startswith(('mid', 'far', 'ground')))
+        if not terrain:          # the line now reaches the Temple complex (its east portico at worst)
+            C = tuple(c)
+            break
+    if C is None:
+        C = (-30.0, 0.0, ground_of(land, -30, 0)[0] + 1.8)
+    print('olives14: clear view of the Temple from', tuple(round(v, 1) for v in C), flush=True)
+    # the dead fig FRAMES the view from the left: at 85 mm the frame is only ±1.4 m wide 12 m out, so the trunk stands just
+    # outside the left edge and only its bare branches reach in (v2 preview: 6 m out, 0.55 m aside = a tree across the Temple)
+    d = (Vector(T) - Vector(C)).xy.normalized()
+    fx, fy = C[0] + d.x * 12.0 - d.y * 2.3, C[1] + d.y * 12.0 + d.x * 2.3
+    def corridor(x, y):          # nothing planted on the line of sight to the Temple (keeps near olives out of the view)
+        rx, ry = x - C[0], y - C[1]
+        along = rx * d.x + ry * d.y
+        return 4.0 < along < 400.0 and abs(-rx * d.y + ry * d.x) < 3.0 + along * 0.06
+    return C, T, (fx, fy), corridor
+
+
 def plate_olives14(preview):
     land = setup('industrial_sunset_02_puresky_4k.hdr', 200.0, 0.8, haze=('#B88A64', 2600.0, 0.6), grassy=0.9)
     zt = fl.TZ
-    C = (-30.0, 134.0, ground_of(land, -30, 134)[0] + 1.8)
-    T = (fl.TX, fl.TY + 20, zt + 18)
-    d = (Vector(T) - Vector(C)).xy.normalized()
-    fx, fy = C[0] + d.x * 6.0 - d.y * 0.55, C[1] + d.y * 6.0 + d.x * 0.55        # 6 m in front, at the left edge of frame
+    C, T, (fx, fy), corridor = olives14_view(land)
     fk.tree('fig', (fx, fy, ground_of(land, fx, fy)[0]), TREE_SEED, scale=1.15, state='dead', roots=0.7, mats=fk.tree_mats('dead_fig'), name='fig_dead14')
-    dress(land, 9, grass=0.9, flowers=0.5, road=False)
+    dress(land, 9, grass=0.9, flowers=0.5, road=False, keep_clear=corridor)
     cam = fk.camera('CAM_olives14', C, T, lens=85, fstop=4.0, focus=T)
     done('olives14', cam, {'temple': (fl.TX, fl.TY + 10, zt), 'sanctuary_top': (fl.TX, fl.TY + 8, zt + 58), 'porch': (fl.TX, fl.TY, zt + 30)}, 96, preview)
     if not preview:

@@ -280,6 +280,10 @@ def build(seed=1, grassy=1.0, near=(-60, 60, -14, 150), detail_temple='far', gro
         # olive groves on our slope and down into the Kidron (the Mount of Olives); thinner across the valley
         # a real grove is dense (~1 tree / 100–150 m²): thick on the visible band just past our near ground, thinner beyond
         # v2 road preview: the valley floor 150–330 m out read as a bare grey band → the Kidron groves (Gethsemane) thick there
+        # …and on the slope down into the Kidron (200–420 m out), which the camera sees beyond the brow
+        nk = scatter_trees(protos, mid, 1400, (-400, 400, 200, 420), seed + 19,
+                           density=lambda x, y: 0.55 + 0.45 * max(0, fk.noise.noise(fk.V(x * 0.012, y * 0.012, 5)) + 0.4), scale=(0.8, 1.4))
+        print('kidron slope olives', nk, flush=True)
         scatter_trees(protos, mid, 2000, (-500, 500, near[3], 330), seed + 9,
                       density=lambda x, y: 0.6 + 0.4 * max(0, fk.noise.noise(fk.V(x * 0.01, y * 0.01, 3)) + 0.4), scale=(0.7, 1.35))
         scatter_trees(protos, mid, 260, (-900, 900, near[3], 700), seed + 5,
