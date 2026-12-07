@@ -398,21 +398,50 @@ export const KneeInsert: React.FC<{t: number; strain?: number; labels?: number}>
   const tug = Math.sin(t * 31) * 5 * strain; // the airflow yanks him outward in fast tugs
   const hipR: Pt = [395 - tug * 0.6, 662 - tug * 0.4], kneeR: Pt = [620, 705], footR: Pt = [560, 925];
   const hipL: Pt = [408 - tug * 0.6, 674 - tug * 0.4], kneeL: Pt = [628, 742], footL: Pt = [802, 880];
-  const limb = 13.5 * KS;
-  const leg = (h: Pt, k: Pt, f: Pt, col: string, key: string) => (
-    <g key={key}>
-      <path d={`M ${h[0]} ${h[1]} L ${k[0]} ${k[1]} L ${f[0]} ${f[1]}`} stroke={col} strokeWidth={limb} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      {/* shoe (rig shape, ~48 units long), sole across the end of the shin */}
-      {(() => {
-        const a = Math.atan2(f[1] - k[1], f[0] - k[0]) * 180 / Math.PI - 90;
-        return (
-          <g transform={`translate(${f[0]} ${f[1]}) rotate(${a}) scale(${KS})`}>
-            <path d="M -22 2 Q -22 -22 0 -20 Q 26 -18 26 2 Z" fill="#15151A" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" transform="rotate(180) translate(0 -10)" />
-          </g>
-        );
-      })()}
-    </g>
-  );
+  // v3.1 (owner: "keep those proportions … but give him his pilot's outfit from this angle"): the joints stay exactly
+  // where the rig puts them (hip/knee/foot = rig leg lengths × KS); the legs are now NAVY UNIFORM TROUSERS with real
+  // width (thigh ≈ 0.45 × torso width, tapering to the ankle), a pressed crease, folds behind the knee, a black sock
+  // and a polished black lace-up shoe. Toes point along the foot, the sole on the side away from the knee.
+  const nrm = (v: Pt): Pt => {
+    const l = Math.hypot(v[0], v[1]) || 1;
+    return [v[0] / l, v[1] / l];
+  };
+  const quad = (a: Pt, b: Pt, wa: number, wb: number) => {
+    const u = nrm([b[0] - a[0], b[1] - a[1]]), n: Pt = [-u[1], u[0]];
+    return `M ${a[0] + n[0] * wa / 2} ${a[1] + n[1] * wa / 2} L ${b[0] + n[0] * wb / 2} ${b[1] + n[1] * wb / 2} L ${b[0] - n[0] * wb / 2} ${b[1] - n[1] * wb / 2} L ${a[0] - n[0] * wa / 2} ${a[1] - n[1] * wa / 2} Z`;
+  };
+  const leg = (h: Pt, k: Pt, f: Pt, near: boolean, toeSide: 1 | -1, key: string) => {
+    const col = near ? '#1F2842' : '#141A2E', hi = near ? '#2E3A5C' : '#1E2640';
+    const u = nrm([f[0] - k[0], f[1] - k[1]]); // shin direction (knee → ankle)
+    const ank: Pt = [f[0] - u[0] * 26, f[1] - u[1] * 26];
+    const perp: Pt = [-u[1] * toeSide, u[0] * toeSide];
+    const toe = nrm([perp[0] * 0.82 + u[0] * 0.57, perp[1] * 0.82 + u[1] * 0.57]); // relaxed foot: toes a little down
+    let sole: Pt = [-toe[1], toe[0]];
+    if (sole[0] * u[0] + sole[1] * u[1] < 0) sole = [-sole[0], -sole[1]]; // sole faces away from the knee
+    const crease = (a: Pt, b: Pt) => `M ${a[0] * 0.8 + b[0] * 0.2} ${a[1] * 0.8 + b[1] * 0.2} L ${a[0] * 0.15 + b[0] * 0.85} ${a[1] * 0.15 + b[1] * 0.85}`;
+    return (
+      <g key={key}>
+        <path d={quad(h, k, 96, 78)} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d={quad(k, ank, 76, 60)} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <circle cx={k[0]} cy={k[1]} r={39} fill={col} />
+        <path d={`M ${k[0] - 36} ${k[1]} A 38 38 0 0 0 ${k[0] + 36} ${k[1]}`} fill="none" stroke={INK} strokeWidth={0} />
+        {/* pressed crease + a highlight on the lit side, folds bunched behind the knee */}
+        <path d={crease(h, k)} stroke={hi} strokeWidth={6} strokeLinecap="round" />
+        <path d={crease(k, ank)} stroke={hi} strokeWidth={5} strokeLinecap="round" />
+        {[0, 1, 2].map((i) => <path key={i} d={`M ${k[0] - 26 + i * 9} ${k[1] + 18 - i * 14} q 14 6 24 -4`} stroke="#0B0F1C" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.7} />)}
+        {/* trouser hem, black sock */}
+        <path d={quad([ank[0] - u[0] * 8, ank[1] - u[1] * 8], [ank[0] + u[0] * 4, ank[1] + u[1] * 4], 64, 64)} fill="#0F1426" stroke={INK} strokeWidth={4} />
+        <path d={quad(ank, [ank[0] + u[0] * 22, ank[1] + u[1] * 22], 44, 44)} fill="#111114" stroke={INK} strokeWidth={4} />
+        {/* polished black dress shoe: heel under the ankle, toe forward, a sole and a lace line */}
+        <g transform={`matrix(${toe[0]} ${toe[1]} ${sole[0]} ${sole[1]} ${f[0]} ${f[1]})`}>
+          <path d="M -30 -20 Q -36 6 -26 24 L 92 24 Q 112 22 110 6 Q 106 -14 78 -18 Q 40 -24 22 -34 Q -8 -38 -30 -20 Z" fill="#141418" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d="M -28 24 L 94 24 Q 112 24 112 14" stroke="#3A3A42" strokeWidth={8} fill="none" strokeLinecap="round" />
+          <path d="M 8 -28 Q 30 -18 52 -16" stroke="#4A4A55" strokeWidth={4} fill="none" strokeLinecap="round" />
+          <path d="M 70 -10 Q 92 -8 100 4" stroke="#8A8A98" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.8} />
+        </g>
+      </g>
+    );
+  };
   return (
     <g>
       {/* outside: sky + the airflow (left of the windscreen line and above the roof) */}
@@ -434,7 +463,7 @@ export const KneeInsert: React.FC<{t: number; strain?: number; labels?: number}>
       <path d="M 790 900 L 1180 900 L 1180 1080 L 800 1080 Z" fill="#2A2F38" stroke="#14171C" strokeWidth={6} />
       <path d="M 1060 900 L 1120 300 L 1260 300 L 1200 920 Z" fill="#30363F" stroke="#14171C" strokeWidth={6} />
       {/* LEFT leg (far side, in shadow): thigh over the coaming edge, shin down to the seat cushion */}
-      {leg(hipL, kneeL, footL, '#1B151E', 'L')}
+      {leg(hipL, kneeL, footL, false, 1, 'L')}
       {/* glareshield coaming (lip at x 600) over the panel face (x 490): edge-on instrument bezels stick out of the face */}
       <path d="M -300 700 L 588 700 Q 604 700 604 716 L 604 754 Q 604 770 588 770 L -300 770 Z" fill="#1A1D22" stroke={INK} strokeWidth={6} />
       <rect x={-300} y={770} width={790} height={900} fill="#22252B" stroke={INK} strokeWidth={6} />
@@ -445,10 +474,23 @@ export const KneeInsert: React.FC<{t: number; strain?: number; labels?: number}>
       <path d={`M ${hipR[0]} ${hipR[1]} Q ${250 + tug} 360 ${520 + tug * 2} -160`} stroke={INK} strokeWidth={212} fill="none" strokeLinecap="round" />
       <path d={`M ${hipR[0]} ${hipR[1]} Q ${250 + tug} 360 ${520 + tug * 2} -160`} stroke="#F4F6F8" strokeWidth={200} fill="none" strokeLinecap="round" />
       {[0, 1, 2].map((i) => <path key={i} d={`M ${300 - i * 10} ${560 - i * 120} q ${50 + Math.sin(t * 50 + i) * 14} -20 ${100} -6`} stroke="#C9CED6" strokeWidth={8} fill="none" strokeLinecap="round" />)}
+      {/* uniform shirt: button placket down the middle of the torso, a tucked-in fold at the waist */}
+      {[0.12, 0.24, 0.36, 0.48].map((u, i) => {
+        const q = (a: number, b: number, c: number) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * b + u * u * c;
+        return <circle key={i} cx={q(hipR[0], 250 + tug, 520 + tug * 2) + 18} cy={q(hipR[1], 360, -160)} r={8} fill="#E6E9EE" stroke="#8A93A0" strokeWidth={3} />;
+      })}
+      <path d={`M ${hipR[0] - 80} ${hipR[1] - 40} q 60 -14 150 -40`} stroke="#C9CED6" strokeWidth={6} fill="none" strokeLinecap="round" />
+      {leg(hipR, kneeR, footR, true, -1, 'R')}
+      {/* the seat of his trousers: below the belt line the torso is navy cloth (shirt tucked in), covering the thigh top */}
+      <defs><clipPath id="kneeSeatClip"><path d={`M ${hipR[0] - 90 - 400 * 0.98} ${hipR[1] + 30 + 400 * 0.19} L ${hipR[0] + 96 + 400 * 0.98} ${hipR[1] - 6 - 400 * 0.19} L ${hipR[0] + 600} ${hipR[1] + 600} L ${hipR[0] - 600} ${hipR[1] + 600} Z`} /></clipPath></defs>
+      <g clipPath="url(#kneeSeatClip)">
+        <circle cx={hipR[0]} cy={hipR[1]} r={106} fill="#1F2842" stroke={INK} strokeWidth={6} />
+        <path d={`M ${hipR[0] - 40} ${hipR[1] + 60} q 40 10 90 -6`} stroke="#2E3A5C" strokeWidth={5} fill="none" strokeLinecap="round" />
+      </g>
       {/* belt at the waist (across the torso) */}
       <path d={`M ${hipR[0] - 98} ${hipR[1] - 8} L ${hipR[0] + 88} ${hipR[1] - 44} L ${hipR[0] + 96} ${hipR[1] - 6} L ${hipR[0] - 90} ${hipR[1] + 30} Z`} fill="#2B1E18" stroke={INK} strokeWidth={6} />
+      <rect x={hipR[0] - 18} y={hipR[1] - 34} width={36} height={40} rx={5} fill="#C9A227" stroke={INK} strokeWidth={4} transform={`rotate(-11 ${hipR[0]} ${hipR[1] - 14})`} />
       {/* RIGHT leg (near side): thigh along the coaming top, knee hooked round its aft lip, shin under it */}
-      {leg(hipR, kneeR, footR, LIMB, 'R')}
       {/* control column + yoke horn, just aft of the knee: the knee is wedged between the lip and the yoke */}
       <g transform={`translate(0 ${Math.sin(t * 25) * 2})`}>
         <path d="M 735 1720 L 672 860" stroke={INK} strokeWidth={60} strokeLinecap="round" />
@@ -464,12 +506,10 @@ export const KneeInsert: React.FC<{t: number; strain?: number; labels?: number}>
           <path d={`M ${kneeR[0] + 48} ${kneeR[1] - 44} L 786 572`} stroke="#E8432F" strokeWidth={8} strokeLinecap="round" />
           <text x={900} y={556} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={50} fill="#FFFFFF" stroke="#1A1220" strokeWidth={12} paintOrder="stroke">KNEE</text>
           <text x={900} y={604} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={32} fill="#FFFFFF" stroke="#1A1220" strokeWidth={9} paintOrder="stroke">CAUGHT HERE</text>
-          <text x={205} y={748} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#C9CED6" stroke="#1A1220" strokeWidth={7} paintOrder="stroke">GLARESHIELD</text>
+          <text x={215} y={820} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#C9CED6" stroke="#1A1220" strokeWidth={7} paintOrder="stroke">GLARESHIELD</text>
           <text x={760} y={1120} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#C9CED6" stroke="#1A1220" strokeWidth={7} paintOrder="stroke">CONTROLS</text>
         </g>
       )}
-      {/* outward pull: arrow from the waist out through the frame */}
-      <path d="M 330 560 L 200 330 M 200 330 l 2 58 M 200 330 l 50 30" stroke="#E8432F" strokeWidth={12} strokeLinecap="round" fill="none" opacity={0.9 * labels} />
     </g>
   );
 };

@@ -161,8 +161,10 @@ const AirportFar: React.FC<{t: number; px: number; small?: boolean; base?: numbe
 
 /** sky, countryside, the airport, grass scrolling at ground speed, and the runway with its marks streaming past */
 const Field: React.FC<{t: number; pos: number; v: number; tod?: 'day' | 'golden'; small?: boolean; lift?: number}> = ({t, pos, v, tod = 'day', small = false, lift = 0}) => {
-  const px = pos * K;
-  const sp = v * K; // px/s at the runway
+  // the jet flies nose-LEFT and the camera tracks it, so the GROUND slides RIGHT (toward the tail) — px is negative
+  // (v3.1 fix: v3 had it sliding left, which made the take-off and landing look like they ran backwards)
+  const px = -pos * K;
+  const sp = v * K; // px/s at the runway (a speed: always positive)
   return (
     <g>
       <TimeSky tod={tod} t={t} horizon={1180 + lift} sunX={900} sunY={380} />
@@ -269,7 +271,7 @@ export const B11Takeoff: React.FC<BeatProps> = ({t, beat, w}) => {
  *  hair/shirt still trailing aft in the airflow; the ground a motion-blurred rush; the nose comes down onto its wheel. */
 const LandClose: React.FC<{t: number; pos: number; v: number; pitch: number; jolt: number; puff: number}> = ({t, pos, v, pitch, jolt, puff}) => {
   const {K: EK, OX, OY} = EXT;
-  const px = pos * EK, sp = v * EK;
+  const px = -pos * EK, sp = v * EK; // ground slides RIGHT past the nose-left jet (see Field)
   const nwX = OX - (29.6 - 16) * EK; // the nose wheel's contact point (unrotated)
   const pose = {W: [POSE_ROOF.W[0], POSE_ROOF.W[1] + jolt] as Pt, K: [POSE_ROOF.K[0], POSE_ROOF.K[1] + jolt * 1.4] as Pt, N: [POSE_ROOF.N[0], POSE_ROOF.N[1] + jolt * 1.8] as Pt};
   return (

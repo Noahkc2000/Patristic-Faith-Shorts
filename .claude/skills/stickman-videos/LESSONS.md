@@ -235,3 +235,20 @@
 - LANDING WITH HIM OUTSIDE: wide (mains touch + smoke + shake) → cut to a close tracking shot of the nose at 0.8× so nose,
   captain and runway fit: nose wheel comes down ~0.67 s later with a puff of smoke and a jolt through his limp body.
 - A pane being fitted is BEHIND the mechanic standing outside the nose — draw it first, his hands over it.
+
+## 023 captain v3.1 (owner review, 2026-12-07)
+- **GROUND DIRECTION (owner: "taking off looks backwards"):** a vehicle facing LEFT moves left, so the ground, grass and
+  runway marks slide RIGHT (toward its tail). In code: `px = -pos * K` and every ground element is drawn at
+  `x = start - px * depth`. Before rendering, check the sign (distance only grows, so marks must move toward the tail)
+  and look at two frames 3 frames apart on a slow part of the roll, where the marks are still sharp. Blurred, repeating
+  grass can't be judged by eye or by correlation.
+- **REAL-LOOKING PARTS (owner: the screws "almost don't look recognizable"):** a bolt close-up needs the real shape:
+  countersunk head with a cross recess, a metal gradient, a helical THREAD with dark roots and lit crests, a chamfered tip,
+  drawn to scale (`BigBolt` in src/stickman/captain/scenes/Bolts.tsx). Plain rectangles read as nothing.
+- **INSERTS KEEP THE OUTFIT (owner: the knee close-up had stick legs):** a close-up of a body part keeps the rig's
+  proportions but dresses them: uniform trousers (taper, creases, folds behind the knee, hem), socks, polished shoes,
+  belt and buckle over the top of the trousers (`KneeInsert` in Cockpit.tsx).
+- **A NEW SHOT NEEDS A NEW LOOK:** two shots in a row on the same blueprint-blue background read as one 4.5 s shot (qa
+  R5 flagged it). The macro got its own dark inspection-mat background, so the cut reads.
+- Labels must clear the receipt slip (top-right, y ≤ ≈ 340) and the decision tally (left, y ≈ 420–460). A camera push
+  moves labels sideways, so check the LAST frame of the push, not the first.

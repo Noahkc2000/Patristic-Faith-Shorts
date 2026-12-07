@@ -55,6 +55,8 @@ went wrong without it:
 ## 5. Physics and wind
 - Airflow goes nose → tail: hair, tie, shirt, loose arms all trail AFT; a body is PINNED flat by the airflow (fast small
   buffeting, never slow-motion flapping).
+- **Direction of travel:** the ground slides toward the vehicle's TAIL (nose-left jet → grass/runway move RIGHT). Check
+  the sign in code (`x = start - px`, `px = -pos·K` for nose-left) and compare two sharp frames (023 v3.1 went backwards).
 - Things that move along the ground move at the vehicle's speed: ground/grass/runway marks scroll by `pos × px/m`, each
   depth row by its parallax (`GrassField scroll/refY/horizon/speed`) — near rows faster and motion-blurred.
 - Landings: main wheels first, nose wheel ~0.5–1 s later, a puff of tyre smoke swept aft, a jolt that also moves
@@ -75,5 +77,5 @@ owner in the delivery message.
 ## 8. Before you say "done"
 ☐ every key-word still checked at full size · ☐ reach numbers printed for every hand target · ☐ facts ledger lines for
 every pose/injury/part · ☐ left/right checked for every person facing the camera · ☐ layer order checked for every
-overlap · ☐ ground/wind direction + speed checked · ☐ captions/HUD clear of faces/hands/key props · ☐ 2 fps contact
+overlap · ☐ ground/wind direction + speed checked (two frames compared) · ☐ captions/HUD clear of faces/hands/key props · ☐ 2 fps contact
 sheet of the final render reviewed · ☐ automated QA (qa_video, qa_retention ≥ 85, loudness) passed.

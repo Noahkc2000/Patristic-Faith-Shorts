@@ -68,55 +68,113 @@ export const B08Count: React.FC<BeatProps> = ({t, beat, w}) => {
   );
 };
 
-/** a bolt shank in its threaded hole, in cut-away. d = shank px, hole = hole px */
-const Section: React.FC<{x: number; d: number; hole: number; title: string; good: boolean; t: number}> = ({x, d, hole, title, good}) => {
-  const top = 760, bot = 1200;
-  const teeth = (side: 1 | -1, cx: number, r: number, col: string, inward: boolean) => {
+/** v3.1 (owner: the cut-away blocks "almost dont look recognizable as screws … if they at least had threads"): a big,
+ *  realistic A211 windscreen bolt in side view — 100° countersunk head (head Ø ≈ 1.9 × shank, its flat top tipped toward
+ *  us with the cross recess), a short plain shank, then a FINE thread to a chamfered tip: UNF pitch ≈ 0.16 × Ø
+ *  (10-32 / 8-32), flanks drawn as slanted helix grooves with a lit crest and a shadowed root, brushed-steel shading.
+ *  (x, top) = centre of the head's top face; d = shank Ø px. */
+const BigBolt: React.FC<{x: number; top: number; d: number; len: number; id: string; tint?: string}> = ({x, top, d, len, id, tint}) => {
+  const r = d / 2, D = d * 1.9, hh = (D - d) / 2 / Math.tan((50 * Math.PI) / 180);
+  const y0 = top + hh, yT = y0 + len * 0.16, yEnd = top + hh + len; // plain shank → thread start → tip
+  const p = d * 0.16, root = r * 0.86;
+  const teeth = (sg: 1 | -1) => {
     const pts: string[] = [];
-    for (let y = top; y <= bot; y += 34) {
-      const tip = inward ? -side * 16 : side * 16;
-      pts.push(`${cx + side * r} ${y}`, `${cx + side * r + tip} ${y + 17}`);
-    }
-    return <path d={`M ${pts.join(' L ')}`} fill="none" stroke={col} strokeWidth={5} strokeLinejoin="round" />;
+    for (let y = yT; y < yEnd - p; y += p) pts.push(`${x + sg * r} ${y + (sg > 0 ? p * 0.5 : 0)}`, `${x + sg * root} ${y + p * 0.5 + (sg > 0 ? p * 0.5 : 0)}`);
+    return pts;
   };
+  const L = teeth(-1), R = teeth(1).reverse();
+  const body = `M ${x - r} ${y0} L ${x - r} ${yT} L ${L.join(' L ')} L ${x - r * 0.62} ${yEnd} L ${x + r * 0.62} ${yEnd} L ${R.join(' L ')} L ${x + r} ${yT} L ${x + r} ${y0} Z`;
+  const n = Math.floor((yEnd - yT) / p) - 1;
   return (
     <g>
-      {/* the nut plate block with its threaded hole */}
-      <rect x={x - 200} y={top} width={400} height={bot - top} fill="#8792A0" stroke={INK} strokeWidth={6} />
-      {Array.from({length: 12}, (_, i) => <path key={i} d={`M ${x - 200 + i * 36} ${top} l -40 ${bot - top}`} stroke="#6E7886" strokeWidth={3} opacity={0.6} />)}
-      <rect x={x - hole / 2} y={top} width={hole} height={bot - top} fill="#0F2442" />
-      {teeth(-1, x, hole / 2, '#C4CCD6', true)}
-      {teeth(1, x, hole / 2, '#C4CCD6', true)}
-      {/* the shank */}
-      <rect x={x - d / 2} y={top - 120} width={d} height={bot - top + 120} fill="#D3D8DF" stroke={INK} strokeWidth={6} />
-      {teeth(-1, x, d / 2, '#9EA6B0', false)}
-      {teeth(1, x, d / 2, '#9EA6B0', false)}
-      <rect x={x - d / 2 - 50} y={top - 170} width={d + 100} height={56} rx={8} fill="#C0C7D0" stroke={INK} strokeWidth={6} />
-      {/* the gap glows red when the shank is too thin */}
-      {!good && [-1, 1].map((sg) => <rect key={sg} x={sg < 0 ? x - hole / 2 : x + d / 2} y={top} width={(hole - d) / 2} height={bot - top} fill={RED} opacity={0.75} />)}
-      <text x={x - 20} y={top - 236} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={36} letterSpacing={1} fill="#FFFFFF" stroke={INK} strokeWidth={6} paintOrder="stroke">{title}</text>
-      <g transform={`translate(${x + (good ? 160 : 180)} ${top - 250}) scale(0.7)`}>
-        <circle r={34} fill={good ? '#3DA35D' : '#D93A2B'} stroke={INK} strokeWidth={5} />
-        <path d={good ? 'M -14 0 L -4 11 L 16 -12' : 'M -12 -12 L 12 12 M 12 -12 L -12 12'} stroke="#FFFFFF" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <defs>
+        <linearGradient id={`${id}m`} x1={x - D / 2} y1="0" x2={x + D / 2} y2="0" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#5E656F" /><stop offset="0.28" stopColor="#E9EDF2" /><stop offset="0.45" stopColor="#C4CAD2" />
+          <stop offset="0.78" stopColor="#8D949E" /><stop offset="1" stopColor="#4E545D" />
+        </linearGradient>
+        <clipPath id={`${id}c`}><path d={body} /></clipPath>
+      </defs>
+      {/* soft cast shadow on the blueprint */}
+      <path d={body} transform="translate(14 16)" fill="#0B1E3A" opacity={0.35} />
+      <path d={body} fill={`url(#${id}m)`} stroke="#1B1F26" strokeWidth={5} strokeLinejoin="round" />
+      {tint && <path d={body} fill={tint} opacity={0.18} />}
+      {/* thread flanks: a dark groove (root) and a lit crest per turn, slanted like a right-hand helix */}
+      <g clipPath={`url(#${id}c)`}>
+        {Array.from({length: n}, (_, i) => {
+          const y = yT + i * p;
+          return (
+            <g key={i}>
+              <path d={`M ${x - r - 4} ${y + p * 0.15} L ${x + r + 4} ${y + p * 0.65}`} stroke="#3E444C" strokeWidth={p * 0.32} opacity={0.85} />
+              <path d={`M ${x - r - 4} ${y + p * 0.62} L ${x + r + 4} ${y + p * 1.12}`} stroke="#FFFFFF" strokeWidth={p * 0.14} opacity={0.55} />
+            </g>
+          );
+        })}
+        <rect x={x - r * 0.55} y={y0} width={r * 0.22} height={len} fill="#FFFFFF" opacity={0.35} />
       </g>
+      {/* countersunk head (cone) + its tipped top face with the cross recess */}
+      <path d={`M ${x - D / 2} ${top} L ${x + D / 2} ${top} L ${x + r} ${y0} L ${x - r} ${y0} Z`} fill={`url(#${id}m)`} stroke="#1B1F26" strokeWidth={5} strokeLinejoin="round" />
+      <ellipse cx={x} cy={top} rx={D / 2} ry={D * 0.13} fill="#D7DCE2" stroke="#1B1F26" strokeWidth={5} />
+      <ellipse cx={x - D * 0.08} cy={top - D * 0.02} rx={D * 0.3} ry={D * 0.06} fill="#FFFFFF" opacity={0.45} />
+      <path d={`M ${x - D * 0.2} ${top} L ${x + D * 0.2} ${top} M ${x} ${top - D * 0.06} L ${x} ${top + D * 0.06}`} stroke="#2A2F36" strokeWidth={D * 0.055} strokeLinecap="round" />
     </g>
   );
 };
 
+/** a dimension line across a shank: |←— 4.83 MM —→| */
+const Dim: React.FC<{x: number; y: number; w: number; label: string; col: string}> = ({x, y, w, label, col}) => (
+  <g>
+    <path d={`M ${x - w / 2} ${y - 26} V ${y + 26} M ${x + w / 2} ${y - 26} V ${y + 26} M ${x - w / 2 + 4} ${y} H ${x + w / 2 - 4}`} stroke={col} strokeWidth={5} />
+    <path d={`M ${x - w / 2 + 4} ${y} l 18 -10 v 20 Z M ${x + w / 2 - 4} ${y} l -18 -10 v 20 Z`} fill={col} />
+    <text x={x} y={y - 36} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={38} fill={col} stroke={INK} strokeWidth={7} paintOrder="stroke">{label}</text>
+  </g>
+);
+
 /** b09 — "by less than a millimetre." Cut-away, to scale: the right bolt fills its thread; the fitted one leaves a gap. */
+/** b09 backdrop: a dark inspection mat under a lamp (a different look from the blueprint before it, so the cut reads) */
+const MacroBg: React.FC = () => (
+  <g>
+    <defs>
+      <radialGradient id="mbLamp" cx="0.5" cy="0.45" r="0.65">
+        <stop offset="0" stopColor="#3A4752" />
+        <stop offset="0.55" stopColor="#222B33" />
+        <stop offset="1" stopColor="#10151A" />
+      </radialGradient>
+      <pattern id="mbGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#FFFFFF" strokeOpacity={0.05} strokeWidth={2} />
+      </pattern>
+    </defs>
+    <rect x={-400} y={-400} width={1880} height={2720} fill="url(#mbLamp)" />
+    <rect x={-400} y={-400} width={1880} height={2720} fill="url(#mbGrid)" />
+  </g>
+);
+
 export const B09Macro: React.FC<BeatProps> = ({t, beat, w}) => {
-  const PX = 52; // px per mm → 4.83 mm = 251 px, 4.17 mm = 217 px, gap 0.66 mm = 34 px
+  const PX = 46; // px per mm, TO SCALE: 4.83 mm = 222 px, 4.17 mm = 192 px (the same length: 8D and 8C differ only in Ø)
   const m = w('millimetre', beat.start);
   const dim = clamp((t - m + 0.1) / 0.2, 0, 1);
+  const top = 610, len = 415; // tip at ≈ 1145: clear of the caption band
+  const yD = top + 370; // where the diameters are measured (across the thread)
   return (
-    <CameraRig t={t} base={{x: 540, y: 900, z: 1.0}} moves={[{kind: 'push', t0: beat.start, t1: m + 0.4, z0: 1.0, z1: 1.1, to: [700, 980]}]}>
-      <Blueprint />
-      <Section x={300} d={4.83 * PX} hole={4.83 * PX} title="THE RIGHT ONE" good t={t} />
-      <Section x={780} d={4.17 * PX} hole={4.83 * PX} title="THE ONE FITTED" good={false} t={t} />
-      {/* dimension: the difference in diameter */}
+    <CameraRig t={t} base={{x: 540, y: 900, z: 1.0}} moves={[{kind: 'push', t0: beat.start, t1: m + 0.4, z0: 1.0, z1: 1.08, to: [570, 890]}]}>
+      <MacroBg />
+      {([[300, 4.83, 'THE RIGHT ONE', true], [780, 4.17, 'THE ONE FITTED', false]] as const).map(([x, mm, title, good]) => (
+        <g key={x}>
+          <text x={x - 22} y={top - 78} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={34} fill="#FFFFFF" stroke={INK} strokeWidth={6} paintOrder="stroke">{title}</text>
+          <g transform={`translate(${x + (good ? 150 : 162)} ${top - 90}) scale(0.66)`}>
+            <circle r={34} fill={good ? '#3DA35D' : '#D93A2B'} stroke={INK} strokeWidth={5} />
+            <path d={good ? 'M -14 0 L -4 11 L 16 -12' : 'M -12 -12 L 12 12 M 12 -12 L -12 12'} stroke="#FFFFFF" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+          <BigBolt x={x} top={top} d={mm * PX} len={len} id={`bb${x}`} />
+          <Dim x={x} y={yD} w={mm * PX} label={`${mm.toFixed(2)} MM`} col={good ? '#FFFFFF' : '#FFD93B'} />
+        </g>
+      ))}
+      {/* the right diameter traced as a dashed ghost around the thin one; the missing metal glows red */}
+      <g opacity={0.35 + 0.65 * dim}>
+        {[-1, 1].map((sg) => <rect key={sg} x={sg < 0 ? 780 - 2.415 * PX : 780 + 2.085 * PX} y={top + 70} width={0.33 * PX} height={len - 90} fill={RED} opacity={0.8} />)}
+        <rect x={780 - 2.415 * PX} y={top + 70} width={4.83 * PX} height={len - 90} fill="none" stroke={RED} strokeWidth={4} strokeDasharray="14 10" />
+      </g>
       <g opacity={dim}>
-        <path d={`M ${780 - 2.415 * PX} 760 V 706 M ${780 - 2.085 * PX} 760 V 706`} stroke="#FFFFFF" strokeWidth={4} />
-        <text x={780} y={660} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={44} fill="#FFD93B" stroke={INK} strokeWidth={7} paintOrder="stroke">0.66 MM THINNER</text>
+        <text x={780} y={top - 150} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={44} fill="#FFD93B" stroke={INK} strokeWidth={7} paintOrder="stroke">0.66 MM THINNER</text>
       </g>
     </CameraRig>
   );
