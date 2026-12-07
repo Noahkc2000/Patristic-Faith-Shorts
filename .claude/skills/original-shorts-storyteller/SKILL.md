@@ -52,6 +52,10 @@ causes the problem, the warning is ignored, the wrong person is right) · ☐ ca
 and props · ☐ well sourced. Give the owner 3 candidate stories with one line each and recommend one.
 
 ## 3b. When the owner asks for IDEAS (a list, not a script) — owner, 2026-12-07
+**First read `IDEA_RESEARCH.md` (the research method: used-up vs fresh source wells, the saturation check, the
+engagement score, the popular-retelling trap) and `IDEA_FEEDBACK.md` (what the owner and viewers liked — its "Current
+rules" win). Ideas must be niche, true and not already done by big creators: research them on the web, don't list
+from memory. After every list and every owner reaction or upload result, update IDEA_FEEDBACK.md.**
 1. **Ideas only:** number + honest title (3–7 words) + ONE hook line (≤ 15 words, calm voice, present tense, the
    strangest true detail + the stake). No narration, no script table, no claim ledger until he asks for a script for
    ONE particular idea (LESSONS.md 2026-12-07).

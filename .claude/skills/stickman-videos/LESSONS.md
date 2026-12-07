@@ -129,3 +129,10 @@
 - The idea-list method now lives in `original-shorts-storyteller` §3b: title + one hook line only, check INDEX.md for
   repeats, 2 ideas per category, the §3 story test, skip legends, mark "(serious beat)", end with a top 3, and log the
   list in INDEX.md "Idea lists" (💡). First list: 041–060.
+
+## 2026-12-07 — Deep idea research (owner: "scour the internet… niche… not used by big creators… learn as you go")
+- New method `original-shorts-storyteller/IDEA_RESEARCH.md` (used-up vs fresh source wells, saturation check, engagement
+  score, popular-retelling trap) + learning log `IDEA_FEEDBACK.md` (owner reactions + upload numbers → "Current rules").
+- The web-search tool can't see YouTube; saturation is judged by proxies (films, listicles, curiosity sites) + the
+  owner's 10-second Shorts search before a script.
+- List 2 = 061–100 in INDEX.md with Fresh labels and watch-outs.
