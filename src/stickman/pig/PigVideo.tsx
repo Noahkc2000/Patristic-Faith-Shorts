@@ -548,7 +548,7 @@ const S_Refuse: React.FC<{t: number}> = ({t}) => {
   const c = camAt([{t: T.refuse, z: 1.12, x: 520, y: 1060}, {t: nt - 0.03, z: 1.14, x: 520, y: 1060}, {t: nt + 0.2, z: 1.3, x: 600, y: 1000, ease: 'expo'}, {t: sq - 0.03, z: 1.32, x: 600, y: 1000}, {t: sq + 0.2, z: 1.2, x: 520, y: 1030, ease: 'expo'}, {t: T.reasonable, z: 1.22, x: 520, y: 1030}], t);
   return (
     <Cam c={c}>
-      <Parlour2 t={t} baynesExpr={[[0, 'neutral'], [nt, 'determined'], [sq, 'smug']]} douglasPose={[[0, 'explain'], [nt + 0.3, 'point']]} baynesPose={[[0, 'idle'], [nt - 0.12, 'stop'], [sq - 0.1, 'shrug']]} />
+      <Parlour2 t={t} baynesExpr={[[0, 'neutral'], [nt, 'determined'], [sq, 'smug']]} douglasPose={[[0, 'explain'], [nt + 0.3, 'hips']]} baynesPose={[[0, 'idle'], [nt - 0.12, 'stop'], [sq - 0.1, 'shrug']]} />
     </Cam>
   );
 };
