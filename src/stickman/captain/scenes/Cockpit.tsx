@@ -121,6 +121,13 @@ export const CapOut: React.FC<{t: number; rise?: number; expr?: Expr; limp?: boo
           <path key={i} d={`M ${wx + o * 100 * at.s} ${at.y - 520 * at.s} q ${j(5 + i) * 14} ${-46 * at.s} ${o * 30 + j(9 + i) * 18} ${-92 * at.s}`}
             stroke="#5A3E2B" strokeWidth={13 * at.s} fill="none" strokeLinecap="round" opacity={clamp((k - 0.4) * 3, 0, 1)} />
         ))}
+        {/* tie torn out of the collar, streaming AWAY from us (toward the tail) — seen from the front it shows above/beside his head, drawn BEHIND it (v3: it used to cross his face like a strap) */}
+        {k > 0.3 && (
+          <g opacity={clamp((k - 0.3) * 3, 0, 1)}>
+            <path d={`M ${wx} ${collarY + 30 * at.s} Q ${wx + 40 * at.s + j(7) * 16} ${collarY - 70 * at.s} ${wx + 70 * at.s + j(8) * 22} ${collarY - 150 * at.s}`} stroke={INK} strokeWidth={22 * at.s} fill="none" strokeLinecap="round" />
+            <path d={`M ${wx} ${collarY + 30 * at.s} Q ${wx + 40 * at.s + j(7) * 16} ${collarY - 70 * at.s} ${wx + 70 * at.s + j(8) * 22} ${collarY - 150 * at.s}`} stroke="#1C2340" strokeWidth={14 * at.s} fill="none" strokeLinecap="round" />
+          </g>
+        )}
         {/* arms flung BACK over the roof: from the front they go up BEHIND his head (arms layer drawn first) */}
         <Stick look={CAPTAIN_BARE} x={wx} y={at.y} scale={at.s} t={t} seed={4} id={`${id}sa`} noLegs shadow={false} snap layer="arms"
           hands={{l: hL, r: hR}} handShape={{l: 'open', r: 'open'}} />
@@ -132,13 +139,6 @@ export const CapOut: React.FC<{t: number; rise?: number; expr?: Expr; limp?: boo
           const x = wx + sg * (hw - 4 * at.s - i * 4 * at.s);
           return <path key={`${sg}${i}`} d={`M ${x} ${y + 18 * at.s} L ${x + sg * h} ${y - 6 * at.s} L ${x} ${y - 20 * at.s} Z`} fill="#F4F6F8" stroke={INK} strokeWidth={3.5} strokeLinejoin="round" />;
         }))}
-        {/* tie torn out of the collar, streaming up past his face */}
-        {k > 0.3 && (
-          <g opacity={clamp((k - 0.3) * 3, 0, 1)}>
-            <path d={`M ${wx} ${collarY + 30 * at.s} Q ${wx + 40 * at.s + j(7) * 16} ${collarY - 70 * at.s} ${wx + 70 * at.s + j(8) * 22} ${collarY - 150 * at.s}`} stroke={INK} strokeWidth={22 * at.s} fill="none" strokeLinecap="round" />
-            <path d={`M ${wx} ${collarY + 30 * at.s} Q ${wx + 40 * at.s + j(7) * 16} ${collarY - 70 * at.s} ${wx + 70 * at.s + j(8) * 22} ${collarY - 150 * at.s}`} stroke="#1C2340" strokeWidth={14 * at.s} fill="none" strokeLinecap="round" />
-          </g>
-        )}
         {/* waistband + belt (the crew hold THIS from inside) */}
         <rect x={wx - hw - 4} y={by - 16 * at.s} width={(hw + 4) * 2} height={24 * at.s} rx={5} fill="#2B1E18" stroke={INK} strokeWidth={5} />
         <rect x={wx - 13 * at.s} y={by - 19 * at.s} width={26 * at.s} height={30 * at.s} rx={4} fill="#C9A227" stroke={INK} strokeWidth={3.5} />
@@ -461,10 +461,10 @@ export const KneeInsert: React.FC<{t: number; strain?: number; labels?: number}>
       {labels > 0 && (
         <g opacity={labels}>
           <circle cx={kneeR[0]} cy={kneeR[1]} r={62} fill="none" stroke="#E8432F" strokeWidth={10} />
-          <path d={`M ${kneeR[0] + 48} ${kneeR[1] - 44} L 820 560`} stroke="#E8432F" strokeWidth={8} strokeLinecap="round" />
-          <text x={830} y={556} fontFamily="Montserrat" fontWeight={800} fontSize={50} fill="#FFFFFF" stroke="#1A1220" strokeWidth={12} paintOrder="stroke">KNEE</text>
-          <text x={830} y={612} fontFamily="Montserrat" fontWeight={800} fontSize={34} fill="#FFFFFF" stroke="#1A1220" strokeWidth={9} paintOrder="stroke">CAUGHT HERE</text>
-          <text x={120} y={748} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#C9CED6" stroke="#1A1220" strokeWidth={7} paintOrder="stroke">GLARESHIELD</text>
+          <path d={`M ${kneeR[0] + 48} ${kneeR[1] - 44} L 786 572`} stroke="#E8432F" strokeWidth={8} strokeLinecap="round" />
+          <text x={900} y={556} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={50} fill="#FFFFFF" stroke="#1A1220" strokeWidth={12} paintOrder="stroke">KNEE</text>
+          <text x={900} y={604} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={32} fill="#FFFFFF" stroke="#1A1220" strokeWidth={9} paintOrder="stroke">CAUGHT HERE</text>
+          <text x={205} y={748} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#C9CED6" stroke="#1A1220" strokeWidth={7} paintOrder="stroke">GLARESHIELD</text>
           <text x={760} y={1120} fontFamily="Montserrat" fontWeight={800} fontSize={30} fill="#C9CED6" stroke="#1A1220" strokeWidth={7} paintOrder="stroke">CONTROLS</text>
         </g>
       )}
