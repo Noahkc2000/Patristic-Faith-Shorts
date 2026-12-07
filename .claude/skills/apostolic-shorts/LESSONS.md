@@ -399,3 +399,9 @@ Temple). Share that view function with every script that renders layers for the 
 foreground framing tree must stand far enough out and to the side (12 m out, 2.3 m aside: trunk just outside the frame, branches
 reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a corridor clear of scattered trees on the sightline.
 (5) A sequence can stop early without an error (S15 ended at frame 83/91): count the frames on disk before compositing.
+- (fig v2, round 4) TERRAIN SEAMS: every terrain sheet must START at (or ~3 m under) the height of the sheet in front of it and
+  blend into its own shape over 150–1600 m. A farther sheet that begins HIGHER leaves a cliff with a gap under it, and a long
+  lens looks UP at its underside: a bare, flat-lit "dune"/"asphalt band" with none of the trees that stand on its top. Check
+  with a ray-cast: `viewdot < 0` on a hit = you are seeing a backface. (Fixed twice: near→mid at 150 m, mid→far at 3.25 km.)
+- (fig v2, round 4) MACRO PROPORTIONS: fig blade 35–40 cm vs paggim 1.5–2 cm vs twig ~2 cm. Too-big figs read as peas,
+  too-small as beads; petioles are leaf-green and run INTO the blade's sinus (alpha margins on leaf cards leave stubs).
