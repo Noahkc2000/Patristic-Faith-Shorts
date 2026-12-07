@@ -56,3 +56,6 @@ public/stickman/living_*.png
 public/stickman/office_*.png
 public/stickman/kitchen2_*.png
 stickman_sound_signature_demo.mp3
+
+# tightened working copy of each voiceover (the committed voice.mp3 is the same audio)
+public/*/voice.wav
