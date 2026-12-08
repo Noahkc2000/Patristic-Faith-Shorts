@@ -313,6 +313,9 @@ type Tr = {T0: number; fps: number; events: Record<string, number>; frames: Reco
 const TR = S7TRACK as unknown as Tr;
 const trF = (t: number) => Math.max(1, Math.round((t - TR.T0) * TR.fps) + 1);
 const LAST7 = Math.max(...Object.keys(TR.frames).map(Number));
+// He keeps hold of the edge until the table passes its balance point (~75° of tip; v2 review: letting go at the sim's 'go'
+// frame, ~20°, left His hands floating in the air while the table went over on its own = "he's not flipping tables")
+const HOLD7 = (() => { for (let f = TR.events.go; f <= LAST7; f++) if (Math.abs(TR.frames[f]?.tableA_rot?.[0] ?? 0) > 75) return f; return TR.events.go + 4; })();
 const LAND7 = (() => { for (let f = TR.events.go; f <= LAST7; f++) if (Math.abs(TR.frames[f]?.tableA_rot?.[0] ?? 0) > 172) return f; return TR.events.go + 12; })();
 export const S7: React.FC<ShotProps> = ({t, T}) => {
   const f = Math.min(LAST7, trF(t));
@@ -327,21 +330,23 @@ export const S7: React.FC<ShotProps> = ({t, T}) => {
   const s = groundScale('court', cy, 1.78);
   const g0 = [fr.gripNear, fr.gripFar].sort((a, b) => a[0] - b[0]);
   const toRig = (p: number[]): [number, number] => [(p[0] - cx) / s, (p[1] - cy) / s];
-  const holding = f >= ev.grip && f < ev.go + 1;
+  const holding = f >= ev.grip && f <= HOLD7;
   const reachIn = p01(t, tAt(ev.grip) - 0.35, tAt(ev.grip));
   const rest: {l: [number, number]; r: [number, number]} = {l: [-104, -218], r: [104, -218]};
   const g1 = TR.frames[ev.grip];
   const gs = [g1.gripNear, g1.gripFar].sort((a, b) => a[0] - b[0]);
-  // after letting go: hands carry on forward + up (follow-through), then settle into the open "stop" of His rebuke
-  const after = p01(t, tAt(ev.go), tAt(ev.go) + 0.5);
+  // after letting go: the SHOVE — hands drive on forward and down after the edge (follow-through, arms extending toward
+  // us), then settle into the open "stop" of His rebuke
+  const after = p01(t, tAt(HOLD7), tAt(HOLD7) + 0.45);
   const gl = [g0[0], g0[1]].map(toRig);
   let hands: {l: [number, number]; r: [number, number]} | undefined;
   if (f < ev.grip) hands = {l: [lin(rest.l[0], toRig(gs[0])[0], eio(reachIn)), lin(rest.l[1], toRig(gs[0])[1], eio(reachIn))], r: [lin(rest.r[0], toRig(gs[1])[0], eio(reachIn)), lin(rest.r[1], toRig(gs[1])[1], eio(reachIn))]};
   else if (holding) hands = {l: gl[0], r: gl[1]};
   else if (after < 1) {
-    const goF = TR.frames[ev.go];
+    const goF = TR.frames[HOLD7];
     const gg = [goF.gripNear, goF.gripFar].sort((a, b) => a[0] - b[0]).map(toRig);
-    hands = {l: [gg[0][0] - 20 * eo(after), gg[0][1] - 60 * eo(after)], r: [gg[1][0] + 20 * eo(after), gg[1][1] - 60 * eo(after)]};
+    const push = Math.sin(Math.PI * Math.min(1, after * 1.4)) ;          // out to full extension, then easing back
+    hands = {l: [gg[0][0] - 18 * push, gg[0][1] + 34 * push], r: [gg[1][0] + 18 * push, gg[1][1] + 34 * push]};
   }
   const dip = Math.sin(Math.PI * p01(t, tAt(ev.heave) - 0.18, tAt(ev.heave) + 0.05)) * 8;     // anticipation: dip before the heave
   const keys: CamKey[] = [{t: T.in, x: 560, y: 1180, z: 1.08}, {t: tAt(ev.heave), x: 552, y: 1240, z: 1.14, ease: 'sine'}, {t: tAt(ev.go) + 0.1, x: 548, y: 1290, z: 1.24, r: 2, ease: 'expo'},
@@ -360,7 +365,7 @@ export const S7: React.FC<ShotProps> = ({t, T}) => {
           acting={[[-1, 'neutral'], [tAt(ev.heave), 'shock'], [tLand + 0.3, 'fear']]} />
         {christ('body')}
       </Art>
-      <Seq dir="s7" f={f} first={1} last={LAST7} />
+      <Seq dir="s7" f={f} first={1} last={LAST7} hold={TR.events.heave - 2} />
       <Art>
         {christ('arms')}
         <DoveBurst t={t} t0={tLand - 0.02} x={840} y={1250} n={7} s={0.9} seed="s7" />
@@ -529,7 +534,7 @@ export const S14: React.FC<ShotProps> = ({t, T}) => {
   return (
     <Stage t={t} keys={keys} shake={[hit(T.fell + 0.35, 5), hit(T.fell + 0.7, 4)]}>
       <Plate src="olives14_bg" />
-      <Seq dir="s14" f={f} first={1} last={40} />
+      <Seq dir="s14" f={f} first={1} last={30} hold={5} />   {/* fig_temple_fall: fell = frame 7, END = F(not + 0.15) = 30 */}
       <Art>
         {fire > 0.05 && [-140, 0, 150].map((dx, i) => <SmokeColumn key={i} t={t} x={top.x + dx} y={top.y + 80} n={12} o={0.55 * fire} size={38} wind={0.7} seed={`s70${i}`} />)}
         {fire > 0.05 && <Embers t={t} x={porch.x} y={porch.y} spread={300} height={900} n={40} wind={40} seed="e70" o={fire} />}

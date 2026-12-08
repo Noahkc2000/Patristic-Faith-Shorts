@@ -75,8 +75,11 @@ export const Screen: React.FC<{children: React.ReactNode}> = ({children}) => (
 /** a numbered image sequence rendered by Blender (public/figtree/<dir>/NNNN.png), frame f (1-based), held at the ends */
 /** `screen`: for light-only layers rendered over BLACK (volumetric fire, embers) — added as light, never washed white by
  *  straight-alpha PNG un-premultiplying (fig tree v2 lesson) */
-export const Seq: React.FC<{dir: string; f: number; first: number; last: number; depth?: number; opacity?: number; screen?: boolean}> = ({dir, f, first, last, depth = 1, opacity = 1, screen}) => {
-  const k = Math.max(first, Math.min(last, Math.round(f)));
+/** a rendered RGBA frame sequence. `hold`: frames first+1…hold were never rendered because nothing moves yet — the
+ *  Blender scripts skip them ("frame 1 stands for those", fig_table_flip / fig_temple_fall), so they show frame `first` */
+export const Seq: React.FC<{dir: string; f: number; first: number; last: number; hold?: number; depth?: number; opacity?: number; screen?: boolean}> = ({dir, f, first, last, hold = 0, depth = 1, opacity = 1, screen}) => {
+  let k = Math.max(first, Math.min(last, Math.round(f)));
+  if (k > first && k <= hold) k = first;
   return <Plate src={`figtree/${dir}/${String(k).padStart(4, '0')}.png`} depth={depth} opacity={opacity} style={screen ? {mixBlendMode: 'screen'} : undefined} />;
 };
 
