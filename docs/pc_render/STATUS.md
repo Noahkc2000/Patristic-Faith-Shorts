@@ -64,3 +64,4 @@
 - **Job A (S14) DONE on PC:** 26 frames (0001 + 0006-0030; the script skips the static frames), --samples 32, GPU, about 15 min of rendering after the 8 min test. No errors. Frames pushed to afa-sfx-private/renders/figtree_v2/s14/ (commit 0d946b9); s14_track.json committed here. All three PC jobs (B, C, A) are finished.
 - **Job A2 (S14 re-render) STARTED on PC** at 18:35: old s14 PNGs deleted, --samples 32 --skip-existing, GPU. Expect 46 frames, ~30 min.
 - **Job A2 (S14 re-render) DONE on PC:** 46 frames (0001 + 0004-0048), --samples 32, GPU, no errors. Old PNGs replaced in afa-sfx-private/renders/figtree_v2/s14/ in one commit (1a006f5); new s14_track.json committed here.
+- **Job D STARTED on PC** at 20:05: 6 plates in order olives14, hook, leafy, crown, dead, road (one at a time, GPU). Each is pushed to afa-sfx-private as it finishes.
