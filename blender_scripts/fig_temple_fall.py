@@ -181,9 +181,11 @@ def build(preview=False):
             o = bpy.context.active_object
             o.data.materials.append(stone if d < 12 else gold)
             blocks.append((o, xcol, 1.5 + d * 3.0, -1))
-    # inside the porch: the golden doors (burnt black at the edges by now) — static, the falling stones land in front
-    doors = block('doors', *W(0, 9.0, z0 + 7.0), 3.2, 0.15, 7.0, gold)
-    blocks.append((doors, 0.0, 7.0, 3))     # zrel < 15 → a PASSIVE collider (stones that fall into the porch stop on it)
+    # inside the porch: the deep, unlit porch reads as one dark opening in the olives14 plate (fig_temple 'porch_void',
+    # m['dark']). Same here, recessed 0.6 m behind the gold jambs, so nothing changes at the cut from olives14 — and a
+    # PASSIVE collider (zrel < 15): stones that fall into the opening pile up at its mouth
+    porch = block('porch_void', *W(0, 5.75, z0 + porch_h / 2), porch_w / 2 - 0.02, 5.15, porch_h / 2 - 0.02, ft.mats()['dark'])
+    blocks.append((porch, 0.0, 7.0, 3))
     # every block: Bullet body, kinematic until its release frame (the collapse wave), then dynamic with a small outward nudge
     f_fell = F(T_FELL)
     # ONE operator for all ~1,000 blocks: a per-object bpy.ops.rigidbody.object_add re-evaluates the whole land scene (tens

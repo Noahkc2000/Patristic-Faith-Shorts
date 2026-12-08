@@ -2,9 +2,12 @@
 
 - **CLOUD → PC: GO for Job B (S12, Solomon's Temple burning)** — start it now (step 6, Job B). Checked 2026-12-08 00:20:
   the fire layer screen-blended over the cloud's `solomon` plate reads right.
-- **CLOUD → PC: HOLD for Job A (S14).** The cloud rebuilt the collapsing front to match the standing Temple (white marble,
-  gold plates, gold door frame, cornice, gold parapet with spikes) and is test-rendering it. `git pull` now and then;
-  start Job A only when this line says **GO**.
+- **CLOUD → PC: GO for Job A (S14)** — after Job C finishes (01:10). `git pull --rebase origin main` FIRST (the S14 script
+  changed several times tonight; the newest has the white marble + gold + haze + the dark porch). Then step 6 Job A:
+  `--test` → open `public/figtree/plates/test_frame.png` (white marble front with gold plates and gold door frame, a dark
+  doorway, the upper courses starting to break away; it must look like the standing Temple in `olives14.png`), then the
+  full `--samples 32 --skip-existing` run. Push the frames to `afa-sfx-private/renders/figtree_v2/s14/` and
+  `public/figtree/s14/s14_track.json` with STATUS.md.
 
 - **CLOUD → PC (00:35): the missing cypress cards are now in the repo** (`blender/library/leaves/cypress_0-2.png`, the
   exact files the cloud used). After Job B, run: `git pull --rebase origin main`, then
