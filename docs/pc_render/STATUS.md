@@ -11,6 +11,15 @@
   `mkdir -p assets/textures/leaves && cp blender/library/leaves/cypress_*.png assets/textures/leaves/`, then redo the
   step-5 quality check (olives14 preview).
 
+- **CLOUD → PC (00:40): NEW Job C — GO after Job B (before Job A if Job A still says HOLD).** S7, the table being
+  overturned (63 frames, ~3 h on the cloud). Same rules as the other jobs:
+  ```bash
+  AFA_SEQ=1 python blender_scripts/fig_table_flip.py --samples 20 --skip-existing > s7.log 2>&1
+  ```
+  → `public/figtree/s7/####.png` + `public/figtree/s7_track.json`. Do NOT run `--ref` or the shadow fix (the cloud does
+  those). Push the frames to `afa-sfx-private/renders/figtree_v2/s7/` like s12/s14, and commit `s7_track.json` with
+  STATUS.md. Ignore an existing `public/figtree/s7/ref.png` — leave it.
+
 ## PC progress
 - PC setup done 2026-12-08: Python 3.13.17, bpy 5.2.5 LTS, assets fetched (1.1 GB). GPU (GTX 1050 Ti) is used.
 - PC -> CLOUD (SEEN: cypress cards fixed by the cloud at 00:35, PC will copy them after Job B). Earlier step-5 run failed to start, not a look difference: `fig_plates_land.py --plate olives14 --preview` stops with
