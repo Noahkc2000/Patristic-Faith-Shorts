@@ -102,10 +102,11 @@ def bevel(o, w=0.03):
     m.width, m.segments, m.limit_method, m.angle_limit = w, 2, 'ANGLE', math.radians(40)
 
 
-def limestone(name='Herodian', soot_top=6.5):
+def limestone(name='Herodian', soot_top=6.5, paint='#E4D9C4', paint_amt=0.55, scale=1.1):
     """pale Jerusalem limestone (meleke): cream, fine-grained, a little weathered. Each block gets its own slight shade
     (Object Info random), and fire soot streaks DOWN from the top courses (world Z mask × vertical-stretched noise)."""
-    m = kit.tex_mat(name, 'rock_boulder_dry', scale=1.1, paint='#E4D9C4', paint_amt=0.55, nor=1.1, rough_mul=1.05)
+    # paint/paint_amt/scale: optional (defaults = the v2 wall look); fig_temple_fall passes the sanctuary's white marble values
+    m = kit.tex_mat(name, 'rock_boulder_dry', scale=scale, paint=paint, paint_amt=paint_amt, nor=1.1, rough_mul=1.05)
     nt = m.node_tree
     bsdf = nt.nodes['Principled BSDF']
     base = bsdf.inputs['Base Color'].links[0].from_socket

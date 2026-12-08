@@ -37,21 +37,50 @@ F = lambda t: int(round((t - T0) * FPS)) + 1
 END = F(T_NOT + 0.15)
 
 
-def block(name, cx, cy, cz, sx, sy, sz, mat):
+def block(name, cx, cy, cz, sx, sy, sz, mat, front=None, spikes=0):
+    """one stone. sx/sy/sz are HALF sizes. front = a second material for the face toward us (temple −y → world −Y: the
+    gold plates are sheets ON the stone face, so only that face is gold). spikes = golden spikes along the top front edge
+    (the parapet), built into the same mesh so they fall with their stone."""
     me = bpy.data.meshes.new(name)
     bm = bmesh.new()
     bmesh.ops.create_cube(bm, size=2.0)          # sx/sy/sz are HALF sizes (v2 test: size=1 built every block at half size → a wall of floating tiles)
     for v in bm.verts:
         v.co = Vector((v.co.x * sx, v.co.y * sy, v.co.z * sz))
+    if front is not None:
+        for fc in bm.faces:
+            fc.material_index = 1 if fc.normal.y < -0.9 else 0
+    for k in range(spikes):
+        x = -sx + (k + 0.5) * 2 * sx / spikes
+        r = bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.12, radius2=0.0, depth=1.8)
+        for v in r['verts']:
+            v.co += Vector((x, -sy + 0.35, sz + 0.9))
+        for fc in {f for v in r['verts'] for f in v.link_faces}:
+            fc.material_index = 0
     bm.to_mesh(me)
     bm.free()
     o = bpy.data.objects.new(name, me)
     kit.COL.objects.link(o)
     me.materials.append(mat)
+    if front is not None:
+        me.materials.append(front)
     o.location = (cx, cy, cz)
     b = o.modifiers.new('Bevel', 'BEVEL')
     b.width, b.segments, b.limit_method = 0.06, 1, 'ANGLE'
     return o
+
+
+def cut_row(lo, hi, grid0, step, forced):
+    """x intervals for one course: the running-bond grid, plus FORCED cuts at the facade's feature edges (door opening,
+    gold jambs, gold-plate edges) so every feature has a straight edge like the standing Temple; grid cuts closer than
+    0.6 m to a forced cut are dropped (no slivers)."""
+    cuts = {lo, hi} | {c for c in forced if lo < c < hi}
+    g = grid0
+    while g < hi:
+        if g > lo and all(abs(g - c) > 0.6 for c in forced):
+            cuts.add(g)
+        g += step
+    cs = sorted(cuts)
+    return [(a, b) for a, b in zip(cs, cs[1:]) if b - a > 0.25]
 
 
 def build(preview=False):
@@ -72,7 +101,10 @@ def build(preview=False):
             o.is_holdout = True
     # the sanctuary front, in WORLD coords (temple frame is mirrored in x: world = (TX − x, TY + y, TZ + z))
     W = lambda x, y, z: (fl.TX - x, fl.TY + y, fl.TZ + z)
-    stone = fwc.limestone('SanctStone', zt + 8.5 + 46)          # white stone, soot rolling down from the top
+    # the SAME white marble as the standing sanctuary in olives14 (fig_temple.mats()['marble']: rock_boulder_dry, scale 0.08,
+    # paint #F6F2EA × 0.78) — the v3 test used the cream wall limestone and read cold blue-grey next to the plate. The real
+    # gaps between blocks are the joints (no painted joint texture); soot only at the very top (smoke over the parapet)
+    stone = fwc.limestone('SanctStone', zt + 8.5 + 46, paint='#F6F2EA', paint_amt=0.78, scale=0.08)
     gold = ft.mats()['gold']
     z0 = 5.5 + 3.0
     bpy.ops.rigidbody.world_add()
@@ -92,32 +124,59 @@ def build(preview=False):
     blocks = []
     rng = random.Random(70)
     bw, bh, bd = 2.5, 2.0, 5.5
-    porch_w, porch_h = 10.0, 35.0
+    # the standing facade's layout (fig_temple._sanctuary, W = H = 50 m): porch opening 10 × 35 m with a gold inner frame
+    # (0.8 m) and gold-plated inner walls; gold plates between the columns 25–39 m; gold frieze 40–43 m; a cornice that
+    # projects 2.3 m; a gold parapet with golden spikes on top
+    porch_w, porch_h, jamb = 10.0, 34.0, 0.8
+    gold_x = ((-21.6, -10.9), (10.9, 21.6), (-7.5, -6.8), (6.8, 7.5))
     for j in range(25):                       # 25 courses × 2 m = 50 m
         zc = z0 + j * bh + bh / 2
-        off = (j % 2) * bw / 2
-        nx = int(50 / bw) + 1
-        for i in range(nx):
-            x0 = -25 + i * bw - off
-            x1 = min(25, x0 + bw)
-            x0 = max(-25, x0)
-            if x1 - x0 < 0.4:
-                continue
+        zr = zc - z0
+        forced = []
+        if zr < porch_h + bh:
+            forced += [-porch_w / 2 - jamb, -porch_w / 2, porch_w / 2, porch_w / 2 + jamb]
+        if 25.0 < zr < 39.0:
+            forced += [c for ab in gold_x for c in ab]
+        for i, (x0, x1) in enumerate(cut_row(-25.0, 25.0, -25 + (j % 2) * bw / 2, bw, forced)):
             xc = (x0 + x1) / 2
+            in_open = abs(xc) < porch_w / 2
+            in_jamb = porch_w / 2 < abs(xc) < porch_w / 2 + jamb
             for k in range(2):                # two blocks deep (front 0–5.5, back 5.5–11)
                 yc = k * bd + bd / 2
-                if abs(xc) < porch_w / 2 and zc < z0 + porch_h:
+                if in_open and zr < porch_h:
                     continue                  # the porch opening
-                mat = gold if 40.0 < (zc - z0) < 43.0 else stone            # the gilded frieze course
-                o = block(f'sb{j}_{i}_{k}', *W(xc, yc, zc), (x1 - x0) / 2 - 0.01, bd / 2 - 0.01, bh / 2 - 0.01, mat)
-                blocks.append((o, xc, zc - z0, k))
-    # the engaged columns as drums beside the porch and at the corners
+                front = None
+                if 40.0 < zr < 43.0:
+                    mat = gold                # the gilded frieze course
+                elif (in_jamb and zr < porch_h) or (zr < porch_h + bh and abs(xc) < porch_w / 2 + jamb):
+                    mat = gold                # the gold door frame + gold-plated porch walls + the gold lintel course
+                else:
+                    mat = stone
+                    if k == 0 and 25.0 < zr < 39.0 and any(a_ <= xc <= b_ for a_, b_ in gold_x):
+                        front = gold          # gold sheets on the face only
+                o = block(f'sb{j}_{i}_{k}', *W(xc, yc, zc), (x1 - x0) / 2 - 0.01, bd / 2 - 0.01, bh / 2 - 0.01, mat, front)
+                blocks.append((o, xc, zr, k))
+    # the cornice: a projecting course of slabs at 43–44.2 m in front of the wall face (y −2.3…0) — first to go
+    for i, (x0, x1) in enumerate(cut_row(-26.0, 26.0, -26.0, bw, [])):
+        xc = (x0 + x1) / 2
+        o = block(f'cor{i}', *W(xc, -1.15, z0 + 43.6), (x1 - x0) / 2 - 0.01, 1.14, 0.59, stone)
+        blocks.append((o, xc, 43.6, 0))
+    # the gold parapet (50–50.8 m) with its golden spikes, one slab per 2.5 m
+    for i, (x0, x1) in enumerate(cut_row(-25.4, 25.4, -25.4, bw, [])):
+        xc = (x0 + x1) / 2
+        o = block(f'par{i}', *W(xc, 2.35, z0 + 50.4), (x1 - x0) / 2 - 0.01, 3.94, 0.39, gold, spikes=2)
+        blocks.append((o, xc, 50.4, 2))
+    # the engaged columns as drums beside the porch and at the corners (white marble, gilded capital drum); centred 1.45 m
+    # out so the 1.4 m drums just clear the wall face (overlapping rigid bodies explode apart on release)
     for xcol in (-25 + 1.6, -porch_w / 2 - 4.2, porch_w / 2 + 4.2, 25 - 1.6):
         for d in range(13):
-            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=1.4, depth=2.98, location=W(xcol, -0.9, z0 + 1.5 + d * 3.0))
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=1.4, depth=2.98, location=W(xcol, -1.45, z0 + 1.5 + d * 3.0))
             o = bpy.context.active_object
             o.data.materials.append(stone if d < 12 else gold)
             blocks.append((o, xcol, 1.5 + d * 3.0, -1))
+    # inside the porch: the golden doors (burnt black at the edges by now) — static, the falling stones land in front
+    doors = block('doors', *W(0, 9.0, z0 + 7.0), 3.2, 0.15, 7.0, gold)
+    blocks.append((doors, 0.0, 7.0, 3))     # zrel < 15 → a PASSIVE collider (stones that fall into the porch stop on it)
     # every block: Bullet body, kinematic until its release frame (the collapse wave), then dynamic with a small outward nudge
     f_fell = F(T_FELL)
     # ONE operator for all ~1,000 blocks: a per-object bpy.ops.rigidbody.object_add re-evaluates the whole land scene (tens
@@ -133,7 +192,7 @@ def build(preview=False):
         o.select_set(False)
     for o, xc, zrel, k in blocks:
         r = o.rigid_body
-        r.collision_shape = 'BOX' if k >= 0 else 'CYLINDER'
+        r.collision_shape = 'CONVEX_HULL' if k == 2 else ('BOX' if k >= 0 else 'CYLINDER')
         r.mass = 2500 * o.dimensions.x * o.dimensions.y * o.dimensions.z
         r.friction, r.restitution = 0.7, 0.08
         r.collision_margin = 0.02
