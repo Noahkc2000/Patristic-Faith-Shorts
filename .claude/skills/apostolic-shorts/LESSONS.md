@@ -433,3 +433,16 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   fresh PC needs (textures, leaf/cypress cards) must be COMMITTED or produced by tools/fetch_fig_assets.sh. After a container
   restart, re-fetch with an explicit refspec (`git fetch origin +refs/heads/main:refs/remotes/origin/main`) — the plain
   `git fetch origin main` left origin/main stale.
+- (fig v3, owner 2026-12-08) LEAVES GROW ON THE TREE: no leaf cards scattered in a cloud around the branch tips ("floating
+  leaves … unrealistic"). Fig leaves sit on short spur shoots with a visible petiole (fig_kit.py `attach=True`); every leaf
+  touches wood. Hook "leaves shiver": they curl in place, they don't fly off. Applies to every tree plate.
+- (fig v3) A BUSY PLACE MUST LOOK BUSY: the Temple court was "a marketplace" (Mark 11:15–16, John 2:14) — 12–16 people at
+  stalls, a money-changer with a customer, dove sellers + cages, a sheep pen, an ox, people walking through; they react to the
+  event with a distance delay (near first). Never 1–2 people for a crowd scene.
+- (fig v3) SCRIPTURE ON A PAGE MUST BE READABLE ON A PHONE: square the page to the camera, ~54 px text, ink on a lamplit
+  page, the quoted lines inside the safe band (below the captions ≈ 640, above 1498), fade out the passage you've finished
+  so it never slides under the captions; a tilted page running off-frame is not acceptable ("totally cut off").
+- (fig v3) TABLE FLIP STAGING (owner): He starts with both hands flat on the middle of the table top, then moves them lower to
+  the edge (knees bend), grips, and flips. Show the set-up before the action.
+- (fig v3) SPRING = a touch of warm sun from the left (rays + wash + pollen) when the season turns. Coin clanks were disliked:
+  no metallic jingles. Keep the score the owner liked (prayer score) when asked "same music".

@@ -324,7 +324,7 @@ const TemplePanel: React.FC<{t: number; n?: number}> = ({t, n}) => (
   </Stage>
 );
 export const S6: React.FC<ShotProps> = ({t, T}) => {
-  const K = 0.46, PW = 1080 * K, top = 600;   // v3: bigger panels — the two halves + Temple fill the width
+  const K = 0.46, PW = 1080 * K, top = 640;   // v3: bigger panels — the two halves + Temple fill the width
   const slash = p01(t, T.cuts - 0.02, T.cuts + 0.16);
   const part = eio(p01(t, T.cuts + 0.18, T.half + 0.25));
   const grow = eo(p01(t, T.cuts + 0.4, T.half + 0.45));
