@@ -252,3 +252,14 @@
   R5 flagged it). The macro got its own dark inspection-mat background, so the cut reads.
 - Labels must clear the receipt slip (top-right, y ≤ ≈ 340) and the decision tally (left, y ≈ 420–460). A camera push
   moves labels sideways, so check the LAST frame of the push, not the first.
+
+## Script scoring (owner, 2026-12-08)
+- The owner wants every script proof-read and SCORED before recording, like the video's retention score after rendering:
+  `tools/qa_script.py` (automatic) + `original-shorts-storyteller/references/SCRIPT_SCORECARD.md` (Clarity, Hook,
+  Engagement, Sustained attention, 25 each; ship ≥ 90).
+- First use, The Horse That Could Count: v1 judged 88. The cold-listener pass found four spots a first-time listener
+  trips on: no confirmation that 11 was right ("Correct."), "even a circus manager" with no reason ("to spot the
+  tricks"), "nobody knows the answer" without saying how ("Two men each whisper Hans a number. Neither knows the
+  total."), and "Even Pfungst can't stop" (stop what? → "Even Pfungst does it. And he knows the secret."). Added the
+  deadpan grade "Reasonable." after the experts' wrong verdict. The automatic check then caught my own fix making the
+  date-question sentence too long (18 words, 3 commas) → split it. Final judged 95.

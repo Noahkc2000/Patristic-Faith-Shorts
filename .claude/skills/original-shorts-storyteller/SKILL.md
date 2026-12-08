@@ -146,6 +146,12 @@ decision point, where sensible people disagree: "Decision 3: do you cut the rope
 "Would you have signed it?" Never ask for likes, subs or "comment below". If no real fork exists, ask which Decision
 was the worst — never invent a fake debate.
 
+## 7b. SCRIPT SCORE — every script, before the owner sees it (owner, 2026-12-08)
+Proof-read and score every script with `references/SCRIPT_SCORECARD.md`: the automatic half
+(`python3 tools/qa_script.py voiceover/scripts/<name>.txt`, no FAIL, aim ≥ 95) + the judgement half (Clarity, Hook,
+Engagement, Sustained attention, 25 each; ship ≥ 90 with no area under 21; rewrite below that). Do the three listening
+passes (cold listener, attention map, nit-picker), fix, re-score, and show the owner the score table + every fix.
+
 ## 8. What to hand the owner (always this, in this order)
 1. **Story pick:** 3 candidates → the one chosen and why (the §3 test).
 2. **Last line + loop type**, then **3 hook options** (each with its frame-1 picture) and the recommended one.
@@ -158,9 +164,11 @@ was the worst — never invent a fake debate.
 5. **Clean voice text** (words and punctuation only; numbers written as words if the voice misreads them).
 6. **Claim ledger:** every factual claim → 2 sources (links) → status (confirmed / softened / cut).
 7. **Title (3–7 words, honest), the Fork question, 3 hashtags.**
+8. **The SCRIPT SCORE table** (§7b: automatic score + the four judgement scores, and every fix made).
 Then WAIT for the owner's OK before voice, sets or code. After OK, continue with `stickman-videos` §2 step 2.
 
 ## 9. Self-check before showing it (fix every "no")
+☐ `tools/qa_script.py` has no FAIL and the judgement score is ≥ 90 (SCRIPT_SCORECARD.md)
 ☐ Voice and motion in the first 0.2 s; the Worst Second is clear on mute by 1 s; hook ≤ 12 words, no banned opener
 ☐ All five signatures present (Calm Voice, Loud Picture, Clock, 3–5 Decisions, 2–3 Receipts)
 ☐ Every row has a picture change; none longer than 4 s; every picture shows its line

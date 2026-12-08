@@ -85,6 +85,8 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
    ledger). `STORY_FORMULA.md` stays as background on why the genre works (hook ≤ 15 words with a strange specific action + stakes; mocker/obstacle;
    escalation; "You see," reveal with a TRUE fact; payoff; loop ending). Length 45–75 s (≈ 130–220 words at the genre's
    fast pace). Fact-check every claim and list sources. Show the owner: 3 hooks, the script, the length reason. Wait for OK.
+1b. **Script score** (owner, 2026-12-08) — `python3 tools/qa_script.py voiceover/scripts/stick_<name>.txt` + the judgement
+   scorecard (`../original-shorts-storyteller/references/SCRIPT_SCORECARD.md`); ship ≥ 90; show the owner the table.
 2. **Voice** — ElevenLabs. Sample narrator so far: Chris `iP95p4xoKVk53GoZ742B` (casual, warm, American). Let the owner
    audition 2–3 voices once (Chris / Liam `TX3LPaxmHKxFdv7VOQHJ` / Will `bIHbv24MWmeRgasZH58o`) and record the pick here.
    `python3 voiceover/make_voiceover.py voiceover/scripts/stick_<name>.txt --voice <id> --name stick_<name>`.
