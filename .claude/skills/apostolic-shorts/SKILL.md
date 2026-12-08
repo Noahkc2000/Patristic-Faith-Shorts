@@ -383,3 +383,36 @@ Apply these four pillars to every animated scene to elevate 2D characters inside
 - Colour grade vs skin-hue protection: the five grades are tuned so skin moves < 3° in hue and < 10 % in saturation
   (checked on five skin tones); don't raise their opacity.
 - Whoosh levels: whip-pans and rapid-gesture swishes −14 dB (this rule); hard-cut whooshes stay −22 dB (viral polish).
+
+## High-Intrigue & Universal Christian Discovery Standards
+(owner, 2026-12-08 — PERMANENT. Use these for every idea list, pitch, title and script, alongside `docs/CHANNEL_DIRECTION.md`,
+`/engage`, the engagement toolbox and the CLARITY PASS. Idea bank made with them: `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md`, ideas 51–90.)
+
+### High-Intrigue & Universal Christian Discovery Standards
+- **Invisible Theological Lens & Broad Appeal:** Shape every interpretation silently through deep, historic Christian truth, but NEVER use denominational labels (never say "In the Orthodox Church," "According to Orthodoxy," or "Eastern tradition teaches"). Let the biblical text, original Greek/Hebrew words, and ancient historical context carry the primary weight so any Christian feels immediately welcome.
+- **Sparing, Historical Use of Early Christian Voices:** You may occasionally bring in an early Christian writer or Church Father when their insight adds dramatic historical or narrative weight—frame them naturally as ancient witnesses close to the time of the apostles (e.g., "One of the earliest Christian writers in the 2nd century pointed out...") rather than citing them as denominational authority or relying on them in every video.
+- **Ban Generic Summaries:** Never pitch surface-level retellings (e.g., "The Story of David and Goliath"). Every idea must center on a specific paradox, hidden biblical connection, ancient historical detail, or deep existential/theological question.
+- **The "Wait, What?" Curiosity Hook:** Every title/question must trigger immediate cognitive curiosity—making the viewer realize they missed a massive detail in a passage they thought they knew.
+- **Universal Wrestling & Engagement:** Frame hard passages as genuine, relatable mysteries for every believer to grapple with rather than partisan debates or tribal apologetics.
+- **Visual-First Storytelling:** Every prompt must include a concrete visual anchor (a physical object, ancient map, side-by-side biblical parallel, or dramatic character dilemma) built for 2D character acting inside stylized 3D environments.
+
+### How to make an idea list with these standards (the routine)
+1. Read `docs/VIDEO_IDEAS.md` (1–50 + reserve list) and `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md` (51–90) — never repeat an idea or the
+   same angle on a passage; skip topics of videos already made.
+2. Each idea gets four parts: **Curiosity-Gap Title / Core Question** · **The "Hidden Truth" Payoff** (2–3 sentences, with the
+   verse references and the Greek/Hebrew word or historical fact that carries it) · **Visual & Animation Prompt** (3D place,
+   character emotion, visual metaphor) · **Best Format Tag** `[SHORT: 45-60s]` or `[LONG-FORM: 8-12m]`.
+   The tag is an idea-stage label: at script stage a Short still gets the per-idea length examination (CHANNEL_DIRECTION §9,
+   currently 30–55 s) unless the owner changes that range.
+3. **The payoff must be IN THE TEXT.** The strongest ideas are ones a viewer can check in their own Bible in a minute (the same
+   rare word twice, a detail only one Gospel records, a question asked twice). Interpretation is labelled as such ("many readers
+   since ancient times have seen…", "scholars such as … think…").
+4. **The popular-sermon trap — check before pitching.** Never build an idea on these (unsupported or disputed):
+   the "Needle Gate" in Jerusalem · a rope tied to the high priest's ankle · shepherds breaking a lamb's leg · the "folded
+   napkin means I'm coming back" custom · Gehenna as a burning rubbish dump · "Abba means Daddy" · Laodicea's water as "hot from
+   Hierapolis mixed with cold from Colossae" (archaeology disputed, 2023–25) · Jewish-wedding "I go to prepare a place" customs ·
+   "shepherds were despised outcasts" · Golgotha = Goliath's skull. A myth may be the TOPIC ("everyone says X — the evidence says Y").
+   Later Jewish sources (Mishnah, Talmud) are named as later; contested scholarly proposals are named as proposals.
+5. Visual prompts obey the reverence and safety rules (no halo; Christ serene and never comic; the crucifixion in silhouette;
+   no graphic violence, no violence against children, no slavery imagery, no mocking image of Christ).
+6. End every list with a top 5 and one line on why; log owner reactions in `docs/engagement_log.md` so later lists improve.
