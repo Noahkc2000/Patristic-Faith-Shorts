@@ -73,6 +73,7 @@ import {FigVideo, figDuration} from './figtree/FigVideo';
 import {FPS, H, W} from './theme';
 import {RainyWindowNight, RAIN_LOOP_FRAMES} from './longform/RainyWindow';
 import {MAN_THUMBS} from './longform/ManThumbs';
+import {OneEyeBanner, OneEyeBannerNoText, OneEyeParts} from './oneeye/OneEyeBanner';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -81,6 +82,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="EngineTest" component={EngineTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="FigTest" component={FigTest} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="RainyWindowNight" component={RainyWindowNight} durationInFrames={RAIN_LOOP_FRAMES} fps={30} width={1920} height={1080} />
+    <Composition id="OneEyeBanner" component={OneEyeBanner} durationInFrames={1} fps={30} width={2560} height={1440} />
+    <Composition id="OneEyeParts" component={OneEyeParts} durationInFrames={1} fps={30} width={2400} height={1200} />
+    <Composition id="OneEyeBannerNoText" component={OneEyeBannerNoText} durationInFrames={1} fps={30} width={2560} height={1440} />
     {Object.entries(MAN_THUMBS).map(([id, C]) => <Composition key={id} id={id} component={C} durationInFrames={1} fps={30} width={1280} height={720} />)}
     <Composition id="LoreCastSheet" component={LoreCastSheet} durationInFrames={3} fps={FPS} width={W} height={H} />
     <Composition id="Episode1" component={Episode1} durationInFrames={episode1Duration} fps={FPS} width={W} height={H} />
