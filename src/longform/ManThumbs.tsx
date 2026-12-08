@@ -106,17 +106,58 @@ export const ManThumbA: React.FC = () => (
 export const ManThumbB: React.FC = () => (
   <AbsoluteFill style={{background: '#000'}}>
     <div style={{position: 'absolute', width: 1920, height: 1080, transform: 'scale(0.6667)', transformOrigin: '0 0'}}>
-      <div style={{position: 'absolute', inset: 0, filter: 'blur(5px)'}}><Outside t={3} /></div>
-      <svg width={1920} height={1080} style={{position: 'absolute', filter: 'blur(1.5px)'}}>
-        <g transform="translate(1420 655)">
+      <div style={{position: 'absolute', inset: 0, filter: 'blur(5px)'}}><Outside t={3} suv={false} /></div>
+      {/* OUR side of the street: his Jeep parked at our curb, him standing beside it — real-world sizes
+          (Jeep ~4.6 m long x 1.6 m tall, man ~1.8 m), so the car is a little shorter than he is */}
+      <svg width={1920} height={1080} style={{position: 'absolute', filter: 'blur(2.2px)'}}>
+        <defs>
+          <linearGradient id="nearRoad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#141a22" /><stop offset="1" stopColor="#0c1016" /></linearGradient>
+          <linearGradient id="jeepRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity="0.55" /><stop offset="1" stopColor="#000" stopOpacity="0" /></linearGradient>
+        </defs>
+        <rect x={0} y={872} width={1920} height={10} fill="#232a33" />
+        <rect x={0} y={882} width={1920} height={60} fill="#151a21" />
+        <path d="M0 872 L1920 872" stroke="#ffb867" strokeWidth={1.5} opacity={0.18} />
+        {/* the Jeep (side view, facing left), drawn in centimetres */}
+        <g transform="translate(440 870) scale(1.674)">
+          <ellipse cx={230} cy={2} rx={250} ry={7} fill="#000" opacity={0.7} />
+          <rect x={0} y={2} width={460} height={30} fill="url(#jeepRefl)" />
+          <path d="M6 -24 L2 -62 Q2 -80 16 -84 L118 -94 L166 -150 Q171 -158 186 -158 L440 -158 Q454 -158 456 -146 L461 -72 L459 -24 Z" fill="#06080b" />
+          <path d="M162 -112 L190 -148 L274 -148 L274 -112 Z M282 -112 L282 -148 L360 -148 L360 -112 Z M368 -112 L368 -148 L436 -148 L442 -112 Z" fill="#121a26" />
+          <path d="M120 -94 L164 -146" stroke="#1d2735" strokeWidth={3} />
+          <path d="M278 -110 L278 -30 M364 -110 L364 -30 M176 -108 L170 -40" stroke="#000" strokeWidth={1.4} />
+          <rect x={252} y={-100} width={16} height={3.5} rx={1.5} fill="#1a212b" /><rect x={338} y={-100} width={16} height={3.5} rx={1.5} fill="#1a212b" />
+          <path d="M196 -164 L434 -164 M210 -158 L210 -164 M420 -158 L420 -164" stroke="#06080b" strokeWidth={3} />
+          <path d="M196 -164 L434 -164" stroke="#ffb867" strokeWidth={1.2} opacity={0.45} />
+          <path d="M300 -158 L440 -158 Q454 -158 456 -146 L461 -72" stroke="#ffb867" strokeWidth={1.6} fill="none" opacity={0.55} />
+          <path d="M8 -60 L459 -52" stroke="#ffb867" strokeWidth={0.8} opacity={0.15} />
+          <rect x={452} y={-128} width={7} height={36} rx={2} fill="#7a1616" opacity={0.55} />
+          <rect x={4} y={-78} width={8} height={12} rx={2} fill="#1c222b" />
+          {[95, 372].map((x) => (
+            <g key={x}>
+              <path d={`M${x - 48} -24 Q${x - 46} -86 ${x} -86 Q${x + 46} -86 ${x + 48} -24 Z`} fill="#020304" />
+              <circle cx={x} cy={-37} r={37} fill="#030405" />
+              <circle cx={x} cy={-37} r={22} fill="#0d1118" />
+              <circle cx={x} cy={-37} r={6} fill="#05070a" />
+              <path d={`M${x + 8} -57 A21 21 0 0 1 ${x + 21} -42`} stroke="#ffb867" strokeWidth={1.4} fill="none" opacity={0.4} />
+            </g>
+          ))}
+        </g>
+        {/* him, on the sidewalk by the back of the Jeep, looking up at the window */}
+        <g transform="translate(1330 900) scale(0.82)">
           <ellipse cx={0} cy={4} rx={60} ry={10} fill="#000" opacity={0.6} />
           <path d="M-34 0 L-26 -120 L-44 -128 L-50 -250 Q-40 -292 0 -296 Q40 -292 50 -250 L44 -128 L26 -120 L34 0 L10 0 L4 -100 L-4 -100 L-10 0 Z" fill="#030405" />
           <ellipse cx={0} cy={-318} rx={26} ry={30} fill="#030405" />
           <path d="M-46 -330 Q0 -344 46 -330 Q50 -324 40 -322 Q0 -334 -40 -322 Q-50 -324 -46 -330Z" fill="#030405" />
           <path d="M-26 -332 Q-26 -366 0 -368 Q26 -366 26 -332Z" fill="#030405" />
           <path d="M44 -250 L50 -128" stroke="#ffb867" strokeWidth={3} opacity={0.6} />
-          <circle cx={-9} cy={-318} r={3.2} fill="#fff4dc" /><circle cx={9} cy={-318} r={3.2} fill="#fff4dc" />
+          <path d="M26 -362 Q40 -336 46 -330" stroke="#ffb867" strokeWidth={2} fill="none" opacity={0.45} />
+          <circle cx={-9} cy={-318} r={3.6} fill="#fff4dc" /><circle cx={9} cy={-318} r={3.6} fill="#fff4dc" />
         </g>
+      </svg>
+      {/* a faint glint around his eyes, unblurred so they stay sharp */}
+      <svg width={1920} height={1080} style={{position: 'absolute'}}>
+        <circle cx={1322.6} cy={639.2} r={6} fill="#fff1d6" opacity={0.12} /><circle cx={1337.4} cy={639.2} r={6} fill="#fff1d6" opacity={0.12} />
+        <circle cx={1322.6} cy={639.2} r={2.6} fill="#fffaf0" /><circle cx={1337.4} cy={639.2} r={2.6} fill="#fffaf0" />
       </svg>
       <OutsideRain t={3} />
       <Glass t={3} />

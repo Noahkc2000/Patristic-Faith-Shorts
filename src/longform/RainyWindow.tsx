@@ -48,7 +48,7 @@ const House: React.FC<{x0: number; x1: number; wall: number; peak: number; wins:
   </g>
 );
 
-export const Outside: React.FC<{t: number}> = ({t}) => {
+export const Outside: React.FC<{t: number; suv?: boolean}> = ({t, suv = true}) => {
   const tv = 0.18 + 0.08 * Math.sin(TAU * 7 * t / L) + 0.05 * Math.sin(TAU * 13 * t / L + 1);
   const drift = 12 * Math.sin(TAU * t / L);
   return (
@@ -83,14 +83,14 @@ export const Outside: React.FC<{t: number}> = ({t}) => {
       <polygon points={`${LAMP.x - 16},${LAMP.y + 8} ${LAMP.x + 16},${LAMP.y + 8} 1560,662 1040,662`} fill="url(#cone)" />
       <ellipse cx={LAMP.x} cy={656} rx={330} ry={34} fill="url(#pool)" />
       {/* a dark SUV parked at the far curb */}
-      <g>
+      {suv && <g>
         <path d="M1012 662 L1012 616 Q1014 606 1030 604 L1062 602 L1092 560 Q1098 553 1110 553 L1214 553 Q1226 553 1230 566 L1238 604 L1250 608 Q1256 612 1256 622 L1256 662 Z" fill="#05070a" />
         <path d="M1100 600 L1124 564 L1164 564 L1164 600 Z M1172 600 L1172 564 L1214 564 L1224 600 Z" fill="#111722" />
         <path d="M1110 553 L1214 553" stroke="#ffb867" strokeWidth={2.5} opacity={0.55} />
         <path d="M1062 602 L1238 604" stroke="#ffb867" strokeWidth={1.5} opacity={0.25} />
         <circle cx={1062} cy={662} r={21} fill="#030405" /><circle cx={1206} cy={662} r={21} fill="#030405" />
         <rect x={1248} y={616} width={6} height={14} fill="#5a1414" opacity={0.35} />
-      </g>
+      </g>}
       {/* wet-road reflections of the lamp and the lit windows */}
       <rect x={LAMP.x - 34} y={670} width={68} height={300} fill="url(#refl)" />
       {Array.from({length: 9}, (_, i) => {
