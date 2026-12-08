@@ -205,12 +205,14 @@ put(land - 0.02, layer((0, onset(load('wood_hit_ground_3.wav')), 1.0), (0.02, on
     'the table lands upside down [FilmCow wood hitting ground]', 0.4)
 if settle:
     put(settle - 0.01, onset(load('wood_hit_ground_3.wav'))[:n_(0.4)], 0.22, 'the table rocks back down once (the bounce in the sim) [FilmCow wood hitting ground]', 0.4)
-put(tipAt + 0.22, layer((0, load('coins_many_1.wav'), 1.0), (0.25, load('coins_many_2.wav'), 0.7)), 0.4, 'coins scatter over the paving [FilmCow metal many little hits]', 0.4)
+# v3 (owner 2026-12-08: "i didn't like the clanking sound") — coin clank removed
+# put(tipAt + 0.22, layer((0, load('coins_many_1.wav'), 1.0), (0.25, load('coins_many_2.wav'), 0.7)), 0.4, 'coins scatter over the paving [FilmCow metal many little hits]', 0.4)
 put(land, layer(*[(k * 0.07, filt(load('wing_flap.wav')[:n_(0.4)], 'high', 400, 2), 0.8) for k in range(5)]), 0.3,
     'the doves burst out of the cage (wing flaps) [Sonniss canvas flap]', 0.35)
 put(T['jer2'] - 0.05, load('scroll_roll.wav')[:n_(1.2)], 0.3, 'the scroll rolls on to the next column [Sonniss page turns]', 0.3)
-put(T['figTree'] + 0.85, layer((0, load('land_in_leaves_2.wav')[:n_(0.5)], 0.5), (0.4, load('paper_crunchy_6.wav')[:n_(1.4)], 0.9)), 0.3,
-    'the fig leaf lands on the scroll, then crinkles brown [FilmCow land in leaves + paper crunchy]', 0.25)
+# v3: the verse page has no falling leaf any more (sound only for visible actions)
+# put(T['figTree'] + 0.85, layer((0, load('land_in_leaves_2.wav')[:n_(0.5)], 0.5), (0.4, load('paper_crunchy_6.wav')[:n_(1.4)], 0.9)), 0.3,
+#     'the fig leaf lands on the scroll, then crinkles brown [FilmCow land in leaves + paper crunchy]', 0.25)
 put(T['and3'] - 0.01, load('fire_flare.wav')[:n_(2.2)], 0.5, 'smash cut: the first Temple in flames (586 BC) [Sonniss fire]', 0.4)
 blocks = [onset(load(f)) for f in ('rock_low_12.wav', 'rock_low_7.wav', 'rock_low_19.wav', 'rock_low_23.wav', 'rock_low_12.wav')]
 def hits(imp, t0, t1, most, label, gain):

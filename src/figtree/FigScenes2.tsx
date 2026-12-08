@@ -324,11 +324,11 @@ const TemplePanel: React.FC<{t: number; n?: number}> = ({t, n}) => (
   </Stage>
 );
 export const S6: React.FC<ShotProps> = ({t, T}) => {
-  const K = 0.42, PW = 1080 * K, top = 560;
+  const K = 0.46, PW = 1080 * K, top = 600;   // v3: bigger panels — the two halves + Temple fill the width
   const slash = p01(t, T.cuts - 0.02, T.cuts + 0.16);
   const part = eio(p01(t, T.cuts + 0.18, T.half + 0.25));
   const grow = eo(p01(t, T.cuts + 0.4, T.half + 0.45));
-  const gap = part * (PW / 2 + 24);
+  const gap = part * (PW / 2 + 14);
   const cx = 540 - PW / 2;
   const zoom = lin(1.6, 1.0, eio(p01(t, T.then, T.then + 0.8))) * (1 + 0.03 * p01(t, T.then + 0.8, T.in));
   const gk = K * lin(0.55, 1, grow);
@@ -336,16 +336,16 @@ export const S6: React.FC<ShotProps> = ({t, T}) => {
     <AbsoluteFill style={{background: '#1A120A'}}>
       <AbsoluteFill style={{transform: `scale(${zoom})`, transformOrigin: `540px ${top + 960 * K}px`}}>
         {/* Mark's page: the real parchment, out of focus behind the two stories */}
-        <Img src={staticFile(plateFile('desk'))} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: 'blur(10px) brightness(0.75)'}} />
+        <Img src={staticFile(plateFile('desk'))} style={{position: 'absolute', inset: 0, width: 1080, height: 1920, filter: 'blur(10px) brightness(0.85)'}} />
         {grow > 0 && <Panel x={540 - (1080 * gk) / 2} y={top + 960 * K - 960 * gk} k={gk}><TemplePanel t={t} n={9} /></Panel>}
         <Panel x={cx - gap} y={top} k={K} x0={0} x1={540}><TreePanel t={t} /></Panel>
         <Panel x={cx + gap} y={top} k={K} x0={540} x1={1080}><TreePanel t={t} /></Panel>
         <Screen>
           {slash > 0 && slash < 1 && <path d={`M 540 ${top - 30} L 540 ${top - 30 + (1920 * K + 60) * slash}`} stroke="#FFE07A" strokeWidth={10} strokeLinecap="round" />}
-          <Label x={540} y={top + 1920 * K + 90} text="MARK 11" t={t} at={T.strange} until={T.cuts + 0.2} size={64} col="#F2D27A" />
-          <Label x={cx - gap + PW / 4} y={top + 1920 * K + 70} text={'FIG TREE\n11:12–14'} t={t} at={T.half} size={38} col="#CFE3A0" />
-          <Label x={cx + gap + (PW * 3) / 4} y={top + 1920 * K + 70} text={'FIG TREE\n11:20–21'} t={t} at={T.half + 0.1} size={38} col="#CFE3A0" />
-          {grow > 0.8 && <Label x={540} y={top + 1920 * K + 70} text={'TEMPLE\n11:15–19'} t={t} at={T.half + 0.25} size={38} col="#F2D27A" />}
+          <Label x={540} y={top + 1920 * K - 70} text="MARK 11" t={t} at={T.strange} until={T.cuts + 0.2} size={64} col="#F2D27A" />
+          <Label x={cx - gap + PW / 4} y={top + 1920 * K - 80} text={'FIG TREE\n11:12–14'} t={t} at={T.half} size={38} col="#CFE3A0" />
+          <Label x={cx + gap + (PW * 3) / 4} y={top + 1920 * K - 80} text={'FIG TREE\n11:20–21'} t={t} at={T.half + 0.1} size={38} col="#CFE3A0" />
+          {grow > 0.8 && <Label x={540} y={top + 1920 * K - 80} text={'TEMPLE\n11:15–19'} t={t} at={T.half + 0.25} size={38} col="#F2D27A" />}
         </Screen>
       </AbsoluteFill>
     </AbsoluteFill>
@@ -602,7 +602,7 @@ const VersePage: React.FC<{t: number; pan: number; z: number; ox?: number; oy?: 
 export const S10: React.FC<ShotProps> = ({t, T}) => {
   const h7 = eio(p01(t, T.den2 - 0.05, T.jeremiahs + 0.2));
   const z = lin(1.0, 1.08, eio(p01(t, T.den2, T.jer2)));
-  return <VersePage t={t} pan={0} z={z} oy={680} h7={h7} h8a={0} h8b={0} />;
+  return <VersePage t={t} pan={-40} z={z} oy={680} h7={h7} h8a={0} h8b={0} />;
 };
 export const S11: React.FC<ShotProps> = ({t, T}) => {
   const h8a = eio(p01(t, T.nofigs - 0.05, T.figTree + 0.45)), h8b = eio(p01(t, T.even - 0.05, T.withered + 0.5));
