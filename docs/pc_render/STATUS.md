@@ -80,3 +80,4 @@
   (it was just outside the frame). `git pull`, then run the road plate the same way as in Job D but WITHOUT `--resume` (--resume would keep the old
   road_L*.png layers); it overwrites road.png + road_L0..L3.png and road.json. Push the PNGs to
   afa-sfx-private/renders/figtree_v2/plates/, commit road.json + src/figtree/plates.json here, add a STATUS line.
+- **Job E (S14, new camera) STARTED on PC** at 21:35: --samples 32, no --skip-existing (overwrites old frames), GPU. Job F (road plate, no --resume) is chained right after it.
