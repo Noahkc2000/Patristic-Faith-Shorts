@@ -521,3 +521,19 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - The old per-video Python mixers threw away the render's audio (`-map 1:a`): with the SoundEngine, master the render's own
   audio (master_polish.sh) or the foley is lost.
 - Pops go on labels/icons/name cards, never on every caption chunk (a pop every half-second is brainrot).
+
+## 2026-12-08 — High-Intrigue idea standards + ideas 51–90 (owner rule; SKILL.md last section)
+- The owner gave permanent idea rules: no denominational labels, early writers sparingly as ancient witnesses, no generic
+  summaries, a "wait, what?" hook, universal wrestling, a visual anchor. Saved word for word at the end of SKILL.md with a
+  6-step routine. The list made with them: `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md` (ideas 51–90, five categories).
+- CHECK POPULAR "BIBLE BACKGROUND" FACTS BEFORE PITCHING THEM. Many famous sermon details are false or disputed. Dropped or
+  softened this round: Laodicea's hot/cold water (disputed by recent archaeology), Mark's crucifixion as a Roman victory parade
+  (one scholar's thesis: say "some scholars"), Bathsheba as Ahithophel's granddaughter (an inference: "very likely"), Pharaoh's
+  "heavy" heart and the Egyptian scale (strong reading, not unanimous), the Forty of Sebaste (earliest source is a sermon ~50
+  years later; say "about 320"). The standing trap list is in SKILL.md.
+- An idea is only "hidden truth" if the viewer can check it in their own Bible in a minute (same word, same number, same
+  phrase). Lead with those; label anything that is an interpretation.
+- Ideas we cannot show within the reverence/safety rules are dropped at idea stage (Elisha and the bears, the Alexamenos
+  graffito), not saved for a clever workaround later.
+- The owner's format tag says `[SHORT: 45-60s]`; the channel's standing rule is 30–55 s chosen per idea. The tag is kept as an
+  idea-stage label; /engage still does the length examination unless the owner changes the range.

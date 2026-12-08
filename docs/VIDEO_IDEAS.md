@@ -1,5 +1,7 @@
 # 50 VIDEO IDEAS — Apostolic Faith Animated (made 2026-12-05 for the "For every Christian" direction)
 
+**More ideas:** ideas 51–90 (2026-12-08, High-Intrigue standards, 5 categories) are in `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md`.
+
 Rules these follow: `docs/CHANNEL_DIRECTION.md` (broad wording, Scripture first, Orthodox in substance without saying so,
 HIDDEN ENDINGS). Every idea still goes through `/engage <idea>` before scripting (research, sources, beat map, owner OK).
 

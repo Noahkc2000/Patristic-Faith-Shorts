@@ -144,6 +144,10 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   real speed, no rocking; anything that tips/falls/crashes = Bullet rigid bodies in the plate's camera, kept IN FRAME, the 2D
 #   hands following the simulated object; holy righteous anger visibly angry; Christ's hair even on both sides; scan textures,
 #   DOF, haze, per-shot grade; varied trees from many seeds; research references before modelling.
+#   HIGH-INTRIGUE IDEA STANDARDS (owner, 2026-12-08, permanent): every Christian idea/pitch/title follows the "High-Intrigue &
+#   Universal Christian Discovery Standards" at the end of `.claude/skills/apostolic-shorts/SKILL.md` (no denominational labels,
+#   Fathers sparingly as ancient witnesses, no generic summaries, a "wait, what?" hook, universal wrestling, a visual anchor).
+#   Ideas 51–90 made with them: `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md`.
 # ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked.
 
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
