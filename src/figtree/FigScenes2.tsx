@@ -705,7 +705,7 @@ export const Counter: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) 
   const yr = Math.round(lin(30, 70, k));
   const pop = 0.9 + 0.1 * eo(Math.min(1, (t - a) / 0.1));
   return (
-    <g transform={`translate(690 1290) scale(${pop})`}>
+    <g transform={`translate(690 1420) scale(${pop})`}>
       <text x={4} y={6} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={120} fill="#000" opacity={0.35} stroke="#000" strokeWidth={18} strokeLinejoin="round">AD {yr}</text>
       <text x={0} y={0} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={120} fill={k >= 1 ? '#FF9A4A' : '#F2D27A'} stroke="#1B1611" strokeWidth={18} strokeLinejoin="round" paintOrder="stroke">AD {yr}</text>
     </g>
@@ -717,7 +717,7 @@ export const S14: React.FC<ShotProps> = ({t, T}) => {
   const top: {x: number; y: number; pxPerM?: number} = A.sanctuary_top ?? {x: 600, y: 900}, porch = A.porch ?? {x: 600, y: 1100};
   const f = Math.round((t - S14_T0(T)) * FPS) + 1;
   const fire = eio(p01(t, T.years, T.fell + 0.2));
-  const keys: CamKey[] = [{t: T.within, x: 560, y: 990, z: 1.06}, {t: T.fell - 0.65, x: porch.x, y: porch.y - 60, z: 1.2, ease: 'sine'}, {t: T.fell + 0.12, x: porch.x, y: porch.y - 50, z: 1.42, ease: 'expo'}, {t: T.not + 0.15, x: porch.x, y: porch.y - 40, z: 1.48, ease: 'sine'}];
+  const keys: CamKey[] = [{t: T.within, x: 560, y: 990, z: 1.06}, {t: T.fell - 0.65, x: porch.x, y: porch.y - 120, z: 1.18, ease: 'sine'}, {t: T.fell + 0.12, x: porch.x, y: porch.y - 150, z: 1.34, ease: 'expo'}, {t: T.not + 0.15, x: porch.x, y: porch.y - 150, z: 1.38, ease: 'sine'}];
   return (
     <Stage t={t} keys={keys} shake={[hit(T.fell - 0.2, 4), hit(T.fell + 0.15, 6), hit(T.fell + 0.5, 4)]}>
       <Plate src="olives14_bg" />
