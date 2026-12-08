@@ -511,6 +511,28 @@ export const S13: React.FC<ShotProps> = ({t, T}) => {
   );
 };
 
+/** limestone DUST from a collapsing front (real collapses throw a pale cloud that pours down the face and rolls out at the
+ *  foot). Seeded puffs: born where the courses break (upper face, in the order of the release wave: top-centre first), each
+ *  grows ∝ √age, sinks with the falling stone, spreads sideways; a second band rolls out along the base. Lit warm by the sun. */
+const DustBillow: React.FC<{t: number; t0: number; x: number; top: number; w: number; h: number; o?: number; seed: string}> = ({t, t0, x, top, w, h, o = 0.42, seed}) => {
+  if (t < t0) return null;
+  const puffs: React.ReactNode[] = [];
+  for (let i = 0; i < 34; i++) {
+    const base = i >= 22;                                   // the last 12 roll out along the foot
+    const u = rand(`${seed}u${i}`) * 2 - 1;
+    const born = t0 + (base ? 0.6 + 0.05 * (i - 22) : 0.12 + Math.abs(u) * 0.45 + rand(`${seed}b${i}`) * 0.25);
+    const age = t - born;
+    if (age <= 0) continue;
+    const r = (base ? 22 : 14) + (base ? 50 : 34) * Math.sqrt(age);
+    const px = x + u * w * (base ? 0.8 : 0.55) + Math.sign(u) * (base ? 70 : 30) * age;
+    const py = base ? top + h - 10 - 18 * age : top + rand(`${seed}y${i}`) * h * 0.25 + 120 * age * age + 30 * age;
+    const a = Math.min(1, age / 0.18) * (base ? 0.55 : 0.5) * o;
+    const lit = rand(`${seed}c${i}`) < 0.5 ? '#D9CCB3' : '#BFAF94';
+    puffs.push(<circle key={i} cx={px} cy={py} r={r} fill={lit} opacity={a} style={{filter: `blur(${Math.round(r * 0.45)}px)`}} />);
+  }
+  return <g>{puffs}</g>;
+};
+
 /* =============================== S14 "Within forty years, the Temple fell," (85 mm across the Kidron, past the dead tree) =============================== */
 export const Counter: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) => {
   if (t < a) return null;
@@ -527,7 +549,7 @@ export const Counter: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) 
 const S14_T0 = (T: Record<string, number>) => T.fell - 0.8;   // fig_temple_fall v2: T0 = T_COLL − 0.2, T_COLL = fell − 0.6
 export const S14: React.FC<ShotProps> = ({t, T}) => {
   const A = anchors.olives14 ?? {};
-  const top = A.sanctuary_top ?? {x: 600, y: 900}, porch = A.porch ?? {x: 600, y: 1100};
+  const top: {x: number; y: number; pxPerM?: number} = A.sanctuary_top ?? {x: 600, y: 900}, porch = A.porch ?? {x: 600, y: 1100};
   const f = Math.round((t - S14_T0(T)) * FPS) + 1;
   const fire = eio(p01(t, T.years, T.fell + 0.2));
   const keys: CamKey[] = [{t: T.within, x: 560, y: 1040, z: 1.06}, {t: T.fell - 0.65, x: porch.x, y: porch.y - 60, z: 1.2, ease: 'sine'}, {t: T.fell + 0.12, x: porch.x, y: porch.y - 50, z: 1.42, ease: 'expo'}, {t: T.not + 0.15, x: porch.x, y: porch.y - 40, z: 1.48, ease: 'sine'}];
@@ -538,6 +560,7 @@ export const S14: React.FC<ShotProps> = ({t, T}) => {
       <Art>
         {fire > 0.05 && [-140, 0, 150].map((dx, i) => <SmokeColumn key={i} t={t} x={top.x + dx} y={top.y + 80} n={12} o={0.55 * fire} size={38} wind={0.7} seed={`s70${i}`} />)}
         {fire > 0.05 && <Embers t={t} x={porch.x} y={porch.y} spread={300} height={900} n={40} wind={40} seed="e70" o={fire} />}
+        <DustBillow t={t} t0={T.fell - 0.5} x={top.x} top={top.y} w={(top.pxPerM ?? 5.4) * 50} h={(top.pxPerM ?? 5.4) * 50} seed="d70" />
       </Art>
       <FireLight t={t} x={porch.x} y={porch.y} r={520} o={0.4 * fire} seed="s14" />
       <Grade sat={1.1} con={1.06} warm={0.03} vig={0.32} />
