@@ -71,6 +71,7 @@ import {FigTest} from './figtree/FigTest';
 import {EngineTest} from './engine/EngineTest';
 import {FigVideo, figDuration} from './figtree/FigVideo';
 import {FPS, H, W} from './theme';
+import {RainyWindowNight, RAIN_LOOP_FRAMES} from './longform/RainyWindow';
 
 export const RemotionRoot: React.FC = () => (
   <>
@@ -78,6 +79,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="FigVideo" component={FigVideo} durationInFrames={figDuration} fps={FPS} width={W} height={H} />
     <Composition id="EngineTest" component={EngineTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="FigTest" component={FigTest} durationInFrames={90} fps={FPS} width={W} height={H} />
+    <Composition id="RainyWindowNight" component={RainyWindowNight} durationInFrames={RAIN_LOOP_FRAMES} fps={30} width={1920} height={1080} />
     <Composition id="LoreCastSheet" component={LoreCastSheet} durationInFrames={3} fps={FPS} width={W} height={H} />
     <Composition id="Episode1" component={Episode1} durationInFrames={episode1Duration} fps={FPS} width={W} height={H} />
     <Composition id="CharacterSheet" component={CharacterSheet} durationInFrames={150} fps={FPS} width={W} height={H} />
