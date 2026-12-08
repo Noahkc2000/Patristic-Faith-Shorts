@@ -698,7 +698,7 @@ export const S14: React.FC<ShotProps> = ({t, T}) => {
   const top: {x: number; y: number; pxPerM?: number} = A.sanctuary_top ?? {x: 600, y: 900}, porch = A.porch ?? {x: 600, y: 1100};
   const f = Math.round((t - S14_T0(T)) * FPS) + 1;
   const fire = eio(p01(t, T.years, T.fell + 0.2));
-  const keys: CamKey[] = [{t: T.within, x: 560, y: 1040, z: 1.06}, {t: T.fell - 0.65, x: porch.x, y: porch.y - 60, z: 1.2, ease: 'sine'}, {t: T.fell + 0.12, x: porch.x, y: porch.y - 50, z: 1.42, ease: 'expo'}, {t: T.not + 0.15, x: porch.x, y: porch.y - 40, z: 1.48, ease: 'sine'}];
+  const keys: CamKey[] = [{t: T.within, x: 560, y: 990, z: 1.06}, {t: T.fell - 0.65, x: porch.x, y: porch.y - 60, z: 1.2, ease: 'sine'}, {t: T.fell + 0.12, x: porch.x, y: porch.y - 50, z: 1.42, ease: 'expo'}, {t: T.not + 0.15, x: porch.x, y: porch.y - 40, z: 1.48, ease: 'sine'}];
   return (
     <Stage t={t} keys={keys} shake={[hit(T.fell - 0.2, 4), hit(T.fell + 0.15, 6), hit(T.fell + 0.5, 4)]}>
       <Plate src="olives14_bg" />
