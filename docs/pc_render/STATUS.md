@@ -65,3 +65,4 @@
 - **Job A2 (S14 re-render) STARTED on PC** at 18:35: old s14 PNGs deleted, --samples 32 --skip-existing, GPU. Expect 46 frames, ~30 min.
 - **Job A2 (S14 re-render) DONE on PC:** 46 frames (0001 + 0004-0048), --samples 32, GPU, no errors. Old PNGs replaced in afa-sfx-private/renders/figtree_v2/s14/ in one commit (1a006f5); new s14_track.json committed here.
 - **Job D STARTED on PC** at 20:05: 6 plates in order olives14, hook, leafy, crown, dead, road (one at a time, GPU). Each is pushed to afa-sfx-private as it finishes.
+- **Job D 1/6 DONE: olives14** (olives14.png + olives14_bg.png, 75 s render, GPU, exit 0). PNGs pushed to afa-sfx-private/renders/figtree_v2/plates/ (059d3a0); olives14.json + src/figtree/plates.json committed here. hook is rendering now.

@@ -536,9 +536,9 @@
  },
  "olives14": {
   "temple": {
-   "x": 532.3,
-   "y": 1056.9,
-   "pxPerM": 5.43,
+   "x": 542.7,
+   "y": 1255.3,
+   "pxPerM": 9.52,
    "world": [
     -150.0,
     960.0,
@@ -546,9 +546,9 @@
    ]
   },
   "sanctuary_top": {
-   "x": 530.7,
-   "y": 741.4,
-   "pxPerM": 5.43,
+   "x": 540.0,
+   "y": 703.3,
+   "pxPerM": 9.5,
    "world": [
     -150.0,
     958.0,
@@ -556,9 +556,9 @@
    ]
   },
   "porch": {
-   "x": 524.4,
-   "y": 892.3,
-   "pxPerM": 5.49,
+   "x": 528.9,
+   "y": 967.1,
+   "pxPerM": 9.61,
    "world": [
     -150.0,
     950.0,
@@ -661,32 +661,8 @@
   }
  },
  "_files": {
-  "court": "court.png",
-  "court_fg": "court_fg.png",
-  "courtside": "courtside.png",
-  "courtwide": "courtwide.png",
-  "crown": "crown.png",
-  "dbg": "dbg_preview.png",
-  "dead": "dead.png",
-  "desk": "desk.png",
-  "desk2": "desk2.png",
   "hook_a": "hook_a.png",
-  "hook_b": "hook_b.png",
-  "hook": "hook_preview.png",
-  "leafy": "leafy.png",
-  "low": "low_preview.png",
-  "macro": "macro.png",
-  "macro_figs": "macro_figs.png",
   "olives14": "olives14.png",
-  "olives14_bg": "olives14_bg.png",
-  "road": "road.png",
-  "road_L0": "road_L0.png",
-  "road_L1": "road_L1.png",
-  "road_L2": "road_L2.png",
-  "road_L3": "road_L3.png",
-  "solomon": "solomon.png",
-  "test": "test_preview.png",
-  "ttest_court": "ttest_court_preview.png",
-  "ttest_far": "ttest_far_preview.png"
+  "olives14_bg": "olives14_bg.png"
  }
 }
