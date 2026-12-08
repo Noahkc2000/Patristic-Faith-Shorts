@@ -671,17 +671,32 @@
   }
  },
  "_files": {
+  "court": "court.png",
+  "court_fg": "court_fg.png",
+  "courtside": "courtside.png",
+  "courtwide": "courtwide.png",
   "crown": "crown.png",
+  "dbg": "dbg_preview.png",
   "dead": "dead.png",
+  "desk": "desk.png",
+  "desk2": "desk2.png",
+  "hook": "hook_preview.png",
   "hook_a": "hook_a.png",
   "hook_b": "hook_b.png",
   "leafy": "leafy.png",
+  "low": "low_preview.png",
+  "macro": "macro.png",
+  "macro_figs": "macro_figs.png",
   "olives14": "olives14.png",
   "olives14_bg": "olives14_bg.png",
   "road": "road.png",
   "road_L0": "road_L0.png",
   "road_L1": "road_L1.png",
   "road_L2": "road_L2.png",
-  "road_L3": "road_L3.png"
+  "road_L3": "road_L3.png",
+  "solomon": "solomon.png",
+  "test": "test_preview.png",
+  "ttest_court": "ttest_court_preview.png",
+  "ttest_far": "ttest_far_preview.png"
  }
 }

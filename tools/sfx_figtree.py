@@ -91,7 +91,7 @@ FIRE = bed('fire_crackle.wav', N)
 T = {k: at(p, a) for k, (p, a) in {
     'mark1': ('Mark admits', 0), 'but1': ('but it was', 0), 'full1': ('full leaf', 0), 'nothing': ('nothing to eat', 0), 'then': ('Then Mark', 0),
     'cuts': ('cuts', 0), 'half': ('half', 0), 'in': ('In the middle', 0), 'overturns': ('overturns', 0), 'my': ('My house', 0), 'a1': ('A tree full', 0),
-    'a2': ('a Temple full', 0), 'den2': ('Den of robbers', 31), 'jer2': ('Jeremiah also', 0), 'figTree': ('fig tree', 36), 'leaves3': ('leaves are', 0),
+    'a2': ('a Temple full', 0), 'den2': ('Den of robbers', 31), 'jer2': ('Jeremiah also', 0), 'figTree': ('fig tree', 36), 'leaves3': ('leaves are', 0), 'even': ('even the leaves', 0),
     'and3': ("And Jeremiah's", 0), 'burned': ('burned', 0), 'by': ('By morning', 0), 'within': ('Within', 0), 'fell': ('fell', 0),
     'not': ('not one', 0), 'one': ('one stone', 0), 'stone': ('stone', 46), 'left': ('left on', 0), 'another': ('another', 0)}.items()}
 
@@ -211,6 +211,7 @@ put(land, layer(*[(k * 0.07, filt(load('wing_flap.wav')[:n_(0.4)], 'high', 400, 
     'the doves burst out of the cage (wing flaps) [Sonniss canvas flap]', 0.35)
 put(T['jer2'] - 0.05, load('scroll_roll.wav')[:n_(1.2)], 0.3, 'the scroll rolls on to the next column [Sonniss page turns]', 0.3)
 # v3: the verse page has no falling leaf any more (sound only for visible actions)
+put(T['even'] - 0.02, load('leaves_rustle_4.wav')[:n_(1.1)], 0.26, 'cut to the withering crown on "even the leaves" (dry rustle) [FilmCow leaves rustle]', 0.25)
 # put(T['figTree'] + 0.85, layer((0, load('land_in_leaves_2.wav')[:n_(0.5)], 0.5), (0.4, load('paper_crunchy_6.wav')[:n_(1.4)], 0.9)), 0.3,
 #     'the fig leaf lands on the scroll, then crinkles brown [FilmCow land in leaves + paper crunchy]', 0.25)
 put(T['and3'] - 0.01, load('fire_flare.wav')[:n_(2.2)], 0.5, 'smash cut: the first Temple in flames (586 BC) [Sonniss fire]', 0.4)

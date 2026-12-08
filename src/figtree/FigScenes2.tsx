@@ -232,11 +232,11 @@ export const S3: React.FC<ShotProps> = ({t, T}) => {
   };
   const s0 = groundScale('road', roadY(300), 1.76);
   const mps = 1.3, speed = (mps * 740) / 1.76;                       // rig units per second for 1.3 m/s
-  const x0 = (A.roadW?.x ?? A.roadM?.x ?? 250) - 180;          // v3: anchors are plate px; the plate is drawn at x −180
+  const x0 = (A.roadW?.x ?? A.roadM?.x ?? 250) - 180 + 90;          // v3: anchors are plate px; the plate is drawn at x −180
   const lead = (tt: number) => x0 + Math.max(0, tt - T.but1) * speed * s0;
   const camX = (tt: number) => lead(tt) + 60;
-  const keys: CamKey[] = [{t: T.but1, x: camX(T.but1), y: roadY(lead(T.but1)) - 70, z: 1.42}, // v3: on "full leaf" pull back so the tree in full leaf and the walkers heading for it share the frame
-    {t: T.full1 - 0.5, x: camX(T.full1 - 0.5), y: roadY(lead(T.full1)) - 80, z: 1.3, ease: 'sine'},
+  const keys: CamKey[] = [{t: T.but1, x: lead(T.but1) - 40, y: roadY(lead(T.but1)) - 70, z: 1.42}, // v3: on "full leaf" pull back so the tree in full leaf and the walkers heading for it share the frame
+    {t: T.full1 - 0.5, x: camX(T.full1 - 0.5) - 40, y: roadY(lead(T.full1)) - 80, z: 1.3, ease: 'sine'},
     {t: T.full1 + 0.35, x: (lead(T.full1) + (A.tree?.x ?? 1100) - 180) / 2, y: 1130, z: 1.12, ease: 'cubic'},
     {t: T.those, x: (lead(T.those) + (A.tree?.x ?? 1100) - 180) / 2 + 8, y: 1124, z: 1.14, ease: 'sine'}];
   const walkers: [Look, number, number, number][] = [[JOHN_APOSTLE, 13, -150, -6], [ANDREW, 23, -100, -2], [PETER_ICON, 33, -52, 3]];
@@ -626,9 +626,23 @@ export const S10: React.FC<ShotProps> = ({t, T}) => {
 export const S11: React.FC<ShotProps> = ({t, T}) => {
   const h8a = eio(p01(t, T.nofigs - 0.05, T.figTree + 0.45)), h8b = eio(p01(t, T.even - 0.05, T.withered + 0.5));
   // glide down from 7:11 to 8:13 (the 8:13 block centred by "no figs"), then the punch-in lands on "leaves"
-  const mv = eio(p01(t, T.jer2, T.nofigs + 0.1));
-  const pan = lin(0, 400, mv), o7 = 1 - eio(p01(mv, 0.15, 0.6));
-  const z = lin(1.0, 1.1, mv) * lin(1, 1.1, eo(p01(t, T.even - 0.05, T.even + 0.38)));
+  // hard cut to the 8:13 block on "Jeremiah also" (no glide = no blended frames), a slow push, a CUT-IN on "No figs",
+  // then the punch-in lands on "leaves"
+  const pan = 400, o7 = 0;
+  const cutIn = t >= T.nofigs - 0.03 ? 1.14 : 1;
+  const z = lin(1.0, 1.04, p01(t, T.jer2, T.nofigs)) * cutIn * lin(1, 1.06, eo(p01(t, T.even - 0.05, T.even + 0.3)));
+  // "even the leaves are withered" → hard cut to the fig tree's own curled, browning leaves (the hook's tree): Jeremiah's
+  // words land on Jesus's tree (callback, new framing: a close push into the crown)
+  if (t >= T.even - 0.03) {
+    const k = [{t: T.even - 0.03, x: 520, y: 860, z: 1.55}, {t: T.even + 1.6, x: 530, y: 850, z: 1.68, ease: 'sine' as const}];
+    return (
+      <Stage t={t} keys={k}>
+        <Plate src="hook_b" />
+        <Grade sat={0.95} con={1.08} vig={0.4} />
+        <Screen><Label x={470} y={360} text="JEREMIAH 8:13" t={t} at={T.even} size={44} col="#F2D27A" /></Screen>
+      </Stage>
+    );
+  }
   return <VersePage t={t} pan={pan} z={z} ox={560} oy={640} h7={1} o7={o7} h8a={h8a} h8b={h8b} />;
 };
 
