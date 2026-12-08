@@ -416,3 +416,20 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   keeps the sun out — a dark table on a sunny plate. After changing a set, re-render every plate AND sim of that set.
   INTERIORS: when the motivated light can't get in, expose for the interior (+1.5–2.5 EV, the same value on plate and sim),
   never fake a sun through a wall. Bmesh `create_cube(size=1)` gives ±0.5: pass size=2 when your sizes are HALF extents.
+- (fig v2, round 5) HAZE AFTER NEW MATERIALS: `fk.haze_all()` only hazes the materials that exist when it runs. A sim that
+  builds its own stone after the plate code called it renders cold blue-grey next to the warm plate. Call `haze_all()` again at
+  the END of every build() that creates materials, then compare the sim's colours with the plate (aim within 1–2 %).
+- (fig v2, round 5) HANDS STAY ON A TIPPING OBJECT UNTIL ITS BALANCE POINT: Christ grips the table until it passes ~75° (the
+  first sim frame past the tipping point, `HOLD7` in FigScenes2.tsx), THEN shoves it away (hands move out and down along the
+  push) — letting go at ~20° left the hands floating while the table kept rising by itself.
+- (fig v2, round 5) SKIPPED SIM FRAMES: a sim that only renders frames where something moves (rest frames copied or skipped)
+  must map the missing frames to frame 1 in the compositor (`<Seq hold={…}>`), and the last frame must be the last one really
+  on disk (S14: last 30). Count the files before compositing; a 404 frame is a black flash.
+- (fig v2, round 5) CLOUD MEMORY: at most 2 Blender jobs at once in the cloud (3 → OOM kill, rc 137). Long plate jobs take
+  `--resume` (keep finished images/layers) so a killed job restarts where it stopped.
+- (fig v2, round 5) RENDER ON THE OWNER'S PC: the PC's GPU is ~9× faster per Cycles frame than the cloud CPU. Split work:
+  the cloud builds, checks the first frame and composites; the PC session renders sequences from `docs/<video>_pc_render.md`,
+  pushes frames to the PRIVATE repo (afa-sfx-private/renders/<video>/) and reports in docs/pc_render/STATUS.md. Everything a
+  fresh PC needs (textures, leaf/cypress cards) must be COMMITTED or produced by tools/fetch_fig_assets.sh. After a container
+  restart, re-fetch with an explicit refspec (`git fetch origin +refs/heads/main:refs/remotes/origin/main`) — the plain
+  `git fetch origin main` left origin/main stale.
