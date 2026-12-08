@@ -384,3 +384,88 @@ Every idea still goes through `/engage <idea>` (sources, length examination, cla
 Dropped during checking: Laodicea's "hot or cold" water (the popular Hierapolis/Colossae explanation is disputed by recent
 archaeology) · Elisha and the bears (cannot be shown within our no-violence-to-children rule) · the Alexamenos graffito (a mocking
 image of Christ) · Caesarea Philippi "gates of Hades" (overlaps idea 44).
+
+---------------------------------------------------------------------------------------------------------------------------
+# 20 GENERAL IDEAS — ideas 91–110 (made 2026-12-08; owner: "a bit more general prompts and ideas")
+
+Broader, everyday questions most Christians already ask, still with one checkable surprise each. Picture prompts are kept
+loose on purpose (a place, a feeling, one picture idea) so the shot list can be decided at `/engage`. All Shorts, 30–55 s.
+
+## A. Big questions about God
+**91. Why did Jesus have to die? Couldn't God just forgive?** — Forgiveness always costs the one who forgives: whoever cancels
+a debt absorbs it. Jesus says He came "to give His life as a ransom for many" (Mark 10:45), and Hebrews says He shared our
+death to break its power and free those held by the fear of it (Hebrews 2:14–15). Picture: a debt tablet being wiped clean,
+the cost moving onto the one who wipes it; the cross in silhouette; warm light breaking in.
+**92. Is the God of the Old Testament angrier than Jesus?** — God's own description of Himself is "merciful and gracious, slow
+to anger" (Exodus 34:6), and Jonah is angry precisely because God is so quick to forgive (Jonah 4:2). Meanwhile many of the
+Bible's strongest warnings about judgment come from Jesus. It is one character in both halves. Picture: two portraits people
+expect (storm / gentle shepherd) sliding together into one; Nineveh spared.
+**93. What is the Trinity, in one scene?** — At Jesus' baptism all three are present at once: the Son in the water, the
+Spirit descending like a dove, the Father's voice (Matthew 3:16–17). He later sends His followers to baptise in one "name",
+not three names (Matthew 28:19). Picture: the Jordan, a dove of light, rays from above; three highlights, one frame.
+**94. What happens the moment a Christian dies?** — To the dying man beside Him Jesus says, "Today you will be with Me in
+paradise" (Luke 23:43). Paul calls it "to depart and be with Christ, which is far better" (Philippians 1:23) — and still
+waits for a resurrection of the body (1 Corinthians 15). Picture: dusk on the hill in silhouette; a door of light; then a
+garden at dawn.
+**95. What is heaven actually like? (Not clouds and harps.)** — The Bible's last picture is not people floating away; a city
+comes DOWN, and God lives with people on a renewed earth (Revelation 21:1–3). The risen Jesus has a body that can be touched
+and eats fish (Luke 24:39–43). Picture: the cloud-and-harp cartoon cracking apart to show a living city, rivers and trees.
+
+## B. Getting to know Jesus
+**96. What was Jesus doing for thirty years?** — Roughly nine-tenths of His life is covered by a few lines: He obeyed His
+parents, grew, and worked with His hands; neighbours knew Him as "the builder" (Luke 2:51–52; Mark 6:3). God spent most of
+His time on earth in ordinary work. Picture: a Nazareth workshop, hands on wood and stone, years passing in the window.
+**97. Why did Jesus speak in stories instead of plain answers?** — His own friends asked Him that (Matthew 13:10). A story
+gets past defences: David condemned a sheep-thief before realising it was himself (2 Samuel 12:1–7). Parables hide the truth
+from the proud and hand it to anyone willing to ask. Picture: a crowd on a shore; a seed falling; one listener staying behind.
+**98. What does "born again" actually mean?** — The Greek word Jesus uses means both "again" and "from above" (John 3:3).
+Nicodemus hears "again" and asks about the womb; Jesus means a new life given from above, by water and Spirit (3:5).
+Picture: a rooftop at night, a lamp; the word splitting into its two meanings on screen.
+**99. What does "take up your cross" mean?** — When Jesus said it, nobody yet knew He would be crucified (Luke 9:23). A man
+carrying a crossbeam was on a one-way walk. And Luke adds one word: "daily". It is not one hard thing you put up with; it is
+whose life it is, every morning. Picture: a road out of a city, a beam on a shoulder; then a modern person at sunrise.
+**100. How do we know Jesus existed outside the Bible?** — A Roman historian with no love for Christians, Tacitus, wrote
+about AD 116 that "Christus" was executed under Pontius Pilate in the reign of Tiberius. Jewish and Roman writers of that
+age mention Him too. Picture: a Roman study, a stylus on a scroll; the names PILATE and TIBERIUS lighting up.
+
+## C. Everyday faith
+**101. Is doubt a sin?** — On the mountain with the risen Jesus, "they worshipped Him, but some doubted" (Matthew 28:17) —
+and He gave the great mission to all of them anyway. A father prays, "I believe; help my unbelief" (Mark 9:24), and Jesus
+heals his son. Picture: eleven men on a hill, a few hanging back; a hand held out.
+**102. How many times do I have to forgive?** — Peter offers seven. Jesus answers "seventy-seven" (Matthew 18:22) — the exact
+number Lamech used to boast of revenge at the dawn of history (Genesis 4:24). Jesus turns the Bible's formula for payback
+upside down. Picture: a tally of scratches on a wall, then the numbers flipping from red to gold.
+**103. "Do not be anxious" was written from a prison.** — Paul wrote those words in chains, unsure if he would live
+(Philippians 1:13, 20; 4:6–7). The promise is not that the problem leaves but that peace will "guard" the heart — a soldier's
+word, from a man with a guard beside him. Picture: a cell, a chain, a letter; a guard's shadow becoming a sentry of light.
+**104. The "armor of God" was written by a man chained to a soldier.** — Paul calls himself "an ambassador in chains"
+(Ephesians 6:20) a few lines after listing belt, breastplate, shoes, shield, helmet and sword. He may have been looking at
+them. Only one piece is a weapon: the word of God. Picture: a Roman guard seen from the floor of a rented room, each piece
+labelled as the prisoner writes.
+**105. How do I know God's will for my life?** — Where the Bible says "this is the will of God" in so many words, it is about
+who you become: holy, thankful, doing good (1 Thessalonians 4:3; 5:18; 1 Peter 2:15). Micah puts it in one line: do justice,
+love mercy, walk humbly (Micah 6:8). Picture: a crossroads with a blank signpost; a lamp that lights only the next step.
+
+## D. The Bible itself
+**106. Why are there four Gospels instead of one?** — Four witnesses who agree on the centre and differ in detail is what
+real testimony looks like; identical accounts would look rehearsed. Each one stresses something: the promised king, the
+servant in a hurry, the friend of outsiders, the Word made flesh. Picture: four windows onto one scene, each from its own angle.
+**107. The oldest piece of the New Testament is smaller than a playing card.** — A papyrus scrap in Manchester, usually dated
+to the 100s, holds lines from Jesus' trial before Pilate, including the question "What is truth?" (John 18). It was found in
+Egypt, far from where John wrote. Picture: tweezers lifting a fragment under glass; the faded letters glowing into a full page.
+**108. There is a word in the Lord's Prayer that appears almost nowhere else in Greek.** — "Daily" bread translates
+*epiousios*; a scholar in the 200s said it seemed to have been coined by the Gospel writers. It can mean bread for today or
+bread for the coming day — today's ration of tomorrow's feast. Picture: manna gathered at dawn, one day's worth; a table
+laid at the end of the road.
+**109. Do angels really look like babies with wings?** — In Scripture an angel's first words are usually "Do not be afraid"
+(Luke 1:13, 30; 2:10). Isaiah sees beings with six wings (Isaiah 6:2); Ezekiel sees four faces and wheels full of eyes
+(Ezekiel 1). The chubby babies come from Renaissance painters. Picture: a greeting-card cherub replaced by towering wings of
+light and a shepherd shielding his eyes (shown as light and wings, never frightening).
+**110. Where should a beginner start reading the Bible?** — Not page one to the end. Start with one Gospel (Mark takes about
+ninety minutes), then Acts, then go back to Genesis knowing where the story lands. Jesus read His Bible that way: "everything
+written about Me" (Luke 24:27, 44). Picture: a huge closed book opening to a single lit path through its pages.
+
+Top 3 of these: **104 the armor**, **102 seventy-seven**, **101 "but some doubted"**.
+Check before scripting: 100 quote Tacitus, *Annals* 15.44 from a published translation · 107 the fragment is P52 (John Rylands
+Library); its date is debated, say "usually dated to the 100s" · 108 the scholar is Origen (*On Prayer*) · 104 "looking at the
+guard" is a fair guess, say "may have".
