@@ -143,15 +143,32 @@ const PageText: React.FC<{title: string; lines: string[]; hl: number[]; key0: nu
     })}
   </div>
 );
+/* v3: the Mark page gets the same fix as the Jeremiah pages ("totally cut off" there): the camera squares up to the
+   page (plate rotated −7.5° about the page centre and enlarged), the verse is set level and large in ink inside the safe
+   band, lit by the lamp, and the two key lines underline as they're spoken. */
+const MARK_C = {x: 531, y: 1060};
+const MLine: React.FC<{text: string; y: number; hl?: number}> = ({text, y, hl = 0}) => (
+  <div style={{position: 'absolute', left: 118, right: 80, top: y, fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: 49, lineHeight: 1.05,
+    color: hl > 0.5 ? '#8E1F14' : '#24160B', mixBlendMode: 'multiply', opacity: 0.94, whiteSpace: 'nowrap'}}>
+    {text}
+    {hl > 0 && <div style={{position: 'absolute', left: 0, top: 54, height: 5, width: `${hl * 100}%`, background: '#8E1F14', borderRadius: 3, opacity: 0.85}} />}
+  </div>
+);
 export const S2: React.FC<ShotProps> = ({t, T}) => {
   const hl = eio(p01(t, T.admits + 0.25, T.season + 0.4));
-  const keys: CamKey[] = [{t: T.mark1, x: 540, y: 960, z: 1.04}, {t: T.season - 0.3, x: 560, y: 1010, z: 1.12, ease: 'sine'}, {t: T.season + 0.1, x: 580, y: 1080, z: 1.26, ease: 'expo'}, {t: T.but1, x: 584, y: 1086, z: 1.28, ease: 'sine'}];
+  const z = lin(1.0, 1.06, eio(p01(t, T.mark1, T.season - 0.3))) * lin(1, 1.07, eo(p01(t, T.season - 0.05, T.season + 0.3)));
+  const drift = 0.4 * Math.sin(t * 0.3);
   return (
-    <Stage t={t} keys={keys}>
-      <Plate src="desk" />
-      <Quad plate="desk" w={460} h={620}><PageText title="MARK 11:13" lines={MARK} hl={[hl, hl]} key0={[3, 4]} /></Quad>
-      <Grade sat={1.05} con={1.05} warm={0.04} vig={0.42} />
-    </Stage>
+    <AbsoluteFill style={{background: '#3A1E0C'}}>
+      <AbsoluteFill style={{transform: `scale(${z}) rotate(${drift}deg)`, transformOrigin: '540px 1040px'}}>
+        <Img src={staticFile(plateFile('desk'))} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformOrigin: `${MARK_C.x}px ${MARK_C.y}px`,
+          transform: `translate(${540 - MARK_C.x}px, ${1000 - MARK_C.y}px) rotate(-7.5deg) scale(1.45)`}} />
+        <AbsoluteFill style={{background: 'radial-gradient(ellipse 72% 40% at 46% 54%, rgba(255,214,150,0.55), rgba(255,190,120,0.18) 60%, rgba(0,0,0,0) 82%)', mixBlendMode: 'screen'}} />
+        <div style={{position: 'absolute', left: 118, top: 760, fontFamily: "'Cinzel', serif", fontWeight: 700, fontSize: 40, letterSpacing: 3, color: '#7A1E14', mixBlendMode: 'multiply'}}>MARK 11:13</div>
+        {MARK.map((ln, i) => <MLine key={i} text={ln} y={822 + i * 80} hl={i >= 3 ? hl : 0} />)}
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
+    </AbsoluteFill>
   );
 };
 
