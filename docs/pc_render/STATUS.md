@@ -34,3 +34,4 @@
 - Cypress cards copied; olives14 quality check + Job C (S7) started on PC (check first, then S7).
 - **Step-5 quality check PASSED** (olives14 preview vs cloud ref, mean diff per channel 1.6/1.2/1.9 of 255). Job C (S7) is rendering on PC (GPU); Job A still waiting for GO.
 - **Job C (S7) DONE on PC:** 62 frames rendered (0001 + 0037-0097; the rest of the table's rest pose is copied by the script), GPU, ~20 min for the whole job here. Pushed to afa-sfx-private/renders/figtree_v2/s7/ (commit 19b733c) with s7_track.json (also committed here). Job A (S14) --test starting now.
+- **Job A (S14) full run STARTED on PC** (owner approved the test frame): --samples 32 --skip-existing, GPU. Test frame: white marble front, gold plates + door frame, dark doorway, upper courses breaking away (plate is transparent; Temple fills about a quarter of the frame width).
