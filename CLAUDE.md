@@ -99,6 +99,31 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   cascade pelvis → torso → head → arms/hair/cloth, velocity squash/stretch about the feet (NEVER on holy figures), zero frozen
 #   frames (micro-idle + seeded blinks incl. on head turns), soft 2-bone IK for legs/props/new rigs (rig arms keep ikLimited),
 #   weight shift before each step, lean with acceleration, arcs not straight lines, prop coupling (compression, micro-hops).
+# ★★ STYLIZED TOON 3D ENVIRONMENTS — NO PHOTOREALISM (owner, 2026-12-08: "stylized, crisp-edged 3D environments (similar to
+#   Rick's Clips — NOT hyper-realistic Blender renders)"). Christian channel (characters = FacialActingController); the Stickman
+#   channel only if the owner says so. WINS over the REALISM STANDARD's photoreal parts (Blender plates for every place, scan
+#   textures, Cycles grade) — its other parts stay: real detailed places, measured ground, parallax, planted walks, physics.
+#   Code: `src/engine/Stylized3DEnvironment.tsx` (demo + QA: composition `Stylized3DDemo`, src/engine/Stylized3DDemo.tsx).
+#   Packages (pinned for React 18 / Remotion 4.0.547): @remotion/three, three 0.169, @types/three, @react-three/fiber 8,
+#   @react-three/drei 9.
+#   1. STYLIZED TOON / MATTE 3D: build rooms, architecture, landscapes, pillars, furniture and cityscapes as clean stylized
+#      Three.js geometry (InkBox, InkCylinder, Column, Arch, Steps, Hills, or your own meshes) — never flat 2D backdrops or
+#      photoreal textures. Materials: MeshToonMaterial (crisp 3-band gradient) or smooth MeshStandardMaterial roughness 0.85,
+#      metalness 0.05 (`SurfaceMat kind="toon"|"matte"`) — clean, soft, cohesive, never noisy.
+#   2. CRISP INK EDGES ON EVERY 3D OBJECT: `<Edges threshold={15} color="#181512" />` on every building, arch, column, prop and
+#      terrain piece (`<Ink/>`; lineWidth 5 px at 1080x1920 — drei's default 1 px is too thin to read). Edges only draws hard
+#      corners, so CURVED pieces (column shafts, domes, rocks) also get an inverted-hull silhouette (built into InkCylinder;
+#      `HULL_W` 0.024 m). Check every new prop at full size: corners AND silhouettes outlined.
+#   3. LIGHT + DEPTH: ONE warm directional key light with soft shadows covering ~20–25% of the frame (keep roofs/slabs from
+#      shading the whole set), a subtle hemisphere fill, and distance fog `<fog attach="fog" args={['#1a1715', 12, 35]} />`
+#      (`LightRig3D`; default for interiors and night). Daylight exteriors: same 12–35 m distances with the fog/background set to
+#      the sky haze colour so the horizon is never a black void (Stylized3DDemo uses '#D8C4A2').
+#   4. 2D CHARACTERS IN 3D SPACE: ActingPerson rigs stand on the 3D floor via `characters=[{id, pos:[x,0,z], render}]`: each is
+#      projected through the SAME camera (size from a 1.75 m person at that spot), sorted by depth, with a contact + cast floor
+#      shadow drawn on the 3D floor in perspective; `foreground` pieces render in a second canvas OVER them (a pillar passing
+#      the lens). The camera is a pure function of time (`camAt` keys with eased moves, `orbit`) so it can orbit, push in and
+#      cut between angles. Characters never stand inside a 3D object; check feet on the floor and occlusion order.
+#   RENDER: WebGL needs `--gl=angle` (owner PC, GPU) or `--gl=swangle` (cloud container, software — slower).
 # ★★ REALISM STANDARD (owner, 2026-12-07, fig tree v2 review) — `.claude/skills/apostolic-shorts/references/REALISM_STANDARD.md`:
 #   every shot is a REAL detailed place (Blender plate, never an empty/flat/box background); characters on measured ground
 #   (anchors + groundScale); moving camera = depth-slice PARALLAX (near grass streams past, far hills crawl); planted walk at a
@@ -643,6 +668,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-08] SAY THE WHY (owner, fig v3: "we don't get a reason why we see the Temple burnt or why the fig tree along with the Temple died"): every event or judgment the video shows needs its cause SAID in the script, and every parallel needs one plain line naming it ("The tree was a warning."). Before recording, check each on-screen event: could a first-time viewer say why it happened? Show links with a match cut. Details: skill LESSONS.md (fig v4).
 * [2026-12-08] THE FOUR AIMS (owner): every script/video lets the viewer figure the question out for themselves (led step by step by evidence, not lectured), entertains, educates clearly/precisely/helpfully, and carries the owner's perspective (Orthodox in substance, unlabelled). War script lesson: give the WHY of the key event (why Jesus stopped Peter: Matt 26:53), use few voices (≤ 2 sources besides Scripture), and make the payoff support the message, not argue against it.
 * [2026-12-08] WAR v2 (owner): staff gripped with a level forearm and the shaft through the fist; POV hands drawn as one forearm+hand silhouette (no wrist gap, `PovHand`); elbows never bend inward toward the stomach/chest — move held-prop hand targets out and check every explicit target with ikLimited; sheathing hand below the elbow; spear butt never crosses the face; a hand on the ear sits ON the ear. Details: skill LESSONS.md (war v2).
+* [2026-12-08] STYLIZED TOON 3D (owner): environments are crisp-edged, matte/cel-shaded Three.js sets (src/engine/Stylized3DEnvironment.tsx) with ink Edges on every piece, one warm key light + hemisphere fill + distance fog, and the 2D ActingPerson characters standing on the 3D floor with floor shadows — not photoreal Blender plates. Full rule: the ★★ STYLIZED TOON 3D block at the top.
 * [YYYY-MM-DD] [the rule]
 
 

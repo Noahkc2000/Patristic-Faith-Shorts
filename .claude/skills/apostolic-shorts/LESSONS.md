@@ -504,3 +504,13 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   the scabbard under it; a wind-up keeps the hand out to the side, never over the face.
 - A lowered spear's butt must never cross the holder's face: shorten the back length as it lowers (`SpearHeld back`).
 - A hand "on the ear" must sit on the ear (measure the ear on a render), not over the eye and not raised like a wave.
+
+## 2026-12-08 — Stylized toon 3D environments (owner rule; CLAUDE.md ★★ STYLIZED TOON 3D)
+- Sets are Three.js geometry in `src/engine/Stylized3DEnvironment.tsx` (matte/toon materials, ink edges, LightRig3D), not
+  photoreal Blender plates. Characters stay the 2D ActingPerson rigs, projected into the 3D camera.
+- drei `<Edges>` draws only hard corners and its default line is 1 px: use `<Ink/>` (lineWidth 5) and give curved pieces an
+  inverted-hull silhouette (InkCylinder has it). drei `<Outlines>` did NOT render in Remotion stills — don't rely on it.
+- A dark fog colour turns a daylight sky into a black void: match fog + background to the sky haze outdoors.
+- A roof slab over a colonnade shades the whole set: keep shadows to ~20–25% of the frame.
+- A column seen from its unlit side reads as a flat grey bar: place foreground pieces where the camera sees their lit side.
+- Place a foreground piece by projecting it (`makeCamera` + `project`) at the shot's key times instead of guessing.
