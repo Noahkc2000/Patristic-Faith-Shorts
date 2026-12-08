@@ -8,7 +8,7 @@
   ```bash
   git pull --rebase origin main
   rm -f public/figtree/s14/*.png          # the OLD frames must go — --skip-existing would keep them
-  AFA_SEQ=1 python blender_scripts/fig_temple_fall.py --samples 32 --skip-existing > s14b.log 2>&1
+  python blender_scripts/fig_temple_fall.py --samples 32 --skip-existing > s14b.log 2>&1
   ```
   No --test needed (same look as the approved test frame). Expect 46 frames: 0001 + 0004-0048 (~30 min on the GPU).
   Push them to `afa-sfx-private/renders/figtree_v2/s14/` (delete the old PNGs there first, in the same commit) and commit the
