@@ -821,3 +821,5 @@ export const S18: React.FC<ShotProps> = ({t, T}) => {
 
 export {cl};
 export const unusedCue: Cue[] = [];
+/* shared with the thumbnails (src/war/WarThumb.tsx) */
+export {Garden, Courtyard, ThreatShadows, SwordHeld, StaffHeld, DEFENDER, REST, STAFF_HAND};
