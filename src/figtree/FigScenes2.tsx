@@ -524,17 +524,17 @@ export const Counter: React.FC<{t: number; a: number; b: number}> = ({t, a, b}) 
     </g>
   );
 };
-const S14_T0 = (T: Record<string, number>) => T.fell - 0.2;
+const S14_T0 = (T: Record<string, number>) => T.fell - 0.8;   // fig_temple_fall v2: T0 = T_COLL − 0.2, T_COLL = fell − 0.6
 export const S14: React.FC<ShotProps> = ({t, T}) => {
   const A = anchors.olives14 ?? {};
   const top = A.sanctuary_top ?? {x: 600, y: 900}, porch = A.porch ?? {x: 600, y: 1100};
   const f = Math.round((t - S14_T0(T)) * FPS) + 1;
   const fire = eio(p01(t, T.years, T.fell + 0.2));
-  const keys: CamKey[] = [{t: T.within, x: 560, y: 1040, z: 1.06}, {t: T.fell - 0.05, x: porch.x, y: porch.y - 40, z: 1.16, ease: 'sine'}, {t: T.fell + 0.15, x: porch.x, y: porch.y - 30, z: 1.3, ease: 'expo'}, {t: T.not, x: porch.x, y: porch.y - 28, z: 1.33, ease: 'sine'}];
+  const keys: CamKey[] = [{t: T.within, x: 560, y: 1040, z: 1.06}, {t: T.fell - 0.65, x: porch.x, y: porch.y - 60, z: 1.2, ease: 'sine'}, {t: T.fell + 0.12, x: porch.x, y: porch.y - 50, z: 1.42, ease: 'expo'}, {t: T.not + 0.15, x: porch.x, y: porch.y - 40, z: 1.48, ease: 'sine'}];
   return (
-    <Stage t={t} keys={keys} shake={[hit(T.fell + 0.35, 5), hit(T.fell + 0.7, 4)]}>
+    <Stage t={t} keys={keys} shake={[hit(T.fell - 0.2, 4), hit(T.fell + 0.15, 6), hit(T.fell + 0.5, 4)]}>
       <Plate src="olives14_bg" />
-      <Seq dir="s14" f={f} first={1} last={30} hold={5} />   {/* fig_temple_fall: fell = frame 7, END = F(not + 0.15) = 30 */}
+      <Seq dir="s14" f={f} first={1} last={48} hold={3} />   {/* fig_temple_fall v2: break = frame 7 (motion from 4), fell = 25, END = 48 */}
       <Art>
         {fire > 0.05 && [-140, 0, 150].map((dx, i) => <SmokeColumn key={i} t={t} x={top.x + dx} y={top.y + 80} n={12} o={0.55 * fire} size={38} wind={0.7} seed={`s70${i}`} />)}
         {fire > 0.05 && <Embers t={t} x={porch.x} y={porch.y} spread={300} height={900} n={40} wind={40} seed="e70" o={fire} />}

@@ -233,7 +233,7 @@ imp14 = [(S14['T0'] + (int(f) - 1) / S14['fps'], e) for f, e in S14.get('impacts
 if imp14:
     # 900 blocks ~900 m away: one deep rumble under the first big hits, then the individual impacts, soft (sound of a far fall)
     put(min(t for t, _ in imp14) - 0.02, load('debris_3.wav')[:n_(1.6)], 0.45, 'the sanctuary front gives way (far rumble) [FilmCow crashing through debris]', 0.45)
-    hits(imp14, T['fell'] - 0.3, T['not'] - 0.1, 6, 'a block of the sanctuary lands', 0.4)
+    hits(imp14, T['fell'] - 0.9, T['not'] - 0.1, 7, 'a block of the sanctuary lands', 0.4)   # v2: the break starts on "the Temple"
 else:
     put(T['fell'] - 0.02, layer((0, onset(load('rock_low_19.wav')), 1.0), (0.12, load('debris_3.wav')[:n_(1.4)], 0.8), (0.3, onset(load('rock_low_23.wav')), 0.6)), 0.55,
         'the sanctuary collapses (stone + debris) [FilmCow rock low + crashing through debris]', 0.45)

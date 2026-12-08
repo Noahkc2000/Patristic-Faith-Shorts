@@ -32,7 +32,11 @@ WORDS = fwc.WORDS
 OUT = kit.ROOT / 'public' / 'figtree' / 's14'
 T_FELL = fwc.word_t('fell', 44.0)
 T_NOT = fwc.T_NOT
-T0 = T_FELL - 0.2
+# v2 (owner review of the PC render, 2026-12-08): starting the break ON "fell" left 0.6 s before the cut — a 50 m front
+# needs ~3 s to fall, so only the parapet cracked. The break now starts on "the Temple…" (T_FELL − 0.6 = AD 70 on screen)
+# and runs ~2× faster, so the whole upper front is pouring down before the cut to S15.
+T_COLL = T_FELL - 0.6
+T0 = T_COLL - 0.2
 F = lambda t: int(round((t - T0) * FPS)) + 1
 END = F(T_NOT + 0.15)
 
@@ -187,7 +191,7 @@ def build(preview=False):
     porch = block('porch_void', *W(0, 5.75, z0 + porch_h / 2), porch_w / 2 - 0.02, 5.15, porch_h / 2 - 0.02, ft.mats()['dark'])
     blocks.append((porch, 0.0, 7.0, 3))
     # every block: Bullet body, kinematic until its release frame (the collapse wave), then dynamic with a small outward nudge
-    f_fell = F(T_FELL)
+    f_fell = F(T_COLL)
     # ONE operator for all ~1,000 blocks: a per-object bpy.ops.rigidbody.object_add re-evaluates the whole land scene (tens
     # of thousands of grass/olive objects) every call — the v2 test sat in this loop for 90+ minutes
     for ob_ in sc.objects:
@@ -210,14 +214,16 @@ def build(preview=False):
         if zrel < 15 or (zrel < 22 and abs(xc) > 14):
             r.type = 'PASSIVE'                # the ruin that stays
             continue
-        rel = f_fell + int(dist * FPS * 0.55) + rng.randint(0, 3)
+        rel = f_fell + int(dist * FPS * 0.26) + rng.randint(0, 2)
         r.kinematic = True
         loc0, rot0 = o.location.copy(), o.rotation_euler.copy()
         o.keyframe_insert('location', frame=1)
         o.keyframe_insert('location', frame=rel - 3)
         o.keyframe_insert('rotation_euler', frame=rel - 3)
-        o.location = loc0 + Vector((0, -0.12 - 0.05 * rng.random(), -0.06))       # outward (toward us = −Y) and down
-        o.rotation_euler = (rot0.x - rng.uniform(0.02, 0.06), rot0.y + rng.uniform(-0.03, 0.03), rot0.z)
+        # outward (toward us = −Y) and down over 3 frames ≈ 4–6 m/s: the burnt core behind the front has given way, so the
+        # courses topple OUTWARD and tumble instead of dropping straight down in place
+        o.location = loc0 + Vector((rng.uniform(-0.04, 0.04), -0.40 - 0.20 * rng.random(), -0.10))
+        o.rotation_euler = (rot0.x - rng.uniform(0.06, 0.14), rot0.y + rng.uniform(-0.06, 0.06), rot0.z + rng.uniform(-0.04, 0.04))
         o.keyframe_insert('location', frame=rel)
         o.keyframe_insert('rotation_euler', frame=rel)
         r.keyframe_insert('kinematic', frame=rel - 1)
@@ -248,8 +254,8 @@ if __name__ == '__main__':
     sc.render.use_motion_blur = True
     sc.render.motion_blur_shutter = 0.5
     OUT.mkdir(parents=True, exist_ok=True)
-    tf = F(T_FELL + 0.6)
-    track = {'T0': T0, 'fps': FPS, 'fell': F(T_FELL), 'end': END, 'impacts': {}}
+    tf = F(T_FELL + 0.3)
+    track = {'T0': T0, 'fps': FPS, 'fell': F(T_FELL), 'coll': F(T_COLL), 'end': END, 'impacts': {}}
     zprev, vprev = {}, {}
     for f in range(1, END + 1):
         sc.frame_set(f)
@@ -270,8 +276,8 @@ if __name__ == '__main__':
                 print('TEST FRAME', f)
                 break
             continue
-        if f > 1 and f < F(T_FELL) - 1:
-            continue                       # nothing moves before "fell": frame 1 stands for all of them
+        if f > 1 and f < F(T_COLL) - 3:
+            continue                       # nothing moves before the break: frame 1 stands for all of them
         if '--skip-existing' in sys.argv and (OUT / f'{f:04d}.png').exists():
             continue
         pt.render_still(OUT / f'{f:04d}.png', cam)
