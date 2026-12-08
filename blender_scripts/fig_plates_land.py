@@ -166,6 +166,9 @@ def depth_layers(name, cam, groups):
             for o in gg:
                 o.hide_render = j < k
                 o.is_holdout = (j > k) and not last
+        if '--resume' in sys.argv and (OUT / f'{name}_L{k}.png').exists():
+            print('RESUME: kept layer', k, flush=True)
+            continue
         pt.render_still(OUT / f'{name}_L{k}.png', cam)
         print('LAYER', name, k, flush=True)
     for o in allg:

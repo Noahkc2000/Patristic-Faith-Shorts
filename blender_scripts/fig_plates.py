@@ -69,6 +69,9 @@ def render(name, cam, samples, preview, res=(1080, 1920)):
     kit.SC.view_settings.look = 'AgX - Medium High Contrast'
     t0 = time.time()
     path = OUT / f'{name}{"_preview" if preview else ""}.png'
+    if '--resume' in sys.argv and path.exists():          # a killed run restarted: keep the finished main plate
+        print(f'RESUME: kept {path.name}')
+        return path
     pt.render_still(path, cam)
     print(f'RENDERED {path.name} in {time.time() - t0:.0f}s')
     return path

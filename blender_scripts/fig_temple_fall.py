@@ -227,6 +227,10 @@ def build(preview=False):
                 kp.interpolation = 'CONSTANT' if fc.data_path == 'rigid_body.kinematic' else 'BEZIER'
     # the body behind the front: a burnt shell (static, sooty)
     body = block('naos_body_burnt', *W(0, 11 + 19.5, z0 + 20.5), 17.5, 19.5, 20.5, fwc.limestone('BodySoot', zt + 8.5 + 10))
+    # the warm morning air (aerial perspective) is added per MATERIAL by fk.haze_all(), which ran above, before these stone
+    # materials existed: the v3/v4 tests' marble had no haze and read cold blue-grey next to the plate while the (older,
+    # already hazed) gold matched. Haze the new materials too (haze_all skips the ones done already)
+    fk.haze_all()
     return cam, blocks, land
 
 
