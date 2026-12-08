@@ -98,13 +98,20 @@ def build(preview=False):
     fk.haze_all()
     for o in list(bpy.data.objects):
         if o.type in ('MESH', 'CURVE'):
-            o.is_holdout = True
+            if o.name.startswith(('pave_', 'court_pave')):
+                # the court floors are hidden from this camera behind the court walls anyway, but they must still BOUNCE
+                # the warm morning light up onto the facade: as holdouts they bounced nothing and the white marble came out
+                # 16 % short in red (cold blue-grey) next to the olives14 plate (LESSONS: holdouts kill bounce light)
+                o.visible_camera = False
+            else:
+                o.is_holdout = True
     # the sanctuary front, in WORLD coords (temple frame is mirrored in x: world = (TX − x, TY + y, TZ + z))
     W = lambda x, y, z: (fl.TX - x, fl.TY + y, fl.TZ + z)
     # the SAME white marble as the standing sanctuary in olives14 (fig_temple.mats()['marble']: rock_boulder_dry, scale 0.08,
     # paint #F6F2EA × 0.78) — the v3 test used the cream wall limestone and read cold blue-grey next to the plate. The real
-    # gaps between blocks are the joints (no painted joint texture); soot only at the very top (smoke over the parapet)
-    stone = fwc.limestone('SanctStone', zt + 8.5 + 46, paint='#F6F2EA', paint_amt=0.78, scale=0.08)
+    # gaps between blocks are the joints (no painted joint texture); only a faint soot at the very top (smoke over the
+    # parapet) — heavier soot read as a different building at the cut from olives14
+    stone = fwc.limestone('SanctStone', zt + 8.5 + 52, paint='#F6F2EA', paint_amt=0.78, scale=0.08)
     gold = ft.mats()['gold']
     z0 = 5.5 + 3.0
     bpy.ops.rigidbody.world_add()
