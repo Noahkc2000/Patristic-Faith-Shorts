@@ -87,6 +87,12 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   4. IMPACT SHAKE: every major physical impact (footfall of something heavy, a wave crashing, gates shattering, a table or block
 #      landing, a scroll snapping open) gets a camera micro-shake of 3–6 px decaying over 5 frames (`impactShake` / `shakeAt`, or
 #      `Cam`'s `shake` list with the same numbers).
+# ★★ FLUID PHYSICS & ORGANIC MOVEMENT (owner, 2026-12-08) — ADDITIVE upgrade for every current and future 2D character/object
+#   (skill SKILL.md "## Fluid Physics & Organic Movement Upgrade"; code `src/utils/organicPhysics.ts` + `src/utils/OrganicFigure.tsx`):
+#   no linear interpolate for organic motion (springs; anticipation → snap → overshoot → settle), a 2–4 frame follow-through
+#   cascade pelvis → torso → head → arms/hair/cloth, velocity squash/stretch about the feet (NEVER on holy figures), zero frozen
+#   frames (micro-idle + seeded blinks incl. on head turns), soft 2-bone IK for legs/props/new rigs (rig arms keep ikLimited),
+#   weight shift before each step, lean with acceleration, arcs not straight lines, prop coupling (compression, micro-hops).
 # ★★ REALISM STANDARD (owner, 2026-12-07, fig tree v2 review) — `.claude/skills/apostolic-shorts/references/REALISM_STANDARD.md`:
 #   every shot is a REAL detailed place (Blender plate, never an empty/flat/box background); characters on measured ground
 #   (anchors + groundScale); moving camera = depth-slice PARALLAX (near grass streams past, far hills crawl); planted walk at a

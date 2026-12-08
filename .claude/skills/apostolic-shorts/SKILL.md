@@ -239,3 +239,59 @@ NO cross mark (owner 2026-12-05: no Orthodox crosses on thumbnails); no arrows, 
 it at feed size (~180 px wide). Posting text: honest title (the video's own opening question works well), description that
 retells the argument + sources (verse references, Father + work), 3–5 hashtags (#Shorts first), a pinned question comment;
 audience "not made for kids" for mature topics. Flag any citation you haven't verified.
+
+## Fluid Physics & Organic Movement Upgrade
+(owner, 2026-12-08 — an ADDITIVE module: it upgrades how every current and future 2D character and object moves; nothing above
+is replaced. Where a rule here meets an older rule, the reverence and rig rules above win — see "How it fits" below.)
+Code: `src/utils/organicPhysics.ts` (pure, seeded, frame-accurate helpers) + `src/utils/OrganicFigure.tsx` (wrapper). Use them
+for every NEW movement in a scene, together with `src/engine/PhysicsEngine.ts` (gravity, bounce, waves, gaits, rigid bodies)
+and `ActingPerson` (faces).
+
+**1. Ban stiff linear motion.** Never raw linear `interpolate()` for organic character movement, poses or camera shifts. Limb
+rotations, body translations and posture shifts are springs (`springTo`, `keyedSpring`, `keyedSpring2` with `SPRINGS.*`:
+mass/stiffness/damping, critically damped or slightly underdamped). ASYMMETRIC EASING: explosive acceleration out of a pose
+(anticipation → snap) and a soft, lingering settle (overshoot → settle) — `anticipate(t, tHit, from, to)` /
+`anticipateKeys(t, [[tWord, value], …])` (4-frame counter-move ending ON the word, then `SPRINGS.snap`).
+
+**2. Hierarchical follow-through & overlapping action.** Never move all parts on one frame: a 2–4 frame cascade down the
+hierarchy — pelvis leads (weight shift) → torso +2 f (slight counter-tilt) → head +3 f → arms/hands/hair/cloth +4–5 f with
+pendulum drag. `cascade(t, keys, part)` / `cascadeAll(t, keys)` give each part the same move delayed and spring-loosened
+(`CASCADE`, `CASCADE_SPRING`); `dragLag(t, parentAngle)` swings trailing pieces (hair tips, sleeves, hems, a held lamp) against
+the parent's motion. On an abrupt stop the torso, head and limbs overshoot and oscillate back to rest (the looser springs
+down the chain do this automatically).
+
+**3. Squash, stretch & volume preservation** (NON-HOLY figures, animals, props only). Velocity-driven: rising fast → stretch
+(sy 1.08 / sx 0.93) `velocityStretch(vy)`; landing / sudden stop / impact → squash (sy 0.90 / sx 1.11) for 3–4 frames, spring
+back to (1,1) `landingSquash(tSince)`; `combineSquash` to mix; volume kept (sx = 1/sy). ALWAYS about the ground contact pivot
+(`transformOrigin: "bottom center"` / `squashAbout(s, footX, groundY)` / `<OrganicFigure>`) so feet never float or sink.
+`velocityOf` / `accelOf` turn any position function into the velocity/acceleration these need.
+
+**4. Micro-idle & continuous living motion — zero frozen frames.** Nothing is ever 100% still, even listening or between
+actions: breathing 0.25–0.35 Hz (chest/shoulder rise), 1–2° head tilt and weight-shift sway, asynchronous wrist sway —
+`microIdle(t, seed)` (seeded multi-sine, never a metronome). Blinks: 3-frame close + 4-frame open every 2.5–4.5 s, never in
+sync between characters, occasional doubles, and an involuntary blink right before/during a rapid head turn —
+`blink(t, seed, {turns: [tTurn, …]})`. `<Person>`/`<ActingPerson>` already breathe and blink: add `turns` blinks and drive their
+`blinkAt`/lids only where the rig allows; wrap props, animals and simple figures with `<OrganicFigure idle>`.
+
+**5. Procedural locomotion & 2-bone IK.** No rigid canned cycles only: `solveIK2(root, target, l1, l2, {pole})` reaches any
+moving target smoothly (soft reach near full extension = no snapping; fold limit 145°; never bends backwards). Poles: elbows
+DOWN-and-back `[side*0.25, 1]`, knees FORWARD `[facing, 0.1]`. WEIGHT & MOMENTUM: the centre of gravity shifts over the stance
+foot BEFORE the other foot lifts (`weightShift(t)`: pelvisX/pelvisY + which foot is planted + foot lift); lean into
+acceleration and back on deceleration (`leanFromAccel(accelOf(x, t))`); start/stop with momentum (`travel(...)`: accelerates
+from rest, carries past the mark, springs back). ARCS: every hand gesture, head turn and step travels a curve — `arcPoint` /
+`arcMove(t, t0, p0, p1, {bulge})` (hands/heads bulge 0.15–0.3), `jumpArc` for hops (true parabola + vy for the stretch).
+
+**6. Environmental & prop coupling.** Anything touched, held, sat on or hit inherits momentum: `compress(t, tLand)` (cushion,
+mat, sack, a body settling into a seat, held until released), `couplingShake(t, impacts, propPos)` (a hand slammed on a table →
+damped micro-hop of the cups, coins, scrolls on it, falling off with distance). Pair big impacts with the existing camera
+micro-shake (3–6 px over 5 frames, `impactShake`/`shakeAt`).
+
+**How it fits the existing rules (these WIN):**
+- HOLY FIGURES (Christ, the Theotokos, saints, angels): NO squash/stretch (`holy: true` → 0), no wobbly overshoot — use
+  `SPRINGS.holy` (critically damped, slow, dignified) and keep the reverence guard of `ActingPerson`.
+- The rig's ARMS keep `ikLimited` in `Person.tsx` (60° shoulder limit, elbows down, `BIG_POSES`); `solveIK2` is for legs, new
+  rigs, props, animals and targets the old IK doesn't cover. Never rewrite `Person.tsx`/`FacialActingController.tsx` for this.
+- Existing finished videos are NOT changed; the module applies to new scenes and to scenes being reworked.
+- Stickman channel: its own spec (`.claude/skills/stickman-videos/`) still governs it; these helpers may be used there as tools.
+QA addition: on the 2 fps sheet + a few frame-by-frame scrubs, check every move has anticipation, an overshoot/settle, the
+cascade (head/hands/cloth arrive after the body), feet planted through squashes, and no frame where a character is frozen.

@@ -464,3 +464,7 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - (fig v4, owner: "yes that was way better … see if these scripts are engaging but just as importantly make sense and are
   clearly understood … the most important because people need to get the message") → the CLARITY PASS is now a required step
   (references/CLARITY_PASS.md; /engage step 5c; SKILL.md workflow step 1): run it on every script and every draft.
+- (2026-12-08, owner) FLUID PHYSICS UPGRADE added as an additive module (SKILL.md last section; src/utils/organicPhysics.ts +
+  OrganicFigure.tsx): springs instead of linear moves, anticipation/snap/settle on the word, the pelvis→torso→head→arms→cloth
+  cascade, velocity squash/stretch about the feet (never holy figures), micro-idle + frame-snapped blinks, soft 2-bone IK,
+  weight shift, momentum stops, arcs, prop coupling. Helpers are closed-form so any frame renders identically out of order.
