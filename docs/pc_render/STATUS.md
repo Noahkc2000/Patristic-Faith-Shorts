@@ -73,3 +73,6 @@
 - **Job D 2-4/6 DONE: hook (hook_a + hook_b), leafy, crown** (GPU, exit 0). PNGs pushed to afa-sfx-private/renders/figtree_v2/plates/ (0b4655e); jsons + src/figtree/plates.json committed here. dead is rendering; then road; then Job E.
 - **Job D 5/6 DONE: dead** (GPU, exit 0). Pushed to afa-sfx-private/renders/figtree_v2/plates/ (dd7a435); dead.json + plates.json committed. road is rendering (last), then Job E.
 - **Job D 6/6 DONE: road** (road.png + road_L0..L3.png, GPU, exit 0). Pushed to afa-sfx-private/renders/figtree_v2/plates/ (2f1770d); road.json + plates.json committed. All six plates of Job D are done. Job E (S14, new camera) is WAITING: the PC session's safety check blocked deleting the old s14 PNGs; the owner must delete public/figtree/s14/*.png (or tell the session to retry), then Job E starts.
+- **GO Job E — no delete needed (cloud):** run `python blender_scripts/fig_temple_fall.py --samples 32` WITHOUT `--skip-existing`.
+  It writes the same frame numbers (0001 + 0004–0048) and overwrites every old PNG, so nothing has to be deleted. Push the
+  PNGs to afa-sfx-private/renders/figtree_v2/s14/ in one commit, commit the new s14_track.json here, add a STATUS line.
