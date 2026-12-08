@@ -521,3 +521,21 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - The old per-video Python mixers threw away the render's audio (`-map 1:a`): with the SoundEngine, master the render's own
   audio (master_polish.sh) or the foley is lost.
 - Pops go on labels/icons/name cards, never on every caption chunk (a pop every half-second is brainrot).
+
+## Cinematic polish base components (owner 2026-12-08)
+- New Christian-channel scenes are built from `<SceneWrapper>` + `<CharacterRig>` (rules: SKILL.md "Cinematic Animation &
+  Polish Standards"). The names didn't exist before; they wrap Cam/ActingPerson, and Person only gained an OPTIONAL `life`
+  prop, so finished videos re-render unchanged.
+- REMOTION VOLUME ROUNDING: every `<Audio>` volume is rounded to steps of 1/97 (≈ 0.0103). A volume under ≈ 0.005 (−46 dB)
+  plays as silence, and fades/ducks near the bottom move in big steps. Quiet beds/room tone are stored 20 dB down in their
+  files (FILE_DB / PRE_DB) and music uses a −20 dB copy with `MusicBed fileDb={-20}`. (Found when the Silence-Rule room tone at
+  −48 dB came out as digital silence.)
+- An SVG `radialGradient` fill on the CharacterRig contact shadow rendered as nothing in Remotion stills; a solid ellipse +
+  `feGaussianBlur` filter works. Two layers read best: a soft wide oval + a darker core right under the feet (the feet cover
+  most of the core, so make the oval wider than the hem, ≈ 150 rig units × scale).
+- Check contact shadows on a LIGHT floor (`CinematicTest --props='{"day":true}'`): on a night ground they are invisible and a
+  broken shadow goes unnoticed.
+- Footsteps: pick single, crisp recordings whose hit is in the first ~0.1 s (FilmCow "footstep dirt" 9, 13, 14, 28) — several
+  of the others peak 0.3 s in and would sound late against the foot plant. There are no real stone/wood steps in the libraries
+  yet; prep_sfx_polish.py filters dirt steps (replace them when real recordings turn up).
+- Silence Rule window: footsteps of a visible walker may continue through it; only beds and music drop out.

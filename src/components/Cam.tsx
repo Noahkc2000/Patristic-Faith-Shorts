@@ -4,14 +4,31 @@ import React from 'react';
    Keys: {t, x, y, z, r, ease}. Each key inherits missing values from the one before. Moves always ease:
    'cubic' (normal), 'expo' (punch-ins, fast settle), 'sine' (slow drifts). Rotation in degrees (dutch tilt).
    The zoom is raised automatically so a rotated frame never shows past the picture's edges. */
-export type CamKey = {t: number; x?: number; y?: number; z?: number; r?: number; ease?: 'cubic' | 'expo' | 'sine'};
-type Full = {t: number; x: number; y: number; z: number; r: number; ease: 'cubic' | 'expo' | 'sine'};
+type CamEase = 'cubic' | 'expo' | 'sine' | 'film';
+export type CamKey = {t: number; x?: number; y?: number; z?: number; r?: number; ease?: CamEase};
+type Full = {t: number; x: number; y: number; z: number; r: number; ease: CamEase};
 
 const E = {
   cubic: (u: number) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
   expo: (u: number) => (u >= 1 ? 1 : 1 - Math.pow(2, -10 * u)),
   sine: (u: number) => -(Math.cos(Math.PI * u) - 1) / 2,
+  // 'film' = Easing.bezier(0.25, 0.1, 0.25, 1) (cinematic-polish rule, 2026-12-08)
+  film: (u: number) => filmBezier(u),
 };
+/** cubic-bezier(0.25, 0.1, 0.25, 1) solved for y at x = u (Newton steps) */
+export function filmBezier(u: number, x1 = 0.25, y1 = 0.1, x2 = 0.25, y2 = 1): number {
+  if (u <= 0) return 0;
+  if (u >= 1) return 1;
+  const bx = (s: number) => 3 * (1 - s) * (1 - s) * s * x1 + 3 * (1 - s) * s * s * x2 + s * s * s;
+  const by = (s: number) => 3 * (1 - s) * (1 - s) * s * y1 + 3 * (1 - s) * s * s * y2 + s * s * s;
+  let s = u;
+  for (let i = 0; i < 8; i++) {
+    const d = (bx(s + 1e-4) - bx(s - 1e-4)) / 2e-4;
+    if (Math.abs(d) < 1e-6) break;
+    s = Math.max(0, Math.min(1, s - (bx(s) - u) / d));
+  }
+  return by(s);
+}
 
 export const camAt = (t: number, keys: CamKey[]) => {
   const full: Full[] = [];

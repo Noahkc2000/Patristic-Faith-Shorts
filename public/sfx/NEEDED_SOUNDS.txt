@@ -18,3 +18,12 @@ FASTEST WAY on a machine with the libraries: `bash tools/get_sfx_library.sh` (+ 
  8  ambient-wind.mp3   20–30 s    loopable gentle outdoor wind ("wind ambience loop soft")   outdoor scenes
  9  cloth.mp3          0.5–0.8 s  robe / cloth movement ("cloth movement", "fabric rustle")  a character turns or gestures big
 10  chime.mp3          1–1.5 s    soft single bell/glass ding, warm ("soft ding", "chime")   a quiet reveal (a verse, a name)
+
+CINEMATIC-POLISH ADDITIONS (Christian channel, 2026-12-08) — also built by `python3 tools/prep_sfx_polish.py`:
+11  subhit.mp3         1.2–1.5 s  low sub-bass hit, no click ("sub drop", "cinematic boom soft")  a major plot turn / reveal (1–2 per video)
+12  step-stone-1..4.mp3 0.25–0.35 s sandal on stone flagstone, one step each ("footstep stone sandal") a walker's foot plants on stone
+13  step-sand-1..4.mp3  0.25–0.35 s step on sand / gravel / dirt ("footstep sand", "footstep gravel")    a walker's foot plants outdoors
+14  step-wood-1..4.mp3  0.25–0.35 s step on wooden boards ("footstep wood floor")                       a walker's foot plants on wood
+NOTE: this machine's libraries have no real stone or wood footsteps, so the script makes them from dirt steps (filtered).
+A real recording dropped in with the same names will sound better — worth replacing when you find good free ones.
+15  roomtone.mp3        2 s       soft quiet-room air / brown noise, no hum ("room tone quiet")  fills a Silence-Rule gap at ≈ -60 dBFS

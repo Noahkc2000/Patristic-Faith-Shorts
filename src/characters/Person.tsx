@@ -117,6 +117,19 @@ export type PersonProps = {
   neck?: number; // visible neck length in rig units (default: shown automatically when heads are smaller)
   expressions?: [number, Expression][]; // timed changes, each eases in over ~0.9 s
   poses?: [number, Pose][]; // timed pose changes, arms ease over ~0.6 s
+  /** CINEMATIC LIFE overrides (owner 2026-12-08) — set by <CharacterRig> (src/engine/CharacterRig.tsx). Every field is
+   *  optional and leaving `life` out keeps the rig EXACTLY as before, so older videos render unchanged. */
+  life?: RigLife;
+};
+export type RigLife = {
+  blink?: number;                 // 0..1 eyelid closure that REPLACES the built-in blink (emotion-shaped blinks)
+  dart?: [number, number];        // eye micro-dart that REPLACES the built-in saccade (lookX, lookY offsets)
+  breathDepth?: number;           // torso breathing multiplier (1 = built-in ±0.8 %; 1.875 = ±1.5 %)
+  breathPeriod?: number;          // seconds per breath (built-in 3.6)
+  hemLag?: number;                // extra robe-hem skew in degrees (spring follow-through)
+  beardLag?: number;              // extra beard swing in degrees (spring follow-through)
+  groundShadow?: boolean;         // false = skip the rig's own faint ground ellipse (CharacterRig draws a real contact shadow)
+  gestureSnap?: number;           // 0..1: pose changes get a 3–4 frame anticipation + 2–3 frame overshoot (0 = built-in ease)
 };
 
 type Pt = [number, number];
@@ -200,6 +213,24 @@ function trackAt<T>(keys: [number, T][], t: number, dur: number): {prev: T; cur:
 }
 
 const deg = Math.PI / 180;
+
+/** linear 0..1 progress of the newest pose change (for gestureSnap) */
+function rawTrackU<T>(keys: [number, T][], t: number, dur: number): number {
+  let i = 0;
+  for (let k = 0; k < keys.length; k++) if (t >= keys[k][0]) i = k;
+  return i === 0 ? 1 : Math.max(0, Math.min(1, (t - keys[i][0]) / dur));
+}
+/** anticipation → move → overshoot → settle over a pose change of 0.6 s (18 frames at 30 fps):
+ *  0–20 % (≈3.6 f) dips the OPPOSITE way, 20–85 % travels past the target, 85–100 % (≈2.7 f) settles back. s = strength 0..1. */
+export function snapCurve(u: number, s = 1): number {
+  const a = 0.1 * s, o = 0.06 * s;
+  const sm = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
+  const cub = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  if (u >= 1) return 1;
+  if (u < 0.2) return -a * sm(u / 0.2);
+  if (u < 0.85) return -a + (1 + o + a) * cub((u - 0.2) / 0.65);
+  return 1 + o - o * sm((u - 0.85) / 0.15);
+}
 
 // two-bone IK: shoulder S to hand target T, elbow bends outward
 function ik(S: Pt, T: Pt, side: number): {E: Pt; H: Pt} {
@@ -422,6 +453,7 @@ export const Person: React.FC<PersonProps> = ({
   faceParams,
   faceExtras,
   headOffset,
+  life,
 }) => {
   const styleCtx = React.useContext(CharacterStyleContext);
   const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
@@ -441,10 +473,11 @@ export const Person: React.FC<PersonProps> = ({
     : F0;
   const knit = (ex.cur === 'anguish' ? ex.p : 0) + (ex.prev === 'anguish' ? 1 - ex.p : 0); // brow crease of earnest effort
   const ps = trackAt(poses ?? [[-1e9, pose]], t, 0.6);
+  if (life?.gestureSnap) ps.p = snapCurve(rawTrackU(poses ?? [[-1e9, pose]], t, 0.6), life.gestureSnap);
   pose = ps.p > 0.5 ? ps.cur : ps.prev;
 
   // --- life: breathing, walking bob, blinking ---
-  const breath = Math.sin((t + seed) * 2 * Math.PI / 3.6);
+  const breath = Math.sin((t + seed) * 2 * Math.PI / (life?.breathPeriod ?? 3.6));
   const walkPh = (t + seed * 0.37) * 2 * Math.PI * 1.6;
   // REAL WALK (owner 2026-12-07): planted stance foot, swing foot in an arc, 2 hip bobs per stride, arms opposite the legs,
   // a constant small lean into the walk — and NO side-to-side rocking. Move the figure at walkSpeed·scale px/s (walkTravel).
@@ -453,17 +486,17 @@ export const Person: React.FC<PersonProps> = ({
   const bob = walking ? stride.hipBob : breath * 2.5;
   const sway = walking ? wDir * stride.lean : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // walking: steady lean, never a rock
   const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt; // small natural head tilt, different for everyone
-  const hemSway = walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 : Math.sin(t * 0.6 + seed) * 1.0; // robe hem trails the body
-  const beardSway = Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 : 0);
+  const hemSway = (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
+  const beardSway = (life?.beardLag ?? 0) + Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 : 0);
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
   const blinkT = ph * period; // seconds into cycle
   const dbl = Math.floor((t + seed * 1.13) / period) % 3 === 1; // every third blink is a double blink
-  const blink = Math.max(eyesClosed, blinkT < 0.13 ? Math.sin((blinkT / 0.13) * Math.PI) : dbl && blinkT > 0.22 && blinkT < 0.35 ? Math.sin(((blinkT - 0.22) / 0.13) * Math.PI) : 0);
+  const blink = life?.blink !== undefined ? Math.max(eyesClosed, life.blink) : Math.max(eyesClosed, blinkT < 0.13 ? Math.sin((blinkT / 0.13) * Math.PI) : dbl && blinkT > 0.22 && blinkT < 0.35 ? Math.sin(((blinkT - 0.22) / 0.13) * Math.PI) : 0);
   // small eye darts (saccades) every ~1.5 s
   const sacN = Math.floor((t + seed * 0.7) / 1.6);
-  const sacX = (rnd(seed * 31 + sacN) - 0.5) * 0.35 * (1 - eyesClosed);
-  const sacY = (rnd(seed * 17 + sacN * 3) - 0.5) * 0.2 * (1 - eyesClosed);
+  const sacX = (life?.dart ? life.dart[0] : (rnd(seed * 31 + sacN) - 0.5) * 0.35) * (1 - eyesClosed);
+  const sacY = (life?.dart ? life.dart[1] : (rnd(seed * 17 + sacN * 3) - 0.5) * 0.2) * (1 - eyesClosed);
   lookX = lookX + sacX;
   lookY = lookY + sacY + pitch * 0.6;
   const mouthOpen = talking && !viseme ? speech(t, seed) : 0;
@@ -1485,7 +1518,7 @@ export const Person: React.FC<PersonProps> = ({
     const sides = v === 'both' || v === 'even' ? [-1, 1] : v === 'icon' ? [1] : [];
     return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})`}><NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} /></g>);
   };
-  const breathScale = 1 + breath * 0.008;
+  const breathScale = 1 + breath * 0.008 * (life?.breathDepth ?? 1);
 
   if (layer === 'arms') {
     return (
@@ -1499,7 +1532,7 @@ export const Person: React.FC<PersonProps> = ({
       transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`}
       opacity={opacity}
     >
-      {!hideBelow && <ellipse cx={0} cy={2} rx={135 * build} ry={20} fill="#1B1208" opacity={0.18} />}
+      {!hideBelow && life?.groundShadow !== false && <ellipse cx={0} cy={2} rx={135 * build} ry={20} fill="#1B1208" opacity={0.18} />}
       <g transform={`translate(0 ${bob}) rotate(${sway})`}>
         <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}

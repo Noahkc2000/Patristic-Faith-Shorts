@@ -56,6 +56,15 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   file 04 — read it every time a hand touches anything: contact, wrap, layering, grip per object, weight, hand-overs),
 #   stretching/workouts, riding, weapons, dancing, praying, eating, and the pre-render physics audit (06_CHECKLIST.md).
 #   Channel skills still decide LOOK and RULES (reverence, Doodle Folk, SNAP springs); this skill decides PHYSICS.
+# ★★ CINEMATIC ANIMATION & POLISH (owner, 2026-12-08) — Christian channel, EVERY new scene: rules in the skill
+#   `.claude/skills/apostolic-shorts/SKILL.md` → "## Cinematic Animation & Polish Standards". Build every shot with the BASE
+#   components: `<SceneWrapper>` (src/engine/SceneWrapper.tsx — handheld drift, 3.5 % grain, 18 % vignette, scene rim light,
+#   optional grade revelation/covenant/exile/trial/grief, particles dust/embers/incense, rack focus, blurred foreground,
+#   <WhipCut>) and `<CharacterRig>` (src/engine/CharacterRig.tsx — ActingPerson + contact shadow, rim light, 3.5 s breath,
+#   emotion-shaped blinks, eye darts ≤ 1.5 s, weight shifts 4–6 s, robe/beard follow-through, anticipation + overshoot on
+#   every pose change; all ON by default). Sound: `<SoundEngine preset="cinematic">` (swishes/whips −14, cloth −20, surface
+#   footsteps, sub-bass reveal −10, beds −28, the Silence Rule 0.55 s before pivotal lines + room tone so it is never digital
+#   silence); music via a −20 dB copy + `<MusicBed fileDb={-20}>` (Remotion rounds volumes to ~1/97). QA comp `CinematicTest`.
 # ★★ VIRAL POLISH — EVERY VIDEO, BOTH CHANNELS (owner, 2026-12-08): load `.claude/skills/viral-polish/` when planning,
 #   building, mixing or QA-ing ANY video. (1) SOUND: `src/engine/SoundEngine.tsx` — a whoosh 2 frames before every cut /
 #   whip-pan, a pop when a label/icon appears (not every caption swap), a deep thud on heavy impacts, a riser ending on each
@@ -684,6 +693,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-08] WAR v2 (owner): staff gripped with a level forearm and the shaft through the fist; POV hands drawn as one forearm+hand silhouette (no wrist gap, `PovHand`); elbows never bend inward toward the stomach/chest — move held-prop hand targets out and check every explicit target with ikLimited; sheathing hand below the elbow; spear butt never crosses the face; a hand on the ear sits ON the ear. Details: skill LESSONS.md (war v2).
 * [2026-12-08] STYLIZED TOON 3D (owner): environments are crisp-edged, matte/cel-shaded Three.js sets (src/engine/Stylized3DEnvironment.tsx) with ink Edges on every piece, one warm key light + hemisphere fill + distance fog, and the 2D ActingPerson characters standing on the 3D floor with floor shadows — not photoreal Blender plates. Full rule: the ★★ STYLIZED TOON 3D block at the top.
 * [2026-12-08] VIRAL POLISH (owner): every video on both channels gets the foley engine (whoosh before cuts/whips, pops on labels/icons, thuds on impacts, risers into twists, ambience, music ducking −28→−38 dB), muted backgrounds + vivid focal colours + focus vignette, the safe-zone lock (action y 20–58 %, captions y 62–72 %) and a whip-pan loop back into frame 1. Full rule: the ★★ VIRAL POLISH block at the top and `.claude/skills/viral-polish/SKILL.md`.
+* [2026-12-08] CINEMATIC POLISH (owner): every new Christian-channel scene uses `<SceneWrapper>` + `<CharacterRig>` (handheld drift, grain, vignette, grade, particles, rack focus, rim light, contact shadows, breathing, blinks, eye darts, weight shifts, follow-through, anticipation/overshoot) and `SoundEngine preset="cinematic"` (cloth, footsteps, swishes −14, sub hit −10, beds −28, Silence Rule). Full rule: the ★★ CINEMATIC block at the top and the apostolic-shorts SKILL.md section.
 * [YYYY-MM-DD] [the rule]
 
 

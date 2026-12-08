@@ -26,7 +26,7 @@ export const PolishTest: React.FC = () => {
       {word && <div style={{position: 'absolute', top: CAPTION_LOCK.top, width: 1080, textAlign: 'center', fontFamily: 'Montserrat', fontWeight: 800, fontSize: CAPTION_LOCK.size, color: '#FFD93B', WebkitTextStroke: '18px #000', paintOrder: 'stroke fill', textShadow: '0 8px 14px rgba(0,0,0,0.6)'}}>{word.word.toUpperCase()}</div>}
       <Sequence durationInFrames={210} layout="none"><Audio src={staticFile('war/voice.mp3')} /></Sequence>
       <SoundEngine cues={{cuts: [96], pops: [75], impacts: [150], twists: [186], ambience: [{from: 0, to: 210, sfx: 'ambient-fire'}]}} />
-      <MusicBed src={staticFile('sfx_lib/pro/music/prayer_score_piano_strings_54s.mp3')} words={W} />
+      <MusicBed src={staticFile('sfx/music_prayer.mp3')} fileDb={-20} words={W} />
     </AbsoluteFill>
   );
 };

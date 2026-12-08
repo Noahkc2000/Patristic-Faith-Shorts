@@ -303,3 +303,83 @@ micro-shake (3–6 px over 5 frames, `impactShake`/`shakeAt`).
 - Stickman channel: its own spec (`.claude/skills/stickman-videos/`) still governs it; these helpers may be used there as tools.
 QA addition: on the 2 fps sheet + a few frame-by-frame scrubs, check every move has anticipation, an overshoot/settle, the
 cascade (head/hands/cloth arrive after the body), feet planted through squashes, and no frame where a character is frozen.
+
+## Cinematic Animation & Polish Standards
+(owner, 2026-12-08 — appended verbatim, then "How it is built" + where it meets older rules. Christian channel; newest rule wins.)
+
+Apply these four pillars to every animated scene to elevate 2D characters inside stylized 3D environments beyond standard rigging.
+
+### 1. Camera Choreography & Lens Physics
+- **Ban Static & Linear Cameras:** Never leave a camera completely static for more than 2.5 seconds, and never use `Easing.linear` for camera movement. Always use smooth cubic or exponential curves (`Easing.bezier(0.25, 0.1, 0.25, 1)`).
+- **Handheld Micro-Drift:** Apply continuous, subtle low-frequency Perlin/simplex noise or layered sine waves to camera position (`±0.03` units) and rotation (`±0.004` radians) on all non-locked shots to simulate a physical camera rig.
+- **Depth of Field & Rack Focus:** Place foreground framing elements (pillars, olive branches, hanging lamps, archway edges) near the camera with CSS/shader blur (`blur(3px)` to `blur(6px)`). When focus shifts from speaker to listener or background reveal, animate the focal plane smoothly over `12–18 frames` (at 30fps).
+- **Dynamic Transitions:** Use fast motion-blurred whip pans (`6–10 frames`), scale-throughs (moving past a foreground object), or match cuts on action instead of repetitive hard cuts.
+
+### 2. Lighting, Atmosphere & Post-Processing
+- **2D-in-3D Integration:** Every 2D character plane must include:
+  - A grounded contact shadow oval directly beneath the feet (`opacity: 0.35–0.55`, scaled dynamically with jump/step height).
+  - A directional rim-light edge highlight (`1.5px–3px` inner glow or shader edge) tinted to match the dominant 3D light source (warm amber `#FFB347` for torches/sunlight, cool slate `#7FA6C9` for night/interior stone).
+- **Atmospheric Particles:** Render subtle drifting particles (dust motes in sunbeams, fire embers, incense smoke wisps) across foreground and midground layers at differing parallax speeds.
+- **Unified Film Finish:** Apply a subtle global post-processing pass across the entire frame: `3–4%` animated film grain, gentle radial vignette (`15–20%` edge darkening), and narrative color grading (warm gold/ochre for revelation/covenant; desaturated indigo/umber for exile, trial, or grief).
+
+### 3. Character Micro-Acting & Secondary Motion
+- **Follow-Through & Overlapping Action:** Loose attachments—robes, cloaks, head coverings, beards, and long hair—must lag behind primary body/head movement by `3–5 frames` using spring physics (`stiffness: 120, damping: 14`).
+- **Eye Darts & Asymmetric Blinking:**
+  - Never freeze eyes in one direction for more than `1.5 seconds`. Add subtle `2–3 frame` micro-darts during dialogue or thought.
+  - Vary blink intervals (`2.5s–5s` randomized per character) and blink curves: slow `8-frame` blinks for sorrow/exhaustion; rapid `3-frame` double-blinks for shock or sudden realization.
+- **Idle Breathing & Weight Shifts:** During pauses or listening shots, animate a continuous `3.5-second` chest/shoulder breathing cycle (`±1.5%` vertical scale) and subtle hip/weight shifts every `4–6 seconds`.
+- **Anticipation & Overshoot:** Every major gesture (pointing, raising a staff, turning quickly) must begin with a `3–4 frame` opposite anticipation pose and settle with a `2–3 frame` slight overshoot.
+
+### 4. Multi-Layered Sound Design (Remotion `<Audio />` Rules)
+- **Tactile Foley Triggers:** Pair visual actions with frame-accurate `<Sequence>` audio cues:
+  - Subtle cloth rustles (`-18dB` to `-22dB`) on arm gestures and turns.
+  - Surface-matched footsteps (sand/gravel, stone flagstone, wood) synced to foot-plant frames.
+- **Ambient Beds:** Maintain a continuous low-volume environmental bed (`-26dB` to `-30dB`) matched to the setting (desert wind, crackling fire, distant crowd murmur, stone interior reverb).
+- **Dramatic Punctuation & Silence:**
+  - Use subtle whooshes (`-14dB`) on whip pans and rapid gestures.
+  - Use low sub-bass hits (`-10dB`) on major plot turns or theological reveals.
+  - **The Silence Rule:** Cut ambient beds and music completely for `0.4–0.7 seconds` (`12–21 frames`) immediately before a pivotal line or climax to maximize dramatic weight.
+
+### How it is built — the base components (use them for EVERY new Christian-channel scene)
+- **`<SceneWrapper>`** (`src/engine/SceneWrapper.tsx`) wraps each shot's picture. ON BY DEFAULT: handheld drift (±12 px /
+  ±0.23° in 2D = ±0.03 units / ±0.004 rad; `drift={0}` only for a deliberate locked-off tableau), 3.5 % animated grain, an
+  18 % vignette, and the scene light that every character's rim reads (`light="warm"` #FFB347 default, `"cool"` #7FA6C9, or
+  `{color, angle}`). Options: `grade="revelation|covenant|exile|trial|grief"`, `particles="dust|embers|incense"` (mid +
+  foreground layers, different parallax), `focus={[[t, plane]…]}` rack focus over 15 frames (0 fore · 1 characters ·
+  2 background), `foreground={…}` framing pieces (1.6× parallax, blurred 3–6 px while the characters are in focus).
+  `<FocusG plane>` blurs parts of an SVG scene with the focus; `<WhipCut at frames a b>` = a 6–10 frame motion-blurred whip.
+  Captions and safe-zone guides go OUTSIDE the wrapper. 3D sets: either keep the 2D drift, or put `handheld3(t)` on the
+  Three.js camera and pass `drift={0}`.
+- **`<CharacterRig>`** (`src/engine/CharacterRig.tsx`) = `<ActingPerson>` (same looks, word-keyed acting, reverence guard)
+  with, ON BY DEFAULT: a two-layer contact shadow (shrinks/fades/softens with `lift`), a 2.4 px rim light on the side facing
+  the scene light, a 3.5 s ±1.5 % breath, seeded blinks every 2.5–5 s (slow 8-frame during grief/exhaustion/humility/prayer,
+  a 3-frame DOUBLE blink after shock/realisation cues), eye darts every 0.6–1.5 s, weight shifts every 4–6 s, robe-hem +
+  beard follow-through on a 120/14 spring, and anticipation (3–4 f) + overshoot (2–3 f) on every pose change (half strength
+  on holy figures). Each can be turned off (`shadow rim breathe blinks darts weight follow snap = false`). Walkers: pass
+  `motion={(t) => [x, y]}` (feeds the follow-through) and `walking walkSpeed`. In a Stylized3DEnvironment render function pass
+  `shadow={false}` (the 3D floor draws it). `<Person>`/`<ActingPerson>` are unchanged (their new `life` prop is optional),
+  so older videos re-render identically.
+- **Cameras:** `Cam` keys accept `ease: 'film'` = bezier(0.25, 0.1, 0.25, 1); 'cubic'/'expo'/'sine' stay allowed. Plan a
+  camera change (move, punch, cut) at least every 2.5 s — the drift keeps it alive in between but is not a substitute.
+- **Sound:** `<SoundEngine preset="cinematic" cues={{…}}>` — `swishes` (rapid gestures, −14 dB), whips at −14 dB,
+  `gestures` (cloth −20 dB), `steps: [{frame, surface: 'stone'|'sand'|'wood'}]` (−22 dB, 4 variations; frames from
+  `footPlantTimes(t0, t1, {speed, seed})` in `src/engine/CinematicLife.ts`), `reveals` (sub-bass hit −10 dB, 1–2 per video),
+  ambience beds at −28 dB, `silences: [first frame of the pivotal line]` (beds + music out for 0.55 s; pass the same list to
+  `<MusicBed silences>`). Hard cuts keep the polish whoosh (−22 dB). Sounds: `python3 tools/prep_sfx_polish.py`.
+  MUSIC: make a −20 dB copy with `bash tools/prep_music_bed.sh score.mp3 public/sfx/music_<name>.mp3` and pass
+  `fileDb={-20}` (Remotion rounds `<Audio>` volumes to ~1/97 steps — see LESSONS).
+- QA comp: `CinematicTest` (6 s: drift, grain, grade, embers, olive-branch foreground, rack focus, rim, shadows, blinks,
+  walk + footsteps, gesture + cloth, Silence Rule + sub hit). Day check: `--props='{"day":true}'` (shadows on a light floor).
+
+### Where it meets older rules (decided 2026-12-08; tell the owner, he can override)
+- Silence Rule vs "never digital silence": beds and music really drop out, and a near-inaudible room tone (≈ −67 dBFS
+  pre-master) fills the gap so `tools/master_polish.sh` never sees a digital hole.
+- Sub-bass hit −10 dB vs the moral v1 complaint about "a sub-bass boom": allowed now because the owner asked for it, but only
+  on 1–2 major turns per video, never on ordinary cuts, and it must never cover a word (place it in the pause the Silence Rule
+  makes, right on the pivotal line's first word or just before it).
+- Film grain vs the 2026-11-30 "no texture overlay / haze" rule: grain is 3.5 % and per-pixel (no wobble, no paper, no blur);
+  lines stay crisp. Vignette is now 18 % inside SceneWrapper (viral-polish's FocusVignette 0.55 is the stronger option for
+  Stickman / when a scene needs it).
+- Colour grade vs skin-hue protection: the five grades are tuned so skin moves < 3° in hue and < 10 % in saturation
+  (checked on five skin tones); don't raise their opacity.
+- Whoosh levels: whip-pans and rapid-gesture swishes −14 dB (this rule); hard-cut whooshes stay −22 dB (viral polish).

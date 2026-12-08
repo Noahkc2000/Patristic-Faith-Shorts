@@ -38,6 +38,12 @@ Every cue is a FRAME derived from a word time (`Math.round(T.word * fps)`) or a 
 - Audio QA after mastering: −14 LUFS ±1, TP ≤ −1 dBTP, voice always on top (`qa_audio.py`). Listen to the first 3 s and every
   twist on headphones: if a whoosh or riser draws attention to itself, lower it 3 dB.
 
+**Remotion volume precision (2026-12-08):** Remotion rounds every `<Audio>` volume to steps of ~1/97 (≈ 0.0103), so a volume
+under ≈ 0.005 (−46 dB) plays as SILENCE and quiet fades move in coarse steps. Quiet beds are stored 20 dB down in their files
+(`FILE_DB` in SoundEngine.tsx, `PRE_DB` in prep_sfx_polish.py); music beds use a −20 dB copy
+(`bash tools/prep_music_bed.sh score.mp3 public/sfx/music_<name>.mp3`) with `<MusicBed fileDb={-20}>`.
+Christian channel: use `preset="cinematic"` (apostolic-shorts SKILL.md → Cinematic Animation & Polish Standards).
+
 ## 2. Visual hierarchy — the squint test
 - Backgrounds, stone, architecture, terrain and maps: MUTED, HSL saturation ≤ 40 % — `muted(color)`; Stylized3DEnvironment's
   `SurfaceMat` does it automatically.
