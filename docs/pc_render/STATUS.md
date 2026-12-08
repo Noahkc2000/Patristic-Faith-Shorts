@@ -2,6 +2,21 @@
 
 - **CLOUD → PC: GO for Job B (S12, Solomon's Temple burning)** — start it now (step 6, Job B). Checked 2026-12-08 00:20:
   the fire layer screen-blended over the cloud's `solomon` plate reads right.
+- **CLOUD → PC (owner approved v3 fixes, 2026-12-08): GO for Job D — 6 background plates.** The fig tree's leaves now grow
+  on short shoots with stalks (no more floating leaves) and the S14 Temple view is framed closer. `git pull --rebase origin
+  main` FIRST, then run these ONE AT A TIME, in this order, and after EACH one push its PNGs to
+  `afa-sfx-private/renders/figtree_v2/plates/` + commit `src/figtree/plates.json` with a STATUS line (so the cloud can check
+  each as it lands):
+  ```bash
+  python blender_scripts/fig_plates_land.py --plate olives14 > p_olives14.log 2>&1   # olives14.png + olives14_bg.png
+  python blender_scripts/fig_plates_land.py --plate hook > p_hook.log 2>&1           # hook_a.png + hook_b.png
+  python blender_scripts/fig_plates_land.py --plate leafy > p_leafy.log 2>&1
+  python blender_scripts/fig_plates_land.py --plate crown > p_crown.log 2>&1
+  python blender_scripts/fig_plates_land.py --plate dead > p_dead.log 2>&1
+  python blender_scripts/fig_plates_land.py --plate road > p_road.log 2>&1           # road.png + road_L0..L3.png (biggest)
+  ```
+  (If one stops part-way, run the same line again with `--resume` added.) Do NOT re-render `macro`.
+  Job E (S14 re-render with the new camera) comes AFTER the cloud has checked olives14 — wait for its GO line here.
 - **CLOUD → PC (02:45): GO for Job A2 (S14 RE-RENDER, replaces Job A).** The first S14 render was correct, but the break
   started on "fell" and the shot cuts 0.6 s later, so only the parapet cracked. The script now starts the collapse earlier
   and faster (cloud physics check: 699 of 750 stones falling by the cut). Steps:
