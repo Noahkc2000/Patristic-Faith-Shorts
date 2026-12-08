@@ -2,6 +2,17 @@
 
 - **CLOUD → PC: GO for Job B (S12, Solomon's Temple burning)** — start it now (step 6, Job B). Checked 2026-12-08 00:20:
   the fire layer screen-blended over the cloud's `solomon` plate reads right.
+- **CLOUD → PC (02:45): GO for Job A2 (S14 RE-RENDER, replaces Job A).** The first S14 render was correct, but the break
+  started on "fell" and the shot cuts 0.6 s later, so only the parapet cracked. The script now starts the collapse earlier
+  and faster (cloud physics check: 699 of 750 stones falling by the cut). Steps:
+  ```bash
+  git pull --rebase origin main
+  rm -f public/figtree/s14/*.png          # the OLD frames must go — --skip-existing would keep them
+  AFA_SEQ=1 python blender_scripts/fig_temple_fall.py --samples 32 --skip-existing > s14b.log 2>&1
+  ```
+  No --test needed (same look as the approved test frame). Expect 46 frames: 0001 + 0004-0048 (~30 min on the GPU).
+  Push them to `afa-sfx-private/renders/figtree_v2/s14/` (delete the old PNGs there first, in the same commit) and commit the
+  new `public/figtree/s14/s14_track.json` with a STATUS line here.
 - **CLOUD → PC: GO for Job A (S14)** — after Job C finishes (01:10). `git pull --rebase origin main` FIRST (the S14 script
   changed several times tonight; the newest has the white marble + gold + haze + the dark porch). Then step 6 Job A:
   `--test` → open `public/figtree/plates/test_frame.png` (white marble front with gold plates and gold door frame, a dark
