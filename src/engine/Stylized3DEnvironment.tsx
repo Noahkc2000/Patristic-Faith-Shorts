@@ -296,8 +296,10 @@ export type Stylized3DProps = {
   characters?: Char3[];
   /** light + atmosphere (passed to LightRig3D) */
   light?: React.ComponentProps<typeof LightRig3D>;
+  /** optional (default off): a see-through back canvas, so an SVG/HTML sky drawn BEHIND the component shows through */
+  transparent?: boolean;
 };
-export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, foreground, characters = [], light = {}}) => {
+export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, foreground, characters = [], light = {}, transparent = false}) => {
   const cam = makeCamera(camera);
   const keyDir = light.keyDir ?? [-0.55, 0.6, 0.45];
   // farthest first, so nearer characters overlap farther ones
@@ -313,9 +315,9 @@ export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, f
   const canvasStyle: React.CSSProperties = {position: 'absolute', inset: 0};
   return (
     <div style={{position: 'absolute', inset: 0, width: W3, height: H3}}>
-      <ThreeCanvas width={W3} height={H3} shadows style={canvasStyle} gl={{antialias: true}}>
+      <ThreeCanvas width={W3} height={H3} shadows style={canvasStyle} gl={transparent ? {antialias: true, alpha: true} : {antialias: true}}>
         <SceneCamera cam={camera} />
-        <LightRig3D {...light} />
+        <LightRig3D {...light} {...(transparent ? {bg: null} : {})} />
         {set}
         {characters.map((c) => <CharacterShadow key={c.id} pos={c.pos} keyDir={keyDir} height={c.height} floorY={c.pos[1]} />)}
       </ThreeCanvas>

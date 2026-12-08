@@ -17,7 +17,7 @@ const KEYS = [
   {t: 6, pos: orbit(FOCUS, 5.4, -10, 0.5), target: [-0.15, 1.45, -1.2] as V3, fov: 40},
 ];
 
-const PorchSet: React.FC = () => (
+export const PorchSet: React.FC = () => (
   <group>
     {/* paved court */}
     <InkBox pos={[0, -0.1, -6]} size={[40, 0.2, 40]} color={FLOOR} edge={2} shadow={false} />

@@ -9,12 +9,13 @@ fs.mkdirSync(outDir, {recursive: true});
 const cloud = '/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell';
 const browserExecutable = fs.existsSync(cloud) ? cloud : undefined; // on your own computer Remotion uses its own browser
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});
-const composition = await selectComposition({serveUrl, id: comp, browserExecutable, inputProps});
+const chromiumOptions = process.env.GL ? {gl: process.env.GL} : {};   // GL=swangle for 3D (WebGL) comps in the cloud container
+const composition = await selectComposition({serveUrl, id: comp, browserExecutable, inputProps, chromiumOptions});
 try {
   for (const f of frames.split(',').map(Number)) {
     const output = path.join(outDir, `${comp}-${String(f).padStart(4, '0')}.png`);
     try {
-      await renderStill({composition, serveUrl, frame: f, output, scale: Number(scale), browserExecutable, inputProps});
+      await renderStill({composition, serveUrl, frame: f, output, scale: Number(scale), browserExecutable, inputProps, chromiumOptions});
       console.log(output);
     } catch (e) {
       console.log(`FAILED frame ${f}: ${String(e.message ?? e).split('\n')[0]}`);   // keep going: one missing plate ≠ no stills

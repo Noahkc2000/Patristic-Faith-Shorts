@@ -564,3 +564,12 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 
 ## 2026-12-08 — Hook Master (owner rule, both channels)
 - Before ANY video work read `HOOK_MASTER_SKILL.md` (repo root) and show the [3-SECOND HOOK AUDIT] first: hook line (≤ 11 words), frame 0 motion + sound, frame 30 change, frame 65 cut. The rule sits at the very top of CLAUDE.md.
+
+## 2026-12-08 — Trinity (first full video on the stylized toon 3D sets)
+- Water depth with cartoon proportions: the big head makes a "waist-deep" person need feet at y ≈ −0.55 (not −1.0); deeper = only a head shows.
+- Aim the 3D camera target BELOW the head (chest), so the face lands at y 20–58 % and clear of the 62–72 % caption band; re-check after every punch-in (tighter fov pushes off-centre heads further out).
+- Wide-angle "voice from above" shots: a label that names what the caption already says is a duplicate — drop it; the arrow is enough.
+- qa_retention measures captions in y 380–800 by default: with CAPTION_LOCK captions run it as `CAP_BAND=740,1400 python3 tools/qa_retention.py …` (a 61 % "FAIL" here was only the wrong band; real coverage 100 %).
+- A whip-in done with translateY exposes black at the opposite edge: scale up during the whip (≥ 1 + offset/1000) so the frame stays filled. Check the first frame of every whipped shot.
+- When splicing a re-rendered range, take the shot's real last frame from the timings (ceil of the next shot's start × 30), not a rounded guess — one stale frame slipped through at 886.
+- 3D renders in the cloud: `--gl=swangle`, ~17 min for 1,569 frames at concurrency 4; stills via `GL=swangle node tools/stills.mjs …`.

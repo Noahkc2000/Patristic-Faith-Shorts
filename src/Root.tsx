@@ -57,6 +57,7 @@ import {CanonVideo, canonDuration} from './canon/CanonVideo';
 import {PrayerVideo, prayerDuration} from './prayer/PrayerVideo';
 import {WarVideo, warDuration} from './war/WarVideo';
 import {WarThumbA, WarThumbB} from './war/WarThumb';
+import {TrinityVideo, trinityDuration} from './trinity/TrinityVideo';
 import {Stylized3DDemo} from './engine/Stylized3DDemo';
 import {PolishTest} from './engine/PolishTest';
 import {CinematicTest} from './engine/CinematicTest';
@@ -174,6 +175,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WarVideo" component={WarVideo} durationInFrames={warDuration} fps={FPS} width={W} height={H} />
     <Composition id="WarThumbA" component={WarThumbA} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="WarThumbB" component={WarThumbB} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="TrinityVideo" component={TrinityVideo} durationInFrames={trinityDuration} fps={FPS} width={W} height={H} />
     <Composition id="Stylized3DDemo" component={Stylized3DDemo} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="PolishTest" component={PolishTest} durationInFrames={210} fps={FPS} width={W} height={H} />
     <Composition id="CinematicTest" component={CinematicTest} durationInFrames={180} fps={FPS} width={W} height={H} />
