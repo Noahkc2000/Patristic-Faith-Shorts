@@ -662,6 +662,7 @@
  },
  "_files": {
   "court": "court.png",
+  "court_fg": "court_fg.png",
   "courtside": "courtside.png",
   "courtwide": "courtwide.png",
   "crown": "crown.png",
