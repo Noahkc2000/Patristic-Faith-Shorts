@@ -42,6 +42,10 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
   things first try … double check and create a rule around this"). Run it on every beat before the full render and on
   the final contact sheet: facts ledger per pose/injury/part, left/right for people facing camera, one rig scale per shot,
   numeric reach check for every hand, layer order = real depth, wind/ground speed, captions + HUD clear. No exceptions.**
+- **★★ `references/CINEMATOGRAPHY.md` — THE CAMERA STANDARD (owner, 2026-12-08): MODE A (high-energy) by default —
+  wide/medium/ECU never repeated back to back, angles by emotion (low/high/Dutch 5–15° only for unease), 3-plane parallax,
+  rack focus, rim light + 15–25 % vignette, impact shake + flash, springs with overshoot, match cuts / whips / scale-throughs,
+  J-cut audio, 0.3–0.5 s micro-stillness before a punchline, max 2 fast moves in a row. Engine: `CameraRig cine` + new moves.**
 - **★★ `references/RETENTION_SPEC_RICKS.md` — THE PACING & CLARITY STANDARD (owner, 2026-12-07; WINS over older pacing
   notes): zero dead air (gaps > 0.7 s → 0.25 s with `tighten_vo.py --over 0.7 --to 0.25`), 1.8–2.5 s micro-beats
   (18–25 cuts per 45–60 s, nothing static > 3 s), "SHOW EVERY CLAUSE" (an action/prop/expression ON each key word),

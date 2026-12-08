@@ -96,6 +96,11 @@ export function checkBeats(tl: Timeline): {issues: BeatIssue[]; beats: ResolvedB
     if (!b.action || b.action.trim().length < 4) issues.push({id: b.id, level: 'FAIL', msg: 'no ACTION on the key word ("show every clause")'});
     if (b.keyT < b.start - 0.001 || b.keyT >= b.end) issues.push({id: b.id, level: 'FAIL', msg: `key word at ${b.keyT.toFixed(2)} s is outside the beat`});
   }
+  // CINEMATOGRAPHY §7: never more than two whip pans / crash zooms / scale-throughs back to back (disorienting)
+  const fast = (b: ResolvedBeat) => /whip|crash|through|punch/i.test(b.camera ?? '');
+  for (let i = 2; i < beats.length; i++) {
+    if (fast(beats[i]) && fast(beats[i - 1]) && fast(beats[i - 2])) issues.push({id: beats[i].id, level: 'WARN', msg: `3rd fast camera move in a row (${beats[i - 2].id}–${beats[i].id}) — max two whips/crash zooms back to back`});
+  }
   const total = beats[beats.length - 1].end;
   const avg = total / beats.length;
   if (avg > 2.5) issues.push({id: '*', level: 'FAIL', msg: `average beat ${avg.toFixed(2)} s — needs more cuts (≤ 2.5 s average; 18–25 cuts per 45–60 s)`});

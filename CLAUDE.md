@@ -21,6 +21,9 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   layers; camera always moving; captions y 62–72 %; modular beat timeline src/stickman/<video>/timeline.ts + scenes/),
 #   `WORLD_PHYSICS.md` (LEARN-IT protocol for any unknown moving thing; speed, shadows, water, ships, planes, sky, ground,
 #   scale) and `PEOPLE_AND_DRESS.md` (who wears what, by job and era). Engine code: src/stickman/engine/.
+#   STICKMAN CAMERA (owner, 2026-12-08): `.claude/skills/stickman-videos/references/CINEMATOGRAPHY.md` — MODE A high-energy by
+#   default (rule of three framings, angles by emotion, Dutch only for unease, parallax + rack focus, impact shake+flash,
+#   match cuts/whips/scale-throughs, J-cuts, micro-stillness before punchlines, ≤ 2 fast moves in a row); `<CameraRig cine>`.
 #   STICKMAN ANIMATION STANDARD (owner, 2026-12-07): the "MASTER REMOTION 2D STICKMAN ANIMATION & ENGAGEMENT SPECIFICATION"
 #   at the END of this file + the rig build spec `.claude/skills/stickman-videos/references/RIG_ENGINE_SPEC.md`.
 #   ★ SHARED BACKGROUND TOOLS (owner, 2026-12-07): both channels use `src/fx/` (Sky, Water, Weather, Architecture, noise) —

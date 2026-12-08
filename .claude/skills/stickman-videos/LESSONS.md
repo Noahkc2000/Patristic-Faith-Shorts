@@ -263,3 +263,10 @@
   total."), and "Even Pfungst can't stop" (stop what? → "Even Pfungst does it. And he knows the secret."). Added the
   deadpan grade "Reasonable." after the experts' wrong verdict. The automatic check then caught my own fix making the
   date-question sentence too long (18 words, 3 commas) → split it. Final judged 95.
+
+## Cinematography standard (owner, 2026-12-08)
+- The owner's MASTER CINEMATOGRAPHY spec is now `references/CINEMATOGRAPHY.md`, **Mode A (high-energy) by default**.
+- Engine additions are opt-in so finished videos re-render unchanged: `CameraRig cine` (±1.5 px drift), moves `impact`
+  (±10 px / 4 f + 2 f flash), `still`, `roll` (Dutch, auto overscan), `through`, whip `blur`/`axis`; helpers `Vignette`,
+  `rackFocus`, `popScale`; `checkBeats` warns on a 3rd fast camera move in a row.
+- Open question for the owner: SNAP pose spring mass 0.6 vs the spec's 0.8–1.2 (kept SNAP for poses for now).
