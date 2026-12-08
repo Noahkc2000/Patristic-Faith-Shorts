@@ -252,6 +252,7 @@ if __name__ == '__main__':
     sc.cycles.adaptive_threshold = 0.05
     sc.view_settings.view_transform = 'AgX'
     sc.view_settings.look = 'AgX - Medium High Contrast'
+    sc.view_settings.exposure = fpt.STOA_EV          # same interior exposure as the court plate
     sc.render.film_transparent = True
     sc.render.use_motion_blur = True
     sc.render.motion_blur_shutter = 0.5

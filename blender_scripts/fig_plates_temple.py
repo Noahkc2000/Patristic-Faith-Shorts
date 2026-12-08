@@ -26,6 +26,9 @@ from mathutils import Vector  # noqa: E402
 
 kit, pt = fk.kit, fk.pt
 OUT = fp.OUT
+# INSIDE the Royal Stoa: the solid south wall + roofed aisles keep the ESE morning sun out (correct), so expose for the
+# interior like a photographer (+2 stops; tested 1.0/1.6/2.2). fig_table_flip.py uses the SAME value so the table matches
+STOA_EV = 2.0
 SUN_AZ = -63.0          # morning sun in the east-south-east (temple frame: −Y = east, +X = south)
 
 
@@ -219,6 +222,7 @@ def plate_court(preview):
     a = lambda d, s: (*at(C, T, d, s), 0.0)
     fp.anchors('court', cam, {'christ': a(4.8, 0.6), 'table': a(5.6, -0.5), 'changer': a(7.0, -1.7), 'cage': a(4.3, 2.0),
                               'crowd1': a(13, 0.5), 'crowd2': a(18, -1.2), 'crowd3': a(24, 1.5), 'crowd4': a(30, -0.6)})
+    kit.SC.view_settings.exposure = STOA_EV
     fp.render('court', cam, 24 if preview else 96, preview)
     if not preview:
         fg_layer('court', cam, 6.5)
