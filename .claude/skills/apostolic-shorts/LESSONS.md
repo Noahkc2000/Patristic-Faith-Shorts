@@ -411,3 +411,8 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - (fig v2, round 4) NEVER CALL bpy.ops IN A PER-OBJECT LOOP IN A BIG SCENE: each operator re-evaluates the whole scene
   (tens of thousands of grass/olive objects) — 1,000 `rigidbody.object_add` calls ran 90+ min without finishing. Select
   them all and call `rigidbody.objects_add` ONCE (or use the data API). If a job is silent for long, `py-spy dump --pid`.
+- (fig v2, round 4) A PLATE AND THE SIM LAID OVER IT MUST COME FROM THE SAME CODE VERSION: the court plate (15:15) was
+  rendered before the Royal Stoa got its solid south wall + coffered aisles (18:43); the table sim used the new building, which
+  keeps the sun out — a dark table on a sunny plate. After changing a set, re-render every plate AND sim of that set.
+  INTERIORS: when the motivated light can't get in, expose for the interior (+1.5–2.5 EV, the same value on plate and sim),
+  never fake a sun through a wall. Bmesh `create_cube(size=1)` gives ±0.5: pass size=2 when your sizes are HALF extents.
