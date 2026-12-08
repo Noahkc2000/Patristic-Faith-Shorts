@@ -118,6 +118,13 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   `.claude/skills/apostolic-shorts/references/CLARITY_PASS.md` before recording and again on the draft — one message said
 #   plainly, the WHY of every event shown, every parallel named, every name tagged, no skipped step. Clarity ranks with honesty
 #   and reverence, above engagement. Show the owner a "Clarity check" block with every script.
+# ★★ WHAT EVERY SCRIPT AND VIDEO IS FOR (owner, 2026-12-08: "I want the viewer to have the question figured out for themselves and
+#   honestly be entertained by the video and educated in a very clear, precise and helpful way through my particular
+#   perspective"): (1) the viewer WORKS IT OUT WITH US: lead step by step with evidence and fair questions so by the last line
+#   the answer feels like their own discovery, not a lecture (then the one plain message line confirms it); (2) ENTERTAINED:
+#   a real story, vivid picture, a twist worth staying for; (3) EDUCATED clearly, precisely, helpfully: true sourced facts,
+#   one idea, every why given, something they can use; (4) through the OWNER'S PERSPECTIVE: Orthodox in substance, never
+#   labelled (CHANNEL_DIRECTION.md). Check every script against all four and say how it meets each when showing it.
 # ★ HOOKS + RETENTION SCORECARD + FX KIT (2026-12-06, owner asked for proven retention and richer visuals):
 #   HOOKS: `.claude/skills/apostolic-shorts/references/HOOKS.md` (hook-stack timing, banned openers, 5 hook tests, frame-1
 #   recipes, worked hooks). Evidence with confidence levels: `docs/research/RETENTION_RESEARCH.md`. MEASURE every final with
@@ -634,6 +641,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-08] FIG TREE v2 BUILD LESSONS (details in the skill LESSONS.md, round 5): call `haze_all()` after creating any new Blender material (sim colours must match the plate); a holy figure flipping an object keeps both hands on it until it passes its balance point, then shoves; skipped sim frames map to frame 1 (`Seq hold`); at most 2 cloud Blender jobs (OOM) and `--resume` on long plate jobs; heavy Cycles sequences render on the owner's PC (docs/pc_render/STATUS.md, frames via the private repo).
 * [2026-12-08] FIG TREE v3 (owner): leaves attached to the tree on spurs/petioles, never floating around it (every tree plate); a marketplace looks like a marketplace (12–16 people, stalls, animals, reactions); scripture pages squared to camera, large and inside the safe band, never cut off; Christ's hands start flat on the table top, lower to the edge, then flip; spring = a little warm sunlight from the left; no coin clank; same score as the prayer video when asked. Details: skill LESSONS.md (fig v3).
 * [2026-12-08] SAY THE WHY (owner, fig v3: "we don't get a reason why we see the Temple burnt or why the fig tree along with the Temple died"): every event or judgment the video shows needs its cause SAID in the script, and every parallel needs one plain line naming it ("The tree was a warning."). Before recording, check each on-screen event: could a first-time viewer say why it happened? Show links with a match cut. Details: skill LESSONS.md (fig v4).
+* [2026-12-08] THE FOUR AIMS (owner): every script/video lets the viewer figure the question out for themselves (led step by step by evidence, not lectured), entertains, educates clearly/precisely/helpfully, and carries the owner's perspective (Orthodox in substance, unlabelled). War script lesson: give the WHY of the key event (why Jesus stopped Peter: Matt 26:53), use few voices (≤ 2 sources besides Scripture), and make the payoff support the message, not argue against it.
 * [YYYY-MM-DD] [the rule]
 
 

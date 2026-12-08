@@ -39,6 +39,16 @@ knowledge the video doesn't give, that's a gap → fix it.
 - Stay inside 30–55 s. If clarity needs more time than that, the topic is too big for one Short: narrow it or split it.
 - Never trade honesty for clarity: no oversimplifying into something untrue. Claims stay sourced.
 
+## The four aims (owner, 2026-12-08) — check them with the 8 questions
+1. **They work it out themselves**: the script leads (event → why → fair evidence on each side → the step that settles it)
+   so the viewer reaches the answer a beat before we say it. Show, ask, then confirm in one plain line — never a lecture.
+2. **Entertained**: a real story or scene carries the argument; a twist worth staying for.
+3. **Educated clearly, precisely, helpfully**: true and sourced, one idea, few voices (≤ 2 sources besides Scripture),
+   something the viewer can use or repeat to a friend.
+4. **The owner's perspective**: the conclusion follows his (Orthodox) view, argued from Scripture and early history, unlabelled.
+Common failure (war v1): five quoted voices in 50 s, the key event's WHY missing (why Jesus stopped Peter), and a payoff that
+seemed to argue against the message. Fix: fewer voices, give the why, make the payoff prove the message.
+
 ## Report to the owner (every script)
 Add a short **Clarity check** block when showing a script:
 - **Message (≤ 15 words):** …
@@ -46,5 +56,6 @@ Add a short **Clarity check** block when showing a script:
 - **Links named:** parallel → the line that names it
 - **Gaps found and fixed:** what was unclear → the new wording
 - **Still assumed:** anything the viewer must already know (should be "nothing")
+- **Four aims:** works it out · entertained · educated · owner's view — one line each
 
 Then the draft check: watch the 2 fps contact sheet in order with only the captions, and confirm the chain reads.

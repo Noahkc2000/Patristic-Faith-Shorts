@@ -470,3 +470,10 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   weight shift, momentum stops, arcs, prop coupling. Helpers are closed-form so any frame renders identically out of order.
 - (2026-12-08, owner) Animation physics master class for BOTH channels: `.claude/skills/animation-physics/` — load it before
   any character animation; holding/carrying (file 04) is the owner's top concern ("Claude gets this wrong so often").
+- (2026-12-08, owner) THE FOUR AIMS for every script/video: the viewer figures the question out for themselves (led by evidence
+  and fair questions, not lectured), is entertained, is educated clearly/precisely/helpfully, through the owner's perspective
+  (Orthodox in substance, unlabelled). War v1 failed clarity ("even reading your prompt I'm not really getting it"): five
+  voices in 50 s, no WHY for the key event (why Jesus stopped Peter → Matt 26:53, He chose the cross), and a payoff that read
+  as "never fight" against the message. v2: two voices besides Scripture, the owner's point (protect the innocent = love,
+  John 15:13; Ambrose, On Duties 1.27.129 for the pinned comment), and the payoff proves "killing is never clean".
+  Also: keep plan messages to the owner short and plain — a dense plan is itself unclear.

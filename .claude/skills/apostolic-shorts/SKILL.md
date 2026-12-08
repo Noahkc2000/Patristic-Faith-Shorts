@@ -14,6 +14,11 @@ every script passes the CLARITY PASS (`references/CLARITY_PASS.md`) before the o
 message said plainly, the WHY of every event, every parallel named, every name tagged, no skipped step in the chain. Clarity
 ranks with honesty and reverence, and above engagement: a gripping video that confuses has failed.**
 
+**★ THE FOUR AIMS (owner, 2026-12-08): the viewer (1) figures the question out for themselves — we lead with evidence and fair
+questions, step by step, so the answer feels like their own discovery; (2) is honestly entertained; (3) is educated in a very
+clear, precise and helpful way; (4) through the owner's perspective (Orthodox in substance, never labelled). With every script,
+add a short "Four aims" line saying how it meets each.**
+
 **NEW NORMAL (owner, 2026-12-05): read `docs/CHANNEL_DIRECTION.md` before any idea, script, title or thumbnail — the channel
 is for ALL Christians and never presents itself as Orthodox (wording table), Scripture on screen in every video, controversial and
 political questions answered from Scripture, and HIDDEN ENDINGS (payoff = last line, no wrap-up, no fade, unresolved score, loop).
