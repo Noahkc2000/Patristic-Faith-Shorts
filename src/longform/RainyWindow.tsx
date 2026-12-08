@@ -48,7 +48,7 @@ const House: React.FC<{x0: number; x1: number; wall: number; peak: number; wins:
   </g>
 );
 
-const Outside: React.FC<{t: number}> = ({t}) => {
+export const Outside: React.FC<{t: number}> = ({t}) => {
   const tv = 0.18 + 0.08 * Math.sin(TAU * 7 * t / L) + 0.05 * Math.sin(TAU * 13 * t / L + 1);
   const drift = 12 * Math.sin(TAU * t / L);
   return (
@@ -106,7 +106,7 @@ const Outside: React.FC<{t: number}> = ({t}) => {
 };
 
 // ---------- rain falling outside (a little softer than the glass) ----------
-const OutsideRain: React.FC<{t: number}> = ({t}) => (
+export const OutsideRain: React.FC<{t: number}> = ({t}) => (
   <svg width={W} height={H} style={{position: 'absolute'}}>
     {Array.from({length: 360}, (_, i) => {
       const s = `r${i}`, k = ipick(`${s}k`, 9, 15), per = L / k;
@@ -133,7 +133,7 @@ const runners = Array.from({length: 18}, (_, i) => {
     ya: top ? GY0 - 20 : RAIL1 - 4, yb: top ? RAIL0 + 2 : GY1 + 20, w1: pick(`${s}a`, 0, 6), w2: pick(`${s}b`, 0, 6)};
 });
 
-const Glass: React.FC<{t: number}> = ({t}) => (
+export const Glass: React.FC<{t: number}> = ({t}) => (
   <svg width={W} height={H} style={{position: 'absolute'}}>
     <defs>
       <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0.7" stopColor="#b8c4d2" stopOpacity="0" /><stop offset="1" stopColor="#b8c4d2" stopOpacity="0.07" /></linearGradient>
@@ -179,7 +179,7 @@ const Glass: React.FC<{t: number}> = ({t}) => (
 );
 
 // ---------- the dark bedroom: frame, sill, curtains ----------
-const Room: React.FC<{t: number}> = ({t}) => {
+export const Room: React.FC<{t: number}> = ({t}) => {
   const sway = 5 * Math.sin(TAU * t / (L / 2)) + 2 * Math.sin(TAU * 3 * t / L + 1);
   const curtain = (side: 1 | -1) => {
     const x0 = side === 1 ? 0 : W, inner = side === 1 ? 330 : W - 330;
