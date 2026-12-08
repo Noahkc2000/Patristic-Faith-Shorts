@@ -11,4 +11,5 @@ for h in industrial_sunset_02_puresky kloofendal_43d_clear_puresky kloofendal_48
 # leaf cards (painted by code, seeded = identical everywhere): v1 cards first, then the realistic fig cards replace fig_*
 $PY blender_scripts/fig_leaf_textures.py
 $PY tools/make_fig_leaves.py
+mkdir -p assets/textures/leaves && cp blender/library/leaves/cypress_*.png assets/textures/leaves/   # self-painted cypress cards (no generator script)
 echo "assets ready: $(du -sh assets | cut -f1)"

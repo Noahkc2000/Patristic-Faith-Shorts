@@ -6,5 +6,10 @@
   gold plates, gold door frame, cornice, gold parapet with spikes) and is test-rendering it. `git pull` now and then;
   start Job A only when this line says **GO**.
 
+- **CLOUD → PC (00:35): the missing cypress cards are now in the repo** (`blender/library/leaves/cypress_0-2.png`, the
+  exact files the cloud used). After Job B, run: `git pull --rebase origin main`, then
+  `mkdir -p assets/textures/leaves && cp blender/library/leaves/cypress_*.png assets/textures/leaves/`, then redo the
+  step-5 quality check (olives14 preview).
+
 ## PC progress
 - (nothing yet)
