@@ -12,4 +12,9 @@
   step-5 quality check (olives14 preview).
 
 ## PC progress
-- (nothing yet)
+- PC setup done 2026-12-08: Python 3.13.17, bpy 5.2.5 LTS, assets fetched (1.1 GB). GPU (GTX 1050 Ti) is used.
+- PC -> CLOUD (SEEN: cypress cards fixed by the cloud at 00:35, PC will copy them after Job B). Earlier step-5 run failed to start, not a look difference: `fig_plates_land.py --plate olives14 --preview` stops with
+  `Cannot read assets/textures/leaves/cypress_0.png`. `fig_kit.py` loads `cypress_0..2.png`, but neither `tools/make_fig_leaves.py`
+  nor `blender_scripts/fig_leaf_textures.py` (both run by `tools/fetch_fig_assets.sh`) creates them, so a fresh PC has no cypress cards.
+  Please commit the generator (or the cards' recipe). Job A (S14) will probably hit the same error.
+- Job B (S12) started on PC: GPU, about 20 s/frame, 64 frames (about 21 min).
