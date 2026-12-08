@@ -81,3 +81,4 @@
   road_L*.png layers); it overwrites road.png + road_L0..L3.png and road.json. Push the PNGs to
   afa-sfx-private/renders/figtree_v2/plates/, commit road.json + src/figtree/plates.json here, add a STATUS line.
 - **Job E (S14, new camera) STARTED on PC** at 21:35: --samples 32, no --skip-existing (overwrites old frames), GPU. Job F (road plate, no --resume) is chained right after it.
+- **Job E (S14, new camera) DONE on PC:** 46 frames (0001 + 0004-0048), --samples 32, GPU, exit 0, all PNGs overwritten. Pushed to afa-sfx-private/renders/figtree_v2/s14/ in one commit (fa2d96a); new s14_track.json committed here. Job F (road plate) is rendering.
