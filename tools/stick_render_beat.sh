@@ -13,10 +13,10 @@ echo "beats $IDS → frames $A-$B"
 TMP=$(mktemp -d)
 npx remotion render "$COMP" "$TMP/seg.mp4" --frames="$A-$B" --concurrency=4 --muted ${REMOTION_BROWSER_EXECUTABLE:+--browser-executable=$REMOTION_BROWSER_EXECUTABLE}
 FPS=30
-N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$PREV")
+N=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$PREV" | tr -d ",\n ")
 ffmpeg -loglevel error -y -i "$PREV" -i "$TMP/seg.mp4" -filter_complex \
  "[0:v]trim=end_frame=$A,setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[0:v]trim=start_frame=$((B+1)),setpts=PTS-STARTPTS[c];[a][b][c]concat=n=3:v=1:a=0[v]" \
  -map "[v]" -map 0:a? -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p -c:a copy "$OUT"
-M=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
+M=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT" | tr -d ",\n ")
 [ "$N" = "$M" ] && echo "OK $OUT ($M frames, same as before)" || { echo "FRAME COUNT MISMATCH: $N → $M"; exit 1; }
 rm -rf "$TMP"

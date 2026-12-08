@@ -1,0 +1,782 @@
+[
+ {
+  "word": "This",
+  "start": 0.12,
+  "end": 0.3
+ },
+ {
+  "word": "horse",
+  "start": 0.34,
+  "end": 0.66
+ },
+ {
+  "word": "is",
+  "start": 0.7,
+  "end": 0.82
+ },
+ {
+  "word": "doing",
+  "start": 0.86,
+  "end": 1.1
+ },
+ {
+  "word": "maths,",
+  "start": 1.18,
+  "end": 1.58
+ },
+ {
+  "word": "and",
+  "start": 1.84,
+  "end": 1.92
+ },
+ {
+  "word": "the",
+  "start": 1.94,
+  "end": 2.02
+ },
+ {
+  "word": "experts",
+  "start": 2.1,
+  "end": 2.56
+ },
+ {
+  "word": "can't",
+  "start": 2.66,
+  "end": 2.9
+ },
+ {
+  "word": "find",
+  "start": 2.96,
+  "end": 3.12
+ },
+ {
+  "word": "the",
+  "start": 3.16,
+  "end": 3.24
+ },
+ {
+  "word": "trick.",
+  "start": 3.32,
+  "end": 3.66
+ },
+ {
+  "word": "Berlin,",
+  "start": 4.14,
+  "end": 4.54
+ },
+ {
+  "word": "1904.",
+  "start": 4.8,
+  "end": 5.56
+ },
+ {
+  "word": "A",
+  "start": 6.1,
+  "end": 6.16
+ },
+ {
+  "word": "maths",
+  "start": 6.22,
+  "end": 6.52
+ },
+ {
+  "word": "teacher",
+  "start": 6.6,
+  "end": 6.88
+ },
+ {
+  "word": "tests",
+  "start": 6.98,
+  "end": 7.24
+ },
+ {
+  "word": "his",
+  "start": 7.28,
+  "end": 7.42
+ },
+ {
+  "word": "horse,",
+  "start": 7.5,
+  "end": 7.82
+ },
+ {
+  "word": "Hans.",
+  "start": 8.02,
+  "end": 8.42
+ },
+ {
+  "word": "If",
+  "start": 8.88,
+  "end": 8.94
+ },
+ {
+  "word": "the",
+  "start": 9.0,
+  "end": 9.12
+ },
+ {
+  "word": "8th",
+  "start": 9.2,
+  "end": 9.38
+ },
+ {
+  "word": "is",
+  "start": 9.44,
+  "end": 9.52
+ },
+ {
+  "word": "a",
+  "start": 9.58,
+  "end": 9.64
+ },
+ {
+  "word": "Tuesday,",
+  "start": 9.72,
+  "end": 10.22
+ },
+ {
+  "word": "what",
+  "start": 10.58,
+  "end": 10.72
+ },
+ {
+  "word": "date",
+  "start": 10.76,
+  "end": 10.92
+ },
+ {
+  "word": "is",
+  "start": 10.96,
+  "end": 11.08
+ },
+ {
+  "word": "Friday?",
+  "start": 11.16,
+  "end": 11.58
+ },
+ {
+  "word": "Hans",
+  "start": 12.06,
+  "end": 12.36
+ },
+ {
+  "word": "taps",
+  "start": 12.44,
+  "end": 12.72
+ },
+ {
+  "word": "11",
+  "start": 12.78,
+  "end": 13.2
+ },
+ {
+  "word": "times.",
+  "start": 13.26,
+  "end": 13.68
+ },
+ {
+  "word": "Correct.",
+  "start": 14.12,
+  "end": 14.56
+ },
+ {
+  "word": "He",
+  "start": 15.02,
+  "end": 15.08
+ },
+ {
+  "word": "does",
+  "start": 15.12,
+  "end": 15.34
+ },
+ {
+  "word": "fractions.",
+  "start": 15.4,
+  "end": 16.04
+ },
+ {
+  "word": "He",
+  "start": 16.36,
+  "end": 16.44
+ },
+ {
+  "word": "even",
+  "start": 16.52,
+  "end": 16.7
+ },
+ {
+  "word": "tells",
+  "start": 16.76,
+  "end": 16.96
+ },
+ {
+  "word": "the",
+  "start": 17.0,
+  "end": 17.1
+ },
+ {
+  "word": "time.",
+  "start": 17.18,
+  "end": 17.56
+ },
+ {
+  "word": "New",
+  "start": 17.96,
+  "end": 18.08
+ },
+ {
+  "word": "York",
+  "start": 18.12,
+  "end": 18.32
+ },
+ {
+  "word": "papers",
+  "start": 18.4,
+  "end": 18.8
+ },
+ {
+  "word": "write",
+  "start": 18.82,
+  "end": 19.02
+ },
+ {
+  "word": "about",
+  "start": 19.08,
+  "end": 19.28
+ },
+ {
+  "word": "him.",
+  "start": 19.32,
+  "end": 19.44
+ },
+ {
+  "word": "So",
+  "start": 19.96,
+  "end": 20.28
+ },
+ {
+  "word": "Germany",
+  "start": 20.34,
+  "end": 20.7
+ },
+ {
+  "word": "sends",
+  "start": 20.76,
+  "end": 21.02
+ },
+ {
+  "word": "experts,",
+  "start": 21.12,
+  "end": 21.6
+ },
+ {
+  "word": "even",
+  "start": 22.0,
+  "end": 22.14
+ },
+ {
+  "word": "a",
+  "start": 22.18,
+  "end": 22.26
+ },
+ {
+  "word": "circus",
+  "start": 22.34,
+  "end": 22.7
+ },
+ {
+  "word": "manager,",
+  "start": 22.78,
+  "end": 23.14
+ },
+ {
+  "word": "to",
+  "start": 23.3,
+  "end": 23.38
+ },
+ {
+  "word": "spot",
+  "start": 23.46,
+  "end": 23.66
+ },
+ {
+  "word": "the",
+  "start": 23.7,
+  "end": 23.78
+ },
+ {
+  "word": "tricks.",
+  "start": 23.84,
+  "end": 24.2
+ },
+ {
+  "word": "Strangers",
+  "start": 24.72,
+  "end": 25.16
+ },
+ {
+  "word": "ask.",
+  "start": 25.3,
+  "end": 25.62
+ },
+ {
+  "word": "Hans",
+  "start": 26.0,
+  "end": 26.34
+ },
+ {
+  "word": "still",
+  "start": 26.46,
+  "end": 26.7
+ },
+ {
+  "word": "gets",
+  "start": 26.76,
+  "end": 26.94
+ },
+ {
+  "word": "it",
+  "start": 26.98,
+  "end": 27.06
+ },
+ {
+  "word": "right.",
+  "start": 27.14,
+  "end": 27.4
+ },
+ {
+  "word": "Their",
+  "start": 27.78,
+  "end": 27.9
+ },
+ {
+  "word": "verdict?",
+  "start": 27.98,
+  "end": 28.36
+ },
+ {
+  "word": "No",
+  "start": 28.84,
+  "end": 28.96
+ },
+ {
+  "word": "trick.",
+  "start": 29.02,
+  "end": 29.34
+ },
+ {
+  "word": "Reasonable.",
+  "start": 29.8,
+  "end": 30.26
+ },
+ {
+  "word": "Then",
+  "start": 30.78,
+  "end": 30.88
+ },
+ {
+  "word": "a",
+  "start": 30.94,
+  "end": 30.98
+ },
+ {
+  "word": "student,",
+  "start": 31.1,
+  "end": 31.5
+ },
+ {
+  "word": "Oskar",
+  "start": 31.76,
+  "end": 32.04
+ },
+ {
+  "word": "Pfungst,",
+  "start": 32.14,
+  "end": 32.56
+ },
+ {
+  "word": "changes",
+  "start": 32.759,
+  "end": 33.2
+ },
+ {
+  "word": "one",
+  "start": 33.32,
+  "end": 33.52
+ },
+ {
+  "word": "thing.",
+  "start": 33.58,
+  "end": 33.84
+ },
+ {
+  "word": "Two",
+  "start": 34.32,
+  "end": 34.46
+ },
+ {
+  "word": "men",
+  "start": 34.54,
+  "end": 34.8
+ },
+ {
+  "word": "each",
+  "start": 34.88,
+  "end": 35.08
+ },
+ {
+  "word": "whisper",
+  "start": 35.14,
+  "end": 35.44
+ },
+ {
+  "word": "Hans",
+  "start": 35.5,
+  "end": 35.74
+ },
+ {
+  "word": "a",
+  "start": 35.78,
+  "end": 35.82
+ },
+ {
+  "word": "number.",
+  "start": 35.9,
+  "end": 36.24
+ },
+ {
+  "word": "Neither",
+  "start": 36.6,
+  "end": 36.86
+ },
+ {
+  "word": "knows",
+  "start": 36.9,
+  "end": 37.1
+ },
+ {
+  "word": "the",
+  "start": 37.14,
+  "end": 37.22
+ },
+ {
+  "word": "total.",
+  "start": 37.28,
+  "end": 37.6
+ },
+ {
+  "word": "Hans",
+  "start": 38.08,
+  "end": 38.38
+ },
+ {
+  "word": "taps",
+  "start": 38.46,
+  "end": 38.86
+ },
+ {
+  "word": "and",
+  "start": 39.32,
+  "end": 39.44
+ },
+ {
+  "word": "taps",
+  "start": 39.54,
+  "end": 40.32
+ },
+ {
+  "word": "and",
+  "start": 40.38,
+  "end": 40.54
+ },
+ {
+  "word": "keeps",
+  "start": 40.66,
+  "end": 40.96
+ },
+ {
+  "word": "tapping.",
+  "start": 41.04,
+  "end": 41.46
+ },
+ {
+  "word": "31",
+  "start": 41.94,
+  "end": 42.5
+ },
+ {
+  "word": "tries,",
+  "start": 42.58,
+  "end": 43.04
+ },
+ {
+  "word": "three",
+  "start": 43.46,
+  "end": 43.76
+ },
+ {
+  "word": "right.",
+  "start": 43.84,
+  "end": 44.12
+ },
+ {
+  "word": "Hans",
+  "start": 44.56,
+  "end": 44.84
+ },
+ {
+  "word": "can't",
+  "start": 44.9,
+  "end": 45.14
+ },
+ {
+  "word": "count.",
+  "start": 45.24,
+  "end": 45.62
+ },
+ {
+  "word": "He's",
+  "start": 46.02,
+  "end": 46.16
+ },
+ {
+  "word": "watching",
+  "start": 46.22,
+  "end": 46.54
+ },
+ {
+  "word": "the",
+  "start": 46.58,
+  "end": 46.64
+ },
+ {
+  "word": "person",
+  "start": 46.7,
+  "end": 46.98
+ },
+ {
+  "word": "asking.",
+  "start": 47.1,
+  "end": 47.48
+ },
+ {
+  "word": "As",
+  "start": 47.92,
+  "end": 48.02
+ },
+ {
+  "word": "the",
+  "start": 48.06,
+  "end": 48.14
+ },
+ {
+  "word": "hoof",
+  "start": 48.18,
+  "end": 48.38
+ },
+ {
+  "word": "gets",
+  "start": 48.42,
+  "end": 48.62
+ },
+ {
+  "word": "close,",
+  "start": 48.7,
+  "end": 49.06
+ },
+ {
+  "word": "they",
+  "start": 49.28,
+  "end": 49.42
+ },
+ {
+  "word": "lean",
+  "start": 49.48,
+  "end": 49.7
+ },
+ {
+  "word": "in.",
+  "start": 49.78,
+  "end": 49.98
+ },
+ {
+  "word": "On",
+  "start": 50.4,
+  "end": 50.46
+ },
+ {
+  "word": "the",
+  "start": 50.5,
+  "end": 50.58
+ },
+ {
+  "word": "right",
+  "start": 50.62,
+  "end": 50.78
+ },
+ {
+  "word": "number,",
+  "start": 50.84,
+  "end": 51.12
+ },
+ {
+  "word": "their",
+  "start": 51.36,
+  "end": 51.52
+ },
+ {
+  "word": "head",
+  "start": 51.58,
+  "end": 51.8
+ },
+ {
+  "word": "lifts.",
+  "start": 51.9,
+  "end": 52.28
+ },
+ {
+  "word": "Hans",
+  "start": 52.76,
+  "end": 53.08
+ },
+ {
+  "word": "stops.",
+  "start": 53.18,
+  "end": 53.6
+ },
+ {
+  "word": "Nobody",
+  "start": 54.1,
+  "end": 54.44
+ },
+ {
+  "word": "knows",
+  "start": 54.48,
+  "end": 54.7
+ },
+ {
+  "word": "they're",
+  "start": 54.72,
+  "end": 54.88
+ },
+ {
+  "word": "doing",
+  "start": 54.94,
+  "end": 55.2
+ },
+ {
+  "word": "it.",
+  "start": 55.26,
+  "end": 55.4
+ },
+ {
+  "word": "Even",
+  "start": 55.72,
+  "end": 55.96
+ },
+ {
+  "word": "Pfungst",
+  "start": 56.02,
+  "end": 56.34
+ },
+ {
+  "word": "does",
+  "start": 56.4,
+  "end": 56.58
+ },
+ {
+  "word": "it,",
+  "start": 56.64,
+  "end": 56.76
+ },
+ {
+  "word": "and",
+  "start": 57.02,
+  "end": 57.12
+ },
+ {
+  "word": "he",
+  "start": 57.22,
+  "end": 57.36
+ },
+ {
+  "word": "knows",
+  "start": 57.42,
+  "end": 57.64
+ },
+ {
+  "word": "the",
+  "start": 57.68,
+  "end": 57.76
+ },
+ {
+  "word": "secret.",
+  "start": 57.84,
+  "end": 58.26
+ },
+ {
+  "word": "The",
+  "start": 58.6,
+  "end": 58.72
+ },
+ {
+  "word": "experts",
+  "start": 58.82,
+  "end": 59.26
+ },
+ {
+  "word": "couldn't",
+  "start": 59.34,
+  "end": 59.6
+ },
+ {
+  "word": "find",
+  "start": 59.66,
+  "end": 59.82
+ },
+ {
+  "word": "the",
+  "start": 59.86,
+  "end": 59.94
+ },
+ {
+  "word": "trick",
+  "start": 60.02,
+  "end": 60.32
+ },
+ {
+  "word": "because",
+  "start": 60.72,
+  "end": 60.98
+ },
+ {
+  "word": "it",
+  "start": 61.02,
+  "end": 61.08
+ },
+ {
+  "word": "was",
+  "start": 61.12,
+  "end": 61.24
+ },
+ {
+  "word": "on",
+  "start": 61.3,
+  "end": 61.38
+ },
+ {
+  "word": "their",
+  "start": 61.42,
+  "end": 61.6
+ },
+ {
+  "word": "own",
+  "start": 61.68,
+  "end": 61.94
+ },
+ {
+  "word": "faces.",
+  "start": 62.04,
+  "end": 62.58
+ }
+]

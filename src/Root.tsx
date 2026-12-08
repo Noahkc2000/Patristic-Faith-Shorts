@@ -36,6 +36,8 @@ import {SurgeonVideo, SURGEON_FRAMES} from './stickman/surgeon/SurgeonVideo';
 import {PigVideo, PIG_FRAMES} from './stickman/pig/PigVideo';
 import {StickDemoVideo, DEMO_FRAMES} from './stickman/demo/DemoVideo';
 import {CaptainVideo, CAPTAIN_FRAMES} from './stickman/captain/CaptainVideo';
+import {HansTest} from './stickman/horse/HansTest';
+import {HorseVideo, HORSE_FRAMES} from './stickman/horse/HorseVideo';
 import {SackVideo, sackDuration} from './sack/SackVideo';
 import {MangerTest} from './manger/MangerTest';
 import {MangerThumb} from './manger/MangerThumb';
@@ -162,6 +164,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="SurgeonVideo" component={SurgeonVideo} durationInFrames={SURGEON_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="PigVideo" component={PigVideo} durationInFrames={PIG_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="StickDemoVideo" component={StickDemoVideo} durationInFrames={DEMO_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="HorseVideo" component={HorseVideo} durationInFrames={HORSE_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="HansTest" component={HansTest} durationInFrames={60} fps={FPS} width={W} height={H} />
       <Composition id="CaptainVideo" component={CaptainVideo} durationInFrames={CAPTAIN_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="StickSample" component={StickSample} durationInFrames={STICK_SAMPLE_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="TBNAvatarMug" component={TBNAvatarMug} durationInFrames={1} fps={FPS} width={800} height={800} />

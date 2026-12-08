@@ -270,3 +270,17 @@
   (±10 px / 4 f + 2 f flash), `still`, `roll` (Dutch, auto overscan), `through`, whip `blur`/`axis`; helpers `Vignette`,
   `rackFocus`, `popScale`; `checkBeats` warns on a 3rd fast camera move in a row.
 - Open question for the owner: SNAP pose spring mass 0.6 vs the spec's 0.8–1.2 (kept SNAP for poses for now).
+
+## 2026-12-08 — "The Horse That Could Count" (Clever Hans) v1
+- Owner (mid-build): "study many samples of animals before deciding the animation; hands holding things, gestures and the
+  way people stand and move must be correct the FIRST time." Applied: horse foreleg = the carpus is a hinge that folds
+  BACKWARD (cannon tucks back under the forearm on the lift, never kicks forward); the tapping leg is the near fore.
+- Every held prop goes through `hold` (magnifier = `HeldGlass`, carrot) — no prop floating beside a hand.
+- Walk travel speed = `noSkateSpeed(walk, stride, scale)` so feet never skate.
+- Self-QA catch: a lone sleeve-tube with a tiny pointing mitten in an insert reads as a floating object → cut it; an
+  insert can carry the beat with the chalk marks alone. Never drop a whole animal into an insert without ground under it.
+- No horse/hoof recordings in either library: hoof tap = dirt footstep (thud) + quiet low-passed "wood hitting ground"
+  (hard edge). Crowd walla only while the rope crowd is on screen. Tap times exported by tools/stick_horse_times.ts so
+  picture, counter and sound share one source.
+- Clock type: brass tally counter (taps). Loop type: handover (faces ↔ the experts' faces). Fork: "Is a horse that reads
+  faces smarter or dumber than one that counts?"
