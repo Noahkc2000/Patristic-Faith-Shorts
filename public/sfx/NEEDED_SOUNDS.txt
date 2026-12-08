@@ -1,0 +1,20 @@
+VIRAL-POLISH SOUNDS — the 10 short files the SoundEngine (src/engine/SoundEngine.tsx) plays.
+Put them in this folder with EXACTLY these names (mp3, 44.1 kHz, peak about -1 dBFS, no music, no reverb tails longer than
+listed). They are git-ignored: never commit them (public repo). The engine sets the playback level itself (-14…-22 dB) and
+skips any file that is missing.
+
+FASTEST WAY on a machine with the libraries: `bash tools/get_sfx_library.sh` (+ `bash tools/get_sfx_pro.sh`), then
+`python3 tools/prep_sfx_polish.py` builds all 10 for you. Otherwise download free ones (Pixabay Sound Effects or Freesound
+"CC0" filter, or the free FilmCow pack: filmcow.itch.io/filmcow-sfx) using the search words below.
+
+ #  file               length    what it is / search words                                  plays when
+ 1  whoosh.mp3         0.4–0.6 s  soft air whoosh, no metal ("whoosh soft", "swoosh")        2 frames before every scene cut
+ 2  whip.mp3           0.3–0.4 s  fast whip-pan swish ("whip pan swish", "fast whoosh")      2 frames before every whip-pan
+ 3  pop.mp3            0.1–0.25 s crisp soft pop / bubble ("pop ui soft", "bubble pop")      a label, icon or name card appears
+ 4  parchment.mp3      0.8–1.2 s  old paper / scroll unrolled ("parchment", "paper unroll")  a scroll or letter opens
+ 5  thud.mp3           0.4–0.6 s  deep low wooden/body thud, no crack ("deep thud")          a heavy impact
+ 6  riser.mp3          1.5–2 s    subtle tension swell ending loud ("tension riser soft")    leads into a major twist (1–2 per video)
+ 7  ambient-fire.mp3   20–30 s    loopable fire crackle bed ("campfire crackle loop")        torch-lit / lamp-lit scenes
+ 8  ambient-wind.mp3   20–30 s    loopable gentle outdoor wind ("wind ambience loop soft")   outdoor scenes
+ 9  cloth.mp3          0.5–0.8 s  robe / cloth movement ("cloth movement", "fabric rustle")  a character turns or gestures big
+10  chime.mp3          1–1.5 s    soft single bell/glass ding, warm ("soft ding", "chime")   a quiet reveal (a verse, a name)

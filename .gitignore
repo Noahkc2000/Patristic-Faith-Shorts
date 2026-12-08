@@ -70,3 +70,7 @@ public/figtree/s12/*.png
 public/figtree/*/.fixed
 afa-sfx-private/
 public/stickman/horse/fx.wav
+
+# viral-polish sounds (built by tools/prep_sfx_polish.py from FilmCow/pro libraries or dropped in by the owner): never commit
+public/sfx/*.mp3
+public/sfx/.*.wav

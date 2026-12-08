@@ -514,3 +514,10 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - A roof slab over a colonnade shades the whole set: keep shadows to ~20–25% of the frame.
 - A column seen from its unlit side reads as a flat grey bar: place foreground pieces where the camera sees their lit side.
 - Place a foreground piece by projecting it (`makeCamera` + `project`) at the shot's key times instead of guessing.
+
+## 2026-12-08 — Viral polish (owner rule; skill viral-polish, CLAUDE.md ★★ VIRAL POLISH)
+- The finishing layer for every video: SoundEngine foley + ducked MusicBed in the render, muted sets / vivid focal colours,
+  FocusVignette, captions locked to y 62–72 % with action in y 20–58 %, LoopWhip back into frame 1, master_polish.sh.
+- The old per-video Python mixers threw away the render's audio (`-map 1:a`): with the SoundEngine, master the render's own
+  audio (master_polish.sh) or the foley is lost.
+- Pops go on labels/icons/name cards, never on every caption chunk (a pop every half-second is brainrot).

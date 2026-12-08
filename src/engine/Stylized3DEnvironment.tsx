@@ -26,6 +26,7 @@ import * as THREE from 'three';
 import {ThreeCanvas} from '@remotion/three';
 import {Edges, PerspectiveCamera} from '@react-three/drei';
 import {CharacterStyleContext} from '../characters/Person';
+import {muted, vivid as vividColor} from './ViewerFocus';
 
 export type V3 = [number, number, number];
 export const W3 = 1080, H3 = 1920;
@@ -51,11 +52,15 @@ const toonGradient = (() => {
 })();
 
 /** The two allowed surface looks: 'toon' = MeshToonMaterial with crisp bands; 'matte' = smooth MeshStandardMaterial
-    (roughness 0.85, metalness 0.05). Never textures that read as noisy or photographic. */
-export const SurfaceMat: React.FC<{color: string; kind?: 'toon' | 'matte'; side?: THREE.Side}> = ({color, kind = 'matte', side}) =>
-  kind === 'toon'
-    ? <meshToonMaterial color={color} gradientMap={toonGradient()} side={side} />
-    : <meshStandardMaterial color={color} roughness={0.85} metalness={0.05} side={side} />;
+    (roughness 0.85, metalness 0.05). Never textures that read as noisy or photographic.
+    Visual hierarchy (viral-polish): set colours are MUTED to ≤ 40 % saturation automatically; pass `vivid` only on a
+    focal prop (≥ 80 %). */
+export const SurfaceMat: React.FC<{color: string; kind?: 'toon' | 'matte'; side?: THREE.Side; vivid?: boolean}> = ({color, kind = 'matte', side, vivid}) => {
+  const c = vivid ? vividColor(color) : muted(color);
+  return kind === 'toon'
+    ? <meshToonMaterial color={c} gradientMap={toonGradient()} side={side} />
+    : <meshStandardMaterial color={c} roughness={0.85} metalness={0.05} side={side} />;
+};
 
 /** Edges on every piece: `threshold` 15° so only real corners and silhouettes get a line (no wireframe on curved faces). */
 export const Ink: React.FC<{w?: number; threshold?: number}> = ({w = EDGE_W, threshold = 15}) => (

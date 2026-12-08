@@ -44,10 +44,8 @@ const PorchSet: React.FC = () => (
   </group>
 );
 
-export const Stylized3DDemo: React.FC = () => {
-  const frame = useCurrentFrame();
-  const {fps} = useVideoConfig();
-  const t = frame / fps;
+/** The porch shot at time t (exported so the loop-back can draw its exact frame-1 picture). */
+export const PorchShot: React.FC<{t: number}> = ({t}) => {
   return (
     <AbsoluteFill style={{background: '#D8C4A2'}}>
       <Stylized3DEnvironment t={t} camera={camAt(t, KEYS)}
@@ -60,4 +58,10 @@ export const Stylized3DDemo: React.FC = () => {
         ]} />
     </AbsoluteFill>
   );
+};
+
+export const Stylized3DDemo: React.FC = () => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  return <PorchShot t={frame / fps} />;
 };

@@ -58,6 +58,7 @@ import {PrayerVideo, prayerDuration} from './prayer/PrayerVideo';
 import {WarVideo, warDuration} from './war/WarVideo';
 import {WarThumbA, WarThumbB} from './war/WarThumb';
 import {Stylized3DDemo} from './engine/Stylized3DDemo';
+import {PolishTest} from './engine/PolishTest';
 import {PrayerPoseTest} from './prayer/PrayerTest';
 import {PrayerThumb} from './prayer/PrayerThumb';
 import {CanonThumb} from './canon/CanonThumb';
@@ -173,6 +174,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WarThumbA" component={WarThumbA} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="WarThumbB" component={WarThumbB} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="Stylized3DDemo" component={Stylized3DDemo} durationInFrames={180} fps={FPS} width={W} height={H} />
+    <Composition id="PolishTest" component={PolishTest} durationInFrames={210} fps={FPS} width={W} height={H} />
     <Composition id="StickCast" component={StickCast} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="StickExpressions" component={StickExpressions} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StickPoses" component={StickPoses} durationInFrames={1} fps={FPS} width={W} height={H} />

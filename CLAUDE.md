@@ -56,6 +56,20 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   file 04 — read it every time a hand touches anything: contact, wrap, layering, grip per object, weight, hand-overs),
 #   stretching/workouts, riding, weapons, dancing, praying, eating, and the pre-render physics audit (06_CHECKLIST.md).
 #   Channel skills still decide LOOK and RULES (reverence, Doodle Folk, SNAP springs); this skill decides PHYSICS.
+# ★★ VIRAL POLISH — EVERY VIDEO, BOTH CHANNELS (owner, 2026-12-08): load `.claude/skills/viral-polish/` when planning,
+#   building, mixing or QA-ing ANY video. (1) SOUND: `src/engine/SoundEngine.tsx` — a whoosh 2 frames before every cut /
+#   whip-pan, a pop when a label/icon appears (not every caption swap), a deep thud on heavy impacts, a riser ending on each
+#   major twist (1–2 per video), looping ambience; effects −14…−22 dB; `MusicBed` −28 dB ducking to −38 dB under the voice,
+#   swelling in pauses ≥ 0.3 s. Sounds in public/sfx/ (git-ignored; list public/sfx/NEEDED_SOUNDS.txt; build with
+#   `python3 tools/prep_sfx_polish.py`); master with `bash tools/master_polish.sh` (the render's own audio is the mix).
+#   (2) HIERARCHY: backgrounds/stone/maps ≤ 40 % saturation (`muted`), the active character's clothes, focal prop and
+#   gold/crimson highlights 80–100 % (`vivid`, never skin), `<FocusVignette/>` on every scene — squint test on key stills.
+#   (3) SAFE ZONES: characters + focal action y 20–58 %, bold 1–3 word captions y 62–72 % (`CAPTION_LOCK`, heavy outline +
+#   shadow), nothing important in the bottom 22 % or right 15 % (`src/engine/ViewerFocus.tsx`, `<SafeZoneGuide/>` for QA).
+#   (4) LOOP: the last 30 frames ease back to the frame-1 pose and the last 9 frames whip-pan into the exact frame 1
+#   (`src/engine/LoopBack.tsx` `<LoopWhip>`; never a dissolve). QA comp `PolishTest`.
+#   This WINS over the older Christian-channel rules on these points: "no whooshes/risers on cuts", "effects only for visible
+#   actions, 8–12/min", "score 20 dB under the voice", captions at the top (≈ 430 px) and faces below y ≈ 600.
 # ★ MOTION + REALISTIC SETS (owner, 2026-12-07): read `.claude/skills/apostolic-shorts/references/MOTION_PHYSICS_AND_REALISTIC_SETS.md`
 #   before any character action or set: movement/physics cycles, face+body expressions, contact shadows, rim light, CameraRig,
 #   PropPop and realistic Blender period sets — taken from the Stickman skill, adapted to reverence; character looks UNCHANGED.
@@ -669,6 +683,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-08] THE FOUR AIMS (owner): every script/video lets the viewer figure the question out for themselves (led step by step by evidence, not lectured), entertains, educates clearly/precisely/helpfully, and carries the owner's perspective (Orthodox in substance, unlabelled). War script lesson: give the WHY of the key event (why Jesus stopped Peter: Matt 26:53), use few voices (≤ 2 sources besides Scripture), and make the payoff support the message, not argue against it.
 * [2026-12-08] WAR v2 (owner): staff gripped with a level forearm and the shaft through the fist; POV hands drawn as one forearm+hand silhouette (no wrist gap, `PovHand`); elbows never bend inward toward the stomach/chest — move held-prop hand targets out and check every explicit target with ikLimited; sheathing hand below the elbow; spear butt never crosses the face; a hand on the ear sits ON the ear. Details: skill LESSONS.md (war v2).
 * [2026-12-08] STYLIZED TOON 3D (owner): environments are crisp-edged, matte/cel-shaded Three.js sets (src/engine/Stylized3DEnvironment.tsx) with ink Edges on every piece, one warm key light + hemisphere fill + distance fog, and the 2D ActingPerson characters standing on the 3D floor with floor shadows — not photoreal Blender plates. Full rule: the ★★ STYLIZED TOON 3D block at the top.
+* [2026-12-08] VIRAL POLISH (owner): every video on both channels gets the foley engine (whoosh before cuts/whips, pops on labels/icons, thuds on impacts, risers into twists, ambience, music ducking −28→−38 dB), muted backgrounds + vivid focal colours + focus vignette, the safe-zone lock (action y 20–58 %, captions y 62–72 %) and a whip-pan loop back into frame 1. Full rule: the ★★ VIRAL POLISH block at the top and `.claude/skills/viral-polish/SKILL.md`.
 * [YYYY-MM-DD] [the rule]
 
 
