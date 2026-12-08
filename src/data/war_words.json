@@ -1,0 +1,767 @@
+[
+ {
+  "word": "Peter",
+  "start": 0.12,
+  "end": 0.38
+ },
+ {
+  "word": "cut",
+  "start": 0.5,
+  "end": 0.64
+ },
+ {
+  "word": "off",
+  "start": 0.68,
+  "end": 0.82
+ },
+ {
+  "word": "a",
+  "start": 0.86,
+  "end": 0.92
+ },
+ {
+  "word": "man's",
+  "start": 0.98,
+  "end": 1.38
+ },
+ {
+  "word": "ear",
+  "start": 1.46,
+  "end": 1.74
+ },
+ {
+  "word": "to",
+  "start": 1.8,
+  "end": 1.88
+ },
+ {
+  "word": "protect",
+  "start": 1.92,
+  "end": 2.32
+ },
+ {
+  "word": "Jesus.",
+  "start": 2.46,
+  "end": 2.96
+ },
+ {
+  "word": "Jesus",
+  "start": 3.22,
+  "end": 3.58
+ },
+ {
+  "word": "stopped",
+  "start": 3.68,
+  "end": 3.98
+ },
+ {
+  "word": "him.",
+  "start": 4.0,
+  "end": 4.22
+ },
+ {
+  "word": "So,",
+  "start": 4.48,
+  "end": 4.68
+ },
+ {
+  "word": "is",
+  "start": 4.94,
+  "end": 5.08
+ },
+ {
+  "word": "fighting",
+  "start": 5.14,
+  "end": 5.58
+ },
+ {
+  "word": "always",
+  "start": 5.7,
+  "end": 6.08
+ },
+ {
+  "word": "wrong",
+  "start": 6.1,
+  "end": 6.38
+ },
+ {
+  "word": "for",
+  "start": 6.44,
+  "end": 6.52
+ },
+ {
+  "word": "a",
+  "start": 6.58,
+  "end": 6.62
+ },
+ {
+  "word": "Christian?",
+  "start": 6.64,
+  "end": 7.06
+ },
+ {
+  "word": "Many",
+  "start": 7.32,
+  "end": 7.58
+ },
+ {
+  "word": "early",
+  "start": 7.66,
+  "end": 7.9
+ },
+ {
+  "word": "Christians",
+  "start": 7.96,
+  "end": 8.42
+ },
+ {
+  "word": "thought",
+  "start": 8.48,
+  "end": 8.7
+ },
+ {
+  "word": "so.",
+  "start": 8.78,
+  "end": 8.98
+ },
+ {
+  "word": "But",
+  "start": 9.24,
+  "end": 9.38
+ },
+ {
+  "word": "Jesus",
+  "start": 9.46,
+  "end": 9.86
+ },
+ {
+  "word": "could",
+  "start": 9.92,
+  "end": 10.04
+ },
+ {
+  "word": "have",
+  "start": 10.06,
+  "end": 10.18
+ },
+ {
+  "word": "called",
+  "start": 10.26,
+  "end": 10.5
+ },
+ {
+  "word": "12",
+  "start": 10.56,
+  "end": 10.98
+ },
+ {
+  "word": "legions",
+  "start": 11.1,
+  "end": 11.5
+ },
+ {
+  "word": "of",
+  "start": 11.54,
+  "end": 11.68
+ },
+ {
+  "word": "angels.",
+  "start": 11.76,
+  "end": 12.3
+ },
+ {
+  "word": "He",
+  "start": 12.56,
+  "end": 12.7
+ },
+ {
+  "word": "chose",
+  "start": 12.76,
+  "end": 13.14
+ },
+ {
+  "word": "the",
+  "start": 13.2,
+  "end": 13.28
+ },
+ {
+  "word": "cross.",
+  "start": 13.36,
+  "end": 13.84
+ },
+ {
+  "word": "But",
+  "start": 14.1,
+  "end": 14.36
+ },
+ {
+  "word": "what",
+  "start": 14.42,
+  "end": 14.52
+ },
+ {
+  "word": "about",
+  "start": 14.58,
+  "end": 14.8
+ },
+ {
+  "word": "someone",
+  "start": 14.88,
+  "end": 15.14
+ },
+ {
+  "word": "who",
+  "start": 15.2,
+  "end": 15.34
+ },
+ {
+  "word": "can't",
+  "start": 15.44,
+  "end": 15.72
+ },
+ {
+  "word": "save",
+  "start": 15.8,
+  "end": 15.98
+ },
+ {
+  "word": "themselves?",
+  "start": 16.02,
+  "end": 16.62
+ },
+ {
+  "word": "Jesus",
+  "start": 16.88,
+  "end": 17.2
+ },
+ {
+  "word": "said,",
+  "start": 17.26,
+  "end": 17.5
+ },
+ {
+  "word": "\"No",
+  "start": 17.76,
+  "end": 18.0
+ },
+ {
+  "word": "greater",
+  "start": 18.12,
+  "end": 18.4
+ },
+ {
+  "word": "love",
+  "start": 18.5,
+  "end": 18.64
+ },
+ {
+  "word": "exists",
+  "start": 18.7,
+  "end": 19.26
+ },
+ {
+  "word": "than",
+  "start": 19.42,
+  "end": 19.62
+ },
+ {
+  "word": "giving",
+  "start": 19.68,
+  "end": 19.92
+ },
+ {
+  "word": "your",
+  "start": 19.98,
+  "end": 20.1
+ },
+ {
+  "word": "life",
+  "start": 20.18,
+  "end": 20.48
+ },
+ {
+  "word": "for",
+  "start": 20.54,
+  "end": 20.64
+ },
+ {
+  "word": "your",
+  "start": 20.68,
+  "end": 20.82
+ },
+ {
+  "word": "friends.\"",
+  "start": 20.88,
+  "end": 21.34
+ },
+ {
+  "word": "If",
+  "start": 21.6,
+  "end": 21.72
+ },
+ {
+  "word": "no",
+  "start": 21.82,
+  "end": 21.94
+ },
+ {
+  "word": "one",
+  "start": 22.0,
+  "end": 22.16
+ },
+ {
+  "word": "stands",
+  "start": 22.24,
+  "end": 22.56
+ },
+ {
+  "word": "between",
+  "start": 22.6,
+  "end": 22.9
+ },
+ {
+  "word": "the",
+  "start": 22.94,
+  "end": 23.06
+ },
+ {
+  "word": "weak",
+  "start": 23.12,
+  "end": 23.42
+ },
+ {
+  "word": "and",
+  "start": 23.46,
+  "end": 23.6
+ },
+ {
+  "word": "evil,",
+  "start": 23.72,
+  "end": 24.02
+ },
+ {
+  "word": "the",
+  "start": 24.28,
+  "end": 24.38
+ },
+ {
+  "word": "weak",
+  "start": 24.46,
+  "end": 24.72
+ },
+ {
+  "word": "die.",
+  "start": 24.8,
+  "end": 25.16
+ },
+ {
+  "word": "In",
+  "start": 25.42,
+  "end": 25.5
+ },
+ {
+  "word": "the",
+  "start": 25.52,
+  "end": 25.62
+ },
+ {
+  "word": "300s,",
+  "start": 25.68,
+  "end": 26.36
+ },
+ {
+  "word": "a",
+  "start": 26.62,
+  "end": 26.66
+ },
+ {
+  "word": "bishop",
+  "start": 26.74,
+  "end": 27.08
+ },
+ {
+  "word": "named",
+  "start": 27.14,
+  "end": 27.34
+ },
+ {
+  "word": "Basil",
+  "start": 27.48,
+  "end": 27.9
+ },
+ {
+  "word": "wrote",
+  "start": 28.08,
+  "end": 28.32
+ },
+ {
+  "word": "that",
+  "start": 28.36,
+  "end": 28.52
+ },
+ {
+  "word": "killing",
+  "start": 28.6,
+  "end": 28.88
+ },
+ {
+  "word": "in",
+  "start": 28.92,
+  "end": 29.06
+ },
+ {
+  "word": "war",
+  "start": 29.14,
+  "end": 29.4
+ },
+ {
+  "word": "to",
+  "start": 29.44,
+  "end": 29.52
+ },
+ {
+  "word": "protect",
+  "start": 29.56,
+  "end": 29.98
+ },
+ {
+  "word": "others",
+  "start": 30.08,
+  "end": 30.46
+ },
+ {
+  "word": "isn't",
+  "start": 30.68,
+  "end": 30.92
+ },
+ {
+  "word": "murder,",
+  "start": 30.98,
+  "end": 31.3
+ },
+ {
+  "word": "but",
+  "start": 31.56,
+  "end": 31.66
+ },
+ {
+  "word": "he",
+  "start": 31.7,
+  "end": 31.8
+ },
+ {
+  "word": "still",
+  "start": 31.92,
+  "end": 32.1
+ },
+ {
+  "word": "advised",
+  "start": 32.16,
+  "end": 32.56
+ },
+ {
+  "word": "those",
+  "start": 32.62,
+  "end": 32.8
+ },
+ {
+  "word": "soldiers",
+  "start": 32.86,
+  "end": 33.3
+ },
+ {
+  "word": "to",
+  "start": 33.36,
+  "end": 33.48
+ },
+ {
+  "word": "skip",
+  "start": 33.6,
+  "end": 33.8
+ },
+ {
+  "word": "communion",
+  "start": 33.84,
+  "end": 34.4
+ },
+ {
+  "word": "for",
+  "start": 34.46,
+  "end": 34.62
+ },
+ {
+  "word": "three",
+  "start": 34.7,
+  "end": 34.96
+ },
+ {
+  "word": "years.",
+  "start": 35.1,
+  "end": 35.56
+ },
+ {
+  "word": "Why,",
+  "start": 35.82,
+  "end": 36.12
+ },
+ {
+  "word": "if",
+  "start": 36.38,
+  "end": 36.44
+ },
+ {
+  "word": "they",
+  "start": 36.48,
+  "end": 36.58
+ },
+ {
+  "word": "did",
+  "start": 36.62,
+  "end": 36.78
+ },
+ {
+  "word": "right?",
+  "start": 36.84,
+  "end": 37.12
+ },
+ {
+  "word": "Because",
+  "start": 37.74,
+  "end": 38.06
+ },
+ {
+  "word": "God",
+  "start": 38.12,
+  "end": 38.38
+ },
+ {
+  "word": "takes",
+  "start": 38.44,
+  "end": 38.74
+ },
+ {
+  "word": "no",
+  "start": 38.84,
+  "end": 38.98
+ },
+ {
+  "word": "pleasure",
+  "start": 39.12,
+  "end": 39.56
+ },
+ {
+  "word": "in",
+  "start": 39.62,
+  "end": 39.68
+ },
+ {
+  "word": "the",
+  "start": 39.72,
+  "end": 39.84
+ },
+ {
+  "word": "death",
+  "start": 39.88,
+  "end": 40.12
+ },
+ {
+  "word": "of",
+  "start": 40.2,
+  "end": 40.26
+ },
+ {
+  "word": "the",
+  "start": 40.3,
+  "end": 40.38
+ },
+ {
+  "word": "wicked.",
+  "start": 40.42,
+  "end": 40.78
+ },
+ {
+  "word": "He",
+  "start": 41.04,
+  "end": 41.18
+ },
+ {
+  "word": "wants",
+  "start": 41.26,
+  "end": 41.5
+ },
+ {
+  "word": "them",
+  "start": 41.56,
+  "end": 41.68
+ },
+ {
+  "word": "to",
+  "start": 41.74,
+  "end": 41.84
+ },
+ {
+  "word": "turn",
+  "start": 41.9,
+  "end": 42.16
+ },
+ {
+  "word": "back.",
+  "start": 42.24,
+  "end": 42.58
+ },
+ {
+  "word": "It",
+  "start": 42.84,
+  "end": 42.9
+ },
+ {
+  "word": "can",
+  "start": 42.96,
+  "end": 43.08
+ },
+ {
+  "word": "be",
+  "start": 43.12,
+  "end": 43.24
+ },
+ {
+  "word": "right.",
+  "start": 43.32,
+  "end": 43.64
+ },
+ {
+  "word": "It's",
+  "start": 44.28,
+  "end": 44.46
+ },
+ {
+  "word": "never",
+  "start": 44.54,
+  "end": 44.82
+ },
+ {
+  "word": "clean.",
+  "start": 44.9,
+  "end": 45.28
+ },
+ {
+  "word": "In",
+  "start": 45.54,
+  "end": 45.6
+ },
+ {
+  "word": "the",
+  "start": 45.64,
+  "end": 45.72
+ },
+ {
+  "word": "garden,",
+  "start": 45.76,
+  "end": 46.14
+ },
+ {
+  "word": "Jesus",
+  "start": 46.4,
+  "end": 46.78
+ },
+ {
+  "word": "didn't",
+  "start": 46.84,
+  "end": 47.08
+ },
+ {
+  "word": "just",
+  "start": 47.16,
+  "end": 47.36
+ },
+ {
+  "word": "stop",
+  "start": 47.46,
+  "end": 47.74
+ },
+ {
+  "word": "Peter.",
+  "start": 47.8,
+  "end": 48.16
+ },
+ {
+  "word": "The",
+  "start": 48.42,
+  "end": 48.52
+ },
+ {
+  "word": "last",
+  "start": 48.6,
+  "end": 48.9
+ },
+ {
+  "word": "person",
+  "start": 48.96,
+  "end": 49.28
+ },
+ {
+  "word": "he",
+  "start": 49.34,
+  "end": 49.46
+ },
+ {
+  "word": "healed",
+  "start": 49.54,
+  "end": 49.88
+ },
+ {
+  "word": "before",
+  "start": 49.92,
+  "end": 50.24
+ },
+ {
+  "word": "the",
+  "start": 50.28,
+  "end": 50.36
+ },
+ {
+  "word": "cross",
+  "start": 50.42,
+  "end": 50.84
+ },
+ {
+  "word": "was",
+  "start": 51.1,
+  "end": 51.2
+ },
+ {
+  "word": "the",
+  "start": 51.24,
+  "end": 51.32
+ },
+ {
+  "word": "man",
+  "start": 51.4,
+  "end": 51.64
+ },
+ {
+  "word": "whose",
+  "start": 51.7,
+  "end": 51.96
+ },
+ {
+  "word": "ear",
+  "start": 52.06,
+  "end": 52.32
+ },
+ {
+  "word": "Peter",
+  "start": 52.38,
+  "end": 52.6
+ },
+ {
+  "word": "cut",
+  "start": 52.7,
+  "end": 52.86
+ },
+ {
+  "word": "off.",
+  "start": 52.96,
+  "end": 53.24
+ }
+]

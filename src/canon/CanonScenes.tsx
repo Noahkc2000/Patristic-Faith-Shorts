@@ -374,7 +374,7 @@ const RomeRoom: React.FC<{t: number; dawn?: number}> = ({t, dawn = 0}) => {
    must never dip through the table). Draw order: room → <Person layer="body"> → <DeskTop> → paper/props → <Person layer="arms">. */
 const DESK_BACK = 1428;
 const DESK_FRONT = 1548;
-const DeskTop: React.FC = () => (
+export const DeskTop: React.FC = () => (
   <g>
     <path d={`M -120 ${DESK_BACK} L 1200 ${DESK_BACK} L 1220 ${DESK_FRONT} L -140 ${DESK_FRONT} Z`} fill="#6A4A2A" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
     <TexPath d={`M -120 ${DESK_BACK} L 1200 ${DESK_BACK} L 1220 ${DESK_FRONT} L -140 ${DESK_FRONT} Z`} name="wood" s={0.5} blend="multiply" o={0.6} />
@@ -385,7 +385,7 @@ const DeskTop: React.FC = () => (
   </g>
 );
 /** A sheet lying on the desk, under the writer's hands; `prog` = how much of the last line is written. */
-const DeskPaper: React.FC<{cx: number; prog?: number}> = ({cx, prog = 1}) => (
+export const DeskPaper: React.FC<{cx: number; prog?: number}> = ({cx, prog = 1}) => (
   <g>
     <path d={`M ${cx - 175} ${DESK_FRONT - 22} L ${cx + 195} ${DESK_FRONT - 22} L ${cx + 180} ${DESK_BACK + 22} L ${cx - 165} ${DESK_BACK + 22} Z`} fill="#1B1208" opacity={0.18} transform="translate(6 5)" />
     <path d={`M ${cx - 175} ${DESK_FRONT - 22} L ${cx + 195} ${DESK_FRONT - 22} L ${cx + 180} ${DESK_BACK + 22} L ${cx - 165} ${DESK_BACK + 22} Z`} fill="#F2E6C8" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
@@ -397,7 +397,7 @@ const DeskPaper: React.FC<{cx: number; prog?: number}> = ({cx, prog = 1}) => (
   </g>
 );
 /** Hand targets (rig units) for writing at the desk: forearms lie on the desk, elbows out and down, hands on the sheet. */
-const deskHands = (wr: number): {l: [number, number]; r: [number, number]} => ({l: [-75, -290], r: [70 + wr, -288]});
+export const deskHands = (wr: number): {l: [number, number]; r: [number, number]} => ({l: [-75, -290], r: [70 + wr, -288]});
 
 export const S8: React.FC<ShotProps> = ({t, T}) => {
   const writing = t < T.justin + 0.15 || t > T.described ? Math.sin(t * 19) * 7 : 0;

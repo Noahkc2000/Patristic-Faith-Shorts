@@ -477,3 +477,16 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   as "never fight" against the message. v2: two voices besides Scripture, the owner's point (protect the innocent = love,
   John 15:13; Ambrose, On Duties 1.27.129 for the pinned comment), and the payoff proves "killing is never clean".
   Also: keep plan messages to the owner short and plain — a dense plan is itself unclear.
+
+## 2026-12-08 — War video v1 build (self-QA, no-pause build)
+- `tlW.at(phrase)` / `tlW.end(phrase)` return the FIRST match: a phrase said twice ("cut off", "right", "ear") needs an `after`
+  time, or the composition length / shot starts are wrong (v1 first came out 38 frames long). Check `T.end` against the VO length.
+- A hand that must touch a body part (Christ's hand on the ear) is placed from the TARGET's rig position, then checked in a
+  full-size crop: the wrist is the IK target, so the palm lands ~60–90 px past it along the forearm. Adjust until the PALM
+  covers the part (the first two tries covered the eye, then looked like a wave).
+- Verse/place labels go ABOVE the caption band (y ≈ 300–360) when faces fill the middle of a close-up; the 800–890 band sits
+  on heads in tight shots.
+- When a close-up camera is already at its clamp (max centre y = 1920 − 960/z), lower the CHARACTER (ground y), not the camera,
+  to get the face out from under the captions.
+- qa_lipsync only recognises `viseme={lip(...)}`; a custom lip function (christLip) reads as "no moving mouths" — check that
+  shot in a still instead.
