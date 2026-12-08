@@ -661,7 +661,10 @@
   }
  },
  "_files": {
+  "crown": "crown.png",
   "hook_a": "hook_a.png",
+  "hook_b": "hook_b.png",
+  "leafy": "leafy.png",
   "olives14": "olives14.png",
   "olives14_bg": "olives14_bg.png"
  }
