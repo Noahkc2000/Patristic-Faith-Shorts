@@ -129,7 +129,7 @@ def bark_mat(name, tex, tint=None, tint_amt=0.0, scale=1.5, paint=None, paint_am
 # ───────────────────────── trees ─────────────────────────
 TREES = {
     #            trunk h   splits  depth  len0  rad0   spread  up    droop  leafSize  leavesPerTip  cards
-    'fig':     dict(trunk=0.18, stemUp=0.5, stems=(4, 5), depth=4, len0=1.5, rad0=0.15, spread=55, up=0.06, droop=0.04, leaf=0.23, per=34, cards='fig', lspread=0.26, lwidth=1.0),
+    'fig':     dict(trunk=0.18, stemUp=0.5, stems=(4, 5), depth=4, len0=1.5, rad0=0.15, spread=55, up=0.06, droop=0.04, leaf=0.26, per=2.3, cards='fig', lspread=0.26, lwidth=1.0, attach=True),   # per = leaves per NODE (attached, 2026-12-08)
     'olive':   dict(trunk=0.75, stemUp=0.15, stems=(3, 5), depth=4, len0=1.7, rad0=0.24, spread=62, up=0.14, droop=0.1, leaf=0.1, per=110, cards='olive', lspread=0.2, lwidth=0.42),
     'carob':   dict(trunk=1.5, stems=(3, 4), depth=4, len0=2.0, rad0=0.22, spread=52, up=0.15, droop=0.06, leaf=0.11, per=18, cards='olive'),
 }
@@ -211,6 +211,31 @@ def tree(kind, loc, seed, scale=1.0, state='leaf', wither=0.0, fall=0.0, roots=0
         L = (0.35 + 0.9 * roots) * rng.uniform(0.7, 1.2)
         pts = [loc + V(0, 0, 0.25), loc + d * 0.18 + V(0, 0, 0.05 + 0.08 * roots), loc + d * (0.18 + L * 0.5) + V(0, 0, 0.02 + 0.06 * roots), loc + d * (0.18 + L) + V(0, 0, -0.05)]
         _spline(cu, pts, [P['rad0'] * 0.9, P['rad0'] * 0.55, P['rad0'] * 0.32, 0.01])
+    # FIG (owner, 2026-12-08: "floating leaves off the tree … looks unrealistic"): real fig leaves grow ALTERNATELY along
+    # short green shoots at the twig ends, each on its own 5–10 cm stalk — never in a cloud around the twig. So every twig
+    # end gets 2–3 short leafy shoots (drawn as real curves), and leaves() attaches each blade to a NODE on one of them by a
+    # petiole. Its own rng: the branches above stay exactly the same tree (same seed, same shape in every shot).
+    leaf_at = tips
+    if kind == 'fig':
+        srng = random.Random(f'{kind}{seed}spurs')
+        leaf_at = []
+        for (p, d, r) in tips:
+            for _s in range(srng.randint(3, 4)):
+                az = srng.uniform(0, 2 * math.pi)
+                ax = d.orthogonal().normalized()
+                q = mathutils.Quaternion(d, az) @ mathutils.Quaternion(ax, math.radians(srng.uniform(18, 55)))
+                sd = ((q @ d) + Vector((0, 0, 0.3))).normalized()
+                L = srng.uniform(0.2, 0.4)
+                npt = 4
+                cur = p.copy()
+                pts, rr = [cur.copy()], [max(0.006, r * 0.8)]
+                for i in range(1, npt + 1):
+                    sd = (sd + Vector((srng.gauss(0, 0.12), srng.gauss(0, 0.12), srng.gauss(0, 0.1) + 0.04))).normalized()
+                    cur = cur + sd * (L / npt)
+                    pts.append(cur.copy())
+                    rr.append(max(0.004, rr[0] * (1 - 0.5 * i / npt)))
+                    leaf_at.append((cur.copy(), sd.copy(), rr[-1]))
+                _spline(cu, pts, rr)
     br = bpy.data.objects.new(f'{name or kind}_branches', cu)
     kit.COL.objects.link(br)
     if mats and 'bark' in mats:
@@ -222,7 +247,7 @@ def tree(kind, loc, seed, scale=1.0, state='leaf', wither=0.0, fall=0.0, roots=0
     br.location = loc
     lv = None
     if state != 'dead' or leaf_mult > 0:
-        lv = leaves(kind, tips, rng, state, wither, fall, mats, name or kind, loc, scale, leaf_mult if state != 'dead' else 0.05 * leaf_mult)
+        lv = leaves(kind, leaf_at, rng, state, wither, fall, mats, name or kind, loc, scale, leaf_mult if state != 'dead' else 0.05 * leaf_mult)
     return br, lv, tips
 
 
@@ -238,13 +263,32 @@ def leaves(kind, tips, rng, state, wither, fall, mats, name, loc, scale, mult):
             if rng.random() < fall:
                 continue
             s = P['leaf'] * rng.uniform(0.75, 1.25) * (0.85 if state == 'dead' else 1.0)
-            spread = P.get('lspread', 0.25)
-            c = p - loc + Vector((rng.gauss(0, spread), rng.gauss(0, spread), rng.gauss(0, spread * 0.7)))
-            c = c * 1.0
-            # orientation: face up/out toward the light, tilted; wither droops the blade down along the stalk
-            up = (Vector((rng.gauss(0, 0.5), rng.gauss(0, 0.5), 1.0)) + (c.normalized() * 0.6 if c.length > 0 else Vector())).normalized()
             droop = wither * 1.1 + (0.9 if state == 'dead' else 0)
-            fwd = (Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 0.3))) ).normalized()
+            if P.get('attach'):
+                # the blade hangs from a node of its shoot on a petiole: out from the shoot at 45–75°, around it at random
+                az = rng.uniform(0, 2 * math.pi)
+                ax = d.orthogonal().normalized()
+                out = (mathutils.Quaternion(d, az) @ mathutils.Quaternion(ax, math.radians(rng.uniform(45, 75))) @ d).normalized()
+                pet = rng.uniform(0.05, 0.09)
+                node = p - loc
+                c = node + out * pet
+                # petiole: a thin green strip from the node into the blade's base (uv on the card's opaque midrib)
+                side0 = out.cross(Vector((0, 0, 1)))
+                side0 = (side0.normalized() if side0.length > 1e-4 else Vector((1, 0, 0))) * 0.004
+                pv = [bm.verts.new(node - side0), bm.verts.new(node + side0), bm.verts.new(c + side0 + out * 0.01), bm.verts.new(c - side0 + out * 0.01)]
+                pf = bm.faces.new(pv)
+                pf.material_index = rng.randrange(nvar)
+                for lp, uv in zip(pf.loops, [(0.49, 0.30), (0.51, 0.30), (0.51, 0.42), (0.49, 0.42)]):
+                    lp[uvl].uv = uv
+                # blade: faces the sky and a little outward, tip held out from the shoot and sagging slightly
+                up = (Vector((0, 0, 1.0)) + out * 0.45 + Vector((rng.gauss(0, 0.22), rng.gauss(0, 0.22), 0))).normalized()
+                fwd = (out + Vector((0, 0, -0.25))).normalized()
+            else:
+                spread = P.get('lspread', 0.25)
+                c = p - loc + Vector((rng.gauss(0, spread), rng.gauss(0, spread), rng.gauss(0, spread * 0.7)))
+                # orientation: face up/out toward the light, tilted; wither droops the blade down along the stalk
+                up = (Vector((rng.gauss(0, 0.5), rng.gauss(0, 0.5), 1.0)) + (c.normalized() * 0.6 if c.length > 0 else Vector())).normalized()
+                fwd = (Vector((rng.gauss(0, 1), rng.gauss(0, 1), rng.gauss(0, 0.3))) ).normalized()
             fwd = (fwd - up * fwd.dot(up)).normalized()
             fwd = (fwd * math.cos(droop) - up * math.sin(droop) * 0.9).normalized()
             side = fwd.cross(up).normalized()

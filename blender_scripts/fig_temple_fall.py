@@ -93,7 +93,7 @@ def build(preview=False):
     sc = kit.SC
     zt = fl.TZ
     C, T, (fx, fy), corridor = fpl.olives14_view(land)
-    cam = fk.camera('CAM_olives14', C, T, lens=85, fstop=4.0, focus=T)
+    cam = fpl.olives14_camera(C, zt)      # v3: the same 1.75× crop as the plate
     # EXACTLY what stands in front in the olives14 plate (the dead fig at the left edge, the grass, stones, olives) so the
     # falling blocks are hidden behind them (holdouts) — same seed and placement as fig_plates_land.plate_olives14
     fk.tree('fig', (fx, fy, fpl.ground_of(land, fx, fy)[0]), fpl.TREE_SEED, scale=1.15, state='dead', roots=0.7,

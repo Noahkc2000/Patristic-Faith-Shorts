@@ -119,7 +119,7 @@ export const S1: React.FC<ShotProps> = ({t, T}) => {
         <Christ t={t} x={c.x} y={c.y} s={c.s} pose="reach" flip turn={0.6} lookX={0.9} lookY={-0.7} pitch={-0.35}
           acting={[[-1, 'calm'], [T.killed, 'conviction'], [T.fruit1, 'humility']]} />
       </Art>
-      <Grade sat={1.08} con={1.06} vig={0.3} />
+      <Grade sat={1.1} con={1.12} vig={0.36} />   {/* v3: a crisper first frame (feed thumbnail, retention R2) */}
     </Stage>
   );
 };
@@ -159,6 +159,52 @@ export const S2: React.FC<ShotProps> = ({t, T}) => {
    The camera tracks the walkers: near grass streams past FASTER than the frame, the far hills barely move (depth ∝ 1/distance
    — the "grass past a car window" physics). Walk = planted feet at 1.3 m/s; the figures move exactly at that speed. */
 const ROAD_DEPTH = [1.8, 1.0, 0.5, 0.12];      // near layer 1.8 (not 2.0): at the end of the 330 px track a 2.0 layer showed its right edge
+/** SPRING SUN (owner 2026-12-08: "a bit of sun or sunlight on the left to give it that spring feel"): screen-space, added as
+ *  LIGHT (screen blend) — a warm morning sun just off the left edge, soft rays fanning across the road and the walkers, a warm
+ *  wash fading out by mid-frame, and pollen glinting in the beams. Brightness only (screen) → skin hues stay put. */
+const SpringSun: React.FC<{t: number; on: number}> = ({t, on}) => {
+  if (on <= 0.01) return null;
+  const sx = -70, sy = 720;
+  return (
+    <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0, mixBlendMode: 'screen', opacity: on}}>
+      <defs>
+        <radialGradient id="ssSun" cx={sx} cy={sy} r={900} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFF4CF" stopOpacity={0.95} />
+          <stop offset="0.18" stopColor="#FFE3A0" stopOpacity={0.55} />
+          <stop offset="0.5" stopColor="#F7C978" stopOpacity={0.16} />
+          <stop offset="1" stopColor="#F7C978" stopOpacity={0} />
+        </radialGradient>
+        <radialGradient id="ssRay" cx={sx} cy={sy} r={1500} gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#FFEAB4" stopOpacity={0.5} />
+          <stop offset="0.55" stopColor="#FFDC96" stopOpacity={0.16} />
+          <stop offset="1" stopColor="#FFDC96" stopOpacity={0} />
+        </radialGradient>
+        <linearGradient id="ssWash" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#FFD58E" stopOpacity={0.2} />
+          <stop offset="0.55" stopColor="#FFD58E" stopOpacity={0} />
+        </linearGradient>
+        <filter id="ssBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={16} /></filter>
+      </defs>
+      <rect width={1080} height={1920} fill="url(#ssWash)" />
+      <g filter="url(#ssBlur)">
+        {Array.from({length: 7}).map((_, i) => {
+          const a = ((4 + i * 8.5 + 1.6 * Math.sin(t * 0.35 + i * 1.9)) * Math.PI) / 180;
+          const w = ((1.6 + 2.4 * rand(`ssw${i}`)) * Math.PI) / 180, L = 1500;
+          const op = 0.45 + 0.4 * (0.5 + 0.5 * Math.sin(t * 0.6 + i * 2.3));
+          return <path key={i} opacity={op} fill="url(#ssRay)" d={`M ${sx} ${sy} L ${sx + Math.cos(a - w) * L} ${sy + Math.sin(a - w) * L} L ${sx + Math.cos(a + w) * L} ${sy + Math.sin(a + w) * L} Z`} />;
+        })}
+      </g>
+      <rect width={1080} height={1920} fill="url(#ssSun)" />
+      {Array.from({length: 26}).map((_, i) => {
+        const x = ((rand(`ssp${i}`) * 620 + t * (14 + 10 * rand(`ssv${i}`))) % 640);
+        const y = 560 + rand(`ssy${i}`) * 900 + 18 * Math.sin(t * 0.8 + i);
+        const tw = 0.4 + 0.6 * (0.5 + 0.5 * Math.sin(t * 2.2 + i * 1.3));
+        return <circle key={`p${i}`} cx={x} cy={y} r={1.6 + 2.2 * rand(`ssr${i}`)} fill="#FFF2C8" opacity={tw * (1 - x / 700) * 0.8} />;
+      })}
+    </svg>
+  );
+};
+
 export const S3: React.FC<ShotProps> = ({t, T}) => {
   const A = anchors.road ?? {};
   const roadY = (x: number) => {
@@ -185,6 +231,7 @@ export const S3: React.FC<ShotProps> = ({t, T}) => {
         {(() => { const x = lead(t) + 20, y = roadY(x) + 6; return <Christ t={t} x={x} y={y} s={groundScale('road', y, 1.78)} walking walkSpeed={speed} turn={0.4} lookX={0.7} lookY={-0.25} acting={[[-1, 'calm']]} />; })()}
       </Art>
       <Plate src="road_L0" depth={ROAD_DEPTH[0]} w={1440} x={-180} />
+      <SpringSun t={t} on={eio(p01(t, T.spring - 0.15, T.spring + 0.6))} />
       <Grade sat={1.1} con={1.05} vig={0.26} />
       <Screen><Label x={470} y={360} text="SPRING · PASSOVER WEEK" t={t} at={T.spring} until={T.those} size={44} col="#F2D27A" /></Screen>
     </Stage>

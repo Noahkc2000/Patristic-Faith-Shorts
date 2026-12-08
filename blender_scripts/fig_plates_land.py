@@ -514,6 +514,17 @@ def olives14_view(land):
     return C, T, (fx, fy), corridor
 
 
+def olives14_camera(C, zt):
+    """S14 camera, shared with fig_temple_fall.py. v3 (owner review 2026-12-08: the falling Temple was only a quarter of the
+    frame wide): the SAME spot and 85 mm lens, aimed at the middle of the sanctuary front, with a 1.75× sensor CROP — the
+    picture is a centre crop of the 85 mm view (same perspective, nothing faked), so the Temple fills ~45 % of the width and
+    sits between the captions (y ≈ 480–660) and the year counter (y ≈ 1400)."""
+    aim = (fl.TX, fl.TY + 8, zt + 31)
+    cam = fk.camera('CAM_olives14', C, aim, lens=85, fstop=4.0, focus=aim)
+    cam.data.sensor_width = cam.data.sensor_height = 36 / 1.75
+    return cam
+
+
 def plate_olives14(preview):
     # 85 mm makes the sanctuary ~1/3 of the frame wide: the detailed Temple, not the far stand-in (flat yellow panels)
     land = setup('industrial_sunset_02_puresky_4k.hdr', 200.0, 0.8, haze=('#B88A64', 2600.0, 0.6), grassy=0.9, temple='near')
@@ -521,7 +532,7 @@ def plate_olives14(preview):
     C, T, (fx, fy), corridor = olives14_view(land)
     fk.tree('fig', (fx, fy, ground_of(land, fx, fy)[0]), TREE_SEED, scale=1.15, state='dead', roots=0.7, mats=fk.tree_mats('dead_fig'), name='fig_dead14')
     dress(land, 9, grass=0.9, flowers=0.5, road=False, keep_clear=corridor)
-    cam = fk.camera('CAM_olives14', C, T, lens=85, fstop=4.0, focus=T)
+    cam = olives14_camera(C, zt)
     done('olives14', cam, {'temple': (fl.TX, fl.TY + 10, zt), 'sanctuary_top': (fl.TX, fl.TY + 8, zt + 58), 'porch': (fl.TX, fl.TY, zt + 30)}, 96, preview)
     if not preview:
         # the same view WITHOUT the sanctuary: the collapse sequence (fig_temple_fall.py) is laid over it
