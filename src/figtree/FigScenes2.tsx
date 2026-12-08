@@ -458,7 +458,7 @@ export const S10: React.FC<ShotProps> = ({t, T}) => {
 };
 export const S11: React.FC<ShotProps> = ({t, T}) => {
   const h8a = eio(p01(t, T.nofigs - 0.05, T.figTree + 0.45)), h8b = eio(p01(t, T.even - 0.05, T.withered + 0.5));
-  const keys: CamKey[] = [{t: T.jer2, x: 534, y: 892, z: 1.28}, {t: T.nofigs, x: 560, y: 1060, z: 1.3, ease: 'cubic'}, {t: T.withered + 0.3, x: 570, y: 1110, z: 1.4, ease: 'sine'}, {t: T.and3, x: 572, y: 1114, z: 1.42, ease: 'sine'}];
+  const keys: CamKey[] = [{t: T.jer2, x: 534, y: 892, z: 1.28}, {t: T.nofigs, x: 560, y: 1060, z: 1.3, ease: 'cubic'}, {t: T.even - 0.1, x: 564, y: 1080, z: 1.33, ease: 'sine'}, {t: T.even + 0.38, x: 700, y: 1290, z: 1.5, ease: 'expo'}, {t: T.and3, x: 706, y: 1300, z: 1.54, ease: 'sine'}];
   return (
     <Stage t={t} keys={keys}>
       <Plate src="desk2" />
