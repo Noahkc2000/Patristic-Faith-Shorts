@@ -469,3 +469,79 @@ Top 3 of these: **104 the armor**, **102 seventy-seven**, **101 "but some doubte
 Check before scripting: 100 quote Tacitus, *Annals* 15.44 from a published translation · 107 the fragment is P52 (John Rylands
 Library); its date is debated, say "usually dated to the 100s" · 108 the scholar is Origen (*On Prayer*) · 104 "looking at the
 guard" is a fair guess, say "may have".
+
+---------------------------------------------------------------------------------------------------------------------------
+# 20 SIMPLE IDEAS — ideas 111–130 (made 2026-12-08; owner: "intriguing but with less nuance and easier to understand")
+
+Well-known stories, ONE plain surprise each, no Greek, no scholar debates, one or two verses. All Shorts, 30–55 s.
+RULE FOR THIS KIND (owner, 2026-12-08): a viewer who has never opened a Bible must follow it first time — a story they may
+already half-know, one surprising fact that is right there in the text, and one sentence on why it matters.
+
+## A. Stories of Jesus
+**111. Jesus' first miracle was at a party — and He made far too much.** — Six stone jars, about 120–180 gallons of the best
+wine, after the host had run out (John 2:6–10). His first sign was not a healing; it was saving a family from embarrassment.
+Picture: a village wedding, empty cups, servants pouring water that turns deep red.
+**112. Jesus slept through the storm.** — Experienced fishermen thought they were dying; He was asleep on a cushion (Mark
+4:38). He wakes, speaks, and the sea is flat — and then they are more afraid of Him than of the storm (4:41). Picture: a boat
+pitching in big waves, one calm sleeping figure, then glass-still water.
+**113. Peter walked on water too.** — People remember that he sank. But he is the only one who got out of the boat (Matthew
+14:29). He sank when he looked at the wind, and the hand reached him "immediately" (14:31). Picture: one foot stepping over
+the side; eyes drifting to the waves; a hand catching a wrist.
+**114. A boy's lunch fed five thousand — and there were twelve baskets left.** — Five small loaves and two fish (John 6:9).
+Twelve baskets of leftovers: one for each disciple who had said it couldn't be done (6:13). Picture: a small hand offering a
+lunch; bread passing down endless rows; twelve men each holding a full basket.
+**115. Jesus washed Judas' feet too.** — He already knew who would betray Him (John 13:11), and knelt in front of him anyway
+(13:5). "Love your enemies" was not a speech; He did it with a towel. Picture: a basin, a towel, feet in lamplight; the camera
+lifts to show whose they are.
+
+## B. Old Testament heroes
+**116. David wasn't even invited to the lineup.** — The prophet came to choose a king from Jesse's sons; seven stood there and
+the youngest was left with the sheep (1 Samuel 16:10–11). "People look at the outside; the LORD looks at the heart" (16:7).
+Picture: seven tall brothers in a row, an empty space at the end; a boy called in from the field.
+**117. Gideon's army was too BIG.** — 32,000 men against a huge enemy, and God says it's too many. Down to 10,000, then to 300
+(Judges 7:2–7), armed with torches, jars and trumpets — so no one could say they did it themselves. Picture: a counter falling
+32,000 → 10,000 → 300; jars smashing, torches blazing on a dark hillside.
+**118. Moses gave God five excuses.** — Who am I? Who are You? They won't believe me. I can't speak well. Please send someone
+else (Exodus 3:11–4:13). God answered each one, and used him anyway. Picture: the burning bush; five excuses appearing as
+labels and burning away one by one.
+**119. "But even if He does not."** — Three young men facing the furnace say God can save them — "but even if He does not, we
+will not bow" (Daniel 3:17–18). Then the king counts four men walking in the fire (3:25). Picture: three standing while a
+crowd bows; inside the flames, four silhouettes.
+**120. Abraham waited twenty-five years.** — Promised a son at 75 (Genesis 12:4). The child came when he was 100 (21:5). In
+between he doubted, laughed and tried to fix it himself — and the Bible still calls him the father of faith. Picture: an old
+man counting stars, the night sky turning year after year; then a baby's laugh.
+
+## C. People who met Jesus
+**121. Ten were healed. One came back.** — Ten men with leprosy all cried out and all were cured. One returned to say thank
+you — and he was the foreigner (Luke 17:15–18). "Where are the other nine?" Picture: ten figures running off down a road; one
+stops, turns, and runs back.
+**122. Zacchaeus climbed a tree to see Jesus. Jesus invited Himself to dinner.** — The most hated man in town, a tax
+collector, hiding in the branches. Jesus stops, looks up and calls him by name (Luke 19:5). By evening he is giving half of
+everything away. Picture: a short man up a tree above a crowd; every head turning as Jesus looks up.
+**123. Four friends tore open a roof.** — They couldn't get their paralysed friend through the crowd, so they dug through the
+ceiling and lowered him down. Jesus "saw THEIR faith" (Mark 2:4–5). Sometimes someone else carries you. Picture: dust falling
+into a packed room; a mat lowered on ropes; four faces looking down through the hole.
+**124. The widow gave two tiny coins — and Jesus said she gave the most.** — Rich people poured in large sums. She dropped in
+two of the smallest coins there were: everything she had (Mark 12:41–44). God counts what it costs you, not the amount.
+Picture: heavy bags clanging into the chest; two small coins dropping; Jesus watching from across the court.
+**125. They walked seven miles with Jesus and didn't know it was Him.** — Two sad followers leaving Jerusalem on Easter
+afternoon. He walks with them, explains everything, and they recognise Him only when He breaks the bread (Luke 24:13–31).
+Then they run the seven miles back in the dark. Picture: three figures on a road at sunset; bread breaking; two empty seats.
+
+## D. Details most people miss
+**126. The Bible never says there were three wise men.** — It says three GIFTS (Matthew 2:11). It never calls them kings, and
+they find the child in a house, not the stable. Picture: the Christmas-card scene, with the wrong details quietly fading out.
+**127. Joseph never says a single word in the Bible.** — The man who raised Jesus has no recorded line. Four times he is told
+what to do, and each time he simply gets up and does it (Matthew 1:24; 2:14, 21, 22). Picture: a carpenter waking in the
+night, packing a donkey, lifting a child — no words on screen.
+**128. The Good Samaritan's hero was the enemy.** — A priest and a temple worker walk past. The one who stops is from the
+people Jesus' listeners despised (Luke 10:33). He was asked "Who is my neighbour?" and answered a different question: who
+ACTED like one? Picture: a lonely road; two pairs of feet passing by; a third pair stopping.
+**129. God's name never appears in the book of Esther.** — Not once. Yet a queen is in the right place, a king can't sleep on
+the right night, and a whole people is saved. "Who knows whether you have come … for such a time as this?" (Esther 4:14).
+Picture: a Persian palace at night; a sleepless king; a scroll opened to exactly the right page.
+**130. Jesus' family tree includes people most families would hide.** — Matthew's list names a foreigner, a woman with a
+scandalous past, and a king's worst sin (Matthew 1:3–6). He put them on page one. Picture: a family tree of portraits; four
+frames a hand tries to turn to the wall, turned back to face us.
+
+Top 3 of these: **127 Joseph never speaks**, **115 He washed Judas' feet**, **119 "but even if He does not"**.

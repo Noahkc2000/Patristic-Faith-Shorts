@@ -555,3 +555,9 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   graffito), not saved for a clever workaround later.
 - The owner's format tag says `[SHORT: 45-60s]`; the channel's standing rule is 30–55 s chosen per idea. The tag is kept as an
   idea-stage label; /engage still does the length examination unless the owner changes the range.
+
+## 2026-12-08 — The owner prefers SIMPLE idea lists (ideas 91–130)
+- After the 40 detailed ideas the owner asked for "more general" ones, then confirmed: "intriguing but maybe with less nuance
+  and easier to understand or know." Default for future idea lists: a well-known story, ONE plain surprise that is right in
+  the text, one or two verses, no Greek/Hebrew words, no "scholars say" hedges, a loose picture idea. Keep a few deeper
+  ideas only if he asks. Length stays 30–55 s (he confirmed).
