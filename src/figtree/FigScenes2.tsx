@@ -280,6 +280,19 @@ export const S4: React.FC<ShotProps> = ({t, T}) => {
   );
 };
 
+/* =============================== S4b "The leaves were a promise." (v4) — hard cut back to the hook's tree in full leaf, a slow
+   push into the sunlit crown; the Temple sits small on the horizon to the right (the link is planted before it is said) =============================== */
+export const S4b: React.FC<ShotProps> = ({t, T}) => {
+  const keys: CamKey[] = [{t: T.leaves2 - 0.03, x: 600, y: 990, z: 1.3}, {t: T.promise + 0.12, x: 596, y: 930, z: 1.42, ease: 'expo'}, {t: T.this, x: 594, y: 922, z: 1.45, ease: 'sine'}];
+  return (
+    <Stage t={t} keys={keys}>
+      <Plate src="hook_a" />
+      <SpringSun t={t} on={0.85} />
+      <Grade sat={1.12} con={1.05} vig={0.26} />
+    </Stage>
+  );
+};
+
 /* =============================== S5a "This tree was all leaves…" (He looks up into the leaves) =============================== */
 export const S5a: React.FC<ShotProps> = ({t, T}) => {
   const c = personAt('leafy', 'christ', 1.78);
@@ -306,7 +319,7 @@ export const S5b: React.FC<ShotProps> = ({t, T}) => {
   );
 };
 
-/* =============================== S6 THE SPLIT: "Then Mark does something strange. He cuts the story in half." =============================== */
+/* =============================== S6 THE SPLIT: "Then Mark cuts the story in half." =============================== */
 const TreePanel: React.FC<{t: number}> = ({t}) => {
   const c = personAt('leafy', 'christ', 1.78);
   return (
@@ -361,7 +374,7 @@ export const S6: React.FC<ShotProps> = ({t, T}) => {
         <Panel x={cx + gap} y={top} k={K} x0={540} x1={1080}><TreePanel t={t} /></Panel>
         <Screen>
           {slash > 0 && slash < 1 && <path d={`M 540 ${top - 30} L 540 ${top - 30 + (1920 * K + 60) * slash}`} stroke="#FFE07A" strokeWidth={10} strokeLinecap="round" />}
-          <Label x={540} y={top + 1920 * K - 70} text="MARK 11" t={t} at={T.strange} until={T.cuts + 0.2} size={64} col="#F2D27A" />
+          <Label x={540} y={top + 1920 * K - 70} text="MARK 11" t={t} at={T.then + 0.1} until={T.half + 0.3} size={64} col="#F2D27A" />
           <Label x={cx - gap + PW / 4} y={top + 1920 * K - 80} text={'FIG TREE\n11:12–14'} t={t} at={T.half} size={38} col="#CFE3A0" />
           <Label x={cx + gap + (PW * 3) / 4} y={top + 1920 * K - 80} text={'FIG TREE\n11:20–21'} t={t} at={T.half + 0.1} size={38} col="#CFE3A0" />
           {grow > 0.8 && <Label x={540} y={top + 1920 * K - 80} text={'TEMPLE\n11:15–19'} t={t} at={T.half + 0.25} size={38} col="#F2D27A" />}
@@ -550,6 +563,24 @@ export const S8b: React.FC<ShotProps> = ({t, T}) => {
 
 /* =============================== S9 SPLIT SCREEN: "A tree full of leaves, with no fruit. A Temple full of people, with no prayer." =============================== */
 export const S9: React.FC<ShotProps> = ({t, T}) => {
+  // v4 "The tree was a warning.": the split closes onto the tree alone (crown at screen ≈ 540,773) … then a MATCH CUT on
+  // "warning" to the Temple's sanctuary in the SAME spot of the frame — the tree IS the Temple, shown, not explained
+  if (t >= T.tree2 - 0.03 && t < T.warning - 0.03) {
+    return (
+      <Stage t={t} keys={[{t: T.tree2 - 0.03, x: 540, y: 900, z: 1.2}, {t: T.warning, x: 540, y: 880, z: 1.28, ease: 'sine'}]}>
+        <Plate src="leafy" />
+        <Grade sat={1.08} con={1.05} vig={0.28} />
+      </Stage>
+    );
+  }
+  if (t >= T.warning - 0.03) {
+    return (
+      <Stage t={t} keys={[{t: T.warning - 0.03, x: 454, y: 946, z: 1.5}, {t: T.den2, x: 456, y: 936, z: 1.6, ease: 'sine'}]}>
+        <Plate src="courtwide" />
+        <Grade sat={0.9} con={1.08} vig={0.36} />
+      </Stage>
+    );
+  }
   const w = eio(p01(t, T.a2 - 0.12, T.a2 + 0.22));
   const zl = 1 + 0.05 * p01(t, T.a1, T.den2), zr = 1 + 0.06 * p01(t, T.a2, T.den2);
   const lw = lin(1080, 540, w);
@@ -620,7 +651,24 @@ const VersePage: React.FC<{t: number; pan: number; z: number; ox?: number; oy?: 
 };
 export const S10: React.FC<ShotProps> = ({t, T}) => {
   const h7 = eio(p01(t, T.den2 - 0.05, T.jeremiahs + 0.2));
-  const z = lin(1.0, 1.08, eio(p01(t, T.den2, T.jer2)));
+  // v4 "…to the Temple of his day: trust the building instead of God, and it will fall." → hard cut to Solomon's Temple STILL
+  // STANDING (the same plate that burns in S12, graded cold and grey, no fire yet), tight on the porch columns, punch on "fall"
+  if (t >= T.temple5 - 0.03) {
+    // porch view on "to the Temple of his day" → hard CUT-IN up the great bronze columns on "Trust the building" → punch on "fall"
+    const keys: CamKey[] = t < T.trust - 0.03
+      ? [{t: T.temple5 - 0.03, x: 760, y: 1240, z: 1.34, r: -1.5}, {t: T.trust, x: 758, y: 1225, z: 1.4, r: -1.5, ease: 'sine'}]
+      : [{t: T.trust - 0.03, x: 760, y: 1080, z: 1.52, r: -2}, {t: T.fall - 0.08, x: 758, y: 1068, z: 1.58, r: -2, ease: 'sine'},
+        {t: T.fall2 + 0.14, x: 756, y: 1058, z: 1.74, r: -3, ease: 'expo'}, {t: T.jer2, x: 755, y: 1056, z: 1.76, r: -3.1, ease: 'sine'}];
+    return (
+      <Stage t={t} keys={keys}>
+        <Plate src="solomon" style={{filter: 'saturate(0.28) brightness(0.78) contrast(1.08)'}} />
+        <AbsoluteFill style={{background: 'linear-gradient(rgba(40,52,72,0.35), rgba(20,24,32,0.15))', mixBlendMode: 'multiply'}} />
+        <Grade sat={0.9} con={1.06} vig={0.42} />
+        <Screen><Label x={470} y={360} text="JEREMIAH 7 · c. 600 BC" t={t} at={T.temple5} size={44} col="#F2D27A" /></Screen>
+      </Stage>
+    );
+  }
+  const z = lin(1.0, 1.08, eio(p01(t, T.den2, T.temple5)));
   return <VersePage t={t} pan={-40} z={z} oy={680} h7={h7} h8a={0} h8b={0} />;
 };
 export const S11: React.FC<ShotProps> = ({t, T}) => {
@@ -647,7 +695,7 @@ export const S11: React.FC<ShotProps> = ({t, T}) => {
 };
 
 
-/* =============================== S12 SMASH CUT: "And Jeremiah's Temple burned." (Solomon's Temple, 586 BC, 1 Kings 6–7) =============================== */
+/* =============================== S12 SMASH CUT: "And that Temple burned." (Solomon's Temple, 586 BC, 1 Kings 6–7) =============================== */
 export const S12: React.FC<ShotProps> = ({t, T}) => {
   const A = anchors.solomon ?? {};
   const keys: CamKey[] = [{t: T.and3, x: 540, y: 980, z: 1.12, r: 4}, {t: T.burned, x: 540, y: 960, z: 1.2, r: 5, ease: 'sine'}, {t: T.by, x: 540, y: 950, z: 1.24, r: 5.5, ease: 'sine'}];

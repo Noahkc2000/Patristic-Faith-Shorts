@@ -91,8 +91,8 @@ FIRE = bed('fire_crackle.wav', N)
 T = {k: at(p, a) for k, (p, a) in {
     'mark1': ('Mark admits', 0), 'but1': ('but it was', 0), 'full1': ('full leaf', 0), 'nothing': ('nothing to eat', 0), 'then': ('Then Mark', 0),
     'cuts': ('cuts', 0), 'half': ('half', 0), 'in': ('In the middle', 0), 'overturns': ('overturns', 0), 'my': ('My house', 0), 'a1': ('A tree full', 0),
-    'a2': ('a Temple full', 0), 'den2': ('Den of robbers', 31), 'jer2': ('Jeremiah also', 0), 'figTree': ('fig tree', 36), 'leaves3': ('leaves are', 0), 'even': ('even the leaves', 0),
-    'and3': ("And Jeremiah's", 0), 'burned': ('burned', 0), 'by': ('By morning', 0), 'within': ('Within', 0), 'fell': ('fell', 0),
+    'a2': ('a Temple full', 0), 'den2': ('Den of robbers', 31), 'jer2': ('He also', 0), 'temple5': ('to the temple of', 0), 'figTree': ('fig tree', 36), 'leaves3': ('leaves are', 0), 'even': ('even the leaves', 0),
+    'and3': ('And that temple', 0), 'burned': ('burned', 0), 'by': ('By morning', 0), 'within': ('Within', 0), 'fell': ('fell', 0),
     'not': ('not one', 0), 'one': ('one stone', 0), 'stone': ('stone', 46), 'left': ('left on', 0), 'another': ('another', 0)}.items()}
 
 
@@ -119,7 +119,7 @@ def space(kind, n, a=0):
 
 
 plan = [(0, 'spring'), (T['mark1'], 'study'), (T['but1'], 'spring'), (T['then'], 'study'), (T['in'], 'court'), (T['a1'], 'spring'), (T['a2'], 'split'),
-        (T['den2'], 'study'), (T['and3'], 'fire'), (T['by'], 'dawn'), (T['within'], 'farfire'), (T['not'], 'fire')]
+        (T['den2'], 'study'), (T['temple5'], 'dawn'), (T['jer2'], 'study'), (T['and3'], 'fire'), (T['by'], 'dawn'), (T['within'], 'farfire'), (T['not'], 'fire')]
 room = np.zeros(N)
 XF = int(0.4 * SR)
 for i, (t0, kind) in enumerate(plan):

@@ -16,14 +16,15 @@ export const SHOTS_FIG: Shot[] = [
   {s: T.mark1, C: S.S2, name: 'S2 insert: Mark 11:13 on a scroll, "not the season for figs" lights up'},
   {s: T.but1, C: S.S3, name: 'S3 EWS: spring road, the tree in full leaf, Christ + disciples walking'},
   {s: T.those, C: S.S4, name: 'S4 macro: early figs pop at the leaf bases'},
+  {s: T.leaves2, C: S.S4b, name: 'S4b v4: "The leaves were a promise" — the hook tree in full leaf, the Temple on the horizon'},
   {s: T.this, C: S.S5a, name: 'S5a MCU: He looks up into the leaves'},
   {s: T.nothing - 0.2, C: S.S5b, name: 'S5b POV up into the crown: nothing to eat'},
   {s: T.then, C: S.S6, name: 'S6 THE SPLIT: the tree story cut in half, the Temple slides in'},
   {s: T.in, C: S.S7, name: 'S7 the Temple tables overturned (anticipation, slow-mo, shake)'},
   {s: T.my, C: S.S8a, name: 'S8a low angle MCU: "My house shall be called a house of prayer"'},
   {s: T.but2, C: S.S8b, name: 'S8b MS: "but you have made it a den of robbers" (He points)'},
-  {s: T.a1, C: S.S9, name: 'S9 split screen: tree full of leaves | Temple full of people'},
-  {s: T.den2, C: S.S10, name: 'S10 Jeremiah 7:11 lights up'},
+  {s: T.a1, C: S.S9, name: 'S9 split screen: tree full of leaves | Temple full of people; v4: the tree alone → MATCH CUT to the Temple on "warning"'},
+  {s: T.den2, C: S.S10, name: 'S10 Jeremiah 7:11 lights up; v4: Solomon\'s Temple standing, cold (Jeremiah 7), punch on "fall"'},
   {s: T.jer2, C: S.S11, name: 'S11 Jeremiah 8:13: no figs, the leaves withered (a leaf browns)'},
   {s: T.and3, C: S.S12, name: 'S12 smash cut: the first Temple burns, 586 BC'},
   {s: T.by, C: S.S13, name: 'S13 grey dawn: the tree dead from the roots, Peter points'},
@@ -31,10 +32,10 @@ export const SHOTS_FIG: Shot[] = [
   {s: T.not, C: S.S15, name: 'S15 payoff: stones topple one per word, cut mid-fall (loop)'},
 ];
 const CAPTIONS = {
-  // emphasis beats: the hook word, the two "no"s of the parallel, and the payoff
-  maxWords: 3, maxChars: 12, emphasis: ['killed', 'fruit', 'prayer', 'stone'], emphasisAt: [T.killed, T.fruit2 + 0.26, T.prayer2, T.stone],
-  keep: ['Jesus killed', 'a tree', 'no fruit', 'fig season', 'full leaf', 'early figs', 'all leaves', 'nothing to eat', 'something strange', 'in half', 'In the middle',
-    'Temple tables', 'My house', 'house of prayer', 'den of robbers', 'no prayer', "Jeremiah's line", 'No figs', 'fig tree', 'are withered', "Jeremiah's Temple",
+  // emphasis beats: the hook word, the Temple's "no prayer", the warning, and the payoff
+  maxWords: 3, maxChars: 12, emphasis: ['killed', 'prayer', 'warning', 'stone'], emphasisAt: [T.killed, T.prayer2, T.warning, T.stone],
+  keep: ['Jesus killed', 'a tree', 'no fruit', 'fig season', 'full leaf', 'early figs', 'all leaves', 'a promise', 'nothing to eat', 'in half', 'In the middle',
+    'Temple tables', 'My house', 'house of prayer', 'den of robbers', 'no prayer', 'a warning', "Jeremiah's line", 'of his day', 'the building', 'instead of God', 'it will fall', 'He also wrote', 'No figs', 'fig tree', 'are withered', 'that Temple',
     'By morning', 'from the roots', 'Within 40 years', 'the Temple fell', 'not one stone', 'on another'],
   hide: [] as [string, string][],
 };

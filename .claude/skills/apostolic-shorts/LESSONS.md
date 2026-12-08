@@ -454,3 +454,10 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - (fig v3) Glides over a dark page don't count as visual changes (qa_retention R5) and a fade between two text blocks reads as a
   crossfade (H5): use hard cuts, and on a payoff line CUT to the thing the verse is about (Jeremiah 8:13 "leaves are withered"
   → the fig tree's own browning crown).
+- (fig v4, owner: "we don't get a reason why we see the Temple burnt or why the tree and Temple were destroyed") SAY THE WHY.
+  An implied parallel is not enough: state the link in one short line ("The tree was a warning.") and give the CAUSE of every
+  judgment/event the video shows ("Jeremiah warned his Temple: trust the building instead of God, and it will fall") before
+  showing it happen. Script check before recording: for every event on screen, can a first-time viewer say WHY it happened?
+  Pictures: a MATCH CUT (tree crown → Temple in the same spot of frame) shows the link; the building appears STANDING (cold
+  grade) when it is warned, then burns in the same plate. Fitting a longer VO under 55 s: tighten pauses to 0.24 s (keep ONE
+  dramatic pause) + up to ~3.5 % atempo (pitch kept), and scale the word timings by the same factor.
