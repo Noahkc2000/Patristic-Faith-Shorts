@@ -101,6 +101,11 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   docs/engagement_log.md), explain each choice, and get the owner's OK before any shot list or code. Honest hooks only;
 #   reverence rules still win.
 
+# ★★ CLARITY PASS — THE MESSAGE MUST LAND (owner, 2026-12-08: "make sense and are clearly understood by the audience … probably
+#   the most important because people need to get the message"): every Christian-channel script passes
+#   `.claude/skills/apostolic-shorts/references/CLARITY_PASS.md` before recording and again on the draft — one message said
+#   plainly, the WHY of every event shown, every parallel named, every name tagged, no skipped step. Clarity ranks with honesty
+#   and reverence, above engagement. Show the owner a "Clarity check" block with every script.
 # ★ HOOKS + RETENTION SCORECARD + FX KIT (2026-12-06, owner asked for proven retention and richer visuals):
 #   HOOKS: `.claude/skills/apostolic-shorts/references/HOOKS.md` (hook-stack timing, banned openers, 5 hook tests, frame-1
 #   recipes, worked hooks). Evidence with confidence levels: `docs/research/RETENTION_RESEARCH.md`. MEASURE every final with

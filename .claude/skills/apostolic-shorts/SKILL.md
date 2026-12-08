@@ -9,6 +9,11 @@ The owner is a beginner: explain in plain, simple sentences. CLAUDE.md (repo roo
 organised working method. If they conflict, the newest dated rule in CLAUDE.md wins. **One rule above all: every expression,
 gesture, angle and background choice must be justified by the script at that moment.**
 
+**★ THE MESSAGE MUST LAND (owner, 2026-12-08: "probably the most important because people need to get the message"):
+every script passes the CLARITY PASS (`references/CLARITY_PASS.md`) before the owner records and again on the draft — the one
+message said plainly, the WHY of every event, every parallel named, every name tagged, no skipped step in the chain. Clarity
+ranks with honesty and reverence, and above engagement: a gripping video that confuses has failed.**
+
 **NEW NORMAL (owner, 2026-12-05): read `docs/CHANNEL_DIRECTION.md` before any idea, script, title or thumbnail — the channel
 is for ALL Christians and never presents itself as Orthodox (wording table), Scripture on screen in every video, controversial and
 political questions answered from Scripture, and HIDDEN ENDINGS (payoff = last line, no wrap-up, no fade, unresolved score, loop).
@@ -58,6 +63,8 @@ Files in this skill (open them when the step needs them):
 ## 1. Workflow (in order)
 1. **Script** — follow `references/ENGAGEMENT_PLAYBOOK.md` §1–2 (brief, 3 hooks, scorecard) → length chosen per idea in 30–55 s (≈ 75–135 words; owner 2026-12-06) — was ~125–145 words, 45–62 s, credible,
    theologically precise, with sources. Owner approves.
+   Then the **CLARITY PASS** (`references/CLARITY_PASS.md`): answer its 8 stranger questions, fix every gap (usually one
+   short plain line), and show the owner the "Clarity check" block with the script. Re-check on the draft (captions only).
 2. **Voiceover** — ElevenLabs voice Marcus `C9fbwSpEaejywLWx722Z`, model eleven_v4 (owner pick 2026-12-05) (`voiceover/make_voiceover.py`), or the
    owner's upload. Check the uploaded audio is really this video's script (once it was the wrong video's VO).
 3. **Word timings** — `python3 tools/stt.py voice.mp3 src/data/<name>_words.json`. Then check speaking speed per sentence

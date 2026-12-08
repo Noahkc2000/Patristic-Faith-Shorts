@@ -97,6 +97,13 @@ Years as words ("twelve oh four"), respellings for hard names ("Hah-yuh So-fee-u
 Show the self-check with the script. A low item is fine if you explain why this script doesn't need it.
 
 ---------------------------------------------------------------------------------------------------------------------------
+### 2.6 CLARITY PASS — run it on every script (owner 2026-12-08: the most important check)
+Engagement gets the view; clarity delivers the message. After the self-check, run `CLARITY_PASS.md` (8 stranger questions:
+message said plainly, every why, every link named, every name tagged, the chain, the payoff understood, mute test, one
+takeaway). Lesson that created it: fig tree v3 showed a tree, a Temple and a burning Temple side by side but never said the
+tree was a warning or why the Temple burned; two short lines fixed it in v4 ("The tree was a warning." / "Jeremiah warned
+his Temple: trust the building instead of God, and it will fall.") and the owner called it "way better".
+
 ## 3. Visual retention — what the picture must do
 
 ### 3.1 Frame 1 and the first 3 seconds

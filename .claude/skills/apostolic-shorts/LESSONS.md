@@ -461,3 +461,6 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   Pictures: a MATCH CUT (tree crown → Temple in the same spot of frame) shows the link; the building appears STANDING (cold
   grade) when it is warned, then burns in the same plate. Fitting a longer VO under 55 s: tighten pauses to 0.24 s (keep ONE
   dramatic pause) + up to ~3.5 % atempo (pitch kept), and scale the word timings by the same factor.
+- (fig v4, owner: "yes that was way better … see if these scripts are engaging but just as importantly make sense and are
+  clearly understood … the most important because people need to get the message") → the CLARITY PASS is now a required step
+  (references/CLARITY_PASS.md; /engage step 5c; SKILL.md workflow step 1): run it on every script and every draft.

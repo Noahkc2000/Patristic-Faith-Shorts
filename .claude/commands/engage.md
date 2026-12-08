@@ -33,6 +33,12 @@ Do this before writing any scene code. Explain everything in plain, simple sente
 5b. RETENTION PASS on the script (§8B): delete every sentence that doesn't earn its place; mark the re-hook (~40–50%), the
    second twist (60–75%), the one deliberate pause; no 3 long sentences in a row; one honest COMMENT QUESTION for the pinned
    comment (§8D). After the voiceover: `tools/tighten_vo.py` then `tools/qa_pacing.py` — fix every FAIL before building scenes.
+5c. CLARITY PASS (owner 2026-12-08 — THE MOST IMPORTANT CHECK: "people need to get the message"): read
+   `.claude/skills/apostolic-shorts/references/CLARITY_PASS.md` and test the script as a stranger who sees it once, on mute,
+   with no Bible knowledge: the ONE message in ≤ 15 words said plainly; the WHY of every event/judgment shown; every parallel
+   or symbol NAMED in a plain line (and shown with a match cut); every name/place/date tagged; the argument as a numbered chain
+   with no skipped step; the payoff understood, not just felt. Fix gaps with short plain lines (cut setup to make room) and
+   include the "Clarity check" block in the message to the owner. Clarity wins over a clever line.
 6. PLAN THE PICTURE: a beat map in ~3-second windows — words · what appears/changes on screen · camera · face/gesture ·
    sound · which toolbox device. Flag any window where nothing changes or a named thing isn't shown, and fix it. Mark the frame-1 action and the cut by
    ~1.5 s, on-screen labels for names/dates/verses (mute viewers), and check every device against the brainrot table (§8E).
