@@ -490,3 +490,17 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   to get the face out from under the captions.
 - qa_lipsync only recognises `viseme={lip(...)}`; a custom lip function (christLip) reads as "no moving mouths" — check that
   shot in a still instead.
+
+## 2026-12-08 — War video v2 (owner corrections)
+- STAFF / POLE GRIP: the forearm lies level (hand ≈ [200, −300]) and the shaft passes THROUGH the fist (prop dx ≈ 28, the
+  grip's fingers sit ~28 units past the hand point). A forearm pointing up along the staff leaves the pole beside the fist.
+- POV HANDS IN CLOSE-UPS (basin, offered palms): draw forearm + hand as ONE silhouette (`PovHand` in src/war/WarScenes.tsx:
+  ink pass for every shape, then a skin fill pass) so there is no gap or seam at the wrist; sleeve pushed up as a band; arms
+  enter from the bottom edge. Water: tint the submerged part with a clipPath (water ellipse ∩ below the waterline) + ripples.
+- ELBOWS NEVER FOLD INWARD toward the stomach/chest: ikLimited puts the elbow INSIDE the shoulder line when the hand target
+  is close to the body or across it. Keep held-prop hands far enough out (torch [−178, −280] → elbow [−90, −308]; spear
+  [180, −285]) and grid-check every explicit target: elbow x outside the shoulder, hand below the elbow for low holds.
+- HANDS FACE THE RIGHT WAY: when sheathing a sword the hand stays BELOW the elbow (valid zone x ≈ 170, y −290..−220) with
+  the scabbard under it; a wind-up keeps the hand out to the side, never over the face.
+- A lowered spear's butt must never cross the holder's face: shorten the back length as it lowers (`SpearHeld back`).
+- A hand "on the ear" must sit on the ear (measure the ear on a render), not over the eye and not raised like a wave.

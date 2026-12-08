@@ -69,22 +69,29 @@ const TorchHeld: React.FC<{t: number; seed?: number}> = ({t, seed = 0}) => (
     <Flame x={0} y={-196} s={0.62} t={t} seed={seed} glow={0.3} />
   </g>
 );
-const StaffHeld: React.FC = () => (
-  <g>
-    <path d="M -4 -270 Q 2 0 6 340" stroke={INK} strokeWidth={24} strokeLinecap="round" fill="none" />
-    <path d="M -4 -270 Q 2 0 6 340" stroke="#7A5A36" strokeWidth={14} strokeLinecap="round" fill="none" />
+/** A walking staff gripped in a closed fist: hold it with a LEVEL forearm (hand ≈ [200, -300]) so the shaft crosses the fist;
+    the grip's fingers sit ~28 units past the hand point, so the shaft is offset there; its foot rests on the ground (rig y 0). */
+const STAFF_HAND: P2 = [200, -300];
+/** torch held out at the side: the upper arm hangs straight down, the forearm goes out to the torch (solver-checked) */
+const TORCH_HAND: P2 = [-178, -280];
+const StaffHeld: React.FC<{dx?: number; foot?: number}> = ({dx = 28, foot = 300}) => (
+  <g transform={`translate(${dx} 3)`}>
+    <path d={`M -6 -300 Q 0 0 4 ${foot}`} stroke={INK} strokeWidth={24} strokeLinecap="round" fill="none" />
+    <path d={`M -6 -300 Q 0 0 4 ${foot}`} stroke="#7A5A36" strokeWidth={14} strokeLinecap="round" fill="none" />
+    <path d={`M -3 -280 Q 1 -150 2 -40`} stroke="#9A7A50" strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.7} />
   </g>
 );
-const SpearHeld: React.FC<{a: number}> = ({a}) => (
+/** a spear gripped `back` units from its butt end (slide the grip back when it is lowered, so the butt never crosses the face) */
+const SpearHeld: React.FC<{a: number; back?: number}> = ({a, back = 260}) => (
   <g transform={`rotate(${a})`}>
-    <path d="M -260 0 L 300 0" stroke={INK} strokeWidth={18} strokeLinecap="round" />
-    <path d="M -260 0 L 300 0" stroke="#5A4028" strokeWidth={9} strokeLinecap="round" />
-    <path d="M 300 -14 L 370 0 L 300 14 Z" fill="#9AA4AC" stroke={INK} strokeWidth={4} />
+    <path d={`M ${-back} 0 L ${560 - back} 0`} stroke={INK} strokeWidth={18} strokeLinecap="round" />
+    <path d={`M ${-back} 0 L ${560 - back} 0`} stroke="#5A4028" strokeWidth={9} strokeLinecap="round" />
+    <path d={`M ${560 - back} -14 L ${630 - back} 0 L ${560 - back} 14 Z`} fill="#9AA4AC" stroke={INK} strokeWidth={4} />
   </g>
 );
 /** Peter's scabbard on his left hip (drawn OVER the body so the blade disappears into it). */
-const Scabbard: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
-  <g transform={`translate(${x} ${y}) scale(${s}) rotate(8)`}>
+const Scabbard: React.FC<{x: number; y: number; s: number; rot?: number}> = ({x, y, s, rot = 8}) => (
+  <g transform={`translate(${x} ${y}) scale(${s}) rotate(${rot})`}>
     <path d="M -15 0 L 15 0 L 12 250 Q 0 268 -12 250 Z" fill="#4A3020" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
     <rect x={-19} y={-4} width={38} height={18} rx={4} fill="#8A6A3A" stroke={INK} strokeWidth={4} />
     <path d="M -4 30 L -4 236" stroke="#6A4A30" strokeWidth={4} opacity={0.6} />
@@ -194,14 +201,22 @@ const Basilica: React.FC<{t: number}> = ({t}) => {
 };
 
 /* ======================= S1 HOOK: "Peter cut off a man's ear to protect Jesus." ======================= */
-const PETER_X = 330, PETER_G = 1720, PETER_S = 0.95;
+const PETER_X = 280, PETER_G = 1720, PETER_S = 0.95;
+/* Malchus stands where Peter's real reach puts the blade's tip at his ear: hand STRIKE_END + 237 units along STRIKE_A */
+const MAL_X = 890, MAL_G = 1730, MAL_S = 0.92;
+const STRIKE_END: P2 = [242, -453], STRIKE_A = -13;
+const MAL_EAR: P2 = [MAL_X - 160, MAL_G - 492];   // measured on a render: the ear sits at the head's edge
+/** his own hand clapped over his near ear (flipped figure: rig +x = the side facing Peter) */
+const OWN_EAR: P2 = [138, -524];
 const peterSword = (t: number, T: Record<string, number>) => {
   // anticipation: the arm draws back a little more, then the fast strike lands ON "ear"
   const back = ramp(t, 0, T.ear1 - 0.22);
   const k = eo(p01(t, T.ear1 - 0.2, T.ear1));
-  const raised = mix([128, -610], [104, -640], back);
-  const hand = mix(raised, [255, -360], k);
-  const a = lin(lin(-112, -122, back), 18, k);
+  // v2: the stroke ends with the blade's tip ON the servant's ear (MAL_EAR), then Peter pulls the sword back a little
+  const raised = mix([170, -590], [160, -612], back);
+  const recoil = ramp(t, T.ear1 + 0.08, T.ear1 + 0.45);
+  const hand = mix(mix(raised, STRIKE_END, k), [212, -395], recoil);
+  const a = lin(lin(lin(-112, -122, back), STRIKE_A, k), 24, recoil);
   const blur = t > T.ear1 - 0.2 && t < T.ear1 + 0.03 ? 1 : 0;
   return {hand, a, blur};
 };
@@ -209,23 +224,30 @@ export const S1: React.FC<ShotProps> = ({t, T}) => {
   const sw = peterSword(t, T);
   const hit = ramp(t, T.ear1, T.ear1 + 0.18);
   const flash = t >= T.ear1 && t < T.ear1 + 0.1 ? 1 - (t - T.ear1) / 0.1 : 0;
+  const spark = t >= T.ear1 - 0.02 && t < T.ear1 + 0.24 ? 1 - Math.max(0, t - T.ear1) / 0.24 : 0;
   const keys: CamKey[] = [{t: 0, x: 560, y: 1200, z: 1.18}, {t: T.ear1 - 0.03, x: 575, y: 1195, z: 1.24, ease: 'sine'},
-    {t: T.ear1 + 0.2, x: 620, y: 1205, z: 1.46, ease: 'expo'}, {t: T.stopped, x: 610, y: 1210, z: 1.5, ease: 'sine'}];
+    {t: T.ear1 + 0.2, x: 645, y: 1205, z: 1.36, ease: 'expo'}, {t: T.stopped, x: 650, y: 1210, z: 1.4, ease: 'sine'}];
   return (
     <g>
       <Cam t={t} keys={keys} shake={[[T.ear1, 5, 0.17]]}>
         <Garden t={t} />
         {/* the arresting party behind: soldiers with torches either side of Jesus */}
         <ActingPerson look={AUX_A} x={430} y={1500} scale={0.58} t={t} seed={201} acting={[[-1, 'neutral'], [T.ear1, 'shock', 0.6]]} aim={[0.4, 0]}
-          hands={{l: [-110, -330], r: REST.r}} hold={{l: <TorchHeld t={t} seed={1} />}} />
+          hands={{l: TORCH_HAND, r: REST.r}} hold={{l: <TorchHeld t={t} seed={1} />}} />
         <ActingPerson look={CHRIST} x={570} y={1520} scale={0.62} t={t} seed={61} holy acting={[[-1, 'calm'], [T.ear1, 'concern']]} aim={[-0.3, 0]} hands={REST} />
         <ActingPerson look={AUX_B} flip x={730} y={1500} scale={0.58} t={t} seed={202} acting={[[-1, 'neutral'], [T.ear1, 'shock', 0.6]]} aim={[0.4, 0]}
-          hands={{l: [-110, -330], r: REST.r}} hold={{l: <TorchHeld t={t} seed={2} />}} />
+          hands={{l: TORCH_HAND, r: REST.r}} hold={{l: <TorchHeld t={t} seed={2} />}} />
         {/* Malchus: recoils, hand flies to his ear (no blood — the hit is shown by the flash and his reaction) */}
-        <ActingPerson look={MALCHUS} flip x={770 + 26 * hit} y={1730} scale={0.92} t={t} seed={203} acting={[[-1, 'fear'], [T.ear1, 'shock']]} aim={[0.3, 0]}
-          hands={{l: [-110, -320], r: mix(REST.r, [166, -515], hit)}} handShape={{r: 'open'}} hold={{l: <TorchHeld t={t} seed={3} />}} />
+        <ActingPerson look={MALCHUS} flip x={MAL_X + 26 * hit} y={MAL_G} scale={MAL_S} t={t} seed={203} acting={[[-1, 'fear'], [T.ear1, 'shock']]} aim={[0.3, 0]}
+          hands={{l: TORCH_HAND, r: mix(REST.r, OWN_EAR, ramp(t, T.ear1 + 0.04, T.ear1 + 0.26))}} handShape={{r: 'open'}} hold={{l: <TorchHeld t={t} seed={3} />}} />
         <ActingPerson look={PETER_ICON} x={PETER_X} y={PETER_G} scale={PETER_S} t={t} seed={204} acting={[[-1, 'righteousAnger'], [T.ear1 + 0.25, 'shock', 0.6]]} aim={[0.5, -0.1]}
           hands={{l: [-60, -300], r: sw.hand}} hold={{r: <SwordHeld a={sw.a} blur={sw.blur} />}} />
+        {/* the hit: a small warm spark AT the ear (no blood) */}
+        {spark > 0 && <g style={{mixBlendMode: 'screen'}}>
+          <Glow x={MAL_EAR[0]} y={MAL_EAR[1]} r={70 + 40 * (1 - spark)} o={0.9 * spark} col="#FFE6B0" />
+          {Array.from({length: 7}).map((_, i) => { const an = (i / 7) * Math.PI * 2 + 0.4, r0 = 18, r1 = 30 + 46 * (1 - spark);
+            return <path key={i} d={`M ${MAL_EAR[0] + Math.cos(an) * r0} ${MAL_EAR[1] + Math.sin(an) * r0} L ${MAL_EAR[0] + Math.cos(an) * r1} ${MAL_EAR[1] + Math.sin(an) * r1}`} stroke="#FFF4D8" strokeWidth={5} strokeLinecap="round" opacity={spark} />; })}
+        </g>}
         <OliveBranch x={-70} y={700} s={1.0} t={t} rot={-8} seed="w1" />
       </Cam>
       {flash > 0 && <rect x={0} y={0} width={1080} height={1920} fill="#FFE6C0" opacity={0.5 * flash} />}
@@ -255,17 +277,19 @@ export const S2: React.FC<ShotProps> = ({t, T}) => {
 
 /* ======================= S3 "So, is fighting always wrong for a Christian?" (the sword slides home — Matt 26:52) ======================= */
 export const S3: React.FC<ShotProps> = ({t, T}) => {
-  const PX = 420, PG = 2200, PS = 1.25;
+  // v2: the hand stays BELOW the elbow (forearm down at the hip, as when you really sheathe a sword) and moves straight
+  // down a line where the solver keeps the elbow out; the scabbard hangs from the hip right under that line
+  const PX = 420, PG = 2120, PS = 1.25;
   const k = ramp(t, T.so - 0.05, T.wrong + 0.1);
-  const hand: P2 = mix([150, -400], [112, -268], k);
-  const keys: CamKey[] = [{t: T.so, x: 580, y: 1386, z: 1.8}, {t: T.wrong + 0.1, x: 575, y: 1380, z: 1.84, ease: 'sine'},
+  const hand: P2 = mix([176, -290], [172, -232], k);
+  const keys: CamKey[] = [{t: T.so, x: 590, y: 1320, z: 1.6}, {t: T.wrong + 0.1, x: 585, y: 1316, z: 1.64, ease: 'sine'},
     {t: T.christian - 0.25, x: 500, y: 1210, z: 1.14, ease: 'cubic'}, {t: T.many, x: 495, y: 1200, z: 1.18, ease: 'sine'}];
   return (
     <Cam t={t} keys={keys} shake={[[T.wrong + 0.1, 3, 0.15]]}>
       <Garden t={t} H={1240} moonX={880} torch={0.7} />
       <ActingPerson look={PETER_ICON} x={PX} y={PG} scale={PS} t={t} seed={204} acting={[[-1, 'confusion'], [T.christian - 0.2, 'humility']]} aim={[0.5, 0.4]}
         hands={{l: [-96, -240], r: hand}} handShape={{r: 'grip'}} hold={{r: <SwordHeld a={92} />}} />
-      <Scabbard x={PX + 116 * PS} y={PG - 262 * PS} s={PS} />
+      <Scabbard x={PX + 170 * PS} y={PG - 210 * PS} s={PS} rot={-1} />
     </Cam>
   );
 };
@@ -288,19 +312,39 @@ export const S4: React.FC<ShotProps> = ({t, T}) => {
 };
 
 /* ======================= S5 "But Jesus could have called 12 legions of angels." (Matt 26:53 — ranks of light fill the sky) ======================= */
+/** One angel as a figure of light (no face): a long robe, a small head, two raised wings — reverent, simple, glowing. */
+const AngelLight: React.FC<{x: number; y: number; s: number; t: number; seed: number}> = ({x, y, s, t, seed}) => {
+  const bob = Math.sin(t * 1.6 + seed * 1.7) * 4;
+  const flap = Math.sin(t * 2.2 + seed) * 4;
+  return (
+    <g transform={`translate(${x} ${y + bob}) scale(${s})`}>
+      <path d={`M -4 -44 Q -40 ${-78 - flap} -56 ${-40 - flap} Q -36 -40 -12 -18 Z`} fill="#FFF2C8" />
+      <path d={`M 4 -44 Q 40 ${-78 - flap} 56 ${-40 - flap} Q 36 -40 12 -18 Z`} fill="#FFF2C8" />
+      <path d="M -10 -40 Q -16 0 -20 34 Q 0 42 20 34 Q 16 0 10 -40 Z" fill="#FFF8E2" />
+      <circle cx={0} cy={-54} r={11} fill="#FFFBEF" />
+    </g>
+  );
+};
+/** "12 legions of angels" (Matt 26:53): twelve ranks of figures of light appear one after another, filling the night sky
+    (far ranks higher and smaller), each with a soft glow behind it. */
 const Legions: React.FC<{t: number; T: Record<string, number>}> = ({t, T}) => (
-  <g style={{mixBlendMode: 'screen'}}>
+  <g style={{mixBlendMode: 'screen'}} opacity={0.82}>
     {Array.from({length: 12}).map((_, g) => {
       const at = lin(T.n12, T.angels, g / 11);
-      const k = eo(p01(t, at, at + 0.35));
+      const k = eo(p01(t, at, at + 0.4));
       if (k <= 0) return null;
-      const gx = 120 + (g % 4) * 280, gy = 160 + Math.floor(g / 4) * 190;
+      const tier = Math.floor(g / 4), col = g % 4;
+      // two far ranks above the caption band, one near rank below it (the caption band, world y ≈ 470–720, stays clear)
+      const sc = [0.38, 0.48, 0.62][tier];
+      const gx = 185 + col * 237 + (tier === 1 ? 20 : 0), gy = [235, 405, 850][tier];
+      const rows = tier < 2 ? 2 : 3, per = 5, sx = 46 * sc / 0.56, sy = 64 * sc / 0.56;
       return (
-        <g key={g} opacity={k}>
-          <Glow x={gx + 80} y={gy + 40} r={150} o={0.35} col="#FFE7A0" />
-          {Array.from({length: 40}).map((__, i) => (
-            <circle key={i} cx={gx + (i % 10) * 18} cy={gy + Math.floor(i / 10) * 24 + (1 - k) * 40} r={3.2 + 1.2 * Math.sin(t * 5 + i + g)} fill="#FFF4CC" />
-          ))}
+        <g key={g} opacity={k} transform={`translate(0 ${(1 - k) * 50})`}>
+          <Glow x={gx} y={gy - 40} r={170 * sc / 0.56} o={0.32} col="#FFE09A" />
+          {Array.from({length: rows * per}).map((__, i) => {
+            const r = Math.floor(i / per), c = i % per;
+            return <AngelLight key={i} x={gx + (c - (per - 1) / 2) * sx + (r % 2) * sx * 0.5} y={gy + (r - (rows - 1) / 2) * sy} s={sc * (0.92 + 0.08 * r)} t={t} seed={g * 31 + i} />;
+          })}
         </g>
       );
     })}
@@ -315,11 +359,11 @@ export const S5: React.FC<ShotProps> = ({t, T}) => {
       <Cam t={t} keys={keys}>
         <Garden t={t} H={1360} moonX={180} torch={0.6} />
         <Legions t={t} T={T} />
-        <ActingPerson look={AUX_A} x={300} y={1760} scale={0.82} t={t} seed={201} acting={[[-1, 'neutral']]} hands={{l: [-110, -330], r: REST.r}} hold={{l: <TorchHeld t={t} seed={1} />}} />
-        <ActingPerson look={AUX_B} flip x={790} y={1760} scale={0.82} t={t} seed={202} acting={[[-1, 'neutral']]} hands={{l: [-110, -330], r: REST.r}} hold={{l: <TorchHeld t={t} seed={2} />}} />
+        <ActingPerson look={AUX_A} x={300} y={1760} scale={0.82} t={t} seed={201} acting={[[-1, 'neutral']]} hands={{l: TORCH_HAND, r: REST.r}} hold={{l: <TorchHeld t={t} seed={1} />}} />
+        <ActingPerson look={AUX_B} flip x={790} y={1760} scale={0.82} t={t} seed={202} acting={[[-1, 'neutral']]} hands={{l: TORCH_HAND, r: REST.r}} hold={{l: <TorchHeld t={t} seed={2} />}} />
         <ActingPerson look={CHRIST} x={545} y={1830} scale={1.0} t={t} seed={61} holy acting={[[-1, 'calm'], [T.called, 'awe', 0.6]]} pitch={lin(0, -0.55, up)} aim={[0, -0.9 * up]} hands={REST} />
       </Cam>
-      <Label x={540} y={830} text="MATTHEW 26:53" t={t} at={T.legions} size={50} col="#F2D27A" />
+      <Label x={540} y={990} text="MATTHEW 26:53" t={t} at={T.legions} size={50} col="#F2D27A" />
     </g>
   );
 };
@@ -397,10 +441,10 @@ export const S8: React.FC<ShotProps> = ({t, T}) => {
 /* ======================= S9 "If no one stands between the weak and evil, the weak die." (a man steps in front of them) ======================= */
 export const S9: React.FC<ShotProps> = ({t, T}) => {
   const step = ramp(t, T.if1 + 0.1, T.between + 0.15);
-  const dx = lin(-60, 790, step);
+  const dx = lin(-60, 735, step);
   const moving = t > T.if1 + 0.1 && t < T.between + 0.15;
   const shadowX = lin(860, 800, ramp(t, T.if1, T.stands)) + 90 * ramp(t, T.between, T.evil + 0.3);
-  const keys: CamKey[] = [{t: T.if1, x: 560, y: 1290, z: 1.12}, {t: T.weak2 - 0.04, x: 590, y: 1300, z: 1.18, ease: 'sine'},
+  const keys: CamKey[] = [{t: T.if1, x: 575, y: 1290, z: 1.12}, {t: T.weak2 - 0.04, x: 600, y: 1300, z: 1.16, ease: 'sine'},
     {t: T.weak2 + 0.16, x: 420, y: 1390, z: 1.5, ease: 'expo'}, {t: T.in300, x: 420, y: 1395, z: 1.55, ease: 'sine'}];
   return (
     <Cam t={t} keys={keys}>
@@ -410,7 +454,7 @@ export const S9: React.FC<ShotProps> = ({t, T}) => {
       <ActingPerson look={GALILEAN_WOMAN} x={410} y={1760} scale={0.95} t={t} seed={222} acting={[[-1, 'fear'], [T.between + 0.2, 'fear', 0.5]]} aim={[0.6, 0]}
         hands={{l: [-186, -244], r: REST.r}} handShape={{l: 'open'}} />
       <ActingPerson look={DEFENDER} x={dx} y={1780} scale={1.0} t={t} seed={223} acting={[[-1, 'conviction']]} aim={[0.6, 0]}
-        walkSpeed={moving ? 850 / (T.between - T.if1) : 0} hands={{l: REST.l, r: [118, -330]}} hold={{r: <StaffHeld />}} />
+        walkSpeed={moving ? 850 / (T.between - T.if1) : 0} hands={{l: REST.l, r: STAFF_HAND}} handShape={{r: 'grip'}} hold={{r: <StaffHeld />}} />
     </Cam>
   );
 };
@@ -519,16 +563,92 @@ export const S11: React.FC<ShotProps> = ({t, T}) => {
   );
 };
 
+
+/* ---------------- first-person hands (S12 palms up, S16 in the basin) ----------------
+   One joined silhouette per arm: forearm → wrist → palm → fingers → thumb are all outlined in ONE ink pass and filled in a
+   second pass, so there is never a gap or an inner line between the arm and the hand. Sleeves are pushed up (bunched band).
+   Hand-local frame: wrist at the origin, fingers toward -y; the right hand is drawn, the left is its mirror. */
+type PovArm = {entry: P2; wrist: P2; twist?: number};
+const POV_OUT = 7;
+const PovHand: React.FC<{arm: PovArm; side: 1 | -1; palm: 'up' | 'down'; s: number; skin: string; shade: string; sleeve: string; sleeveShade: string; curl?: number}> = ({arm, side, palm, s, skin, shade, sleeve, sleeveShade, curl = 0}) => {
+  const [ex, ey] = arm.entry, [wx, wy] = arm.wrist;
+  const dx = wx - ex, dy = wy - ey, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
+  const ang = (Math.atan2(dy, dx) * 180) / Math.PI + 90 + (arm.twist ?? 0) * side;
+  // forearm: tapered, slightly bowed, ending INSIDE the palm (no gap)
+  const w0 = 54 * s, w1 = 31 * s, ix = wx + ux * 12 * s, iy = wy + uy * 12 * s;
+  const fore = `M ${ex + nx * w0} ${ey + ny * w0} Q ${(ex + wx) / 2 + nx * (w0 + w1) * 0.56} ${(ey + wy) / 2 + ny * (w0 + w1) * 0.56} ${ix + nx * w1} ${iy + ny * w1} L ${ix - nx * w1} ${iy - ny * w1} Q ${(ex + wx) / 2 - nx * (w0 + w1) * 0.56} ${(ey + wy) / 2 - ny * (w0 + w1) * 0.56} ${ex - nx * w0} ${ey - ny * w0} Z`;
+  // pushed-up sleeve: a bunched band over the lower forearm
+  const sb = 0.22, se = 0.0;
+  const P = (k: number, off: number): P2 => [ex + dx * k + nx * off, ey + dy * k + ny * off];
+  const wAt = (k: number) => w0 + (w1 - w0) * k + 9 * s;
+  const sl = `M ${P(se, wAt(se))[0]} ${P(se, wAt(se))[1]} L ${P(sb, wAt(sb))[0]} ${P(sb, wAt(sb))[1]} Q ${P(sb + 0.03, 0)[0]} ${P(sb + 0.03, 0)[1]} ${P(sb, -wAt(sb))[0]} ${P(sb, -wAt(sb))[1]} L ${P(se, -wAt(se))[0]} ${P(se, -wAt(se))[1]} Z`;
+  // the hand (local units, scaled by s): palm, four fingers, thumb on the outer side (palm up) or inner side (palm down)
+  const thumbOut = palm === 'up' ? 1 : -1;
+  const palmP = 'M -42 -6 Q -49 -58 -41 -104 L 41 -104 Q 49 -58 42 -6 Q 0 10 -42 -6 Z';
+  const fl = [56, 72, 76, 64].map((l) => l * (1 - 0.32 * curl));
+  const fx = palm === 'up' ? [-32, -11, 11, 32] : [32, 11, -11, -32];      // pinky … index  (index next to the thumb)
+  const fingers = fx.map((x, i) => ({x1: x * 0.98, y1: -96, x2: x * (1.08 - 0.12 * curl), y2: -100 - fl[i]}));
+  const thumb = {x1: 36 * thumbOut, y1: -26, x2: 74 * thumbOut, y2: -74 + 14 * curl};
+  const handG = (pass: 'ink' | 'fill') => {
+    const col = pass === 'ink' ? INK : skin, add = pass === 'ink' ? POV_OUT * 2 / s : 0;
+    return (
+      <g>
+        <path d={palmP} fill={col} stroke={pass === 'ink' ? INK : 'none'} strokeWidth={add} strokeLinejoin="round" />
+        {fingers.map((f, i) => <line key={i} x1={f.x1} y1={f.y1} x2={f.x2} y2={f.y2} stroke={col} strokeWidth={21 - i % 3 + add} strokeLinecap="round" />)}
+        <line x1={thumb.x1} y1={thumb.y1} x2={thumb.x2} y2={thumb.y2} stroke={col} strokeWidth={25 + add} strokeLinecap="round" />
+      </g>
+    );
+  };
+  const handT = `translate(${wx} ${wy}) rotate(${ang}) scale(${s * side} ${s})`;
+  return (
+    <g>
+      {/* pass 1: one ink silhouette (forearm + hand) */}
+      <path d={fore} fill={INK} stroke={INK} strokeWidth={POV_OUT * 2} strokeLinejoin="round" />
+      <g transform={handT}>{handG('ink')}</g>
+      {/* pass 2: the skin fill on top — no inner outline between arm and hand */}
+      <path d={fore} fill={skin} />
+      <g transform={handT}>
+        {handG('fill')}
+        {palm === 'up' ? (
+          <g fill="none" stroke={shade} strokeLinecap="round">
+            <path d="M -30 -40 Q -4 -54 30 -70" strokeWidth={3.5} opacity={0.75} />
+            <path d="M -28 -80 Q 0 -86 28 -82" strokeWidth={3} opacity={0.6} />
+            <path d={`M ${22 * thumbOut} -14 Q ${8 * thumbOut} -40 ${16 * thumbOut} -66`} strokeWidth={3} opacity={0.6} />
+            {fingers.map((f, i) => <ellipse key={i} cx={f.x2} cy={f.y2 + 6} rx={6} ry={4} fill={shade} stroke="none" opacity={0.35} />)}
+          </g>
+        ) : (
+          <g>
+            {fingers.map((f, i) => <rect key={i} x={f.x2 - 6} y={f.y2 - 7} width={12} height={12} rx={5} fill="#F2D6BE" opacity={0.85} />)}
+            {fingers.map((f, i) => <path key={`k${i}`} d={`M ${f.x1 - 7} ${f.y1 - 2} Q ${f.x1} ${f.y1 - 8} ${f.x1 + 7} ${f.y1 - 2}`} fill="none" stroke={shade} strokeWidth={3} opacity={0.55} />)}
+            <path d="M -22 -30 L -18 -84 M 0 -26 L 0 -86 M 22 -30 L 18 -84" stroke={shade} strokeWidth={2.5} opacity={0.25} />
+          </g>
+        )}
+      </g>
+      {/* one soft form shadow along the forearm's outer edge */}
+      <path d={`M ${ex - nx * w0 * 0.7} ${ey - ny * w0 * 0.7} Q ${(ex + wx) / 2 - nx * (w0 + w1) * 0.42} ${(ey + wy) / 2 - ny * (w0 + w1) * 0.42} ${wx - nx * w1 * 0.6} ${wy - ny * w1 * 0.6}`} fill="none" stroke={shade} strokeWidth={10 * s} strokeLinecap="round" opacity={0.35} style={{filter: 'blur(4px)'}} />
+      {/* the pushed-up sleeve */}
+      <path d={sl} fill={sleeve} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {[0.06, 0.13, 0.19].map((k) => <path key={k} d={`M ${P(k, wAt(k) * 0.85)[0]} ${P(k, wAt(k) * 0.85)[1]} Q ${P(k + 0.025, 0)[0]} ${P(k + 0.025, 0)[1]} ${P(k, -wAt(k) * 0.85)[0]} ${P(k, -wAt(k) * 0.85)[1]}`} fill="none" stroke={sleeveShade} strokeWidth={4} opacity={0.8} />)}
+    </g>
+  );
+};
+
 /* ======================= S12 "Why, if they did right?" (CU: he looks at his own hands) ======================= */
 export const S12: React.FC<ShotProps> = ({t, T}) => {
-  const lift = ramp(t, T.why - 0.1, T.why + 0.4);
-  const keys: CamKey[] = [{t: T.why, x: 540, y: 1300, z: 1.5}, {t: T.because, x: 545, y: 1290, z: 1.58, ease: 'sine'}];
+  // v2: his own view — he lifts his open hands and looks at them (the same POV as the basin later: "never clean")
+  const lift = ramp(t, T.why - 0.12, T.why + 0.35);
+  const tr = Math.sin(t * 9) * 2.2 * lift;           // a faint tremble
+  const keys: CamKey[] = [{t: T.why, x: 540, y: 960, z: 1.0}, {t: T.because, x: 540, y: 990, z: 1.06, ease: 'sine'}];
+  const yW = lin(1800, 1440, lift);
+  const L = LATE_SOLDIER as Look & {skinShade: string; sleeveColor: string};
   return (
     <Cam t={t} keys={keys}>
-      <g style={{filter: 'blur(6px)'}} transform="translate(-220 -120) scale(1.25)"><Basilica t={t} /></g>
-      <rect x={-300} y={-300} width={1680} height={2520} fill="#000" opacity={0.25} />
-      <ActingPerson look={LATE_SOLDIER} x={540} y={2350} scale={1.6} t={t} seed={242} acting={[[-1, 'humility'], [T.why, 'confusion']]} pitch={0.45} aim={[0, 0.9]}
-        hands={{l: mix(REST.l, [-74, -330], lift), r: mix(REST.r, [74, -330], lift)}} handShape={{l: 'open', r: 'open'}} />
+      <g style={{filter: 'blur(9px)'}} transform="translate(-260 -260) scale(1.45)"><Basilica t={t} /></g>
+      <rect x={-300} y={-300} width={1680} height={2520} fill="#000" opacity={0.28} />
+      <Glow x={540} y={760} r={600} o={0.25} col="#FFE0A0" />
+      {([[-1, [290, 1985], [352 + tr, yW]], [1, [790, 1985], [728 - tr, yW + 6]]] as [1 | -1, P2, P2][]).map(([sd, e, w]) => (
+        <PovHand key={sd} arm={{entry: e, wrist: w, twist: -14}} side={sd} palm="up" s={1.9} curl={0.25} skin={L.skin} shade={L.skinShade} sleeve={L.robe} sleeveShade={L.robeShade} />
+      ))}
     </Cam>
   );
 };
@@ -561,7 +681,7 @@ export const S13: React.FC<ShotProps> = ({t, T}) => {
 export const S14: React.FC<ShotProps> = ({t, T}) => {
   const turned = t >= T.turn;
   const k = ramp(t, T.turn, T.turn + 0.45);
-  const keys: CamKey[] = [{t: T.he2, x: 540, y: 1250, z: 1.2}, {t: T.it1, x: 600, y: 1230, z: 1.32, ease: 'sine'}];
+  const keys: CamKey[] = [{t: T.he2, x: 545, y: 1270, z: 1.5}, {t: T.it1, x: 570, y: 1260, z: 1.62, ease: 'sine'}];
   const walkX = turned ? 470 : lin(560, 470, p01(t, T.he2, T.turn));
   return (
     <Cam t={t} keys={keys}>
@@ -573,7 +693,7 @@ export const S14: React.FC<ShotProps> = ({t, T}) => {
       <path d="M 400 2400 Q 520 1700 900 1330 L 960 1330 Q 700 1700 760 2400 Z" fill="#8A7254" opacity={0.7} />
       <ActingPerson look={RAIDER} flip={!turned} x={walkX} y={1800} scale={1.0} t={t} seed={261} walkSpeed={turned ? 0 : 90 / Math.max(0.3, T.turn - T.he2)}
         acting={turned ? [[-1, 'humility'], [T.turn + 0.2, 'awe', 0.5]] : [[-1, 'contempt', 0.5]]} turn={turned ? lin(-0.4, 0.3, k) : 0.3} aim={turned ? [0.6, -0.2] : [0, 0]}
-        hands={{l: REST.l, r: turned ? mix([140, -330], [120, -240], k) : [140, -330]}} hold={{r: <SpearHeld a={turned ? lin(-40, 70, k) : -40} />}} />
+        hands={{l: REST.l, r: turned ? mix([180, -285], [120, -240], k) : [180, -285]}} hold={{r: <SpearHeld a={turned ? lin(-40, 70, k) : -40} back={turned ? lin(260, 60, k) : 260} />}} />
       <Glow x={940} y={1180} r={500} o={0.35 + 0.3 * k} col="#FFD8A0" />
     </Cam>
   );
@@ -587,31 +707,61 @@ export const S15: React.FC<ShotProps> = ({t, T}) => {
       <Courtyard t={t} warm={0.8} />
       <ActingPerson look={ISRAELITE_CHILD} x={300} y={1770} scale={0.58} t={t} seed={221} acting={[[-1, 'calm']]} aim={[0.5, -0.3]} hands={REST} />
       <ActingPerson look={GALILEAN_WOMAN} x={450} y={1760} scale={0.95} t={t} seed={222} acting={[[-1, 'calm']]} aim={[0.5, 0]} hands={{l: [-186, -244], r: REST.r}} handShape={{l: 'open'}} />
-      <ActingPerson look={DEFENDER} x={760} y={1800} scale={1.05} t={t} seed={223} acting={[[-1, 'conviction']]} aim={[0.5, 0]} hands={{l: REST.l, r: [118, -330]}} hold={{r: <StaffHeld />}} />
+      <ActingPerson look={DEFENDER} x={760} y={1800} scale={1.05} t={t} seed={223} acting={[[-1, 'conviction']]} aim={[0.5, 0]} hands={{l: REST.l, r: STAFF_HAND}} handShape={{r: 'grip'}} hold={{r: <StaffHeld />}} />
     </Cam>
   );
 };
 
 /* ======================= S16 "It's never clean." (POV: his hands in a basin; the water clouds) ======================= */
 export const S16: React.FC<ShotProps> = ({t, T}) => {
-  const dip = ramp(t, T.its, T.never + 0.2);
-  const cloud = ramp(t, T.never, T.clean + 0.4);
-  const keys: CamKey[] = [{t: T.its, x: 540, y: 1300, z: 1.12}, {t: T.in2, x: 540, y: 1330, z: 1.26, ease: 'sine'}];
-  const skin = DEFENDER.skin, shade = DEFENDER.skinShade;
-  const hy = lin(1420, 1330, dip);
+  // v2: his own hands go INTO the water (the part under the surface is seen through it), ripples spread from the
+  // waterline, and the water clouds out from his fingers on "never clean"
+  const dip = ramp(t, T.its - 0.05, T.never + 0.15);
+  const cloud = ramp(t, T.never - 0.05, T.clean + 0.5);
+  const keys: CamKey[] = [{t: T.its, x: 540, y: 1100, z: 1.1}, {t: T.in2, x: 540, y: 1110, z: 1.18, ease: 'sine'}];
+  const D = DEFENDER as Look & {skinShade: string};
+  const BX = 540, BY = 1150, WRX = 400, WRY = 200;
+  const wristY = lin(1500, 1420, dip);
+  const wl = lin(1090, 1300, dip);                   // the waterline: everything farther than this is under the surface
+  const id = uidOf();
+  const arms: [1 | -1, P2, P2][] = [[-1, [280, 1990], [385, wristY]], [1, [800, 1990], [695, wristY + 4]]];
+  const hands = (
+    <g>{arms.map(([sd, e, w]) => <PovHand key={sd} arm={{entry: e, wrist: w, twist: 10}} side={sd} palm="down" s={1.55} skin={D.skin} shade={D.skinShade} sleeve={D.robe} sleeveShade={D.robeShade} />)}</g>
+  );
   return (
     <Cam t={t} keys={keys}>
       <rect x={-300} y={-300} width={1680} height={2520} fill="#4A3A2C" />
       <TexRect x={-300} y={-300} w={1680} h={2520} name="flagstone" s={0.8} blend="multiply" o={0.6} />
-      <ellipse cx={540} cy={1340} rx={360} ry={210} fill="#8A5A3A" stroke={INK} strokeWidth={8} />
-      <ellipse cx={540} cy={1330} rx={310} ry={170} fill="#5A6A72" />
-      <ellipse cx={540} cy={1330} rx={300 * (0.3 + 0.7 * cloud)} ry={160 * (0.3 + 0.7 * cloud)} fill="#3A3634" opacity={0.75 * cloud} />
-      {[0, 1, 2].map((i) => { const r = ((t * 0.9 + i / 3) % 1); return <ellipse key={i} cx={540} cy={1330} rx={60 + 240 * r} ry={30 + 130 * r} fill="none" stroke="#C8D4DA" strokeWidth={4} opacity={0.5 * (1 - r) * dip} />; })}
-      <Sleeve from={[220, 2100]} to={[430, hy + 60]} w0={120} w1={58} col={DEFENDER.robe} />
-      <Sleeve from={[860, 2100]} to={[650, hy + 60]} w0={120} w1={58} col={DEFENDER.robe} />
-      <Hand x={450} y={hy} ang={-62} side={1} kind="open" skin={skin} shade={shade} s={1.6} />
-      <Hand x={630} y={hy} ang={-118} side={-1} kind="open" skin={skin} shade={shade} s={1.6} />
-      <ellipse cx={540} cy={hy + 40} rx={230} ry={60} fill="#5A6A72" opacity={0.55 * dip} />
+      <defs>
+        <clipPath id={`${id}w`}><ellipse cx={BX} cy={BY} rx={WRX} ry={WRY} /></clipPath>
+        <clipPath id={`${id}u`}><rect x={-300} y={-300} width={1680} height={wl + 300} /></clipPath>
+        <linearGradient id={`${id}g`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6A808A" /><stop offset="1" stopColor="#42585F" /></linearGradient>
+      </defs>
+      {/* the clay basin and its water */}
+      <ellipse cx={BX} cy={BY + 26} rx={WRX + 62} ry={WRY + 58} fill="#6A4028" stroke={INK} strokeWidth={8} />
+      <ellipse cx={BX} cy={BY} rx={WRX + 50} ry={WRY + 46} fill="#9A6040" stroke={INK} strokeWidth={8} />
+      <ellipse cx={BX} cy={BY} rx={WRX} ry={WRY} fill={`url(#${id}g)`} stroke={INK} strokeWidth={6} />
+      <ellipse cx={BX - 120} cy={BY - 90} rx={150} ry={26} fill="#E8F0F2" opacity={0.18} />
+      {hands}
+      {/* the water over the submerged part of the hands (and the cloud spreading from the fingers) */}
+      <g clipPath={`url(#${id}w)`}>
+        <g clipPath={`url(#${id}u)`}>
+          <rect x={BX - WRX} y={BY - WRY} width={WRX * 2} height={WRY * 2} fill="#4A626C" opacity={0.6} />
+          <rect x={BX - WRX} y={BY - WRY} width={WRX * 2} height={WRY * 2} fill="#A8C4CC" opacity={0.08} />
+        </g>
+        <g style={{filter: 'blur(16px)'}} opacity={0.78 * cloud}>
+          {[[385, 1120, 0], [440, 1080, 1], [340, 1170, 2], [695, 1110, 3], [640, 1070, 4], [740, 1160, 5]].map(([cx, cy, k]) => (
+            <ellipse key={k} cx={cx + Math.sin(t * 1.3 + k) * 14 * cloud} cy={cy - 30 * cloud} rx={40 + 150 * cloud} ry={22 + 70 * cloud} fill="#2E2420" />
+          ))}
+        </g>
+        {/* ripples spreading from where the hands break the surface */}
+        {[385, 695].map((hx, h) => [0, 1, 2].map((i) => {
+          const r = (t * 0.8 + i / 3 + h * 0.17) % 1;
+          return <ellipse key={`${h}${i}`} cx={hx} cy={wl - 40} rx={70 + 230 * r} ry={18 + 60 * r} fill="none" stroke="#D2E0E4" strokeWidth={3.5} opacity={0.55 * (1 - r) * dip} />;
+        }))}
+      </g>
+      {/* the bright line where each hand meets the surface */}
+      {dip > 0.05 && arms.map(([sd, , w]) => <path key={sd} d={`M ${w[0] - 60} ${wl - 36} Q ${w[0]} ${wl - 50} ${w[0] + 60} ${wl - 36}`} fill="none" stroke="#E2ECEE" strokeWidth={4} opacity={0.65 * dip} />)}
     </Cam>
   );
 };
@@ -625,16 +775,16 @@ const Servant: React.FC<{t: number; hand: P2; expr: [number, never][]; s?: numbe
 };
 export const S17: React.FC<ShotProps> = ({t, T}) => {
   const walk = ramp(t, T.in2 + 0.15, T.stop);
-  const cx = lin(330, 560, walk);
+  const cx = lin(260, 455, walk);
   const keys: CamKey[] = [{t: T.in2, x: 520, y: 1300, z: 1.16}, {t: T.last, x: 600, y: 1320, z: 1.28, ease: 'sine'}];
   return (
     <Cam t={t} keys={keys}>
       <Garden t={t} H={1320} moonX={160} torch={0.7} />
-      <ActingPerson look={AUX_B} flip x={1000} y={1640} scale={0.7} t={t} seed={202} acting={[[-1, 'confusion']]} hands={{l: [-110, -330], r: REST.r}} hold={{l: <TorchHeld t={t} seed={2} />}} />
+      <ActingPerson look={AUX_B} flip x={1000} y={1640} scale={0.7} t={t} seed={202} acting={[[-1, 'confusion']]} hands={{l: TORCH_HAND, r: REST.r}} hold={{l: <TorchHeld t={t} seed={2} />}} />
       <ActingPerson look={PETER_ICON} x={140} y={1760} scale={0.92} t={t} seed={204} acting={[[-1, 'confusion']]} aim={[0.7, 0]} hands={REST} />
-      <Servant t={t} hand={[166, -515]} expr={[[-1, 'fear' as never]]} />
+      <Servant t={t} hand={OWN_EAR} expr={[[-1, 'fear' as never]]} />
       <ActingPerson look={CHRIST} x={cx} y={1790} scale={1.0} t={t} seed={61} holy acting={[[-1, 'calm'], [T.stop, 'gentle']]} aim={[0.6, 0.2]}
-        walkSpeed={t > T.in2 + 0.15 && t < T.stop ? 230 / (T.stop - T.in2) : 0} hands={REST} />
+        walkSpeed={t > T.in2 + 0.15 && t < T.stop ? 195 / (T.stop - T.in2) : 0} hands={REST} />
     </Cam>
   );
 };
@@ -658,7 +808,7 @@ export const S18: React.FC<ShotProps> = ({t, T}) => {
       <Cam t={t} keys={keys}>
         <Garden t={t} H={1300} moonX={900} torch={0.55} warm={heal} />
         <ActingPerson look={PETER_ICON} x={150} y={1700} scale={0.78} t={t} seed={204} acting={[[-1, 'confusion'], [T.healed + 0.2, 'awe']]} aim={[0.7, 0]} hands={REST} />
-        <Servant t={t} hand={mix([166, -515], [70, -300], sv)} expr={[[-1, 'fear' as never], [T.healed + 0.1, 'awe' as never]]} />
+        <Servant t={t} hand={mix(OWN_EAR, [70, -300], sv)} expr={[[-1, 'fear' as never], [T.healed + 0.1, 'awe' as never]]} />
         {heal > 0 && <g style={{mixBlendMode: 'screen'}}><Glow x={earW[0]} y={earW[1]} r={90 + 30 * heal} o={0.7 * Math.sin(Math.min(1, heal) * Math.PI) + 0.15} col="#FFE6B0" /></g>}
         <ActingPerson look={CHRIST} x={CX} y={CG} scale={CS} t={t} seed={61} holy acting={[[-1, 'gentle'], [T.healed + 0.3, 'calm']]} aim={[0.7, 0.3]} turn={0.2}
           hands={{l: REST.l, r: ch}} handShape={{r: 'open'}} />
