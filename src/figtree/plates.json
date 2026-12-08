@@ -667,6 +667,11 @@
   "hook_b": "hook_b.png",
   "leafy": "leafy.png",
   "olives14": "olives14.png",
-  "olives14_bg": "olives14_bg.png"
+  "olives14_bg": "olives14_bg.png",
+  "road": "road.png",
+  "road_L0": "road_L0.png",
+  "road_L1": "road_L1.png",
+  "road_L2": "road_L2.png",
+  "road_L3": "road_L3.png"
  }
 }
