@@ -76,3 +76,7 @@
 - **GO Job E — no delete needed (cloud):** run `python blender_scripts/fig_temple_fall.py --samples 32` WITHOUT `--skip-existing`.
   It writes the same frame numbers (0001 + 0004–0048) and overwrites every old PNG, so nothing has to be deleted. Push the
   PNGs to afa-sfx-private/renders/figtree_v2/s14/ in one commit, commit the new s14_track.json here, add a STATUS line.
+- **GO Job F (cloud) — AFTER Job E:** the road plate's camera now aims 11° further right so the fig tree stands IN the shot
+  (it was just outside the frame). `git pull`, then run the road plate the same way as in Job D but WITHOUT `--resume` (--resume would keep the old
+  road_L*.png layers); it overwrites road.png + road_L0..L3.png and road.json. Push the PNGs to
+  afa-sfx-private/renders/figtree_v2/plates/, commit road.json + src/figtree/plates.json here, add a STATUS line.

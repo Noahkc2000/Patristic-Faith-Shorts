@@ -211,12 +211,14 @@ def plate_road(preview):
     # v2 preview: 5 m up and 19 m back the road was a thin pale line under a field of grass. Now a person's eye height
     # (above the ground UNDER the camera), 11 m from the road: the road is a clear band, the walkers read, the tree right
     zc = ground_of(land, -3.0, 0.0)[0]
-    C, T = (-3.0, 0.0, zc + 2.4), (3.0, 40.0, zc - 2.2)
+    # v3 (owner 2026-12-08: the tree must be IN the shot): aimed 11° further right — the fig tree (6, 14) now stands at about
+    # 84% of the frame width instead of just outside it; the walkers start at road x −2 (left third) and walk toward it
+    C, T = (-3.0, 0.0, zc + 2.4), (11.0, 40.0, zc - 2.2)
     cam = fk.camera('CAM_road', C, T, lens=30, fstop=8.0, focus=(4, 12, 0.5))
     g = lambda x: (x, 11.2 + 0.9 * math.sin(x * 0.05) - 0.0012 * (x - 6) ** 2 + 0.3, ground_of(land, x, 11.5)[0])
     # 1440 wide (sensor fit is VERTICAL, so the framing is the same, plus 180 px each side): the near layers slide FASTER
     # than the frame when the camera tracks the walkers (parallax), so they need picture beyond the frame edges
-    done('road', cam, {'tree': (TREE[0], TREE[1], ground_of(land, *TREE)[0]), 'roadL': g(-14), 'roadM': g(-4), 'roadR': g(4), 'roadC': g(0)}, 96, preview, (1440, 1920))
+    done('road', cam, {'tree': (TREE[0], TREE[1], ground_of(land, *TREE)[0]), 'roadL': g(-14), 'roadM': g(-4), 'roadR': g(4), 'roadC': g(0), 'roadW': g(-2)}, 96, preview, (1440, 1920))
     if not preview:
         # 4 depth slices: near grass (< 6 m), the road + tree band (< 30 m), our slope (< 160 m), valley/Temple/city/hills
         groups = classify(cam, [6.0, 30.0, 160.0])

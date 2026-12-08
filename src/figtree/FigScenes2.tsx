@@ -211,15 +211,17 @@ export const S3: React.FC<ShotProps> = ({t, T}) => {
   const roadY = (x: number) => {
     const L = A.roadM, R = A.roadR;
     if (!L || !R) return 1125;
-    return lin(L.y, R.y, (x - L.x) / (R.x - L.x));
+    return lin(L.y, R.y, (x + 180 - L.x) / (R.x - L.x));        // world x → plate px (+180)
   };
   const s0 = groundScale('road', roadY(300), 1.76);
   const mps = 1.3, speed = (mps * 740) / 1.76;                       // rig units per second for 1.3 m/s
-  const x0 = (A.roadM?.x ?? 250) - 40;
+  const x0 = (A.roadW?.x ?? A.roadM?.x ?? 250) - 180;          // v3: anchors are plate px; the plate is drawn at x −180
   const lead = (tt: number) => x0 + Math.max(0, tt - T.but1) * speed * s0;
   const camX = (tt: number) => lead(tt) + 60;
-  const keys: CamKey[] = [{t: T.but1, x: camX(T.but1), y: roadY(lead(T.but1)) - 70, z: 1.42}, {t: T.full1, x: camX(T.full1), y: roadY(lead(T.full1)) - 80, z: 1.38, ease: 'sine'},
-    {t: T.those, x: camX(T.those), y: roadY(lead(T.those)) - 90, z: 1.36, ease: 'sine'}];
+  const keys: CamKey[] = [{t: T.but1, x: camX(T.but1), y: roadY(lead(T.but1)) - 70, z: 1.42}, // v3: on "full leaf" pull back so the tree in full leaf and the walkers heading for it share the frame
+    {t: T.full1 - 0.5, x: camX(T.full1 - 0.5), y: roadY(lead(T.full1)) - 80, z: 1.3, ease: 'sine'},
+    {t: T.full1 + 0.35, x: (lead(T.full1) + (A.tree?.x ?? 1100) - 180) / 2, y: 1130, z: 1.12, ease: 'cubic'},
+    {t: T.those, x: (lead(T.those) + (A.tree?.x ?? 1100) - 180) / 2 + 8, y: 1124, z: 1.14, ease: 'sine'}];
   const walkers: [Look, number, number, number][] = [[JOHN_APOSTLE, 13, -150, -6], [ANDREW, 23, -100, -2], [PETER_ICON, 33, -52, 3]];
   return (
     <Stage t={t} keys={keys}>
