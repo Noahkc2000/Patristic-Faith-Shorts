@@ -27,3 +27,5 @@
   nor `blender_scripts/fig_leaf_textures.py` (both run by `tools/fetch_fig_assets.sh`) creates them, so a fresh PC has no cypress cards.
   Please commit the generator (or the cards' recipe). Job A (S14) will probably hit the same error.
 - Job B (S12) started on PC: GPU, about 20 s/frame, 64 frames (about 21 min).
+- **Job B (S12) DONE on PC:** 64/64 frames, GPU (CUDA; OptiX unavailable, old NVIDIA driver), ~20 s/frame. Pushed to afa-sfx-private/renders/figtree_v2/s12/ (commit d43e639).
+- Cypress cards copied; olives14 quality check + Job C (S7) started on PC (check first, then S7).
