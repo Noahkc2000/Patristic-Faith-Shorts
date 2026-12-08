@@ -446,3 +446,11 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   the edge (knees bend), grips, and flips. Show the set-up before the action.
 - (fig v3) SPRING = a touch of warm sun from the left (rays + wash + pollen) when the season turns. Coin clanks were disliked:
   no metallic jingles. Keep the score the owner liked (prayer score) when asked "same music".
+- (fig v3) PLATE LIST SAFETY: tools/fig_plates_json.py now MERGES — a machine that holds only some plates (the PC) once rebuilt
+  plates.json from its own folder and every other plate vanished (black backgrounds). Always look at a 1-fps contact sheet of
+  the FULL final before sending; it caught this.
+- (fig v3) A Blender plate must frame what the line names: the road camera missed the fig tree ("in full leaf") by a few degrees
+  in v2 and v3's first render — check named subjects are IN the plate before compositing. Mark 11:13 page = same readable-page fix.
+- (fig v3) Glides over a dark page don't count as visual changes (qa_retention R5) and a fade between two text blocks reads as a
+  crossfade (H5): use hard cuts, and on a payoff line CUT to the thing the verse is about (Jeremiah 8:13 "leaves are withered"
+  → the fig tree's own browning crown).
