@@ -50,6 +50,12 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   RETENTION ENGINE (§8 there, owner stressed it): sound+motion+first word ≤0.3 s, hook stack (picture = line 1 = on-screen text,
 #   readable on mute by ~1 s), line 1 ≤15 words; no dead air (`tools/tighten_vo.py`), `tools/qa_pacing.py` on every VO; fix
 #   each known drop-off point; one honest comment question per video (pinned comment); quality pace, NEVER brainrot.
+# ★★ ANIMATION PHYSICS MASTER CLASS (owner, 2026-12-08) — BOTH channels (Christian + Stickman + long-form): load the skill
+#   `.claude/skills/animation-physics/` before animating ANY person, animal or held object. Body mechanics + joint limits, every
+#   facial expression with its body/breath/skin companions, walk/run/jump/sit/kneel/fall/get up, ★ HOLDING AND CARRYING (its own
+#   file 04 — read it every time a hand touches anything: contact, wrap, layering, grip per object, weight, hand-overs),
+#   stretching/workouts, riding, weapons, dancing, praying, eating, and the pre-render physics audit (06_CHECKLIST.md).
+#   Channel skills still decide LOOK and RULES (reverence, Doodle Folk, SNAP springs); this skill decides PHYSICS.
 # ★ MOTION + REALISTIC SETS (owner, 2026-12-07): read `.claude/skills/apostolic-shorts/references/MOTION_PHYSICS_AND_REALISTIC_SETS.md`
 #   before any character action or set: movement/physics cycles, face+body expressions, contact shadows, rim light, CameraRig,
 #   PropPop and realistic Blender period sets — taken from the Stickman skill, adapted to reverence; character looks UNCHANGED.

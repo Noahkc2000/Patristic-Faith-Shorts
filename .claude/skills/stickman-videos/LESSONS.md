@@ -300,3 +300,5 @@
 - Repeated hits (hoof taps): quiet (≈ −26 dB pre-master) and each clip cut short (≤ 0.16 s + fade) so the sound ends on the
   last visible hit.
 - Staging: a reaching hand must not pass BEHIND another character — put the person who acts in front.
+- (2026-12-08, owner) Animation physics master class for BOTH channels: `.claude/skills/animation-physics/` — load it before
+  any character animation; holding/carrying (file 04) is the owner's top concern ("Claude gets this wrong so often").

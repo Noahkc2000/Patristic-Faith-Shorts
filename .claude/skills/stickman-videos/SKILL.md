@@ -38,6 +38,10 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
   (each device crops a different part, so a frame gets cut off).
 
 ## 1. Files in this skill
+- **`../animation-physics/` — THE ANIMATION PHYSICS MASTER CLASS (owner, 2026-12-08), shared with the Christian channel:
+  load it before animating any stick figure, animal or held prop. `references/04_HOLDING_AND_CARRYING.md` every time a mitten
+  touches anything; `06_CHECKLIST.md` with the slip-up audit before every render. Stickman may exaggerate timing (SNAP springs,
+  cartoon falls) but never break the physics: contact, weight, balance, joint limits, gravity.**
 - **★★★ `references/PRE_RENDER_CHECKLIST.md` — THE DOUBLE-CHECK RULE (owner, 2026-12-07: "i know you can do these
   things first try … double check and create a rule around this"). Run it on every beat before the full render and on
   the final contact sheet: facts ledger per pose/injury/part, left/right for people facing camera, one rig scale per shot,

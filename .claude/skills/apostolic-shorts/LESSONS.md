@@ -468,3 +468,5 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   OrganicFigure.tsx): springs instead of linear moves, anticipation/snap/settle on the word, the pelvis→torso→head→arms→cloth
   cascade, velocity squash/stretch about the feet (never holy figures), micro-idle + frame-snapped blinks, soft 2-bone IK,
   weight shift, momentum stops, arcs, prop coupling. Helpers are closed-form so any frame renders identically out of order.
+- (2026-12-08, owner) Animation physics master class for BOTH channels: `.claude/skills/animation-physics/` — load it before
+  any character animation; holding/carrying (file 04) is the owner's top concern ("Claude gets this wrong so often").

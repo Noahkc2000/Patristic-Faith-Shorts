@@ -23,6 +23,9 @@ Idea bank: `docs/VIDEO_IDEAS.md`.**
 a tool's default look. Background rule changes apply only to the videos/channel the owner names.
 
 Files in this skill (open them when the step needs them):
+- **`../animation-physics/` — THE ANIMATION PHYSICS MASTER CLASS (owner, 2026-12-08), shared with the Stickman channel:
+  load it before animating any person, animal or held object. File `references/04_HOLDING_AND_CARRYING.md` every time a hand
+  touches anything; `06_CHECKLIST.md` on full-size stills before every render. Reverence rules here still win on holy figures.**
 - **`references/REALISM_STANDARD.md` — READ FOR EVERY VIDEO (owner, 2026-12-07): real detailed places (Blender plates), characters
   on measured ground, depth-slice parallax for camera moves, planted walking, rigid-body physics for anything that falls/tips,
   holy anger that reads, Christ's even hair, textures + colour grade, varied trees, research first.**

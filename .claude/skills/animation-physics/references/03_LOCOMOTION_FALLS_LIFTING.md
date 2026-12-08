@@ -1,0 +1,158 @@
+# 03 — Walking, running, jumping, sitting, kneeling, picking up, falling, getting up
+
+All at 30 fps. Use `walkCycle` / `plantedStride` / `walkTravel` (src/engine/PhysicsEngine.ts) for Christian-channel walks;
+the Stickman biomechanical locomotion module for Stickman. Ground speed must match the foot (no moonwalking): the planted
+foot's world position stays fixed while the body travels over it.
+
+---
+
+## Part A — The walk
+**Key poses per step (one step = 15–16 f at a normal 1.4 m/s; a stride = two steps):**
+1. **Contact** (f 0): front heel touches, leg straight-ish, back toes still on the ground, legs at their widest. Arms at
+   their widest swing (opposite arm forward). Body at medium height.
+2. **Down / recoil** (f 3–4): the front foot goes flat, the knee bends to absorb weight — the LOWEST point of the hips.
+   The back foot's heel lifts. Arms continue a little (drag).
+3. **Passing** (f 7–8): the weight-bearing leg straight under the body, the free leg swings past with the knee bent and
+   the foot lifted 5–10 cm (toes pointing down a bit). Arms pass the hips.
+4. **Up / high point** (f 10–12): the standing leg pushes on the ball of the foot, heel up — the HIGHEST point of the hips.
+   The free leg reaches forward.
+5. Next contact (f 15–16) on the other foot.
+
+**Body parts in a walk:**
+- **Hips** bob up and down TWICE per stride (5–8 % of leg length, ≈ 4–5 cm for an adult), tilt down on the side of the
+  swinging leg (4–6°), and rotate forward with the swinging leg (5–8°). Move sideways over the standing foot (2–4 cm).
+- **Shoulders** counter-rotate against the hips (opposition) and tilt opposite to the hips.
+- **Arms** swing opposite to the legs, 20–30° forward / 10–15° back; forearm lags 2–3 f; elbows slightly bent.
+- **Head** bobs less than the hips, stays level, lags 1–2 f behind the hips' bob.
+- **Feet** roll heel → flat → ball → toes; toes bend at push-off; the feet land almost on one line (not two wide tracks).
+- **Lean** slightly forward in proportion to speed (2–5° normal walk).
+- **Cloth and hair** bounce twice per stride, lagging 2–4 f.
+
+**Walk variations:**
+| Walk | Step | Character |
+|---|---|---|
+| Normal | 15–16 f | as above |
+| Brisk / purposeful | 12–13 f | longer stride, more arm swing, forward lean 5–8° |
+| Slow / tired / old | 20–28 f | short steps, feet barely lift (shuffle), head down, knees bent, maybe a staff (3-point gait: staff then weak leg then strong leg) |
+| Sad | 18–24 f | slumped, arms barely swing, head down, feet drag |
+| Happy / bouncy | 12–14 f | bigger up-and-down, up on the toes, arms swing high |
+| Proud / swagger | 16–18 f | chest out, shoulders rotate a lot, slow wide arm swing |
+| Sneak / tiptoe | 20–30 f | crouched, on the toes or heel-to-toe very slowly, arms up for balance, head forward, long hold at each contact; big careful steps or tiny ones; the body's weight shifts fully before each step |
+| Carrying weight | file 04 | shorter, slower, wider stance, counter-lean |
+| Injured / limp | uneven | short fast step on the hurt leg (less weight time), longer on the good leg, the head bobs DOWN when the good foot lands |
+| On slopes | — | uphill: lean forward, shorter steps, knees high, on the toes; downhill: lean back, knees bent, small braking steps |
+| Stairs up | 18–24 f per step | the whole foot (or ball) on the step, lean forward, push with the front leg, hand on the rail |
+| Stairs down | 15–20 f per step | lead with the toes, the standing knee bends to lower the body, look down at the steps |
+
+**Turning while walking:** the head and eyes turn first, the next step lands rotated (the foot points into the turn),
+the body follows; sharp turns pivot on the ball of the foot.
+**Starting:** lean forward → the first step is shorter → full stride by step 3.
+**Stopping:** a braking step with the foot planted ahead, the body rocks forward then back, the other foot comes beside it,
+cloth and hair swing forward and settle (6–12 f).
+
+## Part B — Running
+- A run has a **flight phase** (both feet off the ground) — a walk never does.
+- Key poses (one step 7–8 f at a jog/run): **contact** (foot lands UNDER the hips, slightly ahead, on the mid/forefoot) →
+  **down** (lowest, knee bent, absorbs) → **push-off** (back leg fully extended, ankle pushes) → **flight** (both feet off,
+  the body highest; the swinging leg's knee drives forward and up, the heel kicks up toward the buttock).
+- Lean forward 5–15° (more while accelerating, `leanDeg(accel/g)`), from the ankles, not bent at the waist.
+- Arms bent ~90° at the elbow, swing forward-and-back (not across the body), hands loose fists, reaching chin height
+  forward and hip back. Opposition is stronger than in a walk.
+- Head steady, eyes forward; the body bobs vertically 5–10 cm.
+- Speeds: jog 2.5–3.5 m/s (9–10 f per step), run 4–6 m/s (7–8 f), sprint 7–10 m/s (5–6 f, knees very high, big lean).
+- **Starting a run:** a dip and a strong lean, the first steps short and fast with a big forward lean, straightening up
+  over 4–6 steps. **Stopping:** 2–4 braking steps with the body leaning BACK, the feet landing ahead of the hips, arms
+  forward for balance; dust kicks up (`KickUp`).
+- Cloth trails horizontally behind; hair streams back.
+
+## Part C — Jumping and landing
+1. **Anticipation:** crouch (knees bend 60–90°, hips back, arms swing BACK and down) 6–10 f.
+2. **Launch:** arms swing forward and up, legs extend explosively, the ankles push, toes last to leave 3–4 f.
+3. **Airborne:** the body follows a parabola (gravity!) — height h needs time 2√(2h/g): a 30 cm jump ≈ 15 f in the air,
+   60 cm ≈ 21 f. The body tucks a little at the top (knees up), then reaches the legs down before landing. Hang time is
+   real; don't float.
+4. **Landing:** toes then heels touch, knees bend deeply to absorb (6–10 f), the hips drop below standing height,
+   arms swing forward for balance, the head and cloth continue down 2–3 f after the body, then a recovery rise. A hard
+   landing adds a hand touching the ground and a camera shake for heavy bodies (`impactShake` 3–6 px, 5 f).
+- Long jump: a forward lean, the arms reach forward, landing with the feet ahead and falling forward.
+
+## Part D — Sitting down and standing up
+**Sit down (30–40 f):** look back at the seat (or feel it with the back of the legs) → feet placed close to the seat →
+the body leans forward from the hips (the head goes forward over the knees to keep the COM over the feet) → hips go back
+and down, knees bend → hands may touch the thighs or the armrests → contact (hips land, 1–2 f settle, the body and cloth
+compress) → the back straightens and leans back into the chair. Old/tired: hands on the armrests take the weight, a
+final "drop" of the last 5 cm.
+**Stand up (30–45 f):** feet pulled back under the knees → lean the chest forward until the nose is over the toes
+(this is ESSENTIAL: nobody stands straight up from a chair without leaning forward) → push (hands on thighs/armrests if
+tired) → hips lift → the body straightens, the head rises last → a small settle and a weight shift.
+**Sitting idle:** weight on the sitting bones, the back slumps a bit over time, legs crossed/uncrossed every 20–60 s,
+hands rest on the thighs, table or armrests; feet on the floor (they don't dangle unless the seat is high or the
+person is a child).
+**Sitting on the ground:** cross-legged, kneeling back on the heels, side-sitting with the legs folded to one side;
+getting down goes through a kneel or a hand on the ground.
+
+## Part E — Kneeling, crouching, lying down
+- **Kneel down (25–40 f):** one foot steps forward, the body lowers (the back knee bends) with the back straight, the back
+  knee touches the ground softly (no thud unless in anguish), then the other knee joins (double kneel). The hands may touch
+  the front knee or the ground for support. **Kneeling posture:** knees under the hips, shins on the ground, the toes
+  either tucked or flat, the bottom above the heels (upright kneel) or resting on the heels (sitting kneel).
+- **Getting up from a kneel:** one foot forward (lunge), hand on that knee, push up, the head rises last.
+- **Crouch/squat:** heels down (or up on the balls for a quick crouch), knees over the toes, hips back, back straight or
+  rounded forward, arms forward for balance or resting on the knees.
+- **Lying down:** sit → lean back on one elbow → lower the back → the head last. Lying still: the body sinks into soft
+  surfaces, the arms and legs fall to the sides with gravity, hair spreads, breathing visible in the belly.
+- **Getting up from lying (45–90 f):** roll to the side → push up on the arm → sit → hands and knees or a kneel → stand.
+  Fast (startled) version 20–30 f, but still through those stages.
+
+## Part F — Bending to pick something up (detail in file 04)
+- **Light object:** bend at the hips with slightly bent knees (a "hinge"), one hand reaches down, the other hand may rest
+  on the knee or swing back for balance, one leg can lift behind as a counterweight (golfer's pick-up).
+- **Heavy object:** squat (knees bend, back straight, the object close between the feet), both hands, lift with the legs,
+  the head and chest come up together.
+- The eyes look at the object BEFORE and DURING the reach, and leave it only once it is held.
+
+## Part G — Pushing, pulling, climbing
+- **Push:** lean INTO the object 15–45° (more for heavy), arms extended or bent at the chest, back leg extended behind,
+  front knee bent, feet dig in (a foot may slip). The object starts slowly (`heavyMove`: no bounce, slow start).
+  The harder the push, the more lean and the lower the hips. If the object suddenly gives, the pusher stumbles forward.
+- **Pull:** lean BACK away from the object, arms straight, hips low, feet ahead pressing, the grip tight; walking
+  backward in small steps. If a rope snaps: fall backward.
+- **Climb a ladder/wall:** three points of contact at all times; hand-hand-foot-foot rhythm, the body close to the wall,
+  arms pull and legs push; knees go up high.
+- **Climb over a wall/fence:** hands on top, a jump/pull, a knee or foot goes on top, the body rolls/swings over, the
+  landing on the far side.
+- **Opening a door:** reach to the handle (the eyes find it), turn the wrist, pull/push with the body leaning, the door
+  swings on its hinges (an arc), the other hand may push; walk through as it opens.
+
+## Part H — Falling
+**Always:** gravity is constant. A body falling from standing (trip) hits the ground in ~0.5–0.7 s (15–20 f) because it
+rotates around the feet. A free fall from h metres takes √(2h/9.8) s: 1 m = 14 f, 2 m = 19 f, 3 m = 23 f, 5 m = 30 f.
+Things never drift down slowly (except feathers, leaves, paper, cloth).
+
+| Fall | What happens |
+|---|---|
+| **Trip forward** | the foot catches (stops), the upper body keeps moving forward, the arms fly forward to catch, 1–2 stumbling steps try to get the feet under the COM; if that fails: hands hit first, elbows bend, then knees, then the chest; the head is held up; a slide on smooth ground |
+| **Slip backward** (ice, banana) | the feet shoot forward (the slipping foot fast!), the body goes horizontal in the air for 2–4 f, arms flail up and back, the bottom lands first, then the back, the head whips back last (cartoon/Stickman can exaggerate the airtime) |
+| **Faint / collapse** | the knees buckle first, the body folds down roughly straight (not stiff like a plank), the hips go back, the body tips to the side or back, the head falls last and limply; arms don't break the fall; the eyes roll up/close before |
+| **Pushed/hit backward** | the impact point moves first (chest), the head and arms lag (whiplash), back-steps try to recover, then the bottom → back → head |
+| **Fall from a height** | the body rotates slowly (keeps its spin from the moment it left), arms and legs flail or spread; landing: feet → knees bend → roll (a trained fall: feet, side of the calf, hip, back of the shoulder) |
+| **Stiff plank fall** (comedy, Stickman only) | rotates around the feet as a rigid body: ~20–25 f for an adult (it speeds up as it goes), a bounce of the whole body on impact (restitution 0.1–0.2) |
+
+**Impact:** the first contact point stops; everything else keeps going and piles on (the head, the arms, hair, cloth
+follow 1–4 f later); a small bounce of soft parts (2–3 % squash on flesh), dust (`impactBurst`), a camera shake for
+heavy falls. Then STILLNESS for 10–30 f (stunned) before any movement — never pop straight back up.
+
+**Falling objects** use `fall` + `impactSquash` + `bounce` with `RESTITUTION` (stone/metal 0.2, wood/scroll 0.45, rubber
+0.8). Long things (poles, swords) land on one end, then slap flat; round things roll and slow; paper and cloth glide and
+rock side to side (falling-leaf motion) before settling.
+
+## Part I — Getting up after a fall
+stillness → a groan, the head lifts → hands under the shoulders → push up to the hands and knees (or sit up) → check the
+hurt place (a hand to the head/elbow/knee) → one foot forward → push up on the knee → stand, maybe unsteady (a balance
+correction step), brush off the dust (two quick sweeps of the hand on the clothes). Time: 45–90 f; faster if in danger.
+
+## Part J — Being hit / bumped (never graphic)
+- The hit point moves first and fastest; the body curls around it; the head whips the other way 2–3 f later.
+- Recoil size scales with the hit: a bump = a step and a sway; a heavy blow = lifted off the feet only for huge forces.
+- Bumping into a wall/door: the face/hands stop, the body compresses 2–3 f, a bounce back, the hand goes to the hurt spot.
+- Christian channel: show the idea symbolically, no graphic violence (CLAUDE.md §11).
