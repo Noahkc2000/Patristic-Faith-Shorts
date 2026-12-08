@@ -662,6 +662,7 @@
  },
  "_files": {
   "crown": "crown.png",
+  "dead": "dead.png",
   "hook_a": "hook_a.png",
   "hook_b": "hook_b.png",
   "leafy": "leafy.png",

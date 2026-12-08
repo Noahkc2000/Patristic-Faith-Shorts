@@ -71,3 +71,4 @@
   `python blender_scripts/fig_temple_fall.py --samples 32 --skip-existing` (GPU). Push the PNGs to
   afa-sfx-private/renders/figtree_v2/s14/ in one commit, commit the new s14_track.json here, and add a STATUS line.
 - **Job D 2-4/6 DONE: hook (hook_a + hook_b), leafy, crown** (GPU, exit 0). PNGs pushed to afa-sfx-private/renders/figtree_v2/plates/ (0b4655e); jsons + src/figtree/plates.json committed here. dead is rendering; then road; then Job E.
+- **Job D 5/6 DONE: dead** (GPU, exit 0). Pushed to afa-sfx-private/renders/figtree_v2/plates/ (dd7a435); dead.json + plates.json committed. road is rendering (last), then Job E.
