@@ -694,6 +694,10 @@ export type StickProps = {
   pose?: keyof typeof POSES; poses?: [number, keyof typeof POSES][];
   hands?: {l?: Pt; r?: Pt}; handShape?: {l?: HandShape; r?: HandShape};
   hold?: {l?: React.ReactNode; r?: React.ReactNode};
+  /** GRIP a held handle in the fist (magnifier, torch, bat…): the held node is drawn in a frame centred in the fist whose
+   *  −y axis runs ALONG THE HANDLE, perpendicular to the forearm and on the upward side; the number = extra wrist tilt in
+   *  degrees (+ = tip leans clockwise). Draw the prop with the grip point at (0, 0) and its business end toward −y. */
+  holdGrip?: {l?: number; r?: number};
   viseme?: Viseme;
   lookX?: number; lookY?: number; turn?: number; tilt?: number;
   flip?: boolean;
@@ -1064,7 +1068,13 @@ export const Stick: React.FC<StickProps> = (p) => {
           return (
             <g key={side}>
               <path d={`M ${a.S[0]} ${a.S[1]} Q ${a.C[0]} ${a.C[1]} ${a.T[0]} ${a.T[1]}`} stroke={LIMB} strokeWidth={kid ? 12 : 13.5} fill="none" strokeLinecap="round" />
-              {held && <g transform={`translate(${a.T[0] + Math.cos(a.ang) * 14} ${a.T[1] + Math.sin(a.ang) * 14})`}>{held}</g>}
+              {held && (() => {
+                const cx = a.T[0] + Math.cos(a.ang) * 14, cy = a.T[1] + Math.sin(a.ang) * 14;
+                const grip = p.holdGrip?.[side];
+                if (grip == null) return <g transform={`translate(${cx} ${cy})`}>{held}</g>;
+                const th = (Math.cos(a.ang) >= 0 ? a.ang : a.ang + Math.PI) * 180 / Math.PI + grip;
+                return <g transform={`translate(${cx} ${cy}) rotate(${th})`}>{held}</g>;
+              })()}
               {!p.handOff?.includes(side) && <Mitten W={a.T} ang={a.ang} shape={shape} s={kid ? 1.05 : 1.22} up={-1} color={p.bandage?.includes(side) ? '#F2EFE6' : LIMB} />}
               {p.bandage?.includes(side) && <path d={`M ${a.T[0] - 10} ${a.T[1] - 12} l 20 22 M ${a.T[0] + 8} ${a.T[1] - 14} l -18 26 M ${a.T[0] - 16} ${a.T[1] + 2} l 30 4`} stroke="#C9C3B4" strokeWidth={3} strokeLinecap="round" />}
               {p.cast?.includes(side) && (() => {

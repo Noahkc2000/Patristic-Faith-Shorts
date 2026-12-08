@@ -8,7 +8,7 @@ import type {BeatProps} from '../../timeline';
 import {PROF, OFFICER, CIRCUS, ZOO, LADY, WORKMAN, PFUNGST} from '../cast';
 import {Easel, Report, Magnifier} from '../Props';
 import {SEG, T} from '../HorseHUD';
-import {H, S, Yard, Vig, clamp, easeOut, HeldGlass} from './common';
+import {H, S, Yard, Vig, clamp, easeOut, glassGrip} from './common';
 
 const COMMISSION = [PROF, OFFICER, ZOO, CIRCUS];
 
@@ -43,7 +43,7 @@ export const B12Circus: React.FC<BeatProps> = ({t, beat, w: ww}) => {
       <CameraRig t={t} cine base={{x: 520, y: 1000, z: 1.06}} moves={[{kind: 'punch', t: T.circus - 0.04, z: 1.1, to: [420, 980], hold: 1.2}, {kind: 'push', t0: beat.start, t1: beat.end, z0: 1.06, z1: 1.1, to: [480, 960]}]}>
         <Yard t={t} wallBase={1040} />
         <H x={820} y={1560} pm={250} t={t} id="b12" ears={0.6} lookX={-1} lookY={0.2} noTaps />
-        <S look={CIRCUS} x={330} y={1620} scale={0.86} t={t} lean={-up * 6} pose="explain" poses={[[spot - 0.15, 'reach']]} expression="skeptical" expressions={[[spot, 'determined']]} turn={0.7} lookX={0.9} hold={{r: <HeldGlass id="b12m" />}} />
+        <S look={CIRCUS} x={330} y={1620} scale={0.86} t={t} lean={-up * 6} pose="explain" poses={[[spot - 0.15, 'reach']]} expression="skeptical" expressions={[[spot, 'determined']]} turn={0.7} lookX={0.9} {...glassGrip('r', 'b12m', 30)} />
       </CameraRig>
       <Vig />
     </>

@@ -9,7 +9,7 @@ import type {BeatProps} from '../../timeline';
 import {OSTEN, PROF, OFFICER, CIRCUS, ZOO} from '../cast';
 import {Easel, CalendarSlate, PocketWatch, Newspaper, Magnifier} from '../Props';
 import {SEG, T, w} from '../HorseHUD';
-import {H, S, Yard, Vig, clamp, easeOut, HeldGlass} from './common';
+import {H, S, Yard, Vig, clamp, easeOut, glassGrip} from './common';
 
 /** b01 — frame 1: the hoof slams down (dust + click), the slate says 3 + 2, three experts lean in; punch onto Hans on "maths" */
 export const B01Hook: React.FC<BeatProps> = ({t, beat}) => {
@@ -25,8 +25,9 @@ export const B01Hook: React.FC<BeatProps> = ({t, beat}) => {
         <Easel x={250} y={620} s={0.82} t={t} lines={['3 + 2 = ?']} answer="5" answerT={last + 0.04} tick={last + 0.12} fs={92} />
         <H x={620} y={1520} pm={262} t={t} id="b01" ears={0.9} lookX={-0.7} lookY={0.3} />
         {/* the experts crowd in from the right foreground, bent toward the hoof */}
-        <S look={PROF} x={960} y={1760} scale={0.92} t={t} lean={-10} expression="skeptical" expressions={[[last + 0.1, 'shocked']]} lookX={-0.8} lookY={0.4} turn={-0.6} pose="pointL" hold={{l: <HeldGlass id="b01m" dir={-1} />}} />
-        <S look={OFFICER} x={790} y={1840} scale={1.02} t={t} lean={-6} expression="curious" expressions={[[last + 0.08, 'shocked']]} lookX={-0.9} lookY={0.5} turn={-0.5} />
+        {/* the officer stands behind; the professor in front, reaching toward the hoof with his magnifier */}
+        <S look={OFFICER} x={980} y={1760} scale={0.92} t={t} lean={-6} expression="curious" expressions={[[last + 0.08, 'shocked']]} lookX={-0.9} lookY={0.5} turn={-0.5} />
+        <S look={PROF} x={800} y={1840} scale={1.02} t={t} lean={-10} expression="skeptical" expressions={[[last + 0.1, 'shocked']]} lookX={-0.8} lookY={0.4} turn={-0.6} pose="pointL" hands={{l: [-160, -250]}} {...glassGrip('l', 'b01m', -35)} />
       </CameraRig>
       <Vig />
     </>
@@ -45,7 +46,7 @@ export const B02Inspect: React.FC<BeatProps> = ({t, w: ww}) => {
         {/* zoo director at the head, looking in an ear */}
         <S look={ZOO} x={170} y={1450} scale={0.64} t={t} expression="thinking" expressions={[[shrugT, 'confused']]} pose="reach" poses={[[shrugT, 'shrug']]} turn={0.6} lookX={0.8} lookY={-0.3} />
         {/* the professor with the magnifier at the hoof */}
-        <S look={PROF} x={330} y={1640} scale={0.7} t={t} lean={t < shrugT ? -14 : 0} expression="skeptical" expressions={[[shrugT, 'confused']]} pose="point" poses={[[shrugT, 'shrug']]} turn={0.4} lookX={0.4} lookY={0.8} hold={t < shrugT ? {r: <HeldGlass id="b02m" />} : undefined} />
+        <S look={PROF} x={330} y={1640} scale={0.7} t={t} lean={t < shrugT ? -14 : 0} expression="skeptical" expressions={[[shrugT, 'confused']]} pose="point" poses={[[shrugT, 'shrug']]} turn={0.4} lookX={0.4} lookY={0.8} {...(t < shrugT ? {...glassGrip('r', 'b02m', 35), hands: {r: [165, -250] as [number, number]}} : {})} />
         {/* officer peering under the belly from the far side (head showing under the barrel) */}
         <S look={OFFICER} x={720} y={1640} scale={0.7} t={t} expression="curious" expressions={[[shrugT, 'confused']]} pose="idle" poses={[[shrugT, 'shrug']]} turn={-0.3} lookY={-0.4} />
         {/* circus manager at the tail */}

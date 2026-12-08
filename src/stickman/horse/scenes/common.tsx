@@ -43,5 +43,11 @@ export const Vig: React.FC<{s?: number}> = ({s = 0.2}) => <Vignette strength={s}
 
 /** a magnifier HELD in a Stick hand (body units): lens forward-up, handle into the mitten */
 import {Magnifier} from '../Props';
-export const HeldGlass: React.FC<{id: string; dir?: 1 | -1; up?: boolean}> = ({id, dir = 1, up = false}) =>
-  up ? <Magnifier x={0} y={-172} s={0.75} r={0} id={id} /> : <Magnifier x={149 * dir} y={-86} s={0.75} r={60 * dir} id={id} />;
+/** a magnifying glass GRIPPED by its handle: use with the Stick props `holdGrip={{r: tilt}}` and `handShape={{r: 'hold'}}`
+ *  (spread `...glassGrip('r', tilt)`). The fist closes round the middle of the handle; the lens sits above the fist. */
+export const HeldGlass: React.FC<{id: string; s?: number}> = ({id, s = 0.7}) => <Magnifier x={0} y={-(90 + 70) * s} s={s} r={0} id={id} />;
+export const glassGrip = (side: 'l' | 'r', id: string, tilt = 0, s = 0.7) => ({
+  hold: {[side]: <HeldGlass id={id} s={s} />},
+  holdGrip: {[side]: tilt},
+  handShape: {[side]: 'hold' as const},
+});

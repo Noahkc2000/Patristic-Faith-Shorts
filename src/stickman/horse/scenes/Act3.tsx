@@ -7,10 +7,10 @@ import {Motes} from '../../engine/DepthStage';
 import {INK, Mitten, stickMetrics} from '../../Stick';
 import type {BeatProps} from '../../timeline';
 import {OSTEN, PFUNGST, PROF, OFFICER, ZOO, LADY, CIRCUS} from '../cast';
-import {Whisper, ScoreGrid, LiftMark, Magnifier, Easel} from '../Props';
+import {Whisper, ScoreGrid, LiftMark, AimArrow, Magnifier, Easel} from '../Props';
 import {SEG, T} from '../HorseHUD';
 import {hansEye} from '../Hans';
-import {H, S, Yard, Vig, clamp, easeOut, HeldGlass} from './common';
+import {H, S, Yard, Vig, clamp, easeOut, glassGrip} from './common';
 import {Notebook} from './Act2';
 
 /** b19 — "Two men each whisper Hans a number." von Osten at his near ear, Pfungst at the far side; two hidden numbers */
@@ -155,61 +155,81 @@ export const B27Watching: React.FC<BeatProps> = ({t, beat}) => {
   );
 };
 
-/** the asker (side view, facing right) + Hans facing him: shared by b28 and b29/b30 */
-const AskScene: React.FC<{t: number; lean: number; lift: number; id: string; pmH?: number}> = ({t, lean, lift, id, pmH = 250}) => (
+/** the asker (side view, facing right) + Hans facing him: shared by b28 and b29/b30.
+ *  lean 0–1 = von Osten bends toward Hans (the body rotates 12° about his feet); lift 0–1 = his head JERKS UP (rises 30, tips back 12°) */
+const ASK = {x: 250, y: 1640, sc: 0.8, hx: 790, hy: 1610, pm: 250};
+const askHead = (lean: number, lift: number): [number, number] => {
+  const h = -stickMetrics(OSTEN).headY * ASK.sc, th = (lean * 12 * Math.PI) / 180;
+  return [ASK.x + h * Math.sin(th), ASK.y - h * Math.cos(th) - lift * 30];
+};
+const AskScene: React.FC<{t: number; lean: number; lift: number; id: string}> = ({t, lean, lift, id}) => (
   <g>
     <Yard t={t} wallBase={1000} />
     <Easel x={240} y={600} s={0.6} t={t} lines={['4 + 2 = ?']} fs={92} />
-    <g transform={`translate(0 ${-lift * 16})`}>
-      <S look={OSTEN} x={250} y={1640 + lift * 16} scale={0.8} t={t} lean={lean * 12} expression={lift > 0.2 ? 'content' : 'curious'} turn={0.8} lookX={1} lookY={0.5 - lean * 0.4 - lift * 0.4} tilt={-lift * 8} />
+    <g transform={`translate(0 ${-lift * 30})`}>
+      <S look={OSTEN} x={ASK.x} y={ASK.y + lift * 30} scale={ASK.sc} t={t} lean={lean * 12} expression={lift > 0.2 ? 'content' : 'curious'} turn={0.8} lookX={1} lookY={0.5 - lean * 0.4 - lift * 0.5} tilt={-lift * 12} />
     </g>
-    <H x={790} y={1610} pm={pmH} t={t} id={id} ears={1} lookX={-1} lookY={-0.1} />
+    <H x={ASK.hx} y={ASK.hy} pm={ASK.pm} t={t} id={id} ears={1} lookX={-1} lookY={-0.1} />
   </g>
 );
 
-/** b28 — "As the hoof gets close, they lean in." */
+/** b28 — "As the hoof gets close, they lean in." Hans keeps tapping; von Osten bends in — an arrow at his head says LEANS IN */
 export const B28Lean: React.FC<BeatProps> = ({t, beat}) => {
   const lean = easeOut((t - T.lean + 0.2) / 0.5);
+  const [hx, hy] = askHead(lean, 0);
   return (
     <>
       <CameraRig t={t} cine base={{x: 520, y: 1020, z: 1.0}} moves={[{kind: 'push', t0: beat.start, t1: beat.end, z0: 1.0, z1: 1.1, to: [420, 1020]}]}>
         <AskScene t={t} lean={lean} lift={0} id="b28" />
+        <AimArrow x={hx} y={hy} t={t} t0={T.lean} gap={stickMetrics(OSTEN).R * ASK.sc * 1.25} deg={-120} len={120} w={0.8} label="LEANS IN" fs={40} />
       </CameraRig>
       <Vig />
     </>
   );
 };
 
-/** b29 — "On the right number, their head lifts." ECU on von Osten's face: a tiny upward jerk on the 6th tap */
+/** b29 — "On the right number, their head lifts." Close on von Osten: on the 6th tap his head jerks up — circle on his face,
+ *  arrow aimed at it, HEAD UP */
 export const B29Lift: React.FC<BeatProps> = ({t, beat}) => {
   const l = T.lifts;
   const lift = t >= l ? easeOut((t - l) / 0.12) : 0;
-  const m = stickMetrics(OSTEN);
+  const [hx, hy] = askHead(1 - lift, lift);
+  const R = stickMetrics(OSTEN).R * ASK.sc;
   return (
     <>
-      <CameraRig t={t} cine base={{x: 330, y: 1060, z: 1.5}} moves={[{kind: 'punch', t: l - 0.03, z: 1.12, to: [300, 1020], hold: 0.7}]}>
+      <CameraRig t={t} cine base={{x: 380, y: 1330, z: 1.4}} moves={[{kind: 'punch', t: l - 0.03, z: 1.1, to: [360, 1300], hold: 0.7}]}>
         <AskScene t={t} lean={1 - lift} lift={lift} id="b29" />
-        <LiftMark x={250 + 40} y={1640 + m.headY * 0.8 - 40} t={t} t0={l + 0.02} s={0.8} />
+        <LiftMark x={hx} y={hy} r={R * 1.18} t={t} t0={l + 0.03} deg={-60} len={110} w={0.75} label="HEAD UP" fs={38} />
       </CameraRig>
       <Vig />
     </>
   );
 };
 
-/** b30 — "Hans stops." The hoof stays down, ears flick; everyone holds still */
-export const B30Stops: React.FC<BeatProps> = ({t, beat}) => (
-  <>
-    <CameraRig t={t} cine base={{x: 600, y: 1300, z: 1.2}} moves={[{kind: 'impact', t: T.stops, amp: 5, flash: 0}, {kind: 'pull', t0: T.stops, t1: beat.end, z0: 1.2, z1: 1.1, to: [600, 1200]}]}>
-      <AskScene t={t} lean={0} lift={1} id="b30" />
-      {t > T.stops && (
-        <g transform={`translate(780 1240) scale(${Math.min(1, 0.7 + (t - T.stops) * 5)})`}>
-          <text x={0} y={0} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={120} fill="#FFD93B" stroke="#241A28" strokeWidth={18} paintOrder="stroke">6 ✓</text>
-        </g>
-      )}
-    </CameraRig>
-    <Vig />
-  </>
-);
+/** b30 — "Hans stops." Wider: Hans SEES the head go up (dotted sight-line from his eye to von Osten's face) and stops on 6 */
+export const B30Stops: React.FC<BeatProps> = ({t, beat}) => {
+  const [hx, hy] = askHead(0, 1);
+  const [ex, ey] = hansEye(ASK.pm);
+  const R = stickMetrics(OSTEN).R * ASK.sc;
+  const k = easeOut((t - beat.start) / 0.35);
+  const x0 = ASK.hx + ex - 10, y0 = ASK.hy + ey, x1 = hx + R * 1.05, y1 = hy;
+  return (
+    <>
+      <CameraRig t={t} cine base={{x: 540, y: 1420, z: 1.1}} moves={[{kind: 'impact', t: T.stops, amp: 5, flash: 0}, {kind: 'pull', t0: T.stops, t1: beat.end, z0: 1.1, z1: 1.02, to: [540, 1400]}]}>
+        <AskScene t={t} lean={0} lift={1} id="b30" />
+        <circle cx={hx} cy={hy} r={R * 1.18} fill="none" stroke="#FFD93B" strokeWidth={8} strokeDasharray="18 11" />
+        <path d={`M ${x0} ${y0} L ${x0 + (x1 - x0) * k} ${y0 + (y1 - y0) * k}`} stroke="#FFD93B" strokeWidth={9} strokeDasharray="3 20" strokeLinecap="round" />
+        {k > 0.9 && <text x={(x0 + x1) / 2} y={Math.min(y0, y1) - 34} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={40} fill="#FFFFFF" stroke={INK} strokeWidth={9} paintOrder="stroke">HE SEES IT</text>}
+        {t > T.stops && (
+          <g transform={`translate(${ASK.hx + 40} ${ASK.hy - 330}) scale(${Math.min(1, 0.7 + (t - T.stops) * 5)})`}>
+            <text x={0} y={0} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={96} fill="#FFD93B" stroke="#241A28" strokeWidth={16} paintOrder="stroke">STOP · 6</text>
+          </g>
+        )}
+      </CameraRig>
+      <Vig />
+    </>
+  );
+};
 
 /** b31 — "Nobody knows they're doing it." Four askers in a row; one tiny head-lift each pops in, in turn */
 export const B31Nobody: React.FC<BeatProps> = ({t, beat}) => {
@@ -224,8 +244,9 @@ export const B31Nobody: React.FC<BeatProps> = ({t, beat}) => {
           const x = 160 + i * 254;
           return (
             <g key={i}>
-              <g transform={`translate(0 ${-lift * 12})`}><S look={L} x={x} y={1500 + lift * 12} scale={0.62} t={t} expression="neutral" tilt={-lift * 6} lookY={0.3 - lift * 0.4} seed={i + 20} /></g>
-              <LiftMark x={x - 90} y={1500 + stickMetrics(L).headY * 0.62 - 10} t={t} t0={tl} s={0.45} />
+              <g transform={`translate(0 ${-lift * 20})`}><S look={L} x={x} y={1350 + lift * 20} scale={0.62} t={t} expression="neutral" tilt={-lift * 8} lookY={0.3 - lift * 0.5} seed={i + 20} /></g>
+              {/* circle CENTRED on this person's face (it rises with the head), arrow aimed at it */}
+              <LiftMark x={x} y={1350 + stickMetrics(L).headY * 0.62 - lift * 20} r={stickMetrics(L).R * 0.62 * 1.15} t={t} t0={tl} deg={-60} len={70} w={0.55} />
             </g>
           );
         })}
@@ -244,11 +265,14 @@ export const B32Self: React.FC<BeatProps> = ({t, beat}) => {
       <CameraRig t={t} cine base={{x: 520, y: 1020, z: 1.0}} moves={[{kind: 'punch', t: last - 0.02, z: 1.14, to: [300, 1000]}]}>
         <Yard t={t} wallBase={1000} />
         <Easel x={240} y={600} s={0.6} t={t} lines={['3 + 2 = ?']} fs={92} />
-        <g transform={`translate(0 ${-lift * 14})`}>
-          <S look={PFUNGST} x={260} y={1640 + lift * 14} scale={0.8} t={t} lean={(1 - lift) * 10} expression="determined" turn={0.8} lookX={1} lookY={0.4 - lift * 0.4} tilt={-lift * 8} />
+        <g transform={`translate(0 ${-lift * 30})`}>
+          <S look={PFUNGST} x={260} y={1640 + lift * 30} scale={0.8} t={t} lean={(1 - lift) * 10} expression="determined" turn={0.8} lookX={1} lookY={0.4 - lift * 0.4} tilt={-lift * 12} />
         </g>
         <H x={790} y={1610} pm={250} t={t} id="b32" ears={1} lookX={-1} lookY={-0.1} />
-        <LiftMark x={290} y={1640 + stickMetrics(PFUNGST).headY * 0.8 - 40} t={t} t0={last + 0.02} s={0.8} />
+        {(() => {
+          const h = -stickMetrics(PFUNGST).headY * 0.8, th = ((1 - lift) * 10 * Math.PI) / 180;
+          return <LiftMark x={260 + h * Math.sin(th)} y={1640 - h * Math.cos(th) - lift * 30} r={stickMetrics(PFUNGST).R * 0.8 * 1.18} t={t} t0={last + 0.03} deg={-60} len={110} w={0.75} label="HIS HEAD TOO" fs={38} />;
+        })()}
       </CameraRig>
       <Vig />
     </>
@@ -283,7 +307,7 @@ export const B34Experts: React.FC<BeatProps> = ({t, beat}) => (
         <Yard t={t} wallBase={900} />
         <H x={600} y={1460} pm={240} t={t} id="b34" ears={0.6} lookX={0.4} noTaps />
         <S look={ZOO} x={220} y={1500} scale={0.6} t={t} pose="reach" expression="thinking" turn={0.6} lookX={0.8} lookY={-0.5} />
-        <S look={PROF} x={380} y={1640} scale={0.64} t={t} lean={-14} pose="point" expression="skeptical" turn={0.4} lookY={0.8} hold={{r: <HeldGlass id="b34m" />}} />
+        <S look={PROF} x={380} y={1640} scale={0.64} t={t} lean={-14} pose="point" expression="skeptical" turn={0.4} lookY={0.8} {...glassGrip('r', 'b34m', 35)} hands={{r: [165, -250]}} />
         <S look={OFFICER} x={760} y={1660} scale={0.64} t={t} expression="curious" turn={-0.3} lookY={-0.4} />
         <S look={CIRCUS} x={980} y={1640} scale={0.66} t={t} pose="pointL" expression="skeptical" turn={-0.6} lookX={-0.7} />
       </g>
@@ -291,6 +315,40 @@ export const B34Experts: React.FC<BeatProps> = ({t, beat}) => (
     <Vig />
   </>
 );
+
+/** the professor's magnifier for b35, drawn in the GRIP frame (fist at 0,0, handle up the −y axis): in the lens, his own face
+ *  (the punchline image "on their own faces"); a labelled arrow points straight at that face */
+const FaceGlass: React.FC<{t: number; lift: number}> = ({t, lift}) => {
+  const s = 0.8, cy = -(90 + 70) * s, k = 0.85, m = stickMetrics(PROF);
+  return (
+    <g>
+      <Magnifier x={0} y={cy} s={s} r={0} id="b35m" zoom={1} cx={0} cy={cy}>
+        <rect x={-120} y={cy - 120} width={240} height={240} fill="#E7D7B4" />
+        <S look={PROF} x={0} y={cy - m.headY * k - lift * 10} scale={k} t={t} expression="skeptical" expressions={[[T.faces - 0.05, 'shocked']]} lookX={-0.2} tilt={-lift * 7} seed={41} />
+      </Magnifier>
+    </g>
+  );
+};
+
+/** where the b35 lens centre lands on screen-world (measured from a still; keep in step with the hand target above) */
+const GLASS35: [number, number] = [640, 860];
+/** "THE TRICK" — a labelled arrow from the upper right whose head stops at the lens rim, aimed at the face inside */
+const TrickArrow: React.FC<{t: number; x: number; y: number}> = ({t, x, y}) => {
+  const ar = easeOut((t - T.faces - 0.02) / 0.15);
+  if (ar <= 0) return null;
+  const a = (-40 * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
+  const r0 = 104, r1 = r0 + 70 + 90 * ar;           // head at the rim (+ gap), tail slides out
+  const P = (r: number) => `${x + c * r} ${y + sn * r}`;
+  const head = (dx: number) => `${x + c * (r0 + 34) + -sn * dx} ${y + sn * (r0 + 34) + c * dx}`;
+  const d = `M ${P(r1)} L ${P(r0)} M ${head(-26)} L ${P(r0)} L ${head(26)}`;
+  return (
+    <g opacity={Math.min(1, ar * 1.5)}>
+      <path d={d} stroke={INK} strokeWidth={26} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} stroke="#FFD93B" strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <text x={x + c * (r1 + 20)} y={y + sn * (r1 + 20) - 24} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={52} fill="#FFFFFF" stroke={INK} strokeWidth={11} paintOrder="stroke">THE TRICK</text>
+    </g>
+  );
+};
 
 /** b35 — "because it was on their own faces." The professor turns the magnifier round: in the glass, his own eyebrow lifts */
 export const B35Faces: React.FC<BeatProps> = ({t, beat}) => {
@@ -300,13 +358,10 @@ export const B35Faces: React.FC<BeatProps> = ({t, beat}) => {
     <>
       <CameraRig t={t} cine base={{x: 540, y: 900, z: 1.0}} moves={[{kind: 'push', t0: beat.start, t1: beat.end + 0.4, z0: 1.0, z1: 1.18, to: [600, 820]}]}>
         <Yard t={t} wallBase={1200} crowd={false} />
-        <S look={PROF} x={420} y={1800} scale={1.25} t={t} expression="skeptical" expressions={[[T.faces - 0.05, 'shocked']]} pose="reach" lookX={0.6} lookY={-0.3} tilt={-lift * 6} />
-        <Magnifier x={700} y={965} s={1.5 * (0.85 + 0.15 * turnK)} r={0} id="b35m" zoom={1.0} cx={700} cy={965}>
-          {/* the lens shows his own face, magnified (a mirror view: same character, bigger) */}
-          <rect x={480} y={745} width={440} height={440} fill="#D9C59E" />
-          <g transform={`translate(0 ${-lift * 20})`}><S look={PROF} x={700} y={1725 + lift * 20} scale={1.7} t={t} expression="skeptical" expressions={[[T.faces - 0.05, 'shocked']]} lookX={-0.4} tilt={-lift * 6} /></g>
-        </Magnifier>
-        <LiftMark x={840} y={825} t={t} t0={T.faces + 0.02} s={0.7} />
+        {/* he holds the magnifier up beside his face, elbow down, forearm rising: the lens at eye height, clear of the captions */}
+        <S look={PROF} x={380} y={1400} scale={1.25} t={t} expression="skeptical" expressions={[[T.faces - 0.05, 'shocked']]} lookX={0.9} lookY={-0.1} tilt={-lift * 6}
+          hands={{r: [172, -290]}} handShape={{r: 'hold'}} holdGrip={{r: 12}} hold={{r: <FaceGlass t={t} lift={lift} />}} />
+        <TrickArrow t={t} x={GLASS35[0]} y={GLASS35[1]} />
       </CameraRig>
       <Vig />
     </>

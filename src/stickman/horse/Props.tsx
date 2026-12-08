@@ -6,6 +6,7 @@
    Everything here is code-drawn vector art (crisp at phone size). */
 import React from 'react';
 import {INK, shade} from '../Stick';
+import {Hans} from './Hans';
 
 type Pt = [number, number];
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -263,14 +264,22 @@ export const Newspaper: React.FC<{x: number; y: number; s?: number; r?: number}>
     <text x={0} y={-206} textAnchor="middle" fontFamily="'EB Garamond', serif" fontWeight={700} fontSize={50} fill="#1A1414">BERLIN'S WONDERFUL</text>
     <text x={0} y={-150} textAnchor="middle" fontFamily="'EB Garamond', serif" fontWeight={700} fontSize={50} fill="#1A1414">HORSE</text>
     <text x={0} y={-108} textAnchor="middle" fontFamily="'EB Garamond', serif" fontStyle="italic" fontSize={22} fill="#3A3434">He Can Do Almost Everything but Talk</text>
-    {/* engraving-style picture box: a horse beside a chalkboard */}
-    <rect x={-240} y={-80} width={480} height={260} fill="#E4DCC6" stroke="#3A3434" strokeWidth={3} />
-    <g transform="translate(40 150) scale(0.55)">
-      <path d="M -300 -190 Q -250 -330 -180 -300 Q -140 -260 -100 -250 L 220 -240 Q 290 -230 280 -160 L 260 -100 L 250 0 M 200 -100 L 190 0 M -60 -110 L -70 0 M -120 -110 L -130 0 M -100 -250 Q -150 -180 -120 -110 L 230 -110" fill="none" stroke="#2A2424" strokeWidth={9} strokeLinecap="round" strokeLinejoin="round" />
+    {/* the front-page photograph: the SAME Hans as in the video, in black and white, beside his chalkboard */}
+    <defs><clipPath id="np-photo"><rect x={-240} y={-80} width={480} height={260} /></clipPath></defs>
+    <g clipPath="url(#np-photo)" style={{filter: 'grayscale(1) contrast(1.12) brightness(1.04)'}}>
+      <rect x={-240} y={-80} width={480} height={260} fill="#CFC8B4" />
+      <rect x={-240} y={100} width={480} height={80} fill="#9C968A" />
+      {Array.from({length: 7}, (_, i) => <rect key={'w' + i} x={-232 + i * 70} y={-70} width={40} height={60} fill="#B4AE9E" stroke="#8A8478" strokeWidth={2} />)}
+      <g transform="translate(-200 -46)">
+        <rect x={0} y={0} width={104} height={74} fill="#2E3430" stroke="#4A4440" strokeWidth={5} />
+        <text x={52} y={46} textAnchor="middle" fontFamily="Caveat" fontWeight={700} fontSize={30} fill="#E8E4D8">3 + 2</text>
+        <path d="M 18 74 L 6 150 M 86 74 L 98 150" stroke="#4A4440" strokeWidth={5} />
+      </g>
+      <Hans x={70} y={164} pm={118} t={0} taps={[]} id="np-hans" lookX={-0.6} ears={0.6} shadow={false} />
     </g>
-    <rect x={-215} y={-50} width={120} height={84} fill="#3A4440" stroke="#2A2424" strokeWidth={3} />
-    {Array.from({length: 9}, (_, i) => <rect key={i} x={-270 + (i % 3) * 186} y={200 + Math.floor(i / 3) * 56} width={170} height={8} fill="#8A8478" />)}
-    {Array.from({length: 9}, (_, i) => <rect key={'b' + i} x={-270 + (i % 3) * 186} y={222 + Math.floor(i / 3) * 56} width={140} height={8} fill="#8A8478" />)}
+    <rect x={-240} y={-80} width={480} height={260} fill="none" stroke="#3A3434" strokeWidth={3} />
+    {Array.from({length: 9}, (_, i) => <rect key={i} x={-270 + (i % 3) * 186} y={214 + Math.floor(i / 3) * 52} width={170} height={8} fill="#8A8478" />)}
+    {Array.from({length: 9}, (_, i) => <rect key={'b' + i} x={-270 + (i % 3) * 186} y={234 + Math.floor(i / 3) * 52} width={140} height={8} fill="#8A8478" />)}
   </g>
 );
 
@@ -365,16 +374,35 @@ export const ScoreGrid: React.FC<{x: number; y: number; t: number; t0: number; t
 };
 
 /** an up-arrow + highlight ring that marks the questioner's tiny head lift */
-export const LiftMark: React.FC<{x: number; y: number; t: number; t0: number; s?: number; label?: string}> = ({x, y, t, t0, s = 1, label}) => {
+/** a yellow arrow aimed at a target point (x, y): it comes in from angle `deg` (−40 = from the upper right), its HEAD stops
+ *  `gap` units from the target (e.g. the circle radius + a little), the tail slides out as it appears; optional label at the tail */
+export const AimArrow: React.FC<{x: number; y: number; t: number; t0: number; gap: number; deg?: number; len?: number; w?: number; label?: string; fs?: number}> = ({x, y, t, t0, gap, deg = -40, len = 140, w = 1, label, fs = 44}) => {
+  const k = clamp((t - t0) / 0.15, 0, 1);
+  if (k <= 0) return null;
+  const e = 1 - (1 - k) * (1 - k);
+  const a = (deg * Math.PI) / 180, c = Math.cos(a), sn = Math.sin(a);
+  const r0 = gap, r1 = gap + len * (0.45 + 0.55 * e), hl = 30 * w;
+  const P = (r: number, dx = 0) => `${x + c * r - sn * dx} ${y + sn * r + c * dx}`;
+  const d = `M ${P(r1)} L ${P(r0)} M ${P(r0 + hl, -hl * 0.8)} L ${P(r0)} L ${P(r0 + hl, hl * 0.8)}`;
+  return (
+    <g opacity={Math.min(1, k * 1.5)}>
+      <path d={d} stroke={INK} strokeWidth={24 * w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} stroke="#FFD93B" strokeWidth={12 * w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {label && <text x={x + c * (r1 + 24)} y={y + sn * (r1 + 24) + (sn < 0 ? -fs * 0.3 : fs)} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={fs} fill="#FFFFFF" stroke={INK} strokeWidth={fs * 0.22} paintOrder="stroke">{label}</text>}
+    </g>
+  );
+};
+
+/** "this person's head lifts": a dashed circle CENTRED on the face (x, y = the head centre, r = circle radius) and an arrow
+ *  aimed straight at that face; optional label at the arrow's tail */
+export const LiftMark: React.FC<{x: number; y: number; r: number; t: number; t0: number; deg?: number; label?: string; w?: number; len?: number; fs?: number}> = ({x, y, r, t, t0, deg = -40, label, w = 1, len = 140, fs}) => {
   const k = clamp((t - t0) / 0.12, 0, 1);
   if (k <= 0) return null;
-  const pulse = 1 + 0.06 * Math.sin((t - t0) * 14);
+  const pulse = 1 + 0.04 * Math.sin((t - t0) * 14);
   return (
-    <g transform={`translate(${x} ${y}) scale(${s * (k < 1 ? 0.6 + 0.5 * k : pulse)})`}>
-      <circle r={120} fill="none" stroke="#FFD93B" strokeWidth={12} strokeDasharray="22 14" />
-      <path d="M 150 40 L 150 -80 M 120 -46 L 150 -82 L 180 -46" stroke={INK} strokeWidth={26} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M 150 40 L 150 -80 M 120 -46 L 150 -82 L 180 -46" stroke="#FFD93B" strokeWidth={13} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      {label && <text x={150} y={92} textAnchor="middle" fontFamily="Montserrat" fontWeight={800} fontSize={34} fill="#FFFFFF" stroke={INK} strokeWidth={8} paintOrder="stroke">{label}</text>}
+    <g>
+      <circle cx={x} cy={y} r={r * (k < 1 ? 0.7 + 0.35 * k : pulse)} fill="none" stroke="#FFD93B" strokeWidth={10 * w} strokeDasharray={`${20 * w} ${12 * w}`} />
+      <AimArrow x={x} y={y} t={t} t0={t0} gap={r + 14 * w} deg={deg} label={label} w={w} len={len} fs={fs} />
     </g>
   );
 };

@@ -284,3 +284,19 @@
   picture, counter and sound share one source.
 - Clock type: brass tally counter (taps). Loop type: handover (faces ↔ the experts' faces). Fork: "Is a horse that reads
   faces smarter or dumber than one that counts?"
+
+## 2026-12-08 — Horse v1 review (owner: "very obvious mistakes that you should be catching the first time")
+- **Held tools are GRIPPED, never floated beside the hand.** A handle passes THROUGH the fist, perpendicular to the forearm
+  (±20° wrist tilt), business end on the upper side. Rig option: `holdGrip={{r: tilt}}` + `handShape={{r: 'hold'}}` and draw
+  the prop with its grip point at (0, 0) and the head toward −y (`glassGrip()` in src/stickman/horse/scenes/common.tsx).
+  Size it to the person (magnifier lens ≈ 0.6 of the head radius). Check every held prop in a full-size CROP before rendering.
+- **Markers sit ON their target.** A highlight circle is CENTRED on the face/object (x, y = head centre from
+  `stickMetrics().headY` × scale, moved with any lean/lift), and its arrow is AIMED AT that centre with the head stopping at
+  the circle (`LiftMark` / `AimArrow` in horse/Props.tsx). Never an arrow floating beside a head pointing at nothing.
+- **Explain the mechanism step by step on screen** (cause → effect): LEANS IN → HEAD UP (circle + arrow) → HE SEES IT
+  (dotted sight-line from the animal's eye to the face) → STOP. One short label per step, on the word.
+- Faces never under the caption band (y 1190–1382): move the camera/people, re-check after every camera change.
+- A newspaper/photo of a character shows THE SAME character (the real rig, grayscale), not a stick-line doodle.
+- Repeated hits (hoof taps): quiet (≈ −26 dB pre-master) and each clip cut short (≤ 0.16 s + fade) so the sound ends on the
+  last visible hit.
+- Staging: a reaching hand must not pass BEHIND another character — put the person who acts in front.

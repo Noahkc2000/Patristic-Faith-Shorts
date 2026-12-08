@@ -65,11 +65,17 @@ def clip(name, start=0.0, dur=None, af=None):
 mix = np.zeros(N)
 
 
-def put(x, at, db, fade_out=None):
+def put(x, at, db, fade_out=None, maxlen=None):
     i = int(at * SR)
     if i >= N or i < 0:
         return
     x = x[:N - i].copy()
+    if maxlen:
+        # trim leading silence first so the cut keeps the hit itself
+        nz = np.flatnonzero(np.abs(x) > 0.02)
+        if len(nz):
+            x = x[nz[0]:]
+        x = x[:int(maxlen * SR)].copy()
     if fade_out:
         f = min(len(x), int(fade_out * SR))
         x[-f:] *= np.linspace(1, 0, f)
@@ -110,8 +116,10 @@ for a, b, db, off in [('b01', 'b02', -38, 0), ('b02', 'b03', -40, 3), ('b03', 'b
 k = 0
 for s in SEG.values():
     for tp in s['taps']:
-        put(clip(f'footstep dirt {1 + (k * 7) % 28}', af='lowpass=f=2600,highpass=f=70'), tp - 0.005, -22)
-        put(clip(f'wood hitting ground {1 + (k * 5) % 17}', af='lowpass=f=3200,highpass=f=200'), tp, -34)
+        # owner 2026-12-08: a touch more subtle, and every tap is cut short (≤ 0.16 s, 40 ms fade) so the sound ends
+        # exactly when the hoof stops — nothing rings on after the last tap
+        put(clip(f'footstep dirt {1 + (k * 7) % 28}', af='lowpass=f=2400,highpass=f=80'), tp - 0.005, -26, fade_out=0.04, maxlen=0.16)
+        put(clip(f'wood hitting ground {1 + (k * 5) % 17}', af='lowpass=f=3000,highpass=f=200'), tp, -38, fade_out=0.03, maxlen=0.10)
         k += 1
 
 # ── hook: the crowd reacts after the 5th tap; the chalk tick on the slate ──
