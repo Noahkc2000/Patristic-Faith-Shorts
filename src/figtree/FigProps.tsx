@@ -577,3 +577,101 @@ export const TempleCourt: React.FC<{t: number; horizon?: number; sun?: number; c
     </g>
   );
 };
+
+/* =============================== market animals (Mark 11:15, John 2:14 "oxen and sheep and pigeons") ===============================
+   Drawn in the cast's storybook style (ink outline, flat fill + ONE shadow tone), units = centimetres, feet on y = 0, facing
+   +x; `ppm` = the plate's pixels per metre at the feet (groundScale × RIG_H / h). Researched looks: the Judean sheep is the
+   fat-tailed (Awassi-type) breed — cream wool, brown face, long drooping ears, a broad fat tail; the cattle are small,
+   short-horned, reddish-brown working oxen. Idle life always on (breathing, ear flicks, grazing); `startle` = the moment the
+   table crashes: a 3-frame squash, a small hop (½gt²), head up, then they settle. */
+const hop = (t: number, t0: number, h = 14) => {
+  const k = t - t0;
+  if (k < 0) return {y: 0, sq: Math.max(0, 1 - Math.abs(k) / 0.1) * 0.06};
+  const T = Math.sqrt((2 * h) / 980) * 2;               // up + down at g = 9.8 m/s² (cm units)
+  if (k > T) return {y: 0, sq: Math.max(0, 0.08 * (1 - (k - T) / 0.12))};
+  const v0 = 980 * (T / 2);
+  return {y: -(v0 * k - 490 * k * k), sq: 0};
+};
+export const Sheep: React.FC<{x: number; y: number; ppm: number; t: number; seed?: number; flip?: boolean; startle?: number; graze?: boolean; wool?: string; face?: string}> =
+  ({x, y, ppm, t, seed = 1, flip = false, startle = 1e9, graze = false, wool = '#EDE3CC', face = '#6A4A32'}) => {
+  const k = ppm / 100, ph = rnd(`sh${seed}`) * 6.28;
+  const h = hop(t, startle + rnd(`shd${seed}`) * 0.18);
+  const scared = cl((t - startle) / 0.15) * (1 - cl((t - startle - 1.6) / 0.8));
+  const breathe = 1 + 0.012 * Math.sin(t * 2.6 + ph);
+  const down = graze && scared < 0.1 ? 0.5 + 0.5 * Math.sin(t * 0.7 + ph) : 0;           // head to the ground and back
+  const hx = 50, hy = lin(-74, -30, down) - 10 * scared;
+  const ear = 8 * Math.sin(Math.max(0, Math.sin(t * 1.3 + ph * 2)) ** 8 * 6) - 14 * scared;
+  const scal = (cx: number, cy: number, rx: number, ry: number, n: number) =>
+    Array.from({length: n}).map((_, i) => { const a = (i / n) * Math.PI * 2; return `${i ? 'L' : 'M'} ${cx + Math.cos(a) * rx * (1 + 0.07 * Math.sin(i * 2.3 + seed))} ${cy + Math.sin(a) * ry * (1 + 0.07 * Math.cos(i * 1.7 + seed))}`; }).join(' ') + ' Z';
+  const shade = mix(wool, '#8C7A5E', 0.38);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${k * (flip ? -1 : 1)} ${k})`}>
+      <ellipse cx={0} cy={0} rx={48} ry={7} fill="#000" opacity={0.22} />
+      <g transform={`translate(0 ${h.y}) scale(${1 + h.sq} ${1 - h.sq})`}>
+        {[-34, -22, 26, 38].map((lx, i) => <path key={i} d={`M ${lx} -42 L ${lx + (h.y < -1 ? (i < 2 ? -5 : 5) : 0)} 0`} stroke="#3A2C22" strokeWidth={5.5} strokeLinecap="round" />)}
+        <g transform={`scale(1 ${breathe})`} style={{transformOrigin: '0px -40px'}}>
+          <path d="M -52 -58 Q -66 -50 -60 -30 Q -52 -24 -46 -36 Z" fill={shade} stroke={INK} strokeWidth={2.2} />
+          <path d={scal(0, -60, 54, 27, 22)} fill={wool} stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+          <path d={scal(2, -48, 44, 12, 14)} fill={shade} opacity={0.55} />
+        </g>
+        <g transform={`translate(${hx} ${hy})`}>
+          <path d="M -14 4 Q -6 -14 10 -12 Q 26 -8 26 4 Q 24 14 10 14 Q -6 16 -14 4 Z" fill={face} stroke={INK} strokeWidth={2.2} />
+          <g transform={`rotate(${30 + ear} -4 -6)`}><path d="M -4 -6 Q -18 0 -22 16 Q -12 14 -2 2 Z" fill={mix(face, '#000', 0.2)} stroke={INK} strokeWidth={2} /></g>
+          <circle cx={9} cy={-2} r={2} fill={INK} />
+          <path d="M 22 6 Q 25 8 23 10" stroke={INK} strokeWidth={1.6} fill="none" />
+          <path d={scal(-6, -12, 10, 6, 9)} fill={wool} stroke={INK} strokeWidth={1.8} />
+        </g>
+      </g>
+    </g>
+  );
+};
+
+export const Ox: React.FC<{x: number; y: number; ppm: number; t: number; seed?: number; flip?: boolean; startle?: number; hide?: string; rope?: [number, number]}> =
+  ({x, y, ppm, t, seed = 2, flip = false, startle = 1e9, hide = '#8A4E2C', rope}) => {
+  const k = ppm / 100, ph = rnd(`ox${seed}`) * 6.28;
+  const scared = cl((t - startle) / 0.2) * (1 - cl((t - startle - 2.2) / 1.0));
+  const back = -14 * eo(cl((t - startle) / 0.35)) * (1 - cl((t - startle - 2.0) / 1.2));          // a heavy step back
+  const breathe = 1 + 0.01 * Math.sin(t * 1.9 + ph);
+  const headY = lin(-96, -128, scared) + 3 * Math.sin(t * 0.8 + ph), headR = lin(18, -12, scared);
+  const tail = 12 * Math.sin(t * 2.1 + ph) + 25 * scared * Math.sin(t * 9);
+  const shade = mix(hide, '#2A160C', 0.35), light = mix(hide, '#E8C8A0', 0.35);
+  return (
+    <g transform={`translate(${x + back * k * (flip ? -1 : 1)} ${y}) scale(${k * (flip ? -1 : 1)} ${k})`}>
+      <ellipse cx={0} cy={0} rx={92} ry={11} fill="#000" opacity={0.24} />
+      <path d={`M -86 -112 Q ${-104 - tail * 0.4} -80 ${-98 - tail} -40`} stroke={INK} strokeWidth={4} fill="none" />
+      <path d={`M ${-98 - tail} -40 l -4 14 l 8 0 z`} fill={shade} stroke={INK} strokeWidth={2} />
+      {[[-66, 0], [-48, 1], [44, 0], [62, 1]].map(([lx, i]) => (
+        <g key={lx}>
+          <path d={`M ${lx} -70 L ${lx + (i ? 2 : -2)} -6`} stroke={i ? shade : hide} strokeWidth={15} strokeLinecap="round" />
+          <path d={`M ${lx - 7} -2 L ${lx + 8} -2 L ${lx + 6} -10 L ${lx - 6} -10 Z`} fill="#2A1E16" stroke={INK} strokeWidth={2} />
+        </g>
+      ))}
+      <g transform={`scale(1 ${breathe})`} style={{transformOrigin: '0px -90px'}}>
+        <path d="M -92 -112 Q -96 -138 -70 -140 Q -20 -134 30 -144 Q 52 -158 70 -146 Q 86 -130 84 -104 Q 82 -84 74 -74 Q 70 -54 56 -58 Q 40 -66 20 -62 Q -20 -56 -54 -62 Q -84 -64 -90 -84 Z" fill={hide} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+        <path d="M -70 -70 Q -10 -60 40 -66 Q 20 -80 -20 -80 Q -54 -80 -70 -70 Z" fill={shade} opacity={0.6} />
+        <path d="M -40 -136 Q 10 -142 50 -144" stroke={light} strokeWidth={4} opacity={0.5} fill="none" />
+      </g>
+      <g transform={`translate(78 ${headY}) rotate(${headR})`}>
+        <path d="M -4 -22 Q 10 -30 26 -22 Q 40 -8 42 14 Q 42 30 30 32 Q 16 34 8 22 Q -4 6 -4 -22 Z" fill={hide} stroke={INK} strokeWidth={2.8} />
+        <path d="M 22 18 Q 40 16 42 26 Q 40 34 28 33 Q 18 30 22 18 Z" fill={light} stroke={INK} strokeWidth={2} />
+        <path d="M -2 -18 Q -14 -34 -6 -44 Q -2 -34 6 -26" fill="#E8DCC0" stroke={INK} strokeWidth={2} />
+        <path d="M 14 -24 Q 22 -40 34 -40 Q 26 -32 22 -22" fill="#E8DCC0" stroke={INK} strokeWidth={2} />
+        <path d="M -4 -12 Q -20 -14 -24 -4 Q -12 -2 -2 -4 Z" fill={shade} stroke={INK} strokeWidth={2} />
+        <ellipse cx={14} cy={-4} rx={3.2} ry={scared > 0.3 ? 4 : 3} fill={INK} />
+        {scared > 0.3 && <circle cx={14} cy={-4} r={5.5} fill="none" stroke="#F4EEE2" strokeWidth={1.5} opacity={0.8} />}
+      </g>
+      {rope && <path d={`M 84 ${headY + 4} Q ${(84 + rope[0]) / 2} ${Math.max(headY + 4, rope[1]) + 18} ${rope[0]} ${rope[1]}`} stroke="#9A7A4E" strokeWidth={2.5} fill="none" />}
+    </g>
+  );
+};
+
+/** a wattle/plank pen hurdle seen side-on (units cm, base at y = 0), w long */
+export const Hurdle: React.FC<{x: number; y: number; ppm: number; w?: number}> = ({x, y, ppm, w = 220}) => {
+  const k = ppm / 100, posts = Math.max(2, Math.round(w / 70));
+  return (
+    <g transform={`translate(${x} ${y}) scale(${k})`}>
+      {Array.from({length: posts + 1}).map((_, i) => <rect key={i} x={-w / 2 + (i * w) / posts - 4} y={-82} width={8} height={84} fill="#6A4A2C" stroke={INK} strokeWidth={2} />)}
+      {[-68, -40, -14].map((ry) => <rect key={ry} x={-w / 2 - 6} y={ry} width={w + 12} height={9} rx={3} fill="#8A6A44" stroke={INK} strokeWidth={2} />)}
+    </g>
+  );
+};

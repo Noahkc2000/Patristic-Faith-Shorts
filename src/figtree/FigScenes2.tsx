@@ -17,8 +17,9 @@ import {ANDREW, JOHN_APOSTLE, PETER_ICON, HERODIAN, SAMARITAN, LEVITE, GALILEAN_
 import {Smoke, Embers} from '../fx/Weather';
 import {Label} from '../canon/CanonProps';
 import {christLip, ShotProps} from './figTimes';
-import {Art, Grade, Panel, Plate, Quad, Screen, Seq, Stage, anchors, groundScale, personAt, plateFile} from './FigStage';
+import {Art, Grade, Panel, Plate, Quad, Screen, Seq, Stage, anchors, groundScale, personAt, plateFile, RIG_H} from './FigStage';
 import S7TRACK from '../../public/figtree/s7/s7_track.json';
+import {Sheep, Ox, Hurdle, DoveCage} from './FigProps';
 
 const p01 = (t: number, a: number, b: number) => Math.max(0, Math.min(1, (t - a) / (b - a)));
 const eio = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
@@ -351,6 +352,62 @@ export const S6: React.FC<ShotProps> = ({t, T}) => {
   );
 };
 
+/* ---------------- S7 MARKET (owner 2026-12-08: "show more people … the place actually got turned into a marketplace") ----------------
+   Mark 11:15–16 + John 2:14: sellers and buyers, money-changers' tables, dove sellers, oxen and sheep, people carrying goods
+   through the court. Everyone stands on the measured court floor (groundScale), sorted far → near; they haggle, walk and
+   graze until the crash, then react with a distance delay: heads and eyes turn to Christ (eyes first), the nearest recoil,
+   walkers stop, the sheep jump, the ox steps back, a cage bursts. Kept clear of the space right behind Christ's head. */
+type MP = {look: Look; seed: number; x: number; y: number; pose?: string; turn?: number; flip?: boolean; walk?: number; react?: string; mood?: string};
+const COURT_PPM = (y: number) => groundScale('court', y, 1) * RIG_H;
+const MARKET: MP[] = [
+  // far stalls along both colonnades (y 1085–1140)
+  {look: CHANGER2, seed: 201, x: 300, y: 1100, pose: 'explain', turn: 0.4},
+  {look: GALILEAN_WOMAN, seed: 202, x: 365, y: 1112, turn: -0.4, flip: true},
+  {look: TEMPLE_PRIEST, seed: 203, x: 820, y: 1098, pose: 'explain', turn: -0.4, flip: true},
+  {look: LEVITE, seed: 204, x: 760, y: 1110, turn: 0.4},
+  {look: HERODIAN, seed: 205, x: 690, y: 1088, turn: 0.2},
+  {look: SAMARITAN, seed: 206, x: 430, y: 1094, walk: 0.9},
+  {look: FISHERMAN, seed: 207, x: 905, y: 1122, turn: -0.3, flip: true},
+  // the money-changer's table in the aisle (customer + changer), the dove seller, walkers carrying goods (y 1130–1200)
+  {look: CHANGER, seed: 208, x: 690, y: 1150, pose: 'explain', turn: -0.35, flip: true, react: 'recoil'},
+  {look: PHARISEE, seed: 209, x: 625, y: 1162, turn: 0.35},
+  {look: DOVE_SELLER, seed: 210, x: 260, y: 1150, pose: 'explain', turn: 0.4},
+  {look: GALILEAN_WOMAN, seed: 211, x: 1000, y: 1214, walk: -0.6, flip: true},
+  {look: LEVITE, seed: 212, x: 120, y: 1190, walk: 0.8},
+  {look: HERODIAN, seed: 213, x: 1010, y: 1132, turn: -0.4, flip: true},
+  // nearer buyers between the changer and Christ, and at the right edge (y 1240–1330): the strongest reactions
+  {look: GALILEAN_WOMAN, seed: 214, x: 330, y: 1262, turn: 0.4, react: 'handsToCheeks', mood: 'fear'},
+  {look: SAMARITAN, seed: 215, x: 405, y: 1236, turn: 0.3, react: 'recoil'},
+  {look: FISHERMAN, seed: 216, x: 1010, y: 1318, turn: -0.4, flip: true, react: 'recoil'},
+];
+const Market: React.FC<{t: number; t0: number; tR: number; cx: number}> = ({t, t0, tR, cx}) => {
+  const nodes: {y: number; el: React.ReactNode}[] = [];
+  MARKET.forEach((m) => {
+    const ppm = COURT_PPM(m.y), s = groundScale('court', m.y, 1.72);
+    const delay = 0.1 + Math.abs(m.x - cx) * 0.00025 + (1500 - m.y) * 0.0006 + rand(`mk${m.seed}`) * 0.12;
+    const tr = tR + delay;
+    const tStop = tr + 0.25;
+    const walking = !!m.walk && t < tStop;
+    const x = m.walk ? m.x + m.walk * ppm * (Math.min(t, tStop) - t0) : m.x;
+    const dirS = Math.sign(cx - x) || 1, fl = m.flip ? -1 : 1;
+    const u = eo(p01(t, tr - 0.06, tr + 0.14)), uh = eo(p01(t, tr + 0.02, tr + 0.24));     // eyes lead, the head follows
+    const lookX = lin(m.walk ? 0.4 * Math.sign(m.walk) * fl : (m.turn ?? 0) * 1.2, dirS * fl * 0.85, u);
+    const turn = lin(m.walk ? 0.35 : m.turn ?? 0, dirS * fl * 0.45, uh);
+    const poses: [number, any][] = [[-1, m.pose ?? 'idle'], ...(m.react ? [[tr, m.react] as [number, any]] : [[tr, 'idle'] as [number, any]])];
+    nodes.push({y: m.y, el: <P key={m.seed} look={m.look} seed={m.seed} t={t} x={x} y={m.y} s={s} flip={m.flip} walking={walking} walkSpeed={Math.abs(m.walk ?? 0) * 740 / 1.72}
+      poses={walking ? undefined : poses} turn={turn} lookX={lookX} acting={[[-1, m.pose === 'explain' ? 'conviction' : 'neutral', 0.4], [tr, 'shock'], [tr + 0.9, (m.mood ?? 'confusion') as any, 0.8]] as Cue[]} />});
+  });
+  // the sheep pen at the far left (the hurdle in front of them) and a tethered ox at the far right
+  // the pen stands in the open floor right of Christ, behind the dove bench (the bench, a sim layer, is drawn over it)
+  const yPen = 1192, pp = COURT_PPM(yPen);
+  [[728, 1180, false, true], [800, 1176, true, false], [872, 1182, false, false], [762, 1186, true, true], [840, 1188, false, true]].forEach(([sx, sy, fl, gz], i) =>
+    nodes.push({y: (sy as number) - 0.5, el: <Sheep key={`sh${i}`} x={sx as number} y={sy as number} ppm={COURT_PPM(sy as number)} t={t} seed={i + 3} flip={fl as boolean} graze={gz as boolean} startle={tR + 0.25 + i * 0.05} />}));
+  nodes.push({y: yPen + 0.1, el: <Hurdle key="hurdle" x={800} y={yPen + 4} ppm={pp} w={230} />});
+  nodes.push({y: 1124, el: <Ox key="ox" x={940} y={1124} ppm={COURT_PPM(1124)} t={t} flip startle={tR + 0.35} />});
+  nodes.push({y: 1104, el: <DoveCage key="cage" x={385} y={1104} s={COURT_PPM(1104) / 330} t={t} openAt={tR + 0.3} n={4} />});
+  return <g>{nodes.sort((a, b) => a.y - b.y).map((n) => n.el)}</g>;
+};
+
 /* =============================== S7 "In the middle, Jesus overturns the Temple tables:" =============================== */
 /* The table, the coins and the dove bench are a REAL Bullet simulation rendered in the same camera as the court plate
    (fig_table_flip.py): Christ stands BEHIND the money table facing us, His two hands follow the table's far edge exactly
@@ -378,7 +435,9 @@ export const S7: React.FC<ShotProps> = ({t, T}) => {
   const g0 = [fr.gripNear, fr.gripFar].sort((a, b) => a[0] - b[0]);
   const toRig = (p: number[]): [number, number] => [(p[0] - cx) / s, (p[1] - cy) / s];
   const holding = f >= ev.grip && f <= HOLD7;
-  const reachIn = p01(t, tAt(ev.grip) - 0.35, tAt(ev.grip));
+  // v3 (owner 2026-12-08): He STARTS with both hands resting flat on the middle of the table top, then moves them lower —
+  // back to the edge and down under its lip while His knees bend — then grips and flips it.
+  const reachIn = p01(t, tAt(ev.grip) - 0.6, tAt(ev.grip));
   const rest: {l: [number, number]; r: [number, number]} = {l: [-104, -218], r: [104, -218]};
   const g1 = TR.frames[ev.grip];
   const gs = [g1.gripNear, g1.gripFar].sort((a, b) => a[0] - b[0]);
@@ -387,7 +446,15 @@ export const S7: React.FC<ShotProps> = ({t, T}) => {
   const after = p01(t, tAt(HOLD7), tAt(HOLD7) + 0.45);
   const gl = [g0[0], g0[1]].map(toRig);
   let hands: {l: [number, number]; r: [number, number]} | undefined;
-  if (f < ev.grip) hands = {l: [lin(rest.l[0], toRig(gs[0])[0], eio(reachIn)), lin(rest.l[1], toRig(gs[0])[1], eio(reachIn))], r: [lin(rest.r[0], toRig(gs[1])[0], eio(reachIn)), lin(rest.r[1], toRig(gs[1])[1], eio(reachIn))]};
+  // on the top: a little in from the far edge toward the middle of the surface (screen-down = nearer us on the top)
+  const onTop = (p: number[], side: number): [number, number] => toRig([p[0] - side * 34, p[1] + 52]);
+  const press = Math.sin(t * 2.1) * 1.5;                                   // weight resting on the palms (breathing)
+  if (f < ev.grip) {
+    const k = eio(reachIn), under = Math.sin(Math.PI * k) * 16;           // arc: lifts off the top, comes back and DOWN under the lip
+    const A = [onTop(gs[0], -1), onTop(gs[1], 1)], B = [toRig(gs[0]), toRig(gs[1])];
+    hands = {l: [lin(A[0][0], B[0][0], k), lin(A[0][1] + press, B[0][1], k) - under * (1 - k) * 0.6 + under * k * 0.4],
+             r: [lin(A[1][0], B[1][0], k), lin(A[1][1] + press, B[1][1], k) - under * (1 - k) * 0.6 + under * k * 0.4]};
+  }
   else if (holding) hands = {l: gl[0], r: gl[1]};
   else if (after < 1) {
     const goF = TR.frames[HOLD7];
@@ -395,19 +462,22 @@ export const S7: React.FC<ShotProps> = ({t, T}) => {
     const push = Math.sin(Math.PI * Math.min(1, after * 1.4)) ;          // out to full extension, then easing back
     hands = {l: [gg[0][0] - 18 * push, gg[0][1] + 34 * push], r: [gg[1][0] + 18 * push, gg[1][1] + 34 * push]};
   }
-  const dip = Math.sin(Math.PI * p01(t, tAt(ev.heave) - 0.18, tAt(ev.heave) + 0.05)) * 8;     // anticipation: dip before the heave
+  // knees bend as the hands go down to the lip (stays low), then the anticipation dip before the heave and the rise
+  const lower = eio(p01(t, tAt(ev.grip) - 0.45, tAt(ev.grip))) * (1 - eio(p01(t, tAt(ev.heave), tAt(ev.heave) + 0.25)));
+  const dip = lower * 9 + Math.sin(Math.PI * p01(t, tAt(ev.heave) - 0.18, tAt(ev.heave) + 0.05)) * 8;     // anticipation: dip before the heave
   const keys: CamKey[] = [{t: T.in, x: 560, y: 1180, z: 1.08}, {t: tAt(ev.heave), x: 552, y: 1240, z: 1.14, ease: 'sine'}, {t: tAt(ev.go) + 0.1, x: 548, y: 1290, z: 1.24, r: 2, ease: 'expo'},
     {t: tLand + 0.2, x: 546, y: 1320, z: 1.22, r: 2.5, ease: 'sine'}, {t: T.my, x: 544, y: 1318, z: 1.23, r: 2.5, ease: 'sine'}];
   const ch = onGround('court', 150, 1500, 1.7);
   const acting: Cue[] = [[-1, 'conviction'], [tAt(ev.grip) - 0.25, 'righteousAnger'], [tLand + 0.6, 'righteousAnger', 0.8]];
   const christ = (layer: 'body' | 'arms') => (
     <Christ t={t} x={cx} y={cy + dip} s={s} turn={0} lookX={0} lookY={0.35} pitch={0.15} hands={hands} layer={layer}
-      hs={holding ? {l: 'grip', r: 'grip'} : after < 1 ? {l: 'open', r: 'open'} : undefined} pose={hands ? undefined : 'stop'} acting={acting} />
+      hs={holding || (f < ev.grip && reachIn > 0.6) ? {l: 'grip', r: 'grip'} : (f < ev.grip || after < 1) ? {l: 'open', r: 'open'} : undefined} pose={hands ? undefined : 'stop'} acting={acting} />
   );
   return (
     <Stage t={t} keys={keys} shake={[hit(tLand, 6), hit(tLand + 0.2, 3)]}>
       <Plate src="court" />
       <Art>
+        <Market t={t} t0={T.in} tR={tAt(ev.heave)} cx={cx} />
         <P look={CHANGER} seed={73} t={t} x={ch.x} y={ch.y} s={ch.s} poses={[[-1, 'explain'], [tAt(ev.heave), 'recoil']]} turn={0.4} lookX={0.6}
           acting={[[-1, 'neutral'], [tAt(ev.heave), 'shock'], [tLand + 0.3, 'fear']]} />
         {christ('body')}
@@ -449,7 +519,7 @@ export const S8b: React.FC<ShotProps> = ({t, T}) => {
     <Stage t={t} keys={keys}>
       <Plate src="courtwide" />
       <Art>
-        <CourtCrowd t={t} n={7} busy={false} />
+        <CourtCrowd t={t} n={12} busy={false} />
         <P look={CHANGER2} seed={71} t={t} x={a.x} y={a.y} s={a.s} pose="recoil" flip turn={0.35} lookX={0.7} acting={[[-1, 'shock'], [T.robbers1, 'fear']]} />
         <P look={DOVE_SELLER} seed={74} t={t} x={b.x} y={b.y} s={b.s} pose="handsToCheeks" flip turn={0.35} lookX={0.7} acting={[[-1, 'fear']]} />
         <Christ t={t} x={c.x} y={c.y} s={c.s} poses={[[-1, 'idle'], [T.made - 0.15, 'pointing']]} turn={0.35} lookX={0.7} acting={[[-1, 'righteousAnger']]} viseme={christLip(t)} />
@@ -492,28 +562,57 @@ const JerPage: React.FC<{h7: number; h8a: number; h8b: number}> = ({h7, h8a, h8b
     </div>
   </div>
 );
+/* v3 (owner 2026-12-08: "at 37 seconds you can't even see where it says what Jeremiah said … totally cut off"): the page lies
+   at 39° across the desk2 plate, so the old text ran diagonally out of the frame. Now the camera is TURNED square to the page
+   (the plate rotated 38.8° and enlarged around the page centre — still the same lamplit parchment) and both verses sit level,
+   large and inside the safe area, printed in ink (multiply) in the pool of lamplight. S10 reads 7:11; S11 glides down to 8:13
+   and pushes in on "leaves". */
+const PAGE_C = {x: 592, y: 1399};
+const VLine: React.FC<{text: string; y: number; hl?: number; size?: number}> = ({text, y, hl = 0, size = 54}) => (
+  <div style={{position: 'absolute', left: 150, right: 120, top: y, fontFamily: "'EB Garamond', serif", fontStyle: 'italic', fontSize: size, lineHeight: 1.05,
+    color: hl > 0.5 ? '#8E1F14' : '#24160B', mixBlendMode: 'multiply', opacity: 0.94}}>
+    {text}
+    {hl > 0 && <div style={{position: 'absolute', left: 0, top: size * 1.1, height: 5, width: `${hl * 100}%`, background: '#8E1F14', borderRadius: 3, opacity: 0.85}} />}
+  </div>
+);
+const VersePage: React.FC<{t: number; pan: number; z: number; ox?: number; oy?: number; h7: number; h8a: number; h8b: number; o7?: number}> = ({t, pan, z, ox = 540, oy = 960, h7, h8a, h8b, o7 = 1}) => {
+  const drift = 0.4 * Math.sin(t * 0.3);
+  return (
+    <AbsoluteFill style={{background: '#3A1E0C'}}>
+      <AbsoluteFill style={{transform: `translateY(${-pan}px) scale(${z}) rotate(${drift}deg)`, transformOrigin: `${ox}px ${oy + pan}px`}}>
+        <Img src={staticFile(plateFile('desk2'))} style={{position: 'absolute', left: 0, top: 0, width: 1080, height: 1920, transformOrigin: `${PAGE_C.x}px ${PAGE_C.y}px`,
+          transform: `translate(${540 - PAGE_C.x}px, ${700 - PAGE_C.y}px) rotate(38.8deg) scale(2.3)`}} />
+        {/* the lamp's pool of light on the page (added as light), the far edges falling off */}
+        <AbsoluteFill style={{background: 'radial-gradient(ellipse 70% 42% at 42% 50%, rgba(255,214,150,0.55), rgba(255,190,120,0.18) 60%, rgba(0,0,0,0) 80%)', mixBlendMode: 'screen'}} />
+        <div style={{opacity: o7}}><div style={{position: 'absolute', left: 150, top: 670, fontFamily: "'Cinzel', serif", fontWeight: 700, fontSize: 40, letterSpacing: 3, color: '#7A1E14', mixBlendMode: 'multiply'}}>JEREMIAH 7:11</div>
+        <VLine text="“Has this house, which is called" y={732} />
+        <VLine text="by my name, become" y={810} />
+        <VLine text="a den of robbers in your eyes?”" y={888} hl={h7} /></div>
+        <div style={{position: 'absolute', left: 150, top: 1040, fontFamily: "'Cinzel', serif", fontWeight: 700, fontSize: 40, letterSpacing: 3, color: '#7A1E14', mixBlendMode: 'multiply'}}>JEREMIAH 8:13</div>
+        <VLine text="“When I would gather them," y={1102} />
+        <VLine text="declares the LORD, there are" y={1180} />
+        <VLine text="no grapes on the vine," y={1258} />
+        <VLine text="no figs on the fig tree;" y={1336} hl={h8a} />
+        <VLine text="even the leaves are withered.”" y={1414} hl={h8b} />
+      </AbsoluteFill>
+      <AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%)'}} />
+    </AbsoluteFill>
+  );
+};
 export const S10: React.FC<ShotProps> = ({t, T}) => {
   const h7 = eio(p01(t, T.den2 - 0.05, T.jeremiahs + 0.2));
-  const keys: CamKey[] = [{t: T.den2, x: 520, y: 900, z: 1.18}, {t: T.jeremiahs, x: 530, y: 890, z: 1.26, ease: 'sine'}, {t: T.jer2, x: 534, y: 892, z: 1.28, ease: 'sine'}];
-  return (
-    <Stage t={t} keys={keys}>
-      <Plate src="desk2" />
-      <Quad plate="desk2" w={460} h={620}><JerPage h7={h7} h8a={0} h8b={0} /></Quad>
-      <Grade sat={1.05} con={1.06} warm={0.04} vig={0.45} />
-    </Stage>
-  );
+  const z = lin(1.0, 1.08, eio(p01(t, T.den2, T.jer2)));
+  return <VersePage t={t} pan={0} z={z} oy={680} h7={h7} h8a={0} h8b={0} />;
 };
 export const S11: React.FC<ShotProps> = ({t, T}) => {
   const h8a = eio(p01(t, T.nofigs - 0.05, T.figTree + 0.45)), h8b = eio(p01(t, T.even - 0.05, T.withered + 0.5));
-  const keys: CamKey[] = [{t: T.jer2, x: 534, y: 892, z: 1.28}, {t: T.nofigs, x: 560, y: 1060, z: 1.3, ease: 'cubic'}, {t: T.even - 0.1, x: 564, y: 1080, z: 1.33, ease: 'sine'}, {t: T.even + 0.38, x: 700, y: 1290, z: 1.5, ease: 'expo'}, {t: T.and3, x: 706, y: 1300, z: 1.54, ease: 'sine'}];
-  return (
-    <Stage t={t} keys={keys}>
-      <Plate src="desk2" />
-      <Quad plate="desk2" w={460} h={620}><JerPage h7={1} h8a={h8a} h8b={h8b} /></Quad>
-      <Grade sat={1.05} con={1.06} warm={0.04} vig={0.45} />
-    </Stage>
-  );
+  // glide down from 7:11 to 8:13 (the 8:13 block centred by "no figs"), then the punch-in lands on "leaves"
+  const mv = eio(p01(t, T.jer2, T.nofigs + 0.1));
+  const pan = lin(0, 400, mv), o7 = 1 - eio(p01(mv, 0.15, 0.6));
+  const z = lin(1.0, 1.1, mv) * lin(1, 1.1, eo(p01(t, T.even - 0.05, T.even + 0.38)));
+  return <VersePage t={t} pan={pan} z={z} ox={560} oy={640} h7={1} o7={o7} h8a={h8a} h8b={h8b} />;
 };
+
 
 /* =============================== S12 SMASH CUT: "And Jeremiah's Temple burned." (Solomon's Temple, 586 BC, 1 Kings 6–7) =============================== */
 export const S12: React.FC<ShotProps> = ({t, T}) => {
