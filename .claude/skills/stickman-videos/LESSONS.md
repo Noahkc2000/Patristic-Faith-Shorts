@@ -302,3 +302,6 @@
 - Staging: a reaching hand must not pass BEHIND another character — put the person who acts in front.
 - (2026-12-08, owner) Animation physics master class for BOTH channels: `.claude/skills/animation-physics/` — load it before
   any character animation; holding/carrying (file 04) is the owner's top concern ("Claude gets this wrong so often").
+
+## 2026-12-08 — Hook Master (owner rule, both channels)
+- Before ANY video work read `HOOK_MASTER_SKILL.md` (repo root) and show the [3-SECOND HOOK AUDIT] first: hook line (≤ 11 words), frame 0 motion + sound, frame 30 change, frame 65 cut. The rule sits at the very top of CLAUDE.md.

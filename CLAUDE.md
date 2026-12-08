@@ -1,3 +1,6 @@
+## MANDATORY PRE-VIDEO EXECUTION RULE
+Whenever I ask you to create, write, plan, edit, or render ANY video, Short, scene, or Remotion animation, you MUST FIRST read `HOOK_MASTER_SKILL.md` in full before writing any script or code. You are strictly required to output the `[3-SECOND HOOK AUDIT]` first and apply every rule from `HOOK_MASTER_SKILL.md` to frames 0–90 without me needing to remind you.
+
 # Patristic Faith Animated — YouTube Shorts (Remotion)
 
 Stories of the saints and Church Fathers, arguments for God, and the Orthodox Christian faith.
@@ -698,6 +701,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-08] STYLIZED TOON 3D (owner): environments are crisp-edged, matte/cel-shaded Three.js sets (src/engine/Stylized3DEnvironment.tsx) with ink Edges on every piece, one warm key light + hemisphere fill + distance fog, and the 2D ActingPerson characters standing on the 3D floor with floor shadows — not photoreal Blender plates. Full rule: the ★★ STYLIZED TOON 3D block at the top.
 * [2026-12-08] VIRAL POLISH (owner): every video on both channels gets the foley engine (whoosh before cuts/whips, pops on labels/icons, thuds on impacts, risers into twists, ambience, music ducking −28→−38 dB), muted backgrounds + vivid focal colours + focus vignette, the safe-zone lock (action y 20–58 %, captions y 62–72 %) and a whip-pan loop back into frame 1. Full rule: the ★★ VIRAL POLISH block at the top and `.claude/skills/viral-polish/SKILL.md`.
 * [2026-12-08] CINEMATIC POLISH (owner): every new Christian-channel scene uses `<SceneWrapper>` + `<CharacterRig>` (handheld drift, grain, vignette, grade, particles, rack focus, rim light, contact shadows, breathing, blinks, eye darts, weight shifts, follow-through, anticipation/overshoot) and `SoundEngine preset="cinematic"` (cloth, footsteps, swishes −14, sub hit −10, beds −28, Silence Rule). Full rule: the ★★ CINEMATIC block at the top and the apostolic-shorts SKILL.md section.
+* [2026-12-08] HOOK MASTER (owner, both channels): read `HOOK_MASTER_SKILL.md` before any video work and show the [3-SECOND HOOK AUDIT] first — line 1 ≤ 11 words, action + sound + punch-in on frame 0, a change at 1.0 s, a cut/whip at 2.0–2.8 s, hook caption at 38–45 % (then back to 62–72 %), no greetings/titles/fades/resting poses. Reverence guard and honest hooks still apply.
 * [YYYY-MM-DD] [the rule]
 
 

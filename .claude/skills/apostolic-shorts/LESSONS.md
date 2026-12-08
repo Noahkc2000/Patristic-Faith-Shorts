@@ -561,3 +561,6 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   and easier to understand or know." Default for future idea lists: a well-known story, ONE plain surprise that is right in
   the text, one or two verses, no Greek/Hebrew words, no "scholars say" hedges, a loose picture idea. Keep a few deeper
   ideas only if he asks. Length stays 30–55 s (he confirmed).
+
+## 2026-12-08 — Hook Master (owner rule, both channels)
+- Before ANY video work read `HOOK_MASTER_SKILL.md` (repo root) and show the [3-SECOND HOOK AUDIT] first: hook line (≤ 11 words), frame 0 motion + sound, frame 30 change, frame 65 cut. The rule sits at the very top of CLAUDE.md.
