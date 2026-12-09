@@ -242,7 +242,14 @@ export const S1Picture: React.FC<{t: number}> = ({t}) => (
   <GolView t={t} keys={S1_KEYS} preset={GLOOM} seed="m1" punch={punchAt(t, 0, 0.12) * (1 + 0.05 * easeOut((t - 0.95) / 0.25))}
     sun={{x: 860, y: 420, o: 1 - 0.6 * ramp(t, 0.9, 0.2)}}
     thief={{acting: [[-1, 'grief', 0.6], [0.9, 'awe', 0.7]], aim: [0.75, -0.55], turn: 0.5, pitch: lerp(0.15, -0.35, ramp(t, 0.85, 0.25)), viseme: thiefLip(t)}}
-    christ={null} other={null} />
+    christ={null} other={null}
+    overlay={() => (
+      <g>
+        <defs><radialGradient id="s1v" cx="540" cy="1230" r="760" gradientUnits="userSpaceOnUse">
+          <stop offset="0.42" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#0C0907" stopOpacity={0.72} /></radialGradient></defs>
+        <rect width={1080} height={1920} fill="url(#s1v)" />
+      </g>
+    )} />
 );
 export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
 
