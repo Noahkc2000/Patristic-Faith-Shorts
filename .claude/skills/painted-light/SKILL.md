@@ -79,8 +79,7 @@ Cel shading puts a surface either in light or in shadow, so a tiny wobble in the
 fixed this with hand-edited normals and per-vertex threshold control, and Genshin uses ramp textures for the light-to-shadow
 step.
 - Sets use a **3-band ramp: light / mid / shadow**, each band its own tinted colour (point 3), with the steps slightly soft
-  (a 1–3 % blend) rather than pixel-hard. The current `toonGradient` is grey 90/175/255. A coloured ramp is the upgrade (§3,
-  kit item 1).
+  (a 1–3 % blend) rather than pixel-hard. `kind="painted"` does this (§3); the old `toonGradient` is grey 90/175/255.
 - **Smooth the surface before banding:** `mergeVertices()` + `computeVertexNormals()` on organic meshes (already a Trinity
   lesson), and simple, broad normals on rocks and hills so bands make big designed shapes, not noise.
 - Big forms get **big shadow shapes**: one clean shadow side on a building, not ten speckles.
@@ -92,9 +91,8 @@ sky colour. Plain single-colour fog gives a grey wash.
   the haze), far (2 values only, nearly the horizon-sky colour, no ink lines or very thin ones).
 - The fog colour **matches the sky right behind it**: dawn → peach, noon → pale blue-white, golden → amber, night → deep blue.
   Never a black void at the horizon (existing rule), and never grey fog under a coloured sky.
-- In 2D layers use `atmos(col, haze, d)` from `src/fx/noise.ts` and `Ridges` (already does this). In 3D use the gradient fog
-  (kit item 2). Until it exists, set the `LightRig3D fog` colour to the horizon colour and add a far `Hills` range tinted toward
-  the haze by hand.
+- In 2D layers use `atmos(col, haze, d)` from `src/fx/noise.ts` and `Ridges` (already does this). In 3D wrap the set in
+  `<PaintedWorld>` (gradient fog + valley mist from the preset, §3).
 - **Interiors get atmosphere too:** a light haze in the air (incense, dust, smoke) makes light shafts visible and pushes the
   back wall away.
 
@@ -114,7 +112,7 @@ pro:
   slightly lighter worn edge in the light, and silhouettes of rocks and plaster get small irregular notches. That beats
   perfectly straight CG edges.
 - Use the repo's texture library (`tools/make_textures.py` → `public/textures/tile_*.png`, `Tex.tsx`) at LOW contrast, and
-  the brush-stroke texture (kit item 3) on 3D sets.
+  the `tex=` brush textures (§3) on 3D sets.
 
 ### 7. Edge control: sharp where you want the eye, soft where you don't
 Spider-Verse drew its lines as their own layer, separate from the form, and placed them by design. Pros choose which edges
@@ -146,7 +144,7 @@ onto the drawn characters so they looked volumetric. Our version, on every chara
 - **Bounce:** the lower body gets a faint floor-coloured lift (warm sand bounce in a desert, cool stone in a temple).
 - **Occlusion:** contact shadow at the feet + cast shadow in the key direction (`CharacterShadow`, `Grounded`).
 - **Light wrap (compositing trick):** when a character stands in front of a bright sky or window, 4–8 px of that bright
-  background colour bleeds over their silhouette edge at 15–30 %. That one trick makes a figure sit IN the scene (kit item 5).
+  background colour bleeds over their silhouette edge at 15–30 %. That one trick makes a figure sit IN the scene (`CharacterRig lightWrap`, §3).
 - **Same brightness as the set:** a character in a dark room is darkened (hue-neutral) to match. A fully lit character in a
   dim room looks pasted on.
 
@@ -154,8 +152,7 @@ onto the drawn characters so they looked volumetric. Our version, on every chara
 Top channels keep light moving subtly: cloud shadows crossing hills, lamp flicker, leaf shadows swaying, dust turning in a
 beam, heat shimmer, water glints.
 - Every shot has **at least one moving light element**: `torchFlicker` on lamps · `DustMotes` / `Particles` in beams ·
-  `LightShafts` / `GodRays` · drifting cloud shadows on the ground (kit item 4) · dappled leaf light (gobo) under trees (kit
-  item 4) · `FresnelWater` glitter.
+  `LightShafts` / `GodRays` · drifting cloud shadows on the ground (preset `clouds`, §3) · dappled leaf light (gobo) under trees (preset `gobo`, §3) · `FresnelWater` glitter.
 - Keep it slow and small (a 2–8 % brightness change, a 4–12 s cycle). Flicker is for flames only.
 
 ---
@@ -165,9 +162,9 @@ beam, heat shimmer, water glints.
 ```
 L0  SKY        3-stop gradient (zenith → mid → horizon) + sun/moon glow      TimeSky, SKY palettes (src/fx/Sky.tsx)
 L1  FAR        2 values, haze-coloured, thinnest ink or none                 Ridges / Hills tinted with atmos()
-L2  MID SET    3-band coloured ramp, warm terminator, AO, texture in light   Stylized3DEnvironment set (+ kit 1, 3)
-L3  CHARACTERS key + rim + shadow side + bounce + contact/cast shadow        CharacterRig, CharacterShadow, Grounded
-L4  ATMOSPHERE colour-by-distance fog, shafts, dust, smoke, particles        LightRig3D fog (+ kit 2), GodRays, Fog, DustMotes
+L2  MID SET    3-band coloured ramp, warm terminator, AO, texture in light   kind="painted" + tex, GLTFProp, ContactAO
+L3  CHARACTERS key + rim + shadow side + bounce + contact/cast shadow        CharacterRig light/formLight/bounce/lightWrap
+L4  ATMOSPHERE colour-by-distance fog, shafts, dust, smoke, particles        PaintedWorld gradient fog, GodRays, Fog, DustMotes
 L5  FOREGROUND dark framing piece, softer focus, passes the lens             foreground canvas / FocusG / blurred layer
 L6  FINISH     selective bloom → grade → focus vignette → 3–4 % grain        Bloom, SceneWrapper grade, FocusVignette, FilmGrain
 ```
@@ -177,34 +174,71 @@ makes the haze the owner complained about in 2026-11. Grades stay skin-safe (the
 
 ---
 
-## 3. Code kit: what exists and what to build (all opt-in, defaults unchanged)
+## 3. Code kit: BUILT 2026-12-09 (all opt-in; old looks and defaults unchanged)
 
-**Already in the repo (use it):** `LightRig3D` (key, hemisphere fill, fog) · `SurfaceMat` toon/matte (auto-muted) · `Ink`,
-`InkCylinder` hull · `Terrain` with vertex colours and grain (`src/trinity/TrinityNature.tsx`) · `TimeSky`, `CloudBank`,
-`Ridges`, `atmos()` · `FresnelWater`, `WaterReflection` · `Fog`, `GroundFog`, `Smoke`, `Embers`, `LightShafts`, `Bloom`,
-`WetSheen` · `LightRig` presets, `GodRays`, `DustMotes`, `ContactShadow`, `CastShadow`, `LightGrade` · `SceneWrapper` (grade,
-grain, vignette, rim light, particles, rack focus) · `CharacterRig` rim · texture tiles (`Tex.tsx`).
+**Step 0 — the colour key (do this before any code).** For each scene write ONE line in the shot list:
+`key: <preset> · light from <left/right/back, high/low> · story: <emotion> · focal: <who/what gets the brightest light>`
+(e.g. `key: golden · light from screen-left, low · story: warmth before loss · focal: Peter's face + the cup`). Pick the preset
+from the colour of the emotion (point 8). Every shot of the scene uses that line, so the light never jumps between cuts.
 
-**To build** (proposed `src/engine/PaintedLight.tsx`; build once, then use everywhere):
-1. **`SurfaceMat kind="painted"`**: coloured 3-band ramp (lit / mid / shadow from point 3's formulas) + warm terminator band
-   + vertex-colour AO multiply + brush texture modulation scaled by light (point 6). Done with `onBeforeCompile` on
-   `MeshToonMaterial`, so fog and shadows keep working.
-2. **`GradientFog`**: fog colour taken from a 2–3 stop gradient by distance (near warm/ground-tinted → far = horizon sky),
-   exponential density, plus an optional height falloff (valley mist). Opt-in prop `fogGradient` on `LightRig3D`.
-3. **`brushTexture(seed, kind)`**: a seeded CanvasTexture of directional brush strokes (stone, plaster, wood, foliage, sand),
-   low contrast, triplanar so there are no UV seams. Deterministic (no Math.random).
-4. **`Gobo` / `CloudShadows`**: dappled leaf light and slow cloud shadows sweeping the ground. A projected noise texture
-   multiplied into the key light (3D) or a soft moving mask (2D).
-5. **`LightWrap`**: background-colour bleed on character silhouettes in front of bright areas (SVG mask from the character
-   alpha, blurred 6 px, 15–30 %).
-6. **`AOBake(geometry)`**: cheap vertex AO (darken low, concave and ground-contact vertices) for every set mesh.
-7. **`tools/qa_values.py`**: the squint test as a tool. Greyscale + blur the key stills, report the value-mass histogram,
-   shadow coverage %, the focal-contrast step at the character box, and the saturation of the background vs the focal colour.
-   Flags: flat (no masses), muddy (> 50 % mid-grey), low focal contrast (< 35), noisy (high-frequency energy in shadow and far
-   zones).
+**3D sets (Three.js):** `src/engine/PaintedLight.tsx` + `src/engine/paintedTextures.ts`
+```tsx
+const PL = paintedRig('golden');                       // presets: dawn noon golden night lamp temple storm grove
+<svg ...><PaintedSky preset="golden" t={t} horizon={980} /></svg>        // the matching 2D sky, behind…
+<Stylized3DEnvironment transparent light={PL.light} camera={cam} t={t}
+  set={<PaintedWorld preset="golden" t={t}>                               // shares preset + clock with every material
+        <InkBox kind="painted" tex="stone" .../>  <Column kind="painted" tex="stone" .../>  <Hills kind="painted" tex="grass" .../>
+        <GLTFProp src="props/jug_01.glb" pos={[2.1, 0, -4.4]} height={0.62} color="#B57A52" />
+        <ContactAO pos={[2.1, 0, -4.4]} size={[0.42, 0.42]} />
+      </PaintedWorld>}
+  characters={[{id: 'peter', pos: [0.3, 0, -1.4], render: (p) =>
+    <CharacterRig {...p} light={paintedCharLight('golden', cam)} formLight bounce="#E8C890" ... />}]} />
+```
+- `kind="painted"` on InkBox / InkCylinder / Column / Arch / Steps / Hills (or `<PaintedMat>` on your own mesh) = the painted
+  material: Klaus's 5 passes in the shader (key tint, sky ambient on up-faces, floor bounce on down-faces, ground AO at wall
+  bases, rim on back-lit silhouettes), a 3-band COLOURED ramp with cool shadows and the warm terminator, cloud shadows /
+  leaf dapple (preset `clouds` / `gobo`), and gradient fog (near → mid → horizon colour + valley mist).
+- `tex=` brush textures (procedural, seeded, triplanar, no UV seams): `stone` (ashlar), `plaster`, `mud`, `wood`, `sand`,
+  `grass`, `rock`, `roof`, `brick`. They show in the light and fade in shadow and distance automatically. `texAmt` scales them.
+- `vivid` on the focal prop (viral-polish hierarchy); everything else is pre-muted.
+- Helpers: `ContactAO` (soft dark patch under an object), `InkHull` (silhouette line for curved meshes), `heightAO()` and
+  `scatterPoints()` (seeded scatter of rocks/plants with a minimum spacing — used instead of a Blender scatter, it is cheaper
+  and re-times with the code).
+- Over-ride any preset value: `paintedRig('noon', {clouds: 0, fogNear: 14})` and `<PaintedWorld over={...}>`.
 
-QA comp to make with the kit: `PaintedLightTest`, the same small set in 4 lights (dawn, noon, golden, night) with a character
-in each, before/after.
+**2D characters in the light:** `CharacterRig` props `light={{color, angle, strength}}` (get it from `paintedCharLight(preset,
+cam)` so the 2D light matches the 3D key exactly), `formLight` (true/'soft' or 'cel'): a soft light side and shadow side that
+follow the drawing's own shape, brightness only so skin hue is safe; `bounce="#floor colour"`: a faint lift from below;
+`lightWrap="#bright background colour"`: the bright sky bleeding over the silhouette edge (use in front of skies/windows).
+`formDepth` (0.3) sets how strong the shading is.
+
+**Blender in small ways (hero props, not whole sets):** `tools/blender_bake.py` takes a CC0 model (Poly Haven, in
+`assets/models/`), cleans and decimates it, bakes Cycles ambient occlusion + curvature (worn edges / dirty creases) into vertex
+colours, stores its flat colour, and writes a small `.glb` to `public/props/`. `<GLTFProp>` draws it with the painted
+material, ink edges and a silhouette line, so it matches the toon set (no photo textures). Ready now: jug_01, wooden_bucket_01,
+small_wooden_table_01, wooden_stool_01, wicker_basket_01, ceramic_pot, antique_ceramic_vase_01, planter_pot_clay,
+wooden_bowl_01, rock_07 (pass a `color`), rock_09, stone_01, dead_tree_trunk.
+```
+pip install --break-system-packages bpy==5.2.5        # once per container
+python3 tools/blender_bake.py --all                   # or: python3 tools/blender_bake.py in.blend public/props/x.glb
+```
+Add a new prop: put the Poly Haven model in `assets/models/`, add a line to `PROPS` in the script, run it, log the licence in
+LICENSES.md. Keep each prop ≤ 6,000 triangles.
+
+**Squint test:** `python3 tools/qa_values.py out/<stills>/*.png [--focus x,y,w,h] [--save out/<stills>/qa]` — value range and
+masses, muddiness, shadow share, focal contrast ≥ 35, quiet darks (texture lives in the light), colour hierarchy (focus more
+saturated than the background). `--save` writes a blurred squint image and a 3-value map so you can SEE the masses. FAIL =
+fix before rendering; WARN = look and decide.
+
+**QA comp:** `PaintedLightTest` (src/engine/PaintedLightTest.tsx) — one Judean courtyard in dawn / noon / golden / night,
+each BEFORE (old matte look) and PAINTED LIGHT. `GL=swangle node tools/stills.mjs PaintedLightTest out/<dir> 10,30,50,70,90,110,130,150 1`
+
+**Render cost (honest):** the painted shader costs about the same as the toon one; the first frame builds the textures
+(~1 s). On the cloud container WebGL is software (`--gl=swangle`), about 4–5 s per 1080x1920 frame for a set this size; on the
+owner's PC (`--gl=angle`) it is real-time-ish. GLTF props load once per render tab.
+
+**Still to build when a scene needs it:** a real 3D light-shaft mesh (use `LightShafts`/`GodRays` in 2D on top for now) and
+ink that thins with distance automatically (set `edge={2}` by hand on far pieces).
 
 ---
 
@@ -253,4 +287,4 @@ Squint test on each key still (greyscale, blurred) and full-size crops:
 9. At least one living light element per shot.
 10. Bloom only on the brightest highlights; saturation hierarchy holds (set ≤ 40 %, focal 80–100 %); safe zones clear.
 11. Reverence: divine light from behind the whole figure, nothing ring-like or bright directly behind a holy head.
-Once it exists, run `python3 tools/qa_values.py <stills dir>` with these checks.
+Run `python3 tools/qa_values.py <stills>/*.png --save <stills>/qa` and fix every FAIL (look at every WARN).

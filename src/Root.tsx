@@ -60,6 +60,7 @@ import {WarThumbA, WarThumbB} from './war/WarThumb';
 import {TrinityDoveTest} from './trinity/TrinityTests';
 import {TrinityVideo, trinityDuration} from './trinity/TrinityVideo';
 import {Stylized3DDemo} from './engine/Stylized3DDemo';
+import {PaintedLightTest} from './engine/PaintedLightTest';
 import {PolishTest} from './engine/PolishTest';
 import {CinematicTest} from './engine/CinematicTest';
 import {BioBodyTest, BioFaceTest} from './engine/BiomechanicsTest';
@@ -180,6 +181,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TrinityVideo" component={TrinityVideo} durationInFrames={trinityDuration} fps={FPS} width={W} height={H} />
     <Composition id="TrinityDoveTest" component={TrinityDoveTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="Stylized3DDemo" component={Stylized3DDemo} durationInFrames={180} fps={FPS} width={W} height={H} />
+    <Composition id="PaintedLightTest" component={PaintedLightTest} durationInFrames={160} fps={FPS} width={W} height={H} />
     <Composition id="PolishTest" component={PolishTest} durationInFrames={210} fps={FPS} width={W} height={H} />
     <Composition id="CinematicTest" component={CinematicTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="BioBodyTest" component={BioBodyTest} durationInFrames={180} fps={FPS} width={W} height={H} />

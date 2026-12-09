@@ -74,6 +74,10 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   with detail densest at the focal point, ink thinning with distance, motivated story light, characters lit INTO the set (rim =
 #   key colour, bounce, contact shadow, light wrap), one living light element per shot, bloom only on the top 5 %. Layer stack
 #   L0–L6, scene recipes, QA checklist. Adds to STYLIZED TOON 3D (never photoreal); new looks are opt-in, defaults unchanged.
+#   KIT (built 2026-12-09, skill §3): colour-key line per scene first · `paintedRig`/`PaintedWorld`/`PaintedSky` presets dawn noon
+#   golden night lamp temple storm grove · `kind="painted" tex="stone|plaster|mud|wood|sand|grass|rock|roof|brick"` on set pieces ·
+#   Blender-baked hero props `tools/blender_bake.py` → `<GLTFProp>` (public/props/) · `CharacterRig light formLight bounce lightWrap`
+#   (`paintedCharLight`) · squint test `python3 tools/qa_values.py` on key stills · QA comp `PaintedLightTest`.
 # ★★ CINEMATIC ANIMATION & POLISH (owner, 2026-12-08) — Christian channel, EVERY new scene: rules in the skill
 #   `.claude/skills/apostolic-shorts/SKILL.md` → "## Cinematic Animation & Polish Standards". Build every shot with the BASE
 #   components: `<SceneWrapper>` (src/engine/SceneWrapper.tsx — handheld drift, 3.5 % grain, 18 % vignette, scene rim light,

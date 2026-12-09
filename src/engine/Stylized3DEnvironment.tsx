@@ -27,6 +27,8 @@ import {ThreeCanvas} from '@remotion/three';
 import {Edges, PerspectiveCamera} from '@react-three/drei';
 import {CharacterStyleContext} from '../characters/Person';
 import {muted, vivid as vividColor} from './ViewerFocus';
+import {PaintedMat} from './PaintedLight';
+import type {BrushKind} from './paintedTextures';
 
 export type V3 = [number, number, number];
 export const W3 = 1080, H3 = 1920;
@@ -51,12 +53,16 @@ const toonGradient = (() => {
   };
 })();
 
-/** The two allowed surface looks: 'toon' = MeshToonMaterial with crisp bands; 'matte' = smooth MeshStandardMaterial
-    (roughness 0.85, metalness 0.05). Never textures that read as noisy or photographic.
+/** The surface looks: 'toon' = MeshToonMaterial with crisp bands; 'matte' = smooth MeshStandardMaterial (roughness 0.85,
+    metalness 0.05); 'painted' (opt-in, 2026-12-09) = the Painted Light material (src/engine/PaintedLight.tsx: coloured 3-band
+    ramp, warm terminator, AO, rim, painted brush texture `tex`, gradient fog — needs a <PaintedWorld> around the set).
+    Never textures that read as noisy or photographic.
     Visual hierarchy (viral-polish): set colours are MUTED to ≤ 40 % saturation automatically; pass `vivid` only on a
     focal prop (≥ 80 %). */
-export const SurfaceMat: React.FC<{color: string; kind?: 'toon' | 'matte'; side?: THREE.Side; vivid?: boolean}> = ({color, kind = 'matte', side, vivid}) => {
+export type SurfaceKind = 'toon' | 'matte' | 'painted';
+export const SurfaceMat: React.FC<{color: string; kind?: SurfaceKind; side?: THREE.Side; vivid?: boolean; tex?: BrushKind}> = ({color, kind = 'matte', side, vivid, tex}) => {
   const c = vivid ? vividColor(color) : muted(color);
+  if (kind === 'painted') return <PaintedMat color={c} premuted side={side} tex={tex} />;
   return kind === 'toon'
     ? <meshToonMaterial color={c} gradientMap={toonGradient()} side={side} />
     : <meshStandardMaterial color={c} roughness={0.85} metalness={0.05} side={side} />;
@@ -67,7 +73,7 @@ export const Ink: React.FC<{w?: number; threshold?: number}> = ({w = EDGE_W, thr
   <Edges threshold={threshold} color={INK3} lineWidth={w} />
 );
 
-type MeshBase = {pos?: V3; rot?: V3; color: string; kind?: 'toon' | 'matte'; edge?: number; shadow?: boolean};
+type MeshBase = {pos?: V3; rot?: V3; color: string; kind?: SurfaceKind; tex?: BrushKind; edge?: number; shadow?: boolean};
 
 /** Silhouette ink for CURVED shapes: Edges only draws hard corners, so a smooth shaft would have no outline down its sides.
     Inverted hull = a slightly larger copy drawn inside-out in ink (world units, so it thins with distance like real ink). */
@@ -75,19 +81,19 @@ export const HULL_W = 0.024;
 const hullMat = (() => { let m: THREE.MeshBasicMaterial | null = null; return () => m ?? (m = new THREE.MeshBasicMaterial({color: INK3, side: THREE.BackSide})); })();
 
 /** A box with ink edges (walls, steps, blocks, beams, tables). */
-export const InkBox: React.FC<MeshBase & {size: V3}> = ({pos = [0, 0, 0], rot = [0, 0, 0], size, color, kind, edge, shadow = true}) => (
+export const InkBox: React.FC<MeshBase & {size: V3}> = ({pos = [0, 0, 0], rot = [0, 0, 0], size, color, kind, tex, edge, shadow = true}) => (
   <mesh position={pos} rotation={rot} castShadow={shadow} receiveShadow>
     <boxGeometry args={size} />
-    <SurfaceMat color={color} kind={kind} />
+    <SurfaceMat color={color} kind={kind} tex={tex} />
     <Ink w={edge} />
   </mesh>
 );
 
 /** A cylinder with ink edges (column shafts, drums, wells). `seg` low (10–16) keeps a stylized faceted silhouette. */
-export const InkCylinder: React.FC<MeshBase & {r: number; h: number; rTop?: number; seg?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], r, rTop, h, seg = 14, color, kind, edge, shadow = true}) => (
+export const InkCylinder: React.FC<MeshBase & {r: number; h: number; rTop?: number; seg?: number}> = ({pos = [0, 0, 0], rot = [0, 0, 0], r, rTop, h, seg = 14, color, kind, tex, edge, shadow = true}) => (
   <mesh position={pos} rotation={rot} castShadow={shadow} receiveShadow>
     <cylinderGeometry args={[rTop ?? r, r, h, seg]} />
-    <SurfaceMat color={color} kind={kind} />
+    <SurfaceMat color={color} kind={kind} tex={tex} />
     {/* faceted cylinders: a higher threshold keeps outlines on the silhouette rings, not on every facet */}
     <Ink w={edge} threshold={40} />
     <mesh material={hullMat()}><cylinderGeometry args={[(rTop ?? r) + HULL_W, r + HULL_W, h + HULL_W * 2, seg]} /></mesh>
@@ -95,21 +101,21 @@ export const InkCylinder: React.FC<MeshBase & {r: number; h: number; rTop?: numb
 );
 
 /** A classical column: square plinth, base torus, slightly tapering shaft, capital (echinus + abacus). Height in metres. */
-export const Column: React.FC<{pos: V3; h?: number; r?: number; color?: string; kind?: 'toon' | 'matte'}> = ({pos, h = 4, r = 0.28, color = '#D9C9A6', kind = 'matte'}) => {
+export const Column: React.FC<{pos: V3; h?: number; r?: number; color?: string; kind?: SurfaceKind; tex?: BrushKind}> = ({pos, h = 4, r = 0.28, color = '#D9C9A6', kind = 'matte', tex}) => {
   const shaft = h - 0.62;
   return (
     <group position={pos}>
-      <InkBox pos={[0, 0.09, 0]} size={[r * 2.9, 0.18, r * 2.9]} color={color} kind={kind} />
-      <InkCylinder pos={[0, 0.24, 0]} r={r * 1.3} rTop={r * 1.12} h={0.12} color={color} kind={kind} />
-      <InkCylinder pos={[0, 0.3 + shaft / 2, 0]} r={r} rTop={r * 0.88} h={shaft} color={color} kind={kind} />
-      <InkCylinder pos={[0, 0.3 + shaft + 0.08, 0]} r={r * 0.92} rTop={r * 1.3} h={0.16} color={color} kind={kind} />
-      <InkBox pos={[0, h - 0.07, 0]} size={[r * 3.0, 0.14, r * 3.0]} color={color} kind={kind} />
+      <InkBox pos={[0, 0.09, 0]} size={[r * 2.9, 0.18, r * 2.9]} color={color} kind={kind} tex={tex} />
+      <InkCylinder pos={[0, 0.24, 0]} r={r * 1.3} rTop={r * 1.12} h={0.12} color={color} kind={kind} tex={tex} />
+      <InkCylinder pos={[0, 0.3 + shaft / 2, 0]} r={r} rTop={r * 0.88} h={shaft} color={color} kind={kind} tex={tex} />
+      <InkCylinder pos={[0, 0.3 + shaft + 0.08, 0]} r={r * 0.92} rTop={r * 1.3} h={0.16} color={color} kind={kind} tex={tex} />
+      <InkBox pos={[0, h - 0.07, 0]} size={[r * 3.0, 0.14, r * 3.0]} color={color} kind={kind} tex={tex} />
     </group>
   );
 };
 
 /** A round arch (half-ring voussoir band) spanning `span` metres, springing at height `y`, `depth` thick (along z). */
-export const Arch: React.FC<{pos: V3; span: number; depth?: number; band?: number; rotY?: number; color?: string; kind?: 'toon' | 'matte'}> = ({pos, span, depth = 0.6, band = 0.4, rotY = 0, color = '#CDBB94', kind = 'matte'}) => {
+export const Arch: React.FC<{pos: V3; span: number; depth?: number; band?: number; rotY?: number; color?: string; kind?: SurfaceKind; tex?: BrushKind}> = ({pos, span, depth = 0.6, band = 0.4, rotY = 0, color = '#CDBB94', kind = 'matte', tex}) => {
   const geo = useMemo(() => {
     const R = span / 2 + band, r = span / 2;
     const s = new THREE.Shape();
@@ -124,23 +130,23 @@ export const Arch: React.FC<{pos: V3; span: number; depth?: number; band?: numbe
   }, [span, depth, band]);
   return (
     <mesh position={pos} rotation={[0, rotY, 0]} geometry={geo} castShadow receiveShadow>
-      <SurfaceMat color={color} kind={kind} />
+      <SurfaceMat color={color} kind={kind} tex={tex} />
       <Ink threshold={30} />
     </mesh>
   );
 };
 
 /** A flight of steps rising toward −z (n steps of `rise` × `run`), `width` wide. */
-export const Steps: React.FC<{pos: V3; n?: number; width?: number; rise?: number; run?: number; color?: string; kind?: 'toon' | 'matte'}> = ({pos, n = 4, width = 6, rise = 0.17, run = 0.34, color = '#CDBE9E', kind}) => (
+export const Steps: React.FC<{pos: V3; n?: number; width?: number; rise?: number; run?: number; color?: string; kind?: SurfaceKind; tex?: BrushKind}> = ({pos, n = 4, width = 6, rise = 0.17, run = 0.34, color = '#CDBE9E', kind, tex}) => (
   <group position={pos}>
     {Array.from({length: n}).map((_, i) => (
-      <InkBox key={i} pos={[0, rise * (i + 0.5), -run * (i + 0.5) - (run * (n - i - 1)) / 2]} size={[width, rise, run * (n - i)]} color={color} kind={kind} />
+      <InkBox key={i} pos={[0, rise * (i + 0.5), -run * (i + 0.5) - (run * (n - i - 1)) / 2]} size={[width, rise, run * (n - i)]} color={color} kind={kind} tex={tex} />
     ))}
   </group>
 );
 
 /** Stylized low-poly hills: a displaced plane with flat-ish facets, gently shaded (no noise texture). Seeded, deterministic. */
-export const Hills: React.FC<{pos: V3; w?: number; d?: number; amp?: number; color?: string; seed?: number}> = ({pos, w = 60, d = 20, amp = 3.5, color = '#8C8A62', seed = 1}) => {
+export const Hills: React.FC<{pos: V3; w?: number; d?: number; amp?: number; color?: string; seed?: number; kind?: SurfaceKind; tex?: BrushKind}> = ({pos, w = 60, d = 20, amp = 3.5, color = '#8C8A62', seed = 1, kind = 'toon', tex}) => {
   const geo = useMemo(() => {
     const g = new THREE.PlaneGeometry(w, d, 24, 8);
     g.rotateX(-Math.PI / 2);
@@ -156,7 +162,7 @@ export const Hills: React.FC<{pos: V3; w?: number; d?: number; amp?: number; col
   }, [w, d, amp, seed]);
   return (
     <mesh position={pos} geometry={geo} receiveShadow>
-      <SurfaceMat color={color} kind="toon" />
+      <SurfaceMat color={color} kind={kind} tex={tex} />
       <Ink threshold={28} w={2} />
     </mesh>
   );

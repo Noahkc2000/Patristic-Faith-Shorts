@@ -101,11 +101,24 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
   motion?: (t: number) => [number, number];
   /** rack-focus plane (0 fore · 1 characters · 2 background) */
   plane?: number;
+  /** PAINTED LIGHT (opt-in, 2026-12-09): soft volume shading that follows the scene light — the side of every form facing
+      away from the key darkens (brightness only, skin-hue safe), like Klaus's key/shadow passes. 'cel' = a crisper 2-tone
+      step. true = 'soft'. */
+  formLight?: boolean | 'soft' | 'cel';
+  /** how dark the shadow side gets (0.15–0.45, default 0.3) */
+  formDepth?: number;
+  /** floor bounce: a faint floor-coloured lift on down-facing edges (sleeve undersides, hem), e.g. warm sand '#E8C890' */
+  bounce?: string;
+  /** light wrap: when the character stands in front of a bright sky/window, that colour bleeds a few px over the silhouette */
+  lightWrap?: string;
+  /** the scene light for this character (overrides the surrounding SceneWrapper's) — in 3D sets use
+      `paintedCharLight(preset, camera)` from PaintedLight so the rim/form light match the 3D key light */
+  light?: {color: string; angle: number; strength: number};
 };
 
 export const CharacterRig: React.FC<CharacterRigProps> = ({
   lift = 0, shadow = true, shadowOpacity = 0.5, rim = true, rimWidth = 2.4, breathe = true, blinks = true, darts = true,
-  weight = true, follow = true, snap = true, motion, plane = 1,
+  weight = true, follow = true, snap = true, motion, plane = 1, formLight = false, formDepth = 0.3, bounce, lightWrap, light: lightIn,
   acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, ...p
 }) => {
   const frame = useCurrentFrame();
@@ -211,7 +224,8 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
   };
 
   // --- light ---
-  const L = scene?.light ?? {color: '#FFB347', angle: 135, strength: 0.8};
+  const L = lightIn ?? scene?.light ?? {color: '#FFB347', angle: 135, strength: 0.8};
+  const fx = !!(formLight || bounce || lightWrap);   // painted-light filter (opt-in); otherwise the original rim filter
   const th = (L.angle * Math.PI) / 180;
   const ox = -Math.cos(th) * rimWidth, oy = Math.sin(th) * rimWidth;   // shift the silhouette AWAY from the light
   const sh = contactShadowFor(lift, {base: shadowOpacity});
@@ -227,7 +241,67 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
             <filter id={`${uid}csc`} x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation={1 + sh.blur * 0.15} /></filter>
           </>
         )}
-        {rim && (
+        {fx && (() => {
+          // PAINTED LIGHT filter: blurred silhouette = a height map → lit by a distant light from the scene's key direction →
+          // mapped to a brightness multiplier (never a colour) → bounce from the floor on down-facing edges → light wrap → rim.
+          const br = Math.max(2, 15 * scale), az = -L.angle;
+          const d = Math.max(0.05, Math.min(0.6, formDepth));
+          const table = formLight === 'cel' ? `${(1 - d).toFixed(3)} ${(1 - d).toFixed(3)} 1 1 1` : `${(1 - d).toFixed(3)} ${(1 - d * 0.5).toFixed(3)} 1 1 1 1`;
+          const fType = formLight === 'cel' ? 'discrete' : 'table';
+          return (
+            <filter id={`${uid}fx`} x="-10%" y="-8%" width="120%" height="116%" colorInterpolationFilters="sRGB">
+              {formLight ? (
+                <>
+                  <feGaussianBlur in="SourceAlpha" stdDeviation={br} result="hmap" />
+                  <feDiffuseLighting in="hmap" surfaceScale={br * 1.1} diffuseConstant={1} lightingColor="#ffffff" result="diff">
+                    <feDistantLight azimuth={az} elevation={35} />
+                  </feDiffuseLighting>
+                  <feComponentTransfer in="diff" result="shade">
+                    <feFuncR type={fType} tableValues={table} /><feFuncG type={fType} tableValues={table} /><feFuncB type={fType} tableValues={table} />
+                  </feComponentTransfer>
+                  <feBlend in="SourceGraphic" in2="shade" mode="multiply" result="sh0" />
+                  <feComposite in="sh0" in2="SourceAlpha" operator="in" result="body0" />
+                </>
+              ) : <feMerge result="body0"><feMergeNode in="SourceGraphic" /></feMerge>}
+              {bounce ? (
+                <>
+                  <feGaussianBlur in="SourceAlpha" stdDeviation={br} result="hmapB" />
+                  <feDiffuseLighting in="hmapB" surfaceScale={br * 1.1} diffuseConstant={1} lightingColor={bounce} result="bdiff">
+                    <feDistantLight azimuth={90} elevation={10} />
+                  </feDiffuseLighting>
+                  <feComponentTransfer in="bdiff" result="bsel">
+                    <feFuncR type="linear" slope={0.22} intercept={-0.04} /><feFuncG type="linear" slope={0.22} intercept={-0.04} /><feFuncB type="linear" slope={0.22} intercept={-0.04} />
+                  </feComponentTransfer>
+                  <feComposite in="bsel" in2="SourceAlpha" operator="in" result="bIn" />
+                  <feBlend in="body0" in2="bIn" mode="screen" result="body1" />
+                </>
+              ) : <feMerge result="body1"><feMergeNode in="body0" /></feMerge>}
+              {lightWrap ? (
+                <>
+                  <feMorphology in="SourceAlpha" operator="erode" radius={Math.max(1.5, 5 * scale)} result="inner" />
+                  <feComposite in="SourceAlpha" in2="inner" operator="out" result="ring" />
+                  <feGaussianBlur in="ring" stdDeviation={Math.max(1, 3 * scale)} result="ringS" />
+                  <feFlood floodColor={lightWrap} floodOpacity={0.3} />
+                  <feComposite in2="ringS" operator="in" result="wrapC" />
+                  <feComposite in="wrapC" in2="SourceAlpha" operator="in" result="wrapIn" />
+                  <feBlend in="body1" in2="wrapIn" mode="screen" result="body2" />
+                </>
+              ) : <feMerge result="body2"><feMergeNode in="body1" /></feMerge>}
+              {rim ? (
+                <>
+                  <feOffset in="SourceAlpha" dx={ox} dy={oy} result="shifted" />
+                  <feComposite in="SourceAlpha" in2="shifted" operator="out" result="edge" />
+                  <feGaussianBlur in="edge" stdDeviation={0.5} result="soft" />
+                  <feFlood floodColor={L.color} floodOpacity={L.strength} />
+                  <feComposite in2="soft" operator="in" result="lit" />
+                  <feComposite in="lit" in2="SourceAlpha" operator="in" result="rimIn" />
+                  <feMerge><feMergeNode in="body2" /><feMergeNode in="rimIn" /></feMerge>
+                </>
+              ) : <feMerge><feMergeNode in="body2" /></feMerge>}
+            </filter>
+          );
+        })()}
+        {rim && !fx && (
           <filter id={`${uid}rim`} x="-8%" y="-6%" width="116%" height="112%" colorInterpolationFilters="sRGB">
             <feOffset in="SourceAlpha" dx={ox} dy={oy} result="shifted" />
             <feComposite in="SourceAlpha" in2="shifted" operator="out" result="edge" />
@@ -246,7 +320,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
           <ellipse cx={x + w.x * scale} cy={y + 1} rx={rx * 0.78} ry={ry * 0.7} fill="#0A0705" opacity={sh.opacity} filter={`url(#${uid}csc)`} />
         </g>
       )}
-      <g transform={`translate(${w.x * scale} 0) rotate(${w.rot * dir} ${x} ${y})${sq.sx !== 1 || sq.sy !== 1 ? ` translate(${x} ${y}) scale(${sq.sx} ${sq.sy}) translate(${-x} ${-y})` : ''}`} filter={rim ? `url(#${uid}rim)` : undefined}>
+      <g transform={`translate(${w.x * scale} 0) rotate(${w.rot * dir} ${x} ${y})${sq.sx !== 1 || sq.sy !== 1 ? ` translate(${x} ${y}) scale(${sq.sx} ${sq.sy}) translate(${-x} ${-y})` : ''}`} filter={fx ? `url(#${uid}fx)` : rim ? `url(#${uid}rim)` : undefined}>
         {B && stance === 'kneel' && B.descent > 0 ? (() => {
           // KNEEL: the body above the hips sinks KNEEL_DROP over 12 frames (hinging forward, then straightening), the robe
           // pools over the folded knees (scaled so its top always meets the hip line), and the arms are drawn over the robe.
