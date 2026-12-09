@@ -14,7 +14,7 @@ import {mergeGeometries, mergeVertices} from 'three/examples/jsm/utils/BufferGeo
 import {V3} from '../engine/Stylized3DEnvironment';
 
 /* ---------------- seeded noise ---------------- */
-const hash = (x: number, y: number, s: number) => { const h = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return h - Math.floor(h); };
+export const hash = (x: number, y: number, s: number) => { const h = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return h - Math.floor(h); };
 const vnoise = (x: number, y: number, s: number) => {
   const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
   const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
@@ -28,17 +28,17 @@ export const fbm = (x: number, y: number, s: number, oct = 4) => {
   return sum / n;
 };
 /** ridged noise 0..1 (sharp crests, soft valleys) */
-const ridged = (x: number, y: number, s: number, oct = 4) => {
+export const ridged = (x: number, y: number, s: number, oct = 4) => {
   let a = 0.5, f = 1, sum = 0, n = 0;
   for (let i = 0; i < oct; i++) { const r = 1 - Math.abs(2 * vnoise(x * f, y * f, s + i * 31) - 1); sum += a * r * r; n += a; a *= 0.5; f *= 2.1; }
   return sum / n;
 };
-const sstep = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
-const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+export const sstep = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
 /* ---------------- colour helpers (linear working space) ---------------- */
-const C = (hex: string) => new THREE.Color(hex);
-const mix = (a: THREE.Color, b: THREE.Color, k: number) => a.clone().lerp(b, clamp01(k));
+export const C = (hex: string) => new THREE.Color(hex);
+export const mix = (a: THREE.Color, b: THREE.Color, k: number) => a.clone().lerp(b, clamp01(k));
 const colorize = (g: THREE.BufferGeometry, col: THREE.Color | ((y: number, i: number) => THREE.Color)) => {
   const p = g.attributes.position;
   const arr = new Float32Array(p.count * 3);
@@ -94,8 +94,8 @@ const hullOf = (g: THREE.BufferGeometry, w: number) => {
 };
 
 /* ---------------- terrain ---------------- */
-type HFn = (x: number, z: number) => number;
-type CFn = (x: number, z: number, y: number, slope: number) => THREE.Color;
+export type HFn = (x: number, z: number) => number;
+export type CFn = (x: number, z: number, y: number, slope: number) => THREE.Color;
 /** A smooth height-field with vertex colours. `res` = metres between vertices. */
 export const Terrain: React.FC<{id: string; x0: number; x1: number; z0: number; z1: number; res: number; h: HFn; col: CFn; grain?: number}> = ({id, x0, x1, z0, z1, res, h, col, grain = 3.5}) => {
   const geo = useMemo(() => {
@@ -130,11 +130,12 @@ export const Terrain: React.FC<{id: string; x0: number; x1: number; z0: number; 
 };
 
 /* ---------------- trees ---------------- */
-type TreeKind = 'tamarisk' | 'poplar' | 'olive';
+export type TreeKind = 'tamarisk' | 'poplar' | 'olive' | 'garden';
 const TREE_COL: Record<TreeKind, {bark: string; leaf: [string, string, string]}> = {
   tamarisk: {bark: '#5B4A3A', leaf: ['#5E6B52', '#7F8C6D', '#A2AC8C']},  // feathery grey-green
   poplar: {bark: '#6E6352', leaf: ['#4F6436', '#6F8746', '#93A866']},    // Euphrates poplar: fresher green
   olive: {bark: '#5E5546', leaf: ['#55604A', '#76806A', '#9CA48E']},     // silvery grey-green
+  garden: {bark: '#5A4632', leaf: ['#3E6A34', '#5E8E40', '#8DB860']},    // lush fruit-tree green (opt-in, 2026-12-09)
 };
 /** One tree as merged geometry: a tapered trunk that forks into branches, and foliage clusters grown ON the branch tips (never
     floating). Foliage lumps are noise-displaced spheres, dark underneath and sunlit on top; an ink hull gives the silhouette. */
