@@ -573,3 +573,28 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - A whip-in done with translateY exposes black at the opposite edge: scale up during the whip (≥ 1 + offset/1000) so the frame stays filled. Check the first frame of every whipped shot.
 - When splicing a re-rendered range, take the shot's real last frame from the timings (ceil of the next shot's start × 30), not a rounded guess — one stale frame slipped through at 886.
 - 3D renders in the cloud: `--gl=swangle`, ~17 min for 1,569 frames at concurrency 4; stills via `GL=swangle node tools/stills.mjs …`.
+
+## 2026-12-09 — Trinity v3 (owner review: dove, landscape, plants, gestures, water)
+- DOVE: draw a real rock dove, not a cartoon icon — each wing ONE silhouette (shoulder → leading edge → wrist → 7 notched
+  primary "fingers" with rounded tips → scalloped secondaries), a broad rounded fan tail with a soft grey band, a plump breast,
+  a small head with the eyes on the SIDES, a short beak with the white cere, tucked pink feet; wings foreshorten on the
+  upstroke. Never a shading arc under the eyes (reads as a smiling mouth). Code: `Dove` in src/trinity/TrinitySets.tsx; QA
+  sheet `TrinityDoveTest`.
+- LANDSCAPE: no flat colour slabs or sine-wave "pyramid" hills. Use `src/trinity/TrinityNature.tsx`: finely gridded terrain
+  (0.22 m) with soft vertex colour (wet mud band at the water, green thicket on the banks, sandy soil with scrub patches,
+  layered marl strata only on the badlands), a soft grain map, a real far range (Moab escarpment with wadis) faded by fog set
+  far enough (16→78 m) that it shows as haze, not a void.
+- SMOOTH ORGANIC SHAPES: three's Icosahedron/Polyhedron geometries are NON-indexed → computeVertexNormals gives facets and an
+  inverted hull that breaks into dashes. Always `deleteAttribute('normal'/'uv')` → `mergeVertices` → `computeVertexNormals`.
+- PLANTS: the head is part of the plant — cattail heads are placed ON the stalk curve (the stalk continues as the spike above),
+  reed plumes hang FROM the stalk tip, leaves start on the stalk; a clump sways as one group so nothing detaches. Trees: short
+  trunk → forking branches → foliage clusters along AND at the end of every branch (no lollipops); keep the sky behind a holy
+  figure's head clear of trees in every camera (filter tree x near the subject's sight line).
+- GESTURES: an open hand drawn with the knuckle line on top and the thumb below reads as PALM DOWN. For offering / inviting /
+  teaching use the `palmUp` hand (Person.tsx, opt-in: thumb on the top edge, fingertips curling up, palm crease), elbows down,
+  hands at waist-to-chest height, and give the two hands DIFFERENT jobs (one offers, the other rests) with down-beats on the
+  stressed words. Check explicit targets with ikLimited (shoulder ≤ 60°, elbow below shoulder, hand reaches).
+- PEOPLE IN WATER: a tinted box over a half-transparent body shows the legs and box edges. Mask the underwater part with a
+  vertical fade (≈ 34 % at the surface → 0 within ~70 px × scale) plus a green tint filter: murky water hides the body.
+- END-SHOT CAPTIONS: when a figure rises through the caption band in the last shot, move the captions up (y ≈ 600) for that
+  shot instead of letting them cross the face.

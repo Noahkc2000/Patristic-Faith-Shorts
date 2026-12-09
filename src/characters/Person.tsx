@@ -25,7 +25,7 @@ export type Pose =
 
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
 export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */};
-export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup';
+export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup' | 'palmUp';
 
 export type Look = {
   skin: string;
@@ -275,7 +275,7 @@ export function ikLimited(S: Pt, T: Pt, side: number, big: boolean): {E: Pt; H: 
 }
 
 type Cap = [number, number, number, number, number]; // x1 y1 x2 y2 width (hand-local: fingers toward +x, thumb toward +y)
-export const HANDS: Record<HandKind, {caps: Cap[]; front?: Cap[]; palm?: boolean}> = {
+export const HANDS: Record<HandKind, {caps: Cap[]; front?: Cap[]; palm?: boolean; up?: boolean}> = {
   relaxed: {caps: [[32, -13, 45, -9, 13], [34, -4, 49, 0, 13], [34, 5, 48, 8, 13], [32, 13, 43, 15, 12], [8, 17, 24, 26, 13]]},
   open: {caps: [[30, -15, 62, -22, 12], [32, -5, 70, -6, 12], [32, 5, 68, 8, 12], [30, 14, 58, 22, 11], [8, 18, 28, 40, 13]]},
   point: {caps: [[30, -14, 74, -16, 12], [32, -3, 40, 0, 13], [32, 7, 40, 9, 13], [30, 15, 37, 17, 12], [10, 16, 30, 8, 13]]},
@@ -285,6 +285,9 @@ export const HANDS: Record<HandKind, {caps: Cap[]; front?: Cap[]; palm?: boolean
   bless: {caps: [[30, -15, 68, -18, 12], [32, -5, 60, 5, 12], [32, 5, 44, 16, 12], [30, 15, 58, 27, 11], [10, 18, 42, 18, 12]]},
   pray: {caps: [[30, -12, 70, -12, 12], [32, -4, 74, -4, 12], [32, 4, 72, 4, 12], [30, 12, 66, 12, 11], [8, 18, 36, 22, 12]]},
   cup: {caps: [[30, -15, 54, -28, 12], [32, -5, 60, -16, 12], [32, 5, 58, -4, 12], [30, 14, 52, 6, 11], [8, 18, 34, 34, 13]]},
+  // palmUp (2026-12-09, opt-in): an open hand turned PALM UP — drawn mirrored so the thumb is on the TOP edge, fingers together
+  // and their tips curling up, a palm crease instead of the knuckle line. For offering / inviting / teaching gestures.
+  palmUp: {up: true, caps: [[30, 12, 58, 22, 12], [32, 4, 64, 12, 12], [32, -4, 61, 2, 12], [30, -12, 53, -6, 11], [10, 16, 22, 40, 13]]},
 };
 const capsDraw = (cs: Cap[], fill: string, key: string) => (
   <g key={key}>
@@ -297,11 +300,13 @@ const capsDraw = (cs: Cap[], fill: string, key: string) => (
 export const Hand: React.FC<{x: number; y: number; ang: number; side?: 1 | -1; kind: HandKind; skin: string; shade?: string; s?: number; children?: React.ReactNode}> = ({x, y, ang, side = 1, kind, skin, shade, s = 1, children}) => {
   const def = HANDS[kind];
   return (
-    <g transform={`translate(${x} ${y}) rotate(${ang}) scale(${s} ${s * side})`}>
+    <g transform={`translate(${x} ${y}) rotate(${ang}) scale(${s} ${s * side * (def.up ? -1 : 1)})`}>
       <rect x={-6} y={-21} width={44} height={42} rx={16} fill={INK} stroke={INK} strokeWidth={10} />
       {capsDraw(def.caps, skin, 'c')}
       <rect x={-6} y={-21} width={44} height={42} rx={16} fill={skin} />
-      {shade && <path d="M 6 -14 Q 20 -8 34 -14" fill="none" stroke={shade} strokeWidth={4} strokeLinecap="round" />}
+      {shade && (def.up
+        ? <path d="M 2 10 Q 16 0 30 6" fill="none" stroke={shade} strokeWidth={4} strokeLinecap="round" />
+        : <path d="M 6 -14 Q 20 -8 34 -14" fill="none" stroke={shade} strokeWidth={4} strokeLinecap="round" />)}
       {children}
       {def.front && capsDraw(def.front, skin, 'f')}
     </g>
@@ -1435,13 +1440,15 @@ export const Person: React.FC<PersonProps> = ({
   const handLayers = (H: Pt, ang: number, side: number) => {
     const k = handKind(side);
     const def = HANDS[k];
-    const tr = `translate(${H[0]} ${H[1]}) rotate(${ang}) scale(1.3 ${1.3 * side}) translate(-12 0)`;
+    const tr = `translate(${H[0]} ${H[1]}) rotate(${ang}) scale(1.3 ${1.3 * side * (def.up ? -1 : 1)}) translate(-12 0)`;
     const back = (
       <g transform={tr}>
         <rect x={-6} y={-21} width={44} height={42} rx={16} fill={INK} stroke={INK} strokeWidth={10} />
         {capsDraw(def.caps, look.skin, 'c')}
         <rect x={-6} y={-21} width={44} height={42} rx={16} fill={look.skin} />
-        <path d="M 6 -14 Q 20 -8 34 -14" fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />
+        {def.up
+          ? <path d="M 2 10 Q 16 0 30 6" fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />
+          : <path d="M 6 -14 Q 20 -8 34 -14" fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
       </g>
     );
     const front = def.front ? <g transform={tr}>{capsDraw(def.front, look.skin, 'f')}</g> : null;

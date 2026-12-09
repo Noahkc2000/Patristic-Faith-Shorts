@@ -12,7 +12,7 @@ import {FocusVignette} from '../engine/ViewerFocus';
 import {CHRIST} from '../characters/cast';
 import {CHRIST_CROSS} from '../god/GodProps';
 import {ANDREW, FISHERMAN, GALILEAN_WOMAN, JOHN_APOSTLE, JOHN_BAPTIST, PETER_ICON, PHARISEE, ROMAN_AUXILIARY, SCRIBE} from '../lore/loreCast';
-import {Look} from '../characters/Person';
+import {HandKind, Look} from '../characters/Person';
 import {bounce, RESTITUTION} from '../engine/PhysicsEngine';
 import {Dove, GalileeSet, InWater, JordanSet, Rays, SKY_HAZE, Sky, waterLine} from './TrinitySets';
 import {ShotProps, T, christLip} from './trinityTimes';
@@ -144,7 +144,7 @@ export const JordanView: React.FC<JordanOpts> = (o) => {
     <AbsoluteFill>
       <Sky t={t} open={o.open} cx={o.raysFrom ?? headW.x} tilt={0} />
       <Stylized3DEnvironment t={t} camera={cam3} transparent set={<JordanSet t={t} />} characters={chars}
-        light={{keyDir: [-0.5, 0.75, 0.55], keyColor: '#FFE2B0', keyI: 2.6, sky: '#CFE0EA', ground: '#7A6A50', fillI: 1.7, fog: [SKY_HAZE, 14, 40]}} />
+        light={{keyDir: [-0.5, 0.75, 0.55], keyColor: '#FFE2B0', keyI: 2.6, sky: '#CFE0EA', ground: '#7A6A50', fillI: 1.7, fog: [SKY_HAZE, 16, 78]}} />
       <Rays tx={headW.x} ty={headW.y} open={o.open} pulse={o.pulse ?? 0} t={t} srcX={o.raysFrom} />
       {dv && <Over><Dove x={dv.x} y={dv.y} s={dv.s * 0.55} t={t} glide={o.doveGlide ?? 0} /></Over>}
       {o.overlay && <Over>{o.overlay({cam, head: headW, dove: dv, christ: {x: feet.x, y: feet.y, scale: cScale}})}</Over>}
@@ -491,16 +491,48 @@ const S13_KEYS: Cam3Key[] = [
   {t: 44.1, pos: [-0.6, 1.25, 3.4], target: [0.6, 1.6, -1.9], fov: 36},     // push-in on "name"
   {t: 47.3, pos: [-0.5, 1.2, 3.1], target: [0.6, 1.62, -1.9], fov: 35},
 ];
+/* Christ's hands in S13, keyed to the words (owner 2026-12-09: the hands were "flipped upside down … you can see the top of his
+   hands"; "make the gesture how it would look in real life"). Real-life teaching gestures: palms UP (palmUp hand), elbows down,
+   hands at waist-to-chest height, the two hands doing DIFFERENT jobs once He gives the command:
+   "he tells his followers" → both hands open toward them, palms up (an invitation);
+   "to baptize" → the right hand comes up to chest height, palm up, offering the command; the left settles to rest;
+   "name" / "Father" / "Son" / "Holy" → a small down-beat of the open hand on each stressed word, then it recovers. */
+type HP = [number, number];
+const backOut = (k: number) => { const c1 = 1.2, c3 = c1 + 1, x = Math.min(1, Math.max(0, k)); return 1 + c3 * (x - 1) ** 3 + c1 * (x - 1) ** 2; };
+const lerpP = (a: HP, b: HP, k: number): HP => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+const S13_REST = {l: [-92, -217] as HP, r: [92, -217] as HP};
+const S13_OPEN = {l: [-205, -298] as HP, r: [205, -298] as HP};
+const S13_CMD = {l: [-100, -230] as HP, r: [186, -342] as HP};
+const s13Hands = (t: number) => {
+  const tOpen = T.later + 0.62, tCmd = T.baptize - 0.06;
+  const kO = backOut((t - tOpen) / 0.5), kC = backOut((t - tCmd) / 0.48);
+  let l = lerpP(S13_REST.l, S13_OPEN.l, kO), r = lerpP(S13_REST.r, S13_OPEN.r, kO);
+  if (t > tCmd) { l = lerpP(l, S13_CMD.l, kC); r = lerpP(r, S13_CMD.r, kC); }
+  // anticipation: a small dip just before the arms open
+  const dip = t > tOpen - 0.14 && t < tOpen ? Math.sin(((t - tOpen + 0.14) / 0.14) * Math.PI) * 10 : 0;
+  l = [l[0], l[1] + dip]; r = [r[0], r[1] + dip];
+  // down-beats on the stressed words (fast down, slower recovery)
+  for (const w of [T.name1, T.fatherQ, T.sonQ, T.holy]) {
+    const u = t - (w - 0.06);
+    if (u > 0 && u < 0.42) r = [r[0], r[1] + (u < 0.1 ? u / 0.1 : Math.max(0, 1 - (u - 0.1) / 0.32)) * 20];
+  }
+  const cmd = t > tCmd + 0.05;
+  return {
+    pose: (t > tOpen - 0.2 && !cmd ? 'welcome' : cmd ? 'explain' : 'idle') as 'welcome' | 'explain' | 'idle',
+    hands: {l, r},
+    handShape: {l: (t > tOpen - 0.05 && !cmd ? 'palmUp' : 'relaxed') as HandKind, r: (t > tOpen - 0.05 ? 'palmUp' : 'relaxed') as HandKind},
+  };
+};
 export const S13: React.FC<ShotProps> = ({t}) => (
   <Wrap t={t} seed="s13" grade="covenant">
     <AbsoluteFill style={{background: '#E3CFA6'}}>
       <Sky t={t} open={0} cx={540} />
       <Stylized3DEnvironment t={t} camera={camAt(t, S13_KEYS)} transparent
-        light={{keyDir: [-0.7, 0.45, 0.45], keyColor: '#FFD49A', keyI: 2.7, fog: ['#E9DCC0', 14, 60]}}
+        light={{keyDir: [-0.7, 0.45, 0.45], keyColor: '#FFD49A', keyI: 2.7, fog: ['#DCE0D6', 30, 170]}}
         set={<GalileeSet t={t} />}
         characters={[
           {id: 'christ', pos: [0.6, 0.3, -2.2], render: (p) => <CharacterRig {...p} look={CHRIST} t={t} seed={61} holy flip shadow={false}
-            acting={[[-1, 'calm'], [T.baptize, 'conviction', 0.5]]} poses={[[-1, 'idle'], [T.later + 0.3, 'welcome'], [T.baptize - 0.1, 'explain']]}
+            acting={[[-1, 'calm'], [T.baptize, 'conviction', 0.5]]} {...s13Hands(t)}
             aim={[0.4, 0.15]} viseme={christLip(t)} />},
           {id: 'john', pos: [2.2, 0, -1.2], render: (p) => <CharacterRig {...p} look={JOHN_APOSTLE} t={t} seed={21} flip shadow={false} acting={[[-1, 'awe', 0.6]]} aim={[-0.5, -0.2]} />},
           {id: 'james', pos: [-1.6, 0, -1.4], render: (p) => <CharacterRig {...p} look={DISCIPLE_JAMES} t={t} seed={22} shadow={false} acting={[[-1, 'awe', 0.5]]} aim={[0.5, -0.2]} />},
@@ -553,7 +585,7 @@ const S13Back: React.FC<{t: number}> = ({t}) => (
   <AbsoluteFill style={{background: '#E3CFA6'}}>
     <Sky t={t} open={0} cx={540} />
     <Stylized3DEnvironment t={t} camera={camAt(47.3, S13_KEYS)} transparent
-      light={{keyDir: [-0.7, 0.45, 0.45], keyColor: '#FFD49A', keyI: 2.7, fog: ['#E9DCC0', 14, 60]}}
+      light={{keyDir: [-0.7, 0.45, 0.45], keyColor: '#FFD49A', keyI: 2.7, fog: ['#DCE0D6', 30, 170]}}
       set={<GalileeSet t={t} />}
       characters={[{id: 'christ', pos: [0.6, 0.3, -2.2], render: (p) => <CharacterRig {...p} look={CHRIST} t={t} seed={61} holy flip shadow={false} acting={[[-1, 'calm']]} aim={[0.4, 0.15]} />}]} />
   </AbsoluteFill>

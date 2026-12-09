@@ -42,7 +42,8 @@ const CAPTIONS = {
     'to baptize', 'in the name', 'of the Father', 'and of the Son', 'and of the Holy Spirit', 'Not names,', 'one name,', 'because', 'the three', 'are one God'],
   hide: [] as [string, string][],
 };
-const HOOK_CAP_END = 3.7;   // hook caption sits at 38–45 % (Hook Master) until line 1 ends, then the locked band (62–72 %)
+const HOOK_CAP_END = 3.7;   // hook caption sits at 38–45 % (Hook Master) until line 1 ends, then the locked band (62–72 %);
+// the last shot (Christ rising, looping into frame 1) uses the hook height again so the caption never crosses His rising face
 
 const Body: React.FC = () => {
   const frame = useCurrentFrame();
@@ -68,8 +69,8 @@ export const TrinityVideo: React.FC<{hideCaptions?: boolean}> = ({hideCaptions})
         <LoopWhip firstFrame={<S.S1Picture t={0} />} dir={-1}>
           <Body />
         </LoopWhip>
-        {!hideCaptions && (t < HOOK_CAP_END
-          ? <Captions tl={tlT} options={CAPTIONS} top={770} size={112} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />
+        {!hideCaptions && (t < HOOK_CAP_END || t >= T.because - 0.05
+          ? <Captions tl={tlT} options={CAPTIONS} top={t < HOOK_CAP_END ? 770 : 600} size={112} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />
           : <Captions tl={tlT} options={CAPTIONS} top={CAPTION_LOCK.top} size={CAPTION_LOCK.size} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />)}
         <Audio src={staticFile('trinity/voice.mp3')} />
         {/* foley: whoosh before every cut, the frame-65 whip, pops on labels/badges, sub hits on the two reveals, a riser into
