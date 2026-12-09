@@ -185,7 +185,7 @@ moving image + sound on frame 1. Ending: strong held payoff 1–1.5 s with sound
 Transitions: hard cut (default), match cut, whip pan with blur, 2–4 f light flash, smash to black, shatter (shards burst outward
 and fall, the NEXT shot shows through the gaps, all shards gone before the cut). Plain crossfades are banned.
 
-## 6. Backgrounds (`references/04_backgrounds.png`, recipes in ACTING_AND_ENVIRONMENTS.md Part 3)
+## 6. Backgrounds — FIRST load `.claude/skills/painted-light/SKILL.md` (lighting + texture standard, 2026-12-09) (`references/04_backgrounds.png`, recipes in ACTING_AND_ENVIRONMENTS.md Part 3)
 **FX KIT (2026-12-06, `src/fx`, guide `docs/FX_KIT.md`, research `docs/research/VISUAL_RESEARCH.md`): time-of-day skies
 (`TimeSky`, `SKY`), flat-based clouds (`CloudBank`), fractal ridges with haze + snow (`Ridges`), layered rain, splashes,
 mirror puddles, wet light pillars, lightning with true return-stroke flicker, fog, smoke, embers, window light shafts,

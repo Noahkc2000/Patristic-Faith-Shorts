@@ -66,6 +66,14 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   chains (shoulder 0 → upper arm +2 → forearm +4 → wrist +6), arcs, anticipation 10–15 % / overshoot 5–8 % / settle 6–10 f,
 #   contrapposto idle, 24-f walk / 16-f run, sit/kneel hinge, flinch and fall. Never Easing.linear on limbs or faces. The
 #   reverence guard and the rig arm limits (ikLimited) still win.
+# ★★ PAINTED LIGHT — BACKGROUND LIGHTING + TEXTURES (owner, 2026-12-09: "not hyper realism but more to them, like top 2D-person
+#   + 3D-background channels"): load `.claude/skills/painted-light/SKILL.md` before building or fixing ANY background, set, sky,
+#   landscape or lighting (sources: its references/SOURCES.md). Value structure (3–4 masses, squint test, focal contrast ≥ 35),
+#   Klaus's 5 passes (key, bounce, ambient, occlusion, rim), warm light / cool COLOURED shadows on sets (characters stay skin-hue
+#   safe), 3-band coloured toon ramp + warm terminator, colour-by-distance fog (Firewatch), brush texture that lives in the light
+#   with detail densest at the focal point, ink thinning with distance, motivated story light, characters lit INTO the set (rim =
+#   key colour, bounce, contact shadow, light wrap), one living light element per shot, bloom only on the top 5 %. Layer stack
+#   L0–L6, scene recipes, QA checklist. Adds to STYLIZED TOON 3D (never photoreal); new looks are opt-in, defaults unchanged.
 # ★★ CINEMATIC ANIMATION & POLISH (owner, 2026-12-08) — Christian channel, EVERY new scene: rules in the skill
 #   `.claude/skills/apostolic-shorts/SKILL.md` → "## Cinematic Animation & Polish Standards". Build every shot with the BASE
 #   components: `<SceneWrapper>` (src/engine/SceneWrapper.tsx — handheld drift, 3.5 % grain, 18 % vignette, scene rim light,
