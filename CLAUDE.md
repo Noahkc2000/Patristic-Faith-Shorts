@@ -59,6 +59,13 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   file 04 — read it every time a hand touches anything: contact, wrap, layering, grip per object, weight, hand-overs),
 #   stretching/workouts, riding, weapons, dancing, praying, eating, and the pre-render physics audit (06_CHECKLIST.md).
 #   Channel skills still decide LOOK and RULES (reverence, Doodle Folk, SNAP springs); this skill decides PHYSICS.
+# ★★ BIOMECHANICAL ACTING (owner, 2026-12-09) — BOTH channels: load `.claude/skills/biomechanical-acting/SKILL.md` and ENFORCE it on
+#   EVERY character animation (with animation-physics). FACS face timing (brows 3–5 f up / 12–18 f relax, grief/skeptic brow
+#   asymmetry, brow–lid coupling, blinks shut 2–3 f / open 4–6 f, blink on head turns > 20°, saccade snaps + 25–60 f holds, jaw
+#   pivots from the TMJ, face changes 4–8 f before a line), pelvis-first weight shifts with spine counter-tilt, staggered joint
+#   chains (shoulder 0 → upper arm +2 → forearm +4 → wrist +6), arcs, anticipation 10–15 % / overshoot 5–8 % / settle 6–10 f,
+#   contrapposto idle, 24-f walk / 16-f run, sit/kneel hinge, flinch and fall. Never Easing.linear on limbs or faces. The
+#   reverence guard and the rig arm limits (ikLimited) still win.
 # ★★ CINEMATIC ANIMATION & POLISH (owner, 2026-12-08) — Christian channel, EVERY new scene: rules in the skill
 #   `.claude/skills/apostolic-shorts/SKILL.md` → "## Cinematic Animation & Polish Standards". Build every shot with the BASE
 #   components: `<SceneWrapper>` (src/engine/SceneWrapper.tsx — handheld drift, 3.5 % grain, 18 % vignette, scene rim light,
