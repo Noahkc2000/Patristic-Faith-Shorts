@@ -179,6 +179,8 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   Universal Christian Discovery Standards" at the end of `.claude/skills/apostolic-shorts/SKILL.md` (no denominational labels,
 #   Fathers sparingly as ancient witnesses, no generic summaries, a "wait, what?" hook, universal wrestling, a visual anchor).
 #   Ideas 51–130 made with them: `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md`.
+#   Ideas 131–224 (big questions, verses quoted wrong, both-sides debates, Bible mysteries, strange stories, early Church,
+#   angels/end times + a top-12 for views): `docs/VIDEO_IDEAS_131_224.md` (2026-12-09).
 # ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked.
 
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
