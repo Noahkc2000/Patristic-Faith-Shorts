@@ -323,10 +323,14 @@ export type ActingPersonProps = PersonProps & {
   autoPose?: boolean;
   /** extra lookX/lookY added to the emotion's gaze (aim the eyes at what matters) */
   aim?: [number, number];
+  /** optional last step on the face numbers (CharacterRig's biomechanical FACS layer: timed asymmetric brows, coupled lids, jaw) */
+  facePost?: (face: FaceParams) => FaceParams;
+  /** extra head offset in rig units added to the emotion's own (e.g. a flinch sinking the head into raised shoulders) */
+  headAdd?: [number, number];
 };
 
 /** <Person> driven by the controller. Everything else (look, hold, hands, viseme, layer…) passes straight through. */
-export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing, autoPose = true, aim, ...p}) => {
+export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing, autoPose = true, aim, facePost, headAdd, ...p}) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
   const t = p.t ?? frame / fps;
@@ -340,9 +344,9 @@ export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing,
   return (
     <g transform={`translate(${x} ${y + o.bodyDy * (p.scale ?? 1)}) rotate(${o.bodyRot}) scale(${o.bodySx} ${o.bodySy}) translate(${-x} ${-y})`}>
       <Person {...p} t={t}
-        faceParams={A.face}
+        faceParams={facePost ? facePost(A.face) : A.face}
         faceExtras={<FaceFx fx={A.fx} t={t} skinShade={p.look.skinShade} seed={p.seed ?? 0} />}
-        headOffset={[o.headOffset[0] * (p.flip ? -1 : 1), o.headOffset[1]]}
+        headOffset={[(o.headOffset[0] + (headAdd?.[0] ?? 0)) * (p.flip ? -1 : 1), o.headOffset[1] + (headAdd?.[1] ?? 0)]}
         lookX={Math.max(-1, Math.min(1, lx))} lookY={Math.max(-1, Math.min(1, o.lookY + (aim?.[1] ?? 0)))}
         pitch={(p.pitch ?? 0) + o.pitch} tilt={(p.tilt ?? 0) + o.tilt * (p.flip ? -1 : 1)}
         eyesClosed={Math.min(1, (p.eyesClosed ?? 0) + o.blinkBoost * (1 - A.face.lid[0]))}

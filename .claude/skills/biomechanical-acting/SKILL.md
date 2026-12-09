@@ -67,3 +67,20 @@ Maintain grounded anatomical silhouettes across all stances:
 - **Pre-render check (add to every audit):** brows peak in 3–5 frames · blinks close faster than they open · a blink on every
   fast head turn > 20° · eyes snap, then hold · the face changes 4–8 frames before a character's line · pelvis moves before
   shoulders · no limb chain moving on one frame · hands on arcs · standing figures in contrapposto with a weight shift every 4–6 s.
+
+## How to use it in code (built 2026-12-09)
+- **Hooks:** `src/hooks/useBiomechanics.ts` — pure functions of the frame (spring / interpolate / seeded random / noise2D):
+  `useStaggeredChain(frame, fps, trigger, cfg)` → `[shoulder, elbow, wrist, cloth]` (2 f apart, springs 140/15 · 120/13 ·
+  100/11 · 80/9, 12 % anticipation, ~7 % overshoot) · `useGestureArc(...)` (a hand on a curved, staggered path + the torso's
+  lead) · `useFacialPhysics(frame, fps, emotion, isSpeaking, audioAmplitude, opts)` (FACS brows, asymmetry, lid coupling,
+  2/5-frame blinks, blink-on-turn, saccades, jaw 0–14° one frame behind the voice, ±1.5° nods, `.apply(face)` for the rig) ·
+  `useBodyBalance(frame, fps, stance, trigger, opts)` (contrapposto, breathing ±1.5 %, action envelope, walk 24 f, run 16 f,
+  kneel/sit, flinch, fall + impact frame) · `useVoiceRms(src, fps)` (the one React hook: voice RMS per frame).
+- **In scenes:** `<CharacterRig emotion="skeptical|grief|awe|resolve|shock" pose="contraposto|walk|kneel|gesturePoint|flinch"
+  actionAt={T.word} />` (plus `pointAt`, `pointHand`, `speaking` + `voiceAmp`, `turns`, `lines`). Leaving `emotion` and these
+  poses out renders exactly as before. In this mode the emotion no longer chooses arm poses by itself.
+- **QA:** `npx --yes tsx tools/qa_biomech.ts` (every frame timing above, numerically) · compositions `BioBodyTest` and
+  `BioFaceTest` (src/engine/BiomechanicsTest.tsx) for full-size stills.
+- **Known limits of the 2D rig:** no separate pelvis/shoulder bones, so contrapposto = the body leaning over the weight foot
+  with a head counter-tilt; the shoulder hunch of a flinch = the head sinking 8 px; the jaw's backward slide has no rig control
+  (the mouth opening carries it); the run cycle is numbers only (robed figures don't run on screen).

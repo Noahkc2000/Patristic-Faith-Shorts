@@ -130,6 +130,7 @@ export type RigLife = {
   beardLag?: number;              // extra beard swing in degrees (spring follow-through)
   groundShadow?: boolean;         // false = skip the rig's own faint ground ellipse (CharacterRig draws a real contact shadow)
   gestureSnap?: number;           // 0..1: pose changes get a 3–4 frame anticipation + 2–3 frame overshoot (0 = built-in ease)
+  stepsPerSec?: number;           // walk cadence (built-in 1.7; 2.5 = the 24-frame biomechanical walk cycle at 30 fps)
 };
 
 type Pt = [number, number];
@@ -487,7 +488,7 @@ export const Person: React.FC<PersonProps> = ({
   // REAL WALK (owner 2026-12-07): planted stance foot, swing foot in an arc, 2 hip bobs per stride, arms opposite the legs,
   // a constant small lean into the walk — and NO side-to-side rocking. Move the figure at walkSpeed·scale px/s (walkTravel).
   const wDir = turn < 0 ? -1 : 1;
-  const stride = plantedStride(t, {speed: walkSpeed, seed});
+  const stride = plantedStride(t, {speed: walkSpeed, seed, stepsPerSec: life?.stepsPerSec});
   const bob = walking ? stride.hipBob : breath * 2.5;
   const sway = walking ? wDir * stride.lean : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // walking: steady lean, never a rock
   const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt; // small natural head tilt, different for everyone

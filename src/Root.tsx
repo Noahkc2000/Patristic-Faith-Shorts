@@ -62,6 +62,7 @@ import {TrinityVideo, trinityDuration} from './trinity/TrinityVideo';
 import {Stylized3DDemo} from './engine/Stylized3DDemo';
 import {PolishTest} from './engine/PolishTest';
 import {CinematicTest} from './engine/CinematicTest';
+import {BioBodyTest, BioFaceTest} from './engine/BiomechanicsTest';
 import {PrayerPoseTest} from './prayer/PrayerTest';
 import {PrayerThumb} from './prayer/PrayerThumb';
 import {CanonThumb} from './canon/CanonThumb';
@@ -181,6 +182,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Stylized3DDemo" component={Stylized3DDemo} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="PolishTest" component={PolishTest} durationInFrames={210} fps={FPS} width={W} height={H} />
     <Composition id="CinematicTest" component={CinematicTest} durationInFrames={180} fps={FPS} width={W} height={H} />
+    <Composition id="BioBodyTest" component={BioBodyTest} durationInFrames={180} fps={FPS} width={W} height={H} />
+    <Composition id="BioFaceTest" component={BioFaceTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="StickCast" component={StickCast} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="StickExpressions" component={StickExpressions} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="StickPoses" component={StickPoses} durationInFrames={1} fps={FPS} width={W} height={H} />
