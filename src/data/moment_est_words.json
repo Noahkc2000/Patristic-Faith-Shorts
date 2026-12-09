@@ -1,0 +1,562 @@
+[
+ {
+  "word": "Jesus,",
+  "start": 0.35,
+  "end": 0.75
+ },
+ {
+  "word": "remember",
+  "start": 0.97,
+  "end": 1.544
+ },
+ {
+  "word": "me.",
+  "start": 1.584,
+  "end": 1.81
+ },
+ {
+  "word": "A",
+  "start": 2.23,
+  "end": 2.398
+ },
+ {
+  "word": "criminal",
+  "start": 2.438,
+  "end": 3.012
+ },
+ {
+  "word": "said",
+  "start": 3.052,
+  "end": 3.394
+ },
+ {
+  "word": "it,",
+  "start": 3.434,
+  "end": 3.66
+ },
+ {
+  "word": "dying",
+  "start": 3.88,
+  "end": 4.28
+ },
+ {
+  "word": "on",
+  "start": 4.32,
+  "end": 4.546
+ },
+ {
+  "word": "a",
+  "start": 4.586,
+  "end": 4.754
+ },
+ {
+  "word": "cross",
+  "start": 4.794,
+  "end": 5.194
+ },
+ {
+  "word": "beside",
+  "start": 5.234,
+  "end": 5.692
+ },
+ {
+  "word": "Jesus.",
+  "start": 5.732,
+  "end": 6.132
+ },
+ {
+  "word": "Hours",
+  "start": 6.552,
+  "end": 6.952
+ },
+ {
+  "word": "to",
+  "start": 6.992,
+  "end": 7.218
+ },
+ {
+  "word": "live.",
+  "start": 7.258,
+  "end": 7.6
+ },
+ {
+  "word": "No",
+  "start": 8.02,
+  "end": 8.246
+ },
+ {
+  "word": "time",
+  "start": 8.286,
+  "end": 8.628
+ },
+ {
+  "word": "to",
+  "start": 8.668,
+  "end": 8.894
+ },
+ {
+  "word": "fix",
+  "start": 8.934,
+  "end": 9.218
+ },
+ {
+  "word": "anything.",
+  "start": 9.258,
+  "end": 9.832
+ },
+ {
+  "word": "What",
+  "start": 10.252,
+  "end": 10.594
+ },
+ {
+  "word": "happens",
+  "start": 10.634,
+  "end": 11.15
+ },
+ {
+  "word": "to",
+  "start": 11.19,
+  "end": 11.416
+ },
+ {
+  "word": "him",
+  "start": 11.456,
+  "end": 11.74
+ },
+ {
+  "word": "the",
+  "start": 11.78,
+  "end": 12.064
+ },
+ {
+  "word": "moment",
+  "start": 12.104,
+  "end": 12.562
+ },
+ {
+  "word": "he",
+  "start": 12.602,
+  "end": 12.828
+ },
+ {
+  "word": "dies?",
+  "start": 12.868,
+  "end": 13.21
+ },
+ {
+  "word": "Jesus",
+  "start": 13.63,
+  "end": 14.03
+ },
+ {
+  "word": "told",
+  "start": 14.07,
+  "end": 14.412
+ },
+ {
+  "word": "him:",
+  "start": 14.452,
+  "end": 14.736
+ },
+ {
+  "word": "\"Today",
+  "start": 15.156,
+  "end": 15.556
+ },
+ {
+  "word": "you",
+  "start": 15.596,
+  "end": 15.88
+ },
+ {
+  "word": "will",
+  "start": 15.92,
+  "end": 16.262
+ },
+ {
+  "word": "be",
+  "start": 16.302,
+  "end": 16.528
+ },
+ {
+  "word": "with",
+  "start": 16.568,
+  "end": 16.91
+ },
+ {
+  "word": "Me",
+  "start": 16.95,
+  "end": 17.176
+ },
+ {
+  "word": "in",
+  "start": 17.216,
+  "end": 17.442
+ },
+ {
+  "word": "paradise.\"",
+  "start": 17.482,
+  "end": 18.056
+ },
+ {
+  "word": "Not",
+  "start": 18.476,
+  "end": 18.76
+ },
+ {
+  "word": "someday.",
+  "start": 18.8,
+  "end": 19.316
+ },
+ {
+  "word": "Today.",
+  "start": 19.736,
+  "end": 20.136
+ },
+ {
+  "word": "Paul,",
+  "start": 20.556,
+  "end": 20.898
+ },
+ {
+  "word": "the",
+  "start": 21.118,
+  "end": 21.402
+ },
+ {
+  "word": "apostle,",
+  "start": 21.442,
+  "end": 21.958
+ },
+ {
+  "word": "said",
+  "start": 22.178,
+  "end": 22.52
+ },
+ {
+  "word": "the",
+  "start": 22.56,
+  "end": 22.844
+ },
+ {
+  "word": "same:",
+  "start": 22.884,
+  "end": 23.226
+ },
+ {
+  "word": "away",
+  "start": 23.646,
+  "end": 23.988
+ },
+ {
+  "word": "from",
+  "start": 24.028,
+  "end": 24.37
+ },
+ {
+  "word": "the",
+  "start": 24.41,
+  "end": 24.694
+ },
+ {
+  "word": "body...",
+  "start": 24.734,
+  "end": 25.076
+ },
+ {
+  "word": "at",
+  "start": 25.496,
+  "end": 25.722
+ },
+ {
+  "word": "home",
+  "start": 25.762,
+  "end": 26.104
+ },
+ {
+  "word": "with",
+  "start": 26.144,
+  "end": 26.486
+ },
+ {
+  "word": "the",
+  "start": 26.526,
+  "end": 26.81
+ },
+ {
+  "word": "Lord.",
+  "start": 26.85,
+  "end": 27.192
+ },
+ {
+  "word": "So",
+  "start": 27.612,
+  "end": 27.838
+ },
+ {
+  "word": "the",
+  "start": 27.878,
+  "end": 28.162
+ },
+ {
+  "word": "moment",
+  "start": 28.202,
+  "end": 28.66
+ },
+ {
+  "word": "you",
+  "start": 28.7,
+  "end": 28.984
+ },
+ {
+  "word": "die",
+  "start": 29.024,
+  "end": 29.308
+ },
+ {
+  "word": "in",
+  "start": 29.348,
+  "end": 29.574
+ },
+ {
+  "word": "Christ,",
+  "start": 29.614,
+  "end": 30.072
+ },
+ {
+  "word": "you",
+  "start": 30.292,
+  "end": 30.576
+ },
+ {
+  "word": "are",
+  "start": 30.616,
+  "end": 30.9
+ },
+ {
+  "word": "with",
+  "start": 30.94,
+  "end": 31.282
+ },
+ {
+  "word": "Him.",
+  "start": 31.322,
+  "end": 31.606
+ },
+ {
+  "word": "But",
+  "start": 32.026,
+  "end": 32.31
+ },
+ {
+  "word": "the",
+  "start": 32.35,
+  "end": 32.634
+ },
+ {
+  "word": "thief's",
+  "start": 32.674,
+  "end": 33.132
+ },
+ {
+  "word": "body",
+  "start": 33.172,
+  "end": 33.514
+ },
+ {
+  "word": "stayed",
+  "start": 33.554,
+  "end": 34.012
+ },
+ {
+  "word": "on",
+  "start": 34.052,
+  "end": 34.278
+ },
+ {
+  "word": "that",
+  "start": 34.318,
+  "end": 34.66
+ },
+ {
+  "word": "cross.",
+  "start": 34.7,
+  "end": 35.1
+ },
+ {
+  "word": "And",
+  "start": 35.52,
+  "end": 35.804
+ },
+ {
+  "word": "God",
+  "start": 35.844,
+  "end": 36.128
+ },
+ {
+  "word": "isn't",
+  "start": 36.168,
+  "end": 36.51
+ },
+ {
+  "word": "done",
+  "start": 36.55,
+  "end": 36.892
+ },
+ {
+  "word": "with",
+  "start": 36.932,
+  "end": 37.274
+ },
+ {
+  "word": "it.",
+  "start": 37.314,
+  "end": 37.54
+ },
+ {
+  "word": "Three",
+  "start": 37.96,
+  "end": 38.36
+ },
+ {
+  "word": "days",
+  "start": 38.4,
+  "end": 38.742
+ },
+ {
+  "word": "later,",
+  "start": 38.782,
+  "end": 39.182
+ },
+ {
+  "word": "Jesus'",
+  "start": 39.402,
+  "end": 39.802
+ },
+ {
+  "word": "own",
+  "start": 39.842,
+  "end": 40.126
+ },
+ {
+  "word": "body",
+  "start": 40.166,
+  "end": 40.508
+ },
+ {
+  "word": "walked",
+  "start": 40.548,
+  "end": 41.006
+ },
+ {
+  "word": "out",
+  "start": 41.046,
+  "end": 41.33
+ },
+ {
+  "word": "of",
+  "start": 41.37,
+  "end": 41.596
+ },
+ {
+  "word": "His",
+  "start": 41.636,
+  "end": 41.92
+ },
+ {
+  "word": "tomb.",
+  "start": 41.96,
+  "end": 42.302
+ },
+ {
+  "word": "He",
+  "start": 42.722,
+  "end": 42.948
+ },
+ {
+  "word": "promised",
+  "start": 42.988,
+  "end": 43.562
+ },
+ {
+  "word": "ours",
+  "start": 43.602,
+  "end": 43.944
+ },
+ {
+  "word": "would",
+  "start": 43.984,
+  "end": 44.384
+ },
+ {
+  "word": "follow.",
+  "start": 44.424,
+  "end": 44.882
+ },
+ {
+  "word": "Paradise",
+  "start": 45.302,
+  "end": 45.876
+ },
+ {
+  "word": "is",
+  "start": 45.916,
+  "end": 46.142
+ },
+ {
+  "word": "not",
+  "start": 46.182,
+  "end": 46.466
+ },
+ {
+  "word": "the",
+  "start": 46.506,
+  "end": 46.79
+ },
+ {
+  "word": "end.",
+  "start": 46.83,
+  "end": 47.114
+ },
+ {
+  "word": "The",
+  "start": 47.534,
+  "end": 47.818
+ },
+ {
+  "word": "body",
+  "start": 47.858,
+  "end": 48.2
+ },
+ {
+  "word": "you",
+  "start": 48.24,
+  "end": 48.524
+ },
+ {
+  "word": "leave",
+  "start": 48.564,
+  "end": 48.964
+ },
+ {
+  "word": "behind",
+  "start": 49.004,
+  "end": 49.462
+ },
+ {
+  "word": "is",
+  "start": 49.502,
+  "end": 49.728
+ },
+ {
+  "word": "coming",
+  "start": 49.768,
+  "end": 50.226
+ },
+ {
+  "word": "back.",
+  "start": 50.266,
+  "end": 50.608
+ }
+]
