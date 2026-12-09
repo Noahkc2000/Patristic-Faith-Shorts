@@ -26,6 +26,9 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    NOT to use, and why (so the owner can ask for them).
 4b. LENGTH EXAMINATION (owner 2026-12-05, CHANNEL_DIRECTION.md §9): list the beats this idea needs, pick 30–55 s (owner 2026-12-06; the
    shortest that delivers the payoff credibly), explain why in plain words, and set the word budget (≈ seconds × 2.5).
+4c. OPENER FAMILY: load `.claude/skills/swipe-stopper/SKILL.md`, run `python3 tools/pick_opener.py --type <type>`, choose the
+   family (say why + the last two used), and meet the swipe-stop contract. The 3 hook options below come from that family
+   (or one each from the picker's top 3). Add the row to `docs/opener_log.md` when the video ships.
 5. WRITE the LAST LINE FIRST (the hidden-ending payoff), then 3 hook options built as a HOOK STACK (picture + line 1 + on-screen
    text say the same tension; line 1 ≤ 15 words; readable on mute by ~1 s; CHANNEL_DIRECTION.md §8A) — say which you'd pick and why, the script with real spellings at the CHOSEN LENGTH (step 4b), and the
    ElevenLabs version (years as words, respellings, "…" pauses, no break tags). Check the script against the wording table

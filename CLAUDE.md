@@ -66,6 +66,12 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   chains (shoulder 0 → upper arm +2 → forearm +4 → wrist +6), arcs, anticipation 10–15 % / overshoot 5–8 % / settle 6–10 f,
 #   contrapposto idle, 24-f walk / 16-f run, sit/kneel hinge, flinch and fall. Never Easing.linear on limbs or faces. The
 #   reverence guard and the rig arm limits (ikLimited) still win.
+# ★★ SWIPE-STOPPER — EVERY OPENING, BOTH CHANNELS (owner, 2026-12-09, after real numbers: ~64 % stayed, 1 in 3 swiped in the
+#   first second): load `.claude/skills/swipe-stopper/SKILL.md` when planning any video. ONE fixed contract (motion + sound on
+#   frame 0, words on screen by frame 6, one bright subject, first word ≤ 0.2 s, line 1 ≤ 8 words, change at 1 s, cut at 2–2.8 s,
+#   line 2 escalates, honest) + 14 ROTATING opener families so no two videos open the same way: `python3 tools/pick_opener.py
+#   --type <story|myth|…>` (never the last 2 families; ≤ 2 of the last 6; prefers families that measured ≥ 70 % stayed); log
+#   every video in `docs/opener_log.md` and fill "Stayed %" when the owner sends numbers. The hook audit names the family.
 # ★★ PAINTED LIGHT — BACKGROUND LIGHTING + TEXTURES (owner, 2026-12-09: "not hyper realism but more to them, like top 2D-person
 #   + 3D-background channels"): load `.claude/skills/painted-light/SKILL.md` before building or fixing ANY background, set, sky,
 #   landscape or lighting (sources: its references/SOURCES.md). Value structure (3–4 masses, squint test, focal contrast ≥ 35),

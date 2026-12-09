@@ -67,3 +67,5 @@ When generating Remotion TSX animation code for the opening 90 frames (3 seconds
 - **The audit:** the [3-SECOND HOOK AUDIT] is shown to the owner before any script or animation code, as its own block.
 - Code helpers that already do most of this: `SceneWrapper` (handheld drift, particles), `CharacterRig` (anticipation and
   overshoot), `SoundEngine` (frame-0 hit, whoosh on the cut), `FocusVignette` / `muted` (background darkening).
+- **Variety (2026-12-09):** the opener FAMILY rotates per video — `.claude/skills/swipe-stopper/` (contract + 14 families +
+  `tools/pick_opener.py`). The audit also names the family and the last two families used.

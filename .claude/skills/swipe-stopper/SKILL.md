@@ -1,0 +1,103 @@
+---
+name: swipe-stopper
+description: Plan the first 3 seconds of EVERY Short on both channels so viewers don't swipe away — one fixed "swipe-stop contract" every opening must meet, plus 14 rotating OPENER FAMILIES (cold open, verse slam, myth smash, direct "you", big number, mystery object, split contradiction, impossible image, flash-forward, overheard line, wrong answer, time stamp, POV, shocking true claim) so no two videos in a row open the same way. Use it whenever a video is planned, scripted, built or re-cut, inside /engage, and when the owner sends retention numbers. Works with HOOK_MASTER_SKILL.md (its timing rules still apply).
+---
+
+# Swipe-Stopper — same goal every time, different opening every time
+
+**Why this exists (owner's real numbers, 2026-12-09):** the prayer and war Shorts both had ~64 % "stayed to watch" (target ≥ 70 %).
+Viewers who stayed watched 65–81 % of the video, so the middle is fine — **about 1 in 3 people decide to leave in the first second**.
+The owner asked: *"mix it up in terms of the initial attention grab so it's not the same repeated template over and over again …
+but always aim for the same type of engaging opening."*
+
+So: **the CONTRACT never changes; the OPENER FAMILY rotates.** Viewers (and YouTube) see a fresh first second every time,
+but every first second does the same job.
+
+Read with: `HOOK_MASTER_SKILL.md` (frame 0–90 timing, the [3-SECOND HOOK AUDIT]), `.claude/skills/apostolic-shorts/references/HOOKS.md`
+(hook tests, mute text), `docs/CHANNEL_DIRECTION.md` §8 (retention engine). Full family cards: `references/OPENER_FAMILIES.md`.
+
+---
+
+## 1. The swipe-stop contract (EVERY video, EVERY family — no exceptions)
+
+| # | Rule | Why (what makes people swipe) |
+|---|---|---|
+| 1 | **Frame 0 is already moving, with a sound on it.** No fade, no black, no title card, no resting pose. | A still first frame looks like a photo or an ad. |
+| 2 | **The question or claim is ON SCREEN from frame 0–6**, 2–5 bold words at 38–45 % height. | Most people watch the first second on mute. |
+| 3 | **ONE clear subject, big and bright:** a face mid-emotion, or one striking object — strong contrast against a darker, simpler background. No murky, dark or busy first frame. | The eye must lock on in ~150 ms. |
+| 4 | **The first word is heard by 0.2 s.** Trim the VO head; no breath-only openings. | Silence reads as "nothing's happening." |
+| 5 | **Line 1 ≤ 8 words** (hard max 11, HOOK_MASTER). It opens a gap the viewer needs closed. | Long first lines lose people before the point. |
+| 6 | **Something changes at ~1.0 s** (a punch-in, a prop lands, a head snaps, a light flares). | The brain re-checks at one second. |
+| 7 | **A cut or whip between 2.0 and 2.8 s** to a new angle. | Resets attention for the next 3 seconds. |
+| 8 | **Line 2 raises the stakes immediately** — no background, no "so," no context dump. | The gap must widen, not close. |
+| 9 | **The picture, line 1 and the on-screen text say the SAME tension** (the hook stack). | Mixed signals = confusion = swipe. |
+| 10 | **Honest.** The hook is true and the video pays it off. Reverence guard on holy figures (strong pose already in motion, never cartoon snaps). | Bait-and-switch kills retention AND trust. |
+
+The [3-SECOND HOOK AUDIT] (HOOK_MASTER) now also names the **opener family** and the **last two families used**.
+
+---
+
+## 2. The 14 opener families (pick one per video — rotate)
+
+Short list (full cards with frame-0 recipes, sounds, line patterns and examples: `references/OPENER_FAMILIES.md`):
+
+| ID | Family | Frame 0 in one line | Line 1 pattern | Best for |
+|---|---|---|---|---|
+| `cold-open` | Cold open mid-action | the key action already happening | "Peter cut off a man's ear." | story, history |
+| `verse-slam` | Verse slam | a Bible page slams in, the shocking words highlight as they're read | the verse itself | interpretation, debate |
+| `myth-smash` | Myth smash | the familiar picture everyone knows — then it cracks / a piece pops off | "The Bible never says ___." | myth, interpretation |
+| `direct-you` | Direct "you" | a character turns and looks straight into the lens, mid-gesture | "You've been quoting this wrong." | question, interpretation |
+| `big-number` | Big number | a huge number stamps onto the scene with a thud | "969 years. Then the rain started." | mystery, history |
+| `mystery-object` | Mystery object | extreme close-up of one strange object, slowly turning | "This jar was for the dead." | mystery, story |
+| `split-contradiction` | Split contradiction | the screen splits into two verses / two scenes that seem to clash | "Hate your parents. Honour your parents." | debate, hard passage |
+| `impossible-image` | Impossible image | something visibly impossible happening (a shadow going backwards, iron floating) | "The shadow moved backwards." | mystery, miracle |
+| `flash-forward` | Flash-forward | the ending moment first, then a hard rewind | "How did a king end up eating grass?" | story |
+| `overheard-line` | Overheard line | a character speaks a quoted line, close on the face (lip-synced) | "Remember me." | story, question |
+| `wrong-answer` | Wrong answer | the common answer stamps on screen, then gets crossed out | "Most people say ___. Wrong." | myth, question |
+| `time-stamp` | Time stamp | a date/place stamp slams over live action | "AD 363. An emperor tried to prove Jesus wrong." | history |
+| `pov` | POV | first-person camera: the viewer IS in the scene | "You're in the crowd. He looks at you." | story, question |
+| `shocking-claim` | Shocking true claim | the subject + a bold claim that sounds wrong but is true | "God said no to Jesus." | hard question, debate |
+
+---
+
+## 3. Rotation rules (so it never becomes a template)
+
+1. **Never the same family as either of the last 2 videos.**
+2. **No family more than twice in the last 6 videos.**
+3. **Match the family to the video type** (table above). If two fit, pick the one with the better measured result; if neither
+   has numbers yet, pick the one used least.
+4. **Vary the "skin" too**, even inside a family: first-frame framing (ECU / close / low angle / overhead / OTS), the dominant
+   colour of frame 0 (don't open two videos in a row on dark blue night), and the first sound (clank, page slam, thunder,
+   gasp, breath-then-hit, crowd murmur, bell, wind gust).
+5. **Run the picker** — it reads the log and does rules 1–3:
+   ```
+   python3 tools/pick_opener.py --type story           # types: story argument myth mystery debate history question interpretation
+   python3 tools/pick_opener.py --type myth --show-log
+   ```
+6. **Two channels, two logs:** Christian Shorts → `docs/opener_log.md`; Stickman → `docs/opener_log_stickman.md`
+   (`--log docs/opener_log_stickman.md`). Each channel's own rules still decide look and tone.
+7. **Log it** the day the video ships: add a row to `docs/opener_log.md` (date · video · family · first-frame framing ·
+   first sound). When the owner sends numbers, fill in "Stayed to watch %". The picker then prefers families that keep ≥ 70 %.
+
+---
+
+## 4. How to build the opener (step by step, inside /engage)
+
+1. Decide the video type → run the picker → choose 1 family (say why, and name the last two used).
+2. Write **3 hook options inside that family** (or 1 each from the top 3 families) — line 1 ≤ 8 words, all true.
+3. Run the HOOKS.md five tests + the contract (§1) on each; pick one.
+4. Write the [3-SECOND HOOK AUDIT] (family · line 1 · frame 0 motion + sound · on-screen words · frame 30 change · 2.0–2.8 s cut ·
+   line 2 escalation · framing/colour/sound skin · last two families).
+5. Build frames 0–90 with the base kit (`SceneWrapper`, `CharacterRig`, `SoundEngine` frame-0 hit + whoosh on the cut, `muted`
+   background + `vivid` subject, hook caption at 38–45 % then back to 62–72 %).
+6. QA: still of frame 0 at phone size (does it read in one glance, on mute?), `python3 tools/qa_values.py` on frame 0 (focal
+   contrast ≥ 35), `python3 tools/qa_retention.py` (first word ≤ 0.3 s, hook checks).
+
+---
+
+## 5. Don'ts
+- Don't open two videos in a row with the same family, the same first sound, or the same night-sky colour.
+- No "Have you ever wondered…", "Did you know…", "In this video…", channel intros, greetings, titles, logos.
+- No slow establishing wide shot, no fade-in, no first frame darker than the rest of the video.
+- No hook the video doesn't pay off; no shock face on holy figures; no fake numbers.
+- Don't let the opener eat the story: the hook is ≤ 3 s; by 3 s the video is moving forward.

@@ -1,0 +1,15 @@
+# Opener log — which opener family each video used (swipe-stopper skill)
+
+Add a row the day a video ships. Fill "Stayed %" (YouTube Studio → the Short → Engagement → "Stayed to watch") when the owner
+sends numbers. `python3 tools/pick_opener.py --type <type>` reads this table: newest rows at the BOTTOM.
+
+| Date | Video | Family | Frame-0 framing | First sound | Stayed % |
+|---|---|---|---|---|---|
+| 2026-12-02 | One Letter (Nicaea) | mystery-object | ECU on one letter (iota) | – | – |
+| 2026-12-03 | 1204 Sack | cold-open | crusader over shield, city burning | shield clank | – |
+| 2026-12-04 | Manger | direct-you | cave wide → cosmic zoom | – | – |
+| 2026-12-05 | Canon | myth-smash | Constantine sorting scrolls | – | – |
+| 2026-12-06 | Prayer | shocking-claim | Christ praying under the moon | low swell | 63.3 |
+| 2026-12-07 | Fig tree | shocking-claim | Christ reaching to the withering tree | – | – |
+| 2026-12-08 | War | cold-open | Peter's sword stroke | sword clang | 64.5 |
+| 2026-12-08 | Trinity | split-contradiction | Christ rising from the Jordan, sky splits | – | – |
