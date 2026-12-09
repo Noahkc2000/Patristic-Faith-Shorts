@@ -456,7 +456,7 @@ export const JordanNature: React.FC<{t: number}> = ({t}) => (
     {/* the Zor thicket: Euphrates poplars + tamarisks on the far terrace (behind the crowd) and along the bank */}
     {[
       [-12.5, -8.4, 1.15, 1, 'poplar'], [-8.6, -9.6, 1.0, 2, 'tamarisk'], [-5.6, -8.9, 0.9, 3, 'tamarisk'], [-1.2, -10.4, 1.1, 4, 'poplar'],
-      [1.8, -9.1, 0.95, 5, 'tamarisk'], [5.2, -10.0, 1.05, 6, 'poplar'], [8.3, -8.7, 1.0, 7, 'tamarisk'], [11.5, -9.4, 1.2, 8, 'poplar'],
+      [1.8, -9.1, 0.95, 5, 'tamarisk'], [7.0, -10.4, 1.05, 6, 'poplar'], [8.3, -8.7, 1.0, 7, 'tamarisk'], [11.5, -9.4, 1.2, 8, 'poplar'],
       [15.5, -8.6, 1.0, 9, 'tamarisk'], [-16.5, -9.3, 1.1, 10, 'tamarisk'], [-20, -8.2, 1.2, 11, 'poplar'], [19.5, -9.8, 1.1, 12, 'tamarisk'],
       [-3.4, -12.6, 0.9, 13, 'tamarisk'], [9.8, -12.4, 0.9, 14, 'tamarisk'],
     ].filter(([x]) => (x as number) < -3.6 || (x as number) > 4.6).map(([x, z, s, sd, k]) => (
