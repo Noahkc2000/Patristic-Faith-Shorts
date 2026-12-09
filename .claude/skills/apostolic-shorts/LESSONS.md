@@ -598,3 +598,22 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   vertical fade (≈ 34 % at the surface → 0 within ~70 px × scale) plus a green tint filter: murky water hides the body.
 - END-SHOT CAPTIONS: when a figure rises through the caption band in the last shot, move the captions up (y ≈ 600) for that
   shot instead of letting them cross the face.
+
+### Moment v1 review (owner, 2026-12-09)
+- WRITING AT A DESK SEEN FROM THE FRONT: never elbows out in a V with the forearms folding inward (it reads as chicken wings).
+  The upper arms hang almost straight down by the sides (shoulder ≈ 10–13°, elbows ≈ [±98, −309]), the forearms go FORWARD
+  onto the desk (bend ≈ 40–48°), hands ≈ l [−76, −232] / r [66, −236], a scroll-width apart (never touching or stacked), and the
+  camera sits ~18–20° ABOVE eye level so the desk top reads as a surface under the forearms. A seated character behind a desk
+  gets `noShadow` (his floor shadow otherwise lands on the desk). Model: PaulView in src/moment/MomentScenes.tsx.
+- HOLDING A STAFF / CROSS UPRIGHT BESIDE THE BODY: the `staff` pose's hand [132, −330] folds the elbow in toward the stomach —
+  use hands r [172, −308] (elbow straight down, forearm out to the shaft) + `grip`, the free hand relaxed at the side.
+  Audit every explicit hand target numerically (ikLimited: shoulder angle, bend, elbow inward/up) before rendering.
+- FLICKERING 3D DETAIL = coplanar faces (z-fighting). Stacked pieces (panel → frame → doorway → glow) each sit at their own
+  depth, ≥ 2 cm apart; never two faces on the same plane.
+- A FIGURE COMING OUT OF A LOW DOORWAY: never fade him in (ghost) and never clip him to the doorway (a headless body). A soft
+  light bloom fills the doorway for ~0.3 s and he is standing on the threshold as it fades, then walks out. Light inside a
+  tomb = a soft blurred glow, never a flat lit card.
+- ROCK FACES / CLIFFS: break the straight top edge with big irregular boulders and rock spurs at the ends, scatter chips at the
+  foot; stains must be FAINT (close to the rock colour, painted texture) — dark thin boxes read as timber beams, and thin
+  boxes sticking out read as air-conditioner units.
+- Trees in front of a set must not hang into the top of a low camera's frame as dark blobs; keep them beside the subject.

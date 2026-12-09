@@ -71,10 +71,24 @@ const RockFace: React.FC<{roll: number[]; glow: number[]}> = ({roll, glow}) => (
       <InkBox key={i} pos={[x, y, z]} size={[w, h, d]} color={i % 2 ? '#B2A68A' : '#A69A7E'} kind="painted" tex="rock" />
     ))}
     {/* weathered detail: jutting ledges, fallen blocks, cracks and scrub along the top */}
-    {Array.from({length: 14}).map((_, i) => {
-      const x = 7 + i * 1.08 + Math.sin(i * 2.7) * 0.3, y = 3.0 + ((i * 53) % 7) * 0.32, w = 0.6 + ((i * 31) % 5) * 0.22;
-      return <InkBox key={`l${i}`} pos={[x, y, -3.35 - (i % 3) * 0.12]} size={[w, 0.22 + (i % 2) * 0.12, 0.5]} color={i % 2 ? '#9C9076' : '#B8AC90'} kind="painted" tex="rock" edge={3} />;
+    {/* faint water stains running down from the top edge */}
+    {Array.from({length: 12}).map((_, i) => {
+      const x = 6.2 + i * 1.4 + Math.sin(i * 3.1) * 0.4, h = 1.2 + ((i * 29) % 6) * 0.3;
+      return <InkBox key={`st${i}`} pos={[x, 4.3 - h / 2, -3.39]} size={[0.3 + (i % 3) * 0.15, h, 0.01]} color={i % 2 ? '#ABA084' : '#A69A7E'} kind="painted" tex="rock" edge={0} shadow={false} />;
     })}
+    {/* the natural rock above the quarried face: big weathered boulders break the straight top edge */}
+    {Array.from({length: 16}).map((_, i) => {
+      const x = 5.6 + i * 1.12 + Math.sin(i * 2.7) * 0.35, y = 4.5 + ((i * 53) % 7) * 0.12;
+      return <Boulder key={`l${i}`} pos={[x, y, -4.2 - (i % 3) * 0.35]} r={0.75 + ((i * 31) % 5) * 0.16} squash={0.7} color={i % 2 ? '#9C9076' : '#ADA184'} seed={300 + i} />;
+    })}
+    {/* rock spurs at both ends so the face reads as cut into a hillside, not a wall */}
+    {[[5.2, 1.4, -3.0, 1.5, 310], [5.6, 2.8, -3.6, 1.3, 311], [23.2, 1.6, -3.3, 1.7, 312], [22.6, 3.4, -3.9, 1.4, 313]].map(([x, y, z, r, sd]) => (
+      <Boulder key={`s${sd}`} pos={[x, y, z]} r={r} squash={0.8} color="#A0957A" seed={sd} />
+    ))}
+    {/* scattered dressed-stone chips at the foot of the face */}
+    {Array.from({length: 14}).map((_, i) => (
+      <Boulder key={`ch${i}`} pos={[6.4 + i * 1.2 + Math.cos(i) * 0.3, golgothaH(6.4 + i * 1.2, -2.85) - 0.02, -2.85 + (i % 3) * 0.18]} r={0.07 + (i % 3) * 0.04} color="#B5AA90" seed={400 + i} />
+    ))}
     {Array.from({length: 18}).map((_, i) => {
       const x = 6.4 + i * 0.85 + Math.cos(i * 1.9) * 0.25;
       if (TOMBS.some((tb) => Math.abs(x - tb.x) < 1.1)) return null;
@@ -91,13 +105,14 @@ const RockFace: React.FC<{roll: number[]; glow: number[]}> = ({roll, glow}) => (
       return (
         <group key={i} position={[tb.x, 0, 0]}>
           {/* smoothed panel around the low doorway */}
+          {/* the smoothed panel (front face at TOMB_Z + 0.12) */}
           <InkBox pos={[0, fy + 1.0, TOMB_Z + 0.06]} size={[1.9, 2.0, 0.12]} color="#BFB398" kind="painted" tex="rock" edge={3} />
-          {/* a deep-cut frame around the doorway (dark reveal) */}
-          <InkBox pos={[0, fy + 0.66, TOMB_Z + 0.11]} size={[0.98, 1.16, 0.04]} color="#3A3228" edge={2} shadow={false} />
-          {/* the dark doorway (light inside when glow > 0) */}
-          <mesh position={[0, fy + 0.62, TOMB_Z + 0.13]}>
+          {/* a cut stone frame standing proud of the panel (front at + 0.18) — separate depths, so nothing flickers */}
+          <InkBox pos={[0, fy + 0.68, TOMB_Z + 0.15]} size={[1.06, 1.22, 0.06]} color="#A89C80" kind="painted" tex="stone" edge={3} shadow={false} />
+          {/* the low doorway: a dark opening (+ 0.21), with a soft warm light from deep inside when glow > 0 */}
+          <mesh position={[0, fy + 0.62, TOMB_Z + 0.21]}>
             <planeGeometry args={[0.78, 1.0]} />
-            <meshBasicMaterial color={new THREE.Color('#0A0806').lerp(new THREE.Color('#FFE7A8'), gl)} />
+            <meshBasicMaterial color={new THREE.Color('#0B0806').lerp(new THREE.Color('#5A3E22'), gl * 0.9)} />
           </mesh>
           {/* channel */}
           <InkBox pos={[-0.55, fy + 0.04, TOMB_Z + 0.42]} size={[2.6, 0.08, 0.34]} color="#7E745E" kind="painted" tex="rock" edge={2} shadow={false} />
@@ -116,10 +131,21 @@ const CityBeyond: React.FC = () => (
   <group>
     <InkBox pos={[0, 3.0, -34]} size={[90, 6.0, 1.6]} color="#BDAE8E" kind="painted" tex="stone" />
     {[-36, -26, -16, -7, 2, 11, 20, 30, 40].map((x) => <InkBox key={x} pos={[x, 4.0, -33.6]} size={[3.0, 8.0, 3.0]} color="#B4A584" kind="painted" tex="stone" />)}
+    {/* crenellations along the wall walk and on every tower */}
+    {Array.from({length: 60}).map((_, i) => <InkBox key={`cr${i}`} pos={[-44 + i * 1.5, 6.35, -33.4]} size={[0.75, 0.7, 0.5]} color="#B8A988" kind="painted" tex="stone" edge={2} shadow={false} />)}
+    {[-36, -26, -16, -7, 2, 11, 20, 30, 40].flatMap((x) => [-1, 0, 1].map((k) => (
+      <InkBox key={`tc${x}${k}`} pos={[x + k * 1.0, 8.35, -32.2]} size={[0.6, 0.7, 0.4]} color="#AE9F7E" kind="painted" tex="stone" edge={2} shadow={false} />
+    )))}
     <InkBox pos={[-11.5, 1.6, -33.15]} size={[2.4, 3.2, 0.2]} color="#3A2E24" edge={2} shadow={false} />
     {Array.from({length: 22}).map((_, i) => {
       const x = -30 + i * 2.9 + (i % 3) * 0.6, z = -38 - (i % 4) * 2.2, h = 2.2 + (i * 37 % 10) * 0.25;
-      return <InkBox key={i} pos={[x, 5.4 + h / 2, z]} size={[2.4, h, 2.2]} color={i % 2 ? '#D6C7A6' : '#C9B996'} kind="painted" tex="plaster" edge={2} />;
+      return (
+        <group key={i}>
+          <InkBox pos={[x, 5.4 + h / 2, z]} size={[2.4, h, 2.2]} color={i % 2 ? '#D6C7A6' : '#C9B996'} kind="painted" tex="plaster" edge={2} />
+          <InkBox pos={[x, 5.55 + h, z + 1.05]} size={[2.4, 0.3, 0.12]} color="#BFAF8E" kind="painted" tex="plaster" edge={2} shadow={false} />
+          {i % 3 === 0 && <InkBox pos={[x - 0.5, 5.4 + h * 0.6, z + 1.12]} size={[0.32, 0.42, 0.04]} color="#3A2E24" edge={0} shadow={false} />}
+        </group>
+      );
     })}
     {/* the Temple platform and sanctuary (white and gold), far to the right */}
     <InkBox pos={[22, 7.2, -50]} size={[18, 4, 10]} color="#E2D8C2" kind="painted" tex="stone" edge={2} />
@@ -140,7 +166,7 @@ export const GolgothaSet: React.FC<{t: number; roll?: number[]; glow?: number[];
     )}
     <RockFace roll={roll} glow={glow} />
     {/* the garden in front of the tombs: olives, flowers, grass */}
-    {[[7.6, -1.2, 0.95, 41], [11.0, -0.6, 1.1, 42], [16.2, -0.9, 1.0, 43], [20.4, 0.4, 1.15, 44], [5.6, 1.6, 0.9, 45]].map(([x, z, s, sd]) => (
+    {[[6.4, -2.1, 0.7, 41], [10.9, -2.6, 0.62, 42], [13.3, -2.5, 0.72, 43], [18.2, -2.4, 0.78, 44], [21.0, -1.6, 0.9, 45]].map(([x, z, s, sd]) => (
       <Tree key={sd} pos={[x, golgothaH(x, z) - 0.05, z]} s={s} seed={sd} kind="olive" t={t} rotY={sd} />
     ))}
     <GrassTufts id="gol-garden" x0={6} x1={22} z0={-2.6} z1={3} n={420} h={golgothaH} size={0.3} dry={0.4}

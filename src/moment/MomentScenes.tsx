@@ -155,7 +155,7 @@ type Crucified = {
 type GolOpts = {
   t: number; keys: Cam3Key[]; preset: PaintedPreset; seed: string; grade?: GradeName;
   thief?: Crucified | null; christ?: Crucified | null; other?: Crucified | null;
-  witnesses?: boolean; roll?: number[]; glow?: number[]; risen?: {pos: V3; o: number} | null;
+  witnesses?: boolean; roll?: number[]; glow?: number[]; risen?: {pos: V3; o: number; door?: number} | null;
   sun?: {x: number; y: number; o: number};
   overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   under?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
@@ -196,10 +196,18 @@ export const GolView: React.FC<GolOpts> = (o) => {
   }
   if (o.risen && o.risen.o > 0) {
     const rp = o.risen.pos;
-    chars.push({id: 'risen', pos: rp, render: (p) => (
-      <g opacity={o.risen!.o}>
+    const di = o.risen.door;
+    let clip: React.ReactNode = null;
+    if (di !== undefined && rp[2] < TOMB_Z + 0.22) {
+      const tb = TOMBS[di], fy = golgothaH(tb.x, TOMB_Z + 0.6);
+      const a = project(cam, [tb.x - 0.39, fy + 1.12, TOMB_Z + 0.21]), b = project(cam, [tb.x + 0.39, fy + 0.12, TOMB_Z + 0.21]);
+      clip = <clipPath id="doorclip"><rect x={a.x} y={a.y} width={b.x - a.x} height={b.y - a.y + 400} /></clipPath>;
+    }
+    chars.push({id: 'risen', pos: rp, noShadow: !!clip, render: (p) => (
+      <g opacity={o.risen!.o} clipPath={clip ? 'url(#doorclip)' : undefined}>
+        {clip}
         <GlowBehind x={p.x} y={p.y} s={p.scale} id="rg" />
-        <CharacterRig look={CHRIST_RISEN} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm']]} pose="walk"
+        <CharacterRig look={CHRIST_RISEN} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm']]} pose="idle"
           aim={[0, 0]} light={{color: '#FFE2A8', angle: 200, strength: 0.9}} formLight bounce="#E8D0A8" />
       </g>
     )});
@@ -215,6 +223,17 @@ export const GolView: React.FC<GolOpts> = (o) => {
         </Over>
         <Stylized3DEnvironment t={t} camera={cam3} transparent light={PL.light}
           set={<PaintedWorld preset={o.preset} t={t}><GolgothaSet t={t} roll={o.roll} glow={o.glow} /></PaintedWorld>} characters={chars} />
+        <Over>
+          <g style={{mixBlendMode: 'screen'}}>
+            {(o.glow ?? []).map((gl, i) => {
+              if (gl <= 0.01) return null;
+              const tb = TOMBS[i], fy = golgothaH(tb.x, TOMB_Z + 0.6);
+              const c = project(cam, [tb.x, fy + 0.55, TOMB_Z + 0.25]), top = project(cam, [tb.x, fy + 1.1, TOMB_Z + 0.25]);
+              const r = Math.max(4, c.y - top.y);
+              return <ellipse key={i} cx={c.x} cy={c.y} rx={r * 0.9} ry={r * 1.15} fill="#FFD898" opacity={0.42 * gl} style={{filter: `blur(${r * 0.35}px)`}} />;
+            })}
+          </g>
+        </Over>
         {o.overlay && <Over>{o.overlay(cam)}</Over>}
       </AbsoluteFill>
     </Wrap>
@@ -361,6 +380,7 @@ const ParView: React.FC<ParOpts> = (o) => {
     chars.push({id: 'thief', pos: h.pos, render: (p) => (
       <CharacterRig look={THIEF_WHITE} x={p.x} y={p.y} scale={p.scale} t={t} seed={71} acting={h.acting} aim={h.aim} turn={h.turn}
         pitch={h.pitch} back={h.back} flip={h.flip} eyesClosed={h.eyesClosed} pose={h.walk ? 'walk' : 'staff'} hold={h.walk ? undefined : {r: <CrossHeld />}}
+        hands={h.walk ? undefined : {l: [-104, -218], r: [172, -308]}} handShape={h.walk ? undefined : {l: 'relaxed', r: 'grip'}}
         light={cl} formLight bounce="#C8D8A0" />
     )});
   }
@@ -411,14 +431,14 @@ const PaulView: React.FC<{t: number; keys: Cam3Key[]; seed: string; page?: numbe
   const sc = Math.max(0, feet.y - head.y) / 700;
   const writing = Math.sin(t * 7) * 6 + Math.sin(t * 2.3) * 10;
   const common = {look: PAUL_L, x: feet.x, y: feet.y, scale: sc, t, seed: 81, acting: [[-1, 'calm'], [T.away, 'conviction', 0.6]] as never,
-    aim: [0.15, 0.7] as [number, number], pitch: 0.45, turn: 0.2, viseme: paulLip(t), hands: {l: [-110, -286] as [number, number], r: [104 + writing, -284] as [number, number]},
+    aim: [0.15, 0.7] as [number, number], pitch: 0.45, turn: 0.2, viseme: paulLip(t), hands: {l: [-76, -232] as [number, number], r: [66 + writing * 0.6, -236 + writing * 0.25] as [number, number]},
     handShape: {l: 'open' as const, r: 'pinch' as const}, light: cl, formLight: true as const, bounce: '#8A6A48'};
   const lamp = project(cam, LAMP_POS(PAUL_POS[0], PAUL_POS[2]));
   const flick = 0.85 + Math.sin(t * 17) * 0.06 + Math.sin(t * 31) * 0.04;
   return (
     <Wrap t={t} seed={seed} grade="covenant" particles="dust" light={cl}>
       <Stylized3DEnvironment t={t} camera={cam3} light={PL.light} set={<PaintedWorld preset={LAMP} t={t}><PaulRoomSet /></PaintedWorld>}
-        characters={[{id: 'paul', pos: PAUL_POS, render: () => <CharacterRig {...common} layer="body" />}]}
+        characters={[{id: 'paul', pos: PAUL_POS, noShadow: true, render: () => <CharacterRig {...common} layer="body" />}]}
         foreground={<PaintedWorld preset={LAMP} t={t}><PaulDesk px={PAUL_POS[0]} pz={PAUL_POS[2]} /></PaintedWorld>} />
       <Over>
         <CharacterRig {...common} layer="arms" hold={{r: <QuillHeld split={0} />}} />
@@ -435,7 +455,7 @@ const PaulView: React.FC<{t: number; keys: Cam3Key[]; seed: string; page?: numbe
 const PH: V3 = [0.0, 1.45, -0.9];
 /* S8 (16.10 → 18.12): Paul writing by lamplight */
 export const S8: React.FC<ShotProps> = ({t}) => (
-  <PaulView t={t} seed="m8" keys={[fr(16.1, PH, 3.0, 640, 26, -2, 36), fr(18.2, PH, 2.8, 650, 22, -2, 36)]}
+  <PaulView t={t} seed="m8" keys={[fr(16.1, PH, 3.0, 640, 24, 20, 36), fr(18.2, PH, 2.8, 650, 20, 19, 36)]}
     overlay={() => <Stamp text="PAUL · APOSTLE" t={t} at={T.paul + 0.05} y={300} />} />
 );
 /* S9 (18.12 → 21.70): closer on Paul as the words appear on the page (squared to camera, large, in the action band) */
@@ -446,7 +466,7 @@ const PAGE_WORDS: {txt: string; at: number}[] = [
 export const S9: React.FC<ShotProps> = ({t}) => {
   const k = easeOut((t - T.away) / 0.35);
   return (
-    <PaulView t={t} seed="m9" keys={[fr(18.12, PH, 2.5, 980, 16, 2, 34), fr(21.8, PH, 2.3, 990, 12, 2, 34)]}
+    <PaulView t={t} seed="m9" keys={[fr(18.12, PH, 2.6, 960, 14, 18, 34), fr(21.8, PH, 2.4, 970, 10, 17, 34)]}
       overlay={() => (
         <g transform={`translate(540 ${lerp(-300, 480, k)}) rotate(${lerp(-4, -1.5, k)})`}>
           <rect x={-380} y={-230} width={760} height={400} rx={10} fill="#EFE2C2" stroke={INK} strokeWidth={8} />
@@ -498,15 +518,23 @@ export const S13: React.FC<ShotProps> = ({t}) => {
   const roll = easeOut((t - (T.three + 0.1)) / 1.0);
   const glow = ramp(t, T.later, 0.8);
   const out = smooth((t - (T.walked - 0.25)) / 1.5);
-  const z = lerp(TOMB_Z + 0.25, TOMB_Z + 1.9, out);
+  const z = lerp(TOMB_Z + 0.4, TOMB_Z + 1.9, out);
+  const bloom = Math.max(0, 1 - Math.abs(t - (T.walked - 0.22)) / 0.3);
   return (
     <GolView t={t} preset={DAWN} seed="m13" grade="revelation" thief={null} christ={null} other={null}
       roll={[roll, 0, 0, 0, 0]} glow={[glow, 0, 0, 0, 0]} shake={shakeAt(t, T.three + 1.05, 6) as [number, number]}
-      risen={t > T.walked - 0.3 ? {pos: [T0.x - 0.05, golgothaH(T0.x, z), z], o: ramp(t, T.walked - 0.3, 0.3)} : null}
+      risen={t > T.walked - 0.3 ? {pos: [T0.x - 0.05, golgothaH(T0.x, Math.max(z, TOMB_Z + 0.6)) + (z < TOMB_Z + 0.6 ? 0 : 0), z], o: 1} : null}
       keys={[{t: 29.94, pos: [T0.x + 1.6, tombFeet + 1.0, 4.8], target: [T0.x - 0.1, tombFeet + 0.9, TOMB_Z], fov: 42},
         {t: T.walked, pos: [T0.x + 1.0, tombFeet + 0.85, 3.4], target: [T0.x - 0.05, tombFeet + 0.95, TOMB_Z], fov: 40},
         {t: 34.4, pos: [T0.x + 0.6, tombFeet + 0.6, 2.4], target: [T0.x - 0.05, tombFeet + 1.15, TOMB_Z + 1], fov: 40}]}
-      overlay={() => <Stamp text="3 DAYS LATER" t={t} at={T.three} y={300} />} />
+      overlay={(cam) => {
+        const fy = golgothaH(T0.x, TOMB_Z + 0.6), c = project(cam, [T0.x, fy + 0.9, TOMB_Z + 0.4]), top = project(cam, [T0.x, fy + 1.9, TOMB_Z + 0.4]);
+        const r = Math.max(10, c.y - top.y);
+        return (<>
+          {bloom > 0 && <g style={{mixBlendMode: 'screen'}}><ellipse cx={c.x} cy={c.y} rx={r * 1.0} ry={r * 1.25} fill="#FFF0C8" opacity={0.95 * bloom} style={{filter: `blur(${r * 0.3}px)`}} /></g>}
+          <Stamp text="3 DAYS LATER" t={t} at={T.three} y={300} />
+        </>);
+      }} />
   );
 };
 
@@ -516,7 +544,7 @@ export const S14: React.FC<ShotProps> = ({t}) => {
   return (
     <GolView t={t} preset={DAWN} seed="m14" grade="revelation" thief={null} christ={null} other={null}
       roll={[1, 0, 0, 0, 0]} glow={g}
-      keys={[{t: 34.26, pos: [10.5, 2.4, 7.5], target: [14.4, 1.2, TOMB_Z], fov: 46}, {t: 36.4, pos: [11.6, 2.2, 6.6], target: [15.0, 1.25, TOMB_Z], fov: 44}]}
+      keys={[{t: 34.26, pos: [10.5, 3.1, 7.6], target: [14.4, 0.75, TOMB_Z], fov: 46}, {t: 36.4, pos: [11.6, 2.9, 6.7], target: [15.0, 0.8, TOMB_Z], fov: 44}]}
       overlay={() => <Stamp text="JOHN 5:28–29" t={t} at={T.he + 0.05} y={300} />} />
   );
 };
@@ -529,19 +557,45 @@ export const S15: React.FC<ShotProps> = ({t}) => (
     christ={{pos: [-0.85, paradiseH(-0.85, -4.6), -4.6], pose: 'idle', turn: 0.1, aim: [0.2, 0.5]}} />
 );
 
-/* ======================= S16 (38.38 → end): "The body you leave behind is coming back." ======================= */
+/* ======================= S16 (38.38 → end): "The body you leave behind is coming back." — the row of tombs at dawn: the
+   stones tremble on "leave behind", then roll open one after another on "coming back", light and dust from every door ======================= */
 export const S16: React.FC<ShotProps> = ({t}) => {
-  const r = TOMBS.map((_, i) => (i === 0 ? 1 : ramp(t, T.leave + (i - 1) * 0.22, 0.6) * 0.18 + (t > T.coming ? easeOut((t - T.coming) / 0.5) * 0.3 : 0)));
-  const g = TOMBS.map((_, i) => (i === 0 ? 1 : 0.5 + 0.5 * ramp(t, T.coming, 0.4)));
-  const flash = Math.max(0, 1 - Math.abs(t - (T.coming + 0.04)) * 12);
+  const open = (i: number) => easeOut((t - (T.coming + 0.02 + (i - 1) * 0.07)) / 0.55);
+  const trem = (i: number) => ramp(t, T.leave + (i - 1) * 0.12, 0.3) * (1 - open(i)) * 0.035 * Math.sin(t * 46 + i * 1.7);
+  const r = TOMBS.map((_, i) => (i === 0 ? 1 : Math.max(0, trem(i)) + open(i) * 0.9));
+  const g = TOMBS.map((_, i) => (i === 0 ? 1 : 0.15 * ramp(t, T.leave, 0.6) + 0.85 * open(i)));
+  const flash = Math.max(0, 1 - Math.abs(t - (T.coming + 0.06)) * 10);
   return (
     <>
       <GolView t={t} preset={DAWN} seed="m16" grade="revelation" thief={null} christ={null} other={null} roll={r} glow={g}
-        shake={shakeAt(t, T.coming, 6) as [number, number]}
-        keys={[{t: 38.38, pos: [15.6, 0.7, 4.0], target: [13.2, 1.5, TOMB_Z], fov: 44}, {t: 41.3, pos: [14.8, 0.8, 2.8], target: [12.8, 1.6, TOMB_Z], fov: 42}]}
-        under={() => <g style={{mixBlendMode: 'screen'}}><path d="M 380 -100 L 700 -100 L 1100 1900 L -40 1900 Z" fill="#FFF0C0" opacity={0.16} /></g>}
-        overlay={() => <Stamp text="1 CORINTHIANS 15" t={t} at={T.the + 0.05} y={300} />} />
-      <AbsoluteFill style={{background: '#FFF4D0', opacity: flash * 0.5, mixBlendMode: 'screen', pointerEvents: 'none'}} />
+        shake={(t < T.coming ? shakeAt(t, T.leave, 3) : shakeAt(t, T.coming, 6)) as [number, number]}
+        keys={[{t: 38.38, pos: [10.2, 3.2, 7.2], target: [15.4, 0.7, TOMB_Z], fov: 46}, {t: 41.3, pos: [11.2, 2.9, 6.1], target: [15.9, 0.8, TOMB_Z], fov: 44}]}
+        under={() => <g style={{mixBlendMode: 'screen'}}><path d="M 300 -100 L 640 -100 L 1100 1900 L -60 1900 Z" fill="#FFE6B8" opacity={0.14} /></g>}
+        overlay={(cam) => (
+          <g>
+            {TOMBS.slice(1).map((tb, k) => {
+              const i = k + 1, o = open(i);
+              if (o <= 0.01) return null;
+              const fy = golgothaH(tb.x, TOMB_Z + 0.6);
+              const d = project(cam, [tb.x, fy + 0.55, TOMB_Z + 0.3]);
+              const sc = Math.max(0.2, (d.y - project(cam, [tb.x, fy + 1.55, TOMB_Z + 0.3]).y) / 100);
+              return (
+                <g key={i}>
+                  <g style={{mixBlendMode: 'screen'}}>
+                    <ellipse cx={d.x} cy={d.y} rx={Math.abs(sc) * 90} ry={Math.abs(sc) * 110} fill="#FFE2A0" opacity={0.35 * o} style={{filter: 'blur(18px)'}} />
+                  </g>
+                  {Array.from({length: 9}).map((_, j) => {
+                    const a = (j / 9) * Math.PI + 0.15, u = clamp((t - (T.coming + (i - 1) * 0.07)) / 0.9);
+                    const px = d.x + Math.cos(a) * u * Math.abs(sc) * (70 + j * 9), py = d.y + Math.abs(sc) * 40 - Math.sin(a) * u * Math.abs(sc) * 45;
+                    return <circle key={j} cx={px} cy={py} r={Math.abs(sc) * (10 + j % 3 * 5) * (0.6 + u)} fill="#D8C4A0" opacity={0.4 * (1 - u)} style={{filter: 'blur(4px)'}} />;
+                  })}
+                </g>
+              );
+            })}
+            <Stamp text="1 CORINTHIANS 15" t={t} at={T.the + 0.05} y={300} />
+          </g>
+        )} />
+      <AbsoluteFill style={{background: '#FFF4D0', opacity: flash * 0.45, mixBlendMode: 'screen', pointerEvents: 'none'}} />
     </>
   );
 };
