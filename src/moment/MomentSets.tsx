@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import {InkBox, InkCylinder, Column, Arch, Hills, V3, SurfaceMat, Ink, HULL_W} from '../engine/Stylized3DEnvironment';
 import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {Boulder, C, CFn, GrassTufts, HFn, Terrain, Tree, Wildflowers, clamp01, fbm, mix, ridged, sstep} from '../trinity/TrinityNature';
+import {CanopyTree, FlowerMeadow, LimestoneCliff} from '../engine/NatureKit';
 
 /* ======================= GOLGOTHA ======================= */
 /** ground height: a low knoll for the crosses (centre z≈0), the road at z≈4.5, the quarry floor to the right */
@@ -99,16 +100,20 @@ const RollingStone: React.FC<{seed: number}> = ({seed}) => {
 export const TOMBS: {x: number; y: number}[] = [{x: 9.2, y: 0}, {x: 12.0, y: 0.25}, {x: 14.6, y: 0.1}, {x: 17.0, y: 0.4}, {x: 19.4, y: 0.2}];
 export const TOMB_Z = -3.2;
 export const tombFloor = (i: number) => golgothaH(TOMBS[i].x, TOMB_Z + 0.6) + TOMBS[i].y * 0;
-const RockFace: React.FC<{roll: number[]; glow: number[]}> = ({roll, glow}) => (
+/** v2 (opt-in, assessment 2026-12-09): one continuous LimestoneCliff with the five doors cut into hewn facades, instead of boxes */
+const CLIFF = {x0: 4.8, x1: 23.6, y0: -0.4, h: 4.9, z: -3.5};
+const cliffCuts = TOMBS.map((tb) => ({x: tb.x, w: 0.82, h: 1.08, y: golgothaH(tb.x, TOMB_Z + 0.6) + 0.1 - CLIFF.y0, facade: 0.5, depth: 1.2}));
+const RockFace: React.FC<{roll: number[]; glow: number[]; v2?: boolean}> = ({roll, glow, v2}) => (
   <group>
+    {v2 && <LimestoneCliff x0={CLIFF.x0} x1={CLIFF.x1} y0={CLIFF.y0} h={CLIFF.h} z={CLIFF.z} seed={7} cuts={cliffCuts} color="#C9BD9E" />}
     {/* the quarried face: big stepped blocks of bedrock with ledges, scrub on top */}
-    {[[13.5, 2.2, -4.6, 15.5, 4.4, 2.4], [10.2, 4.6, -5.2, 7, 1.4, 2.6], [16.8, 4.9, -5.4, 7.5, 1.6, 2.8], [21.5, 2.6, -4.9, 4, 5.2, 2.6],
+    {!v2 && [[13.5, 2.2, -4.6, 15.5, 4.4, 2.4], [10.2, 4.6, -5.2, 7, 1.4, 2.6], [16.8, 4.9, -5.4, 7.5, 1.6, 2.8], [21.5, 2.6, -4.9, 4, 5.2, 2.6],
       [6.6, 1.6, -4.4, 2.2, 3.6, 2.2]].map(([x, y, z, w, h, d], i) => (
       <InkBox key={i} pos={[x, y, z]} size={[w, h, d]} color={i % 2 ? '#B2A68A' : '#A69A7E'} kind="painted" tex="rock" />
     ))}
     {/* weathered detail: jutting ledges, fallen blocks, cracks and scrub along the top */}
     {/* faint water stains running down from the top edge */}
-    {Array.from({length: 12}).map((_, i) => {
+    {!v2 && Array.from({length: 12}).map((_, i) => {
       const x = 6.2 + i * 1.4 + Math.sin(i * 3.1) * 0.4, h = 1.2 + ((i * 29) % 6) * 0.3;
       return <InkBox key={`st${i}`} pos={[x, 4.3 - h / 2, -3.39]} size={[0.3 + (i % 3) * 0.15, h, 0.01]} color={i % 2 ? '#ABA084' : '#A69A7E'} kind="painted" tex="rock" edge={0} shadow={false} />;
     })}
@@ -125,7 +130,7 @@ const RockFace: React.FC<{roll: number[]; glow: number[]}> = ({roll, glow}) => (
     {Array.from({length: 14}).map((_, i) => (
       <Boulder key={`ch${i}`} pos={[6.4 + i * 1.2 + Math.cos(i) * 0.3, golgothaH(6.4 + i * 1.2, -2.85) - 0.02, -2.85 + (i % 3) * 0.18]} r={0.07 + (i % 3) * 0.04} color="#B5AA90" seed={400 + i} />
     ))}
-    {Array.from({length: 18}).map((_, i) => {
+    {!v2 && Array.from({length: 18}).map((_, i) => {
       const x = 6.4 + i * 0.85 + Math.cos(i * 1.9) * 0.25;
       if (TOMBS.some((tb) => Math.abs(x - tb.x) < 1.1)) return null;
       return <InkBox key={`c${i}`} pos={[x, 1.2 + ((i * 17) % 5) * 0.35, -3.36]} size={[0.035, 0.9 + (i % 3) * 0.5, 0.02]} rot={[0, 0, (i % 2 ? 0.25 : -0.2)]} color="#4A4234" edge={0} shadow={false} />;
@@ -142,11 +147,11 @@ const RockFace: React.FC<{roll: number[]; glow: number[]}> = ({roll, glow}) => (
         <group key={i} position={[tb.x, 0, 0]}>
           {/* smoothed panel around the low doorway */}
           {/* the smoothed panel (front face at TOMB_Z + 0.12) */}
-          <InkBox pos={[0, fy + 1.0, TOMB_Z + 0.06]} size={[1.9, 2.0, 0.12]} color="#AFA387" kind="painted" tex="rock" edge={3} />
+          {!v2 && <InkBox pos={[0, fy + 1.0, TOMB_Z + 0.06]} size={[1.9, 2.0, 0.12]} color="#AFA387" kind="painted" tex="rock" edge={3} />}
           {/* a cut stone frame standing proud of the panel (front at + 0.18) — separate depths, so nothing flickers */}
-          <InkBox pos={[0, fy + 0.68, TOMB_Z + 0.15]} size={[1.06, 1.22, 0.06]} color="#958A6E" kind="painted" tex="stone" edge={3} shadow={false} />
+          {!v2 && <InkBox pos={[0, fy + 0.68, TOMB_Z + 0.15]} size={[1.06, 1.22, 0.06]} color="#958A6E" kind="painted" tex="stone" edge={3} shadow={false} />}
           {/* the low doorway: a dark opening (+ 0.21), with a soft warm light from deep inside when glow > 0 */}
-          <mesh position={[0, fy + 0.62, TOMB_Z + 0.21]}>
+          <mesh position={[0, fy + 0.62, v2 ? CLIFF.z - 0.13 : TOMB_Z + 0.21]}>
             <planeGeometry args={[0.78, 1.0]} />
             <meshBasicMaterial color={new THREE.Color('#0B0806').lerp(new THREE.Color('#5A3E22'), gl * 0.9)} />
           </mesh>
@@ -195,7 +200,7 @@ const CityBeyond: React.FC = () => (
   </group>
 );
 
-export const GolgothaSet: React.FC<{t: number; roll?: number[]; glow?: number[]; crosses?: boolean}> = ({t, roll = [1, 0, 0, 0, 0], glow = [0, 0, 0, 0, 0], crosses = true}) => (
+export const GolgothaSet: React.FC<{t: number; roll?: number[]; glow?: number[]; crosses?: boolean; v2?: boolean}> = ({t, roll = [1, 0, 0, 0, 0], glow = [0, 0, 0, 0, 0], crosses = true, v2}) => (
   <group>
     <Terrain id="golgotha" x0={-24} x1={30} z0={-22} z1={14} res={0.25} h={golgothaH} col={golgothaCol} />
     {crosses && (
@@ -205,15 +210,18 @@ export const GolgothaSet: React.FC<{t: number; roll?: number[]; glow?: number[];
         <Cross x={CROSS.otherX} z={CROSS.z} feet={feetY('other')} />
       </group>
     )}
-    <RockFace roll={roll} glow={glow} />
+    <RockFace roll={roll} glow={glow} v2={v2} />
     {/* the garden in front of the tombs: olives, flowers, grass */}
     {[[6.4, -2.1, 0.7, 41], [10.9, -2.6, 0.62, 42], [13.3, -2.5, 0.72, 43], [18.2, -2.4, 0.78, 44], [21.0, -1.6, 0.9, 45]].map(([x, z, s, sd]) => (
-      <Tree key={sd} pos={[x, golgothaH(x, z) - 0.05, z]} s={s} seed={sd} kind="olive" t={t} rotY={sd} />
+      v2 ? <CanopyTree key={sd} pos={[x, golgothaH(x, z) - 0.05, z]} s={s * 1.05} seed={sd} kind="olive" t={t} rotY={sd} />
+        : <Tree key={sd} pos={[x, golgothaH(x, z) - 0.05, z]} s={s} seed={sd} kind="olive" t={t} rotY={sd} />
     ))}
     <GrassTufts id="gol-garden" x0={6} x1={22} z0={-2.6} z1={3} n={420} h={golgothaH} size={0.3} dry={0.4}
       avoid={(x, z) => TOMBS.some((tb) => Math.abs(x - tb.x) < 1.6 && z < -1.6)} />
-    <Wildflowers id="gol-flowers" x0={6} x1={22} z0={-2.2} z1={3} n={260} h={golgothaH}
-      avoid={(x, z) => TOMBS.some((tb) => Math.abs(x - tb.x) < 1.6 && z < -1.6)} />
+    {v2 ? <FlowerMeadow id="gol-flowers2" x0={6} x1={22} z0={-2.2} z1={3} n={300} h={golgothaH} mix={{anemone: 0.55, chamomile: 0.35, cyclamen: 0.1}} t={t}
+        avoid={(x, z) => TOMBS.some((tb) => Math.abs(x - tb.x) < 1.6 && z < -1.6)} />
+      : <Wildflowers id="gol-flowers" x0={6} x1={22} z0={-2.2} z1={3} n={260} h={golgothaH}
+        avoid={(x, z) => TOMBS.some((tb) => Math.abs(x - tb.x) < 1.6 && z < -1.6)} />}
     {/* dry grass and stones on the knoll and along the road */}
     <GrassTufts id="gol-knoll" x0={-12} x1={6} z0={-5} z1={6} n={360} h={golgothaH} size={0.26} dry={0.75}
       avoid={(x, z) => [CROSS.thiefX, CROSS.christX, CROSS.otherX].some((cx) => Math.abs(x - cx) < 0.6 && Math.abs(z) < 0.6)} />

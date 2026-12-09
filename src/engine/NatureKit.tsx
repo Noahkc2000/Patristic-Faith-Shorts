@@ -91,7 +91,7 @@ type Spec = {
 const SPECS: Record<CanopyKind, Spec> = {
   // Olea europaea: short, thick, twisted, often split trunk; open, rounded, silvery grey-green crown with sky holes
   olive: {trunkH: 1.25, trunkR: 0.2, stems: 3, twist: 0.55, env: [1.75, 1.05, 1.55], envY: 2.15, clusters: 30, clusterR: 0.36, cards: 16, cardS: 0.1,
-    bark: ['#6A5E4E', '#9A8E78'], leaf: ['#58664F', '#8A9A80', '#BAC6AE'], ink: '#2E3529'},
+    bark: ['#62574A', '#928671'], leaf: ['#46523F', '#6E7C64', '#9AA78C'], ink: '#2E3529'},
   // Ficus carica: low, wide, smooth grey branches, big dense bright-green leaves
   fig: {trunkH: 0.9, trunkR: 0.14, stems: 4, twist: 0.25, env: [1.9, 1.15, 1.7], envY: 1.85, clusters: 24, clusterR: 0.45, cards: 14, cardS: 0.16,
     bark: ['#6E6A60', '#9C978A'], leaf: ['#3D5E2C', '#5E8A3E', '#8CB862'], ink: '#24361A'},

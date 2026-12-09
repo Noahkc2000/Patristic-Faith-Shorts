@@ -160,6 +160,8 @@ type GolOpts = {
   overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   under?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   punch?: number; shake?: [number, number];
+  /** opt-in (assessment 2026-12-09): NatureKit v2 tomb garden */
+  v2?: boolean;
 };
 const crucified = (who: Who, o: Crucified, t: number, light: {color: string; angle: number; strength: number}): Char3 => ({
   id: who, pos: POS(who), noShadow: true, render: (p) => (
@@ -222,7 +224,7 @@ export const GolView: React.FC<GolOpts> = (o) => {
           {o.under && o.under(cam)}
         </Over>
         <Stylized3DEnvironment t={t} camera={cam3} transparent light={PL.light}
-          set={<PaintedWorld preset={o.preset} t={t}><GolgothaSet t={t} roll={o.roll} glow={o.glow} /></PaintedWorld>} characters={chars} />
+          set={<PaintedWorld preset={o.preset} t={t}><GolgothaSet t={t} roll={o.roll} glow={o.glow} v2={o.v2} /></PaintedWorld>} characters={chars} />
         <Over>
           <g style={{mixBlendMode: 'screen'}}>
             {(o.glow ?? []).map((gl, i) => {
@@ -559,7 +561,7 @@ export const S15: React.FC<ShotProps> = ({t}) => (
 
 /* ======================= S16 (38.38 → end): "The body you leave behind is coming back." — the row of tombs at dawn: the
    stones tremble on "leave behind", then roll open one after another on "coming back", light and dust from every door ======================= */
-export const S16: React.FC<ShotProps> = ({t}) => {
+export const S16: React.FC<ShotProps & {v2?: boolean}> = ({t, v2}) => {
   const open = (i: number) => easeOut((t - (T.coming + 0.02 + (i - 1) * 0.07)) / 0.55);
   const trem = (i: number) => ramp(t, T.leave + (i - 1) * 0.12, 0.3) * (1 - open(i)) * 0.035 * Math.sin(t * 46 + i * 1.7);
   const r = TOMBS.map((_, i) => (i === 0 ? 1 : Math.max(0, trem(i)) + open(i) * 0.9));
@@ -567,7 +569,7 @@ export const S16: React.FC<ShotProps> = ({t}) => {
   const flash = Math.max(0, 1 - Math.abs(t - (T.coming + 0.06)) * 10);
   return (
     <>
-      <GolView t={t} preset={DAWN} seed="m16" grade="revelation" thief={null} christ={null} other={null} roll={r} glow={g}
+      <GolView t={t} preset={DAWN} seed="m16" grade="revelation" thief={null} christ={null} other={null} roll={r} glow={g} v2={v2}
         shake={(t < T.coming ? shakeAt(t, T.leave, 3) : shakeAt(t, T.coming, 6)) as [number, number]}
         keys={[{t: 38.38, pos: [10.2, 3.2, 7.2], target: [15.4, 0.7, TOMB_Z], fov: 46}, {t: 41.3, pos: [11.2, 2.9, 6.1], target: [15.9, 0.8, TOMB_Z], fov: 44}]}
         under={() => <g style={{mixBlendMode: 'screen'}}><path d="M 300 -100 L 640 -100 L 1100 1900 L -60 1900 Z" fill="#FFE6B8" opacity={0.14} /></g>}
