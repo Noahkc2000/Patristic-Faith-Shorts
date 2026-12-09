@@ -101,3 +101,17 @@ Short list (full cards with frame-0 recipes, sounds, line patterns and examples:
 - No slow establishing wide shot, no fade-in, no first frame darker than the rest of the video.
 - No hook the video doesn't pay off; no shock face on holy figures; no fake numbers.
 - Don't let the opener eat the story: the hook is ≤ 3 s; by 3 s the video is moving forward.
+
+---
+
+## 6. What the real retention curves taught us (owner's recordings, 2026-12-09)
+Run `python3 tools/retention_from_recording.py <recording.mp4> src/data/<name>_words.json --dur <s>` on every new
+"Audience retention" screen recording; it prints the curve, the words at each point and the steepest drops.
+- **Don't answer the hook before ~8 s.** Canon said "He didn't." at 3.9 s → steepest loss 4–8 s (122 → 91 %). Prayer kept its
+  question open → far gentler (101 % at 8 s). Line 2 escalates or deepens the question; it never settles it.
+- **4–20 s is the danger zone.** No calm establishing wides, document close-ups or maps there — a person doing something, a
+  new visible fact every ~2 s.
+- **Payoff right after the peak.** Prayer lost 23 points in its last 4 s: "It didn't." felt like the end, so people left before
+  "And that no is the reason you can be saved." The peak line and the payoff are ONE beat (or the payoff comes first).
+- **Nothing after the payoff that looks like an ending.** The cut comes 0.3–0.6 s after the last word, camera still moving.
+- **A start near 150 % is good** — people replay the opening / the loop works. Keep the whip-pan loop.

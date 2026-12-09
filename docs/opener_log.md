@@ -8,7 +8,7 @@ sends numbers. `python3 tools/pick_opener.py --type <type>` reads this table: ne
 | 2026-12-02 | One Letter (Nicaea) | mystery-object | ECU on one letter (iota) | – | – |
 | 2026-12-03 | 1204 Sack | cold-open | crusader over shield, city burning | shield clank | – |
 | 2026-12-04 | Manger | direct-you | cave wide → cosmic zoom | – | – |
-| 2026-12-05 | Canon | myth-smash | Constantine sorting scrolls | – | – |
+| 2026-12-05 | Canon | myth-smash | Constantine sorting scrolls | – | 64.0 |
 | 2026-12-06 | Prayer | shocking-claim | Christ praying under the moon | low swell | 63.3 |
 | 2026-12-07 | Fig tree | shocking-claim | Christ reaching to the withering tree | – | – |
 | 2026-12-08 | War | cold-open | Peter's sword stroke | sword clang | 64.5 |
