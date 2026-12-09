@@ -8,7 +8,8 @@
    No halos anywhere; divine light is broad light from behind/above. */
 import React from 'react';
 import * as THREE from 'three';
-import {InkBox, InkCylinder, Column, Arch, Hills, V3} from '../engine/Stylized3DEnvironment';
+import {InkBox, InkCylinder, Column, Arch, Hills, V3, SurfaceMat, Ink, HULL_W} from '../engine/Stylized3DEnvironment';
+import {mergeVertices} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import {Boulder, C, CFn, GrassTufts, HFn, Terrain, Tree, Wildflowers, clamp01, fbm, mix, ridged, sstep} from '../trinity/TrinityNature';
 
 /* ======================= GOLGOTHA ======================= */
@@ -34,7 +35,7 @@ const golgothaCol: CFn = (x, z, y, slope) => {
 /** crosses: x positions, feet heights (metres above the ground) and the crossbeam height above the feet */
 export const CROSS = {
   thiefX: -2.4, christX: 0, otherX: 2.4, z: 0,
-  thiefFeet: 0.55, christFeet: 0.78, beam: 1.1,
+  thiefFeet: 0.72, christFeet: 1.0, beam: 1.1,
 };
 export const groundAt = (x: number, z = CROSS.z) => golgothaH(x, z);
 export const feetY = (who: 'thief' | 'christ' | 'other') =>
@@ -55,6 +56,41 @@ const Cross: React.FC<{x: number; z: number; feet: number; titulus?: boolean}> =
       <Boulder pos={[0.18, g - 0.05, 0.12]} r={0.16} color="#9A907A" seed={Math.round(x * 10) + 7} />
       <Boulder pos={[-0.2, g - 0.05, 0.05]} r={0.13} color="#8E846E" seed={Math.round(x * 10) + 9} />
     </group>
+  );
+};
+
+/** A Second Temple rolling stone (cf. the tomb of Herod's family, Jerusalem): a THICK rough-hewn round of limestone, not a
+    perfect disc — an uneven rim, chamfered edges, a slightly domed and pitted face. Axis along z (face toward the camera). */
+const STONE_R = 0.66, STONE_T = 0.36;
+const stoneHull = new THREE.MeshBasicMaterial({color: '#181512', side: THREE.BackSide});
+const RollingStone: React.FC<{seed: number}> = ({seed}) => {
+  const geo = React.useMemo(() => {
+    const R = STONE_R, h = STONE_T / 2, c = 0.07;
+    const prof = [new THREE.Vector2(0.001, -h), new THREE.Vector2(R * 0.55, -h - 0.015), new THREE.Vector2(R - c, -h),
+      new THREE.Vector2(R, -h + c), new THREE.Vector2(R, h - c), new THREE.Vector2(R - c, h), new THREE.Vector2(R * 0.55, h + 0.015), new THREE.Vector2(0.001, h)];
+    const g0 = new THREE.LatheGeometry(prof, 40);
+    g0.deleteAttribute('normal');
+    const g = mergeVertices(g0);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
+      const a = Math.atan2(z, x), rr = Math.hypot(x, z);
+      // uneven hand-cut rim (a few broad lumps + small chips) and a pitted, chisel-dressed face
+      const rim = 1 + 0.035 * Math.sin(a * 3 + seed) + 0.022 * Math.sin(a * 7 + seed * 2.3) + 0.012 * Math.sin(a * 17 + seed * 5.1);
+      const k = rr / R;
+      const pit = (fbm(x * 6 + seed, z * 6, 91 + seed, 3) - 0.5) * 0.06 * k;
+      p.setXYZ(i, x * (k > 0.5 ? rim : 1 + (rim - 1) * k * 2), y + Math.sign(y) * pit, z * (k > 0.5 ? rim : 1 + (rim - 1) * k * 2));
+    }
+    g.rotateX(Math.PI / 2);
+    g.computeVertexNormals();
+    return g;
+  }, [seed]);
+  return (
+    <mesh geometry={geo} castShadow receiveShadow>
+      <SurfaceMat color="#83775C" kind="painted" tex="rock" />
+      <Ink threshold={35} />
+      <mesh geometry={geo} material={stoneHull} scale={[1 + HULL_W / STONE_R, 1 + HULL_W / STONE_R, 1 + HULL_W / STONE_T]} />
+    </mesh>
   );
 };
 
@@ -106,20 +142,25 @@ const RockFace: React.FC<{roll: number[]; glow: number[]}> = ({roll, glow}) => (
         <group key={i} position={[tb.x, 0, 0]}>
           {/* smoothed panel around the low doorway */}
           {/* the smoothed panel (front face at TOMB_Z + 0.12) */}
-          <InkBox pos={[0, fy + 1.0, TOMB_Z + 0.06]} size={[1.9, 2.0, 0.12]} color="#BFB398" kind="painted" tex="rock" edge={3} />
+          <InkBox pos={[0, fy + 1.0, TOMB_Z + 0.06]} size={[1.9, 2.0, 0.12]} color="#AFA387" kind="painted" tex="rock" edge={3} />
           {/* a cut stone frame standing proud of the panel (front at + 0.18) — separate depths, so nothing flickers */}
-          <InkBox pos={[0, fy + 0.68, TOMB_Z + 0.15]} size={[1.06, 1.22, 0.06]} color="#A89C80" kind="painted" tex="stone" edge={3} shadow={false} />
+          <InkBox pos={[0, fy + 0.68, TOMB_Z + 0.15]} size={[1.06, 1.22, 0.06]} color="#958A6E" kind="painted" tex="stone" edge={3} shadow={false} />
           {/* the low doorway: a dark opening (+ 0.21), with a soft warm light from deep inside when glow > 0 */}
           <mesh position={[0, fy + 0.62, TOMB_Z + 0.21]}>
             <planeGeometry args={[0.78, 1.0]} />
             <meshBasicMaterial color={new THREE.Color('#0B0806').lerp(new THREE.Color('#5A3E22'), gl * 0.9)} />
           </mesh>
-          {/* channel */}
-          <InkBox pos={[-0.55, fy + 0.04, TOMB_Z + 0.42]} size={[2.6, 0.08, 0.34]} color="#7E745E" kind="painted" tex="rock" edge={2} shadow={false} />
-          {/* the round stone (a thick disc standing in the channel) */}
-          <group position={[dx, fy + 0.72, TOMB_Z + 0.36]} rotation={[0, 0, r * 2.2]}>
-            <InkCylinder rot={[Math.PI / 2, 0, 0]} r={0.72} h={0.26} seg={22} color="#B7AC92" kind="painted" tex="rock" />
+          {/* the track: a groove cut into the bedrock, sloping slightly down toward the door, with a raised lip at the front */}
+          <InkBox pos={[-0.62, fy - 0.02, TOMB_Z + 0.44]} size={[2.9, 0.06, 0.46]} color="#6E654F" kind="painted" tex="rock" edge={2} shadow={false} />
+          <InkBox pos={[-0.62, fy + 0.07, TOMB_Z + 0.73]} size={[2.9, 0.16, 0.1]} color="#A29678" kind="painted" tex="rock" edge={2} />
+          {/* the guide wall: a low wall of rock in front of the slot where the stone rests when it is rolled aside */}
+          <InkBox pos={[-1.42, fy + 0.34, TOMB_Z + 0.89]} size={[1.25, 0.68, 0.16]} color="#988C72" kind="painted" tex="rock" edge={3} />
+          {/* the rolling stone (rolls left along the track into the slot behind the guide wall) */}
+          <group position={[dx, fy + STONE_R - 0.02, TOMB_Z + 0.44]} rotation={[0, 0, r * 1.15 / STONE_R]}>
+            <RollingStone seed={i + 3} />
           </group>
+          {/* the wedge stone that keeps it shut (kicked aside once it rolls) */}
+          <Boulder pos={[0.74 + r * 0.5, fy + 0.06, TOMB_Z + 0.66 + r * 0.2]} r={0.11} color="#8E846C" seed={520 + i} />
         </group>
       );
     })}
