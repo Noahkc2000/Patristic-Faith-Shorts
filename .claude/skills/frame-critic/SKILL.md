@@ -1,0 +1,115 @@
+---
+name: frame-critic
+description: The full-size picture review and PROPORTION/SCALE check for every video on both channels — load it before any draft render is called done, whenever the owner asks to "check", "touch up", "fix proportions", "make it look right", and when building any new prop, set or character. Gives a 12-point frame rubric (silhouette, value, focal point, detail density, scale, contact, light match, edges, artifacts, faces, hands, captions), the measured rig proportions (400 rig units = 1 m; heads are oversized, so props are sized to HANDS and BODY, never to the head), a prop and architecture size table, the automated picture check `tools/qa_frames.py`, and the known weak spots found in the 2026-12-09 assessment.
+---
+
+# Frame critic — look at every shot like a picky art director
+
+The owner keeps finding things we should have caught (Paul's arms, a flickering tomb door, a disc-shaped stone, proportions).
+They are all visible in ONE full-size still per shot. This skill is the routine for finding them first.
+The owner is a beginner: report findings in plain words with the time code and the fix.
+
+## 1. When
+- After the first draft render of any video, before you call it done or deliver it.
+- After every touch-up round: check the changed shots AND their neighbours (continuity).
+- Before building a new prop, set or character: check the size table (§4) first.
+
+## 2. The routine (≈ 15 minutes for a 45 s Short)
+1. Run `python3 tools/qa_frames.py final.mp4`. It flags DULL ("cardboard set": mid values, no light accents, little detail),
+   SOFT (bloom/fog washing a shot), WASHOUT, MURKY, NOFOCUS, DARKVOID per half-second. Every flag needs either a fix or a
+   one-line reason it is intended (for example, a gloom scene before a reveal).
+2. Make a 1 fps sheet with time codes:
+   `ffmpeg -i final.mp4 -vf "fps=1,scale=270:-1,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1" f_%02d.png`
+   then `ffmpeg -i f_%02d.png -vf tile=7x6 sheet.png`. Read it for flow: does each shot say something new, does the colour
+   script move, are any two shots too alike?
+3. Pull ONE full-size still (720 px wide is enough) from the middle of EVERY shot, plus every frame where something changes
+   (a reveal, a hand touching a prop, a door opening, a character entering). Score each with the rubric (§3).
+4. Write the findings as a table: time · what is wrong · why it reads wrong · the fix. Fix, re-render only the changed ranges,
+   and re-check those stills.
+
+## 3. The 12-point rubric (each shot: ✓ / ✗ + note)
+1. **Silhouette.** Squint: can you tell what every important shape is from its outline alone? Trees must not read as broccoli,
+   mushrooms or clouds; flowers not as lollipops; a rolling stone not as a disc or a coin.
+2. **Value structure.** Squint: 3–4 clear value masses; the darkest dark and lightest light sit at the focal point (painted-light §2).
+   No mid-grey soup, no white washout (bloom only on the top 5 %).
+3. **Focal point.** One thing is clearly the subject: the most contrast, saturation and detail are there, and the composition
+   leads to it. Captions never cover it.
+4. **Detail density.** Detail is densest at the focal point and thins outward. No big empty plain areas, especially walls, cliffs,
+   floors and skies behind the subject. Every surface has a material: limestone shows beds and joints, wood shows grain, plaster
+   shows patches.
+5. **Scale and proportion** (§4). Props are sized to the hands. Doors fit people. Crosses, trees and buildings are measured in
+   metres against a 1.75 m person. People in one shot share one proportion system.
+6. **Contact.** Every foot, prop base, stone and tree sits ON something, with a contact shadow. Nothing floats; nothing sinks
+   through a floor, table or arm.
+7. **Light match.** The character's light side, rim and shadow agree with the set's key light. Shadows all point one way.
+   Skin hue never shifts.
+8. **Edges and ink.** Outlines are consistent in weight for their distance. There are no outlines BETWEEN parts of one mass
+   (the "bubble" lines between foliage lumps), no z-fighting shimmer (stacked faces ≥ 2 cm apart), and no see-through or
+   missing faces.
+9. **Artifacts.** No hard-edged light discs, gobo circles or glow cards; no stray sticks, poles or geometry pokes into frame;
+   no clipped heads or bodies at frame edges; no flicker between frames (check two consecutive frames at any change).
+10. **Faces.** The expression matches the line, and the reverence guard holds for holy figures. No line on the face that could
+    read as a scar, rope or wound unless the story needs it. Hollow-cheek and age lines must stay faint. The beard joins the
+    hair at the sideburns and doesn't hang as a flat bib over the chest.
+11. **Hands and arms.** Elbows point down and back. Hands have a readable shape (open, gripping, resting), not mittens or fists
+    by default. Both hands do different, motivated things. Every grip actually closes on its object (animation-physics 04).
+12. **Captions and labels.** Inside the safe band, never on a face or the focal action, with no collision with on-screen
+    Scripture cards. Scripture cards sit in clear space; they never touch a head.
+
+## 4. Proportions — measured on our rig (2026-12-09)
+`Person` rig (storybook, headScale 1.12, headStretch 1.1): total height ≈ **700 rig units** for a 1.75 m adult
+(`RIG_HEIGHT` in Stylized3DEnvironment), so **400 rig units = 1 m of BODY**. The head is about 300 units tall, so adults are
+only about **2.3–2.5 heads tall**. The head is a style choice and deliberately huge.
+→ **Never size a prop to the head.** Size it to the HAND (hand length ≈ 80–90 units ≈ 0.2 m) and the body (metres × 400).
+
+| Prop (real size) | Rig units (× 400/m) | Check against |
+|---|---|---|
+| Reed pen / quill 25–32 cm | **100–130** (≈ 1.5 hand lengths) | ✗ moment_v2 used `QuillHeld` at 470 (1.2 m); draw it at scale ≈ 0.27 |
+| Codex / Gospel book 25–35 cm tall | 100–140 | about 1.5 hands, held at the chest |
+| Scroll (rolled) 25–30 cm wide, Ø 4–6 cm | 100–120 × 20 | the hands sit a scroll-width apart when it is open |
+| Clay oil lamp 8–12 cm | 35–50 | fits in the palm |
+| Cup / bowl Ø 8–15 cm | 35–60 | |
+| Water jar (carried) 40–60 cm | 160–240 | on the shoulder or hip |
+| Staff / shepherd's crook 1.6–1.9 m | 640–760 | about the character's own height |
+| Processional / Good Thief's cross 1.9–2.2 m | 760–880 | upright beam a little taller than the person |
+| Sword (gladius) 65–75 cm | 260–300 | |
+| Bread loaf Ø 20–25 cm | 80–100 | |
+
+| Architecture / landscape (metres, 3D sets) | Size |
+|---|---|
+| House door (1st-c. Judea) | 0.9–1.0 w × 1.8–2.0 h; rich houses 2.2 |
+| Rock-cut tomb door (Jerusalem, 1st c.) | 0.6–1.0 w × 0.8–1.4 h (adults stoop); rolling stone Ø 1.0–1.6 m, 0.3–0.6 m thick, in a channel |
+| Roman cross (Golgotha) | upright 2.5–3.0 m above ground; feet 0.4–1.0 m off the ground; crossbar 1.5–1.8 m long |
+| Room ceiling | 2.4–3.0 m (houses), 6–15 m (basilicas) |
+| Olive tree (old) | 4–8 m tall, crown 5–8 m wide, trunk often split, 0.4–1 m thick |
+| Cypress | 10–20 m tall, 1–2 m wide |
+| Limestone bed thickness | 0.4–0.9 m; ledges overhang 5–15 cm |
+| Anemone | flower 5–8 cm (draw 1.5–2× for readability), stem 15–30 cm |
+| Person (adult / child 8 y / infant) | 1.65–1.8 m / 1.25 m / 0.5 m (Char3 `height`) |
+
+**2D characters in 3D:** `Stylized3DEnvironment` sizes the person from `height` at their spot, so architecture built in real
+metres is automatically in proportion. Check doors and crosses against it, not by eye.
+**Mixing systems:** never put a realistic 7-head figure next to a 2.4-head rig figure. All humans in one shot use the same
+`CharacterStyleContext`.
+
+## 5. Known weak spots (assessment 2026-12-09, moment_v2) — check these first
+- Foliage built from inked sphere lumps reads as broccoli/mushrooms → use `CanopyTree` (src/engine/NatureKit.tsx: spherical
+  normals, one outline skin, leaf cards, gnarled trunk).
+- Flowers as flattened balls read as mushrooms → `FlowerMeadow` (petal cups, centres, rosettes, clumps).
+- Cliffs and tomb walls as boxes read as cardboard → `LimestoneCliff` (warped beds, ledges, joints, streaks, hewn facade around a
+  cut door).
+- Far mountains as cones/pyramids → `FarRange` (ridged silhouettes coloured toward the haze).
+- A big bloom over a reveal washes out the subject → keep the bloom behind the figure, cap it at the top 5 % of values, and
+  keep a dark frame around the doorway.
+- Thick, bib-like beards and hollow-cheek lines read as masks or scars on close-ups; mitten hands and fists at the sides look
+  stiff → see the assessment report (docs/assessment/2026-12-09_ASSESSMENT.md §2).
+- Lamp glow drawn as a flat soft circle shows its edge → use a radial gradient that fades to 0 well inside its box.
+
+## 6. Report template
+```
+FRAME CRITIC — <video> v<N>
+qa_frames: <PASS/FAIL> — flags: …
+| time | shot | problem | why it reads wrong | fix |
+Proportions: <prop/door/cross checks with numbers>
+Verdict: <ready / fix list first>
+```

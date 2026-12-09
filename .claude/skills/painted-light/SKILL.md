@@ -288,3 +288,20 @@ Squint test on each key still (greyscale, blurred) and full-size crops:
 10. Bloom only on the brightest highlights; saturation hierarchy holds (set ≤ 40 %, focal 80–100 %); safe zones clear.
 11. Reverence: divine light from behind the whole figure, nothing ring-like or bright directly behind a holy head.
 Run `python3 tools/qa_values.py <stills>/*.png --save <stills>/qa` and fix every FAIL (look at every WARN).
+
+## Nature kit v2 — vegetation and rock that read correctly (assessment 2026-12-09)
+`src/engine/NatureKit.tsx` (opt-in; old pieces unchanged; QA comp `NatureKitTest` shows old vs new side by side):
+- **`CanopyTree`** kinds olive · fig · terebinth · cypress · almond. The canopy takes 90 % of its normals from one envelope
+  (SPHERICAL NORMAL TRANSFER, the standard stylized-foliage trick), so it shades as one soft mass with a lit side and a shadow
+  side. One outline skin covers only the outside (no bubble lines between lumps), the edge is broken by two-sided leaf cards, and
+  the outline is the dark leaf colour (`ink="soft"`) rather than black. Inner leaves are darker (AO). Every cluster has a branch,
+  and olive trunks are split, twisted and flared. Foliage casts shadows but doesn't receive them (avoids stepped acne).
+- **`FlowerMeadow`** anemone · chamomile · poppy · cyclamen · mustard: petal cups facing up and toward the light, dark or yellow
+  centres, thin stems, leaf rosettes, grown in clumps. Drawn about 1.8× real size so they read on a phone.
+- **`LimestoneCliff`**: warped horizontal beds with ledges and undercuts, vertical joints offset bed to bed, buttresses and bays,
+  a crest that rounds back, grey run-off streaks below ledges, and ochre stains. `cuts` give a dark door recess inside a hewn,
+  set-back facade (the first-century Jerusalem tomb look).
+- **`FarRange`**: ridged silhouettes coloured toward the haze; use 2–3 at different depths (`flatTop` for the Moab plateau).
+  Never cones or pyramids.
+Sheets are made two-sided with the SAME normals (`twoSided`) and a FrontSide material. DoubleSide flips the back face's normal and
+renders petals and leaves dark.

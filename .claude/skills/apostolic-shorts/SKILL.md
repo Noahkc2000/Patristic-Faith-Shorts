@@ -28,6 +28,12 @@ Idea bank: `docs/VIDEO_IDEAS.md`.**
 a tool's default look. Background rule changes apply only to the videos/channel the owner names.
 
 Files in this skill (open them when the step needs them):
+- **`../frame-critic/` — FULL-SIZE PICTURE REVIEW + PROPORTIONS (assessment 2026-12-09): the 12-point shot rubric, measured rig
+  proportions (400 units = 1 m; size props to the HANDS, never the head), prop/architecture size table, `tools/qa_frames.py`.
+  Run it on every draft before delivering.**
+- **`src/engine/NatureKit.tsx` — NATURE KIT v2 (opt-in, 2026-12-09): `CanopyTree` (olive/fig/terebinth/cypress/almond with
+  spherical normals — no more "broccoli"), `FlowerMeadow` (anemones, chamomile, poppies, cyclamen, mustard with real petals),
+  `LimestoneCliff` (beds, ledges, joints, hewn facade + cut tomb door), `FarRange` (no pyramid mountains). QA comp `NatureKitTest`.**
 - **`../animation-physics/` — THE ANIMATION PHYSICS MASTER CLASS (owner, 2026-12-08), shared with the Stickman channel:
   load it before animating any person, animal or held object. File `references/04_HOLDING_AND_CARRYING.md` every time a hand
   touches anything; `06_CHECKLIST.md` on full-size stills before every render. Reverence rules here still win on holy figures.**
@@ -81,8 +87,8 @@ Files in this skill (open them when the step needs them):
 5. **Shot list** (`shotlist.yaml`) + the retention audit table (ENGAGEMENT_PLAYBOOK §4): per shot id, start/end word, framing, angle, camera move + easing, transition, SFX, and per
    character: `emotion` (a reference name below), `intensity`, `reason` (MANDATORY, from the narration line), `gaze`,
    `gesture`, `speaking`. Run the **director pass** (§2.4) and show the owner the table.
-6. **Samples first** — stills of every scene (full-size face crops at every expression change) + a short sample clip; WAIT for
-   approval before the full render.
+6. **Samples** — WAIVED by the owner (2026-12-05: "render with no stops"). Instead run the FRAME CRITIC (`../frame-critic/`) on
+   full-size stills of every shot and fix before delivering. Send samples only if the owner asks for them again.
 7. **Draft render** → 2 fps contact sheet → automated QA (§7) → fix → final.
 8. **Audio last** — room tone + soft visible-action SFX + the STORY SCORE (tools/make_score.py → tools/add_score.py; owner standard 2026-12-05, see LESSONS.md); −14 LUFS, TP ≤ −1 dBTP; print the numbers.
 9. **Deliver** — `<topic>_v<N>.mp4` in /home/user (keep old versions), send with SendUserFile (never claim a file was sent
@@ -181,7 +187,8 @@ drawn — check faces at full size when using strong `turn`/`pitch`.
 Never static (2–4% drift); punch-ins 8–15% over 6–10 f on key words (expo); shake 6–15 f on impacts. Angle by meaning: low =
 power (Christ, saints teaching); high/overhead = smallness; dutch 5–12° = chaos; POV = immersion; CU/ECU = emotion and details.
 ≥3 angle types and ≥4 framings per video; something changes every 1.5–3 s; no shot unchanged > 4 s. Hook: the most striking
-moving image + sound on frame 1. Ending: strong held payoff 1–1.5 s with sound. Callbacks use a new angle.
+moving image + sound on frame 1. Ending (HIDDEN ENDING, 2026-12-05): the payoff is the last line; cut 0.3–0.6 s after it with the
+camera still moving, then `<LoopWhip>` back into frame 1 (viral-polish). No held tableau, no fade. Callbacks use a new angle.
 Transitions: hard cut (default), match cut, whip pan with blur, 2–4 f light flash, smash to black, shatter (shards burst outward
 and fall, the NEXT shot shows through the gaps, all shards gone before the cut). Plain crossfades are banned.
 
@@ -227,25 +234,30 @@ feet on the ground at the right scale, low contrast behind faces, darker/clean b
 
 ## 7. Captions, audio, QA
 Captions: `Captions` bold white ALL-CAPS Montserrat ExtraBold, black outline, spoken word yellow `#FFD93B`, max 3 words / 12
-letters, size 112 auto-shrink, top ≈ 430, 2–4 emphasis words, hard swap + 3-frame pop (no fades), never split a name, never on a
+letters, size 112 auto-shrink, placed at y 62–72 % (`CAPTION_LOCK`, viral-polish 2026-12-08; the hook caption may sit at 38–45 %
+for the first ~1.5 s per HOOK_MASTER), 2–4 emphasis words, hard swap + 3-frame pop (no fades), never split a name, never on a
 face, safe zone (not bottom ~22%, right ~15%, top ~8%), exact to the VO; `scrim` on bright frames.
-Audio: a quiet STORY SCORE composed to the VO (2026-12-05 standard); continuous room tone per space (300–500 ms crossfades, never digital silence); ~8–12 SFX/min only for
-VISIBLE actions, 10–14 dB under the VO, high-passed 120–150 Hz, ducked under speech; VO 2:1 compression + mild de-ess; fade out
-~1.5 s before the end. Pipeline (copy the moral versions per video and rename): `tools/sfx_<name>.py` → `tools/mix_moral2.py`
+Audio: a quiet STORY SCORE composed to the VO (2026-12-05 standard); continuous room tone per space (300–500 ms crossfades, never digital silence); effects per the
+viral-polish SoundEngine (whoosh 2 frames before cuts/whips, pops on labels, thuds on impacts, 1–2 risers into twists, ambience;
+effects −14…−22 dB, MusicBed −28 ducking to −38 under the voice), high-passed 120–150 Hz; VO 2:1 compression + mild de-ess;
+audio runs to the last frame with a 0.25 s micro-fade (hidden ending). Pipeline (copy the moral versions per video and rename): `tools/sfx_<name>.py` → `tools/mix_moral2.py`
 → `tools/master_moral2.sh` (hard-codes `public/moral/voice.mp3` and `out/moral2_*` — parameterise when copying).
 Also run the motion/set checks in MOTION_PHYSICS_AND_REALISTIC_SETS.md §9.
 Automated QA on EVERY render: `python3 tools/qa_retention.py final.mp4 src/data/<name>_words.json` (hook/pacing/mute/ending
 scorecard, ≥ 85) · `python3 tools/qa_audio.py final.mp4` · `python3 tools/qa_video.py final.mp4` ·
 `npx --yes tsx tools/qa_pose.ts <scenes.tsx>` · `python3 tools/qa_lipsync.py <scenes.tsx>` · `python3 tools/qa_captions.py <Comp> <frames>`
-· 2 fps contact sheet · full-size face/hand crops · real-world logic check (LESSONS) · section-11 Orthodox rules (CLAUDE.md).
+· `python3 tools/qa_frames.py final.mp4` (DULL/SOFT/WASHOUT/MURKY picture check) · the FRAME CRITIC rubric + proportion table
+(`../frame-critic/SKILL.md`) on a full-size still of every shot · 2 fps contact sheet · real-world logic check (LESSONS) ·
+section-11 Orthodox rules (CLAUDE.md).
 
 ## 8. Thumbnail and posting
 **Every thumbnail: follow `references/THUMBNAILS.md` (the owner's standard, 2026-12-04) with `src/components/ThumbKit.tsx`; model `src/manger/MangerThumb.tsx`.**
 Signature thumbnail (`src/moral/MoralThumb.tsx`): dark background, ONE warm light (a lamp) lighting ONE big face (monk/saint/
 Christ) looking at the viewer, an honest question in Montserrat ExtraBold caps — lead-in white, KEY word huge in `#FFD93B` —
 NO cross mark (owner 2026-12-05: no Orthodox crosses on thumbnails); no arrows, red circles, shock faces; warm glow behind the face, neutral dark vignette; check
-it at feed size (~180 px wide). Posting text: honest title (the video's own opening question works well), description that
-retells the argument + sources (verse references, Father + work), 3–5 hashtags (#Shorts first), a pinned question comment;
+it at feed size (~180 px wide). Posting text: honest title (the video's own opening question works well), a SHORT description (1–2 plain
+sentences + one line of sources + 3 hashtags, #Shorts first; owner 2026-12-05), the full sources in a pinned comment that opens
+with one honest question;
 audience "not made for kids" for mature topics. Flag any citation you haven't verified.
 
 ## Fluid Physics & Organic Movement Upgrade

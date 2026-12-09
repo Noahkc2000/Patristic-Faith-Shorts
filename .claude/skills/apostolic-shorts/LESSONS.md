@@ -617,3 +617,15 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   foot; stains must be FAINT (close to the rock colour, painted texture) — dark thin boxes read as timber beams, and thin
   boxes sticking out read as air-conditioner units.
 - Trees in front of a set must not hang into the top of a low camera's frame as dark blobs; keep them beside the subject.
+
+## Assessment 2026-12-09 (moment_v2, hard self-review while the owner was away)
+- The biggest gap between us and top channels is the 3D NATURE: inked sphere lumps read as broccoli/mushrooms, flower balls as
+  mushrooms, box walls as cardboard, cones as pyramids → NatureKit v2 (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
+- DULL shots (mid values, no light accent, little detail) killed the end of the video: the payoff line played over a plain wall.
+  The payoff shot must be the richest picture in the video. `tools/qa_frames.py` now flags DULL/SOFT/WASHOUT/MURKY.
+- A bloom over a reveal must stay BEHIND the figure and leave the doorway dark around him (0:32 washed out the tomb).
+- Props sized against the oversized head come out huge (the quill was 1.2 m). Rig = 400 units/m; size props to the hands.
+- Hollow-cheek strokes read as scars on close-ups → `face.hollowSoft`. Long thick beards read as a bib/mask → prefer shorter,
+  shaped beards that join the hair at the sideburns, with a lighter inner tone.
+- Lamp glows drawn as soft circles showed their edge on the wall (Paul's room) → radial gradients that reach 0 inside the box.
+- Scripture cards must not touch heads; give them their own clear space.

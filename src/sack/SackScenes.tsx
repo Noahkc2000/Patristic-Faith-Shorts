@@ -608,8 +608,10 @@ export const S9: React.FC<ShotProps> = ({t, T}) => {
 };
 
 /* ============================== S10 Innocent III: furious ============================== */
-export const QuillHeld: React.FC<{split: number}> = ({split}) => (
-  <g transform="rotate(28)">
+/** `s` (opt-in, assessment 2026-12-09): the default quill is ≈ 470 rig units ≈ 1.2 m; a real quill/reed pen is 25–32 cm ≈ 100–130
+    units — pass s ≈ 0.27 for true size (frame-critic §4). Default 1 keeps old videos unchanged. */
+export const QuillHeld: React.FC<{split: number; s?: number}> = ({split, s = 1}) => (
+  <g transform={`rotate(28) scale(${s})`}>
     <path d="M 0 30 L 8 0 L 16 -200 Q 60 -320 30 -440 Q -10 -320 -6 -200 L -2 0 Z" fill="#F4EEE2" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
     <path d="M 6 0 L 12 -420" stroke="#C9BFA8" strokeWidth={3} />
     <path d={`M -2 30 L ${-4 - split * 10} ${54 + split * 6} M 6 30 L ${10 + split * 10} ${54 + split * 6}`} stroke="#2A1C12" strokeWidth={5} strokeLinecap="round" />

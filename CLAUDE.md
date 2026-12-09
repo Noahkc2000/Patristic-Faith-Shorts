@@ -3,6 +3,13 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 
 # Patristic Faith Animated — YouTube Shorts (Remotion)
 
+# ★ CONFLICTS RESOLVED (2026-12-09): `docs/RULES_CURRENT.md` lists, topic by topic, which rule WINS where this file still holds
+#   older contradicting rules (captions, music, SFX, transitions, endings, proportions, samples, grain, safe zones…). Check it first.
+# ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
+#   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
+#   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
+#   Full assessment: docs/assessment/2026-12-09_ASSESSMENT.md.
+
 Stories of the saints and Church Fathers, arguments for God, and the Orthodox Christian faith.
 The owner is a beginner: explain what you're doing in plain, simple sentences.
 
@@ -731,6 +738,11 @@ Add a new line each time I correct something, with the date:
 * [2026-12-08] HOOK MASTER (owner, both channels): read `HOOK_MASTER_SKILL.md` before any video work and show the [3-SECOND HOOK AUDIT] first — line 1 ≤ 11 words, action + sound + punch-in on frame 0, a change at 1.0 s, a cut/whip at 2.0–2.8 s, hook caption at 38–45 % (then back to 62–72 %), no greetings/titles/fades/resting poses. Reverence guard and honest hooks still apply.
 * [2026-12-09] TRINITY v3 REVIEW (owner: "render a more accurate looking dove", "make the desert sand and landscape texture and background a lot better … smoothness and accuracy", "make the tops of the plants attached to the body of the plants", the hands at 0:42/0:44 "flipped upside down … you can see the top of his hands", "make his body realistically in the water", "try harder on the tree texture, the plants, mountains, desert, dirt, grass"): (1) doves are drawn as real rock doves (one-piece wings with notched primaries, scalloped secondaries, fan tail, side eyes, short beak + cere; no smiling arcs); (2) 3D landscapes use smooth finely gridded terrain with vertex-colour variety + soft grain, real far ranges in haze (src/trinity/TrinityNature.tsx); organic meshes get mergeVertices before normals (no facets); (3) plant heads, plumes and leaves grow ON their stalks, trees have foliage on the branches, no tree behind a holy figure's head; (4) offering/teaching hands are PALM UP (`palmUp` hand), elbows down, the two hands doing different things, beats on stressed words; (5) people in murky water: only a faint fading hint below the surface (mask + tint), never visible legs or a tinted box. Details: skill LESSONS.md (Trinity v3).
 * [2026-12-09] MOMENT v1 REVIEW (owner: Paul's arms at 0:18 "aren't bent correctly", the tomb entrance "is flickering", "make sure all arms are correctly positioned … animations are connected"): (1) a writer seen from the front keeps the upper arms hanging by his sides and the forearms forward on the desk (hands ≈ l [−76, −232] / r [66, −236], camera ~20° above eye level), never elbows out in a V; (2) holding a staff/cross upright: hand r [172, −308] with the elbow straight down (the `staff` pose folds the elbow inward); audit every explicit hand target with ikLimited; (3) no coplanar 3D faces — stacked details ≥ 2 cm apart (z-fighting flickers); (4) a figure leaving a low doorway appears inside a soft light bloom, never a ghost fade or a clipped headless body; light inside a tomb is a soft glow, not a flat card; (5) cliffs get irregular boulders on top, faint stains only. Details: skill LESSONS.md (Moment v1).
+* [2026-12-09] ASSESSMENT (owner asked for a hard, long review of the videos and skills): the main weak spots are the 3D NATURE
+  (sphere-lump "broccoli" trees, mushroom-like flowers, box cliffs, pyramid mountains), DULL/SOFT shots (flat mid-value tomb walls,
+  a bloom washing out the reveal) and PROPORTIONS (props sized to the oversized heads — the quill was 1.2 m). New: the frame-critic
+  skill + `tools/qa_frames.py` (run on every draft), NatureKit v2 (opt-in), `face.hollowSoft` (soft cheek shade instead of a
+  scar-like line), `QuillHeld s` (true size ≈ 0.27), docs/RULES_CURRENT.md. Report: docs/assessment/2026-12-09_ASSESSMENT.md.
 * [YYYY-MM-DD] [the rule]
 
 
