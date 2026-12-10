@@ -8,7 +8,7 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 # ★★ SCENE DETAIL — "CLEAN, ACCURATE, WITH SOME TEXTURE" (owner 2026-12-10, both channels): load `.claude/skills/scene-detail/SKILL.md`
 #   before building/fixing ANY set, landscape, sky, tree, tomb or city: research the place + hour first, silhouette → big–medium–small,
 #   mountains never pyramids (`MountainRange`), trees per place (olive/cypress/palm/fig/almond), skies with cloud form, fill empty
-#   space only with what belongs, nothing blocks the action, one rope lashing per wrist on crucifixion scenes.
+#   space only with what belongs, nothing blocks the action, one rope lashing per wrist on ALL crosses (Christ too — owner 2026-12-10).
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
