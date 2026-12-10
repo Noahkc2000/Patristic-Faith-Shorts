@@ -87,8 +87,11 @@ const SideWalls: React.FC<{gate?: number}> = ({gate = 0}) => {
 };
 
 /** the carpenter's bench: two trestles, a thick plank top, a squared beam, an adze and a bow-saw lying ON the top */
-export const Workbench: React.FC<{pos: V3; adze?: boolean}> = ({pos, adze = true}) => (
-  <group position={pos}>
+export const Workbench: React.FC<{pos: V3; adze?: boolean; k?: number}> = ({pos, adze = true, k = 1}) => (
+  // k: height scale. The rig's shoulders sit at ~1.0 m (big storybook head), so a real 0.8 m bench reaches its shoulders and
+  // the arms fold up; working shots use k ≈ 0.74 (beam top ≈ 0.69 m ≈ 130 rig units below the shoulder, like a real bench
+  // under a real man's hands). Default 1 = unchanged.
+  <group position={pos} scale={[1, k, 1]}>
     <InkBox pos={[0, 0.72, 0]} size={[1.9, 0.1, 0.56]} color={WOOD_L} kind="painted" tex="wood" />
     {[-0.72, 0.72].map((x) => (
       <group key={x}>

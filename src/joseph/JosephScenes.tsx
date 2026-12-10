@@ -533,35 +533,91 @@ export const S12: React.FC<ShotProps> = ({t}) => {
   );
 };
 
-/* ======================= S15a (32.88 → 34.70): morning at the bench — he planes the beam; he says nothing ======================= */
-/** a Roman wooden plane (1st c.: a wooden stock with an iron sole and a wedged blade — finds from Pompeii), shavings curling up */
-const PlaneHeld: React.FC<{curl: number}> = ({curl}) => (
-  <g transform="translate(10 6)">
-    <rect x={-58} y={-18} width={116} height={30} rx={6} fill="#8A6440" stroke={INK} strokeWidth={6} />
-    <rect x={-60} y={8} width={120} height={8} rx={2} fill="#6A6662" stroke={INK} strokeWidth={4} />
-    <path d="M -6 -18 L 4 -40 L 14 -40 L 8 -18 Z" fill="#5A4A3A" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
-    {curl > 0.05 && <path d={`M 18 -16 q ${20 * curl} -${30 * curl} ${40 * curl} -${10 * curl} q ${10 * curl} ${14 * curl} -${8 * curl} ${10 * curl}`} stroke="#E8C898" strokeWidth={7} fill="none" strokeLinecap="round" />}
-  </g>
-);
-const JPL: V3 = [YARD.bench[0] - 0.2, 0, YARD.bench[2] - 0.45];       // BEHIND his bench, facing the yard: the bench is between us and him
-const S15A_KEYS: Cam3Key[] = [{t: 32.88, pos: [JPL[0] - 1.3, 1.45, JPL[2] + 3.1], target: [JPL[0] + 0.05, 0.98, JPL[2]], fov: 36},
-  {t: 34.8, pos: [JPL[0] - 1.1, 1.4, JPL[2] + 2.7], target: [JPL[0] + 0.05, 1.0, JPL[2]], fov: 35}];
+/* ======================= S15a (32.88 → 34.70): morning at the bench — he planes the beam; he says nothing =======================
+   v2 (owner 2026-12-10: "make joseph doing that action way more accurately … the hands look jumbled and not holding the tool").
+   TOOL CARD (skill tool-handling, references/TOOL_CARDS.md → PLANE): a Roman plane (runcina: wooden stock on an iron sole, an
+   iron blade held at ~45° by a wedge, a rear grip and a front horn; Pompeii / Silchester finds), ~0.36 m long. The beam lies
+   along the bench at WORKING height (k 0.74 → top 0.69 m). Joseph stands at the left end of the beam, body turned to the
+   right, and PUSHES the plane forward along the grain: rear hand wrapped round the rear grip, front hand pressing on the
+   horn — one plane-length apart, never stacked. Each stroke: a 0.5 s push driven by the hips (the body moves forward
+   ~5 cm), a shaving curling out of the mouth, then the plane lifts a finger's height and slides back in 0.3 s; the curl
+   drops onto the bench. HANDS FOLLOW THE TOOL: the plane is placed in the world on the beam, projected to the screen, and the
+   hand targets are computed FROM its grip points (rig = (screen − feet) / scale), so the hands can never drift off it. */
+const JPL: V3 = [YARD.bench[0] - 0.55, 0, YARD.bench[2] - 0.2];
+const BENCH_K = 0.66;                                          // Roman carpenters worked at LOW benches; low enough that the rig's arms reach DOWN to the plane
+const BENCH_POS: V3 = [JPL[0] + 0.5, 0, JPL[2] + 0.34];
+const BEAM_TOP = (0.85 + 0.08) * BENCH_K, BEAM_Z = BENCH_POS[2] - 0.08;
+const S15A_KEYS: Cam3Key[] = [{t: 32.88, pos: [JPL[0] - 1.3, 1.45, JPL[2] + 4.1], target: [JPL[0] + 0.3, 0.8, JPL[2] + 0.2], fov: 38},
+  {t: 34.8, pos: [JPL[0] - 1.15, 1.4, JPL[2] + 3.7], target: [JPL[0] + 0.3, 0.82, JPL[2] + 0.2], fov: 37}];
+const PLANE_L = 0.36, PLANE_R = 230;                                          // a Roman plane (finds run 0.2–0.45 m): the two fists sit a hand-span+ apart
+const strokeAt = (t: number) => {
+  const per = 0.8, u = ((t - 32.6) % per + per) % per / per, n = Math.floor((t - 32.6) / per);
+  const push = u < 0.62 ? smooth(u / 0.62) : 1 - smooth((u - 0.62) / 0.38);
+  const lift = u < 0.62 ? 0 : Math.sin(((u - 0.62) / 0.38) * Math.PI) * 0.018;   // a finger's height on the way back
+  return {u, n, push, lift, pushing: u < 0.62};
+};
+/** the Roman plane, side view, sole on y = 0, heel at x = 0, toe at x = L (px), facing +x */
+const RomanPlane: React.FC<{L: number; curl: number; ky?: number}> = ({L, curl, ky = 1}) => {
+  const k = L / 100;
+  return (
+    <g transform={`scale(${k} ${k * ky})`}>
+      <path d="M 2 -4 L 98 -4 L 96 0 L 4 0 Z" fill="#6E6A66" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+      <path d="M 0 -4 C 0 -16 4 -20 10 -20 L 88 -20 C 96 -20 100 -14 100 -4 Z" fill="#8A6440" stroke={INK} strokeWidth={2.6} strokeLinejoin="round" />
+      <path d="M 8 -12 L 92 -12" stroke="#6E4E30" strokeWidth={1.6} opacity={0.7} />
+      {/* rear grip: a rounded handle with a hand hole (the fist closes round its middle; its top shows above the fingers) */}
+      <path d="M 4 -20 C 2 -48 8 -62 19 -62 C 30 -62 32 -48 30 -20 Z" fill="#7A5634" stroke={INK} strokeWidth={2.6} strokeLinejoin="round" />
+      <ellipse cx={17} cy={-38} rx={5.5} ry={10} fill="#3A2A1C" />
+      {/* front horn: the front hand closes round it and presses down */}
+      <path d="M 82 -20 C 81 -40 85 -52 91 -52 C 97 -52 98 -40 96 -20 Z" fill="#7A5634" stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />
+      {/* wedge + iron blade at ~45°, the mouth in front of it */}
+      <path d="M 46 -20 L 58 -40 L 64 -38 L 54 -20 Z" fill="#5A4A3A" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+      <path d="M 52 -20 L 62 -36 L 65 -35 L 56 -20 Z" fill="#8E8A86" stroke={INK} strokeWidth={1.6} />
+      <path d="M 58 -20 L 67 -20" stroke="#2A2018" strokeWidth={3} />
+      {curl > 0.05 && <path d={`M 62 -21 c ${4 + 10 * curl} -${10 * curl} ${10 + 12 * curl} -${22 * curl} ${2 + 4 * curl} -${26 * curl} c -${8 * curl} -${3 * curl} -${12 * curl} ${6 * curl} -${4 * curl} ${10 * curl}`}
+        stroke="#E8C898" strokeWidth={7} fill="none" strokeLinecap="round" />}
+    </g>
+  );
+};
 export const S15a: React.FC<ShotProps> = ({t}) => {
-  const u = (t - 32.88) * 1.25, ph = u - Math.floor(u);
-  const push = ph < 0.62 ? smooth(ph / 0.62) : 1 - smooth((ph - 0.62) / 0.38);        // forward stroke (slow, working) → quick return
-  const hands = {l: [-34 + push * 6, -292 - push * 12] as [number, number], r: [44 + push * 6, -294 - push * 12] as [number, number]};
-  const jo: Who = {id: 'joseph', look: JOSEPH, holy: true, seed: 91, pos: JPL, turn: 0.2, threeQ: true, aim: [0.15, 0.85], pitch: 0.6,
-    acting: [[-1, 'conviction', 0.6]], hands, handShape: {l: 'grip', r: 'grip'}};
+  const st = strokeAt(t);
+  // the hips drive the stroke: the body sways forward with the plane (~18 cm) and the arms extend the last ~8 cm, so the
+  // rear fist stays in front of his belly (left of the front shoulder) and the two arms never cross
+  const bodyX = JPL[0] + 0.15 * st.push;
+  const heelX = bodyX - 0.05 + 0.06 * st.push;                    // the plane sits OUT IN FRONT of him; it travels ~21 cm per stroke
+  const jo: Who = {id: 'joseph', look: JOSEPH, holy: true, seed: 91, pos: [bodyX, 0, JPL[2]], turn: 0.5, threeQ: true, aim: [0.8, 0.95], pitch: 0.75,
+    acting: [[-1, 'conviction', 0.6]]};
   return (
     <YardView t={t} preset={DAY} seed="j15" grade="covenant" horizon={760} bench={false} keys={S15A_KEYS}
       people={[{...jo, layer: 'body'}]}
-      fg3d={<Workbench pos={[JPL[0], 0, JPL[2] + 0.42]} adze={false} />}
+      fg3d={<Workbench pos={BENCH_POS} adze={false} k={BENCH_K} />}
       front={(cam) => {
-        const feet = project(cam, JPL), head = project(cam, [JPL[0], 1.75, JPL[2]]);
+        const feet = project(cam, jo.pos), head = project(cam, [bodyX, 1.75, JPL[2]]);
         const sc = Math.max(0, feet.y - head.y) / 700;
-        return <CharacterRig look={JOSEPH} holy x={feet.x} y={feet.y} scale={sc} t={t} seed={91} layer="arms" feetHidden shadow={false}
-          acting={jo.acting} turn={jo.turn} turnMode="threeQuarter" aim={jo.aim} pitch={jo.pitch} hands={hands} handShape={jo.handShape}
-          hold={{r: <g transform="translate(-40 30) scale(1.25)"><PlaneHeld curl={push} /></g>}} light={paintedCharLight(DAY, camAt(t, S15A_KEYS))} formLight bounce="#A88E6C" />;
+        const y0 = BEAM_TOP + st.lift;
+        const heel = project(cam, [heelX, y0, BEAM_Z]), toe = project(cam, [heelX + PLANE_L, y0, BEAM_Z]);
+        // SIZE TO THE HANDS (frame-critic): the rig's fists are cartoon-big (~55 rig units), so the plane is drawn ~4 fists
+        // long (230 rig units) and a little squat (ky 0.7), along the beam's real direction — otherwise the fists bury it
+        const L = PLANE_R * sc, KY = 0.7, ang = Math.atan2(toe.y - heel.y, toe.x - heel.x) * 180 / Math.PI;
+        // grip points on the plane (plane px units → screen), then into Joseph's rig units
+        const at = (px: number, py: number): [number, number] => {
+          const k = L / 100, c = Math.cos(ang * Math.PI / 180), s2 = Math.sin(ang * Math.PI / 180);
+          const sx = heel.x + (px * c - py * KY * s2) * k, sy = heel.y + (px * s2 + py * KY * c) * k;
+          return [(sx - feet.x) / sc, (sy - feet.y) / sc];
+        };
+        const hands = {l: at(17, -30), r: at(90, -27)};            // fists close round the grip's middle and the horn (their tops show above)
+        const curl = st.pushing ? smooth(st.u / 0.62) : 0;
+        // fallen shavings collect on the bench top in front of the beam's end, one more per stroke
+        const shav = Array.from({length: Math.min(9, 3 + st.n)}).map((_, i) => {
+          const p = project(cam, [JPL[0] + 0.55 + (i % 3) * 0.06 + Math.sin(i * 7.1) * 0.02, 0.77 * BENCH_K + 0.01, BEAM_Z + 0.14 + Math.floor(i / 3) * 0.04]);
+          return <path key={i} d={`M ${p.x} ${p.y} c 6 -8 14 -6 12 2 c -2 6 -10 4 -8 -2`} stroke="#E2C08E" strokeWidth={3.5} fill="none" strokeLinecap="round" />;
+        });
+        return <>
+          {shav}
+          <g transform={`translate(${heel.x} ${heel.y}) rotate(${ang})`}><RomanPlane L={L} curl={curl} ky={KY} /></g>
+          <CharacterRig look={JOSEPH} holy x={feet.x} y={feet.y} scale={sc} t={t} seed={91} layer="arms" feetHidden shadow={false}
+            acting={jo.acting} turn={jo.turn} turnMode="threeQuarter" aim={jo.aim} pitch={jo.pitch} hands={hands} handShape={{l: 'grip', r: 'grip'}}
+            light={paintedCharLight(DAY, camAt(t, S15A_KEYS))} formLight bounce="#A88E6C" />
+        </>;
       }} />
   );
 };
