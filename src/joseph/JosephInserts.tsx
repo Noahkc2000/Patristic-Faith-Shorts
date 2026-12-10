@@ -81,6 +81,58 @@ export const S3: React.FC<ShotProps> = ({t}) => {
   );
 };
 
+/** a soldier walking LEFT up the road at night with a torch held high: a dark silhouette rim-lit by his own torch.
+ *  Herodian troops wore Hellenistic kit: a bronze helmet with a small crest, a short tunic, a cloak, a spear (src/lore/01).
+ *  Legs swing from the distance walked (2 steps per ~0.9 body heights), so the feet never skate. */
+const TorchSoldier: React.FC<{x: number; y: number; H: number; walked: number; t: number; seed: number}> = ({x, y, H, walked, t, seed}) => {
+  const ph = (walked / (0.9 * H)) * Math.PI * 2 + seed * 1.3;
+  const bob = Math.abs(Math.sin(ph)) * 0.02 * H;
+  const hipY = y - 0.47 * H - bob, shY = y - 0.8 * H - bob, headY = y - 0.9 * H - bob;
+  const leg = (s: number) => {
+    const sw = Math.sin(ph + s * Math.PI) * 0.15 * H;           // + = forward (to the left)
+    const lift = Math.max(0, Math.cos(ph + s * Math.PI)) * 0.05 * H;
+    const fx = x - sw, fy = y - lift;
+    const kx = (x + fx) / 2 - 0.05 * H, ky = (hipY + fy) / 2 + 0.01 * H;   // knee bends forward
+    return `M ${x} ${hipY} L ${kx} ${ky} L ${fx} ${fy} L ${fx - 0.06 * H} ${fy}`;
+  };
+  const fl = 0.85 + Math.sin(t * 13 + seed * 2.1) * 0.15;
+  const hx = x - 0.17 * H, hy = y - 0.99 * H - bob;                // torch hand: raised forward
+  const tx = hx - 0.05 * H, ty = hy - 0.24 * H;                     // torch head
+  const body = `M ${x - 0.07 * H} ${shY} L ${x + 0.08 * H} ${shY} L ${x + 0.09 * H} ${hipY + 0.06 * H} L ${x - 0.09 * H} ${hipY + 0.06 * H} Z`;
+  const cloak = `M ${x + 0.04 * H} ${shY} Q ${x + 0.2 * H} ${hipY - 0.05 * H} ${x + 0.16 * H + Math.sin(ph) * 0.01 * H} ${hipY + 0.12 * H} L ${x + 0.05 * H} ${hipY + 0.08 * H} Z`;
+  const DARK = '#141018', RIM = '#FF9A4A';
+  const fig = (fill: string, dx: number, dy: number, w: number) => (
+    <g transform={`translate(${dx} ${dy})`}>
+      <path d={leg(0)} stroke={fill} strokeWidth={w * 0.075 * H} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={leg(1)} stroke={fill} strokeWidth={w * 0.075 * H} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={cloak} fill={fill} />
+      <path d={body} fill={fill} />
+      {/* spear upright in the back hand */}
+      <path d={`M ${x + 0.11 * H} ${y - 0.3 * H - bob} L ${x + 0.08 * H} ${y - 1.42 * H - bob}`} stroke={fill} strokeWidth={w * 0.022 * H} strokeLinecap="round" />
+      <path d={`M ${x + 0.065 * H} ${y - 1.42 * H - bob} L ${x + 0.08 * H} ${y - 1.52 * H - bob} L ${x + 0.095 * H} ${y - 1.42 * H - bob} Z`} fill={fill} />
+      <path d={`M ${x + 0.07 * H} ${shY + 0.02 * H} L ${x + 0.11 * H} ${hipY - 0.04 * H}`} stroke={fill} strokeWidth={w * 0.05 * H} strokeLinecap="round" />
+      {/* torch arm and the torch stick */}
+      <path d={`M ${x - 0.04 * H} ${shY + 0.02 * H} L ${x - 0.12 * H} ${shY - 0.06 * H} L ${hx} ${hy}`} stroke={fill} strokeWidth={w * 0.05 * H} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={`M ${hx + 0.015 * H} ${hy + 0.05 * H} L ${tx} ${ty}`} stroke={fill} strokeWidth={w * 0.028 * H} strokeLinecap="round" />
+      {/* head + crested helmet */}
+      <circle cx={x - 0.01 * H} cy={headY} r={0.075 * H} fill={fill} />
+      <path d={`M ${x - 0.09 * H} ${headY - 0.01 * H} Q ${x - 0.01 * H} ${headY - 0.13 * H} ${x + 0.08 * H} ${headY - 0.01 * H} Z`} fill={fill} />
+      <path d={`M ${x - 0.05 * H} ${headY - 0.1 * H} Q ${x + 0.01 * H} ${headY - 0.16 * H} ${x + 0.06 * H} ${headY - 0.1 * H}`} stroke={fill} strokeWidth={w * 0.045 * H} fill="none" strokeLinecap="round" />
+    </g>
+  );
+  return (
+    <g>
+      <circle cx={tx} cy={ty - 0.05 * H} r={0.55 * H * fl} fill="#FF8A3A" opacity={0.3} style={{filter: 'blur(10px)'}} />
+      <ellipse cx={x} cy={y + 2} rx={0.5 * H} ry={0.09 * H} fill="#FF9A4A" opacity={0.18} style={{filter: 'blur(6px)'}} />
+      <ellipse cx={x + 0.04 * H} cy={y + 1} rx={0.22 * H} ry={0.035 * H} fill="#000" opacity={0.45} />
+      {fig(RIM, -0.008 * H, -0.006 * H, 1.12)}
+      {fig(DARK, 0, 0, 1)}
+      <path d={`M ${tx - 0.04 * H} ${ty + 0.02 * H} Q ${tx + Math.sin(t * 9 + seed) * 0.02 * H} ${ty - (0.22 + 0.05 * fl) * H} ${tx + 0.04 * H} ${ty + 0.02 * H} Z`} fill="#FFC060" />
+      <path d={`M ${tx - 0.018 * H} ${ty + 0.01 * H} Q ${tx} ${ty - 0.11 * H * fl} ${tx + 0.018 * H} ${ty + 0.01 * H} Z`} fill="#FFF0B0" />
+    </g>
+  );
+};
+
 /* ======================= S8 (16.48 → 18.04): "Herod wants the child dead." — torches on the road to Bethlehem ======================= */
 const STARS = M.makeStars('jh', 160, -100, -100, 1280, 1100);
 export const S8: React.FC<ShotProps> = ({t}) => {
@@ -99,24 +151,17 @@ export const S8: React.FC<ShotProps> = ({t}) => {
           <M.NightHills y={1180} t={t} />
           {/* the road winding up to the village, and a line of torches on it (soldiers, unseen in the dark) */}
           <path d="M 1180 1500 Q 900 1420 820 1300 Q 760 1210 600 1130" stroke="#3A3A5C" strokeWidth={26} fill="none" opacity={0.8} />
-          {Array.from({length: 9}).map((_, i) => {
-            const k = clamp(u * 0.55 + 0.25 - i * 0.055);
-            // point along the road (quadratic segments)
+          {Array.from({length: 7}).map((_, i) => {
+            // a column of Herod's soldiers marching up the road with torches held high (owner 2026-12-10: people, not floating torches).
+            // Marching pace ≈ 1.4 m/s; feet planted: the leg phase comes from the distance walked along the road.
+            const k = clamp(0.9 - i * 0.115 + u * 0.2);
             const a = k < 0.5 ? k / 0.5 : 1, b = k < 0.5 ? 0 : (k - 0.5) / 0.5;
             const qx = (p0: number, p1: number, p2: number, s: number) => (1 - s) * (1 - s) * p0 + 2 * (1 - s) * s * p1 + s * s * p2;
-            const x = k < 0.5 ? qx(1180, 900, 820, a) : qx(820, 760, 600, b);
+            const x = (k < 0.5 ? qx(1180, 900, 820, a) : qx(820, 760, 600, b)) + (i % 2 ? 10 : -10);
             const y = k < 0.5 ? qx(1500, 1420, 1300, a) : qx(1300, 1210, 1130, b);
-            const fl = 0.8 + Math.sin(t * 13 + i * 2.1) * 0.2;
             const sc = 0.95 + (y - 1100) / 600;
-            return (
-              <g key={i}>
-                <circle cx={x} cy={y - 30 * sc} r={58 * sc * fl} fill="#FF8A3A" opacity={0.34} style={{filter: 'blur(10px)'}} />
-                <ellipse cx={x} cy={y + 4} rx={60 * sc} ry={14 * sc} fill="#FF9A4A" opacity={0.2} style={{filter: 'blur(6px)'}} />
-                <path d={`M ${x - 5 * sc} ${y - 24 * sc} Q ${x + Math.sin(t * 9 + i) * 3} ${y - (54 + 8 * fl) * sc} ${x + 5 * sc} ${y - 24 * sc} Z`} fill="#FFC060" />
-                <rect x={x - 2 * sc} y={y - 24 * sc} width={4 * sc} height={30 * sc} fill="#1A1410" />
-              </g>
-            );
-          })}
+            return <TorchSoldier key={i} x={x} y={y} H={104 * sc} walked={k * 820} t={t} seed={i} />;
+          }).reverse()}
           </g>
         </Cam>
         <Stamp text="HEROD THE GREAT · MATTHEW 2:13" t={t} at={T.herod1 + 0.05} y={300} />

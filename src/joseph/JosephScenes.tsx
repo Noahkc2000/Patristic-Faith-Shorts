@@ -16,7 +16,8 @@ import {Look} from '../characters/Person';
 import {THEOTOKOS} from '../god/GodProps';
 import {Equine} from '../sack/SackSets';
 import {HerodianLamp, LampGlow} from '../props/Period1st';
-import {NazarethYard, Workbench, YARD} from './JosephSets';
+import {plantedStride} from '../engine/PhysicsEngine';
+import {HouseRoom, NazarethYard, ROOM, RoomFront, Workbench, YARD, YardFront} from './JosephSets';
 import {ShotProps, T, josephLip} from './josephTimes';
 
 /* ---------------- helpers ---------------- */
@@ -147,7 +148,7 @@ const toChar = (w: Who, t: number, cl: {color: string; angle: number; strength: 
       {w.clipUp ? <defs><clipPath id={`clip-${w.id}`}><rect x={-4000} y={-6000} width={9000} height={6000 + p.y - w.clipUp * p.scale} /></clipPath></defs> : null}
       <g clipPath={w.clipUp ? `url(#clip-${w.id})` : undefined}>
       {w.under && w.under(p)}
-      {w.glow ? <g style={{mixBlendMode: 'screen'}}><ellipse cx={p.x} cy={p.y - 360 * p.scale} rx={560 * p.scale} ry={760 * p.scale} fill="#FFF0C8" opacity={0.42 * w.glow} style={{filter: `blur(${60 * p.scale}px)`}} /></g> : null}
+      {w.glow ? <g style={{mixBlendMode: 'screen'}}><ellipse cx={p.x} cy={p.y - 380 * p.scale} rx={330 * p.scale} ry={560 * p.scale} fill="#FFF0C8" opacity={0.3 * w.glow} style={{filter: `blur(${60 * p.scale}px)`}} /></g> : null}
       {w.wings ? <AngelWings x={p.x} y={p.y} s={p.scale} open={w.wings} t={t} /> : null}
       <CharacterRig look={w.look} holy={w.holy} x={p.x} y={p.y} scale={p.scale} t={t} seed={w.seed} flip={w.flip} shadow={false}
         acting={w.acting ?? [[-1, 'neutral']]} pose={w.pose} hands={w.hands} handShape={w.handShape} hold={w.hold}
@@ -163,11 +164,13 @@ const toChar = (w: Who, t: number, cl: {color: string; angle: number; strength: 
 type YardOpts = {
   t: number; keys: Cam3Key[]; preset: PaintedPreset; seed: string; grade?: GradeName; people: Who[];
   gate?: number; doorOpen?: number; lit?: number; egypt?: boolean; bench?: boolean;
-  donkey?: {pos: V3; walk?: number; flip?: boolean} | null;
+  donkey?: {pos: V3; walk?: number; flip?: boolean; speed?: number /* m/s: planted hooves at a real walking speed */} | null;
   overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode; under?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   front?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   punch?: number; shake?: [number, number]; horizon?: number; particles?: 'dust' | 'embers' | null;
   lamp?: {pos: V3; flare?: number} | null;
+  /** inside the house (where people actually slept): 'naz' = Nazareth, 'egypt' = the house in Egypt; dawn 0–1 lights the window */
+  room?: 'naz' | 'egypt'; dawn?: number; backDoor?: number;
   /** 3D pieces drawn OVER the characters (a bench in front of someone: body → bench → arms, the desk method) */
   fg3d?: React.ReactNode;
 };
@@ -184,7 +187,7 @@ export const YardView: React.FC<YardOpts> = (o) => {
     const d = o.donkey;
     chars.push({id: 'donkey', pos: d.pos, height: 1.75, render: (p) => (
       // a donkey: withers ≈ 1.1 m (Equine body top ≈ 260 units → s = 1.7 × rig scale), a pack saddle with two bundles
-      <Equine x={p.x} y={p.y} s={p.scale * 1.7} t={t} kind="mule" walk={d.walk ?? 0} flip={d.flip} pack seed={7} coat="#8A7866" shade="#665646" mane="#3A3028" />
+      <Equine x={p.x} y={p.y} s={p.scale * 1.7} t={t} kind="mule" walk={d.speed ? d.speed * 400 * p.scale : d.walk ?? 0} flip={d.flip} pack seed={7} coat="#8A7866" shade="#665646" mane="#3A3028" />
     )});
   }
   let lampEl: React.ReactNode = null;
@@ -208,7 +211,7 @@ export const YardView: React.FC<YardOpts> = (o) => {
           {o.under && o.under(cam)}
         </Over>
         <Stylized3DEnvironment t={t} camera={cam3} transparent light={PL.light}
-          set={<PaintedWorld preset={o.preset} t={t}><NazarethYard t={t} gate={o.gate} doorOpen={o.doorOpen} lit={o.lit} egypt={o.egypt} bench={o.bench} /></PaintedWorld>} characters={chars}
+          set={<PaintedWorld preset={o.preset} t={t}>{o.room ? <HouseRoom t={t} egypt={o.room === 'egypt'} dawn={o.dawn} backDoor={o.backDoor} /> : <NazarethYard t={t} gate={o.gate} doorOpen={o.doorOpen} lit={o.lit} egypt={o.egypt} bench={o.bench} />}</PaintedWorld>} characters={chars}
           foreground={o.fg3d ? <PaintedWorld preset={o.preset} t={t}>{o.fg3d}</PaintedWorld> : undefined} />
         <Over>
           {lampEl}
@@ -224,33 +227,39 @@ export const YardView: React.FC<YardOpts> = (o) => {
 /** He sleeps SITTING on his mat with his back to the wall (the rig has no lying pose; travellers and poor households slept
     like this too). Feet sink below the floor so his hips sit on the mat; legs hidden; a wool blanket over the lap (front). */
 export const SIT_DROP = 0.62;                                   // metres the standing figure is lowered to sit on the floor
-export const SLEEP: V3 = [YARD.mat[0] + 0.2, -SIT_DROP, YARD.backZ + 0.42];
+export const SLEEP: V3 = [-0.6, -SIT_DROP, ROOM.backZ + 0.42];     // INSIDE the house, on the mat along the back wall
 export const SLEEP_HEAD: V3 = [SLEEP[0], SLEEP[1] + 1.5, SLEEP[2]];
 /** the blanket over his lap (drawn in front of him): a soft wool fold from the hips to the mat */
 export const Blanket: React.FC<{cam: THREE.PerspectiveCamera; at: V3; rise?: number}> = ({cam, at, rise = 0}) => {
   if (rise >= 0.95) return null;
   const P = (dx: number, y: number, dz: number) => project(cam, [at[0] + dx, y, at[2] + dz]);
-  // a striped wool blanket (undyed + madder stripes) over the lap: hips → raised knees → down to the mat at the feet
-  const hl = P(-0.3, 0.3, 0.12), hr = P(0.3, 0.3, 0.12), kl = P(-0.31, 0.34, 0.42), kr = P(0.31, 0.34, 0.42), fl = P(-0.34, 0.03, 0.85), fr2 = P(0.34, 0.03, 0.85);
-  const kc = P(0, 0.37, 0.42);
-  const w = Math.max(2, Math.abs(hr.x - hl.x) * 0.012);
-  const mx = (hl.x + hr.x) / 2, my = (hl.y + hr.y) / 2;
-  const d = `M ${hl.x} ${hl.y} Q ${lerp(hl.x, mx, 0.5)} ${my - w * 5} ${mx} ${my - w * 1} Q ${lerp(mx, hr.x, 0.5)} ${my - w * 6} ${hr.x} ${hr.y} Q ${kr.x + w * 4} ${(hr.y + kr.y) / 2} ${kr.x} ${kr.y} L ${fr2.x} ${fr2.y} Q ${(fl.x + fr2.x) / 2} ${fl.y + w * 4} ${fl.x} ${fl.y} L ${kl.x} ${kl.y} Q ${kl.x - w * 4} ${(hl.y + kl.y) / 2} ${hl.x} ${hl.y} Z`;
-  const stripe = (u: number, col: string, sw: number, i: number) => {
-    const a = {x: lerp(hl.x, hr.x, u), y: lerp(hl.y, hr.y, u)}, b = {x: lerp(kl.x, kr.x, u), y: lerp(kl.y, kr.y, u)}, c = {x: lerp(fl.x, fr2.x, u), y: lerp(fl.y, fr2.y, u)};
-    return <path key={i} d={`M ${a.x} ${a.y} L ${b.x} ${b.y} L ${c.x} ${c.y}`} stroke={col} strokeWidth={sw} fill="none" strokeLinejoin="round" />;
+  // soft wool over the lap: the top edge humps over TWO raised knees, the cloth falls to the mat in a wavy hem,
+  // the woven stripes run ALONG the hem (parallel bands), never down the front (that read as a box / a sign)
+  const wl = P(-0.33, 0.27, 0.1), kL = P(-0.15, 0.39, 0.42), mid = P(0, 0.3, 0.46), kR = P(0.15, 0.39, 0.42), wr = P(0.33, 0.27, 0.1);
+  const sR = P(0.37, 0.03, 0.62), sL = P(-0.37, 0.03, 0.62), hc = P(0, 0.03, 0.74);
+  const u = Math.max(2, Math.abs(wr.x - wl.x) * 0.012);
+  const C = (a: {x: number; y: number}, b: {x: number; y: number}, k: number) => ({x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k)});
+  const d = `M ${wl.x} ${wl.y} C ${wl.x + u * 6} ${kL.y - u * 2} ${kL.x - u * 8} ${kL.y - u * 3} ${kL.x} ${kL.y}
+    C ${kL.x + u * 6} ${kL.y - u * 1} ${mid.x - u * 4} ${mid.y - u * 1} ${mid.x} ${mid.y}
+    C ${mid.x + u * 4} ${mid.y - u * 1} ${kR.x - u * 6} ${kR.y - u * 1} ${kR.x} ${kR.y}
+    C ${kR.x + u * 8} ${kR.y - u * 3} ${wr.x - u * 6} ${kR.y - u * 2} ${wr.x} ${wr.y}
+    C ${wr.x + u * 4} ${(wr.y + sR.y) / 2} ${sR.x + u * 3} ${sR.y - u * 10} ${sR.x} ${sR.y}
+    Q ${C(sR, hc, 0.5).x} ${C(sR, hc, 0.5).y + u * 3} ${hc.x} ${hc.y} Q ${C(hc, sL, 0.5).x} ${C(hc, sL, 0.5).y - u * 2} ${sL.x} ${sL.y}
+    C ${sL.x - u * 3} ${sL.y - u * 10} ${wl.x - u * 4} ${(wl.y + sL.y) / 2} ${wl.x} ${wl.y} Z`;
+  const band = (k: number, col: string, w: number) => {           // a band parallel to the hem, k = 0 at the hem → 1 at the knees
+    const a = C(sL, kL, k), m = C(hc, mid, k), b = C(sR, kR, k);
+    return <path d={`M ${a.x} ${a.y} Q ${m.x} ${m.y + u * 2} ${b.x} ${b.y}`} stroke={col} strokeWidth={w} fill="none" />;
   };
   return (
     <g opacity={1 - rise}>
-      <path d={d} fill="#C8B48E" stroke={INK} strokeWidth={w * 2} strokeLinejoin="round" />
-      {[0.12, 0.88].map((u, i) => stripe(u, '#8E3A26', w * 6, i))}
-      {[0.2, 0.8].map((u, i) => stripe(u, '#5A3A2A', w * 2, i + 5))}
-      {/* fold shadows falling from the knees toward the mat */}
-      {[0.32, 0.55, 0.74].map((u, i) => { const a = {x: lerp(kl.x, kr.x, u), y: lerp(kl.y, kr.y, u)}, c = {x: lerp(fl.x, fr2.x, u + 0.04), y: lerp(fl.y, fr2.y, u)};
-        return <path key={'f' + i} d={`M ${a.x} ${a.y} Q ${a.x + w * 3} ${(a.y + c.y) / 2} ${c.x} ${c.y}`} stroke="#8E7A58" strokeWidth={w * 4} fill="none" opacity={0.45} strokeLinecap="round" />; })}
-      {/* the fold over the knees: a soft shade line + highlight */}
-      <path d={`M ${kl.x} ${kl.y} Q ${kc.x} ${kc.y - w * 2} ${kr.x} ${kr.y}`} stroke="#E2D2B0" strokeWidth={w * 3} fill="none" opacity={0.7} />
-      <path d={`M ${kl.x} ${kl.y + w * 4} Q ${kc.x} ${kc.y + w * 2} ${kr.x} ${kr.y + w * 4}`} stroke="#9E8A66" strokeWidth={w * 3} fill="none" opacity={0.6} />
+      <path d={d} fill="#C8B48E" stroke={INK} strokeWidth={u * 2} strokeLinejoin="round" />
+      {band(0.12, '#8E3A26', u * 5)}{band(0.2, '#5A3A2A', u * 1.6)}
+      {/* the light on each knee, the soft hollow between them, folds falling from the knees to the hem */}
+      {[kL, kR].map((k, i) => <ellipse key={i} cx={k.x} cy={k.y + u * 5} rx={u * 14} ry={u * 5} fill="#E0CFAC" opacity={0.75} />)}
+      {[[kL, sL, 0.3], [mid, hc, 0], [kR, sR, 0.3]].map(([a, b, k], i) => {
+        const p0 = a as {x: number; y: number}, p1 = C(b as {x: number; y: number}, hc, k as number);
+        return <path key={i} d={`M ${p0.x} ${p0.y + u * 6} Q ${(p0.x + p1.x) / 2 + u * 3} ${(p0.y + p1.y) / 2} ${p1.x} ${p1.y - u * 2}`} stroke="#9A855E" strokeWidth={u * 3.5} fill="none" opacity={0.5} strokeLinecap="round" />;
+      })}
     </g>
   );
 };
@@ -264,13 +273,13 @@ export const josephSleeper = (t: number, wake: number, rise = 0, extra: Partial<
 });
 
 /* ======================= S1 HOOK (0 → 2.17): ECU — Joseph's eyes snap open in the night ======================= */
-const LAMP_FLOOR: V3 = [YARD.mat[0] + 0.65, 0.595, YARD.backZ + 0.15];   // on the wall ledge beside his head
+const LAMP_FLOOR: V3 = [ROOM.niche[0], ROOM.niche[1] + 0.015, ROOM.backZ - 0.1];   // in the wall niche beside his head
 const wakeAt = (t: number, at: number) => clamp((t - at) / 0.12);
 export const S1Picture: React.FC<{t: number}> = ({t}) => {
   const wake = wakeAt(t, 0.06);                                   // eyes snap open on frame 2 (motion on frame 0: the breath + push)
   const flare = 0.55 + 0.45 * Math.max(0, Math.sin(clamp((t - 1.0) / 0.5) * Math.PI));   // lamp already burning on frame 0 (hook contrast)
   return (
-    <YardView t={t} preset={MOON} seed="j1" grade="trial" particles={null}
+    <YardView t={t} preset={MOON} seed="j1" grade="trial" room="naz" particles={null}
       keys={[fr(0, [SLEEP_HEAD[0] + 0.12, SLEEP_HEAD[1], SLEEP_HEAD[2]], 2.05, 1120, 24, -4, 30), fr(2.3, [SLEEP_HEAD[0] + 0.1, SLEEP_HEAD[1], SLEEP_HEAD[2]], 1.85, 1110, 20, -4, 30)]}
       punch={punchAt(t, 0, 0.08) * (1 + 0.04 * ramp(t, 1.0, 0.3))}
       people={[josephSleeper(t, wake, 0, {acting: [[-1, 'repose'], [0.06, 'shock', 0.7], [1.0, 'conviction', 0.7]], aim: [lerp(0.15, 0.55, ramp(t, 1.0, 0.25)), lerp(0.5, 0.05, wake)],
@@ -327,7 +336,7 @@ export const S4b: React.FC<ShotProps> = ({t}) => (
 
 /* ======================= S5 (9.24 → 11.44): night — "He plans to quietly call it off." ======================= */
 export const S5: React.FC<ShotProps> = ({t}) => (
-  <YardView t={t} preset={MOON} seed="j5" grade="grief" particles={null}
+  <YardView t={t} preset={MOON} seed="j5" grade="grief" room="naz" particles={null}
     keys={[fr(9.24, [SLEEP_HEAD[0] + 0.2, SLEEP_HEAD[1], SLEEP_HEAD[2]], 2.5, 1020, -14, 8, 32), fr(11.5, [SLEEP_HEAD[0] + 0.18, SLEEP_HEAD[1], SLEEP_HEAD[2]], 2.2, 1020, -10, 7, 32)]}
     people={[josephSleeper(t, 1, 0, {acting: [[-1, 'sad', 0.85], [T.quietly, 'solemn', 0.8]], aim: [0.4, 0.6], pitch: 0.5, tilt: 4, turn: 0.25,
       eyesClosed: 0.15 + 0.85 * ramp(t, 11.0, 0.4)})]}
@@ -335,23 +344,23 @@ export const S5: React.FC<ShotProps> = ({t}) => (
     front={(cam) => <Blanket cam={cam} at={SLEEP} />} />
 );
 
-/* ======================= S6 (11.44 → 14.60): the dream — the angel in broad light (MATTHEW 1:20) ======================= */
-const ANGEL_POS: V3 = [-1.8, 0, -2.5];                          // standing at his side, by the wall (as in the icons of the dream)
+/* ======================= S6 (11.44 → 14.60): the dream — the angel stands by him in the room (MATTHEW 1:20) ======================= */
+const ANGEL_POS: V3 = [SLEEP[0] + 1.2, 0, SLEEP[2] + 0.5];         // beside him on the mat, inside the house
 export const S6: React.FC<ShotProps> = ({t}) => {
   const light = ramp(t, T.an - 0.1, 0.8);
-  const offer = easeOut((t - (T.take - 0.25)) / 0.6);
+  const offer = smooth(clamp((t - (T.take - 0.3)) / 0.5));
   return (
-    <YardView t={t} preset={{...MOON, keyI: MOON.keyI + 0.8 * light}} seed="j6" grade="revelation"
-      keys={[{t: 11.44, pos: [-4.9, 1.3, 2.9], target: [-2.45, 1.25, -2.7], fov: 46}, {t: 14.7, pos: [-4.6, 1.25, 2.45], target: [-2.4, 1.3, -2.7], fov: 43}]}
-      under={() => <g style={{mixBlendMode: 'screen'}}><rect width={1080} height={1920} fill="#FFE8B8" opacity={0.12 * light} /></g>}
+    <YardView t={t} preset={{...MOON, keyI: MOON.keyI + 0.8 * light}} seed="j6" grade="revelation" room="naz" particles={null}
+      keys={[{t: 11.44, pos: [0.15, 1.35, 4.7], target: [0.0, 0.92, -1.1], fov: 44}, {t: 14.7, pos: [0.1, 1.3, 4.2], target: [0.0, 0.95, -1.1], fov: 42}]}
       people={[
         josephSleeper(t, 0, 0),
         {id: 'angel', look: ANGEL_W, holy: true, seed: 93, pos: ANGEL_POS, flip: true, wings: 0.4 + 0.6 * light, glow: light,
-          acting: [[-1, 'calm']], turn: -0.4, threeQ: true, aim: [-0.6, 0.35], pitch: 0.2,
-          hands: {l: [-102, -222], r: [lerp(102, 176, offer), lerp(-222, -318, offer)]}, handShape: {l: 'relaxed', r: offer > 0.4 ? 'palmUp' : 'relaxed'}},
+          acting: [[-1, 'calm']], turn: -0.4, threeQ: true, aim: [-0.6, 0.45], pitch: 0.3,
+          hands: {l: [-102, -222], r: [lerp(102, 168, offer), lerp(-222, -300, offer)]}, handShape: {l: 'relaxed', r: offer > 0.4 ? 'palmUp' : 'relaxed'}},
       ]}
+      lamp={{pos: LAMP_FLOOR}}
       front={(cam) => <Blanket cam={cam} at={SLEEP} />}
-      overlay={() => <Stamp text="MATTHEW 1:20" t={t} at={T.angel + 0.1} y={300} />} />
+      overlay={() => <Stamp text="AN ANGEL · MATTHEW 1:20" t={t} at={T.angel + 0.05} y={300} />} />
   );
 };
 
@@ -359,7 +368,7 @@ export const S6: React.FC<ShotProps> = ({t}) => {
 export const S7a: React.FC<ShotProps> = ({t}) => {
   const wake = wakeAt(t, T.wakes);
   return (
-    <YardView t={t} preset={DAWN_J} seed="j7" grade="covenant" particles="dust"
+    <YardView t={t} preset={DAWN_J} seed="j7" grade="covenant" room="naz" dawn={1} particles="dust"
       keys={[fr(14.6, SLEEP_HEAD, 1.7, 1060, -30, 2, 30), fr(15.7, SLEEP_HEAD, 1.55, 1055, -27, 2, 30)]}
       punch={punchAt(t, T.wakes, 0.06)}
       people={[josephSleeper(t, wake, 0, {acting: [[-1, 'repose'], [T.wakes, 'conviction', 0.8]], aim: [lerp(0.15, -0.3, wake), lerp(0.5, 0, wake)], turn: -0.1})]}
@@ -383,48 +392,115 @@ export const S7b: React.FC<ShotProps> = ({t}) => {
   );
 };
 
-/* ======================= S10 (19.76 → 21.62): "He gets up that same night." — out through the gate ======================= */
-/** the child in his mother's arms: a swaddled bundle (linen bands), a small face toward her */
-export const Bundle: React.FC = () => (
-  <g transform="translate(0 -4)">
-    <ellipse cx={0} cy={0} rx={62} ry={30} fill="#EFE7D6" stroke={INK} strokeWidth={6} />
-    {[-28, -6, 16].map((x, i) => <path key={i} d={`M ${x} -28 Q ${x + 8} 0 ${x} 28`} stroke="#CFC2A6" strokeWidth={5} fill="none" />)}
-    <circle cx={-44} cy={-4} r={19} fill="#E6B894" stroke={INK} strokeWidth={5} />
-    <path d="M -52 -6 q 4 3 8 0 M -42 -6 q 4 3 8 0" stroke={INK} strokeWidth={2.4} fill="none" />
-  </g>
-);
-export const S10: React.FC<ShotProps> = ({t}) => {
-  const go = (t - (T.he3 - 0.1));
-  const jx = lerp(1.3, 2.3, go / 2.0), mx = lerp(-0.1, 0.9, go / 2.0);
+/* ======================= S10 (19.76 → 21.62): "He gets up that same night." — out through the gate =======================
+   Everyone FACES the way they walk (flip off, turn > 0 = screen-right) and walks at a real 1.0 m/s with planted feet
+   (walkSpeed = 400 rig units/s = the speed they travel). Joseph leads the donkey by a rope from his trailing hand to its halter;
+   Mary walks on the near side holding the Child in both arms (forearms under the swaddled baby, His face toward us). */
+const S10_V = 0.9;                                             // m/s — a steady night walk with a laden donkey
+/** the Child carried in front of His mother, drawn over her (the baby is the frontmost thing): a swaddled newborn lying
+ *  across her forearms, head to the right in a fold of the cloth, and her fingers curled up around its lower edge at both
+ *  ends (her rig hands sit right behind those fingertips). Rig units, origin = her feet. */
+const MaryCarry: React.FC<{p: {x: number; y: number; scale: number}; t: number; speed: number; seed: number}> = ({p, t, speed, seed}) => {
+  const bob = plantedStride(t, {speed, seed}).hipBob;            // ride the same hip bob as her arms
+  const tip = (x: number, y: number, k: string) => <g key={k}>{[-11, 0, 11].map((d, i) =>
+    <ellipse key={i} cx={x + d} cy={y - (i === 1 ? 3 : 0)} rx={6.5} ry={9} fill="#D9A27C" stroke={INK} strokeWidth={3.2} />)}</g>;
   return (
-    <YardView t={t} preset={MOON} seed="j10" grade="trial" gate={1}
-      keys={[{t: 19.76, pos: [1.4, 1.7, 7.6], target: [1.9, 0.95, 0], fov: 44}, {t: 21.7, pos: [1.3, 3.0, 8.4], target: [2.1, 0.75, 0], fov: 46}]}
-      donkey={{pos: [jx + 1.25, 0, -0.2], walk: 80, flip: true}}
+    <g transform={`translate(${p.x} ${p.y}) scale(${p.scale}) translate(0 ${bob})`}>
+      <path d="M -126 -318 C -128 -350 -80 -356 -20 -354 C 20 -352 34 -340 34 -318 C 34 -296 10 -284 -30 -284 C -80 -284 -124 -290 -126 -318 Z" fill="#EFE7D6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {[-96, -66, -36].map((x, i) => <path key={i} d={`M ${x} -352 Q ${x + 10} -318 ${x + 2} -286`} stroke="#CFC2A6" strokeWidth={6} fill="none" strokeLinecap="round" />)}
+      <ellipse cx={50} cy={-330} rx={36} ry={33} fill="#E4D9C2" stroke={INK} strokeWidth={6} />
+      <circle cx={52} cy={-328} r={23} fill="#E2B08A" stroke={INK} strokeWidth={4.5} />
+      <path d="M 34 -344 Q 52 -356 70 -344" stroke="#4A3022" strokeWidth={6} fill="none" strokeLinecap="round" />
+      <path d="M 40 -328 q 5 4 10 0 M 56 -328 q 5 4 10 0" stroke={INK} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+      <path d="M 52 -318 q 3 2 6 0" stroke="#9A5A44" strokeWidth={2.4} fill="none" strokeLinecap="round" />
+      <circle cx={40} cy={-320} r={4} fill="#E48A7A" opacity={0.45} /><circle cx={66} cy={-320} r={4} fill="#E48A7A" opacity={0.45} />
+      {tip(-84, -290, 'l')}{tip(70, -302, 'r')}
+    </g>
+  );
+};
+const S10_KEYS: Cam3Key[] = [{t: 19.76, pos: [1.05, 1.95, 6.3], target: [1.05, 0.88, 0], fov: 42}, {t: 21.7, pos: [2.75, 2.0, 6.3], target: [2.75, 0.86, 0], fov: 42}];
+export const S10: React.FC<ShotProps> = ({t}) => {
+  const dx = 0.45 + (t - 19.76) * S10_V;                        // the donkey's feet (0.45 → 2.1; Joseph stops short of the gate wall)
+  const jx = dx + 1.3, mx = dx - 0.3;
+  const JZ = 0.1, DZ = -0.15, MZ = 0.72;
+  const rope: [number, number] = [-118, -224];                    // Joseph's trailing (screen-left) hand holds the lead rope, arm hanging
+  const sw = plantedStride(t, {speed: S10_V * 400, seed: 91}).armR;  // his free arm swings opposite his legs
+  return (
+    <YardView t={t} preset={MOON} seed="j10" grade="trial" gate={1} keys={S10_KEYS}
+      donkey={{pos: [dx, 0, DZ], speed: S10_V, flip: true}}
+      fg3d={<YardFront pos={[0.3, 0, 2.6]} />}
       people={[
-        {id: 'joseph', look: JOSEPH, holy: true, seed: 91, pos: [jx, 0, 0.1], flip: true, walking: true, walkSpeed: 90, turn: 0.4, threeQ: true, aim: [0.6, 0.1],
-          acting: [[-1, 'conviction', 0.8]], hands: {l: [-98, -226], r: [150, -300]}, handShape: {l: 'relaxed', r: 'fist'}},
-        {id: 'mary', look: MARY, holy: true, seed: 92, height: 1.62, pos: [mx, 0, 0.35], flip: true, walking: true, walkSpeed: 85, turn: 0.35, threeQ: true, aim: [0.3, 0.6], pitch: 0.4,
-          acting: [[-1, 'concern', 0.6]], hands: {l: [-36, -318], r: [52, -326]}, handShape: {l: 'cup', r: 'cup'}, hold: {r: <Bundle />}},
+        {id: 'joseph', look: JOSEPH, holy: true, seed: 91, pos: [jx, 0, JZ], walking: true, walkSpeed: S10_V * 400, turn: 0.45, threeQ: true, aim: [0.7, 0.1],
+          acting: [[-1, 'conviction', 0.8]], hands: {l: rope, r: [96 + sw, -214 - Math.abs(sw) * 0.25]}, handShape: {l: 'fist', r: 'relaxed'}},
+        {id: 'mary', look: MARY, holy: true, seed: 92, height: 1.62, pos: [mx, 0, MZ], walking: true, walkSpeed: S10_V * 400, turn: 0.4, threeQ: true, aim: [0.45, 0.7], pitch: 0.4,
+          acting: [[-1, 'concern', 0.55]], hands: {l: [-82, -298], r: [72, -310]}, handShape: {l: 'grip', r: 'grip'}, over: (p) => <MaryCarry p={p} t={t} speed={S10_V * 400} seed={92} />},
       ]}
       lamp={{pos: [YARD.doorX + 0.55, 0.03, YARD.backZ + 0.3]}}
-      overlay={() => <Stamp text="MATTHEW 2:14" t={t} at={T.he3 + 0.1} y={300} />} />
+      overlay={(cam) => {
+        // the lead rope: from his fist to the donkey's halter, sagging a little (planted to both as they walk)
+        const jf = project(cam, [jx, 0, JZ]), jh = project(cam, [jx, 1.75, JZ]);
+        const js = Math.max(0, jf.y - jh.y) / 700;
+        const df = project(cam, [dx, 0, DZ]), dh = project(cam, [dx, 1.75, DZ]);
+        const ds = Math.max(0, df.y - dh.y) / 700 * 1.7;
+        const ph = t / 1.05 + 7 * 0.13, by = -10 + Math.sin(ph * Math.PI * 4) * 3;
+        const hx0 = -146 * 0.9, hy0 = -346 * 0.9 + by;
+        const D = (bx: number, b: number) => [df.x - bx * ds, df.y + b * ds] as const;   // donkey body → screen (flipped: faces right)
+        const [ax, ay] = [jf.x + rope[0] * js, jf.y + (rope[1] + plantedStride(t, {speed: S10_V * 400, seed: 91}).hipBob + 8) * js];
+        const [hx, hy] = D(hx0 - 50, hy0 + 58);
+        const sag = 0.14 * 400 * js;
+        const ropeD = `M ${ax} ${ay} Q ${(ax + hx) / 2} ${(ay + hy) / 2 + sag} ${hx} ${hy}`;
+        const [c1x, c1y] = D(hx0 - 18, hy0 + 6), [c2x, c2y] = D(hx0 - 52, hy0 + 66), [n2x, n2y] = D(hx0 - 84, hy0 + 78);
+        return <>
+          <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <path d={`M ${c1x} ${c1y} L ${c2x} ${c2y} L ${n2x} ${n2y}`} stroke={INK} strokeWidth={9 * ds} />
+            <path d={`M ${c1x} ${c1y} L ${c2x} ${c2y} L ${n2x} ${n2y}`} stroke="#6A4A30" strokeWidth={5 * ds} />
+            <path d={ropeD} stroke={INK} strokeWidth={8 * js} />
+            <path d={ropeD} stroke="#8A6A48" strokeWidth={4.5 * js} />
+            <circle cx={hx} cy={hy} r={6 * ds} fill="#5A5048" stroke={INK} strokeWidth={2.5 * ds} />
+          </g>
+          <Stamp text="MATTHEW 2:14" t={t} at={T.he3 + 0.1} y={300} />
+        </>;
+      }} />
   );
 };
 
-/* ======================= S12 (22.40 → 24.72): Egypt — "Go home." He gets up. ======================= */
+/* ======================= S12 (22.40 → 24.72): Egypt — the angel again: "Go home." He gets up. (MATTHEW 2:19–21) =======================
+   One continuous shot in the house in Egypt: the angel stands in light at the foot of the mat and POINTS to the door (home);
+   it leaves inside a swelling bloom of light (never a ghost fade); his eyes open on the bloom, he rises, and the camera
+   pushes in as he stands and turns to the door. */
+const EG_DOOR = 1.05;                                            // the doorway out (back wall), to the right of the mat
+const SLEEP_EG: V3 = [SLEEP[0] - 0.3, SLEEP[1], SLEEP[2]];           // a little further along the mat, clear of the angel
+const ANGEL_EG: V3 = [EG_DOOR - 0.6, 0, SLEEP[2] + 0.4];      // beside the doorway: it looks at Joseph and opens a hand toward the door
 export const S12: React.FC<ShotProps> = ({t}) => {
-  const light = Math.max(0, Math.sin(clamp((t - (T.go - 0.1)) / 0.9) * Math.PI));
-  const wake = wakeAt(t, T.gets2 - 0.05);
+  const tIn = T.go - 0.3, tOut = T.gets2 - 0.45;                  // angel shown 22.1 → ~23.4, bloom peaks at tOut
+  const appear = smooth(clamp((t - tIn) / 0.3));
+  const bloom = Math.max(0, 1 - Math.abs(t - tOut) / 0.22);        // the light swells to a peak and falls
+  const gone = t > tOut;
+  const show = smooth(clamp((t - (T.go - 0.28)) / 0.4));           // the hand opens toward the door on "go"
+  const wake = wakeAt(t, tOut + 0.05);
   const rise = smooth(clamp((t - (T.gets2 - 0.02)) / 0.62));
-  const dip = dipAt(t, T.gets2 + 0.02, 0.3);     // anticipation: a small lean/dip before he rises
+  const dip = dipAt(t, T.gets2 + 0.02, 0.3);
+  const light = gone ? Math.max(0, 1 - (t - tOut) / 0.4) : appear;
   return (
-    <YardView t={t} preset={{...MOON, keyI: MOON.keyI + 0.6 * light}} seed="j12" grade="trial" egypt
-      keys={[fr(22.4, SLEEP_HEAD, 2.1, 1080, 34, 0, 32), fr(24.8, [SLEEP_HEAD[0], 1.3, SLEEP_HEAD[2]], 2.8, 980, 30, -6, 32)]}
-      under={() => <g style={{mixBlendMode: 'screen'}}><rect width={1080} height={1920} fill="#FFE8B8" opacity={0.18 * light} /></g>}
-      people={[josephSleeper(t, wake, rise, {pos: [SLEEP[0], lerp(-SIT_DROP, 0, rise) - dip, SLEEP[2]],
-        acting: [[-1, 'repose'], [T.gets2 - 0.05, 'conviction', 0.85]], aim: [0.4, lerp(0.5, 0.0, wake)]})]}
-      front={(cam) => <Blanket cam={cam} at={SLEEP} rise={rise} />}
-      overlay={() => <><Stamp text="EGYPT" t={t} at={T.go} y={300} /><Stamp text="MATTHEW 2:19–21" t={t} at={T.go + 0.2} y={352} /></>} />
+    <YardView t={t} preset={{...MOON, keyI: MOON.keyI + 0.7 * light}} seed="j12" grade="revelation" room="egypt" backDoor={EG_DOOR} particles={null}
+      keys={[{t: 22.4, pos: [0.1, 1.7, 4.9], target: [0.1, 0.72, -1.0], fov: 48}, {t: 23.4, pos: [0.05, 1.66, 4.6], target: [0.05, 0.74, -1.05], fov: 47},
+        {t: 24.75, pos: [-0.25, 1.45, 3.0], target: [-0.1, 0.92, -1.3], fov: 44}]}
+      people={[
+        josephSleeper(t, wake, rise, {pos: [SLEEP_EG[0], lerp(-SIT_DROP, 0, rise) - dip, SLEEP_EG[2]],
+          acting: [[-1, 'repose'], [tOut + 0.05, 'awe', 0.6], [T.gets2, 'conviction', 0.85]], aim: [lerp(-0.2, 0.75, rise), lerp(0.5, 0.05, wake)], turn: lerp(0.12, 0.5, rise), threeQ: rise > 0.3}),
+        ...(!gone ? [{id: 'angel', look: ANGEL_W, holy: true, seed: 94, pos: ANGEL_EG, flip: true, wings: 0.5 + 0.5 * appear, glow: appear,
+          acting: [[-1, 'calm']], turn: 0.4, threeQ: true, aim: [0.55, 0.4], pitch: 0.2,
+          hands: {l: [lerp(-102, -196, show), lerp(-222, -292, show)], r: [104, -220]}, handShape: {l: show > 0.4 ? 'palmUp' : 'relaxed', r: 'relaxed'}} as Who] : []),
+      ]}
+      lamp={{pos: LAMP_FLOOR}} fg3d={<RoomFront pos={[-0.5, 0, 1.6]} jarX={0.8} />}
+      front={(cam) => <Blanket cam={cam} at={SLEEP_EG} rise={rise} />}
+      overlay={(cam) => {
+        const a = project(cam, [ANGEL_EG[0], 1.1, ANGEL_EG[2]]);
+        return <>
+          {bloom > 0 && <g style={{mixBlendMode: 'screen'}}><ellipse cx={a.x} cy={a.y} rx={300 + 260 * bloom} ry={520 + 300 * bloom} fill="#FFF2D0" opacity={0.85 * bloom} style={{filter: 'blur(60px)'}} /></g>}
+          <Stamp text="EGYPT" t={t} at={22.45} y={300} /><Stamp text="AN ANGEL · MATTHEW 2:19–21" t={t} at={22.6} y={352} />
+        </>;
+      }} />
   );
 };
 
@@ -465,7 +541,7 @@ export const S15b: React.FC<ShotProps> = ({t}) => {
   const rise = smooth(clamp((t - (T.gets3 - 0.1)) / 0.65));
   const dip = dipAt(t, T.gets3 - 0.12, 0.3);
   return (
-    <YardView t={t} preset={DAWN_J} seed="j15b" grade="covenant"
+    <YardView t={t} preset={DAWN_J} seed="j15b" grade="covenant" room="naz" dawn={1}
       keys={[{t: 34.7, pos: [SLEEP[0] + 1.6, 0.35, SLEEP[2] + 3.6], target: [SLEEP[0] - 0.05, 1.0, SLEEP[2]], fov: 40},
         {t: 36.3, pos: [SLEEP[0] + 1.5, 0.4, SLEEP[2] + 3.4], target: [SLEEP[0] - 0.05, 1.3, SLEEP[2]], fov: 40}]}
       people={[josephSleeper(t, 1, rise, {pos: [SLEEP[0], lerp(-SIT_DROP, 0, rise) - dip, SLEEP[2]], acting: [[-1, 'conviction', 0.8]], aim: [0.5, -0.1], pitch: -0.1, turn: 0.3, threeQ: true})]}
