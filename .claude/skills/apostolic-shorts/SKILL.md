@@ -27,6 +27,8 @@ Idea bank: `docs/VIDEO_IDEAS.md`.**
 **Shared background tools (owner, 2026-12-07):** `src/fx/` is also used by the Stickman channel — add new options, never change
 a tool's default look. Background rule changes apply only to the videos/channel the owner names.
 
+Before any set/background/landscape work also load `.claude/skills/scene-detail/SKILL.md` (clean, accurate detail; owner 2026-12-10).
+
 Files in this skill (open them when the step needs them):
 - **`../frame-critic/` — FULL-SIZE PICTURE REVIEW + PROPORTIONS (assessment 2026-12-09): the 12-point shot rubric, measured rig
   proportions (400 units = 1 m; size props to the HANDS, never the head), prop/architecture size table, `tools/qa_frames.py`.

@@ -629,3 +629,13 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   shaped beards that join the hair at the sideburns, with a lighter inner tone.
 - Lamp glows drawn as soft circles showed their edge on the wall (Paul's room) → radial gradients that reach 0 inside the box.
 - Scripture cards must not touch heads; give them their own clear space.
+
+
+## Moment v3 (owner review 2026-12-10) — see `.claude/skills/scene-detail/SKILL.md`
+- Sky over the crosses: midday darkening (Luke 23:44–45) with cloud rows that have form (`DarkeningSky`); dust particles off over dark skies (they read as stars).
+- "Jesus, remember me" = an earnest plea (`plea` preset), no tears. Soft cheeks (`hollowSoft`), no age lines that read as scars.
+- Ropes as the reverent replacement for nails: ONE lashing per wrist (3 turns + diagonal + knot on top), on all three crosses. Owner: "one on each arm, not two".
+- Paradise: `MountainRange` x2 + `FarRange` (fogFar raised to 150 so they show), CanopyTree olive/fig/almond/cypress + `DatePalm` along the stream.
+- Christ at the gate: receiving gesture (screen-right hand rises palm-up toward the man, left relaxed), relaxed hands otherwise; the walker's hands relaxed, not fists.
+- Tomb: cut into the hillside (`hillH` terrain behind the LimestoneCliff, trees on top), hewn slot beside each door (`w: 0` facade cut), stone against the face, NO track/lip/guide-wall boxes, door plane dark with a small soft inner glow; garden trees moved so they never cover a door.
+- Golgotha backdrop: Herod's three towers, palace colonnade, Gennath gate, varied houses with parapets/upper rooms, cypresses, the Temple with gold top, Mount of Olives ridge; Valley = olive grove + dry-stone field walls; spring flowers and limestone outcrops on the knoll.

@@ -17,8 +17,9 @@ import {ROMAN_AUXILIARY} from '../lore/loreCast';
 import {PAUL_L} from '../prayer/PrayerScenes';
 import {QuillHeld} from '../sack/SackScenes';
 import {Look} from '../characters/Person';
-import {CROSS, DESK_TOP, GolgothaSet, LAMP_POS, PARADISE, ParadiseSet, PaulDesk, PaulRoomSet, TOMBS, TOMB_Z, feetY, golgothaH, paradiseH} from './MomentSets';
+import {CROSS, DESK_TOP, GolgothaSet, LAMP_POS, PARADISE, ParadiseSet, PaulDesk, PaulRoomSet, TOMBS, TOMB_Z, DOOR_Z, feetY, golgothaH, paradiseH} from './MomentSets';
 import {ShotProps, T, christLip, paulLip, thiefLip} from './momentTimes';
+import {DarkeningSky} from './MomentSky';
 
 /* ---------------- helpers ---------------- */
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -74,7 +75,7 @@ const shakeAt = (t: number, at: number, px = 5) => {
 /* ---------------- looks ---------------- */
 /** the criminal who asked (Luke 23:40–42): never named in Scripture; lean, weathered, short dark hair, short beard */
 const THIEF: Look = {...CHRIST_CROSS, skin: '#C9946A', skinShade: '#A9764E', feet: '#C9946A', hair: '#2A1E16', hairStyle: 'short', hairVariant: undefined,
-  beard: 'short', beardColor: '#2A1E16', face: {eyeGap: 42, eyeScale: 0.95, eyeShape: 'deep', nose: 'hook', stache: 'thin', lines: true, hollow: true, smile: 0.1, blush: 0}} as Look;
+  beard: 'short', beardColor: '#2A1E16', face: {eyeGap: 42, eyeScale: 0.95, eyeShape: 'deep', nose: 'hook', stache: 'thin', lines: false, hollow: true, hollowSoft: true, smile: 0.1, blush: 0}} as Look;
 /** the other criminal (Luke 23:39): turned away, in the background only */
 const OTHER: Look = {...CHRIST_CROSS, skin: '#B98A62', skinShade: '#9A6E48', feet: '#B98A62', hair: '#1E1610', hairStyle: 'baldSides', hairVariant: undefined,
   beard: 'trimmed', beardColor: '#1E1610', face: {eyeGap: 40, eyeShape: 'almond', nose: 'button', stache: 'droop', lines: true, smile: 0.05, blush: 0}} as Look;
@@ -88,19 +89,44 @@ const CrossHeld: React.FC = () => (
     <path d="M -6 -590 L -6 310" stroke="#8A6A48" strokeWidth={4} opacity={0.6} />
   </g>
 );
-/** ropes tying the criminals' arms to the beam (wrist + elbow), drawn over the arms in screen space */
-const Ropes: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
+/** v3 (owner 2026-12-10): ONE rope LASHING each wrist to the crossbeam — "a replacement to represent the nails".
+    Historically right too: Roman authors and the Jehohanan find (no hand-bone trauma) show victims were often TIED. ONE lashing per arm, at the wrist (owner 2026-12-10) = 3 turns around arm + beam, a diagonal binding turn across them, a knot under the beam and a short loose end that sways.
+    Drawn over the arm in rig space (the hand is at ±272, −440; the wrist ≈ ±228; the beam is 0.15 m ≈ 60 units tall). */
+const ROPE = '#A3845A', ROPE_D = '#6E5536', ROPE_L = '#CDB48A', ROPE_INK = '#24190F';
+const Lashing: React.FC<{cx: number; cy: number; s: number; sd: number; turns?: number; t: number; seed: number}> = ({cx, cy, s, sd, turns = 3, t, seed}) => {
+  const hT = 26 * s, hB = 15 * s, gap = 11 * s;
+  const band = (x: number, tilt: number, key: string) => {
+    const d = `M ${x + tilt * s} ${cy - hT} Q ${x + (tilt + 4 * sd) * s} ${cy - (hT - hB) / 2} ${x - tilt * s} ${cy + hB}`;
+    return (
+      <g key={key}>
+        <path d={d} stroke={ROPE_INK} strokeWidth={12 * s} strokeLinecap="round" fill="none" />
+        <path d={d} stroke={ROPE} strokeWidth={7.5 * s} strokeLinecap="round" fill="none" />
+        <path d={d} stroke={ROPE_D} strokeWidth={7.5 * s} strokeDasharray={`${2.4 * s} ${4.2 * s}`} fill="none" opacity={0.8} />
+        <path d={d} stroke={ROPE_L} strokeWidth={2 * s} strokeLinecap="round" fill="none" opacity={0.75} transform={`translate(${-1.6 * s * sd} 0)`} />
+      </g>
+    );
+  };
+  const xs = Array.from({length: turns}).map((_, i) => cx + (i - (turns - 1) / 2) * gap * sd);
+  const kx = xs[turns - 1] + 3 * s * sd, ky = cy - hT + 2 * s;
+  return (
+    <g>
+      {xs.map((x, i) => band(x, i % 2 ? -2.5 : 2.5, `b${i}`))}
+      {/* the diagonal binding turn across the wraps */}
+      {band((xs[0] + xs[turns - 1]) / 2, ((turns - 1) * gap / s) * 0.5 * sd, 'd')}
+      {/* the knot on top of the beam, with a short tucked end */}
+      <path d={`M ${kx} ${ky} q ${7 * s * sd} ${-4 * s} ${12 * s * sd} ${2 * s}`} stroke={ROPE_INK} strokeWidth={8 * s} strokeLinecap="round" fill="none" />
+      <path d={`M ${kx} ${ky} q ${7 * s * sd} ${-4 * s} ${12 * s * sd} ${2 * s}`} stroke={ROPE} strokeWidth={4.5 * s} strokeLinecap="round" fill="none" />
+      <ellipse cx={kx} cy={ky} rx={7.5 * s} ry={6 * s} fill={ROPE} stroke={ROPE_INK} strokeWidth={3 * s} />
+    </g>
+  );
+};
+const Ropes: React.FC<{x: number; y: number; s: number; t: number; seed: number}> = ({x, y, s, t, seed}) => (
   <g>
-    {[-1, 1].flatMap((sd) => [244, 150].map((dx, k) => {
-      const cx = x + sd * dx * s, cy = y - 440 * s;
-      return (
-        <g key={`${sd}${k}`}>
-          <ellipse cx={cx} cy={cy} rx={9 * s} ry={22 * s} fill="none" stroke="#3A2A1A" strokeWidth={9 * s} />
-          <ellipse cx={cx} cy={cy} rx={9 * s} ry={22 * s} fill="none" stroke="#B0956A" strokeWidth={5 * s} />
-          <ellipse cx={cx + 7 * s} cy={cy} rx={9 * s} ry={22 * s} fill="none" stroke="#B0956A" strokeWidth={4 * s} />
-        </g>
-      );
-    }))}
+    {[-1, 1].map((sd) => (
+      <g key={sd}>
+        <Lashing cx={x + sd * 226 * s} cy={y - 440 * s} s={s} sd={sd} t={t} seed={seed + sd} />
+      </g>
+    ))}
   </g>
 );
 /** a warm glow drawn BEHIND a holy figure (broad, never a ring at the head) */
@@ -114,7 +140,7 @@ const GlowBehind: React.FC<{x: number; y: number; s: number; o?: number; id: str
 /* ---------------- presets (colour keys) ---------------- */
 /** the darkened hour (Mark 15:33): a brown-grey gloom, the sun a dull disc */
 const GLOOM: PaintedPreset = {...PAINTED_PRESETS.storm, keyColor: '#D8C8B0', keyI: 1.9, keyDir: [0.45, 0.62, 0.55],
-  fog: ['#5E544C', '#6E6258', '#7C6E62'], fogNear: 6, fogFar: 42, bg: '#6E6258', hemiSky: '#7A7068', hemiGround: '#3A3028',
+  fog: ['#5E544C', '#6E6258', '#8A7C68'], fogNear: 8, fogFar: 78, bg: '#6E6258', hemiSky: '#7A7068', hemiGround: '#3A3028',
   litTint: [0.98, 0.94, 0.88], shadowTint: [0.74, 0.76, 0.86], termAmt: 0.18, termTint: [1.2, 0.95, 0.8], rim: 0.15};
 /** the ninth hour after: low red-gold light breaking under the cloud */
 const EVENING: PaintedPreset = {...PAINTED_PRESETS.golden, keyColor: '#F09A62', keyI: 2.2, keyDir: [-0.8, 0.22, 0.4],
@@ -122,7 +148,7 @@ const EVENING: PaintedPreset = {...PAINTED_PRESETS.golden, keyColor: '#F09A62', 
 const DAWN: PaintedPreset = {...PAINTED_PRESETS.dawn, keyDir: [-0.7, 0.3, 0.5], fog: ['#8E7680', '#B8887A', '#E2A27A'], fogNear: 9, fogFar: 48,
   heightFog: {amt: 0.18, y0: -0.5, y1: 2.0, color: '#D8A898'}, bg: '#B8887A', shadowVal: 0.42};
 const EDEN: PaintedPreset = {...PAINTED_PRESETS.grove, keyColor: '#FFE8B8', keyI: 3.0, keyDir: [-0.2, 0.7, -0.6],
-  fog: ['#D8DCA8', '#EAEAC8', '#FFF6DA'], fogNear: 10, fogFar: 60, bg: '#F4EED0', gobo: 0.35, rim: 0.5};
+  fog: ['#D8DCA8', '#EAEAC8', '#FFF6DA'], fogNear: 14, fogFar: 150, bg: '#F4EED0', gobo: 0.35, rim: 0.5};
 const LAMP: PaintedPreset = {...PAINTED_PRESETS.lamp, keyDir: [-0.55, 0.45, 0.65]};
 
 /** the darkness over the land (Mark 15:33): a low brown-grey overcast, soft drifting cloud masses, no stars, no moon */
@@ -160,6 +186,8 @@ type GolOpts = {
   overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   under?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   punch?: number; shake?: [number, number];
+  /** screen y of the far horizon band in the darkening sky (v3) */
+  horizon?: number;
   /** opt-in (assessment 2026-12-09): NatureKit v2 tomb garden */
   v2?: boolean;
 };
@@ -171,8 +199,8 @@ const crucified = (who: Who, o: Crucified, t: number, light: {color: string; ang
         acting={o.alive === false ? [[-1, 'repose']] : (o.acting ?? [[-1, 'neutral']])} aim={o.aim} turn={o.turn} tilt={o.tilt} pitch={o.pitch}
         eyesClosed={o.eyesClosed} viseme={o.viseme ?? 'X'}
         breathe={o.alive !== false} blinks={o.alive !== false} darts={o.alive !== false} weight={false}
-        light={light} formLight bounce="#C8B494" />
-      {who !== 'christ' && <Ropes x={p.x} y={p.y} s={p.scale} />}
+        light={light} formLight bounce="#C8B494" handShape={{l: 'relaxed', r: 'relaxed'}} />
+      <Ropes x={p.x} y={p.y} s={p.scale} t={t} seed={who === 'thief' ? 3 : who === 'christ' ? 5 : 7} />
     </g>
   )});
 export const GolView: React.FC<GolOpts> = (o) => {
@@ -200,31 +228,32 @@ export const GolView: React.FC<GolOpts> = (o) => {
     const rp = o.risen.pos;
     const di = o.risen.door;
     let clip: React.ReactNode = null;
-    if (di !== undefined && rp[2] < TOMB_Z + 0.22) {
+    if (di !== undefined && rp[2] < DOOR_Z + 0.35) {
       const tb = TOMBS[di], fy = golgothaH(tb.x, TOMB_Z + 0.6);
-      const a = project(cam, [tb.x - 0.39, fy + 1.12, TOMB_Z + 0.21]), b = project(cam, [tb.x + 0.39, fy + 0.12, TOMB_Z + 0.21]);
+      const a = project(cam, [tb.x - 0.4, fy + 1.18, DOOR_Z]), b = project(cam, [tb.x + 0.4, fy + 0.1, DOOR_Z]);
       clip = <clipPath id="doorclip"><rect x={a.x} y={a.y} width={b.x - a.x} height={b.y - a.y + 400} /></clipPath>;
     }
     chars.push({id: 'risen', pos: rp, noShadow: !!clip, render: (p) => (
       <g opacity={o.risen!.o} clipPath={clip ? 'url(#doorclip)' : undefined}>
         {clip}
         <GlowBehind x={p.x} y={p.y} s={p.scale} id="rg" />
-        <CharacterRig look={CHRIST_RISEN} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm']]} pose="idle"
+        <CharacterRig look={CHRIST_RISEN} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm']]} pose="idle" handShape={{l: 'relaxed', r: 'relaxed'}}
           aim={[0, 0]} light={{color: '#FFE2A8', angle: 200, strength: 0.9}} formLight bounce="#E8D0A8" />
       </g>
     )});
   }
   const [sx, sy] = o.shake ?? [0, 0];
   return (
-    <Wrap t={t} seed={o.seed} grade={o.grade ?? 'trial'} light={cl}>
+    <Wrap t={t} seed={o.seed} grade={o.grade ?? 'trial'} light={cl} particles={o.preset === GLOOM ? null : 'dust'}>
       <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px) scale(${o.punch ?? 1})`, transformOrigin: '50% 45%'}}>
         <Over>
-          {o.preset === GLOOM ? <GloomSky t={t} /> : <PaintedSky preset={o.preset} t={t} horizon={1050} />}
-          {o.sun && <g style={{mixBlendMode: 'screen'}}><circle cx={o.sun.x} cy={o.sun.y} r={56} fill="#D8C8A8" opacity={0.3 * o.sun.o} style={{filter: 'blur(10px)'}} /><circle cx={o.sun.x} cy={o.sun.y} r={130} fill="#E8D0A0" opacity={0.12 * o.sun.o} /></g>}
+          {o.preset === GLOOM ? <DarkeningSky t={t} dim={0.3 + 0.35 * clamp(t / 15)} sunX={o.sun?.x ?? 840} sunY={o.sun?.y ?? 360} sunO={o.sun?.o ?? 0.7} horizon={o.horizon ?? 1150} />
+            : <PaintedSky preset={o.preset} t={t} horizon={1050} />}
+          {o.sun && o.preset !== GLOOM && <g style={{mixBlendMode: 'screen'}}><circle cx={o.sun.x} cy={o.sun.y} r={56} fill="#D8C8A8" opacity={0.3 * o.sun.o} style={{filter: 'blur(10px)'}} /><circle cx={o.sun.x} cy={o.sun.y} r={130} fill="#E8D0A0" opacity={0.12 * o.sun.o} /></g>}
           {o.under && o.under(cam)}
         </Over>
         <Stylized3DEnvironment t={t} camera={cam3} transparent light={PL.light}
-          set={<PaintedWorld preset={o.preset} t={t}><GolgothaSet t={t} roll={o.roll} glow={o.glow} v2={o.v2} /></PaintedWorld>} characters={chars} />
+          set={<PaintedWorld preset={o.preset} t={t}><GolgothaSet t={t} roll={o.roll} glow={o.glow} v2={o.v2 ?? true} /></PaintedWorld>} characters={chars} />
         <Over>
           <g style={{mixBlendMode: 'screen'}}>
             {(o.glow ?? []).map((gl, i) => {
@@ -232,7 +261,7 @@ export const GolView: React.FC<GolOpts> = (o) => {
               const tb = TOMBS[i], fy = golgothaH(tb.x, TOMB_Z + 0.6);
               const c = project(cam, [tb.x, fy + 0.55, TOMB_Z + 0.25]), top = project(cam, [tb.x, fy + 1.1, TOMB_Z + 0.25]);
               const r = Math.max(4, c.y - top.y);
-              return <ellipse key={i} cx={c.x} cy={c.y} rx={r * 0.9} ry={r * 1.15} fill="#FFD898" opacity={0.42 * gl} style={{filter: `blur(${r * 0.35}px)`}} />;
+              return <ellipse key={i} cx={c.x} cy={c.y + r * 0.25} rx={r * 0.55} ry={r * 0.6} fill="#FFD898" opacity={0.3 * gl} style={{filter: `blur(${r * 0.3}px)`}} />;
             })}
           </g>
         </Over>
@@ -262,7 +291,7 @@ const S1_KEYS: Cam3Key[] = [
 export const S1Picture: React.FC<{t: number}> = ({t}) => (
   <GolView t={t} keys={S1_KEYS} preset={GLOOM} seed="m1" punch={punchAt(t, 0, 0.12) * (1 + 0.05 * easeOut((t - 0.95) / 0.25))}
     sun={{x: 860, y: 420, o: 1 - 0.6 * ramp(t, 0.9, 0.2)}}
-    thief={{acting: [[-1, 'grief', 0.6], [0.9, 'awe', 0.7]], aim: [0.75, -0.55], turn: 0.5, pitch: lerp(0.15, -0.35, ramp(t, 0.85, 0.25)), viseme: thiefLip(t)}}
+    thief={{acting: [[-1, 'plea', 0.7], [0.85, 'plea', 1]], aim: [0.75, -0.55], turn: 0.5, pitch: lerp(0.15, -0.35, ramp(t, 0.85, 0.25)), viseme: thiefLip(t)}}
     christ={null} other={null}
     overlay={() => (
       <g>
@@ -283,7 +312,7 @@ const S2_KEYS: Cam3Key[] = [
 ];
 export const S2: React.FC<ShotProps> = ({t}) => (
   <GolView t={t} keys={S2_KEYS} preset={GLOOM} seed="m2" sun={{x: 820, y: 360, o: 0.9}} witnesses
-    thief={{acting: [[-1, 'grief', 0.6]], aim: [0.7, -0.5], turn: 0.4, pitch: -0.2}}
+    thief={{acting: [[-1, 'plea', 0.6]], aim: [0.7, -0.5], turn: 0.4, pitch: -0.2}}
     christ={{acting: [[-1, 'calm']], turn: -0.3, tilt: -8, aim: [-0.5, 0.2], pitch: 0.2, flip: true}}
     other={{acting: [[-1, 'contempt', 0.6]], turn: 0.5, aim: [0.6, 0], tilt: 6}}
     overlay={() => (<>
@@ -357,7 +386,8 @@ export const S6: React.FC<ShotProps> = ({t}) => (
 type ParOpts = {
   t: number; keys: Cam3Key[]; seed: string; gate: number;
   thief?: {pos: V3; acting: React.ComponentProps<typeof CharacterRig>['acting']; aim?: [number, number]; turn?: number; pitch?: number; back?: boolean; walk?: boolean; eyesClosed?: number; flip?: boolean} | null;
-  christ?: {pos: V3; pose?: 'idle' | 'welcome'; turn?: number; aim?: [number, number]; flip?: boolean} | null;
+  christ?: {pos: V3; pose?: 'idle' | 'welcome'; turn?: number; aim?: [number, number]; flip?: boolean;
+    hands?: {l: [number, number]; r: [number, number]}; handShape?: React.ComponentProps<typeof CharacterRig>['handShape']} | null;
   beam?: number; overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode; punch?: number;
 };
 const ParView: React.FC<ParOpts> = (o) => {
@@ -373,7 +403,7 @@ const ParView: React.FC<ParOpts> = (o) => {
       <g>
         <GlowBehind x={p.x} y={p.y} s={p.scale} id="pg" />
         <CharacterRig look={CHRIST} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm'], [T.with2, 'serene']]}
-          pose={c.pose ?? 'idle'} turn={c.turn} aim={c.aim} flip={c.flip} light={cl} formLight bounce="#C8D8A0" />
+          pose={c.pose ?? 'idle'} turn={c.turn} aim={c.aim} flip={c.flip} hands={c.hands} handShape={c.handShape ?? {l: 'relaxed', r: 'relaxed'}} light={cl} formLight bounce="#C8D8A0" />
       </g>
     )});
   }
@@ -382,7 +412,7 @@ const ParView: React.FC<ParOpts> = (o) => {
     chars.push({id: 'thief', pos: h.pos, render: (p) => (
       <CharacterRig look={THIEF_WHITE} x={p.x} y={p.y} scale={p.scale} t={t} seed={71} acting={h.acting} aim={h.aim} turn={h.turn}
         pitch={h.pitch} back={h.back} flip={h.flip} eyesClosed={h.eyesClosed} pose={h.walk ? 'walk' : 'staff'} hold={h.walk ? undefined : {r: <CrossHeld />}}
-        hands={h.walk ? undefined : {l: [-104, -218], r: [172, -308]}} handShape={h.walk ? undefined : {l: 'relaxed', r: 'grip'}}
+        hands={h.walk ? undefined : {l: [-104, -218], r: [172, -308]}} handShape={h.walk ? {l: 'relaxed', r: 'relaxed'} : {l: 'relaxed', r: 'grip'}}
         light={cl} formLight bounce="#C8D8A0" />
     )});
   }
@@ -485,12 +515,21 @@ export const S9: React.FC<ShotProps> = ({t}) => {
 };
 
 /* ======================= S10 (21.70 → 25.40): the gate opens; he walks through to Christ ======================= */
+/** v3 (owner 2026-12-10: "fix Jesus's hands at the gate … what is he doing?"): He RECEIVES the man — the arm toward him (screen
+    right) rises from rest to an open palm-up hand held low and forward ("come"), the other arm stays relaxed at His side, the
+    elbow down (ikLimited-safe: abduction ≈ 30°). Eased in over 0.8 s with a small overshoot, keyed to the man's approach. */
+const gateHands = (t: number): {l: [number, number]; r: [number, number]} => {
+  const u = clamp((t - (T.moment2 + 0.9)) / 0.8), k = u < 1 ? 1 - Math.pow(1 - u, 3) * Math.cos(u * 2.2) : 1;
+  const ex = Math.min(1.06, k);
+  return {l: [-102, -220], r: [lerp(104, 182, ex), lerp(-218, -332, ex)]};
+};
 const walkZ = (t: number) => lerp(0.4, -5.9, smooth((t - (T.moment2 + 0.3)) / 2.6));
 export const S10: React.FC<ShotProps> = ({t}) => (
   <ParView t={t} seed="m10" gate={ramp(t, T.moment2 - 0.1, 0.9)}
     keys={[{t: 21.7, pos: [1.0, 2.1, 4.6], target: [-0.1, 1.2, -4], fov: 46}, {t: 25.5, pos: [0.8, 2.6, 3.4], target: [-0.2, 1.0, -5.5], fov: 44}]}
     thief={{pos: [0.45, paradiseH(0.45, walkZ(t)), walkZ(t)], acting: [[-1, 'awe', 0.8]], back: true, walk: t > T.moment2 + 0.3 && t < T.moment2 + 2.9}}
-    christ={{pos: [-0.45, paradiseH(-0.45, PARADISE.christ[2]), PARADISE.christ[2]], pose: t > T.with2 - 0.4 ? 'welcome' : 'idle'}} />
+    christ={{pos: [-0.45, paradiseH(-0.45, PARADISE.christ[2]), PARADISE.christ[2]], pose: 'idle', turn: 0.15, aim: [0.3, 0.15],
+      hands: gateHands(t), handShape: {l: 'relaxed', r: t > T.moment2 + 1.2 ? 'palmUp' : 'relaxed'}}} />
 );
 
 /* ======================= S11 (25.40 → 28.12): "But the thief's body stayed on that cross" ======================= */

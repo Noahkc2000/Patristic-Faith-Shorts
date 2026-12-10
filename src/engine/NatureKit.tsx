@@ -475,3 +475,126 @@ export const FarRange: React.FC<{z: number; x0?: number; x1?: number; base?: num
   }, [z, x0, x1, base, amp, seed, color, haze, hazeK, flatTop]);
   return <mesh geometry={geo}><meshBasicMaterial vertexColors fog={false} /></mesh>;
 };
+
+/* ================= MOUNTAIN RANGE (a real 3D massif, never a pyramid) ================= */
+/** A distant mountain massif as a gridded, displaced 3D mesh: several peaks of different heights from domain-warped ridged
+    noise (sharp ridgelines, valleys between them, spurs running down to the foot), shaded by the real light and coloured by
+    height and slope (green/olive foot → rock faces → pale tops). Fog colours it by distance, so 2–3 ranges at different
+    depths give aerial perspective. Rules it follows (skill scene-detail §3): uneven peak heights, one dominant peak off-centre,
+    no straight slopes, no symmetric cones, a wide foot that melts into the plain. */
+export const MountainRange: React.FC<{z: number; x0?: number; x1?: number; depth?: number; base?: number; amp?: number; seed?: number;
+  low?: string; mid?: string; high?: string; peakX?: number; res?: number}> = ({z, x0 = -70, x1 = 70, depth = 30, base = -0.5, amp = 14, seed = 1,
+  low = '#6F8A55', mid = '#8C8670', high = '#C9C2B0', peakX, res = 1.0}) => {
+  const geo = useMemo(() => {
+    const W = x1 - x0, nx = Math.max(8, Math.round(W / res)), nz = Math.max(4, Math.round(depth / res));
+    const g = new THREE.PlaneGeometry(W, depth, nx, nz);
+    g.rotateX(-Math.PI / 2);
+    g.translate((x0 + x1) / 2, 0, z);
+    const p = g.attributes.position;
+    const px = peakX ?? x0 + W * (0.3 + 0.4 * hash(seed, 3, 11));
+    const hAt = (x: number, zz: number) => {
+      const u = (zz - (z - depth / 2)) / depth;                                 // 0 at the back edge, 1 at the front edge
+      const wx = x + (fbm(x * 0.03, zz * 0.03, seed + 1, 3) - 0.5) * 18;
+      const wz = zz + (fbm(x * 0.03 + 9, zz * 0.03, seed + 2, 3) - 0.5) * 10;
+      const r = ridged(wx * 0.035, wz * 0.05, seed, 5);                           // sharp ridges + valleys
+      const big = 0.55 + 0.45 * fbm(x * 0.012, 3.3, seed + 4, 2);                // the massif rises and falls along its length
+      const dom = Math.exp(-((x - px) ** 2) / (W * W * 0.012));                   // one dominant peak, off-centre
+      const prof = Math.sin(Math.PI * clamp01(u * 1.15)) ** 0.8;                  // a ridge line through the middle, wide foot
+      const edge = sstep(0, 0.12, (x - x0) / W) * sstep(0, 0.12, (x1 - x) / W);
+      return base + amp * prof * edge * (0.25 + 0.75 * r * r) * (0.55 * big + 0.6 * dom + 0.15);
+    };
+    for (let i = 0; i < p.count; i++) p.setY(i, hAt(p.getX(i), p.getZ(i)));
+    g.computeVertexNormals();
+    const n = g.attributes.normal, cL = C(low), cM = C(mid), cH = C(high);
+    setColors(g, (i, x, y, zz) => {
+      const slope = 1 - n.getY(i), hk = clamp01((y - base) / amp);
+      let c = mix(cL, cM, sstep(0.18, 0.5, hk + (fbm(x * 0.2, zz * 0.2, seed + 7, 3) - 0.5) * 0.25));
+      c = mix(c, cM, sstep(0.25, 0.55, slope) * 0.8);                             // steep faces = bare rock
+      c = mix(c, cH, sstep(0.6, 0.9, hk) * (1 - sstep(0.5, 0.8, slope) * 0.5));
+      return mix(c, mix(c, C('#000000'), 0.25), sstep(0.62, 0.72, fbm(x * 0.5, zz * 0.5, seed + 9, 2)) * 0.4);
+    });
+    g.deleteAttribute('uv');
+    return g;
+  }, [z, x0, x1, depth, base, amp, seed, low, mid, high, peakX, res]);
+  return <mesh geometry={geo} receiveShadow><meshStandardMaterial {...ORGANIC} /></mesh>;
+};
+
+/* ================= DATE PALM (Phoenix dactylifera) ================= */
+/** A date palm: a slender, slightly curved trunk covered in the diamond pattern of old leaf bases, a crown of 16–20 long
+    arching pinnate fronds (each a rachis with leaflets in a V), a few dead hanging fronds and date clusters under the crown.
+    Fronds sway base-to-tip. Grows by springs, streams and in Jericho/Jordan — the classic "garden" tree of the Holy Land. */
+export const DatePalm: React.FC<{pos: V3; s?: number; seed: number; t: number; h?: number; lean?: number}> = ({pos, s = 1, seed, t, h = 5.2, lean = 0.25}) => {
+  const parts = useMemo(() => {
+    const dir = hash(seed, 1, 5) * Math.PI * 2;
+    const top = new THREE.Vector3(Math.cos(dir) * lean * h * 0.25, h, Math.sin(dir) * lean * h * 0.25);
+    const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 0, 0), new THREE.Vector3(top.x * 0.2, h * 0.35, top.z * 0.2),
+      new THREE.Vector3(top.x * 0.65, h * 0.72, top.z * 0.65), top]);
+    const trunk = taperTube(curve, (u, a) => (0.2 - 0.06 * u) * (1 + 0.09 * Math.abs(Math.sin(u * 60 + Math.sin(a * 2) * 0.6))) + (u < 0.05 ? (0.05 - u) * 2.2 : 0), 40, 10);
+    const bk = C('#7A6046'), bl = C('#A88A64');
+    setColors(trunk, (_, x, y, zz) => mix(bk, bl, 0.35 + 0.5 * Math.abs(Math.sin(y * 9.5 + Math.atan2(zz, x) * 2))));
+    // fronds: rachis ribbon + leaflets (V-shaped) along it; built pointing +x, then rotated around the crown
+    const fronds: THREE.BufferGeometry[] = [];
+    const g0 = C('#3E5A2C'), g1 = C('#6E8A48'), g2 = C('#9AAE6A'), dead = C('#9C8058');
+    const N = 18;
+    for (let k = 0; k < N + 3; k++) {
+      const isDead = k >= N;
+      const az = (k / N) * Math.PI * 2 + hash(seed, k, 9) * 0.4;
+      const up = isDead ? -1.25 : (k % 3 === 0 ? 0.65 : k % 3 === 1 ? 0.15 : -0.3) + hash(seed, k, 4) * 0.25;   // tiers: up, out, drooping
+      const L = (isDead ? 1.6 : 2.6) + hash(seed, k, 6) * 0.5;
+      const pos2: number[] = [], col: number[] = [];
+      const tri = (a: THREE.Vector3, b: THREE.Vector3, c: THREE.Vector3, cc: THREE.Color) => { pos2.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z); for (let q = 0; q < 3; q++) col.push(cc.r, cc.g, cc.b); };
+      const seg = 14;
+      const pt = (u: number) => {                                                // the rachis arcs up then droops
+        const x = u * L, y = Math.sin(up) * u * L * 0.9 - 1.1 * u * u * L * 0.45;
+        return new THREE.Vector3(x * Math.cos(up * 0.6), y, 0);
+      };
+      for (let i = 0; i < seg; i++) {
+        const u0 = i / seg, u1 = (i + 1) / seg, A = pt(u0), B = pt(u1);
+        const w = 0.035 * (1 - u0 * 0.8);
+        tri(new THREE.Vector3(A.x, A.y + w, 0), new THREE.Vector3(B.x, B.y + w * 0.8, 0), new THREE.Vector3(A.x, A.y - w, 0), isDead ? dead : g0);
+        tri(new THREE.Vector3(A.x, A.y - w, 0), new THREE.Vector3(B.x, B.y + w * 0.8, 0), new THREE.Vector3(B.x, B.y - w * 0.8, 0), isDead ? dead : g0);
+        if (u0 < 0.12) continue;                                                  // bare petiole at the base
+        const ll = (0.5 + 0.4 * Math.sin(Math.PI * u0)) * (isDead ? 0.6 : 1);    // leaflets longest mid-frond
+        for (const sd of [-1, 1]) {
+          const tipP = new THREE.Vector3(A.x + ll * 0.45, A.y + ll * (isDead ? -0.5 : 0.18) * 1, sd * ll * 0.85);
+          const cc = isDead ? dead : mix(g1, g2, hash(seed * 7 + k, i, sd + 3) * 0.6 + u0 * 0.3);
+          tri(A, new THREE.Vector3(A.x + 0.09, A.y, sd * 0.03), tipP, cc);
+        }
+      }
+      const fg = new THREE.BufferGeometry();
+      fg.setAttribute('position', new THREE.Float32BufferAttribute(pos2, 3));
+      fg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+      fg.computeVertexNormals();
+      // sky-facing normals so leaflets shade softly (no black back faces)
+      const nn = fg.attributes.normal;
+      for (let i = 0; i < nn.count; i++) nn.setXYZ(i, 0.15, 0.95, 0.15);
+      fg.rotateY(az);
+      fg.translate(top.x, top.y - 0.05, top.z);
+      fronds.push(twoSided(fg));
+    }
+    // date clusters (orange-brown) hanging under the crown
+    const dates: THREE.BufferGeometry[] = [];
+    for (let k = 0; k < 3; k++) {
+      const a = (k / 3) * Math.PI * 2 + 0.6;
+      const b = new THREE.IcosahedronGeometry(0.2, 1);
+      b.scale(0.8, 1.2, 0.8);
+      b.translate(top.x + Math.cos(a) * 0.32, top.y - 0.4, top.z + Math.sin(a) * 0.32);
+      setColors(b, (i) => (i % 3 ? C('#B8642A') : C('#8A4A22')));
+      dates.push(b);
+    }
+    return {trunk, crown: merge(fronds), dates: merge(dates), top};
+  }, [seed, h, lean]);
+  const sway = Math.sin(t * 0.9 + seed) * 0.035 + Math.sin(t * 2.1 + seed * 2) * 0.012;
+  return (
+    <group position={pos} scale={s}>
+      <mesh geometry={parts.trunk} castShadow receiveShadow><meshStandardMaterial {...ORGANIC} /></mesh>
+      <mesh geometry={parts.trunk} material={hullMat('#3A2C20')} scale={[1.04, 1.0, 1.04]} />
+      <group position={[parts.top.x, parts.top.y, parts.top.z]} rotation={[sway, 0, sway * 0.7]}>
+        <group position={[-parts.top.x, -parts.top.y, -parts.top.z]}>
+          <mesh geometry={parts.crown} castShadow><meshStandardMaterial {...ORGANIC} side={THREE.FrontSide} /></mesh>
+          <mesh geometry={parts.dates} castShadow><meshStandardMaterial {...ORGANIC} /></mesh>
+        </group>
+      </group>
+    </group>
+  );
+};

@@ -37,7 +37,10 @@ export const ANTICIPATION_FRAMES = 4;
 export type Emotion =
   | 'neutral' | 'calm'
   | 'awe' | 'conviction' | 'shock' | 'skepticism' | 'grief' | 'righteousAnger'
-  | 'fear' | 'joy' | 'confusion' | 'exhaustion' | 'humility' | 'contempt';
+  | 'fear' | 'joy' | 'confusion' | 'exhaustion' | 'humility' | 'contempt'
+  /** added 2026-12-10 (moment v3): an EARNEST PLEA — hope and need together (the thief's "Jesus, remember me"): inner brows
+   *  raised, eyes wide open (NO tears), head lifted toward the one asked, slight forward lean, lips parted */
+  | 'plea';
 
 export type ActingState = {
   face: FaceParams;
@@ -119,6 +122,10 @@ export const ACTING_PRESETS: Record<Emotion, ActingState> = {
   // 12 CONTEMPT / ARROGANCE — a corrupt governor, a proud heresiarch: chin up, half-lidded stare DOWN, asymmetric smirk/sneer
   contempt: S(face([-6, -9, -8], [6, 2, -3], [0.5, 2, 0], 14, [17, 4, 0, 12]),
     {head: {pitch: -0.32, tilt: -4, recoil: 4}, gaze: {y: 0.55, x: 0.25}, fx: {nostril: 0.3}}),
+  // 13 EARNEST PLEA (2026-12-10) — asking for mercy with hope: inner brows up (not the full grief triangle), wide open eyes,
+  //   head lifted toward the one asked, small forward lean, lips parted to speak; no tears (the request is hope, not weeping)
+  plea: S(face([-17, -7, -6], [-17, -7, -6], [0.04, 0, 0.04], 14, [15, -3, 6, 0]),
+    {head: {pitch: -0.28, tilt: 3}, gaze: {x: 0.35, y: -0.55}, body: {lean: 4, rise: 3, breathRate: 0.34, breathDepth: 0.55}, fx: {furrow: 0.25}}),
 };
 
 /** REVERENCE GUARD: what holy figures (Christ, the Theotokos, saints, angels) do instead. Inner brows never below level. */

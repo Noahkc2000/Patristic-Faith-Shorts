@@ -5,6 +5,10 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 
 # ★ CONFLICTS RESOLVED (2026-12-09): `docs/RULES_CURRENT.md` lists, topic by topic, which rule WINS where this file still holds
 #   older contradicting rules (captions, music, SFX, transitions, endings, proportions, samples, grain, safe zones…). Check it first.
+# ★★ SCENE DETAIL — "CLEAN, ACCURATE, WITH SOME TEXTURE" (owner 2026-12-10, both channels): load `.claude/skills/scene-detail/SKILL.md`
+#   before building/fixing ANY set, landscape, sky, tree, tomb or city: research the place + hour first, silhouette → big–medium–small,
+#   mountains never pyramids (`MountainRange`), trees per place (olive/cypress/palm/fig/almond), skies with cloud form, fill empty
+#   space only with what belongs, nothing blocks the action, one rope lashing per wrist on crucifixion scenes.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
@@ -743,6 +747,7 @@ Add a new line each time I correct something, with the date:
   a bloom washing out the reveal) and PROPORTIONS (props sized to the oversized heads — the quill was 1.2 m). New: the frame-critic
   skill + `tools/qa_frames.py` (run on every draft), NatureKit v2 (opt-in), `face.hollowSoft` (soft cheek shade instead of a
   scar-like line), `QuillHeld s` (true size ≈ 0.27), docs/RULES_CURRENT.md. Report: docs/assessment/2026-12-09_ASSESSMENT.md.
+* [2026-12-10] MOMENT v3 REVIEW (owner: "make the area, sky around Jesus … more detailed", "fix the tears", "show their wrist tied with a rope to represent the nails", "ropes are one on each arm", "make the mountain less like a triangle", "better animated trees", "fix Jesus's hands at the gate", "make the tomb actually look like the tomb … in the mountain, no walls", "clean and accurate with some texture"): (1) the crucifixion sky = MIDDAY going dark (Luke 23:44–45), storm-cloud rows with form, no stars/moon/halo-sun, no dust particles over it; (2) the thief's request is an earnest `plea` (no tears); (3) ONE rope lashing per wrist on all three crosses (replacement for nails, historically supported); (4) mountains = `MountainRange`, never low-poly cones; (5) trees = CanopyTree mix + DatePalm by water, never in front of doors/faces; (6) Christ at the gate RECEIVES the man (one palm-up hand rising toward him, the other relaxed), never stiff spread arms or fists; (7) tombs cut into a rock hillside with a hewn facade, a low dark doorway and the stone in a cut slot — no built walls; (8) Jerusalem from Golgotha: Herod's towers, palace, Gennath gate, varied houses, the Temple, the Mount of Olives; an olive grove and field walls between. New skill: `.claude/skills/scene-detail/`.
 * [YYYY-MM-DD] [the rule]
 
 
