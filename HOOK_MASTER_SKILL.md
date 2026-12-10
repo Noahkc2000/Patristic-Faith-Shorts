@@ -73,5 +73,6 @@ When generating Remotion TSX animation code for the opening 90 frames (3 seconds
   bright subject with open eyes, peak emotion already happening), the WHOLE hook sits on screen from frame 0 as one headline
   block (`src/engine/HookHeadline.tsx`, words light up as spoken, word captions off until the cut), eye contact or an
   action-lock by frame 3–6, the camera pushes IN from frame 0, and the key word of line 1 is heard by ~1.0–1.2 s. The audit
-  adds two lines: "Frame-0 thumbnail test: pass/fail" and "Key word heard at: x.x s". Check: `tools/qa_first2s.py`.
+  adds three lines: "Frame-0 thumbnail test: pass/fail", "Key word heard at: x.x s" and "Topic clear on mute from frame 0:
+  yes/no" (swipe-stopper references/AUDIENCE_FIT.md). Check: `tools/qa_first2s.py`.
   Full lists: `.claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md`.

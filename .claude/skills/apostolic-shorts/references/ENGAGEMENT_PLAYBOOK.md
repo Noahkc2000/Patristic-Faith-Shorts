@@ -11,7 +11,8 @@ commanded to do every video the same way"). Choose the hooks, structures and vis
 between videos (see `docs/engagement_log.md`), and explain each choice. The examples below are examples, not a formula.
 The owner can run the whole process with the `/engage <idea>` command.** Read this whole file at the start of every new video,
 together with SKILL.md, LESSONS.md and CLAUDE.md. Where this file and CLAUDE.md disagree, the newest dated CLAUDE.md rule
-wins (reverence, no music, no crossfades, samples first, etc. still apply).
+wins (reverence, the STORY SCORE + SoundEngine, no crossfades, etc. still apply; samples are waived since 2026-12-05 unless
+the owner asks — see docs/RULES_CURRENT.md).
 
 The owner is a beginner. When you show him the plan, explain the engagement choices in plain words ("this line makes people
 wait for the answer").
@@ -252,4 +253,4 @@ drop was · what was on screen at that second · what to try next time. Compare 
 3. The script (real spellings) + the ElevenLabs version (respellings, years as words, "…" pauses) + word count/length.
 4. The scorecard (§2.5).
 5. Title + thumbnail idea pair, keywords, hashtags, pinned comment.
-6. After approval and the voiceover: the shot list with the retention audit table (§4), then samples first (CLAUDE.md).
+6. After approval and the voiceover: the shot list with the retention audit table (§4), then build with full self-QA (samples waived 2026-12-05 unless the owner asks).

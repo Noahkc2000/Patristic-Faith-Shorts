@@ -23,12 +23,14 @@ This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where 
 | 1.0–2.0 s | 30–60 | Line 1 finishes (≤ 8 words, hard max 11). The headline is fully lit. The viewer can now state the question. |
 | **2.0–2.8 s** | 60–84 | **Cut / whip to a new angle** that ESCALATES (line 2 widens the gap). The headline hands off to normal captions (62–72 % band). |
 
-## 2. The frame-0 thumbnail test (all must pass — check the still at full size AND at 180 px wide)
+## 2. The frame-0 thumbnail test (all 11 must pass — check the still at full size AND at 180 px wide)
 1. **One subject, close.** A face filling ≥ ~30 % of the frame width, or one object/hand-action filling ≥ 30–60 % of the frame
    (Google's "tight framing": subject ≥ 60 % of a 9:16 frame). Max 2 faces. No wides, no crowds, no establishing views.
 2. **Eyes.** Open and either looking INTO the lens (direct gaze) or locked hard on the action/object we must look at. Never
    closed, never staring blankly past camera, never a back view.
-3. **A readable emotion or action already happening** — the peak of the line, not the calm before it. (Holy figures: the
+3. **A readable emotion or action already happening** — the peak of the line, not the calm before it. Clear and GENUINE
+   beats extreme: among top-performing thumbnails faces were the most common feature, but exaggerated expressions were
+   rare (vidIQ 2026, ~5 %). That fits the reverence guard: earnest, readable, never cartoon shock. (Holy figures: the
    reverence guard picks the emotion — awe, sorrow, holy zeal, compassion, earnest prayer with eyes open; strong pose already
    in motion; no cartoon shock, no tears.)
 4. **Light and value:** mean brightness ≥ 75/255; the subject is the brightest, most contrasted thing (p95−p5 ≥ 150); a
@@ -42,8 +44,13 @@ This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where 
 8. **Something surprising** — one detail that breaks expectation (the sword mid-swing, the ear, the tree already withering,
    the sky already splitting, the stone already rolling). Ask: "would a stranger stop on this frame with the sound off?"
 9. **Cinematic, not storybook-default:** a real camera angle chosen by meaning (low for power, high for smallness, Dutch for
-   chaos, OTS for confrontation, ECU for emotion), not eye-level-frontal-centred. A slight three-quarter turn reads as a
-   moment caught; frontal-centred reads as a portrait (and, in our style, as a kids' Bible cartoon).
+   chaos, OTS for confrontation, ECU for emotion), not flat eye-level-frontal. A slight three-quarter turn reads as a moment
+   caught; flat frontal and posed reads as a portrait (and, in our style, as a kids' Bible cartoon). **Centring is fine:**
+   in eye-tracking of vertical video, a main subject kept near the centre held attention better than one that moved around
+   (RealEye 2025, n = 40). Keep the subject near the middle (x 35–60 %). Get the variety from the ANGLE, the LIGHT and the
+   EMOTION, not from pushing the face to an edge.
+11. **Silhouette test:** fill the subject black. The pose must still read (a hand reaching, a head turned, a sword raised).
+    Arms clamped to the body read as a blob.
 10. **Different from the last 2 videos' frame 0** (framing, dominant colour, first sound) — swipe-stopper §3.
 
 ## 3. The HEADLINE (new standard layer, `src/engine/HookHeadline.tsx`)
@@ -52,6 +59,8 @@ This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where 
 - **Karaoke-lit:** every word is visible from frame 0 (white); each turns caption-yellow as it is spoken (text = voice, the
   ABCD "supers match audio" rule). The key word is bigger.
 - Normal word-by-word captions are OFF while the headline is up (one text system — two text blocks compete).
+- Place it next to the face, not far from it. In eye-tracking of short ads, on-screen text was more often the FIRST thing
+  people looked at than faces (Giuzio 2025, n = 20), so the eye should travel headline → face, a short hop.
 - It holds until the 2.0–2.8 s cut, then hands off to the standing caption band (62–72 %).
 - Wording: the headline may be a tighter version of line 1 if line 1 is long ("THE MAN WHO RAISED JESUS NEVER SPEAKS" → fine,
   7 words; "YOU'VE PROBABLY HEARD CONSTANTINE PICKED THE BOOKS OF THE BIBLE" → "CONSTANTINE PICKED THE BIBLE?"). Honest — it
@@ -102,7 +111,15 @@ This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where 
 - **direct-you / pov:** eye contact on frame 0 — this family gets the gaze effect for free.
 - **big-number / time-stamp:** the number/stamp is the headline over a close, lit subject — never over a wide.
 
+## 7b. Judge the right number (YouTube Help, 2026-12-10)
+"Stayed to watch" only measures the first seconds. Average % viewed and view duration are computed ONLY from people who
+stayed, so a better hook can make average % viewed dip a little (more borderline viewers stay). Judge the opening by
+Stayed %, the body by average % viewed, and a whole video by engaged views — never by the public view count (it now counts
+from the first frame, swipes included). Jenny Hoyos's formula fits our structure: SHOCK (frame 0) → INTRIGUE (lines 1–2,
+the gap) → SATISFY (the payoff).
+
 ## 8. Checklist before any render of frames 0–90 (print it with the [3-SECOND HOOK AUDIT])
+☐ the topic is clear on mute from frame 0 (figure/object + a familiar name) — `AUDIENCE_FIT.md` §3
 ☐ frame 0 passes the 10-point thumbnail test (§2) at full size and at 180 px wide
 ☐ headline on frame 0, 3–7 words, karaoke-lit, captions off until the cut
 ☐ eyes open + eye contact/action-lock by frame 3; camera pushing in on frame 0

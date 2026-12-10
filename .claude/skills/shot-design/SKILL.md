@@ -138,6 +138,10 @@ Rules:
 - Motion on frame 0 and a visible change by 1.0 s (punch, actor beat, light break), with the first cut by 2.0–2.8 s
   (swipe-stopper contract; HOOK_MASTER audit).
 - Caption at 38–45 % in the hook (HOOK_MASTER), so the face must sit above or below it.
+- **2026-12-10:** the hook text is now a `<HookHeadline>` (the whole line 1 on frame 0), placed right next to the face. The
+  face is CLOSE (≥ 30 % of the frame width), eyes open and turning into the lens by frame 3–6, the camera pushes IN, and the
+  subject stays near the centre (x 35–60 %): the variety comes from the angle, the light and the emotion. The full 11-point
+  test is in `.claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md` §2; measure with `tools/qa_first2s.py`.
 
 ## 8. The per-video coverage budget (a 30–55 s Short)
 ☐ ≥ 1 establishing in depth with a reveal move · ☐ every conversation: two-shot + OTS both ways · ☐ ≥ 2 inserts (hands, ropes,

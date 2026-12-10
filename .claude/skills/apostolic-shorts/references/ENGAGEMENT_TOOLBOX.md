@@ -8,7 +8,8 @@ use different hooks, structures and signature devices. Explain each choice in on
 smashed altar because the line promises destruction and frame 1 must show it").
 
 House rules still win over anything here: reverence for holy figures, honest hooks only (the video must pay off every
-promise), no music by default, no crossfades except dream/memory, no graphic violence, samples first (CLAUDE.md).
+promise), the quiet STORY SCORE (no other music), no crossfades except dream/memory, no graphic violence (CLAUDE.md;
+current winners in docs/RULES_CURRENT.md).
 
 ---------------------------------------------------------------------------------------------------------------------------
 ## 0. How to use this file
@@ -139,14 +140,16 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
 ## 3. VISUAL MENU
 
 ### 3A. First frame and hook visuals
+- **Start here (2026-12-10):** the first-second execution rules — frame 0 = thumbnail test, the HookHeadline, eye contact,
+  push-in, key word by ~1 s — are in `.claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md`. The items below are options.
 - **Frame 1 = the line's promise, already moving** [D] (L9). If the line says "looted", frame 1 is fire on a cross shield.
 - **Start mid-motion** [R] (L3): the first frame contains an object STARTING to move (a door slamming, a coin falling, a
   wave cresting), plus a sound on frame 1.
 - **Extreme close-up opener** [C]: an ECU of a meaningful detail (an eye, a seal, a letter), pulling back on the twist.
 - **Face-to-camera opener** [R] (L5): the narrator monk or the hero looks straight at the viewer on the first word.
 - **Hook cut speed** [C]: 0.8–1.5 s shots for the first 3–5 s, then settle.
-- **Consistent channel signal** [D]: a recognisable look in frame 1 (our lamp-lit palette, the gold three-bar cross mark
-  in thumbnails) helps returning viewers recognise the channel — but vary the composition.
+- **Consistent channel signal** [D]: a recognisable look in frame 1 (our lamp-lit palette and caption style — no cross mark
+  on thumbnails since 2026-12-05) helps returning viewers recognise the channel — but vary the composition.
 
 ### 3B. Rhythm and pacing
 - **Fluctuating shot lengths** [R] (Cutting): mix long and short shots in an irregular pattern (e.g. 2.4 s, 1.1 s, 0.9 s,
@@ -253,6 +256,11 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
   **shatter** (sparingly), **iris** (rarely) [C].
 
 ### 3M. Captions and on-screen text
+- **The hook is a HEADLINE, not captions (2026-12-10):** frames 0 → the 2–2.8 s cut show the whole line 1 as one block
+  (`<HookHeadline>`); word captions start after the cut.
+- **Quiz / Poll sticker (YouTube, 2026)** [Y]: added in the YouTube app at upload (not in the render). A Quiz sticker
+  ("Which of these is the myth?") fits myth-smash and wrong-answer videos; keep it off the faces, and never let it give
+  the answer before the payoff.
 - Jonah v5 style (CLAUDE.md). 2–4 emphasis words, chosen for surprise/stakes. Names and numbers highlighted.
 - Captions help silent viewers, but they compete with the picture [R] — keep them short (≤ 3 words), never on faces,
   never on top of the focal point.

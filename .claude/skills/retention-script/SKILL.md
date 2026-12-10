@@ -35,6 +35,7 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 | 0–3 s | Hook stack: the picture, line 1 (≤ 8 words) and the on-screen text say one tension (swipe-stopper family) | 1 in 3 decide in the first second |
 | 3–8 s | Line 2 WIDENS the gap; never answer the hook | canon answered at 3.9 s → −30 points 4–8 s |
 | 4–20 s | Only action + a new visible fact every ~2 s; no context, maps, dates, document close-ups | the decision zone (prayer/canon curves) |
+| ~12–18 s | (40–55 s videos) a SMALL second hook: a new concrete fact/picture that widens the gap again — the first wave of doubt arrives here (FIRST_2_SECONDS_RESEARCH E8) | vendor curves: ~60 % left at 15 s |
 | 35–60 % | RE-HOOK: a new fact or question that reframes ("Three times, Matthew writes the same words") | the sag |
 | 60–75 % | The ANSWER, in one plain line the viewer half-guessed | "I got it" moment |
 | 75–95 % | SECOND TURN: a bigger reveal opened by the answer ("But the Bible does give him one word.") | viewers learn the end isn't where it seems |

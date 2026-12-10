@@ -43,7 +43,9 @@ The [3-SECOND HOOK AUDIT] (HOOK_MASTER) now also names the **opener family** and
 | 12 | **Eye contact or an action-lock by frame 3–6, and the camera pushes IN from frame 0** (looming), never pulls back. | Sudden eye contact and looming motion are the two strongest attention grabbers measured. |
 | 13 | **The KEY word of line 1 is heard by ~1.0–1.2 s** — front-load it ("Joseph never says a word." not "The man who raised Jesus never speaks."). | The decision is made before a late key word arrives. |
 
-Full ADD / AVOID lists for 0–2 s, frame by frame: **`references/FIRST_2_SECONDS.md`**. Evidence: `docs/research/FIRST_2_SECONDS_RESEARCH.md`.
+Full ADD / AVOID lists for 0–2 s, frame by frame: **`references/FIRST_2_SECONDS.md`**. The topic must also read on mute from
+frame 0 so the feed tests the video on the right people: **`references/AUDIENCE_FIT.md`** (familiar name/figure on frame 0, plain
+words, one channel lane, judge after ≥ 1,000 "Shown in feed"). Evidence: `docs/research/FIRST_2_SECONDS_RESEARCH.md`.
 Measure every draft: `python3 tools/qa_first2s.py draft.mp4 --words <words.json> --hook "<headline>"` (also run by `qa_all.py`).
 
 ---
