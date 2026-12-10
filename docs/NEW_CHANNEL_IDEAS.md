@@ -218,3 +218,45 @@ Start **#1 "How They Built It"**, and use **#5** as its long-video format later.
 
 Before committing, the owner should decide how many videos per week three channels can realistically get without quality dropping.
 Fewer, excellent videos beat many average ones.
+
+---
+
+## Owner decision 2026-12-10: replace Stickman → "history jobs" channel (2 channels total)
+
+The owner will replace the Stickman channel with a channel about what ancient and historical JOBS were like. This joins ideas #1 and #2:
+the builders in "How They Built It" are themselves ancient jobs. Nothing Stickman gets deleted; it is paused, and its engine is reused.
+
+**Recommended tone: humor first, with one "then vs now" moment per video.**
+
+- **The engine is humor taken from true facts.** Deadpan narration over a loud, funny picture. This is the Stickman storyteller's
+  "Calm Voice, Loud Picture", which carries over well.
+- **"Then vs now" is a device, not the whole format.** A whole video of comparison turns into a list or a lecture.
+  - Use ONE sharp split-screen per video, for example: a modern laundry worker with a machine | a Roman fuller stomping wool in urine.
+  - It also makes a strong opener (the "split contradiction" opener family).
+- **The viewer is the worker ("you").** That gives the video stakes: will you survive the day, and what are you paid?
+
+**Guardrails:**
+
+- Laugh WITH the workers, never at them.
+- Many ancient jobs were done by enslaved people. Say so honestly, and never make that part a joke.
+- No gore. Keep it cartoon.
+- Don't convert wages to dollars, because those conversions are unreliable. Use "a day's pay bought N loaves / N days of rent" instead.
+
+**Research method:**
+
+1. **Demand.**
+   - Check YouTube search suggestions and Google Trends.
+   - Find "outlier" videos (views far above their channel's average) on day-in-the-life, worst-jobs and would-you-survive history channels.
+   - Score each job: curiosity, visual comedy, a safe picture, enough facts.
+2. **Format breakdown.** Study 10 top videos the way the Stickman BREAKDOWN did: hook, beat length, where the jokes land,
+   where retention drops.
+3. **Facts per episode.** Build a "Receipts" sheet: 5–7 checkable facts, each with its source and a confidence level. Sources, in order:
+   - primary texts (Vegetius, Pliny, Columella, the Vindolanda tablets, Diocletian's Price Edict, diaries);
+   - museums (British Museum, the Met);
+   - scholars and AskHistorians;
+   - experimental archaeology (reconstructions that really tested march speeds, loads, build times).
+4. **Myth traps.** Keep a list per era (horned Viking helmets, "people died at 30", "medieval people never bathed",
+   "salary = paid in salt" is disputed). A busted myth can BE the hook.
+5. **Visual research.** Make an object card for every tool and garment (object-truth), and research each set (scene-detail).
+6. **Pilot.** Make 10 Shorts in 2–3 humor levels and formats, then compare "Stayed %" and average % viewed before
+   building the channel's skill rules.
