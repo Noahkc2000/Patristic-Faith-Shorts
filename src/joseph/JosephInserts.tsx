@@ -91,6 +91,7 @@ export const S8: React.FC<ShotProps> = ({t}) => {
         <Cam t={t} keys={[{t: 16.48, x: 540, y: 940, z: 1.0}, {t: 18.1, x: 560, y: 980, z: 1.12, ease: 'sine'}]}>
           <M.NightSky />
           <M.Stars stars={STARS} t={t} o={0.8} />
+          <g transform="translate(0 -250)">
           <M.NightHills y={1180} t={t} />
           {/* the road winding up to the village, and a line of torches on it (soldiers, unseen in the dark) */}
           <path d="M 1180 1500 Q 900 1420 820 1300 Q 760 1210 600 1130" stroke="#3A3A5C" strokeWidth={26} fill="none" opacity={0.8} />
@@ -102,15 +103,17 @@ export const S8: React.FC<ShotProps> = ({t}) => {
             const x = k < 0.5 ? qx(1180, 900, 820, a) : qx(820, 760, 600, b);
             const y = k < 0.5 ? qx(1500, 1420, 1300, a) : qx(1300, 1210, 1130, b);
             const fl = 0.8 + Math.sin(t * 13 + i * 2.1) * 0.2;
-            const sc = 0.6 + (y - 1100) / 700;
+            const sc = 0.95 + (y - 1100) / 600;
             return (
               <g key={i}>
-                <circle cx={x} cy={y - 30 * sc} r={46 * sc * fl} fill="#FF8A3A" opacity={0.22} style={{filter: 'blur(8px)'}} />
+                <circle cx={x} cy={y - 30 * sc} r={58 * sc * fl} fill="#FF8A3A" opacity={0.34} style={{filter: 'blur(10px)'}} />
+                <ellipse cx={x} cy={y + 4} rx={60 * sc} ry={14 * sc} fill="#FF9A4A" opacity={0.2} style={{filter: 'blur(6px)'}} />
                 <path d={`M ${x - 5 * sc} ${y - 24 * sc} Q ${x + Math.sin(t * 9 + i) * 3} ${y - (54 + 8 * fl) * sc} ${x + 5 * sc} ${y - 24 * sc} Z`} fill="#FFC060" />
                 <rect x={x - 2 * sc} y={y - 24 * sc} width={4 * sc} height={30 * sc} fill="#1A1410" />
               </g>
             );
           })}
+          </g>
         </Cam>
         <Stamp text="HEROD THE GREAT · MATTHEW 2:13" t={t} at={T.herod1 + 0.05} y={300} />
       </Svg>
@@ -190,6 +193,10 @@ export const S11: React.FC<ShotProps> = ({t}) => {
           {/* marble floor slabs in perspective */}
           {Array.from({length: 9}).map((_, i) => <path key={i} d={`M ${540 + (i - 4) * 60} 700 L ${540 + (i - 4) * 340} 1920`} stroke="#241C16" strokeWidth={4} />)}
           {[760, 860, 1000, 1200, 1480].map((y0, i) => <path key={i} d={`M 0 ${y0} L 1080 ${y0}`} stroke="#241C16" strokeWidth={4} />)}
+          {/* one shaft of light from a high palace window onto the floor where the crown lands: the lit focal area */}
+          <defs><radialGradient id="jc_pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#E8C890" stopOpacity={0.55} /><stop offset="0.6" stopColor="#B08A5A" stopOpacity={0.22} /><stop offset="1" stopColor="#B08A5A" stopOpacity={0} /></radialGradient></defs>
+          <path d="M 380 -40 L 760 -40 L 900 1060 L 300 1060 Z" fill="#E8C890" opacity={0.07} style={{filter: 'blur(30px)'}} />
+          <ellipse cx={590} cy={1030} rx={420} ry={150} fill="url(#jc_pool)" />
           <ellipse cx={x} cy={1048} rx={140 * (0.6 + 0.4 * clamp(y / 1000))} ry={18} fill="#000" opacity={0.45 * clamp((y - 600) / 400)} />
           <g transform={`translate(${x} ${y}) rotate(${rot})`}><Crown s={1.45} /></g>
           {/* a puff of dust where it lands */}
