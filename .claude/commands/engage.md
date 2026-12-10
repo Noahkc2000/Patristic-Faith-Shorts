@@ -33,6 +33,9 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    text say the same tension; line 1 ≤ 15 words; readable on mute by ~1 s; CHANNEL_DIRECTION.md §8A) — say which you'd pick and why, the script with real spellings at the CHOSEN LENGTH (step 4b), and the
    ElevenLabs version (years as words, respellings, "…" pauses, no break tags). Check the script against the wording table
    and the hidden-ending checklist (no wrap-up words in the last 10 s; payoff = last sentence; loop into line 1).
+5a. Load `.claude/skills/retention-script/` (last line first, but/therefore chain, retention map) and write the script AS a
+   shot table (narration · picture · camera · on-screen · sound · device). Score it: `python3 tools/qa_script.py
+   voiceover/scripts/<name>.txt --answer "<phrase that answers the hook>"` → ≥ 85, no FAIL, before the owner records.
 5b. RETENTION PASS on the script (§8B): delete every sentence that doesn't earn its place; mark the re-hook (~40–50%), the
    second twist (60–75%), the one deliberate pause; no 3 long sentences in a row; one honest COMMENT QUESTION for the pinned
    comment (§8D). After the voiceover: `tools/tighten_vo.py` then `tools/qa_pacing.py` — fix every FAIL before building scenes.

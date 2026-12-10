@@ -1,195 +1,191 @@
 #!/usr/bin/env python3
-"""SCRIPT QA — proof-read a narration script for CLARITY, HOOK, ENGAGEMENT and SUSTAINED ATTENTION before it is recorded
-(owner, 2026-12-08: "give me a clarity score for scripts and proof read them … we gotta make some insanely good content").
-This is the automatic half; the judgement half is the scorecard in
-.claude/skills/original-shorts-storyteller/references/SCRIPT_SCORECARD.md (Claude scores both and reports them together).
+"""SCRIPT RETENTION CHECK — score a narration script for watch time BEFORE it is recorded (owner 2026-12-10: "knowing ahead
+of time what would create very high engagement and long watch time for every video"). Rules + evidence:
+.claude/skills/retention-script/SKILL.md and docs/research/SCRIPT_RETENTION_RESEARCH.md.
 
-  python3 tools/qa_script.py voiceover/scripts/stick_horse.txt [--channel stickman|christian]
+Usage:  python3 tools/qa_script.py voiceover/scripts/<name>.txt [--wpm 155] [--stickman] [--answer "phrase that answers the hook"]
+        [--json out.json]
+It estimates when every sentence lands (Marcus ≈ 157 words/min overall, pauses included (measured on 4 videos); Stickman PVC ≈ 175), then checks:
+  S1 hook length + banned openers   S2 hook is concrete (a name, number or picture)   S3 length in range
+  S4 long sentences / context dumps S5 every sentence is a PICTURE (concrete nouns, visible verbs) S6 abstract fog
+  S7 causal chain ("and then" chains)  S8 the 4–20 s danger zone holds only pictures   S9 hook not answered before ~8 s
+  S10 a re-hook turn near 35–60 %   S11 a second turn near 62–90 %   S12 nothing ending-shaped before the last line
+  S13 payoff = a short last line, no wrap-up words   S14 loop seam (last line echoes line 1)   S15 refrain (pattern the
+  viewer can predict)   S16 names per 10 s (few voices)
+Prints a per-sentence timeline, every finding, and a score /100 (target ≥ 85, no FAIL). Exit 1 on FAIL.
+A heuristic — it can't judge truth, reverence or taste. It catches the structural mistakes that cost viewers."""
+import argparse, json, re, sys
+from collections import Counter
 
-It measures only what can be counted honestly (it cannot judge whether a story is good):
-  CLARITY    sentence length + variety, clauses/commas per sentence, passive voice, hard words, reading grade,
-             numbers per sentence, how many names, a pronoun right after two names, "..." pauses
-  HOOK       first sentence length, a concrete number/name/object in it, banned openers, a tension word
-  ENGAGEMENT turn words (but / so / then / until / still …) = the "but-therefore" engine, banned hype words
-  ATTENTION  longest stretch without a turn, three long sentences in a row, wrap-up words at the end, the loop
-             (last sentence shares words with the first), estimated length in the channel's range
-Prints each check (PASS / WARN / FAIL) with the line it is about, a score out of 100 per area, and a total.
-Exit code 1 if any FAIL."""
-import re, sys, statistics as st
+ap = argparse.ArgumentParser()
+ap.add_argument('script')
+ap.add_argument('--wpm', type=float, default=None)
+ap.add_argument('--stickman', action='store_true')
+ap.add_argument('--answer', default=None, help='a phrase that answers the hook (checked to land after ~8 s)')
+ap.add_argument('--json', default=None)
+a = ap.parse_args()
 
-args = [a for a in sys.argv[1:] if not a.startswith('--')]
-channel = 'christian' if '--channel' in sys.argv and sys.argv[sys.argv.index('--channel') + 1] == 'christian' else 'stickman'
-if channel == 'christian':
-    args = [a for a in args if a != 'christian']
-else:
-    args = [a for a in args if a != 'stickman']
-raw = open(args[0]).read()
+text = open(a.script, encoding='utf-8').read()
+wpm = a.wpm or (175 if a.stickman else 157)   # measured overall rate incl. pauses: moment 157, prayer 159, canon 153, trinity 155
+lo, hi = (35, 60) if a.stickman else (30, 55)
 
-PROFILE = {  # words per second measured on each narrator's real VO; length range and hook limit per channel rules
-    'stickman': dict(wps=2.65, lo=35, hi=60, hook=12),   # Told by Noah (captain 143 w / 54 s)
-    'christian': dict(wps=2.45, lo=30, hi=55, hook=15),  # Marcus (CHANNEL_DIRECTION §8–9)
-}[channel]
-
-text = re.sub(r'\s+', ' ', raw).strip()
-# sentences (keep "..." inside a sentence; split on . ? ! followed by space + capital/quote)
-sents = [s.strip() for s in re.split(r'(?<=[.?!])["”’)]?\s+(?=[A-Z"“‘(0-9])', text) if s.strip()]
-words_of = lambda s: re.findall(r"[A-Za-z0-9][A-Za-z0-9'’\-]*", s)
-nw = [len(words_of(s)) for s in sents]
-allw = words_of(text)
-N = len(allw)
-
-res = {'CLARITY': [], 'HOOK': [], 'ENGAGEMENT': [], 'ATTENTION': []}
-
-
-def chk(area, level, msg, cost):
-    """cost = points taken off the area's 100 for a WARN (FAIL takes double)."""
-    res[area].append((level, msg, 0 if level == 'PASS' else cost * (2 if level == 'FAIL' else 1)))
-
-
-short = lambda s: (s[:70] + '…') if len(s) > 70 else s
-
-# ───────────── CLARITY ─────────────
-avg = sum(nw) / len(nw)
-chk('CLARITY', 'PASS' if avg <= 10 else 'WARN' if avg <= 13 else 'FAIL',
-    f'average sentence {avg:.1f} words (ear target 6–10; broadcast rule of thumb ≤ 12)', 15)
-long_s = [(n, s) for n, s in zip(nw, sents) if n > 16]
-chk('CLARITY', 'PASS' if not long_s else 'WARN' if len(long_s) <= 1 else 'FAIL',
-    f'{len(long_s)} sentence(s) over 16 words' + ''.join(f'\n        · ({n}) {short(s)}' for n, s in long_s), 10)
-sd = st.pstdev(nw) if len(nw) > 1 else 0
-chk('CLARITY', 'PASS' if sd >= 2.5 else 'WARN', f'rhythm variety: sentence-length spread {sd:.1f} (≥ 2.5 = short punches mixed with medium lines)', 5)
-commas = [(s.count(',') + s.count(';') + s.count(':'), s) for s in sents]
-heavy = [s for c, s in commas if c >= 3]
-chk('CLARITY', 'PASS' if not heavy else 'WARN', f'{len(heavy)} sentence(s) with 3+ commas (clause-stacking is hard by ear)'
-    + ''.join(f'\n        · {short(s)}' for s in heavy), 8)
-SUBORD = r'\b(which|whom|whose|whereas|although|though|despite|whereby|whilst)\b'
-sub = [s for s in sents if re.search(SUBORD, s, re.I)]
-chk('CLARITY', 'PASS' if len(sub) <= 1 else 'WARN', f'{len(sub)} sentence(s) with a dependent clause (which/although/despite…) — NPR: "toxic to radio writing"'
-    + ''.join(f'\n        · {short(s)}' for s in sub), 6)
-PASSIVE = r'\b(is|are|was|were|be|been|being|gets|got)\s+(\w+ly\s+)?(\w+ed|built|made|done|given|taken|seen|known|told|found|shown|sent|kept|held|left|caught|thrown|written|broken|hidden|stolen)\b'
-pas = [s for s in sents if re.search(PASSIVE, s, re.I)]
-chk('CLARITY', 'PASS' if not pas else 'WARN', f'{len(pas)} possible passive sentence(s) (people should DO things)'
-    + ''.join(f'\n        · {short(s)}' for s in pas), 6)
-
-
-def syl(w):
-    w = w.lower().strip("'’")
-    if len(w) <= 3:
-        return 1
-    w = re.sub(r'(?:[^laeiouy]es|ed|[^laeiouy]e)$', '', w)
-    w = re.sub(r'^y', '', w)
-    return max(1, len(re.findall(r'[aeiouy]{1,2}', w)))
-
-
-syls = [syl(w) for w in allw]
-fk = 0.39 * (N / len(sents)) + 11.8 * (sum(syls) / N) - 15.59
-chk('CLARITY', 'PASS' if fk <= 6 else 'WARN' if fk <= 8 else 'FAIL', f'reading grade {fk:.1f} (Flesch-Kincaid; ≤ 6 = easy to follow at speed)', 8)
-hard = sorted({w for w, s in zip(allw, syls) if s >= 4 and not w[0].isupper()})
-chk('CLARITY', 'PASS' if len(hard) <= 3 else 'WARN', f'{len(hard)} long everyday word(s) (4+ syllables): {", ".join(hard) or "none"}', 4)
-NUMW = r'\b(\d[\d,.]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|billion|half|percent)\b'
-numsent = [(len(re.findall(NUMW, s, re.I)), s) for s in sents]
-crowd = [s for c, s in numsent if c >= 3]
-tot_num = sum(c for c, _ in numsent)
-chk('CLARITY', 'PASS' if not crowd and tot_num <= 10 else 'WARN', f'{tot_num} number words; {len(crowd)} sentence(s) with 3+ numbers (listeners can\'t re-read numbers)'
-    + ''.join(f'\n        · {short(s)}' for s in crowd), 6)
-STOPCAP = {'The', 'A', 'An', 'He', 'She', 'It', 'They', 'We', 'You', 'I', 'His', 'Her', 'Their', 'Then', 'So', 'But', 'And', 'Now',
-           'This', 'That', 'There', 'On', 'In', 'As', 'If', 'When', 'Nobody', 'Even', 'Two', 'Three', 'One', 'Thirty', 'Not', 'Still', 'What'}
-CAL = {'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday', 'January', 'February', 'March', 'April',
-       'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'}
-midcaps = {w for s in sents for w in words_of(s)[1:] if w[0].isupper()}
-names = []
+# ---- sentences --------------------------------------------------------------------------------------------------------
+raw = re.sub(r'\s+', ' ', text).strip()
+parts = re.findall(r'[^.!?…]+(?:[.!?…]+["”’\']?|$)', raw)   # keeps a closing quote with its sentence: '…from Me." It didn't.'
+sents = [s.strip() for s in parts if s.strip() and re.search(r'[A-Za-z0-9]', s)]
+words_of = lambda s: re.findall(r"[A-Za-z0-9’'\-]+", s)
+SENT_PAUSE, DOTS_PAUSE = 0.0, 0.55   # sentence pauses are already inside the measured overall rate
+t, rows = 0.15, []
 for s in sents:
+    n = len(words_of(s))
+    dur = n * 60.0 / wpm + s.count('...') * DOTS_PAUSE + s.count('…') * DOTS_PAUSE
+    rows.append({'s': s, 'n': n, 't0': round(t, 2), 't1': round(t + dur, 2)})
+    t += dur + SENT_PAUSE
+total = rows[-1]['t1'] + 0.4 if rows else 0
+
+# ---- word lists -------------------------------------------------------------------------------------------------------
+CONCRETE = set('''hand hands eye eyes face mouth lips head feet foot arm arms knee knees tears blood bone bones heart back
+night day morning dawn noon dark light sun moon star stars sky cloud clouds rain storm wind fire flame flames smoke water
+sea river lake boat boats ship net nets fish bread wine cup table bed door doors wall walls house home roof room tomb stone
+stones rock cave hill hills mountain road gate gates city town village temple field tree trees fig olive vine garden
+desert sand donkey camel horse sheep lamb goat ox dove bird birds snake lion dog child children baby boy girl son daughter
+mother father wife husband brother sister man men woman women king queen soldier soldiers guard guards crowd army priest
+priests angel crowd prophet fisherman carpenter scroll scrolls book books page letter coin coins sword spear cross nail nails
+rope chain chains crown throne robe cloak lamp lamps oil candle knife jar jars well bowl basket ring key keys tablet pen ink
+body bodies grave dust ash ashes gold silver iron wood bell bells bridge plane car phone bomb bombs pig island ships wheel
+egypt rome jerusalem galilee bethlehem nazareth judea
+wake wakes woke get gets got rise rises rose run runs ran flee flees fled walk walks walked carry carries carried hold holds
+held lift lifts lifted drop drops dropped fall falls fell climb kneel kneels knelt pray prays prayed cry cries cried weep wept
+shout shouts whisper whispers speak speaks spoke say says said tell tells told write writes wrote read reads burn burns burned
+break breaks broke open opens opened shut shuts close closes closed cut cuts kill kills killed die dies died dead bury buried
+eat eats ate drink drinks drank throw throws threw push pushes pull pulls grab grabs take takes took give gives gave pack
+packs packed sleep sleeps slept dream dreams dreamed look looks looked see sees saw turn turns turned stand stands stood sit
+sits sat leave leaves left come comes came go goes went enter enters strike strikes struck crash crashes sink sinks sank
+swim name names named call calls called pregnant born missing'''.split())
+ABSTRACT = set('''concept concepts theology theological doctrine doctrines significance significant importance important
+meaning meaningful truth truths reality aspect aspects essentially basically fundamental fundamentally relationship
+understanding perspective context framework notion idea ideas principle principles nature essence ultimately various
+numerous furthermore moreover therefore thus indeed actually literally really profound profoundly spiritual spirituality
+dimension implications implication theme themes symbolism symbolic'''.split())
+BANNED_OPEN = r"^(did you know|have you ever|in this video|today we|today,? i|let me|imagine|welcome|hey|so,? |what if i told|here'?s)"
+WRAP = r"\b(and that'?s why|in the end|the lesson|remember (this|that)|next time you|so remember|amen|follow for more|like and subscribe|comment below|thanks for watching|to sum up|in conclusion|that'?s the story)\b"
+ENDING_SHAPE = r"^(and (so|that'?s)|so,? |in the end|it didn'?t\.?$|that'?s it|the end|and it worked|finally,? )"
+TURN = r"\b(but|except|yet|until|even|instead|wrong|strangest|stranger|real reason|one more|not (the|what|why)|only|never|every time|same words?|(two|three|four) times)\b|\?"
+ANSWER_SHAPE = r"\b(the answer is|that'?s why|because|it means|which means|the reason (is|was))\b"
+CONTEXT_SHAPE = r"^(in (the )?\d{2,4}s?|back in|born in|long ago|centuries ago|historians|scholars|according to)"
+
+def caps(s):
     ws = words_of(s)
-    i = 0
-    while i < len(ws):
-        w = ws[i]
-        # a sentence-first word only counts as a name if it is also capitalised mid-sentence somewhere
-        if w[0].isupper() and w not in STOPCAP and w not in CAL and not re.match(NUMW, w, re.I) and (i > 0 or w in midcaps):
-            j = i + 1
-            while j < len(ws) and ws[j][0].isupper() and ws[j] not in STOPCAP:  # "New York", "Oskar Pfungst" = one name
-                j += 1
-            names.append(' '.join(ws[i:j])); i = j
-        else:
-            i += 1
-uniq = list(dict.fromkeys(names))
-chk('CLARITY', 'PASS' if len(uniq) <= 6 else 'WARN', f'{len(uniq)} capitalised names/places: {", ".join(uniq)} (more than ~6 = name soup; put extras on screen)', 5)
-amb = []
-for a, b in zip(sents, sents[1:]):
-    caps = {w for w in words_of(a)[1:] if w[0].isupper() and w not in STOPCAP}
-    if len(caps) >= 2 and re.match(r'(He|She|They|It|His|Her)\b', b):
-        amb.append(b)
-chk('CLARITY', 'PASS' if not amb else 'WARN', f'{len(amb)} pronoun(s) right after a sentence with two names (who is "he"?)'
-    + ''.join(f'\n        · {short(s)}' for s in amb), 6)
-dots = text.count('...') + text.count('…')
-chk('CLARITY', 'PASS' if dots <= 2 else 'WARN', f'{dots} "..." pause(s) (≤ 2: one dramatic pause is the rule)', 3)
+    return [w for i, w in enumerate(ws) if w[:1].isupper() and (i > 0 or w in mid_caps) and w.lower() not in ('i',)]
+mid_caps = set()
+for r in rows:
+    ws = words_of(r['s'])
+    mid_caps.update(w for w in ws[1:] if w[:1].isupper())
 
-# ───────────── HOOK ─────────────
-h = sents[0]
-hn = nw[0]
-chk('HOOK', 'PASS' if hn <= PROFILE['hook'] else 'WARN' if hn <= PROFILE['hook'] + 3 else 'FAIL',
-    f'line 1 = {hn} words (≤ {PROFILE["hook"]}): "{h}"', 20)
-BANNED_OPEN = r'^(did you know|imagine|have you ever|in this video|today|hey|hi|welcome|so,|let me|here\'s|what if|ever wonder)'
-chk('HOOK', 'FAIL' if re.search(BANNED_OPEN, h, re.I) else 'PASS', 'no banned opener (did you know / imagine / have you ever / today…)', 25)
-chk('HOOK', 'PASS' if not h.rstrip().endswith('?') else 'WARN', 'line 1 is a statement, not a rhetorical question', 10)
-concrete = re.search(NUMW, h, re.I) or any(w[0].isupper() for w in words_of(h)[1:]) or re.search(
-    r'\b(horse|dog|plane|ship|bomb|pig|captain|doctor|surgeon|king|war|money|gun|car|window|bolt|knife|bridge|door|army)\b', h, re.I)
-chk('HOOK', 'PASS' if concrete else 'WARN', 'line 1 names a concrete thing (a number, a name or an object you can SEE)', 15)
-TENSION = r"\b(can't|cannot|won't|never|nobody|no one|only|last|already|still|wrong|left|without|until|about to|trick|secret|nothing|dies?|dead|lost|missing|fails?)\b"
-chk('HOOK', 'PASS' if re.search(TENSION, h, re.I) else 'WARN', 'line 1 carries tension (a problem, a limit, an impossibility)', 15)
+def concrete_score(s):
+    ws = [w.lower().strip("’'") for w in words_of(s)]
+    c = sum(1 for w in ws if w in CONCRETE or re.fullmatch(r'\d[\d,]*', w))
+    c += len(caps(s))
+    ab = sum(1 for w in ws if w in ABSTRACT)
+    return c, ab
 
-# ───────────── ENGAGEMENT ─────────────
-# a turn = a cause ("so", "because"), a contrast ("but", "still", "instead") or a reversal/negation that changes what we
-# believed ("can't", "never", "nobody", "not", "wrong") — the "but / therefore" engine (Parker & Stone)
-TURN = (r"\b(but|so|then|until|still|now|instead|except|yet|because|only|even|meanwhile|later|suddenly|"
-        r"can't|cannot|couldn't|won't|never|nobody|no one|not|wrong|actually)\b")
-turns = [bool(re.search(TURN, s, re.I)) or s.rstrip('"”’)').endswith('?') for s in sents]  # a real question opens a gap too
-dens = sum(turns) / max(1, N / PROFILE['wps'] / 10)
-chk('ENGAGEMENT', 'PASS' if dens >= 1.0 else 'WARN', f'turn words: {sum(turns)} sentences turn the story (but / so / until / can not / nobody …) = {dens:.1f} per 10 s (≥ 1.0: "but-therefore", not "and-then")', 15)
-andthen = len(re.findall(r'\band then\b', text, re.I))
-chk('ENGAGEMENT', 'PASS' if andthen == 0 else 'WARN', f'{andthen} "and then" (a list of events, not a chain of causes)', 8)
-HYPE = r"\b(insane|insanely|crazy|shocking|literally|unbelievable|mind-?blowing|you won't believe|little did|what happened next|wait for it|like and subscribe|subscribe|moral of the story)\b"
-hy = re.findall(HYPE, text, re.I)
-chk('ENGAGEMENT', 'PASS' if not hy else 'FAIL', f'banned hype words: {", ".join(hy) or "none"} (the calm voice never sells; the picture does)', 15)
-spec = len(re.findall(NUMW, text, re.I)) + len(uniq)
-chk('ENGAGEMENT', 'PASS' if spec >= 5 else 'WARN', f'{spec} specifics (numbers + names) — specifics beat adjectives', 8)
-you = len(re.findall(r'\byou(r)?\b', text, re.I))
-chk('ENGAGEMENT', 'PASS', f'{you} direct "you/your" (optional; one well-placed "you" can pull the viewer in)', 0)
+findings = []   # (level, code, message)
+def add(level, code, msg): findings.append((level, code, msg))
 
-# ───────────── ATTENTION ─────────────
-sec = N / PROFILE['wps']
-chk('ATTENTION', 'PASS' if PROFILE['lo'] <= sec <= PROFILE['hi'] else 'WARN' if sec <= PROFILE['hi'] + 4 else 'FAIL',
-    f'{N} words ≈ {sec:.0f} s at {PROFILE["wps"]} words/s (range {PROFILE["lo"]}–{PROFILE["hi"]} s)', 20)
-run, best, bi = 0, 0, 0
-for i, (t_, n_) in enumerate(zip(turns, nw)):
-    run = 0 if t_ else run + n_
-    if run > best:
-        best, bi = run, i
-gap_s = best / PROFILE['wps']
-chk('ATTENTION', 'PASS' if gap_s <= 9 else 'WARN' if gap_s <= 13 else 'FAIL',
-    f'longest stretch with no turn ≈ {gap_s:.1f} s (≤ 9 s; re-hook every 10–15 s), ending at: "{short(sents[bi])}"', 12)
-three = any(all(n > 14 for n in nw[i:i + 3]) for i in range(len(nw) - 2))
-chk('ATTENTION', 'FAIL' if three else 'PASS', 'no three long sentences (> 14 words) in a row (a "context dump")', 15)
-WRAP = r"\b(in the end|in conclusion|so remember|the lesson|that's why|which is why|and that's how|to sum up|the end|thanks for watching|follow for more|turns out)\b"
-tail = ' '.join(sents[-2:])
-wr = re.findall(WRAP, tail, re.I)
-chk('ATTENTION', 'PASS' if not wr else 'WARN', f'no wrap-up words in the last 2 sentences ({", ".join(wr) or "none"})', 12)
-CW = lambda s: {w.lower() for w in words_of(s) if len(w) > 3} - {'this', 'that', 'with', 'they', 'their', 'there', 'were', 'have', 'from', 'because', 'just'}
-shared = CW(sents[0]) & CW(sents[-1])
-chk('ATTENTION', 'PASS' if shared else 'WARN', f'loop: last sentence shares words with line 1 ({", ".join(sorted(shared)) or "none"}) — or loop by picture', 10)
-end_short = nw[-1] <= 16
-chk('ATTENTION', 'PASS' if end_short else 'WARN', f'last sentence {nw[-1]} words (a short sting lands harder)', 6)
+# S1 / S2 hook
+if rows:
+    h = rows[0]
+    if re.search(BANNED_OPEN, h['s'].lower()): add('FAIL', 'S1', f'banned opener in line 1: "{h["s"]}"')
+    if h['n'] > 11: add('FAIL', 'S1', f'line 1 is {h["n"]} words (≤ 8 target, 11 max)')
+    elif h['n'] > 8: add('WARN', 'S1', f'line 1 is {h["n"]} words (≤ 8 is the swipe-stopper target)')
+    c, ab = concrete_score(h['s'])
+    if c == 0: add('WARN', 'S2', 'line 1 has no name, number or drawable thing — the picture and the words must hook together')
+# S3 length
+if not (lo <= total <= hi): add('FAIL', 'S3', f'estimated {total:.1f} s at {wpm:.0f} wpm — outside {lo}–{hi} s; cut or add a beat')
+# S4 long sentences / dumps
+streak = 0
+for i, r in enumerate(rows):
+    if r['n'] > 20: add('WARN', 'S4', f'#{i+1} is {r["n"]} words — split it (one idea, one picture per sentence)')
+    streak = streak + 1 if r['n'] > 14 else 0
+    if streak == 3: add('FAIL', 'S4', f'three long sentences in a row ending at #{i+1} — a context dump')
+# S5 / S6 pictures
+nopic = []
+for i, r in enumerate(rows):
+    c, ab = concrete_score(r['s'])
+    r['pic'] = c; r['abs'] = ab
+    if c == 0 and r['n'] > 3: nopic.append(i)
+    if ab >= 2 and ab >= c: add('WARN', 'S6', f'#{i+1} is abstract ({ab} abstract words): "{r["s"][:70]}" — say it with a picture')
+if nopic:
+    lvl = 'WARN' if len(nopic) <= max(1, len(rows) // 6) else 'FAIL'
+    add(lvl, 'S5', 'no picture in ' + ', '.join(f'#{i+1}' for i in nopic) + ' — what does the viewer SEE on these words?')
+# S7 causal chain
+andthen = len(re.findall(r'\band then\b', raw, re.I))
+if andthen >= 2: add('WARN', 'S7', f'"and then" ×{andthen} — link beats with but / so / therefore (each beat causes the next)')
+# S8 danger zone 4–20 s
+dz = [i for i, r in enumerate(rows) if r['t0'] < 20 and r['t1'] > 4 and ((r['pic'] == 0 and r['n'] > 3) or re.search(CONTEXT_SHAPE, r['s'].lower()))]
+if dz: add('FAIL' if len(dz) >= 2 else 'WARN', 'S8', 'danger zone 4–20 s holds context/no-picture lines: ' + ', '.join(f'#{i+1}' for i in dz)
+           + ' — keep it action + a new visible fact every ~2 s')
+# S9 early answer
+if a.answer:
+    hit = next((r for r in rows if a.answer.lower() in r['s'].lower()), None)
+    if hit and hit['t0'] < 8: add('FAIL', 'S9', f'the hook is answered at {hit["t0"]:.1f} s (canon lost ~30 points doing this) — hold it past ~8 s')
+    elif not hit: add('WARN', 'S9', f'--answer phrase not found: "{a.answer}"')
+else:
+    early = [i for i, r in enumerate(rows) if r['t0'] < 8 and i > 0 and re.search(ANSWER_SHAPE, r['s'].lower())]
+    if early: add('WARN', 'S9', 'answer-shaped line before 8 s: ' + ', '.join(f'#{i+1}' for i in early) + ' — does it settle the hook too early?')
+# S10 / S11 turns
+def turn_in(f0, f1):
+    return [i for i, r in enumerate(rows) if f0 * total <= r['t0'] <= f1 * total and re.search(TURN, r['s'].lower())]
+if not turn_in(0.35, 0.60): add('WARN', 'S10', 'no re-hook turn between 35 and 60 % (the "sag") — add a "but"/new question/new fact')
+if not turn_in(0.62, 0.90): add('WARN', 'S11', 'no second turn between 62 and 90 % — the answer moment needs a bigger turn after it')
+# S12 ending-shaped lines before the last
+for i, r in enumerate(rows[:-1]):
+    if r['t0'] > total - 12 and (re.search(ENDING_SHAPE, r['s'].lower()) or re.search(WRAP, r['s'].lower())):
+        add('FAIL', 'S12', f'#{i+1} sounds like an ending before the payoff: "{r["s"]}" (prayer lost 23 points this way)')
+# S13 payoff
+if rows:
+    last = rows[-1]
+    if re.search(WRAP, last['s'].lower()) or re.search(r"^(so,? |and that'?s)", last['s'].lower()): add('FAIL', 'S13', f'last line is a wrap-up: "{last["s"]}"')
+    if last['n'] > 12: add('WARN', 'S13', f'last line is {last["n"]} words — payoffs land harder short (≤ 10)')
+    if re.search(WRAP, ' '.join(r['s'] for r in rows if r['t0'] > total - 10).lower()): add('FAIL', 'S13', 'wrap-up words in the last 10 s')
+# S14 loop seam
+if len(rows) > 1:
+    first = set(w.lower() for w in words_of(rows[0]['s']) if len(w) > 3)
+    lastw = [w.lower() for w in words_of(rows[-1]['s']) if len(w) > 3]
+    if lastw and (lastw[-1] in first or (set(lastw) & first)):
+        add('PASS', 'S14', f'loop seam: the last line echoes line 1 ({", ".join(sorted(set(lastw) & first)) or lastw[-1]})')
+    else: add('WARN', 'S14', 'the last line shares no word with line 1 — plan a visual or sound loop (LoopWhip into frame 0)')
+# S15 refrain
+grams = Counter()
+for r in rows:
+    ws = [w.lower() for w in words_of(r['s'])]
+    for k in (3, 2):
+        for j in range(len(ws) - k + 1):
+            g = ' '.join(ws[j:j + k])
+            if not re.fullmatch(r'(the|a|of|to|in|and|is|it|he|she|they|was|that)( (the|a|of|to|in|and|is|it|he|she|they|was|that))*', g):
+                grams[g] += 1
+ref = [g for g, c in grams.items() if c >= 3 and len(g.split()) >= 2]
+if ref: add('PASS', 'S15', f'refrain the viewer can predict: "{max(ref, key=len)}" — confirm it in the picture each time')
+# S16 names density
+names = Counter(w for r in rows for w in caps(r['s']))
+per10 = len(names) / max(total / 10, 1)
+if per10 > 3: add('WARN', 'S16', f'{len(names)} different names in {total:.0f} s ({per10:.1f} per 10 s) — fewer voices, tag each on screen')
 
-# ───────────── report ─────────────
-print(f'SCRIPT QA — {args[0]}  ({channel}: {len(sents)} sentences, {N} words)\n')
-fails, scores = 0, {}
-for area, items in res.items():
-    sc = max(0, 100 - sum(c for _, _, c in items))
-    scores[area] = sc
-    print(f'── {area}  {sc}/100')
-    for lvl, msg, _ in items:
-        fails += lvl == 'FAIL'
-        print(f'  {lvl:4s}  {msg}')
-    print()
-tot = round(sum(scores.values()) / 4)
-print('AUTOMATIC SCORES  ' + '  ·  '.join(f'{a.title()} {s}' for a, s in scores.items()) + f'   →  {tot}/100')
-print('(automatic = countable craft only. Claude adds the judgement scorecard: SCRIPT_SCORECARD.md)')
-sys.exit(1 if fails else 0)
+# ---- report -----------------------------------------------------------------------------------------------------------
+pen = sum(12 for f in findings if f[0] == 'FAIL') + sum(4 for f in findings if f[0] == 'WARN')
+score = max(0, 100 - pen)
+print(f'SCRIPT CHECK · {a.script} · {sum(r["n"] for r in rows)} words · ≈ {total:.1f} s at {wpm:.0f} wpm')
+print(' #   time        words pic  line')
+for i, r in enumerate(rows):
+    zone = ' ◆' if 4 <= r['t0'] < 20 else '  '
+    pct = r['t0'] / total * 100 if total else 0
+    print(f'{i+1:>2} {r["t0"]:5.1f}–{r["t1"]:5.1f} {pct:3.0f}% {r["n"]:>3} {r["pic"]:>3}{zone} {r["s"]}')
+print('(◆ = the 4–20 s danger zone; pic = drawable words/names in the line)')
+for lvl in ('FAIL', 'WARN', 'PASS'):
+    for f in findings:
+        if f[0] == lvl: print(f'{f[0]:<5} {f[1]:<4} {f[2]}')
+print(f'SCRIPT SCORE: {score}/100 — ' + ('FAIL: fix before recording' if any(f[0] == 'FAIL' for f in findings)
+                                       else 'PASS' if score >= 85 else 'below 85: tighten before recording'))
+if a.json:
+    json.dump({'score': score, 'seconds': total, 'rows': rows, 'findings': findings}, open(a.json, 'w'), indent=1)
+sys.exit(1 if any(f[0] == 'FAIL' for f in findings) else 0)

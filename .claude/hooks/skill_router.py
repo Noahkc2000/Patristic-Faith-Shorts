@@ -36,7 +36,7 @@ if not stages: stages = ['build', 'qa']
 
 C = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · docs/RULES_CURRENT.md · skill apostolic-shorts (+ LESSONS.md)',
- 'idea': '/engage (docs/CHANNEL_DIRECTION.md, ENGAGEMENT_TOOLBOX + PLAYBOOK, docs/engagement_log.md) · skill swipe-stopper + `python3 tools/pick_opener.py --type <t>` · CLARITY_PASS.md + the four aims + High-Intrigue standards · length 30–55 s',
+ 'idea': 'skill retention-script (last line first, but/therefore chain, retention map; score with `python3 tools/qa_script.py <script.txt> --answer "…"` ≥ 85, no FAIL) · /engage (docs/CHANNEL_DIRECTION.md, ENGAGEMENT_TOOLBOX + PLAYBOOK, docs/engagement_log.md) · skill swipe-stopper + `python3 tools/pick_opener.py --type <t>` · CLARITY_PASS.md + the four aims + High-Intrigue standards · length 30–55 s',
  'voice': 'tools/stt.py → tools/tighten_vo.py → tools/qa_pacing.py → tools/lipsync.sh (only the speaking character moves)',
  'build': 'skill shot-design (coverage, OTS both ways, angles by meaning) · skill object-truth (OBJECT CARD per object) · skill scene-detail + src/lore/ · skill painted-light (colour-key line, qa_values squint test) · skills animation-physics (04 HOLDING for every hand) + biomechanical-acting · skill motion-lab (chainAt for anything hanging, SubframeBlur on fast moves) · SceneWrapper + CharacterRig (holy guard) · skill viral-polish (safe zones, muted bg / vivid focal, LoopWhip) · Stylized 3D + BLENDER_PRO_PIPELINE.md for Blender',
  'qa': 'AUTO-QA runs tools/qa_all.py after every render (bash tools/render_qa.sh for background renders) · skill frame-critic 12-point review on full-size stills · /physics-audit · animation-physics 06_CHECKLIST · director pass (apostolic-shorts §2.4) · CLARITY_PASS on the draft · master → `qa_all.py --final --scenes …` · log docs/opener_log.md + docs/engagement_log.md · "Caught and fixed" list',
@@ -45,7 +45,7 @@ C = {
 }
 S = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · skill stickman-videos (+ LESSONS.md, references/PRE_RENDER_CHECKLIST.md)',
- 'idea': 'skill original-shorts-storyteller (claim ledger, 2 sources per claim, the Fork) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md`',
+ 'idea': 'skill retention-script (`python3 tools/qa_script.py <script.txt> --stickman` ≥ 85) · skill original-shorts-storyteller (claim ledger, 2 sources per claim, the Fork) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md`',
  'voice': 'owner PVC voice · tools/stt.py → tools/tighten_vo.py (gaps > 0.7 s → 0.25 s, RETENTION_SPEC_RICKS) · mouths only on quoted lines',
  'build': 'stickman references CINEMATOGRAPHY.md + RETENTION_SPEC_RICKS.md (timeline.ts beats) + SETS.md + WORLD_PHYSICS.md (LEARN-IT) + PEOPLE_AND_DRESS.md + CHARACTERS.md + RIG_ENGINE_SPEC.md + the MASTER STICKMAN SPEC (CLAUDE.md end) · skills animation-physics (04 HOLDING) + biomechanical-acting + motion-lab · skill scene-detail · skill viral-polish (safe zones, sound) · SOUND RULE in stickman LESSONS.md',
  'qa': 'AUTO-QA runs tools/qa_all.py after every render (bash tools/render_qa.sh for background renders) · skill frame-critic · /physics-audit · PRE_RENDER_CHECKLIST.md · master → `qa_all.py --final` · log docs/opener_log_stickman.md + stickman LESSONS.md · "Caught and fixed" list',

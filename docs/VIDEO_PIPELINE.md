@@ -10,7 +10,7 @@ Channel rules never cross: a skill marked ✝ is Christian-only, ✦ Stickman-on
 | # | Stage | Load / run (in order) | Evidence it was done |
 |---|---|---|---|
 | C0 | Any video request | `HOOK_MASTER_SKILL.md` (mandatory) · `docs/RULES_CURRENT.md` · ✝ `apostolic-shorts` (+ its LESSONS.md) | `[3-SECOND HOOK AUDIT]` printed first |
-| C1 | Idea → script | ✝ `/engage` (CHANNEL_DIRECTION.md, ENGAGEMENT_TOOLBOX/PLAYBOOK, engagement_log) · ⇄ `swipe-stopper` → `python3 tools/pick_opener.py --type <t>` · apostolic-shorts `references/CLARITY_PASS.md` · the High-Intrigue standards (SKILL.md end) · HOOKS.md | brief with hook stack, opener family, length reason, "Clarity check" block, the four aims |
+| C1 | Idea → script | ⇄ `retention-script` (last line first, chain, retention map) → `python3 tools/qa_script.py` ≥ 85 · ✝ `/engage` (CHANNEL_DIRECTION.md, ENGAGEMENT_TOOLBOX/PLAYBOOK, engagement_log) · ⇄ `swipe-stopper` → `python3 tools/pick_opener.py --type <t>` · apostolic-shorts `references/CLARITY_PASS.md` · the High-Intrigue standards (SKILL.md end) · HOOKS.md | brief with hook stack, opener family, length reason, script-as-shot-table, qa_script score, "Clarity check" block, the four aims |
 | C2 | Voice → timings | `tools/stt.py` · `tools/tighten_vo.py` · `tools/qa_pacing.py` · `tools/lipsync.sh` | words.json, mouth.json, pacing PASS |
 | C3 | Shot plan | ✝ `shot-design` (coverage, OTS both ways, angles by meaning, CU eyes y 30–38 %) · ⇄ `swipe-stopper` frame 0–90 · ⇄ `viral-polish` safe zones · color script | shot list with framing/angle/move/reason per beat |
 | C4 | Research the world | `src/lore/` (people, architecture, landscapes, 25 staged scenes) · ✝ `object-truth` (an OBJECT CARD per object ≥ 1 s / focal) · ⇄ `scene-detail` (place + hour, big–medium–small, right trees, mountains never pyramids) | object cards + research notes |
@@ -27,7 +27,7 @@ Channel rules never cross: a skill marked ✝ is Christian-only, ✦ Stickman-on
 | # | Stage | Load / run (in order) | Evidence it was done |
 |---|---|---|---|
 | S0 | Any video request | `HOOK_MASTER_SKILL.md` · ✦ `stickman-videos` (+ LESSONS.md, PRE_RENDER_CHECKLIST.md) — Christian rules OFF | `[3-SECOND HOOK AUDIT]` printed first |
-| S1 | Idea → script | ✦ `original-shorts-storyteller` (Calm Voice, Loud Picture; claim ledger, 2 sources each) · ⇄ `swipe-stopper` → `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md` | script table, claim ledger, the Fork |
+| S1 | Idea → script | ⇄ `retention-script` → `python3 tools/qa_script.py --stickman` ≥ 85 · ✦ `original-shorts-storyteller` (Calm Voice, Loud Picture; claim ledger, 2 sources each) · ⇄ `swipe-stopper` → `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md` | script table, claim ledger, the Fork |
 | S2 | Voice → timings | owner PVC voice · `tools/stt.py` · `tools/tighten_vo.py` · RETENTION_SPEC_RICKS (gaps > 0.7 s → 0.25 s) | words.json |
 | S3 | Shot plan | stickman `references/CINEMATOGRAPHY.md` (MODE A) · RETENTION_SPEC_RICKS (1.8–2.5 s beats) · ⇄ `viral-polish` safe zones | beat timeline `src/stickman/<video>/timeline.ts` |
 | S4 | World + sets | stickman `SETS.md` · `WORLD_PHYSICS.md` (LEARN-IT protocol) · `PEOPLE_AND_DRESS.md` · ⇄ `scene-detail` · ⇄ `painted-light` (only what the owner set for this channel) · Blender rules in CLAUDE.md | plates + anchors |

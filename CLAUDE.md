@@ -15,6 +15,12 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   parts + load path, real size, material/wear, how held/worn, physics, period traps, tells; fidelity L2+ / focal L3; reed pen
 #   not quill, lamp flame at the nozzle, sagging crucified bodies, titulus visible, doors with thickness + pivots). Run
 #   `python3 tools/qa_shots.py draft.mp4` on every draft. Copy-paste prompts: shot-design/references/PRO_PROMPTS.md (P1–P10).
+# ★★ RETENTION SCRIPT (owner 2026-12-10, both channels: "write scripts … knowing ahead of time what would create very high
+#   engagement and long watch time"): load `.claude/skills/retention-script/` for EVERY script — familiar story + hidden detail,
+#   last line first, but/therefore chain, one picture per sentence, a refrain the viewer predicts, re-hook at 35–60 %, answer at
+#   60–75 %, second turn, payoff = short last line, nothing ending-shaped before it; the script is written AS a shot table; score
+#   it before recording with `python3 tools/qa_script.py <script.txt> --answer "…"` (≥ 85, no FAIL; it flags canon's early answer
+#   and prayer's false ending). Research: docs/research/SCRIPT_RETENTION_RESEARCH.md. Log a prediction, then learn from the curve.
 # ★★ VIDEO PIPELINE MAP + SKILL ROUTER (owner 2026-12-10: "make sure all things within all the skills are being used when
 #   needed in all my videos"): `docs/VIDEO_PIPELINE.md` = which skill / command / tool is used at which stage, per channel, with
 #   the EVIDENCE each stage leaves. The UserPromptSubmit hook `.claude/hooks/skill_router.py` reads every owner message, finds
@@ -788,6 +794,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-10] MOTION LAB (owner: "what can you add … to enhance the accuracy … physics, physical movements, proportions … what top channels likely have claude code doing"): new skill `.claude/skills/motion-lab/` — video reference from the owner's phone (`tools/ref_motion.py` → `RefMotion.ts`), simulated chains/ropes/censers/lamps (`VerletChain.ts`, `MotionLab.tsx`), sub-frame motion blur, and the measured motion check `tools/qa_motion.py` on every draft (it found a real one-frame 17 px camera jump in moment v3.1 at 14.23 s). Commands `/act-it-out`, `/physics-audit`.
 * [2026-12-10] AUTO-QA (owner: "check and fix mistakes and make tweaks along the way … make that happen for me"): Claude checks and fixes WITHOUT being asked — code_check hook on every scene edit, auto_qa hook / tools/render_qa.sh on every render (tools/qa_all.py), full-size stills after each scene, fix → re-render the changed frames → re-check, qa_all --final before delivery, and a short "Caught and fixed" list with each video instead of questions. Full rule: the ★★ AUTO-QA block at the top.
 * [2026-12-10] SKILLS USED EVERY TIME (owner: "make sure all things within all the skills are being used when needed"): audit found all 13 skills load and all 57 named tools exist and run; the missing Stickman opener log was created. New: docs/VIDEO_PIPELINE.md (stage map per channel) + the skill_router hook on every message + a logging gate in qa_all --final.
+* [2026-12-10] RETENTION SCRIPT (owner: scripts that are known AHEAD of time to hold viewers; study it in depth): researched (curiosity gap, narrative transportation, concreteness, but/therefore; Zeigarnik found weak) → skill retention-script + tools/qa_script.py (calibrated on 4 real voiceovers, 157 wpm; catches canon's early answer and prayer's false ending). First script: Joseph (docs/joseph/script.md, 100/100).
 * [YYYY-MM-DD] [the rule]
 
 
