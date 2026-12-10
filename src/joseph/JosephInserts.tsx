@@ -8,6 +8,7 @@ import {CharacterRig} from '../engine/CharacterRig';
 import {TempleCourt} from '../figtree/FigProps';
 import {SCRIBE, PHARISEE, LEVITE, GALILEAN_WOMAN, SAMARITAN, ESSENE, TEMPLE_PRIEST, FISHERMAN} from '../lore/loreCast';
 import {Column} from '../fx/Architecture';
+import {Cartouche, Compass, Hill, MapLabel, MapShip, Palm, Parchment, Peak, Pyramid, SeaWaves, Stipple, TravellerIcon, Village, WalledCity, measure, projector, smoothD} from '../engine/IllustratedMap';
 import {CHRIST} from '../characters/cast';
 import {Look} from '../characters/Person';
 import * as M from '../manger/MangerSets';
@@ -171,38 +172,122 @@ export const S8: React.FC<ShotProps> = ({t}) => {
   );
 };
 
-/* ======================= S9 (18.04 → 19.76): "Flee to Egypt." — the map, the route draws on ======================= */
-const ROUTE = 'M 612 742 Q 520 800 448 846 Q 360 900 300 940 Q 236 980 214 1030';
+/* ======================= S9 (18.04 → 19.76): "Flee to Egypt." — an ILLUSTRATED map (skill illustrated-maps) ======================
+   True geography from lon/lat (projector with the cos-lat correction): the Levant coast, Galilee and its lake, the Jordan,
+   the Dead Sea, the Judean hills, the Negev and Sinai between the two gulfs, the Nile with its delta branches (the old
+   Pelusiac branch too), the Fayum, the pyramids. The route is the usual coast road (Gaza → Raphia → Rhinocorura →
+   Pelusium): Matthew names no road and no town in Egypt, so NO town in Egypt is labelled and no distance is claimed. */
+const MP = projector({lon0: 30.4, lat0: 33.9, x0: 40, y0: 170, pxPerDeg: 161});
+const ll = (a: [number, number][]) => a.map(([lo, la]) => MP(lo, la));
+const COAST = ll([[35.47, 34.05], [35.37, 33.56], [35.19, 33.27], [35.07, 32.93], [34.95, 32.83], [34.91, 32.62], [34.89, 32.5], [34.8, 32.2],
+  [34.75, 32.05], [34.69, 31.88], [34.63, 31.79], [34.55, 31.67], [34.43, 31.52], [34.33, 31.42], [34.22, 31.3], [33.95, 31.18], [33.8, 31.15],
+  [33.4, 31.17], [33.0, 31.19], [32.75, 31.12], [32.55, 31.08], [32.3, 31.27], [31.83, 31.52], [31.5, 31.57], [31.0, 31.6], [30.7, 31.52],
+  [30.36, 31.46], [30.1, 31.4]]);
+const SEA = [...COAST, MP(30.1, 34.1), MP(35.47, 34.1)];
+const DESERT = ll([[32.4, 31.07], [33.8, 31.15], [34.22, 31.3], [34.43, 31.52], [34.9, 31.35], [35.35, 31.05], [35.45, 30.6], [36.7, 30.2],
+  [36.7, 27.8], [31.55, 27.8], [31.45, 29.4], [31.5, 30.25], [32.1, 30.8]]);
+const WDESERT = ll([[30.1, 31.2], [30.85, 30.45], [30.95, 29.4], [30.85, 27.8], [30.1, 27.8]]);
+const GREEN_N = ll([[34.95, 34.1], [36.0, 34.1], [36.0, 32.35], [35.3, 32.3], [34.97, 32.55], [34.92, 32.8]]);
+const DELTA = ll([[31.2, 30.2], [30.95, 30.6], [30.7, 31.0], [30.45, 31.3], [30.36, 31.46], [30.7, 31.52], [31.0, 31.6], [31.5, 31.57], [31.83, 31.52],
+  [32.3, 31.27], [32.55, 31.08], [32.25, 30.95], [31.9, 30.75], [31.5, 30.5]]);
+const NILE_UP = ll([[30.85, 27.8], [30.95, 28.6], [31.05, 29.2], [31.2, 29.6], [31.25, 30.0], [31.2, 30.2]]);
+const ROSETTA = ll([[31.2, 30.2], [30.95, 30.6], [30.7, 31.0], [30.45, 31.3], [30.36, 31.46]]);
+const DAMIETTA = ll([[31.2, 30.2], [31.25, 30.6], [31.4, 31.0], [31.6, 31.3], [31.83, 31.52]]);
+const PELUSIAC = ll([[31.2, 30.2], [31.5, 30.5], [31.9, 30.75], [32.25, 30.95], [32.55, 31.08]]);
+const SUEZ = ll([[32.55, 29.97], [32.62, 29.6], [32.72, 29.2], [32.95, 28.8], [33.3, 28.3], [33.45, 27.8], [33.75, 27.8], [33.55, 28.3], [33.2, 28.8],
+  [32.95, 29.2], [32.8, 29.6], [32.62, 29.97]]);
+const AQABA = ll([[34.92, 29.52], [34.75, 29.0], [34.6, 28.5], [34.45, 27.8], [34.68, 27.8], [34.82, 28.5], [34.92, 29.0], [35.02, 29.55]]);
+const JORDAN = ll([[35.6, 33.15], [35.62, 33.0], [35.6, 32.9], [35.58, 32.71], [35.55, 32.5], [35.58, 32.3], [35.53, 32.1], [35.56, 31.9], [35.55, 31.77]]);
+const DEADSEA = ll([[35.5, 31.77], [35.58, 31.6], [35.6, 31.4], [35.55, 31.1], [35.45, 31.05], [35.4, 31.3], [35.42, 31.6]]);
+const KINNERET = ll([[35.55, 32.9], [35.65, 32.86], [35.65, 32.74], [35.58, 32.7], [35.52, 32.8]]);
+const BARDAWIL = ll([[32.8, 31.12], [33.1, 31.06], [33.38, 31.12], [33.1, 31.15]]);
+const ROUTE_PTS = ll([[35.2, 31.7], [35.0, 31.62], [34.75, 31.56], [34.46, 31.5], [34.3, 31.36], [34.22, 31.27], [33.95, 31.12], [33.8, 31.08],
+  [33.4, 31.01], [33.0, 31.0], [32.7, 30.98], [32.55, 31.0], [32.25, 30.86], [31.95, 30.72], [31.72, 30.62]]);
+const ROUTE_M = measure(ROUTE_PTS);
+const HILLS_J = ll([[35.12, 31.92], [35.27, 31.95], [35.0, 31.45], [35.4, 31.15], [35.1, 32.2], [35.25, 32.3],
+  [35.4, 33.1], [35.2, 33.05], [35.78, 31.75], [35.8, 31.45], [35.75, 31.15], [35.85, 32.2]]);
+const PEAKS = ll([[33.95, 28.55], [34.18, 28.7], [33.7, 28.85], [34.35, 28.95], [33.55, 29.15], [34.05, 29.05]]);
+const PLATEAU = ll([[33.6, 29.75], [34.0, 29.85], [34.4, 30.05], [33.2, 29.9], [34.7, 30.4], [34.3, 30.6], [33.6, 30.45]]);
+const PALMS = ll([[31.05, 30.45], [31.35, 30.85], [30.8, 30.95], [31.6, 31.15], [31.15, 29.4], [31.15, 28.95], [30.98, 28.4], [32.0, 30.9]]);
 export const S9: React.FC<ShotProps> = ({t}) => {
-  const draw = easeOut((t - (T.egypt - 0.25)) / 0.7);
-  const len = 560;
+  const draw = smooth(clamp((t - 18.22) / 1.38));
+  const head = ROUTE_M.at(draw);
+  const [bx, by] = MP(35.2, 31.7), [jx, jy] = MP(35.23, 31.8), [nx, ny] = MP(35.3, 32.7), [gx, gy] = MP(34.46, 31.5);
+  const egyptPop = pop(t, T.egypt - 0.05);
   return (
     <Wrap t={t} seed="j9" grade="covenant" particles={null}>
       <Svg>
-        <Cam t={t} keys={[{t: 18.04, x: 560, y: 900, z: 1.18}, {t: 19.8, x: 480, y: 1000, z: 1.06, ease: 'sine'}]}>
-          <rect x={-200} y={-200} width={1480} height={2320} fill="#2E2014" />
-          <rect x={40} y={180} width={1000} height={1080} rx={10} fill={PARCH} stroke={INK} strokeWidth={7} />
-          {/* the Great Sea (west), coastline of Canaan bending west to the Nile delta */}
-          <path d="M 44 184 L 500 184 Q 470 420 440 600 Q 420 760 404 820 Q 300 900 140 930 L 44 940 Z" fill="#9EC0CE" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-          {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${120 + i * 70} ${300 + i * 140} q 30 -12 60 0 q 30 12 60 0`} stroke="#7AA0B4" strokeWidth={4} fill="none" />)}
-          {/* the Nile and its delta */}
-          <path d="M 214 1250 L 214 1080 M 214 1080 L 150 940 M 214 1080 L 200 940 M 214 1080 L 270 940" stroke="#6A9AB4" strokeWidth={7} fill="none" strokeLinecap="round" />
-          {/* Galilee lake, Jordan, Dead Sea */}
-          <ellipse cx={700} cy={410} rx={30} ry={46} fill="#9EC0CE" stroke={INK} strokeWidth={4} />
-          <path d="M 700 456 Q 712 560 698 690" stroke="#6A9AB4" strokeWidth={5} fill="none" />
-          <ellipse cx={700} cy={760} rx={28} ry={80} fill="#9EC0CE" stroke={INK} strokeWidth={4} />
-          {/* hills hatching */}
-          {[[600, 560], [640, 640], [560, 500], [800, 600], [820, 860]].map(([x, y], i) => <path key={i} d={`M ${x - 26} ${y} l 26 -24 l 26 24`} stroke="#A88A60" strokeWidth={4} fill="none" />)}
-          {/* places */}
-          {[['NAZARETH', 612, 430, 1], ['BETHLEHEM', 612, 742, 1]].map(([n, x, y], i) => (
-            <g key={i}><circle cx={x as number} cy={y as number} r={13} fill={RED} stroke={INK} strokeWidth={4} />
-              <text x={(x as number) - 24} y={(y as number) + 12} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#2A1E14" stroke="#EFE3C8" strokeWidth={10} paintOrder="stroke" strokeLinejoin="round">{n}</text></g>
-          ))}
-          <text x={330} y={1085} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={56} fill="#2A1E14" opacity={ramp(t, T.egypt - 0.1, 0.2)}>EGYPT</text>
-          {/* the route: dotted, drawing on from Bethlehem to Egypt */}
-          <path d={ROUTE} stroke={RED} strokeWidth={9} fill="none" strokeLinecap="round" strokeDasharray={`${len * draw} ${len}`} />
-          <path d={ROUTE} stroke={PARCH} strokeWidth={4} fill="none" strokeDasharray="10 16" opacity={draw > 0 ? 1 : 0} />
-          {draw > 0.98 && <path d="M 214 1030 l -18 -30 l 36 0 Z" fill={RED} stroke={INK} strokeWidth={3} transform="rotate(20 214 1030)" />}
+        <defs><clipPath id="j9card"><rect x={46} y={176} width={988} height={1088} rx={6} /></clipPath></defs>
+        <Cam t={t} keys={[{t: 18.04, x: 760, y: 610, z: 1.42}, {t: 18.45, x: 745, y: 615, z: 1.4, ease: 'sine'}, {t: 19.7, x: 545, y: 760, z: 1.08}]}>
+          <rect x={-200} y={-200} width={1480} height={2320} fill="#2B1D12" />
+          <Parchment x={40} y={170} w={1000} h={1100} seed="j9" />
+          <g clipPath="url(#j9card)">
+            {/* lands: deserts ochre with stipple, the fertile north green, the delta + Nile valley green */}
+            <path d={smoothD(DESERT, true)} fill="#E4C88E" opacity={0.75} />
+            <path d={smoothD(WDESERT, true)} fill="#E4C88E" opacity={0.75} />
+            <Stipple area={[MP(31.5, 31)[0], MP(31.5, 31)[1], MP(36.6, 27.8)[0], MP(36.6, 27.8)[1]]} n={170} seed="j9d" clip="j9card" />
+            <Stipple area={[MP(30.1, 31)[0], MP(30.1, 31)[1], MP(30.8, 27.8)[0], MP(30.8, 27.8)[1]]} n={30} seed="j9w" />
+            <path d={smoothD(GREEN_N, true)} fill="#B9C98E" opacity={0.75} />
+            <path d={smoothD(DELTA, true)} fill="#A9C484" opacity={0.9} />
+            {/* field strips in the delta */}
+            {Array.from({length: 14}).map((_, i) => {
+              const [fx, fy] = MP(30.75 + (i % 5) * 0.22 + random(`j9f${i}`) * 0.08, 30.65 + Math.floor(i / 5) * 0.25);
+              return <rect key={i} x={fx} y={fy} width={20} height={11} transform={`rotate(${-20 + random(`j9g${i}`) * 40} ${fx} ${fy})`} fill="none" stroke="#6E8E50" strokeWidth={2} opacity={0.8} />;
+            })}
+            <path d={smoothD(NILE_UP)} stroke="#A9C484" strokeWidth={34} fill="none" strokeLinecap="round" opacity={0.9} />
+            {/* the Fayum oasis + Lake Moeris */}
+            <ellipse cx={MP(30.8, 29.3)[0]} cy={MP(30.8, 29.3)[1]} rx={24} ry={18} fill="#A9C484" />
+            <ellipse cx={MP(30.62, 29.45)[0]} cy={MP(30.62, 29.45)[1]} rx={14} ry={5} fill="#8FB6C8" stroke={INK} strokeWidth={1.6} />
+            {/* the sea */}
+            <path d={smoothD(SEA, true)} fill="#A9C8D2" />
+            <path d={smoothD(COAST)} stroke="#7FA9BB" strokeWidth={22} fill="none" opacity={0.55} strokeLinejoin="round" />
+            <path d={smoothD(COAST)} stroke={INK} strokeWidth={4} fill="none" strokeLinejoin="round" />
+            <SeaWaves t={t} area={[60, 190, 760, 560]} n={22} seed="j9s" />
+            <path d={smoothD(SUEZ, true)} fill="#A9C8D2" stroke={INK} strokeWidth={3} />
+            <path d={smoothD(AQABA, true)} fill="#A9C8D2" stroke={INK} strokeWidth={3} />
+            <path d={smoothD(BARDAWIL, true)} fill="#A9C8D2" stroke={INK} strokeWidth={2} />
+            {/* rivers taper: the Nile and its branches, the Jordan */}
+            <path d={smoothD(NILE_UP)} stroke="#4E86A6" strokeWidth={6} fill="none" strokeLinecap="round" />
+            <path d={smoothD(ROSETTA)} stroke="#4E86A6" strokeWidth={4.5} fill="none" strokeLinecap="round" />
+            <path d={smoothD(DAMIETTA)} stroke="#4E86A6" strokeWidth={4.5} fill="none" strokeLinecap="round" />
+            <path d={smoothD(PELUSIAC)} stroke="#4E86A6" strokeWidth={3} fill="none" strokeLinecap="round" opacity={0.85} />
+            <path d={smoothD(JORDAN)} stroke="#4E86A6" strokeWidth={3.5} fill="none" strokeLinecap="round" />
+            <path d={smoothD(KINNERET, true)} fill="#A9C8D2" stroke={INK} strokeWidth={2.6} />
+            <path d={smoothD(DEADSEA, true)} fill="#9FC0C4" stroke={INK} strokeWidth={2.6} />
+            {/* relief: Judean/Galilean hills, the Sinai granite peaks, the Tih plateau */}
+            {HILLS_J.map(([x, y], i) => <Hill key={i} x={x} y={y} s={0.85} />)}
+            {PLATEAU.map(([x, y], i) => <Hill key={i} x={x} y={y} s={0.95} color="#A27C48" />)}
+            {PEAKS.map(([x, y], i) => <Peak key={i} x={x} y={y} s={1.05} />)}
+            {PALMS.map(([x, y], i) => <Palm key={i} x={x} y={y} s={1.1} />)}
+            {[[31.13, 29.98], [31.1, 29.96], [31.16, 29.95]].map(([lo, la], i) => { const [x, y] = MP(lo, la); return <Pyramid key={i} x={x - 18 + i * 14} y={y + 6 - i * 3} s={0.75 - i * 0.12} />; })}
+            <MapShip x={MP(33.6, 32.1)[0] - (t - 18) * 6} y={MP(33.6, 32.1)[1]} t={t} s={1.1} />
+            <MapShip x={MP(31.3, 32.6)[0] + (t - 18) * 4} y={MP(31.3, 32.6)[1]} t={t + 1.3} s={0.85} />
+            {/* region names (old-map lettering) */}
+            <MapLabel x={MP(32.5, 32.75)[0]} y={MP(32.5, 32.75)[1]} text="THE GREAT SEA" size={34} region />
+            <MapLabel x={MP(35.45, 33.12)[0]} y={MP(35.45, 33.12)[1]} text="GALILEE" size={22} region />
+            <MapLabel x={MP(35.12, 31.27)[0]} y={MP(35.12, 31.27)[1]} text="JUDEA" size={22} region />
+            <MapLabel x={MP(34.0, 29.6)[0]} y={MP(34.0, 29.6)[1]} text="SINAI" size={30} region />
+            <MapLabel x={MP(31.08, 28.85)[0] - 16} y={MP(31.08, 28.85)[1]} text="NILE" size={18} region rotate={-72} />
+            {/* towns: walled Jerusalem with the Temple, Bethlehem, Nazareth, Gaza */}
+            <Village x={nx} y={ny} s={1.0} />
+            <circle cx={nx} cy={ny + 6} r={6} fill="#9E2B22" stroke={INK} strokeWidth={2} />
+            <MapLabel x={nx - 18} y={ny + 14} text="NAZARETH" size={24} anchor="end" />
+            <WalledCity x={jx} y={jy} s={0.9} />
+            <MapLabel x={jx + 24} y={jy - 12} text="JERUSALEM" size={20} anchor="start" />
+            <circle cx={bx} cy={by} r={9} fill="#9E2B22" stroke={INK} strokeWidth={3} />
+            <MapLabel x={bx - 14} y={by - 6} text="BETHLEHEM" size={24} anchor="end" />
+            <circle cx={gx} cy={gy} r={5.5} fill={INK} />
+            <MapLabel x={gx - 10} y={gy + 4} text="GAZA" size={18} anchor="end" />
+            {/* the route draws on: red road, footprints inside it, the family riding at its head */}
+            <path d={'M ' + head.upto.map((p) => p.join(' ')).join(' L ')} stroke="#9E2B22" strokeWidth={8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path d={'M ' + head.upto.map((p) => p.join(' ')).join(' L ')} stroke="#F4E6C4" strokeWidth={3} fill="none" strokeDasharray="4 10" strokeLinecap="round" />
+            {<TravellerIcon x={head.p[0]} y={head.p[1] + 44} ang={head.ang} t={t} s={1.05} />}
+            <g transform={`translate(${MP(32.15, 29.9)[0]} ${MP(32.15, 29.9)[1]}) scale(${egyptPop})`} opacity={egyptPop > 0 ? 1 : 0}>
+              <MapLabel x={0} y={0} text="EGYPT" size={60} region />
+            </g>
+          </g>
+          <Compass x={MP(34.0, 33.45)[0]} y={MP(34.0, 33.45)[1]} s={0.9} />
+          <Cartouche x={MP(32.0, 32.05)[0]} y={MP(32.0, 32.05)[1]} w={430} text="THE FLIGHT INTO EGYPT" size={30} />
         </Cam>
         <Stamp text="MATTHEW 2:13" t={t} at={T.flee + 0.05} y={300} />
       </Svg>
