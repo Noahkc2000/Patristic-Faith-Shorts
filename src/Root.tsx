@@ -60,6 +60,7 @@ import {WarThumbA, WarThumbB} from './war/WarThumb';
 import {TrinityDoveTest} from './trinity/TrinityTests';
 import {TrinityVideo, trinityDuration} from './trinity/TrinityVideo';
 import {MomentVideo, momentDuration} from './moment/MomentVideo';
+import {JosephVideo, josephDuration} from './joseph/JosephVideo';
 import {Stylized3DDemo} from './engine/Stylized3DDemo';
 import {PaintedLightTest} from './engine/PaintedLightTest';
 import {NatureKitTest} from './engine/NatureKitTest';
@@ -185,6 +186,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WarThumbA" component={WarThumbA} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="WarThumbB" component={WarThumbB} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="MomentVideo" component={MomentVideo} durationInFrames={momentDuration} fps={FPS} width={W} height={H} />
+    <Composition id="JosephVideo" component={JosephVideo} durationInFrames={josephDuration} fps={FPS} width={W} height={H} />
     <Composition id="TrinityVideo" component={TrinityVideo} durationInFrames={trinityDuration} fps={FPS} width={W} height={H} />
     <Composition id="TrinityDoveTest" component={TrinityDoveTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="Stylized3DDemo" component={Stylized3DDemo} durationInFrames={180} fps={FPS} width={W} height={H} />

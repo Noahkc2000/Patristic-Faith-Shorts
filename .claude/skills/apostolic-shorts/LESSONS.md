@@ -667,3 +667,14 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - Run qa_motion on every draft; look at the flagged frames before fixing (an expo punch-in decays over frames and is fine; a
   pop has stillness on BOTH sides).
 - Anything hanging from a moving hand is simulated (`chainAt`): censers, lamps, prayer ropes, rope lashings — never a sine.
+
+## Joseph v1 (2026-12-10, built from the owner's Marcus VO, samples waived)
+- A SEATED SLEEPER on the rig = the standing figure lowered into the floor (SIT_DROP 0.62 m) + `hideBelow`; in wide shots the
+  lower robe still shows below the mat, so clip the figure at floor level (`clipUp` on the Joseph `Who`, rig units above the feet).
+- A lap blanket projected from 3D points looks like a board in close-ups if the knees are high and near the lens: keep knees
+  low (≈0.34 m), give it a wavy hem and fold shadows (`Blanket` in src/joseph/JosephScenes.tsx).
+- Small window openings are never a flat pure-black panel: sill, lintel, bars, a dark-brown interior.
+- Working at a bench seen from the front = the desk method (body layer → bench in `fg3d` → arms layer); the tool sits UNDER the
+  hands at true size (a Roman plane ≈ 37 cm), never hidden by stacked fists.
+- 'grief' adds tears (owner banned) → use 'sad'/'solemn'; 'resolve' is not an emotion → 'conviction'.
+- When the main character never speaks, the lip-sync is one span: only the payoff word ("Jesus.") moves his mouth.

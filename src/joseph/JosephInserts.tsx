@@ -1,0 +1,320 @@
+/* Joseph — the 2D insert shots: the "who speaks" ledger, Herod's torches over Bethlehem, the map to Egypt, the crown that
+   falls, the Matthew page ("he got up" ×3), the Temple court (Luke 2:48), the manger and the last word. Everything that is
+   read on screen is Scripture or a plain fact, readable on mute (CHANNEL_DIRECTION §8A). */
+import React from 'react';
+import {AbsoluteFill, random} from 'remotion';
+import {Cam} from '../components/Cam';
+import {CharacterRig} from '../engine/CharacterRig';
+import {TempleCourt} from '../figtree/FigProps';
+import {SCRIBE, PHARISEE} from '../lore/loreCast';
+import {CHRIST} from '../characters/cast';
+import {Look} from '../characters/Person';
+import * as M from '../manger/MangerSets';
+import {CaveInterior} from '../manger/MangerScenes';
+import {Shade} from '../god2/God2Scenes';
+import {FONT, GOLD_L, INK, Label, SERIF, Stamp, Wrap, clamp, easeOut, lerp, pop, ramp, shakeAt, smooth, JOSEPH, MARY} from './JosephScenes';
+import {ShotProps, T, josephLip} from './josephTimes';
+
+const svgFull: React.CSSProperties = {position: 'absolute', inset: 0};
+const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={svgFull}>{children}</svg>
+);
+const PARCH = '#EFE2C2', PARCH_D = '#D8C49A', RED = '#9E2B22';
+
+/* ======================= S3 (3.55 → 5.86): the ledger — who speaks in the birth stories? ======================= */
+const ROWS: {who: string; ref: string; at: number}[] = [
+  {who: 'MARY', ref: 'LUKE 1:38', at: 3.6},
+  {who: 'ZECHARIAH', ref: 'LUKE 1:18', at: 3.92},
+  {who: 'ELIZABETH', ref: 'LUKE 1:42', at: 4.24},
+  {who: 'THE SHEPHERDS', ref: 'LUKE 2:15', at: 4.56},
+];
+export const S3: React.FC<ShotProps> = ({t}) => {
+  const jo = 4.88, zero = T.bible1;
+  const [sx, sy] = shakeAt(t, zero, 6);
+  return (
+    <Wrap t={t} seed="j3" grade="covenant" particles="dust">
+      <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}>
+        <Svg>
+          <Cam t={t} keys={[{t: 3.55, x: 540, y: 990, z: 1.0}, {t: 5.9, x: 540, y: 1010, z: 1.05, ease: 'sine'}]}>
+            {/* lamp-lit table, the sheet lying on it */}
+            <rect x={-200} y={-200} width={1480} height={2320} fill="#3A2616" />
+            <rect x={-200} y={-200} width={1480} height={2320} fill="url(#jl_v)" />
+            <defs><radialGradient id="jl_v" cx="0.5" cy="0.45" r="0.7"><stop offset="0" stopColor="#7A5030" stopOpacity={0.9} /><stop offset="1" stopColor="#120A05" stopOpacity={0.95} /></radialGradient></defs>
+            <g transform="rotate(-1.5 540 900)">
+              <rect x={120} y={360} width={840} height={1060} rx={8} fill={PARCH} stroke={INK} strokeWidth={7} />
+              <rect x={150} y={390} width={780} height={1000} rx={4} fill="none" stroke={PARCH_D} strokeWidth={4} />
+              <text x={540} y={478} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={50} fill={RED} letterSpacing={4}>WHO SPEAKS?</text>
+              <text x={540} y={530} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={34} fill="#5A4030">the birth of Jesus · Matthew 1–2, Luke 1–2</text>
+              {ROWS.map((r, i) => {
+                const s = pop(t, r.at);
+                if (s <= 0) return null;
+                const y = 630 + i * 112;
+                return (
+                  <g key={i} transform={`translate(190 ${y}) scale(${s})`}>
+                    <text x={0} y={0} fontFamily={FONT} fontWeight={900} fontSize={46} fill="#2A1E14">{r.who}</text>
+                    <text x={700} y={0} textAnchor="end" fontFamily={FONT} fontWeight={800} fontSize={28} fill="#7A5A40">{r.ref}</text>
+                    <path d="M 0 22 L 700 22" stroke={PARCH_D} strokeWidth={3} />
+                    {/* speech mark = a quote glyph, green tick */}
+                    <path d={`M ${540} -16 l 12 14 l 24 -30`} stroke="#3E7A3A" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                  </g>
+                );
+              })}
+              {pop(t, jo) > 0 && (
+                <g transform={`translate(190 ${630 + 4 * 112 + 20}) scale(${pop(t, jo)})`}>
+                  <rect x={-20} y={-62} width={740} height={92} rx={8} fill="#E8D2A0" opacity={0.6} />
+                  <text x={0} y={0} fontFamily={FONT} fontWeight={900} fontSize={54} fill="#2A1E14">JOSEPH</text>
+                  <path d="M 0 22 L 700 22" stroke={PARCH_D} strokeWidth={3} />
+                </g>
+              )}
+              {/* the stamp: 0 WORDS, slammed on "Bible" */}
+              {t >= zero && (
+                <g transform={`translate(700 ${630 + 4 * 112 + 4}) rotate(-8) scale(${lerp(1.6, 1, easeOut((t - zero) / 0.12))})`} opacity={clamp((t - zero) / 0.06)}>
+                  <rect x={-150} y={-56} width={300} height={100} rx={10} fill="none" stroke={RED} strokeWidth={9} />
+                  <text x={0} y={18} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={60} fill={RED}>0 WORDS</text>
+                </g>
+              )}
+            </g>
+          </Cam>
+        </Svg>
+      </AbsoluteFill>
+    </Wrap>
+  );
+};
+
+/* ======================= S8 (16.48 → 18.04): "Herod wants the child dead." — torches on the road to Bethlehem ======================= */
+const STARS = M.makeStars('jh', 160, -100, -100, 1280, 1100);
+export const S8: React.FC<ShotProps> = ({t}) => {
+  const u = (t - 16.3) / 1.9;
+  return (
+    <Wrap t={t} seed="j8" grade="trial" particles={null} light={{color: '#FF9A4A', angle: 200, strength: 0.5}}>
+      <Svg>
+        <Cam t={t} keys={[{t: 16.48, x: 540, y: 940, z: 1.0}, {t: 18.1, x: 560, y: 980, z: 1.12, ease: 'sine'}]}>
+          <M.NightSky />
+          <M.Stars stars={STARS} t={t} o={0.8} />
+          <M.NightHills y={1180} t={t} />
+          {/* the road winding up to the village, and a line of torches on it (soldiers, unseen in the dark) */}
+          <path d="M 1180 1500 Q 900 1420 820 1300 Q 760 1210 600 1130" stroke="#3A3A5C" strokeWidth={26} fill="none" opacity={0.8} />
+          {Array.from({length: 9}).map((_, i) => {
+            const k = clamp(u * 0.55 + 0.25 - i * 0.055);
+            // point along the road (quadratic segments)
+            const a = k < 0.5 ? k / 0.5 : 1, b = k < 0.5 ? 0 : (k - 0.5) / 0.5;
+            const qx = (p0: number, p1: number, p2: number, s: number) => (1 - s) * (1 - s) * p0 + 2 * (1 - s) * s * p1 + s * s * p2;
+            const x = k < 0.5 ? qx(1180, 900, 820, a) : qx(820, 760, 600, b);
+            const y = k < 0.5 ? qx(1500, 1420, 1300, a) : qx(1300, 1210, 1130, b);
+            const fl = 0.8 + Math.sin(t * 13 + i * 2.1) * 0.2;
+            const sc = 0.6 + (y - 1100) / 700;
+            return (
+              <g key={i}>
+                <circle cx={x} cy={y - 30 * sc} r={46 * sc * fl} fill="#FF8A3A" opacity={0.22} style={{filter: 'blur(8px)'}} />
+                <path d={`M ${x - 5 * sc} ${y - 24 * sc} Q ${x + Math.sin(t * 9 + i) * 3} ${y - (54 + 8 * fl) * sc} ${x + 5 * sc} ${y - 24 * sc} Z`} fill="#FFC060" />
+                <rect x={x - 2 * sc} y={y - 24 * sc} width={4 * sc} height={30 * sc} fill="#1A1410" />
+              </g>
+            );
+          })}
+        </Cam>
+        <Stamp text="HEROD THE GREAT · MATTHEW 2:13" t={t} at={T.herod1 + 0.05} y={300} />
+      </Svg>
+    </Wrap>
+  );
+};
+
+/* ======================= S9 (18.04 → 19.76): "Flee to Egypt." — the map, the route draws on ======================= */
+const ROUTE = 'M 612 742 Q 520 800 448 846 Q 360 900 300 940 Q 236 980 214 1030';
+export const S9: React.FC<ShotProps> = ({t}) => {
+  const draw = easeOut((t - (T.egypt - 0.25)) / 0.7);
+  const len = 560;
+  return (
+    <Wrap t={t} seed="j9" grade="covenant" particles={null}>
+      <Svg>
+        <Cam t={t} keys={[{t: 18.04, x: 560, y: 900, z: 1.18}, {t: 19.8, x: 480, y: 1000, z: 1.06, ease: 'sine'}]}>
+          <rect x={-200} y={-200} width={1480} height={2320} fill="#2E2014" />
+          <rect x={40} y={180} width={1000} height={1080} rx={10} fill={PARCH} stroke={INK} strokeWidth={7} />
+          {/* the Great Sea (west), coastline of Canaan bending west to the Nile delta */}
+          <path d="M 44 184 L 500 184 Q 470 420 440 600 Q 420 760 404 820 Q 300 900 140 930 L 44 940 Z" fill="#9EC0CE" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${120 + i * 70} ${300 + i * 140} q 30 -12 60 0 q 30 12 60 0`} stroke="#7AA0B4" strokeWidth={4} fill="none" />)}
+          {/* the Nile and its delta */}
+          <path d="M 214 1250 L 214 1080 M 214 1080 L 150 940 M 214 1080 L 200 940 M 214 1080 L 270 940" stroke="#6A9AB4" strokeWidth={7} fill="none" strokeLinecap="round" />
+          {/* Galilee lake, Jordan, Dead Sea */}
+          <ellipse cx={700} cy={410} rx={30} ry={46} fill="#9EC0CE" stroke={INK} strokeWidth={4} />
+          <path d="M 700 456 Q 712 560 698 690" stroke="#6A9AB4" strokeWidth={5} fill="none" />
+          <ellipse cx={700} cy={760} rx={28} ry={80} fill="#9EC0CE" stroke={INK} strokeWidth={4} />
+          {/* hills hatching */}
+          {[[600, 560], [640, 640], [560, 500], [800, 600], [820, 860]].map(([x, y], i) => <path key={i} d={`M ${x - 26} ${y} l 26 -24 l 26 24`} stroke="#A88A60" strokeWidth={4} fill="none" />)}
+          {/* places */}
+          {[['NAZARETH', 612, 430, 1], ['BETHLEHEM', 612, 742, 1]].map(([n, x, y], i) => (
+            <g key={i}><circle cx={x as number} cy={y as number} r={13} fill={RED} stroke={INK} strokeWidth={4} />
+              <text x={(x as number) + 24} y={(y as number) + 12} fontFamily={FONT} fontWeight={900} fontSize={34} fill="#2A1E14">{n}</text></g>
+          ))}
+          <text x={330} y={1085} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={56} fill="#2A1E14" opacity={ramp(t, T.egypt - 0.1, 0.2)}>EGYPT</text>
+          {/* the route: dotted, drawing on from Bethlehem to Egypt */}
+          <path d={ROUTE} stroke={RED} strokeWidth={9} fill="none" strokeLinecap="round" strokeDasharray={`${len * draw} ${len}`} />
+          <path d={ROUTE} stroke={PARCH} strokeWidth={4} fill="none" strokeDasharray="10 16" opacity={draw > 0 ? 1 : 0} />
+          {draw > 0.98 && <path d="M 214 1030 l -18 -30 l 36 0 Z" fill={RED} stroke={INK} strokeWidth={3} transform="rotate(20 214 1030)" />}
+        </Cam>
+        <Stamp text="MATTHEW 2:13" t={t} at={T.flee + 0.05} y={300} />
+      </Svg>
+    </Wrap>
+  );
+};
+
+/* ======================= S11 (21.62 → 22.40): "Herod dies." — the crown falls and rolls to a stop ======================= */
+const Crown: React.FC<{s: number}> = ({s}) => (
+  <g transform={`scale(${s})`}>
+    <path d="M -110 30 L -110 -40 L -70 -6 L -36 -64 L 0 -14 L 36 -64 L 70 -6 L 110 -40 L 110 30 Z" fill="#D9A53A" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <rect x={-114} y={18} width={228} height={30} rx={6} fill="#B8862E" stroke={INK} strokeWidth={7} />
+    {[-60, 0, 60].map((x, i) => <circle key={i} cx={x} cy={33} r={9} fill={['#9E2B22', '#2F5A8A', '#3E7A3A'][i]} stroke={INK} strokeWidth={3} />)}
+    <path d="M -96 -20 L -96 14" stroke="#F2D27A" strokeWidth={6} opacity={0.7} />
+  </g>
+);
+export const S11: React.FC<ShotProps> = ({t}) => {
+  const t0 = T.herod2 + 0.02;
+  // fall (½gt²) → one low bounce (stone, restitution 0.2) → roll to the right with a decaying wobble
+  const u = t - t0, g = 9.8 * 380;                              // px/s² at this scale
+  const land = 0.16;
+  let y = 1000, rot = -18, x = 470;
+  if (u < land) { y = 620 + 0.5 * g * u * u; rot = -18 + u * 60; }
+  else {
+    const v = u - land;
+    const b = Math.max(0, 70 * Math.sin(Math.min(1, v / 0.14) * Math.PI)) * Math.exp(-v * 10);
+    y = 1000 - b; x = 470 + 170 * (1 - Math.exp(-v * 3.2));
+    rot = -8 + 38 * (1 - Math.exp(-v * 3.2)) + Math.sin(v * 22) * 12 * Math.exp(-v * 5);
+  }
+  y = Math.min(y, 1000);
+  const [sx, sy] = shakeAt(t, t0 + land, 5);
+  return (
+    <Wrap t={t} seed="j11" grade="grief" particles="dust">
+      <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px)`}}>
+        <Svg>
+          <defs><linearGradient id="jc_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1A1512" /><stop offset="0.5" stopColor="#3A2E26" /><stop offset="1" stopColor="#5A4A3E" /></linearGradient></defs>
+          <rect width={1080} height={1920} fill="url(#jc_f)" />
+          {/* marble floor slabs in perspective */}
+          {Array.from({length: 9}).map((_, i) => <path key={i} d={`M ${540 + (i - 4) * 60} 700 L ${540 + (i - 4) * 340} 1920`} stroke="#241C16" strokeWidth={4} />)}
+          {[760, 860, 1000, 1200, 1480].map((y0, i) => <path key={i} d={`M 0 ${y0} L 1080 ${y0}`} stroke="#241C16" strokeWidth={4} />)}
+          <ellipse cx={x} cy={1048} rx={140 * (0.6 + 0.4 * clamp(y / 1000))} ry={18} fill="#000" opacity={0.45 * clamp((y - 600) / 400)} />
+          <g transform={`translate(${x} ${y}) rotate(${rot})`}><Crown s={1.45} /></g>
+          {/* a puff of dust where it lands */}
+          {u > land && u < land + 0.5 && Array.from({length: 7}).map((_, i) => {
+            const k = (u - land) / 0.5, a = (i / 6) * Math.PI;
+            return <circle key={i} cx={470 + Math.cos(a) * 140 * k} cy={1040 - Math.sin(a) * 40 * k} r={10 + 20 * k} fill="#8A7A6A" opacity={0.35 * (1 - k)} />;
+          })}
+        </Svg>
+      </AbsoluteFill>
+      <Svg>
+        <Stamp text="MATTHEW 2:19" t={t} at={T.dies + 0.05} y={300} />
+      </Svg>
+    </Wrap>
+  );
+};
+
+/* ======================= S13 (24.72 → 28.92): the Matthew page — "he got up" three times ======================= */
+const LINES: {ref: string; greek: string; rest: string; at: number; glow: number}[] = [
+  {ref: '1:24', greek: 'ἐγερθεὶς', rest: '…and took Mary home', at: T.times, glow: T.he5},
+  {ref: '2:14', greek: 'ἐγερθεὶς', rest: '…and fled by night', at: T.matthew, glow: T.got},
+  {ref: '2:21', greek: 'ἐγερθεὶς', rest: '…and came back home', at: T.writes, glow: T.up3},
+];
+export const S13: React.FC<ShotProps> = ({t}) => (
+  <Wrap t={t} seed="j13" grade="covenant" particles="dust">
+    <Svg>
+      <Cam t={t} keys={[{t: 24.72, x: 540, y: 880, z: 1.0}, {t: 27.6, x: 540, y: 890, z: 1.04, ease: 'sine'}, {t: 28.95, x: 540, y: 900, z: 1.08, ease: 'cubic'}]}>
+        <rect x={-200} y={-200} width={1480} height={2320} fill="#2E2014" />
+        <rect x={60} y={300} width={960} height={880} rx={10} fill={PARCH} stroke={INK} strokeWidth={7} />
+        <text x={540} y={410} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={58} fill={RED} letterSpacing={6}>MATTHEW</text>
+        <text x={540} y={466} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={36} fill="#5A4030">the same Greek word, three times</text>
+        {LINES.map((l, i) => {
+          const s = pop(t, l.at);
+          if (s <= 0) return null;
+          const y = 550 + i * 205, g = ramp(t, l.glow - 0.05, 0.18);
+          return (
+            <g key={i} transform={`translate(110 ${y}) scale(${s})`}>
+              <text x={0} y={0} fontFamily={FONT} fontWeight={800} fontSize={34} fill="#7A5A40">{l.ref}</text>
+              <text x={120} y={0} fontFamily={SERIF} fontStyle="italic" fontSize={40} fill="#5A4030">{l.greek}</text>
+              {g > 0 && <rect x={110} y={22} width={470} height={86} rx={10} fill="#FFD24A" opacity={0.55 * g} />}
+              <text x={120} y={88} fontFamily={FONT} fontWeight={900} fontSize={72} fill="#2A1E14">HE GOT UP</text>
+              <text x={120} y={138} fontFamily={SERIF} fontStyle="italic" fontSize={38} fill="#4A3424">{l.rest}</text>
+            </g>
+          );
+        })}
+      </Cam>
+    </Svg>
+  </Wrap>
+);
+
+/* ======================= S14 (28.92 → 32.88): the Temple court — Luke 2:48. Mary speaks; Joseph is silent ======================= */
+/** the boy Jesus at twelve (Luke 2:42): beardless, the same centre-parted hair and colours as His adult look */
+const BOY_JESUS: Look = {...CHRIST, beard: 'none', himation: '#1F3A5F', face: {...CHRIST.face, long: 0.98, eyeScale: 1.0, stache: undefined, blush: 0.15}} as Look;
+export const S14: React.FC<ShotProps> = ({t}) => {
+  const speak = t > T.mary2 - 0.1;
+  return (
+    <Wrap t={t} seed="j14" grade="neutral" particles="dust">
+      <Svg>
+        <Cam t={t} keys={[{t: 28.92, x: 560, y: 960, z: 1.0}, {t: 31.2, x: 530, y: 960, z: 1.05, ease: 'sine'}, {t: 32.9, x: 480, y: 950, z: 1.1, ease: 'sine'}]}>
+          <TempleCourt t={t} horizon={1060} crowd={
+            <g>
+              {/* the teachers (Luke 2:46), seated scholars further back */}
+              <CharacterRig look={SCRIBE} t={t} x={790} y={1220} scale={0.56} seed={47} turn={-0.4} turnMode="threeQuarter" aim={[-0.6, 0.2]} acting={[[-1, 'awe', 0.5]]} />
+              <CharacterRig look={PHARISEE} t={t} x={960} y={1240} scale={0.58} seed={48} turn={-0.45} turnMode="threeQuarter" aim={[-0.7, 0.2]} acting={[[-1, 'skepticism', 0.4]]} flip />
+            </g>} />
+          {/* the boy Jesus */}
+          <CharacterRig look={BOY_JESUS} holy t={t} x={720} y={1390} scale={0.72} seed={61} turn={-0.4} turnMode="threeQuarter" aim={[-0.6, 0.1]} acting={[[-1, 'calm']]}
+            hands={{l: [-100, -222], r: [100, -222]}} handShape={{l: 'relaxed', r: 'relaxed'}} />
+          {/* Joseph a half step behind Mary — silent, mouth closed */}
+          <CharacterRig look={JOSEPH} holy t={t} x={200} y={1360} scale={0.84} seed={91} turn={0.4} turnMode="threeQuarter" aim={[0.6, 0.15]} acting={[[-1, 'concern', 0.7]]}
+            hands={{l: [-102, -222], r: [100, -222]}} handShape={{l: 'relaxed', r: 'relaxed'}} />
+          {/* Mary speaks to Him (an open hand on her words; her mouth stays still — the words are on the card) */}
+          <CharacterRig look={MARY} holy t={t} x={410} y={1400} scale={0.84} seed={92} turn={0.45} turnMode="threeQuarter" aim={[0.6, 0.15]}
+            acting={[[-1, 'concern', 0.8]]} hands={{l: [-102, -222], r: speak ? [176, -318] : [102, -222]}} handShape={{l: 'relaxed', r: speak ? 'palmUp' : 'relaxed'}} />
+        </Cam>
+        <Label x={200} y={740} text="JOSEPH" size={34} color="#FFFFFF" t={t} at={T.even + 0.3} />
+        <Label x={420} y={770} text="MARY" size={34} color="#FFFFFF" t={t} at={T.even + 0.15} />
+        <Stamp text="LUKE 2:48" t={t} at={T.missing} y={300} />
+        {/* the card with HER words (Luke 2:48) */}
+        {pop(t, T.mary2 - 0.05) > 0 && (
+          <g transform={`translate(540 470) scale(${pop(t, T.mary2 - 0.05)})`}>
+            <rect x={-430} y={-80} width={860} height={150} rx={14} fill={PARCH} stroke={INK} strokeWidth={6} />
+            <text x={0} y={16} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontWeight={700} fontSize={52} fill="#2A1E14">"Son, why have you treated us so?"</text>
+          </g>
+        )}
+      </Svg>
+    </Wrap>
+  );
+};
+
+/* ======================= S16 + S17 (36.22 → end): the manger — the one word Scripture gives him ======================= */
+const Manger: React.FC<{t: number; jo: {acting: React.ComponentProps<typeof CharacterRig>['acting']; viseme: string}}> = ({t, jo}) => (
+  <CaveInterior t={t} glow={0.65}>
+    <M.DonkeyHead x={1010} y={860} s={1.0} t={t} flip seed={2} steam={0.5} />
+    {/* Mary kneeling at the manger's left, looking down at Him */}
+    <M.Maphorion part="back" x={300} y={1500} scale={1.0} t={t} seed={23} tilt={4} />
+    <CharacterRig look={M.THEOTOKOS} holy t={t} x={300} y={1500} scale={1.0} seed={23} hideBelow feetHidden aim={[0.4, 0.8]} pitch={0.7} tilt={4}
+      acting={[[-1, 'calm']]} hands={{l: [-60, -300], r: [70, -296]}} handShape={{l: 'relaxed', r: 'relaxed'}} />
+    <M.Maphorion part="front" x={300} y={1500} scale={1.0} t={t} seed={23} tilt={4} />
+    {/* Joseph leaning in from the right */}
+    <CharacterRig look={JOSEPH} holy t={t} x={820} y={1520} scale={1.05} seed={91} hideBelow feetHidden turn={-0.35} turnMode="threeQuarter" aim={[-0.45, 0.7]} pitch={0.6} tilt={-5}
+      acting={jo.acting} viseme={jo.viseme} hands={{l: [-96, -230], r: [100, -226]}} handShape={{l: 'relaxed', r: 'relaxed'}} />
+    <M.Manger x={560} y={1150} s={1.05} t={t} />
+    <M.Infant x={555} y={1125} s={0.82} t={t} glow={0.4} lookY={-0.2} lookX={0.25} />
+  </CaveInterior>
+);
+export const S16: React.FC<ShotProps> = ({t}) => (
+  <Wrap t={t} seed="j16" grade="covenant" particles="dust" light={{color: '#FFB060', angle: 200, strength: 0.75}}>
+    <Svg>
+      <Cam t={t} keys={[{t: 36.22, x: 560, y: 1010, z: 1.0}, {t: 38.7, x: 600, y: 990, z: 1.12, ease: 'sine'}]}>
+        <Manger t={t} jo={{acting: [[-1, 'calm']], viseme: 'X'}} />
+      </Cam>
+      <Shade lights={[{x: 560, y: 1100, r: 900}, {x: 930, y: 760, r: 380}]} dark={0.35} />
+      <Stamp text="MATTHEW 1:25" t={t} at={T.one} y={300} />
+    </Svg>
+  </Wrap>
+);
+export const S17: React.FC<ShotProps> = ({t}) => (
+  <Wrap t={t} seed="j17" grade="covenant" particles="dust" light={{color: '#FFB060', angle: 200, strength: 0.75}}>
+    <Svg>
+      <Cam t={t} keys={[{t: 38.66, x: 800, y: 900, z: 2.0}, {t: 40.5, x: 805, y: 905, z: 2.3, ease: 'sine'}, {t: 41.6, x: 805, y: 905, z: 2.42, ease: 'sine'}]}>
+        <Manger t={t} jo={{acting: [[-1, 'calm'], [T.name, 'awe', 0.55], [T.jesus3 - 0.2, 'conviction', 0.5]], viseme: josephLip(t)}} />
+      </Cam>
+      <Shade lights={[{x: 560, y: 900, r: 1100}]} dark={0.25} />
+      <Label x={540} y={470} text={'JESUS = "THE LORD SAVES"'} size={50} color={GOLD_L} t={t} at={T.jesus3 + 0.12} />
+      <Stamp text="MATTHEW 1:21" t={t} at={T.jesus3 + 0.3} y={300} />
+    </Svg>
+  </Wrap>
+);

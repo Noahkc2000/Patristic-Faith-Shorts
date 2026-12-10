@@ -1,0 +1,547 @@
+[
+ {
+  "word": "The",
+  "start": 0.14,
+  "end": 0.22
+ },
+ {
+  "word": "man",
+  "start": 0.28,
+  "end": 0.5
+ },
+ {
+  "word": "who",
+  "start": 0.56,
+  "end": 0.7
+ },
+ {
+  "word": "raised",
+  "start": 0.76,
+  "end": 1.06
+ },
+ {
+  "word": "Jesus",
+  "start": 1.14,
+  "end": 1.56
+ },
+ {
+  "word": "never",
+  "start": 1.84,
+  "end": 2.06
+ },
+ {
+  "word": "speaks,",
+  "start": 2.22,
+  "end": 2.58
+ },
+ {
+  "word": "not",
+  "start": 3.1,
+  "end": 3.28
+ },
+ {
+  "word": "one",
+  "start": 3.5,
+  "end": 3.68
+ },
+ {
+  "word": "sentence",
+  "start": 3.82,
+  "end": 4.28
+ },
+ {
+  "word": "anywhere",
+  "start": 4.68,
+  "end": 5.12
+ },
+ {
+  "word": "in",
+  "start": 5.18,
+  "end": 5.24
+ },
+ {
+  "word": "the",
+  "start": 5.26,
+  "end": 5.32
+ },
+ {
+  "word": "Bible.",
+  "start": 5.36,
+  "end": 5.72
+ },
+ {
+  "word": "Joseph's",
+  "start": 6.46,
+  "end": 6.9
+ },
+ {
+  "word": "bride-to-be",
+  "start": 6.96,
+  "end": 7.78
+ },
+ {
+  "word": "is",
+  "start": 7.84,
+  "end": 7.96
+ },
+ {
+  "word": "pregnant,",
+  "start": 8.02,
+  "end": 8.44
+ },
+ {
+  "word": "not",
+  "start": 9.02,
+  "end": 9.18
+ },
+ {
+  "word": "by",
+  "start": 9.22,
+  "end": 9.36
+ },
+ {
+  "word": "him.",
+  "start": 9.42,
+  "end": 9.7
+ },
+ {
+  "word": "He",
+  "start": 10.18,
+  "end": 10.3
+ },
+ {
+  "word": "plans",
+  "start": 10.34,
+  "end": 10.62
+ },
+ {
+  "word": "to",
+  "start": 10.66,
+  "end": 10.76
+ },
+ {
+  "word": "quietly",
+  "start": 10.86,
+  "end": 11.3
+ },
+ {
+  "word": "call",
+  "start": 11.38,
+  "end": 11.56
+ },
+ {
+  "word": "it",
+  "start": 11.6,
+  "end": 11.66
+ },
+ {
+  "word": "off.",
+  "start": 11.76,
+  "end": 12.02
+ },
+ {
+  "word": "An",
+  "start": 12.62,
+  "end": 12.74
+ },
+ {
+  "word": "angel",
+  "start": 12.82,
+  "end": 13.14
+ },
+ {
+  "word": "says,",
+  "start": 13.22,
+  "end": 13.54
+ },
+ {
+  "word": "\"Take",
+  "start": 13.94,
+  "end": 14.2
+ },
+ {
+  "word": "Mary",
+  "start": 14.34,
+  "end": 14.72
+ },
+ {
+  "word": "as",
+  "start": 14.8,
+  "end": 14.92
+ },
+ {
+  "word": "your",
+  "start": 14.96,
+  "end": 15.06
+ },
+ {
+  "word": "wife.\"",
+  "start": 15.12,
+  "end": 15.46
+ },
+ {
+  "word": "He",
+  "start": 16.04,
+  "end": 16.12
+ },
+ {
+  "word": "wakes",
+  "start": 16.18,
+  "end": 16.42
+ },
+ {
+  "word": "up",
+  "start": 16.52,
+  "end": 16.9
+ },
+ {
+  "word": "and",
+  "start": 16.98,
+  "end": 17.12
+ },
+ {
+  "word": "does",
+  "start": 17.18,
+  "end": 17.36
+ },
+ {
+  "word": "it.",
+  "start": 17.42,
+  "end": 17.56
+ },
+ {
+  "word": "Herod",
+  "start": 18.16,
+  "end": 18.54
+ },
+ {
+  "word": "wants",
+  "start": 18.6,
+  "end": 18.82
+ },
+ {
+  "word": "the",
+  "start": 18.86,
+  "end": 18.94
+ },
+ {
+  "word": "child",
+  "start": 19.02,
+  "end": 19.36
+ },
+ {
+  "word": "dead.",
+  "start": 19.44,
+  "end": 19.72
+ },
+ {
+  "word": "\"Flee",
+  "start": 19.72,
+  "end": 20.44
+ },
+ {
+  "word": "to",
+  "start": 20.52,
+  "end": 20.6
+ },
+ {
+  "word": "Egypt.\"",
+  "start": 20.7,
+  "end": 21.08
+ },
+ {
+  "word": "He",
+  "start": 21.56,
+  "end": 21.66
+ },
+ {
+  "word": "gets",
+  "start": 21.7,
+  "end": 21.9
+ },
+ {
+  "word": "up",
+  "start": 21.98,
+  "end": 22.1
+ },
+ {
+  "word": "that",
+  "start": 22.16,
+  "end": 22.4
+ },
+ {
+  "word": "same",
+  "start": 22.5,
+  "end": 22.74
+ },
+ {
+  "word": "night.",
+  "start": 22.78,
+  "end": 23.06
+ },
+ {
+  "word": "Herod",
+  "start": 23.56,
+  "end": 23.84
+ },
+ {
+  "word": "dies.",
+  "start": 23.9,
+  "end": 24.34
+ },
+ {
+  "word": "\"Go",
+  "start": 24.34,
+  "end": 24.96
+ },
+ {
+  "word": "home.\"",
+  "start": 25.02,
+  "end": 25.3
+ },
+ {
+  "word": "He",
+  "start": 25.86,
+  "end": 25.96
+ },
+ {
+  "word": "gets",
+  "start": 26.02,
+  "end": 26.26
+ },
+ {
+  "word": "up.",
+  "start": 26.36,
+  "end": 26.5
+ },
+ {
+  "word": "Three",
+  "start": 27.16,
+  "end": 27.42
+ },
+ {
+  "word": "times",
+  "start": 27.52,
+  "end": 28.08
+ },
+ {
+  "word": "Matthew",
+  "start": 28.18,
+  "end": 28.5
+ },
+ {
+  "word": "writes",
+  "start": 28.54,
+  "end": 28.82
+ },
+ {
+  "word": "the",
+  "start": 28.86,
+  "end": 29.0
+ },
+ {
+  "word": "same",
+  "start": 29.1,
+  "end": 29.32
+ },
+ {
+  "word": "words,",
+  "start": 29.38,
+  "end": 29.78
+ },
+ {
+  "word": "\"He",
+  "start": 30.2,
+  "end": 30.42
+ },
+ {
+  "word": "got",
+  "start": 30.5,
+  "end": 30.74
+ },
+ {
+  "word": "up.\"",
+  "start": 30.88,
+  "end": 31.06
+ },
+ {
+  "word": "Even",
+  "start": 31.7,
+  "end": 31.9
+ },
+ {
+  "word": "when",
+  "start": 31.94,
+  "end": 32.08
+ },
+ {
+  "word": "Jesus",
+  "start": 32.159,
+  "end": 32.46
+ },
+ {
+  "word": "goes",
+  "start": 32.52,
+  "end": 32.72
+ },
+ {
+  "word": "missing",
+  "start": 32.8,
+  "end": 33.06
+ },
+ {
+  "word": "at",
+  "start": 33.1,
+  "end": 33.2
+ },
+ {
+  "word": "12,",
+  "start": 33.26,
+  "end": 33.7
+ },
+ {
+  "word": "it's",
+  "start": 34.0,
+  "end": 34.18
+ },
+ {
+  "word": "Mary",
+  "start": 34.28,
+  "end": 34.62
+ },
+ {
+  "word": "who",
+  "start": 34.66,
+  "end": 34.8
+ },
+ {
+  "word": "speaks.",
+  "start": 34.9,
+  "end": 35.3
+ },
+ {
+  "word": "He",
+  "start": 35.78,
+  "end": 35.86
+ },
+ {
+  "word": "doesn't",
+  "start": 35.88,
+  "end": 36.18
+ },
+ {
+  "word": "say",
+  "start": 36.3,
+  "end": 36.48
+ },
+ {
+  "word": "what",
+  "start": 36.52,
+  "end": 36.62
+ },
+ {
+  "word": "he",
+  "start": 36.66,
+  "end": 36.76
+ },
+ {
+  "word": "believes,",
+  "start": 36.8,
+  "end": 37.3
+ },
+ {
+  "word": "he",
+  "start": 37.68,
+  "end": 37.78
+ },
+ {
+  "word": "just",
+  "start": 37.84,
+  "end": 38.22
+ },
+ {
+  "word": "gets",
+  "start": 38.28,
+  "end": 38.52
+ },
+ {
+  "word": "up.",
+  "start": 38.62,
+  "end": 38.78
+ },
+ {
+  "word": "But",
+  "start": 39.32,
+  "end": 39.42
+ },
+ {
+  "word": "the",
+  "start": 39.46,
+  "end": 39.52
+ },
+ {
+  "word": "Bible",
+  "start": 39.58,
+  "end": 39.88
+ },
+ {
+  "word": "does",
+  "start": 40.04,
+  "end": 40.3
+ },
+ {
+  "word": "give",
+  "start": 40.36,
+  "end": 40.5
+ },
+ {
+  "word": "him",
+  "start": 40.54,
+  "end": 40.78
+ },
+ {
+  "word": "one",
+  "start": 40.88,
+  "end": 41.04
+ },
+ {
+  "word": "word,",
+  "start": 41.12,
+  "end": 41.4
+ },
+ {
+  "word": "the",
+  "start": 41.94,
+  "end": 42.04
+ },
+ {
+  "word": "name",
+  "start": 42.12,
+  "end": 42.42
+ },
+ {
+  "word": "he",
+  "start": 42.48,
+  "end": 42.6
+ },
+ {
+  "word": "gave",
+  "start": 42.66,
+  "end": 42.88
+ },
+ {
+  "word": "the",
+  "start": 42.92,
+  "end": 43.0
+ },
+ {
+  "word": "boy,",
+  "start": 43.06,
+  "end": 43.3
+ },
+ {
+  "word": "Jesus.",
+  "start": 43.94,
+  "end": 44.46
+ }
+]

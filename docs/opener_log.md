@@ -14,3 +14,4 @@ sends numbers. `python3 tools/pick_opener.py --type <type>` reads this table: ne
 | 2026-12-08 | War | cold-open | Peter's sword stroke | sword clang | 64.5 |
 | 2026-12-08 | Trinity | split-contradiction | Christ rising from the Jordan, sky splits | – | – |
 | 2026-12-09 | Moment | overheard-line | CU dying criminal turning to Jesus ("Jesus, remember me.") | wind + low hit | – |
+| 2026-12-10 | Joseph (never speaks) | cold-open | ECU Joseph's eyes snap open in the night, lamp flares ("The man who raised Jesus never speaks.") | breath + lamp flare | – |

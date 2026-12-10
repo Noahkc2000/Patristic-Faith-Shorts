@@ -50,7 +50,7 @@ const CRACKS = [
   'M 60 520 Q 120 560 130 620 Q 140 680 200 740', 'M 1010 470 Q 950 530 950 600 Q 950 660 890 700', 'M 300 300 Q 360 350 360 440',
   'M 760 310 Q 720 380 720 450 Q 720 510 690 550', 'M 40 1000 Q 110 1060 110 1160', 'M 1050 980 Q 990 1040 1000 1140',
 ];
-const CaveInterior: React.FC<{t: number; glow?: number; crack?: number; children?: React.ReactNode; lamp?: boolean}> = ({t, glow = 0.6, crack = 0, children, lamp = true}) => {
+export const CaveInterior: React.FC<{t: number; glow?: number; crack?: number; children?: React.ReactNode; lamp?: boolean}> = ({t, glow = 0.6, crack = 0, children, lamp = true}) => {
   const id = uidOf();
   return (
     <g>
