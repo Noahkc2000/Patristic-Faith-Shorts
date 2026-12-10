@@ -94,7 +94,9 @@ Files in this skill (open them when the step needs them):
    `gesture`, `speaking`. Run the **director pass** (§2.4) and show the owner the table.
 6. **Samples** — WAIVED by the owner (2026-12-05: "render with no stops"). Instead run the FRAME CRITIC (`../frame-critic/`) on
    full-size stills of every shot and fix before delivering. Send samples only if the owner asks for them again.
-7. **Draft render** → 2 fps contact sheet → automated QA (§7) → fix → final.
+7. **Draft render** → 2 fps contact sheet → automated QA (§7) → fix → final. AUTO-QA (2026-12-10): checks run BY THEMSELVES
+   (hooks: code_check on every scene edit, `tools/qa_all.py` after every render — use `bash tools/render_qa.sh` for background
+   renders); fix every FAIL at once without asking, re-render only changed frames, and hand the owner a "Caught and fixed" list.
 8. **Audio last** — room tone + soft visible-action SFX + the STORY SCORE (tools/make_score.py → tools/add_score.py; owner standard 2026-12-05, see LESSONS.md); −14 LUFS, TP ≤ −1 dBTP; print the numbers.
 9. **Deliver** — `<topic>_v<N>.mp4` in /home/user (keep old versions), send with SendUserFile (never claim a file was sent
    without calling it), commit + push. Then title / description with sources / 3–5 hashtags / pinned comment / thumbnail.

@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""ONE-SHOT QA — runs every automatic check that fits a render and prints one short table (owner 2026-12-10: "check and fix
+mistakes and make tweaks along the way" — so checks run by themselves after every render; see the AUTO-QA block in CLAUDE.md).
+
+  python3 tools/qa_all.py out/moment_v4.mp4                       # picks the checks by itself
+  python3 tools/qa_all.py out/seg.mp4 --quick                     # a re-rendered segment: motion + picture only
+  python3 tools/qa_all.py final.mp4 --final --scenes src/moment/MomentScenes.tsx --words src/data/moment_words.json
+
+Mode (auto): a clip under 12 s = QUICK (segment), otherwise FULL; --final adds audio. Checks:
+  QUICK  qa_motion (pops, un-eased moves, jitter, snaps, frozen) · qa_frames (picture/proportion) · qa_video (static, crossfades)
+  FULL   + qa_shots (coverage; Christian channel) + qa_retention (words json found by name) + code checks if --scenes
+         (qa_pose, qa_lipsync, code_check)
+  FINAL  + qa_audio (when the mix stems exist) + loudness (−14 LUFS ±1, TP ≤ −1)
+The full log goes to out/qa/<video>_<time>.txt. Exit 1 if any check FAILS. It never edits anything: Claude reads the
+result, fixes, re-renders only the changed frames, and runs it again.
+"""
+import argparse, glob, json, os, re, subprocess, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ap = argparse.ArgumentParser()
+ap.add_argument('video')
+ap.add_argument('--quick', action='store_true')
+ap.add_argument('--full', action='store_true')
+ap.add_argument('--final', action='store_true')
+ap.add_argument('--words', default=None)
+ap.add_argument('--scenes', default=None, help='scene .tsx file(s), comma-separated, for the code checks')
+ap.add_argument('--audio-prefix', default=None, help='stem prefix for qa_audio (out/<prefix>_stem_vo.wav)')
+ap.add_argument('--shake', default='', help='passed to qa_motion: deliberate impact times (s)')
+ap.add_argument('--freeze', default='', help='passed to qa_motion: deliberate freeze ranges')
+ap.add_argument('--cap-band', default='1150,1420', help='caption band rows for qa_retention (default = the y 62–72 %% standard)')
+a = ap.parse_args()
+os.chdir(ROOT)
+v = a.video
+if not os.path.exists(v): sys.exit(f'qa_all: no such file {v}')
+
+def probe():
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration:stream=codec_type', '-of', 'json', v], capture_output=True, text=True)
+    j = json.loads(r.stdout or '{}')
+    return float(j.get('format', {}).get('duration', 0)), any(s.get('codec_type') == 'audio' for s in j.get('streams', []))
+dur, has_audio = probe()
+mode = 'final' if a.final else 'quick' if a.quick else 'full' if a.full else ('quick' if dur < 12 else 'full')
+base = os.path.splitext(os.path.basename(v))[0]
+name = re.sub(r'(_v\d+(_\d+)?|_final|_draft|_seg\w*|_master\w*)+$', '', base)
+stick = 'stick' in v.lower() or os.path.exists(f'src/stickman/{name}')
+
+words = a.words
+if not words and mode != 'quick':
+    for cand in (f'src/data/{name}_words.json', f'src/data/stick_{name}_words.json', f'src/stickman/{name}/words.json'):
+        if os.path.exists(cand): words = cand; break
+
+checks = []   # (label, cmd, env)
+mo = ['python3', 'tools/qa_motion.py', v, '--plot', f'out/qa/{base}_motion.png']
+if a.shake: mo += ['--shake', a.shake]
+if a.freeze: mo += ['--freeze', a.freeze]
+checks.append(('motion', mo, None))
+checks.append(('frames', ['python3', 'tools/qa_frames.py', v], None))
+if dur >= 5: checks.append(('static/crossfade', ['python3', 'tools/qa_video.py', v], None))
+if mode in ('full', 'final'):
+    if not stick: checks.append(('shots', ['python3', 'tools/qa_shots.py', v, '--sheet', f'out/qa/{base}_shots.png'], None))
+    checks.append(('retention', ['python3', 'tools/qa_retention.py', v] + ([words] if words else []), {'CAP_BAND': a.cap_band}))
+    for sc in [s for s in (a.scenes or '').split(',') if s]:
+        checks.append((f'code {os.path.basename(sc)}', ['python3', '.claude/hooks/code_check.py', '--file', sc], None))
+        if not stick:
+            checks.append((f'pose {os.path.basename(sc)}', ['npx', '--yes', 'tsx', 'tools/qa_pose.ts', sc], None))
+            checks.append((f'lipsync {os.path.basename(sc)}', ['python3', 'tools/qa_lipsync.py', sc], None))
+if mode == 'final' and has_audio:
+    pfx = a.audio_prefix or name
+    if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_fx_list.json'):
+        checks.append(('audio', ['python3', 'tools/qa_audio.py', v, pfx], None))
+    checks.append(('loudness', None, None))
+
+os.makedirs('out/qa', exist_ok=True)
+log_path = f'out/qa/{base}_{time.strftime("%H%M%S")}.txt'
+log = open(log_path, 'w')
+rows, problems = [], []
+for label, cmd, env in checks:
+    t0 = time.time()
+    if label == 'loudness':
+        r = subprocess.run(['ffmpeg', '-hide_banner', '-nostats', '-i', v, '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True)
+        m = re.search(r'\{[^{}]*"input_i"[^{}]*\}', r.stderr, re.S)
+        if m:
+            j = json.loads(m.group(0)); I, TP = float(j['input_i']), float(j['input_tp'])
+            ok = abs(I + 14) <= 1 and TP <= -1
+            out = f'integrated {I:.1f} LUFS, true peak {TP:.1f} dBTP (target −14 ±1, ≤ −1)'
+            rows.append((label, 'PASS' if ok else 'FAIL', out)); log.write(f'== {label}\n{out}\n')
+            if not ok: problems.append(f'[loudness] {out}')
+        continue
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, env={**os.environ, **(env or {})})
+        out = (r.stdout or '') + (r.stderr or ''); code = r.returncode
+    except subprocess.TimeoutExpired:
+        out, code = 'timed out after 15 min', 2
+    log.write(f'== {label} ({time.time() - t0:.0f} s, exit {code})\n{out}\n')
+    lines = [l.strip() for l in out.splitlines() if l.strip()]
+    bad = [l for l in lines if re.match(r'^(FAIL|✗|❌)|\bFAIL\b', l) and 'RESULT' not in l]
+    warn = [l for l in lines if re.match(r'^(WARN|⚠)', l)]
+    # qa_video: "H5 crossfade check (...): [32.17]" — anything but "none" is a finding
+    bad += [l for l in lines if re.match(r'^H\d .*:\s*\[', l) and label.startswith('static')]
+    # qa_frames: one row per sampled time with WARN <KIND> inside — group the kinds with their times
+    if label == 'frames':
+        kinds = {}
+        for l in lines:
+            m = re.match(r'^(\d+(?:\.\d+)?)\s.*?WARN', l)
+            if m:
+                for k in re.findall(r'WARN (\w+)', l): kinds.setdefault(k, []).append(m.group(1))
+        warn += [f'WARN {k} at {", ".join(ts[:8])}{" …" if len(ts) > 8 else ""} s ({len(ts)} frames) — see the qa_frames rows in the log'
+                 for k, ts in kinds.items()]
+    crashed = code not in (0, 1) or 'Traceback' in out
+    status = 'ERROR' if crashed else 'FAIL' if (code == 1 or bad) else 'WARN' if warn else 'PASS'
+    score = re.search(r'(score|SCORE)[^\d]{0,12}(\d{1,3})\s*/\s*100', out)
+    note = (f'{score.group(2)}/100 · ' if score else '') + (bad[0] if bad else warn[0] if warn else (lines[-1] if lines else ''))
+    if crashed: note = 'the check itself crashed — see the log: ' + (lines[-1] if lines else '')
+    rows.append((label, status, note[:150]))
+    for l in (bad + warn)[:6]: problems.append(f'[{label}] {l[:220]}')
+log.close()
+
+print(f'QA {mode.upper()} · {v} · {dur:.1f} s{" · STICKMAN" if stick else ""}{" · words " + words if words else ""}')
+w = max(len(r[0]) for r in rows) if rows else 8
+for label, st, note in rows:
+    print(f'  {label:<{w}}  {st:<5}  {note}')
+if problems:
+    print('TO FIX / LOOK AT:')
+    for p in problems: print('  - ' + p)
+print(f'plots + sheets in out/qa/ · full log {log_path}')
+fails = [r for r in rows if r[1] in ('FAIL', 'ERROR')]
+print('QA RESULT:', 'FAIL — fix these, re-render only the changed frames, run again' if fails else 'PASS' + (' (warnings: look at them)' if problems else ''))
+sys.exit(1 if fails else 0)

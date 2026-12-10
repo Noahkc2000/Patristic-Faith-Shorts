@@ -52,6 +52,7 @@ guessing motion and start copying it from life, simulating what hangs, and measu
 - qa_motion M7 lists camera moves faster than 40 px/frame: those need a WhipCut or blur.
 
 ## 4. Measure every draft — `tools/qa_motion.py`
+It runs BY ITSELF after every render (AUTO-QA hook → `tools/qa_all.py`, 2026-12-10); fix what it flags without being asked.
 `python3 tools/qa_motion.py draft.mp4 --plot out/motion.png [--shake 3.2,7.5] [--freeze 12.0-12.4]`
 | Check | Means | Usual fix |
 |---|---|---|

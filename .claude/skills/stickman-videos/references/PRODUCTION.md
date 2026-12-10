@@ -17,7 +17,9 @@ in the project root (git-ignored).
 6. **Sets:** reuse or build (`SETS.md`); preview → full-size look → final plates → `tools/stick_plates.sh` → anchors JSON.
 7. **Build** `src/stickman/<Name>Video.tsx` from `StickSample.tsx`; register in `src/Root.tsx`. Check stills first:
    `node tools/stills.mjs <Comp> out/<newdir> f1,f2,… 0.5` (one per shot) and full-size face/hand crops.
-8. **QA** before the full render: every shot shows its line · characters' feet on the floor, hands ON surfaces · no prop
+8. **QA** (AUTO-QA 2026-12-10, shared tool: hooks run `tools/qa_all.py` after every render — Stickman mode skips the
+   Christian-only checks; `bash tools/render_qa.sh` for background renders; fix FAILs without asking, list them as
+   "Caught and fixed" on delivery) before the full render: every shot shows its line · characters' feet on the floor, hands ON surfaces · no prop
    floating · captions never over a face, in the safe zone (not bottom 22 %, right 15 %) · text props readable at phone
    size · expressions match the beat · mouths move only on quotes · nothing static > 4 s · loop ending lands.
    Tools: `python3 tools/qa_video.py out.mp4` (static shots, crossfades), `python3 tools/qa_retention.py final.mp4

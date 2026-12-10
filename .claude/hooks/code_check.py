@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""AUTO CODE CHECK — runs by itself after every Edit/Write of a scene file (PostToolUse hook in .claude/settings.json), and
+by hand: python3 .claude/hooks/code_check.py --file src/x/Scenes.tsx [--all]
+Catches the mistakes that keep coming back, the moment they are typed (owner 2026-12-10: "check and fix along the way"):
+  - Math.random() in a render path (frames must be deterministic)                          → FAIL
+  - Easing.linear on motion                                                                 → WARN
+  - explicit rig hand targets hands={{l: [x, y], r: [x, y]}} that the arm can't reach, lift the elbow above the
+    shoulder, chicken-wing it (> 60° out) or fold it across the chest (Christian rig; ikLimited would move them)  → WARN
+  - holy figures (holy / CHRIST / THEOTOKOS looks) with a forbidden face (angry, smug, disgust, determined, serious, fear) → WARN
+  - Christ with pose "blessing" (mirrored — use iconBlessing)                               → WARN
+  - QuillHeld in a 1st-century scene (use ReedPenHeld)                                      → WARN
+For an Edit only the NEW text is checked, so old files don't repeat old warnings. Silent when nothing is found."""
+import json, math, os, re, sys
+
+def ik_issues(lx, ly, side):
+    S = (side * 80.0, -405.0); L1, L2 = 98.0, 92.0
+    dx, dy = lx - S[0], ly - S[1]; d = math.hypot(dx, dy)
+    out = []
+    if d > L1 + L2 + 2: out.append(f'out of reach ({d:.0f} > 190 from the shoulder)'); return out
+    if d < 1: return out
+    # same solver as ik() in src/characters/Person.tsx (clamped reach, pole vector = down and a little outward)
+    dc = min(max(d, max(abs(L1 - L2) + 1, 0.5 * (L1 + L2))), L1 + L2 - 0.5)
+    if d < 0.5 * (L1 + L2) - 2: out.append('hand too close to the shoulder (elbow would fold past 145°)')
+    ux, uy = dx / d, dy / d
+    a = math.acos(max(-1.0, min(1.0, (L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc))))
+    cand = lambda g: (S[0] + L1 * (ux * math.cos(g * a) - uy * math.sin(g * a)), S[1] + L1 * (ux * math.sin(g * a) + uy * math.cos(g * a)))
+    E = max((cand(1), cand(-1)), key=lambda e: e[1] + e[0] * side * 0.25)
+    if E[1] < S[1] - 4: out.append('elbow above the shoulder')
+    outward = side * (E[0] - S[0]); down = E[1] - S[1]
+    ab = math.degrees(math.atan2(outward, max(down, 1e-6)))
+    if ab > 63: out.append(f'upper arm {ab:.0f}° out (chicken wing; > 60° only for big poses)')
+    if outward < -30 and side * (lx - S[0]) < 0: out.append('elbow folds in toward the stomach/chest (war v2 rule)')
+    return out
+
+def check(text, path):
+    issues = []
+    stick = '/stickman/' in path.replace('\\', '/')
+    for m in re.finditer(r'Math\.random\s*\(', text):
+        issues.append(('FAIL', 'Math.random() — use seeded random()/rand() from remotion / PhysicsEngine (renders must be identical every time)'))
+        break
+    if re.search(r'Easing\.linear', text):
+        issues.append(('WARN', 'Easing.linear — motion needs easing or a spring (fine only for constant drifts like clouds)'))
+    if not stick:
+        num = r'(-?\d+(?:\.\d+)?)'
+        for m in re.finditer(r'hands=\{\{\s*l:\s*\[\s*' + num + r'\s*,\s*' + num + r'\s*\]\s*,\s*r:\s*\[\s*' + num + r'\s*,\s*' + num + r'\s*\]', text):
+            lx, ly, rx, ry = map(float, m.groups())
+            for side, (x, y), k in ((-1, (lx, ly), 'l'), (1, (rx, ry), 'r')):
+                p = ik_issues(x, y, side)
+                if p: issues.append(('WARN', f'hand target {k} [{x:g}, {y:g}]: ' + '; '.join(p) + ' — ikLimited will move it; check the still'))
+        for m in re.finditer(r'<(?:Person|ActingPerson|CharacterRig)\b[^>]*?>', text, re.S):
+            tag = m.group(0)
+            holy = re.search(r'\bholy\b|look=\{(?:CHRIST|THEOTOKOS|MARY)\w*', tag)
+            bad = re.search(r'expression="(angry|smug|disgust|determined|serious|fear)"', tag)
+            if holy and bad: issues.append(('WARN', f'holy figure with expression "{bad.group(1)}" — reverence rule: stern/concern/solemn instead'))
+            if re.search(r'look=\{CHRIST\w*', tag) and re.search(r'pose="blessing"', tag):
+                issues.append(('WARN', 'Christ with pose "blessing" (mirrored) — use pose="iconBlessing" + the Gospel in the other hand'))
+        if re.search(r'<QuillHeld\b', text):
+            issues.append(('WARN', 'QuillHeld — 1st-century writers use a reed pen: <ReedPenHeld/> (object-truth)'))
+    seen, out = set(), []
+    for lvl, msg in issues:
+        if msg not in seen: seen.add(msg); out.append((lvl, msg))
+    return out
+
+def main():
+    if '--file' in sys.argv:
+        path = sys.argv[sys.argv.index('--file') + 1]
+        res = check(open(path, encoding='utf-8').read(), path)
+        for lvl, msg in res: print(f'{lvl} {msg}')
+        print('RESULT:', 'FAIL' if any(l == 'FAIL' for l, _ in res) else 'PASS' + (' with warnings' if res else ''))
+        sys.exit(1 if any(l == 'FAIL' for l, _ in res) else 0)
+    try:
+        ev = json.load(sys.stdin)
+    except Exception:
+        return
+    ti = ev.get('tool_input', {}) or {}
+    path = ti.get('file_path', '') or ''
+    if not re.search(r'/src/.*\.(tsx|ts)$', path.replace('\\', '/')): return
+    if ev.get('tool_name') == 'Write': text = ti.get('content', '') or ''
+    elif ev.get('tool_name') == 'Edit': text = ti.get('new_string', '') or ''
+    else: return
+    res = check(text, path)
+    if not res: return
+    msg = f'AUTO CODE CHECK on {os.path.basename(path)} (fix these now, without asking the owner, if they are real):\n' + '\n'.join(f'- {l} {m}' for l, m in res)
+    print(json.dumps({'hookSpecificOutput': {'hookEventName': 'PostToolUse', 'additionalContext': msg}}))
+
+if __name__ == '__main__':
+    main()

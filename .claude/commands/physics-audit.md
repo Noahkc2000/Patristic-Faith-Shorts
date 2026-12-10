@@ -6,6 +6,8 @@ argument-hint: <draft.mp4> [Composition] [scenes.tsx]
 Load `.claude/skills/motion-lab/SKILL.md`, `.claude/skills/animation-physics/references/06_CHECKLIST.md` and
 `.claude/skills/frame-critic/SKILL.md`. Explain results in plain, simple sentences (the owner is a beginner).
 
+0. Shortcut: `python3 tools/qa_all.py <draft.mp4> --scenes <scenes.tsx>` runs the measured checks below in one go (it also runs
+   by itself after every render — the AUTO-QA hook). The steps below are the detail.
 1. `python3 tools/qa_motion.py <draft.mp4> --plot out/motion_<name>.png` (pass deliberate impact shakes with `--shake` and
    freezes with `--freeze`). Look at the plot, then pull the flagged frames (the frame before, the frame, the frame after)
    and look at them before calling anything a bug — the tool can mistake a real punch-in for a pop.
