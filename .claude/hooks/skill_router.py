@@ -12,7 +12,7 @@ except Exception:
     sys.exit(0)
 p = prompt.lower()
 
-VIDEO = r'\b(video|short|shorts|script|scene|shot|render|re-?render|animation|animate|voice ?over|vo\b|thumbnail|banner|hook|draft|caption|episode|idea|story|clip|mp3|frame|0:\d\d)'
+VIDEO = r'\b(video|short|shorts|script|scene|shot|render|re-?render|animation|animate|voice ?over|vo\b|thumbnail|banner|hook|draft|caption|episode|idea|story|clip|mp3|frame|0:\d\d|map|route|torch|walking)'
 if not re.search(VIDEO, p):
     sys.exit(0)
 # questions about the system itself (skills, hooks, settings) are not video work
@@ -38,8 +38,8 @@ C = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · docs/RULES_CURRENT.md · skill apostolic-shorts (+ LESSONS.md)',
  'idea': 'skill retention-script (last line first, but/therefore chain, retention map; score with `python3 tools/qa_script.py <script.txt> --answer "…"` ≥ 85, no FAIL) · /engage (docs/CHANNEL_DIRECTION.md, ENGAGEMENT_TOOLBOX + PLAYBOOK, docs/engagement_log.md) · skill swipe-stopper + `python3 tools/pick_opener.py --type <t>` · CLARITY_PASS.md + the four aims + High-Intrigue standards · length 30–55 s',
  'voice': 'tools/stt.py → tools/tighten_vo.py → tools/qa_pacing.py → tools/lipsync.sh (only the speaking character moves)',
- 'build': 'skill shot-design (coverage, OTS both ways, angles by meaning) · skill object-truth (OBJECT CARD per object) · skill scene-detail + src/lore/ · skill painted-light (colour-key line, qa_values squint test) · skills animation-physics (04 HOLDING for every hand) + biomechanical-acting · skill motion-lab (chainAt for anything hanging, SubframeBlur on fast moves) · SceneWrapper + CharacterRig (holy guard) · skill viral-polish (safe zones, muted bg / vivid focal, LoopWhip) · Stylized 3D + BLENDER_PRO_PIPELINE.md for Blender',
- 'qa': 'AUTO-QA runs tools/qa_all.py after every render (bash tools/render_qa.sh for background renders) · skill frame-critic 12-point review on full-size stills · /physics-audit · animation-physics 06_CHECKLIST · director pass (apostolic-shorts §2.4) · CLARITY_PASS on the draft · master → `qa_all.py --final --scenes …` · log docs/opener_log.md + docs/engagement_log.md · "Caught and fixed" list',
+ 'build': 'skill shot-design (coverage, OTS both ways, angles by meaning) · skill staging-logic (facing = travel direction, people where they really are, show the named speaker, bases on columns, fill the frame, audit reused components) · skill tool-handling (hands computed FROM the tool, sized to the hands, low benches, TOOL_CARDS.md) · skill illustrated-maps for any map/route · skill object-truth (OBJECT CARD per object) · skill scene-detail + src/lore/ · skill painted-light (colour-key line, qa_values squint test) · skills animation-physics (04 HOLDING for every hand) + biomechanical-acting · skill motion-lab (chainAt for anything hanging, SubframeBlur on fast moves) · SceneWrapper + CharacterRig (holy guard) · skill viral-polish (safe zones, muted bg / vivid focal, LoopWhip) · Stylized 3D + BLENDER_PRO_PIPELINE.md for Blender',
+ 'qa': 'AUTO-QA runs tools/qa_all.py after every render (bash tools/render_qa.sh for background renders) · skill frame-critic 12-point review on full-size stills · staging-logic §8 + tool-handling §5 checklists · /physics-audit · animation-physics 06_CHECKLIST · director pass (apostolic-shorts §2.4) · CLARITY_PASS on the draft · master → `qa_all.py --final --scenes …` · log docs/opener_log.md + docs/engagement_log.md · "Caught and fixed" list',
  'thumb': 'apostolic-shorts references/THUMBNAILS.md + src/components/ThumbKit.tsx (≤ 3 words, one lit face, no Orthodox cross, arms/props check at full size)',
  'ref': '/act-it-out (tools/ref_motion.py → refAt in src/engine/RefMotion.ts; ikLimited + reverence guard still win)',
 }
@@ -47,7 +47,7 @@ S = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · skill stickman-videos (+ LESSONS.md, references/PRE_RENDER_CHECKLIST.md)',
  'idea': 'skill retention-script (`python3 tools/qa_script.py <script.txt> --stickman` ≥ 85) · skill original-shorts-storyteller (claim ledger, 2 sources per claim, the Fork) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md`',
  'voice': 'owner PVC voice · tools/stt.py → tools/tighten_vo.py (gaps > 0.7 s → 0.25 s, RETENTION_SPEC_RICKS) · mouths only on quoted lines',
- 'build': 'stickman references CINEMATOGRAPHY.md + RETENTION_SPEC_RICKS.md (timeline.ts beats) + SETS.md + WORLD_PHYSICS.md (LEARN-IT) + PEOPLE_AND_DRESS.md + CHARACTERS.md + RIG_ENGINE_SPEC.md + the MASTER STICKMAN SPEC (CLAUDE.md end) · skills animation-physics (04 HOLDING) + biomechanical-acting + motion-lab · skill scene-detail · skill viral-polish (safe zones, sound) · SOUND RULE in stickman LESSONS.md',
+ 'build': 'skill staging-logic · skill tool-handling (any hand using a tool/rope/person) · skill illustrated-maps for any map · stickman references CINEMATOGRAPHY.md + RETENTION_SPEC_RICKS.md (timeline.ts beats) + SETS.md + WORLD_PHYSICS.md (LEARN-IT) + PEOPLE_AND_DRESS.md + CHARACTERS.md + RIG_ENGINE_SPEC.md + the MASTER STICKMAN SPEC (CLAUDE.md end) · skills animation-physics (04 HOLDING) + biomechanical-acting + motion-lab · skill scene-detail · skill viral-polish (safe zones, sound) · SOUND RULE in stickman LESSONS.md',
  'qa': 'AUTO-QA runs tools/qa_all.py after every render (bash tools/render_qa.sh for background renders) · skill frame-critic · /physics-audit · PRE_RENDER_CHECKLIST.md · master → `qa_all.py --final` · log docs/opener_log_stickman.md + stickman LESSONS.md · "Caught and fixed" list',
  'thumb': 'stickman-videos SKILL.md §0b (brand) — Christian thumbnail rules do NOT apply',
  'ref': '/act-it-out (tools/ref_motion.py → RefMotion.ts)',

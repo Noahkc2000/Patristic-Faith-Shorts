@@ -678,3 +678,24 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   hands at true size (a Roman plane ≈ 37 cm), never hidden by stacked fists.
 - 'grief' adds tears (owner banned) → use 'sad'/'solemn'; 'resolve' is not an emotion → 'conviction'.
 - When the main character never speaks, the lip-sync is one span: only the payoff word ("Jesus.") moves his mouth.
+
+## Joseph v2 (2026-12-10, owner review of v1) — new skills: staging-logic, tool-handling, illustrated-maps
+- WALKING BACKWARDS (0:21): `flip` + `turn > 0` while moving +x. A walker faces the travel direction; walkSpeed = travel
+  speed × 400; the donkey walks at the same `speed`. (staging-logic §1)
+- SLEEPING OUTSIDE (0:13): people sleep indoors on a mat in the house at night — the sleep shots moved into `HouseRoom`.
+- "IS THAT AN ANGEL?" (go home): when Scripture names a messenger, the messenger is IN the shot with the sleeper, gesturing
+  toward the instruction (open palm toward the doorway home), then a light bloom, he is gone, and the man wakes and rises in
+  the same room; stamp "AN ANGEL · MATTHEW 2:19–21". (staging-logic §3)
+- FLOATING TORCHES (0:17): every torch has a soldier holding it — simple dark silhouettes with a rim of torch light are enough.
+- MARY'S HANDS / CARRYING THE CHILD (0:20): the cradle hold — His head in the crook of her elbow, that forearm under Him,
+  the other hand resting over Him; draw upper arms → Child → forearms (`MaryCarry`). (tool-handling, CARRYING A BABY)
+- COLUMNS RUNNING OFF THE BOTTOM (0:32): every column has a base on a stylobate on the floor, inside the frame. The empty
+  temple background became a full court: sanctuary, inner wall + gate, portico, paving, altar smoke, pilgrims, doves.
+- JUMBLED HANDS ON THE PLANE (0:34): the rig's shoulder is at ~1.0 m, so a real bench puts the work at shoulder height →
+  L-shaped arms and stacked fists. Fix = bench k 0.66, the plane drawn ~4 fists long OUT IN FRONT, hands computed from the
+  plane's grip points, the body swaying with the stroke. (tool-handling §2)
+- PLAIN MAP (0:18): a map is a small world — true coastline from lon/lat, relief, rivers, deltas, palms, pyramids, ships,
+  compass, cartouche, town icons, a travelling family on the route. Nothing invented (no Egyptian town named). (illustrated-maps)
+- CAUGHT ALONG THE WAY: the borrowed sack-1204 donkey pack still had LOOTED CHURCH SILVER (chalice, gold candlestick) poking
+  up behind Mary's head → `packLoot={false}` (default unchanged). Audit every reused component at full size (staging-logic §6).
+  A fist "pulling the girth strap" with no strap drawn → draw the strap through the fist.

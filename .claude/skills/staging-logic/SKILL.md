@@ -1,0 +1,75 @@
+---
+name: staging-logic
+description: The common-sense staging check for EVERY shot on BOTH channels — where people are, which way they face and move, where they would really sleep, eat or work, who is shown when Scripture names a messenger, whether buildings stand on bases and floors, whether the background is filled with what belongs, whether lights and objects are carried by someone, and whether a reused component brought something wrong from another video. Load it when planning or building any shot, and in pre-render QA; and whenever the owner says "walking backwards", "that's obviously not right", "unrealistic", "empty", "floating", "where would he really be", or "I can't tell what's happening".
+---
+
+# Staging logic — "would a stranger believe it at a glance?"
+
+Owner, Joseph v1 review (2026-12-10): *"why are they walking backwards … that is obviously not right"*, *"have Joseph
+sleeping in a spot where he would realistically sleep and not outside"*, *"when Joseph is told to go home is that an angel
+telling him? … illustrate that way more clearly"*, *"the pillars go all the way down below their feet and past the bottom of
+the screen. They are supposed to stop and have a base"*, *"it just shows a temple and the rest of the scene is empty"*,
+*"show people with torches … better than a bunch of floating torches"*. All of these are staging errors a viewer catches
+in under a second. This skill is the checklist that catches them first. It works with shot-design (camera), object-truth
+(objects), scene-detail (places) and tool-handling (hands).
+
+## 1. Facing and moving (the rig's rules)
+- `turn > 0` without `flip` faces screen-RIGHT; `flip` mirrors. A walker faces the way they travel: moving +x → no flip
+  and turn > 0; moving −x → flip. The walk cycle direction follows sign(turn). (Joseph S10 had flip + turn > 0 while
+  moving right = walking backwards.)
+- Feet stay planted: the figure's world speed = `walkSpeed / 400` m/s. An animal walking with them uses the same speed
+  (Equine `speed` m/s). A slower cycle than the travel = skating; faster = moonwalking.
+- Never move a front-facing figure UP the screen (reads as walking backwards) — use `back` for walking away.
+- A group travelling together: leader at the animal's head, rider/carrier beside or behind, all facing the same way.
+
+## 2. Where would they really be? (place logic)
+- People sleep INDOORS at night (1st-century Galilee/Judea: a mat on the floor of the house's main room or upper room, a
+  blanket, a lamp in a wall niche), not sitting outside on the ground. Shepherds in the fields are the exception the story
+  names.
+- People eat reclining or sitting at low tables, work at benches in a courtyard/workshop by day, draw water at a well.
+- Night scenes: indoors lamplight, outdoors moon/torches. Day work in daylight.
+- Check `src/lore/04` (25 staged scenes) for the documented staging of famous scenes before improvising.
+
+## 3. When Scripture names a speaker, SHOW the speaker
+- "An angel of the Lord appeared to him in a dream" → the angel is IN the shot with the sleeper, clearly an angel (white
+  robe, wings, soft light, the reverence guard), facing/addressing him, with a gesture that matches the words ("Go home"
+  → an open hand toward the doorway, palm up). Then the light blooms and the angel is gone, and the sleeper wakes and
+  RISES in the same space. A stamp names it ("AN ANGEL · MATTHEW 2:19–21").
+- Never leave the viewer to infer who spoke from a glow alone.
+- Holy figures never shown in an undignified way; God the Father never as a man (CLAUDE.md §2).
+
+## 4. Everything stands on something
+- Columns: base (plinth + torus) on a stylobate (steps) on the floor; capital + entablature on top. They END on the floor
+  inside the frame or behind a clearly lower foreground object — never run down past people's feet and off the bottom.
+- Walls have footings, buildings have ground lines, doors have thresholds and thickness, steps lead somewhere.
+- People's feet on the floor plane (contact shadow); props on surfaces; carried things in hands.
+- A light source is carried, mounted or set down: torches in hands (a person holding each), lamps on stands/niches/in hands.
+
+## 5. Fill the frame with what belongs
+- No large empty areas behind the action. Build the PLACE: e.g. the Temple court = the sanctuary façade, the inner wall
+  and gate, porticoes with columns, paving in perspective, altar smoke, pilgrims, a scribe, doves. A house = mats, jars,
+  a low table, bread, a niche lamp, a peg with a cloak. A road at night = soldiers in a column, torches, the town on its hill.
+- Fill only with period-true things (scene-detail), keep the action's silhouette clear, and keep the area behind the
+  captions calm.
+- A foreground piece (table, jar, trough, column edge) gives depth in most interiors and yards.
+
+## 6. Reused components carry their old story (audit them)
+- A component borrowed from another video may still hold that video's details. Joseph v1's donkey used the 1204 sack
+  video's `pack` — with looted church silver (chalice, gold candlestick, censer) poking out, right behind Mary's head.
+  Before using any shared component: read its props/defaults, look at it at full size, and turn off what doesn't belong
+  with an OPTION (never change the default: other videos must render unchanged), e.g. `packLoot={false}`.
+
+## 7. Continuity of the story in the picture
+- Who is carrying whom, who leads, what time it is, indoors/outdoors, and what was established must match the narration
+  and the previous shot ("that same night" → night; "go home" → the doorway home in the shot).
+- Every event's cause is visible or said (CLARITY_PASS: say the why).
+
+## 8. QA checklist — answer every line for every shot (first, middle, last frame)
+☐ each walker faces their travel direction; feet planted at the travel speed; animals match
+☐ each person is where they would really be for this hour and action
+☐ every speaker the text names is visible and identifiable; gestures match the words
+☐ columns/walls/doors/steps have bases, thickness and ground contact inside the frame
+☐ no floating lights or props; every torch/lamp/tool has a holder or a surface
+☐ no big empty zones behind the action; everything added belongs to the place and period
+☐ reused components checked for leftovers from other videos
+☐ the picture matches the narration's time, place and who-does-what
