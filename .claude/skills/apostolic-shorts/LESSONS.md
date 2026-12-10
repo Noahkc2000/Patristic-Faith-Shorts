@@ -699,3 +699,7 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - CAUGHT ALONG THE WAY: the borrowed sack-1204 donkey pack still had LOOTED CHURCH SILVER (chalice, gold candlestick) poking
   up behind Mary's head → `packLoot={false}` (default unchanged). Audit every reused component at full size (staging-logic §6).
   A fist "pulling the girth strap" with no strap drawn → draw the strap through the fist.
+
+### Joseph thumbnail (2026-12-10)
+- `src/joseph/JosephThumb.tsx` ("ONLY ONE / WORD."): the title says he never speaks, the thumbnail adds the paradox the video pays off (the one word = the name Jesus). Joseph close and lamp-lit, eyes to the viewer, holding the sleeping Child (cradle hold, no X of arms); Mary in shadow behind = the Holy Family at a glance; bench + plane = the carpenter.
+- Caught on the way: at thumbnail size the rig's forehead `lines` draw over a low short-hair hairline (use `lines: false` there); the `full` moustache over a neutral mouth reads grumpy in a close-up (`stache: 'thin'` + `smile` 0.35 for a calm face); a hand resting on a bundle must be separate outlined fingers (an outline-then-fill hand merges into a sausage/mitten); a plane's shaving curl reads as the digit "9" — leave it off in stills; vary shavings (size/turn) so they never read as a pattern; key word ≤ 240 px so "WORD." doesn't touch the edge.

@@ -563,7 +563,7 @@ const strokeAt = (t: number) => {
   return {u, n, push, lift, pushing: u < 0.62};
 };
 /** the Roman plane, side view, sole on y = 0, heel at x = 0, toe at x = L (px), facing +x */
-const RomanPlane: React.FC<{L: number; curl: number; ky?: number}> = ({L, curl, ky = 1}) => {
+export const RomanPlane: React.FC<{L: number; curl: number; ky?: number}> = ({L, curl, ky = 1}) => {
   const k = L / 100;
   return (
     <g transform={`scale(${k} ${k * ky})`}>
