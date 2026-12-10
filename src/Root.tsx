@@ -64,6 +64,7 @@ import {Stylized3DDemo} from './engine/Stylized3DDemo';
 import {PaintedLightTest} from './engine/PaintedLightTest';
 import {NatureKitTest} from './engine/NatureKitTest';
 import {MomentV2Test} from './moment/MomentV2Test';
+import {MomentThumb} from './moment/MomentScenes';
 import {PolishTest} from './engine/PolishTest';
 import {CinematicTest} from './engine/CinematicTest';
 import {BioBodyTest, BioFaceTest} from './engine/BiomechanicsTest';
@@ -187,6 +188,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Stylized3DDemo" component={Stylized3DDemo} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="PaintedLightTest" component={PaintedLightTest} durationInFrames={160} fps={FPS} width={W} height={H} />
     <Composition id="NatureKitTest" component={NatureKitTest} durationInFrames={120} fps={FPS} width={W} height={H} />
+    <Composition id="MomentThumb" component={MomentThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="MomentV2Test" component={MomentV2Test} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="PolishTest" component={PolishTest} durationInFrames={210} fps={FPS} width={W} height={H} />
     <Composition id="CinematicTest" component={CinematicTest} durationInFrames={180} fps={FPS} width={W} height={H} />

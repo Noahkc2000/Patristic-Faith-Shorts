@@ -20,6 +20,7 @@ import {Look} from '../characters/Person';
 import {CROSS, DESK_TOP, GolgothaSet, LAMP_POS, PARADISE, ParadiseSet, PaulDesk, PaulRoomSet, TOMBS, TOMB_Z, DOOR_Z, feetY, golgothaH, paradiseH} from './MomentSets';
 import {ShotProps, T, christLip, paulLip, thiefLip} from './momentTimes';
 import {DarkeningSky} from './MomentSky';
+import {ThumbText} from '../components/ThumbKit';
 
 /* ---------------- helpers ---------------- */
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -649,3 +650,43 @@ export const S16: React.FC<ShotProps & {v2?: boolean}> = ({t, v2}) => {
     </>
   );
 };
+
+/* ======================= THUMBNAIL (owner 2026-12-10: "an engaging thumbnail … everyone would want to click") =======================
+   THUMBNAILS.md: the video's paradox in ONE image — the SAME man twice: dying on the cross in the midday darkness (top, pleading,
+   looking up toward the light), and — across a seam of gold light — in white in the garden of paradise (bottom, at peace, eyes to
+   the viewer). Words (≤ 3, add to the title "What Happens the Moment You Die?" and are answered in the video, Luke 23:43):
+   NOT SOMEDAY. / TODAY.  No cross mark, no arrows, no shock face. */
+export const MomentThumb: React.FC<{H?: number; faceY?: number; yaw?: number; elev?: number; LX?: number; LY?: number}> = ({H = 2.9, faceY = 1230, yaw = 40, elev = -20, LX = 900, LY = 690}) => (
+  <AbsoluteFill style={{background: '#000'}}>
+    <GolView t={1.2} keys={[fr(0, TH, H, faceY, yaw, elev, 32)]} preset={GLOOM} seed="thA" sun={{x: LX, y: LY, o: 1}}
+      thief={{acting: [[-1, 'plea', 1]], aim: [0.8, -0.6], turn: 0.5, pitch: -0.4}} christ={null} other={null}
+      overlay={() => (
+        <g>
+          <defs>
+            <radialGradient id="thv" cx="540" cy="1250" r="820" gradientUnits="userSpaceOnUse">
+              <stop offset="0.45" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#080605" stopOpacity={0.7} /></radialGradient>
+            <linearGradient id="thTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#000" stopOpacity={0.55} /><stop offset="1" stopColor="#000" stopOpacity={0} /></linearGradient>
+          </defs>
+          <rect width={1080} height={1920} fill="url(#thv)" />
+          <rect width={1080} height={600} fill="url(#thTop)" />
+          {/* the light breaking through the midday darkness, where he is looking: a warm gap in the clouds with soft rays */}
+          <defs>
+            <linearGradient id="thSkyG" x1="0" y1="0" x2="0" y2="1920" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stopColor="#fff" /><stop offset="0.36" stopColor="#fff" /><stop offset="0.47" stopColor="#000" /></linearGradient>
+            <mask id="thSky" maskUnits="userSpaceOnUse" x={0} y={0} width={1080} height={1920}><rect width={1080} height={1920} fill="url(#thSkyG)" /></mask>
+          </defs>
+          <g style={{mixBlendMode: 'screen'}} mask="url(#thSky)">
+            <ellipse cx={LX} cy={LY} rx={460} ry={300} fill="#E8922E" opacity={0.42} style={{filter: 'blur(80px)'}} />
+            <ellipse cx={LX} cy={LY} rx={230} ry={150} fill="#FFC060" opacity={0.6} style={{filter: 'blur(40px)'}} />
+            {[-62, -40, -20, 0, 18, 38].map((a, k) => {
+              const r1 = (a * Math.PI) / 180, w = 0.07 + (k % 2) * 0.04, L = 1300;
+              const p1 = [LX + Math.sin(r1 - w) * L * -1, LY + Math.cos(r1 - w) * L], p2 = [LX + Math.sin(r1 + w) * L * -1, LY + Math.cos(r1 + w) * L];
+              return <path key={k} d={`M ${LX} ${LY} L ${p1[0]} ${p1[1]} L ${p2[0]} ${p2[1]} Z`} fill="#FFD48A" opacity={0.2} style={{filter: 'blur(10px)'}} />;
+            })}
+            <ellipse cx={LX} cy={LY} rx={110} ry={90} fill="#FFF3D2" opacity={0.95} style={{filter: 'blur(24px)'}} />
+          </g>
+        </g>
+      )} />
+    <ThumbText lead="NOT SOMEDAY." keyWord="TODAY." leadSize={108} keySize={236} top={170} />
+  </AbsoluteFill>
+);
