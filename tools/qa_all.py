@@ -8,7 +8,8 @@ mistakes and make tweaks along the way" — so checks run by themselves after ev
 
 Mode (auto): a clip under 12 s = QUICK (segment), otherwise FULL; --final adds audio. Checks:
   QUICK  qa_motion (pops, un-eased moves, jitter, snaps, frozen) · qa_frames (picture/proportion) · qa_video (static, crossfades)
-  FULL   + qa_shots (coverage; Christian channel) + qa_retention (words json found by name) + code checks if --scenes
+  FULL   + qa_shots (coverage; Christian channel) + qa_retention (words json found by name) + qa_first2s (frame-0 thumbnail
+         test, headline, motion/sound/first word in 0–2 s) + code checks if --scenes
          (qa_pose, qa_lipsync, code_check)
   FINAL  + qa_audio (when the mix stems exist) + loudness (−14 LUFS ±1, TP ≤ −1)
 The full log goes to out/qa/<video>_<time>.txt. Exit 1 if any check FAILS. It never edits anything: Claude reads the
@@ -55,6 +56,10 @@ if a.freeze: mo += ['--freeze', a.freeze]
 checks.append(('motion', mo, None))
 checks.append(('frames', ['python3', 'tools/qa_frames.py', v], None))
 if dur >= 5: checks.append(('static/crossfade', ['python3', 'tools/qa_video.py', v], None))
+# the first 2 seconds (2026-12-10: stayed % stuck at 55–65 %) — frame-0 thumbnail test, headline, motion, sound, first word.
+# A segment counts only if it starts at frame 0 (its name has 'hook' or it is the full video).
+if mode in ('full', 'final') or 'hook' in base:
+    checks.append(('first 2 s', ['python3', 'tools/qa_first2s.py', v] + (['--words', words] if words else []), None))
 if mode in ('full', 'final'):
     if not stick: checks.append(('shots', ['python3', 'tools/qa_shots.py', v, '--sheet', f'out/qa/{base}_shots.png'], None))
     checks.append(('retention', ['python3', 'tools/qa_retention.py', v] + ([words] if words else []), {'CAP_BAND': a.cap_band}))
@@ -93,7 +98,7 @@ for label, cmd, env in checks:
     log.write(f'== {label} ({time.time() - t0:.0f} s, exit {code})\n{out}\n')
     lines = [l.strip() for l in out.splitlines() if l.strip()]
     bad = [l for l in lines if re.match(r'^(FAIL|✗|❌)|\bFAIL\b', l) and 'RESULT' not in l]
-    warn = [l for l in lines if re.match(r'^(WARN|⚠)', l)]
+    warn = [l for l in lines if re.match(r'^(WARN|⚠)', l) or (label == 'first 2 s' and re.match(r'^F\d+b?\s+WARN', l))]
     # qa_video: "H5 crossfade check (...): [32.17]" — anything but "none" is a finding
     bad += [l for l in lines if re.match(r'^H\d .*:\s*\[', l) and label.startswith('static')]
     # qa_frames: one row per sampled time with WARN <KIND> inside — group the kinds with their times

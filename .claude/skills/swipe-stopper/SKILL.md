@@ -23,8 +23,8 @@ Read with: `HOOK_MASTER_SKILL.md` (frame 0–90 timing, the [3-SECOND HOOK AUDIT
 | # | Rule | Why (what makes people swipe) |
 |---|---|---|
 | 1 | **Frame 0 is already moving, with a sound on it.** No fade, no black, no title card, no resting pose. | A still first frame looks like a photo or an ad. |
-| 2 | **The question or claim is ON SCREEN from frame 0–6**, 2–5 bold words at 38–45 % height. | Most people watch the first second on mute. |
-| 3 | **ONE clear subject, big and bright:** a face mid-emotion, or one striking object — strong contrast against a darker, simpler background. No murky, dark or busy first frame. | The eye must lock on in ~150 ms. |
+| 2 | **The question or claim is ON SCREEN from frame 0** as ONE headline block (`<HookHeadline>`): the whole hook, 3–7 bold words, 26–45 % height, each word lighting up as it is spoken; word-by-word captions OFF until the 2–2.8 s cut (2026-12-10: fragments like "PROBABLY" or "WHO RAISED" don't count). | Most people watch the first second on mute, and decide in under a second. |
+| 3 | **ONE clear subject, big and bright:** a face mid-emotion (≥ ~30 % of the frame width, eyes OPEN), or one striking object filling 30–60 % of the frame — strong contrast against a darker, simpler background. Frame-0 brightness ≥ 75/255 and contrast (p95−p5) ≥ 150 (`tools/qa_first2s.py`). No murky, dark, washed, wide or crowded first frame. | The eye must lock on in ~150 ms. |
 | 4 | **The first word is heard by 0.2 s.** Trim the VO head; no breath-only openings. | Silence reads as "nothing's happening." |
 | 5 | **Line 1 ≤ 8 words** (hard max 11, HOOK_MASTER). It opens a gap the viewer needs closed. | Long first lines lose people before the point. |
 | 6 | **Something changes at ~1.0 s** (a punch-in, a prop lands, a head snaps, a light flares). | The brain re-checks at one second. |
@@ -34,6 +34,17 @@ Read with: `HOOK_MASTER_SKILL.md` (frame 0–90 timing, the [3-SECOND HOOK AUDIT
 | 10 | **Honest.** The hook is true and the video pays it off. Reverence guard on holy figures (strong pose already in motion, never cartoon snaps). | Bait-and-switch kills retention AND trust. |
 
 The [3-SECOND HOOK AUDIT] (HOOK_MASTER) now also names the **opener family** and the **last two families used**.
+
+**Added 2026-12-10 (stayed % stuck at 55–65 % across four different families → the shared first second was the problem):**
+
+| # | Rule | Why |
+|---|---|---|
+| 11 | **Frame 0 passes the THUMBNAIL TEST** (`references/FIRST_2_SECONDS.md` §2): one close subject, eyes open, the peak emotion/action already happening, bright motivated key light, one vivid focal colour, low clutter, a cinematic angle chosen by meaning (not eye-level-frontal-centred), something surprising. | In the swipe feed, frame 0 IS the thumbnail. |
+| 12 | **Eye contact or an action-lock by frame 3–6, and the camera pushes IN from frame 0** (looming), never pulls back. | Sudden eye contact and looming motion are the two strongest attention grabbers measured. |
+| 13 | **The KEY word of line 1 is heard by ~1.0–1.2 s** — front-load it ("Joseph never says a word." not "The man who raised Jesus never speaks."). | The decision is made before a late key word arrives. |
+
+Full ADD / AVOID lists for 0–2 s, frame by frame: **`references/FIRST_2_SECONDS.md`**. Evidence: `docs/research/FIRST_2_SECONDS_RESEARCH.md`.
+Measure every draft: `python3 tools/qa_first2s.py draft.mp4 --words <words.json> --hook "<headline>"` (also run by `qa_all.py`).
 
 ---
 

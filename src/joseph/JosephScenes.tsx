@@ -293,6 +293,27 @@ export const S1Picture: React.FC<{t: number}> = ({t}) => {
 };
 export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
 
+/* S1 v3 (2026-12-10, swipe-stopper FIRST_2_SECONDS): frame 0 must work as the thumbnail — eyes ALREADY open, turning INTO the
+   lens by frame 4 (sudden eye contact), a brighter warm key on the face, a softer edge vignette, the camera pushing IN
+   (looming) the whole time. Same set, same man, same timing as v2; only the first second's execution changes. */
+const MOON_HOOK: PaintedPreset = {...MOON, keyI: 2.5};
+export const S1HookV3Picture: React.FC<{t: number}> = ({t}) => {
+  const look = ramp(t, 0.0, 0.14);                                // eyes + head swing into the lens over frames 0–4
+  const flare = 0.85 + 0.35 * Math.max(0, Math.sin(clamp((t - 1.0) / 0.5) * Math.PI));
+  return (
+    <YardView t={t} preset={MOON_HOOK} seed="j1" grade="trial" room="naz" particles={null}
+      keys={[fr(0, [SLEEP_HEAD[0] + 0.1, SLEEP_HEAD[1], SLEEP_HEAD[2]], 1.95, 1120, 18, -6, 30), fr(2.3, [SLEEP_HEAD[0] + 0.08, SLEEP_HEAD[1], SLEEP_HEAD[2]], 1.62, 1110, 14, -6, 30)]}
+      punch={punchAt(t, 0, 0.06) * (1 + 0.05 * ramp(t, 1.0, 0.3))}
+      people={[josephSleeper(t, 1, 0, {acting: [[-1, 'shock', 0.6], [1.0, 'conviction', 0.75]], aim: [lerp(0.45, 0.02, look), lerp(0.2, 0.02, look)],
+        tilt: lerp(9, 2, look), pitch: lerp(0.12, -0.04, look),
+        under: (p) => <g style={{mixBlendMode: 'screen'}}><ellipse cx={p.x + 300 * p.scale} cy={p.y - 560 * p.scale} rx={400 * p.scale} ry={400 * p.scale} fill="#F2A84E" opacity={0.72} style={{filter: `blur(${70 * p.scale}px)`}} /></g>})]}
+      lamp={{pos: LAMP_FLOOR, flare}}
+      front={(cam) => <Blanket cam={cam} at={SLEEP} />}
+      overlay={() => <><defs><radialGradient id="j1v3_vig" cx="0.5" cy="0.45" r="0.7"><stop offset="0.6" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.55} /></radialGradient></defs>
+        <rect width={1080} height={1920} fill="url(#j1v3_vig)" /></>} />
+  );
+};
+
 /* ======================= S2 (2.17 → 3.55): WIDE — the courtyard at night; he is already packing the donkey ======================= */
 const JD: V3 = [YARD.donkey[0] - 0.4, 0, YARD.donkey[2] + 0.5];   // at the donkey's near side, by the pack (head + neck stay visible)   // Joseph stands at the donkey's near side, by the pack
 export const S2: React.FC<ShotProps> = ({t}) => {

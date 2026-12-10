@@ -55,6 +55,10 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 
 ## 4. Line craft (quick list)
 - Line 1 ≤ 8 words, concrete (a name, a number or a picture), no banned opener; line 2 escalates.
+- **Front-load line 1 (2026-12-10):** the word that opens the gap (never, no, didn't, killed, the name, the number) is
+  heard by ~1.0–1.2 s — start ON the stake, not a lead-in ("Joseph never says a word." not "The man who raised Jesus never
+  speaks."; "Constantine picked your Bible. Or did he?" not "You've probably heard Constantine picked…"). The headline on
+  frame 0 uses the same words (swipe-stopper references/FIRST_2_SECONDS.md §4).
 - Max ~20 words a sentence; never three sentences over 14 words in a row.
 - Kill fog words (significance, concept, essentially, ultimately, profound, aspect, meaning).
 - Use rhythm: three short beats, then a longer one; one deliberate pause (`...`) only right before the payoff word.

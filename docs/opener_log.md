@@ -3,6 +3,11 @@
 Add a row the day a video ships. Fill "Stayed %" (YouTube Studio → the Short → Engagement → "Stayed to watch") when the owner
 sends numbers. `python3 tools/pick_opener.py --type <type>` reads this table: newest rows at the BOTTOM.
 
+From 2026-12-10 also put the frame-0 numbers from `tools/qa_first2s.py` in the Frame-0 framing cell, e.g.
+`… · luma 92 · headline ✔ · eyes ✔ · key word 0.6 s` — so we can see which first-second choices move "Stayed %".
+Baseline measured 2026-12-10 on the old frames (no headline on 6 of 7): Canon luma 90 headline ✔(card) · Prayer 54 ✘ ·
+War 63 ✘ · Trinity 156 (washed) ✘ · Moment 55 ✘ · Joseph 73 ✘ (eyes closed on frame 0).
+
 | Date | Video | Family | Frame-0 framing | First sound | Stayed % |
 |---|---|---|---|---|---|
 | 2026-12-02 | One Letter (Nicaea) | mystery-object | ECU on one letter (iota) | – | – |

@@ -2,6 +2,7 @@ import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {FPS} from '../theme';
 import {Captions} from '../components/Captions';
+import {HookHeadline} from '../engine/HookHeadline';
 import {CharacterStyleContext} from '../characters/Person';
 import {CAPTION_LOCK} from '../engine/ViewerFocus';
 import {LoopWhip} from '../engine/LoopBack';
@@ -52,12 +53,12 @@ const CAPTIONS = {
 };
 const HOOK_CAP_END = CUT2;   // hook caption sits at 38–45 % (Hook Master) while line 1 plays, then the locked band (62–72 %)
 
-const Body: React.FC = () => {
+const Body: React.FC<{hookV3?: boolean}> = ({hookV3}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   let idx = 0;
   for (let i = 0; i < SHOTS_JOSEPH.length; i++) if (t >= SHOTS_JOSEPH[i].s) idx = i;
-  const Cur = SHOTS_JOSEPH[idx].C;
+  const Cur = hookV3 && idx === 0 ? ({t: tt}: {t: number}) => <S.S1HookV3Picture t={tt} /> : SHOTS_JOSEPH[idx].C;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <Cur t={t} T={T} />
@@ -65,7 +66,9 @@ const Body: React.FC = () => {
   );
 };
 
-export const JosephVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}> = ({hideCaptions, noMusic}) => {
+/** hookV3 (2026-12-10): the FIRST_2_SECONDS opening — eyes open into the lens on frame 0, brighter key, push-in, and the
+ *  whole hook as a HookHeadline from frame 0 (word captions off until the cut). Default off: v2 renders unchanged. */
+export const JosephVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean; hookV3?: boolean}> = ({hideCaptions, noMusic, hookV3}) => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
   const f = (s: number) => Math.round(s * FPS);
@@ -73,10 +76,12 @@ export const JosephVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}> 
   return (
     <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
       <AbsoluteFill style={{background: '#000'}}>
-        <LoopWhip firstFrame={<S.S1Picture t={0} />} dir={-1}>
-          <Body />
+        <LoopWhip firstFrame={hookV3 ? <S.S1HookV3Picture t={0} /> : <S.S1Picture t={0} />} dir={-1}>
+          <Body hookV3={hookV3} />
         </LoopWhip>
-        {!hideCaptions && (t < HOOK_CAP_END
+        {!hideCaptions && (t < HOOK_CAP_END && hookV3
+          ? <HookHeadline tl={tlJ} lines={['THE MAN WHO', 'RAISED JESUS', 'NEVER SPEAKS.']} keyWords={['NEVER']} until={HOOK_CAP_END} top={330} size={100} />
+          : t < HOOK_CAP_END
           ? <Captions tl={tlJ} options={CAPTIONS} top={770} size={112} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />
           : <Captions tl={tlJ} options={CAPTIONS} top={CAPTION_LOCK.top} size={CAPTION_LOCK.size} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />)}
         <Audio src={staticFile('joseph/voice.mp3')} />
