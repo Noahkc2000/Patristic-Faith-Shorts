@@ -10,7 +10,8 @@ Do the steps in order. Don't stop at the first failure: note it, carry on, and r
    empty commit ("setup check"), push it, then delete the remote branch (`git push origin --delete …`). If the push is
    refused, read the `github.access` documentation page and tell the owner exactly what to fix (usually: connect GitHub
    with access to Patristic-Faith-Shorts, or accept the collaborator invite).
-2. **Tools.** `npm install`; `pip install --break-system-packages numpy scipy pillow` (only what's missing);
+2. **Tools.** `npm install`; `pip install --break-system-packages numpy scipy pillow` (only what's missing); for the motion-lab tools
+   `pip install --break-system-packages mediapipe` + `apt-get install -y libegl1 libgles2` (qa_motion, ref_motion);
    check `ffmpeg -version` (install with apt if missing); `bash tools/get_rhubarb.sh`;
    `pip install --break-system-packages bpy==5.2.5` (pinned Blender 5.2 LTS; see CLAUDE.md "3D STANDARD").
    Check: `python3 -c "import bpy; print(bpy.app.version_string)"`.

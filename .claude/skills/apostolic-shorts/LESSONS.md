@@ -660,3 +660,10 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - Desk/rail shots: `feetHidden` on CharacterRig (always on `layer="arms"`).
 - Paul writes with `ReedPenHeld`; lamps are `HerodianLamp` (flame on the nozzle, gradient glow).
 - OTS: `overShoulder()` + `<OtsShoulder>`; keep the blurred shoulder out of the caption band.
+
+## Motion Lab (2026-12-10) — measured motion
+- `tools/qa_motion.py` on moment_v3_1: a real ONE-FRAME camera jump (17 px + 0.5° roll) at 14.23 s (frame 427, under "NOT
+  SOMEDAY") — a punch-in key without easing. Fix in moment v4. Everything else passed (no all-stops, no frozen subjects).
+- Run qa_motion on every draft; look at the flagged frames before fixing (an expo punch-in decays over frames and is fine; a
+  pop has stillness on BOTH sides).
+- Anything hanging from a moving hand is simulated (`chainAt`): censers, lamps, prayer ropes, rope lashings — never a sine.

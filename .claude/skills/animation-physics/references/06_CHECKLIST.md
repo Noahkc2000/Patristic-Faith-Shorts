@@ -33,6 +33,7 @@ on the Stickman channel together with RETENTION_SPEC and RIG_ENGINE_SPEC checks.
 ☐ Knees follow the toes; feet are not crossed through each other
 
 ## 4. Motion quality (from the contact sheet and playback)
+- [ ] `python3 tools/qa_motion.py draft.mp4 --plot out/motion.png` passes (no camera pop, no all-stop; every M4 snap looked at) — motion-lab skill
 ☐ No linear motion on any body part or physical object; eased or spring-driven
 ☐ Anticipation before big actions; follow-through and overlap after (parts stop 1–6 f apart; hair/cloth 3–15 f)
 ☐ Arcs on every limb path and head turn (with the dip)
@@ -50,6 +51,7 @@ on the Stickman channel together with RETENTION_SPEC and RIG_ENGINE_SPEC checks.
 ☐ Channel rules: holy figures pass the reverence guard (no snarl, smirk, laugh, terror; inner brows never below level)
 
 ## 6. Secondary motion
+- [ ] Anything hanging from a MOVING hand/body (censer, lamp, rope, tassel, strap, reins) is simulated (`chainAt`), at rest on the shot's first frame, never a sine wobble
 ☐ Hair: lags 2–12 f by length, overshoots and settles; hangs down with gravity; beards in front of resting arms
 ☐ Cloth: folds point at support points; hem lags; heavy cloth swings less; same wind direction for everything
 ☐ Held flexible things (bags, ropes, chains, lantern bails, censers) swing as pendulums

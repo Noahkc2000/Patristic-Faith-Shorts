@@ -32,6 +32,10 @@ Explain to the owner in plain words — he is a beginner.
   `velocityStretch`/`landingSquash` about the feet, `microIdle`, `blink` with turn blinks, `solveIK2`, `weightShift`,
   `leanFromAccel`, `travel`, `arcMove`/`jumpArc`, `compress`, `couplingShake`. This master class says WHAT real bodies do;
   those helpers are HOW to code it.
+- **Motion Lab (2026-12-10, `.claude/skills/motion-lab/`)** — the machinery that makes this file real: video reference from
+  the owner's phone (`tools/ref_motion.py` → `refAt()` in `src/engine/RefMotion.ts`), simulated hanging/trailing things
+  (`chainAt` in `src/engine/VerletChain.ts`, `<HangingCenser>`/`<HangingLamp>`/`<PrayerRopeHang>` in `src/engine/MotionLab.tsx`),
+  `<SubframeBlur>` for fast moves, and `python3 tools/qa_motion.py draft.mp4` to MEASURE the motion of every render.
 - Christian rig: `Person`/`ActingPerson` (`hold`, `handShape`, `layer`, `ikLimited`). Stickman: `src/stickman/Stick.tsx`
   (`hold`, `holdGrip`, `handOff`) + `src/stickman/engine/` (`physics.ts`, `Speed.tsx` `leanDeg`/`KickUp`, `Shadows.tsx`).
 
@@ -44,7 +48,7 @@ Explain to the owner in plain words — he is a beginner.
 5. **Layer the secondary motion**: head and eyes lead, hair/cloth/props follow 2–6 frames behind, breathing never stops.
 6. **Add the face**: the expression recipe from file 02, with the body changes that go with it.
 7. **Audit** with `06_CHECKLIST.md` on full-size stills (and the channel's own QA tools: `qa_pose.ts`, `ikLimited` checks,
-   contact sheets). Fix, re-render only the changed frames.
+   contact sheets, `tools/qa_motion.py` on the draft — `/physics-audit` runs them all). Fix, re-render only the changed frames.
 
 ## The ten things to never get wrong (the short version)
 1. **Hands touch what they hold** — palm and fingers ON the object, fingers wrapping AROUND it, thumb on the opposite side,
