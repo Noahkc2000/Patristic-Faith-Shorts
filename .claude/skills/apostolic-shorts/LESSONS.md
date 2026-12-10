@@ -641,3 +641,11 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - Golgotha backdrop: Herod's three towers, palace colonnade, Gennath gate, varied houses with parapets/upper rooms, cypresses, the Temple with gold top, Mount of Olives ridge; Valley = olive grove + dry-stone field walls; spring flowers and limestone outcrops on the knoll.
 - Warm ending (owner 2026-12-10, v3.1): in the last paradise shot the man and Christ turn to each other with a NORMAL, SUBTLE smile ("not exaggerated … make them normal"): the `smile` expression at 0.85, and for that shot only face.smile raised (thief 0.75, Christ 0.7) because the default 0.1 / 0.25 flatten every upturn under the moustache. `gentle` (curve 2) does not read under a beard. Never a grin; Christ stays reverent.
 - Owner decision 2026-12-10: the rope lashing (one per wrist) goes on ALL THREE crosses, Christ's included — the ropes are the channel's reverent stand-in for the nails. Keep this for future crucifixion scenes.
+- MOMENT v3.1 ANALYSIS (owner 2026-12-10, docs/assessment/2026-12-10_moment_v3_1_REVIEW.md): pace was fine (22 shots, 1.9 s avg) but
+  the camera never SAID anything: frontal eye-level CUs, the same thief CU five times, the two speakers never in one frame,
+  the promise without a low angle, captions across mouths (CU faceY must be 560–730). Common-sense object misses: feather quill
+  (reed pen), lamp flame mid-lamp (nozzle), modern desk (seated, sheet on the knee / Paul dictating, Gal 6:11), T-pose bodies on
+  the crosses (sag in a Y, knees bent, head forward; Christ in the icon S-curve), towel loincloth (wrapped perizoma), titulus
+  hidden behind the toon head, a coin-flat rolling stone, doors with no thickness/pivots, a disc behind a head at 27.6 s, a
+  ghost fade-in of the risen Christ, "3 DAYS LATER" (say THE THIRD DAY). Fixed going forward by shot-design + object-truth +
+  tools/qa_shots.py.

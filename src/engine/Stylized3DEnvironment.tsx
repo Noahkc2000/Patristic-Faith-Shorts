@@ -212,6 +212,47 @@ export const orbit = (target: V3, radius: number, angleDeg: number, height: numb
   const a = (angleDeg * Math.PI) / 180;
   return [target[0] + Math.sin(a) * radius, target[1] + height, target[2] + Math.cos(a) * radius];
 };
+/* ---- shot-design helpers (2026-12-10, .claude/skills/shot-design) — NEW exports only; camAt/orbit unchanged ---- */
+const cr = (p0: number, p1: number, p2: number, p3: number, u: number) =>
+  0.5 * (2 * p1 + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u);
+const crV = (a: V3, b: V3, c: V3, d: V3, u: number): V3 => [cr(a[0], b[0], c[0], d[0], u), cr(a[1], b[1], c[1], d[1], u), cr(a[2], b[2], c[2], d[2], u)];
+/** ONE continuous camera move through 3+ keys (Catmull-Rom through every key, ONE ease over the whole move), so the camera
+    never stops at a middle key the way camAt does. `ease` 'inOut' (default) | 'out' (fast start: whips/arrivals) | 'none'. */
+export const camPath = (t: number, keys: Cam3Key[], ease: 'inOut' | 'out' | 'none' = 'inOut'): Cam3 => {
+  if (keys.length < 3) return camAt(t, keys);
+  const t0 = keys[0].t, t1 = keys[keys.length - 1].t;
+  if (t <= t0) return keys[0];
+  if (t >= t1) return keys[keys.length - 1];
+  const x = (t - t0) / (t1 - t0);
+  const e = ease === 'none' ? x : ease === 'out' ? 1 - Math.pow(1 - x, 3) : easeInOutCubic(x);
+  const tt = t0 + e * (t1 - t0);
+  let i = 1;
+  while (i < keys.length - 1 && tt > keys[i].t) i++;
+  const a = keys[Math.max(0, i - 2)], b = keys[i - 1], c = keys[i], d = keys[Math.min(keys.length - 1, i + 1)];
+  const u = (tt - b.t) / (c.t - b.t);
+  return {pos: crV(a.pos, b.pos, c.pos, d.pos, u), target: crV(a.target, b.target, c.target, d.target, u), fov: lerp(b.fov, c.fov, u)};
+};
+/** Frame a subject point `h` (usually a face): `H` = metres of picture height, the point lands at screen y `faceY` px,
+    the camera sits `yaw`° around it (from +z toward +x) and `elev`° up (negative = LOW angle, looking up). Same maths as
+    the moment video's `fr()`. Shot sizes for a 1.75 m person: ECU H≈0.35 · CU 0.6–0.8 · MCU 1.0–1.2 · MS 1.4–1.8 ·
+    FS 2.4–3.0 · WS 5–9 · EWS 15+. Close-ups: faceY 560–730 (eyes at y 30–38 %, mouth above the caption band). */
+export const frameOn = (t: number, h: V3, H: number, faceY: number, yaw: number, elev: number, fov = 34): Cam3Key => {
+  const d = H / (2 * Math.tan((fov * Math.PI) / 360));
+  const y = (yaw * Math.PI) / 180, e = (elev * Math.PI) / 180;
+  const tg: V3 = [h[0], h[1] + ((faceY - 960) / 1920) * H, h[2]];
+  return {t, pos: [tg[0] + d * Math.sin(y) * Math.cos(e), tg[1] + d * Math.sin(e), tg[2] + d * Math.cos(y) * Math.cos(e)], target: tg, fov};
+};
+/** Over-the-shoulder: the camera sits just behind and beside the LISTENER's head `from`, looking at the SPEAKER's face `to`.
+    `side` +1 = over the listener's right shoulder (camera's right), −1 = left. Keep the same side for the whole exchange
+    (180° rule). Draw the listener's back/shoulder as a near foreground plane (blurred, 20–30 % of the frame edge). */
+export const overShoulder = (t: number, from: V3, to: V3, side: 1 | -1 = 1, back = 0.75, up = 0.12, fov = 30): Cam3Key => {
+  const dx = to[0] - from[0], dz = to[2] - from[2];
+  const L = Math.hypot(dx, dz) || 1;
+  const fx = dx / L, fz = dz / L;                 // listener → speaker, on the ground plane
+  const rx = -fz, rz = fx;                        // listener's right-hand side (facing −z, right = +x)
+  const pos: V3 = [from[0] - fx * back + rx * 0.32 * side, from[1] + up, from[2] - fz * back + rz * 0.32 * side];
+  return {t, pos, target: to, fov};
+};
 const camQuat = (c: Cam3) => {
   const m = new THREE.Matrix4().lookAt(new THREE.Vector3(...c.pos), new THREE.Vector3(...c.target), new THREE.Vector3(0, 1, 0));
   return new THREE.Quaternion().setFromRotationMatrix(m);

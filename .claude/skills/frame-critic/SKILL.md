@@ -104,6 +104,13 @@ metres is automatically in proportion. Check doors and crosses against it, not b
 - Thick, bib-like beards and hollow-cheek lines read as masks or scars on close-ups; mitten hands and fists at the sides look
   stiff → see the assessment report (docs/assessment/2026-12-09_ASSESSMENT.md §2).
 - Lamp glow drawn as a flat soft circle shows its edge → use a radial gradient that fades to 0 well inside its box.
+- (moment_v3_1, 2026-12-10) School-photo filming: frontal eye-level centred CUs, the same framing repeated, conversations
+  never in one frame, faces under captions → shot-design (coverage, OTS, angles, CU faceY 560–730) + `tools/qa_shots.py`
+  (REPEAT / CAPFACE / DEADCAM / HOOK).
+- (moment_v3_1) Objects that fail common sense: quill for a 1st-c. reed pen, lamp flame mid-lamp, T-pose crucified bodies,
+  hidden titulus, coin-like rolling stone, zero-thickness doors → object-truth cards BEFORE building.
+- (moment_v3_1) A contact shadow drawn where the feet are hidden behind furniture (it floats on the desk front) — no character
+  shadow when the feet are occluded; the occluder carries its own shadow.
 
 ## 6. Report template
 ```

@@ -1,0 +1,145 @@
+---
+name: shot-design
+description: The "director's eye" for the Christian channel — load it before planning, building or re-cutting ANY shot, and whenever the owner says camera, angles, zoom, pans, cinematography, staging, "boring", "flat", "engagement" or "versatility". Covers coverage planning (which shots each beat needs — two-shot, over-the-shoulder, POV, insert, reveal), staging people in DEPTH instead of a line, the angle + lens table for our 3D camera (frameOn / overShoulder / camPath), the camera-move library with a reason for every move, composition around the caption band, the hook frame, a per-video coverage budget, the automated check tools/qa_shots.py, and copy-paste professional prompts (references/PRO_PROMPTS.md).
+---
+
+# Shot design — film it like a director, not a school photographer (owner, 2026-12-10)
+
+Written from the moment_v3_1 review (`docs/assessment/2026-12-10_moment_v3_1_REVIEW.md`). There, almost every shot was eye
+level, frontal and centred, two people in a conversation were never framed together, and the best line got the flattest
+angle. **Plain words for the owner:** the camera is a storyteller. Where it stands (high, low, behind someone's shoulder)
+and how it moves tells the viewer what to feel before a word is said.
+
+Channel: the Christian channel. The Stickman channel keeps its own `stickman-videos/references/CINEMATOGRAPHY.md` (Mode A).
+Use this there only if the owner says so. It works WITH: swipe-stopper + HOOK_MASTER (first 3 s), apostolic-shorts
+"Cinematic Animation & Polish" (SceneWrapper drift, grain, rack focus), painted-light (light), scene-detail + object-truth
+(what is IN the frame), frame-critic (picture QA), animation-physics + biomechanical-acting (bodies). Reverence rules always win.
+
+## 0. The order of work (every video)
+1. **Beat list** from the word timings: one row per spoken idea (≈ 1.5–3 s each).
+2. **Coverage pick** per beat from the menu (§1). Fill the per-video budget (§8).
+3. **Blocking plan**: a top-down sketch in the shot list (positions in metres), so people stand in depth (§2).
+4. **Camera per shot**: size, angle, lens, move, start/end word (§3, §4), written as `frameOn` / `overShoulder` / `camPath` keys.
+5. **Composition check** at the first and last frame of every move (§5), captions included.
+6. **Render a stills sheet → run `python3 tools/qa_shots.py draft.mp4 --sheet out/<name>_shots.png`** → fix every WARN you can.
+
+## 1. The coverage menu (what each kind of beat needs)
+| Beat | First choice | Then | Never |
+|---|---|---|---|
+| A place / time is introduced | **Establishing in depth** (WS/EWS, foreground occluder, haze-far world) with a REVEAL move (crane up, pan, push through a gap) | MS of the subject inside it | A flat backdrop with characters in a row |
+| Two people speak / relate (the thief and Christ, Peter and the servant) | **Two-shot with eyelines** (both in 3/4, looking AT each other) | **OTS** A→B, then **OTS** B→A (same side of the line), CU reactions | Each in a separate frontal CU looking at the lens |
+| The key line / promise / verdict | **Strongest angle**: LOW 3/4 on the one with authority (Christ: elev −10…−18°), slow push landing ON the key word | Cut to the hearer's CU reaction (eyes first) | A flat eye-level CU with the caption on the mouth |
+| Someone looks at something | **POV** from his eye point (slight handheld, focus pull onto the thing) | CU of his reaction | Showing the thing without the look |
+| A small thing matters (rope, pen nib, seal, coin, the stone in its channel, a hand letting go) | **Insert ECU** (fov 20–26, 0.4–0.8 m away), 0.6–1.2 s | Back to the person | Expecting viewers to see it in a wide |
+| Smallness, loss, death | **HIGH angle** (elev +25…+50°), subject small in the lower third, empty space around | Slow pull-out | A tight CU that hides the loneliness |
+| Power, triumph, resurrection | **LOW angle**, sky/light behind, crane up as he rises or steps | Wide hero frame | Eye level |
+| Time jump / place jump | Whip or match cut on a shape (cross beam → tomb lintel, sun → lamp) | A new establishing angle | A plain cut to an unrelated frame |
+| Callback to an earlier image | **Same subject, NEW angle and size** (e.g. the opening CU now from a high 3/4) | | The identical framing |
+
+## 2. Staging in depth (blocking)
+- **Never a line of people parallel to the lens.** Put them on a DIAGONAL that recedes into the frame: the nearest one bigger
+  and cut by the frame edge, the subject in the middle third, others further back and smaller.
+- **Three planes in every wide and medium shot:** foreground (an object 0.5–2 m from the lens: a beam, branch, spear,
+  doorway edge or shoulder, blurred, 10–30 % of the frame edge) · subject plane · far world (haze-coloured). In code: the
+  `foreground` prop of `Stylized3DEnvironment` (drawn OVER the characters) + SceneWrapper `focus` for the rack.
+- **Cheat 3/4:** people who talk face each other at 30–45° off the lens (rig `turn` 0.25–0.45 toward each other, with eyes
+  `aim` at the other's face), never square to the camera unless they address the viewer.
+- **180° rule:** draw the line between two speakers. The camera stays on one side for the whole exchange, so A always looks
+  screen-right and B screen-left. Cross the line only with a visible camera move.
+- **Heights tell status:** a cross above the witnesses, a seated listener vs a standing teacher. Use the real heights;
+  never line all heads up at one y.
+- **Lead room:** a face looking right sits on the LEFT third, with space in front of the gaze; a walker has room ahead.
+- **Groups:** odd numbers, varied spacing, overlap (people in front of people), some 3/4, one back view. Not evenly spaced
+  posts.
+- Characters never stand inside 3D objects; feet ON the ground at the right scale (frame-critic §4).
+
+## 3. Angle + lens table for our 3D camera (1080×1920, metres; a person = 1.75 m)
+Helpers in `src/engine/Stylized3DEnvironment.tsx`: `frameOn(t, subjectPoint, H, faceY, yaw, elev, fov)` (H = metres of
+picture height), `overShoulder(t, listenerHead, speakerHead, side, back, up, fov)`, `orbit()`, `camAt()` (2 keys),
+`camPath()` (3+ keys, one continuous move).
+
+| Shot | H (picture height) | fov | elev | yaw | Use |
+|---|---|---|---|---|---|
+| EWS establishing | 15–40 m | 40–50 | +5…+15 | any | place, scale, time of day |
+| WS | 5–9 m | 38–46 | 0…+10 | 15–40 | geography of the scene |
+| FS (full figure) | 2.4–3.0 | 34–40 | −5…+5 | 20–40 | action, walking |
+| MS | 1.4–1.8 | 32–36 | −5…+5 | 20–35 | gesture + face |
+| MCU | 1.0–1.2 | 30–34 | | 20–40 | speaking, reaction |
+| CU | 0.6–0.8 | 28–32 | | 25–45 | emotion; eyes at y 30–38 % |
+| ECU / insert | 0.25–0.4 | 20–28 | | as needed | a detail, the eyes, a hand |
+| LOW (power/hope) | any | 28–34 | **−10…−20** | 20–40 | Christ teaching/promising, a rising figure |
+| HIGH (small/alone) | any | 34–44 | **+25…+50** | any | death, loss, a crowd seen from above |
+| OTS | `overShoulder` back 0.6–0.9 m, side ±0.32 m | 28–32 | slight | – | conversations |
+| POV | camera AT the viewer's eye point | 40–50 | the real look direction | – | immersion; add handheld |
+
+- Long lens (low fov) = flatter, calmer, pulls the background in (CUs, power). Wide lens (high fov) up close = energy and
+  distortion (use for chaos only).
+- **Yaw is not optional:** a frontal shot (|yaw| < 10°) is reserved for direct address and icon-like symmetry. Most shots
+  sit at 20–45°.
+- At least **2 different elevations per scene** and at least **3 angle types per video** (eye, low, high, OTS, POV).
+
+## 4. Camera moves — every move needs a reason (no reason = slow drift only)
+| Move | Meaning | Recipe (30 fps) |
+|---|---|---|
+| **Push-in** | a thought lands, attention tightens | H shrinks 15–30 % over 1.5–3 s, `camAt` 2 keys, lands ON the key word |
+| **Punch-in** | the stressed word | H −10…−15 % in 6–10 frames, ease-out (expo) |
+| **Pull-out** | isolation, or revealing scale/consequence | H grows 30–100 % over 2–4 s |
+| **Crane up** | hope, rising, revealing what's beyond | camera y +1…+4 m while target y rises less: `camPath` 3 keys |
+| **Crane down / tilt down** | arriving, grounding, "here" | opposite of the above, ends on the subject |
+| **Truck (sideways) with foreground** | journey, searching, time passing | camera x moves 1–3 m; a foreground object within 0.5–2 m MUST pass the lens (that is the parallax) |
+| **Arc / orbit 15–40°** | a decision, a turn of thought; the background swings behind the face | `orbit(target, r, angleDeg, h)` keys with `camPath` |
+| **Tilt-up reveal** | dignity, the figure revealed (feet → face) | target y rises from the feet to the face over 1.5–2.5 s |
+| **Rack focus** | attention passes from near to far | SceneWrapper `focus={[[t0, 0], [t1, 2]]}` (12–18 frames) |
+| **Whip** | jump in time/place | `<WhipCut>` 6–10 frames with blur |
+| **Push through** | entering a space/memory | the camera goes through a doorway/arch/window into the next shot |
+| **Dolly-zoom** | a stomach-drop realisation (max once per video) | move in while fov widens so the subject stays the same size |
+
+Rules:
+- A move **starts 4–10 frames before the line** that motivates it and **lands on the key word**.
+- **3+ keys = `camPath`** (one continuous move; `camAt` stops at every key).
+- Never two moves fighting (pushing in while trucking the other way). At most 2 fast moves in a row, then a calm one.
+- A shot longer than 3 s needs a change INSIDE it: a new size via the move, a reveal, an actor beat, or a rack.
+- Handheld micro-drift (SceneWrapper) stays on top of everything, so no frame is ever dead.
+
+## 5. Composition (check the first AND last frame of every move)
+- **Rule of thirds:** eyes on the upper-third line. In CUs: **faceY 560–730 px** (eyes at y 30–38 %), so the mouth and
+  beard end above **y 60 %** and the caption band (62–72 %) stays clear. `qa_shots` CAPFACE warns when a face sits in it.
+- Headroom: CU = the hair may be cropped slightly, the chin never. MS = a little air above the head.
+- Frame edges: cut people between joints (mid-thigh, mid-upper-arm, chest), never AT a joint (knee, elbow, neck, wrist).
+  No tangents (an object edge just touching the frame or a head). Nothing half-visible poking in at an edge (door tips,
+  stray poles).
+- **Frame within a frame:** doorways, arches, cross beams and branches frame the subject. They are free depth.
+- **Leading lines** (a road, a wall, a beam, a row of stones) point AT the subject.
+- **One focal point:** the brightest value, the strongest contrast and the most saturated colour sit on the subject
+  (painted-light §2, viral-polish hierarchy). The squint test passes.
+- Scripture cards and labels sit in clear space, never touching a head, with the text wrapped INSIDE the card.
+
+## 6. Light is part of the shot (short version; painted-light is the full standard)
+- Drama = key light from 3/4 BEHIND + a rim on the shoulders; calm teaching = soft 3/4 front key.
+- In a CU the face is the brightest skin in the frame; backgrounds go 1–2 stops darker or lighter, never the same value.
+- Characters take the set's light: rim colour = key colour, the shadow side darker, a contact shadow where the feet are.
+- Darkness in the story is a LIGHT EVENT (backlit storm, a failing sun behind cloud), never a grey filter over everything.
+
+## 7. The hook frame (frame 0) — design it like a poster
+- One graphic idea readable at 180 px: a strong silhouette or a face against a contrasting ground. The darkest dark and the
+  brightest light sit at the focal point (`qa_frames` must not say DULL at 0.0 s; `qa_shots` HOOK value range ≥ 0.55).
+- An ANGLE with meaning (low 3/4 looking up, an extreme high, or an ECU), not a frontal eye-level head.
+- Motion on frame 0 and a visible change by 1.0 s (punch, actor beat, light break), with the first cut by 2.0–2.8 s
+  (swipe-stopper contract; HOOK_MASTER audit).
+- Caption at 38–45 % in the hook (HOOK_MASTER), so the face must sit above or below it.
+
+## 8. The per-video coverage budget (a 30–55 s Short)
+☐ ≥ 1 establishing in depth with a reveal move · ☐ every conversation: two-shot + OTS both ways · ☐ ≥ 2 inserts (hands, ropes,
+objects) · ☐ ≥ 1 LOW and ≥ 1 HIGH angle used for their meaning · ☐ ≥ 1 POV or rack focus · ☐ ≥ 4 shot sizes · ☐ ≥ 3 angle
+types · ☐ no framing reused without a new angle/size (`qa_shots` REPEAT) · ☐ ≥ 1 foreground-parallax move · ☐ ≥ 1 match cut or
+push-through · ☐ shots average 1.8–2.8 s, none over 3.5 s without an inner change · ☐ no dead camera ≥ 2 s (`qa_shots` DEADCAM).
+
+## 9. The director's table (put it in the shot list before code)
+```
+| # | words (start → end) | beat meaning | size | angle (elev/yaw) | lens fov | move + reason | blocking (who where, facing) | foreground | focal point | caption y |
+```
+Then `qa_shots.py` on the draft; paste its RESULT under the table.
+
+## 10. Copy-paste prompts
+`references/PRO_PROMPTS.md` holds the professional prompts (shot plan, blocking, camera code, object truth, light, physics,
+director QA, and the full upgrade pass for an existing video). The owner can paste them, or Claude runs them in order.

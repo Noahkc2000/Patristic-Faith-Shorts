@@ -1,0 +1,93 @@
+---
+name: object-truth
+description: Know it before you draw it — the common-sense and structural-accuracy check for EVERY object, building, garment, plant, animal and body posture on the Christian channel. Load it before modelling or drawing anything that is on screen for 1 s or more or is the focal point, whenever the owner says accurate, structure, how it really looks, common sense, on the person, and in pre-render QA. Gives the OBJECT CARD protocol (silhouette, parts and structure, real sizes, materials and wear, how it is used/held/worn, physics, period traps, the obvious tells), the fidelity ladder (nothing ships as a blocking primitive), the structural rules (thickness, support, joints, variation, gravity) and a card library for the objects this channel keeps drawing (references/OBJECT_CARDS.md).
+---
+
+# Object truth — know it before you draw it (owner, 2026-12-10)
+
+Owner: "I want my videos to see something obvious and have the common sense and knowledge to know exactly how that object
+is supposed to look in general and on the person … no hyper realism, but objects made with a bit more accuracy structurally."
+
+**Plain words:** before drawing a thing, Claude writes down what that thing really is: its parts, its size, what holds it
+up, how people hold or wear it, and the 2–3 details everyone would notice if they were wrong. Then it builds it to that
+card. The LOOK stays our toon style with casual textures; only the STRUCTURE gets truer.
+
+Found in moment_v3_1 (`docs/assessment/2026-12-10_moment_v3_1_REVIEW.md`):
+- **Paul's desk:** a medieval feather quill (Paul's time = a reed pen), a modern table desk, the lamp flame in the middle of the lamp (it burns at the nozzle).
+- **Crucified men:** standing straight in a T-pose.
+- **Tomb:** a rolling stone like a coin stuck to a wall, and doors with no thickness or pivots.
+
+Each is a "common sense" miss a viewer feels without knowing why.
+
+Channel: the Christian channel (the Stickman channel only if the owner says so). Works with scene-detail (landscapes,
+skies, trees, places), src/lore/ (period people, architecture, plants, staging), animation-physics 04 (holding and
+carrying), frame-critic §4 (rig proportions: 400 rig units = 1 m; size props to the HANDS, never the head).
+
+## 1. The OBJECT CARD — write one before building (in the shot list or a code comment)
+Required for anything on screen ≥ 1 s or at a focal point, and for every NEW prop or set piece. Copy the card if it is
+already in `references/OBJECT_CARDS.md`; add new ones there.
+```
+OBJECT CARD — <name> · <period + place> · source: <museum / dig report / src/lore file / 2 references>
+1 SILHOUETTE  what makes it recognisable at 180 px (the 2–3 shape tells)
+2 PARTS       list every visible part, and what holds what (load path: what it stands on, hangs from, is joined by)
+3 SIZE        real metres + rig units (×400) + versus a 1.75 m person / the hand (a hand ≈ 0.19 m)
+4 MATERIAL    what it is made of → colour range, texture, how it ages (where wear, dirt, soot, chips, polish collect)
+5 USE / WEAR  how it is held, worn, carried, opened, lit, sat on (grip from animation-physics 04; where on the body)
+6 PHYSICS     how it behaves: weight, how it hangs/drapes/swings/rolls/burns/breaks
+7 TRAPS       period anachronisms and the classic drawing mistakes
+8 TELLS       the 1–3 details that, if missing, ANY viewer notices ("the flame is at the spout")
+```
+
+## 2. The fidelity ladder — nothing ships at L0
+| Level | What it has | Where allowed |
+|---|---|---|
+| L0 blocking | primitive boxes/cylinders/discs, no thickness logic | never in a render |
+| L1 silhouette | the right outline and proportions | far background (> 20 m) |
+| L2 structure | real thickness, joints, supports, the parts list from the card | midground, anything a character touches |
+| L3 material | casual texture (painted-light `tex=`), wear where hands/feet/weather touch it, edge chips | focal objects, close-ups |
+| L4 life | moss, soot, stains, a crack with a story, small repairs, use marks | hero objects in CU/ECU |
+Focal objects reach **L3**, inserts **L4**. Detail goes where the eye goes (frame-critic: detail densest at the focal point).
+
+## 3. Structural rules (apply to everything)
+1. **Everything has thickness.** Doors 6–10 cm, a disc stone 30–60 cm, walls 0.5–1.5 m (show it at openings and edges),
+   cloth has a hem. A plane with no thickness is a bug.
+2. **Everything is held up by something visible.** Roofs on beams on walls; doors on pivots or hinges with a frame and a
+   threshold; shelves on brackets; a stone disc IN a cut channel; a lamp on a niche or table; a sign on a post. Trace the load
+   path to the ground.
+3. **Joints show where the real thing has them:** ashlar courses, mortar, beam ends, dowels, lashings, stitched seams, knots.
+4. **Repetition with variation.** No two stones, houses, trees or tomb doors identical: vary size ±10–25 %, rotation and
+   colour (seeded, never Math.random()).
+5. **Weathering follows physics.** Rain streaks run DOWN from ledges; soot rises ABOVE lamps and doors; wear is on edges,
+   steps and handles; moss on the shaded/damp side.
+6. **Gravity everywhere.** Cloth hangs from support points with folds radiating from them; ropes sag in a catenary; bodies
+   hang from where they are held; liquids are level.
+7. **Scale is measured, never guessed** (frame-critic §4 + the card's SIZE line). Check against the hand and a 1.75 m person.
+8. **Contact:** every base meets its surface with a contact shadow; nothing floats; no shadow where nothing stands.
+9. **Light obeys the object:** a flame lights from its real position (the lamp's nozzle, a torch head); a window light comes
+   from a drawn window; no light shape without a source.
+
+## 4. On the person (garments, held things, posture)
+- Garments hang from the SHOULDERS and the WAIST (belt/girdle). Folds radiate from those points and from the bent joints.
+  Hems swing after the body (follow-through). Head coverings sit ON the crown (CLAUDE.md 2026-12-01 hood rules).
+- Each garment has its construction: a tunic is a tube with sleeves and a belt; a himation is ONE large rectangle wrapped and
+  thrown over the LEFT shoulder; a loincloth (perizoma) is wrapped and knotted at the hip with drape folds, never a box.
+- Held things follow animation-physics 04 (grip, contact, weight, layering). Size props to the hand.
+- **Posture follows the load:** a body hanging from its arms sags (shoulders up, arms in a Y, head forward, knees bent); a
+  carrier leans against the weight; a seated writer's spine curves over his work. The rig's neutral standing pose is never
+  used for a body under a load.
+- Insignia and accessories match rank and period (src/lore/01: Roman auxiliary vs legionary, priest per Exodus 28, etc.).
+
+## 5. Research protocol (when the card isn't in the library)
+1. src/lore/ first (people, architecture, landscapes, staging).
+2. Two independent references: a museum collection photo or archaeological report plus one scholarly or encyclopaedic
+   source. Note them in the card. If they disagree, say so and pick the safer depiction.
+3. Look at real photos for the SHAPE TELLS and the STRUCTURE (how it is joined and held up). Never copy a photo's look; we
+   stay toon.
+4. Holy figures: the icon tradition decides posture and dress (CLAUDE.md §11). Archaeology decides the objects around them.
+
+## 6. The pre-render "common sense" pass (5 minutes, every draft)
+For each focal object, look at it full-size and ask:
+☐ Would a carpenter, a mason, a historian, a tailor or a doctor wince? ☐ Thickness, support, joints? ☐ Right size vs the hand
+and the person? ☐ Right for the period and place? ☐ Is light coming from where the source really is? ☐ Does it hang, drape,
+sag or sit the way gravity says? ☐ Is it held or worn the way a real person would?
+Log every miss as a new card or a TRAPS line in `references/OBJECT_CARDS.md`.

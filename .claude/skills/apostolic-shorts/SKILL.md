@@ -28,6 +28,9 @@ Idea bank: `docs/VIDEO_IDEAS.md`.**
 a tool's default look. Background rule changes apply only to the videos/channel the owner names.
 
 Before any set/background/landscape work also load `.claude/skills/scene-detail/SKILL.md` (clean, accurate detail; owner 2026-12-10).
+Before planning ANY shot load `../shot-design/` (coverage, staging in depth, angles/lenses, camera moves with reasons, composition
+around the caption band; prompts P1–P10 in its references/PRO_PROMPTS.md), and before building ANY object `../object-truth/`
+(the OBJECT CARD + card library). Run `python3 tools/qa_shots.py` on every draft (owner 2026-12-10, moment_v3_1 analysis).
 
 Files in this skill (open them when the step needs them):
 - **`../frame-critic/` — FULL-SIZE PICTURE REVIEW + PROPORTIONS (assessment 2026-12-09): the 12-point shot rubric, measured rig
