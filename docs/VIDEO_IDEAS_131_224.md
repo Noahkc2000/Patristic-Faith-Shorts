@@ -243,3 +243,20 @@ the claim; He just refuses. And later calls him "the ruler of this world" (John 
 
 Series that fit together (post them a few days apart): "Verses everyone gets wrong" (143–156) · "Things you didn't know were in
 the Bible" (175–194) · "Questions everyone asks" (131–142) · "Both sides" (157–174).
+
+## Follower-growth top 10 (Claude's pick, 2026-12-10 — owner asked for 30–45 s videos to win first follows)
+Chosen for: a story or verse people already half-know, ONE checkable surprise, low controversy, a clear series so a viewer has
+a reason to follow, and a different opener family each (swipe-stopper). Post the two Christmas ones before 25 December.
+| # | Idea | Length | Opener family | Series |
+|---|---|---|---|---|
+| 1 | 126 The Bible never says there were three wise men | 30 s | myth-smash | Things you were told wrong |
+| 2 | 127 Joseph never says a single word in the Bible | 35 s | shocking-claim | Details you missed |
+| 3 | 148 Three famous "Bible verses" that aren't in the Bible | 35 s | wrong-answer | Things you were told wrong |
+| 4 | 143 "Judge not" — quoted half | 30 s | verse-slam | Verses everyone gets wrong |
+| 5 | 144 "I can do all things" isn't about winning | 30 s | direct-you | Verses everyone gets wrong |
+| 6 | 199 A hand appeared at a party and wrote on the wall | 40 s | impossible-image | Strange stories |
+| 7 | 177 Two men in the Bible never died | 30 s | flash-forward | Strange stories |
+| 8 | 119 "But even if He does not" (the furnace) | 40 s | cold-open | Details you missed |
+| 9 | 115 Jesus washed Judas' feet too | 35 s | mystery-object | Details you missed |
+| 10 | 218 What does 666 mean? | 45 s | big-number | Questions everyone asks |
+Reserve: 84 Nobody ran (time-stamp) · 153 "Be still" was shouted at armies · 190 Methuselah and the Flood.
