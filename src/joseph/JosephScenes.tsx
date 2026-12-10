@@ -63,7 +63,7 @@ export const Wrap: React.FC<{t: number; children: React.ReactNode; grade?: Grade
 /** a spring punch-in (1 + a → 1) starting at `at` */
 /** punch-in that LANDS on the word: eases in over the 6 frames before it (no one-frame jump), then settles */
 export const punchAt = (t: number, at: number, a = 0.1) => {
-  if (at <= 0.01) return 1 + a * Math.exp(-Math.max(0, t - at) * 7) * Math.cos(Math.max(0, t - at) * 9);   // frame-0 hook: already in
+  if (at <= 0.01) return 1 + a * Math.exp(-Math.max(0, t - at) * 2.2);   // frame-0 hook: already in, eases out slowly (no wobble)
   if (t < at - 0.2) return 1;
   if (t < at) { const u = (t - (at - 0.2)) / 0.2; return 1 + a * (1 - Math.pow(1 - u, 3)); }
   return 1 + a * Math.exp(-(t - at) * 7) * Math.cos((t - at) * 9);
@@ -275,9 +275,11 @@ export const S1Picture: React.FC<{t: number}> = ({t}) => {
       punch={punchAt(t, 0, 0.08) * (1 + 0.04 * ramp(t, 1.0, 0.3))}
       people={[josephSleeper(t, wake, 0, {acting: [[-1, 'repose'], [0.06, 'shock', 0.7], [1.0, 'conviction', 0.7]], aim: [lerp(0.15, 0.55, ramp(t, 1.0, 0.25)), lerp(0.5, 0.05, wake)],
         // the lamp's warm pool on the wall BEHIND his head (skin-hue safe: drawn behind the figure) — a dark head on a lit ground
-        under: (p) => <g style={{mixBlendMode: 'screen'}}><ellipse cx={p.x + 330 * p.scale} cy={p.y - 560 * p.scale} rx={360 * p.scale} ry={360 * p.scale} fill="#E8A050" opacity={0.38} style={{filter: `blur(${70 * p.scale}px)`}} /></g>})]}
+        under: (p) => <g style={{mixBlendMode: 'screen'}}><ellipse cx={p.x + 330 * p.scale} cy={p.y - 560 * p.scale} rx={360 * p.scale} ry={360 * p.scale} fill="#F0A048" opacity={0.5} style={{filter: `blur(${70 * p.scale}px)`}} /></g>})]}
       lamp={{pos: LAMP_FLOOR, flare}}
-      front={(cam) => <Blanket cam={cam} at={SLEEP} />} />
+      front={(cam) => <Blanket cam={cam} at={SLEEP} />}
+      overlay={() => <><defs><radialGradient id="j1_vig" cx="0.55" cy="0.5" r="0.62"><stop offset="0.55" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.72} /></radialGradient></defs>
+        <rect width={1080} height={1920} fill="url(#j1_vig)" /></>} />
   );
 };
 export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
@@ -413,7 +415,7 @@ export const S10: React.FC<ShotProps> = ({t}) => {
 export const S12: React.FC<ShotProps> = ({t}) => {
   const light = Math.max(0, Math.sin(clamp((t - (T.go - 0.1)) / 0.9) * Math.PI));
   const wake = wakeAt(t, T.gets2 - 0.05);
-  const rise = easeOut((t - (T.gets2 + 0.05)) / 0.55);
+  const rise = smooth(clamp((t - (T.gets2 - 0.02)) / 0.62));
   const dip = dipAt(t, T.gets2 + 0.02, 0.3);     // anticipation: a small lean/dip before he rises
   return (
     <YardView t={t} preset={{...MOON, keyI: MOON.keyI + 0.6 * light}} seed="j12" grade="trial" egypt
@@ -460,7 +462,7 @@ export const S15a: React.FC<ShotProps> = ({t}) => {
 };
 /* ======================= S15b (34.70 → 36.22): "He just gets up." — low angle, dawn: he rises ======================= */
 export const S15b: React.FC<ShotProps> = ({t}) => {
-  const rise = easeOut((t - (T.gets3 - 0.05)) / 0.6);
+  const rise = smooth(clamp((t - (T.gets3 - 0.1)) / 0.65));
   const dip = dipAt(t, T.gets3 - 0.12, 0.3);
   return (
     <YardView t={t} preset={DAWN_J} seed="j15b" grade="covenant"

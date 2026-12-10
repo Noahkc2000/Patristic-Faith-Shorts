@@ -55,7 +55,7 @@ export const S3: React.FC<ShotProps> = ({t}) => {
                     <text x={700} y={0} textAnchor="end" fontFamily={FONT} fontWeight={800} fontSize={28} fill="#7A5A40">{r.ref}</text>
                     <path d="M 0 22 L 700 22" stroke={PARCH_D} strokeWidth={3} />
                     {/* speech mark = a quote glyph, green tick */}
-                    <path d={`M ${540} -16 l 12 14 l 24 -30`} stroke="#3E7A3A" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d={`M ${-44} -16 l 12 14 l 24 -30`} stroke="#3E7A3A" strokeWidth={9} fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   </g>
                 );
               })}
@@ -91,6 +91,10 @@ export const S8: React.FC<ShotProps> = ({t}) => {
         <Cam t={t} keys={[{t: 16.48, x: 540, y: 940, z: 1.0}, {t: 18.1, x: 560, y: 980, z: 1.12, ease: 'sine'}]}>
           <M.NightSky />
           <M.Stars stars={STARS} t={t} o={0.8} />
+          {/* a waxing moon high over the hills: the one bright accent of the night (soft halo, crisp disc) */}
+          <circle cx={830} cy={430} r={150} fill="#DCE4F4" opacity={0.12} style={{filter: 'blur(30px)'}} />
+          <circle cx={830} cy={430} r={58} fill="#EEF0F6" stroke="#1B1611" strokeWidth={4} />
+          <circle cx={852} cy={420} r={50} fill="#1E2340" opacity={0.85} />
           <g transform="translate(0 -250)">
           <M.NightHills y={1180} t={t} />
           {/* the road winding up to the village, and a line of torches on it (soldiers, unseen in the dark) */}
@@ -146,7 +150,7 @@ export const S9: React.FC<ShotProps> = ({t}) => {
           {/* places */}
           {[['NAZARETH', 612, 430, 1], ['BETHLEHEM', 612, 742, 1]].map(([n, x, y], i) => (
             <g key={i}><circle cx={x as number} cy={y as number} r={13} fill={RED} stroke={INK} strokeWidth={4} />
-              <text x={(x as number) + 24} y={(y as number) + 12} fontFamily={FONT} fontWeight={900} fontSize={34} fill="#2A1E14">{n}</text></g>
+              <text x={(x as number) - 24} y={(y as number) + 12} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={34} fill="#2A1E14" stroke="#EFE3C8" strokeWidth={10} paintOrder="stroke" strokeLinejoin="round">{n}</text></g>
           ))}
           <text x={330} y={1085} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={56} fill="#2A1E14" opacity={ramp(t, T.egypt - 0.1, 0.2)}>EGYPT</text>
           {/* the route: dotted, drawing on from Bethlehem to Egypt */}
@@ -194,7 +198,7 @@ export const S11: React.FC<ShotProps> = ({t}) => {
           {Array.from({length: 9}).map((_, i) => <path key={i} d={`M ${540 + (i - 4) * 60} 700 L ${540 + (i - 4) * 340} 1920`} stroke="#241C16" strokeWidth={4} />)}
           {[760, 860, 1000, 1200, 1480].map((y0, i) => <path key={i} d={`M 0 ${y0} L 1080 ${y0}`} stroke="#241C16" strokeWidth={4} />)}
           {/* one shaft of light from a high palace window onto the floor where the crown lands: the lit focal area */}
-          <defs><radialGradient id="jc_pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#E8C890" stopOpacity={0.55} /><stop offset="0.6" stopColor="#B08A5A" stopOpacity={0.22} /><stop offset="1" stopColor="#B08A5A" stopOpacity={0} /></radialGradient></defs>
+          <defs><radialGradient id="jc_pool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#F0D49C" stopOpacity={0.85} /><stop offset="0.6" stopColor="#B08A5A" stopOpacity={0.35} /><stop offset="1" stopColor="#B08A5A" stopOpacity={0} /></radialGradient></defs>
           <path d="M 380 -40 L 760 -40 L 900 1060 L 300 1060 Z" fill="#E8C890" opacity={0.07} style={{filter: 'blur(30px)'}} />
           <ellipse cx={590} cy={1030} rx={420} ry={150} fill="url(#jc_pool)" />
           <ellipse cx={x} cy={1048} rx={140 * (0.6 + 0.4 * clamp(y / 1000))} ry={18} fill="#000" opacity={0.45 * clamp((y - 600) / 400)} />
