@@ -385,8 +385,9 @@ export const S6: React.FC<ShotProps> = ({t}) => (
 /* ================= PARADISE VIEW ================= */
 type ParOpts = {
   t: number; keys: Cam3Key[]; seed: string; gate: number;
-  thief?: {pos: V3; acting: React.ComponentProps<typeof CharacterRig>['acting']; aim?: [number, number]; turn?: number; pitch?: number; back?: boolean; walk?: boolean; eyesClosed?: number; flip?: boolean} | null;
+  thief?: {look?: Look; pos: V3; acting: React.ComponentProps<typeof CharacterRig>['acting']; aim?: [number, number]; turn?: number; pitch?: number; back?: boolean; walk?: boolean; eyesClosed?: number; flip?: boolean} | null;
   christ?: {pos: V3; pose?: 'idle' | 'welcome'; turn?: number; aim?: [number, number]; flip?: boolean;
+    acting?: React.ComponentProps<typeof CharacterRig>['acting']; look?: Look;
     hands?: {l: [number, number]; r: [number, number]}; handShape?: React.ComponentProps<typeof CharacterRig>['handShape']} | null;
   beam?: number; overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode; punch?: number;
 };
@@ -402,7 +403,7 @@ const ParView: React.FC<ParOpts> = (o) => {
     chars.push({id: 'christ', pos: c.pos, render: (p) => (
       <g>
         <GlowBehind x={p.x} y={p.y} s={p.scale} id="pg" />
-        <CharacterRig look={CHRIST} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm'], [T.with2, 'serene']]}
+        <CharacterRig look={c.look ?? CHRIST} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={c.acting ?? [[-1, 'calm'], [T.with2, 'serene']]}
           pose={c.pose ?? 'idle'} turn={c.turn} aim={c.aim} flip={c.flip} hands={c.hands} handShape={c.handShape ?? {l: 'relaxed', r: 'relaxed'}} light={cl} formLight bounce="#C8D8A0" />
       </g>
     )});
@@ -410,7 +411,7 @@ const ParView: React.FC<ParOpts> = (o) => {
   if (o.thief) {
     const h = o.thief;
     chars.push({id: 'thief', pos: h.pos, render: (p) => (
-      <CharacterRig look={THIEF_WHITE} x={p.x} y={p.y} scale={p.scale} t={t} seed={71} acting={h.acting} aim={h.aim} turn={h.turn}
+      <CharacterRig look={h.look ?? THIEF_WHITE} x={p.x} y={p.y} scale={p.scale} t={t} seed={71} acting={h.acting} aim={h.aim} turn={h.turn}
         pitch={h.pitch} back={h.back} flip={h.flip} eyesClosed={h.eyesClosed} pose={h.walk ? 'walk' : 'staff'} hold={h.walk ? undefined : {r: <CrossHeld />}}
         hands={h.walk ? undefined : {l: [-104, -218], r: [172, -308]}} handShape={h.walk ? {l: 'relaxed', r: 'relaxed'} : {l: 'relaxed', r: 'grip'}}
         light={cl} formLight bounce="#C8D8A0" />
@@ -591,11 +592,19 @@ export const S14: React.FC<ShotProps> = ({t}) => {
 };
 
 /* ======================= S15 (36.30 → 38.38): "Paradise is not the end." — together in the garden; the light streams down ======================= */
+/** the ending only: let the smile show (THIEF's face.smile 0.1 and Christ's 0.25 scale every mouth upturn down); still a small, adult smile */
+const THIEF_SMILE: Look = {...THIEF_WHITE, face: {...THIEF_WHITE.face, smile: 0.75}} as Look;
+const CHRIST_SMILE: Look = {...CHRIST, face: {...CHRIST.face, smile: 0.7}} as Look;
+/* v3.1 (owner 2026-12-10: "a slight smile at the end … happy, so viewers feel relief and comfort … they'll be with Jesus"): the
+   two turn to each other and share a normal, subtle smile (`smile` at 0.85: mouth gently up, closed, lower lids barely lifted — never a grin); the man's
+   head lifts from the bowed look, Christ looks to him. Keyed to the line: the smile grows from "Paradise" and is full by "end". */
 export const S15: React.FC<ShotProps> = ({t}) => (
   <ParView t={t} seed="m15" gate={1} beam={ramp(t, T.end1 - 0.4, 0.6)}
     keys={[{t: 36.3, pos: [0.3, 1.4, 2.2], target: [-0.05, 1.25, -4.4], fov: 42}, {t: 38.5, pos: [0.2, 1.4, 1.6], target: [-0.1, 1.35, -4.4], fov: 42}]}
-    thief={{pos: [0.5, paradiseH(0.5, -4.3), -4.3], acting: [[-1, 'calm', 1], [T.end1, 'awe', 0.6]], aim: [-0.2, 0.5], pitch: 0.35, turn: -0.1, flip: true}}
-    christ={{pos: [-0.85, paradiseH(-0.85, -4.6), -4.6], pose: 'idle', turn: 0.1, aim: [0.2, 0.5]}} />
+    thief={{look: THIEF_SMILE, pos: [0.5, paradiseH(0.5, -4.3), -4.3], acting: [[-1, 'calm', 1], [T.paradise2 + 0.25, 'smile', 0.85]], aim: [-0.35, lerp(0.5, 0.05, ramp(t, T.paradise2 + 0.1, 0.6))],
+      pitch: lerp(0.35, 0.0, ramp(t, T.paradise2 + 0.1, 0.6)), turn: -0.2, flip: true}}
+    christ={{pos: [-0.85, paradiseH(-0.85, -4.6), -4.6], pose: 'idle', turn: lerp(0.1, 0.3, ramp(t, T.paradise2, 0.5)), aim: [0.45, 0.1],
+      look: CHRIST_SMILE, acting: [[-1, 'calm'], [T.paradise2 + 0.15, 'smile', 0.85]]}} />
 );
 
 /* ======================= S16 (38.38 → end): "The body you leave behind is coming back." — the row of tombs at dawn: the
