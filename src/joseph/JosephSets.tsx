@@ -167,7 +167,7 @@ const Beyond: React.FC<{t: number; egypt?: boolean}> = ({t, egypt}) => (
     </>}
     {!egypt && <MountainRange z={-48} x0={-80} x1={80} depth={26} base={-1.5} amp={9} seed={17} low="#6E7A52" mid="#8A8468" high="#B8AE96" />}
     <FarRange z={-75} amp={7} seed={18} color="#8C8C86" haze="#B8B8B0" />
-    <Boulder pos={[3.3, 0.05, 2.6]} r={0.3} color="#A89C84" seed={41} />
+    <Boulder pos={[4.4, 0.05, 2.2]} r={0.3} color="#A89C84" seed={41} />
     <Boulder pos={[-3.8, 0.04, 2.4]} r={0.22} color="#A2967E" seed={42} />
   </group>
 );

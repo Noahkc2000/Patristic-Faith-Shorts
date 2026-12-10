@@ -187,7 +187,7 @@ export const YardView: React.FC<YardOpts> = (o) => {
     const d = o.donkey;
     chars.push({id: 'donkey', pos: d.pos, height: 1.75, render: (p) => (
       // a donkey: withers ≈ 1.1 m (Equine body top ≈ 260 units → s = 1.7 × rig scale), a pack saddle with two bundles
-      <Equine x={p.x} y={p.y} s={p.scale * 1.7} t={t} kind="mule" walk={d.speed ? d.speed * 400 * p.scale : d.walk ?? 0} flip={d.flip} pack seed={7} coat="#8A7866" shade="#665646" mane="#3A3028" />
+      <Equine x={p.x} y={p.y} s={p.scale * 1.7} t={t} kind="mule" walk={d.speed ? d.speed * 400 * p.scale : d.walk ?? 0} flip={d.flip} pack packLoot={false} seed={7} coat="#8A7866" shade="#665646" mane="#3A3028" />
     )});
   }
   let lampEl: React.ReactNode = null;
@@ -265,7 +265,7 @@ export const Blanket: React.FC<{cam: THREE.PerspectiveCamera; at: V3; rise?: num
 };
 /** sleeping/waking Joseph. `wake` 0 = asleep (eyes shut, head dropped), 1 = awake, alert; `rise` 0 = seated → 1 = standing */
 export const josephSleeper = (t: number, wake: number, rise = 0, extra: Partial<Who> = {}): Who => ({
-  id: 'joseph', look: JOSEPH, holy: true, seed: 91, pos: [SLEEP[0], lerp(-SIT_DROP, 0, rise), SLEEP[2]], hideBelow: rise < 0.98, clipUp: rise < 0.98 ? SIT_DROP * 400 * (1 - rise) : 0,
+  id: 'joseph', look: JOSEPH, holy: true, seed: 91, pos: [SLEEP[0], lerp(-SIT_DROP, 0, rise), SLEEP[2]], hideBelow: rise < 0.85, clipUp: rise < 0.98 ? SIT_DROP * 400 * (1 - rise) : 0,
   acting: wake > 0.5 ? [[-1, 'shock', 0.55]] : [[-1, 'repose']], eyesClosed: 1 - wake, tilt: lerp(14, 2, wake), pitch: lerp(0.45, -0.05, wake),
   turn: 0.12, aim: [0.15, lerp(0.5, -0.05, wake)],
   hands: {l: [lerp(-62, -100, rise), lerp(-262, -220, rise)], r: [lerp(58, 102, rise), lerp(-258, -220, rise)]}, handShape: {l: 'relaxed', r: 'relaxed'},
@@ -302,7 +302,13 @@ export const S2: React.FC<ShotProps> = ({t}) => {
       keys={[{t: 2.17, pos: [-0.9, 2.6, 5.4], target: [1.55, 0.85, 0.3], fov: 38}, {t: 3.6, pos: [-0.6, 2.4, 4.9], target: [1.6, 0.9, 0.3], fov: 37}]}
       donkey={{pos: YARD.donkey, flip: true}}
       people={[{id: 'joseph', look: JOSEPH, holy: true, seed: 91, pos: JD, turn: 0.55, threeQ: true, aim: [0.6, 0.4], pitch: 0.25,
-        acting: [[-1, 'conviction', 0.8]], hands: {l: [-102, -224], r: [185, -300 + tug * 20]}, handShape: {l: 'relaxed', r: 'fist'}}]}
+        acting: [[-1, 'conviction', 0.8]], hands: {l: [-102, -224], r: [185, -300 + tug * 20]}, handShape: {l: 'relaxed', r: 'fist'},
+        // the girth strap he is pulling: from the saddle's side, through his fist, its tail hanging below (drawn behind him so the fist closes over it)
+        under: (p) => <g transform={`translate(${p.x} ${p.y}) scale(${p.scale})`}>
+          <path d={`M 140 -410 Q 168 ${-360 + tug * 10} 186 ${-302 + tug * 20} Q 192 ${-262 + tug * 14} 182 ${-232 + tug * 6}`} stroke="#5A3C22" strokeWidth={13} fill="none" strokeLinecap="round" />
+          <path d={`M 140 -410 Q 168 ${-360 + tug * 10} 186 ${-302 + tug * 20}`} stroke="#8A6040" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.7} />
+          <rect x={128} y={-420} width={22} height={16} rx={3} fill="none" stroke="#3A2A1A" strokeWidth={4} />
+        </g>}]}
       lamp={{pos: [YARD.doorX + 0.55, 0.03, YARD.backZ + 0.3]}} />
   );
 };
@@ -513,7 +519,7 @@ export const S12: React.FC<ShotProps> = ({t}) => {
   return (
     <YardView t={t} preset={{...MOON, keyI: MOON.keyI + 0.7 * light}} seed="j12" grade="revelation" room="egypt" backDoor={EG_DOOR} particles={null}
       keys={[{t: 22.4, pos: [0.1, 1.7, 4.9], target: [0.1, 0.72, -1.0], fov: 48}, {t: 23.4, pos: [0.05, 1.66, 4.6], target: [0.05, 0.74, -1.05], fov: 47},
-        {t: 24.75, pos: [-0.25, 1.45, 3.0], target: [-0.1, 0.92, -1.3], fov: 44}]}
+        {t: 24.75, pos: [-0.5, 1.45, 3.1], target: [-0.35, 0.95, -1.3], fov: 44}]}   // ends on him standing, the open doorway (home) to his right
       people={[
         josephSleeper(t, wake, rise, {pos: [SLEEP_EG[0], lerp(-SIT_DROP, 0, rise) - dip, SLEEP_EG[2]],
           acting: [[-1, 'repose'], [tOut + 0.05, 'awe', 0.6], [T.gets2, 'conviction', 0.85]], aim: [lerp(-0.2, 0.75, rise), lerp(0.5, 0.05, wake)], turn: lerp(0.12, 0.5, rise), threeQ: rise > 0.3}),

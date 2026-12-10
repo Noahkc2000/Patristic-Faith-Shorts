@@ -216,9 +216,9 @@ export const SmokeColumn: React.FC<{x: number; y: number; t: number; s?: number;
 
 /* ===================================== EQUINES: realistic horse + mule (side view, walk cycle) ===================================== */
 type EquineProps = {x: number; y: number; s?: number; t: number; kind?: 'horse' | 'mule'; walk?: number /* speed px/s in world, 0 = standing */;
-  coat?: string; shade?: string; mane?: string; flip?: boolean; pack?: boolean; caparison?: string; slip?: number; seed?: number; silhouette?: string};
+  coat?: string; shade?: string; mane?: string; flip?: boolean; pack?: boolean; packLoot?: boolean; caparison?: string; slip?: number; seed?: number; silhouette?: string};
 /** Side view, facing LEFT (flip = facing right). Walks with a 4-beat gait whose planted hooves stay fixed on the ground. */
-export const Equine: React.FC<EquineProps> = ({x, y, s = 1, t, kind = 'horse', walk = 0, coat, shade, mane, flip, pack, caparison, slip = 0, seed = 0, silhouette}) => {
+export const Equine: React.FC<EquineProps> = ({x, y, s = 1, t, kind = 'horse', walk = 0, coat, shade, mane, flip, pack, packLoot = true, caparison, slip = 0, seed = 0, silhouette}) => {
   const id = uidOf();
   const mule = kind === 'mule';
   const C = silhouette ?? coat ?? (mule ? '#7A6450' : '#6E4A30');
@@ -322,11 +322,16 @@ export const Equine: React.FC<EquineProps> = ({x, y, s = 1, t, kind = 'horse', w
             <path d={`M ${(dx as number) - 30} ${-236 + by} Q ${dx as number} ${-226 + by} ${(dx as number) + 30} ${-236 + by}`} stroke="#3A2A1A" strokeWidth={4} fill="none" />
           </g>
         ))}
-        {/* looted silver poking out: a chalice, a candlestick, a censer chain */}
+        {/* looted silver poking out: a chalice, a candlestick, a censer chain (packLoot, default on for the sack video) —
+            off: a rolled sleeping mat strapped across the saddle instead (a family on the road, Joseph) */}
+        {!packLoot && <g><rect x={-30} y={-290 + by} width={110} height={30} rx={15} fill="#8E7A5A" stroke={INK} strokeWidth={4} />
+          <ellipse cx={80} cy={-275 + by} rx={9} ry={15} fill="#A8936C" stroke={INK} strokeWidth={3} />
+          <path d={`M 0 ${-290 + by} L 0 ${-260 + by} M 50 ${-290 + by} L 50 ${-260 + by}`} stroke="#4A3420" strokeWidth={5} /></g>}
+        {packLoot && <>
         <path d={`M -56 ${-262 + by} L -50 ${-300 + by} L -30 ${-300 + by} L -24 ${-262 + by} Z`} fill="#D6DCE0" stroke={INK} strokeWidth={3} />
         <ellipse cx={-40} cy={-300 + by} rx={14} ry={5} fill="#EEF2F4" stroke={INK} strokeWidth={2.5} />
         <path d={`M 84 ${-262 + by} L 92 ${-330 + by} M 80 ${-330 + by} L 104 ${-330 + by}`} stroke="#E0BE4A" strokeWidth={7} strokeLinecap="round" />
-        <path d={`M 40 ${-264 + by} q 6 -24 18 -30 q 10 10 4 30`} fill="#C9A23A" stroke={INK} strokeWidth={3} />
+        <path d={`M 40 ${-264 + by} q 6 -24 18 -30 q 10 10 4 30`} fill="#C9A23A" stroke={INK} strokeWidth={3} /></>}
       </g>}
     </g>
   );
