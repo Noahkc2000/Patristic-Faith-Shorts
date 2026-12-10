@@ -6,7 +6,8 @@ import {AbsoluteFill, random} from 'remotion';
 import {Cam} from '../components/Cam';
 import {CharacterRig} from '../engine/CharacterRig';
 import {TempleCourt} from '../figtree/FigProps';
-import {SCRIBE, PHARISEE} from '../lore/loreCast';
+import {SCRIBE, PHARISEE, LEVITE, GALILEAN_WOMAN, SAMARITAN, ESSENE, TEMPLE_PRIEST, FISHERMAN} from '../lore/loreCast';
+import {Column} from '../fx/Architecture';
 import {CHRIST} from '../characters/cast';
 import {Look} from '../characters/Person';
 import * as M from '../manger/MangerSets';
@@ -295,30 +296,142 @@ export const S13: React.FC<ShotProps> = ({t}) => (
   </Wrap>
 );
 
-/* ======================= S14 (28.92 → 32.88): the Temple court — Luke 2:48. Mary speaks; Joseph is silent ======================= */
-/** the boy Jesus at twelve (Luke 2:42): beardless, the same centre-parted hair and colours as His adult look */
+/* ======================= S14 (28.92 → 32.88): the Temple, Jesus at twelve — Mary speaks, Joseph is silent (LUKE 2:48) =======================
+   v2 (owner 2026-12-10: the pillars ran past everyone's feet and off the bottom of the screen; the court was empty). Now a
+   real place, in perspective, horizon at eye height (y 860): the inner court's Herodian ashlar wall with its bronze gate and
+   semicircular steps, the sanctuary rising white and gold behind it, the smoke of the altar, doves; on the right the PORTICO
+   where teachers sat (Luke 2:46) — Corinthian columns, each with its base, standing on a stepped stylobate that recedes to the
+   horizon; pilgrims crossing the court; the paving runs to the vanishing point. Everything is drawn far → near by its ground y. */
 const BOY_JESUS: Look = {...CHRIST, beard: 'none', himation: '#1F3A5F', face: {...CHRIST.face, long: 0.98, eyeScale: 1.0, stache: undefined, blush: 0.15}} as Look;
+const VP = {x: 520, y: 860};
+const persp = (yBase: number) => (yBase - VP.y) / (1520 - VP.y);       // 1 at the nearest column line, → 0 at the horizon
+const Cloud: React.FC<{x: number; y: number; s: number; t: number}> = ({x, y, s, t}) => (
+  <g transform={`translate(${x + t * 6 * s} ${y}) scale(${s})`}>
+    <ellipse cx={0} cy={0} rx={120} ry={34} fill="#F6F3EC" />
+    <ellipse cx={-50} cy={-18} rx={60} ry={34} fill="#FBF9F4" /><ellipse cx={30} cy={-26} rx={70} ry={42} fill="#FBF9F4" />
+    <ellipse cx={10} cy={10} rx={110} ry={16} fill="#D8DEE8" opacity={0.8} />
+  </g>
+);
+const Sanctuary: React.FC<{t: number}> = ({t}) => (
+  // Herod's sanctuary: the great square front (100 × 100 cubits) faced with white stone and gold, the golden vine over the
+  // porch, gold spikes on the roof (Josephus, War 5.5.4–6); the lower side wings step down on both sides
+  <g transform="translate(520 830) scale(1.08)">
+    <rect x={-300} y={-150} width={600} height={150} fill="#E9E0CA" stroke={INK} strokeWidth={3} />
+    {Array.from({length: 20}).map((_, i) => <rect key={i} x={-292 + i * 29.5} y={-140} width={10} height={130} fill="#D8CCB0" />)}
+    <rect x={-170} y={-560} width={340} height={410} fill="#F6F0E2" stroke={INK} strokeWidth={4} />
+    <rect x={-170} y={-560} width={340} height={40} fill="#E8BE48" stroke={INK} strokeWidth={3} />
+    {Array.from({length: 30}).map((_, i) => <path key={i} d={`M ${-166 + i * 11.3} -560 l 3 -16 l 3 16`} fill="#E8BE48" stroke={INK} strokeWidth={1} />)}
+    {[-120, -60, 60, 120].map((gx) => <rect key={gx} x={gx - 6} y={-520} width={12} height={370} fill="#E6DCC6" />)}
+    <rect x={-52} y={-470} width={104} height={320} fill="#2E2418" stroke={INK} strokeWidth={3} />
+    <rect x={-66} y={-486} width={132} height={16} fill="#E8BE48" stroke={INK} strokeWidth={2} />
+    {[-66, 52].map((gx) => <rect key={gx} x={gx} y={-470} width={14} height={320} fill="#E8BE48" stroke={INK} strokeWidth={2} />)}
+    <path d="M -44 -452 Q -22 -440 0 -454 Q 22 -468 44 -452" stroke="#E8BE48" strokeWidth={6} fill="none" />
+    {[-32, -8, 16, 38].map((gx, i) => <circle key={i} cx={gx} cy={-442 + (i % 2) * 6} r={7} fill="#E8BE48" />)}
+    <circle cx={-120 + ((t * 50) % 240)} cy={-546} r={5} fill="#FFFBE8" opacity={0.9} />
+  </g>
+);
+/** the altar's smoke rising from behind the inner-court wall: soft puffs drifting up and leaning with the breeze */
+const AltarSmoke: React.FC<{x: number; y: number; t: number}> = ({x, y, t}) => (
+  <g style={{filter: 'blur(9px)'}}>
+    {Array.from({length: 14}).map((_, i) => {
+      const u = ((t * 0.12 + i / 14) % 1);
+      return <ellipse key={i} cx={x + 60 * Math.pow(u, 1.3) + Math.sin(t * 0.7 + i) * 8} cy={y - u * 420} rx={26 + u * 70} ry={20 + u * 50} fill="#D8D2C8" opacity={0.55 * (1 - u) * Math.min(1, u * 6)} />;
+    })}
+  </g>
+);
+/** the inner court's wall: Herodian ashlars with drafted margins, a coping on top, and the bronze-doored gate on its steps */
+const InnerWall: React.FC = () => {
+  const top = 690, bot = 862;
+  return (
+    <g>
+      <rect x={-120} y={top} width={1320} height={bot - top} fill="#D6C6A2" stroke={INK} strokeWidth={4} />
+      {Array.from({length: 5}).map((_, r) => Array.from({length: 16}).map((_, c) => {
+        const bx = -120 + c * 90 + (r % 2) * 45, by = top + 14 + r * 30;
+        return <g key={`${r}-${c}`}><rect x={bx + 3} y={by + 3} width={84} height={24} fill="#CDBC96" stroke="#B4A27C" strokeWidth={2} />
+          <rect x={bx + 9} y={by + 7} width={72} height={16} fill="#D8C9A6" /></g>;
+      }))}
+      <rect x={-120} y={top - 16} width={1320} height={18} fill="#E2D4B2" stroke={INK} strokeWidth={3} />
+      {/* the gate: a tall opening with bronze doors folded open, a lintel, and curved steps down into the court */}
+      <rect x={455} y={top - 70} width={130} height={bot - top + 60} fill="#2A2018" stroke={INK} strokeWidth={4} />
+      <rect x={440} y={top - 86} width={160} height={22} fill="#C9A44E" stroke={INK} strokeWidth={3} />
+      {[-1, 1].map((sd) => <path key={sd} d={`M ${520 + sd * 65} ${top - 64} L ${520 + sd * 94} ${top - 54} L ${520 + sd * 94} ${bot - 6} L ${520 + sd * 65} ${bot - 10} Z`} fill="#B8863A" stroke={INK} strokeWidth={3} />)}
+      {[0, 1, 2].map((i) => <path key={i} d={`M ${430 - i * 20} ${bot + 4 + i * 9} Q 520 ${bot + 16 + i * 12} ${610 + i * 20} ${bot + 4 + i * 9}`} stroke="#B8A47E" strokeWidth={5} fill="none" />)}
+    </g>
+  );
+};
+type Drawable = {y: number; el: React.ReactNode};
 export const S14: React.FC<ShotProps> = ({t}) => {
   const speak = t > T.mary2 - 0.1;
+  const items: Drawable[] = [];
+  // the portico on the right: columns on a stepped stylobate receding toward the horizon (far → near)
+  const cols = [0, 1, 2, 3, 4, 5].map((i) => {
+    const k = Math.pow(0.72, 5 - i);                                  // depth: far columns bunch toward the vanishing point
+    const yb = VP.y + (1520 - VP.y) * k * 0.98 + 6;
+    const x = VP.x + (1050 - VP.x) * k + 210 * k;
+    return {x, yb, s: persp(yb)};
+  });
+  const near = cols[cols.length - 1], far = cols[0];
+  const sty = (lift: number, out: number) => `M ${far.x - 40 * far.s - out * far.s} ${far.yb + lift * far.s} L ${near.x - 70 * near.s - out * near.s} ${near.yb + lift * near.s} L 1200 ${near.yb + lift * near.s} L 1200 ${far.yb + lift * far.s} Z`;
+  items.push({y: far.yb - 1, el: <g key="sty">
+    {/* the portico floor and its back wall in shade */}
+    <path d={`M ${far.x + 20 * far.s} ${far.yb - 300 * far.s} L 1200 ${far.yb - 700} L 1200 ${near.yb} L ${far.x + 20 * far.s} ${far.yb} Z`} fill="#8E7E62" opacity={0.85} />
+    <path d={sty(34, 40)} fill="#C8B690" stroke={INK} strokeWidth={3} />
+    <path d={sty(17, 20)} fill="#D6C6A2" stroke={INK} strokeWidth={3} />
+    <path d={sty(0, 0)} fill="#E2D4B2" stroke={INK} strokeWidth={3} />
+  </g>});
+  cols.forEach((c, i) => {
+    const h = 980 * c.s, d = 118 * c.s;
+    items.push({y: c.yb, el: <g key={`c${i}`}><Column x={c.x} yBase={c.yb} h={h} d={d} order="corinthian" col="#E2D6BC" light="left" outline={Math.max(2, 4 * c.s)} />
+      <rect x={c.x - d * 0.85} y={c.yb - 4 * c.s} width={d * 1.7} height={8 * c.s + 4} fill="#D6C8A8" stroke={INK} strokeWidth={Math.max(1.5, 3 * c.s)} /></g>});
+  });
+  // the entablature resting on the capitals, receding
+  const tops = cols.map((c) => ({x: c.x, y: c.yb - 980 * c.s}));
+  items.push({y: 1e5, el: <path key="ent" d={`M ${tops[0].x - 40 * far.s} ${tops[0].y - 50 * far.s} L ${tops[5].x - 90 * near.s} ${tops[5].y - 120 * near.s} L ${tops[5].x - 90 * near.s} ${tops[5].y} L ${tops[0].x - 40 * far.s} ${tops[0].y} Z`} fill="#D8CAA8" stroke={INK} strokeWidth={4} />});
+  // pilgrims crossing the court and teachers by the portico (Luke 2:46), drawn at their depth
+  const ppl: {look: Look; x: number; y: number; walk?: number; seed: number; turn: number; flip?: boolean; acting?: string}[] = [
+    {look: LEVITE, x: 330 + (t - 28.9) * 14, y: 940, walk: 14, seed: 71, turn: 0.4},
+    {look: GALILEAN_WOMAN, x: 120 + (t - 28.9) * 12, y: 965, walk: 12, seed: 72, turn: 0.4},
+    {look: SAMARITAN, x: 640 - (t - 28.9) * 12, y: 925, walk: 12, seed: 73, turn: -0.4, flip: false},
+    {look: TEMPLE_PRIEST, x: 560, y: 900, seed: 74, turn: -0.2},
+    {look: ESSENE, x: 40, y: 1010, seed: 75, turn: 0.3},
+    {look: FISHERMAN, x: 250, y: 1000, seed: 76, turn: -0.35},
+  ];
+  ppl.forEach((pp, i) => {
+    const sc = 0.9 * persp(pp.y) + 0.05;
+    items.push({y: pp.y, el: <CharacterRig key={`p${i}`} look={pp.look} t={t} x={pp.x} y={pp.y} scale={sc} seed={pp.seed} turn={pp.turn} turnMode="threeQuarter"
+      walking={!!pp.walk} walkSpeed={pp.walk ? pp.walk / sc : undefined} acting={[[-1, 'neutral']]} aim={[pp.turn, 0.1]} />});
+  });
+  items.push({y: 1205, el: <CharacterRig key="scribe" look={SCRIBE} t={t} x={800} y={1205} scale={0.56} seed={47} turn={-0.4} turnMode="threeQuarter" aim={[-0.6, 0.2]} acting={[[-1, 'awe', 0.5]]} />});
+  items.push({y: 1235, el: <CharacterRig key="phar" look={PHARISEE} t={t} x={930} y={1235} scale={0.58} seed={48} turn={-0.45} turnMode="threeQuarter" aim={[-0.7, 0.2]} acting={[[-1, 'skepticism', 0.4]]} />});
+  // the boy Jesus, Mary (speaking), Joseph a half step behind her — silent, mouth closed
+  items.push({y: 1390, el: <CharacterRig key="jesus" look={BOY_JESUS} holy t={t} x={720} y={1390} scale={0.72} seed={61} turn={-0.4} turnMode="threeQuarter" aim={[-0.6, 0.1]} acting={[[-1, 'calm']]}
+    hands={{l: [-100, -222], r: [100, -222]}} handShape={{l: 'relaxed', r: 'relaxed'}} />});
+  items.push({y: 1360, el: <CharacterRig key="jo" look={JOSEPH} holy t={t} x={200} y={1360} scale={0.84} seed={91} turn={0.4} turnMode="threeQuarter" aim={[0.6, 0.15]} acting={[[-1, 'concern', 0.7]]}
+    hands={{l: [-102, -222], r: [100, -222]}} handShape={{l: 'relaxed', r: 'relaxed'}} />});
+  items.push({y: 1400, el: <CharacterRig key="mary" look={MARY} holy t={t} x={410} y={1400} scale={0.84} seed={92} turn={0.45} turnMode="threeQuarter" aim={[0.6, 0.15]}
+    acting={[[-1, 'concern', 0.8]]} hands={{l: [-102, -222], r: speak ? [176, -318] : [102, -222]}} handShape={{l: 'relaxed', r: speak ? 'palmUp' : 'relaxed'}} />});
+  items.sort((a, b) => a.y - b.y);
   return (
     <Wrap t={t} seed="j14" grade="neutral" particles="dust">
       <Svg>
         <Cam t={t} keys={[{t: 28.92, x: 560, y: 960, z: 1.0}, {t: 31.2, x: 530, y: 960, z: 1.05, ease: 'sine'}, {t: 32.9, x: 480, y: 950, z: 1.1, ease: 'sine'}]}>
-          <TempleCourt t={t} horizon={1060} crowd={
-            <g>
-              {/* the teachers (Luke 2:46), seated scholars further back */}
-              <CharacterRig look={SCRIBE} t={t} x={790} y={1220} scale={0.56} seed={47} turn={-0.4} turnMode="threeQuarter" aim={[-0.6, 0.2]} acting={[[-1, 'awe', 0.5]]} />
-              <CharacterRig look={PHARISEE} t={t} x={960} y={1240} scale={0.58} seed={48} turn={-0.45} turnMode="threeQuarter" aim={[-0.7, 0.2]} acting={[[-1, 'skepticism', 0.4]]} flip />
-            </g>} />
-          {/* the boy Jesus */}
-          <CharacterRig look={BOY_JESUS} holy t={t} x={720} y={1390} scale={0.72} seed={61} turn={-0.4} turnMode="threeQuarter" aim={[-0.6, 0.1]} acting={[[-1, 'calm']]}
-            hands={{l: [-100, -222], r: [100, -222]}} handShape={{l: 'relaxed', r: 'relaxed'}} />
-          {/* Joseph a half step behind Mary — silent, mouth closed */}
-          <CharacterRig look={JOSEPH} holy t={t} x={200} y={1360} scale={0.84} seed={91} turn={0.4} turnMode="threeQuarter" aim={[0.6, 0.15]} acting={[[-1, 'concern', 0.7]]}
-            hands={{l: [-102, -222], r: [100, -222]}} handShape={{l: 'relaxed', r: 'relaxed'}} />
-          {/* Mary speaks to Him (an open hand on her words; her mouth stays still — the words are on the card) */}
-          <CharacterRig look={MARY} holy t={t} x={410} y={1400} scale={0.84} seed={92} turn={0.45} turnMode="threeQuarter" aim={[0.6, 0.15]}
-            acting={[[-1, 'concern', 0.8]]} hands={{l: [-102, -222], r: speak ? [176, -318] : [102, -222]}} handShape={{l: 'relaxed', r: speak ? 'palmUp' : 'relaxed'}} />
+          <defs>
+            <linearGradient id="j14s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4A86C8" /><stop offset="0.75" stopColor="#A8CCE8" /><stop offset="1" stopColor="#EFE6D2" /></linearGradient>
+            <linearGradient id="j14f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#D8C8A6" /><stop offset="1" stopColor="#B8A47E" /></linearGradient>
+          </defs>
+          <rect x={-200} y={-200} width={1480} height={VP.y + 200} fill="url(#j14s)" />
+          <Cloud x={160} y={330} s={0.9} t={t} /><Cloud x={880} y={240} s={0.7} t={t} /><Cloud x={-60} y={520} s={0.6} t={t} />
+          <Sanctuary t={t} />
+          <AltarSmoke x={340} y={700} t={t} />
+          {/* doves circling over the court */}
+          {[0, 1, 2].map((i) => { const a = t * 0.6 + i * 2.1, bx = 760 + Math.cos(a) * 120, by = 420 + Math.sin(a) * 40, f = Math.sin(t * 14 + i * 3) * 10;
+            return <path key={i} d={`M ${bx - 16} ${by - f} Q ${bx - 8} ${by - 6} ${bx} ${by} Q ${bx + 8} ${by - 6} ${bx + 16} ${by - f}`} stroke="#3A3A44" strokeWidth={3.5} fill="none" strokeLinecap="round" />; })}
+          <InnerWall />
+          {/* the paving of the court in perspective, toward the vanishing point */}
+          <rect x={-200} y={VP.y} width={1480} height={2120 - VP.y} fill="url(#j14f)" />
+          {Array.from({length: 16}).map((_, i) => { const yy = VP.y + Math.pow(i / 15, 1.8) * (2000 - VP.y); return <path key={i} d={`M -200 ${yy} L 1280 ${yy}`} stroke="#9A8662" strokeWidth={1 + i * 0.25} opacity={0.55} />; })}
+          {Array.from({length: 21}).map((_, i) => <path key={`v${i}`} d={`M ${VP.x + (i - 10) * 26} ${VP.y} L ${VP.x + (i - 10) * 300} 2000`} stroke="#9A8662" strokeWidth={2} opacity={0.45} />)}
+          {items.map((d) => d.el)}
         </Cam>
         <Label x={200} y={740} text="JOSEPH" size={34} color="#FFFFFF" t={t} at={T.even + 0.3} />
         <Label x={420} y={770} text="MARY" size={34} color="#FFFFFF" t={t} at={T.even + 0.15} />

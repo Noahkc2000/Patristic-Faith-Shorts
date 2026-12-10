@@ -154,7 +154,7 @@ const toChar = (w: Who, t: number, cl: {color: string; angle: number; strength: 
         acting={w.acting ?? [[-1, 'neutral']]} pose={w.pose} hands={w.hands} handShape={w.handShape} hold={w.hold}
         turn={w.turn} aim={w.aim} pitch={w.pitch} tilt={w.tilt} eyesClosed={w.eyesClosed} viseme={w.viseme ?? 'X'}
         walking={w.walking} walkSpeed={w.walkSpeed} back={w.back} turnMode={w.threeQ ? 'threeQuarter' : undefined}
-        hideBelow={w.hideBelow} feetHidden={w.hideBelow || w.layer === 'body'} layer={w.layer}
+        hideBelow={w.hideBelow} feetHidden={w.hideBelow || (w.layer === 'body' && !w.walking)} layer={w.layer}
         light={cl} formLight bounce="#A88E6C" />
       {w.over && w.over(p)}
       </g>
@@ -397,31 +397,60 @@ export const S7b: React.FC<ShotProps> = ({t}) => {
    (walkSpeed = 400 rig units/s = the speed they travel). Joseph leads the donkey by a rope from his trailing hand to its halter;
    Mary walks on the near side holding the Child in both arms (forearms under the swaddled baby, His face toward us). */
 const S10_V = 0.9;                                             // m/s — a steady night walk with a laden donkey
-/** the Child carried in front of His mother, drawn over her (the baby is the frontmost thing): a swaddled newborn lying
- *  across her forearms, head to the right in a fold of the cloth, and her fingers curled up around its lower edge at both
- *  ends (her rig hands sit right behind those fingertips). Rig units, origin = her feet. */
+/** MARY CRADLES THE CHILD (owner 2026-12-10: "realistically holding Jesus in her arms as she walks"). Mary is drawn as
+ *  layer 'body' (no rig arms); her two arms are drawn HERE, after the Child, so they wrap in front of Him exactly as arms do:
+ *   • her screen-left arm is the CRADLE: upper arm hanging from the shoulder, the elbow bent ~90°, the forearm lying across
+ *     her waist; His head rests in the crook of that elbow and His body lies along the forearm; the hand cups His feet;
+ *   • her screen-right arm SUPPORTS: the forearm comes up across Him and the open hand rests on His chest, fingers over Him.
+ *  Upper arms under the red maphorion, blue sleeves with a cuff, as in her icons. Rig units, origin = her feet; it rides the
+ *  same hip bob and walking lean as her body. Arms never cross into an X (one lies under Him, one over). */
 const MaryCarry: React.FC<{p: {x: number; y: number; scale: number}; t: number; speed: number; seed: number}> = ({p, t, speed, seed}) => {
-  const bob = plantedStride(t, {speed, seed}).hipBob;            // ride the same hip bob as her arms
-  const tip = (x: number, y: number, k: string) => <g key={k}>{[-11, 0, 11].map((d, i) =>
-    <ellipse key={i} cx={x + d} cy={y - (i === 1 ? 3 : 0)} rx={6.5} ry={9} fill="#D9A27C" stroke={INK} strokeWidth={3.2} />)}</g>;
+  const st = plantedStride(t, {speed, seed});
+  const MANT = '#7A1F1F', SLV = '#1F3A5F', SKIN = '#E2B184', SKIN_D = '#C79466';
+  const limb = (a: [number, number], b: [number, number], w0: number, w1: number, fill: string, k: string) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+    const d = `M ${a[0] + nx * w0} ${a[1] + ny * w0} L ${b[0] + nx * w1} ${b[1] + ny * w1} L ${b[0] - nx * w1} ${b[1] - ny * w1} L ${a[0] - nx * w0} ${a[1] - ny * w0} Z`;
+    return <g key={k}><path d={d} fill={fill} stroke={INK} strokeWidth={6} strokeLinejoin="round" /><circle cx={a[0]} cy={a[1]} r={w0 - 1} fill={fill} /></g>;
+  };
+  // cradle arm (screen-left)
+  const SL: [number, number] = [-80, -405], EL: [number, number] = [-114, -324], HL: [number, number] = [64, -314];
+  // supporting arm (screen-right)
+  const SR: [number, number] = [80, -405], ER: [number, number] = [112, -318], HR: [number, number] = [14, -364];
   return (
-    <g transform={`translate(${p.x} ${p.y}) scale(${p.scale}) translate(0 ${bob})`}>
-      <path d="M -126 -318 C -128 -350 -80 -356 -20 -354 C 20 -352 34 -340 34 -318 C 34 -296 10 -284 -30 -284 C -80 -284 -124 -290 -126 -318 Z" fill="#EFE7D6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-      {[-96, -66, -36].map((x, i) => <path key={i} d={`M ${x} -352 Q ${x + 10} -318 ${x + 2} -286`} stroke="#CFC2A6" strokeWidth={6} fill="none" strokeLinecap="round" />)}
-      <ellipse cx={50} cy={-330} rx={36} ry={33} fill="#E4D9C2" stroke={INK} strokeWidth={6} />
-      <circle cx={52} cy={-328} r={23} fill="#E2B08A" stroke={INK} strokeWidth={4.5} />
-      <path d="M 34 -344 Q 52 -356 70 -344" stroke="#4A3022" strokeWidth={6} fill="none" strokeLinecap="round" />
-      <path d="M 40 -328 q 5 4 10 0 M 56 -328 q 5 4 10 0" stroke={INK} strokeWidth={2.6} fill="none" strokeLinecap="round" />
-      <path d="M 52 -318 q 3 2 6 0" stroke="#9A5A44" strokeWidth={2.4} fill="none" strokeLinecap="round" />
-      <circle cx={40} cy={-320} r={4} fill="#E48A7A" opacity={0.45} /><circle cx={66} cy={-320} r={4} fill="#E48A7A" opacity={0.45} />
-      {tip(-84, -290, 'l')}{tip(70, -302, 'r')}
+    <g transform={`translate(${p.x} ${p.y}) scale(${p.scale}) translate(0 ${st.hipBob}) rotate(${st.lean})`}>
+      {/* upper arms first: they hang at her sides, BEHIND the Child (He is in front of her body) */}
+      {limb(SL, EL, 24, 21, MANT, 'ul')}
+      {limb(SR, ER, 24, 21, MANT, 'ur')}
+      {/* the Child: swaddled, head in the crook of her elbow, face up toward her and us (held high at her chest) */}
+      <g transform="translate(-25 -357) scale(1.3) translate(25 325)">
+      <path d="M -96 -326 C -94 -356 -40 -362 6 -356 C 40 -352 52 -336 50 -318 C 48 -298 20 -290 -20 -290 C -64 -290 -98 -300 -96 -326 Z" fill="#EFE7D6" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {[-46, -16, 14].map((x, i) => <path key={i} d={`M ${x} -356 Q ${x + 10} -324 ${x + 2} -292`} stroke="#CFC2A6" strokeWidth={6} fill="none" strokeLinecap="round" />)}
+      <ellipse cx={-86} cy={-334} rx={33} ry={31} fill="#E4D9C2" stroke={INK} strokeWidth={6} />
+      <circle cx={-84} cy={-334} r={22} fill={SKIN} stroke={INK} strokeWidth={4.5} />
+      <path d="M -102 -348 Q -84 -360 -66 -348" stroke="#4A3022" strokeWidth={6} fill="none" strokeLinecap="round" />
+      <path d="M -96 -334 q 5 4 10 0 M -80 -334 q 5 4 10 0" stroke={INK} strokeWidth={2.6} fill="none" strokeLinecap="round" />
+      <path d="M -85 -324 q 3 2 6 0" stroke="#9A5A44" strokeWidth={2.4} fill="none" strokeLinecap="round" />
+      <circle cx={-96} cy={-326} r={4} fill="#E48A7A" opacity={0.45} /><circle cx={-70} cy={-326} r={4} fill="#E48A7A" opacity={0.45} />
+      </g>
+      {/* cradle arm: under Him */}
+      {limb(EL, [HL[0] - 18, HL[1] + 1], 21, 17, SLV, 'fl')}
+      <path d={`M ${HL[0] - 30} ${HL[1] - 18} L ${HL[0] - 14} ${HL[1] - 20} L ${HL[0] - 14} ${HL[1] + 20} L ${HL[0] - 30} ${HL[1] + 19} Z`} fill="#C9A24E" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      {/* her hand cupping His feet: palm under, fingers curling up around the end of the bundle */}
+      <path d={`M ${HL[0] - 14} ${HL[1] - 14} C ${HL[0] + 8} ${HL[1] - 16} ${HL[0] + 26} ${HL[1] - 22} ${HL[0] + 32} ${HL[1] - 36} C ${HL[0] + 38} ${HL[1] - 30} ${HL[0] + 34} ${HL[1] - 8} ${HL[0] + 22} ${HL[1] + 6} C ${HL[0] + 10} ${HL[1] + 16} ${HL[0] - 6} ${HL[1] + 16} ${HL[0] - 14} ${HL[1] + 14} Z`} fill={SKIN} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+      <path d={`M ${HL[0] + 18} ${HL[1] - 18} q 6 -8 6 -16`} stroke={SKIN_D} strokeWidth={3} fill="none" strokeLinecap="round" />
+      {/* supporting arm: over Him, the open hand on His chest */}
+      {limb(ER, [HR[0] + 18, HR[1] + 3], 21, 17, SLV, 'fr')}
+      <path d={`M ${HR[0] + 14} ${HR[1] - 17} L ${HR[0] + 30} ${HR[1] - 15} L ${HR[0] + 30} ${HR[1] + 21} L ${HR[0] + 14} ${HR[1] + 19} Z`} fill="#C9A24E" stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+      <path d={`M ${HR[0] + 14} ${HR[1] - 14} C ${HR[0] - 4} ${HR[1] - 20} ${HR[0] - 26} ${HR[1] - 18} ${HR[0] - 34} ${HR[1] - 8} C ${HR[0] - 38} ${HR[1] + 2} ${HR[0] - 28} ${HR[1] + 8} ${HR[0] - 14} ${HR[1] + 10} C ${HR[0]} ${HR[1] + 14} ${HR[0] + 10} ${HR[1] + 16} ${HR[0] + 14} ${HR[1] + 14} Z`} fill={SKIN} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+      {[-24, -14, -4].map((dx, i) => <path key={i} d={`M ${HR[0] + dx} ${HR[1] - 12 + i} q -4 8 -2 16`} stroke={SKIN_D} strokeWidth={2.6} fill="none" strokeLinecap="round" />)}
+      <path d={`M ${HR[0] + 6} ${HR[1] - 14} q -8 -6 -16 -2`} stroke={SKIN_D} strokeWidth={2.6} fill="none" strokeLinecap="round" />
     </g>
   );
 };
-const S10_KEYS: Cam3Key[] = [{t: 19.76, pos: [1.05, 1.95, 6.3], target: [1.05, 0.88, 0], fov: 42}, {t: 21.7, pos: [2.75, 2.0, 6.3], target: [2.75, 0.86, 0], fov: 42}];
+const S10_KEYS: Cam3Key[] = [{t: 19.76, pos: [0.95, 1.95, 6.3], target: [0.95, 0.88, 0], fov: 44}, {t: 21.7, pos: [2.7, 2.0, 6.3], target: [2.7, 0.86, 0], fov: 44}];
 export const S10: React.FC<ShotProps> = ({t}) => {
   const dx = 0.45 + (t - 19.76) * S10_V;                        // the donkey's feet (0.45 → 2.1; Joseph stops short of the gate wall)
-  const jx = dx + 1.3, mx = dx - 0.3;
+  const jx = dx + 1.15, mx = dx - 0.12;
   const JZ = 0.1, DZ = -0.15, MZ = 0.72;
   const rope: [number, number] = [-118, -224];                    // Joseph's trailing (screen-left) hand holds the lead rope, arm hanging
   const sw = plantedStride(t, {speed: S10_V * 400, seed: 91}).armR;  // his free arm swings opposite his legs
@@ -432,8 +461,8 @@ export const S10: React.FC<ShotProps> = ({t}) => {
       people={[
         {id: 'joseph', look: JOSEPH, holy: true, seed: 91, pos: [jx, 0, JZ], walking: true, walkSpeed: S10_V * 400, turn: 0.45, threeQ: true, aim: [0.7, 0.1],
           acting: [[-1, 'conviction', 0.8]], hands: {l: rope, r: [96 + sw, -214 - Math.abs(sw) * 0.25]}, handShape: {l: 'fist', r: 'relaxed'}},
-        {id: 'mary', look: MARY, holy: true, seed: 92, height: 1.62, pos: [mx, 0, MZ], walking: true, walkSpeed: S10_V * 400, turn: 0.4, threeQ: true, aim: [0.45, 0.7], pitch: 0.4,
-          acting: [[-1, 'concern', 0.55]], hands: {l: [-82, -298], r: [72, -310]}, handShape: {l: 'grip', r: 'grip'}, over: (p) => <MaryCarry p={p} t={t} speed={S10_V * 400} seed={92} />},
+        {id: 'mary', look: MARY, holy: true, seed: 92, height: 1.62, pos: [mx, 0, MZ], walking: true, walkSpeed: S10_V * 400, turn: 0.4, threeQ: true, aim: [0.05, 0.85], pitch: 0.55,
+          acting: [[-1, 'concern', 0.55]], layer: 'body', over: (p) => <MaryCarry p={p} t={t} speed={S10_V * 400} seed={92} />},
       ]}
       lamp={{pos: [YARD.doorX + 0.55, 0.03, YARD.backZ + 0.3]}}
       overlay={(cam) => {
