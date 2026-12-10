@@ -86,3 +86,7 @@ Calibrated on moment_v3_1: it found a real one-frame 17 px camera jump at 14.23 
 - QA comp: `MotionLabTest` (censer, lamp jolt, prayer rope, blur on/off).
 - Setup (new container): `pip install --break-system-packages mediapipe` and `apt-get install -y libegl1 libgles2`; the pose model
   (9 MB) downloads itself to `tools/models/` (git-ignored).
+
+## Not used (owner confirmed 2026-12-10)
+No full 3D motion-capture suits, no AI-generated video, no paid animation plugins. Motion comes from the owner's own phone
+reference, our code simulations and our own QA tools. Don't suggest these again unless the owner brings them up.
