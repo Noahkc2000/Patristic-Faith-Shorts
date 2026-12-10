@@ -36,6 +36,12 @@ Use this there only if the owner says so. It works WITH: swipe-stopper + HOOK_MA
 | Time jump / place jump | Whip or match cut on a shape (cross beam → tomb lintel, sun → lamp) | A new establishing angle | A plain cut to an unrelated frame |
 | Callback to an earlier image | **Same subject, NEW angle and size** (e.g. the opening CU now from a high 3/4) | | The identical framing |
 
+**Code for coverage (2026-12-10):** OTS = `overShoulder()` camera + `<OtsShoulder look side t />` (src/engine/OtsShoulder.tsx:
+the listener's head + shoulder from BEHIND, big, blurred, darker, in the lower corner — never in the caption band). Two-shots
+and OTS reverses need people who face each other: `turnMode="threeQuarter"` with `turn` ±0.35…0.6 draws a TRUE 3/4 head
+(features toward the turned side, far eye narrower, side nose, the back ear); ±0.8…1 is near profile (the nose breaks the
+silhouette). Use it for every conversation, listener and reaction CU; keep `turn` 0 only for icon-like frontal shots.
+
 ## 2. Staging in depth (blocking)
 - **Never a line of people parallel to the lens.** Put them on a DIAGONAL that recedes into the frame: the nearest one bigger
   and cut by the frame edge, the subject in the middle third, others further back and smaller.
@@ -119,6 +125,11 @@ Rules:
 - In a CU the face is the brightest skin in the frame; backgrounds go 1–2 stops darker or lighter, never the same value.
 - Characters take the set's light: rim colour = key colour, the shadow side darker, a contact shadow where the feet are.
 - Darkness in the story is a LIGHT EVENT (backlit storm, a failing sun behind cloud), never a grey filter over everything.
+  CODE (2026-12-10): `src/engine/DarkNoon.tsx` — `darkNoonPreset(cam3)` (key from BEHIND the subject for THIS camera, rim 0.7,
+  deep cool shadows) + `paintedRig(P)` + `darkNoonCharLight(P, cam3)` on the characters, and `<DarkeningSky … breakAt={{x, y, w}}>`
+  (a torn band of light low in the deck with light falling from it). Never the sun disc or the break behind Christ's head.
+- Contact shadows only where the feet are seen: `feetHidden` on CharacterRig whenever a desk/rail/wall hides the feet and
+  ALWAYS on the `layer="arms"` half of a desk shot (moment v3.1: Paul's shadow floated on the desk front).
 
 ## 7. The hook frame (frame 0) — design it like a poster
 - One graphic idea readable at 180 px: a strong silhouette or a face against a contrasting ground. The darkest dark and the

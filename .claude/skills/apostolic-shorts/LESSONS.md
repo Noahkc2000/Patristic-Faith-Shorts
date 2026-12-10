@@ -649,3 +649,14 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   hidden behind the toon head, a coin-flat rolling stone, doors with no thickness/pivots, a disc behind a head at 27.6 s, a
   ghost fade-in of the risen Christ, "3 DAYS LATER" (say THE THIRD DAY). Fixed going forward by shot-design + object-truth +
   tools/qa_shots.py.
+
+## Rig + light upgrades (2026-12-10, after the moment v3.1 analysis)
+- Turned heads: `turnMode="threeQuarter"` (true 3/4: features toward the turned side, far eye narrower, side nose, back ear on
+  short/balding hair, face-side temple hair hidden). The old `turn` alone only slid the features: two "talking" people both
+  looked at the lens.
+- Crucified figures: `pose="cross" hang={1}` (+ `hangStyle="icon"` for Christ, `hangHeave={false}` for the dead), `perizoma: true`.
+  The wrists stay on the beam at rig y −440; re-place rope lashings at the new hand positions.
+- Darkness at noon: `darkNoonPreset(cam3)` per shot (backlit for that camera) + `darkNoonCharLight` + `DarkeningSky breakAt`.
+- Desk/rail shots: `feetHidden` on CharacterRig (always on `layer="arms"`).
+- Paul writes with `ReedPenHeld`; lamps are `HerodianLamp` (flame on the nozzle, gradient glow).
+- OTS: `overShoulder()` + `<OtsShoulder>`; keep the blurred shoulder out of the caption band.

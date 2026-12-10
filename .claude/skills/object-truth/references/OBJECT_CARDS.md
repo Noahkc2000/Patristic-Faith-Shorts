@@ -35,11 +35,19 @@ marked (convention) follows the icon tradition rather than archaeology.
   tilted back.
 - TRAPS: a T-pose with a straight body standing on the block; arms perfectly horizontal on the thieves; the dead with heads
   thrown back; mouths open.
+- CODE (built 2026-12-10): `<Person|CharacterRig pose="cross" hang={1} …>` — the wrists stay on the beam (rig y −440) while the
+  body sags under them (Y arms, shoulders up, head sunk forward, knees bent). Thieves: default `hangStyle="thief"` (legs straddle
+  the upright, heels at its sides — the Giv'at ha-Mivtar find; breathing heave every 2.6–3.8 s); pass `hangHeave={false}` once
+  dead. Christ: `hangStyle="icon"` (near-level arms, knees to one side, head bowed to His right; with `hangHeave={false}` +
+  `repose` + `eyesClosed={1}` after death). No floor shadow is drawn while hanging. Ropes must be placed at the NEW hand
+  positions (they no longer sit where the old straight `cross` pose put them). QA: composition `RigUpgradeTest`.
 
 ### A3 Loincloth (perizoma)
 - ONE strip of linen wrapped around the hips and between the legs, knotted or tucked at one hip, with the loose end hanging in
   a fold. Folds radiate from the knot. Off-white, creased, soiled at the edges.
 - TRAPS: a rectangular box / towel / diaper shape with straight hems; a perfectly white plastic look.
+- CODE (2026-12-10): `perizoma: true` on the Look (with `kilt` + `loincloth`) — hangs lower on the knotted side, knot + hanging
+  end at the right hip, folds radiating from the knot.
 
 ---
 ## B. Tombs (Second Temple Jerusalem)
@@ -74,6 +82,8 @@ marked (convention) follows the icon tradition rather than archaeology.
 - A cut reed 18–25 cm long (≈ 0.2 m → 80 units, about one hand-length plus a little), cut at an angle with a split nib, dark
   with ink at the tip. Quills replace reeds only in late antiquity / the Middle Ages. [3 John 13 names pen (kalamos) and ink]
 - Held like a modern pen, between the thumb and the first two fingers, with the hand resting on the sheet.
+- CODE (2026-12-10): `hold={{r: <ReedPenHeld />}}` + `handShape={{r: 'pinch'}}` from `src/props/Period1st.tsx` (true size, no
+  `s` needed). Retire `QuillHeld` for anything before ~the 6th century.
 
 ### C2 Papyrus sheet / roll, ink, inkwell
 - Papyrus is buff to honey-coloured, with VISIBLE fibres (horizontal on the writing side) and ragged edges. Sheets are about
@@ -101,6 +111,8 @@ marked (convention) follows the icon tradition rather than archaeology.
 - Light: a warm pool that falls off softly (radial gradient fading to 0 INSIDE its box), the brightest spot on the faces and
   objects nearest the nozzle. It is not a flat circle on the wall.
 - TRAPS: the flame in the middle of the lamp; a candle or tea-light look; a glow disc with a visible edge.
+- CODE (2026-12-10): `<HerodianLamp x y s t />` (2D, `s` = px per cm, flame ON the nozzle, soft gradient glow) from
+  `src/props/Period1st.tsx`; for a lamp that is part of a 3D set, project its NOZZLE TIP and draw `<LampGlow>` + the flame there.
 
 ---
 ## D. Architecture

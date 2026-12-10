@@ -86,6 +86,10 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
   /** feet height above the ground in screen px (jumps, steps) — the shadow stays on the ground */
   lift?: number;
   shadow?: boolean;
+  /** opt-in (2026-12-10): the feet are hidden behind furniture / a wall / a rail, or this is the `layer="arms"` half of a desk
+   *  shot → no contact shadow (it would float on the occluder's front). The occluder carries its own shadow. Also hangs off
+   *  the rig's own faint ground ellipse. ALWAYS pass it on `layer="arms"` and when a desk/table/rail hides the feet. */
+  feetHidden?: boolean;
   /** contact-shadow darkness (0.35–0.55) */
   shadowOpacity?: number;
   rim?: boolean;
@@ -117,10 +121,11 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
 };
 
 export const CharacterRig: React.FC<CharacterRigProps> = ({
-  lift = 0, shadow = true, shadowOpacity = 0.5, rim = true, rimWidth = 2.4, breathe = true, blinks = true, darts = true,
+  lift = 0, shadow: shadowIn = true, feetHidden = false, shadowOpacity = 0.5, rim = true, rimWidth = 2.4, breathe = true, blinks = true, darts = true,
   weight = true, follow = true, snap = true, motion, plane = 1, formLight = false, formDepth = 0.3, bounce, lightWrap, light: lightIn,
   acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, ...p
 }) => {
+  const shadow = shadowIn && !feetHidden;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const scene = useScene();
@@ -219,7 +224,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
     ...(breathe ? {breathDepth: 1.875, breathPeriod: 3.5} : {}),
     ...(follow ? {hemLag, beardLag} : {}),
     ...(snap ? {gestureSnap: holy ? 0.5 : 1} : {}),
-    ...(shadow ? {groundShadow: false} : {}),
+    ...(shadow || feetHidden ? {groundShadow: false} : {}),
     ...(B && stance === 'walk' ? {stepsPerSec: 2.5} : {}),
   };
 

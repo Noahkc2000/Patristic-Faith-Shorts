@@ -80,3 +80,10 @@ front of them.
   the objects this channel keeps drawing (`references/OBJECT_CARDS.md`).
 - `tools/qa_shots.py` — shot lengths, dead-camera stretches, repeated framings, hook numbers, captions over faces.
 - frame-critic §5 now lists these v3.1 weak spots.
+
+## Built after this review (2026-12-10, same day)
+The four code gaps named at the end of the analysis are now built (all opt-in, old videos pixel-identical):
+true 3/4 heads (`turnMode="threeQuarter"`), the hanging crucifixion body (`hang`, `hangStyle`, `hangHeave`, Look `perizoma`),
+darkness at noon (`src/engine/DarkNoon.tsx`: `darkNoonPreset`, `backlitKeyDir`, `darkNoonCharLight`, `DarkeningSky breakAt`),
+no floating shadows (`feetHidden` on CharacterRig) — plus `ReedPenHeld`, `HerodianLamp`/`LampGlow` (src/props/Period1st.tsx) and
+`<OtsShoulder>` (src/engine/OtsShoulder.tsx). QA sheet: composition `RigUpgradeTest`.

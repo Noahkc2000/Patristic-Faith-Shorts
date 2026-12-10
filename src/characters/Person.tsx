@@ -64,6 +64,7 @@ export type Look = {
   melote?: string; // sheepskin cape (Desert Fathers)
   kilt?: boolean; // Egyptian soldier: bare chest + white linen kilt
   loincloth?: boolean; // with kilt: plain linen loincloth, no collar (Christ on the cross, icon style)
+  perizoma?: boolean; // opt-in (2026-12-10) with loincloth: a real wrapped hip cloth — lower on the knotted side, a knot and a hanging end at the hip, diagonal folds (object card A3) instead of the symmetric band
   collar?: string; // Egyptian broad collar
   chlamys?: string; // emperor's cloak
   imperial?: boolean; // 4th-c. imperial regalia detail: pearl diadem with pendilia, jewelled fibula, gold-bordered chlamys + tablion, gold collar
@@ -113,6 +114,19 @@ export type PersonProps = {
   headScale?: number; // default 1.3 (big round heads); ~1.05 = more realistic proportions
   headStretch?: [number, number]; // [width, height] multipliers: oval/egg/wide heads
   turn?: number; // -1..1: turns the face toward left/right (3/4-view feel)
+  /** opt-in (2026-12-10, moment v3.1 analysis): 'threeQuarter' draws a TRUE 3/4 head for `turn` — features compress toward the
+   *  turned side, the far eye narrows, a side-view nose (breaking the silhouette near profile), the cheek bulges on the turned
+   *  side, the far ear moves onto the back of the head, the beard follows the jaw (hair stays put; the back ear shows on short/balding hair). Default 'slide' = the old look. */
+  turnMode?: 'slide' | 'threeQuarter';
+  /** opt-in (2026-12-10): HANGING crucifixion body, 0..1. The hands stay fixed on the beam (y −440, the `cross` pose height)
+   *  while the body sags under them: arms in a Y, shoulders up, head sunk forward, knees bent; when alive (`hangHeave`) the
+   *  body pushes up for a breath every 2.6–3.8 s and sags again. Needs a bare-legged look (kilt + loincloth). */
+  hang?: number;
+  /** 'thief' (default): deep Y sag, knees bent outward · 'icon': Christ as in the Crucifixion icon — near-level arms, knees
+   *  to one side (gentle S-curve), head bowed to His right */
+  hangStyle?: 'thief' | 'icon';
+  /** the breathing heave of a living crucified man (default true; pass false once he has died) */
+  hangHeave?: boolean;
   build?: number; // body width: 0.85 = thin (St. Basil), 1 = normal, 1.12 = broad/round (St. Nicholas)
   neck?: number; // visible neck length in rig units (default: shown automatically when heads are smaller)
   expressions?: [number, Expression][]; // timed changes, each eases in over ~0.9 s
@@ -447,6 +461,10 @@ export const Person: React.FC<PersonProps> = ({
   headScale: headScaleProp,
   headStretch: headStretchProp,
   turn = 0,
+  turnMode = 'slide',
+  hang = 0,
+  hangStyle = 'thief',
+  hangHeave = true,
   build = 1,
   neck,
   eyesClosed = 0,
@@ -467,7 +485,7 @@ export const Person: React.FC<PersonProps> = ({
   const hs0 = headStretchProp ?? styleCtx.headStretch ?? [1, 1];
   const headStretch: [number, number] = look.face?.long ? [hs0[0] / Math.sqrt(look.face.long), hs0[1] * look.face.long] : [hs0[0], hs0[1]];
   const neckLen = neck ?? (headScale < 1.2 ? 24 : 0);
-  const lift = `translate(${headOffset?.[0] ?? 0} ${-neckLen + (headOffset?.[1] ?? 0)})`;
+  let lift = `translate(${headOffset?.[0] ?? 0} ${-neckLen + (headOffset?.[1] ?? 0)})`;
   const headT = `translate(0 -420) scale(${headScale}) translate(0 420)`;
   const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
   const uid = useId().replace(/:/g, '');
@@ -490,9 +508,24 @@ export const Person: React.FC<PersonProps> = ({
   const wDir = turn < 0 ? -1 : 1;
   const stride = plantedStride(t, {speed: walkSpeed, seed, stepsPerSec: life?.stepsPerSec});
   const bob = walking ? stride.hipBob : breath * 2.5;
-  const sway = walking ? wDir * stride.lean : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // walking: steady lean, never a rock
-  const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt; // small natural head tilt, different for everyone
+  const sway = walking ? wDir * stride.lean : hang > 0 ? 0 : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // walking: steady lean, never a rock
+  const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt + (hang > 0 && hangStyle === 'icon' ? -14 * Math.min(1, hang) : 0); // small natural head tilt, different for everyone
   const hemSway = (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
+
+  // HANGING (opt-in `hang`): the body sags below hands fixed on the beam; a living man heaves up to breathe
+  const hangK = Math.max(0, Math.min(1, hang));
+  const hangIcon = hangStyle === 'icon';
+  const hangPer = 2.6 + (seed % 5) * 0.3;
+  const hangPh = (((t + seed * 0.71) % hangPer) + hangPer) % hangPer / hangPer;
+  const heave = hangK > 0 && hangHeave ? (hangPh < 0.32 ? smooth(hangPh / 0.32) : hangPh < 0.5 ? 1 : 1 - smooth((hangPh - 0.5) / 0.5)) : 0;
+  const hangDrop = hangK * ((hangIcon ? 12 : 62) - heave * (hangIcon ? 8 : 26));   // rig units the body hangs below its standing height
+  const hangLift = hangK > 0 ? hangDrop + bob : 0;                                  // the feet stay put (tied to the upright)
+  if (hangK > 0) {
+    // the head sinks forward between the raised shoulders and lifts a little on each heave
+    const sink = hangK * (hangIcon ? 8 : 16) * (1 - heave * 0.6);
+    lift = `translate(${headOffset?.[0] ?? 0} ${-neckLen + (headOffset?.[1] ?? 0) + sink})`;
+    pitch = pitch + hangK * (hangIcon ? 0.25 : 0.4) * (1 - heave * 0.7);
+  }
   const beardSway = (life?.beardLag ?? 0) + Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 : 0);
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
@@ -515,10 +548,17 @@ export const Person: React.FC<PersonProps> = ({
   const swingK = walking && !handsProp && pose === 'idle' ? 1 : 0;
   const hands = swingK ? {l: [hands0.l[0] + wDir * stride.armL, hands0.l[1] - Math.abs(stride.armL) * 0.25] as Pt, r: [hands0.r[0] + wDir * stride.armR, hands0.r[1] - Math.abs(stride.armR) * 0.25] as Pt} : hands0;
   const shrug = (ps.cur === 'shrug' ? ps.p : 0) + (ps.prev === 'shrug' ? 1 - ps.p : 0);
-  const shoulderY = -405 - 16 * shrug;
+  const shoulderY = -405 - 16 * shrug - hangK * (hangIcon ? 5 : 14) * (1 - heave * 0.4);
   const SL: Pt = [-80 * build, shoulderY];
   const SR: Pt = [80 * build, shoulderY];
-  const big = !!handsProp || BIG_POSES.includes(pose);
+  const big = !!handsProp || BIG_POSES.includes(pose) || hangK > 0;
+  if (hangK > 0 && !handsProp) {
+    // the wrists are fixed on the beam at world y −440: in the sagging body's frame that is higher by hangDrop (+ the breath bob)
+    const hy = -440 - hangDrop - bob;
+    const dy = hy - shoulderY, reach = 186;
+    const hx = 80 * build + Math.sqrt(Math.max(0, reach * reach - dy * dy));
+    hands.l = [-hx, hy]; hands.r = [hx, hy];
+  }
   const armL = ikLimited(SL, hands.l, -1, big);
   const armR = ikLimited(SR, hands.r, 1, big);
 
@@ -565,6 +605,32 @@ export const Person: React.FC<PersonProps> = ({
               <ellipse cx={sd * 52 + fdx(k)} cy={-6 - lift(k)} rx={32} ry={13} fill={col} stroke={INK} strokeWidth={6} />
             </g>
           ))}
+        </g>
+      );
+    }
+    if (look.kilt && hangK > 0) {
+      // HANGING legs: hips dropped by hangLift, knees bent. Thief: the legs STRADDLE the upright, knees bent out, heels fixed to
+      // the sides of the post (Giv'at ha-Mivtar, the only excavated crucified man: a nail through the side of the heel bone).
+      // Icon: both knees to one side (the S-curve), feet together on the post.
+      const hipY = (look.loincloth ? -130 : -80) + hangLift;
+      const footY = -14;
+      const kneeY = (hipY + footY) / 2;
+      const bend = hangIcon ? 0 : hangK * (10 + 22 * Math.min(1, hangLift / 62));
+      const side = hangIcon ? hangK * 34 * (0.6 + 0.4 * Math.min(1, hangLift / 12)) : 0;
+      return (
+        <g>
+          {[-1, 1].map((sd) => {
+            const hx = sd * 38, kx = sd * (44 + bend) + side, fx = hangIcon ? sd * 16 + side * 0.15 : sd * (36 + bend * 0.3);
+            const d = `M ${hx} ${hipY} L ${kx} ${kneeY} L ${fx} ${footY}`;
+            return (
+              <g key={sd}>
+                <path d={d} fill="none" stroke={INK} strokeWidth={42} strokeLinecap="round" strokeLinejoin="round" />
+                <path d={d} fill="none" stroke={look.skin} strokeWidth={28} strokeLinecap="round" strokeLinejoin="round" />
+                <path d={`M ${kx - sd * 6} ${kneeY - 22} Q ${kx + sd * 4} ${kneeY} ${kx - sd * 4} ${kneeY + 22}`} fill="none" stroke={look.skinShade} strokeWidth={7} strokeLinecap="round" opacity={0.6} />
+              </g>
+            );
+          })}
+          {[-1, 1].map((sd) => <ellipse key={`hf${sd}`} cx={hangIcon ? sd * 18 + side * 0.15 : sd * (36 + bend * 0.3)} cy={-6} rx={hangIcon ? 26 : 22} ry={12} fill={col} stroke={INK} strokeWidth={6} />)}
         </g>
       );
     }
@@ -720,7 +786,17 @@ export const Person: React.FC<PersonProps> = ({
           <path d="M 30 -425 Q 95 -415 98 -330 L 86 -220 L 40 -220 Q 60 -320 30 -425 Z" fill={look.skinShade} />
           {!look.loincloth && <path d="M -80 -430 Q 0 -360 80 -430 L 70 -440 Q 0 -400 -70 -440 Z" fill={look.collar ?? C.gold} stroke={INK} strokeWidth={5} />}
           {!look.loincloth && <path d="M -76 -428 Q 0 -340 76 -428" fill="none" stroke={C.blue} strokeWidth={10} />}
-          {look.loincloth ? (
+          {look.loincloth && look.perizoma ? (
+            <g>
+              {/* PERIZOMA: one linen cloth wrapped round the hips, tied at the right hip; it hangs lower on the knot side */}
+              <path d="M -100 -240 Q 0 -228 100 -242 L 112 -92 Q 52 -80 10 -104 Q -50 -124 -106 -140 Z" fill="#F2EDE2" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+              <path d="M 88 -222 Q 30 -176 -62 -152 M 92 -212 Q 52 -150 -6 -120 M 96 -204 Q 82 -140 62 -100" fill="none" stroke="#C9BFA8" strokeWidth={5} strokeLinecap="round" />
+              <path d="M -96 -232 Q -40 -224 40 -232" fill="none" stroke="#D8CFBC" strokeWidth={6} strokeLinecap="round" />
+              <path d="M 90 -222 Q 122 -182 112 -118 L 130 -110 Q 138 -180 108 -226 Z" fill="#E8E1D0" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+              <ellipse cx={100} cy={-228} rx={17} ry={13} fill="#E8E1D0" stroke={INK} strokeWidth={5} />
+              <path d="M 92 -232 Q 100 -224 110 -230" fill="none" stroke="#B8AE98" strokeWidth={4} strokeLinecap="round" />
+            </g>
+          ) : look.loincloth ? (
             <g>
               <path d="M -96 -236 Q 0 -250 96 -236 L 104 -120 Q 40 -96 0 -110 Q -40 -96 -104 -120 Z" fill="#F4EFE4" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
               <path d="M -60 -230 Q -50 -170 -70 -116 M 10 -236 Q 20 -170 6 -108 M 60 -232 Q 72 -170 66 -114" fill="none" stroke="#C9BFA8" strokeWidth={5} strokeLinecap="round" />
@@ -1527,11 +1603,15 @@ export const Person: React.FC<PersonProps> = ({
     return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})`}><NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} /></g>);
   };
   const breathScale = 1 + breath * 0.008 * (life?.breathDepth ?? 1);
+  // TRUE 3/4 head (opt-in turnMode 'threeQuarter')
+  const tq = turnMode === 'threeQuarter';
+  const tqA = Math.min(1, Math.abs(turn)), tqS = turn < 0 ? -1 : 1;
+  const tqProfile = smooth((tqA - 0.62) / 0.38);
 
   if (layer === 'arms') {
     return (
       <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
-        <g transform={`translate(0 ${bob}) rotate(${sway})`}>{arm(armL, SL, -1)}{arm(armR, SR, 1)}{nazLocks()}</g>
+        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`}>{arm(armL, SL, -1)}{arm(armR, SR, 1)}{nazLocks()}</g>
       </g>
     );
   }
@@ -1540,14 +1620,14 @@ export const Person: React.FC<PersonProps> = ({
       transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`}
       opacity={opacity}
     >
-      {!hideBelow && life?.groundShadow !== false && <ellipse cx={0} cy={2} rx={135 * build} ry={20} fill="#1B1208" opacity={0.18} />}
-      <g transform={`translate(0 ${bob}) rotate(${sway})`}>
+      {!hideBelow && life?.groundShadow !== false && !(hang > 0) && <ellipse cx={0} cy={2} rx={135 * build} ry={20} fill="#1B1208" opacity={0.18} />}
+      <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`}>
         <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
           {!back && veilBack()}
         </g>
-        {feet()}
+        {hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : feet()}
         <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build} ${breathScale})`}>{body()}</g>
         {back && !(look.head === 'headcloth' || look.head === 'mantle') && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{veilBack()}</g>}
         {neckLen > 0 && !look.kilt && (
@@ -1557,7 +1637,7 @@ export const Person: React.FC<PersonProps> = ({
           </g>
         )}
         <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
-          {!back && look.hairStyle === 'short' && (!look.head || look.head === 'none' || look.head === 'band') && [-1, 1].map((sd) => (
+          {!back && !tq && look.hairStyle === 'short' && (!look.head || look.head === 'none' || look.head === 'band') && [-1, 1].map((sd) => (
             <g key={`fear${sd}`}>
               <ellipse cx={sd * (HR + 2)} cy={HY + 4} rx={16} ry={26} fill={look.skin} stroke={INK} strokeWidth={6} />
               <ellipse cx={sd * (HR + 4)} cy={HY + 4} rx={6} ry={14} fill={look.skinShade} />
@@ -1570,19 +1650,47 @@ export const Person: React.FC<PersonProps> = ({
           </clipPath>
           <path d={`M 60 ${HY - 108} A ${HR} ${HR} 0 0 1 60 ${HY + 110} Q 112 ${HY} 60 ${HY - 108} Z`} fill={look.skinShade} clipPath={`url(#${uid}head)`} />
           <circle cx={0} cy={HY} r={HR} fill="none" stroke={INK} strokeWidth={OUT} />
+          {!back && tq && tqA > 0.05 && (
+            // TRUE 3/4: the cheekbone and jaw on the turned side bulge past the round skull; near profile the nose breaks the silhouette
+            <g>
+              <path d={`M ${tqS * (HR - 3)} ${HY - 6} Q ${tqS * (HR + 10 * tqA)} ${HY + 34} ${tqS * (HR - 14)} ${HY + 84} L ${tqS * (HR - 30)} ${HY + 60} Z`} fill={look.skin} />
+              <path d={`M ${tqS * (HR - 3)} ${HY - 6} Q ${tqS * (HR + 10 * tqA)} ${HY + 34} ${tqS * (HR - 14)} ${HY + 84}`} fill="none" stroke={INK} strokeWidth={OUT} strokeLinecap="round" />
+              {tqProfile > 0.02 && (
+                <path d={`M ${tqS * (HR - 4)} ${HY + 4} L ${tqS * (HR + 24 * tqProfile)} ${HY + 34} Q ${tqS * (HR + 20 * tqProfile)} ${HY + 44} ${tqS * (HR - 6)} ${HY + 44}`} fill={look.skin} stroke={INK} strokeWidth={OUT * 0.85} strokeLinejoin="round" />
+              )}
+              {(look.hairStyle === 'short' || look.hairStyle === 'baldSides') && (!look.head || look.head === 'none' || look.head === 'band') && (
+                <g>
+                  <ellipse cx={-tqS * HR * (1 - 0.62 * tqA)} cy={HY + 10} rx={15 + 3 * tqA} ry={26} fill={look.skin} stroke={INK} strokeWidth={6} />
+                  <path d={`M ${-tqS * HR * (1 - 0.62 * tqA) + tqS * 4} ${HY - 4} Q ${-tqS * HR * (1 - 0.62 * tqA) - tqS * 6} ${HY + 10} ${-tqS * HR * (1 - 0.62 * tqA) + tqS * 4} ${HY + 26}`} fill="none" stroke={look.skinShade} strokeWidth={6} strokeLinecap="round" />
+                </g>
+              )}
+            </g>
+          )}
           {!back && (<>
-          {hairFront()}
-          <g transform={`translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
-          <g transform={`translate(${turn * 42} ${pitch * 24}) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
+          {tq && tqA > 0.3 && (look.hairStyle === 'short' || look.hairStyle === 'baldSides') ? (
+            // 3/4: the temple hair on the FACE side turns out of view (it would collide with the nose and cheek)
+            <>
+              <clipPath id={`${uid}tqh`}><rect x={tqS > 0 ? -400 : -(HR + 20) + 90 * tqA} y={HY - 400} width={400 + HR + 20 - 90 * tqA} height={800} /></clipPath>
+              <g clipPath={`url(#${uid}tqh)`}>{hairFront()}</g>
+            </>
+          ) : hairFront()}
+          <g transform={tq ? `translate(${turn * 30} 0) translate(${turn * 30} ${HY}) scale(${1 - 0.14 * tqA} 1) translate(${-turn * 30} ${-HY}) rotate(${beardSway} 0 -452)` : `translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
+          <g transform={tq ? `translate(${turn * 68} ${pitch * 24}) scale(${1 - 0.3 * tqA} 1)` : `translate(${turn * 42} ${pitch * 24}) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
           {/* cheeks */}
           <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
           <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
           {mouth()}
           {mustache()}
-          <g transform={turn > 0.15 ? `translate(-50 ${HY}) scale(${1 - 0.2 * turn}) translate(50 ${-HY})` : ''}>{eye(-46, -1)}</g>
-          <g transform={turn < -0.15 ? `translate(50 ${HY}) scale(${1 + 0.2 * turn}) translate(-50 ${-HY})` : ''}>{eye(46, 1)}</g>
+          <g transform={tq ? (turn > 0 ? `translate(-46 ${HY}) scale(${1 - 0.46 * tqA} ${1 - 0.08 * tqA}) translate(46 ${-HY})` : `translate(-46 ${HY}) scale(${1 + 0.04 * tqA}) translate(46 ${-HY})`) : turn > 0.15 ? `translate(-50 ${HY}) scale(${1 - 0.2 * turn}) translate(50 ${-HY})` : ''}>{eye(-46, -1)}</g>
+          <g transform={tq ? (turn < 0 ? `translate(46 ${HY}) scale(${1 - 0.46 * tqA} ${1 - 0.08 * tqA}) translate(-46 ${-HY})` : `translate(46 ${HY}) scale(${1 + 0.04 * tqA}) translate(-46 ${-HY})`) : turn < -0.15 ? `translate(50 ${HY}) scale(${1 + 0.2 * turn}) translate(-50 ${-HY})` : ''}>{eye(46, 1)}</g>
           {/* nose */}
-          {faceStyle === 'classic' ? (
+          {tq && tqA > 0.12 && faceStyle !== 'classic' ? (
+            // 3/4 nose: the bridge line on the far side and the tip pointing toward the turned side, plus one nostril
+            <g>
+              <path d={`M ${-tqS * 4} ${HY - 4} Q ${tqS * 20 * tqA} ${HY + 22} ${tqS * 18 * tqA} ${HY + 36} Q ${tqS * 6} ${HY + 44} ${-tqS * 10} ${HY + 38}`} fill="none" stroke={look.skinShade} strokeWidth={6.5} strokeLinecap="round" strokeLinejoin="round" />
+              <ellipse cx={tqS * 2} cy={HY + 38} rx={5} ry={3.5} fill={look.skinShade} opacity={0.9} />
+            </g>
+          ) : faceStyle === 'classic' ? (
             <path d={`M 4 ${HY + 18} Q 18 ${HY + 40} 2 ${HY + 46}`} fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" strokeOpacity={0.7} />
           ) : (
             (() => {

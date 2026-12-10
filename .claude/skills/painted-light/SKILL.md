@@ -242,6 +242,11 @@ ink that thins with distance automatically (set `edge={2}` by hand on far pieces
 
 ---
 
+**Added 2026-12-10 — DARKNESS AT NOON** (`src/engine/DarkNoon.tsx`, opt-in): `darkNoonPreset(cam3)` (a PaintedPreset: dim warm key
+from BEHIND the subject for the given camera via `backlitKeyDir`, rim 0.7, deep cool shadows, murky brown fog, storm sky),
+`darkNoonCharLight(P, cam3)` for CharacterRig, and `DarkeningSky` (moved here from src/moment; same output) with the new
+`breakAt={{x, y, w}}` cloud break. Recipe: Golgotha 12–3 pm (Luke 23:44–45), any midday storm or grief beat.
+
 ## 4. Scene recipes (key → shadow → fog → living element)
 
 | Scene | Key light | Shadow / ambient | Fog / haze | Must-have living element |

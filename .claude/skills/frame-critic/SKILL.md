@@ -110,7 +110,8 @@ metres is automatically in proportion. Check doors and crosses against it, not b
 - (moment_v3_1) Objects that fail common sense: quill for a 1st-c. reed pen, lamp flame mid-lamp, T-pose crucified bodies,
   hidden titulus, coin-like rolling stone, zero-thickness doors → object-truth cards BEFORE building.
 - (moment_v3_1) A contact shadow drawn where the feet are hidden behind furniture (it floats on the desk front) — no character
-  shadow when the feet are occluded; the occluder carries its own shadow.
+  shadow when the feet are occluded; the occluder carries its own shadow. CODE: `feetHidden` on CharacterRig (2026-12-10).
+- (moment v3.1) Frontal faces everywhere — two people "talking" while both look at the lens. Use `turnMode="threeQuarter"`.
 
 ## 6. Report template
 ```
