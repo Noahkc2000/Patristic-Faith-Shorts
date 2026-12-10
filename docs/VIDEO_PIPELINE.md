@@ -1,0 +1,41 @@
+# VIDEO PIPELINE — which skill, command and tool is used at which stage (owner 2026-12-10)
+
+Owner: "i want to make sure all things within all the skills are being used when needed in all my videos."
+This is the one map. The router hook (`.claude/hooks/skill_router.py`, runs on every owner message) shows Claude the rows
+for the channel + stage it detects, and the AUTO-QA hooks run the checks. A stage is finished only when its EVIDENCE exists.
+Channel rules never cross: a skill marked ✝ is Christian-only, ✦ Stickman-only, ⇄ both.
+
+## Christian channel (Apostolic / Patristic Faith Animated)
+
+| # | Stage | Load / run (in order) | Evidence it was done |
+|---|---|---|---|
+| C0 | Any video request | `HOOK_MASTER_SKILL.md` (mandatory) · `docs/RULES_CURRENT.md` · ✝ `apostolic-shorts` (+ its LESSONS.md) | `[3-SECOND HOOK AUDIT]` printed first |
+| C1 | Idea → script | ✝ `/engage` (CHANNEL_DIRECTION.md, ENGAGEMENT_TOOLBOX/PLAYBOOK, engagement_log) · ⇄ `swipe-stopper` → `python3 tools/pick_opener.py --type <t>` · apostolic-shorts `references/CLARITY_PASS.md` · the High-Intrigue standards (SKILL.md end) · HOOKS.md | brief with hook stack, opener family, length reason, "Clarity check" block, the four aims |
+| C2 | Voice → timings | `tools/stt.py` · `tools/tighten_vo.py` · `tools/qa_pacing.py` · `tools/lipsync.sh` | words.json, mouth.json, pacing PASS |
+| C3 | Shot plan | ✝ `shot-design` (coverage, OTS both ways, angles by meaning, CU eyes y 30–38 %) · ⇄ `swipe-stopper` frame 0–90 · ⇄ `viral-polish` safe zones · color script | shot list with framing/angle/move/reason per beat |
+| C4 | Research the world | `src/lore/` (people, architecture, landscapes, 25 staged scenes) · ✝ `object-truth` (an OBJECT CARD per object ≥ 1 s / focal) · ⇄ `scene-detail` (place + hour, big–medium–small, right trees, mountains never pyramids) | object cards + research notes |
+| C5 | Build sets / light | ⇄ `painted-light` (colour-key line per scene, value masses, 5 passes) · ⇄ `scene-detail` · Stylized 3D (`src/engine/Stylized3DEnvironment.tsx`, ink edges) · `BLENDER_PRO_PIPELINE.md` for any Blender · `docs/FX_KIT.md` (src/fx) · NatureKit | squint test `tools/qa_values.py` on key stills |
+| C6 | Build characters / acting | ⇄ `animation-physics` (04 HOLDING every time a hand touches anything) · ⇄ `biomechanical-acting` · ✝ ActingPerson/`CharacterRig` (reverence guard `holy`) · REALISM_STANDARD / MOTION_PHYSICS refs · `turnMode="threeQuarter"`, `feetHidden`, `hang` where they apply | code_check hook silent; full-size face + hand crops |
+| C7 | Secondary motion / key actions | ⇄ `motion-lab`: `/act-it-out` when the owner sends a phone clip · `chainAt` + HangingCenser/Lamp/PrayerRope for anything hanging · `SubframeBlur` on fast moves · PhysicsEngine for falls/water/cloth | no sine wobble on hanging things |
+| C8 | Scene wrapper + sound | ✝ `<SceneWrapper>` + `<SoundEngine preset="cinematic">` (apostolic-shorts "Cinematic Animation & Polish") · ⇄ `viral-polish` (whoosh/pop/thud/riser, muted bg + vivid focal, FocusVignette, LoopWhip) · STORY SCORE (`tools/make_score.py`, `tools/add_score.py`) | mix stems in out/ |
+| C9 | Draft QA (automatic) | AUTO-QA hook → `tools/qa_all.py` · ⇄ `frame-critic` 12-point review on full-size stills · ⇄ `/physics-audit` · animation-physics `06_CHECKLIST.md` · apostolic-shorts §2.4 director pass · CLARITY_PASS on the draft | qa_all PASS, "Caught and fixed" list |
+| C10 | Master + deliver | `tools/master_polish.sh` → `python3 tools/qa_all.py final.mp4 --final --scenes …` · SendUserFile · title / 1–2-sentence description / pinned comment question · thumbnail = apostolic-shorts `references/THUMBNAILS.md` + ThumbKit | final PASS (−14 LUFS, TP ≤ −1) |
+| C11 | Log | `docs/opener_log.md` row · `docs/engagement_log.md` row · LESSONS.md + CLAUDE.md Corrections log for every owner correction | rows committed to main |
+
+## Stickman channel ("Told by Noah")
+
+| # | Stage | Load / run (in order) | Evidence it was done |
+|---|---|---|---|
+| S0 | Any video request | `HOOK_MASTER_SKILL.md` · ✦ `stickman-videos` (+ LESSONS.md, PRE_RENDER_CHECKLIST.md) — Christian rules OFF | `[3-SECOND HOOK AUDIT]` printed first |
+| S1 | Idea → script | ✦ `original-shorts-storyteller` (Calm Voice, Loud Picture; claim ledger, 2 sources each) · ⇄ `swipe-stopper` → `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md` | script table, claim ledger, the Fork |
+| S2 | Voice → timings | owner PVC voice · `tools/stt.py` · `tools/tighten_vo.py` · RETENTION_SPEC_RICKS (gaps > 0.7 s → 0.25 s) | words.json |
+| S3 | Shot plan | stickman `references/CINEMATOGRAPHY.md` (MODE A) · RETENTION_SPEC_RICKS (1.8–2.5 s beats) · ⇄ `viral-polish` safe zones | beat timeline `src/stickman/<video>/timeline.ts` |
+| S4 | World + sets | stickman `SETS.md` · `WORLD_PHYSICS.md` (LEARN-IT protocol) · `PEOPLE_AND_DRESS.md` · ⇄ `scene-detail` · ⇄ `painted-light` (only what the owner set for this channel) · Blender rules in CLAUDE.md | plates + anchors |
+| S5 | Characters / acting | ✦ `CHARACTERS.md` + `RIG_ENGINE_SPEC.md` + the MASTER STICKMAN SPEC (CLAUDE.md end) · ⇄ `animation-physics` (04 HOLDING) · ⇄ `biomechanical-acting` · ⇄ `motion-lab` | code_check hook silent |
+| S6 | Sound | ⇄ `viral-polish` SoundEngine · stickman SOUND RULE in LESSONS.md (no music/background noise unless asked) | mix stems |
+| S7 | Draft QA (automatic) | AUTO-QA hook → `tools/qa_all.py` (Stickman mode) · ⇄ `frame-critic` · ⇄ `/physics-audit` · `PRE_RENDER_CHECKLIST.md` | "Caught and fixed" list |
+| S8 | Master + deliver + log | `tools/master_stick.sh` / master_polish → `qa_all.py --final` · SendUserFile · title, Fork comment · `docs/opener_log_stickman.md` row · stickman LESSONS.md | final PASS |
+
+## Other commands
+- `/setup-account` — a new Claude account or fresh cloud environment (tools, sound library, keys, proof render).
+- Thumbnails / banners: Christian → THUMBNAILS.md + ThumbKit; Stickman → stickman SKILL.md §0b.

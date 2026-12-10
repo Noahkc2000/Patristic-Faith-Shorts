@@ -63,6 +63,6 @@ Where this file and older pacing notes disagree, **this file wins**.
 2. Beat sheet: split the words into 1.8–2.5 s beats at clause boundaries; for each: key word, action, camera, emotion.
 3. Write `timeline.ts` with every beat's `action`; run `qa_stick_beats.ts` until PASS.
 4. Build each beat's scene in `scenes/` (DepthStage + CameraRig + Stick `snap` + shadows from the scene's ONE light).
-   Physics from `engine/physics.ts` / `WORLD_PHYSICS.md` — never by eye; people dressed per `PEOPLE_AND_DRESS.md`.
+   Physics from `src/stickman/engine/physics.ts` / `WORLD_PHYSICS.md` — never by eye; people dressed per `PEOPLE_AND_DRESS.md`.
 5. Stills of every beat's key frame at full size → slip-up audit (faces vs captions, shadows on surfaces, arms, scale).
 6. Render → library SFX only (no music, no beds; LESSONS "SOUND RULE") → master −14 LUFS → QA → deliver.

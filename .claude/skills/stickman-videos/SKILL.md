@@ -89,6 +89,8 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
 - `LESSONS.md` — everything learned (add the owner's corrections here, dated).
 
 ## 2. Workflow (in order)
+**Stage map (2026-12-10): `docs/VIDEO_PIPELINE.md` lists every skill/command/tool per stage with its evidence; the
+skill_router hook shows the rows for each request — use every row that applies.**
 1. **Idea → script** (the owner gives the idea; Claude writes the script ONLY when he asks for a script for that particular idea — never in advance or in batches; owner 2026-12-07) with the `original-shorts-storyteller` skill (house style, truth rules, script table, claim
    ledger). `STORY_FORMULA.md` stays as background on why the genre works (hook ≤ 15 words with a strange specific action + stakes; mocker/obstacle;
    escalation; "You see," reveal with a TRUE fact; payoff; loop ending). Length 45–75 s (≈ 130–220 words at the genre's

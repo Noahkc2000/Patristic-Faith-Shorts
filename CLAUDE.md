@@ -15,6 +15,11 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   parts + load path, real size, material/wear, how held/worn, physics, period traps, tells; fidelity L2+ / focal L3; reed pen
 #   not quill, lamp flame at the nozzle, sagging crucified bodies, titulus visible, doors with thickness + pivots). Run
 #   `python3 tools/qa_shots.py draft.mp4` on every draft. Copy-paste prompts: shot-design/references/PRO_PROMPTS.md (P1–P10).
+# ★★ VIDEO PIPELINE MAP + SKILL ROUTER (owner 2026-12-10: "make sure all things within all the skills are being used when
+#   needed in all my videos"): `docs/VIDEO_PIPELINE.md` = which skill / command / tool is used at which stage, per channel, with
+#   the EVIDENCE each stage leaves. The UserPromptSubmit hook `.claude/hooks/skill_router.py` reads every owner message, finds
+#   the channel + stage, and lists the skills to load — load them and say which; never skip a row that applies.
+#   `qa_all.py --final` also checks the opener/engagement log rows. Stickman opener log: docs/opener_log_stickman.md.
 # ★★ AUTO-QA — CHECK AND FIX ALONG THE WAY, WITHOUT BEING ASKED (owner 2026-12-10, BOTH channels: "can you make it where
 #   you check and fix mistakes and make tweaks along the way? make that happen for me"). It runs BY ITSELF (hooks in
 #   .claude/settings.json): (1) every Edit/Write of a src/*.ts(x) file → `.claude/hooks/code_check.py` (Math.random, linear
@@ -782,6 +787,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-10] RIG + LIGHT UPGRADES from the moment v3.1 analysis (owner: "build those along with anything else … necessary and crucial"): every new Christian-channel scene uses (1) `turnMode="threeQuarter"` for any turned head (conversations, listeners, reactions — no more two people both facing the lens); (2) `hang={1}` on crucified figures (`hangStyle="icon"` for Christ, `hangHeave={false}` once dead) with `perizoma: true` on the Look, ropes re-placed at the new wrists; (3) `darkNoonPreset` + `DarkeningSky breakAt` for the darkness at noon (backlit + rim, never a grey filter); (4) `feetHidden` on CharacterRig when furniture hides the feet and on every `layer="arms"` half; (5) `ReedPenHeld` (never a quill) and `HerodianLamp`/`LampGlow` (flame at the nozzle, soft glow); (6) `<OtsShoulder>` with `overShoulder()` for OTS coverage. Defaults unchanged (old videos render pixel-identical; checked). QA comp `RigUpgradeTest`.
 * [2026-12-10] MOTION LAB (owner: "what can you add … to enhance the accuracy … physics, physical movements, proportions … what top channels likely have claude code doing"): new skill `.claude/skills/motion-lab/` — video reference from the owner's phone (`tools/ref_motion.py` → `RefMotion.ts`), simulated chains/ropes/censers/lamps (`VerletChain.ts`, `MotionLab.tsx`), sub-frame motion blur, and the measured motion check `tools/qa_motion.py` on every draft (it found a real one-frame 17 px camera jump in moment v3.1 at 14.23 s). Commands `/act-it-out`, `/physics-audit`.
 * [2026-12-10] AUTO-QA (owner: "check and fix mistakes and make tweaks along the way … make that happen for me"): Claude checks and fixes WITHOUT being asked — code_check hook on every scene edit, auto_qa hook / tools/render_qa.sh on every render (tools/qa_all.py), full-size stills after each scene, fix → re-render the changed frames → re-check, qa_all --final before delivery, and a short "Caught and fixed" list with each video instead of questions. Full rule: the ★★ AUTO-QA block at the top.
+* [2026-12-10] SKILLS USED EVERY TIME (owner: "make sure all things within all the skills are being used when needed"): audit found all 13 skills load and all 57 named tools exist and run; the missing Stickman opener log was created. New: docs/VIDEO_PIPELINE.md (stage map per channel) + the skill_router hook on every message + a logging gate in qa_all --final.
 * [YYYY-MM-DD] [the rule]
 
 

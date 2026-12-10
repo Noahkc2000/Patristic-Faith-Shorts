@@ -80,6 +80,8 @@ Files in this skill (open them when the step needs them):
   before every new video and before every render.
 
 ## 1. Workflow (in order)
+**Stage map (2026-12-10): `docs/VIDEO_PIPELINE.md` lists every skill/command/tool per stage with its evidence; the
+skill_router hook shows the rows for each request — use every row that applies.**
 1. **Script** — follow `references/ENGAGEMENT_PLAYBOOK.md` §1–2 (brief, 3 hooks, scorecard) → length chosen per idea in 30–55 s (≈ 75–135 words; owner 2026-12-06) — was ~125–145 words, 45–62 s, credible,
    theologically precise, with sources. Owner approves.
    Then the **CLARITY PASS** (`references/CLARITY_PASS.md`): answer its 8 stranger questions, fix every gap (usually one

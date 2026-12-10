@@ -112,6 +112,16 @@ for label, cmd, env in checks:
     if crashed: note = 'the check itself crashed — see the log: ' + (lines[-1] if lines else '')
     rows.append((label, status, note[:150]))
     for l in (bad + warn)[:6]: problems.append(f'[{label}] {l[:220]}')
+if mode == 'final':   # pipeline gate (docs/VIDEO_PIPELINE.md): the logging steps that are easy to skip
+    import datetime
+    olog = 'docs/opener_log_stickman.md' if stick else 'docs/opener_log.md'
+    today = datetime.date.today().isoformat()
+    txt = open(olog).read() if os.path.exists(olog) else ''
+    miss = [] if today in txt else [f'no {olog} row dated {today} (opener family for this video)']
+    if not stick and os.path.exists('docs/engagement_log.md') and today not in open('docs/engagement_log.md').read():
+        miss.append(f'no docs/engagement_log.md row dated {today}')
+    rows.append(('pipeline logs', 'WARN' if miss else 'PASS', '; '.join(miss)[:150] or 'opener + engagement logs updated'))
+    for m in miss: problems.append(f'[pipeline] WARN {m} — add it before delivering (VIDEO_PIPELINE.md C11/S8)')
 log.close()
 
 print(f'QA {mode.upper()} · {v} · {dur:.1f} s{" · STICKMAN" if stick else ""}{" · words " + words if words else ""}')
