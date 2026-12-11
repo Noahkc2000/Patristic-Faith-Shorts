@@ -75,3 +75,6 @@ public/stickman/horse/fx.wav
 public/sfx/*.mp3
 public/sfx/.*.wav
 tools/models/
+
+# forgive voice working files (never commit wavs)
+public/forgive/*.wav
