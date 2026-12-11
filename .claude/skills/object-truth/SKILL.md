@@ -25,7 +25,8 @@ carrying), frame-critic §4 (rig proportions: 400 rig units = 1 m; size props to
 
 ## 1. The OBJECT CARD — write one before building (in the shot list or a code comment)
 Required for anything on screen ≥ 1 s or at a focal point, and for every NEW prop or set piece. Copy the card if it is
-already in `references/OBJECT_CARDS.md`; add new ones there.
+already in `references/OBJECT_CARDS.md`; add new ones there. ANIMALS (donkey, sheep, goat, camel, ox, dove, fish, lion, dog, flocks — gaits, looks, behaviour, tells):
+`references/ANIMAL_CARDS.md` (2026-12-11).
 ```
 OBJECT CARD — <name> · <period + place> · source: <museum / dig report / src/lore file / 2 references>
 1 SILHOUETTE  what makes it recognisable at 180 px (the 2–3 shape tells)
