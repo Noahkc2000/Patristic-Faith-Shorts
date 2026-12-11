@@ -207,7 +207,7 @@ export const S7: React.FC<ShotProps> = ({t}) => (
   <YardView t={t} preset={DAY} seed="f7" grade="neutral" bench={false}
     keys={[{t: 14.78, pos: [0.0, 1.3, 4.5], target: [0.3, 1.3, -0.6], fov: 44}, {t: 16.3, pos: [0.12, 1.28, 4.1], target: [0.32, 1.32, -0.6], fov: 43}]}
     people={[
-      {id: 'christ', look: CHRIST, holy: true, seed: 61, pos: [-0.3, 0, -0.9], pose: 'explain', acting: [[-1, 'calm']], turn: 0.35, threeQ: true, aim: [0.5, 0.05]},
+      {id: 'christ', look: CHRIST, holy: true, seed: 61, pos: [-0.3, 0, -0.9], pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, acting: [[-1, 'calm']], turn: 0.35, threeQ: true, aim: [0.5, 0.05]},
       {id: 'john', look: JOHN_APOSTLE, holy: true, seed: 64, pos: [0.5, 0, -1.9], acting: [[-1, 'curious', 0.6]], turn: -0.5, threeQ: true, aim: [-0.6, 0],
         hands: {l: [-104, -218], r: [104, -218]}},
       {id: 'peter', look: PETER_ICON, holy: true, seed: 63, pos: [0.95, 0, 0.15], acting: [[-1, 'curious', 0.55]], turn: -0.5, threeQ: true, aim: [-0.6, -0.05],

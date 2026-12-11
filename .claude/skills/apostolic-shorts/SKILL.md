@@ -133,6 +133,11 @@ Listeners react too (nods, eye contact, small brow moves).
 | Skeptic set-up | smug, confused, curious, stern | grief, terror |
 | Quiet ending / invitation | warm, serene, determined | shocked, angry |
 
+### 2.1b ★ ARMS, FACIAL HAIR, EXPRESSIONS — owner-approved standard (2026-12-11)
+Read `../animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md` before building any character. In short:
+every bearded man `withCleanBeard(look)`; every scene with explicit `hands` gets `elbowsAtSides` and its targets checked with
+`npx tsx tools/qa_arm_targets.ts`; teaching hands palm up; listeners attentive (closed mouth); every mouth checked at full size.
+
 ### 2.2 Expression names → rig (`expression=` / `expressions={[[t,'name'],…]}` on `<Person>`)
 The reference names ARE rig names now (added 2026-12-02, `FACES` in `src/characters/Person.tsx`):
 `neutral · serene · warm · joy · sad · grief · worried · afraid · shocked · angry · stern · disgust · smug · curious · confused ·

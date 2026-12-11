@@ -23,6 +23,7 @@ Explain to the owner in plain words — he is a beginner.
 | `references/04_HOLDING_AND_CARRYING.md` | ★ THE BIG ONE. The 12 laws of holding, every grip type, the hand–object contact recipe, object-by-object table (60+ objects), two-handed objects, heavy loads, carrying while walking, picking up / putting down / handing over frame by frame, carrying people & animals, the list of mistakes Claude keeps making, and how to build it in our rigs |
 | `references/05_ACTIVITIES.md` | Stretching, workouts (push-ups, squats, pull-ups, lifting…), riding horses/donkeys/camels, swords/spears/bows/axes/shields/throwing, dancing, praying (kneeling, prostration, sign of the cross, orans), eating and drinking, everyday chores |
 | `references/06_CHECKLIST.md` | The pre-render physics audit (run it on full-size stills of every shot with a person in it) |
+| `references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md` | ★ OWNER-APPROVED (2026-12-11): why our 2D rig's arms bend the wrong way + `elbowsAtSides` + `tools/qa_arm_targets.ts` + approved targets; clean facial hair (`withCleanBeard`: moustache above the lip, lips visible, 3/4 turns); period hair; expressions that fit the line. Read it for EVERY character with a beard or explicit hand targets (Christian channel) |
 
 ## The code that does it (use these, don't hand-animate physics)
 - `src/engine/PhysicsEngine.ts` — gravity `fall`, `impactSquash`, `bounce` + `RESTITUTION`, waves/`buoyancy`, `wind`/`clothWave`,

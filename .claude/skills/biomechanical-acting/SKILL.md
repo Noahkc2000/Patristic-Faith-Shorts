@@ -84,3 +84,6 @@ Maintain grounded anatomical silhouettes across all stances:
 - **Known limits of the 2D rig:** no separate pelvis/shoulder bones, so contrapposto = the body leaning over the weight foot
   with a head counter-tilt; the shoulder hunch of a flinch = the head sinking 8 px; the jaw's backward slide has no rig control
   (the mouth opening carries it); the run cycle is numbers only (robed figures don't run on screen).
+
+## Our 2D rig specifically (owner-approved 2026-12-11)
+Arms in a flat front view and faces with beards have their own rules: `.claude/skills/animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md` (`elbowsAtSides`, `tools/qa_arm_targets.ts`, `withCleanBeard`, expressions that fit the line).

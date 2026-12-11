@@ -1,0 +1,84 @@
+# 07 — Arms, facial hair and expressions on our 2D rig (owner-approved 2026-12-11, Forgive v2)
+
+The owner reviewed Forgive v1 and said: arms "bent the wrong way again", "the mustache looks like the face most of the time …
+it's hard to differentiate the two", "research beards and facial hair so it all looks normal, clean and realistic … at side
+angles", "consider the time period", "make sure facial expressions are accurate and relevant". The fixes below were shown to him
+and approved ("this all looks good so far"). They are the STANDARD for every Christian-channel character from now on. Everything
+is opt-in in the shared rig, so old videos render pixel-identically (checked) — new videos must turn it ON.
+
+## 1. Arms — why they bend the wrong way, and the rule
+
+**Why:** `<Person>` solves each arm as a flat 2-bone chain (upper arm 98, forearm 92 rig units, shoulders at x ±80·build,
+y −405). In a front view a real forearm often points FORWARD, toward the camera — a flat solve cannot do that, so it bends sideways:
+- a hand target just OUTSIDE the body at waist/chest height (x ±110–150, y −240…−300) folds the elbow INTO the stomach
+  (elbow x ≈ ±30–70) → "elbows bending inward";
+- hands brought TOGETHER in front (x ±50) flare the elbows out like wings and the forearms cross back in at the belt → a "W";
+- hands at x ±100–112 just below the belt read as HANDS ON HIPS (arrogant) — never for a humble or pleading person.
+
+**The rule — every scene with explicit `hands`:**
+1. Pass `elbowsAtSides` (Person / CharacterRig / ActingPerson). Wherever the flat solve would fold the elbow in or flare it out,
+   the elbow is pinned at the torso edge and the forearm is foreshortened toward the camera, like a real arm. It blends, so a
+   moving hand never makes the elbow flip.
+2. Check every target BEFORE rendering: `npx tsx tools/qa_arm_targets.ts NAME,lx,ly,rx,ry …` → prints elbow, hand, shoulder
+   angle and elbow bend, and flags `ELBOW-IN-TORSO` / `ELBOW-FLARED`. (It shows the plain solve; with `elbowsAtSides` those
+   two flags are corrected — but a flagged target is still a hint that the silhouette may read oddly: look at it.)
+3. Look at every arm at FULL size (stills), and at phone size for the silhouette. QA sheet: composition `ArmSideTest`
+   (old vs `elbowsAtSides` for a set of targets).
+4. Interpolating between two good targets can pass through a bad one — check the midpoint too (or rely on `elbowsAtSides`).
+
+**Approved targets (with `elbowsAtSides`):**
+| Gesture | hands | handShape |
+|---|---|---|
+| Rest | l [−104, −218] r [104, −218] | relaxed |
+| Plea / "my hands are empty" | l [−124, −260] r [124, −260] | palmUp |
+| Wider empty hands / "what can I do" | l [−152, −266] r [152, −266] | palmUp |
+| One hand offered / giving (the other rests) | r [168, −262], l = rest | palmUp |
+| Teaching / explaining hand | the `explain` pose + `handShape` palmUp on the gesturing hand | palmUp |
+Never: hands clasped under the chin (crossed forearms), hands crossing in front of the belt, hands on hips for a humble person,
+the back of the hand toward the listener when teaching (teaching hands are PALM UP — Trinity v3 rule).
+
+## 2. Facial hair — the research and the design
+
+**What real faces (and good stylised animation) do:**
+- The moustache grows UNDER THE NOSE and sits ABOVE the upper lip; the lips stay visible. The mouth CORNERS carry most of
+  the expression, so nothing may cover them or droop past them (drooping ends read as a frown).
+- A full beard is one continuous ring of hair: the moustache JOINS the beard at the mouth corners; the lower lip shows, with a
+  little skin/shade under it, and the beard grows from below the lower lip down the chin.
+- A cartoon moustache reads best as a simple solid shape in the beard colour, not a heavy ink-outlined blob.
+- A trimmed beard covers the chin evenly (a short boxed beard) — never a chin-strap line under the mouth (it reads as a 2nd mouth).
+- When the head turns, the chin and mouth move WITH the face toward the turned side while the sideburns stay at the skull edge.
+
+**What our old rig did wrong:** it drew the moustache AFTER the mouth as two big dark lobes with an ink outline whose ends drooped
+past the mouth corners — at phone size that shape WAS the mouth (a frowning "W"), and the real mouth line was lost under it.
+
+**The rule — every bearded man:** `withCleanBeard(look)` (or `face: {..., clean: true}`), from `src/characters/Person.tsx`:
+- moustache = a soft beard-tone band under the nose, joining the beard at the corners, lower edge ABOVE the upper lip (skin shows
+  between it and the mouth), a thin darker edge instead of ink, a little highlight;
+- a lower-lip tone + a soft shade under it, and a chin window in the beard (inner edge soft, never an ink line);
+- the mouth drawn ON TOP: a closed mouth = TAPERED lips meeting (a short thick bar read as an open slot); "lips parted"
+  (plea, worry, quiet wonder) = a narrow opening, never a round shocked O; open mouths (shock, joy, talking visemes) unchanged;
+- the beard's chin + window follow `turn` (both `slide` and `threeQuarter`), sideburns stay at the skull edge.
+QA sheet: composition `FaceHairTest` (`{clean: false}` = before, `{clean: true}` = after): every bearded look at neutral, smile,
+talking and 3/4 both ways. Check faces at full size AND at phone size.
+
+## 3. Hair for the period (checked 2026-12-11)
+- 1st-century Jewish men: short to medium hair (the one surviving male hair sample from a 1st-century Jerusalem tomb is about
+  3–4 in.), beards common; long hair on men was unusual outside a vow (e.g. the Nazirite vow). Roman men of the 1st century were
+  usually clean-shaven.
+- Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
+  white beard), Paul (bald crown, long dark pointed beard), John the Apostle young and beardless.
+- Women: head covered in public (mantle/veil), as in the lore files.
+
+## 4. Expressions that fit the line
+- Read the line AND the line before; the face reacts after its cause (0.2–0.5 s).
+- Listeners are ATTENTIVE (`curious`, closed mouth, eyes on the speaker) — never an open-mouthed `awe` O at the first line of a
+  story. Save `awe` for a real miracle/reveal.
+- Narration lines: nobody's mouth may look open/talking unless their own quoted words are playing. With clean beards every mouth
+  is visible now — check them all at full size.
+- Pleading = `plea` (inner brows up, eyes up, lips just parted), not fear or shock. Forgiving king = `solemn` → `gentle`.
+- Holy figures: reverence guard always (`holy`); teaching = calm / conviction, palm-up hand.
+
+## 5. Before every render (add to the 06 checklist pass)
+☐ `qa_arm_targets.ts` on every explicit target · `elbowsAtSides` on every scene with explicit hands · arms at full size
+☐ `withCleanBeard` on every bearded man · `FaceHairTest`-style crops of each face at its expression changes and turns
+☐ every mouth at full size: closed = tapered line, nobody "talking" on narration · listeners attentive · period hair
