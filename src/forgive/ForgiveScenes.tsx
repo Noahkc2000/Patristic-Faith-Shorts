@@ -164,7 +164,9 @@ export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
 /* S2 (2.17 → 5.52): OTS from behind YOU — your shoulder fills the lower left; your silver on the table; he waits */
 export const S2: React.FC<ShotProps> = ({t}) => (
   <RoomView t={t} preset={LAMP_F} seed="f2" bg="#1A120C" grade="trial"
-    keys={[{t: W(2.17), pos: [-1.75, 1.8, 2.6], target: [-0.2, 0.85, -1.0], fov: 50}, {t: W(5.6), pos: [-1.6, 1.75, 2.35], target: [-0.15, 0.9, -1.0], fov: 48}]}
+    keys={[{t: W(2.17), pos: [-1.75, 1.8, 2.6], target: [-0.2, 0.85, -1.0], fov: 50}, {t: T.silver1 - 0.17, pos: [-1.66, 1.77, 2.45], target: [-0.17, 0.88, -1.0], fov: 49},
+      // v3 (slower voice made this shot 4.2 s): a hard reframe on "silver." — tighter on him and the silver, a new size
+      {t: T.silver1 - 0.16, pos: [-1.4, 1.62, 1.95], target: [0.02, 1.06, -1.0], fov: 46}, {t: T.his, pos: [-1.33, 1.6, 1.82], target: [0.03, 1.07, -1.0], fov: 45.5}]}
     set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE}}
     people={[debtor(t, {acting: [[-1, 'plea', 0.7], [T.wages1, 'concern', 0.8]], aim: [-0.35, 0.05], turn: -0.4, threeQ: true, hands: PLEAD, handShape: {l: 'palmUp', r: 'palmUp'}})]}
     overlay={() => <>
@@ -319,7 +321,9 @@ export const S14: React.FC<ShotProps> = ({t}) => (
 export const S15: React.FC<ShotProps> = ({t}) => (
   <GolView t={t} preset={EVENING} seed="f15" under={() => <EveningFill />} grade="grief" thief={null} christ={null} other={null} roll={[0, 0, 0, 0, 0]}
     sun={{x: 300, y: 640, o: 0.9}}
-    keys={[{t: W(31.12), pos: [1.2, golgothaH(1.2, 10.8) + 0.95, 10.8], target: [0, 1.8, 0], fov: 55}, {t: W(34.4), pos: [0.9, golgothaH(0.9, 9.8) + 0.9, 9.8], target: [0, 1.9, 0], fov: 53}]}
+    keys={[{t: W(31.12), pos: [1.2, golgothaH(1.2, 10.8) + 0.95, 10.8], target: [0, 1.8, 0], fov: 55}, {t: T.death2 - 0.17, pos: [0.95, golgothaH(0.95, 9.95) + 0.9, 9.95], target: [0, 1.88, 0], fov: 53.3},
+      // v3 (slower voice made this shot 3.7 s): hard reframe on "death." — LOW, close, looking up at the empty centre cross
+      {t: T.death2 - 0.16, pos: [0.7, golgothaH(0.7, 5.6) + 0.55, 5.6], target: [0, 2.3, 0], fov: 44}, {t: T.jesus2, pos: [0.62, golgothaH(0.62, 5.2) + 0.55, 5.2], target: [0, 2.35, 0], fov: 43}]}
     punch={punchAt(t, T.take, 0.06)} />
 );
 
