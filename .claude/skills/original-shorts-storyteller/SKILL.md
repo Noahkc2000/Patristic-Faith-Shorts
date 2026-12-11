@@ -190,3 +190,7 @@ Then WAIT for the owner's OK before voice, sets or code. After OK, continue with
 ## 11. Keeping it fresh
 Log each finished video's Clock type, loop type, metaphor and Fork in `.claude/skills/stickman-videos/LESSONS.md`.
 Do not reuse the same Clock type or loop type two videos in a row. Add every owner correction about scripts there too.
+Also log the **outcome type** (survival / absurd failure / wrong person right / accidental success / other) and the
+**era + place**; never repeat either two videos in a row. YouTube demonetises "characters put in the same situation over
+and over again with the same outcome" — the five signatures are a STYLE, each story must have a distinct storyline and
+outcome. Every 4th–5th video, consider breaking one signature on purpose. Details: docs/research/SUSTAINABLE_CHANNEL_PLAN.md §4.

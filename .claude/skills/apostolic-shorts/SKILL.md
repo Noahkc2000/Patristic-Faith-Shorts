@@ -79,6 +79,12 @@ Files in this skill (open them when the step needs them):
 - `LESSONS.md` — everything learned from every video so far (Exodus, Jonah, Can God Die, Who Decides What's Evil). Skim it
   before every new video and before every render.
 
+**DIFFERENT EVERY TIME (2026-12-11, YouTube "inauthentic / mass-produced content" policy):** at script stage check
+`docs/research/SUSTAINABLE_CHANNEL_PLAN.md` §4 — a distinct question (not the same topic family as the last video), a new
+opener family, structure and ending device, a new place/palette, one detail only research could find, the owner's own
+conviction said plainly, sources shown. Reused rig/style/intro is fine; the bulk must be new. Upload: tick YouTube Studio
+"AI use / altered or synthetic" when the ElevenLabs story score is used (AI music is on YouTube's disclose list).
+
 ## 1. Workflow (in order)
 **Stage map (2026-12-10): `docs/VIDEO_PIPELINE.md` lists every skill/command/tool per stage with its evidence; the
 skill_router hook shows the rows for each request — use every row that applies.**
