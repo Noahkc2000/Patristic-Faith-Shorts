@@ -163,7 +163,7 @@ const toChar = (w: Who, t: number, cl: {color: string; angle: number; strength: 
 
 type YardOpts = {
   t: number; keys: Cam3Key[]; preset: PaintedPreset; seed: string; grade?: GradeName; people: Who[];
-  gate?: number; doorOpen?: number; lit?: number; egypt?: boolean; bench?: boolean;
+  gate?: number; doorOpen?: number; lit?: number; egypt?: boolean; bench?: boolean; /** opt-in: no ink seam above the door jambs */ seamless?: boolean;
   donkey?: {pos: V3; walk?: number; flip?: boolean; speed?: number /* m/s: planted hooves at a real walking speed */} | null;
   overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode; under?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   front?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
@@ -211,7 +211,7 @@ export const YardView: React.FC<YardOpts> = (o) => {
           {o.under && o.under(cam)}
         </Over>
         <Stylized3DEnvironment t={t} camera={cam3} transparent light={PL.light}
-          set={<PaintedWorld preset={o.preset} t={t}>{o.room ? <HouseRoom t={t} egypt={o.room === 'egypt'} dawn={o.dawn} backDoor={o.backDoor} /> : <NazarethYard t={t} gate={o.gate} doorOpen={o.doorOpen} lit={o.lit} egypt={o.egypt} bench={o.bench} />}</PaintedWorld>} characters={chars}
+          set={<PaintedWorld preset={o.preset} t={t}>{o.room ? <HouseRoom t={t} egypt={o.room === 'egypt'} dawn={o.dawn} backDoor={o.backDoor} /> : <NazarethYard t={t} gate={o.gate} doorOpen={o.doorOpen} lit={o.lit} egypt={o.egypt} bench={o.bench} seamless={o.seamless} />}</PaintedWorld>} characters={chars}
           foreground={o.fg3d ? <PaintedWorld preset={o.preset} t={t}>{o.fg3d}</PaintedWorld> : undefined} />
         <Over>
           {lampEl}

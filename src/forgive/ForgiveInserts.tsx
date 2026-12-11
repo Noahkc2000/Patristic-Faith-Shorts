@@ -1,8 +1,9 @@
 /* "Why did Jesus have to die?" — the 2D inserts (top-down, hands from the BOTTOM edge = the viewer's own hands, POV).
    The object of the whole video is a WAX WRITING TABLET (object-truth card): a wooden frame ≈ 14 × 10 cm with a recessed
    bed of dark wax; letters are scratched with a bronze stylus whose other end is a flat spatula used to smooth the wax
-   (that is how a debt was "wiped"). Text = Greek, as written in Roman Judea: ΟΦΕΙΛΕΙ ("he owes") · ΔΗΝΑΡΙΑ Τ´ (300
-   denarii ≈ a year's wages: a denarius = a day's wage, Matthew 20:2). Colossians 2:14 uses this picture ("blotting out the
+   (that is how a debt was "wiped"). v5 (owner: "make it say debt … instead of those rando letters"): the tablet reads DEBT in
+   big letters + "1 YEAR'S WAGES" (≈ 300 denarii: a denarius = a day's wage, Matthew 20:2) in the VIEWER'S language — the
+   meaning has to land on mute in half a second; the real Greek (ΟΦΕΙΛΕΙ) read as random letters. Colossians 2:14 uses this picture ("blotting out the
    handwriting … nailing it to his cross"). Nothing floats: the tablet always rests in a hand or on the table. */
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
@@ -18,7 +19,7 @@ export const SKIN = {skin: '#D8A47C', shade: '#B8845C', sleeve: '#8A6E4E', sleev
 /** a wax tablet drawn face-on in its own frame (w × h px). `wiped` 0–1 = how far the spatula has smoothed the wax (left → right);
     `ghost` 0–1 = the old writing rising off the wax as a faint lifted image; `ash` 0–1 = the wax greys and crumbles;
     `text` = the two lines; `fresh` 0–1 = new writing carving itself in (left → right) */
-export const WaxTablet: React.FC<{w: number; h: number; id: string; wiped?: number; ash?: number; text?: [string, string]; fresh?: number; dim?: number}> = ({w, h, id, wiped = 0, ash = 0, text = ['ΟΦΕΙΛΕΙ', 'ΔΗΝΑΡΙΑ Τ´'], fresh = 1, dim = 0}) => {
+export const WaxTablet: React.FC<{w: number; h: number; id: string; wiped?: number; ash?: number; text?: [string, string]; fresh?: number; dim?: number; strike?: number}> = ({w, h, id, wiped = 0, ash = 0, strike = 0, text = ['DEBT', "1 YEAR'S WAGES"], fresh = 1, dim = 0}) => {
   const fw = w * 0.075;                                  // frame width
   const ix = -w / 2 + fw, iy = -h / 2 + fw, iw = w - 2 * fw, ih = h - 2 * fw;
   const wax = ash > 0 ? mix3('#2C2218', '#7C7672', ash) : '#2C2218';
@@ -46,10 +47,10 @@ export const WaxTablet: React.FC<{w: number; h: number; id: string; wiped?: numb
       {/* the writing: scratched through the dark wax, so the letters read pale (the wood/light wax beneath) */}
       <g clipPath={`url(#${id}txt)`} opacity={1 - ash * 0.9}>
         <g clipPath={`url(#${id}fresh)`}>
-          <text x={ix + iw * 0.08} y={iy + ih * 0.4} fontFamily={SERIF} fontWeight={700} fontSize={ih * 0.24} fill="#D8C49C" letterSpacing={ih * 0.02}>{text[0]}</text>
-          <text x={ix + iw * 0.08} y={iy + ih * 0.78} fontFamily={SERIF} fontWeight={700} fontSize={ih * 0.24} fill="#D8C49C" letterSpacing={ih * 0.02}>{text[1]}</text>
-          {/* a few loose scratches = a real hand-cut record, not a font */}
-          <path d={`M ${ix + iw * 0.08} ${iy + ih * 0.88} L ${ix + iw * 0.7} ${iy + ih * 0.87}`} stroke="#BFAA80" strokeWidth={ih * 0.012} opacity={0.7} />
+          {/* v5: DEBT big and centred (reads at phone size), the amount small under it, a scratched underline */}
+          <text x={ix + iw * 0.5} y={iy + ih * 0.52} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={ih * 0.46} fill="#E2CFA4" letterSpacing={ih * 0.04}>{text[0]}</text>
+          <path d={`M ${ix + iw * 0.16} ${iy + ih * 0.62} L ${ix + iw * 0.84} ${iy + ih * 0.605}`} stroke="#BFAA80" strokeWidth={ih * 0.018} strokeLinecap="round" opacity={0.8} />
+          <text x={ix + iw * 0.5} y={iy + ih * 0.84} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={ih * 0.15} fill="#D8C49C" letterSpacing={ih * 0.01}>{text[1]}</text>
         </g>
       </g>
       {/* the smoothed band behind the spatula: a soft sheen on fresh wax */}
@@ -62,6 +63,8 @@ export const WaxTablet: React.FC<{w: number; h: number; id: string; wiped?: numb
         ))}
       </g>}
       {dim > 0 && <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={w * 0.03} fill="#000" opacity={dim} />}
+      {/* v5 `strike` 0–1: the debt CANCELLED (Colossians 2:14) — one hard stroke drawn through DEBT, left → right */}
+      {strike > 0.001 && <path d={`M ${ix + iw * 0.1} ${iy + ih * 0.42} L ${ix + iw * (0.1 + 0.8 * clamp(strike))} ${iy + ih * (0.42 - 0.08 * clamp(strike))}`} stroke="#B3261E" strokeWidth={ih * 0.075} strokeLinecap="round" />}
     </g>
   );
 };
@@ -185,12 +188,12 @@ export const I6: React.FC<ShotProps> = ({t}) => {
           {/* his tablet (wiped smooth) */}
           <g transform={`translate(${A.x} ${A.y}) rotate(-5)`}><WaxTablet w={400} h={280} id="t6a" wiped={1} /></g>
           {/* your tablet (blank until the debt carves itself into it) */}
-          <g transform={`translate(${B.x} ${B.y}) rotate(4)`}><WaxTablet w={400} h={280} id="t6b" text={['ΟΦΕΙΛΕΙ', 'ΔΗΝΑΡΙΑ Τ´']} fresh={carve} /></g>
+          <g transform={`translate(${B.x} ${B.y}) rotate(4)`}><WaxTablet w={400} h={280} id="t6b" fresh={carve} /></g>
           {/* the lifted writing: a warm ghost of the same letters travelling from his tablet to yours */}
           {lift > 0.01 && carve < 0.99 && (
-            <g transform={`translate(${gx} ${gy}) rotate(${lerp(-5, 4, move)}) scale(0.9)`} opacity={lift * (1 - carve)}>
-              <text x={-150} y={-20} fontFamily={SERIF} fontWeight={700} fontSize={66} fill="#FFE2A0" style={{filter: 'drop-shadow(0 0 14px #FFB040)'}}>ΟΦΕΙΛΕΙ</text>
-              <text x={-150} y={58} fontFamily={SERIF} fontWeight={700} fontSize={66} fill="#FFE2A0" style={{filter: 'drop-shadow(0 0 14px #FFB040)'}}>ΔΗΝΑΡΙΑ Τ´</text>
+            <g transform={`translate(${gx} ${gy}) rotate(${lerp(-5, 4, move)})`} opacity={lift * Math.pow(1 - carve, 2)}>
+              {/* v5: same size and baseline as the tablet's own DEBT (ih = 220 → y 4.4, size 101), so it lands exactly ON the carving */}
+              <text x={0} y={4.4} textAnchor="middle" fontFamily={SERIF} fontWeight={800} fontSize={101} fill="#FFE2A0" letterSpacing={8.8} style={{filter: 'drop-shadow(0 0 14px #FFB040)'}}>DEBT</text>
             </g>
           )}
         </Svg>
@@ -214,7 +217,7 @@ export const I13: React.FC<ShotProps> = ({t}) => {
       <Wrap2 t={t} seed="f13" cold>
         <Svg cam={cam}>
           <TableTop cold={1} />
-          <g transform="translate(540 900) rotate(-3)"><WaxTablet w={760} h={520} id="t13" ash={ash} dim={0.15} /></g>
+          <g transform="translate(540 900) rotate(-3)"><WaxTablet w={760} h={520} id="t13" ash={ash} dim={0.15} text={['DEBT', 'OURS']} /></g>
           {/* one silver stack beside it greys and falls to dust */}
           {[[230, 1330], [330, 1370]].map(([x, y], i) => <CoinTop key={i} x={x} y={y + 40 * ash} r={52} n={9} o={1 - ash} s={1 - 0.2 * ash} />)}
           {ash > 0.05 && Array.from({length: 26}).map((_, i) => {
@@ -243,3 +246,76 @@ export const PovTablet: React.FC<{t: number; x: number; y: number; s?: number; w
   );
 };
 export {Stamp, punchAt, easeOut};
+
+/* ======================= TombInside (S17, from "power"): "…to break its power over us." =======================
+   v5 (owner: "is the scene at 0:44 fitting?"): after the stone rolls back, a HARD CUT inside the rock-cut tomb — the burial
+   bench (an arched niche, arcosolium) is EMPTY: the linen cloths lie flat where the body was and the face cloth is folded by
+   itself at the head end (John 20:5–7). Light pours in from the open doorway (behind us, left). It shows "death could not
+   hold Him" without showing the Resurrection itself. No figure, no halo, no glow disc. */
+export const TombInside: React.FC<{t: number; at: number}> = ({t, at}) => {
+  const k = clamp((t - at) / 1.6);
+  const cam = {x: lerp(555, 580, smooth(k)), y: lerp(1030, 1040, smooth(k)), z: lerp(1.18, 1.27, smooth(k)), r: 0.6};
+  const chisel = Array.from({length: 70}).map((_, i) => {
+    const x = (i * 157) % 1180 - 50, y = 180 + ((i * 97) % 820);
+    return <path key={i} d={`M ${x} ${y} l ${18 + (i % 4) * 6} ${-10 - (i % 3) * 4}`} stroke="#3A2E22" strokeWidth={4} strokeLinecap="round" opacity={0.35} />;
+  });
+  const motes = Array.from({length: 22}).map((_, i) => {
+    const ph = (i * 0.137) % 1, u = (ph + t * 0.05 * (0.6 + (i % 5) * 0.15)) % 1;
+    const x = lerp(-40, 760, u) + (i % 7) * 30, y = lerp(260, 1000, u) + Math.sin(t * 1.3 + i) * 14 + (i % 4) * 40;
+    return <circle key={i} cx={x} cy={y} r={2.5 + (i % 3)} fill="#FFF1D0" opacity={0.55} />;
+  });
+  return (
+    <AbsoluteFill>
+      <SceneWrapper t={t} seed="f17b" light={{color: '#FFD9A0', angle: 135, strength: 0.7}} grade="revelation" particles={null} vignette={0.3} grain={0.035}>
+        <Svg cam={cam}>
+          {/* the chamber: rough-hewn limestone with chisel marks, darker toward the ceiling */}
+          <defs>
+            <linearGradient id="tiWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2E241A" /><stop offset="0.5" stopColor="#5E4C38" /><stop offset="1" stopColor="#6A5640" /></linearGradient>
+            <linearGradient id="tiNiche" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2A2018" /><stop offset="1" stopColor="#4A3A2A" /></linearGradient>
+            <linearGradient id="tiCloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#F6EEDC" /><stop offset="1" stopColor="#CFC4AC" /></linearGradient>
+            <linearGradient id="tiBeam" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFE9B8" stopOpacity={0.55} /><stop offset="1" stopColor="#FFE9B8" stopOpacity={0} /></linearGradient>
+          </defs>
+          <rect x={-200} y={-100} width={1480} height={2200} fill="url(#tiWall)" />
+          {chisel}
+          {/* the arched niche cut into the back wall over the bench (arcosolium) */}
+          <path d="M 150 965 L 150 700 Q 560 440 970 700 L 970 965 Z" fill="url(#tiNiche)" stroke={INK} strokeWidth={6} />
+          <path d="M 178 955 L 178 712 Q 560 478 942 712" fill="none" stroke="#7A6448" strokeWidth={5} opacity={0.5} />
+          {/* the bench: a block left in the rock — top surface then front face */}
+          <path d="M 150 962 L 970 962 L 1050 1120 L 70 1120 Z" fill="#8A7458" stroke={INK} strokeWidth={6} />
+          <path d="M 70 1120 L 1050 1120 L 1050 1380 L 70 1380 Z" fill="#5A4834" stroke={INK} strokeWidth={6} />
+          {Array.from({length: 9}).map((_, i) => <path key={i} d={`M ${120 + i * 100} ${1170 + (i % 3) * 60} l 26 -14`} stroke="#3A2E22" strokeWidth={4} opacity={0.4} />)}
+          {/* the floor of the chamber */}
+          <path d="M -200 1380 L 1280 1380 L 1280 2200 L -200 2200 Z" fill="#4A3C2C" />
+          {/* the linen cloths, lying FLAT where the body was — collapsed (nothing inside them), creased, one end draped over the
+              bench edge; never a puffy wrapped shape (that read as a body still lying there) */}
+          <path d="M 300 990 L 860 986 L 905 1104 L 270 1110 Z" fill="#1E160E" opacity={0.25} style={{filter: 'blur(10px)'}} />
+          <path d="M 296 984 Q 450 974 600 980 Q 760 972 866 984 L 892 1060 Q 900 1096 884 1112 L 812 1114 Q 804 1180 788 1214 Q 740 1226 690 1212 Q 650 1222 610 1210 Q 596 1160 590 1116 L 300 1112 Q 276 1080 284 1040 Z"
+            fill="#ECE3CC" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          {/* creases: long shallow folds along the sheet, a few short pleats where it slumps */}
+          {['M 320 1010 Q 480 1000 620 1012 Q 760 1004 860 1016', 'M 310 1052 Q 470 1044 600 1058 Q 740 1050 878 1062', 'M 330 1090 Q 470 1084 580 1094',
+            'M 640 1120 Q 650 1160 640 1200', 'M 700 1120 Q 716 1166 704 1208', 'M 760 1118 Q 770 1160 762 1206'].map((d, i) => (
+            <path key={i} d={d} stroke="#C2B596" strokeWidth={4} fill="none" strokeLinecap="round" />
+          ))}
+          <path d="M 590 1114 L 812 1114" stroke="#B4A688" strokeWidth={5} opacity={0.8} />
+          {/* the face cloth, folded up by itself at the head end (John 20:7) */}
+          <g transform="translate(258 1040) scale(1.25)">
+            <path d="M -48 10 L 40 4 L 50 26 L -40 32 Z" fill="#EFE6D2" stroke={INK} strokeWidth={4} />
+            <path d="M -44 0 L 36 -6 L 44 12 L -38 18 Z" fill="#F7F0E0" stroke={INK} strokeWidth={4} />
+            <path d="M -30 4 L 30 0" stroke="#C8BCA4" strokeWidth={3} />
+          </g>
+          {/* daylight from the open doorway (behind us, left): a soft shaft across the bench, the cloths catch it */}
+          <g style={{mixBlendMode: 'screen'}}>
+            <path d="M -200 120 L 260 40 L 1020 1060 L 300 1260 Z" fill="url(#tiBeam)" style={{filter: 'blur(26px)'}} />
+            <ellipse cx={575} cy={1045} rx={330} ry={70} fill="#FFE2A8" opacity={0.28} style={{filter: 'blur(20px)'}} />
+            <ellipse cx={200} cy={1700} rx={520} ry={200} fill="#FFE2A8" opacity={0.18} style={{filter: 'blur(40px)'}} />
+            {motes}
+          </g>
+        </Svg>
+        <FocusVignette strength={0.35} cy={0.5} />
+      </SceneWrapper>
+      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <Label x={540} y={300} text="DEATH: BROKEN" size={60} color="#FFE08A" t={t} at={at + 0.05} />
+      </svg>
+    </AbsoluteFill>
+  );
+};

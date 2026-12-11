@@ -23,6 +23,12 @@ export const LoreStyle: React.FC<{children: React.ReactNode}> = ({children}) => 
 export {CHRIST, THEOTOKOS, JOHN_APOSTLE};
 /** St Peter as in the canon video (PETER_L): short white hair and beard, ochre robe over blue sleeves. */
 export const PETER_ICON: Look = {...PETER, face: {eyeShape: 'deep', eyeGap: 44, nose: 'long', stache: 'full', lines: true}};
+/** St Peter IN THE GOSPEL YEARS (c. AD 28–33). His age is never given; he was married (Mark 1:30), ran a fishing business with
+    his brother in Capernaum, and was martyred c. AD 64–67 — so in Jesus' ministry he was most likely a man of about 25–35.
+    The icons' white hair and beard show him OLD (Rome); in Gospel scenes he gets dark-brown hair and a full dark beard.
+    Dress as the icons: a blue chiton under an ochre-yellow himation. */
+export const PETER_GOSPEL: Look = {...PETER, hair: '#4A3222', beardColor: '#43301F', beard: 'short', robe: '#2D4A8A', robeShade: '#223A6E',
+  sleeveColor: '#2D4A8A', himation: '#C9963A', face: {eyeShape: 'deep', eyeGap: 44, nose: 'long', stache: 'full'}};
 /** St Paul as in the prayer video (PAUL_L): high bald crown, dark pointed beard, long thin face, red himation over blue-green. */
 export const PAUL_ICON: Look = {...PAUL, robe: '#3A5A6A', robeShade: '#2A4452', sleeveColor: '#3A5A6A', himation: '#8C2A24', beard: 'pointed',
   beardColor: '#3A2A1E', hair: '#3A2A1E', face: {eyeShape: 'deep', eyeGap: 44, nose: 'long', stache: 'full', brow: 1.1, lines: true, long: 1.08}};

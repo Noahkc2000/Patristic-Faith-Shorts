@@ -78,6 +78,26 @@ Focal objects reach **L3**, inserts **L4**. Detail goes where the eye goes (fram
   used for a body under a load.
 - Insignia and accessories match rank and period (src/lore/01: Roman auxiliary vs legionary, priest per Exodus 28, etc.).
 
+## 4b. Character truth — the person AT THE TIME of the scene (owner, Forgive v5, 2026-12-11)
+- Before casting a real person, write one line: **who · age at this scene · hair/beard colour · status/job · dress for that
+  status** — from Scripture and early history, not from the icon of his old age. Icons show saints at the END of their lives:
+  St Peter's white hair and beard are an old-age portrait. In Gospel scenes (c. AD 28–30) Peter is a married working fisherman
+  (Mark 1:30), martyred c. AD 64–67, so probably about 25–35: DARK hair and beard (`PETER_GOSPEL` in src/lore/loreCast.tsx;
+  `PETER_ICON` only for scenes of his old age / icon cards). John is the youngest disciple: beardless or a light beard.
+  Christ and the Theotokos keep their icon looks (that is who they are at every age we show).
+- Say honestly what is NOT recorded: Peter's exact age is unknown ("early twenties" is not attested; 25–35 is a reasonable
+  estimate). Never invent precision; pick the depiction the evidence makes most likely.
+- Dress follows the person's status and people: a Jewish man in Judea/Galilee = tunic (often with narrow woven clavi) + a
+  mantle with tassels at the corners (tzitzit, Numbers 15:38; `tassels` on the Look); a poor labourer may have no mantle; a
+  king's court = dyed cloth, a diadem, silver/gold fittings.
+
+## 4c. Key props say their meaning on MUTE, in the viewer's language
+- A prop that carries the story (a debt tablet, a sign, a scroll the narration names) must read in half a second at phone
+  size, in the VIEWER'S language: Forgive v1–v4 wrote the tablet in real Greek (ΟΦΕΙΛΕΙ) and the owner saw "random letters".
+  Write the meaning big ("DEBT"), the detail small ("1 YEAR'S WAGES"), and change the small line when the scene's meaning
+  changes ("OURS" when it becomes our debt). Authentic scripts only as texture, never as the message.
+- Show the change of state on the prop itself: wiped smooth, carved in, struck through in red on the cross (Col 2:14).
+
 ## 5. Research protocol (when the card isn't in the library)
 1. src/lore/ first (people, architecture, landscapes, staging).
 2. Two independent references: a museum collection photo or archaeological report plus one scholarly or encyclopaedic
@@ -91,4 +111,6 @@ For each focal object, look at it full-size and ask:
 ☐ Would a carpenter, a mason, a historian, a tailor or a doctor wince? ☐ Thickness, support, joints? ☐ Right size vs the hand
 and the person? ☐ Right for the period and place? ☐ Is light coming from where the source really is? ☐ Does it hang, drape,
 sag or sit the way gravity says? ☐ Is it held or worn the way a real person would?
+☐ Is each real person the right AGE, hair colour and dress for THIS scene (not his icon of old age)? ☐ Does every key prop read
+its meaning on mute, in English, at phone size?
 Log every miss as a new card or a TRAPS line in `references/OBJECT_CARDS.md`.

@@ -45,6 +45,15 @@ in under a second. This skill is the checklist that catches them first. It works
 - People's feet on the floor plane (contact shadow); props on surfaces; carried things in hands.
 - A light source is carried, mounted or set down: torches in hands (a person holding each), lamps on stands/niches/in hands.
 
+## 4b. Tangents and group shots (owner, Forgive v5: "the face line is weird and the hair is cut off")
+- **No set line lands on a head.** A wall seam, door jamb, lintel, pole, roof edge or window frame that meets a head reads
+  as a string, a shelf or a hat. Check every head against the lines behind it; move the person or the camera (or use an
+  opt-in like YardView `seamless`, which joins the wall above the door so no seam runs up from the jambs).
+- **Every named person in a group is fully visible:** no head cut by the frame edge, none hidden behind another's head.
+  Stage in DEPTH with the camera a little ABOVE eye level (~1.9 m) so the person behind shows over the shoulders of the ones
+  in front — at eye level a back-row head hides behind the big rig heads in front.
+- **Nothing round behind a head** (a rosette, shield, lamp, window arch centred on it): it reads as a halo.
+
 ## 5. Fill the frame with what belongs
 - No large empty areas behind the action. Build the PLACE: e.g. the Temple court = the sanctuary façade, the inner wall
   and gate, porticoes with columns, paving in perspective, altar smoke, pilgrims, a scribe, doves. A house = mats, jars,
@@ -73,3 +82,4 @@ in under a second. This skill is the checklist that catches them first. It works
 ☐ no big empty zones behind the action; everything added belongs to the place and period
 ☐ reused components checked for leftovers from other videos
 ☐ the picture matches the narration's time, place and who-does-what
+☐ no seam/jamb/pole/edge touches a head; no round shape centred behind a head; every person in a group fully visible

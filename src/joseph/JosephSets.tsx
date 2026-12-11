@@ -23,16 +23,28 @@ const Slab: React.FC<{pos: V3; size: V3; color?: string}> = ({pos, size, color =
 
 /** the house front: back wall with a LOW DOORWAY (real thickness, a dark interior behind), flat roof with beam ends and a
     parapet, the outside stair rising along the wall to the roof */
-const House: React.FC<{doorOpen?: number; lit?: number}> = ({doorOpen = 1, lit = 0}) => {
+const House: React.FC<{doorOpen?: number; lit?: number; seamless?: boolean}> = ({doorOpen = 1, lit = 0, seamless = false}) => {
   const {backZ, wallH, doorX, doorW, doorH, sideL, sideR} = YARD;
   const T = 0.5, zc = backZ - T / 2;
   const xL = sideL, xR = sideR, dl = doorX - doorW / 2, dr = doorX + doorW / 2;
   return (
     <group>
-      {/* wall left of the door, right of the door, the lintel band above */}
-      <Slab pos={[(xL + dl) / 2, wallH / 2, zc]} size={[dl - xL, wallH, T]} />
-      <Slab pos={[(dr + xR) / 2, wallH / 2, zc]} size={[xR - dr, wallH, T]} />
-      <Slab pos={[doorX, doorH + (wallH - doorH) / 2, zc]} size={[doorW, wallH - doorH, T]} />
+      {/* wall left of the door, right of the door, the lintel band above.
+          `seamless` (opt-in, Forgive v5): one full-width upper band, so no ink seam runs up from the door jambs to the roof
+          (that line landed on a head like a string); the only joint is hidden behind the timber lintel */}
+      {seamless ? (
+        <>
+          <Slab pos={[(xL + dl) / 2, doorH / 2, zc]} size={[dl - xL, doorH, T]} />
+          <Slab pos={[(dr + xR) / 2, doorH / 2, zc]} size={[xR - dr, doorH, T]} />
+          <Slab pos={[(xL + xR) / 2, doorH + (wallH - doorH) / 2, zc]} size={[xR - xL, wallH - doorH, T]} />
+        </>
+      ) : (
+        <>
+          <Slab pos={[(xL + dl) / 2, wallH / 2, zc]} size={[dl - xL, wallH, T]} />
+          <Slab pos={[(dr + xR) / 2, wallH / 2, zc]} size={[xR - dr, wallH, T]} />
+          <Slab pos={[doorX, doorH + (wallH - doorH) / 2, zc]} size={[doorW, wallH - doorH, T]} />
+        </>
+      )}
       {/* a timber lintel over the door, sitting proud of the wall */}
       <InkBox pos={[doorX, doorH + 0.07, backZ + 0.04]} size={[doorW + 0.5, 0.14, 0.16]} color={WOOD_D} kind="painted" tex="wood" />
       {/* the dark room behind (a box set back, so the doorway has depth) + a faint lamp glow inside when lit */}
@@ -172,11 +184,11 @@ const Beyond: React.FC<{t: number; egypt?: boolean}> = ({t, egypt}) => (
   </group>
 );
 
-export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number; lit?: number; bench?: boolean; egypt?: boolean}> = ({t, gate = 0, doorOpen = 1, lit = 0, bench = true, egypt}) => (
+export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number; lit?: number; bench?: boolean; egypt?: boolean; seamless?: boolean}> = ({t, gate = 0, doorOpen = 1, lit = 0, bench = true, egypt, seamless}) => (
   <group>
     {/* packed-earth courtyard */}
     <InkBox pos={[0, -0.05, -1]} size={[30, 0.1, 30]} color="#9C8464" kind="painted" tex="mud" edge={1} />
-    <House doorOpen={doorOpen} lit={lit} />
+    <House doorOpen={doorOpen} lit={lit} seamless={seamless} />
     <SideWalls gate={gate} />
     {bench && <Workbench pos={YARD.bench} />}
     <Oven pos={YARD.oven} />

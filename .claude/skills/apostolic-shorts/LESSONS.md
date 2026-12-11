@@ -781,3 +781,29 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   rendering. Forgive v4 uses the slowest clean take as generated (169 wpm, 48.3 s). Music may take a ≤ 4 % stretch.
 - RISERS (owner, Forgive v4: "take away … that little rising noise"): Forgive now runs with `twists: []` (no risers);
   every other sound stays. On the next videos keep risers to 0–1 and ask before adding more.
+
+### Forgive v5 (owner 2026-12-11: "find the best music that isn't mainstream", "make the tablet say debt", "fix the faces
+### of the two people right of Jesus … the face line is weird and the hair is cut off", "make the king's palace silver",
+### "is the scene at 0:44 fitting?", "Peter … brown hair", "get clothing better", camera and zooms)
+- MUSIC THAT ISN'T STOCK: the default piano + strings template is the sound every faith channel uses. Give each video its
+  own small ENSEMBLE written for its world and story: `tools/make_score.py NAME --prompt-file docs/<video>/score_prompt.txt`
+  (Forgive: solo cello + qanun + finger frame drum + bowed drone, Hijaz colour; "NO piano, choir, duduk, synth pads, epic
+  drums, risers"), sections timed to the VO's beats. ElevenLabs Music puts its own ending ~5 s before the length you ask
+  for, so ask for **video length + ~7 s** (`--length 56`) and cut at the video's end (the hidden ending). Check every take's
+  loudness curve (2 s RMS) against the planned arc before choosing; keep the others as alternates.
+- DEBT tablet in English (object-truth §4c). The wipe, the carve onto "you", the ash ("NOT SILVER", small line "OURS") and
+  the red strike on the cross now tell the story on mute. The moving "ghost" word must match the carved word's size and
+  baseline exactly, or it double-prints.
+- PETER IN THE GOSPELS = dark hair (object-truth §4b; `PETER_GOSPEL`). The old white-haired look is his icon of old age.
+- S7 faces: in physical-eye mode the 3/4 cheek line stepped in and out (fixed: it now leaves the skull circle and lands back
+  on it at the jaw, opt-in only); the short-hair 3/4 clip that cut John's hair is skipped in physical mode. A wall seam ran up
+  from the door jamb into Christ's crown (staging-logic §4b) → `seamless` wall + restaged in depth with a camera at 1.9 m.
+- PALACE: pale marble + SILVER (dado rail, framed panels, pilasters with silver caps, blue frieze with silver rosettes,
+  fluted columns with silver rings, red runner with silver edges, silver throne inlay and lamps). A silver rosette on the
+  hanging sat beside the king's head and read as a halo → removed. Coin sacks were brown blobs that read as rocks → light
+  burlap with a tied neck.
+- 0:44 "went into death to break its power over us": a glowing rectangle in the tomb door said nothing. Now: the stone rolls
+  on "break", then a HARD CUT inside — the empty bench, the linen lying FLAT and the face cloth folded apart (John 20:5–7),
+  daylight from the door, label "DEATH: BROKEN". A puffy wrapped cloth read as a body still lying there → flat, creased,
+  draped sheet.
+- CLOTHES: faint woven clavi on tunics, tzitzit on the mantles of Jewish men (servant, lender); holy figures unchanged.

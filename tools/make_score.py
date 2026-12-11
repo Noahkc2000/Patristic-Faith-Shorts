@@ -18,6 +18,10 @@ ap.add_argument('--variants', type=int, default=2)
 ap.add_argument('--ending', default='open', choices=['open', 'resolve'],
                 help='open (default, owner 2026-12-05): no final cadence, no slowing, no fade — ends mid-phrase so the viewer '
                      "can't hear the end coming and the loop is seamless; resolve = the old tender resolution")
+ap.add_argument('--prompt-file', help='opt-in: use this hand-written prompt (a per-video palette, e.g. a non-generic ensemble) '
+                'instead of the built-in piano + strings template; length still comes from the words file')
+ap.add_argument('--length', type=float, help='opt-in: score length in s (e.g. a few s longer than the video, so the model\'s own tail-off falls AFTER the cut)')
+ap.add_argument('--out-tag', default='score', help='file name part: public/sfx_lib/scores/<name>_<tag>_v<N>.mp3')
 a = ap.parse_args()
 
 W = json.load(open(f'src/data/{a.name}_words.json'))
@@ -32,6 +36,8 @@ if a.peak:
             peak = W[i]['start']; break
     else:
         sys.exit(f'--peak phrase not found: {a.peak}')
+if a.length:
+    length = a.length
 hook = min(7.0, 0.25 * end)
 swell0, swell1 = max(hook + 3, peak - 3), min(length - 4, peak + 3)
 colour = {
@@ -50,10 +56,12 @@ prompt = (f"Cinematic storytelling underscore for a {length:.0f}-second narrated
            "no final cadence, no slowing down, no fade-out, no ending feeling at all; the last bar stops mid-phrase on a "
            "suspended chord, in the same key and texture as the opening so it can loop seamlessly back to the start. ") +
           "Emotional but restrained, no vocals, no heavy percussion, no epic trailer hits, background under a narrator.")
+if a.prompt_file:
+    prompt = Path(a.prompt_file).read_text().strip().replace('{length}', f'{length:.0f}')
 print(prompt)
 out = Path('public/sfx_lib/scores'); out.mkdir(parents=True, exist_ok=True)
 for v in range(1, a.variants + 1):
-    f = out / f'{a.name}_score_v{v}.mp3'
+    f = out / f'{a.name}_{a.out_tag}_v{v}.mp3'
     r = subprocess.run(['curl', '-sS', '--max-time', '400', '-X', 'POST',
                         'https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192',
                         '-H', 'xi-api-key: proxy-injected', '-H', 'Content-Type: application/json',

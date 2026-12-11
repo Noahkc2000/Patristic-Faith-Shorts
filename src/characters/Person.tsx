@@ -1792,8 +1792,19 @@ export const Person: React.FC<PersonProps> = ({
           {!back && tq && tqA > 0.05 && (
             // TRUE 3/4: the cheekbone and jaw on the turned side bulge past the round skull; near profile the nose breaks the silhouette
             <g>
+              {physEyes ? (
+                // physical mode (owner 2026-12-11, Forgive v5: "the face line is weird"): the old cheek bulge ended ~20 units OUTSIDE
+                // the skull circle, so the jaw stepped in to the chin and the skull outline showed through the cheek as a second line.
+                // Here the bulge leaves the circle at the temple and lands back ON the circle at the jaw, and its skin fill covers
+                // the skull outline underneath — one continuous cheek-to-chin contour.
+                <>
+                  <path d={`M ${tqS * Math.sqrt(HR * HR - 36)} ${HY - 6} Q ${tqS * (HR + 12 * tqA)} ${HY + 36} ${tqS * Math.sqrt(HR * HR - 88 * 88)} ${HY + 88} L ${tqS * (Math.sqrt(HR * HR - 88 * 88) - 14)} ${HY + 80} L ${tqS * (HR - 14)} ${HY - 4} Z`} fill={look.skin} />
+                  <path d={`M ${tqS * Math.sqrt(HR * HR - 36)} ${HY - 6} Q ${tqS * (HR + 12 * tqA)} ${HY + 36} ${tqS * Math.sqrt(HR * HR - 88 * 88)} ${HY + 88}`} fill="none" stroke={INK} strokeWidth={OUT} strokeLinecap="round" />
+                </>
+              ) : (<>
               <path d={`M ${tqS * (HR - 3)} ${HY - 6} Q ${tqS * (HR + 10 * tqA)} ${HY + 34} ${tqS * (HR - 14)} ${HY + 84} L ${tqS * (HR - 30)} ${HY + 60} Z`} fill={look.skin} />
               <path d={`M ${tqS * (HR - 3)} ${HY - 6} Q ${tqS * (HR + 10 * tqA)} ${HY + 34} ${tqS * (HR - 14)} ${HY + 84}`} fill="none" stroke={INK} strokeWidth={OUT} strokeLinecap="round" />
+              </>)}
               {tqProfile > 0.02 && (
                 <path d={`M ${tqS * (HR - 4)} ${HY + 4} L ${tqS * (HR + 24 * tqProfile)} ${HY + 34} Q ${tqS * (HR + 20 * tqProfile)} ${HY + 44} ${tqS * (HR - 6)} ${HY + 44}`} fill={look.skin} stroke={INK} strokeWidth={OUT * 0.85} strokeLinejoin="round" />
               )}
@@ -1806,7 +1817,7 @@ export const Person: React.FC<PersonProps> = ({
             </g>
           )}
           {!back && (<>
-          {tq && tqA > 0.3 && (look.hairStyle === 'short' || look.hairStyle === 'baldSides') ? (
+          {tq && tqA > 0.3 && !physEyes && (look.hairStyle === 'short' || look.hairStyle === 'baldSides') ? (
             // 3/4: the temple hair on the FACE side turns out of view (it would collide with the nose and cheek)
             <>
               <clipPath id={`${uid}tqh`}><rect x={tqS > 0 ? -400 : -(HR + 20) + 90 * tqA} y={HY - 400} width={400 + HR + 20 - 90 * tqA} height={800} /></clipPath>

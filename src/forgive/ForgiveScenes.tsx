@@ -12,28 +12,28 @@ import {OtsShoulder} from '../engine/OtsShoulder';
 import {PaintedPreset, PaintedWorld, paintedCharLight, paintedRig, PAINTED_PRESETS} from '../engine/PaintedLight';
 import {Look, withCleanBeard} from '../characters/Person';
 import {CHRIST as CHRIST_BASE} from '../characters/cast';
-import {PETER_ICON as PETER_BASE} from '../lore/loreCast';
+import {PETER_GOSPEL as PETER_BASE} from '../lore/loreCast';
 /** owner 2026-12-11: CLEAN facial hair on every bearded man (lips + smile readable, beard follows the turned face) */
 const CHRIST = withCleanBeard(CHRIST_BASE);
-const PETER_ICON = withCleanBeard(PETER_BASE);
+const PETER_ICON = withCleanBeard(PETER_BASE);   // v5: Peter at ~30 (dark hair), not the old man of the icons
 import {JOHN_APOSTLE} from '../god/GodProps';
 import {HerodianLamp, LampGlow} from '../props/Period1st';
 import {DAY, Label, Over, Stamp, Wrap, YardView, clamp, easeOut, fr, lerp, punchAt, ramp, shakeAt, smooth, INK} from '../joseph/JosephScenes';
 import {GolView, GLOOM, EVENING, DAWN} from '../moment/MomentScenes';
 import {CROSS, TOMBS, TOMB_Z, DOOR_Z, feetY, golgothaH} from '../moment/MomentSets';
 import {CountingRoom, HALL, ROOM, ThroneHall} from './ForgiveSets';
-import {PovTablet, WaxTablet} from './ForgiveInserts';
+import {PovTablet, TombInside, WaxTablet} from './ForgiveInserts';
 import {ShotProps, T, W} from './forgiveTimes';
 
 /* ---------------- looks ---------------- */
 /** the debtor: a poor working man — undyed, mended wool tunic, rope belt, short hair, a short beard, no mantle */
 export const DEBTOR: Look = withCleanBeard({skin: '#C99064', skinShade: '#A8744C', robe: '#A8946E', robeShade: '#8A7652', sleeves: 'normal', sleeveColor: '#A8946E',
-  belt: '#6B4A2B', hair: '#2E2219', hairStyle: 'short', beard: 'short', beardColor: '#2E2219', feet: '#5A3E26',
+  belt: '#6B4A2B', stripes: '#7C6A4C', hair: '#2E2219', hairStyle: 'short', beard: 'short', beardColor: '#2E2219', feet: '#5A3E26',   // v5: faint woven clavi (Bar Kokhba-cave tunics)
   face: {eyeGap: 44, eyeScale: 1.0, eyeShape: 'round', nose: 'button', stache: 'thin', brow: 1.05, blush: 0, long: 0.98}} as Look);
 /** the lender ("you"): a well-off townsman — a dyed blue-grey tunic with dark clavi, a striped mantle, a white headcloth.
     Seen ONLY from behind (it is the viewer's own place in the story) */
 export const LENDER: Look = withCleanBeard({skin: '#D6A27A', skinShade: '#B8845C', robe: '#4E6478', robeShade: '#3A4C5C', sleeves: 'normal', sleeveColor: '#4E6478',
-  stripes: '#2A2A30', belt: '#7A5A30', himation: '#B89A62', hairStyle: 'short',
+  stripes: '#2A2A30', belt: '#7A5A30', himation: '#B89A62', tassels: '#ECE4D0', hairStyle: 'short',
   beard: 'trimmed', beardColor: '#3A2A1E', hair: '#2E2219'} as Look);
 /** the king of the parable (Matthew 18:23): a Near-Eastern king — purple robe, gold belt, a gold diadem, a deep red mantle */
 export const KING: Look = withCleanBeard({skin: '#D4A07A', skinShade: '#B6825C', robe: '#5A2A62', robeShade: '#442050', sleeves: 'normal', sleeveColor: '#5A2A62',
@@ -41,14 +41,14 @@ export const KING: Look = withCleanBeard({skin: '#D4A07A', skinShade: '#B6825C',
   beard: 'full', beardColor: '#6A5646', face: {eyeGap: 46, eyeScale: 0.94, eyeShape: 'almond', nose: 'long', stache: 'full', lines: true, brow: 1.1, blush: 0, smile: 0.2, long: 1.04}} as Look);
 /** the servant who owes 10,000 talents: a steward's plain linen tunic and a short dark cloak */
 export const SERVANT: Look = withCleanBeard({skin: '#CC9468', skinShade: '#AC7650', robe: '#D2C4A2', robeShade: '#B4A682', sleeves: 'normal', sleeveColor: '#D2C4A2',
-  belt: '#6B4A2B', himation: '#5A4A3A', hair: '#2A1E16', hairStyle: 'short', beard: 'trimmed', beardColor: '#2A1E16',
+  belt: '#6B4A2B', himation: '#5A4A3A', stripes: '#9A8A68', tassels: '#E6DECA', hair: '#2A1E16', hairStyle: 'short', beard: 'trimmed', beardColor: '#2A1E16',   // v5: clavi + tzitzit (a Jewish steward, Numbers 15:38)
   face: {eyeGap: 43, eyeShape: 'deep', nose: 'hook', stache: 'thin', blush: 0}} as Look);
 
 /* ---------------- light presets ---------------- */
 /** the lender's room: one warm lamp on the table + the bright doorway behind the debtor (rim on his edges) */
 export const LAMP_F: PaintedPreset = {...PAINTED_PRESETS.lamp, keyDir: [-0.55, 0.42, 0.7], keyI: 2.6, fog: ['#3A2A1E', '#2E2018', '#22180F']};
 /** the king's hall: warm lamplight + a high window shaft from the left */
-export const HALL_P: PaintedPreset = {...PAINTED_PRESETS.temple, keyDir: [-0.6, 0.65, 0.4]};
+export const HALL_P: PaintedPreset = {...PAINTED_PRESETS.temple, keyDir: [-0.6, 0.65, 0.4], keyI: 3.2, shadowVal: 0.56};   // v5: a little brighter so the silver reads
 
 /* ---------------- people ---------------- */
 type Who = {
@@ -206,14 +206,14 @@ export const S5: React.FC<ShotProps> = ({t}) => {
 
 /* S7 (14.78 → 16.2): "Jesus told this story." — a courtyard in Capernaum (Matthew 17:24–18:1), Peter listening */
 export const S7: React.FC<ShotProps> = ({t}) => (
-  <YardView t={t} preset={DAY} seed="f7" grade="neutral" bench={false}
-    keys={[{t: W(14.78), pos: [0.0, 1.3, 4.5], target: [0.3, 1.3, -0.6], fov: 44}, {t: W(16.3), pos: [0.12, 1.28, 4.1], target: [0.32, 1.32, -0.6], fov: 43}]}
+  <YardView t={t} preset={DAY} seed="f7" grade="neutral" bench={false} seamless
+    keys={[{t: W(14.78), pos: [0.25, 1.95, 4.9], target: [0.35, 1.2, -0.8], fov: 46}, {t: W(16.3), pos: [0.3, 1.9, 4.6], target: [0.35, 1.22, -0.8], fov: 44.5}]}   // v5: a little above eye level, people staged in depth (John's face shows over the others), all fully in frame
     people={[
-      {id: 'christ', look: CHRIST, holy: true, seed: 61, pos: [-0.3, 0, -0.9], pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, acting: [[-1, 'calm']], turn: 0.35, threeQ: true, aim: [0.5, 0.05]},
-      {id: 'john', look: JOHN_APOSTLE, holy: true, seed: 64, pos: [0.5, 0, -1.9], acting: [[-1, 'curious', 0.6]], turn: -0.5, threeQ: true, aim: [-0.6, 0],
-        hands: {l: [-104, -218], r: [104, -218]}},
-      {id: 'peter', look: PETER_ICON, holy: true, seed: 63, pos: [0.95, 0, 0.15], acting: [[-1, 'curious', 0.55]], turn: -0.5, threeQ: true, aim: [-0.6, -0.05],
-        hands: {l: [-104, -218], r: [104, -218]}},
+      {id: 'christ', look: CHRIST, holy: true, seed: 61, pos: [-0.2, 0, -0.9], pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, acting: [[-1, 'calm']], turn: 0.35, threeQ: true, aim: [0.5, 0.05]},
+      {id: 'john', look: JOHN_APOSTLE, holy: true, seed: 64, pos: [0.45, 0, -2.5], acting: [[-1, 'curious', 0.6]], turn: -0.5, threeQ: true, aim: [-0.6, 0],
+        hands: {l: [-104, -218], r: [104, -218]}, handShape: {l: 'relaxed', r: 'relaxed'}},
+      {id: 'peter', look: PETER_ICON, holy: true, seed: 63, pos: [0.95, 0, 0.3], acting: [[-1, 'curious', 0.55]], turn: -0.5, threeQ: true, aim: [-0.6, -0.05],
+        hands: {l: [-104, -218], r: [104, -218]}, handShape: {l: 'relaxed', r: 'relaxed'}},
     ]}
     overlay={() => <Stamp text="MATTHEW 18" t={t} at={T.story} />} />
 );
@@ -347,6 +347,8 @@ export const S16: React.FC<ShotProps> = ({t}) => {
 /* S17 (37.66 → 41.7): "but Hebrews says he went into death to break its power over us." — light inside the tomb grows;
    on "break" the stone rolls back hard (shake + a 3-frame gold flash) and the light pours out */
 export const S17: React.FC<ShotProps> = ({t}) => {
+  // v5: on "power" a HARD CUT inside the tomb — the bench is empty, the grave cloths lie there (John 20:5–7): death's power broken
+  if (t >= T.power - 0.1) return <TombInside t={t} at={T.power - 0.1} />;
   const glow = 0.15 + 0.5 * ramp(t, T.into, 1.4) + 0.45 * ramp(t, T.break, 0.25);
   const roll = easeOut((t - T.break) / 0.45);
   const flash = clamp(1 - (t - T.break) * 16) * (t >= T.break ? 1 : 0);   // a 2-frame light flash (never a dissolve)
@@ -397,7 +399,7 @@ export const S17: React.FC<ShotProps> = ({t}) => {
 };
 
 /* S18 (41.7 → end): "God did just forgive. The cross is what it costs to forgive." — backlit evening; the empty cross with the
-   debt tablet nailed to it (Colossians 2:14), wax smooth; the camera tilts up from the tablet to the crossbeam against the sky */
+   debt tablet nailed to it (Colossians 2:14) — v5: it still reads DEBT, and on "forgive." one red stroke CANCELS it; the camera tilts up from the tablet to the crossbeam against the sky */
 const CF = feetY('christ');
 const TAB: V3 = [CROSS.christX + 0.0, CF + 0.62, CROSS.z - 0.14 + 0.085];
 export const S18Picture: React.FC<{t: number}> = ({t}) => {
@@ -423,7 +425,7 @@ export const S18Picture: React.FC<{t: number}> = ({t}) => {
         const nail = c(0, 0.095);
         return <>
           <g transform={`translate(${cx} ${cy}) rotate(${ang})`}>
-            <WaxTablet w={w} h={h} id="t18" wiped={1} dim={0.12} />
+            <WaxTablet w={w} h={h} id="t18" dim={0.08} text={['DEBT', 'OURS']} strike={easeOut((t - T.forgive2 + 0.05) / 0.3)} />
           </g>
           {/* the nail: a square iron head with a soft shadow */}
           <rect x={nail.x - w * 0.035} y={nail.y - w * 0.035} width={w * 0.07} height={w * 0.07} fill="#2A2624" stroke={INK} strokeWidth={Math.max(2, w * 0.008)} transform={`rotate(${ang + 8} ${nail.x} ${nail.y})`} />
