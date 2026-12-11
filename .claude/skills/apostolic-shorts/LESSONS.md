@@ -775,3 +775,9 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   `tl.at(phrase, after)` too. New videos: key everything to `T.word`, never to bare seconds, so a re-voice costs nothing.
 - The approved score was time-stretched with the same filter (47.1 → 52.6 s, tempo 0.895) so its swell still sits on the
   same line; the v1 file is kept as music_forgive_v1.mp3 and the new one in afa-sfx-private/music.
+- ⚠ OWNER VERDICT on v3 (same day): the time-stretched voice sounded "way worse, not smooth or clear". NEVER time-stretch a
+  narration (rubberband/atempo smear the consonants and the voice's texture). To slow a v4 voice: pick the slowest of several
+  seeds, add pauses with punctuation, or choose a naturally slower narrator — and send the owner the audio to hear BEFORE
+  rendering. Forgive v4 uses the slowest clean take as generated (169 wpm, 48.3 s). Music may take a ≤ 4 % stretch.
+- RISERS (owner, Forgive v4: "take away … that little rising noise"): Forgive now runs with `twists: []` (no risers);
+  every other sound stays. On the next videos keep risers to 0–1 and ask before adding more.

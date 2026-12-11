@@ -85,7 +85,7 @@ export const ForgiveVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
           pops: [T.wages1, T.clean, T.free, T.onto, T.story, T.talents, T.sixty, T.forgives, T.loss, T.silver4, T.paul, T.give, T.hebrews, T.cross].map(f),
           impacts: [f(0.02), f(T.death1), f(T.break)],
           reveals: [f(T.mountain), f(T.break), f(T.cross)],
-          twists: [f(T.but2), f(T.but3)],
+          twists: [],   // owner v4: no risers ("that little rising noise"); every other sound stays
           gestures: [f(T.hands - 0.1), f(T.forgives - 0.2)],
           ambience: [{from: 0, to: f(T.jesus1), sfx: 'ambient-fire', db: -32}, {from: f(T.jesus1), to: f(T.servant), sfx: 'ambient-wind', db: -34},
             {from: f(T.servant), to: f(T.but2), sfx: 'roomtone', db: -30}, {from: f(T.paul), to: f(FORGIVE_TOTAL), sfx: 'ambient-wind', db: -30}],
