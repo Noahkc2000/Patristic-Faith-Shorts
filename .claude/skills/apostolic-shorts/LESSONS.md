@@ -757,3 +757,6 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   brow shortens. Lesson: the 3D set component (`Stylized3DEnvironment`) re-wraps characters in its OWN style provider, so a
   setting on the video's provider never reached the people in rooms until it was passed through — after adding any style
   option, check a still from INSIDE a 3D set, not only the test sheet. QA comp `EyeTurnTest`; rule in animation-physics 07 §2b.
+- TWO NOSES AT THE FARTHEST TURN (owner, same day): past turn 0.62 the 3/4 head added a pointed nose tip on the cheek outline
+  while the drawn nose stayed inside the face. Fixed in physical mode (`eyeTurn: 'physical'`): the edge is a smooth cheekbone.
+  Lesson: check test sheets at the EXTREMES (the farthest turn), not just the middle values the video uses.

@@ -1742,7 +1742,10 @@ export const Person: React.FC<PersonProps> = ({
     const bx = side * 49;
     return `translate(${bx} 0) scale(${kx} 1) translate(${-bx} 0)`;
   };
-  const tqProfile = smooth((tqA - 0.62) / 0.38);
+  // the old 3/4 drew a nose tip breaking the cheek line past tqA 0.62 WHILE the drawn nose stayed inside the face (two noses,
+  // owner 2026-12-11). On a real head the nose only breaks the silhouette near full profile (> ~60° yaw); our 3/4 tops out
+  // at ~40°, so in physical mode the edge shows the cheekbone only.
+  const tqProfile = physEyes ? 0 : smooth((tqA - 0.62) / 0.38);
 
   if (layer === 'arms') {
     return (
