@@ -25,7 +25,8 @@ for (const p of [...poses].filter((x) => known.includes(x)).sort()) {
   console.log(`   ${p.padEnd(10)} shoulders L ${rep[0].abduction}° / R ${rep[1].abduction}°${rep[0].big ? '  (tagged big gesture)' : ''}`);
   if (p === 'idle' && (rep[0].abduction > 15 || rep[1].abduction > 15)) { ok = false; console.log('   FAIL idle: rest pose must keep upper arms within 5–15° of the body'); }
 }
-const floating = (src.match(/extra=\{/g) ?? []).length;
+// a set's `extra={(cl) => [ … ]}` (extra CHARACTERS for a 3D view) is not the rig's legacy hand-prop `extra`
+const floating = (src.match(/extra=\{(?!\s*\(\w+\)\s*=>\s*\[)/g) ?? []).length;
 console.log(`   props drawn with the old free-floating 'extra' instead of being held in a hand: ${floating}`);
 if (floating) ok = false;
 console.log(ok ? 'POSE QA: PASS' : 'POSE QA: FAIL');
