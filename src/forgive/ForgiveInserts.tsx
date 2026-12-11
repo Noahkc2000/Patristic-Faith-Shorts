@@ -10,7 +10,7 @@ import {PovHand} from '../war/WarScenes';
 import {FocusVignette} from '../engine/ViewerFocus';
 import {SceneWrapper} from '../engine/SceneWrapper';
 import {Label, Stamp, clamp, ramp, lerp, punchAt, smooth, easeOut, INK} from '../joseph/JosephScenes';
-import {ShotProps, T} from './forgiveTimes';
+import {ShotProps, T, W} from './forgiveTimes';
 
 const SERIF = "'EB Garamond', 'Times New Roman', serif";
 export const SKIN = {skin: '#D8A47C', shade: '#B8845C', sleeve: '#8A6E4E', sleeveShade: '#6C5436'};
@@ -127,7 +127,7 @@ export const I4: React.FC<ShotProps> = ({t}) => {
   const TX = 540, TY = 900, TW = 780, TH = 540;
   const ix = TX - TW / 2 + TW * 0.075, iw = TW * 0.85;
   const sx = ix + iw * ws, sy = TY + Math.sin(ws * Math.PI * 3) * 26;       // the stroke rides up and down a little (a real hand)
-  const cam = {x: 540, y: lerp(930, 900, ramp(t, 6.9, 1.6)), z: lerp(1.0, 1.06, ramp(t, 6.9, 1.6)), r: -1.5};
+  const cam = {x: 540, y: lerp(930, 900, ramp(t, W(6.9), 1.6)), z: lerp(1.0, 1.06, ramp(t, W(6.9), 1.6)), r: -1.5};
   return (
     <AbsoluteFill>
       <Wrap2 t={t} seed="f4">

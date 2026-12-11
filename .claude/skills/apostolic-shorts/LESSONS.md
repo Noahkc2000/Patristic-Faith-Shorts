@@ -760,3 +760,18 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - TWO NOSES AT THE FARTHEST TURN (owner, same day): past turn 0.62 the 3/4 head added a pointed nose tip on the cheek outline
   while the drawn nose stayed inside the face. Fixed in physical mode (`eyeTurn: 'physical'`): the edge is a smooth cheekbone.
   Lesson: check test sheets at the EXTREMES (the farthest turn), not just the middle values the video uses.
+
+### Forgive v2 → v3 VOICE (owner 2026-12-11: "fix all the voice issues … render an audio that is slower")
+- On **eleven_v4 the `voice_settings.speed` value is IGNORED** (same seed at speed 0.75 / 0.86 / 0.9 gave byte-for-byte the
+  same length). The only levers are the seed (takes differ by ~1 s), punctuation, and a gentle pitch-safe time-stretch
+  afterwards (ffmpeg `rubberband=tempo=…:pitchq=quality:formant=preserved:transients=smooth`; keep it ≥ 0.85).
+- Recipe used: 6 takes in the owner's PVC (seeds 11/22/33/44) → STT every take, check all 135 words and letters/s per
+  sentence → the slowest clean take (49.2 s) → stretch the hook 0.87 (it was a 17 letters/s burst) and the rest 0.95 →
+  polish chain → `tighten_vo.py --max 0.44 --keep tablet take` (keeps the two "…" pauses). Result 179 → 160 wpm, 45.6 → 50.9 s,
+  every sentence 9–15 letters/s, qa_pacing all PASS.
+- RE-TIMING A FINISHED VIDEO TO A NEW VOICE: scenes had ~20 camera keys written in the OLD voice's seconds. Instead of
+  hand-editing, `W(old)` in forgiveTimes.ts maps any v1 second to the same moment in the new voice (word start → word start,
+  needs the same word list; the v1 words are kept in src/data/forgive_words_v1.json). Rescale the `after` hints in
+  `tl.at(phrase, after)` too. New videos: key everything to `T.word`, never to bare seconds, so a re-voice costs nothing.
+- The approved score was time-stretched with the same filter (47.1 → 52.6 s, tempo 0.895) so its swell still sits on the
+  same line; the v1 file is kept as music_forgive_v1.mp3 and the new one in afa-sfx-private/music.

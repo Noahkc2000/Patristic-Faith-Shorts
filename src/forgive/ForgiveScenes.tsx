@@ -23,7 +23,7 @@ import {GolView, GLOOM, EVENING, DAWN} from '../moment/MomentScenes';
 import {CROSS, TOMBS, TOMB_Z, DOOR_Z, feetY, golgothaH} from '../moment/MomentSets';
 import {CountingRoom, HALL, ROOM, ThroneHall} from './ForgiveSets';
 import {PovTablet, WaxTablet} from './ForgiveInserts';
-import {ShotProps, T} from './forgiveTimes';
+import {ShotProps, T, W} from './forgiveTimes';
 
 /* ---------------- looks ---------------- */
 /** the debtor: a poor working man — undyed, mended wool tunic, rope belt, short hair, a short beard, no mantle */
@@ -151,7 +151,7 @@ export const S1Picture: React.FC<{t: number}> = ({t}) => {
   const open = ramp(t, 0.95, 0.3);                                          // frame 30: his empty hands open toward you
   return (
     <RoomView t={t} preset={LAMP_F} seed="f1" bg="#1A120C" grade="trial" particles="dust"
-      keys={[fr(0, DH, 2.3, 600, -22, -4, 34), fr(2.3, DH, 2.1, 600, -20, -4, 34)]}
+      keys={[fr(0, DH, 2.3, 600, -22, -4, 34), fr(W(2.3), DH, 2.1, 600, -20, -4, 34)]}
       punch={punchAt(t, 0, 0.06) * (1 + 0.04 * ramp(t, 1.0, 0.3))}
       set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE, flare: 0.25 * ramp(t, 1.0, 0.25)}}
       people={[debtor(t, {acting: [[-1, 'plea', 0.85]], aim: [0.02, 0.02], turn: -0.12, threeQ: true, pitch: -0.02,
@@ -164,7 +164,7 @@ export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
 /* S2 (2.17 → 5.52): OTS from behind YOU — your shoulder fills the lower left; your silver on the table; he waits */
 export const S2: React.FC<ShotProps> = ({t}) => (
   <RoomView t={t} preset={LAMP_F} seed="f2" bg="#1A120C" grade="trial"
-    keys={[{t: 2.17, pos: [-1.75, 1.8, 2.6], target: [-0.2, 0.85, -1.0], fov: 50}, {t: 5.6, pos: [-1.6, 1.75, 2.35], target: [-0.15, 0.9, -1.0], fov: 48}]}
+    keys={[{t: W(2.17), pos: [-1.75, 1.8, 2.6], target: [-0.2, 0.85, -1.0], fov: 50}, {t: W(5.6), pos: [-1.6, 1.75, 2.35], target: [-0.15, 0.9, -1.0], fov: 48}]}
     set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE}}
     people={[debtor(t, {acting: [[-1, 'plea', 0.7], [T.wages1, 'concern', 0.8]], aim: [-0.35, 0.05], turn: -0.4, threeQ: true, hands: PLEAD, handShape: {l: 'palmUp', r: 'palmUp'}})]}
     overlay={() => <>
@@ -179,7 +179,7 @@ export const S3: React.FC<ShotProps> = ({t}) => {
   const up = smooth((t - (T.hands - 0.25)) / 0.5);                   // eased in AND out (an ease-out start snapped in 1 frame)
   return (
     <RoomView t={t} preset={LAMP_F} seed="f3" bg="#1A120C" grade="trial"
-      keys={[fr(5.52, DH, 2.0, 620, -34, -6, 34), fr(6.9, DH, 1.85, 620, -30, -6, 34)]}
+      keys={[fr(W(5.52), DH, 2.0, 620, -34, -6, 34), fr(W(6.9), DH, 1.85, 620, -30, -6, 34)]}
       set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE}}
       people={[debtor(t, {acting: [[-1, 'concern', 0.8], [T.empty, 'plea', 0.9]], aim: [-0.4, 0.15], turn: -0.45, threeQ: true, pitch: 0.05,
         hands: mixH(REST, OPEN, up), handShape: {l: up > 0.35 ? 'palmUp' : 'relaxed', r: up > 0.35 ? 'palmUp' : 'relaxed'}})]} />
@@ -188,11 +188,11 @@ export const S3: React.FC<ShotProps> = ({t}) => {
 
 /* S5 (8.58 → 9.92): "He walks out free," — he goes out through the door into the sunlit street (seen from behind) */
 export const S5: React.FC<ShotProps> = ({t}) => {
-  const k = smooth((t - 8.5) / 1.5);
+  const k = smooth((t - W(8.5)) / (W(10.0) - W(8.5)));
   const pos: V3 = [lerp(D[0], 1.5, k), 0, lerp(D[2], -2.72, k)];
   return (
     <RoomView t={t} preset={LAMP_F} seed="f5" bg="#1A120C" grade="neutral"
-      keys={[{t: 8.58, pos: [-1.7, 1.75, 2.3], target: [1.0, 1.15, -2.3], fov: 40}, {t: 10.0, pos: [-1.5, 1.7, 2.05], target: [1.15, 1.2, -2.4], fov: 38}]}
+      keys={[{t: W(8.58), pos: [-1.7, 1.75, 2.3], target: [1.0, 1.15, -2.3], fov: 40}, {t: W(10.0), pos: [-1.5, 1.7, 2.05], target: [1.15, 1.2, -2.4], fov: 38}]}
       set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE}} under={(cam) => <StreetBeyond cam={cam} />}
       people={[debtor(t, {pos, back: true, walking: true, walkSpeed: 1.2, acting: [[-1, 'relief']], hands: REST})]}
       overlay={(cam) => <>
@@ -205,7 +205,7 @@ export const S5: React.FC<ShotProps> = ({t}) => {
 /* S7 (14.78 → 16.2): "Jesus told this story." — a courtyard in Capernaum (Matthew 17:24–18:1), Peter listening */
 export const S7: React.FC<ShotProps> = ({t}) => (
   <YardView t={t} preset={DAY} seed="f7" grade="neutral" bench={false}
-    keys={[{t: 14.78, pos: [0.0, 1.3, 4.5], target: [0.3, 1.3, -0.6], fov: 44}, {t: 16.3, pos: [0.12, 1.28, 4.1], target: [0.32, 1.32, -0.6], fov: 43}]}
+    keys={[{t: W(14.78), pos: [0.0, 1.3, 4.5], target: [0.3, 1.3, -0.6], fov: 44}, {t: W(16.3), pos: [0.12, 1.28, 4.1], target: [0.32, 1.32, -0.6], fov: 43}]}
     people={[
       {id: 'christ', look: CHRIST, holy: true, seed: 61, pos: [-0.3, 0, -0.9], pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, acting: [[-1, 'calm']], turn: 0.35, threeQ: true, aim: [0.5, 0.05]},
       {id: 'john', look: JOHN_APOSTLE, holy: true, seed: 64, pos: [0.5, 0, -1.9], acting: [[-1, 'curious', 0.6]], turn: -0.5, threeQ: true, aim: [-0.6, 0],
@@ -226,7 +226,7 @@ const servant = (t: number, extra: Partial<Who> = {}): Who => ({id: 'servant', l
 /* S8 (16.2 → 19.12): "A servant owes a king 10,000 talents," — LOW, from behind the kneeling servant up to the king */
 export const S8: React.FC<ShotProps> = ({t}) => (
   <RoomView t={t} preset={HALL_P} seed="f8" bg="#2A1E14" grade="covenant"
-    keys={[{t: 16.2, pos: [1.25, 0.75, 1.3], target: [0.0, 1.55, -4.2], fov: 42}, {t: 19.2, pos: [1.05, 0.7, 0.9], target: [0.0, 1.65, -4.2], fov: 40}]}
+    keys={[{t: W(16.2), pos: [1.25, 0.75, 1.3], target: [0.0, 1.55, -4.2], fov: 42}, {t: W(19.2), pos: [1.05, 0.7, 0.9], target: [0.0, 1.65, -4.2], fov: 40}]}
     set={<ThroneHall t={t} heap={1} />}
     people={[king(t, {acting: [[-1, 'solemn'], [T.talents, 'stern', 0.6]], aim: [0.05, 0.35], pitch: 0.3}),
       servant(t, {back: true})]}
@@ -238,7 +238,7 @@ export const S8: React.FC<ShotProps> = ({t}) => (
 /* S9 (19.12 → 20.58): "a mountain of silver," — CRANE up the heap beside the dais */
 export const S9: React.FC<ShotProps> = ({t}) => (
   <RoomView t={t} preset={HALL_P} seed="f9" bg="#2A1E14" grade="covenant"
-    keys={[{t: 19.12, pos: [0.6, 0.45, 0.4], target: [2.2, 0.7, -3.2], fov: 44}, {t: 20.7, pos: [0.4, 2.9, 0.9], target: [2.25, 1.5, -3.3], fov: 44}]}
+    keys={[{t: W(19.12), pos: [0.6, 0.45, 0.4], target: [2.2, 0.7, -3.2], fov: 44}, {t: W(20.7), pos: [0.4, 2.9, 0.9], target: [2.25, 1.5, -3.3], fov: 44}]}
     set={<ThroneHall t={t} heap={1} />}
     people={[king(t, {aim: [0.4, 0.3]}), servant(t, {back: true})]}
     overlay={() => <>
@@ -257,7 +257,7 @@ export const S9: React.FC<ShotProps> = ({t}) => (
 const HEAP_GLINTS: [number, number, number][] = [[430, 820, 0.1], [610, 960, 0.5], [520, 1120, 0.8], [700, 760, 0.3], [380, 1040, 0.65], [760, 1010, 0.9], [560, 880, 0.2], [650, 1180, 0.45]];
 
 /* S10 (20.58 → 22.84): "60 million days of wages." — WIDE high: the heap dwarfs the man on his knees; the count runs up */
-const WIDE_HALL: Cam3Key[] = [{t: 20.58, pos: [-2.6, 2.9, 4.4], target: [1.4, 1.0, -3.2], fov: 46}, {t: 22.9, pos: [-2.35, 2.8, 4.0], target: [1.4, 1.05, -3.2], fov: 45}];
+const WIDE_HALL: Cam3Key[] = [{t: W(20.58), pos: [-2.6, 2.9, 4.4], target: [1.4, 1.0, -3.2], fov: 46}, {t: W(22.9), pos: [-2.35, 2.8, 4.0], target: [1.4, 1.05, -3.2], fov: 45}];
 export const S10: React.FC<ShotProps> = ({t}) => {
   const n = Math.round(60000000 * easeOut((t - T.sixty) / (T.wages2 - T.sixty + 0.2)) / 10000) * 10000;
   return (
@@ -276,7 +276,7 @@ export const S11: React.FC<ShotProps> = ({t}) => {
   const give = easeOut((t - (T.forgives - 0.2)) / 0.45);
   return (
     <RoomView t={t} preset={HALL_P} seed="f11" bg="#2A1E14" grade="revelation"
-      keys={[fr(22.84, KH, 2.05, 640, 24, -16, 34), fr(24.4, KH, 1.85, 640, 20, -15, 34)]}
+      keys={[fr(W(22.84), KH, 2.05, 640, 24, -16, 34), fr(W(24.4), KH, 1.85, 640, 20, -15, 34)]}
       set={<ThroneHall t={t} heap={1} />}
       people={[king(t, {acting: [[-1, 'solemn'], [T.forgives - 0.15, 'gentle', 0.9]], aim: [0.25, 0.55], pitch: 0.35, turn: 0.15, threeQ: true,
         hands: {l: REST.l, r: [lerp(104, 168, give), lerp(-218, -262, give)]}, handShape: {l: 'relaxed', r: give > 0.4 ? 'palmUp' : 'relaxed'}})]}
@@ -287,7 +287,7 @@ export const S11: React.FC<ShotProps> = ({t}) => {
 /* S12 (24.28 → 26.36): "and takes the whole loss himself." — the SAME wide as S10: the heap is gone; he stands alone */
 export const S12: React.FC<ShotProps> = ({t}) => (
   <RoomView t={t} preset={HALL_P} seed="f12" bg="#2A1E14" grade="covenant"
-    keys={[{...WIDE_HALL[1], t: 24.28}, {t: 26.5, pos: [-2.15, 2.7, 3.7], target: [1.35, 1.1, -3.2], fov: 44}]}
+    keys={[{...WIDE_HALL[1], t: W(24.28)}, {t: W(26.5), pos: [-2.15, 2.7, 3.7], target: [1.35, 1.1, -3.2], fov: 44}]}
     set={<ThroneHall t={t} heap={0} />}
     people={[king(t, {pos: [1.0, HALL.daisH, HALL.dais[2] + 0.3], acting: [[-1, 'solemn', 0.8]], aim: [0.6, 0.45], turn: 0.45, threeQ: true, pitch: 0.2})]}
     overlay={() => <Label x={540} y={300} text="HE TAKES THE LOSS" size={56} color="#FFE08A" t={t} at={T.loss} />} />
@@ -305,9 +305,9 @@ const DOOR: V3 = [T0.x, TF + 0.55, DOOR_Z];
 /* S14 (28.08 → 31.12): "Paul says sin pays one wage, death." — the gloom; a sealed rock tomb; push into the dark doorway */
 export const S14: React.FC<ShotProps> = ({t}) => (
   <GolView t={t} preset={GLOOM} seed="f14" grade="grief" thief={null} christ={null} other={null} roll={[0, 0, 0, 0, 0]}
-    keys={[{t: 28.08, pos: [T0.x + 2.2, TF + 1.5, TOMB_Z + 6.2], target: [T0.x - 0.2, TF + 0.9, DOOR_Z], fov: 40},
+    keys={[{t: W(28.08), pos: [T0.x + 2.2, TF + 1.5, TOMB_Z + 6.2], target: [T0.x - 0.2, TF + 0.9, DOOR_Z], fov: 40},
       {t: T.death1, pos: [T0.x + 1.1, TF + 1.15, TOMB_Z + 3.6], target: [T0.x - 0.3, TF + 0.75, DOOR_Z], fov: 38},
-      {t: 31.2, pos: [T0.x + 0.95, TF + 1.1, TOMB_Z + 3.3], target: [T0.x - 0.3, TF + 0.74, DOOR_Z], fov: 37}]}
+      {t: W(31.2), pos: [T0.x + 0.95, TF + 1.1, TOMB_Z + 3.3], target: [T0.x - 0.3, TF + 0.74, DOOR_Z], fov: 37}]}
     punch={punchAt(t, T.death1, 0.09)}
     overlay={() => <>
       <Stamp text="ROMANS 6:23" t={t} at={T.paul} />
@@ -319,16 +319,16 @@ export const S14: React.FC<ShotProps> = ({t}) => (
 export const S15: React.FC<ShotProps> = ({t}) => (
   <GolView t={t} preset={EVENING} seed="f15" under={() => <EveningFill />} grade="grief" thief={null} christ={null} other={null} roll={[0, 0, 0, 0, 0]}
     sun={{x: 300, y: 640, o: 0.9}}
-    keys={[{t: 31.12, pos: [1.2, golgothaH(1.2, 10.8) + 0.95, 10.8], target: [0, 1.8, 0], fov: 55}, {t: 34.4, pos: [0.9, golgothaH(0.9, 9.8) + 0.9, 9.8], target: [0, 1.9, 0], fov: 53}]}
+    keys={[{t: W(31.12), pos: [1.2, golgothaH(1.2, 10.8) + 0.95, 10.8], target: [0, 1.8, 0], fov: 55}, {t: W(34.4), pos: [0.9, golgothaH(0.9, 9.8) + 0.9, 9.8], target: [0, 1.9, 0], fov: 53}]}
     punch={punchAt(t, T.take, 0.06)} />
 );
 
 /* S16 (34.34 → 37.66): "Jesus said he came to give his life as a ransom for many," — He walks the road toward the city */
 export const S16: React.FC<ShotProps> = ({t}) => {
-  const k = (t - 34.34) / 3.4;
+  const k = (t - W(34.34)) / (W(37.74) - W(34.34));
   const x = lerp(-3.2, -0.7, k), z = 4.3;
-  const keys: Cam3Key[] = [{t: 34.34, pos: [-2.85, golgothaH(-2.85, 10.4) + 0.8, 10.4], target: [-2.7, 1.4, 3.8], fov: 40},
-    {t: 37.7, pos: [-0.35, golgothaH(-0.35, 10.2) + 0.75, 10.2], target: [-0.2, 1.45, 3.8], fov: 38}];
+  const keys: Cam3Key[] = [{t: W(34.34), pos: [-2.85, golgothaH(-2.85, 10.4) + 0.8, 10.4], target: [-2.7, 1.4, 3.8], fov: 40},
+    {t: W(37.7), pos: [-0.35, golgothaH(-0.35, 10.2) + 0.75, 10.2], target: [-0.2, 1.45, 3.8], fov: 38}];
   return (
     <GolView t={t} preset={EVENING} seed="f16" under={() => <EveningFill />} grade="covenant" thief={null} christ={null} other={null} roll={[0, 0, 0, 0, 0]}
       sun={{x: 860, y: 620, o: 0.7}} keys={keys}
@@ -349,11 +349,11 @@ export const S17: React.FC<ShotProps> = ({t}) => {
   return (
     <GolView t={t} preset={DAWN} seed="f17" grade="revelation" thief={null} christ={null} other={null}
       roll={[roll, 0, 0, 0, 0]} glow={[glow, 0, 0, 0, 0]}
-      keys={[{t: 37.66, pos: [T0.x + 2.2, TF + 1.5, TOMB_Z + 6.4], target: [T0.x - 0.2, TF + 0.95, DOOR_Z], fov: 42},
+      keys={[{t: W(37.66), pos: [T0.x + 2.2, TF + 1.5, TOMB_Z + 6.4], target: [T0.x - 0.2, TF + 0.95, DOOR_Z], fov: 42},
         {t: T.into - 0.17, pos: [T0.x + 1.95, TF + 1.45, TOMB_Z + 5.9], target: [T0.x - 0.2, TF + 0.95, DOOR_Z], fov: 42},
         // hard reframe on "into death": lower and closer, the sealed doorway big in frame
         {t: T.into - 0.16, pos: [T0.x + 1.1, TF + 0.85, TOMB_Z + 4.3], target: [T0.x - 0.3, TF + 0.85, DOOR_Z], fov: 40},
-        {t: 41.8, pos: [T0.x + 0.9, TF + 0.8, TOMB_Z + 3.8], target: [T0.x - 0.3, TF + 0.85, DOOR_Z], fov: 39}]}
+        {t: W(41.8), pos: [T0.x + 0.9, TF + 0.8, TOMB_Z + 3.8], target: [T0.x - 0.3, TF + 0.85, DOOR_Z], fov: 39}]}
       shake={shakeAt(t, T.break, 6)} punch={punchAt(t, T.break, 0.08)}
       overlay={(cam) => {
         const d = project(cam, DOOR);
@@ -400,11 +400,11 @@ export const S18Picture: React.FC<{t: number}> = ({t}) => {
   const CUT = T.cross - 0.16;                                   // hard cut on "The cross…"
   const tilt = t >= CUT ? 1 : 0;
   const keys: Cam3Key[] = [
-    {t: 41.7, pos: [1.25, CF + 0.55, 2.1], target: [TAB[0], TAB[1] + 0.05, TAB[2]], fov: 34},
+    {t: W(41.7), pos: [1.25, CF + 0.55, 2.1], target: [TAB[0], TAB[1] + 0.05, TAB[2]], fov: 34},
     {t: CUT - 0.001, pos: [1.1, CF + 0.55, 1.85], target: [TAB[0], TAB[1] + 0.05, TAB[2]], fov: 33},
     // the low wide: the whole cross against the evening sky, the tablet nailed low on the upright; push in on "costs"
     {t: CUT, pos: [2.0, CF + 0.2, 3.8], target: [0, CF + 1.35, -0.1], fov: 40},
-    {t: 45.9, pos: [1.7, CF + 0.25, 3.2], target: [0, CF + 1.3, -0.1], fov: 39},
+    {t: W(45.9), pos: [1.7, CF + 0.25, 3.2], target: [0, CF + 1.3, -0.1], fov: 39},
   ];
   return (
     <GolView t={t} preset={EVENING} seed="f18" under={() => <EveningFill />} grade="revelation" thief={null} christ={null} other={null} roll={[0, 0, 0, 0, 0]}
