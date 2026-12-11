@@ -703,3 +703,23 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 ### Joseph thumbnail (2026-12-10)
 - `src/joseph/JosephThumb.tsx` ("ONLY ONE / WORD."): the title says he never speaks, the thumbnail adds the paradox the video pays off (the one word = the name Jesus). Joseph close and lamp-lit, eyes to the viewer, holding the sleeping Child (cradle hold, no X of arms); Mary in shadow behind = the Holy Family at a glance; bench + plane = the carpenter.
 - Caught on the way: at thumbnail size the rig's forehead `lines` draw over a low short-hair hairline (use `lines: false` there); the `full` moustache over a neutral mouth reads grumpy in a close-up (`stache: 'thin'` + `smile` 0.35 for a calm face); a hand resting on a bundle must be separate outlined fingers (an outline-then-fill hand merges into a sausage/mitten); a plane's shaving curl reads as the digit "9" — leave it off in stills; vary shavings (size/turn) so they never read as a pattern; key word ≤ 240 px so "WORD." doesn't touch the edge.
+
+### Forgive v1 (2026-12-11) — caught and fixed on the way (owner's own PVC voice, first Christian video in it)
+- PLEADING HANDS READ AS HANDS ON HIPS: hand targets at the belt line and wide (±96, −268) look arrogant. A humble plea =
+  palms-up hands close together in front of the waist (l [−50, −272] / r [50, −272], `palmUp`); "empty hands" = palms up and
+  out at chest height (±118, −292). Check the silhouette at phone size, not just the joint angles.
+- ZEBRA STRIPES ON WALLS: ceiling beams casting shadows from a low warm key laid hard diagonal stripes over every wall —
+  beams get `shadow={false}` (or the key goes higher). Any repeated thin piece near the light: check its shadow.
+- A SILVER HEAP READ AS A GREY ROCK, then as a BLACK heap: a mound of Boulder shapes is a rock; a heap is many coins
+  (instanced coin meshes over a displaced mound). And MeshStandardMaterial with high metalness renders near-black in our sets
+  (no environment map to reflect) — use metalness ≤ 0.15, light colour, a small emissive lift.
+- A DOORWAY THAT DOESN'T READ AS OUTSIDE: boxes behind an opening look like more room. Paint the daylight street (sky, sunlit
+  wall, lane) in the 2D layer BEHIND the transparent 3D canvas (`RoomView under`), and lay a warm spill on the floor inside.
+- A LOW CAMERA LOOKING UP SEES BELOW THE PAINTED SKY'S HORIZON → a black notch between buildings. Continue the sky colour
+  down to the ground under the 3D set (`under={() => <EveningFill/>}`).
+- FOLLOWING A WALKING FIGURE: key the camera to his path with lead room in the direction he walks (target ≈ his x + 0.45 m);
+  a static target let Christ slide off the left edge and fill the frame.
+- A TWO-TABLET "THE DEBT MOVES" INSERT needs both objects side by side and LABELLED (HIS / YOURS), the writing visibly lifting
+  off one and carving into the other; a POV hand in the middle only cluttered it.
+- SCORE CHOICE: of two ElevenLabs variants, take the one whose level stays up through the payoff; a variant that fades to
+  −74 dB over the last 6 s sounds like an ending (hidden-ending rule) and leaves the payoff bare.

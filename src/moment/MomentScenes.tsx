@@ -140,13 +140,13 @@ const GlowBehind: React.FC<{x: number; y: number; s: number; o?: number; id: str
 
 /* ---------------- presets (colour keys) ---------------- */
 /** the darkened hour (Mark 15:33): a brown-grey gloom, the sun a dull disc */
-const GLOOM: PaintedPreset = {...PAINTED_PRESETS.storm, keyColor: '#D8C8B0', keyI: 1.9, keyDir: [0.45, 0.62, 0.55],
+export const GLOOM: PaintedPreset = {...PAINTED_PRESETS.storm, keyColor: '#D8C8B0', keyI: 1.9, keyDir: [0.45, 0.62, 0.55],
   fog: ['#5E544C', '#6E6258', '#8A7C68'], fogNear: 8, fogFar: 78, bg: '#6E6258', hemiSky: '#7A7068', hemiGround: '#3A3028',
   litTint: [0.98, 0.94, 0.88], shadowTint: [0.74, 0.76, 0.86], termAmt: 0.18, termTint: [1.2, 0.95, 0.8], rim: 0.15};
 /** the ninth hour after: low red-gold light breaking under the cloud */
-const EVENING: PaintedPreset = {...PAINTED_PRESETS.golden, keyColor: '#F09A62', keyI: 2.2, keyDir: [-0.8, 0.22, 0.4],
+export const EVENING: PaintedPreset = {...PAINTED_PRESETS.golden, keyColor: '#F09A62', keyI: 2.2, keyDir: [-0.8, 0.22, 0.4],
   fog: ['#6A4A40', '#8A5E4C', '#B87A58'], fogNear: 6, fogFar: 44, bg: '#8A5E4C', sky: 'sunset', litTint: [1.05, 0.88, 0.74], rim: 0.6};
-const DAWN: PaintedPreset = {...PAINTED_PRESETS.dawn, keyDir: [-0.7, 0.3, 0.5], fog: ['#8E7680', '#B8887A', '#E2A27A'], fogNear: 9, fogFar: 48,
+export const DAWN: PaintedPreset = {...PAINTED_PRESETS.dawn, keyDir: [-0.7, 0.3, 0.5], fog: ['#8E7680', '#B8887A', '#E2A27A'], fogNear: 9, fogFar: 48,
   heightFog: {amt: 0.18, y0: -0.5, y1: 2.0, color: '#D8A898'}, bg: '#B8887A', shadowVal: 0.42};
 const EDEN: PaintedPreset = {...PAINTED_PRESETS.grove, keyColor: '#FFE8B8', keyI: 3.0, keyDir: [-0.2, 0.7, -0.6],
   fog: ['#D8DCA8', '#EAEAC8', '#FFF6DA'], fogNear: 14, fogFar: 150, bg: '#F4EED0', gobo: 0.35, rim: 0.5};
@@ -187,6 +187,8 @@ type GolOpts = {
   overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   under?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   punch?: number; shake?: [number, number];
+  /** opt-in (forgive video, 2026-12-11): extra people on the set (e.g. Christ walking the road); default none = unchanged */
+  extra?: (light: {color: string; angle: number; strength: number}) => Char3[];
   /** screen y of the far horizon band in the darkening sky (v3) */
   horizon?: number;
   /** opt-in (assessment 2026-12-09): NatureKit v2 tomb garden */
@@ -243,6 +245,7 @@ export const GolView: React.FC<GolOpts> = (o) => {
       </g>
     )});
   }
+  if (o.extra) chars.push(...o.extra(cl));
   const [sx, sy] = o.shake ?? [0, 0];
   return (
     <Wrap t={t} seed={o.seed} grade={o.grade ?? 'trial'} light={cl} particles={o.preset === GLOOM ? null : 'dust'}>

@@ -568,9 +568,9 @@ export const S11: React.FC<ShotProps> = ({t, T}) => {
    One joined silhouette per arm: forearm → wrist → palm → fingers → thumb are all outlined in ONE ink pass and filled in a
    second pass, so there is never a gap or an inner line between the arm and the hand. Sleeves are pushed up (bunched band).
    Hand-local frame: wrist at the origin, fingers toward -y; the right hand is drawn, the left is its mirror. */
-type PovArm = {entry: P2; wrist: P2; twist?: number};
+export type PovArm = {entry: P2; wrist: P2; twist?: number};
 const POV_OUT = 7;
-const PovHand: React.FC<{arm: PovArm; side: 1 | -1; palm: 'up' | 'down'; s: number; skin: string; shade: string; sleeve: string; sleeveShade: string; curl?: number}> = ({arm, side, palm, s, skin, shade, sleeve, sleeveShade, curl = 0}) => {
+export const PovHand: React.FC<{arm: PovArm; side: 1 | -1; palm: 'up' | 'down'; s: number; skin: string; shade: string; sleeve: string; sleeveShade: string; curl?: number}> = ({arm, side, palm, s, skin, shade, sleeve, sleeveShade, curl = 0}) => {
   const [ex, ey] = arm.entry, [wx, wy] = arm.wrist;
   const dx = wx - ex, dy = wy - ey, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux;
   const ang = (Math.atan2(dy, dx) * 180) / Math.PI + 90 + (arm.twist ?? 0) * side;

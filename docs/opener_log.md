@@ -22,3 +22,4 @@ War 63 ✘ · Trinity 156 (washed) ✘ · Moment 55 ✘ · Joseph 73 ✘ (eyes c
 | 2026-12-08 | Trinity | split-contradiction | Christ rising from the Jordan, sky splits | – | – |
 | 2026-12-09 | Moment | overheard-line | CU dying criminal turning to Jesus ("Jesus, remember me.") | wind + low hit | – |
 | 2026-12-10 | Joseph (never speaks) | cold-open | ECU Joseph's eyes snap open in the night, lamp flares ("The man who raised Jesus never speaks.") | breath + lamp flare | – |
+| 2026-12-11 | Forgive (couldn't God just forgive?) | direct-you | POV: your hand holds his debt tablet, the debtor in front of you, eyes on you, empty palms up ("Couldn't God just forgive us? Try it yourself.") | low hit + lamp | – |
