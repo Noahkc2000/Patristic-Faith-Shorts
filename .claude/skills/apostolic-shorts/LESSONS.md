@@ -751,3 +751,9 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - EXPRESSIONS: a LISTENER to the first line of a parable is attentive (`curious`, closed mouth), never an open-mouthed `awe` O.
   With the moustache no longer hiding the mouth, every face is now readable — check every mouth at full size for an accidental
   "talking" look on narration lines.
+- EYES ON HEAD TURNS (owner, same review: "make the characters eyes sizes look realistic when a character rotates their head"):
+  the rig squeezed the NEAR eye on a turn — backwards. Now opt-in `eyeTurn: 'physical'` on the video's CharacterStyleContext:
+  each eye's width = cos(turn ± 30°) — the far eye (on the side the nose points to) narrows, the near eye stays full, the far
+  brow shortens. Lesson: the 3D set component (`Stylized3DEnvironment`) re-wraps characters in its OWN style provider, so a
+  setting on the video's provider never reached the people in rooms until it was passed through — after adding any style
+  option, check a still from INSIDE a 3D set, not only the test sheet. QA comp `EyeTurnTest`; rule in animation-physics 07 §2b.

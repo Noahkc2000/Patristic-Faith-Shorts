@@ -61,6 +61,26 @@ past the mouth corners — at phone size that shape WAS the mouth (a frowning "W
 QA sheet: composition `FaceHairTest` (`{clean: false}` = before, `{clean: true}` = after): every bearded look at neutral, smile,
 talking and 3/4 both ways. Check faces at full size AND at phone size.
 
+## 2b. Eye sizes when the head turns (owner 2026-12-11: "make the characters' eye sizes look realistic when a character
+rotates their head")
+The physics: a head is round and each eye sits about 30° to the side of the nose. Turn the head by θ and each eye is seen at
+cos(θ ± 30°) of its width:
+| head turn | near eye | far eye (the side the nose points to) |
+|---|---|---|
+| 0° (front) | 100 % | 100 % |
+| 15° (slight) | ~105 % | ~82 % |
+| 25° | ~106 % | ~66 % |
+| 40° (full 3/4) | ~106 % (capped) | ~40 % — a narrow sliver beside the nose bridge |
+- The FAR eye is the one in the direction the face points (face pointing screen-right → the screen-right eye is far). It narrows
+  hard and is a touch smaller (farther away); the near eye stays about full width. Eye HEIGHT never foreshortens with a side turn.
+- The far brow shortens the same way.
+- The OLD rig shrank the NEAR eye (backwards) — every old 3/4 face reads slightly "wrong-eyed".
+- CODE (opt-in, defaults unchanged): `CharacterStyleContext` `eyeTurn: 'physical'` on the video's provider (Forgive is the
+  first). `Stylized3DEnvironment` and `OtsShoulder` pass it through to the people in 3D sets. Works for both `turnMode`s
+  (3/4 = 40° at turn 1, slide = 25°). QA sheet: composition `EyeTurnTest` (`{physical: false|true, slide}`): five heads at
+  turns −0.8 … 0.8, before vs after.
+- Check: at every turned face, the narrow eye is on the side the nose points to; the far eye never touches the silhouette edge.
+
 ## 3. Hair for the period (checked 2026-12-11)
 - 1st-century Jewish men: short to medium hair (the one surviving male hair sample from a 1st-century Jerusalem tomb is about
   3–4 in.), beards common; long hair on men was unusual outside a vow (e.g. the Nazirite vow). Roman men of the 1st century were
@@ -81,4 +101,5 @@ talking and 3/4 both ways. Check faces at full size AND at phone size.
 ## 5. Before every render (add to the 06 checklist pass)
 ☐ `qa_arm_targets.ts` on every explicit target · `elbowsAtSides` on every scene with explicit hands · arms at full size
 ☐ `withCleanBeard` on every bearded man · `FaceHairTest`-style crops of each face at its expression changes and turns
+☐ `eyeTurn: 'physical'` on the video's style provider; turned faces: far eye narrow on the nose side
 ☐ every mouth at full size: closed = tapered line, nobody "talking" on narration · listeners attentive · period hair

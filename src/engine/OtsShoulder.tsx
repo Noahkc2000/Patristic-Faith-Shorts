@@ -27,8 +27,9 @@ export const OtsShoulder: React.FC<{
   seed?: number;
 }> = ({look, t, side = 'left', blur = 7, dim = 0.35, scale = 2.4, y = 2900, drift = 0, seed = 5}) => {
   const x = (side === 'left' ? 150 : 930) + (side === 'left' ? 1 : -1) * drift;
+  const outerStyle = React.useContext(CharacterStyleContext); // opt-in eyeTurn passes through (defaults unchanged)
   return (
-    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
+    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: outerStyle.eyeTurn}}>
       <g style={{filter: `blur(${blur}px) brightness(${1 - dim})`}}>
         <Person look={look} back x={x} y={y} scale={scale} t={t} seed={seed} hideBelow flip={side === 'right'}
           life={{groundShadow: false}} />

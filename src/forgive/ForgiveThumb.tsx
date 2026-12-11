@@ -1,6 +1,7 @@
 import React from 'react';
 import {ThumbFrame, ThumbText, ThumbVignette} from '../components/ThumbKit';
 import {CharacterRig} from '../engine/CharacterRig';
+import {CharacterStyleContext} from '../characters/Person';
 import {HerodianLamp, LampGlow} from '../props/Period1st';
 import {PovTablet} from './ForgiveInserts';
 import {DEBTOR} from './ForgiveScenes';
@@ -33,10 +34,12 @@ export const ForgiveThumb: React.FC = () => (
     <rect x={20} y={1228} width={230} height={26} fill="#3A2818" stroke={INK} strokeWidth={5} />
     <HerodianLamp x={130} y={1226} s={8} t={1} />
     {/* the debtor: eyes on you, empty palms up */}
+    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical'}}>
     <CharacterRig look={DEBTOR} x={430} y={2080} scale={1.85} t={1.2} seed={81} shadow={false}
       acting={[[-1, 'plea', 0.85]]} aim={[0.05, 0.04]} turn={-0.1} turnMode="threeQuarter" viseme="X"
       hands={{l: [-152, -266], r: [152, -266]}} handShape={{l: 'palmUp', r: 'palmUp'}} elbowsAtSides
       light={{color: '#FFC27A', angle: -140, strength: 0.9}} formLight bounce="#8A6A4A" />
+    </CharacterStyleContext.Provider>
     <ThumbVignette cx={0.45} cy={0.6} k={0.75} />
     {/* YOUR hand (POV, bottom right) holding his debt tablet — the left half already wiped smooth */}
     <PovTablet t={1} x={720} y={1600} s={0.95} wiped={0.45} id="fth" />

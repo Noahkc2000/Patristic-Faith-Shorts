@@ -72,3 +72,35 @@ export const ArmSideTest: React.FC = () => {
     </AbsoluteFill>
   );
 };
+
+/* QA sheet (owner 2026-12-11: "make the characters' eye sizes look realistic when a character rotates their head"):
+   the same heads at five turns, OLD eye scaling vs the opt-in physical foreshortening (CharacterStyleContext eyeTurn).
+   Composition `EyeTurnTest`, input {physical: true|false, slide: true|false}. */
+const EYE_ROWS: [string, Look][] = [['DEBTOR', DEBTOR], ['KING', KING], ['CHRIST', CHRIST], ['PETER', PETER_ICON], ['PAUL', PAUL_ICON]];
+const EYE_TURNS = [-0.8, -0.45, 0, 0.45, 0.8];
+export const EyeTurnTest: React.FC<{physical?: boolean; slide?: boolean}> = ({physical = false, slide = false}) => {
+  const f = useCurrentFrame();
+  const t = 1.2 + f / 30;
+  const rh = 1920 / EYE_ROWS.length, cw = 1080 / EYE_TURNS.length;
+  return (
+    <AbsoluteFill style={{background: '#E9DFC8'}}>
+      <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: physical ? 'physical' : undefined}}>
+        <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+          {EYE_ROWS.map(([name, look], r) => EYE_TURNS.map((tn, i) => (
+            <g key={`${r}_${i}`}>
+              <clipPath id={`et${r}_${i}`}><rect x={i * cw} y={r * rh} width={cw} height={rh} /></clipPath>
+              <rect x={i * cw} y={r * rh} width={cw} height={rh} fill={(r + i) % 2 ? '#DCCFB4' : '#E6DAC0'} />
+              <g clipPath={`url(#et${r}_${i})`}>
+                <Person look={{...look, face: {...(look.face ?? {}), clean: true}} as Look} x={i * cw + cw / 2} y={r * rh + rh * 0.52 + 0.7 * 560} scale={0.7} t={t} seed={7 + r}
+                  expression="neutral" turn={tn} turnMode={slide ? undefined : 'threeQuarter'} lookX={tn * 0.6} hideBelow />
+              </g>
+              {i === 0 && <text x={8} y={r * rh + 26} fontFamily="Montserrat, Arial" fontWeight={800} fontSize={22} fill="#16110C">{name}</text>}
+              {r === 0 && <text x={i * cw + 8} y={rh - 8} fontFamily="Montserrat, Arial" fontWeight={700} fontSize={18} fill="#16110C">turn {tn}</text>}
+            </g>
+          )))}
+          <text x={1072} y={1910} textAnchor="end" fontFamily="Montserrat, Arial" fontWeight={800} fontSize={26} fill="#9E2B22">{physical ? 'AFTER (physical eyes)' : 'BEFORE'}{slide ? ' · slide' : ' · 3/4'}</text>
+        </svg>
+      </CharacterStyleContext.Provider>
+    </AbsoluteFill>
+  );
+};

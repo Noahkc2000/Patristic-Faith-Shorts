@@ -66,7 +66,7 @@ export const ForgiveVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
   const f = (s: number) => Math.round(s * FPS);
   const cuts = cutsFromStarts(SHOTS_FORGIVE.map((s) => s.s), FPS).filter((c) => c !== f(CUT2) && c !== f(T.but2) && c !== f(T.paul));
   return (
-    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
+    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical'}}>
       <AbsoluteFill style={{background: '#000'}}>
         <LoopWhip firstFrame={<S.S1Picture t={0} />} dir={-1}>
           <Body />

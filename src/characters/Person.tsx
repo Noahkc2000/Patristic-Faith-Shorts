@@ -14,7 +14,7 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
   | 'serene' | 'warm' | 'joy' | 'grief' | 'worried' | 'afraid' | 'shocked' | 'stern' | 'disgust' | 'smug' | 'curious' | 'confused' | 'ashamed' | 'prayerful' | 'realization';
 /** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
 /** Lets a whole video choose its character style once (face style, head size/shape) without touching every Person. */
-export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]}>({});
+export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -1717,6 +1717,31 @@ export const Person: React.FC<PersonProps> = ({
   // TRUE 3/4 head (opt-in turnMode 'threeQuarter')
   const tq = turnMode === 'threeQuarter';
   const tqA = Math.min(1, Math.abs(turn)), tqS = turn < 0 ? -1 : 1;
+  // PHYSICAL EYE FORESHORTENING (opt-in: CharacterStyleContext eyeTurn 'physical', owner 2026-12-11).
+  // A round head: each eye sits ~30° either side of the nose. Yawing the head by θ shows each eye at
+  // cos(θ ± 30°) of its width — the FAR eye (the side the face turns toward) narrows hard, the NEAR eye
+  // stays ~full width; the far eye is also a touch smaller (farther away). Height never foreshortens.
+  // The face group already squeezes x by gx, so the per-eye scale divides it back out.
+  const physEyes = styleCtx.eyeTurn === 'physical' && faceStyle !== 'classic' && !back;
+  const yawMax = tq ? 40 : 25; // degrees of head yaw at turn = ±1
+  const groupX = tq ? 1 - 0.3 * tqA : 1 - 0.18 * Math.abs(turn);
+  const physEyeK = (side: number): [number, number] => {
+    const th = (turn * yawMax * Math.PI) / 180, ph = (30 * Math.PI) / 180;
+    // side +1 = screen-right eye; turn > 0 points the face screen-right, so that eye is the far one
+    const w = Math.max(0.28, Math.min(1.06, Math.cos(th + side * ph) / Math.cos(ph)));
+    const ky = 1 - 0.05 * Math.sin(th) * side;
+    return [w / groupX, ky];
+  };
+  const physEyeT = (side: number) => {
+    const [kx, ky] = physEyeK(side);
+    const ex = side * (look.face?.eyeGap ?? 50);
+    return `translate(${ex} ${HY}) scale(${kx} ${ky}) translate(${-ex} ${-HY})`;
+  };
+  const physBrowT = (side: number) => {
+    const [kx] = physEyeK(side);
+    const bx = side * 49;
+    return `translate(${bx} 0) scale(${kx} 1) translate(${-bx} 0)`;
+  };
   const tqProfile = smooth((tqA - 0.62) / 0.38);
 
   if (layer === 'arms') {
@@ -1791,8 +1816,13 @@ export const Person: React.FC<PersonProps> = ({
           <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
           <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
           {look.face?.clean ? (<>{cleanLip()}{cleanStache()}{mouth()}</>) : (<>{mouth()}{mustache()}</>)}
+          {physEyes ? (<>
+            <g transform={physEyeT(-1)}>{eye(-46, -1)}</g>
+            <g transform={physEyeT(1)}>{eye(46, 1)}</g>
+          </>) : (<>
           <g transform={tq ? (turn > 0 ? `translate(-46 ${HY}) scale(${1 - 0.46 * tqA} ${1 - 0.08 * tqA}) translate(46 ${-HY})` : `translate(-46 ${HY}) scale(${1 + 0.04 * tqA}) translate(46 ${-HY})`) : turn > 0.15 ? `translate(-50 ${HY}) scale(${1 - 0.2 * turn}) translate(50 ${-HY})` : ''}>{eye(-46, -1)}</g>
           <g transform={tq ? (turn < 0 ? `translate(46 ${HY}) scale(${1 - 0.46 * tqA} ${1 - 0.08 * tqA}) translate(-46 ${-HY})` : `translate(46 ${HY}) scale(${1 + 0.04 * tqA}) translate(-46 ${-HY})`) : turn < -0.15 ? `translate(50 ${HY}) scale(${1 + 0.2 * turn}) translate(-50 ${-HY})` : ''}>{eye(46, 1)}</g>
+          </>)}
           {/* nose */}
           {tq && tqA > 0.12 && faceStyle !== 'classic' ? (
             // 3/4 nose: the bridge line on the far side and the tip pointing toward the turned side, plus one nostril
@@ -1814,8 +1844,13 @@ export const Person: React.FC<PersonProps> = ({
           {look.face?.lines && <path d={`M -44 ${HY - 78} Q 0 ${HY - 88} 44 ${HY - 78} M -32 ${HY - 66} Q 0 ${HY - 74} 32 ${HY - 66}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
           {look.face?.hollow && !look.face?.hollowSoft && [-1, 1].map((sd) => <path key={`hc${sd}`} d={`M ${sd * 84} ${HY + 14} Q ${sd * 70} ${HY + 44} ${sd * 80} ${HY + 72}`} fill="none" stroke={look.skinShade} strokeWidth={7} strokeLinecap="round" />)}
           {look.face?.hollow && look.face?.hollowSoft && [-1, 1].map((sd) => <ellipse key={`hs${sd}`} cx={sd * 74} cy={HY + 44} rx={16} ry={30} fill={look.skinShade} opacity={0.38} style={{filter: 'blur(7px)'}} />)}
+          {physEyes ? (<>
+            <g transform={physBrowT(-1)}>{brow(-1, F.bl)}</g>
+            <g transform={physBrowT(1)}>{brow(1, F.br)}</g>
+          </>) : (<>
           {brow(-1, F.bl)}
           {brow(1, F.br)}
+          </>)}
           {knit > 0.02 && <path d={`M -7 ${HY - 64} Q -9 ${HY - 56} -7 ${HY - 48} M 7 ${HY - 64} Q 9 ${HY - 56} 7 ${HY - 48}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" opacity={knit * 0.55} />}
           {faceExtras}
           </g>
