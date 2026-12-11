@@ -30,6 +30,9 @@ Part F. This file is about the TOPIC and the SIGNALS, not the picture. The pictu
    specific hashtags (#Shorts #Bible #Jesus). Never a long tag list, and never tags off-topic.
 6. **Judge at the right time.** Read "Stayed to watch" after ≥ 1,000 "Shown in feed" impressions and 48 h, not from the
    first few hundred views (the feed is still exploring). Compare against our own recent videos, not internet benchmarks.
+   Then run `python3 tools/diagnose_retention.py --stayed <%> --dur <s> --curve "t:%,…"` (or `retention_from_recording.py
+   … --stayed <%>`): it says whether the HOOK, the 3–15 s COHERENCE, the middle or the end is the problem, so we fix only that.
+   Change one thing per video and a rule only after 3 videos agree. Never delete and re-upload a Short to retest it.
 7. **Don't chase non-Christian viewers with bait.** A hook that tricks a general audience gets higher swipes AND hurts
    trust. Our hooks may be controversial or surprising, but always clearly about the Bible or the faith.
 

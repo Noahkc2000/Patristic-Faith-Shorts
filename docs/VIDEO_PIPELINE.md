@@ -20,7 +20,7 @@ Channel rules never cross: a skill marked ✝ is Christian-only, ✦ Stickman-on
 | C8 | Scene wrapper + sound | ✝ `<SceneWrapper>` + `<SoundEngine preset="cinematic">` (apostolic-shorts "Cinematic Animation & Polish") · ⇄ `viral-polish` (whoosh/pop/thud/riser, muted bg + vivid focal, FocusVignette, LoopWhip) · STORY SCORE (`tools/make_score.py`, `tools/add_score.py`) | mix stems in out/ |
 | C9 | Draft QA (automatic) | AUTO-QA hook → `tools/qa_all.py` · ⇄ `frame-critic` 12-point review on full-size stills · ⇄ `/physics-audit` · animation-physics `06_CHECKLIST.md` · apostolic-shorts §2.4 director pass · CLARITY_PASS on the draft | qa_all PASS, "Caught and fixed" list |
 | C10 | Master + deliver | `tools/master_polish.sh` → `python3 tools/qa_all.py final.mp4 --final --scenes …` · SendUserFile · title / 1–2-sentence description / pinned comment question · thumbnail = apostolic-shorts `references/THUMBNAILS.md` + ThumbKit | final PASS (−14 LUFS, TP ≤ −1) |
-| C11 | Log | `docs/opener_log.md` row · `docs/engagement_log.md` row · LESSONS.md + CLAUDE.md Corrections log for every owner correction | rows committed to main |
+| C11 | Log | `docs/opener_log.md` row · `docs/engagement_log.md` row · after ≥ 1,000 shown in feed + 48 h: `python3 tools/diagnose_retention.py` (or `retention_from_recording.py --stayed`) → one row in retention-script §6 · LESSONS.md + CLAUDE.md Corrections log for every owner correction | rows committed to main |
 
 ## Stickman channel ("Told by Noah")
 

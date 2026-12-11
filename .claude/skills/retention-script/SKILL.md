@@ -33,7 +33,7 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 | Where | What the script must do | Measured reason |
 |---|---|---|
 | 0–3 s | Hook stack: the picture, line 1 (≤ 8 words) and the on-screen text say one tension (swipe-stopper family) | 1 in 3 decide in the first second |
-| 3–8 s | Line 2 WIDENS the gap; never answer the hook | canon answered at 3.9 s → −30 points 4–8 s |
+| 3–8 s | Line 2 WIDENS the gap; never answer the hook. Write the PROMISE NOTE: what line 1 + frame 0 promise, the first instalment (a concrete new fact by ~12–18 s) and the second it is paid in full (60–75 %). A hook that promises more than the video pays loses people at 8–15 s (research G1–G2) | canon answered at 3.9 s → −30 points 4–8 s |
 | 4–20 s | Only action + a new visible fact every ~2 s; no context, maps, dates, document close-ups | the decision zone (prayer/canon curves) |
 | ~12–18 s | (40–55 s videos) a SMALL second hook: a new concrete fact/picture that widens the gap again — the first wave of doubt arrives here (FIRST_2_SECONDS_RESEARCH E8) | vendor curves: ~60 % left at 15 s |
 | 35–60 % | RE-HOOK: a new fact or question that reframes ("Three times, Matthew writes the same words") | the sag |
@@ -71,7 +71,9 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 1. Before recording: the qa_script score + the retention map. Write a one-line PREDICTION into the video's `docs/<video>/script.md` (copied into `docs/engagement_log.md` when it ships)
    ("expect the dip at the Luke line ~31 s").
 2. After upload (≥ 1,000 impressions): the owner's retention screen recording →
-   `python3 tools/retention_from_recording.py <rec.mp4> src/data/<name>_words.json --dur <s>` → which LINE each drop sits on.
+   `python3 tools/retention_from_recording.py <rec.mp4> src/data/<name>_words.json --dur <s> --stayed <%>` → which LINE each
+   drop sits on + the diagnosis (hook / coherence / slow bleed / mid-clip cliff / end drop; `tools/diagnose_retention.py`
+   works from typed numbers too).
 3. Compare with the prediction; add one row to §6 and, if a checker rule missed it, add the rule to `tools/qa_script.py`.
 
 ## 6. Lessons from real numbers (add a row per measured video)

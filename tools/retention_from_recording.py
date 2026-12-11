@@ -9,6 +9,7 @@ recording and let the video play to the end (the curve is drawn in full on every
 
 Prints retention every --step seconds with the words spoken in that window, flags the steepest drops, and gives:
   • START (0 s, can exceed 100 % because of rewatches/loops)  • HOOK LOSS (0→8 s)  • MIDDLE slope  • END DROP (last 4 s).
+Add --stayed <%> for the two-checkpoint diagnosis (tools/diagnose_retention.py).
 Reads the curve from a frame near the end of the recording: pink line pixels; scale from the grey 100 % / 66 % / 33 % gridlines.
 """
 import argparse
@@ -87,6 +88,8 @@ def main():
     ap.add_argument('--dur', type=float, help='video length in seconds (default: last word + 1 s)')
     ap.add_argument('--step', type=float, default=2.0)
     ap.add_argument('--csv')
+    ap.add_argument('--stayed', type=float, help='"Stayed to watch" %% from Studio → adds the two-checkpoint diagnosis')
+    ap.add_argument('--answer-at', type=float, help='second the hook question is answered')
     a = ap.parse_args()
     words = words_of(a.words)
     dur = a.dur or (words[-1][0] + 1.0)
@@ -129,6 +132,13 @@ def main():
     if a.csv:
         with open(a.csv, 'w') as f:
             f.write('t,retention\n' + ''.join(f'{t:.1f},{v:.1f}\n' for t, v in pts))
+    if a.stayed is not None:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from diagnose_retention import diagnose
+        found, m = diagnose(a.stayed, pts, dur, a.answer_at, words)
+        print(f'\n  DIAGNOSIS (diagnose_retention.py)  A stayed {a.stayed:.0f} % · B at ~12 s {m["b_rel"]:.0f} % of the start')
+        for i, (label, detail, fix) in enumerate(found, 1):
+            print(f'  {i}. {label}: {detail}\n     FIX: {fix}')
 
 
 if __name__ == '__main__':

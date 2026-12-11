@@ -30,7 +30,8 @@ This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where 
    closed, never staring blankly past camera, never a back view.
 3. **A readable emotion or action already happening** — the peak of the line, not the calm before it. Clear and GENUINE
    beats extreme: among top-performing thumbnails faces were the most common feature, but exaggerated expressions were
-   rare (vidIQ 2026, ~5 %). That fits the reverence guard: earnest, readable, never cartoon shock. (Holy figures: the
+   rare (vidIQ 2026, ~5 %). That fits the reverence guard: earnest, readable, never cartoon shock. **Mouth closed or a
+   small "o" at most, never wide open** (MrBeast closed the mouths in his thumbnails and watch time rose — research G4). (Holy figures: the
    reverence guard picks the emotion — awe, sorrow, holy zeal, compassion, earnest prayer with eyes open; strong pose already
    in motion; no cartoon shock, no tears.)
 4. **Light and value:** mean brightness ≥ 75/255; the subject is the brightest, most contrasted thing (p95−p5 ≥ 150); a
@@ -96,7 +97,7 @@ This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where 
 | Subject cut off by the frame edge (forehead/chin) in a way that hides the eyes/mouth | Joseph, Trinity | the eyes in the upper-middle third, the whole face readable |
 | Eye-level, frontal, centred "portrait" composition | most | an angle by meaning, a 3/4 turn, rule-of-thirds |
 | Pull-back / receding first camera move, static camera | – | push IN (looming) from frame 0 |
-| Fade-in, black, title card, logo, greeting | – | start inside the moment |
+| Fade-in, black, title card, logo, greeting | – | start inside the moment (eye-tracking: ads whose first look landed on a logo were watched 1.1–1.6 s, the shortest — research G3) |
 | Soft lead-in words; key word after 1.5 s | Canon, Joseph, Trinity | front-load (§4) |
 | Silence or music fade-up on frame 0 | – | a hit on frame 0, voice by 0.2 s |
 | The same frame-0 look as the last video (night + CU + blue) | Prayer→War→Moment | rotate framing/colour/sound skins |

@@ -5,6 +5,8 @@ sends numbers. `python3 tools/pick_opener.py --type <type>` reads this table: ne
 
 From 2026-12-10 also put the frame-0 numbers from `tools/qa_first2s.py` in the Frame-0 framing cell, e.g.
 `… · luma 92 · headline ✔ · eyes ✔ · key word 0.6 s` — so we can see which first-second choices move "Stayed %".
+When the numbers arrive, also run `python3 tools/diagnose_retention.py --stayed <%> --dur <s> --curve "…"` and note its
+verdict (HOOK / COHERENCE / BLEED / CLIFF / END) next to Stayed % — the opener only gets the credit or blame for a HOOK verdict.
 Baseline measured 2026-12-10 on the old frames (no headline on 6 of 7): Canon luma 90 headline ✔(card) · Prayer 54 ✘ ·
 War 63 ✘ · Trinity 156 (washed) ✘ · Moment 55 ✘ · Joseph 73 ✘ (eyes closed on frame 0).
 
