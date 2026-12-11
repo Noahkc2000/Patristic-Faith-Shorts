@@ -708,6 +708,7 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 - PLEADING HANDS READ AS HANDS ON HIPS: hand targets at the belt line and wide (±96, −268) look arrogant. A humble plea =
   palms-up hands close together in front of the waist (l [−50, −272] / r [50, −272], `palmUp`); "empty hands" = palms up and
   out at chest height (±118, −292). Check the silhouette at phone size, not just the joint angles.
+  ⚠ SUPERSEDED by the owner's v1 review below: both those targets bent the arms the wrong way (wings / elbows in the stomach).
 - ZEBRA STRIPES ON WALLS: ceiling beams casting shadows from a low warm key laid hard diagonal stripes over every wall —
   beams get `shadow={false}` (or the key goes higher). Any repeated thin piece near the light: check its shadow.
 - A SILVER HEAP READ AS A GREY ROCK, then as a BLACK heap: a mound of Boulder shapes is a rock; a heap is many coins
@@ -723,3 +724,30 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   off one and carving into the other; a POV hand in the middle only cluttered it.
 - SCORE CHOICE: of two ElevenLabs variants, take the one whose level stays up through the payoff; a variant that fades to
   −74 dB over the last 6 s sounds like an ending (hidden-ending rule) and leaves the payoff bare.
+
+### Forgive v1 → v2 OWNER REVIEW (2026-12-11): arms bent the wrong way, the moustache "looks like the face", expressions
+- ARMS — WHY THEY BENT WRONG: the rig solves each arm with 2-bone IK in a flat front view. A hand target just OUTSIDE the
+  body at waist/chest height (±110–150, −240…−300) makes the solver fold the elbow INTO the stomach (elbow x ≈ ±30–70); hands
+  brought TOGETHER in front (±50) flare the elbows out like wings and cross the forearms at the belt. In a real body the elbows
+  hang at the sides and the forearms point FORWARD (toward the camera), which a flat 2-bone solve cannot show.
+  FIX (opt-in, rig): `elbowsAtSides` on Person/CharacterRig — with explicit `hands`, the elbow is pinned at the torso edge and
+  the forearm foreshortened wherever the plain solve would fold in or flare; it blends, so moving hands never flip the elbow.
+  CHECK every explicit target: `npx tsx tools/qa_arm_targets.ts NAME,lx,ly,rx,ry …` (flags ELBOW-IN-TORSO / ELBOW-FLARED),
+  then look at the arms at full size. QA sheet: composition `ArmSideTest`. Good targets with elbowsAtSides: plea / "my hands
+  are empty" = l [−124, −260] r [124, −260] palmUp; wider = ±152, −266; one hand offered = r [168, −262]. NEVER hands at
+  ±100–112 just below the belt: that is hands on hips.
+- MOUSTACHE READ AS THE MOUTH: the rig drew the moustache AFTER the mouth as two big dark lobes with an ink outline whose ends
+  drooped past the mouth corners — at phone size it was a frowning "W" mouth, and the real mouth (a short line under it) was
+  lost. Research: in real faces and in good stylised animation the moustache sits UNDER THE NOSE and ABOVE the upper lip, the
+  lips stay visible (the mouth corners carry the expression), the moustache joins the beard at the corners, and the beard
+  leaves the lower lip/chin visible. FIX (opt-in, rig): `face.clean` (helper `withCleanBeard(look)`): soft beard-tone
+  moustache above the lip joining the beard at the corners, a lower-lip tone + chin window, the mouth drawn ON TOP as tapered
+  lips (a thick short bar read as an open slot), "lips parted" as a narrow opening (not a shocked O), and the beard's chin +
+  window follow a turned face in 3/4 (sideburns stay at the skull edge). QA sheet: composition `FaceHairTest` ({clean}).
+  Use `withCleanBeard` on EVERY bearded man in new videos.
+- HAIR FOR THE PERIOD (checked): 1st-century Jewish men — short to medium hair (the one surviving sample from a Jerusalem tomb is
+  ~3–4 in.), beards common, long hair unusual outside a vow. Our debtor/lender/servant/king (short hair + beards) fit; Christ
+  keeps the icon look (owner's choice); Peter keeps his icon look (short white curls, white beard); John stays beardless young.
+- EXPRESSIONS: a LISTENER to the first line of a parable is attentive (`curious`, closed mouth), never an open-mouthed `awe` O.
+  With the moustache no longer hiding the mouth, every face is now readable — check every mouth at full size for an accidental
+  "talking" look on narration lines.

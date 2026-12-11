@@ -23,8 +23,10 @@ export type Pose =
   // reference gestures (.claude/skills/apostolic-shorts/references/02_gestures.png)
   | 'iconBlessing' | 'explain' | 'thinkChin' | 'welcome' | 'handOnHeart' | 'reachUp' | 'reachDown' | 'headInHands' | 'handsToCheeks' | 'recoil' | 'stop' | 'comfort';
 
+/** Opt-in CLEAN facial hair (owner 2026-12-11): moustache above the lip, lips + chin window visible, mouth on top. */
+export const withCleanBeard = <L extends {face?: FaceShape}>(l: L): L => ({...l, face: {...(l.face ?? {}), clean: true}});
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */};
+export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup' | 'palmUp';
 
 export type Look = {
@@ -118,6 +120,11 @@ export type PersonProps = {
    *  turned side, the far eye narrows, a side-view nose (breaking the silhouette near profile), the cheek bulges on the turned
    *  side, the far ear moves onto the back of the head, the beard follows the jaw (hair stays put; the back ear shows on short/balding hair). Default 'slide' = the old look. */
   turnMode?: 'slide' | 'threeQuarter';
+  /** opt-in (owner 2026-12-11, forgive v1: "arms bent the wrong way"): with explicit `hands`, the elbows stay at the SIDES of the
+   *  body — never folded inward onto the stomach, never flared out like wings when the hands come together in front. Where the
+   *  2-bone solve would do that, the elbow is pinned at the torso edge and the forearm is foreshortened (pointing toward the
+   *  camera), the way a real arm reads from the front. Blends smoothly, so a moving hand never makes the elbow flip. */
+  elbowsAtSides?: boolean;
   /** opt-in (2026-12-10): HANGING crucifixion body, 0..1. The hands stay fixed on the beam (y −440, the `cross` pose height)
    *  while the body sags under them: arms in a Y, shoulders up, head sunk forward, knees bent; when alive (`hangHeave`) the
    *  body pushes up for a breath every 2.6–3.8 s and sags again. Needs a bare-legged look (kilt + loincloth). */
@@ -462,6 +469,7 @@ export const Person: React.FC<PersonProps> = ({
   headStretch: headStretchProp,
   turn = 0,
   turnMode = 'slide',
+  elbowsAtSides = false,
   hang = 0,
   hangStyle = 'thief',
   hangHeave = true,
@@ -559,8 +567,26 @@ export const Person: React.FC<PersonProps> = ({
     const hx = 80 * build + Math.sqrt(Math.max(0, reach * reach - dy * dy));
     hands.l = [-hx, hy]; hands.r = [hx, hy];
   }
-  const armL = ikLimited(SL, hands.l, -1, big);
-  const armR = ikLimited(SR, hands.r, 1, big);
+  const sideArm = (S: Pt, T: Pt, side: number): {E: Pt; H: Pt} => {
+    const A = ikLimited(S, T, side, big);
+    if (!elbowsAtSides || !handsProp) return A;
+    const edge = 90 * build;                                    // torso edge at elbow height
+    const ex = side * A.E[0];
+    const inW = Math.min(1, Math.max(0, (edge - ex) / 18));     // elbow folding into the stomach
+    const flareW = side * T[0] < side * S[0] ? Math.min(1, Math.max(0, (ex - 112 * build) / 16)) : 0; // wings when hands meet in front
+    const w = Math.max(inW, flareW);
+    if (w <= 0 || A.E[1] < S[1]) return A;
+    const px = edge + 4 * build;
+    const dx = Math.min(L1 - 1, Math.abs(px - side * S[0]));
+    const Ep: Pt = [side * px, S[1] + Math.sqrt(L1 * L1 - dx * dx)];
+    const E: Pt = [A.E[0] + (Ep[0] - A.E[0]) * w, A.E[1] + (Ep[1] - A.E[1]) * w];
+    // the hand stays on its target (forearm foreshortened); if the target is beyond reach from the pinned elbow, it stops at L2
+    const fx = T[0] - E[0], fy = T[1] - E[1], fl = Math.hypot(fx, fy);
+    const H: Pt = fl > L2 ? [E[0] + (fx / fl) * L2, E[1] + (fy / fl) * L2] : [T[0], T[1]];
+    return {E, H};
+  };
+  const armL = sideArm(SL, hands.l, -1);
+  const armR = sideArm(SR, hands.r, 1);
 
   const robeW = (yy: number) => 84 + (135 - 84) * ((yy + 430) / 430);
   const robePath = look.short
@@ -1188,6 +1214,11 @@ export const Person: React.FC<PersonProps> = ({
       const ww = Math.max(w * 0.8, 12);
       return <path d={`M ${dx - ww} ${my + 8} Q ${dx} ${my - 10} ${dx + ww} ${my + 8} Q ${dx} ${my + 8 + open * 0.8} ${dx - ww} ${my + 8} Z`} fill="#3B1512" stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
     }
+    if (look.face?.clean && look.beard && look.beard !== 'none' && open > 3 && open <= 8 && !mouthOpen && curve0 <= 4 && curve0 >= -6) {
+      // CLEAN: "lips parted" (plea, worry, quiet wonder) = a narrow dark opening between the lips, never a round shocked O
+      const ww = Math.max(w * 1.05, 14), h = open * 0.75;
+      return <path d={`M ${dx - ww} ${my + 3} Q ${dx} ${my - h * 0.5 + curve * 0.3} ${dx + ww} ${my + 3} Q ${dx} ${my + 3 + h} ${dx - ww} ${my + 3} Z`} fill="#3B1512" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />;
+    }
     if (open > 3 && !mouthOpen && curve0 <= 4) {
       // a round "O" (shocked, afraid, awe, realization) instead of a V notch
       const rx = Math.max(w * 0.42, 7), ry = Math.max(open * 0.85, 6);
@@ -1213,6 +1244,13 @@ export const Person: React.FC<PersonProps> = ({
         </g>
       );
     }
+    if (look.face?.clean && look.beard && look.beard !== 'none') {
+      // CLEAN closed mouth: a longer, thinner line where the lips meet (a short thick bar read as an open mouth), corners tucked
+      const wc = w * 1.18;
+      const y0 = my + 2 - curve * 0.25, yc = my + 2 + curve;
+      // tapered like real lips meeting: ~6 units at the centre, fine at the corners (a uniform thick bar read as an open slot)
+      return <path d={`M ${dx - wc} ${y0} Q ${dx} ${yc - 3.2} ${dx + wc} ${y0} Q ${dx} ${yc + 3.2} ${dx - wc} ${y0} Z`} fill={INK} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />;
+    }
     return <path d={`M ${dx - w} ${my + 2 - curve * 0.25} Q ${dx} ${my + 2 + curve} ${dx + w} ${my + 2 - curve * 0.25}`} fill="none" stroke={INK} strokeWidth={soft ? 9 : 8} strokeLinecap="round" />;
   };
 
@@ -1223,8 +1261,9 @@ export const Person: React.FC<PersonProps> = ({
     const lo = mixHex(bc, '#000000', 0.3);
     const st = look.beard;
     // jaw-hugging shapes that start at the sideburns, leave the mouth clear, and end in a natural taper
-    const bottom = {trimmed: -452, short: -400, medium: -335, long: -262, pointed: -240, forked: -290, full: -392}[st];
-    const tipW = {trimmed: 90, short: 62, medium: 34, long: 34, pointed: 6, forked: 20, full: 24}[st];
+    const bottom0 = {trimmed: -452, short: -400, medium: -335, long: -262, pointed: -240, forked: -290, full: -392}[st];
+    const tipW0 = {trimmed: 90, short: 62, medium: 34, long: 34, pointed: 6, forked: 20, full: 24}[st];
+    const bottom = bottom0, tipW = tipW0;
     const w = {trimmed: 118, short: 114, medium: 100, long: 90, pointed: 86, forked: 90, full: 108}[st];
     const mid = (-452 + bottom) / 2;
     // with short hair the sideburns start lower and lie on the cheek, so skin and ears show between hair and beard
@@ -1236,6 +1275,41 @@ export const Person: React.FC<PersonProps> = ({
     const right = `C ${tipW + 10} ${bottom + 8}, ${w * 0.62} ${bottom - 24}, ${w * 0.82} ${mid + 8} C ${w} ${mid - 20}, 128 -470, ${sx} ${sy} C 96 -462, 50 -452, 0 -454 C -50 -452, -96 -462, -${sx} ${sy} Z`;
     const d = left + bottomPart + right;
     const strands = st === 'trimmed' ? [] : [-58, -28, 0, 28, 58];
+    if (look.face?.clean) {
+      // CLEAN facial hair: the chin + lower lip stay visible in a window under the mouth; the window and the beard's centre
+      // follow the turned face (sideburns stay at the skull edge); the inner edge is soft (beard tone), never an ink line
+      const off = tq ? turn * 68 : turn * 42;
+      const X = (x: number) => x + off * (1 - Math.min(1, (x / 132) ** 2));
+      const P = (x: number, y: number) => `${X(x).toFixed(1)} ${y}`;
+      // a TRIMMED beard covers the chin evenly (a short boxed beard), never a chin-strap line under the mouth
+      const bottom = st === 'trimmed' ? -424 : bottom0;
+      const tipW = st === 'trimmed' ? 70 : tipW0;
+      const mid = (-452 + bottom) / 2;
+      const dip = st === 'trimmed' ? bottom - 22 : bottom < -410 ? Math.min(-430, bottom - 26) : -456;
+      const winW = 48;
+      const outer = `M ${P(-sx, sy)} C ${P(-128, -470)}, ${P(-w, mid - 20)}, ${P(-w * 0.82, mid + 8)} C ${P(-w * 0.62, bottom - 24)}, ${P(-(tipW + 10), bottom + 8)}, `
+        + (st === 'forked' ? `${P(-tipW, bottom)} L ${P(-tipW * 0.2, bottom - 40)} L ${P(tipW * 0.2, bottom - 40)} L ${P(tipW, bottom)} `
+          : st === 'full' ? `${P(-tipW, bottom)} Q ${P(0, bottom - 24)} ${P(tipW, bottom)} ` : `${P(0, bottom)} `)
+        + `C ${P(tipW + 10, bottom + 8)}, ${P(w * 0.62, bottom - 24)}, ${P(w * 0.82, mid + 8)} C ${P(w, mid - 20)}, ${P(128, -470)}, ${P(sx, sy)}`;
+      const inner = ` C ${P(100, -476)}, ${P(76, -470)}, ${P(winW + 6, -466)} C ${P(winW - 6, -448)}, ${P(26, dip)}, ${P(0, dip)} C ${P(-26, dip)}, ${P(-(winW - 6), -448)}, ${P(-(winW + 6), -466)} C ${P(-76, -470)}, ${P(-100, -476)}, ${P(-sx, sy)} Z`;
+      const dc = outer + inner;
+      return (
+        <g>
+          <clipPath id={`${uid}bd`}><path d={dc} /></clipPath>
+          <path d={dc} fill={bc} />
+          <g clipPath={`url(#${uid}bd)`}>
+            <rect x={30 + off} y={-540} width={120} height={300} fill={lo} opacity={0.3} />
+            {strands.map((bx, i) => (
+              <path key={bx} d={`M ${X(bx * 1.3)} -446 Q ${X(bx * 1.25)} ${(-446 + bottom) / 2} ${X(bx * 0.45)} ${bottom + 14}`} fill="none" stroke={i % 2 ? hi : lo} strokeOpacity={i % 2 ? 0.6 : 0.4} strokeWidth={i % 2 ? 4 : 3.5} strokeLinecap="round" />
+            ))}
+            {/* soft shade just inside the chin window so the edge reads as hair growing round the lips, not a cut-out */}
+            <path d={`M ${P(-(winW + 6), -466)} C ${P(-(winW - 6), -448)}, ${P(-26, dip)}, ${P(0, dip)} C ${P(26, dip)}, ${P(winW - 6, -448)}, ${P(winW + 6, -466)}`} fill="none" stroke={lo} strokeOpacity={0.55} strokeWidth={9} style={{filter: 'blur(3px)'}} />
+          </g>
+          <path d={dc.replace(inner, '')} fill="none" stroke={INK} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
+          <path d={`M ${P(-(winW + 6), -466)} C ${P(-(winW - 6), -448)}, ${P(-26, dip)}, ${P(0, dip)} C ${P(26, dip)}, ${P(winW - 6, -448)}, ${P(winW + 6, -466)}`} fill="none" stroke={mixHex(bc, '#000000', 0.45)} strokeOpacity={0.55} strokeWidth={2.5} />
+        </g>
+      );
+    }
     return (
       <g>
         <clipPath id={`${uid}bd`}><path d={d} /></clipPath>
@@ -1271,6 +1345,43 @@ export const Person: React.FC<PersonProps> = ({
       <g fill={bc} stroke={INK} strokeWidth={5} strokeLinejoin="round" transform={`translate(0 ${my}) scale(${k * sx} ${k * sy}) translate(0 ${-my})`}>
         <path d={`M -2 ${my - 8} C -22 ${my - 26}, -54 ${my - 16}, -66 ${my + 8} C -46 ${my - 2}, -22 ${my + 2}, -2 ${my + 4} Z`} />
         <path d={`M 2 ${my - 8} C 22 ${my - 26}, 54 ${my - 16}, 66 ${my + 8} C 46 ${my - 2}, 22 ${my + 2}, 2 ${my + 4} Z`} />
+      </g>
+    );
+  };
+
+  /** CLEAN moustache (opt-in face.clean): a soft band ABOVE the upper lip — skin shows between it and the mouth line, its
+   *  ends stop at the mouth corners (never droop past them, which read as a frown), no ink outline. */
+  const cleanStache = () => {
+    if (!look.beard || look.beard === 'none') return null;
+    const bc = look.beardColor ?? '#3a2a1e';
+    const lo = mixHex(bc, '#000000', 0.4), hi = mixHex(bc, '#FFFFFF', 0.32);
+    const st = look.face?.stache ?? 'full';
+    const hw = st === 'thin' ? 34 : st === 'droop' ? 44 : 40;
+    const th = st === 'thin' ? 8 : 12;
+    const ty = HY + 50, by = ty + th;
+    // top edge under the nose → out over the cheek → DOWN into the beard at the mouth corner (hair is continuous round the
+    // mouth, like a real full beard) → the lower edge stays ABOVE the upper lip, so skin shows between it and the mouth
+    const join = HY + 88;
+    const half = (sd: number) => `M ${sd * 2} ${ty + 3} C ${sd * 14} ${ty - 4}, ${sd * (hw - 12)} ${ty - 3}, ${sd * (hw + 8)} ${ty + 12} C ${sd * (hw + 13)} ${ty + 22}, ${sd * 57} ${join - 10}, ${sd * 55} ${join} L ${sd * 44} ${join - 2} C ${sd * 42} ${by + 12}, ${sd * (hw - 8)} ${by + 2}, ${sd * (hw - 16)} ${by + 1} C ${sd * 24} ${by + 2}, ${sd * 14} ${by + 1}, ${sd * 2} ${by} Z`;
+    return (
+      <g>
+        <path d={half(-1)} fill={bc} stroke={lo} strokeWidth={2.5} strokeLinejoin="round" />
+        <path d={half(1)} fill={bc} stroke={lo} strokeWidth={2.5} strokeLinejoin="round" />
+        <path d={`M -10 ${ty + 2} Q -24 ${ty - 1} -32 ${ty + 6} M 10 ${ty + 2} Q 24 ${ty - 1} 32 ${ty + 6}`} fill="none" stroke={hi} strokeOpacity={0.55} strokeWidth={3} strokeLinecap="round" />
+      </g>
+    );
+  };
+  /** the lower lip under a closed mouth (clean mode): a soft lip tone + the little shade under it, so the mouth reads as lips */
+  const cleanLip = () => {
+    if (!look.beard || look.beard === 'none') return null;
+    if (viseme && viseme !== 'X' && viseme !== 'A') return null;
+    const [w0, , open0, dx] = F.m;
+    if (open0 + mouthOpen * 20 > 3) return null;
+    const my = HY + 76, lw = Math.max(13, w0 * 0.55);
+    return (
+      <g>
+        <path d={`M ${dx - lw} ${my + 8} Q ${dx} ${my + 21} ${dx + lw} ${my + 8} Q ${dx} ${my + 11} ${dx - lw} ${my + 8} Z`} fill={mixHex(look.skin, '#A8463C', 0.3)} opacity={0.85} />
+        <path d={`M ${dx - lw * 0.7} ${my + 25} Q ${dx} ${my + 30} ${dx + lw * 0.7} ${my + 25}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" opacity={0.7} />
       </g>
     );
   };
@@ -1674,13 +1785,12 @@ export const Person: React.FC<PersonProps> = ({
               <g clipPath={`url(#${uid}tqh)`}>{hairFront()}</g>
             </>
           ) : hairFront()}
-          <g transform={tq ? `translate(${turn * 30} 0) translate(${turn * 30} ${HY}) scale(${1 - 0.14 * tqA} 1) translate(${-turn * 30} ${-HY}) rotate(${beardSway} 0 -452)` : `translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
+          <g transform={look.face?.clean ? `rotate(${beardSway} 0 -452)` : tq ? `translate(${turn * 30} 0) translate(${turn * 30} ${HY}) scale(${1 - 0.14 * tqA} 1) translate(${-turn * 30} ${-HY}) rotate(${beardSway} 0 -452)` : `translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g>
           <g transform={tq ? `translate(${turn * 68} ${pitch * 24}) scale(${1 - 0.3 * tqA} 1)` : `translate(${turn * 42} ${pitch * 24}) scale(${1 - 0.18 * Math.abs(turn)} 1)`}>
           {/* cheeks */}
           <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
           <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
-          {mouth()}
-          {mustache()}
+          {look.face?.clean ? (<>{cleanLip()}{cleanStache()}{mouth()}</>) : (<>{mouth()}{mustache()}</>)}
           <g transform={tq ? (turn > 0 ? `translate(-46 ${HY}) scale(${1 - 0.46 * tqA} ${1 - 0.08 * tqA}) translate(46 ${-HY})` : `translate(-46 ${HY}) scale(${1 + 0.04 * tqA}) translate(46 ${-HY})`) : turn > 0.15 ? `translate(-50 ${HY}) scale(${1 - 0.2 * turn}) translate(50 ${-HY})` : ''}>{eye(-46, -1)}</g>
           <g transform={tq ? (turn < 0 ? `translate(46 ${HY}) scale(${1 - 0.46 * tqA} ${1 - 0.08 * tqA}) translate(-46 ${-HY})` : `translate(46 ${HY}) scale(${1 + 0.04 * tqA}) translate(-46 ${-HY})`) : turn < -0.15 ? `translate(50 ${HY}) scale(${1 + 0.2 * turn}) translate(-50 ${-HY})` : ''}>{eye(46, 1)}</g>
           {/* nose */}
@@ -1782,7 +1892,7 @@ export const Person: React.FC<PersonProps> = ({
               {hasBeard && under.length > 0 && (
                 <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
                   <clipPath id={`${uid}bchin`}><rect x={-700} y={HY + HR - 12} width={1400} height={1400} /></clipPath>
-                  <g clipPath={`url(#${uid}bchin)`}><g transform={`translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g></g>
+                  <g clipPath={`url(#${uid}bchin)`}><g transform={look.face?.clean ? `rotate(${beardSway} 0 -452)` : `translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g></g>
                 </g>
               )}
               {draw(over)}

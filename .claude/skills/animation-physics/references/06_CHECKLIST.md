@@ -86,3 +86,10 @@ on the Stickman channel together with RETENTION_SPEC and RIG_ENGINE_SPEC checks.
 | Horse (withers) | 1.4–1.7 m (≈ the rider's shoulder); donkey 0.9–1.2 m; camel hump 1.9–2.1 m |
 | Newborn | 50 cm long, head ≈ 1/4 of the body; toddler (2 yrs) ≈ 85 cm |
 | Car (sedan / SUV), Stickman modern | 4.5–5 m long, 1.45 / 1.75 m tall (roof ≈ an adult's eye/forehead height) |
+
+## Explicit hand targets on the 2D rig (owner 2026-12-11, forgive v1)
+- Run `npx tsx tools/qa_arm_targets.ts NAME,lx,ly,rx,ry …` on every explicit `hands` target: no ELBOW-IN-TORSO (elbow folded
+  onto the stomach), no ELBOW-FLARED (wings with forearms crossing back in). Then look at the arms at full size.
+- Front-view gestures with the hands near the body (plea, "empty hands", offering): pass `elbowsAtSides` — the elbow stays at
+  the side and the forearm foreshortens toward the camera, as a real arm does. Hands at ±100–112 just below the belt = hands on
+  hips: never for a humble or pleading person.

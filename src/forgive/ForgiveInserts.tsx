@@ -158,7 +158,15 @@ export const I6: React.FC<ShotProps> = ({t}) => {
   const loss = ramp(t, T.onto, 0.9);                         // your silver goes
   const A = {x: 290, y: 690}, B = {x: 790, y: 690};          // his tablet (left) · yours (right) — both lying on your table
   const gx = lerp(A.x, B.x, move), gy = lerp(A.y, B.y, move) - 150 * Math.sin(move * Math.PI) - 60 * lift * (1 - move);
-  const cam = {x: 540, y: lerp(870, 850, smooth((t - T.but1) / 4.8)), z: lerp(1.05, 1.0, smooth((t - T.but1) / 4.8)), r: 0.6};
+  // two framings: both tablets side by side, then on "onto" a hard reframe close on YOUR tablet as the debt carves into it
+  // three framings: CLOSE on HIS wiped tablet (the writing lifts off: it didn't vanish) → WIDE on both tablets as it moves
+  // ("off his tablet") → CLOSE on YOURS as it carves in ("onto you")
+  const first = t < T.moved - 0.05, close = t >= T.onto - 0.05;
+  const cam = close
+    ? {x: 700, y: 840, z: 1.3 + 0.04 * smooth((t - T.onto) / 1.2), r: 1.2}
+    : first
+      ? {x: 380, y: 800, z: 1.32 + 0.05 * smooth((t - T.but1) / 2.8), r: -1}
+      : {x: 540, y: lerp(870, 850, smooth((t - T.moved) / 1.0)), z: 1.0, r: 0.6};
   // your silver, in front of YOUR tablet: it goes, stack by stack, as the debt lands on you
   const stacks = [[660, 935], [755, 960], [850, 935], [710, 1015], [805, 1020]];
   const lab = (x: number, text: string, at: number, color = '#FFFFFF') => {
@@ -188,8 +196,8 @@ export const I6: React.FC<ShotProps> = ({t}) => {
         </Svg>
       </Wrap2>
       <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
-        {lab(290, 'HIS', T.silver2 - 0.3)}
-        {lab(790, 'YOURS', T.silver2 - 0.3, '#FFE08A')}
+        {!close && !first && lab(290, 'HIS', T.moved - 0.05)}
+        {!close && !first && lab(790, 'YOURS', T.moved - 0.05, '#FFE08A')}
         <Label x={540} y={300} text="IT DIDN'T VANISH" size={54} color="#FFFFFF" t={t} at={T.vanish} until={T.moved - 0.1} />
         <Label x={540} y={300} text="THE DEBT → YOU" size={62} color="#FFE08A" t={t} at={T.onto} />
       </svg>

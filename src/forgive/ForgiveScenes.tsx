@@ -10,9 +10,12 @@ import {CharacterRig} from '../engine/CharacterRig';
 import {Cam3Key, Char3, Stylized3DEnvironment, V3, camAt, makeCamera, project} from '../engine/Stylized3DEnvironment';
 import {OtsShoulder} from '../engine/OtsShoulder';
 import {PaintedPreset, PaintedWorld, paintedCharLight, paintedRig, PAINTED_PRESETS} from '../engine/PaintedLight';
-import {Look} from '../characters/Person';
-import {CHRIST} from '../characters/cast';
-import {PETER_ICON} from '../lore/loreCast';
+import {Look, withCleanBeard} from '../characters/Person';
+import {CHRIST as CHRIST_BASE} from '../characters/cast';
+import {PETER_ICON as PETER_BASE} from '../lore/loreCast';
+/** owner 2026-12-11: CLEAN facial hair on every bearded man (lips + smile readable, beard follows the turned face) */
+const CHRIST = withCleanBeard(CHRIST_BASE);
+const PETER_ICON = withCleanBeard(PETER_BASE);
 import {JOHN_APOSTLE} from '../god/GodProps';
 import {HerodianLamp, LampGlow} from '../props/Period1st';
 import {DAY, Label, Over, Stamp, Wrap, YardView, clamp, easeOut, fr, lerp, punchAt, ramp, shakeAt, smooth, INK} from '../joseph/JosephScenes';
@@ -24,22 +27,22 @@ import {ShotProps, T} from './forgiveTimes';
 
 /* ---------------- looks ---------------- */
 /** the debtor: a poor working man — undyed, mended wool tunic, rope belt, short hair, a short beard, no mantle */
-export const DEBTOR: Look = {skin: '#C99064', skinShade: '#A8744C', robe: '#A8946E', robeShade: '#8A7652', sleeves: 'normal', sleeveColor: '#A8946E',
+export const DEBTOR: Look = withCleanBeard({skin: '#C99064', skinShade: '#A8744C', robe: '#A8946E', robeShade: '#8A7652', sleeves: 'normal', sleeveColor: '#A8946E',
   belt: '#6B4A2B', hair: '#2E2219', hairStyle: 'short', beard: 'short', beardColor: '#2E2219', feet: '#5A3E26',
-  face: {eyeGap: 44, eyeScale: 1.0, eyeShape: 'round', nose: 'button', stache: 'thin', brow: 1.05, blush: 0, long: 0.98}} as Look;
+  face: {eyeGap: 44, eyeScale: 1.0, eyeShape: 'round', nose: 'button', stache: 'thin', brow: 1.05, blush: 0, long: 0.98}} as Look);
 /** the lender ("you"): a well-off townsman — a dyed blue-grey tunic with dark clavi, a striped mantle, a white headcloth.
     Seen ONLY from behind (it is the viewer's own place in the story) */
-export const LENDER: Look = {skin: '#D6A27A', skinShade: '#B8845C', robe: '#4E6478', robeShade: '#3A4C5C', sleeves: 'normal', sleeveColor: '#4E6478',
+export const LENDER: Look = withCleanBeard({skin: '#D6A27A', skinShade: '#B8845C', robe: '#4E6478', robeShade: '#3A4C5C', sleeves: 'normal', sleeveColor: '#4E6478',
   stripes: '#2A2A30', belt: '#7A5A30', himation: '#B89A62', hairStyle: 'short',
-  beard: 'trimmed', beardColor: '#3A2A1E', hair: '#2E2219'} as Look;
+  beard: 'trimmed', beardColor: '#3A2A1E', hair: '#2E2219'} as Look);
 /** the king of the parable (Matthew 18:23): a Near-Eastern king — purple robe, gold belt, a gold diadem, a deep red mantle */
-export const KING: Look = {skin: '#D4A07A', skinShade: '#B6825C', robe: '#5A2A62', robeShade: '#442050', sleeves: 'normal', sleeveColor: '#5A2A62',
+export const KING: Look = withCleanBeard({skin: '#D4A07A', skinShade: '#B6825C', robe: '#5A2A62', robeShade: '#442050', sleeves: 'normal', sleeveColor: '#5A2A62',
   belt: '#C9A24A', himation: '#8A2420', head: 'diadem', headColor: '#D8B048', hair: '#5A4636', hairStyle: 'short',
-  beard: 'full', beardColor: '#6A5646', face: {eyeGap: 46, eyeScale: 0.94, eyeShape: 'almond', nose: 'long', stache: 'full', lines: true, brow: 1.1, blush: 0, smile: 0.2, long: 1.04}} as Look;
+  beard: 'full', beardColor: '#6A5646', face: {eyeGap: 46, eyeScale: 0.94, eyeShape: 'almond', nose: 'long', stache: 'full', lines: true, brow: 1.1, blush: 0, smile: 0.2, long: 1.04}} as Look);
 /** the servant who owes 10,000 talents: a steward's plain linen tunic and a short dark cloak */
-export const SERVANT: Look = {skin: '#CC9468', skinShade: '#AC7650', robe: '#D2C4A2', robeShade: '#B4A682', sleeves: 'normal', sleeveColor: '#D2C4A2',
+export const SERVANT: Look = withCleanBeard({skin: '#CC9468', skinShade: '#AC7650', robe: '#D2C4A2', robeShade: '#B4A682', sleeves: 'normal', sleeveColor: '#D2C4A2',
   belt: '#6B4A2B', himation: '#5A4A3A', hair: '#2A1E16', hairStyle: 'short', beard: 'trimmed', beardColor: '#2A1E16',
-  face: {eyeGap: 43, eyeShape: 'deep', nose: 'hook', stache: 'thin', blush: 0}} as Look;
+  face: {eyeGap: 43, eyeShape: 'deep', nose: 'hook', stache: 'thin', blush: 0}} as Look);
 
 /* ---------------- light presets ---------------- */
 /** the lender's room: one warm lamp on the table + the bright doorway behind the debtor (rim on his edges) */
@@ -60,7 +63,7 @@ const toChar = (w: Who, t: number, cl: {color: string; angle: number; strength: 
     <g>
       {w.glow ? <g style={{mixBlendMode: 'screen'}}><ellipse cx={p.x} cy={p.y - 380 * p.scale} rx={330 * p.scale} ry={560 * p.scale} fill="#FFF0C8" opacity={0.3 * w.glow} style={{filter: `blur(${60 * p.scale}px)`}} /></g> : null}
       <CharacterRig look={w.look} holy={w.holy} x={p.x} y={p.y} scale={p.scale} t={t} seed={w.seed} flip={w.flip} shadow={false}
-        acting={w.acting ?? [[-1, 'neutral']]} pose={w.pose} hands={w.hands} handShape={w.handShape} actionAt={w.actionAt}
+        acting={w.acting ?? [[-1, 'neutral']]} pose={w.pose} hands={w.hands} handShape={w.handShape} elbowsAtSides actionAt={w.actionAt}
         turn={w.turn} aim={w.aim} pitch={w.pitch} tilt={w.tilt} viseme="X" walking={w.walking} walkSpeed={w.walkSpeed} back={w.back}
         turnMode={w.threeQ ? 'threeQuarter' : undefined} feetHidden={w.feetHidden} light={cl} formLight bounce={bounce} />
     </g>
@@ -136,8 +139,8 @@ const DoorSpill: React.FC<{cam: THREE.PerspectiveCamera; o?: number}> = ({cam, o
 const D = ROOM.debtor, DH: V3 = [D[0], 1.5, D[2]];
 const LAMP_ON_TABLE: V3 = [ROOM.table[0] + 0.35, ROOM.tableTop + 0.02, ROOM.table[2] + 0.28];
 /** the debtor pleading (hands half-raised, empty) — reachable targets: elbows down, hands at chest height */
-const PLEAD = {l: [-50, -272] as [number, number], r: [50, -272] as [number, number]};
-const OPEN = {l: [-118, -292] as [number, number], r: [118, -292] as [number, number]};
+const PLEAD = {l: [-124, -260] as [number, number], r: [124, -260] as [number, number]};   // owner 2026-12-11: elbows at his sides, palms up at the waist (was hands crossed at the belt)
+const OPEN = {l: [-152, -266] as [number, number], r: [152, -266] as [number, number]};    // wider "empty hands" — elbows stay at the sides (elbowsAtSides)
 const REST = {l: [-104, -218] as [number, number], r: [104, -218] as [number, number]};
 const mixH = (a: {l: [number, number]; r: [number, number]}, b: {l: [number, number]; r: [number, number]}, k: number) => ({
   l: [lerp(a.l[0], b.l[0], k), lerp(a.l[1], b.l[1], k)] as [number, number], r: [lerp(a.r[0], b.r[0], k), lerp(a.r[1], b.r[1], k)] as [number, number]});
@@ -173,13 +176,13 @@ export const S2: React.FC<ShotProps> = ({t}) => (
 
 /* S3 (5.52 → 6.82): CU — "His hands are empty," — he lifts them, palms up, nothing in them */
 export const S3: React.FC<ShotProps> = ({t}) => {
-  const up = easeOut((t - (T.hands - 0.15)) / 0.4);
+  const up = smooth((t - (T.hands - 0.25)) / 0.5);                   // eased in AND out (an ease-out start snapped in 1 frame)
   return (
     <RoomView t={t} preset={LAMP_F} seed="f3" bg="#1A120C" grade="trial"
       keys={[fr(5.52, DH, 2.0, 620, -34, -6, 34), fr(6.9, DH, 1.85, 620, -30, -6, 34)]}
       set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE}}
       people={[debtor(t, {acting: [[-1, 'concern', 0.8], [T.empty, 'plea', 0.9]], aim: [-0.4, 0.15], turn: -0.45, threeQ: true, pitch: 0.05,
-        hands: mixH(REST, OPEN, up), handShape: {l: 'palmUp', r: 'palmUp'}})]} />
+        hands: mixH(REST, OPEN, up), handShape: {l: up > 0.35 ? 'palmUp' : 'relaxed', r: up > 0.35 ? 'palmUp' : 'relaxed'}})]} />
   );
 };
 
@@ -207,7 +210,7 @@ export const S7: React.FC<ShotProps> = ({t}) => (
       {id: 'christ', look: CHRIST, holy: true, seed: 61, pos: [-0.3, 0, -0.9], pose: 'explain', acting: [[-1, 'calm']], turn: 0.35, threeQ: true, aim: [0.5, 0.05]},
       {id: 'john', look: JOHN_APOSTLE, holy: true, seed: 64, pos: [0.5, 0, -1.9], acting: [[-1, 'curious', 0.6]], turn: -0.5, threeQ: true, aim: [-0.6, 0],
         hands: {l: [-104, -218], r: [104, -218]}},
-      {id: 'peter', look: PETER_ICON, holy: true, seed: 63, pos: [0.95, 0, 0.15], acting: [[-1, 'awe', 0.6]], turn: -0.5, threeQ: true, aim: [-0.6, -0.05],
+      {id: 'peter', look: PETER_ICON, holy: true, seed: 63, pos: [0.95, 0, 0.15], acting: [[-1, 'curious', 0.55]], turn: -0.5, threeQ: true, aim: [-0.6, -0.05],
         hands: {l: [-104, -218], r: [104, -218]}},
     ]}
     overlay={() => <Stamp text="MATTHEW 18" t={t} at={T.story} />} />
@@ -237,8 +240,21 @@ export const S9: React.FC<ShotProps> = ({t}) => (
   <RoomView t={t} preset={HALL_P} seed="f9" bg="#2A1E14" grade="covenant"
     keys={[{t: 19.12, pos: [0.6, 0.45, 0.4], target: [2.2, 0.7, -3.2], fov: 44}, {t: 20.7, pos: [0.4, 2.9, 0.9], target: [2.25, 1.5, -3.3], fov: 44}]}
     set={<ThroneHall t={t} heap={1} />}
-    people={[king(t, {aim: [0.4, 0.3]}), servant(t, {back: true})]} />
+    people={[king(t, {aim: [0.4, 0.3]}), servant(t, {back: true})]}
+    overlay={() => <>
+      {/* the high window's shaft falling across the silver (value range + a lit focal area), and coins catching it */}
+      <g style={{mixBlendMode: 'screen'}}>
+        <path d="M 120 -40 L 520 -40 L 980 1500 L 420 1500 Z" fill="#FFD9A0" opacity={0.16} style={{filter: 'blur(40px)'}} />
+        {HEAP_GLINTS.map(([x, y, ph], i) => {
+          const k = Math.max(0, Math.sin(t * 2.6 + ph * 6.3)) ** 6;
+          return <path key={i} d={`M ${x - 14} ${y} L ${x} ${y - 3} L ${x + 14} ${y} L ${x} ${y + 3} Z M ${x} ${y - 14} L ${x + 3} ${y} L ${x} ${y + 14} L ${x - 3} ${y} Z`} fill="#FFF6DE" opacity={0.85 * k} />;
+        })}
+      </g>
+      <rect width={1080} height={1920} fill="url(#heapVig)" />
+      <defs><radialGradient id="heapVig" cx="0.55" cy="0.45" r="0.75"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.55} /></radialGradient></defs>
+    </>} />
 );
+const HEAP_GLINTS: [number, number, number][] = [[430, 820, 0.1], [610, 960, 0.5], [520, 1120, 0.8], [700, 760, 0.3], [380, 1040, 0.65], [760, 1010, 0.9], [560, 880, 0.2], [650, 1180, 0.45]];
 
 /* S10 (20.58 → 22.84): "60 million days of wages." — WIDE high: the heap dwarfs the man on his knees; the count runs up */
 const WIDE_HALL: Cam3Key[] = [{t: 20.58, pos: [-2.6, 2.9, 4.4], target: [1.4, 1.0, -3.2], fov: 46}, {t: 22.9, pos: [-2.35, 2.8, 4.0], target: [1.4, 1.05, -3.2], fov: 45}];
@@ -263,7 +279,7 @@ export const S11: React.FC<ShotProps> = ({t}) => {
       keys={[fr(22.84, KH, 2.05, 640, 24, -16, 34), fr(24.4, KH, 1.85, 640, 20, -15, 34)]}
       set={<ThroneHall t={t} heap={1} />}
       people={[king(t, {acting: [[-1, 'solemn'], [T.forgives - 0.15, 'gentle', 0.9]], aim: [0.25, 0.55], pitch: 0.35, turn: 0.15, threeQ: true,
-        hands: {l: REST.l, r: [lerp(104, 150, give), lerp(-218, -282, give)]}, handShape: {l: 'relaxed', r: give > 0.4 ? 'palmUp' : 'relaxed'}})]}
+        hands: {l: REST.l, r: [lerp(104, 168, give), lerp(-218, -262, give)]}, handShape: {l: 'relaxed', r: give > 0.4 ? 'palmUp' : 'relaxed'}})]}
       overlay={() => <Stamp text="MATTHEW 18:27" t={t} at={T.forgives} />} />
   );
 };
@@ -329,24 +345,44 @@ export const S16: React.FC<ShotProps> = ({t}) => {
 export const S17: React.FC<ShotProps> = ({t}) => {
   const glow = 0.15 + 0.5 * ramp(t, T.into, 1.4) + 0.45 * ramp(t, T.break, 0.25);
   const roll = easeOut((t - T.break) / 0.45);
-  const flash = clamp(1 - (t - T.break) * 10) * (t >= T.break ? 1 : 0);
+  const flash = clamp(1 - (t - T.break) * 16) * (t >= T.break ? 1 : 0);   // a 2-frame light flash (never a dissolve)
   return (
     <GolView t={t} preset={DAWN} seed="f17" grade="revelation" thief={null} christ={null} other={null}
       roll={[roll, 0, 0, 0, 0]} glow={[glow, 0, 0, 0, 0]}
       keys={[{t: 37.66, pos: [T0.x + 2.2, TF + 1.5, TOMB_Z + 6.4], target: [T0.x - 0.2, TF + 0.95, DOOR_Z], fov: 42},
-        {t: 41.8, pos: [T0.x + 1.6, TF + 1.35, TOMB_Z + 5.2], target: [T0.x - 0.2, TF + 0.9, DOOR_Z], fov: 40}]}
+        {t: T.into - 0.17, pos: [T0.x + 1.95, TF + 1.45, TOMB_Z + 5.9], target: [T0.x - 0.2, TF + 0.95, DOOR_Z], fov: 42},
+        // hard reframe on "into death": lower and closer, the sealed doorway big in frame
+        {t: T.into - 0.16, pos: [T0.x + 1.1, TF + 0.85, TOMB_Z + 4.3], target: [T0.x - 0.3, TF + 0.85, DOOR_Z], fov: 40},
+        {t: 41.8, pos: [T0.x + 0.9, TF + 0.8, TOMB_Z + 3.8], target: [T0.x - 0.3, TF + 0.85, DOOR_Z], fov: 39}]}
       shake={shakeAt(t, T.break, 6)} punch={punchAt(t, T.break, 0.08)}
       overlay={(cam) => {
         const d = project(cam, DOOR);
         const pxm = Math.abs(project(cam, [DOOR[0], DOOR[1] + 1, DOOR[2]]).y - d.y);
-        const out = ramp(t, T.break, 0.5);
+        const out = ramp(t, T.break, 0.15);                  // the light bursts out (fast: not a dissolve)
         return <>
+        {/* the opening has DEPTH: dark sides + lintel shadow (multiply) and a warm glow deep inside, brightest low in the middle */}
+        {(() => {
+          const fy = TF, a2 = project(cam, [T0.x - 0.4, fy + 1.18, DOOR_Z]), b2 = project(cam, [T0.x + 0.4, fy + 0.1, DOOR_Z]);
+          const x0 = Math.min(a2.x, b2.x), w = Math.abs(b2.x - a2.x), y0 = a2.y, h = b2.y - a2.y;
+          const k = clamp(glow), open = roll * roll;               // only once the stone has rolled clear (never over the stone)
+          if (open < 0.02) return null;
+          return <g opacity={open}>
+            <defs>
+              <radialGradient id="tdIn" cx="0.5" cy="0.62" r="0.62"><stop offset="0" stopColor="#FFF0C8" stopOpacity={0.75 * k} /><stop offset="0.55" stopColor="#F2C880" stopOpacity={0.35 * k} /><stop offset="1" stopColor="#F2C880" stopOpacity={0} /></radialGradient>
+              <linearGradient id="tdSide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#2A1E14" stopOpacity={0.7} /><stop offset="0.25" stopColor="#2A1E14" stopOpacity={0} /><stop offset="0.75" stopColor="#2A1E14" stopOpacity={0} /><stop offset="1" stopColor="#2A1E14" stopOpacity={0.6} /></linearGradient>
+              <linearGradient id="tdTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2A1E14" stopOpacity={0.75} /><stop offset="0.3" stopColor="#2A1E14" stopOpacity={0} /></linearGradient>
+            </defs>
+            <rect x={x0} y={y0} width={w} height={h} fill="url(#tdSide)" style={{mixBlendMode: 'multiply'}} />
+            <rect x={x0} y={y0} width={w} height={h} fill="url(#tdTop)" style={{mixBlendMode: 'multiply'}} />
+            <rect x={x0} y={y0} width={w} height={h} fill="url(#tdIn)" style={{mixBlendMode: 'screen'}} />
+          </g>;
+        })()}
         {/* light pouring out of the doorway: a broad soft bloom + rays fanning out (never a disc at anyone's head) */}
         <g style={{mixBlendMode: 'screen'}}>
-          <ellipse cx={d.x} cy={d.y} rx={pxm * (0.7 + 0.9 * out)} ry={pxm * (0.8 + 0.7 * out)} fill="#FFE7B0" opacity={0.35 * glow + 0.35 * out} style={{filter: `blur(${pxm * 0.35}px)`}} />
+          <ellipse cx={d.x} cy={d.y} rx={pxm * (0.45 + 0.35 * out)} ry={pxm * (0.55 + 0.3 * out)} fill="#FFE7B0" opacity={0.22 * glow + 0.2 * out} style={{filter: `blur(${pxm * 0.25}px)`}} />
           {[-62, -38, -16, 8, 30, 54].map((a, i) => (
             <path key={i} d={`M ${d.x} ${d.y} L ${d.x + Math.sin(((a - 5) * Math.PI) / 180) * pxm * 6} ${d.y + Math.cos(((a - 5) * Math.PI) / 180) * pxm * 6 * -0.2 + pxm * 2.2} L ${d.x + Math.sin(((a + 5) * Math.PI) / 180) * pxm * 6} ${d.y + Math.cos(((a + 5) * Math.PI) / 180) * pxm * 6 * -0.2 + pxm * 2.2} Z`}
-              fill="#FFE3A0" opacity={0.16 * out} style={{filter: 'blur(10px)'}} />
+              fill="#FFE3A0" opacity={0.12 * out} style={{filter: 'blur(10px)'}} />
           ))}
         </g>
         <rect width={1080} height={1920} fill="#FFE6A8" opacity={0.55 * flash} />
@@ -361,14 +397,18 @@ export const S17: React.FC<ShotProps> = ({t}) => {
 const CF = feetY('christ');
 const TAB: V3 = [CROSS.christX + 0.0, CF + 0.62, CROSS.z - 0.14 + 0.085];
 export const S18Picture: React.FC<{t: number}> = ({t}) => {
-  const tilt = smooth((t - 42.3) / 2.2);
+  const CUT = T.cross - 0.16;                                   // hard cut on "The cross…"
+  const tilt = t >= CUT ? 1 : 0;
   const keys: Cam3Key[] = [
     {t: 41.7, pos: [1.25, CF + 0.55, 2.1], target: [TAB[0], TAB[1] + 0.05, TAB[2]], fov: 34},
-    {t: 45.9, pos: [1.6, CF + 0.35, 2.6], target: [0, CF + 1.15, -0.1], fov: 36},
+    {t: CUT - 0.001, pos: [1.1, CF + 0.55, 1.85], target: [TAB[0], TAB[1] + 0.05, TAB[2]], fov: 33},
+    // the low wide: the whole cross against the evening sky, the tablet nailed low on the upright; push in on "costs"
+    {t: CUT, pos: [2.0, CF + 0.2, 3.8], target: [0, CF + 1.35, -0.1], fov: 40},
+    {t: 45.9, pos: [1.7, CF + 0.25, 3.2], target: [0, CF + 1.3, -0.1], fov: 39},
   ];
   return (
     <GolView t={t} preset={EVENING} seed="f18" under={() => <EveningFill />} grade="revelation" thief={null} christ={null} other={null} roll={[0, 0, 0, 0, 0]}
-      sun={{x: 420, y: lerp(560, 760, tilt), o: 1}} keys={keys}
+      sun={{x: 420, y: lerp(560, 760, tilt), o: 1}} keys={keys} punch={punchAt(t, T.costs, 0.07)}
       overlay={(cam) => {
         // the tablet on the upright, nailed through its top frame: project its four corners so it sits ON the wood in perspective
         const c = (dx: number, dy: number) => project(cam, [TAB[0] + dx, TAB[1] + dy, TAB[2]]);

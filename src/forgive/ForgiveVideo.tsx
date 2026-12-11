@@ -72,7 +72,7 @@ export const ForgiveVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
           <Body />
         </LoopWhip>
         {!hideCaptions && (t < CUT2
-          ? <HookHeadline tl={tlF} lines={["COULDN'T GOD", 'JUST FORGIVE?']} keyWords={['FORGIVE?']} until={CUT2} top={300} size={108} />
+          ? <HookHeadline tl={tlF} lines={["COULDN'T GOD JUST", 'FORGIVE US?']} keyWords={['FORGIVE']} until={CUT2} top={300} size={108} />
           : <Captions tl={tlF} options={CAPTIONS} top={CAPTION_LOCK.top} size={CAPTION_LOCK.size} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />)}
         <Audio src={staticFile('forgive/voice.mp3')} />
         {/* foley: a low hit on frame 0, whoosh before cuts, the frame-65 whip, pops on labels, a real wax scrape under the
