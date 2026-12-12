@@ -69,6 +69,13 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   shared TOOLS and craft lessons it borrows from this channel; Christian and Stickman RULES do not apply). Files:
 #   jobs_channel/ (research, logs, ideas), src/jobs/ (code, own rig), public/jobs/ (media, git-ignored). Top priority there:
 #   CRISP believable motion (references/CRISP_MOTION.md) and the channel's OWN character designs (never the reference look).
+#   TOPIC (owner 2026-12-12, "the historic jobs one"): historic + modern OCCUPATIONS — "what it was actually like to work as X".
+#   ROUTING: when the owner pastes a Jobs script, names a job, or says "Animate a scene about [Occupation]" (no Bible/Christian
+#   context) → (1) load jobs-channel + `master-director` + `human-biomechanics-physics` + `wardrobe-and-environments`;
+#   (2) look the job up in `occupations-database` (4 attributes, Commands line, period traps, all-ages note); (3) map EVERY
+#   beat to commands with `python3 tools/jobs_beatmap.py <script.txt> --job "<Job>"` + `animation-commands` (code:
+#   src/jobs/engine/commands.ts, presets.ts, WorkProps.tsx; triggers /walk-heavy … /shift-progression) BEFORE any scene code.
+#   These five skills are JOBS ONLY — never use them for the Christian or Stickman channels.
 # ★★ TWO CHANNELS (owner, 2026-12-06): this repo also makes videos for the owner's SECOND channel, "STICKMAN VIDEOS"
 #   (narrated twist-story Shorts, 2D "Doodle Folk" stick characters in Blender 3D rooms). When the owner says "Stickman
 #   videos" / "stickman" / "the other channel" → load `.claude/skills/stickman-videos/` and follow ONLY its rules (the

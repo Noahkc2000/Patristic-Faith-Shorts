@@ -36,6 +36,21 @@ Channel rules never cross: a skill marked ✝ is Christian-only, ✦ Stickman-on
 | S7 | Draft QA (automatic) | AUTO-QA hook → `tools/qa_all.py` (Stickman mode) · ⇄ `frame-critic` · ⇄ `/physics-audit` · `PRE_RENDER_CHECKLIST.md` | "Caught and fixed" list |
 | S8 | Master + deliver + log | `tools/master_stick.sh` / master_polish → `qa_all.py --final` · SendUserFile · title, Fork comment · `docs/opener_log_stickman.md` row · stickman LESSONS.md | final PASS |
 
+## Jobs channel (historic + modern occupations — "what it was actually like to work as X"; owner 2026-12-12)
+| # | Stage | Load / run (in order) | Evidence it was done |
+|---|---|---|---|
+| J0 | Any Jobs request | ✦ `jobs-channel` (+ LESSONS.md) · ✦ `master-director` · ✦ `human-biomechanics-physics` · ✦ `wardrobe-and-environments` — Christian + Stickman rules OFF | skills named in the reply |
+| J1 | Idea → script | ✦ `occupations-database` job card (period traps = hooks) · master-director §1 story shape · ⇄ `retention-script` → `python3 tools/qa_script.py` ≥ 85 · ⇄ `swipe-stopper` → `pick_opener.py --log jobs_channel/opener_log.md` | script table + sources.md |
+| J2 | Voice → timings | `tools/stt.py` · `tools/tighten_vo.py` · `tools/qa_pacing.py` · jobs-channel TEXT_AND_SOUND §2 | words.json |
+| J3 | Beat map | `python3 tools/jobs_beatmap.py <script.txt> --job "<Job>" --words <words.json>` · ✦ `animation-commands` (every beat → a command; interrupt every 1.5–2.5 s) | beat map table |
+| J4 | Build | `src/jobs/engine/commands.ts` + `presets.ts` + `WorkProps.tsx` · Jobs rig `src/jobs/rig/` · jobs-channel CRISP_MOTION + CHARACTER_BIBLE + VISUAL_STYLE · ⇄ `animation-physics` (04 HOLDING) · ⇄ `tool-handling` · ⇄ `motion-lab` · ⇄ `staging-logic` · ⇄ `object-truth` · ⇄ `scene-detail` · ⇄ `painted-light` | code_check hook silent |
+| J5 | Sound | master-director §5 sync rules (cues come from the commands' `cues`) · ⇄ `viral-polish` SoundEngine | mix stems |
+| J6 | Draft QA | AUTO-QA → `tools/qa_all.py` · `qa_motion.py --shake <impact times>` · jobs-channel QA_CHECKLIST · ⇄ `frame-critic` · `/physics-audit` | "Caught and fixed" list |
+| J7 | Master + deliver + log | `qa_all.py --final` · SendUserFile · `jobs_channel/opener_log.md` + `video_log.md` · jobs-channel LESSONS.md | final PASS |
+
 ## Other commands
 - `/setup-account` — a new Claude account or fresh cloud environment (tools, sound library, keys, proof render).
-- Thumbnails / banners: Christian → THUMBNAILS.md + ThumbKit; Stickman → stickman SKILL.md §0b.
+- Thumbnails / banners: Christian → THUMBNAILS.md + ThumbKit; Stickman → stickman SKILL.md §0b; Jobs → jobs-channel TEXT_AND_SOUND §1.
+- Jobs trigger commands: /walk-heavy /crawl-tight /climb-ladder /brace-impact /exhausted-slump /flinch-hazard /swing-heavy-tool
+  /precision-craft /haul-load /operate-lever-valve /pour-molten-liquid /cam-macro-hands /cam-whip-cut /cam-dolly-tension
+  /cam-pov-hazard /shift-progression (Jobs channel only).

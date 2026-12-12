@@ -2,6 +2,7 @@
 import React from 'react';
 import {Composition} from 'remotion';
 import {JOBS_MOTION_FRAMES, JobsMotionTest} from './tests/JobsMotionTest';
+import {JOBS_COMMANDS_FRAMES, JobsCommandsTest, JobsCommandSheet} from './tests/JobsCommandsTest';
 import {JobsAnimals, JobsCastSheet, JobsExpressions, JobsHands, JobsTurnaround} from './sheets/JobsSheets';
 
 const FPS = 30, W = 1080, H = 1920;
@@ -13,5 +14,7 @@ export const JobsCompositions: React.FC = () => (
     <Composition id="JobsHands" component={JobsHands} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="JobsAnimals" component={JobsAnimals} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="JobsMotionTest" component={JobsMotionTest} durationInFrames={JOBS_MOTION_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="JobsCommandsTest" component={JobsCommandsTest} durationInFrames={JOBS_COMMANDS_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="JobsCommandSheet" component={JobsCommandSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
   </>
 );

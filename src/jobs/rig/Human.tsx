@@ -23,7 +23,10 @@ export type Look = {
 };
 /** Arm target in arm-length units from the shoulder. `elbow` 0 = elbow down-and-back (default, every relaxed/reaching
  *  arm); 1 = elbow OUT to the side (a front-view shrug / "V" arms) — blend it with the target so it never pops. */
-export type ArmT = {out: number; down: number; fwd: number; elbow?: number};
+export type ArmT = {out: number; down: number; fwd: number; elbow?: number;
+  /** opt-in: the target is the PALM centre (this fraction of the hand length past the wrist) instead of the wrist — use it
+   *  for every grip on a tool/rung/handle so the FIST, not the wrist, sits on the object. */
+  palm?: number};
 export type Pose = {
   armL?: ArmT; armR?: ArmT; handL?: HandName | HandShape; handR?: HandName | HandShape;
   thumbL?: number; thumbR?: number; backL?: boolean; backR?: boolean; wristL?: number; wristR?: number;
@@ -85,10 +88,29 @@ const LIMB_SH = 0.5;
  *  shoulder slope (0.13 made a "shoulder pad" bump above the line). */
 const SHOULDER_DROP = 0.17;
 
+/** Where a hand is, in the figure's own (rig-unit) space: the wrist point, the forearm direction (deg, + wrist turn),
+ *  the hand length and which side. A held tool is drawn FROM this (tool-handling: hands follow the tool, the tool is
+ *  parented to the hand). */
+export type HandFrame = {x: number; y: number; angle: number; handLen: number; side: 'l' | 'r'; depth: number};
+export type HoldFn = (h: HandFrame) => React.ReactNode;
 export type HumanProps = {
   look: Look; theta?: number; pose?: Pose; expr?: Expr | keyof typeof EXPR; viseme?: string; blink?: number;
   x?: number; y?: number; scale?: number; id: string; shadow?: boolean; lookX?: number; lookY?: number;
+  /** opt-in (2026-12-12): props held in each hand. `l`/`r` draw UNDER the fingers (a handle in a fist), `lOver`/`rOver`
+   *  draw over the hand (a lantern bail, a rope end). Drawn inside the arm, so they layer with it (far arm → behind body). */
+  hold?: {l?: HoldFn; r?: HoldFn; lOver?: HoldFn; rOver?: HoldFn};
+  /** opt-in: called with both hand frames each render (to aim a camera, place a spark, or check a grip in QA). */
+  onHands?: (h: {l: HandFrame; r: HandFrame}) => void;
 };
+
+/** Hand target (rig units, in the UPPER-BODY frame: x = character's left, y = down, z = forward, from the hip centre at
+ *  standing height) → the ArmT the rig wants. Lets tool code place the TOOL first and compute the hands from it. */
+export function armTo(L: Look, side: 'l' | 'r', target: V3, elbow = 0, palm?: number): ArmT {
+  const S = humanSkeleton(L);
+  const sx = (side === 'l' ? 1 : -1) * S.sw * 0.8, sy = S.shoulderY + SHOULDER_DROP * S.hh;
+  const sgn = side === 'l' ? 1 : -1;
+  return {out: (target[0] - sx) * sgn / S.armLen, down: (target[1] - sy) / S.armLen, fwd: target[2] / S.armLen, elbow, ...(palm ? {palm} : {})};
+}
 
 export function humanSkeleton(L: Look) {
   const hh = L.hh, total = L.heads * hh;
@@ -104,7 +126,7 @@ export function humanSkeleton(L: Look) {
     sw: L.shoulder * hh, hw: L.hip * hh, handLen: hh * (kid ? 0.5 : 0.58), headK};
 }
 
-export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr = 'content', viseme = 'X', blink = 0, x = 540, y = 1500, scale = 1, id, shadow = true, lookX, lookY}) => {
+export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr = 'content', viseme = 'X', blink = 0, x = 540, y = 1500, scale = 1, id, shadow = true, lookX, lookY, hold, onHands}) => {
   const c: Ctx = {cos: Math.cos(theta * D2R), sin: Math.sin(theta * D2R)};
   const S = humanSkeleton(L);
   const hh = S.hh;
@@ -162,7 +184,7 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
   const frontVis = c.cos > -0.1;
 
   // ---------- arms ----------
-  type ArmOut = {parts: Part[]; depth: number};
+  type ArmOut = {parts: Part[]; depth: number; frame: HandFrame};
   const arm = (side: 1 | -1): ArmOut => {   // side +1 = character's LEFT
     const t = (side > 0 ? pose.armL : pose.armR) ?? (side > 0 ? REST.armL : REST.armR);
     const sh = up(side * S.sw * 0.8, S.shoulderY + SHOULDER_DROP * hh + shrugY, 0);
@@ -171,7 +193,14 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
     const tg = up(side * S.sw * 0.8 + tgt0[0], S.shoulderY + SHOULDER_DROP * hh + shrugY + tgt0[1], tgt0[2]);
     const ek = clamp(t.elbow ?? 0);
     const pole: V3 = [side * lerp(0.22, 1, ek), lerp(0.6, 0.85, ek), lerp(-1, -0.15, ek)];   // elbow DOWN and back (never a chicken wing); out for a shrug
-    const {mid, end} = ik3(sh, tg, S.upper, S.fore, pole);
+    let {mid, end} = ik3(sh, tg, S.upper, S.fore, pole);
+    if (t.palm) {          // two refinement passes: pull the wrist back along the forearm so the palm lands on the target
+      for (let it = 0; it < 2; it++) {
+        const dx = end[0] - mid[0], dy = end[1] - mid[1], dz = end[2] - mid[2], dl = Math.hypot(dx, dy, dz) || 1;
+        const k = t.palm * S.handLen / dl;
+        ({mid, end} = ik3(sh, [tg[0] - dx * k, tg[1] - dy * k, tg[2] - dz * k], S.upper, S.fore, pole));
+      }
+    }
     const s2 = proj(c, ...sh), m2 = proj(c, ...mid), w2 = proj(c, ...end);
     const aw = (L.armW ?? 1) * hh;
     const out: Part[] = [];
@@ -183,7 +212,10 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
     const bk = (side > 0 ? pose.backL : pose.backR) ?? false;
     const hang = clamp((t.down - 0.6) / 0.3) * clamp(1 - Math.abs(t.fwd) * 2) * clamp(1 - t.out * 2);
     const edgeK = lerp(1, 0.62, hang * Math.abs(c.cos));
-    const hand = handParts(w2, dirDeg, S.handLen, hs, {thumbSide: ts, back: bk, skin: L.skin, edge: edgeK});
+    const hand0 = handParts(w2, dirDeg, S.handLen, hs, {thumbSide: ts, back: bk, skin: L.skin, edge: edgeK});
+    const frame: HandFrame = {x: w2[0], y: w2[1], angle: dirDeg, handLen: S.handLen, side: side > 0 ? 'l' : 'r', depth: depthOf(c, end[0], end[2])};
+    const hUnder = side > 0 ? hold?.l : hold?.r, hOver = side > 0 ? hold?.lOver : hold?.rOver;
+    const hand: Part[] = [...(hUnder ? [{jsx: <g>{hUnder(frame)}</g>}] : []), ...hand0, ...(hOver ? [{jsx: <g>{hOver(frame)}</g>}] : [])];
     // SEAMLESS SHOULDER: the arm's cap line fades out around the shoulder joint (no puppet pivot circle on the torso);
     // its edge line stays wherever the arm really crosses in front of the body.
     const shoulderHide = {c: s2 as [number, number], r: aw * 0.46};
@@ -217,7 +249,7 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
       const sEnd: P = [s2[0] + (m2[0] - s2[0]) * 0.6, s2[1] + (m2[1] - s2[1]) * 0.6];
       out.push({d: taperedLimb([sA, sEnd], [aw * 0.34, aw * 0.3]), fill: sleeveC, sh: aw * 0.06, shAmt: LIMB_SH, hide: [{c: s2 as [number, number], r: aw * 0.55}]});
     }
-    return {parts: out, depth: depthOf(c, mid[0], mid[2]) + depthOf(c, end[0], end[2])};
+    return {parts: out, depth: depthOf(c, mid[0], mid[2]) + depthOf(c, end[0], end[2]), frame};
   };
 
   // ---------- legs ----------
@@ -352,6 +384,7 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
 
   // ---------- assemble in depth order ----------
   const aL = arm(1), aR = arm(-1);
+  onHands?.({l: aL.frame, r: aR.frame});
   const lL = leg(1), lR = leg(-1);
   const legs = lL.depth >= lR.depth ? [lR, lL] : [lL, lR];
   // which arm is behind the torso: the one whose shoulder is farther from the viewer

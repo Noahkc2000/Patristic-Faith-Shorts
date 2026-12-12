@@ -1,6 +1,6 @@
 ---
 name: jobs-channel
-description: Make, plan, write, fix or QA anything for the owner's THIRD channel, the "Jobs channel" — animated twist-fable Shorts for all ages (an animal or simple person with one blind spot, a twist, then a mirror to everyday life: work, home, friends, money). Use whenever the owner says "Jobs channel", "jobs", "the fable channel", "the new channel" or "the third channel". It is SEPARATE from the Christian channel and the Stickman channel — their rules (reverence, Orthodox visuals, Scripture, Doodle Folk, Calm Voice Loud Picture) do NOT apply here; only the shared engine TOOLS are borrowed, with the improvements listed in references/FROM_CHRISTIAN_CHANNEL.md.
+description: Make, plan, write, fix or QA anything for the owner's THIRD channel, the "Jobs channel" — animated Shorts for all ages about historic and modern occupations ("what it was actually like to work as X"; owner 2026-12-12) and twist-fable Shorts (an animal or simple person with one blind spot, a twist, then a mirror to everyday life: work, home, friends, money). Use whenever the owner says "Jobs channel", "jobs", "the fable channel", "the new channel" or "the third channel". It is SEPARATE from the Christian channel and the Stickman channel — their rules (reverence, Orthodox visuals, Scripture, Doodle Folk, Calm Voice Loud Picture) do NOT apply here; only the shared engine TOOLS are borrowed, with the improvements listed in references/FROM_CHRISTIAN_CHANNEL.md.
 ---
 
 # Jobs channel — twist fables for every age
@@ -11,6 +11,23 @@ here changes the other two channels; nothing from their RULES comes here unless 
 
 Reference study: `jobs_channel/research/TWISTALE_ANALYSIS.md` (the "Twistale" channel, 9 Shorts measured). We learn the
 machine, never copy the property: no copied characters, art, captions, layouts or scripts.
+
+## ★ Topic + the job-video kit (owner 2026-12-12: "i want all of this specifically for this new channel the historic jobs one")
+The channel's subject is **historic and modern occupations** — "what it was actually like to work as X". Five Jobs-only
+skills do the heavy lifting; load them for every job video:
+| Skill | What it gives |
+|---|---|
+| `master-director` | job-video story shape, first 3 s, an interrupt every 1.5–2.5 s, camera by meaning, worker·tool·hazard framing (9:16 + 16:9), SFX sync |
+| `human-biomechanics-physics` | load classes (light → crushing), counter-balance, action → reaction phases, spring + bezier presets (`src/jobs/engine/presets.ts`) |
+| `occupations-database` | 37 job cards: movements, tools (real sizes/weights/physics), wardrobe, environment + hazards, Commands line, period traps |
+| `wardrobe-and-environments` | cloth secondary motion, 13 era lighting presets with hex values, particle library, grime over a shift |
+| `animation-commands` | the trigger commands (/walk-heavy … /shift-progression) with real code in `src/jobs/engine/commands.ts`; beat-map protocol |
+Routing: script or "animate a scene about [job]" → load the four rule skills → find the job card → `python3 tools/jobs_beatmap.py
+<script.txt> --job "<Job>"` → map every beat to a command → only then write scene code. QA comps: `JobsCommandsTest`
+(command demo) and `JobsCommandSheet` (pose sheet). **Open question for the owner:** keep the twist-fable shape below for
+job videos (a worker with one blind spot → twist → mirror), switch fully to the master-director "shift" shape (hook /
+clock-in / 3 tasks / re-hook / toll / payoff), or alternate. Until he answers, job videos use the master-director shape
+and keep this skill's all-ages rules, look, crisp motion and QA.
 
 ## Files (open the one the step needs)
 | File | Use it for |

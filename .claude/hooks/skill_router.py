@@ -12,16 +12,31 @@ except Exception:
     sys.exit(0)
 p = prompt.lower()
 
+# JOBS CHANNEL topic (owner 2026-12-12): historic + modern occupations. Job names come from the occupations database.
+import os, glob
+JOB_NAMES = set()
+for _f in glob.glob(os.path.join(os.path.dirname(__file__), '..', 'skills', 'occupations-database', '*.md')):
+    for _h in re.findall(r'^### (.+)$', open(_f, encoding='utf-8').read(), re.M):
+        for _n in re.split(r'/|&|,', re.sub(r'\(.*', '', _h)):
+            _n = _n.strip().lower()
+            if len(_n) > 4: JOB_NAMES.add(_n)
+JOB_TRIGGERS = r'/(walk-heavy|crawl-tight|climb-ladder|brace-impact|exhausted-slump|flinch-hazard|swing-heavy-tool|precision-craft|haul-load|operate-lever-valve|pour-molten-liquid|cam-macro-hands|cam-whip-cut|cam-dolly-tension|cam-pov-hazard|shift-progression)\b'
+CHRISTIAN_WORDS = r'\b(jesus|christ|god|bible|scripture|saint|st\.|apostle|church|gospel|prophet|moses|paul|peter|mary|theotokos|crucif|resurrect|biblical|psalm|temple|angel|forgive)'
+occupation = (re.search(JOB_TRIGGERS, p) is not None or
+              re.search(r'historic(al)? jobs?|occupations?\b|what it was (actually )?like to (work|be)|worst jobs?|deadliest jobs?', p) is not None or
+              (re.search(r'animate (a )?scene about|scene about', p) is not None and not re.search(CHRISTIAN_WORDS, p)) or
+              (any(n in p for n in JOB_NAMES) and not re.search(CHRISTIAN_WORDS, p) and not re.search(r'stick ?man', p)))
+
 VIDEO = r'\b(video|short|shorts|script|scene|shot|render|re-?render|animation|animate|voice ?over|vo\b|thumbnail|banner|hook|draft|caption|episode|idea|story|clip|mp3|frame|0:\d\d|map|route|torch|walking)'
-if not re.search(VIDEO, p):
+if not re.search(VIDEO, p) and not occupation:
     sys.exit(0)
 # questions about the system itself (skills, hooks, settings) are not video work
-if re.search(r'\b(skill|skills|hook|hooks|command|commands|settings|setup)\b', p) and not re.search(r'\b(make|build|render|fix|create|write)\b.*\b(video|short|scene|script)\b', p):
+if re.search(r'\b(skill|skills|hook|hooks|command|commands|settings|setup)\b', p) and not occupation and not re.search(r'\b(make|build|render|fix|create|write)\b.*\b(video|short|scene|script)\b', p):
     sys.exit(0)
 
 stick = bool(re.search(r'stick ?man|other channel|told by noah|second channel|doodle folk', p))
-jobs = bool(re.search(r'jobs? channel|fable channel|third channel|new channel|twistale|\bjobs\b', p))
-ch = ('JOBS CHANNEL (twist fables) — Christian + Stickman rules OFF' if jobs else
+jobs = bool(re.search(r'jobs? channel|fable channel|third channel|new channel|twistale', p)) or ((occupation or re.search(r'\bjobs\b', p) is not None) and not stick)
+ch = ('JOBS CHANNEL (historic + modern occupations; twist fables) — Christian + Stickman rules OFF' if jobs else
       'STICKMAN ("Told by Noah") — Christian-channel rules OFF' if stick else 'CHRISTIAN (Apostolic / Patristic Faith Animated)')
 
 stages = []
@@ -55,10 +70,10 @@ S = {
  'ref': '/act-it-out (tools/ref_motion.py → RefMotion.ts)',
 }
 J = {
- 'base': 'skill jobs-channel (SKILL.md + LESSONS.md; it lists the shared tools/skills it borrows) — Christian + Stickman RULES do not apply',
- 'idea': 'jobs-channel references/STORY_FORMULA.md (idea test, 5-part machine, last line first) · skill retention-script (`python3 tools/qa_script.py <script.txt> --answer "…"` ≥ 85) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log jobs_channel/opener_log.md`',
+ 'base': 'skill jobs-channel (SKILL.md + LESSONS.md; it lists the shared tools/skills it borrows) + skills master-director + human-biomechanics-physics + wardrobe-and-environments + occupations-database (look up the job card: 4 attributes, Commands line, period traps) — Christian + Stickman RULES do not apply',
+ 'idea': 'master-director §1 story shape (hook / clock-in / 3 tasks / re-hook / toll / payoff) + the job card\'s period traps for the hook · jobs-channel references/STORY_FORMULA.md (idea test, 5-part machine, last line first) · skill retention-script (`python3 tools/qa_script.py <script.txt> --answer "…"` ≥ 85) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log jobs_channel/opener_log.md`',
  'voice': 'tools/stt.py → tools/tighten_vo.py → tools/qa_pacing.py → tools/lipsync.sh (only the speaking character moves) · jobs-channel TEXT_AND_SOUND §2',
- 'build': 'jobs-channel CRISP_MOTION.md (★ every action) + CHARACTER_BIBLE.md + VISUAL_STYLE.md + CAMERA_AND_EDIT.md · skills animation-physics (04 HOLDING) + biomechanical-acting + motion-lab + tool-handling + object-truth + staging-logic + shot-design + scene-detail + painted-light · jobs-channel FROM_CHRISTIAN_CHANNEL.md lessons',
+ 'build': 'MAP EVERY BEAT TO COMMANDS FIRST: `python3 tools/jobs_beatmap.py <script.txt> --job "<Job>" [--words <words.json>]` → skill animation-commands (src/jobs/engine/commands.ts, WorkProps.tsx, presets.ts) · wardrobe-and-environments lighting preset + particles + /shift-progression grime · jobs-channel CRISP_MOTION.md (★ every action) + CHARACTER_BIBLE.md + VISUAL_STYLE.md + CAMERA_AND_EDIT.md · skills animation-physics (04 HOLDING) + biomechanical-acting + motion-lab + tool-handling + object-truth + staging-logic + shot-design + scene-detail + painted-light · jobs-channel FROM_CHRISTIAN_CHANNEL.md lessons',
  'qa': 'bash tools/render_qa.sh (AUTO-QA) · jobs-channel QA_CHECKLIST.md + CRISP_MOTION §0 ban list · skill frame-critic · qa_all.py --final · log jobs_channel/opener_log.md + video_log.md · "Caught and fixed" list',
  'thumb': 'jobs-channel TEXT_AND_SOUND §1 colours/fonts (our own look; never the reference channel layout)',
  'ref': '/act-it-out (tools/ref_motion.py → RefMotion.ts) — jobs-channel CRISP_MOTION §10',

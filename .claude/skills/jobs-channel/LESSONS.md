@@ -59,3 +59,28 @@ Other errors found on the sheets and fixed:
   layer off with a boolean — freeze the walk at the stop time and multiply every walk layer by `1 − settle` (and every idle
   layer by `settle`) so they ease out/in over ~6–10 frames. Check: qa_motion M1/M4 PASS + a 5-frame strip around each stop.
 - Motion test re-rendered: qa_motion PASS (M1–M7 none). qa_frames "SOFT" = the flat stand-in test wall, not the rig.
+
+## 2026-12-12 — the job-video kit (commands test, `JobsCommandsTest` / `JobsCommandSheet`)
+Built the five Jobs-only skills (master-director, human-biomechanics-physics, occupations-database, wardrobe-and-
+environments, animation-commands) + `src/jobs/engine/` (commands, presets, work props). Mistakes caught while testing:
+- HANDS FLOATED IN FRONT OF A HAFT: IK aimed the WRIST at the grip point, but the fist is drawn past the wrist. RULE: grip
+  targets use `palm` (ArmT.palm, `GRIP` 0.42 of the hand length) so the PALM lands on the handle; check at full size on
+  the impact frame.
+- CONTACTS MOVED WITH THE BODY: a valve wheel, ladder rung or knee targeted in the upper-body frame slid when the worker
+  leaned. RULE: anything fixed in the world (wheel, rung, rail, knee, crate) goes through `worldToUpper(L, pose, p)` every
+  frame, so the hand stays put while the body moves.
+- VALVE ARMS CROSSED: left hand at the wheel's 150° (the worker's right side). RULE: each hand on its OWN side (left 30°,
+  right 150° seen from the worker), rotate with +pull, re-grip with open hands between pulls.
+- LADDER HANDS at chest height / too close to the head: RULE: ladder half-width ≥ 0.78 of shoulder width, hands at
+  ≈ 1.12 × shoulder height, snapped to the rung lattice (3-point contact).
+- A FLINCH GUARD read as scratching the head. RULE: guard = forearm up in front of the face, open hand, BACK of the hand
+  toward the hazard, 2 frames after the cue.
+- DECLARE DELIBERATE IMPACTS: qa_motion flags a sledge impact as a "camera pop". Pass `--shake <impact times>` so only
+  unplanned pops fail; anything else it flags is real.
+- FAST PUNCH-INS need motion blur (qa_motion M7) — `camMacroHands` now returns a blur peak; feed it to `SubframeBlur`.
+- STEAM AT REAL SCALE: a burst big enough to read at phone size ≈ 20+ puffs, ×2 scale; smaller looks like a puff of breath.
+- KEYFRAMES OUT OF ORDER = A SNAP: two sledge hits 1.2 s apart overlapped (the first hit's recovery ended at 1.75 s, the
+  next lift began at 1.67 s), and the keyed lookup jumped halfway into the lift in ONE frame (qa_motion M4 at 1.77 s;
+  seen on a 5-frame strip). FIX: `swingHeavyTool` now ends each recovery where the next lift starts, and `keyed()` sorts
+  out-of-order keys itself. RULE: any command with repeated beats (hits, pulls, steps) builds its keys in time order and
+  is tested with beats CLOSER together than its natural cycle. Look at a 5-frame strip around every M4 warning.
