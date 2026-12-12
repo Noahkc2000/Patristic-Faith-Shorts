@@ -23,6 +23,7 @@ const CUT2 = 65 / FPS;   // Hook Master: the frame-65 angle change (POV → over
 export const SHOTS_FORGIVE: Shot[] = [
   {s: 0, C: S.S1, name: 'S1 hook POV: you hold out his debt tablet; he pleads; his empty hands open at 1.0 s'},
   {s: CUT2, C: S.S2, name: 'S2 OTS behind you: your silver on the table, he waits (OWES YOU: 1 YEAR\'S WAGES)'},
+  {s: T.silver1 - 0.16, C: I.ISilver, name: 'ISilver insert: your silver stacks on the counting cloth, your hand slides one forward'},
   {s: T.his - 0.1, C: S.S3, name: 'S3 CU: "His hands are empty" — palms up'},
   {s: T.wipe - 0.28, C: I.I4, name: 'I4 insert: your spatula wipes his tablet clean (DEBT: WIPED)'},
   {s: T.walks - 0.16, C: S.S5, name: 'S5 he walks out the door into the sunlit street (FREE)'},

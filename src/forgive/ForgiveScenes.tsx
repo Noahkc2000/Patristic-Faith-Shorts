@@ -146,42 +146,60 @@ const mixH = (a: {l: [number, number]; r: [number, number]}, b: {l: [number, num
   l: [lerp(a.l[0], b.l[0], k), lerp(a.l[1], b.l[1], k)] as [number, number], r: [lerp(a.r[0], b.r[0], k), lerp(a.r[1], b.r[1], k)] as [number, number]});
 const debtor = (t: number, extra: Partial<Who> = {}): Who => ({id: 'debtor', look: DEBTOR, pos: D, seed: 81, ...extra});
 
-/* S1 HOOK (0 → 2.17): POV — your hand holds out his debt tablet; he stands before you, pleading, eyes on you */
+/* S1 HOOK (0 → 2.17): POV — your hand holds out his debt tablet; he stands before you, pleading, eyes on you.
+   v6 (owner: "is the opening engaging enough?"): the tablet sits in the CLEAR middle band (it was in the bottom 22 %, under
+   YouTube's title); on "forgive" your hand lifts it toward him (the 1.0 s beat), his eyes drop to the debt and come back to
+   you; the camera pushes IN the whole time (no decaying start); the wall around his lamp-lit face goes darker. */
 export const S1Picture: React.FC<{t: number}> = ({t}) => {
   const open = ramp(t, 0.95, 0.3);                                          // frame 30: his empty hands open toward you
+  const lift = smooth((t - 0.84) / 0.32);                                    // your hand lifts the tablet on "forgive"
+  const over = Math.sin(clamp((t - 1.16) / 0.22) * Math.PI) * 0.025;         // a small overshoot as it settles
+  const look = ramp(t, 1.0, 0.16) * (1 - ramp(t, 1.5, 0.2));                 // eyes drop to the tablet, then back to you
   return (
     <RoomView t={t} preset={LAMP_F} seed="f1" bg="#1A120C" grade="trial" particles="dust"
-      keys={[fr(0, DH, 2.3, 600, -22, -4, 34), fr(W(2.3), DH, 2.1, 600, -20, -4, 34)]}
-      punch={punchAt(t, 0, 0.06) * (1 + 0.04 * ramp(t, 1.0, 0.3))}
+      keys={[fr(0, DH, 2.35, 600, -22, -4, 34), fr(W(2.3), DH, 2.02, 600, -20, -4, 34)]}
+      punch={1 + 0.045 * ramp(t, 0.86, 0.28)}
       set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE, flare: 0.25 * ramp(t, 1.0, 0.25)}}
-      people={[debtor(t, {acting: [[-1, 'plea', 0.85]], aim: [0.02, 0.02], turn: -0.12, threeQ: true, pitch: -0.02,
-        hands: mixH(PLEAD, OPEN, open), handShape: {l: 'palmUp', r: 'palmUp'}})]}
-      overlay={() => <PovTablet t={t} x={700} y={1560} s={1.0} />} />
+      people={[debtor(t, {acting: [[-1, 'plea', 0.85]], aim: [0.02 - 0.08 * look, 0.02 + 1.1 * look], turn: -0.12, threeQ: true,
+        pitch: -0.02 + 0.14 * look, hands: mixH(PLEAD, OPEN, open), handShape: {l: 'palmUp', r: 'palmUp'}})]}
+      overlay={() => <>
+        <FaceFocus cx={540} cy={880} r={520} o={0.58} />
+        <PovTablet t={t} x={lerp(600, 572, lift)} y={lerp(1330, 1232, lift) - over * 400} s={0.92 + 0.1 * lift + over} />
+      </>} />
   );
 };
+/** darkens the frame AROUND a lit face (a soft focus vignette; the face stays untouched) — the face is the brightest thing */
+const FaceFocus: React.FC<{cx: number; cy: number; r: number; o?: number}> = ({cx, cy, r, o = 0.4}) => (
+  <g>
+    <defs><radialGradient id={`ff${cx}${cy}`} cx={cx} cy={cy} r={r * 2.4} gradientUnits="userSpaceOnUse">
+      <stop offset="0.38" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#0A0603" stopOpacity={o} /></radialGradient></defs>
+    <rect width={1080} height={1920} fill={`url(#ff${cx}${cy})`} />
+  </g>
+);
 export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
 
-/* S2 (2.17 → 5.52): OTS from behind YOU — your shoulder fills the lower left; your silver on the table; he waits */
-export const S2: React.FC<ShotProps> = ({t}) => (
-  <RoomView t={t} preset={LAMP_F} seed="f2" bg="#1A120C" grade="trial"
-    keys={[{t: W(2.17), pos: [-1.75, 1.8, 2.6], target: [-0.2, 0.85, -1.0], fov: 50}, {t: T.silver1 - 0.17, pos: [-1.66, 1.77, 2.45], target: [-0.17, 0.88, -1.0], fov: 49},
-      // v3 (slower voice made this shot 4.2 s): a hard reframe on "silver." — tighter on him and the silver, a new size
-      {t: T.silver1 - 0.16, pos: [-1.4, 1.62, 1.95], target: [0.02, 1.06, -1.0], fov: 46}, {t: T.his, pos: [-1.33, 1.6, 1.82], target: [0.03, 1.07, -1.0], fov: 45.5}]}
-    set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE}}
-    people={[debtor(t, {acting: [[-1, 'plea', 0.7], [T.wages1, 'concern', 0.8]], aim: [-0.35, 0.05], turn: -0.4, threeQ: true, hands: PLEAD, handShape: {l: 'palmUp', r: 'palmUp'}})]}
-    overlay={() => <>
-      <OtsShoulder look={LENDER} t={t} side="left" scale={1.7} y={3050} drift={18 * ramp(t, 2.2, 3)} />
-      <Label x={540} y={300} text="OWES YOU:" size={46} t={t} at={T.wages1 - 0.3} />
-      <Label x={540} y={372} text="1 YEAR'S WAGES" size={64} color="#FFE08A" t={t} at={T.wages1} />
-    </>} />
-);
+/* S2 (2.17 → "silver."): OTS from behind YOU — v6: your head + shoulder really fill the lower-left corner (v5 left them
+   below the frame edge, so the shot read as an empty wide); across your table he waits. "silver." = the ISilver insert. */
+export const S2: React.FC<ShotProps> = ({t}) => {
+  const keys: Cam3Key[] = [{t: W(2.17), pos: [-1.5, 1.52, 1.7], target: [0.2, 1.18, -1.25], fov: 42}, {t: T.silver1 - 0.17, pos: [-1.42, 1.5, 1.5], target: [0.2, 1.2, -1.25], fov: 40.5}];
+  return (
+    <RoomView t={t} preset={LAMP_F} seed="f2" bg="#1A120C" grade="trial"
+      keys={keys} set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE}}
+      people={[debtor(t, {acting: [[-1, 'plea', 0.7], [T.wages1, 'concern', 0.8]], aim: [-0.35, 0.05], turn: -0.4, threeQ: true, hands: PLEAD, handShape: {l: 'palmUp', r: 'palmUp'}})]}
+      overlay={(cam) => <>
+        <OtsShoulder look={LENDER} t={t} side="left" scale={2.9} y={3400} blur={5} dim={0.4} drift={22 * ramp(t, 2.2, 2.6)} />
+        <Label x={540} y={300} text="OWES YOU:" size={46} t={t} at={T.wages1 - 0.3} />
+        <Label x={540} y={372} text="1 YEAR'S WAGES" size={64} color="#FFE08A" t={t} at={T.wages1} />
+      </>} />
+  );
+};
 
 /* S3 (5.52 → 6.82): CU — "His hands are empty," — he lifts them, palms up, nothing in them */
 export const S3: React.FC<ShotProps> = ({t}) => {
   const up = smooth((t - (T.hands - 0.25)) / 0.5);                   // eased in AND out (an ease-out start snapped in 1 frame)
   return (
     <RoomView t={t} preset={LAMP_F} seed="f3" bg="#1A120C" grade="trial"
-      keys={[fr(W(5.52), DH, 2.0, 620, -34, -6, 34), fr(W(6.9), DH, 1.85, 620, -30, -6, 34)]}
+      keys={[fr(W(5.52), DH, 2.85, 400, -28, 10, 34), fr(W(6.9), DH, 2.74, 400, -24, 11, 34)]}   // v6: a little HIGH (his smallness), wide enough that both open palms stay in frame, above the captions (say it → see it)
       set={<CountingRoom />} lamp={{pos: LAMP_ON_TABLE}}
       people={[debtor(t, {acting: [[-1, 'concern', 0.8], [T.empty, 'plea', 0.9]], aim: [-0.4, 0.15], turn: -0.45, threeQ: true, pitch: 0.05,
         hands: mixH(REST, OPEN, up), handShape: {l: up > 0.35 ? 'palmUp' : 'relaxed', r: up > 0.35 ? 'palmUp' : 'relaxed'}})]} />

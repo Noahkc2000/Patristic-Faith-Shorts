@@ -101,6 +101,10 @@ This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where 
 | Soft lead-in words; key word after 1.5 s | Canon, Joseph, Trinity | front-load (§4) |
 | Silence or music fade-up on frame 0 | – | a hit on frame 0, voice by 0.2 s |
 | The same frame-0 look as the last video (night + CU + blue) | Prayer→War→Moment | rotate framing/colour/sound skins |
+| The key prop/its writing in the bottom 22 % (under the title) | Forgive v5 | prop + writing at y 20–72 %; `tools/qa_ui_zone.py` |
+| A "1.0 s change" that is only a 4 % zoom | Forgive v5 | an ACTION that proves the line (prop lifted, eyes drop to it, push-in) |
+| The first cut going WIDER / emptier than the hook | Forgive v5 | cut CLOSER or into the viewer's place (a real OTS with the shoulder in frame) |
+| Frame 0 on a decaying punch (a pull-OUT) | Forgive v5 | push IN from frame 0 |
 
 ## 7. How each opener family meets this (keep the families, upgrade the execution)
 - **cold-open:** frame 0 = the action at its most readable instant, close (the sword AT the ear, not a group shot).

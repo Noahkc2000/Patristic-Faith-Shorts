@@ -8,7 +8,7 @@ mistakes and make tweaks along the way" — so checks run by themselves after ev
 
 Mode (auto): a clip under 12 s = QUICK (segment), otherwise FULL; --final adds audio. Checks:
   QUICK  qa_motion (pops, un-eased moves, jitter, snaps, frozen) · qa_frames (picture/proportion) · qa_video (static, crossfades)
-  FULL   + qa_shots (coverage; Christian channel) + qa_retention (words json found by name) + qa_first2s (frame-0 thumbnail
+  FULL   + qa_ui_zone (words under YouTube's title/buttons) + qa_shots (coverage; Christian channel) + qa_retention (words json found by name) + qa_first2s (frame-0 thumbnail
          test, headline, motion/sound/first word in 0–2 s) + code checks if --scenes
          (qa_pose, qa_lipsync, code_check)
   FINAL  + qa_audio (when the mix stems exist) + loudness (−14 LUFS ±1, TP ≤ −1)
@@ -61,6 +61,9 @@ if dur >= 5: checks.append(('static/crossfade', ['python3', 'tools/qa_video.py',
 if mode in ('full', 'final') or 'hook' in base:
     checks.append(('first 2 s', ['python3', 'tools/qa_first2s.py', v] + (['--words', words] if words else []), None))
 if mode in ('full', 'final'):
+    # owner 2026-12-12 (Forgive v6): a key prop's writing sat under YouTube's title/buttons and every check passed —
+    # read the words on screen and flag any in the bottom 22 % / right 15 % (both channels)
+    checks.append(('UI zones', ['python3', 'tools/qa_ui_zone.py', v], None))
     if not stick: checks.append(('shots', ['python3', 'tools/qa_shots.py', v, '--sheet', f'out/qa/{base}_shots.png'], None))
     checks.append(('retention', ['python3', 'tools/qa_retention.py', v] + ([words] if words else []), {'CAP_BAND': a.cap_band}))
     for sc in [s for s in (a.scenes or '').split(',') if s]:

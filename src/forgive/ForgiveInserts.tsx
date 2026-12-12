@@ -153,6 +153,49 @@ export const I4: React.FC<ShotProps> = ({t}) => {
   );
 };
 
+/* ======================= ISilver (v6, "…in silver."): your silver on the counting cloth =======================
+   Owner v6 review: the line said "silver" but the shot showed a dark table. A crisp top-down close-up of YOUR counting cloth:
+   nine stacks of denarii (≈ 300 = a year's wages, Matthew 20:2) in the lamplight (no tablet here: the label already says
+   what it is, and two text blocks fought), and your right hand sliding the nearest stack forward — "this is what he owes". Hard cut in and out. */
+export const ISilver: React.FC<ShotProps> = ({t}) => {
+  const a = T.silver1 - 0.16;
+  const k = clamp((t - a) / 0.9);
+  const push = smooth((t - (a + 0.12)) / 0.5);                                // the hand slides the front stack forward
+  const cam = {x: 545, y: lerp(1010, 990, smooth(k)), z: lerp(1.1, 1.16, smooth(k)), r: 1.2};
+  const grid = Array.from({length: 9}).map((_, i) => ({x: 330 + (i % 3) * 210 + ((i / 3) | 0) * 18, y: 700 + ((i / 3) | 0) * 175, n: 8 + ((i * 5) % 4)}));
+  const sweep = lerp(-200, 1300, smooth((t - (a + 0.05)) / 0.7));            // the lamp's glint travels across the coin faces
+  return (
+    <AbsoluteFill>
+      <Wrap2 t={t} seed="fsv">
+        <Svg cam={cam}>
+          <TableTop />
+          {/* the leather counting cloth */}
+          <path d="M 170 520 L 960 500 L 990 1290 L 150 1310 Z" fill="#5E3E26" stroke={INK} strokeWidth={5} />
+          <path d="M 196 546 L 934 528 L 962 1264 L 176 1282 Z" fill="none" stroke="#7A5638" strokeWidth={3} strokeDasharray="10 9" opacity={0.7} />
+          {grid.map((g, i) => <CoinTop key={i} x={g.x} y={g.y - (i === 7 ? 40 * push : 0)} r={70} n={g.n} />)}
+          {/* the glint: a soft band of lamplight sliding over the coin faces */}
+          <g style={{mixBlendMode: 'screen'}}>
+            {grid.map((g, i) => {
+              const d = Math.abs(g.x - sweep) / 260;
+              const o = Math.max(0, 1 - d) * 0.75;
+              return o > 0.01 ? <ellipse key={i} cx={g.x - 18} cy={g.y - (i === 7 ? 40 * push : 0) - 22} rx={34} ry={12} fill="#FFFFFF" opacity={o} style={{filter: 'blur(4px)'}} /> : null;
+            })}
+          </g>
+          {/* a few loose coins */}
+          {[[230, 1210], [880, 1180], [905, 1235]].map(([x, y], i) => <CoinTop key={'l' + i} x={x} y={y} r={56} n={1} />)}
+          {/* your right hand reaches in from the side (a short visible forearm, never a long tube from the bottom), fingertips
+              behind the front stack, sliding it forward */}
+          <PovHand arm={{entry: [1230, 1640], wrist: [760, 1250 - 40 * push], twist: -30}} side={1} palm="down" s={1.45} curl={0.35} skin={SKIN.skin} shade={SKIN.shade} sleeve={SKIN.sleeve} sleeveShade={SKIN.sleeveShade} />
+        </Svg>
+      </Wrap2>
+      <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>
+        <Label x={540} y={300} text="OWES YOU:" size={46} t={t} at={T.wages1 - 0.3} />
+        <Label x={540} y={372} text="1 YEAR'S WAGES" size={64} color="#FFE08A" t={t} at={T.wages1} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
 /* ======================= I6 (9.92 → 14.78): "but the silver didn't vanish. The debt moved off his tablet… onto you." ======================= */
 export const I6: React.FC<ShotProps> = ({t}) => {
   const lift = ramp(t, T.silver2 - 0.1, 0.5);                // the old writing lifts off his (clean) tablet: it still exists
@@ -245,7 +288,7 @@ export const PovTablet: React.FC<{t: number; x: number; y: number; s?: number; w
     </g>
   );
 };
-export {Stamp, punchAt, easeOut};
+export {Stamp, punchAt, easeOut, Stylus};
 
 /* ======================= TombInside (S17, from "power"): "…to break its power over us." =======================
    v5 (owner: "is the scene at 0:44 fitting?"): after the stone rolls back, a HARD CUT inside the rock-cut tomb — the burial

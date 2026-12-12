@@ -6,7 +6,11 @@ Couldn't God Just Forgive?
 (Other options: "Why Did Jesus Have to Die?" · "Forgiveness Always Costs Someone")
 
 ## Thumbnail
-`forgive_thumbnail.png` (composition `ForgiveThumb`): "WHO / PAYS?" — the debtor by lamplight, empty palms up, your hand
+v2 (2026-12-12, recommended): `forgive_thumbnail_v2.png` (composition `ForgiveThumb2`): "IS FORGIVING / FREE?" — the
+debtor lamp-lit, eyes on you, both empty palms up; your hand holds his DEBT tablet with the stylus at its edge, about to wipe
+it; through a small window, a dusk sky and one cross on a hill. v1 below kept for comparison.
+
+v1: `forgive_thumbnail.png` (composition `ForgiveThumb`): "WHO / PAYS?" — the debtor by lamplight, empty palms up, your hand
 holding his half-wiped debt tablet, the shadow of a cross on the wall behind him. Everything in it is in the video.
 
 ## Description (short, owner rule 2026-12-05)

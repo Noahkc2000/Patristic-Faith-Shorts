@@ -807,3 +807,26 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
   daylight from the door, label "DEATH: BROKEN". A puffy wrapped cloth read as a body still lying there → flat, creased,
   draped sheet.
 - CLOTHES: faint woven clavi on tunics, tzitzit on the mantles of Jewish men (servant, lender); holy figures unchanged.
+
+### Forgive v6 (owner 2026-12-12: "is the opening engaging enough … really analyze it hard"; "did you follow the rules?")
+Every automatic check PASSED v5's opening, yet a frame-by-frame look found five real faults. The checks measure brightness,
+timing and cuts — not MEANING. So after the numbers, always look at the first 8 s yourself with these questions:
+- WHERE IS THE KEY PROP? The DEBT tablet (the thing that tells a muted viewer what the hook is about) sat in the bottom 22 %,
+  under YouTube's title. Key props, their writing and labels live at y 20–72 %, x < 85 %. NEW CHECK: `tools/qa_ui_zone.py`
+  (OCR every 0.5 s; inside qa_all FULL/FINAL) flags any word in the bottom 22 % / right 15 %.
+- IS THE 1.0 s BEAT VISIBLE? "a change at 1 s" passed on a 4 % push nobody notices. The beat must be an ACTION that proves
+  the line: on "forgive" your hand lifts the tablet toward him, his eyes drop to it and come back to you, the camera pushes in.
+- DOES THE FIRST CUT ESCALATE? v5 cut from the CU to a WIDER, emptier shot on "Try it yourself" — the line that should pull the
+  viewer in. The OTS shoulder (scale 1.7, y 3050) was entirely below the frame, so the "over your shoulder" shot was an empty
+  wide. OtsShoulder: check the head is IN frame (scale ≈ 2.9, feet y ≈ 3400 → head centre ≈ y 1580, lower-left).
+- SAY IT → SEE IT on every noun: "in silver" showed a dark table (the 3D coins are 1.8 cm — invisible past 1 m), "his hands
+  are empty" cropped the hands off. Small objects that a line names get a crisp 2D INSERT (ISilver: nine denarius stacks on the
+  counting cloth, your hand sliding one forward); a gesture the line names is framed so it's IN the frame above the captions.
+- Things that went wrong while fixing (don't repeat): a 3D close-up across the table drew the 2D man IN FRONT of the table
+  (2D people always draw over the set — never stage a person behind a set piece the camera sees); "+"-shaped glints read as
+  crosses (use soft ellipse highlights); a POV forearm from the bottom edge ran 800 px (enter from the side); hands pulled in
+  close to the body with palmUp read as "hands on hips" (use the open shrug OPEN [±152, −266] with elbows at the sides).
+- The first frame no longer starts on a decaying punch (that is a pull-OUT); it pushes IN from frame 0.
+- Thumbnail v2 (`ForgiveThumb2`): "IS FORGIVING / FREE?" — adds the twist to the title "Couldn't God Just Forgive?" without
+  answering it; your hand holds the DEBT tablet with the stylus at its edge (the stylus drawn UNDER the fingers so they grip
+  it); a dusk window with one cross on a hill = the one vivid colour and the quiet hint. v1's half-wiped tablet read "EBT".
