@@ -12,6 +12,7 @@ import {OtsShoulder} from '../engine/OtsShoulder';
 import {PaintedPreset, PaintedWorld, paintedCharLight, paintedRig, PAINTED_PRESETS} from '../engine/PaintedLight';
 import {Look, withCleanBeard} from '../characters/Person';
 import {CHRIST as CHRIST_BASE} from '../characters/cast';
+import {CHRIST_CROSS} from '../god/GodProps';
 import {PETER_GOSPEL as PETER_BASE} from '../lore/loreCast';
 /** owner 2026-12-11: CLEAN facial hair on every bearded man (lips + smile readable, beard follows the turned face) */
 const CHRIST = withCleanBeard(CHRIST_BASE);
@@ -19,7 +20,7 @@ const PETER_ICON = withCleanBeard(PETER_BASE);   // v5: Peter at ~30 (dark hair)
 import {JOHN_APOSTLE} from '../god/GodProps';
 import {HerodianLamp, LampGlow} from '../props/Period1st';
 import {DAY, Label, Over, Stamp, Wrap, YardView, clamp, easeOut, fr, lerp, punchAt, ramp, shakeAt, smooth, INK} from '../joseph/JosephScenes';
-import {GolView, GLOOM, EVENING, DAWN} from '../moment/MomentScenes';
+import {GolView, GLOOM, EVENING, DAWN, HEAD} from '../moment/MomentScenes';
 import {CROSS, TOMBS, TOMB_Z, DOOR_Z, feetY, golgothaH} from '../moment/MomentSets';
 import {CountingRoom, HALL, ROOM, ThroneHall} from './ForgiveSets';
 import {PovTablet, WaxTablet} from './ForgiveInserts';
@@ -177,6 +178,52 @@ const FaceFocus: React.FC<{cx: number; cy: number; r: number; o?: number}> = ({c
   </g>
 );
 export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
+
+/* v8 (owner 2026-12-12: only 50 % stayed past the first seconds): frame 0 was a beige room and an unknown man holding a sign —
+   nobody scrolling could tell in 0.5 s that the video is about Jesus, and nothing surprising was happening. The question
+   "Couldn't God just forgive us?" now sits over the one picture every Christian knows: Jesus on the cross, LOW angle, close,
+   in the bright late-morning light before the darkness (Mark 15:25, 33), His eyes on YOU. The picture asks the question on
+   mute: if God can just forgive… why this? On "forgive" (0.92 s) the camera punches in and a gust lifts His hair; the cut at
+   2.17 s drops you into the lender's room ("Try it yourself"). The video's last shot (the cross with the cancelled debt
+   tablet) whips back into this frame — the loop now closes on the same cross. */
+const NOON_F: PaintedPreset = {...PAINTED_PRESETS.noon, keyDir: [0.5, 0.62, 0.62], keyI: 3.1, rim: 0.35,
+  fog: ['#C8D2D8', '#D2DEE8', '#DCE8F2'], fogNear: 9, fogFar: 70};
+const CHH = HEAD('christ');
+/** the wrapped hip cloth (object card A3), not the old square band */
+const CHRIST_CROSS_W: Look = withCleanBeard({...CHRIST_CROSS, perizoma: true} as Look);
+/** the darkness beginning (Luke 23:44): a low brown-grey cloud bank slides in over the late-morning sun from 0.8 s — the
+    1-second change, in the sky, so the lit face stays the brightest thing */
+const CloudBank: React.FC<{t: number}> = ({t}) => {
+  const k = smooth((t - 0.6) / 0.9);
+  if (k <= 0) return null;
+  const x = lerp(1500, 620, k);
+  return (
+    <g>
+      <defs>
+        <filter id="cbB" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="34" /></filter>
+        <linearGradient id="cbDim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1E1A18" stopOpacity={0.42 * k} /><stop offset="0.55" stopColor="#1E1A18" stopOpacity={0.12 * k} /><stop offset="0.8" stopColor="#1E1A18" stopOpacity={0} /></linearGradient>
+      </defs>
+      <rect width={1080} height={1920} fill="url(#cbDim)" />
+      <g filter="url(#cbB)">
+        {[[0, 150, 520, 150, '#4A4440', 0.9], [-260, 330, 460, 120, '#5A524C', 0.8], [180, 40, 600, 140, '#3A3532', 0.9], [-420, 90, 380, 110, '#625A52', 0.65]].map(([dx, y, rx, ry, c, op], n) => (
+          <ellipse key={n} cx={x + (dx as number)} cy={y as number} rx={rx as number} ry={ry as number} fill={c as string} opacity={(op as number) * k} />
+        ))}
+      </g>
+    </g>
+  );
+};
+export const S1CrossPicture: React.FC<{t: number}> = ({t}) => {
+  const k = smooth(t / W(2.3));
+  return (
+    <GolView t={t} preset={NOON_F} seed="f1x" grade="covenant" thief={null} other={null} roll={[0, 0, 0, 0, 0]}
+      skySun={[1340, 160]} noDust
+      under={() => <CloudBank t={t} />}
+      keys={[fr(0, CHH, 3.3, 1000, 24, -16, 34), fr(W(2.3), CHH, 2.95, 1000, 21, -14, 34)]}
+      punch={1 + 0.015 * k + 0.09 * ramp(t, 0.8, 0.22)}
+      christ={{look: CHRIST_CROSS_W, acting: [[-1, 'anguish', 0.35]], turn: -0.32, tilt: -5, aim: [0.55, 0.16], pitch: 0.08, flip: true}} />
+  );
+};
+export const S1Cross: React.FC<ShotProps> = ({t}) => <S1CrossPicture t={t} />;
 
 /* S2 (2.17 → "silver."): OTS from behind YOU — v6: your head + shoulder really fill the lower-left corner (v5 left them
    below the frame edge, so the shot read as an empty wide); across your table he waits. "silver." = the ISilver insert. */

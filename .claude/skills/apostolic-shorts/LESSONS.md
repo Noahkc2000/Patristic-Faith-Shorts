@@ -842,3 +842,23 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - Sound: the cinematic preset's thuds (−16) and sub-bass hits (−10) landed on the punch-ins ("death", "break", "mountain",
   "cross") and felt like a trailer "bass boost". Christian channel from now on: `impacts: []`, `reveals: []`. Keep real
   recordings of visible actions, quiet whooshes on cuts, label pops, ambience; frame 0 keeps a sound (cloth + lamp fire).
+
+### Forgive v8 (owner 2026-12-12: only 50 % stayed vs swiped, yet viewers who stayed watched ~36 of 48 s)
+- Diagnosis: a HOOK problem, not a story problem (the body held). Frame 0 of v6/v7 was a beige, low-contrast lamp-lit room
+  with an unknown bearded man holding a sign — no familiar figure, nothing surprising, and on mute nothing said "this is about
+  Jesus". The question ("Couldn't God just forgive us?") floated over a stranger.
+- RULE: frame 0 shows the FAMILIAR figure or object the question is about, in the picture that makes the question bite. For
+  "why the cross?" questions that is Jesus on the cross — the contradiction (if God can just forgive, why this?) reads on mute
+  in one look. Bright late-morning sky before the darkness (Mark 15:25, 33): mean brightness ≈ 130, the lit face the brightest
+  thing, low angle, eyes on the viewer, framed wide enough that the CROSSBEAM and wrist lashings read (H ≈ 3.3 m, not a tight CU
+  where the arms look like a T-pose against buildings).
+- The 1-second change is an event in the world, not a zoom: the darkness's cloud bank slides over the sky from 0.8 s (Luke
+  23:44) while the camera punches in on "forgive".
+- Check every sky near a holy head: the painted noon sky puts its sun disc beside the head after a punch-in — move it off-frame
+  (`GolView skySun`), and no floating dust over a crucifixion sky (`GolView noDust`). Both opt-in; old videos unchanged.
+- Frame-0 sound must match the NEW picture (the old wooden tablet knock went with the old shot): a wind gust that eases under
+  the voice by 1.2 s, wind ambience until the first cut. Still no bass hits.
+- Re-use: when only the opening changes, render frames 0–74 + an audio-only wav of the whole comp, splice the picture into the
+  delivered master, re-master the new audio. Files made on the other account (score, FilmCow clips) are rebuilt from the
+  private repo (`git show origin/main:music/<file>`) and the prep scripts.
+

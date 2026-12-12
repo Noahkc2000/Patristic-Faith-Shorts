@@ -21,7 +21,7 @@ export const forgiveDuration = Math.round(FORGIVE_TOTAL * FPS);
 type Shot = {s: number; C: React.FC<ShotProps>; name: string};
 const CUT2 = 65 / FPS;   // Hook Master: the frame-65 angle change (POV → over your shoulder)
 export const SHOTS_FORGIVE: Shot[] = [
-  {s: 0, C: S.S1, name: 'S1 hook POV: you hold out his debt tablet; he pleads; his empty hands open at 1.0 s'},
+  {s: 0, C: S.S1Cross, name: 'S1 hook (v8): LOW CU of Jesus on the cross in late-morning light, eyes on you; punch-in on "forgive"'},
   {s: CUT2, C: S.S2, name: 'S2 OTS behind you: your silver on the table, he waits (OWES YOU: 1 YEAR\'S WAGES)'},
   {s: T.silver1 - 0.16, C: I.ISilver, name: 'ISilver insert: your silver stacks on the counting cloth, your hand slides one forward'},
   {s: T.his - 0.1, C: S.S3, name: 'S3 CU: "His hands are empty" — palms up'},
@@ -69,7 +69,7 @@ export const ForgiveVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
   return (
     <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical'}}>
       <AbsoluteFill style={{background: '#000'}}>
-        <LoopWhip firstFrame={<S.S1Picture t={0} />} dir={-1}>
+        <LoopWhip firstFrame={<S.S1CrossPicture t={0} />} dir={-1}>
           <Body />
         </LoopWhip>
         {!hideCaptions && (t < CUT2
@@ -79,8 +79,11 @@ export const ForgiveVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
         {/* foley: a low hit on frame 0, whoosh before cuts, the frame-65 whip, pops on labels, a real wax scrape under the
             wipe (FilmCow, tools/prep_sfx_forgive.sh), the Silence Rule before "But our debt", a low hit on "death", the
             stone's real grinding roll + sub on "break", lamp fire / hall room tone / wind on Golgotha */}
-        {/* v7: frame 0 needs a clear sound without bass — the tablet's wooden frame knocks as your hand lifts it (0 % energy < 150 Hz) */}
-        <Sequence from={0} durationInFrames={12}><Audio src={staticFile('sfx/step-wood-1.mp3')} volume={0.32} /></Sequence>
+        {/* v8: frame 0 = a wind gust across Golgotha (whoosh + his hip cloth stirring + wind) (no knock: the tablet is no longer in the opening; no bass hit), easing
+            down under the voice by 1.2 s */}
+        <Sequence from={0} durationInFrames={19}><Audio src={staticFile('sfx/whoosh.mp3')} volume={0.34} /></Sequence>
+        <Sequence from={0} durationInFrames={25}><Audio src={staticFile('sfx/cloth.mp3')} volume={0.3} /></Sequence>
+        <Sequence from={0} durationInFrames={45}><Audio src={staticFile('sfx/ambient-wind.mp3')} volume={(fr) => 0.9 - 0.5 * Math.min(1, fr / 36) * Math.min(1, fr / 36) * (3 - 2 * Math.min(1, fr / 36))} /></Sequence>
         <Sequence from={f(T.wipe - 0.05)} durationInFrames={30}><Audio src={staticFile('sfx_lib/forgive/wax_wipe.wav')} volume={0.16} /></Sequence>
         <Sequence from={f(T.break - 0.03)} durationInFrames={45}><Audio src={staticFile('sfx_lib/forgive/stone_roll.wav')} volume={0.2} /></Sequence>
         <SoundEngine preset="cinematic" cues={{
@@ -92,7 +95,7 @@ export const ForgiveVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
           reveals: [],
           twists: [],   // owner v4: no risers ("that little rising noise"); every other sound stays
           gestures: [f(0.02), f(T.hands - 0.1), f(T.forgives - 0.2), f(T.over - 0.18)],
-          ambience: [{from: 0, to: f(T.jesus1), sfx: 'ambient-fire', db: -32}, {from: f(T.jesus1), to: f(T.servant), sfx: 'ambient-wind', db: -34},
+          ambience: [{from: 0, to: f(CUT2), sfx: 'ambient-wind', db: -30}, {from: f(CUT2), to: f(T.jesus1), sfx: 'ambient-fire', db: -32}, {from: f(T.jesus1), to: f(T.servant), sfx: 'ambient-wind', db: -34},
             {from: f(T.servant), to: f(T.but2), sfx: 'roomtone', db: -30}, {from: f(T.paul), to: f(FORGIVE_TOTAL), sfx: 'ambient-wind', db: -30}],
           silences: [f(T.but2)],
         }} />

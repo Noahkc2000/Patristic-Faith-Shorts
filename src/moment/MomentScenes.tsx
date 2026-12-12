@@ -178,12 +178,18 @@ export const HEAD = (who: Who): V3 => { const p = POS(who); return [p[0], p[1] +
 type Crucified = {
   alive?: boolean; acting?: React.ComponentProps<typeof CharacterRig>['acting']; aim?: [number, number]; turn?: number; tilt?: number;
   pitch?: number; eyesClosed?: number; viseme?: string; flip?: boolean;
+  /** opt-in (forgive v8, 2026-12-12): a different Look (e.g. CHRIST_CROSS + perizoma); default = the video's own look, unchanged */
+  look?: Look;
 };
 type GolOpts = {
   t: number; keys: Cam3Key[]; preset: PaintedPreset; seed: string; grade?: GradeName;
   thief?: Crucified | null; christ?: Crucified | null; other?: Crucified | null;
   witnesses?: boolean; roll?: number[]; glow?: number[]; risen?: {pos: V3; o: number; door?: number} | null;
   sun?: {x: number; y: number; o: number};
+  /** opt-in: where the painted sky puts its sun (screen px); default = the preset's own place */
+  skySun?: [number, number];
+  /** opt-in: true = no floating dust over the sky (the crucifixion sky rule) */
+  noDust?: boolean;
   overlay?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   under?: (cam: THREE.PerspectiveCamera) => React.ReactNode;
   punch?: number; shake?: [number, number];
@@ -197,7 +203,7 @@ type GolOpts = {
 const crucified = (who: Who, o: Crucified, t: number, light: {color: string; angle: number; strength: number}): Char3 => ({
   id: who, pos: POS(who), noShadow: true, render: (p) => (
     <g>
-      <CharacterRig look={who === 'thief' ? THIEF : who === 'other' ? OTHER : CHRIST_CROSS} holy={who === 'christ'} x={p.x} y={p.y} scale={p.scale} t={t}
+      <CharacterRig look={o.look ?? (who === 'thief' ? THIEF : who === 'other' ? OTHER : CHRIST_CROSS)} holy={who === 'christ'} x={p.x} y={p.y} scale={p.scale} t={t}
         seed={who === 'thief' ? 71 : who === 'christ' ? 61 : 73} shadow={false} pose="cross" flip={o.flip}
         acting={o.alive === false ? [[-1, 'repose']] : (o.acting ?? [[-1, 'neutral']])} aim={o.aim} turn={o.turn} tilt={o.tilt} pitch={o.pitch}
         eyesClosed={o.eyesClosed} viseme={o.viseme ?? 'X'}
@@ -248,11 +254,11 @@ export const GolView: React.FC<GolOpts> = (o) => {
   if (o.extra) chars.push(...o.extra(cl));
   const [sx, sy] = o.shake ?? [0, 0];
   return (
-    <Wrap t={t} seed={o.seed} grade={o.grade ?? 'trial'} light={cl} particles={o.preset === GLOOM ? null : 'dust'}>
+    <Wrap t={t} seed={o.seed} grade={o.grade ?? 'trial'} light={cl} particles={o.preset === GLOOM || o.noDust ? null : 'dust'}>
       <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px) scale(${o.punch ?? 1})`, transformOrigin: '50% 45%'}}>
         <Over>
           {o.preset === GLOOM ? <DarkeningSky t={t} dim={0.3 + 0.35 * clamp(t / 15)} sunX={o.sun?.x ?? 840} sunY={o.sun?.y ?? 360} sunO={o.sun?.o ?? 0.7} horizon={o.horizon ?? 1150} />
-            : <PaintedSky preset={o.preset} t={t} horizon={1050} />}
+            : <PaintedSky preset={o.preset} t={t} horizon={1050} sunX={o.skySun?.[0]} sunY={o.skySun?.[1]} />}
           {o.sun && o.preset !== GLOOM && <g style={{mixBlendMode: 'screen'}}><circle cx={o.sun.x} cy={o.sun.y} r={56} fill="#D8C8A8" opacity={0.3 * o.sun.o} style={{filter: 'blur(10px)'}} /><circle cx={o.sun.x} cy={o.sun.y} r={130} fill="#E8D0A0" opacity={0.12 * o.sun.o} /></g>}
           {o.under && o.under(cam)}
         </Over>
