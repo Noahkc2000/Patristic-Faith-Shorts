@@ -830,3 +830,15 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - Thumbnail v2 (`ForgiveThumb2`): "IS FORGIVING / FREE?" — adds the twist to the title "Couldn't God Just Forgive?" without
   answering it; your hand holds the DEBT tablet with the stylus at its edge (the stylus drawn UNDER the fingers so they grip
   it); a dusk window with one cross on a hill = the one vivid colour and the quiet hint. v1's half-wiped tablet read "EBT".
+
+### Forgive v7 (owner 2026-12-12: the 0:43 shot "hard to understand … what it represents"; the "bass boost" on zooms)
+- The v5 fix for "death: broken" was an empty burial bench with folded grave cloths (John 20:5–7). Accurate, but only Bible
+  students recognise it, and at phone size it read as "a bed with a towel". RULE: for a theological beat, use the picture the
+  WHOLE audience already knows (the risen Christ at the open tomb), staged so it reads in one second: the stone visibly rolled
+  aside, the doorway glowing from inside (drawn at the door's depth, so it sits behind Him), Christ BESIDE the doorway (never
+  blocking it), full figure, low frontal camera, light behind the whole figure (no disc at the head), a hand offered palm-up
+  toward the lens on "us" (the viewer = "us"). Hard cut behind the stone's light flash — no ghost fade, no stooping out of a
+  1.2 m doorway. Check: could a first-time viewer name what they see in one second, on mute?
+- Sound: the cinematic preset's thuds (−16) and sub-bass hits (−10) landed on the punch-ins ("death", "break", "mountain",
+  "cross") and felt like a trailer "bass boost". Christian channel from now on: `impacts: []`, `reveals: []`. Keep real
+  recordings of visible actions, quiet whooshes on cuts, label pops, ambience; frame 0 keeps a sound (cloth + lamp fire).

@@ -42,7 +42,7 @@ export const T: Times = {
   paul: A('Paul'), sin: A('sin'), wage: A('wage,'), death1: A('death.', 30),
   so: A('So forgiving'), someone: A('someone'), take: A('take death.'), death2: A('death.', 34),
   jesus2: A('Jesus said'), give: A('give his'), life: A('life'), ransom: A('ransom'), many: A('many,'),
-  but3: A('but Hebrews'), hebrews: A('Hebrews'), into: A('into death'), death3: A('death to'), break: A('break'), power: A('power'),
+  but3: A('but Hebrews'), hebrews: A('Hebrews'), into: A('into death'), death3: A('death to'), break: A('break'), power: A('power'), over: A('over us.'),
   god2: A('God did'), forgive2: A('forgive.', 43), cross: A('cross'), costs: A('costs'), forgive3: A('forgive.', 46.5),
 };
 T.lastWord = tlF.end('forgive.', 46.5);

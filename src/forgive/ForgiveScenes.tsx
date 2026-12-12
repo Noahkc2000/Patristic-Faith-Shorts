@@ -22,7 +22,7 @@ import {DAY, Label, Over, Stamp, Wrap, YardView, clamp, easeOut, fr, lerp, punch
 import {GolView, GLOOM, EVENING, DAWN} from '../moment/MomentScenes';
 import {CROSS, TOMBS, TOMB_Z, DOOR_Z, feetY, golgothaH} from '../moment/MomentSets';
 import {CountingRoom, HALL, ROOM, ThroneHall} from './ForgiveSets';
-import {PovTablet, TombInside, WaxTablet} from './ForgiveInserts';
+import {PovTablet, WaxTablet} from './ForgiveInserts';
 import {ShotProps, T, W} from './forgiveTimes';
 
 /* ---------------- looks ---------------- */
@@ -365,8 +365,9 @@ export const S16: React.FC<ShotProps> = ({t}) => {
 /* S17 (37.66 → 41.7): "but Hebrews says he went into death to break its power over us." — light inside the tomb grows;
    on "break" the stone rolls back hard (shake + a 3-frame gold flash) and the light pours out */
 export const S17: React.FC<ShotProps> = ({t}) => {
-  // v5: on "power" a HARD CUT inside the tomb — the bench is empty, the grave cloths lie there (John 20:5–7): death's power broken
-  if (t >= T.power - 0.1) return <TombInside t={t} at={T.power - 0.1} />;
+  // v7 (owner 2026-12-12: the empty bench + grave cloths "hard to understand … what it represents"): on "power" a HARD CUT
+  // (hidden behind the stone's light flash) to the picture everyone knows — the risen Christ standing in front of the open, lit tomb
+  if (t >= T.power - 0.1) return <S17Risen t={t} />;
   const glow = 0.15 + 0.5 * ramp(t, T.into, 1.4) + 0.45 * ramp(t, T.break, 0.25);
   const roll = easeOut((t - T.break) / 0.45);
   const flash = clamp(1 - (t - T.break) * 16) * (t >= T.break ? 1 : 0);   // a 2-frame light flash (never a dissolve)
@@ -413,6 +414,53 @@ export const S17: React.FC<ShotProps> = ({t}) => {
         <Stamp text="HEBREWS 2:14–15" t={t} at={T.hebrews} />
       </>;
       }} />
+  );
+};
+
+/* S17Risen (from "power" → "God did"): "…to break its power over us." — v7: LOW and frontal (angle by meaning: triumph); the
+   risen Christ (white chiton, gold himation) stands in front of the rolled-back stone and the lit doorway, the light BEHIND Him
+   (a broad bloom behind the whole figure, never a disc at the head); He looks at us, and on "over us" one hand rises palm-up
+   toward the lens (He receives the viewer — the "us"); the other hangs relaxed. No ghost fade: He is simply there after the cut. */
+const CHRIST_RISEN_F: Look = {...CHRIST, robe: '#F7F2E4', robeShade: '#E2D8C0', sleeveColor: '#F7F2E4', himation: '#EADBA8'} as Look;
+const risenHands = (t: number): {l: [number, number]; r: [number, number]} => {
+  const u = clamp((t - (T.over - 0.18)) / 0.6), k = u < 1 ? 1 - Math.pow(1 - u, 3) * Math.cos(u * 2.2) : 1;
+  const ex = Math.min(1.06, k);
+  return {l: [-102, -220], r: [lerp(104, 150, ex), lerp(-218, -282, ex)]};
+};
+export const S17Risen: React.FC<{t: number}> = ({t}) => {
+  const fy = TF, cz = TOMB_Z + 1.25, cx = T0.x + 0.72;   // beside the doorway (never blocking it); the stone rolled to the other side
+  const keys: Cam3Key[] = [{t: T.power - 0.1, pos: [T0.x + 0.55, fy + 0.7, TOMB_Z + 7.4], target: [T0.x + 0.3, fy + 1.0, TOMB_Z + 0.6], fov: 40},
+    {t: T.god2 + 0.1, pos: [T0.x + 0.55, fy + 0.68, TOMB_Z + 6.8], target: [T0.x + 0.32, fy + 1.02, TOMB_Z + 0.6], fov: 39}];
+  return (
+    <GolView t={t} preset={DAWN} seed="f17r" grade="revelation" thief={null} christ={null} other={null}
+      roll={[1, 0, 0, 0, 0]} glow={[1, 0, 0, 0, 0]} keys={keys}
+      extra={() => [
+        // the open doorway glows from inside (drawn in the character layer at the door's depth, so it sits BEHIND Him);
+        // sizes from the projection scale (400 rig units = 1 m): door 0.8 m wide, sill 0.1 m → lintel 1.18 m
+        {id: 'doorglow', pos: [T0.x, fy, DOOR_Z + 0.02], noShadow: true, render: (p) => {
+          const m = 400 * p.scale, x0 = p.x - 0.4 * m, y0 = p.y - 1.18 * m, w = 0.8 * m, h = 1.08 * m;
+          return <g style={{mixBlendMode: 'screen'}}>
+            <defs><radialGradient id="f17door" cx="0.5" cy="0.7" r="0.75"><stop offset="0" stopColor="#FFF6DA" stopOpacity={0.95} /><stop offset="0.5" stopColor="#FFD890" stopOpacity={0.6} /><stop offset="1" stopColor="#E8B060" stopOpacity={0.25} /></radialGradient></defs>
+            <rect x={x0} y={y0} width={w} height={h} fill="url(#f17door)" />
+            <ellipse cx={p.x} cy={p.y - 0.55 * m} rx={0.9 * m} ry={0.95 * m} fill="#FFE3A8" opacity={0.28} style={{filter: `blur(${0.3 * m}px)`}} />
+            <ellipse cx={p.x + 0.2 * m} cy={p.y + 0.15 * m} rx={1.3 * m} ry={0.22 * m} fill="#FFDFA0" opacity={0.3} style={{filter: `blur(${0.12 * m}px)`}} />
+          </g>;
+        }},
+        {id: 'risen', pos: [cx, golgothaH(cx, cz), cz], render: (p) => (
+        <g>
+          <g style={{mixBlendMode: 'screen'}}>
+            <defs><radialGradient id="f17bloom"><stop offset="0" stopColor="#FFF4D0" stopOpacity={0.8} /><stop offset="0.5" stopColor="#FFD98A" stopOpacity={0.34} /><stop offset="1" stopColor="#FFD98A" stopOpacity={0} /></radialGradient></defs>
+            <ellipse cx={p.x} cy={p.y - 380 * p.scale} rx={560 * p.scale} ry={760 * p.scale} fill="url(#f17bloom)" />
+          </g>
+          <CharacterRig look={CHRIST_RISEN_F} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm'], [T.over - 0.1, 'warm', 0.5]]}
+            pose="idle" hands={risenHands(t)} handShape={{l: 'relaxed', r: t > T.over ? 'palmUp' : 'relaxed'}} elbowsAtSides
+            aim={[0.05, 0.05]} light={{color: '#FFE2A8', angle: 200, strength: 0.9}} formLight bounce="#E8D0A8" />
+        </g>
+      )}]}
+      overlay={() => <>
+        <Label x={540} y={440} text="DEATH: BROKEN" size={66} color="#FFE08A" t={t} at={T.power - 0.05} />
+        <Stamp text="HEBREWS 2:14–15" t={t} at={T.power - 0.1} />
+      </>} />
   );
 };
 

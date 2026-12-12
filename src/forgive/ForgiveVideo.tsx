@@ -38,7 +38,7 @@ export const SHOTS_FORGIVE: Shot[] = [
   {s: T.paul, C: S.S14, name: 'S14 gloom: the sealed rock tomb, push into the doorway (ROMANS 6:23 · DEATH)'},
   {s: T.so, C: S.S15, name: 'S15 evening: the three crosses stand empty'},
   {s: T.jesus2, C: S.S16, name: 'S16 Christ walks the road toward the city, the knoll behind (MARK 10:45)'},
-  {s: T.but3, C: S.S17, name: 'S17 dawn: light grows in the tomb; on "break" the stone rolls back (HEBREWS 2:14–15)'},
+  {s: T.but3, C: S.S17, name: 'S17 dawn: light grows in the tomb; on "break" the stone rolls back; on "power" the risen Christ stands before the open tomb, a hand offered to us on "over us" (HEBREWS 2:14–15)'},
   {s: T.god2, C: S.S18, name: 'S18 the empty cross with the wiped tablet nailed to it, tilt up to the beam (COLOSSIANS 2:14)'},
 ];
 const CAPTIONS = {
@@ -84,10 +84,12 @@ export const ForgiveVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
         <SoundEngine preset="cinematic" cues={{
           cuts, whips: [f(CUT2), f(T.but1)],
           pops: [T.wages1, T.clean, T.free, T.onto, T.story, T.talents, T.sixty, T.forgives, T.loss, T.silver4, T.paul, T.give, T.hebrews, T.cross].map(f),
-          impacts: [f(0.02), f(T.death1), f(T.break)],
-          reveals: [f(T.mountain), f(T.break), f(T.cross)],
+          // v7 (owner 2026-12-12: the "bass boost" on the zooms doesn't fit this kind of video): NO thuds, NO sub-bass hits.
+          // Frame 0 still has sound (cloth as your hand lifts the tablet + the lamp's fire); "break" keeps the real stone roll.
+          impacts: [],
+          reveals: [],
           twists: [],   // owner v4: no risers ("that little rising noise"); every other sound stays
-          gestures: [f(T.hands - 0.1), f(T.forgives - 0.2)],
+          gestures: [f(0.02), f(T.hands - 0.1), f(T.forgives - 0.2), f(T.over - 0.18)],
           ambience: [{from: 0, to: f(T.jesus1), sfx: 'ambient-fire', db: -32}, {from: f(T.jesus1), to: f(T.servant), sfx: 'ambient-wind', db: -34},
             {from: f(T.servant), to: f(T.but2), sfx: 'roomtone', db: -30}, {from: f(T.paul), to: f(FORGIVE_TOTAL), sfx: 'ambient-wind', db: -30}],
           silences: [f(T.but2)],

@@ -25,6 +25,9 @@ Every cue is a FRAME derived from a word time (`Math.round(T.word * fps)`) or a 
 | `whips` (whip landing frames) | whip.mp3 | −18 dB | 2 frames before every whip-pan |
 | `pops` | pop.mp3 | −20 dB | ON the frame a label, icon, name card, map pin or PropPop appears — NOT on every caption swap (that would be a pop every half-second: brainrot) |
 | `impacts` | thud.mp3 | −16 dB | ON every heavy impact (block lands, door slams, sword strikes, table flips) — pair with the camera micro-shake |
+
+> **CHRISTIAN CHANNEL (owner 2026-12-12):** no `impacts` thuds and no `reveals` sub-bass hits — they read as a "bass boost" on the zooms and don't fit the channel. Use the REAL recording of a visible heavy action instead (stone rolling, door), and nothing on a plain punch-in. Stickman channel unchanged.
+
 | `twists` | riser.mp3 | −22 dB | a 1.6 s swell that ENDS on the twist word; 1–2 per video, only real turns (the re-hook, the second twist) |
 | `extra` | parchment / cloth / chime | −18…−21 dB | scroll opens (parchment), a big robe turn (cloth), a quiet reveal of a verse or name (chime) |
 | `ambience` | ambient-fire / ambient-wind | −24 dB | a looping bed per space (torch/lamp-lit → fire, outdoors → wind); ranges overlap ~12 frames at space changes |
