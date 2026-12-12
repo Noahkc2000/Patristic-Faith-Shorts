@@ -434,7 +434,7 @@ export const S17Risen: React.FC<{t: number}> = ({t}) => {
   return (
     <GolView t={t} preset={DAWN} seed="f17r" grade="revelation" thief={null} christ={null} other={null}
       roll={[1, 0, 0, 0, 0]} glow={[1, 0, 0, 0, 0]} keys={keys}
-      extra={() => [
+      extra={(_cl) => [
         // the open doorway glows from inside (drawn in the character layer at the door's depth, so it sits BEHIND Him);
         // sizes from the projection scale (400 rig units = 1 m): door 0.8 m wide, sill 0.1 m → lintel 1.18 m
         {id: 'doorglow', pos: [T0.x, fy, DOOR_Z + 0.02], noShadow: true, render: (p) => {
