@@ -20,7 +20,9 @@ if re.search(r'\b(skill|skills|hook|hooks|command|commands|settings|setup)\b', p
     sys.exit(0)
 
 stick = bool(re.search(r'stick ?man|other channel|told by noah|second channel|doodle folk', p))
-ch = 'STICKMAN ("Told by Noah") — Christian-channel rules OFF' if stick else 'CHRISTIAN (Apostolic / Patristic Faith Animated)'
+jobs = bool(re.search(r'jobs? channel|fable channel|third channel|new channel|twistale|\bjobs\b', p))
+ch = ('JOBS CHANNEL (twist fables) — Christian + Stickman rules OFF' if jobs else
+      'STICKMAN ("Told by Noah") — Christian-channel rules OFF' if stick else 'CHRISTIAN (Apostolic / Patristic Faith Animated)')
 
 stages = []
 def has(rx): return re.search(rx, p) is not None
@@ -52,7 +54,16 @@ S = {
  'thumb': 'stickman-videos SKILL.md §0b (brand) — Christian thumbnail rules do NOT apply',
  'ref': '/act-it-out (tools/ref_motion.py → RefMotion.ts)',
 }
-M = S if stick else C
+J = {
+ 'base': 'skill jobs-channel (SKILL.md + LESSONS.md; it lists the shared tools/skills it borrows) — Christian + Stickman RULES do not apply',
+ 'idea': 'jobs-channel references/STORY_FORMULA.md (idea test, 5-part machine, last line first) · skill retention-script (`python3 tools/qa_script.py <script.txt> --answer "…"` ≥ 85) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log jobs_channel/opener_log.md`',
+ 'voice': 'tools/stt.py → tools/tighten_vo.py → tools/qa_pacing.py → tools/lipsync.sh (only the speaking character moves) · jobs-channel TEXT_AND_SOUND §2',
+ 'build': 'jobs-channel CRISP_MOTION.md (★ every action) + CHARACTER_BIBLE.md + VISUAL_STYLE.md + CAMERA_AND_EDIT.md · skills animation-physics (04 HOLDING) + biomechanical-acting + motion-lab + tool-handling + object-truth + staging-logic + shot-design + scene-detail + painted-light · jobs-channel FROM_CHRISTIAN_CHANNEL.md lessons',
+ 'qa': 'bash tools/render_qa.sh (AUTO-QA) · jobs-channel QA_CHECKLIST.md + CRISP_MOTION §0 ban list · skill frame-critic · qa_all.py --final · log jobs_channel/opener_log.md + video_log.md · "Caught and fixed" list',
+ 'thumb': 'jobs-channel TEXT_AND_SOUND §1 colours/fonts (our own look; never the reference channel layout)',
+ 'ref': '/act-it-out (tools/ref_motion.py → RefMotion.ts) — jobs-channel CRISP_MOTION §10',
+}
+M = J if jobs else S if stick else C
 lines = [f'SKILL ROUTER (docs/VIDEO_PIPELINE.md) — channel: {ch}. Load these BEFORE working; say which you loaded:',
          f'• always: {M["base"]}']
 names = {'idea': 'idea/script', 'voice': 'voice/timings', 'build': 'build/fix', 'qa': 'render/QA/deliver', 'thumb': 'thumbnail', 'ref': 'video reference'}

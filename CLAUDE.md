@@ -63,6 +63,12 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 # head-angle/background references from the owner, reference-name → rig tables, and LESSONS.md from every video so far).
 # Load it for any new video or fix. Add every new owner correction there (LESSONS.md) as well as to the Corrections log below.
 
+# ★★ THIRD CHANNEL — "JOBS CHANNEL" (owner, 2026-12-12): animated twist-fable Shorts for all ages (one blind spot → twist →
+#   a mirror to work/home/friends → callback line that loops). When the owner says "Jobs channel" / "the fable channel" /
+#   "the new channel" / "third channel" → load `.claude/skills/jobs-channel/` and follow ONLY its rules (it lists exactly which
+#   shared TOOLS and craft lessons it borrows from this channel; Christian and Stickman RULES do not apply). Files:
+#   jobs_channel/ (research, logs, ideas), src/jobs/ (code, own rig), public/jobs/ (media, git-ignored). Top priority there:
+#   CRISP believable motion (references/CRISP_MOTION.md) and the channel's OWN character designs (never the reference look).
 # ★★ TWO CHANNELS (owner, 2026-12-06): this repo also makes videos for the owner's SECOND channel, "STICKMAN VIDEOS"
 #   (narrated twist-story Shorts, 2D "Doodle Folk" stick characters in Blender 3D rooms). When the owner says "Stickman
 #   videos" / "stickman" / "the other channel" → load `.claude/skills/stickman-videos/` and follow ONLY its rules (the

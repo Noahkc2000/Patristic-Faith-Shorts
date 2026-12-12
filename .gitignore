@@ -81,3 +81,4 @@ public/forgive/*.wav
 
 # voice comparison samples sent to the owner (repo root deliverables, like root mp4/png)
 /*.mp3
+public/jobs/
