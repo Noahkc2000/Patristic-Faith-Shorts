@@ -452,8 +452,8 @@ export const S17Risen: React.FC<{t: number}> = ({t}) => {
             <defs><radialGradient id="f17bloom"><stop offset="0" stopColor="#FFF4D0" stopOpacity={0.8} /><stop offset="0.5" stopColor="#FFD98A" stopOpacity={0.34} /><stop offset="1" stopColor="#FFD98A" stopOpacity={0} /></radialGradient></defs>
             <ellipse cx={p.x} cy={p.y - 380 * p.scale} rx={560 * p.scale} ry={760 * p.scale} fill="url(#f17bloom)" />
           </g>
-          <CharacterRig look={CHRIST_RISEN_F} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm'], [T.over - 0.1, 'warm', 0.5]]}
-            pose="idle" hands={risenHands(t)} handShape={{l: 'relaxed', r: t > T.over ? 'palmUp' : 'relaxed'}} elbowsAtSides
+          <CharacterRig look={CHRIST_RISEN_F} holy x={p.x} y={p.y} scale={p.scale} t={t} seed={61} acting={[[-1, 'calm']]}
+            pose="idle" hands={risenHands(t)} handShape={{l: 'relaxed', r: t > T.over - 0.16 ? 'palmUp' : 'relaxed'}} elbowsAtSides
             aim={[0.05, 0.05]} light={{color: '#FFE2A8', angle: 200, strength: 0.9}} formLight bounce="#E8D0A8" />
         </g>
       )}]}

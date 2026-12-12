@@ -79,6 +79,8 @@ export const ForgiveVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
         {/* foley: a low hit on frame 0, whoosh before cuts, the frame-65 whip, pops on labels, a real wax scrape under the
             wipe (FilmCow, tools/prep_sfx_forgive.sh), the Silence Rule before "But our debt", a low hit on "death", the
             stone's real grinding roll + sub on "break", lamp fire / hall room tone / wind on Golgotha */}
+        {/* v7: frame 0 needs a clear sound without bass — the tablet's wooden frame knocks as your hand lifts it (0 % energy < 150 Hz) */}
+        <Sequence from={0} durationInFrames={12}><Audio src={staticFile('sfx/step-wood-1.mp3')} volume={0.32} /></Sequence>
         <Sequence from={f(T.wipe - 0.05)} durationInFrames={30}><Audio src={staticFile('sfx_lib/forgive/wax_wipe.wav')} volume={0.16} /></Sequence>
         <Sequence from={f(T.break - 0.03)} durationInFrames={45}><Audio src={staticFile('sfx_lib/forgive/stone_roll.wav')} volume={0.2} /></Sequence>
         <SoundEngine preset="cinematic" cues={{
