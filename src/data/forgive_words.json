@@ -1,8 +1,8 @@
 [
  {
   "word": "Couldn't",
-  "start": 0.1,
-  "end": 0.34
+  "start": 0.08,
+  "end": 0.36
  },
  {
   "word": "God",
@@ -12,666 +12,666 @@
  {
   "word": "just",
   "start": 0.72,
-  "end": 0.88
+  "end": 0.92
  },
  {
   "word": "forgive",
-  "start": 0.92,
-  "end": 1.28
+  "start": 0.96,
+  "end": 1.34
  },
  {
   "word": "us?",
-  "start": 1.34,
-  "end": 1.56
+  "start": 1.42,
+  "end": 1.62
  },
  {
   "word": "Try",
-  "start": 2.0,
-  "end": 2.14
+  "start": 1.92,
+  "end": 2.08
  },
  {
   "word": "it",
-  "start": 2.18,
-  "end": 2.24
+  "start": 2.1,
+  "end": 2.18
  },
  {
   "word": "yourself.",
-  "start": 2.28,
-  "end": 2.76
+  "start": 2.22,
+  "end": 2.74
  },
  {
   "word": "A",
-  "start": 3.2,
-  "end": 3.24
+  "start": 3.04,
+  "end": 3.1
  },
  {
   "word": "man",
-  "start": 3.3,
-  "end": 3.56
+  "start": 3.179,
+  "end": 3.44
  },
  {
   "word": "owes",
-  "start": 3.62,
-  "end": 3.8
+  "start": 3.52,
+  "end": 3.72
  },
  {
   "word": "you",
-  "start": 3.86,
-  "end": 3.92
+  "start": 3.76,
+  "end": 3.9
  },
  {
   "word": "a",
   "start": 3.98,
-  "end": 4.06
+  "end": 4.08
  },
  {
   "word": "year's",
-  "start": 4.14,
-  "end": 4.44
+  "start": 4.18,
+  "end": 4.48
  },
  {
   "word": "wages",
-  "start": 4.5,
-  "end": 4.86
+  "start": 4.56,
+  "end": 4.96
  },
  {
   "word": "in",
-  "start": 4.92,
-  "end": 5.06
+  "start": 5.02,
+  "end": 5.12
  },
  {
   "word": "silver.",
-  "start": 5.14,
-  "end": 5.52
+  "start": 5.2,
+  "end": 5.56
  },
  {
   "word": "His",
-  "start": 5.96,
-  "end": 6.08
+  "start": 5.86,
+  "end": 6.0
  },
  {
   "word": "hands",
-  "start": 6.16,
-  "end": 6.4
+  "start": 6.06,
+  "end": 6.3
  },
  {
   "word": "are",
-  "start": 6.42,
-  "end": 6.52
+  "start": 6.32,
+  "end": 6.42
  },
  {
   "word": "empty,",
-  "start": 6.6,
-  "end": 6.9
+  "start": 6.5,
+  "end": 6.82
  },
  {
   "word": "so",
-  "start": 7.34,
-  "end": 7.52
+  "start": 7.12,
+  "end": 7.28
  },
  {
   "word": "you",
-  "start": 7.76,
-  "end": 7.84
+  "start": 7.54,
+  "end": 7.66
  },
  {
   "word": "wipe",
-  "start": 7.9,
-  "end": 8.08
+  "start": 7.7,
+  "end": 7.92
  },
  {
   "word": "his",
-  "start": 8.12,
-  "end": 8.24
+  "start": 7.94,
+  "end": 8.08
  },
  {
   "word": "tablet",
-  "start": 8.28,
-  "end": 8.58
+  "start": 8.14,
+  "end": 8.48
  },
  {
   "word": "clean.",
-  "start": 8.64,
-  "end": 8.96
+  "start": 8.56,
+  "end": 8.92
  },
  {
   "word": "He",
-  "start": 9.36,
-  "end": 9.46
+  "start": 9.22,
+  "end": 9.32
  },
  {
   "word": "walks",
-  "start": 9.52,
-  "end": 9.76
+  "start": 9.38,
+  "end": 9.62
  },
  {
   "word": "out",
-  "start": 9.82,
-  "end": 9.98
+  "start": 9.68,
+  "end": 9.84
  },
  {
   "word": "free,",
-  "start": 10.04,
-  "end": 10.28
+  "start": 9.92,
+  "end": 10.22
  },
  {
   "word": "but",
-  "start": 10.72,
-  "end": 10.8
+  "start": 10.52,
+  "end": 10.62
  },
  {
   "word": "the",
-  "start": 10.86,
-  "end": 10.96
+  "start": 10.66,
+  "end": 10.78
  },
  {
   "word": "silver",
-  "start": 11.04,
-  "end": 11.36
+  "start": 10.86,
+  "end": 11.22
  },
  {
   "word": "didn't",
-  "start": 11.44,
-  "end": 11.68
+  "start": 11.4,
+  "end": 11.66
  },
  {
   "word": "vanish.",
   "start": 11.74,
-  "end": 12.18
+  "end": 12.16
  },
  {
   "word": "The",
-  "start": 12.6,
-  "end": 12.68
+  "start": 12.46,
+  "end": 12.54
  },
  {
   "word": "debt",
-  "start": 12.8,
-  "end": 13.0
+  "start": 12.66,
+  "end": 12.94
  },
  {
   "word": "moved",
-  "start": 13.06,
-  "end": 13.32
+  "start": 13.14,
+  "end": 13.42
  },
  {
   "word": "off",
-  "start": 13.42,
-  "end": 13.6
+  "start": 13.5,
+  "end": 13.66
  },
  {
   "word": "his",
-  "start": 13.64,
-  "end": 13.8
+  "start": 13.7,
+  "end": 13.86
  },
  {
   "word": "tablet",
-  "start": 13.88,
-  "end": 14.32
+  "start": 13.92,
+  "end": 14.3
  },
  {
   "word": "onto",
-  "start": 14.9,
-  "end": 15.18
+  "start": 14.94,
+  "end": 15.26
  },
  {
   "word": "you.",
-  "start": 15.26,
-  "end": 15.46
+  "start": 15.36,
+  "end": 15.58
  },
  {
   "word": "Jesus",
-  "start": 15.9,
-  "end": 16.22
+  "start": 15.88,
+  "end": 16.24
  },
  {
   "word": "told",
-  "start": 16.28,
-  "end": 16.46
+  "start": 16.3,
+  "end": 16.48
  },
  {
   "word": "this",
-  "start": 16.5,
-  "end": 16.62
+  "start": 16.52,
+  "end": 16.64
  },
  {
   "word": "story.",
-  "start": 16.7,
-  "end": 17.02
+  "start": 16.72,
+  "end": 17.04
  },
  {
   "word": "A",
-  "start": 17.46,
-  "end": 17.52
+  "start": 17.34,
+  "end": 17.4
  },
  {
   "word": "servant",
-  "start": 17.6,
-  "end": 17.9
+  "start": 17.5,
+  "end": 17.88
  },
  {
   "word": "owes",
-  "start": 17.96,
-  "end": 18.1
+  "start": 17.92,
+  "end": 18.08
  },
  {
   "word": "a",
-  "start": 18.16,
-  "end": 18.2
+  "start": 18.12,
+  "end": 18.18
  },
  {
   "word": "king",
-  "start": 18.28,
-  "end": 18.56
+  "start": 18.26,
+  "end": 18.58
  },
  {
   "word": "10,000",
-  "start": 18.64,
-  "end": 19.44
+  "start": 18.68,
+  "end": 19.54
  },
  {
   "word": "talents,",
-  "start": 19.56,
-  "end": 19.98
+  "start": 19.62,
+  "end": 20.04
  },
  {
   "word": "a",
-  "start": 20.3,
-  "end": 20.34
+  "start": 20.34,
+  "end": 20.4
  },
  {
   "word": "mountain",
-  "start": 20.5,
-  "end": 20.88
+  "start": 20.58,
+  "end": 20.96
  },
  {
   "word": "of",
-  "start": 20.92,
-  "end": 21.0
+  "start": 21.0,
+  "end": 21.1
  },
  {
   "word": "silver,",
-  "start": 21.08,
-  "end": 21.4
+  "start": 21.16,
+  "end": 21.5
  },
  {
   "word": "60",
   "start": 21.8,
-  "end": 22.18
+  "end": 22.14
  },
  {
   "word": "million",
-  "start": 22.32,
-  "end": 22.68
+  "start": 22.36,
+  "end": 22.74
  },
  {
   "word": "days",
-  "start": 22.76,
-  "end": 22.98
+  "start": 22.82,
+  "end": 23.04
  },
  {
   "word": "of",
-  "start": 23.04,
-  "end": 23.12
+  "start": 23.08,
+  "end": 23.18
  },
  {
   "word": "wages.",
-  "start": 23.18,
-  "end": 23.66
+  "start": 23.22,
+  "end": 23.68
  },
  {
   "word": "The",
-  "start": 24.08,
-  "end": 24.16
+  "start": 23.98,
+  "end": 24.06
  },
  {
   "word": "king",
-  "start": 24.22,
-  "end": 24.42
+  "start": 24.14,
+  "end": 24.44
  },
  {
   "word": "forgives",
-  "start": 24.46,
-  "end": 24.9
+  "start": 24.5,
+  "end": 24.98
  },
  {
   "word": "all",
-  "start": 25.0,
-  "end": 25.12
+  "start": 25.08,
+  "end": 25.18
  },
  {
   "word": "of",
-  "start": 25.18,
-  "end": 25.26
+  "start": 25.24,
+  "end": 25.32
  },
  {
   "word": "it",
-  "start": 25.32,
-  "end": 25.52
+  "start": 25.36,
+  "end": 25.48
  },
  {
   "word": "and",
-  "start": 25.58,
-  "end": 25.66
+  "start": 25.72,
+  "end": 25.82
  },
  {
   "word": "takes",
-  "start": 25.72,
-  "end": 25.9
+  "start": 25.88,
+  "end": 26.08
  },
  {
   "word": "the",
-  "start": 25.96,
-  "end": 26.06
+  "start": 26.14,
+  "end": 26.24
  },
  {
   "word": "whole",
-  "start": 26.14,
-  "end": 26.36
+  "start": 26.34,
+  "end": 26.56
  },
  {
   "word": "loss",
-  "start": 26.42,
-  "end": 26.66
+  "start": 26.66,
+  "end": 26.96
  },
  {
   "word": "himself.",
-  "start": 26.7,
-  "end": 27.26
+  "start": 27.0,
+  "end": 27.56
  },
  {
   "word": "But",
-  "start": 27.7,
-  "end": 27.82
+  "start": 27.86,
+  "end": 28.06
  },
  {
   "word": "our",
-  "start": 27.88,
-  "end": 28.04
- },
- {
-  "word": "debt",
-  "start": 28.12,
+  "start": 28.16,
   "end": 28.34
  },
  {
-  "word": "isn't",
+  "word": "debt",
   "start": 28.42,
-  "end": 28.68
+  "end": 28.699
+ },
+ {
+  "word": "isn't",
+  "start": 28.78,
+  "end": 29.019
  },
  {
   "word": "silver.",
-  "start": 28.76,
-  "end": 29.16
+  "start": 29.12,
+  "end": 29.5
  },
  {
   "word": "Paul",
-  "start": 29.6,
-  "end": 29.82
+  "start": 29.8,
+  "end": 29.98
  },
  {
   "word": "says",
-  "start": 29.88,
-  "end": 30.32
+  "start": 30.1,
+  "end": 30.42
  },
  {
   "word": "sin",
-  "start": 30.44,
-  "end": 30.68
+  "start": 30.7,
+  "end": 30.92
  },
  {
   "word": "pays",
-  "start": 30.76,
-  "end": 31.04
+  "start": 31.04,
+  "end": 31.3
  },
  {
   "word": "one",
-  "start": 31.16,
-  "end": 31.32
+  "start": 31.52,
+  "end": 31.64
  },
  {
   "word": "wage,",
-  "start": 31.38,
-  "end": 31.72
+  "start": 31.74,
+  "end": 32.06
  },
  {
   "word": "death.",
-  "start": 32.16,
-  "end": 32.5
+  "start": 32.36,
+  "end": 32.72
  },
  {
   "word": "So",
-  "start": 32.94,
-  "end": 33.04
+  "start": 33.02,
+  "end": 33.14
  },
  {
   "word": "forgiving",
-  "start": 33.08,
-  "end": 33.54
+  "start": 33.18,
+  "end": 33.62
  },
  {
   "word": "us",
-  "start": 33.62,
-  "end": 33.82
+  "start": 33.7,
+  "end": 33.88
  },
  {
   "word": "means",
-  "start": 33.88,
-  "end": 34.1
+  "start": 34.06,
+  "end": 34.3
  },
  {
   "word": "someone",
-  "start": 34.18,
-  "end": 34.46
+  "start": 34.38,
+  "end": 34.7
  },
  {
   "word": "has",
-  "start": 34.5,
-  "end": 34.66
+  "start": 34.76,
+  "end": 34.92
  },
  {
   "word": "to",
-  "start": 34.72,
-  "end": 34.82
+  "start": 34.98,
+  "end": 35.08
  },
  {
   "word": "take",
-  "start": 34.9,
-  "end": 35.18
+  "start": 35.14,
+  "end": 35.42
  },
  {
   "word": "death.",
-  "start": 35.66,
-  "end": 36.04
+  "start": 35.92,
+  "end": 36.28
  },
  {
   "word": "Jesus",
-  "start": 36.48,
-  "end": 36.78
+  "start": 36.58,
+  "end": 36.9
  },
  {
   "word": "said",
-  "start": 36.84,
-  "end": 37.02
+  "start": 36.98,
+  "end": 37.22
  },
  {
   "word": "he",
-  "start": 37.08,
-  "end": 37.18
+  "start": 37.28,
+  "end": 37.4
  },
  {
   "word": "came",
-  "start": 37.26,
-  "end": 37.44
+  "start": 37.48,
+  "end": 37.7
  },
  {
   "word": "to",
-  "start": 37.48,
-  "end": 37.6
+  "start": 37.76,
+  "end": 37.88
  },
  {
   "word": "give",
-  "start": 37.66,
-  "end": 37.84
+  "start": 37.94,
+  "end": 38.1
  },
  {
   "word": "his",
-  "start": 37.88,
-  "end": 38.04
- },
- {
-  "word": "life",
-  "start": 38.12,
+  "start": 38.16,
   "end": 38.34
  },
  {
+  "word": "life",
+  "start": 38.4,
+  "end": 38.7
+ },
+ {
   "word": "as",
-  "start": 38.42,
-  "end": 38.5
+  "start": 38.76,
+  "end": 38.84
  },
  {
   "word": "a",
-  "start": 38.56,
-  "end": 38.62
+  "start": 38.9,
+  "end": 38.94
  },
  {
   "word": "ransom",
-  "start": 38.68,
-  "end": 39.08
+  "start": 39.08,
+  "end": 39.5
  },
  {
   "word": "for",
-  "start": 39.14,
-  "end": 39.26
+  "start": 39.56,
+  "end": 39.66
  },
  {
   "word": "many,",
-  "start": 39.32,
-  "end": 39.6
+  "start": 39.72,
+  "end": 39.98
  },
  {
   "word": "but",
-  "start": 39.96,
-  "end": 40.08
+  "start": 40.28,
+  "end": 40.42
  },
  {
   "word": "Hebrews",
-  "start": 40.14,
-  "end": 40.52
+  "start": 40.48,
+  "end": 40.88
  },
  {
   "word": "says",
-  "start": 40.6,
-  "end": 40.9
+  "start": 40.94,
+  "end": 41.24
  },
  {
   "word": "he",
-  "start": 40.98,
-  "end": 41.08
+  "start": 41.5,
+  "end": 41.62
  },
  {
   "word": "went",
-  "start": 41.12,
-  "end": 41.36
+  "start": 41.7,
+  "end": 42.0
  },
  {
   "word": "into",
-  "start": 41.44,
-  "end": 41.76
+  "start": 42.08,
+  "end": 42.38
  },
  {
   "word": "death",
-  "start": 41.82,
-  "end": 42.1
+  "start": 42.44,
+  "end": 42.82
  },
  {
   "word": "to",
-  "start": 42.14,
-  "end": 42.28
+  "start": 42.86,
+  "end": 43.0
  },
  {
   "word": "break",
-  "start": 42.34,
-  "end": 42.56
+  "start": 43.04,
+  "end": 43.28
  },
  {
   "word": "its",
-  "start": 42.6,
-  "end": 42.74
+  "start": 43.32,
+  "end": 43.48
  },
  {
   "word": "power",
-  "start": 42.82,
-  "end": 43.14
+  "start": 43.54,
+  "end": 43.9
  },
  {
   "word": "over",
-  "start": 43.22,
-  "end": 43.42
+  "start": 44.0,
+  "end": 44.2
  },
  {
   "word": "us.",
-  "start": 43.5,
-  "end": 43.7
+  "start": 44.28,
+  "end": 44.48
  },
  {
   "word": "God",
-  "start": 44.14,
-  "end": 44.42
+  "start": 44.78,
+  "end": 45.08
  },
  {
   "word": "did",
-  "start": 44.48,
-  "end": 44.76
+  "start": 45.14,
+  "end": 45.42
  },
  {
   "word": "just",
-  "start": 44.86,
-  "end": 45.1
+  "start": 45.52,
+  "end": 45.74
  },
  {
   "word": "forgive.",
-  "start": 45.14,
-  "end": 45.66
+  "start": 45.78,
+  "end": 46.3
  },
  {
   "word": "The",
-  "start": 46.06,
-  "end": 46.14
- },
- {
-  "word": "cross",
-  "start": 46.24,
+  "start": 46.6,
   "end": 46.68
  },
  {
+  "word": "cross",
+  "start": 46.76,
+  "end": 47.24
+ },
+ {
   "word": "is",
-  "start": 46.74,
-  "end": 46.84
+  "start": 47.42,
+  "end": 47.52
  },
  {
   "word": "what",
-  "start": 46.88,
-  "end": 46.96
- },
- {
-  "word": "it",
-  "start": 47.0,
-  "end": 47.08
- },
- {
-  "word": "costs",
-  "start": 47.14,
-  "end": 47.5
- },
- {
-  "word": "to",
   "start": 47.56,
   "end": 47.64
  },
  {
-  "word": "forgive.",
+  "word": "it",
   "start": 47.68,
-  "end": 48.14
+  "end": 47.8
+ },
+ {
+  "word": "costs",
+  "start": 47.88,
+  "end": 48.36
+ },
+ {
+  "word": "to",
+  "start": 48.42,
+  "end": 48.5
+ },
+ {
+  "word": "forgive.",
+  "start": 48.54,
+  "end": 48.98
  }
 ]

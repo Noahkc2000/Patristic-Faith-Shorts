@@ -1,7 +1,10 @@
 # YouTube text — "Why did Jesus have to die? Couldn't God just forgive?" (forgive_v1)
 
 ## Title
-Couldn't God Just Forgive?
+v10 (2026-12-12, Marcus voice): **If God Can Just Forgive, Why the Cross?**
+(It matches frame 0 — the cross under "Couldn't God just forgive us?" — and holds the answer back for the last line.)
+Other v10 options: "Who Pays When God Forgives?" · "Why Couldn't God Just Say 'You're Forgiven'?"
+Earlier title: Couldn't God Just Forgive?
 
 (Other options: "Why Did Jesus Have to Die?" · "Forgiveness Always Costs Someone")
 
@@ -14,6 +17,13 @@ v1: `forgive_thumbnail.png` (composition `ForgiveThumb`): "WHO / PAYS?" — the 
 holding his half-wiped debt tablet, the shadow of a cross on the wall behind him. Everything in it is in the video.
 
 ## Description (short, owner rule 2026-12-05)
+v10:
+Cancel someone's debt and it doesn't disappear. It lands on you. Jesus told that story about a king, then paid a debt no silver could cover.
+Sources: Matthew 18:23–27 · Romans 6:23 · Mark 10:45 · Hebrews 2:14–15 · Colossians 2:13–14.
+#Shorts #Bible #Jesus
+UPLOAD: v10 uses the Marcus AI voice → tick "Altered or synthetic content: Yes" (owner rule 2026-12-11).
+
+Earlier description:
 If someone owes you and you cancel the debt, the debt doesn't vanish: you pay it. Jesus told that story about a king, and then did it Himself.
 Sources: Matthew 18:23–27 · Romans 6:23 · Mark 10:45 · Hebrews 2:14–15 · Colossians 2:13–14.
 #Shorts #Bible #Christianity

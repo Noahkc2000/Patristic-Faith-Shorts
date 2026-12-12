@@ -7,7 +7,7 @@ export type Times = Record<string, number>;
 export type ShotProps = {t: number; T: Times};
 export const tlF = new Timeline(wordsJson as Word[], FPS);
 const A = (p: string, after = 0) => tlF.at(p, after);
-/* "Why did Jesus have to die? Couldn't God just forgive?" — the owner's OWN voice (PVC "Told By Noah-Me"; v2 take 2026-12-11:
+/* "Why did Jesus have to die? Couldn't God just forgive?" — v10: MARCUS (ElevenLabs v4, owner choice 2026-12-12; tightened 54.5 → 49.2 s). Earlier: the owner's OWN voice (PVC "Told By Noah-Me"; v2 take 2026-12-11:
    the slowest of 6 clean takes, NOT time-stretched (owner: the stretched v3 sounded smeared) — 179 → 169 wpm,
    polish chain, tightened 49.2 → 48.3 s). Matthew 18:23–27 · Romans 6:23 · Mark 10:45 · Hebrews 2:14–15 · Colossians 2:14.
    Every cut, label, punch-in and sound is keyed to these word times. */
