@@ -862,3 +862,14 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
   delivered master, re-master the new audio. Files made on the other account (score, FilmCow clips) are rebuilt from the
   private repo (`git show origin/main:music/<file>`) and the prep scripts.
 
+### Forgive v9 (owner 2026-12-12: "look it over again and highly analyze … if anything needs to be tweaked, do it")
+- A 1-fps sheet of the whole video + full-size frames of every weak second found four things the automatic checks passed:
+  (1) loose floor coins drawn with InkCylinder got a 2.4 cm black hull — four times the coin's thickness — so pairs of coins read
+  as black SPECTACLES from above. Small flat objects (coins, leaves, petals) never get the ink hull: plain disc + toon material.
+  (2) A before/after ("the heap" → "he takes the whole loss") only works in the IDENTICAL frame — same camera, same king spot —
+  so the one change (heap gone) is the only thing the eye sees. A "similar" wide reads as just another shot.
+  (3) The predicted drop-off point (the turn to death, 33–36 s) sat nearly still for 3 s: give it a steady dolly toward the
+  subject from the first frame of the shot, not a late move.
+  (4) A tracking shot whose camera moves faster than the walker cuts him in half at the frame edge: aim the camera keys at the
+  walker's own path (a little ahead of him in his walking direction).
+

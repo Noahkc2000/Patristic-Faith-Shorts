@@ -7,7 +7,7 @@
    Walls have thickness; nothing floats; stacked details ≥ 2 cm apart (no z-fighting). */
 import React, {useMemo} from 'react';
 import * as THREE from 'three';
-import {Column, InkBox, InkCylinder, V3} from '../engine/Stylized3DEnvironment';
+import {Column, InkBox, InkCylinder, SurfaceMat, V3} from '../engine/Stylized3DEnvironment';
 import {Boulder} from '../trinity/TrinityNature';
 
 export const PLASTER = '#C8B492', PLASTER_D = '#B09C7A', WOOD = '#6E5238', WOOD_D = '#54402C', WOOD_L = '#8A6A48', SILVER = '#C9CCCF', SILVER_D = '#9EA2A6';
@@ -192,12 +192,18 @@ const HeapBody: React.FC = () => {
 };
 
 /** the 10,000 talents: a mound of silver taller than a man, coins spilling onto the floor; `amount` 0–1 */
+/** v9: a loose coin lying on the floor = a flat silver disc with NO ink hull (the 2.4 cm hull made pairs of thin coins read
+    as black spectacles from above) */
+const FloorCoin: React.FC<{pos: V3; r?: number; color?: string}> = ({pos, r = 0.05, color = '#D8DCE0'}) => (
+  <mesh position={[pos[0], 0.004, pos[2]]}><cylinderGeometry args={[r, r, 0.008, 16]} /><SurfaceMat color={color} kind="toon" /></mesh>
+);
+
 export const SilverHeap: React.FC<{amount?: number}> = ({amount = 1}) => {
   if (amount <= 0.01) {
     // the empty place: a few stray coins and the scuffed outline on the floor
     return (
       <group position={HALL.heap}>
-        {[[-0.4, 0.3], [0.5, 0.6], [0.1, 1.0]].map(([x, z], i) => <InkCylinder key={i} pos={[x, 0.004, z]} r={0.03} h={0.008} seg={12} color={SILVER} kind="toon" edge={2} />)}
+        {[[-0.4, 0.3], [0.5, 0.6], [0.1, 1.0]].map(([x, z], i) => <FloorCoin key={i} pos={[x, 0, z]} r={0.04} color={SILVER} />)}
       </group>
     );
   }
@@ -210,7 +216,7 @@ export const SilverHeap: React.FC<{amount?: number}> = ({amount = 1}) => {
       <CoinField n={1400} surf={(x, z) => heapH(x, z) + 0.03} R={1.9} seed={23} r={0.06} />
       {Array.from({length: 26}).map((_, i) => {
         const a = rnd(i, 9) * Math.PI * 2, r = 1.55 + rnd(i, 10) * 0.9;
-        return <InkCylinder key={`f${i}`} pos={[Math.cos(a) * r, 0.006, Math.sin(a) * r]} r={0.05} h={0.012} seg={12} color="#D8DCE0" kind="toon" edge={2} />;
+        return <FloorCoin key={`f${i}`} pos={[Math.cos(a) * r, 0, Math.sin(a) * r]} />;
       })}
       {/* a few sacks and an ingot rack at the foot of the heap (silver arrives in bags and bars) */}
       {[[-1.5, 0.9, 0.3], [1.6, 0.7, 0.26], [-1.1, 1.4, 0.22]].map(([x, z, r], i) => (

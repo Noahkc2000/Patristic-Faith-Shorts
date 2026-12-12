@@ -354,9 +354,11 @@ export const S11: React.FC<ShotProps> = ({t}) => {
 /* S12 (24.28 → 26.36): "and takes the whole loss himself." — the SAME wide as S10: the heap is gone; he stands alone */
 export const S12: React.FC<ShotProps> = ({t}) => (
   <RoomView t={t} preset={HALL_P} seed="f12" bg="#2A1E14" grade="covenant"
-    keys={[{...WIDE_HALL[1], t: W(24.28)}, {t: W(26.5), pos: [-2.15, 2.7, 3.7], target: [1.35, 1.1, -3.2], fov: 44}]}
+    // v9: truly the SAME frame as S10's last frame (same camera, same king spot), so the eye sees only one change: the heap and
+    // the servant are gone — the before/after reads as "the loss is his" (v8 drifted to a new framing and lost the comparison)
+    keys={[{...WIDE_HALL[1], t: W(24.28)}, {...WIDE_HALL[1], t: W(26.5), pos: [-2.25, 2.76, 3.85]}]}
     set={<ThroneHall t={t} heap={0} />}
-    people={[king(t, {pos: [1.0, HALL.daisH, HALL.dais[2] + 0.3], acting: [[-1, 'solemn', 0.8]], aim: [0.6, 0.45], turn: 0.45, threeQ: true, pitch: 0.2})]}
+    people={[king(t, {acting: [[-1, 'solemn', 0.8]], aim: [0.55, 0.5], turn: 0.3, threeQ: true, pitch: 0.25})]}
     overlay={() => <Label x={540} y={300} text="HE TAKES THE LOSS" size={56} color="#FFE08A" t={t} at={T.loss} />} />
 );
 
@@ -386,7 +388,8 @@ export const S14: React.FC<ShotProps> = ({t}) => (
 export const S15: React.FC<ShotProps> = ({t}) => (
   <GolView t={t} preset={EVENING} seed="f15" under={() => <EveningFill />} grade="grief" thief={null} christ={null} other={null} roll={[0, 0, 0, 0, 0]}
     sun={{x: 300, y: 640, o: 0.9}}
-    keys={[{t: W(31.12), pos: [1.2, golgothaH(1.2, 10.8) + 0.95, 10.8], target: [0, 1.8, 0], fov: 55}, {t: T.death2 - 0.17, pos: [0.95, golgothaH(0.95, 9.95) + 0.9, 9.95], target: [0, 1.88, 0], fov: 53.3},
+    keys={[{t: W(31.12), pos: [1.2, golgothaH(1.2, 10.8) + 0.95, 10.8], target: [0, 1.8, 0], fov: 55}, // v9: a steady dolly toward the centre cross the whole time (v8 sat nearly still for 3 s at the predicted drop-off point)
+      {t: T.death2 - 0.17, pos: [0.8, golgothaH(0.8, 8.0) + 0.8, 8.0], target: [0, 2.0, 0], fov: 49},
       // v3 (slower voice made this shot 3.7 s): hard reframe on "death." — LOW, close, looking up at the empty centre cross
       {t: T.death2 - 0.16, pos: [0.7, golgothaH(0.7, 5.6) + 0.55, 5.6], target: [0, 2.3, 0], fov: 44}, {t: T.jesus2, pos: [0.62, golgothaH(0.62, 5.2) + 0.55, 5.2], target: [0, 2.35, 0], fov: 43}]}
     punch={punchAt(t, T.take, 0.06)} />
@@ -396,8 +399,10 @@ export const S15: React.FC<ShotProps> = ({t}) => (
 export const S16: React.FC<ShotProps> = ({t}) => {
   const k = (t - W(34.34)) / (W(37.74) - W(34.34));
   const x = lerp(-3.2, -0.7, k), z = 4.3;
-  const keys: Cam3Key[] = [{t: W(34.34), pos: [-2.85, golgothaH(-2.85, 10.4) + 0.8, 10.4], target: [-2.7, 1.4, 3.8], fov: 40},
-    {t: W(37.7), pos: [-0.35, golgothaH(-0.35, 10.2) + 0.75, 10.2], target: [-0.2, 1.45, 3.8], fov: 38}];
+  // v9: the camera tracks WITH Him (target a little ahead of Him, in His walking direction) so He stays in frame — v8's
+  // camera outran Him and the end of the shot cut Him in half at the left edge
+  const keys: Cam3Key[] = [{t: W(34.34), pos: [-3.1, golgothaH(-3.1, 10.4) + 0.8, 10.4], target: [-2.95, 1.4, 3.8], fov: 40},
+    {t: W(37.7), pos: [-0.75, golgothaH(-0.75, 10.2) + 0.75, 10.2], target: [-0.6, 1.45, 3.8], fov: 38}];
   return (
     <GolView t={t} preset={EVENING} seed="f16" under={() => <EveningFill />} grade="covenant" thief={null} christ={null} other={null} roll={[0, 0, 0, 0, 0]}
       sun={{x: 860, y: 620, o: 0.7}} keys={keys}
