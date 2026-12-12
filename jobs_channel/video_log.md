@@ -2,3 +2,4 @@
 
 | Date | Video / version | Length | What changed | Stayed % | Avg viewed % | Likes | Notes |
 |---|---|---|---|---|---|---|---|
+| 2026-12-12 | rig v1 sheets + motion test | JobsCastSheet, JobsTurnaround (Tomo, Nell), JobsExpressions (Tomo, Ada), JobsAnimals, JobsHands, JobsMotionTest | sent to owner for approval | qa_motion PASS |
