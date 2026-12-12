@@ -30,6 +30,7 @@ const armAt = (t: number, keys: [number, ArmT][], delay = 0): ArmT => ({
   out: keyedSpring(t, keys.map(([k, a]) => [k, a.out]), SPRINGS.snap, delay),
   down: keyedSpring(t, keys.map(([k, a]) => [k, a.down]), SPRINGS.snap, delay),
   fwd: keyedSpring(t, keys.map(([k, a]) => [k, a.fwd]), SPRINGS.snap, delay),
+  elbow: keyedSpring(t, keys.map(([k, a]) => [k, a.elbow ?? 0]), SPRINGS.snap, delay),
 });
 // a tiny viseme track for "Morning! Look what came in." (stand-in for Rhubarb output)
 const VIS: [number, string][] = [[3.2, 'A'], [3.27, 'F'], [3.36, 'C'], [3.46, 'B'], [3.55, 'H'], [3.64, 'B'], [3.72, 'X'],
@@ -68,13 +69,16 @@ export const JobsMotionTest: React.FC = () => {
   const id = microIdle(t, 'tomo');
   const bl = blinkAt(t, 'tomo', {turns: [tTurn + 0.05]});
   // gesture: present with the near hand (anticipation pull-back 4 f before the stressed "LOOK" at 3.95)
-  const walkArmL = after ? 0 : Math.sin(st.armL * Math.PI / 180) * 0.9;
-  const walkArmR = after ? 0 : Math.sin(st.armR * Math.PI / 180) * 0.9;
+  // the walk's arm swing and hip bob ease out after the stop (st is frozen at tStop) — never drop to rest in one frame
+  const walkOut = 1 - settle;
+  const walkArmL = Math.sin(st.armL * Math.PI / 180) * 0.9 * walkOut;
+  const walkArmR = Math.sin(st.armR * Math.PI / 180) * 0.9 * walkOut;
   const rest: ArmT = {out: 0.1, down: 0.95, fwd: 0.06};
-  // present = hand forward and out at waist-chest height, elbow down by the side; shrug = elbows in, forearms out, palms up
+  // present = hand forward and out at waist-chest height, elbow down by the side; shrug = elbows OUT in a V (elbow: 1),
+  // forearms up and out, hands at chest height, palms up, shoulders raised
   const armR = armAt(t, [[0, rest], [3.82, {out: 0.12, down: 0.9, fwd: -0.06}], [3.95, {out: 0.62, down: 0.44, fwd: 0.42}], [4.95, {out: 0.14, down: 0.82, fwd: 0.12}],
-    [5.55, {out: 0.58, down: 0.5, fwd: 0.2}], [6.4, rest]]);
-  const armL = armAt(t, [[0, rest], [5.55, {out: 0.5, down: 0.5, fwd: 0.3}], [6.4, rest]], 0.07);
+    [5.55, {out: 0.62, down: 0.46, fwd: 0.24, elbow: 1}], [6.4, rest]]);
+  const armL = armAt(t, [[0, rest], [5.55, {out: 0.62, down: 0.46, fwd: 0.24, elbow: 1}], [6.4, rest]], 0.07);
   const wristR = keyedSpring(t, [[0, 0], [3.95, 62], [4.95, 0], [5.55, 55], [6.4, 0]], SPRINGS.snap, 0.03);
   const wristL = keyedSpring(t, [[0, 0], [5.55, -55], [6.4, 0]], SPRINGS.snap, 0.1);
   armR.fwd += walkArmR; armL.fwd += walkArmL;
@@ -86,7 +90,7 @@ export const JobsMotionTest: React.FC = () => {
   const lean = after ? keyedSpring(t, [[0, 3], [tStop, -2.5], [tStop + 0.25, 0], [3.9, 3], [4.6, 0]], SPRINGS.settle) : 3;
   const pose: Pose = {
     armL, armR, handL, handR, wristL, wristR, footL: fL as any, footR: fR as any,
-    pelvis: [id.weightX * (after ? 1 : 0), after ? 0 : st.hipBob, 0], lean, sway: after ? id.swayDeg * 0.6 : 0,
+    pelvis: [id.weightX * settle, st.hipBob * walkOut, 0], lean, sway: id.swayDeg * 0.6 * settle,
     shrug, headTurn, headTilt: tilt + id.headTiltDeg * 0.6, headNod: nod, breath: id.breath * 0.5 + 0.5,
   };
   const expr = exprAt(t, [[0, 'content'], [3.05, 'joy'], [4.9, 'content'], [5.45, 'worried'], [6.35, 'content']]);

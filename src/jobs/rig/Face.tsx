@@ -77,11 +77,13 @@ export type FaceLook = {
 /** Ear parts (behind or in front of the head depending on the turn). */
 export function earParts(f: FaceLook, theta: number, front: boolean): Part[] {
   const out: Part[] = [];
+  // from BEHIND the ears stick out at the sides over the hair edge (they were hidden under the hair cap)
+  const backView = Math.cos(theta * D2R) < -0.5;
   for (const s of [-1, 1]) {
     const a = (s * 90 + theta) * D2R, depth = Math.cos(a);
-    const x = f.W * 0.97 * Math.sin(a);
+    const x = f.W * (backView ? 1.02 : 0.97) * Math.sin(a);
     if (depth < -0.3) continue;
-    if ((depth > 0.25) !== front) continue;
+    if ((depth > 0.25 || backView) !== front) continue;
     const rx = f.W * (0.12 + 0.08 * Math.max(0, depth)), ry = f.W * 0.24;
     out.push({d: ellipsePath(x, (f.eyeY ?? 0.08) * f.H + f.H * 0.12, rx, ry), fill: f.skin, sh: rx * 0.35});
   }
@@ -159,7 +161,22 @@ export const FaceDecals: React.FC<{f: FaceLook; theta: number; e: Expr; viseme?:
           <path d={smoothClosed(lidPts, 0.5)} fill={f.skin} />
           <path d={smoothOpen([lidPts[4], lidPts[3], lidPts[2]], 0.8)} fill="none" stroke={INK} strokeWidth={6.5} strokeLinecap="round" />
         </g>
-        <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={3.4} />
+        {e.lidBot > 0.15 ? (
+          // a raised cheek (joy/smile) covers the bottom of the eye: the eye outline must not show through it ("monocle")
+          <defs><mask id={`${cid}m`} maskUnits="userSpaceOnUse" x={ex - rx * 3} y={ey - ry * 3} width={rx * 6} height={ry * 6}>
+            <rect x={ex - rx * 3} y={ey - ry * 3} width={rx * 6} height={ry * 6} fill="#fff" />
+            <path d={smoothClosed(lowPts.map(([x, y]) => [x, y + 1.5] as P), 0.6)} fill="#000" />
+          </mask></defs>
+        ) : null}
+        {e.lidBot > 0.15 ? (
+          // cover the anti-aliased rim of the eye white under the cheek (else a faint pale ring shows), then redraw the lid line
+          <g>
+            <defs><clipPath id={`${cid}b`}><ellipse cx={ex} cy={ey} rx={rx + 2.5} ry={ry + 2.5} /></clipPath></defs>
+            <path d={smoothClosed(lowPts.map(([x, y]) => [x, y + 1.2] as P), 0.6)} fill={f.skin} clipPath={`url(#${cid}b)`} />
+            <g clipPath={`url(#${cid})`}><path d={smoothOpen([lowPts[4], lowPts[3], lowPts[2]], 0.8)} fill="none" stroke={INK} strokeWidth={2.4} opacity={0.75} /></g>
+          </g>
+        ) : null}
+        <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={3.4} mask={e.lidBot > 0.15 ? `url(#${cid}m)` : undefined} />
         {f.lashes ? <path d={`M${ex - innerSign * rx * 0.95} ${lidEdge(ex - innerSign * rx) - 1}l${-innerSign * rx * 0.35} ${-ry * 0.22}`} stroke={INK} strokeWidth={3} strokeLinecap="round" /> : null}
       </g>,
     );

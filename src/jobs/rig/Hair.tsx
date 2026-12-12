@@ -2,8 +2,8 @@
 // head fills with hair as it turns away, full cover in the back view) + per-style extras (bun, quiff, side part, pigtails,
 // messy spikes). Head-local coordinates (centre 0,0; top −H).
 import {Part} from './Ink';
-import {INK} from './style';
-import {P, capsule, clamp, ellipsePath, lerp, lerpP, smoothClosed} from './geom';
+import {INK, mix} from './style';
+import {P, capsule, clamp, ellipsePath, lerp, lerpP, smoothClosed, taperedLimb} from './geom';
 import React from 'react';
 
 export type HairStyle = 'short' | 'sidepart' | 'bun' | 'pigtails' | 'messy';
@@ -63,7 +63,15 @@ export function hairParts(style: HairStyle, W: number, H: number, theta: number,
       top.push({d: smoothClosed([[px + W * 0.06, -H * 0.98], [px + W * 0.9, -H * 0.82], [px + W * 1.05, -H * 0.5], [px + W * 0.6, -H * 0.62], [px + W * 0.12, -H * 0.58]], 0.9), fill: color, sh: sh * 0.5, outline: false, inner: 2.6});
     }
   } else if (style === 'bun') {
-    back.push({d: ellipsePath(-s * W * 0.42, -H * 1.0, W * 0.4, W * 0.36), fill: color, sh: sh * 0.8});
+    // the bun sits on the BACK of the crown: behind the head from the front/3/4, ON TOP of the hair from behind
+    const bunBehind = cth > -0.25;
+    const bunY = lerp(-H * 0.74, -H * 1.0, clamp((cth + 1) / 0.9));
+    (bunBehind ? back : top).push({d: ellipsePath(-s * W * 0.42, bunY, W * 0.4, W * 0.36), fill: color, sh: sh * 0.8});
+    if (!bunBehind) {
+      for (const k of [-1, -0.4, 0.4, 1]) {
+        top.push({jsx: <path d={`M${k * W * 0.78} ${H * 0.2}Q${k * W * 0.62} ${-H * 0.3} ${k * W * 0.22 - s * W * 0.42} ${bunY + W * 0.3}`} stroke={INK} strokeWidth={2.2} fill="none" opacity={0.6} strokeLinecap="round" />});
+      }
+    }
     front.push({d: smoothClosed(capPoints(W, H, theta, {vol: 0.05, frontY: -0.6, templeY: -0.12, napeY: 0.38}), 0.9), fill: color, sh});
     if (cth > -0.2) {
       for (const k of [-1, 0, 1]) {
@@ -72,17 +80,40 @@ export function hairParts(style: HairStyle, W: number, H: number, theta: number,
       }
     }
   } else if (style === 'pigtails') {
+    // BUNCHES (not floppy ears): tied HIGH on each side of the head (above the ear), a short full tuft that springs out
+    // and curls down, a hair tie at the root, two strand lines. The front cap gets a centre parting.
     for (const sd of [-1, 1]) {
-      const a = (sd * 90 + theta) * D2R;
-      const x = W * 1.0 * Math.sin(a), dep = Math.cos(a);
-      if (dep < -0.6) continue;
-      const base: P = [x, -H * 0.05], tip: P = [x + sd * W * 0.6 * Math.max(0.3, Math.abs(cth)) - s * W * 0.2, H * 0.72];
-      back.push({d: capsule(base, tip, W * 0.2, W * 0.15), fill: color, sh: sh * 0.7});
-      back.push({d: ellipsePath(lerp(base[0], tip[0], 0.3), lerp(base[1], tip[1], 0.3), W * 0.13, W * 0.08), fill: accent ?? '#D9473A', sh: 0});
+      const a = (sd * 80 + theta) * D2R;
+      const x = W * 0.97 * Math.sin(a), dep = Math.cos(a);
+      if (dep < -0.75) continue;
+      const out = sd * Math.max(0.35, Math.abs(Math.sin(a)));
+      const base: P = [x, -H * 0.42];
+      const mid: P = [x + out * W * 0.36, -H * 0.18];
+      const low: P = [x + out * W * 0.42, H * 0.2];
+      const tip: P = [x + out * W * 0.24 - s * W * 0.05, H * 0.5];      // hangs down, the end curls back in
+      const tuftD = taperedLimb([base, mid, low, tip], [W * 0.24, W * 0.36, W * 0.26, W * 0.06]);
+      back.push({d: tuftD, fill: color, sh: sh * 0.7});
+      // strand lines in a LIGHTER hair tone (ink on dark hair is invisible): they say "hair", not "ear"
+      const strand = mix(color, '#FFFFFF', 0.28);
+      for (const k of [-1, 1]) {
+        back.push({jsx: <path d={`M${lerp(base[0], mid[0], 0.6) + k * W * 0.04} ${lerp(base[1], mid[1], 0.6)}Q${low[0] + k * W * 0.05} ${low[1] - H * 0.1} ${lerp(low[0], tip[0], 0.6) + k * W * 0.02} ${lerp(low[1], tip[1], 0.6)}`} stroke={strand} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.8} />});
+      }
+      if (dep > -0.3) top.push({d: ellipsePath(base[0] + out * W * 0.06, base[1] + H * 0.02, W * 0.09, W * 0.11), fill: accent ?? '#D9473A', sh: 0, inner: 2.2});
     }
     front.push({d: smoothClosed(capPoints(W, H, theta, {vol: 0.09, frontY: -0.32, templeY: 0.05, napeY: 0.5, bangs: -0.3}), 0.9), fill: color, sh});
+    if (cth > 0.2) {
+      const px = W * 0.85 * s;
+      top.push({jsx: <path d={`M${px} ${-H * 1.0}Q${px - W * 0.02} ${-H * 0.8} ${px + W * 0.03} ${-H * 0.62}`} stroke={INK} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.7} />});
+    }
   } else if (style === 'messy') {
     front.push({d: smoothClosed(capPoints(W, H, theta, {vol: 0.12, frontY: -0.42, templeY: -0.02, napeY: 0.45, spikes: 0.14, fringe: [[-0.55, -0.3], [-0.35, -0.48], [-0.15, -0.28], [0.1, -0.46], [0.32, -0.26], [0.55, -0.4]]}), 0.75), fill: color, sh});
+  }
+  // from behind, dark hair is a flat helmet unless it gets a few strand lines in a LIGHTER tone (ink vanishes on it)
+  if (cth < -0.5 && style !== 'bun') {
+    const strand = mix(color, '#FFFFFF', 0.24);
+    for (const k of [-0.62, -0.2, 0.22, 0.6]) {
+      top.push({jsx: <path d={`M${k * W * 0.35} ${-H * 0.92}Q${k * W * 0.95} ${-H * 0.35} ${k * W * 0.78} ${H * 0.18}`} stroke={strand} strokeWidth={2.4} fill="none" strokeLinecap="round" opacity={0.75} />});
+    }
   }
   return {back, front, top};
 }

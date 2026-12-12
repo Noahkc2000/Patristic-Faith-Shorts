@@ -5,10 +5,24 @@ tube limbs and ball hands — we deliberately differ on every one of those).
 
 ## 1. The look in one paragraph
 Rounded shapes with structure underneath (a soft shape always sits on a clear skeleton: shoulders, hips, knees, hocks).
-**Variable ink line**: outer silhouette 5–6 px (at 1080 wide), inner lines 2.5–3 px, line colour a warm dark umber
+**Variable ink line**: outer silhouette 5–6 px (at 1080 wide), inner lines 2.5–3 px (ONLY where §1b allows), line colour a warm dark umber
 `#2A1D14` (never pure black), slightly thicker on the shadow side and under shapes. **Three-tone colour**: base, a cool
 coloured shadow (hue shifted toward blue/violet by 10–20°, value −18 %), and a thin warm terminator/rim on the lit edge.
 Tiny paper-grain texture (2–3 % opacity) inside fills only. Eyes are the star.
+
+## 1b. LINE ECONOMY — "not puppets" (owner 2026-12-12: "make a lot of the lines on people and animals' arms and legs go
+away so they don't look like puppet characters … only minimal lines where they really should go … at appropriate times
+when the character is moving … and keep the lines that should be there regardless")
+A line inside a character must be one of these FOUR, nothing else:
+| Keep (always) | Keep (only while it happens) | NEVER |
+|---|---|---|
+| the outer silhouette | a limb passing IN FRONT of the body or another limb (arm across the chest, near leg over far leg mid-stride, tail across the body) — the overlap line appears/disappears by itself with the pose | a seam where a limb JOINS the body (shoulder cap circle, hip/leg top line, neck/tail root on animals) |
+| real edges: hems, cuffs (ONE hem line), collars, lapels, hooves, eyes, mouth, glasses, the jaw over the neck | a JOINT CREASE on the inside of a bent elbow (fades in 45°→95°) or knee (30°→80°) — gone when the limb is straight | a wrist line (hand pasted on an arm), a knuckle row (fingers pasted on a palm), a paw "slipper" line |
+| gaps BETWEEN fingers (lighter 1.9 px `FINGER_LINE`) | | markings drawn as outlined pieces (fox stockings, socks, patches = colour only, soft-faded edge) |
+| | | muscle/"hinge" arcs on bodies; a thin dark shading band on a thin limb (reads as a 2nd outline → limb shading `LIMB_SH` 0.5) |
+Code: `Part.hide` (src/jobs/rig/Ink.tsx — circle = soft-faded joint, path = hidden inside a shape), `crease()` (Human.tsx),
+`sockMark()` (Quadruped.tsx), `FINGER_LINE` (Hand.tsx). New parts must use them: a new limb/prop that JOINS something gets
+a `hide` at the join; a new marking is a clipped colour, never an outlined part.
 
 ## 2. Humans
 | Part | Rule |
@@ -21,7 +35,7 @@ Tiny paper-grain texture (2–3 % opacity) inside fills only. Eyes are the star.
 | Arms | tapered (shoulder wider than wrist), a soft elbow bend that always points down/back; never straight tubes; upper arm = forearm length |
 | Hands | 4 fingers + thumb in a simplified mitten family: relaxed, open, point, fist, grip (wraps a handle), pinch, palm-up, flat-on-surface. Hand length ≈ 0.75 × face height. NEVER ball hands. |
 | Legs / feet | thigh = shin; knees bend forward only; feet have a heel and toe and PLANT (never slide); shoes per job |
-| Clothes | job-readable silhouettes (apron, overalls, hi-vis vest, cardigan, lab coat, uniform cap); 1–2 colour blocks + one accent; fabric follows the body with 2–3 fold lines at joints |
+| Clothes | job-readable silhouettes (apron, overalls, hi-vis vest, cardigan, lab coat, uniform cap); 1–2 colour blocks + one accent; fabric follows the body; fold/crease lines at a joint ONLY while it bends (§1b) |
 | Variety | skin tones across the cast; ages from kids to grandparents; body types thin/round/tall/short; glasses, beards, hairstyles distinct in silhouette |
 
 **Silhouette test**: fill every main character solid black at phone size — each must be recognisable by outline alone.

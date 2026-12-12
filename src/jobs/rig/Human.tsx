@@ -21,7 +21,9 @@ export type Look = {
   outfit: Outfit; accent?: string; accent2?: string; under?: string;
   glasses?: boolean; moustache?: string; headK?: number; blush?: number; kid?: boolean; eyeScale?: number; eyeY?: number; lashes?: boolean; browThick?: number;
 };
-export type ArmT = {out: number; down: number; fwd: number};
+/** Arm target in arm-length units from the shoulder. `elbow` 0 = elbow down-and-back (default, every relaxed/reaching
+ *  arm); 1 = elbow OUT to the side (a front-view shrug / "V" arms) — blend it with the target so it never pops. */
+export type ArmT = {out: number; down: number; fwd: number; elbow?: number};
 export type Pose = {
   armL?: ArmT; armR?: ArmT; handL?: HandName | HandShape; handR?: HandName | HandShape;
   thumbL?: number; thumbR?: number; backL?: boolean; backR?: boolean; wristL?: number; wristR?: number;
@@ -61,6 +63,27 @@ export function ik3(root: V3, target: V3, l1: number, l2: number, pole: V3): {mi
   const end: V3 = [root[0] + u[0] * d, root[1] + u[1] * d, root[2] + u[2] * d];
   return {mid, end};
 }
+
+/** JOINT CREASE (only while bent): a short fold line on the INSIDE of a bent elbow/knee. Invisible when the limb is straight,
+ *  fades in between `from`..`to` degrees of screen bend — so lines appear on a moving joint and never on a resting one. */
+export function crease(a: P, b: P, c: P, halfW: number, from: number, to: number, color = INK): Part | null {
+  const v1: P = [b[0] - a[0], b[1] - a[1]], v2: P = [c[0] - b[0], c[1] - b[1]];
+  const l1 = Math.hypot(...v1) || 1, l2 = Math.hypot(...v2) || 1;
+  const bend = Math.acos(clamp((v1[0] * v2[0] + v1[1] * v2[1]) / (l1 * l2), -1, 1)) / D2R;
+  const k = clamp((bend - from) / (to - from));
+  if (k <= 0.02) return null;
+  let dx = -v1[0] / l1 + v2[0] / l2, dy = -v1[1] / l1 + v2[1] / l2;   // bisector → the inside of the bend
+  const dl = Math.hypot(dx, dy) || 1; dx /= dl; dy /= dl;
+  const e: P = [b[0] + dx * halfW * 0.95, b[1] + dy * halfW * 0.95];
+  const i: P = [b[0] + dx * halfW * 0.25, b[1] + dy * halfW * 0.25];
+  const q: P = [(e[0] + i[0]) / 2 + (v2[0] / l2) * halfW * 0.22, (e[1] + i[1]) / 2 + (v2[1] / l2) * halfW * 0.22];
+  return {jsx: <path d={`M${e[0].toFixed(1)} ${e[1].toFixed(1)}Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${i[0].toFixed(1)} ${i[1].toFixed(1)}`} fill="none" stroke={color} strokeWidth={2.2} strokeLinecap="round" opacity={0.85 * k} vectorEffect="non-scaling-stroke" />};
+}
+/** Limb shading is softer than body shading: a narrow dark band on a thin limb reads as a second outline. */
+const LIMB_SH = 0.5;
+/** Shoulder joint sits this far (× head height) below the shoulder line, so the arm's rounded top stays UNDER the torso's
+ *  shoulder slope (0.13 made a "shoulder pad" bump above the line). */
+const SHOULDER_DROP = 0.17;
 
 export type HumanProps = {
   look: Look; theta?: number; pose?: Pose; expr?: Expr | keyof typeof EXPR; viseme?: string; blink?: number;
@@ -142,11 +165,12 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
   type ArmOut = {parts: Part[]; depth: number};
   const arm = (side: 1 | -1): ArmOut => {   // side +1 = character's LEFT
     const t = (side > 0 ? pose.armL : pose.armR) ?? (side > 0 ? REST.armL : REST.armR);
-    const sh = up(side * S.sw * 0.8, S.shoulderY + hh * 0.13 + shrugY, 0);
+    const sh = up(side * S.sw * 0.8, S.shoulderY + SHOULDER_DROP * hh + shrugY, 0);
     const tgt0: V3 = [side * t.out * S.armLen, t.down * S.armLen, t.fwd * S.armLen];
     // arm targets live in the upper-body frame (they bend with the lean)
-    const tg = up(side * S.sw * 0.8 + tgt0[0], S.shoulderY + hh * 0.13 + shrugY + tgt0[1], tgt0[2]);
-    const pole: V3 = [side * 0.22, 0.6, -1];   // elbow DOWN and back (never a chicken wing)
+    const tg = up(side * S.sw * 0.8 + tgt0[0], S.shoulderY + SHOULDER_DROP * hh + shrugY + tgt0[1], tgt0[2]);
+    const ek = clamp(t.elbow ?? 0);
+    const pole: V3 = [side * lerp(0.22, 1, ek), lerp(0.6, 0.85, ek), lerp(-1, -0.15, ek)];   // elbow DOWN and back (never a chicken wing); out for a shrug
     const {mid, end} = ik3(sh, tg, S.upper, S.fore, pole);
     const s2 = proj(c, ...sh), m2 = proj(c, ...mid), w2 = proj(c, ...end);
     const aw = (L.armW ?? 1) * hh;
@@ -160,18 +184,38 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
     const hang = clamp((t.down - 0.6) / 0.3) * clamp(1 - Math.abs(t.fwd) * 2) * clamp(1 - t.out * 2);
     const edgeK = lerp(1, 0.62, hang * Math.abs(c.cos));
     const hand = handParts(w2, dirDeg, S.handLen, hs, {thumbSide: ts, back: bk, skin: L.skin, edge: edgeK});
+    // SEAMLESS SHOULDER: the arm's cap line fades out around the shoulder joint (no puppet pivot circle on the torso);
+    // its edge line stays wherever the arm really crosses in front of the body.
+    const shoulderHide = {c: s2 as [number, number], r: aw * 0.46};
+    const elbowCrease = crease(s2, m2, w2, aw * 0.12, 45, 95, L.sleeve === 'long' ? INK : shadowOf(L.skin, 1.4));
     if (L.sleeve === 'long') {
-      out.push({d: armD, fill: sleeveC, sh: aw * 0.06});
+      out.push({d: armD, fill: sleeveC, sh: aw * 0.06, shAmt: LIMB_SH, hide: [shoulderHide]});
+      if (elbowCrease) out.push(elbowCrease);
       out.push(...hand);
-      // cuff over the wrist
-      const cuffA = [w2[0] + (m2[0] - w2[0]) * 0.16, w2[1] + (m2[1] - w2[1]) * 0.16] as P;
-      out.push({d: taperedLimb([cuffA, [w2[0] + (m2[0] - w2[0]) * 0.02, w2[1] + (m2[1] - w2[1]) * 0.02]], [aw * 0.215, aw * 0.21]), fill: L.accent2 ?? shadowOf(sleeveC, 0.4), sh: 0});
+      // cuff = a thin hem BAND painted inside the sleeve end (clipped to the arm, so no rounded "bow-tie" ends) + ONE hem
+      // line where the hand comes out. Sleeve colour a shade darker, or the white shirt cuff for a suit.
+      const fl = Math.hypot(w2[0] - m2[0], w2[1] - m2[1]) || 1;
+      const ux = (w2[0] - m2[0]) / fl, uy = (w2[1] - m2[1]) / fl;
+      const cuffC = L.outfit === 'suit' ? (L.under ?? PAL.white) : shadowOf(sleeveC, 0.32);
+      const band = taperedLimb([[w2[0] - ux * aw * 0.13, w2[1] - uy * aw * 0.13], [w2[0] + ux * aw * 0.2, w2[1] + uy * aw * 0.2]], [aw * 0.3, aw * 0.3]);
+      const hw = aw * 0.105, hx = w2[0] + ux * aw * 0.06, hy = w2[1] + uy * aw * 0.06;
+      const cid = `${id}-cuff${side}`.replace(/[^a-zA-Z0-9_-]/g, '');
+      out.push({jsx: (
+        <g>
+          <defs><clipPath id={cid}><path d={armD} /></clipPath></defs>
+          <path d={band} fill={cuffC} clipPath={`url(#${cid})`} />
+          <path d={`M${hx - uy * hw} ${hy + ux * hw}Q${hx + ux * hw * 0.35} ${hy + uy * hw * 0.35} ${hx + uy * hw} ${hy - ux * hw}`} fill="none" stroke={INK} strokeWidth={2.2} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </g>
+      )});
     } else {
-      out.push({d: armD, fill: L.skin, sh: aw * 0.06});
+      const skinStart: P = [s2[0] + (m2[0] - s2[0]) * 0.3, s2[1] + (m2[1] - s2[1]) * 0.3];
+      out.push({d: taperedLimb([skinStart, m2, w2], [aw * 0.28, aw * 0.245, aw * 0.19]), fill: L.skin, sh: aw * 0.06, shAmt: LIMB_SH});
+      if (elbowCrease) out.push(elbowCrease);
       out.push(...hand);
-      const sA: P = [s2[0] + (m2[0] - s2[0]) * 0.04, s2[1] + (m2[1] - s2[1]) * 0.04];
+      // the sleeve starts a little ABOVE the shoulder joint and is wider than the arm, so no skin cap peeks over it
+      const sA: P = s2;
       const sEnd: P = [s2[0] + (m2[0] - s2[0]) * 0.6, s2[1] + (m2[1] - s2[1]) * 0.6];
-      out.push({d: taperedLimb([sA, sEnd], [aw * 0.35, aw * 0.3]), fill: sleeveC, sh: aw * 0.06});
+      out.push({d: taperedLimb([sA, sEnd], [aw * 0.34, aw * 0.3]), fill: sleeveC, sh: aw * 0.06, shAmt: LIMB_SH, hide: [{c: s2 as [number, number], r: aw * 0.55}]});
     }
     return {parts: out, depth: depthOf(c, mid[0], mid[2]) + depthOf(c, end[0], end[2])};
   };
@@ -186,7 +230,9 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
     const lw = (L.legW ?? 1) * hh;
     const out: Part[] = [];
     const isSkirt = !!L.skirt;
-    out.push({d: taperedLimb([h2, k2, a2], [lw * 0.44, lw * 0.32, lw * 0.24]), fill: isSkirt ? (L.socks ?? L.skin) : L.pants, sh: lw * 0.07});
+    out.push({d: taperedLimb([h2, k2, a2], [lw * 0.44, lw * 0.32, lw * 0.24]), fill: isSkirt ? (L.socks ?? L.skin) : L.pants, sh: lw * 0.07, shAmt: LIMB_SH});
+    const kc = crease(h2, k2, a2, lw * 0.16, 30, 80);
+    if (kc) out.push(kc);
     // shoe: heel → toe along +Z, width along X
     const sw2 = hh * 0.21, heel = -hh * 0.09, toe = hh * (L.kid ? 0.27 : 0.33), sy = -f[1];
     const hx = proj(c, ank[0], 0, ank[2] + heel)[0], tx = proj(c, ank[0], 0, ank[2] + toe)[0];
@@ -244,12 +290,12 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
     if (L.outfit === 'vest') {
       const inset = 0.86;
       const pts: P[] = [
-        [LV[0].cx - LV[0].half * 0.62, vy0 + hh * 0.02], [fc(0) - neckW * 0.9 * squeeze, vy0], [fc(1), LV[1].y + hh * 0.18],
-        [fc(0) + neckW * 0.9 * squeeze, vy0], [LV[0].cx + LV[0].half * 0.62, vy0 + hh * 0.02],
+        [LV[0].cx - LV[0].half * 0.62, vy0 + hh * 0.02], [fc(0) - neckW * 1.35 * squeeze, vy0], [fc(1), LV[1].y + hh * 0.1],
+        [fc(0) + neckW * 1.35 * squeeze, vy0], [LV[0].cx + LV[0].half * 0.62, vy0 + hh * 0.02],
         [LV[1].cx + LV[1].half * inset, LV[1].y + hh * 0.08], [LV[2].cx + LV[2].half * 0.97, LV[2].y], [LV[3].cx + LV[3].half * 0.99, vy3 + hh * 0.02],
         [LV[3].cx - LV[3].half * 0.99, vy3 + hh * 0.02], [LV[2].cx - LV[2].half * 0.97, LV[2].y], [LV[1].cx - LV[1].half * inset, LV[1].y + hh * 0.08],
       ];
-      over.push({d: smoothClosed(pts, 0.5), fill: L.accent ?? '#CDD64A', sh: hh * 0.06, outline: false});
+      over.push({d: smoothClosed(pts, 0.5), fill: L.accent ?? '#CDD64A', sh: hh * 0.06, shAmt: 0.5, outline: false});
       for (const yy of [LV[1].y + hh * 0.32, LV[2].y + hh * 0.22]) {
         const k = (yy - LV[1].y) / (LV[3].y - LV[1].y);
         const cx = lerp(LV[1].cx, LV[3].cx, k), half = lerp(LV[1].half, LV[3].half, k) * 0.97;
@@ -327,7 +373,7 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
   if (!backView) parts.push(...nearArm.parts);
 
   const groundShadow = shadow ? (
-    <ellipse cx={0} cy={4} rx={S.sw * 1.6} ry={hh * 0.13} fill="#1A120C" opacity={0.22} />
+    <ellipse cx={0} cy={4} rx={S.sw * (1.1 + 0.25 * Math.abs(c.sin))} ry={hh * 0.12} fill="#1A120C" opacity={0.22} />
   ) : null;
   return (
     <g transform={`translate(${x} ${y}) scale(${scale})`}>

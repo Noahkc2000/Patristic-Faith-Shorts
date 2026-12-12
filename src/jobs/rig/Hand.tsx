@@ -15,6 +15,8 @@ export const HAND: Record<string, HandShape> = {
   flat: {curl: [0, 0, 0, 0], spread: [-2, 0, 2, 4], thumbA: -24, thumbCurl: 0},
 };
 export type HandName = keyof typeof HAND;
+/** Finger lines are lighter than body lines (screen px): only the gaps BETWEEN fingers read, never a knuckle row. */
+export const FINGER_LINE = 1.9;
 export const blendHand = (a: HandShape, b: HandShape, t: number): HandShape => ({
   curl: a.curl.map((c, i) => lerp(c, b.curl[i], t)) as HandShape['curl'],
   spread: a.spread.map((c, i) => lerp(c, b.spread[i], t)) as HandShape['spread'],
@@ -43,14 +45,15 @@ export function handParts(wrist: P, dirDeg: number, L: number, shape: HandShape 
     const dir = rot([1, 0], h.spread[i] * ts * (1 - 0.6 * c));
     const tip: P = [base[0] + dir[0] * Math.max(0.06, l), base[1] + dir[1] * Math.max(0.06, l) / ts];
     const r = 0.066 - 0.004 * i;
-    return {d: capsule(T(base), T(tip), r * L * (0.75 + 0.25 * ek), (r - 0.008 + 0.01 * c) * L * (0.75 + 0.25 * ek)), fill: o.skin, sh: 0};
+    return {d: capsule(T(base), T(tip), r * L * (0.75 + 0.25 * ek), (r - 0.008 + 0.01 * c) * L * (0.75 + 0.25 * ek)), fill: o.skin, sh: 0, inner: FINGER_LINE, hide: [{d: palm}]};
   });
   const tb: P = [0.13, -0.15];
   const tl = 0.34 * (1 - 0.45 * h.thumbCurl);
   const tdir = rot([1, 0], h.thumbA);
   const ttip: P = [tb[0] + tdir[0] * tl, tb[1] + tdir[1] * tl];
-  const thumb: Part = {d: capsule(T(tb), T(ttip), 0.08 * L, 0.066 * L), fill: o.skin, sh: 0};
-  const palmPart: Part = {d: palm, fill: o.skin, sh: L * 0.05, shAmt: 0.55};
+  // seamless: the thumb grows out of the palm (its root line fades), the palm grows out of the wrist (no wrist seam)
+  const thumb: Part = {d: capsule(T(tb), T(ttip), 0.08 * L, 0.066 * L), fill: o.skin, sh: 0, inner: FINGER_LINE, hide: [{c: T([0.1, -0.1]), r: 0.2 * L}]};
+  const palmPart: Part = {d: palm, fill: o.skin, sh: L * 0.05, shAmt: 0.45, hide: [{c: wrist, r: 0.3 * L}]};
   // order: back of hand → thumb behind palm; palm side → fingers under the thumb; a fist shows the thumb across the knuckles
   if (o.back) return [thumb, palmPart, ...fingers];
   return [palmPart, ...fingers.reverse(), thumb];

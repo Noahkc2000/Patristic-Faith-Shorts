@@ -74,7 +74,8 @@ export const Quadruped: React.FC<{
   const xw = sp.len * 0.5, xh = -sp.len * 0.5;          // withers / hip x
   const yw = -sp.sh + bob, yh = -sp.hipH + bob;
   const ch = sp.chest * (1 + breath * 0.02);
-  // ---- legs ----
+  // ---- legs ---- (every leg / neck / tail path is remembered: the BODY's line is hidden where they join it)
+  const legPaths: string[] = [];
   const shoulderJ: P = [xw - sp.len * 0.06, yw + ch * 0.42];
   const hipJ: P = [xh + sp.len * 0.08, yh + ch * 0.3];
   const frontLeg = (L: {x: number; lift: number; swing: number}, far: boolean): Part[] => {
@@ -84,11 +85,11 @@ export const Quadruped: React.FC<{
     const {mid: elbow, end} = ik3([shoulderJ[0], shoulderJ[1], 0], [carpus[0], carpus[1], 0], sp.fl[0], sp.fl[1], [-1, 0.25, 0]);
     const col = far ? shadowOf(sp.coat, 0.55) : sp.coat;
     const low = sp.socks ? (far ? shadowOf(sp.socks, 0.5) : sp.socks) : col;
-    const out: Part[] = sp.socks
-      ? [{d: taperedLimb([shoulderJ, [elbow[0], elbow[1]], [end[0], end[1]]], [sp.legW[0], sp.legW[1], sp.legW[2]]), fill: col, sh: 4},
-         {d: taperedLimb([[end[0], end[1]], toe], [sp.legW[2] * 0.98, sp.legW[2] * 0.92]), fill: low, sh: 3}]
-      : [{d: taperedLimb([shoulderJ, [elbow[0], elbow[1]], [end[0], end[1]], toe], [sp.legW[0], sp.legW[1], sp.legW[2], sp.legW[2] * 0.9]), fill: col, sh: 4}];
-    out.push(footPart(sp, toe, far, fold));
+    const legD = taperedLimb([shoulderJ, [elbow[0], elbow[1]], [end[0], end[1]], toe], [sp.legW[0], sp.legW[1], sp.legW[2], sp.legW[2] * 0.9]);
+    const out: Part[] = [{d: legD, fill: col, sh: 4, shAmt: LEG_SH}];
+    if (sp.socks) out.push(sockMark(legD, [lerp(elbow[0], end[0], 0.7), lerp(elbow[1], end[1], 0.7)], toe, sp.legW[2] * 1.8, low, `${id}-${far ? 'f' : 'n'}F`));
+    out.push(footPart(sp, toe, far, fold, legD));
+    legPaths.push(legD);
     return out;
   };
   const hindLeg = (L: {x: number; lift: number; swing: number}, far: boolean): Part[] => {
@@ -98,16 +99,16 @@ export const Quadruped: React.FC<{
     const {mid: knee, end} = ik3([hipJ[0], hipJ[1], 0], [hock[0], hock[1], 0], sp.hl[0], sp.hl[1], [1, 0.1, 0]);
     const col = far ? shadowOf(sp.coat, 0.55) : sp.coat;
     const low = sp.socks ? (far ? shadowOf(sp.socks, 0.5) : sp.socks) : col;
-    const out: Part[] = sp.socks
-      ? [{d: taperedLimb([[hipJ[0] - 4, hipJ[1] - 10], [knee[0], knee[1]], [end[0], end[1]]], [sp.legW[0] * 1.35, sp.legW[1] * 1.1, sp.legW[2]]), fill: col, sh: 4},
-         {d: taperedLimb([[end[0], end[1]], toe], [sp.legW[2], sp.legW[2] * 0.9]), fill: low, sh: 3}]
-      : [{d: taperedLimb([[hipJ[0] - 4, hipJ[1] - 10], [knee[0], knee[1]], [end[0], end[1]], toe], [sp.legW[0] * 1.35, sp.legW[1] * 1.1, sp.legW[2], sp.legW[2] * 0.88]), fill: col, sh: 4}];
-    out.push(footPart(sp, toe, far, fold));
+    const legD = taperedLimb([[hipJ[0] - 4, hipJ[1] - 10], [knee[0], knee[1]], [end[0], end[1]], toe], [sp.legW[0] * 1.35, sp.legW[1] * 1.1, sp.legW[2], sp.legW[2] * 0.88]);
+    const out: Part[] = [{d: legD, fill: col, sh: 4, shAmt: LEG_SH}];
+    if (sp.socks) out.push(sockMark(legD, [lerp(knee[0], end[0], 0.8), lerp(knee[1], end[1], 0.8)], toe, sp.legW[2] * 1.8, low, `${id}-${far ? 'f' : 'n'}H`));
+    out.push(footPart(sp, toe, far, fold, legD));
+    legPaths.push(legD);
     return out;
   };
   parts.push(...hindLeg(legs.RH, true), ...frontLeg(legs.RF, true));
   // ---- tail (behind the body), follow-through: each segment lags the one before ----
-  const tailBase: P = [xh - sp.len * 0.04, yh + 6];
+  const tailBase: P = [xh + sp.len * 0.02, yh + 8];
   const tailPts: P[] = [tailBase];
   const segs = 5;
   const baseAng = sp.tail === 'wag' ? -125 : sp.tail === 'brush' ? -200 : -255;
@@ -119,6 +120,7 @@ export const Quadruped: React.FC<{
     const prev = tailPts[i - 1];
     tailPts.push([prev[0] + Math.cos(a) * sp.tailLen / segs, prev[1] + Math.sin(a) * sp.tailLen / segs]);
   }
+  const tailStart = parts.length;
   if (sp.tail === 'brush') {
     parts.push({d: taperedLimb(tailPts, [sp.tailW * 0.5, sp.tailW * 0.9, sp.tailW, sp.tailW * 1.05, sp.tailW * 0.95, sp.tailW * 0.6]), fill: sp.coat, sh: 5});
     const tipPts = tailPts.slice(4);
@@ -130,12 +132,14 @@ export const Quadruped: React.FC<{
   } else {
     parts.push({d: taperedLimb(tailPts, [sp.tailW, sp.tailW * 0.95, sp.tailW * 0.85, sp.tailW * 0.7, sp.tailW * 0.55, sp.tailW * 0.3]), fill: sp.coat, sh: 3});
   }
+  const tailPaths = parts.slice(tailStart).filter((p) => p.d && p.outline !== false).map((p) => p.d as string);
   // ---- neck + head ----
   const neckBase: P = [xw + sp.len * 0.02, yw + ch * 0.15];
   const ang = (-38 - headUp + headNod) * Math.PI / 180;
   const headPivot: P = [neckBase[0] + Math.cos(ang) * sp.neck, neckBase[1] + Math.sin(ang) * sp.neck];
   if (sp.mane) parts.push({d: taperedLimb([[neckBase[0] - 18, neckBase[1] - 8], [lerp(neckBase[0], headPivot[0], 0.55) - 12, lerp(neckBase[1], headPivot[1], 0.55) - 10], [headPivot[0] - 6, headPivot[1] - sp.headH * 0.3]], [30, 28, 22]), fill: sp.mane, sh: 3});
-  parts.push({d: taperedLimb([neckBase, [lerp(neckBase[0], headPivot[0], 0.5), lerp(neckBase[1], headPivot[1], 0.5)], headPivot], [sp.neckW * 1.5, sp.neckW * 1.1, sp.neckW * 0.95]), fill: sp.coat, sh: 6});
+  const neckD = taperedLimb([neckBase, [lerp(neckBase[0], headPivot[0], 0.5), lerp(neckBase[1], headPivot[1], 0.5)], headPivot], [sp.neckW * 1.5, sp.neckW * 1.1, sp.neckW * 0.95]);
+  parts.push({d: neckD, fill: sp.coat, sh: 6});
   parts.push(...hindLeg(legs.LH, false), ...frontLeg(legs.LF, false));
   // ---- body ----
   const bodyPts: P[] = [
@@ -144,16 +148,13 @@ export const Quadruped: React.FC<{
     [xh - sp.len * 0.02, yh + sp.belly * 0.6], [xh - sp.len * 0.1, yh + 4], [xh - sp.len * 0.02, yh - 10],
     [0, Math.min(yw, yh) - 6], [xw - sp.len * 0.05, yw - 12],
   ];
-  parts.push({d: smoothClosed(bodyPts, 0.95), fill: sp.coat, sh: 9});
+  // SEAMLESS BODY: its line is hidden wherever a leg, the neck or the tail joins it, so they grow out of the body
+  // (no puppet joins); the outer silhouette and every leg's own edge lines below the body stay.
+  parts.push({d: smoothClosed(bodyPts, 0.95), fill: sp.coat, sh: 9, hide: [...legPaths, neckD, ...tailPaths].map((d) => ({d}))});
   // belly/under colour as a decal band
   parts.push({jsx: <path d={smoothClosed([[xw + sp.len * 0.08, yw + ch * 0.55], [xw - sp.len * 0.1, yw + ch * 0.98], [0, -sp.sh + bob + sp.chest * 0.98], [xh + sp.len * 0.2, yh + sp.belly * 0.9], [0, -sp.sh + bob + sp.chest * 0.82], [xw - sp.len * 0.05, yw + ch * 0.7]], 0.8)} fill={sp.under} opacity={0.85} />});
   if (sp.patch) parts.push({jsx: <path d={smoothClosed([[xh + sp.len * 0.05, yh - 6], [xh + sp.len * 0.35, yh - 8], [xh + sp.len * 0.32, yh + 26], [xh + sp.len * 0.08, yh + 30]], 0.9)} fill={sp.patch} opacity={0.9} />});
   if (sp.cross) parts.push({jsx: <path d={`M${xh} ${yh - 3}Q0 ${Math.min(yw, yh) - 4} ${xw - 6} ${yw - 8}`} stroke={sp.cross} strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.8} />});
-  // muscle hints: near shoulder + thigh (thin lines on the body)
-  parts.push({jsx: <g fill="none" stroke={INK} strokeWidth={2.4} strokeLinecap="round" opacity={0.35}>
-    <path d={`M${shoulderJ[0] + 10} ${shoulderJ[1] - ch * 0.35}Q${shoulderJ[0] - 14} ${shoulderJ[1]} ${shoulderJ[0] - 4} ${yw + ch * 0.95}`} />
-    <path d={`M${hipJ[0] - 24} ${hipJ[1] - 18}Q${hipJ[0] + sp.len * 0.16} ${hipJ[1] + 4} ${hipJ[0] + 10} ${yh + sp.belly * 0.95}`} />
-  </g>});
   if (sp.collar) {
     const cpos: P = [lerp(neckBase[0], headPivot[0], 0.62), lerp(neckBase[1], headPivot[1], 0.62)];
     parts.push({d: ellipsePath(cpos[0], cpos[1], 9, sp.neckW * 0.62, (ang * 180) / Math.PI), fill: sp.collar, sh: 2});
@@ -169,14 +170,33 @@ export const Quadruped: React.FC<{
   );
 };
 
-function footPart(sp: Species, toe: P, far: boolean, fold: number): Part {
+const LEG_SH = 0.6;
+/** Sock / stocking MARKING: a colour change clipped inside the leg — no ink line (a marking is fur, not a boot). */
+function sockMark(legD: string, a: P, b: P, w: number, color: string, cid: string): Part {
+  // fur marking from a (top) to b (toe): fades in softly over its top third (real "stockings" blend into the coat)
+  const c = cid.replace(/[^a-zA-Z0-9_-]/g, '');
+  const top: P = [a[0] - (b[0] - a[0]) * 0.15, a[1] - (b[1] - a[1]) * 0.15];
+  return {jsx: (
+    <g>
+      <defs>
+        <clipPath id={c}><path d={legD} /></clipPath>
+        <linearGradient id={`${c}g`} gradientUnits="userSpaceOnUse" x1={top[0]} y1={top[1]} x2={lerp(a[0], b[0], 0.3)} y2={lerp(a[1], b[1], 0.3)}>
+          <stop offset="0" stopColor={color} stopOpacity={0} /><stop offset="1" stopColor={color} stopOpacity={1} />
+        </linearGradient>
+      </defs>
+      <path d={taperedLimb([top, b], [w, w])} fill={`url(#${c}g)`} clipPath={`url(#${c})`} />
+    </g>
+  )};
+}
+function footPart(sp: Species, toe: P, far: boolean, fold: number, legD?: string): Part {
   if (sp.hoof) {
     const w = sp.legW[2] * 1.05, h = sp.legW[2] * 0.75;
     return {d: smoothClosed([[toe[0] - w * 0.55, toe[1] - h], [toe[0] + w * 0.45, toe[1] - h], [toe[0] + w * 0.7, toe[1]], [toe[0] - w * 0.6, toe[1]]], 0.3), fill: far ? shadowOf(sp.hoof, 0.4) : sp.hoof, sh: 0};
   }
   const col = sp.socks ? (far ? shadowOf(sp.socks, 0.5) : sp.socks) : far ? shadowOf(sp.coat, 0.55) : sp.coat;
   const r = sp.legW[2] * 0.62;
-  return {d: smoothClosed([[toe[0] - r * 0.8, toe[1] - r * 0.25], [toe[0] - r * 0.2, toe[1] - r * 1.1], [toe[0] + r * 1.1, toe[1] - r * 0.85], [toe[0] + r * 1.55, toe[1] - r * 0.15], [toe[0] + r * 0.4, toe[1] + 1], [toe[0] - r * 0.6, toe[1] + 1]], 0.85), fill: col, sh: 2};
+  // the paw grows out of the leg: its line is hidden inside the leg, only the toe front and sole keep a line
+  return {d: smoothClosed([[toe[0] - r * 0.8, toe[1] - r * 0.25], [toe[0] - r * 0.2, toe[1] - r * 1.1], [toe[0] + r * 1.1, toe[1] - r * 0.85], [toe[0] + r * 1.55, toe[1] - r * 0.15], [toe[0] + r * 0.4, toe[1] + 1], [toe[0] - r * 0.6, toe[1] + 1]], 0.85), fill: col, sh: 2, hide: legD ? [{d: legD}] : undefined};
 }
 
 function headParts(sp: Species, pv: P, tilt: number, e: QExpr, blink: number, id: string): Part[] {

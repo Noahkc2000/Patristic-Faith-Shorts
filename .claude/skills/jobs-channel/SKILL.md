@@ -54,4 +54,6 @@ machine, never copy the property: no copied characters, art, captions, layouts o
 - **All ages**: danger and death are implied (a shadow, an empty bowl, a fallen bell), never gory; no blood on mouths,
   no bodies in pain; no mocking real groups; no politics by party; morals are kind and useful.
 - **Our own look**: CHARACTER_BIBLE shapes and palettes; never a copy of the reference channel's characters.
+- **Not puppets (line economy, CHARACTER_BIBLE §1b)**: lines only for the silhouette, real edges, overlaps and creases on
+  BENT joints — never a seam where a limb, hand, finger, paw, neck or tail joins (use `Part.hide`); markings have no outline.
 - **Honest hooks**: the spoiler-paradox headline must be true to the ending.

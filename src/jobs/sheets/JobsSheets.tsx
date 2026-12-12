@@ -49,18 +49,19 @@ export const JobsCastSheet: React.FC = () => {
 const VIEWS: {t: string; th: number}[] = [{t: 'front', th: 0}, {t: '3/4', th: 42}, {t: 'side', th: 88}, {t: 'back', th: 180}];
 export const JobsTurnaround: React.FC<{who?: string}> = ({who = 'Tomo'}) => {
   const L = CAST.find((c) => c.name.startsWith(who)) ?? TOMO;
-  const sc = L.kid ? 1.25 : 0.9;
+  // fit every character to the same on-sheet height (a short character is not drawn tiny)
+  const fit = (px: number) => px / (L.heads * L.hh);
   return (
     <BG title={`${L.name.toUpperCase()} — TURNAROUND`}>
       <line x1={40} x2={1040} y1={1000} y2={1000} stroke="#B9A88A" strokeWidth={4} />
       {VIEWS.map((v, i) => (
         <g key={v.t}>
-          <Human look={L} id={`ta${i}`} x={140 + i * 266} y={1000} scale={sc * 0.62} theta={v.th} expr="content" />
+          <Human look={L} id={`ta${i}`} x={140 + i * 266} y={1000} scale={fit(520)} theta={v.th} expr="content" />
           <Label x={140 + i * 266} y={1060} t={v.t} />
         </g>
       ))}
       {/* big 3/4 hero */}
-      <Human look={L} id="tahero" x={540} y={1840} scale={sc * 1.05} theta={-38} expr="joy" pose={{armR: {out: 0.35, down: 0.45, fwd: 0.45}, handR: 'palmUp', headTilt: 4}} />
+      <Human look={L} id="tahero" x={540} y={1840} scale={fit(640)} theta={-38} expr="joy" pose={{armR: {out: 0.35, down: 0.45, fwd: 0.45}, handR: 'palmUp', headTilt: 4}} />
     </BG>
   );
 };
@@ -68,7 +69,7 @@ export const JobsTurnaround: React.FC<{who?: string}> = ({who = 'Tomo'}) => {
 const FACES: (keyof typeof EXPR)[] = ['content', 'joy', 'worried', 'afraid', 'angry', 'sad', 'surprised', 'smug', 'thinking', 'tired'];
 export const JobsExpressions: React.FC<{who?: string}> = ({who = 'Tomo'}) => {
   const L = CAST.find((c) => c.name.startsWith(who)) ?? TOMO;
-  const k = L.kid ? 2.25 : 1.75;
+  const k = L.kid ? 1.9 : 1.48;   // bust framing: head + shoulders (a head on a line looked cut off)
   return (
     <BG title={`${L.name.toUpperCase()} — EXPRESSIONS`}>
       {FACES.map((name, i) => {
@@ -81,7 +82,7 @@ export const JobsExpressions: React.FC<{who?: string}> = ({who = 'Tomo'}) => {
             <clipPath id={`cell${i}`}><rect x={cx - 240} y={cy - 40} width={480} height={330} rx={26} /></clipPath>
             <rect x={cx - 240} y={cy - 40} width={480} height={330} rx={26} fill="#F7F0E2" stroke="#C9B794" strokeWidth={3} />
             <g clipPath={`url(#cell${i})`}>
-              <Human look={L} id={`ex${i}`} x={cx} y={cy + 150 + (total - L.hh * 0.5) * k} scale={k} theta={i % 3 === 0 ? 0 : i % 3 === 1 ? 25 : -25} expr={name} shadow={false}
+              <Human look={L} id={`ex${i}`} x={cx} y={cy + 22 + total * k} scale={k} theta={i % 3 === 0 ? 0 : i % 3 === 1 ? 25 : -25} expr={name} shadow={false}
                 pose={name === 'surprised' || name === 'afraid' ? {shrug: 0.6} : name === 'sad' || name === 'tired' ? {headNod: 5, shrug: -0.2} : {}} />
             </g>
             <Label x={cx - 160} y={cy + 4} t={name} size={30} />
@@ -106,7 +107,7 @@ export const JobsHands: React.FC = () => {
           <g key={n}>
             <rect x={cx - 210} y={cy - 170} width={420} height={330} rx={24} fill="#F7F0E2" stroke="#C9B794" strokeWidth={3} />
             <g transform={`translate(${cx - 120} ${cy}) scale(3.2)`}>
-              <InkParts parts={[{d: 'M-40 -9L0 -8L0 8L-40 9Z', fill: '#3E4A57', sh: 2}, ...handParts([0, 0], n === 'palmUp' ? -10 : n === 'point' ? 0 : 20, 60, n, {skin: SKIN.tan, thumbSide: 1})]} id={`h${i}`} ls={1.4} />
+              <InkParts parts={[...handParts([0, 0], n === 'palmUp' ? -10 : n === 'point' ? 0 : 20, 60, n, {skin: SKIN.tan, thumbSide: 1}), {d: 'M-40 -9L2 -8.5L2 8.5L-40 9Z', fill: '#3E4A57', sh: 2}]} id={`h${i}`} ls={1.4} />
             </g>
             <Label x={cx} y={cy - 125} t={n} size={30} />
           </g>

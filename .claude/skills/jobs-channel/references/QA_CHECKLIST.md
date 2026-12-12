@@ -10,6 +10,15 @@
   (adds loudness: −14 LUFS ±1, TP ≤ −1 dBTP).
 
 ## By eye (full-size stills + 2-fps sheet + one real-time watch)
+- **Puppet-seam check (CHARACTER_BIBLE §1b)** — crop 2–3× on every shoulder, wrist, hip, knee, neck, tail root and paw in
+  a rest frame AND a gesture frame: no line where one part JOINS another; creases show only on bent joints; no skin
+  peeking over a short-sleeve cap; no bump above the shoulder line; cuffs are thin hems (never gauntlets / bow-ties);
+  markings (stockings, patches) have no outline; no thin dark band running down a thin limb.
+- **Every view of every character** — front, 3/4, side AND back: the hairstyle still reads from behind (a bun is ON the
+  back of the head, pigtails are hair not ears), nothing vanishes or pokes through on a turn.
+- **Gesture reads as the word** — a shrug from the front = elbows OUT in a V (`elbow: 1` on ArmT), forearms up/out, palms
+  up at chest height, shoulders raised; a "ta-da" (straight arms out) is a different gesture.
+- **Stops and starts ease** — at every walk stop/start, look at a 5-frame strip: arm swing, hip bob and sway fade over ~6–10 f (`× (1 − settle)`), never vanish in one frame (qa_motion M1/M4 catch it as a pop).
 Story: hook headline true to the ending · every line has its picture · twist reads on mute · mirror examples concrete ·
 callback is the last line and loops into frame 0.
 Motion (CRISP_MOTION §0 ban list): no floaty drift · no linear moves · feet/hooves planted · no twinning · no 1-frame snaps
