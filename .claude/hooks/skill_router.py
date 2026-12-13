@@ -34,10 +34,10 @@ if not re.search(VIDEO, p) and not occupation:
 if re.search(r'\b(skill|skills|hook|hooks|command|commands|settings|setup)\b', p) and not occupation and not re.search(r'\b(make|build|render|fix|create|write)\b.*\b(video|short|scene|script)\b', p):
     sys.exit(0)
 
-stick = bool(re.search(r'stick ?man|other channel|told by noah|second channel|doodle folk', p))
-jobs = bool(re.search(r'jobs? channel|fable channel|third channel|new channel|twistale', p)) or ((occupation or re.search(r'\bjobs\b', p) is not None) and not stick)
+stick = bool(re.search(r'stick ?man|told by noah|doodle folk', p))  # Stickman PAUSED 2026-12-13: only when named
+jobs = bool(re.search(r'jobs? channel|fable channel|third channel|second channel|other channel|new channel|twistale', p)) or ((occupation or re.search(r'\bjobs\b', p) is not None) and not stick)
 ch = ('JOBS CHANNEL (historic + modern occupations; twist fables) — Christian + Stickman rules OFF' if jobs else
-      'STICKMAN ("Told by Noah") — Christian-channel rules OFF' if stick else 'CHRISTIAN (Apostolic / Patristic Faith Animated)')
+      'STICKMAN ("Told by Noah", PAUSED since 2026-12-13 — confirm the owner really means Stickman) — Christian-channel rules OFF' if stick else 'CHRISTIAN (Apostolic / Patristic Faith Animated)')
 
 stages = []
 def has(rx): return re.search(rx, p) is not None

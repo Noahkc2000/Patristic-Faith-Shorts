@@ -63,7 +63,7 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 # head-angle/background references from the owner, reference-name → rig tables, and LESSONS.md from every video so far).
 # Load it for any new video or fix. Add every new owner correction there (LESSONS.md) as well as to the Corrections log below.
 
-# ★★ THIRD CHANNEL — "JOBS CHANNEL" (owner, 2026-12-12): animated twist-fable Shorts for all ages (one blind spot → twist →
+# ★★ SECOND CHANNEL — "JOBS CHANNEL" (owner, 2026-12-12; it REPLACES the paused Stickman channel, owner 2026-12-13): animated twist-fable Shorts for all ages (one blind spot → twist →
 #   a mirror to work/home/friends → callback line that loops). When the owner says "Jobs channel" / "the fable channel" /
 #   "the new channel" / "third channel" → load `.claude/skills/jobs-channel/` and follow ONLY its rules (it lists exactly which
 #   shared TOOLS and craft lessons it borrows from this channel; Christian and Stickman RULES do not apply). Files:
@@ -76,7 +76,10 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   beat to commands with `python3 tools/jobs_beatmap.py <script.txt> --job "<Job>"` + `animation-commands` (code:
 #   src/jobs/engine/commands.ts, presets.ts, WorkProps.tsx; triggers /walk-heavy … /shift-progression) BEFORE any scene code.
 #   These five skills are JOBS ONLY — never use them for the Christian or Stickman channels.
-# ★★ TWO CHANNELS (owner, 2026-12-06): this repo also makes videos for the owner's SECOND channel, "STICKMAN VIDEOS"
+# ★ STICKMAN CHANNEL = PAUSED (owner 2026-12-13: "replace the stickman so it would be 2 channels"). The owner now runs TWO
+#   channels: Christian + Jobs. Stickman files, skills and code are KEPT (not deleted) and its shared tools stay; only use
+#   the Stickman rules below if the owner explicitly asks for a Stickman video. "The other channel" now means the Jobs channel.
+# ★★ (PAUSED) TWO CHANNELS (owner, 2026-12-06): this repo also makes videos for the owner's SECOND channel, "STICKMAN VIDEOS"
 #   (narrated twist-story Shorts, 2D "Doodle Folk" stick characters in Blender 3D rooms). When the owner says "Stickman
 #   videos" / "stickman" / "the other channel" → load `.claude/skills/stickman-videos/` and follow ONLY its rules (the
 #   Christian-channel rules below — reverence, Orthodox visuals, CHANNEL_DIRECTION, Marcus, story score, Person rig — do NOT
@@ -820,6 +823,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-12] FORGIVE v7 (owner: the 0:43 empty bench with grave cloths — "I don't get how this is relevant or what this is"; and "the bass boost thing … as the camera zooms … not fitting for the type of video this is"): (1) a theological point gets the picture EVERYONE already knows, not a clever detail only students recognise — "death's power broken" = the risen Christ standing in front of the open, lit tomb (stone rolled aside, light behind Him, a hand offered toward the viewer on "us"), not an empty bench + folded cloths; test every symbol: would a first-time viewer say what it is in one second at phone size? (2) Christian channel: NO deep thuds and NO sub-bass hits on punch-ins or reveals (`impacts: []`, `reveals: []` in SoundEngine cues); keep real recordings of visible actions (stone rolling, wax scrape, cloth), whooshes on cuts, pops on labels, ambience; frame 0 still has a sound (cloth + ambience). Details: skill LESSONS.md (Forgive v7).
 * [2026-12-12] FORGIVE v8 (owner: v7 only 50 % stayed vs swiped, yet viewers watched ~36 of 48 s): frame 0 must show the FAMILIAR figure or object the hook question is about, in the picture that makes the question bite, readable on mute ("Couldn't God just forgive us?" → Jesus on the cross in bright late-morning light, eyes on you, framed wide enough that the crossbeam reads), never a stranger in a dim room; the 1-second change is an event in the world (the darkness rolling in), not just a zoom; no sun disc beside a holy head after a punch-in (`GolView skySun`) and no dust over a crucifixion sky (`noDust`); the frame-0 sound matches the new picture. Details: skill LESSONS.md (Forgive v8).
 * [2026-12-12] FORGIVE v9 (owner: "look it over again and highly analyze"): after the checks pass, watch a 1-fps sheet of the WHOLE video and full-size frames of every weak second. Found and fixed: tiny flat props with an ink hull read as black spectacles (coins, leaves, petals get no hull); a before/after must be the IDENTICAL frame so the one change reads; the predicted drop-off second gets a steady move from the shot's first frame; a tracking camera aims at the walker's own path so he never leaves the frame. Details: skill LESSONS.md (Forgive v9).
+* [2026-12-13] STICKMAN PAUSED, JOBS = SECOND CHANNEL (owner: "replace the stickman so it would be 2 channels"): the owner runs two channels, Christian + Jobs. Stickman skills/code/media stay in the repo unchanged (paused, not deleted); "the other channel" / "second channel" now route to the Jobs channel; Stickman rules only when the owner names Stickman.
 * [YYYY-MM-DD] [the rule]
 
 

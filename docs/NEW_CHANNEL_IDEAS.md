@@ -260,3 +260,6 @@ the builders in "How They Built It" are themselves ancient jobs. Nothing Stickma
 5. **Visual research.** Make an object card for every tool and garment (object-truth), and research each set (scene-detail).
 6. **Pilot.** Make 10 Shorts in 2–3 humor levels and formats, then compare "Stayed %" and average % viewed before
    building the channel's skill rules.
+
+**Update 2026-12-13:** done. The Jobs channel is built (`.claude/skills/jobs-channel/` + the occupation kit) and is now the
+owner's second channel; Stickman is paused (kept in the repo, not deleted).

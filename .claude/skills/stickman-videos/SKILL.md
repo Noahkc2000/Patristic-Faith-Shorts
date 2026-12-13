@@ -1,9 +1,13 @@
 ---
 name: stickman-videos
-description: Make, fix or plan a video for the owner's SECOND channel, "Stickman videos" — narrated twist-story Shorts with 2D round-head stick characters ("Doodle Folk", our own original cast) inside soft 3D-rendered rooms and places. Use whenever the owner says "Stickman videos", "stickman", "the other channel", or names this skill; NOT for the Christian channel (that is apostolic-shorts). Holds the full reverse-engineering of the reference videos, the story formula, the character bible, the 3D-set pipeline and every lesson so far.
+description: PAUSED 2026-12-13 (replaced by the Jobs channel) — use only when the owner explicitly names Stickman. Make, fix or plan a video for the owner's former second channel, "Stickman videos" — narrated twist-story Shorts with 2D round-head stick characters ("Doodle Folk", our own original cast) inside soft 3D-rendered rooms and places. Use only when the owner says "Stickman videos", "stickman", "Told by Noah", or names this skill; NOT for the Christian channel (that is apostolic-shorts). Holds the full reverse-engineering of the reference videos, the story formula, the character bible, the 3D-set pipeline and every lesson so far.
 ---
 
 # Stickman videos — how to make a video
+
+> **PAUSED (owner, 2026-12-13):** the owner replaced this channel with the Jobs channel (`.claude/skills/jobs-channel/`),
+> so he now runs two channels: Christian + Jobs. Everything here is kept as it was. Use this skill ONLY when the owner
+> explicitly names Stickman / "Told by Noah"; "the other channel" now means the Jobs channel.
 
 The owner is a beginner: explain in plain, simple sentences. This is a **different channel** from the Christian one.
 
