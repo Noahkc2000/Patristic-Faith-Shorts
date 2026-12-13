@@ -130,12 +130,12 @@ export const OddJobsBanner: React.FC<{guide?: boolean}> = ({guide = false}) => {
   const feet = 1330, sc = 1.18;
   // stock-company workers, one per era: Victorian clerk, mine collier, today's road worker, a cardigan shopkeeper
   const left: Worker[] = [
-    {look: GRAVES, x: 420, theta: 18, expr: 'content'},
-    {look: DAI, x: 640, theta: 22, expr: 'determined', lamp: true},
+    {look: GRAVES, x: 390, theta: 18, expr: 'content'},
+    {look: DAI, x: 600, theta: 22, expr: 'determined', lamp: true},
   ];
   const right: Worker[] = [
-    {look: TOMO, x: 1920, theta: -22, expr: 'joy'},
-    {look: NELL, x: 2140, theta: -18, expr: 'content'},
+    {look: TOMO, x: 1960, theta: -22, expr: 'joy'},
+    {look: NELL, x: 2170, theta: -18, expr: 'content'},
   ];
   const draw = (w: Worker, i: number) => (
     <Human key={i} look={w.look} id={`bn${i}`} x={w.x} y={feet} scale={sc} theta={w.theta} expr={w.expr ?? 'content'} blink={0}
@@ -152,8 +152,8 @@ export const OddJobsBanner: React.FC<{guide?: boolean}> = ({guide = false}) => {
         <Sign cx={cx} cy={signCy} />
         {/* the Watching Owl perches on the sign */}
         <OwlWithHat id="bnowl" x={cx + 250} y={signCy - 98} scale={0.95} />
-        <text x={cx} y={SAFE.y1 - 16} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={42}
-          fill={PAL.white} stroke={INK} strokeWidth={9} paintOrder="stroke" strokeLinejoin="round">The strangest jobs in history — and why they existed</text>
+        <text x={cx} y={SAFE.y1 - 16} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={40}
+          fill={PAL.white} stroke={INK} strokeWidth={9} paintOrder="stroke" strokeLinejoin="round">Forgotten jobs  •  Wild work stories  •  Jobs you didn't know exist</text>
         {/* safe-zone guide (QA only) */}
         {guide && <rect x={SAFE.x0} y={SAFE.y0} width={SAFE.x1 - SAFE.x0} height={SAFE.y1 - SAFE.y0} fill="none" stroke="#0F0" strokeWidth={4} />}
       </svg>
