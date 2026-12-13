@@ -1,5 +1,5 @@
 // Coal miner thumbnails (owner 2026-12-13: "do 2"). 1080×1920 (Shorts thumbnails show vertical in the channel grid).
-// A — "ALL DAY. / £0": the stakes. His face at dusk, eyes on you; the tram's "37" chalked out behind him.
+// A — "ALL DAY. / $0": the stakes. His face at dusk, eyes on you; the tram's "37" chalked out behind him.
 // B — "PAID FOR / THIS?": the rule. Lamp-lit dark, his black palm pushing one lump of coal at the lens, eyes on you.
 // Both honest: the video shows a day's work paying nothing, and pay by the weight of coal.
 import React from 'react';
@@ -54,7 +54,7 @@ export const CoalThumb: React.FC<{v: 'A' | 'B'}> = ({v}) => {
           <path d="M660 1250 L860 1140" stroke="#E0453A" strokeWidth={18} strokeLinecap="round" />
           <Human look={dirty(1, 1)} id="thA" x={330} y={3076} scale={3.8} theta={-14} pose={pose} expr="worried" lookX={0.05} lookY={-0.05} shadow={false} />
           <Vignette k={0.7} />
-          <Words a="ALL DAY." b="£0" bSize={300} by={590} />
+          <Words a="ALL DAY." b="$0" bSize={300} by={590} />
         </svg>
       </AbsoluteFill>
     );
