@@ -58,7 +58,9 @@ export const CoalFrame: React.FC<{t: number; frame: number}> = ({t: T, frame}) =
   const inA = T >= CA && T < CA + DA, inB = T >= CB + DA && T < CB + DA + DB;
   const t = inB ? CB - (CB + DA + DB - T) : oldT(T);
   const s = shotAt(inB ? CB : t);
-  const o = inA ? S2c(T - CA) : inB ? S17(t) : s.f(t);
+  const o0 = inA ? S2c(T - CA) : inB ? S17(t) : s.f(t);
+  // insert B is its own close-up on his tired face (a slow push), then the cut back wide on "Because"
+  const o = inB ? {...o0, cam: {x: 560, y: 800, zoom: 1.75 + 0.12 * Math.min(1, (T - CB - DA) / DB)}} : o0;
   // a vertical whip at the end of the pit shots carries us up to the surface (S13c → S14)
   let cam = o.cam, blur = o.blur ?? 0;
   if (!inA && s.t0 === 37.8 && t > 38.9 - 0.16) { const u = (t - (38.9 - 0.16)) / 0.16; cam = {...cam, y: cam.y - 900 * u * u}; blur = 30 * u; }
