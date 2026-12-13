@@ -64,6 +64,13 @@ breathing, weight on legs. Mouths move only when that animal SPEAKS a quoted lin
 | Snake | ribbon of S-curves | olive with a bead pattern, gold eyes with lids | head height, tongue flick (sparingly) |
 
 ## 4. Recurring cast (builds the channel's world; viewers spot them)
+> **OWNER 2026-12-13: the cast CHANGES PER VIDEO.** Each video gets characters made for its topic, era and job (a Victorian
+> lamplighter, a Roman baker, a modern lineworker…), all built from the same rig and style so the channel still looks like
+> one world. What stays CONSTANT is the brand, not the people: the rig look (lines, proportions, colours), the narrator voice,
+> and **the Watching Owl hidden in every video**. The characters below are now an OPTIONAL stock company — reuse one only
+> when he/she genuinely fits the story (e.g. Nell in a "home" mirror), never by default. A character who returns inside one
+> SERIES (a Part 2, a series host) keeps the same look across that series. New main characters still get a quick
+> turnaround + expression check before use (cheap: same rig, new look file in src/jobs/rig/cast.ts).
 - **Nell** — a grandmother who appears in every mirror section at home (cardigan, round glasses, silver bun). Warm moral anchor.
 - **Tomo** — a young warehouse worker (hi-vis vest, tall, gentle), the "donkey" type in work mirrors.
 - **Mr. Graves** — a manager (navy suit, square jaw, tidy moustache) — never a villain, just busy and blind.

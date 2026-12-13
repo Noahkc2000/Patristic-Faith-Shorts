@@ -108,3 +108,8 @@ characters, keep it simple", "outlines not too thick … clean, simple and profe
 - STEAM LEAK (`SteamJet` rebuilt): clear gap at the crack, dense fading core cone, then puffs that decelerate (drag),
   grow, soften (blur) and rise (buoyancy), born every 0.018 s so the plume is continuous — never a chain of equal bubbles.
 - Sheets must be re-checked after any proportion change: taller bodies overflowed the command-sheet cells.
+
+
+## 2026-12-13 — cast per video (owner: "i would like them to change depending on what the video topic and context is")
+- Characters are designed per video for its job/era; constants = rig style, narrator voice, the hidden Watching Owl. The
+  recurring cast in CHARACTER_BIBLE §4 is optional, used only when it fits. Series keep one look across their parts.
