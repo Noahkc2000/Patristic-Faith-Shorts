@@ -21,6 +21,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('script')
 ap.add_argument('--wpm', type=float, default=None)
 ap.add_argument('--stickman', action='store_true')
+ap.add_argument('--jobs', action='store_true', help='Jobs channel: also count work/trade picture words (tools, loads, places of work)')
 ap.add_argument('--answer', default=None, help='a phrase that answers the hook (checked to land after ~8 s)')
 ap.add_argument('--json', default=None)
 a = ap.parse_args()
@@ -62,6 +63,15 @@ eat eats ate drink drinks drank throw throws threw push pushes pull pulls grab g
 packs packed sleep sleeps slept dream dreams dreamed look looks looked see sees saw turn turns turned stand stands stood sit
 sits sat leave leaves left come comes came go goes went enter enters strike strikes struck crash crashes sink sinks sank
 swim name names named call calls called pregnant born missing'''.split())
+# Jobs channel (opt-in --jobs): work and trade nouns/verbs a viewer can SEE
+JOBS_CONCRETE = set('''coal pick picks shovel shovels shovelled cart carts tub tubs rails rail tunnel tunnels seam shaft cage mine
+mines miner miners lamp lamps flame flames spark sparks gas dust smoke steam soot ash rope ropes ladder ladders hammer hammers
+anvil forge furnace sledge axe chisel saw barrel barrels crate crates sack sacks load loads ton tons stone stones rock rocks
+brick bricks beam beams chimney chimneys brush brushes crawl crawled crawls crawling chip chipped chips swing swung weigh
+weighed weighs lift lifted haul hauled drag dragged climb climbed climbs ice saw rig helmet boots apron gloves wheel valve pipe
+pipes lever bucket buckets match matches needle thread blade crane hook hooks net nets boat boats engine whistle clock'''.split())
+if a.jobs:
+    CONCRETE |= JOBS_CONCRETE
 ABSTRACT = set('''concept concepts theology theological doctrine doctrines significance significant importance important
 meaning meaningful truth truths reality aspect aspects essentially basically fundamental fundamentally relationship
 understanding perspective context framework notion idea ideas principle principles nature essence ultimately various
