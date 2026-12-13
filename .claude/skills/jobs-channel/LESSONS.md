@@ -84,3 +84,27 @@ environments, animation-commands) + `src/jobs/engine/` (commands, presets, work 
   seen on a 5-frame strip). FIX: `swingHeavyTool` now ends each recovery where the next lift starts, and `keyed()` sorts
   out-of-order keys itself. RULE: any command with repeated beats (hits, pulls, steps) builds its keys in time order and
   is tested with beats CLOSER together than its natural cycle. Look at a 5-frame strip around every M4 warning.
+
+
+## 2026-12-13 — appeal + real-life physics pass (owner: "make the physics work how it would in real life", "most appealing
+characters, keep it simple", "outlines not too thick … clean, simple and professional", "proportions a bit more realistic")
+- LOOK: lines thinned (outer 5.2 → 3.6 px, inner 2.6 → 1.8, face strokes −25 %); bodies ≈ 5.3 heads (was ≈ 4); legs to
+  47 % of height; sloped shoulders (torso top corners lowered, no square sleeve "pads"); relaxed rest arms (soft elbow,
+  hands at the thighs); standing legs nearly straight (`ik3` softK 0.015 for legs — the old 6 % soft zone bent every
+  standing knee ~24°, which read as a slouch in side view); slightly bigger eyes, hands and shoes. CHARACTER_BIBLE §2 updated.
+- SLEDGE (real swing): the top hand SLIDES down the haft from near the head to the bottom hand by impact; the wind-up goes
+  up BEHIND the head (pivot moves back and over the rear shoulder) — never past the face; hips + knees DROP into the hit
+  (sink 0.19 legLen) and the back bends over the work (lean 42°). prop.pivX/pivZ/topHand are dynamic → haftPoints reads them.
+- LADDER: hands ONE RUNG APART (lead hand ≈ head height, the other ≈ shoulder), rails just outside the shoulders
+  (LADDER_HALF 0.95), body a forearm off the ladder (ladderZ 0.7 armLen) and elbows TUCKED down (`elbow: -0.85`). A hand
+  gripped above the shoulder close to the body flares the elbow sideways (it read as "hands on head") → new opt-in
+  `ArmT.elbow < 0` = tuck the elbow straight down under the hand. Use it for ladders, rope climbs, cough-to-mouth.
+- FRONT CARRY: lean BACK (−0.6 × load lean), load against the belly, hands UNDER it (crate drawn so the hand sits at its
+  bottom), elbows bent at the sides. CRATE = slatted boards + corner battens + nails; never a diagonal X (read as an envelope).
+- VALVE: real plumbing — wheel → stem → valve body on a flanged riser pipe, at arm's length (cz 0.76 armLen), seen 3/4
+  (θ ≈ 60°) so it never reads as a steering wheel; the worker LEANS BACK into each pull (body weight does it).
+- FLINCH: forearm level between face and hazard (hand past the far cheek, fist), head turns away + ducks, eyes squeezed
+  shut while the reflex lasts, a step BACK. All-ages: the steam jet aims past/over the worker, never into the face.
+- STEAM LEAK (`SteamJet` rebuilt): clear gap at the crack, dense fading core cone, then puffs that decelerate (drag),
+  grow, soften (blur) and rise (buoyancy), born every 0.018 s so the plume is continuous — never a chain of equal bubbles.
+- Sheets must be re-checked after any proportion change: taller bodies overflowed the command-sheet cells.

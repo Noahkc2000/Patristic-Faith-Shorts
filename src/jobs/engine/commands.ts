@@ -84,7 +84,9 @@ export function walkHeavy(t: number, L: Look, o: {t0?: number; tStop?: number; l
   const swing = (deg: number) => Math.sin(deg * DEG) * 0.9 * walkOut * (1 - lc.kg / 100);
   let armL: ArmT = {out: 0.12, down: 0.95, fwd: 0.06 + swing(st.armL)}, armR: ArmT = {out: 0.12, down: 0.95, fwd: 0.06 + swing(st.armR)};
   let handL: Pose['handL'] = 'relaxed', handR: Pose['handR'] = 'relaxed';
-  if (carry === 'twoHands') { lean = -lc.lean * 0.35; armL = {out: 0.16, down: 0.55, fwd: 0.42}; armR = {...armL}; handL = handR = 'grip'; }
+  // REAL FRONT CARRY: the load rides against the belly, hands UNDER its bottom corners, elbows bent ~90° at the sides,
+  // and the upper body leans BACK to put the combined centre of mass over the feet (heavier = further back).
+  if (carry === 'twoHands') { lean = -lc.lean * 0.6; armL = {out: 0.2, down: 0.66, fwd: 0.38}; armR = {...armL}; handL = handR = 'grip'; }
   if (carry === 'back') { lean = lc.lean * 1.2; armL = {out: 0.04, down: -0.02, fwd: 0.12, elbow: 0.35}; armR = {...armL}; handL = handR = 'grip'; }
   if (carry === 'shoulder') {
     lean = lc.lean * 0.7; sway = sgn * lc.lean * 0.25;
@@ -129,23 +131,26 @@ export function crawlTight(t: number, L: Look, o: {t0?: number; tStop?: number; 
 }
 
 /** half-width of a ladder in shoulder-widths (≈ 45 cm ladder for a ≈ 45 cm-shouldered adult; hands just inside the rails) */
-export const LADDER_HALF = 0.78;
+export const LADDER_HALF = 0.95;   // owner 2026-12-13: rails just outside the shoulders, so hands never sit on the head (back view)
 /** /climb-ladder — 3-point contact: right hand, left foot, left hand, right foot, one limb at a time, one rung per cycle;
  *  the body rises with the legs (never pulled up by the arms alone). Draw the rungs from prop.rungGap / prop.ladderZ. */
 export function climbLadder(t: number, L: Look, o: {t0?: number; rate?: number; gap?: number; tStop?: number; material?: 'wood' | 'iron'} = {}): Act {
   const S = humanSkeleton(L), t0 = o.t0 ?? 0, rate = o.rate ?? 0.85;
-  const gap = o.gap ?? S.legLen * 0.3, ladderZ = S.armLen * 0.5;
+  const gap = o.gap ?? S.legLen * 0.3, ladderZ = S.armLen * 0.7;   // body a forearm off the ladder: arms long, elbows down
   const c = Math.max(0, Math.min(t, o.tStop ?? Infinity) - t0) * rate;
   const n = Math.floor(c), fr = c - n;
   const limb = (a: number) => n + smooth((fr - a) / 0.22);   // rungs climbed by a limb whose move starts at fraction a
   const rH = limb(0), lF = limb(0.25), lH = limb(0.5), rF = limb(0.75);
   const h = gap * (lF + rF) / 2;                             // hips ride on the feet
   const sink = S.legLen * 0.18;                              // knees always a little bent → the trailing foot still reaches
-  const handBase = Math.round((-S.shoulderY * 1.12) / gap) * gap;   // reach UP: hands at head height, above the shoulders   // hands grip rungs on the SAME lattice as the feet
+  // hands grip rungs on the SAME lattice as the feet. REAL CLIMB: the hands are ONE RUNG APART (the leading hand at about
+  // head height, the other at the shoulder), arms nearly straight, elbows DOWN — never both hands by the head (reads as
+  // "hands up"). The right hand leads.
+  const handBase = Math.round((-S.shoulderY * 0.8) / gap) * gap;
   const hand = (side: 'l' | 'r', rungs: number, a: number): ArmT => {
     const lift = Math.sin(Math.PI * clamp((fr - a) / 0.22)) * gap * 0.25;   // arc out and up, not a straight slide
     const y = -(handBase + rungs * gap - h);                            // world, relative to the climber's standing spot
-    return armTo(L, side, worldToUpper(L, {lean: 4, pelvis: [0, sink, 0]}, [(side === 'l' ? 1 : -1) * S.sw * LADDER_HALF, y, ladderZ - lift * 0.4 - S.armLen * 0.02]), 0, GRIP);
+    return armTo(L, side, worldToUpper(L, {lean: 4, pelvis: [0, sink, 0]}, [(side === 'l' ? 1 : -1) * S.sw * LADDER_HALF, y, ladderZ - lift * 0.4 - S.armLen * 0.02]), -0.85, GRIP);   // elbows tucked down
   };
   const foot = (rungs: number, a: number): V3 => [0, rungs * gap - h + Math.sin(Math.PI * clamp((fr - a) / 0.22)) * gap * 0.35, ladderZ * 0.55];
   const cues: Cue[] = [];
@@ -155,7 +160,7 @@ export function climbLadder(t: number, L: Look, o: {t0?: number; rate?: number; 
     if (tc <= t) cues.push({t: tc, kind: kk, gain: 0.5});
   }
   return {
-    pose: {armR: hand('r', rH, 0), armL: hand('l', lH, 0.5), handL: 'grip', handR: 'grip',
+    pose: {armR: hand('r', rH + 1, 0), armL: hand('l', lH, 0.5), handL: 'grip', handR: 'grip',
       footL: foot(lF, 0.25), footR: foot(rF, 0.75), pelvis: [0, sink, 0], lean: 4, headNod: -10, breath: 0.5 + 0.5 * Math.sin(t * 2.6)},
     root: {up: h}, cues, prop: {rungGap: gap, ladderZ, handBase},
   };
@@ -208,10 +213,15 @@ export function flinchHazard(t: number, L: Look, o: {at: number; side?: 'l' | 'r
   const sgn = (o.side ?? 'r') === 'l' ? 1 : -1, s = o.size ?? 1;
   const tr = o.at + 2 / FPS;
   const amt = springProgress(t - tr, WORK_SPRINGS.flinch) * (1 - 0.85 * springProgress(t - tr - 0.6, SPRINGS.settle)) * s;
-  const guard: ArmT = {out: -0.1, down: -0.42, fwd: 0.58, elbow: 0.55};   // forearm across the FRONT of the face, palm out
-  const pose: Pose = {sway: -sgn * 10 * amt, lean: -6 * amt, shrug: 0.8 * amt, headTurn: -sgn * 24 * amt, headTilt: -sgn * 8 * amt, pelvis: [-sgn * 6 * amt, 4 * amt, 0]};
-  if (amt > 0.05) { if (sgn > 0) { pose.armL = guard; pose.handL = 'open'; pose.backL = true; } else { pose.armR = guard; pose.handR = 'open'; pose.backR = true; } }
-  return {pose, expr: t > tr && amt > 0.25 ? 'afraid' : undefined, blink: t >= tr && t < tr + 6 / FPS ? 1 : 0, cues: [{t: tr, kind: 'cloth', gain: 0.4}]};
+  // REAL STARTLE: the near FOREARM comes up level between the face and the hazard (hand past the far cheek, elbow in front
+  // of the chest), the head turns away and ducks, shoulders up, eyes SQUEEZED shut, and the body steps back off the hazard.
+  const S = humanSkeleton(L);
+  const guard: ArmT = {out: -0.42, down: -0.22, fwd: 0.4, elbow: 0.35};
+  const pose: Pose = {sway: -sgn * 8 * amt, lean: -10 * amt, shrug: 0.85 * amt, headTurn: -sgn * 38 * amt, headTilt: -sgn * 6 * amt, headNod: 10 * amt,
+    pelvis: [-sgn * 8 * amt, S.legLen * 0.05 * amt, -S.legLen * 0.1 * amt], footL: [0, 0, -S.legLen * 0.2 * amt], footR: [0, 0, -S.legLen * 0.06 * amt]};
+  if (amt > 0.05) { if (sgn > 0) { pose.armL = guard; pose.handL = 'fist'; } else { pose.armR = guard; pose.handR = 'fist'; } }
+  const shut = t >= tr && amt > 0.35 ? 1 : t >= tr && amt > 0.2 ? 0.6 : 0;
+  return {pose, expr: t > tr && amt > 0.25 ? 'afraid' : undefined, blink: shut, cues: [{t: tr, kind: 'cloth', gain: 0.4}]};
 }
 
 /** coughingFit — bursts of sharp chest contractions (dust, smoke, damp). Each cough: 3-f fold forward + shoulders up,
@@ -225,7 +235,7 @@ export function coughingFit(t: number, o: {at: number; count?: number; seed?: st
   const on = clamp((t - o.at + 0.1) / 0.15) * (1 - springProgress(t - tc - 0.2, SPRINGS.settle));
   return {
     pose: {lean: fold * 0.5 + 6 * on, headNod: fold * 0.6, shrug: clamp(fold / 30) * 0.6, breath: 0.2,
-      armR: on > 0.05 ? {out: 0.0, down: -0.12, fwd: 0.3, elbow: 0.35} : undefined, handR: on > 0.05 ? 'fist' : undefined},
+      armR: on > 0.05 ? {out: -0.08, down: -0.1, fwd: 0.34, elbow: -0.8} : undefined, handR: on > 0.05 ? 'fist' : undefined},
     expr: on > 0.3 ? 'worried' : undefined, blink: times.some((c) => t >= c && t < c + 4 / FPS) ? 1 : 0,
     cues: times.filter((c) => c <= t + 1).map((c) => ({t: c, kind: 'cough' as const, gain: 0.7})),
   };
@@ -243,6 +253,10 @@ export function swingHeavyTool(t: number, L: Look, o: {hits: number[]; tool?: He
   const ready = kind === 'axe' ? -10 : -30, impact = kind === 'axe' ? -5 : -58;
   const keys: [number, number, any?][] = [[0, ready]];
   const lk: [number, number, any?][] = [[0, 16]], sk: [number, number, any?][] = [[0, 0.03]];
+  // REAL SWING (owner 2026-12-13, "physics like real life"): the top hand starts choked up near the head and SLIDES down the
+  // haft to meet the bottom hand by impact (longer lever = more head speed); the wind-up goes up over the BACK shoulder;
+  // the hips and knees DROP into the hit (gravity does the work, the arms only guide) and the back bends over the work.
+  const rk: [number, number, any?][] = [[0, 0.86]], xk: [number, number, any?][] = [[0, 0.1]], zk: [number, number, any?][] = [[0, 0.05]];
   // Keys must stay in time order: when hits come close together (< 1.28 s apart) the recovery of one hit is shortened so
   // it ends exactly where the next lift starts (overlapping key lists made the sledge snap up in one frame — test 1.77 s).
   const hs = [...o.hits].sort((a, b) => a - b);
@@ -251,26 +265,29 @@ export function swingHeavyTool(t: number, L: Look, o: {hits: number[]; tool?: He
     const next = hs[i + 1] ?? Infinity;
     const start = Math.max(h - 0.68, prevEnd), wind = Math.max(h - 0.2, start + 0.12);
     const recEnd = Math.min(h + 0.6, Math.max(h + 0.3, next - 0.68));
-    keys.push([start, ready, 'recover'], [wind, 118, 'windUp'], [h - 0.15, 120, 'push'], [h, impact, 'strike'], [h + 0.12, impact + 2, 'push'], [recEnd, ready, 'recover']);
-    lk.push([start, 16, 'recover'], [wind, -7, 'windUp'], [h, 30, 'strike'], [recEnd, 16, 'recover']);
-    sk.push([start, 0.03, 'recover'], [wind, 0.0, 'windUp'], [h, 0.12, 'strike'], [recEnd, 0.04, 'recover']);
+    keys.push([start, ready, 'recover'], [wind, 100, 'windUp'], [h - 0.15, 102, 'push'], [h, impact, 'strike'], [h + 0.12, impact + 2, 'push'], [recEnd, ready, 'recover']);
+    lk.push([start, 16, 'recover'], [wind, -9, 'windUp'], [h, 42, 'strike'], [recEnd, 16, 'recover']);
+    sk.push([start, 0.03, 'recover'], [wind, -0.01, 'windUp'], [h, 0.19, 'strike'], [recEnd, 0.04, 'recover']);
+    rk.push([start, 0.86, 'recover'], [wind, 0.86, 'windUp'], [h - 0.04, 0.66, 'strike'], [h + 0.12, 0.64, 'push'], [recEnd, 0.86, 'recover']);
+    xk.push([start, 0.1, 'recover'], [wind, -0.3, 'windUp'], [h, 0.06, 'strike'], [recEnd, 0.1, 'recover']);
+    zk.push([start, 0.05, 'recover'], [wind, -0.2, 'windUp'], [h, 0.08, 'strike'], [recEnd, 0.05, 'recover']);   // hands go up BEHIND the head, not past the face
     prevEnd = recEnd;
   });
   let phi = keyed(t, keys);
   for (const h of o.hits) phi += springImpulse(t - h, kind === 'hammer' ? 220 : 90, WORK_SPRINGS.hammerStrike);   // rebound / ring
   const lean = keyed(t, lk), sink = keyed(t, sk) * S.legLen;
-  const shY = S.shoulderY + 0.17 * S.hh, pivZ = S.armLen * 0.05;
-  const at = (R: number, side: 'l' | 'r'): ArmT => armTo(L, side, [(side === 'l' ? 1 : -1) * S.sw * 0.1, shY - Math.sin(phi * DEG) * R * S.armLen, pivZ + Math.cos(phi * DEG) * R * S.armLen], 0, GRIP);
-  const Rb = 0.56, Rt = 0.86;                    // bottom (left) hand near the butt, top (right) hand toward the head
+  const shY = S.shoulderY + 0.17 * S.hh, pivZ = keyed(t, zk) * S.armLen, pivX = keyed(t, xk) * S.sw;
+  const at = (R: number, side: 'l' | 'r'): ArmT => armTo(L, side, [pivX, shY - Math.sin(phi * DEG) * R * S.armLen, pivZ + Math.cos(phi * DEG) * R * S.armLen], 0, GRIP);
+  const Rb = 0.56, Rt = keyed(t, rk);            // bottom (left) hand at the butt; the top (right) hand slides along the haft
   const st = o.stance ?? 1;
   const cues: Cue[] = [];
   for (const h of o.hits) cues.push({t: h - 0.1, kind: 'whoosh', gain: 0.35}, {t: h, kind: 'impact', gain: 1}, {t: h + 0.03, kind: 'grunt', gain: 0.5});
   const blink = Math.max(0, ...o.hits.map((h) => impactBlink(t, h)));
   return {
     pose: {armL: at(Rb, 'l'), armR: at(Rt, 'r'), handL: 'grip', handR: 'grip', lean, pelvis: [0, sink, 0],
-      footL: [S.sw * 0.12, 0, S.legLen * 0.24 * st], footR: [-S.sw * 0.12, 0, -S.legLen * 0.2 * st], headNod: lean * 0.35},
+      footL: [S.sw * 0.22, 0, S.legLen * 0.26 * st], footR: [-S.sw * 0.22, 0, -S.legLen * 0.22 * st], headNod: lean * 0.35},
     expr: 'determined', blink, cues,
-    prop: {toolAngle: phi, butt: Rb - 0.1, topHand: Rt, haft: kind === 'hammer' ? 0.55 : kind === 'axe' ? 1.1 : 1.2, armLen: S.armLen},
+    prop: {toolAngle: phi, butt: Rb - 0.1, topHand: Rt, pivX, pivZ, haft: kind === 'hammer' ? 0.55 : kind === 'axe' ? 1.1 : 1.2, armLen: S.armLen},
   };
 }
 
@@ -340,7 +357,8 @@ export function operateLeverValve(t: number, L: Look, o: {kind: 'wheel' | 'lever
     const wheel = (k + pull) * 60;
     // the wheel is fixed in the WORLD: build the body first, then put the hands on the rim through worldToUpper,
     // so leaning into the pull moves the body, not the wheel
-    const body: Pose = {lean: 6 + 8 * pull * (1 - regrip), shrug: 0.2 * pull, pelvis: [0, S.legLen * 0.04, 0]};
+    // REAL: you pull a stuck wheel by leaning BACK and letting body weight do it, arms nearly straight, knees soft
+    const body: Pose = {lean: -2 - 9 * pull * (1 - regrip), shrug: 0.15 * pull, pelvis: [0, S.legLen * (0.04 + 0.04 * pull), -S.legLen * 0.04 * pull], headNod: 6 * pull};
     const {cy, cz, r} = valveGeom(L);
     const handAt = (side: 'l' | 'r', base: number) => {
       const a = (base + pull * 60 * (1 - regrip)) * DEG;                // rides the rim during the pull, then back to its start
@@ -364,7 +382,7 @@ export function operateLeverValve(t: number, L: Look, o: {kind: 'wheel' | 'lever
 }
 
 /** Valve-wheel geometry in the standing (world) frame: centre height cy (y up = negative), distance cz, radius r. */
-export function valveGeom(L: Look) { const S = humanSkeleton(L); return {cy: S.shoulderY + 0.45 * S.armLen, cz: 0.62 * S.armLen, r: 0.3 * S.armLen}; }
+export function valveGeom(L: Look) { const S = humanSkeleton(L); return {cy: S.shoulderY + 0.5 * S.armLen, cz: 0.76 * S.armLen, r: 0.28 * S.armLen}; }
 
 /** /pour-molten-liquid — two hands on a shank/ladle held low in front; the tilt rises SLOWLY (heavyLift — molten metal
  *  is heavy and sloshes), the body counter-leans back with knees bent, the face turns a little away from the heat and
@@ -472,6 +490,6 @@ export function upperToLocal(L: Look, pose: Pose, p: V3, thetaDeg: number): [num
 /** Butt and head of the swingHeavyTool haft in local screen space (the SAME pivot geometry the hands were placed on). */
 export function haftPoints(L: Look, act: Act, thetaDeg: number) {
   const S = humanSkeleton(L), p = act.prop!, a = p.toolAngle * DEG;
-  const at = (R: number): V3 => [0, S.shoulderY + 0.17 * S.hh - Math.sin(a) * R * S.armLen, S.armLen * 0.05 + Math.cos(a) * R * S.armLen];
+  const at = (R: number): V3 => [p.pivX ?? 0, S.shoulderY + 0.17 * S.hh - Math.sin(a) * R * S.armLen, (p.pivZ ?? S.armLen * 0.05) + Math.cos(a) * R * S.armLen];
   return {butt: upperToLocal(L, act.pose, at(p.butt), thetaDeg), head: upperToLocal(L, act.pose, at(p.butt + p.haft), thetaDeg)};
 }

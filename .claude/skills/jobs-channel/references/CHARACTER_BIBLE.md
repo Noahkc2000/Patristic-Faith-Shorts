@@ -5,7 +5,7 @@ tube limbs and ball hands — we deliberately differ on every one of those).
 
 ## 1. The look in one paragraph
 Rounded shapes with structure underneath (a soft shape always sits on a clear skeleton: shoulders, hips, knees, hocks).
-**Variable ink line**: outer silhouette 5–6 px (at 1080 wide), inner lines 2.5–3 px (ONLY where §1b allows), line colour a warm dark umber
+**Variable ink line** (THINNER since owner 2026-12-13: "make sure the outlines aren't too thick … clean, simple and professional"): outer silhouette ≈ 3.5–4 px (at 1080 wide; `LINE.outer` 3.6), inner lines ≈ 1.8–2 px (`LINE.inner` 1.8); face strokes in Face.tsx thinned to match — never go back to 5–6 px (ONLY where §1b allows), line colour a warm dark umber
 `#2A1D14` (never pure black), slightly thicker on the shadow side and under shapes. **Three-tone colour**: base, a cool
 coloured shadow (hue shifted toward blue/violet by 10–20°, value −18 %), and a thin warm terminator/rim on the lit edge.
 Tiny paper-grain texture (2–3 % opacity) inside fills only. Eyes are the star.
@@ -27,7 +27,7 @@ a `hide` at the join; a new marking is a clipped colour, never an outlined part.
 ## 2. Humans
 | Part | Rule |
 |---|---|
-| Proportion | adults 5 heads tall (kids 3.5, elders 4.75 with a forward curve); shoulders 1.6 heads wide on men, 1.3 on women |
+| Proportion | MORE REALISTIC since owner 2026-12-13 ("arms, legs and all that"): adults ≈ 5.2–5.5 real heads tall (`heads` 6.1–6.4 with `headK` 1.16 — the head is drawn 1.16 hh tall), elders ≈ 4.9, kids ≈ 4.2 (`heads` 4.6–4.7, headK 1.1); hip joint at ≈ 47 % of the height (legs long), a hanging wrist just below the hip joint and fingertips at mid-thigh; a short visible neck; SLOPED rounded shoulders (no square pads), men ≈ 1.5 heads wide, women ≈ 1.25; relaxed rest arms with a soft elbow and hands touching the outer thigh; standing knees nearly straight (soft knee only) |
 | Head | each character gets a DIFFERENT base shape: egg, pear, square-jaw, round, long-oval; no shared template |
 | Eyes | vertical ovals with a white sclera, dark iris+pupil, ONE highlight at 10–11 o'clock; upper LID always drawn (it carries mood); brows separate, thick, 3 control points each |
 | Nose / mouth | small shapes per character (button, hook, bulb, straight); mouth = 9 shapes (A–H + X, Rhubarb set), lips only as a shape, teeth as one white band, never a tongue |

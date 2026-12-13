@@ -12,7 +12,7 @@ acting` (timing, FACS faces, pelvis-first shifts), `tool-handling` (hands comput
 and **`src/jobs/engine/commands.ts`** (the commands that use them). Rig: `src/jobs/rig/Human.tsx` (`Pose`, `ArmT`,
 `armTo`, `palm` grips, `hold`).
 
-Units: Jobs rig, 1 adult head = 100 rig units; an adult is 5–5.25 heads (≈ 1.7 m) → **≈ 300 rig units per metre**.
+Units: Jobs rig, 1 adult head = 100 rig units; an adult is `heads` 6.1–6.4 hh = 610–640 units (≈ 1.75 m; the drawn head is 1.16 hh, so ≈ 5.3 real heads — owner 2026-12-13, more realistic) → **≈ 360 rig units per metre**. Size tools and loads to the HANDS (hand ≈ 62 units ≈ 18 cm).
 Real numbers below are human numbers; convert with that.
 
 ---

@@ -78,25 +78,33 @@ const Warehouse: React.FC<{t: number; L: Look}> = ({t, L}) => {
       <rect x={-400} y={300} width={1900} height={1300} fill="#C9B796" />
       {[0, 1, 2, 3].map((i) => <rect key={i} x={-120 + i * 380} y={620} width={300} height={880} fill="#B09C7B" stroke={INK} strokeWidth={4} opacity={0.55} />)}
       <rect x={-400} y={GROUND - 6} width={1900} height={600} fill="#A99677" />
-      <Figure L={L} act={act} x={x} y={GROUND} theta={72} t={t} id="w" hold={{r: (h) => <Crate x={h.x + S.handLen * 0.1} y={h.y - S.handLen * 0.15} w={S.handLen * 2.4} h={S.handLen * 1.9} />}} />
+      <Figure L={L} act={act} x={x} y={GROUND} theta={72} t={t} id="w" hold={{r: (h) => <Crate x={h.x + S.handLen * 0.6} y={h.y - S.handLen * 0.85} w={S.handLen * 2.5} h={S.handLen * 1.9} />}} />
     </g>
   );
 };
 
 /* ---------------- shot 4: boiler room — stuck valve, then a steam leak ---------------- */
 const V0 = 9.15, STEAM = 11.0;
+const TH4 = 62, X4 = 380;
 const Boiler: React.FC<{t: number}> = ({t}) => {
   const valve = operateLeverValve(t, TOMO, {kind: 'wheel', t0: V0, pulls: 3, period: 0.6});
   const act = combine(idleOf(t, 'b'), valve, flinchHazard(t, TOMO, {at: STEAM, side: 'l'}));
   const p = valve.prop!;
+  // the valve is REAL plumbing: wheel → stem → valve body on a vertical riser pipe (flanged), all fixed in the world
+  const sinT = Math.sin(TH4 * Math.PI / 180);
+  const wx = X4 + p.cz * sinT * SC, wy = GROUND + p.cy * SC;
+  const bx = wx + p.r * 1.1 * sinT * SC, pw = 44;
+  const flY = wy - 250;
   return (
     <g>
       <rect x={-400} y={300} width={1900} height={1300} fill="#6F7A78" />
-      <rect x={-400} y={760} width={1900} height={60} fill="#8B6F55" stroke={INK} strokeWidth={4} />
-      <rect x={880} y={500} width={60} height={1000} fill="#8B6F55" stroke={INK} strokeWidth={4} />
+      <rect x={-400} y={560} width={1900} height={50} fill="#5E6866" stroke={INK} strokeWidth={3.5} />
       <rect x={-400} y={GROUND - 6} width={1900} height={600} fill="#555B5A" />
-      <SteamJet t={t} from={STEAM} x={890} y={790} dir={[-1, -0.15]} n={22} scale={2.2} />
-      <Figure L={TOMO} act={act} x={540} y={GROUND} theta={20} t={t} id="b" hold={{l: () => <ValveWheel cy={p.cy} cz={p.cz} r={p.r} theta={20} angle={p.wheelAngle} />}} />
+      <rect x={bx - pw / 2} y={300} width={pw} height={GROUND - 300} fill="#8B6F55" stroke={INK} strokeWidth={3.5} />
+      {[flY, wy + 170].map((fy) => <rect key={fy} x={bx - pw * 0.85} y={fy - 12} width={pw * 1.7} height={24} rx={4} fill="#7A6049" stroke={INK} strokeWidth={3.5} />)}
+      <rect x={bx - pw * 0.95} y={wy - 46} width={pw * 1.9} height={92} rx={22} fill="#6D747B" stroke={INK} strokeWidth={3.5} />
+      <Figure L={TOMO} act={act} x={X4} y={GROUND} theta={TH4} t={t} id="b" hold={{l: () => <ValveWheel cy={p.cy} cz={p.cz} r={p.r} theta={TH4} angle={p.wheelAngle} />}} />
+      <SteamJet t={t} from={STEAM} x={bx - pw * 0.85} y={flY} dir={[-1, -0.42]} scale={1.3} id="leak" />
     </g>
   );
 };
@@ -129,7 +137,6 @@ export const JobsCommandsTest: React.FC = () => {
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
         <defs><filter id="whip" x="-20%" y="0" width="140%" height="100%"><feGaussianBlur stdDeviation={`${blur / 3} 0`} /></filter></defs>
         <g transform={camTransform(cam)} filter={blur > 1 ? 'url(#whip)' : undefined}>{body}</g>
-        <text x={540} y={1860} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={30} fill={INK} opacity={0.5}>commands test · frame {f}</text>
       </svg>
     </AbsoluteFill>
   );
@@ -141,7 +148,7 @@ export const JobsCommandSheet: React.FC = () => {
   const cells: [string, Act, number][] = [
     ['/exhausted-slump (knees)', exhaustedSlump(3, L, {at: 0, variant: 'handsOnKnees'}), 60],
     ['/exhausted-slump', exhaustedSlump(3, L, {at: 0}), 20],
-    ['/crawl-tight', crawlTight(1.3, L, {t0: 0}), 75],
+    ['/crawl-tight', crawlTight(1.3, L, {t0: 0}), -75],
     ['/precision-craft', precisionCraft(1.1, L, {t0: 0, kind: 'sew'}), 40],
     ['/brace-impact', braceImpact(1.0, L, {at: 1.0}), 60],
     ['/pour-molten-liquid', pourMolten(2.2, L, {t0: 0}), 55],
@@ -156,7 +163,7 @@ export const JobsCommandSheet: React.FC = () => {
           const cx = 180 + (i % 3) * 360, gy = 560 + Math.floor(i / 3) * 600;
           return (
             <g key={name}>
-              <Human look={withShift(L, (i % 3) / 2)} id={`s${i}`} x={cx} y={gy} scale={0.78} theta={th} pose={act.pose} expr={(act.expr as any) ?? 'content'} blink={act.blink ?? 0} />
+              <Human look={withShift(L, (i % 3) / 2)} id={`s${i}`} x={cx} y={gy} scale={0.68} theta={th} pose={act.pose} expr={(act.expr as any) ?? 'content'} blink={act.blink ?? 0} />
               <text x={cx} y={gy + 50} textAnchor="middle" fontFamily="Fredoka" fontWeight={700} fontSize={26} fill={INK}>{name}</text>
             </g>
           );

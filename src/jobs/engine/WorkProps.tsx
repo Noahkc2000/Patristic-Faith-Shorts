@@ -5,7 +5,7 @@ import {INK, shadowOf} from '../rig/style';
 import {hash01, FPS} from './presets';
 import type {V3} from '../rig/Human';
 
-const SW = {stroke: INK, strokeWidth: 4.5, vectorEffect: 'non-scaling-stroke' as const, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+const SW = {stroke: INK, strokeWidth: 3.2, vectorEffect: 'non-scaling-stroke' as const, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
 type P = [number, number];
 
 /** A hafted tool from butt to head (points from commands.haftFromHand). `hand` = hand length (rig units) for sizing. */
@@ -43,24 +43,35 @@ export const Ladder: React.FC<{x: number; groundY: number; half: number; gap: nu
 /** Valve wheel (local Human space, from commands.valveGeom) seen at body turn θ: an ellipse squashed by cos θ, 6 spokes. */
 export const ValveWheel: React.FC<{cy: number; cz: number; r: number; theta: number; angle: number; color?: string}> = ({cy, cz, r, theta, angle, color = '#B0392F'}) => {
   const th = theta * Math.PI / 180, cx = cz * Math.sin(th), sx = Math.max(0.2, Math.cos(th));
+  const stemX = Math.sin(th) * r * 1.1;   // the stem runs AWAY from the worker into the valve body (drawn by the scene)
   return (
+    <g>
+    <rect x={Math.min(cx, cx + stemX)} y={cy - r * 0.09} width={Math.abs(stemX)} height={r * 0.18} fill="#8D97A1" {...SW} />
     <g transform={`translate(${cx} ${cy}) scale(${sx} 1)`}>
       <circle r={r * 0.2} fill="#55606B" {...SW} />
       <g transform={`rotate(${-angle})`}>{[0, 60, 120].map((a) => <rect key={a} x={-r} y={-r * 0.05} width={r * 2} height={r * 0.1} transform={`rotate(${a})`} fill={color} {...SW} />)}</g>
-      <circle r={r} fill="none" stroke={INK} strokeWidth={13} vectorEffect="non-scaling-stroke" />
+      <circle r={r} fill="none" stroke={INK} strokeWidth={10} vectorEffect="non-scaling-stroke" />
       <circle r={r} fill="none" stroke={color} strokeWidth={7} vectorEffect="non-scaling-stroke" />
       <circle r={r * 0.12} fill="#8D97A1" {...SW} />
+    </g>
     </g>
   );
 };
 
-export const Crate: React.FC<{x: number; y: number; w: number; h: number; color?: string}> = ({x, y, w, h, color = '#B98A52'}) => (
-  <g>
-    <rect x={x - w / 2} y={y - h / 2} width={w} height={h} rx={4} fill={color} {...SW} />
-    {[0.33, 0.66].map((k) => <path key={k} d={`M${x - w / 2} ${y - h / 2 + h * k}h${w}`} stroke={shadowOf(color, 0.8)} strokeWidth={3} vectorEffect="non-scaling-stroke" />)}
-    <path d={`M${x - w / 2 + 6} ${y - h / 2 + 6}L${x + w / 2 - 6} ${y + h / 2 - 6}`} stroke={shadowOf(color, 0.6)} strokeWidth={5} vectorEffect="non-scaling-stroke" />
-  </g>
-);
+/** A slatted wooden crate (face-on): three horizontal boards with dark gaps, two vertical corner battens, nail heads.
+ *  (No diagonal "X" — at phone size it reads as an envelope.) */
+export const Crate: React.FC<{x: number; y: number; w: number; h: number; color?: string}> = ({x, y, w, h, color = '#B98A52'}) => {
+  const L = x - w / 2, T = y - h / 2, bat = w * 0.13, dark = shadowOf(color, 0.9);
+  return (
+    <g>
+      <rect x={L} y={T} width={w} height={h} rx={3} fill={dark} {...SW} />
+      {[0, 1, 2].map((i) => <rect key={i} x={L + 2} y={T + 2 + i * (h - 4) / 3} width={w - 4} height={(h - 4) / 3 - h * 0.035} rx={2} fill={i === 1 ? shadowOf(color, 0.15) : color} />)}
+      {[L, L + w - bat].map((bx, i) => <rect key={i} x={bx} y={T} width={bat} height={h} rx={3} fill={shadowOf(color, 0.3)} {...SW} />)}
+      {[L + bat / 2, L + w - bat / 2].flatMap((nx) => [0.17, 0.5, 0.83].map((k) => <circle key={`${nx}${k}`} cx={nx} cy={T + h * k} r={w * 0.012} fill={INK} opacity={0.7} />))}
+      <rect x={L} y={T} width={w} height={h} rx={3} fill="none" {...SW} />
+    </g>
+  );
+};
 
 /** Chips/sparks thrown from an impact point: seeded, ballistic (½gt²), fading, gone within `life` s. */
 export const ImpactBurst: React.FC<{t: number; at: number; x: number; y: number; n?: number; color?: string; spark?: boolean; seed?: string; scale?: number}> = ({t, at, x, y, n = 9, color = '#8C8274', spark = false, seed = 'chips', scale = 1}) => {
@@ -79,17 +90,41 @@ export const ImpactBurst: React.FC<{t: number; at: number; x: number; y: number;
   );
 };
 
-/** Steam/smoke puffs rising from a point (thermal: start fast, slow down, grow, fade). Seeded. */
-export const SteamJet: React.FC<{t: number; from: number; x: number; y: number; dir?: P; n?: number; scale?: number; color?: string}> = ({t, from, x, y, dir = [1, -0.3], n = 14, scale = 1, color = '#F2EEE6'}) => {
+/** A steam LEAK (real physics, owner 2026-12-13): a fast dense jet leaves the crack with a short clear gap at the nozzle
+ *  (the vapour is still invisible until it cools), spreads in a ~25° cone, then slows sharply (drag), billows bigger and
+ *  softer, drifts UP (it is hot and light) and thins out. Continuous while it leaks; seeded, so frames are repeatable. */
+export const SteamJet: React.FC<{t: number; from: number; x: number; y: number; dir?: P; n?: number; scale?: number; color?: string; until?: number; id?: string}> = ({t, from, x, y, dir = [1, -0.3], scale = 1, color = '#F2EEE6', until = Infinity, id = 'steam'}) => {
   if (t < from) return null;
+  const dl = Math.hypot(dir[0], dir[1]) || 1, ux = dir[0] / dl, uy = dir[1] / dl, nx = -uy, ny = ux;
+  const dt = 0.018, life = 1.25, k1 = Math.floor((Math.min(t, until) - from) / dt), k0 = Math.max(0, Math.floor((t - from - life) / dt));
+  const ramp = Math.min(1, (t - from) / 0.08) * (t > until ? Math.max(0, 1 - (t - until) / 0.4) : 1);
+  const gap = 10 * scale, core = 95 * scale, cw = 16 * scale;
+  const fid = id.replace(/[^a-zA-Z0-9_-]/g, '');
+  const puffs: React.ReactNode[] = [];
+  for (let k = k1; k >= k0; k--) {
+    const tau = t - (from + k * dt);
+    if (tau < 0 || tau > life) continue;
+    const j = hash01(id, k), j2 = hash01(id, k + 977);
+    const d = gap + 330 * scale * (1 - Math.exp(-3.4 * tau)) * (0.8 + 0.4 * j);
+    const side = (j2 - 0.5) * 2 * (d - gap) * 0.24 + 18 * scale * Math.sin(k * 1.3 + tau * 5) * tau;
+    const rise = 120 * scale * tau * tau;
+    const px = x + ux * d + nx * side, py = y + uy * d + ny * side - rise;
+    const r = (11 + 58 * Math.pow(tau, 0.8)) * scale * (0.7 + 0.6 * j);
+    const op = 0.8 * Math.pow(1 - tau / life, 1.4) * Math.min(1, tau / 0.04) * ramp;
+    puffs.push(<circle key={k} cx={px} cy={py} r={r} fill={k % 3 === 0 ? '#DAD6CE' : color} opacity={op} />);
+  }
+  const tip: P = [x + ux * (gap + core), y + uy * (gap + core)];
   return (
-    <g>{Array.from({length: n}, (_, i) => {
-      const born = from + i * 0.07, tau = t - born;
-      if (tau < 0 || tau > 1.1) return null;
-      const d = 260 * scale * (1 - Math.exp(-tau * 3)) , rise = 120 * scale * tau;
-      const px = x + dir[0] * d + 30 * scale * Math.sin(i * 1.7 + tau * 3), py = y + dir[1] * d - rise;
-      return <circle key={i} cx={px} cy={py} r={(14 + 70 * tau) * scale} fill={color} opacity={0.75 * (1 - tau / 1.1)} />;
-    })}</g>
+    <g>
+      <defs>
+        <filter id={`${fid}-b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={5 * scale} /></filter>
+        <linearGradient id={`${fid}-g`} gradientUnits="userSpaceOnUse" x1={x + ux * gap} y1={y + uy * gap} x2={tip[0]} y2={tip[1]}>
+          <stop offset="0" stopColor={color} stopOpacity={0.95 * ramp} /><stop offset="1" stopColor={color} stopOpacity={0} />
+        </linearGradient>
+      </defs>
+      <g filter={`url(#${fid}-b)`}>{puffs}</g>
+      <path d={`M${x + ux * gap + nx * 3 * scale} ${y + uy * gap + ny * 3 * scale}L${tip[0] + nx * cw} ${tip[1] + ny * cw}L${tip[0] - nx * cw} ${tip[1] - ny * cw}L${x + ux * gap - nx * 3 * scale} ${y + uy * gap - ny * 3 * scale}Z`} fill={`url(#${fid}-g)`} />
+    </g>
   );
 };
 

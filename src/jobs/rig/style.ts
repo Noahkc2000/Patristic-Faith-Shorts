@@ -6,7 +6,7 @@ export const PAL = {
   honey: '#E0A43A', mint: '#7FC8A9', white: '#FBF6EC', mouth: '#5A2320', teeth: '#FBF6EC', tongueless: '#7A2E28',
 };
 /** outer silhouette and inner line widths (rig units; at the usual 0.55–0.8 screen scale they land at ~5–6 px / 2.5–3 px) */
-export const LINE = {outer: 5.2, inner: 2.6};   // screen px at ls = 1
+export const LINE = {outer: 3.6, inner: 1.8};   // owner 2026-12-13: thinner, cleaner (was 5.2 / 2.6)   // screen px at ls = 1
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const hexToHsl = (hex: string): [number, number, number] => {

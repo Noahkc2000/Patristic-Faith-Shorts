@@ -123,7 +123,7 @@ export const FaceDecals: React.FC<{f: FaceLook; theta: number; e: Expr; viseme?:
   if (c < -0.15) return null;                          // back view: no face
   const W = f.W, H = f.H, eyeY = (f.eyeY ?? 0.08) * H;
   const es = f.eyeScale ?? 1;
-  const rx0 = W * 0.17 * es, ry = rx0 * 1.4;
+  const rx0 = W * 0.18 * es, ry = rx0 * 1.4;   // slightly bigger eyes = more appeal
   const phi = 0.46;
   const uid = id.replace(/[^a-zA-Z0-9_-]/g, '');
   const els: React.ReactNode[] = [];
@@ -159,7 +159,7 @@ export const FaceDecals: React.FC<{f: FaceLook; theta: number; e: Expr; viseme?:
           <path d={smoothClosed(lowPts, 0.6)} fill={f.skin} />
           {e.lidBot > 0.15 ? <path d={smoothOpen([lowPts[4], lowPts[3], lowPts[2]], 0.8)} fill="none" stroke={INK} strokeWidth={2.4} opacity={0.75} /> : null}
           <path d={smoothClosed(lidPts, 0.5)} fill={f.skin} />
-          <path d={smoothOpen([lidPts[4], lidPts[3], lidPts[2]], 0.8)} fill="none" stroke={INK} strokeWidth={6.5} strokeLinecap="round" />
+          <path d={smoothOpen([lidPts[4], lidPts[3], lidPts[2]], 0.8)} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />
         </g>
         {e.lidBot > 0.15 ? (
           // a raised cheek (joy/smile) covers the bottom of the eye: the eye outline must not show through it ("monocle")
@@ -176,7 +176,7 @@ export const FaceDecals: React.FC<{f: FaceLook; theta: number; e: Expr; viseme?:
             <g clipPath={`url(#${cid})`}><path d={smoothOpen([lowPts[4], lowPts[3], lowPts[2]], 0.8)} fill="none" stroke={INK} strokeWidth={2.4} opacity={0.75} /></g>
           </g>
         ) : null}
-        <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={3.4} mask={e.lidBot > 0.15 ? `url(#${cid}m)` : undefined} />
+        <ellipse cx={ex} cy={ey} rx={rx} ry={ry} fill="none" stroke={INK} strokeWidth={2.6} mask={e.lidBot > 0.15 ? `url(#${cid}m)` : undefined} />
         {f.lashes ? <path d={`M${ex - innerSign * rx * 0.95} ${lidEdge(ex - innerSign * rx) - 1}l${-innerSign * rx * 0.35} ${-ry * 0.22}`} stroke={INK} strokeWidth={3} strokeLinecap="round" /> : null}
       </g>,
     );
@@ -193,14 +193,14 @@ export const FaceDecals: React.FC<{f: FaceLook; theta: number; e: Expr; viseme?:
     const bp = smoothClosed([up(pIn, t0), up(pMid, t0 * 1.05), up(pOut, t0 * 0.5), [pOut[0] - innerSign * t0 * 0.2, pOut[1]], dn(pOut, t0 * 0.5), dn(pMid, t0 * 1.05), dn(pIn, t0), [pIn[0] + innerSign * t0 * 0.35, pIn[1]]], 0.8);
     brows.push(<path key={`brow${side}`} d={bp} fill={f.browColor} stroke={INK} strokeWidth={2.4} strokeLinejoin="round" />);
     if (f.glasses) {
-      els.push(<ellipse key={`gl${side}`} cx={ex} cy={ey + ry * 0.05} rx={ry * 1.18 * sc} ry={ry * 1.12} fill="rgba(230,240,255,0.18)" stroke={INK} strokeWidth={3.8} />);
+      els.push(<ellipse key={`gl${side}`} cx={ex} cy={ey + ry * 0.05} rx={ry * 1.18 * sc} ry={ry * 1.12} fill="rgba(230,240,255,0.18)" stroke={INK} strokeWidth={3} />);
     }
   }
   if (f.glasses && Math.abs(s) < 0.8) {
     const a1 = -phi + theta * D2R, a2 = phi + theta * D2R;
     const x1 = W * 0.9 * Math.sin(a1) + ry * 1.18 * clamp(Math.cos(a1) / Math.cos(phi), 0, 1.05);
     const x2 = W * 0.9 * Math.sin(a2) - ry * 1.18 * clamp(Math.cos(a2) / Math.cos(phi), 0, 1.05);
-    els.push(<path key="bridge" d={`M${x1} ${eyeY - ry * 0.15}Q${(x1 + x2) / 2} ${eyeY - ry * 0.45} ${x2} ${eyeY - ry * 0.15}`} fill="none" stroke={INK} strokeWidth={3.6} />);
+    els.push(<path key="bridge" d={`M${x1} ${eyeY - ry * 0.15}Q${(x1 + x2) / 2} ${eyeY - ry * 0.45} ${x2} ${eyeY - ry * 0.15}`} fill="none" stroke={INK} strokeWidth={2.8} />);
   }
   // blush
   if (f.blush) {
@@ -221,7 +221,7 @@ export const FaceDecals: React.FC<{f: FaceLook; theta: number; e: Expr; viseme?:
   const L: P = [mx - mw / 2, my - curve - skew], R: P = [mx + mw / 2, my - curve + skew];
   const midTop: P = [mx, my + curve * 0.5 - open * W * 0.03];
   if (open < 0.06) {
-    els.push(<path key="mouth" d={`M${L[0]} ${L[1]}Q${midTop[0]} ${my + curve * 1.2} ${R[0]} ${R[1]}`} fill="none" stroke={INK} strokeWidth={4.4} strokeLinecap="round" />);
+    els.push(<path key="mouth" d={`M${L[0]} ${L[1]}Q${midTop[0]} ${my + curve * 1.2} ${R[0]} ${R[1]}`} fill="none" stroke={INK} strokeWidth={3.4} strokeLinecap="round" />);
   } else {
     const oh = open * W * 0.32 * (1 + 0.3 * round);
     const bottom: P = [mx, my + curve * 0.6 + oh];
@@ -235,7 +235,7 @@ export const FaceDecals: React.FC<{f: FaceLook; theta: number; e: Expr; viseme?:
           {teeth ? <rect x={mx - mw} y={Math.min(L[1], R[1], midTop[1]) - 4} width={mw * 2} height={oh * 0.32 + 4} fill={PAL.teeth} /> : null}
           <ellipse cx={mx} cy={bottom[1]} rx={mw * 0.32} ry={oh * 0.32} fill={PAL.tongueless} opacity={0.55} />
         </g>
-        <path d={d} fill="none" stroke={INK} strokeWidth={3.6} strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
       </g>,
     );
   }
