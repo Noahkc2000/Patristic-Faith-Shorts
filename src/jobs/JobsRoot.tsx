@@ -5,6 +5,7 @@ import {JOBS_MOTION_FRAMES, JobsMotionTest} from './tests/JobsMotionTest';
 import {JOBS_COMMANDS_FRAMES, JobsCommandsTest, JobsCommandSheet} from './tests/JobsCommandsTest';
 import {CoalRigTest} from './coal_miner/CoalRigTest';
 import {COAL_FRAMES, CoalMinerVideo} from './coal_miner/CoalMinerVideo';
+import {OddJobsAvatar, OddJobsBanner} from './brand/OddJobsBrand';
 import {JobsAnimals, JobsCastSheet, JobsExpressions, JobsHands, JobsTurnaround} from './sheets/JobsSheets';
 
 const FPS = 30, W = 1080, H = 1920;
@@ -19,6 +20,8 @@ export const JobsCompositions: React.FC = () => (
     <Composition id="JobsCommandsTest" component={JobsCommandsTest} durationInFrames={JOBS_COMMANDS_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="CoalRigTest" component={CoalRigTest} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="CoalMinerVideo" component={CoalMinerVideo} durationInFrames={COAL_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="OddJobsAvatar" component={OddJobsAvatar} durationInFrames={1} fps={FPS} width={800} height={800} />
+    <Composition id="OddJobsBanner" component={OddJobsBanner as React.FC<any>} durationInFrames={1} fps={FPS} width={2560} height={1440} defaultProps={{guide: false}} />
     <Composition id="JobsCommandSheet" component={JobsCommandSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
   </>
 );
