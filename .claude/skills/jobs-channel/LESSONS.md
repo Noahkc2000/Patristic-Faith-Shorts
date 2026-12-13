@@ -113,3 +113,14 @@ characters, keep it simple", "outlines not too thick … clean, simple and profe
 ## 2026-12-13 — cast per video (owner: "i would like them to change depending on what the video topic and context is")
 - Characters are designed per video for its job/era; constants = rig style, narrator voice, the hidden Watching Owl. The
   recurring cast in CHARACTER_BIBLE §4 is optional, used only when it fits. Series keep one look across their parts.
+
+## 2026-12-13 — coal miner v1 (self-review before delivery)
+- Lamp-lit dark scenes read as MUD on a phone unless the pool of light is wide: the lit core must cover the worker and his
+  tool (qa_frames MURKY dropped 28 → 3 after widening the pool ×1.3 and adding a soft flame hotspot). Darkness lives at the edges.
+- Flame flicker and handheld drift must be slow (< 1 Hz; flicker ≈ 5–8 rad/s). Never add handheld before a big zoom (5×
+  multiplies it) — the shared camDollyTension adds handheld, so use a plain eased lerp for extreme push/pulls.
+- No square-wave or threshold switches on poses, props or expressions (head-turn toggle, arm switch at a > 0.3, shovel
+  load vanishing, expression swap mid-shot) — qa_motion M4 catches each as a one-frame snap; blend instead.
+- Caption word widths: Fredoka bold caps need ≈ 0.64 × size per letter + 0.42 × size gap, or short words run together.
+- qa_first2s F5 looks for the Christian channel's white/yellow caption colours, so it reports our cream/honey headline as
+  missing — check frame 0 by eye instead.

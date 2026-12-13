@@ -1,0 +1,702 @@
+[
+ {
+  "word": "Every",
+  "start": 0.12,
+  "end": 0.36
+ },
+ {
+  "word": "morning,",
+  "start": 0.46,
+  "end": 0.82
+ },
+ {
+  "word": "he",
+  "start": 1.24,
+  "end": 1.38
+ },
+ {
+  "word": "dropped",
+  "start": 1.44,
+  "end": 1.86
+ },
+ {
+  "word": "into",
+  "start": 1.92,
+  "end": 2.12
+ },
+ {
+  "word": "the",
+  "start": 2.16,
+  "end": 2.24
+ },
+ {
+  "word": "dark.",
+  "start": 2.3,
+  "end": 2.64
+ },
+ {
+  "word": "South",
+  "start": 3.4,
+  "end": 3.62
+ },
+ {
+  "word": "Wales,",
+  "start": 3.72,
+  "end": 4.12
+ },
+ {
+  "word": "1890.",
+  "start": 4.52,
+  "end": 5.3
+ },
+ {
+  "word": "A",
+  "start": 5.98,
+  "end": 6.06
+ },
+ {
+  "word": "coal",
+  "start": 6.16,
+  "end": 6.36
+ },
+ {
+  "word": "miner.",
+  "start": 6.44,
+  "end": 6.78
+ },
+ {
+  "word": "The",
+  "start": 7.48,
+  "end": 7.56
+ },
+ {
+  "word": "tunnel",
+  "start": 7.62,
+  "end": 7.94
+ },
+ {
+  "word": "was",
+  "start": 8.0,
+  "end": 8.18
+ },
+ {
+  "word": "so",
+  "start": 8.28,
+  "end": 8.46
+ },
+ {
+  "word": "low",
+  "start": 8.6,
+  "end": 9.06
+ },
+ {
+  "word": "he",
+  "start": 9.12,
+  "end": 9.22
+ },
+ {
+  "word": "couldn't",
+  "start": 9.28,
+  "end": 9.56
+ },
+ {
+  "word": "stand,",
+  "start": 9.68,
+  "end": 10.1
+ },
+ {
+  "word": "so",
+  "start": 10.78,
+  "end": 11.08
+ },
+ {
+  "word": "he",
+  "start": 11.16,
+  "end": 11.28
+ },
+ {
+  "word": "crawled",
+  "start": 11.38,
+  "end": 11.78
+ },
+ {
+  "word": "to",
+  "start": 11.84,
+  "end": 11.92
+ },
+ {
+  "word": "the",
+  "start": 11.96,
+  "end": 12.04
+ },
+ {
+  "word": "coal.",
+  "start": 12.1,
+  "end": 12.44
+ },
+ {
+  "word": "He",
+  "start": 13.08,
+  "end": 13.18
+ },
+ {
+  "word": "lay",
+  "start": 13.24,
+  "end": 13.38
+ },
+ {
+  "word": "on",
+  "start": 13.42,
+  "end": 13.52
+ },
+ {
+  "word": "his",
+  "start": 13.56,
+  "end": 13.7
+ },
+ {
+  "word": "side",
+  "start": 13.78,
+  "end": 14.22
+ },
+ {
+  "word": "and",
+  "start": 14.28,
+  "end": 14.42
+ },
+ {
+  "word": "chipped",
+  "start": 14.54,
+  "end": 14.88
+ },
+ {
+  "word": "under",
+  "start": 14.96,
+  "end": 15.14
+ },
+ {
+  "word": "the",
+  "start": 15.18,
+  "end": 15.26
+ },
+ {
+  "word": "coal",
+  "start": 15.34,
+  "end": 15.6
+ },
+ {
+  "word": "with",
+  "start": 15.64,
+  "end": 15.76
+ },
+ {
+  "word": "a",
+  "start": 15.8,
+  "end": 15.86
+ },
+ {
+  "word": "pick.",
+  "start": 15.94,
+  "end": 16.2
+ },
+ {
+  "word": "No",
+  "start": 16.8,
+  "end": 16.96
+ },
+ {
+  "word": "room",
+  "start": 17.04,
+  "end": 17.2
+ },
+ {
+  "word": "to",
+  "start": 17.24,
+  "end": 17.36
+ },
+ {
+  "word": "swing",
+  "start": 17.44,
+  "end": 17.64
+ },
+ {
+  "word": "it.",
+  "start": 17.7,
+  "end": 17.84
+ },
+ {
+  "word": "His",
+  "start": 18.42,
+  "end": 18.58
+ },
+ {
+  "word": "only",
+  "start": 18.68,
+  "end": 18.96
+ },
+ {
+  "word": "light",
+  "start": 19.02,
+  "end": 19.46
+ },
+ {
+  "word": "was",
+  "start": 19.52,
+  "end": 19.62
+ },
+ {
+  "word": "a",
+  "start": 19.68,
+  "end": 19.76
+ },
+ {
+  "word": "tiny",
+  "start": 19.86,
+  "end": 20.22
+ },
+ {
+  "word": "lamp.",
+  "start": 20.3,
+  "end": 20.62
+ },
+ {
+  "word": "But",
+  "start": 21.2,
+  "end": 21.3
+ },
+ {
+  "word": "that",
+  "start": 21.36,
+  "end": 21.54
+ },
+ {
+  "word": "lamp",
+  "start": 21.62,
+  "end": 22.04
+ },
+ {
+  "word": "wasn't",
+  "start": 22.12,
+  "end": 22.42
+ },
+ {
+  "word": "just",
+  "start": 22.5,
+  "end": 22.7
+ },
+ {
+  "word": "a",
+  "start": 22.76,
+  "end": 22.82
+ },
+ {
+  "word": "light.",
+  "start": 22.88,
+  "end": 23.18
+ },
+ {
+  "word": "If",
+  "start": 23.74,
+  "end": 23.82
+ },
+ {
+  "word": "the",
+  "start": 23.86,
+  "end": 23.98
+ },
+ {
+  "word": "flame",
+  "start": 24.06,
+  "end": 24.38
+ },
+ {
+  "word": "grew",
+  "start": 24.46,
+  "end": 24.6
+ },
+ {
+  "word": "a",
+  "start": 24.66,
+  "end": 24.74
+ },
+ {
+  "word": "blue",
+  "start": 24.78,
+  "end": 25.02
+ },
+ {
+  "word": "tip,",
+  "start": 25.12,
+  "end": 25.42
+ },
+ {
+  "word": "it",
+  "start": 25.78,
+  "end": 25.88
+ },
+ {
+  "word": "meant",
+  "start": 25.94,
+  "end": 26.16
+ },
+ {
+  "word": "gas.",
+  "start": 26.24,
+  "end": 26.7
+ },
+ {
+  "word": "One",
+  "start": 27.34,
+  "end": 27.5
+ },
+ {
+  "word": "spark",
+  "start": 27.6,
+  "end": 28.18
+ },
+ {
+  "word": "and",
+  "start": 28.24,
+  "end": 28.32
+ },
+ {
+  "word": "the",
+  "start": 28.34,
+  "end": 28.44
+ },
+ {
+  "word": "mine",
+  "start": 28.54,
+  "end": 28.86
+ },
+ {
+  "word": "could",
+  "start": 28.9,
+  "end": 29.02
+ },
+ {
+  "word": "explode.",
+  "start": 29.06,
+  "end": 29.72
+ },
+ {
+  "word": "So",
+  "start": 30.3,
+  "end": 30.5
+ },
+ {
+  "word": "all",
+  "start": 30.62,
+  "end": 30.8
+ },
+ {
+  "word": "day,",
+  "start": 30.88,
+  "end": 31.12
+ },
+ {
+  "word": "he",
+  "start": 31.4,
+  "end": 31.54
+ },
+ {
+  "word": "watched",
+  "start": 31.64,
+  "end": 32.0
+ },
+ {
+  "word": "that",
+  "start": 32.06,
+  "end": 32.24
+ },
+ {
+  "word": "little",
+  "start": 32.32,
+  "end": 32.56
+ },
+ {
+  "word": "flame.",
+  "start": 32.64,
+  "end": 33.02
+ },
+ {
+  "word": "He",
+  "start": 33.68,
+  "end": 33.8
+ },
+ {
+  "word": "shoveled",
+  "start": 33.86,
+  "end": 34.16
+ },
+ {
+  "word": "the",
+  "start": 34.2,
+  "end": 34.28
+ },
+ {
+  "word": "coal",
+  "start": 34.36,
+  "end": 34.68
+ },
+ {
+  "word": "into",
+  "start": 34.76,
+  "end": 34.94
+ },
+ {
+  "word": "a",
+  "start": 35.02,
+  "end": 35.08
+ },
+ {
+  "word": "heavy",
+  "start": 35.14,
+  "end": 35.38
+ },
+ {
+  "word": "cart",
+  "start": 35.48,
+  "end": 35.94
+ },
+ {
+  "word": "and",
+  "start": 36.0,
+  "end": 36.14
+ },
+ {
+  "word": "pushed",
+  "start": 36.22,
+  "end": 36.48
+ },
+ {
+  "word": "it",
+  "start": 36.52,
+  "end": 36.6
+ },
+ {
+  "word": "along",
+  "start": 36.66,
+  "end": 36.88
+ },
+ {
+  "word": "the",
+  "start": 36.92,
+  "end": 37.02
+ },
+ {
+  "word": "rails.",
+  "start": 37.08,
+  "end": 37.5
+ },
+ {
+  "word": "Black",
+  "start": 38.08,
+  "end": 38.42
+ },
+ {
+  "word": "dust",
+  "start": 38.52,
+  "end": 38.86
+ },
+ {
+  "word": "got",
+  "start": 38.92,
+  "end": 39.06
+ },
+ {
+  "word": "into",
+  "start": 39.1,
+  "end": 39.3
+ },
+ {
+  "word": "his",
+  "start": 39.32,
+  "end": 39.46
+ },
+ {
+  "word": "clothes,",
+  "start": 39.54,
+  "end": 40.06
+ },
+ {
+  "word": "his",
+  "start": 40.48,
+  "end": 40.64
+ },
+ {
+  "word": "skin,",
+  "start": 40.76,
+  "end": 41.1
+ },
+ {
+  "word": "his",
+  "start": 41.54,
+  "end": 41.72
+ },
+ {
+  "word": "lungs.",
+  "start": 41.82,
+  "end": 42.28
+ },
+ {
+  "word": "Up",
+  "start": 42.94,
+  "end": 43.06
+ },
+ {
+  "word": "top,",
+  "start": 43.14,
+  "end": 43.44
+ },
+ {
+  "word": "they",
+  "start": 43.68,
+  "end": 43.84
+ },
+ {
+  "word": "weighed",
+  "start": 43.92,
+  "end": 44.18
+ },
+ {
+  "word": "his",
+  "start": 44.22,
+  "end": 44.38
+ },
+ {
+  "word": "cart.",
+  "start": 44.44,
+  "end": 44.78
+ },
+ {
+  "word": "Too",
+  "start": 45.32,
+  "end": 45.42
+ },
+ {
+  "word": "much",
+  "start": 45.46,
+  "end": 45.64
+ },
+ {
+  "word": "stone",
+  "start": 45.72,
+  "end": 45.94
+ },
+ {
+  "word": "in",
+  "start": 45.98,
+  "end": 46.04
+ },
+ {
+  "word": "it?",
+  "start": 46.1,
+  "end": 46.22
+ },
+ {
+  "word": "The",
+  "start": 46.62,
+  "end": 46.7
+ },
+ {
+  "word": "whole",
+  "start": 46.78,
+  "end": 47.02
+ },
+ {
+  "word": "cart",
+  "start": 47.1,
+  "end": 47.38
+ },
+ {
+  "word": "didn't",
+  "start": 47.42,
+  "end": 47.64
+ },
+ {
+  "word": "count.",
+  "start": 47.72,
+  "end": 48.02
+ },
+ {
+  "word": "Because",
+  "start": 48.62,
+  "end": 48.9
+ },
+ {
+  "word": "he",
+  "start": 48.94,
+  "end": 49.04
+ },
+ {
+  "word": "wasn't",
+  "start": 49.08,
+  "end": 49.36
+ },
+ {
+  "word": "paid",
+  "start": 49.44,
+  "end": 49.74
+ },
+ {
+  "word": "for",
+  "start": 49.78,
+  "end": 49.86
+ },
+ {
+  "word": "the",
+  "start": 49.9,
+  "end": 50.0
+ },
+ {
+  "word": "hours",
+  "start": 50.1,
+  "end": 50.36
+ },
+ {
+  "word": "in",
+  "start": 50.4,
+  "end": 50.46
+ },
+ {
+  "word": "the",
+  "start": 50.48,
+  "end": 50.58
+ },
+ {
+  "word": "dark,",
+  "start": 50.64,
+  "end": 51.0
+ },
+ {
+  "word": "he",
+  "start": 51.54,
+  "end": 51.64
+ },
+ {
+  "word": "was",
+  "start": 51.68,
+  "end": 51.84
+ },
+ {
+  "word": "paid",
+  "start": 51.92,
+  "end": 52.36
+ },
+ {
+  "word": "for",
+  "start": 52.42,
+  "end": 52.5
+ },
+ {
+  "word": "the",
+  "start": 52.54,
+  "end": 52.62
+ },
+ {
+  "word": "coal.",
+  "start": 52.72,
+  "end": 53.04
+ }
+]

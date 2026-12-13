@@ -12,14 +12,14 @@ import {HairStyle, hairParts} from './Hair';
 
 const D2R = Math.PI / 180;
 export type V3 = [number, number, number];
-export type Outfit = 'plain' | 'vest' | 'suit' | 'cardigan' | 'raincoat' | 'hoodie';
+export type Outfit = 'plain' | 'vest' | 'suit' | 'cardigan' | 'raincoat' | 'hoodie' | 'waistcoat';   // waistcoat = period wool vest (no hi-vis stripes)
 export type Look = {
   name: string; heads: number; hh: number; headW?: number; shape: HeadShape; skin: string; iris: string; nose: Nose;
   hair: HairStyle; hairColor: string; browColor?: string;
   shoulder: number; hip: number; depth?: number; belly?: number; armW?: number; legW?: number; stoop?: number;
   shirt: string; sleeve: 'long' | 'short'; pants: string; skirt?: string; shoes: string; socks?: string;
   outfit: Outfit; accent?: string; accent2?: string; under?: string;
-  glasses?: boolean; moustache?: string; headK?: number; blush?: number; kid?: boolean; eyeScale?: number; eyeY?: number; lashes?: boolean; browThick?: number;
+  glasses?: boolean; moustache?: string; /** opt-in headwear */ hat?: 'flatcap'; hatColor?: string; headK?: number; blush?: number; kid?: boolean; eyeScale?: number; eyeY?: number; lashes?: boolean; browThick?: number;
 };
 /** Arm target in arm-length units from the shoulder. `elbow` 0 = elbow down-and-back (default, every relaxed/reaching
  *  arm); 1 = elbow OUT to the side (a front-view shrug / "V" arms) — blend it with the target so it never pops. */
@@ -314,6 +314,7 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
   headParts.push({jsx: <FaceDecals f={f} theta={headTheta} e={e} viseme={viseme} blink={blink} id={`${id}-face`} />, tf});
   if (mp) headParts.push({...mp, tf, outline: false});
   for (const p of hair.top) headParts.push({...p, tf});
+  if (L.hat === 'flatcap') for (const p of flatCapParts(W, H, headTheta, L.hatColor ?? '#4A4038')) headParts.push({...p, tf});
 
   // ---------- outfit overlays (on the torso) ----------
   const over: Part[] = [];
@@ -321,16 +322,25 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
   const squeeze = Math.max(0, c.cos);
   if (frontVis && squeeze > 0.05) {
     const vy0 = LV[0].y, vy3 = LV[3].y;
-    if (L.outfit === 'vest') {
+    if (L.outfit === 'vest' || L.outfit === 'waistcoat') {
+      const wc = L.outfit === 'waistcoat';
       const inset = 0.86;
       const pts: P[] = [
-        [LV[0].cx - LV[0].half * 0.62, vy0 + hh * 0.02], [fc(0) - neckW * 1.35 * squeeze, vy0], [fc(1), LV[1].y + hh * 0.1],
+        [LV[0].cx - LV[0].half * 0.62, vy0 + hh * 0.02], [fc(0) - neckW * 1.35 * squeeze, vy0], [fc(1), LV[1].y + hh * (wc ? 0.34 : 0.1)],
         [fc(0) + neckW * 1.35 * squeeze, vy0], [LV[0].cx + LV[0].half * 0.62, vy0 + hh * 0.02],
         [LV[1].cx + LV[1].half * inset, LV[1].y + hh * 0.08], [LV[2].cx + LV[2].half * 0.97, LV[2].y], [LV[3].cx + LV[3].half * 0.99, vy3 + hh * 0.02],
         [LV[3].cx - LV[3].half * 0.99, vy3 + hh * 0.02], [LV[2].cx - LV[2].half * 0.97, LV[2].y], [LV[1].cx - LV[1].half * inset, LV[1].y + hh * 0.08],
       ];
       over.push({d: smoothClosed(pts, 0.5), fill: L.accent ?? '#CDD64A', sh: hh * 0.06, shAmt: 0.5, outline: false});
-      for (const yy of [LV[1].y + hh * 0.32, LV[2].y + hh * 0.22]) {
+      if (wc) {
+        const cx0 = fc(1), cx1 = fc(3);
+        for (let i = 0; i < 4; i++) {
+          const k = 0.32 + i * 0.2, yy = lerp(LV[1].y + hh * 0.34, vy3, k);
+          over.push({jsx: <circle cx={lerp(cx0, cx1, k)} cy={yy} r={hh * 0.028} fill={L.accent2 ?? shadowOf(L.accent ?? '#3A3430', 0.5)} stroke={INK} strokeWidth={1.6} />});
+        }
+        over.push({jsx: <path d={`M${lerp(cx0, cx1, 0.25)} ${lerp(LV[1].y + hh * 0.34, vy3, 0.25)}L${lerp(cx0, cx1, 1)} ${vy3}`} stroke={INK} strokeWidth={1.6} opacity={0.5} />});
+      }
+      if (!wc) for (const yy of [LV[1].y + hh * 0.32, LV[2].y + hh * 0.22]) {
         const k = (yy - LV[1].y) / (LV[3].y - LV[1].y);
         const cx = lerp(LV[1].cx, LV[3].cx, k), half = lerp(LV[1].half, LV[3].half, k) * 0.97;
         over.push({d: `M${cx - half} ${yy - 7}L${cx + half} ${yy - 7}L${cx + half} ${yy + 7}L${cx - half} ${yy + 7}Z`, fill: L.accent2 ?? '#E4E2DA', outline: false, inner: 2.4});
@@ -418,3 +428,26 @@ export const Human: React.FC<HumanProps> = ({look: L, theta = 0, pose = {}, expr
   );
 };
 
+
+/** Flat cloth cap (Victorian/Edwardian working men): a soft crown sitting on the top of the head, drooping a little toward
+ *  the front, a band, and a short stiff peak that follows the face direction (crescent from the front, sticks out in
+ *  profile, hidden from behind). Head-local coords (centre 0,0, top −H). */
+function flatCapParts(W: number, H: number, theta: number, color: string): Part[] {
+  const s = Math.sin(theta * D2R), cth = Math.cos(theta * D2R), as = Math.abs(s);
+  const fwd = s * W * 0.22;
+  const crown: P[] = [[-W * 1.04, -H * 0.5], [-W * 1.08 + fwd * 0.3, -H * 0.82], [-W * 0.6 + fwd, -H * 1.1], [W * 0.2 + fwd, -H * 1.16],
+    [W * 0.82 + fwd, -H * 0.98], [W * 1.1 + fwd * 0.6, -H * 0.66], [W * 1.04, -H * 0.5], [0, -H * 0.56]];
+  const out: Part[] = [{d: smoothClosed(crown, 0.9), fill: color, sh: W * 0.12}];
+  out.push({jsx: <path d={`M${-W * 1.0} ${-H * 0.6}Q${fwd * 0.5} ${-H * 0.7} ${W * 1.02} ${-H * 0.6}`} stroke={INK} strokeWidth={1.8} fill="none" opacity={0.55} />});
+  out.push({jsx: <path d={`M${-W * 0.5 + fwd} ${-H * 1.02}Q${W * 0.1 + fwd} ${-H * 1.12} ${W * 0.7 + fwd} ${-H * 0.92}`} stroke="#FFFFFF" strokeWidth={4} fill="none" opacity={0.12} strokeLinecap="round" />});
+  if (cth > -0.35) {
+    const hw = W * (0.85 * Math.abs(cth) + 0.3), bx = s * W * 0.62;
+    const tip = s * W * 0.95;
+    const brim: P[] = [[bx - hw * (1 - as * 0.55), -H * 0.6], [bx + tip * 0.6, -H * (0.6 - 0.1 * (1 - as))], [bx + tip, -H * 0.5], [bx + tip * 0.4, -H * 0.42 + H * 0.06 * as],
+      [bx + hw * (1 - as * 0.55) * (1 - as) , -H * 0.55]];
+    const front: P[] = [[-hw, -H * 0.6], [0, -H * 0.62], [hw, -H * 0.6], [hw * 0.55, -H * 0.47], [0, -H * 0.43], [-hw * 0.55, -H * 0.47]];
+    const pts = as < 0.35 ? front.map(([x, y]) => [x + s * W * 0.9, y] as P) : brim;
+    out.push({d: smoothClosed(pts, 0.8), fill: shadowOf(color, 0.4), sh: 0});
+  }
+  return out;
+}
