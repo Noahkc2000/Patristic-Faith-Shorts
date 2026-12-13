@@ -124,3 +124,12 @@ characters, keep it simple", "outlines not too thick … clean, simple and profe
 - Caption word widths: Fredoka bold caps need ≈ 0.64 × size per letter + 0.42 × size gap, or short words run together.
 - qa_first2s F5 looks for the Christian channel's white/yellow caption colours, so it reports our cream/honey headline as
   missing — check frame 0 by eye instead.
+
+## 2026-12-13 — coal miner v2 (owner: "i dont get the paid for coal and not the hours … add how miners were paid so its clear")
+- NEVER ASSUME THE VIEWER KNOWS HOW THE JOB WORKED. If the twist depends on a fact most people don't know (how the
+  worker was paid, what a tool did, what a rule was), PLANT it in plain words in the first ~10 s ("He wasn't paid by the
+  hour, only for the weight of coal he sent up.") with a picture that proves it on mute (clock crossed out → the full tram
+  on the scale → pennies in the tin), then STATE the stakes right after the turn ("A whole day's work for nothing.").
+  The last line then lands as a callback the viewer already understands, not a riddle.
+- Adding lines to a finished video: splice the new takes at existing cuts, remap video time → old shot time (`oldT` in
+  src/jobs/coal_miner/insert.ts) so the old shots stay untouched, and shift every SFX cue with one S(t) function.

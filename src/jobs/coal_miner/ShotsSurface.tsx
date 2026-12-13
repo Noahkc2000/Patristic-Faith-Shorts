@@ -10,6 +10,7 @@ import {SafetyLamp, Tram, CoalHeap} from './Props';
 import {PitHead, WeighMachine} from './Sets';
 import {Stamp} from './Kit';
 import {at} from './timing';
+import {DB} from './insert';
 import {dirty, ShotOut} from './ShotsMine';
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -133,7 +134,7 @@ export function S17(t: number): ShotOut {
       <Later f={() => null} />
     </g>
   );
-  return {cam: {x: X, y: Y - 860 * SC / 1.75 + 80, zoom: keyed(t, [[44.15, 1.0], [47.05, 1.16, 'dollyTension']])}, node};
+  return {cam: {x: X, y: Y - 860 * SC / 1.75 + 80, zoom: keyed(t, [[44.15 - DB, 1.0], [47.05, 1.22, 'dollyTension']])}, node};
 }
 
 /* ======================== S18 — "He was paid for the coal": his black palm, one lump of coal ======================== */

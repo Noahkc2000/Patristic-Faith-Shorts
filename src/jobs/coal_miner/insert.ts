@@ -1,0 +1,6 @@
+// The two lines added in v2 so the pay system is clear (owner 2026-12-13): A after "A coal miner.", B after "didn't count."
+// Video time T maps to the original shot time t: shots keep their old timings, the inserts get their own pictures.
+export const CA = 6.3, DA = 4.340, CB = 44.15, DB = 3.040;
+/** word times inside insert A (seconds from its start): He wasn't paid by the hour, only for the weight of coal he sent up. */
+export const A_WORDS: {word: string; start: number; end: number}[] = [{"word": "He", "start": 0.04, "end": 0.14}, {"word": "wasn't", "start": 0.2, "end": 0.5}, {"word": "paid", "start": 0.58, "end": 0.86}, {"word": "by", "start": 0.9, "end": 1.02}, {"word": "the", "start": 1.08, "end": 1.16}, {"word": "hour,", "start": 1.26, "end": 1.52}, {"word": "only", "start": 1.88, "end": 2.12}, {"word": "for", "start": 2.16, "end": 2.26}, {"word": "the", "start": 2.3, "end": 2.42}, {"word": "weight", "start": 2.5, "end": 2.68}, {"word": "of", "start": 2.72, "end": 2.84}, {"word": "coal", "start": 2.94, "end": 3.24}, {"word": "he", "start": 3.32, "end": 3.42}, {"word": "sent", "start": 3.5, "end": 3.72}, {"word": "up.", "start": 3.82, "end": 4.0}];
+export const oldT = (T: number) => (T < CA ? T : T < CA + DA ? CA : T < CB + DA ? T - DA : T < CB + DA + DB ? CB : T - DA - DB);

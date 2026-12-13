@@ -8,7 +8,9 @@
 4. **A mirror people will SEND to someone**: it names a person in their life ("the one who pays the bills", "your friend
    who warned you"). Warm recognition > cynical exposure (the reference channel's 83K-like Short was gratitude for an
    unseen protector; its divide-and-conquer Short got 722).
-5. **All-ages safe**: the lesson works for a 9-year-old and a 60-year-old; danger can be implied, never gory.
+5. **Explain the rule the twist needs** (owner 2026-12-13): assume viewers do NOT know how the job worked or was paid.
+   Any fact the twist depends on is said plainly and shown by ~10 s; the stakes are said right after the turn.
+6. **All-ages safe**: the lesson works for a 9-year-old and a 60-year-old; danger can be implied, never gory.
 
 Sources we may draw on (public domain; always retold in our own words with our own twist): Aesop, La Fontaine, Krylov,
 the Panchatantra, Jataka tales, Nasreddin stories, Grimm, folk parables, famous thought experiments (Russell's turkey,

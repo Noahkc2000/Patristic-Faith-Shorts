@@ -8,7 +8,11 @@ import numpy as np
 SR = 48000
 LIB = 'public/sfx_lib/filmcow'
 PRO = 'public/sfx_lib/pro/library'
-W = json.load(open('src/data/coal_miner_words.json'))
+# v2 (owner 2026-12-13): two lines were added (the pay rule after "A coal miner.", the stakes after "didn't count.").
+# Every cue below is written in the ORIGINAL timings; S() moves it to the v2 timeline.
+W = json.load(open('src/data/coal_miner_words_v2.json'))
+CA, DA, CB, DB = 6.3, 4.340, 44.15, 3.040
+def S(t): return t + (DA if t >= CA else 0) + (DB if t >= CB else 0)
 DUR = (round((W[-1]['end'] + 0.66) * 30) + 1) / 30 + 0.02
 
 def load(path, a=0.0, d=None):
@@ -20,28 +24,31 @@ def load(path, a=0.0, d=None):
     return x / (np.abs(x).max() + 1e-9)
 fc = lambda name, i: f'{LIB}/{name[0].upper()}/{name} {i}.wav'
 
-voice = load('public/jobs/coal_miner/voice.wav') * 0.89
+voice = load('public/jobs/coal_miner/voice_v2.wav') * 0.89
 N = int(DUR * SR)
 voice = np.pad(voice, ((0, max(0, N - len(voice))), (0, 0)))[:N]
 fx = np.zeros((N, 2), np.float32)
 amb = np.zeros((N, 2), np.float32)
-def put(buf, clip, t, db, pan=0.0):
+def put(buf, clip, t, db, pan=0.0, raw=False):
+    if not raw: t = S(t)
     i = int(t * SR); g = 10 ** (db / 20)
     if i >= N: return
     c = clip[: N - i] * g
     c = c * np.array([1 - max(0, pan), 1 + min(0, pan)], np.float32)
     buf[i:i + len(c)] += c
-def bed(buf, path, t0, t1, db, a=0.0, fade=0.4):
+def bed(buf, path, t0, t1, db, a=0.0, fade=0.4, raw=False):
+    if not raw: t0, t1 = S(t0), min(S(t1), DUR)
     clip = load(path, a, t1 - t0 + 0.1)
     while len(clip) < int((t1 - t0) * SR): clip = np.concatenate([clip, clip])
     clip = clip[: int((t1 - t0) * SR)].copy()
     f = int(fade * SR); r = np.linspace(0, 1, min(f, len(clip) // 2))[:, None]
     clip[:len(r)] *= r; clip[-len(r):] *= r[::-1]
-    put(buf, clip, t0, db)
+    put(buf, clip, t0, db, raw=True)
 
 # ---------------- ambience (continuous) ----------------
 bed(amb, f'{PRO}/wind/' + subprocess.run(['bash', '-c', f'ls "{PRO}/wind" | grep -i chimney | head -1'], capture_output=True, text=True).stdout.strip(), 0, 3.1, -24)
-bed(amb, f'{LIB}/A/ambience - dripping water 1.wav', 2.85, 39.05, -27)
+bed(amb, f'{LIB}/A/ambience - dripping water 1.wav', 2.85, CA - 0.01, -27)
+bed(amb, f'{LIB}/A/ambience - dripping water 1.wav', CA, 39.05, -27, a=3)
 bed(amb, f'{LIB}/A/ambience - dripping water 1.wav', 9.2, 30.3, -33, a=7)   # deeper in: a second layer of drips
 bed(amb, f'{PRO}/wind/' + subprocess.run(['bash', '-c', f'ls "{PRO}/wind" | grep -i chimney | head -1'], capture_output=True, text=True).stdout.strip(), 38.85, DUR, -31, a=20)
 
@@ -83,7 +90,18 @@ put(fx, load(f'{LIB}/M/metal panel slide open.wav'), 39.75, -22)
 put(fx, load(fc('rock', 2)), 41.5, -21)
 put(fx, load(fc('wood scrape', 3)), 42.86, -22)              # chalk on wood
 put(fx, load(fc('punch soft thud', 2)), 43.52, -15)          # STOPPED stamp
-put(fx, load(fc('swoosh', 2)), DUR - 9 / 30 - 0.02, -18)      # the loop whip
+put(fx, load(fc('swoosh', 2)), DUR - 9 / 30 - 0.02, -18, raw=True)      # the loop whip
+# ---------------- v2 insert A: the pay rule (surface weigh-house) ----------------
+CHIM = f'{PRO}/wind/' + subprocess.run(['bash', '-c', f'ls "{PRO}/wind" | grep -i chimney | head -1'], capture_output=True, text=True).stdout.strip()
+bed(amb, CHIM, CA - 0.05, CA + DA + 0.05, -29, a=8, fade=0.15, raw=True)
+for k in range(7):                                             # the clock hands racing
+    put(fx, load(f'public/sfx_lib/manger/tick_clicky_button_{[3, 5, 8, 9, 12][k % 5]}.wav'), CA + 0.12 + k * 0.24, -27, raw=True)
+put(fx, load(fc('punch soft thud', 1)), CA + 1.26, -20, raw=True)                    # the red cross on "hour"
+put(fx, load(fc('metal dragged on floor', 1)), CA + 1.80, -24, raw=True)              # tram rolls onto the scale
+put(fx, load(fc('metal latch', 3)), CA + 2.50, -18, raw=True)                         # beam kicks on "weight"
+put(fx, load('public/sfx_lib/figtree/coins_many_1.wav'), CA + 2.89 + 0.57, -19, raw=True)   # pennies into the tin
+# ---------------- v2 insert B: "a whole day's work for nothing" ----------------
+put(fx, load(fc('punch soft thud', 2)), CB + DA + (50.45 - 48.49), -17, raw=True)    # DAY'S PAY: 0 stamp
 
 # duck effects 4 dB under speech
 env = np.zeros(N, np.float32)
