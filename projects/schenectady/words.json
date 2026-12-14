@@ -1,0 +1,642 @@
+[
+ {
+  "word": "A",
+  "start": 0.02,
+  "end": 0.08
+ },
+ {
+  "word": "brand-new",
+  "start": 0.24,
+  "end": 0.62
+ },
+ {
+  "word": "ship",
+  "start": 0.76,
+  "end": 1.0
+ },
+ {
+  "word": "just",
+  "start": 1.06,
+  "end": 1.2
+ },
+ {
+  "word": "snapped",
+  "start": 1.28,
+  "end": 1.54
+ },
+ {
+  "word": "in",
+  "start": 1.58,
+  "end": 1.68
+ },
+ {
+  "word": "half.",
+  "start": 1.78,
+  "end": 2.2
+ },
+ {
+  "word": "Parked.",
+  "start": 2.4,
+  "end": 2.8
+ },
+ {
+  "word": "Portland,",
+  "start": 3.04,
+  "end": 3.44
+ },
+ {
+  "word": "1943.",
+  "start": 3.68,
+  "end": 4.56
+ },
+ {
+  "word": "No",
+  "start": 4.8,
+  "end": 4.9
+ },
+ {
+  "word": "storm.",
+  "start": 5.02,
+  "end": 5.3
+ },
+ {
+  "word": "The",
+  "start": 5.52,
+  "end": 5.6
+ },
+ {
+  "word": "tanker",
+  "start": 5.66,
+  "end": 5.96
+ },
+ {
+  "word": "had",
+  "start": 6.0,
+  "end": 6.16
+ },
+ {
+  "word": "just",
+  "start": 6.26,
+  "end": 6.46
+ },
+ {
+  "word": "finished",
+  "start": 6.54,
+  "end": 6.78
+ },
+ {
+  "word": "her",
+  "start": 6.82,
+  "end": 6.94
+ },
+ {
+  "word": "sea",
+  "start": 6.98,
+  "end": 7.12
+ },
+ {
+  "word": "trials.",
+  "start": 7.2,
+  "end": 7.6
+ },
+ {
+  "word": "One",
+  "start": 7.82,
+  "end": 7.94
+ },
+ {
+  "word": "night,",
+  "start": 8.0,
+  "end": 8.2
+ },
+ {
+  "word": "a",
+  "start": 8.44,
+  "end": 8.48
+ },
+ {
+  "word": "bang",
+  "start": 8.62,
+  "end": 8.94
+ },
+ {
+  "word": "carried",
+  "start": 9.02,
+  "end": 9.3
+ },
+ {
+  "word": "nearly",
+  "start": 9.38,
+  "end": 9.68
+ },
+ {
+  "word": "a",
+  "start": 9.74,
+  "end": 9.78
+ },
+ {
+  "word": "mile.",
+  "start": 9.94,
+  "end": 10.28
+ },
+ {
+  "word": "A",
+  "start": 10.48,
+  "end": 10.54
+ },
+ {
+  "word": "crack",
+  "start": 10.64,
+  "end": 11.02
+ },
+ {
+  "word": "tore",
+  "start": 11.08,
+  "end": 11.28
+ },
+ {
+  "word": "across",
+  "start": 11.34,
+  "end": 11.64
+ },
+ {
+  "word": "her",
+  "start": 11.68,
+  "end": 11.8
+ },
+ {
+  "word": "deck",
+  "start": 11.84,
+  "end": 12.18
+ },
+ {
+  "word": "and",
+  "start": 12.22,
+  "end": 12.36
+ },
+ {
+  "word": "down",
+  "start": 12.4,
+  "end": 12.66
+ },
+ {
+  "word": "both",
+  "start": 12.72,
+  "end": 12.92
+ },
+ {
+  "word": "sides.",
+  "start": 13.02,
+  "end": 13.38
+ },
+ {
+  "word": "Her",
+  "start": 13.62,
+  "end": 13.72
+ },
+ {
+  "word": "bottom",
+  "start": 13.76,
+  "end": 14.0
+ },
+ {
+  "word": "held,",
+  "start": 14.06,
+  "end": 14.34
+ },
+ {
+  "word": "so",
+  "start": 14.58,
+  "end": 14.66
+ },
+ {
+  "word": "she",
+  "start": 14.72,
+  "end": 14.86
+ },
+ {
+  "word": "folded",
+  "start": 14.94,
+  "end": 15.22
+ },
+ {
+  "word": "like",
+  "start": 15.26,
+  "end": 15.38
+ },
+ {
+  "word": "a",
+  "start": 15.42,
+  "end": 15.46
+ },
+ {
+  "word": "hinge.",
+  "start": 15.54,
+  "end": 15.9
+ },
+ {
+  "word": "Nothing",
+  "start": 16.12,
+  "end": 16.379
+ },
+ {
+  "word": "hit",
+  "start": 16.42,
+  "end": 16.54
+ },
+ {
+  "word": "her.",
+  "start": 16.56,
+  "end": 16.66
+ },
+ {
+  "word": "Nobody",
+  "start": 16.92,
+  "end": 17.2
+ },
+ {
+  "word": "touched",
+  "start": 17.26,
+  "end": 17.52
+ },
+ {
+  "word": "her.",
+  "start": 17.54,
+  "end": 17.64
+ },
+ {
+  "word": "So",
+  "start": 17.88,
+  "end": 18.02
+ },
+ {
+  "word": "what",
+  "start": 18.22,
+  "end": 18.4
+ },
+ {
+  "word": "broke",
+  "start": 18.46,
+  "end": 18.68
+ },
+ {
+  "word": "her?",
+  "start": 18.72,
+  "end": 18.86
+ },
+ {
+  "word": "Scientist",
+  "start": 19.08,
+  "end": 19.52
+ },
+ {
+  "word": "Constance",
+  "start": 19.62,
+  "end": 20.06
+ },
+ {
+  "word": "Tipper",
+  "start": 20.14,
+  "end": 20.42
+ },
+ {
+  "word": "later",
+  "start": 20.54,
+  "end": 20.74
+ },
+ {
+  "word": "found",
+  "start": 20.84,
+  "end": 21.02
+ },
+ {
+  "word": "it",
+  "start": 21.04,
+  "end": 21.12
+ },
+ {
+  "word": "in",
+  "start": 21.18,
+  "end": 21.24
+ },
+ {
+  "word": "the",
+  "start": 21.28,
+  "end": 21.36
+ },
+ {
+  "word": "steel.",
+  "start": 21.5,
+  "end": 21.8
+ },
+ {
+  "word": "Warm",
+  "start": 22.04,
+  "end": 22.24
+ },
+ {
+  "word": "steel",
+  "start": 22.36,
+  "end": 22.56
+ },
+ {
+  "word": "stretches,",
+  "start": 22.7,
+  "end": 23.18
+ },
+ {
+  "word": "so",
+  "start": 23.4,
+  "end": 23.48
+ },
+ {
+  "word": "a",
+  "start": 23.52,
+  "end": 23.56
+ },
+ {
+  "word": "crack",
+  "start": 23.62,
+  "end": 23.88
+ },
+ {
+  "word": "slows",
+  "start": 23.98,
+  "end": 24.46
+ },
+ {
+  "word": "and",
+  "start": 24.6,
+  "end": 24.7
+ },
+ {
+  "word": "stops.",
+  "start": 24.82,
+  "end": 25.22
+ },
+ {
+  "word": "But",
+  "start": 25.46,
+  "end": 25.56
+ },
+ {
+  "word": "below",
+  "start": 25.62,
+  "end": 25.86
+ },
+ {
+  "word": "a",
+  "start": 25.92,
+  "end": 25.98
+ },
+ {
+  "word": "certain",
+  "start": 26.08,
+  "end": 26.3
+ },
+ {
+  "word": "temperature,",
+  "start": 26.36,
+  "end": 26.76
+ },
+ {
+  "word": "it",
+  "start": 27.0,
+  "end": 27.08
+ },
+ {
+  "word": "snaps",
+  "start": 27.28,
+  "end": 27.72
+ },
+ {
+  "word": "like",
+  "start": 27.92,
+  "end": 28.1
+ },
+ {
+  "word": "glass.",
+  "start": 28.18,
+  "end": 28.64
+ },
+ {
+  "word": "That",
+  "start": 28.86,
+  "end": 29.02
+ },
+ {
+  "word": "night",
+  "start": 29.08,
+  "end": 29.32
+ },
+ {
+  "word": "was",
+  "start": 29.54,
+  "end": 29.66
+ },
+ {
+  "word": "cold",
+  "start": 29.72,
+  "end": 29.9
+ },
+ {
+  "word": "enough.",
+  "start": 29.94,
+  "end": 30.3
+ },
+ {
+  "word": "But",
+  "start": 30.52,
+  "end": 30.62
+ },
+ {
+  "word": "worse,",
+  "start": 30.74,
+  "end": 31.06
+ },
+ {
+  "word": "her",
+  "start": 31.3,
+  "end": 31.42
+ },
+ {
+  "word": "hull",
+  "start": 31.52,
+  "end": 31.72
+ },
+ {
+  "word": "was",
+  "start": 31.76,
+  "end": 31.94
+ },
+ {
+  "word": "welded",
+  "start": 32.0,
+  "end": 32.299
+ },
+ {
+  "word": "into",
+  "start": 32.36,
+  "end": 32.54
+ },
+ {
+  "word": "one",
+  "start": 32.74,
+  "end": 32.88
+ },
+ {
+  "word": "continuous",
+  "start": 32.96,
+  "end": 33.52
+ },
+ {
+  "word": "skin.",
+  "start": 33.6,
+  "end": 33.92
+ },
+ {
+  "word": "On",
+  "start": 34.16,
+  "end": 34.26
+ },
+ {
+  "word": "riveted",
+  "start": 34.32,
+  "end": 34.62
+ },
+ {
+  "word": "ships,",
+  "start": 34.68,
+  "end": 35.0
+ },
+ {
+  "word": "a",
+  "start": 35.14,
+  "end": 35.2
+ },
+ {
+  "word": "crack",
+  "start": 35.26,
+  "end": 35.5
+ },
+ {
+  "word": "hit",
+  "start": 35.54,
+  "end": 35.62
+ },
+ {
+  "word": "a",
+  "start": 35.66,
+  "end": 35.7
+ },
+ {
+  "word": "plate's",
+  "start": 35.76,
+  "end": 36.04
+ },
+ {
+  "word": "edge",
+  "start": 36.1,
+  "end": 36.34
+ },
+ {
+  "word": "and",
+  "start": 36.38,
+  "end": 36.5
+ },
+ {
+  "word": "stopped.",
+  "start": 36.58,
+  "end": 36.96
+ },
+ {
+  "word": "Here,",
+  "start": 37.22,
+  "end": 37.4
+ },
+ {
+  "word": "there",
+  "start": 37.66,
+  "end": 37.82
+ },
+ {
+  "word": "was",
+  "start": 37.9,
+  "end": 38.08
+ },
+ {
+  "word": "No",
+  "start": 38.14,
+  "end": 38.24
+ },
+ {
+  "word": "edge.",
+  "start": 38.3,
+  "end": 38.54
+ },
+ {
+  "word": "Strong",
+  "start": 38.76,
+  "end": 39.06
+ },
+ {
+  "word": "steel",
+  "start": 39.22,
+  "end": 39.52
+ },
+ {
+  "word": "turned",
+  "start": 39.74,
+  "end": 39.92
+ },
+ {
+  "word": "to",
+  "start": 39.96,
+  "end": 40.06
+ },
+ {
+  "word": "glass",
+  "start": 40.12,
+  "end": 40.58
+ },
+ {
+  "word": "by",
+  "start": 40.78,
+  "end": 40.88
+ },
+ {
+  "word": "the",
+  "start": 40.92,
+  "end": 41.0
+ },
+ {
+  "word": "cold.",
+  "start": 41.08,
+  "end": 41.46
+ },
+ {
+  "word": "That's",
+  "start": 41.68,
+  "end": 41.92
+ },
+ {
+  "word": "why",
+  "start": 41.98,
+  "end": 42.26
+ },
+ {
+  "word": "one",
+  "start": 42.54,
+  "end": 42.66
+ },
+ {
+  "word": "calm",
+  "start": 42.76,
+  "end": 43.0
+ },
+ {
+  "word": "night...",
+  "start": 43.06,
+  "end": 43.32
+ }
+]

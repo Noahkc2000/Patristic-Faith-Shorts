@@ -97,3 +97,4 @@ projects/**/*.blend1
 public/x3d/
 blender_engine/__pycache__/
 projects/**/*_raw.mp3
+projects/schenectady/audio/
