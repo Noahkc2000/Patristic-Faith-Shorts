@@ -44,3 +44,8 @@
 | Bun = smooth black ball | bun strands built at the bone-local position (inside the head) | coil strands built from the bun's WORLD position before parenting |
 | Pale washed-out light skin | `skin_light` too pale under the key | `skin_light` = `#E8B996` |
 | White brows on an older man | brows = hair colour | brows of grey/blond hair mixed 45 % toward dark brown |
+| Points through a woman's shirt, a navel dot on a man's | body detail under thin knit; dense nipple/navel mesh out-voted any smoothing | shirt: spatial, AREA-weighted gaussian smoothing over chest + belly (`relax=`), never a topological Laplacian |
+| Body-hugging tees showed every curve | garment offset from the body everywhere | `loose_tee`: below the chest the cloth hangs straight down from the widest point (≥ 96 %) |
+| Balloon / puffed sleeves | sleeve ends tapered onto the arm | only the collar tapers onto the skin; sleeves stay open tubes; thinner rib hems (3.4 mm) |
+| Green patch under a man's jaw | saturated shirt bounce + skin reflection | garment colour desaturated 75 % on diffuse/glossy bounce rays (camera still sees full colour) |
+| A grown woman looked about twelve | age 0.4 = 32 % MakeHuman CHILD shape | adults use age 0.5–0.9 (engine logs a note below 0.5) |
