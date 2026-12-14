@@ -83,6 +83,7 @@ public/forgive/*.wav
 /*.mp3
 public/jobs/
 jobs_review/
+public/unforgivable/
 # 3D explainer channel: renders and per-video work stay local (only the folder marker + small JSON/specs are tracked)
 projects/*
 !projects/.gitkeep

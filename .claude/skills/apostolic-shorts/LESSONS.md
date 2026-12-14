@@ -873,3 +873,18 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
   (4) A tracking shot whose camera moves faster than the walker cuts him in half at the frame edge: aim the camera keys at the
   walker's own path (a little ahead of him in his walking direction).
 
+
+## Unforgivable v1 → v2 (owner review, 2026-12-14)
+  (1) THE HOOK WORD MUST BE HEARD: "named" was masked by a whoosh + cloth + ambience on frame 0. Nothing but the voice plays
+  until the hook sentence ends (`HOOK_END = T.forgive1 + 0.45`): ambience, music (`MusicBed from`) and whooshes start after it.
+  (2) NEVER BOX HAIR: every new character uses `hairReal: true` (src/characters/RealHair.tsx: lock clumps, tapered tips,
+  strand lines) for short / bob / nazarene hair. Check UnfHairTest-style old-vs-new sheets.
+  (3) PHARISEES AND SCRIBES LOOK THE PART: headcloth or prayer mantle over the head, tefillin, long tassels (Matt 23:5),
+  long robes (Mark 12:38), a scroll in hand; label them PHARISEES & SCRIBES / FROM JERUSALEM (Mark 3:22). Serious devout
+  men, never villain faces (smile 0.3 + 'conviction' for the last CU, not a smirk).
+  (4) NAME THE SIN AND SAY WHY ON SCREEN: "BLASPHEMY AGAINST THE HOLY SPIRIT", then WHY? → Mark 3:30, then the picture of
+  the cause (the freed man celebrating while they watch) and "THAT'S THE SIN: CALLING GOD'S WORK THE DEVIL'S".
+  (5) A TROUBLED PERSON NEVER SMILES in any shot: crowdLook faces need `face.smile: 0`, and `autoPose={false}` so ActingPerson
+  does not add surrender hands for 'fear'.
+  (6) SET FREE LOOKS FREE: both arms up with a small pump (`cheer`), framed so both hands stay in the shot.
+  (7) No tree trunk or palm growing out of a head; a lakeside set gets a date palm placed well to the side.

@@ -81,14 +81,18 @@ def diagnose(stayed, pts, dur, answer_at=None, words=()):
     found = []
     start = at(pts, 0.0)
     b = at(pts, 12.0) if dur >= 16 else at(pts, dur * 0.6)
-    b_rel = 100.0 * b / max(start, 1e-6)          # relative to the start (the start can be > 100 % from loops)
+    # Baseline: a Shorts curve starts ABOVE 100 % when people replay it (loops/rewatches count again at 0 s). Those
+    # replays are a GOOD sign, so never divide by them (2026-12-14: Joseph started at 167 % and was wrongly called
+    # "coherence"). Above 100 the baseline is 100 = everyone who stayed; below 100 it is the curve's own start.
+    base = 100.0 if start >= 100.0 else start
+    b_rel = 100.0 * b / max(base, 1e-6)
 
     # ---- checkpoint A x checkpoint B (the four combinations) ----
     a_lvl = 'high' if stayed >= A_STRONG else ('low' if stayed < A_WEAK else 'mid')
     b_lvl = 'high' if b_rel >= B_HOLD else ('low' if b_rel < B_LEAK else 'mid')
     if a_lvl != 'high' and b_lvl != 'low':
         found.append(('HOOK (frame 0) is the constraint',
-                      f'stayed {stayed:.0f} % but the people who stayed held ({b_rel:.0f} % of the start at ~12 s): the body works.',
+                      f'stayed {stayed:.0f} % but the people who stayed held ({b_rel:.0f} % at ~12 s): the body works.',
                       'Change ONLY the first second: swipe-stopper FIRST_2_SECONDS.md §2 thumbnail test + qa_first2s.py; '
                       'topic clear on mute (AUDIENCE_FIT.md). Keep the script body.'))
     if a_lvl == 'high' and b_lvl == 'low':
@@ -111,8 +115,11 @@ def diagnose(stayed, pts, dur, answer_at=None, words=()):
     t = 10.0
     while t + 4 <= dur - 4:
         d = at(pts, t + 4) - at(pts, t)
-        if d <= -CLIFF_WINDOW:
+        before = at(pts, t) - at(pts, t - 4)
+        if d <= -CLIFF_WINDOW and d < 1.3 * before:      # steeper than the 4 s before = a knee, not smooth decay
             cliffs.append((d, t))
+        elif d <= -5.0 and d < 1.6 * before and d < 1.6 * (at(pts, t + 8) - at(pts, t + 4)):
+            cliffs.append((d, t))                         # a smaller knee, clearly steeper than both neighbours
         t += 1.0
     if cliffs:
         d, t0 = min(cliffs)
@@ -121,8 +128,10 @@ def diagnose(stayed, pts, dur, answer_at=None, words=()):
                       f'{d:+.0f} points between {t0:.0f} and {t0 + 4:.0f} s' + (f' — "{said}"' if said else ''),
                       'Cut or rewrite that line, do not touch the hook. Typical causes: an answer given early, a line that '
                       'sounds like an ending, a context dump (dates/maps/names) — qa_script.py S9/S12.'))
-    elif slope <= BLEED_SLOPE:
-        found.append(('SLOW BLEED', f'the middle falls {slope:.2f} points/s with no single drop.',
+    late = [p for p in pts if dur * 0.6 <= p[0] <= dur]
+    late_slope = (late[-1][1] - late[0][1]) / (late[-1][0] - late[0][0]) if len(late) > 1 else 0.0
+    if late_slope <= BLEED_SLOPE:                         # judged on the last 40 %: early decay is loopers leaving
+        found.append(('SLOW BLEED', f'the middle falls {slope:.2f} points/s, the last 40 % {late_slope:.2f} points/s.',
                       'Information density: a new visible fact or picture every ~2 s, a re-hook at 35–60 %, shorter '
                       'video (the shortest length that lands).'))
     end = at(pts, dur - 4) - at(pts, dur)
@@ -135,13 +144,29 @@ def diagnose(stayed, pts, dur, answer_at=None, words=()):
         if frac < 0.5:
             found.append(('PROMISE PAID TOO EARLY', f'the hook is answered at {answer_at:.0f} s ({frac:.0%} of the video).',
                           'Move the answer to 60–75 % and give the 3–15 s stretch a widening fact instead (retention-script §2).'))
-        elif frac > 0.85:
+        elif frac > 0.85 and (late_slope <= BLEED_SLOPE or end >= END_DROP / 2):
+            # a late answer is only a problem when people leave before it (Joseph 2026-12-14: answer at 95 %, last
+            # 40 % fell only -0.43 points/s because small pieces were paid all the way — that is a WORKING late payoff)
             found.append(('PROMISE PAID TOO LATE', f'the hook is answered at {answer_at:.0f} s ({frac:.0%}).',
                           'Pay a small part by ~12–18 s (the second hook) so the viewer trusts the note.'))
+    bumps = []
+    for t in range(3, 9):
+        d2 = at(pts, t + 2) - at(pts, t)
+        prev = at(pts, t) - at(pts, t - 2)
+        if d2 <= -8 and d2 < 1.6 * prev:
+            bumps.append((d2, t))
+    if bumps:
+        d2, t0 = min(bumps)
+        said = words_between(words, t0 - 0.5, t0 + 2) if words else ''
+        found.append(('EARLY BUMP (after the hook)',
+                      f'{d2:+.0f} points between {t0} and {t0 + 2} s, steeper than the seconds before'
+                      + (f' — "{said}"' if said else ''),
+                      'The first change after the hook lost people: usually a jump to a new place/person that the hook '
+                      'did not promise. Keep the hook\'s subject on screen into the first cut, or make the cut ESCALATE it.'))
     if start > 100:
         found.append(('LOOP / REWATCH', f'the curve starts at {start:.0f} % — people replay the opening or the loop.',
                       'Keep the loop seam (LoopWhip into the exact frame 0).'))
-    return found, dict(start=start, b=b, b_rel=b_rel, slope=slope, end=end)
+    return found, dict(start=start, b=b, b_rel=b_rel, slope=slope, end=end, late=late_slope)
 
 
 def main():
@@ -160,8 +185,8 @@ def main():
         pts = [(0.0, pts[0][1])] + pts
     found, m = diagnose(a.stayed, pts, a.dur, a.answer_at, load_words(a.words))
     print(f'\nCheckpoint A  stayed to watch: {a.stayed:.0f} %   (strong ≥ {A_STRONG:.0f}, weak < {A_WEAK:.0f})')
-    print(f'Checkpoint B  at ~12 s: {m["b"]:.0f} % = {m["b_rel"]:.0f} % of the start   (holds ≥ {B_HOLD:.0f}, leaks < {B_LEAK:.0f}; provisional)')
-    print(f'Middle slope {m["slope"]:.2f} points/s · last 4 s {-m["end"]:+.0f} points · start {m["start"]:.0f} %\n')
+    print(f'Checkpoint B  at ~12 s: {m["b"]:.0f} % = {m["b_rel"]:.0f} % of those who stayed   (holds ≥ {B_HOLD:.0f}, leaks < {B_LEAK:.0f}; provisional)')
+    print(f'Middle slope {m["slope"]:.2f} points/s · last 40 % {m["late"]:.2f} points/s · last 4 s {-m["end"]:+.0f} points · start {m["start"]:.0f} %\n')
     for i, (label, detail, fix) in enumerate(found, 1):
         print(f'{i}. {label}\n   {detail}\n   FIX: {fix}\n')
     print('Rules: judge after ≥ 1,000 shown in feed, same 48 h checkpoint; change one thing per video; a rule changes only '

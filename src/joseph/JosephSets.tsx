@@ -158,7 +158,7 @@ const Post: React.FC<{pos: V3}> = ({pos}) => (
 );
 
 /** Nazareth beyond the walls: neighbours' flat roofs stepping down the hillside, the Galilean hills, olives */
-const Beyond: React.FC<{t: number; egypt?: boolean}> = ({t, egypt}) => (
+const Beyond: React.FC<{t: number; egypt?: boolean; lakeside?: boolean}> = ({t, egypt, lakeside}) => (
   <group>
     {[[-8, -9, 2.6, 4], [-3.5, -12, 2.2, 3.6], [1.8, -11, 2.4, 3.2], [6.5, -9.5, 2.8, 4.2], [10, -13, 2.2, 3.6], [-12, -14, 2.4, 3.8]].map(([x, z, h, w], i) => (
       <group key={i}>
@@ -173,7 +173,7 @@ const Beyond: React.FC<{t: number; egypt?: boolean}> = ({t, egypt}) => (
       <DatePalm pos={[-9.5, -0.3, -9.5]} s={1.0} seed={53} t={t} h={5.0} />
     </> : <>
       <CanopyTree pos={[-6.4, 0, -1.8]} s={1.15} seed={31} kind="olive" t={t} />
-      <CanopyTree pos={[6.0, 0, -4.8]} s={1.0} seed={32} kind="olive" t={t} />
+      {lakeside ? <DatePalm pos={[-8.6, 0, -6.2]} s={1.05} seed={52} t={t} h={6.0} lean={0.22} /> : <CanopyTree pos={[6.0, 0, -4.8]} s={1.0} seed={32} kind="olive" t={t} />}
       <CanopyTree pos={[8.4, -0.3, -10]} s={1.2} seed={33} kind="cypress" t={t} />
       <CanopyTree pos={[-10, -0.4, -9]} s={1.0} seed={34} kind="olive" t={t} />
     </>}
@@ -184,7 +184,7 @@ const Beyond: React.FC<{t: number; egypt?: boolean}> = ({t, egypt}) => (
   </group>
 );
 
-export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number; lit?: number; bench?: boolean; egypt?: boolean; seamless?: boolean}> = ({t, gate = 0, doorOpen = 1, lit = 0, bench = true, egypt, seamless}) => (
+export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number; lit?: number; bench?: boolean; egypt?: boolean; seamless?: boolean; /** opt-in (unforgivable): false = no donkey tether post */ post?: boolean; /** opt-in (unforgivable v2): the near olive behind the east wall becomes a date palm (lakeside Capernaum) */ lakeside?: boolean}> = ({t, gate = 0, doorOpen = 1, lit = 0, bench = true, egypt, seamless, post = true, lakeside}) => (
   <group>
     {/* packed-earth courtyard */}
     <InkBox pos={[0, -0.05, -1]} size={[30, 0.1, 30]} color="#9C8464" kind="painted" tex="mud" edge={1} />
@@ -197,8 +197,8 @@ export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number
     {/* a small stone ledge built out of the wall beside the sleeping place — the night lamp stands on it */}
     <InkBox pos={[YARD.mat[0] + 0.65, 0.56, YARD.backZ + 0.13]} size={[0.36, 0.07, 0.26]} color="#B8A88A" kind="painted" tex="stone" edge={3} />
     <InkBox pos={[YARD.mat[0] + 0.65, 0.27, YARD.backZ + 0.08]} size={[0.26, 0.52, 0.16]} color={WALL_D} kind="painted" tex="stone" edge={2} />
-    <Post pos={[YARD.donkey[0] - 0.95, 0, YARD.donkey[2] - 0.2]} />
-    <Beyond t={t} egypt={egypt} />
+    {post && <Post pos={[YARD.donkey[0] - 0.95, 0, YARD.donkey[2] - 0.2]} />}
+    <Beyond t={t} egypt={egypt} lakeside={lakeside} />
   </group>
 );
 

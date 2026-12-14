@@ -1,6 +1,7 @@
 // JOBS CHANNEL compositions — kept in their own file so the channel stays separate (registered once from src/Root.tsx).
 import React from 'react';
 import {Composition} from 'remotion';
+import {CoalThumb} from './coal_miner/CoalThumb';
 import {JOBS_MOTION_FRAMES, JobsMotionTest} from './tests/JobsMotionTest';
 import {JOBS_COMMANDS_FRAMES, JobsCommandsTest, JobsCommandSheet} from './tests/JobsCommandsTest';
 import {CoalRigTest} from './coal_miner/CoalRigTest';
@@ -18,6 +19,8 @@ export const JobsCompositions: React.FC = () => (
     <Composition id="JobsAnimals" component={JobsAnimals} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="JobsMotionTest" component={JobsMotionTest} durationInFrames={JOBS_MOTION_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="JobsCommandsTest" component={JobsCommandsTest} durationInFrames={JOBS_COMMANDS_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="CoalThumbA" component={CoalThumb as React.FC<any>} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'A'}} />
+    <Composition id="CoalThumbB" component={CoalThumb as React.FC<any>} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'B'}} />
     <Composition id="CoalRigTest" component={CoalRigTest} durationInFrames={90} fps={FPS} width={W} height={H} />
     <Composition id="CoalMinerVideo" component={CoalMinerVideo} durationInFrames={COAL_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="OddJobsAvatar" component={OddJobsAvatar} durationInFrames={1} fps={FPS} width={800} height={800} />

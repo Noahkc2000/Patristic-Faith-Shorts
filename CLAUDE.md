@@ -21,6 +21,24 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   60–75 %, second turn, payoff = short last line, nothing ending-shaped before it; the script is written AS a shot table; score
 #   it before recording with `python3 tools/qa_script.py <script.txt> --answer "…"` (≥ 85, no FAIL; it flags canon's early answer
 #   and prayer's false ending). Research: docs/research/SCRIPT_RETENTION_RESEARCH.md. Log a prediction, then learn from the curve.
+# ★★ VARIATION ENGINE + YOUTUBE RULES (owner 2026-12-14, Christian channel: "avoid repetitive content … variation on the hooks,
+#   camera angles, video structure, when certain hooks happen, how long … the initial attention grab" while engagement stays
+#   as high or higher): load `.claude/skills/variation-engine/` when planning every video (/engage step 4d) and before every
+#   upload. FIXED contracts (swipe-stop, no answer before ~8 s, clarity, honesty, hidden ending, brand voice/captions/look)
+#   never vary; 15 SHAPE dimensions rotate (opener, hook length snap/standard/held/double, 13 structures with their answer
+#   position, re-hook type + slot, camera grammar, edit rhythm, colour arc, through-line, viewer participation, payoff, loop,
+#   narration, series, length): `python3 tools/plan_variation.py --type <t> --suggest --dur <s>` → `--check` (no FAIL) →
+#   write to its TIMING MAP (hooks H0–H4) → `--add` to docs/variation_log.md. YouTube policy summary + PRE-UPLOAD CHECKLIST:
+#   references/YOUTUBE_RULES.md; comments/shares/saves/rewatches/subs: references/ENGAGEMENT_SIGNALS.md. Analysis of the two
+#   best videos: docs/assessment/2026-12-14_WINNERS_ANALYSIS.md; what to build/learn next: docs/research/TOP_TIER_ROADMAP.md.
+# ★★ SCHOLAR SCRIPT — ACCURATE, CLEAR, ONE OF A KIND, SPONSOR-GRADE (owner 2026-12-14, Christian channel): load
+#   `.claude/skills/scholar-script/` for every script (/engage step 5d). Truth > reverence > clarity > engagement. Research
+#   brief → COMMON_TRAPS pass → CLAIM LEDGER `docs/<video>/claims.md` (source tier 1 Scripture … 5 unsourced; confidence
+#   certain/strong/debated/tradition/inference/hypothetical; wording as strong as the evidence) checked by
+#   `python3 tools/qa_claims.py <script> <ledger> --sources` (= 100, no FAIL; `--sources` = the pinned-comment list) →
+#   FACT_ILLUSTRATION (layer labels so tradition never looks like Scripture, numbers with their basis, word cards) →
+#   SIGNATURE_VOICE "one of a kind" test → SPONSOR_READY (fit test, "Includes paid promotion" box, never in the hook or the
+#   last line). Worked examples: docs/forgive/claims.md, docs/joseph/claims.md.
 # ★★ VIDEO PIPELINE MAP + SKILL ROUTER (owner 2026-12-10: "make sure all things within all the skills are being used when
 #   needed in all my videos"): `docs/VIDEO_PIPELINE.md` = which skill / command / tool is used at which stage, per channel, with
 #   the EVIDENCE each stage leaves. The UserPromptSubmit hook `.claude/hooks/skill_router.py` reads every owner message, finds
@@ -824,6 +842,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-12] FORGIVE v8 (owner: v7 only 50 % stayed vs swiped, yet viewers watched ~36 of 48 s): frame 0 must show the FAMILIAR figure or object the hook question is about, in the picture that makes the question bite, readable on mute ("Couldn't God just forgive us?" → Jesus on the cross in bright late-morning light, eyes on you, framed wide enough that the crossbeam reads), never a stranger in a dim room; the 1-second change is an event in the world (the darkness rolling in), not just a zoom; no sun disc beside a holy head after a punch-in (`GolView skySun`) and no dust over a crucifixion sky (`noDust`); the frame-0 sound matches the new picture. Details: skill LESSONS.md (Forgive v8).
 * [2026-12-12] FORGIVE v9 (owner: "look it over again and highly analyze"): after the checks pass, watch a 1-fps sheet of the WHOLE video and full-size frames of every weak second. Found and fixed: tiny flat props with an ink hull read as black spectacles (coins, leaves, petals get no hull); a before/after must be the IDENTICAL frame so the one change reads; the predicted drop-off second gets a steady move from the shot's first frame; a tracking camera aims at the walker's own path so he never leaves the frame. Details: skill LESSONS.md (Forgive v9).
 * [2026-12-13] STICKMAN PAUSED, JOBS = SECOND CHANNEL (owner: "replace the stickman so it would be 2 channels"): the owner runs two channels, Christian + Jobs. Stickman skills/code/media stay in the repo unchanged (paused, not deleted); "the other channel" / "second channel" now route to the Jobs channel; Stickman rules only when the owner names Stickman.
+* [2026-12-14] UNFORGIVABLE v2 (owner: "named" barely audible, teachers must look like Pharisees "with extreme accuracy", "make the message … way clear", the troubled churchgoer smiled, the freed man should look set free, "i dont want the boxes as representations of hair ever"): (1) nothing but the voice under the hook sentence — ambience, music and whooshes start after it; (2) every character's hair uses the opt-in `hairReal: true` (src/characters/RealHair.tsx), never box hair; (3) Pharisees/scribes: head covering, tefillin, long tassels (Matt 23:5), long robes (Mark 12:38), scroll, tagged FROM JERUSALEM (Mark 3:22), serious not villainous; (4) name the sin on screen and show WHY (the cause pictured, then the plain verdict line); (5) troubled people never smile (`face.smile: 0`, `autoPose={false}`); (6) freed/healed people celebrate with both arms up, in frame; (7) no trunks behind heads. Details: skill LESSONS.md (Unforgivable v1 → v2).
 * [YYYY-MM-DD] [the rule]
 
 
