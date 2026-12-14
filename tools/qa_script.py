@@ -11,7 +11,7 @@ It estimates when every sentence lands (Marcus ≈ 157 words/min overall, pauses
   S7 causal chain ("and then" chains)  S8 the 4–20 s danger zone holds only pictures   S9 hook not answered before ~8 s
   S10 a re-hook turn near 35–60 %   S11 a second turn near 62–90 %   S12 nothing ending-shaped before the last line
   S13 payoff = a short last line, no wrap-up words   S14 loop seam (last line echoes line 1)   S15 refrain (pattern the
-  viewer can predict)   S16 names per 10 s (few voices)
+  viewer can predict)   S16 names per 10 s (few voices)   S17 citations stacked after 55 %
 Prints a per-sentence timeline, every finding, and a score /100 (target ≥ 85, no FAIL). Exit 1 on FAIL.
 A heuristic — it can't judge truth, reverence or taste. It catches the structural mistakes that cost viewers."""
 import argparse, json, re, sys
@@ -180,6 +180,14 @@ if ref: add('PASS', 'S15', f'refrain the viewer can predict: "{max(ref, key=len)
 names = Counter(w for r in rows for w in caps(r['s']))
 per10 = len(names) / max(total / 10, 1)
 if per10 > 3: add('WARN', 'S16', f'{len(names)} different names in {total:.0f} s ({per10:.1f} per 10 s) — fewer voices, tag each on screen')
+
+# S17 late citations (2026-12-14, Forgive v10: four authorities in the last 18 s → −0.95 points/s; Joseph's last 40 % = new
+# events → almost flat). Late lines should be events or turns; extra witnesses go in the pinned comment.
+CITE = r"\b(?:[a-z]+)\s+(?:says|said|writes|wrote|tells us|taught|explains)\b"
+late_cites = [i for i, r in enumerate(rows) for _ in re.findall(CITE, r['s'].lower()) if r['t0'] >= 0.55 * total]
+if len(late_cites) >= 2:
+    add('WARN', 'S17', f'{len(late_cites)} citations after 55 % (' + ', '.join(f'#{i+1}' for i in sorted(set(late_cites))) +
+        ') — late lines should be new events or turns; keep one witness per point, the rest go in the pinned comment')
 
 # ---- report -----------------------------------------------------------------------------------------------------------
 pen = sum(12 for f in findings if f[0] == 'FAIL') + sum(4 for f in findings if f[0] == 'WARN')

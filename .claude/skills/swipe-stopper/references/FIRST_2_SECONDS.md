@@ -106,6 +106,11 @@ This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where 
 | The first cut going WIDER / emptier than the hook | Forgive v5 | cut CLOSER or into the viewer's place (a real OTS with the shoulder in frame) |
 | Frame 0 on a decaying punch (a pull-OUT) | Forgive v5 | push IN from frame 0 |
 
+- **Leaving the hook's subject at the first cut** (watch rule, 2026-12-14). Forgive v10: frame 0 = Jesus on the cross,
+  2 s later a stranger in a room who owes you money → −16 points between 4 and 6 s (Joseph, which stays on Joseph: −9).
+  The first cut must widen the SAME subject (the cross + the debt tablet together), or show the new person inside the
+  hook's picture first. `diagnose_retention.py` now reports this as EARLY BUMP.
+
 ## 7. How each opener family meets this (keep the families, upgrade the execution)
 - **cold-open:** frame 0 = the action at its most readable instant, close (the sword AT the ear, not a group shot).
 - **shocking-claim / myth-smash / wrong-answer:** the claim IS the headline; the face reacting to it (or the object it is

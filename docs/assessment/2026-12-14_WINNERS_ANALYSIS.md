@@ -3,8 +3,9 @@
 Part 1 of 4 of the owner's request ("look and see why these did well … my best performing shorts yet").
 Method: both videos watched second by second (1-fps sheets of the delivered renders), both scripts and shot tables
 re-read, and both compared with the seven weaker Christian Shorts (canon, prayer, war, fig tree, trinity, moment, manger).
-Only one hard number exists for these two: **Forgive v7 = 50 % stayed, ~36 of 48 s watched (≈ 75 % of the video)**.
-Joseph has no logged numbers yet. Every "why" below is a reading of the videos, to be confirmed against the owner's
+Only one hard number existed when this was written: **Forgive v7 = 50 % stayed, ~36 of 48 s watched (≈ 75 %)**.
+**UPDATE 2026-12-14: the real numbers for both arrived — see §6 (Joseph 70.3 % stayed, Forgive v10 59.1 %).**
+Joseph had no logged numbers yet. Every "why" below is a reading of the videos, to be confirmed against the owner's
 Studio numbers (list at the end) — a rule changes only after 3 videos agree (FIRST_2_SECONDS_RESEARCH G6).
 
 ## 0. The short answer
@@ -108,3 +109,78 @@ For Joseph, Forgive v10, and as many older Shorts as possible, from YouTube Stud
 - Traffic source split (Shorts feed vs search vs channel page) — tells us whether thumbnails and titles matter for these.
 Then run `python3 tools/diagnose_retention.py --stayed <%> --dur <s> --curve "…"` per video and log it in
 `docs/opener_log.md` + `docs/engagement_log.md`.
+
+## 6. The real numbers arrived (2026-12-14) — what they confirm and what they correct
+Source: the owner's two Studio screen recordings (Joseph at 3.5 days, Forgive at ~2 days). The curves were read off the
+graph pixel by pixel, 1 point per second: `docs/joseph/retention_curve_2026-12-14.csv`,
+`docs/forgive/retention_curve_2026-12-14.csv`. The live Forgive upload is **v10** (Jesus on the cross on frame 0 + Marcus).
+
+| | Joseph (42 s) | Forgive v10 (49 s) |
+|---|---|---|
+| Views | 24.7K ("22.9K more than usual") | 17.6K |
+| **Stayed to watch** | **70.3 %** | **59.1 %** (v7 was 50 %) |
+| Average view duration | 0:36 = 87.5 % | 0:38 ≈ 77 % |
+| Engaged views / unique viewers | 12.2K / 10.8K | 8.4K / 7.2K |
+| Curve: start → 12 s → end | 167 % → 95 % → 69 % | 145 % → 89 % → 52 % |
+| Last 40 % of the video | −0.43 points/s (almost flat) | −0.95 points/s, −5 in the last 4 s |
+| Likes (per view) | 733 (3.0 %) | 853 (4.9 %), the channel's most liked Short |
+| Shares (per view) | 10 (0.04 %) | 28 (0.16 %) |
+| Comments / subscribers gained | 26 / +24 | 18 / +30 |
+| Ages 18–24 · 25–34 · 35–44 | 18 · 41 · 15 % | 14 · 40 · 20 % |
+| Traffic | Shorts feed 95 %, search 389 views | Shorts feed 95 %, search 335 views |
+
+`diagnose_retention.py` verdicts: **Joseph = WORKING opening + loop**, nothing to fix. **Forgive = HOOK is still the
+constraint** (59 %), plus an EARLY BUMP, a MID-CLIP knee and a SLOW BLEED (below).
+
+### What the numbers CONFIRM
+1. **Joseph's refrain + the promised "one word" carry the end.** After 25 s almost nobody leaves (77 % → 69 % over 17 s).
+   The dip predicted at the Luke line (~31 s) never came. §1 rows 2, 5 and 6 hold.
+2. **The loop works on both.** The curves start at 167 % and 145 %, and views are ~2.3× unique viewers: people replay.
+   Keep the whip back into frame 0.
+3. **Fixing Forgive's frame 0 helped.** A familiar figure (Jesus on the cross) took "stayed" from 50 % to 59 %. The voice
+   changed at the same time, so this is not a clean test, but the direction matches FIRST_2_SECONDS.
+4. **Adults are the audience.** 25–44 = 56–60 %; 18–24 only 14–18 %. The calm, serious tone is right — don't chase teen pacing.
+5. **Almost everything comes from the Shorts feed (95 %).** Frame 0 matters far more than the title or thumbnail.
+   Search still brings a few hundred views each, so question titles people would actually type are worth keeping.
+
+### What the numbers CORRECT (Part 1 was wrong or incomplete here)
+1. **Forgive's weak spot is not only frame 0, it is the first CUT.** Between 4 and 6 s the curve falls 16 points
+   (Joseph: 9). Frame 0 = Jesus on the cross under "Couldn't God just forgive us?". At 2 s it cuts to a stranger in a room
+   who owes you money. The hook's subject disappears, and the viewer has to start again with a new person. In Joseph's
+   first 10 s every shot is Joseph or his own story. Part 1 praised "Try it yourself" as participation — participation is
+   good, but here it switched the SUBJECT. → **Keep the hook's subject on screen through the first cut** (the "widen" beat
+   H1 should widen the same subject: here, the cross + the debt tablet together, then the room).
+2. **The "one story-world" in Forgive is felt as TWO stories.** Knee at 16–20 s: "Jesus told this story. A servant owes
+   a king ten thousand talents, a mountain of silver, sixty million days…". The point had already landed at 15 s ("onto
+   you"), and the video then restarts with new characters and three numbers in a row. → **Never restart the story after
+   its point has landed**; the bigger version must be the NEXT step (the same tablet growing into the king's mountain),
+   not a new setup.
+3. **The last 40 % bleeds because it explains instead of turning.** There are four citations in 18 s (Paul, Jesus, Hebrews,
+   the Colossians card) and the abstract nouns wage, ransom and power. The answer was already felt at 27 s ("takes the
+   whole loss himself", 55 %). After that, nothing new happens, only support. Joseph's last 40 % is new EVENTS (Jesus goes
+   missing, Mary speaks, one word). → **Late lines must be new events or turns. At most one authority per point; the
+   others go in the pinned comment.**
+4. **Two different kinds of "best".** Joseph wins distribution: it holds people, so YouTube showed it more. Forgive wins
+   response: per view it got 1.6× the likes, 4× the shares and 1.7× the subscribers. Higher stakes (sin, death, the
+   cross) move people more; a fun hidden detail holds them better. **The target is Joseph's structure carrying Forgive's
+   stakes.**
+5. **The diagnosis tool was wrong about Joseph.** It divided by the replay-inflated start (167 %), so it called Joseph's
+   opening "coherence" trouble, and it called the smooth early fall a cliff. Fixed 2026-12-14: the baseline is 100 %
+   when the curve starts above 100, a cliff must be steeper than the seconds before it, "slow bleed" is judged on the last
+   40 %, a late answer is only flagged when people leave before it, and a new EARLY BUMP check (3–10 s) was added.
+
+### What changes now (the one-change rule still applies)
+These are **watch rules** (seen in 1 video each). They are added to the checklists as warnings. They become hard rules
+once 3 videos agree.
+- **Same subject through the first cut** (Forgive −16 at 4–6 s).
+- **No story restart after the point lands** (Forgive knee at 16–20 s).
+- **The last 40 % = new events or turns, at most one citation per point** (Forgive bleed vs Joseph flat).
+- **A predicted refrain + a promised final reveal** = the strongest end hold so far (Joseph).
+
+**Next video's single test variable:** the first cut keeps the hook's subject (everything else as planned). Log the result.
+
+### Still missing (please send when you can)
+- **Moment** ("What happens the moment you die?"): 4.3K views but 524 likes = **12 % likes per view**, the highest on the
+  channel. Its "Stayed to watch %" and graph would show whether its hook (not its content) held it back.
+- The older Shorts (Canon, Prayer, War, Trinity, Fig tree, Manger): stayed % and the graph — 5+ measured videos let the
+  tool use the channel's own averages instead of guesses.

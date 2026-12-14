@@ -82,6 +82,14 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 | Canon | 64.0 | steep loss 4–8 s after "He didn't." at 3.9 s | never answer the hook before ~8 s (qa_script S9) |
 | Prayer | 63.3 | −23 points after "It didn't." at 47.5 s, before the payoff | nothing ending-shaped before the payoff (S12) |
 | War | 64.5 | middle held (65–81 % viewed) | first-second swipes are the main loss → swipe-stopper |
+| Joseph | 70.3 | 167 % start (replays), 95 % at 12 s, last 40 % almost flat (−0.43 points/s), end 69 %; the predicted dip at the Luke line never came | a refrain the viewer predicts + a late promised reveal ("one word") holds the end; a late answer is fine when small pieces are paid all the way (watch rule, 1 video) |
+| Forgive (v10) | 59.1 | −16 at 4–6 s when the first cut left Jesus for a stranger; knee 16–20 s when a second parable restarted with a number dump; −0.95 points/s over the last 40 % (four citations in 18 s); −5 in the last 4 s | keep the hook's SUBJECT on screen through the first cut; never restart the story after its point has landed; late lines must be new events or turns, not citations (watch rules, 1 video) |
+
+**Watch rules from the 2026-12-14 numbers** (1 video each → warnings, hard rules once 3 videos agree):
+- Keep the hook's subject on screen through the first cut (Forgive −16 at 4–6 s).
+- Never restart the story after its point has landed; the bigger version is the next step of the SAME story (Forgive knee 16–20 s).
+- After ~55 %, lines are new events or turns; at most one witness per point, the rest in the pinned comment (`qa_script.py` S17).
+- A refrain the viewer predicts + a promised final reveal held Joseph's last 40 % almost flat (−0.43 points/s).
 
 ## 7. Worked example — Joseph (2026-12-10, qa_script 100/100)
 Angle: everyone knows Joseph from Christmas; nobody notices he never speaks. Last line first: "The name he gave the boy... Jesus."
