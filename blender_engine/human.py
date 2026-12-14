@@ -1149,7 +1149,7 @@ class Human:
             _bone_parent(bun, self.arm, "head")
             if self.hair_strands is not None:      # the bun / tail itself is wrapped hair, not a smooth ball
                 rad_b = 0.042 if cfg.get("bun") else 0.03
-                bs = self._coil_strands(np.array(bun.location), rad_b, np.array([cx, cy, cz]), color, cfg_full,
+                bs = self._coil_strands(np.array(bun.matrix_world.translation), rad_b, np.array([cx, cy, cz]), color, cfg_full,
                                         tail=bool(cfg.get("tail")), tilt=math.radians(-15))
                 _bone_parent(bs, self.arm, "head")
                 self.bun_strands = bs
@@ -1288,6 +1288,7 @@ class Human:
         L0 = cfg.get("strand_len", 0.05)
         lift = cfg.get("strand_lift", 0.0016)
         out = np.zeros((n, segs + 1, 3))
+        endk = np.full(n, segs)                 # last real point of each strand (the rest repeat it)
         if hang:
             z_end_base = ear_z - cfg["drop"]
             r_at = self._radial_profile(cx, cy, z_end_base - 0.12, ear_z + 0.03)
@@ -1307,6 +1308,8 @@ class Human:
                 if not free:
                     hit = tree.find_nearest(Vector(q))
                     if hit[0] is None:
+                        out[i, k:] = out[i, k - 1]
+                        endk[i] = k - 1
                         break
                     qs, nn = np.array(hit[0]), np.array(hit[1])
                     if np.linalg.norm(q - qs) > 0.0045:          # walked off the edge of the shell
@@ -1316,6 +1319,7 @@ class Human:
                                                                      # (never in front of the face: strays crossed it)
                         else:
                             out[i, k:] = out[i, k - 1]               # short hair simply ends at the hairline
+                            endk[i] = k - 1
                             break
                     if not free:
                         nrm = nn
@@ -1338,6 +1342,7 @@ class Human:
                         q[1] = cy + (q[1] - cy) * rb / max(rr, 1e-6)
                     if q[2] < z_end[i]:
                         out[i, k:] = q
+                        endk[i] = k
                         break
                 out[i, k] = q
                 p = q
@@ -1346,7 +1351,16 @@ class Human:
         gi = rng.choice(n, size=m, replace=False)
         _, owner = cKDTree(roots[gi]).query(roots)
         t = (np.arange(segs + 1) / segs) ** 1.3 * cfg.get("clump", 0.55)
-        out = out + (out[gi[owner]] - out) * t[None, :, None]
+        # a strand bends toward its guide only by a little and only along its OWN length: a short strand that ended
+        # at the temple was pulled down the guide's hanging path and drew wisps across the cheek (2026-12-14)
+        delta = (out[gi[owner]] - out) * t[None, :, None]
+        dn = np.linalg.norm(delta, axis=2, keepdims=True)
+        delta *= np.minimum(1.0, cfg.get("clump_max", 0.008) / (dn + 1e-9))
+        out = out + delta
+        ks = np.arange(segs + 1)[None, :]
+        past = ks > endk[:, None]
+        last = out[np.arange(n), endk]
+        out = np.where(past[:, :, None], last[:, None, :], out)
         # keep every point above the shell after clumping
         for i in range(n):
             for k in range(1, segs + 1):
@@ -1414,11 +1428,19 @@ class Human:
             c = _mix_hex(c, "#9C8B7A", 0.22)
         hb.inputs["Color"].default_value = hex_lin(c)
         # satin, not wet-look: the coat and low roughness made a hard white streak under the rim light (2026-12-14)
-        for k, val in (("Roughness", 0.36), ("Radial Roughness", 0.45), ("Coat", 0.0), ("Random Color", 0.12),
-                       ("Random Roughness", 0.15), ("IOR", 1.55)):
+        for k, val in (("Roughness", 0.4), ("Radial Roughness", 0.5), ("Coat", 0.0), ("Random Color", 0.12),
+                       ("Random Roughness", 0.15), ("IOR", 1.45)):
             if k in hb.inputs:
                 hb.inputs[k].default_value = val
-        nt.links.new(hb.outputs[0], out.inputs["Surface"])
+        # a share of plain diffuse in the hair's own colour: the hair BSDF's white grazing highlight under the rim
+        # light read as a GREY streak on black hair (bun woman, 2026-12-14)
+        df = nt.nodes.new("ShaderNodeBsdfDiffuse")
+        df.inputs["Color"].default_value = hex_lin(c)
+        mx = nt.nodes.new("ShaderNodeMixShader")
+        mx.inputs["Fac"].default_value = 0.35 if lum < 0.35 else 0.2
+        nt.links.new(hb.outputs[0], mx.inputs[1])
+        nt.links.new(df.outputs[0], mx.inputs[2])
+        nt.links.new(mx.outputs[0], out.inputs["Surface"])
         return m
 
     def _hair_mat(self, color, cfg):

@@ -18,7 +18,7 @@ from .core import hex_lin
 # ---------------------------------------------------------------------------------------------------- the palette (sRGB)
 PAL = {
     # people
-    "skin_light": "#F1C7A8", "skin_tan": "#D9A07A", "skin_medium": "#B97A55", "skin_deep": "#7A4B32",
+    "skin_light": "#E8B996", "skin_tan": "#D9A07A", "skin_medium": "#B97A55", "skin_deep": "#7A4B32",
     # tissue (clean colour coding, never realistic blood)
     "muscle": "#E05A4F", "muscle_dark": "#B8413A", "tendon": "#F3E4D2", "bone": "#EFE6D2", "marrow": "#F2A65A",
     "fat": "#F5CF6A", "cartilage": "#CFE3EA", "nerve": "#F7D94C", "artery": "#E03A48", "vein": "#4A78C2",
