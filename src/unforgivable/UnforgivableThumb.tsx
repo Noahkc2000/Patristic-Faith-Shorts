@@ -2,7 +2,7 @@ import React from 'react';
 import {ThumbFrame, ThumbText, ThumbVignette} from '../components/ThumbKit';
 import {CharacterRig} from '../engine/CharacterRig';
 import {CharacterStyleContext} from '../characters/Person';
-import {CHRIST, SCRIBE_L} from './UnforgivableScenes';
+import {CHRIST, LEAD} from './UnforgivableScenes';
 
 /* Unforgivable thumbnail (THUMBNAILS.md standard, 2026-12-14). Title "Most Christians Don't Know What the Unforgivable Sin Is"
    → the thumbnail ADDS the viewer's own fear as an honest 2-word question: "UNFORGIVABLE / YOU?" (the video answers it:
@@ -40,7 +40,7 @@ export const UnforgivableThumb: React.FC = () => (
     <rect x={672} y={830} width={440} height={40} fill="#3A4250" stroke={INK} strokeWidth={6} />
     {/* the scribe in the gate's cold shadow, pointing at Jesus (smaller = further back) */}
     <CharacterStyleContext.Provider value={STYLE}>
-      <CharacterRig look={SCRIBE_L} x={975} y={1930} scale={1.05} t={1.1} seed={41} shadow={false} flip
+      <CharacterRig look={LEAD} x={975} y={1930} scale={1.05} t={1.1} seed={41} shadow={false} flip
         acting={[[-1, 'stern', 0.85]]} pose="pointing" turn={-0.4} turnMode="threeQuarter" aim={[-0.6, 0.02]} viseme="X"
         light={{color: '#8FB4E0', angle: -40, strength: 0.7}} formLight bounce="#2A3444" />
     </CharacterStyleContext.Provider>

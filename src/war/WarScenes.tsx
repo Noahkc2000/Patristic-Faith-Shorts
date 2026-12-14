@@ -60,7 +60,7 @@ const SwordHeld: React.FC<{a: number; blur?: number}> = ({a, blur = 0}) => (
   </g>
 );
 /** A pitch torch on a staff, held at the hand (staff goes down, the flame up). */
-const TorchHeld: React.FC<{t: number; seed?: number}> = ({t, seed = 0}) => (
+export const TorchHeld: React.FC<{t: number; seed?: number}> = ({t, seed = 0}) => (
   <g>
     <path d="M 0 120 L 0 -150" stroke={INK} strokeWidth={22} strokeLinecap="round" />
     <path d="M 0 120 L 0 -150" stroke="#6A4A2A" strokeWidth={12} strokeLinecap="round" />
@@ -73,7 +73,7 @@ const TorchHeld: React.FC<{t: number; seed?: number}> = ({t, seed = 0}) => (
     the grip's fingers sit ~28 units past the hand point, so the shaft is offset there; its foot rests on the ground (rig y 0). */
 const STAFF_HAND: P2 = [200, -300];
 /** torch held out at the side: the upper arm hangs straight down, the forearm goes out to the torch (solver-checked) */
-const TORCH_HAND: P2 = [-178, -280];
+export const TORCH_HAND: P2 = [-178, -280];
 const StaffHeld: React.FC<{dx?: number; foot?: number}> = ({dx = 28, foot = 300}) => (
   <g transform={`translate(${dx} 3)`}>
     <path d={`M -6 -300 Q 0 0 4 ${foot}`} stroke={INK} strokeWidth={24} strokeLinecap="round" fill="none" />

@@ -8,6 +8,7 @@
    Units: metres, floor y = 0. Stacked details ≥ 2 cm apart (no z-fighting). */
 import React from 'react';
 import {InkBox, V3} from '../engine/Stylized3DEnvironment';
+import {FarRange} from '../engine/NatureKit';
 import {LampGlow} from '../props/Period1st';
 import {INK} from '../joseph/JosephScenes';
 
@@ -72,7 +73,7 @@ export const TodayChurch: React.FC<{skipRows?: number[]}> = ({skipRows = []}) =>
 };
 
 /** the charcoal fire (John 18:18), 2D at a projected spot. `x,y` = fire centre on the ground, `pxm` = pixels per metre */
-export const CharcoalFire: React.FC<{x: number; y: number; pxm: number; t: number}> = ({x, y, pxm, t}) => {
+export const CharcoalFire: React.FC<{x: number; y: number; pxm: number; t: number; fish?: boolean}> = ({x, y, pxm, t, fish}) => {
   const s = pxm;
   const f = (k: number) => 1 + 0.12 * Math.sin(t * 11 + k * 2.1) + 0.07 * Math.sin(t * 23 + k);
   return (
@@ -96,6 +97,15 @@ export const CharcoalFire: React.FC<{x: number; y: number; pxm: number; t: numbe
         return <path key={i} d={`M ${bx - 0.06 * s} ${y} Q ${bx - 0.03 * s} ${y - h * 0.6} ${bx + Math.sin(t * 7 + i) * 0.03 * s} ${y - h} Q ${bx + 0.04 * s} ${y - h * 0.5} ${bx + 0.06 * s} ${y} Z`}
           fill={i % 2 ? '#FFB04A' : '#FFD880'} opacity={0.9} />;
       })}
+      {/* John 21:9: "a charcoal fire in place, with fish laid out on it, and bread" — two small fish across the coals, a flat loaf */}
+      {fish && [[-0.1, -0.02, -8], [0.1, 0.01, 6]].map(([dx, dy, a], i) => (
+        <g key={`f${i}`} transform={`translate(${x + dx * s} ${y + dy * s - 0.03 * s}) rotate(${a})`}>
+          <path d={`M ${-0.13 * s} 0 Q 0 ${-0.05 * s} ${0.1 * s} 0 Q 0 ${0.045 * s} ${-0.13 * s} 0 Z`} fill="#8A7458" stroke={INK} strokeWidth={Math.max(1.2, 0.01 * s)} />
+          <path d={`M ${0.1 * s} 0 L ${0.16 * s} ${-0.04 * s} L ${0.16 * s} ${0.04 * s} Z`} fill="#6E5A42" stroke={INK} strokeWidth={Math.max(1.2, 0.01 * s)} strokeLinejoin="round" />
+          <circle cx={-0.09 * s} cy={-0.008 * s} r={0.008 * s} fill={INK} />
+        </g>
+      ))}
+      {fish && <ellipse cx={x + 0.42 * s} cy={y + 0.05 * s} rx={0.1 * s} ry={0.04 * s} fill="#C99A5A" stroke={INK} strokeWidth={Math.max(1.2, 0.01 * s)} />}
       {/* a few rising sparks */}
       {Array.from({length: 5}).map((_, i) => {
         const u = ((t * 0.7 + i * 0.21) % 1);
@@ -104,5 +114,32 @@ export const CharcoalFire: React.FC<{x: number; y: number; pxm: number; t: numbe
     </g>
   );
 };
+
+/** the shore of the Sea of Galilee at dawn (John 21:4–9): a dark basalt-pebble beach, the still lake, the long flat Golan
+    heights on the far side, a fishing boat pulled up on the stones with its net. People stand on the beach (z ≥ −0.5). */
+export const GalileeShore: React.FC = () => (
+  <group>
+    <InkBox pos={[0, -0.05, -1]} size={[30, 0.1, 9]} color="#7A7064" kind="painted" tex="rock" edge={1} />
+    {/* wet dark strip at the waterline */}
+    <InkBox pos={[0, -0.04, -5.3]} size={[30, 0.1, 0.6]} color="#4E4740" kind="matte" edge={1} />
+    {/* the lake */}
+    <mesh position={[0, -0.03, -30]} rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[200, 50]} />
+      <meshStandardMaterial color="#7C98A8" roughness={0.35} metalness={0} />
+    </mesh>
+    <FarRange z={-48} base={-1} amp={5} seed={62} color="#7A7A6A" haze="#E8C8A8" hazeK={0.55} flatTop />
+    {/* basalt stones on the beach */}
+    {[[-2.6, -1.4, 0.22], [2.9, -2.1, 0.3], [-1.2, -3.4, 0.18], [3.8, -0.4, 0.2], [-3.6, -2.8, 0.26], [1.6, -4.4, 0.16]].map(([x, z, r], i) => (
+      <InkBox key={i} pos={[x, r * 0.4, z]} size={[r * 2.2, r * 0.9, r * 1.6]} color={i % 2 ? '#4E4A46' : '#5E5852'} kind="painted" tex="rock" edge={3} />
+    ))}
+    {/* a fishing boat pulled up on the beach, bow toward the land (hull planks, ribs; the net heaped over the side) */}
+    <group position={[-3.4, 0, -4.2]} rotation={[0, 0.5, 0]}>
+      <InkBox pos={[0, 0.32, 0]} size={[1.5, 0.5, 4.4]} color="#6A4A30" kind="painted" tex="wood" edge={4} />
+      <InkBox pos={[0, 0.6, 0]} size={[1.24, 0.08, 4.0]} color="#4A3020" kind="painted" tex="wood" edge={3} />
+      <InkBox pos={[0, 0.58, 2.35]} size={[0.5, 0.5, 0.4]} color="#6A4A30" kind="painted" tex="wood" edge={3} />
+      <InkBox pos={[0.82, 0.42, -0.6]} size={[0.16, 0.5, 1.4]} color="#8A8070" kind="matte" edge={2} />
+    </group>
+  </group>
+);
 
 export type {V3};

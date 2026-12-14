@@ -1,4 +1,5 @@
 import React, {useId} from 'react';
+import {RealShortFront, RealBobFront, RealBobBehind, RealNazareneFront, RealNazEvenLock} from './RealHair';
 import {C} from '../theme';
 import {plantedStride} from '../engine/PhysicsEngine';
 
@@ -38,6 +39,7 @@ export type Look = {
   sleeveColor?: string;
   hair?: string;
   hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long' | 'nazarene';
+  hairReal?: boolean; // opt-in (owner 2026-12-14): clumped, tapered-lock hair with strands instead of helmet/box shapes (src/characters/RealHair.tsx)
   hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
@@ -1003,6 +1005,7 @@ export const Person: React.FC<PersonProps> = ({
       return <path d={d} fill={look.headShade ?? mixHex(hc, '#000000', 0.2)} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />;
     }
     if (look.hairStyle === 'nazarene') return <NazareneBack hc={look.hair ?? '#3a2a1e'} />;
+    if (look.hairStyle === 'bob' && look.hairReal) return <RealBobBehind hc={look.hair ?? '#1a1410'} ink={INK} out={OUT} />;
     if (look.hairStyle === 'bob') {
       return <path d="M -136 -560 Q -140 -470 -120 -430 L 120 -430 Q 140 -470 136 -560 Z" fill={look.hair ?? '#1a1410'} stroke={INK} strokeWidth={OUT} />;
     }
@@ -1388,6 +1391,11 @@ export const Person: React.FC<PersonProps> = ({
 
   const hairFront = () => {
     const hc = look.hair ?? '#2b1d14';
+    if (look.hairReal) {
+      if (look.hairStyle === 'short') return <RealShortFront hc={hc} ink={INK} out={OUT} />;
+      if (look.hairStyle === 'bob') return <RealBobFront hc={hc} ink={INK} out={OUT} />;
+      if (look.hairStyle === 'nazarene') return <RealNazareneFront hc={hc} ink={INK} />;
+    }
     switch (look.hairStyle) {
       case 'baldSides':
         return (
@@ -1711,7 +1719,7 @@ export const Person: React.FC<PersonProps> = ({
     if (look.hairStyle !== 'nazarene' || back) return null;
     const v = look.hairVariant ?? 'icon';
     const sides = v === 'both' || v === 'even' ? [-1, 1] : v === 'icon' ? [1] : [];
-    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})`}><NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} /></g>);
+    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})`}>{look.hairReal && v === 'even' ? <RealNazEvenLock hc={look.hair ?? '#3a2a1e'} sd={sd} ink={INK} /> : <NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} />}</g>);
   };
   const breathScale = 1 + breath * 0.008 * (life?.breathDepth ?? 1);
   // TRUE 3/4 head (opt-in turnMode 'threeQuarter')

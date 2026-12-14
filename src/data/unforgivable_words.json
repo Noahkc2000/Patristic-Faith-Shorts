@@ -6,7 +6,7 @@
  },
  {
   "word": "named",
-  "start": 0.58,
+  "start": 0.56,
   "end": 0.82
  },
  {
@@ -17,621 +17,631 @@
  {
   "word": "sin",
   "start": 1.32,
-  "end": 1.6
+  "end": 1.66
  },
  {
   "word": "God",
-  "start": 1.78,
-  "end": 2.02
+  "start": 1.72,
+  "end": 1.96
  },
  {
   "word": "will",
-  "start": 2.1,
-  "end": 2.26
+  "start": 2.0,
+  "end": 2.16
  },
  {
   "word": "never",
-  "start": 2.46,
-  "end": 2.72
+  "start": 2.32,
+  "end": 2.62
  },
  {
   "word": "forgive.",
-  "start": 2.82,
-  "end": 3.3
+  "start": 2.68,
+  "end": 3.14
  },
  {
   "word": "Many",
-  "start": 3.68,
-  "end": 3.88
+  "start": 3.42,
+  "end": 3.619
  },
  {
   "word": "Christians",
-  "start": 3.94,
-  "end": 4.42
- },
- {
-  "word": "quietly",
-  "start": 4.58,
-  "end": 5.12
+  "start": 3.68,
+  "end": 4.2
  },
  {
   "word": "fear",
-  "start": 5.24,
-  "end": 5.52
+  "start": 4.34,
+  "end": 4.54
  },
  {
   "word": "they've",
-  "start": 5.7,
-  "end": 5.9
+  "start": 4.6,
+  "end": 4.78
  },
  {
   "word": "done",
-  "start": 5.96,
-  "end": 6.12
+  "start": 4.84,
+  "end": 5.0
  },
  {
   "word": "it.",
-  "start": 6.16,
-  "end": 6.32
+  "start": 5.06,
+  "end": 5.2
  },
  {
   "word": "One",
-  "start": 6.7,
-  "end": 6.82
+  "start": 5.48,
+  "end": 5.62
  },
  {
   "word": "curse?",
-  "start": 6.94,
-  "end": 7.32
+  "start": 5.7,
+  "end": 6.08
  },
  {
   "word": "One",
-  "start": 7.7,
-  "end": 7.84
+  "start": 6.36,
+  "end": 6.5
  },
  {
   "word": "lie?",
-  "start": 7.92,
-  "end": 8.24
+  "start": 6.6,
+  "end": 6.92
  },
  {
-  "word": "One",
-  "start": 8.62,
-  "end": 8.76
- },
- {
-  "word": "dark",
-  "start": 8.92,
-  "end": 9.16
- },
- {
-  "word": "thought",
-  "start": 9.22,
-  "end": 9.44
- },
- {
-  "word": "in",
-  "start": 9.48,
-  "end": 9.58
- },
- {
-  "word": "church?",
-  "start": 9.66,
-  "end": 10.0
- },
- {
-  "word": "Right",
-  "start": 10.38,
-  "end": 10.52
- },
- {
-  "word": "before",
-  "start": 10.58,
-  "end": 10.86
- },
- {
-  "word": "he",
-  "start": 10.92,
-  "end": 11.04
- },
- {
-  "word": "said",
-  "start": 11.12,
-  "end": 11.3
- },
- {
-  "word": "it,",
-  "start": 11.34,
-  "end": 11.46
- },
- {
-  "word": "a",
-  "start": 11.84,
-  "end": 11.9
+  "word": "A",
+  "start": 7.2,
+  "end": 7.26
  },
  {
   "word": "man",
-  "start": 11.98,
-  "end": 12.26
+  "start": 7.34,
+  "end": 7.62
  },
  {
   "word": "is",
-  "start": 12.3,
-  "end": 12.42
+  "start": 7.7,
+  "end": 7.82
  },
  {
   "word": "brought",
-  "start": 12.48,
-  "end": 12.66
+  "start": 7.88,
+  "end": 8.08
  },
  {
   "word": "to",
-  "start": 12.74,
-  "end": 12.82
+  "start": 8.14,
+  "end": 8.22
  },
  {
-  "word": "him,",
-  "start": 12.86,
-  "end": 13.04
+  "word": "Jesus,",
+  "start": 8.3,
+  "end": 8.74
  },
  {
   "word": "demon-possessed,",
-  "start": 13.42,
-  "end": 14.26
+  "start": 9.02,
+  "end": 9.82
  },
  {
   "word": "blind,",
-  "start": 14.64,
-  "end": 15.12
+  "start": 10.18,
+  "end": 10.6
  },
  {
   "word": "mute.",
-  "start": 15.5,
-  "end": 15.84
+  "start": 10.88,
+  "end": 11.18
  },
  {
   "word": "Jesus",
-  "start": 16.22,
-  "end": 16.62
+  "start": 11.46,
+  "end": 11.82
  },
  {
   "word": "heals",
-  "start": 16.72,
-  "end": 17.0
+  "start": 11.9,
+  "end": 12.18
  },
  {
   "word": "him.",
-  "start": 17.04,
-  "end": 17.26
+  "start": 12.22,
+  "end": 12.42
  },
  {
   "word": "He",
-  "start": 17.64,
-  "end": 17.76
+  "start": 12.7,
+  "end": 12.82
  },
  {
   "word": "sees,",
-  "start": 17.88,
-  "end": 18.28
+  "start": 12.92,
+  "end": 13.34
  },
  {
   "word": "he",
-  "start": 18.58,
-  "end": 18.7
+  "start": 13.699,
+  "end": 13.82
  },
  {
   "word": "speaks.",
-  "start": 18.84,
-  "end": 19.28
+  "start": 13.96,
+  "end": 14.4
  },
  {
   "word": "But",
-  "start": 19.66,
-  "end": 19.8
+  "start": 14.68,
+  "end": 14.78
  },
  {
-  "word": "religious",
-  "start": 19.84,
-  "end": 20.24
+  "word": "the",
+  "start": 14.82,
+  "end": 14.92
  },
  {
-  "word": "teachers",
-  "start": 20.32,
-  "end": 20.66
- },
- {
-  "word": "from",
-  "start": 20.7,
-  "end": 20.84
- },
- {
-  "word": "Jerusalem",
-  "start": 20.9,
-  "end": 21.5
+  "word": "Pharisees",
+  "start": 14.96,
+  "end": 15.5
  },
  {
   "word": "say,",
-  "start": 21.58,
-  "end": 21.8
+  "start": 15.58,
+  "end": 15.82
  },
  {
   "word": "\"He",
-  "start": 22.18,
-  "end": 22.36
+  "start": 16.1,
+  "end": 16.28
  },
  {
   "word": "does",
-  "start": 22.42,
-  "end": 22.62
+  "start": 16.34,
+  "end": 16.54
  },
  {
   "word": "this",
-  "start": 22.68,
-  "end": 22.88
+  "start": 16.6,
+  "end": 16.82
  },
  {
   "word": "by",
-  "start": 22.94,
-  "end": 23.12
+  "start": 16.88,
+  "end": 17.06
  },
  {
   "word": "Satan's",
-  "start": 23.24,
-  "end": 23.64
+  "start": 17.18,
+  "end": 17.58
  },
  {
   "word": "power.\"",
-  "start": 23.72,
-  "end": 24.06
- },
- {
-  "word": "Then",
-  "start": 24.44,
-  "end": 24.82
- },
- {
-  "word": "Jesus",
-  "start": 24.92,
-  "end": 25.26
- },
- {
-  "word": "says",
-  "start": 25.36,
-  "end": 25.56
- },
- {
-  "word": "it,",
-  "start": 25.6,
-  "end": 25.72
+  "start": 17.64,
+  "end": 17.96
  },
  {
   "word": "\"Every",
-  "start": 26.1,
-  "end": 26.48
+  "start": 18.66,
+  "end": 19.0
  },
  {
-  "word": "sin,",
-  "start": 26.64,
-  "end": 26.9
- },
- {
-  "word": "every",
-  "start": 27.28,
-  "end": 27.54
- },
- {
-  "word": "blasphemy",
-  "start": 27.64,
-  "end": 28.34
+  "word": "sin",
+  "start": 19.14,
+  "end": 19.34
  },
  {
   "word": "can",
-  "start": 28.4,
-  "end": 28.52
+  "start": 19.4,
+  "end": 19.52
  },
  {
   "word": "be",
-  "start": 28.56,
-  "end": 28.66
+  "start": 19.56,
+  "end": 19.66
  },
  {
-  "word": "forgiven,",
-  "start": 28.7,
-  "end": 29.18
- },
- {
-  "word": "even",
-  "start": 29.56,
-  "end": 29.84
- },
- {
-  "word": "words",
-  "start": 29.92,
-  "end": 30.22
- },
- {
-  "word": "against",
-  "start": 30.3,
-  "end": 30.66
+  "word": "forgiven,\"",
+  "start": 19.7,
+  "end": 20.16
  },
  {
   "word": "Jesus",
-  "start": 30.76,
-  "end": 31.14
+  "start": 20.44,
+  "end": 20.72
  },
  {
-  "word": "himself,",
-  "start": 31.18,
-  "end": 31.86
+  "word": "says,",
+  "start": 20.8,
+  "end": 21.08
  },
  {
-  "word": "but",
-  "start": 32.24,
-  "end": 32.4
+  "word": "\"even",
+  "start": 21.36,
+  "end": 21.72
  },
  {
-  "word": "not",
-  "start": 32.5,
-  "end": 32.7
+  "word": "words",
+  "start": 21.8,
+  "end": 22.1
  },
  {
-  "word": "this",
-  "start": 32.76,
-  "end": 32.96
+  "word": "against",
+  "start": 22.18,
+  "end": 22.6
  },
  {
-  "word": "one.\"",
-  "start": 33.04,
-  "end": 33.24
+  "word": "him.",
+  "start": 22.64,
+  "end": 22.84
  },
  {
-  "word": "Mark",
-  "start": 33.62,
-  "end": 33.9
+  "word": "But",
+  "start": 23.12,
+  "end": 23.28
  },
  {
-  "word": "tells",
-  "start": 33.96,
-  "end": 34.16
+  "word": "blasphemy",
+  "start": 23.36,
+  "end": 23.94
  },
  {
-  "word": "you",
-  "start": 34.2,
-  "end": 34.28
+  "word": "against",
+  "start": 24.0,
+  "end": 24.26
  },
  {
-  "word": "why.",
-  "start": 34.34,
-  "end": 34.64
+  "word": "the",
+  "start": 24.3,
+  "end": 24.38
+ },
+ {
+  "word": "Holy",
+  "start": 24.44,
+  "end": 24.68
+ },
+ {
+  "word": "Spirit?",
+  "start": 24.86,
+  "end": 25.24
+ },
+ {
+  "word": "Never.\"",
+  "start": 25.84,
+  "end": 26.18
+ },
+ {
+  "word": "Why?",
+  "start": 26.46,
+  "end": 26.76
  },
  {
   "word": "They",
-  "start": 35.02,
-  "end": 35.12
+  "start": 27.04,
+  "end": 27.2
  },
  {
-  "word": "were",
-  "start": 35.14,
-  "end": 35.28
- },
- {
-  "word": "saying,",
-  "start": 35.36,
-  "end": 35.72
+  "word": "said,",
+  "start": 27.28,
+  "end": 27.52
  },
  {
   "word": "\"He",
-  "start": 36.06,
-  "end": 36.24
+  "start": 27.839,
+  "end": 28.019
  },
  {
   "word": "has",
-  "start": 36.3,
-  "end": 36.44
+  "start": 28.08,
+  "end": 28.22
  },
  {
   "word": "an",
-  "start": 36.48,
-  "end": 36.64
+  "start": 28.28,
+  "end": 28.42
  },
  {
   "word": "unclean",
-  "start": 36.72,
-  "end": 37.28
+  "start": 28.52,
+  "end": 29.06
  },
  {
   "word": "spirit.\"",
-  "start": 37.4,
-  "end": 37.8
- },
- {
-  "word": "They",
-  "start": 38.18,
-  "end": 38.3
- },
- {
-  "word": "watched",
-  "start": 38.36,
-  "end": 38.7
+  "start": 29.18,
+  "end": 29.56
  },
  {
   "word": "God's",
-  "start": 38.76,
-  "end": 39.04
+  "start": 30.26,
+  "end": 30.54
  },
  {
-  "word": "spirit",
-  "start": 39.14,
-  "end": 39.5
+  "word": "Spirit",
+  "start": 30.64,
+  "end": 31.04
  },
  {
-  "word": "set",
-  "start": 39.58,
-  "end": 39.72
+  "word": "freed",
+  "start": 31.14,
+  "end": 31.38
  },
  {
   "word": "a",
-  "start": 39.76,
-  "end": 39.8
+  "start": 31.42,
+  "end": 31.46
  },
  {
   "word": "man",
-  "start": 39.86,
-  "end": 40.1
+  "start": 31.52,
+  "end": 31.7
  },
  {
-  "word": "free",
-  "start": 40.22,
-  "end": 40.54
+  "word": "in",
+  "start": 31.74,
+  "end": 31.86
+ },
+ {
+  "word": "front",
+  "start": 31.94,
+  "end": 32.08
+ },
+ {
+  "word": "of",
+  "start": 32.12,
+  "end": 32.2
+ },
+ {
+  "word": "them,",
+  "start": 32.24,
+  "end": 32.42
  },
  {
   "word": "and",
-  "start": 41.02,
-  "end": 41.12
+  "start": 32.7,
+  "end": 32.84
+ },
+ {
+  "word": "they",
+  "start": 32.9,
+  "end": 33.06
  },
  {
   "word": "called",
-  "start": 41.2,
-  "end": 41.42
+  "start": 33.14,
+  "end": 33.34
  },
  {
   "word": "it",
-  "start": 41.46,
-  "end": 41.62
+  "start": 33.38,
+  "end": 33.52
  },
  {
-  "word": "evil.",
-  "start": 41.76,
-  "end": 42.1
+  "word": "the",
+  "start": 33.58,
+  "end": 33.74
  },
  {
-  "word": "Peter",
-  "start": 42.48,
-  "end": 42.84
+  "word": "devil's",
+  "start": 33.82,
+  "end": 34.18
  },
  {
-  "word": "cursed",
-  "start": 42.96,
-  "end": 43.32
+  "word": "work.",
+  "start": 34.26,
+  "end": 34.5
+ },
+ {
+  "word": "That's",
+  "start": 34.78,
+  "end": 35.06
+ },
+ {
+  "word": "the",
+  "start": 35.12,
+  "end": 35.22
+ },
+ {
+  "word": "sin.",
+  "start": 35.32,
+  "end": 35.62
+ },
+ {
+  "word": "Early",
+  "start": 35.9,
+  "end": 36.14
+ },
+ {
+  "word": "Christians",
+  "start": 36.2,
+  "end": 36.66
+ },
+ {
+  "word": "explained",
+  "start": 36.72,
+  "end": 37.14
+ },
+ {
+  "word": "it:",
+  "start": 37.2,
+  "end": 37.32
+ },
+ {
+  "word": "\"Call",
+  "start": 37.6,
+  "end": 37.88
+ },
+ {
+  "word": "the",
+  "start": 37.94,
+  "end": 38.02
+ },
+ {
+  "word": "healer",
+  "start": 38.08,
+  "end": 38.44
+ },
+ {
+  "word": "evil,",
+  "start": 38.56,
+  "end": 38.88
  },
  {
   "word": "and",
-  "start": 43.38,
-  "end": 43.46
+  "start": 39.18,
+  "end": 39.28
+ },
+ {
+  "word": "you",
+  "start": 39.32,
+  "end": 39.42
+ },
+ {
+  "word": "won't",
+  "start": 39.48,
+  "end": 39.7
+ },
+ {
+  "word": "come",
+  "start": 39.76,
+  "end": 39.96
+ },
+ {
+  "word": "to",
+  "start": 40.0,
+  "end": 40.08
+ },
+ {
+  "word": "be",
+  "start": 40.12,
+  "end": 40.22
+ },
+ {
+  "word": "healed.\"",
+  "start": 40.3,
+  "end": 40.66
+ },
+ {
+  "word": "Peter",
+  "start": 40.94,
+  "end": 41.3
  },
  {
   "word": "denied",
-  "start": 43.5,
-  "end": 43.92
+  "start": 41.36,
+  "end": 41.78
  },
  {
   "word": "him",
-  "start": 43.96,
-  "end": 44.2
+  "start": 41.84,
+  "end": 41.96
  },
  {
-  "word": "three",
-  "start": 44.26,
-  "end": 44.56
+  "word": "with",
+  "start": 42.0,
+  "end": 42.14
  },
  {
-  "word": "times,",
-  "start": 44.64,
-  "end": 45.1
+  "word": "curses,",
+  "start": 42.22,
+  "end": 42.72
+ },
+ {
+  "word": "forgiven.",
+  "start": 43.0,
+  "end": 43.5
+ },
+ {
+  "word": "Paul,",
+  "start": 43.78,
+  "end": 44.12
+ },
+ {
+  "word": "a",
+  "start": 44.42,
+  "end": 44.48
+ },
+ {
+  "word": "blasphemer,",
+  "start": 44.56,
+  "end": 45.2
  },
  {
   "word": "forgiven.",
   "start": 45.48,
-  "end": 45.96
+  "end": 46.02
  },
  {
-  "word": "Paul",
-  "start": 46.34,
-  "end": 46.7
+  "word": "Afraid",
+  "start": 46.3,
+  "end": 46.68
  },
  {
-  "word": "hunted",
-  "start": 46.78,
-  "end": 47.14
+  "word": "you've",
+  "start": 46.74,
+  "end": 46.9
  },
  {
-  "word": "Christians,",
-  "start": 47.18,
-  "end": 47.76
+  "word": "done",
+  "start": 46.96,
+  "end": 47.08
  },
  {
-  "word": "a",
-  "start": 48.06,
-  "end": 48.14
- },
- {
-  "word": "self-confessed",
-  "start": 48.24,
-  "end": 48.98
- },
- {
-  "word": "blasphemer,",
-  "start": 49.04,
-  "end": 49.66
- },
- {
-  "word": "forgiven.",
-  "start": 50.04,
-  "end": 50.6
+  "word": "it?",
+  "start": 47.14,
+  "end": 47.26
  },
  {
   "word": "The",
-  "start": 50.98,
-  "end": 51.08
+  "start": 47.54,
+  "end": 47.64
  },
  {
   "word": "men",
-  "start": 51.14,
-  "end": 51.34
+  "start": 47.7,
+  "end": 47.92
  },
  {
   "word": "Jesus",
-  "start": 51.42,
-  "end": 51.78
+  "start": 48.0,
+  "end": 48.36
  },
  {
   "word": "warned",
-  "start": 51.88,
-  "end": 52.38
+  "start": 48.44,
+  "end": 48.88
  },
  {
   "word": "weren't",
-  "start": 52.44,
-  "end": 52.62
+  "start": 48.96,
+  "end": 49.14
  },
  {
   "word": "afraid",
-  "start": 52.68,
-  "end": 52.98
+  "start": 49.2,
+  "end": 49.52
  },
  {
   "word": "at",
-  "start": 53.02,
-  "end": 53.1
+  "start": 49.56,
+  "end": 49.64
  },
  {
   "word": "all.",
-  "start": 53.2,
-  "end": 53.42
+  "start": 49.74,
+  "end": 49.96
  },
  {
   "word": "They",
-  "start": 53.8,
-  "end": 53.92
+  "start": 50.44,
+  "end": 50.62
  },
  {
   "word": "were",
-  "start": 53.94,
-  "end": 54.12
+  "start": 50.68,
+  "end": 50.9
  },
  {
   "word": "certain.",
-  "start": 54.22,
-  "end": 54.62
+  "start": 51.0,
+  "end": 51.42
  }
 ]
