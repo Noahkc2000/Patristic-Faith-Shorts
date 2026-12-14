@@ -37,6 +37,35 @@ y −405). In a front view a real forearm often points FORWARD, toward the camer
 Never: hands clasped under the chin (crossed forearms), hands crossing in front of the belt, hands on hips for a humble person,
 the back of the hand toward the listener when teaching (teaching hands are PALM UP — Trinity v3 rule).
 
+## 1b. Which way the hand faces + where the arm leaves the body (owner 2026-12-14, Unforgivable v3 — "hands flopped the
+wrong way or rotated opposite"; "arms and shoulders coming off the body in the right area … not too inward by the chest")
+
+**Why hands looked flipped:** the rig always draws the BACK of the hand toward the camera (thumb on the +y side of the hand,
+mirrored per side). For hands that hang or hold that is right. But a real hand turns: palms forward with the arm RAISED puts the
+thumb on the INSIDE (toward the head); the rig's back-of-hand drawing puts it on the OUTSIDE → it reads as a hand on backwards.
+
+**The rule — decide for EVERY explicit hand: does the viewer see the PALM or the BACK?**
+| Gesture | Viewer sees | Rig |
+|---|---|---|
+| Arms hanging, holding, gripping, fists, writing, touching own face/cheeks | back of hand | default |
+| Cheering / praising, arms up | PALM | `palmOut` + `open` |
+| "Stop" / denying / warding off ("I don't know him") | PALM | `palmOut` + `open`, hands out at chest–shoulder height, free elbows |
+| Warming hands at a fire, showing empty hands to someone in front | PALM | `palmOut` + `open` |
+| Raising a hand toward someone to command / heal | PALM (toward them) | `palmOut` + `open` |
+| Offering, teaching, inviting, pleading | palm UP | `palmUp` |
+| Looking at one's own hands (a healed blind man) | back of hand (palms face HIM) | default `open`, hands raised beside the face, apart |
+Check: in every raised open hand, palms forward ⇒ thumbs point toward the body's midline / head. Never two hands crossing in an
+X in front of the face — keep them apart (x ≥ ±120).
+
+**Shoulders:** the default rig joins the arms at x ±80, inside the robe's shoulder (±117–122), so arms seem to sprout from the
+chest and the robe edge shows as a sliver beside each arm; the robe top is a square box corner. Use the opt-in
+`roundShoulders` (Person / CharacterRig / ActingPerson): shoulder joints at ±94 (the torso edge), the neckline slopes along the
+trapezius and rounds over the deltoid, and a rounded cap tops each sleeve. Subtle; defaults unchanged. QA sheet:
+composition `UnfShoulderHandTest` (old vs new, rest / explain / cheer / stop).
+
+**Huge-head rule for contact:** our heads and beards cover the shoulder TOP. A hand "on someone's shoulder" goes on the back
+of the shoulder / upper arm, ~60 units below the shoulder line (y ≈ −330), never at y −400 (it lands on the beard).
+
 ## 2. Facial hair — the research and the design
 
 **What real faces (and good stylised animation) do:**

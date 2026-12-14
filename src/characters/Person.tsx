@@ -105,6 +105,13 @@ export type PersonProps = {
   opacity?: number;
   hold?: {l?: React.ReactNode; r?: React.ReactNode}; // props parented to a hand (drawn between the palm and the fingers = real grip)
   handShape?: {l?: HandKind; r?: HandKind}; // override the pose's hand shapes
+  /** opt-in (2026-12-14): show the PALM toward the camera instead of the back of the hand. The rig's default hand is drawn
+   *  back-of-hand-out, so a hand raised above the head (cheering, "stop", hands to the face) shows its thumb on the OUTSIDE —
+   *  it reads as flipped. With palmOut the hand is mirrored (thumb on the body side when raised, outer side when hanging)
+   *  and gets a palm crease instead of the knuckle line. Use it whenever the palm faces the viewer. */
+  palmOut?: {l?: boolean; r?: boolean};
+  /** opt-in (2026-12-14): rounder, sloped shoulders (deltoid curve) instead of the boxy robe corner. Subtle. */
+  roundShoulders?: boolean;
   viseme?: string; // Rhubarb mouth shape (A–H, X) — only for the character who is speaking
   faceParams?: FaceParams; // continuous face from src/engine/FacialActingController (overrides expression/expressions)
   faceExtras?: React.ReactNode; // drawn on the face in head coordinates (tears, sweat, flush, brow furrows) — from the controller
@@ -482,6 +489,8 @@ export const Person: React.FC<PersonProps> = ({
   hands: handsProp,
   hold,
   handShape,
+  palmOut,
+  roundShoulders,
   viseme,
   pitch = 0,
   faceParams,
@@ -559,8 +568,11 @@ export const Person: React.FC<PersonProps> = ({
   const hands = swingK ? {l: [hands0.l[0] + wDir * stride.armL, hands0.l[1] - Math.abs(stride.armL) * 0.25] as Pt, r: [hands0.r[0] + wDir * stride.armR, hands0.r[1] - Math.abs(stride.armR) * 0.25] as Pt} : hands0;
   const shrug = (ps.cur === 'shrug' ? ps.p : 0) + (ps.prev === 'shrug' ? 1 - ps.p : 0);
   const shoulderY = -405 - 16 * shrug - hangK * (hangIcon ? 5 : 14) * (1 - heave * 0.4);
-  const SL: Pt = [-80 * build, shoulderY];
-  const SR: Pt = [80 * build, shoulderY];
+  // roundShoulders also moves the shoulder JOINT out to the torso edge (owner 2026-12-14: arms must leave the body at the
+  // shoulder, not from inside the chest): ±94 instead of ±80, so the deltoid cap meets the robe's rounded shoulder line.
+  const shX = roundShoulders ? 94 : 80;
+  const SL: Pt = [-shX * build, shoulderY];
+  const SR: Pt = [shX * build, shoulderY];
   const big = !!handsProp || BIG_POSES.includes(pose) || hangK > 0;
   if (hangK > 0 && !handsProp) {
     // the wrists are fixed on the beam at world y −440: in the sagging body's frame that is higher by hangDrop (+ the breath bob)
@@ -572,7 +584,7 @@ export const Person: React.FC<PersonProps> = ({
   const sideArm = (S: Pt, T: Pt, side: number): {E: Pt; H: Pt} => {
     const A = ikLimited(S, T, side, big);
     if (!elbowsAtSides || !handsProp) return A;
-    const edge = 90 * build;                                    // torso edge at elbow height
+    const edge = (roundShoulders ? 100 : 90) * build;          // torso edge at elbow height
     const ex = side * A.E[0];
     const inW = Math.min(1, Math.max(0, (edge - ex) / 18));     // elbow folding into the stomach
     const flareW = side * T[0] < side * S[0] ? Math.min(1, Math.max(0, (ex - 112 * build) / 16)) : 0; // wings when hands meet in front
@@ -591,9 +603,17 @@ export const Person: React.FC<PersonProps> = ({
   const armR = sideArm(SR, hands.r, 1);
 
   const robeW = (yy: number) => 84 + (135 - 84) * ((yy + 430) / 430);
+  // roundShoulders (opt-in 2026-12-14): the neckline slopes down along the trapezius, then the shoulder rounds over the deltoid
+  // (a cubic curve) before the side drops — instead of the old near-square corner.
+  const SHL = roundShoulders
+    ? `M -78 -436 C -92 -433 -108 -428 -117 -414 C -125 -401 -125 -360 -122 -300`
+    : `M -84 -432 Q -112 -425 -122 -300`;
+  const SHR = roundShoulders
+    ? `L 122 -300 C 125 -360 125 -401 117 -414 C 108 -428 92 -433 78 -436 Z`
+    : `L 122 -300 Q 112 -425 84 -432 Z`;
   const robePath = look.short
-    ? `M -84 -432 Q -112 -425 -122 -300 L -132 -122 Q 0 -104 132 -122 L 122 -300 Q 112 -425 84 -432 Z`
-    : `M -84 -432 Q -112 -425 -122 -300 L -138 -8 Q 0 10 138 -8 L 122 -300 Q 112 -425 84 -432 Z`;
+    ? `${SHL} L -132 -122 Q 0 -104 132 -122 ${SHR}`
+    : `${SHL} L -138 -8 Q 0 10 138 -8 ${SHR}`;
   const hemY = look.short ? -114 : 0;
   const sleeveCol = look.sleeveColor ?? (look.bishop ? look.phelonion ?? C.parchment : look.robe);
 
@@ -1636,13 +1656,14 @@ export const Person: React.FC<PersonProps> = ({
   const handLayers = (H: Pt, ang: number, side: number) => {
     const k = handKind(side);
     const def = HANDS[k];
-    const tr = `translate(${H[0]} ${H[1]}) rotate(${ang}) scale(1.3 ${1.3 * side * (def.up ? -1 : 1)}) translate(-12 0)`;
+    const palm = !!(side < 0 ? palmOut?.l : palmOut?.r);
+    const tr = `translate(${H[0]} ${H[1]}) rotate(${ang}) scale(1.3 ${1.3 * side * (def.up ? -1 : 1) * (palm ? -1 : 1)}) translate(-12 0)`;
     const back = (
       <g transform={tr}>
         <rect x={-6} y={-21} width={44} height={42} rx={16} fill={INK} stroke={INK} strokeWidth={10} />
         {capsDraw(def.caps, look.skin, 'c')}
         <rect x={-6} y={-21} width={44} height={42} rx={16} fill={look.skin} />
-        {def.up
+        {(def.up || palm)
           ? <path d="M 2 10 Q 16 0 30 6" fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />
           : <path d="M 6 -14 Q 20 -8 34 -14" fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
       </g>
@@ -1683,8 +1704,10 @@ export const Person: React.FC<PersonProps> = ({
         <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <path d={fore} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <circle cx={ex} cy={ey} r={we + OUT} fill={INK} />
+        {roundShoulders && <circle cx={S[0] - side * 2} cy={S[1] + 4} r={ws + 1 + OUT} fill={INK} />}
         <path d={upper} fill={col} />
         <path d={fore} fill={col} />
+        {roundShoulders && <circle cx={S[0] - side * 2} cy={S[1] + 4} r={ws + 1} fill={col} />}
         <circle cx={ex} cy={ey} r={we} fill={col} />
         {sleeve !== 'bare' && <path d={cuff} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
         {sleeve === 'bare' && (look.armor === 'mail' || look.short) && (() => {
