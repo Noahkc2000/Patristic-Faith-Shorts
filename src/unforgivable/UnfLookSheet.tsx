@@ -59,3 +59,41 @@ export const UnfHairTest: React.FC<{names?: string[]}> = ({names = ['CHRIST', 'M
     </CharacterStyleContext.Provider>
   );
 };
+
+/* QA sheet (2026-12-14): OLD vs NEW — boxy vs round shoulders, and back-of-hand vs palmOut on raised / "stop" / face hands.
+   Composition `UnfShoulderHandTest`. */
+type Row = {n: string; lab: string; hands?: {l: [number, number]; r: [number, number]}; shape?: {l?: 'open' | 'relaxed'; r?: 'open' | 'relaxed'}; free?: boolean};
+const ROWS: Row[] = [
+  {n: "MAN", lab: "rest"},
+  {n: "CHRIST", lab: "explain", hands: {l: [-104, -218], r: [168, -300]}, shape: {r: "open"}},
+  {n: 'MAN', lab: 'cheer', hands: {l: [-168, -628], r: [170, -640]}, shape: {l: 'open', r: 'open'}, free: true},
+  {n: 'PETER', lab: 'stop / deny', hands: {l: [-120, -400], r: [128, -404]}, shape: {l: 'open', r: 'open'}},
+  {n: 'MAN', lab: 'hands to face', hands: {l: [-60, -540], r: [62, -540]}, shape: {l: 'open', r: 'open'}, free: true},
+];
+export const UnfShoulderHandTest: React.FC = () => {
+  const s = 0.7, cw = 540, rh = 1920 / ROWS.length;
+  return (
+    <CharacterStyleContext.Provider value={STYLE}>
+      <AbsoluteFill style={{background: '#C9B89A'}}>
+        <svg viewBox="0 0 1080 1920" width={1080} height={1920}>
+          {ROWS.map((r, i) => [false, true].map((neu, c) => {
+            const x0 = c * cw, y0 = i * rh, id = `sh${i}_${c}`;
+            return (
+              <g key={id}>
+                <clipPath id={id}><rect x={x0} y={y0} width={cw} height={rh} /></clipPath>
+                <g clipPath={`url(#${id})`}>
+                  <CharacterRig look={CAST[r.n]} x={x0 + cw / 2} y={y0 + rh + 130} scale={s} t={1} seed={10 + i} shadow={false}
+                    acting={[[-1, 'neutral']]} turn={0.15} turnMode="threeQuarter" aim={[0.1, 0]} viseme="X" autoPose={false}
+                    hands={r.hands} handShape={r.shape} elbowsAtSides={!!r.hands && !r.free}
+                    roundShoulders={neu} palmOut={neu && r.hands ? {l: true, r: true} : undefined} />
+                </g>
+                <rect x={x0} y={y0} width={cw} height={rh} fill="none" stroke="#0006" strokeWidth={2} />
+                <text x={x0 + 12} y={y0 + 34} fontSize={26} fill="#000" fontFamily="Montserrat" fontWeight={800}>{r.n} · {r.lab} · {neu ? 'NEW' : 'old'}</text>
+              </g>
+            );
+          }))}
+        </svg>
+      </AbsoluteFill>
+    </CharacterStyleContext.Provider>
+  );
+};

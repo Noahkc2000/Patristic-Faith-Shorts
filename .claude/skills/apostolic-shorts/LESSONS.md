@@ -888,3 +888,18 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
   does not add surrender hands for 'fear'.
   (6) SET FREE LOOKS FREE: both arms up with a small pump (`cheer`), framed so both hands stay in the shot.
   (7) No tree trunk or palm growing out of a head; a lakeside set gets a date palm placed well to the side.
+
+## Unforgivable v2 → v3 (owner 2026-12-14)
+- CLARITY: "what were the men certain of? your script is pretty unclear". Every pronoun and "it" must say what it means ("They
+  were certain" → "They were certain Jesus was evil."); the healing named in plain order (blind, mute, possessed → Jesus drives
+  the demon out → he sees, he speaks); the sin stated once as one plain sentence ("That's the sin: calling God's work evil.").
+  Test each line as a stranger hearing it once: "certain of WHAT? who is THEY? what is IT?"
+- HANDS: decide palm vs back for every explicit hand (animation-physics 07 §1b) — cheering, stop/deny, warming, commanding =
+  `palmOut`; offering = `palmUp`. Never hands crossing in an X in front of the face.
+- SHOULDERS: `roundShoulders` on every character (arms leave the body at the torso edge, rounded deltoid, no boxy corner).
+- LEADING THE BLIND: the friend walks one step ahead, the man's hand on the back of his shoulder/upper arm (below the beard
+  line), slow eased walk (≈ 0.6 m/s), the friend glancing back once.
+- HEALING / EXORCISM: show the action — Jesus steps in front of the man's line (so the raised hand is not hidden) and lifts His
+  hand palm toward him; on "out" a cold shadow tears out of the man and sweeps away (never over his face), he jolts, warm light.
+- After every camera change, check that the ACTION is not hidden behind a near head (OTS shots hid Jesus twice; a side
+  two-shot fixed it).

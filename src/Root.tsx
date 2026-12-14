@@ -67,7 +67,7 @@ import {ForgiveVideo, forgiveDuration} from './forgive/ForgiveVideo';
 import {ForgiveThumb} from './forgive/ForgiveThumb';
 import {ForgiveThumb2} from './forgive/ForgiveThumb2';
 import {UnforgivableThumb} from './unforgivable/UnforgivableThumb';
-import {UnfLookSheet, UnfHairTest} from './unforgivable/UnfLookSheet';
+import {UnfLookSheet, UnfHairTest, UnfShoulderHandTest} from './unforgivable/UnfLookSheet';
 import {UnforgivableVideo, unforgivableDuration} from './unforgivable/UnforgivableVideo';
 import {Stylized3DDemo} from './engine/Stylized3DDemo';
 import {PaintedLightTest} from './engine/PaintedLightTest';
@@ -205,6 +205,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ForgiveThumb2" component={ForgiveThumb2} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="UnforgivableThumb" component={UnforgivableThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="UnfLookSheet" component={UnfLookSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="UnfShoulderHandTest" component={UnfShoulderHandTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="UnfHairTest" component={UnfHairTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="TrinityVideo" component={TrinityVideo} durationInFrames={trinityDuration} fps={FPS} width={W} height={H} />
     <Composition id="TrinityDoveTest" component={TrinityDoveTest} durationInFrames={30} fps={FPS} width={W} height={H} />
