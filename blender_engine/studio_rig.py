@@ -172,20 +172,23 @@ MOODS = {
 
 
 def build_stage(mood="bright", scale=1.0, center=(0, 0, 0.9), hdri=None, hdri_rot=30.0, rim_color=None,
-                color_mode="neutral", key_side=1, subject="object"):
+                color_mode="neutral", key_side=1, subject="object", wide=2.5):
     """One call = the whole studio. Returns dict(cyc, key, rim, fill[, pool], world).
     subject="people": the cyan rim drops to 30 % and the exposure a touch — skin has subsurface scattering, and a
     full-strength coloured back light shines THROUGH ears, fingers and thin arms (tested 2026-12-14: white-cyan glow)."""
     cfg = MOODS[mood]
     base = "dark" if "dark" in mood else "bright"
     s = scale
-    cyc = cyclorama(width=14 * s, depth=10 * s, radius=2.4 * s, height=9 * s, wall_y=center[1] + 3.0 * s, mood=base)
+    # wide widens/deepens the sweep: at 1.0 a side angle (az ±45° or more) or an orbit shows the cyc's END as a grey
+    # curved shape (seen 2026-12-14). 2.5 (default) covers every angle we use; it costs nothing at render time.
+    cyc = cyclorama(width=14 * s * wide, depth=10 * s * wide, radius=2.4 * s, height=9 * s, wall_y=center[1] + 3.0 * s,
+                    mood=base)
     people = subject == "people"
     rim_c = rim_color or cfg["rim"]
     if people and not rim_color:
         rim_c = "#A9DDF5"            # a paler cyan on skin: the saturated one painted teal patches on the cheek
     lights = three_point(center, s, base, rim_c, key_side=key_side, rim_scale=0.22 if people else 1.0)
     world = hdri_world(hdri or cfg["hdri"], cfg["strength"], hdri_rot)
-    set_color(color_mode, exposure=cfg["exposure"] - (0.2 if people else 0.0))
+    set_color(color_mode, exposure=cfg["exposure"] - (0.4 if people else 0.0))
     log("stage", mood, "scale", s)
     return {"cyc": cyc, "world": world, **lights}

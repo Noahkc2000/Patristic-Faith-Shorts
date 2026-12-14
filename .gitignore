@@ -84,8 +84,16 @@ public/forgive/*.wav
 public/jobs/
 jobs_review/
 public/unforgivable/
-# 3D explainer channel: renders and per-video work stay local (only the folder marker + small JSON/specs are tracked)
-projects/*
-!projects/.gitkeep
-!projects/README.md
+# 3D explainer channel: renders, scratch stills and media stay local; each video's spec.json, script, shot
+# scripts, words.json and voice mp3 ARE tracked (so the other account can rebuild the video)
+projects/*.png
+projects/*.json
+projects/*/renders/
+projects/*/out/
+projects/**/*.wav
+projects/**/*.mp4
+projects/**/*.blend
+projects/**/*.blend1
+public/x3d/
 blender_engine/__pycache__/
+projects/**/*_raw.mp3

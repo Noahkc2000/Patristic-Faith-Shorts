@@ -94,6 +94,14 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   beat to commands with `python3 tools/jobs_beatmap.py <script.txt> --job "<Job>"` + `animation-commands` (code:
 #   src/jobs/engine/commands.ts, presets.ts, WorkProps.tsx; triggers /walk-heavy … /shift-progression) BEFORE any scene code.
 #   These five skills are JOBS ONLY — never use them for the Christian or Stickman channels.
+# ★★ THIRD CHANNEL — "3D EXPLAINER CHANNEL" (owner 2026-12-14, docs "New channel code" + "New channel prompt skill"): tactile
+#   3D "hidden mechanism" Shorts (clean studio 3D, glossy semi-real people, glass/metal cutaways, whip-zoom hooks, word-by-word
+#   captions, HUD callouts, punchy sound, 32–45 s). When the owner says "3D channel" / "explainer channel" / "zack style" /
+#   "cutaway" / names a projects/<video> → load `.claude/skills/zack-style-3d/` (ideas: `.claude/skills/viral-idea-hunter/` +
+#   `/viral-idea-hunter`) and follow ONLY its rules (Christian, Jobs, Stickman rules OFF). Code: blender_engine/ (Blender 5.2
+#   engine: studio, shaders, cutaways, CC0 humans, camera, render.py), remotion_studio/src/ (X3dVideo), tools/x3d_*.py|sh,
+#   tools/idea_hunter/; work in projects/<video>/. Copy the genre's CRAFT, never Zack D. Films' characters/branding/videos.
+#   "New channel" alone is ambiguous now (Jobs 2026-12-12 vs 3D 2026-12-14) — decide from the conversation.
 # ★ STICKMAN CHANNEL = PAUSED (owner 2026-12-13: "replace the stickman so it would be 2 channels"). The owner now runs TWO
 #   channels: Christian + Jobs. Stickman files, skills and code are KEPT (not deleted) and its shared tools stay; only use
 #   the Stickman rules below if the owner explicitly asks for a Stickman video. "The other channel" now means the Jobs channel.

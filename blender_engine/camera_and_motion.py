@@ -127,6 +127,24 @@ class CamRig:
         self.segs.append(_Seg(f0, f0 + frames, "az", deg, "inOutExpo", add=True))
         return self
 
+    def journey(self, keys, ease="inOutCubic"):
+        """SCALE-SHIFT JOURNEY (one continuous camera, no cuts): keys = [(frame, dict(target=…, dist=…, az=…, el=…,
+        lens=…)), …] — the camera travels leg by leg (e.g. whole ship → engine room → one valve → the crack inside it).
+        The first key's values are where it already is; every leg is eased so the speed never jumps."""
+        for (fa, _), (fb, to) in zip(keys, keys[1:]):
+            self.move(fa, fb, ease, **to)
+        return self
+
+    def rack_focus(self, f0, f1, offset, ease="inOutSine"):
+        """Pull focus from the target to target + offset (m) — foreground → background reveal without a cut."""
+        return self.move(f0, f1, ease, focus_offset=tuple(offset))
+
+    def dolly_zoom(self, f0, f1, lens_to, ease="inOutCubic"):
+        """Vertigo move: the lens changes while the distance compensates, so the subject keeps its size and the
+        background stretches/compresses (unease, sudden realisation). Use at most once per video."""
+        st = self.state(f0)
+        return self.move(f0, f1, ease, lens=lens_to, dist=st["dist"] * lens_to / st["lens"])
+
     def shake(self, frame, amp=0.012, frames=5, freq=9.0):
         """Impact micro-shake: damped spring, 3–5 frames, amp in metres at 1 m distance (scaled by dist)."""
         self.shakes.append((frame, amp, frames, freq))

@@ -35,8 +35,14 @@ if re.search(r'\b(skill|skills|hook|hooks|command|commands|settings|setup)\b', p
     sys.exit(0)
 
 stick = bool(re.search(r'stick ?man|told by noah|doodle folk', p))  # Stickman PAUSED 2026-12-13: only when named
-jobs = bool(re.search(r'jobs? channel|fable channel|third channel|second channel|other channel|new channel|twistale', p)) or ((occupation or re.search(r'\bjobs\b', p) is not None) and not stick)
-ch = ('JOBS CHANNEL (historic + modern occupations; twist fables) — Christian + Stickman rules OFF' if jobs else
+# 3D EXPLAINER CHANNEL (owner 2026-12-14, docs "New channel code" + "New channel prompt skill"): tactile 3D explainer Shorts
+x3d = bool(re.search(r'\b3d (explainer )?channel|explainer channel|third channel|\bx3d\b|zack(-| )?(d|style)|zack d\.? films|viral[- ]idea[- ]hunter|idea hunter|blender_engine|remotion_studio|projects/[a-z0-9_-]+|\bcutaway', p))
+if x3d:
+    stick = False
+jobs = (bool(re.search(r'jobs? channel|fable channel|second channel|other channel|new channel|twistale', p)) or ((occupation or re.search(r'\bjobs\b', p) is not None) and not stick)) and not x3d
+ambiguous_new = bool(re.search(r'new channel', p)) and not x3d and not re.search(r'jobs?|occupation|fable', p)
+ch = ('3D EXPLAINER CHANNEL (tactile 3D "hidden mechanism" Shorts) — Christian, Jobs + Stickman rules OFF' if x3d else
+      'JOBS CHANNEL (historic + modern occupations; twist fables) — Christian + Stickman rules OFF' if jobs else
       'STICKMAN ("Told by Noah", PAUSED since 2026-12-13 — confirm the owner really means Stickman) — Christian-channel rules OFF' if stick else 'CHRISTIAN (Apostolic / Patristic Faith Animated)')
 
 stages = []
@@ -78,11 +84,22 @@ J = {
  'thumb': 'jobs-channel TEXT_AND_SOUND §1 colours/fonts (our own look; never the reference channel layout)',
  'ref': '/act-it-out (tools/ref_motion.py → RefMotion.ts) — jobs-channel CRISP_MOTION §10',
 }
-M = J if jobs else S if stick else C
+X = {
+ 'base': 'skill zack-style-3d (SKILL.md + references/COMMANDS.md + LESSONS.md) — Christian, Jobs and Stickman RULES do not apply; the shared tools it names may be used',
+ 'idea': 'skill viral-idea-hunter (/viral-idea-hunter: anti-cliché sources, 4-point rubric ≥ 8/10, rotation, log every idea in tools/idea_hunter/idea_history.json, never repeat) · zack-style-3d references/SCRIPT.md + `python3 tools/x3d_script_check.py <script.txt>` (≥ 85, no FAIL)',
+ 'voice': 'ElevenLabs voice → x3d_sync.transcribe → `python3 tools/tighten_vo.py … --max 0.30 --lead 0.05` (zack-style-3d COMMANDS.md §2)',
+ 'build': 'zack-style-3d references CAMERA_MOTION + CHARACTERS + CUTAWAYS_PROPS + LOOK_SHADERS + STAGE_LIGHT · one shot script per shot (blender_engine/render.py --still N at full size first) · spec.json + `python3 tools/x3d_sync.py <video>` (REMOTION.md) · object-truth OBJECT CARD method for every prop (craft only)',
+ 'qa': 'zack-style-3d references/QA_CHECKLIST.md · `bash tools/x3d_master.sh … <video>` (runs tools/x3d_qa.py) · `python3 tools/qa_motion.py final.mp4` · full-size stills of hook / reveals / last frame · "Caught and fixed" list',
+ 'thumb': 'zack-style-3d SKILL.md §1 look (our own characters and palette; never the reference channel\'s thumbnails)',
+ 'ref': 'skill motion-lab /act-it-out (reference timing only)',
+}
+M = X if x3d else J if jobs else S if stick else C
 lines = [f'SKILL ROUTER (docs/VIDEO_PIPELINE.md) — channel: {ch}. Load these BEFORE working; say which you loaded:',
          f'• always: {M["base"]}']
 names = {'idea': 'idea/script', 'voice': 'voice/timings', 'build': 'build/fix', 'qa': 'render/QA/deliver', 'thumb': 'thumbnail', 'ref': 'video reference'}
 for s in dict.fromkeys(stages):
     lines.append(f'• {names[s]}: {M[s]}')
+if ambiguous_new:
+    lines.append('NOTE: "new channel" can mean the JOBS channel (2026-12-12) or the 3D EXPLAINER channel (2026-12-14, skill zack-style-3d) — decide from the conversation.')
 lines.append('Only what the moment needs — but never skip a row that applies. Fix rule-following mistakes without asking the owner.')
 print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': '\n'.join(lines)}}))

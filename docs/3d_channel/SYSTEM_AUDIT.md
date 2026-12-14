@@ -30,4 +30,7 @@ obj/targets/rig/weights files itself and builds the character (body shape, face,
 - Cloud CPU at full 1080×1920 / 64 spp ≈ 18 h per Short → cloud is for LOOK TESTS, stills and half-res animatics.
 - `blender_engine/render.py --preset draft` = 540×960, 16 spp + denoise (≈ 1/12 of the cost) for motion checks.
 - `--preset final` on the owner's PC (GPU, Cycles 96–128 spp, adaptive 0.02, OIDN) or EEVEE `--preset eevee_final`.
-- Static camera shots: render the background once, then only the moving object (holdout layers) — see `render.py --split`.
+- Share frames between machines/processes: `render.py SHOT.py --preset final --split 2 --part 1` (and `--part 2` elsewhere);
+  frames that already exist are skipped, so a stopped render resumes where it left off.
+- Static camera shots: a later speed-up is to render the background once and only the moving object (holdout layers) —
+  not built yet.

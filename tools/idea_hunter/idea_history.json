@@ -1,0 +1,440 @@
+{
+  "channel": "3D explainer channel (zack-style-3d)",
+  "about": "Memory of /viral-idea-hunter: every idea ever pitched (approved, rejected, produced or silently discarded) so nothing is pitched twice, plus the over-told stories the genre has used up. Edit through tools/idea_hunter/hunter.py.",
+  "rules": {
+    "pass": "average of cutaway, novelty, chain, longform >= 8.0 and no single criterion below 7",
+    "rotation": "never the same narrative architecture as the last approved/produced idea; the 3 ideas of a round use 3 different architectures; avoid the last layout mode",
+    "never_repeat": "no idea, subject or core incident that is already in 'ideas' (any status) — check with hunter.py check"
+  },
+  "cliches": [
+    {
+      "name": "Titanic",
+      "aliases": [
+        "iceberg",
+        "rivets titanic"
+      ],
+      "why": "the most retold disaster on YouTube"
+    },
+    {
+      "name": "Chernobyl",
+      "aliases": [
+        "rbmk",
+        "pripyat",
+        "elephant's foot"
+      ],
+      "why": "HBO series + thousands of explainers"
+    },
+    {
+      "name": "Challenger O-ring",
+      "aliases": [
+        "challenger",
+        "o-ring"
+      ],
+      "why": "textbook case, saturated"
+    },
+    {
+      "name": "Columbia foam strike",
+      "aliases": [
+        "columbia shuttle"
+      ],
+      "why": "textbook case"
+    },
+    {
+      "name": "Tacoma Narrows bridge",
+      "aliases": [
+        "galloping gertie",
+        "bridge resonance"
+      ],
+      "why": "the default 'resonance' example"
+    },
+    {
+      "name": "Hindenburg",
+      "aliases": [
+        "hindenburg airship"
+      ],
+      "why": "saturated"
+    },
+    {
+      "name": "Apollo 13",
+      "aliases": [
+        "apollo 13 oxygen tank"
+      ],
+      "why": "has a film"
+    },
+    {
+      "name": "Gimli Glider",
+      "aliases": [
+        "air canada 143",
+        "pounds kilograms fuel"
+      ],
+      "why": "viral in every aviation list"
+    },
+    {
+      "name": "British Airways 5390 windscreen",
+      "aliases": [
+        "captain sucked out window",
+        "windscreen bolts"
+      ],
+      "why": "the doc's own example; already viral"
+    },
+    {
+      "name": "Boeing 737 MAX MCAS",
+      "aliases": [
+        "mcas",
+        "737 max"
+      ],
+      "why": "news-saturated and litigious"
+    },
+    {
+      "name": "Mars Climate Orbiter unit mix-up",
+      "aliases": [
+        "metric imperial mars"
+      ],
+      "why": "every 'costly mistake' list"
+    },
+    {
+      "name": "Boston Molasses Flood",
+      "aliases": [
+        "molasses flood"
+      ],
+      "why": "viral listicle staple"
+    },
+    {
+      "name": "Lake Peigneur",
+      "aliases": [
+        "salt mine lake drained",
+        "texaco drill lake"
+      ],
+      "why": "viral explainer staple"
+    },
+    {
+      "name": "Hyatt Regency walkway collapse",
+      "aliases": [
+        "hyatt walkway",
+        "kansas city walkway"
+      ],
+      "why": "engineering-ethics staple, heavily covered"
+    },
+    {
+      "name": "Citicorp Center quartering winds",
+      "aliases": [
+        "citicorp",
+        "citigroup center"
+      ],
+      "why": "99% Invisible + many explainers"
+    },
+    {
+      "name": "de Havilland Comet square windows",
+      "aliases": [
+        "comet airliner",
+        "square windows planes"
+      ],
+      "why": "the default 'why plane windows are round' video"
+    },
+    {
+      "name": "Prince Rupert's drop",
+      "aliases": [
+        "rupert drop"
+      ],
+      "why": "Smarter Every Day + countless clips"
+    },
+    {
+      "name": "Mariana Trench / deep sea pressure crush",
+      "aliases": [
+        "mariana trench",
+        "titan submersible implosion"
+      ],
+      "why": "saturated + recent deaths"
+    },
+    {
+      "name": "Byford Dolphin decompression",
+      "aliases": [
+        "byford dolphin"
+      ],
+      "why": "gore-bait; never"
+    },
+    {
+      "name": "Phineas Gage",
+      "aliases": [
+        "iron rod skull"
+      ],
+      "why": "textbook case"
+    },
+    {
+      "name": "Humans use 10% of the brain",
+      "aliases": [
+        "10 percent brain"
+      ],
+      "why": "myth listicle staple"
+    },
+    {
+      "name": "Cells replaced every 7 years",
+      "aliases": [
+        "seven years cells"
+      ],
+      "why": "myth listicle staple"
+    },
+    {
+      "name": "Kitchen-sponge / toilet-seat germ facts",
+      "aliases": [
+        "sponge bacteria",
+        "phone dirtier than toilet"
+      ],
+      "why": "listicle staple"
+    },
+    {
+      "name": "Poon Lim / Juliane Koepcke / Vesna Vulovic survival",
+      "aliases": [
+        "poon lim",
+        "koepcke",
+        "vulovic"
+      ],
+      "why": "every survival list"
+    },
+    {
+      "name": "Harrison Okene air pocket",
+      "aliases": [
+        "okene",
+        "tugboat air pocket"
+      ],
+      "why": "viral rescue video"
+    },
+    {
+      "name": "Betty Lou Oliver elevator fall",
+      "aliases": [
+        "elevator 75 floors",
+        "empire state b-25"
+      ],
+      "why": "record-book staple"
+    },
+    {
+      "name": "Ever Given Suez blockage",
+      "aliases": [
+        "ever given",
+        "suez canal ship"
+      ],
+      "why": "news-saturated"
+    },
+    {
+      "name": "Toilet-paper shortage 2020",
+      "aliases": [
+        "toilet paper shortage"
+      ],
+      "why": "viral article everywhere"
+    },
+    {
+      "name": "Walkie-Talkie building melts a car",
+      "aliases": [
+        "20 fenchurch",
+        "walkie talkie building",
+        "vdara death ray"
+      ],
+      "why": "news-saturated"
+    }
+  ],
+  "ideas": [
+    {
+      "title": "The Ship That Snapped While Parked",
+      "hook": "A brand-new ship just snapped in half. Parked.",
+      "subject": "T2 tanker SS Schenectady brittle fracture at the Swan Island outfitting dock, Portland, 16 January 1943",
+      "keywords": [
+        "schenectady",
+        "t2 tanker",
+        "liberty ship",
+        "brittle fracture",
+        "ductile brittle transition",
+        "welded hull",
+        "constance tipper",
+        "swan island"
+      ],
+      "source_area": "engineering",
+      "fact": "One day after successful sea trials, in calm weather, the new welded tanker Schenectady cracked almost in two while moored at the dock, with a bang heard nearly a mile away. The low-grade steel had turned brittle in the cold, and an all-welded hull had no plate seams to stop a running crack; Constance Tipper later showed the steel, not the welds, was the culprit in these wartime breaks.",
+      "sources": [
+        {
+          "name": "TWI — Schenectady T2 tanker case study",
+          "url": "https://www.twi-global.com/media-and-events/insights/schenectady-t2-tanker"
+        },
+        {
+          "name": "Design News — Engineering Disasters: SS Schenectady, a Lesson in Brittle Fracture",
+          "url": "https://www.designnews.com/materials-assembly/engineering-disasters-ss-schenectady-lesson-brittle-fracture"
+        },
+        {
+          "name": "The Mariners' Museum — Brittle fracture: when ships split in two",
+          "url": "https://www.marinersmuseum.org/2021/01/brittle-fracture-when-ships-split-in-two/"
+        },
+        {
+          "name": "University of Cambridge — Fracture: some maritime examples",
+          "url": "https://www-mdp.eng.cam.ac.uk/web/library/enginfo/textbooks_dvd_only/DAN/fracture/maritime/maritime.html"
+        },
+        {
+          "name": "Imperial College — Who was Constance Tipper?",
+          "url": "https://www.imperial.ac.uk/stories/constance-tipper/amp-index.html"
+        }
+      ],
+      "watch_outs": "Whether a defective weld started it is disputed (TWI: defective weld at a stress-concentrating detail; other accounts: the crack ran through the plates). Script: brittle steel + cold + a welded hull with nothing to stop the crack. 'Heard nearly a mile away' (two sources). Ship was repaired and sailed (April 1943). Number of Liberty ships that broke in half varies (12 vs 19) — avoid exact counts.",
+      "visual": "Frame 0: the tanker at a night dock mid-split, deck plates tearing, freeze + blueprint callout 'NOT A WAVE. NOT A STORM.'; rewind; macro cutaway of the steel: warm = grains stretch (ductile), cold = grains cleave like glass; wireframe hull shows the crack running uninterrupted through welded plates vs stopping at a riveted seam; hatch-corner stress glow.",
+      "architecture": "cold_open",
+      "layout": "dark_blueprint",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 9
+      },
+      "saturation": "MED-LOW — engineering/materials pages and course notes; no film; few general-audience retellings of the 'parked, calm weather' angle",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 1,
+      "round": 1,
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Your Lungs' Alarm Doesn't Measure Oxygen",
+      "hook": "Your urge to breathe isn't measuring oxygen.",
+      "subject": "shallow water blackout / hypoxic blackout after hyperventilation: the breathing urge is driven by CO2, not oxygen",
+      "keywords": [
+        "shallow water blackout",
+        "hypoxic blackout",
+        "hyperventilation",
+        "breath hold",
+        "carbon dioxide",
+        "urge to breathe",
+        "drowning",
+        "pool"
+      ],
+      "source_area": "medical",
+      "fact": "The urge to breathe is triggered mainly by rising carbon dioxide, not falling oxygen. Breathing fast before swimming underwater flushes CO2 out, so the alarm comes late — oxygen can run out first and a strong swimmer blacks out underwater without warning. CDC's MMWR documented 16 such cases in New York State (1988–2011) and pools now post warnings.",
+      "sources": [
+        {
+          "name": "CDC MMWR 2015 — Fatal and Nonfatal Drowning Outcomes Related to Dangerous Underwater Breath-Holding Behaviors, New York State 1988–2011",
+          "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/mm6419a3.htm"
+        },
+        {
+          "name": "American Red Cross — Shallow Water Blackout vs. Hypoxic Blackout",
+          "url": "https://redcross.org/take-a-class/resources/articles/shallow-water-hypoxic-blackout"
+        },
+        {
+          "name": "Royal Life Saving Australia — Hypoxic Blackout",
+          "url": "https://www.royallifesaving.com.au/stay-safe-active/risk-factors/hypoxic-blackout"
+        },
+        {
+          "name": "Naval Safety Command — Lessons Learned 20-19: Shallow Water Blackout",
+          "url": "https://navalsafetycommand.navy.mil/Portals/29/LL%2020-19%20Shallow%20Water%20Blackout.pdf"
+        },
+        {
+          "name": "Divers Alert Network — Hypoxia in Breath-Hold Diving",
+          "url": "https://dan.org/alert-diver/article/hypoxia-in-breath-hold-diving/"
+        }
+      ],
+      "watch_outs": "Safety message only as the sources state it (never hyperventilate before breath-holding underwater; swim with a buddy). No victims named or shown. Exact oxygen/CO2 numbers on gauges must be labelled as illustrative unless taken from a physiology source.",
+      "visual": "Main (top 60 %): a swimmer gliding along a pool floor, calm. Telemetry panel: two live gauges, O2 falling and CO2 rising, with the 'BREATHE!' alarm line on the CO2 gauge; hyperventilation shown as the CO2 needle starting far lower; cutaway of the brainstem sensor watching CO2; the O2 needle hits the blackout line before CO2 reaches the alarm.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 9,
+        "novelty": 8.5,
+        "chain": 9,
+        "longform": 8.5
+      },
+      "saturation": "LOW-MED — safety pages and medical sources; no big explainer found; most people believe the urge to breathe = low oxygen",
+      "status": "pitched",
+      "total": 8.75,
+      "id": 2,
+      "round": 1,
+      "date": "2026-12-14"
+    },
+    {
+      "title": "The Glass That Breaks Itself Years Later",
+      "hook": "This glass door shattered with nobody touching it.",
+      "subject": "spontaneous breakage of tempered glass from nickel sulfide (NiS) inclusions; heat soak test",
+      "keywords": [
+        "tempered glass",
+        "nickel sulfide",
+        "nis inclusion",
+        "spontaneous breakage",
+        "shower door",
+        "heat soak test",
+        "phase transformation"
+      ],
+      "source_area": "everyday",
+      "fact": "A speck of nickel sulfide trapped inside tempered glass is frozen in a high-temperature crystal form; over months or years it slowly changes form and expands. If it sits in the glass's stretched (tension) core, that tiny swelling can burst the whole pane into cubes — with no load, even 5–10 years later. Factories now 'heat soak' panes to break the bad ones early.",
+      "sources": [
+        {
+          "name": "Pilkington technical bulletin ATS-165 — Spontaneous breakage",
+          "url": "https://www.pilkington.com:443/-/media/pilkington/site-content/usa/window-manufacturers/technical-bulletins/ats165spontaneousbreakage20130114.pdf"
+        },
+        {
+          "name": "Karlsson (2017), Ceramics–Silikáty — review of NiS spontaneous breakage",
+          "url": "https://www.irsm.cas.cz/materialy/cs_content/2017_doi/Karlsson_CS_2017_0016.pdf"
+        },
+        {
+          "name": "Kasper et al., Glass Structures & Engineering (Springer) — NiS inclusions and the heat soak test",
+          "url": "https://link.springer.com/article/10.1007/s40940-018-0083-8"
+        },
+        {
+          "name": "IIBEC — Glass Breakage Analysis: the impact of NiS inclusions in building glazing",
+          "url": "https://iibec.org/publication-post/glass-breakage-analysis-the-impact-of-nickel-sulfide-inclusions-in-building-glazing-part-one-understanding-and-identifying-nis/"
+        }
+      ],
+      "watch_outs": "It is RARE — say so plainly (honest hook: 'with nobody touching it', not 'your door will explode'). The '2–4 % expansion' figure is NOT confirmed — don't use a number. Size >55 µm and 'middle of the thickness' from Kasper et al. Not every spontaneous break is NiS (edge damage is common).",
+      "visual": "Frame 0: a glossy glass shower door in a bright clean bathroom bursting into cubes, no one there; rewind; macro cutaway of the pane's cross-section: blue compression skins, red tension core; zoom to a speck the size of a dust grain, its crystal lattice reshaping and swelling over a time-lapse 'YEAR 1 … YEAR 7'; the crack front racing out in a dice pattern; heat-soak oven test.",
+      "architecture": "saboteur",
+      "layout": "macro_clinical",
+      "scores": {
+        "cutaway": 9.5,
+        "novelty": 9,
+        "chain": 9,
+        "longform": 8
+      },
+      "saturation": "LOW-MED — technical bulletins and papers; occasional local-news clips of exploding shower doors, rarely explained with the mechanism",
+      "status": "pitched",
+      "total": 8.88,
+      "id": 3,
+      "round": 1,
+      "date": "2026-12-14"
+    },
+    {
+      "title": "The Man Who Felt His Saliva Boil",
+      "hook": "His spit started boiling on his tongue.",
+      "subject": "Jim LeBlanc NASA vacuum chamber suit decompression 1966",
+      "keywords": [
+        "leblanc",
+        "vacuum chamber",
+        "nasa",
+        "decompression",
+        "ebullism",
+        "spacesuit",
+        "saliva boiling"
+      ],
+      "source_area": "medical",
+      "fact": "1966 NASA chamber accident: a suit hose came loose at near-vacuum; he felt saliva bubbling before passing out in ~14 s and survived.",
+      "sources": [
+        {
+          "name": "Scientific American — Survival in Space Unprotected Is Possible--Briefly",
+          "url": "https://scientificamerican.com/article/survival-in-space-unprotected-possible"
+        },
+        {
+          "name": "Guinness World Records — Highest equivalent altitude exposure survived",
+          "url": "https://www.guinnessworldrecords.com/world-records/447311-highest-equivalent-altitude-exposure-survived"
+        }
+      ],
+      "watch_outs": "Dates/timings differ between sources.",
+      "visual": "Countdown on a pressure gauge in a vacuum chamber.",
+      "architecture": "countdown",
+      "layout": "pip_telemetry",
+      "scores": {
+        "cutaway": 8,
+        "novelty": 6.5,
+        "chain": 8,
+        "longform": 8
+      },
+      "saturation": "HIGH-MED — Guinness record, Scientific American, viral clip and many space-fact listicles",
+      "status": "discarded",
+      "total": 7.62,
+      "id": 4,
+      "round": 1,
+      "date": "2026-12-14"
+    }
+  ],
+  "updated": "2026-12-14"
+}

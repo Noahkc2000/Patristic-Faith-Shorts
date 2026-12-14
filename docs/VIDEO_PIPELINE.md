@@ -48,9 +48,23 @@ Channel rules never cross: a skill marked ✝ is Christian-only, ✦ Stickman-on
 | J6 | Draft QA | AUTO-QA → `tools/qa_all.py` · `qa_motion.py --shake <impact times>` · jobs-channel QA_CHECKLIST · ⇄ `frame-critic` · `/physics-audit` | "Caught and fixed" list |
 | J7 | Master + deliver + log | `qa_all.py --final` · SendUserFile · `jobs_channel/opener_log.md` + `video_log.md` · jobs-channel LESSONS.md | final PASS |
 
+## 3D explainer channel (tactile 3D "hidden mechanism" Shorts; owner 2026-12-14)
+| # | Stage | Load / run (in order) | Evidence it was done |
+|---|---|---|---|
+| X0 | Any 3D-channel request | ✦ `zack-style-3d` (SKILL.md + COMMANDS.md + LESSONS.md) — Christian, Jobs + Stickman rules OFF | skills named in the reply |
+| X1 | Idea | ✦ `viral-idea-hunter` (`/viral-idea-hunter`): anti-cliché sources, rubric ≥ 8/10, rotation, `tools/idea_hunter/idea_history.json` | 3 pitches + the verbatim question; the locked idea's production prompt |
+| X2 | Script | zack-style-3d SCRIPT.md (architecture, chain, shot table) · `python3 tools/x3d_script_check.py <script.txt>` ≥ 85 | projects/<v>/script.txt + shots.md |
+| X3 | Voice → timings | ElevenLabs → `x3d_sync.transcribe` → `tools/tighten_vo.py --max 0.30 --lead 0.05` | projects/<v>/words.json |
+| X4 | Shots | one `projects/<v>/shots/sNN.py` per shot · CAMERA_MOTION + CHARACTERS + CUTAWAYS_PROPS + LOOK_SHADERS + STAGE_LIGHT · `blender_engine/render.py --still N` at full size, then all frames | renders/<shot>/<preset>/shot.json |
+| X5 | Assemble | `projects/<v>/spec.json` · `python3 tools/x3d_sync.py <v>` (no WARN) · `npx remotion render X3d-<v> …` | public/x3d/<v>/build.json |
+| X6 | Master + QA | `bash tools/x3d_master.sh … <v>` (x3d_qa PASS) · `qa_motion.py` · QA_CHECKLIST by eye | "Caught and fixed" list |
+| X7 | Upload pack | COMMANDS.md §5 (title, description, pinned sources, AI disclosure) · zack-style-3d LESSONS.md updated | projects/<v>/youtube.md |
+
 ## Other commands
 - `/setup-account` — a new Claude account or fresh cloud environment (tools, sound library, keys, proof render).
-- Thumbnails / banners: Christian → THUMBNAILS.md + ThumbKit; Stickman → stickman SKILL.md §0b; Jobs → jobs-channel TEXT_AND_SOUND §1.
+- Thumbnails / banners: Christian → THUMBNAILS.md + ThumbKit; Stickman → stickman SKILL.md §0b; Jobs → jobs-channel TEXT_AND_SOUND §1;
+  3D explainer → zack-style-3d SKILL.md §1 (own look).
+- `/viral-idea-hunter` — 3D explainer channel ideas (3 per round, researched + sourced + scored, never repeated).
 - Jobs trigger commands: /walk-heavy /crawl-tight /climb-ladder /brace-impact /exhausted-slump /flinch-hazard /swing-heavy-tool
   /precision-craft /haul-load /operate-lever-valve /pour-molten-liquid /cam-macro-hands /cam-whip-cut /cam-dolly-tension
   /cam-pov-hazard /shift-progression (Jobs channel only).

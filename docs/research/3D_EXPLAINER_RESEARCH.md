@@ -28,8 +28,9 @@ summaries. Re-open the links on the PC when a detail matters.
 - Uncanny-valley research (meta-analysis cited by Simply Psychology): mismatch between realism levels and stiff motion is the main
   trigger → keep ONE consistent level of stylisation and spend effort on motion (blinks, eye darts, weight shift, overshoot).
 - Colour transform: Blender **AgX** has smooth highlight roll-off; **Khronos PBR Neutral** keeps base colours truest (good for
-  product/brand colours, can clip metal highlights). Default = AgX "Medium High Contrast"; switch to PBR Neutral for colour-coded
-  diagrams (`studio_rig.color(mode='neutral')`).
+  product/brand colours, can clip metal highlights). **Tested 2026-12-14:** AgX turned the saturated glow core and the red cut
+  caps pastel/white, so the house DEFAULT is **PBR Neutral** (Medium High Contrast); AgX on request
+  (`build_stage(color_mode="agx")`).
 
 ## 3. Script & retention
 - 🟡 Reverse-engineered templates agree: open MID-ACTION or on a visceral question (no set-up), a pivot line ("Now…",

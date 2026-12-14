@@ -2,6 +2,7 @@ import React from 'react';
 import {Composition} from 'remotion';
 import './fonts';
 import {JobsCompositions} from './jobs/JobsRoot';
+import {X3dCompositions} from '../remotion_studio/src/X3dRoot';
 import {CharacterSheet} from './CharacterSheet';
 import {FathersSheet} from './FathersSheet';
 import {ClipsEdit, clipsEditDuration} from './ClipsEdit';
@@ -250,5 +251,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="TBNFaceSheet" component={TBNFaceSheet} durationInFrames={1} fps={FPS} width={1860} height={1410} />
     <Composition id="MonkStudy" component={MonkStudy} durationInFrames={300} fps={FPS} width={W} height={H} />
     <JobsCompositions />
+    <X3dCompositions />
   </>
 );

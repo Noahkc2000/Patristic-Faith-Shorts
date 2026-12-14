@@ -1,0 +1,142 @@
+[
+ {
+  "word": "He",
+  "start": 0.05,
+  "end": 0.13
+ },
+ {
+  "word": "just",
+  "start": 0.25,
+  "end": 0.41
+ },
+ {
+  "word": "broke",
+  "start": 0.49,
+  "end": 0.71
+ },
+ {
+  "word": "the",
+  "start": 0.75,
+  "end": 0.87
+ },
+ {
+  "word": "one",
+  "start": 1.07,
+  "end": 1.27
+ },
+ {
+  "word": "rule",
+  "start": 1.37,
+  "end": 1.63
+ },
+ {
+  "word": "in",
+  "start": 1.67,
+  "end": 1.75
+ },
+ {
+  "word": "this",
+  "start": 1.79,
+  "end": 1.93
+ },
+ {
+  "word": "lab.",
+  "start": 2.01,
+  "end": 2.31
+ },
+ {
+  "word": "Inside",
+  "start": 2.61,
+  "end": 2.95
+ },
+ {
+  "word": "this",
+  "start": 2.99,
+  "end": 3.15
+ },
+ {
+  "word": "capsule,",
+  "start": 3.21,
+  "end": 3.61
+ },
+ {
+  "word": "the",
+  "start": 3.87,
+  "end": 3.97
+ },
+ {
+  "word": "core",
+  "start": 4.03,
+  "end": 4.27
+ },
+ {
+  "word": "runs",
+  "start": 4.33,
+  "end": 4.53
+ },
+ {
+  "word": "at",
+  "start": 4.57,
+  "end": 4.71
+ },
+ {
+  "word": "900",
+  "start": 4.81,
+  "end": 5.33
+ },
+ {
+  "word": "degrees.",
+  "start": 5.39,
+  "end": 5.89
+ },
+ {
+  "word": "Crack",
+  "start": 6.19,
+  "end": 6.41
+ },
+ {
+  "word": "the",
+  "start": 6.43,
+  "end": 6.51
+ },
+ {
+  "word": "glass,",
+  "start": 6.55,
+  "end": 6.95
+ },
+ {
+  "word": "and",
+  "start": 7.11,
+  "end": 7.19
+ },
+ {
+  "word": "the",
+  "start": 7.21,
+  "end": 7.31
+ },
+ {
+  "word": "pressure",
+  "start": 7.35,
+  "end": 7.65
+ },
+ {
+  "word": "spikes",
+  "start": 7.79,
+  "end": 8.05
+ },
+ {
+  "word": "to",
+  "start": 8.11,
+  "end": 8.25
+ },
+ {
+  "word": "300",
+  "start": 8.33,
+  "end": 8.93
+ },
+ {
+  "word": "PSI.",
+  "start": 8.99,
+  "end": 9.59
+ }
+]
