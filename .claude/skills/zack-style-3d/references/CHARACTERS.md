@@ -17,7 +17,10 @@ h = Human("Tech", gender=1.0, age=0.45, muscle=0.55, weight=0.5, height=0.55, pr
 - **gender 0 = female, 1 = male** (0.5 = androgynous). age 0 = 1 yr, 0.1875 = 11, 0.5 = 25, 1 = 90.
 - `seed` gives each person a unique face (symmetric seeded face targets on top of the house face: eyes +35 %).
 - `ancestry` = (African, Asian, Caucasian) weights; pick `skin` to match: `skin_light`, `skin_tan`, `skin_medium`, `skin_deep`.
-- Hair: `bald, buzz, short, side_part, curly, long_bob, bun, ponytail` (sculpted shells, matte sheen; no particles).
+- Hair: `bald, buzz, short, side_part, curly, long_bob, bun, ponytail` = a sculpted scalp shell + thousands of strand
+  curves (Blender hair curves, satin Principled Hair). Long hair hangs as a curtain; buns/tails are wrapped strands.
+- `lip` and `eye_color` default to None = automatic (lip from the skin tone, eyes from a seeded natural pool).
+- Women (gender < 0.5) automatically get the feminine face set, the rounded hairline, thin arched brows, longer lashes.
 - Clothes: top `tshirt | longsleeve | tank`, neck `crew | v`, `rib` = colour of the collar/sleeve rib bands (default the shirt colour); bottom `pants | shorts`; parametric sneakers (`shoes` upper colour, `sole` colour); covered skin
   is hidden (no poke-through). Solid mid-saturation colours.
 - Build time ≈ 10–15 s per person; render ≈ 20–25 s/frame at draft in the cloud.
@@ -48,3 +51,14 @@ determined, squint, eyes_closed` + visemes `v_A v_E v_O v_M v_F v_X` (simple tal
 - Thin dark line can show at a short-sleeve hem; the ponytail hides in a pure front view (turn the head or camera ≥ 20°).
 - Finger curl sign is not yet verified on every pose — check hands in close-ups.
 - Large arm raises (arms_up) can stretch the shirt at the armpit — keep them brief or use a tank top.
+
+## 5. APPEAL CHECK — every new person, before any shot (owner 2026-12-14: "pleasing, normal … not creepy")
+Render a 3/4 portrait (`az -25`, 0.8 m, preview) AND a smile, look at them at full size, and pass all of these:
+1. Eyes open and alive (iris + catchlight visible, no red/dark corners, lids not sleepy, lashes not eyeliner).
+2. Brows soft, darker than grey hair, the woman's thinner and higher.
+3. Hairline natural: no helmet edge, no square corners on women, no bald temples, nothing crossing the face.
+4. No blotches, stripes, teal or grey streaks on skin or hair (rim colour on people = near-white).
+5. The person reads as their gender and AGE at phone size (an adult woman is not a child).
+6. Mouth at rest closed with a faint pleasant corner (REST_FACE); no teeth gap, no lipstick look.
+7. Smile reaches the eyes slightly (cheeks + lid slit), never a grimace; shock/fear never ghoulish.
+If any fails: fix it in `human.py` for EVERYONE (not one shot), log it in LESSONS.md, render again.

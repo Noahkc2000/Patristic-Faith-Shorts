@@ -26,3 +26,21 @@
 | Thin hair-like cracks | too many small steps, 1.6 mm wide | 2.8 mm ribbons, 12 straight runs with sharp kinks |
 | Label ring on the floor under the core | tracking used the object origin (at its base) | `track_points` uses the bounding-box centre |
 | Label repeated the caption ("THE CORE" + "THE CORE RUNS") | label written from the script | labels ADD information (a part name, a number), never the caption's words |
+
+## Character appeal pass, 2026-12-14 (owner: "pleasing, normal, good and not creepy" — top priority)
+| Seen | Cause | Rule / fix (in the code now) |
+|---|---|---|
+| Sleepy, dead stare | CC0 lids rest half-closed | house face targets open the lids (eye-height1/2/3 + eyefold-up) |
+| Red sliver in the eye corners | socket skin glowing through SSS | per-vertex `eye_socket` shade, no SSS there; eyeball `EYE_GROW` 1.12 |
+| Brows like rubber stamps | solid ribbed slab | feathered alpha brow material with hair strokes |
+| Thick black "eyeliner" lashes | long solid lash cards | lashes shortened toward their roots (`LASH_LEN` 0.35, women +0.12), brown not black |
+| Same pink lipstick + green eyes on everyone | fixed defaults | lip = skin shade mixed with rose; eye colour from a seeded pool (mostly browns) |
+| Bald temples / hole on the crown | nearest-point wrap onto the ear; Shrinkwrap rays through the scalp | own radial BVH ray-cast onto the smoothed head; explicit hairline knots, gaussian-rounded |
+| Box / cape bob | hanging solid shell | shell = scalp cap only; hanging hair = strands that fall like a CURTAIN from the widest point above |
+| Blotches on a woman's cheeks | (1) strands lying ON the cheek; (2) clumping dragged short strands down a guide's path | curtain collider; clump pull ≤ 8 mm and only along the strand's own length |
+| The bun woman read as a man | broad jaw/neck, square hairline | FEMININE face set scaled by gender (narrower jaw + neck, fuller lips, higher thinner brows, longer lashes, adult face length); rounded female hairline arch; seeded variety draws only the softer half of "manly" ranges for women |
+| A grown woman read as a child | big house eyes + round face | women: eye boost reduced, face a little longer/narrower |
+| Grey/white streak on black hair, blue-white grey hair | wet-look hair spec + cyan rim | satin hair (roughness 0.4, no coat, IOR 1.45, 20–35 % diffuse mix); grey hair not brightened + a touch warm; people rim near-white `#DDEBF5` |
+| Bun = smooth black ball | bun strands built at the bone-local position (inside the head) | coil strands built from the bun's WORLD position before parenting |
+| Pale washed-out light skin | `skin_light` too pale under the key | `skin_light` = `#E8B996` |
+| White brows on an older man | brows = hair colour | brows of grey/blond hair mixed 45 % toward dark brown |

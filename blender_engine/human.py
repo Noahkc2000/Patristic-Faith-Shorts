@@ -339,7 +339,12 @@ class Human:
                               ("mouth/mouth-upperlip-volume-incr", 0.3), ("mouth/mouth-lowerlip-volume-incr", 0.35),
                               ("mouth/mouth-cupidsbow-incr", 0.35), ("eyebrows/eyebrows-trans-up", 0.35),
                               ("nose/nose-scale-horiz-decr", 0.2), ("cheek/l-cheek-bones-incr", 0.2),
-                              ("cheek/r-cheek-bones-incr", 0.2)):
+                              ("cheek/r-cheek-bones-incr", 0.2),
+                              # an ADULT face: a little longer and narrower, eyes not enlarged as much (with the
+                              # house eye boost the bob woman read as a 12-year-old, 2026-12-14)
+                              ("head/head-scale-vert-incr", 0.18), ("head/head-scale-horiz-decr", 0.12),
+                              ("cheek/l-cheek-volume-decr", 0.25), ("cheek/r-cheek-volume-decr", 0.25),
+                              ("eyes/l-eye-scale-incr", -0.12), ("eyes/r-eye-scale-incr", -0.12)):
                 out[path] = out.get(path, 0.0) + val * fem
         out.update(face or {})
         if seed:
@@ -927,7 +932,7 @@ class Human:
         "curly": dict(front=0.36, thick=0.02, side_thick=0.012, drop=0.0, lift=0.008, sheen=0.12, curl=1.0,
                       strands=11000, strand_len=0.022, strand_lift=0.004, strand_r=0.0003, clump=0.35, coils=3.0,
                       coil_r=0.0018, clump_size=10),
-        "long_bob": dict(front=0.44, thick=0.009, side_thick=0.007, drop=0.11, lift=0.004, sheen=0.35, flow="down",
+        "long_bob": dict(front=0.40, thick=0.009, part=0.03, side_thick=0.007, drop=0.11, lift=0.004, sheen=0.35, flow="down",
                          strands=14000, strand_len=0.2, strand_lift=0.003, clump=0.6, temple=0.0, sideburn=-0.01),
         "bun": dict(front=0.36, thick=0.005, side_thick=0.004, drop=0.0, lift=0.002, sheen=0.35, bun=True,
                     flow="back", strands=9000, strand_len=0.09, strand_lift=0.0012, clump=0.45, temple=0.0,
@@ -1033,8 +1038,8 @@ class Human:
         nape_z = eye[2] + cfg.get("nape", -0.088)
         kt = [0.0, 0.5, 0.95, ear_th - 0.34, ear_th - 0.17, ear_th + 0.02, ear_th + 0.3, ear_th + 0.62, np.pi]
         if cfg.get("hang"):      # long hair covers the ears: the cap comes down over them
-            kz = [front_z, front_z, temple_z, eye[2] - 0.005, eye[2] - 0.03, eye[2] - 0.04, eye[2] - 0.05,
-                  eye[2] - 0.065, nape_z]
+            kz = [front_z, front_z - 0.003, front_z - 0.012, eye[2] - 0.005, eye[2] - 0.03, eye[2] - 0.04,
+                  eye[2] - 0.05, eye[2] - 0.065, nape_z]
         else:
             kz = [front_z, front_z + 0.002, temple_z, side_z, side_z, ear_top + 0.007, ear_top + 0.002,
                   eye[2] - 0.05, nape_z]
