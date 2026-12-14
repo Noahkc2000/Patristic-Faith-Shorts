@@ -14,9 +14,10 @@ def build(ctx):
     s = K.dock_scene()
     g = s["g"]
     # patches, not a white-out: the paint must still read as a ship (first try at 0.78 turned it into a white model)
-    for k, sc, amt in (("deck", 70.0, 0.5), ("hull", 45.0, 0.42), ("dark", 80.0, 0.5)):
+    # fine, soft rime (a coarse sharp noise read as camouflage — 2026-12-14)
+    for k, sc, amt in (("deck", 320.0, 0.62), ("hull", 260.0, 0.5), ("dark", 300.0, 0.6)):
         K.overlay(g[k], "frost", [(1, 0.05, "linear"), (34, amt, "outCubic"), (ctx.frames, amt + 0.02, "linear")],
-                  noise_scale=sc)
+                  noise_scale=sc, sharp=2.2)
     moon = bpy.data.objects["Moon"]
     moon.data.energy *= 1.5
     moon.data.color = (0.55, 0.7, 1.0)

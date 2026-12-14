@@ -520,7 +520,7 @@ def dock_scene(crack_frames=None, fold_keys=None, lines=True, far=True):
 
 
 # --------------------------------------------------------------------------------------------- material overlays
-def overlay(mat, kind, keys, noise_scale=60.0):
+def overlay(mat, kind, keys, noise_scale=60.0, sharp=7.0):
     """Blend a second surface over an existing material, keyed 0→1: kind='frost' spreads in noisy patches (frost
     forming), kind='glass' fades the whole surface to ice-blue glass. keys = [(frame, amount, ease)]."""
     from blender_engine.camera_and_motion import ease as E
@@ -557,8 +557,8 @@ def overlay(mat, kind, keys, noise_scale=60.0):
         ma.operation = "MULTIPLY_ADD"
         ma.use_clamp = True
         nt.links.new(add.outputs[0], ma.inputs[0])
-        ma.inputs[1].default_value = 7.0
-        ma.inputs[2].default_value = -7.0
+        ma.inputs[1].default_value = sharp
+        ma.inputs[2].default_value = -sharp
         fac = ma.outputs[0]
     nt.links.new(fac, mix.inputs["Fac"])
     nt.links.new(src, mix.inputs[1])
