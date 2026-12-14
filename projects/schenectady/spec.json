@@ -350,6 +350,17 @@
      "dur": 1.4,
      "side": "left",
      "color": "#52E8FF"
+    },
+    {
+     "xy": [
+      0.75,
+      0.5
+     ],
+     "text": "NO EDGE",
+     "at": 3.75,
+     "dur": 0.8,
+     "side": "left",
+     "color": "#FF4D4D"
     }
    ],
    "sfx": [
