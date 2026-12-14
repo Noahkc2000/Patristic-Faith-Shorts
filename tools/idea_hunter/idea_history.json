@@ -282,11 +282,19 @@
         "longform": 9
       },
       "saturation": "MED-LOW — engineering/materials pages and course notes; no film; few general-audience retellings of the 'parked, calm weather' angle",
-      "status": "pitched",
+      "status": "approved",
       "total": 8.88,
       "id": 1,
       "round": 1,
-      "date": "2026-12-14"
+      "date": "2026-12-14",
+      "feedback": [
+        {
+          "date": "2026-12-14",
+          "text": "owner asked for the script (2026-12-14)"
+        }
+      ],
+      "approved_on": "2026-12-14",
+      "video": "schenectady"
     },
     {
       "title": "Your Lungs' Alarm Doesn't Measure Oxygen",
