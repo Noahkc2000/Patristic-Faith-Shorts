@@ -193,6 +193,9 @@ def bar(mat):
         u = max(-1.0, min(1.0, (z - ZN) / (NECK_W * 1.2)))
         dz = STRETCH * 0.5 * (1 + math.sin(u * math.pi / 2))     # 0 below the neck → STRETCH above
         sk.data[i].co = (x * s, y * s, z + dz)
+    # an un-keyed shape key rendered at full strength in s08 (the bar looked already stretched): key it to 0
+    sk.value = 0.0
+    sk.keyframe_insert("value", frame=1)
     return ob
 
 
