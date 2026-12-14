@@ -49,3 +49,4 @@
 | Balloon / puffed sleeves | sleeve ends tapered onto the arm | only the collar tapers onto the skin; sleeves stay open tubes; thinner rib hems (3.4 mm) |
 | Green patch under a man's jaw | saturated shirt bounce + skin reflection | garment colour desaturated 75 % on diffuse/glossy bounce rays (camera still sees full colour) |
 | A grown woman looked about twelve | age 0.4 = 32 % MakeHuman CHILD shape | adults use age 0.5–0.9 (engine logs a note below 0.5) |
+| Open mouths glowed bright red (shock/surprise) | mouth lining lit by skin SSS | mouth interior (normals facing the teeth centre, behind the teeth front) uses the dark socket shade, no SSS |

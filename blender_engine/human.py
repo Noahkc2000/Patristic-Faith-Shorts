@@ -583,6 +583,17 @@ class Human:
             tint *= 1 - (lid * 0.07)[:, None] * np.array([1.0, 1.25, 1.1])
             out = 1 if c0[0] > 0 else -1
             warm(c0 + np.array([out * 0.016, -0.004, -0.034]), 0.017, 0.55)      # cheek
+        # MOUTH interior (lining behind the lips): faces whose normal points back toward the middle of the mouth,
+        # behind the front of the teeth. Lit by SSS it glowed bright red in every open mouth (2026-12-14).
+        tids = np.r_[_group_indices(self.groups, "helper-upper-teeth"), _group_indices(self.groups, "helper-lower-teeth")]
+        if len(tids):
+            tc = self.V[tids].mean(axis=0)
+            front_y = self.V[tids][:, 1].min()
+            rel = tc - V
+            d = np.linalg.norm(rel, axis=1)
+            inward = np.einsum("ij,ij->i", N, rel / (d[:, None] + 1e-9))
+            inside = (d < 0.045) & (V[:, 1] > front_y - 0.004)
+            sock = np.maximum(sock, inside * np.clip((inward - 0.0) / 0.3, 0, 1) * 1.0)
         mid = (eyes[0] + eyes[1]) / 2
         face = V[np.abs(V[:, 0] - mid[0]) < 0.01]
         face = face[(face[:, 2] < mid[2] - 0.015) & (face[:, 2] > mid[2] - 0.06)]
