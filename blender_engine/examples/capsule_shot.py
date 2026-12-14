@@ -11,6 +11,11 @@ SHOT = dict(frames=90, fps=30)          # 3.0 s
 def build(ctx):
     parts = cutaway.capsule()
     studio_rig.build_stage("bright", scale=0.42, center=(0, 0, 0.22))
+    # The wide 26 mm hook sees the cyclorama's back-right curve, which the key never reaches → a muddy grey corner.
+    # A soft wash aimed at the wall only (narrow spread, away from the capsule) keeps the backdrop clean and bright.
+    wash = studio_rig.area_light("CycWash", (0.6, -0.4, 1.5), (2.6, 1.3, 0.9), size=1.6, watts=180, temp=6500,
+                                 spread_deg=50)
+    wash.visible_camera = False
     rig = CamRig(target=(0, 0, 0.13), dist=1.0, az=-52, el=16, lens=26, fstop=2.8, focus_offset=(0, 0, 0.03))
     rig.hook_whip(1, frames=12, to_dist=0.64, az=-44, el=12)     # 0.0–0.4 s hook push-in
     rig.creep(13, 90, scale=0.9, az=-40)                          # never static
