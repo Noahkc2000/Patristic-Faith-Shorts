@@ -29,6 +29,11 @@ Do this before writing any scene code. Explain everything in plain, simple sente
 4c. OPENER FAMILY: load `.claude/skills/swipe-stopper/SKILL.md`, run `python3 tools/pick_opener.py --type <type>`, choose the
    family (say why + the last two used), and meet the swipe-stop contract. The 3 hook options below come from that family
    (or one each from the picker's top 3). Add the row to `docs/opener_log.md` when the video ships.
+4d. VARIATION PROFILE (owner 2026-12-14): load `.claude/skills/variation-engine/SKILL.md`, run
+   `python3 tools/plan_variation.py --type <type> --suggest --dur <s>` (add `--fix "opener=<family from 4c>"`), keep what the
+   story wants, swap the rest, then `--check "<profile>"` → no FAIL. Write the script to its TIMING MAP (when H0–H4 happen).
+   Show a short "Variation" block (what is new vs the last 3 videos) + the ONE extra signal this video is built for
+   (comment / share / save / rewatch / subscribe). Add the row to `docs/variation_log.md` when the video ships.
 5. WRITE the LAST LINE FIRST (the hidden-ending payoff), then 3 hook options built as a HOOK STACK (picture + line 1 + on-screen
    text say the same tension; line 1 ≤ 15 words; readable on mute by ~1 s; CHANNEL_DIRECTION.md §8A) — say which you'd pick and why, the script with real spellings at the CHOSEN LENGTH (step 4b), and the
    ElevenLabs version (years as words, respellings, "…" pauses, no break tags). Check the script against the wording table
@@ -45,6 +50,11 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    or symbol NAMED in a plain line (and shown with a match cut); every name/place/date tagged; the argument as a numbered chain
    with no skipped step; the payoff understood, not just felt. Fix gaps with short plain lines (cut setup to make room) and
    include the "Clarity check" block in the message to the owner. Clarity wins over a clever line.
+5d. ACCURACY (owner 2026-12-14): load `.claude/skills/scholar-script/SKILL.md` — research brief, COMMON_TRAPS pass, the
+   claim ledger `docs/<video>/claims.md` and `python3 tools/qa_claims.py <script.txt> docs/<video>/claims.md --sources`
+   → 100/100 (wording as strong as the evidence: debated = hedged, tradition = labelled), the fact-illustration plan
+   (verse cards, word cards, number basis, layer labels), the SIGNATURE_VOICE "one of a kind" test. Show an "Accuracy
+   check" block (claims · tiers · anything debated and how it is worded).
 6. PLAN THE PICTURE: a beat map in ~3-second windows — words · what appears/changes on screen · camera · face/gesture ·
    sound · which toolbox device. Flag any window where nothing changes or a named thing isn't shown, and fix it. Mark the frame-1 action and the cut by
    ~1.5 s, on-screen labels for names/dates/verses (mute viewers), and check every device against the brainrot table (§8E).
