@@ -52,6 +52,31 @@ breath) — the hidden mechanism inside the familiar thing is the hook.
    and trade pages → fresh.
 5. Score it (§2). Under 8/10 → **discard silently** (log it with `status: discarded` so it is never re-checked).
 
+## 1b. The CURRENT lane (owner 2026-12-14) — rare, only for the truly big ones
+The owner leaves the door open for current events and new discoveries "for future sustainable ideas" — but only when one
+is as interesting as the best stories from the past. Most weeks NOTHING qualifies; that is expected. Never pad a round with
+news.
+**It qualifies only if ALL are true:**
+1. **Magnitude:** it would beat or equal the best past ideas — novelty ≥ 9 and a total ≥ 8.5 on the rubric (higher than
+   the normal 8.0 bar). "Interesting news" is not enough; it must make people say "wait, WHAT?" and fit the cutaway format
+   (a hidden mechanism the camera can show: a new material, a failure, a body response, a discovery's physics).
+2. **Facts settled:** confirmed by a PRIMARY source (official agency statement or preliminary report, a peer-reviewed paper,
+   a museum / university / space-agency release) + one reputable outlet. No rumours, social posts or single-source
+   claims. For accidents, wait for the investigators' preliminary facts; NEVER guess a cause before they state one — the
+   video may only explain the mechanism they have named, or the general physics, clearly labelled.
+3. **Respectful:** no ongoing tragedy with victims still being counted, no politics or culture-war events, nothing that
+   could read as profiting from grief. A discovery, a rescue, a record, a near miss or a finished investigation is ideal.
+4. **Shelf life:** still worth watching in a year (the mechanism outlasts the headline), and buildable before interest
+   peaks (a draft in ~2–4 days).
+**Where to look:** agency press rooms and preliminary reports (NTSB, CSB, MAIB, ATSB, TSB, BEA, NASA, ESA, USGS, NOAA),
+journal news pages (Nature, Science, NEJM, Cell Press), university and museum announcements, archaeology releases,
+reputable wire services (AP, Reuters) for the date and basic facts only.
+**Pitching:** at most ONE current idea per round, marked **[CURRENT — as of <date>]**, with its primary source and what is
+still unknown. In the script: dated wording ("In March 2027, investigators found…"), nothing stated as more certain than
+the source, and the pinned comment says "facts as of <date>". YouTube: follows the misinformation + sensitive-events
+rules in zack-style-3d; no victim faces, names only if officially released and relevant.
+Log it like any idea (`hunter.py add`, add `"current": true` and `"as_of"`).
+
 ## 2. The 4-point rubric (score 0–10 each; PASS = average ≥ 8.0 and no point below 7)
 1. **2-Second Visual Cutaway Test** — can the first 2 s and the key reveal be shown as a crisp 3D cutaway, cross-section,
    X-ray or simulation that reads on mute at phone size?

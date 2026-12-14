@@ -28,3 +28,8 @@ channel's video title in the results. HIGH → drop unless the MECHANISM angle i
 cutaway angle; LOW → ideal. Record the evidence in `saturation`.
 The owner's 10-second check before production: type the topic into YouTube Shorts search; if a big channel has it with
 1M+ views, tell Claude → `hunter.py set <id> rejected --feedback "seen on YouTube"` and pick again.
+
+## Current lane wells (rare — see SKILL.md §1b; bar: novelty ≥ 9, total ≥ 8.5, facts settled)
+Agency press rooms + preliminary reports (NTSB, CSB, MAIB, ATSB, TSB Canada, BEA, NASA, ESA, JAXA, USGS, NOAA) · journal
+news (Nature News, Science, NEJM, Cell Press, PNAS highlights) · university / museum / archaeology releases · AP and Reuters
+only for dates and basic facts. Skip: social posts, single-outlet scoops, anything with a cause still being guessed.
