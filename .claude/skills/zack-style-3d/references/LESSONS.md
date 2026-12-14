@@ -55,3 +55,4 @@
 | Bright red tongue "bean" in open mouths | tongue colour + SSS | tongue `#8E4148`, low SSS |
 | Two tiny skin triangles beside the collar | collar thinned to 12 % on the skin + edge straightening shrank it → the kept skin ring poked through | shirt 11 mm, collar taper floor 30 %, straighten 12; check every new garment edge zoomed in, and with HIDE=Body to tell holes from poke-through |
 | Hook frame 1 showed the rest T-pose / neutral face, the reaction only from frame 2 | `pose/face/look(1, …, frames=1)` blended TO frame 2 | `frames ≤ 1` = a SNAP keyed on the frame itself (pose, face, look) |
+| Big grey smudge in the top corner of a wide product hook (capsule f1–40) | a 26 mm lens sees the cyclorama curve the key never reaches; looks like a stray object | check frame 1 of every wide shot for unlit cyc; add a soft `area_light` wash aimed at the wall only (narrow spread, `visible_camera=False`) in that shot — never change the stage default |
