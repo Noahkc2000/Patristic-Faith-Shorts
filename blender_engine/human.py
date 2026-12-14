@@ -246,7 +246,8 @@ class Human:
         af, as_, ca = ancestry
         # ---- shape: macro targets + a unique face (seeded small offsets on face targets)
         w = macro_weights(gender, age, muscle, weight, height, proportions, af, as_, ca)
-        w.update(self._face_targets(face, seed))
+        self.gender = gender
+        w.update(self._face_targets(face, seed, gender))
         V = v0.copy()
         for rel, k in w.items():
             t = _target(rel)
@@ -282,7 +283,7 @@ class Human:
                     roots = self.V[ids][d_body <= np.percentile(d_body, 30)]
                     _, nn = cKDTree(roots).query(self.V[ids])
                     root = roots[nn]
-                    self.V[ids] = root + (self.V[ids] - root) * self.LASH_LEN
+                    self.V[ids] = root + (self.V[ids] - root) * (self.LASH_LEN + 0.12 * float(np.clip(1 - 2 * gender, 0, 1)))
                 ob = self._mesh(f"{name}_{part.split('-', 1)[1]}", ids, [faces[i] for i in fi], None, None)
                 self.parts[part] = ob
         self._unit_keys()
@@ -299,7 +300,14 @@ class Human:
         self._materials(skin, lip)
         self._eyes(eye_color)
         self.hair = self._hair(hair, hair_color) if hair and hair != "bald" else None
-        self.brows = self._brows(hair_color) if brows else None
+        if brows:
+            # brows stay a touch darker than grey/blond hair (white brows on an older man washed the face out) and
+            # women get the thinner, higher-arched profile
+            lum_h = sum(int(hair_color.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) / 765
+            bcol = _mix_hex(hair_color, "#3A2C24", 0.45) if lum_h > 0.4 else hair_color
+            self.brows = self._brows(bcol, "thin" if gender < 0.35 else "natural")
+        else:
+            self.brows = None
         self.clothes = self._outfit(outfit or {})
         for ob in self.coll.objects:
             if ob.type == "MESH" and subdiv and ob not in (self.eye_l, self.eye_r, self.cornea_l, self.cornea_r):
@@ -312,7 +320,7 @@ class Human:
             f"{len(self.body.data.shape_keys.key_blocks) - 1} face units")
 
     # ---------------------------------------------------------------- build helpers
-    def _face_targets(self, face, seed):
+    def _face_targets(self, face, seed, gender=0.5):
         """A unique face: explicit {'nose/nose-scale-horiz-incr': 0.4, …} plus small seeded variety."""
         # house style: slightly larger eyes read better at phone size (applied to everyone, before the seeded variety)
         # + smooth, non-anatomical chests (all-ages explainer look; under knit shirts the point showed through)
@@ -322,6 +330,17 @@ class Human:
         for sd in ("l", "r"):
             out.update({f"eyes/{sd}-eye-height1-incr": 0.5, f"eyes/{sd}-eye-height2-incr": 0.7,
                         f"eyes/{sd}-eye-height3-incr": 0.4, f"eyes/{sd}-eye-eyefold-up": 0.5})
+        # FEMININE face for women (owner 2026-12-14: the bun woman read as a man — broad jaw, thick neck, low flat
+        # brows). MakeHuman's gender macro alone leaves the jaw and neck wide; scaled by how female the person is.
+        fem = float(np.clip(1.0 - 2.0 * gender, 0.0, 1.0))
+        if fem > 0:
+            for path, val in (("chin/chin-width-decr", 0.45), ("chin/chin-triangle", 0.15), ("head/head-oval", 0.35),
+                              ("neck/neck-scale-horiz-decr", 0.5), ("neck/measure-neck-circ-decr", 0.35),
+                              ("mouth/mouth-upperlip-volume-incr", 0.3), ("mouth/mouth-lowerlip-volume-incr", 0.35),
+                              ("mouth/mouth-cupidsbow-incr", 0.35), ("eyebrows/eyebrows-trans-up", 0.35),
+                              ("nose/nose-scale-horiz-decr", 0.2), ("cheek/l-cheek-bones-incr", 0.2),
+                              ("cheek/r-cheek-bones-incr", 0.2)):
+                out[path] = out.get(path, 0.0) + val * fem
         out.update(face or {})
         if seed:
             rng = np.random.default_rng(seed)
@@ -340,7 +359,11 @@ class Human:
                     (("eyes/l-eye-scale-incr", "eyes/r-eye-scale-incr"), -0.2, 0.3),
                     (("eyes/l-eye-bag-incr", "eyes/r-eye-bag-incr"), 0.0, 0.4),
                     (("forehead/forehead-scale-vert-incr",), -0.3, 0.4), (("neck/neck-scale-horiz-incr",), -0.2, 0.4)]
+            manly = ("chin/chin-width-incr", "head/head-square", "neck/neck-scale-horiz-incr", "nose/nose-hump-incr",
+                     "nose/nose-scale-horiz-incr", "chin/chin-prominent-incr")
             for paths, lo, hi in pool:
+                if fem > 0 and paths[0] in manly:          # women draw only the softer half of these ranges
+                    hi = lo + (hi - lo) * (1 - 0.7 * fem)
                 v = float(rng.uniform(lo, hi))
                 for p in paths:
                     if (DATA / "targets" / (p + ".target.gz")).exists() and p not in (face or {}):
@@ -1015,8 +1038,23 @@ class Human:
         else:
             kz = [front_z, front_z + 0.002, temple_z, side_z, side_z, ear_top + 0.007, ear_top + 0.002,
                   eye[2] - 0.05, nape_z]
+        if getattr(self, "gender", 0.5) < 0.35 and not cfg.get("hang"):
+            # a woman's hairline is a ROUNDED arch that starts curving down early and meets the ear without a corner
+            # or a sideburn (the short-hair knots gave the bun woman a square, mannish cap, 2026-12-14)
+            kz = [front_z, front_z - 0.003, front_z - 0.014, side_z + 0.012, side_z + 0.004, ear_top + 0.006,
+                  ear_top + 0.002, eye[2] - 0.05, nape_z]
         order = np.argsort(kt)
-        line = np.interp(ath, np.array(kt)[order], np.array(kz)[order])
+        g = np.linspace(0, np.pi, 721)
+        lg = np.interp(g, np.array(kt)[order], np.array(kz)[order])
+        # round every knot (the linear segments left hard corners at the temples): gaussian along the angle,
+        # mirrored at 0 and π so the front centre and the nape stay level
+        sig = 0.10 / (np.pi / 720)
+        kk = np.arange(-int(3 * sig), int(3 * sig) + 1)
+        ker = np.exp(-0.5 * (kk / sig) ** 2)
+        ker /= ker.sum()
+        pad = len(kk) // 2
+        lg = np.convolve(np.r_[lg[pad:0:-1], lg, lg[-2:-pad - 2:-1]], ker, mode="valid")
+        line = np.interp(ath, g, lg)
         if cfg["drop"] > 0:   # hanging styles: sides and back go down to the drop line, the face stays open
             face_open = ath < cfg.get("open", 1.05)
             line = np.where(face_open, line, ear_z - cfg["drop"])
@@ -1109,6 +1147,57 @@ class Human:
                 bun.rotation_euler = (math.radians(-15), 0, 0)
             M.assign(bun, mat)
             _bone_parent(bun, self.arm, "head")
+            if self.hair_strands is not None:      # the bun / tail itself is wrapped hair, not a smooth ball
+                rad_b = 0.042 if cfg.get("bun") else 0.03
+                bs = self._coil_strands(np.array(bun.location), rad_b, np.array([cx, cy, cz]), color, cfg_full,
+                                        tail=bool(cfg.get("tail")), tilt=math.radians(-15))
+                _bone_parent(bs, self.arm, "head")
+                self.bun_strands = bs
+        return ob
+
+    def _coil_strands(self, c, R, head_c, color, cfg, tail=False, tilt=0.0):
+        """Strands lying ON a bun (concentric twisted loops around the axis that points away from the head) or along
+        a ponytail (from its root to its tip with a slow twist)."""
+        rng = np.random.default_rng(abs(hash(self.name + "bun")) % (2 ** 31))
+        n, segs = (2600, 14) if not tail else (2200, 16)
+        out = np.zeros((n, segs + 1, 3))
+        if not tail:
+            ax = c - head_c
+            ax /= np.linalg.norm(ax)
+            e1 = np.cross(ax, [0, 0, 1.0])
+            e1 /= np.linalg.norm(e1)
+            e2 = np.cross(ax, e1)
+            for i in range(n):
+                phi0 = np.arccos(rng.uniform(-0.55, 0.98))           # from the tip of the dome to under its belly
+                a0 = rng.uniform(0, 2 * np.pi)
+                span = rng.uniform(1.6, 3.2)
+                for k in range(segs + 1):
+                    t = k / segs
+                    a = a0 + span * t
+                    phi = phi0 + 0.25 * (t - 0.5)
+                    d = np.sin(phi) * (np.cos(a) * e1 + np.sin(a) * e2) + np.cos(phi) * ax
+                    out[i, k] = c + d * R * (1.02 + 0.02 * rng.random())
+        else:
+            ca, sa = np.cos(tilt), np.sin(tilt)
+            for i in range(n):
+                a0 = rng.uniform(0, 2 * np.pi)
+                rr = rng.uniform(0.55, 1.0)
+                for k in range(segs + 1):
+                    t = k / segs
+                    zt = 0.95 - 1.9 * t                                # top → tip of the stretched sphere
+                    w = np.sqrt(max(0.0, 1 - zt * zt)) * rr
+                    a = a0 + 0.6 * t
+                    x, y, z = w * np.cos(a) * 0.8 * R, w * np.sin(a) * 0.8 * R, zt * 3.2 * R
+                    out[i, k] = c + np.array([x, y * ca - z * sa, y * sa + z * ca]) * 1.03
+        cv = bpy.data.hair_curves.new(f"{self.name}_bunstrands")
+        cv.add_curves([segs + 1] * n)
+        cv.position_data.foreach_set("vector", out.astype(np.float32).ravel())
+        r0 = cfg.get("strand_r", 0.00026)
+        ra = cv.attributes.get("radius") or cv.attributes.new("radius", "FLOAT", "POINT")
+        ra.data.foreach_set("value", np.full(n * (segs + 1), r0, np.float32))
+        ob = bpy.data.objects.new(f"{self.name}_BunStrands", cv)
+        self.coll.objects.link(ob)
+        cv.materials.append(self._strand_mat(color, cfg))
         return ob
 
     STRAND_DENSITY = 1.0
@@ -1137,10 +1226,15 @@ class Human:
             if (row > 0).sum() >= 2:
                 idx = np.where(row > 0)[0]
                 grid[t] = np.interp(np.arange(nz), idx, row[idx])
-        def r_at(theta, z):
+        # hanging hair falls STRAIGHT DOWN from the widest point above it (temple, ear, cheekbone) like a curtain;
+        # hugging the body's own outline laid strands flat on the cheeks, where they read as blotches (2026-12-14)
+        curtain = np.maximum.accumulate(grid[:, ::-1], axis=1)[:, ::-1]
+        def r_at(theta, z, tuck=0.0):
             t = int((theta + np.pi) / (2 * np.pi) * nth) % nth
             k = int(np.clip((z - z0) / dz, 0, nz - 1))
-            return max(grid[(t - 1) % nth, k], grid[t, k], grid[(t + 1) % nth, k])
+            body = max(grid[(t - 1) % nth, k], grid[t, k], grid[(t + 1) % nth, k])
+            hang = max(curtain[(t - 1) % nth, k], curtain[t, k], curtain[(t + 1) % nth, k])
+            return max(body, hang - tuck)
         return r_at
 
     def _hair_strands(self, me, loc, cfg, color, crown, centre, eye, top, ear_z=None):
@@ -1238,7 +1332,7 @@ class Human:
                     q = p + d * ds
                     th = np.arctan2(q[0] - cx, -(q[1] - cy))
                     rr = np.hypot(q[0] - cx, q[1] - cy)
-                    rb = r_at(th, q[2]) + layer[i]
+                    rb = r_at(th, q[2], tuck=0.012 * max(0.0, k / segs - 0.6) / 0.4) + layer[i]
                     if rr < rb:                                       # drape OVER the body, never through it
                         q[0] = cx + (q[0] - cx) * rb / max(rr, 1e-6)
                         q[1] = cy + (q[1] - cy) * rb / max(rr, 1e-6)
@@ -1271,7 +1365,7 @@ class Human:
                         continue
                     th = np.arctan2(q[0] - cx, -(q[1] - cy))
                     rr = np.hypot(q[0] - cx, q[1] - cy)
-                    rb = r_at(th, q[2]) + 0.003
+                    rb = r_at(th, q[2], tuck=0.012 * max(0.0, k / segs - 0.6) / 0.4) + 0.003
                     if rr < rb:
                         q[0] = cx + (q[0] - cx) * rb / max(rr, 1e-6)
                         q[1] = cy + (q[1] - cy) * rb / max(rr, 1e-6)
@@ -1313,8 +1407,14 @@ class Human:
             hb.parametrization = "COLOR"
         except Exception:
             pass
-        hb.inputs["Color"].default_value = hex_lin(_shade_hex(color, 1.25))
-        for k, val in (("Roughness", 0.28), ("Radial Roughness", 0.35), ("Coat", 0.08), ("Random Color", 0.12),
+        rgb = [int(color.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)]
+        lum, sat = sum(rgb) / 765, (max(rgb) - min(rgb)) / max(1, max(rgb))
+        c = _shade_hex(color, 1.25 if lum < 0.35 else 1.0)     # (×1.25 on grey hair read as bright blue-white)
+        if lum > 0.35 and sat < 0.12:                         # grey/white hair: a little warmth, like real grey
+            c = _mix_hex(c, "#9C8B7A", 0.22)
+        hb.inputs["Color"].default_value = hex_lin(c)
+        # satin, not wet-look: the coat and low roughness made a hard white streak under the rim light (2026-12-14)
+        for k, val in (("Roughness", 0.36), ("Radial Roughness", 0.45), ("Coat", 0.0), ("Random Color", 0.12),
                        ("Random Roughness", 0.15), ("IOR", 1.55)):
             if k in hb.inputs:
                 hb.inputs[k].default_value = val

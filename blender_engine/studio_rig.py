@@ -186,7 +186,7 @@ def build_stage(mood="bright", scale=1.0, center=(0, 0, 0.9), hdri=None, hdri_ro
     people = subject == "people"
     rim_c = rim_color or cfg["rim"]
     if people and not rim_color:
-        rim_c = "#A9DDF5"            # a paler cyan on skin: the saturated one painted teal patches on the cheek
+        rim_c = "#DDEBF5"            # near-white cool rim on people: cyan painted teal patches on cheeks and hair
     lights = three_point(center, s, base, rim_c, key_side=key_side, rim_scale=0.22 if people else 1.0)
     world = hdri_world(hdri or cfg["hdri"], cfg["strength"], hdri_rot)
     set_color(color_mode, exposure=cfg["exposure"] - (0.4 if people else 0.0))
