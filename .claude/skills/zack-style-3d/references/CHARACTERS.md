@@ -7,7 +7,7 @@ Our people are our own: never model a real person or the reference channel's cha
 ## 1. Make a person
 ```python
 from blender_engine.human import Human
-h = Human("Tech", gender=1.0, age=0.45, muscle=0.55, weight=0.5, height=0.55, proportions=0.6,
+h = Human("Tech", gender=1.0, age=0.55, muscle=0.55, weight=0.5, height=0.55, proportions=0.6,
           ancestry=(1/3, 1/3, 1/3), seed=11, skin="skin_tan", lip="#C46A6A", eye_color="#4A6B3A",
           hair="side_part", hair_color="#2A1E17", brows=True,
           outfit=dict(shirt="#2F6FE0", top="longsleeve", neck="crew", rib="#2A5FC8",
@@ -15,6 +15,7 @@ h = Human("Tech", gender=1.0, age=0.45, muscle=0.55, weight=0.5, height=0.55, pr
           loc=(0, 0, 0))
 ```
 - **gender 0 = female, 1 = male** (0.5 = androgynous). age 0 = 1 yr, 0.1875 = 11, 0.5 = 25, 1 = 90.
+  **Adults = age 0.5–0.9**: below 0.5 MakeHuman blends in the CHILD shape (0.4 looked about twelve).
 - `seed` gives each person a unique face (symmetric seeded face targets on top of the house face: eyes +35 %).
 - `ancestry` = (African, Asian, Caucasian) weights; pick `skin` to match: `skin_light`, `skin_tan`, `skin_medium`, `skin_deep`.
 - Hair: `bald, buzz, short, side_part, curly, long_bob, bun, ponytail` = a sculpted scalp shell + thousands of strand

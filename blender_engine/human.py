@@ -241,6 +241,10 @@ class Human:
         if not (DATA / "3dobjs" / "base.obj").exists():
             raise FileNotFoundError("CC0 human data missing → run: bash tools/get_human_assets.sh")
         self.name = name
+        if 0.19 < age < 0.5:
+            # MakeHuman blends the CHILD shape in below 0.5 (0.4 ≈ 20 yrs but 32 % child): an "adult" at 0.4 looked
+            # about twelve (2026-12-14). Adults: age 0.5 (25 yrs) … 0.9.
+            log(f"note: age {age} blends in the child body/face — use ≥ 0.5 for adults")
         v0, vt, faces, fuv, fgroup, groups = _base()
         self.groups = groups
         af, as_, ca = ancestry
@@ -901,6 +905,29 @@ class Human:
         b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         b.inputs["Sheen Weight"].default_value = sheen
         b.inputs["Sheen Tint"].default_value = hex_lin(colour)   # default white sheen = white rims on every hem
+        # the light a garment BOUNCES onto skin is mostly desaturated: a saturated green shirt painted a green patch
+        # under the jaw of a dark-skinned man (2026-12-14). Camera rays still see the full colour.
+        nt = m.node_tree
+        src = b.inputs["Base Color"].links[0].from_socket if b.inputs["Base Color"].is_linked else None
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        bw = nt.nodes.new("ShaderNodeRGBToBW")
+        _, fac, A, B, res = M.mix_rgb(nt)
+        if src is not None:
+            nt.links.new(src, A)
+            nt.links.new(src, bw.inputs[0])
+        else:
+            A.default_value = b.inputs["Base Color"].default_value
+            bw.inputs[0].default_value = b.inputs["Base Color"].default_value
+        cmb = nt.nodes.new("ShaderNodeCombineColor")
+        for k in range(3):
+            nt.links.new(bw.outputs[0], cmb.inputs[k])
+        nt.links.new(cmb.outputs[0], B)
+        mul = nt.nodes.new("ShaderNodeMath")
+        mul.operation = "MULTIPLY"
+        mul.inputs[1].default_value = 0.75
+        nt.links.new(lp.outputs["Is Diffuse Ray"], mul.inputs[0])
+        nt.links.new(mul.outputs[0], fac)
+        nt.links.new(res, b.inputs["Base Color"])
         if weave:   # a soft woven / denim bump at a scale that survives a phone screen
             nt = m.node_tree
             tc = nt.nodes.new("ShaderNodeTexCoord")

@@ -11,7 +11,7 @@ SHOT = dict(frames=66, fps=30)
 
 
 def build(ctx):
-    h = Human("Tech", gender=1.0, age=0.45, muscle=0.55, weight=0.5, height=0.55, seed=11, skin="skin_tan",
+    h = Human("Tech", gender=1.0, age=0.55, muscle=0.55, weight=0.5, height=0.55, seed=11, skin="skin_tan",
               hair="side_part", hair_color="#2A1E17",
               outfit=dict(shirt="#2F6FE0", top="longsleeve", neck="crew", pants="#2B2E33", shoes="#1E1F22"))
     head = h.head_point("head")
