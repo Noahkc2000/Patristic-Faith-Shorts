@@ -2101,6 +2101,10 @@ class Human:
                 goal = target.get(u, 0.0) * amount
                 if hold_from is None and abs(goal - start) < 1e-4 and not kb.id_data.animation_data:
                     continue
+                if frames <= 1:                  # snap: the expression is already on `frame`
+                    kb.value = goal
+                    kb.keyframe_insert("value", frame=frame)
+                    continue
                 kb.keyframe_insert("value", frame=frame)
                 for f in range(frame + 1, frame + frames + 1):
                     kb.value = start + (goal - start) * ease(ease_name, (f - frame) / frames)
@@ -2135,6 +2139,10 @@ class Human:
         lt = self.look_target
         a = Vector(lt.location)
         b = Vector(point)
+        if frames <= 1:                 # snap (frame 1 of a hook already looks into the lens)
+            lt.location = b
+            lt.keyframe_insert("location", frame=frame)
+            return self
         lt.keyframe_insert("location", frame=frame)
         for f in range(frame + 1, frame + frames + 1):
             lt.location = a.lerp(b, ease("outCubic", (f - frame) / frames))
@@ -2239,6 +2247,10 @@ class Human:
             self._pose_cache[pb.name] = True
             base = pb.name[:-2] if pb.name.endswith(("_l", "_r")) else pb.name
             dl = (4 if base.split("_")[0] in FINGERS else delay.get(base, 0)) if stagger else 0
+            if frames <= 1:      # a SNAP: the pose is already there ON `frame` (a hook's frame 1 is the reaction;
+                pb.rotation_quaternion = b        # blending to frame+1 left frame 1 in the rest T-pose, 2026-12-14)
+                pb.keyframe_insert("rotation_quaternion", frame=frame)
+                continue
             f0 = frame + dl
             pb.keyframe_insert("rotation_quaternion", frame=frame)
             for f in range(f0 + 1, f0 + frames + 1):

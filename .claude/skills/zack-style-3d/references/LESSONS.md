@@ -54,3 +54,4 @@
 | Hand on chest floated in front of the shirt, fingers fanned like a "jazz hand" | forearm aimed forward; CC0 rest fingers splay | `hand_chest` palm ON the chest; fingers close toward the middle finger (`FINGER_CLOSE` 6°/finger; `spread` 1 for shock/wave) |
 | Bright red tongue "bean" in open mouths | tongue colour + SSS | tongue `#8E4148`, low SSS |
 | Two tiny skin triangles beside the collar | collar thinned to 12 % on the skin + edge straightening shrank it → the kept skin ring poked through | shirt 11 mm, collar taper floor 30 %, straighten 12; check every new garment edge zoomed in, and with HIDE=Body to tell holes from poke-through |
+| Hook frame 1 showed the rest T-pose / neutral face, the reaction only from frame 2 | `pose/face/look(1, …, frames=1)` blended TO frame 2 | `frames ≤ 1` = a SNAP keyed on the frame itself (pose, face, look) |
