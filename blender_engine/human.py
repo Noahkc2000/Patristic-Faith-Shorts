@@ -1969,7 +1969,6 @@ class Human:
             m &= ~((V[:, 2] > nk[2] - drop) & (rad < 0.088 + 0.012 * front))
             if top_kind == "tank":
                 m &= ~((dom == f"clavicle_l") | (dom == "clavicle_r")) | (np.abs(V[:, 0]) < 0.1)
-            m = self._close_mask(m)
             sh_z = (j["joint-l-shoulder"][2] + j["joint-r-shoulder"][2]) / 2
             y_mid = j["joint-neck"][1]
 
@@ -2013,7 +2012,7 @@ class Human:
                                           # only the COLLAR thins onto the skin: tapered sleeve ends pinched the
                                           # arm into a puffed "balloon" sleeve (2026-12-14); a real sleeve is an
                                           # open tube
-                                          smooth=8, straighten=12, taper=lambda c: c[:, 2] > sh_z + 0.03,
+                                          smooth=8, straighten=8, taper=lambda c: c[:, 2] > sh_z + 0.03,
                                           rest_smooth=60, relax=(chest, 0.035), edit=loose_tee)
             if made["shirt"] is not None:
                 made["shirt_hems"] = self._hem_bands(made["shirt"], o.get("rib", o["shirt"]),
