@@ -661,7 +661,7 @@ export const S22: React.FC<ShotProps> = ({t}) => {
   const up = smooth((t - (T.afraid0 + 0.1)) / 0.5);
   return (
     <View t={t} preset={CH_P} seed="u22" grade="grief" {...church(true)}
-      keys={[fr(47.10, BH, 1.95, 600, 20, 4, 30), fr(49.6, BH, 1.75, 600, 18, 4, 30)]}
+      keys={[fr(47.10, BH, 2.35, 560, 20, 4, 30), fr(49.6, BH, 2.15, 560, 18, 4, 30)]}
       overlay={() => <><Stamp text="JOHN 6:37" t={t} at={T.then} /><Label x={540} y={378} text="THEN YOU HAVEN'T" size={64} color="#FFE08A" t={t} at={T.then} /></>}
       people={[...PEWFOLK, believer({acting: [[-1, 'grief', 0.5], [T.afraid0 + 0.1, 'fear', 0.55], [T.havent - 0.1, 'relief', 0.65]], pitch: lerp(0.4, 0.02, up), aim: [lerp(0, 0.1, up), lerp(0.8, 0.02, up)], turn: lerp(-0.12, 0.05, up)})]} />
   );
