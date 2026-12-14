@@ -775,25 +775,22 @@ class Human:
                 avg = np.array([new[l].mean(axis=0) for l in lists])
                 new[idx] = new[idx] + lam * (avg - new[idx])
         if relax is not None:
-            # relax = (mask_fn(co) → bool, iterations): plain Laplacian there = cloth STRETCHED across the hollows
-            # (a knit spans the chest; following the body showed points through a woman's shirt, 2026-12-14)
-            import collections
-            rmask, rit = relax
-            nbr2 = collections.defaultdict(set)
-            ec2 = collections.Counter()
-            for f in fl:
-                for i in range(len(f)):
-                    nbr2[f[i]].add(f[i - 1])
-                    nbr2[f[i - 1]].add(f[i])
-                    ec2[tuple(sorted((f[i], f[i - 1])))] += 1
-            bord2 = {v for e, c in ec2.items() if c == 1 for v in e}
-            sel = rmask(co)
-            ridx = np.array([v for v in range(len(new)) if sel[v] and v not in bord2 and nbr2[v]])
-            if len(ridx):
-                rl = [list(nbr2[v]) for v in ridx]
-                for _ in range(rit):
-                    avg = np.array([new[l].mean(axis=0) for l in rl])
-                    new[ridx] = new[ridx] + 0.5 * (avg - new[ridx])
+            # relax = (weight_fn(co) → 0..1, radius m): SPATIAL gaussian smoothing there = cloth stretched over the
+            # chest. (A topological Laplacian left the body's dense nipple patch behind as points, 2026-12-14.)
+            from scipy.spatial import cKDTree
+            wfn, rad = relax
+            wv = wfn(co)
+            sel = np.where(wv > 1e-3)[0]
+            if len(sel):
+                for _ in range(2):
+                    kd = cKDTree(new)
+                    nb = kd.query_ball_point(new[sel], rad)
+                    avg = np.empty((len(sel), 3))
+                    for t, (v, ns) in enumerate(zip(sel, nb)):
+                        ns = np.array(ns)
+                        w = np.exp(-np.sum((new[ns] - new[v]) ** 2, axis=1) / (2 * (rad / 2) ** 2))
+                        avg[t] = (new[ns] * w[:, None]).sum(0) / w.sum()
+                    new[sel] = new[sel] + wv[sel, None] * (avg - new[sel])
         if straighten:
             me_tmp = bpy.data.meshes.new("tmp")
             me_tmp.from_pydata(new.tolist(), [], fl)
@@ -1923,12 +1920,45 @@ class Human:
             sh_z = (j["joint-l-shoulder"][2] + j["joint-r-shoulder"][2]) / 2
             y_mid = j["joint-neck"][1]
 
-            def chest(c):
-                return ((c[:, 2] < sh_z - 0.03) & (c[:, 2] > sh_z - 0.26) & (np.abs(c[:, 0]) < 0.15)
-                        & (c[:, 1] < y_mid))
-            made["shirt"] = self._derived(f"{self.name}_Shirt", m, 0.008, self._cloth_mat("shirt", o["shirt"]),
+            def ramp(x, a, b):
+                t = np.clip((x - a) / (b - a), 0, 1)
+                return t * t * (3 - 2 * t)
+
+            def chest(c):         # soft weight over the front of the chest (no seam where the smoothing stops)
+                return (ramp(c[:, 2], sh_z - 0.30, sh_z - 0.20) * (1 - ramp(c[:, 2], sh_z - 0.02, sh_z + 0.04))
+                        * (1 - ramp(np.abs(c[:, 0]), 0.11, 0.17)) * (1 - ramp(c[:, 1], y_mid - 0.04, y_mid + 0.01)))
+
+            torso_dom = np.isin(dom, ["spine_01", "spine_02", "spine_03", "pelvis", "thigh_l", "thigh_r"])
+            chest_z = sh_z - 0.10
+
+            def loose_tee(co, ids):
+                """A T-shirt HANGS from the chest and shoulder blades: below the chest the cloth never follows the
+                waist inward (a body-hugging tee showed every curve, 2026-12-14). Per angle around the torso the
+                radius is at least 96 % of the widest radius above it (down from the chest line)."""
+                out = co.copy()
+                sel = torso_dom[ids] & (co[:, 2] < chest_z + 0.02)
+                if not sel.any():
+                    return out
+                P = co[sel]
+                th = np.arctan2(P[:, 0], -(P[:, 1] - y_mid))
+                r = np.hypot(P[:, 0], P[:, 1] - y_mid)
+                nth, dz = 48, 0.01
+                ti = ((th + np.pi) / (2 * np.pi) * nth).astype(int) % nth
+                zi = np.clip(((chest_z + 0.02 - P[:, 2]) / dz).astype(int), 0, 200)
+                grid = np.zeros((nth, zi.max() + 1))
+                np.maximum.at(grid, (ti, zi), r)
+                cur = np.maximum.accumulate(grid, axis=1)          # widest so far, going DOWN from the chest
+                floor = np.maximum(cur[ti, zi], np.maximum(cur[(ti - 1) % nth, zi], cur[(ti + 1) % nth, zi]))
+                want = np.maximum(r, 0.96 * floor)
+                k = want / np.maximum(r, 1e-6)
+                P2 = P.copy()
+                P2[:, 0] = P[:, 0] * k
+                P2[:, 1] = y_mid + (P[:, 1] - y_mid) * k
+                out[sel] = P2
+                return out
+            made["shirt"] = self._derived(f"{self.name}_Shirt", m, 0.009, self._cloth_mat("shirt", o["shirt"]),
                                           smooth=8, straighten=8, taper=lambda c: c[:, 2] > hem + 0.05,
-                                          rest_smooth=60, relax=(chest, 160))
+                                          rest_smooth=60, relax=(chest, 0.035), edit=loose_tee)
             if made["shirt"] is not None:
                 made["shirt_hems"] = self._hem_bands(made["shirt"], o.get("rib", o["shirt"]),
                                                      want=lambda P: P[:, 2] > hem + 0.05)
