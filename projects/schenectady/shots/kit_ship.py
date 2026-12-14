@@ -204,6 +204,104 @@ def cyl(name, r, depth, loc, mat, rot=(0, 0, 0), verts=24):
     return ob
 
 
+def _house_mats(g):
+    if "porthole_lit" not in g:
+        g["porthole_lit"] = bpy.data.materials.get("t2_porthole_lit") or M.emissive("t2_porthole_lit", "#FFC56B", strength=3.0)
+        g["porthole_dark"] = bpy.data.materials.get("t2_porthole_dark") or M.plastic("t2_porthole_dark", "#151A20", roughness=0.15, coat=0.6, spec=0.6)
+        g["wheel_win"] = bpy.data.materials.get("t2_wheel_win") or M.emissive("t2_wheel_win", "#FFCF85", strength=2.2)
+        g["house_lip"] = bpy.data.materials.get("t2_house_lip") or M.plastic("t2_house_lip", "#7E7A72", roughness=0.6, coat=0.05, spec=0.4)
+        g["boat_cover"] = bpy.data.materials.get("t2_boat_cover") or M.plastic("t2_boat_cover", "#5D6A5E", roughness=0.8, coat=0.0, spec=0.3)
+        g["boat"] = bpy.data.materials.get("t2_lifeboat") or M.plastic("t2_lifeboat", "#CFC9BC", roughness=0.5, coat=0.1, spec=0.4)
+
+
+def _porthole(name, x, y, z, side_axis, mat, r=0.0042):
+    """A small round window set into a wall: side_axis 'y' = on a side wall, 'x' = on the front wall."""
+    rot = (math.pi / 2, 0, 0) if side_axis == "y" else (0, math.pi / 2, 0)
+    return cyl(name, r, 0.003, (x, y, z), mat, rot=rot, verts=14)
+
+
+def _house(g, name, front, tiers, wings, boats_at):
+    """A T2 deckhouse: tiers FLUSH at the front (a real ship's house is a tall flat-fronted block; the decks step back
+    only aft), thin roof lips, rows of round portholes (a few lit, most dark — wartime), a wheelhouse with a band of
+    square windows across its front, bridge wings out to the ship's sides, and a lifeboat on davits each side."""
+    _house_mats(g)
+    obs, z = [], Z1
+    for t, (lx, ly, h) in enumerate(tiers):
+        cx = front - lx / 2
+        obs.append(box(f"{name}{t}", (lx, ly, h), (cx, 0, z + h / 2), g["house"], bev=0.002))
+        obs.append(box(f"{name}Lip{t}", (lx + 0.008, ly + 0.008, 0.004), (cx, 0, z + h + 0.002), g["house_lip"], bev=0.001))
+        top_tier = t == len(tiers) - 1 and wings
+        if top_tier:                                      # wheelhouse: a band of windows across the front + sides
+            nw = 7
+            for k in range(nw):
+                wy = -ly / 2 + ly * (k + 0.5) / nw
+                obs.append(box(f"{name}WhWin{k}", (0.002, ly / nw * 0.72, h * 0.34), (front + 0.0012, wy, z + h * 0.62),
+                               g["wheel_win"], bev=0))
+            for side in (-1, 1):
+                for k in range(3):
+                    obs.append(box(f"{name}WhSide{side}{k}", (0.016, 0.002, h * 0.30),
+                                   (front - 0.02 - k * 0.035, side * (ly / 2 + 0.0012), z + h * 0.62), g["wheel_win"], bev=0))
+        else:                                             # portholes along both sides and across the front
+            zc = z + h * 0.55
+            n = int(lx / 0.032)
+            for side in (-1, 1):
+                for k in range(n):
+                    x = front - lx + lx * (k + 0.5) / n
+                    lit = (k * 7 + t * 3 + (side > 0)) % 5 in (0, 3)
+                    obs.append(_porthole(f"{name}Port{t}{side}{k}", x, side * (ly / 2 + 0.0012), zc, "y",
+                                         g["porthole_lit" if lit else "porthole_dark"]))
+            m = int(ly / 0.034)
+            for k in range(m):
+                y = -ly / 2 + ly * (k + 0.5) / m
+                lit = (k * 5 + t) % 4 == 1
+                obs.append(_porthole(f"{name}PortF{t}{k}", front + 0.0012, y, zc, "x",
+                                     g["porthole_lit" if lit else "porthole_dark"]))
+        if wings and t == len(tiers) - 2:                 # bridge wings at the wheelhouse floor, out to the ship's sides
+            zw = z + h + 0.004
+            obs.append(box(f"{name}Wings", (0.045, B - 0.01, 0.005), (front - 0.0225, 0, zw), g["house_lip"], bev=0.001))
+            for side in (-1, 1):
+                obs.append(box(f"{name}WingRail{side}", (0.045, 0.0015, 0.018), (front - 0.0225, side * (B / 2 - 0.006), zw + 0.011),
+                               g["house_lip"], bev=0))
+                obs.append(box(f"{name}WingRailF{side}", (0.0015, (B - 0.01) / 2 - tiers[-1][1] / 2, 0.018),
+                               (front, side * ((B - 0.01) / 4 + tiers[-1][1] / 4), zw + 0.011), g["house_lip"], bev=0))
+        z += h + 0.004
+    # signal mast on the top roof
+    lx, ly, h = tiers[-1]
+    if wings:
+        obs.append(cyl(f"{name}Mast", 0.0028, 0.10, (front - lx * 0.4, 0, z + 0.05), g["dark"], verts=10))
+        obs.append(cyl(f"{name}Yard", 0.0018, 0.08, (front - lx * 0.4, 0, z + 0.075), g["dark"], rot=(math.pi / 2, 0, 0), verts=8))
+    # one lifeboat each side, hung on two davits beside the second tier
+    zb = Z1 + tiers[0][2] + 0.004 + 0.022
+    for side in (-1, 1):
+        y = side * (tiers[1][1] / 2 + 0.03)
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1, location=(boats_at, y, zb), segments=24, ring_count=12)
+        boat = bpy.context.active_object
+        boat.name = f"{name}Boat{side}"
+        boat.scale = (0.072, 0.022, 0.018)
+        bpy.ops.object.transform_apply(scale=True)
+        me = boat.data                                  # keep only the bottom half → an open boat hull, not a blimp
+        import bmesh
+        bm = bmesh.new()
+        bm.from_mesh(me)
+        zc = sum(v.co.z for v in bm.verts) / len(bm.verts)      # (this bpy bakes the add-location into the mesh)
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.z > zc + 0.0005], context="VERTS")
+        bm.to_mesh(me)
+        bm.free()
+        boat.location.z += 0.006
+        boat.data.update()
+        M.assign(boat, g["boat"])
+        core.smooth(boat, 40)
+        obs.append(boat)
+        obs.append(box(f"{name}BoatCover{side}", (0.12, 0.034, 0.003), (boats_at, y, zb + 0.0075), g["boat_cover"], bev=0.001))
+        for dx in (-0.05, 0.05):
+            obs.append(box(f"{name}Davit{side}{dx>0}", (0.003, 0.003, 0.045), (boats_at + dx, y - side * 0.012, zb + 0.004),
+                           g["dark"], bev=0))
+            obs.append(box(f"{name}DavitArm{side}{dx>0}", (0.003, 0.022, 0.003), (boats_at + dx, y - side * 0.002, zb + 0.026),
+                           g["dark"], bev=0))
+    return obs
+
+
+
 def _deck_kit(g, fore: bool):
     """Pipes, catwalk, hatches, houses, masts that sit on one half (split into fore/aft so nothing crosses the crack)."""
     obs = []
@@ -222,27 +320,15 @@ def _deck_kit(g, fore: bool):
                 obs.append(cyl(f"Hatch_{'F' if fore else 'A'}{k}{y>0}", 0.014, 0.012, (x + 0.05, y, Z1 + 0.006),
                                g["dark"], verts=16))
     if fore:
-        hx = SPLIT + 0.30                                             # midship (bridge) house, 3 tiers
-        for t, (lx, ly, h) in enumerate(((0.34, 0.30, 0.05), (0.26, 0.24, 0.045), (0.16, 0.20, 0.04))):
-            z = Z1 + h / 2 + sum((0.05, 0.045, 0.04)[:t])          # each tier SITS on the one below
-            obs.append(box(f"Bridge{t}", (lx, ly, h), (hx + 0.02 * t, 0, z), g["house"]))
-            nwin = int(lx / 0.045)
-            for side in (-1, 1):                                       # rows of small lit windows
-                for k in range(nwin):
-                    wx = hx + 0.02 * t - lx / 2 + lx * (k + 0.5) / nwin
-                    obs.append(box(f"BridgeWin{t}{side}{k}", (0.016, 0.002, h * 0.3),
-                                   (wx, side * (ly / 2 + 0.001), z + h * 0.08), g["window"], bev=0))
-        obs.append(box("BridgeFront", (0.002, 0.18, 0.011), (hx + 0.04 + 0.08, 0, Z1 + 0.12), g["window"], bev=0))
+        hx = SPLIT + 0.30                                             # midship (bridge) house
+        obs += _house(g, "Bridge", front=hx + 0.15, tiers=((0.30, 0.34, 0.050), (0.24, 0.30, 0.048), (0.13, 0.24, 0.042)),
+                      wings=True, boats_at=hx - 0.04)
         obs.append(cyl("Foremast", 0.006, 0.42, (L / 2 - 0.45, 0, Z1 + 0.21), g["dark"], verts=12))
         obs.append(cyl("ForeYard", 0.003, 0.16, (L / 2 - 0.45, 0, Z1 + 0.36), g["dark"], rot=(math.pi / 2, 0, 0), verts=8))
     else:
         ax = -L / 2 + 0.30                                            # aft engine house + funnel
-        obs.append(box("AftHouse0", (0.46, 0.38, 0.06), (ax, 0, Z1 + 0.03), g["house"]))
-        obs.append(box("AftHouse1", (0.30, 0.28, 0.05), (ax - 0.02, 0, Z1 + 0.085), g["house"]))
-        for side in (-1, 1):
-            for k in range(8):
-                obs.append(box(f"AftWin{side}{k}", (0.018, 0.002, 0.016), (ax - 0.2 + k * 0.057, side * 0.191, Z1 + 0.035),
-                               g["window"], bev=0))
+        obs += _house(g, "AftHouse", front=ax + 0.23, tiers=((0.46, 0.38, 0.060), (0.30, 0.30, 0.050)),
+                      wings=False, boats_at=ax + 0.02)
         f = cyl("Funnel", 0.055, 0.13, (ax - 0.03, 0, Z1 + 0.17), g["funnel"], verts=32)
         f.scale = (1.35, 1.0, 1.0)
         obs.append(f)
