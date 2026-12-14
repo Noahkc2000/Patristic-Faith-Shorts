@@ -903,3 +903,9 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
   hand palm toward him; on "out" a cold shadow tears out of the man and sweeps away (never over his face), he jolts, warm light.
 - After every camera change, check that the ACTION is not hidden behind a near head (OTS shots hid Jesus twice; a side
   two-shot fixed it).
+
+## Unforgivable v3 → v4 — the script must answer the follow-up question (owner 2026-12-14: "does this video make sense and all tie back together … people are going to comment that it's not clear")
+- Read the script as a stranger and write down the question each line raises. v3 left three open: (1) "Jesus said words against Him are forgiven, but calling His work evil isn't — isn't that the same thing?" → add the plain line "It's not one bad word." before the Healer line; (2) why Peter and Paul are there → word them to answer the setup: "One curse? One lie?" ↔ "Peter lied and cursed. Forgiven." with LIED / CURSED labels; (3) the comfort was only implied by "weren't afraid" → say it: "Afraid you've done it? Then you haven't." with its Scripture on screen (JOHN 6:37).
+- Every question raised in the hook/setup gets its answer said in words, not left for the viewer to infer. Inference endings are fine for the LAST line only if the line before has already given the plain answer.
+- Vague attributions ("Early Christians explained:") cost words and add nothing on a Short; put the source in the pinned comment and keep the line plain.
+- A tail-only rewrite: re-record from the changed sentence (prime the take with the sentence before, then cut it off), tighten with STT timings (not the TTS word ends), splice at the pause, re-time only the shots after the splice, render only those frames.

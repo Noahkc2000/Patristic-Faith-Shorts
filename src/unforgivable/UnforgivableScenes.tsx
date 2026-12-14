@@ -537,23 +537,23 @@ export const S17: React.FC<ShotProps> = ({t}) => {
   );
 };
 
-/* S18 (35.84 → 40.88): "Early Christians explained it: call the Healer evil, and you won't come to be healed." — Jesus offers
+/* S18 (37.76 → 42.66): "It's not one bad word. Call the Healer evil, and you'll never come to be healed." — Jesus offers
    His open hand toward the accusers; on "won't come" they turn their faces away from Him, chins up */
 export const S18: React.FC<ShotProps> = ({t}) => {
   const offer = smooth((t - (T.call - 0.3)) / 0.5);
-  const away = smooth((t - (T.wont - 2.40)) / 0.45);
+  const away = smooth((t - (T.wont - 0.25)) / 0.45);   // they turn away on "never come"
   return (
     <View t={t} preset={DAY} seed="u18" grade="covenant"
-      keys={[{t: 38.04, pos: [1.6, 1.55, 5.0], target: [2.25, 1.2, -0.45], fov: 44}, {t: 39.50, pos: [1.65, 1.54, 4.75], target: [2.25, 1.2, -0.45], fov: 44}, {t: 40.30, pos: [1.7, 1.42, 3.7], target: [2.05, 1.18, -0.6], fov: 40}, {t: 43.20, pos: [1.78, 1.4, 3.45], target: [2.1, 1.18, -0.6], fov: 39}]}
+      keys={[{t: 37.77, pos: [1.6, 1.55, 5.0], target: [2.25, 1.2, -0.45], fov: 44}, {t: 39.23, pos: [1.65, 1.54, 4.75], target: [2.25, 1.2, -0.45], fov: 44}, {t: 40.03, pos: [1.7, 1.42, 3.7], target: [2.05, 1.18, -0.6], fov: 40}, {t: 42.93, pos: [1.78, 1.4, 3.45], target: [2.1, 1.18, -0.6], fov: 39}]}
       people={[...crowd([0.6, 0.0], [[-1, 'concern', 0.45]]),
         jesus({pos: [1.55, 0, -0.95], acting: [[-1, 'gentle', 0.6], [T.wont, 'concern', 0.5]], turn: 0.55, aim: [0.7, 0.02],
           hands: {l: REST.l, r: [lerp(104, 190, offer), lerp(-218, -306, offer)]}, handShape: {l: 'relaxed', r: offer > 0.4 ? 'palmUp' : 'relaxed'}}),
         healedMan({pos: [0.75, 0, -1.55], flip: false, turn: 0.45, aim: [0.6, 0.02], acting: [[-1, 'joy', 0.4], [T.wont, 'concern', 0.4]], pitch: -0.02}),
         ...scribes(t,
-          {acting: [[-1, 'skepticism', 0.6], [T.wont - 2.30, 'stern', 0.8]], turn: lerp(-0.45, 0.25, away), aim: [lerp(-0.6, 0.45, away), -0.03 * away], pitch: -0.06 * away},
-          {acting: [[-1, 'stern', 0.5], [T.wont - 2.30, 'stern', 0.8]], turn: lerp(-0.4, 0.3, smooth((t - T.wont) / 0.45)), aim: [lerp(-0.6, 0.5, smooth((t - T.wont) / 0.45)), 0]})]}
+          {acting: [[-1, 'skepticism', 0.6], [T.wont - 0.3, 'stern', 0.8]], turn: lerp(-0.45, 0.25, away), aim: [lerp(-0.6, 0.45, away), -0.03 * away], pitch: -0.06 * away},
+          {acting: [[-1, 'stern', 0.5], [T.wont - 0.3, 'stern', 0.8]], turn: lerp(-0.4, 0.3, smooth((t - T.wont) / 0.45)), aim: [lerp(-0.6, 0.5, smooth((t - T.wont) / 0.45)), 0]})]}
       overlay={() => <>
-        <Stamp text="EARLY CHRISTIANS:" t={t} at={T.early} />
+        <Label x={540} y={378} text="NOT ONE BAD WORD" size={58} color="#FFFFFF" t={t} at={T.its + 0.15} until={T.call - 0.08} />
         <Label x={540} y={378} text="CALL THE HEALER EVIL" size={54} color="#FFFFFF" t={t} at={T.call} />
         <Label x={540} y={448} text="YOU WON'T COME" size={58} color="#FFE08A" t={t} at={T.wont} />
         <Label x={540} y={516} text="TO BE HEALED" size={58} color="#FFE08A" t={t} at={T.healed - 0.1} />
@@ -564,14 +564,14 @@ export const S18: React.FC<ShotProps> = ({t}) => {
 /* ================= Peter (Mark 14:66–72 → John 21:15–17) ================= */
 const PP: V3 = [1.25, 0, -0.45], PH: V3 = [PP[0], 1.5, PP[2]];
 const FIRE: V3 = [0.45, 0, -0.55];
-/* S19 (40.88 → 42.92): "Peter denied Him with curses." — night, the high priest's courtyard: the servant girl points at him,
+/* S19 (40.88 → 42.92): "Peter lied and cursed." (answers "One curse? One lie?") — night, the high priest's courtyard: the servant girl points at him,
    an officer with a torch and a servant warm themselves at the charcoal fire; Peter shakes his head, hands up — three ✕ */
 export const S19: React.FC<ShotProps> = ({t}) => {
-  const shake = t > T.denied - 0.1 && t < T.forgiven2 - 0.2 ? Math.sin((t - T.denied) * 13) * 0.14 * Math.min(1, (T.forgiven2 - 0.2 - t) * 2) : 0;
-  const point = smooth((t - (43.00 + 0.05)) / 0.3);
+  const shake = t > T.lied - 0.1 && t < T.forgiven2 - 0.2 ? Math.sin((t - T.lied) * 13) * 0.14 * Math.min(1, (T.forgiven2 - 0.2 - t) * 2) : 0;
+  const point = smooth((t - (T.peter - 0.01)) / 0.3);
   return (
     <View t={t} preset={MOON} seed="u19" grade="grief" particles="embers"
-      keys={[{t: 43.00, pos: [0.95, 1.6, 4.5], target: [0.8, 1.12, -1.0], fov: 47}, {t: 45.12, pos: [1.0, 1.56, 3.95], target: [0.82, 1.14, -1.0], fov: 46}]}
+      keys={[{t: 42.66, pos: [0.95, 1.6, 4.5], target: [0.8, 1.12, -1.0], fov: 47}, {t: 44.78, pos: [1.0, 1.56, 3.95], target: [0.82, 1.14, -1.0], fov: 46}]}
       people={[
         {id: 'officer', look: OFFICER, pos: [2.0, 0, -1.7], seed: 27, flip: true, turn: -0.4, aim: [-0.6, 0], acting: [[-1, 'skepticism', 0.5]],
           hands: {l: TORCH_HAND, r: REST.r}, hold: {l: <TorchHeld t={t} seed={5} />}},
@@ -587,7 +587,8 @@ export const S19: React.FC<ShotProps> = ({t}) => {
         return <>
           <CharcoalFire x={f.x} y={f.y} pxm={Math.abs(f.y - up.y)} t={t} />
           <Stamp text="MARK 14:71" t={t} at={T.peter + 0.1} />
-          {[0, 1, 2].map((i) => <Label key={i} x={400 + i * 140} y={380} text="✕" size={86} color="#FF6A5A" t={t} at={T.denied + i * 0.3} />)}
+          <Label x={540} y={378} text="LIED" size={66} color="#FF6A5A" t={t} at={T.lied} />
+          <Label x={540} y={452} text="CURSED" size={66} color="#FF6A5A" t={t} at={T.curses} />
         </>;
       }} />
   );
@@ -600,7 +601,7 @@ export const S20: React.FC<ShotProps> = ({t}) => {
   const J2: V3 = [-0.32, 0, -0.2], P2: V3 = [0.4, 0, -0.15], F2: V3 = [0.05, 0, 0.55];
   return (
     <View t={t} preset={SHORE_P} seed="u20" grade="revelation" set={<GalileeShore />}
-      keys={[{t: 44.96, pos: [0.25, 1.2, 4.6], target: [0.05, 1.2, -0.2], fov: 36}, {t: 45.84, pos: [0.22, 1.18, 4.3], target: [0.05, 1.22, -0.2], fov: 35}]}
+      keys={[{t: 44.42, pos: [0.25, 1.2, 4.6], target: [0.05, 1.2, -0.2], fov: 36}, {t: 45.30, pos: [0.22, 1.18, 4.3], target: [0.05, 1.22, -0.2], fov: 35}]}
       people={[
         {id: 'christ', look: CHRIST, holy: true, seed: 61, pos: J2, pose: 'comfort', acting: [[-1, 'gentle', 0.8]], turn: 0.4, aim: [0.5, 0.02], glow: 0.25},
         {id: 'peter', look: PETER, holy: true, pos: P2, seed: 63, flip: true, turn: -0.4, aim: [-0.5, 0], pitch: 0.1, acting: [[-1, 'humility', 0.6], [T.forgiven2 + 0.1, 'awe', 0.6]]},
@@ -617,11 +618,11 @@ export const S20: React.FC<ShotProps> = ({t}) => {
 };
 
 /* ================= Paul (1 Timothy 1:13) ================= */
-/* S21 (43.72 → 46.2): "Paul, a blasphemer. Forgiven." — Paul writes it about himself by lamplight */
+/* S21 (43.72 → 46.2): "Paul blasphemed. Forgiven." — Paul writes it about himself by lamplight */
 const PAUL_POS: V3 = [0.0, 0, -0.9];
 const LAMP_P: PaintedPreset = {...PAINTED_PRESETS.lamp, keyDir: [-0.55, 0.45, 0.65]};
 export const S21: React.FC<ShotProps> = ({t}) => {
-  const keys: Cam3Key[] = [{t: 45.78, pos: [0.95, 1.55, 1.75], target: [0.05, 1.05, -0.9], fov: 38}, {t: 48.36, pos: [0.78, 1.5, 1.42], target: [0.05, 1.08, -0.9], fov: 37}];
+  const keys: Cam3Key[] = [{t: 45.16, pos: [0.95, 1.55, 1.75], target: [0.05, 1.05, -0.9], fov: 38}, {t: 47.74, pos: [0.78, 1.5, 1.42], target: [0.05, 1.08, -0.9], fov: 37}];
   const cam3 = camAt(t, keys);
   const cam = makeCamera(cam3);
   const PL = paintedRig(LAMP_P);
@@ -655,18 +656,19 @@ export const S21: React.FC<ShotProps> = ({t}) => {
   );
 };
 
-/* S22 (46.2 → 47.48): "Afraid you've done it?" — back to the believer: he looks up from the pew, still afraid */
+/* S22 (46.2 → 47.48): "Afraid you've done it? Then you haven't." — back to the believer: he looks up from the pew, afraid; on "haven't" relief */
 export const S22: React.FC<ShotProps> = ({t}) => {
   const up = smooth((t - (T.afraid0 + 0.1)) / 0.5);
   return (
     <View t={t} preset={CH_P} seed="u22" grade="grief" {...church(true)}
-      keys={[fr(48.34, BH, 1.95, 600, 20, 4, 30), fr(49.69, BH, 1.8, 600, 18, 4, 30)]}
-      people={[...PEWFOLK, believer({acting: [[-1, 'grief', 0.5], [T.doneIt - 2.24, 'fear', 0.55]], pitch: lerp(0.4, 0.02, up), aim: [lerp(0, 0.1, up), lerp(0.8, 0.02, up)], turn: lerp(-0.12, 0.05, up)})]} />
+      keys={[fr(47.10, BH, 1.95, 600, 20, 4, 30), fr(49.6, BH, 1.75, 600, 18, 4, 30)]}
+      overlay={() => <><Stamp text="JOHN 6:37" t={t} at={T.then} /><Label x={540} y={378} text="THEN YOU HAVEN'T" size={64} color="#FFE08A" t={t} at={T.then} /></>}
+      people={[...PEWFOLK, believer({acting: [[-1, 'grief', 0.5], [T.afraid0 + 0.1, 'fear', 0.55], [T.havent - 0.1, 'relief', 0.65]], pitch: lerp(0.4, 0.02, up), aim: [lerp(0, 0.1, up), lerp(0.8, 0.02, up)], turn: lerp(-0.12, 0.05, up)})]} />
   );
 };
 
 /* ================= the men He warned ================= */
-/* S23 (47.48 → 50.36): "The men Jesus warned weren't afraid at all." — the two, calm and sure, turn and walk out of the gate */
+/* S23 (47.48 → 50.36): "The men Jesus warned weren't afraid." — the two, calm and sure, turn and walk out of the gate */
 export const S23: React.FC<ShotProps> = ({t}) => {
   const t0 = T.afraid - 0.25;
   const go = smooth((t - (t0 + 0.4)) / 1.6);
@@ -676,7 +678,7 @@ export const S23: React.FC<ShotProps> = ({t}) => {
   const facing = {flip: tk < 0.5, turn: tk < 0.5 ? -0.3 * (1 - 2 * tk) : 0.3 * (2 * tk - 1), aim: [lerp(-0.4, 0.3, tk), 0] as [number, number]};
   return (
     <View t={t} preset={DAY} seed="u23" grade="trial"
-      keys={[{t: 49.64, pos: [1.2, 1.6, 4.8], target: [3.35, 1.2, -0.45], fov: 42}, {t: 52.56, pos: [1.38, 1.58, 4.45], target: [3.6, 1.22, -0.45], fov: 41}]}
+      keys={[{t: 49.52, pos: [1.2, 1.6, 4.8], target: [3.35, 1.2, -0.45], fov: 42}, {t: 52.44, pos: [1.38, 1.58, 4.45], target: [3.6, 1.22, -0.45], fov: 41}]}
       people={scribes(t,
         {acting: [[-1, 'calm', 0.8]], pos: [lerp(SC1[0], 3.95, go), 0, SC1[2]], walking, walkSpeed: 0.6, ...facing},
         {acting: [[-1, 'calm', 0.7]], pos: [lerp(SC2[0], 4.25, go), 0, SC2[2]], walking, walkSpeed: 0.6, ...facing})}
@@ -690,7 +692,7 @@ export const S24: React.FC<ShotProps> = ({t}) => {
   const lookJ = smooth((t - (T.jesusE - 0.1)) / 0.3);
   return (
     <View t={t} preset={DAY} seed="u24" grade="trial" punch={1 + 0.05 * ramp(t, T.evilE - 0.1, 0.5)}
-      keys={[fr(52.12, SC1H, 2.0, 690, -24, -6, 30), fr(54.7, SC1H, 1.8, 690, -22, -6, 30)]}
+      keys={[fr(51.74, SC1H, 2.0, 690, -24, -6, 30), fr(54.32, SC1H, 1.8, 690, -22, -6, 30)]}
       people={[{id: 'sc1', look: LEAD, pos: SC1, seed: 41, flip: true, turn: lerp(-0.25, -0.42, lookJ), aim: [lerp(-0.3, -0.7, lookJ), -0.02], pitch: -0.08,
         acting: [[-1, 'conviction', 0.45], [T.evilE - 0.1, 'stern', 0.7]],
         hands: {l: REST.l, r: SCROLL_HAND}, handShape: {l: 'relaxed', r: 'grip'}, hold: {r: <ScrollHeld a={-82} s={1.25} />}}]} />

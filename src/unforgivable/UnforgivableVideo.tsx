@@ -39,11 +39,11 @@ export const SHOTS_UNFORGIVABLE: Shot[] = [
   {s: T.they - 0.1, C: S.S15, name: 'S15 WIDE: the freed man celebrating, arms up — the accusers watching in the gate'},
   {s: T.called - 0.18, C: S.S16, name: 'S16 LOW CU the scribe pointing: GOD\'S WORK → "THE DEVIL\'S WORK"'},
   {s: T.thats - 0.06, C: S.S17, name: 'S17 HIGH wide THAT\'S THE SIN: → low two-shot: CALLING GOD\'S WORK — EVIL'},
-  {s: T.early - 0.06, C: S.S18, name: 'S18 EARLY CHRISTIANS: Jesus offers His hand; the accusers turn their faces away'},
-  {s: T.peter - 0.06, C: S.S19, name: 'S19 night courtyard: the girl points, Peter denies, palms out, head shaking (MARK 14:71) ✕✕✕'},
+  {s: T.its - 0.06, C: S.S18, name: 'S18 NOT ONE BAD WORD → CALL THE HEALER EVIL: Jesus offers His hand; the accusers turn their faces away'},
+  {s: T.peter - 0.06, C: S.S19, name: 'S19 night courtyard: the girl points, Peter denies, palms out, head shaking (MARK 14:71) LIED / CURSED'},
   {s: T.forgiven2 - 0.08, C: S.S20, name: 'S20 dawn, the Galilee shore, fish on the coals: FORGIVEN (JOHN 21:17)'},
   {s: T.paul - 0.06, C: S.S21, name: 'S21 Paul writes it himself: "I WAS A BLASPHEMER" FORGIVEN (1 TIMOTHY 1:13)'},
-  {s: T.afraid0 - 0.1, C: S.S22, name: 'S22 the believer looks up, still afraid'},
+  {s: T.afraid0 - 0.1, C: S.S22, name: 'S22 the believer looks up, afraid → THEN YOU HAVEN\'T: relief'},
   {s: T.men - 0.06, C: S.S23, name: 'S23 the accusers, calm and sure, turn and walk out'},
   {s: T.certain0 - 0.08, C: S.S24, name: 'S24 CU the lead scribe, settled, eyes to Jesus: "certain Jesus was evil." → whip into frame 0'},
 ];
@@ -54,9 +54,9 @@ const CAPTIONS = {
     'but the', 'Pharisees say,', 'He does this', "by Satan's", 'power.', 'Every sin', 'can be', 'forgiven,', 'Jesus says,', 'even words', 'against him.',
     'But blasphemy', 'against the', 'Holy Spirit,', 'never.', 'Why?', 'Because', 'they said,', 'He has', 'an unclean', 'spirit.',
     'They saw', "God's spirit", 'free a man', 'and called it', "the devil's.", "That's the sin,", 'calling', "God's work", 'evil.',
-    'Early Christians', 'explained,', 'Call the', 'healer evil,', "and you'll", 'never come', 'to be healed.',
-    'Peter denied', 'him with', 'curses,', 'forgiven.', 'Paul,', 'a blasphemer,', 'forgiven.',
-    'Afraid', "you've done it?", 'The men', 'Jesus warned', "weren't afraid", 'at all.', 'They were', 'certain', 'Jesus', 'was evil.'],
+    "It's not", 'one bad word.', 'Call the', 'healer evil,', "and you'll", 'never come', 'to be healed.',
+    'Peter lied', 'and cursed,', 'forgiven.', 'Paul', 'blasphemed,', 'forgiven.',
+    'Afraid', "you've done it?", 'Then', "you haven't.", 'The men', 'Jesus warned', "weren't afraid.", 'They were', 'certain', 'Jesus', 'was evil.'],
   hide: [['Why?', 'Why?'], ['He has', 'spirit.']] as [string, string][],
 };
 
@@ -89,9 +89,9 @@ export const UnforgivableVideo: React.FC<{hideCaptions?: boolean; noMusic?: bool
         <SoundEngine preset="cinematic" cues={{
           cuts, whips: [],
           pops: [T.many, T.curse, T.lie, T.man1 + 0.1, T.blind, T.mute, T.demon, T.pharisees, T.every1, T.forgiven1, T.even, T.him, T.blasphemy, T.holy, T.why, T.gods, T.freed, T.devils,
-            T.thats, T.workG, T.evilW, T.early, T.call, T.wont, T.peter + 0.1, T.denied, T.forgiven2, T.paul, T.blasphemer, T.forgiven3].map(f),
+            T.thats, T.workG, T.evilW, T.its + 0.15, T.call, T.wont, T.peter + 0.1, T.lied, T.curses, T.forgiven2, T.paul, T.blasphemer, T.forgiven3, T.then].map(f),
           impacts: [], reveals: [], twists: [],   // Christian channel: no thuds, no sub-bass, no risers
-          gestures: [f(T.heals - 0.2), f(T.drives - 0.15), f(T.out - 0.05), f(T.sees + 0.1), f(T.speaks + 0.3), f(T.satan - 0.2), f(T.call - 0.3), f(T.denied - 0.1)],
+          gestures: [f(T.heals - 0.2), f(T.drives - 0.15), f(T.out - 0.05), f(T.sees + 0.1), f(T.speaks + 0.3), f(T.satan - 0.2), f(T.call - 0.3), f(T.lied - 0.1)],
           ambience: [{from: f(HOOK_END), to: f(T.many - 0.1), sfx: 'ambient-wind', db: -34}, {from: f(T.many - 0.1), to: f(T.man1 - 0.1), sfx: 'roomtone', db: -30},
             {from: f(T.man1 - 0.1), to: f(T.why - 0.06), sfx: 'ambient-wind', db: -34}, {from: f(T.why - 0.06), to: f(T.they - 0.1), sfx: 'roomtone', db: -32},
             {from: f(T.they - 0.1), to: f(T.peter - 0.06), sfx: 'ambient-wind', db: -34}, {from: f(T.peter - 0.06), to: f(T.forgiven2 - 0.08), sfx: 'ambient-fire', db: -30},

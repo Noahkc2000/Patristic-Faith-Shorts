@@ -3,7 +3,7 @@ import mouthJson from '../data/unforgivable_mouth.json';
 import {Timeline, Word} from '../lib/timing';
 import {FPS} from '../theme';
 
-/* "The unforgivable sin" — Marcus (ElevenLabs v4; v2 script 2026-12-14 names the sin and says why; v3 2026-12-14: clearer script — take 3, tightened 61.8 → 57.6 s, ×1.06 tempo → 54.4 s).
+/* "The unforgivable sin" — Marcus (ElevenLabs v4; v2 script 2026-12-14 names the sin and says why; v3 2026-12-14: clearer script — take 3, tightened 61.8 → 57.6 s, ×1.06 tempo → 54.4 s; v4 2026-12-14: the tail from "It's not one bad word" re-recorded and spliced at 37.74 s — the head is unchanged → 54.0 s).
    Matthew 12:22–32 · Mark 3:22–30 · Mark 14:71–72 · John 21:15–17 · Acts 9:1 · 1 Timothy 1:13.
    Every cut, label, punch-in and sound is keyed to these word times. */
 export type Times = Record<string, number>;
@@ -22,14 +22,14 @@ export const T: Times = {
   why: A('Why?'), saidQ: A('they said'), quote2: A('He has an'), unclean: A('unclean'), spirit1: A('spirit. They'),
   they: A('They saw'), gods: A("God's spirit free"), freed: A('free a man'), front: A('a man and'), called: A('called it'), devils: A("devil's."), work: A("devil's."),
   thats: A("That's the sin"), sinIs: A('sin, calling'), calling: A('calling'), workG: A("God's work"), evilW: A('work evil.'),
-  early: A('Early Christians'), explained: A('explained'), call: A('Call the'), healer: A('healer'), evilH: A('healer evil', 0), wont: A("you'll never"), come: A('come to'), healed: A('healed.'),
-  peter: A('Peter'), denied: A('denied'), curses: A('curses,'), forgiven2: A('curses, forgiven.'),
-  paul: A('Paul,'), blasphemer: A('blasphemer,'), forgiven3: A('blasphemer, forgiven.'),
-  afraid0: A('Afraid'), doneIt: A("you've done it?"), men: A('The men'), warned: A('warned'), afraid: A("weren't afraid"), atAll: A('at all.'),
+  its: A("It's not one"), badWord: A('bad word.'), call: A('Call the'), healer: A('healer'), evilH: A('healer evil', 0), wont: A("you'll never"), come: A('come to'), healed: A('healed.'),
+  peter: A('Peter'), lied: A('lied'), curses: A('cursed,'), forgiven2: A('cursed, forgiven.'),
+  paul: A('Paul'), blasphemer: A('blasphemed,'), forgiven3: A('blasphemed, forgiven.'),
+  afraid0: A('Afraid'), doneIt: A("you've done it?"), then: A('Then you'), havent: A("haven't."), men: A('The men'), warned: A('warned'), afraid: A("weren't afraid"),
   certain0: A('They were certain'), certain: A('certain Jesus'), jesusE: A('certain Jesus was'), evilE: A('was evil.'),
 };
-T.forgiven2 = tlU.at('forgiven.', 43); T.forgiven3 = tlU.at('forgiven.', 46);
-T.evilH = tlU.at('evil,', 40); T.evilE = tlU.at('evil.', 53);
+T.forgiven2 = tlU.at('forgiven.', 43.5); T.forgiven3 = tlU.at('forgiven.', 46);
+T.evilH = tlU.at('evil,', 40); T.evilE = tlU.at('evil.', 52.5);
 T.lastWord = tlU.end('was evil.');
 T.end = Math.round((T.lastWord + 0.4) * FPS) / FPS;   // HIDDEN ENDING: cut 0.4 s after the payoff → whip into frame 0
 export const UNFORGIVABLE_TOTAL = T.end;

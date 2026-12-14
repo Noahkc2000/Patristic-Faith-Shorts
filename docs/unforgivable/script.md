@@ -21,9 +21,9 @@ headline "ONE SIN GOD WILL NEVER FORGIVE" · line 1 the same words. NOTHING unde
 | 8 | Why? They said, "He has an unclean spirit." | WHY? → Mark 3:30 card |
 | 9 | They saw God's Spirit free a man... and called it the devil's. (v3: + "That's the sin: calling God's work evil.") | freed man celebrating while they watch; MATTHEW 12:28; GOD'S WORK → "THE DEVIL'S WORK" |
 | 10 | That's the sin. | high wide: THAT'S THE SIN: CALLING GOD'S WORK THE DEVIL'S |
-| 11 | Early Christians explained: call the Healer evil, and you'll never come to be healed. | Jesus offers His hand; the accusers turn away |
-| 12 | Peter denied Him with curses. Forgiven. Paul, a blasphemer. Forgiven. | courtyard (Mark 14:71) → shore fire (John 21:17) → Paul (1 Tim 1:13) |
-| 13 | Afraid you've done it? The men Jesus warned weren't afraid at all. | the believer looks up; the accusers walk out |
+| 11 | It's not one bad word. Call the Healer evil... and you'll never come to be healed. | NOT ONE BAD WORD → Jesus offers His hand; the accusers turn away |
+| 12 | Peter lied and cursed. Forgiven. Paul blasphemed. Forgiven. (answers "One curse? One lie?") | courtyard (Mark 14:71) → shore fire (John 21:17) → Paul (1 Tim 1:13) |
+| 13 | Afraid you've done it? Then you haven't. The men Jesus warned weren't afraid. | the believer looks up, JOHN 6:37 · THEN YOU HAVEN'T, relief; the accusers walk out |
 | 14 | They were certain Jesus was evil. | CU of the lead scribe, settled → LoopWhip to frame 0 |
 
 Hidden ending: the viewer works it out — the ones Jesus warned were certain, not afraid.
