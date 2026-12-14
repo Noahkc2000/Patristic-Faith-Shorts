@@ -83,3 +83,8 @@ public/forgive/*.wav
 /*.mp3
 public/jobs/
 jobs_review/
+# 3D explainer channel: renders and per-video work stay local (only the folder marker + small JSON/specs are tracked)
+projects/*
+!projects/.gitkeep
+!projects/README.md
+blender_engine/__pycache__/
