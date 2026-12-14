@@ -50,3 +50,7 @@
 | Green patch under a man's jaw | saturated shirt bounce + skin reflection | garment colour desaturated 75 % on diffuse/glossy bounce rays (camera still sees full colour) |
 | A grown woman looked about twelve | age 0.4 = 32 % MakeHuman CHILD shape | adults use age 0.5–0.9 (engine logs a note below 0.5) |
 | Open mouths glowed bright red (shock/surprise) | mouth lining lit by skin SSS | mouth interior (normals facing the teeth centre, behind the teeth front) uses the dark socket shade, no SSS |
+| "Shocked" eyes showed white all round the iris (a crazed stare) | expression lid-raise stacked on the house open-lid targets | shock 0.5 / surprise 0.4 / fear 0.35 `eye-opened-up` |
+| Hand on chest floated in front of the shirt, fingers fanned like a "jazz hand" | forearm aimed forward; CC0 rest fingers splay | `hand_chest` palm ON the chest; fingers close toward the middle finger (`FINGER_CLOSE` 6°/finger; `spread` 1 for shock/wave) |
+| Bright red tongue "bean" in open mouths | tongue colour + SSS | tongue `#8E4148`, low SSS |
+| Two tiny skin triangles beside the collar | collar thinned to 12 % on the skin + edge straightening shrank it → the kept skin ring poked through | shirt 11 mm, collar taper floor 30 %, straighten 12; check every new garment edge zoomed in, and with HIDE=Body to tell holes from poke-through |

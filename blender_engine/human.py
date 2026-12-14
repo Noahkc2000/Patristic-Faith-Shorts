@@ -161,10 +161,10 @@ EXPRESSIONS = {
     "neutral": {},
     "smile": {"mouth-corner-puller": 0.65, **_both("eye-*-slit", 0.18), "mouth-upward-retraction": 0.1},
     "big_smile": {"mouth-corner-puller": 0.95, "mouth-open": 0.22, "mouth-retraction": 0.2, **_both("eye-*-slit", 0.32)},
-    "surprise": {"mouth-open": 0.55, **_both("eyebrows-*-up", 0.9), **_both("eye-*-opened-up", 0.65)},
-    "shock": {"mouth-open": 0.85, "mouth-retraction": 0.15, **_both("eyebrows-*-up", 1.0), **_both("eye-*-opened-up", 0.9),
+    "surprise": {"mouth-open": 0.55, **_both("eyebrows-*-up", 0.9), **_both("eye-*-opened-up", 0.4)},
+    "shock": {"mouth-open": 0.85, "mouth-retraction": 0.15, **_both("eyebrows-*-up", 1.0), **_both("eye-*-opened-up", 0.5),
               "neck-platysma": 0.4},
-    "fear": {"mouth-open": 0.3, "mouth-retraction": 0.55, **_both("eyebrows-*-inner-up", 0.9), **_both("eye-*-opened-up", 0.6),
+    "fear": {"mouth-open": 0.3, "mouth-retraction": 0.55, **_both("eyebrows-*-inner-up", 0.9), **_both("eye-*-opened-up", 0.35),
              "neck-platysma": 0.55},
     "pain": {"mouth-retraction": 0.65, "mouth-open": 0.18, **_both("eye-*-slit", 0.7), **_both("eyebrows-*-down", 0.65),
              "nose-compression": 0.5, **_both("nose-*-elevation", 0.4)},
@@ -205,17 +205,20 @@ POSES = {
     "shrug": {"upperarm": (0.32, 0.12, -0.94), "lowerarm": (0.58, 0.8, 0.12), "hand": (0.75, 0.62, 0.15), "curl": 0.15,
               "clavicle_lift": 9, "head": [("Y", 6)]},
     "shock": {"upperarm": (0.42, 0.32, -0.85), "lowerarm": (0.2, 0.55, 0.8), "hand": (0.12, 0.35, 0.93), "curl": 0.1,
+              "spread": 1.0,
               "spine_03": [("X", -5)], "head": [("X", -7)]},
     "hand_chest": {"upperarm": (0.13, 0.03, -1), "lowerarm": (0.06, 0.16, -1), "hand": (0.04, 0.18, -1),
-                   "upperarm_r": (0.18, 0.3, -0.94), "lowerarm_r": (-0.86, 0.42, 0.3), "hand_r": (-0.9, 0.3, 0.3),
-                   "curl": 0.35, "curl_r": 0.15},
+                   # the palm lies ON the chest (the forearm pointed forward and the hand floated ~8 cm in front
+                   # of the shirt with flat splayed fingers, 2026-12-14)
+                   "upperarm_r": (0.18, 0.3, -0.94), "lowerarm_r": (-0.72, 0.3, 0.5), "hand_r": (-0.72, 0.0, 0.62),
+                   "curl": 0.35, "curl_r": 0.12},
     "think": {"upperarm": (0.13, 0.03, -1), "lowerarm": (0.06, 0.16, -1), "hand": (0.04, 0.18, -1),
               "upperarm_r": (0.14, 0.42, -0.9), "lowerarm_r": (-0.32, 0.3, 0.9), "hand_r": (-0.2, 0.2, 0.96),
               "curl": 0.35, "curl_r": 0.7, "head": [("X", 4), ("Y", -5)]},
     "present": {"upperarm": (0.13, 0.03, -1), "lowerarm": (0.06, 0.16, -1), "hand": (0.04, 0.18, -1),
                 "upperarm_r": (0.42, 0.38, -0.82), "lowerarm_r": (0.6, 0.78, 0.05), "hand_r": (0.7, 0.7, 0.1),
                 "curl": 0.35, "curl_r": 0.1, "head": [("Z", -8)]},
-    "wave": {"upperarm": (0.13, 0.03, -1), "lowerarm": (0.06, 0.16, -1), "hand": (0.04, 0.18, -1),
+    "wave": {"spread_r": 0.8, "upperarm": (0.13, 0.03, -1), "lowerarm": (0.06, 0.16, -1), "hand": (0.04, 0.18, -1),
              "upperarm_r": (0.88, 0.12, 0.32), "lowerarm_r": (0.16, 0.12, 1), "hand_r": (0.1, 0.05, 1),
              "curl": 0.35, "curl_r": 0.05},
     "arms_up": {"upperarm": (0.42, 0.12, 0.9), "lowerarm": (0.3, 0.12, 0.95), "hand": (0.25, 0.1, 0.96), "curl": 0.1,
@@ -545,7 +548,7 @@ class Human:
             nt.links.new(col, bsdf.inputs["Base Color"])
         M.assign(self.body, sk)
         teeth = M.tactile("teeth", "#F3EEE3", roughness=0.25, sss=0.2, coat=0.3, variation=0)
-        tongue = M.tactile("tongue", "#C9585E", roughness=0.35, sss=0.4, coat=0.2, variation=0)
+        tongue = M.tactile("tongue", "#8E4148", roughness=0.45, sss=0.1, coat=0.1, variation=0)   # (bright red = a "bean")
         lash = M.plastic("lashes", "#3B2B22", roughness=0.7, coat=0.0, spec=0.1)
         for k, ob in self.parts.items():
             if "teeth" in k:
@@ -791,6 +794,19 @@ class Human:
             from scipy.spatial import cKDTree
             wfn, rad = relax
             wv = wfn(co)
+            import collections as _c                     # never move the open edges (collar, sleeves, hem) or the
+            ecr = _c.Counter()                           # ring next to them: the collar lifted off the skin and
+            adj_r = _c.defaultdict(set)                  # showed holes under the rib band (2026-12-14)
+            for f in fl:
+                for i in range(len(f)):
+                    ecr[tuple(sorted((f[i], f[i - 1])))] += 1
+                    adj_r[f[i]].add(f[i - 1])
+                    adj_r[f[i - 1]].add(f[i])
+            edge = {v for e, c in ecr.items() if c == 1 for v in e}
+            near = set(edge)
+            for _ in range(3):
+                near |= {n for v in near for n in adj_r[v]}
+            wv[list(near)] = 0.0
             sel = np.where(wv > 1e-3)[0]
             if len(sel):
                 for _ in range(3):
@@ -912,10 +928,32 @@ class Human:
         sol.use_rim = True
         if offset_group is not None:
             sol.vertex_group = "offset"
-            sol.thickness_vertex_group = 0.12
+            sol.thickness_vertex_group = 0.3        # (0.12 let the skin ring under the collar poke through)
         M.assign(ob, mat)
         ob["inner_mask"] = [int(v) for v in self._inner(vmask)]
         return ob
+
+    def _close_mask(self, m, frac=0.6, passes=3):
+        """Fill pin-holes in a garment mask: a vertex left out while most of its neighbours are in (a lone vertex on
+        the trapezius was cut by the neckline test and left two small triangular holes beside the collar showing
+        skin, 2026-12-14). Open edges (neckline, sleeve ends) are not affected: there most neighbours are out."""
+        if not hasattr(self, "_vadj"):
+            import collections
+            adj = collections.defaultdict(set)
+            for p in self.body.data.polygons:
+                vs = list(p.vertices)
+                for i in range(len(vs)):
+                    adj[vs[i]].add(vs[i - 1])
+                    adj[vs[i - 1]].add(vs[i])
+            self._vadj = adj
+        m = m.copy()
+        for _ in range(passes):
+            add = [v for v in np.where(~m)[0] if self._vadj.get(v) and
+                   np.mean([m[n] for n in self._vadj[v]]) >= frac]
+            if not add:
+                break
+            m[add] = True
+        return m
 
     def _inner(self, vmask):
         """Body vertices safely UNDER a garment: in the mask and not on a face that leaves it (keeps a 1-ring border
@@ -1598,7 +1636,7 @@ class Human:
             bpy.ops.object.modifier_move_to_index(modifier="Armature", index=0)
         return ob
 
-    def _hem_bands(self, garment, colour, want, radius=0.0034, lift=0.004):
+    def _hem_bands(self, garment, colour, want, radius=0.0042, lift=0.005):
         """Rib bands along a garment's open edges (collar, sleeve hems): a smooth tube following each border loop,
         skin-bound so it moves with the body. Real knit has a hem; it also hides the stair-step of the cut edge."""
         import collections
@@ -1931,6 +1969,7 @@ class Human:
             m &= ~((V[:, 2] > nk[2] - drop) & (rad < 0.088 + 0.012 * front))
             if top_kind == "tank":
                 m &= ~((dom == f"clavicle_l") | (dom == "clavicle_r")) | (np.abs(V[:, 0]) < 0.1)
+            m = self._close_mask(m)
             sh_z = (j["joint-l-shoulder"][2] + j["joint-r-shoulder"][2]) / 2
             y_mid = j["joint-neck"][1]
 
@@ -1939,7 +1978,7 @@ class Human:
                 return t * t * (3 - 2 * t)
 
             def chest(c):         # soft weight over the front of the chest (no seam where the smoothing stops)
-                return (ramp(c[:, 2], hem + 0.06, hem + 0.13) * (1 - ramp(c[:, 2], sh_z - 0.02, sh_z + 0.04))
+                return (ramp(c[:, 2], hem + 0.06, hem + 0.13) * (1 - ramp(c[:, 2], sh_z - 0.05, sh_z + 0.0))
                         * (1 - ramp(np.abs(c[:, 0]), 0.11, 0.17)) * (1 - ramp(c[:, 1], y_mid - 0.04, y_mid + 0.01)))
 
             torso_dom = np.isin(dom, ["spine_01", "spine_02", "spine_03", "pelvis", "thigh_l", "thigh_r"])
@@ -1970,11 +2009,11 @@ class Human:
                 P2[:, 1] = y_mid + (P[:, 1] - y_mid) * k
                 out[sel] = P2
                 return out
-            made["shirt"] = self._derived(f"{self.name}_Shirt", m, 0.009, self._cloth_mat("shirt", o["shirt"]),
+            made["shirt"] = self._derived(f"{self.name}_Shirt", m, 0.011, self._cloth_mat("shirt", o["shirt"]),
                                           # only the COLLAR thins onto the skin: tapered sleeve ends pinched the
                                           # arm into a puffed "balloon" sleeve (2026-12-14); a real sleeve is an
                                           # open tube
-                                          smooth=8, straighten=8, taper=lambda c: c[:, 2] > sh_z + 0.03,
+                                          smooth=8, straighten=12, taper=lambda c: c[:, 2] > sh_z + 0.03,
                                           rest_smooth=60, relax=(chest, 0.035), edit=loose_tee)
             if made["shirt"] is not None:
                 made["shirt_hems"] = self._hem_bands(made["shirt"], o.get("rib", o["shirt"]),
@@ -2163,7 +2202,14 @@ class Human:
                     curl = 0.05
                 seg = int(name.split("_")[1])
                 ang = curl * ({1: 35, 2: 70, 3: 45}[seg] if base != "thumb" else {1: 10, 2: 25, 3: 30}[seg])
-                pb.rotation_quaternion = Quaternion((1, 0, 0), math.radians(ang * self._curl_sign))
+                q = Quaternion((1, 0, 0), math.radians(ang * self._curl_sign))
+                if seg == 1 and base != "thumb":
+                    # fingers lie TOGETHER in a relaxed hand: the CC0 rest hand fans them apart (read as a stiff,
+                    # splayed "jazz hand" on the chest, 2026-12-14). spread=1 keeps the fan (waves, shock).
+                    close = 1.0 - spec.get(f"spread_{side}", spec.get("spread", 0.0))
+                    fan = {"index": -1.0, "middle": 0.0, "ring": 1.0, "pinky": 2.0}[base] * self.FINGER_CLOSE * close
+                    q = q @ Quaternion((0, 0, 1), math.radians(fan * self._spread_sign * (1 if side == "l" else -1)))
+                pb.rotation_quaternion = q
                 bpy.context.view_layer.update()
             elif rots:
                 pb.rotation_quaternion = self._q(name, [(ax, dg * amount) for ax, dg in rots])
@@ -2175,6 +2221,8 @@ class Human:
         return out
 
     _curl_sign = 1.0
+    _spread_sign = 1.0
+    FINGER_CLOSE = 6.0     # degrees per finger toward the middle finger
 
     def pose(self, frame, pose, frames=10, ease_name="inOutCubic", amount=1.0, stagger=True):
         """Blend every bone to a named pose (POSES) or a spec dict over `frames`; the pose ARRIVES at frame+frames.
