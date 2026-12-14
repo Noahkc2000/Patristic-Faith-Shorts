@@ -66,6 +66,7 @@ import {JosephVideo, josephDuration} from './joseph/JosephVideo';
 import {ForgiveVideo, forgiveDuration} from './forgive/ForgiveVideo';
 import {ForgiveThumb} from './forgive/ForgiveThumb';
 import {ForgiveThumb2} from './forgive/ForgiveThumb2';
+import {UnforgivableThumb} from './unforgivable/UnforgivableThumb';
 import {UnforgivableVideo, unforgivableDuration} from './unforgivable/UnforgivableVideo';
 import {Stylized3DDemo} from './engine/Stylized3DDemo';
 import {PaintedLightTest} from './engine/PaintedLightTest';
@@ -201,6 +202,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ForgiveThumb" component={ForgiveThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="UnforgivableVideo" component={UnforgivableVideo} durationInFrames={unforgivableDuration} fps={FPS} width={W} height={H} />
     <Composition id="ForgiveThumb2" component={ForgiveThumb2} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="UnforgivableThumb" component={UnforgivableThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="TrinityVideo" component={TrinityVideo} durationInFrames={trinityDuration} fps={FPS} width={W} height={H} />
     <Composition id="TrinityDoveTest" component={TrinityDoveTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="Stylized3DDemo" component={Stylized3DDemo} durationInFrames={180} fps={FPS} width={W} height={H} />

@@ -5,8 +5,8 @@
 (It matches frame 0 — Jesus turning to you under "ONE SIN GOD WILL NEVER FORGIVE" — and keeps the answer for Mark 3:30.)
 Other options: "The One Sin Jesus Said Won't Be Forgiven" · "Have You Committed the Unforgivable Sin?"
 
-## Thumbnail (idea — not built yet)
-Jesus close, warm light, eyes on the viewer, the scribes blurred behind him in the gateway · one word: **UNFORGIVABLE?**
+## Thumbnail (built: unforgivable_thumbnail.png, comp UnforgivableThumb)
+Jesus close and warm-lit, eyes on you, ONE finger raised; behind Him in the cold gateway the scribe points at Him · "UNFORGIVABLE / YOU?"
 
 ## Description (short, owner rule 2026-12-05)
 Jesus named one sin that won't be forgiven. Mark tells us exactly what it was, and it isn't the slip most of us are afraid of.
