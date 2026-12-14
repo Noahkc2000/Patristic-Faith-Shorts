@@ -90,7 +90,7 @@ const ShotHud: React.FC<{s: Shot; f: number; W: number; H: number; fps: number; 
       })}
       {s.gauges.map((g, i) => {
         const pos = g.pos ?? (band ? [0.17 + 0.3 * i, 0.675] : [0.2 + 0.32 * i, 0.15]);
-        return <Gauge key={i} g={g} t={t} f={local} cx={pos[0] * W} cy={pos[1] * H} r={band ? 70 : 110} accent={accent} />;
+        return <Gauge key={i} g={g} t={t} f={local} cx={pos[0] * W} cy={pos[1] * H} r={g.r ?? (band ? 70 : 110)} accent={accent} />;
       })}
       {s.readouts.length > 0 && (
         <Readouts items={s.readouts} t={t} f={local} accent={accent}

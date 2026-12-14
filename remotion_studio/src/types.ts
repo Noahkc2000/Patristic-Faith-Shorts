@@ -16,6 +16,7 @@ export type Gauge = {
   keys: [number, number][];  // [seconds into shot, value]
   max: number; min?: number; red?: number; decimals?: number;
   pos?: [number, number];    // centre, 0..1 of the frame (default: telemetry strip / top-left)
+  r?: number;                // dial radius in px (default 70 in the telemetry strip, 110 elsewhere)
 };
 
 export type Readout = {label: string; unit?: string; keys: [number, number][]; decimals?: number};

@@ -156,7 +156,7 @@
      "text": "CONSTANCE TIPPER",
      "at": 0.5,
      "dur": 2.0,
-     "side": "left"
+     "side": "right"
     }
    ]
   },
@@ -197,7 +197,12 @@
      ],
      "min": 30,
      "max": -10,
-     "red": 0
+     "red": 0,
+     "pos": [
+      0.27,
+      0.69
+     ],
+     "r": 112
     }
    ],
    "readouts": [
@@ -266,7 +271,12 @@
      ],
      "min": 30,
      "max": -10,
-     "red": 0
+     "red": 0,
+     "pos": [
+      0.27,
+      0.69
+     ],
+     "r": 112
     }
    ],
    "readouts": [
