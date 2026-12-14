@@ -782,13 +782,16 @@ class Human:
             wv = wfn(co)
             sel = np.where(wv > 1e-3)[0]
             if len(sel):
-                for _ in range(2):
+                for _ in range(3):
                     kd = cKDTree(new)
+                    # each point counts by the AREA it stands for (1 / local crowding): the body's dense nipple and
+                    # navel patches otherwise out-voted their surroundings and stayed as points
+                    crowd = np.array([len(x) for x in kd.query_ball_point(new, rad * 0.35)], dtype=float)
                     nb = kd.query_ball_point(new[sel], rad)
                     avg = np.empty((len(sel), 3))
                     for t, (v, ns) in enumerate(zip(sel, nb)):
                         ns = np.array(ns)
-                        w = np.exp(-np.sum((new[ns] - new[v]) ** 2, axis=1) / (2 * (rad / 2) ** 2))
+                        w = np.exp(-np.sum((new[ns] - new[v]) ** 2, axis=1) / (2 * (rad / 2) ** 2)) / crowd[ns]
                         avg[t] = (new[ns] * w[:, None]).sum(0) / w.sum()
                     new[sel] = new[sel] + wv[sel, None] * (avg - new[sel])
         if straighten:
@@ -1925,7 +1928,7 @@ class Human:
                 return t * t * (3 - 2 * t)
 
             def chest(c):         # soft weight over the front of the chest (no seam where the smoothing stops)
-                return (ramp(c[:, 2], sh_z - 0.30, sh_z - 0.20) * (1 - ramp(c[:, 2], sh_z - 0.02, sh_z + 0.04))
+                return (ramp(c[:, 2], hem + 0.06, hem + 0.13) * (1 - ramp(c[:, 2], sh_z - 0.02, sh_z + 0.04))
                         * (1 - ramp(np.abs(c[:, 0]), 0.11, 0.17)) * (1 - ramp(c[:, 1], y_mid - 0.04, y_mid + 0.01)))
 
             torso_dom = np.isin(dom, ["spine_01", "spine_02", "spine_03", "pelvis", "thigh_l", "thigh_r"])
@@ -1957,7 +1960,10 @@ class Human:
                 out[sel] = P2
                 return out
             made["shirt"] = self._derived(f"{self.name}_Shirt", m, 0.009, self._cloth_mat("shirt", o["shirt"]),
-                                          smooth=8, straighten=8, taper=lambda c: c[:, 2] > hem + 0.05,
+                                          # only the COLLAR thins onto the skin: tapered sleeve ends pinched the
+                                          # arm into a puffed "balloon" sleeve (2026-12-14); a real sleeve is an
+                                          # open tube
+                                          smooth=8, straighten=8, taper=lambda c: c[:, 2] > sh_z + 0.03,
                                           rest_smooth=60, relax=(chest, 0.035), edit=loose_tee)
             if made["shirt"] is not None:
                 made["shirt_hems"] = self._hem_bands(made["shirt"], o.get("rib", o["shirt"]),
