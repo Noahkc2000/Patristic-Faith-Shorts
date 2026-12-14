@@ -184,7 +184,7 @@ const Beyond: React.FC<{t: number; egypt?: boolean}> = ({t, egypt}) => (
   </group>
 );
 
-export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number; lit?: number; bench?: boolean; egypt?: boolean; seamless?: boolean}> = ({t, gate = 0, doorOpen = 1, lit = 0, bench = true, egypt, seamless}) => (
+export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number; lit?: number; bench?: boolean; egypt?: boolean; seamless?: boolean; /** opt-in (unforgivable): false = no donkey tether post */ post?: boolean}> = ({t, gate = 0, doorOpen = 1, lit = 0, bench = true, egypt, seamless, post = true}) => (
   <group>
     {/* packed-earth courtyard */}
     <InkBox pos={[0, -0.05, -1]} size={[30, 0.1, 30]} color="#9C8464" kind="painted" tex="mud" edge={1} />
@@ -197,7 +197,7 @@ export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number
     {/* a small stone ledge built out of the wall beside the sleeping place — the night lamp stands on it */}
     <InkBox pos={[YARD.mat[0] + 0.65, 0.56, YARD.backZ + 0.13]} size={[0.36, 0.07, 0.26]} color="#B8A88A" kind="painted" tex="stone" edge={3} />
     <InkBox pos={[YARD.mat[0] + 0.65, 0.27, YARD.backZ + 0.08]} size={[0.26, 0.52, 0.16]} color={WALL_D} kind="painted" tex="stone" edge={2} />
-    <Post pos={[YARD.donkey[0] - 0.95, 0, YARD.donkey[2] - 0.2]} />
+    {post && <Post pos={[YARD.donkey[0] - 0.95, 0, YARD.donkey[2] - 0.2]} />}
     <Beyond t={t} egypt={egypt} />
   </group>
 );
