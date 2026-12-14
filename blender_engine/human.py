@@ -735,7 +735,7 @@ class Human:
     # ---- derived parts: hair, brows, clothes. Clothes + brows are made from the body's own faces, so they carry the
     # same skin weights and face shape keys and bend with every pose and expression.
     def _derived(self, name, vmask, thickness, mat, smooth=0, straighten=6, offset_group=None, edit=None, taper=None,
-                 rest_smooth=0):
+                 rest_smooth=0, relax=None):
         """New object from the body faces whose vertices are ALL in vmask.
         straighten: iterations of 1-D smoothing along the open borders — face-selected borders are staircases
                     (the first shirt had a jagged neckline); this turns them into clean hems.
@@ -774,6 +774,26 @@ class Human:
                 lam = 0.55 if it % 2 == 0 else -0.58
                 avg = np.array([new[l].mean(axis=0) for l in lists])
                 new[idx] = new[idx] + lam * (avg - new[idx])
+        if relax is not None:
+            # relax = (mask_fn(co) → bool, iterations): plain Laplacian there = cloth STRETCHED across the hollows
+            # (a knit spans the chest; following the body showed points through a woman's shirt, 2026-12-14)
+            import collections
+            rmask, rit = relax
+            nbr2 = collections.defaultdict(set)
+            ec2 = collections.Counter()
+            for f in fl:
+                for i in range(len(f)):
+                    nbr2[f[i]].add(f[i - 1])
+                    nbr2[f[i - 1]].add(f[i])
+                    ec2[tuple(sorted((f[i], f[i - 1])))] += 1
+            bord2 = {v for e, c in ec2.items() if c == 1 for v in e}
+            sel = rmask(co)
+            ridx = np.array([v for v in range(len(new)) if sel[v] and v not in bord2 and nbr2[v]])
+            if len(ridx):
+                rl = [list(nbr2[v]) for v in ridx]
+                for _ in range(rit):
+                    avg = np.array([new[l].mean(axis=0) for l in rl])
+                    new[ridx] = new[ridx] + 0.5 * (avg - new[ridx])
         if straighten:
             me_tmp = bpy.data.meshes.new("tmp")
             me_tmp.from_pydata(new.tolist(), [], fl)
@@ -925,7 +945,11 @@ class Human:
         mul = nt.nodes.new("ShaderNodeMath")
         mul.operation = "MULTIPLY"
         mul.inputs[1].default_value = 0.75
-        nt.links.new(lp.outputs["Is Diffuse Ray"], mul.inputs[0])
+        mx_r = nt.nodes.new("ShaderNodeMath")          # diffuse OR glossy bounce (skin reflects the shirt too)
+        mx_r.operation = "MAXIMUM"
+        nt.links.new(lp.outputs["Is Diffuse Ray"], mx_r.inputs[0])
+        nt.links.new(lp.outputs["Is Glossy Ray"], mx_r.inputs[1])
+        nt.links.new(mx_r.outputs[0], mul.inputs[0])
         nt.links.new(mul.outputs[0], fac)
         nt.links.new(res, b.inputs["Base Color"])
         if weave:   # a soft woven / denim bump at a scale that survives a phone screen
@@ -1563,7 +1587,7 @@ class Human:
             bpy.ops.object.modifier_move_to_index(modifier="Armature", index=0)
         return ob
 
-    def _hem_bands(self, garment, colour, want, radius=0.0042, lift=0.005):
+    def _hem_bands(self, garment, colour, want, radius=0.0034, lift=0.004):
         """Rib bands along a garment's open edges (collar, sleeve hems): a smooth tube following each border loop,
         skin-bound so it moves with the body. Real knit has a hem; it also hides the stair-step of the cut edge."""
         import collections
@@ -1896,9 +1920,15 @@ class Human:
             m &= ~((V[:, 2] > nk[2] - drop) & (rad < 0.088 + 0.012 * front))
             if top_kind == "tank":
                 m &= ~((dom == f"clavicle_l") | (dom == "clavicle_r")) | (np.abs(V[:, 0]) < 0.1)
-            made["shirt"] = self._derived(f"{self.name}_Shirt", m, 0.011, self._cloth_mat("shirt", o["shirt"]),
+            sh_z = (j["joint-l-shoulder"][2] + j["joint-r-shoulder"][2]) / 2
+            y_mid = j["joint-neck"][1]
+
+            def chest(c):
+                return ((c[:, 2] < sh_z - 0.03) & (c[:, 2] > sh_z - 0.26) & (np.abs(c[:, 0]) < 0.15)
+                        & (c[:, 1] < y_mid))
+            made["shirt"] = self._derived(f"{self.name}_Shirt", m, 0.008, self._cloth_mat("shirt", o["shirt"]),
                                           smooth=8, straighten=8, taper=lambda c: c[:, 2] > hem + 0.05,
-                                          rest_smooth=60)
+                                          rest_smooth=60, relax=(chest, 160))
             if made["shirt"] is not None:
                 made["shirt_hems"] = self._hem_bands(made["shirt"], o.get("rib", o["shirt"]),
                                                      want=lambda P: P[:, 2] > hem + 0.05)
