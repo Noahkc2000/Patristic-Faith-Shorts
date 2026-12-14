@@ -111,6 +111,9 @@ def copy_frames(src_dir: Path, dst_dir: Path, f_in: int, f_out: int, check: bool
     return n
 
 
+DEF_PRESET = os.environ.get("X3D_PRESET", "draft")   # X3D_PRESET=final → use the PC's full-quality frames
+
+
 def render_dir(proj: Path, shot: str, preset: str) -> Path:
     """projects/<video>/renders/<shot>/<preset>/ — or renders/<shot>/ itself when it was rendered with --out there."""
     d = proj / "renders" / shot / preset
@@ -158,7 +161,7 @@ def main(argv):
     shots = []
     cursor, word_i = 0, 0
     for i, s in enumerate(spec["shots"]):
-        rd = render_dir(proj, s["shot"], s.get("preset", "draft"))
+        rd = render_dir(proj, s["shot"], s.get("preset", DEF_PRESET))
         man = json.loads((rd / "shot.json").read_text()) if (rd / "shot.json").exists() else {}
         total = man.get("frames") or s.get("out") or 60
         f_in, f_out = s.get("in", 1), s.get("out", total)
@@ -203,13 +206,13 @@ def main(argv):
     # ---------------------------------------------------------------- frames → public
     copied = 0
     for s in shots:
-        copied += copy_frames(s["dir"], pub / s["shot"] / s.get("preset", "draft"), s["f_in"], s["f_out"], check)
+        copied += copy_frames(s["dir"], pub / s["shot"] / s.get("preset", DEF_PRESET), s["f_in"], s["f_out"], check)
         sec = s.get("second")
         if sec:
-            sd = render_dir(proj, sec["shot"], sec.get("preset", "draft"))
+            sd = render_dir(proj, sec["shot"], sec.get("preset", DEF_PRESET))
             sm = json.loads((sd / "shot.json").read_text()) if (sd / "shot.json").exists() else {}
             sec["frames"] = sm.get("frames", 1)
-            copied += copy_frames(sd, pub / sec["shot"] / sec.get("preset", "draft"), 1, sec["frames"], check)
+            copied += copy_frames(sd, pub / sec["shot"] / sec.get("preset", DEF_PRESET), 1, sec["frames"], check)
         if not any((s["dir"]).glob("f_*.png")):
             warn.append(f"shot '{s['shot']}': no rendered frames yet in {s['dir'].relative_to(ROOT)}")
 
@@ -278,10 +281,10 @@ def main(argv):
         "voice": voice_rel, "words": words,
         "bed": f"x3d/_kit/{spec['bed']}.wav" if spec.get("bed", "tension_bed_m26") else None,
         "shots": [{
-            "shot": s["shot"], "dir": f"x3d/{video}/{s['shot']}/{s.get('preset', 'draft')}",
+            "shot": s["shot"], "dir": f"x3d/{video}/{s['shot']}/{s.get('preset', DEF_PRESET)}",
             "start": s["start"], "end": s["end"], "in": s["f_in"], "out": s["f_out"], "speed": s["speed"],
             "enter": s["enter"], "layout": s.get("layout", "full"),
-            "second": ({"dir": f"x3d/{video}/{s['second']['shot']}/{s['second'].get('preset', 'draft')}",
+            "second": ({"dir": f"x3d/{video}/{s['second']['shot']}/{s['second'].get('preset', DEF_PRESET)}",
                         "frames": s["second"]["frames"], "label": s["second"].get("label")} if s.get("second") else None),
             "callouts": s.get("callouts", []), "gauges": s.get("gauges", []), "countdown": s.get("countdown"),
             "readouts": s.get("readouts", []), "shake": s.get("shake", []),
