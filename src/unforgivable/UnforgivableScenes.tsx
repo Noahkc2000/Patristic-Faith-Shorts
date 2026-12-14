@@ -436,7 +436,7 @@ export const S13: React.FC<ShotProps> = ({t}) => (
 const MARK330 = ['because', 'they', 'were', 'saying,', '“He', 'has', 'an', 'unclean', 'spirit.”'];
 export const S14: React.FC<ShotProps> = ({t}) => {
   const lit = [0, 0, 0, T.saidQ + 0.1, T.quote2, T.quote2 + 0.24, T.quote2 + 0.42, T.unclean, T.spirit1];
-  const t0 = T.saidQ - 0.2;
+  const t0 = T.why + 0.28;   // the card arrives right after "Why?" (no murky empty second)
   const zoom = 1 + 0.05 * clamp((t - t0) / 3.2);
   const cardIn = smooth((t - t0) / 0.25);
   const whyUp = smooth((t - t0) / 0.3);                 // WHY? rises to become the card's heading
