@@ -7,7 +7,7 @@ from blender_engine import studio_rig
 from blender_engine.camera_and_motion import CamRig
 from blender_engine.human import Human
 
-SHOT = dict(frames=66, fps=30)
+SHOT = dict(frames=66, fps=30, motion_blur=True)   # the 0.0–0.4 s whip-zoom moves > 40 px/frame → needs blur
 
 
 def build(ctx):
