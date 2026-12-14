@@ -361,7 +361,7 @@ export const S12: React.FC<ShotProps> = ({t}) => (
    the room goes quiet before "never" */
 export const S13: React.FC<ShotProps> = ({t}) => (
   <View t={t} preset={DAY} seed="u13" grade="trial"
-    keys={[fr(23.08, JH, 1.35, 745, 16, -2, 30), fr(26.5, JH, 1.08, 745, 14, -2, 30)]}
+    keys={[fr(23.08, JH, 1.7, 640, 16, -2, 30), fr(26.5, JH, 1.45, 640, 14, -2, 30)]}
     people={[jesus({acting: [[-1, 'conviction', 0.8], [T.never2 - 0.1, 'conviction', 1]], turn: 0.18, aim: [0.15, 0.02], viseme: jesusLip(t)})]}
     overlay={() => <>
       <Stamp text="MATTHEW 12:31" t={t} at={T.blasphemy} y={240} />
@@ -438,7 +438,7 @@ export const S15: React.FC<ShotProps> = ({t}) => {
 /* S16 (32.96 → 34.72): "...and they called it the devil's work." — LOW CU: the scribe's finger at the freed man; the label flips */
 export const S16: React.FC<ShotProps> = ({t}) => (
   <View t={t} preset={DAY} seed="u16" grade="trial"
-    keys={[fr(32.96, SC1H, 2.5, 700, -38, -10, 32), fr(34.8, SC1H, 2.28, 700, -36, -10, 32)]}
+    keys={[fr(32.96, SC1H, 1.75, 580, -30, -14, 32), fr(34.8, SC1H, 1.6, 580, -28, -14, 32)]}
     punch={punchAt(t, T.devils, 0.06)}
     people={[{id: 'sc2', look: PHAR, pos: SC2, seed: 42, flip: true, acting: [[-1, 'stern', 0.6]], turn: -0.35, aim: [-0.6, 0.02]},
       {id: 'sc1', look: LEAD, pos: SC1, seed: 41, flip: true, pose: 'pointing', acting: [[-1, 'stern', 0.8]], turn: -0.4, aim: [-0.6, 0.02]}]}
@@ -472,7 +472,7 @@ export const S18: React.FC<ShotProps> = ({t}) => {
   const away = smooth((t - (T.wont - 0.2)) / 0.45);
   return (
     <View t={t} preset={DAY} seed="u18" grade="covenant"
-      keys={[{t: 35.84, pos: [1.6, 1.55, 5.0], target: [2.25, 1.2, -0.45], fov: 44}, {t: 41.0, pos: [1.75, 1.5, 4.2], target: [2.3, 1.22, -0.4], fov: 42}]}
+      keys={[{t: 35.84, pos: [1.6, 1.55, 5.0], target: [2.25, 1.2, -0.45], fov: 44}, {t: 37.3, pos: [1.65, 1.54, 4.75], target: [2.25, 1.2, -0.45], fov: 44}, {t: 38.1, pos: [1.7, 1.42, 3.7], target: [2.05, 1.18, -0.6], fov: 40}, {t: 41.0, pos: [1.78, 1.4, 3.45], target: [2.1, 1.18, -0.6], fov: 39}]}
       people={[...crowd([0.6, 0.0], [[-1, 'concern', 0.45]]),
         jesus({pos: [1.55, 0, -0.95], acting: [[-1, 'gentle', 0.6], [T.wont, 'concern', 0.5]], turn: 0.55, aim: [0.7, 0.02],
           hands: {l: REST.l, r: [lerp(104, 190, offer), lerp(-218, -306, offer)]}, handShape: {l: 'relaxed', r: offer > 0.4 ? 'palmUp' : 'relaxed'}}),
@@ -588,7 +588,7 @@ export const S22: React.FC<ShotProps> = ({t}) => {
   const up = smooth((t - (T.afraid0 + 0.1)) / 0.5);
   return (
     <View t={t} preset={CH_P} seed="u22" grade="grief" {...church(true)}
-      keys={[fr(46.2, BH, 1.55, 700, 20, 4, 30), fr(47.55, BH, 1.42, 700, 18, 4, 30)]}
+      keys={[fr(46.2, BH, 1.95, 600, 20, 4, 30), fr(47.55, BH, 1.8, 600, 18, 4, 30)]}
       people={[...PEWFOLK, believer({acting: [[-1, 'grief', 0.5], [T.doneIt - 0.1, 'fear', 0.55]], pitch: lerp(0.4, 0.02, up), aim: [lerp(0, 0.1, up), lerp(0.8, 0.02, up)], turn: lerp(-0.12, 0.05, up)})]} />
   );
 };

@@ -57,7 +57,7 @@ const CAPTIONS = {
     'Early Christians', 'explained it:', '"Call the', 'healer evil,', 'and you', "won't come", 'to be healed."',
     'Peter denied', 'him with', 'curses,', 'forgiven.', 'Paul,', 'a blasphemer,', 'forgiven.',
     'Afraid', "you've done it?", 'The men', 'Jesus warned', "weren't afraid", 'at all.', 'They were', 'certain.'],
-  hide: [['"He has', 'spirit."']] as [string, string][],
+  hide: [['Why?', 'Why?'], ['"He has', 'spirit."']] as [string, string][],
 };
 
 const Body: React.FC = () => {
