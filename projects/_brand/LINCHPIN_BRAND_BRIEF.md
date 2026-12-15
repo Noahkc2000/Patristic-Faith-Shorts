@@ -65,3 +65,8 @@ draw the line with the pen tool, and type the name. Or hand this brief to a desi
 - The line is a thin hairline CRACK (not a sound wave): sharp jags only near the word, calmer further out, fading to nothing at both edges.
 - Everything that matters sits inside the 1546×423 centre safe area (checked as a phone crop).
 - v2.1: small grey descriptor line ABOVE the name: "TRUE STORIES · HIDDEN SCIENCE · ANIMATED IN 3D" (says what the channel is in one glance; the tagline under the name keeps the intrigue). Change the descriptor if the topics ever drift; keep the tagline.
+
+## How to write the name (2026-12-15)
+- Everywhere in text (channel name, descriptions, titles, comments): **Linchpin** — capital L, rest lower case.
+- Never "LinchPin" (dated camel case) or "LINCHPIN" as the display name (reads as shouting in search and comments).
+- ALL CAPS only inside artwork (banner wordmark, end cards), where it is a design style. Handle: @Linchpin (handles ignore case).
