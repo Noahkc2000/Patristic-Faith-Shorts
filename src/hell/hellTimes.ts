@@ -51,17 +51,16 @@ export const jesusLip = span(T.eternal1, tlH.end('life.'));
 import words3Json from '../data/hell_words_v3.json';
 export const tlH3 = new Timeline(words3Json as Word[], FPS);
 export const words3 = words3Json as Word[];
-/* audio segments [old a, old b, new start, stretch] (how voice_v3.mp3 was cut from voice_v2) */
-const SEGS: [number, number, number, number][] = [[0, 9.91, 0, 1], [9.91, 11.3, 9.91, 1.12], [11.3, 15.97, 11.6268, 1], [15.97, 17.72, 20.6868, 1.1],
-  [17.72, 37.38, 22.6118, 1], [37.38, 39.25, 42.3918, 1], [39.25, 41.06, 44.4018, 1.1], [41.06, 999, 46.3928, 1]];
+/* v3.1 (owner: the slowed parts "sound like in a garage" — no stretching at all now): the v2 voice is untouched; the new line
+   (+ a 0.10 s / 0.14 s breath of the recording's own room tone) is spliced into the pause after "Same Greek word." */
+const SPLICE = 15.97, SHIFT = 20.26 - 15.97;
 /** an old (v2) audio time → the same moment in the v3 voice */
-export const toNew = (o: number) => { let s = SEGS[0]; for (const g of SEGS) if (o >= g[0]) s = g; return s[2] + (o - s[0]) * s[3]; };
+export const toNew = (o: number) => (o < SPLICE ? o : o + SHIFT);
 /** the new line's own shot: from the end of "Same Greek word." to the start of "Where does that fire come from?" */
-export const INSERT: [number, number] = [16.397, 20.687];
-/* picture clock anchors [new, old]: piecewise-linear, so the old shots stretch smoothly over the added breaths */
-const ANCH: [number, number][] = [[0, 0], [9.91, 9.91], [11.6268, 11.3], [16.2968, 15.97], [INSERT[0], 16.0], [INSERT[1], 16.08], [22.6118, 17.72],
-  [42.3918, 37.38], [44.4018, 39.25], [46.3928, 41.06], [146.3928, 141.06]];
-/** new (v3) time → the v2 time the shots are drawn at (inside INSERT it holds at the S7/S8 cut; S7b draws there instead) */
+export const INSERT: [number, number] = [16.07, 20.26];
+/* picture clock anchors [new, old]: identical to v2 except the insert (S8's first second runs a hair slower to re-sync) */
+const ANCH: [number, number][] = [[0, 0], [SPLICE, SPLICE], [INSERT[0], 16.0], [INSERT[1], 16.08], [INSERT[1] + 1.0, SPLICE + 1.0], [200, 200 - SHIFT]];
+/** new (v3) time → the v2 time the shots are drawn at */
 export const sceneClock = (n: number) => {
   for (let i = 1; i < ANCH.length; i++) {
     const [n0, o0] = ANCH[i - 1], [n1, o1] = ANCH[i];
@@ -81,10 +80,10 @@ export const toNewVisual = (o: number) => {
 const A3 = (p: string, after = 0) => tlH3.at(p, after);
 export const T3: Times = Object.fromEntries(Object.entries(T).map(([k, v]) => [k, toNew(v)]));
 Object.assign(T3, {
-  god2: A3('God divides'), whatever: A3('Whatever'), eternalN: A3('eternal means'), lifeN: A3('life', 18), itN: A3('it means'),
+  god2: A3('God divides'), whatever: A3('Whatever'), eternalN: A3('eternal means'), lifeN: A3('life', 17.5), itN: A3('it means'),
   punishN: A3('punishment', 16), punishEnd: tlH3.end('punishment', 16), whereN: A3('Where'),
 });
 T3.divides = T3.god2;   // v2 had a wrong STT time for "God"; the v3 time is measured
-T3.lastWord = tlH3.end('you.', 52);
+T3.lastWord = tlH3.end('you.', 51);
 T3.end = Math.round((T3.lastWord + 0.4) * FPS) / FPS;
 export const HELL_TOTAL3 = T3.end;

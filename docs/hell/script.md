@@ -79,6 +79,7 @@ something else?"
 
 ## v3 clarity + pacing pass (2026-12-15)
 - New line 7b answers the hook question "does it burn forever?" in plain words (it was only implied by "Same Greek word.").
-- The three quick questions ("And does it burn forever?", "Where does that fire come from?", "Who was that fire prepared for?") were slowed ×1.10–1.12 (pitch kept) and given a short breath after them.
+- v3.1: the ×1.10 slowing of the three questions was REVERTED (owner: it sounded "like in a garage"); the original voice plays untouched, only the new line is spliced in (52.2 s).
+- v3.1: S13 — the lost man stands in the same warm light as the saved woman until his half of the flame goes dark on "the burning".
 - On-screen: THE FIRE COMES FROM GOD (Daniel 7:10) and FIRE WITH NO LIGHT · BOTH AT ONCE (the callback answers the hook).
-- Voice: public/hell/voice.mp3 = v3 (53.0 s); v2 kept as voice_v2.mp3. Timings src/data/hell_words_v3.json. Shots keep the v2 clock via sceneClock (hellTimes.ts).
+- Voice: public/hell/voice.mp3 = v3.1 (52.0 s); v2 kept as voice_v2.mp3. Timings src/data/hell_words_v3.json. Shots keep the v2 clock via sceneClock (hellTimes.ts).

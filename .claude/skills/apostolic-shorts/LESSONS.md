@@ -941,8 +941,11 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - A hook question must get its answer SAID, not implied. "Same Greek word." left "does it burn forever?" for the viewer to work out;
   v3 adds one plain line ("Whatever 'eternal' means for the life... it means for the punishment.") with a picture that proves it
   (two equal timelines running off the edge, "=", IF ONE LASTS, BOTH LAST — conditional, so it stays fair to both readings).
-- Measure every question line's speed: questions at 230–260 wpm (the rest at ~148) feel rushed. Slow just those lines ×1.10–1.12
-  with ffmpeg `rubberband` (pitch + formants kept) and add a 0.10–0.16 s breath after them; never re-voice the whole take.
+- ~~Slow rushed lines with rubberband~~ WRONG (owner, v3.1: "the audio sounds weird because you stretched it … like in a garage"):
+  never time-stretch the voice, even ×1.10 with formants kept. If a line is too fast, re-voice just that sentence; otherwise leave it.
+  A new line goes into an existing pause, padded with the recording's own room tone (never digital silence).
+- A shot that shows a split (light for one, darkness for the other) keeps BOTH people in the same light until the moment the
+  split reaches them (owner, Hell v3.1: the lost man sat in darkness before the flame went dark).
 - When a voice is re-cut, the shots don't need rebuilding: keep them on the old clock with a piecewise-linear `sceneClock(new→old)`
   and give only the new line its own shot; captions, sounds and music follow the new word times (src/hell/hellTimes.ts).
 - When the picture states a link the narration only implies (the fire comes FROM God; the callback is "fire with NO light"),

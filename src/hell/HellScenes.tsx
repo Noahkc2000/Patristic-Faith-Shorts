@@ -613,6 +613,9 @@ export const S13: React.FC<ShotProps> = ({t}) => {
   const savedK = ramp(t, T.lightS - 0.45, 0.8), lostK = ramp(t, T.noLight - 0.4, 0.5);
   const z = lerp(1.0, 1.07, smooth((t - 30.9) / 6.6));
   const FX = 540, FY = 770;
+  // v3 (owner: the man must NOT sit in darkness until the flame goes dark for him): both stand in the same warm light of the
+  // whole flame until his half darkens on "the burning"; only then does the shadow fall over him
+  const gone = Math.max(darkHalf, lostK);
   return (
     <Wrap t={t} seed="h13" grade="neutral" particles={null}>
       <Over>
@@ -621,20 +624,23 @@ export const S13: React.FC<ShotProps> = ({t}) => {
           {/* her side of the room takes the light; his stays black */}
           <rect x={-100} y={0} width={640} height={1920} fill="#2A1A0C" opacity={0.4 + 0.6 * split} />
           <ellipse cx={300} cy={850} rx={560} ry={760} fill="#FFC060" opacity={0.12 + 0.28 * savedK} style={{filter: 'blur(60px)'}} />
+          <rect x={540} y={0} width={640} height={1920} fill="#2A1A0C" opacity={(0.4 + 0.6 * split) * (1 - gone)} />
+          <ellipse cx={780} cy={850} rx={560} ry={760} fill="#FFC060" opacity={(0.12 + 0.14 * split) * (1 - gone)} style={{filter: 'blur(60px)'}} />
           <ellipse cx={860} cy={900} rx={380} ry={700} fill="#5A1A08" opacity={0.3 * lostK} style={{filter: 'blur(50px)'}} />
           {/* stone floor */}
           <rect x={-100} y={1660} width={1280} height={400} fill="#1A120C" />
-          <rect x={-100} y={1660} width={640} height={400} fill="#3A2614" opacity={0.6 * savedK} />
-          <g style={{filter: `brightness(${lerp(0.35, 1, Math.max(savedK, 0.25 + 0.4 * split))})`}}>
+          <rect x={-100} y={1660} width={640} height={400} fill="#3A2614" opacity={0.6 * Math.max(savedK, 0.5)} />
+          <rect x={540} y={1660} width={640} height={400} fill="#3A2614" opacity={0.3 * (1 - gone)} />
+          <g style={{filter: `brightness(${lerp(0.35, 1, Math.max(savedK, 0.8))})`}}>
             <CharacterRig look={SAVED} x={250} y={1650} scale={1.42} t={t} seed={33} acting={[[-1, 'serene', 0.7]]} turn={0.5} aim={[0.7, -0.3]} pitch={-0.15}
               light={{color: '#FFC870', angle: 20, strength: 1}} formLight bounce="#FFD8A0" handShape={{l: 'relaxed', r: 'relaxed'}} shadow={false} autoPose={false} roundShoulders />
           </g>
-          <g style={{filter: `brightness(${lerp(0.6, 0.3, Math.max(split * 0.6, lostK))}) saturate(0.45) drop-shadow(-4px 0 7px rgba(200,60,20,${0.5 * darkHalf}))`}}>
+          <g style={{filter: `brightness(${lerp(0.92, 0.3, gone)}) saturate(${lerp(1, 0.45, gone)}) drop-shadow(-4px 0 7px rgba(200,60,20,${0.5 * darkHalf}))`}}>
             <CharacterRig look={LOST} x={830} y={1658} scale={1.42} t={t} seed={34} acting={[[-1, 'concern', 0.6]]} turn={-0.5} aim={[-0.7, -0.3]} pitch={-0.15}
-              light={{color: '#3A1A10', angle: 160, strength: 0.15}} handShape={{l: 'relaxed', r: 'relaxed'}} shadow={false} autoPose={false} roundShoulders />
+              light={{color: mixC('#FFC870', '#3A1A10', gone), angle: 160, strength: lerp(1, 0.15, gone)}} formLight bounce="#FFD8A0" handShape={{l: 'relaxed', r: 'relaxed'}} shadow={false} autoPose={false} roundShoulders />
           </g>
           {/* the shadow lying over his face */}
-          <ellipse cx={815} cy={840} rx={190} ry={210} fill="#050302" opacity={0.25 + 0.3 * split + 0.2 * lostK} style={{filter: 'blur(40px)'}} />
+          <ellipse cx={815} cy={840} rx={190} ry={210} fill="#050302" opacity={0.75 * gone} style={{filter: 'blur(40px)'}} />
           {/* the bronze lampstand: a shallow bowl on a slender stem with three feet */}
           <g>
             <rect x={FX - 7} y={FY + 30} width={14} height={1660 - FY - 60} fill="#5A3E1E" />
