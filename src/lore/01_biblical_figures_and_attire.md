@@ -237,6 +237,25 @@ dagger implied; Herodian = Greco-Roman courtier colours. Group scenes in the San
 Jesus shared their belief in the resurrection) — never cartoon villains, never with "evil" faces or sinister grins. The Gospel
 criticism is of hypocrisy, not of Jewish devotion.
 
+### 3.7 Funerals, mourning and burial (researched 2026-12-15, for any scene with the dead)
+- **Speed:** the dead were buried quickly, usually the same day (Deut 21:23; Acts 5:6–10; John 11:17, 39; John 19:31, 42) [A];
+  Hachlili, *Jewish Funerary Customs* (2005) [B].
+- **Body:** washed, anointed with spices, wrapped in LINEN strips/cloths, the face bound with a separate cloth (John 11:44,
+  19:40) [A]. Carried on an open **bier** (*soros*, Luke 7:14) on the shoulders. NO coffin [A].
+- **Procession:** out of the town gate to tombs OUTSIDE the town (Luke 7:12) [A]; relatives and neighbours walk with it;
+  hired **flute players** and wailing women (Matt 9:23; Mark 5:38; Jer 9:17) [A]; "even the poorest in Israel should hire not
+  less than two flutes and one wailing woman" (Mishnah Ketubot 4:4, written c. 200) [A for the text, B for the 1st c.].
+- **Mourners' look:** the garment torn at the neck (*keriah*: Gen 37:34; 2 Sam 1:11) [A]; dust or ashes on the head, bare feet,
+  a covered head possible (2 Sam 15:30; Ezek 24:17) [A/B]; NOT black clothes (later/Western) [B].
+- **Mourning time:** seven days (Gen 50:10; Sirach 22:12) [A]; then about a year later the bones could be gathered into an
+  **ossuary** (secondary burial; Semahot 12; McCane HTR 1990), mainly a Jerusalem-area custom c. 20 BC–AD 70 [B].
+- **Tomb:** a rock-cut chamber in the hillside with benches or *kokhim* niches, closed by a SQUARE plug stone (round rolling
+  stones are rare: object-truth B2/B3) [A]. Poor burials: simple trench graves [B].
+- **Duty:** burying parents was a son's sacred duty (Exod 20:12; Tobit 4:3, 14:10–13) [A/B]; a person "whose dead lies before
+  him" was excused from reciting the Shema (Mishnah Berakhot 3:1) [A, written c. 200].
+- **Rig:** mourners = ordinary looks with a torn neckline and a darker mantle over the head; bier carriers = 4 men in work
+  tunics; flute players with a double pipe (*aulos*).
+
 ## 4. Iconographic continuity — recognisable holy figures (use the existing rig looks)
 These are the traditional Eastern Christian identifiers (Hermeneia of Dionysius of Fourna, 18th c., compiles the older painter
 tradition; the Sinai icons of the 6th c. are the oldest major examples) [A for the tradition]. The channel **never draws halos or

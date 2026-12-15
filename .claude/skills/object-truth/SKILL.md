@@ -114,3 +114,9 @@ sag or sit the way gravity says? ☐ Is it held or worn the way a real person wo
 ☐ Is each real person the right AGE, hair colour and dress for THIS scene (not his icon of old age)? ☐ Does every key prop read
 its meaning on mute, in English, at phone size?
 Log every miss as a new card or a TRAPS line in `references/OBJECT_CARDS.md`.
+
+## People are objects too: the casting protocol (owner 2026-12-15)
+Every person on screen, including people named only by a vague word ("a scribe", "another of the disciples",
+"the crowd", "the Jews", "soldiers", "mourners") and people a line only implies, gets a casting card BEFORE any character
+code: who they really were (Greek term + context), place and year, class, their state at that moment (mourning, working,
+travelling), and the look from src/lore/01 + loreCast.tsx. Protocol and the vague-term table: `references/CASTING_PROTOCOL.md`.
