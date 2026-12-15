@@ -459,9 +459,9 @@ const BookPile: React.FC<{x: number; y: number}> = ({x, y}) => (
 );
 
 /** The wordmark: gold Cinzel with a metal bevel, dark outline and soft shadow; a small-caps tagline between gold rules. */
-const Wordmark: React.FC<{name: string; tagline: string; size: number; y: number; tagW: number}> = ({name, tagline, size, y, tagW}) => {
+const Wordmark: React.FC<{name: string; tagline: string; size: number; y: number; tagW: number; tagSize?: number; rules?: boolean}> = ({name, tagline, size, y, tagW, tagSize = 37, rules = true}) => {
   const id = uidOf();
-  const ty = y + 60;
+  const ty = y + Math.round(size * 60 / 164);
   const rule = (sd: number) => {
     const x0 = CX + sd * (tagW / 2 + 26), x1 = CX + sd * (tagW / 2 + 96);
     return (
@@ -491,9 +491,9 @@ const Wordmark: React.FC<{name: string; tagline: string; size: number; y: number
       <text x={CX} y={y + 5} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={size} letterSpacing={size * 0.1} fill="#5A3808" stroke="#120902" strokeWidth={size * 0.034} paintOrder="stroke" strokeLinejoin="round">{name}</text>
       <text x={CX} y={y} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={size} letterSpacing={size * 0.1} fill={`url(#${id}g)`} stroke="#120902" strokeWidth={size * 0.026} paintOrder="stroke" strokeLinejoin="round">{name}</text>
       <text x={CX} y={y} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={size} letterSpacing={size * 0.1} fill="none" stroke="#FFF4CC" strokeWidth={1.6} opacity={0.55} clipPath={`url(#${id}c)`}>{name}</text>
-      <text x={CX} y={ty} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={37} letterSpacing={3} fill="#000" opacity={0.8} filter={`url(#${id}s)`}>{tagline}</text>
-      <text x={CX} y={ty} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={37} letterSpacing={3} fill="#F4E8CE" stroke="#120A04" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round">{tagline}</text>
-      {rule(-1)}{rule(1)}
+      <text x={CX} y={ty} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={tagSize} letterSpacing={3} fill="#000" opacity={0.8} filter={`url(#${id}s)`}>{tagline}</text>
+      <text x={CX} y={ty} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={tagSize} letterSpacing={3} fill="#F4E8CE" stroke="#120A04" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round">{tagline}</text>
+      {rules && <>{rule(-1)}{rule(1)}</>}
     </g>
   );
 };
@@ -521,8 +521,21 @@ const STUDENT: Look = R(withCleanBeard({...LAYMAN_4C, skin: '#E0AE84', skinShade
   stripes: '#2A1C14', himation: '#E4DAC4', hair: '#6A4A30', hairStyle: 'short', beard: 'trimmed', beardColor: '#6A4A30',
   face: {eyeShape: 'almond', eyeGap: 44, nose: 'long', brow: 1.05, blush: 0.15, smile: 0.25, long: 1.05}} as Look));
 
-export type Banner3Props = {name: string; tagline: string; nameSize?: number; tagW?: number; t?: number};
-export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize = 164, tagW = 1172, t = 1.3}) => {
+export type Banner3Props = {name: string; tagline: string; nameSize?: number; tagW?: number; t?: number; mobile?: boolean};
+/** Where everything stands. `wide` = v3.1 (desktop look). `mobile` (owner 2026-12-15: "on mobile I can't see the characters"):
+    the YouTube phone app shows only the centre strip x 507–2053 / y 508–931, so the two WRITERS sit inside it on either side of
+    a smaller wordmark, and the two standing men stay just outside it (they still show on desktop and TV). */
+const LAYOUTS = {
+  wide: {reader: 168, eg: 402, elder: 2190, student: 2402, egPot: 575, elPot: 2365, lampL: 650, lampR: 2420, hang: 300,
+    codex: [858, 0.98], scroll: 1060, pile: 1590, glowL: 300, glowR: 2360, shadeL: 300, shadeR: 2400, shadeLamp: 650,
+    nameSize: 164, nameY: 776, tagSize: 37, rules: true},
+  mobile: {reader: 316, eg: 648, elder: 1914, student: 2252, egPot: 808, elPot: 2080, lampL: 470, lampR: 2440, hang: 470,
+    codex: [1004, 0.84], scroll: 1700, pile: 1556, glowL: 470, glowR: 2300, shadeL: 520, shadeR: 2200, shadeLamp: 470,
+    nameSize: 124, nameY: 772, tagSize: 29, rules: false},
+};
+export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize: ns, tagW = 1172, t = 1.3, mobile = false}) => {
+  const L = mobile ? LAYOUTS.mobile : LAYOUTS.wide;
+  const nameSize = ns ?? L.nameSize;
   /** A writer seated behind the table, seen from the front: upper arms hang at his sides, forearms lie forward on the table,
       the left hand flat holding the sheet, the right hand writing with a REED pen (never a quill: 4th century). */
   const writer = (look: Look, x: number, y: number, seed: number, layer: 'body' | 'arms', turn: number, light: {color: string; angle: number; strength: number}, pen: number) => (
@@ -542,39 +555,39 @@ export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize 
           <Sconces t={t} />
           {/* warm air around the lamps, behind everyone */}
           <Glow x={CX} y={610} r={900} o={0.5} col="#FFB050" />
-          <Glow x={300} y={560} r={420} o={0.36} col="#FFB050" />
-          <Glow x={2360} y={760} r={420} o={0.38} col="#FFB050" />
+          <Glow x={L.glowL} y={560} r={420} o={0.36} col="#FFB050" />
+          <Glow x={L.glowR} y={760} r={420} o={0.38} col="#FFB050" />
           {/* left: the young reader standing with an open scroll held by both rollers, then the Egyptian copyist */}
-          <CharacterRig look={READER3} x={168} y={1060} scale={0.66} t={t + 3} seed={11} hideBelow feetHidden shadow={false} blinks={false} darts={false}
+          <CharacterRig look={READER3} x={L.reader} y={1060} scale={0.66} t={t + 3} seed={11} hideBelow feetHidden shadow={false} blinks={false} darts={false}
             acting={[[-1, 'calm', 0.6]]} aim={[0.1, 0.6]} pitch={0.3} turn={0.3} turnMode="threeQuarter"
             hands={{l: [-97, -268], r: [97, -268]}} handShape={{l: 'grip', r: 'grip'}} hold={{l: <OpenScrollHeld w={194} />}}
             elbowsAtSides roundShoulders light={LEFT_LIGHT} formLight bounce="#8A6A48" autoPose={false} />
-          {writer(SCRIBE_EG, 402, WY, 155, 'body', 0.22, LEFT_LIGHT, 0)}
+          {writer(SCRIBE_EG, L.eg, WY, 155, 'body', 0.22, LEFT_LIGHT, 0)}
           {/* right: the old teacher writing in a codex */}
-          {writer(ELDER_GR, 2190, WY, 367, 'body', -0.2, RIGHT_LIGHT, 4)}
+          {writer(ELDER_GR, L.elder, WY, 367, 'body', -0.2, RIGHT_LIGHT, 4)}
           {/* far right: the young student standing with a codex at his chest, listening toward the centre */}
-          <CharacterRig look={STUDENT} x={2402} y={1060} scale={0.66} t={t + 5} seed={23} hideBelow feetHidden shadow={false} blinks={false} darts={false}
+          <CharacterRig look={STUDENT} x={L.student} y={1060} scale={0.66} t={t + 5} seed={23} hideBelow feetHidden shadow={false} blinks={false} darts={false}
             acting={[[-1, 'calm', 0.7]]} aim={[-0.3, 0.3]} pitch={0.15} turn={-0.32} turnMode="threeQuarter" pose="book" hold={{l: <GospelHeld />}}
             roundShoulders light={RIGHT_LIGHT} formLight bounce="#8A6A48" autoPose={false} />
           <Table />
-          <Sheet cx={402} w={270} />
-          <Sheet cx={2190} w={270} />
-          <InkPot x={575} y={TB + 34} />
-          <InkPot x={2365} y={TB + 36} />
-          {writer(SCRIBE_EG, 402, WY, 155, 'arms', 0.22, LEFT_LIGHT, 0)}
-          {writer(ELDER_GR, 2190, WY, 367, 'arms', -0.2, RIGHT_LIGHT, 4)}
-          <OpenCodex3 x={858} y={TB + 48} s={0.98} />
-          <g transform={`translate(1060 ${TB + 24})`}><ScrollRolled x={0} y={0} a={-4} s={0.5} len={140} /></g>
-          <BookPile x={1590} y={TB + 50} />
-          <SceneShade dark={0.4} lights={[{x: CX, y: 640, r: 1050}, {x: 300, y: 620, r: 560}, {x: 2400, y: 760, r: 560}, {x: 650, y: 820, r: 320}]} />
+          <Sheet cx={L.eg} w={270} />
+          <Sheet cx={L.elder} w={270} />
+          <InkPot x={L.egPot} y={TB + 34} />
+          <InkPot x={L.elPot} y={TB + 36} />
+          {writer(SCRIBE_EG, L.eg, WY, 155, 'arms', 0.22, LEFT_LIGHT, 0)}
+          {writer(ELDER_GR, L.elder, WY, 367, 'arms', -0.2, RIGHT_LIGHT, 4)}
+          <OpenCodex3 x={L.codex[0]} y={TB + 48} s={L.codex[1]} />
+          <g transform={`translate(${L.scroll} ${TB + 24})`}><ScrollRolled x={0} y={0} a={-4} s={0.5} len={140} /></g>
+          <BookPile x={L.pile} y={TB + 50} />
+          <SceneShade dark={0.4} lights={[{x: CX, y: 640, r: 1050}, {x: L.shadeL, y: 620, r: 560}, {x: L.shadeR, y: 760, r: 560}, {x: L.shadeLamp, y: 820, r: 320}]} />
           {/* the light sources themselves (drawn after the shade: they ARE the light) */}
-          <HangingLamp2 x={300} y={492} t={t} />
-          <HeroLamp x={650} y={TB + 30} s={0.4} t={t + 0.7} bloom={0.7} />
-          <HeroLamp x={2420} y={TB + 32} s={0.36} t={t + 1.9} bloom={0.75} />
+          <HangingLamp2 x={L.hang} y={492} t={t} />
+          <HeroLamp x={L.lampL} y={TB + 30} s={0.4} t={t + 0.7} bloom={0.7} />
+          <HeroLamp x={L.lampR} y={TB + 32} s={0.36} t={t + 1.9} bloom={0.75} />
           <BronzeStand x={CX} y={TB + 26} h={244} dim={0.5} />
           <HeroLamp x={CX - 8} y={TB + 26 - 254} s={0.98} t={t} bloom={1.1} />
           <Bokeh t={t} />
-          <Wordmark name={name} tagline={tagline} size={nameSize} y={776} tagW={tagW} />
+          <Wordmark name={name} tagline={tagline} size={nameSize} y={L.nameY} tagW={tagW} tagSize={L.tagSize} rules={L.rules} />
           <defs><radialGradient id="bn3v" cx="0.5" cy="0.48" r="0.72"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.7} /></radialGradient></defs>
           <rect width={BW} height={BH} fill="url(#bn3v)" />
         </svg>
@@ -584,3 +597,5 @@ export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize 
 };
 
 export const BannerLampstand3: React.FC = () => <ChannelBanner3 name="LAMPSTAND" tagline="Bible Questions · Real History · For Every Christian" />;
+
+export const BannerLampstand4: React.FC = () => <ChannelBanner3 mobile name="LAMPSTAND" tagline="Bible Questions · Real History · For Every Christian" />;

@@ -9,3 +9,8 @@
 - A smiling, rosy-cheeked young face read as a child: adults get `blush ≤ 0.2`, `smile ~0.25`, a light beard.
 - v3.1 (owner: "the guy that is darker looks a bit weird", "bookshelves seen", "realistic books", "lively room"): `beard: 'long'/'medium'` on a front-facing seated man draws side strips from the temples to the shoulders (reads as a hood) — use `short`/`trimmed`/`pointed`; keep heads the same scale across a row (0.72); writers' hands l [-80,-268] r [60,-264] (closer together and they cross); lower shelves of the armaria hold flat-stacked codices (reads as "bookshelves", still accurate), bracket lamps on the pilasters make the room lively; table books = tooled leather boards, page-block thickness, curved pages, clasp straps (`OpenCodex3`, `Codex`, `BookPile`); keep every table prop below the tagline.
 - Router: never test `.claude/hooks/skill_router.py` with the real chat's session id — a test message changes that chat's remembered channel.
+- [2026-12-15] Banner v4 (owner: "on mobile I can't see the characters"): the YouTube PHONE app shows only the centre strip
+  x 507–2053 / y 508–931 of a 2560×1440 banner. Put the faces that matter INSIDE that strip (the two writers at x 648 / 1914,
+  heads y ≈ 520–760), shrink the wordmark to fit between them (124 px, tagline 29 px, no side rules), and keep extra figures
+  just outside it (desktop/TV still shows them). Check every banner as a 390-px-wide phone crop. Comp `BannerLampstand4`
+  (`<ChannelBanner3 mobile>`); v3.1 (`BannerLampstand3`) renders unchanged.
