@@ -33,9 +33,13 @@ const LIGHTS: Light[] = [
   {p: [-1.4, 2.0, 1.0], i: 0.55, f: 1.2},                // Justin's lamp
   {p: [2.33, 2.0, 1.0], i: 0.6, f: 1.2},                 // Athanasius's lamp
   {p: [-3.17, 3.0, 2.0], i: 0.5, f: 1.4},                // the hanging lamp over the reader
+  // bracket lamps on the pilasters, down both walls (they light the shelves: a lived-in, working library)
+  ...[5.8, 8.4, 11.0, 13.6].flatMap((y) => [-1, 1].map((sd) => ({p: [sd * (HW - PIL - 0.12), y - 0.3, 2.05] as V3, i: 0.42, f: 1.1}))),
 ];
+/** Wall bracket-lamp positions (the flame), nearest first. */
+const SCONCES: V3[] = [5.8, 8.4, 11.0, 13.6].flatMap((y) => [-1, 1].map((sd) => [sd * (HW - PIL - 0.12), y - 0.3, 2.05] as V3));
 const lit = (P: V3) => {
-  let v = 0.06;
+  let v = 0.08;
   for (const l of LIGHTS) {
     const d = Math.hypot(P[0] - l.p[0], P[1] - l.p[1], P[2] - l.p[2]);
     v += l.i / (1 + (d / l.f) ** 2);
@@ -87,13 +91,13 @@ const bayWall = (s: number, y0: number, y1: number) => {
       const ya = y0 + 0.06 + c * cw + 0.035, yb = ya + cw - 0.07, za = rows[j], zb = za + 0.44;
       out.push(face([[xi, ya, za], [xi, yb, za], [xi, yb, zb], [xi, ya, zb]], '#140A04'));   // the dark inside of the hole
       const key = `${s}${y0.toFixed(1)}${j}${c}`;
-      if (j === 0) {
-        // lowest shelf: two or three codices lying flat, stacked (covers in leather tones, cream page edges)
+      if (j <= 1) {
+        // lower shelves: codices lying flat, stacked (covers in leather tones, cream page edges)
         let z = za;
-        const n = 2 + Math.floor(random(`cn${key}`) * 2);
+        const n = 3 + Math.floor(random(`cn${key}`) * 3);
         for (let k = 0; k < n; k++) {
-          const h = 0.05 + random(`ch${key}${k}`) * 0.03, inset = 0.03 + random(`ci${key}${k}`) * 0.05;
-          const col = ['#5A2A1E', '#2A3A52', '#5A4428', '#3E2A1E'][Math.floor(random(`cc${key}${k}`) * 4)];
+          const h = 0.055 + random(`ch${key}${k}`) * 0.035, inset = 0.03 + random(`ci${key}${k}`) * 0.08;
+          const col = ['#7A2E20', '#2E4466', '#7A5A30', '#4A3020', '#5A3A4A', '#3E5236'][Math.floor(random(`cc${key}${k}`) * 6)];
           out.push(face([[xf, ya + inset, z], [xf, yb - inset, z], [xf, yb - inset, z + h], [xf, ya + inset, z + h]], col));
           out.push(face([[xf - s * 0.001, ya + inset + 0.02, z + h * 0.3], [xf - s * 0.001, yb - inset - 0.02, z + h * 0.3], [xf - s * 0.001, yb - inset - 0.02, z + h * 0.7], [xf - s * 0.001, ya + inset + 0.02, z + h * 0.7]], '#D8C8A2'));
           z += h + 0.004;
@@ -381,6 +385,79 @@ const Bokeh: React.FC<{t: number}> = ({t}) => {
   );
 };
 
+/** A small clay lamp on a bronze wall bracket, drawn at its projected place and size (lively points of light down the room). */
+const Sconces: React.FC<{t: number}> = ({t}) => (
+  <g>
+    {SCONCES.map((P, k) => {
+      const q = cam.project(P), base = cam.project([P[0] + Math.sign(P[0]) * 0.12, P[1], P[2] - 0.25]);
+      const d = Math.hypot(P[0], P[1], P[2] - 1.25), sc = 3.2 / d;
+      return (
+        <g key={k}>
+          <path d={`M ${base.x} ${base.y} Q ${(base.x + q.x) / 2} ${base.y + 4 * sc} ${q.x} ${q.y + 14 * sc}`} stroke="#5A3E1E" strokeWidth={5 * sc} fill="none" strokeLinecap="round" />
+          <g transform={`translate(${q.x} ${q.y + 10 * sc}) scale(${sc * (P[0] < 0 ? 1 : -1)} ${sc})`}>
+            <path d="M -26 0 C -28 -10 -14 -14 0 -14 C 12 -14 20 -12 26 -9 L 36 -8 C 42 -7 42 0 36 1 L 24 2 C 16 6 8 7 0 7 C -14 7 -24 5 -26 0 Z" fill="#A8643C" stroke="#1B1208" strokeWidth={3.2} strokeLinejoin="round" />
+            <path d="M -18 -9 C -6 -13 10 -12 22 -9" stroke="#F0B07A" strokeWidth={2.4} fill="none" opacity={0.75} />
+          </g>
+          <HeroFlame x={q.x + (P[0] < 0 ? 36 : -36) * sc} y={q.y + 4 * sc} s={0.32 * sc} t={t + k * 0.7} bloom={0.8} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+/** A real open codex on the table, seen from the front and a little above: wooden boards in tooled leather peeking out at
+    the edges, the page block's thickness on both sides, pages that curve up from the sunken gutter, two columns of text
+    with a red initial, and a ribbon marker. */
+const OpenCodex3: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <ellipse cx={4} cy={6} rx={176} ry={12} fill="#000" opacity={0.5} />
+    {/* boards (leather over wood) */}
+    <path d="M -168 2 L -150 -40 L 150 -40 L 168 2 Z" fill="#5A2216" stroke="#100804" strokeWidth={4} strokeLinejoin="round" />
+    <path d="M -160 -2 L -146 -34 L 146 -34 L 160 -2" fill="none" stroke="#C9A24A" strokeWidth={2} opacity={0.7} />
+    {/* page blocks: the thickness shows as fine stacked lines on each side */}
+    <path d="M -156 -4 L -142 -38 L -6 -40 L -4 -8 Q -80 -14 -156 -4 Z" fill="#DCCBA4" stroke="#100804" strokeWidth={2.5} strokeLinejoin="round" />
+    <path d="M 156 -4 L 142 -38 L 6 -40 L 4 -8 Q 80 -14 156 -4 Z" fill="#DCCBA4" stroke="#100804" strokeWidth={2.5} strokeLinejoin="round" />
+    {[0, 1, 2, 3].map((k) => <path key={k} d={`M ${-154 + k * 1.2} ${-6 - k * 1.6} Q -80 ${-16 - k * 1.6} -6 ${-10 - k * 1.6}`} stroke="#A8946C" strokeWidth={0.9} fill="none" />)}
+    {[0, 1, 2, 3].map((k) => <path key={`r${k}`} d={`M ${154 - k * 1.2} ${-6 - k * 1.6} Q 80 ${-16 - k * 1.6} 6 ${-10 - k * 1.6}`} stroke="#A8946C" strokeWidth={0.9} fill="none" />)}
+    {/* top pages, curving up out of the gutter */}
+    <path d="M -148 -12 Q -80 -22 -4 -14 Q -10 -38 -6 -50 Q -70 -60 -136 -48 Z" fill="#F2E6C8" stroke="#100804" strokeWidth={3} strokeLinejoin="round" />
+    <path d="M 148 -12 Q 80 -22 4 -14 Q 10 -38 6 -50 Q 70 -60 136 -48 Z" fill="#F2E6C8" stroke="#100804" strokeWidth={3} strokeLinejoin="round" />
+    <path d="M -4 -14 Q 0 -32 -2 -50 M 4 -14 Q 0 -32 2 -50" stroke="#8A7656" strokeWidth={1.4} fill="none" opacity={0.6} />
+    <path d="M -36 -48 Q -20 -30 -8 -16" stroke="#C8B48C" strokeWidth={6} fill="none" opacity={0.35} />
+    <path d="M 36 -48 Q 20 -30 8 -16" stroke="#C8B48C" strokeWidth={6} fill="none" opacity={0.35} />
+    {/* two text columns per page, a red initial */}
+    {[0, 1, 2, 3, 4].map((k) => <g key={k} stroke="#5E4A30" strokeWidth={1.6} opacity={0.75}>
+      <path d={`M ${-124 + k * 1.6} ${-46 + k * 6.4} Q -96 ${-48 + k * 6.6} -72 ${-46 + k * 6.6}`} fill="none" />
+      <path d={`M ${-64} ${-47 + k * 6.6} Q -40 ${-48 + k * 6.6} -16 ${-44 + k * 6.6}`} fill="none" />
+      <path d={`M 16 ${-44 + k * 6.6} Q 40 ${-48 + k * 6.6} 64 ${-47 + k * 6.6}`} fill="none" />
+      <path d={`M 72 ${-46 + k * 6.6} Q 96 ${-48 + k * 6.6} ${124 - k * 1.6} ${-46 + k * 6.4}`} fill="none" />
+    </g>)}
+    <rect x={-128} y={-52} width={9} height={11} fill="#9E2B22" />
+    <path d="M 2 -14 Q 8 4 0 22" stroke="#9E2B22" strokeWidth={4} fill="none" strokeLinecap="round" />
+  </g>
+);
+
+/** Closed codices lying flat, the way they were kept: wooden boards covered in leather with blind-tooled borders, brass
+    corner pieces and centre boss, a leather clasp strap, and the cream page block with fine lines. */
+const Codex: React.FC<{w: number; h: number; col: string; dy: number; dx?: number; a?: number}> = ({w, h, col, dy, dx = 0, a = 0}) => (
+  <g transform={`translate(${dx} ${dy}) rotate(${a})`}>
+    <rect x={-w / 2} y={-h} width={w} height={h} rx={3} fill={col} stroke="#100804" strokeWidth={3.5} />
+    <rect x={-w / 2 + 8} y={-h + h * 0.28} width={w - 16} height={h * 0.44} fill="#EDE0BE" stroke="#100804" strokeWidth={1.6} />
+    {[0.38, 0.5, 0.62].map((k) => <line key={k} x1={-w / 2 + 10} x2={w / 2 - 10} y1={-h + h * k} y2={-h + h * k} stroke="#B8A47C" strokeWidth={0.9} />)}
+    <line x1={-w / 2 + 3} x2={w / 2 - 3} y1={-h + 3} y2={-h + 3} stroke="#FFFFFF" strokeWidth={1.6} opacity={0.18} />
+    <rect x={-6} y={-h * 0.92} width={12} height={h * 0.84} fill="#6A4022" stroke="#100804" strokeWidth={1.5} />
+    <circle cx={0} cy={-h / 2} r={3} fill="#D9B060" stroke="#100804" strokeWidth={1} />
+    {[-1, 1].map((sd) => <rect key={sd} x={sd > 0 ? w / 2 - 9 : -w / 2 + 1} y={-h + 1} width={8} height={h - 2} fill="#C9A24A" opacity={0.85} stroke="#100804" strokeWidth={1} />)}
+  </g>
+);
+const BookPile: React.FC<{x: number; y: number}> = ({x, y}) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={0} cy={3} rx={96} ry={9} fill="#000" opacity={0.5} />
+    <Codex w={170} h={26} col="#2E4466" dy={0} />
+    <Codex w={150} h={22} col="#6A2A1E" dy={-26} dx={-6} a={-2.5} />
+  </g>
+);
+
 /** The wordmark: gold Cinzel with a metal bevel, dark outline and soft shadow; a small-caps tagline between gold rules. */
 const Wordmark: React.FC<{name: string; tagline: string; size: number; y: number; tagW: number}> = ({name, tagline, size, y, tagW}) => {
   const id = uidOf();
@@ -429,14 +506,14 @@ const R = (l: Look): Look => ({...l, hairReal: true} as Look);
 const READER3: Look = R(withCleanBeard({...LAYMAN_4C, skin: '#CF9A68', skinShade: '#B07E50', robe: '#7C8A6C', robeShade: '#606E52', sleeveColor: '#7C8A6C',
   stripes: '#3A2A1E', himation: '#B8893E', hair: '#2A1C14', hairStyle: 'short', beard: 'trimmed', beardColor: '#2A1C14',
   face: {eyeShape: 'round', eyeGap: 44, nose: 'button', stache: 'thin', brow: 1.0, blush: 0.5}} as Look));
-/** A middle-aged copyist from Egypt: deep brown skin, close black hair, a full trimmed black beard, white linen tunic with
+/** A middle-aged copyist from Egypt: deep brown skin, close black hair, a short black beard, white linen tunic with
     dark red stripes (clavi) and a brown mantle. */
-const SCRIBE_EG: Look = R(withCleanBeard({...LAYMAN_4C, skin: '#8C5A3A', skinShade: '#6E4228', robe: '#EDE5D2', robeShade: '#CFC4AA', sleeveColor: '#EDE5D2',
-  stripes: '#7A1F1F', himation: '#6A4A32', hair: '#16100C', hairStyle: 'short', beard: 'medium', beardColor: '#16100C',
-  face: {eyeShape: 'almond', eyeGap: 46, nose: 'long', stache: 'full', brow: 1.1, blush: 0.2}} as Look));
-/** An old Greek teacher: fair-olive skin, white hair receding at the crown, a long white beard, deep blue tunic, cream mantle. */
+const SCRIBE_EG: Look = R(withCleanBeard({...LAYMAN_4C, skin: '#9C6644', skinShade: '#7C4C30', robe: '#EDE5D2', robeShade: '#CFC4AA', sleeveColor: '#EDE5D2',
+  stripes: '#7A1F1F', himation: '#7A5638', hair: '#1E1612', hairStyle: 'short', beard: 'short', beardColor: '#1E1612',
+  face: {eyeShape: 'round', eyeGap: 44, nose: 'button', stache: 'full', brow: 1.0, blush: 0.15}} as Look));
+/** An old Greek teacher: fair-olive skin, short white hair, a pointed white beard, deep blue tunic, cream mantle. */
 const ELDER_GR: Look = R(withCleanBeard({...LAYMAN_4C, skin: '#E2B690', skinShade: '#C49670', robe: '#2E4462', robeShade: '#22344C', sleeveColor: '#2E4462',
-  stripes: '#C9A24A', himation: '#E4DAC4', hair: '#E8E4DC', hairStyle: 'baldSides', beard: 'long', beardColor: '#ECE8E0',
+  stripes: '#C9A24A', himation: '#E4DAC4', hair: '#E8E4DC', hairStyle: 'short', beard: 'pointed', beardColor: '#ECE8E0',
   face: {eyeShape: 'deep', eyeGap: 42, nose: 'hook', stache: 'droop', lines: true, hollowSoft: true, brow: 0.95, blush: 0.4}} as Look));
 
 /** A young student from Cappadocia: light warm skin, wavy brown hair, a light young beard, a terracotta tunic, cream mantle. */
@@ -449,9 +526,9 @@ export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize 
   /** A writer seated behind the table, seen from the front: upper arms hang at his sides, forearms lie forward on the table,
       the left hand flat holding the sheet, the right hand writing with a REED pen (never a quill: 4th century). */
   const writer = (look: Look, x: number, y: number, seed: number, layer: 'body' | 'arms', turn: number, light: {color: string; angle: number; strength: number}, pen: number) => (
-    <CharacterRig look={look} x={x} y={y} scale={0.78} t={t + seed} seed={seed} layer={layer} hideBelow feetHidden shadow={false} blinks={false} darts={false}
+    <CharacterRig look={look} x={x} y={y} scale={0.72} t={t + seed} seed={seed} layer={layer} hideBelow feetHidden shadow={false} blinks={false} darts={false}
       acting={[[-1, 'calm', 0.6]]} aim={[turn * 0.2, 1]} pitch={0.62} turn={turn} turnMode="threeQuarter"
-      hands={{l: [-86, -258], r: [66 + pen, -262]}} handShape={{l: 'relaxed', r: 'pinch'}} eyesClosed={0.38} hold={layer === 'arms' ? {r: <ReedPenHeld s={2.2} />} : undefined}
+      hands={{l: [-80, -268], r: [60 + pen, -264]}} handShape={{l: 'open', r: 'pinch'}} eyesClosed={0.24} hold={layer === 'arms' ? {r: <ReedPenHeld s={2.2} />} : undefined}
       elbowsAtSides roundShoulders light={light} formLight bounce="#8A6A48" autoPose={false} />
   );
   const LEFT_LIGHT = {color: '#FFC870', angle: 25, strength: 0.9};       // lamps to his right (screen right) and above
@@ -462,6 +539,7 @@ export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize 
       <AbsoluteFill style={{background: '#000'}}>
         <svg viewBox={`0 0 ${BW} ${BH}`} width={BW} height={BH} style={{position: 'absolute', inset: 0}}>
           <Room />
+          <Sconces t={t} />
           {/* warm air around the lamps, behind everyone */}
           <Glow x={CX} y={610} r={900} o={0.5} col="#FFB050" />
           <Glow x={300} y={560} r={420} o={0.36} col="#FFB050" />
@@ -485,9 +563,9 @@ export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize 
           <InkPot x={2365} y={TB + 36} />
           {writer(SCRIBE_EG, 402, WY, 155, 'arms', 0.22, LEFT_LIGHT, 0)}
           {writer(ELDER_GR, 2190, WY, 367, 'arms', -0.2, RIGHT_LIGHT, 4)}
-          <OpenCodex x={850} y={TB + 32} s={0.95} />
+          <OpenCodex3 x={858} y={TB + 48} s={0.98} />
           <g transform={`translate(1060 ${TB + 24})`}><ScrollRolled x={0} y={0} a={-4} s={0.5} len={140} /></g>
-          <BookStack x={1530} y={TB + 30} />
+          <BookPile x={1590} y={TB + 50} />
           <SceneShade dark={0.4} lights={[{x: CX, y: 640, r: 1050}, {x: 300, y: 620, r: 560}, {x: 2400, y: 760, r: 560}, {x: 650, y: 820, r: 320}]} />
           {/* the light sources themselves (drawn after the shade: they ARE the light) */}
           <HangingLamp2 x={300} y={492} t={t} />
