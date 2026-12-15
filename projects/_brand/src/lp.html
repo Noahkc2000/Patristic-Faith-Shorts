@@ -1,0 +1,20 @@
+<html><head><style>body{margin:0;width:800px;height:800px;background:#16181C}</style></head><body>
+<svg id="s" width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="bg" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#2A2E36"/><stop offset="1" stop-color="#16181C"/></radialGradient>
+<linearGradient id="og" x1="0" x2="1"><stop offset="0" stop-color="#FF7A2A"/><stop offset="0.5" stop-color="#FF6A13"/><stop offset="1" stop-color="#F7620C"/></linearGradient></defs>
+<rect width="800" height="800" fill="url(#bg)"/>
+<g id="mark">
+ <!-- L -->
+ <path d="M215 220 H285 V490 H545 V560 H215 Z" fill="#F2F0EB"/>
+ <!-- thin dark gap so the pin reads as passing THROUGH the L's foot -->
+ 
+ <!-- P: bowl + stem that becomes a pin point -->
+ <path fill-rule="evenodd" fill="url(#og)" stroke="#16181C" stroke-width="12" paint-order="stroke" d="M430 220 H545 A125 125 0 0 1 545 470 H500 V640 L465 700 L430 640 Z
+   M500 290 H545 A55 55 0 0 1 545 400 H500 Z"/>
+</g>
+</svg>
+<script>
+const m=document.getElementById('mark'), b=m.getBBox();
+m.setAttribute('transform',`translate(${400-(b.x+b.width/2)},${400-(b.y+b.height/2)})`);
+document.title='ready';
+</script></body></html>

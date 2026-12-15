@@ -50,3 +50,10 @@ One accent only. No second bright colour.
 ## Where to build it
 Canva (free) or Figma (free): set the canvas size above, add the safe-area guide (YouTube's banner template shows it),
 draw the line with the pen tool, and type the name. Or hand this brief to a designer as-is.
+
+## Profile picture v2 — "LP" monogram (owner request 2026-12-15) — CURRENT
+- Off-white `#F2F0EB` **L** + safety-orange `#FF6A13` **P**, geometric block letters (stroke 70 px on 800).
+- The P's stem continues below the baseline into a **pin point** and passes IN FRONT of the L's unbroken foot (thin
+  charcoal edge between them) — the P is the pin that holds the L. First glance: a clean "LP"; second look: a linchpin.
+- Mistakes caught: a dark gap that cut the L's foot read as "L.P."; a strong left-to-right orange gradient looked striped.
+- Files: `linchpin_profile_800.png` (current), `linchpin_profile_ringpin_alt_800.png` (backup), source `src/lp.html`.
