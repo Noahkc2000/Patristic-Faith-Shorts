@@ -393,6 +393,55 @@ export const S7: React.FC<ShotProps> = ({t}) => (
   </Wrap>
 );
 
+/* ================= S7b (v3, new line): 'Whatever "eternal" means for the life... it means for the punishment.' — two timelines
+   on the same desk: ETERNAL LIFE draws out in gold on "life", ETERNAL PUNISHMENT draws out in red on "punishment" to the SAME
+   length; both run off the right edge and fade (no end is drawn), and an equals sign locks them together. Uses the v3 clock (T3). ================= */
+export const S7b: React.FC<ShotProps> = ({t, T: T3}) => {
+  const a = T3.whatever - 0.08;
+  const z = 1.0 + 0.04 * smooth((t - a) / 4.2);
+  const kL = smooth(clamp((t - (T3.lifeN - 0.25)) / 0.9));
+  const kP = smooth(clamp((t - (T3.punishN - 0.25)) / 0.9));
+  const kEq = ramp(t, T3.punishEnd - 0.05, 0.25);
+  const X0 = 110, X1 = 1180;
+  const bar = (y: number, k: number, col: string, glow: string, label: string, at: number, labCol: string) => (
+    <g>
+      <text x={X0} y={y - 52} fontFamily={FONT} fontWeight={900} fontSize={50} fill={labCol} stroke={INK} strokeWidth={10} paintOrder="stroke" strokeLinejoin="round"
+        opacity={ramp(t, at - 0.3, 0.2)}>{label}</text>
+      <rect x={X0} y={y - 20} width={X1 - X0} height={40} rx={20} fill="#000" opacity={0.35} />
+      <g mask="url(#h7bfade)">
+        <rect x={X0} y={y - 20} width={(X1 - X0) * k} height={40} rx={20} fill={col} />
+        <rect x={X0} y={y - 20} width={(X1 - X0) * k} height={40} rx={20} fill={glow} opacity={0.35} style={{filter: 'blur(14px)'}} />
+        {/* small chevrons travelling right: it keeps going */}
+        {k > 0.98 && Array.from({length: 5}).map((_, i) => {
+          const x = X0 + 60 + (((t * 160) + i * 200) % (X1 - X0 - 60));
+          return <path key={i} d={`M ${x} ${y - 12} L ${x + 14} ${y} L ${x} ${y + 12}`} stroke="#1A0C06" strokeWidth={5} fill="none" opacity={0.55} />;
+        })}
+      </g>
+      <circle cx={X0} cy={y} r={26} fill={col} stroke={INK} strokeWidth={6} opacity={k > 0.01 ? 1 : 0} />
+    </g>
+  );
+  return (
+    <Wrap t={t} seed="h7b" grade="trial" particles={null}>
+      <Over>
+        <Desk t={t} warm={0.9} />
+        <defs><linearGradient id="h7bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" /><stop offset="0.62" stopColor="#fff" /><stop offset="0.93" stopColor="#fff" stopOpacity={0} /></linearGradient>
+          <mask id="h7bfade"><rect width={1080} height={1920} fill="url(#h7bg)" /></mask></defs>
+        <g transform={`translate(540 760) scale(${z}) translate(-540 -760)`}>
+          <Callout x={540} y={330} text="SAME WORD = SAME LENGTH" sub="“ETERNAL” · BOTH TIMES" k={ramp(t, T3.whatever - 0.05, 0.25)} size={52} col="#FFE08A" />
+          {bar(640, kL, '#F2C24E', '#FFE7A0', 'ETERNAL LIFE', T3.lifeN, '#FFE08A')}
+          {bar(990, kP, '#E2582E', '#FF9A60', 'ETERNAL PUNISHMENT', T3.punishN, '#FFB08A')}
+          {/* the equals lock */}
+          <g opacity={kEq} transform={`translate(${X0 + 50} 815) scale(${0.8 + 0.2 * kEq})`}>
+            <rect x={-46} y={-26} width={92} height={16} rx={8} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+            <rect x={-46} y={10} width={92} height={16} rx={8} fill="#FFFFFF" stroke={INK} strokeWidth={5} />
+          </g>
+          <text x={X0 + 120} y={832} fontFamily={FONT} fontWeight={900} fontSize={44} fill="#FFFFFF" stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={kEq}>IF ONE LASTS, BOTH LAST</text>
+        </g>
+      </Over>
+    </Wrap>
+  );
+};
+
 /* ================= S8 (16.08 → 17.84): "Where does that fire come from?" — RE-HOOK: one spark rises off the Mount into the night ================= */
 export const S8: React.FC<ShotProps> = ({t}) => {
   const u = clamp((t - 16.08) / 1.76);
@@ -449,6 +498,7 @@ export const S9: React.FC<ShotProps> = ({t}) => {
       <Over>
         <g transform={`translate(540 700) scale(${1 + 0.06 * (t - c)}) translate(-540 -700)`}><ThroneVision t={t} river={ramp(t, c + 0.1, 0.9)} cy={520} /></g>
         <Stamp text="DANIEL 7:10" t={t} at={d} />
+        <Callout x={540} y={470} text="THE FIRE COMES FROM GOD" k={ramp(t, T.god1 - 0.1, 0.25)} size={52} col="#FFE08A" />
       </Over>
     </Wrap>
   );
@@ -615,6 +665,7 @@ export const S15: React.FC<ShotProps> = ({t}) => (
     under={(cam) => <EastSky t={t} together light={0.3} horizon={eastHorizon(cam)} />}
     people={[jesus({acting: [[-1, 'conviction', 0.45]], turn: 0.25, aim: [0.3, -0.05], pose: 'idle', handShape: {l: 'relaxed', r: 'relaxed'}}), ...listeners([0, 0], true)]}
     fg3d={SEAT_FRONT}
+    overlay={() => <Callout x={540} y={330} text="FIRE WITH NO LIGHT" sub="BOTH AT ONCE" k={ramp(t, T.dark3 - 0.05, 0.25)} size={60} col="#FFB060" />}
 />
 );
 

@@ -1,0 +1,642 @@
+[
+ {
+  "word": "Jesus",
+  "start": 0.12,
+  "end": 0.46
+ },
+ {
+  "word": "called",
+  "start": 0.54,
+  "end": 0.86
+ },
+ {
+  "word": "hell",
+  "start": 0.94,
+  "end": 1.24
+ },
+ {
+  "word": "fire",
+  "start": 1.54,
+  "end": 2.1
+ },
+ {
+  "word": "and",
+  "start": 2.16,
+  "end": 2.32
+ },
+ {
+  "word": "darkness.",
+  "start": 2.4,
+  "end": 2.94
+ },
+ {
+  "word": "Matthew",
+  "start": 3.2,
+  "end": 3.5
+ },
+ {
+  "word": "25,",
+  "start": 3.56,
+  "end": 4.16
+ },
+ {
+  "word": "11",
+  "start": 4.42,
+  "end": 4.92
+ },
+ {
+  "word": "verses",
+  "start": 4.98,
+  "end": 5.3
+ },
+ {
+  "word": "apart.",
+  "start": 5.36,
+  "end": 5.74
+ },
+ {
+  "word": "But",
+  "start": 6.0,
+  "end": 6.18
+ },
+ {
+  "word": "fire",
+  "start": 6.28,
+  "end": 6.72
+ },
+ {
+  "word": "gives",
+  "start": 6.8,
+  "end": 7.02
+ },
+ {
+  "word": "light.",
+  "start": 7.119,
+  "end": 7.42
+ },
+ {
+  "word": "So,",
+  "start": 7.68,
+  "end": 7.86
+ },
+ {
+  "word": "flames",
+  "start": 8.12,
+  "end": 8.6
+ },
+ {
+  "word": "or",
+  "start": 8.9,
+  "end": 9.06
+ },
+ {
+  "word": "black",
+  "start": 9.12,
+  "end": 9.42
+ },
+ {
+  "word": "night?",
+  "start": 9.48,
+  "end": 9.78
+ },
+ {
+  "word": "And",
+  "start": 10.056,
+  "end": 10.145
+ },
+ {
+  "word": "does",
+  "start": 10.19,
+  "end": 10.302
+ },
+ {
+  "word": "it",
+  "start": 10.347,
+  "end": 10.504
+ },
+ {
+  "word": "burn",
+  "start": 10.571,
+  "end": 10.84
+ },
+ {
+  "word": "forever?",
+  "start": 10.907,
+  "end": 11.355
+ },
+ {
+  "word": "Jesus",
+  "start": 11.787,
+  "end": 12.067
+ },
+ {
+  "word": "says,",
+  "start": 12.147,
+  "end": 12.407
+ },
+ {
+  "word": "\"Eternal",
+  "start": 12.687,
+  "end": 13.227
+ },
+ {
+  "word": "punishment,",
+  "start": 13.367,
+  "end": 13.887
+ },
+ {
+  "word": "eternal",
+  "start": 14.147,
+  "end": 14.607
+ },
+ {
+  "word": "life.\"",
+  "start": 14.707,
+  "end": 15.067
+ },
+ {
+  "word": "Same",
+  "start": 15.327,
+  "end": 15.567
+ },
+ {
+  "word": "Greek",
+  "start": 15.607,
+  "end": 15.827
+ },
+ {
+  "word": "word.",
+  "start": 15.887,
+  "end": 16.187
+ },
+ {
+  "word": "Whatever",
+  "start": 16.477,
+  "end": 16.817
+ },
+ {
+  "word": "\"eternal\"",
+  "start": 16.997,
+  "end": 17.577
+ },
+ {
+  "word": "means",
+  "start": 17.657,
+  "end": 17.937
+ },
+ {
+  "word": "for",
+  "start": 17.977,
+  "end": 18.077
+ },
+ {
+  "word": "the",
+  "start": 18.137,
+  "end": 18.217
+ },
+ {
+  "word": "life...",
+  "start": 18.297,
+  "end": 18.677
+ },
+ {
+  "word": "it",
+  "start": 19.037,
+  "end": 19.157
+ },
+ {
+  "word": "means",
+  "start": 19.217,
+  "end": 19.497
+ },
+ {
+  "word": "for",
+  "start": 19.537,
+  "end": 19.637
+ },
+ {
+  "word": "the",
+  "start": 19.677,
+  "end": 19.737
+ },
+ {
+  "word": "punishment.",
+  "start": 19.797,
+  "end": 20.377
+ },
+ {
+  "word": "Where",
+  "start": 20.852,
+  "end": 20.984
+ },
+ {
+  "word": "does",
+  "start": 21.028,
+  "end": 21.16
+ },
+ {
+  "word": "that",
+  "start": 21.226,
+  "end": 21.424
+ },
+ {
+  "word": "fire",
+  "start": 21.512,
+  "end": 21.842
+ },
+ {
+  "word": "come",
+  "start": 21.952,
+  "end": 22.172
+ },
+ {
+  "word": "from?",
+  "start": 22.238,
+  "end": 22.524
+ },
+ {
+  "word": "Daniel",
+  "start": 22.792,
+  "end": 23.192
+ },
+ {
+  "word": "sees",
+  "start": 23.272,
+  "end": 23.432
+ },
+ {
+  "word": "a",
+  "start": 23.492,
+  "end": 23.592
+ },
+ {
+  "word": "river",
+  "start": 23.672,
+  "end": 23.912
+ },
+ {
+  "word": "of",
+  "start": 23.972,
+  "end": 24.092
+ },
+ {
+  "word": "fire",
+  "start": 24.172,
+  "end": 24.572
+ },
+ {
+  "word": "flowing",
+  "start": 24.672,
+  "end": 25.032
+ },
+ {
+  "word": "from",
+  "start": 25.092,
+  "end": 25.232
+ },
+ {
+  "word": "God.",
+  "start": 25.292,
+  "end": 25.612
+ },
+ {
+  "word": "Hebrews",
+  "start": 25.872,
+  "end": 26.252
+ },
+ {
+  "word": "says,",
+  "start": 26.332,
+  "end": 26.612
+ },
+ {
+  "word": "\"Our",
+  "start": 26.952,
+  "end": 27.152
+ },
+ {
+  "word": "God",
+  "start": 27.272,
+  "end": 27.592
+ },
+ {
+  "word": "is",
+  "start": 27.652,
+  "end": 27.732
+ },
+ {
+  "word": "a",
+  "start": 27.772,
+  "end": 27.812
+ },
+ {
+  "word": "consuming",
+  "start": 27.872,
+  "end": 28.592
+ },
+ {
+  "word": "fire.\"",
+  "start": 28.672,
+  "end": 29.012
+ },
+ {
+  "word": "But",
+  "start": 29.272,
+  "end": 29.352
+ },
+ {
+  "word": "in",
+  "start": 29.392,
+  "end": 29.472
+ },
+ {
+  "word": "the",
+  "start": 29.492,
+  "end": 29.572
+ },
+ {
+  "word": "300s,",
+  "start": 29.632,
+  "end": 30.292
+ },
+ {
+  "word": "a",
+  "start": 30.612,
+  "end": 30.652
+ },
+ {
+  "word": "bishop",
+  "start": 30.732,
+  "end": 31.032
+ },
+ {
+  "word": "named",
+  "start": 31.072,
+  "end": 31.352
+ },
+ {
+  "word": "Basil",
+  "start": 31.412,
+  "end": 31.852
+ },
+ {
+  "word": "saw",
+  "start": 31.932,
+  "end": 32.151
+ },
+ {
+  "word": "fire's",
+  "start": 32.232,
+  "end": 32.651
+ },
+ {
+  "word": "two",
+  "start": 32.751,
+  "end": 32.952
+ },
+ {
+  "word": "powers:",
+  "start": 33.032,
+  "end": 33.472
+ },
+ {
+  "word": "it",
+  "start": 33.732,
+  "end": 33.852
+ },
+ {
+  "word": "shines",
+  "start": 33.952,
+  "end": 34.472
+ },
+ {
+  "word": "and",
+  "start": 34.732,
+  "end": 35.012
+ },
+ {
+  "word": "it",
+  "start": 35.092,
+  "end": 35.232
+ },
+ {
+  "word": "burns.",
+  "start": 35.332,
+  "end": 35.812
+ },
+ {
+  "word": "\"God",
+  "start": 36.42,
+  "end": 36.692
+ },
+ {
+  "word": "divides",
+  "start": 36.732,
+  "end": 37.192
+ },
+ {
+  "word": "them,\"",
+  "start": 37.232,
+  "end": 37.352
+ },
+ {
+  "word": "he",
+  "start": 37.432,
+  "end": 37.532
+ },
+ {
+  "word": "said,",
+  "start": 37.612,
+  "end": 37.812
+ },
+ {
+  "word": "\"the",
+  "start": 38.072,
+  "end": 38.212
+ },
+ {
+  "word": "light",
+  "start": 38.312,
+  "end": 38.572
+ },
+ {
+  "word": "for",
+  "start": 38.632,
+  "end": 38.712
+ },
+ {
+  "word": "the",
+  "start": 38.772,
+  "end": 38.852
+ },
+ {
+  "word": "saved,",
+  "start": 38.952,
+  "end": 39.352
+ },
+ {
+  "word": "the",
+  "start": 39.612,
+  "end": 39.752
+ },
+ {
+  "word": "burning",
+  "start": 39.832,
+  "end": 40.372
+ },
+ {
+  "word": "with",
+  "start": 40.432,
+  "end": 40.592
+ },
+ {
+  "word": "no",
+  "start": 40.672,
+  "end": 40.852
+ },
+ {
+  "word": "light",
+  "start": 40.932,
+  "end": 41.172
+ },
+ {
+  "word": "for",
+  "start": 41.472,
+  "end": 41.572
+ },
+ {
+  "word": "the",
+  "start": 41.612,
+  "end": 41.692
+ },
+ {
+  "word": "lost.\"",
+  "start": 41.772,
+  "end": 42.212
+ },
+ {
+  "word": "Fire",
+  "start": 42.592,
+  "end": 43.272
+ },
+ {
+  "word": "and",
+  "start": 43.332,
+  "end": 43.512
+ },
+ {
+  "word": "darkness.",
+  "start": 43.592,
+  "end": 44.132
+ },
+ {
+  "word": "Who",
+  "start": 44.545,
+  "end": 44.655
+ },
+ {
+  "word": "was",
+  "start": 44.699,
+  "end": 44.809
+ },
+ {
+  "word": "that",
+  "start": 44.875,
+  "end": 45.051
+ },
+ {
+  "word": "fire",
+  "start": 45.139,
+  "end": 45.425
+ },
+ {
+  "word": "prepared",
+  "start": 45.469,
+  "end": 45.931
+ },
+ {
+  "word": "for?",
+  "start": 45.997,
+  "end": 46.261
+ },
+ {
+  "word": "The",
+  "start": 46.533,
+  "end": 46.693
+ },
+ {
+  "word": "devil",
+  "start": 46.773,
+  "end": 47.133
+ },
+ {
+  "word": "and",
+  "start": 47.193,
+  "end": 47.293
+ },
+ {
+  "word": "his",
+  "start": 47.333,
+  "end": 47.513
+ },
+ {
+  "word": "angels.",
+  "start": 47.613,
+  "end": 48.133
+ },
+ {
+  "word": "God's",
+  "start": 48.393,
+  "end": 48.673
+ },
+ {
+  "word": "kingdom?",
+  "start": 48.753,
+  "end": 49.113
+ },
+ {
+  "word": "Prepared",
+  "start": 49.373,
+  "end": 49.933
+ },
+ {
+  "word": "for",
+  "start": 49.993,
+  "end": 50.113
+ },
+ {
+  "word": "you.",
+  "start": 50.333,
+  "end": 50.593
+ },
+ {
+  "word": "That",
+  "start": 51.213,
+  "end": 51.393
+ },
+ {
+  "word": "fire",
+  "start": 51.493,
+  "end": 51.833
+ },
+ {
+  "word": "wasn't",
+  "start": 51.893,
+  "end": 52.173
+ },
+ {
+  "word": "made",
+  "start": 52.233,
+  "end": 52.453
+ },
+ {
+  "word": "for",
+  "start": 52.493,
+  "end": 52.613
+ },
+ {
+  "word": "you.",
+  "start": 52.673,
+  "end": 52.833
+ }
+]

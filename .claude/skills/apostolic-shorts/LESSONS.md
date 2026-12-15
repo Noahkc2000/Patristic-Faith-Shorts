@@ -936,3 +936,15 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - GROUND UNDER FIRE IS EARTH: a scorched basalt plain in perspective with jagged glowing fissures (brightest near the fire), rim-lit
   rocks and a ragged lip in front of the flame feet (`ScorchedGround`; `FireWall noFloor`). Spooky without gore: long shadows of
   the shapes toward the viewer, smoke curling, falling ash, edges that breathe darker (`SpookAir`).
+
+## Hell v2 → v3 (owner 2026-12-15: "check the pacing, speed of the words … clarity … our goal really is making it clear")
+- A hook question must get its answer SAID, not implied. "Same Greek word." left "does it burn forever?" for the viewer to work out;
+  v3 adds one plain line ("Whatever 'eternal' means for the life... it means for the punishment.") with a picture that proves it
+  (two equal timelines running off the edge, "=", IF ONE LASTS, BOTH LAST — conditional, so it stays fair to both readings).
+- Measure every question line's speed: questions at 230–260 wpm (the rest at ~148) feel rushed. Slow just those lines ×1.10–1.12
+  with ffmpeg `rubberband` (pitch + formants kept) and add a 0.10–0.16 s breath after them; never re-voice the whole take.
+- When a voice is re-cut, the shots don't need rebuilding: keep them on the old clock with a piecewise-linear `sceneClock(new→old)`
+  and give only the new line its own shot; captions, sounds and music follow the new word times (src/hell/hellTimes.ts).
+- When the picture states a link the narration only implies (the fire comes FROM God; the callback is "fire with NO light"),
+  put it on screen in 3–5 words so a mute viewer gets it.
+- STT can put a word inside a silence (Hell "God divides" at 30.92, real 31.5): check key word times against the waveform.

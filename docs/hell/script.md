@@ -38,6 +38,7 @@ rehook_slot=early · colour=cold-warm · payoff=callback-flip · loop=sentence-r
 | 5 | And does it burn forever? | the fire side; an hourglass in front of it keeps turning (time made visible), sand never runs out | time made visible | slow orbit | soft sand |
 | 6 | Jesus says: "eternal punishment… eternal life." | back to the Mount: Jesus speaks it (lip sync), OTS from John; caption + MATTHEW 25:46 | literal (quoted) | OTS John → Jesus | cloth |
 | 7 | Same Greek word. | word card: αἰώνιον = αἰώνιον, both glow the same; small fair tag under it: MOST CHRISTIANS: NEVER-ENDING · SOME: A FINAL END | evidence | push in on "=" | pop |
+| 7b | Whatever "eternal" means for the life... it means for the punishment. | (v3) two timelines on the desk: ETERNAL LIFE (gold) draws out on "life", ETERNAL PUNISHMENT (red) to the same length on "punishment", both run off the edge; "=" + IF ONE LASTS, BOTH LAST | comparison | slow push | pops on life / punishment |
 | 8 | Where does that fire come from? | RE-HOOK, BURST starts: a single spark rises from Jesus' side of frame toward the night sky, camera follows it up | visual metaphor | tilt-up, fast | whoosh |
 | 9 | Daniel sees a river of fire flowing from God. | burst of 4 cuts: old Daniel wakes on his bed in a mud-brick room (lamp, scroll) → his eyes → the vision: a throne of blinding light (NO figure), wheels of fire → a river of fire pouring down from the light; tag DANIEL 7:10 · BABYLON, 500s BC | literal | 4 cuts on the beat, 0.8 s each | riser? NO (no risers): low fire swell, cloth |
 | 10 | Hebrews says, "Our God is a consuming fire." | the river's light fills a papyrus page; HEBREWS 12:29 in English over the Greek uncials | evidence | slow push | page |
@@ -74,3 +75,10 @@ snowy Mount Argaeus through the window).
 Stayed ≥ 66 % (the impossible image + familiar figure on frame 0); biggest risk = the Basil intro at 22–27 s (a new
 person): the low dolly + place tag must carry it. Comment question: "Before this, did you picture hell as fire, darkness, or
 something else?"
+
+
+## v3 clarity + pacing pass (2026-12-15)
+- New line 7b answers the hook question "does it burn forever?" in plain words (it was only implied by "Same Greek word.").
+- The three quick questions ("And does it burn forever?", "Where does that fire come from?", "Who was that fire prepared for?") were slowed ×1.10–1.12 (pitch kept) and given a short breath after them.
+- On-screen: THE FIRE COMES FROM GOD (Daniel 7:10) and FIRE WITH NO LIGHT · BOTH AT ONCE (the callback answers the hook).
+- Voice: public/hell/voice.mp3 = v3 (53.0 s); v2 kept as voice_v2.mp3. Timings src/data/hell_words_v3.json. Shots keep the v2 clock via sceneClock (hellTimes.ts).
