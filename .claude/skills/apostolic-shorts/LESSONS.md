@@ -962,3 +962,6 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - An offered hand that rises at shoulder height with the fingers up reads as a WAVE. Offering = forearm near level, hand out to
   the side at chest height, `palmUp` (Hell S19: r [200, −330], elbow down, checked with qa_arm_targets), above the caption band
   and inside x < 85 %.
+- (v3.3, owner: "is it confusing at 0:05?") A comparison picture (two highlighted verses + a counting bracket) must be COMPLETE
+  ~1 s before the cut, not on the last word: Hell S2 used to settle on "apart" with 0.6 s left; the pull-back now starts on "25",
+  the bracket counts during "11 verses", the second highlight lights on "verses", and the finished page holds ~1 s.

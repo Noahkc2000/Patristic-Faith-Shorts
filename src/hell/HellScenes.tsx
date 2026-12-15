@@ -253,7 +253,9 @@ export const S2: React.FC<ShotProps> = ({t}) => {
   const yD = MATT_L.markY.dark - 16, yF = MATT_L.markY.fire - 16;
   // A: close on 25:30 → B: pull back to the whole page (the gap) → C: a slow push toward 25:41
   const sFit = Math.min(0.6, 900 / PAGE_H);
-  const u = smooth((t - (T.eleven - 0.12)) / 0.78), c = smooth((t - 5.1) / 0.85);
+  // v3.3 (owner: "is it confusing at 0:05?"): the pull-back starts on "25" so the whole page — both highlights + the bracket —
+  // is settled by "verses" and holds ~1 s before the cut (it used to settle on "apart", 0.6 s before the cut)
+  const u = smooth((t - (T.matthew + 0.42)) / 0.78), c = smooth((t - 5.0) / 0.95);
   const sA = 1.0, topA = 720 - yD * sA;
   const topB = 735 - (PAGE_H * sFit) / 2;
   let s = lerp(sA, sFit, u), top = lerp(topA, topB, u);
@@ -261,13 +263,13 @@ export const S2: React.FC<ShotProps> = ({t}) => {
   const sC = sFit * 1.06;   // push in around the fire line
   const fireScreen = topB + yF * sFit;
   s = lerp(s, sC, c); top = lerp(top, fireScreen - yF * sC, c);
-  const kDark = ramp(t, T.matthew + 0.05, 0.45), kFire = ramp(t, T.apart - 0.36, 0.4);
-  const draw = ramp(t, T.eleven + 0.05, 0.85);
+  const kDark = ramp(t, T.matthew + 0.05, 0.45), kFire = ramp(t, T.eleven + 0.42, 0.35);
+  const draw = ramp(t, T.eleven - 0.2, 0.75);
   const yA = top + yD * s, yB = top + yF * s;
   const yCur = lerp(yA, yB, draw);
   const n = Math.round(lerp(0, 11, draw));
   const bx = x - (PAGE_W * s) / 2 - 34;
-  const showB = ramp(t, T.eleven - 0.05, 0.25);
+  const showB = ramp(t, T.eleven - 0.28, 0.22);
   return (
     <Wrap t={t} seed="h2" grade="trial" particles={null}>
       <Over><Desk t={t} /></Over>
