@@ -353,91 +353,146 @@ export const CaesareaView: React.FC<{t: number}> = ({t}) => {
   );
 };
 
-/** the inside of Basil's basilica: apse mosaic (left of him — never behind his head), arches on columns, polycandela, a window onto
-   snowy Mount Argaeus with a shaft of light, and the marble ambo he preaches from */
-export const BasilicaInside: React.FC<{t: number}> = ({t}) => (
-  <g>
-    <defs>
-      <linearGradient id="biWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3A2E26" /><stop offset="0.6" stopColor="#6A5444" /><stop offset="1" stopColor="#4A3A2E" /></linearGradient>
-      <radialGradient id="biApse" cx="0.5" cy="0.9" r="0.9"><stop offset="0" stopColor="#2A4A8A" /><stop offset="1" stopColor="#13234A" /></radialGradient>
-      <linearGradient id="biShaft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFF4DC" stopOpacity={0.55} /><stop offset="1" stopColor="#FFF4DC" stopOpacity={0} /></linearGradient>
-    </defs>
-    <rect width={1080} height={1920} fill="url(#biWall)" />
-    {/* stone courses */}
-    {Array.from({length: 30}).map((_, i) => <line key={i} x1={0} y1={i * 52} x2={1080} y2={i * 52} stroke="#2A2018" strokeWidth={2} opacity={0.35} />)}
-    {/* the apse, LEFT of Basil: semi-dome with a gold cross on a starry blue sky, gold border; a conch of light below */}
+/** the inside of Basil's basilica — v3 (owner: "2 windows showing 2 different times of day … make the inside look clear or
+   realistic"): ONE time of day (late-morning daylight in every window). Left: the apse with a GOLD-GROUND mosaic conch (jewelled
+   cross between two palms — a 4th/5th-c. apse theme), the synthronon bench and three bright apse windows, the altar under its
+   ciborium (canopy on four columns) in front. Right: the nave arcade, a clerestory window onto snowy Mount Argaeus and its shaft
+   of light. Walls: marble revetment panels below, plaster with a painted frieze above. Polycandela hang in the nave. The apse is
+   beside Basil, never behind his head. */
+export const BasilicaInside: React.FC<{t: number}> = ({t}) => {
+  const DAY = '#E6F0F6';
+  const tess = (x0: number, y0: number, w: number, h: number, step: number, col: string, op: number) =>
+    Array.from({length: Math.ceil(h / step)}).map((_, i) => <line key={`h${i}`} x1={x0} y1={y0 + i * step} x2={x0 + w} y2={y0 + i * step} stroke={col} strokeWidth={1.5} opacity={op} />);
+  return (
     <g>
-      <path d="M 40 1140 L 40 640 A 290 290 0 0 1 620 640 L 620 1140 Z" fill="#5A4636" />
-      <path d="M 70 1140 L 70 650 A 260 260 0 0 1 590 650 L 590 1140 Z" fill="url(#biApse)" />
-      <path d="M 70 650 A 260 260 0 0 1 590 650" stroke="#D8B24A" strokeWidth={16} fill="none" />
-      {Array.from({length: 46}).map((_, i) => {
-        const a = Math.PI + (i * 0.6180339 % 1) * Math.PI, r = 40 + ((i * 0.37) % 1) * 200;
-        return <circle key={i} cx={330 + Math.cos(a) * r} cy={650 + Math.sin(a) * r * 0.95} r={3 + (i % 3)} fill="#F2D27A" opacity={0.6 + 0.3 * Math.sin(t * 2 + i)} />;
+      <defs>
+        <linearGradient id="biWall3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#B49E80" /><stop offset="0.55" stopColor="#D2BE9E" /><stop offset="1" stopColor="#A8927A" /></linearGradient>
+        <radialGradient id="biGold3" cx="0.5" cy="0.95" r="0.95"><stop offset="0" stopColor="#F6D77E" /><stop offset="0.6" stopColor="#D8A946" /><stop offset="1" stopColor="#A87A2A" /></radialGradient>
+        <linearGradient id="biShaft3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#FFF6E2" stopOpacity={0.6} /><stop offset="1" stopColor="#FFF6E2" stopOpacity={0} /></linearGradient>
+        <linearGradient id="biMarble3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#D8CCBA" /><stop offset="0.5" stopColor="#C2B29A" /><stop offset="1" stopColor="#D2C4AE" /></linearGradient>
+        <linearGradient id="biFloor3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A88E6E" /><stop offset="1" stopColor="#7A624A" /></linearGradient>
+        <clipPath id="biConch3"><path d="M 80 760 A 250 250 0 0 1 580 760 Z" /></clipPath>
+      </defs>
+      {/* plastered upper wall + painted frieze */}
+      <rect width={1080} height={1920} fill="url(#biWall3)" />
+      <rect x={0} y={470} width={1080} height={34} fill="#7A2E22" />
+      {Array.from({length: 22}).map((_, i) => <path key={i} d={`M ${i * 52} 487 q 13 -12 26 0 q 13 12 26 0`} stroke="#E2C27A" strokeWidth={3} fill="none" />)}
+      {/* marble revetment panels on the lower wall (right side, between the arcade piers) */}
+      {[700, 980].map((x) => <g key={x}>
+        <rect x={x - 70} y={1010} width={140} height={190} fill="url(#biMarble3)" stroke="#8A7A62" strokeWidth={4} />
+        <path d={`M ${x - 60} ${1040} q 40 30 20 70 q -10 40 40 70`} stroke="#9A8A72" strokeWidth={2} fill="none" opacity={0.7} />
+      </g>)}
+      {/* ===== the APSE (left) ===== */}
+      <g>
+        <path d="M 50 1200 L 50 760 A 280 280 0 0 1 610 760 L 610 1200 Z" fill="#8A7058" />
+        {/* the conch: gold-ground mosaic */}
+        <path d="M 80 760 A 250 250 0 0 1 580 760 Z" fill="url(#biGold3)" />
+        <g clipPath="url(#biConch3)">
+          {tess(80, 510, 500, 260, 11, '#A07020', 0.35)}
+          {/* green ground of paradise along the base of the conch */}
+          <path d="M 80 760 Q 330 720 580 760 Z" fill="#5E7A3E" />
+          {/* two date palms */}
+          {[150, 510].map((px, i) => <g key={px} transform={`translate(${px} 750)`}>
+            <path d="M -5 0 Q -2 -70 4 -130 L 10 -130 Q 6 -70 7 0 Z" fill="#7A5A32" />
+            {Array.from({length: 7}).map((_, k) => { const a = -Math.PI / 2 + (k - 3) * 0.42 + (i ? 0.05 : -0.05);
+              return <path key={k} d={`M 7 -130 q ${Math.cos(a) * 40} ${Math.sin(a) * 40 - 10} ${Math.cos(a) * 70} ${Math.sin(a) * 70 + 18}`} stroke="#3E6A32" strokeWidth={10} strokeLinecap="round" fill="none" />; })}
+          </g>)}
+          {/* the jewelled cross in a jewelled gold medallion (no starry blue: it read as a night sky beside the daylight windows) */}
+          <circle cx={330} cy={625} r={112} fill="#FBEAB4" stroke="#B88A2E" strokeWidth={6} />
+          <circle cx={330} cy={625} r={100} fill="none" stroke="#E8C462" strokeWidth={4} />
+          {Array.from({length: 16}).map((_, i) => { const a = (i / 16) * Math.PI * 2; return <circle key={i} cx={330 + Math.cos(a) * 106} cy={625 + Math.sin(a) * 106} r={5} fill={i % 2 ? '#C83A3A' : '#3A8AB0'} />; })}
+          <g transform="translate(330 625)">
+            <rect x={-11} y={-88} width={22} height={176} fill="#E0AE3A" stroke="#6A4A18" strokeWidth={3} /><rect x={-60} y={-46} width={120} height={22} fill="#E0AE3A" stroke="#6A4A18" strokeWidth={3} />
+            {[[0, -88], [0, 88], [-60, -35], [60, -35], [0, -35]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} fill={i === 4 ? '#C83A3A' : '#5ABAD0'} stroke="#F2CE62" strokeWidth={3} />)}
+          </g>
+        </g>
+        <path d="M 80 760 A 250 250 0 0 1 580 760" stroke="#F0D488" strokeWidth={14} fill="none" />
+        <path d="M 66 760 A 264 264 0 0 1 594 760" stroke="#8A2E24" strokeWidth={8} fill="none" />
+        {/* the apse wall below the conch, with three bright daylight windows */}
+        <rect x={80} y={760} width={500} height={440} fill="#B89E80" />
+        <rect x={80} y={760} width={500} height={16} fill="#E2CFA0" />
+        {[160, 300, 440].map((x) => <g key={x}>
+          <circle cx={x + 30} cy={880} r={70} fill="#FFF6DC" opacity={0.25} style={{filter: 'blur(18px)'}} />
+          <path d={`M ${x} 960 L ${x} 860 A 30 30 0 0 1 ${x + 60} 860 L ${x + 60} 960 Z`} fill={DAY} />
+          <path d={`M ${x} 960 L ${x} 860 A 30 30 0 0 1 ${x + 60} 860 L ${x + 60} 960 Z`} fill="none" stroke="#5A4434" strokeWidth={6} />
+          <line x1={x + 30} y1={832} x2={x + 30} y2={960} stroke="#5A4434" strokeWidth={3} />
+        </g>)}
+        {/* the synthronon: stepped stone benches round the apse */}
+        {[0, 1, 2].map((k) => <rect key={k} x={80} y={1060 + k * 46} width={500} height={46} fill={['#B8A68A', '#A8967A', '#98866A'][k]} stroke="#6A5844" strokeWidth={3} />)}
+        {/* the altar under its ciborium (four columns carrying a small domed canopy) */}
+        <g transform="translate(330 0)">
+          <path d="M -150 905 Q 0 820 150 905 Z" fill="#C8B490" stroke="#5A4434" strokeWidth={4} />
+          <rect x={-160} y={900} width={320} height={26} fill="#E2D4B4" stroke="#5A4434" strokeWidth={4} />
+          <circle cx={0} cy={850} r={9} fill="#F2CE62" />
+          {[-140, 140].map((cx) => <g key={cx}><rect x={cx - 11} y={926} width={22} height={256} fill="#E6DCC8" stroke="#6A5844" strokeWidth={3} /><rect x={cx - 11} y={926} width={7} height={256} fill="#FFFFFF" opacity={0.5} /></g>)}
+          <rect x={-95} y={1080} width={190} height={102} fill="#F2ECDC" stroke="#6A5844" strokeWidth={3} />
+          <path d="M -95 1080 L 95 1080 L 80 1140 L -80 1140 Z" fill="#FFFFFF" />
+          <rect x={-8} y={1094} width={16} height={36} fill="#C8A040" /><rect x={-20} y={1104} width={40} height={10} fill="#C8A040" />
+        </g>
+        {/* the pier between apse and arcade */}
+        <rect x={588} y={740} width={44} height={460} fill="#B8A890" /><rect x={588} y={740} width={12} height={460} fill="#E2D6C2" opacity={0.6} />
+      </g>
+      {/* ===== the NAVE ARCADE (right) ===== */}
+      {[0, 1].map((i) => {
+        const x = 975 + i * 280;
+        return <g key={i}>
+          <path d={`M ${x - 110} 1200 L ${x - 110} 700 A 110 110 0 0 1 ${x + 110} 700 L ${x + 110} 1200 Z`} fill="#7A644C" />
+          {/* the lit side aisle beyond the arches: its own daylight window */}
+          <path d={`M ${x - 40} 980 L ${x - 40} 860 A 34 34 0 0 1 ${x + 28} 860 L ${x + 28} 980 Z`} fill={DAY} opacity={0.9} />
+          {Array.from({length: 11}).map((_, k) => {
+            const a1 = Math.PI + (k / 11) * Math.PI, a2 = Math.PI + ((k + 1) / 11) * Math.PI;
+            return <path key={k} d={`M ${x + Math.cos(a1) * 110} ${700 + Math.sin(a1) * 110} L ${x + Math.cos(a1) * 140} ${700 + Math.sin(a1) * 140} L ${x + Math.cos(a2) * 140} ${700 + Math.sin(a2) * 140} L ${x + Math.cos(a2) * 110} ${700 + Math.sin(a2) * 110} Z`}
+              fill={k % 2 ? '#D4B48A' : '#A8785A'} stroke="#4A3A2E" strokeWidth={2} />;
+          })}
+        </g>;
       })}
-      <g transform="translate(330 560)">
-        <rect x={-10} y={-120} width={20} height={250} fill="#E8C25A" /><rect x={-80} y={-60} width={160} height={20} fill="#E8C25A" />
-        {[[-0, -120], [0, 130], [-80, -50], [80, -50], [0, -50]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={11} fill={i === 4 ? '#C83A3A' : '#5ABAD0'} stroke="#E8C25A" strokeWidth={4} />)}
-      </g>
-      {/* below the conch: the synthronon bench and the apse windows */}
-      <rect x={70} y={940} width={520} height={200} fill="#4A3A2E" />
-      {[150, 300, 450].map((x) => <path key={x} d={`M ${x} 1080 L ${x} 990 A 30 30 0 0 1 ${x + 60} 990 L ${x + 60} 1080 Z`} fill="#BFD2E4" opacity={0.7} />)}
-      {Array.from({length: 4}).map((_, i) => <rect key={i} x={70} y={1090 + i * 16} width={520} height={4} fill="#2A2018" opacity={0.5} />)}
-    </g>
-    {/* the nave arcade on the right: arches of voussoirs on columns with capitals */}
-    {[0, 1].map((i) => {
-      const x = 975 + i * 280;
-      return <g key={i}>
-        <path d={`M ${x - 110} 1200 L ${x - 110} 600 A 110 110 0 0 1 ${x + 110} 600 L ${x + 110} 1200 Z`} fill="#22180F" />
-        {Array.from({length: 11}).map((_, k) => {
-          const a1 = Math.PI + (k / 11) * Math.PI, a2 = Math.PI + ((k + 1) / 11) * Math.PI;
-          return <path key={k} d={`M ${x + Math.cos(a1) * 110} ${600 + Math.sin(a1) * 110} L ${x + Math.cos(a1) * 140} ${600 + Math.sin(a1) * 140} L ${x + Math.cos(a2) * 140} ${600 + Math.sin(a2) * 140} L ${x + Math.cos(a2) * 110} ${600 + Math.sin(a2) * 110} Z`}
-            fill={k % 2 ? '#C8A47A' : '#9A6A4A'} stroke="#3A2A1E" strokeWidth={2} />;
-        })}
-      </g>;
-    })}
-    {[848, 1115].map((x) => (
-      <g key={x}>
-        <rect x={x - 22} y={600} width={44} height={600} fill="#C9B9A6" />
-        <rect x={x - 22} y={600} width={12} height={600} fill="#E8DCCC" opacity={0.7} />
-        <path d={`M ${x - 40} 600 L ${x + 40} 600 L ${x + 28} 564 L ${x - 28} 564 Z`} fill="#D8C49A" />
-        {[-24, -8, 8, 24].map((dx) => <path key={dx} d={`M ${x + dx} 598 q 6 -18 0 -30`} stroke="#8A7454" strokeWidth={3} fill="none" />)}
-        <rect x={x - 44} y={556} width={88} height={10} fill="#BFA888" />
-      </g>
-    ))}
-    {/* a high clerestory window onto snowy Mount Argaeus (right, above the arcade — away from his head), and its shaft of light */}
-    <g transform="translate(90 -140)">
-      <path d="M 770 520 L 770 380 A 70 70 0 0 1 910 380 L 910 520 Z" fill="#9EC0E0" />
-      <clipPath id="biWin"><path d="M 770 520 L 770 380 A 70 70 0 0 1 910 380 L 910 520 Z" /></clipPath>
-      <g clipPath="url(#biWin)">
-        <path d="M 760 520 L 805 430 L 830 400 L 852 420 L 870 410 L 920 520 Z" fill="#8A7A90" />
-        <path d="M 805 430 L 830 400 L 852 420 L 870 410 L 880 440 L 850 445 L 820 450 Z" fill="#F4F7FA" />
-        <rect x={760} y={500} width={160} height={30} fill="#B8A080" />
-      </g>
-      <path d="M 770 520 L 770 380 A 70 70 0 0 1 910 380 L 910 520 Z" fill="none" stroke="#2A2018" strokeWidth={10} />
-      <line x1={840} y1={310} x2={840} y2={520} stroke="#2A2018" strokeWidth={5} />
-      <path d="M 770 380 L 910 380 L 470 1640 L 150 1640 Z" fill="url(#biShaft)" style={{mixBlendMode: 'screen'}} opacity={0.65} />
-      {Array.from({length: 14}).map((_, i) => {
-        const u = (t * 0.05 + i * 0.071) % 1;
-        return <circle key={i} cx={700 - u * 320 + Math.sin(t + i) * 12} cy={460 + u * 900} r={2 + (i % 3)} fill="#FFF4DC" opacity={0.5} />;
-      })}
-    </g>
-    {/* polycandela: bronze rings of glass lamps hanging on chains */}
-    {[[200, 360, 1], [470, 300, 0.85], [980, 330, 0.9]].map(([x, y, s], i) => (
-      <g key={i} transform={`translate(${x} ${y + Math.sin(t * 0.8 + i) * 3}) scale(${s})`}>
-        {[-40, 0, 40].map((dx) => <line key={dx} x1={dx} y1={0} x2={0} y2={-260} stroke="#5A4630" strokeWidth={3} />)}
-        <ellipse cx={0} cy={0} rx={62} ry={16} fill="none" stroke="#9A7A3A" strokeWidth={7} />
-        {Array.from({length: 6}).map((_, k) => {
-          const a = (k / 6) * Math.PI * 2; const lx = Math.cos(a) * 54, ly = Math.sin(a) * 13;
-          return <g key={k}><path d={`M ${lx - 9} ${ly} L ${lx + 9} ${ly} L ${lx + 4} ${ly + 22} L ${lx - 4} ${ly + 22} Z`} fill="#BFD6C8" opacity={0.75} />
-            <ellipse cx={lx} cy={ly - 4 + Math.sin(t * 15 + k) * 1} rx={4} ry={8} fill="#FFE29A" /><circle cx={lx} cy={ly - 4} r={22} fill="#FFB860" opacity={0.25} style={{filter: 'blur(6px)'}} /></g>;
+      {[848, 1115].map((x) => (
+        <g key={x}>
+          <rect x={x - 22} y={700} width={44} height={500} fill="#D2C4B0" />
+          <rect x={x - 22} y={700} width={12} height={500} fill="#F0E6D6" opacity={0.7} />
+          <path d={`M ${x - 40} 700 L ${x + 40} 700 L ${x + 28} 664 L ${x - 28} 664 Z`} fill="#E0CCA2" />
+          {[-24, -8, 8, 24].map((dx) => <path key={dx} d={`M ${x + dx} 698 q 6 -18 0 -30`} stroke="#8A7454" strokeWidth={3} fill="none" />)}
+          <rect x={x - 44} y={656} width={88} height={10} fill="#C8B290" />
+          <rect x={x - 32} y={1176} width={64} height={24} fill="#B8A88C" />
+        </g>
+      ))}
+      {/* the clerestory window onto snowy Mount Argaeus — the same late-morning sky as every other window — and its shaft of light */}
+      <g transform="translate(90 -80)">
+        <path d="M 770 520 L 770 380 A 70 70 0 0 1 910 380 L 910 520 Z" fill="#A8CCEA" />
+        <clipPath id="biWin3"><path d="M 770 520 L 770 380 A 70 70 0 0 1 910 380 L 910 520 Z" /></clipPath>
+        <g clipPath="url(#biWin3)">
+          <path d="M 760 520 L 805 430 L 830 400 L 852 420 L 870 410 L 920 520 Z" fill="#8A7A90" />
+          <path d="M 805 430 L 830 400 L 852 420 L 870 410 L 880 440 L 850 445 L 820 450 Z" fill="#F4F7FA" />
+          <rect x={760} y={500} width={160} height={30} fill="#B8A080" />
+        </g>
+        <path d="M 770 520 L 770 380 A 70 70 0 0 1 910 380 L 910 520 Z" fill="none" stroke="#4A3828" strokeWidth={10} />
+        <line x1={840} y1={310} x2={840} y2={520} stroke="#4A3828" strokeWidth={5} />
+        <path d="M 770 380 L 910 380 L 470 1640 L 150 1640 Z" fill="url(#biShaft3)" style={{mixBlendMode: 'screen'}} opacity={0.55} />
+        {Array.from({length: 14}).map((_, i) => {
+          const u = (t * 0.05 + i * 0.071) % 1;
+          return <circle key={i} cx={700 - u * 320 + Math.sin(t + i) * 12} cy={460 + u * 900} r={2 + (i % 3)} fill="#FFF4DC" opacity={0.5} />;
         })}
       </g>
-    ))}
-    <rect x={0} y={1200} width={1080} height={720} fill="#3A2C22" />
-    {/* marble floor in front: opus sectile squares */}
-    {Array.from({length: 8}).map((_, i) => <path key={i} d={`M ${-200 + i * 200} 1920 L ${300 + i * 60} 1200`} stroke="#5A4636" strokeWidth={3} opacity={0.6} />)}
-  </g>
-);
+      {/* polycandela: bronze rings of glass oil lamps hanging on chains */}
+      {[[200, 340, 0.85], [470, 290, 0.75], [980, 300, 0.85]].map(([x, y, s], i) => (
+        <g key={i} transform={`translate(${x} ${y + Math.sin(t * 0.8 + i) * 3}) scale(${s})`}>
+          {[-40, 0, 40].map((dx) => <line key={dx} x1={dx} y1={0} x2={0} y2={-360} stroke="#4A3A28" strokeWidth={3} />)}
+          <ellipse cx={0} cy={0} rx={62} ry={16} fill="none" stroke="#9A7A3A" strokeWidth={7} />
+          {Array.from({length: 6}).map((_, k) => {
+            const a = (k / 6) * Math.PI * 2; const lx = Math.cos(a) * 54, ly = Math.sin(a) * 13;
+            return <g key={k}><path d={`M ${lx - 9} ${ly} L ${lx + 9} ${ly} L ${lx + 4} ${ly + 22} L ${lx - 4} ${ly + 22} Z`} fill="#BFD6C8" opacity={0.75} />
+              <ellipse cx={lx} cy={ly - 4 + Math.sin(t * 15 + k) * 1} rx={4} ry={8} fill="#FFE29A" /><circle cx={lx} cy={ly - 4} r={20} fill="#FFB860" opacity={0.2} style={{filter: 'blur(6px)'}} /></g>;
+          })}
+        </g>
+      ))}
+      {/* the floor: an opus sectile pavement in perspective */}
+      <rect x={0} y={1200} width={1080} height={720} fill="url(#biFloor3)" />
+      {Array.from({length: 11}).map((_, i) => <path key={i} d={`M ${-500 + i * 210} 1920 L ${180 + i * 75} 1200`} stroke="#4A3828" strokeWidth={3} opacity={0.5} />)}
+      {[1240, 1300, 1380, 1490, 1640, 1840].map((y) => <line key={y} x1={0} y1={y} x2={1080} y2={y} stroke="#4A3828" strokeWidth={3} opacity={0.5} />)}
+      <rect x={0} y={1200} width={1080} height={8} fill="#2E2218" opacity={0.6} />
+    </g>
+  );
+};
 
 /** the marble ambo (reading desk) in front of the preacher, with a carved cross panel */
 export const Ambo: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => (

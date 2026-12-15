@@ -87,9 +87,18 @@ export const DanielRoom: React.FC = () => (
     <InkBox pos={[-2.4, 1.6, 0]} size={[0.4, 3.2, 5]} color="#9C8260" kind="painted" tex="plaster" />
     {/* a small high window (night) */}
     <mesh position={[1.3, 2.45, -1.89]}><planeGeometry args={[0.55, 0.42]} /><meshBasicMaterial color="#141A30" /></mesh>
+    {/* v3.4: the night shows in it — a moon and a few stars */}
+    <mesh position={[1.42, 2.52, -1.885]}><circleGeometry args={[0.06, 20]} /><meshBasicMaterial color="#E8E4CC" /></mesh>
+    {[[1.12, 2.58], [1.2, 2.36], [1.5, 2.34], [1.34, 2.6]].map(([x, y], i) => <mesh key={i} position={[x, y, -1.885]}><circleGeometry args={[0.012, 8]} /><meshBasicMaterial color="#F2EED8" /></mesh>)}
     <InkBox pos={[1.3, 2.2, -1.86]} size={[0.75, 0.06, 0.1]} color="#8A7050" kind="painted" tex="wood" edge={2} />
     {/* wall niche with the clay lamp */}
     <InkBox pos={[-1.35, 1.35, -1.88]} size={[0.5, 0.42, 0.06]} color="#6A563E" kind="painted" />
+    {/* v3.4: the clay oil lamp burning in the niche (flame at the nozzle) and the warm pool of light it throws on the wall */}
+    <InkCylinder pos={[-1.35, 1.2, -1.82]} r={0.09} rTop={0.06} h={0.06} seg={14} color="#A8714A" kind="painted" />
+    <mesh position={[-1.27, 1.27, -1.8]}><sphereGeometry args={[0.028, 10, 10]} /><meshBasicMaterial color="#FFD27A" /></mesh>
+    <mesh position={[-1.27, 1.31, -1.8]} scale={[1, 1.8, 1]}><sphereGeometry args={[0.02, 10, 10]} /><meshBasicMaterial color="#FFF0C0" /></mesh>
+    <mesh position={[-1.3, 1.3, -1.875]}><circleGeometry args={[0.55, 32]} /><meshBasicMaterial color="#FFB860" transparent opacity={0.18} /></mesh>
+    <pointLight position={[-1.27, 1.35, -1.6]} color="#FFB060" intensity={2.2} distance={4} decay={1.6} />
     {/* the low bed: wooden frame, a mattress, a wool blanket */}
     <InkBox pos={[0, 0.22, DAN.bedZ]} size={[2.1, 0.18, 0.95]} color="#6A4C32" kind="painted" tex="wood" />
     {[-0.95, 0.95].map((x) => [-0.4, 0.4].map((dz) => <InkBox key={`${x}${dz}`} pos={[x, 0.08, DAN.bedZ + dz]} size={[0.08, 0.16, 0.08]} color="#5A4028" kind="painted" />))}

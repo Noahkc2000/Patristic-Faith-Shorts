@@ -965,3 +965,23 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - (v3.3, owner: "is it confusing at 0:05?") A comparison picture (two highlighted verses + a counting bracket) must be COMPLETE
   ~1 s before the cut, not on the last word: Hell S2 used to settle on "apart" with 0.6 s left; the pull-back now starts on "25",
   the bracket counts during "11 verses", the second highlight lights on "verses", and the finished page holds ~1 s.
+
+## Hell v3.3 → v3.4 — church, lampstand, demons, Daniel (owner 2026-12-15)
+- ONE TIME OF DAY PER ROOM: Basil's basilica had a starry deep-blue apse medallion beside a daylight clerestory window — it read
+  as "two windows at two times of day". Every window and every sky-coloured surface in one room shows the same hour; a gold
+  apse mosaic gets a gold/cream medallion with gems, never a starry blue disc. Lighter plaster, a real apse (gold conch, palms,
+  jewelled cross, three daylight windows, synthronon, altar under a ciborium), an arcade with lit aisle windows, marble panels,
+  a painted frieze, polycandela on chains — so a viewer reads "church" in one second. `BasilicaInside` in src/hell/HellCity.tsx.
+- A HELD OBJECT NEEDS ITS SUPPORT TO READ: the split-flame bowl stood on a 14-px stick the colour of the dark room — the owner
+  saw a floating dish. A lampstand = a deep bowl on a collar, a stem ≥ 22 px with a lit edge and ink outline, two knops, a
+  tripod with feet ON the floor and a contact shadow (Hell S13). Squint at the stand, not just the bowl.
+- DEMONS (Matt 25:41 "the devil and his angels"): never blurred brown blobs. Draw them as in Last Judgment icons — crisp black
+  winged figures (bat-like wings with finger bones, small swept-back horns, thin limbs, thin tail), backlit by the fire so only a
+  hot rim outlines them, heads bowed, drawn down and back into the flames; only the devil gets two faint ember eyes; no faces,
+  no gore. Keep them above the caption band. `Shadows`/`Fallen` in src/hell/HellProps.tsx. Fire behind them = two ranks of many
+  narrow tongues (a darker taller rank behind), not one row of teeth.
+- CAST BY AGE AT THE SCENE (Daniel 7 ≈ 553 BC, taken 605 BC as a youth → about 65–70): short grey real hair, a SHORT grey beard,
+  thinner brows — not a wizard's long white beard with a helmet of hair. Show where Scripture puts him ("as he lay in his bed",
+  7:1): open WIDE on the bedroom at night (moon and stars in the window, a clay lamp burning in its niche, the bed) before
+  pushing to his eyes. A lap blanket is soft mounds of wool, never a box (read as a crate/cardboard) or a roll (read as a log).
+- Age lines (`face.lines`) draw OVER `hairReal` short hair at the forehead — leave them off on characters with a fringe.

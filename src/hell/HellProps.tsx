@@ -398,22 +398,54 @@ export const OneFlame: React.FC<{x: number; y: number; s: number; t: number; lig
 };
 
 /** "the devil and his angels" — dark shadow shapes only (CLAUDE.md §2: never horned cartoons or gore), drawing back into the dark fire */
-export const Shadows: React.FC<{t: number; k: number}> = ({t, k}) => (
-  <g>
-    {Array.from({length: 7}).map((_, i) => {
-      const x = 160 + i * 130 + nz(t * 0.6 + i, 5) * 20, depth = 0.55 + (i % 3) * 0.2;
-      const y = 1180 - (i % 3) * 60 - k * 140 * depth;
-      const s = (1 - k * 0.35) * depth;
-      return (
-        <g key={i} transform={`translate(${x} ${y}) scale(${s})`} opacity={0.85 - k * 0.3}>
-          <path d={`M 0 -360 C 70 -340, 95 -250, 80 -170 C 140 -110, 150 40, 120 200 C 60 240, -60 240, -120 200 C -150 40, -140 -110, -80 -170 C -95 -250, -70 -340, 0 -360 Z`}
-            fill="#050304" style={{filter: 'blur(6px)'}} />
-          <path d={`M -120 200 C -110 260, -60 300, ${-20 + nz(t + i, 2) * 30} 360 M 120 200 C 110 260, 60 300, ${20 + nz(t * 1.3 + i, 3) * 30} 360`} stroke="#050304" strokeWidth={40} fill="none" strokeLinecap="round" style={{filter: 'blur(10px)'}} />
+/** v3.4 (owner: "make the devils and angels in the fire part better … mainly the demons and how they are depicted"): the fallen
+ *  angels as in Last Judgment icons — crisp black winged figures (ragged bat-like wings with finger bones, small swept-back horns,
+ *  thin limbs, a thin tail), backlit by the fire so only a hot rim outlines them; heads bowed, they are drawn down and back into
+ *  the flames (shrinking with depth). Never gory: no faces but two faint ember eyes on the devil looking back. */
+const Fallen: React.FC<{t: number; s: number; flap: number; eyes?: boolean; seed: number}> = ({t, s, flap, eyes, seed}) => {
+  const W = 'M 0 0 L 120 -96 L 236 -66 Q 204 -26 222 18 Q 184 26 172 70 Q 134 58 104 84 Q 76 44 18 92 Z';
+  const bones = 'M 0 0 L 120 -96 M 120 -96 L 236 -66 M 120 -96 L 222 18 M 120 -96 L 172 70 M 120 -96 L 104 84';
+  const tail = nz(t * 1.4 + seed, 4) * 18;
+  return (
+    <g transform={`scale(${s})`}>
+      {[1, -1].map((sd) => (
+        <g key={sd} transform={`translate(${sd * 26} -150) scale(${sd} 1) rotate(${-flap})`}>
+          <path d={W} fill="#080404" />
+          <path d={bones} stroke="#2A120A" strokeWidth={7} strokeLinecap="round" fill="none" />
         </g>
-      );
-    })}
-  </g>
-);
+      ))}
+      <path d={`M 0 40 C 30 100, ${60 + tail} 150, ${96 + tail} 120`} stroke="#080404" strokeWidth={9} strokeLinecap="round" fill="none" />
+      <path d="M -26 -176 C -58 -150, -62 -80, -44 -10 C -40 20, -36 40, -30 60 L -42 150 L -22 152 L -8 72 L 8 72 L 22 152 L 42 150 L 30 60 C 36 40, 40 20, 44 -10 C 62 -80, 58 -150, 26 -176 Z" fill="#080404" />
+      {[1, -1].map((sd) => <path key={sd} d={`M ${sd * 44} -140 Q ${sd * 74} -80 ${sd * 66} -20 L ${sd * 58} 28 M ${sd * 58} 28 l ${sd * 10} 16 M ${sd * 58} 28 l 0 18 M ${sd * 58} 28 l ${sd * -8} 15`}
+        stroke="#080404" strokeWidth={11} strokeLinecap="round" fill="none" />)}
+      <g transform="translate(0 -196) rotate(14)">
+        <ellipse cx={0} cy={0} rx={30} ry={33} fill="#080404" />
+        <path d="M -14 -24 Q -48 -36 -56 -78 Q -34 -52 -2 -34 Z M 14 -24 Q 48 -36 56 -78 Q 34 -52 2 -34 Z" fill="#080404" />
+        {eyes && <g opacity={0.55 + 0.25 * Math.sin(t * 3 + seed)}><ellipse cx={-11} cy={4} rx={5} ry={2.6} fill="#FF9A30" /><ellipse cx={11} cy={4} rx={5} ry={2.6} fill="#FF9A30" /></g>}
+      </g>
+    </g>
+  );
+};
+
+export const Shadows: React.FC<{t: number; k: number}> = ({t, k}) => {
+  // x, y, scale, delay — the devil in the middle (larger, looking back), his angels around him; all above the caption band
+  const F: [number, number, number, number][] = [[310, 560, 0.46, 0.15], [775, 545, 0.46, 0.05], [150, 740, 0.56, 0.25], [935, 730, 0.56, 0.2],
+    [545, 430, 0.34, 0.3], [540, 800, 0.85, 0]];
+  return (
+    <g style={{filter: 'drop-shadow(0 0 3px #FFB050) drop-shadow(0 0 12px rgba(255,100,30,0.55))'}}>
+      {F.map(([x, y, sc, d], i) => {
+        const u = cl((k - d) / (1 - d));
+        const e = u * u * (3 - 2 * u);
+        const dep = 1 - 0.3 * e;                      // drawn down and back into the fire: smaller with depth
+        const yy = y + 200 * e * sc + nz(t * 0.8 + i, 6) * 8;
+        const flap = 18 + Math.sin(t * 5.5 + i * 1.7) * 14 - 10 * e;
+        return <g key={i} transform={`translate(${x + nz(t * 0.5 + i, 2) * 10} ${yy})`}>
+          <Fallen t={t} s={sc * dep} flap={flap} eyes={i === 5} seed={i} />
+        </g>;
+      })}
+    </g>
+  );
+};
 
 /** Matthew 25:34 and 25:41 side by side — the SAME word "prepared" */
 export const Prepared: React.FC<{t: number; at41: number; at34: number}> = ({t, at41, at34}) => {

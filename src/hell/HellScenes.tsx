@@ -40,8 +40,10 @@ const JAMES: Look = R(withCleanBeard({...FISHERMAN, sleeves: 'normal', short: fa
 /** Daniel in Babylon (Daniel 7:1, first year of Belshazzar ≈ 553 BC; taken in 605 BC as a youth → about 65–70): grey hair and
     beard, a plain linen night tunic, bare head — never a halo */
 export const DANIEL: Look = R(withCleanBeard({skin: '#C8946A', skinShade: '#A8764E', robe: '#E4DAC2', robeShade: '#C8BCA0', sleeves: 'normal', sleeveColor: '#E4DAC2',
-  belt: '#8A7456', hair: '#B8B2A8', hairStyle: 'bob', beard: 'long', beardColor: '#C4BEB4', feet: '#6A4E34',
-  face: {eyeShape: 'deep', eyeGap: 44, nose: 'long', stache: 'full', brow: 1.0, blush: 0, hollowSoft: true}} as Look));
+  belt: '#8A7456', hair: '#A8A29A', hairStyle: 'short', beard: 'short', beardColor: '#9E988F', feet: '#6A4E34',
+  // v3.4 (owner: "make sure the age of daniel is correct and the way he's depicted"): ~68, so a balding crown with grey
+  // side hair and a medium grey beard — not a wizard's long white beard and helmet of hair; thinner, darker brows
+  face: {eyeShape: 'deep', eyeGap: 44, nose: 'long', stache: 'full', brow: 0.85, blush: 0, hollowSoft: true}} as Look));
 /** Basil of Caesarea (bishop 370–379), as remembered: tall and thin, full dark hair, long dark pointed beard; a PLAIN
     phelonion over a white tunic, the white omophorion with crosses; bare-headed (no mitre in the 4th century) */
 export const BASIL: Look = R(withCleanBeard({...BASIL_BASE, bishopPattern: 'plain', robe: '#F0EADC', robeShade: '#D8D0BE', phelonion: '#7A2A22',
@@ -58,7 +60,7 @@ const LOST: Look = R(withCleanBeard({skin: '#B8865E', skinShade: '#986A44', robe
 /** dusk on the Mount of Olives: the low sun is in the WEST (over the Temple, behind the camera when we face Jesus) */
 export const DUSK: PaintedPreset = {...PAINTED_PRESETS.golden, keyColor: '#F4A86A', keyI: 2.3, keyDir: [0.25, 0.24, 0.94],
   fog: ['#5A4A62', '#7A5E6A', '#A8786A'], fogNear: 9, fogFar: 46, bg: '#5A4A62', hemiSky: '#6A6A9A', hemiGround: '#5A4636', rim: 0.45};
-const NIGHT_D: PaintedPreset = {...PAINTED_PRESETS.lamp, keyColor: '#FFB070', keyI: 1.9, keyDir: [0.1, 0.35, 0.95], fog: ['#2A1E16', '#22180F', '#1A120C']};
+const NIGHT_D: PaintedPreset = {...PAINTED_PRESETS.lamp, keyColor: '#FFB070', keyI: 1.35, keyDir: [-0.35, 0.35, 0.9], fog: ['#2A1E16', '#22180F', '#1A120C']};
 const CHURCH4: PaintedPreset = {...PAINTED_PRESETS.temple, keyColor: '#FFD7A0', keyI: 2.4, keyDir: [-0.4, 0.62, 0.68], fog: ['#7A6650', '#8A745A', '#A08A6C'], fogNear: 7, fogFar: 30};
 
 /* ---------------- positions ---------------- */
@@ -477,7 +479,13 @@ const daniel = (extra: Partial<Who> = {}): Who => ({id: 'daniel', look: DANIEL, 
   acting: [[-1, 'awe', 0.8]], turn: 0.05, aim: [0, -0.15], pitch: -0.12, ...extra});
 const BLANKET = <InkBlanket />;
 function InkBlanket() {
-  return <group><mesh position={[0.1, DAN.bedTop + 0.12, DAN.bedZ + 0.42]}><boxGeometry args={[1.3, 0.26, 0.3]} /><meshStandardMaterial color="#6E5A82" roughness={0.95} /></mesh></group>;
+  // v3.4: a wool blanket over his lap, soft mounds where his legs and knees are under it (a log-like roll and a hard box both
+  // misread); the same purple wool as the blanket on the bed
+  const z0 = DAN.bedZ + 0.25, y0 = DAN.bedTop + 0.06;
+  return <group>
+    <mesh position={[0.1, y0, z0]} scale={[0.78, 0.17, 0.4]}><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#6A5880" roughness={0.95} /></mesh>
+    <mesh position={[0.3, y0 + 0.07, z0 + 0.12]} scale={[0.34, 0.14, 0.26]}><sphereGeometry args={[1, 24, 16]} /><meshStandardMaterial color="#6A5880" roughness={0.95} /></mesh>
+  </group>;
 }
 const visionLight = (t: number) => ({color: '#FFB050', angle: 270, strength: 0.55 + 0.35 * Math.sin(t * 7) * 0.2});
 export const S9: React.FC<ShotProps> = ({t}) => {
@@ -486,7 +494,7 @@ export const S9: React.FC<ShotProps> = ({t}) => {
     const close = t >= b;
     return (
       <View t={t} preset={NIGHT_D} seed="h9" grade="revelation" set={<DanielRoom />} fg3d={BLANKET} particles="embers"
-        keys={close ? [fr(b, DH, 1.5, 800, 4, 1, 30), fr(c, DH, 1.35, 800, 4, 1, 30)] : [fr(a, DH, 1.9, 820, -8, -4, 34), fr(b, DH, 1.7, 820, -6, -4, 34)]}
+        keys={close ? [fr(b, DH, 1.5, 800, 4, 1, 30), fr(c, DH, 1.35, 800, 4, 1, 30)] : [fr(a, DH, 3.3, 700, -14, -6, 34), fr(b, DH, 3.0, 700, -12, -6, 34)]}
         under={() => <rect width={1080} height={1920} fill="#120C08" />}
         people={[daniel({eyesClosed: close ? 0 : 1 - ramp(t, a + 0.25, 0.12), light: visionLight(t)})]}
         overlay={() => <g>
@@ -555,7 +563,7 @@ export const S11: React.FC<ShotProps> = ({t}) => {
   }
   const z = lerp(1.0, 1.05, smooth((t - cut) / 2.3));
   return (
-    <Wrap t={t} seed="h11b" grade="covenant" particles="dust" light={{color: '#FFF0D0', angle: 60, strength: 0.6}}>
+    <Wrap t={t} seed="h11b" grade="neutral" particles="dust" light={{color: '#FFF0D0', angle: 60, strength: 0.6}}>
       <Over>
         <g transform={`translate(560 900) scale(${1 + (z - 1) * 0.5}) translate(-560 -900)`}><BasilicaInside t={t} /></g>
         <g transform={`translate(630 900) scale(${z}) translate(-630 -900)`}>
@@ -643,20 +651,35 @@ export const S13: React.FC<ShotProps> = ({t}) => {
           </g>
           {/* the shadow lying over his face */}
           <ellipse cx={815} cy={840} rx={190} ry={210} fill="#050302" opacity={0.75 * gone} style={{filter: 'blur(40px)'}} />
-          {/* the bronze lampstand: a shallow bowl on a slender stem with three feet */}
-          <g>
-            <rect x={FX - 7} y={FY + 30} width={14} height={1660 - FY - 60} fill="#5A3E1E" />
-            <rect x={FX - 7} y={FY + 30} width={5} height={1660 - FY - 60} fill="#C89A4A" opacity={0.6 * (0.4 + 0.6 * savedK)} />
-            {[0.4, 0.62].map((u) => <ellipse key={u} cx={FX} cy={FY + 30 + (1660 - FY - 60) * u} rx={16} ry={6} fill="#6A4A22" />)}
-            <path d={`M ${FX} ${1630} L ${FX - 70} ${1668} M ${FX} ${1630} L ${FX + 70} ${1668} M ${FX} ${1630} L ${FX} ${1670}`} stroke="#5A3E1E" strokeWidth={10} strokeLinecap="round" />
-            <path d={`M ${FX - 200} ${FY + 6} Q ${FX} ${FY + 60} ${FX + 200} ${FY + 6} Z`} fill="#7A5228" />
-            <ellipse cx={FX} cy={FY + 6} rx={200} ry={18} fill="#3A2210" />
-            <path d={`M ${FX - 200} ${FY + 6} Q ${FX - 90} ${FY + 44} ${FX} ${FY + 46}`} stroke="#E2B060" strokeWidth={4} fill="none" opacity={0.7} />
+          {/* v3.4 (owner: the dish must be "on a skinny stand … not just floating"): a real bronze lampstand — a deep bowl on a
+              collar, a slender stem with two knops, a tripod with paw feet standing ON the floor, and its contact shadow */}
+          <defs>
+            <linearGradient id="lsStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#E8B868" /><stop offset="0.35" stopColor="#A87438" /><stop offset="1" stopColor="#4A2C12" /></linearGradient>
+            <linearGradient id="lsBowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C8924A" /><stop offset="1" stopColor="#5A3616" /></linearGradient>
+          </defs>
+          <ellipse cx={FX} cy={1672} rx={150} ry={16} fill="#000" opacity={0.7} style={{filter: 'blur(6px)'}} />
+          <g stroke={INK} strokeWidth={4} strokeLinejoin="round">
+            {/* tripod legs curving out to paw feet */}
+            {[-1, 1].map((sd) => <path key={sd} d={`M ${FX + sd * 10} 1590 C ${FX + sd * 40} 1610, ${FX + sd * 90} 1630, ${FX + sd * 112} 1662`} stroke="#5A3616" strokeWidth={14} fill="none" strokeLinecap="round" />)}
+            {[-1, 1].map((sd) => <path key={`h${sd}`} d={`M ${FX + sd * 10} 1590 C ${FX + sd * 40} 1610, ${FX + sd * 90} 1630, ${FX + sd * 112} 1662`} stroke="#C8924A" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.7} />)}
+            <path d={`M ${FX} 1592 L ${FX} 1668`} stroke="#4A2C12" strokeWidth={13} strokeLinecap="round" fill="none" />
+            {[[FX - 116, 1664], [FX + 116, 1664], [FX, 1670]].map(([px, py], i) => <ellipse key={i} cx={px} cy={py} rx={20} ry={9} fill="#6A4220" />)}
+            <ellipse cx={FX} cy={1590} rx={30} ry={11} fill="#8A5A28" />
+            {/* the slender stem with two knops */}
+            <rect x={FX - 11} y={FY + 96} width={22} height={1590 - FY - 96} fill="url(#lsStem)" />
+            {[0.38, 0.66].map((u) => { const ky = FY + 96 + (1590 - FY - 96) * u; return <ellipse key={u} cx={FX} cy={ky} rx={24} ry={11} fill="url(#lsStem)" />; })}
+            {/* the collar the bowl sits on */}
+            <path d={`M ${FX - 22} ${FY + 100} L ${FX - 40} ${FY + 72} L ${FX + 40} ${FY + 72} L ${FX + 22} ${FY + 100} Z`} fill="url(#lsStem)" />
+            {/* the deep bowl */}
+            <path d={`M ${FX - 210} ${FY + 4} Q ${FX - 176} ${FY + 70} ${FX - 46} ${FY + 76} L ${FX + 46} ${FY + 76} Q ${FX + 176} ${FY + 70} ${FX + 210} ${FY + 4} Z`} fill="url(#lsBowl)" />
           </g>
+          <path d={`M ${FX - 196} ${FY + 14} Q ${FX - 160} ${FY + 58} ${FX - 60} ${FY + 66}`} stroke="#F6CC80" strokeWidth={5} fill="none" opacity={0.75} />
+          {/* the oil inside the rim */}
+          <ellipse cx={FX} cy={FY + 4} rx={206} ry={20} fill="#2A1608" />
           <OneFlame x={FX} y={FY + 16} s={1.15} t={t} light={0.3} split={split * 0.42} darkHalf={darkHalf} bed={false} />
           {/* the bowl's front lip in front of the flame foot, so the flame sits IN the bowl */}
-          <path d={`M ${FX - 205} ${FY + 2} Q ${FX} ${FY + 26} ${FX + 205} ${FY + 2} Q ${FX} ${FY + 66} ${FX - 205} ${FY + 2} Z`} fill="#6A4620" />
-          <path d={`M ${FX - 205} ${FY + 2} Q ${FX} ${FY + 26} ${FX + 205} ${FY + 2}`} stroke="#F0C070" strokeWidth={4} fill="none" opacity={0.8} />
+          <path d={`M ${FX - 212} ${FY + 4} Q ${FX} ${FY + 30} ${FX + 212} ${FY + 4} Q ${FX} ${FY + 48} ${FX - 212} ${FY + 4} Z`} fill="#8A5A28" stroke={INK} strokeWidth={4} />
+          <path d={`M ${FX - 200} ${FY + 8} Q ${FX} ${FY + 32} ${FX + 200} ${FY + 8}`} stroke="#F6CC80" strokeWidth={4} fill="none" opacity={0.85} />
         </g>
         <Callout x={540} y={330} text="“DIVIDES THE FLAMES OF FIRE”" sub="PSALM 29:7 · BASIL" k={ramp(t, T.divides, 0.25) * (1 - ramp(t, T.lightS - 0.3, 0.2))} size={44} col="#FFE08A" />
         <Label x={250} y={430} text="SAVED" size={50} color="#FFE08A" t={t} at={T.saved - 0.1} />
@@ -706,7 +729,9 @@ export const S17: React.FC<ShotProps> = ({t}) => {
         <rect width={1080} height={1920} fill="#0A0404" />
         <g transform={`translate(540 1150) scale(${1 + 0.07 * smooth(k)}) translate(-540 -1150)`}>
           <ScorchedGround t={t} top={1372} />
-          <FireWall t={t} x0={-80} x1={1160} base={1410} height={780} light={0.7} seed={13} n={18} noFloor />
+          {/* v3.4: two layers of many narrower tongues (a darker, taller rank behind) so the fire reads as fire, not a row of teeth */}
+          <FireWall t={t} x0={-120} x1={1200} base={1400} height={900} light={0.35} seed={21} n={30} noFloor o={0.85} />
+          <FireWall t={t} x0={-80} x1={1160} base={1410} height={700} light={0.7} seed={13} n={34} noFloor />
           {/* the seam where the flames stand on the plain: white-hot, softened */}
           <ellipse cx={540} cy={1395} rx={760} ry={26} fill="#FFC060" opacity={0.55 + 0.15 * Math.sin(t * 4)} style={{filter: 'blur(14px)'}} />
           {/* a ragged rocky lip in front of the flame feet, rim-lit: the fire burns up from behind the near edge of the plain */}
