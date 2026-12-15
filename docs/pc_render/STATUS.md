@@ -1,10 +1,11 @@
 # PC render status (the cloud session writes HOLD/GO here; the PC session adds its progress lines below)
 
-- **CLOUD → PC (2026-12-15): GO for the Linchpin (3D channel) Schenectady FULL-SIZE render.** `git pull --rebase origin main`,
-  then `bash projects/schenectady/render_final_pc.sh > schen_render.log 2>&1` (one command: renders all 16 shots at full size,
-  medium-quality "preview" preset, then packs the frames as JPEGs and pushes them to `afa-sfx-private/renders/schenectady/`
-  and adds a STATUS line here). Safe to stop and re-run — it continues where it stopped. Expect roughly a day on the GPU.
-
+- **CLOUD → PC (2026-12-15): GO for the Linchpin (3D channel) Schenectady FULL-SIZE video, start to finish on the PC.**
+  `git pull --rebase origin main`, `(cd ../afa-sfx-private && git pull --rebase)`, then
+  `bash projects/schenectady/render_final_pc.sh > schen_render.log 2>&1`. It renders all 16 shots at full size (medium
+  "preview" preset), copies the voice + sounds back from afa-sfx-private/linchpin/, then builds, renders and masters
+  `projects/schenectady/out/schenectady_final.mp4` and runs the checks. Safe to stop and re-run. Roughly a day on the GPU.
+  If the finishing steps fail on the PC: re-run with `FINISH=cloud` and the cloud finishes it from the pushed frames.
 - **CLOUD → PC: GO for Job B (S12, Solomon's Temple burning)** — start it now (step 6, Job B). Checked 2026-12-08 00:20:
   the fire layer screen-blended over the cloud's `solomon` plate reads right.
 - **CLOUD → PC (owner approved v3 fixes, 2026-12-08): GO for Job D — 6 background plates.** The fig tree's leaves now grow

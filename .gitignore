@@ -99,3 +99,4 @@ blender_engine/__pycache__/
 projects/**/*_raw.mp3
 projects/schenectady/audio/
 .claude/hooks/.channel_state.json
+.pyshim/
