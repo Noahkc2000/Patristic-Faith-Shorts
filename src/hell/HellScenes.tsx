@@ -245,9 +245,9 @@ const Desk: React.FC<{t: number; warm?: number}> = ({t, warm = 0.5}) => (
     <ellipse cx={540} cy={900} rx={760} ry={900} fill="#FFB060" opacity={0.12 * warm + 0.02 * Math.sin(t * 9)} />
   </g>
 );
-const MATT_PAGE = (marks: Record<string, MarkStyle>, x: number, top: number, s: number, clipBottom = 1230) => (
+const MATT_PAGE = (marks: Record<string, MarkStyle>, x: number, top: number, s: number, clipBottom = 1230, clipTop = 200, fadeTop = 0) => (
   <ScripturePage lines={MATT_L.lines} marks={marks} title="MATTHEW 25" sub="English Standard Version" x={x} top={top} s={s} w={PAGE_W} h={PAGE_H} rot={-0.6}
-    clipTop={200} clipBottom={clipBottom} fadeBottom={130} />
+    clipTop={clipTop} clipBottom={clipBottom} fadeBottom={130} fadeTop={fadeTop} />
 );
 export const S2: React.FC<ShotProps> = ({t}) => {
   const yD = MATT_L.markY.dark - 16, yF = MATT_L.markY.fire - 16;
@@ -629,9 +629,9 @@ export const S16: React.FC<ShotProps> = ({t}) => {
     <Wrap t={t} seed="h16" grade="trial" particles={null}>
       <Over><Desk t={t} /></Over>
       {MATT_PAGE({fire: {k: 1, col: 'rgba(255,128,40,0.6)', ink: '#5A1206', bold: true}, prep41: {k, col: 'rgba(255,214,74,0.75)', ink: '#3A2600', bold: true},
-        devil: {k: 0, hide: 1}}, 540, top, s)}
+        devil: {k: 0, hide: 1}}, 540, top, s, 1230, 410, 90)}
       <Over>
-        <Callout x={540} y={330} text="PREPARED FOR WHO?" k={ramp(t, T.prepared1, 0.25)} size={64} col="#FFE08A" />
+        <Callout x={540} y={320} text="PREPARED FOR WHO?" k={ramp(t, T.prepared1, 0.25)} size={64} col="#FFE08A" />
       </Over>
     </Wrap>
   );

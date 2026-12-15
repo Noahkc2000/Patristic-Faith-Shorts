@@ -483,10 +483,10 @@ export const layoutPage = (verses: PageVerse[], width: number, top: number) => {
 export type MarkStyle = {k: number; col?: string; ink?: string; bold?: boolean; hide?: number};
 /** the page drawn in HTML at screen position: page centre x, page top y (screen px), scale s, rotation */
 export const ScripturePage: React.FC<{lines: PageLine[]; marks: Record<string, MarkStyle>; title: string; sub?: string; x: number; top: number; s: number;
-  w: number; h: number; rot?: number; clipTop?: number; clipBottom?: number; fadeBottom?: number}> =
-  ({lines, marks, title, sub, x, top, s, w, h, rot = 0, clipTop = 0, clipBottom = 1920, fadeBottom = 0}) => (
+  w: number; h: number; rot?: number; clipTop?: number; clipBottom?: number; fadeBottom?: number; fadeTop?: number}> =
+  ({lines, marks, title, sub, x, top, s, w, h, rot = 0, clipTop = 0, clipBottom = 1920, fadeBottom = 0, fadeTop = 0}) => (
   <div style={{position: 'absolute', left: 0, top: clipTop, width: 1080, height: clipBottom - clipTop, overflow: 'hidden',
-    ...(fadeBottom > 0 ? {WebkitMaskImage: `linear-gradient(to bottom, #000 ${100 - (fadeBottom / (clipBottom - clipTop)) * 100}%, transparent 100%)`} : {})}}>
+    ...(fadeBottom > 0 || fadeTop > 0 ? {WebkitMaskImage: `linear-gradient(to bottom, ${fadeTop > 0 ? `transparent 0%, #000 ${(fadeTop / (clipBottom - clipTop)) * 100}%, ` : ''}#000 ${100 - (fadeBottom / (clipBottom - clipTop)) * 100}%, transparent 100%)`} : {})}}>
     <div style={{position: 'absolute', left: x - w / 2, top: top - clipTop, width: w, height: h, transformOrigin: '50% 0', transform: `scale(${s}) rotate(${rot}deg)`,
       background: 'linear-gradient(160deg, #F1E3BE 0%, #E6D3A6 55%, #D2B886 100%)', borderRadius: 12, border: '3px solid #8A6E48',
       boxShadow: '0 22px 40px rgba(0,0,0,0.55), inset 0 0 80px rgba(120,80,30,0.28)'}}>
