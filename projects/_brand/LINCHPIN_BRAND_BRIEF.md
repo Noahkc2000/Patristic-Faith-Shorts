@@ -58,3 +58,9 @@ draw the line with the pen tool, and type the name. Or hand this brief to a desi
 - Mistakes caught: a dark gap that cut the L's foot read as "L.P."; a strong left-to-right orange gradient looked striped.
 - Polish (2026-12-15): flat orange (no gradient), mark scaled ×1.05 (×1.12 crowded the circle edge).
 - Files: `linchpin_profile_800.png` (current), `linchpin_profile_ringpin_alt_800.png` (backup), source `src/lp.html`.
+
+
+## Banner v2 — CURRENT (2026-12-15)
+- Name: white "LINCH" + orange "PIN" (matches the LP logo: white L, orange P).
+- The line is a thin hairline CRACK (not a sound wave): sharp jags only near the word, calmer further out, fading to nothing at both edges.
+- Everything that matters sits inside the 1546×423 centre safe area (checked as a phone crop).

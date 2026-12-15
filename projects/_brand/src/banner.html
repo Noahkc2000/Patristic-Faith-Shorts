@@ -13,7 +13,7 @@ body{margin:0;width:2560px;height:1440px;overflow:hidden;background:#16181C}
 <rect width="2560" height="1440" filter="url(#grain)"/>
 <g id="line" filter="url(#glow)"></g>
 <text id="a" x="0" y="0" font-family="M" font-weight="800" font-size="168" letter-spacing="14" fill="#F2F0EB">LINCH</text>
-<text id="b" x="0" y="0" font-family="M" font-weight="800" font-size="168" letter-spacing="14" fill="#F2F0EB">PIN</text>
+<text id="b" x="0" y="0" font-family="M" font-weight="800" font-size="168" letter-spacing="14" fill="#FF6A13">PIN</text>
 <g id="p"></g>
 <text id="t" x="1280" y="868" text-anchor="middle" font-family="M" font-weight="500" font-size="48" letter-spacing="2" fill="#A3A8B0">The small thing behind the big story.</text>
 </svg>
@@ -26,11 +26,21 @@ document.fonts.ready.then(()=>{
  a.setAttribute('x',x0); a.setAttribute('y',base);
  b.setAttribute('x',x0+wa+gap); b.setAttribute('y',base);
  //`<g transform="translate(${x0+wa+gap/2-4},${cy}) rotate(28)">${pin(190,'#FF6A13','#FFB27A')}</g>`;
- // jagged hairline: seeded
- let seed=7; const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
- function seg(xa,xb){let pts=[];let x=xa,y=cy;pts.push([x,y]);while(x<xb){x+=14+r()*34;y=cy+(r()-0.5)*14;pts.push([Math.min(x,xb),y]);}
-  pts[pts.length-1][1]=cy; return `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#FF6A13" stroke-width="4" stroke-linejoin="miter" stroke-linecap="round"/>`;}
- document.getElementById('line').innerHTML=seg(0,x0-28)+seg(x0+total+28,2560);
+ // hairline crack: sharp jags near the word, calmer and fading toward the edges
+ let seed=11; const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ const defs=document.querySelector('defs');
+ defs.insertAdjacentHTML('beforeend',`<linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="#FF6A13" stop-opacity="0"/><stop offset="0.55" stop-color="#FF6A13" stop-opacity="0.9"/><stop offset="1" stop-color="#FF6A13"/></linearGradient>
+  <linearGradient id="fadeR" x1="0" x2="1"><stop offset="0" stop-color="#FF6A13"/><stop offset="0.45" stop-color="#FF6A13" stop-opacity="0.9"/><stop offset="1" stop-color="#FF6A13" stop-opacity="0"/></linearGradient>`);
+ function crack(xa,xb,nearEnd){ // nearEnd = the x next to the word
+  let pts=[[xa,cy]], x=xa;
+  while(x<xb){ x+=18+r()*40; const d=Math.abs(x-nearEnd); const amp=d<260?26:(d<700?9:4);
+    pts.push([Math.min(x,xb), cy+(r()-0.5)*2*amp]); }
+  pts[pts.length-1][1]=cy; pts[0][1]=cy;
+  return pts.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');}
+ const L=crack(0,x0-30,x0-30), R=crack(x0+total+30,2560,x0+total+30);
+ document.getElementById('line').innerHTML=
+  `<polyline points="${L}" fill="none" stroke="url(#fadeL)" stroke-width="3.5" stroke-linejoin="miter"/>`+
+  `<polyline points="${R}" fill="none" stroke="url(#fadeR)" stroke-width="3.5" stroke-linejoin="miter"/>`;
  document.title='ready';
 });
 </script></body></html>
