@@ -158,3 +158,9 @@ Then `qa_shots.py` on the draft; paste its RESULT under the table.
 ## 10. Copy-paste prompts
 `references/PRO_PROMPTS.md` holds the professional prompts (shot plan, blocking, camera code, object truth, light, physics,
 director QA, and the full upgrade pass for an existing video). The owner can paste them, or Claude runs them in order.
+
+## Picture the MEANING (owner 2026-12-15)
+For every line choose the picture from the ladder in `references/VISUAL_STORYTELLING.md`: literal → evidence →
+example → comparison → time made visible → visual metaphor → symbol; at least 4 rungs per video; fill the frame only with
+what belongs to the place and the hour; quiet zones (captions, headline, YouTube UI) are planned, not empty. One-second test
+on every metaphor. Worked example: docs/bury/script.md.
