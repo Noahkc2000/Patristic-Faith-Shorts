@@ -25,7 +25,7 @@ for _f in glob.glob(os.path.join(os.path.dirname(__file__), '..', 'skills', 'occ
             _n = _n.strip().lower()
             if len(_n) > 4: JOB_NAMES.add(_n)
 JOB_TRIGGERS = r'/(walk-heavy|crawl-tight|climb-ladder|brace-impact|exhausted-slump|flinch-hazard|swing-heavy-tool|precision-craft|haul-load|operate-lever-valve|pour-molten-liquid|cam-macro-hands|cam-whip-cut|cam-dolly-tension|cam-pov-hazard|shift-progression)\b'
-CHRISTIAN_WORDS = r'\b(jesus|christ|god|bible|scripture|saint|st\.|apostle|church|gospel|prophet|moses|paul|peter|mary|theotokos|crucif|resurrect|biblical|psalm|temple|angel|forgive)'
+CHRISTIAN_WORDS = r'\b(jesus|christ|god|bible|scripture|saint|st\.|apostle|church|gospel|prophet|moses|paul|peter|mary|theotokos|crucif|resurrect|biblical|psalm|temple|angel|forgive|lampstand)'
 occupation = (re.search(JOB_TRIGGERS, p) is not None or
               re.search(r'historic(al)? jobs?|occupations?\b|what it was (actually )?like to (work|be)|worst jobs?|deadliest jobs?', p) is not None or
               (re.search(r'animate (a )?scene about|scene about', p) is not None and not re.search(CHRISTIAN_WORDS, p)) or
@@ -50,7 +50,7 @@ x3d = bool(re.search(r'\b3-?d\b[^.?!\n]{0,25}\bchannel|explainer channel|third c
            or re.search(r'\b(boat|ship|tanker) video\b', p) is not None)
 # remember the channel for the rest of the chat: a follow-up message that names no channel stays on the last one
 _STATE = os.path.join(os.path.dirname(__file__), '.channel_state.json')
-_explicit_other = bool(re.search(r'stick ?man|told by noah|doodle folk|jobs? channel|fable channel|odd jobs|christian (channel|video)|apostolic|patristic', p)
+_explicit_other = bool(re.search(r'stick ?man|told by noah|doodle folk|jobs? channel|fable channel|odd jobs|christian (channel|video)|apostolic|patristic|lampstand', p)
                        or re.search(CHRISTIAN_WORDS, p) or occupation)
 _remembered = False
 if not x3d and not _explicit_other and SESSION:
@@ -66,7 +66,7 @@ jobs = (bool(re.search(r'jobs? channel|odd jobs|fable channel|second channel|oth
 ambiguous_new = bool(re.search(r'new channel', p)) and not x3d and not re.search(r'jobs?|occupation|fable', p)
 ch = ('3D ANIMATION CHANNEL "LINCHPIN" (tactile 3D "hidden mechanism" Shorts' + (', remembered from earlier in this chat' if _remembered else '') + ') — Christian, Jobs + Stickman rules OFF' if x3d else
       'JOBS CHANNEL (historic + modern occupations; twist fables) — Christian + Stickman rules OFF' if jobs else
-      'STICKMAN ("Told by Noah", PAUSED since 2026-12-13 — confirm the owner really means Stickman) — Christian-channel rules OFF' if stick else 'CHRISTIAN (Apostolic / Patristic Faith Animated)')
+      'STICKMAN ("Told by Noah", PAUSED since 2026-12-13 — confirm the owner really means Stickman) — Christian-channel rules OFF' if stick else 'CHRISTIAN "LAMPSTAND" (Apostolic / Patristic Faith Animated)')
 
 stages = []
 def has(rx): return re.search(rx, p) is not None

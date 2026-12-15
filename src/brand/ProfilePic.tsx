@@ -110,3 +110,44 @@ export const ProfileLampstand: React.FC = () => (
     </svg>
   </AbsoluteFill>
 );
+
+/** PROFILE PICTURE v2 (owner 2026-12-15: "make it even more professional"). Same idea (a lit clay lamp on deep navy) with:
+    a bigger lamp centred as a whole (lamp + flame) so it fills the circle at 40 px; the flame's warm light lying on a dark
+    surface under the lamp (it sits ON something, never floats); a soft warm aura so the flame is the brightest point; a
+    clean double ring (thin gold line + fine bright inner line); fine grain so the navy gradient never bands. */
+export const ProfileLamp2: React.FC = () => {
+  const id = 'pf2';
+  return (
+    <AbsoluteFill style={{background: '#070B1A'}}>
+      <svg viewBox="0 0 800 800" width={800} height={800}>
+        <defs>
+          <radialGradient id={`${id}n`} cx={430} cy={330} r={600} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#263462" /><stop offset="0.5" stopColor="#152046" /><stop offset="1" stopColor="#070B1A" />
+          </radialGradient>
+          <radialGradient id={`${id}a`} cx={598} cy={300} r={300} gradientUnits="userSpaceOnUse">
+            <stop offset="0" stopColor="#FFC870" stopOpacity={0.55} /><stop offset="0.35" stopColor="#FFA048" stopOpacity={0.2} /><stop offset="1" stopColor="#FF9030" stopOpacity={0} />
+          </radialGradient>
+          <radialGradient id={`${id}p`} cx={520} cy={600} r={340} gradientUnits="userSpaceOnUse" gradientTransform="translate(0 420) scale(1 0.3)">
+            <stop offset="0" stopColor="#FFB860" stopOpacity={0.6} /><stop offset="0.6" stopColor="#C87838" stopOpacity={0.12} /><stop offset="1" stopColor="#000" stopOpacity={0} />
+          </radialGradient>
+          <linearGradient id={`${id}s`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1A1626" /><stop offset="1" stopColor="#06070E" /></linearGradient>
+          <filter id={`${id}g`}><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={4} /><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0" /></filter>
+          <clipPath id={`${id}c`}><circle cx={400} cy={400} r={372} /></clipPath>
+        </defs>
+        <rect width={800} height={800} fill={`url(#${id}n)`} />
+        <g clipPath={`url(#${id}c)`}>
+          {/* a dark surface the lamp stands on: its far edge is a soft horizon, lit warm where the flame reaches */}
+          <path d="M 0 560 Q 400 540 800 560 L 800 800 L 0 800 Z" fill={`url(#${id}s)`} />
+          <path d="M 0 560 Q 400 540 800 560" fill="none" stroke="#3A3046" strokeWidth={2} opacity={0.6} />
+          <rect width={800} height={800} fill={`url(#${id}p)`} style={{mixBlendMode: 'screen'}} />
+          <circle cx={598} cy={300} r={300} fill={`url(#${id}a)`} style={{mixBlendMode: 'screen'}} />
+        </g>
+        <LampTop x={372} y={482} s={1.22} t={0.55} flame={1.75} />
+        <rect width={800} height={800} filter={`url(#${id}g)`} opacity={0.9} />
+        <circle cx={400} cy={400} r={388} fill="none" stroke="#070B1A" strokeWidth={14} />
+        <circle cx={400} cy={400} r={379} fill="none" stroke="#C9A24A" strokeWidth={6} />
+        <circle cx={400} cy={400} r={370} fill="none" stroke="#F2D58A" strokeWidth={1.5} opacity={0.55} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
