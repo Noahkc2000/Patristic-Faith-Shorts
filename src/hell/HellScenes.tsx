@@ -123,7 +123,7 @@ const EastSky: React.FC<{t: number; fire?: number; dark?: number; light?: number
   <g>
     <defs>
       <linearGradient id="esky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#12162E" /><stop offset="0.45" stopColor="#2E2C50" /><stop offset="0.7" stopColor="#5E4A66" /><stop offset="1" stopColor="#8E6A6A" />
+        <stop offset="0" stopColor="#24305A" /><stop offset="0.45" stopColor="#4A4878" /><stop offset="0.7" stopColor="#8A6A84" /><stop offset="1" stopColor="#C08A78" />
       </linearGradient>
       <linearGradient id="edark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" /><stop offset="0.82" stopColor="#000" /><stop offset="1" stopColor="#000" stopOpacity={0} /></linearGradient>
     </defs>
@@ -175,16 +175,19 @@ const eastHorizon = (cam: THREE.PerspectiveCamera) => project(cam, [0, olivesH(0
    fire's LIGHT goes out while it keeps burning — the impossible image the video answers ================= */
 const HOOK_AIM: V3 = [JH[0] + 0.32, JH[1], JH[2]];   // Jesus left of centre, the fire on the right
 export const S1Picture: React.FC<{t: number}> = ({t}) => {
+  const DUSK_H: PaintedPreset = {...DUSK, keyI: 3.0};
   const fire = 0.3 + 0.7 * ramp(t, 0.82, 0.35);
   const dark = 0.25 + 0.75 * ramp(t, T.dark1 - 0.1, 0.55);
   const light = 1 - 0.85 * ramp(t, T.dark1 + 0.05, 0.6);
   return (
-    <View t={t} preset={DUSK} seed="h1" grade="trial" set={<OlivesSet t={t} clearEast />} particles={null}
+    <View t={t} preset={DUSK_H} seed="h1" grade="trial" set={<OlivesSet t={t} clearEast />} particles={null}
       keys={[fr(0, HOOK_AIM, 3.3, 860, -14, -14, 32), fr(2.4, HOOK_AIM, 3.0, 850, -12, -13, 32)]}
       punch={1 + 0.07 * ramp(t, 0.85, 0.25)}
       under={(cam) => <EastSky t={t} fire={fire} dark={dark} light={light} horizon={eastHorizon(cam)} />}
-      people={[jesus({pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, acting: [[-1, 'conviction', 0.55]]})]}
-      fg3d={SEAT_FRONT} />
+      people={[jesus({pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, acting: [[-1, 'conviction', 0.55]],
+        light: {color: '#FFB070', angle: 330, strength: 1}})]}
+      fg3d={SEAT_FRONT}
+      overlay={() => <g style={{mixBlendMode: 'screen'}}><ellipse cx={760} cy={900} rx={520} ry={760} fill="#FF9A50" opacity={0.16 * light * fire} style={{filter: 'blur(70px)'}} /></g>} />
   );
 };
 export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
@@ -318,8 +321,8 @@ export const S6: React.FC<ShotProps> = ({t}) => (
 export const S7: React.FC<ShotProps> = ({t}) => (
   <Wrap t={t} seed="h7" grade="trial" particles={null}>
     <Over>
-      <Desk t={t} warm={0.3} />
-      <rect width={1080} height={1920} fill="#000" opacity={0.45} />
+      <Desk t={t} warm={0.9} />
+      <ellipse cx={540} cy={560} rx={620} ry={420} fill="#E8C890" opacity={0.16} style={{filter: 'blur(40px)'}} />
       <g transform={`translate(540 430) scale(${1.12 + 0.04 * (t - 15)}) translate(-540 -560)`}><WordCard t={t} at={14.95} /></g>
     </Over>
   </Wrap>
@@ -334,8 +337,9 @@ export const S8: React.FC<ShotProps> = ({t}) => {
     <Wrap t={t} seed="h8" grade="trial" particles={null}>
       <Over>
         <g transform={`translate(0 ${tilt})`}>
-          <rect y={-800} width={1080} height={2800} fill="#0C0E1E" />
-          {Array.from({length: 70}).map((_, i) => <circle key={i} cx={(i * 337) % 1080} cy={-780 + ((i * 197) % 1900)} r={1.2 + (i % 3) * 0.7} fill="#E8E8FF" opacity={0.3 + 0.3 * Math.sin(t * 3 + i)} />)}
+          <rect y={-800} width={1080} height={2800} fill="#141A38" />
+          <ellipse cx={540} cy={1480} rx={900} ry={300} fill="#8A5A6A" opacity={0.55} style={{filter: 'blur(50px)'}} />
+          {Array.from({length: 70}).map((_, i) => <circle key={i} cx={(i * 337) % 1080} cy={-780 + ((i * 197) % 1900)} r={1.2 + (i % 3) * 0.7} fill="#E8E8FF" opacity={0.55 + 0.35 * Math.sin(t * 3 + i)} />)}
           <path d="M 0 1540 C 200 1470, 380 1500, 560 1440 C 760 1380, 900 1420, 1080 1380 L 1080 2100 L 0 2100 Z" fill="#06070C" />
           {[[180, 1490], [420, 1470], [800, 1400], [960, 1395]].map(([x, y], i) => <ellipse key={i} cx={x} cy={y - 40} rx={70} ry={50} fill="#06070C" />)}
         </g>
@@ -524,7 +528,7 @@ export const S17: React.FC<ShotProps> = ({t}) => {
     <Wrap t={t} seed="h17" grade="trial" particles={null}>
       <Over>
         <rect width={1080} height={1920} fill="#0A0404" />
-        <FireWall t={t} x0={-80} x1={1160} base={1380} height={760} light={0.45} seed={13} n={18} />
+        <FireWall t={t} x0={-80} x1={1160} base={1380} height={820} light={0.7} seed={13} n={18} />
         <Shadows t={t} k={smooth(k)} />
         <Callout x={540} y={360} text="THE DEVIL & HIS ANGELS" sub="MATTHEW 25:41" k={ramp(t, T.devil - 0.15, 0.3)} size={56} col="#FF9A6A" />
       </Over>
