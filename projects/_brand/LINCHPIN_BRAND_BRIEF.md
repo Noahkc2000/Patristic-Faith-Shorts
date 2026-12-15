@@ -1,0 +1,54 @@
+# Linchpin — brand brief (3D explainer channel, owner choice 2026-12-15)
+
+**Name:** Linchpin (display name) · handle: @Linchpin if free, else @LinchpinAnimations / @LinchpinStudio / @TheLinchpin
+**Tagline:** The small thing behind the big story.
+**Idea behind it:** every video finds the one small part everything depended on. A linchpin is that part: the small pin
+that keeps a whole wheel on its axle.
+
+## Colours (use everywhere: banner, profile picture, title cards, thumbnails)
+| Role | Hex | Use |
+|---|---|---|
+| Charcoal (background) | `#16181C` | all backgrounds |
+| Charcoal light (depth) | `#23272E` | soft gradient / vignette centre |
+| Safety orange (accent) | `#FF6A13` | the glowing line, the pin, one key word |
+| Off-white (text) | `#F2F0EB` | name and tagline |
+| Mid grey (small text) | `#8A8F98` | tagline if it needs to step back |
+One accent only. No second bright colour.
+
+## Fonts
+- Name: a heavy geometric sans in capitals with wide letter-spacing (Montserrat ExtraBold, already used for captions;
+  free alternatives: Inter Black, Archivo Black). Letter-spacing about +8 %.
+- Tagline: the same family, Medium weight, sentence case.
+
+## Banner — "One Line Through Everything"
+- **File:** 2560 × 1440 px, PNG or JPG, under 6 MB.
+- **Safe area (shows on every device):** the centre 1546 × 423 px. Name, line and tagline must fit inside it.
+  Everything outside it is background only (TVs show it; phones crop it).
+- **Background:** flat charcoal `#16181C` with a very soft lighter centre (`#23272E`, radial, barely visible) and a
+  faint fine grain so it doesn't look flat-digital. No pictures, no collage.
+- **The line:** one thin orange line (about 3–4 px, soft glow about 12 px at 40 % opacity) running the FULL width at the
+  vertical centre, slightly jagged like a hairline crack (small irregular zig-zags, never a smooth wave).
+- **The name:** "LINCHPIN" centred on the line, off-white, about 150–170 px tall. The line runs into the left of the word,
+  stops at the "L", continues from the gap between "LINCH" and "PIN" (a small orange pin shape sits in that gap, as if
+  it holds the word together), and leaves from the right of the "N".
+- **Tagline:** "The small thing behind the big story." centred under the name, about 44–50 px, mid grey or off-white at
+  70 %, about 60 px below the name.
+- **Optional (keep it small):** upload days on the right inside the safe area, e.g. "New Shorts · Tue · Thu · Sat", 32 px grey.
+
+## Profile picture — "The Pin"
+- **File:** 800 × 800 px PNG; YouTube crops it to a circle, so keep everything inside the central ~640 px circle.
+- **Background:** charcoal `#16181C`, flat (a very slight lighter centre is fine).
+- **The mark:** one linchpin in safety orange `#FF6A13`, on a ~35° diagonal, filling about 60 % of the circle:
+  a straight round shaft with a slightly tapered tip, and at the top end the ring that loops back down along the shaft
+  (the classic linchpin shape). Simple flat shapes with one soft highlight edge; no outline, no text, no gradient mush.
+- **Test:** shrink it to 40 × 40 px. If the pin still reads as one clear shape, it's done.
+
+## Checks before uploading
+1. Phone: open the channel page on your phone. Is the name fully visible and readable on the banner?
+2. Profile picture at comment size: does it read as one clean orange shape?
+3. Same orange and charcoal in both.
+4. Spelling: LINCHPIN (one word, no hyphen).
+
+## Where to build it
+Canva (free) or Figma (free): set the canvas size above, add the safe-area guide (YouTube's banner template shows it),
+draw the line with the pen tool, and type the name. Or hand this brief to a designer as-is.
