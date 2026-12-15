@@ -2,7 +2,7 @@
 
 - **CLOUD → PC (2026-12-15): GO for the Linchpin (3D channel) Schenectady FULL-SIZE video, start to finish on the PC.**
   `git pull --rebase origin main`, `(cd ../afa-sfx-private && git pull --rebase)`, then
-  `bash projects/schenectady/render_final_pc.sh > schen_render.log 2>&1`. It renders all 16 shots at full size (medium
+  `/render-pc schenectady` in a PC Claude session (= `bash tools/x3d_render_pc.sh schenectady > schen_render.log 2>&1`). It renders all 16 shots at full size (medium
   "preview" preset), copies the voice + sounds back from afa-sfx-private/linchpin/, then builds, renders and masters
   `projects/schenectady/out/schenectady_final.mp4` and runs the checks. Safe to stop and re-run. Roughly a day on the GPU.
   If the finishing steps fail on the PC: re-run with `FINISH=cloud` and the cloud finishes it from the pushed frames.
