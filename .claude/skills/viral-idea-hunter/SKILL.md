@@ -15,6 +15,7 @@ MADE, this skill decides WHICH ideas.
 | The memory (every idea ever pitched + statuses + the cliché list) | `tools/idea_hunter/idea_history.json` |
 | Helper (dedupe, score, rotation, logging) | `python3 tools/idea_hunter/hunter.py check|score|next|add|set|list|show|rounds` |
 | Where to dig (fresh vs used-up wells, how to verify when a site is blocked) | `references/RESEARCH_WELLS.md` |
+| The 20 series directions + rotation rule (owner 2026-12-15) | `references/SERIES.md` |
 | The rubric with anchors | `references/RUBRIC.md` |
 | The 5 architectures + 4 layout modes + pacing mandate | `references/ARCHITECTURES_LAYOUTS.md` |
 | The production-prompt template (Step D) | `references/PRODUCTION_PROMPT.md` |
