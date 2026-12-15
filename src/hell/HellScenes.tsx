@@ -175,13 +175,13 @@ const eastHorizon = (cam: THREE.PerspectiveCamera) => project(cam, [0, olivesH(0
    fire's LIGHT goes out while it keeps burning — the impossible image the video answers ================= */
 const HOOK_AIM: V3 = [JH[0] + 0.32, JH[1], JH[2]];   // Jesus left of centre, the fire on the right
 export const S1Picture: React.FC<{t: number}> = ({t}) => {
-  const fire = 0.35 + 0.65 * ramp(t, T.fire1 - 0.45, 0.5);
+  const fire = 0.3 + 0.7 * ramp(t, 0.82, 0.35);
   const dark = 0.25 + 0.75 * ramp(t, T.dark1 - 0.1, 0.55);
   const light = 1 - 0.85 * ramp(t, T.dark1 + 0.05, 0.6);
   return (
     <View t={t} preset={DUSK} seed="h1" grade="trial" set={<OlivesSet t={t} clearEast />} particles={null}
       keys={[fr(0, HOOK_AIM, 3.3, 860, -14, -14, 32), fr(2.4, HOOK_AIM, 3.0, 850, -12, -13, 32)]}
-      punch={1 + 0.05 * ramp(t, T.fire1 - 0.2, 0.3)}
+      punch={1 + 0.07 * ramp(t, 0.85, 0.25)}
       under={(cam) => <EastSky t={t} fire={fire} dark={dark} light={light} horizon={eastHorizon(cam)} />}
       people={[jesus({pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, acting: [[-1, 'conviction', 0.55]]})]}
       fg3d={SEAT_FRONT} />
@@ -215,14 +215,15 @@ const Desk: React.FC<{t: number; warm?: number}> = ({t, warm = 0.5}) => (
   </g>
 );
 const PageWithLines: React.FC<{t: number; hl: Record<number, [number, string]>; y: number; s: number}> = ({t, hl, y, s}) => (
-  <g transform={`translate(540 ${y}) scale(${s}) translate(-540 0)`}>
+  <g clipPath="url(#pagewin)"><defs><clipPath id="pagewin"><rect x={0} y={230} width={1080} height={1250} /></clipPath></defs>
+  <g transform={`translate(540 ${y}) scale(${Math.min(s, 0.92)}) translate(-540 0)`}>
     <CodexPage x={540} y={0} w={900} h={1500} t={t} refText="ΚΑΤΑ ΜΑΘΘΑΙΟΝ · 25" rot={-1.2}
       lines={MATT.map((l, i) => (hl[i] ? {...l, hl: hl[i][0], col: hl[i][1]} : l))} />
-  </g>
+  </g></g>
 );
 export const S2: React.FC<ShotProps> = ({t}) => {
   const slide = smooth((t - (T.eleven - 0.1)) / 1.0);   // the camera travels down the page, eleven verses
-  const y = lerp(1120, 520, slide);
+  const y = lerp(1000, 520, slide);
   const kDark = ramp(t, T.matthew + 0.1, 0.4), kFire = ramp(t, T.apart - 0.3, 0.4);
   const n = Math.round(lerp(30, 41, slide));
   return (
@@ -232,8 +233,8 @@ export const S2: React.FC<ShotProps> = ({t}) => {
         <PageWithLines t={t} y={y} s={1.18} hl={{[LINE_DARK]: [kDark, '#7A8AA8'], [LINE_FIRE]: [kFire, '#FF8A3A']}} />
         <Callout x={540} y={330} text="MATTHEW 25" k={ramp(t, T.matthew, 0.2)} size={58} col="#FFFFFF" />
         <Callout x={540} y={470} text={`+${n - 30} VERSES`} k={ramp(t, T.eleven - 0.1, 0.2)} size={50} />
-        <Callout x={540} y={1060} text="OUTER DARKNESS" sub="25:30" col="#B8C8E8" k={kDark * (1 - ramp(t, T.eleven + 0.2, 0.3))} size={70} />
-        <Callout x={540} y={1060} text="ETERNAL FIRE" sub="25:41" col="#FF9A4A" k={kFire} size={78} />
+        <Callout x={540} y={1000} text="OUTER DARKNESS" sub="25:30" col="#B8C8E8" k={kDark * (1 - ramp(t, T.eleven + 0.2, 0.3))} size={70} />
+        <Callout x={540} y={1000} text="ETERNAL FIRE" sub="25:41" col="#FF9A4A" k={kFire} size={78} />
       </Over>
     </Wrap>
   );
@@ -319,7 +320,7 @@ export const S7: React.FC<ShotProps> = ({t}) => (
     <Over>
       <Desk t={t} warm={0.3} />
       <rect width={1080} height={1920} fill="#000" opacity={0.45} />
-      <g transform={`translate(540 700) scale(${1 + 0.03 * (t - 15)}) translate(-540 -700)`}><WordCard t={t} at={14.95} /></g>
+      <g transform={`translate(540 430) scale(${1.12 + 0.04 * (t - 15)}) translate(-540 -560)`}><WordCard t={t} at={14.95} /></g>
     </Over>
   </Wrap>
 );
@@ -405,7 +406,7 @@ export const S10: React.FC<ShotProps> = ({t}) => {
 const BP: V3 = BAS.basil, BH: V3 = [BP[0], BP[1] + 1.5, BP[2]];
 export const S11: React.FC<ShotProps> = ({t}) => (
   <View t={t} preset={CHURCH4} seed="h11" grade="covenant" set={<Basilica />} bounce="#B89C78"
-    keys={[fr(24.32, BH, 3.4, 780, -8, -12, 34), fr(28.8, BH, 2.6, 770, -6, -10, 34)]}
+    keys={t < T.basil - 0.05 ? [fr(24.32, BH, 3.4, 780, -8, -12, 34), fr(T.basil, BH, 3.0, 775, -6, -11, 34)] : [fr(T.basil - 0.05, BH, 2.0, 760, 18, -6, 32), fr(28.8, BH, 1.8, 755, 16, -6, 32)]}
     under={() => <rect width={1080} height={1920} fill="#6A5640" />}
     people={[
       {id: 'basil', look: BASIL, pos: BP, seed: 91, holy: true, acting: [[-1, 'conviction', 0.55]], pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, turn: 0.08, aim: [0.05, 0.02], noShadow: false},
@@ -461,7 +462,7 @@ export const S13: React.FC<ShotProps> = ({t}) => {
   const darkHalf = ramp(t, T.burning - 0.3, 0.6);
   const pan = smooth((t - (T.burning - 0.5)) / 0.9);            // truck from the light side to the dark side
   const camX = lerp(170, -170, pan);
-  const savedK = ramp(t, T.lightS - 0.2, 0.4), lostK = ramp(t, T.noLight - 0.4, 0.5);
+  const savedK = ramp(t, T.lightS - 0.45, 0.8), lostK = ramp(t, T.noLight - 0.4, 0.5);
   return (
     <Wrap t={t} seed="h13" grade="trial" particles={null}>
       <Over>
@@ -495,8 +496,8 @@ export const S13: React.FC<ShotProps> = ({t}) => {
    the fire still burns beyond the ridge, it lights nothing, the night stands beside it ================= */
 export const S15: React.FC<ShotProps> = ({t}) => (
   <View t={t} preset={DUSK} seed="h15" grade="trial" set={<OlivesSet t={t} clearEast />} particles={null}
-    keys={[fr(37.5, JH, 4.4, 980, 26, 16, 32), fr(39.4, JH, 4.0, 960, 22, 15, 32)]}
-    under={(cam) => <EastSky t={t} fire={1} dark={1} light={0.12} horizon={eastHorizon(cam)} />}
+    keys={[fr(37.5, [JH[0] - 0.3, JH[1], JH[2]], 3.6, 1000, 24, -12, 32), fr(39.4, [JH[0] - 0.3, JH[1], JH[2]], 3.3, 990, 20, -11, 32)]}
+    under={(cam) => <EastSky t={t} fire={1} dark={1} light={0.32} horizon={eastHorizon(cam)} />}
     people={[jesus({acting: [[-1, 'conviction', 0.45]], turn: 0.25, aim: [0.3, -0.05], pose: 'idle', handShape: {l: 'relaxed', r: 'relaxed'}}), ...listeners([0, 0], true)]}
     fg3d={SEAT_FRONT}
 />
@@ -509,7 +510,7 @@ export const S16: React.FC<ShotProps> = ({t}) => {
     <Wrap t={t} seed="h16" grade="trial" particles={null}>
       <Over>
         <Desk t={t} />
-        <PageWithLines t={t} y={lerp(420, 360, clamp((t - 39.3) / 1.9))} s={1.3} hl={{[LINE_FIRE]: [1, '#FF8A3A'], [LINE_PREP41]: [k, '#FFD24A']}} />
+        <PageWithLines t={t} y={lerp(440, 380, clamp((t - 39.3) / 1.9))} s={0.92} hl={{[LINE_FIRE]: [1, '#FF8A3A'], [LINE_PREP41]: [k, '#FFD24A']}} />
         <Callout x={540} y={340} text="PREPARED FOR WHO?" k={ramp(t, T.prepared1, 0.25)} size={64} col="#FFE08A" />
       </Over>
     </Wrap>
@@ -537,7 +538,7 @@ export const S18: React.FC<ShotProps> = ({t}) => (
     <Over>
       <rect width={1080} height={1920} fill="#120C08" />
       <ellipse cx={540} cy={960} rx={700} ry={600} fill="#FFC860" opacity={0.18 * ramp(t, T.kingdom, 0.4)} style={{filter: 'blur(50px)'}} />
-      <g transform={`translate(540 760) scale(${1 + 0.02 * (t - 43)}) translate(-540 -760)`}><Prepared t={t} at41={42.9} at34={T.kingdom} /></g>
+      <g transform={`translate(540 760) scale(${1.04 + 0.06 * (t - 43)}) translate(-540 -760)`}><Prepared t={t} at41={42.9} at34={T.kingdom} /></g>
     </Over>
   </Wrap>
 );
