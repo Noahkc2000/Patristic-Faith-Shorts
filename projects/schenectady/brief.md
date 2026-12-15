@@ -1,3 +1,5 @@
+Nickname: "the boat video" / "the ship video" (owner).
+
 # The Ship That Snapped While Parked — production brief (idea #1, Round 1)
 
 ZACK-STYLE-3D PRODUCTION PROMPT — schenectady (idea #1 in tools/idea_hunter/idea_history.json)

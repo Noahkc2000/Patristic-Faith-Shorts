@@ -45,7 +45,9 @@ stick = bool(re.search(r'stick ?man|told by noah|doodle folk', p))  # Stickman P
 _X3D_PROJECTS = [os.path.basename(d).lower() for d in glob.glob(os.path.join(os.path.dirname(__file__), '..', '..', 'projects', '*'))
                  if os.path.isdir(d) and not os.path.basename(d).startswith('_')]
 x3d = bool(re.search(r'\b3-?d\b[^.?!\n]{0,25}\bchannel|explainer channel|third channel|\blinch ?pin\b|\blp logo\b|\bx3d\b|zack(-| )?(d|style)|zack d\.? films|viral[- ]idea[- ]hunter|idea hunter|blender_engine|remotion_studio|projects/[a-z0-9_-]+|\bcutaway', p)
-           or any(re.search(r'\b' + re.escape(n) + r'\b', p) for n in _X3D_PROJECTS))
+           or any(re.search(r'\b' + re.escape(n) + r'\b', p) for n in _X3D_PROJECTS)
+           # nicknames the owner uses for Linchpin videos
+           or re.search(r'\b(boat|ship|tanker) video\b', p) is not None)
 # remember the channel for the rest of the chat: a follow-up message that names no channel stays on the last one
 _STATE = os.path.join(os.path.dirname(__file__), '.channel_state.json')
 _explicit_other = bool(re.search(r'stick ?man|told by noah|doodle folk|jobs? channel|fable channel|odd jobs|christian (channel|video)|apostolic|patristic', p)
@@ -132,6 +134,8 @@ lines = [f'SKILL ROUTER (docs/VIDEO_PIPELINE.md) — channel: {ch}. Load these B
 names = {'idea': 'idea/script', 'voice': 'voice/timings', 'build': 'build/fix', 'qa': 'render/QA/deliver', 'thumb': 'thumbnail', 'ref': 'video reference'}
 for s in dict.fromkeys(stages):
     lines.append(f'• {names[s]}: {M[s]}')
+if x3d and re.search(r'full[- ]?(size|render|quality|version|animation)|re-?render|render (it|the|my)|on (my|this|the) pc', p):
+    lines.append('PC FULL-SIZE FINAL: run the /render-pc command (.claude/commands/render-pc.md → tools/x3d_render_pc.sh <video>); "boat/ship video" = schenectady. In the cloud it cannot use the PC: say so and point to /render-pc.')
 if ambiguous_new:
     lines.append('NOTE: "new channel" can mean the JOBS channel (2026-12-12) or the 3D EXPLAINER channel (2026-12-14, skill zack-style-3d) — decide from the conversation.')
 lines.append('Only what the moment needs — but never skip a row that applies. Fix rule-following mistakes without asking the owner.')
