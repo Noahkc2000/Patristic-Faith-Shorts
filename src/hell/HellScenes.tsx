@@ -407,7 +407,7 @@ export const S7b: React.FC<ShotProps> = ({t, T: T3}) => {
   const bar = (y: number, k: number, col: string, glow: string, label: string, at: number, labCol: string) => (
     <g>
       <text x={X0} y={y - 52} fontFamily={FONT} fontWeight={900} fontSize={50} fill={labCol} stroke={INK} strokeWidth={10} paintOrder="stroke" strokeLinejoin="round"
-        opacity={ramp(t, at - 0.3, 0.2)}>{label}</text>
+        opacity={0.65 * ramp(t, T3.whatever - 0.05, 0.25) + 0.35 * ramp(t, at - 0.3, 0.2)}>{label}</text>
       <rect x={X0} y={y - 20} width={X1 - X0} height={40} rx={20} fill="#000" opacity={0.35} />
       <g mask="url(#h7bfade)">
         <rect x={X0} y={y - 20} width={(X1 - X0) * k} height={40} rx={20} fill={col} />

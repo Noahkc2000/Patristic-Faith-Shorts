@@ -1,4 +1,4 @@
-# YouTube text — "Is hell everlasting fire?" (hell_v1, 2026-12-15)
+# YouTube text — "Is hell everlasting fire?" (hell_v1 → v3.1, 2026-12-15)
 
 ## Title
 **Is Hell Fire or Darkness? Jesus Said Both**
@@ -8,8 +8,8 @@ Search backups: "Is Hell Eternal Fire?" · "Hell: Fire AND Darkness?" — keep "
 Jesus on the Mount of Olives at dusk, eyes on you; behind Him a wall of fire on one side and black night on the other ·
 "FIRE. / OR DARKNESS?"
 
-## Description (short, owner rule 2026-12-05)
-In one chapter Jesus calls hell both "outer darkness" and "eternal fire". Fire gives light, so how can both be true? An early Christian bishop's answer, and who that fire was really prepared for.
+## Description (short, owner rule 2026-12-05) — v3.1
+Jesus called hell "eternal fire" and "outer darkness" in the same chapter. But fire gives light, so which is it? And does it last forever? Scripture and a 4th-century bishop answer, plus who that fire was really prepared for.
 Sources: Matthew 25:30, 34, 41, 46 · Daniel 7:9–10 · Hebrews 12:29 · Psalm 29:7 · Basil of Caesarea, Homily on Psalm 28 (29).
 #Shorts #Bible #Jesus
 
