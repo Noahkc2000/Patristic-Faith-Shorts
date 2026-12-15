@@ -7,7 +7,7 @@ import bpy
 import kit_ship as K
 from blender_engine.camera_and_motion import CamRig
 
-SHOT = dict(frames=50, fps=30, bloom=True, bloom_args=dict(threshold=1.3, strength=0.35, size=0.5))
+SHOT = dict(frames=50, stretch=1.12, fps=30, bloom=True, bloom_args=dict(threshold=1.3, strength=0.35, size=0.5))
 
 
 def build(ctx):

@@ -62,8 +62,8 @@
    "callouts": [
     {
      "point": "BRIDGE",
-     "text": "SEA TRIALS ✓",
-     "at": 1.4,
+     "text": "TEST RUN DONE ✓",
+     "at": 1.51,
      "dur": 1.4,
      "side": "right"
     }
@@ -128,7 +128,7 @@
     {
      "point": "HINGE",
      "text": "BOTTOM HELD",
-     "at": 0.35,
+     "at": 0.37,
      "dur": 1.6,
      "side": "right"
     }
@@ -136,7 +136,7 @@
    "sfx": [
     {
      "kit": "sch_hull_creak",
-     "at": 0.3,
+     "at": 0.31,
      "db": -14
     }
    ]
@@ -154,9 +154,17 @@
     {
      "point": "BAR",
      "text": "CONSTANCE TIPPER",
-     "at": 0.5,
-     "dur": 2.0,
+     "at": 0.54,
+     "dur": 1.5,
      "side": "right"
+    },
+    {
+     "point": "NOTCH",
+     "text": "ANSWER: THE STEEL",
+     "at": 2.15,
+     "dur": 1.0,
+     "side": "right",
+     "color": "#FFE600"
     }
    ]
   },
@@ -313,6 +321,19 @@
      "at": 0.0,
      "db": -17
     }
+   ],
+   "callouts": [
+    {
+     "xy": [
+      0.35,
+      0.62
+     ],
+     "text": "BRITTLE NOW",
+     "at": 0.85,
+     "dur": 0.9,
+     "side": "right",
+     "color": "#52E8FF"
+    }
    ]
   },
   {
@@ -355,8 +376,16 @@
    "callouts": [
     {
      "point": "EDGE",
+     "text": "CRACK",
+     "at": 0.8,
+     "dur": 1.4,
+     "side": "left",
+     "color": "#FF4D4D"
+    },
+    {
+     "point": "EDGE",
      "text": "STOPPED",
-     "at": 2.42,
+     "at": 2.61,
      "dur": 1.4,
      "side": "left",
      "color": "#52E8FF"
@@ -366,9 +395,9 @@
       0.75,
       0.5
      ],
-     "text": "NO EDGE",
-     "at": 3.75,
-     "dur": 0.8,
+     "text": "NO EDGE TO STOP IT",
+     "at": 4.02,
+     "dur": 0.95,
      "side": "left",
      "color": "#FF4D4D"
     }
@@ -376,12 +405,12 @@
    "sfx": [
     {
      "kit": "sch_crack_zip",
-     "at": 0.65,
+     "at": 0.7,
      "db": -21
     },
     {
      "kit": "sch_rivet_stop",
-     "at": 1.95,
+     "at": 2.11,
      "db": -13
     }
    ]
@@ -419,22 +448,22 @@
   },
   {
    "kit": "sch_harbor",
-   "at": 10.0,
+   "at": 10.32,
    "db": -28
   },
   {
    "kit": "sch_harbor",
-   "at": 28.86,
+   "at": 29.13,
    "db": -28
   },
   {
    "kit": "sch_harbor",
-   "at": 38.76,
+   "at": 39.66,
    "db": -28
   },
   {
    "kit": "riser",
-   "end": 27.28,
+   "end": 27.4,
    "db": -17
   }
  ]

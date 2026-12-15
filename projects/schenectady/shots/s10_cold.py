@@ -8,7 +8,7 @@ import kit_lab as K
 from blender_engine import cutaway
 from blender_engine.camera_and_motion import CamRig, animate
 
-SHOT = dict(frames=97, fps=30, motion_blur=True, bloom=True, bloom_args=dict(threshold=1.3, strength=0.4, size=0.5))
+SHOT = dict(frames=97, stretch=1.04, fps=30, motion_blur=True, bloom=True, bloom_args=dict(threshold=1.3, strength=0.4, size=0.5))
 SNAP = 55
 
 

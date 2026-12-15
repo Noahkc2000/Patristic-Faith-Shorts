@@ -87,12 +87,40 @@ def main(argv):
         core.save_blend(out / "shot.blend")
 
     sc = bpy.context.scene
+    # opt-in time stretch (2026-12-15): SHOT = dict(frames=N, stretch=1.08) keeps every key the shot's build() set in
+    # its own frame numbers but renders round(N*1.08) frames over the same motion (Blender time remap), so a voice
+    # line that was slowed down gets more real frames instead of duplicated ones. Events + HUD tracks are rescaled.
+    n_out = cfg["frames"]
+    st = float(cfg.get("stretch", 1.0) or 1.0)
+    if abs(st - 1.0) > 1e-4:
+        n_out = max(1, round(cfg["frames"] * st))
+        sc.render.frame_map_old = cfg["frames"]
+        sc.render.frame_map_new = n_out
+        sc.frame_end = n_out
+        k = n_out / cfg["frames"]
+        if isinstance(meta.get("events"), dict):
+            meta["events"] = {n: max(1, round(f * k)) for n, f in meta["events"].items()}
+        if meta.get("hud"):
+            hp = out / meta["hud"]
+            if hp.exists():
+                h = json.loads(hp.read_text())
+                for name, arr in h.get("points", {}).items():
+                    res = []
+                    for i in range(n_out):
+                        x = max(0.0, (i + 1) / k - 1)   # new frame i+1 shows old frame (i+1)/k
+                        j = min(int(x), len(arr) - 1); j2 = min(j + 1, len(arr) - 1); u = x - j
+                        a0, a1 = arr[j], arr[j2]
+                        res.append([round(a0[0] + (a1[0] - a0[0]) * u, 5), round(a0[1] + (a1[1] - a0[1]) * u, 5),
+                                    a0[2] if u < 0.5 else a1[2]])
+                    h["points"][name] = res
+                hp.write_text(json.dumps(h))
+        core.log(f"time stretch ×{st}: {cfg['frames']} → {n_out} frames")
     if a.still:
         sc.frame_set(a.still)
         core.render_still(out / f"still_{a.still:04d}.png")
         return
 
-    f0, f1 = parse_range(a.frames, cfg["frames"])
+    f0, f1 = parse_range(a.frames, n_out)
     todo = [f for f in range(f0, f1 + 1) if (f - f0) % a.split == a.part - 1]
     if not a.force:
         todo = [f for f in todo if not (out / f"f_{f:04d}.png").exists()]
@@ -106,7 +134,7 @@ def main(argv):
         core.log(f"frame {f} ({i + 1}/{len(todo)}) — {el / (i + 1):.1f}s/frame, ~{el / (i + 1) * (len(todo) - i - 1) / 60:.1f} min left")
 
     manifest = dict(shot=shot_path.stem, preset=a.preset, fps=cfg["fps"], width=int(cfg["res"][0]),
-                    height=int(cfg["res"][1]), frames=cfg["frames"], pattern="f_%04d.png", **meta)
+                    height=int(cfg["res"][1]), frames=n_out, pattern="f_%04d.png", **meta)
     (out / "shot.json").write_text(json.dumps(manifest, indent=2))
     core.log(f"done: {out}")
 

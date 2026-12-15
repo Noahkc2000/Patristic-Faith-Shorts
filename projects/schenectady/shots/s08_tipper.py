@@ -8,7 +8,7 @@ import kit_lab as K
 from blender_engine import cutaway
 from blender_engine.camera_and_motion import CamRig
 
-SHOT = dict(frames=85, fps=30, bloom=True, bloom_args=dict(threshold=1.4, strength=0.25, size=0.5))
+SHOT = dict(frames=85, stretch=1.08, fps=30, bloom=True, bloom_args=dict(threshold=1.4, strength=0.25, size=0.5))
 
 
 def build(ctx):
