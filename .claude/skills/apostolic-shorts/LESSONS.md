@@ -914,3 +914,25 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - Every line now gets a picture from the ladder in shot-design `references/VISUAL_STORYTELLING.md` (literal → evidence → example → comparison → time made visible → metaphor → symbol), with at least 4 rungs per video and the one-second test on every metaphor. The frame is filled only with what belongs to that place and hour; the quiet zones are planned.
 - Every person on screen gets a casting card in the script's shot table, including the people named only by a vague word ("another of the disciples", "a scribe", "the crowd", mourners). Protocol + vague-term table: object-truth `references/CASTING_PROTOCOL.md`; funeral/mourning dress: src/lore/01 §3.7.
 - Hard sayings: argue from what EVERY reading shares (here the word "first"), say the debated reading with "may / can mean", and put the other readings on screen as ONE VIEW / ANOTHER VIEW and in the pinned comment.
+
+## Hell v1 → v2 (owner 2026-12-15: "very good first render" + a shot-by-shot list)
+- SCRIPTURE ON SCREEN IS IN ENGLISH AND FOLLOWS THE VOICE: when the narration quotes or cites a verse, show the real English page
+  (ESV wording, verse numbers) and light the spoken words as they are said (`ScripturePage` / `PapyrusEN` in src/hell/HellProps.tsx).
+  Never Greek/Latin letters as decoration. A "gap" between two verses is SHOWN: the camera pulls back over the page and a bracket
+  counts the verses between them (+11 VERSES).
+- A BACKGROUND MUST BE A FINISHED, RECOGNISABLE PLACE: if a shot implies a building, build it fully (the Temple Mount from the Mount
+  of Olives — sanctuary, porticoes, Antonia, east wall with drafted ashlars; Caesarea in Cappadocia under snowy Mt Argaeus; the
+  basilica apse with its gold cross). A half-built shape reads as "not done". Saints are placed where they lived (src/hell/HellCity.tsx).
+- VISIONS CARRY ONLY WHAT THE TEXT NAMES: Daniel 7 = a throne of flames + wheels of burning fire + a river flowing out. Our "wheels"
+  read as a carriage, so they were cut; the river became the star (winding perspective course, scorched basalt banks, crust rafts
+  with glowing cracks, flow speeding toward the viewer). Anything that reads as a different object is removed.
+- FIRE OVER THE VIGNETTE: yellow fire drawn under FocusVignette's black reads olive/green. Draw fire in an `<Over>` AFTER the Wrap.
+  "God is a consuming fire" = flames rising along the whole bottom edge + a slight orange tint + tiny embers, with text still readable.
+- LIGHT SPLITS ARE SHOWN ON FACES, NOT BY TURNING SOMEONE AWAY: both people face the flame; the one on the dark side has his face
+  in shadow (dim, desaturated, a shadow over the face), the one on the lit side is lit. Keep figures small enough that the flame sits
+  in clear space between them, and the flame's big glow off so it doesn't veil both faces.
+- FIRE AND DARKNESS ARE ONE PLACE (Matt 8:12 + 25:41): draw the black night across the whole sky FIRST, then the dull flames burning
+  inside it edge to edge, with dark smoke rolling over them — never fire on one side and dark on the other (`EastSky together`).
+- GROUND UNDER FIRE IS EARTH: a scorched basalt plain in perspective with jagged glowing fissures (brightest near the fire), rim-lit
+  rocks and a ragged lip in front of the flame feet (`ScorchedGround`; `FireWall noFloor`). Spooky without gore: long shadows of
+  the shapes toward the viewer, smoke curling, falling ash, edges that breathe darker (`SpookAir`).

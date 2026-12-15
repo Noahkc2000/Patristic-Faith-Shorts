@@ -18,11 +18,12 @@ import {CHRIST as CHRIST_BASE, BASIL as BASIL_BASE, LAYMAN_4C, WOMAN_4C} from '.
 import {PETER_GOSPEL, FISHERMAN} from '../lore/loreCast';
 import {JOHN_APOSTLE} from '../god/GodProps';
 import {TempleFar} from '../figtree/FigProps';
+import {TempleMountView, CaesareaView, BasilicaInside, Ambo} from './HellCity';
 import {HerodianLamp, LampGlow} from '../props/Period1st';
 import {Label, Over, Stamp, Wrap, clamp, fr, lerp, punchAt, ramp, smooth} from '../joseph/JosephScenes';
 import {Basilica, BAS, DAN, DanielRoom, OL, OlivesSet, olivesH} from './HellSets';
 import {Boulder} from '../trinity/TrinityNature';
-import {Callout, CodexPage, FireWall, Hourglass, INK, FONT, Line, OneFlame, Papyrus, Prepared, SERIF, Shadows, ThroneVision, WordCard, mixC} from './HellProps';
+import {Callout, FireWall, Hourglass, INK, FONT, OneFlame, PapyrusEN, BottomFire, ScorchedGround, SpookAir, Prepared, SERIF, Shadows, ThroneVision, WordCard, mixC, layoutPage, ScripturePage, PageVerse, MarkStyle} from './HellProps';
 import {ShotProps, T, jesusLip} from './hellTimes';
 
 const R = (l: Look): Look => ({...l, hairReal: true} as Look);   // real hair on everyone (never box hair)
@@ -119,7 +120,24 @@ export const View: React.FC<ViewOpts> = (o) => {
 /* the EASTERN sky behind Jesus at dusk (we face east when we face Him): deep blue-violet, a last warm band low down;
    `fire` raises a wall of flame beyond the ridge (viewer-right), `dark` floods black from the left, `light` = how much that
    fire still shines (1 → 0 = Basil's "darksome" fire: it keeps burning but lights nothing) */
-const EastSky: React.FC<{t: number; fire?: number; dark?: number; light?: number; horizon?: number}> = ({t, fire = 0, dark = 0, light = 1, horizon = 1000}) => (
+const EastSky: React.FC<{t: number; fire?: number; dark?: number; light?: number; horizon?: number; together?: boolean}> = ({t, fire = 0, dark = 0, light = 1, horizon = 1000, together = false}) => together ? (
+  /* owner v2 (0:39): "the fire and darkness are meant to be together" — ONE black night across the whole sky, and the fire burning
+     IN it from edge to edge: dull red tongues that light nothing (Basil's darksome fire; Matthew 8:12 + 25:41 in one picture) */
+  <g>
+    <rect width={1080} height={1920} fill="#040203" />
+    <ellipse cx={540} cy={horizon - 40} rx={760} ry={260} fill="#3A0A04" opacity={0.55} style={{filter: 'blur(60px)'}} />
+    <FireWall t={t} x0={-120} x1={1200} base={horizon + 40} height={440} light={light} seed={7} n={26} />
+    <FireWall t={t + 0.7} x0={-60} x1={1140} base={horizon + 60} height={300} light={light * 0.7} seed={19} n={20} />
+    {/* black smoke rolling over the flames: the dark is IN the fire, not beside it */}
+    {Array.from({length: 9}).map((_, i) => {
+      const x = ((i * 137 + t * (18 + (i % 3) * 7)) % 1300) - 110;
+      const y = horizon - 300 - (i % 4) * 110 + Math.sin(t * 0.8 + i) * 14;
+      return <ellipse key={i} cx={x} cy={y} rx={200 + (i % 3) * 60} ry={90 + (i % 2) * 30} fill={i % 2 ? "#2A0E07" : "#160604"} opacity={0.8} style={{filter: 'blur(26px)'}} />;
+    })}
+    <defs><linearGradient id="etop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#020101" stopOpacity={0.9} /><stop offset="0.55" stopColor="#020101" stopOpacity={0.6} /><stop offset="1" stopColor="#020101" stopOpacity={0} /></linearGradient></defs>
+    <rect width={1080} height={horizon - 200} fill="url(#etop)" />
+  </g>
+) : (
   <g>
     <defs>
       <linearGradient id="esky" x1="0" y1="0" x2="0" y2="1">
@@ -200,16 +218,26 @@ export const S1b: React.FC<ShotProps> = ({t}) => (
     people={[jesus({pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, acting: [[-1, 'conviction', 0.6]], aim: [0.02, 0.02]})]} />
 );
 
-/* ================= S2 (3.15 → 5.95): the page of Matthew 25 — 25:30 OUTER DARKNESS, then down eleven verses to 25:41 ETERNAL FIRE */
-const MATT: Line[] = [
-  {n: '30', g: 'ΚΑΙ ΤΟΝ ΑΧΡΕΙΟΝ ΔΟΥΛΟΝ ΕΚΒΑΛΕΤΕ'}, {g: 'ΕΙΣ ΤΟ ΣΚΟΤΟΣ ΤΟ ΕΞΩΤΕΡΟΝ'}, {g: 'ΕΚΕΙ ΕΣΤΑΙ Ο ΚΛΑΥΘΜΟΣ ΚΑΙ Ο ΒΡΥΓΜΟΣ'},
-  {n: '31', g: 'ΟΤΑΝ ΔΕ ΕΛΘΗ Ο ΥΙΟΣ ΤΟΥ ΑΝΘΡΩΠΟΥ'}, {g: 'ΕΝ ΤΗ ΔΟΞΗ ΑΥΤΟΥ ΚΑΙ ΠΑΝΤΕΣ ΟΙ ΑΓΓΕΛΟΙ'},
-  {n: '32', g: 'ΚΑΙ ΣΥΝΑΧΘΗΣΟΝΤΑΙ ΕΜΠΡΟΣΘΕΝ ΑΥΤΟΥ'}, {g: 'ΠΑΝΤΑ ΤΑ ΕΘΝΗ'},
-  {n: '34', g: 'ΔΕΥΤΕ ΟΙ ΕΥΛΟΓΗΜΕΝΟΙ ΤΟΥ ΠΑΤΡΟΣ ΜΟΥ'}, {g: 'ΚΛΗΡΟΝΟΜΗΣΑΤΕ ΤΗΝ ΗΤΟΙΜΑΣΜΕΝΗΝ'}, {g: 'ΥΜΙΝ ΒΑΣΙΛΕΙΑΝ'},
-  {g: '· · ·  35–40  · · ·', gap: true},
-  {n: '41', g: 'ΠΟΡΕΥΕΣΘΕ ΑΠ ΕΜΟΥ ΚΑΤΗΡΑΜΕΝΟΙ'}, {g: 'ΕΙΣ ΤΟ ΠΥΡ ΤΟ ΑΙΩΝΙΟΝ'}, {g: 'ΤΟ ΗΤΟΙΜΑΣΜΕΝΟΝ ΤΩ ΔΙΑΒΟΛΩ'}, {g: 'ΚΑΙ ΤΟΙΣ ΑΓΓΕΛΟΙΣ ΑΥΤΟΥ'},
+/* ================= S2 (3.15 → 5.95): the page of Matthew 25 IN ENGLISH (owner v2: "actually show the Matthew verses and illustrate
+   the gap"): 25:30 "the outer darkness" lights up → the camera pulls back over the whole page while a bracket runs down the
+   margin past verses 31–40 counting the verses → 25:41 "the eternal fire" lights up: darkness … +11 verses … fire ================= */
+const MATT_V: PageVerse[] = [
+  {n: '30', size: 50, text: 'And cast the worthless servant into [dark:the outer darkness.] In that place there will be weeping and gnashing of teeth.'},
+  {n: '31', size: 27, text: 'When the Son of Man comes in his glory, and all the angels with him, then he will sit on his glorious throne.'},
+  {n: '32', size: 27, text: 'Before him will be gathered all the nations, and he will separate people one from another as a shepherd separates the sheep from the goats.'},
+  {n: '33', size: 27, text: 'And he will place the sheep on his right, but the goats on the left.'},
+  {n: '34', size: 27, text: 'Then the King will say to those on his right, ‘Come, you who are blessed by my Father, inherit the kingdom [prep34:prepared for you] from the foundation of the world.'},
+  {n: '35', size: 27, text: 'For I was hungry and you gave me food, I was thirsty and you gave me drink, I was a stranger and you welcomed me,'},
+  {n: '36', size: 27, text: 'I was naked and you clothed me, I was sick and you visited me, I was in prison and you came to me.’'},
+  {n: '37', size: 27, text: 'Then the righteous will answer him, saying, ‘Lord, when did we see you hungry and feed you, or thirsty and give you drink?'},
+  {n: '38', size: 27, text: 'And when did we see you a stranger and welcome you, or naked and clothe you?'},
+  {n: '39', size: 27, text: 'And when did we see you sick or in prison and visit you?’'},
+  {n: '40', size: 27, text: 'And the King will answer them, ‘Truly, I say to you, as you did it to one of the least of these my brothers, you did it to me.’'},
+  {n: '41', size: 50, text: 'Then he will say to those on his left, ‘Depart from me, you cursed, into [fire:the eternal fire] [prep41:prepared for] [devil:the devil and his angels.’]'},
 ];
-const LINE_DARK = 1, LINE_FIRE = 12, LINE_PREP41 = 13, LINE_PREP34 = 8;
+const PAGE_W = 900;
+const MATT_L = layoutPage(MATT_V, PAGE_W - 140, 170);
+const PAGE_H = MATT_L.bottom + 40;
 const Desk: React.FC<{t: number; warm?: number}> = ({t, warm = 0.5}) => (
   <g>
     <rect width={1080} height={1920} fill="#2A1C12" />
@@ -217,52 +245,89 @@ const Desk: React.FC<{t: number; warm?: number}> = ({t, warm = 0.5}) => (
     <ellipse cx={540} cy={900} rx={760} ry={900} fill="#FFB060" opacity={0.12 * warm + 0.02 * Math.sin(t * 9)} />
   </g>
 );
-const PageWithLines: React.FC<{t: number; hl: Record<number, [number, string]>; y: number; s: number}> = ({t, hl, y, s}) => (
-  <g clipPath="url(#pagewin)"><defs><clipPath id="pagewin"><rect x={0} y={230} width={1080} height={1250} /></clipPath></defs>
-  <g transform={`translate(540 ${y}) scale(${Math.min(s, 0.92)}) translate(-540 0)`}>
-    <CodexPage x={540} y={0} w={900} h={1500} t={t} refText="ΚΑΤΑ ΜΑΘΘΑΙΟΝ · 25" rot={-1.2}
-      lines={MATT.map((l, i) => (hl[i] ? {...l, hl: hl[i][0], col: hl[i][1]} : l))} />
-  </g></g>
+const MATT_PAGE = (marks: Record<string, MarkStyle>, x: number, top: number, s: number, clipBottom = 1230) => (
+  <ScripturePage lines={MATT_L.lines} marks={marks} title="MATTHEW 25" sub="English Standard Version" x={x} top={top} s={s} w={PAGE_W} h={PAGE_H} rot={-0.6}
+    clipTop={200} clipBottom={clipBottom} fadeBottom={130} />
 );
 export const S2: React.FC<ShotProps> = ({t}) => {
-  const slide = smooth((t - (T.eleven - 0.1)) / 1.0);   // the camera travels down the page, eleven verses
-  const y = lerp(1000, 520, slide);
-  const kDark = ramp(t, T.matthew + 0.1, 0.4), kFire = ramp(t, T.apart - 0.3, 0.4);
-  const n = Math.round(lerp(30, 41, slide));
+  const yD = MATT_L.markY.dark - 16, yF = MATT_L.markY.fire - 16;
+  // A: close on 25:30 → B: pull back to the whole page (the gap) → C: a slow push toward 25:41
+  const sFit = Math.min(0.6, 900 / PAGE_H);
+  const u = smooth((t - (T.eleven - 0.12)) / 0.78), c = smooth((t - 5.1) / 0.85);
+  const sA = 1.0, topA = 720 - yD * sA;
+  const topB = 735 - (PAGE_H * sFit) / 2;
+  let s = lerp(sA, sFit, u), top = lerp(topA, topB, u);
+  const x = lerp(540, 610, u);
+  const sC = sFit * 1.06;   // push in around the fire line
+  const fireScreen = topB + yF * sFit;
+  s = lerp(s, sC, c); top = lerp(top, fireScreen - yF * sC, c);
+  const kDark = ramp(t, T.matthew + 0.05, 0.45), kFire = ramp(t, T.apart - 0.36, 0.4);
+  const draw = ramp(t, T.eleven + 0.05, 0.85);
+  const yA = top + yD * s, yB = top + yF * s;
+  const yCur = lerp(yA, yB, draw);
+  const n = Math.round(lerp(0, 11, draw));
+  const bx = x - (PAGE_W * s) / 2 - 34;
+  const showB = ramp(t, T.eleven - 0.05, 0.25);
   return (
     <Wrap t={t} seed="h2" grade="trial" particles={null}>
+      <Over><Desk t={t} /></Over>
+      {MATT_PAGE({dark: {k: kDark, col: 'rgba(110,130,170,0.55)', ink: '#14203A', bold: true}, fire: {k: kFire, col: 'rgba(255,128,40,0.6)', ink: '#5A1206', bold: true}}, x, top, s)}
       <Over>
-        <Desk t={t} />
-        <PageWithLines t={t} y={y} s={1.18} hl={{[LINE_DARK]: [kDark, '#7A8AA8'], [LINE_FIRE]: [kFire, '#FF8A3A']}} />
-        <Callout x={540} y={330} text="MATTHEW 25" k={ramp(t, T.matthew, 0.2)} size={58} col="#FFFFFF" />
-        <Callout x={540} y={470} text={`+${n - 30} VERSES`} k={ramp(t, T.eleven - 0.1, 0.2)} size={50} />
-        <Callout x={540} y={1000} text="OUTER DARKNESS" sub="25:30" col="#B8C8E8" k={kDark * (1 - ramp(t, T.eleven + 0.2, 0.3))} size={70} />
-        <Callout x={540} y={1000} text="ETERNAL FIRE" sub="25:41" col="#FF9A4A" k={kFire} size={78} />
+        {showB > 0.01 && (
+          <g opacity={showB}>
+            {/* the bracket: from "outer darkness" down the margin past 31–40 to "eternal fire" */}
+            <path d={`M ${bx + 26} ${yA} L ${bx} ${yA} L ${bx} ${yCur}${draw > 0.98 ? ` L ${bx + 26} ${yB}` : ''}`} stroke="#FFD93B" strokeWidth={8} fill="none" strokeLinejoin="round" strokeLinecap="round"
+              style={{filter: 'drop-shadow(0 3px 6px rgba(0,0,0,0.6))'}} />
+            {Array.from({length: 10}).map((_, i) => {
+              const yy = top + (MATT_L.verseY[String(31 + i)] - 10) * s;
+              return yy < yCur ? <line key={i} x1={bx - 12} y1={yy} x2={bx + 12} y2={yy} stroke="#FFD93B" strokeWidth={4} opacity={0.8} /> : null;
+            })}
+            <text x={bx - 26} y={(yA + yCur) / 2 + 26} textAnchor="end" fontFamily={FONT} fontWeight={900} fontSize={86} fill="#FFD93B" stroke={INK} strokeWidth={16} paintOrder="stroke" strokeLinejoin="round">+{n}</text>
+            <text x={bx - 26} y={(yA + yCur) / 2 + 72} textAnchor="end" fontFamily={FONT} fontWeight={800} fontSize={34} fill="#FFFFFF" stroke={INK} strokeWidth={9} paintOrder="stroke" strokeLinejoin="round">VERSES</text>
+          </g>
+        )}
+        <Callout x={Math.max(170, bx - 120)} y={yA + 12} text="DARKNESS" sub="25:30" col="#B8C8E8" k={kDark * showB} size={40} />
+        <Callout x={Math.max(170, bx - 120)} y={yB + 12} text="FIRE" sub="25:41" col="#FF9A4A" k={kFire} size={50} />
       </Over>
     </Wrap>
   );
 };
 
-/* ================= S3 (5.95 → 7.62): "But fire gives light." — the lamp's flame lifts Peter's face out of the dusk ================= */
-const LAMP: V3 = [PP[0] + 0.42, gy(OL.peter) + 0.05, PP[2] + 0.18];
+/* ================= S3 (5.95 → 7.62): "But fire gives light." — v2 (owner: the building behind Peter "doesn't look completely
+   done … or clear on what it actually is"): Peter on the Mount of Olives at sunset with the whole Temple Mount across the Kidron
+   behind him (HellCity.tsx: Herodian east wall, Solomon's Portico, the Royal Stoa, the Antonia, the white-and-gold Sanctuary);
+   a clay lamp on the rock ledge beside him catches and its flame lifts his face out of the dusk ================= */
 export const S3: React.FC<ShotProps> = ({t}) => {
   const lit = ramp(t, T.fire2 - 0.1, 0.5);
+  const push = smooth((t - 5.95) / 1.8);
+  const z = lerp(1.0, 1.06, push);
+  const bgX = lerp(0, -14, push);
+  const LX = 540, LY = 1424;
   return (
-    <View t={t} preset={{...DUSK, keyI: 1.3, keyDir: [-0.2, 0.3, -0.9]}} seed="h3" grade="neutral" set={<OlivesSet t={t} />}
-      keys={[fr(5.95, PH, 2.3, 760, 168, 2, 32), fr(7.7, PH, 2.1, 750, 172, 2, 32)]}
-      under={() => <WestSky t={t} horizon={1020} />}
-      people={[{id: 'peter', look: PETER, pos: PP, seed: 71, clipUp: 0.66, flip: true, acting: [[-1, 'curious', 0.6]], turn: 0.25, aim: [0.3, 0.05],
-        light: {color: mixC('#6A6A9A', '#FFB060', lit), angle: 320, strength: 0.4 + 0.6 * lit}}]}
-      overlay={(cam) => {
-        const p = project(cam, LAMP), q = project(cam, [LAMP[0], LAMP[1] + 0.1, LAMP[2]]);
-        const s = Math.max(0.6, (p.y - q.y) / 22);
-        return <g>
-          <g style={{mixBlendMode: 'screen'}}><ellipse cx={p.x - 120} cy={p.y - 300} rx={520} ry={620} fill="#FFB060" opacity={0.28 * lit} style={{filter: 'blur(60px)'}} /></g>
-          <HerodianLamp x={p.x} y={p.y} s={s} t={t} lit dir={-1} seed={3} />
-          <LampGlow x={p.x - 20 * s} y={p.y - 30 * s} r={160 * s} t={t} o={0.25 + 0.3 * lit} />
-          <Label x={540} y={330} text="FIRE GIVES LIGHT" size={64} color="#FFE08A" t={t} at={T.light1 - 0.2} />
-        </g>;
-      }} />
+    <Wrap t={t} seed="h3" grade="neutral" particles={null}>
+      <Over>
+        <g transform={`translate(420 820) scale(${1.14 + (z - 1) * 0.5}) translate(${-420 + bgX} -820)`}><TempleMountView t={t} dusk={0.12} /></g>
+        <g transform={`translate(700 900) scale(${z}) translate(-700 -900)`}>
+          {/* the lamp's light on the rock and on him */}
+          <g style={{mixBlendMode: 'screen'}}><ellipse cx={LX + 120} cy={LY - 380} rx={420} ry={520} fill="#FFB060" opacity={0.3 * lit} style={{filter: 'blur(60px)'}} /></g>
+          <g style={{filter: `brightness(${lerp(0.62, 1, lit)})`}}>
+            <CharacterRig look={PETER} x={780} y={1730} scale={1.45} t={t} seed={71} acting={[[-1, 'curious', 0.6]]} turn={-0.4} aim={[-0.6, 0.45]} pitch={0.15}
+              light={{color: mixC('#6A6A9A', '#FFB060', lit), angle: 210, strength: 0.4 + 0.6 * lit}} formLight bounce="#FFC890"
+              handShape={{l: 'relaxed', r: 'relaxed'}} shadow={false} autoPose={false} roundShoulders feetHidden />
+          </g>
+          {/* the limestone ledge of the Mount of Olives in front of him */}
+          <path d="M -60 1460 C 120 1410, 300 1400, 520 1420 C 700 1436, 860 1402, 1140 1420 L 1140 1980 L -60 1980 Z" fill="#3A2A26" />
+          <path d="M -60 1460 C 120 1410, 300 1400, 520 1420 C 700 1436, 860 1402, 1140 1420" stroke="#8A6A58" strokeWidth={6} fill="none" opacity={0.7} />
+          {[[150, 1500, 60], [640, 1520, 48], [920, 1490, 70], [330, 1560, 40]].map(([x, y, r], i) => (
+            <ellipse key={i} cx={x} cy={y} rx={r} ry={r * 0.35} fill="#2A1E1C" opacity={0.6} />
+          ))}
+          <ellipse cx={LX + 30} cy={LY + 6} rx={260} ry={34} fill="#FFB060" opacity={0.22 * lit} style={{filter: 'blur(10px)'}} />
+          <HerodianLamp x={LX} y={LY} s={11} t={t} lit={lit > 0.05} dir={1} seed={3} />
+          <LampGlow x={LX + 24} y={LY - 24} r={300} t={t} o={0.15 + 0.4 * lit} />
+        </g>
+        <Label x={540} y={330} text="FIRE GIVES LIGHT" size={64} color="#FFE08A" t={t} at={T.light1 - 0.2} />
+      </Over>
+    </Wrap>
   );
 };
 
@@ -382,49 +447,76 @@ export const S9: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="h9v" grade="revelation" particles={null}>
       <Over>
-        <g transform={`translate(540 700) scale(${1 + 0.06 * (t - c)}) translate(-540 -700)`}><ThroneVision t={t} river={ramp(t, d, 0.6)} cy={560} /></g>
+        <g transform={`translate(540 700) scale(${1 + 0.06 * (t - c)}) translate(-540 -700)`}><ThroneVision t={t} river={ramp(t, c + 0.1, 0.9)} cy={520} /></g>
         <Stamp text="DANIEL 7:10" t={t} at={d} />
-        <Callout x={540} y={1100} text="A RIVER OF FIRE" k={ramp(t, d + 0.05, 0.3)} size={74} col="#FFE08A" />
       </Over>
     </Wrap>
   );
 };
 
-/* ================= S10 (20.92 → 24.32): "Hebrews says, 'Our God is a consuming fire.'" ================= */
+/* ================= S10 (20.92 → 24.32): "Hebrews says, 'Our God is a consuming fire.'" — v2: the verse IN ENGLISH on a papyrus
+   leaf, read along word by word as the narrator says it; on "consuming" flames rise across the whole bottom edge, corner to
+   corner, the frame warms slightly orange and tiny embers drift up — the words stay readable above the fire ================= */
+const HEB_WORDS: [string, number, boolean?][] = [['for', 21.95], ['our', 22.06], ['God', 22.38], ['is', 22.76], ['a', 22.88], ['consuming', 22.98, true], ['fire.', 23.78, true]];
 export const S10: React.FC<ShotProps> = ({t}) => {
-  const k = ramp(t, T.consuming - 0.1, 0.4);
+  const heat = ramp(t, T.consuming - 0.08, 0.9);
+  const z = 1 + 0.035 * smooth((t - 20.92) / 3.4);
   return (
-    <Wrap t={t} seed="h10" grade="revelation" particles="embers">
+    <AbsoluteFill>
+    <Wrap t={t} seed="h10" grade="neutral" particles={null}>
       <Over>
-        <rect width={1080} height={1920} fill="#160A06" />
-        <ellipse cx={540} cy={1500} rx={900} ry={600} fill="#FF8A30" opacity={0.25 + 0.15 * k} style={{filter: 'blur(40px)'}} />
-        <g transform={`translate(540 860) rotate(${-2 + (t - 21) * 0.4}) scale(${0.98 + 0.02 * (t - 21)}) translate(-540 -860)`}><Papyrus x={540} y={860} t={t} k={k} /></g>
+        <rect width={1080} height={1920} fill="#1A0C07" />
+        <ellipse cx={540} cy={860} rx={760} ry={700} fill="#FFB060" opacity={0.12} style={{filter: 'blur(60px)'}} />
+      </Over>
+      <div style={{position: 'absolute', inset: 0, transform: `scale(${z})`, transformOrigin: '50% 45%'}}>
+        <PapyrusEN t={t} words={HEB_WORDS} heat={heat} rot={-1.5 + (t - 21) * 0.25} />
+      </div>
+      <Over>
         <Callout x={540} y={330} text="HEBREWS 12:29" k={ramp(t, T.hebrews, 0.2)} size={52} col="#FFFFFF" />
-        <Callout x={540} y={440} text="OUR GOD IS A CONSUMING FIRE" k={ramp(t, T.our, 0.25)} size={46} col="#FFE08A" />
+      </Over>
+    </Wrap>
+    {/* the fire is drawn over the vignette so its yellow cores stay bright (a dark vignette over yellow reads as olive) */}
+    <Over><BottomFire t={t} k={heat} /></Over>
+    </AbsoluteFill>
+  );
+};
+
+/* ================= S11 (24.32 → 28.76): "But in the 300s, a bishop named Basil saw fire's two powers:" — v2 (owner: "where is
+   Basil? … change it to where he's from"): (A) his city — Caesarea in Cappadocia on its high plain under snowy Mount Argaeus,
+   the basilica's red roof among the houses; (B) on "Basil": Basil preaching from the marble ambo inside his basilica — the
+   apse mosaic beside him (never behind his head), polycandela, a window onto the same snowy mountain ================= */
+export const S11: React.FC<ShotProps> = ({t}) => {
+  const cut = T.basil - 0.05;
+  if (t < cut) {
+    const u = smooth((t - 24.32) / (cut - 24.32));
+    const z = lerp(1.0, 1.12, u);
+    return (
+      <Wrap t={t} seed="h11a" grade="neutral" particles={null}>
+        <Over>
+          <g transform={`translate(510 1080) scale(${z}) translate(-510 -1080)`}><CaesareaView t={t} /></g>
+          <Stamp text="IN THE 300s" t={t} at={T.s300} />
+          <Callout x={600} y={300} text="CAESAREA" sub="CAPPADOCIA · TODAY'S TURKEY" k={ramp(t, 24.4, 0.25)} size={60} col="#FFFFFF" />
+        </Over>
+      </Wrap>
+    );
+  }
+  const z = lerp(1.0, 1.05, smooth((t - cut) / 2.3));
+  return (
+    <Wrap t={t} seed="h11b" grade="covenant" particles="dust" light={{color: '#FFF0D0', angle: 60, strength: 0.6}}>
+      <Over>
+        <g transform={`translate(560 900) scale(${1 + (z - 1) * 0.5}) translate(-560 -900)`}><BasilicaInside t={t} /></g>
+        <g transform={`translate(630 900) scale(${z}) translate(-630 -900)`}>
+          <CharacterRig look={BASIL} x={630} y={1660} scale={1.28} t={t} seed={91} holy acting={[[-1, 'conviction', 0.55]]} pose="explain"
+            handShape={{l: 'relaxed', r: 'palmUp'}} turn={-0.12} aim={[-0.05, 0.02]}
+            light={{color: '#FFE8C0', angle: 50, strength: 0.8}} formLight bounce="#C8A880" shadow={false} roundShoulders feetHidden />
+          <Ambo x={630} y={1420} s={0.82} />
+        </g>
+        <Label x={540} y={330} text="BASIL OF CAESAREA" size={56} color="#FFFFFF" t={t} at={T.basil} />
+        <Label x={540} y={400} text="ON PSALM 29:7" size={38} color="#FFE08A" t={t} at={T.basil + 0.2} />
       </Over>
     </Wrap>
   );
 };
-
-/* ================= S11 (24.32 → 28.76): "But in the 300s, a bishop named Basil saw fire's two powers:" — LOW: Basil preaching ================= */
-const BP: V3 = BAS.basil, BH: V3 = [BP[0], BP[1] + 1.5, BP[2]];
-export const S11: React.FC<ShotProps> = ({t}) => (
-  <View t={t} preset={CHURCH4} seed="h11" grade="covenant" set={<Basilica />} bounce="#B89C78"
-    keys={t < T.basil - 0.05 ? [fr(24.32, BH, 3.4, 780, -8, -12, 34), fr(T.basil, BH, 3.0, 775, -6, -11, 34)] : [fr(T.basil - 0.05, BH, 2.0, 760, 18, -6, 32), fr(28.8, BH, 1.8, 755, 16, -6, 32)]}
-    under={() => <rect width={1080} height={1920} fill="#6A5640" />}
-    people={[
-      {id: 'basil', look: BASIL, pos: BP, seed: 91, holy: true, acting: [[-1, 'conviction', 0.55]], pose: 'explain', handShape: {l: 'relaxed', r: 'palmUp'}, turn: 0.08, aim: [0.05, 0.02], noShadow: false},
-    ]}
-    overlay={(cam) => {
-      const lamps = [[-2.2, -3.6], [2.2, -3.6], [-2.2, -0.4], [2.2, -0.4]].map(([x, z]) => project(cam, [x, 1.6, z]));
-      return <g>
-        <g style={{mixBlendMode: 'screen'}}>{lamps.map((p, i) => <g key={i}><ellipse cx={p.x} cy={p.y} rx={7} ry={11} fill="#FFE2A0" /><circle cx={p.x} cy={p.y} r={60} fill="#FFB060" opacity={0.25} style={{filter: 'blur(14px)'}} /></g>)}</g>
-        <Stamp text="IN THE 300s" t={t} at={T.s300} />
-        <Label x={540} y={430} text="BASIL OF CAESAREA" size={56} color="#FFFFFF" t={t} at={T.basil} />
-        <Label x={540} y={500} text="ON PSALM 29:7" size={38} color="#FFE08A" t={t} at={T.basil + 0.2} />
-      </g>;
-    }} />
-);
 
 /* ================= S12 (28.76 → 30.9): "it shines and it burns." — one flame: it lights the stones; it curls a dry leaf ================= */
 export const S12: React.FC<ShotProps> = ({t}) => {
@@ -462,35 +554,54 @@ export const S12: React.FC<ShotProps> = ({t}) => {
 
 /* ================= S13 + S14 (30.9 → 37.52): "God divides them… the light for the saved, the burning with no light for the lost." ================= */
 export const S13: React.FC<ShotProps> = ({t}) => {
+  // v2 (owner: the man "facing away … looks strange"; restaged): ONE flame on a bronze stand in the middle; the woman on its LIT
+  // side and the man on its DARK side, both turned toward it. On "divides" the flame parts: her half shines on her face, his half
+  // burns dark red and gives no light — his face stays in shadow. A slow push-in, no truck (both stay in frame).
   const split = ramp(t, T.divides + 0.1, 0.7);
   const darkHalf = ramp(t, T.burning - 0.3, 0.6);
-  const pan = smooth((t - (T.burning - 0.5)) / 0.9);            // truck from the light side to the dark side
-  const camX = lerp(170, -170, pan);
   const savedK = ramp(t, T.lightS - 0.45, 0.8), lostK = ramp(t, T.noLight - 0.4, 0.5);
+  const z = lerp(1.0, 1.07, smooth((t - 30.9) / 6.6));
+  const FX = 540, FY = 770;
   return (
-    <Wrap t={t} seed="h13" grade="trial" particles={null}>
+    <Wrap t={t} seed="h13" grade="neutral" particles={null}>
       <Over>
         <rect width={1080} height={1920} fill="#050403" />
-        <g transform={`translate(${camX} 0)`}>
-          {/* light side: warm ground and the light poured on her face */}
-          <rect x={-600} y={0} width={1140} height={1920} fill="#2A1A0C" opacity={split} />
-          <ellipse cx={120} cy={1000} rx={700} ry={900} fill="#FFC060" opacity={0.35 * savedK} style={{filter: 'blur(60px)'}} />
-          <g style={{filter: `brightness(${lerp(0.22, 1, savedK)})`}}>
-            <CharacterRig look={SAVED} x={240} y={2330} scale={2.5} t={t} seed={33} acting={[[-1, 'awe', 0.7]]} turn={0.45} aim={[0.6, -0.5]} pitch={-0.3}
+        <g transform={`translate(540 900) scale(${z}) translate(-540 -900)`}>
+          {/* her side of the room takes the light; his stays black */}
+          <rect x={-100} y={0} width={640} height={1920} fill="#2A1A0C" opacity={0.4 + 0.6 * split} />
+          <ellipse cx={300} cy={850} rx={560} ry={760} fill="#FFC060" opacity={0.12 + 0.28 * savedK} style={{filter: 'blur(60px)'}} />
+          <ellipse cx={860} cy={900} rx={380} ry={700} fill="#5A1A08" opacity={0.3 * lostK} style={{filter: 'blur(50px)'}} />
+          {/* stone floor */}
+          <rect x={-100} y={1660} width={1280} height={400} fill="#1A120C" />
+          <rect x={-100} y={1660} width={640} height={400} fill="#3A2614" opacity={0.6 * savedK} />
+          <g style={{filter: `brightness(${lerp(0.35, 1, Math.max(savedK, 0.25 + 0.4 * split))})`}}>
+            <CharacterRig look={SAVED} x={250} y={1650} scale={1.42} t={t} seed={33} acting={[[-1, 'serene', 0.7]]} turn={0.5} aim={[0.7, -0.3]} pitch={-0.15}
               light={{color: '#FFC870', angle: 20, strength: 1}} formLight bounce="#FFD8A0" handShape={{l: 'relaxed', r: 'relaxed'}} shadow={false} autoPose={false} roundShoulders />
           </g>
-          {/* dark side: heat shimmer, no light — the man turned away is an unlit silhouette (no fire on him, no pain shown) */}
-          <g>
-            <ellipse cx={940} cy={1000} rx={420} ry={700} fill="#5A1A08" opacity={0.35 * lostK} style={{filter: 'blur(50px)'}} />
-            <g style={{filter: 'brightness(0.5) saturate(0.55) drop-shadow(-6px 0 10px rgba(255,90,30,0.45))'}}>
-              <CharacterRig look={LOST} x={880} y={2350} scale={2.5} t={t} seed={34} back acting={[[-1, 'neutral']]} pitch={0.25}
-                light={{color: '#3A1A10', angle: 200, strength: 0.2}} shadow={false} autoPose={false} roundShoulders />
-            </g>
-            {Array.from({length: 7}).map((_, i) => <path key={i} d={`M ${760 + i * 55} 1900 C ${740 + i * 55 + Math.sin(t * 4 + i) * 20} 1600, ${780 + i * 55} 1300, ${760 + i * 55 + Math.sin(t * 3 + i) * 30} 900`} stroke="#3A1208" strokeWidth={12} fill="none" opacity={0.35 * lostK} />)}
+          <g style={{filter: `brightness(${lerp(0.6, 0.3, Math.max(split * 0.6, lostK))}) saturate(0.45) drop-shadow(-4px 0 7px rgba(200,60,20,${0.5 * darkHalf}))`}}>
+            <CharacterRig look={LOST} x={830} y={1658} scale={1.42} t={t} seed={34} acting={[[-1, 'concern', 0.6]]} turn={-0.5} aim={[-0.7, -0.3]} pitch={-0.15}
+              light={{color: '#3A1A10', angle: 160, strength: 0.15}} handShape={{l: 'relaxed', r: 'relaxed'}} shadow={false} autoPose={false} roundShoulders />
           </g>
-          <OneFlame x={560} y={600} s={0.72} t={t} light={1} split={split} darkHalf={darkHalf} />
+          {/* the shadow lying over his face */}
+          <ellipse cx={815} cy={840} rx={190} ry={210} fill="#050302" opacity={0.25 + 0.3 * split + 0.2 * lostK} style={{filter: 'blur(40px)'}} />
+          {/* the bronze lampstand: a shallow bowl on a slender stem with three feet */}
+          <g>
+            <rect x={FX - 7} y={FY + 30} width={14} height={1660 - FY - 60} fill="#5A3E1E" />
+            <rect x={FX - 7} y={FY + 30} width={5} height={1660 - FY - 60} fill="#C89A4A" opacity={0.6 * (0.4 + 0.6 * savedK)} />
+            {[0.4, 0.62].map((u) => <ellipse key={u} cx={FX} cy={FY + 30 + (1660 - FY - 60) * u} rx={16} ry={6} fill="#6A4A22" />)}
+            <path d={`M ${FX} ${1630} L ${FX - 70} ${1668} M ${FX} ${1630} L ${FX + 70} ${1668} M ${FX} ${1630} L ${FX} ${1670}`} stroke="#5A3E1E" strokeWidth={10} strokeLinecap="round" />
+            <path d={`M ${FX - 200} ${FY + 6} Q ${FX} ${FY + 60} ${FX + 200} ${FY + 6} Z`} fill="#7A5228" />
+            <ellipse cx={FX} cy={FY + 6} rx={200} ry={18} fill="#3A2210" />
+            <path d={`M ${FX - 200} ${FY + 6} Q ${FX - 90} ${FY + 44} ${FX} ${FY + 46}`} stroke="#E2B060" strokeWidth={4} fill="none" opacity={0.7} />
+          </g>
+          <OneFlame x={FX} y={FY + 16} s={1.15} t={t} light={0.3} split={split * 0.42} darkHalf={darkHalf} bed={false} />
+          {/* the bowl's front lip in front of the flame foot, so the flame sits IN the bowl */}
+          <path d={`M ${FX - 205} ${FY + 2} Q ${FX} ${FY + 26} ${FX + 205} ${FY + 2} Q ${FX} ${FY + 66} ${FX - 205} ${FY + 2} Z`} fill="#6A4620" />
+          <path d={`M ${FX - 205} ${FY + 2} Q ${FX} ${FY + 26} ${FX + 205} ${FY + 2}`} stroke="#F0C070" strokeWidth={4} fill="none" opacity={0.8} />
         </g>
         <Callout x={540} y={330} text="“DIVIDES THE FLAMES OF FIRE”" sub="PSALM 29:7 · BASIL" k={ramp(t, T.divides, 0.25) * (1 - ramp(t, T.lightS - 0.3, 0.2))} size={44} col="#FFE08A" />
+        <Label x={250} y={430} text="SAVED" size={50} color="#FFE08A" t={t} at={T.saved - 0.1} />
+        <Label x={830} y={430} text="LOST" size={50} color="#C8A0A0" t={t} at={T.lost - 0.1} />
       </Over>
     </Wrap>
   );
@@ -501,21 +612,26 @@ export const S13: React.FC<ShotProps> = ({t}) => {
 export const S15: React.FC<ShotProps> = ({t}) => (
   <View t={t} preset={DUSK} seed="h15" grade="trial" set={<OlivesSet t={t} clearEast />} particles={null}
     keys={[fr(37.5, [JH[0] - 0.3, JH[1], JH[2]], 3.6, 1000, 24, -12, 32), fr(39.4, [JH[0] - 0.3, JH[1], JH[2]], 3.3, 990, 20, -11, 32)]}
-    under={(cam) => <EastSky t={t} fire={1} dark={1} light={0.32} horizon={eastHorizon(cam)} />}
+    under={(cam) => <EastSky t={t} together light={0.3} horizon={eastHorizon(cam)} />}
     people={[jesus({acting: [[-1, 'conviction', 0.45]], turn: 0.25, aim: [0.3, -0.05], pose: 'idle', handShape: {l: 'relaxed', r: 'relaxed'}}), ...listeners([0, 0], true)]}
     fg3d={SEAT_FRONT}
 />
 );
 
-/* ================= S16 (39.34 → 41.18): "Who was that fire prepared for?" — the page again: 25:41 "prepared" ================= */
+/* ================= S16 (39.34 → 41.18): "Who was that fire prepared for?" — the English page again on 25:41: "the eternal fire"
+   lit, "prepared for" lights up gold on the word, and who it is for still sits in shadow — the next shot answers ================= */
 export const S16: React.FC<ShotProps> = ({t}) => {
   const k = ramp(t, T.prepared1 - 0.1, 0.4);
+  const yF = MATT_L.markY.fire - 16;
+  const s = lerp(1.1, 1.18, smooth((t - 39.3) / 1.9));
+  const top = 880 - yF * s;
   return (
     <Wrap t={t} seed="h16" grade="trial" particles={null}>
+      <Over><Desk t={t} /></Over>
+      {MATT_PAGE({fire: {k: 1, col: 'rgba(255,128,40,0.6)', ink: '#5A1206', bold: true}, prep41: {k, col: 'rgba(255,214,74,0.75)', ink: '#3A2600', bold: true},
+        devil: {k: 0, hide: 1}}, 540, top, s)}
       <Over>
-        <Desk t={t} />
-        <PageWithLines t={t} y={lerp(440, 380, clamp((t - 39.3) / 1.9))} s={0.92} hl={{[LINE_FIRE]: [1, '#FF8A3A'], [LINE_PREP41]: [k, '#FFD24A']}} />
-        <Callout x={540} y={340} text="PREPARED FOR WHO?" k={ramp(t, T.prepared1, 0.25)} size={64} col="#FFE08A" />
+        <Callout x={540} y={330} text="PREPARED FOR WHO?" k={ramp(t, T.prepared1, 0.25)} size={64} col="#FFE08A" />
       </Over>
     </Wrap>
   );
@@ -528,8 +644,17 @@ export const S17: React.FC<ShotProps> = ({t}) => {
     <Wrap t={t} seed="h17" grade="trial" particles={null}>
       <Over>
         <rect width={1080} height={1920} fill="#0A0404" />
-        <FireWall t={t} x0={-80} x1={1160} base={1380} height={820} light={0.7} seed={13} n={18} />
-        <Shadows t={t} k={smooth(k)} />
+        <g transform={`translate(540 1150) scale(${1 + 0.07 * smooth(k)}) translate(-540 -1150)`}>
+          <ScorchedGround t={t} top={1372} />
+          <FireWall t={t} x0={-80} x1={1160} base={1410} height={780} light={0.7} seed={13} n={18} noFloor />
+          {/* the seam where the flames stand on the plain: white-hot, softened */}
+          <ellipse cx={540} cy={1395} rx={760} ry={26} fill="#FFC060" opacity={0.55 + 0.15 * Math.sin(t * 4)} style={{filter: 'blur(14px)'}} />
+          {/* a ragged rocky lip in front of the flame feet, rim-lit: the fire burns up from behind the near edge of the plain */}
+          <path d={'M -120 1460 ' + Array.from({length: 25}).map((_, i) => `L ${-120 + i * 55} ${1418 + Math.sin(i * 2.7) * 10 + Math.sin(i * 1.3 + 1) * 8}`).join(' ') + ' L 1230 1460 Z'} fill="#24120B" />
+          <path d={'M -120 ' + (1418 + Math.sin(1) * 8) + ' ' + Array.from({length: 25}).map((_, i) => `L ${-120 + i * 55} ${1418 + Math.sin(i * 2.7) * 10 + Math.sin(i * 1.3 + 1) * 8}`).join(' ')} stroke="#FFB050" strokeWidth={3} fill="none" opacity={0.75} />
+          <SpookAir t={t} k={smooth(k)} top={1372} />
+          <Shadows t={t} k={smooth(k)} />
+        </g>
         <Callout x={540} y={360} text="THE DEVIL & HIS ANGELS" sub="MATTHEW 25:41" k={ramp(t, T.devil - 0.15, 0.3)} size={56} col="#FF9A6A" />
       </Over>
     </Wrap>
