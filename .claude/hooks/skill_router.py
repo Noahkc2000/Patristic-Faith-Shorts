@@ -52,7 +52,7 @@ _remembered = False
 if not x3d and not _explicit_other and SESSION:
     try:
         _st = json.load(open(_STATE))
-        if _st.get('session') == SESSION and _st.get('channel') == 'x3d':
+        if _st.get(SESSION) == 'x3d':
             x3d = _remembered = True
     except Exception:
         pass
@@ -115,7 +115,14 @@ X = {
 M = X if x3d else J if jobs else S if stick else C
 if SESSION:
     try:
-        json.dump({'session': SESSION, 'channel': 'x3d' if x3d else 'jobs' if jobs else 'stick' if stick else 'christian'}, open(_STATE, 'w'))
+        try:
+            _st = json.load(open(_STATE))
+            if not isinstance(_st, dict) or 'session' in _st: _st = {}
+        except Exception:
+            _st = {}
+        _st.pop(SESSION, None)
+        _st[SESSION] = 'x3d' if x3d else 'jobs' if jobs else 'stick' if stick else 'christian'
+        json.dump(dict(list(_st.items())[-50:]), open(_STATE, 'w'))  # keep the last 50 chats
     except Exception:
         pass
 lines = [f'SKILL ROUTER (docs/VIDEO_PIPELINE.md) — channel: {ch}. Load these BEFORE working; say which you loaded:',

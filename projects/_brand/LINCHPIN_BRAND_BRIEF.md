@@ -70,3 +70,15 @@ draw the line with the pen tool, and type the name. Or hand this brief to a desi
 - Everywhere in text (channel name, descriptions, titles, comments): **Linchpin** — capital L, rest lower case.
 - Never "LinchPin" (dated camel case) or "LINCHPIN" as the display name (reads as shouting in search and comments).
 - ALL CAPS only inside artwork (banner wordmark, end cards), where it is a design style. Handle: @Linchpin (handles ignore case).
+
+## Channel description (2026-12-15)
+```
+A linchpin is the small pin that keeps the whole wheel on. Every video here finds one.
+
+True stories, disasters, inventions and the human body, animated in 3D and explained through the one small detail that changed everything.
+
+Made by Noah.
+```
+- The first line is what search and the channel preview show: it must say the idea on its own.
+- Add "New videos every week." only once that is really true. Add a business email (a separate address, not a personal one) once sponsors may write.
+- First name only, never a last name or location.
