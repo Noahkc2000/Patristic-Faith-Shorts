@@ -13,6 +13,8 @@ try:
 except Exception:
     sys.exit(0)
 p = prompt.lower()
+# file paths (the repo folder is called Patristic-Faith-Shorts) never decide the channel
+p = re.sub(r'\S*patristic-faith-shorts\S*', ' ', p)
 
 # JOBS CHANNEL topic (owner 2026-12-12): historic + modern occupations. Job names come from the occupations database.
 import os, glob
