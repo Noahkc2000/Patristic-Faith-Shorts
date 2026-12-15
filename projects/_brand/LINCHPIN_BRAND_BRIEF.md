@@ -28,9 +28,7 @@ One accent only. No second bright colour.
   faint fine grain so it doesn't look flat-digital. No pictures, no collage.
 - **The line:** one thin orange line (about 3–4 px, soft glow about 12 px at 40 % opacity) running the FULL width at the
   vertical centre, slightly jagged like a hairline crack (small irregular zig-zags, never a smooth wave).
-- **The name:** "LINCHPIN" centred on the line, off-white, about 150–170 px tall. The line runs into the left of the word,
-  stops at the "L", continues from the gap between "LINCH" and "PIN" (a small orange pin shape sits in that gap, as if
-  it holds the word together), and leaves from the right of the "N".
+- **The name:** "LINCHPIN" centred on the line (the line stops just before the "L" and starts again just after the "N"). The pin is NOT drawn inside the word — it read as a letter "D" ("LINCHDPIN"); the pin lives in the profile picture.
 - **Tagline:** "The small thing behind the big story." centred under the name, about 44–50 px, mid grey or off-white at
   70 %, about 60 px below the name.
 - **Optional (keep it small):** upload days on the right inside the safe area, e.g. "New Shorts · Tue · Thu · Sat", 32 px grey.
@@ -38,7 +36,7 @@ One accent only. No second bright colour.
 ## Profile picture — "The Pin"
 - **File:** 800 × 800 px PNG; YouTube crops it to a circle, so keep everything inside the central ~640 px circle.
 - **Background:** charcoal `#16181C`, flat (a very slight lighter centre is fine).
-- **The mark:** one linchpin in safety orange `#FF6A13`, on a ~35° diagonal, filling about 60 % of the circle:
+- **The mark (as built):** a ring linchpin in safety orange `#FF6A13` on a 35° diagonal: a straight shaft with a pointed tip, a round head with a hole, and a ring through the hole. (A first version with a curved bow read as a "D".)
   a straight round shaft with a slightly tapered tip, and at the top end the ring that loops back down along the shaft
   (the classic linchpin shape). Simple flat shapes with one soft highlight edge; no outline, no text, no gradient mush.
 - **Test:** shrink it to 40 × 40 px. If the pin still reads as one clear shape, it's done.

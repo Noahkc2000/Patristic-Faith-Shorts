@@ -1,0 +1,36 @@
+<html><head><style>
+@font-face{font-family:M;src:url(m800.woff2);font-weight:800}
+@font-face{font-family:M;src:url(m500.woff2);font-weight:500}
+body{margin:0;width:2560px;height:1440px;overflow:hidden;background:#16181C}
+</style><script src="pin.js"></script></head><body>
+<svg id="s" width="2560" height="1440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#262A31"/><stop offset="1" stop-color="#16181C"/></radialGradient>
+ <filter id="glow" x="-5%" y="-200%" width="110%" height="500%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0"/></filter>
+</defs>
+<rect width="2560" height="1440" fill="url(#bg)"/>
+<rect width="2560" height="1440" filter="url(#grain)"/>
+<g id="line" filter="url(#glow)"></g>
+<text id="a" x="0" y="0" font-family="M" font-weight="800" font-size="168" letter-spacing="14" fill="#F2F0EB">LINCH</text>
+<text id="b" x="0" y="0" font-family="M" font-weight="800" font-size="168" letter-spacing="14" fill="#F2F0EB">PIN</text>
+<g id="p"></g>
+<text id="t" x="1280" y="868" text-anchor="middle" font-family="M" font-weight="500" font-size="48" letter-spacing="2" fill="#A3A8B0">The small thing behind the big story.</text>
+</svg>
+<script>
+document.fonts.ready.then(()=>{
+ const cy=720, gap=0;
+ const a=document.getElementById('a'), b=document.getElementById('b');
+ const wa=a.getBBox().width-14, wb=b.getBBox().width-14, total=wa+gap+wb, x0=1280-total/2;
+ const base=cy+60; // text baseline so caps centre on line
+ a.setAttribute('x',x0); a.setAttribute('y',base);
+ b.setAttribute('x',x0+wa+gap); b.setAttribute('y',base);
+ //`<g transform="translate(${x0+wa+gap/2-4},${cy}) rotate(28)">${pin(190,'#FF6A13','#FFB27A')}</g>`;
+ // jagged hairline: seeded
+ let seed=7; const r=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+ function seg(xa,xb){let pts=[];let x=xa,y=cy;pts.push([x,y]);while(x<xb){x+=14+r()*34;y=cy+(r()-0.5)*14;pts.push([Math.min(x,xb),y]);}
+  pts[pts.length-1][1]=cy; return `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#FF6A13" stroke-width="4" stroke-linejoin="miter" stroke-linecap="round"/>`;}
+ document.getElementById('line').innerHTML=seg(0,x0-28)+seg(x0+total+28,2560);
+ document.title='ready';
+});
+</script></body></html>
