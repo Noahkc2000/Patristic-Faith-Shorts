@@ -50,7 +50,7 @@ rehook_slot=early · colour=cold-warm · payoff=callback-flip · loop=sentence-r
 | 16 | Who was that fire prepared for? | Matthew 25:41 page, "PREPARED" circles itself | evidence | insert | pen-scratch |
 | 17 | "The devil and his angels." | shadow shapes (no faces, no horns) recede into the dark fire; MATTHEW 25:41 | symbol | wide, dark | low wind |
 | 18 | God's kingdom? "Prepared for you." | MATTHEW 25:34: the same word PREPARED lights gold; a door of light opens on the Mount at dusk, Jesus' palm-up hand toward the viewer | comparison | the two verses side by side, then cut to Jesus | soft chime |
-| 19 | That fire wasn't made for you. | Jesus MCU, palm-up hand still offered, eyes on you, the light side warming His face; cut 0.4 s after "you", camera still moving → LoopWhip into frame 0 (sentence-run: "…for you. / Jesus called hell fire.") | literal | slow push, whip to frame 0 | voice, then whoosh into loop |
+| 19 | That fire wasn't made for you. | (v3.2) Jesus RISES from the rock on "That", the dark fire still burning beyond the ridge behind Him (the hook's picture); one palm-up hand comes forward on "made", arriving on "you"; the fire sinks as the warm dusk returns; low angle, camera rising with Him; cut 0.4 s after "you", camera still moving → LoopWhip into frame 0 (sentence-run: "…for you. / Jesus called hell fire.") | literal | slow push, whip to frame 0 | voice, then whoosh into loop |
 Rungs used: literal, evidence, example, comparison, time made visible, visual metaphor, symbol, callback (8).
 
 ## Cast cards (every person, vague ones too)

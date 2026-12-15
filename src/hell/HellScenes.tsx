@@ -730,20 +730,38 @@ export const S18: React.FC<ShotProps> = ({t}) => (
   </Wrap>
 );
 
-/* ================= S19 (45.55 → end): "That fire wasn't made for you." — Jesus, eyes on you, one palm-up hand offered; the
-   warm light of the west on His face; cut 0.4 s after "you", camera still moving → whip into frame 0 ================= */
+/* ================= S19 (45.55 → end): "That fire wasn't made for you." — v4 (owner: the seated ending felt flat): Jesus RISES
+   on "That", the dark fire still burning beyond the ridge behind Him (the hook's picture, so the loop lands); on "made" one
+   palm-up hand comes forward to the viewer at chest height, arriving on "you"; the fire sinks and the warm dusk returns as He
+   offers it. Low angle (authority), camera rising with Him and pushing in; cut 0.4 s after "you" → whip into frame 0.
+   Sit-to-stand (biomechanical-acting): 4-frame dip, eased rise ~0.6 s, 1.5 cm overshoot, settle. The whole figure rises with its world position; the rock in front hides the legs. */
+const RISE0 = T.that - 0.16, RISE = 0.62;
+const riseAt = (t: number) => {
+  const dip = -0.025 * Math.sin(Math.PI * clamp((t - (RISE0 - 0.14)) / 0.14));          // anticipation: settle into the seat
+  const u = clamp((t - RISE0) / RISE);
+  const up = 1 - Math.pow(1 - u, 3);                                                     // ease-out: push hard, arrive softly
+  const over = 0.035 * Math.sin(Math.PI * clamp((t - (RISE0 + RISE)) / 0.3)) * (u >= 1 ? 1 : 0);   // tiny overshoot → settle
+  return (t < RISE0 ? dip : 0) + SIT * up + over;
+};
 export const S19: React.FC<ShotProps> = ({t}) => {
-  const offer = ramp(t, T.made - 0.6, 0.6);
+  const r = riseAt(t);
+  const pos: V3 = [JP[0], JP[1] + r, JP[2]];
+  const head0: V3 = [JH[0] + 0.3, JH[1], JH[2]], head1: V3 = [JH[0] + 0.3, JH[1] + SIT, JH[2]];
+  // the offering hand: leaves the side on "made", arrives palm-up at chest height on "you", small settle
+  const offer = smooth(clamp((t - (T.made - 0.22)) / 0.62));
+  const settle = 1 + 0.04 * Math.sin(Math.PI * clamp((t - (T.made + 0.4)) / 0.3));
+  const rH: [number, number] = [lerp(104, 200, offer * settle), lerp(-222, -330, offer)];
+  const sink = ramp(t, T.made - 0.05, 0.7);
   return (
-    <View t={t} preset={{...DUSK, keyI: 2.6}} seed="h19" grade="covenant" set={<OlivesSet t={t} clearEast />} particles={null}
-      keys={[fr(45.5, JH, 2.7, 720, -6, -8, 30), fr(48.0, JH, 2.4, 710, -5, -8, 30)]}
-      under={(cam) => <EastSky t={t} horizon={eastHorizon(cam)} />}
+    <View t={t} preset={{...DUSK, keyI: 2.5 + 0.5 * sink}} seed="h19" grade="covenant" set={<OlivesSet t={t} clearEast />} particles={null}
+      keys={[fr(45.5, head0, 2.5, 760, -8, -7, 30), fr(RISE0 + 0.05, head0, 2.45, 760, -8, -8, 30),
+        fr(RISE0 + RISE + 0.15, head1, 2.5, 560, -9, -10, 30), fr(48.2, head1, 2.3, 520, -8, -10, 30)]}
+      under={(cam) => <EastSky t={t} horizon={eastHorizon(cam)} fire={0.85 - 0.6 * sink} dark={0.45 - 0.3 * sink} light={0.35 + 0.25 * sink} />}
       fg3d={SEAT_FRONT}
-      people={[jesus({acting: [[-1, 'warm', 0.5]], turn: 0.06, aim: [0.02, 0.02],
-        hands: {l: [-104, -218], r: [lerp(104, 185, offer), lerp(-218, -305, offer)]}, handShape: {l: 'relaxed', r: offer > 0.3 ? 'palmUp' : 'relaxed'}})]} />
+      people={[jesus({pos, clipUp: 0.34 - r, acting: [[-1, 'warm', 0.45], [T.made, 'warm', 0.6]], turn: 0.08, aim: [0.02, 0.03],
+        hands: {l: [-102, -222], r: rH}, handShape: {l: 'relaxed', r: offer > 0.35 ? 'palmUp' : 'relaxed'}})]} />
   );
 };
-
 /* the thumbnail: the hook picture, held */
 export const HellThumb: React.FC = () => (
   <AbsoluteFill>

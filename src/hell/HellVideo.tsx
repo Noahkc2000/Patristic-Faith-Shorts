@@ -37,7 +37,7 @@ export const SHOTS_HELL: Shot[] = [
   {s: 39.34, C: S.S16, name: 'S16 page 25:41: PREPARED FOR WHO?'},
   {s: 41.18, C: S.S17, name: 'S17 shadow shapes drawing into the dark fire: THE DEVIL & HIS ANGELS'},
   {s: 42.98, C: S.S18, name: 'S18 25:41 / 25:34 side by side: PREPARED FOR YOU'},
-  {s: 45.55, C: S.S19, name: 'S19 MCU Jesus, eyes on you, one palm-up hand offered: "That fire wasn\'t made for you." → whip into frame 0'},
+  {s: 45.55, C: S.S19, name: 'S19 low MS: Jesus rises, the dark fire behind Him, one palm-up hand offered: "That fire wasn\'t made for you." → whip into frame 0'},
 ];
 const CAPTIONS = {
   maxWords: 3, maxChars: 12, emphasis: ['darkness.', 'you.'], emphasisAt: [T3.dark3, T3.youL],

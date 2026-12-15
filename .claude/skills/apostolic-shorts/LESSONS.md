@@ -951,3 +951,14 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - When the picture states a link the narration only implies (the fire comes FROM God; the callback is "fire with NO light"),
   put it on screen in 3–5 words so a mute viewer gets it.
 - STT can put a word inside a silence (Hell "God divides" at 30.92, real 31.5): check key word times against the waveform.
+
+## Hell v3.1 → v3.2 — the ending (owner 2026-12-15: "is the ending weak with christ sitting there?")
+- A payoff line keeps its WORDS when they answer the hook ("That fire wasn't made for you." answers "Jesus called hell fire"); a weak
+  ending is fixed in the PICTURE: give the last line one action that lands on it (Jesus rises on "That", one palm-up hand reaches
+  the viewer on "you") and bring back the hook's image behind it (the dark fire), so the loop into frame 0 is seamless.
+- CharacterRig `motion` REPLACES the screen position (x, y) — it is not an offset. Moving a figure in a 3D set = move its world `pos`.
+- A figure rising from behind a foreground rock with `clipUp`: keep the clip at a FIXED WORLD height (clipUp = c − rise), set just
+  below the rock's top, or the clip edge shows above the rock mid-rise. Check stills DURING the move, not only at the ends.
+- An offered hand that rises at shoulder height with the fingers up reads as a WAVE. Offering = forearm near level, hand out to
+  the side at chest height, `palmUp` (Hell S19: r [200, −330], elbow down, checked with qa_arm_targets), above the caption band
+  and inside x < 85 %.
