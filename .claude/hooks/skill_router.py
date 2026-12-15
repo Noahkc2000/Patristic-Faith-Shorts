@@ -7,7 +7,9 @@ Test by hand: echo '{"prompt":"make the video for idea 51"}' | python3 .claude/h
 import json, re, sys
 
 try:
-    prompt = (json.load(sys.stdin).get('prompt') or '')
+    _inp = json.load(sys.stdin)
+    prompt = (_inp.get('prompt') or '')
+    SESSION = str(_inp.get('session_id') or '')
 except Exception:
     sys.exit(0)
 p = prompt.lower()
@@ -27,21 +29,38 @@ occupation = (re.search(JOB_TRIGGERS, p) is not None or
               (re.search(r'animate (a )?scene about|scene about', p) is not None and not re.search(CHRISTIAN_WORDS, p)) or
               (any(n in p for n in JOB_NAMES) and not re.search(CHRISTIAN_WORDS, p) and not re.search(r'stick ?man', p)))
 
-VIDEO = r'\b(video|short|shorts|script|scene|shot|render|re-?render|animation|animate|voice ?over|vo\b|thumbnail|banner|hook|draft|caption|episode|idea|story|clip|mp3|frame|0:\d\d|map|route|torch|walking)'
+VIDEO = r'\b(video|short|shorts|script|scene|shot|render|re-?render|animation|animate|voice ?over|vo\b|thumbnail|banner|pfp|profile picture|logo|tagline|hook|draft|caption|episode|idea|story|clip|mp3|frame|0:\d\d|map|route|torch|walking)'
 if not re.search(VIDEO, p) and not occupation:
     sys.exit(0)
 # questions about the system itself (skills, hooks, settings) are not video work
-if re.search(r'\b(skill|skills|hook|hooks|command|commands|settings|setup)\b', p) and not occupation and not re.search(r'\b(make|build|render|fix|create|write)\b.*\b(video|short|scene|script)\b', p):
+if re.search(r'\b(skill|skills|hook(?! shot| line| frame)|hooks|command|commands|settings|setup)\b', p) and not occupation and not re.search(r'\b(make|build|render|fix|create|write)\b.*\b(video|short|scene|script)\b', p):
     sys.exit(0)
 
 stick = bool(re.search(r'stick ?man|told by noah|doodle folk', p))  # Stickman PAUSED 2026-12-13: only when named
 # 3D EXPLAINER CHANNEL (owner 2026-12-14, docs "New channel code" + "New channel prompt skill"): tactile 3D explainer Shorts
-x3d = bool(re.search(r'\b3d (explainer )?channel|explainer channel|third channel|\bx3d\b|zack(-| )?(d|style)|zack d\.? films|viral[- ]idea[- ]hunter|idea hunter|blender_engine|remotion_studio|projects/[a-z0-9_-]+|\bcutaway', p))
+# 3D channel = "LINCHPIN" (owner 2026-12-15: "this channel is the 3d animation channel, not christian videos or the odd jobs
+# one … take note of that when i say for the 3d video channel"). Any "3d … channel" wording, the channel name, or a project name.
+_X3D_PROJECTS = [os.path.basename(d).lower() for d in glob.glob(os.path.join(os.path.dirname(__file__), '..', '..', 'projects', '*'))
+                 if os.path.isdir(d) and not os.path.basename(d).startswith('_')]
+x3d = bool(re.search(r'\b3-?d\b[^.?!\n]{0,25}\bchannel|explainer channel|third channel|\blinch ?pin\b|\blp logo\b|\bx3d\b|zack(-| )?(d|style)|zack d\.? films|viral[- ]idea[- ]hunter|idea hunter|blender_engine|remotion_studio|projects/[a-z0-9_-]+|\bcutaway', p)
+           or any(re.search(r'\b' + re.escape(n) + r'\b', p) for n in _X3D_PROJECTS))
+# remember the channel for the rest of the chat: a follow-up message that names no channel stays on the last one
+_STATE = os.path.join(os.path.dirname(__file__), '.channel_state.json')
+_explicit_other = bool(re.search(r'stick ?man|told by noah|doodle folk|jobs? channel|fable channel|odd jobs|christian (channel|video)|apostolic|patristic', p)
+                       or re.search(CHRISTIAN_WORDS, p) or occupation)
+_remembered = False
+if not x3d and not _explicit_other and SESSION:
+    try:
+        _st = json.load(open(_STATE))
+        if _st.get('session') == SESSION and _st.get('channel') == 'x3d':
+            x3d = _remembered = True
+    except Exception:
+        pass
 if x3d:
     stick = False
-jobs = (bool(re.search(r'jobs? channel|fable channel|second channel|other channel|new channel|twistale', p)) or ((occupation or re.search(r'\bjobs\b', p) is not None) and not stick)) and not x3d
+jobs = (bool(re.search(r'jobs? channel|odd jobs|fable channel|second channel|other channel|new channel|twistale', p)) or ((occupation or re.search(r'\bjobs\b', p) is not None) and not stick)) and not x3d
 ambiguous_new = bool(re.search(r'new channel', p)) and not x3d and not re.search(r'jobs?|occupation|fable', p)
-ch = ('3D EXPLAINER CHANNEL (tactile 3D "hidden mechanism" Shorts) — Christian, Jobs + Stickman rules OFF' if x3d else
+ch = ('3D ANIMATION CHANNEL "LINCHPIN" (tactile 3D "hidden mechanism" Shorts' + (', remembered from earlier in this chat' if _remembered else '') + ') — Christian, Jobs + Stickman rules OFF' if x3d else
       'JOBS CHANNEL (historic + modern occupations; twist fables) — Christian + Stickman rules OFF' if jobs else
       'STICKMAN ("Told by Noah", PAUSED since 2026-12-13 — confirm the owner really means Stickman) — Christian-channel rules OFF' if stick else 'CHRISTIAN (Apostolic / Patristic Faith Animated)')
 
@@ -94,6 +113,11 @@ X = {
  'ref': 'skill motion-lab /act-it-out (reference timing only)',
 }
 M = X if x3d else J if jobs else S if stick else C
+if SESSION:
+    try:
+        json.dump({'session': SESSION, 'channel': 'x3d' if x3d else 'jobs' if jobs else 'stick' if stick else 'christian'}, open(_STATE, 'w'))
+    except Exception:
+        pass
 lines = [f'SKILL ROUTER (docs/VIDEO_PIPELINE.md) — channel: {ch}. Load these BEFORE working; say which you loaded:',
          f'• always: {M["base"]}']
 names = {'idea': 'idea/script', 'voice': 'voice/timings', 'build': 'build/fix', 'qa': 'render/QA/deliver', 'thumb': 'thumbnail', 'ref': 'video reference'}

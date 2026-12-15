@@ -94,9 +94,11 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   beat to commands with `python3 tools/jobs_beatmap.py <script.txt> --job "<Job>"` + `animation-commands` (code:
 #   src/jobs/engine/commands.ts, presets.ts, WorkProps.tsx; triggers /walk-heavy … /shift-progression) BEFORE any scene code.
 #   These five skills are JOBS ONLY — never use them for the Christian or Stickman channels.
-# ★★ THIRD CHANNEL — "3D EXPLAINER CHANNEL" (owner 2026-12-14, docs "New channel code" + "New channel prompt skill"): tactile
+# ★★ THIRD CHANNEL — "3D EXPLAINER CHANNEL" = "LINCHPIN" (named 2026-12-15; owner: "this channel is the 3d animation channel, not
+#   christian videos or the odd jobs one" — "3D video channel" / "3D animation channel" / "Linchpin" ALWAYS mean this one, and its
+#   skills stay SEPARATE: zack-style-3d + viral-idea-hunter only; the router remembers it for the rest of a chat) (owner 2026-12-14, docs "New channel code" + "New channel prompt skill"): tactile
 #   3D "hidden mechanism" Shorts (clean studio 3D, glossy semi-real people, glass/metal cutaways, whip-zoom hooks, word-by-word
-#   captions, HUD callouts, punchy sound, 32–45 s). When the owner says "3D channel" / "explainer channel" / "zack style" /
+#   captions, HUD callouts, punchy sound, 32–45 s). When the owner says "3D channel" / "3D video channel" / "3D animation channel" / "Linchpin" / "explainer channel" / "zack style" /
 #   "cutaway" / names a projects/<video> → load `.claude/skills/zack-style-3d/` (ideas: `.claude/skills/viral-idea-hunter/` +
 #   `/viral-idea-hunter`) and follow ONLY its rules (Christian, Jobs, Stickman rules OFF). Code: blender_engine/ (Blender 5.2
 #   engine: studio, shaders, cutaways, CC0 humans, camera, render.py), remotion_studio/src/ (X3dVideo), tools/x3d_*.py|sh,
