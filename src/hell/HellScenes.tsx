@@ -398,7 +398,8 @@ export const S7: React.FC<ShotProps> = ({t}) => (
    length; both run off the right edge and fade (no end is drawn), and an equals sign locks them together. Uses the v3 clock (T3). ================= */
 export const S7b: React.FC<ShotProps> = ({t, T: T3}) => {
   const a = T3.whatever - 0.08;
-  const z = 1.0 + 0.04 * smooth((t - a) / 4.2);
+  /* slow push, then a quick 10 % push-in that STAYS on "punishment" (the second bar is the point of the line) */
+  const z = 1.0 + 0.04 * smooth((t - a) / 4.2) + 0.1 * smooth(clamp((t - (T3.punishN - 0.2)) / 0.3));
   const kL = smooth(clamp((t - (T3.lifeN - 0.25)) / 0.9));
   const kP = smooth(clamp((t - (T3.punishN - 0.25)) / 0.9));
   const kEq = ramp(t, T3.punishEnd - 0.05, 0.25);
@@ -426,8 +427,8 @@ export const S7b: React.FC<ShotProps> = ({t, T: T3}) => {
         <Desk t={t} warm={0.9} />
         <defs><linearGradient id="h7bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#fff" /><stop offset="0.62" stopColor="#fff" /><stop offset="0.93" stopColor="#fff" stopOpacity={0} /></linearGradient>
           <mask id="h7bfade"><rect width={1080} height={1920} fill="url(#h7bg)" /></mask></defs>
-        <g transform={`translate(540 760) scale(${z}) translate(-540 -760)`}>
-          <Callout x={540} y={330} text="SAME WORD = SAME LENGTH" sub="“ETERNAL” · BOTH TIMES" k={ramp(t, T3.whatever - 0.05, 0.25)} size={52} col="#FFE08A" />
+        <Callout x={540} y={330} text="SAME WORD = SAME LENGTH" sub="“ETERNAL” · BOTH TIMES" k={ramp(t, T3.whatever - 0.05, 0.25)} size={52} col="#FFE08A" />
+        <g transform={`translate(420 820) scale(${z}) translate(-420 -820)`}>
           {bar(640, kL, '#F2C24E', '#FFE7A0', 'ETERNAL LIFE', T3.lifeN, '#FFE08A')}
           {bar(990, kP, '#E2582E', '#FF9A60', 'ETERNAL PUNISHMENT', T3.punishN, '#FFB08A')}
           {/* the equals lock */}
