@@ -1,6 +1,6 @@
 # Christmas — "Was Christmas stolen from pagans?" — upload pack
 
-Video to upload: `out/christmas_v3_final.mp4` (v3, 50.9 s, −14.0 LUFS; v1 = out/christmas_final.mp4 is replaced).
+Video to upload: `out/christmas_v4_final.mp4` (v3, 50.9 s, −14.0 LUFS; v1 = out/christmas_final.mp4 is replaced).
 Tick "Altered or synthetic content" (ElevenLabs narrator + ElevenLabs score).
 
 ## Title (pick one)
@@ -22,6 +22,7 @@ Where the date comes from (sources):
 • Saturnalia ran 17–23 December — Macrobius, Saturnalia 1.10.
 • The first clear record of the sun god's feast on 25 December ("N. INVICTI") is the Chronograph of 354. The same book lists "VIII kal. Ian. natus Christus in Betleem Iudeae" (25 Dec, Christ born in Bethlehem); that list goes back to c. 336.
 • Tertullian (c. 200), Against the Jews 8, dates the Passion to 25 March.
+• Jewish tradition: God completes the years of the righteous to the day — Moses was born and died on 7 Adar (Talmud, Kiddushin 38a; Sotah 13b). Historians (Duchesne, Talley, McGowan) see this belief behind the Christian date.
 • Augustine, On the Trinity 4.5.9: Christ was believed conceived on the same day He suffered (25 March) — nine months later is 25 December.
 • For both sides: Andrew McGowan, "How December 25 Became Christmas" (Biblical Archaeology Review); Thomas Talley, The Origins of the Liturgical Year. Scholars still debate it — the "pagan" theory and the "calculation" theory both have defenders.
 

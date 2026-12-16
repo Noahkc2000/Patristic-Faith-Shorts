@@ -37,3 +37,15 @@
 - KEEP THE ACTION ABOVE THE CAPTIONS: writing hands, a held object, a placed box sit at y < 58 %; when the camera clamp
   stops the frame from going lower, lift the whole set inside the Cam (`translate(0 −200)`) and fill the opened floor.
 - A LABEL NEVER REPEATS THE CAPTION WORD (TERTULLIAN caption + "TERTULLIAN · CARTHAGE" stamp → "CARTHAGE · NORTH AFRICA").
+
+## Christmas v3 → v4 (owner 2026-12-16: "how clear was the story?" → "add the lines and make it 10/10")
+- THE STRANGEST STEP NEEDS ITS WHY, SAID AND PICTURED. "He was conceived on the day He died" made viewers ask "why would anyone
+  believe that?". Fix: one line of the reason ("Many believed the righteous die on the day their life began.") + an EXAMPLE
+  picture (Moses on Nebo — Jewish tradition: born and died 7 Adar) labelled "AN OLD JEWISH TRADITION · MOSES · DIED ON HIS
+  BIRTHDAY", then "So His life began on that same day" over Mary (CONCEIVED · 25 MARCH) | the cross (DIED · 25 MARCH).
+- ADDING A LINE WITHOUT BREAKING 55 s: re-voice the neighbouring sentence TOGETHER with the new one (one ElevenLabs clip,
+  same voice/settings, previous_text/next_text) and splice it with `voice_edit_clean.py --replace` (later spans first, so raw
+  times stay valid). A conclusion the narration already implies ("so nobody can show the sun feast came first" right before
+  "But Christians had been counting long before that") goes on screen or is left to the next line, not into the voice.
+- Labels never sit on a head: when a shot carries 2–3 stacked labels, lower the subject with the camera (cam y −150…−200).
+- Annunciation / "let it be": Mary's hand on her heart, the other relaxed — never both hands crossed in an X at the chest.

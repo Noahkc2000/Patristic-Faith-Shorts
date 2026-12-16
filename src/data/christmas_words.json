@@ -32,7 +32,7 @@
  {
   "word": "pagans.",
   "start": 2.14,
-  "end": 2.74
+  "end": 2.72
  },
  {
   "word": "Saturnalia.",
@@ -47,11 +47,11 @@
  {
   "word": "sun",
   "start": 4.82,
-  "end": 5.08
+  "end": 5.1
  },
  {
   "word": "god.",
-  "start": 5.08,
+  "start": 5.1,
   "end": 5.48
  },
  {
@@ -71,7 +71,7 @@
  },
  {
   "word": "check",
-  "start": 7.88,
+  "start": 7.86,
   "end": 8.12
  },
  {
@@ -127,11 +127,11 @@
  {
   "word": "god's",
   "start": 12.66,
-  "end": 13.04
+  "end": 13.06
  },
  {
   "word": "December",
-  "start": 13.04,
+  "start": 13.06,
   "end": 13.4
  },
  {
@@ -182,11 +182,11 @@
  {
   "word": "354.",
   "start": 16.56,
-  "end": 17.3
+  "end": 17.32
  },
  {
   "word": "In",
-  "start": 17.92,
+  "start": 17.94,
   "end": 18.28
  },
  {
@@ -202,11 +202,11 @@
  {
   "word": "calendar",
   "start": 18.68,
-  "end": 19.16
+  "end": 19.14
  },
  {
   "word": "that",
-  "start": 19.16,
+  "start": 19.14,
   "end": 19.48
  },
  {
@@ -222,11 +222,11 @@
  {
   "word": "Christ's",
   "start": 20.34,
-  "end": 21.02
+  "end": 21.0
  },
  {
   "word": "birth",
-  "start": 21.02,
+  "start": 21.0,
   "end": 21.1
  },
  {
@@ -277,7 +277,7 @@
  {
   "word": "that.",
   "start": 24.4,
-  "end": 24.82
+  "end": 24.84
  },
  {
   "word": "Around",
@@ -297,11 +297,11 @@
  {
   "word": "200,",
   "start": 25.9,
-  "end": 26.62
+  "end": 26.6
  },
  {
   "word": "Tertullian",
-  "start": 26.62,
+  "start": 26.6,
   "end": 27.56
  },
  {
@@ -316,7 +316,7 @@
  },
  {
   "word": "death",
-  "start": 28.58,
+  "start": 28.6,
   "end": 28.8
  },
  {
@@ -332,271 +332,316 @@
  {
   "word": "twenty-fifth.",
   "start": 29.36,
-  "end": 30.6
+  "end": 30.68
  },
  {
-  "word": "And",
-  "start": 30.6,
-  "end": 30.74
- },
- {
-  "word": "many",
-  "start": 30.74,
-  "end": 30.94
+  "word": "Many",
+  "start": 30.7,
+  "end": 30.82
  },
  {
   "word": "believed",
-  "start": 30.94,
-  "end": 31.34
+  "start": 30.82,
+  "end": 31.32
  },
  {
-  "word": "He",
-  "start": 31.34,
+  "word": "the",
+  "start": 31.32,
   "end": 31.58
  },
  {
-  "word": "was",
+  "word": "righteous",
   "start": 31.58,
-  "end": 31.68
+  "end": 31.96
  },
  {
-  "word": "conceived",
-  "start": 31.68,
-  "end": 32.22
- },
- {
-  "word": "on",
-  "start": 32.22,
-  "end": 32.5
- },
- {
-  "word": "that",
-  "start": 32.5,
-  "end": 32.66
- },
- {
-  "word": "same",
-  "start": 32.66,
-  "end": 33.0
- },
- {
-  "word": "day.",
-  "start": 33.0,
-  "end": 33.36
- },
- {
-  "word": "Now",
-  "start": 34.0,
-  "end": 34.08
- },
- {
-  "word": "count",
-  "start": 34.08,
-  "end": 34.4
- },
- {
-  "word": "nine",
-  "start": 34.4,
-  "end": 34.8
- },
- {
-  "word": "months",
-  "start": 34.8,
-  "end": 35.08
+  "word": "die",
+  "start": 31.96,
+  "end": 32.42
  },
  {
   "word": "on",
-  "start": 35.08,
-  "end": 35.32
+  "start": 32.42,
+  "end": 32.7
  },
  {
   "word": "the",
-  "start": 35.32,
-  "end": 35.44
- },
- {
-  "word": "calendar.",
-  "start": 35.44,
-  "end": 35.74
- },
- {
-  "word": "December",
-  "start": 36.38,
-  "end": 36.66
- },
- {
-  "word": "twenty-fifth.",
-  "start": 36.66,
-  "end": 37.72
- },
- {
-  "word": "The",
-  "start": 37.9,
-  "end": 38.0
- },
- {
-  "word": "oldest",
-  "start": 38.0,
-  "end": 38.38
- },
- {
-  "word": "reason",
-  "start": 38.38,
-  "end": 38.82
- },
- {
-  "word": "Christians",
-  "start": 38.82,
-  "end": 39.14
- },
- {
-  "word": "gave",
-  "start": 39.14,
-  "end": 39.6
- },
- {
-  "word": "wasn't",
-  "start": 39.6,
-  "end": 40.26
- },
- {
-  "word": "a",
-  "start": 40.26,
-  "end": 40.4
- },
- {
-  "word": "pagan",
-  "start": 40.4,
-  "end": 40.7
- },
- {
-  "word": "feast.",
-  "start": 40.7,
-  "end": 41.04
- },
- {
-  "word": "It",
-  "start": 41.5,
-  "end": 41.7
- },
- {
-  "word": "was",
-  "start": 41.7,
-  "end": 41.86
- },
- {
-  "word": "the",
-  "start": 41.86,
-  "end": 42.04
- },
- {
-  "word": "cross.",
-  "start": 42.04,
-  "end": 42.4
- },
- {
-  "word": "But",
-  "start": 43.06,
-  "end": 43.18
- },
- {
-  "word": "Christmas",
-  "start": 43.18,
-  "end": 43.54
- },
- {
-  "word": "can",
-  "start": 43.54,
-  "end": 43.9
- },
- {
-  "word": "still",
-  "start": 43.9,
-  "end": 44.26
- },
- {
-  "word": "turn",
-  "start": 44.26,
-  "end": 44.58
- },
- {
-  "word": "pagan.",
-  "start": 44.58,
-  "end": 44.98
- },
- {
-  "word": "When",
-  "start": 44.98,
-  "end": 45.6
- },
- {
-  "word": "we",
-  "start": 45.6,
-  "end": 45.76
- },
- {
-  "word": "forget",
-  "start": 45.76,
-  "end": 46.18
- },
- {
-  "word": "whose",
-  "start": 46.18,
-  "end": 46.5
- },
- {
-  "word": "birthday",
-  "start": 46.5,
-  "end": 46.88
- },
- {
-  "word": "it",
-  "start": 46.88,
-  "end": 47.12
- },
- {
-  "word": "is.",
-  "start": 47.12,
-  "end": 47.6
- },
- {
-  "word": "\"Unto",
-  "start": 47.96,
-  "end": 48.28
- },
- {
-  "word": "you",
-  "start": 48.28,
-  "end": 48.58
- },
- {
-  "word": "is",
-  "start": 48.58,
-  "end": 48.84
- },
- {
-  "word": "born",
-  "start": 48.84,
-  "end": 49.14
- },
- {
-  "word": "this",
-  "start": 49.14,
-  "end": 49.44
+  "start": 32.7,
+  "end": 32.86
  },
  {
   "word": "day",
-  "start": 49.44,
-  "end": 49.78
+  "start": 32.86,
+  "end": 33.06
+ },
+ {
+  "word": "their",
+  "start": 33.06,
+  "end": 33.26
+ },
+ {
+  "word": "life",
+  "start": 33.26,
+  "end": 33.5
+ },
+ {
+  "word": "began.",
+  "start": 33.5,
+  "end": 34.02
+ },
+ {
+  "word": "So",
+  "start": 34.58,
+  "end": 34.88
+ },
+ {
+  "word": "His",
+  "start": 35.1,
+  "end": 35.3
+ },
+ {
+  "word": "life",
+  "start": 35.3,
+  "end": 35.58
+ },
+ {
+  "word": "began",
+  "start": 35.58,
+  "end": 35.98
+ },
+ {
+  "word": "on",
+  "start": 35.98,
+  "end": 36.24
+ },
+ {
+  "word": "that",
+  "start": 36.24,
+  "end": 36.42
+ },
+ {
+  "word": "same",
+  "start": 36.42,
+  "end": 36.72
+ },
+ {
+  "word": "day.",
+  "start": 36.72,
+  "end": 37.08
+ },
+ {
+  "word": "Now",
+  "start": 37.62,
+  "end": 37.82
+ },
+ {
+  "word": "count",
+  "start": 37.82,
+  "end": 38.14
+ },
+ {
+  "word": "nine",
+  "start": 38.14,
+  "end": 38.54
+ },
+ {
+  "word": "months",
+  "start": 38.54,
+  "end": 38.82
+ },
+ {
+  "word": "on",
+  "start": 38.82,
+  "end": 39.04
+ },
+ {
+  "word": "the",
+  "start": 39.04,
+  "end": 39.16
+ },
+ {
+  "word": "calendar.",
+  "start": 39.16,
+  "end": 39.46
+ },
+ {
+  "word": "December",
+  "start": 40.12,
+  "end": 40.4
+ },
+ {
+  "word": "twenty-fifth.",
+  "start": 40.4,
+  "end": 41.46
+ },
+ {
+  "word": "The",
+  "start": 41.62,
+  "end": 41.72
+ },
+ {
+  "word": "oldest",
+  "start": 41.72,
+  "end": 42.1
+ },
+ {
+  "word": "reason",
+  "start": 42.1,
+  "end": 42.56
+ },
+ {
+  "word": "Christians",
+  "start": 42.56,
+  "end": 42.86
+ },
+ {
+  "word": "gave",
+  "start": 42.86,
+  "end": 43.36
+ },
+ {
+  "word": "wasn't",
+  "start": 43.36,
+  "end": 43.98
  },
  {
   "word": "a",
-  "start": 49.78,
-  "end": 50.06
+  "start": 43.98,
+  "end": 44.12
+ },
+ {
+  "word": "pagan",
+  "start": 44.12,
+  "end": 44.44
+ },
+ {
+  "word": "feast.",
+  "start": 44.44,
+  "end": 44.76
+ },
+ {
+  "word": "It",
+  "start": 45.24,
+  "end": 45.44
+ },
+ {
+  "word": "was",
+  "start": 45.44,
+  "end": 45.6
+ },
+ {
+  "word": "the",
+  "start": 45.6,
+  "end": 45.82
+ },
+ {
+  "word": "cross.",
+  "start": 45.82,
+  "end": 46.12
+ },
+ {
+  "word": "But",
+  "start": 46.78,
+  "end": 46.92
+ },
+ {
+  "word": "Christmas",
+  "start": 46.92,
+  "end": 47.26
+ },
+ {
+  "word": "can",
+  "start": 47.26,
+  "end": 47.62
+ },
+ {
+  "word": "still",
+  "start": 47.62,
+  "end": 47.98
+ },
+ {
+  "word": "turn",
+  "start": 47.98,
+  "end": 48.32
+ },
+ {
+  "word": "pagan.",
+  "start": 48.32,
+  "end": 48.72
+ },
+ {
+  "word": "When",
+  "start": 48.72,
+  "end": 49.32
+ },
+ {
+  "word": "we",
+  "start": 49.32,
+  "end": 49.5
+ },
+ {
+  "word": "forget",
+  "start": 49.5,
+  "end": 49.9
+ },
+ {
+  "word": "whose",
+  "start": 49.9,
+  "end": 50.22
+ },
+ {
+  "word": "birthday",
+  "start": 50.22,
+  "end": 50.62
+ },
+ {
+  "word": "it",
+  "start": 50.62,
+  "end": 50.86
+ },
+ {
+  "word": "is.",
+  "start": 50.86,
+  "end": 51.38
+ },
+ {
+  "word": "\"Unto",
+  "start": 51.74,
+  "end": 52.02
+ },
+ {
+  "word": "you",
+  "start": 52.02,
+  "end": 52.28
+ },
+ {
+  "word": "is",
+  "start": 52.28,
+  "end": 52.56
+ },
+ {
+  "word": "born",
+  "start": 52.56,
+  "end": 52.86
+ },
+ {
+  "word": "this",
+  "start": 52.86,
+  "end": 53.18
+ },
+ {
+  "word": "day",
+  "start": 53.18,
+  "end": 53.5
+ },
+ {
+  "word": "a",
+  "start": 53.5,
+  "end": 53.8
  },
  {
   "word": "Saviour.\"",
-  "start": 50.06,
-  "end": 50.4
+  "start": 53.8,
+  "end": 54.14
  }
 ]

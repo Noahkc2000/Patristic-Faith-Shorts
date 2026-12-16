@@ -449,3 +449,70 @@ export const CalWall: React.FC<{t: number; tone?: 'warm' | 'dusk'}> = ({t, tone 
       {[[-8, -6], [6, -10], [0, 4]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={9} fill="#C8262A" stroke={INK} strokeWidth={3} />)}</g>
   </g>
 );
+
+/** Mount Nebo at sunset (Deuteronomy 34:1–4) — v4 2026-12-16, for "Many believed the righteous die on the day their life began"
+ *  (Jewish tradition: Moses was born and died on 7 Adar — b. Kiddushin 38a, b. Sotah 13b). Looking WEST from the summit, as
+ *  the place really is: the rounded limestone top of Nebo with scrub (no trees), the Moab slopes falling away, the Jordan
+ *  valley floor with the river's dark thicket ribbon, the green oasis of Jericho with flat roofs, the Dead Sea to the left,
+ *  and the Judean hills beyond with the sun going down behind them. Ridges are long and rounded — never pyramids. */
+export const NeboView: React.FC<{t: number}> = ({t}) => {
+  const ridge = (y: number, amp: number, seed: number) => {
+    const p: string[] = [];
+    for (let x = -400; x <= 1480; x += 40) { const k = x / 1080; p.push(`L ${x} ${(y - Math.sin(k * 3.1 + seed) * amp * 0.6 - Math.sin(k * 7.7 + seed * 2) * amp * 0.25 - Math.sin(k * 1.3 + seed * 3) * amp * 0.5).toFixed(1)}`); }
+    return `M -400 2600 ${p.join(' ')} L 1480 2600 Z`;
+  };
+  return (
+    <g>
+      <defs>
+        <linearGradient id="nbSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#3A3E6A" /><stop offset="0.45" stopColor="#B4708A" /><stop offset="0.8" stopColor="#F2A868" /><stop offset="1" stopColor="#FFD69A" /></linearGradient>
+        <linearGradient id="nbSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#E8B890" /><stop offset="1" stopColor="#B88A8A" /></linearGradient>
+      </defs>
+      <rect x={-400} y={-400} width={1880} height={1700} fill="url(#nbSky)" />
+      {/* long thin cloud rows lit from below by the setting sun */}
+      {[[200, 640, 520], [760, 720, 420], [-100, 820, 380], [980, 880, 300]].map(([x, y, w], i) => (
+        <g key={i} transform={`translate(${x + Math.sin(t * 0.15 + i) * 8} ${y})`}>
+          <path d={`M ${-w / 2} 0 Q ${-w / 4} -26 0 -18 Q ${w / 4} -34 ${w / 2} 0 Z`} fill="#8A5A78" opacity={0.75} />
+          <path d={`M ${-w / 2} 0 Q 0 10 ${w / 2} 0`} stroke="#FFC890" strokeWidth={5} fill="none" opacity={0.8} />
+        </g>
+      ))}
+      {/* the sun setting behind the Judean hills (kept to the right, away from any head) */}
+      <circle cx={860} cy={1050} r={70} fill="#FFE6B0" />
+      <g style={{mixBlendMode: 'screen'}}><circle cx={860} cy={1050} r={230} fill="#FFB870" opacity={0.35} style={{filter: 'blur(50px)'}} /></g>
+      {/* Judean hills — far, hazy, long and rounded */}
+      <path d={ridge(1075, 46, 1.3)} fill="#8E6A86" />
+      <path d={ridge(1110, 30, 4.1)} fill="#9E7A88" opacity={0.9} />
+      {/* the Jordan valley floor */}
+      <rect x={-400} y={1110} width={1880} height={300} fill="#C89A80" />
+      <rect x={-400} y={1110} width={1880} height={40} fill="#E0B090" opacity={0.6} />
+      {/* the Dead Sea to the left (south-west), catching the sky */}
+      <path d="M -400 1150 Q -100 1132 160 1142 Q 330 1150 360 1168 Q 300 1196 60 1204 Q -200 1210 -400 1206 Z" fill="url(#nbSea)" stroke="#7A5A60" strokeWidth={3} />
+      <path d="M 40 1160 L 250 1158 M -80 1176 L 180 1174" stroke="#FFE2B8" strokeWidth={3} opacity={0.7} />
+      {/* the Jordan's thicket ribbon winding down into the sea */}
+      <path d="M 1100 1116 Q 980 1130 1000 1146 Q 1020 1162 880 1170 Q 720 1176 760 1188 Q 800 1200 560 1196 Q 420 1190 360 1172" stroke="#4E5A3A" strokeWidth={14} fill="none" strokeLinecap="round" />
+      {/* Jericho: the green oasis with flat-roofed houses */}
+      <ellipse cx={640} cy={1158} rx={110} ry={20} fill="#5E6E40" />
+      {[[590, 1150], [612, 1146], [640, 1152], [668, 1147], [694, 1153]].map(([x, y], i) => <rect key={i} x={x - 8} y={y - 10} width={16} height={10} fill="#E2CFA8" stroke="#5A4A3A" strokeWidth={1.5} />)}
+      {[560, 720, 760].map((x, i) => <g key={i}><path d={`M ${x} 1160 L ${x + 2} 1134`} stroke="#4A3A28" strokeWidth={3} /><ellipse cx={x + 2} cy={1132} rx={12} ry={5} fill="#4E6236" /></g>)}
+      {/* the plains of Moab and the slopes of Nebo falling away (mid distance, warmer, more detail) */}
+      <path d={ridge(1300, 40, 2.2)} fill="#9A6E56" />
+      <path d={ridge(1300, 40, 2.2)} fill="none" stroke="#6A4A3A" strokeWidth={3} />
+      <path d={ridge(1400, 55, 5.7)} fill="#86604A" />
+      <TexPath d={ridge(1400, 55, 5.7)} name="dirt" s={0.7} blend="multiply" o={0.35} />
+      {/* the summit: rounded limestone, ledges, boulders, low scrub */}
+      <path d="M -400 1500 Q 100 1452 520 1478 Q 860 1500 1480 1640 L 1480 2600 L -400 2600 Z" fill="#B89A78" stroke={INK} strokeWidth={6} />
+      <TexPath d="M -400 1500 Q 100 1452 520 1478 Q 860 1500 1480 1640 L 1480 2600 L -400 2600 Z" name="dirt" s={0.9} blend="multiply" o={0.45} />
+      <TexPath d="M -400 1500 Q 100 1452 520 1478 Q 860 1500 1480 1640 L 1480 2600 L -400 2600 Z" name="cracks" s={1.1} blend="multiply" o={0.25} />
+      <path d="M -400 1560 Q 200 1530 700 1560 M -400 1640 Q 300 1610 900 1660" stroke="#8A6E54" strokeWidth={4} fill="none" opacity={0.7} />
+      {[[760, 1520, 70], [930, 1560, 50], [-60, 1500, 60], [120, 1490, 34]].map(([x, y, r], i) => (
+        <g key={i}><ellipse cx={x} cy={y + r * 0.5} rx={r * 1.1} ry={r * 0.18} fill="#3A2A1E" opacity={0.35} />
+          <path d={`M ${x - r} ${y + r * 0.45} Q ${x - r * 0.9} ${y - r * 0.5} ${x - r * 0.1} ${y - r * 0.6} Q ${x + r * 0.9} ${y - r * 0.4} ${x + r} ${y + r * 0.45} Z`} fill="#C8AE8C" stroke={INK} strokeWidth={5} />
+          <path d={`M ${x - r * 0.5} ${y - r * 0.2} Q ${x} ${y - r * 0.45} ${x + r * 0.6} ${y - r * 0.15}`} stroke="#E8D4B4" strokeWidth={4} fill="none" /></g>
+      ))}
+      {[[560, 1500], [640, 1508], [40, 1486], [1040, 1600], [220, 1494]].map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y}) rotate(${Math.sin(t * 1.3 + i) * 2})`}>
+          {[-18, -6, 6, 18].map((a) => <path key={a} d={`M 0 0 Q ${a * 0.6} -16 ${a} -26`} stroke="#6A7044" strokeWidth={5} strokeLinecap="round" fill="none" />)}
+        </g>
+      ))}
+    </g>
+  );
+};

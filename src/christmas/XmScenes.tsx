@@ -15,8 +15,9 @@ import {Label, Stamp, Wrap, clamp, lerp, ramp, smooth} from '../joseph/JosephSce
 import {HerodianLamp, LampGlow, ReedPenHeld} from '../props/Period1st';
 import * as M from '../manger/MangerSets';
 import {CardSky, CardStable, DeskTop, StudyRoom, WoodManger, HouseInside} from '../wisemen/WmSets';
-import {CalWall, CalendarPage, ChristmasTree, TertPage, Codex, CrossHill, GiftBox, INK, LivingRoom, NativitySet, RomanDining, RomanTable, SolStatue, Sofa} from './XmSets';
+import {CalWall, CalendarPage, ChristmasTree, TertPage, Codex, CrossHill, GiftBox, INK, LivingRoom, NativitySet, NeboView, RomanDining, RomanTable, SolStatue, Sofa} from './XmSets';
 import {ShotProps, T} from './xmTimes';
+import {StaffHeld} from '../war/WarScenes';
 
 const FONT = "'Montserrat', 'Arial Black', sans-serif";
 const R = (l: Look): Look => ({...l, hairReal: true, roundShoulders: true} as Look);
@@ -62,6 +63,12 @@ const SHEP_OLD: Look = R(withCleanBeard({skin: '#C08A5E', skinShade: '#A06E44', 
 const SHEP_YOUNG: Look = R({skin: '#C8946A', skinShade: '#A87650', robe: '#A88A62', robeShade: '#887048', sleeves: 'normal', sleeveColor: '#A88A62',
   belt: '#3A2A1C', hair: '#2A1C12', hairStyle: 'short', beard: 'none', feet: '#4A3020',
   face: {eyeGap: 46, eyeScale: 1.05, eyeShape: 'round', nose: 'button', brow: 1.0, blush: 0.2, smile: 0.3}} as Look);
+
+/** Moses at 120 on Mount Nebo (Deuteronomy 34:1–7: "his eye was not dim, nor his natural force abated"): white hair and a
+ *  long white beard as in the icons, plain wool tunic, a brown mantle over the shoulders, a shepherd's staff. Strong, not frail. */
+const MOSES: Look = R(withCleanBeard({skin: '#C08A60', skinShade: '#A06E48', robe: '#C2AE8A', robeShade: '#A28E6C', sleeves: 'normal', sleeveColor: '#C2AE8A',
+  belt: '#5A3E26', himation: '#7A5638', hair: '#E6E0D6', hairStyle: 'short', head: 'headcloth', headColor: '#D8CCB0', beard: 'full', beardColor: '#ECE6DC', feet: '#5A3E26',
+  face: {eyeGap: 45, eyeShape: 'deep', nose: 'hook', stache: 'full', lines: true, brow: 0.95, blush: 0, smile: 0.1, hollowSoft: true}} as Look));
 
 const WARM = {color: '#FFD09A', angle: 120, strength: 0.75};
 const LAMP = {color: '#FFB86A', angle: 140, strength: 0.8};
@@ -353,7 +360,7 @@ export const S10: React.FC<ShotProps> = ({t}) => {
           </g>
         </Cam>
         <Stamp text="c. AD 200" t={t} at={T.y200 - 0.05} y={300} />
-        <Stamp text="CARTHAGE · NORTH AFRICA" t={t} at={T.tertullian} y={360} />
+        <Stamp text="EARLY CHRISTIAN WRITER · CARTHAGE" t={t} at={T.tertullian} y={360} />
       </Svg>
     </Wrap>
   );
@@ -392,21 +399,44 @@ export const S10b: React.FC<ShotProps> = ({t}) => (
   </Wrap>
 );
 
+/* ======================= S10d (v4): "Many believed the righteous die on the day their life began." — Moses on Nebo =======================
+   The belief needs an EXAMPLE the viewer can see (VISUAL_STORYTELLING ladder: example rung): Jewish tradition says Moses died on
+   his birthday, 7 Adar (b. Kiddushin 38a; b. Sotah 13b). He looks out over the land at sunset (Deut 34:1–4), the staff planted. */
+export const S10d: React.FC<ShotProps> = ({t}) => {
+  const look = smooth((t - (T.righteous - 0.2)) / 0.8);
+  return (
+    <Wrap t={t} seed="xm10d" grade="covenant" light={DUSK} particles="dust">
+      <Svg>
+        <Cam t={t} keys={[{t: T.many - 0.1, x: 540, y: 1010, z: 1.1}, {t: T.began1 - 0.3, x: 510, y: 1025, z: 1.18, ease: 'sine'}, {t: T.began1 - 0.05, x: 430, y: 1000, z: 1.42, ease: 'expo'}, {t: T.so2, x: 420, y: 1005, z: 1.48, ease: 'sine'}]}>
+          <NeboView t={t} />
+          <CharacterRig look={MOSES} holy x={330} y={1500} scale={0.92} t={t} seed={141} turn={0.25 + 0.3 * look} turnMode="threeQuarter"
+            aim={[0.35 + 0.5 * look, -0.05]} pitch={-0.05} acting={[[-1, 'calm', 0.5], [T.righteous, 'awe', 0.45]] as Acting}
+            hands={{l: [-104, -218], r: [200, -300]}} handShape={{r: 'grip'} as Hands} hold={{r: <StaffHeld foot={300} />}} elbowsAtSides light={DUSK} formLight bounce="#B08A6A" />
+        </Cam>
+        <Stamp text="AN OLD JEWISH TRADITION" t={t} at={T.many} y={300} />
+        <Label x={540} y={410} text="MOSES" size={96} color="#FFFFFF" t={t} at={T.righteous} />
+        <Label x={540} y={520} text="DIED ON" size={84} color="#FFD93B" t={t} at={T.began1 - 0.1} />
+        <Label x={540} y={620} text="HIS BIRTHDAY" size={96} color="#FFD93B" t={t} at={T.began1 + 0.05} />
+      </Svg>
+    </Wrap>
+  );
+};
+
 /* ======================= S11 (28.45 → 31.5): "…conceived on that same day." — the cross | Nazareth, both 25 MARCH ======================= */
 export const S11: React.FC<ShotProps> = ({t}) => {
-  const split = smooth((t - (T.conceived - 0.3)) / 0.5);
+  const split = smooth((t - (T.began2 + 0.2)) / 0.5);
   const same = ramp(t, T.same - 0.05, 0.25);
   return (
     <Wrap t={t} seed="xm11" grade="revelation" light={WARM} particles="dust">
       <Svg>
         {/* right half: Mary in the house at Nazareth, light from the window (Luke 1:26–38) */}
         <g>
-          <Cam t={t} keys={[{t: T.many - 0.1, x: 640, y: 850, z: 1.3}, {t: T.count, x: 660, y: 840, z: 1.42, ease: 'sine'}]}>
+          <Cam t={t} keys={[{t: T.so2 - 0.1, x: 640, y: 850, z: 1.3}, {t: T.count, x: 660, y: 840, z: 1.42, ease: 'sine'}]}>
             <g transform="translate(0 -600)">
               <HouseInside t={t} doorLight={1.2} />
               <g style={{mixBlendMode: 'screen'}}>{Array.from({length: 5}).map((_, i) => <path key={i} d={`M ${300 + i * 30} 1100 L ${520 + i * 60} 1900 L ${580 + i * 60} 1900 L ${330 + i * 30} 1100 Z`} fill="#FFE8B0" opacity={0.12} />)}</g>
               <CharacterRig look={MARY} holy x={680} y={1700} scale={1.0} t={t} seed={92} turn={-0.25} turnMode="threeQuarter" aim={[-0.5, -0.5]} pitch={-0.25}
-                acting={[[-1, 'awe', 0.5]] as Acting} hands={{l: [-40, -300], r: [36, -300]}} handShape={{l: 'open', r: 'open'} as Hands} elbowsAtSides light={WARM} formLight bounce="#A88E6C" />
+                acting={[[-1, 'awe', 0.5]] as Acting} hands={{l: [-104, -218], r: [34, -330]}} handShape={{l: 'relaxed', r: 'open'} as Hands} elbowsAtSides light={WARM} formLight bounce="#A88E6C" />
             </g>
           </Cam>
         </g>
@@ -415,15 +445,17 @@ export const S11: React.FC<ShotProps> = ({t}) => {
           <g clipPath="url(#xm11clip)">
             <defs><clipPath id="xm11clip"><rect x={0} y={0} width={540 * split} height={1920} /></clipPath></defs>
             <g transform={`translate(${-540 * (1 - split)} 0)`}>
-              <Cam t={t} keys={[{t: T.many - 0.1, x: 540, y: 1000, z: 1.1}, {t: T.count, x: 540, y: 980, z: 1.15, ease: 'sine'}]}><g transform="translate(-270 0)"><CrossHill t={t} sky="dusk" /></g></Cam>
+              <Cam t={t} keys={[{t: T.so2 - 0.1, x: 540, y: 1000, z: 1.1}, {t: T.count, x: 540, y: 980, z: 1.15, ease: 'sine'}]}><g transform="translate(-270 0)"><CrossHill t={t} sky="dusk" /></g></Cam>
             </g>
             <rect x={540 * split - 6} y={0} width={12} height={1920} fill="#FFFFFF" />
           </g>
         )}
-        <Label x={270} y={680} text="25 MARCH" size={64} color="#FFD93B" t={t} at={T.conceived} />
-        <Label x={810} y={680} text="25 MARCH" size={64} color="#FFD93B" t={t} at={T.conceived + 0.15} />
-        {same > 0.01 && <Label x={540} y={560} text="SAME DAY" size={100} color="#FFFFFF" t={t} at={T.same - 0.05} />}
-        <Stamp text="AUGUSTINE · ON THE TRINITY 4.5" t={t} at={T.many} y={300} />
+        <Label x={810} y={580} text="CONCEIVED" size={60} color="#FFFFFF" t={t} at={T.began2 - 0.1} />
+        <Label x={810} y={680} text="25 MARCH" size={64} color="#FFD93B" t={t} at={T.began2 + 0.05} />
+        {split > 0.3 && <Label x={270} y={580} text="DIED" size={60} color="#FFFFFF" t={t} at={T.began2 + 0.45} />}
+        {split > 0.3 && <Label x={270} y={680} text="25 MARCH" size={64} color="#FFD93B" t={t} at={T.began2 + 0.5} />}
+        {same > 0.01 && <Label x={540} y={385} text="SAME DAY" size={100} color="#FFFFFF" t={t} at={T.same - 0.05} />}
+        <Stamp text="AUGUSTINE · ON THE TRINITY 4.5" t={t} at={T.so2} y={285} />
       </Svg>
     </Wrap>
   );
