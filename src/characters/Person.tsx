@@ -1351,6 +1351,18 @@ export const Person: React.FC<PersonProps> = ({
         </g>
       );
       ticks(ww, my - cL, my - cR);
+    } else if (open > 3 && str >= 0.4 && !mouthOpen) {
+      // AU20+26 fear mouth: wide, flat top lip pulled back, deep lower lip, a strip of upper teeth — reads at phone size
+      const ww = Math.max(w * 1.0, 16), h = open * (1.25 + 0.45 * str), t0 = my - 1;
+      const d = `M ${-ww} ${t0 + 4 - cL} C ${-ww * 0.5} ${t0 - 3} ${ww * 0.5} ${t0 - 3} ${ww} ${t0 + 4 - cR} C ${ww * 0.75} ${t0 + h} ${-ww * 0.75} ${t0 + h} ${-ww} ${t0 + 4 - cL} Z`;
+      main = (
+        <g transform={`translate(${dx} 0)`}>
+          <clipPath id={`${uid}fmx`}><path d={d} /></clipPath>
+          <path d={d} fill="#3B1512" />
+          <g clipPath={`url(#${uid}fmx)`}><rect x={-ww} y={t0 - 4} width={ww * 2} height={8} fill="#F4EEE4" /></g>
+          <path d={d} fill="none" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        </g>
+      );
     } else if (open > 3) {
       // generic open mouth; with stretch it becomes the wide, flat, corners-back mouth of dread
       const ww = Math.max(w * 0.85, 12);

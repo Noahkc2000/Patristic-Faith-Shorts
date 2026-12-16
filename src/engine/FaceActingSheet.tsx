@@ -32,7 +32,7 @@ const Head: React.FC<{look: Look; holy?: boolean; perf: PerformanceInput; cx: nu
       <defs><clipPath id={id}><rect x={cx - CW / 2 + 3} y={top} width={CW - 6} height={clipH} rx={14} /></clipPath></defs>
       <rect x={cx - CW / 2 + 3} y={top} width={CW - 6} height={clipH} rx={14} fill={holy ? '#E9DCC0' : '#E4D8C2'} />
       <g clipPath={`url(#${id})`}>
-        <ActingPerson look={look} holy={holy} t={t} seed={seed} x={cx} y={top + 40 + 584 * scale} scale={scale} flip={facing < 0}
+        <ActingPerson look={look} holy={holy} t={t} seed={seed} x={cx} y={top + 100 + 584 * scale} scale={scale} flip={facing < 0}
           performance={perf} autoPose={false} life={{blink: 0, dart: [0, 0]}} roundShoulders />
       </g>
     </g>
@@ -61,7 +61,7 @@ export const FaceActingSheet: React.FC = () => {
                   return (
                     <g key={c.name}>
                       <Head look={c.look} holy={c.holy} perf={perf} cx={CW * i + CW / 2} top={top + 34} t={2.4} seed={i * 7 + 3} />
-                      {c.holy && shown !== n && <text x={CW * i + CW / 2} y={top + RH - 8} textAnchor="middle" fontFamily={FONT} fontWeight={700} fontSize={17} fill="#7A2C22">→ {shown}</text>}
+                      {c.holy && shown !== n && <text x={CW * i + CW / 2} y={top + RH - 12} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={18} fill="#FFF3D6" stroke="#2B1D12" strokeWidth={4} paintOrder="stroke">→ {shown}</text>}
                     </g>
                   );
                 })}
@@ -103,7 +103,7 @@ export const FaceActingDemo: React.FC = () => {
                 <defs><clipPath id={id}><rect x={cx - 255} y={top} width={510} height={760} rx={20} /></clipPath></defs>
                 <rect x={cx - 255} y={top} width={510} height={760} rx={20} fill="#E4D8C2" />
                 <g clipPath={`url(#${id})`}>
-                  <ActingPerson look={c.look} holy={c.holy} t={t} seed={i * 5 + 1} x={cx} y={top + 70 + 584 * 1.45} scale={1.45} performance={d.perf} autoPose={false} roundShoulders />
+                  <ActingPerson look={c.look} holy={c.holy} t={t} seed={i * 5 + 1} x={cx} y={top + 40 + 709 * 1.8} scale={1.8} performance={d.perf} autoPose={false} roundShoulders />
                 </g>
               </g>
             );
