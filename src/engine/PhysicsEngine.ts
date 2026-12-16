@@ -429,11 +429,20 @@ export function shakeAt(t: number, impacts: {at: number; amp?: number; frames?: 
  *  • The hips rise and fall TWICE per stride (high at mid-stance, low at heel strike). NO side-to-side rocking.
  *  • Arms swing opposite to the legs; a small constant lean into the walk (bigger when faster).
  *  Returns foot offsets along the walk (fwd, + = ahead of the hips), lift, foot pitch, hip bob, arm swing. */
-export function plantedStride(t: number, o: {speed?: number; stepsPerSec?: number; seed?: number; liftH?: number} = {}) {
+export function plantedStride(t: number, o: {speed?: number; stepsPerSec?: number; seed?: number; liftH?: number;
+  /** opt-in (MotionLibrary 2026-12-16): fraction of the stride each foot is planted (walk 0.62 default; run ≈ 0.35 = a flight
+   *  phase in which BOTH feet are off the ground — the hips are then HIGHEST in the air, lowest at mid-stance) */
+  duty?: number;
+  /** opt-in 0..1: antalgic limp on the LEFT leg — its stance is shortened (the body hurries off it), the head/hips dip on the
+   *  good leg, steps uneven. 0 = the normal walk (identical numbers). */
+  limp?: number} = {}) {
   const sps = o.stepsPerSec ?? 1.7, speed = o.speed ?? 110;
   const L = Math.max(10, Math.abs(speed) / sps);                      // step length (rig units)
-  const ph = t * sps / 2 + (o.seed ?? 0) * 0.137;                     // one stride = 2 steps
-  const duty = 0.62;                                                  // each foot is on the ground 62 % of the stride
+  const limp = clamp(o.limp ?? 0, 0, 1);
+  const ph0 = t * sps / 2 + (o.seed ?? 0) * 0.137;                    // one stride = 2 steps
+  // limp: a monotone phase warp that speeds up the half of the stride where the left (bad) foot carries the weight
+  const ph = limp > 0 ? ph0 + (limp * 0.3) * (1 - Math.cos(2 * Math.PI * (ph0 - 0.05))) / (2 * Math.PI) : ph0;
+  const duty = o.duty ?? 0.62;                                        // each foot is on the ground 62 % of the stride
   const H = L * duty;                                                 // half the foot's travel: stance covers speed × stanceTime = 2·L·duty
   const foot = (off: number) => {
     const p = (((ph + off) % 1) + 1) % 1;
@@ -446,10 +455,15 @@ export function plantedStride(t: number, o: {speed?: number; stepsPerSec?: numbe
     return {fwd: H * (-1 + 2 * e), lift: Math.sin(Math.PI * q) * (o.liftH ?? 12), pitch: 10 * Math.sin(Math.PI * q), planted: false};
   };
   const a = ph * 2 * Math.PI;
+  const run = duty < 0.5;
+  // run: hips lowest at mid-stance (knee flexion absorbs the landing), highest in the flight phase — the opposite of a walk
+  const bob0 = run ? -(0.5 + 0.5 * Math.cos(2 * a + Math.PI * 2 * duty)) * 14 : -(0.5 - 0.5 * Math.cos(2 * a + Math.PI * 2 * 0.31)) * 7;
+  // limp: the hips/head DROP onto the good (right) leg — a one-sided dip once per stride
+  const limpDip = limp > 0 ? limp * 7 * Math.max(0, Math.sin(a - Math.PI * 1.15)) ** 2 : 0;
   return {
     stepLen: L,
     footL: foot(0), footR: foot(0.5),
-    hipBob: -(0.5 - 0.5 * Math.cos(2 * a + Math.PI * 2 * 0.31)) * 7,  // 2 bobs per stride, peak at mid-stance (≈31 % in)
+    hipBob: duty === 0.62 && limp === 0 ? -(0.5 - 0.5 * Math.cos(2 * a + Math.PI * 2 * 0.31)) * 7 : bob0 + limpDip,  // walk: 2 bobs per stride, peak at mid-stance (≈31 % in)
     armL: -Math.sin(a + 0.6) * 18, armR: Math.sin(a + 0.6) * 18,       // opposite to the same-side leg, a touch late
     lean: Math.min(4, 1 + Math.abs(speed) / 90),
   };
