@@ -15,7 +15,7 @@ import {Label, Stamp, Wrap, clamp, lerp, ramp, smooth} from '../joseph/JosephSce
 import {HerodianLamp, LampGlow, ReedPenHeld} from '../props/Period1st';
 import * as M from '../manger/MangerSets';
 import {CardSky, CardStable, DeskTop, StudyRoom, WoodManger, HouseInside} from '../wisemen/WmSets';
-import {CalWall, CalendarPage, ChristmasTree, Codex, CrossHill, GiftBox, INK, LivingRoom, NativitySet, RomanDining, RomanTable, SolStatue, Sofa} from './XmSets';
+import {CalWall, CalendarPage, ChristmasTree, TertPage, Codex, CrossHill, GiftBox, INK, LivingRoom, NativitySet, RomanDining, RomanTable, SolStatue, Sofa} from './XmSets';
 import {ShotProps, T} from './xmTimes';
 
 const FONT = "'Montserrat', 'Arial Black', sans-serif";
@@ -29,9 +29,9 @@ type Hands = React.ComponentProps<typeof CharacterRig>['handShape'];
 /* ============================== cast (casting cards: docs/christmas/script.md) ============================== */
 /** present day: DAN (late 20s, grey hoodie, jeans) makes the claim; MAYA (his sister, cream sweater, a mug) doubts it;
  *  LEO (their nephew, ~8, red jumper) tears paper at the end. Modern clothes = `modern` on the Look. */
-const DAN: Look = R({skin: '#E2B48C', skinShade: '#C49670', robe: '#7A808A', robeShade: '#5E646E', sleeves: 'normal', sleeveColor: '#7A808A',
+const DAN: Look = R(withCleanBeard({skin: '#E2B48C', skinShade: '#C49670', robe: '#7A808A', robeShade: '#5E646E', sleeves: 'normal', sleeveColor: '#7A808A',
   hair: '#3A2A1E', hairStyle: 'short', beard: 'short', beardColor: '#3A2A1E', modern: {pants: '#2E4A6E', shoes: '#E8E8E8', hood: true},
-  face: {eyeGap: 45, eyeScale: 0.96, eyeShape: 'almond', nose: 'long', brow: 1.1, blush: 0, smile: 0.3}} as Look);
+  face: {eyeGap: 45, eyeScale: 0.96, eyeShape: 'almond', nose: 'long', brow: 1.1, blush: 0, smile: 0.3}} as Look));
 const MAYA: Look = R({skin: '#C8946A', skinShade: '#A87650', robe: '#E8D8BC', robeShade: '#CCBA9A', sleeves: 'normal', sleeveColor: '#E8D8BC',
   hair: '#1E1410', hairStyle: 'bob', beard: 'none', modern: {pants: '#3A3A44', shoes: '#5A3A2A'},
   face: {eyeGap: 44, eyeScale: 1.0, eyeShape: 'round', nose: 'button', brow: 1.0, blush: 0.25, smile: 0.25}} as Look);
@@ -117,14 +117,14 @@ const FactStamp: React.FC<{x: number; y: number; t: number; at: number; text?: s
   );
 };
 
-/* ======================= S1 HOOK (0 → 2.45): the living room — Dan points at the tree: "stolen from pagans" ======================= */
+/* ======================= S1 HOOK (0 → T.saturnalia1 − 0.35 ≈ 3.4 s): the living room — Dan points at the tree: "stolen from pagans" ======================= */
 const ROOM_P = {dan: {x: 600, y: 1690, s: 0.98}, maya: {x: 845, y: 1700, s: 0.94}, tree: {x: 260, y: 1600, s: 1.08}};
 export const S1Picture: React.FC<{t: number}> = ({t}) => {
   const lit = smooth((t - 0.75) / 0.45);                               // 1.0 s event: the tree lights switch on, tier by tier
   return (
     <Wrap t={t} seed="xm1" grade="covenant" light={WARM} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: 0, x: 560, y: 1140, z: 1.3}, {t: 0.8, x: 565, y: 1138, z: 1.34, ease: 'sine'}, {t: 1.05, x: 590, y: 1110, z: 1.56, ease: 'expo'}, {t: 2.5, x: 600, y: 1105, z: 1.64, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: 0, x: 560, y: 1140, z: 1.3}, {t: 0.8, x: 565, y: 1138, z: 1.34, ease: 'sine'}, {t: 1.05, x: 590, y: 1110, z: 1.56, ease: 'expo'}, {t: 2.5, x: 600, y: 1105, z: 1.64, ease: 'sine'}, {t: 2.62, x: 600, y: 1105, z: 1.64}, {t: 3.5, x: 660, y: 1100, z: 1.72, ease: 'sine'}]}>
           <LivingRoom t={t} />
           <Sofa x={760} y={1560} w={620} />
           <ChristmasTree x={ROOM_P.tree.x} y={ROOM_P.tree.y} s={ROOM_P.tree.s} t={t} lit={lit} />
@@ -132,12 +132,12 @@ export const S1Picture: React.FC<{t: number}> = ({t}) => {
           <Cat x={ROOM_P.tree.x - 70} y={1640} s={0.62} t={t} swat={(t - 0.9) / 0.3} />
           <GiftBox x={380} y={1640} w={130} h={100} col="#2A6A3A" rib="#D8B040" />
           <CharacterRig look={MAYA} x={ROOM_P.maya.x} y={ROOM_P.maya.y} scale={ROOM_P.maya.s} t={t} seed={12} flip turn={-0.35} turnMode="threeQuarter"
-            aim={[-0.7, 0.1]} acting={[[-1, 'skepticism', 0.7]] as Acting} hands={{l: [-40, -300], r: [36, -296]}} handShape={{l: 'cup', r: 'grip'} as Hands}
+            aim={[-0.7, 0.1]} acting={[[-1, 'skepticism', 0.7], [T.pagans + 0.3, 'skepticism', 1.0]] as Acting} hands={{l: [-40, -300], r: [36, -296]}} handShape={{l: 'cup', r: 'grip'} as Hands}
             hold={{r: <g><rect x={-22} y={-40} width={44} height={52} rx={6} fill="#C83A3A" stroke={INK} strokeWidth={4} /><path d="M 22 -30 Q 40 -18 22 -4" stroke={INK} strokeWidth={5} fill="none" /></g>}}
             elbowsAtSides light={WARM} formLight bounce="#A86A4A" />
           <CharacterRig look={DAN} x={ROOM_P.dan.x} y={ROOM_P.dan.y} scale={ROOM_P.dan.s} t={t} seed={11} turn={0.2} turnMode="threeQuarter"
             pose="gesturePoint" actionAt={-0.6} pointAt={[-230, -380]} pointHand="l" aim={[0.05, 0.05]}
-            acting={[[-1, 'conviction', 0.8]] as Acting} light={WARM} formLight bounce="#A86A4A" />
+            acting={[[-1, 'smug', 0.55], [1.0, 'smug', 0.75]]as Acting} light={WARM} formLight bounce="#A86A4A" />
         </Cam>
       </Svg>
     </Wrap>
@@ -147,24 +147,24 @@ export const S1: React.FC<ShotProps> = ({t}) => <S1Picture t={t} />;
 
 /* ======================= S2 (2.45 → 3.68): "Saturnalia." — a Roman dinner in felt caps ======================= */
 export const S2: React.FC<ShotProps> = ({t}) => {
-  const toast = smooth((t - 2.6) / 0.35);
+  const toast = smooth((t - (T.saturnalia1 + 0.05)) / 0.35);
   return (
     <Wrap t={t} seed="xm2" grade="trial" light={LAMP} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: 2.45, x: 540, y: 1150, z: 1.22}, {t: 3.75, x: 560, y: 1130, z: 1.32, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.saturnalia1 - 0.4, x: 540, y: 1150, z: 1.22}, {t: T.sun1, x: 560, y: 1130, z: 1.32, ease: 'sine'}]}>
           <RomanDining t={t} />
           {ROMANS.map((look, i) => {
             const P = [{x: 300, y: 1640, s: 0.92}, {x: 560, y: 1610, s: 0.88}, {x: 820, y: 1640, s: 0.92}][i];
             const up = i === 1 ? toast : 0;
             return <CharacterRig key={i} look={look} x={P.x} y={P.y} scale={P.s} t={t} seed={20 + i} flip={i === 2} turn={[0.3, 0, -0.3][i]} turnMode="threeQuarter"
               aim={[[0.5, 0], [0, 0.1], [-0.5, 0]][i] as [number, number]} acting={[[-1, 'joy', 0.7]] as Acting}
-              hands={{l: [-60, -260], r: [lerp(70, 96, up), lerp(-300, -400, up)]}} handShape={{l: 'relaxed', r: 'grip'} as Hands}
+              hands={{l: [-60, -260], r: [lerp(70, 84, up), lerp(-292, -345, up)]}} handShape={{l: 'relaxed', r: 'grip'} as Hands}
               hold={{r: <g><path d="M -16 -44 L 16 -44 L 8 -8 L -8 -8 Z" fill="#C8A050" stroke={INK} strokeWidth={4} /><rect x={-3} y={-8} width={6} height={16} fill="#C8A050" /></g>}}
               elbowsAtSides light={LAMP} formLight bounce="#8A5A3A" />;
           })}
           <RomanTable x={560} y={1700} />
         </Cam>
-        <Stamp text="ROME · A WINTER FESTIVAL" t={t} at={2.5} y={300} />
+        <Stamp text="ROME · A WINTER FESTIVAL" t={t} at={T.saturnalia1 - 0.2} y={300} />
       </Svg>
     </Wrap>
   );
@@ -174,14 +174,14 @@ export const S2: React.FC<ShotProps> = ({t}) => {
 export const S3: React.FC<ShotProps> = ({t}) => (
   <Wrap t={t} seed="xm3" grade="revelation" light={{color: '#FFD27A', angle: 90, strength: 0.8}} particles="dust">
     <Svg>
-      <Cam t={t} keys={[{t: 3.68, x: 540, y: 1120, z: 1.05, r: 3}, {t: 4.9, x: 540, y: 1090, z: 1.14, r: 1, ease: 'sine'}]}>
+      <Cam t={t} keys={[{t: T.sun1 - 0.1, x: 540, y: 1120, z: 1.05, r: 3}, {t: T.dec1, x: 540, y: 1090, z: 1.14, r: 1, ease: 'sine'}]}>
         <defs><linearGradient id="xm3sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5A3A1E" /><stop offset="0.6" stopColor="#C8823A" /><stop offset="1" stopColor="#F0C070" /></linearGradient></defs>
         <rect x={-400} y={-400} width={1880} height={2800} fill="url(#xm3sky)" />
         {[-120, 1200].map((cx) => <g key={cx}><rect x={cx - 60} y={200} width={120} height={1700} fill="#E2DCCF" stroke={INK} strokeWidth={6} />
           {Array.from({length: 7}).map((_, i) => <line key={i} x1={cx - 40 + i * 13} y1={240} x2={cx - 40 + i * 13} y2={1880} stroke="#BEB6A6" strokeWidth={4} />)}</g>)}
-        <SolStatue x={540} y={1800} s={1.12} t={t} />
+        <SolStatue x={540} y={1900} s={1.12} t={t} />
       </Cam>
-      <Label x={540} y={430} text="SOL · THE SUN GOD" size={78} color="#FFD93B" t={t} at={T.sun1 - 0.08} />
+      <Label x={540} y={300} text="SOL · THE SUN GOD" size={78} color="#FFD93B" t={t} at={T.sun1 - 0.08} />
     </Svg>
   </Wrap>
 );
@@ -190,7 +190,7 @@ export const S3: React.FC<ShotProps> = ({t}) => (
 export const S4: React.FC<ShotProps> = ({t}) => (
   <Wrap t={t} seed="xm4" grade="neutral" light={WARM} particles={null}>
     <Svg>
-      <Cam t={t} keys={[{t: 4.86, x: 540, y: 900, z: 1.0}, {t: 6.25, x: 600, y: 930, z: 1.12, ease: 'sine'}]}>
+      <Cam t={t} keys={[{t: T.dec1 - 0.1, x: 540, y: 900, z: 1.0}, {t: T.check, x: 600, y: 930, z: 1.12, ease: 'sine'}]}>
         <CalWall t={t} />
         <CalendarPage x={540} y={820} s={0.78} month={11} ring={[25, smooth((t - T.dec1) / 0.4), '#E0262A']} q={[25, ramp(t, T.dec1 + 0.35, 0.2)]} />
       </Cam>
@@ -205,8 +205,8 @@ export const S5: React.FC<ShotProps> = ({t}) => {
   const fill = smooth((t - (T.saturnalia2 - 0.05)) / 0.9);
   const end23 = smooth((t - T.dec23) / 0.35);
   const to25 = smooth((t - (T.dec23 + 0.6)) / 0.6);
-  const keys = !close ? [{t: 6.22, x: 540, y: 900, z: 0.94}, {t: T.saturnalia2, x: 540, y: 910, z: 1.0, ease: 'sine' as const}]
-    : [{t: T.saturnalia2 - 0.1, x: 500, y: 1080, z: 1.5}, {t: T.dec23 + 0.5, x: 520, y: 1090, z: 1.58, ease: 'sine' as const}, {t: 10.9, x: 610, y: 1095, z: 1.68, ease: 'cubic' as const}];
+  const keys = !close ? [{t: T.check - 0.12, x: 540, y: 900, z: 0.94}, {t: T.saturnalia2, x: 540, y: 910, z: 1.0, ease: 'sine' as const}]
+    : [{t: T.saturnalia2 - 0.1, x: 500, y: 1080, z: 1.5}, {t: T.dec23 + 0.5, x: 520, y: 1090, z: 1.58, ease: 'sine' as const}, {t: T.feast1, x: 610, y: 1095, z: 1.68, ease: 'cubic' as const}];
   return (
     <Wrap t={t} seed="xm5" grade="neutral" light={WARM} particles={null}>
       <Svg>
@@ -225,7 +225,7 @@ export const S5: React.FC<ShotProps> = ({t}) => {
 export const S6: React.FC<ShotProps> = ({t}) => (
   <Wrap t={t} seed="xm6" grade="revelation" light={{color: '#FFD27A', angle: 90, strength: 0.8}} particles="dust">
     <Svg>
-      <Cam t={t} keys={[{t: 10.85, x: 560, y: 990, z: 1.9, r: -2}, {t: 12.75, x: 540, y: 960, z: 2.05, r: 0, ease: 'sine'}]}>
+      <Cam t={t} keys={[{t: T.feast1 - 0.1, x: 560, y: 860, z: 1.9, r: -2}, {t: T.first, x: 540, y: 830, z: 2.05, r: 0, ease: 'sine'}]}>
         <defs><linearGradient id="xm6sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#4A2E18" /><stop offset="1" stopColor="#D89A4A" /></linearGradient></defs>
         <rect x={-400} y={-400} width={1880} height={2800} fill="url(#xm6sky)" />
         <SolStatue x={540} y={1800} s={1.12} t={t} />
@@ -249,10 +249,10 @@ export const S7: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="xm7" grade="covenant" light={LAMP} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: 12.7, x: 540, y: 1060, z: 0.98}, {t: T.y354, x: 700, y: 1000, z: 1.35, ease: 'cubic'}, {t: 16.05, x: 720, y: 1000, z: 1.42, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.first - 0.15, x: 540, y: 1060, z: 0.98}, {t: T.y354, x: 700, y: 1060, z: 1.35, ease: 'cubic'}, {t: T.roman, x: 720, y: 1064, z: 1.42, ease: 'sine'}]}>
           {STUDY_BG(t)}
-          <Codex x={540} y={1060} s={1.0} title="DECEMBER" pic="sun"
-            lines={[['XXIV · C', '24 Dec'], ['N · INVICTI · CM · XXX', 'Birthday of the Unconquered (Sun) · games'], ['XXVI · C', '26 Dec']]} hi={[1, hi]} />
+          <Codex x={540} y={1060} s={1.0} title="ROMAN CALENDAR" sub="the Chronograph of 354" pic="sun" picLabel="DECEMBER"
+            lines={[['DEC 24', 'VIIII Kal. Ian.'], ['DEC 25: BIRTHDAY\nOF THE UNCONQUERED\nSUN · 30 RACES', 'N(atalis) Invicti · C(ircenses) M(issus) XXX'], ['DEC 26', 'VII Kal. Ian.']]} hi={[[1], hi]} />
           <HerodianLamp x={980} y={1400} s={3.2} t={t} dir={-1} />
         </Cam>
         <Label x={540} y={430} text="AD 354" size={120} color="#FFD93B" t={t} at={T.y354 - 0.05} />
@@ -266,21 +266,20 @@ export const S7: React.FC<ShotProps> = ({t}) => {
 export const S8: React.FC<ShotProps> = ({t}) => {
   const close = t >= T.christs - 0.1;
   const hi = smooth((t - (T.christs - 0.05)) / 0.6);
-  const turn = 1 - smooth((t - 16.0) / 0.35);
+  const turn = 1 - smooth((t - (T.roman - 0.1)) / 0.35);
   return (
     <Wrap t={t} seed="xm8" grade="covenant" light={LAMP} particles="dust">
       <Svg>
-        <Cam t={t} keys={!close ? [{t: 16.0, x: 540, y: 1060, z: 1.0}, {t: T.christs, x: 560, y: 1050, z: 1.06, ease: 'sine'}]
-          : [{t: T.christs - 0.1, x: 760, y: 990, z: 1.5}, {t: 20.15, x: 780, y: 990, z: 1.6, ease: 'sine'}]}>
+        <Cam t={t} keys={!close ? [{t: T.roman - 0.1, x: 540, y: 1060, z: 1.0}, {t: T.christs, x: 560, y: 1050, z: 1.06, ease: 'sine'}]
+          : [{t: T.christs - 0.1, x: 760, y: 1090, z: 1.5}, {t: T.but1, x: 780, y: 1095, z: 1.58, ease: 'sine'}]}>
           {STUDY_BG(t)}
           <g transform={`translate(${turn * 300} 0)`}>
-            <Codex x={540} y={1060} s={1.0} title="DEPOSITIO MARTYRUM" pic="star"
-              lines={[['VIII · KAL · IAN', '25 December'], ['NATUS · CHRISTUS', 'Christ is born'], ['IN · BETLEEM · IUDEAE', 'in Bethlehem of Judea']]} hi={[1, hi]} />
+            <Codex x={540} y={1060} s={1.0} title="FEASTS OF THE MARTYRS" sub="the same book, another page" pic="star" picLabel="BETHLEHEM"
+              lines={[['DEC 25:', 'VIII Kal. Ian.'], ['CHRIST IS BORN', 'natus Christus'], ['IN BETHLEHEM\nOF JUDEA', 'in Betleem Iudeae']]} hi={[[0, 1, 2], hi]} />
           </g>
           <HerodianLamp x={980} y={1400} s={3.2} t={t} dir={-1} />
         </Cam>
         <Label x={540} y={430} text="SAME BOOK" size={96} color="#FFFFFF" t={t} at={T.roman} until={T.christs - 0.15} />
-        <Label x={540} y={430} text="CHRIST BORN · 25 DEC" size={74} color="#FFD93B" t={t} at={T.birth - 0.05} />
       </Svg>
     </Wrap>
   );
@@ -294,7 +293,7 @@ export const S9: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="xm9" grade="covenant" light={LAMP} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: 20.1, x: 560, y: 990, z: 1.0}, {t: 22.85, x: 520, y: 990, z: 1.05, ease: "sine"}]}>
+        <Cam t={t} keys={[{t: T.but1 - 0.1, x: 560, y: 990, z: 1.0}, {t: T.around, x: 520, y: 990, z: 1.05, ease: "sine"}]}>
           <rect x={-400} y={-400} width={1880} height={2800} fill="#3A2418" />
           <path d="M 40 620 L 1040 600 L 1050 1360 L 30 1380 Z" fill="#EADBB4" stroke={INK} strokeWidth={8} />
           <TexPath d="M 40 620 L 1040 600 L 1050 1360 L 30 1380 Z" name="parchment" s={0.8} blend="multiply" o={0.55} />
@@ -318,30 +317,63 @@ export const S9: React.FC<ShotProps> = ({t}) => {
 /* ======================= S10 (22.8 → 26.3): Tertullian writes in Carthage, c. AD 200 ======================= */
 export const S10: React.FC<ShotProps> = ({t}) => {
   const P = {x: 540, y: 1560, s: 1.35};
-  const write = Math.sin(t * 9) * 4 * (1 - ramp(t, T.death - 0.4, 0.3));
+  const LINE = 0.95, RET = 0.16;                                       // s per written line · s for the lifted return
+  const wp = Math.max(0, t - (T.around - 0.1)) / LINE, li = Math.min(3, Math.floor(wp)), lu = Math.min(1, wp - li);
+  const along = lu < 1 - RET / LINE ? smooth(lu / (1 - RET / LINE) * 0.98 + 0.02) : 1 - smooth((lu - (1 - RET / LINE)) / (RET / LINE));
+  const lifting = lu >= 1 - RET / LINE;
+  const strokeY = lifting ? -7 : Math.sin(t * Math.PI * 2 * 6) * 2.2;    // letters: tiny up-down strokes; lifted on the return
+  const handX = 46 + 54 * along, handY = -244 + li * 4 + strokeY;     // rig units (scale 1.35): a 90 px line on the sheet
   const close = t >= T.tertullian - 0.1;
   const rig = {look: TERTULLIAN, x: P.x, y: P.y, scale: P.s, t, seed: 91, turn: 0.15, turnMode: 'threeQuarter' as const,
     aim: [0.1, 0.75] as [number, number], pitch: 0.45, acting: [[-1, 'calm'], [T.march - 0.3, 'conviction', 0.5]] as Acting,
-    hands: {l: [-78, -238] as [number, number], r: [70 + write, -240] as [number, number]}, handShape: {l: 'open', r: 'pinch'} as Hands,
+    hands: {l: [-78, -238] as [number, number], r: [handX, handY] as [number, number]}, handShape: {l: 'open', r: 'pinch'} as Hands,
     hold: {r: <g transform="rotate(34)"><ReedPenHeld s={1.1} /></g>}, elbowsAtSides: true, light: LAMP, formLight: true as const, bounce: '#A88E6C'};
   const deskY = P.y - 300 * P.s + 40;
   return (
     <Wrap t={t} seed="xm10" grade="covenant" light={LAMP} particles="dust">
       <Svg>
-        <Cam t={t} keys={!close ? [{t: 22.8, x: 540, y: 1060, z: 1.04}, {t: T.tertullian, x: 540, y: 1052, z: 1.09, ease: 'sine'}]
-          : [{t: T.tertullian - 0.1, x: 560, y: 1080, z: 1.4}, {t: 26.4, x: 600, y: 1130, z: 1.5, ease: 'sine'}]}>
+        <Cam t={t} keys={!close ? [{t: T.around - 0.1, x: 540, y: 1060, z: 1.04}, {t: T.tertullian, x: 540, y: 1052, z: 1.09, ease: 'sine'}]
+          : [{t: T.tertullian - 0.1, x: 560, y: 900, z: 1.1}, {t: T.dated, x: 580, y: 905, z: 1.15, ease: 'sine'}]}>
+          <g transform="translate(0 -200)">{/* the whole study lifted so the writing hands sit ABOVE the caption band (y < 58 %) */}
           <StudyRoom t={t} />
+          <rect x={-100} y={1600} width={1280} height={700} fill="#3A2616" />
           <CharacterRig {...rig} layer="body" feetHidden />
           <DeskTop y={deskY} />
           <path d={`M 330 ${deskY + 60} L 760 ${deskY + 60} L 790 ${deskY + 230} L 300 ${deskY + 230} Z`} fill="#E6CF98" stroke="#8A6E48" strokeWidth={4} />
-          {[0, 1, 2, 3].map((i) => <line key={i} x1={340 + i * 4} y1={deskY + 95 + i * 30} x2={lerp(400, 740, ramp(t, 22.8 + i * 0.6, 1.2))} y2={deskY + 95 + i * 30} stroke="#3A2A1A" strokeWidth={4} opacity={0.6} />)}
+          {[0, 1, 2, 3].map((i) => {
+            const x0 = P.x + 40 * P.s, full = P.x + 100 * P.s;
+            const end = i < li || (i === li && lifting) ? full : i === li ? P.x + (handX - 6) * P.s : x0;
+            const yy = P.y + (-244 + i * 4) * P.s + 74 + i * 22;
+            return end > x0 + 2 ? <path key={i} d={`M ${x0} ${yy} ${Array.from({length: Math.max(2, Math.floor((end - x0) / 7))}).map((_, k, arr) => { const xx = x0 + (end - x0) * (k + 1) / arr.length; return `L ${xx.toFixed(1)} ${(yy + Math.sin(k * 1.9) * 3).toFixed(1)}`; }).join(' ')}`}
+              stroke="#2A1C10" strokeWidth={3.5} fill="none" opacity={0.75} strokeLinejoin="round" /> : null; })}
           <g transform={`translate(860 ${deskY + 150})`}><ellipse cx={0} cy={10} rx={34} ry={8} fill="#000" opacity={0.4} /><path d="M -26 10 L -22 -30 Q 0 -44 22 -30 L 26 10 Z" fill="#5A4A3A" stroke={INK} strokeWidth={4} /><ellipse cx={0} cy={-32} rx={14} ry={5} fill="#120C08" /></g>
           <HerodianLamp x={200} y={deskY + 150} s={4.0} t={t} dir={1} />
           <LampGlow x={230} y={deskY + 120} r={330} t={t} o={0.38} />
           <CharacterRig {...rig} layer="arms" feetHidden />
+          </g>
         </Cam>
         <Stamp text="c. AD 200" t={t} at={T.y200 - 0.05} y={300} />
-        <Stamp text="TERTULLIAN · CARTHAGE" t={t} at={T.tertullian} y={360} />
+        <Stamp text="CARTHAGE · NORTH AFRICA" t={t} at={T.tertullian} y={360} />
+      </Svg>
+    </Wrap>
+  );
+};
+
+/* ======================= S10c ("dated Jesus' death to March twenty-fifth"): Tertullian's own page, close ======================= */
+export const S10c: React.FC<ShotProps> = ({t}) => {
+  const write = 1;   // his finished page (no pen moving by itself); the entries light up as they are spoken
+  const hi = smooth((t - (T.death - 0.05)) / 0.5);
+  const gloss = ramp(t, T.march + 0.1, 0.18);
+  return (
+    <Wrap t={t} seed="xm10c" grade="covenant" light={LAMP} particles="dust">
+      <Svg>
+        <Cam t={t} keys={[{t: T.dated - 0.15, x: 540, y: 1000, z: 1.02, r: -2}, {t: T.death - 0.1, x: 560, y: 900, z: 1.14, r: -1, ease: 'sine'}, {t: T.march + 0.4, x: 540, y: 930, z: 1.2, r: 0, ease: 'sine'}]}>
+          <TertPage write={write} hi={hi} gloss={gloss} />
+          {/* his writing hand: forearm in from the lower right (the writer sits on this side), the reed pen pinched between
+              thumb and two fingers, nib on the line; the hand lifts away once the entry is written */}
+
+        </Cam>
+        <Stamp text="TERTULLIAN · c. AD 200" t={t} at={T.dated - 0.1} y={300} />
       </Svg>
     </Wrap>
   );
@@ -351,11 +383,11 @@ export const S10: React.FC<ShotProps> = ({t}) => {
 export const S10b: React.FC<ShotProps> = ({t}) => (
   <Wrap t={t} seed="xm10b" grade="grief" light={DUSK} particles={null}>
     <Svg>
-      <Cam t={t} keys={[{t: 26.3, x: 540, y: 1000, z: 1.0}, {t: 28.5, x: 540, y: 960, z: 1.1, ease: 'sine'}]}>
+      <Cam t={t} keys={[{t: T.march + 0.35, x: 540, y: 980, z: 1.04}, {t: T.many, x: 540, y: 950, z: 1.12, ease: 'sine'}]}>
         <CrossHill t={t} sky="dusk" />
       </Cam>
-      <Label x={540} y={560} text="25 MARCH" size={110} color="#FFD93B" t={t} at={T.march - 0.05} />
-      <Stamp text="HIS DEATH · TERTULLIAN, AGAINST THE JEWS 8" t={t} at={T.death} y={300} />
+      <Label x={540} y={430} text="HIS DEATH" size={90} color="#FFFFFF" t={t} at={T.march + 0.35} />
+      <Label x={540} y={560} text="25 MARCH" size={110} color="#FFD93B" t={t} at={T.march + 0.45} />
     </Svg>
   </Wrap>
 );
@@ -369,7 +401,7 @@ export const S11: React.FC<ShotProps> = ({t}) => {
       <Svg>
         {/* right half: Mary in the house at Nazareth, light from the window (Luke 1:26–38) */}
         <g>
-          <Cam t={t} keys={[{t: 28.45, x: 640, y: 850, z: 1.3}, {t: 31.55, x: 660, y: 840, z: 1.42, ease: 'sine'}]}>
+          <Cam t={t} keys={[{t: T.many - 0.1, x: 640, y: 850, z: 1.3}, {t: T.count, x: 660, y: 840, z: 1.42, ease: 'sine'}]}>
             <g transform="translate(0 -600)">
               <HouseInside t={t} doorLight={1.2} />
               <g style={{mixBlendMode: 'screen'}}>{Array.from({length: 5}).map((_, i) => <path key={i} d={`M ${300 + i * 30} 1100 L ${520 + i * 60} 1900 L ${580 + i * 60} 1900 L ${330 + i * 30} 1100 Z`} fill="#FFE8B0" opacity={0.12} />)}</g>
@@ -383,7 +415,7 @@ export const S11: React.FC<ShotProps> = ({t}) => {
           <g clipPath="url(#xm11clip)">
             <defs><clipPath id="xm11clip"><rect x={0} y={0} width={540 * split} height={1920} /></clipPath></defs>
             <g transform={`translate(${-540 * (1 - split)} 0)`}>
-              <Cam t={t} keys={[{t: 28.45, x: 540, y: 1000, z: 1.1}, {t: 31.55, x: 540, y: 980, z: 1.15, ease: 'sine'}]}><g transform="translate(-270 0)"><CrossHill t={t} sky="dusk" /></g></Cam>
+              <Cam t={t} keys={[{t: T.many - 0.1, x: 540, y: 1000, z: 1.1}, {t: T.count, x: 540, y: 980, z: 1.15, ease: 'sine'}]}><g transform="translate(-270 0)"><CrossHill t={t} sky="dusk" /></g></Cam>
             </g>
             <rect x={540 * split - 6} y={0} width={12} height={1920} fill="#FFFFFF" />
           </g>
@@ -409,7 +441,7 @@ export const S12: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="xm12" grade={n >= 9 ? 'revelation' : 'neutral'} light={WARM} particles={null}>
       <Svg>
-        <Cam t={t} keys={[{t: 31.5, x: 560, y: 860, z: 1.12, r: -3}, {t: T.dec25, x: 540, y: 880, z: 1.16, r: -1, ease: 'sine'}, {t: 35.4, x: 630, y: 1100, z: 1.5, r: 0, ease: 'cubic'}]}>
+        <Cam t={t} keys={[{t: T.count - 0.15, x: 560, y: 860, z: 1.12, r: -3}, {t: T.dec25, x: 540, y: 880, z: 1.16, r: -1, ease: 'sine'}, {t: T.oldest, x: 630, y: 1100, z: 1.5, r: 0, ease: 'cubic'}]}>
           <CalWall t={t} tone="dusk" />
           <CalendarPage x={540} y={820} s={0.78} month={month} flip={flip} ring={n >= 9 ? [25, ring, '#FFD93B'] : month === 2 ? [25, 1, '#E0262A'] : undefined}
             tags={n >= 9 ? [{day: 25, text: 'CHRISTMAS', col: '#FFD93B', k: ring}] : month === 2 ? [{day: 25, text: 'CONCEIVED', col: '#FFFFFF', k: 1}] : []} />
@@ -432,12 +464,13 @@ export const S13: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="xm13" grade="neutral" light={{color: '#FFD27A', angle: 90, strength: 0.7}} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: 35.35, x: 540, y: 1120, z: 1.02}, {t: 38.9, x: 540, y: 1100, z: 1.1, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.oldest - 0.15, x: 540, y: 1120, z: 1.02}, {t: T.it, x: 540, y: 1100, z: 1.1, ease: 'sine'}]}>
           <rect x={-400} y={-400} width={1880} height={2800} fill="#2A2420" />
-          <g transform={`translate(${slide * -300} 0)`}><SolStatue x={540} y={1800} s={1.0} t={t} grey={grey} /></g>
+          <rect x={-400} y={1700} width={1880} height={700} fill="#1E1A17" />
+          <g transform={`translate(${slide * -300} 0)`}><ellipse cx={540} cy={1840} rx={430} ry={80} fill="#FFD27A" opacity={0.16 * (1 - grey)} /><SolStatue x={540} y={1900} s={1.08} t={t} grey={grey} /></g>
         </Cam>
-        <Label x={540} y={430} text="WHY 25 DECEMBER?" size={80} color="#FFFFFF" t={t} at={T.oldest - 0.05} />
-        <Label x={540} y={540} text="THEIR OWN REASON:" size={62} color="#FFD93B" t={t} at={T.pagan2 + 0.2} />
+        <Label x={540} y={320} text="WHY 25 DECEMBER?" size={80} color="#FFFFFF" t={t} at={T.oldest - 0.05} />
+        <Label x={540} y={420} text="THEIR OWN REASON:" size={62} color="#FFD93B" t={t} at={T.pagan2 + 0.2} />
       </Svg>
     </Wrap>
   );
@@ -447,7 +480,7 @@ export const S13: React.FC<ShotProps> = ({t}) => {
 export const S14: React.FC<ShotProps> = ({t}) => (
   <Wrap t={t} seed="xm14" grade="revelation" light={{color: '#FFE2A8', angle: 90, strength: 0.8}} particles="dust">
     <Svg>
-      <Cam t={t} keys={[{t: 38.85, x: 540, y: 900, z: 1.25, r: 2}, {t: 40.05, x: 540, y: 880, z: 1.36, r: 0, ease: 'sine'}]}>
+      <Cam t={t} keys={[{t: T.it - 0.1, x: 540, y: 900, z: 1.25, r: 2}, {t: T.but2, x: 540, y: 880, z: 1.36, r: 0, ease: 'sine'}]}>
         <CrossHill t={t} sky="dawn" rays={smooth((t - T.cross + 0.2) / 0.5)} />
       </Cam>
     </Svg>
@@ -456,13 +489,13 @@ export const S14: React.FC<ShotProps> = ({t}) => (
 
 /* ======================= S15 (40.0 → 44.9): "But Christmas can still turn pagan. When we forget whose birthday it is." ======================= */
 export const S15: React.FC<ShotProps> = ({t}) => {
-  const cover = smooth((t - (T.forget - 0.2)) / 0.5);           // on "forget": a big gift box is set down in front of the nativity
-  const close = t >= T.forget - 0.4;
+  const cover = smooth((t - (T.forget - 0.25)) / 0.3);          // on "forget": the box (carried in) covers the nativity
+  const close = t >= T.forget - 0.9;
   return (
     <Wrap t={t} seed="xm15" grade="covenant" light={WARM} particles="dust">
       <Svg>
-        <Cam t={t} keys={!close ? [{t: 40.0, x: 560, y: 1180, z: 1.1}, {t: T.forget, x: 580, y: 1190, z: 1.16, ease: 'sine'}]
-          : [{t: T.forget - 0.4, x: 740, y: 1110, z: 1.7}, {t: 44.95, x: 750, y: 1110, z: 1.9, ease: 'sine'}]}>
+        <Cam t={t} keys={!close ? [{t: T.but2 - 0.1, x: 560, y: 1180, z: 1.1}, {t: T.forget, x: 580, y: 1190, z: 1.16, ease: 'sine'}]
+          : [{t: T.forget - 0.9, x: 740, y: 1110, z: 1.7}, {t: T.unto, x: 750, y: 1110, z: 1.9, ease: 'sine'}]}>
           <g transform={close ? 'translate(0 -420)' : undefined}>
           <LivingRoom t={t} />
           <ChristmasTree x={160} y={1600} s={1.0} t={t} lit={1} />
@@ -473,7 +506,8 @@ export const S15: React.FC<ShotProps> = ({t}) => {
           {/* the cat asleep in the empty gift box */}
           <g transform="translate(250 1790)"><rect x={-110} y={-90} width={220} height={90} fill="#C89A5A" stroke={INK} strokeWidth={5} /><Cat x={0} y={-60} s={0.55} t={t} asleep /></g>
           <CharacterRig look={LEO} x={600} y={1760} scale={0.62} t={t} seed={13} turn={-0.2} turnMode="threeQuarter" aim={[0, 0.6]} pitch={0.3}
-            acting={[[-1, 'joy', 0.8]] as Acting} hands={{l: [-60, -250], r: [60, -250]}} handShape={{l: 'grip', r: 'grip'} as Hands} elbowsAtSides light={WARM} formLight />
+            acting={[[-1, 'joy', 0.8]] as Acting} hands={{l: [-60, -250], r: [60, -250]}} handShape={{l: 'grip', r: 'grip'} as Hands} elbowsAtSides light={WARM} formLight
+            hold={{l: <g transform="translate(58 4)"><rect x={-58} y={-44} width={116} height={86} fill="#3A5AA8" stroke={INK} strokeWidth={5} /><rect x={-8} y={-44} width={16} height={86} fill="#E8C860" stroke={INK} strokeWidth={3} /><path d="M -58 -44 L -20 -10 L -58 10 Z" fill="#F2E8D6" stroke={INK} strokeWidth={3} /></g>}} />
           <CharacterRig look={DAN} x={430} y={1690} scale={0.92} t={t} seed={11} turn={0.25} turnMode="threeQuarter" aim={[0.1, 0.55]} pitch={0.4}
             acting={[[-1, 'neutral']] as Acting} hands={{l: [-34, -300], r: [30, -306]}} handShape={{l: 'grip', r: 'grip'} as Hands}
             hold={{r: <rect x={-20} y={-36} width={40} height={66} rx={7} fill="#1A1A22" stroke={INK} strokeWidth={4} />}} elbowsAtSides light={WARM} formLight />
@@ -484,13 +518,29 @@ export const S15: React.FC<ShotProps> = ({t}) => {
             <rect x={-150} y={-20} width={300} height={24} fill="#6A4428" stroke={INK} strokeWidth={5} />
             <path d="M -130 4 L -130 120 M 130 4 L 130 120" stroke="#5A3820" strokeWidth={14} />
             <NativitySet x={0} y={-20} s={0.9} glow={1 - cover} />
-            <g transform={`translate(${lerp(-60, 0, cover)} ${lerp(-260, 0, cover)})`} opacity={cover > 0.02 ? 1 : 0}>
-              <GiftBox x={0} y={-16} w={240} h={190} col="#C8A040" rib="#B82A30" />
-            </g>
+            {(() => {
+              const carry = smooth((t - (T.forget - 0.75)) / 0.75);          // the box comes down into frame in her hands
+              const release = smooth((t - (T.forget + 0.15)) / 0.8);          // set down on "forget" → hands let go, rise away
+              const bx = lerp(40, 0, carry), by = lerp(-520, 0, carry);
+              const lift = release * 560, open = release * 30;
+              const Arm: React.FC<{side: -1 | 1}> = ({side}) => (
+                <g transform={`translate(${bx + side * (128 + open)} ${by - 110 - lift})`}>
+                  <path d={`M ${side * 10} 0 L ${side * 70} -760 L ${side * 190} -740 L ${side * 64} 30 Z`} fill="#E8D8BC" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                  <path d={`M ${side * 40} -40 L ${side * 120} -700`} stroke="#CCBA9A" strokeWidth={10} opacity={0.8} />
+                  <path d={`M ${side * -6} -30 Q ${side * -16} 30 ${side * 6} 70 Q ${side * 40} 84 ${side * 56} 50 Q ${side * 66} 0 ${side * 54} -36 Q ${side * 26} -56 ${side * -6} -30 Z`} fill="#C8946A" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                  <path d={`M ${side * 4} 20 Q ${side * 16} 30 ${side * 30} 24 M ${side * 6} 44 Q ${side * 18} 54 ${side * 32} 48`} stroke="#A87650" strokeWidth={3} fill="none" />
+                </g>
+              );
+              return carry > 0.01 ? (
+                <g>
+                  <g transform={`translate(${bx} ${by})`}><GiftBox x={0} y={-16} w={240} h={190} col="#C8A040" rib="#B82A30" /></g>
+                  {release < 0.999 && <><Arm side={-1} /><Arm side={1} /></>}
+                </g>) : null;
+            })()}
           </g>
           </g>
         </Cam>
-        <Label x={540} y={430} text="STILL PAGAN?" size={86} color="#FFFFFF" t={t} at={T.turn - 0.1} until={T.forget - 0.4} />
+        <Label x={540} y={430} text="STILL PAGAN?" size={86} color="#FFFFFF" t={t} at={T.turn - 0.1} until={T.forget - 0.95} />
       </Svg>
     </Wrap>
   );
@@ -500,7 +550,7 @@ export const S15: React.FC<ShotProps> = ({t}) => {
 export const S16: React.FC<ShotProps> = ({t}) => (
   <Wrap t={t} seed="xm16" grade="revelation" light={STAR_L} particles="dust">
     <Svg>
-      <Cam t={t} keys={[{t: 44.9, x: 620, y: 1240, z: 1.2}, {t: 48.5, x: 660, y: 1260, z: 1.38, ease: 'sine'}]}>
+      <Cam t={t} keys={[{t: T.unto - 0.1, x: 620, y: 1240, z: 1.2}, {t: T.end, x: 660, y: 1260, z: 1.4, ease: 'sine'}]}>
         <g transform="translate(0 -300)">
           <CardSky t={t} starY={300} ray={{x: 690, y: 1530}} />
           <CardStable t={t} k={1}>
@@ -537,7 +587,7 @@ export const XmThumb: React.FC<{v?: string}> = ({v = 'a'}) => {
         <g clipPath="url(#xmtL)"><defs><clipPath id="xmtL"><rect x={0} y={0} width={540} height={1920} /></clipPath></defs>
           <rect x={0} y={0} width={540} height={1920} fill="#2A1A20" /><ChristmasTree x={290} y={1600} s={1.1} t={1} lit={1} /></g>
         <g clipPath="url(#xmtR)"><defs><clipPath id="xmtR"><rect x={540} y={0} width={540} height={1920} /></clipPath></defs>
-          <rect x={540} y={0} width={540} height={1920} fill="#C8823A" /><SolStatue x={820} y={1760} s={1.0} t={1} /></g>
+          <rect x={540} y={0} width={540} height={1920} fill="#C8823A" /><SolStatue x={790} y={1770} s={0.9} t={1} /></g>
         <rect x={532} y={0} width={16} height={1920} fill="#FFFFFF" />
       </g>}
       {v === 'c' && <g>

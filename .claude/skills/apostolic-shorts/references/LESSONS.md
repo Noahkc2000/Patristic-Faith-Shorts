@@ -14,3 +14,26 @@
   heads y ≈ 520–760), shrink the wordmark to fit between them (124 px, tagline 29 px, no side rules), and keep extra figures
   just outside it (desktop/TV still shows them). Check every banner as a 390-px-wide phone crop. Comp `BannerLampstand4`
   (`<ChannelBanner3 mobile>`); v3.1 (`BannerLampstand3`) renders unchanged.
+
+## Christmas v1 → v3 (owner 2026-12-16: audio glitches, English documents, a better sun god, arms/faces/physics, engagement)
+- AUDIO: every glitch came from our edit, not the take — see `.claude/skills/viral-polish/references/VOICE_EDITING.md`
+  (cut only inside measured silence, keep ≥ 0.5 s after the hook line, re-voice a rushed line, two-pass linear loudnorm,
+  re-time words from the edited audio, never cut a shot in the middle of a word: CUT2 = first word of line 2 − 0.35 s).
+- DOCUMENTS ON SCREEN ARE IN ENGLISH: a calendar, a Father's page, a codex entry is shown as plain English the viewer can read
+  along (Montserrat), with the original Latin/Greek small and italic underneath as proof (`Codex lines=[[english, latin]]`,
+  `TertPage`). The spoken words light up as they are said. A date in an old format gets its modern meaning beside it
+  ("THE 8TH DAY BEFORE THE KALENDS OF APRIL" → "= 25 MARCH").
+- NOTHING MOVES WITHOUT A HAND: a pen writing by itself and a gift box dropping in from nowhere were both cut. A finished
+  page lights up instead; the box is CARRIED in by arms from the top of frame, set down on the word, released, and the arms
+  withdraw. A writer's pen moves left → right along each line with small letter strokes, lifts for the return, and the ink
+  line grows exactly at the nib.
+- PAGAN STATUES are drawn from their real iconography (object card): Sol Invictus = beardless youth, curls, a radiate crown
+  rising from a band, right hand raised palm-out, globe in the left, short belted chiton, chlamys pinned at the right
+  shoulder, contrapposto legs ≈ half the figure's height, moulded base "SOLI INVICTO"; polished bronze with a hot rim and a
+  little patina. Check leg length: short legs make a statue look like a toy.
+- THE FIRST FACE: a character stating the hook claim never wears a blank open-mouthed face on narration. Dan's claim gets a
+  confident, knowing `smug` (0.55 → 0.75), the mouth closed (`withCleanBeard`), so the viewer reads "he's sure" on frame 0.
+- EVERY GRIP HOLDS SOMETHING: Leo's gripping hands got the gift he is opening; Maya's mug is in her hand; no empty fists.
+- KEEP THE ACTION ABOVE THE CAPTIONS: writing hands, a held object, a placed box sit at y < 58 %; when the camera clamp
+  stops the frame from going lower, lift the whole set inside the Cam (`translate(0 −200)`) and fill the opened floor.
+- A LABEL NEVER REPEATS THE CAPTION WORD (TERTULLIAN caption + "TERTULLIAN · CARTHAGE" stamp → "CARTHAGE · NORTH AFRICA").

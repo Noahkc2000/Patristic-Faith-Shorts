@@ -74,7 +74,10 @@ say('R2', 'PASS' if c0 > 0.2 else ('WARN' if c0 > 0.13 else 'FAIL'), f'frame-1 c
 # R3 sound on frame 1
 sil = subprocess.run(['ffmpeg', '-loglevel', 'info', '-t', '3', '-i', path, '-af', 'silencedetect=n=-40dB:d=0.05', '-f', 'null', '-'], capture_output=True, text=True).stderr
 a0 = 0.0
-if 'silence_start: 0' in sil or 'silence_start: -' in sil:
+# only a silence that begins AT the start counts (2026-12-16 fix: the old substring test 'silence_start: 0' also matched a
+# short breath gap at 0.62 s, so a voice that started at 0.05 s was reported as 'sound starts at 0.73 s')
+starts = [float(l.split('silence_start:')[1].split()[0]) for l in sil.splitlines() if 'silence_start:' in l]
+if starts and starts[0] <= 0.02:
     for line in sil.splitlines():
         if 'silence_end' in line: a0 = float(line.split('silence_end:')[1].split('|')[0]); break
 w0 = words[0]['start'] if words else None

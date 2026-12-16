@@ -1,5 +1,8 @@
 # Christmas — "Was Christmas stolen from pagans?" — upload pack
 
+Video to upload: `out/christmas_v3_final.mp4` (v3, 50.9 s, −14.0 LUFS; v1 = out/christmas_final.mp4 is replaced).
+Tick "Altered or synthetic content" (ElevenLabs narrator + ElevenLabs score).
+
 ## Title (pick one)
 1. **Was Christmas Stolen From Pagans?** ← recommended (the exact question people search)
 2. Why Is Christmas on December 25?

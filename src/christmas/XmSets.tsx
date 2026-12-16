@@ -195,42 +195,84 @@ export const RomanTable: React.FC<{x: number; y: number}> = ({x, y}) => (
 );
 
 /* ============================== Sol, the sun god (S3, S6, S13) ============================== */
-/** a bronze cult statue of Sol on a marble base: radiate crown (7 rays), right hand raised, a globe in the left, a cloak
- *  pinned at the shoulder; rays of light behind it. `grey` 0..1 fades it to a dull, unlit stone-grey. */
-export const SolStatue: React.FC<{x: number; y: number; s?: number; t: number; grey?: number}> = ({x, y, s = 1, t, grey = 0}) => {
-  const br = '#B8823A', brD = '#7A5222', brL = '#E8B45A';
-  const c = (a: string, b: string) => (grey > 0.5 ? b : a);
+/** a bronze statue of Sol Invictus (v2, 2026-12-16 owner: "make the sun god look a bit better"). Object card: as on Roman
+ *  coins and statues of the 3rd c. (Aurelian's SOLI INVICTO coins; the Sol of the Vatican mosaic): a beardless youth with
+ *  thick curls under a RADIATE CROWN (rays rising from a band round the head), RIGHT hand raised palm-out, a GLOBE in the left,
+ *  a short belted chiton and a CHLAMYS pinned at the right shoulder and thrown over the left forearm, weight on one leg
+ *  (contrapposto), on a moulded marble base with the dedication. Polished bronze: dark core, warm mid, hot rim on the lit
+ *  edges, a little green patina in the creases. `grey` 0..1 = the same statue drained to dull grey stone. */
+export const SolStatue: React.FC<{x: number; y: number; s?: number; t: number; grey?: number; rays?: number}> = ({x, y, s = 1, t, grey = 0, rays = 1}) => {
+  const id = `sol${Math.round(x)}_${Math.round(y)}_${Math.round(s * 100)}`;
+  const g = grey > 0.5;
+  const C = g ? {d: '#55524E', m: '#8A8680', l: '#B4B0A8', h: '#D2CEC6', p: '#6E6A64'} : {d: '#5A3412', m: '#A8682A', l: '#D89A48', h: '#FFE0A0', p: '#5E7A5A'};
+  const F = `url(#${id}b)`, O = {stroke: INK, strokeWidth: 6, strokeLinejoin: 'round' as const};
+  const ray = (i: number, n: number) => { const a = -Math.PI / 2 + (i - (n - 1) / 2) * 0.27, r0 = 64, r1 = i % 2 ? 150 : 178, w = 0.085;
+    return `M ${Math.cos(a - w) * r0} ${Math.sin(a - w) * r0} L ${Math.cos(a) * r1} ${Math.sin(a) * r1} L ${Math.cos(a + w) * r0} ${Math.sin(a + w) * r0} Z`; };
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`} style={{filter: grey > 0 ? `saturate(${1 - grey * 0.9}) brightness(${1 - grey * 0.35})` : undefined}}>
-      {/* sun rays behind */}
-      <g opacity={0.5 * (1 - grey)}>{Array.from({length: 16}).map((_, i) => { const a = (i / 16) * Math.PI * 2 + t * 0.05; return <path key={i} d={`M 0 -900 L ${Math.cos(a - 0.08) * 900} ${-900 + Math.sin(a - 0.08) * 900} L ${Math.cos(a + 0.08) * 900} ${-900 + Math.sin(a + 0.08) * 900} Z`} fill="#FFD27A" opacity={0.25} />; })}</g>
-      {/* marble base */}
-      <rect x={-220} y={-160} width={440} height={160} fill="#E2DCCF" stroke={INK} strokeWidth={6} />
-      <TexRect x={-220} y={-160} w={440} h={160} name="marble_white" s={0.6} blend="multiply" o={0.5} />
-      <rect x={-250} y={-190} width={500} height={36} fill="#EDE8DC" stroke={INK} strokeWidth={5} />
-      <text x={0} y={-60} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={50} letterSpacing={6} fill="#6A5A48">SOLI INVICTO</text>
-      {/* legs + tunic + cloak */}
-      <path d="M -60 -190 L -50 -420 L 50 -420 L 60 -190 Z" fill={c(br, '#8A8680')} stroke={INK} strokeWidth={6} />
-      <path d="M -8 -190 L -2 -400 M -40 -300 Q 0 -290 40 -300" stroke={c(brD, '#6A6660')} strokeWidth={5} fill="none" />
-      <path d="M -90 -420 Q -110 -560 -70 -700 L 70 -700 Q 110 -560 90 -420 Z" fill={c(br, '#8A8680')} stroke={INK} strokeWidth={6} />
-      <path d="M -70 -700 Q -150 -600 -140 -440 L -100 -440 Q -110 -580 -50 -690 Z" fill={c(brD, '#6A6660')} stroke={INK} strokeWidth={5} />
-      <path d="M -40 -660 Q 0 -560 40 -660" stroke={c(brL, '#AAA6A0')} strokeWidth={6} fill="none" opacity={0.7} />
-      {/* raised right hand (viewer's left) and the globe in the left hand */}
-      <path d="M -70 -680 Q -150 -740 -170 -860" stroke={c(br, '#8A8680')} strokeWidth={46} strokeLinecap="round" fill="none" />
-      <path d="M -70 -680 Q -150 -740 -170 -860" stroke={INK} strokeWidth={6} fill="none" opacity={0.0} />
-      <circle cx={-172} cy={-880} r={30} fill={c(br, '#8A8680')} stroke={INK} strokeWidth={5} />
-      <path d="M 70 -680 Q 120 -600 150 -540" stroke={c(br, '#8A8680')} strokeWidth={44} strokeLinecap="round" fill="none" />
-      <circle cx={160} cy={-520} r={52} fill={c(brL, '#9A968E')} stroke={INK} strokeWidth={6} />
-      <path d="M 116 -520 Q 160 -500 204 -520" stroke={c(brD, '#6A6660')} strokeWidth={4} fill="none" />
-      {/* head with the radiate crown */}
-      <rect x={-26} y={-750} width={52} height={60} fill={c(br, '#8A8680')} stroke={INK} strokeWidth={5} />
-      <ellipse cx={0} cy={-800} rx={66} ry={76} fill={c(br, '#8A8680')} stroke={INK} strokeWidth={6} />
-      <path d="M -66 -820 Q -40 -880 0 -880 Q 40 -880 66 -820 Q 40 -850 0 -850 Q -40 -850 -66 -820 Z" fill={c(brD, '#6A6660')} />
-      <path d="M -30 -800 L -12 -800 M 12 -800 L 30 -800 M 0 -790 L -6 -760 L 6 -760 M -16 -740 Q 0 -732 16 -740" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
-      {Array.from({length: 7}).map((_, i) => { const a = -Math.PI / 2 + (i - 3) * 0.32; return (
-        <path key={i} d={`M ${Math.cos(a - 0.07) * 70} ${-820 + Math.sin(a - 0.07) * 70} L ${Math.cos(a) * 160} ${-820 + Math.sin(a) * 160} L ${Math.cos(a + 0.07) * 70} ${-820 + Math.sin(a + 0.07) * 70} Z`}
-          fill={c(brL, '#A8A49C')} stroke={INK} strokeWidth={5} strokeLinejoin="round" />); })}
-      <path d="M -40 -760 Q -60 -700 -30 -680 M 40 -760 Q 60 -700 30 -680" stroke={c(brL, '#AAA6A0')} strokeWidth={6} fill="none" opacity={0.6} />
+    <g transform={`translate(${x} ${y}) scale(${s})`} style={{filter: grey > 0 ? `saturate(${1 - grey * 0.9}) brightness(${1 - grey * 0.3})` : undefined}}>
+      <defs>
+        <linearGradient id={`${id}b`} x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stopColor={C.l} /><stop offset="0.35" stopColor={C.m} /><stop offset="1" stopColor={C.d} /></linearGradient>
+        <radialGradient id={`${id}g`} cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor={C.h} /><stop offset="0.45" stopColor={C.l} /><stop offset="1" stopColor={C.d} /></radialGradient>
+        <linearGradient id={`${id}m`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#F2EEE4" /><stop offset="1" stopColor="#C8C0B0" /></linearGradient>
+      </defs>
+      {/* sun rays behind (they dim with the statue) */}
+      <g opacity={0.5 * (1 - grey) * rays}>{Array.from({length: 18}).map((_, i) => { const a = (i / 18) * Math.PI * 2 + t * 0.04; return <path key={i} d={`M 0 -840 L ${Math.cos(a - 0.07) * 1000} ${-840 + Math.sin(a - 0.07) * 1000} L ${Math.cos(a + 0.07) * 1000} ${-840 + Math.sin(a + 0.07) * 1000} Z`} fill="#FFD27A" opacity={0.22} />; })}</g>
+      <circle cx={0} cy={-840} r={260} fill="#FFE2A0" opacity={0.25 * (1 - grey) * rays} style={{filter: 'blur(40px)'}} />
+      {/* marble base: plinth, dado with the dedication, cornice */}
+      <rect x={-260} y={-40} width={520} height={40} fill={`url(#${id}m)`} {...O} />
+      <rect x={-225} y={-165} width={450} height={128} fill={`url(#${id}m)`} {...O} />
+      <TexRect x={-225} y={-165} w={450} h={128} name="marble_white" s={0.6} blend="multiply" o={0.45} />
+      <rect x={-200} y={-145} width={400} height={88} fill="none" stroke="#9A9284" strokeWidth={3} />
+      <text x={0} y={-86} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={46} letterSpacing={7} fill="#5A5044">SOLI INVICTO</text>
+      <path d="M -250 -165 L 250 -165 L 236 -192 L -236 -192 Z" fill="#ECE6DA" {...O} />
+      {/* LEGS — weight on the viewer's-left leg (straight), the other relaxed, knee forward */}
+      <path d="M -78 -629 Q -86 -485 -72 -357 Q -70 -277 -66 -205 L -26 -205 Q -22 -293 -20 -357 Q -14 -501 -6 -629 Z" fill={F} {...O} />
+      <path d="M 8 -629 Q 26 -517 42 -437 Q 52 -373 50 -309 Q 56 -253 66 -200 L 104 -200 Q 96 -261 92 -317 Q 92 -405 74 -485 Q 64 -565 70 -629 Z" fill={F} {...O} />
+      <path d="M -58 -405 Q -46 -392 -40 -408 M 52 -389 Q 64 -376 72 -392" stroke={C.d} strokeWidth={4} fill="none" />
+      {/* laced boots */}
+      <path d="M -74 -232 L -22 -232 L -18 -192 L -86 -192 Q -92 -206 -74 -214 Z" fill={C.d} {...O} />
+      <path d="M 60 -228 L 104 -228 L 116 -194 L 52 -194 Z" fill={C.d} {...O} />
+      {[-226, -214].map((yy) => <path key={yy} d={`M -70 ${yy} L -26 ${yy - 6} M 62 ${yy + 2} L 102 ${yy - 4}`} stroke={C.l} strokeWidth={3} />)}
+      <g transform="translate(0 -159)">
+      {/* short belted chiton */}
+      <path d="M -116 -762 Q -104 -660 -92 -580 Q -116 -510 -112 -452 Q -40 -438 0 -450 Q 50 -436 112 -456 Q 118 -510 94 -580 Q 108 -660 116 -762 Z" fill={F} {...O} />
+      {[-70, -36, 4, 40, 76].map((fx, i) => <path key={i} d={`M ${fx} -560 Q ${fx + (i % 2 ? 8 : -6)} -505 ${fx + 2} -452`} stroke={C.d} strokeWidth={5} fill="none" opacity={0.8} />)}
+      <path d="M -60 -740 Q -30 -680 -36 -610 M 50 -740 Q 30 -690 34 -612" stroke={C.d} strokeWidth={4} fill="none" opacity={0.6} />
+      <path d="M -96 -592 Q 0 -570 96 -592 L 94 -568 Q 0 -546 -94 -568 Z" fill={C.d} {...O} />
+      {/* LEFT ARM (viewer's right) lowered, forearm forward, the GLOBE in the hand */}
+      <path d="M 96 -752 Q 150 -720 160 -640 Q 166 -600 196 -580 L 214 -612 Q 194 -630 196 -660 Q 190 -738 120 -778 Z" fill={F} {...O} />
+      <circle cx={238} cy={-628} r={62} fill={`url(#${id}g)`} {...O} />
+      <path d="M 180 -640 Q 238 -604 296 -640 M 238 -690 Q 214 -628 238 -566" stroke={C.d} strokeWidth={4} fill="none" opacity={0.7} />
+      <path d="M 200 -594 Q 222 -572 250 -578 Q 260 -592 246 -600 Q 226 -598 210 -612 Z" fill={C.m} {...O} />
+      {/* CHLAMYS: pinned at the right shoulder (viewer's left), across the chest, thrown over the left forearm, hanging in folds */}
+      <path d="M -112 -770 Q -40 -730 40 -700 Q 120 -676 170 -650 Q 196 -620 186 -560 Q 180 -480 196 -420 L 150 -430 Q 150 -500 146 -560 Q 120 -610 40 -640 Q -40 -664 -104 -712 Z" fill={C.m} {...O} />
+      {[[160, -560, 166, -440], [176, -570, 186, -430], [60, -690, 110, -640]].map(([x1, y1, x2, y2], i) => <path key={i} d={`M ${x1} ${y1} L ${x2} ${y2}`} stroke={C.d} strokeWidth={5} opacity={0.75} />)}
+      <circle cx={-104} cy={-752} r={16} fill={C.h} {...O} strokeWidth={4} />
+      {/* RIGHT ARM (viewer's left) raised, palm toward us */}
+      <path d="M -100 -770 Q -170 -786 -196 -840 Q -212 -880 -206 -940 L -166 -944 Q -168 -890 -152 -852 Q -132 -820 -92 -812 Z" fill={F} {...O} />
+      <path d="M -216 -936 Q -222 -990 -214 -1030 L -200 -1032 L -198 -996 L -194 -1046 L -178 -1046 L -178 -998 L -170 -1040 L -156 -1036 L -158 -992 L -148 -1024 L -136 -1018 L -140 -976 Q -138 -950 -156 -934 Z" fill={`url(#${id}g)`} {...O} strokeWidth={5} />
+      <path d="M -216 -950 Q -238 -968 -240 -990 Q -228 -996 -214 -976" fill={C.l} {...O} strokeWidth={5} />
+      {/* neck + head */}
+      <path d="M -28 -790 L -26 -750 L 28 -750 L 30 -790 Z" fill={C.m} {...O} />
+      <ellipse cx={0} cy={-842} rx={60} ry={70} fill={`url(#${id}g)`} {...O} />
+      {/* curls framing the face, under the crown band */}
+      {Array.from({length: 11}).map((_, i) => { const a = Math.PI + (i / 10) * Math.PI; const cx = Math.cos(a) * 62, cy = -858 + Math.sin(a) * 58;
+        return <circle key={i} cx={cx} cy={cy} r={18} fill={i % 2 ? C.m : C.l} stroke={INK} strokeWidth={4} />; })}
+      <circle cx={-58} cy={-818} r={16} fill={C.m} stroke={INK} strokeWidth={4} /><circle cx={58} cy={-818} r={16} fill={C.d} stroke={INK} strokeWidth={4} />
+      {/* idealised face: blank statue eyes under a brow ridge, straight nose, full closed lips */}
+      <path d="M -36 -852 Q -22 -864 -8 -854 M 8 -854 Q 22 -864 36 -852" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M -32 -840 Q -21 -847 -10 -840 Q -21 -834 -32 -840 Z M 10 -840 Q 21 -847 32 -840 Q 21 -834 10 -840 Z" fill={C.h} stroke={INK} strokeWidth={3} />
+      <path d="M 0 -846 L -6 -806 Q 0 -800 8 -806" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+      <path d="M -16 -788 Q 0 -794 16 -788 Q 0 -780 -16 -788 Z" fill={C.d} stroke={INK} strokeWidth={3} />
+      <path d="M -10 -776 Q 0 -770 10 -776" stroke={C.d} strokeWidth={3} fill="none" />
+      {/* RADIATE CROWN: a band round the head, rays rising from it */}
+      <g transform="translate(0 -862)">{Array.from({length: 9}).map((_, i) => <path key={i} d={ray(i, 9)} fill={i % 2 ? C.l : C.h} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />)}</g>
+      <path d="M -62 -872 Q 0 -902 62 -872 L 60 -856 Q 0 -884 -60 -856 Z" fill={C.l} {...O} strokeWidth={4.5} />
+      {/* hot rim light on the lit edges + patina in the creases */}
+      <path d="M -206 -940 Q -212 -880 -196 -840 Q -170 -786 -100 -770 M -110 -760 Q -126 -640 -104 -560 M -78 -470 Q -86 -380 -72 -300" stroke={C.h} strokeWidth={5} fill="none" opacity={0.75} strokeLinecap="round" />
+      <path d="M -44 -900 Q -60 -880 -58 -850" stroke={C.h} strokeWidth={6} fill="none" opacity={0.7} strokeLinecap="round" />
+      {!g && [[-40, -620], [70, -500], [-30, -330], [150, -470]].map(([px, py], i) => <ellipse key={i} cx={px} cy={py} rx={14} ry={6} fill={C.p} opacity={0.35} />)}
+      </g>
     </g>
   );
 };
@@ -274,19 +316,27 @@ export const CalendarPage: React.FC<{x: number; y: number; s?: number; month: nu
 };
 
 /* ============================== the codex of 354 (S7, S8) ============================== */
-/** an open illustrated codex on a desk: left page a painted calendar picture, right page the calendar lines. `lines` =
- *  [latin, english] rows; `hi` = index of the lit row (k 0..1) */
-export const Codex: React.FC<{x: number; y: number; s?: number; title: string; lines: [string, string][]; hi?: [number, number]; pic?: 'sun' | 'star'}> = ({x, y, s = 1, title, lines, hi, pic = 'sun'}) => (
+/** an open illustrated codex on a desk: left page a painted picture, right page the calendar entries IN ENGLISH (owner
+ *  2026-12-16: viewers must read along) with the original Latin small and italic under each entry. `lines` = [english,
+ *  latin] rows (english may hold '\n'); `hi` = [rows to light, k 0..1]; `pic` = the painting on the left page */
+export const Codex: React.FC<{x: number; y: number; s?: number; title: string; sub?: string; lines: [string, string][]; hi?: [number[], number]; pic?: 'sun' | 'star'; picLabel?: string}> =
+  ({x, y, s = 1, title, sub, lines, hi, pic = 'sun', picLabel}) => {
+  let yy = -150;
+  return (
   <g transform={`translate(${x} ${y}) scale(${s})`}>
     <ellipse cx={0} cy={330} rx={520} ry={40} fill="#000" opacity={0.4} />
+    {/* page block thickness under the open leaves */}
+    <path d="M -505 318 L -10 338 L 10 338 L 505 318 L 505 334 L 10 356 L -10 356 L -505 334 Z" fill="#CDB990" stroke={INK} strokeWidth={4} />
     <path d="M -500 -360 L -10 -340 L -10 330 L -500 310 Z" fill="#E8D8B2" stroke={INK} strokeWidth={6} />
     <path d="M 500 -360 L 10 -340 L 10 330 L 500 310 Z" fill="#EEE0BC" stroke={INK} strokeWidth={6} />
     <TexPath d="M -500 -360 L -10 -340 L -10 330 L -500 310 Z" name="parchment" s={0.7} blend="multiply" o={0.5} />
     <TexPath d="M 500 -360 L 10 -340 L 10 330 L 500 310 Z" name="parchment" s={0.7} blend="multiply" o={0.5} />
     <path d="M -10 -340 Q 0 -350 10 -340 L 10 330 Q 0 340 -10 330 Z" fill="#B8A07A" />
-    {/* left page: a painted panel in a red-and-gold frame (the codex was illustrated) */}
+    <path d="M -60 -344 L -10 -340 L -10 330 L -60 328 Z" fill="#000" opacity={0.08} />
+    <path d="M 60 -344 L 10 -340 L 10 330 L 60 328 Z" fill="#000" opacity={0.08} />
+    {/* left page: a painted panel in a red-and-gold frame (the Chronograph was an illustrated book) */}
     <rect x={-440} y={-290} width={370} height={520} fill="#2E3A6A" stroke="#A8262A" strokeWidth={10} />
-    <rect x={-440} y={-290} width={370} height={520} fill="none" stroke="#D8A84A" strokeWidth={3} transform="translate(8 8) scale(0.98)" />
+    <rect x={-428} y={-278} width={346} height={496} fill="none" stroke="#D8A84A" strokeWidth={3} />
     {pic === 'sun' ? (
       <g transform="translate(-255 -40)">
         {Array.from({length: 12}).map((_, i) => { const a = i * Math.PI / 6; return <line key={i} x1={Math.cos(a) * 70} y1={Math.sin(a) * 70} x2={Math.cos(a) * 130} y2={Math.sin(a) * 130} stroke="#F2C440" strokeWidth={10} strokeLinecap="round" />; })}
@@ -297,22 +347,54 @@ export const Codex: React.FC<{x: number; y: number; s?: number; title: string; l
         <path d={Array.from({length: 16}).map((_, i) => { const a = -Math.PI / 2 + i * Math.PI / 8, r = i % 2 ? 30 : 120; return `${i ? 'L' : 'M'} ${Math.cos(a) * r} ${Math.sin(a) * r}`; }).join(' ') + ' Z'} fill="#F6E2A0" stroke={INK} strokeWidth={4} />
       </g>
     )}
-    <text x={-255} y={180} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={44} fill="#F2E2B8">{pic === 'sun' ? 'DECEMBER' : 'DEPOSITIO'}</text>
-    {/* right page: title + calendar lines */}
-    <text x={255} y={-260} textAnchor="middle" fontFamily={SERIF} fontWeight={700} fontSize={40} fill="#7A2A1E">{title}</text>
-    {lines.map(([la, en], i) => {
-      const k = hi && hi[0] === i ? hi[1] : 0;
-      const yy = -170 + i * 100;
+    <text x={-255} y={180} textAnchor="middle" fontFamily={FONT} fontWeight={800} fontSize={38} fill="#F2E2B8">{picLabel ?? (pic === 'sun' ? 'DECEMBER' : 'BETHLEHEM')}</text>
+    {/* right page: English title + entries, Latin original small beneath */}
+    <text x={255} y={-270} textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={36} fill="#7A2A1E">{title}</text>
+    {sub && <text x={255} y={-232} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={26} fill="#7A6A54">{sub}</text>}
+    {lines.map(([en, la], i) => {
+      const k = hi && hi[0].includes(i) ? hi[1] : 0;
+      const parts = en.split('\n'); const y0 = yy; const h = parts.length * 44 + 40; yy += h + 18;
       return (
         <g key={i}>
-          {k > 0 && <rect x={50} y={yy - 44} width={410 * k} height={60} fill="#E0262A" opacity={0.35} />}
-          <text x={60} y={yy} fontFamily={SERIF} fontWeight={k > 0.3 ? 700 : 500} fontSize={40} fill={k > 0.3 ? '#4A0E08' : '#4A3A2A'}>{la}</text>
-          <text x={60} y={yy + 34} fontFamily={SERIF} fontStyle="italic" fontSize={28} fill="#7A6A54" opacity={0.85}>{en}</text>
+          {k > 0 && <rect x={44} y={y0 - 40} width={430 * k} height={h} rx={6} fill="#FFD93B" opacity={0.55} />}
+          {parts.map((p, j) => <text key={j} x={60} y={y0 + j * 44} fontFamily={FONT} fontWeight={k > 0.3 ? 900 : 700} fontSize={36} fill={k > 0.3 ? '#3A0E08' : '#3A2E22'}>{p}</text>)}
+          <text x={60} y={y0 + parts.length * 44 - 6} fontFamily={SERIF} fontStyle="italic" fontSize={26} fill="#8A7A64">{la}</text>
         </g>
       );
     })}
   </g>
-);
+  );
+};
+
+/** Tertullian's working sheet, seen close: his own words in English (Against the Jews 8, paraphrased), written line by line
+ *  (`write` 0..1), the date entry lit (`hi`) and glossed "= 25 MARCH" (`gloss`) */
+export const TertPage: React.FC<{write: number; hi: number; gloss: number}> = ({write, hi, gloss}) => {
+  const L = [['CHRIST SUFFERED', 0], ['IN THE MONTH OF MARCH,', 0], ['AT THE PASSOVER,', 0], ['ON THE 8TH DAY BEFORE', 1], ['THE KALENDS OF APRIL.', 1]] as const;
+  return (
+    <g>
+      <rect x={-400} y={-400} width={1880} height={2800} fill="#5A3A24" />
+      <TexRect x={-400} y={-400} w={1880} h={2800} name="wood" s={1.1} blend="multiply" o={0.6} />
+      <path d="M 120 380 L 980 350 L 1000 1560 L 90 1590 Z" fill="#000" opacity={0.35} style={{filter: 'blur(14px)'}} />
+      <path d="M 100 360 L 960 330 L 985 1540 L 80 1570 Z" fill="#EEDDB4" stroke="#8A6E48" strokeWidth={6} />
+      <TexPath d="M 100 360 L 960 330 L 985 1540 L 80 1570 Z" name="parchment" s={0.8} blend="multiply" o={0.55} />
+      <text x={530} y={470} textAnchor="middle" fontFamily={SERIF} fontStyle="italic" fontSize={40} fill="#7A6A54">Against the Jews, ch. 8</text>
+      {L.map(([txt, key], i) => {
+        const k = cl(write * L.length - i);
+        const yy = 590 + i * 100;
+        const lit = key ? hi : 0;
+        return (
+          <g key={i}>
+            {lit > 0 && <rect x={150} y={yy - 58} width={780 * lit} height={80} rx={8} fill="#FFD93B" opacity={0.6} />}
+            <clipPath id={`tp${i}`}><rect x={140} y={yy - 80} width={800 * k} height={110} /></clipPath>
+            <text x={170} y={yy} clipPath={`url(#tp${i})`} fontFamily={FONT} fontWeight={900} fontSize={50} fill="#2A1C10">{txt}</text>
+          </g>
+        );
+      })}
+      {gloss > 0.01 && <g transform={`translate(540 1150) rotate(-4) scale(${0.8 + 0.2 * gloss})`} opacity={gloss}>
+        <text textAnchor="middle" fontFamily={FONT} fontWeight={900} fontSize={110} fill="#C8262A" stroke={INK} strokeWidth={8} paintOrder="stroke">= 25 MARCH</text></g>}
+    </g>
+  );
+};
 
 /* ============================== the cross on the hill (S10, S11, S14) ============================== */
 /** an empty wooden cross (upright + crossbeam, a titulus board, wedges at the foot) on a rocky hill; `sky` 'dusk' | 'dawn' */

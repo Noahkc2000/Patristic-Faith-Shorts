@@ -78,6 +78,8 @@ Christian channel: use `preset="cinematic"` (apostolic-shorts SKILL.md → Cinem
 ## Workflow (add to every video's checklist)
 1. Shot list: mark every cut, whip, label/icon pop, impact, twist and space (for ambience) against word times.
 2. Build: muted set colours + vivid focal colours, FocusVignette, CAPTION_LOCK captions, LoopWhip with the real frame-1 shot.
+0. VOICE EDIT FIRST (owner 2026-12-16): `references/VOICE_EDITING.md` — cut only in measured silence (`tools/voice_edit_clean.py`),
+   keep the pause after the hook line, re-voice rushed lines, two-pass linear loudness, never cut a shot mid-word, listen to every join.
 3. Sound: `SoundEngine` cues from the shot list + `MusicBed` with the score and the word timings.
 4. Render → `master_polish.sh` → qa_audio, qa_retention (≥ 85, R9 ≥ 70), qa_video, SafeZoneGuide stills, squint test.
 
