@@ -221,7 +221,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HellThumb" component={HellThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="WmVideo" component={WmVideo} durationInFrames={wmDuration} fps={FPS} width={W} height={H} />
     <Composition id="XmVideo" component={XmVideo} durationInFrames={xmDuration} fps={FPS} width={W} height={H} />
-    <Composition id="ProLookCompare" component={ProLookCompare} durationInFrames={proCompareDuration} fps={FPS} width={W} height={H} defaultProps={{mode: 'split' as const}} />
+    <Composition id="ProLookCompare" component={ProLookCompare} durationInFrames={proCompareDuration} fps={FPS} width={W} height={H} defaultProps={{mode: 'split' as const, video: 'xm' as const}} />
     <Composition id="XmThumb" component={XmThumb} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'a'}} />
     <Composition id="XmThumb2" component={XmThumb2} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'd'}} />
     <Composition id="WmHeadTest" component={WmHeadTest} durationInFrames={1} fps={FPS} width={W} height={H} />

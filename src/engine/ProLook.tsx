@@ -31,9 +31,10 @@ import type {GradeName, SceneLight} from './SceneWrapper';
 
 /* ------------------------------------------------ settings ------------------------------------------------ */
 export type ProInkOpts = {
-  /** extra silhouette weight in rig units (× the character's scale); 0 = off. Default 3.4 → outer line ≈ 1.8× interior */
+  /** extra silhouette weight on the shadow side in rig units (× the character's scale); 0 = off. Default 5 → the outer line
+   *  on the shadow side ≈ 1.6× the interior lines, tapering to the normal weight on the sides */
   silhouette?: number;
-  /** how much of that extra weight is pushed to the side away from the light (0 = even, 1 = all on the shadow side) */
+  /** how much of that extra weight is pushed to the side away from the light (0 = even all round, 1 = all on the shadow side, default) */
   bias?: number;
   /** colour holds: interior lines tinted toward the colour under them (0 = pure ink … 1 = fully tinted). Default 0 */
   tint?: number;
@@ -121,8 +122,8 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
   const th = (light.angle * Math.PI) / 180;
   const away: [number, number] = [-Math.cos(th), Math.sin(th)];      // unit vector pointing AWAY from the light (screen y down)
   // ink
-  const sil = (ink?.silhouette ?? 3.4) * s;
-  const bias = Math.min(1, Math.max(0, ink?.bias ?? 0.55));
+  const sil = (ink?.silhouette ?? 5) * s;
+  const bias = Math.min(1, Math.max(0, ink?.bias ?? 1));
   const tint = Math.min(1, Math.max(0, ink?.tint ?? 0));
   const inkCol = ink?.color ?? '#1B1611';
   // shade
@@ -194,8 +195,10 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
           {ink && sil > 0 ? (
             <>
               <feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="table" tableValues="0 0 0 1 1" /></feComponentTransfer>
-              <feMorphology in="solid" operator="dilate" radius={sil * (1 - bias * 0.5)} result="dil" />
-              <feOffset in="dil" dx={away[0] * sil * bias} dy={away[1] * sil * bias} result="dilO" />
+              {/* a crescent: the solid silhouette pushed AWAY from the light by `sil` and laid under the body → the extra
+                  weight is full on the shadow side and tapers to nothing at the sides; the lit side keeps its rim */}
+              <feOffset in="solid" dx={away[0] * sil} dy={away[1] * sil} result="dilO" />
+              {bias < 1 ? <feMorphology in="solid" operator="dilate" radius={sil * (1 - bias) * 0.5} result="dil" /> : <feMerge result="dil"><feMergeNode in="solid" /></feMerge>}
               <feMerge result="dilAll"><feMergeNode in="dil" /><feMergeNode in="dilO" /></feMerge>
               <feGaussianBlur in="dilAll" stdDeviation={Math.max(0.35, 0.5 * s)} result="dilS" />
               <feFlood floodColor={inkCol} />
@@ -227,18 +230,20 @@ export type ProGrade = {
   label: string;
 };
 export const PRO_GRADES: Record<ProGradeName, ProGrade> = {
-  clean:    {lift: [0, 0.004, 0.012],     gamma: [1, 1, 1],          gain: [1.0, 1.0, 0.99],   contrast: 0.22, sat: 1.04, edgeSat: 0.78, edgeDim: 0.95, pool: '#FFF1DC', poolAmt: 0.10, label: 'neutral, a touch of contrast and depth'},
-  dawn:     {lift: [0.010, 0.008, 0.028], gamma: [0.98, 1, 1.01],    gain: [1.02, 1.0, 0.98],  contrast: 0.18, sat: 1.02, edgeSat: 0.76, edgeDim: 0.95, pool: '#FFD8C0', poolAmt: 0.13, label: 'hope: peach light, lavender darks'},
-  noon:     {lift: [0, 0.006, 0.016],     gamma: [1, 1, 1],          gain: [1.01, 1.01, 1.0],  contrast: 0.26, sat: 1.0,  edgeSat: 0.80, edgeDim: 0.96, pool: '#FFFBEE', poolAmt: 0.08, label: 'exposure / judgment: white light, crisp'},
-  golden:   {lift: [0.004, 0.004, 0.024], gamma: [0.98, 1, 1.02],    gain: [1.03, 1.0, 0.96],  contrast: 0.22, sat: 1.05, edgeSat: 0.74, edgeDim: 0.94, pool: '#FFD9A0', poolAmt: 0.14, label: 'warmth / revelation: amber light, teal-violet darks'},
-  dusk:     {lift: [0.006, 0.004, 0.03],  gamma: [0.99, 1.01, 1.0],  gain: [1.02, 0.99, 0.97],  contrast: 0.24, sat: 1.03, edgeSat: 0.72, edgeDim: 0.93, pool: '#FFC59A', poolAmt: 0.12, label: 'ending / trial: rose light, blue-violet darks'},
-  night:    {lift: [0, 0.008, 0.036],     gamma: [1.02, 1.0, 0.98],  gain: [0.99, 1.0, 1.0],   contrast: 0.20, sat: 0.98, edgeSat: 0.70, edgeDim: 0.92, pool: '#FFD49A', poolAmt: 0.12, label: 'mystery: deep blue darks, warm practicals'},
-  lamp:     {lift: [0.002, 0.006, 0.028], gamma: [0.98, 1.0, 1.02],  gain: [1.03, 1.0, 0.96],  contrast: 0.24, sat: 1.04, edgeSat: 0.70, edgeDim: 0.92, pool: '#FFCB86', poolAmt: 0.15, label: 'lamplight study: warm pool, cool room'},
-  storm:    {lift: [0, 0.008, 0.02],      gamma: [1.01, 1.0, 1.0],   gain: [0.99, 1.0, 1.0],   contrast: 0.26, sat: 0.94, edgeSat: 0.72, edgeDim: 0.92, pool: '#EEF2F0', poolAmt: 0.06, label: 'chaos: green-grey, hard contrast'},
-  holy:     {lift: [0.008, 0.008, 0.02],  gamma: [0.98, 0.99, 1.0], gain: [1.02, 1.01, 0.98], contrast: 0.16, sat: 1.04, edgeSat: 0.78, edgeDim: 0.96, pool: '#FFF0C8', poolAmt: 0.16, label: 'divine light: luminous warm, soft darks'},
-  grief:    {lift: [0, 0.006, 0.026],     gamma: [1.0, 1.0, 1.0],    gain: [0.99, 1.0, 1.0],   contrast: 0.18, sat: 0.92, edgeSat: 0.70, edgeDim: 0.92, pool: '#E8E4F0', poolAmt: 0.06, label: 'sorrow: muted, cool'},
-  hellfire: {lift: [0, 0.004, 0.022],     gamma: [0.99, 1.0, 1.0],   gain: [1.02, 0.99, 0.97], contrast: 0.26, sat: 1.0,  edgeSat: 0.74, edgeDim: 0.92, pool: '#FFB070', poolAmt: 0.10, label: 'fire in darkness: hot lights, near-black blue darks'},
+  clean:    {lift: [0, 0.002, 0.008],     gamma: [1, 1, 1],          gain: [1.0, 1.0, 0.995],  contrast: 0.14, sat: 1.0,  edgeSat: 0.80, edgeDim: 0.985, pool: '#FFF1DC', poolAmt: 0.10, label: 'neutral, a touch of contrast and depth'},
+  dawn:     {lift: [0.004, 0.003, 0.010], gamma: [1, 1, 1],          gain: [1.01, 1.0, 0.99],  contrast: 0.12, sat: 0.98, edgeSat: 0.80, edgeDim: 0.985, pool: '#FFE2CC', poolAmt: 0.10, label: 'hope: peach light, lavender darks'},
+  noon:     {lift: [0, 0.002, 0.008],     gamma: [1, 1, 1],          gain: [1.0, 1.0, 1.0],    contrast: 0.16, sat: 0.99, edgeSat: 0.82, edgeDim: 0.99, pool: '#FFFBEE', poolAmt: 0.08, label: 'exposure / judgment: white light, crisp'},
+  golden:   {lift: [0.002, 0.002, 0.010], gamma: [1, 1, 1],          gain: [1.012, 1.0, 0.985], contrast: 0.13, sat: 0.98, edgeSat: 0.78, edgeDim: 0.985, pool: '#FFE3B8', poolAmt: 0.11, label: 'warmth / revelation: amber light, cooler darks'},
+  dusk:     {lift: [0.002, 0.002, 0.012], gamma: [1, 1, 1],          gain: [1.008, 0.998, 0.99], contrast: 0.13, sat: 0.98, edgeSat: 0.76, edgeDim: 0.98, pool: '#FFD9BC', poolAmt: 0.10, label: 'ending / trial: rose light, blue-violet darks'},
+  night:    {lift: [0, 0.003, 0.014],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.12, sat: 0.98, edgeSat: 0.74, edgeDim: 0.98, pool: '#FFE0B4', poolAmt: 0.10, label: 'mystery: deep blue darks, warm practicals'},
+  lamp:     {lift: [0.002, 0.002, 0.010], gamma: [1, 1, 1],          gain: [1.012, 1.0, 0.985], contrast: 0.14, sat: 0.98, edgeSat: 0.74, edgeDim: 0.98, pool: '#FFD9A6', poolAmt: 0.12, label: 'lamplight study: warm pool, cool room'},
+  storm:    {lift: [0, 0.003, 0.008],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.16, sat: 0.94, edgeSat: 0.76, edgeDim: 0.98, pool: '#EEF2F0', poolAmt: 0.06, label: 'chaos: green-grey, hard contrast'},
+  holy:     {lift: [0.004, 0.004, 0.008], gamma: [1, 1, 1],          gain: [1.008, 1.004, 0.995], contrast: 0.10, sat: 0.99, edgeSat: 0.82, edgeDim: 0.99, pool: '#FFF4DA', poolAmt: 0.14, label: 'divine light: luminous warm, soft darks'},
+  grief:    {lift: [0, 0.002, 0.012],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.12, sat: 0.95, edgeSat: 0.74, edgeDim: 0.98, pool: '#ECE8F2', poolAmt: 0.06, label: 'sorrow: muted, cool'},
+  hellfire: {lift: [0, 0.002, 0.010],     gamma: [1, 1, 1],          gain: [1.01, 0.998, 0.99], contrast: 0.13, sat: 0.96, edgeSat: 0.78, edgeDim: 0.98, pool: '#FFC898', poolAmt: 0.09, label: 'fire in darkness: hot lights, near-black blue darks'},
 };
+/** saturation boost at the focal centre (skin-checked together with the grades by tools/qa_skin_grade.py) */
+export const PRO_CENTRE_SAT = 1.04;
 /** old SceneWrapper grade names → the matching pro grade (used when ProLook's grade is 'auto') */
 export const GRADE_AUTO: Record<GradeName, ProGradeName> = {
   neutral: 'clean', revelation: 'golden', covenant: 'lamp', exile: 'night', trial: 'dusk', grief: 'grief',
@@ -287,6 +292,9 @@ export const ProFinishOverlay: React.FC<{fin: ResolvedFinish; light: SceneLight}
   const at = `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`;
   const edgeSat = 1 - (1 - g.edgeSat) * fin.hierarchy, edgeDim = 1 - (1 - g.edgeDim) * fin.hierarchy;
   const mask = `radial-gradient(ellipse 62% 44% at ${at}, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 70%, rgba(0,0,0,1) 100%)`;
+  // the focal area gains a little colour (vibrance) while the edges lose some: the subject is the most colourful thing
+  const centreSat = 1 + (PRO_CENTRE_SAT - 1) * fin.hierarchy;
+  const centreMask = `radial-gradient(ellipse 46% 32% at ${at}, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 55%, rgba(0,0,0,0) 100%)`;
   // the pool takes the scene light's hue, lifted toward the grade's pool colour
   const poolA = g.poolAmt * fin.pool;
   return (
@@ -294,6 +302,10 @@ export const ProFinishOverlay: React.FC<{fin: ResolvedFinish; light: SceneLight}
       {poolA > 0 && (
         <AbsoluteFill style={{pointerEvents: 'none', mixBlendMode: 'soft-light', opacity: poolA,
           background: `radial-gradient(ellipse 48% 34% at ${at}, ${g.pool} 0%, ${light.color}88 45%, rgba(0,0,0,0) 100%)`}} />
+      )}
+      {fin.hierarchy > 0 && (
+        <AbsoluteFill style={{pointerEvents: 'none', backdropFilter: `saturate(${centreSat.toFixed(3)})`, WebkitBackdropFilter: `saturate(${centreSat.toFixed(3)})`,
+          WebkitMaskImage: centreMask, maskImage: centreMask}} />
       )}
       {fin.hierarchy > 0 && (
         <AbsoluteFill style={{pointerEvents: 'none', backdropFilter: `saturate(${edgeSat.toFixed(3)}) brightness(${edgeDim.toFixed(3)})`,
