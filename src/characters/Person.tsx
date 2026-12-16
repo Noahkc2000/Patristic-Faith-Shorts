@@ -43,7 +43,7 @@ export type Look = {
   hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
-  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian'; // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
+  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian' | 'pilleus'; // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
   helm?: 'nasal' | 'roman' | 'romanCrest'; // roman = 1st-c. iron helmet (brow ridge, cheek pieces, neck guard); romanCrest = + a centurion's TRANSVERSE crest
   // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
   short?: boolean; // knee-length tunic with bare shins + sandals (soldiers, fishermen at work)
@@ -1558,6 +1558,23 @@ export const Person: React.FC<PersonProps> = ({
             {[-0.9, -0.45, 0, 0.45, 0.9].map((th, i) => { const {x, c} = pt(th); return c > 0.15 ? <ellipse key={i} cx={x} cy={BC + RY * c} rx={9 * c} ry={8} fill={['#2E5AA8', '#B0202A', '#1F7A4A'][i % 3]} stroke={INK} strokeWidth={3} /> : null; })}
             {/* the band presses into the hair: a soft shadow just under it */}
             <path d={`M ${band(-Math.PI / 2 - phi, Math.PI / 2 - phi, BH + 6).join(' L ')}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.16} />
+          </g>
+        );
+      }
+      case 'pilleus': {
+        // the Roman PILLEUS (2026-12-16): a close brimless felt cap, egg-shaped with a soft blunt point (worn by everyone at the
+        // Saturnalia — Martial 14.1, Seneca Ep. 18.3). Wraps the skull down to the tops of the ears like the Phrygian cap,
+        // but low and upright: no tall cone, no bent tip.
+        const cc = look.headColor ?? '#C8B48A';
+        const o = turn * 30, rimF = HY - 50, rimS = HY - 6, W = HR + 8;
+        const body = `M ${-W + o * 0.3} ${rimS} C ${-W - 8 + o * 0.3} ${HY - 96} ${-74 + o * 0.5} ${HY - 160} ${4 + o * 0.6} ${HY - 166}`
+          + ` C ${82 + o * 0.5} ${HY - 160} ${W + 8 + o * 0.3} ${HY - 96} ${W + o * 0.3} ${rimS} Q ${o * 0.5} ${rimF - 20} ${-W + o * 0.3} ${rimS} Z`;
+        return (
+          <g>
+            <path d={body} fill={cc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d={`M ${30 + o * 0.5} ${HY - 156} C ${W - 4 + o * 0.3} ${HY - 130} ${W + o * 0.3} ${HY - 80} ${W - 6 + o * 0.3} ${rimS - 8} L ${W * 0.6 + o * 0.3} ${rimS - 24} C ${W * 0.7 + o * 0.3} ${HY - 90} ${50 + o * 0.5} ${HY - 150} ${20 + o * 0.5} ${HY - 186} Z`} fill="#000" opacity={0.16} />
+            <path d={`M ${-60 + o * 0.4} ${HY - 120} Q ${-50 + o * 0.5} ${HY - 140} ${-14 + o * 0.6} ${HY - 158}`} fill="none" stroke="#fff" strokeWidth={8} opacity={0.22} strokeLinecap="round" />
+            <path d={`M ${-W + o * 0.3} ${rimS} Q ${o * 0.5} ${rimF - 20} ${W + o * 0.3} ${rimS}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.25} />
           </g>
         );
       }

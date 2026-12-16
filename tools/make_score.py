@@ -7,7 +7,7 @@ Reads src/data/NAME_words.json for the length and (with --peak) where the swell 
 NAME_score_v1.mp3 … (git-ignored: keep the chosen one in the private repo afa-sfx-private/music/ too).
 --mood swaps the emotional colour (wonder / tension / sorrow / triumph / peace) while keeping the same instruments and arc.
 Reference track the owner chose: afa-sfx-private/music/manger_score_piano_strings_30s.mp3."""
-import argparse, json, math, subprocess, sys
+import argparse, json, math, os, subprocess, sys
 from pathlib import Path
 
 ap = argparse.ArgumentParser()
@@ -57,15 +57,17 @@ prompt = (f"Cinematic storytelling underscore for a {length:.0f}-second narrated
            "suspended chord, in the same key and texture as the opening so it can loop seamlessly back to the start. ") +
           "Emotional but restrained, no vocals, no heavy percussion, no epic trailer hits, background under a narrator.")
 if a.prompt_file:
-    prompt = Path(a.prompt_file).read_text().strip().replace('{length}', f'{length:.0f}')
+    prompt = Path(a.prompt_file).read_text(encoding='utf-8').strip().replace('{length}', f'{length:.0f}')
 print(prompt)
 out = Path('public/sfx_lib/scores'); out.mkdir(parents=True, exist_ok=True)
 for v in range(1, a.variants + 1):
     f = out / f'{a.name}_{a.out_tag}_v{v}.mp3'
+    body = out / f'{a.name}_{a.out_tag}_body.json'   # body from a file: Windows mangles long JSON on the command line
+    body.write_text(json.dumps({'prompt': prompt, 'music_length_ms': int(length * 1000), 'force_instrumental': True}), encoding='utf-8')
     r = subprocess.run(['curl', '-sS', '--max-time', '400', '-X', 'POST',
                         'https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192',
-                        '-H', 'xi-api-key: proxy-injected', '-H', 'Content-Type: application/json',
-                        '-d', json.dumps({'prompt': prompt, 'music_length_ms': int(length * 1000), 'force_instrumental': True}),
+                        '-H', f"xi-api-key: {os.environ.get('ELEVENLABS_API_KEY') or 'proxy-injected'}",  # PC: real key from env; cloud: proxy '-H', 'Content-Type: application/json',
+                        '--data-binary', '@' + str(body),
                         '-o', str(f), '-w', '%{http_code}'], capture_output=True, text=True)
     print(f'{f}: HTTP {r.stdout}')
     if r.stdout != '200':
