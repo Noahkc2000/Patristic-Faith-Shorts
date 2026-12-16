@@ -94,7 +94,9 @@ for label, cmd, env in checks:
             if not ok: problems.append(f'[loudness] {out}')
         continue
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, env={**os.environ, **(env or {})})
+        if cmd and cmd[0] in ('python3', 'python'): cmd = [sys.executable] + cmd[1:]   # Windows: 'python3' is the Store alias
+        elif cmd and os.name == 'nt': cmd = [__import__('shutil').which(cmd[0]) or cmd[0]] + cmd[1:]   # Windows: npx → npx.cmd
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1', **(env or {})})
         out = (r.stdout or '') + (r.stderr or ''); code = r.returncode
     except subprocess.TimeoutExpired:
         out, code = 'timed out after 15 min', 2

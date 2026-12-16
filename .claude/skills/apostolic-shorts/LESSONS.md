@@ -985,3 +985,15 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
   7:1): open WIDE on the bedroom at night (moon and stars in the window, a clay lamp burning in its niche, the bed) before
   pushing to his eyes. A lap blanket is soft mounds of wool, never a box (read as a crate/cardboard) or a roll (read as a log).
 - Age lines (`face.lines`) draw OVER `hairReal` short hair at the forehead — leave them off on characters with a fringe.
+
+## Wise men v1 (owner 2026-12-16): headwear wraps the head + cross-examine hard objects
+- Owner: crowns/hats must sit AROUND the head like in real life (the sides of the head inside the band), not perched on the
+  forehead; "do cross examinations on things … you arent sure of … find images or references". My first crowns and caps were
+  overlays placed on the hair at a guessed head position: they looked pasted on and narrower than the head.
+- Fix: rig headwear `head: 'crown'` (band on an ellipse round the skull, front/side/back points with foreshortening, far side
+  masked by the head) and `head: 'phrygian'` (the Magi's soft cap from Ravenna, S. Apollinare Nuovo c. 565: covers the skull
+  to the ears, tall soft cone with the tip bent forward toward the face), `headLift` to take it off. QA sheet `WmHeadTest`.
+- Same pass caught: a casket lid floating above the box (now hinged on the back edge), a jar covering the carrier's hands (body
+  → jar → arms layers), a reed pen held upright in a fist (now pinched and slanted), frankincense drawn like gold coins (now
+  pale irregular resin tears), a thumbnail rendered without the storybook face style (big old eyes — wrap every comp in
+  CharacterStyleContext), labels repeating the caption word (removed).

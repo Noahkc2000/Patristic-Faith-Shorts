@@ -71,6 +71,9 @@ import {UnforgivableThumb} from './unforgivable/UnforgivableThumb';
 import {UnfLookSheet, UnfHairTest, UnfShoulderHandTest} from './unforgivable/UnfLookSheet';
 import {UnforgivableVideo, unforgivableDuration} from './unforgivable/UnforgivableVideo';
 import {HellVideo, hellDuration} from './hell/HellVideo';
+import {WmVideo, wmDuration} from './wisemen/WmVideo';
+import {WmThumb} from './wisemen/WmScenes';
+import {WmHeadTest} from './wisemen/WmHeadTest';
 import {HellThumb} from './hell/HellScenes';
 import {Stylized3DDemo} from './engine/Stylized3DDemo';
 import {PaintedLightTest} from './engine/PaintedLightTest';
@@ -212,6 +215,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ForgiveThumb2" component={ForgiveThumb2} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="HellVideo" component={HellVideo} durationInFrames={hellDuration} fps={FPS} width={W} height={H} />
     <Composition id="HellThumb" component={HellThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="WmVideo" component={WmVideo} durationInFrames={wmDuration} fps={FPS} width={W} height={H} />
+    <Composition id="WmHeadTest" component={WmHeadTest} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="WmThumb" component={WmThumb} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'a'}} />
     <Composition id="UnforgivableThumb" component={UnforgivableThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="UnfLookSheet" component={UnfLookSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="UnfShoulderHandTest" component={UnfShoulderHandTest} durationInFrames={1} fps={FPS} width={W} height={H} />
