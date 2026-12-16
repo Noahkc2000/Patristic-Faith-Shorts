@@ -28,7 +28,8 @@ No more than 3 literal beats in a row; no more than 2 big devices in a row (rhyt
 | Payoff (last line) | last 2–3 s | the familiar picture again, now meaning more (callback with a flip), action landing on the last word, LoopWhip | the message must land; no device that needs reading |
 
 ## 3. Variation across videos (variation-engine)
-- Note the devices used at the end of each video's row in `docs/variation_log.md` ("creative: zoom-through, split =, timeline") so the next video can rotate them.
+- Write a "Creative devices:" line in each video's `docs/<video>/script.md` (e.g. "zoom-through, split =, timeline") — not in
+  `docs/variation_log.md`, whose table `plan_variation.py` parses — and read the last two videos' lines before planning.
 - Don't open two videos in a row with the same big device; rotate ZoomThrough / ScaleCompare / Morph / Timeline as the
   "wow" beat; the Stamp no more than one video in three.
 - A device the channel owns can become a signature (e.g. the identical-frame wipe, the to-scale timeline) — keep its LOOK
