@@ -13,8 +13,15 @@ SHOT = dict(frames=72, fps=30, bloom=True, bloom_args=dict(threshold=1.3, streng
 def build(ctx):
     s = K.dock_scene(crack_frames=(-40, -10), fold_keys=[(1, 0.0, 0.0, "linear"), (10, 0.0, 0.0, "linear"),
                                                          (52, 7.0, 0.08, "inOutCubic"), (72, 7.0, 0.08, "linear")])
+    # The glow thins away WHILE the gap opens (frames 12→32), never in one frame (PC review 2026-12-15: a hard hide at
+    # frame 13 made the crack vanish before any gap was visible).
+    from blender_engine.camera_and_motion import ease as E
     for ob in s["crack"]:
-        for f, h in ((1, False), (12, False), (13, True)):
+        w = ob.data.bevel_depth
+        for f in range(12, 33):
+            ob.data.bevel_depth = w * (1.0 - E("inOutSine", (f - 12) / 20))
+            ob.data.keyframe_insert("bevel_depth", frame=f)
+        for f, h in ((1, False), (32, False), (33, True)):
             ob.hide_render = h
             ob.keyframe_insert("hide_render", frame=f)
     rig = CamRig(target=(K.SPLIT, 0.0, 0.06), dist=2.6, az=4, el=4, lens=35, fstop=4.0)
