@@ -31,6 +31,12 @@ O-ring, Chernobyl, Tacoma Narrows, Thai cave).
 | 18 | **Your House Is Hiding Something** | home failure modes, with the fix | dryer lint fires; water-heater relief valves; why a GFCI outlet trips |
 | 19 | **Under the Sea Floor** | deep-ocean engineering | cable-repair ships grappling a cable 4 km down; how subs survive pressure |
 | 20 | **The Linchpin Files** (flagship) | the channel's signature: one tiny item, one huge story, a recurring "file number" format | rotate the best episode of any series above into a numbered "File #" |
+| 21 | **Nature Did It First** (added 2026-12-16) | engineers copying animals and plants | Shinkansen nose from the kingfisher beak; Velcro from burrs; lotus-leaf paint (termite-mound and sharkskin claims are disputed — say so) |
+| 22 | **Hidden in Your Pocket** (added 2026-12-16) | what's really inside everyday devices | MEMS accelerometer; vibration motor; capacitive touch; rolling-code key fobs; the 32,768 Hz quartz crystal |
+| 23 | **Sound You Can See** (added 2026-12-16) | sound and pressure made visible | Krakatoa's pressure wave (1883); sonic booms; bone conduction and your recorded voice; resonance shattering glass |
+| 24 | **Fire Science** (added 2026-12-16) | how fire really behaves | water on a grease fire; backdraft; flashover; Washburn A Mill flour-dust explosion (1878); candle flames in space |
 
 Rotation rule: no series twice in a row; at least 4 different series in any 6 videos. Log the series name in each
 idea's entry in `idea_history.json` (field `series`).
+
+The full list of 120 numbered video leads for all 24 series: `docs/3d_channel/LINCHPIN_VIDEO_IDEAS.md`.
