@@ -57,9 +57,14 @@ def word(text, size, y, fill):
     return base.convert("RGB")
 
 
-img = word("SNAPPED.", 205, 1300, (255, 255, 255))
-img = word("PARKED.", 245, 1530, (255, 217, 59))
+import sys
+# usage: make_thumb.py ["LINE 1" "LINE 2" [suffix]]  (line 1 white, line 2 caption yellow)
+L1, L2 = (sys.argv[1], sys.argv[2]) if len(sys.argv) > 2 else ("NOTHING", "HIT IT.")
+if len(sys.argv) > 3:
+    OUT = OUT.with_name(f"schenectady_thumb_{sys.argv[3]}.png")
+img = word(L1, 215, 1300, (255, 255, 255))
+img = word(L2, 245, 1540, (255, 217, 59))
 OUT.parent.mkdir(parents=True, exist_ok=True)
 img.save(OUT, optimize=True)
-img.resize((180, 320), Image.LANCZOS).save(OUT.with_name("schenectady_thumb_feedsize.png"))
+img.resize((180, 320), Image.LANCZOS).save(OUT.with_name(OUT.stem + "_feedsize.png"))
 print("wrote", OUT)
