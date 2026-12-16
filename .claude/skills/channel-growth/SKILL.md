@@ -1,38 +1,59 @@
 ---
 name: channel-growth
-description: Christian channel (Lampstand) — everything outside the drawing that makes the channel feel and grow like a top channel: sound signature, premium foley, music that leaves room for the voice, packaging and series. Load with viral-polish when mixing, and before every upload. WORK IN PROGRESS (2026-12-16): sound tools built; references and owner summary still to write.
+description: Christian channel (Lampstand) — everything OUTSIDE the drawing that makes the channel feel and grow like a top channel. Premium sound (round-robin foley variants, a voice pocket carved in the score, act-by-act scores, the Lampstand signature sound on Scripture cards and the loop seam, phone-speaker mixing), series formats with Shorts seasons, packaging (frame 0, titles, captions file, thumbnails, descriptions, pinned comments, related video, channel page, trailer, Posts), posting rhythm, the 90-day plan. Load it when planning a video's sound or series, when mixing, before EVERY upload, and whenever the owner says growth, subscribers, sound, music, series, title, thumbnail, packaging, brand or "top channel". Not for the Jobs, Linchpin or Stickman channels.
 ---
 
-# Channel growth (work in progress, 2026-12-16)
+# Channel growth — Lampstand (2026-12-16)
 
-Builds on docs/GROWTH_PLAYBOOK.md (upload checklist, posts, comments, long-form, collabs, calendar, money — read that first;
-not repeated here) and viral-polish (the foley engine). Christian channel only.
+The drawing makes people stay; this skill is everything around it that makes a channel FEEL like a top channel and helps
+YouTube find people for it. It builds on — never repeats — `docs/GROWTH_PLAYBOOK.md` (step-by-step: channel page, upload
+steps, Posts, comments, long-form, collabs, calendar, money, account safety). Explain everything to the owner in plain words.
+House rules still win: CHANNEL_DIRECTION (for every Christian, never labelled), honest hooks, reverence, hidden endings,
+no thuds/sub hits, nothing under the hook sentence but the voice.
 
-## Built (all OPT-IN; old videos render unchanged)
-- `python3 tools/make_sting.py` → the LAMPSTAND SIGNATURE (3 candidate sets in public/sfx/signature/, git-ignored):
-  `sting-loop.mp3` (match strike + flame catching, under the LoopWhip), `sig-verse.mp3` ("the Lampstand tone", two warm notes a
-  fifth apart in the phone-speaker band, ON every Scripture card), `sting-full.mp3` (trailer / long-form / Posts only, NEVER
-  the start of a Short). `--root <note>` matches the score's key; `--install N` makes set N live. Owner picks by ear.
-- `python3 tools/prep_sfx_variants.py` → whoosh/whip/pop/cloth ×4 + chime ×2 from different FilmCow recordings.
-- `src/engine/SoundKit.tsx` `<SoundKit>` = drop-in for `<SoundEngine>`: round-robin variants (never the same file twice
-  running, ±1.5 dB), `verses` + `loopSting` signature cues, Christian guard (drops thuds / sub hits, max 1 riser), foley
-  budget warnings (> 30 one-shots/min, > 8 pops/min, 3 sounds inside 4 frames). Test: `npx tsx tools/test_soundkit.ts`.
-- Fixed: tools/make_score.py had its Content-Type header commented out.
+## The five moves (in order of value)
+1. **Series, not one-offs.** 7 named series = 7 playlists = 7 Shorts seasons (references/SERIES_FORMATS.md). Same keys as
+   the variation engine. Never the same series 3 in a row.
+2. **Package every upload fully.** Title, captions file, description, pinned comment, related video, series, AI disclosure —
+   `tools/qa_package.py docs/<video>/youtube.md` must have no FAIL (references/PACKAGING_CHECKLIST.md).
+3. **Premium sound.** Variants instead of repeats, a carved voice pocket instead of pumping music, scores whose phrases turn
+   on the act boundaries (references/SOUND_UPGRADE.md — exact levels).
+4. **A brand you hear, not an intro you sit through.** The Lampstand signature: the verse tone on every Scripture card, the
+   match-strike sting in the loop seam. Never at the start of a Short.
+5. **A rhythm you can keep + one change per video.** 3 Shorts/week, 1 Post/week, numbers every Tuesday
+   (references/PLAN_90_DAYS.md).
 
-## Research findings to apply (sources in the hand-over note; to be moved into references/)
-- Intros/logos at the start cost the swipe decision → the brand sound lives in the loop seam and on Scripture cards.
-- Sonic logos: simple melodies are recalled best; keep the SAME timbre every time; a sound tied to the name helps attribution.
-- Phone speakers: ~500 Hz–4 kHz dominates, 1–4 kHz = speech intelligibility, little below ~200 Hz, mostly mono → keep
-  signature sounds and effects in that band; don't rely on stereo panning for separation.
-- Repetition of one identical sample = cheap; variants + small level/pitch changes fix it.
-- Silence before a hit makes it land; films never go fully silent (room tone) — matches the Silence Rule.
-- Under dialogue, pro mixes pull the MELODY out (stems / voice-band pocket) rather than pumping the whole music level.
-- ElevenLabs Music composition plans (music_v2_5, ≤ 30 chunks of 3–120 s, positive/negative styles per chunk) let a score
-  follow the script's acts; stem separation: POST /v1/music/stem-separation (zip of stems).
-- YouTube 2026: Shorts series (seasons/episodes, custom thumbnails, sequential playback, rolled out Sep 23 2026); image posts
-  recommended in the Shorts feed; CEO letter targets "AI slop" / low-quality repetitive content; titles matter for search.
+## Tools (all opt-in; existing videos render unchanged)
+| Tool | What it does |
+|---|---|
+| `python3 tools/make_sting.py` → `--install N` | builds the signature sounds (3 candidate sets; the owner picks by ear): `sig-verse.mp3`, `sting-loop.mp3`, `sting-full.mp3` in public/sfx/ (git-ignored; keep the chosen set in ../afa-sfx-private/christian/signature/) |
+| `python3 tools/prep_sfx_variants.py` | whoosh/whip/pop/cloth ×4 + chime ×2 from different FilmCow recordings |
+| `<SoundKit>` (src/engine/SoundKit.tsx) | drop-in for `<SoundEngine>`: variants (never twice running, ±1.5 dB), `verses` + `loopSting`, Christian guard (drops thuds/sub hits, 1 riser), foley budget warnings in the render log. Test: `npx tsx tools/test_soundkit.ts` |
+| `python3 tools/music_carve.py score words out` | −7 dB in 250 Hz–4 kHz under speech, lows/air kept → `MusicBed duck={-34}`; `--stems a:10 b:3` stem mixer |
+| `python3 tools/make_score_plan.py NAME --palette … --acts …` | ElevenLabs composition plan: one chunk per act (hook/build/re-hook/answer/turn/payoff), last chunk unresolved; `--compose`, `--stems` |
+| `python3 tools/make_srt.py words.json out.srt` | the upload captions file from the exact word timings |
+| `python3 tools/qa_package.py <pack> / --all` | checks the upload pack: title, thumbnail words, description, pinned comment, AI disclosure, series, related video |
 
-## Still to build (next session)
-references/ (GROWTH_RESEARCH.md with sources, PLAN_90_DAYS.md, SERIES_FORMATS.md, PACKAGING_CHECKLIST.md, SOUND_UPGRADE.md),
-`tools/music_carve.py` (voice-band pocket ducking / stem mixer), `tools/make_score_plan.py` (composition-plan score),
-`tools/make_srt.py`, `tools/qa_package.py`, and the owner summary docs/research/CHANNEL_GROWTH.md.
+## Where it plugs into the pipeline (docs/VIDEO_PIPELINE.md)
+- /engage step (idea): pick the SERIES first (SERIES_FORMATS), then the variation engine picks the shape.
+- Script: the series promise must be paid in the last line; the comment question fits the series.
+- Sound: SOUND_UPGRADE §9 adoption checklist (voice → score plan → carve → SoundKit → master → mono + phone check).
+- Upload: PACKAGING_CHECKLIST + `make_srt.py` + `qa_package.py`; then GROWTH_PLAYBOOK Part 3 steps.
+- Weekly: numbers → `diagnose_retention.py` → one change → variation_log / opener_log.
+
+## References
+- `references/GROWTH_RESEARCH.md` — the evidence with sources and confidence levels (YouTube 2026, comparable Christian
+  channels, Shorts↔long-form, posting rhythm, packaging, brand/sonic logos, sound).
+- `references/SOUND_UPGRADE.md` — cheap vs premium, the full level map, carving, variants, act scores, the signature, phone
+  translation, silence, voice, adoption checklist.
+- `references/SERIES_FORMATS.md` — 7 series: promise, title patterns, frame-0 signature, structure, comment question,
+  5 episode titles each; seasonal tentpoles; YouTube set-up.
+- `references/PACKAGING_CHECKLIST.md` — frame 0, title, captions, thumbnail, description, pinned comment, related video,
+  disclosure, channel page, trailer, Posts.
+- `references/PLAN_90_DAYS.md` — 17 Dec 2026 → 16 Mar 2027, week by week, plus the weekly routine.
+- Owner summary (plain English): `docs/research/CHANNEL_GROWTH.md`.
+
+## Never
+Intros, logos or title cards at the start of a Short · "like and subscribe" in the video · clickbait words · a red ✕ on
+Scripture · buying views · deleting and re-uploading a Short · posting filler to keep a schedule · committing sound files
+(FilmCow/Sonniss/ElevenLabs audio stays git-ignored or in the private repo).
