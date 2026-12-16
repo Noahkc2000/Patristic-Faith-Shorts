@@ -74,6 +74,9 @@ public/stickman/horse/fx.wav
 # viral-polish sounds (built by tools/prep_sfx_polish.py from FilmCow/pro libraries or dropped in by the owner): never commit
 public/sfx/*.mp3
 public/sfx/.*.wav
+# channel-growth sound kit (2026-12-16): signature candidates, variants, carved music beds — built from FilmCow/pro sounds
+public/sfx/*/
+public/sfx/*-[0-9].mp3
 tools/models/
 
 # forgive voice working files (never commit wavs)
