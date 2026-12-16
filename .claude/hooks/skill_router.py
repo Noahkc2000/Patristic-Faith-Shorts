@@ -136,6 +136,8 @@ for s in dict.fromkeys(stages):
     lines.append(f'• {names[s]}: {M[s]}')
 if x3d and re.search(r'full[- ]?(size|render|quality|version|animation)|re-?render|render (it|the|my)|on (my|this|the) pc', p):
     lines.append('PC FULL-SIZE FINAL: run the /render-pc command (.claude/commands/render-pc.md → tools/x3d_render_pc.sh <video>); "boat/ship video" = schenectady. In the cloud it cannot use the PC: say so and point to /render-pc.')
+if not (x3d or jobs or stick) and re.search(r'\b(upload|title|description|pinned|playlist|series|season|growth|grow|subscri\w*|packag\w*|post(s|ing)?|sound|music|score|mix|brand|sting|signature|top channel)\b', p):
+    lines.append('• growth/sound/upload: skill channel-growth (SOUND_UPGRADE.md levels; SoundKit / music_carve.py / make_score_plan.py opt-in; PACKAGING_CHECKLIST.md → `python3 tools/make_srt.py` + `python3 tools/qa_package.py docs/<video>/youtube.md` no FAIL; SERIES_FORMATS.md; PLAN_90_DAYS.md)')
 if ambiguous_new:
     lines.append('NOTE: "new channel" can mean the JOBS channel (2026-12-12) or the 3D EXPLAINER channel (2026-12-14, skill zack-style-3d) — decide from the conversation.')
 lines.append('Only what the moment needs — but never skip a row that applies. Fix rule-following mistakes without asking the owner.')
