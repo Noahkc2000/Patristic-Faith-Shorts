@@ -78,6 +78,8 @@ mass-produced" content across the WHOLE channel — every video needs its own re
    Fix → re-render only the changed shot/frames → re-sync → re-render → re-check. Deliver with a "Caught and fixed" list.
 9. **Upload pack:** title (≤ 60 chars, the hidden fact as a question/claim), 1–2 sentence description + sources line +
    #Shorts, pinned comment with full sources, "altered or synthetic" disclosure when the voice is AI.
+   **Thumbnail + packaging = `references/THUMBNAILS_AND_PACKAGING.md`** (owner 2026-12-15: the big-channel standard — clean
+   frame from the shot's own render, 2–3 plain words that ADD a question, 3–4 options compared at feed size, title + thumb as a pair).
 
 ## 4. The house look in one paragraph
 Clean, high-key studio product photography applied to everything: one big soft overhead-front key with grounded contact
