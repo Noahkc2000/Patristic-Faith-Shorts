@@ -198,4 +198,4 @@ export const LightPool: React.FC<{t: number; x: number; y: number; rx: number; r
   );
 };
 
-export {rgba};
+

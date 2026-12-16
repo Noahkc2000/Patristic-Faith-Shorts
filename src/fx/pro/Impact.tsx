@@ -151,4 +151,4 @@ export const ChromaticPulse: React.FC<{at: number; frames?: number; px?: number;
   );
 };
 
-export {clamp01};
+
