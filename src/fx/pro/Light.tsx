@@ -127,15 +127,18 @@ export const LightWrapG: React.FC<{children: React.ReactNode; color?: string; wi
   const fromUse = holy ? (Math.cos((from * Math.PI) / 180) < 0 ? 180 : 0) : from;
   const a = (fromUse * Math.PI) / 180;
   // shift the blurred matte AWAY from the light by ~2 blur radii, so only the edge FACING the light keeps a wrap
+  // the negative k4 removes the faint all-round line every silhouette edge gets (half-blurred alpha); for holy figures it is
+  // strong enough that nothing at all shows on the top of the head
   // (blur ≈ half the width, shift ≈ the width: a THIN soft band on the lit edge — a wide band reads as a see-through ghost)
-  const dx = -Math.cos(a) * width * 0.9, dy = Math.sin(a) * width * 0.9;
+  // holy: the matte is also nudged UP, which covers the crown, so the upper curve of the head gets no light at all
+  const dx = -Math.cos(a) * width * 0.9, dy = Math.sin(a) * width * 0.9 - (holy ? width * 0.8 : 0);
   return (
     <g>
       <defs>
         <filter id={id} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
           <feGaussianBlur in="SourceAlpha" stdDeviation={width * 0.5} result="b" />
           <feOffset in="b" dx={dx} dy={dy} result="bo" />
-          <feComposite in="SourceAlpha" in2="bo" operator="arithmetic" k1={0} k2={1.4} k3={-1.4} k4={0} result="edge" />
+          <feComposite in="SourceAlpha" in2="bo" operator="arithmetic" k1={0} k2={1.7} k3={-1.7} k4={holy ? -0.75 : -0.35} result="edge" />
           <feFlood floodColor={color} floodOpacity={strength} result="c" />
           <feComposite in="c" in2="edge" operator="in" result="wrap" />
           <feBlend in="wrap" in2="SourceGraphic" mode="screen" />
