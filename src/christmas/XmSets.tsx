@@ -244,14 +244,21 @@ export const SolStatue: React.FC<{x: number; y: number; s?: number; t: number; g
       <circle cx={238} cy={-628} r={62} fill={`url(#${id}g)`} {...O} />
       <path d="M 180 -640 Q 238 -604 296 -640 M 238 -690 Q 214 -628 238 -566" stroke={C.d} strokeWidth={4} fill="none" opacity={0.7} />
       <path d="M 200 -594 Q 222 -572 250 -578 Q 260 -592 246 -600 Q 226 -598 210 -612 Z" fill={C.m} {...O} />
+      {/* one solid limb (2026-12-16, owner: the arm "isn't connected to itself"): shoulder → elbow → wrist as a single stroked
+          path with round joins, rooted INSIDE the torso so the shoulder is a rounded deltoid that joins the body, and the wrist
+          running straight into the hand — reads as one arm in the bronze and in a silhouette */}
+      <path d="M -100 -742 L -118 -772 Q -170 -800 -194 -846 Q -200 -890 -188 -936" stroke={INK} strokeWidth={62} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M -100 -742 L -118 -772 Q -170 -800 -194 -846 Q -200 -890 -188 -936" stroke={F} strokeWidth={50} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M -150 -810 Q -182 -834 -186 -870" stroke={C.d} strokeWidth={5} fill="none" opacity={0.6} strokeLinecap="round" />
       {/* CHLAMYS: pinned at the right shoulder (viewer's left), across the chest, thrown over the left forearm, hanging in folds */}
       <path d="M -112 -770 Q -40 -730 40 -700 Q 120 -676 170 -650 Q 196 -620 186 -560 Q 180 -480 196 -420 L 150 -430 Q 150 -500 146 -560 Q 120 -610 40 -640 Q -40 -664 -104 -712 Z" fill={C.m} {...O} />
       {[[160, -560, 166, -440], [176, -570, 186, -430], [60, -690, 110, -640]].map(([x1, y1, x2, y2], i) => <path key={i} d={`M ${x1} ${y1} L ${x2} ${y2}`} stroke={C.d} strokeWidth={5} opacity={0.75} />)}
       <circle cx={-104} cy={-752} r={16} fill={C.h} {...O} strokeWidth={4} />
       {/* RIGHT ARM (viewer's left) raised, palm toward us */}
-      <path d="M -100 -770 Q -170 -786 -196 -840 Q -212 -880 -206 -940 L -166 -944 Q -168 -890 -152 -852 Q -132 -820 -92 -812 Z" fill={F} {...O} />
       <path d="M -216 -936 Q -222 -990 -214 -1030 L -200 -1032 L -198 -996 L -194 -1046 L -178 -1046 L -178 -998 L -170 -1040 L -156 -1036 L -158 -992 L -148 -1024 L -136 -1018 L -140 -976 Q -138 -950 -156 -934 Z" fill={`url(#${id}g)`} {...O} strokeWidth={5} />
-      <path d="M -216 -950 Q -238 -968 -240 -990 Q -228 -996 -214 -976" fill={C.l} {...O} strokeWidth={5} />
+      {/* thumb on the INNER side (toward the head): a raised RIGHT hand with the palm to the viewer has its thumb on the viewer's
+          right — it was drawn on the outer side (owner 2026-12-16: "the thumb is on the wrong side") */}
+      <path d="M -142 -952 Q -118 -966 -112 -992 Q -124 -1000 -136 -984 Q -140 -968 -150 -962" fill={C.l} {...O} strokeWidth={5} />
       {/* neck + head */}
       <path d="M -28 -790 L -26 -750 L 28 -750 L 30 -790 Z" fill={C.m} {...O} />
       <ellipse cx={0} cy={-842} rx={60} ry={70} fill={`url(#${id}g)`} {...O} />
@@ -269,7 +276,7 @@ export const SolStatue: React.FC<{x: number; y: number; s?: number; t: number; g
       <g transform="translate(0 -862)">{Array.from({length: 9}).map((_, i) => <path key={i} d={ray(i, 9)} fill={i % 2 ? C.l : C.h} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />)}</g>
       <path d="M -62 -872 Q 0 -902 62 -872 L 60 -856 Q 0 -884 -60 -856 Z" fill={C.l} {...O} strokeWidth={4.5} />
       {/* hot rim light on the lit edges + patina in the creases */}
-      <path d="M -206 -940 Q -212 -880 -196 -840 Q -170 -786 -100 -770 M -110 -760 Q -126 -640 -104 -560 M -78 -470 Q -86 -380 -72 -300" stroke={C.h} strokeWidth={5} fill="none" opacity={0.75} strokeLinecap="round" />
+      <path d="M -200 -930 Q -208 -884 -200 -850 Q -176 -806 -124 -786 M -104 -748 Q -110 -650 -96 -580 M -70 -470 Q -78 -380 -64 -300" stroke={C.h} strokeWidth={5} fill="none" opacity={0.75} strokeLinecap="round" />
       <path d="M -44 -900 Q -60 -880 -58 -850" stroke={C.h} strokeWidth={6} fill="none" opacity={0.7} strokeLinecap="round" />
       {!g && [[-40, -620], [70, -500], [-30, -330], [150, -470]].map(([px, py], i) => <ellipse key={i} cx={px} cy={py} rx={14} ry={6} fill={C.p} opacity={0.35} />)}
       </g>
