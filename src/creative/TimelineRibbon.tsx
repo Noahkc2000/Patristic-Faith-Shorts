@@ -28,6 +28,8 @@ export type TimelineRibbonProps = {
   /** ribbon centre line (px). Default 760 — inside the action zone, clear of the caption band */
   y?: number;
   fmt?: (v: number) => string;
+  /** unique id when two ribbons are on screen */
+  id?: string;
   /** label every this many units (default: a nice step for ~5 labels in view) */
   step?: number;
   t?: number;
@@ -43,7 +45,7 @@ const niceStep = (span: number) => {
 
 const PAD = 90;
 
-export const TimelineRibbon: React.FC<TimelineRibbonProps> = ({at, from, to, view, pins = [], spans = [], gaps = [], y = 760, fmt = yearFmt, step, t: tp}) => {
+export const TimelineRibbon: React.FC<TimelineRibbonProps> = ({at, from, to, view, pins = [], spans = [], gaps = [], y = 760, fmt = yearFmt, step, id = 'a', t: tp}) => {
   const t = useT(tp);
   if (t < at) return null;
   // eased window
@@ -68,13 +70,13 @@ export const TimelineRibbon: React.FC<TimelineRibbonProps> = ({at, from, to, vie
     <div style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         <defs>
-          <clipPath id="tl-grow"><rect x={-50} y={0} width={xr + 50} height={1920} /></clipPath>
+          <clipPath id={`tl-grow-${id}`}><rect x={-50} y={0} width={xr + 50} height={1920} /></clipPath>
           <linearGradient id="tl-ribbon" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#F6ECD2" />
             <stop offset="1" stopColor="#D9C79E" />
           </linearGradient>
         </defs>
-        <g clipPath="url(#tl-grow)">
+        <g clipPath={`url(#tl-grow-${id})`}>
           {/* ribbon body with ink outline + a soft shadow under it */}
           <rect x={x0} y={y - H / 2 + 10} width={x1 - x0} height={H} rx={10} fill="#000" opacity={0.25} />
           <rect x={x0} y={y - H / 2} width={x1 - x0} height={H} rx={10} fill="url(#tl-ribbon)" stroke={INK} strokeWidth={7} />
@@ -87,7 +89,7 @@ export const TimelineRibbon: React.FC<TimelineRibbonProps> = ({at, from, to, vie
           })}
           {minors.map((v) => <line key={`m${v}`} x1={X(v)} x2={X(v)} y1={y + H / 2 - 14} y2={y + H / 2 - 4} stroke={INK} strokeWidth={3} opacity={0.5} />)}
           {ticks.map((v) => (
-            <g key={`t${v}`}>
+            <g key={`t${v}`} opacity={X(v) < 70 || X(v) > 1010 || pins.some((p) => t >= p.at && Math.abs(X(p.year) - X(v)) < 70) ? 0 : 1}>
               <line x1={X(v)} x2={X(v)} y1={y - H / 2 + 4} y2={y + H / 2 - 4} stroke={INK} strokeWidth={4} opacity={0.75} />
               <text x={X(v)} y={y + H / 2 + 50} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={34} fill={OFFWHITE} stroke={INK} strokeWidth={8} paintOrder="stroke">{fmt(v)}</text>
             </g>
@@ -105,8 +107,8 @@ export const TimelineRibbon: React.FC<TimelineRibbonProps> = ({at, from, to, vie
             <g key={`g${i}`}>
               <path d={`M${a} ${top + 34} L${a} ${top} L${b} ${top} L${b} ${top + 34}`} fill="none" stroke={INK} strokeWidth={14} strokeLinejoin="round" />
               <path d={`M${a} ${top + 34} L${a} ${top} L${b} ${top} L${b} ${top + 34}`} fill="none" stroke={col} strokeWidth={6} strokeLinejoin="round" />
-              <text x={(a + b) / 2} y={top - 22} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={900} fontSize={64} fill={col} stroke={INK} strokeWidth={12} paintOrder="stroke">{n}</text>
-              {g.label && <text x={(a + b) / 2} y={top - 96} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={38} fill={OFFWHITE} stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={k}>{g.label}</text>}
+              <text x={(a + b) / 2} y={top - (g.label ? 66 : 22)} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={900} fontSize={64} fill={col} stroke={INK} strokeWidth={12} paintOrder="stroke">{n}</text>
+              {g.label && <text x={(a + b) / 2} y={top - 18} textAnchor="middle" fontFamily="'Montserrat', sans-serif" fontWeight={800} fontSize={38} fill={OFFWHITE} stroke={INK} strokeWidth={9} paintOrder="stroke" opacity={k}>{g.label}</text>}
             </g>
           );
         })}

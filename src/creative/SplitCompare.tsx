@@ -42,7 +42,7 @@ export type SplitCompareProps = {
 };
 
 const Label: React.FC<{text: string; color: string; k: number; x: number; y: number; align?: 'left' | 'center'}> = ({text, color, k, x, y, align = 'center'}) => (
-  <div style={{position: 'absolute', left: x, top: y, transform: `translate(${align === 'center' ? '-50%' : '0'}, 0) scale(${0.9 + 0.1 * k})`, transformOrigin: '50% 50%', opacity: Math.min(1, k * 1.5), ...outlined(50, color)}}>
+  <div style={{position: 'absolute', left: x, top: y, transform: `translate(${align === 'center' ? '-50%' : '0'}, 0) scale(${0.9 + 0.1 * k})`, transformOrigin: align === 'center' ? '50% 50%' : '0% 50%', opacity: Math.min(1, k * 1.5), ...outlined(50, color)}}>
     {text}
   </div>
 );
@@ -111,12 +111,12 @@ export const SplitCompare: React.FC<SplitCompareProps> = ({
           : {top: box.h / 2 - (box.h / 2) * line, height: box.h * line, left: pw + gap / 2 - 3, width: 6})}} />
       {labels && (
         <>
-          <Label text={labels[0]} color={labelColors[0]} k={cue(t, at + 0.1, 0.2, easeOutBack)} x={pw / 2} y={18} />
-          {t >= tb && <Label text={labels[1]} color={labelColors[1]} k={cue(t, tb + 0.1, 0.2, easeOutBack)} x={stack ? pw / 2 : pw + gap + pw / 2} y={stack ? ph + gap + 18 : 18} />}
+          <Label text={labels[0]} color={labelColors[0]} k={cue(t, at + 0.1, 0.2, easeOutBack)} x={stack ? 34 : pw / 2} y={18} align={stack ? 'left' : 'center'} />
+          {t >= tb && <Label text={labels[1]} color={labelColors[1]} k={cue(t, tb + 0.1, 0.2, easeOutBack)} x={stack ? 34 : pw + gap + pw / 2} y={stack ? ph + gap + 18 : 18} align={stack ? 'left' : 'center'} />}
         </>
       )}
       {verdict && vk > 0 && (
-        <div style={{position: 'absolute', left: stack ? box.w / 2 : pw + gap / 2, top: stack ? ph + gap / 2 : box.h / 2,
+        <div style={{position: 'absolute', left: stack ? Math.min(box.w * 0.72, 760) : pw + gap / 2, top: stack ? ph + gap / 2 : box.h / 2,
           transform: `translate(-50%, -50%) scale(${vk})`, width: 128, height: 128, borderRadius: 64, background: YELLOW,
           border: `8px solid ${INK}`, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 8px 24px rgba(0,0,0,0.5)'}}>
           <span style={{fontFamily: "'Montserrat', sans-serif", fontWeight: 900, fontSize: verdict.length > 1 ? 50 : 84, color: INK, lineHeight: 1}}>{verdict}</span>

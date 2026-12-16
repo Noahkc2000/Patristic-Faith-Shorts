@@ -86,6 +86,7 @@ import {MomentV2Test} from './moment/MomentV2Test';
 import {MomentThumb} from './moment/MomentScenes';
 import {PolishTest} from './engine/PolishTest';
 import {CinematicTest} from './engine/CinematicTest';
+import {CreativeKitTest} from './creative/CreativeKitTest';
 import {RigUpgradeTest} from './engine/RigUpgradeTest';
 import {FaceHairTest, ArmSideTest, EyeTurnTest} from './engine/FaceHairTest';
 import {MotionLabTest} from './engine/MotionLabTest';
@@ -238,6 +239,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MomentV2Test" component={MomentV2Test} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="PolishTest" component={PolishTest} durationInFrames={210} fps={FPS} width={W} height={H} />
     <Composition id="CinematicTest" component={CinematicTest} durationInFrames={180} fps={FPS} width={W} height={H} />
+    <Composition id="CreativeKitTest" component={CreativeKitTest} durationInFrames={1110} fps={FPS} width={W} height={H} />
     <Composition id="ArmSideTest" component={ArmSideTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="EyeTurnTest" component={EyeTurnTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="FaceHairTest" component={FaceHairTest} durationInFrames={30} fps={FPS} width={W} height={H} defaultProps={{clean: false}} />

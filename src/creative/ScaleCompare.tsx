@@ -9,7 +9,10 @@
 // Always compare with something the viewer KNOWS (a person, a house, a football pitch, a day's wage) — Heath's "make it
 // concrete"; never a number alone. Round honestly ("≈") and say the basis small (FACT_ILLUSTRATION §3).
 import React from 'react';
-import {INK, OFFWHITE, PARCH, YELLOW, cue, easeOut, easeOutBack, lerp, outlined, rnd, smooth, useT} from './core';
+import {INK, OFFWHITE, PARCH, YELLOW, cue, easeOut, easeOutBack, lerp, mix, outlined, rnd, smooth, useT} from './core';
+
+/** label colour: the item's colour lifted toward white so dark woods/stones still read on a dark ground */
+const mixLight = (c: string) => mix(c, '#FFFFFF', 0.45);
 
 /* ------------------------------------------------------------ ScaleCompare */
 export type ScaleShape = 'person' | 'block' | 'heap' | 'boat' | 'tower';
@@ -95,20 +98,29 @@ export const ScaleCompare: React.FC<ScaleCompareProps> = ({at, items, pullDur = 
   const t = useT(tp);
   if (t < at) return null;
   const avail = ground - top;
-  // scale (px per metre) = fit the tallest item visible so far; eased between arrivals
   const arrivals = items.map((it) => it.at ?? at);
-  let pxm = avail / items[0].h;
-  for (let i = 1; i < items.length; i++) {
-    const fitPrev = avail / Math.max(...items.slice(0, i).map((x) => x.h));
-    const fitNow = avail / Math.max(...items.slice(0, i + 1).map((x) => x.h));
-    if (t >= arrivals[i]) pxm = Math.exp(lerp(Math.log(fitPrev), Math.log(fitNow), smooth((t - arrivals[i]) / pullDur)));
-  }
-  // lay the items out left → right with gaps proportional to their widths, the group centred (and kept on screen)
-  const widths = items.map((it) => (it.w ?? it.h * SHAPE_W[it.shape ?? 'block']) * pxm);
+  const mW = items.map((it) => it.w ?? it.h * SHAPE_W[it.shape ?? 'block']);   // metres wide
   const gapPx = 40;
-  const total = widths.reduce((a, b) => a + b, 0) + gapPx * (items.length - 1);
-  const fit = total > 960 ? 960 / total : 1;                    // never wider than the safe frame: shrink everything
-  let cx = 540 - (total * fit) / 2;
+  // one camera STAGE per arrival j (items 0..j on screen): S = px per metre that fits the tallest item AND the whole row
+  // inside the safe width; x0 = where the row starts so it is centred. Between stages S eases in log space (a steady
+  // pull-back) and x0 eases with it, so a new big item slides in from the right as the camera pulls back — no squashing.
+  const stage = (j: number) => {
+    const maxH = Math.max(...items.slice(0, j + 1).map((x) => x.h));
+    const wm = mW.slice(0, j + 1).reduce((a2, b2) => a2 + b2, 0);
+    const S0 = avail / maxH;
+    const S = Math.min(S0, (960 - gapPx * j) / wm);
+    return {S, x0: 540 - (wm * S + gapPx * j) / 2};
+  };
+  let {S: pxm, x0} = stage(0);
+  for (let j = 1; j < items.length; j++) {
+    if (t < arrivals[j]) break;
+    const A = stage(j - 1), B = stage(j);
+    const k = smooth((t - arrivals[j]) / pullDur);
+    pxm = Math.exp(lerp(Math.log(A.S), Math.log(B.S), k));
+    x0 = lerp(A.x0, B.x0, k);
+  }
+  const widths = mW.map((m) => m * pxm);
+  let cx = x0;
   const appear = items.map((it) => cue(t, it.at ?? at, 0.35, easeOutBack));
   return (
     <div style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
@@ -118,35 +130,60 @@ export const ScaleCompare: React.FC<ScaleCompareProps> = ({at, items, pullDur = 
       <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
         <line x1={0} x2={1080} y1={ground} y2={ground} stroke={INK} strokeWidth={8} />
         {items.map((it, i) => {
-          const w = widths[i] * fit, h = it.h * pxm * fit;
+          const w = widths[i], h = it.h * pxm;
           const x = cx;
-          cx += w + gapPx * fit;
+          cx += w + gapPx;
           const k = appear[i];
           if (k <= 0) return null;
           return (
             <g key={i} transform={`translate(${x} ${ground - h * k}) scale(1 ${Math.max(0.001, k)})`}>
-              <ellipse cx={w / 2} cy={h + 2} rx={w * 0.55} ry={Math.max(4, w * 0.05)} fill="#000" opacity={0.3} />
+              <ellipse cx={w / 2} cy={h + 2} rx={w * 0.55} ry={Math.max(4, Math.min(16, w * 0.05))} fill="#000" opacity={0.3} />
               {it.render ? it.render(w, h) : <Shape shape={it.shape ?? 'block'} w={w} h={h} color={it.color ?? '#B9AC94'} seed={`sc${i}`} />}
             </g>
           );
         })}
       </svg>
-      {/* labels: under the ground line, centred under each item (never on the item) */}
+      {/* labels under the ground line (never on the item). Labels that would collide drop to a lower row and get a
+          leader line up to their item; an item smaller than ~40 px gets a ring so the eye still finds it (the person
+          beside the ark). */}
       {(() => {
-        let lx = 540 - (total * fit) / 2;
-        return items.map((it, i) => {
-          const w = widths[i] * fit;
+        let lx = x0;
+        const rows: [number, number][][] = [];
+        const placed = items.map((it, i) => {
+          const w = widths[i], hpx = it.h * pxm;
           const mid = lx + w / 2;
-          lx += w + gapPx * fit;
+          lx += w + gapPx;
           const k = cue(t, (it.at ?? at) + 0.15, 0.25, easeOutBack);
           if (!it.label || k <= 0) return null;
-          return (
-            <div key={i} style={{position: 'absolute', left: Math.max(130, Math.min(950, mid)), top: ground + 22, transform: `translate(-50%, 0) scale(${0.85 + 0.15 * k})`, opacity: Math.min(1, k * 2), textAlign: 'center'}}>
-              <div style={outlined(44, it.color && it.color !== '#B9AC94' ? it.color : OFFWHITE)}>{it.label}</div>
-              {it.sub && <div style={{...outlined(30, PARCH), marginTop: 4}}>{it.sub}</div>}
-            </div>
-          );
+          const lw = Math.max(it.label.length * 44 * 0.8, (it.sub ?? '').length * 30 * 0.72) + 30;
+          const x = Math.max(60 + lw / 2, Math.min(920 - lw / 2, mid));
+          let row = 0;
+          while ((rows[row] ?? []).some(([a, b]) => x - lw / 2 < b && x + lw / 2 > a)) row++;
+          (rows[row] = rows[row] ?? []).push([x - lw / 2, x + lw / 2]);
+          return {i, it, k, x, mid, hpx, row};
         });
+        return (
+          <>
+            <svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0}}>
+              {placed.map((p) => {
+                if (!p) return null;
+                const ly = ground + 22 + p.row * 96;
+                return (
+                  <g key={p.i} opacity={Math.min(1, p.k * 2)}>
+                    {(p.row > 0 || Math.abs(p.x - p.mid) > 30) && <path d={`M${p.mid} ${ground + 6} L${p.mid} ${ly - 6} L${p.x} ${ly - 6}`} fill="none" stroke={OFFWHITE} strokeOpacity={0.8} strokeWidth={4} />}
+                    {p.hpx < 40 && <circle cx={p.mid} cy={ground - p.hpx / 2} r={30 + Math.sin(t * 5) * 3} fill="none" stroke={YELLOW} strokeWidth={6} />}
+                  </g>
+                );
+              })}
+            </svg>
+            {placed.map((p) => p && (
+              <div key={p.i} style={{position: 'absolute', left: p.x, top: ground + 22 + p.row * 96, transform: `translate(-50%, 0) scale(${0.85 + 0.15 * p.k})`, opacity: Math.min(1, p.k * 2), textAlign: 'center'}}>
+                <div style={outlined(44, p.it.color && p.it.color !== '#B9AC94' ? mixLight(p.it.color) : OFFWHITE)}>{p.it.label}</div>
+                {p.it.sub && <div style={{...outlined(30, PARCH), marginTop: 4}}>{p.it.sub}</div>}
+              </div>
+            ))}
+          </>
+        );
       })()}
     </div>
   );
@@ -170,7 +207,7 @@ export type UnitGridProps = {
   unitLabel?: string;
   /** prefix for the number, e.g. "≈ " */
   prefix?: string;
-  /** grid box (default: x 90–990, y 520–1130) */
+  /** grid box (default: x 110–910, y 520–1130 — inside the safe area) */
   box?: {x: number; y: number; w: number; h: number};
   color?: string;
   t?: number;
@@ -211,7 +248,7 @@ const Icon: React.FC<{icon: UnitIcon; s: number; color: string}> = ({icon, s, co
   return <circle cx={r} cy={r} r={r * 0.8} fill={color} stroke={INK} strokeWidth={Math.max(2, s * 0.06)} />;
 };
 
-export const UnitGrid: React.FC<UnitGridProps> = ({at, total, per, dur = 1.4, cols, icon = 'coin', label, unitLabel, prefix = '', box = {x: 90, y: 520, w: 900, h: 610}, color = '#D9DEE4', t: tp}) => {
+export const UnitGrid: React.FC<UnitGridProps> = ({at, total, per, dur = 1.4, cols, icon = 'coin', label, unitLabel, prefix = '', box = {x: 110, y: 520, w: 800, h: 610}, color = '#D9DEE4', t: tp}) => {
   const t = useT(tp);
   if (t < at) return null;
   const n = Math.max(1, Math.round(total / per));

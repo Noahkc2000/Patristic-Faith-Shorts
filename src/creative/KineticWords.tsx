@@ -35,9 +35,12 @@ export type KineticWordsProps = {
   t?: number;
 };
 
-export const KineticWords: React.FC<KineticWordsProps> = ({lines, top = 560, size = 112, until, source, sourceAt, t: tp}) => {
+export const KineticWords: React.FC<KineticWordsProps> = ({lines, top = 560, size: size0 = 112, until, source, sourceAt, t: tp}) => {
   const t = useT(tp);
   const first = Math.min(...lines.flat().map((w) => w.at));
+  // auto-fit: the widest line must fit the safe width (x 60 … 920); Montserrat 900 caps ≈ 0.8 em per letter
+  const est = (l: KWord[]) => l.reduce((n, w) => n + w.text.length * (w.key ? 1.25 : 1) * 0.8 * size0, 0) + (l.length - 1) * size0 * 0.26;
+  const size = size0 * Math.min(1, 860 / Math.max(...lines.map(est)));
   if (t < first - 0.05 || (until !== undefined && t > until)) return null;
   return (
     <div style={{position: 'absolute', left: 60, right: 160, top, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: size * 0.28, pointerEvents: 'none'}}>
