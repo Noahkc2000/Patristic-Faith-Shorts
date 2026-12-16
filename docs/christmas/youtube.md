@@ -1,6 +1,6 @@
 # Christmas — "Was Christmas stolen from pagans?" — upload pack
 
-Video to upload: `out/christmas_v4_final.mp4` (v3, 50.9 s, −14.0 LUFS; v1 = out/christmas_final.mp4 is replaced).
+Video to upload: `out/christmas_v4_final.mp4` (v4, 54.5 s, −14.0 LUFS; v1 = out/christmas_final.mp4 is replaced).
 Tick "Altered or synthetic content" (ElevenLabs narrator + ElevenLabs score).
 
 ## Title (pick one)
@@ -9,8 +9,10 @@ Tick "Altered or synthetic content" (ElevenLabs narrator + ElevenLabs score).
 3. The Real Reason for December 25
 
 ## Thumbnail
-`out/xm_thumb/thumb_b.png` (recommended): the Christmas tree | the bronze sun god, split down the middle, "A PAGAN / DATE?".
-The words add a question the title doesn't ask word for word. Options a and c are in the same folder.
+`out/xm_thumb/thumb_d.png` (recommended, holiday version 2026-12-16): a cosy lit tree with gifts; the shadow on the wall behind
+it is the radiate sun god; Leo looks at you — "WHOSE / BIRTHDAY?" (the video's last line; adds a question the title doesn't ask).
+Alternative: `thumb_e.png` — the Christ Child in the manger with a cross's shadow on the wall, "WHY / DEC 25?".
+Older option b (tree | statue split, "A PAGAN / DATE?") is replaced.
 
 ## Description
 Many say Christmas was taken from Saturnalia or the sun god's feast. Check the calendar, and the oldest reason Christians gave for December 25 points to the cross instead.

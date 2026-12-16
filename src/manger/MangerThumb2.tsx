@@ -17,7 +17,7 @@ const SKIN = '#EDC29C', SHADE = '#D9A985', INK = '#1B1611';
 /* a NEWBORN's arm + hand, sized to His head (head ≈ 210 px tall → hand ≈ 0.45 of that, forearm ≈ 0.5): short, chubby
    forearm with a soft wrist crease, a broad little palm, short tapering fingers splayed a little as babies do when they
    reach, a short thumb. Outline-then-fill so no ink lines run inside; one blurred shadow tone, a soft highlight. */
-const RaisedHand: React.FC = () => {
+export const RaisedHand: React.FC = () => {
   const fingers = [
     {x: -15, a: -20, l: 19}, {x: -5, a: -7, l: 23}, {x: 5, a: 5, l: 22}, {x: 14, a: 17, l: 18},
   ];
@@ -69,7 +69,7 @@ const HAY_FRONT = (n: number, seed: string, x0: number, x1: number, y: number, l
     const c = ['#E2BC6A', '#C99A48', '#F0D088', '#A87E38'][i % 4];
     return <path key={seed + i} d={`M ${hx} ${y} Q ${(hx + ex) / 2} ${Math.min(y, ey) - 8} ${ex} ${ey}`} stroke={c} strokeWidth={3 + (i % 3)} fill="none" strokeLinecap="round" />;
   });
-const MangerBack: React.FC = () => (
+export const MangerBack: React.FC = () => (
   <g>
     <defs>
       <linearGradient id="smIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6E5E48" /><stop offset="1" stopColor="#3E3226" /></linearGradient>
@@ -86,7 +86,7 @@ const MangerBack: React.FC = () => (
     {HAY_FRONT(140, 'hb', L + 70, R - 70, BACK + 80, 46, 30)}
   </g>
 );
-const MangerFront: React.FC = () => {
+export const MangerFront: React.FC = () => {
   const face = `M ${L} ${LIP} Q ${(L + R) / 2} ${LIP + 14} ${R} ${LIP} L ${R + 6} ${FOOT} Q ${(L + R) / 2} ${FOOT + 12} ${L - 6} ${FOOT} Z`;
   return (
     <g>
@@ -127,7 +127,7 @@ const MangerFront: React.FC = () => {
   );
 };
 /* cave floor in front of the manger: packed earth, scattered straw, the manger's contact shadow */
-const Floor: React.FC = () => (
+export const Floor: React.FC = () => (
   <g>
     <defs><linearGradient id="flG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#6A4A2E" /><stop offset="1" stopColor="#2A1A10" /></linearGradient></defs>
     <path d="M -20 1500 Q 540 1440 1100 1500 L 1100 1940 L -20 1940 Z" fill="url(#flG)" />

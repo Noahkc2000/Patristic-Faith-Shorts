@@ -36,7 +36,7 @@ const DAN: Look = R(withCleanBeard({skin: '#E2B48C', skinShade: '#C49670', robe:
 const MAYA: Look = R({skin: '#C8946A', skinShade: '#A87650', robe: '#E8D8BC', robeShade: '#CCBA9A', sleeves: 'normal', sleeveColor: '#E8D8BC',
   hair: '#1E1410', hairStyle: 'bob', beard: 'none', modern: {pants: '#3A3A44', shoes: '#5A3A2A'},
   face: {eyeGap: 44, eyeScale: 1.0, eyeShape: 'round', nose: 'button', brow: 1.0, blush: 0.25, smile: 0.25}} as Look);
-const LEO: Look = R({skin: '#E6BC95', skinShade: '#C99A73', robe: '#B82A30', robeShade: '#8E1E22', sleeves: 'normal', sleeveColor: '#B82A30',
+export const LEO: Look = R({skin: '#E6BC95', skinShade: '#C99A73', robe: '#B82A30', robeShade: '#8E1E22', sleeves: 'normal', sleeveColor: '#B82A30',
   hair: '#6A4A2A', hairStyle: 'short', beard: 'none', modern: {pants: '#2E3A5A', shoes: '#3A6ACA'},
   face: {eyeGap: 46, eyeScale: 1.12, eyeShape: 'round', nose: 'button', brow: 1.0, blush: 0.35, smile: 0.5, long: 0.92}} as Look);
 /** Rome at the Saturnalia: free men in tunics wearing the felt PILLEUS (the cap everyone wore for the festival — Martial 14.1;
