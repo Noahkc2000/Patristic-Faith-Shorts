@@ -4,6 +4,9 @@
 > objects, things or examples can work better than always having the script be illustrated by the literal thing every time.
 > You can be creative and it also adds to the engagement."*
 
+> **How to INVENT the picture for each rung** (method, 64 techniques, Scripture-first metaphor bank, creativity budget, and the
+> opt-in Remotion kit in `src/creative/`): `.claude/skills/creative-visuals/` (2026-12-16).
+
 Saying a word and showing that same object is the floor, not the goal. The best explainers make each line's MEANING visible,
 and the picture often teaches something the words don't. This file is the menu for choosing what a line shows. Work it out
 in the script's shot table (retention-script §3.6) before any code.
