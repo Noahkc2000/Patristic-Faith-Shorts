@@ -77,6 +77,19 @@ Focal objects reach **L3**, inserts **L4**. Detail goes where the eye goes (fram
   carrier leans against the weight; a seated writer's spine curves over his work. The rig's neutral standing pose is never
   used for a body under a load.
 - Insignia and accessories match rank and period (src/lore/01: Roman auxiliary vs legionary, priest per Exodus 28, etc.).
+- **Headwear WRAPS the head (owner, wise men 2026-12-16):** a crown, cap, helmet, turban or band goes AROUND the skull, never
+  perched on the forehead or pasted on top of the hair like a sticker. A crown's band follows an ellipse round the head at the
+  top of the forehead, as wide as head + hair, so the sides of the head sit INSIDE it; front points full size, side points
+  foreshortened, the far band/points only where they rise above the head; the band presses into the hair. A soft cap covers
+  the whole skull down to the tops of the ears. Build headwear INSIDE the rig (`Look.head`: 'crown', 'phrygian', 'turban',
+  `helm` …) so it turns, tilts and bows with the head — never as a separate overlay placed by guessing the head's position.
+  `headLift` 0→1 takes it off. QA sheet: WmHeadTest (3 turns × several heads).
+- **Hinged and held things obey their mechanism:** a lid opens on its hinge and stays attached (inner face standing behind the
+  box); a carried jar shows the hands round/under it (rig `layer="body"` → prop → `layer="arms"`); a pen is pinched and
+  slanted ~45–60°, never held upright in a fist.
+- **Cross-examine what is hard or uncertain:** before building anything you are not sure of (headwear, a mechanism, a period
+  object, a pose), look up references (art of the period, how-to-draw guides, photos), write down what they agree on, build a
+  QA sheet, and compare at full size before it goes in a scene.
 
 ## 4b. Character truth — the person AT THE TIME of the scene (owner, Forgive v5, 2026-12-11)
 - Before casting a real person, write one line: **who · age at this scene · hair/beard colour · status/job · dress for that

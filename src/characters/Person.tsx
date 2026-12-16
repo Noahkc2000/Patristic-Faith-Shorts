@@ -43,7 +43,7 @@ export type Look = {
   hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
-  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban'; // turban = priestly linen turban (Exodus 28:39–40)
+  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian'; // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
   helm?: 'nasal' | 'roman' | 'romanCrest'; // roman = 1st-c. iron helmet (brow ridge, cheek pieces, neck guard); romanCrest = + a centurion's TRANSVERSE crest
   // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
   short?: boolean; // knee-length tunic with bare shins + sandals (soldiers, fishermen at work)
@@ -58,6 +58,7 @@ export type Look = {
   chestCross?: string; // a cross on the surcoat (crusaders), this colour
   chest?: 'panagia' | 'pectoral'; // bishop's round icon medallion (Orthodox) / pectoral cross on a chain (pope, bishops)
   headColor?: string;
+  headLift?: number; // 0 = headwear on the head; 1 = lifted off (rises ~130 units and fades) — e.g. a crown taken away
   headShade?: string;
   headBand?: string;
   belt?: string;
@@ -1521,6 +1522,71 @@ export const Person: React.FC<PersonProps> = ({
                 <path d="M -28 -618 L 28 -618" stroke="#7A5A1E" strokeWidth={3} strokeDasharray="5 4" />
               </g>
             )}
+          </g>
+        );
+      }
+      case 'crown': {
+        // a gold open crown that WRAPS the head (owner 2026-12-16): the band runs on an ellipse round the skull at the top of the
+        // forehead, as wide as the head + hair, so the sides of the head sit INSIDE it; front points full size, side points
+        // foreshortened, the far band and far points only where they rise above the head (masked by the skull)
+        const gold = look.headColor ?? '#D8A83A', goldD = '#A87A22', goldL = '#F6DC8A';
+        const RX = 129, RY = 15, BC = HY - 60, BH = 17, PH = 50, phi = turn * 0.55;
+        const pt = (th: number) => ({x: RX * Math.sin(th + phi), c: Math.cos(th + phi)});
+        const band = (from: number, to: number, off: number) => {
+          const n = 24, a: string[] = [];
+          for (let i = 0; i <= n; i++) { const th = from + (to - from) * i / n; const {x, c} = pt(th); a.push(`${x.toFixed(1)} ${(BC + RY * c + off).toFixed(1)}`); }
+          return a;
+        };
+        const front = [...band(-Math.PI / 2 - phi, Math.PI / 2 - phi, BH), ...band(Math.PI / 2 - phi, -Math.PI / 2 - phi, -BH).slice(0)];
+        const spikes = Array.from({length: 8}).map((_, i) => i * Math.PI / 4);
+        const spike = (th: number, key: string, far: boolean) => {
+          const {x, c} = pt(th); const w = 24 * Math.max(0.25, Math.abs(c)); const yb = BC + RY * c - BH + 2;
+          return <g key={key}><path d={`M ${x - w} ${yb} L ${x} ${yb - PH} L ${x + w} ${yb} Z`} fill={far ? goldD : gold} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            <circle cx={x} cy={yb - PH} r={8} fill={far ? goldD : goldL} stroke={INK} strokeWidth={4} /></g>;
+        };
+        const k = look.headLift ?? 0;
+        return (
+          <g opacity={1 - k} transform={`translate(0 ${-130 * k * k})`}>
+            <mask id={`${uid}crm`}><rect x={-400} y={-1000} width={800} height={900} fill="#fff" /><circle cx={0} cy={HY} r={HR + 16} fill="#000" /></mask>
+            <g mask={k > 0.05 ? undefined : `url(#${uid}crm)`}>
+              <path d={`M ${band(Math.PI / 2 - phi, 3 * Math.PI / 2 - phi, -BH).join(' L ')}`} fill="none" stroke={goldD} strokeWidth={10} strokeLinecap="round" />
+              {spikes.filter((th) => pt(th).c < 0).map((th, i) => spike(th, `b${i}`, true))}
+            </g>
+            {spikes.filter((th) => pt(th).c >= 0).map((th, i) => spike(th, `f${i}`, false))}
+            <path d={`M ${front.join(' L ')} Z`} fill={gold} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+            <path d={`M ${band(-Math.PI / 2.6 - phi, Math.PI / 2.6 - phi, -BH + 6).join(' L ')}`} fill="none" stroke={goldL} strokeWidth={4} opacity={0.8} />
+            {[-0.9, -0.45, 0, 0.45, 0.9].map((th, i) => { const {x, c} = pt(th); return c > 0.15 ? <ellipse key={i} cx={x} cy={BC + RY * c} rx={9 * c} ry={8} fill={['#2E5AA8', '#B0202A', '#1F7A4A'][i % 3]} stroke={INK} strokeWidth={3} /> : null; })}
+            {/* the band presses into the hair: a soft shadow just under it */}
+            <path d={`M ${band(-Math.PI / 2 - phi, Math.PI / 2 - phi, BH + 6).join(' L ')}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.16} />
+          </g>
+        );
+      }
+      case 'phrygian': {
+        // the soft felt "Phrygian" cap of Persian/Anatolian dress (the Magi in Ravenna, S. Apollinare Nuovo, c. 565; catacomb of
+        // Priscilla): it covers the WHOLE skull down to the tops of the ears, the rim crosses the forehead above the brows, and the
+        // tall soft cone BENDS FORWARD at the tip (toward the side the face points: d)
+        const cc = look.headColor ?? '#B0322A', trim = look.headBand ?? '#E0B850';
+        const d = turn >= 0 ? 1 : -1, o = turn * 30;
+        const rimF = HY - 50, rimS = HY - 6, W = HR + 9;
+        const X = (x: number) => (d * x + o).toFixed(1);   // shape drawn for d = +1, mirrored for the other side
+        const k = look.headLift ?? 0;
+        const body = `M ${X(-W)} ${rimS} C ${X(-W - 10)} ${HY - 120} ${X(-86)} ${HY - 214} ${X(-6)} ${HY - 246}`
+          + ` C ${X(40)} ${HY - 266} ${X(96)} ${HY - 256} ${X(118)} ${HY - 222}`
+          + ` C ${X(130)} ${HY - 204} ${X(124)} ${HY - 186} ${X(108)} ${HY - 186}`
+          + ` C ${X(96)} ${HY - 186} ${X(92)} ${HY - 198} ${X(80)} ${HY - 200}`
+          + ` C ${X(104)} ${HY - 160} ${X(W + 8)} ${HY - 110} ${X(W)} ${rimS} Q ${(o * 0.5).toFixed(1)} ${rimF - 22} ${X(-W)} ${rimS} Z`;
+        return (
+          <g opacity={1 - k} transform={`translate(0 ${-130 * k * k})`}>
+            <g transform={`translate(0 ${rimS}) scale(1 0.84) translate(0 ${-rimS})`}>
+            <path d={body} fill={cc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            {/* the fold where the tip bends over, a shade on the far side, a soft highlight on the near side */}
+            <path d={`M ${X(10)} ${HY - 214} Q ${X(52)} ${HY - 222} ${X(80)} ${HY - 200}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.3} strokeLinecap="round" />
+            <path d={`M ${X(80)} ${HY - 200} C ${X(104)} ${HY - 160} ${X(W + 8)} ${HY - 110} ${X(W)} ${rimS} L ${X(W * 0.62)} ${rimS - 22} C ${X(W * 0.72)} ${HY - 100} ${X(70)} ${HY - 160} ${X(52)} ${HY - 196} Z`} fill="#000" opacity={0.18} />
+            <path d={`M ${X(-70)} ${HY - 150} Q ${X(-60)} ${HY - 200} ${X(-20)} ${HY - 228}`} fill="none" stroke="#fff" strokeWidth={8} opacity={0.2} strokeLinecap="round" />
+            </g>
+            {/* a woven band round the rim (Ravenna's caps carry a patterned band) */}
+            <path d={`M ${X(-W)} ${rimS} Q ${(o * 0.5).toFixed(1)} ${rimF - 22} ${X(W)} ${rimS} L ${X(W - 2)} ${rimS - 20} Q ${(o * 0.5).toFixed(1)} ${rimF - 44} ${X(-W + 2)} ${rimS - 20} Z`} fill={trim} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            {Array.from({length: 7}).map((_, n) => { const u = -0.8 + n * (1.6 / 6); const x = u * W + o * 0.5 * (1 - u * u); const y = rimS - 10 - (rimS - rimF + 11) * (1 - u * u); return <circle key={n} cx={x} cy={y} r={4.5} fill={cc} opacity={0.85} />; })}
           </g>
         );
       }
