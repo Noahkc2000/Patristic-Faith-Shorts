@@ -72,8 +72,8 @@ export const SmokeColumn: React.FC<SmokeColumnProps> = ({t, x, y, height = 900, 
     <g style={{pointerEvents: 'none'}}>
       <defs>
         <filter id={`${id}f`} x="-40%" y="-40%" width="180%" height="180%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves={2} seed={Math.floor(rnd(seed) * 999)} result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale={38} xChannelSelector="R" yChannelSelector="G" result="d" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.009 0.016" numOctaves={3} seed={Math.floor(rnd(seed) * 999)} result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale={72} xChannelSelector="R" yChannelSelector="G" result="d" />
           <feGaussianBlur in="d" stdDeviation={7} />
         </filter>
       </defs>
@@ -146,8 +146,9 @@ export const Flame: React.FC<FlameProps> = ({t, x, y, w = 90, h = 220, tongues =
     if (a > 0.6) continue;
     const lx = x + (rnd(`${seed}lx${i}${Math.floor((tt + rnd(`${seed}lo${i}`) * per) / per)}`) - 0.5) * w * 0.5;
     const ly = y - h * (0.78 + a * 0.4);
-    const s = (1 - a / 0.6) * w * 0.12;
-    licks.push(<path key={`l${i}`} d={`M ${lx - s} ${ly} Q ${lx} ${ly - s * 3.2} ${lx + s} ${ly} Q ${lx} ${ly + s * 1.2} ${lx - s} ${ly} Z`} fill={P.mid} opacity={0.85 * (1 - a / 0.6)} />);
+    const s = (1 - a / 0.6) * w * 0.065;
+    // a thin pointed flame-tip (tall, narrow), never a round blob
+    licks.push(<path key={`l${i}`} d={`M ${lx - s} ${ly} Q ${lx - s * 0.3} ${ly - s * 2.4} ${lx + s * 0.15} ${ly - s * 4.6} Q ${lx + s * 0.6} ${ly - s * 2} ${lx + s} ${ly} Q ${lx} ${ly + s * 0.8} ${lx - s} ${ly} Z`} fill={P.mid} opacity={0.8 * (1 - a / 0.6)} />);
   }
   for (const [layer, col, k] of [['o', P.outer, 1], ['m', P.mid, 0.78], ['i', P.inner, 0.55], ['c', P.core, 0.3]] as const) {
     layers.push(<g key={layer}>{tg.map((g, i) => <path key={i} d={tonguePath(x + g.off * (k as number), y, g.ww, g.hh, tt + (k as number) * 0.07, g.s, k as number)} fill={col as string} />)}</g>);

@@ -50,8 +50,8 @@ const S0: React.FC<{t: number}> = ({t}) => (
   <AbsoluteFill>
     <Svg>
       <Land t={t} tod="golden" sunX={300} sunY={560} />
-      <GodRays t={t} source={[300, 420]} angle={78} spread={60} length={1700} count={11} opacity={0.3} seed="s0" reveal={clamp01(t / 0.8)} />
-      <GraceMotes t={t} cx={480} cy={1000} rx={300} ry={420} seed="s0m" />
+      <GodRays t={t} source={[300, 420]} angle={78} spread={60} length={1700} count={11} opacity={0.42} seed="s0" reveal={clamp01(t / 0.8)} />
+      <GraceMotes t={t} cx={480} cy={1000} rx={300} ry={420} n={34} k={1.6} seed="s0m" />
     </Svg>
     <Label n={0} text="GodRays + GraceMotes + DepthHaze (golden hour)" />
   </AbsoluteFill>
@@ -62,7 +62,7 @@ const S1: React.FC<{t: number}> = ({t}) => (
       <Land t={t} tod="dawn" sunX={540} sunY={980} />
       <GodRays t={t} source={[560, -200]} angle={92} spread={40} length={2100} count={9} opacity={0.22} holyHead={[560, 980]} seed="s1" />
       <DivineBloom t={t} x={560} feetY={1700} height={900} k={envelope(t, 0.4, 0.5, 5, 0.3)} seed="s1b" />
-      <LightWrapG color="#FFE6B8" width={10} strength={0.6} from={90} seed="s1w">
+      <LightWrapG color="#FFE6B8" width={8} strength={0.5} from={170} holy seed="s1w">
         <CharacterRig look={CHRIST} holy x={560} y={1700} scale={0.72} t={t} seed={61} acting={[[-1, 'calm']]} />
       </LightWrapG>
     </Svg>
@@ -72,7 +72,7 @@ const S1: React.FC<{t: number}> = ({t}) => (
 const S2: React.FC<{t: number}> = ({t}) => (
   <AbsoluteFill style={{background: '#0E0B12'}}>
     <Svg>
-      <HeatHaze t={t} x={260} y={600} w={560} h={760} amount={8}>
+      <HeatHaze t={t} x={430} y={880} w={220} h={480} amount={5}>
         <rect width={1080} height={1920} fill="#1C1620" />
         {Array.from({length: 9}, (_, i) => <rect key={i} x={0} y={300 + i * 150} width={1080} height={6} fill="#2A2230" />)}
         {Array.from({length: 8}, (_, i) => <rect key={`v${i}`} x={60 + i * 135 + (i % 2) * 60} y={300} width={6} height={1500} fill="#2A2230" />)}
@@ -81,7 +81,7 @@ const S2: React.FC<{t: number}> = ({t}) => (
       <CharacterRig look={PETER_ICON} x={280} y={1660} scale={0.6} t={t} seed={204} light={{color: '#FF9A3C', angle: 0, strength: 1}} acting={[[-1, 'neutral']]} />
       <CharacterRig look={GALILEAN_WOMAN} flip x={810} y={1660} scale={0.56} t={t} seed={7} light={{color: '#FF9A3C', angle: 180, strength: 1}} acting={[[-1, 'neutral']]} />
       {/* brazier: bowl on a tripod, fire IN the bowl */}
-      <path d="M 520 1640 L 540 1380 L 560 1640 M 470 1700 L 540 1400 M 610 1700 L 540 1400" stroke="#3A2A1A" strokeWidth={10} />
+      <path d="M 520 1640 L 540 1380 L 560 1640 M 470 1700 L 540 1400 M 610 1700 L 540 1400" stroke="#3A2A1A" strokeWidth={10} fill="none" />
       <Flame t={t} x={540} y={1370} w={150} h={300} tongues={5} seed="s2f" />
       <path d="M 440 1360 Q 540 1440 640 1360 Z" fill="#4A3424" stroke="#1B1611" strokeWidth={6} />
       <EmberField t={t} x0={480} x1={600} y={1300} height={900} count={14} wind={12} seed="s2e" />
@@ -104,14 +104,14 @@ const S3: React.FC<{t: number}> = ({t}) => (
 );
 const S4: React.FC<{t: number}> = ({t}) => (
   <AbsoluteFill>
-    <Halation threshold={0.72} halation={0.5} bloom={0.18} seed="s4">
+    <Halation threshold={0.62} halation={0.7} bloom={0.26} seed="s4">
       <AbsoluteFill>
         <Svg>
           <Land t={t} tod="night" sunX={760} sunY={300} />
           {/* a village window and lamps for the bokeh to belong to */}
           <rect x={380} y={1240} width={320} height={260} fill="#2A2030" stroke="#0A0810" strokeWidth={6} />
           <rect x={500} y={1320} width={80} height={110} fill="#FFC46B" />
-          <SnowFall t={t} amount={1} wind={25} seed="s4s" />
+          <SnowFall t={t} amount={1.6} wind={25} seed="s4s" />
           <BokehField t={t} n={8} seed="s4b" region={[0, 300, 1080, 1700]} />
         </Svg>
       </AbsoluteFill>
@@ -120,11 +120,11 @@ const S4: React.FC<{t: number}> = ({t}) => (
   </AbsoluteFill>
 );
 const S5: React.FC<{t: number}> = ({t}) => {
-  const scene = <AbsoluteFill><Svg><Land t={t} tod="sunset" sunX={540} sunY={1000} /><GodRays t={t} source={[540, 1000]} angle={-90} spread={300} length={1300} count={14} opacity={0.16} seed="s5" /></Svg></AbsoluteFill>;
+  const scene = <AbsoluteFill><Svg><Land t={t} tod="sunset" sunX={540} sunY={860} /><GodRays t={t} source={[540, 860]} angle={-90} spread={300} length={1300} count={14} opacity={0.16} seed="s5" /></Svg></AbsoluteFill>;
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', inset: 0, clipPath: 'inset(0 540px 0 0)'}}>{scene}</div>
-      <div style={{position: 'absolute', inset: 0, clipPath: 'inset(0 0 0 540px)'}}><Halation threshold={0.7} halation={0.6} bloom={0.25} seed="s5h">{scene}</Halation></div>
+      <div style={{position: 'absolute', inset: 0, clipPath: 'inset(0 0 0 540px)'}}><Halation threshold={0.6} halation={0.85} bloom={0.35} seed="s5h">{scene}</Halation></div>
       <div style={{position: 'absolute', left: 538, top: 0, width: 4, height: 1920, background: '#fff'}} />
       <Label n={5} text="Halation + bloom: OFF (left) | ON (right)" />
     </AbsoluteFill>
@@ -262,7 +262,7 @@ const S14: React.FC<{t: number}> = ({t}) => {
         <g transform={`translate(${-30 * p} 0)`}><Land t={t} tod="golden" sunX={760} sunY={700} /></g>
         <CharacterRig look={GALILEAN_WOMAN} x={600 - 60 * p} y={1700} scale={0.62} t={t} seed={7} acting={[[-1, 'neutral']]} />
         <ForegroundFrame t={t} kind="olive" side="left" parallax={-140 * p} color="#1E1A10" blur={7} seed="s14o" />
-        <ForegroundFrame t={t} kind="grass" side="bottom" parallax={0} color="#2A2814" blur={9} o={0.9} seed="s14g" />
+        <ForegroundFrame t={t} kind="grass" side="bottom" parallax={0} color="#100E08" blur={9} o={0.95} seed="s14g" />
       </Svg>
       <Label n={14} text="ForegroundFrame (olive branch + grass) parallax + DepthHaze" />
     </AbsoluteFill>

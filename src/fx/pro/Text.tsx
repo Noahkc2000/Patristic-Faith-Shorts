@@ -23,9 +23,15 @@ export const KineticSlam: React.FC<{text: string; t: number; at: number; x?: num
     <div style={{position: 'absolute', left: 0, right: 0, top: y - size * 0.7, textAlign: 'center', transform: `translate(${shake}px, 0) scale(${s})`, transformOrigin: `${x}px ${size * 0.6}px`,
       filter: blur > 0 ? `blur(${blur.toFixed(2)}px)` : undefined, pointerEvents: 'none'}}>
       <span style={{fontFamily: font, fontWeight: 800, fontSize: size, letterSpacing: 1, color, WebkitTextStroke: `${Math.round(size * 0.1)}px ${outline}`, paintOrder: 'stroke fill',
-        textShadow: '0 6px 0 rgba(0,0,0,0.35)', position: 'relative', display: 'inline-block',
-        ...(sheen && sw > 0 && sw < 1 ? {backgroundImage: `linear-gradient(100deg, ${color} ${band - 18}%, #FFFBEA ${band}%, ${color} ${band + 18}%)`, WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent'} : {})}}>
+        textShadow: '0 6px 0 rgba(0,0,0,0.35)', position: 'relative', display: 'inline-block'}}>
         {text}
+        {/* the sheen is a SEPARATE layer on top (only the bright band, transparent elsewhere) — clipping the base text's own
+            fill would let its outline and shadow show through and turn the word muddy */}
+        {sheen && sw > 0 && sw < 1 && (
+          <span aria-hidden style={{position: 'absolute', left: 0, top: 0, WebkitTextStroke: '0px transparent', textShadow: 'none',
+            backgroundImage: `linear-gradient(100deg, transparent ${band - 16}%, rgba(255,251,234,0.95) ${band}%, transparent ${band + 16}%)`,
+            WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent'}}>{text}</span>
+        )}
       </span>
     </div>
   );

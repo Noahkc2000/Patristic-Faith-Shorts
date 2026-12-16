@@ -73,8 +73,16 @@ export const InkWipe: React.FC<{a: React.ReactNode; b: React.ReactNode; at: numb
       <AbsoluteFill style={{clipPath: `path(nonzero, '${d}')`}}>{b}</AbsoluteFill>
       {/* the wet ink edge: a dark rim that thins as the wipe completes */}
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{position: 'absolute', inset: 0, pointerEvents: 'none'}}>
-        <defs><filter id={`inkrim-${seed}`} x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation={2.2} /></filter></defs>
-        <path d={d} fill="none" stroke={ink} strokeWidth={18 * (1 - p * 0.6)} strokeLinejoin="round" opacity={0.85 * (1 - easeInCubic(p))} filter={`url(#inkrim-${seed})`} />
+        <defs>
+          {/* fill the union of all blobs, erode it, keep only what the erosion removed = one ring round the OUTSIDE of the union
+              (stroking the path would draw every overlapping blob's outline inside the revealed area) */}
+          <filter id={`inkrim-${seed}`} x="-5%" y="-5%" width="110%" height="110%">
+            <feMorphology in="SourceAlpha" operator="erode" radius={Math.max(1, 9 * (1 - p * 0.6))} result="er" />
+            <feComposite in="SourceGraphic" in2="er" operator="out" result="ring" />
+            <feGaussianBlur in="ring" stdDeviation={2.2} />
+          </filter>
+        </defs>
+        <path d={d} fill={ink} fillRule="nonzero" opacity={0.85 * (1 - easeInCubic(p))} filter={`url(#inkrim-${seed})`} />
       </svg>
     </AbsoluteFill>
   );
@@ -82,7 +90,7 @@ export const InkWipe: React.FC<{a: React.ReactNode; b: React.ReactNode; at: numb
 
 /* ────────────────────────────────────────── LIGHT LEAK CUT ────────────────────────────────────────── */
 const LEAKS = {
-  holy: ['#FFF3D6', '#FFD98A', '#FFE9B8'],
+  holy: ['#FFD27A', '#FFB84D', '#FFF1C8'],
   film: ['#FFB25A', '#FF6E3A', '#FFD58C'],
   dawn: ['#FFD2A0', '#FF9F8A', '#FFF0D0'],
 };
@@ -108,10 +116,19 @@ export const LightLeakCut: React.FC<{a: React.ReactNode; b: React.ReactNode; at:
   });
   return (
     <AbsoluteFill style={{overflow: 'hidden'}}>
-      <AbsoluteFill style={{filter: `brightness(${(1 + 0.45 * e * strength).toFixed(3)})`}}>{d < 0 ? a : b}</AbsoluteFill>
+      {/* the picture itself warms as the light floods it (gold over a cold blue shot would otherwise screen to a grey fog) */}
+      <AbsoluteFill style={{filter: `sepia(${(0.55 * e * strength).toFixed(3)}) saturate(${(1 + 0.35 * e * strength).toFixed(3)}) brightness(${(1 + 0.45 * e * strength).toFixed(3)})`}}>{d < 0 ? a : b}</AbsoluteFill>
       <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} style={{position: 'absolute', inset: 0, mixBlendMode: 'screen', pointerEvents: 'none'}}>
-        <defs><filter id={`leak-${seed}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={140} /></filter></defs>
+        <defs>
+          <filter id={`leak-${seed}`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={90} /></filter>
+          <filter id={`leaks-${seed}`} x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="40 6" /></filter>
+        </defs>
         <g filter={`url(#leak-${seed})`}>{blobs}</g>
+        {/* an anamorphic streak through the hottest blob: the lens flare that sells "light hit the glass" */}
+        <g filter={`url(#leaks-${seed})`} opacity={0.6 * Math.pow(e, 2) * strength}>
+          <ellipse cx={from === 'top' ? 540 : (from === 'left' ? -0.3 + 1.6 * sweep : 1.3 - 1.6 * sweep) * W} cy={from === 'top' ? (-0.3 + 1.6 * sweep) * H : 820}
+            rx={900} ry={9} fill={cols[2]} />
+        </g>
         <rect width={W} height={H} fill={cols[0]} opacity={0.5 * Math.pow(e, 3) * strength} />
       </svg>
     </AbsoluteFill>

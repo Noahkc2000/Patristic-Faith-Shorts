@@ -117,19 +117,25 @@ export const DivineBloom: React.FC<{t: number; x: number; feetY: number; height:
  *  facing the light, so a 2D character sits IN a bright set instead of looking cut out. Wrap a character's SVG <g> in it.
  *  `from` = direction the light comes FROM in degrees (0 right, 90 above, 180 left — same convention as SceneWrapper's light).
  *  Use when a character stands against a bright sky / window / fire. Width 6–14 px at 1080 wide, strength 0.35–0.7. */
-export const LightWrapG: React.FC<{children: React.ReactNode; color?: string; width?: number; strength?: number; from?: number; seed?: string; on?: boolean}> =
-  ({children, color = '#FFE2A8', width = 9, strength = 0.55, from = 135, seed = 'wrap', on = true}) => {
+export const LightWrapG: React.FC<{children: React.ReactNode; color?: string; width?: number; strength?: number; from?: number; seed?: string; on?: boolean;
+  /** holy figure: the wrap only ever comes from the SIDE (never a rim of light round the top of the head — reads as a halo) */
+  holy?: boolean}> =
+  ({children, color = '#FFE2A8', width = 9, strength = 0.45, from = 135, seed = 'wrap', on = true, holy = false}) => {
   if (!on || strength <= 0) return <g>{children}</g>;
   const id = fxId('wrap', seed);
-  const a = (from * Math.PI) / 180;
-  const dx = -Math.cos(a) * width * 0.7, dy = Math.sin(a) * width * 0.7;   // shift the blurred matte AWAY from the light
+  // holy guard: snap the light direction to horizontal (from the left = 180°, from the right = 0°)
+  const fromUse = holy ? (Math.cos((from * Math.PI) / 180) < 0 ? 180 : 0) : from;
+  const a = (fromUse * Math.PI) / 180;
+  // shift the blurred matte AWAY from the light by ~2 blur radii, so only the edge FACING the light keeps a wrap
+  // (blur ≈ half the width, shift ≈ the width: a THIN soft band on the lit edge — a wide band reads as a see-through ghost)
+  const dx = -Math.cos(a) * width * 0.9, dy = Math.sin(a) * width * 0.9;
   return (
     <g>
       <defs>
         <filter id={id} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
-          <feGaussianBlur in="SourceAlpha" stdDeviation={width} result="b" />
+          <feGaussianBlur in="SourceAlpha" stdDeviation={width * 0.5} result="b" />
           <feOffset in="b" dx={dx} dy={dy} result="bo" />
-          <feComposite in="SourceAlpha" in2="bo" operator="arithmetic" k1={0} k2={1.8} k3={-1.8} k4={0} result="edge" />
+          <feComposite in="SourceAlpha" in2="bo" operator="arithmetic" k1={0} k2={1.4} k3={-1.4} k4={0} result="edge" />
           <feFlood floodColor={color} floodOpacity={strength} result="c" />
           <feComposite in="c" in2="edge" operator="in" result="wrap" />
           <feBlend in="wrap" in2="SourceGraphic" mode="screen" />

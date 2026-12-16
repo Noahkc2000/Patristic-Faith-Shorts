@@ -95,7 +95,8 @@ export const ForegroundFrame: React.FC<{t: number; kind: FgKind; side?: 'left' |
         <path d={`M ${bx} ${by} Q ${bx + len * 0.5} ${by - 11} ${bx + len} ${by} Q ${bx + len * 0.5} ${by + 11} ${bx} ${by} Z`} fill={color} />
       </g>;
     });
-    body = <g transform={`rotate(${sway} -40 40)`}><path d="M -80 30 Q 150 120 430 310" stroke={color} strokeWidth={15} fill="none" strokeLinecap="round" />{leaves}</g>;
+    // drawn at ~1.9× so it reads as a branch passing close to the lens (not a fern far away)
+    body = <g transform={`scale(1.9) rotate(${sway} -40 40)`}><path d="M -80 30 Q 150 120 430 310" stroke={color} strokeWidth={13} fill="none" strokeLinecap="round" />{leaves}</g>;
   } else if (kind === 'pillar') {
     body = <g><rect x={-40} y={-40} width={190} height={H + 80} fill={color} /><rect x={110} y={-40} width={22} height={H + 80} fill={color} opacity={0.7} /></g>;
   } else if (kind === 'drape') {
@@ -107,8 +108,10 @@ export const ForegroundFrame: React.FC<{t: number; kind: FgKind; side?: 'left' |
   } else if (kind === 'grass') {
     body = <g>{Array.from({length: 26}, (_, i) => {
       const r = (q: string) => rnd(`${seed}g${i}${q}`);
-      const x0 = r('x') * W, hh = 180 + r('h') * 320, bend = (r('b') - 0.5) * 80 + sway * 14;
-      return <path key={i} d={`M ${x0 - 9} ${H + 20} Q ${x0 + bend * 0.4} ${H - hh * 0.6} ${x0 + bend} ${H - hh} Q ${x0 + bend * 0.4 + 6} ${H - hh * 0.6} ${x0 + 9} ${H + 20} Z`} fill={color} />;
+      // blades bunch toward the two corners so the middle (feet, action) stays readable
+      const xr = r('x'), x0 = (xr < 0.5 ? xr * 0.7 : 0.65 + (xr - 0.5) * 0.7) * W;
+      const hh = 220 + r('h') * 380, bend = (r('b') - 0.5) * 90 + sway * 14, bw = 12 + r('w') * 10;
+      return <path key={i} d={`M ${x0 - bw} ${H + 20} Q ${x0 + bend * 0.4} ${H - hh * 0.6} ${x0 + bend} ${H - hh} Q ${x0 + bend * 0.4 + 6} ${H - hh * 0.6} ${x0 + bw} ${H + 20} Z`} fill={color} />;
     })}</g>;
   } else {
     // a doorway seen from inside a dark room: everything dark except an arched opening

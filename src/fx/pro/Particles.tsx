@@ -65,6 +65,7 @@ export const EmberField: React.FC<EmberFieldProps> = ({t, x0 = 120, x1 = 960, y 
       const col = heatColor(heat);
       const rad = (1.2 + r('r') * 1.6) * L.size * (0.7 + 0.5 * heat);
       if (L.blur) {
+        if (heat < 0.35) continue;                                 // a cooled near ember is a grey smudge: let it go out
         out.push(<circle key={`${L.k}${i}`} cx={px} cy={py} r={rad * 3.2} fill={col} opacity={alpha * 0.55} filter={`url(#${id}n)`} />);
       } else {
         // a streak as long as one frame of travel × shutter (motion blur), round caps; the head brighter
@@ -168,15 +169,18 @@ export const BokehField: React.FC<{t: number; n?: number; colors?: string[]; siz
     const s = size[0] + r('s') * (size[1] - size[0]);
     const col = colors[Math.floor(r('c') * colors.length)];
     const breathe = 0.8 + 0.2 * Math.sin(t * (0.6 + r('b')) + i);
+    const ci = Math.max(0, colors.indexOf(col));
     out.push(<g key={i} opacity={o * breathe}>
-      <circle cx={x} cy={y} r={s} fill={`url(#${id}g)`} style={{color: col}} />
+      <circle cx={x} cy={y} r={s} fill={`url(#${id}g${ci})`} />
       <circle cx={x} cy={y} r={s * 0.94} fill="none" stroke={col} strokeOpacity={0.35} strokeWidth={s * 0.08} filter={`url(#${id}b)`} />
     </g>);
   }
   return (
     <g style={{mixBlendMode: 'screen', pointerEvents: 'none'}}>
       <defs>
-        <radialGradient id={`${id}g`}><stop offset="0" stopColor="currentColor" stopOpacity={0.55} /><stop offset="0.8" stopColor="currentColor" stopOpacity={0.45} /><stop offset="1" stopColor="currentColor" stopOpacity={0.15} /></radialGradient>
+        {colors.map((c, k) => (
+          <radialGradient key={k} id={`${id}g${k}`}><stop offset="0" stopColor={c} stopOpacity={0.55} /><stop offset="0.8" stopColor={c} stopOpacity={0.45} /><stop offset="1" stopColor={c} stopOpacity={0.15} /></radialGradient>
+        ))}
         <filter id={`${id}b`} x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={2} /></filter>
       </defs>
       {out}

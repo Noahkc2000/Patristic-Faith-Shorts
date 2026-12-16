@@ -134,7 +134,7 @@ export const ChromaticPulse: React.FC<{at: number; frames?: number; px?: number;
   const a = (dir * Math.PI) / 180, dx = Math.cos(a) * px * k, dy = Math.sin(a) * px * k;
   const id = fxId('ca', at);
   return (
-    <AbsoluteFill>
+    <AbsoluteFill style={{overflow: 'hidden'}}>
       <svg width={0} height={0} style={{position: 'absolute'}}>
         <filter id={id} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
           <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
@@ -146,7 +146,8 @@ export const ChromaticPulse: React.FC<{at: number; frames?: number; px?: number;
           <feComposite in="rg" in2="bo" operator="arithmetic" k1={0} k2={1} k3={1} k4={0} />
         </filter>
       </svg>
-      <AbsoluteFill style={{filter: `url(#${id})`}}>{children}</AbsoluteFill>
+      {/* scaled up a hair so the channel-less strip the offsets leave at the frame edge is pushed out of frame */}
+      <AbsoluteFill style={{filter: `url(#${id})`, transform: `scale(${(1 + (2 * Math.hypot(dx, dy) + 2) / 1080).toFixed(4)})`}}>{children}</AbsoluteFill>
     </AbsoluteFill>
   );
 };
