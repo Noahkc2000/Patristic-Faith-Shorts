@@ -8,6 +8,8 @@
       from the light (strokes thicker on the underside / shadow side). Optional "colour holds": interior lines tinted toward
       the colour they sit on (anime / Hilda-style softer lines) — off by default.
    2. PRO SHADE (characters) — Klaus-style designed light passes, BRIGHTNESS ONLY (skin hue never moves):
+      • cel shadow per part: the rig's ink lines cut the figure into parts (head, arm, sleeve, robe panel); each part gets
+        its own two-tone shadow side away from the key light — the designed 2-tone "shadow shape" of pro 2D;
       • occlusion: every part throws a soft shadow onto what lies behind it, away from the key light (under the head on the
         neck, under the beard, under sleeves) — the "occlusion" pass that stops flat parts looking pasted together;
       • top-light falloff: the figure is brightest at the head and ~12 % darker at the feet, so the FACE is the focal point.
@@ -31,7 +33,7 @@ import type {GradeName, SceneLight} from './SceneWrapper';
 
 /* ------------------------------------------------ settings ------------------------------------------------ */
 export type ProInkOpts = {
-  /** extra silhouette weight on the shadow side in rig units (× the character's scale); 0 = off. Default 5 → the outer line
+  /** extra silhouette weight on the shadow side in rig units (× the character's scale); 0 = off. Default 6 → the outer line
    *  on the shadow side ≈ 1.6× the interior lines, tapering to the normal weight on the sides */
   silhouette?: number;
   /** how much of that extra weight is pushed to the side away from the light (0 = even all round, 1 = all on the shadow side, default) */
@@ -45,6 +47,11 @@ export type ProShadeOpts = {
   occlusion?: number;
   /** top-light falloff: how much darker the feet are than the head (0–0.25). Default 0.12 */
   falloff?: number;
+  /** CEL SHADOW per part: how dark the shadow side of each part (head, arm, sleeve, robe panel…) gets, as a brightness
+   *  multiplier step (0 = off, 0.18 default = shadow side at 82 %). The parts are found from the rig's own ink lines. */
+  cel?: number;
+  /** softness of the cel step (0.02 = crisp, 0.12 = soft). Default 0.05 */
+  celSoft?: number;
 };
 export type ProGradeName = 'clean' | 'dawn' | 'noon' | 'golden' | 'dusk' | 'night' | 'lamp' | 'storm' | 'holy' | 'grief' | 'hellfire';
 export type ProFinishOpts = {
@@ -122,13 +129,20 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
   const th = (light.angle * Math.PI) / 180;
   const away: [number, number] = [-Math.cos(th), Math.sin(th)];      // unit vector pointing AWAY from the light (screen y down)
   // ink
-  const sil = (ink?.silhouette ?? 5) * s;
+  const sil = (ink?.silhouette ?? 6) * s;
   const bias = Math.min(1, Math.max(0, ink?.bias ?? 1));
   const tint = Math.min(1, Math.max(0, ink?.tint ?? 0));
   const inkCol = ink?.color ?? '#1B1611';
   // shade
   const occ = Math.min(0.45, Math.max(0, sh?.occlusion ?? 0.22));
   const fall = Math.min(0.3, Math.max(0, sh?.falloff ?? 0.12));
+  const cel = Math.min(0.4, Math.max(0, sh?.cel ?? 0.18));
+  const celSoft = Math.min(0.2, Math.max(0.01, sh?.celSoft ?? 0.05));
+  // cel ramp: diffuse value v (flat = sin 40° ≈ 0.64) → 1 in the light, (1 − cel) past the terminator at v ≈ 0.5
+  const celTab = Array.from({length: 41}, (_, i) => {
+    const v = i / 40, u = Math.min(1, Math.max(0, (v - (0.5 - celSoft)) / (2 * celSoft)));
+    return (1 - cel * (1 - u * u * (3 - 2 * u))).toFixed(3);
+  }).join(' ');
   const H = 700 * s;                                                 // figure height in px (RIG_HEIGHT)
   // top-light falloff: a point light above the head on a flat surface → N·L falls off toward the feet.
   // N·L at the head (≈ y − 0.93H) ≈ 0.89, at the feet ≈ 0.49 → mapped to 1 … (1 − fall).
@@ -145,6 +159,9 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
           <feComposite in="ink0" in2="SourceAlpha" operator="in" result="inkM" />
           <feMorphology in="inkM" operator="erode" radius={band} result="inkCore" />
           <feComposite in="inkM" in2="inkCore" operator="out" result="inkBand" />
+          {/* thick lines only (the outlines between parts, ≥ ~5 px at scale 1): an "opening" drops thin face/fold lines */}
+          <feMorphology in="inkM" operator="erode" radius={Math.max(0.8, 2.6 * s)} result="inkE" />
+          <feMorphology in="inkE" operator="dilate" radius={Math.max(0.8, 2.6 * s)} result="inkThick" />
 
           {/* --- colour holds (optional): lines take a darker, richer version of the colour next to them --- */}
           {ink && tint > 0 ? (
@@ -164,18 +181,35 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
             </>
           ) : <feMerge result="body0"><feMergeNode in="SourceGraphic" /></feMerge>}
 
+          {/* --- cel shadow per PART: the ink lines cut the figure into parts; each part becomes its own soft bump, lit
+                from the key direction, and stepped into light / shadow (brightness only — skin hue never moves) --- */}
+          {sh && cel > 0 ? (
+            <>
+              <feComposite in="SourceAlpha" in2="inkThick" operator="out" result="parts" />
+              <feGaussianBlur in="parts" stdDeviation={Math.max(1.5, 7 * s)} result="partsB" />
+              <feDiffuseLighting in="partsB" surfaceScale={Math.max(2, 14 * s)} diffuseConstant={1} lightingColor="#ffffff" result="pl">
+                <feDistantLight azimuth={-light.angle} elevation={40} />
+              </feDiffuseLighting>
+              <feComponentTransfer in="pl" result="celMap">
+                <feFuncR type="table" tableValues={celTab} /><feFuncG type="table" tableValues={celTab} /><feFuncB type="table" tableValues={celTab} />
+              </feComponentTransfer>
+              <feBlend in="body0" in2="celMap" mode="multiply" result="bodyC0" />
+              <feComposite in="bodyC0" in2="SourceAlpha" operator="in" result="bodyC" />
+            </>
+          ) : <feMerge result="bodyC"><feMergeNode in="body0" /></feMerge>}
+
           {/* --- occlusion: each part's edge throws a soft shadow onto what lies behind it, away from the light --- */}
           {sh && occ > 0 ? (
             <>
-              <feOffset in="inkBand" dx={away[0] * 5 * s} dy={away[1] * 5 * s + 3 * s} result="occOff" />
+              <feOffset in="inkThick" dx={away[0] * 5 * s} dy={away[1] * 5 * s + 3 * s} result="occOff" />
               <feGaussianBlur in="occOff" stdDeviation={Math.max(0.8, 4.2 * s)} result="occB" />
               <feComposite in="occB" in2="inkM" operator="out" result="occC" />
               <feFlood floodColor="#000000" floodOpacity={occ} />
               <feComposite in2="occC" operator="in" result="occD" />
               <feComposite in="occD" in2="SourceAlpha" operator="in" result="occIn" />
-              <feMerge result="body1"><feMergeNode in="body0" /><feMergeNode in="occIn" /></feMerge>
+              <feMerge result="body1"><feMergeNode in="bodyC" /><feMergeNode in="occIn" /></feMerge>
             </>
-          ) : <feMerge result="body1"><feMergeNode in="body0" /></feMerge>}
+          ) : <feMerge result="body1"><feMergeNode in="bodyC" /></feMerge>}
 
           {/* --- top-light falloff (brightness only) --- */}
           {sh && fall > 0 ? (
