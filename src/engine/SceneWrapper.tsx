@@ -26,6 +26,7 @@ import React from 'react';
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from 'remotion';
 import {handheld, driftCover, focusAt, blurForPlane} from './CinematicLife';
 import {rnd} from '../fx/noise';
+import {useProLook, resolveFinish, ProGradeDefs, ProFinishOverlay} from './ProLook';   // opt-in Pro Look finish
 
 export const RIM = {warm: '#FFB347', cool: '#7FA6C9'} as const;
 /** angle = the direction the light comes FROM, in degrees: 0 = from the right, 90 = from above, 180 = from the left. */
@@ -89,11 +90,17 @@ export const SceneWrapper: React.FC<SceneWrapperProps> = ({
   const G = GRADES[grade];
   const tf = (k: number) => `translate(${d.dx * k}px, ${d.dy * k}px) rotate(${d.rot * k}deg) scale(${cover + (k - 1) * 0.012})`;
   const fgBlur = blurForPlane(0, fz);
+  // PRO LOOK (opt-in, src/engine/ProLook.tsx): a per-mood grade on the picture + key-light pool + colour hierarchy.
+  // Outside <ProLook> `fin` is null and the wrapper renders exactly as before.
+  const fin = resolveFinish(useProLook(), grade);
+  const finId = `prog${React.useId().replace(/:/g, '')}`;
+  const picFilter = [G.saturate !== 1 && !fin ? `saturate(${G.saturate})` : '', fin ? `url(#${finId})` : ''].filter(Boolean).join(' ') || undefined;
   return (
     <SceneContext.Provider value={{t, fps, light: L, focus: fz, drift: d}}>
       <AbsoluteFill style={{overflow: 'hidden', background}}>
         {/* the picture, floating on the handheld drift; the grade's saturation applies to it */}
-        <AbsoluteFill style={{transform: tf(1), transformOrigin: '50% 50%', filter: G.saturate !== 1 ? `saturate(${G.saturate})` : undefined}}>
+        {fin && <ProGradeDefs id={finId} grade={fin.grade} />}
+        <AbsoluteFill style={{transform: tf(1), transformOrigin: '50% 50%', filter: picFilter}}>
           {children}
           {particles && <Particles kind={particles} t={t} layer="mid" seed={seed} />}
         </AbsoluteFill>
@@ -105,7 +112,8 @@ export const SceneWrapper: React.FC<SceneWrapperProps> = ({
           </AbsoluteFill>
         )}
         {/* narrative grade (soft-light tint) */}
-        {G.opacity > 0 && <AbsoluteFill style={{background: G.tint, mixBlendMode: 'soft-light', opacity: G.opacity, pointerEvents: 'none'}} />}
+        {G.opacity > 0 && !fin && <AbsoluteFill style={{background: G.tint, mixBlendMode: 'soft-light', opacity: G.opacity, pointerEvents: 'none'}} />}
+        {fin && <ProFinishOverlay fin={fin} light={L} />}
         {vignette > 0 && <Vignette strength={vignette} />}
         {grain > 0 && <FilmGrain amount={grain} frame={frame} />}
       </AbsoluteFill>
