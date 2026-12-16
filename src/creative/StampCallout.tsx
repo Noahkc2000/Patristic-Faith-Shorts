@@ -40,7 +40,7 @@ export const Stamp: React.FC<StampProps> = ({text, at, x = 540, y = 760, rotate 
   const op = t < at ? 0.35 * pre : 1;
   const u = (t - at) * 30;                                       // frames since impact
   const shake = u > 0 && u < 6 ? Math.sin(u * 2.6) * 6 * Math.exp(-u * 0.55) : 0;
-  const w = text.length * size * 0.8 + size * 0.9;
+  const w = text.length * size * 0.86 + size * 0.9;
   const h = size * (sub ? 1.75 : 1.35);
   // ink texture: seeded gaps so it reads as a real stamp, not a sticker
   const specks = Array.from({length: 46}, (_, i) => ({
