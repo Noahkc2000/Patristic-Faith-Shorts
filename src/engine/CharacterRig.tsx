@@ -48,6 +48,7 @@ import {KNEEL_DROP} from '../prayer/PrayerProps';
 import {useFacialPhysics, useBodyBalance, useGestureArc, toActingEmotion, BioEmotion, Stance} from '../hooks/useBiomechanics';
 import {useScene} from './SceneWrapper';
 import {blinkAt, dartAt, weightAt, lagOf, contactShadowFor, blurForPlane} from './CinematicLife';
+import {ProBody, useProLook} from './ProLook';   // opt-in Pro Look (pro ink + pro shade); off = unchanged
 
 const SLOW_BLINK = new Set(['grief', 'exhaustion', 'humility', 'sad', 'sorrow', 'repose', 'prayerful', 'ashamed', 'anguish']);
 const SHOCK_BLINK = new Set(['shock', 'surprised', 'realization']);
@@ -129,6 +130,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const scene = useScene();
+  const pro = useProLook();
   const uid = React.useId().replace(/:/g, '');
   const t = p.t ?? frame / fps;
   const seed = p.seed ?? 0;
@@ -325,6 +327,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
           <ellipse cx={x + w.x * scale} cy={y + 1} rx={rx * 0.78} ry={ry * 0.7} fill="#0A0705" opacity={sh.opacity} filter={`url(#${uid}csc)`} />
         </g>
       )}
+      <ProBody pro={pro} uid={uid} scale={scale} x={x} y={y - lift} light={L}>
       <g transform={`translate(${w.x * scale} 0) rotate(${w.rot * dir} ${x} ${y})${sq.sx !== 1 || sq.sy !== 1 ? ` translate(${x} ${y}) scale(${sq.sx} ${sq.sy}) translate(${-x} ${-y})` : ''}`} filter={fx ? `url(#${uid}fx)` : rim ? `url(#${uid}rim)` : undefined}>
         {B && stance === 'kneel' && B.descent > 0 ? (() => {
           // KNEEL: the body above the hips sinks KNEEL_DROP over 12 frames (hinging forward, then straightening), the robe
@@ -360,6 +363,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
               walking: p.walking ?? (stance === 'walk')} : F ? {facePost: F.apply, pitch: (p.pitch ?? 0) + pitchAdd} : {})} />
         )}
       </g>
+      </ProBody>
     </g>
   );
 };
