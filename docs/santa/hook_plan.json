@@ -1,0 +1,22 @@
+{
+  "frame0_subject": "Santa Claus, close and bright (red coat, white beard, warm firelight), mid-turn toward the viewer; at 1.0 s on 'real' his red coat and cap become a 4th-century bishop's red robe and white omophorion, the cap vanishes to a bare head — the same face",
+  "line1_subject": "Santa Claus (a real man)",
+  "subject_match": true,
+  "familiar_shown": true,
+  "familiar_named": "Santa",
+  "cut1_keeps_subject": true,
+  "hook_kind": "concrete",
+  "first_instalment": "His bones are in a church",
+  "key_word": "real",
+  "answer": "The Dutch called him Sinterklaas",
+  "promise": "Santa was a real man — proved by his tomb in Bari (2.5 s) and his face rebuilt from his skull (5 s); then who he was and how he became Santa",
+  "paid": "Now the whole world does",
+  "sound_frame0": "Marcus's first word + a soft fire crackle and sleigh-bell shimmer (no hit, Christian channel)",
+  "event_by_1_3s": "the red coat turns into the bishop's robe on 'real' (1.0 s) — a costume transformation in one sweep of light",
+  "alive_second1": "slow push-in from frame 0, firelight flicker, beard and robe follow-through",
+  "text_by_0_5s": "SANTA WAS REAL? headline from frame 0 (HookHeadline); word captions after the cut",
+  "cut1_at": 2.3,
+  "beats_2_7s": 3,
+  "lit_subject": "warm firelight key on the face, dark red room; luma ~85, range ~160",
+  "_note": "2026-12-16 Christmas video (replaces 'Stolen from pagans?'). First cut = the same man, in stone: his tomb in the Bari crypt with BARI · SINCE 1087; then the skull turning into his face (FACE REBUILT FROM HIS SKULL)."
+}

@@ -22,6 +22,7 @@ ap.add_argument('script')
 ap.add_argument('--wpm', type=float, default=None)
 ap.add_argument('--stickman', action='store_true')
 ap.add_argument('--jobs', action='store_true', help='Jobs channel: also count work/trade picture words (tools, loads, places of work)')
+ap.add_argument('--christian', action='store_true', help='Christian channel (2026-12-16): also count Bible-world / church / story picture words (bishop, manger, sleigh, robe…)')
 ap.add_argument('--answer', default=None, help='a phrase that answers the hook (checked to land after ~8 s)')
 ap.add_argument('--json', default=None)
 a = ap.parse_args()
@@ -72,6 +73,16 @@ weighed weighs lift lifted haul hauled drag dragged climb climbed climbs ice saw
 pipes lever bucket buckets match matches needle thread blade crane hook hooks net nets boat boats engine whistle clock'''.split())
 if a.jobs:
     CONCRETE |= JOBS_CONCRETE
+# Christian channel (opt-in --christian, 2026-12-16): people, places and things of Bible / church history a viewer can SEE —
+# the base list missed "bishop", "manger", "sleigh", "innkeeper" and scored real picture lines as "no picture"
+CHRISTIAN_CONCRETE = set('''bishop bishops priest priests monk monks saint saints apostle apostles disciple disciples prophet
+prophets shepherd shepherds angel angels king kings queen soldier soldiers crowd crowds tomb tombs cross crosses manger mangers
+stable innkeeper inn scroll scrolls codex altar icon icons candle candles incense temple synagogue cave caves sleigh toys toy
+stocking stockings chimney gift gifts beard bones skull crypt coffin daughters sons father mother baby child children widow
+sell sold buy bought pay paid purse bag bags dowry wedding weddings bride donkey camel camels sheep lamb lambs star stars
+desert river mountain hill hills well boat net nets bread wine fish loaves jar jars lamp lamps sword spear chains prison'''.split())
+if a.christian:
+    CONCRETE |= CHRISTIAN_CONCRETE
 ABSTRACT = set('''concept concepts theology theological doctrine doctrines significance significant importance important
 meaning meaningful truth truths reality aspect aspects essentially basically fundamental fundamentally relationship
 understanding perspective context framework notion idea ideas principle principles nature essence ultimately various

@@ -1,3 +1,5 @@
+> **PARKED (owner 2026-12-16):** too insider for the growth phase ("nobody is going to understand this") — keep for later.
+
 # "The Christmas story has no innkeeper" — script + shot table (2026-12-16)
 
 Replaces "Was Christmas Stolen From Pagans?" (did poorly). Christian channel. ~45 s (116 words at 157 wpm; Marcus, Eleven v4).

@@ -73,6 +73,8 @@ import {UnforgivableVideo, unforgivableDuration} from './unforgivable/Unforgivab
 import {HellVideo, hellDuration} from './hell/HellVideo';
 import {WmVideo, wmDuration} from './wisemen/WmVideo';
 import {XmVideo, xmDuration} from './christmas/XmVideo';
+import {SantaVideo, santaDuration} from './santa/SantaVideo';
+import {SantaThumb} from './santa/SantaThumb';
 import {ProVfxTest, PRO_VFX_SECTION, PRO_VFX_SECTIONS} from './fx/pro/ProVfxTest';
 import {ProLookCompare, proCompareDuration} from './engine/ProLookCompare';
 import {XmThumb} from './christmas/XmScenes';
@@ -226,6 +228,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="WmVideo" component={WmVideo} durationInFrames={wmDuration} fps={FPS} width={W} height={H} />
     <Composition id="ProVfxTest" component={ProVfxTest} durationInFrames={PRO_VFX_SECTION * PRO_VFX_SECTIONS} fps={FPS} width={W} height={H} />
     <Composition id="XmVideo" component={XmVideo} durationInFrames={xmDuration} fps={FPS} width={W} height={H} />
+    <Composition id="SantaThumb" component={SantaThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
+    <Composition id="SantaVideo" component={SantaVideo} durationInFrames={santaDuration} fps={FPS} width={W} height={H} />
     <Composition id="ProLookCompare" component={ProLookCompare} durationInFrames={proCompareDuration} fps={FPS} width={W} height={H} defaultProps={{mode: 'split' as const, video: 'xm' as const}} />
     <Composition id="XmThumb" component={XmThumb} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'a'}} />
     <Composition id="XmThumb2" component={XmThumb2} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'd'}} />

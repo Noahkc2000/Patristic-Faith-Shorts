@@ -101,3 +101,7 @@ Angle: everyone knows Joseph from Christmas; nobody notices he never speaks. Las
 (echoes "Jesus" in line 1). Chain: never speaks → BUT his bride is pregnant → THEREFORE he plans to leave → BUT an angel says
 take her → he gets up → BUT Herod → he gets up → Herod dies → he gets up → re-hook: Matthew's same word three times → even at
 twelve, Mary speaks → answer: he doesn't say, he gets up → second turn: one word → payoff: Jesus. Full table: `docs/joseph/script.md`.
+
+
+## Christian scripts: `--christian` (2026-12-16)
+Pass `--christian` to `tools/qa_script.py` for every Christian-channel script: it adds the channel's concrete nouns (bishop, manger, innkeeper, sleigh, daughters, sell…) to the picture-word list, so a story line with a clear picture is not flagged as abstract. Default scoring (Jobs, Linchpin) is unchanged. Santa: 72 without, 92 with.

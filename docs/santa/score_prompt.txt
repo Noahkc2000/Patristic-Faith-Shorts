@@ -1,0 +1,9 @@
+Original underscore for a {length}-second narrated short: Santa Claus was a real man — Nicholas, a 4th-century bishop in a seaside town in Lycia (now Turkey), who secretly threw gold through a poor family's window on three nights. Small intimate Eastern-Mediterranean night ensemble ONLY: kanun (plucked zither), a soft ney flute, a solo violin, a warm low string section, a frame drum played very softly with fingers, a tiny bell tree used ONCE. Key: D minor (Dorian colour) turning warm. NO piano, NO choir, NO sleigh bells, NO jingle bells, NO Christmas carol quotes, NO synth pads, NO epic drums, NO risers, NO trailer hits, no vocals. It sits quietly under a narrator: secret, nocturnal, warm, a little mysterious like a story told by lamplight; never silly, never bombastic.
+0-2.5 s: a single soft kanun shimmer, the narrator speaks almost alone.
+2.5-13 s: a curious, slow plucked kanun figure (about 84 bpm) with a low string drone — discovering an old tomb and a face rebuilt from a skull.
+13-22 s: the ney flute enters with a plaintive, searching melody over the drone: a poor house at night, worry.
+22-31 s: a quiet secret pulse — soft finger frame drum, kanun repeating a three-note motif (one night, the next night, the third night), each time a little fuller.
+31-35 s: the pulse stops on a held breath; solo violin, tender, a hushed moment (he is caught, he begs: tell no one).
+35-40 s: warm low strings swell gently under the violin — reverent, a little light (give in secret).
+40-46 s: lighter and brighter, the kanun motif returns with the tiny bell tree once (Sinterklaas, Santa Claus), gently moving forward.
+46-{length} s: ney and violin, glowing and quiet, UNRESOLVED: no final cadence, no slowing, no fade — stops mid-phrase on a suspended chord in the same texture as the opening so it loops seamlessly.
