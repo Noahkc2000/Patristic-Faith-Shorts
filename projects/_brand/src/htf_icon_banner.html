@@ -1,0 +1,69 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:2560px;height:1440px;overflow:hidden}
+#c{position:relative;width:2560px;height:1440px;overflow:hidden}
+.i{position:absolute;font-family:'Noto Color Emoji';line-height:1;transform-origin:center}
+.st{filter:drop-shadow(0 0 0 #fff) drop-shadow(5px 0 0 #fff) drop-shadow(-5px 0 0 #fff) drop-shadow(0 5px 0 #fff) drop-shadow(0 -5px 0 #fff) drop-shadow(2px 0 0 #1a1820) drop-shadow(-2px 0 0 #1a1820) drop-shadow(0 2px 0 #1a1820) drop-shadow(0 -2px 0 #1a1820) drop-shadow(0 9px 6px rgba(0,0,0,.35))}
+.flat{filter:drop-shadow(0 6px 4px rgba(0,0,0,.18))}
+</style></head><body><div id="c"></div><script>
+const V=new URLSearchParams(location.search).get('v')||'a';
+// the channel's things: photo icons first, then the series
+const CORE=['🔍','❓','⚙️','💀','⛺','🌋','🕵️','⚛️','📁','📊','🚢','🤿','🚀','🩻','🧬','🧠','🫀','🔬','💊','⚡','🌊','🧊','⚓','🛰️','🔥','🌪️','🦈','🐙','🦇','🏛️','⏱️','🏭','🔩','🧑‍🚀','✈️','🚂','🌉','⛑️','🗺️','🔊','📱','🔋','🧯','🏠','🦎','🐝','🦴','🧪','🔭','🌡️','⏳','📰','🏆','🫁','👁️','🛢️','⚠️','🧲','🌀','🦑'];
+let s=7;const r=()=>{s=(s*16807)%2147483647;return (s-1)/2147483646};
+const c=document.getElementById('c');
+function bg(){
+ if(V==='a'){ // blue sunburst + big thought cloud (like the photo)
+  let rays='';for(let k=0;k<36;k++){const a0=k*10*Math.PI/180,a1=(k*10+5)*Math.PI/180;
+   rays+=`<polygon points="1280,720 ${1280+4000*Math.cos(a0)},${720+4000*Math.sin(a0)} ${1280+4000*Math.cos(a1)},${720+4000*Math.sin(a1)}" fill="#2f6fe0" opacity=".55"/>`}
+  // cloud = union of circles along the edges of a big rounded box
+  let cl='';const bx=[150,170,2410,1290];
+  for(let x=bx[0];x<=bx[2];x+=150){cl+=`<circle cx="${x}" cy="${bx[1]+ (x/150%2?10:-20)}" r="${120+ (x%300?20:0)}"/>`;cl+=`<circle cx="${x+40}" cy="${bx[3]+(x/150%2?-15:15)}" r="${125+(x%300?0:25)}"/>`}
+  for(let y=bx[1];y<=bx[3];y+=140){cl+=`<circle cx="${bx[0]+(y%280?10:-15)}" cy="${y}" r="${125}"/>`;cl+=`<circle cx="${bx[2]+(y%280?-10:15)}" cy="${y}" r="125"/>`}
+  c.innerHTML=`<svg width="2560" height="1440" style="position:absolute;inset:0"><defs><radialGradient id="g" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#1f5fd6"/><stop offset="1" stop-color="#0b2f8a"/></radialGradient></defs>
+  <rect width="2560" height="1440" fill="url(#g)"/>${rays}
+  <g fill="#15131a" transform="translate(0,0)"><rect x="${bx[0]}" y="${bx[1]}" width="${bx[2]-bx[0]}" height="${bx[3]-bx[1]}"/>${cl}</g>
+  <g fill="#f7f8fb" transform="translate(1280,730) scale(.991) translate(-1280,-730)"><rect x="${bx[0]}" y="${bx[1]}" width="${bx[2]-bx[0]}" height="${bx[3]-bx[1]}"/>${cl}</g>
+  </svg>`;
+  return {cls:'flat',box:[120,90,2440,1370]};
+ }
+ if(V==='b'){ // brand yellow, tossed sticker pile
+  c.innerHTML=`<svg width="2560" height="1440" style="position:absolute;inset:0"><defs><radialGradient id="g" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#ffc62e"/><stop offset="1" stop-color="#f0a50f"/></radialGradient>
+  <pattern id="d" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="4" fill="#d98e00" opacity=".35"/></pattern></defs>
+  <rect width="2560" height="1440" fill="url(#g)"/><rect width="2560" height="1440" fill="url(#d)"/></svg>`;
+  return {cls:'st',box:[-40,-40,2600,1480]};
+ }
+ // c: case-file board (The Fathom Files): navy blueprint grid + red string
+ c.innerHTML=`<svg width="2560" height="1440" style="position:absolute;inset:0"><defs><radialGradient id="g" cx="50%" cy="50%" r="75%"><stop offset="0" stop-color="#17325e"/><stop offset="1" stop-color="#0a1630"/></radialGradient>
+ <pattern id="p" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0V80" fill="none" stroke="#4d79c7" stroke-width="2" opacity=".35"/></pattern>
+ <pattern id="p2" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#4d79c7" stroke-width="1" opacity=".15"/></pattern></defs>
+ <rect width="2560" height="1440" fill="url(#g)"/><rect width="2560" height="1440" fill="url(#p2)"/><rect width="2560" height="1440" fill="url(#p)"/><g id="str"></g></svg>`;
+ return {cls:'st',box:[-40,-40,2600,1480],strings:true};
+}
+const cfg=bg();
+// jittered grid; bigger icons inside the all-devices area (x 507-2053, y 508-931)
+const SAFE=[507,508,2053,931];
+const pts=[];const [x0,y0,x1,y1]=cfg.box;
+const step=V==='a'?158:190;
+let row=0;for(let y=y0+step/2;y<y1;y+=step*0.87,row++)for(let x=x0+step/2+(row%2?step/2:0);x<x1;x+=step){
+  const J=V==='a'?.25:.45;const px=x+(r()-.5)*step*J, py=y+(r()-.5)*step*J*.9;
+  const inS=px>SAFE[0]+40&&px<SAFE[2]-40&&py>SAFE[1]+30&&py<SAFE[3]-30;
+  pts.push({x:px,y:py,inS});}
+// most recognisable things go in the safe area
+pts.sort((a,b)=>(b.inS-a.inS)||(Math.hypot(a.x-1280,a.y-720)-Math.hypot(b.x-1280,b.y-720)));
+const order={a:CORE,b:[...CORE.slice(10),...CORE.slice(0,10)],c:['📁','🔍','💀','🚢','🕵️','🩻','📰','🗺️','⚠️','🧬',...CORE]}[V];
+const used=[];
+let ptr=0;pts.forEach((p,k)=>{let e,tries=0;do{e=order[ptr++%order.length];tries++}while(tries<order.length&&used.some(q=>q.e===e&&Math.hypot(q.x-p.x,q.y-p.y)<560));p.e=e;
+  let size=p.inS?(V==='a'?116:130):(V==='a'?104:110); size*=0.9+r()*0.25;
+  const rot=(r()-.5)*(V==='a'?24:34);
+  const d=document.createElement('div');d.className='i '+cfg.cls;d.textContent=e;
+  d.style.cssText+=`left:${p.x-size/2}px;top:${p.y-size/2}px;font-size:${size}px;transform:rotate(${rot}deg)`;
+  c.appendChild(d);used.push(p);});
+if(cfg.strings){ // red string between pinned clues in the safe area
+  const sp=used.filter(p=>p.inS);let h='';
+  for(let k=0;k<sp.length;k++){const ns=sp.filter(q=>q!==sp[k]).sort((a,b)=>Math.hypot(a.x-sp[k].x,a.y-sp[k].y)-Math.hypot(b.x-sp[k].x,b.y-sp[k].y));const q=ns[k%2];
+    if(r()<.7)h+=`<line x1="${sp[k].x}" y1="${sp[k].y-70}" x2="${q.x}" y2="${q.y-70}" stroke="#e23b3b" stroke-width="5" opacity=".85"/>`;}
+  sp.forEach(p=>h+=`<circle cx="${p.x}" cy="${p.y-70}" r="11" fill="#e23b3b" stroke="#7a0f12" stroke-width="3"/>`);
+  document.getElementById('str').innerHTML=h;
+  // move pins above icons
+  const s2=document.querySelector('svg').cloneNode(false);s2.setAttribute('style','position:absolute;inset:0;pointer-events:none');s2.innerHTML=sp.map(p=>`<circle cx="${p.x}" cy="${p.y-72}" r="11" fill="#e23b3b" stroke="#7a0f12" stroke-width="3"/><circle cx="${p.x-3}" cy="${p.y-75}" r="3.5" fill="#ffb3b3"/>`).join('');c.appendChild(s2);
+}
+</script></body></html>
