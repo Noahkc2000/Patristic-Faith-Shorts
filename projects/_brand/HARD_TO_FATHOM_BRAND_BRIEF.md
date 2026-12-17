@@ -42,3 +42,19 @@ Made by Noah.
 ## History
 Until 2026-12-17 the channel was **Linchpin** (brief kept as `LINCHPIN_BRAND_BRIEF.md`, retired). The router, skills and
 `afa-sfx-private/linchpin/` folder still accept the old name.
+
+## Profile picture options (2026-12-17) — `pfp_options/htf_pfp_<name>.png`, source `src/htf_pfps.html?v=<name>`
+1. **line** — the sounding line with fathom marks + weight (the first version).
+2. **weight** — just the orange lead weight hanging from the top edge. Boldest shape; reads best at comment size.
+3. **sphere** — a cutaway ball showing its core. Kept for reference, NOT recommended: flat, it reads like a pie chart.
+4. **letterF** — an F whose lower arm drops a sounding weight.
+5. **sonar** — the weight with depth rings spreading out.
+6. **lens** — a magnifying glass over the weight ("look closer").
+
+## Simple thumbnails (owner 2026-12-17: "more simple thumbnails but the best you can think of")
+Tool: `python3 tools/htf_thumb.py SRC.png OUT.png --words "LINE 1|KEY" [--ring X,Y,R] [--zoom Z --focus X,Y]`.
+- ONE picture from the shot's own render, the one detail that matters big and bright.
+- AT MOST 2 short lines (ideally 2–3 words in all). Line 1 white, the key word in signal orange `#FF6A13` (the brand
+  colour, so every thumbnail on the channel page matches the logo). Words remove the obvious answer ("NOTHING / HIT IT.").
+- Optional: ONE orange ring on the detail, or no words at all when the picture is the question.
+- Nothing else: no arrows, emojis, stickers, borders, faces pulling shocked expressions, or third lines.

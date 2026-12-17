@@ -1,0 +1,39 @@
+<html><head><script src="htf_mark.js"></script><style>body{margin:0;width:800px;height:800px}</style></head><body>
+<svg id="s" width="800" height="800" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+const O='#FF6A13', OH='#FFB27A', OD='#C94E08', W='#F2F0EB', BG0='#1D3442', BG1='#0A141B';
+const bg=`<defs><radialGradient id="bg" cx="50%" cy="32%" r="75%"><stop offset="0" stop-color="${BG0}"/><stop offset="0.6" stop-color="#11222D"/><stop offset="1" stop-color="${BG1}"/></radialGradient>
+<linearGradient id="sph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C3C9"/></linearGradient>
+<radialGradient id="core" cx="45%" cy="45%" r="60%"><stop offset="0" stop-color="#FFC27A"/><stop offset="0.5" stop-color="${O}"/><stop offset="1" stop-color="${OD}"/></radialGradient></defs>
+<rect width="800" height="800" fill="url(#bg)"/>`;
+const V={
+ // 1 sounding line (current)
+ line: ()=>`<g transform="translate(400,400)">${fathomMark(520,W,O,OH)}</g>`,
+ // 2 just the weight, hanging from the top edge: bold and simple
+ weight: ()=>`<line x1="400" y1="0" x2="400" y2="300" stroke="${W}" stroke-width="22" stroke-linecap="round"/>
+   <circle cx="400" cy="318" r="26" fill="none" stroke="${O}" stroke-width="20"/>
+   <path d="M352 352 L448 352 L520 590 Q528 622 496 622 L304 622 Q272 622 280 590 Z" fill="${O}"/>
+   <path d="M430 372 L492 584" stroke="${OH}" stroke-width="16" stroke-linecap="round" opacity="0.75"/>`,
+ // 3 cutaway sphere: a ball with a wedge cut out, glowing core inside = "see inside"
+ sphere: ()=>{const r=250,cx=400,cy=400,q=(rr,f)=>`<path d="M${cx} ${cy} L${cx} ${cy-rr} A${rr} ${rr} 0 0 1 ${cx+rr} ${cy} Z" fill="${f}"/>`;
+   return `<path d="M${cx} ${cy} L${cx+r} ${cy} A${r} ${r} 0 1 1 ${cx} ${cy-r} Z" fill="url(#sph)"/>`
+     + q(r,'#8E9AA2') + q(r*0.86,'#5C6A73') + q(r*0.55,'url(#core)')
+     + `<path d="M${cx} ${cy-r} L${cx} ${cy} L${cx+r} ${cy}" fill="none" stroke="#0A141B" stroke-opacity="0.35" stroke-width="6"/>`;},
+ // 4 the letter F whose lower arm is a sounding line with the weight
+ letterF: ()=>`<path d="M250 170 H560 V250 H335 V360 H500 V440 H335 V640 H250 Z" fill="${W}"/>
+   <line x1="470" y1="440" x2="470" y2="520" stroke="${W}" stroke-width="16" stroke-linecap="round"/>
+   <path d="M444 524 L496 524 L540 640 Q544 656 528 656 L412 656 Q396 656 400 640 Z" fill="${O}"/>`,
+ // 5 sonar: depth rings spreading out from the weight
+ sonar: ()=>{let s='';for(let i=1;i<=4;i++)s+=`<circle cx="400" cy="470" r="${70+i*70}" fill="none" stroke="#9FC3D6" stroke-opacity="${0.55-i*0.11}" stroke-width="10"/>`;
+   return s+`<line x1="400" y1="90" x2="400" y2="380" stroke="${W}" stroke-width="16" stroke-linecap="round"/>
+   <path d="M368 392 L432 392 L478 540 Q484 562 462 562 L338 562 Q316 562 322 540 Z" fill="${O}"/>`;},
+ // 6 magnifier: a lens over the line showing the weight bigger = "look closer"
+ lens: ()=>`<line x1="400" y1="60" x2="400" y2="740" stroke="${W}" stroke-opacity="0.35" stroke-width="12"/>
+   <circle cx="400" cy="380" r="190" fill="#0C1820" stroke="${W}" stroke-width="30"/>
+   <line x1="400" y1="200" x2="400" y2="320" stroke="${W}" stroke-width="20" stroke-linecap="round"/>
+   <path d="M360 330 L440 330 L498 500 Q504 522 482 522 L318 522 Q296 522 302 500 Z" fill="${O}"/>
+   <line x1="532" y1="520" x2="640" y2="650" stroke="${W}" stroke-width="44" stroke-linecap="round"/>`,
+};
+const v=new URLSearchParams(location.search).get('v');
+document.getElementById('s').innerHTML=bg+V[v]();document.title='ready';
+</script></body></html>
