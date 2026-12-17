@@ -39,6 +39,8 @@ export type BodyActorProps = Omit<CharacterRigProps, 'pose' | 'lift' | 'shadow' 
   shadow?: boolean;
   /** QA: show the hip pivot, hand targets and the plan's state as text */
   debug?: boolean;
+  /** QA sheets: walk on the spot (ignore the plan's travel) */
+  inPlace?: boolean;
 };
 
 /** The current body state (for scenes that want to attach things: a held torch's flame, the other person's reaction). */
@@ -46,7 +48,7 @@ export function useBodyState(plan: Plan, t: number, ctx: Ctx = {}) {
   return bodyAt(t, plan, ctx);
 }
 
-export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder, seat = true, fabric = 1, propAt, shadow = true, debug, ...p}) => {
+export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder, seat = true, fabric = 1, propAt, shadow = true, debug, inPlace, ...p}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = p.t ?? frame / fps;
@@ -62,7 +64,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
   const dir0 = p.flip ? -1 : 1;                       // dx is measured along the ORIGINAL facing
   const lag = clothLag(t, plan, ctx, {fabric});
   // ---- where things are on screen ----
-  const rx = X + st.dx * s * dir0, ry = Y + st.dy * s;              // the root (between the feet), on the ground
+  const rx = X + (inPlace ? 0 : st.dx) * s * dir0, ry = Y + st.dy * s;              // the root (between the feet), on the ground
   const lift = st.lift * s;
   const look = p.look;
   const holy = !!p.holy;
@@ -104,7 +106,11 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
   const shW = 150 * s * (p.build ?? 1) * sh.scale * (st.legs === 'kneel' ? 1.15 : 1) * (1 + 0.2 * Math.abs(Math.sin((st.hinge * (1 - frontK) * Math.PI) / 180)));
 
   // the held/handed-over prop (world rig → screen)
-  const propPt = st.prop ? ((): [number, number] => [X + st.prop![0] * s * dir0, Y + st.prop![1] * s])() : undefined;
+  // (body-relative rig units → screen: follows the root, the lift and the lean about the feet)
+  const propPt = st.prop ? ((): [number, number] => {
+    const a = (st.lean * dir * Math.PI) / 180, px = st.prop![0] * s * dir, py = st.prop![1] * s;
+    return [rx + px * Math.cos(a) - py * Math.sin(a), ry - lift + px * Math.sin(a) + py * Math.cos(a)];
+  })() : undefined;
 
   return (
     <g>
@@ -141,7 +147,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
             )}
             {st.legs === 'kneel' && k > 0.4 && (
               // the soles of the feet showing behind the knees
-              <g transform={`translate(${X} ${Y}) scale(${s * dir} ${s})`} opacity={clamp((k - 0.4) * 3)}>
+              <g transform={`translate(${X} ${Y}) scale(${s * dir} ${s})`} opacity={clamp((k - 0.4) * 3) * (1 - frontK)}>
                 {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 74} cy={-4} rx={28} ry={12} fill={look.feet ?? '#5a3a22'} stroke={INK} strokeWidth={5} transform={`rotate(${sd * 8} ${sd * 74} -4)`} />)}
               </g>
             )}
@@ -165,7 +171,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
           <circle cx={X} cy={hipY} r={7} fill="#f0f" />
           {st.hands && (['l', 'r'] as const).map((sd) => {
             const w = fromUpper(st.hands![sd] as P, st, frontK);
-            return <circle key={sd} cx={X + w[0] * s * dir0} cy={Y + w[1] * s} r={8} fill={sd === 'l' ? '#0cf' : '#fc0'} />;
+            return <circle key={sd} cx={rx + w[0] * s * dir} cy={ry - lift + w[1] * s} r={8} fill={sd === 'l' ? '#0cf' : '#fc0'} />;
           })}
           <text x={rx - 150} y={ry + 50}>{`hinge ${st.hinge.toFixed(0)} drop ${st.drop.toFixed(0)} ${st.legs}${walking ? ` walk k${st.walk!.k.toFixed(2)}` : ''}`}</text>
         </g>

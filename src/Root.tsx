@@ -87,6 +87,7 @@ import {MomentThumb} from './moment/MomentScenes';
 import {PolishTest} from './engine/PolishTest';
 import {CinematicTest} from './engine/CinematicTest';
 import {RigUpgradeTest} from './engine/RigUpgradeTest';
+import {MotionLibrarySheet, MotionLibraryTest, sheetPages} from './engine/MotionLibraryTest';
 import {FaceHairTest, ArmSideTest, EyeTurnTest} from './engine/FaceHairTest';
 import {MotionLabTest} from './engine/MotionLabTest';
 import {BioBodyTest, BioFaceTest} from './engine/BiomechanicsTest';
@@ -242,6 +243,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="EyeTurnTest" component={EyeTurnTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="FaceHairTest" component={FaceHairTest} durationInFrames={30} fps={FPS} width={W} height={H} defaultProps={{clean: false}} />
     <Composition id="RigUpgradeTest" component={RigUpgradeTest} durationInFrames={150} fps={FPS} width={W} height={H} />
+    <Composition id="MotionLibrarySheet" component={MotionLibrarySheet} durationInFrames={sheetPages()} fps={FPS} width={W} height={H} defaultProps={{holy: false}} />
+    <Composition id="MotionLibraryTest" component={MotionLibraryTest} durationInFrames={420} fps={FPS} width={W} height={H} />
     <Composition id="MotionLabTest" component={MotionLabTest} durationInFrames={150} fps={FPS} width={W} height={H} />
     <Composition id="BioBodyTest" component={BioBodyTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="BioFaceTest" component={BioFaceTest} durationInFrames={180} fps={FPS} width={W} height={H} />
