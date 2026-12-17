@@ -64,3 +64,19 @@ Crack the glass, and the pressure spikes to three hundred PSI. → low-angle clo
 `python3 tools/tighten_vo.py voice_raw.mp3 words_raw.json voice.mp3 words.json --max 0.30 --lead 0.05`, then
 `python3 tools/x3d_sync.py <video> --check` reports the measured wpm-ready word list; `tools/x3d_qa.py` measures wpm,
 first word and dead air on the final.
+
+## 9. Retention pass 2026-12-17 (Bolts rewrite; research: docs/research/3D_EXPLAINER_RESEARCH.md §R2)
+1. **Second line = the cause, made checkable** ("The cause? Bolts less than a millimetre too thin."). The hook shows the
+   result; line 2 names the tiny cause with a real number. The viewer now has a question with stakes: *how can THAT do THIS?*
+2. **The pivot word "You see," at ~35–45 %** opens the mechanism — a spoken signal that the explanation starts now, so
+   viewers who were about to swipe wait for it. One per video, never in the hook.
+3. **Hyper-literal 1:1 picture sync**: every noun and verb gets its own picture on the word (bolts → the ring of 90 bolts,
+   "by eye" → a bolt held up against a drawer, "pushes it out" → arrows growing on the glass). If a word has no picture,
+   cut the word.
+4. **Calm voice, loud picture**: the narration stays level and plain; the drama is in the picture and sound.
+5. **The survival / outcome is held back to the last 15 %** — never answered early by a picture either (no "he's fine"
+   shot before the line).
+6. **Every comparison is checked like a number** (a fingernail is ~0.5 mm thick — "thinner than a fingernail" was wrong for
+   a 0.66 mm difference). Use the real unit when unsure.
+7. **One rotating gauge per video** for the Pressure Cooker architecture (altimeter, PSI, temperature): on screen from the
+   first explanation beat, moving on each beat, peaking at the failure, falling back at the outcome.

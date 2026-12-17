@@ -191,6 +191,8 @@ PRESETS = {
     "preview":  dict(pct=100, samples=48, thresh=0.03, bounces=6, engine="CYCLES"),
     "final":    dict(pct=100, samples=128, thresh=0.02, bounces=8, engine="CYCLES"),
     "still":    dict(pct=100, samples=256, thresh=0.01, bounces=10, engine="CYCLES"),
+    # opt-in (2026-12-17, Bolts): full size, fewer samples + denoiser — for clean stylised scenes on the 4 GB GPU
+    "fast":     dict(pct=100, samples=28, thresh=0.05, bounces=4, engine="CYCLES"),
     "eevee_final": dict(pct=100, samples=64, thresh=0.0, bounces=0, engine="BLENDER_EEVEE"),
 }
 
