@@ -103,7 +103,69 @@ export const NativitySet: React.FC<{x: number; y: number; s?: number; glow?: num
 );
 
 /** the living room: night window with snow, warm walls, a fireplace with stockings, a rug, a sofa, a side table */
-export const LivingRoom: React.FC<{t: number; fire?: number}> = ({t, fire = 1}) => {
+/** opt-in window view (owner 2026-12-17, santa 0:01: "keep it snowing the same and nighttime, just a bit more detailed or
+ *  clear on what is outside"): a snowy village at night — sky with moon glow, far snowy hills, a church tower, roofs heavy
+ *  with snow, lit windows, chimney smoke, a snow-laden fir by the street, a lamp-lit snowy street. Drawn inside the glass only. */
+const VillageView: React.FC<{t: number}> = ({t}) => {
+  const X0 = 620, Y0 = 500, W = 370, H = 460;
+  const house = (x: number, y: number, w: number, h: number, wall: string, i: number) => (
+    <g key={i}>
+      <rect x={x} y={y - h} width={w} height={h} fill={wall} stroke="#0C0E1C" strokeWidth={2.5} />
+      <path d={`M ${x - 8} ${y - h + 2} L ${x + w / 2} ${y - h - w * 0.42} L ${x + w + 8} ${y - h + 2} Z`} fill="#2A2436" stroke="#0C0E1C" strokeWidth={2.5} />
+      <path d={`M ${x - 10} ${y - h + 4} L ${x + w / 2} ${y - h - w * 0.42 - 4} L ${x + w + 10} ${y - h + 4} Q ${x + w * 0.75} ${y - h - w * 0.14} ${x + w / 2} ${y - h - w * 0.3} Q ${x + w * 0.25} ${y - h - w * 0.12} ${x - 10} ${y - h + 4} Z`} fill="#EEF2FA" />
+      {[0.22, 0.6].map((f, k) => (
+        <g key={k}>
+          <rect x={x + w * f} y={y - h * 0.68} width={w * 0.2} height={h * 0.3} fill="#FFC870" opacity={(i + k) % 3 === 0 ? 0.35 : 0.95} />
+          <path d={`M ${x + w * (f + 0.1)} ${y - h * 0.68} L ${x + w * (f + 0.1)} ${y - h * 0.38} M ${x + w * f} ${y - h * 0.53} L ${x + w * (f + 0.2)} ${y - h * 0.53}`} stroke="#5A3A20" strokeWidth={1.5} />
+        </g>
+      ))}
+      <rect x={x + w * 0.72} y={y - h - w * 0.34} width={w * 0.1} height={w * 0.22} fill="#3A3040" stroke="#0C0E1C" strokeWidth={2} />
+      <rect x={x + w * 0.7} y={y - h - w * 0.36} width={w * 0.14} height={w * 0.04} fill="#EEF2FA" />
+      {[0, 1, 2].map((k) => {
+        const u = ((t * 0.25 + k / 3 + i * 0.17) % 1);
+        return <circle key={k} cx={x + w * 0.77 + u * 26 + Math.sin(u * 6 + i) * 4} cy={y - h - w * 0.36 - u * 70} r={4 + u * 9} fill="#AAB2C8" opacity={0.35 * (1 - u)} />;
+      })}
+    </g>
+  );
+  return (
+    <g>
+      <defs>
+        <clipPath id="xmGlass"><rect x={X0} y={Y0} width={W} height={H} /></clipPath>
+        <linearGradient id="xmNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0E1634" /><stop offset="0.6" stopColor="#24305C" /><stop offset="1" stopColor="#3A4474" /></linearGradient>
+      </defs>
+      <g clipPath="url(#xmGlass)">
+        <rect x={X0} y={Y0} width={W} height={H} fill="url(#xmNight)" />
+        {Array.from({length: 18}).map((_, i) => <circle key={i} cx={X0 + rnd(i + 200) * W} cy={Y0 + 90 + rnd(i + 230) * 150} r={1.2 + rnd(i + 260) * 1.6} fill="#FFFFFF" opacity={0.5 + 0.4 * Math.sin(t * 1.5 + i)} />)}
+        <circle cx={950} cy={628} r={70} fill="#F4F0DC" opacity={0.14} /><circle cx={950} cy={628} r={24} fill="#F6F2E0" />
+        {/* far snowy hills, the church tower with its lit window and cross */}
+        <path d={`M ${X0} 760 Q 700 700 790 730 Q 880 690 ${X0 + W} 720 L ${X0 + W} 800 L ${X0} 800 Z`} fill="#8A96B8" />
+        <g transform="translate(860 36)">
+          <rect x={-22} y={640} width={44} height={130} fill="#4A4660" stroke="#0C0E1C" strokeWidth={2.5} />
+          <path d="M -30 642 L 0 588 L 30 642 Z" fill="#EEF2FA" stroke="#0C0E1C" strokeWidth={2.5} />
+          <path d="M 0 588 L 0 560 M -9 570 L 9 570" stroke="#D8C890" strokeWidth={4} />
+          <path d="M -8 700 L -8 680 Q 0 670 8 680 L 8 700 Z" fill="#FFC870" />
+        </g>
+        {/* the village rows: back (small, bluer) then front */}
+        {[[640, 800, 60, 46, '#5A5672'], [700, 806, 70, 54, '#625C78'], [770, 800, 54, 44, '#58546E'], [900, 806, 72, 50, '#605A74']].map(([x, y, w, h, c], i) => house(x as number, y as number, w as number, h as number, c as string, i))}
+        <path d={`M ${X0} 800 L ${X0 + W} 800 L ${X0 + W} 830 L ${X0} 830 Z`} fill="#D8E0F0" />
+        {[[630, 880, 96, 74, '#7A5A4A'], [748, 872, 80, 66, '#6A6A7E'], [880, 884, 104, 80, '#7A6656']].map(([x, y, w, h, c], i) => house(x as number, y as number, w as number, h as number, c as string, i + 4))}
+        {/* the snowy street, warm light pooling under a lamp, a snow-laden fir */}
+        <path d={`M ${X0} 880 Q 800 860 ${X0 + W} 884 L ${X0 + W} ${Y0 + H} L ${X0} ${Y0 + H} Z`} fill="#EEF2FA" />
+        <ellipse cx={850} cy={915} rx={70} ry={16} fill="#FFD890" opacity={0.45} />
+        <line x1={850} y1={910} x2={850} y2={850} stroke="#20202A" strokeWidth={4} /><circle cx={850} cy={846} r={8} fill="#FFD27A" /><circle cx={850} cy={846} r={22} fill="#FFD27A" opacity={0.25} />
+        <g transform="translate(700 950)">
+          {[0, 1, 2, 3].map((k) => (
+            <g key={k}>
+              <path d={`M ${-46 + k * 9} ${-k * 30} L 0 ${-48 - k * 30} L ${46 - k * 9} ${-k * 30} Z`} fill="#1E3A2E" stroke="#0C0E1C" strokeWidth={2} />
+              <path d={`M ${-40 + k * 9} ${-4 - k * 30} Q 0 ${-24 - k * 30} ${40 - k * 9} ${-4 - k * 30} Q 0 ${-14 - k * 30} ${-40 + k * 9} ${-4 - k * 30} Z`} fill="#EEF2FA" />
+            </g>
+          ))}
+        </g>
+      </g>
+    </g>
+  );
+};
+export const LivingRoom: React.FC<{t: number; fire?: number; view?: 'simple' | 'village'}> = ({t, fire = 1, view = 'simple'}) => {
   const snow = Array.from({length: 40}).map((_, i) => ({x: 640 + rnd(i) * 330, y: ((rnd(i + 50) * 420 + t * (30 + rnd(i + 9) * 30)) % 420) + 520, r: 2 + rnd(i + 3) * 4}));
   return (
     <g>
@@ -114,9 +176,14 @@ export const LivingRoom: React.FC<{t: number; fire?: number}> = ({t, fire = 1}) 
       <rect x={-400} y={440} width={1880} height={16} fill="#4A2A20" />
       {/* the window: night, falling snow, the neighbours' lit windows */}
       <g>
-        <rect x={620} y={500} width={370} height={460} fill="#16203E" stroke="#E8DCC8" strokeWidth={22} />
-        <path d="M 620 860 Q 760 820 990 870 L 990 960 L 620 960 Z" fill="#E8EEF6" />
-        {[[660, 800, 70, 60], [880, 780, 80, 80]].map(([hx, hy, w, h], i) => <g key={i}><rect x={hx} y={hy} width={w} height={h} fill="#2A2A40" /><rect x={hx + w * 0.3} y={hy + h * 0.3} width={w * 0.35} height={h * 0.35} fill="#FFC870" /></g>)}
+        {view === 'village' ? <VillageView t={t} /> : (
+          <g>
+            <rect x={620} y={500} width={370} height={460} fill="#16203E" />
+            <path d="M 620 860 Q 760 820 990 870 L 990 960 L 620 960 Z" fill="#E8EEF6" />
+            {[[660, 800, 70, 60], [880, 780, 80, 80]].map(([hx, hy, w, h], i) => <g key={i}><rect x={hx} y={hy} width={w} height={h} fill="#2A2A40" /><rect x={hx + w * 0.3} y={hy + h * 0.3} width={w * 0.35} height={h * 0.35} fill="#FFC870" /></g>)}
+          </g>
+        )}
+        <rect x={620} y={500} width={370} height={460} fill="none" stroke="#E8DCC8" strokeWidth={22} />
         {snow.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r={p.r} fill="#FFFFFF" opacity={0.85} />)}
         <path d="M 805 500 L 805 960 M 620 730 L 990 730" stroke="#E8DCC8" strokeWidth={12} />
         <rect x={600} y={955} width={410} height={26} fill="#D8C8B0" stroke={INK} strokeWidth={4} />
