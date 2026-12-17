@@ -177,7 +177,7 @@ export function bez(a: P, ctrl: P, b: P, u: number): P {
 }
 /** a hand coming up IN FRONT of the chest to the face/chest (weeping, hand to the mouth, to the heart): the path stays ≥ 97 u from
  *  its own shoulder (the elbow-bend limit) by bowing toward the middle of the chest. body: -1 left hand, 1 right hand */
-export const viaChest = (a: P, b: P, u: number, body: 1 | -1): P => bez(a, [-body * 40, -315], b, u);
+export const viaChest = (a: P, b: P, u: number, body: 1 | -1): P => bez(a, [0, -300], b, u);   // both hands pass the chest centre at different moments — they never cross into an X (owner rule)
 /** small seeded value noise (deterministic; for crowds and tremors) */
 export function hash(n: number) { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
 export function vnoise(x: number, seed = 0) {
@@ -537,7 +537,7 @@ def('joyJump', 0.9, 'a jump for joy (never holy): crouch 6 f (anticipation) → 
   const stretch = inAir ? Math.max(0, 1 - ta / (air * 0.35)) * 0.06 : 0;
   const arms = smoother(clamp(sec / f(20))) * (1 - smoother(clamp((sec - tUp - air - f(8)) / f(16))));   // up with the take-off, down after the landing
   return {...from, drop: 26 * crouch + 18 * Math.max(0, landSq), lift: y, sy: 1 - 0.05 * crouch + stretch - 0.08 * Math.max(0, landSq), sx: 1 + 0.03 * crouch - stretch * 0.5 + 0.05 * Math.max(0, landSq),
-    hinge: 10 * crouch, hands: {l: arcOut(REST.l, [-140, -575], arms, 0.15, -1), r: arcOut(REST.r, [140, -575], arms, 0.15, 1)}, handShape: {l: 'open', r: 'open'}, palmOut: {l: true, r: true}, pitch: -0.3 * arms, hem: 6 * arms};
+    hinge: 10 * crouch, hands: {l: arcOut(REST.l, [-175, -560], arms, 0.15, -1), r: arcOut(REST.r, [175, -560], arms, 0.15, 1)}, handShape: {l: 'open', r: 'open'}, palmOut: {l: true, r: true}, pitch: -0.3 * arms, hem: 6 * arms};
 }, 'raiseArms');
 def('fearRecoil', 0.8, 'startle/fear: 2 f reflex delay → the body snaps BACK (step back 40 u, lean back 7°), hands come up palms-out between self and the threat, shoulders hunch', (sec, dur, from0, s, c) => {
   const from = settleWalk(from0, sec);
@@ -590,15 +590,15 @@ def('beckon', 1.4, '"come": palm up, hand at chest height, fingers curl in twice
   return {...st, handShape: {...st.handShape, r: sec > f(14) && curl > 0.5 ? 'cup' : st.handShape?.r}, tilt: from.tilt + 4 * ease.inOut(clamp(sec / f(12))), hands: st.hands && {l: st.hands.l, r: [st.hands.r[0] - 10 * curl, st.hands.r[1] - 6 * curl]}};
 });
 def('teach', 2.0, 'teaching: one open palm-up hand out at chest height, small beats on the stressed words (≈ 1.2 Hz), the other hand relaxed', gesture({r: [170, -322]}, {r: 'palmUp'}, {beat: 1.2}));
-def('bless', 1.6, 'blessing (icon gesture, the figure\'s RIGHT hand — screen-left on a front view): the hand rises on an arc beside the shoulder, fingers in the blessing shape, held', gesture({l: [-152, -482]}, {l: 'bless'}, {pitch: 0}));
+def('bless', 1.6, 'blessing (icon gesture, the figure\'s RIGHT hand — screen-left on a front view): the hand rises on an arc beside the shoulder, fingers in the blessing shape, held', gesture({l: [-165, -470]}, {l: 'bless'}, {pitch: 0}));
 def('raiseArms', 1.4, 'worship with both arms raised: a small dip (4 f) → chest lifts, arms rise on outward arcs to a high V, palms forward, head and eyes up', (sec, dur, from, s, c) => {
-  const st = gesture({l: [-140, -575], r: [140, -575]}, {l: 'open', r: 'open'}, {palm: {l: true, r: true}, pitch: -0.4})(sec, dur, from, s, c);
+  const st = gesture({l: [-175, -560], r: [175, -560]}, {l: 'open', r: 'open'}, {palm: {l: true, r: true}, pitch: -0.4})(sec, dur, from, s, c);
   const dip = Math.sin(Math.PI * clamp(sec / f(8))) * 6;
   return {...st, drop: from.drop + dip, lookY: lerp(from.lookY, -0.7, ease.inOut(clamp(sec / f(10)))), lean: from.lean - 1.5 * ease.inOut(clamp(sec / f(16)))};
 });
 def('orans', 1.4, 'orans (early-Christian prayer): elbows bent, hands at shoulder height out to the sides, palms forward/up', gesture({l: [-205, -505], r: [205, -505]}, {l: 'open', r: 'open'}, {palm: {l: true, r: true}, pitch: -0.15}));
 def('reachUp', 1.2, 'reach up toward something above (a light, a hand from heaven): one arm extends on an arc, the body rises onto the toes a little', (sec, dur, from, s, c) => {
-  const st = gesture({r: [130, -575]}, {r: 'open'}, {pitch: -0.45})(sec, dur, from, s, c);
+  const st = gesture({r: [165, -565]}, {r: 'open'}, {pitch: -0.45})(sec, dur, from, s, c);
   return {...st, lift: 6 * ease.inOut(lagU(sec, dur, 4)), lookY: -0.7 * ease.inOut(clamp(sec / f(8)))};
 });
 def('handToHeart', 1.2, 'hand to the heart (sincerity, "me", contrition): the facing-side hand comes in flat to the chest, head bows a touch', (sec, dur, from, s, c) => {
@@ -738,7 +738,7 @@ def('haulNet', 3, 'haul a fishing net / rope hand over hand: lean back 8°, the 
   return {drop: 24, lean: -6 - 3 * p, hands: {l: lerpP([90, -370], [-30, -280], a), r: lerpP([70, -290], [200, -360], a)}, handShape: {l: 'grip', r: 'grip'}};
 }, 0.7));
 def('dig', 3, 'dig with a mattock/hoe: raise over the shoulder (slow, 60 %) → strike down with the body (fast, 40 %, the hinge drives it) — ≈ 0.6 strokes/s; pair with tool-handling for the tool', cycle(0.4, (ph, p) => ({
-  drop: 22, hinge: lerp(4, 34, p), hands: {l: arcOut([40, -520], [70, -300], p, 0.1, -1), r: arcOut([130, -560], [190, -320], p, 0.1, 1)}, handShape: {l: 'grip', r: 'grip'}}), 0.6));
+  drop: 22, hinge: lerp(4, 34, p), hands: {l: arcOut([90, -430], [70, -300], p, 0.1, -1), r: arcOut([190, -470], [190, -320], p, 0.1, 1)}   /* raised to the facing shoulder, never in front of the face */, handShape: {l: 'grip', r: 'grip'}}), 0.6));
 def('sweep', 3, 'sweep with a broom: both hands on the handle low on one side, short strokes across the body (≈ 1 Hz), hips follow', cycle(0.5, (ph, p) => ({
   hinge: 14, lean: lerp(-2, 2, p), hands: {l: lerpP([-10, -320], [60, -300], p), r: lerpP([40, -260], [150, -250], p)}, handShape: {l: 'grip', r: 'grip'}}), 1.0));
 def('knead', 3, 'knead dough / work at a table: lean over 16°, both palms push forward and down (power 40 %), fold back (≈ 0.8 Hz)', cycle(0.4, (ph, p) => ({

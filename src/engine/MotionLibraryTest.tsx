@@ -85,7 +85,7 @@ export const MotionLibraryTest: React.FC = () => {
   // an elder: sits on the stone, teaches, stands with effort
   const elder: Plan = [{at: 0.4, do: 'sitDown'}, {at: 2.6, do: 'teach'}, {at: 5.2, do: 'handToHeart'}, {at: 7.2, do: 'standFromSit'}, {at: 9.4, do: 'walk', style: 'elder'}, {at: 11.0, do: 'stop'}];
   // Christ: walks (holy timing), stops, blesses, lays hands on the kneeling man's head
-  const christ: Plan = [{at: 0, do: 'walk'}, {at: 1.8, do: 'stop'}, {at: 2.6, do: 'bless'}, {at: 5.6, do: 'idle'}, {at: 8.6, do: 'layOnHands', target: [150, -330]}];
+  const christ: Plan = [{at: 0, do: 'walk'}, {at: 1.8, do: 'stop'}, {at: 2.6, do: 'bless'}, {at: 5.6, do: 'idle'}, {at: 8.6, do: 'teach'}];
   // a woman with a jar on her head walking across, then a fisherman hauling a net
   const woman: Plan = [{at: 0, do: 'carryHead'}, {at: 0.6, do: 'walk', style: 'stroll'}];
   const fisher: Plan = [{at: 0, do: 'haulNet'}];
@@ -98,7 +98,7 @@ export const MotionLibraryTest: React.FC = () => {
             propAt={([px, py]) => <g><ellipse cx={px} cy={py + 6} rx={34} ry={10} fill="#8A4A2A" stroke="#1B1611" strokeWidth={3} /><path d={`M ${px - 30} ${py + 4} Q ${px - 38} ${py - 40} ${px - 12} ${py - 58} L ${px + 12} ${py - 58} Q ${px + 38} ${py - 40} ${px + 30} ${py + 4} Z`} fill="#B8673E" stroke="#1B1611" strokeWidth={3} /></g>} />
           <BodyActor look={FISHERMAN} x={900} y={1180} scale={0.46} t={t} seed={12} plan={fisher} turn={-0.7} turnMode="threeQuarter" flip roundShoulders />
           <BodyActor look={SCRIBE} x={170} y={1420} scale={0.62} t={t} seed={21} plan={elder} elder turn={0.5} turnMode="threeQuarter" roundShoulders acting={[[-1, 'neutral'], [5.2, 'humility']]} />
-          <BodyActor look={CHRIST} holy x={850} y={1560} scale={0.7} t={t} seed={3} plan={christ.map((s) => (s.do === 'walk' ? s : s))} flip turn={-0.55} turnMode="threeQuarter" roundShoulders acting={[[-1, 'peaceful']]} />
+          <BodyActor look={CHRIST} holy x={850} y={1560} scale={0.7} t={t} seed={3} plan={christ.map((s) => (s.do === 'walk' ? s : s))} flip turn={-0.25} turnMode="threeQuarter" roundShoulders acting={[[-1, 'peaceful']]} />
           <BodyActor look={DEBTOR} x={240} y={1800} scale={0.74} t={t} seed={7} plan={pilgrim} turn={0.75} turnMode="threeQuarter" roundShoulders
             acting={[[-1, 'neutral'], [3.0, 'humility'], [9.6, 'joy']]} />
           <text x={30} y={60} fontFamily={MONO} fontWeight={800} fontSize={30} fill="#16110C">{`MotionLibraryTest  t=${t.toFixed(2)}s`}</text>

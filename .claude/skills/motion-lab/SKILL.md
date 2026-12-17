@@ -80,6 +80,12 @@ Calibrated on moment_v3_1: it found a real one-frame 17 px camera jump at 14.23 
 9. **Exaggerate reference 10–20 %**, keep its timing. Real life filmed and played back looks slightly weaker than it felt.
 10. **Secondary motion carries the weight story**: a censer that lags tells you the hand is moving; one that is glued tells you it is a sticker.
 
+11. **Whole-body actions come from the Motion Library** (animation-physics 08): kneel, sit, bow, prostrate, turn, walk styles,
+    stop, carry, embrace, give — `<BodyActor plan=…>` keyed to word times, never a standing figure slid down or a head-pitch
+    "bow". After changing an action or writing a new one: `npx tsx tools/qa_motion_library.ts` (0 FAIL: no unreachable hand,
+    no hand > 40 u/frame, no elbow above the shoulder) and look at `MotionLibrarySheet` at full size. A walk that starts or
+    stops uses `walk` → `stop` (root speed = foot speed, stride ramps out) — never `walking={u < 0.98}`.
+
 ## Files
 - `references/FILMING_REFERENCE.md` — how the owner films himself (setup, per-action tips, what to send).
 - `references/SECONDARY_MOTION.md` — what hangs/trails on our characters and props, material numbers, recipes.

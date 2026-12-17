@@ -70,7 +70,13 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
   const holy = !!p.holy;
   const sx = holy ? 1 : st.sx, sy = holy ? 1 : st.sy;
   // root: lean about the feet (+ toward the facing side), squash about the feet, width (turnaround) about the root
-  const rootT = `translate(${rx - X} ${ry - Y - lift}) rotate(${st.lean * dir} ${X} ${Y}) translate(${X} ${Y}) scale(${(sx * st.widthK).toFixed(4)} ${sy.toFixed(4)}) translate(${-X} ${-Y})`;
+  // a small lean-in (≤ 10°, standing) is drawn as a whole-body lean — splitting at the hips would show a seam across a draped
+  // himation for no visible gain; real bends (kneel, sit, crouch, bows) split
+  const split = st.legs !== 'stand' || Math.abs(st.hinge) > 10 || st.drop > 6;
+  // the first 10° of a bow lean the whole figure 5° (no hip split → no seam across a draped himation); beyond 10° the upper
+  // body ALSO rotates at the hips by the rest — continuous at the hand-over
+  const smallHinge = clamp(st.hinge, -10, 10) * 0.5 * (1 - frontK);
+  const rootT = `translate(${rx - X} ${ry - Y - lift + (split ? 0 : st.drop * s)}) rotate(${(st.lean + smallHinge) * dir} ${X} ${Y}) translate(${X} ${Y}) scale(${(sx * st.widthK).toFixed(4)} ${sy.toFixed(4)}) translate(${-X} ${-Y})`;
   const walking = !!st.walk && st.walk.k > 0.001;
   const life = {
     ...(p.life ?? {}),
@@ -91,12 +97,11 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
   // the facial-acting head offset is added in screen terms (ActingPerson mirrors it)
   (common as {headAdd?: [number, number]}).headAdd = [st.headX * dir, st.headY];
 
-  const split = st.legs !== 'stand' || Math.abs(st.hinge) > 0.05 || st.drop > 0.05;
   const k = st.legs === 'kneel' ? clamp(st.drop / KNEEL_DROP) : st.legs === 'sit' ? clamp(st.drop / SIT_DROP) : 0;
   const legDrop = st.drop;
   const sK = (-HIP - legDrop) / -HIP;                              // lower body squash (hips lower, feet stay)
   const wK = 1 + (st.legs === 'kneel' ? 0.1 : st.legs === 'sit' ? 0.07 : 0.02 * clamp(legDrop / 40)) * Math.max(k, clamp(legDrop / 40));
-  const hingeRot = st.hinge * (1 - frontK) * dir;
+  const hingeRot = Math.sign(st.hinge) * Math.max(0, Math.abs(st.hinge) - 10) * (1 - frontK) * dir;
   const bd = bowDrop(st.hinge, frontK);
   const hipY = Y + (HIP + legDrop) * s;                            // the hip line after the sink (screen)
   const upperT = `translate(0 ${(legDrop + bd) * s}) rotate(${hingeRot} ${X} ${Y + HIP * s})`;
@@ -118,7 +123,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
         <filter id={`${uid}sb`} x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation={sh.blur * 0.55} /></filter>
         {split && <>
           {/* the lower piece's top is rounded like a seat (no square robe corners poking out behind a bowed torso) */}
-          <clipPath id={`${uid}lo`}><path d={`M ${X - 4000} ${Y + 4000} L ${X - 4000} ${Y + (HIP + 70) * s} L ${X - 150 * s} ${Y + (HIP + 70) * s} Q ${X} ${Y + (HIP - 130) * s} ${X + 150 * s} ${Y + (HIP + 70) * s} L ${X + 4000} ${Y + (HIP + 70) * s} L ${X + 4000} ${Y + 4000} Z`} /></clipPath>
+          <clipPath id={`${uid}lo`}><path d={`M ${X - 4000} ${Y + 4000} L ${X - 4000} ${Y + (HIP + 6) * s} L ${X - 150 * s} ${Y + (HIP + 6) * s} Q ${X} ${Y + (HIP - 66) * s} ${X + 150 * s} ${Y + (HIP + 6) * s} L ${X + 4000} ${Y + (HIP + 6) * s} L ${X + 4000} ${Y + 4000} Z`} /></clipPath>
           <clipPath id={`${uid}up`}><rect x={X - 4000} y={Y + (HIP - 10) * s - 4000} width={8000} height={4000} /></clipPath>
           <clipPath id={`${uid}ar`}><rect x={X - 4000} y={Y + (HIP - 12) * s} width={8000} height={4000} /></clipPath>
           <clipPath id={`${uid}cap`}><rect x={X - 4000} y={hipY - 4000} width={8000} height={4000} /></clipPath>
