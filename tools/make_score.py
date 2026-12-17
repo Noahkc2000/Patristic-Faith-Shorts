@@ -66,7 +66,8 @@ for v in range(1, a.variants + 1):
     body.write_text(json.dumps({'prompt': prompt, 'music_length_ms': int(length * 1000), 'force_instrumental': True}), encoding='utf-8')
     r = subprocess.run(['curl', '-sS', '--max-time', '400', '-X', 'POST',
                         'https://api.elevenlabs.io/v1/music?output_format=mp3_44100_192',
-                        '-H', f"xi-api-key: {os.environ.get('ELEVENLABS_API_KEY') or 'proxy-injected'}",  # PC: real key from env; cloud: proxy '-H', 'Content-Type: application/json',
+                        '-H', f"xi-api-key: {os.environ.get('ELEVENLABS_API_KEY') or 'proxy-injected'}",  # PC: real key from env; cloud: proxy
+                        '-H', 'Content-Type: application/json',  # (2026-12-16: this header had slipped into the comment above)
                         '--data-binary', '@' + str(body),
                         '-o', str(f), '-w', '%{http_code}'], capture_output=True, text=True)
     print(f'{f}: HTTP {r.stdout}')
