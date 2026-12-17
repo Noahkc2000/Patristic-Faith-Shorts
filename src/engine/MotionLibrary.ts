@@ -452,7 +452,7 @@ def('prostrate', 2.4, 'full prostration (proskynesis / metania — Matt 2:11 "fe
   const hinge = lerp(st.hinge, depth, fold);
   const nextBody = {...st, hinge, drop: st.drop};
   // the palms go to the floor ahead of the knees, shoulder-width apart, reached in the WORLD then converted to the hand frame
-  const floorL: P = [150, -6], floorR: P = [232, -6];
+  const floorL: P = [150, -34], floorR: P = [232, -34];   // the WRIST target: the palm drawn past it rests on the floor
   const handU = ease.inOut(clamp((sec - kneelT * 0.75 - f(4)) / 0.9));
   const h = handsOf(st);
   const tl = toUpper(floorL, nextBody, c.frontK), tr = toUpper(floorR, nextBody, c.frontK);

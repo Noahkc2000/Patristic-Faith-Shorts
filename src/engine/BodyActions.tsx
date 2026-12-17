@@ -117,7 +117,8 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
       <defs>
         <filter id={`${uid}sb`} x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation={sh.blur * 0.55} /></filter>
         {split && <>
-          <clipPath id={`${uid}lo`}><rect x={X - 4000} y={Y + (HIP - 30) * s} width={8000} height={4000} /></clipPath>
+          {/* the lower piece's top is rounded like a seat (no square robe corners poking out behind a bowed torso) */}
+          <clipPath id={`${uid}lo`}><path d={`M ${X - 4000} ${Y + 4000} L ${X - 4000} ${Y + (HIP + 70) * s} L ${X - 150 * s} ${Y + (HIP + 70) * s} Q ${X} ${Y + (HIP - 130) * s} ${X + 150 * s} ${Y + (HIP + 70) * s} L ${X + 4000} ${Y + (HIP + 70) * s} L ${X + 4000} ${Y + 4000} Z`} /></clipPath>
           <clipPath id={`${uid}up`}><rect x={X - 4000} y={Y + (HIP - 10) * s - 4000} width={8000} height={4000} /></clipPath>
           <clipPath id={`${uid}ar`}><rect x={X - 4000} y={Y + (HIP - 12) * s} width={8000} height={4000} /></clipPath>
           <clipPath id={`${uid}cap`}><rect x={X - 4000} y={hipY - 4000} width={8000} height={4000} /></clipPath>
