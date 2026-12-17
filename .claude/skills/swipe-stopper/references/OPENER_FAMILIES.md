@@ -125,3 +125,33 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 - **1.0 s:** visual proof starts (the cloud covers the moon; the leaves wither). **2–2.8 s:** cut to the reason it matters.
 - **Best for:** hard questions, debates. **Used:** prayer (2026-12-06, 63.3 % stayed), figtree (2026-12-07).
 - **Watch out:** the claim must be literally true and explained by the end (no clickbait).
+
+---
+
+**Added 2026-12-16 (retention max, CHRISTIAN CHANNEL ONLY; `pick_opener.py` offers them only with the Christian log).**
+Every card now also obeys the 0–7 s meaning rules (`PLAYBOOK_0_7S.md` §0): frame-0 subject = line-1 subject, a figure
+Christians know, the first cut keeps it, a concrete hook, the first proof by ≤ 7 s. Score the plan with `tools/hook_scorecard.py`.
+
+### 15. `hidden-detail` — Known story, hidden detail
+- **Frame 0:** the familiar figure himself, close, in the moment the detail belongs to, with a visible event starting
+  (Joseph's eyes snap open; Peter's hand stops on the sword; Mary's hand closes on the swaddling).
+- **Sound:** the voice + the event's own small sound (cloth, lamp, straw).
+- **Line 1:** the checkable detail, key word early — "The man who raised Jesus never speaks." / "Peter's sword had a name."
+- **1.0 s:** the event finishes on the subject. **2–2.8 s:** cut to the SAME figure from a new angle, then the PROOF by 3–5 s:
+  a ledger, a verse card with the words lit, a count ("WHO SPEAKS? Mary ✓ Zechariah ✓ … JOSEPH —").
+- **Best for:** Bible stories everyone knows. **Evidence:** Joseph 70.3 % [O]; Wes Huff "hymn hidden in a letter" 285 k,
+  Zack D. "how X works" [D, titles]. **Used:** Joseph (logged as cold-open, 2026-12-10).
+- **Watch out:** the detail must be literally true and checkable in the text; the proof must be on screen, not just said.
+
+### 16. `three-way` — Three-way comparison
+- **Frame 0:** three people side by side, each mid-action, the middle one (the surprise) lit brightest; the headline names
+  the three ("NEVER PRAYS · PRAYED ONCE · NEVER STOPPED").
+- **Sound:** the voice + one small sound per figure as it lands.
+- **Line 1:** the three, plainly — "One never forgave. One forgave once. One never stopped."
+- **1.0 s:** the first figure's outcome begins. **2–2.8 s:** cut into the middle figure — the first PROOF by 5 s (a verse
+  that names the case, e.g. Matt 18:21–22 "seventy times seven" lit as read).
+- **Best for:** personal topics (prayer, forgiveness, grief, giving) with Scripture behind each case. **Evidence:** the
+  best-performing faith Short in the teardown that matches our format (Bible Truths Animated, 135 k in 0:25, 5× its next) [D];
+  one hit of 45 — topic mattered more than the template.
+- **Watch out:** the three must be real Scripture cases or plainly labelled examples; no "which one are you?" guilt bait;
+  never mock the "wrong" one.

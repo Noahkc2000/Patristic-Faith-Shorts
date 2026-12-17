@@ -26,6 +26,11 @@ included) has to work it out again. Christian channel unless marked. If the owne
 | Halos | cross-in-halo for Christ (Style Bible §2) | **No halos on anyone, no ring/disc at a holy head** (11-29) |
 | Thumbnail mark | small gold three-bar cross | **No Orthodox cross on thumbnails** (12-05) |
 | Description | retell the argument + sources | **1–2 sentences + one sources line + 3 hashtags**; full sources in the pinned comment (12-05) |
+| Hook: what decides it (Christian) | frame-0 picture rules first: headline REQUIRED, luma ≥ 75 / range ≥ 150, eye contact by frame 3–6 (FIRST_2_SECONDS 12-10) | **0–7 s MEANING rules first** (swipe-stopper PLAYBOOK_0_7S, 12-16): frame-0 subject = line-1 subject, a familiar figure named by 1.5 s, the first cut keeps it, a concrete hook, the first PROOF on screen by ≤ 7 s. Picture rules become floors: words on screen by 0.5 s (headline OR captions), luma ≥ 55 / range ≥ 120, eye contact optional (a visible event by ~1 s). Score: `tools/hook_scorecard.py` ≥ 85 on the script AND the draft |
+| First instalment of the promise | "a concrete new fact by ~12–18 s" (retention-script §2, variation-engine) | **First PROOF ≤ 7 s (target 3–5 s); second instalment 12–18 s** (12-16) |
+| Narration pace (Christian) | Linchpin's 165–180 wpm sometimes quoted | **Marcus 150–165 wpm**, real 0.3–0.5 s pauses before key lines, never sped up or time-stretched (12-16; older-viewer evidence). Linchpin keeps 165–180 |
+| Retention score (Christian) | qa_retention picture-only score; one caption band | **`qa_retention.py --plan docs/<video>/hook_plan.json` with `CAP_BAND=auto`** = half picture score, half the 0–7 s hook score (qa_all does this when the plan exists); other channels unchanged |
+| Opener families | 14 | **16** — Christian only adds `hidden-detail` and `three-way` (12-16) |
 | Folders | characters/, backgrounds/ … (Style Bible §12) | **src/<video>/ + src/engine, src/characters, src/lore, src/fx** (what the repo actually uses) |
 
 Still open (ask the owner; don't decide alone): plain Greek cross on Byzantine domes; the narrator monk on screen; channel name

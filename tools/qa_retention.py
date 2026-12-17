@@ -3,7 +3,10 @@
 cuts, clear on-screen text, hooked even on mute". Complements qa_pacing.py (script/VO) and qa_video.py (static shots,
 crossfades). Rules and evidence: docs/research/RETENTION_RESEARCH.md, docs/CHANNEL_DIRECTION.md §8.
 
-  python3 tools/qa_retention.py final.mp4 [src/data/NAME_words.json] [--json out.json]
+  python3 tools/qa_retention.py final.mp4 [src/data/NAME_words.json] [--json out.json] [--plan docs/NAME/hook_plan.json]
+  --plan (Christian channel, 2026-12-16): the final score = half this picture score + half the 0-7 s HOOK SCORECARD
+  (tools/hook_scorecard.py). Picture checks alone ranked Forgive v7 (50 % stayed) ABOVE Joseph (70 %); the blend ranks
+  Joseph > Forgive v10 > Forgive v7, like the real numbers. Without --plan the score is unchanged.
 
 Checks (PASS / WARN / FAIL, plus a 0–100 score):
   R1 frame-1 motion: the picture is already moving in the first 0.5 s (no still title frame)
@@ -23,11 +26,18 @@ warnings.filterwarnings('ignore', category=RuntimeWarning)
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
 jout = sys.argv[sys.argv.index('--json') + 1] if '--json' in sys.argv else None
 if jout in args: args.remove(jout)
+plan = sys.argv[sys.argv.index('--plan') + 1] if '--plan' in sys.argv else None
+if plan in args: args.remove(plan)
 path = args[0]
 words = json.load(open(args[1])) if len(args) > 1 else None
 
 W, H, FPS = 108, 192, 15
-_band = [int(v) for v in os.environ.get('CAP_BAND', '380,800').split(',')]   # caption band in 1920-px video rows
+_cb = os.environ.get('CAP_BAND', '380,800')
+# CAP_BAND=auto (Christian channel, 2026-12-16): read three bands (hook headline 300-800, mid 800-1150, standing captions
+# 1150-1500) and count a frame as captioned if ANY band has caption text. The old single band missed the y 62-72 % captions
+# and scored Forgive 12 % 'mute coverage' while it was captioned throughout. Default (one band) unchanged.
+_bands = [(300, 800), (800, 1150), (1150, 1500)] if _cb == 'auto' else [tuple(int(v) for v in _cb.split(','))]
+_band = list(_bands[0])   # caption band in 1920-px video rows
 CAP0, CAP1 = int(_band[0] / 1920 * H), int(_band[1] / 1920 * H)  # default: Christian channel (top ≈ 430, 2 lines);
 # Stickman one-word captions sit at y ≈ 1440 → CAP_BAND=1300,1500
 
@@ -117,15 +127,18 @@ say('R6', 'PASS' if 0.25 <= cv <= 0.9 else 'WARN', f'rhythm variety: gap CV {cv:
 # R7 mute test — bold caption text = many near-white/yellow pixels next to near-black outline pixels in the band
 # (read the band at 1/4 size so the black outline survives: outlined text = light pixels touching dark pixels)
 BW, BH = 270, 105
-bandraw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-vf', f'fps={FPS},crop=iw:ih*{_band[1]-_band[0]}/1920:0:ih*{_band[0]}/1920,scale={BW}:{BH},format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
-bl = np.frombuffer(bandraw, dtype=np.uint8).reshape(-1, BH, BW).astype(np.int16)[:n]
-L = bl > 200
-D = bl < 60
-Dd = D.copy()
-for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (2, 0), (0, 2), (-2, 0), (0, -2)):
-    Dd |= np.roll(np.roll(D, dy, axis=1), dx, axis=2)
-edge_txt = (L & Dd).mean(axis=(1, 2))
-has_cap = edge_txt > 0.006
+def _band_caps(b0, b1):
+    bandraw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', path, '-vf', f'fps={FPS},crop=iw:ih*{b1-b0}/1920:0:ih*{b0}/1920,scale={BW}:{BH},format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+    bl = np.frombuffer(bandraw, dtype=np.uint8).reshape(-1, BH, BW).astype(np.int16)[:n]
+    L = bl > 200
+    D = bl < 60
+    Dd = D.copy()
+    for dy, dx in ((0, 1), (0, -1), (1, 0), (-1, 0), (1, 1), (-1, -1), (2, 0), (0, 2), (-2, 0), (0, -2)):
+        Dd |= np.roll(np.roll(D, dy, axis=1), dx, axis=2)
+    return (L & Dd).mean(axis=(1, 2)) > 0.006
+_hc = [_band_caps(b0, b1) for b0, b1 in _bands]
+_m = min(len(h) for h in _hc)
+has_cap = np.logical_or.reduce([h[:_m] for h in _hc])
 if len(has_cap) < n: has_cap = np.concatenate([has_cap, np.zeros(n - len(has_cap), bool)])
 if words:
     speech = np.zeros(n, bool)
@@ -163,6 +176,16 @@ sim = float(100 - np.nanmean(np.abs(grid[-1] - grid[0])) / 255 * 100 * 3)
 say('R9', 'PASS' if sim >= 70 else 'WARN', f'loop: last frame vs frame 1 similarity {max(0, sim):.0f}/100 (>= 70 = the replay flows on; or end on a line that sends viewers back to the start)', 3)
 
 score = max(0, score)
+if plan and words:
+    _hs = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hook_scorecard.py'),
+                          '--video', path, '--words', args[1], '--plan', plan], capture_output=True, text=True).stdout
+    import re as _re
+    _m = _re.search(r'SCORE (\d+)/100', _hs)
+    if _m:
+        hook = int(_m.group(1))
+        print(f'\npicture score {score}/100 · 0-7 s hook score {hook}/100 (hook_scorecard.py) -> blended 50/50')
+        if hook < 70: fails += 1
+        score = round((score + hook) / 2)
 print(f'\nRETENTION SCORE {score}/100  ' + ('(strong)' if score >= 85 else '(fix the WARN/FAIL lines)' if score >= 65 else '(needs work before upload)'))
 print('change times (s):', ', '.join(f'{t:.1f}' for t in times))
 if jout:

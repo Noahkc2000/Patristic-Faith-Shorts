@@ -3,6 +3,10 @@
 Added 2026-12-10 (owner: improve stayed-to-watch; research second pass). Evidence + grades: `docs/research/FIRST_2_SECONDS_RESEARCH.md`
 Part F. This file is about the TOPIC and the SIGNALS, not the picture. The picture rules are in `FIRST_2_SECONDS.md`.
 
+**★ 2026-12-16:** the "familiar figure on frame 0" rule here is now measured and scored (swipe-stopper `PLAYBOOK_0_7S.md` rules
+14–15, `tools/hook_scorecard.py` S1–S2): Forgive v7 → v10 changed only a stranger → Jesus and stayed rose 50 → 59.1 %.
+Christian-audience evidence (Barna/Gloo 2026, ICWSM 2025, AI-slop survey): PLAYBOOK §4.
+
 ## 1. How the feed works (what is known)
 - **"The audience is the algorithm"** (Todd Sherman, YouTube Shorts product lead, 2023). The feed doesn't judge a Short
   alone. It learns which viewers keep watching it.

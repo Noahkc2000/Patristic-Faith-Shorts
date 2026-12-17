@@ -1,6 +1,6 @@
 ---
 name: swipe-stopper
-description: Plan the first 3 seconds of EVERY Short on both channels so viewers don't swipe away — one fixed "swipe-stop contract" every opening must meet, plus 14 rotating OPENER FAMILIES (cold open, verse slam, myth smash, direct "you", big number, mystery object, split contradiction, impossible image, flash-forward, overheard line, wrong answer, time stamp, POV, shocking true claim) so no two videos in a row open the same way. Use it whenever a video is planned, scripted, built or re-cut, inside /engage, and when the owner sends retention numbers. Works with HOOK_MASTER_SKILL.md (its timing rules still apply).
+description: Plan the first 3 seconds of EVERY Short on both channels so viewers don't swipe away — one fixed "swipe-stop contract" every opening must meet, plus 16 rotating OPENER FAMILIES (cold open, verse slam, myth smash, direct "you", big number, mystery object, split contradiction, impossible image, flash-forward, overheard line, wrong answer, time stamp, POV, shocking true claim; Christian only: known story + hidden detail, three-way comparison) and, for the Christian channel, the 0–7 s PLAYBOOK + HOOK SCORECARD out of 100 (tools/hook_scorecard.py, 2026-12-16) so no two videos in a row open the same way. Use it whenever a video is planned, scripted, built or re-cut, inside /engage, and when the owner sends retention numbers. Works with HOOK_MASTER_SKILL.md (its timing rules still apply).
 ---
 
 # Swipe-Stopper — same goal every time, different opening every time
@@ -15,6 +15,29 @@ but every first second does the same job.
 
 Read with: `HOOK_MASTER_SKILL.md` (frame 0–90 timing, the [3-SECOND HOOK AUDIT]), `.claude/skills/apostolic-shorts/references/HOOKS.md`
 (hook tests, mute text), `docs/CHANNEL_DIRECTION.md` §8 (retention engine). Full family cards: `references/OPENER_FAMILIES.md`.
+
+---
+
+## ★ 0. RETENTION MAX — the 0–7 s standard (Christian channel, owner 2026-12-16) — READ FIRST
+Goal: stayed ≥ 70 % every video (floor), 75–80 % strong, 85 % rare; APV > 80 %. No source can promise 80 %.
+**Our winner (Joseph 70.3 %) and losers (Forgive 50 / 59.1 %) had the SAME picture numbers; they differed in MEANING.**
+So for the Christian channel these five rules join the contract (§1) and carry 55 of the scorecard's 100 points:
+
+| # | Rule | Evidence |
+|---|---|---|
+| 14 | **Frame-0 subject = line-1 subject** (what the eye lands on is who/what line 1 is about) | [O] Forgive v7 → v10: stranger → Jesus = +9 points |
+| 15 | **A figure or object Christians already know** on frame 0, named by ~1.5 s | [O] + teardown [D] |
+| 16 | **The first cut keeps or escalates that subject** (never a new stranger, place or role-play) | [O] Forgive v10 −16 at 4–6 s |
+| 17 | **A concrete, checkable hook inside a known story**, not an abstract doctrine question | [O] + teardown [D] |
+| 18 | **The first PROOF on screen by ~5 s (≤ 7 s)** — a ledger, a verse card, a crossed-out date; never set-up | [O] Joseph 2.9 s vs Forgive 12.5 s |
+
+Changed for the Christian channel (picture rules become floors — they did not separate our videos): rule 2's headline is the
+default but **words on screen by 0.5 s** (captions count) is the requirement; rule 3's light floor is **luma ≥ 55, range ≥ 120**;
+rule 12's eye contact is **optional** — a visible EVENT on the subject by ~1 s replaces it (gaze capture is contested for cartoon
+faces). Second-by-second table, promise → paid timing, 7 s → end rules, the Christian-audience section:
+**`references/PLAYBOOK_0_7S.md`**. Score: **`references/SCORECARD.md`** (`python3 tools/hook_scorecard.py`, bar 85; plan file
+`docs/<video>/hook_plan.json`). Testing: **`references/TESTING_PLAN.md`**. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
+The Stickman / Jobs / Linchpin channels are unchanged.
 
 ---
 
@@ -50,7 +73,7 @@ Measure every draft: `python3 tools/qa_first2s.py draft.mp4 --words <words.json>
 
 ---
 
-## 2. The 14 opener families (pick one per video — rotate)
+## 2. The 16 opener families (pick one per video — rotate; 15–16 Christian channel only)
 
 Short list (full cards with frame-0 recipes, sounds, line patterns and examples: `references/OPENER_FAMILIES.md`):
 
@@ -70,6 +93,8 @@ Short list (full cards with frame-0 recipes, sounds, line patterns and examples:
 | `time-stamp` | Time stamp | a date/place stamp slams over live action | "AD 363. An emperor tried to prove Jesus wrong." | history |
 | `pov` | POV | first-person camera: the viewer IS in the scene | "You're in the crowd. He looks at you." | story, question |
 | `shocking-claim` | Shocking true claim | the subject + a bold claim that sounds wrong but is true | "God said no to Jesus." | hard question, debate |
+| `hidden-detail` | Known story, hidden detail (Christian) | the familiar figure, close, an event starting; proof ledger/verse by 3–5 s | "The man who raised Jesus never speaks." | story, interpretation, mystery |
+| `three-way` | Three-way comparison (Christian) | three figures side by side, the surprise lit brightest | "One never forgave. One forgave once. One never stopped." | question, story, argument |
 
 ---
 
@@ -105,6 +130,8 @@ Short list (full cards with frame-0 recipes, sounds, line patterns and examples:
    background + `vivid` subject, hook caption at 38–45 % then back to 62–72 %).
 6. QA: still of frame 0 at phone size (does it read in one glance, on mute?), `python3 tools/qa_values.py` on frame 0 (focal
    contrast ≥ 35), `python3 tools/qa_retention.py` (first word ≤ 0.3 s, hook checks).
+7. (Christian channel, 2026-12-16) Fill `docs/<video>/hook_plan.json` and score it twice: on the script before recording
+   (`tools/hook_scorecard.py --script … --plan …`, ≥ 85) and on the draft (`--video … --words … --plan …`; qa_all runs it).
 
 ---
 

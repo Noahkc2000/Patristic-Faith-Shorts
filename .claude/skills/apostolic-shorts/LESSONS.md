@@ -997,3 +997,16 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
   → jar → arms layers), a reed pen held upright in a fist (now pinched and slanted), frankincense drawn like gold coins (now
   pale irregular resin tears), a thumbnail rendered without the storybook face style (big old eyes — wrap every comp in
   CharacterStyleContext), labels repeating the caption word (removed).
+
+## Retention max — the 0–7 s standard (owner 2026-12-16: "stayed to watch" as close to 80 % as truly achievable)
+- **Measure the meaning, not only the picture.** Joseph (70.3 %) and Forgive v7/v10 (50 / 59.1 %) had the same motion, event
+  timing, first cut (2.17 s) and first word; Forgive was brighter and had the headline. The old checks ranked Forgive above
+  Joseph. What differed: frame-0 subject = line-1 subject, a familiar figure, the first cut keeping it, a concrete hook, and
+  the first PROOF on screen (Joseph's WHO SPEAKS? ledger at 2.9 s vs Forgive's first insight at 12.5 s).
+- **Rule:** fill `docs/<video>/hook_plan.json`, score `tools/hook_scorecard.py` ≥ 85 on the script AND the draft; follow
+  swipe-stopper `references/PLAYBOOK_0_7S.md`; one change per video, logged with a prediction (TESTING_PLAN.md).
+- **Tool bugs found on the way:** qa_retention's mute test read only y 20–42 % (Joseph "34 %", Forgive "12 %" — both were
+  captioned throughout) → `CAP_BAND=auto`; a cut detector that used brightness alone called the Christmas tree lights
+  switching on a "cut" → cuts now need the layout to change.
+- **Christmas v4** scores 62 (stranger on frame 0, cut to Rome, proof at 9.1 s) → predicted ≤ 60 % stayed; re-plan in
+  docs/christmas/HOOK_REPLAN_0_7S.md (100 on the script check).

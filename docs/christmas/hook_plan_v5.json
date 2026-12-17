@@ -1,0 +1,22 @@
+{
+  "frame0_subject": "the Christ Child in the manger, lamp-lit; the rayed shadow of the Sol statue already creeping across the stable wall toward Him (the chosen thumbnail 'd' world)",
+  "line1_subject": "Christmas (was it stolen from pagans?)",
+  "subject_match": true,
+  "familiar_shown": true,
+  "familiar_named": "Christmas",
+  "cut1_keeps_subject": true,
+  "hook_kind": "concrete",
+  "first_instalment": "Saturnalia? Over by",
+  "key_word": "stolen",
+  "answer": "It was the cross",
+  "promise": "the date did not come from a pagan feast — the calendar proves it (two checks by 7 s), then the real reason",
+  "paid": "It was the cross",
+  "sound_frame0": "Marcus's first word + a soft straw rustle (no hit, Christian channel)",
+  "event_by_1_3s": "the shadow's rays slide onto the manger's edge at 0.8 s and the lamp flame dips",
+  "alive_second1": "push-in on the manger from frame 0; the Child's hand opens",
+  "text_by_0_5s": "STOLEN FROM PAGANS? from frame 0 (HookHeadline)",
+  "cut1_at": 2.1,
+  "beats_2_7s": 3,
+  "lit_subject": "warm key on the Child, cold shadow; luma ~85",
+  "_note": "PROOF re-plan 2026-12-16 (retention max). Only frames 0-210 and the first four lines change; everything from 'In a Roman calendar' on stays as uploaded."
+}

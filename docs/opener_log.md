@@ -7,6 +7,10 @@ From 2026-12-10 also put the frame-0 numbers from `tools/qa_first2s.py` in the F
 `… · luma 92 · headline ✔ · eyes ✔ · key word 0.6 s` — so we can see which first-second choices move "Stayed %".
 When the numbers arrive, also run `python3 tools/diagnose_retention.py --stayed <%> --dur <s> --curve "…"` and note its
 verdict (HOOK / COHERENCE / BLEED / CLIFF / END) next to Stayed % — the opener only gets the credit or blame for a HOOK verdict.
+From 2026-12-16 (Christian channel, retention max) also put the 0–7 s HOOK SCORE and the one test + prediction in the
+Frame-0 cell: `… · hook 92/100 (S1 ✔ S3 ✔ S5 3.1 s) · test: <one change> · predict: 70 %` (swipe-stopper
+`references/TESTING_PLAN.md` §2; score with `tools/hook_scorecard.py`). Re-scored 2026-12-16: Joseph 100 · Forgive v10 75 ·
+Forgive v7 65 · Christmas v4 62 (prediction ≤ 60 %).
 Baseline measured 2026-12-10 on the old frames (no headline on 6 of 7): Canon luma 90 headline ✔(card) · Prayer 54 ✘ ·
 War 63 ✘ · Trinity 156 (washed) ✘ · Moment 55 ✘ · Joseph 73 ✘ (eyes closed on frame 0).
 
@@ -26,4 +30,4 @@ War 63 ✘ · Trinity 156 (washed) ✘ · Moment 55 ✘ · Joseph 73 ✘ (eyes c
 | 2026-12-12 | Forgive v8 re-cut (v7 measured 50 % stayed) | impossible-image / split-contradiction | LOW shot of Jesus on the cross in bright late-morning light, eyes on you, the darkness rolling in at 0.8 s, under "COULDN'T GOD JUST FORGIVE US?" | wind gust | 59.1 (live v10; HOOK still the constraint, +9 vs v7; EARLY BUMP −16 at 4–6 s when the first cut left Jesus for a stranger) |
 | 2026-12-14 | Unforgivable (the unforgivable sin) | overheard-line | CU Jesus turning to you under "ONE SIN GOD WILL NEVER FORGIVE", finger raised for "one" at 0.86 s; first cut (2.17 s) stays on Jesus (low MCU) — test: the hook's subject stays on screen through the first cut | whoosh + cloth | – |
 | 2026-12-15 | Hell (fire or darkness?) | impossible-image | low MCU Jesus at dusk on the Mount of Olives, eyes on you, a wall of fire beyond the ridge beside Him under "JESUS CALLED HELL FIRE… AND DARKNESS"; the fire surges on "fire", the black night floods in on "darkness" while the flames keep burning; first cut (2.35 s) stays on Jesus | voice only (nothing under the hook line) | – |
-| 2026-12-16 | Christmas (stolen from pagans?) | wrong-answer | WS living room at night: a young man points at the Christmas tree, his sister doubts it, under "STOLEN FROM PAGANS?"; the tree lights switch on at 0.8 s and the cat swats a bauble; first cut (2.45 s) to the Saturnalia dinner | voice only (nothing under the hook line) | – |
+| 2026-12-16 | Christmas (stolen from pagans?) | wrong-answer | WS living room at night: a young man points at the Christmas tree, his sister doubts it, under "STOLEN FROM PAGANS?"; the tree lights switch on at 0.8 s and the cat swats a bauble; first cut (3.4 s measured) to the Saturnalia dinner · hook 62/100 (S1 ✘ stranger on frame 0 · S3 ✘ cut leaves for Rome · S5 first proof 9.1 s) · predict: ≤ 60 % | voice only (nothing under the hook line) | – |

@@ -78,3 +78,39 @@ When generating Remotion TSX animation code for the opening 90 frames (3 seconds
   instalment at x s · paid in full at x s" — a hook is a promise note; never promise more than the video pays
   (FIRST_2_SECONDS_RESEARCH G2). Check: `tools/qa_first2s.py`.
   Full lists: `.claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md`.
+
+## ★ RETENTION MAX UPDATE — the audit now covers 0–7 s (Christian channel, owner 2026-12-16)
+
+The owner's rules above are unchanged. For the CHRISTIAN channel they now sit inside the 0–7 s playbook
+(`.claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md`; evidence `docs/research/RETENTION_MAX_RESEARCH.md`):
+
+- **Why:** our winner (Joseph, 70.3 % stayed) and our losers (Forgive, 50 / 59.1 %) had the SAME frames 0–90 numbers. They
+  differed in what the picture MEANT and in what came at 2–7 s. So the audit adds five meaning lines and the 2–7 s window.
+- **Phase B's "Zeigarnik open loop"** is kept as the owner's name, but the reason is the curiosity gap about a half-known story:
+  the Zeigarnik memory effect failed to replicate (2025 meta-analysis). The 4 hook patterns stay as patterns; "Everyone gets
+  this wrong" is used only when it is literally true.
+- **Phase A's foley hit:** on the Christian channel it is a real small sound of the picture (cloth, straw, lamp) — no sub-bass
+  thud (owner 2026-12-12). **Phase A's "wide eyes"** never applies to holy figures (reverence guard), and eye contact is now
+  optional: a visible EVENT on the subject by ~1 s does the job (gaze capture is contested for cartoon faces).
+- **The headline at 38–45 %** is the default; captions on screen by 0.5 s also pass.
+
+**[3-SECOND HOOK AUDIT] — format from 2026-12-16 (Christian channel; still shown before any script or animation code):**
+```
+[3-SECOND HOOK AUDIT]
+Family: <family> (last two: <a>, <b>)
+Line 1 (≤ 11 words, ideally ≤ 8): "<line>" · key word "<word>" heard at x.x s
+Frame 0: <subject> · motion <what moves> · sound <real small sound> · words on screen by 0.5 s: <headline/captions>
+Frame 30 (≈1 s): visible EVENT on the subject: <event>
+Frame 60–84: first cut to <SAME subject, new angle / escalation>
+MEANING (0–7 s):
+  Frame-0 subject = line-1 subject: yes/no (<subject> / <line-1 subject>)
+  Familiar figure on frame 0, named by 1.5 s: <figure> / "<name>" at x.x s
+  First cut keeps the subject: yes/no
+  Hook kind: concrete / abstract
+  First PROOF on screen at x.x s (≤ 7 s): <the checkable fact and how it is shown>
+2–7 s: line 2 "<line>" · ≥ 2 new beats: <beat>, <beat> · nothing answered before 8 s
+Promise: <one sentence> · first proof x s · second instalment x s · answer x s (60–75 %) · paid = last line
+Topic clear on mute from frame 0: yes/no · Frame-0 thumbnail test: pass/fail
+HOOK SCORE: <n>/100 (tools/hook_scorecard.py --script … --plan docs/<video>/hook_plan.json; ≥ 85 to animate)
+```
+Other channels keep the older audit lines in the section above.

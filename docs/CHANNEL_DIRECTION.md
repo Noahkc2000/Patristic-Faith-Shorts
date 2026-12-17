@@ -120,6 +120,10 @@ An ADDITION to everything above and to the engagement toolbox, not a rework. Goa
 and rewatches, with no drop-off points. Fast ≠ frantic: the pace comes from the STORY moving, never from noise.
 
 ### 8A. The first 3–5 seconds (decide the swipe)
+**★ 2026-12-16 RETENTION MAX:** the swipe is judged over 0–7 s. First the MEANING (frame-0 subject = line-1 subject, a figure
+Christians know, kept through the first cut, a concrete checkable hook, the first PROOF on screen by ≤ 7 s), then the picture
+floors. Rules: `.claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md` · score `tools/hook_scorecard.py` (≥ 85) ·
+evidence `docs/research/RETENTION_MAX_RESEARCH.md`. Targets: stayed ≥ 70 % every video, 75–80 % strong, 85 % rare.
 - **Sound and motion on frame 1.** The first word starts ≤ 0.30 s in (no silent intro, no breath, no logo, no title card).
   The subject is already on screen and something is already moving.
 - **Hook stack:** the PICTURE, the SPOKEN line and the ON-SCREEN TEXT all say the same tension at once. A muted viewer must

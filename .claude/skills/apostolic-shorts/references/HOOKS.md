@@ -7,6 +7,12 @@ This file is the WORKSHOP for building that second. Use it with:
 - `tools/qa_retention.py`: measures the result (R1–R4).
 Honest hooks only. A hook is a promise, and the last line must keep it.
 
+**★ 2026-12-16 RETENTION MAX (read first):** the hook is now judged over 0–7 s, not 0–3 s. Our winner and losers had the same
+first-second picture; they differed in MEANING — frame-0 subject = line-1 subject, a figure Christians already know, the
+first cut keeps it, a concrete checkable hook, and the first PROOF on screen by ≤ 7 s. Second-by-second table, promise → paid,
+Christian-audience section: `.claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md`. Score every hook option with
+`tools/hook_scorecard.py` (bar 85) — add it as test 6 to §3. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
+
 ---
 
 ## 1. Anatomy of the first 3 seconds (the HOOK STACK)

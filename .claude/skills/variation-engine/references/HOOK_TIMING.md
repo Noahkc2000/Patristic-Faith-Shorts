@@ -10,7 +10,8 @@ we trust our own curves first.
 |---|---|---|---|---|
 | H0 | Frame-0 hook | 0–1.2 s | stop the swipe: the familiar subject + the tension, on screen and heard | Forgive v7: a stranger in a dim room → 50 % stayed |
 | H1 | Line-2 widen | first cut (1.2–5 s by hook length) | make the gap bigger, never smaller; KEEP THE HOOK'S SUBJECT on screen (watch rule 2026-12-14) | canon answered at 3.9 s → −30 points 4–8 s; Forgive v10 cut from Jesus to a stranger at 2 s → −16 points 4–6 s |
-| H2 | First instalment | ~9–18 s (by length) | pay a concrete new fact so the promise feels real | canon's calm context 8–20 s kept sliding |
+| H1b | First PROOF (2026-12-16) | ~3–5 s (≤ 7 s) | a checkable fact ON SCREEN (ledger, verse card, crossed-out date) — the promise starts paying | Joseph's WHO SPEAKS? ledger at 2.9 s → 70.3 %; Forgive's first insight at 12.5 s → 50–59 % |
+| H2 | Second instalment | ~9–18 s (by length) | pay a second concrete new fact so the promise feels real | canon's calm context 8–20 s kept sliding; Forgive v10 −9 at 16–20 s |
 | H3 | Re-hook | 35–60 % | reframe: the video is bigger than you thought | prayer's 26–34 s dip at the end of a section |
 | H4 | Second turn | right after the answer | why it matters to YOU — gives the last 25 % a reason | prayer −23 pts after "It didn't." (false ending) |
 Then the payoff = the last line, and the loop.
@@ -25,6 +26,10 @@ Then the payoff = the last line, and the loop.
 
 **Rule for every length:** motion and sound on frame 0, the whole hook on screen by frame 6, the key word heard by ~1.2 s,
 eyes open and looking at us by frame 3–6 when a face leads (swipe-stopper FIRST_2_SECONDS.md).
+**2026-12-16 (Christian channel, swipe-stopper `references/PLAYBOOK_0_7S.md`):** words on screen by 0.5 s (headline or
+captions), eye contact optional (a visible EVENT on the subject by ~1 s instead), and the five meaning rules — frame-0 subject
+= line-1 subject, a familiar figure, the first cut keeps it, a concrete hook, the first proof by ≤ 7 s — scored by
+`tools/hook_scorecard.py` (bar 85). A held hook is fine as long as the first proof still lands by 7 s.
 
 ## 3. Moving the answer (structure → answer position)
 The answer may land anywhere from 55 % to 88 % — that is a big, healthy source of variety — but never before ~8 s and never

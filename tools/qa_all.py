@@ -28,7 +28,7 @@ ap.add_argument('--scenes', default=None, help='scene .tsx file(s), comma-separa
 ap.add_argument('--audio-prefix', default=None, help='stem prefix for qa_audio (out/<prefix>_stem_vo.wav)')
 ap.add_argument('--shake', default='', help='passed to qa_motion: deliberate impact times (s)')
 ap.add_argument('--freeze', default='', help='passed to qa_motion: deliberate freeze ranges')
-ap.add_argument('--cap-band', default='1150,1420', help='caption band rows for qa_retention (default = the y 62–72 %% standard)')
+ap.add_argument('--cap-band', default=None, help='caption band rows for qa_retention (default = the y 62–72 %% standard; Christian-channel videos: auto = every band)')
 a = ap.parse_args()
 os.chdir(ROOT)
 v = a.video
@@ -43,6 +43,12 @@ mode = 'final' if a.final else 'quick' if a.quick else 'full' if a.full else ('q
 base = os.path.splitext(os.path.basename(v))[0]
 name = re.sub(r'(_v\d+(_\d+)?|_final|_draft|_seg\w*|_master\w*)+$', '', base)
 stick = 'stick' in v.lower() or os.path.exists(f'src/stickman/{name}')
+# 2026-12-16 (retention max): Christian-channel videos have docs/<name>/. For them only: captions are searched in every
+# band (CAP_BAND=auto — the hook caption sits at 38-45 %, the standing captions at 62-72 %) and, when
+# docs/<name>/hook_plan.json exists, qa_first2s also prints the 0-7 s HOOK SCORECARD. Jobs / Linchpin / Stickman unchanged.
+christian = not stick and os.path.isdir(f'docs/{name}') and not os.path.isdir(f'jobs_channel/{name}')
+plan = f'docs/{name}/hook_plan.json' if christian and os.path.exists(f'docs/{name}/hook_plan.json') else None
+cap_band = a.cap_band or ('auto' if christian else '1150,1420')
 
 words = a.words
 if not words and mode != 'quick':
@@ -59,13 +65,13 @@ if dur >= 5: checks.append(('static/crossfade', ['python3', 'tools/qa_video.py',
 # the first 2 seconds (2026-12-10: stayed % stuck at 55–65 %) — frame-0 thumbnail test, headline, motion, sound, first word.
 # A segment counts only if it starts at frame 0 (its name has 'hook' or it is the full video).
 if mode in ('full', 'final') or 'hook' in base:
-    checks.append(('first 2 s', ['python3', 'tools/qa_first2s.py', v] + (['--words', words] if words else []), None))
+    checks.append(('first 2 s', ['python3', 'tools/qa_first2s.py', v] + (['--words', words] if words else []) + (['--plan', plan] if plan and words else []), None))
 if mode in ('full', 'final'):
     # owner 2026-12-12 (Forgive v6): a key prop's writing sat under YouTube's title/buttons and every check passed —
     # read the words on screen and flag any in the bottom 22 % / right 15 % (both channels)
     checks.append(('UI zones', ['python3', 'tools/qa_ui_zone.py', v], None))
     if not stick: checks.append(('shots', ['python3', 'tools/qa_shots.py', v, '--sheet', f'out/qa/{base}_shots.png'], None))
-    checks.append(('retention', ['python3', 'tools/qa_retention.py', v] + ([words] if words else []), {'CAP_BAND': a.cap_band}))
+    checks.append(('retention', ['python3', 'tools/qa_retention.py', v] + ([words] if words else []) + (['--plan', plan] if plan and words else []), {'CAP_BAND': cap_band}))
     for sc in [s for s in (a.scenes or '').split(',') if s]:
         checks.append((f'code {os.path.basename(sc)}', ['python3', '.claude/hooks/code_check.py', '--file', sc], None))
         if not stick:
@@ -117,8 +123,11 @@ for label, cmd, env in checks:
                  for k, ts in kinds.items()]
     crashed = code not in (0, 1) or 'Traceback' in out
     status = 'ERROR' if crashed else 'FAIL' if (code == 1 or bad) else 'WARN' if warn else 'PASS'
-    score = re.search(r'(score|SCORE)[^\d]{0,12}(\d{1,3})\s*/\s*100', out)
-    note = (f'{score.group(2)}/100 · ' if score else '') + (bad[0] if bad else warn[0] if warn else (lines[-1] if lines else ''))
+    # the verdict line wins (a line starting "SCORE n/100" or "RETENTION SCORE n/100", printed last); else the first score
+    _sc = re.findall(r'(?:^|\n)\s*(?:RETENTION )?SCORE[^\d]{0,12}(\d{1,3})\s*/\s*100', out)
+    _any = re.search(r'(?:score|SCORE)[^\d]{0,12}(\d{1,3})\s*/\s*100', out)
+    score = _sc[-1] if _sc else (_any.group(1) if _any else None)
+    note = (f'{score}/100 · ' if score else '') + (bad[0] if bad else warn[0] if warn else (lines[-1] if lines else ''))
     if crashed: note = 'the check itself crashed — see the log: ' + (lines[-1] if lines else '')
     rows.append((label, status, note[:150]))
     for l in (bad + warn)[:6]: problems.append(f'[{label}] {l[:220]}')

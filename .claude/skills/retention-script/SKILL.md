@@ -33,13 +33,18 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 | Where | What the script must do | Measured reason |
 |---|---|---|
 | 0–3 s | Hook stack: the picture, line 1 (≤ 8 words) and the on-screen text say one tension (swipe-stopper family) | 1 in 3 decide in the first second |
-| 3–8 s | Line 2 WIDENS the gap; never answer the hook. Write the PROMISE NOTE: what line 1 + frame 0 promise, the first instalment (a concrete new fact by ~12–18 s) and the second it is paid in full (60–75 %). A hook that promises more than the video pays loses people at 8–15 s (research G1–G2) | canon answered at 3.9 s → −30 points 4–8 s |
-| 4–20 s | Only action + a new visible fact every ~2 s; no context, maps, dates, document close-ups | the decision zone (prayer/canon curves) |
-| ~12–18 s | (40–55 s videos) a SMALL second hook: a new concrete fact/picture that widens the gap again — the first wave of doubt arrives here (FIRST_2_SECONDS_RESEARCH E8) | vendor curves: ~60 % left at 15 s |
+| 3–7 s | Line 2 WIDENS the gap; never answer the hook. **Christian channel (2026-12-16): the FIRST PROOF lands by ~5 s (≤ 7 s)** — a checkable fact ON SCREEN (a ledger, a verse card, a crossed-out date), never set-up or a role-play; the first cut keeps the hook's subject. Write the PROMISE NOTE in `docs/<video>/hook_plan.json`: promise · first proof ≤ 7 s · second instalment 12–18 s · answer 60–75 % · paid = last line. Score it: `tools/hook_scorecard.py` (≥ 85) — swipe-stopper `references/PLAYBOOK_0_7S.md` | Joseph's proof at 2.9 s → 70.3 % stayed; Forgive's first insight at 12.5 s → 50–59 %; canon answered at 3.9 s → −30 points 4–8 s |
+| 4–20 s | Only action + a new visible fact every ~2 s; no context, maps, dates, document close-ups (unless they ARE the proof); every beat joined by but/therefore, in causal order (intact causal order raises transportation, d = .44) | the decision zone (prayer/canon curves) |
+| ~12–18 s | (40–55 s videos) the SECOND instalment: a new concrete fact/picture that widens the gap again — the first wave of doubt arrives here (FIRST_2_SECONDS_RESEARCH E8) | vendor curves: ~60 % left at 15 s; Forgive v10 −9 at 16–20 s |
 | 35–60 % | RE-HOOK: a new fact or question that reframes ("Three times, Matthew writes the same words") | the sag |
 | 60–75 % | The ANSWER, in one plain line the viewer half-guessed | "I got it" moment |
 | 75–95 % | SECOND TURN: a bigger reveal opened by the answer ("But the Bible does give him one word.") | viewers learn the end isn't where it seems |
 | last line | PAYOFF ≤ 10 words, echoes line 1 (loop seam), no wrap-up; the peak line and the payoff are ONE beat | prayer lost viewers before a late payoff |
+
+**Pace (Christian channel, 2026-12-16):** Marcus at 150–165 wpm with real 0.3–0.5 s pauses before key lines. Older adults
+lose comprehension at fast speech (Murphy 2023, ≈ 330 per arm) and gain from pauses; never speed up or time-stretch a line.
+Don't justify open loops with "Zeigarnik" (failed to replicate, 2025 meta-analysis) — they work through curiosity about a
+half-known answer. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
 
 ## 3. Writing order (every script)
 1. **Angle**: state the familiar story + the hidden detail in one line (law 1). If there is no hidden detail, find another idea.

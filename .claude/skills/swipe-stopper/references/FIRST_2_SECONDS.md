@@ -10,6 +10,12 @@ PICTURE + the WORDS ON SCREEN. So the fix is the execution of frames 0–60, on 
 
 This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where they overlap, the stricter rule wins.
 
+**★ 2026-12-16 (Christian channel) — read `PLAYBOOK_0_7S.md` first.** Measured on our own videos, the picture rules on this
+page did NOT separate the winner (Joseph 70.3 %) from the losers (Forgive 50 / 59.1 %): the losers were brighter and had the
+headline. They stay as FLOORS (light: luma ≥ 55 / range ≥ 120; words on screen by 0.5 s — headline or captions; eye contact
+optional, a visible event on the subject by ~1 s instead). The five MEANING rules of the playbook now come first. Where this
+page and the playbook disagree for the Christian channel, the playbook wins. Other channels: unchanged.
+
 ---
 
 ## 1. Frame by frame (30 fps)

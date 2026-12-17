@@ -311,12 +311,14 @@ def timing(structure, dur, hook_len='standard', slot='mid'):
     fi0 = max(8.5, 0.22 * dur)
     fi1 = max(fi0 + 2.0, min(0.32 * dur, s0 * dur - 1.5))
     lines = [
+        f'(score the opening: python3 tools/hook_scorecard.py --script <txt> --plan docs/<video>/hook_plan.json, bar 85)',
         f'Timing map — {structure}, {dur:.0f} s, hook {hook_len}, re-hook {slot}',
         f'  0.0 s        frame 0: motion + sound + the whole hook on screen (HookHeadline), first word ≤ 0.2 s',
         f'  ≤ 1.2 s      the hook\'s key word is heard; a visible EVENT at ~1.0 s (not just a zoom)',
-        f'  {h0:.1f}–{h1:.1f} s    first cut (it must ESCALATE: closer, or a new fact) — line 2 widens the question',
+        f'  {h0:.1f}–{h1:.1f} s    first cut: SAME subject, closer or escalated (never a new stranger/place) — line 2 widens the question',
+        f'  3.0–7.0 s    FIRST PROOF on screen by ~5 s (≤ 7 s): a ledger, a verse card, a crossed-out date — never set-up (2026-12-16)',
         f'  ≤ 8 s        never answer the hook here; tease it',
-        f'  {fi0:4.1f}–{fi1:4.1f} s first instalment: one concrete new fact/picture (the "small second hook")',
+        f'  {fi0:4.1f}–{fi1:4.1f} s second instalment: one concrete new fact/picture (the "small second hook")',
         f'  {s0 * dur:4.1f}–{s1 * dur:4.1f} s re-hook (reframe: new number / witness / reversal / reveal)',
         f'  {a0 * dur:4.1f}–{a1 * dur:4.1f} s the answer, in one plain line the viewer half-guessed',
         f'  {a1 * dur:4.1f}–{dur - 2:4.1f} s second turn: why it matters to YOU (no wrap-up words)',

@@ -1,0 +1,15 @@
+{
+  "frame0_subject": "Joseph asleep in the dark; his eyes snap open at ~0.5 s",
+  "line1_subject": "Joseph ('the man who raised Jesus')",
+  "subject_match": true,
+  "familiar_shown": true,
+  "familiar_named": "Jesus",
+  "cut1_keeps_subject": true,
+  "hook_kind": "concrete",
+  "first_instalment": "not one sentence",
+  "key_word": "never",
+  "answer": "He wakes up",
+  "promise": "the Bible never gives Joseph one spoken line — the video proves it (the WHO SPEAKS? ledger) and shows what he does instead",
+  "paid": "Jesus",
+  "_note": "live upload = joseph_v2.mp4 (41.6 s, 70.3 % stayed). Filled 2026-12-16 from the frames: 1-fps strip + full frames."
+}

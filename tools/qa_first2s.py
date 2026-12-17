@@ -158,6 +158,8 @@ def main():
     ap.add_argument('--still', action='append', default=[])
     ap.add_argument('--words')
     ap.add_argument('--hook', help='the headline text you put on screen at frame 0 (to check its length)')
+    ap.add_argument('--plan', help='Christian channel: docs/<name>/hook_plan.json -> also print the 0-7 s HOOK SCORECARD '
+                    '(tools/hook_scorecard.py; opt-in, the default output is unchanged)')
     a = ap.parse_args()
 
     rows = []
@@ -217,6 +219,11 @@ def main():
         sim = 1 - float(np.abs(cv2.cvtColor(lf, cv2.COLOR_RGB2GRAY).astype(np.float32) - g[0]).mean()) / 255
         rows.append(('F12', 'last frame ≈ frame 0 (loop)', f'{sim:.2f}', 'INFO', ''))
 
+    if a.plan and a.words:
+        # 2026-12-16 (Christian channel, --plan): the 0-7 s HOOK SCORECARD is the verdict. The headline (F5) and the frame-0
+        # light (F1/F2) become advice: Joseph (70.3 % stayed) had no headline and a dim frame 0; Forgive v7 (50 %) had a
+        # headline and a brighter frame. Without --plan nothing changes.
+        rows = [(c[0], c[1], c[2], 'WARN' if c[3] == 'FAIL' and c[0] in ('F1', 'F2', 'F5') else c[3], c[4]) for c in rows]
     print(f'\nFIRST-2-SECONDS CHECK — {a.video}')
     fails = 0
     for c in rows:
@@ -224,6 +231,12 @@ def main():
         print(f'  {c[0]:<4} {c[3]:<4} {c[1]:<32} {c[2]:>12}   {"" if c[3] in ("PASS", "INFO") else "→ " + c[4]}')
     warns = sum(c[3] == 'WARN' for c in rows)
     print(f'\n  {"FAIL" if fails else "WARN" if warns else "PASS"} — {fails} fail, {warns} warn')
+    if a.plan and a.words:
+        # 2026-12-16: the 0-7 s score is the Christian channel's verdict. F5 (no headline) is demoted to advice there:
+        # Joseph (70.3 % stayed) had no headline; Forgive v7 (50 %) had one.
+        hs = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hook_scorecard.py'),
+                             '--video', a.video, '--words', a.words, '--plan', a.plan])
+        fails += hs.returncode != 0          # hook score < 70 = rewrite the hook
     sys.exit(1 if fails else 0)
 
 

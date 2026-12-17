@@ -28,7 +28,11 @@ FAMILIES = {
     'time-stamp':          ('Time stamp',            {'history'}),
     'pov':                 ('POV',                   {'story', 'question'}),
     'shocking-claim':      ('Shocking true claim',   {'debate', 'argument', 'question'}),
+    # 2026-12-16 (retention max, Christian channel only — offered only with the default Christian log):
+    'hidden-detail':       ('Known story, hidden detail', {'story', 'interpretation', 'mystery'}),
+    'three-way':           ('Three-way comparison',  {'question', 'story', 'argument'}),
 }
+CHRISTIAN_ONLY = {'hidden-detail', 'three-way'}
 TYPES = sorted({t for _, ts in FAMILIES.values() for t in ts})
 LOG = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs', 'opener_log.md')
 
@@ -64,7 +68,7 @@ def main():
     last6 = [r['family'] for r in rows[-6:]]
     out = []
     for fid, (name, types) in FAMILIES.items():
-        if a.type not in types:
+        if a.type not in types or (fid in CHRISTIAN_ONLY and os.path.abspath(a.log) != os.path.abspath(LOG)):
             continue
         why = []
         blocked = False

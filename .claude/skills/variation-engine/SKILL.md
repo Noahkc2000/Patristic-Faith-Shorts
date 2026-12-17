@@ -17,8 +17,8 @@ retention — but only variety of the SHAPE. The quality contracts never vary.
 ## 1. The model: fixed contracts + rotating variables
 | FIXED (every video, never rotated) | ROTATED (every video, logged, checked) |
 |---|---|
-| Swipe-stop contract: motion + sound on frame 0, whole hook on screen by frame 6, key word ≤ 1.2 s, a visible EVENT at ~1 s, first cut escalates (swipe-stopper) | Opener family (14) · hook length (snap / standard / held / double) |
-| Never answer the hook before ~8 s; a new concrete fact by ~12–18 s | Structure (13) and where its answer lands (55–85 %) |
+| Swipe-stop contract: motion + sound on frame 0, whole hook on screen by frame 6, key word ≤ 1.2 s, a visible EVENT at ~1 s, first cut escalates (swipe-stopper) | Opener family (16) · hook length (snap / standard / held / double) |
+| Never answer the hook before ~8 s; the FIRST PROOF on screen by ≤ 7 s, a second instalment by ~12–18 s; the 0–7 s meaning rules (frame-0 subject = line-1 subject, a familiar figure kept through the first cut, a concrete hook) — `tools/hook_scorecard.py` ≥ 85 (swipe-stopper PLAYBOOK_0_7S, 2026-12-16) | Structure (13) and where its answer lands (55–85 %) |
 | One question open at every second; but/therefore chain; one picture per sentence (retention-script) | Re-hook TYPE (6) and POSITION (early / mid / late) |
 | Clarity Pass: one message, every WHY said, every symbol named, readable on mute | Camera grammar (7) · edit rhythm (4) |
 | Honesty, reverence, Scripture on screen, sources in the pinned comment | Colour arc (7) · through-line device (7) |
