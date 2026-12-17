@@ -52,6 +52,11 @@ export type ProShadeOpts = {
   cel?: number;
   /** softness of the cel step (0.02 = crisp, 0.12 = soft). Default 0.05 */
   celSoft?: number;
+  /** FACE ZONE: how much of the cel shadow + occlusion is kept on the head (0 = none … 1 = all). Default 0.2 — small
+   *  face lines (brows, eyes) would otherwise throw blotchy shadows that read as bruises or dirt on a face */
+  face?: number;
+  /** head centre above the feet in rig units (the storybook head ≈ 560) */
+  headY?: number;
 };
 export type ProGradeName = 'clean' | 'dawn' | 'noon' | 'golden' | 'dusk' | 'night' | 'lamp' | 'storm' | 'holy' | 'grief' | 'hellfire';
 export type ProFinishOpts = {
@@ -138,6 +143,10 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
   const fall = Math.min(0.3, Math.max(0, sh?.falloff ?? 0.12));
   const cel = Math.min(0.4, Math.max(0, sh?.cel ?? 0.18));
   const celSoft = Math.min(0.2, Math.max(0.01, sh?.celSoft ?? 0.05));
+  const faceKeep = Math.min(1, Math.max(0, sh?.face ?? 0.2));
+  const hy = y - (sh?.headY ?? 560) * s, hz = 200 * s;       // head-zone "lamp": N·L = hz / dist → 1 at the head centre
+  const fz = (v: number) => Math.min(1, Math.max(0, (v - 0.62) / (0.8 - 0.62)));   // N·L → zone weight (d ≲ 150·s full)
+  const zoneTab = Array.from({length: 21}, (_, i) => (fz(i / 20) * (1 - faceKeep)).toFixed(3)).join(' ');
   // cel ramp: diffuse value v (flat = sin 40° ≈ 0.64) → 1 in the light, (1 − cel) past the terminator at v ≈ 0.5
   const celTab = Array.from({length: 41}, (_, i) => {
     const v = i / 40, u = Math.min(1, Math.max(0, (v - (0.5 - celSoft)) / (2 * celSoft)));
@@ -181,6 +190,19 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
             </>
           ) : <feMerge result="body0"><feMergeNode in="SourceGraphic" /></feMerge>}
 
+          {/* --- face zone (grey, 1 = protect): a point light just above the head centre gives a radial falloff --- */}
+          {sh && faceKeep < 1 ? (
+            <>
+              <feDiffuseLighting in="SourceAlpha" surfaceScale={0} diffuseConstant={1} lightingColor="#ffffff" result="hz0">
+                <fePointLight x={x} y={hy} z={hz} />
+              </feDiffuseLighting>
+              <feComponentTransfer in="hz0" result="zone">
+                <feFuncR type="table" tableValues={zoneTab} /><feFuncG type="table" tableValues={zoneTab} /><feFuncB type="table" tableValues={zoneTab} />
+              </feComponentTransfer>
+              <feColorMatrix in="zone" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 0 0 0 1" result="keepA" />
+            </>
+          ) : (<><feFlood floodColor="#000000" result="zone" /><feFlood floodColor="#000000" floodOpacity={1} result="keepA" /></>)}
+
           {/* --- cel shadow per PART: the ink lines cut the figure into parts; each part becomes its own soft bump, lit
                 from the key direction, and stepped into light / shadow (brightness only — skin hue never moves) --- */}
           {sh && cel > 0 ? (
@@ -193,7 +215,8 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
               <feComponentTransfer in="pl" result="celMap">
                 <feFuncR type="table" tableValues={celTab} /><feFuncG type="table" tableValues={celTab} /><feFuncB type="table" tableValues={celTab} />
               </feComponentTransfer>
-              <feBlend in="body0" in2="celMap" mode="multiply" result="bodyC0" />
+              <feComposite in="celMap" in2="zone" operator="arithmetic" k1={-1} k2={1} k3={1} k4={0} result="celMapZ" />
+              <feBlend in="body0" in2="celMapZ" mode="multiply" result="bodyC0" />
               <feComposite in="bodyC0" in2="SourceAlpha" operator="in" result="bodyC" />
             </>
           ) : <feMerge result="bodyC"><feMergeNode in="body0" /></feMerge>}
@@ -206,7 +229,8 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
               <feComposite in="occB" in2="inkM" operator="out" result="occC" />
               <feFlood floodColor="#000000" floodOpacity={occ} />
               <feComposite in2="occC" operator="in" result="occD" />
-              <feComposite in="occD" in2="SourceAlpha" operator="in" result="occIn" />
+              <feComposite in="occD" in2="keepA" operator="in" result="occK" />
+              <feComposite in="occK" in2="SourceAlpha" operator="in" result="occIn" />
               <feMerge result="body1"><feMergeNode in="bodyC" /><feMergeNode in="occIn" /></feMerge>
             </>
           ) : <feMerge result="body1"><feMergeNode in="bodyC" /></feMerge>}
@@ -228,7 +252,7 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
           {/* --- silhouette weight: heavier outer contour, heaviest on the shadow side --- */}
           {ink && sil > 0 ? (
             <>
-              <feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="table" tableValues="0 0 0 1 1" /></feComponentTransfer>
+              <feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="table" tableValues="0 0.6 1 1 1 1 1 1" /></feComponentTransfer>
               {/* a crescent: the solid silhouette pushed AWAY from the light by `sil` and laid under the body → the extra
                   weight is full on the shadow side and tapers to nothing at the sides; the lit side keeps its rim */}
               <feOffset in="solid" dx={away[0] * sil} dy={away[1] * sil} result="dilO" />
@@ -237,7 +261,13 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
               <feGaussianBlur in="dilAll" stdDeviation={Math.max(0.35, 0.5 * s)} result="dilS" />
               <feFlood floodColor={inkCol} />
               <feComposite in2="dilS" operator="in" result="contour" />
-              <feMerge><feMergeNode in="contour" /><feMergeNode in="body2" /></feMerge>
+              {/* drawn ON TOP of the body, minus a copy of the body shifted TOWARD the light: the result is the outside
+                  crescent PLUS the outer edge of the body on the shadow side, so the new weight and the rig's own outline
+                  read as ONE line (no light gap from anti-aliasing, rim or light-wrap rings); the lit side is untouched */}
+              <feComponentTransfer in="SourceAlpha" result="solidHard"><feFuncA type="table" tableValues="0 1 1 1 1 1 1 1" /></feComponentTransfer>
+              <feOffset in="solidHard" dx={-away[0] * Math.max(0.8, 2.6 * s)} dy={-away[1] * Math.max(0.8, 2.6 * s)} result="towardL" />
+              <feComposite in="contour" in2="towardL" operator="out" result="contourTop" />
+              <feMerge><feMergeNode in="body2" /><feMergeNode in="contourTop" /></feMerge>
             </>
           ) : <feMerge><feMergeNode in="body2" /></feMerge>}
         </filter>
@@ -264,17 +294,17 @@ export type ProGrade = {
   label: string;
 };
 export const PRO_GRADES: Record<ProGradeName, ProGrade> = {
-  clean:    {lift: [0, 0.002, 0.008],     gamma: [1, 1, 1],          gain: [1.0, 1.0, 0.995],  contrast: 0.14, sat: 1.0,  edgeSat: 0.80, edgeDim: 0.985, pool: '#FFF1DC', poolAmt: 0.10, label: 'neutral, a touch of contrast and depth'},
-  dawn:     {lift: [0.004, 0.003, 0.010], gamma: [1, 1, 1],          gain: [1.01, 1.0, 0.99],  contrast: 0.12, sat: 0.98, edgeSat: 0.80, edgeDim: 0.985, pool: '#FFE2CC', poolAmt: 0.10, label: 'hope: peach light, lavender darks'},
-  noon:     {lift: [0, 0.002, 0.008],     gamma: [1, 1, 1],          gain: [1.0, 1.0, 1.0],    contrast: 0.16, sat: 0.99, edgeSat: 0.82, edgeDim: 0.99, pool: '#FFFBEE', poolAmt: 0.08, label: 'exposure / judgment: white light, crisp'},
-  golden:   {lift: [0.002, 0.002, 0.010], gamma: [1, 1, 1],          gain: [1.012, 1.0, 0.985], contrast: 0.13, sat: 0.98, edgeSat: 0.78, edgeDim: 0.985, pool: '#FFE3B8', poolAmt: 0.11, label: 'warmth / revelation: amber light, cooler darks'},
-  dusk:     {lift: [0.002, 0.002, 0.012], gamma: [1, 1, 1],          gain: [1.008, 0.998, 0.99], contrast: 0.13, sat: 0.98, edgeSat: 0.76, edgeDim: 0.98, pool: '#FFD9BC', poolAmt: 0.10, label: 'ending / trial: rose light, blue-violet darks'},
-  night:    {lift: [0, 0.003, 0.014],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.12, sat: 0.98, edgeSat: 0.74, edgeDim: 0.98, pool: '#FFE0B4', poolAmt: 0.10, label: 'mystery: deep blue darks, warm practicals'},
-  lamp:     {lift: [0.002, 0.002, 0.010], gamma: [1, 1, 1],          gain: [1.012, 1.0, 0.985], contrast: 0.14, sat: 0.98, edgeSat: 0.74, edgeDim: 0.98, pool: '#FFD9A6', poolAmt: 0.12, label: 'lamplight study: warm pool, cool room'},
-  storm:    {lift: [0, 0.003, 0.008],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.16, sat: 0.94, edgeSat: 0.76, edgeDim: 0.98, pool: '#EEF2F0', poolAmt: 0.06, label: 'chaos: green-grey, hard contrast'},
-  holy:     {lift: [0.004, 0.004, 0.008], gamma: [1, 1, 1],          gain: [1.008, 1.004, 0.995], contrast: 0.10, sat: 0.99, edgeSat: 0.82, edgeDim: 0.99, pool: '#FFF4DA', poolAmt: 0.14, label: 'divine light: luminous warm, soft darks'},
-  grief:    {lift: [0, 0.002, 0.012],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.12, sat: 0.95, edgeSat: 0.74, edgeDim: 0.98, pool: '#ECE8F2', poolAmt: 0.06, label: 'sorrow: muted, cool'},
-  hellfire: {lift: [0, 0.002, 0.010],     gamma: [1, 1, 1],          gain: [1.01, 0.998, 0.99], contrast: 0.13, sat: 0.96, edgeSat: 0.78, edgeDim: 0.98, pool: '#FFC898', poolAmt: 0.09, label: 'fire in darkness: hot lights, near-black blue darks'},
+  clean:    {lift: [0, 0.002, 0.008],     gamma: [1, 1, 1],          gain: [1.0, 1.0, 0.995],  contrast: 0.14, sat: 1.0,  edgeSat: 0.73, edgeDim: 0.985, pool: '#FFF1DC', poolAmt: 0.10, label: 'neutral, a touch of contrast and depth'},
+  dawn:     {lift: [0.004, 0.003, 0.010], gamma: [1, 1, 1],          gain: [1.01, 1.0, 0.99],  contrast: 0.12, sat: 0.98, edgeSat: 0.73, edgeDim: 0.985, pool: '#FFE2CC', poolAmt: 0.10, label: 'hope: peach light, lavender darks'},
+  noon:     {lift: [0, 0.002, 0.008],     gamma: [1, 1, 1],          gain: [1.0, 1.0, 1.0],    contrast: 0.16, sat: 0.99, edgeSat: 0.75, edgeDim: 0.99, pool: '#FFFBEE', poolAmt: 0.08, label: 'exposure / judgment: white light, crisp'},
+  golden:   {lift: [0.002, 0.002, 0.010], gamma: [1, 1, 1],          gain: [1.012, 1.0, 0.985], contrast: 0.13, sat: 0.98, edgeSat: 0.71, edgeDim: 0.985, pool: '#FFE3B8', poolAmt: 0.11, label: 'warmth / revelation: amber light, cooler darks'},
+  dusk:     {lift: [0.002, 0.002, 0.012], gamma: [1, 1, 1],          gain: [1.008, 0.998, 0.99], contrast: 0.13, sat: 0.98, edgeSat: 0.69, edgeDim: 0.98, pool: '#FFD9BC', poolAmt: 0.10, label: 'ending / trial: rose light, blue-violet darks'},
+  night:    {lift: [0, 0.003, 0.014],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.12, sat: 0.98, edgeSat: 0.67, edgeDim: 0.98, pool: '#FFE0B4', poolAmt: 0.10, label: 'mystery: deep blue darks, warm practicals'},
+  lamp:     {lift: [0.002, 0.002, 0.010], gamma: [1, 1, 1],          gain: [1.012, 1.0, 0.985], contrast: 0.14, sat: 0.98, edgeSat: 0.67, edgeDim: 0.98, pool: '#FFD9A6', poolAmt: 0.12, label: 'lamplight study: warm pool, cool room'},
+  storm:    {lift: [0, 0.003, 0.008],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.16, sat: 0.94, edgeSat: 0.69, edgeDim: 0.98, pool: '#EEF2F0', poolAmt: 0.06, label: 'chaos: green-grey, hard contrast'},
+  holy:     {lift: [0.004, 0.004, 0.008], gamma: [1, 1, 1],          gain: [1.008, 1.004, 0.995], contrast: 0.10, sat: 0.99, edgeSat: 0.75, edgeDim: 0.99, pool: '#FFF4DA', poolAmt: 0.14, label: 'divine light: luminous warm, soft darks'},
+  grief:    {lift: [0, 0.002, 0.012],     gamma: [1, 1, 1],          gain: [0.995, 1.0, 1.0],  contrast: 0.12, sat: 0.95, edgeSat: 0.67, edgeDim: 0.98, pool: '#ECE8F2', poolAmt: 0.06, label: 'sorrow: muted, cool'},
+  hellfire: {lift: [0, 0.002, 0.010],     gamma: [1, 1, 1],          gain: [1.01, 0.998, 0.99], contrast: 0.13, sat: 0.96, edgeSat: 0.71, edgeDim: 0.98, pool: '#FFC898', poolAmt: 0.09, label: 'fire in darkness: hot lights, near-black blue darks'},
 };
 /** saturation boost at the focal centre (skin-checked together with the grades by tools/qa_skin_grade.py) */
 export const PRO_CENTRE_SAT = 1.04;
@@ -325,7 +355,7 @@ export const ProFinishOverlay: React.FC<{fin: ResolvedFinish; light: SceneLight}
   const [fx, fy] = fin.focus;
   const at = `${(fx * 100).toFixed(1)}% ${(fy * 100).toFixed(1)}%`;
   const edgeSat = 1 - (1 - g.edgeSat) * fin.hierarchy, edgeDim = 1 - (1 - g.edgeDim) * fin.hierarchy;
-  const mask = `radial-gradient(ellipse 62% 44% at ${at}, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 70%, rgba(0,0,0,1) 100%)`;
+  const mask = `radial-gradient(ellipse 62% 44% at ${at}, rgba(0,0,0,0) 24%, rgba(0,0,0,0.6) 62%, rgba(0,0,0,1) 92%)`;
   // the focal area gains a little colour (vibrance) while the edges lose some: the subject is the most colourful thing
   const centreSat = 1 + (PRO_CENTRE_SAT - 1) * fin.hierarchy;
   const centreMask = `radial-gradient(ellipse 46% 32% at ${at}, rgba(0,0,0,1) 0%, rgba(0,0,0,0.6) 55%, rgba(0,0,0,0) 100%)`;
