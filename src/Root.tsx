@@ -73,6 +73,7 @@ import {UnforgivableVideo, unforgivableDuration} from './unforgivable/Unforgivab
 import {HellVideo, hellDuration} from './hell/HellVideo';
 import {WmVideo, wmDuration} from './wisemen/WmVideo';
 import {XmVideo, xmDuration} from './christmas/XmVideo';
+import {ProVfxTest, PRO_VFX_SECTION, PRO_VFX_SECTIONS} from './fx/pro/ProVfxTest';
 import {XmThumb} from './christmas/XmScenes';
 import {XmThumb2} from './christmas/XmThumb2';
 import {WmThumb} from './wisemen/WmScenes';
@@ -220,6 +221,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HellVideo" component={HellVideo} durationInFrames={hellDuration} fps={FPS} width={W} height={H} />
     <Composition id="HellThumb" component={HellThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="WmVideo" component={WmVideo} durationInFrames={wmDuration} fps={FPS} width={W} height={H} />
+    <Composition id="ProVfxTest" component={ProVfxTest} durationInFrames={PRO_VFX_SECTION * PRO_VFX_SECTIONS} fps={FPS} width={W} height={H} />
     <Composition id="XmVideo" component={XmVideo} durationInFrames={xmDuration} fps={FPS} width={W} height={H} />
     <Composition id="XmThumb" component={XmThumb} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'a'}} />
     <Composition id="XmThumb2" component={XmThumb2} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'd'}} />
