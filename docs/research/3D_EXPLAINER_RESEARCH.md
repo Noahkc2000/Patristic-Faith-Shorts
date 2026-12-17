@@ -84,3 +84,15 @@ summaries. Re-open the links on the PC when a detail matters.
   [TechCrunch 2026-07-20](https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/)
 - Blender 5.2 API facts (Principled BSDF socket names, AgX, DOF, interpolation modes) were read directly from the installed
   `bpy` 5.2.5, not from the web.
+
+## R2 — retention pass (2026-12-17, for the Bolts rewrite)
+What other analysts say about the genre leader's Shorts (third-party analyses, NOT measured data — treat as hypotheses):
+- 30–45 s, sweet spot ≈ 35 s; ≈ 160 wpm; one question per video; content starts immediately and ends abruptly → rewatch.
+- Five phases: visceral hook (0–5 s) → contextual pivot ("You see…", "Now…") → mechanical escalation → twist → closing
+  line that feeds back into the opening.
+- Every noun and verb is shown literally (1:1 sync); calm, steady narration over intense visuals; no intro, no call to
+  action at the start; the channel's mark lives inside the 3D scene.
+- Benchmarks for "viewed vs swiped" from marketing blogs (unconfirmed by YouTube): ≥ 70 % strong, < 50 % = hook problem.
+Sources: github.com/meris01/zackdfilms-creator (SKILL.md), vehamarket.us (Zack D Films 35-second Shorts), ivideonow.com
+(why Zack D Films dominates), everpop.app (viewed vs swiped benchmarks), vidiq.com (Shorts algorithm).
+Applied as rules: zack-style-3d/references/SCRIPT.md §9.
