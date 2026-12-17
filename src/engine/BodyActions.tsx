@@ -99,7 +99,11 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
 
   const k = st.legs === 'kneel' ? clamp(st.drop / KNEEL_DROP) : st.legs === 'sit' ? clamp(st.drop / SIT_DROP) : 0;
   const legDrop = st.drop;
-  const sK = (-HIP - legDrop) / -HIP;                              // lower body squash (hips lower, feet stay)
+  // kneeling: the shins fold under, so the robe from hip to floor gets shorter (squash). Sitting: the thighs point at the camera
+  // (hidden behind the lap) but the shins keep their full length — no squash, the robe is cut at the knees instead
+  const sitting = st.legs === 'sit';
+  const sK = sitting ? 1 : (-HIP - legDrop) / -HIP;
+  const cutY = HIP + (sitting ? legDrop : 0);                       // top of the lower piece (rig units, before the squash)
   const wK = 1 + (st.legs === 'kneel' ? 0.1 : st.legs === 'sit' ? 0.07 : 0.02 * clamp(legDrop / 40)) * Math.max(k, clamp(legDrop / 40));
   const hingeRot = Math.sign(st.hinge) * Math.max(0, Math.abs(st.hinge) - 10) * (1 - frontK) * dir;
   const bd = bowDrop(st.hinge, frontK);
@@ -123,7 +127,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
         <filter id={`${uid}sb`} x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation={sh.blur * 0.55} /></filter>
         {split && <>
           {/* the lower piece's top is rounded like a seat (no square robe corners poking out behind a bowed torso) */}
-          <clipPath id={`${uid}lo`}><path d={`M ${X - 4000} ${Y + 4000} L ${X - 4000} ${Y + (HIP + 6) * s} L ${X - 150 * s} ${Y + (HIP + 6) * s} Q ${X} ${Y + (HIP - 66) * s} ${X + 150 * s} ${Y + (HIP + 6) * s} L ${X + 4000} ${Y + (HIP + 6) * s} L ${X + 4000} ${Y + 4000} Z`} /></clipPath>
+          <clipPath id={`${uid}lo`}><path d={`M ${X - 4000} ${Y + 4000} L ${X - 4000} ${Y + (cutY + 6) * s} L ${X - 150 * s} ${Y + (cutY + 6) * s} Q ${X} ${Y + (cutY - 66) * s} ${X + 150 * s} ${Y + (cutY + 6) * s} L ${X + 4000} ${Y + (cutY + 6) * s} L ${X + 4000} ${Y + 4000} Z`} /></clipPath>
           <clipPath id={`${uid}up`}><rect x={X - 4000} y={Y + (HIP - 10) * s - 4000} width={8000} height={4000} /></clipPath>
           <clipPath id={`${uid}ar`}><rect x={X - 4000} y={Y + (HIP - 12) * s} width={8000} height={4000} /></clipPath>
           <clipPath id={`${uid}cap`}><rect x={X - 4000} y={hipY - 4000} width={8000} height={4000} /></clipPath>
