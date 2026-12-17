@@ -291,6 +291,8 @@ export const S8: React.FC<ShotProps> = ({t}) => {
         <Cam t={t} keys={[{t: T.window - 0.15, x: 660, y: 1150, z: 1.25}, {t: T.night2, x: 650, y: 1150, z: 1.34, ease: 'sine'}]}>
           <PoorRoom t={t} shutter={1} />
           <ellipse cx={420} cy={1100} rx={700} ry={620} fill="#FFB45A" opacity={0.22} style={{filter: 'blur(40px)', mixBlendMode: 'screen'}} />
+          <path d={`M ${WIN.x + 10} ${WIN.y + 20} L ${WIN.x + WIN.w - 10} ${WIN.y + 20} L 860 1660 L 380 1660 Z`} fill="#D8E4FF" opacity={0.26} style={{filter: 'blur(10px)', mixBlendMode: 'screen'}} />
+          <rect x={-400} y={1500} width={420} height={600} fill="#000" opacity={0.45} style={{filter: 'blur(30px)'}} />
           <ellipse cx={620} cy={1640} rx={360} ry={110} fill="#BFD0F4" opacity={0.42} style={{filter: 'blur(18px)', mixBlendMode: 'screen'}} />
           <FlyingPouch t={t} t0={T.window - 0.15} t1={T.window + 0.12} from={[WIN.x + 100, WIN.y + 150]} to={[620, 1640]} s={1.3} seed={1} />
         </Cam>
@@ -328,7 +330,7 @@ export const S10: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="sa10" grade="exile" light={MOON} particles={null}>
       <Svg>
-        <Cam t={t} keys={[{t: T.third - 0.1, x: 380, y: 1200, z: 1.4}, {t: T.caught - 0.2, x: 440, y: 1190, z: 1.45, ease: 'sine'}, {t: T.caught + 0.1, x: 580, y: 1150, z: 1.42, ease: 'expo'}, {t: T.itwas, x: 590, y: 1150, z: 1.46, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.third - 0.1, x: 380, y: 1200, z: 1.4}, {t: T.caught - 0.2, x: 440, y: 1190, z: 1.45, ease: 'sine'}, {t: T.caught + 0.3, x: 580, y: 1150, z: 1.42, ease: 'cubic'}, {t: T.itwas, x: 590, y: 1150, z: 1.46, ease: 'sine'}]}>
           <NightStreet t={t} />
           {/* the father waits in the dark doorway, then lunges and catches the cloak */}
           <CharacterRig look={FATHER} x={lerp(170, 590, grab)} y={1700} scale={0.95} t={t} seed={44} turn={0.35} turnMode="threeQuarter"
@@ -473,7 +475,7 @@ export const S15: React.FC<ShotProps> = ({t}) => {
     return (
       <Wrap t={t} seed="sa15" grade="covenant" light={LAMP} particles={null}>
         <Svg>
-          <Cam t={t} keys={[{t: T.gave - 0.1, x: 540, y: 1140, z: 1.12}, {t: T.now, x: 520, y: 1120, z: 1.2, ease: 'sine'}]}>
+          <Cam t={t} keys={[{t: T.gave - 0.1, x: 600, y: 1140, z: 1.12}, {t: T.now, x: 780, y: 1060, z: 1.02, ease: 'sine'}]}>
             <NightStreet t={t} lit={1.8} />
             <ellipse cx={560} cy={1640} rx={520} ry={150} fill="#FFB45A" opacity={0.3} style={{filter: 'blur(24px)', mixBlendMode: 'screen'}} />
             <CharacterRig look={NICK_NIGHT} x={lerp(640, 900, walk)} y={lerp(1740, 1660, walk)} scale={lerp(0.95, 0.78, walk)} t={t} seed={35} back walking walkSpeed={0.8} holy light={MOON} />
@@ -482,7 +484,7 @@ export const S15: React.FC<ShotProps> = ({t}) => {
       </Wrap>
     );
   }
-  const k = smooth((t - (T.now - 0.1)) / 1.4);
+  const k = 0.4 + 0.6 * smooth((t - (T.now - 0.1)) / 1.3);   // a few windows already lit; the rest come on as he says it
   return (
     <Wrap t={t} seed="sa15b" grade="revelation" light={LAMP} particles={null}>
       <Svg>
