@@ -8,7 +8,7 @@ from blender_engine import cutaway
 from blender_engine.camera_and_motion import CamRig
 from blender_engine.human import Human
 
-SHOT = dict(frames=60, fps=30, bloom=True, bloom_args=dict(threshold=1.5, strength=0.35, size=0.6))
+SHOT = dict(frames=60, fps=30, bloom=False)
 
 
 def build(ctx):
@@ -18,7 +18,7 @@ def build(ctx):
     ck = K.cockpit(g)
     K.interior_light()
     K.fly(sc["clouds"], 1, ctx.frames + 30, -85.0 * (ctx.frames + 30) / 30)
-    cap = K.captain()
+    cap = K.captain(shirt="#4A5563")  # sunlit from outside: mid grey so it never burns to a white blob
     cap.arm.matrix_world = K.place_out_of_window(cap)
     cap.pose(1, K.with_legs(K.FLAIL_B), frames=1, stagger=False)
     knee = K.bone_world(cap, "calf_l", 1)

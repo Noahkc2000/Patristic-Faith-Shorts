@@ -78,3 +78,11 @@
   "One small part everything hung on" is still a good way in, but no longer required.
 - Tagline "Hard to believe. Easy to see." Logo = sounding line + orange lead weight (projects/_brand/HARD_TO_FATHOM_BRAND_BRIEF.md). Never write "HTF".
 - "Linchpin" still routes here; private audio stays in afa-sfx-private/linchpin/<video>/ (old folder name, on purpose).
+
+## Bolts v2 (2026-12-17)
+- A copied object (`obj.copy()`) SHARES the original's animation action → both move identically and z-fight in stripes. Call `animation_data_clear()` on the copy before animating it.
+- Size held props to the HANDS: the engineer's bolt came in at scale 1.0 (bat-sized); a real bolt is ~0.04. Small objects read better on a tray in the foreground with a rack focus to the face.
+- `cut_on` phrases in spec.json must be UNIQUE in the script ("The", "but", "so" matched the wrong word and forced a 1.88× speed-up). Use 2–3 word phrases.
+- A light shirt lit by full sun from outside a window burns into a shapeless white blob (worse with bloom). For people seen against the sky: mid/dark clothes in that shot and `bloom=False`.
+- Labels whose points are close collide: use the opt-in callout `"rise"` (px, + up / − down) to separate them.
+- Speed on the PC (GTX 1050 Ti, `fast` preset): objects ≈ 15–25 s/frame, one person outdoors ≈ 30 s, two people in a closed cockpit ≈ 80–150 s/frame (light bouncing in a box). Plan long renders by counting these.

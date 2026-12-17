@@ -28,7 +28,7 @@ export const Callout: React.FC<{c: CalloutT; f: number; len: number; p: [number,
     const dx = side === 'right' ? 1 : -1;
     // elbow leader: up-and-out 45°, then horizontal to the label
     let ex = p[0] + dx * 120;
-    let ey = p[1] - 120;
+    let ey = p[1] - 120 - (c.rise ?? 0);  // rise (opt-in): move the label up (+) or down (−) to avoid another label
     ey = Math.max(H * SAFE.y0 + fs, Math.min(H * SAFE.y1 - fs, ey));
     let lx = ex + dx * 90;
     if (side === 'right') lx = Math.min(lx, W * SAFE.x1 + 80 - labW);

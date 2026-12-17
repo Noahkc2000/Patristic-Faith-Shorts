@@ -8,6 +8,7 @@ export type Callout = {
   at?: number;               // seconds into the shot
   dur?: number;              // seconds on screen (default 1.6)
   side?: 'left' | 'right';
+  rise?: number;
   color?: string;            // ring/line accent (default the video accent)
 };
 

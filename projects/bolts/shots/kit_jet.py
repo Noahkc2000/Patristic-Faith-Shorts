@@ -487,11 +487,11 @@ def sky_scene(hole=False, captain_glass=True, clouds=True, deck=True, seed=3, ex
 
 
 # ------------------------------------------------------------------------------------------------------ the captain
-def captain(name="Captain", seed=21):
+def captain(name="Captain", seed=21, shirt="#C8D2DE"):
     from blender_engine.human import Human
     h = Human(name, gender=1.0, age=0.72, muscle=0.5, weight=0.55, height=0.55, seed=seed, skin="skin_light",
               hair="short", hair_color="#4A3A2C",
-              outfit=dict(shirt="#C8D2DE", top="longsleeve", neck="crew", pants="#1D2433", shoes="#16181C"))
+              outfit=dict(shirt=shirt, top="longsleeve", neck="crew", pants="#1D2433", shoes="#16181C"))
     return h
 
 

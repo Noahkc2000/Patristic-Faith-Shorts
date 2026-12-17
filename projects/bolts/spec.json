@@ -12,7 +12,7 @@
    "sfx": [{"kit": "bolts_wind_roar", "at": 0.0, "db": -15}, {"kit": "bolts_decomp_bang", "at": 0.0, "db": -16}]},
   {"shot": "s02_cause", "cut_on": "The cause", "enter": "whip",
    "callouts": [{"point": "RIGHT", "text": "RIGHT SIZE", "at": 0.9, "dur": 2.0, "side": "left"},
-                {"point": "THIN", "text": "0.66 MM THINNER", "at": 1.1, "dur": 1.9, "side": "right", "color": "#FF4D4D"}]},
+                {"point": "THIN", "text": "0.66 MM THINNER", "at": 1.1, "dur": 1.9, "side": "right", "rise": -300, "color": "#FF4D4D"}]},
   {"shot": "s03_night", "cut_on": "The night", "enter": "cut",
    "callouts": [{"xy": [0.5, 0.26], "text": "BIRMINGHAM · JUNE 1990", "at": 0.1, "dur": 1.6, "side": "right"}],
    "sfx": [{"kit": "bolts_hangar", "at": 0.0, "db": -24}, {"kit": "bolts_glass_seat", "at": 1.6, "db": -15}]},
