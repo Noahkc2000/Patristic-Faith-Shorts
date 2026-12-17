@@ -68,6 +68,17 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   before building/fixing ANY set, landscape, sky, tree, tomb or city: research the place + hour first, silhouette → big–medium–small,
 #   mountains never pyramids (`MountainRange`), trees per place (olive/cypress/palm/fig/almond), skies with cloud form, fill empty
 #   space only with what belongs, nothing blocks the action, one rope lashing per wrist on ALL crosses (Christ too — owner 2026-12-10).
+# ★★ PRO CHANNEL UPGRADE (owner 2026-12-16, Christian channel: "a professional feel where people think I have over a couple
+#   hundred thousand subscribers"): audit + roadmap `docs/assessment/2026-12-16_PRO_CHANNEL_AUDIT.md` (§3 = 8 rules for every
+#   new video: no rows, every arm has a job, colour script per section, fill the bottom third, ≤ 2 text items + caption, one
+#   spectacle beat, ≥ 3 non-literal pictures, key-light side + cast shadow). Six new opt-in kits + skills — load the matching
+#   one when planning/building: `.claude/skills/creative-visuals/` (src/creative/, `CreativeKitTest`), `.claude/skills/pro-vfx/`
+#   (src/fx/pro/, `ProVfxTest`), `.claude/skills/face-acting/` (src/engine/FacePerformance.tsx `performance=`, `FaceActingSheet`),
+#   `animation-physics/references/08_MOTION_LIBRARY.md` (src/engine/MotionLibrary.ts + BodyActions.tsx `BodyActor`,
+#   `MotionLibrarySheet`, `npx tsx tools/qa_motion_library.ts`), `.claude/skills/pro-look/` (src/engine/ProLook.tsx `<ProLook>`,
+#   `ProLookCompare`), `.claude/skills/channel-growth/` (series, packaging, sound: src/engine/SoundKit.tsx, tools/make_sting.py,
+#   music_carve.py, make_srt.py, qa_package.py). Owner summaries: docs/research/{CREATIVE_VISUALS,PRO_VFX,FACE_ACTING,
+#   BODY_MOTION,PRO_LOOK,CHANNEL_GROWTH}.md. Defaults unchanged (old videos re-render pixel-identical; checked 2026-12-16).
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
