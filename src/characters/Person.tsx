@@ -162,6 +162,11 @@ export type RigLife = {
   groundShadow?: boolean;         // false = skip the rig's own faint ground ellipse (CharacterRig draws a real contact shadow)
   gestureSnap?: number;           // 0..1: pose changes get a 3–4 frame anticipation + 2–3 frame overshoot (0 = built-in ease)
   stepsPerSec?: number;           // walk cadence (built-in 1.7; 2.5 = the 24-frame biomechanical walk cycle at 30 fps)
+  /** opt-in walk STYLE (MotionLibrary, body-motion 2026-12-16; leaving it out keeps the walk pixel-identical):
+   *  k = stride amplitude 0..1 (ramp to 0 to START/STOP a walk without the feet snapping) · liftH = foot lift (rig units, 12) ·
+   *  duty = planted fraction (0.62 walk, ≈ 0.35 run) · limp 0..1 (left leg) · arm = arm-swing multiplier · lean = forward lean
+   *  in degrees (replaces the built-in 1–4°; elder / burdened walks lean more) */
+  stride?: {k?: number; liftH?: number; duty?: number; limp?: number; arm?: number; lean?: number};
 };
 
 type Pt = [number, number];
@@ -540,11 +545,20 @@ export const Person: React.FC<PersonProps> = ({
   // REAL WALK (owner 2026-12-07): planted stance foot, swing foot in an arc, 2 hip bobs per stride, arms opposite the legs,
   // a constant small lean into the walk — and NO side-to-side rocking. Move the figure at walkSpeed·scale px/s (walkTravel).
   const wDir = turn < 0 ? -1 : 1;
-  const stride = plantedStride(t, {speed: walkSpeed, seed, stepsPerSec: life?.stepsPerSec});
-  const bob = walking ? stride.hipBob : breath * 2.5;
-  const sway = walking ? wDir * stride.lean : hang > 0 ? 0 : Math.sin(t * 0.35 + seed * 1.7) * 0.7; // walking: steady lean, never a rock
+  const sOpt = life?.stride;   // opt-in walk style (MotionLibrary); undefined = the original walk, unchanged
+  const stride0 = plantedStride(t, sOpt ? {speed: walkSpeed, seed, stepsPerSec: life?.stepsPerSec, liftH: sOpt.liftH, duty: sOpt.duty, limp: sOpt.limp} : {speed: walkSpeed, seed, stepsPerSec: life?.stepsPerSec});
+  const sK = sOpt ? Math.max(0, Math.min(1, sOpt.k ?? 1)) : 1;
+  const stride = sOpt ? {
+    ...stride0, lean: (sOpt.lean ?? stride0.lean) * sK,
+    footL: {...stride0.footL, fwd: stride0.footL.fwd * sK, lift: stride0.footL.lift * sK, pitch: stride0.footL.pitch * sK},
+    footR: {...stride0.footR, fwd: stride0.footR.fwd * sK, lift: stride0.footR.lift * sK, pitch: stride0.footR.pitch * sK},
+    armL: stride0.armL * (sOpt.arm ?? 1) * sK, armR: stride0.armR * (sOpt.arm ?? 1) * sK,
+  } : stride0;
+  const idleSway = hang > 0 ? 0 : Math.sin(t * 0.35 + seed * 1.7) * 0.7;
+  const bob = walking ? (sOpt ? breath * 2.5 * (1 - sK) + stride.hipBob * sK : stride.hipBob) : breath * 2.5;
+  const sway = walking ? (sOpt ? idleSway * (1 - sK) + wDir * stride.lean : wDir * stride.lean) : idleSway; // walking: steady lean, never a rock
   const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt + (hang > 0 && hangStyle === 'icon' ? -14 * Math.min(1, hang) : 0); // small natural head tilt, different for everyone
-  const hemSway = (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
+  const hemSway = (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 + (sOpt ? Math.sin(t * 0.6 + seed) * (1 - sK) : 0) : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
 
   // HANGING (opt-in `hang`): the body sags below hands fixed on the beam; a living man heaves up to breathe
   const hangK = Math.max(0, Math.min(1, hang));
@@ -560,7 +574,7 @@ export const Person: React.FC<PersonProps> = ({
     lift = `translate(${headOffset?.[0] ?? 0} ${-neckLen + (headOffset?.[1] ?? 0) + sink})`;
     pitch = pitch + hangK * (hangIcon ? 0.25 : 0.4) * (1 - heave * 0.7);
   }
-  const beardSway = (life?.beardLag ?? 0) + Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 : 0);
+  const beardSway = (life?.beardLag ?? 0) + Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 * sK : 0);
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
   const blinkT = ph * period; // seconds into cycle
