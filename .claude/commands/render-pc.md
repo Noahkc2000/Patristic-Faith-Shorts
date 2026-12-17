@@ -1,9 +1,9 @@
 ---
-description: Linchpin (3D channel) — make the FULL-SIZE final of a video on this PC, start to finish (render, sound, master, checks)
+description: Hard to Fathom (3D channel, formerly Linchpin) — make the FULL-SIZE final of a video on this PC, start to finish (render, sound, master, checks)
 argument-hint: <video name, e.g. schenectady> — leave empty to pick the newest video
 ---
 
-This is the owner's PC session for the Linchpin 3D channel (skill `zack-style-3d`; Christian/Jobs rules do not apply).
+This is the owner's PC session for the Hard to Fathom 3D channel (formerly Linchpin) (skill `zack-style-3d`; Christian/Jobs rules do not apply).
 The owner is a beginner: say what you are doing in plain, short sentences, and don't ask him questions an existing rule answers.
 
 1. Video = "$ARGUMENTS". If empty, pick the newest folder in `projects/` (not `_brand`) that has a `shots/` folder and say which.

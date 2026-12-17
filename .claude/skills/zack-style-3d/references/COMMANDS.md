@@ -67,7 +67,8 @@ tools/idea_hunter/       idea log + helpers (viral-idea-hunter)
 
 ## PC full-size render + private media (2026-12-15)
 Raw audio never goes in the public repo. After the voice is final, copy `projects/<v>/audio/` to
-`afa-sfx-private/linchpin/<v>/audio/` (and any new kit sounds to `afa-sfx-private/linchpin/x3d_kit/`) and push it, so a
+`afa-sfx-private/linchpin/<v>/audio/` (and any new kit sounds to `afa-sfx-private/linchpin/x3d_kit/`; the private folder keeps
+the old name `linchpin/` after the 2026-12-17 rename to Hard to Fathom, so old paths still work) and push it, so a
 Claude session on the owner's PC can pull everything. On the PC the owner just types `/render-pc <v>` (.claude/commands/render-pc.md → `tools/x3d_render_pc.sh <v>`, works for
 every video, no per-video script needed): render every shot (preset `preview`) → restore the audio from the private repo →
 x3d_sync (`X3D_PRESET=preview`) → Remotion → x3d_master → qa_motion. `FINISH=cloud` pushes JPEG frames for the cloud instead.

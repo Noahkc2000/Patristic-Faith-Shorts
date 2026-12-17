@@ -1,10 +1,13 @@
-# Linchpin — video ideas by series (2026-12-16)
+# Hard to Fathom — video ideas by series (2026-12-16; channel renamed from Linchpin 2026-12-17)
 
 This rebuilds the **20 series directions** from 2026-12-15 (`.claude/skills/viral-idea-hunter/references/SERIES.md`) as a
 list of concrete videos, and adds **4 new series (21–24)**. There are **24 series and 120 video ideas**, numbered so you can
 say "make idea 37".
 
-Every idea keeps the channel's spine: **one small hidden thing → a big real outcome, shown in a 3D cutaway.**
+Every idea keeps the channel's spine: **something hard to believe → open it up in 3D → the hidden reason that makes it make sense.**
+The name says the deal: each story is hard to fathom at first; by the end the viewer has seen inside it and it makes sense.
+(Many ideas below still turn on one small part. That is now one way in, not the rule: an airbag, a bat's hearing or a
+phone sensor are just as good if the inside view explains something hard to believe.)
 
 > **These are LEADS, not checked facts.** Before any idea is scripted, the idea hunter checks it against 2 good sources
 > (accident report, paper, museum or archive), runs `hunter.py check` and scores it on the 8/10 rubric. ⚠ means the
@@ -152,8 +155,8 @@ Every idea keeps the channel's spine: **one small hidden thing → a big real ou
 97. **The Rig Standing in 2 km of Water** — tension-leg platforms.
 98. **The Ship That Laid the Atlantic Cable** — 1866, the Great Eastern.
 
-## 20. The Linchpin Files ⭐ (flagship)
-99. Use the best episode from any series as a numbered **"File #"**, e.g. "Linchpin File #1: The Bolts That Were Too Thin". It gives the channel a signature people recognise.
+## 20. The Fathom Files ⭐ (flagship)
+99. Use the best episode from any series as a numbered **"File #"**, e.g. "Fathom File #1: The Bolts That Were Too Thin". It gives the channel a signature people recognise.
 
 ---
 
@@ -203,4 +206,4 @@ Every idea keeps the channel's spine: **one small hidden thing → a big real ou
 10. #64 The Doctor Who Drank Bacteria (Wrong For 100 Years)
 
 No series repeats in a row, and every one has a clear "small thing → huge result".
-To start one, say: **"Make Linchpin idea #12"** or **"find me ideas for Linchpin"**.
+To start one, say: **"Make Hard to Fathom idea #12"** or **"find me ideas for Hard to Fathom"** (the old words "Linchpin" and "3D channel" still work).

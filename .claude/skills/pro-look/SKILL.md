@@ -68,7 +68,7 @@ DON'T
 - Don't add a static paper/brush texture over the whole frame: when the camera moves it "swims" (shower-door effect).
   Texture belongs ON surfaces (painted-light `tex=`, `TexPath`) — Klaus's texture travels with the drawing.
 - Don't stack the old `grade` tint and a pro grade (SceneWrapper already skips the tint when Pro Look is on).
-- Don't use Pro Look on the Jobs / 3D (Linchpin) / Stickman channels unless the owner asks — their own skills decide their look.
+- Don't use Pro Look on the Jobs / 3D (Hard to Fathom) / Stickman channels unless the owner asks — their own skills decide their look.
 - Don't use `tint` (colour holds) on characters with near-ink-black robes or hair without a full-size check.
 
 ## 4. What Pro Look can NOT fix (the art-direction gaps — fix in the scene)

@@ -1,0 +1,34 @@
+<html><head><script src="htf_mark.js"></script><style>
+@font-face{font-family:I;src:local('Inter ExtraBold'),local('Inter-ExtraBold');font-weight:800}
+@font-face{font-family:I;src:local('Inter Medium'),local('Inter-Medium');font-weight:500}
+body{margin:0;width:2560px;height:1440px;overflow:hidden;background:#0E1A22}</style></head><body>
+<svg id="s" width="2560" height="1440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3241"/><stop offset="0.55" stop-color="#0F1E28"/><stop offset="1" stop-color="#070E13"/></linearGradient>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.045 0"/></filter>
+</defs>
+<rect width="2560" height="1440" fill="url(#bg)"/>
+<g id="depth"></g>
+<rect width="2560" height="1440" filter="url(#grain)"/>
+<g id="mk"></g>
+<text id="a" font-family="I" font-weight="800" font-size="118" letter-spacing="8" fill="#F2F0EB">HARD TO</text>
+<text id="b" font-family="I" font-weight="800" font-size="118" letter-spacing="8" fill="#FF6A13">FATHOM</text>
+<text id="k" x="1280" y="596" text-anchor="middle" font-family="I" font-weight="500" font-size="30" letter-spacing="9" fill="#7F93A0">TRUE STORIES  ·  HIDDEN SCIENCE  ·  ANIMATED IN 3D</text>
+<text id="t" x="1280" y="872" text-anchor="middle" font-family="I" font-weight="500" font-size="48" letter-spacing="2" fill="#A9B8C2">Hard to believe. Easy to see.</text>
+</svg>
+<script>
+document.fonts.ready.then(()=>{
+ // faint depth soundings in the background: fine horizontal rules with tiny fathom numbers, fading with depth
+ let d=''; for(let i=0;i<14;i++){const y=140+i*92, o=(0.10-i*0.006).toFixed(3);
+   d+=`<line x1="0" y1="${y}" x2="2560" y2="${y}" stroke="#9FC3D6" stroke-opacity="${o}" stroke-width="2"/>`;
+   if(i%2==0) d+=`<text x="2380" y="${y-10}" font-family="I" font-weight="500" font-size="22" fill="#9FC3D6" fill-opacity="${(o*2.2).toFixed(2)}">${i*5} fm</text>`;}
+ document.getElementById('depth').innerHTML=d;
+ const a=document.getElementById('a'), b=document.getElementById('b');
+ const markW=90, gap=48, wa=a.getComputedTextLength(), wb=b.getComputedTextLength()-10;
+ const total=markW+gap+wa+38+wb, x0=1280-total/2, base=775;
+ document.getElementById('mk').setAttribute('transform',`translate(${x0+markW/2},${base-45})`);
+ document.getElementById('mk').innerHTML=fathomMark(190,'#F2F0EB','#FF6A13','#FFB27A');
+ a.setAttribute('x',x0+markW+gap); a.setAttribute('y',base);
+ b.setAttribute("x",x0+markW+gap+wa+38); b.setAttribute('y',base);
+ document.title='ready';});
+</script></body></html>

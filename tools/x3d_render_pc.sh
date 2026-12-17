@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# FULL-SIZE render of any Linchpin (3D channel) video on the owner's PC, start to finish. In a PC Claude session just type:
+# FULL-SIZE render of any Hard to Fathom (3D channel, formerly Linchpin) video on the owner's PC, start to finish. In a PC Claude session just type:
 #   /render-pc <video>        (e.g. /render-pc schenectady)  — or run:  bash tools/x3d_render_pc.sh <video>
 # Steps: 1) render every shot in projects/<video>/shots/ at full size on the graphics card (PRESET=preview by default:
 #        48 samples + denoiser; tested 2026-12-15 = looks the same as "final", ~30 % faster)
-#        2) copy the voice + sounds back from the PRIVATE repo afa-sfx-private/linchpin/<video>/ (never in the public repo)
+#        2) copy the voice + sounds back from the PRIVATE repo afa-sfx-private/linchpin/<video>/ (never in the public repo; the folder keeps its old name linchpin/)
 #        3) build, render, master → projects/<video>/out/<video>_final.mp4 + automatic checks.
 # Safe to stop and re-run (drawn frames are skipped). FINISH=cloud pushes JPEG frames for the cloud session to finish instead.
 set -euo pipefail

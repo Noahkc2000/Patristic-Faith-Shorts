@@ -1,3 +1,5 @@
+> **RETIRED 2026-12-17** — the channel is now **Hard to Fathom** (see HARD_TO_FATHOM_BRAND_BRIEF.md). Kept for history.
+
 # Linchpin — brand brief (3D explainer channel, owner choice 2026-12-15)
 
 **Name:** Linchpin (display name) · handle: @Linchpin if free, else @LinchpinAnimations / @LinchpinStudio / @TheLinchpin

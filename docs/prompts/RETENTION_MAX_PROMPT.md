@@ -113,7 +113,7 @@ If a website is blocked by the network, try other sources. At the end, list the 
 6. **Proof on a real video:** re-plan the first 7 seconds of my next video (or the Christmas video) with the new playbook. Show the old and new side by side, with the predicted effect and why.
 
 ## RULES WHILE YOU WORK
-- Defaults of shared tools must not change for the Jobs or Linchpin channels. This is Christian-channel only.
+- Defaults of shared tools must not change for the Jobs or Hard to Fathom (3D) channels. This is Christian-channel only.
 - Old videos must still render the same.
 - Explain in plain, simple sentences (I'm a beginner).
 - Don't ask me permission questions: install what you need (legal only), and keep going until everything above is done.

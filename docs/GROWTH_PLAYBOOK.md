@@ -1,6 +1,6 @@
 # The Growth Playbook — everything you can do to grow your channels
 
-Written 2026-12-15 for Noah. Covers all three channels: **Lampstand** (Christian), **Linchpin** (3D explainers) and the
+Written 2026-12-15 for Noah. Covers all three channels: **Lampstand** (Christian), **Hard to Fathom** (3D explainers, formerly Linchpin) and the
 **Jobs channel**. Plain steps, in order. Come back to it whenever you have spare time.
 
 > **How to read this.** Part 1 is the short version. Parts 2–12 are the full "how to" for each thing, with step-by-step
@@ -54,7 +54,7 @@ subscribe. Most of it is in **YouTube Studio → Customization** (on a computer:
 - Do it on each channel.
 
 ### 2.2 Name, handle, picture, banner
-- **Name:** short and easy to say aloud: "Lampstand", "Linchpin", the Jobs channel's name.
+- **Name:** short and easy to say aloud: "Lampstand", "Hard to Fathom", the Jobs channel's name.
 - **Handle** (the @name): as close to the name as you can get. If `@Lampstand` is taken, `@LampstandBible` or
   `@LampstandAnimated` reads better than `@Lampstand-yt`. Change it in Customization → Basic info → Handle.
   (Changing it doesn't lose subscribers; old links redirect for a while, but update the links you've shared.)
@@ -66,7 +66,7 @@ The first line is the promise, said in one sentence a viewer could repeat to a f
 often you post (only if you can keep to it), and a soft invitation.
 - **Lampstand:** "Hard questions about the Christian faith, answered from Scripture and real history — animated.
   For every Christian. New Shorts every week."
-- **Linchpin:** "The one small part behind big disasters, inventions and escapes — animated in 3D."
+- **Hard to Fathom:** "Hard to believe true stories, opened up in 3D until they make sense."
 - **Jobs:** "What it was actually like to do the hardest jobs in history — animated."
 - Add **links** (Customization → Basic info → Links): your Patreon/Ko-fi (when you have one), your TikTok/Instagram, and a
   business email (make a separate free email for each channel — never your personal one).
@@ -83,7 +83,7 @@ Customization → **Layout**:
 Studio → **Settings → Upload defaults**:
 - **Description template:** the sources line + hashtags + links you use every time (keep the Short description to 1–2
   sentences + 1 sources line + 3 hashtags — the house rule).
-- **Category:** Lampstand = Education (or Nonprofits & Activism — Education is better for search). Linchpin = Education
+- **Category:** Lampstand = Education (or Nonprofits & Activism — Education is better for search). Hard to Fathom = Education
   (or Science & Technology). Jobs = Education.
 - **Language:** English (video and title). This is needed for auto-dubbing.
 - **Comments:** "Hold potentially inappropriate comments for review" (catches spam and scam bots).
@@ -182,7 +182,7 @@ also appear in the Shorts feed** (rolled out 2026), so a good picture post can r
 How: YouTube app → **Create (+) → Post** (or Studio → Content → Posts).
 
 ### 5.1 What to post (rotate these)
-| Type | Example (Lampstand) | Example (Linchpin) | Why it works |
+| Type | Example (Lampstand) | Example (Hard to Fathom) | Why it works |
 |---|---|---|---|
 | **Poll: what's next** | "Next video? A) Why did Peter cut off an ear? B) Was Jesus born in a stable? C) Who wrote Hebrews?" | "Next? A) The bolt that sank a ship B) The O-ring C) The rivet that held a bridge" | People feel part of it → they come back for "their" video. Say on frame 0 "You voted for this" |
 | **Quiz** (has a correct answer) | "Which Gospel never mentions the Last Supper's bread and wine?" | "How cold was the water the night the Schenectady split?" | Fast taps = activity on the channel |
@@ -254,7 +254,7 @@ In the pinned comment only (not spoken in the video). A question with several ho
 - **Lampstand:** "The full story of …" (Joseph, Nicaea, the Council of Jerusalem); "5 verses everyone quotes wrong";
   a **series compilation with new narration between episodes** (allowed: it's your own work plus new commentary — but
   never just glue old Shorts together with nothing new).
-- **Linchpin:** "The full investigation": one disaster from the first warning to the report, 8–12 min. This genre does
+- **Hard to Fathom:** "The full investigation": one disaster from the first warning to the report, 8–12 min. This genre does
   very well in long form (documentary-style channels).
 - **Jobs:** "A full day as a …" (5 am to night), or "The 5 worst jobs of the Middle Ages".
 
@@ -283,7 +283,7 @@ episodes** (announced at Made on YouTube 2026, aimed at serialized Shorts — us
 ### 8.3 Series ideas
 - **Lampstand:** Hard Questions · Verses Quoted Wrong · Hidden in the Bible · Early Church Mysteries · Saints You've Never
   Heard Of · Both Sides (debates answered from Scripture and history).
-- **Linchpin:** the 20 series in `.claude/skills/viral-idea-hunter/references/SERIES.md` (One Part, The Almost, Saved By
+- **Hard to Fathom:** the 20 series in `.claude/skills/viral-idea-hunter/references/SERIES.md` (One Part, The Almost, Saved By
   One Detail, Frozen Second…). Rotate: never the same series twice in a row.
 - **Jobs:** Worst Jobs in History · Jobs That Don't Exist Anymore · Jobs That Built the World · The Night Shift · Kids Who
   Worked (handled gently).
@@ -301,7 +301,7 @@ to 5 collaborators**, so it can show to each of their audiences (2026 feature).
 - Find them: Studio → Analytics → Audience → **"Channels your audience watches"**, plus search your topics.
 - Lampstand: Bible teachers, church history channels, apologetics, Christian artists, pastors with small channels,
   Christian podcasts. All denominations (the channel is for every Christian).
-- Linchpin: engineering, science, history, disaster-investigation channels.
+- Hard to Fathom: engineering, science, history, disaster-investigation channels.
 - Jobs: history channels, "how it was made" channels, trades channels (blacksmiths, carpenters).
 
 ### 9.3 What to offer (lead with what THEY get)
@@ -317,14 +317,14 @@ to 5 collaborators**, so it can show to each of their audiences (2026 feature).
 
 Send by email (their About page) or through a social app. Follow up once after a week, then let it go.
 
-**Ask Claude:** "find 10 collab channels for Linchpin and write the messages."
+**Ask Claude:** "find 10 collab channels for Hard to Fathom and write the messages."
 
 ---
 
 ## PART 10 — OUTSIDE YOUTUBE (same videos, more chances)
 
 ### 10.1 Post the same Shorts natively on
-- **TikTok** — the biggest place for 3D explainers (Linchpin) and history (Jobs).
+- **TikTok** — the biggest place for 3D explainers (Hard to Fathom) and history (Jobs).
 - **Instagram Reels** — strong for Christian content and art.
 - **Facebook Reels / Pages** — **very** strong for Christian content (older audience that shares a lot). Lampstand should
   definitely be here.
@@ -367,10 +367,10 @@ Seasonal videos get found again every year. Post them **1–3 weeks before** the
 | Nov 28, 2027 | Advent begins | Prophecies, Bethlehem, the shepherds, "Was Jesus born in December?" |
 | Dec 25 / Jan 6–7 | Christmas, Epiphany, Orthodox Christmas | Magi, Herod, the flight to Egypt |
 
-### 11.2 Linchpin
+### 11.2 Hard to Fathom
 - **Anniversaries** of famous accidents, rescues and inventions (search "on this day" + the event; post a few days before).
 - **News hooks** (the "current situations or discoveries" lane you asked to keep open): when a story breaks about a
-  failure, a rescue or a discovery, a fast, accurate Linchpin Short in the first 1–3 days can ride the search wave. Keep
+  failure, a rescue or a discovery, a fast, accurate Hard to Fathom Short in the first 1–3 days can ride the search wave. Keep
   it factual and respectful when people were hurt.
 
 ### 11.3 Jobs
@@ -401,7 +401,7 @@ Seasonal videos get found again every year. Post them **1–3 weeks before** the
 
 ### 12.3 Sponsors
 - **Fit test:** would you recommend it to a friend without being paid? Lampstand: prayer/Bible apps, Bible publishers,
-  Christian books/courses. Linchpin: learning apps, tools, science kits. Jobs: history books, learning apps.
+  Christian books/courses. Hard to Fathom: learning apps, tools, science kits. Jobs: history books, learning apps.
 - **Media kit (1 page):** channel promise, monthly views, subscribers, average % viewed, audience (age, countries —
   Analytics → Audience), 2–3 best videos, prices ("Short integration: $X"), contact email.
 - **Rules:** tick **"Includes paid promotion"** on upload; never put the sponsor in the hook or the last line; a sponsor
@@ -430,7 +430,7 @@ Seasonal videos get found again every year. Post them **1–3 weeks before** the
   30 viewers at once. A free "use this in your group" study sheet invites that.
 - **Long videos** on the big stories (Joseph, Nicaea, Paul's shipwreck) — these become evergreen.
 
-### 13.2 Linchpin (3D)
+### 13.2 Hard to Fathom (3D)
 - **Speed on news** when a story fits (Part 11.2), but never sacrifice accuracy.
 - **TikTok is your second home** — 3D explainers do very well there.
 - **Show the craft:** "made in Blender" behind-the-scenes clips (clay → final) do well as posts and as their own Shorts,

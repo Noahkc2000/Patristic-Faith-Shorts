@@ -1,8 +1,9 @@
-# Linchpin — 20 series directions (2026-12-15)
+# Hard to Fathom (formerly Linchpin) — series directions (2026-12-15; renamed 2026-12-17)
 
 Owner asked for directions "that won't get taken super quick", specific to the channel, with many angles/series, without
-drifting from what the channel does. Every series keeps the channel's spine: **one small hidden thing → a big real
-outcome, shown in a 3D cutaway, from primary sources.** The idea hunter rotates through these; every single episode
+drifting from what the channel does. Every series keeps the channel's spine: **something hard to believe → open it up in a 3D
+cutaway → the hidden reason that makes it make sense, from primary sources.** (Until 2026-12-17 the spine was "one small
+hidden thing → a big real outcome"; that is now one way in, not a requirement.) The idea hunter rotates through these; every single episode
 still passes `hunter.py check`, 2 good sources and the 8/10 rubric. Example episodes are leads, not approved facts.
 
 What the big format channels already own (avoid as a lane): brand lore / corporate blunders, "what happens if you…"
@@ -30,7 +31,7 @@ O-ring, Chernobyl, Tacoma Narrows, Thai cave).
 | 17 | **Medicine's Hidden Mechanisms** | what a drug / device actually does inside you | how anaesthesia switches consciousness off; how a pacemaker paces; why a tourniquet hurts |
 | 18 | **Your House Is Hiding Something** | home failure modes, with the fix | dryer lint fires; water-heater relief valves; why a GFCI outlet trips |
 | 19 | **Under the Sea Floor** | deep-ocean engineering | cable-repair ships grappling a cable 4 km down; how subs survive pressure |
-| 20 | **The Linchpin Files** (flagship) | the channel's signature: one tiny item, one huge story, a recurring "file number" format | rotate the best episode of any series above into a numbered "File #" |
+| 20 | **The Fathom Files** (flagship) | the channel's signature: the hardest-to-believe story of the month, a recurring "file number" format | rotate the best episode of any series above into a numbered "File #" |
 | 21 | **Nature Did It First** (added 2026-12-16) | engineers copying animals and plants | Shinkansen nose from the kingfisher beak; Velcro from burrs; lotus-leaf paint (termite-mound and sharkskin claims are disputed — say so) |
 | 22 | **Hidden in Your Pocket** (added 2026-12-16) | what's really inside everyday devices | MEMS accelerometer; vibration motor; capacitive touch; rolling-code key fobs; the 32,768 Hz quartz crystal |
 | 23 | **Sound You Can See** (added 2026-12-16) | sound and pressure made visible | Krakatoa's pressure wave (1883); sonic booms; bone conduction and your recorded voice; resonance shattering glass |
@@ -39,4 +40,4 @@ O-ring, Chernobyl, Tacoma Narrows, Thai cave).
 Rotation rule: no series twice in a row; at least 4 different series in any 6 videos. Log the series name in each
 idea's entry in `idea_history.json` (field `series`).
 
-The full list of 120 numbered video leads for all 24 series: `docs/3d_channel/LINCHPIN_VIDEO_IDEAS.md`.
+The full list of 120 numbered video leads for all 24 series: `docs/3d_channel/HARD_TO_FATHOM_VIDEO_IDEAS.md`.

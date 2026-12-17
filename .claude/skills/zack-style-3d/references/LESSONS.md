@@ -70,3 +70,11 @@
 | Owner: one line sounded too soft | the `[quietly]` audio tag | regenerate ONLY that sentence (same voice + settings, `previous_text`/`next_text`, 4–6 tags), pick the take whose loudness is within ~1 dB of the neighbours and whose STT words are exact, run the same polish chain, splice into the gap with 15 ms crossfades, update words.json |
 | A model change "re-rendered" in seconds and the old look stayed | render.py skips frames that already exist | after changing a shared kit, re-render with `--force` (render_queue.sh: `FORCE=1 bash …`) and check a frame's timestamp/look before moving on |
 | 2026-12-15 | Full-size test (schenectady s01 f60): draft 50 %/16 spp vs preview 100 %/48 spp vs final 100 %/128 spp | Draft is only slightly softer (edges, reflections); preview ≈ final by eye. The big quality gaps vs top channels are model detail, brightness and motion — NOT samples. Upload renders = `preview` preset on the PC (cloud CPU: 196 s/frame preview, 276 s final → too slow for a whole video in the cloud). |
+
+## 2026-12-17 — channel renamed "Hard to Fathom" (was Linchpin)
+- Owner: "hard to fathom is taking over the name linchpin and will use all of linchpins skills and everything else".
+- Same skills, same topics, same 24 series / 120 ideas (docs/3d_channel/HARD_TO_FATHOM_VIDEO_IDEAS.md). Series 20 is now "The Fathom Files".
+- New angle for every script and title: something hard to believe → open it up in 3D → the hidden reason that makes it make sense.
+  "One small part everything hung on" is still a good way in, but no longer required.
+- Tagline "Hard to believe. Easy to see." Logo = sounding line + orange lead weight (projects/_brand/HARD_TO_FATHOM_BRAND_BRIEF.md). Never write "HTF".
+- "Linchpin" still routes here; private audio stays in afa-sfx-private/linchpin/<video>/ (old folder name, on purpose).

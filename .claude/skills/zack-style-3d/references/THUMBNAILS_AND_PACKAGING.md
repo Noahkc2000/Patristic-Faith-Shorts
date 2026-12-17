@@ -1,6 +1,6 @@
 # THUMBNAILS + PACKAGING — the big-channel standard (owner, 2026-12-15, schenectady: "perfect. this is how i need you to make thumbnails")
 
-Work as if Linchpin is already a huge channel: every thumbnail, title and video should look finished and deliberate the
+Work as if Hard to Fathom is already a huge channel: every thumbnail, title and video should look finished and deliberate the
 FIRST time, and each one better than the last. Never ship the first idea; make options, compare, pick, explain.
 
 ## The thumbnail recipe (model: projects/schenectady/make_thumb.py, final = schenectady_thumb_A "NOTHING / HIT IT.")

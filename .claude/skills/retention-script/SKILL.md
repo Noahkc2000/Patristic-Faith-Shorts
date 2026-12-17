@@ -104,4 +104,4 @@ twelve, Mary speaks → answer: he doesn't say, he gets up → second turn: one 
 
 
 ## Christian scripts: `--christian` (2026-12-16)
-Pass `--christian` to `tools/qa_script.py` for every Christian-channel script: it adds the channel's concrete nouns (bishop, manger, innkeeper, sleigh, daughters, sell…) to the picture-word list, so a story line with a clear picture is not flagged as abstract. Default scoring (Jobs, Linchpin) is unchanged. Santa: 72 without, 92 with.
+Pass `--christian` to `tools/qa_script.py` for every Christian-channel script: it adds the channel's concrete nouns (bishop, manger, innkeeper, sleigh, daughters, sell…) to the picture-word list, so a story line with a clear picture is not flagged as abstract. Default scoring (Jobs, Hard to Fathom (3D)) is unchanged. Santa: 72 without, 92 with.

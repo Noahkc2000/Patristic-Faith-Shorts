@@ -5,7 +5,7 @@ Research + evidence levels: `docs/research/RETENTION_MAX_RESEARCH.md` ([Y] offic
 [O] our own · [I] inference). Score every script AND draft with `tools/hook_scorecard.py` (`references/SCORECARD.md`);
 test one change per video (`references/TESTING_PLAN.md`).
 
-**Christian channel only.** The Jobs and Linchpin channels keep their own rules; shared tools keep their old defaults.
+**Christian channel only.** The Jobs and Hard to Fathom (3D) channels keep their own rules; shared tools keep their old defaults.
 
 ## 0. The one idea behind this page
 Our winner and our loser had the SAME picture numbers (motion, event by 1.3 s, cut at 2.17 s, first word ≤ 0.12 s). They

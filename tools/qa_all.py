@@ -45,7 +45,7 @@ name = re.sub(r'(_v\d+(_\d+)?|_final|_draft|_seg\w*|_master\w*)+$', '', base)
 stick = 'stick' in v.lower() or os.path.exists(f'src/stickman/{name}')
 # 2026-12-16 (retention max): Christian-channel videos have docs/<name>/. For them only: captions are searched in every
 # band (CAP_BAND=auto — the hook caption sits at 38-45 %, the standing captions at 62-72 %) and, when
-# docs/<name>/hook_plan.json exists, qa_first2s also prints the 0-7 s HOOK SCORECARD. Jobs / Linchpin / Stickman unchanged.
+# docs/<name>/hook_plan.json exists, qa_first2s also prints the 0-7 s HOOK SCORECARD. Jobs / Hard to Fathom (3D) / Stickman unchanged.
 christian = not stick and os.path.isdir(f'docs/{name}') and not os.path.isdir(f'jobs_channel/{name}')
 plan = f'docs/{name}/hook_plan.json' if christian and os.path.exists(f'docs/{name}/hook_plan.json') else None
 cap_band = a.cap_band or ('auto' if christian else '1150,1420')

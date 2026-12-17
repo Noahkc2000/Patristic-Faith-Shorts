@@ -37,7 +37,7 @@ rule 12's eye contact is **optional** — a visible EVENT on the subject by ~1 s
 faces). Second-by-second table, promise → paid timing, 7 s → end rules, the Christian-audience section:
 **`references/PLAYBOOK_0_7S.md`**. Score: **`references/SCORECARD.md`** (`python3 tools/hook_scorecard.py`, bar 85; plan file
 `docs/<video>/hook_plan.json`). Testing: **`references/TESTING_PLAN.md`**. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
-The Stickman / Jobs / Linchpin channels are unchanged.
+The Stickman / Jobs / Hard to Fathom (3D) channels are unchanged.
 
 ---
 

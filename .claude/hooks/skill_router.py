@@ -41,10 +41,10 @@ if re.search(r'\b(skill|skills|hook(?! shot| line| frame)|hooks|command|commands
 stick = bool(re.search(r'stick ?man|told by noah|doodle folk', p))  # Stickman PAUSED 2026-12-13: only when named
 # 3D EXPLAINER CHANNEL (owner 2026-12-14, docs "New channel code" + "New channel prompt skill"): tactile 3D explainer Shorts
 # 3D channel = "LINCHPIN" (owner 2026-12-15: "this channel is the 3d animation channel, not christian videos or the odd jobs
-# one … take note of that when i say for the 3d video channel"). Any "3d … channel" wording, the channel name, or a project name.
+# one … take note of that when i say for the 3d video channel"). RENAMED "HARD TO FATHOM" 2026-12-17 (Linchpin still routes here). Any "3d … channel" wording, the channel name, or a project name.
 _X3D_PROJECTS = [os.path.basename(d).lower() for d in glob.glob(os.path.join(os.path.dirname(__file__), '..', '..', 'projects', '*'))
                  if os.path.isdir(d) and not os.path.basename(d).startswith('_')]
-x3d = bool(re.search(r'\b3-?d\b[^.?!\n]{0,25}\bchannel|explainer channel|third channel|\blinch ?pin\b|\blp logo\b|\bx3d\b|zack(-| )?(d|style)|zack d\.? films|viral[- ]idea[- ]hunter|idea hunter|blender_engine|remotion_studio|projects/[a-z0-9_-]+|\bcutaway', p)
+x3d = bool(re.search(r'\b3-?d\b[^.?!\n]{0,25}\bchannel|explainer channel|third channel|\blinch ?pin\b|hard to fathom|\bfathom (channel|video|files?|idea)|\blp logo\b|\bx3d\b|zack(-| )?(d|style)|zack d\.? films|viral[- ]idea[- ]hunter|idea hunter|blender_engine|remotion_studio|projects/[a-z0-9_-]+|\bcutaway', p)
            or any(re.search(r'\b' + re.escape(n) + r'\b', p) for n in _X3D_PROJECTS)
            # nicknames the owner uses for Linchpin videos
            or re.search(r'\b(boat|ship|tanker) video\b', p) is not None)
@@ -64,7 +64,7 @@ if x3d:
     stick = False
 jobs = (bool(re.search(r'jobs? channel|odd jobs|fable channel|second channel|other channel|new channel|twistale', p)) or ((occupation or re.search(r'\bjobs\b', p) is not None) and not stick)) and not x3d
 ambiguous_new = bool(re.search(r'new channel', p)) and not x3d and not re.search(r'jobs?|occupation|fable', p)
-ch = ('3D ANIMATION CHANNEL "LINCHPIN" (tactile 3D "hidden mechanism" Shorts' + (', remembered from earlier in this chat' if _remembered else '') + ') — Christian, Jobs + Stickman rules OFF' if x3d else
+ch = ('3D ANIMATION CHANNEL "HARD TO FATHOM" (formerly Linchpin; tactile 3D "hidden mechanism" Shorts' + (', remembered from earlier in this chat' if _remembered else '') + ') — Christian, Jobs + Stickman rules OFF' if x3d else
       'JOBS CHANNEL (historic + modern occupations; twist fables) — Christian + Stickman rules OFF' if jobs else
       'STICKMAN ("Told by Noah", PAUSED since 2026-12-13 — confirm the owner really means Stickman) — Christian-channel rules OFF' if stick else 'CHRISTIAN "LAMPSTAND" (Apostolic / Patristic Faith Animated)')
 
