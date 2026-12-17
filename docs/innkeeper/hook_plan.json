@@ -1,0 +1,22 @@
+{
+  "frame0_subject": "the familiar nativity-play scene: Joseph at a lamp-lit inn door, Mary on the donkey, the innkeeper with his lantern shaking his head — mid-gesture, bright doorway against a blue night street",
+  "line1_subject": "the Christmas story's innkeeper",
+  "subject_match": true,
+  "familiar_shown": true,
+  "familiar_named": "Christmas",
+  "cut1_keeps_subject": true,
+  "hook_kind": "concrete",
+  "first_instalment": "Read Luke two, seven",
+  "key_word": "innkeeper",
+  "answer": "So He was likely born right there",
+  "promise": "the innkeeper isn't in the Bible — Luke 2:7 on screen proves it by ~3 s; then where the baby really was",
+  "paid": "Don't be the innkeeper",
+  "sound_frame0": "Marcus's first word + the door latch and a lantern creak (no hit, Christian channel)",
+  "event_by_1_3s": "a red line strikes through the innkeeper and he freezes and fades to a paper cut-out at ~1.2 s on 'innkeeper'",
+  "alive_second1": "push-in on the doorway from frame 0; lantern sways (Verlet), Joseph's hand mid-knock",
+  "text_by_0_5s": "NO INNKEEPER? headline from frame 0 (HookHeadline), word captions after the cut",
+  "cut1_at": 2.3,
+  "beats_2_7s": 4,
+  "lit_subject": "warm lantern key on the doorway and faces, cool blue street; luma ~80, range ~150",
+  "_note": "2026-12-16: the reworked Christmas video (replaces 'Stolen from pagans?', which did poorly). First cut = SAME door, closer: the LUKE 2:7 page slides over the doorway and the words light as read; NO INN DOOR / NO KNOCK / NO WE'RE FULL cross out on the page (proof by ~3-7 s)."
+}
