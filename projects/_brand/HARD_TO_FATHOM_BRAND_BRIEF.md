@@ -58,3 +58,24 @@ Tool: `python3 tools/htf_thumb.py SRC.png OUT.png --words "LINE 1|KEY" [--ring X
   colour, so every thumbnail on the channel page matches the logo). Words remove the obvious answer ("NOTHING / HIT IT.").
 - Optional: ONE orange ring on the detail, or no words at all when the picture is the question.
 - Nothing else: no arrows, emojis, stickers, borders, faces pulling shocked expressions, or third lines.
+
+## Mascot banner + mascot profile pictures (2026-12-17, from the owner's pencil sketch `sketch/owner_banner_sketch.jpg`)
+**The kid:** chest-up, wide bowl-shaped head with the top sliced off flat, a pink brain bulging out of the cut, a thin cyan
+"cutaway cap" on the cut face (the same cut-cap idea the videos use), big round eyes with swirl pupils looking up, a small
+amazed "o" mouth, short neck, signal-orange T-shirt, thick dark ink outline. Flat cartoon, our own design.
+**What rises out of the head:** the channel's series as small icons — gears (hidden mechanisms), lightning bolt (weather),
+heartbeat monitor (human limits / medicine), pill (medicine), rocket (suit up / space), molecule (chemistry), a ship going
+down bow-first inside cyan HUD scan brackets (One Part / sea disasters), a flame (fire science), the orange sounding weight
+(the logo), plus question marks and sparks that keep floating up out of the brain.
+- Still banner: `hard_to_fathom_banner_mascot_2560x1440.png` (kid + icons + wordmark all inside the 1546 × 423 safe area,
+  checked as desktop / phone / TV crops). The first banner `hard_to_fathom_banner_2560x1440.png` is kept.
+- Loop: `hard_to_fathom_banner_mascot_loop.mp4` (2560×1440, 6 s, seamless; .mp4 is git-ignored, so it lives on the PC only — re-render with the command below) and `.gif` (960 wide, committed). YouTube banners can only
+  be still images — use the loop for a channel intro, community posts, socials or the end of a video.
+- Profile pictures (`pfp_options/`): **mascot** (recommended: the banner kid's face, matches the banner), **swirleye**
+  (one giant swirl eye), **poptop** (flat orange poster: the top of the head pops off like a lid, a lightning bolt jumps out).
+- Comparison sheet: `mascot_compare_sheet.png` (banner as TV / desktop / phone; each picture at 800, 98 and 48 px, light + dark).
+- Wordmark font here is Montserrat (900) — Inter isn't installed on the PC; both are close geometric sans fonts.
+- Source (Remotion, own entry so the main project is untouched): `src/htf_mascot/` —
+  `npx remotion still projects/_brand/src/htf_mascot/index.tsx HtfBanner out.png --frame=0`,
+  `npx remotion render projects/_brand/src/htf_mascot/index.tsx HtfBanner out.mp4`,
+  `npx remotion still … HtfPfp out.png --props='{"v":"mascot|eye|poptop"}'`, sheet: `python projects/_brand/src/htf_mascot/make_sheet.py`.

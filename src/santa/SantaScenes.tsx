@@ -12,7 +12,8 @@ import {Look, withCleanBeard} from '../characters/Person';
 import {NICHOLAS} from '../characters/cast';
 import {Label, Stamp, Wrap, clamp, lerp, ramp, smooth} from '../joseph/JosephScenes';
 import {LivingRoom} from '../christmas/XmSets';
-import {Apse, Crypt, FONT, GoldPouch, INK, MyraTown, NightStreet, PoorRoom, SERIF, SleighSil, Skull, WIN, WorldWindows, rnd} from './SantaSets';
+import {MyraTown} from './SantaMyra';
+import {Apse, Crypt, FONT, GoldPouch, INK, NightStreet, PoorRoom, SERIF, SleighSil, Skull, WIN, WIN_OUT_RECT, WorldWindows, rnd} from './SantaSets';
 import {ShotProps, T} from './santaTimes';
 import {GospelHeld} from '../moral/MoralV2Scenes';
 
@@ -102,12 +103,86 @@ const FlyingPouch: React.FC<{t: number; t0: number; t1: number; from: [number, n
   return <GoldPouch x={landed ? to[0] : x} y={landed ? to[1] : y} s={s} rot={landed ? 0 : -40 + u * 300} slump={slump} spill={spill ? smooth((t - t1 - 0.05) / 0.4) : 0} t={t} seed={seed} />;
 };
 
+/* ---- a REAL throw (owner 2026-12-17: "the throw itself and the physics and the gold moving through the window accurately") ----
+   One gravity for every pouch (≈ 9.8 m/s² at 340 rig units per metre). Nicholas lobs the pouch UNDERARM up to a window above
+   his head: hold → wind-up (the arm swings down and back) → the swing forward and up, fastest at the release → follow-through
+   high toward the window → the arm settles. The pouch leaves the hand at the release point with the velocity that carries it
+   on a true parabola through the opening, spinning; past the window plane it is INSIDE — clipped to the opening, smaller as
+   it moves away into the dark room. Inside, the same pouch drops from the window, grows as it comes toward us, lands with a
+   thud (a short hop, then it slumps), spills coins and raises a little dust. */
+const G = 3300;
+type P2 = [number, number];
+const lobAt = (P0: P2, V: P2, dt: number): P2 => [P0[0] + V[0] * dt, P0[1] + V[1] * dt + 0.5 * G * dt * dt];
+const aimLob = (P0: P2, P1: P2, T: number): P2 => [(P1[0] - P0[0]) / T, (P1[1] - P0[1] - 0.5 * G * T * T) / T];
+const easeIn = (u: number) => clamp(u) * clamp(u) * clamp(u);
+const easeOut = (u: number) => 1 - Math.pow(1 - clamp(u), 3);
+/** the throwing hand (rig units) through hold → wind-up → swing → follow-through → settle; `at` = the release */
+const throwHand = (t: number, at: number): P2 => {
+  // rig +x = toward the window (he faces it, flipped): hold at the chest → wind-up low at the hip, arm hanging back → swing
+  // forward and up, fastest at the release → follow-through, arm extended up toward the window → back to rest
+  const K: [number, P2, (u: number) => number][] = [[at - 0.62, [-60, -300], smooth], [at - 0.24, [58, -226], smooth], [at, [196, -468], easeIn], [at + 0.18, [226, -536], easeOut], [at + 0.95, [-80, -260], smooth]];
+  if (t <= K[0][0]) return K[0][1];
+  for (let i = 1; i < K.length; i++) {
+    if (t <= K[i][0]) { const u = K[i][2]((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0])); return [lerp(K[i - 1][1][0], K[i][1][0], u), lerp(K[i - 1][1][1], K[i][1][1], u)]; }
+  }
+  return K[K.length - 1][1];
+};
+/** world position of the pouch in the throwing hand of the night-cloaked Nicholas at (x, y), scale sc, flipped */
+const NICK_RIG = {x: 790, y: 1720, sc: 0.96};
+const handWorld = (h: P2): P2 => [NICK_RIG.x - h[0] * NICK_RIG.sc, NICK_RIG.y + h[1] * NICK_RIG.sc + 40];
+const POUCH_S = 0.6 * NICK_RIG.sc;
+/** outside: the pouch on its parabola from the release, through the open window (WIN_OUT_RECT) */
+const ThrownPouch: React.FC<{t: number; at: number; T?: number}> = ({t, at, T: Tf = 0.55}) => {
+  if (t < at) return null;
+  const R = handWorld(throwHand(at, at));
+  const W: P2 = [WIN_OUT_RECT.x + WIN_OUT_RECT.w * 0.5, WIN_OUT_RECT.y + WIN_OUT_RECT.h * 0.55];
+  const V = aimLob(R, W, Tf);
+  const dt = t - at;
+  const [x, y] = lobAt(R, V, dt);
+  const rot = -20 - 620 * dt;
+  if (dt <= Tf) return <GoldPouch x={x} y={y} s={POUCH_S} rot={rot} t={t} />;
+  const d2 = dt - Tf, k = smooth(d2 / 0.2);
+  if (d2 > 0.3) return null;
+  return (
+    <g>
+      <defs><clipPath id="winOpen"><rect x={WIN_OUT_RECT.x} y={WIN_OUT_RECT.y} width={WIN_OUT_RECT.w} height={WIN_OUT_RECT.h} /></clipPath></defs>
+      <g clipPath="url(#winOpen)" opacity={1 - smooth((d2 - 0.12) / 0.18)}>
+        <GoldPouch x={x + (W[0] - x) * 0.4 * k} y={y - 30 * k} s={POUCH_S * (1 - 0.35 * k)} rot={rot} t={t} />
+        <rect x={WIN_OUT_RECT.x} y={WIN_OUT_RECT.y} width={WIN_OUT_RECT.w} height={WIN_OUT_RECT.h} fill="#07060C" opacity={0.6 * k} />
+      </g>
+    </g>
+  );
+};
+/** inside: the pouch comes in through the window, falls, lands with a thud, hops, slumps, spills; dust puff */
+const IncomingPouch: React.FC<{t: number; t0: number; T?: number; to: P2; s0: number; s1: number; seed?: number}> = ({t, t0, T: Tf = 0.5, to, s0, s1, seed = 0}) => {
+  if (t < t0) return null;
+  const P0: P2 = [WIN.x + WIN.w * 0.5, WIN.y + WIN.h * 0.5];
+  const V = aimLob(P0, to, Tf);
+  const dt = t - t0;
+  if (dt < Tf) {
+    const [x, y] = lobAt(P0, V, dt);
+    return <GoldPouch x={x} y={y} s={lerp(s0, s1, dt / Tf)} rot={30 - 560 * dt} t={t} seed={seed} />;
+  }
+  const u = dt - Tf;
+  const hop = u < 0.16 ? Math.sin((u / 0.16) * Math.PI) * 16 * s1 : 0;      // a cloth bag of coins barely bounces
+  const slump = smooth((u - 0.1) / 0.14);
+  const dust = clamp(u / 0.6);
+  return (
+    <g>
+      {u < 0.6 && [-1, 1].map((d) => (
+        <ellipse key={d} cx={to[0] + d * (30 + 110 * dust) * s1} cy={to[1] - 8 - 20 * dust} rx={(30 + 50 * dust) * s1} ry={(12 + 18 * dust) * s1} fill="#C8B49A" opacity={0.45 * (1 - dust)} style={{filter: 'blur(6px)'}} />
+      ))}
+      <GoldPouch x={to[0]} y={to[1] - hop} s={s1} rot={0} slump={slump} spill={smooth((u - 0.08) / 0.45)} t={t} seed={seed} />
+    </g>
+  );
+};
+
 /* ======================= S1 HOOK (0 → T.bones − 0.15): Santa by the fire — on "real" he becomes the bishop ======================= */
 export const S1Santa: React.FC<{t: number}> = ({t}) => (
   <Wrap t={t} seed="sa1" grade="covenant" light={FIRE} particles="dust">
     <Svg>
       <Cam t={t} keys={[{t: 0, x: 560, y: 1190, z: 1.95}, {t: 2.6, x: 552, y: 1175, z: 2.12, ease: 'sine'}]}>
-        <LivingRoom t={t} />
+        <LivingRoom t={t} view="village" />
         <CharacterRig look={SANTA} x={560} y={1760} scale={1.0} t={t} seed={31} turn={0.18} turnMode="threeQuarter" holy
           aim={[0.04, 0.02]} acting={[[-1, 'joy', 0.45], [0.7, 'curious', 0.5]] as Acting} light={FIRE} formLight bounce="#A8502A" />
       </Cam>
@@ -211,7 +286,7 @@ export const S5: React.FC<ShotProps> = ({t}) => {
           <circle cx={560} cy={760} r={250} fill="#F2EDD6" />
           <circle cx={490} cy={700} r={40} fill="#E2DCC2" /><circle cx={640} cy={820} r={56} fill="#E2DCC2" /><circle cx={600} cy={660} r={22} fill="#E2DCC2" />
           <g opacity={1 - smooth((t - drop) / 0.25) * 0.75}>
-            <SleighSil x={300 + (t - T.but1) * 70} y={800} s={1.55} t={t} />
+            <SleighSil x={250 + (t - T.but1) * 60} y={820} s={0.82} t={t} />
           </g>
           {x > 0 && <g opacity={1 - smooth((t - drop) / 0.25)}><path d="M 250 560 L 870 1000 M 870 560 L 250 1000" stroke="#E0262A" strokeWidth={38 * x} strokeLinecap="round" /></g>}
           <FlyingPouch t={t} t0={drop} t1={drop + 0.35} from={[540, 300]} to={[540, 1360]} s={2.4} seed={2} />
@@ -224,15 +299,28 @@ export const S5: React.FC<ShotProps> = ({t}) => {
 /* ======================= S6 (→ T.sell): "A poor father couldn't pay for his three daughters' weddings." ======================= */
 const ROOM_FATHER = {x: 330, y: 1700, s: 0.95};
 const ROOM_GIRLS = [{x: 600, y: 1640, s: 0.84}, {x: 760, y: 1660, s: 0.86}, {x: 900, y: 1690, s: 0.82}];
-const Family: React.FC<{t: number; mood: 'worry' | 'wonder'; light?: typeof LAMP; girlsLook?: number}> = ({t, mood, light = LAMP, girlsLook = -0.4}) => (
+/** the father's despair (owner 2026-12-17): head bowed INTO both hands, each hand over its own eye, fingers up on the brow;
+ *  elbows forward under the chest (both bones foreshortened toward the camera), just inside the torso edge, never crossed */
+const HEAD_IN_HANDS = {hands: {l: [-50, -506] as [number, number], r: [50, -506] as [number, number]}, elbows: {l: [-78, -372] as [number, number], r: [78, -372] as [number, number]}, handShape: {l: 'open', r: 'open'} as Hands};
+/** a startle: a quick jolt away from the landing bag (0.08 s), then it eases back (owner: "a flinch or a small motion") */
+const flinch = (t: number, at: number | undefined, dir: number, amt: number): [number, number] => {
+  if (at === undefined || t < at) return [0, 0];
+  const u = t - at, k = u < 0.08 ? smooth(u / 0.08) : Math.exp(-(u - 0.08) * 4.5);
+  return [dir * 24 * amt * k, -10 * amt * k];
+};
+const Family: React.FC<{t: number; mood: 'worry' | 'wonder'; light?: typeof LAMP; girlsLook?: number; flinchAt?: number}> = ({t, mood, light = LAMP, girlsLook = -0.4, flinchAt}) => (
   <g>
     {DAUGHTERS.map((look, i) => (
       <CharacterRig key={i} look={look} x={ROOM_GIRLS[i].x} y={ROOM_GIRLS[i].y} scale={ROOM_GIRLS[i].s} t={t} seed={40 + i} flip turn={-0.3} turnMode="threeQuarter"
-        aim={[girlsLook, 0.1]} acting={[[-1, mood === 'worry' ? 'concern' : 'awe', 0.6]] as Acting} light={light} formLight bounce="#8A5A3A" />
+        aim={[girlsLook, 0.1]} light={light} formLight bounce="#8A5A3A"
+        acting={(flinchAt !== undefined ? [[-1, 'awe', 0.6], [flinchAt + 0.06, 'shock', 0.4], [flinchAt + 0.6, 'awe', 0.6]] : [[-1, mood === 'worry' ? 'concern' : 'awe', 0.6]]) as Acting}
+        motion={(tt: number) => { const [dx, dy] = flinch(tt, flinchAt === undefined ? undefined : flinchAt + 0.06, 1, 0.6); return [ROOM_GIRLS[i].x + dx, ROOM_GIRLS[i].y + dy]; }} pose="idle" />
     ))}
     <CharacterRig look={FATHER} x={ROOM_FATHER.x} y={ROOM_FATHER.y} scale={ROOM_FATHER.s} t={t} seed={44} turn={0.2} turnMode="threeQuarter"
-      aim={[0.1, 0.35]} acting={[[-1, mood === 'worry' ? 'grief' : 'awe', 0.6]] as Acting} light={light} formLight bounce="#8A5A3A"
-      pose={mood === 'worry' ? 'headInHands' : 'idle'} />
+      aim={[0.1, 0.35]} light={light} formLight bounce="#8A5A3A"
+      acting={(flinchAt !== undefined ? [[-1, 'awe', 0.6], [flinchAt, 'shock', 0.5], [flinchAt + 0.6, 'awe', 0.6]] : [[-1, mood === 'worry' ? 'grief' : 'awe', 0.6]]) as Acting}
+      motion={(tt: number) => { const [dx, dy] = flinch(tt, flinchAt, -1, 1); return [ROOM_FATHER.x + dx, ROOM_FATHER.y + dy]; }}
+      {...(mood === 'worry' ? HEAD_IN_HANDS : {pose: 'idle'})} />
   </g>
 );
 const S6Body: React.FC<ShotProps & {keys?: CamKey[]}> = ({t, keys}) => (
@@ -263,22 +351,20 @@ export const S7: React.FC<ShotProps> = ({t}) => (
 );
 
 /* ======================= S8 (→ T.night2): "One night, gold flew through their window." — outside, then inside ======================= */
-const WIN_OUT = {x: 550, y: 850};
 export const S8: React.FC<ShotProps> = ({t}) => {
   const inside = t >= T.window - 0.15;
   const throwAt = T.flew - 0.25;
   if (!inside) {
-    const arm = smooth((t - (throwAt - 0.3)) / 0.3) - smooth((t - throwAt) / 0.25);
     return (
       <Wrap t={t} seed="sa8" grade="exile" light={MOON} particles={null}>
         <Svg>
           <Cam t={t} keys={[{t: T.night1 - 0.1, x: 520, y: 1160, z: 1.15}, {t: T.window, x: 540, y: 1100, z: 1.28, ease: 'sine'}]}>
-            <NightStreet t={t} />
-            <CharacterRig look={NICK_NIGHT} x={790} y={1720} scale={0.96} t={t} seed={35} flip turn={-0.35} turnMode="threeQuarter" holy
+            <NightStreet t={t} open />
+            <CharacterRig look={NICK_NIGHT} x={NICK_RIG.x} y={NICK_RIG.y} scale={NICK_RIG.sc} t={t} seed={35} flip turn={-0.35} turnMode="threeQuarter" holy
               aim={[-0.6, -0.3]} acting={[[-1, 'calm', 0.5]] as Acting} light={MOON} formLight
-              hands={{l: [-80, -250], r: [lerp(-60, -130, arm), lerp(-300, -420, arm)]}} handShape={{l: 'relaxed', r: 'grip'} as Hands} elbowsAtSides
+              hands={{l: [-80, -250], r: throwHand(t, throwAt)}} handShape={{l: 'relaxed', r: t < throwAt ? 'grip' : 'open'} as Hands} elbowsAtSides
               hold={t < throwAt ? {r: <GoldPouch x={0} y={72} s={0.6} t={t} />} : undefined} />
-            <FlyingPouch t={t} t0={throwAt} t1={throwAt + 0.4} from={[700, 1300]} to={[WIN_OUT.x, WIN_OUT.y]} s={0.9} spill={false} />
+            <ThrownPouch t={t} at={throwAt} />
           </Cam>
         </Svg>
         <NightTag t={t} at={T.night1} n={1} />
@@ -294,7 +380,7 @@ export const S8: React.FC<ShotProps> = ({t}) => {
           <path d={`M ${WIN.x + 10} ${WIN.y + 20} L ${WIN.x + WIN.w - 10} ${WIN.y + 20} L 860 1660 L 380 1660 Z`} fill="#D8E4FF" opacity={0.26} style={{filter: 'blur(10px)', mixBlendMode: 'screen'}} />
           <rect x={-400} y={1500} width={420} height={600} fill="#000" opacity={0.45} style={{filter: 'blur(30px)'}} />
           <ellipse cx={620} cy={1640} rx={360} ry={110} fill="#BFD0F4" opacity={0.42} style={{filter: 'blur(18px)', mixBlendMode: 'screen'}} />
-          <FlyingPouch t={t} t0={T.window - 0.15} t1={T.window + 0.12} from={[WIN.x + 100, WIN.y + 150]} to={[620, 1640]} s={1.3} seed={1} />
+          <IncomingPouch t={t} t0={T.window - 0.2} T={0.5} to={[620, 1640]} s0={0.95} s1={1.3} seed={1} />
         </Cam>
       </Svg>
       <NightTag t={t} at={T.night1} n={1} />
@@ -312,8 +398,8 @@ export const S9: React.FC<ShotProps> = ({t}) => {
           <g transform="translate(0 -230)">
           <PoorRoom t={t} shutter={1} />
           <GoldPouch x={620} y={1640} s={1.3} slump={1} spill={1} t={t} seed={1} />
-          <Family t={t} mood="wonder" girlsLook={-0.2} />
-          <FlyingPouch t={t} t0={land - 0.35} t1={land} from={[WIN.x + 100, WIN.y + 150]} to={[520, 1700]} s={1.2} seed={5} />
+          <Family t={t} mood="wonder" girlsLook={-0.2} flinchAt={land} />
+          <IncomingPouch t={t} t0={land - 0.5} T={0.5} to={[520, 1700]} s0={0.9} s1={1.2} seed={5} />
                   </g>
         </Cam>
       </Svg>
@@ -326,23 +412,22 @@ export const S9: React.FC<ShotProps> = ({t}) => {
 export const S10: React.FC<ShotProps> = ({t}) => {
   const grab = smooth((t - (T.caught - 0.15)) / 0.3);
   const throwAt = T.hid - 0.1;
-  const arm = smooth((t - (throwAt - 0.3)) / 0.3) - smooth((t - throwAt) / 0.25);
   return (
     <Wrap t={t} seed="sa10" grade="exile" light={MOON} particles={null}>
       <Svg>
         <Cam t={t} keys={[{t: T.third - 0.1, x: 380, y: 1200, z: 1.4}, {t: T.caught - 0.2, x: 440, y: 1190, z: 1.45, ease: 'sine'}, {t: T.caught + 0.3, x: 580, y: 1150, z: 1.42, ease: 'cubic'}, {t: T.itwas, x: 590, y: 1150, z: 1.46, ease: 'sine'}]}>
-          <NightStreet t={t} />
+          <NightStreet t={t} open />
           {/* the father waits in the dark doorway, then lunges and catches the cloak */}
           <CharacterRig look={FATHER} x={lerp(170, 590, grab)} y={1700} scale={0.95} t={t} seed={44} turn={0.35} turnMode="threeQuarter"
             aim={[0.6, -0.1]} acting={[[-1, 'skepticism', 0.5], [T.caught - 0.1, 'conviction', 0.6]] as Acting} light={MOON} formLight
             hands={{l: [lerp(90, 150, grab), lerp(-250, -330, grab)], r: [lerp(-96, -80, grab), lerp(-240, -250, grab)]}} handShape={{l: grab > 0.5 ? 'grip' : 'relaxed', r: 'relaxed'} as Hands} elbowsAtSides />
           {/* the doorway's shadow hides him until he steps out */}
           <rect x={-400} y={900} width={720} height={900} fill="#06060E" opacity={0.78 * (1 - smooth((t - (T.caught - 0.35)) / 0.25))} />
-          <CharacterRig look={NICK_NIGHT} x={790} y={1720} scale={0.96} t={t} seed={35} flip turn={grab > 0.5 ? -0.55 : -0.35} turnMode="threeQuarter" holy
+          <CharacterRig look={NICK_NIGHT} x={NICK_RIG.x} y={NICK_RIG.y} scale={NICK_RIG.sc} t={t} seed={35} flip turn={grab > 0.5 ? -0.55 : -0.35} turnMode="threeQuarter" holy
             aim={[-0.6, -0.3 + 0.3 * grab]} acting={[[-1, 'calm', 0.5], [T.caught, 'concern', 0.45]] as Acting} light={MOON} formLight
-            hands={{l: [-80, -250], r: [lerp(-60, -130, arm), lerp(-300, -420, arm)]}} handShape={{l: 'relaxed', r: 'grip'} as Hands} elbowsAtSides
+            hands={{l: [-80, -250], r: throwHand(t, throwAt)}} handShape={{l: 'relaxed', r: t < throwAt ? 'grip' : 'open'} as Hands} elbowsAtSides
             hold={t < throwAt ? {r: <GoldPouch x={0} y={72} s={0.6} t={t} />} : undefined} />
-          <FlyingPouch t={t} t0={throwAt} t1={throwAt + 0.4} from={[700, 1300]} to={[WIN_OUT.x, WIN_OUT.y]} s={0.9} spill={false} />
+          <ThrownPouch t={t} at={throwAt} />
         </Cam>
       </Svg>
       <NightTag t={t} at={T.third} n={3} />
@@ -358,7 +443,7 @@ export const S11: React.FC<ShotProps> = ({t}) => {
     <Wrap t={t} seed="sa11" grade="covenant" light={LAMP} particles="dust">
       <Svg>
         <Cam t={t} keys={[{t: T.itwas - 0.1, x: 800, y: 1270, z: 1.9}, {t: T.begged, x: 790, y: 1262, z: 2.0, ease: 'sine'}, {t: T.jesus, x: 784, y: 1255, z: 2.1, ease: 'sine'}]}>
-          <NightStreet t={t} lit={1.6} />
+          <NightStreet t={t} open warm={1} />
           <CharacterRig look={hood > 0.5 ? NICK_NIGHT_BARE : NICK_NIGHT} x={860} y={1720} scale={0.96} t={t} seed={35} flip turn={-0.3} turnMode="threeQuarter" holy
             aim={[-0.35, 0.05]} acting={[[-1, 'plea', 0.5]] as Acting} light={LAMP} formLight bounce="#8A5A3A"
             hands={{l: [-130, -300], r: [130, -300]}} handShape={{l: 'palmUp', r: 'palmUp'} as Hands} elbowsAtSides
@@ -455,7 +540,7 @@ const S14Santa: React.FC<{t: number}> = ({t}) => (
   <Wrap t={t} seed="sa14s" grade="covenant" light={FIRE} particles="dust">
     <Svg>
       <Cam t={t} keys={[{t: T.dutch - 0.1, x: 540, y: 1330, z: 1.35}, {t: T.gave, x: 540, y: 1300, z: 1.45, ease: 'sine'}]}>
-        <LivingRoom t={t} />
+        <LivingRoom t={t} view="village" />
         <CharacterRig look={SANTA} x={540} y={1800} scale={0.92} t={t} seed={31} turn={0.1} turnMode="threeQuarter" holy aim={[0, 0]} acting={[[-1, 'joy', 0.45]] as Acting} light={FIRE} formLight bounce="#A8502A" />
       </Cam>
     </Svg>
@@ -476,7 +561,7 @@ export const S15: React.FC<ShotProps> = ({t}) => {
       <Wrap t={t} seed="sa15" grade="covenant" light={LAMP} particles={null}>
         <Svg>
           <Cam t={t} keys={[{t: T.gave - 0.1, x: 600, y: 1140, z: 1.12}, {t: T.now, x: 780, y: 1060, z: 1.02, ease: 'sine'}]}>
-            <NightStreet t={t} lit={1.8} />
+            <NightStreet t={t} open warm={1} />
             <ellipse cx={560} cy={1640} rx={520} ry={150} fill="#FFB45A" opacity={0.3} style={{filter: 'blur(24px)', mixBlendMode: 'screen'}} />
             <CharacterRig look={NICK_NIGHT} x={lerp(640, 900, walk)} y={lerp(1740, 1660, walk)} scale={lerp(0.95, 0.78, walk)} t={t} seed={35} back walking walkSpeed={0.8} holy light={MOON} />
           </Cam>

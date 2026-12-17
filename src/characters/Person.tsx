@@ -135,6 +135,10 @@ export type PersonProps = {
    *  2-bone solve would do that, the elbow is pinned at the torso edge and the forearm is foreshortened (pointing toward the
    *  camera), the way a real arm reads from the front. Blends smoothly, so a moving hand never makes the elbow flip. */
   elbowsAtSides?: boolean;
+  /** opt-in (owner 2026-12-17, santa: hands on the face): explicit ELBOW positions in rig units for explicit `hands`. Used when the
+   *  arm points toward the camera (both bones foreshortened, e.g. head in hands, elbows forward under the chin), which a flat
+   *  2-bone solve can only draw as crossed or winged arms. The hand stays on its target. */
+  elbows?: {l?: [number, number]; r?: [number, number]};
   /** opt-in (2026-12-10): HANGING crucifixion body, 0..1. The hands stay fixed on the beam (y −440, the `cross` pose height)
    *  while the body sags under them: arms in a Y, shoulders up, head sunk forward, knees bent; when alive (`hangHeave`) the
    *  body pushes up for a breath every 2.6–3.8 s and sags again. Needs a bare-legged look (kilt + loincloth). */
@@ -499,6 +503,7 @@ export const Person: React.FC<PersonProps> = ({
   turn = 0,
   turnMode = 'slide',
   elbowsAtSides = false,
+  elbows: elbowsProp,
   hang = 0,
   hangStyle = 'thief',
   hangHeave = true,
@@ -611,6 +616,8 @@ export const Person: React.FC<PersonProps> = ({
     hands.l = [-hx, hy]; hands.r = [hx, hy];
   }
   const sideArm = (S: Pt, T: Pt, side: number): {E: Pt; H: Pt} => {
+    const Ex = handsProp && elbowsProp ? (side < 0 ? elbowsProp.l : elbowsProp.r) : undefined;
+    if (Ex) return {E: [Ex[0], Ex[1]] as Pt, H: [T[0], T[1]] as Pt};
     const A = ikLimited(S, T, side, big);
     if (!elbowsAtSides || !handsProp) return A;
     const edge = (roundShoulders ? 100 : 90) * build;          // torso edge at elbow height
