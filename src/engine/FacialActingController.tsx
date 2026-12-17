@@ -29,6 +29,7 @@ import React from 'react';
 import {spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import {Person, PersonProps, FACE_PRESETS, FaceParams, HEAD_Y, Expression, Pose} from '../characters/Person';
 import {noise1} from '../fx/noise';
+import {performanceAt, PerformanceInput} from './FacePerformance';
 
 export const FACE_SPRING = {mass: 0.5, stiffness: 220, damping: 16} as const;
 export const ANTICIPATION_FRAMES = 4;
@@ -321,7 +322,8 @@ export const FaceFx: React.FC<{fx: ActingState['fx']; t: number; skinShade?: str
 
 /* ------------------------------------------------ the rig wrapper ------------------------------------------------ */
 export type ActingPersonProps = PersonProps & {
-  acting: Cue[];
+  /** word-keyed emotion cues (optional when `performance` is given) */
+  acting?: Cue[];
   /** Christ, the Theotokos, saints, angels → reverence guard */
   holy?: boolean;
   /** +1 faces screen-right (default; −1 if `flip`) */
@@ -334,16 +336,28 @@ export type ActingPersonProps = PersonProps & {
   facePost?: (face: FaceParams) => FaceParams;
   /** extra head offset in rig units added to the emotion's own (e.g. a flinch sinking the head into raised shoulders) */
   headAdd?: [number, number];
+  /** opt-in PERFORMANCE LAYER (2026-12-16, src/engine/FacePerformance.tsx): nuanced FACS expressions, beats, flashes, look-at.
+   *  When given it takes over from `acting` (which may then be omitted). Leave it out and nothing changes. */
+  performance?: PerformanceInput;
 };
 
 /** <Person> driven by the controller. Everything else (look, hold, hands, viseme, layer…) passes straight through. */
-export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing, autoPose = true, aim, facePost, headAdd, ...p}) => {
+export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing, autoPose = true, aim, facePost, headAdd, performance, ...p}) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
   const t = p.t ?? frame / fps;
   const dir = facing ?? (p.flip ? -1 : 1);
-  const A = actingAt(t, fps, acting, {holy, facing: dir, seed: p.seed ?? 0});
+  const PF = performance ? performanceAt(t, fps, performance, {holy, facing: dir, seed: p.seed ?? 0}) : undefined;
+  const A = PF ?? actingAt(t, fps, acting ?? [], {holy, facing: dir, seed: p.seed ?? 0});
   const o = A.out;
+  // performance extras: FaceX on the face, head yaw, beat blinks, a frozen beat (no darts) and blink suppression (stunned)
+  const face0: FaceParams = PF ? {...A.face, x: PF.x} : A.face;
+  const perfProps = PF ? {
+    turn: (p.turn ?? 0) + PF.perf.yaw * dir * (p.flip ? -1 : 1),
+    ...(PF.perf.freeze > 0 || PF.perf.blinkSuppress > 0 ? {life: {...(p.life ?? {}),
+      ...(PF.perf.freeze > 0 ? {dart: [(p.life?.dart?.[0] ?? 0) * (1 - PF.perf.freeze), (p.life?.dart?.[1] ?? 0) * (1 - PF.perf.freeze)] as [number, number]} : {}),
+      ...(PF.perf.blinkSuppress > 0 ? {blink: (p.life?.blink ?? 0) * (1 - PF.perf.blinkSuppress)} : {})}} : {}),
+  } : {};
   const x = p.x ?? 0, y = p.y ?? 0;
   const usePose = autoPose && !p.pose && !p.poses && !p.hands && !p.hold && A.pose;
   // Person mirrors lookX/turn itself when flipped — feed it values in its own (unflipped) frame
@@ -351,13 +365,14 @@ export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing,
   return (
     <g transform={`translate(${x} ${y + o.bodyDy * (p.scale ?? 1)}) rotate(${o.bodyRot}) scale(${o.bodySx} ${o.bodySy}) translate(${-x} ${-y})`}>
       <Person {...p} t={t}
-        faceParams={facePost ? facePost(A.face) : A.face}
+        faceParams={facePost ? facePost(face0) : face0}
         faceExtras={<FaceFx fx={A.fx} t={t} skinShade={p.look.skinShade} seed={p.seed ?? 0} />}
         headOffset={[(o.headOffset[0] + (headAdd?.[0] ?? 0)) * (p.flip ? -1 : 1), o.headOffset[1] + (headAdd?.[1] ?? 0)]}
         lookX={Math.max(-1, Math.min(1, lx))} lookY={Math.max(-1, Math.min(1, o.lookY + (aim?.[1] ?? 0)))}
         pitch={(p.pitch ?? 0) + o.pitch} tilt={(p.tilt ?? 0) + o.tilt * (p.flip ? -1 : 1)}
-        eyesClosed={Math.min(1, (p.eyesClosed ?? 0) + o.blinkBoost * (1 - A.face.lid[0]))}
+        eyesClosed={Math.min(1, (p.eyesClosed ?? 0) + o.blinkBoost * (1 - A.face.lid[0]) + (PF ? PF.perf.blinkAdd * (1 - PF.perf.blinkSuppress) : 0))}
         pose={usePose ? (A.pose as Pose) : p.pose}
+        {...perfProps}
       />
     </g>
   );

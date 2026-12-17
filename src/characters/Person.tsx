@@ -184,7 +184,21 @@ const HEAD_SCALE = 1.3; // big round heads
 /** A face as numbers: bl/br = brow [inner y, outer y, arch] (negative = raised) · lid = [upper close 0..1, angle (+ = inner corner
  *  lower = frown), lower-lid lift 0..1 (smiling eyes)] · pupil = radius (smaller = shock/fear) · m = mouth [width, curve (+ smile),
  *  open, sideways offset]. src/engine/FacialActingController.tsx blends these with springs and passes them as `faceParams`. */
-export type FaceParams = {bl: number[]; br: number[]; lid: number[]; pupil: number; m: number[]};
+export type FaceParams = {bl: number[]; br: number[]; lid: number[]; pupil: number; m: number[]; x?: FaceX};
+/** OPT-IN FACS extras (2026-12-16, face-acting upgrade; driven by src/engine/FacePerformance.tsx). Leave `x` out and the face
+ *  draws EXACTLY as before. L = the screen-left side of an unflipped rig (same as `bl`), R = screen-right. All 0 = neutral.
+ *  cornerL/R  lip-corner lift in rig units (+ up = AU12 one side → a half smile / smirk; − down = AU15)
+ *  press      0..1 lips pressed thin (AU24) · chin 0..1 chin raiser (AU17: lower lip pushed up, ∩ mouth, pebbled chin)
+ *  jawX       sideways jaw/mouth shift in rig units (thinking, chewing on a thought) · funnel 0..1 lips pushed forward (AU18/22)
+ *  stretch    0..1 lips pulled wide and flat (AU20, fear/dread) · nasolabial 0..1 nose-to-mouth fold (smile, effort, disgust)
+ *  cheekL/R   0..1 cheek raiser (AU6, the "smiling eyes" of a felt smile) · squintL/R 0..1 lid tightener (AU7)
+ *  lidL/R     extra upper-lid closure per eye · knit 0..1 corrugator: inner brow ends pulled together (AU4)
+ *  wet        0..1 wet, shining eyes (bigger catchlight + a bright lower water line) — tears welling, deep feeling */
+export type FaceX = {
+  cornerL?: number; cornerR?: number; press?: number; chin?: number; jawX?: number; funnel?: number; stretch?: number;
+  nasolabial?: number; cheekL?: number; cheekR?: number; squintL?: number; squintR?: number; lidL?: number; lidR?: number;
+  knit?: number; wet?: number;
+};
 type Face = FaceParams;
 const FACES: Record<Expression, Face> = {
   neutral: {bl: [0, 0, -7], br: [0, 0, -7], lid: [0.12, 0, 0], pupil: 15, m: [20, 4, 0, 0]},
@@ -1106,8 +1120,16 @@ export const Person: React.FC<PersonProps> = ({
         const almond = fc.eyeShape === 'almond', deep = fc.eyeShape === 'deep';
         // lids carry the expression (01_expressions.png): the upper lid lowers over the eye (serene, smug, ashamed, sad),
         // closes into an arc (prayerful, grief), and the lower lid pushes up into smiling eyes (warm, joy).
-        const cover = Math.min(1, Math.max(0, (F.lid[0] - 0.16) / 0.72));
+        // FaceX (opt-in): per-eye lid, lid tightener (AU7) and cheek push (AU6); all 0 when `x` is absent
+        const FX = F.x;
+        const sq = FX ? (side < 0 ? FX.squintL : FX.squintR) ?? 0 : 0;
+        const chk = FX ? (side < 0 ? FX.cheekL : FX.cheekR) ?? 0 : 0;
+        const lidX = FX ? ((side < 0 ? FX.lidL : FX.lidR) ?? 0) + 0.22 * sq : 0;
+        const wet = FX?.wet ?? 0;
+        const cover = Math.min(1, Math.max(0, (F.lid[0] + lidX - 0.16) / 0.72));
         const lower = Math.max(0, F.lid[2] - 0.05);
+        const lowerX = FX ? Math.min(0.62, lower + 0.3 * sq + 0.3 * chk) : lower;   // the drawn lower lid (cheek/squint push it up)
+        const lowRy = 22 + 9 * sq;                                                     // a tightened lower lid is flatter (tense)
         const lidAng = -side * F.lid[1] * 0.9;
         const sy = k * es * (almond ? 0.72 : deep ? 0.85 : 1);
         const closedArc = cover > 0.82 && bs > 0.3; // eyes closed in prayer / grief: a soft downward arc
@@ -1124,13 +1146,15 @@ export const Person: React.FC<PersonProps> = ({
               <clipPath id={`${uid}sbl${side}`}><ellipse cx={0} cy={0} rx={19.5} ry={23.5} /></clipPath>
               <ellipse cx={0} cy={0} rx={17} ry={21} fill={fc.blind ? '#C9D0D4' : '#2A1A12'} stroke={fc.blind ? '#8E979C' : 'none'} strokeWidth={3} />
               {fc.blind && <ellipse cx={0} cy={2} rx={7} ry={8} fill="#A7B0B6" />}
-              {!fc.blind && <circle cx={5} cy={-7} r={6.5 * (0.45 + 0.55 * (fc.shine ?? 1))} fill="#fff" opacity={0.55 + 0.45 * (fc.shine ?? 1)} />}
+              {!fc.blind && <circle cx={5} cy={-7} r={6.5 * (0.45 + 0.55 * (fc.shine ?? 1)) * (1 + 0.32 * wet)} fill="#fff" opacity={0.55 + 0.45 * (fc.shine ?? 1)} />}
               {(fc.shine ?? 1) > 0.6 && !fc.blind && <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />}
-              {(cover > 0.02 || lower > 0.02) && (
+              {wet > 0.02 && !fc.blind && <path d="M -13 10 Q 0 19 13 10" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" opacity={0.8 * wet} />}
+              {wet > 0.02 && !fc.blind && <circle cx={-8} cy={-9} r={2.2} fill="#fff" opacity={0.7 * wet} />}
+              {(cover > 0.02 || lowerX > 0.02) && (
                 <g clipPath={`url(#${uid}sbl${side})`}>
                   {cover > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + cover * 42} fill={look.skin} />
                     <line x1={-24} x2={24} y1={-21 + cover * 42} y2={-21 + cover * 42} stroke={INK} strokeWidth={5 / Math.max(0.5, sy)} /></g>}
-                  {lower > 0.02 && <ellipse cx={0} cy={21 + 22 - lower * 60} rx={26} ry={22} fill={look.skin} stroke={INK} strokeWidth={4} />}
+                  {lowerX > 0.02 && <ellipse cx={0} cy={21 + lowRy - lowerX * 60} rx={26} ry={lowRy} fill={look.skin} stroke={INK} strokeWidth={4} />}
                 </g>
               )}
             </g>
@@ -1203,7 +1227,7 @@ export const Person: React.FC<PersonProps> = ({
   const brow = (side: number, b: number[]) => {
     const soft = faceStyle !== 'classic';
     const by = soft ? HY - 52 : HY - 66;
-    const ix = soft ? side * 22 : side * 16;
+    const ix = (soft ? side * 22 : side * 16) - side * 8 * (F.x?.knit ?? 0);   // FaceX knit: inner ends pulled together (AU4)
     const ox = soft ? side * 76 : side * 80;
     const sc = soft ? 0.75 : 1;
     const iy = by + b[0] * sc + browTalk;
@@ -1228,6 +1252,7 @@ export const Person: React.FC<PersonProps> = ({
         </g>
       );
     }
+    if (F.x) return mouthX(F.x);   // opt-in FACS mouth (asymmetric corners, press, chin, funnel, stretch); absent → unchanged
     const [w0, curve0, open0, dx] = F.m;
     const w = soft ? w0 * 0.85 : w0;
     const curve = soft ? curve0 + 5 * (look.face?.smile ?? 1) : curve0;   // the storybook built-in smile scales with the character's temperament
@@ -1276,6 +1301,111 @@ export const Person: React.FC<PersonProps> = ({
       return <path d={`M ${dx - wc} ${y0} Q ${dx} ${yc - 3.2} ${dx + wc} ${y0} Q ${dx} ${yc + 3.2} ${dx - wc} ${y0} Z`} fill={INK} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />;
     }
     return <path d={`M ${dx - w} ${my + 2 - curve * 0.25} Q ${dx} ${my + 2 + curve} ${dx + w} ${my + 2 - curve * 0.25}`} fill="none" stroke={INK} strokeWidth={soft ? 9 : 8} strokeLinecap="round" />;
+  };
+
+  /** OPT-IN FACS MOUTH (FaceParams.x present). Same shapes as mouth() — the closed line, parted lips, the O, the open smile,
+   *  the grief dome — plus one-sided corners (AU12/AU15/AU14 → half smile, smirk, rueful mouth), lip press (AU24), chin raiser
+   *  (AU17 → the ∩ mouth of held-back tears or stubbornness), jaw shift, funnel (AU18/22) and lip stretch (AU20, fear). */
+  const mouthX = (X: FaceX) => {
+    const soft = faceStyle !== 'classic';
+    const [w0, curve0, open0, dx0] = F.m;
+    const smK = look.face?.smile ?? 1;
+    const press = X.press ?? 0, chin = X.chin ?? 0, fun = X.funnel ?? 0, str = X.stretch ?? 0;
+    const c0L = X.cornerL ?? 0, c0R = X.cornerR ?? 0;
+    const cL = c0L > 0 ? c0L * smK : c0L, cR = c0R > 0 ? c0R * smK : c0R;   // a temperate face (Christ) lifts its corners less too
+    const dx = dx0 + (X.jawX ?? 0);
+    const w = (soft ? w0 * 0.85 : w0) * (1 + 0.1 * press - 0.42 * fun + 0.22 * str);
+    const curve = (soft ? curve0 + 5 * smK : curve0) * (1 - 0.45 * press) - 7 * chin - 3 * str;
+    const my = soft ? HY + 76 : HY + 78;
+    const open = open0 + mouthOpen * 20;
+    const bearded = !!look.beard && look.beard !== 'none';
+    const tickC = mixHex(look.skinShade, INK, 0.35);
+    const extras: React.ReactNode[] = [];
+    const ticks = (ww: number, yL: number, yR: number) => {
+      // dimple tucks at a lifted corner (AU12/14) — the thing that makes a half smile read at phone size
+      ([[-1, cL, yL], [1, cR, yR]] as [number, number, number][]).forEach(([sd, c, y0]) => {
+        if (c > 1.8) extras.push(<path key={`tk${sd}`} d={`M ${dx + sd * (ww + 1)} ${y0 + 4} q ${sd * 6} -2 ${sd * 6} -9`} fill="none" stroke={tickC} strokeWidth={3.5} strokeLinecap="round" opacity={Math.min(0.85, (c - 1.8) * 0.3)} />);
+        else if (c < -2.5) extras.push(<path key={`tk${sd}`} d={`M ${dx + sd * (ww + 1)} ${y0 - 1} q ${sd * 4} 4 ${sd * 3} 10`} fill="none" stroke={tickC} strokeWidth={3.5} strokeLinecap="round" opacity={Math.min(0.7, (-c - 2.5) * 0.25)} />);
+      });
+    };
+    let main: React.ReactNode;
+    if (open > 3 && !mouthOpen && curve0 < -6) {
+      const ww = Math.max(w * 0.8, 12);
+      main = <path d={`M ${dx - ww} ${my + 8 - cL} Q ${dx} ${my - 10} ${dx + ww} ${my + 8 - cR} Q ${dx} ${my + 8 + open * 0.8} ${dx - ww} ${my + 8 - cL} Z`} fill="#3B1512" stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
+    } else if (look.face?.clean && bearded && open > 3 && open <= 8 && !mouthOpen && curve0 <= 4 && curve0 >= -6 && str < 0.4) {
+      const ww = Math.max(w * 1.05, 14), h = open * 0.75;
+      main = <path d={`M ${dx - ww} ${my + 3 - cL} Q ${dx} ${my - h * 0.5 + curve * 0.3} ${dx + ww} ${my + 3 - cR} Q ${dx} ${my + 3 + h} ${dx - ww} ${my + 3 - cL} Z`} fill="#3B1512" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />;
+      ticks(ww, my + 3 - cL, my + 3 - cR);
+    } else if (open > 3 && !mouthOpen && curve0 <= 4 && str < 0.4) {
+      const rx = Math.max(w * 0.42, 7) * (1 - 0.25 * fun), ry = Math.max(open * 0.85, 6);
+      main = <ellipse cx={dx} cy={my + ry * 0.6} rx={rx} ry={ry} fill="#3B1512" stroke={INK} strokeWidth={6} transform={`rotate(${(cL - cR) * 1.4} ${dx} ${my + ry * 0.6})`} />;
+    } else if (open > 3 && !mouthOpen && curve0 > 8) {
+      const ww = Math.max(w * 0.95, 14);
+      const d = `M ${-ww} ${my - cL} Q 0 ${my + 6} ${ww} ${my - cR} Q 0 ${my + open * 2.4 + curve0} ${-ww} ${my - cL} Z`;
+      main = (
+        <g transform={`translate(${dx} 0)`}>
+          <clipPath id={`${uid}jmx`}><path d={d} /></clipPath>
+          <path d={d} fill="#3B1512" />
+          <g clipPath={`url(#${uid}jmx)`}><rect x={-ww} y={my - 2 - Math.max(cL, cR, 0)} width={ww * 2} height={9 + Math.max(cL, cR, 0)} fill="#F4EEE4" /><ellipse cx={0} cy={my + open * 2 + curve0 * 0.6} rx={ww * 0.55} ry={9} fill="#C2544A" /></g>
+          <path d={d} fill="none" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        </g>
+      );
+      ticks(ww, my - cL, my - cR);
+    } else if (open > 3 && str >= 0.4 && !mouthOpen) {
+      // AU20+26 fear mouth: wide, flat top lip pulled back, deep lower lip, a strip of upper teeth — reads at phone size
+      const ww = Math.max(w * 1.0, 16), h = open * (1.25 + 0.45 * str), t0 = my - 1;
+      const d = `M ${-ww} ${t0 + 4 - cL} C ${-ww * 0.5} ${t0 - 3} ${ww * 0.5} ${t0 - 3} ${ww} ${t0 + 4 - cR} C ${ww * 0.75} ${t0 + h} ${-ww * 0.75} ${t0 + h} ${-ww} ${t0 + 4 - cL} Z`;
+      main = (
+        <g transform={`translate(${dx} 0)`}>
+          <clipPath id={`${uid}fmx`}><path d={d} /></clipPath>
+          <path d={d} fill="#3B1512" />
+          <g clipPath={`url(#${uid}fmx)`}><rect x={-ww} y={t0 - 4} width={ww * 2} height={8} fill="#F4EEE4" /></g>
+          <path d={d} fill="none" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        </g>
+      );
+    } else if (open > 3) {
+      // generic open mouth; with stretch it becomes the wide, flat, corners-back mouth of dread
+      const ww = Math.max(w * 0.85, 12);
+      main = <path d={`M ${dx - ww} ${my - cL} Q ${dx} ${my + curve * 0.5} ${dx + ww} ${my - cR} Q ${dx} ${my + open * (2 - 0.6 * str) + curve * 0.8} ${dx - ww} ${my - cL} Z`} fill="#3B1512" stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
+      ticks(ww, my - cL, my - cR);
+    } else if (look.face?.clean && bearded) {
+      const wc = w * 1.18, th = 3.2 * (1 - 0.45 * press);
+      const y0 = my + 2 - curve * 0.25, yc = my + 2 + curve;
+      main = <path d={`M ${dx - wc} ${y0 - cL} Q ${dx + (cR - cL) * 0.5} ${yc - th - (cL + cR) * 0.25} ${dx + wc} ${y0 - cR} Q ${dx + (cR - cL) * 0.5} ${yc + th - (cL + cR) * 0.25} ${dx - wc} ${y0 - cL} Z`} fill={INK} stroke={INK} strokeWidth={1.5} strokeLinejoin="round" />;
+      ticks(wc, y0 - cL, y0 - cR);
+    } else {
+      const y0 = my + 2 - curve * 0.25;
+      main = <path d={`M ${dx - w} ${y0 - cL} Q ${dx + (cR - cL) * 0.5} ${my + 2 + curve - (cL + cR) * 0.25} ${dx + w} ${y0 - cR}`} fill="none" stroke={INK} strokeWidth={(soft ? 9 : 8) * (1 - 0.3 * press)} strokeLinecap="round" />;
+      ticks(w, y0 - cL, y0 - cR);
+    }
+    if (!bearded && press > 0.05 && open <= 3) extras.push(<path key="pr" d={`M ${dx - w * 0.55} ${my + 17} Q ${dx} ${my + 23} ${dx + w * 0.55} ${my + 17}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" opacity={0.55 * press} />);
+    if (!bearded && chin > 0.05) extras.push(<g key="ch" fill="none" stroke={look.skinShade} strokeWidth={3.5} strokeLinecap="round" opacity={0.6 * chin}>
+      <path d={`M ${dx - 14} ${my + 34} q 4 -5 9 0 M ${dx + 5} ${my + 35} q 5 -5 9 0`} /><path d={`M ${dx - 18} ${my + 24} Q ${dx} ${my + 30} ${dx + 18} ${my + 24}`} /></g>);
+    if (fun > 0.05 && open <= 3) extras.push(<path key="fn" d={`M ${dx - w * 0.8} ${my + 9} Q ${dx} ${my + 16} ${dx + w * 0.8} ${my + 9}`} fill="none" stroke={bearded ? mixHex(look.skin, '#A8463C', 0.35) : look.skinShade} strokeWidth={4} strokeLinecap="round" opacity={0.7 * fun} />);
+    return <g>{main}{extras}</g>;
+  };
+
+  /** OPT-IN FACS face folds (FaceParams.x present): the raised cheek of a felt smile (AU6), crow's feet, the nasolabial fold.
+   *  Soft skin-shade marks only — no new ink lines across the face. */
+  const faceFolds = (X: FaceX) => {
+    if (faceStyle === 'classic') return null;
+    const out: React.ReactNode[] = [];
+    const eg = look.face?.eyeGap ?? 50;
+    const bearded = !!look.beard && look.beard !== 'none';
+    const wM = F.m[0] * 0.85;
+    [-1, 1].forEach((sd) => {
+      const c = (sd < 0 ? X.cheekL : X.cheekR) ?? 0;
+      if (c > 0.05) {
+        const ex = sd * eg;
+        out.push(<path key={`ap${sd}`} d={`M ${ex - 26} ${HY + 44} Q ${ex} ${HY + 60} ${ex + 24} ${HY + 42}`} fill="none" stroke={look.skinShade} strokeWidth={5} strokeLinecap="round" opacity={0.42 * c} />);
+        out.push(<ellipse key={`bl${sd}`} cx={sd * 72} cy={HY + 34} rx={22} ry={12} fill="#EE8E7C" opacity={0.16 * c * (look.face?.blush ?? 1)} />);
+        if (c > 0.45) out.push(<path key={`cf${sd}`} d={`M ${sd * (eg + 27)} ${HY - 2} l ${sd * 11} -5 M ${sd * (eg + 28)} ${HY + 6} l ${sd * 12} 3`} stroke={look.skinShade} strokeWidth={3.5} strokeLinecap="round" opacity={Math.min(0.8, (c - 0.45) * 1.6)} />);
+      }
+      const corner = (sd < 0 ? X.cornerL : X.cornerR) ?? 0;
+      const nl = (X.nasolabial ?? 0) + Math.max(0, corner) * 0.06 + c * 0.25;
+      if (!bearded && nl > 0.08) out.push(<path key={`nl${sd}`} d={`M ${sd * 17} ${HY + 36} Q ${sd * (wM + 18)} ${HY + 50} ${sd * (wM + 11)} ${HY + 86}`} fill="none" stroke={look.skinShade} strokeWidth={4.5} strokeLinecap="round" opacity={Math.min(0.75, 0.6 * nl)} />);
+    });
+    return <g>{out}</g>;
   };
 
   const beard = () => {
@@ -1399,7 +1529,8 @@ export const Person: React.FC<PersonProps> = ({
   const cleanLip = () => {
     if (!look.beard || look.beard === 'none') return null;
     if (viseme && viseme !== 'X' && viseme !== 'A') return null;
-    const [w0, , open0, dx] = F.m;
+    const [w0, , open0, dx0] = F.m;
+    const dx = dx0 + (F.x?.jawX ?? 0);
     if (open0 + mouthOpen * 20 > 3) return null;
     const my = HY + 76, lw = Math.max(13, w0 * 0.55);
     return (
@@ -1943,6 +2074,7 @@ export const Person: React.FC<PersonProps> = ({
           {/* cheeks */}
           <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
           <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
+          {F.x && faceFolds(F.x)}
           {look.face?.clean ? (<>{cleanLip()}{cleanStache()}{mouth()}</>) : (<>{mouth()}{mustache()}</>)}
           {physEyes ? (<>
             <g transform={physEyeT(-1)}>{eye(-46, -1)}</g>
