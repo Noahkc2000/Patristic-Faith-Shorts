@@ -1062,3 +1062,9 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - A sling is two thin cords from the fist to a small pouch — never a rigid Y (reads as a slingshot). A carried food bundle hangs
   from its knot below the hand.
 - Thumbnail scale contrast: from close behind the small figure both look the same size; pull back (~6 m, 50 mm) so true sizes show.
+
+## Goliath v3.2 (owner 2026-12-18: "fix David's crooked right arm … the one not holding the sling … look good and clean")
+- A FREE arm next to a working arm (whirling, holding, raising) is still acted: hang it relaxed by the thigh (≈ [±100, −208]) with
+  `elbowsAtSides` — never leave an old target like [-120, -255] that bends the elbow out and puts the hand on the hip.
+- Continuity across a cut: what a hand holds at the end of one shot is still in it at the start of the next (the sling).
+- A shield seen from the FRONT hides the hand: `holdOver={{r: true}}`. Captions before an on-screen quote: `hideTrim: true`.

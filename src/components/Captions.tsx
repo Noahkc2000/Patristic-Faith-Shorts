@@ -7,7 +7,7 @@ import {norm, Timeline, Word} from '../lib/timing';
 // spoken word in gold #E6C65C, others off-white, thick dark outline + small shadow,
 // upper-middle (~1/3 down), 3-frame "pop" entrance, emphasis words used sparingly.
 
-type Chunk = {words: (Word & {i: number})[]; start: number; end: number; emphasis: boolean; title?: boolean};
+type Chunk = {words: (Word & {i: number})[]; start: number; end: number; emphasis: boolean; title?: boolean; cut?: number};
 
 export type CaptionOptions = {
   emphasis?: string[]; // single words to emphasise (bigger + fully gold)
@@ -17,6 +17,7 @@ export type CaptionOptions = {
   maxWords?: number; // words per caption (default 3)
   maxChars?: number; // characters per caption when it has 2+ words (default 15)
   keep?: string[]; // names / set phrases that must never be split across captions (shown together, on two lines if long)
+  hideTrim?: boolean; // opt-in: the caption before a hidden range clears when that range starts (no overlap with the on-screen quote)
 };
 
 const ABBR = /^(st|sts|mt|dr)\.$/i;
@@ -67,6 +68,7 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
   for (let k = 0; k < sp.length; k++) {
     if (hidden.has(k)) {
       flush();
+      if (opt.hideTrim && !hidden.has(k - 1) && chunks.length) chunks[chunks.length - 1].cut = sp[k].start - 0.02;
       continue;
     }
     if (titleAt.has(k)) {
@@ -104,6 +106,7 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
     const next = chunks[i + 1];
     const hold = chunks[i].title ? 0.9 : 0.35;
     chunks[i].end = next && next.start - chunks[i].end < 0.8 ? next.start : chunks[i].end + hold;
+    if (chunks[i].cut !== undefined) chunks[i].end = Math.min(chunks[i].end, Math.max(chunks[i].cut!, chunks[i].words[chunks[i].words.length - 1].end));
   }
   return chunks;
 }

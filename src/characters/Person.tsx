@@ -124,6 +124,8 @@ export type PersonProps = {
   extra?: (hands: {l: Pt; r: Pt}) => React.ReactNode; // draw items in hands
   opacity?: number;
   hold?: {l?: React.ReactNode; r?: React.ReactNode}; // props parented to a hand (drawn between the palm and the fingers = real grip)
+  /** opt-in: draw that hand's held prop OVER the whole hand (a shield seen from the front hides the hand on its back strap) */
+  holdOver?: {l?: boolean; r?: boolean};
   handShape?: {l?: HandKind; r?: HandKind}; // override the pose's hand shapes
   /** opt-in (2026-12-14): show the PALM toward the camera instead of the back of the hand. The rig's default hand is drawn
    *  back-of-hand-out, so a hand raised above the head (cheering, "stop", hands to the face) shows its thumb on the OUTSIDE —
@@ -657,6 +659,7 @@ export const Person: React.FC<PersonProps> = ({
   tilt = 0,
   hands: handsProp,
   hold,
+  holdOver,
   handShape,
   palmOut,
   trueHand,
@@ -2391,8 +2394,9 @@ export const Person: React.FC<PersonProps> = ({
         {/* TRUE hands on bare arms: a skin bridge over the forearm's end line so the wrist flows into the hand */}
         {styleCtx.handModel === 'true' && sleeve === 'bare' && <path d={seg([W[0] - ux * 7, W[1] - uy * 7], [W[0] + ux * 3, W[1] + uy * 3], ww - 1.5, ww - 2.5)} fill={col} />}
         {/* a held prop is parented to the hand: drawn over the palm, under the wrapping fingers */}
-        {held !== undefined && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
+        {held !== undefined && !(side < 0 ? holdOver?.l : holdOver?.r) && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
         {hand.front}
+        {held !== undefined && (side < 0 ? holdOver?.l : holdOver?.r) && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
       </g>
     );
   };

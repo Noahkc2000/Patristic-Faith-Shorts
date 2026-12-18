@@ -109,7 +109,7 @@ const BEARER_MANN = mannFor(52, 0, 60, {persona: ['calm'], situation: 'waiting',
 /** the shield-bearer: the REFERENCE man (1.72 m) — the big round shield on his arm */
 export const bearerChar = (cam: Cam3, t: number, p: {X: number; Z: number} = BEARER_AT, o: {turn?: number; rigX?: RigX} = {}): Char3 => hero('bearer', p.X, p.Z, H_BEARER, (x, y, s) => (
   <Rig3 look={BEARER} x={x} y={y} scale={s} t={t} seed={52} flip hands={{l: [60, -330], r: [92, -318]}} hemAt={x} turn={o.turn ?? 0.3} turnMode="threeQuarter"
-    hold={{r: <g transform="translate(40 -10)"><RoundShield r={150} /></g>}} handShape={{l: 'grip', r: 'grip'}} aim={[-0.3, 0.05]} light={SUN} formLight mann={BEARER_MANN} {...(o.rigX ?? {})} />
+    hold={{r: <g transform="translate(40 -10)"><RoundShield r={150} /></g>}} holdOver={{r: true}} handShape={{l: 'grip', r: 'grip'}} aim={[-0.3, 0.05]} light={SUN} formLight mann={BEARER_MANN} {...(o.rigX ?? {})} />
 ), {cam});
 
 /* ============================== B1 HOOK (0 → 1.8): Goliath from a boy's eye height (1.5 m), 24 mm; the spear plants on "hundred" ============================== */
@@ -450,9 +450,13 @@ export const B10: React.FC<ShotProps> = ({t}) => {
 };
 
 /* ============================== B11 (25.82 → 27.28): over David's shoulder, up at the giant stepping in behind his shield-bearer ============================== */
+/** David from behind: the free arm hangs relaxed at his side, the sling hand low by his hip (owner 2026-12-18: no bent-out elbow) */
+const DAV_BACK_L: P2 = [-100, -206], DAV_BACK_R: P2 = [106, -214];
+/** David from the front: a free arm hangs relaxed by his thigh (owner 2026-12-18: no zigzag elbow, no hand jammed on the hip) */
+const DAV_HANG_L: P2 = [-100, -208], DAV_HANG_R: P2 = [104, -212];
 const B11_CAM = at3(DAV.X - 1.3, DAV.Z - 0.55, 1.35);
 const davBack = (cam: Cam3, t: number): Char3 => hero('davback', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
-  <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} back holy shadow={false} hands={{l: [-104, -240], r: [112, -250]}} handShape={{r: 'fist'}} aim={[0.4, -0.3]}
+  <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} back holy shadow={false} hands={{l: DAV_BACK_L, r: DAV_BACK_R}} handShape={{l: 'relaxed', r: 'fist'}} elbowsAtSides aim={[0.4, -0.3]}
     acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
 ), {cam});
 /** thumbnail only (not in the video): low over David's shoulder, 24 mm — the whole bronze giant towering over a boy with a sling */
@@ -462,9 +466,9 @@ export const ThumbOTS: React.FC<{t: number}> = ({t}) => {
   const cam = lookCam(at3(DAV.X - 5.6, DAV.Z - 2.3, 1.0), on(G2, H_GOL * 0.5), 50, [0.6, 0.62]);
   const dav = hero('davback', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
     <g>
-      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} back holy shadow={false} hands={{l: [-104, -240], r: [112, -250]}} handShape={{r: 'fist'}} aim={[0.4, -0.3]}
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} back holy shadow={false} hands={{l: DAV_BACK_L, r: DAV_BACK_R}} handShape={{l: 'relaxed', r: 'fist'}} elbowsAtSides aim={[0.4, -0.3]}
         acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
-      <HangingSling id="thumbots" t={t} t0={t - 3} s={s} stone anchor={() => [x + 112 * s, y - 250 * s] as P2} />
+      <HangingSling id="thumbots" t={t} t0={t - 3} s={s} stone anchor={() => [x + DAV_BACK_R[0] * s, y + DAV_BACK_R[1] * s] as P2} />
     </g>
   ), {cam});
   return (
@@ -524,7 +528,7 @@ const DavidSlinger: React.FC<{x: number; y: number; s: number; t: number; w0: nu
   return (
     <g>
       <ellipse cx={hw[0]} cy={hw[1]} rx={W.R * W.FX * s} ry={W.R * s} fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.2 * W.blur} />
-      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy pose="armsUp" hands={{l: [-120, -255], r: W.hand}} handShape={{r: 'fist', l: 'relaxed'}} fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#D8C49A" />
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy pose="armsUp" hands={{l: DAV_HANG_L, r: W.hand}} handShape={{r: 'fist', l: 'relaxed'}} fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#D8C49A" />
       <g transform={`translate(${hw[0]} ${hw[1]}) scale(${s})`}>
         <SlingCords th={W.th} R={W.R} FX={W.FX} w={1.25 * W.near} blur={W.blur} />
         <path d={`M ${Math.cos(W.th - 1.1) * W.R * W.FX} ${Math.sin(W.th - 1.1) * W.R} A ${W.R * W.FX} ${W.R} 0 0 1 ${W.pouch[0]} ${W.pouch[1]}`} fill="none" stroke="#FFFFFF" strokeWidth={20} opacity={0.42 * W.blur} strokeLinecap="round" />
@@ -771,7 +775,7 @@ export const B17: React.FC<ShotProps & {thumb?: {crownY: number; figPx: number; 
       hands: {l: [-112, -250 + 30 * ko.drop], r: [128, -330 + 60 * ko.drop]},
       wrap: (n, x, y, s) => <g transform={`translate(${recoil * 0.5 * s} ${-recoil * 0.3 * s + sinkPx}) rotate(${recoil * 0.25 - ko.tip * 0.6} ${x} ${y})`}>{n}</g>,
       ...(after > 0 ? {noFace: true, rigX: {aim: [-0.25, 0.3] as P2, acting: [[-1, 'prayerful', 1]] as Acting, blinks: false, breathe: false}}
-        : thumb?.alarm ? {noFace: true, rigX: {aim: [-0.75, -0.05] as P2, acting: [[-1, 'shock', 0.8]] as Acting, blinks: false, sweat: 0} as RigX} : {})})]}>
+        : thumb?.alarm ? {noFace: true, rigX: {look: {...GOLIATH, face: {...GOLIATH.face!, lids: 0, eyeScale: 0.98}}, aim: [-0.75, -0.05] as P2, acting: [[-1, 'shock', 0.8]] as Acting, blinks: false, sweat: 0} as RigX} : {})})]}>
       <Svg>
         {thumb && <ellipse cx={fh[0]} cy={fh[1]} rx={78 * G.s} ry={26 * G.s} fill="none" stroke="#E0302A" strokeWidth={10} />}
         {thumb && (() => { const dx = thumb.stoneDx ?? 325; return <g><path d={`M ${fh[0] - dx - 25} ${fh[1] + 22} L ${fh[0] - dx - 375} ${fh[1] + 66}`} stroke="#FFFFFF" strokeWidth={34} strokeLinecap="round" opacity={0.45} />
@@ -837,11 +841,11 @@ export const B19: React.FC<ShotProps> = ({t}) => {
   const cam = frameFig(DAV, H_DAV, 24, 1.3, 65, 1650, 380, 0.46);
   const open = smooth((t - (T.thanked - 0.05)) / 0.2), drop = Math.max(0, t - (T.thanked + 0.1));
   const D = figAt(cam, DAV.X, DAV.Z, H_DAV);
-  const anchor = () => [D.x + 112 * D.s, D.y - 262 * D.s] as P2;   // the sling hangs from the fist at his side
+  const anchor = () => [D.x + DAV_HANG_R[0] * D.s, D.y + DAV_HANG_R[1] * D.s] as P2;   // the sling hangs from the fist at his side
   const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
     <g>
-      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -240], r: [lerp(112, 104, smooth((t - T.thanked - 0.15) / 0.5)), lerp(-262, -240, smooth((t - T.thanked - 0.15) / 0.5))]}}
-        handShape={{r: open > 0.5 ? 'relaxed' : 'fist', l: 'relaxed'}} fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.2} turnMode="threeQuarter" />
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: DAV_HANG_L, r: [lerp(DAV_HANG_R[0], 100, smooth((t - T.thanked - 0.15) / 0.5)), lerp(DAV_HANG_R[1], -204, smooth((t - T.thanked - 0.15) / 0.5))]}}
+        handShape={{r: open > 0.5 ? 'relaxed' : 'fist', l: 'relaxed'}} elbowsAtSides fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.2} turnMode="threeQuarter" />
       {open < 0.5 && <HangingSling id="v3s19" t={t} t0={T.never - 0.1} s={s} anchor={anchor} />}
       {open >= 0.5 && drop < 0.7 && <g transform={`translate(0 ${0.5 * 9.8 * (700 * s / H_DAV) * drop * drop})`}><HangingSling id="v3s19" t={T.thanked - 0.05} t0={T.never - 0.1} s={s} anchor={anchor} /></g>}
     </g>
@@ -858,13 +862,13 @@ const b20Cam = (t: number) => {
 // Never a single raised finger in this video (at phone size a lone finger can be misread as a rude gesture).
 export const RAISE_OPEN: P2 = [188, -468];
 const DAV_UP = (t: number): P2 => { const k = smooth((t - (T.why - 0.45)) / 0.7); return [lerp(150, RAISE_OPEN[0], k), lerp(-300, RAISE_OPEN[1], k)]; };
-const RAISE_PROPS = {handShape: {r: 'open', l: 'relaxed'}, palmOut: {r: true}} as const;
+const RAISE_PROPS = {handShape: {r: 'open', l: 'fist'}, palmOut: {r: true}} as const;   // the left fist keeps the sling (B20 → B21)
 export const B20: React.FC<ShotProps> = ({t}) => {
   const cam = b20Cam(t);
-  const anchorAt = (tt: number): P2 => { const c = b20Cam(tt), f = figAt(c, DAV.X, DAV.Z, H_DAV); return [f.x - 104 * f.s, f.y - 244 * f.s]; };
+  const anchorAt = (tt: number): P2 => { const c = b20Cam(tt), f = figAt(c, DAV.X, DAV.Z, H_DAV); return [f.x + DAV_HANG_L[0] * f.s, f.y + DAV_HANG_L[1] * f.s]; };
   const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
     <g>
-      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -244], r: DAV_UP(t)}} {...RAISE_PROPS}
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: DAV_HANG_L, r: DAV_UP(t)}} {...RAISE_PROPS} elbowsAtSides
         fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.15} turnMode="threeQuarter" />
       <HangingSling id="v3s20" t={t} t0={T.already - 0.1} s={s} stone anchor={anchorAt} />
     </g>
@@ -876,15 +880,23 @@ export const B20: React.FC<ShotProps> = ({t}) => {
 
 /* ============================== B21 (47.72 → end): "The battle is the Lord's." — a slow 3/4 push on David landing on "Lord's"; HARD cut to frame 0 ============================== */
 const WARM = {color: '#FFC98A', angle: 130, strength: 0.85};
-export const B21: React.FC<ShotProps> = ({t}) => {
+const b21Cam = (t: number) => {
   const k = sineEase((t - (T.battle - 0.12)) / (T.lords + 0.1 - T.battle + 0.12));
   const k2 = sineEase((t - T.lords - 0.1) / Math.max(0.1, T.end - T.lords));
-  const cam = frameFig(DAV, H_DAV, 22, 1.3, 85, lerp(1700, 1800, k) + 40 * k2, lerp(330, 310, k), 0.4);   // left of centre: the raised hand stays whole, out of the right UI band
+  return frameFig(DAV, H_DAV, 22, 1.3, 85, lerp(1700, 1800, k) + 40 * k2, lerp(330, 310, k), 0.4);   // left of centre: the raised hand stays whole, out of the right UI band
+};
+export const B21: React.FC<ShotProps> = ({t}) => {
+  const cam = b21Cam(t);
+  const anchorAt = (tt: number): P2 => { const c = b21Cam(tt), f = figAt(c, DAV.X, DAV.Z, H_DAV); return [f.x + DAV_HANG_L[0] * f.s, f.y + DAV_HANG_L[1] * f.s]; };
   const up = smooth((t - (T.battle + 0.2)) / 0.6);   // his eyes and head rise toward heaven on "the battle is the LORD's"
 
   const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
-    <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -244], r: RAISE_OPEN}} {...RAISE_PROPS} pitch={-0.5 * up} fl={DAV_LIFE} hemAt={x}
-      light={WARM} formLight bounce="#E0C08A" turn={0.2} turnMode="threeQuarter" />
+    <g>
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: DAV_HANG_L, r: RAISE_OPEN}} {...RAISE_PROPS} elbowsAtSides pitch={-0.5 * up} fl={DAV_LIFE} hemAt={x}
+        light={WARM} formLight bounce="#E0C08A" turn={0.2} turnMode="threeQuarter" />
+      {/* the sling stays in his hand from B20 (it vanished at the cut before) */}
+      <HangingSling id="v3s21" t={t} t0={T.already - 0.1} s={s} stone anchor={anchorAt} />
+    </g>
   ), {cam});
   return (
     <Frame3D cam={cam} t={t} seed="v3b21" grade="revelation" close light={WARM} chars={[dav, ...armyChars(cam, t)]} focus={{back: 3, chars: (_d, id) => (id === 'david' ? 0 : 3)}}>

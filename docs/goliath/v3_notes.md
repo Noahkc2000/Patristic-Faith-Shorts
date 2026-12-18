@@ -129,3 +129,11 @@ the hand, slightly showing, each moved into a bag that faces him, a richer strea
    B "NO / ARMOR" — from behind the boy with the sling, true sizes (50 mm from 6 m back), the bronze giant towering;
    C "JUST A / ROCK?" — David's hand lifting a smooth stone from the brook while the giant's shadow falls across the water
    (a thumbnail-only scene).
+
+## Owner review round 2 (2026-12-18) — v3.2
+- David's free arm (the one not holding the sling) was a zigzag with the hand jammed on the hip in the whirl (0:30) and bent out in
+  the last shots: one relaxed hang `DAV_HANG_L/R` (front) and `DAV_BACK_L/R` (back view) + `elbowsAtSides`; same fix in thumbnail B.
+- The sling vanished at the B20 → B21 cut: B21 now keeps it hanging from his left fist (`RAISE_PROPS` l 'fist').
+- The shield-bearer's fist showed on the FRONT of his shield: new opt-in `holdOver` on Person draws the held prop over the hand.
+- "SHOUTED WHY" overlapped the "THE BATTLE" label: new opt-in Captions `hideTrim` clears the caption before a hidden quote.
+- Thumbnail A: Goliath's heavy lids removed (face lids 0) so the "o" mouth reads as alarm, not sleepy.
