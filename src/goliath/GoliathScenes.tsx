@@ -60,11 +60,12 @@ export const S1Picture: React.FC<{t: number}> = ({t}) => {
   return (
     <Wrap t={t} seed="g1" grade="neutral" light={SUN} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: 0, x: 560, y: 990, z: 1.42}, {t: CUT1, x: 556, y: 975, z: 1.56, ease: 'sine'}]} shake={[hit(PLANT, 5)]}>
+        <Cam t={t} keys={[{t: 0, x: 560, y: 1000, z: 1.3}, {t: CUT1, x: 556, y: 985, z: 1.42, ease: 'sine'}]} shake={[hit(PLANT, 5)]}><Lift dy={190}>
           <Elah t={t} view="floor" armies={0.85} />
           <CharacterRig look={GOLIATH} x={GOL_S1.x} y={GOL_S1.y} scale={GOL_S1.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: h}}
             hold={{r: <GiantSpear up={760} down={300} />}} aim={[0, 0.02]} acting={[[-1, 'contempt', 0.7]] as Acting} light={SUN} formLight bounce="#D8C49A" lightWrap="#CFE0EE" />
-          <DustBurst t={t} at={PLANT} x={butt[0]} y={1600} s={1.6} />
+          <DustBurst t={t} at={PLANT} x={butt[0]} y={Math.min(butt[1], GOL_S1.y + 20)} s={1.6} />   {/* at the ground where the butt strikes */}
+        </Lift>
         </Cam>
       </Svg>
     </Wrap>
@@ -105,7 +106,7 @@ export const S2: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="g2" grade="neutral" light={SUN} particles={null}>
       <Svg>
-        <Cam t={t} keys={[{t: T.one1 - 0.1, x: 500, y: fh[1] + 90, z: 1.5}, {t: T.helmet, x: 480, y: fh[1] + 70, z: 1.6, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.one1 - 0.1, x: 500, y: fh[1] + 90, z: 1.26}, {t: T.helmet, x: 488, y: fh[1] + 70, z: 1.33, ease: 'sine'}]}>
           <Elah t={freeze ? tf : t} view="floor" armies={0.85} />
           <CharacterRig look={GOLIATH} x={GOL_CU.x} y={GOL_CU.y} scale={GOL_CU.s} t={freeze ? tf : t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
             hold={{r: <GiantSpear up={760} down={300} />}} aim={[0.25, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} formLight />
@@ -147,13 +148,14 @@ export const S4: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="g4" grade="neutral" light={SUN} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: T.forty - 0.1, x: 600, y: 1150, z: 1.02}, {t: T.nobody, x: 560, y: 1180, z: 1.12, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.forty - 0.1, x: 600, y: 1150, z: 1.02}, {t: T.nobody, x: 560, y: 1180, z: 1.12, ease: 'sine'}]}><Lift dy={430}>
           <Elah t={t} view="wide" />
           {/* the shield-bearer goes before him (17:7, 41) */}
           <CharacterRig look={BEARER} x={gx - 150} y={1640} scale={0.4} t={t} seed={52} flip walking walkSpeed={110} hands={{l: [60, -330], r: [90, -320]}}
             hold={{r: <g transform="translate(40 -10)"><RoundShield r={150} /></g>}} aim={[-0.3, 0]} acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
           <CharacterRig look={GOLIATH} x={gx} y={1660} scale={0.52} t={t} seed={41} flip walking walkSpeed={110} pose="spear"
             hold={{r: <GiantSpear up={760} down={300} />}} aim={[-0.4, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} />
+        </Lift>
         </Cam>
         <Label x={540} y={420} text={`DAY ${day}`} size={120} color="#FFD93B" t={t} at={T.forty - 0.05} />
         <Label x={540} y={530} text="MORNING AND EVENING" size={50} color="#FFFFFF" t={t} at={T.days} />
@@ -337,7 +339,7 @@ export const S9: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="g9" grade="trial" light={SUN} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: T.scoffed - 0.1, x: 560, y: 1180, z: 1.12}, {t: T.but1, x: 600, y: 1150, z: 1.22, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.scoffed - 0.1, x: 560, y: 1180, z: 1.12}, {t: T.but1, x: 600, y: 1150, z: 1.22, ease: 'sine'}]}><Lift dy={260}>
           <Elah t={t} view="floor" armies={0.8} />
           <CharacterRig look={BEARER} x={430} y={1560} scale={0.42} t={t} seed={52} flip hands={{l: [60, -330], r: [90, -320]}}
             hold={{r: <g transform="translate(40 -10)"><RoundShield r={150} /></g>}} aim={[-0.4, 0.1]} acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
@@ -345,6 +347,7 @@ export const S9: React.FC<ShotProps> = ({t}) => {
             aim={[-0.5, 0.45]} speaking={speak} acting={[[-1, 'contempt', 0.75]] as Acting} light={SUN} formLight />
           {/* David from behind, near the lens (low): only head and shoulders */}
           <CharacterRig look={DAVID} x={150} y={2170} scale={1.25} t={t} seed={71} back holy shadow={false} hands={{l: [-104, -240], r: [104, -240]}} aim={[0.4, -0.3]} acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
+        </Lift>
         </Cam>
       </Svg>
       {(() => { const k = smooth((t - (T.dog - 0.1)) / 0.25); return k > 0.01 && (
@@ -450,7 +453,7 @@ export const S12: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="g12" grade="trial" light={SUN} particles={null}>
       <Svg>
-        <Cam t={t} keys={[{t: T.all - 0.1, x: 540, y: fh[1] + 220, z: 1.45}, {t: T.foreheadW, x: 540, y: fh[1] + 80, z: 2.0, ease: 'cubic'}, {t: T.sank, x: 540, y: fh[1] + 70, z: 2.06, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.all - 0.1, x: 540, y: fh[1] + 220, z: 1.45}, {t: T.foreheadW, x: 540, y: fh[1] + 80, z: 2.0, ease: 'cubic'}, {t: T.sank, x: 540, y: fh[1] + 70, z: 2.06, ease: 'sine'}]}><Lift dy={80}>
           <Elah t={t} view="floor" armies={0.8} />
           <CharacterRig look={GOLIATH} x={G.x} y={G.y} scale={G.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
             hold={{r: <GiantSpear up={760} down={300} />}} aim={[0.1, 0.08]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} formLight />
@@ -465,6 +468,7 @@ export const S12: React.FC<ShotProps> = ({t}) => {
             </g>
           )}
           {ring > 0.01 && <ellipse cx={fh[0]} cy={fh[1]} rx={(70 + 20 * (1 - ring)) * G.s * 0.6 * 1.6} ry={(26 + 8 * (1 - ring)) * G.s * 0.6 * 1.6} fill="none" stroke="#FF4D4D" strokeWidth={9} opacity={ring} />}
+        </Lift>
         </Cam>
         <Label x={540} y={430} text="ALL BRONZE…" size={88} color="#FFFFFF" t={t} at={T.all + 0.1} until={T.bare - 0.1} />
         <Label x={540} y={430} text="EXCEPT HERE" size={104} color="#FFD93B" t={t} at={T.bare} />
@@ -485,7 +489,7 @@ export const S13: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="g13" grade="trial" light={SUN} particles={null}>
       <Svg>
-        <Cam t={t} keys={[{t: T.sank - 0.1, x: 500, y: fh[1] + 40, z: 2.05}, {t: T.giant, x: 510, y: fh[1] + 60, z: 2.15, ease: 'sine'}]} shake={[hit(imp, 6)]}>
+        <Cam t={t} keys={[{t: T.sank - 0.1, x: 500, y: fh[1] + 40, z: 2.05}, {t: T.giant, x: 510, y: fh[1] + 60, z: 2.15, ease: 'sine'}]} shake={[hit(imp, 6)]}><Lift dy={165}>
           <Elah t={t} view="floor" armies={0.85} />
           <g transform={`translate(${recoil * 0.5} ${-recoil * 0.3}) rotate(${recoil * 0.25} ${GOL_CU.x} ${GOL_CU.y})`}>
             <CharacterRig look={GOLIATH} x={GOL_CU.x} y={GOL_CU.y} scale={GOL_CU.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
@@ -493,7 +497,8 @@ export const S13: React.FC<ShotProps> = ({t}) => {
           </g>
           {after < 0 && t > t0 && <path d={`M ${p[0]} ${p[1]} L ${p[0] - 150} ${p[1] + 22}`} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.5} />}
           {after < 0 && t > t0 && <Stone x={p[0]} y={p[1]} s={1.7} rot={t * 900} />}
-          {after >= 0 && after < 0.5 && <Stone x={fh[0] - 30 - after * 160} y={fh[1] + after * 520 + 0.5 * 3000 * after * after} s={1.7} rot={after * 600} />}
+          {after >= 0 && after < 0.2 && <Stone x={fh[0] - 40 - after * 1400} y={fh[1] - after * 200 + 0.5 * 4000 * after * after} s={1.7} rot={after * 900} />}   {/* glances off, out of frame left — never across the face */}
+        </Lift>
         </Cam>
         {after >= 0 && after < 0.08 && <rect x={0} y={0} width={1080} height={1920} fill="#FFFFFF" opacity={0.55 * (1 - after / 0.08)} />}
       </Svg>
@@ -507,7 +512,7 @@ export const S13b: React.FC<ShotProps> = ({t}) => {
   // them) → the trunk tips forward from the knees, accelerating; the arms do not break the fall; the head lags and lands
   // last; dust; then stillness. 1 Sam 17:49 "he fell on his face to the ground". The dust hides the face at impact.
   const fallT = T.face - 0.1;
-  const buckle = T.giant - 0.15;
+  const buckle = T.giant - 0.09;   // the knees go ON the cut (action cut): the rig's kneel robe appears with the drop, never as a snap mid-shot
   const tip0 = fallT - 0.55;
   const G = {x: 760, y: 1650, s: 0.8};
   const knee = smooth((t - buckle) / 0.35);
@@ -591,17 +596,18 @@ export const S15: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="g15" grade="revelation" light={WARM} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: T.already - 0.1, x: 540, y: 1180, z: 1.38}, {t: T.end, x: 560, y: 1120, z: 1.58, ease: 'sine'}]}>
+        <Cam t={t} keys={[{t: T.already - 0.1, x: 540, y: 1180, z: 1.38}, {t: T.end, x: 560, y: 1120, z: 1.58, ease: 'sine'}]}><Lift dy={170}>
           <Elah t={t} view="floor" armies={0.85} />
           {/* the giant far off across the valley (this is BEFORE the throw) */}
           <CharacterRig look={GOLIATH} x={840} y={1440} scale={0.28} t={t} seed={41} flip pose="spear" hold={{r: <GiantSpear up={760} down={300} />}} aim={[-0.4, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={WARM} />
           <CharacterRig look={DAVID} x={D.x - 20 * step} y={D.y} scale={D.s} t={t} seed={71} holy pose="pointing" hands={{l: [-104, -250], r: [lerp(190, 150, step), lerp(-420, -575, step)]}} handShape={{r: 'point'}}
             speaking={speak} aim={[0.35, -0.4]} acting={[[-1, 'conviction', 0.55], [T.battle, 'righteousAnger', 0.5]] as Acting} light={WARM} formLight bounce="#E0C08A" />
           <HangingSling id="s15" t={t} t0={T.already - 0.1} s={D.s} stone anchor={(tt) => [D.x - 20 * smooth((tt - (T.already - 0.1)) / 1.2) - 104 * D.s, D.y - 244 * D.s]} />
+        </Lift>
         </Cam>
-        <Label x={540} y={400} text="THE BATTLE" size={112} color="#FFFFFF" t={t} at={T.battle - 0.05} />
-        <Label x={540} y={530} text="IS THE LORD'S" size={112} color="#FFD93B" t={t} at={T.lords - 0.25} />
-        <Stamp text="1 SAMUEL 17:47" t={t} at={T.lords} y={640} />
+        <Label x={540} y={230} text="THE BATTLE" size={112} color="#FFFFFF" t={t} at={T.battle - 0.05} />
+        <Label x={540} y={350} text="IS THE LORD'S" size={112} color="#FFD93B" t={t} at={T.lords - 0.25} />
+        <Stamp text="1 SAMUEL 17:47" t={t} at={T.lords} y={450} />
       </Svg>
     </Wrap>
   );

@@ -89,7 +89,7 @@ export const GoliathVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
           <Body />
         </LoopWhip>
         {!hideCaptions && (t < HOOK_END
-          ? <HookHeadline tl={tlG} lines={['GOLIATH:', '125 LB OF BRONZE']} keyWords={['125', 'LB']} until={HOOK_END} top={300} size={112} />
+          ? <HookHeadline tl={tlG} lines={['GOLIATH:', '125 LB OF BRONZE']} keyWords={['125', 'LB']} until={HOOK_END} top={240} size={112} />
           : <Captions tl={tlG} options={CAPTIONS} top={CAPTION_LOCK.top} size={CAPTION_LOCK.size} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />)}
         <Audio src={staticFile('goliath/voice.mp3')} />
         {FX.map(([name, at, vol], i) => (
