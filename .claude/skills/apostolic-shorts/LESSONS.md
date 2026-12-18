@@ -1028,3 +1028,26 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - `overShoulder`'s advice to keep the same `side` for both shots of a conversation crossed the 180° line: flip it for the reverse, or use `otsShot(…, lineSide)`.
 - Walks: the built-in step is 0.26 × leg (real 0.75–0.85) and the robe hem caps it; `planWalk`/`walkAt` until the rig gets a robe-stride hem (roadmap R1, show the owner first).
 - Bible accuracy: the KNOWLEDGE now covers every era (lore 05–09 + `eraPresets.ts` + object-truth BIBLE_SCENE_ACCURACY_CHECKLIST); what's missing is ASSETS (child rig, women's pack, camel, Ark, Solomon's Temple, grain ship, prison) — build each once, reusable, when its video comes up.
+
+## Goliath v2 (2026-12-18) — the whole video rebuilt with the pro-animation upgrade (same script, same Marcus voice)
+- Owner: "remake the video with the same script … fix the kneel" + "analyze each and every new thing … make sure all physics fit
+  an appealing realistic physical movement in real life people so research and look these things up".
+- AUDIT of the new motion tools against research, and what changed (all opt-in / only in the new modules):
+  (1) ARM SWING: real walking swings the arm ≈ 25° in total (pendulum study 24.6 ± 2.4°, bigger when faster); <Person>'s built-in
+  ±18 units ≈ ±5° looked stiff → `personWalk(rigGait(style), {load})` in motion/Gait.ts (PERSON_ARM_K 2.4), default rig unchanged.
+  Gait.ts elbow swing range 8° → 15° (its own GAIT_NORMS said 22). (2) CARRYING: a load in one hand REDUCES swing and trunk
+  rotation and shortens the stride (unilateral-load treadmill studies) → `load` 0..1; the loaded hand still rides the step
+  (`walkHands` in GoliathScenes), never frozen. (3) STAFF: a walking stick goes forward with the OPPOSITE foot (clinical cane
+  pattern). (4) KNOCK-OUT: muscle tone is lost within tens of milliseconds (knockout video study) — no stunned sway: the head
+  snaps back ~3 f, the hips drop in near free fall onto the knees (~0.3 s), the trunk tips forward from the knees under gravity
+  (`topple`) — and a limp body doesn't balance long on its knees: land it on the word ("fell"), not a second later.
+  (5) Reaches: `poseTrack` quintic = minimum-jerk (bell-shaped hand speed); `follow()` with r > 0 jumps in velocity when a
+  target jumps — only for continuously moving targets. Face modules (blink rates, saccades, eye-before-head), gesture phases,
+  crowd latency, gait norms: matched the research, unchanged. Notes in 01_BODY_MOTION.md "Rules" and animation-physics 03 Part H.
+- KNEEL IN A SHORT TUNIC: the rig's kneel pooled a ground-length robe under every look (Goliath's red tunic became a long dress)
+  → opt-in `kneelLegs` on CharacterRig (`look.short`): the tunic ends on the folded thighs, two knees on the ground with greave
+  caps; `kneelTip` tips the body about the planted knees (the knees never lift off the ground).
+- Walks at constant speed = walkSpeed × scale px/s (eased screen motion skated the feet); a walk that STOPS = constant speed then a
+  linear slow-down while the stride shrinks (`life.stride.k`). Crowd reactions recoil in place at each man's own latency
+  (`crowdAt`), never everyone sliding back together.
+- A face that drops in a CU: the camera follows it down a beat late (move the BACKGROUND up) so it never falls into the caption band.

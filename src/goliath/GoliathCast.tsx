@@ -56,7 +56,7 @@ export const BEARER: Look = R({
   face: {eyeGap: 46, eyeShape: 'almond', nose: 'long', brow: 1.08, blush: 0, smile: 0},
 } as Look);
 
-export const STYLE = {faceStyle: 'storybook' as const, headScale: 1.12, headStretch: [0.9, 1.1] as [number, number], eyeTurn: 'physical' as const};
+export const STYLE = {faceStyle: 'storybook' as const, headScale: 1.12, headStretch: [0.9, 1.1] as [number, number], eyeTurn: 'physical' as const, hands: 'defined' as const};
 
 /** QA sheet: the cast side by side at true relative size (composition GoliathCastSheet) */
 export const GoliathCastSheet: React.FC = () => (

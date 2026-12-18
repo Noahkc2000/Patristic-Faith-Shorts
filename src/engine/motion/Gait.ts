@@ -119,6 +119,19 @@ export function rigGait(style: GaitName | GaitStyle, o: {legU?: number; uPerM?: 
   };
 }
 
+/** <Person>'s built-in walk swings a free hand only ±18 rig units (≈ ±5° at the shoulder for its ~220-unit arm), but real
+ *  arm swing in a normal walk is ≈ 25° in total (±12°: pendulum study, 24.6 ± 2.4°; it grows with speed) — the rig's arms read
+ *  stiff. PERSON_ARM_K scales `life.stride.arm` so a style's arm = 1 gives the measured ±12° (audit 2026-12-18). A hand-held
+ *  load (spear, shield, jar) REDUCES swing and trunk rotation and shortens the stride (unilateral-load treadmill studies) —
+ *  pass `load` 0..1. */
+export const PERSON_ARM_K = 2.4;
+/** Feed a rig gait to <Person>/<CharacterRig>: walkSpeed + life.stepsPerSec + life.stride (arm calibrated, load-reduced). */
+export function personWalk(rg: RigGait, o: {k?: number; load?: number} = {}) {
+  const load = clamp(o.load ?? 0);
+  return {walkSpeed: rg.speed * (1 - 0.12 * load), stepsPerSec: rg.sps,
+    stride: {k: o.k ?? 1, liftH: rg.liftH, duty: rg.duty, limp: rg.limp, arm: rg.arm * PERSON_ARM_K * (1 - 0.6 * load), lean: rg.lean}};
+}
+
 /** WALK AUDIT — flags the classic walk mistakes from a scene's numbers (speed in rig units/s, steps/s). */
 export function auditWalk(speed: number, sps: number, o: {legU?: number; uPerM?: number; bodyU?: number; robed?: boolean} = {}) {
   const legU = o.legU ?? 236, bodyU = o.bodyU ?? 740, uPerM = o.uPerM ?? 400;
@@ -205,7 +218,9 @@ export function gaitAngles(ph: number, style: GaitName | GaitStyle = 'normal', o
       ankle: C.ankle(pct) * k * rom,
       toe: C.toe(pct) * k * rom,
       shoulder: -2 + armA * -Math.cos(TAU * armPh) * 1,
-      elbow: (s.run ? 85 : 18) + (s.run ? 10 : 8) * k * Math.max(0, -Math.cos(TAU * armPh)),
+      // elbow: mean ≈ 20° flexion, ≈ 15° range in a walk, bending more as the arm swings forward (GAIT_NORMS.armElbowROM;
+      // audit 2026-12-18 — the first version used an 8° range, half the measured swing)
+      elbow: (s.run ? 85 : 18) + (s.run ? 10 : 15) * k * Math.max(0, -Math.cos(TAU * armPh)),
     };
   };
   const p = fract(ph);

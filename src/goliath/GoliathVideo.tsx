@@ -33,7 +33,8 @@ export const SHOTS_GOLIATH: Shot[] = [
   {s: T.sank - 0.1, C: S.S13, name: 'S13 the stone strikes (no wound)'},
   {s: T.giant - 0.1, C: S.S13b, name: 'S13b the giant falls face-down, dust, the helmet rolls free'},
   {s: T.never - 0.1, C: S.S14, name: 'S14 David lets the sling fall, eyes up'},
-  {s: T.already - 0.1, C: S.S15, name: 'S15 before the throw he shouted it — THE BATTLE IS THE LORD\'S · 1 SAMUEL 17:47 → whip into frame 0'},
+  {s: T.already - 0.1, C: S.S15, name: 'S15 before the throw he had already told him — David steps forward, points up'},
+  {s: T.battle - 0.12, C: S.S16, name: 'S16 closer: THE BATTLE IS THE LORD\'S · 1 SAMUEL 17:47 → whip into frame 0'},
 ];
 const CAPTIONS = {
   maxWords: 3, maxChars: 12, emphasis: ['forehead.', 'Lord\'s."'], emphasisAt: [T.foreheadW, T.lords],
@@ -59,7 +60,7 @@ const FX: [string, number, number][] = [
   ['stone_whiz', T.hair - 0.25, 0.45],         // S11 past the hair
   ['stone_whiz', T.sankW - 0.4, 0.45],         // S13
   ['stone_hit', T.sankW - 0.06, 0.5],
-  ['giant_fall', T.face - 0.2, 0.5],           // S13b the fall (armour crash, dust — no bass boom)
+  ['giant_fall', T.fell - 0.05, 0.5],           // S13b the fall (armour crash, dust — no bass boom)
   ['cloth', T.thanked + 0.05, 0.25],
   ['sling_whirl', T.end - 0.75, 0.3],          // loop bridge: the whirl carries into frame 0
 ];
@@ -83,7 +84,7 @@ export const GoliathVideo: React.FC<{hideCaptions?: boolean; noMusic?: boolean}>
   const f = (s: number) => Math.round(s * FPS);
   const cuts = cutsFromStarts(SHOTS_GOLIATH.map((s) => s.s), FPS).filter((c) => c !== f(CUT1));
   return (
-    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical'}}>
+    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical', hands: 'defined'}}>
       <AbsoluteFill style={{background: '#000'}}>
         <LoopWhip firstFrame={<S.S1Picture t={0} />} dir={-1}>
           <Body />

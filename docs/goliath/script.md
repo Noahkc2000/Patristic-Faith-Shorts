@@ -63,3 +63,29 @@ different series.**
 ## Prediction (opener_log)
 Familiar figure on frame 0 + a concrete number + first proof at 3.0 s: **predict 70–76 % stayed**, the biggest risk the
 ledger stretch (6–11 s) and the 50 s length.
+
+---
+
+## Accuracy card (v2 remake, 2026-12-18 — BIBLE_SCENE_ACCURACY_CHECKLIST + eraPresets)
+- **Era key:** `unitedMonarchy` (Iron Age IIA, c. 1020–930 BC; `eraForText('David and Goliath')`). The Philistine side uses the
+  `conquestJudges` Philistine notes (lore 05 §5) only where the text does not speak: Goliath's own kit is the TEXT's (17:5–7).
+- **Place / season / hour:** the Valley of Elah (Shephelah), two camps on facing hills, a dry brook bed (17:40), terebinths
+  (the valley's name); 40 days "morning and evening" (17:16) → we show late-morning light; dry season colours.
+- **People, age at the scene:** David = a youth (17:33, 42 "a youth, ruddy and handsome"), beardless, ≈ 15–17 (tradition, not
+  narrated) · Saul = a mature king, a head taller (9:2), bearded · Goliath = clean-shaven Philistine (Medinet Habu), very big,
+  NO height number narrated (MT 6 cubits / LXX + 4QSam(a) 4 cubits: debated) · his shield-bearer goes before him (17:7, 41) ·
+  Israel's men = militia in tunics, short beards, spears (17:11, 24 afraid).
+- **Dress / armour (17:5–7, 38–39):** Goliath: bronze domed helmet, coat of bronze SCALES, bronze greaves, **a bronze javelin
+  slung between his shoulders (17:6 — added in v2)**, the weaver's-beam spear with an iron head. David: short undyed wool tunic,
+  belt, sandals, shepherd's bag, staff, sling. Saul's own bronze helmet + coat of mail on David, taken off (17:39).
+- **Objects:** sling = two cords + a woven pouch (TOOL_CARDS SLING); stones ≈ 5–7 cm (Lachish finds); no coins, no paper, no
+  horned helmet, no harp, no Roman armour, no Michelangelo (all in `eraTraps('unitedMonarchy')`).
+- **Plants / animals:** terebinth, dry grass, reeds by the brook; no prickly pear, no pines.
+- **Reverence / all-ages:** no gore — no wound, no beheading (17:51 not narrated); the fall told by the dust, helmet and spear.
+- **Missing assets for this story:** none (the bronze helmet, scale coat and greaves were built 2026-12-17). The kneel of a
+  SHORT tunic (Goliath's knees and greaves) is built in v2 as an opt-in (`kneelLegs`).
+
+## v2 shot plan (pro-animation STEP 2)
+`docs/goliath/make_shots.ts` → `docs/goliath/shots.json` → `npx tsx tools/qa_continuity.ts docs/goliath/shots.json`:
+19 shots, ASL 2.6 s, CV 0.38, 6 sizes, 6 angles, 3 inserts, PASS (0 FAIL). New in v2: S13 re-framed (MCU, Goliath's head turned
+toward the stone — no jump cut after the S12 close-up), S15 split: S16 = a slow low push on David that lands on "Lord's".

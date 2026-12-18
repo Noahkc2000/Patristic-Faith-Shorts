@@ -215,6 +215,17 @@ QA tools to add later: a `qa_curves.ts` that runs `maxAccelSpike` on every expli
 - [ ] Two people touching the same thing (hand-over, hand on shoulder, leading): place the contact in WORLD space and convert
       (`worldToRig`, `touchTarget`); run `reachCheck` — fix distance, not arm length.
 - [ ] Springs: pick a `SO_PRESETS` feel (`hand`, `handCalm`, `holy`, `head`, `body`, `heavy`, `anticipate`) — no new ad-hoc springs.
+- [ ] (audit 2026-12-18) Free arms in a walk swing ≈ 25° in total (±12°), more when faster — feed <Person> with
+      `personWalk(rigGait(style), {load})` (Gait.ts; PERSON_ARM_K = 2.4); the built-in ±18 units (≈ ±5°) looks stiff.
+- [ ] (audit) A load in one hand (spear, shield, jar, bread) REDUCES arm swing and trunk rotation, shortens the stride and
+      bends the trunk a little sideways — `load` 0.3–0.8; the loaded hand still rides the step (a few units), never frozen.
+- [ ] (audit) A staff/stick goes forward WITH THE OPPOSITE FOOT and is planted while that foot carries weight (clinical cane
+      pattern) — the staff hand swings forward then holds still while its tip is on the ground.
+- [ ] (audit) Knock-out: tone is lost within tens of ms (knockout video studies) — no stunned sway; the head snaps from the
+      hit 2–4 f, then the body drops in near free fall and tips forward under gravity (`topple`), arms limp.
+- [ ] (audit) Reaches and hand moves between rests use `poseTrack`/`poseTrackLanding` (quintic = minimum-jerk, the
+      bell-shaped hand speed of real reaches, Flash & Hogan 1985). `follow()` presets with r > 0 jump in velocity when the
+      target JUMPS — use them only for targets that move continuously.
 - [ ] Still true: `ikLimited` + `elbowsAtSides` + `roundShoulders`, `qa_arm_targets.ts` on every explicit target, reverence guard.
 
 ---

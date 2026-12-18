@@ -97,6 +97,7 @@ import {CreativeKitTest} from './creative/CreativeKitTest';
 import {RigUpgradeTest} from './engine/RigUpgradeTest';
 import {MotionLibrarySheet, MotionLibraryTest, sheetPages} from './engine/MotionLibraryTest';
 import {FaceHairTest, ArmSideTest, EyeTurnTest} from './engine/FaceHairTest';
+import {HandDefinitionTest} from './engine/HandDefinitionTest';
 import {FaceActingSheet, FaceActingDemo, FACE_SHEET_PAGES} from './engine/FaceActingSheet';
 import {MotionLabTest} from './engine/MotionLabTest';
 import {FaceUpgradeTest} from './engine/face/FaceUpgradeTest';
@@ -262,6 +263,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CinematicTest" component={CinematicTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="CreativeKitTest" component={CreativeKitTest} durationInFrames={1110} fps={FPS} width={W} height={H} />
     <Composition id="ArmSideTest" component={ArmSideTest} durationInFrames={30} fps={FPS} width={W} height={H} />
+    <Composition id="HandDefinitionTest" component={HandDefinitionTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="EyeTurnTest" component={EyeTurnTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="FaceActingSheet" component={FaceActingSheet} durationInFrames={FACE_SHEET_PAGES} fps={FPS} width={W} height={H} />
     <Composition id="FaceActingDemo" component={FaceActingDemo} durationInFrames={300} fps={FPS} width={W} height={H} />

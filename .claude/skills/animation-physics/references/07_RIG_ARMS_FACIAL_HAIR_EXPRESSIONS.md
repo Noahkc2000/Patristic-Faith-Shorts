@@ -78,6 +78,17 @@ composition `UnfShoulderHandTest` (old vs new, rest / explain / cheer / stop).
 **Huge-head rule for contact:** our heads and beards cover the shoulder TOP. A hand "on someone's shoulder" goes on the back
 of the shoulder / upper arm, ~60 units below the shoulder line (y ≈ −330), never at y −400 (it lands on the beard).
 
+## 1c. Hands that never read as mitts (owner 2026-12-18: "dont let hands on characters look like mits")
+- WHY the old hands read as mitts: every finger capsule's ink outline was drawn first and all the fills on top, so the lines
+  BETWEEN fingers were painted over — the fingers merged into one block with bumps; and the `grip` drew its four fingers
+  running ALONG the held shaft (like a mitten's seams).
+- THE RULE: every new Christian-channel video sets `hands: 'defined'` in its `CharacterStyleContext` (with `eyeTurn:
+  'physical'`) — a thin ink line between neighbouring fingers, the thumb drawn as its own outlined digit over the palm, faint
+  knuckle creases; a grip shows four fingers CROSSING OVER the shaft, stacked index → little finger down it, each curling round
+  its far side. Off = the original hands (old videos pixel-identical). QA sheet: composition `HandDefinitionTest`.
+- CHECK at full size on every draft (06 checklist): can you count the fingers on every hand that is ≥ ~40 px? Does a grip wrap
+  the object (fingers across it, thumb round the other side)? Is the thumb on the correct side for that hand and palm direction?
+
 ## 2. Facial hair — the research and the design
 
 **What real faces (and good stylised animation) do:**

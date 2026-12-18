@@ -7,9 +7,9 @@ import {T} from './goliathTimes';
 /* Thumbnail (THUMBNAILS.md): the giant's bronze helmet close, the stone a hand's width from the bare forehead strip;
    2 words that ADD to the title ("Goliath's Armor Missed One Spot"): ONE SPOT? — the picture shows which. */
 export const GoliathThumb: React.FC<{dt?: number}> = ({dt = 0.1}) => (
-  <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical'}}>
+  <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical', hands: 'defined'}}>
     <AbsoluteFill style={{background: '#000'}}>
-      <S13 t={T.sankW - 0.06 - dt} T={T} />
+      <S13 t={T.sankW - 0.06 - dt} T={T} lift={0} />
       <svg width={1080} height={1920} style={{position: 'absolute', left: 0, top: 0}}>
         {/* the stone a hand's width from the bare strip of forehead, a motion streak behind it */}
         <ellipse cx={590} cy={850} rx={150} ry={46} fill="none" stroke="#E0302A" strokeWidth={12} />

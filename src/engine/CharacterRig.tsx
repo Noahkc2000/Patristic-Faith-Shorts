@@ -91,6 +91,13 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
    *  shot → no contact shadow (it would float on the occluder's front). The occluder carries its own shadow. Also hangs off
    *  the rig's own faint ground ellipse. ALWAYS pass it on `layer="arms"` and when a desk/table/rail hides the feet. */
   feetHidden?: boolean;
+  /** opt-in (2026-12-18, Goliath v2): kneel for a SHORT tunic (`look.short`) — a knee-length tunic resting on the folded thighs
+   *  and two knees on the ground (bronze greave caps when `look.greaves`), instead of the ground-length robe pool (which turned
+   *  a soldier's short tunic into a long skirt). Ignored without `look.short`; off = the robe pool, unchanged. */
+  kneelLegs?: boolean;
+  /** with `kneelLegs`: screen degrees the body tips about the KNEES (− = toward screen-left). The knees stay planted on the
+   *  ground; thighs, tunic, torso and arms rotate (a limp fall forward from kneeling). 0 = upright. */
+  kneelTip?: number;
   /** contact-shadow darkness (0.35–0.55) */
   shadowOpacity?: number;
   rim?: boolean;
@@ -124,7 +131,7 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
 export const CharacterRig: React.FC<CharacterRigProps> = ({
   lift = 0, shadow: shadowIn = true, feetHidden = false, shadowOpacity = 0.5, rim = true, rimWidth = 2.4, breathe = true, blinks = true, darts = true,
   weight = true, follow = true, snap = true, motion, plane = 1, formLight = false, formDepth = 0.3, bounce, lightWrap, light: lightIn,
-  acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, ...p
+  acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, kneelLegs, kneelTip = 0, ...p
 }) => {
   const shadow = shadowIn && !feetHidden;
   const frame = useCurrentFrame();
@@ -341,11 +348,34 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
           const torso = `translate(0 ${drop}) translate(${x} ${hipY - drop}) scale(1 ${1 - 0.1 * hingeK}) translate(${-x} ${-(hipY - drop)})`;
           const common = {...p, autoPose: false, pose: rigPose, x, y: y - lift, t, life, facePost: F?.apply, headAdd, pitch: (p.pitch ?? 0) + pitchAdd,
             hands: p.hands ?? handsBio, handShape: p.handShape ?? shapeBio, hideBelow: true} as const;
+          const KL = kneelLegs && look.short;
+          const tipT = KL && kneelTip ? `rotate(${kneelTip} ${x} ${y - 24 * scale})` : '';
           return (
             <g>
+              {KL && <g transform={`translate(${x} ${y}) scale(${scale * sgnFlip} ${scale})`}>{[-1, 1].map((sd) => <g key={sd}>
+                <ellipse cx={sd * 57} cy={-24} rx={38} ry={24} fill={look.greaves ?? look.skin} stroke={INK} strokeWidth={7} />
+                {look.greaves && <path d={`M ${sd * 57 - 22} -34 Q ${sd * 57} -44 ${sd * 57 + 22} -34`} fill="none" stroke="#E8C07A" strokeWidth={5} strokeLinecap="round" opacity={0.85} />}
+                {look.greaves && <path d={`M ${sd * 57 - 28} -12 Q ${sd * 57} -2 ${sd * 57 + 28} -12`} fill="none" stroke="#7A5222" strokeWidth={6} strokeLinecap="round" opacity={0.6} />}
+              </g>)}</g>}
+              <g transform={tipT}>
               <defs><clipPath id={`${uid}kc`}><rect x={x - 4000} y={hipY - 4000} width={8000} height={4000} /></clipPath></defs>
               <g clipPath={`url(#${uid}kc)`}><g transform={torso}><ActingPerson {...common} acting={cues} holy={holy} layer="body" /></g></g>
-              <g transform={`translate(${x} ${y}) scale(${scale * sgnFlip} ${scale * poolSy})`}>
+              {kneelLegs && look.short ? (() => {
+                // front view, sitting back on the heels: the thighs come TOWARD the camera (foreshortened), the knees rest on the
+                // ground in front, the shins run back out of sight. The tunic lies on the thighs and ends above the knees.
+                const hy = -236 + KNEEL_DROP * k, hem = hy + 0.62 * (-22 - hy);
+                return (
+                  <g transform={`translate(${x} ${y}) scale(${scale * sgnFlip} ${scale})`}>
+                    {[-1, 1].map((sd) => <g key={sd}>
+                      <path d={`M ${sd * 22} ${hem - 10} L ${sd * 92} ${hem - 10} L ${sd * 90} -30 L ${sd * 24} -30 Z`} fill={look.skin} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+                      <path d={`M ${sd * 74} ${hem - 4} L ${sd * 76} -34`} stroke={look.skinShade ?? '#00000030'} strokeWidth={10} strokeLinecap="round" opacity={0.7} />
+                    </g>)}
+                    <path d={`M -126 ${hy - 4} Q -136 ${(hy + hem) / 2} -140 ${hem} Q 0 ${hem + 16} 140 ${hem} Q 136 ${(hy + hem) / 2} 126 ${hy - 4} Z`} fill={look.robe} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+                    <path d={`M 40 ${hy} Q 110 ${(hy + hem) / 2} 128 ${hem} Q 136 ${(hy + hem) / 2} 126 ${hy - 4} Z`} fill={shade} opacity={0.85} />
+                    {[-60, 0, 58].map((fx, i) => <path key={i} d={`M ${fx * 0.8} ${hy + 6} Q ${fx * 0.95} ${(hy + hem) / 2} ${fx * 1.05} ${hem + 4}`} fill="none" stroke={shade} strokeWidth={6} strokeLinecap="round" opacity={0.9} />)}
+                  </g>
+                );
+              })() : <g transform={`translate(${x} ${y}) scale(${scale * sgnFlip} ${scale * poolSy})`}>
                 <path d="M -116 -150 Q -150 -96 -176 -10 Q -178 6 -150 8 L 150 8 Q 178 6 176 -10 Q 150 -96 116 -150 Q 0 -128 -116 -150 Z" fill={look.robe} stroke={INK} strokeWidth={8 / poolSy} strokeLinejoin="round" />
                 <path d="M 30 -140 Q 120 -96 150 6 L 176 -10 Q 150 -96 116 -150 Z" fill={shade} opacity={0.85} />
                 {[-70, -20, 34, 84].map((fx, i) => <path key={i} d={`M ${fx * 0.6} -132 Q ${fx * 0.9} -70 ${fx * 1.25} 2`} fill="none" stroke={shade} strokeWidth={6} strokeLinecap="round" opacity={0.9} />)}
@@ -353,8 +383,9 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                   <path d="M 116 -150 Q 60 -112 -40 -96 Q -130 -70 -172 -8 Q -120 8 -40 8 Q 40 -40 128 -60 Q 160 -96 116 -150 Z" fill={look.himation} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
                   <path d="M 116 -150 Q 60 -112 -40 -96 Q 40 -70 128 -60 Q 160 -96 116 -150 Z" fill="#000" opacity={0.2} />
                 </g>}
-              </g>
+              </g>}
               <g transform={torso}><ActingPerson {...common} acting={cues} holy={holy} layer="arms" /></g>
+              </g>
             </g>
           );
         })() : (

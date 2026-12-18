@@ -15,7 +15,10 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
   | 'serene' | 'warm' | 'joy' | 'grief' | 'worried' | 'afraid' | 'shocked' | 'stern' | 'disgust' | 'smug' | 'curious' | 'confused' | 'ashamed' | 'prayerful' | 'realization';
 /** Face drawing styles. 'classic' = the original big-eyed look; the others are simpler, friendlier options. */
 /** Lets a whole video choose its character style once (face style, head size/shape) without touching every Person. */
-export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'}>({});
+/** `hands: 'defined'` (opt-in, owner 2026-12-18 "dont let hands on characters look like mits"): every finger reads as its own
+ *  digit — a thin ink line between neighbouring fingers, the thumb drawn as a separate digit over the palm with its own
+ *  outline, faint knuckle creases. Off = the original hands (pixel-identical). */
+export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -374,6 +377,48 @@ export const HANDS: Record<HandKind, {caps: Cap[]; front?: Cap[]; palm?: boolean
   // palmUp (2026-12-09, opt-in): an open hand turned PALM UP — drawn mirrored so the thumb is on the TOP edge, fingers together
   // and their tips curling up, a palm crease instead of the knuckle line. For offering / inviting / teaching gestures.
   palmUp: {up: true, caps: [[30, 12, 58, 22, 12], [32, 4, 64, 12, 12], [32, -4, 61, 2, 12], [30, -12, 53, -6, 11], [10, 16, 22, 40, 13]]},
+};
+/** finger separation lines (between neighbouring capsules, knuckle → the shorter fingertip) — for `hands: 'defined'` */
+const fingerGaps = (cs: Cap[], key: string, w = 2.6) => (
+  <g key={key}>
+    {cs.slice(0, -1).map((a, i) => {
+      const b = cs[i + 1];
+      const la = Math.hypot(a[2] - a[0], a[3] - a[1]), lb = Math.hypot(b[2] - b[0], b[3] - b[1]);
+      const sh = la < lb ? a : b, k = 0.92;
+      const x1 = (a[0] + b[0]) / 2, y1 = (a[1] + b[1]) / 2;
+      const x2 = (a[2] + b[2]) / 2 * 0.5 + (sh[0] + (sh[2] - sh[0]) * k) * 0.5, y2 = (a[3] + b[3]) / 2 * 0.5 + (sh[1] + (sh[3] - sh[1]) * k) * 0.5;
+      return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} stroke={INK} strokeWidth={w} strokeLinecap="round" opacity={0.8} />;
+    })}
+  </g>
+);
+/** the thumb as its own digit, outlined over the palm */
+const thumbOver = (c: Cap, fill: string, key: string) => (
+  <g key={key}>
+    <line x1={c[0]} y1={c[1]} x2={c[2]} y2={c[3]} stroke={INK} strokeWidth={c[4] + 6} strokeLinecap="round" />
+    <line x1={c[0]} y1={c[1]} x2={c[2]} y2={c[3]} stroke={fill} strokeWidth={c[4]} strokeLinecap="round" />
+  </g>
+);
+/** the defined-hand overlay for a hand kind (back = drawn over the palm, front = over the wrapped fingers of a grip) */
+/** a grip seen from the back of the hand: the four fingers CROSS OVER the held shaft (which runs across the hand, along local y),
+ *  stacked index → little finger down the shaft, each curling round its far side — never four bands running along the shaft */
+const GRIP_WRAP: Cap[] = [[14, -16, 44, -14, 11], [15, -5, 47, -4, 11.5], [15, 6, 46, 7, 11.5], [14, 16, 41, 17, 10]];
+export const handDefinition = (def: {caps: Cap[]; front?: Cap[]}, fill: string, shade: string) => {
+  const fingers = def.front ? [] : def.caps.slice(0, 4);
+  const thumb = def.front ? undefined : def.caps[4];
+  const wrap = def.front ? GRIP_WRAP : undefined;
+  return {
+    frontCaps: wrap,
+    back: <g>
+      {fingers.length > 1 && fingerGaps(fingers, 'g')}
+      {fingers.map((c, i) => <path key={`k${i}`} d={`M ${c[0] + 3} ${c[1] - c[4] * 0.32} Q ${c[0] + 6} ${c[1]} ${c[0] + 3} ${c[1] + c[4] * 0.32}`} fill="none" stroke={shade} strokeWidth={2.4} strokeLinecap="round" opacity={0.8} />)}
+      {thumb && thumbOver(thumb, fill, 't')}
+    </g>,
+    front: wrap ? <g>{fingerGaps(wrap, 'gf', 2.4)}
+      {/* the fingertips turn round the far side of the shaft: a short shade crease at each tip, the knuckle row at the start */}
+      {wrap.map((c, i) => <path key={`n${i}`} d={`M ${c[2] - 3} ${c[3] - c[4] * 0.3} Q ${c[2] - 6} ${c[3]} ${c[2] - 3} ${c[3] + c[4] * 0.3}`} fill="none" stroke={shade} strokeWidth={2.4} strokeLinecap="round" opacity={0.85} />)}
+      {wrap.map((c, i) => <path key={`k${i}`} d={`M ${c[0] + 4} ${c[1] - c[4] * 0.3} Q ${c[0] + 7} ${c[1]} ${c[0] + 4} ${c[1] + c[4] * 0.3}`} fill="none" stroke={shade} strokeWidth={2.2} strokeLinecap="round" opacity={0.7} />)}
+    </g> : null,
+  };
 };
 const capsDraw = (cs: Cap[], fill: string, key: string) => (
   <g key={key}>
@@ -1988,6 +2033,7 @@ export const Person: React.FC<PersonProps> = ({
     const k = handKind(side);
     const def = HANDS[k];
     const palm = !!(side < 0 ? palmOut?.l : palmOut?.r);
+    const hd = styleCtx.hands === 'defined' ? handDefinition(def, look.skin, look.skinShade ?? '#00000040') : null;
     const tr = `translate(${H[0]} ${H[1]}) rotate(${ang}) scale(1.3 ${1.3 * side * (def.up ? -1 : 1) * (palm ? -1 : 1)}) translate(-12 0)`;
     const back = (
       <g transform={tr}>
@@ -1997,9 +2043,10 @@ export const Person: React.FC<PersonProps> = ({
         {(def.up || palm)
           ? <path d="M 2 10 Q 16 0 30 6" fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />
           : <path d="M 6 -14 Q 20 -8 34 -14" fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
+        {hd && hd.back}
       </g>
     );
-    const front = def.front ? <g transform={tr}>{capsDraw(def.front, look.skin, 'f')}</g> : null;
+    const front = def.front ? <g transform={tr}>{capsDraw(hd?.frontCaps ?? def.front, look.skin, 'f')}{hd && hd.front}</g> : null;
     return {back, front};
   };
   const arm = (A: {E: Pt; H: Pt}, S: Pt, side: number) => {

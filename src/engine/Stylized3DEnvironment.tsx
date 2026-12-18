@@ -372,7 +372,7 @@ export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, f
         {set}
         {characters.filter((c) => !c.noShadow).map((c) => <CharacterShadow key={c.id} pos={c.pos} keyDir={keyDir} height={c.height} floorY={c.pos[1]} />)}
       </ThreeCanvas>
-      <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: outerStyle.eyeTurn}}>
+      <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: outerStyle.eyeTurn, hands: outerStyle.hands}}>
         <svg viewBox={`0 0 ${W3} ${H3}`} width={W3} height={H3} style={canvasStyle}>
           {placed.map(({c, feet, scale}) => <g key={c.id}>{c.render({x: feet.x, y: feet.y, scale})}</g>)}
         </svg>

@@ -13,13 +13,38 @@ import {FONT, Label, SERIF, Stamp, Wrap, clamp, lerp, smooth} from '../joseph/Jo
 import {PovHand} from '../war/WarScenes';
 import {BEARER, DAVID, DAVID_ARMED, GOLIATH, SAUL, SOLDIERS} from './GoliathCast';
 import {BreadBundle, Elah, GiantSpear, HangingSling, HelmetProp, Lift, Ledger, RockLump, RoundShield, Sling, Staff, Stone, Terebinth, keyed, rnd} from './GoliathSets';
-import {ShotProps, T} from './goliathTimes';
+import {GOLIATH_TOTAL, ShotProps, T} from './goliathTimes';
+import {makeFaceLife} from '../engine/face/FaceLife';
+import {WIND_PRESETS, makeWind} from '../engine/secondary/WindField';
+import {dustPlume, impactSpec, topple, toppleDuration} from '../engine/secondary/ImpactKit';
+import {GAIT_STYLES, personWalk, rigGait} from '../engine/motion/Gait';
+import {crowdAt} from '../engine/motion/Crowd';
+import {plantedStride} from '../engine/PhysicsEngine';
 
 const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
   <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>{children}</svg>
 );
 type Acting = React.ComponentProps<typeof CharacterRig>['acting'];
 type P2 = [number, number];
+
+/* ---------------- v2 (2026-12-18 pro-animation remake): shared life for every figure ----------------
+   • poseBlend 'inertial' on every rig (a new pose blends from where the arms/face ARE — no pops)
+   • ONE wind for the valley (a breeze off the coastal plain = from the Philistine side, screen-right → left): every tunic hem
+     trails it by the same gusts, the grass and reeds bend with it (WindField)
+   • FaceLife on every face that is close enough to read: blinks by state (Goliath's slow contemptuous lids, David's focus before
+     the throw), eye jumps with the head following 1 frame later, breathing, emotions by name (scorn, determination, humility) */
+type FL = ReturnType<typeof makeFaceLife>;
+type RigP = React.ComponentProps<typeof CharacterRig>;
+const WIND = makeWind({...WIND_PRESETS.breeze, dir: 180, seed: 17});
+/** tunic-hem trail (deg) in the shared wind at screen x */
+const hem = (t: number, x: number) => -1.3 * WIND.speed(t, x);
+const Rig: React.FC<RigP & {fl?: FL; hemAt?: number}> = ({fl, hemAt, ...p}) => {
+  const f = fl?.at(p.t);
+  const life = {poseBlend: 'inertial' as const, ...(hemAt !== undefined ? {hemLag: hem(p.t, hemAt)} : {}), ...(f?.life ?? {}), ...(p.life ?? {})};
+  if (!f || !fl) return <CharacterRig {...p} life={life} />;
+  return <CharacterRig {...p} {...fl.rigFlags} acting={[[-1, 'neutral', 0.3]] as Acting} aim={f.aim} turn={(p.turn ?? 0) + f.turn}
+    pitch={(p.pitch ?? 0) + f.pitch} tilt={(p.tilt ?? 0) + f.tilt} headAdd={f.headAdd} facePost={f.facePost} life={life} />;
+};
 
 const SUN = {color: '#FFE2B0', angle: 135, strength: 0.75};   // late-morning sun from the upper left
 const WARM = {color: '#FFC98A', angle: 130, strength: 0.8};
@@ -33,6 +58,37 @@ const hit = (at: number, px = 5): [number, number, number] => [at, px, 5];
 
 /* ============================== S1 HOOK (0 → CUT1): Goliath in 125 lb of bronze, low angle, plants his spear on "hundred" ============================== */
 export const CUT1 = 1.8;    // SNAP hook (variation: the last 3 videos used 'standard')
+
+/* ---- face lives (pro-animation STEP 4). Targets are each shot's own eyeline; the engine adds the real eye jumps, holds and blinks */
+const UNTIL = GOLIATH_TOTAL + 1;
+const GOL_LIFE = makeFaceLife({
+  facing: 1,
+  gaze: {seed: 'goliath', headShare: 0.35, until: UNTIL,
+    targets: {you: [0, 0.02], coat: [0.1, 0.04], s2: [0.25, 0], s3: [0.2, 0.02], s4: [-0.4, 0], s9: [-0.5, 0.45], s12: [0.1, 0.08], s13: [0.3, 0]},
+    segments: [[-1, 'stare', {target: 'you'}], [CUT1, 'attend', {target: 'coat'}], [T.one1 - 0.05, 'attend', {target: 's2'}], [T.helmet - 0.1, 'attend', {target: 's3'}],
+      [T.forty - 0.1, 'attend', {target: 's4'}], [T.scoffed - 0.1, 'attend', {target: 's9'}], [T.all - 0.1, 'stare', {target: 's12'}], [T.sank - 0.1, 'stare', {target: 's13'}]]},
+  blink: {seed: 'goliath', modes: [[-1, 'contempt']], until: UNTIL},
+  breath: {seed: 'goliath', modes: [[-1, 'calm']], until: UNTIL},
+  emotion: {keys: [[-1, 'scorn', 0.75], [CUT1, 'scorn', 0.6], [T.dog - 0.1, 'scorn', 1], [T.but1, 'scorn', 0.65]]},
+});
+const DAV_LIFE = makeFaceLife({
+  facing: 1, holy: true,
+  gaze: {seed: 'david', holy: true, headShare: 0.6, until: UNTIL,
+    targets: {s6: [0.4, -0.05], s7: [0.05, -0.12], helm: [0.05, 0.35], s10: [0.6, -0.05], s14: [0.25, 0], up: [0.1, -0.45], up2: [0.15, -0.55]},
+    segments: [[-1, 'attend', {target: 's6'}], [T.king - 0.1, 'attend', {target: 's7'}], [T.off + 0.25, 'attend', {target: 'helm'}],
+      [T.but1 - 0.1, 'stare', {target: 's10'}], [T.never - 0.1, 'attend', {target: 's14'}], [T.thanked + 0.2, 'stare', {target: 'up'}], [T.already - 0.1, 'attend', {target: 'up2'}]]},
+  blink: {seed: 'david', modes: [[-1, 'rest'], [T.but1 - 0.1, 'focus'], [T.never - 0.1, 'peace']], until: UNTIL},
+  breath: {seed: 'david', modes: [[-1, 'calm']], until: UNTIL},
+  emotion: {keys: [[-1, 'hope', 0.45], [T.david1, 'determination', 0.45], [T.king, 'confusion', 0.4], [T.off, 'determination', 0.55],
+    [T.but1, 'determination', 0.75], [T.thanked, 'humility', 0.7], [T.battle, 'determination', 0.8]]},
+});
+const SAUL_LIFE = makeFaceLife({
+  facing: 1,
+  gaze: {seed: 'saul', headShare: 0.5, until: UNTIL, targets: {d: [0, 0.4]}, segments: [[-1, 'attend', {target: 'd'}]]},
+  blink: {seed: 'saul', modes: [[-1, 'rest']], until: UNTIL},
+  breath: {seed: 'saul', modes: [[-1, 'calm']], until: UNTIL},
+  emotion: {keys: [[-1, 'hope', 0.45]]},
+});
 const PLANT = 1.0;
 /** the spear hand: raised (carried) → driven down into the ground on PLANT (accelerating), a small rebound, rest */
 const plantHand = (t: number): P2 => {
@@ -54,17 +110,25 @@ const DustBurst: React.FC<{t: number; at: number; x: number; y: number; s?: numb
     </g>
   );
 };
+/** a ~10 kg spear (7 kg iron head + a beam shaft) driven ~3 m/s into packed dirt: impactSpec sizes the shake (≈ 3 px) */
+const PLANT_HIT = impactSpec({massKg: 10, speed: 3, material: 'wood'});
+/** ground dust that ROLLS OUT low along the ground first (a gravity current), then lifts, grows and thins (ImpactKit.dustPlume),
+ *  drifting with the shared wind */
+const Plume: React.FC<{t: number; at: number; x: number; y: number; seed: number; power?: number; scale?: number; count?: number; life?: number; dir?: number}> = ({t, at, x, y, seed, power = 1, scale = 1, count = 16, life = 1.8, dir = 0}) => {
+  const puffs = dustPlume({seed, tSince: t - at, x, groundY: y, count, power, scale, life, dir, drift: WIND.drift(t, [x, y])[0]});
+  return <g>{puffs.map((p, i) => <ellipse key={i} cx={p.x} cy={p.y} rx={p.r * 1.5} ry={p.r} fill="#D8C8A4" opacity={p.alpha} style={{filter: 'blur(4px)'}} />)}</g>;
+};
 export const S1Picture: React.FC<{t: number}> = ({t}) => {
   const h = plantHand(t);
   const butt: P2 = [GOL_S1.x + (h[0] + 0) * GOL_S1.s, GOL_S1.y + (h[1] + 300) * GOL_S1.s];
   return (
     <Wrap t={t} seed="g1" grade="neutral" light={SUN} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: 0, x: 560, y: 1000, z: 1.3}, {t: CUT1, x: 556, y: 985, z: 1.42, ease: 'sine'}]} shake={[hit(PLANT, 5)]}><Lift dy={190}>
+        <Cam t={t} keys={[{t: 0, x: 560, y: 1000, z: 1.3}, {t: CUT1, x: 556, y: 985, z: 1.42, ease: 'sine'}]} shake={[hit(PLANT, PLANT_HIT.shakePx)]}><Lift dy={190}>
           <Elah t={t} view="floor" armies={0.85} />
-          <CharacterRig look={GOLIATH} x={GOL_S1.x} y={GOL_S1.y} scale={GOL_S1.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: h}}
-            hold={{r: <GiantSpear up={760} down={300} />}} aim={[0, 0.02]} acting={[[-1, 'contempt', 0.7]] as Acting} light={SUN} formLight bounce="#D8C49A" lightWrap="#CFE0EE" />
-          <DustBurst t={t} at={PLANT} x={butt[0]} y={Math.min(butt[1], GOL_S1.y + 20)} s={1.6} />   {/* at the ground where the butt strikes */}
+          <Rig look={GOLIATH} x={GOL_S1.x} y={GOL_S1.y} scale={GOL_S1.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: h}} fl={GOL_LIFE} hemAt={GOL_S1.x}
+            hold={{r: <GiantSpear up={760} down={300} />}} light={SUN} formLight bounce="#D8C49A" lightWrap="#CFE0EE" />
+          <Plume t={t} at={PLANT} x={butt[0]} y={Math.min(butt[1], GOL_S1.y + 20)} seed={1} power={1.1} scale={2.2} />   {/* rolls out along the ground where the butt strikes */}
         </Lift>
         </Cam>
       </Svg>
@@ -79,8 +143,8 @@ export const S1b: React.FC<ShotProps> = ({t}) => (
     <Svg>
       <Cam t={t} keys={[{t: CUT1, x: 560, y: 1440, z: 2.1}, {t: T.one1, x: 566, y: 1430, z: 2.22, ease: 'sine'}]}><Lift dy={200}>
         <Elah t={t} view="floor" armies={0.85} />
-        <CharacterRig look={GOLIATH} x={GOL_S1.x} y={GOL_S1.y} scale={GOL_S1.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
-          hold={{r: <GiantSpear up={760} down={300} />}} aim={[0.1, 0.04]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} formLight bounce="#D8C49A" />
+        <Rig look={GOLIATH} x={GOL_S1.x} y={GOL_S1.y} scale={GOL_S1.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}} fl={GOL_LIFE} hemAt={GOL_S1.x}
+          hold={{r: <GiantSpear up={760} down={300} />}} light={SUN} formLight bounce="#D8C49A" />
       </Lift>
         </Cam>
       <Label x={540} y={400} text="5,000 SHEKELS" size={104} color="#FFD93B" t={t} at={T.bronze1 - 0.05} />
@@ -108,8 +172,8 @@ export const S2: React.FC<ShotProps> = ({t}) => {
       <Svg>
         <Cam t={t} keys={[{t: T.one1 - 0.1, x: 500, y: fh[1] + 90, z: 1.26}, {t: T.helmet, x: 488, y: fh[1] + 70, z: 1.33, ease: 'sine'}]}>
           <Elah t={freeze ? tf : t} view="floor" armies={0.85} />
-          <CharacterRig look={GOLIATH} x={GOL_CU.x} y={GOL_CU.y} scale={GOL_CU.s} t={freeze ? tf : t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
-            hold={{r: <GiantSpear up={760} down={300} />}} aim={[0.25, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} formLight />
+          <Rig look={GOLIATH} x={GOL_CU.x} y={GOL_CU.y} scale={GOL_CU.s} t={freeze ? tf : t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}} fl={GOL_LIFE} hemAt={GOL_CU.x}
+            hold={{r: <GiantSpear up={760} down={300} />}} light={SUN} formLight />
           {(flying || freeze) && <path d={`M ${p[0]} ${p[1]} L ${p[0] - 230} ${p[1] + 30}`} stroke="#FFFFFF" strokeWidth={22} strokeLinecap="round" opacity={0.5} />}
           {t > t0 && u > 0.001 && <Stone x={p[0]} y={p[1]} s={2.3} rot={freeze ? tf * 900 : t * 900} />}
         </Cam>
@@ -128,9 +192,9 @@ export const S3: React.FC<ShotProps> = ({t}) => (
     <Svg>
       <Cam t={t} keys={[{t: T.helmet - 0.1, x: 560, y: 1160, z: 1.04}, {t: T.forty, x: 540, y: 1180, z: 1.1, ease: 'sine'}]}>
         <Elah t={t} view="floor" armies={0.85} />
-        <CharacterRig look={GOLIATH} x={GOL_S3.x} y={GOL_S3.y} scale={GOL_S3.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
+        <Rig look={GOLIATH} x={GOL_S3.x} y={GOL_S3.y} scale={GOL_S3.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
           hold={{r: <GiantSpear up={760} down={300} glow={smooth((t - T.spear) / 0.2) * (1 - smooth((t - T.forty + 0.3) / 0.3))} />}}
-          aim={[0.2, 0.02]} acting={[[-1, 'contempt', 0.55]] as Acting} light={SUN} formLight bounce="#D8C49A" />
+          fl={GOL_LIFE} hemAt={GOL_S3.x} light={SUN} formLight bounce="#D8C49A" />
         {/* helmet glints when it is named */}
         {(() => { const k = smooth((t - T.helmetW + 0.1) / 0.15) * (1 - smooth((t - T.iron) / 0.3)); const hy = GOL_S3.y - 690 * GOL_S3.s;
           return k > 0.01 ? <ellipse cx={GOL_S3.x} cy={hy} rx={150 * GOL_S3.s} ry={80 * GOL_S3.s} fill="none" stroke="#FFD93B" strokeWidth={10} opacity={k} /> : null; })()}
@@ -141,20 +205,40 @@ export const S3: React.FC<ShotProps> = ({t}) => (
   </Wrap>
 );
 
+/* ---- walks (pro-animation STEP 3 + the 2026-12-18 audit): real cadence and step, arms that swing ≈ ±12° (PERSON_ARM_K),
+   reduced by what the hand carries; the figure moves at EXACTLY walkSpeed·scale px/s so planted feet never slide ---- */
+type PW = ReturnType<typeof personWalk>;
+/** Goliath: ~57 kg of bronze on him — slower, heavier steps, a bigger hip bob, a small forward lean; the spear hand carries */
+const W_GOL = personWalk(rigGait({...GAIT_STYLES.normal, speed: 1.0, cadence: 96, arm: 0.8, lean: 3, bob: 1.25, lift: 0.8}), {load: 0.5});
+/** an explicit hand target that still rides the walk: the arm swings opposite its own leg (×k: 1 free … 0.3 loaded) */
+const walkHands = (t: number, W: PW, seed: number, base: {l: P2; r: P2}, k: {l: number; r: number}, amt = 1) => {
+  const st = plantedStride(t, {speed: W.walkSpeed, stepsPerSec: W.stepsPerSec, seed, duty: W.stride.duty, liftH: W.stride.liftH});
+  const a = W.stride.arm * amt;
+  return {l: [base.l[0] + st.armL * a * k.l, base.l[1] - Math.abs(st.armL * a * k.l) * 0.25] as P2,
+    r: [base.r[0] + st.armR * a * k.r, base.r[1] - Math.abs(st.armR * a * k.r) * 0.25] as P2};
+};
+const walkLife = (W: PW, k = 1) => ({stepsPerSec: W.stepsPerSec, stride: {...W.stride, k}});
+
 /* ============================== S4 (T.forty → T.nobody): the valley — forty days he walks out and dares Israel ============================== */
 export const S4: React.FC<ShotProps> = ({t}) => {
   const day = Math.max(1, Math.min(40, Math.round(1 + 39 * easeIn((t - T.forty) / (T.nobody - 0.4 - T.forty)))));
-  const gx = lerp(860, 690, smooth((t - (T.forty - 0.1)) / 3.6));
+  // constant speed: Goliath's screen speed = walkSpeed × scale (≈ 1 m/s for a 2.9 m man — the old shot slid 0.35 m/s: a glide)
+  const G_S = 0.52, B_S = 0.4, v = W_GOL.walkSpeed * G_S, t0 = T.forty - 0.1;
+  const gx = 1010 - v * (t - t0);
+  // the bearer keeps the same ground speed with his own shorter legs (more steps per second)
+  const W_B = {...W_GOL, walkSpeed: W_GOL.walkSpeed * G_S / B_S, stepsPerSec: W_GOL.stepsPerSec * 1.12, stride: {...W_GOL.stride, arm: W_GOL.stride.arm * 0.6}};
   return (
     <Wrap t={t} seed="g4" grade="neutral" light={SUN} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: T.forty - 0.1, x: 600, y: 1150, z: 1.02}, {t: T.nobody, x: 560, y: 1180, z: 1.12, ease: 'sine'}]}><Lift dy={430}>
+        <Cam t={t} keys={[{t: T.forty - 0.1, x: 700, y: 1150, z: 1.02}, {t: T.nobody, x: 540, y: 1180, z: 1.12, ease: 'sine'}]}><Lift dy={430}>
           <Elah t={t} view="wide" />
           {/* the shield-bearer goes before him (17:7, 41) */}
-          <CharacterRig look={BEARER} x={gx - 150} y={1640} scale={0.4} t={t} seed={52} flip walking walkSpeed={110} hands={{l: [60, -330], r: [90, -320]}}
+          <Rig look={BEARER} x={gx - 150} y={1640} scale={B_S} t={t} seed={52} flip walking walkSpeed={W_B.walkSpeed} life={walkLife(W_B)} hemAt={gx - 150}
+            hands={walkHands(t, W_B, 52, {l: [60, -330], r: [90, -320]}, {l: 0.25, r: 0.25})}
             hold={{r: <g transform="translate(40 -10)"><RoundShield r={150} /></g>}} aim={[-0.3, 0]} acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
-          <CharacterRig look={GOLIATH} x={gx} y={1660} scale={0.52} t={t} seed={41} flip walking walkSpeed={110} pose="spear"
-            hold={{r: <GiantSpear up={760} down={300} />}} aim={[-0.4, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} />
+          <Rig look={GOLIATH} x={gx} y={1660} scale={G_S} t={t} seed={41} flip walking walkSpeed={W_GOL.walkSpeed} life={walkLife(W_GOL)} pose="spear"
+            hands={walkHands(t, W_GOL, 41, {l: [-112, -250], r: [128, -330]}, {l: 1, r: 0.3})} fl={GOL_LIFE} hemAt={gx}
+            hold={{r: <GiantSpear up={760} down={300} />}} light={SUN} />
         </Lift>
         </Cam>
         <Label x={540} y={420} text={`DAY ${day}`} size={120} color="#FFD93B" t={t} at={T.forty - 0.05} />
@@ -167,21 +251,27 @@ export const S4: React.FC<ShotProps> = ({t}) => {
 
 /* ============================== S5 (T.nobody → T.then): Israel's men step back ============================== */
 export const S5: React.FC<ShotProps> = ({t}) => {
-  const back = smooth((t - (T.nobody - 0.1)) / 0.7);
+  // they don't slide backwards (that would skate the feet): each man RECOILS — weight back onto the rear foot, a lean away,
+  // eyes on the giant — at his own reaction time (crowdAt: 0.15–0.3 s latency + spread; nobody in sync)
+  const react = [{at: T.went - 0.25, kind: 'recoil' as const, origin: [1400, 1300] as P2, strength: 1}];
   return (
     <Wrap t={t} seed="g5" grade="exile" light={SUN} particles="dust">
       <Svg>
         <Cam t={t} keys={[{t: T.nobody - 0.1, x: 540, y: 1240, z: 1.45}, {t: T.then, x: 520, y: 1250, z: 1.52, ease: 'sine'}]}><Lift dy={200}>
           <Elah t={t} view="israel" armies={0.6} />
           {/* the giant, far across the valley: what they are looking at */}
-          <CharacterRig look={GOLIATH} x={860} y={1330} scale={0.16} t={t} seed={41} flip pose="spear" hold={{r: <GiantSpear up={760} down={300} />}} aim={[-0.4, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} shadow={false} />
+          <Rig look={GOLIATH} x={860} y={1330} scale={0.16} t={t} seed={41} flip pose="spear" hold={{r: <GiantSpear up={760} down={300} />}} aim={[-0.4, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} shadow={false} />
           {[2, 0, 3, 1].map((i) => {
             const l = SOLDIERS[i];
-            const x = [250, 470, 690, 860][i] - back * (36 + i * 14);
+            const x0 = [250, 470, 690, 860][i];
             const y = [1520, 1640, 1545, 1690][i];
             const sc = [0.42, 0.56, 0.43, 0.6][i];
-            return <CharacterRig key={i} look={l} x={x} y={y} scale={sc} t={t} seed={60 + i} turn={0.35} turnMode="threeQuarter" pose="spear"
-              hold={{r: <GiantSpear up={330} down={200} />}} aim={[0.5, 0.12]} acting={[[-1, 'concern', 0.5], [T.went - 0.2 + i * 0.06, 'fear', 0.55]] as Acting} light={SUN} formLight />;
+            const c = crowdAt(i, t, {seed: 5, pos: [x0, y], speakerLook: 0.5, reactions: react});
+            const x = x0 + c.dx * 2.2 * sc;
+            return <g key={i} transform={`rotate(${c.lean * 0.6} ${x} ${y})`}>
+              <Rig look={l} x={x} y={y} scale={sc} t={t} seed={60 + i} turn={0.35} turnMode="threeQuarter" pose="spear" hemAt={x}
+                hold={{r: <GiantSpear up={330} down={200} />}} aim={[0.5, 0.12 + c.lookY * 0.2]} tilt={c.tilt * 0.5}
+                acting={[[-1, 'concern', 0.5], [T.went - 0.25 + 0.15 + (i * 0.618) % 0.3, 'fear', 0.55]] as Acting} light={SUN} formLight /></g>;
           })}
         </Lift>
         </Cam>
@@ -192,16 +282,23 @@ export const S5: React.FC<ShotProps> = ({t}) => {
 
 /* ============================== S6 (T.then → T.king): a young shepherd named David shows up ============================== */
 export const S6: React.FC<ShotProps> = ({t}) => {
-  const x = lerp(240, 560, smooth((t - (T.then - 0.1)) / 2.6));
+  // a real walk that STOPS: constant speed, then a linear slow-down over the last 0.45 s while the stride shrinks to feet-together
+  const W_D = personWalk(rigGait('normal'), {load: 0.4}), S_D = 0.62, v = W_D.walkSpeed * S_D;
+  const tS = T.king - 0.5, D = 0.45, xEnd = 560;
+  const u = clamp((t - (tS - D)) / D);
+  const x = t <= tS - D ? xEnd - v * D / 2 - v * (tS - D - t) : xEnd - v * D / 2 + v * D * (u - u * u / 2);
+  const k = t <= tS - D ? 1 : 1 - smooth(u);
+  // the staff (right hand) goes forward with the LEFT foot, like a walking stick; the bread hand swings less (it carries)
+  const hands = walkHands(t, W_D, 71, {l: [-104, -250], r: [132, -330]}, {l: 0.45, r: 0.6}, k);
   return (
     <Wrap t={t} seed="g6" grade="neutral" light={SUN} particles="dust">
       <Svg>
         <Cam t={t} keys={[{t: T.then - 0.1, x: 480, y: 1260, z: 1.45}, {t: T.king, x: 600, y: 1250, z: 1.52, ease: 'sine'}]}>
           <Elah t={t} view="israel" armies={0.7} />
           <Terebinth x={880} y={1600} s={1.0} t={t} seed={4} />
-          <CharacterRig look={DAVID} x={x} y={1680} scale={0.62} t={t} seed={71} holy walking={t < T.king - 0.5} walkSpeed={150} pose="staff"
-            hold={{r: <Staff up={330} down={360} />, l: <g transform="translate(0 40)"><BreadBundle /></g>}} hands={{l: [-104, -250], r: [132, -330]}}
-            aim={[0.4, -0.05]} acting={[[-1, 'curious', 0.5], [T.david1, 'conviction', 0.45]] as Acting} light={SUN} formLight bounce="#D8C49A" />
+          <Rig look={DAVID} x={x} y={1680} scale={S_D} t={t} seed={71} holy walking={t < tS} walkSpeed={W_D.walkSpeed} life={walkLife(W_D, k)} pose="staff"
+            hold={{r: <Staff up={330} down={360} />, l: <g transform="translate(0 40)"><BreadBundle /></g>}} hands={hands} fl={DAV_LIFE} hemAt={x}
+            light={SUN} formLight bounce="#D8C49A" />
         </Cam>
         <Label x={540} y={420} text="DAVID" size={130} color="#FFD93B" t={t} at={T.david1 - 0.05} />
         <Label x={540} y={530} text="A SHEPHERD" size={56} color="#FFFFFF" t={t} at={T.david1 + 0.2} />
@@ -220,17 +317,32 @@ export const S7: React.FC<ShotProps> = ({t}) => {
   const rel = smooth((t - land - 0.25) / 0.45);                              // Saul lets go and steps back a little
   const hw: P2 = [D.x, D.y + (HELM_Y - 220 * k) * D.s];
   const toS = (w: P2): P2 => [(w[0] - S.x) / S.s, (w[1] - S.y) / S.s];
-  const L = toS([hw[0] - HELM_W * D.s, hw[1]]), R = toS([hw[0] + HELM_W * D.s, hw[1]]);
-  const hands = {l: [lerp(L[0], -104, rel), lerp(L[1], -232, rel)] as P2, r: [lerp(R[0], 104, rel), lerp(R[1], -232, rel)] as P2};
+  // the wrist sits just inside the brim edge and a little below it, so the hand (which extends ~60 units along the forearm)
+  // lies ON the sides of the bowl, holding it — never a fist floating beside or above the helmet
+  const L = toS([hw[0] - HELM_W * 0.9 * D.s, hw[1] + 30 * D.s]), R = toS([hw[0] + HELM_W * 0.9 * D.s, hw[1] + 30 * D.s]);
+  // letting go: the hands open and swing OUT past the helmet first, then down to his sides — never down across David's face
+  const out = Math.sin(rel * Math.PI) * 70;
+  const hands = {l: [lerp(L[0], -104, rel) - out, lerp(L[1], -232, rel)] as P2, r: [lerp(R[0], 104, rel) + out, lerp(R[1], -232, rel)] as P2};
+  // seen from the front his hands are almost level with his own shoulders (in life they are ~40 cm IN FRONT of him), so the
+  // plain IK can't fold the arm that tight and shoves the hand aside: explicit elbows, down and a little out, both bones
+  // foreshortened toward the camera — how anyone holds a thing up in front of the face
+  // (letting go, the elbows ease back to a relaxed hang — explicit all the way, so the arm never jumps between two solvers)
+  const eK = smooth(clamp(rel / 0.9));
+  const holdE = {l: [L[0] - 46, L[1] + 118] as P2, r: [R[0] + 46, R[1] + 118] as P2};
+  const sElb = {l: [lerp(holdE.l[0], -100, eK), lerp(holdE.l[1], -318, eK)] as P2, r: [lerp(holdE.r[0], 100, eK), lerp(holdE.r[1], -318, eK)] as P2};
   return (
     <Wrap t={t} seed="g7" grade="neutral" light={SUN} particles="dust">
       <Svg>
         <Cam t={t} keys={[{t: T.king - 0.1, x: 540, y: 1150, z: 1.2}, {t: T.took, x: 548, y: 1170, z: 1.26, ease: 'sine'}]}>
           <Elah t={t} view="israel" armies={0.5} />
-          <CharacterRig look={SAUL} x={S.x} y={S.y - rel * 10} scale={S.s} t={t} seed={81} hands={hands} handShape={{l: rel > 0.5 ? 'relaxed' : 'grip', r: rel > 0.5 ? 'relaxed' : 'grip'}}
-            aim={[0, 0.4]} acting={[[-1, 'solemn', 0.5]] as Acting} light={SUN} formLight />
-          <CharacterRig look={{...DAVID_ARMED, headLift: k} as Look} x={D.x} y={D.y} scale={D.s} t={t} seed={71} holy
-            aim={[0.05, -0.15 + 0.2 * (1 - k)]} acting={[[-1, 'curious', 0.4], [land, 'confusion', 0.35]] as Acting} light={SUN} formLight />
+          {/* while he holds it, Saul's hands wrap the SIDES of the bowl, in front of it: his arms are drawn over David + the
+              helmet (layer "arms"); once they are back at his sides he is drawn whole again, behind David */}
+          <Rig look={SAUL} x={S.x} y={S.y - rel * 10} scale={S.s} t={t} seed={81} hands={hands} elbows={sElb} handShape={{l: rel > 0.5 ? 'relaxed' : 'grip', r: rel > 0.5 ? 'relaxed' : 'grip'}}
+            fl={SAUL_LIFE} hemAt={S.x} light={SUN} formLight {...(rel < 0.5 ? {layer: 'body' as const} : {})} />
+          <Rig look={{...DAVID_ARMED, headLift: k} as Look} x={D.x} y={D.y} scale={D.s} t={t} seed={71} holy
+            fl={DAV_LIFE} hemAt={D.x} pitch={-0.15 * k} light={SUN} formLight />
+          {rel < 0.5 && <Rig look={SAUL} x={S.x} y={S.y - rel * 10} scale={S.s} t={t} seed={81} hands={hands} elbows={sElb} handShape={{l: rel > 0.5 ? 'relaxed' : 'grip', r: rel > 0.5 ? 'relaxed' : 'grip'}}
+            fl={SAUL_LIFE} light={SUN} formLight layer="arms" feetHidden shadow={false} />}
         </Cam>
         <Label x={540} y={250} text="KING SAUL'S OWN" size={80} color="#FFD93B" t={t} at={T.king - 0.05} />
         <Stamp text="1 SAMUEL 17:38" t={t} at={T.armorS} y={1470} />
@@ -260,9 +372,9 @@ export const S7b: React.FC<ShotProps> = ({t}) => {
       <Svg>
         <Cam t={t} keys={[{t: T.took - 0.1, x: 560, y: 1300, z: 1.5}, {t: T.chose, x: 552, y: 1280, z: 1.56, ease: 'sine'}]}>
           <Elah t={t} view="israel" armies={0.5} />
-          <CharacterRig look={{...DAVID_ARMED, helm: held ? undefined : 'bronze'} as Look} x={D.x} y={D.y} scale={D.s} t={t} seed={71} holy pose="armsUp"
-            hands={hands} handShape={{l: reach > 0.6 ? 'grip' : 'relaxed', r: reach > 0.6 ? 'grip' : 'relaxed'}} aim={[0.05, held ? 0.35 * down : -0.1]}
-            acting={[[-1, 'confusion', 0.35], [T.off, 'conviction', 0.45]] as Acting} light={SUN} formLight />
+          <Rig look={{...DAVID_ARMED, helm: held ? undefined : 'bronze'} as Look} x={D.x} y={D.y} scale={D.s} t={t} seed={71} holy pose="armsUp"
+            hands={hands} handShape={{l: reach > 0.6 ? 'grip' : 'relaxed', r: reach > 0.6 ? 'grip' : 'relaxed'}} fl={DAV_LIFE} hemAt={D.x}
+            light={SUN} formLight />
           {held && <HelmetProp x={D.x + hx * D.s} y={D.y + (hy + 10) * D.s} s={D.s} sy={1.2} rot={-6 * down} />}
         </Cam>
       </Svg>
@@ -341,12 +453,12 @@ export const S9: React.FC<ShotProps> = ({t}) => {
       <Svg>
         <Cam t={t} keys={[{t: T.scoffed - 0.1, x: 560, y: 1180, z: 1.12}, {t: T.but1, x: 600, y: 1150, z: 1.22, ease: 'sine'}]}><Lift dy={260}>
           <Elah t={t} view="floor" armies={0.8} />
-          <CharacterRig look={BEARER} x={430} y={1560} scale={0.42} t={t} seed={52} flip hands={{l: [60, -330], r: [90, -320]}}
+          <Rig look={BEARER} x={430} y={1560} scale={0.42} t={t} seed={52} flip hands={{l: [60, -330], r: [90, -320]}} hemAt={430}
             hold={{r: <g transform="translate(40 -10)"><RoundShield r={150} /></g>}} aim={[-0.4, 0.1]} acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
-          <CharacterRig look={GOLIATH} x={700} y={1600} scale={0.78} t={t} seed={41} flip pose="spear" hold={{r: <GiantSpear up={760} down={300} />}}
-            aim={[-0.5, 0.45]} speaking={speak} acting={[[-1, 'contempt', 0.75]] as Acting} light={SUN} formLight />
+          <Rig look={GOLIATH} x={700} y={1600} scale={0.78} t={t} seed={41} flip pose="spear" hold={{r: <GiantSpear up={760} down={300} />}}
+            speaking={speak} fl={GOL_LIFE} hemAt={700} light={SUN} formLight />
           {/* David from behind, near the lens (low): only head and shoulders */}
-          <CharacterRig look={DAVID} x={150} y={2170} scale={1.25} t={t} seed={71} back holy shadow={false} hands={{l: [-104, -240], r: [104, -240]}} aim={[0.4, -0.3]} acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
+          <Rig look={DAVID} x={150} y={2170} scale={1.25} t={t} seed={71} back holy shadow={false} hands={{l: [-104, -240], r: [104, -240]}} aim={[0.4, -0.3]} acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
         </Lift>
         </Cam>
       </Svg>
@@ -367,9 +479,12 @@ export const S10: React.FC<ShotProps> = ({t}) => {
   const spin = Math.max(0, t - w0);
   const turns = spin * Math.min(2.4, 0.9 + spin * 1.6);                 // spins up to ~2.4 turns/s
   const th = Math.PI / 2 + turns * 2 * Math.PI;                          // a vertical circle beside him (side-arm sling)
-  const R = 215;
-  const hand: P2 = [205 + Math.cos(th) * 12, -430 + Math.sin(th) * 12];
-  const pouch: P2 = [Math.cos(th) * R, Math.sin(th) * R];
+  // the side-arm whirl turns in a plane BESIDE the body (front ↔ back), so from the front the circle is seen nearly edge-on:
+  // a tall narrow ellipse at his side that never crosses his face; the pouch grows a little as it swings toward the camera
+  const R = 215, FX = 0.3;
+  const hand: P2 = [205 + Math.cos(th) * 12 * FX, -430 + Math.sin(th) * 12];
+  const pouch: P2 = [Math.cos(th) * R * FX, Math.sin(th) * R];
+  const near = 1 + 0.14 * Math.cos(th);
   const blur = clamp(spin * 1.5);
   const hw: P2 = [D.x + hand[0] * D.s, D.y + hand[1] * D.s];
   return (
@@ -377,12 +492,12 @@ export const S10: React.FC<ShotProps> = ({t}) => {
       <Svg>
         <Cam t={t} keys={[{t: w0, x: 520, y: 1300, z: 1.42}, {t: T.best, x: 540, y: 1270, z: 1.56, ease: 'sine'}]}>
           <Elah t={t} view="floor" armies={0.8} />
-          <circle cx={hw[0]} cy={hw[1]} r={R * D.s} fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.2 * blur} />
-          <CharacterRig look={DAVID} x={D.x} y={D.y} scale={D.s} t={t} seed={71} holy pose="armsUp" hands={{l: [-120, -255], r: hand}}
-            handShape={{r: 'fist'}} aim={[0.6, -0.05]} acting={[[-1, 'conviction', 0.55]] as Acting} light={SUN} formLight bounce="#D8C49A" />
+          <ellipse cx={hw[0]} cy={hw[1]} rx={R * FX * D.s} ry={R * D.s} fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.2 * blur} />
+          <Rig look={DAVID} x={D.x} y={D.y} scale={D.s} t={t} seed={71} holy pose="armsUp" hands={{l: [-120, -255], r: hand}}
+            handShape={{r: 'fist'}} fl={DAV_LIFE} hemAt={D.x} light={SUN} formLight bounce="#D8C49A" />
           <g transform={`translate(${hw[0]} ${hw[1]}) scale(${D.s})`}>
-            <g transform="translate(0 -40)"><Sling p={[pouch[0], pouch[1] + 40]} w={1.3} /></g>
-            <path d={`M ${Math.cos(th - 1.1) * R} ${Math.sin(th - 1.1) * R} A ${R} ${R} 0 0 1 ${pouch[0]} ${pouch[1]}`} fill="none" stroke="#FFFFFF" strokeWidth={20} opacity={0.42 * blur} strokeLinecap="round" />
+            <g transform="translate(0 -40)"><Sling p={[pouch[0], pouch[1] + 40]} w={1.3 * near} /></g>
+            <path d={`M ${Math.cos(th - 1.1) * R * FX} ${Math.sin(th - 1.1) * R} A ${R * FX} ${R} 0 0 1 ${pouch[0]} ${pouch[1]}`} fill="none" stroke="#FFFFFF" strokeWidth={20} opacity={0.42 * blur} strokeLinecap="round" />
           </g>
         </Cam>
         <Label x={540} y={430} text="A WEAPON OF WAR" size={86} color="#FFD93B" t={t} at={T.nostick - 0.05} />
@@ -455,8 +570,8 @@ export const S12: React.FC<ShotProps> = ({t}) => {
       <Svg>
         <Cam t={t} keys={[{t: T.all - 0.1, x: 540, y: fh[1] + 220, z: 1.45}, {t: T.foreheadW, x: 540, y: fh[1] + 80, z: 2.0, ease: 'cubic'}, {t: T.sank, x: 540, y: fh[1] + 70, z: 2.06, ease: 'sine'}]}><Lift dy={80}>
           <Elah t={t} view="floor" armies={0.8} />
-          <CharacterRig look={GOLIATH} x={G.x} y={G.y} scale={G.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
-            hold={{r: <GiantSpear up={760} down={300} />}} aim={[0.1, 0.08]} acting={[[-1, 'contempt', 0.6]] as Acting} light={SUN} formLight />
+          <Rig look={GOLIATH} x={G.x} y={G.y} scale={G.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
+            hold={{r: <GiantSpear up={760} down={300} />}} fl={GOL_LIFE} hemAt={G.x} light={SUN} formLight />
           {/* the scan: everything it passes over glows bronze-gold = covered */}
           {scan > 0 && scan < 1 && <rect x={G.x - 330 * G.s} y={scanY - 5} width={660 * G.s} height={10} fill="#FFD93B" opacity={0.85} />}
           {scan > 0 && <rect x={G.x - 330 * G.s} y={scanY} width={660 * G.s} height={G.y - 140 * G.s - scanY} fill="#FFD93B" opacity={0.12 * (1 - dim * 2)} />}
@@ -477,23 +592,55 @@ export const S12: React.FC<ShotProps> = ({t}) => {
   );
 };
 
+/* ---- the knock-out, ONE model shared by S13 and S13b (audit 2026-12-18, knockout video research: tone is lost within tens of
+   ms of the hit — no stunned sway, no stagger). The head snaps back from the hit for ~3 frames, then the legs give at once and
+   the hips drop in near free fall onto the knees (≈ 0.3 s); limp on his knees, the trunk tips forward from the knees under
+   gravity alone (ImpactKit.topple: slow at first, then faster) and lands on "face" (1 Sam 17:49). The arms never catch him. */
+const KO_IMP = T.sankW - 0.06;                 // the stone strikes
+const KO_SNAP = 0.1;                           // head snaps back
+const KO_DROP = 0.3;                           // free fall onto the knees: √(2·0.45 m / 9.8) ≈ 0.30 s
+const KO_KNEES = KO_IMP + KO_SNAP + KO_DROP;
+const KO_FACE = T.fell + 0.05;                 // the trunk hits the ground on "fell" (a limp body never balances long on its knees); the dust is up by "face"
+const KO_TRUNK_PX = 560, KO_PPM = 400 * 0.8 * 1.12;   // knees → crown at S13b's scale; px per metre there
+/** the small forward lean the trunk has as the knees land, solved so a pure-gravity topple lands exactly on KO_FACE */
+const KO_THETA0 = (() => {
+  let lo = 0.2, hi = 30;
+  for (let i = 0; i < 24; i++) {
+    const m = (lo + hi) / 2;
+    if (toppleDuration(KO_TRUNK_PX, {pxPerM: KO_PPM, theta0: m, landDeg: 86}) > KO_FACE - KO_KNEES) lo = m; else hi = m;
+  }
+  return (lo + hi) / 2;
+})();
+/** hips drop 0..1 (free fall: ½gt²) and the trunk's forward angle (deg) at time t */
+const koState = (t: number) => {
+  const u = clamp((t - KO_IMP - KO_SNAP) / KO_DROP);
+  const tip = t < KO_KNEES ? KO_THETA0 * u * u : topple(t, {t0: KO_KNEES, lengthPx: KO_TRUNK_PX, pxPerM: KO_PPM, theta0: KO_THETA0, landDeg: 86, e: 0.08}).angle;
+  return {drop: u * u, tip, snap: t > KO_IMP ? Math.sin(clamp((t - KO_IMP) / KO_SNAP) * Math.PI / 2) * (1 - clamp((t - KO_IMP - KO_SNAP) / 0.25)) : 0};
+};
+const KO_HIT = impactSpec({massKg: 150, speed: 4.5, material: 'body'});
+
 /* ============================== S13 (T.sank → T.giant): the hit (no wound shown) ============================== */
-export const S13: React.FC<ShotProps> = ({t}) => {
+/** `lift` = the content lift (165 in the video so captions clear the face; the thumbnail frames it with 0) */
+export const S13: React.FC<ShotProps & {lift?: number}> = ({t, lift = 165}) => {
   const fh = forehead(GOL_CU.x, GOL_CU.y, GOL_CU.s);
   const imp = T.sankW - 0.06;
   const t0 = imp - 0.32;
   const u = t < t0 ? 0 : easeIn((t - t0) / (imp - t0)) * 0.97 + 0.03 * clamp((t - t0) / (imp - t0));
   const p = stonePath(Math.min(1, u), fh);
   const after = t - imp;
-  const recoil = after > 0 ? Math.sin(Math.min(1, after / 0.25) * Math.PI) * 18 : 0;
+  const ko = koState(t);
+  const recoil = ko.snap * 18;                                  // the head snaps back from the hit…
+  const sink = ko.drop * 0.45 * 400 * GOL_CU.s * 1.12;           // …then the whole body drops out of the frame (legs gone)
   return (
     <Wrap t={t} seed="g13" grade="trial" light={SUN} particles={null}>
       <Svg>
-        <Cam t={t} keys={[{t: T.sank - 0.1, x: 500, y: fh[1] + 40, z: 2.05}, {t: T.giant, x: 510, y: fh[1] + 60, z: 2.15, ease: 'sine'}]} shake={[hit(imp, 6)]}><Lift dy={165}>
-          <Elah t={t} view="floor" armies={0.85} />
-          <g transform={`translate(${recoil * 0.5} ${-recoil * 0.3}) rotate(${recoil * 0.25} ${GOL_CU.x} ${GOL_CU.y})`}>
-            <CharacterRig look={GOLIATH} x={GOL_CU.x} y={GOL_CU.y} scale={GOL_CU.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250], r: [128, -330]}}
-              hold={{r: <GiantSpear up={760} down={300} />}} aim={[0.25, after > 0 ? -0.3 : 0]} acting={[[-1, 'contempt', 0.6], [imp, 'prayerful', 1]] as Acting} light={SUN} formLight />
+        <Cam t={t} keys={[{t: T.sank - 0.1, x: 500, y: fh[1] + 40, z: 2.05}, {t: T.giant, x: 510, y: fh[1] + 60, z: 2.15, ease: 'sine'}]} shake={[hit(imp, 5)]}><Lift dy={lift}>
+          {/* the operator tilts down after him a beat late (the face never drops into the caption band) */}
+          <g transform={`translate(0 ${-sink})`}><Elah t={t} view="floor" armies={0.85} /></g>
+          <g transform={`translate(${recoil * 0.5} ${-recoil * 0.3}) rotate(${recoil * 0.25 - ko.tip * 0.6} ${GOL_CU.x} ${GOL_CU.y + 400})`}>
+            <Rig look={GOLIATH} x={GOL_CU.x} y={GOL_CU.y} scale={GOL_CU.s} t={t} seed={41} pose="spear" hands={{l: [-112, -250 + 30 * ko.drop], r: [128, -330 + 60 * ko.drop]}}
+              hold={{r: <GiantSpear up={760} down={300} />}} {...(after > 0 ? {aim: [0.25, 0.3] as P2, acting: [[-1, 'prayerful', 1]] as Acting, blinks: false, breathe: false} : {fl: GOL_LIFE})}
+              hemAt={GOL_CU.x} light={SUN} formLight />
           </g>
           {after < 0 && t > t0 && <path d={`M ${p[0]} ${p[1]} L ${p[0] - 150} ${p[1] + 22}`} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.5} />}
           {after < 0 && t > t0 && <Stone x={p[0]} y={p[1]} s={1.7} rot={t * 900} />}
@@ -508,19 +655,15 @@ export const S13: React.FC<ShotProps> = ({t}) => {
 
 /* ============================== S13b (T.giant → T.never): the giant topples forward … the helmet rolls free in the dust ============================== */
 export const S13b: React.FC<ShotProps> = ({t}) => {
-  // animation-physics 03 Part H: a knocked-out man is NOT a stiff plank. Stunned sway → the knees buckle (he drops onto
-  // them) → the trunk tips forward from the knees, accelerating; the arms do not break the fall; the head lags and lands
-  // last; dust; then stillness. 1 Sam 17:49 "he fell on his face to the ground". The dust hides the face at impact.
-  const fallT = T.face - 0.1;
-  const buckle = T.giant - 0.09;   // the knees go ON the cut (action cut): the rig's kneel robe appears with the drop, never as a snap mid-shot
-  const tip0 = fallT - 0.55;
+  // continues S13's knock-out (koState): on his knees, limp, tipping forward from the knees; the arms do not break the fall;
+  // the head lags and lands last; dust; then stillness. 1 Sam 17:49 "he fell on his face to the ground". The dust hides the face.
+  const fallT = KO_FACE;
   const G = {x: 760, y: 1650, s: 0.8};
-  const knee = smooth((t - buckle) / 0.35);
-  const sway = t < tip0 ? Math.sin((t - (T.giant - 0.3)) * 7) * 2.5 * (1 - knee * 0.5) : 0;
-  const u = clamp((t - tip0) / (fallT - tip0));
+  const ko = koState(t);
   const after = t - fallT;
-  const ang = t < fallT ? -sway - 86 * u * u * u : -86 + 2 * Math.exp(-after * 9) * Math.sin(after * 30);
-  const pivot: P2 = [G.x - 20, G.y - 40];                                   // the knees on the ground
+  const ang = -ko.tip;
+  const pivot: P2 = [G.x, G.y - 24 * G.s];                                   // the knees on the ground
+  const u = clamp(ko.tip / 86);
   const headLag = t < fallT ? 7 * u * u : 7 * Math.exp(-after * 6);         // the head trails the trunk, then settles
   const roll = after > 0 ? 1 - Math.exp(-after * 3) : 0;
   const head: P2 = [pivot[0] - 640 * G.s, G.y - 30];
@@ -528,18 +671,18 @@ export const S13b: React.FC<ShotProps> = ({t}) => {
   return (
     <Wrap t={t} seed="g13b" grade="trial" light={SUN} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: T.giant - 0.1, x: 560, y: 1150, z: 1.25}, {t: T.never, x: 520, y: 1150, z: 1.32, ease: 'sine'}]} shake={[hit(fallT, 6), hit(buckle + 0.35, 3)]}><Lift dy={400}>
+        <Cam t={t} keys={[{t: T.giant - 0.1, x: 500, y: 1150, z: 1.25}, {t: T.never, x: 470, y: 1150, z: 1.32, ease: 'sine'}]} shake={[hit(fallT, KO_HIT.shakePx)]}><Lift dy={400}>
           <Elah t={t} view="floor" armies={0.85} />
-          <g transform={`rotate(${ang} ${pivot[0]} ${pivot[1]})`}>
-            <CharacterRig look={{...GOLIATH, helm: after > 0 ? undefined : 'bronze'} as Look} x={G.x} y={G.y} scale={G.s} t={t} seed={41} flip shadow={false}
-              pose="kneel" actionAt={buckle} hands={{l: [-92, -222], r: [92, -222]}} aim={[-0.3, 0.4 + headLag * 0.05]}
+          <g>
+            <Rig look={{...GOLIATH, helm: after > 0 ? undefined : 'bronze'} as Look} x={G.x} y={G.y} scale={G.s} t={t} seed={41} flip shadow={false}
+              pose="kneel" kneelLegs kneelTip={ang} actionAt={KO_IMP + KO_SNAP} hands={{l: [-92, -222], r: [92, -222]}} aim={[-0.3, 0.4 + headLag * 0.05]}
               acting={[[-1, 'prayerful', 1]] as Acting} light={SUN} blinks={false} breathe={false} />
           </g>
           {/* the spear drops from his hand: lands on its butt end, then slaps flat (long things: 03 Part H) */}
           {(() => {
-            const k = clamp((t - (buckle + 0.1)) / 0.55);
+            const t0s = KO_IMP + 0.05, k = clamp((t - t0s) / 0.75);      // let go at the hit: it lands on its butt end, then slaps flat
             const a2 = -90 * k * k;
-            return <g transform={`translate(${G.x + 120} ${G.y + 6}) rotate(${a2 + 8 * Math.exp(-Math.max(0, t - buckle - 0.65) * 8) * Math.sin(Math.max(0, t - buckle - 0.65) * 25)})`}>
+            return <g transform={`translate(${G.x + 120} ${G.y + 6}) rotate(${a2 + 8 * Math.exp(-Math.max(0, t - t0s - 0.75) * 8) * Math.sin(Math.max(0, t - t0s - 0.75) * 25)})`}>
               <rect x={-11} y={-640} width={22} height={640} rx={8} fill="#7A5634" stroke="#16110C" strokeWidth={5} />
               <path d="M 0 -800 Q 30 -720 12 -650 L -12 -650 Q -30 -720 0 -800 Z" fill="#5E6266" stroke="#16110C" strokeWidth={5} />
             </g>;
@@ -547,8 +690,8 @@ export const S13b: React.FC<ShotProps> = ({t}) => {
           {after > 0 && <ellipse cx={pivot[0] - 300} cy={G.y + 8} rx={380} ry={26} fill="#2A2416" opacity={0.25} />}
           {/* soft dust puffs over the head and shoulders on impact (the face is never shown on the ground); they rise, spread, thin */}
           <defs><radialGradient id="g13dust"><stop offset="0" stopColor="#E2D4B0" stopOpacity={0.85} /><stop offset="0.6" stopColor="#D8C8A4" stopOpacity={0.45} /><stop offset="1" stopColor="#D8C8A4" stopOpacity={0} /></radialGradient></defs>
-          {after > -0.03 && Array.from({length: 16}).map((_, i) => {
-            const v = Math.max(0, after + 0.03);
+          {after > -0.1 && Array.from({length: 16}).map((_, i) => {
+            const v = Math.max(0, after + 0.1);
             const k = 1 - Math.exp(-v * 3.5);
             const cx = head[0] + 60 + (rnd(i) - 0.35) * 360 * (0.5 + k), cy = G.y - 20 - rnd(i + 5) * 150 * k;
             const r = (50 + rnd(i + 2) * 50) * (0.7 + 1.1 * k);
@@ -571,9 +714,8 @@ export const S14: React.FC<ShotProps> = ({t}) => {
       <Svg>
         <Cam t={t} keys={[{t: T.never - 0.1, x: 540, y: 1260, z: 1.55}, {t: T.already, x: 540, y: 1210, z: 1.68, ease: 'sine'}]}><Lift dy={170}>
           <Elah t={t} view="floor" armies={0.8} />
-          <CharacterRig look={DAVID} x={D.x} y={D.y} scale={D.s} t={t} seed={71} holy hands={{l: [-104, -240], r: [lerp(125, 100, smooth((t - T.thanked - 0.15) / 0.5)), lerp(-390, -236, smooth((t - T.thanked - 0.15) / 0.5))]}} handShape={{r: open > 0.5 ? 'relaxed' : 'fist'}}
-            aim={[0.1, -0.6 * smooth((t - T.thanked) / 0.5)]}
-            acting={[[-1, 'conviction', 0.4], [T.thanked, 'solemn', 0.6]] as Acting} light={WARM} formLight bounce="#E0C08A" />
+          <Rig look={DAVID} x={D.x} y={D.y} scale={D.s} t={t} seed={71} holy hands={{l: [-104, -240], r: [lerp(125, 100, smooth((t - T.thanked - 0.15) / 0.5)), lerp(-390, -236, smooth((t - T.thanked - 0.15) / 0.5))]}} handShape={{r: open > 0.5 ? 'relaxed' : 'fist'}}
+            fl={DAV_LIFE} hemAt={D.x} light={WARM} formLight bounce="#E0C08A" />
           {/* before: the sling hangs from his fist and swings (simulated); after: it drops free (gravity) */}
           {open < 0.5 && <HangingSling id="s14" t={t} t0={T.never - 0.1} s={D.s} anchor={() => [D.x + 128 * D.s, D.y - 384 * D.s]} />}
           {open >= 0.5 && drop < 0.7 && (
@@ -589,19 +731,22 @@ export const S14: React.FC<ShotProps> = ({t}) => {
 };
 
 /* ============================== S15 (T.already → end): before he threw, he shouted it — "The battle is the Lord's." ============================== */
-export const S15: React.FC<ShotProps> = ({t}) => {
+const S15Body: React.FC<{t: number; close?: boolean}> = ({t, close}) => {
   const D = {x: 520, y: 1940, s: 1.15};
   const speak = t >= T.battle - 0.05 && t <= T.lastWord;
   const step = smooth((t - (T.already - 0.1)) / 1.2);
   return (
     <Wrap t={t} seed="g15" grade="revelation" light={WARM} particles="dust">
       <Svg>
-        <Cam t={t} keys={[{t: T.already - 0.1, x: 540, y: 1180, z: 1.38}, {t: T.end, x: 560, y: 1120, z: 1.58, ease: 'sine'}]}><Lift dy={170}>
+        <Cam t={t} keys={close
+          // S16: the closer, slower push (a holy figure: never a punch) that lands on "Lord's", then keeps drifting into the loop whip
+          ? [{t: T.battle - 0.12, x: 520, y: 1060, z: 1.95}, {t: T.lords + 0.1, x: 515, y: 1040, z: 2.08, ease: 'sine'}, {t: T.end, x: 512, y: 1032, z: 2.12, ease: 'sine'}]
+          : [{t: T.already - 0.1, x: 540, y: 1180, z: 1.38}, {t: T.battle - 0.12, x: 552, y: 1150, z: 1.48, ease: 'sine'}]}><Lift dy={170}>
           <Elah t={t} view="floor" armies={0.85} />
           {/* the giant far off across the valley (this is BEFORE the throw) */}
-          <CharacterRig look={GOLIATH} x={840} y={1440} scale={0.28} t={t} seed={41} flip pose="spear" hold={{r: <GiantSpear up={760} down={300} />}} aim={[-0.4, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={WARM} />
-          <CharacterRig look={DAVID} x={D.x - 20 * step} y={D.y} scale={D.s} t={t} seed={71} holy pose="pointing" hands={{l: [-104, -250], r: [lerp(190, 150, step), lerp(-420, -575, step)]}} handShape={{r: 'point'}}
-            speaking={speak} aim={[0.35, -0.4]} acting={[[-1, 'conviction', 0.55], [T.battle, 'righteousAnger', 0.5]] as Acting} light={WARM} formLight bounce="#E0C08A" />
+          <Rig look={GOLIATH} x={840} y={1440} scale={0.28} t={t} seed={41} flip pose="spear" hold={{r: <GiantSpear up={760} down={300} />}} aim={[-0.4, 0]} acting={[[-1, 'contempt', 0.6]] as Acting} light={WARM} />
+          <Rig look={DAVID} x={D.x - 20 * step} y={D.y} scale={D.s} t={t} seed={71} holy pose="pointing" hands={{l: [-104, -250], r: [lerp(190, 150, step), lerp(-420, -575, step)]}} handShape={{r: 'point'}}
+            speaking={speak} fl={DAV_LIFE} hemAt={D.x} light={WARM} formLight bounce="#E0C08A" />
           <HangingSling id="s15" t={t} t0={T.already - 0.1} s={D.s} stone anchor={(tt) => [D.x - 20 * smooth((tt - (T.already - 0.1)) / 1.2) - 104 * D.s, D.y - 244 * D.s]} />
         </Lift>
         </Cam>
@@ -612,3 +757,6 @@ export const S15: React.FC<ShotProps> = ({t}) => {
     </Wrap>
   );
 };
+export const S15: React.FC<ShotProps> = ({t}) => <S15Body t={t} />;
+/* ============================== S16 (T.battle → end): closer on David as he says it — lands on "Lord's", whips into frame 0 ============================== */
+export const S16: React.FC<ShotProps> = ({t}) => <S15Body t={t} close />;
