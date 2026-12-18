@@ -1068,3 +1068,17 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
   `elbowsAtSides` — never leave an old target like [-120, -255] that bends the elbow out and puts the hand on the hip.
 - Continuity across a cut: what a hand holds at the end of one shot is still in it at the start of the next (the sling).
 - A shield seen from the FRONT hides the hand: `holdOver={{r: true}}`. Captions before an on-screen quote: `hideTrim: true`.
+
+## Goliath v3.3 (owner 2026-12-18: "make sure no arms legs or objects are showing through objects … any animation glitches")
+- A thrust/jab on a figure with `flip` runs in the rig's +x AWAY from the face — compute the path in the rig's frame and check every
+  frame of the move: a spear shaft must never sweep across the holder's own face.
+- When the rig lifts headwear (`headLift`, 220 units at 1) and hands carry it, use ONE lift value for both, or the object floats.
+  A taller person behind someone keeps his eyes visible over what he holds.
+- Dust from a fall is low, wide and thin along the ground from the whole body — never many puffs on one spot (a grey censor blob).
+  Fallen weapons land beside the body, not across it.
+- Small props can read as faces or hand signs at phone size (two bumps + an arc = a face; two upright ears = a V sign): check every
+  prop at full size for accidental shapes.
+- Info cards over a moving 3D background are solid (`Ledger solid={1}`) — a see-through card shows ghost trees.
+- Letting go of a small object only loosens the fingers ('cup'); a full 'open' fan reads as a wave.
+- Waterside detail that reads: grass as tapered two-tone tufts swaying from the base; reeds with joints, leaves and plumes;
+  a dragonfly that hovers, then darts (never a smooth glide).

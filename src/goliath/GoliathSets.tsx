@@ -268,14 +268,14 @@ export const BreadBundle: React.FC = () => (
 /* ------------------------------------------------------------------ the ledger (tale of the tape) ------------------------------------------------------------------ */
 export type LedgerRow = {label: string; value: string; at: number; hot?: boolean};
 /** a dark panel that fills in row by row (pop on each), with the source line at the bottom */
-export const Ledger: React.FC<{t: number; x: number; y: number; w: number; title: string; rows: LedgerRow[]; source: string; at: number; until?: number; accent?: string}> = ({t, x, y, w, title, rows, source, at, until, accent = '#FFD93B'}) => {
+export const Ledger: React.FC<{t: number; x: number; y: number; w: number; title: string; rows: LedgerRow[]; source: string; at: number; until?: number; accent?: string; solid?: number}> = ({t, x, y, w, title, rows, source, at, until, accent = '#FFD93B', solid = 0.86}) => {
   const k = smooth((t - at) / 0.25) * (until !== undefined ? 1 - smooth((t - until) / 0.15) : 1);
   if (k <= 0.01) return null;
   const rh = 92;
   const h = 120 + rows.length * rh + 70;
   return (
     <g transform={`translate(${x} ${y + (1 - k) * 40})`} opacity={k}>
-      <rect x={0} y={0} width={w} height={h} rx={22} fill="#14110E" opacity={0.86} stroke="#C9A24A" strokeWidth={4} />
+      <rect x={0} y={0} width={w} height={h} rx={22} fill="#14110E" opacity={solid} stroke="#C9A24A" strokeWidth={4} />
       <text x={w / 2} y={74} textAnchor="middle" fontFamily="'Montserrat', 'Arial Black', sans-serif" fontWeight={900} fontSize={50} fill={accent} letterSpacing={3}>{title}</text>
       <line x1={36} y1={100} x2={w - 36} y2={100} stroke="#C9A24A" strokeWidth={3} opacity={0.7} />
       {rows.map((r, i) => {

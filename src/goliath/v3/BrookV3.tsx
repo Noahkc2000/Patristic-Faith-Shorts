@@ -140,7 +140,7 @@ function rightHand(t: number): Phase {
 const RIGHT_PLAN: [number, TrueHandKind][] = (() => {
   const p: [number, TrueHandKind][] = [[0, 'grip']];
   REL.forEach((r, i) => {
-    p.push([r, 'open']);
+    p.push([r, 'cup']);   // review 2026-12-18: a full 'open' fan read as a wave — letting a stone go only loosens the fingers
     if (i < 4) { p.push([r + 0.09, 'relaxed']); p.push([r + 0.06 + 0.16 + 0.03, 'grip']); }
   });
   p.push([REL[4] + 0.25, 'relaxed']);
@@ -362,7 +362,15 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
 
   // ---- the drifting leaf + a dragonfly working the reeds ----
   const leafX = W + 140 - ((t - 22.2) * 95) % (W + 300), leafY = 760 + 30 * Math.sin(leafX * 0.01) + 40;
-  const dfK = (t * 0.55) % 1, dfP: P2 = [820 + 120 * Math.sin(t * 1.7) + 50 * Math.sin(t * 4.3), 300 + 60 * Math.sin(t * 1.1 + 1) + (dfK > 0.6 ? 0 : 0)];
+  const DF_WP: P2[] = [[930, 250], [800, 330], [880, 205], [760, 270], [960, 320], [840, 230], [790, 360], [920, 270]];
+  const DF_SEG = 0.95, DF_DART = 0.2, dfU = Math.max(0, t - 22.2) / DF_SEG, dfI = Math.floor(dfU), dfF = (dfU - dfI) * DF_SEG;
+  const dfA = DF_WP[dfI % DF_WP.length], dfB = DF_WP[(dfI + 1) % DF_WP.length];
+  const dfM = dfF < DF_SEG - DF_DART ? 0 : (() => { const u = (dfF - (DF_SEG - DF_DART)) / DF_DART; return u * u * (3 - 2 * u); })();
+  const dfP: P2 = [dfA[0] + (dfB[0] - dfA[0]) * dfM + 3 * Math.sin(t * 13 + dfI), dfA[1] + (dfB[1] - dfA[1]) * dfM + 2.5 * Math.sin(t * 11.3 + dfI * 2)];
+  const dfPrev = DF_WP[(dfI + DF_WP.length - 1) % DF_WP.length];
+  const dfDir = dfM > 0.15 ? Math.atan2(dfB[1] - dfA[1], dfB[0] - dfA[0]) : Math.atan2(dfA[1] - dfPrev[1], dfA[0] - dfPrev[0]);
+  const dfFlip = Math.cos(dfDir) < 0;   // draw it upright: mirror instead of flying upside-down
+  const dfRot = ((dfFlip ? dfDir - Math.PI : dfDir) * 180) / Math.PI * 0.35;
 
   const ROLL_SHOW = clamp((ph.roll - 60) / 40);
   return (
@@ -414,12 +422,29 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
             <path d={`M -120 330 Q 300 300 600 322 Q 860 302 1200 330 L 1200 ${yFar(1200)} ${edgePath(yFar, W + 80, -80, -20).replace(/^M/, 'L')} Z`} fill="url(#b10bank)" />
             <g filter="url(#b10soft)">
               {FAR_PEB.map((p) => <Pebble key={`fp${p.i}`} p={p} ink={1.6} />)}
-              {/* grass tufts, dry and green, swaying in the valley breeze */}
-              {Array.from({length: 46}).map((_, i) => {
-                const x = -40 + (i * 1160) / 46 + rnd(i, 80) * 20, y = 320 + rnd(i, 81) * 170, h = 40 + rnd(i, 82) * 50;
-                const sw = 4 * Math.sin(t * 1.6 + x * 0.01);
-                const c = rnd(i, 83) > 0.4 ? '#8C8A46' : '#C2AE6A';
-                return <path key={`g${i}`} d={`M ${x} ${y} q ${-6 + sw} ${-h * 0.6} ${-14 + sw * 1.4} ${-h} M ${x} ${y} q ${2 + sw} ${-h * 0.7} ${2 + sw * 1.5} ${-h * 1.1} M ${x} ${y} q ${8 + sw} ${-h * 0.55} ${18 + sw * 1.3} ${-h * 0.9}`} stroke={c} strokeWidth={4.5} fill="none" strokeLinecap="round" />;
+              {/* grass tufts: 5–7 tapered blades each (shadow tone behind, lit tone in front), green near the damp edge and
+                  straw-dry higher up, a few wild-oat seed heads; the whole tuft bends from its base in the breeze */}
+              {Array.from({length: 54}).map((_, i) => {
+                const x = -40 + (i * 1160) / 54 + rnd(i, 80) * 22, y = 322 + rnd(i, 81) * 168, near = clamp((y - 330) / 160);
+                const h = (38 + rnd(i, 82) * 46) * (0.8 + 0.4 * near), n = 5 + Math.floor(rnd(i, 84) * 3);
+                const sw = 3.5 * Math.sin(t * 1.6 + x * 0.012) + 1.5 * Math.sin(t * 3.1 + i);
+                const green = rnd(i, 83) < 0.35 + 0.5 * near;
+                const dark = green ? '#5F6E2E' : '#9A8648', lit = green ? '#8FA046' : '#CDB878';
+                const blade = (k: number, tone: string) => {
+                  const a = (k / (n - 1) - 0.5) * 1.5 + (rnd(i * 7 + k, 85) - 0.5) * 0.3, L = h * (0.65 + 0.45 * rnd(i * 7 + k, 86));
+                  const tx = x + Math.sin(a) * L + sw * (L / h) * 1.6, ty = y - Math.cos(a) * L * 0.95;
+                  const mx = x + Math.sin(a) * L * 0.45 + sw * 0.4, my = y - Math.cos(a) * L * 0.55, w = 3.2;
+                  return <path key={`${tone}${k}`} d={`M ${x - w} ${y} Q ${mx - w * 0.6} ${my} ${tx} ${ty} Q ${mx + w * 0.6} ${my} ${x + w} ${y} Z`} fill={tone} stroke="#3E3418" strokeWidth={0.8} strokeOpacity={0.5} />;
+                };
+                return (
+                  <g key={`g${i}`}>
+                    {Array.from({length: n}).map((_, k) => (k % 2 ? blade(k, dark) : null))}
+                    {Array.from({length: n}).map((_, k) => (k % 2 ? null : blade(k, lit)))}
+                    {rnd(i, 87) > 0.72 && (() => { const L = h * 1.25, tx = x + 4 + sw * 2, ty = y - L;
+                      return <g><path d={`M ${x + 2} ${y} Q ${x + 4 + sw} ${y - L * 0.6} ${tx} ${ty}`} stroke="#B8A468" strokeWidth={2} fill="none" />
+                        {[0, 1, 2, 3].map((q) => <ellipse key={q} cx={tx + (q % 2 ? 5 : -5)} cy={ty + 8 + q * 8} rx={2.6} ry={6} fill="#D8C68C" stroke="#6E5E30" strokeWidth={0.8} transform={`rotate(${q % 2 ? 25 : -25} ${tx + (q % 2 ? 5 : -5)} ${ty + 8 + q * 8})`} />)}</g>; })()}
+                  </g>
+                );
               })}
               {/* spring flowers on the bank: yellow crown daisies, a few red anemones */}
               {Array.from({length: 14}).map((_, i) => {
@@ -431,16 +456,43 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
               {Array.from({length: 10}).map((_, i) => { const x = 30 + i * 110 + rnd(i, 95) * 40, y = yFar(x) - 40;
                 return <path key={`rt${i}`} d={`M ${x} ${y} q 10 18 4 36 M ${x + 8} ${y + 4} q 18 12 26 30`} stroke="#5A4630" strokeWidth={3} fill="none" opacity={0.8} />; })}
             </g>
-            {/* reeds (Phragmites) standing in the edge of the water at the right, swaying */}
+            {/* reeds (Phragmites) standing in the edge of the water at the right, swaying — jointed stems (a node every ~20 % of the
+                height), long tapered leaves that peel off at the nodes and droop, and last year's pale feathery plumes, which stand
+                through winter into spring (review 2026-12-18: they were plain sticks with blunt tops) */}
             {Array.from({length: 13}).map((_, i) => {
               const bx = 880 + i * 17 + rnd(i, 100) * 14, by = yFar(bx) + 22, h = 330 + rnd(i, 101) * 210;
               const sw = 10 * Math.sin(t * 1.25 + i * 0.6) + 5 * Math.sin(t * 2.7 + i);
+              const C: P2 = [bx - 8 + sw * 0.4, by - h * 0.55], E: P2 = [bx + sw - 6, by - h];
+              const at = (u: number): P2 => [(1 - u) * (1 - u) * bx + 2 * (1 - u) * u * C[0] + u * u * E[0], (1 - u) * (1 - u) * by + 2 * (1 - u) * u * C[1] + u * u * E[1]];
+              const stem = `M ${bx} ${by} Q ${C[0]} ${C[1]} ${E[0]} ${E[1]}`;
+              const col = i % 3 ? '#7E8A44' : '#96A050', dry = rnd(i, 102) < 0.62;
+              const leaves = [0.28, 0.47, 0.66].filter((_u, k) => rnd(i * 3 + k, 103) < 0.8);
               return (
                 <g key={`rd${i}`}>
-                  <path d={`M ${bx} ${by} Q ${bx - 8 + sw * 0.4} ${by - h * 0.55} ${bx + sw - 6} ${by - h}`} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
-                  <path d={`M ${bx} ${by} Q ${bx - 8 + sw * 0.4} ${by - h * 0.55} ${bx + sw - 6} ${by - h}`} stroke={i % 3 ? '#7E8A44' : '#96A050'} strokeWidth={5} fill="none" strokeLinecap="round" />
-                  {/* one leaf blade peeling off the stem */}
-                  <path d={`M ${bx - 2} ${by - h * 0.35} q ${-40 + sw} ${-30} ${-70 + sw * 1.4} ${-20}`} stroke="#6E7A3A" strokeWidth={5} fill="none" strokeLinecap="round" />
+                  <path d={stem} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" />
+                  <path d={stem} stroke={col} strokeWidth={5} fill="none" strokeLinecap="round" />
+                  {[0.18, 0.38, 0.58, 0.76].map((u) => { const q = at(u); return <path key={`n${u}`} d={`M ${q[0] - 4} ${q[1]} l 8 -1.5`} stroke={INK} strokeWidth={2.4} strokeLinecap="round" opacity={0.75} />; })}
+                  {/* leaves: a long blade from a node, rising then drooping with the wind, alternating sides */}
+                  {leaves.map((u, k) => {
+                    const q = at(u), side = (k + i) % 2 ? 1 : -1, L = 80 + rnd(i * 5 + k, 104) * 50, w = sw * (0.8 + 0.4 * u);
+                    const tip: P2 = [q[0] + side * L + w, q[1] + 18 + rnd(i + k, 105) * 26];
+                    const c1: P2 = [q[0] + side * L * 0.45 + w * 0.4, q[1] - 34];
+                    return <path key={`lf${k}`} d={`M ${q[0]} ${q[1]} Q ${c1[0]} ${c1[1] - 5} ${tip[0]} ${tip[1]} Q ${c1[0] + side * 4} ${c1[1] + 5} ${q[0]} ${q[1] + 6} Z`}
+                      fill={k % 2 ? '#6E7A3A' : '#7F8B44'} stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />;
+                  })}
+                  {/* the plume: a soft drooping panicle leaning downwind, many fine branches */}
+                  {dry && (() => {
+                    const lean = 0.35 + sw * 0.02, n = 9;
+                    return <g>
+                      <path d={`M ${E[0]} ${E[1]} q ${18 + sw} ${30} ${30 + sw * 1.5} ${70}`} stroke="#A08E66" strokeWidth={3} fill="none" strokeLinecap="round" />
+                      {Array.from({length: n}).map((_, j) => {
+                        const v = j / (n - 1), ox = E[0] + (18 + sw) * v * 0.9, oy = E[1] + 70 * v;
+                        const L = 42 - 22 * Math.abs(v - 0.35);
+                        return <path key={`pl${j}`} d={`M ${ox} ${oy} q ${L * (0.4 + lean)} ${L * 0.15} ${L * (0.7 + lean)} ${L * 0.75}`}
+                          stroke={j % 2 ? '#D4C29A' : '#BFA97E'} strokeWidth={4.5} fill="none" strokeLinecap="round" opacity={0.92} />;
+                      })}
+                    </g>;
+                  })()}
                 </g>
               );
             })}
@@ -554,13 +606,34 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
             {lastOut && t - lastOut.at < 0.6 && ROLL_SHOW >= 0 && (
               <ellipse cx={stoneW[0] - 20} cy={stoneW[1] - 50} rx={40} ry={12} fill="#FFFFFF" opacity={0.25 * (1 - (t - lastOut.at) / 0.6)} transform={`rotate(${ang + 90} ${stoneW[0] - 20} ${stoneW[1] - 50})`} />
             )}
-            {/* a dragonfly working the reeds (passive life) */}
-            <g transform={`translate(${dfP[0]} ${dfP[1]}) rotate(${-14 + 10 * Math.sin(t * 2)})`} filter="url(#b10soft)">
-              {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy], j) => (
-                <ellipse key={j} cx={sx * 30} cy={sy * 6 - 4} rx={30} ry={7 + 2 * Math.sin(t * 90 + j)} fill="#E8F2F6" opacity={0.5} stroke="#2A3A40" strokeWidth={1} transform={`rotate(${sx * sy * 8})`} />
+            {/* a scarlet darter (Crocothemis erythraea — common by Israel's streams) working the reeds: big eyes, thorax, a
+                segmented red abdomen, four clear veined wings with dark pterostigma spots, shimmering on the beat */}
+            <g transform={`translate(${dfP[0]} ${dfP[1]}) scale(${dfFlip ? -1 : 1} 1) rotate(${dfRot})`}>
+              <ellipse cx={-6} cy={16} rx={44} ry={5} fill="#3A3020" opacity={0.08} />
+              {[[0, -1], [0, 1], [1, -1], [1, 1]].map(([hind, sy], j) => {
+                const flap = Math.sin(t * 2 * Math.PI * 9 + j * 1.3);
+                const len = hind ? 38 : 40, wid = hind ? 10 : 7.5, bx = hind ? -4 : 6;
+                const ang = sy * (hind ? 100 : 76) + sy * 8 * flap;
+                return (
+                  <g key={j} transform={`translate(${bx} 0) rotate(${ang})`} opacity={0.82 - 0.12 * Math.abs(flap)}>
+                    <path d={`M 0 ${-wid * 0.4} C ${len * 0.3} ${-wid} ${len * 0.85} ${-wid * 0.8} ${len} ${-wid * 0.1} C ${len * 0.9} ${wid * 0.5} ${len * 0.3} ${wid * 0.7} 0 ${wid * 0.4} Z`}
+                      fill="#EEF5F7" fillOpacity={0.38} stroke="#33424A" strokeWidth={1.1} />
+                    <path d={`M 2 0 L ${len * 0.92} ${-wid * 0.15} M ${len * 0.3} ${-wid * 0.55} L ${len * 0.35} ${wid * 0.45} M ${len * 0.58} ${-wid * 0.6} L ${len * 0.6} ${wid * 0.4}`} stroke="#33424A" strokeWidth={0.6} opacity={0.55} />
+                    <path d={`M ${len * 0.78} ${-wid * 0.62} l 6 0.4 l -0.5 2.6 l -6 -0.3 Z`} fill="#2A2018" />
+                  </g>
+                );
+              })}
+              {/* abdomen: ten short segments tapering to the tail, brightest red on top */}
+              {Array.from({length: 9}).map((_, k) => (
+                <ellipse key={k} cx={-10 - k * 6.2} cy={0} rx={4.2} ry={4.2 - k * 0.22} fill={k < 8 ? '#D23A22' : '#8E2414'} stroke="#3A120A" strokeWidth={1} />
               ))}
-              <path d="M -48 0 L 40 0" stroke="#1E3A4E" strokeWidth={6} strokeLinecap="round" />
-              <circle cx={44} cy={0} r={7} fill="#1E3A4E" />
+              <path d="M -10 -1.5 L -62 -1" stroke="#FF8A62" strokeWidth={1.2} opacity={0.7} strokeLinecap="round" />
+              <path d="M -64 -2 l -7 -2 M -64 2 l -7 2" stroke="#3A120A" strokeWidth={1.4} strokeLinecap="round" />
+              {/* thorax and head with the two big compound eyes */}
+              <ellipse cx={4} cy={0} rx={10} ry={6.5} fill="#A0402A" stroke="#3A120A" strokeWidth={1.2} />
+              <circle cx={16} cy={-4} r={5} fill="#B8503A" stroke="#3A120A" strokeWidth={1.1} />
+              <circle cx={16} cy={4} r={5} fill="#B8503A" stroke="#3A120A" strokeWidth={1.1} />
+              <circle cx={17.5} cy={-5.2} r={1.5} fill="#FFE6D6" opacity={0.85} />
             </g>
           </g>
           {!thumb && <Label x={540} y={430} text={`${Math.max(1, count)}`} size={190} color="#FFD93B" t={t} at={DROP[0]} />}

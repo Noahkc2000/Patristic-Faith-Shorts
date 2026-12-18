@@ -215,7 +215,7 @@ export const B4: React.FC<ShotProps> = ({t}) => {
       return k > 0.01 ? <ellipse cx={x - 10 * s} cy={y - 655 * s} rx={150 * s} ry={70 * s} fill="none" stroke="#FFD93B" strokeWidth={10} opacity={k} /> : null;
     }}), bearerChar(cam, t, B1_BEARER, {turn: 0.4}), ...armyChars(cam, t, {israel: false})]} seed="v3b4">
       <Svg>
-        <Ledger t={t} x={36} y={690} w={520} title="GOLIATH'S GEAR" at={T.helmet - 0.12} source="1 Samuel 17:5–7"
+        <Ledger t={t} x={36} y={690} w={520} title="GOLIATH'S GEAR" at={T.helmet - 0.12} source="1 Samuel 17:5–7" solid={1}
           rows={[{label: 'COAT', value: '125 LB', at: T.helmet - 0.05, hot: true}, {label: 'HELMET', value: 'BRONZE', at: T.helmetW}, {label: 'SPEAR TIP', value: '15 LB', at: T.fifteen, hot: true}]} />
       </Svg>
     </Frame3D>
@@ -224,7 +224,7 @@ export const B4: React.FC<ShotProps> = ({t}) => {
 
 /* ============================== B5 (11.04 → 14.95): forty days — a jib rises over the backs of Israel's front line ============================== */
 const FRONT = [{X: -19.6, Z: 13.6, i: 0}, {X: -20.4, Z: 15.9, i: 1}, {X: -19.4, Z: 18.3, i: 2}, {X: -21.2, Z: 11.4, i: 3}, {X: -20.8, Z: 20.4, i: 0}];
-const FRONT_MANN = FRONT.map((_m, k) => mannFor(300 + k, 10, 20, {persona: ['nervous'], situation: 'waiting', exclude: ['handsBehindBack', 'beardStroke', 'touchChin', 'scratchHead']}));
+const FRONT_MANN = FRONT.map((_m, k) => mannFor(300 + k, 10, 20, {persona: ['nervous'], situation: 'waiting', exclude: ['handsBehindBack', 'beardStroke', 'touchChin', 'scratchHead', 'handOnHip', 'thumbsInBelt', 'holdWrist', 'claspFront', 'handOnChest', 'rubHands', 'wringHands', 'smoothRobe', 'adjustMantle']}));
 export const B5: React.FC<ShotProps> = ({t}) => {
   const day = Math.max(1, Math.min(40, Math.round(1 + 39 * easeIn((t - T.forty) / (T.nobody - 0.4 - T.forty)))));
   const k = filmEase((t - (T.forty - 0.1)) / (T.nobody - T.forty));
@@ -238,7 +238,7 @@ export const B5: React.FC<ShotProps> = ({t}) => {
   const gZ = GOL.Z - 2.2 + v * (t - t0);
   const W_B = {...W_GOL, walkSpeed: v * 700 / H_BEARER, stepsPerSec: W_GOL.stepsPerSec * 1.12, stride: {...W_GOL.stride, arm: W_GOL.stride.arm * 0.6}};
   const men: Char3[] = FRONT.map((m, j) => hero(`front${j}`, m.X, m.Z, H_SOLDIER, (x, y, s) => (
-    <Rig3 look={SOLDIERS[m.i]} x={x} y={y} scale={s} t={t + j * 1.3} seed={300 + j} back pose="spear" hold={{r: <GiantSpear up={330} down={200} />}} hemAt={x}
+    <Rig3 look={SOLDIERS[m.i]} x={x} y={y} scale={s} t={t + j * 1.3} seed={300 + j} back pose="spear" hold={{r: <GiantSpear up={330} down={200} />}} hands={{l: [-100, -208], r: REST_SPEAR.r}} handShape={{l: 'relaxed', r: 'grip'}} elbowsAtSides hemAt={x}
       light={SUN} mann={FRONT_MANN[j]} />
   ), {cam}));
   return (
@@ -298,13 +298,18 @@ const ClothBundle: React.FC<{t: number}> = ({t}) => {
   const sw = 5 * Math.sin(t * 2 * Math.PI * 0.9 - 0.6);
   return (
     <g transform={`rotate(${sw})`}>
-      <path d="M -10 -6 Q -34 -40 -18 -50 Q -6 -30 0 -10 Z M 8 -6 Q 30 -36 20 -48 Q 6 -30 -2 -10 Z" fill="#E8DCC0" stroke="#1B1611" strokeWidth={4} strokeLinejoin="round" />
-      <path d="M -16 14 Q -70 40 -76 110 Q -78 176 0 182 Q 78 178 74 108 Q 68 40 16 14 Z" fill="#E4D6B4" stroke="#1B1611" strokeWidth={5} strokeLinejoin="round" />
-      <path d="M -60 96 Q 0 120 60 96" stroke="#9E3A2A" strokeWidth={7} fill="none" opacity={0.75} />
-      <path d="M -66 116 Q 0 140 64 116" stroke="#9E3A2A" strokeWidth={4} fill="none" opacity={0.6} />
-      {/* the loaves pressing round shapes into the cloth */}
-      <path d="M -50 70 Q -30 50 -8 70 M 6 64 Q 28 46 50 70 M -34 150 Q -6 132 22 152" stroke="#B8A47C" strokeWidth={5} fill="none" strokeLinecap="round" />
-      <path d="M -6 20 L -10 170" stroke="#C8B894" strokeWidth={4} opacity={0.6} />
+      {/* the cloth body: gathered at a twisted neck under the fist; folds RADIATE down from the gather (owner review: the old arcs
+          + loaf bumps read as a face, the upright corners as a V hand sign) */}
+      <path d="M -14 16 Q -72 44 -76 112 Q -76 178 0 182 Q 76 178 74 110 Q 70 44 14 16 Z" fill="#E4D6B4" stroke="#1B1611" strokeWidth={5} strokeLinejoin="round" />
+      <path d="M 14 16 Q 70 44 74 110 Q 76 178 0 182 Q 40 160 46 108 Q 46 54 14 16 Z" fill="#C9B88E" opacity={0.55} />
+      <path d="M -6 22 Q -44 60 -56 124 M 4 22 Q 30 70 36 138 M -1 24 Q -8 90 -4 160 M -10 20 Q -64 52 -70 96" stroke="#B29E74" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.85} />
+      {/* a woven red stripe running round the cloth near its hem */}
+      <path d="M -72 140 Q -36 166 0 168 Q 38 166 70 140" stroke="#9E3A2A" strokeWidth={7} fill="none" opacity={0.75} />
+      <path d="M -66 154 Q -32 176 0 177 Q 34 176 64 154" stroke="#9E3A2A" strokeWidth={3.5} fill="none" opacity={0.6} />
+      {/* the twisted neck and the corners flopping out to the sides */}
+      <path d="M -14 16 Q -8 4 -10 -6 L 10 -6 Q 8 4 14 16 Z" fill="#DCCDA8" stroke="#1B1611" strokeWidth={4} strokeLinejoin="round" />
+      <path d="M -6 -2 Q -30 -10 -40 8 Q -24 6 -8 4 Z M 6 -2 Q 30 -8 38 10 Q 22 6 8 4 Z" fill="#E8DCC0" stroke="#1B1611" strokeWidth={3.5} strokeLinejoin="round" />
+      <path d="M -8 2 L 8 -4 M -8 9 L 8 3" stroke="#A8946A" strokeWidth={2.5} />
     </g>
   );
 };
@@ -335,6 +340,8 @@ export const B7: React.FC<ShotProps> = ({t}) => {
 
 /* ============================== B8 (19.08 → 21.39): King Saul — a head taller than anyone (1 Sam 9:2) — sets his own helmet on him ============================== */
 const HELM_Y = -700, HELM_W = 128;
+const HELM_LIFT = 70;   // the rig lifts headwear 220 units at headLift 1 — hands and helmet use the SAME lift (they floated apart before)
+const SAUL_BACK = 0.8;   // review 2026-12-18: at 0.55 m the raised helmet hid his face and left his beard floating over David's head
 const DAV_CAMP = {X: CAMP.X, Z: CAMP.Z};
 export const B8: React.FC<ShotProps> = ({t}) => {
   const S = on(DAV_CAMP, eyeM(H_DAV) + 0.2);
@@ -343,12 +350,12 @@ export const B8: React.FC<ShotProps> = ({t}) => {
   const cam = lookCam(bodyAt(S, -20, distFor(2.9, 50), 3.3), S, 50, [0.48, 0.36]);
   // Saul stands right BEHIND David on the camera's line (as v2): his arms come down OUTSIDE David's head, never across his face
   const dx = DAV_CAMP.X - cam.pos[0], dz = DAV_CAMP.Z + cam.pos[2], dl = Math.hypot(dx, dz) || 1;
-  const SAUL_AT = {X: DAV_CAMP.X + dx / dl * 0.55, Z: DAV_CAMP.Z + dz / dl * 0.55};
+  const SAUL_AT = {X: DAV_CAMP.X + dx / dl * SAUL_BACK, Z: DAV_CAMP.Z + dz / dl * SAUL_BACK};
   const land = T.armorS + 0.2;
   const k = 1 - smooth((t - (T.king - 0.1)) / (land - T.king + 0.1));      // 1 = held up above his head, 0 = on
   const rel = smooth((t - land - 0.05) / 0.42);   // done (arms down at his sides) by 21.22, before the cut at 21.39                              // Saul lets go and steps back a little
   const Sf = figAt(cam, SAUL_AT.X, SAUL_AT.Z, H_SAUL), Df = figAt(cam, DAV_CAMP.X, DAV_CAMP.Z, H_DAV);
-  const hw: P2 = [Df.x, Df.y + (HELM_Y - 140 * k) * Df.s];
+  const hw: P2 = [Df.x, Df.y + (HELM_Y - HELM_LIFT * k) * Df.s];   // held just above his hair: Saul's eyes stay visible over the bowl
   const toS = (w: P2): P2 => [(w[0] - Sf.x) / Sf.s, (w[1] - Sf.y) / Sf.s];
   // the hands lie ON the sides of the bowl; letting go they open and swing OUT past it, then down — never across David's face
   const L = toS([hw[0] - HELM_W * 0.9 * Df.s, hw[1] + 30 * Df.s]), R = toS([hw[0] + HELM_W * 0.9 * Df.s, hw[1] + 30 * Df.s]);
@@ -363,7 +370,7 @@ export const B8: React.FC<ShotProps> = ({t}) => {
     <g>
       <Rig3 look={SAUL} x={Sf.x} y={Sf.y - rel * 10 * Sf.s} scale={Sf.s} t={t} seed={81} hands={hands} elbows={sElb} handShape={shape} fl={SAUL_LIFE} hemAt={Sf.x} light={SUN} formLight
         {...(rel < 0.5 ? {layer: 'body' as const} : {})} />
-      <Rig3 look={{...DAVID_ARMED, headLift: k} as Look} x={Df.x} y={Df.y} scale={Df.s} t={t} seed={71} holy fl={DAV_LIFE} hemAt={Df.x} pitch={-0.15 * k} light={SUN} formLight />
+      <Rig3 look={{...DAVID_ARMED, headLift: k * HELM_LIFT / 220} as Look} x={Df.x} y={Df.y} scale={Df.s} t={t} seed={71} holy fl={DAV_LIFE} hemAt={Df.x} pitch={-0.15 * k} light={SUN} formLight />
       {rel < 0.5 && <Rig3 look={SAUL} x={Sf.x} y={Sf.y - rel * 10 * Sf.s} scale={Sf.s} t={t} seed={81} hands={hands} elbows={sElb} handShape={shape} fl={SAUL_LIFE} light={SUN} formLight layer="arms" feetHidden shadow={false} />}
     </g>
   )};
@@ -498,7 +505,8 @@ export const B12: React.FC<ShotProps> = ({t}) => {
   const j = T.sticks - 0.05;
   const back = smooth((t - (j - 0.4)) / 0.3) * (1 - smooth((t - j) / 0.06));
   const thrust = t > j ? Math.exp(-(t - j) * 3.2) * Math.sin(Math.min(Math.PI / 2, (t - j) * 14)) : 0;
-  const hand: P2 = [128 + 30 * back - 120 * thrust, -330 - 40 * thrust];
+  // he faces screen-left (flip): +x in the rig moves the shaft AWAY from his face, toward David — never across the face
+  const hand: P2 = [150 - 12 * back + 80 * thrust, -330 + 10 * back - 30 * thrust];
   const q = smooth((t - 27.47) / 0.2);   // the card arrives as the "scoffed:" caption clears (27.12 + 0.35 hold), on "Am"
   return (
     <Frame3D cam={cam} t={t} seed="v3b12" grade="trial" chars={[goliathChar(cam, t, GOL_C, {hands: {l: REST_SPEAR.l, r: hand}, turn: 0.35}), ...armyChars(cam, t, {israel: false})]}
@@ -810,17 +818,22 @@ export const B18: React.FC<ShotProps> = ({t}) => {
           acting={[[-1, 'prayerful', 1]] as Acting} light={SUN} blinks={false} breathe={false} />
         {(() => {
           const t0s = KO_IMP + 0.05, kk = clamp((t - t0s) / 0.75), a2 = -90 * kk * kk;
-          return <g transform={`translate(${x + 120 * s} ${y + 6 * s}) scale(${s}) rotate(${a2 + 8 * Math.exp(-Math.max(0, t - t0s - 0.75) * 8) * Math.sin(Math.max(0, t - t0s - 0.75) * 25)})`}>
+          return <g transform={`translate(${x + 120 * s} ${y + (6 + 105 * kk) * s}) scale(${s}) rotate(${a2 + 8 * Math.exp(-Math.max(0, t - t0s - 0.75) * 8) * Math.sin(Math.max(0, t - t0s - 0.75) * 25)})`}>
             <rect x={-11} y={-640} width={22} height={640} rx={8} fill="#7A5634" stroke="#16110C" strokeWidth={5} />
             <path d="M 0 -800 Q 30 -720 12 -650 L -12 -650 Q -30 -720 0 -800 Z" fill="#5E6266" stroke="#16110C" strokeWidth={5} />
           </g>;
         })()}
         {after > 0 && <ellipse cx={x - 300 * s} cy={y + 8 * s} rx={380 * s} ry={30 * s} fill="#2A2416" opacity={0.25} />}
-        {after > -0.1 && Array.from({length: 16}).map((_, i) => {
-          const v = Math.max(0, after + 0.1), kk = 1 - Math.exp(-v * 3.5);
-          const cx = headX + 60 * s + (h01(i, 1) - 0.35) * 360 * s * (0.5 + kk), cy = y - 20 * s - h01(i, 5) * 150 * s * kk;
-          const r = (50 + h01(i, 2) * 50) * (0.7 + 1.1 * kk) * s;
-          return <ellipse key={i} cx={cx} cy={cy} rx={r * 1.1} ry={r * 0.8} fill="#D8C79F" opacity={(0.75 - 0.75 * smooth((v - 0.5) / 0.9)) * 0.38 + 0.45 * Math.exp(-v * 7)} style={{filter: 'blur(4px)'}} />;
+        {/* the dust: kicked out LOW and wide along the ground from the whole body (review: 16 puffs on the head stacked into one
+            solid grey ball that hid his head) — flat puffs, rolling outward, thin enough that the body always reads through */}
+        {after > -0.1 && Array.from({length: 18}).map((_, i) => {
+          const v = Math.max(0, after + 0.1), kk = 1 - Math.exp(-v * 3.2);
+          const along = (h01(i, 1) - 0.5) * 2;                              // -1 head … +1 feet
+          const bx = headX + 60 * s + (along + 1) * 0.5 * 560 * s, dir = Math.sign(along || 1);
+          const cx = bx + dir * (40 + 160 * h01(i, 3)) * s * kk, cy = y + (h01(i, 4) - 0.6) * 40 * s - h01(i, 5) * 55 * s * kk;
+          const r = (34 + h01(i, 2) * 34) * (0.7 + 1.2 * kk) * s;
+          const op = (0.3 * (1 - smooth((v - 0.35) / 1.1)) + 0.12 * Math.exp(-v * 6)) * (0.7 + 0.3 * h01(i, 6));
+          return <ellipse key={i} cx={cx} cy={cy} rx={r * 1.5} ry={r * 0.55} fill="#D8C79F" opacity={op} style={{filter: 'blur(5px)'}} />;
         })}
         {after > 0 && <HelmetProp x={headX - 40 * s - 230 * s * roll} y={y} s={0.62 * s} rot={-90 + roll * 260} />}
       </g>
@@ -828,7 +841,7 @@ export const B18: React.FC<ShotProps> = ({t}) => {
   }, {cam, noShadow: true});
   const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
     <g>
-      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -240], r: [125, -390]}} handShape={{r: 'fist', l: 'relaxed'}}
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: DAV_HANG_L, r: [125, -390]}} handShape={{r: 'fist', l: 'relaxed'}} elbowsAtSides
         fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.35} turnMode="threeQuarter" />
       <HangingSling id="v3s18" t={t} t0={T.giant - 0.1} s={s} anchor={() => [x + 128 * s, y - 384 * s] as P2} />
     </g>

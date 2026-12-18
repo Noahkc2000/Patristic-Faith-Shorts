@@ -137,3 +137,22 @@ the hand, slightly showing, each moved into a bag that faces him, a richer strea
 - The shield-bearer's fist showed on the FRONT of his shield: new opt-in `holdOver` on Person draws the held prop over the hand.
 - "SHOUTED WHY" overlapped the "THE BATTLE" label: new opt-in Captions `hideTrim` clears the caption before a hidden quote.
 - Thumbnail A: Goliath's heavy lids removed (face lids 0) so the "o" mouth reads as alarm, not sleepy.
+
+## Owner review round 3 (2026-12-18) — v3.3: glitch + clipping pass, brook polish
+Owner: "make sure no arms legs or objects are showing through objects … look for any animation glitches … the grass and the dragon
+fly at the river could be cleaned up and enhanced". Whole video checked on a 2-fps sheet, then every suspect second at full size.
+- B12 (0:29–0:30): Goliath's spear jab swept the shaft ACROSS his own face (he faces screen-left, the jab pulled the hand toward −x).
+  Jab now goes out and down, away from the face, toward David.
+- B7 food bundle: the fold arcs + two loaf bumps read as a sad face and the upright knot ears as a V hand sign. Redrawn as a tied
+  linen sack (soft folds, a red woven band, a cinched neck with short drooping ears).
+- B4 gear card: the background trees showed through the dark card → opt-in `solid` on `Ledger` (default 0.86 unchanged), 1 here.
+- B8 Saul's helmet: held 140 units up while the rig lifted the helmet 220 — the helmet floated above his fists and covered his face
+  so only a floating beard showed over David's head. One shared lift (`HELM_LIFT` 70) for hands + helmet, Saul 0.8 m behind
+  (`SAUL_BACK`): his eyes stay visible over the bowl the whole time.
+- B18 the fall: 16 dust puffs stacked on his head into one grey ball (read like a censor blob) → low, wide, thin dust rolling out
+  along the ground from the whole body; the spear now lands on the ground beside him, not across his tunic; David's free arm hangs.
+- B5 back-view soldiers (0:11–0:15): the spear pose + hip mannerisms bent the free elbow out with the hand on the hip → relaxed hang
+  + `elbowsAtSides`, only weight shifts and glances for men seen from behind.
+- Brook (0:22–0:25): the releasing hand fanned fully open (read as a wave) → a loose 'cup'; grass = 54 tapered tufts in two tones,
+  greener at the water, some with wild-oat heads, each swaying from its base; the dragonfly = a scarlet darter (four veined wings,
+  red segmented body) that hovers and darts between perches; the reeds gained joints, drooping leaves and last year's pale plumes.
