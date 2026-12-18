@@ -77,6 +77,9 @@ export type Look = {
   headLift?: number; // 0 = headwear on the head; 1 = lifted off (rises ~130 units and fades) — e.g. a crown taken away
   headShade?: string;
   headBand?: string;
+  /** 'crown' (opt-in, 2026-12-18): the headcloth cord sits ON the cloth around the crown, above the face opening — the old
+   *  default arcs low enough to cross the forehead/brows on some faces */
+  headBandFit?: 'crown';
   belt?: string;
   stripes?: string; // vertical robe stripes colour
   bishop?: boolean; // phelonion + omophorion (4th-c. Byzantine bishop)
@@ -2206,8 +2209,13 @@ export const Person: React.FC<PersonProps> = ({
         {/* headcloth cord (two turns) sitting on the head */}
         {!isMantle && look.headBand && (
           <g fill="none" stroke={look.headBand} strokeLinecap="round">
-            <path d={`M ${-HR - 6} ${HY - 52} Q 0 ${HY - 96} ${HR + 6} ${HY - 52}`} strokeWidth={11} />
-            <path d={`M ${-HR - 6} ${HY - 38} Q 0 ${HY - 82} ${HR + 6} ${HY - 38}`} strokeWidth={9} opacity={0.9} />
+            {look.headBandFit === 'crown' ? <>
+              <path d={`M ${-HR - 4} ${HY - 80} Q 0 ${HY - 164} ${HR + 4} ${HY - 80}`} strokeWidth={11} />
+              <path d={`M ${-HR - 6} ${HY - 68} Q 0 ${HY - 150} ${HR + 6} ${HY - 68}`} strokeWidth={9} opacity={0.9} />
+            </> : <>
+              <path d={`M ${-HR - 6} ${HY - 52} Q 0 ${HY - 96} ${HR + 6} ${HY - 52}`} strokeWidth={11} />
+              <path d={`M ${-HR - 6} ${HY - 38} Q 0 ${HY - 82} ${HR + 6} ${HY - 38}`} strokeWidth={9} opacity={0.9} />
+            </>}
           </g>
         )}
       </g>

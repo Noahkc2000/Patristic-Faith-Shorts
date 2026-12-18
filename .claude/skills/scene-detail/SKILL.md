@@ -93,6 +93,9 @@ Empty is fine if it is DESIGNED (sky, a calm wall behind a face). Fill when a la
 - a blank cliff → beds, joints, stains, a ledge with scrub (LimestoneCliff), never decals on a box;
 - a skyline → the real buildings of that place (towers, the Temple, roofs with parapets, upper rooms), not repeated boxes.
 Never fill with things that weren't there (no random modern props, no wrong plants), never put detail behind captions or faces.
+- LIFE (owner 2026-12-18, "feel like they stepped into my video"): people, animals, boats, smoke and laundry are planned by
+  `.claude/skills/living-world/` — `planDensity()` decides how much for the place × hour × mood × shot (and when to stay QUIET),
+  `src/engine/world/` draws them through one camera; far buildings use `House2D`/`PeriodTown`, water `PremiumWater`.
 
 ## 7. Code kit
 `src/engine/NatureKit.tsx`: CanopyTree (olive, fig, terebinth, cypress, almond), DatePalm, FlowerMeadow, LimestoneCliff (beds, joints,

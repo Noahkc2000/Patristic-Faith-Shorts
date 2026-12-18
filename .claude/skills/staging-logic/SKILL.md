@@ -61,6 +61,9 @@ in under a second. This skill is the checklist that catches them first. It works
 - Fill only with period-true things (scene-detail), keep the action's silhouette clear, and keep the area behind the
   captions calm.
 - A foreground piece (table, jar, trough, column edge) gives depth in most interiors and yards.
+- Background PEOPLE and animals (owner 2026-12-18): plan them with `.claude/skills/living-world/` — the right amount per place,
+  hour, mood and shot; walkers face where they go and never cross a face or the key background action on a key line;
+  standing groups in a ring with one talker; everyone on their depth line with a contact shadow (`src/engine/world/`).
 
 ## 6. Reused components carry their old story (audit them)
 - A component borrowed from another video may still hold that video's details. Joseph v1's donkey used the 1204 sack
