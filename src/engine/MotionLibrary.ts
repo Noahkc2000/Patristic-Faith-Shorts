@@ -230,7 +230,12 @@ export type Step = {
 export type Ctx = {holy?: boolean; elder?: boolean; fps?: number; seed?: number; roundShoulders?: boolean; build?: number;
   /** how much of a forward bow is seen FROM THE FRONT (0 = side/3-4 view: the torso rotates; 1 = front view: it lowers and
    *  foreshortens). BodyActor sets it from its `view`. Actions use it so hands placed in the world (floor, a head) still land. */
-  frontK?: number};
+  frontK?: number;
+  /** mastery 2026-12-17 (opt-in, set by BodyActor from `arms: 'real'` / `armsReal`): arm paths as measured on real people —
+   *  nearly straight hand paths (bow 6 % instead of 16 %, so a blessing hand rises in front of the body instead of swinging
+   *  the elbow out), two-handed poses never mirror twins (the second hand a little lower and narrower), weeping hands come
+   *  to the face from their own sides (no crossed-forearm X on the way). */
+  realArms?: boolean};
 /** +1 while the body still faces its original way, −1 after a turnaround (root moves are along the CURRENT facing) */
 const fw = (s: BodyState) => (s.flip ? -1 : 1);
 type Fn = (sec: number, dur: number, from: BodyState, s: Step, c: Ctx) => BodyState;
@@ -557,20 +562,28 @@ def('weep', 1.0, 'weeping: shoulders round, head drops, one or both hands to the
   const from = settleWalk(from0, sec);
   const k = smoother(clamp(sec / f(24)));
   const sob = Math.max(0, Math.sin(sec * Math.PI * 1.5)) ** 2 * k;
+  if (c.realArms) {
+    // each hand comes up from its own side (left first, the right 3 frames later) — never crossing on the way
+    const kl = smoother(clamp((sec - f(2)) / f(22))), kr = smoother(clamp((sec - f(5)) / f(22)));
+    return {...from, hinge: lerp(from.hinge, 10, k) + 2 * sob, pitch: lerp(from.pitch, 0.5, k), headY: 4 * sob, eyesClosed: 0.8 * k,
+      hands: {l: arcOut(handsOf(from).l, [-30, -478], kl, 0.05, -1), r: arcOut(handsOf(from).r, [28, -482 + 4 * sob], kr, 0.05, 1)}, handShape: {l: 'open', r: 'open'}};
+  }
   return {...from, hinge: lerp(from.hinge, 10, k) + 2 * sob, pitch: lerp(from.pitch, 0.5, k), headY: 4 * sob, eyesClosed: 0.8 * k,
     hands: {l: viaChest(handsOf(from).l, [-6, -480], smoother(clamp((sec - f(2)) / f(24))), -1), r: viaChest(handsOf(from).r, [12, -486 + 4 * sob], k, 1)}, handShape: {l: 'open', r: 'open'}};
 });
 
 /* ---------- gestures ---------- */
-const gesture = (to: {l?: P; r?: P}, shape: {l?: HandKindName; r?: HandKindName}, o: {palm?: {l?: boolean; r?: boolean}; pitch?: number; hold?: boolean; beat?: number} = {}): Fn => (sec, dur, from0, s, c) => {
+const gesture = (to0: {l?: P; r?: P}, shape: {l?: HandKindName; r?: HandKindName}, o: {palm?: {l?: boolean; r?: boolean}; pitch?: number; hold?: boolean; beat?: number} = {}): Fn => (sec, dur, from0, s, c) => {
   const from = settleWalk(from0, sec);
+  let to = to0;
   const back = o.hold === false ? ease.inOut(clamp((sec - (dur - f(12))) / f(12))) : 0;
   const h = handsOf(from);
   const tgt = (side: 'l' | 'r', p?: P): P => (p ? reach([p[0] * (s.amount ?? 1) + (side === 'r' ? REST.r[0] : REST.l[0]) * (1 - (s.amount ?? 1)), p[1]], side === 'r' ? 1 : -1, c) : h[side]);
   const mt = (side: 'l' | 'r') => actWindow(Math.hypot(tgt(side, to[side])[0] - h[side][0], tgt(side, to[side])[1] - h[side][1]), side === 'r' ? 4 : 6, c.holy);
   const k = (side: 'l' | 'r') => act(lagU(sec, Math.min(dur, mt(side)), side === 'r' ? 4 : 6), actO(c.holy, {ant: 0.1, over: 0.06})) * (1 - back);
   const beat = o.beat ? Math.sin(sec * Math.PI * 2 * o.beat) * 6 * clamp(sec / f(16)) * (1 - back) : 0;
-  const bulge = 0.16;
+  const bulge = c.realArms ? 0.06 : 0.16;
+  if (c.realArms && to.l && to.r) to = {l: to.l, r: [to.r[0] - 8, to.r[1] + 12]};
   return {...from, pitch: lerp(from.pitch, o.pitch ?? from.pitch, ease.inOut(clamp(sec / f(10))) * (1 - back)),
     hands: {l: arcOut(h.l, tgt('l', to.l), k('l'), bulge, -1), r: [arcOut(h.r, tgt('r', to.r), k('r'), bulge, 1)[0], arcOut(h.r, tgt('r', to.r), k('r'), bulge, 1)[1] + beat] as P},
     handShape: {l: to.l && k('l') > 0.35 ? shape.l : from.handShape?.l, r: to.r && k('r') > 0.35 ? shape.r : from.handShape?.r},

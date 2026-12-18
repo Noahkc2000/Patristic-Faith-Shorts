@@ -19,6 +19,8 @@ import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {CharacterRig, CharacterRigProps} from './CharacterRig';
 import {contactShadowFor} from './CinematicLife';
 import {bodyAt, clothLag, Plan, BodyState, HIP, SIT_DROP, KNEEL_DROP, bowDrop, clamp, fromUpper, P, Ctx} from './MotionLibrary';
+import {CharacterStyleContext} from '../characters/Person';
+import {mannerismAt, MannerismPlan} from './motion/Mannerisms';
 
 const INK = '#1B1611';
 
@@ -41,6 +43,9 @@ export type BodyActorProps = Omit<CharacterRigProps, 'pose' | 'lift' | 'shadow' 
   debug?: boolean;
   /** QA sheets: walk on the spot (ignore the plan's travel) */
   inPlace?: boolean;
+  /** mastery 2026-12-17 (opt-in): idle mannerisms (src/engine/motion/Mannerisms.ts) — used only while the plan leaves the hands
+   *  at rest (no action is using them). Plan them with the SAME seed as this actor. */
+  mannerisms?: MannerismPlan;
 };
 
 /** The current body state (for scenes that want to attach things: a held torch's flame, the other person's reaction). */
@@ -48,7 +53,8 @@ export function useBodyState(plan: Plan, t: number, ctx: Ctx = {}) {
   return bodyAt(t, plan, ctx);
 }
 
-export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder, seat = true, fabric = 1, propAt, shadow = true, debug, inPlace, ...p}) => {
+export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder, seat = true, fabric = 1, propAt, shadow = true, debug, inPlace, mannerisms, ...p}) => {
+  const styleCtx = React.useContext(CharacterStyleContext);
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = p.t ?? frame / fps;
@@ -57,8 +63,14 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
   const X = p.x ?? 0, Y = p.y ?? 0;
   const turn0 = p.turn ?? 0;
   const frontK = view === 'front' ? 1 : view === 'side' ? 0 : clamp(1 - Math.abs(turn0) / 0.6);
-  const ctx: Ctx = {holy: !!p.holy, elder, seed: p.seed ?? 0, roundShoulders: !!p.roundShoulders, build: p.build ?? 1, frontK};
-  const st = bodyAt(t, plan, ctx);
+  const realArms = p.armsReal ?? styleCtx.arms === 'real';
+  const ctx: Ctx = {holy: !!p.holy, elder, seed: p.seed ?? 0, roundShoulders: !!p.roundShoulders, build: p.build ?? 1, frontK, ...(realArms ? {realArms: true} : {})};
+  const st0 = bodyAt(t, plan, ctx);
+  // idle mannerisms fill the hands only while the plan is not using them
+  const mf = mannerisms && !st0.hands && st0.legs === 'stand' && !st0.walk?.k ? mannerismAt(t, mannerisms) : null;
+  const st: BodyState = mf && mf.w > 0 ? {...st0, hands: mf.hands ?? st0.hands, handShape: mf.hands ? {...(st0.handShape ?? {}), ...(mf.handShape ?? {})} : st0.handShape,
+    palmOut: mf.hands ? mf.palmOut : st0.palmOut, pitch: st0.pitch + mf.pitch, tilt: st0.tilt + mf.tilt, lookX: st0.lookX + mf.lookX,
+    lookY: st0.lookY + mf.lookY, lean: st0.lean + mf.lean, dx: st0.dx + mf.dx} : st0;
   const flip = !!p.flip !== st.flip;
   const dir = flip ? -1 : 1;
   const dir0 = p.flip ? -1 : 1;                       // dx is measured along the ORIGINAL facing
@@ -93,6 +105,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
     aim: [(p.aim?.[0] ?? 0) + st.lookX, (p.aim?.[1] ?? 0) + st.lookY],
     eyesClosed: Math.min(1, (p.eyesClosed ?? 0) + st.eyesClosed), back: st.back || p.back,
     autoPose: st.hands ? false : p.autoPose,
+    ...(mf?.armsBehind ? {armsBehind: mf.armsBehind} : {}),
   } as CharacterRigProps;
   // the facial-acting head offset is added in screen terms (ActingPerson mirrors it)
   (common as {headAdd?: [number, number]}).headAdd = [st.headX * dir, st.headY];

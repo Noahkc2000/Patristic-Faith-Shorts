@@ -16,3 +16,8 @@ export {gesturePlan, gestureAt, auditGestures} from './Gesture';
 export {crowdAt, traitsFor, stagedCrowd} from './Crowd';
 export {planHandover, handoverAt, reachCheck, worldToRig, rigToWorld} from './Interaction';
 export {weightShift, counterLean, reachLean, rigCOM, balanceFix, supportOf} from './Balance';
+// mastery 2026-12-17 (workstream 2): mannerisms + measured turn/reach timing — docs/research/MASTERY_2026-12/02_ARMS_MANNERISMS_BODY.md
+export * as Mannerisms from './Mannerisms';
+export * as BodyTiming from './BodyTiming';
+export {mannerismPlan, mannerismAt, groupMannerisms, auditMannerisms, MANNERISMS, minJerk} from './Mannerisms';
+export {lookTurn, reachAt, reachDuration, SIT_STAND} from './BodyTiming';

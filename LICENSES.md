@@ -31,3 +31,12 @@ Derived from Poly Haven models (CC0 1.0, public domain; https://polyhaven.com/li
 small_wooden_table_01, wooden_stool_01, wicker_basket_01, ceramic_pot, antique_ceramic_vase_01, planter_pot_clay,
 wooden_bowl_01, rock_07, rock_09, stone_01, dead_tree_trunk. Decimated and AO/curvature-baked by tools/blender_bake.py;
 no textures are included. No attribution required; recorded here for provenance.
+
+## Motion capture used for MEASUREMENT only (mastery workstream 2, 2026-12-17)
+- CMU Graphics Lab Motion Capture Database (http://mocap.cs.cmu.edu) — "free to use for any purpose, including commercial
+  products"; the data may not be resold as a motion-capture dataset. Created with funding from NSF EIA-0196217. We only
+  MEASURE it (timings, speed curves, shoulder rise, turn order) with tools/mocap_curves.py; no mocap data is shipped in a
+  video. Raw ASF/AMC/C3D files live in git-ignored assets/mocap/cmu/ (subjects 13, 14, 15, 18, 19, 22, 26, 36, 40, 77, 80,
+  82, 139, 140, 141, 143). Numbers recorded in docs/research/MASTERY_2026-12/02_ARMS_MANNERISMS_BODY.md.
+- `c3d` Python package (https://github.com/EmbodiedCognition/py-c3d, MIT) — reads the C3D marker files; installed with pip,
+  not vendored.

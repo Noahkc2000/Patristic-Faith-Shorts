@@ -23,7 +23,14 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
  *  not the head), anatomical fingers with joint chains, the forearm roll (back / edge / palm), solved grips, staggered finger
  *  timing. `handSize` scales the LENGTH (1 = 72 units ≈ 0.95 × the forearm, ~3/4 of the old open hand), `handStock` the build (breadth +
  *  girth, default 1.3 = storybook-chunky; 1 = anatomical). Off = the original hands (pixel-identical). */
-export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handSize?: number; handStock?: number}>({});
+/** `arms: 'real'` (opt-in, mastery workstream 2, 2026-12-17; docs/research/MASTERY_2026-12/02_ARMS_MANNERISMS_BODY.md):
+ *  arms that move like real arms SEEN FROM THE FRONT — (1) the shoulder girdle: the shoulder joint and the robe's shoulder
+ *  line RISE as the upper arm lifts (scapulohumeral rhythm; measured on CMU mocap markers: ≈ 0.07 upper-arm lengths at 90°,
+ *  ≈ 0.12 on a forward reach) and come in a little when the hand crosses the body (protraction); (2) the elbow never locks
+ *  straight (≥ ~18° bend, as in every measured point/reach); (3) the resting hands hang at the SIDES of the thighs
+ *  (≈ shoulder x + 24, measured) instead of in front of them, and the two hands are never mirror twins (seeded per person:
+ *  one a little higher / more forward, each drifting on its own rhythm). Off = pixel-identical. */
+export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handSize?: number; handStock?: number; arms?: 'real'}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -126,6 +133,11 @@ export type PersonProps = {
   trueHand?: {l?: HandOpts & {kind?: TrueHandKind; size?: number}; r?: HandOpts & {kind?: TrueHandKind; size?: number}};
   /** opt-in (2026-12-14): rounder, sloped shoulders (deltoid curve) instead of the boxy robe corner. Subtle. */
   roundShoulders?: boolean;
+  /** opt-in (mastery 2026-12-17): turn on `arms: 'real'` for this person only (see CharacterStyleContext). */
+  armsReal?: boolean;
+  /** opt-in (mastery 2026-12-17): draw this arm BEHIND the body (hands clasped behind the back, a hand on the far hip in a
+   *  3/4 view, an arm round someone's back). Give the hand a target behind the hips, e.g. l [−46, −262] / r [46, −258]. */
+  armsBehind?: {l?: boolean; r?: boolean};
   viseme?: string; // Rhubarb mouth shape (A–H, X) — only for the character who is speaking
   faceParams?: FaceParams; // continuous face from src/engine/FacialActingController (overrides expression/expressions)
   faceExtras?: React.ReactNode; // drawn on the face in head coordinates (tears, sweat, flush, brow furrows) — from the controller
@@ -552,6 +564,31 @@ function handTargets(pose: Pose, t: number, seed: number, talking: boolean): {l:
   }
 }
 
+/** `arms: 'real'` resting hands — the offset added to the built-in idle targets (±92, −217 + the ±2 breathing drift):
+ *  hands at the SIDES of the thighs (shoulder x + 24, measured on CMU mocap), one hand (seeded) resting a little higher and
+ *  further in (its elbow bent more), each hand drifting on its own slow rhythm, so the two are never mirror twins. */
+export function realRestDelta(t: number, seed: number, build = 1, roundShoulders = false): {l: Pt; r: Pt} {
+  const shX0 = (roundShoulders ? 94 : 80) * build;
+  const fwdSide = rnd(seed * 13 + 1) < 0.5 ? -1 : 1;
+  const asym = 5 + 5 * rnd(seed * 7 + 3);
+  const out = {l: [0, 0] as Pt, r: [0, 0] as Pt};
+  for (const side of [-1, 1]) {
+    const fw = side === fwdSide ? 1 : 0;
+    const fr = side < 0 ? 0.11 + 0.05 * rnd(seed * 3 + 5) : 0.16 + 0.05 * rnd(seed * 5 + 9);
+    const drift = 2.6 * Math.sin(2 * Math.PI * fr * t + seed * 1.7 + side) + 1.2 * Math.sin(2 * Math.PI * fr * 2.3 * t + seed);
+    const tx = side * (shX0 + 24 - fw * asym * 0.7) + 0.6 * drift, ty = -218 - fw * asym + drift * 0.5;
+    (side < 0 ? out.l : out.r)[0] = tx - side * 92;
+    (side < 0 ? out.l : out.r)[1] = ty + 217;
+  }
+  return out;
+}
+/** the full `arms: 'real'` rest targets (built-in idle + realRestDelta) — what a free hand returns to */
+export function realRestHands(t: number, seed: number, build = 1, roundShoulders = false): {l: Pt; r: Pt} {
+  const s1 = Math.sin(t * 2.1 + seed), s2 = Math.sin(t * 1.3 + seed * 2);
+  const d = realRestDelta(t, seed, build, roundShoulders);
+  return {l: [-92 + d.l[0], -217 + 2 * s2 + d.l[1]], r: [92 + d.r[0], -217 + 2 * s1 + d.r[1]]};
+}
+
 // mouth openness from a gentle "speech" oscillation
 function speech(t: number, seed: number) {
   const a = 0.5 + 0.5 * Math.sin(t * 2 * Math.PI * 4.1 + seed);
@@ -602,6 +639,8 @@ export const Person: React.FC<PersonProps> = ({
   palmOut,
   trueHand,
   roundShoulders,
+  armsReal: armsRealProp,
+  armsBehind,
   viseme,
   pitch = 0,
   faceParams,
@@ -696,6 +735,17 @@ export const Person: React.FC<PersonProps> = ({
         ws.forEach((w, k) => { const h = handTargets(poseKeys[k][1], t, seed, talking); l[0] += h.l[0] * w; l[1] += h.l[1] * w; r[0] += h.r[0] * w; r[1] += h.r[1] * w; });
         return {l, r}; })()
     : {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt});
+  // REAL ARMS (opt-in `arms: 'real'`): resting hands hang at the SIDES of the thighs (measured: hand ≈ shoulder x + 24) and the
+  // two hands are never mirror twins — one hand a little higher / more forward (seeded), each drifting on its own slow rhythm
+  const armsReal = (armsRealProp ?? styleCtx.arms === 'real') && !(hang > 0);
+  if (armsReal && !handsProp) {
+    const wIdle = Math.max(0, Math.min(1, (ps.cur === 'idle' ? ps.p : 0) + (ps.prev === 'idle' ? 1 - ps.p : 0)));
+    if (wIdle > 0) {
+      const d = realRestDelta(t, seed, build, !!roundShoulders);
+      hands0.l[0] += d.l[0] * wIdle; hands0.l[1] += d.l[1] * wIdle;
+      hands0.r[0] += d.r[0] * wIdle; hands0.r[1] += d.r[1] * wIdle;
+    }
+  }
   // walking arm swing (only on free resting arms): forward/back along the walk, opposite the same-side leg
   const swingK = feetOn && !handsProp && pose === 'idle' ? 1 : 0;
   const aL = feetOv ? feetOv.armL ?? 0 : stride.armL, aR = feetOv ? feetOv.armR ?? 0 : stride.armR;
@@ -719,6 +769,14 @@ export const Person: React.FC<PersonProps> = ({
     const Ex = handsProp && elbowsProp ? (side < 0 ? elbowsProp.l : elbowsProp.r) : undefined;
     if (Ex) return {E: [Ex[0], Ex[1]] as Pt, H: [T[0], T[1]] as Pt};
     const A = ikLimited(S, T, side, big);
+    if (handsProp && (side < 0 ? armsBehind?.l : armsBehind?.r)) {
+      // an arm going BEHIND the back: seen from the front the elbow stays just outside the torso at the side (the upper arm
+      // angles back, foreshortened), the forearm runs in behind the hips — blend in as the hand moves inside the body line
+      const edge0 = (roundShoulders ? 100 : 90) * build;
+      const wB = Math.max(0, Math.min(1, (edge0 + 30 - side * T[0]) / 60));
+      const EB: Pt = [side * (edge0 + 30 * build), S[1] + 94];
+      return {E: [A.E[0] + (EB[0] - A.E[0]) * wB, A.E[1] + (EB[1] - A.E[1]) * wB], H: [T[0], T[1]]};
+    }
     if (!elbowsAtSides || !handsProp) return A;
     const edge = (roundShoulders ? 100 : 90) * build;          // torso edge at elbow height
     const ex = side * A.E[0];
@@ -735,18 +793,47 @@ export const Person: React.FC<PersonProps> = ({
     const H: Pt = fl > L2 ? [E[0] + (fx / fl) * L2, E[1] + (fy / fl) * L2] : [T[0], T[1]];
     return {E, H};
   };
-  const armL = sideArm(SL, hands.l, -1);
-  const armR = sideArm(SR, hands.r, 1);
+  // REAL ARMS (opt-in): the shoulder girdle follows the arm. Solve once, read how high the upper arm is lifted (0° hanging,
+  // 90° level with the shoulder), raise the shoulder joint by the measured scapulohumeral rise (≈ 0.087 upper-arm lengths at
+  // 90° = 8.5 units, a little more above 110°), bring it in when the hand crosses the body (protraction), keep the elbow from
+  // locking straight (≥ ~18° bend), then solve again from the moved shoulder.
+  const realArm = (S: Pt, T: Pt, side: number): {A: {E: Pt; H: Pt}; S: Pt; rise: number} => {
+    const A0 = sideArm(S, T, side);
+    const ux = A0.E[0] - S[0], uy = A0.E[1] - S[1];
+    const elev = (Math.acos(Math.max(-1, Math.min(1, uy / (Math.hypot(ux, uy) || 1)))) * 180) / Math.PI;
+    const e1 = Math.max(0, Math.min(1, (elev - 15) / 75));
+    const rise = 8.5 * e1 * e1 * (3 - 2 * e1) + 9 * Math.max(0, Math.min(1, (elev - 90) / 70));
+    const cross = Math.max(0, Math.min(1, (side * S[0] * 0.6 - side * T[0]) / 120));
+    const S2: Pt = [S[0] - side * 6 * cross, S[1] - rise - 3 * cross];
+    const dx = T[0] - S2[0], dy = T[1] - S2[1], d = Math.hypot(dx, dy), maxD = 186;
+    const T2: Pt = d > maxD ? [S2[0] + (dx / d) * maxD, S2[1] + (dy / d) * maxD] : T;
+    return {A: sideArm(S2, T2, side), S: S2, rise: rise + 3 * cross};
+  };
+  const realL = armsReal ? realArm(SL, hands.l, -1) : null;
+  const realR = armsReal ? realArm(SR, hands.r, 1) : null;
+  const armL = realL ? realL.A : sideArm(SL, hands.l, -1);
+  const armR = realR ? realR.A : sideArm(SR, hands.r, 1);
+  if (realL) { SL[0] = realL.S[0]; SL[1] = realL.S[1]; }
+  if (realR) { SR[0] = realR.S[0]; SR[1] = realR.S[1]; }
+  const riseL = realL ? realL.rise + 16 * shrug : 0, riseR = realR ? realR.rise + 16 * shrug : 0;
 
   const robeW = (yy: number) => 84 + (135 - 84) * ((yy + 430) / 430);
   // roundShoulders (opt-in 2026-12-14): the neckline slopes down along the trapezius, then the shoulder rounds over the deltoid
   // (a cubic curve) before the side drops — instead of the old near-square corner.
-  const SHL = roundShoulders
-    ? `M -78 -436 C -92 -433 -108 -428 -117 -414 C -125 -401 -125 -360 -122 -300`
-    : `M -84 -432 Q -112 -425 -122 -300`;
-  const SHR = roundShoulders
-    ? `L 122 -300 C 125 -360 125 -401 117 -414 C 108 -428 92 -433 78 -436 Z`
-    : `L 122 -300 Q 112 -425 84 -432 Z`;
+  const SHL = armsReal
+    ? (roundShoulders
+      ? `M -78 ${-436 - riseL * 0.2} C -92 ${-433 - riseL * 0.45} -108 ${-428 - riseL * 0.8} -117 ${-414 - riseL} C -125 ${-401 - riseL * 0.85} -125 ${-360 - riseL * 0.25} -122 -300`
+      : `M -84 ${-432 - riseL * 0.35} Q -112 ${-425 - riseL} -122 -300`)
+    : roundShoulders
+      ? `M -78 -436 C -92 -433 -108 -428 -117 -414 C -125 -401 -125 -360 -122 -300`
+      : `M -84 -432 Q -112 -425 -122 -300`;
+  const SHR = armsReal
+    ? (roundShoulders
+      ? `L 122 -300 C 125 ${-360 - riseR * 0.25} 125 ${-401 - riseR * 0.85} 117 ${-414 - riseR} C 108 ${-428 - riseR * 0.8} 92 ${-433 - riseR * 0.45} 78 ${-436 - riseR * 0.2} Z`
+      : `L 122 -300 Q 112 ${-425 - riseR} 84 ${-432 - riseR * 0.35} Z`)
+    : roundShoulders
+      ? `L 122 -300 C 125 -360 125 -401 117 -414 C 108 -428 92 -433 78 -436 Z`
+      : `L 122 -300 Q 112 -425 84 -432 Z`;
   // robeStride (opt-in walk upgrade P4): the hem corners follow the feet so a real-length step fits under the robe.
   // Body space: the body is drawn scaled by `build` and skewed by hemSway about y = −430 (the hem at y ≈ 0 shifts by tan·430).
   const strideHem = (() => {
@@ -2083,7 +2170,7 @@ export const Person: React.FC<PersonProps> = ({
       </g> : null,
     };
   };
-  const arm = (A: {E: Pt; H: Pt}, S: Pt, side: number) => {
+  const arm = (A: {E: Pt; H: Pt}, S: Pt, side: number, part?: 'upper') => {
     const sleeve = look.sleeves ?? 'normal';
     const col = sleeve === 'bare' ? look.skin : sleeveCol;
     const [ex, ey] = A.E;
@@ -2103,12 +2190,38 @@ export const Person: React.FC<PersonProps> = ({
     };
     const upper = seg(S, A.E, ws, we);
     const fore = seg(A.E, W, we, ww);
+    // the round deltoid cap: `arms: 'real'` slides it up the arm as the arm rises (no skin ball left in the armpit)
+    const capC: Pt = (() => {
+      if (!armsReal) return [S[0] - side * 2, S[1] + 4];
+      const vx = ex - S[0], vy = ey - S[1], vl = Math.hypot(vx, vy) || 1;
+      const elevA = (Math.acos(Math.max(-1, Math.min(1, vy / vl))) * 180) / Math.PI;
+      const e = Math.max(0, Math.min(1, (elevA - 35) / 55));
+      return [S[0] - side * 2 * (1 - e) + (vx / vl) * ws * 0.6 * e, S[1] + 4 * (1 - e) + (vy / vl) * ws * 0.6 * e];
+    })();
     const nx = -uy, ny = ux;
     const cuffW = sleeve === 'wide' ? ww * 1.75 : ww * 1.18;
     const cuffBack: Pt = [W[0] - ux * (sleeve === 'wide' ? 46 : 16), W[1] - uy * (sleeve === 'wide' ? 46 : 16)];
     const cuff = `M ${cuffBack[0] + nx * ww} ${cuffBack[1] + ny * ww} L ${W[0] + nx * cuffW} ${W[1] + ny * cuffW} Q ${W[0] + ux * 6} ${W[1] + uy * 6} ${W[0] - nx * cuffW} ${W[1] - ny * cuffW} L ${cuffBack[0] - nx * ww} ${cuffBack[1] - ny * ww} Z`;
     const hand = shrug > 0.5 ? handLayers(A.H, side > 0 ? -12 : 192, -side) : handLayers(A.H, ang, side);
     const held = side < 0 ? hold?.l : hold?.r;
+    if (part === 'upper') {
+      // armsBehind: the UPPER arm stays in front at the side of the body (that is what you see from the front); the forearm
+      // and hand were drawn behind the body, so the elbow reads as bending back round the hip
+      return (
+        <g key={`u${side}`}>
+          <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
+          <circle cx={ex} cy={ey} r={we + OUT} fill={INK} />
+          {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1 + OUT} fill={INK} />}
+          <path d={upper} fill={col} />
+          {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1} fill={col} />}
+          <circle cx={ex} cy={ey} r={we} fill={col} />
+          {sleeve === 'bare' && (look.armor === 'mail' || look.armor === 'scale' || look.short) && (() => {
+            const P: Pt = [S[0] + (ex - S[0]) * 0.42, S[1] + (ey - S[1]) * 0.42];
+            return <path d={seg(S, P, ws + 9, we + 9)} fill={look.armor === 'mail' ? MAIL : look.armor === 'scale' ? BRONZE : look.robe} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
+          })()}
+        </g>
+      );
+    }
     return (
       <g key={side}>
         {/* the hand sits behind the sleeve cuff */}
@@ -2116,10 +2229,10 @@ export const Person: React.FC<PersonProps> = ({
         <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <path d={fore} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <circle cx={ex} cy={ey} r={we + OUT} fill={INK} />
-        {roundShoulders && <circle cx={S[0] - side * 2} cy={S[1] + 4} r={ws + 1 + OUT} fill={INK} />}
+        {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1 + OUT} fill={INK} />}
         <path d={upper} fill={col} />
         <path d={fore} fill={col} />
-        {roundShoulders && <circle cx={S[0] - side * 2} cy={S[1] + 4} r={ws + 1} fill={col} />}
+        {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1} fill={col} />}
         <circle cx={ex} cy={ey} r={we} fill={col} />
         {sleeve !== 'bare' && <path d={cuff} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
         {sleeve === 'bare' && (look.armor === 'mail' || look.armor === 'scale' || look.short) && (() => {
@@ -2195,7 +2308,7 @@ export const Person: React.FC<PersonProps> = ({
   if (layer === 'arms') {
     return (
       <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
-        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`}>{arm(armL, SL, -1)}{arm(armR, SR, 1)}{nazLocks()}</g>
+        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{nazLocks()}</g>
       </g>
     );
   }
@@ -2212,7 +2325,11 @@ export const Person: React.FC<PersonProps> = ({
           {!back && veilBack()}
         </g>
         {hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : strideHem || (robeStride && feetOv) ? <g transform={`rotate(${-sway}) translate(0 ${-bob})`}>{feet()}</g> : feet()}
+        {armsBehind?.l && arm(armL, SL, -1)}
+        {armsBehind?.r && arm(armR, SR, 1)}
         <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build} ${breathScale})`}>{body()}</g>
+        {armsBehind?.l && arm(armL, SL, -1, 'upper')}
+        {armsBehind?.r && arm(armR, SR, 1, 'upper')}
         {back && !(look.head === 'headcloth' || look.head === 'mantle') && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{veilBack()}</g>}
         {neckLen > 0 && !look.kilt && (
           <g>
@@ -2378,8 +2495,9 @@ export const Person: React.FC<PersonProps> = ({
           if (layer === 'body') return null;
           const hasBeard = !back && !!look.beard && look.beard !== 'none' && beardOverArms !== false;
           const inFront = (A: {H: Pt}) => beardOverArms !== true && A.H[1] < -290 && Math.abs(A.H[0]) < 200;
-          const under = hasBeard ? [[armL, SL, -1], [armR, SR, 1]].filter(([A]) => !inFront(A as {H: Pt})) : [];
-          const over = hasBeard ? [[armL, SL, -1], [armR, SR, 1]].filter(([A]) => inFront(A as {H: Pt})) : [[armL, SL, -1], [armR, SR, 1]];
+          const front = armsBehind ? [[armL, SL, -1], [armR, SR, 1]].filter(([, , sd]) => !(sd === -1 ? armsBehind.l : armsBehind.r)) : [[armL, SL, -1], [armR, SR, 1]];
+          const under = hasBeard ? front.filter(([A]) => !inFront(A as {H: Pt})) : [];
+          const over = hasBeard ? front.filter(([A]) => inFront(A as {H: Pt})) : front;
           const draw = (list: unknown[][]) => list.map(([A, S, sd]) => arm(A as {E: Pt; H: Pt}, S as Pt, sd as number));
           return (
             <>

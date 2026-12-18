@@ -90,3 +90,11 @@ Arms in a flat front view and faces with beards have their own rules: `.claude/s
 
 ## 2026-12-18 PRO UPGRADE — the code behind these rules
 `docs/research/2026-12-18_UPGRADE/00_MASTER_GUIDE.md` (also `/pro-animation`). The staggered joint chain and anticipation/overshoot/settle are in `poseAt` (`src/engine/motion/PoseGraph.ts`). Pelvis-first shifts: `weightShift` / `preStepShifts` (`Balance.ts`). Speech gestures with McNeill phases (prep → stroke ON the stressed word → hold ≥ 0.5 s → retract): `gesturePlan` + `gestureAt`, checked by `auditGestures` (`Gesture.ts`). FACS timing, blinks and saccades: `makeFaceLife` (`src/engine/face/`). Pops between poses: `life.poseBlend:'inertial'`.
+
+## 2026-12-17 MASTERY 2 — arms, mannerisms, measured timing
+Load `.claude/skills/body-language/` with this skill. It MEASURED these rules on CMU motion capture and added the code:
+shoulders that rise with the arm and resting hands at the sides that are never mirror twins (`arms: 'real'`), arms behind
+the back (`armsBehind`), self-adaptor mannerisms on every listener and crowd member (`mannerismPlan` / `mannerismAt`,
+nobody in sync), one-hump gesture strokes (`gesturePlan(…, {fluid: true, asym: true, partial: true})`), look turns with the
+chest at ~52 % and the hips at ~42 % of the head, and minimum-jerk reaches of 0.5–0.9 s (`lookTurn`, `reachAt`).
+Numbers and sources: docs/research/MASTERY_2026-12/02_ARMS_MANNERISMS_BODY.md.

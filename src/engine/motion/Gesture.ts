@@ -64,10 +64,32 @@ export type GestureOpts = {
   retract?: number;   // retraction (s), default 0.5
   chain?: number;     // gap (s) under which strokes chain without rest, default 1.2
   rest?: Partial<Record<Side, Vec2>>;
+  /* ---- mastery 2026-12-17 (workstream 2), all opt-in; leave them out and nothing changes ---- */
+  /** GESTURE SPACE by status / feeling (McNeill's gesture space; Quintilian 11.3: hands between the eyes and the chest):
+   *  'closed' = shy, grieving, humble (smaller, lower, close to the body) · 'neutral' · 'open' = confident, teaching a crowd
+   *  (bigger, a little higher). The apex never goes above eye level (y −560) except the `raise` gesture. */
+  space?: 'closed' | 'neutral' | 'open';
+  /** PARTIAL RETRACTION (Kendon 1980): when the next stroke is within `partial` seconds (true = 2.8 s) but too far to chain,
+   *  the hands only go part-way home (a "half rest" at the waist) instead of all the way down — what real speakers do. */
+  partial?: boolean | number;
+  /** ASYMMETRY for two-handed gestures: the non-dominant hand is smaller (0.78×), a little lower and 2 frames late — real
+   *  hands are never mirror twins (measured on CMU 19_08: left/right height correlation 0.19–0.83). */
+  asym?: boolean;
+  dominant?: Side;
+  /** FOREARM ROLL: report a roll (deg, for `trueHand`) per hand that follows the gesture — palm-up offers supinate (≈150°),
+   *  a beat shows the hand's edge (≈60°), a point shows the back/thumb (≈40°). */
+  roll?: boolean;
+  /** FLUID preparation → stroke: one continuous movement that speeds up into the stroke and cushions into the apex,
+   *  instead of two eased moves with a near-stop between them. Measured: in CMU 19_08 the hand's speed from rest to the
+   *  apex is ONE hump peaking at 0.56 of the movement; the default rig curve has two humps (see the doc's plot). */
+  fluid?: boolean;
 };
 
-type HandKey = {t: number; p: Vec2; ease: 'prep' | 'stroke' | 'hold' | 'retract'; shape: HandKind; palmOut: boolean; over: number};
-export type GesturePlan = {keys: Record<Side, HandKey[]>; cues: (GestureCue & {apex: number; end: number})[]; holy: boolean};
+type HandKey = {t: number; p: Vec2; ease: 'prep' | 'stroke' | 'hold' | 'retract' | 'prepF' | 'strokeF'; shape: HandKind; palmOut: boolean; over: number; roll?: number};
+export type GesturePlan = {keys: Record<Side, HandKey[]>; cues: (GestureCue & {apex: number; end: number})[]; holy: boolean; roll?: boolean};
+/** forearm roll per hand shape (deg, trueHand: 0 back of hand · 90 thumb edge · 180 palm to camera) */
+const ROLL: Partial<Record<HandKind, number>> = {palmUp: 150, open: 60, point: 40, fist: 30, cup: 130};
+const SPACE = {closed: {k: 0.72, dy: 14}, neutral: {k: 1, dy: 0}, open: {k: 1.18, dy: -10}};
 
 const mirror = (p: Vec2, s: Side): Vec2 => (s === 'l' ? [-p[0], p[1]] : [p[0], p[1]]);
 const scaleFromRest = (p: Vec2, rest: Vec2, k: number): Vec2 => [rest[0] + (p[0] - rest[0]) * k, rest[1] + (p[1] - rest[1]) * k];
@@ -82,6 +104,9 @@ export function gesturePlan(cues: GestureCue[], o: GestureOpts = {}): GesturePla
     r: [{t: -1e9, p: rest.r, ease: 'hold', shape: 'relaxed', palmOut: false, over: 0}]};
   const sorted = [...cues].filter((c) => !(holy && NOT_HOLY.includes(c.kind))).sort((a, b) => a.at - b.at);
   const out: GesturePlan['cues'] = [];
+  const sp = o.space ? SPACE[o.space] : null;
+  const partialWin = o.partial === true ? 2.8 : typeof o.partial === 'number' ? o.partial : 0;
+  const dom: Side = o.dominant ?? 'r';
   sorted.forEach((c, i) => {
     const g = GESTURES[c.kind];
     const sides: Side[] = c.side === 'both' || (!c.side && BOTH.includes(c.kind)) ? ['l', 'r'] : [c.side === 'l' ? 'l' : 'r'];
@@ -93,22 +118,38 @@ export function gesturePlan(cues: GestureCue[], o: GestureOpts = {}): GesturePla
     // a chained hold is cut short so the next preparation gets ≥ 0.1 s and the next stroke its full time
     const holdEnd = chained ? Math.max(apex + 0.12, Math.min(apex + hold, nextApex - stroke - Math.max(0.1, prep * 0.6))) : apex + hold;
     const end = chained ? holdEnd : apex + hold + retract;
+    // partial retraction: the next stroke is near but not chainable → go only part-way home
+    const partial = !chained && partialWin > 0 && !!next && nextApex - (apex + hold) < partialWin;
     for (const s of sides) {
       const r = rest[s];
-      const apexP = c.target && s === (c.side === 'l' ? 'l' : 'r') ? c.target : scaleFromRest(mirror(g.apex, s), r, size);
-      const preP = scaleFromRest(mirror(g.pre, s), r, size);
+      const nd = !!o.asym && sides.length === 2 && s !== dom;      // the non-dominant hand of a two-handed gesture
+      const sz = size * (sp ? sp.k : 1) * (nd ? 0.78 : 1);
+      const dy = (sp ? sp.dy : 0) + (nd ? 8 : 0);
+      const capY = (p: Vec2): Vec2 => (sp || o.asym) && c.kind !== 'raise' ? [p[0], Math.max(-560, p[1])] : p;
+      let apexP = c.target && s === (c.side === 'l' ? 'l' : 'r') ? c.target : scaleFromRest(mirror(g.apex, s), r, sz);
+      let preP = scaleFromRest(mirror(g.pre, s), r, sz);
+      if (!(c.target && s === (c.side === 'l' ? 'l' : 'r'))) apexP = capY([apexP[0], apexP[1] + dy]);
+      preP = capY([preP[0], preP[1] + dy]);
+      const apexS = apex + (nd ? 0.07 : 0);
+      const rollV = o.roll ? ROLL[holy && g.hand === 'fist' ? 'open' : g.hand] : undefined;
       const shape: HandKind = holy && g.hand === 'fist' ? 'open' : g.hand;
       const list = keys[s];
       const last = list[list.length - 1];
-      const tPre = Math.max(last.t + 0.1, apex - stroke);        // the stroke keeps its time; the prep may be squeezed
+      const tPre = Math.max(last.t + 0.1, apexS - stroke);        // the stroke keeps its time; the prep may be squeezed
       const tPrep0 = Math.max(last.t, tPre - prep);
-      list.push({t: tPrep0, p: last.p, ease: 'hold', shape: last.shape, palmOut: last.palmOut, over: 0});
-      list.push({t: tPre, p: preP, ease: 'prep', shape, palmOut: !!g.palmOut, over: 0});
-      list.push({t: apex, p: apexP, ease: 'stroke', shape, palmOut: !!g.palmOut, over: holy ? 0 : c.kind === 'beat' || c.kind === 'cut' ? 0.1 : 0.06});
+      const R0 = o.roll ? {roll: last.roll} : {};
+      const R1 = o.roll ? {roll: rollV} : {};
+      list.push({t: tPrep0, p: last.p, ease: 'hold', shape: last.shape, palmOut: last.palmOut, over: 0, ...R0});
+      list.push({t: tPre, p: preP, ease: o.fluid ? 'prepF' : 'prep', shape, palmOut: !!g.palmOut, over: 0, ...R1});
+      list.push({t: apexS, p: apexP, ease: o.fluid ? 'strokeF' : 'stroke', shape, palmOut: !!g.palmOut, over: holy ? 0 : c.kind === 'beat' || c.kind === 'cut' ? 0.1 : o.fluid ? 0.04 : 0.06, ...R1});
       // post-stroke hold drifts 4 % back toward the wind-up so the hand is never frozen
       const drift: Vec2 = [apexP[0] + (preP[0] - apexP[0]) * 0.04, apexP[1] + (preP[1] - apexP[1]) * 0.04];
-      list.push({t: holdEnd, p: drift, ease: 'hold', shape, palmOut: !!g.palmOut, over: 0});
-      if (!chained) list.push({t: holdEnd + retract, p: r, ease: 'retract', shape: 'relaxed', palmOut: false, over: 0});
+      list.push({t: holdEnd + (nd ? 0.07 : 0), p: drift, ease: 'hold', shape, palmOut: !!g.palmOut, over: 0, ...R1});
+      if (partial) {
+        // half-way home: 45 % of the way from the held hand to rest, the hand relaxing, then it waits there
+        const half: Vec2 = [drift[0] + (r[0] - drift[0]) * 0.55, drift[1] + (r[1] - drift[1]) * 0.55];
+        list.push({t: holdEnd + (nd ? 0.07 : 0) + retract * 0.8, p: half, ease: 'retract', shape: 'relaxed', palmOut: false, over: 0, ...(o.roll ? {roll: undefined} : {})});
+      } else if (!chained) list.push({t: holdEnd + (nd ? 0.07 : 0) + retract, p: r, ease: 'retract', shape: 'relaxed', palmOut: false, over: 0});
     }
     // a hand not used by this cue relaxes if it was busy
     for (const s of ['l', 'r'] as Side[]) {
@@ -118,20 +159,23 @@ export function gesturePlan(cues: GestureCue[], o: GestureOpts = {}): GesturePla
     }
     out.push({...c, apex, end});
   });
-  return {keys, cues: out, holy};
+  return {keys, cues: out, holy, ...(o.roll ? {roll: true} : {})};
 }
 
 // stroke: arrives AT SPEED (slowOut) when it overshoots, so the overshoot carries the motion on; cushioned (slowInOut) when not
 const EASE = {prep: spacingEase('slowInOut'), strokeHit: spacingEase('slowOut'), stroke: spacingEase('slowInOut'),
-  hold: spacingEase('slowInOut'), retract: spacingEase('slowIn')};
+  hold: spacingEase('slowInOut'), retract: spacingEase('slowIn'),
+  // fluid (opt-in): the preparation leaves rest slowly and hands its speed on to the stroke, which cushions into the apex
+  prepF: spacingEase('slowOut'), strokeF: spacingEase('slowIn')};
 
-function handAt(list: HandKey[], t: number): {p: Vec2; shape: HandKind; palmOut: boolean} {
+function handAt(list: HandKey[], t: number): {p: Vec2; shape: HandKind; palmOut: boolean; roll?: number} {
   let i = list.length - 1;
   while (i > 0 && list[i].t > t) i--;
   const a = list[i], b = list[i + 1];
-  if (!b) return {p: a.p, shape: a.shape, palmOut: a.palmOut};
+  if (!b) return {p: a.p, shape: a.shape, palmOut: a.palmOut, roll: a.roll};
   const d = Math.max(1e-6, b.t - a.t), u = Math.min(1, Math.max(0, (t - a.t) / d));
   const e = (b.ease === 'stroke' && b.over > 0 ? EASE.strokeHit : EASE[b.ease])(u);
+  // fluid: no outward bow at the prep→stroke junction direction change (one smooth arc, not two bulges)
   const dx = b.p[0] - a.p[0], dy = b.p[1] - a.p[1], len = Math.hypot(dx, dy);
   // ARC: bow the path outward (away from the body centre) by 12 % of the distance — hands never travel in straight lines
   const side = Math.sign((a.p[0] + b.p[0]) / 2) || 1;
@@ -147,7 +191,9 @@ function handAt(list: HandKey[], t: number): {p: Vec2; shape: HandKind; palmOut:
   }
   // the shape changes half-way through the preparation (hands open on the way, not on arrival)
   const shapeSrc = u > 0.5 ? b : a;
-  return {p: [x, y], shape: shapeSrc.shape, palmOut: shapeSrc.palmOut};
+  // forearm roll turns smoothly with the move when both ends have one (otherwise it follows the shape change)
+  const roll = a.roll !== undefined && b.roll !== undefined ? a.roll + (b.roll - a.roll) * e : shapeSrc.roll;
+  return {p: [x, y], shape: shapeSrc.shape, palmOut: shapeSrc.palmOut, roll};
 }
 
 export type GestureFrame = {
@@ -157,6 +203,8 @@ export type GestureFrame = {
   lean: number;               // body lean (deg), forward + on emphatic strokes
   headOffset: Vec2;           // small nod down on the stroke (rig units)
   active: GestureKind | null; // which gesture is in its stroke/hold
+  /** only with `roll: true` in the opts: forearm roll (deg) for trueHand per hand (undefined = the hand's own default) */
+  roll?: {l?: number; r?: number};
 };
 
 /** Everything a <Person>/<CharacterRig> needs at time t. Spread: hands, handShape, palmOut, headOffset; add lean to `lean`. */
@@ -173,7 +221,7 @@ export function gestureAt(plan: GesturePlan, t: number): GestureFrame {
     if (t >= c.apex - 0.2 && t <= c.end) active = c.kind;
   }
   return {hands: {l: L.p, r: Rr.p}, handShape: {l: L.shape, r: Rr.shape}, palmOut: {l: L.palmOut, r: Rr.palmOut},
-    lean, headOffset: [0, nodY], active};
+    lean, headOffset: [0, nodY], active, ...(plan.roll ? {roll: {l: L.roll, r: Rr.roll}} : {})};
 }
 
 /** Helper: build cues from word timings. `marks` = [wordIndex, kind, side?] — pick 1 gesture every 1.5–3 s for a speaker. */
