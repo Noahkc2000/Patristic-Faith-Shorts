@@ -104,3 +104,28 @@ qa_all also flagged these:
 - **Master.** `tools/sound_mix_master.py` brings the voice to −16 LUFS with one static gain (no time-stretch). Then a −1.6 dB limiter and a 0.25 s end fade.
   - Result: −14.0 LUFS, TP −1.4 dBTP.
 - **Rebuild everything.** `bash out/goliath/v3/sound_all.sh`. Before that, run `npx tsx out/goliath/v3/sound_plan.tsx` and `tools/sound_premix.py … --voice public/goliath/voice.mp3`.
+
+## Owner review round (2026-12-18) — "v3.1"
+Owner: fix the right side of the 0:12 hill; check every hand and arm; make the brook stone-choosing shot much better (stones INSIDE
+the hand, slightly showing, each moved into a bag that faces him, a richer stream and bank); three new thumbnails.
+1. **0:12 hill** (ElahSet3D): the terrain grid ended at Z = −12, so the hill stopped in a straight cut. The grid now runs from
+   Z = −150 and the hills taper into a natural shoulder behind Z = 0 (`shoulder` in `elahH`).
+2. **B10 brook, rebuilt** (`BrookV3.tsx`, `B10V3`, cut at 22.45 s): POV over a clear stream — refraction, caustics, flow streaks,
+   glints, ripples, drips, irregular wet boulders with riffles, a gravel bar, a far bank with grass, flowers, roots and reeds. The
+   right hand (TrueHand) reaches with the fingers pointing into the water (foreshortened), only the fingers go under, closes on a
+   stone and carries it with the thumb edge toward us, so the stone sits INSIDE the hand and shows between the thumb and index
+   finger (QA sheet `BrookHandTest`: roll 90–105). The left hand holds the bag lip open toward him; each stone drops in on a
+   gravity arc and the bag jiggles. Forearms are short and foreshortened, running off the bottom edge (POV rule). Count 1→5 lands
+   on each drop. Sound: stone-into-bag at the drops, a small splash at each dip, the brook bed J-cut from 22.12 s.
+3. **Hands and arms**: B7 the food now hangs in a tied linen bundle carried by the knot (no hand lying on the loaves); B8 Saul
+   lets go and his arms are down before the cut; B12 Goliath's "dog" line uses contempt instead of disgust (the heavy nose and
+   forehead creases are gone); B13 the sling is two thin cords from the fist to a small pouch (no longer a Y-shaped slingshot);
+   B19 the sling hangs from his fist at his side (no raised fist without a forearm).
+4. **Checks**: audio QA PASS (−14.0 LUFS, TP −1.4); qa_all FINAL: the only FAIL is M1 "camera pop" at 42.3 s, a false alarm —
+   frame-to-frame change there is the same as in the previous render (it is the giant's fall itself). Other warnings are the same
+   known ones as v3.
+5. **Thumbnails v4** (`GoliathThumbV3` v e/f/g; out/goliath/goliath_thumb_v4_*.png + feed-size sheet):
+   A "ONE / SPOT" — the stone a hand's width from his forehead, his eyes wide and mouth a small "o";
+   B "NO / ARMOR" — from behind the boy with the sling, true sizes (50 mm from 6 m back), the bronze giant towering;
+   C "JUST A / ROCK?" — David's hand lifting a smooth stone from the brook while the giant's shadow falls across the water
+   (a thumbnail-only scene).

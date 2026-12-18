@@ -72,7 +72,7 @@ export const GOL_LIFE = makeFaceLife({
   breath: {seed: 'goliath3', modes: [[-1, 'calm']], until: UNTIL},
   mouth: {cues: CUES, speaking: [[T.dog - 0.05, T.sticks + 0.4]], mode: 'continuous', amount: 1.05},
   au: {seed: 'goliath3', until: UNTIL, cues: [[-1, 'contempt', 0.65], [1.0, 'coldAnger', 0.5], [T.helmet, 'contempt', 0.55], [T.scoffed - 0.15, 'contempt', 0.9],
-    [T.dog, 'disgust', 0.55], [T.sticks - 0.1, 'contempt', 1.0], [T.all, 'coldAnger', 0.45], [T.sank - 0.2, 'contempt', 0.5]],
+    [T.dog, 'contempt', 0.85], [T.sticks - 0.1, 'contempt', 1.0], [T.all, 'coldAnger', 0.45], [T.sank - 0.2, 'contempt', 0.5]],
     emphasis: {words: GOL_WORDS, stress: ['dog,', 'sticks?"']}},
 });
 export const DAV_LIFE = makeFaceLife({

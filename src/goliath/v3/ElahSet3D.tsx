@@ -33,9 +33,11 @@ export const BROOK_W = 1.3;
 export const CAMP_Y = 4.2;
 export function elahH(X: number, Z: number): number {
   const d = Math.abs(X), side = X < 0 ? 0.92 : 1.08;
-  let h = CAMP_Y * sstep(13, 23.5, d) + 30 * side * Math.pow(sstep(37, 115, d), 1.15);
+  // the hills fall away in a long natural shoulder toward the valley mouth (Z < 0) instead of ending in a cut (owner 2026-12-18)
+  const shoulder = 0.28 + 0.72 * sstep(-75, 4, Z);
+  let h = CAMP_Y * sstep(13, 23.5, d) + 30 * side * shoulder * Math.pow(sstep(37, 115, d), 1.15);
   // broad undulation on the hills, a whisper on the floor and the shelves
-  h += (fbm2(X * 0.025, Z * 0.025, 5) - 0.5) * 9 * sstep(36, 80, d);
+  h += (fbm2(X * 0.025, Z * 0.025, 5) - 0.5) * 9 * shoulder * sstep(36, 80, d);
   h += (fbm2(X * 0.09, Z * 0.09, 7) - 0.5) * (0.25 + 0.9 * sstep(14, 40, d));
   // the wadi: a narrow channel with soft banks
   const bd = (X - brookX(Z)) / BROOK_W;
@@ -83,7 +85,7 @@ const groundColor = (X: number, Z: number, h: number): THREE.Color => {
 
 const Terrain: React.FC = () => {
   const geo = useMemo(() => {
-    const xs = axis(-170, 170, -40, 40, 0.42, 4.5), zs = axis(-12, 300, -12, 70, 0.42, 5);
+    const xs = axis(-170, 170, -40, 40, 0.42, 4.5), zs = axis(-150, 300, -12, 70, 0.42, 5);   // starts well behind Z=0 so no hill ends in a cut-off edge (owner 2026-12-18: the 0:12 hill)
     const nx = xs.length, nz = zs.length;
     const pos = new Float32Array(nx * nz * 3), cols = new Float32Array(nx * nz * 3);
     for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {

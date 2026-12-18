@@ -9,7 +9,7 @@ import {Captions} from '../../components/Captions';
 import {HookHeadline} from '../../engine/HookHeadline';
 import {CAPTION_LOCK} from '../../engine/ViewerFocus';
 import * as S from './GoliathScenesV3';
-import {S8 as V2_BROOK} from '../GoliathScenes';
+import {B10V3, B10V3_AT} from './BrookV3';
 import {ShotProps, T, GOLIATH_TOTAL, tlG} from '../goliathTimes';
 
 export const goliathV3Duration = Math.round(GOLIATH_TOTAL * FPS);
@@ -26,7 +26,7 @@ export const SHOTS_GOLIATH_V3: Shot[] = [
   {s: T.then - 0.1, C: S.B7, name: 'B7 David walks into the camp'},
   {s: T.king - 0.1, C: S.B8, name: 'B8 Saul sets his helmet on David'},
   {s: T.took - 0.1, C: S.B9, name: 'B9 David lifts it off'},
-  {s: T.chose - 0.1, C: V2_BROOK, name: 'B10 POV: five smooth stones (the v2 brook insert, kept)'},
+  {s: B10V3_AT, C: B10V3, name: 'B10 POV at the brook: five smooth stones, each carried in the hand to the open bag'},
   {s: T.scoffed - 0.1, C: S.B11, name: 'B11 OTS from David: the giant steps in'},
   {s: 27.28, C: S.B12, name: 'B12 "Am I a dog…?"'},
   {s: T.but1 - 0.1, C: S.B13a, name: 'B13a the sling whirl, tight'},

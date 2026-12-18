@@ -291,6 +291,23 @@ export const davB7X = (t: number) => {
   const tS = T.king - 0.5, D = 0.45, v = mps(W_D, H_DAV), u = clamp((t - (tS - D)) / D);
   return t <= tS - D ? B7_END - v * D / 2 - v * (tS - D - t) : B7_END - v * D / 2 + v * D * (u - u * u / 2);
 };
+/** the food for his brothers (17:17–18: parched grain, ten loaves, ten cheeses) tied up in a linen cloth and carried by the knot:
+ *  the ears of the knot stand above the fist, the bundle hangs BELOW the hand and swings a little behind the walk (never a hand
+ *  lying on top of the loaves) */
+const ClothBundle: React.FC<{t: number}> = ({t}) => {
+  const sw = 5 * Math.sin(t * 2 * Math.PI * 0.9 - 0.6);
+  return (
+    <g transform={`rotate(${sw})`}>
+      <path d="M -10 -6 Q -34 -40 -18 -50 Q -6 -30 0 -10 Z M 8 -6 Q 30 -36 20 -48 Q 6 -30 -2 -10 Z" fill="#E8DCC0" stroke="#1B1611" strokeWidth={4} strokeLinejoin="round" />
+      <path d="M -16 14 Q -70 40 -76 110 Q -78 176 0 182 Q 78 178 74 108 Q 68 40 16 14 Z" fill="#E4D6B4" stroke="#1B1611" strokeWidth={5} strokeLinejoin="round" />
+      <path d="M -60 96 Q 0 120 60 96" stroke="#9E3A2A" strokeWidth={7} fill="none" opacity={0.75} />
+      <path d="M -66 116 Q 0 140 64 116" stroke="#9E3A2A" strokeWidth={4} fill="none" opacity={0.6} />
+      {/* the loaves pressing round shapes into the cloth */}
+      <path d="M -50 70 Q -30 50 -8 70 M 6 64 Q 28 46 50 70 M -34 150 Q -6 132 22 152" stroke="#B8A47C" strokeWidth={5} fill="none" strokeLinecap="round" />
+      <path d="M -6 20 L -10 170" stroke="#C8B894" strokeWidth={4} opacity={0.6} />
+    </g>
+  );
+};
 export const B7: React.FC<ShotProps> = ({t}) => {
   // a real walk that STOPS: constant speed, then a slow-down over the last 0.45 s while the stride shrinks to feet-together
   const tS = T.king - 0.5, D = 0.45;
@@ -303,7 +320,7 @@ export const B7: React.FC<ShotProps> = ({t}) => {
   const hands = walkHands(t, W_D, 71, {l: [-104, -250], r: [132, -330]}, {l: 0.45, r: 0.6}, kk);
   const dav = hero('david', X, B7_Z, H_DAV, (x, y, s) => (
     <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy turn={0.5} turnMode="threeQuarter" walking={t < tS} walkSpeed={W_D.walkSpeed} life={walkLife(W_D, kk)} pose="staff"
-      hold={{r: <Staff up={330} down={360} />, l: <g transform="translate(0 40)"><BreadBundle /></g>}} hands={hands} handShape={{l: 'grip', r: 'grip'}} fl={DAV_LIFE} hemAt={x}
+      hold={{r: <Staff up={330} down={360} />, l: <ClothBundle t={t} />}} hands={hands} handShape={{l: 'grip', r: 'grip'}} fl={DAV_LIFE} hemAt={x}
       light={SUN} formLight bounce="#D8C49A" />
   ), {cam});
   return (
@@ -329,13 +346,13 @@ export const B8: React.FC<ShotProps> = ({t}) => {
   const SAUL_AT = {X: DAV_CAMP.X + dx / dl * 0.55, Z: DAV_CAMP.Z + dz / dl * 0.55};
   const land = T.armorS + 0.2;
   const k = 1 - smooth((t - (T.king - 0.1)) / (land - T.king + 0.1));      // 1 = held up above his head, 0 = on
-  const rel = smooth((t - land - 0.25) / 0.45);                              // Saul lets go and steps back a little
+  const rel = smooth((t - land - 0.05) / 0.42);   // done (arms down at his sides) by 21.22, before the cut at 21.39                              // Saul lets go and steps back a little
   const Sf = figAt(cam, SAUL_AT.X, SAUL_AT.Z, H_SAUL), Df = figAt(cam, DAV_CAMP.X, DAV_CAMP.Z, H_DAV);
   const hw: P2 = [Df.x, Df.y + (HELM_Y - 140 * k) * Df.s];
   const toS = (w: P2): P2 => [(w[0] - Sf.x) / Sf.s, (w[1] - Sf.y) / Sf.s];
   // the hands lie ON the sides of the bowl; letting go they open and swing OUT past it, then down — never across David's face
   const L = toS([hw[0] - HELM_W * 0.9 * Df.s, hw[1] + 30 * Df.s]), R = toS([hw[0] + HELM_W * 0.9 * Df.s, hw[1] + 30 * Df.s]);
-  const out = Math.sin(rel * Math.PI) * 70;
+  const out = Math.sin(rel * Math.PI) * 38;
   const hands = {l: [lerp(L[0], -104, rel) - out, lerp(L[1], -232, rel)] as P2, r: [lerp(R[0], 104, rel) + out, lerp(R[1], -232, rel)] as P2};
   const eK = smooth(clamp(rel / 0.9));
   const holdE = {l: [L[0] - 46, L[1] + 118] as P2, r: [R[0] + 46, R[1] + 118] as P2};
@@ -366,7 +383,7 @@ export const B8: React.FC<ShotProps> = ({t}) => {
 export const B9: React.FC<ShotProps> = ({t}) => {
   const k = filmEase((t - (T.took - 0.1)) / (T.off - T.took + 0.1));
   const cam = frameFig(DAV_CAMP, H_DAV, 22, 1.45, 65, lerp(1700, 1950, k), lerp(380, 330, k), 0.48);
-  const a0 = T.took - 0.1, a1 = T.took + 0.35, a2 = T.off + 0.05, a3 = T.off + 0.6;
+  const a0 = T.took - 0.1, a1 = T.took + 0.35, a2 = T.off + 0.05, a3 = T.off + 0.3;   // lowered by the cut to the brook (22.45)
   const reach = smooth((t - a0) / (a1 - a0)), lift = smooth((t - a1) / (a2 - a1)), down = smooth((t - a2) / (a3 - a2));
   const brimY = -598, held = lift > 0.02;
   const hy = brimY - 18 * lift + (-330 - brimY + 18) * down, hw = HELM_W + 10 * down;
@@ -438,6 +455,23 @@ const davBack = (cam: Cam3, t: number): Char3 => hero('davback', DAV.X, DAV.Z, H
   <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} back holy shadow={false} hands={{l: [-104, -240], r: [112, -250]}} handShape={{r: 'fist'}} aim={[0.4, -0.3]}
     acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
 ), {cam});
+/** thumbnail only (not in the video): low over David's shoulder, 24 mm — the whole bronze giant towering over a boy with a sling */
+export const ThumbOTS: React.FC<{t: number}> = ({t}) => {
+  const G2 = {X: DAV.X + 1.9, Z: DAV.Z + 0.35};     // thumbnail staging: the giant has walked right up to him
+  // from ~6 m back on a 50 mm the two are at nearly the same distance, so their TRUE sizes show (2.9 m vs 1.6 m); low (1.0 m)
+  const cam = lookCam(at3(DAV.X - 5.6, DAV.Z - 2.3, 1.0), on(G2, H_GOL * 0.5), 50, [0.6, 0.62]);
+  const dav = hero('davback', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
+    <g>
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} back holy shadow={false} hands={{l: [-104, -240], r: [112, -250]}} handShape={{r: 'fist'}} aim={[0.4, -0.3]}
+        acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
+      <HangingSling id="thumbots" t={t} t0={t - 3} s={s} stone anchor={() => [x + 112 * s, y - 250 * s] as P2} />
+    </g>
+  ), {cam});
+  return (
+    <Frame3D cam={cam} t={t} seed="v3thumb2" grade="trial" particles={null} chars={[dav, goliathChar(cam, t, G2, {turn: 0.2}), ...armyChars(cam, t, {israel: false})]}
+      focus={{back: 1.4, chars: (_d, id) => (id === 'davback' ? 3 : id === 'goliath' ? 0 : 1.4)}} />
+  );
+};
 export const B11: React.FC<ShotProps> = ({t}) => {
   const cam = lookCam(B11_CAM, on(GOL_C, eyeM(H_GOL)), 35, [0.62, 0.3]);
   // the last strides of his slow heavy walk in, then planted
@@ -492,8 +526,35 @@ const DavidSlinger: React.FC<{x: number; y: number; s: number; t: number; w0: nu
       <ellipse cx={hw[0]} cy={hw[1]} rx={W.R * W.FX * s} ry={W.R * s} fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.2 * W.blur} />
       <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy pose="armsUp" hands={{l: [-120, -255], r: W.hand}} handShape={{r: 'fist', l: 'relaxed'}} fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#D8C49A" />
       <g transform={`translate(${hw[0]} ${hw[1]}) scale(${s})`}>
-        <g transform="translate(0 -40)"><Sling p={[W.pouch[0], W.pouch[1] + 40]} w={1.3 * W.near} /></g>
+        <SlingCords th={W.th} R={W.R} FX={W.FX} w={1.25 * W.near} blur={W.blur} />
         <path d={`M ${Math.cos(W.th - 1.1) * W.R * W.FX} ${Math.sin(W.th - 1.1) * W.R} A ${W.R * W.FX} ${W.R} 0 0 1 ${W.pouch[0]} ${W.pouch[1]}`} fill="none" stroke="#FFFFFF" strokeWidth={20} opacity={0.42 * W.blur} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+/** a REAL sling in a whirl (review 2026-12-18: the old one read as a Y-shaped slingshot): two thin braided cords that start
+ *  together IN the fist and run almost side by side (≈ 55 cm) to a small woven pouch cradling the stone; a soft motion fan behind
+ *  the cords while it spins. Drawn in the hand's frame (0,0 = the fist). */
+const SlingCords: React.FC<{th: number; R: number; FX: number; w: number; blur: number}> = ({th, R, FX, w, blur}) => {
+  const P = (a: number): P2 => [Math.cos(a) * R * FX, Math.sin(a) * R];
+  const p = P(th), L = Math.hypot(p[0], p[1]) || 1, u: P2 = [p[0] / L, p[1] / L], n: P2 = [-u[1], u[0]];
+  const half = 11 * w;                                     // the pouch ends ≈ 5 cm apart → a very narrow V
+  const A: P2 = [p[0] + n[0] * half, p[1] + n[1] * half], B: P2 = [p[0] - n[0] * half, p[1] - n[1] * half];
+  const trail = Array.from({length: 7}).map((_, j) => P(th - (j / 6) * 0.9 * blur));
+  const cord = (q: P2, c: string) => (<g>
+    <path d={`M 0 0 L ${q[0]} ${q[1]}`} stroke="#16110C" strokeWidth={6 * w} strokeLinecap="round" />
+    <path d={`M 0 0 L ${q[0]} ${q[1]}`} stroke={c} strokeWidth={3 * w} strokeLinecap="round" />
+  </g>);
+  return (
+    <g>
+      {blur > 0.05 && <path d={`M 0 0 ${trail.map((q) => `L ${q[0]} ${q[1]}`).join(' ')} Z`} fill="#F2E6CC" opacity={0.22 * blur} />}
+      {cord(A, '#7A5A36')}
+      {cord(B, '#6A4A2A')}
+      <g transform={`translate(${p[0] + u[0] * 6 * w} ${p[1] + u[1] * 6 * w}) rotate(${(Math.atan2(u[1], u[0]) * 180) / Math.PI})`}>
+        <ellipse cx={4 * w} cy={0} rx={12 * w} ry={10 * w} fill="#A49C8C" stroke="#16110C" strokeWidth={3 * w} />
+        <path d={`M ${-6 * w} ${-half - 2 * w} Q ${16 * w} ${-half * 1.2} ${18 * w} 0 Q ${16 * w} ${half * 1.2} ${-6 * w} ${half + 2 * w} Q ${4 * w} 0 ${-6 * w} ${-half - 2 * w} Z`}
+          fill="#8A6A42" stroke="#16110C" strokeWidth={3 * w} strokeLinejoin="round" />
+        <path d={`M ${2 * w} ${-half * 0.7} L ${10 * w} ${half * 0.7} M ${10 * w} ${-half * 0.7} L ${2 * w} ${half * 0.7}`} stroke="#5E4426" strokeWidth={1.6 * w} />
       </g>
     </g>
   );
@@ -694,7 +755,7 @@ const koState = (t: number) => {
 
 /* ============================== B17 (40.02 → 41.61): the stone sinks in — the ONE shake of the video, on him only ============================== */
 /** `thumb` (thumbnail only; the video never passes it): frame the head lower, under the words, and ring the bare strip */
-export const B17: React.FC<ShotProps & {thumb?: {crownY: number; figPx: number}}> = ({t, thumb}) => {
+export const B17: React.FC<ShotProps & {thumb?: {crownY: number; figPx: number; alarm?: boolean; stoneDx?: number}}> = ({t, thumb}) => {
   const ko = koState(t);
   const follow = smooth((t - KO_IMP - 0.25) / 0.6);              // the operator tilts after him a beat late
   let cam = thumb ? frameFig(GOL_C, H_GOL, -24, 2.2, 65, thumb.figPx, thumb.crownY, 0.56) : frameFig(GOL_C, H_GOL, -24, 2.2, 65, 1700, lerp(260, 640, follow), 0.58);
@@ -709,12 +770,13 @@ export const B17: React.FC<ShotProps & {thumb?: {crownY: number; figPx: number}}
     <Frame3D cam={cam} t={t} seed="v3b17" grade="trial" particles={null} focus={{back: 2.5}} chars={[goliathChar(cam, t, GOL_C, {turn: 0.35,
       hands: {l: [-112, -250 + 30 * ko.drop], r: [128, -330 + 60 * ko.drop]},
       wrap: (n, x, y, s) => <g transform={`translate(${recoil * 0.5 * s} ${-recoil * 0.3 * s + sinkPx}) rotate(${recoil * 0.25 - ko.tip * 0.6} ${x} ${y})`}>{n}</g>,
-      ...(after > 0 ? {noFace: true, rigX: {aim: [-0.25, 0.3] as P2, acting: [[-1, 'prayerful', 1]] as Acting, blinks: false, breathe: false}} : {})})]}>
+      ...(after > 0 ? {noFace: true, rigX: {aim: [-0.25, 0.3] as P2, acting: [[-1, 'prayerful', 1]] as Acting, blinks: false, breathe: false}}
+        : thumb?.alarm ? {noFace: true, rigX: {aim: [-0.75, -0.05] as P2, acting: [[-1, 'shock', 0.8]] as Acting, blinks: false, sweat: 0} as RigX} : {})})]}>
       <Svg>
         {thumb && <ellipse cx={fh[0]} cy={fh[1]} rx={78 * G.s} ry={26 * G.s} fill="none" stroke="#E0302A" strokeWidth={10} />}
-        {thumb && <g><path d={`M ${fh[0] - 350} ${fh[1] + 22} L ${fh[0] - 700} ${fh[1] + 66}`} stroke="#FFFFFF" strokeWidth={34} strokeLinecap="round" opacity={0.45} />
-          <path d={`M ${fh[0] - 350} ${fh[1] + 22} L ${fh[0] - 540} ${fh[1] + 46}`} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.85} />
-          <Stone x={fh[0] - 325} y={fh[1] + 20} s={3.6} rot={-8} /></g>}
+        {thumb && (() => { const dx = thumb.stoneDx ?? 325; return <g><path d={`M ${fh[0] - dx - 25} ${fh[1] + 22} L ${fh[0] - dx - 375} ${fh[1] + 66}`} stroke="#FFFFFF" strokeWidth={34} strokeLinecap="round" opacity={0.45} />
+          <path d={`M ${fh[0] - dx - 25} ${fh[1] + 22} L ${fh[0] - dx - 215} ${fh[1] + 46}`} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.85} />
+          <Stone x={fh[0] - dx} y={fh[1] + 20} s={3.6} rot={-8} /></g>; })()}
         {!thumb && after < 0 && t > t0 && <g><path d={`M ${p[0]} ${p[1]} L ${p[0] - 150} ${p[1] + 14}`} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.5} /><Stone x={p[0]} y={p[1]} s={1.6} rot={t * 900} /></g>}
       </Svg>
       {after >= 0 && after < 0.067 && <AbsoluteFill style={{background: '#FFFFFF', opacity: 0.5}} />}
@@ -775,10 +837,10 @@ export const B19: React.FC<ShotProps> = ({t}) => {
   const cam = frameFig(DAV, H_DAV, 24, 1.3, 65, 1650, 380, 0.46);
   const open = smooth((t - (T.thanked - 0.05)) / 0.2), drop = Math.max(0, t - (T.thanked + 0.1));
   const D = figAt(cam, DAV.X, DAV.Z, H_DAV);
-  const anchor = () => [D.x + 128 * D.s, D.y - 384 * D.s] as P2;
+  const anchor = () => [D.x + 112 * D.s, D.y - 262 * D.s] as P2;   // the sling hangs from the fist at his side
   const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
     <g>
-      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -240], r: [lerp(125, 100, smooth((t - T.thanked - 0.15) / 0.5)), lerp(-390, -236, smooth((t - T.thanked - 0.15) / 0.5))]}}
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -240], r: [lerp(112, 104, smooth((t - T.thanked - 0.15) / 0.5)), lerp(-262, -240, smooth((t - T.thanked - 0.15) / 0.5))]}}
         handShape={{r: open > 0.5 ? 'relaxed' : 'fist', l: 'relaxed'}} fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.2} turnMode="threeQuarter" />
       {open < 0.5 && <HangingSling id="v3s19" t={t} t0={T.never - 0.1} s={s} anchor={anchor} />}
       {open >= 0.5 && drop < 0.7 && <g transform={`translate(0 ${0.5 * 9.8 * (700 * s / H_DAV) * drop * drop})`}><HangingSling id="v3s19" t={T.thanked - 0.05} t0={T.never - 0.1} s={s} anchor={anchor} /></g>}

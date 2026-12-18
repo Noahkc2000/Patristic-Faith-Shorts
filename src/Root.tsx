@@ -78,6 +78,7 @@ import {GoliathVideo, goliathDuration} from './goliath/GoliathVideo';
 import {GoliathCastSheet} from './goliath/GoliathCast';
 import {GoliathVideoV3, goliathV3Duration} from './goliath/v3/GoliathVideoV3';
 import {GoliathThumbV3} from './goliath/v3/GoliathThumbV3';
+import {BrookHandTest} from './goliath/v3/BrookHandTest';
 import {SantaThumb} from './santa/SantaThumb';
 import {GoliathThumb} from './goliath/GoliathThumb';
 import {ProVfxTest, PRO_VFX_SECTION, PRO_VFX_SECTIONS} from './fx/pro/ProVfxTest';
@@ -251,6 +252,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SantaVideo" component={SantaVideo} durationInFrames={santaDuration} fps={FPS} width={W} height={H} />
     <Composition id="GoliathVideo" component={GoliathVideo} durationInFrames={goliathDuration} fps={FPS} width={W} height={H} />
     <Composition id="GoliathVideoV3" component={GoliathVideoV3} durationInFrames={goliathV3Duration} fps={FPS} width={W} height={H} />
+    <Composition id="BrookHandTest" component={BrookHandTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="GoliathThumbV3" component={GoliathThumbV3} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'd' as const}} />
     <Composition id="GoliathCastSheet" component={GoliathCastSheet} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="ProLookCompare" component={ProLookCompare} durationInFrames={proCompareDuration} fps={FPS} width={W} height={H} defaultProps={{mode: 'split' as const, video: 'xm' as const}} />

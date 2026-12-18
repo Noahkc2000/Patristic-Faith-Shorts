@@ -1051,3 +1051,14 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
   linear slow-down while the stride shrinks (`life.stride.k`). Crowd reactions recoil in place at each man's own latency
   (`crowdAt`), never everyone sliding back together.
 - A face that drops in a CU: the camera follows it down a beat late (move the BACKGROUND up) so it never falls into the caption band.
+
+### Goliath v3.1 (owner review 2026-12-18)
+- Terrain must extend well past every camera's view (the 0:12 hill ended in a straight cut where the grid stopped); taper hills
+  into a shoulder instead of letting them end.
+- A small held object (stone) sits INSIDE the hand: roll the hand so the thumb edge faces the camera and the object shows between
+  thumb and index finger — never balanced on top of the palm. A container being filled faces the person filling it.
+- POV forearms: short and foreshortened, the elbow off the bottom edge; a reaching hand points its fingers AWAY (into the water),
+  never a flat palm toward the camera (reads as a wave/high-five).
+- A sling is two thin cords from the fist to a small pouch — never a rigid Y (reads as a slingshot). A carried food bundle hangs
+  from its knot below the hand.
+- Thumbnail scale contrast: from close behind the small figure both look the same size; pull back (~6 m, 50 mm) so true sizes show.
