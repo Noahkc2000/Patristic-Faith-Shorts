@@ -78,3 +78,30 @@ Each card: what it is · how it is held · the motion · rig recipe · the tells
 ## WATER JAR
 - Large jar: carried on the shoulder (one hand up holding the handle/neck, elbow up — a BIG pose) or on the head with one
   hand steadying it. Small jug: by the handle at the side, the arm straight down, the body leaning slightly away.
+
+## SLING (shepherd's / war sling; 1 Sam 17:40, Judges 20:16) — built: Goliath S10, S14, S15 (`Sling`, `HangingSling` in src/goliath/GoliathSets.tsx)
+- **Object:** two braided cords (wool, flax or leather; each roughly an arm's length — lengths vary, keep it near the
+  hand-to-ground distance) joined by a small woven or leather pouch; one cord ends in a finger loop, the other in a knot
+  that is pinched and released. Stone: a smooth stream stone, a little smaller than an egg. NOT a stick, NOT a Y-shaped
+  slingshot (that is modern).
+- **Grip:** the finger loop on the middle/ring finger, the release knot pinched by thumb + index of the SAME hand; the
+  pouch hangs below with the stone. Both cords leave ONE fist.
+- **At rest / carried:** it hangs from the fist — simulate it (`HangingSling` = `chainAt`, stiffness 0.25, damping 2);
+  the pouch lags every hand move and settles. Never a keyed curve.
+- **Whirl:** under spin the cords are STRAIGHT (tension), pouch on the circle's rim, 1–3 turns, speeding up. Overhead
+  (flat ellipse above the head) or a vertical circle beside the body — both are real. OUR RIG: the hand cannot get above
+  the big cartoon head (07 §0), so use the vertical side circle.
+- **Release:** one cord is let go as the pouch swings toward the target; the stone leaves on the TANGENT, then a nearly
+  straight fast line (small drop), the empty pouch whips on and falls slack. The body: a step toward the target, the arm
+  follows through. Throw time ≈ 6–8 f.
+- **Tells it is wrong:** cords from two hands; a stick; a rubber-band slingshot; the stone flying off radially; a stiff
+  sling hanging sideways.
+
+## HELMET (putting on / taking off) — built: Goliath S7, S7b (`Look.headLift` on `helm: 'bronze'`, `HelmetProp`)
+- A helmet is put on and taken off with BOTH hands on the brim at the sides of the head, elbows out and up, the head
+  ducking slightly into it; off: lift straight up a little, then forward and down, held at the chest by the brim, bowl
+  down or tucked under one arm against the ribs (clamp grip, 04 Part B).
+- Someone else putting it on (Saul on David): he stands BEHIND/above (taller), both hands on the brim, lowers it onto the
+  head, lets go and steps back; the wearer's head dips 1–2° as the weight lands.
+- OUR RIG: hands top out at about y −590 (07 §0) — the brim, not the crown. Swap the rig helmet for `HelmetProp` (same
+  shape) at the moment it leaves the head, the prop's brim exactly where the rig's was, and carry the prop in the hands.

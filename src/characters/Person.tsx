@@ -44,10 +44,11 @@ export type Look = {
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
   head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian' | 'pilleus'; // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
-  helm?: 'nasal' | 'roman' | 'romanCrest'; // roman = 1st-c. iron helmet (brow ridge, cheek pieces, neck guard); romanCrest = + a centurion's TRANSVERSE crest
+  helm?: 'nasal' | 'roman' | 'romanCrest' | 'bronze'; // bronze (2026-12-17, opt-in) = Iron Age domed bronze cap sitting HIGH on the skull: the forehead stays bare (1 Sam 17:5, 49) // roman = 1st-c. iron helmet (brow ridge, cheek pieces, neck guard); romanCrest = + a centurion's TRANSVERSE crest
   // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
   short?: boolean; // knee-length tunic with bare shins + sandals (soldiers, fishermen at work)
-  armor?: 'mail'; // Roman mail shirt (lorica hamata) to the hips, short mail sleeves, belt with a studded strap apron
+  armor?: 'mail' | 'scale'; // scale (2026-12-17, opt-in) = a bronze scale coat (1 Sam 17:5), same cut as mail // Roman mail shirt (lorica hamata) to the hips, short mail sleeves, belt with a studded strap apron
+  greaves?: string; // bronze leg guards on the bare shins of a `short` tunic, this colour (1 Sam 17:6; opt-in 2026-12-17)
   phalerae?: boolean; // centurion's medal discs on a chest harness
   tassels?: string; // tzitzit at the mantle corners (Numbers 15:38), this colour, with one blue thread
   tasselLen?: number; // default 70 rig units; Pharisees "make their tassels long" (Matthew 23:5) → ~125
@@ -182,6 +183,7 @@ const HR = 125;
 export const HEAD_Y = HY;
 export const HEAD_R = HR;
 const MAIL = '#8C9298', MAIL_D = '#4E545A';
+const BRONZE = '#B8833A', BRONZE_D = '#7A5222', BRONZE_L = '#E8C07A';
 const L1 = 98;
 const L2 = 92;
 // Owner request (2026-11-29): no halos on anyone. Flip to true only if the owner asks for halos again.
@@ -686,6 +688,17 @@ export const Person: React.FC<PersonProps> = ({
               <line x1={sd * 40} y1={-130} x2={sd * 46 + fdx(k)} y2={-16 - lift(k)} stroke={look.skin} strokeWidth={30} strokeLinecap="round" />
               <line x1={sd * 40 + sd * 8} y1={-128} x2={sd * 48 + sd * 6 + fdx(k)} y2={-24 - lift(k)} stroke={look.skinShade} strokeWidth={8} strokeLinecap="round" opacity={0.7} />
               {[0, 1, 2].map((j) => <line key={j} x1={sd * 46 - 15 + fdx(k)} y1={-26 - j * 13 - lift(k)} x2={sd * 46 + 15 + fdx(k)} y2={-32 - j * 13 - lift(k)} stroke={col} strokeWidth={5} strokeLinecap="round" />)}
+              {look.greaves && (() => {
+                // bronze greave: a shaped plate over the front of the shin, knee to ankle, a highlight down its ridge
+                const ax = sd * 40, ay = -126, bx = sd * 46 + fdx(k), by = -40 - lift(k);
+                return (
+                  <g>
+                    <path d={`M ${ax - 19} ${ay} L ${ax + 19} ${ay} L ${bx + 17} ${by} Q ${bx} ${by + 8} ${bx - 17} ${by} Z`} fill={look.greaves} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                    <path d={`M ${ax + sd * 4} ${ay + 8} L ${bx + sd * 4} ${by - 6}`} stroke={BRONZE_L} strokeWidth={4} strokeLinecap="round" opacity={0.85} />
+                    <path d={`M ${ax + 10} ${ay + 6} L ${bx + 9} ${by - 4}`} stroke={BRONZE_D} strokeWidth={5} strokeLinecap="round" opacity={0.6} />
+                  </g>
+                );
+              })()}
               <ellipse cx={sd * 52 + fdx(k)} cy={-6 - lift(k)} rx={32} ry={13} fill={col} stroke={INK} strokeWidth={6} />
             </g>
           ))}
@@ -791,7 +804,7 @@ export const Person: React.FC<PersonProps> = ({
         </g>,
       );
     }
-    if (look.armor === 'mail') {
+    if (look.armor === 'mail' || look.armor === 'scale') {
       // military belt (cingulum) with a studded strap apron
       out.push(
         <g key="belt">
@@ -910,13 +923,22 @@ export const Person: React.FC<PersonProps> = ({
             </g>
           )}
           <path d="M 42 -440 Q 70 -250 52 20 L 200 20 L 200 -440 Z" fill={look.robeShade} opacity={0.9} />
-          {look.armor === 'mail' && (
+          {(look.armor === 'mail' || look.armor === 'scale') && (
             <g>
               <defs>
+                {look.armor === 'scale' ? (
+                  // overlapping bronze scales (rounded bottoms, each row offset half a scale), a highlight on each
+                  <pattern id={`${uid}mail`} width={26} height={22} patternUnits="userSpaceOnUse">
+                    <rect width={26} height={22} fill={BRONZE} />
+                    <path d="M 0 0 L 0 14 Q 6.5 22 13 14 L 13 0 M 13 0 L 13 14 Q 19.5 22 26 14 L 26 0 M -6.5 11 L -6.5 25 Q 0 33 6.5 25 M 6.5 11 L 6.5 25 Q 13 33 19.5 25 M 19.5 11 L 19.5 25 Q 26 33 32.5 25" fill="none" stroke={BRONZE_D} strokeWidth={2.4} />
+                    <path d="M 4 3 L 4 10 M 17 3 L 17 10" stroke={BRONZE_L} strokeWidth={2.2} strokeLinecap="round" opacity={0.8} />
+                  </pattern>
+                ) : (
                 <pattern id={`${uid}mail`} width={14} height={11} patternUnits="userSpaceOnUse">
                   <rect width={14} height={11} fill={MAIL} />
                   <path d="M 1 6 q 6 -7 12 0 M -6 0.5 q 6 -7 12 0 M 8 0.5 q 6 -7 12 0" fill="none" stroke={MAIL_D} strokeWidth={2.4} />
                 </pattern>
+                )}
               </defs>
               <path d="M -210 -460 L 210 -460 L 210 -176 Q 0 -160 -210 -176 Z" fill={`url(#${uid}mail)`} />
               <path d="M 44 -460 Q 72 -300 60 -170 L 210 -176 L 210 -460 Z" fill="#000" opacity={0.22} />
@@ -1945,10 +1967,10 @@ export const Person: React.FC<PersonProps> = ({
         {roundShoulders && <circle cx={S[0] - side * 2} cy={S[1] + 4} r={ws + 1} fill={col} />}
         <circle cx={ex} cy={ey} r={we} fill={col} />
         {sleeve !== 'bare' && <path d={cuff} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
-        {sleeve === 'bare' && (look.armor === 'mail' || look.short) && (() => {
+        {sleeve === 'bare' && (look.armor === 'mail' || look.armor === 'scale' || look.short) && (() => {
           // short sleeve over the upper arm: mail (soldiers) or the tunic's own sleeve
           const P: Pt = [S[0] + (ex - S[0]) * 0.42, S[1] + (ey - S[1]) * 0.42];
-          return <path d={seg(S, P, ws + 9, we + 9)} fill={look.armor === 'mail' ? MAIL : look.robe} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
+          return <path d={seg(S, P, ws + 9, we + 9)} fill={look.armor === 'mail' ? MAIL : look.armor === 'scale' ? BRONZE : look.robe} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
         })()}
         {/* a held prop is parented to the hand: drawn over the palm, under the wrapping fingers */}
         {held !== undefined && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
@@ -2252,6 +2274,19 @@ export const Person: React.FC<PersonProps> = ({
                 <circle cx={sd * 116} cy={-560} r={4} fill="#C9A24A" />
               </g>
             ))}
+          </g>
+        )}
+        {look.helm === 'bronze' && (
+          // Iron Age bronze cap helmet: a rounded bowl with a raised brow band and a small knob, sitting HIGH on the skull so the
+          // forehead below it stays bare (the stone "sank into his forehead", 1 Sam 17:49); no cheek pieces, no nasal.
+          // `headLift` (0 → 1) raises it 220 units off the head WITHOUT fading (a real object being put on / taken off by hand)
+          <g transform={`translate(0 ${-220 * (look.headLift ?? 0)}) rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+            <path d="M -138 -608 Q -138 -730 0 -746 Q 138 -730 138 -608 Q 0 -632 -138 -608 Z" fill={BRONZE} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d="M 34 -740 Q 130 -708 138 -608 L 104 -614 Q 94 -694 24 -732 Z" fill={BRONZE_D} opacity={0.6} />
+            <path d="M -78 -712 Q -36 -738 6 -740" fill="none" stroke={BRONZE_L} strokeWidth={8} strokeLinecap="round" />
+            <path d="M -142 -616 Q 0 -644 142 -616 L 134 -594 Q 0 -620 -134 -594 Z" fill={BRONZE_D} stroke={INK} strokeWidth={5} />
+            {[-100, -60, -20, 20, 60, 100].map((x) => <circle key={x} cx={x} cy={-608 - (1 - (x / 142) ** 2) * 13} r={4} fill={BRONZE_L} stroke={INK} strokeWidth={1.5} />)}
+            <path d="M -10 -746 L 0 -770 L 10 -746 Z" fill={BRONZE} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
           </g>
         )}
         {look.helm === 'nasal' && (

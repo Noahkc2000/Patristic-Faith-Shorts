@@ -6,6 +6,18 @@ angles", "consider the time period", "make sure facial expressions are accurate 
 and approved ("this all looks good so far"). They are the STANDARD for every Christian-channel character from now on. Everything
 is opt-in in the shared rig, so old videos render pixel-identically (checked) — new videos must turn it ON.
 
+## 0. The rig's reach (measured 2026-12-17, Goliath) — plan every hand action inside it
+- Shoulders sit at y −405 (x ±80, ±94 with `roundShoulders`); the arm (upper + forearm) is ~186 units long. So the highest
+  a hand can EVER go is about y −590 (straight up), and only with an explicit `hands` target or a BIG pose.
+- The storybook head (headScale 1.12 × stretch 1.1) reaches to about y −730 (−760 with headwear). **A hand can never get
+  above the head or onto its crown.** It reaches the brow/brim line at most, with the arms nearly straight.
+- So: overhead actions (whirling a sling overhead, lifting a crown/helmet high, hands on top of the head, holding
+  something above the head) must be re-staged: side or chest-height versions, a prop swap at the brim line (HELMET card
+  in tool-handling), or a cut-away. A target beyond reach is silently clamped and lands somewhere wrong (on the face!) —
+  check every high target at full size.
+- Taller/other characters can reach a shorter one's head: hands in the TALL person's rig units = (world − his origin) / his
+  scale (Saul on David, Goliath S7).
+
 ## 1. Arms — why they bend the wrong way, and the rule
 
 **Why:** `<Person>` solves each arm as a flat 2-bone chain (upper arm 98, forearm 92 rig units, shoulders at x ±80·build,
