@@ -71,4 +71,5 @@ Map: `docs/research/2026-12-18_UPGRADE/00_MASTER_GUIDE.md`. Code: `src/engine/mo
 - Walks: `planWalk` + `walkAt` (distance-matched, foot-locked, styles elder/weary/grief/procession/burdened/run) → `auditWalk` clean. Weight: `weightShift`, `preStepShifts`, `counterLean`, `reachLean`.
 - Contact: `reachCheck` (move the person, never stretch the arm), `planHandover`, `touchTarget`, `handOn`, `leadByHand`, `embraceTargets`, `liftPartner`.
 - Hanging and trailing things: one `makeWind` per shot, `robeHem`, `clothStrip`, `hairClumps`, `beardLagFrom` → `life.beardLag`; props `heldProp` / `handOff` / `setDown`; impacts `impactSpec` + `hitStop` (never on holy figures).
-- QA comps `MotionUpgradeTest`, `SecondaryPhysicsTest`.
+- Real walk length (2026-12-18, opt-in): steady walk = `walking walkSpeed={g.speed} life={{stepsPerSec: g.sps, stride: {k: 1, duty: g.duty, liftH: g.liftH}, robeStride: true}}` with `g = rigGait('normal', {match: 'look'})` (150-unit step, 110 steps/min; the old 110 u/s walk is a 0.27 × leg shuffle). Start / stop / turn = `wf = walkAt(planWalk(...), t)` → `life={{robeStride: true, feet: {l: wf.l, r: wf.r, armL: wf.armL, armR: wf.armR, hipBob: wf.hipBob}}}`, x = wf.x × scale, `walking={false}`. Comp `WalkStrideTest` (before/after + measured slide).
+- QA comps `MotionUpgradeTest`, `SecondaryPhysicsTest`, `WalkStrideTest`.

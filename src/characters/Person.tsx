@@ -176,6 +176,15 @@ export type RigLife = {
    *  finished blends from where the arms/face ARE, not from the previous key (removes the hand/face POP when keys are closer
    *  than 0.6 s / 0.9 s). Keys further apart render pixel-identical to the built-in blend. See src/engine/motion/Inertialize.ts. */
   poseBlend?: 'inertial';
+  /** opt-in (2026-12-18, walk upgrade P2): the feet come from a DISTANCE-matched stride (`walkAt()` / `strideAtDistance()` in
+   *  src/engine/motion/Gait.ts) instead of the built-in clock stride, so a walk can start, slow down and stop with the planted
+   *  foot locked to the ground. fwd/lift in rig units (+ = ahead / up), pitch in degrees. armL/armR = hand travel along the walk
+   *  (walkAt's armL/armR), hipBob = hips down (+) — both optional. Works with or without `walking`. */
+  feet?: {l: {fwd: number; lift: number; pitch: number}; r: {fwd: number; lift: number; pitch: number}; armL?: number; armR?: number; hipBob?: number};
+  /** opt-in (2026-12-18, walk upgrade P4): the long robe makes room for a REAL step — the hem's lower corners follow the feet
+   *  (±138 → up to ≈ ±190 at a full stride), the hem lifts a little over the leading foot, a soft fold runs from the hip down the
+   *  striding leg, and the feet stay on the ground while the hips bob. Leave it out = the old rigid hem. */
+  robeStride?: boolean;
 };
 
 type Pt = [number, number];
@@ -586,11 +595,14 @@ export const Person: React.FC<PersonProps> = ({
     footR: {...stride0.footR, fwd: stride0.footR.fwd * sK, lift: stride0.footR.lift * sK, pitch: stride0.footR.pitch * sK},
     armL: stride0.armL * (sOpt.arm ?? 1) * sK, armR: stride0.armR * (sOpt.arm ?? 1) * sK,
   } : stride0;
+  const feetOv = life?.feet;            // opt-in distance-matched feet (walk upgrade P2)
+  const feetOn = walking || !!feetOv;
+  const robeStride = !!life?.robeStride && !look.short && !look.kilt && !look.modern;
   const idleSway = hang > 0 ? 0 : Math.sin(t * 0.35 + seed * 1.7) * 0.7;
-  const bob = walking ? (sOpt ? breath * 2.5 * (1 - sK) + stride.hipBob * sK : stride.hipBob) : breath * 2.5;
+  const bob = feetOv && feetOv.hipBob !== undefined ? breath * 2.5 * (walking ? 0 : 1) + feetOv.hipBob : walking ? (sOpt ? breath * 2.5 * (1 - sK) + stride.hipBob * sK : stride.hipBob) : breath * 2.5;
   const sway = walking ? (sOpt ? idleSway * (1 - sK) + wDir * stride.lean : wDir * stride.lean) : idleSway; // walking: steady lean, never a rock
   const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt + (hang > 0 && hangStyle === 'icon' ? -14 * Math.min(1, hang) : 0); // small natural head tilt, different for everyone
-  const hemSway = (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 + (sOpt ? Math.sin(t * 0.6 + seed) * (1 - sK) : 0) : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
+  const hemSway = feetOv ? (life?.hemLag ?? 0) + wDir * (feetOv.l.fwd - feetOv.r.fwd) / 150 + Math.sin(t * 0.6 + seed) * 0.3 : (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 + (sOpt ? Math.sin(t * 0.6 + seed) * (1 - sK) : 0) : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
 
   // HANGING (opt-in `hang`): the body sags below hands fixed on the beam; a living man heaves up to breathe
   const hangK = Math.max(0, Math.min(1, hang));
@@ -630,8 +642,9 @@ export const Person: React.FC<PersonProps> = ({
         return {l, r}; })()
     : {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt});
   // walking arm swing (only on free resting arms): forward/back along the walk, opposite the same-side leg
-  const swingK = walking && !handsProp && pose === 'idle' ? 1 : 0;
-  const hands = swingK ? {l: [hands0.l[0] + wDir * stride.armL, hands0.l[1] - Math.abs(stride.armL) * 0.25] as Pt, r: [hands0.r[0] + wDir * stride.armR, hands0.r[1] - Math.abs(stride.armR) * 0.25] as Pt} : hands0;
+  const swingK = feetOn && !handsProp && pose === 'idle' ? 1 : 0;
+  const aL = feetOv ? feetOv.armL ?? 0 : stride.armL, aR = feetOv ? feetOv.armR ?? 0 : stride.armR;
+  const hands = swingK ? {l: [hands0.l[0] + wDir * aL, hands0.l[1] - Math.abs(aL) * 0.25] as Pt, r: [hands0.r[0] + wDir * aR, hands0.r[1] - Math.abs(aR) * 0.25] as Pt} : hands0;
   const shrug = (ps.cur === 'shrug' ? ps.p : 0) + (ps.prev === 'shrug' ? 1 - ps.p : 0);
   const shoulderY = -405 - 16 * shrug - hangK * (hangIcon ? 5 : 14) * (1 - heave * 0.4);
   // roundShoulders also moves the shoulder JOINT out to the torso edge (owner 2026-12-14: arms must leave the body at the
@@ -679,18 +692,42 @@ export const Person: React.FC<PersonProps> = ({
   const SHR = roundShoulders
     ? `L 122 -300 C 125 -360 125 -401 117 -414 C 108 -428 92 -433 78 -436 Z`
     : `L 122 -300 Q 112 -425 84 -432 Z`;
+  // robeStride (opt-in walk upgrade P4): the hem corners follow the feet so a real-length step fits under the robe.
+  // Body space: the body is drawn scaled by `build` and skewed by hemSway about y = −430 (the hem at y ≈ 0 shifts by tan·430).
+  const strideHem = (() => {
+    if (!robeStride || !feetOn) return null;
+    const fsH = (k: number) => (feetOv ? (k === 0 ? feetOv.l : feetOv.r) : (k === 0 ? stride.footL : stride.footR));
+    const fwH = 1 - 0.45 * Math.min(1, Math.abs(turn));
+    const shift = Math.tan((hemSway * Math.PI) / 180) * 430;
+    const fx = [0, 1].map((k) => ((k === 0 ? -52 : 52) * fwH + wDir * fsH(k).fwd));
+    const toBody = (x: number) => (x - shift) / build;
+    // the hem follows the ANKLES (the cloth hangs from the shins), so the toes of a striding foot come out from under it
+    const left = Math.min(-138, toBody(Math.min(fx[0], fx[1]) + 4));
+    const right = Math.max(138, toBody(Math.max(fx[0], fx[1]) - 4));
+    const lead = wDir > 0 ? right - 138 : -138 - left;                      // how far the hem opened on the leading side
+    const trail = wDir > 0 ? -138 - left : right - 138;
+    // the shin lifts the front of the hem as it swings forward; the back hem lifts a little off the trailing heel
+    const liftLead = lead * 0.32, liftTrail = trail * 0.16;
+    const liftL = wDir < 0 ? liftLead : liftTrail, liftR = wDir > 0 ? liftLead : liftTrail;
+    // the striding leg pushes the cloth: control points flare the side below the knee only
+    const cL = -134 + (left + 138) * 0.5, cR = 134 + (right - 138) * 0.5;
+    const leadFoot = wDir > 0 ? Math.max(fx[0], fx[1]) : Math.min(fx[0], fx[1]);
+    return {left, right, liftL, liftR, cL, cR, leadX: toBody(leadFoot), open: Math.max(0, lead)};
+  })();
   const robePath = look.short
     ? `${SHL} L -132 -122 Q 0 -104 132 -122 ${SHR}`
-    : `${SHL} L -138 -8 Q 0 10 138 -8 ${SHR}`;
+    : strideHem
+      ? `${SHL} Q ${strideHem.cL.toFixed(1)} -90 ${strideHem.left.toFixed(1)} ${(-8 - strideHem.liftL).toFixed(1)} Q 0 10 ${strideHem.right.toFixed(1)} ${(-8 - strideHem.liftR).toFixed(1)} Q ${strideHem.cR.toFixed(1)} -90 ${SHR.replace(/^L /, '')}`
+      : `${SHL} L -138 -8 Q 0 10 138 -8 ${SHR}`;
   const hemY = look.short ? -114 : 0;
   const sleeveCol = look.sleeveColor ?? (look.bishop ? look.phelonion ?? C.parchment : look.robe);
 
   // --- pieces ---
   const feet = () => {
     if (hideBelow) return null;
-    const fs = (k: number) => (k === 0 ? stride.footL : stride.footR);
-    const lift = (k: number) => (walking ? fs(k).lift : 0);
-    const fdx = (k: number) => (walking ? wDir * fs(k).fwd : 0);           // planted foot slides back at −speed = still on screen
+    const fs = (k: number) => (feetOv ? (k === 0 ? feetOv.l : feetOv.r) : (k === 0 ? stride.footL : stride.footR));
+    const lift = (k: number) => (feetOn ? fs(k).lift : 0);
+    const fdx = (k: number) => (feetOn ? wDir * fs(k).fwd : 0);           // planted foot slides back at −speed = still on screen
     const fw = 1 - 0.45 * Math.min(1, Math.abs(turn));                       // feet closer together in a 3/4 view
     const col = look.feet ?? '#5a3a22';
     if (look.modern) {
@@ -778,7 +815,7 @@ export const Person: React.FC<PersonProps> = ({
       <g>
         {[-1, 1].map((sd, k) => (
           <ellipse key={sd} cx={sd * 52 * fw + fdx(k)} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6}
-            transform={walking ? `rotate(${wDir * fs(k).pitch} ${sd * 52 * fw + fdx(k)} ${-4 - lift(k)})` : undefined} />
+            transform={feetOn ? `rotate(${wDir * fs(k).pitch} ${sd * 52 * fw + fdx(k)} ${-4 - lift(k)})` : undefined} />
         ))}
       </g>
     );
@@ -953,6 +990,13 @@ export const Person: React.FC<PersonProps> = ({
             </g>
           )}
           <path d="M 42 -440 Q 70 -250 52 20 L 200 20 L 200 -440 Z" fill={look.robeShade} opacity={0.9} />
+          {strideHem && strideHem.open > 2 && (
+            // the striding leg under the cloth: a soft fold from the hip to the leading foot, a shorter one on the trailing leg
+            <g opacity={Math.min(0.75, strideHem.open / 45)}>
+              <path d={`M ${wDir * 34} -262 Q ${(wDir * 34 + strideHem.leadX) / 2 + wDir * 10} -120 ${strideHem.leadX - wDir * 14} -16`} fill="none" stroke={look.robeShade} strokeWidth={11} strokeLinecap="round" />
+              <path d={`M ${-wDir * 30} -170 Q ${-wDir * 62} -90 ${-wDir * 84} -20`} fill="none" stroke={look.robeShade} strokeWidth={8} strokeLinecap="round" opacity={0.7} />
+            </g>
+          )}
           {(look.armor === 'mail' || look.armor === 'scale') && (
             <g>
               <defs>
@@ -2084,7 +2128,7 @@ export const Person: React.FC<PersonProps> = ({
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
           {!back && veilBack()}
         </g>
-        {hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : feet()}
+        {hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : strideHem || (robeStride && feetOv) ? <g transform={`rotate(${-sway}) translate(0 ${-bob})`}>{feet()}</g> : feet()}
         <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build} ${breathScale})`}>{body()}</g>
         {back && !(look.head === 'headcloth' || look.head === 'mantle') && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{veilBack()}</g>}
         {neckLen > 0 && !look.kilt && (

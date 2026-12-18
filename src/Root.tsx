@@ -103,6 +103,7 @@ import {FaceUpgradeTest} from './engine/face/FaceUpgradeTest';
 import {CameraUpgradeTest} from './engine/camera/CameraUpgradeTest';
 import {SecondaryPhysicsTest} from './engine/secondary/SecondaryPhysicsTest';
 import {MotionUpgradeTest} from './engine/motion/MotionUpgradeTest';
+import {WalkStrideTest} from './engine/motion/WalkStrideTest';
 import {BioBodyTest, BioFaceTest} from './engine/BiomechanicsTest';
 import {PrayerPoseTest} from './prayer/PrayerTest';
 import {PrayerThumb} from './prayer/PrayerThumb';
@@ -273,6 +274,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="CameraUpgradeTest" component={CameraUpgradeTest} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="SecondaryPhysicsTest" component={SecondaryPhysicsTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="MotionUpgradeTest" component={MotionUpgradeTest} durationInFrames={360} fps={FPS} width={W} height={H} />
+    <Composition id="WalkStrideTest" component={WalkStrideTest} durationInFrames={420} fps={FPS} width={W} height={H} />
     <Composition id="BioBodyTest" component={BioBodyTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="BioFaceTest" component={BioFaceTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="StickCast" component={StickCast} durationInFrames={90} fps={FPS} width={W} height={H} />

@@ -130,7 +130,7 @@ the face by sliding features and hides the legs under a rigid robe. The new code
 
 | # | What | Why |
 |---|---|---|
-| R1 | Robe-stride hem + feet prop in Person (body P2–P4, physics patches 1–2, 4) | Real step lengths without the robe blocking them: the biggest realism gain in walking shots. Show the owner a side-by-side before adopting. |
+| R1 | ✅ BUILT 2026-12-18 (opt-in, owner to approve the look): `life.feet` (distance-matched feet from `walkAt`), `life.robeStride` (hem opens over the striding foot), real step via `rigGait('normal', {match: 'look'})`; QA comp `WalkStrideTest` (`--props='{"who":"christ"}'` / `basil` for other costumes). Was: robe-stride hem + feet prop in Person (body P2–P4, physics patches 1–2, 4) | Real step lengths without the robe blocking them: the biggest realism gain in walking shots. Show the owner a side-by-side before adopting. |
 | R2 | `faceLife` prop and blinks from `performance` in CharacterRig (face P3, P9) | One prop turns the face engines on; a performed grief or shock gets its own blinks. |
 | R3 | Continuous mouth shape in Person (face P4) | Ends viseme snapping and keeps a sad or joyful mouth while speaking: the biggest gain in talking close-ups. |
 | R4 | Hip/shoulder tilt split (body P5) + hand arcs (body P6) | Real contrapposto; hands never pass through the torso. |
