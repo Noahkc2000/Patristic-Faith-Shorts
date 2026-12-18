@@ -167,3 +167,19 @@ on every metaphor. Worked example: docs/bury/script.md.
 
 ## 2026-12-18 PRO UPGRADE — camera kit + continuity checker (opt-in)
 `src/engine/camera/` (report `docs/research/2026-12-18_UPGRADE/04_CAMERA.md`, SHOT MENU §3): `Lens.ts` (mm ↔ FOV, depth of field), `operate()` (a camera operator: dead/soft zones, look-ahead, lead room), `shot()` / `otsShot(…, lineSide)` / `HOLY.*` presets + `reverenceIssues`, `Moves.ts` (pushIn, arc, crane, dollyZoom, whipPan, rackTo, landOn, cutOnAction, J/L cuts), `shake3` by cause. ⚠ `overShoulder`: FLIP `side` for the reverse shot (keeping the same side crosses the 180° line), or use `otsShot` with one `lineSide`. Write `docs/<video>/shots.json` and run `npx tsx tools/qa_continuity.ts docs/<video>/shots.json` (180° line, 30° rule, eyelines, screen direction, coverage); cut points come from `--rhythm src/data/<name>_words.json`. In 9:16 two people go in DEPTH, never side by side in a medium shot. QA comp `CameraUpgradeTest`.
+
+## 2026-12-18 MASTERY 6/7 — CAMERA LANGUAGE (cinematography doctrine, opt-in tools)
+Before any camera work read `references/CAMERA_DOCTRINE.md` (12 laws + the approach checklist). Then:
+1. Fill the per-video CAMERA LANGUAGE CARD (`references/CAMERA_LANGUAGE_CARD.md`: grammar, roles, reverent ids, screen sides,
+   lens set, intensity 0–10 per section, Block contrast plan, the flip) as `docs/<video>/camera_card.json`, and run
+   `npx tsx tools/plan_camera.ts docs/<video>/camera_card.json` (no FAIL; fix MOVE_MONOTONY, NO_STILLNESS, SCALE, INTENSITY,
+   EYE_JUMP). After building: `--audit docs/<video>/shots.json`. Worked example: `docs/goliath/camera_card_v3.json`.
+2. Lens, camera height, angle and move meanings: `references/LENS_AND_MOVE_MEANING.md`. 9:16 framing: `references/VERTICAL_COMPOSITION.md`
+   (our cartoon heads are big — use `RIG_H` sizes and `otsShot(…, {back: 1.45, out: 1.0})`).
+3. 3D rigs (`src/engine/camera/Rigs.ts`): `jibArc`, `craneReveal` (returns `clearsAt` — land the word there), `wipeWalker` /
+   `wipeCoverage` / `wipeTime` (hide a cut in a foreground body), `rackFocus` + `stageFocus` → `World3DStage focus={…}`
+   (opt-in depth of field), the scale kit `scaleFrame` / `scaleReads` / `giantTime` / `giantRenderScale`.
+4. On every draft: `python3 tools/qa_eyetrace.py draft.mp4 --plan docs/<video>/shots.json --sheet out/<video>_eyetrace.png`
+   (focal point before vs after each cut; WARN > 0.33 frame widths). QA comp `CinematographyTest` (dolly-zoom, crane reveal,
+   foreground wipe, rack focus, OTS pair both ways, scale wrong vs right). Research + Goliath v2 audit:
+   `docs/research/MASTERY_2026-12/06_CINEMATOGRAPHY.md`; the Goliath v3 plan: `docs/goliath/camera_plan_v3.md`.

@@ -1,0 +1,585 @@
+{
+ "card": {
+  "video": "David vs Goliath v3",
+  "grammar": "scale-contrast",
+  "idea": "Goliath is always filmed from a boy's eye height (1.5 m), looking up, cut by the frame top, with a normal man beside him for scale; David is filmed level and close. When the stone strikes, the camera FLIPS: Goliath is seen from above and far, David from slightly below.",
+  "cast": {
+   "goliath": "threat",
+   "bearer": "witness",
+   "david": "hero",
+   "soldiers": "witness",
+   "saul": "authority",
+   "coat": "object",
+   "stones": "object",
+   "hair": "object",
+   "card": "text",
+   "valley": "place",
+   "sling": "object"
+  },
+  "reverent": [
+   "david"
+  ],
+  "screenSide": {
+   "david": "L",
+   "goliath": "R",
+   "saul": "R",
+   "bearer": "R"
+  },
+  "lensSet": [
+   24,
+   35,
+   50,
+   65,
+   85,
+   100
+  ],
+  "flipAt": 40.02,
+  "sections": [
+   {
+    "from": 0,
+    "to": 4.19,
+    "label": "hook",
+    "intensity": 7
+   },
+   {
+    "from": 4.19,
+    "to": 6.65,
+    "label": "flash-forward",
+    "intensity": 8
+   },
+   {
+    "from": 6.65,
+    "to": 11.04,
+    "label": "ledger",
+    "intensity": 5
+   },
+   {
+    "from": 11.04,
+    "to": 16.11,
+    "label": "forty days",
+    "intensity": 4
+   },
+   {
+    "from": 16.11,
+    "to": 25.82,
+    "label": "David arrives",
+    "intensity": 3
+   },
+   {
+    "from": 25.82,
+    "to": 30.32,
+    "label": "the scoff",
+    "intensity": 6
+   },
+   {
+    "from": 30.32,
+    "to": 36.02,
+    "label": "the sling (re-hook)",
+    "intensity": 6
+   },
+   {
+    "from": 36.02,
+    "to": 40.02,
+    "label": "the answer",
+    "intensity": 8
+   },
+   {
+    "from": 40.02,
+    "to": 43.62,
+    "label": "the fall",
+    "intensity": 10
+   },
+   {
+    "from": 43.62,
+    "to": 47.72,
+    "label": "never thanked",
+    "intensity": 4
+   },
+   {
+    "from": 47.72,
+    "to": 50.1,
+    "label": "payoff",
+    "intensity": 6
+   }
+  ],
+  "contrast": [
+   {
+    "component": "space",
+    "affinity": "David's shots: deep, level, calm lens (65–85 mm)",
+    "contrast": "Goliath's shots: 24–35 mm from 1.5 m up close, steep perspective, head through the frame top"
+   },
+   {
+    "component": "movement",
+    "affinity": "holds and slow pushes around David",
+    "contrast": "Goliath's heavy slow walk toward the lens; the fall; the only shake is the stone's hit"
+   },
+   {
+    "component": "tone",
+    "affinity": "soft late-morning light on David",
+    "contrast": "hard sun flaring on the bronze, dark shadow under the helmet; the scan isolates the bare forehead"
+   }
+  ],
+  "notes": [
+   "David = reverence guard (owner): no worm's-eye, dutch, punch or whip on him; the loop is a hard cut on the sling's whirl, not a whip.",
+   "Goliath has NO height number on screen; build him 2.6–2.9 m (v2 eyes 2.7 m) and render at scale height/1.75."
+  ]
+ },
+ "beats": [
+  {
+   "id": "B1 hook: 125 lb of bronze",
+   "t0": 0,
+   "t1": 1.8,
+   "kind": "hook",
+   "subject": "goliath",
+   "key": 1.12,
+   "why": "the giant fills the frame from a boy's height; the spear butt lands on 'hundred'",
+   "move": "pushIn",
+   "size": "MS",
+   "mm": 24,
+   "elev": -24,
+   "yaw": -28,
+   "camHeightM": 1.5,
+   "eye": {
+    "x": 0.55,
+    "y": 0.3
+   },
+   "tags": [
+    "hook"
+   ]
+  },
+  {
+   "id": "B2 the scale coat",
+   "t0": 1.8,
+   "t1": 4.19,
+   "kind": "proof",
+   "subject": "coat",
+   "key": 3.04,
+   "why": "count the scales — the camera slides across them as the number lands",
+   "move": "truck",
+   "size": "INSERT",
+   "mm": 85,
+   "elev": -10,
+   "yaw": -20,
+   "eye": {
+    "x": 0.55,
+    "y": 0.4
+   }
+  },
+  {
+   "id": "B3a one stone (POV from the sling)",
+   "t0": 4.19,
+   "t1": 5.4,
+   "kind": "rehook",
+   "subject": "goliath",
+   "key": 4.29,
+   "why": "flash-forward from David's sling hand: the stone leaves the lens and flies through the depth at the giant",
+   "move": "hold",
+   "size": "WS",
+   "mm": 24,
+   "elev": -8,
+   "yaw": -12,
+   "camHeightM": 1.3,
+   "eye": {
+    "x": 0.55,
+    "y": 0.36
+   },
+   "tags": [
+    "pov"
+   ]
+  },
+  {
+   "id": "B3b found the spot it missed",
+   "t0": 5.4,
+   "t1": 6.65,
+   "kind": "rehook",
+   "subject": "goliath",
+   "key": 5.49,
+   "why": "ECU: the stone FREEZES a hand's width from the bare forehead, then rewinds out of frame",
+   "move": "hold",
+   "size": "ECU",
+   "mm": 100,
+   "elev": -12,
+   "yaw": -30,
+   "eye": {
+    "x": 0.55,
+    "y": 0.36
+   }
+  },
+  {
+   "id": "B4 the ledger (tilt down the kit)",
+   "t0": 6.65,
+   "t1": 11.04,
+   "kind": "proof",
+   "subject": "goliath",
+   "key": 8.8,
+   "why": "the eye follows each named item: helmet → spear tip; push onto the iron head on 'fifteen'",
+   "move": "tiltReveal",
+   "size": "FS",
+   "mm": 35,
+   "elev": -18,
+   "yaw": -24,
+   "camHeightM": 1.5,
+   "eye": {
+    "x": 0.58,
+    "y": 0.28
+   }
+  },
+  {
+   "id": "B5 forty days (jib over Israel)",
+   "t0": 11.04,
+   "t1": 14.95,
+   "kind": "establish",
+   "subject": "valley",
+   "key": 14.1,
+   "why": "rise over the backs of Israel's men to reveal the empty gap nobody crosses, Goliath small in it",
+   "move": "jib",
+   "size": "EWS",
+   "mm": 24,
+   "elev": 12,
+   "yaw": -15,
+   "eye": {
+    "x": 0.58,
+    "y": 0.42
+   }
+  },
+  {
+   "id": "B6 nobody went",
+   "t0": 14.95,
+   "t1": 16.11,
+   "kind": "reaction",
+   "subject": "soldiers",
+   "why": "the shame lands — the camera does not move",
+   "move": "hold",
+   "size": "MS",
+   "mm": 50,
+   "elev": 6,
+   "yaw": 30,
+   "eye": {
+    "x": 0.5,
+    "y": 0.3
+   }
+  },
+  {
+   "id": "B7 David arrives",
+   "t0": 16.11,
+   "t1": 19.08,
+   "kind": "introduce",
+   "subject": "david",
+   "key": 18.05,
+   "why": "we walk WITH him through the camp; tent ropes and a spear rack wipe the lens; he travels screen-right toward the valley",
+   "move": "follow",
+   "size": "FS",
+   "mm": 35,
+   "elev": 2,
+   "yaw": 25,
+   "camHeightM": 1.5,
+   "eye": {
+    "x": 0.42,
+    "y": 0.26
+   }
+  },
+  {
+   "id": "B8 Saul's armour",
+   "t0": 19.08,
+   "t1": 21.39,
+   "kind": "action",
+   "subject": "david",
+   "key": 20.55,
+   "why": "high on the boy: the king's helmet swallows him (Saul towers, a head taller)",
+   "move": "hold",
+   "size": "MS",
+   "mm": 50,
+   "elev": 10,
+   "yaw": 28,
+   "eye": {
+    "x": 0.45,
+    "y": 0.32
+   }
+  },
+  {
+   "id": "B9 he takes it off",
+   "t0": 21.39,
+   "t1": 22.72,
+   "kind": "reaction",
+   "subject": "david",
+   "key": 22.13,
+   "why": "cut on the action (hands on the brim); the push lands on his face as it is uncovered on 'off'",
+   "move": "pushIn",
+   "size": "MCU",
+   "mm": 65,
+   "elev": -2,
+   "yaw": -24,
+   "eye": {
+    "x": 0.47,
+    "y": 0.33
+   }
+  },
+  {
+   "id": "B10 five smooth stones (POV)",
+   "t0": 22.72,
+   "t1": 25.82,
+   "kind": "insert",
+   "subject": "stones",
+   "key": 24.34,
+   "why": "his eyes: rack from the water's glitter to the stone in his hand, five times counted",
+   "move": "rack",
+   "size": "INSERT",
+   "mm": 50,
+   "elev": 60,
+   "yaw": 0,
+   "eye": {
+    "x": 0.5,
+    "y": 0.45
+   },
+   "tags": [
+    "pov",
+    "insert"
+   ]
+  },
+  {
+   "id": "B11 Goliath scoffed (OTS David)",
+   "t0": 25.82,
+   "t1": 27.28,
+   "kind": "threat",
+   "subject": "goliath",
+   "key": 25.92,
+   "why": "over David's shoulder, up at the giant stepping in behind his shield-bearer (the reference man)",
+   "move": "hold",
+   "size": "FS",
+   "mm": 35,
+   "elev": -20,
+   "yaw": -30,
+   "camHeightM": 1.35,
+   "eye": {
+    "x": 0.6,
+    "y": 0.27
+   },
+   "tags": [
+    "ots"
+   ]
+  },
+  {
+   "id": "B12 'Am I a dog…'",
+   "t0": 27.28,
+   "t1": 30.32,
+   "kind": "dialogue",
+   "subject": "goliath",
+   "key": 29.62,
+   "why": "closer and lower on his sneer; he jabs the spear on 'sticks'",
+   "move": "pushIn",
+   "size": "MCU",
+   "mm": 50,
+   "elev": -18,
+   "yaw": -40,
+   "camHeightM": 1.5,
+   "eye": {
+    "x": 0.58,
+    "y": 0.31
+   }
+  },
+  {
+   "id": "B13a but a sling (insert)",
+   "t0": 30.32,
+   "t1": 31.4,
+   "kind": "rehook",
+   "subject": "sling",
+   "key": 30.42,
+   "why": "the pouch whips round past the lens — a weapon, not a toy",
+   "move": "hold",
+   "size": "INSERT",
+   "mm": 85,
+   "elev": -4,
+   "yaw": 30,
+   "eye": {
+    "x": 0.45,
+    "y": 0.36
+   }
+  },
+  {
+   "id": "B13b is no stick (arc on David)",
+   "t0": 31.4,
+   "t1": 32.4,
+   "kind": "rehook",
+   "subject": "david",
+   "key": 31.54,
+   "why": "the turn: arc 20° round David as the sling whirls; Israel's hill swings away, the Philistine line swings in",
+   "move": "arc",
+   "size": "MS",
+   "mm": 50,
+   "elev": -6,
+   "yaw": 26,
+   "eye": {
+    "x": 0.44,
+    "y": 0.3
+   }
+  },
+  {
+   "id": "B14 Judges 20:16 card",
+   "t0": 32.4,
+   "t1": 34.45,
+   "kind": "scripture",
+   "subject": "card",
+   "why": "read the verse — the page is still",
+   "move": "hold",
+   "size": "INSERT",
+   "mm": 85,
+   "elev": 0,
+   "yaw": 0,
+   "eye": {
+    "x": 0.5,
+    "y": 0.36
+   }
+  },
+  {
+   "id": "B15 a hair (insert)",
+   "t0": 34.45,
+   "t1": 36.02,
+   "kind": "insert",
+   "subject": "hair",
+   "key": 34.58,
+   "why": "one hair in the sun; the stone flicks past left→right (David's side to Goliath's)",
+   "move": "rack",
+   "size": "ECU",
+   "mm": 100,
+   "elev": 0,
+   "yaw": 10,
+   "eye": {
+    "x": 0.5,
+    "y": 0.4
+   }
+  },
+  {
+   "id": "B16a all that bronze (the scan)",
+   "t0": 36.02,
+   "t1": 38.35,
+   "kind": "answer",
+   "subject": "goliath",
+   "key": 37.4,
+   "why": "from a boy's height a gold scan line runs down the bronze from helmet to greaves; each piece dims as it is covered",
+   "move": "tiltReveal",
+   "size": "FS",
+   "mm": 35,
+   "elev": -20,
+   "yaw": -26,
+   "camHeightM": 1.5,
+   "eye": {
+    "x": 0.57,
+    "y": 0.3
+   }
+  },
+  {
+   "id": "B16b bare: his forehead",
+   "t0": 38.35,
+   "t1": 40.02,
+   "kind": "answer",
+   "subject": "goliath",
+   "key": 39.13,
+   "why": "the answer: push into an ECU of the one bare spot as it stays lit",
+   "move": "pushIn",
+   "size": "ECU",
+   "mm": 100,
+   "elev": -14,
+   "yaw": -22,
+   "eye": {
+    "x": 0.55,
+    "y": 0.34
+   }
+  },
+  {
+   "id": "B17 the stone sank in",
+   "t0": 40.02,
+   "t1": 41.61,
+   "kind": "impact",
+   "subject": "goliath",
+   "key": 40.84,
+   "why": "profile from David's side, still camera — the hit is the event (2-frame flash, 4 px shake on Goliath only)",
+   "move": "hold",
+   "size": "MCU",
+   "mm": 65,
+   "elev": -6,
+   "yaw": -70,
+   "eye": {
+    "x": 0.58,
+    "y": 0.32
+   },
+   "tags": [
+    "flip"
+   ]
+  },
+  {
+   "id": "B18 the giant fell (THE FLIP)",
+   "t0": 41.61,
+   "t1": 43.62,
+   "kind": "action",
+   "subject": "goliath",
+   "key": 42.47,
+   "why": "seen from ABOVE at last: high and far, he falls face-down toward David; dust; the helmet rolls",
+   "move": "hold",
+   "size": "WS",
+   "mm": 35,
+   "elev": 30,
+   "yaw": -20,
+   "eye": {
+    "x": 0.55,
+    "y": 0.45
+   }
+  },
+  {
+   "id": "B19 never thanked the sling",
+   "t0": 43.62,
+   "t1": 45.77,
+   "kind": "reaction",
+   "subject": "david",
+   "key": 44.72,
+   "why": "stillness: the sling slips from his fingers; he looks up",
+   "move": "hold",
+   "size": "MCU",
+   "mm": 65,
+   "elev": -8,
+   "yaw": 24,
+   "eye": {
+    "x": 0.47,
+    "y": 0.33
+   }
+  },
+  {
+   "id": "B20 he'd already shouted why",
+   "t0": 45.77,
+   "t1": 47.72,
+   "kind": "turn",
+   "subject": "david",
+   "key": 47.03,
+   "why": "crane up with his raised hand toward heaven (hope, rising)",
+   "move": "craneUp",
+   "size": "MS",
+   "mm": 50,
+   "elev": -10,
+   "yaw": 30,
+   "eye": {
+    "x": 0.45,
+    "y": 0.3
+   }
+  },
+  {
+   "id": "B21 the battle is the Lord's",
+   "t0": 47.72,
+   "t1": 50.1,
+   "kind": "payoff",
+   "subject": "david",
+   "key": 48.8,
+   "why": "low 3/4 slow push (6 %) landing on 'Lord's', light behind him; hard cut on the sling's whirl into frame 0 (eyes at the same spot)",
+   "move": "pushIn",
+   "size": "CU",
+   "mm": 85,
+   "elev": -12,
+   "yaw": 22,
+   "eye": {
+    "x": 0.52,
+    "y": 0.32
+   },
+   "tags": [
+    "payoff"
+   ]
+  }
+ ]
+}

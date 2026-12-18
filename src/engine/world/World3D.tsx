@@ -23,6 +23,7 @@ import React, {useLayoutEffect, useMemo, useRef} from 'react';
 import * as THREE from 'three';
 import {ThreeCanvas} from '@remotion/three';
 import {PerspectiveCamera} from '@react-three/drei';
+import {useFrame} from '@react-three/fiber';
 import {CharacterStyleContext} from '../../characters/Person';
 import {type Cam3, type Char3, type V3, InkBox, InkCylinder, LightRig3D, CharacterShadow, SurfaceMat, makeCamera, project, RIG_HEIGHT, W3, H3} from '../Stylized3DEnvironment';
 import {ContactAO, PaintedMat} from '../PaintedLight';
@@ -109,12 +110,15 @@ export function place3D(id: string, X: number, Z: number, draw: (s: {x: number; 
 const SHADOW_ONLY_MAT = new THREE.MeshBasicMaterial({colorWrite: false, depthWrite: false});
 const ShadowOnly: React.FC<{children: React.ReactNode}> = ({children}) => {
   const ref = useRef<THREE.Group>(null);
-  useLayoutEffect(() => {
-    ref.current?.traverse((o) => {
-      if ((o as THREE.Mesh).isMesh) { const m = o as THREE.Mesh; if (m.material !== SHADOW_ONLY_MAT) m.material = SHADOW_ONLY_MAT; }
-      else if ((o as THREE.LineSegments).isLine || (o as THREE.Points).isPoints) o.visible = false;
-    });
+  const hide = () => ref.current?.traverse((o) => {
+    if ((o as THREE.Mesh).isMesh) { const m = o as THREE.Mesh; if (m.material !== SHADOW_ONLY_MAT) m.material = SHADOW_ONLY_MAT; }
+    else if ((o as THREE.LineSegments).isLine || (o as THREE.Points).isPoints) o.visible = false;
   });
+  useLayoutEffect(hide);
+  // glTF props (GLTFProp) load AFTER the first layout pass and would draw with their own (unlit → black) material in the
+  // extra canvases — re-hide right before every frame is drawn (fix 2026-12-18, Mastery 6/7: a black wicker basket floated
+  // over a person standing in front of a stall in CinematographyTest)
+  useFrame(hide);
   return <group ref={ref}>{children}</group>;
 };
 
@@ -142,7 +146,12 @@ export type World3DStageProps = {
   overlay?: React.ReactNode;
   /** re-draw the rest of the set as invisible shadow casters in the extra canvases (default true) */
   shadowCasters?: boolean;
+  /** OPT-IN depth of field (Mastery 6/7 cinematography, 2026-12-18): CSS blur in px for the back canvas, each mid canvas
+   *  (far → near, the same order as the mid bands), the foreground canvas, and each character by its view depth. Build it from a lens with
+   *  `stageFocus()` (camera/Rigs.ts) and pull focus with `rackFocus()`. Leave it out = the stage renders exactly as before. */
+  focus?: {back?: number; mids?: number[]; fore?: number; chars?: (depth: number, id: string) => number};
 };
+const blurStyle = (base: React.CSSProperties, px?: number): React.CSSProperties => (px !== undefined && px > 0.05 ? {...base, filter: `blur(${px.toFixed(2)}px)`} : base);
 
 /** Boundaries closer than `merge` metres are merged (fewer canvases); at most `maxLayers` extra canvases. */
 const bands = (mids: MidPiece[], merge = 1.5, maxLayers = 3) => {
@@ -153,7 +162,7 @@ const bands = (mids: MidPiece[], merge = 1.5, maxLayers = 3) => {
   return out;   // far → near
 };
 
-export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap = (n) => n, set, mids = [], foreground, characters, transparent = true, overlay, shadowCasters = true}) => {
+export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap = (n) => n, set, mids = [], foreground, characters, transparent = true, overlay, shadowCasters = true, focus}) => {
   const cam = makeCamera(camera);
   const keyDir = light.keyDir ?? [-0.55, 0.6, 0.45];
   const outerStyle = React.useContext(CharacterStyleContext);
@@ -168,7 +177,10 @@ export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap =
   const charLayer = (list: typeof placed, key: string) => (
     <CharacterStyleContext.Provider key={key} value={{...outerStyle, faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
       <svg viewBox={`0 0 ${W3} ${H3}`} width={W3} height={H3} style={canvasStyle}>
-        {list.map(({c, feet, scale}) => <g key={c.id}>{c.render({x: feet.x, y: feet.y, scale})}</g>)}
+        {list.map(({c, feet, scale}) => {
+          const px = focus?.chars ? focus.chars(feet.depth, c.id) : 0;
+          return px > 0.05 ? <g key={c.id} style={{filter: `blur(${px.toFixed(2)}px)`}}>{c.render({x: feet.x, y: feet.y, scale})}</g> : <g key={c.id}>{c.render({x: feet.x, y: feet.y, scale})}</g>;
+        })}
       </svg>
     </CharacterStyleContext.Provider>
   );
@@ -179,7 +191,7 @@ export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap =
     layers.push(charLayer(placed.filter((p) => zOf(p.c) <= prev && zOf(p.c) > b), `c${k}`));
     const near = mids.filter((m) => m.z <= b), rest = mids.filter((m) => m.z > b);
     layers.push(
-      <ThreeCanvas key={`m${k}`} width={W3} height={H3} shadows style={canvasStyle} gl={{antialias: true, alpha: true}}>
+      <ThreeCanvas key={`m${k}`} width={W3} height={H3} shadows style={blurStyle(canvasStyle, focus?.mids?.[k])} gl={{antialias: true, alpha: true}}>
         {camEl}
         <LightRig3D {...light} bg={null} />
         {wrap(<>
@@ -193,7 +205,7 @@ export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap =
   layers.push(charLayer(placed.filter((p) => zOf(p.c) <= prev), 'cN'));
   return (
     <div style={{position: 'absolute', inset: 0, width: W3, height: H3}}>
-      <ThreeCanvas width={W3} height={H3} shadows style={canvasStyle} gl={transparent ? {antialias: true, alpha: true} : {antialias: true}}>
+      <ThreeCanvas width={W3} height={H3} shadows style={blurStyle(canvasStyle, focus?.back)} gl={transparent ? {antialias: true, alpha: true} : {antialias: true}}>
         {camEl}
         <LightRig3D {...light} {...(transparent ? {bg: null} : {})} />
         {wrap(<>{set}{mids.map((m, i) => <React.Fragment key={i}>{m.node}</React.Fragment>)}</>)}
@@ -202,7 +214,7 @@ export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap =
       {layers}
       {overlay && <svg viewBox={`0 0 ${W3} ${H3}`} width={W3} height={H3} style={canvasStyle}>{overlay}</svg>}
       {foreground && (
-        <ThreeCanvas width={W3} height={H3} style={canvasStyle} gl={{antialias: true, alpha: true}}>
+        <ThreeCanvas width={W3} height={H3} style={blurStyle(canvasStyle, focus?.fore)} gl={{antialias: true, alpha: true}}>
           {camEl}
           <LightRig3D {...light} bg={null} shadows={false} />
           {wrap(foreground)}

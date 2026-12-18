@@ -13,3 +13,7 @@ export * from './Continuity';
 export * from './EditRhythm';
 export {CameraFrame} from './CameraFrame';
 export {BlockingDiagram} from './BlockingDiagram';
+/* Mastery 6/7 cinematography (2026-12-18): CameraLanguage (one grammar per video, intensity graph, plan + check) ·
+   Rigs (jib/crane reveal, foreground wipe, rack focus + stage DOF, the scale kit). Doc docs/research/MASTERY_2026-12/06_CINEMATOGRAPHY.md */
+export * from './CameraLanguage';
+export * from './Rigs';
