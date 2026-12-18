@@ -109,3 +109,6 @@ public/christmas/
 projects/bolts/audio/
 # CMU motion capture downloads (mastery workstream 2, 2026-12-17): raw data, 79 MB, re-download with tools/mocap_curves.py notes
 assets/mocap/
+
+# machine-specific sound index (absolute paths, private library names) — rebuild with tools/sfx_index.py
+docs/SFX_INDEX.json

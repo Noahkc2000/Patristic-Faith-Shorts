@@ -109,6 +109,7 @@ import {CameraUpgradeTest} from './engine/camera/CameraUpgradeTest';
 import {SecondaryPhysicsTest} from './engine/secondary/SecondaryPhysicsTest';
 import {MotionUpgradeTest} from './engine/motion/MotionUpgradeTest';
 import {LivingWorldTest, LIVING_WORLD_FRAMES} from './engine/world/LivingWorldTest';
+import {SoundPlannerTest, SOUND_TEST_FRAMES} from './engine/sound/SoundPlannerTest';
 import {WalkStrideTest} from './engine/motion/WalkStrideTest';
 import {BioBodyTest, BioFaceTest} from './engine/BiomechanicsTest';
 import {PrayerPoseTest} from './prayer/PrayerTest';
@@ -288,6 +289,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SecondaryPhysicsTest" component={SecondaryPhysicsTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="MotionUpgradeTest" component={MotionUpgradeTest} durationInFrames={360} fps={FPS} width={W} height={H} />
     <Composition id="LivingWorldTest" component={LivingWorldTest} durationInFrames={LIVING_WORLD_FRAMES} fps={FPS} width={W} height={H} />
+    <Composition id="SoundPlannerTest" component={SoundPlannerTest} durationInFrames={SOUND_TEST_FRAMES} fps={FPS} width={W} height={H} />
     <Composition id="WalkStrideTest" component={WalkStrideTest} durationInFrames={420} fps={FPS} width={W} height={H} />
     <Composition id="BioBodyTest" component={BioBodyTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="BioFaceTest" component={BioFaceTest} durationInFrames={180} fps={FPS} width={W} height={H} />

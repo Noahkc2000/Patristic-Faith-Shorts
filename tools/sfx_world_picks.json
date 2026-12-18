@@ -1,0 +1,333 @@
+{
+ "_about": "Sources for the WORLD sound slots (src/engine/sound/WorldSounds.ts). Built by: python tools/sfx_prep_world.py -> public/sfx_lib/world/ (git-ignored). Prefixes: LIB: = C:/Users/user/SFX_Library, FC: = public/sfx_lib/filmcow, PRIV: = ../afa-sfx-private/library, SFX: = public/sfx. Each source: a path string, or {path, start, dur} (cut a part), {path, segments:{n,min,max}} (split a recording at its quiet gaps and keep the n loudest segments min..max s long), {path, onsets:{n,len}} (cut n single hits of len s at the strongest onsets). Missing files are skipped with a warning. Gaps (no legal file yet): bird.swift, bird.lark, bird.raven, bird.kite, bird.wings, hoof.horse(only gallop), vox.goat, human.gasp, bed.battle.camp - see the sound-design skill LIBRARY.md for where to get them.",
+ "bed.town.day": [
+  "LIB:Mixkit/animals/2464_morning_sound_in_a_garden.flac",
+  "LIB:Mixkit/ambience/28_meadow_birds_isolated.flac"
+ ],
+ "bed.town.night": [
+  "LIB:Mixkit/ambience/1789_summer_night_crickets_loop.flac",
+  "LIB:Mixkit/ambience/1787_summer_night_crickets.flac"
+ ],
+ "bed.village.day": [
+  "LIB:Mixkit/animals/7_farm_animals_in_the_morning.flac",
+  "LIB:Commons_PD/rooster/Morning_on_the_farm_1897_.flac"
+ ],
+ "bed.countryside": [
+  "PRIV:amb_nature/Just_Sound_Effects_-_Highlands_of_Norway__AMBSwmp_Meadow_Pipits_calling_many_Insects_humming_Wind_blowing_through_Grass_JSE_HoN_Stereo.flac",
+  "LIB:Mixkit/ambience/28_meadow_birds_isolated.flac"
+ ],
+ "bed.lakeshore": [
+  "PRIV:sea/Just_Sound_Effects_-_Highlands_of_Norway__WATRLap_Small_Waves_sloshing_onto_Rock_Slabs_at_huge_Glacial_Lake__JSE_HoN_Quad.flac",
+  "PRIV:sea/Just_Sound_Effects_-_Rocky_Coast_of_Norw__WATRWave_Soft_Waves_Cliffs_JSE_RCoN_Stereo.flac"
+ ],
+ "bed.sea": [
+  "PRIV:sea/Just_Sound_Effects_-_Rocky_Coast_of_Norw__WATRWave_Medium_Waves_at_Pebble_Beach_JSE_RCoN_Stereo.flac",
+  "FC:O/ocean waves 6.wav"
+ ],
+ "bed.stream": [
+  "LIB:Mixkit/ambience/61_natural_ambience_with_flowing_water_and_birds.flac"
+ ],
+ "bed.garden.dawn": [
+  "LIB:Mixkit/animals/2467_morning_birds_singing.flac",
+  "LIB:Mixkit/animals/17_little_birds_singing_in_the_trees.flac"
+ ],
+ "bed.desert.wind": [
+  "SFX:ambient-wind.mp3"
+ ],
+ "bed.night.insects": [
+  "LIB:Mixkit/ambience/1789_summer_night_crickets_loop.flac",
+  "LIB:Commons_PD/cicada/Chorus_Cicada_singing.flac"
+ ],
+ "bed.rain": [
+  "LIB:Mixkit/ambience/2394_rain_long_loop.flac",
+  "LIB:Mixkit/ambience/2474_light_rain_atmosphere.flac"
+ ],
+ "bed.storm": [
+  "LIB:Mixkit/ambience/2400_heavy_storm_rain_loop.flac",
+  "PRIV:storms/InMotionAudio_-_Back_Garden_Storm__STORM_StormAmbience11_InMotionAudio_BackGardenStorm.flac"
+ ],
+ "bed.fire.camp": [
+  "LIB:Mixkit/ambience/1329_campfire_burning_crackles.flac"
+ ],
+ "bed.interior.stone": [
+  {
+   "path": "SFX:roomtone.mp3",
+   "tile": 30
+  }
+ ],
+ "bed.interior.large": [
+  {
+   "path": "SFX:roomtone.mp3",
+   "tile": 30,
+   "lpf": 2500
+  }
+ ],
+ "bed.cave": [
+  "FC:A/ambience - dripping water 2.wav",
+  "FC:A/ambience - dripping water 1.wav"
+ ],
+ "walla.sparse": [
+  "PRIV:crowds/TheWorkRoom_-_Nigerian_Walla__NIG053.flac",
+  "PRIV:crowds/TheWorkRoom_-_South_African_Walla__SAW002.flac"
+ ],
+ "walla.medium": [
+  "PRIV:crowds/TheWorkRoom_-_Nigerian_Walla__NIG015.flac",
+  "PRIV:crowds/TheWorkRoom_-_South_African_Walla__SAV004.flac"
+ ],
+ "walla.busy": [
+  "PRIV:crowds/Sonik_Sound_Library_-_Spanish_Wallas__CRWDWalla_Crowd_Walla_Dense_Immersive_Group_of_Adults_After_or_Befor_a_Show_Exterior_Spanish-Stereo_KSL_KS014.flac",
+  "PRIV:crowds/TheWorkRoom_-_Nigerian_Walla__NIG065.flac"
+ ],
+ "walla.group": [
+  {
+   "path": "PRIV:crowds/TheWorkRoom_-_South_African_Walla__SAW002.flac",
+   "start": 20,
+   "dur": 40
+  },
+  {
+   "path": "PRIV:crowds/TheWorkRoom_-_Nigerian_Walla__NIG053.flac"
+  },
+  {
+   "path": "PRIV:crowds/TheWorkRoom_-_Nigerian_Walla__NIG015.flac",
+   "start": 40,
+   "dur": 35
+  }
+ ],
+ "walla.tense": [
+  "LIB:Mixkit/ambience/455_male_crowd_whispering_voices.flac"
+ ],
+ "step.stone": [
+  "SFX:step-stone-1.mp3",
+  "SFX:step-stone-2.mp3",
+  "SFX:step-stone-3.mp3",
+  "SFX:step-stone-4.mp3",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_concrete_000.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_concrete_001.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_concrete_002.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_concrete_003.ogg"
+ ],
+ "step.dirt": [
+  "FC:F/footstep dirt 12.wav",
+  "FC:F/footstep dirt 13.wav",
+  "FC:F/footstep dirt 14.wav",
+  "FC:F/footstep dirt 15.wav",
+  "FC:F/footstep dirt 19.wav",
+  "FC:F/footstep dirt 23.wav",
+  "FC:F/footstep dirt 1.wav",
+  "FC:F/footstep dirt 2.wav"
+ ],
+ "step.sand": [
+  "SFX:step-sand-1.mp3",
+  "SFX:step-sand-2.mp3",
+  "SFX:step-sand-3.mp3",
+  "SFX:step-sand-4.mp3",
+  "FC:F/footstep dirt 3.wav",
+  "FC:F/footstep dirt 4.wav",
+  "FC:F/footstep dirt 5.wav",
+  "FC:F/footstep dirt 6.wav"
+ ],
+ "step.wood": [
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_wood_000.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_wood_001.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_wood_002.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_wood_003.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_wood_004.ogg",
+  "SFX:step-wood-1.mp3"
+ ],
+ "step.grass": [
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_grass_000.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_grass_001.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_grass_002.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_grass_003.ogg",
+  "LIB:CC0_lavender/kenney_impactsounds/Audio/footstep_grass_004.ogg",
+  "FC:F/footstep grass light step 6.wav"
+ ],
+ "hoof.donkey": [
+  {
+   "path": "LIB:Mixkit/animals/83_horse_fast_gallop_on_a_concrete_surface.flac",
+   "onsets": {
+    "n": 6,
+    "len": 0.22
+   }
+  }
+ ],
+ "cloth.move": [
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/cloth1.ogg",
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/cloth2.ogg",
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/cloth3.ogg",
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/cloth4.ogg",
+  "SFX:cloth.mp3"
+ ],
+ "vox.donkey": [
+  {
+   "path": "LIB:Commons_PD/donkey/157763_felix-blume_a-donkey-is-braying-in-his-enclosure-in-south-of-france.flac",
+   "segments": {
+    "n": 3,
+    "min": 0.8,
+    "max": 4.5
+   }
+  }
+ ],
+ "vox.sheep": [
+  "LIB:Commons_PD/sheep/Sheep_bleat.flac"
+ ],
+ "vox.rooster": [
+  "LIB:Commons_PD/rooster/Small_rooster_crowing.flac",
+  "LIB:Commons_PD/rooster/Medium_rooster_crowing.flac"
+ ],
+ "vox.hen": [
+  {
+   "path": "LIB:Commons_PD/chicken/Hen_announcing_shes_lain_an_egg.flac",
+   "segments": {
+    "n": 2,
+    "min": 0.3,
+    "max": 2.5
+   }
+  },
+  {
+   "path": "LIB:Commons_PD/chicken/Hens_leaving_coop.flac",
+   "segments": {
+    "n": 1,
+    "min": 0.3,
+    "max": 2.5
+   }
+  }
+ ],
+ "vox.dog": [
+  {
+   "path": "LIB:Mixkit/animals/54_medium_size_angry_dog_bark.flac",
+   "segments": {
+    "n": 3,
+    "min": 0.15,
+    "max": 1.5
+   }
+  }
+ ],
+ "vox.cattle": [
+  "LIB:Mixkit/animals/1744_cow_moo.flac",
+  {
+   "path": "LIB:Commons_PD/ox/Vaca_foda.flac",
+   "segments": {
+    "n": 1,
+    "min": 0.8,
+    "max": 4
+   }
+  }
+ ],
+ "vox.camel": [
+  {
+   "path": "LIB:Commons_PD/camel/Sr._.flac",
+   "segments": {
+    "n": 2,
+    "min": 0.8,
+    "max": 4
+   }
+  }
+ ],
+ "vox.horse": [
+  "LIB:Mixkit/animals/76_intense_horse_stallion_neigh.flac"
+ ],
+ "bird.pigeon": [
+  {
+   "path": "LIB:Mixkit/ambience/74_pigeon_coo_ambiance_sounds.flac",
+   "segments": {
+    "n": 3,
+    "min": 0.4,
+    "max": 3
+   }
+  }
+ ],
+ "bird.sparrow": [
+  {
+   "path": "LIB:Commons_PD/sparrow/Passer_domesticus.flac",
+   "segments": {
+    "n": 4,
+    "min": 0.2,
+    "max": 2.5
+   }
+  }
+ ],
+ "boat.creak": [
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/creak1.ogg",
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/creak2.ogg",
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/creak3.ogg",
+  "FC:C/chair squeak 1.wav"
+ ],
+ "boat.oar": [
+  "FC:W/water moving through 1.wav",
+  "FC:W/water moving through 2.wav",
+  "FC:W/water moving through 3.wav",
+  "FC:W/water moving through 4.wav"
+ ],
+ "water.slap": [
+  "FC:W/water rocks 1.wav",
+  "FC:W/water rocks 2.wav",
+  "FC:W/water rocks 3.wav",
+  "FC:W/water rocks 4.wav"
+ ],
+ "rope.creak": [
+  "FC:R/rope tighten 1.wav",
+  "FC:R/rope tighten 2.wav",
+  "FC:R/rope tighten 3.wav"
+ ],
+ "fire.crackle": [
+  {
+   "path": "LIB:Mixkit/ambience/1329_campfire_burning_crackles.flac",
+   "onsets": {
+    "n": 3,
+    "len": 1.2
+   }
+  }
+ ],
+ "pottery.clink": [
+  "FC:T/teapot on table 1.wav",
+  "FC:T/teapot on table 2.wav",
+  "FC:T/teapot on table 3.wav",
+  "FC:T/teapot on table 4.wav"
+ ],
+ "wood.knock": [
+  "FC:W/wood hit 1.wav",
+  "FC:W/wood hit 2.wav",
+  "FC:W/wood hit 3.wav",
+  "FC:W/wood hit 4.wav"
+ ],
+ "carpentry.far": [
+  "LIB:CC0_lavender/100-CC0-wood-metal-SFX/wood_hammer_01.ogg",
+  "LIB:CC0_lavender/100-CC0-wood-metal-SFX/wood_hammer_02.ogg",
+  "LIB:CC0_lavender/100-CC0-wood-metal-SFX/hammer_01.ogg"
+ ],
+ "metal.armour": [
+  "LIB:CC0_lavender/80-CC0-RPG-SFX/chain_01.ogg",
+  "LIB:CC0_lavender/80-CC0-RPG-SFX/chain_02.ogg",
+  "LIB:CC0_lavender/80-CC0-RPG-SFX/chain_03.ogg"
+ ],
+ "stone.scrape": [
+  "FC:R/rocks handle 1 low.wav",
+  "FC:R/rocks handle 2 low.wav",
+  "FC:R/rocks handle 3 low.wav"
+ ],
+ "paper.scroll": [
+  "FC:P/paper handled 1.wav",
+  "FC:P/paper handled 2.wav",
+  "FC:P/paper handled 3.wav"
+ ],
+ "bird.gull": [
+  {
+   "path": "LIB:Commons_PD/gull/XC707075_herring_gull.mp3",
+   "segments": {
+    "n": 4,
+    "min": 0.3,
+    "max": 2.5
+   }
+  }
+ ],
+ "_pocket": {
+  "_about": "voice-pocket depth (dB, bell at 2.8 kHz, Q 0.7) per bed slot; default -3. Bird-song beds sit right in the narrator's consonant band (qa_phone_mix found a chirp masking a soft 'him'), so they get -6.",
+  "bed.town.day": -6,
+  "bed.village.day": -6,
+  "bed.garden.dawn": -6,
+  "bed.countryside": -6,
+  "bed.stream": -6,
+  "bed.night.insects": -5
+ }
+}

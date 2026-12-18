@@ -52,6 +52,9 @@ no thuds/sub hits, nothing under the hook sentence but the voice.
   disclosure, channel page, trailer, Posts.
 - `references/PLAN_90_DAYS.md` — 17 Dec 2026 → 16 Mar 2027, week by week, plus the weekly routine.
 - Owner summary (plain English): `docs/research/CHANNEL_GROWTH.md`.
+- WORLD SOUND (2026-12-18): `.claude/skills/sound-design/` — place beds, walla, synced footsteps, pause-seeking animal
+  calls, distance + reverb per space, the dynamic voice pocket, `tools/qa_phone_mix.py` (per-word consonant check on a phone
+  model) and the indexed legal sound library (`tools/sfx_find.py`). SOUND_UPGRADE.md here stays the score/signature plan.
 
 ## Never
 Intros, logos or title cards at the start of a Short · "like and subscribe" in the video · clickbait words · a red ✕ on

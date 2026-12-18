@@ -47,6 +47,11 @@ under ≈ 0.005 (−46 dB) plays as SILENCE and quiet fades move in coarse steps
 (`bash tools/prep_music_bed.sh score.mp3 public/sfx/music_<name>.mp3`) with `<MusicBed fileDb={-20}>`.
 Christian channel: use `preset="cinematic"` (apostolic-shorts SKILL.md → Cinematic Animation & Polish Standards).
 
+**WORLD SOUND (2026-12-18, Christian channel):** the place itself — beds per place + hour, crowd walla, footsteps on the
+drawn heel strikes, animals/birds calling only in narration pauses, boats, fire, distance, J/L cuts, a dynamic voice pocket
+and the phone-speaker check — lives in `.claude/skills/sound-design/` (`planSound` → `<SoundScene>` / `tools/sound_premix.py`,
+`tools/qa_phone_mix.py`). This section keeps the transitions (whoosh, pop, riser) and the music bed.
+
 ## 2. Visual hierarchy — the squint test
 - Backgrounds, stone, architecture, terrain and maps: MUTED, HSL saturation ≤ 40 % — `muted(color)`; Stylized3DEnvironment's
   `SurfaceMat` does it automatically.

@@ -26,7 +26,7 @@ const FPS = 30, SCENE = 180;
 const STYLE = {faceStyle: 'storybook' as const, headScale: 1.12, headStretch: [0.9, 1.1] as [number, number], eyeTurn: 'physical' as const, hands: 'defined' as const, handModel: 'true' as const, handSize: 1.15, arms: 'real' as const};
 const INK = '#1B1611';
 const ease = Easing.bezier(0.45, 0, 0.55, 1);
-const truck = (t: number, a: number, b: number, dur = 6) => a + (b - a) * ease(Math.min(1, Math.max(0, t / dur)));
+export const truck = (t: number, a: number, b: number, dur = 6) => a + (b - a) * ease(Math.min(1, Math.max(0, t / dur)));
 
 /* ------------------------------------------------ shared pieces ------------------------------------------------ */
 const Sky: React.FC<{top: string; mid: string; low: string; horizon: number; t: number; clouds?: number; cloudCol?: string; seed?: number}> = ({top, mid, low, horizon, t, clouds = 4, cloudCol = '#FFFFFF', seed = 1}) => {
@@ -125,9 +125,9 @@ const across = (horizon: number, Z: number, camH = 1.6, truckM = 0.25): WalkPath
 };
 
 /* ------------------------------------------------ 1. MARKET ------------------------------------------------ */
-const MARKET = planDensity({place: 'market', hour: 'morning', mood: 'ordinary', shot: 'MS', purpose: 'dialogue'});
+export const MARKET = planDensity({place: 'market', hour: 'morning', mood: 'ordinary', shot: 'MS', purpose: 'dialogue'});
 const marketCast = (i: number) => extraFor(pickRole(MARKET.roles, h01(77, i)), 300 + i, {region: 'judea'});
-const MARKET_WALKERS = planCrossers({
+export const MARKET_WALKERS = planCrossers({
   paths: [across(700, 7.2), across(700, 10.4), across(700, 15), across(700, 21)],
   from: 0, to: 6, perMin: MARKET.crossesPerMin, groupShare: MARKET.groupShare, cast: marketCast, seed: 11,
   lodAt: (Z) => (Z > 12 ? 'far' : 'rig'), speedK: MARKET.speedK,
@@ -136,7 +136,7 @@ const MARKET_PAIR = planGroup({centre: [0, 2.05], specs: [
   {...extraFor('vendor', 41, {region: 'judea'}), heightM: 1.7},
   {...extraFor('woman', 52, {region: 'judea'}), heightM: 1.6, carry: 'none'},
 ], seed: 5, from: 0, to: 6, radius: 0.45});
-const BUYERS = planGroup({centre: [-1.4, 13.2], specs: [extraFor('buyer', 61), extraFor('woman', 62), extraFor('elder', 63)], seed: 8, from: 0, to: 6});
+export const BUYERS = planGroup({centre: [-1.4, 13.2], specs: [extraFor('buyer', 61), extraFor('woman', 62), extraFor('elder', 63)], seed: 8, from: 0, to: 6});
 const TOWN = planTown({seed: 5, region: 'judea', X0: -70, X1: 70, Z0: 75, Z1: 150, rows: 6, rise: 22, density: 0.8, upperShare: 0.3});
 const BACK_ROW: HouseSpec[] = [
   {X: -12, Z: 24, w: 6.5, d: 5, h: 3, region: 'judea', seed: 101, stair: 'right', laundry: true, jars: true},
@@ -201,10 +201,10 @@ const MarketScene: React.FC = () => {
 };
 
 /* ------------------------------------------------ 2. GALILEE SHORE ------------------------------------------------ */
-const SHORE = planDensity({place: 'shore', hour: 'morning', mood: 'ordinary', shot: 'MS', purpose: 'dialogue'});
+export const SHORE = planDensity({place: 'shore', hour: 'morning', mood: 'ordinary', shot: 'MS', purpose: 'dialogue'});
 const SH_HOR = 790, SH_CAMH = 1.1;
 const BOAT_Z = 46, BOAT_X = (t: number) => -10.5 + 2.4 * t;
-const SHORE_WALKERS = planCrossers({
+export const SHORE_WALKERS = planCrossers({
   paths: [across(SH_HOR, 7.4, SH_CAMH)],
   from: 0, to: 6, perMin: SHORE.crossesPerMin, groupShare: SHORE.groupShare, seed: 23, speedK: SHORE.speedK,
   cast: (i) => extraFor(pickRole(SHORE.roles, h01(91, i)), 500 + i, {region: 'galilee'}), lodAt: () => 'rig',
@@ -345,7 +345,7 @@ const ShoreScene: React.FC = () => {
 };
 
 /* ------------------------------------------------ 3. TOMB GARDEN AT DAWN (quiet) ------------------------------------------------ */
-const GARDEN = planDensity({place: 'tombGarden', hour: 'dawn', mood: 'sacred', shot: 'WS', purpose: 'establishing'});
+export const GARDEN = planDensity({place: 'tombGarden', hour: 'dawn', mood: 'sacred', shot: 'WS', purpose: 'establishing'});
 
 /** red anemones (Anemone coronaria — the spring flower of the Judean hills at Passover) and low shrubs */
 const Flowers: React.FC<{g: Ground2D; t: number; seed: number; n: number; X: [number, number]; Z: [number, number]}> = ({g, t, seed, n, X, Z}) => (
@@ -432,13 +432,13 @@ const GardenScene: React.FC = () => {
 const M3_PRESET = {...PAINTED_PRESETS.noon, keyDir: [-0.62, 0.52, 0.42] as V3, fogNear: 22, fogFar: 170, fogAmt: 0.8};
 const M3_RIG = paintedRig(M3_PRESET);
 const M3_HAZE = {near: M3_PRESET.fogNear, far: M3_PRESET.fogFar, color: M3_PRESET.fog[1]};
-const m3Cam = (t: number) => ({pos: [truck(t, -0.3, 0.3), 2.05, 0] as V3, target: [truck(t, -0.12, 0.12), 1.05, -14] as V3, fov: 50});
+export const m3Cam = (t: number) => ({pos: [truck(t, -0.3, 0.3), 2.05, 0] as V3, target: [truck(t, -0.12, 0.12), 1.05, -14] as V3, fov: 50});
 const M3_PATHS = (g: Ground2D) => [8.4, 13.6, 19.4].map((Z) => {
   const v = visibleX(g, Z, 1.8);
   return {a: [v.X0, Z] as P2, b: [v.X1, Z] as P2};
 });
 const M3_G0 = ground3D(m3Cam(3));
-const M3_WALKERS = planCrossers({
+export const M3_WALKERS = planCrossers({
   paths: M3_PATHS(M3_G0), from: 0, to: 6, perMin: MARKET.crossesPerMin, groupShare: MARKET.groupShare, cast: marketCast, seed: 12,
   lodAt: (Z) => (Z > 12 ? 'far' : 'rig'), speedK: MARKET.speedK,
 });
@@ -446,7 +446,7 @@ const M3_PAIR = planGroup({centre: [0.1, 5.3], specs: [
   {...extraFor('vendor', 41, {region: 'judea'}), heightM: 1.7},
   {...extraFor('woman', 52, {region: 'judea'}), heightM: 1.6, carry: 'none'},
 ], seed: 5, from: 0, to: 6, radius: 0.5});
-const M3_BUYERS = planGroup({centre: [3.7, 10.7], specs: [extraFor('buyer', 61), extraFor('woman', 62), extraFor('elder', 63)], seed: 8, from: 0, to: 6, radius: 0.6});
+export const M3_BUYERS = planGroup({centre: [3.7, 10.7], specs: [extraFor('buyer', 61), extraFor('woman', 62), extraFor('elder', 63)], seed: 8, from: 0, to: 6, radius: 0.6});
 const M3_HOUSES: House3DSpec[] = [
   // the back of the square
   {X: -10.5, Z: 23, w: 6, d: 5, h: 3.1, seed: 201, stair: 'right', jars: true},
