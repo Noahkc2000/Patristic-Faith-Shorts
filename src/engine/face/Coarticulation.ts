@@ -167,7 +167,8 @@ export function makeMouthTrack(cues: MouthCue[], o: MouthOpts = {}) {
  * width, and the FACS funnel / press. Uses the FaceX mouth path (rig `mouthX`), so do NOT also pass `viseme`.
  * `weight` 0..1 fades the speech in/out (e.g. 0 while the character is silent).
  */
-export function applyMouth(face: FaceParams, m: MouthParams, weight = 1): FaceParams {
+/** `o.teeth` (opt-in, MASTERY 3/7): also write the upper-teeth amount into FaceX.teeth for the smooth mouth (FaceX.smooth). */
+export function applyMouth(face: FaceParams, m: MouthParams, weight = 1, o: {teeth?: boolean} = {}): FaceParams {
   const w = clamp(weight);
   if (w <= 0) return face;
   const x = {...(face.x ?? {})};
@@ -177,6 +178,7 @@ export function applyMouth(face: FaceParams, m: MouthParams, weight = 1): FacePa
   const open = open0 * (1 - w) + m.jaw * 19 * (1 - 0.9 * m.press) * (1 - 0.6 * m.tuck) * w;
   x.funnel = Math.max(x.funnel ?? 0, m.round * 0.9 * w);
   x.press = Math.max((x.press ?? 0) * (1 - w * m.jaw), (m.press * 0.9 + m.tuck * 0.35) * w);
+  if (o.teeth) x.teeth = Math.max((x.teeth ?? 0) * (1 - w), m.teeth * w);
   // a big smile curve (> 8) with an open jaw draws the open smile (teeth); otherwise keep the curve modest while talking so
   // the rig draws the round talking mouth, not a grin
   const c = curve > 8 ? curve : Math.min(curve, 4);

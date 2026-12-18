@@ -9,6 +9,7 @@ import {backchannelCues} from './Backchannel';
 import {emotionState, makeEmotionTrack, BIBLE_EMOTIONS, bibleEmotionTable, VAD} from './EmotionSpace';
 import {PERF_NAMES} from '../FacePerformance';
 import {phrasesOf} from './faceMath';
+import {makeAUTrack, stressEvents} from './AUFace';
 import type {Word, MouthCue} from './faceMath';
 
 let fails = 0;
@@ -117,6 +118,38 @@ ok('holy guard on all Bible emotions (inner brows ≥ level except zeal, no smir
   void slowStart;
   let maxJ = 0; for (let k = 1; k < 200; k++) maxJ = Math.max(maxJ, Math.abs(E.at(k / fps).face.bl[0] - E.at((k - 1) / fps).face.bl[0]));
   ok('no brow pop > 7 rig units per frame', maxJ <= 7, `max ${maxJ.toFixed(1)}`);
+}
+/* ---------------- MASTERY 3/7: the action-unit face (AUFace.ts) ---------------- */
+{
+  const A = makeAUTrack([[-1, 'neutral'], [1, 'joy'], [5, 'neutral']], {seed: 'qa', until: 8, asym: 0});
+  const t90 = (ch: string, t0: number, up: boolean) => {
+    const a0 = A.at(t0)[ch], a1 = A.at(t0 + 3)[ch];
+    for (let k = 0; k < 120; k++) { const v = A.at(t0 + k / fps)[ch]; if (up ? v >= a0 + 0.9 * (a1 - a0) : v <= a0 + 0.9 * (a1 - a0)) return k / fps; }
+    return 9;
+  };
+  const on12 = t90('AU12L', 1, true), on6 = t90('AU6L', 1, true), off12 = t90('AU12L', 5, false);
+  ok('smile onset ≈ 0.5–0.75 s to 90 % (spontaneous, Schmidt 2006/2009)', on12 >= 0.45 && on12 <= 0.8, `${on12.toFixed(2)} s`);
+  ok('Duchenne cheek (AU6) lands AFTER the lip corners', on6 > on12, `AU6 ${on6.toFixed(2)} s vs AU12 ${on12.toFixed(2)} s`);
+  ok('offset slower than onset (Krumhuber & Kappas 2005)', off12 > on12, `off ${off12.toFixed(2)} s`);
+  const B = makeAUTrack([[-1, 'neutral'], [1, 'surprise']], {seed: 'qa2', until: 4, asym: 0});
+  // 'starts' = passes 5 % of its own target (an absolute threshold would let a bigger AU look earlier)
+  const firstMove = (ch: string) => { const tg = B.at(3.9)[ch]; for (let k = 0; k < 60; k++) if (B.at(1 + k / fps)[ch] > 0.05 * tg) return k; return 99; };
+  ok('brows never start after the jaw (region order: brows 0 f, lids +1 f, mouth +2 f, jaw +3 f, cheeks +4 f)', firstMove('AU1L') <= firstMove('AU26'), `brow f${firstMove('AU1L')} jaw f${firstMove('AU26')}`);
+  let maxJ = 0; for (let k = 1; k < 240; k++) { const f0 = A.faceAt((k - 1) / fps), f1 = A.faceAt(k / fps); maxJ = Math.max(maxJ, Math.abs(f1.bl[0] - f0.bl[0]), Math.abs(f1.m[1] - f0.m[1]), Math.abs(f1.m[2] - f0.m[2])); }
+  ok('AU face: no pop > 3 rig units per frame', maxJ <= 3, `max ${maxJ.toFixed(2)}`);
+  const d1 = JSON.stringify(makeAUTrack([[-1, 'grief']], {seed: 'z'}).faceAt(2.3)), d2 = JSON.stringify(makeAUTrack([[-1, 'grief']], {seed: 'z'}).faceAt(2.3));
+  ok('AU face deterministic', d1 === d2);
+  const H = makeAUTrack([[-1, 'disgust']], {seed: 'h', holy: true}).faceAt(3).x!;
+  ok('holy AU guard: no nose wrinkle / upper-lip raise, grief brow capped', (H.noseWrinkle ?? 0) === 0 && (H.upperLip ?? 0) === 0 && (makeAUTrack([[-1, 'grief']], {holy: true}).faceAt(3).x!.oblique ?? 0) <= 0.35);
+  const C = makeAUTrack([[-1, 'contempt']], {seed: 'c'}).faceAt(3).x!;
+  ok('contempt is one-sided', Math.abs((C.cornerR ?? 0) - (C.cornerL ?? 0)) > 2, `L ${C.cornerL?.toFixed(1)} R ${C.cornerR?.toFixed(1)}`);
+  const words: Word[] = JSON.parse(readFileSync('src/data/joseph_words.json', 'utf8'));
+  const ev = stressEvents(words.filter((w) => w.start < 30));
+  const gaps = ev.slice(1).map((e, i) => e.t - ev[i].t);
+  ok('eyebrow flashes are sparse (≥ 1.7 s apart)', gaps.every((g) => g >= 1.7) && ev.length > 3, `${ev.length} flashes in 30 s`);
+  const E2 = makeAUTrack([[-1, 'neutral']], {seed: 'e', until: 30, emphasis: {words: words.filter((w) => w.start < 30)}});
+  const e0 = ev[1]; let peakT = 0, peak = -1; for (let k = -15; k < 15; k++) { const v = E2.at(e0.t + k / fps).AU2L; if (v > peak) { peak = v; peakT = k / fps; } }
+  ok('brow flash peaks just BEFORE the stressed word (≈ −60 ms, Flecha-García 2010)', peakT <= 0 && peakT >= -0.15, `${(peakT * 1000).toFixed(0)} ms`);
 }
 if (process.argv.includes('--table')) console.log('\n' + bibleEmotionTable());
 console.log(fails ? `\n${fails} FAIL` : '\nALL PASS');

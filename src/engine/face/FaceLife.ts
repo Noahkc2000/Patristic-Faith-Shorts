@@ -24,6 +24,7 @@ import {makeBlinkTrack, BlinkPlan, BlinkFrame} from './BlinkModel';
 import {makeBreathTrack, BreathPlan, BreathFrame} from './Breath';
 import {makeMouthTrack, applyMouth, MouthOpts, MouthParams} from './Coarticulation';
 import {makeEmotionTrack, EmotionKey} from './EmotionSpace';
+import {makeAUTrack, AUCue, AUPlan} from './AUFace';
 import type {MouthCue} from './faceMath';
 import {clamp} from './faceMath';
 
@@ -36,6 +37,10 @@ export type FaceLifePlan = {
   breath?: BreathPlan;
   mouth?: MouthOpts & {cues: MouthCue[]; mode?: 'continuous' | 'discrete'};
   emotion?: {keys: EmotionKey[]; lead?: number};
+  /** MASTERY 3/7 (opt-in): the FACS action-unit face (src/engine/face/AUFace.ts) — muscle-level timing, asymmetry, skin
+   *  lines, eyebrow flashes + nods on stressed words, and the smooth mouth / lid-follows-eye / lid-wipe drawing. When set,
+   *  it supplies the face (`emotion` then only steers head + gaze), and the gaze lid coupling is drawn by the rig instead. */
+  au?: AUPlan & {cues: AUCue[]};
 };
 
 export type FaceLifeFrame = {
@@ -63,6 +68,7 @@ export function makeFaceLife(plan: FaceLifePlan) {
   const M = plan.mouth ? makeMouthTrack(plan.mouth.cues, {fps, ...(holy ? {amount: 0.85} : {}), ...plan.mouth}) : undefined;
   const E = plan.emotion ? makeEmotionTrack(plan.emotion.keys, {holy, fps, lead: plan.emotion.lead}) : undefined;
   const discrete = plan.mouth?.mode === 'discrete';
+  const A = plan.au ? makeAUTrack(plan.au.cues, {fps, holy, ...plan.au}) : undefined;
 
   const at = (t: number): FaceLifeFrame => {
     const g = G?.at(t), b = B?.at(t), br = Br?.at(t), e = E?.at(t);
@@ -71,14 +77,14 @@ export function makeFaceLife(plan: FaceLifePlan) {
     // eyes: GazeEngine in charge; an emotion's own gaze stays as a small bias (25 %), as in FacePerformance look tracks
     const aim: [number, number] = g ? [g.eye[0] + (e ? e.gaze.x * 0.25 : 0), g.eye[1] + (e ? e.gaze.y * 0.25 : 0)] : e ? [e.gaze.x, e.gaze.y] : [0, 0];
     const facePost = (f0: FaceParams): FaceParams => {
-      let f: FaceParams = e ? e.face : f0;
-      if (g) f = {...f, lid: [clamp(f.lid[0] + g.lidAdd, 0, 0.95), f.lid[1], f.lid[2]]};
-      if (m) f = applyMouth(f, m, 1);
+      let f: FaceParams = A ? A.faceAt(t) : e ? e.face : f0;
+      if (g && !A) f = {...f, lid: [clamp(f.lid[0] + g.lidAdd, 0, 0.95), f.lid[1], f.lid[2]]};
+      if (m) f = A ? applyMouth(f, m, 1, {teeth: true}) : applyMouth(f, m, 1);
       if (br && br.mouth > 0 && !talking) f = {...f, m: [f.m[0], f.m[1], f.m[2] + br.mouth * (holy ? 0.6 : 1), f.m[3]]};
       return f;
     };
     return {
-      aim, turn: g?.head.yaw ?? 0, pitch: (g?.head.pitch ?? 0) + (e?.head.pitch ?? 0), tilt: (e?.head.tilt ?? 0) * facing,
+      aim, turn: g?.head.yaw ?? 0, pitch: (g?.head.pitch ?? 0) + (e?.head.pitch ?? 0) + (A ? A.headAt(t).pitch : 0), tilt: (e?.head.tilt ?? 0) * facing,
       headAdd: [-facing * (e?.head.recoil ?? 0), (e?.head.drop ?? 0) - (br?.head ?? 0)],
       life: {...(b ? {blink: b.closure} : {}), ...(g ? {dart: [0, 0] as [number, number]} : {})},
       facePost, viseme: M && discrete ? M.visemeAt(t) : undefined,
@@ -88,5 +94,5 @@ export function makeFaceLife(plan: FaceLifePlan) {
   };
   /** props to hand CharacterRig so its own blinks / darts / breathing don't fight these */
   const rigFlags = {blinks: !B ? true : false, darts: !G ? true : false, breathe: !Br};
-  return {at, rigFlags, tracks: {gaze: G, blink: B, breath: Br, mouth: M, emotion: E}};
+  return {at, rigFlags, tracks: {gaze: G, blink: B, breath: Br, mouth: M, emotion: E, au: A}};
 }

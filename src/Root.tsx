@@ -104,6 +104,7 @@ import {ArmRealismTest, MannerismTest} from './engine/motion/ArmRealismTest';
 import {FaceActingSheet, FaceActingDemo, FACE_SHEET_PAGES} from './engine/FaceActingSheet';
 import {MotionLabTest} from './engine/MotionLabTest';
 import {FaceUpgradeTest} from './engine/face/FaceUpgradeTest';
+import {FaceMasteryTest, FaceMasterySheet, FACE_MASTERY_PAGES} from './engine/face/FaceMasteryTest';
 import {CameraUpgradeTest} from './engine/camera/CameraUpgradeTest';
 import {SecondaryPhysicsTest} from './engine/secondary/SecondaryPhysicsTest';
 import {MotionUpgradeTest} from './engine/motion/MotionUpgradeTest';
@@ -280,6 +281,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MotionLibraryTest" component={MotionLibraryTest} durationInFrames={420} fps={FPS} width={W} height={H} />
     <Composition id="MotionLabTest" component={MotionLabTest} durationInFrames={150} fps={FPS} width={W} height={H} />
     <Composition id="FaceUpgradeTest" component={FaceUpgradeTest} durationInFrames={300} fps={FPS} width={W} height={H} />
+    <Composition id="FaceMasteryTest" component={FaceMasteryTest} durationInFrames={300} fps={FPS} width={W} height={H} />
+    <Composition id="FaceMasterySheet" component={FaceMasterySheet} durationInFrames={FACE_MASTERY_PAGES} fps={FPS} width={W} height={H} />
     <Composition id="CameraUpgradeTest" component={CameraUpgradeTest} durationInFrames={300} fps={FPS} width={W} height={H} />
     <Composition id="SecondaryPhysicsTest" component={SecondaryPhysicsTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="MotionUpgradeTest" component={MotionUpgradeTest} durationInFrames={360} fps={FPS} width={W} height={H} />
