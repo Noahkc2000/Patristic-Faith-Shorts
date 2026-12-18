@@ -1,0 +1,836 @@
+/* David vs Goliath v3 — the 24 beats of docs/goliath/camera_plan_v3.md, filmed in the 3D Valley of Elah.
+   Scale-contrast grammar: Goliath from a boy's eye height (1.5 m), looking up, with a normal man (his shield-bearer) beside him
+   for scale; David level and close; THE FLIP at the fall (Goliath from above and far). Israel / David screen-LEFT, the
+   Philistines / Goliath screen-RIGHT; the stone always flies left → right. ONE shake (the hit, on Goliath). David's reverence
+   guard: no worm's-eye, dutch, punch-in, whip, dolly-zoom or shake on him. No gore: the fall is told by dust, helmet, spear.
+   Cameras are placed like a real operator's: a body at a real height (`bodyAt`), a lens in mm, and where the subject sits on
+   screen (`lookCam`); every move eases (film / sine), never linear. Picture heights never go under ~2 m on Goliath and ~1.1 m on
+   David, so the rig's ink line stays ≤ ~4 px per rig unit (a true ECU of a 2D rig only fattens the lines). */
+import React from 'react';
+import {AbsoluteFill} from 'remotion';
+import {type Char3, type V3} from '../../engine/Stylized3DEnvironment';
+import {type Cam3, projectPoint, aimRotate} from '../../engine/camera/Lens';
+import {stageFocus} from '../../engine/camera/Rigs';
+import {dustPlume, impactSpec, topple, toppleDuration} from '../../engine/secondary/ImpactKit';
+import {GAIT_STYLES, personWalk, rigGait} from '../../engine/motion/Gait';
+import {plantedStride} from '../../engine/PhysicsEngine';
+import {Look} from '../../characters/Person';
+import {BreadBundle, GiantSpear, HangingSling, HelmetProp, Ledger, RoundShield, Sling, Staff, Stone} from '../GoliathSets';
+import {BEARER, DAVID, DAVID_ARMED, GOLIATH, SAUL, SOLDIERS} from '../GoliathCast';
+import {FONT, Label, SERIF, Stamp} from '../../joseph/JosephScenes';
+import {PovHand} from '../../war/WarScenes';
+import {BEARER_AT, DAV, DAV_LIFE, Frame3D, GOL, GOL_LIFE, H_BEARER, H_DAV, H_GOL, H_SAUL, H_SOLDIER, P2, Rig3, SAUL_LIFE, SOLD_LIFE, SUN, T, WIND,
+  armyChars, at3, bodyAt, clamp, distFor, easeIn, easeOut, eyeM, filmEase, frameFig, hero, lerp, lookCam, mannFor, on, sineEase, smooth} from './GoliathKitV3';
+import {brookX, h01} from './ElahSet3D';
+import {ShotProps} from '../goliathTimes';
+
+export const CUT1 = 1.8;
+type Acting = React.ComponentProps<typeof Rig3>['acting'];
+/** a camera shake (the ONE impact of the video, on Goliath; never on David) */
+const shake = (cam: Cam3, t: number, at: number, px: number, frames = 5): Cam3 => {
+  const u = (t - at) * 30;
+  if (u < 0 || u > frames) return cam;
+  const a = (px / 1920) * (cam.fov * Math.PI / 180) * Math.exp(-u / (frames * 0.45));
+  return aimRotate(cam, a * Math.sin(u * 2.7) * 0.6, a * Math.cos(u * 3.3));
+};
+const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
+  <svg viewBox="0 0 1080 1920" width={1080} height={1920} style={{position: 'absolute', inset: 0}}>{children}</svg>
+);
+/** a 3D point → screen + px per metre there */
+const scr = (cam: Cam3, p: V3) => { const a = projectPoint(cam, p), b = projectPoint(cam, [p[0], p[1] + 1, p[2]]); return {x: a.x, y: a.y, ppm: Math.max(0.01, a.y - b.y), depth: a.depth}; };
+/** a figure's feet on screen + its rig scale (the same numbers `hero` uses) */
+const figAt = (cam: Cam3, X: number, Z: number, H: number) => {
+  const f = at3(X, Z), a = projectPoint(cam, f), b = projectPoint(cam, [f[0], f[1] + H, f[2]]);
+  return {x: a.x, y: a.y, s: Math.max(0.001, (a.y - b.y) / 700)};
+};
+/** a sling stone at a 3D point (≈ 5 cm across, 1 Sam 17:40), with an optional speed streak back to `streak` */
+const Stone3: React.FC<{cam: Cam3; p: V3; rot: number; streak?: V3}> = ({cam, p, rot, streak}) => {
+  const q = scr(cam, p);
+  if (q.depth < 0.15) return null;
+  const s = Math.max(1.1, Math.min(9, (0.055 * q.ppm) / 32));
+  const tail = streak ? scr(cam, streak) : null;
+  return (
+    <g>
+      {tail && <path d={`M ${q.x} ${q.y} L ${tail.x} ${tail.y}`} stroke="#FFFFFF" strokeWidth={Math.max(4, 22 * s)} strokeLinecap="round" opacity={0.45} />}
+      <Stone x={q.x} y={q.y} s={s} rot={rot} />
+    </g>
+  );
+};
+
+/* ============================== positions + walks ============================== */
+const GOL_C = {X: 4.0, Z: 16.2};             // the confrontation (B11 onward): he has stepped in toward David
+const BEAR_C = {X: 2.6, Z: 15.4};            // the shield-bearer goes before him (17:7, 41)
+const CAMP = {X: -27.5, Z: 24};              // Israel's camp, Saul's tent
+const BROOK_Z = 13;                           // where David chooses the stones
+const FORE_U = -630;                          // the forehead in rig units (v2's FORE_Y)
+const forehead3 = (p: {X: number; Z: number}): V3 => on(p, H_GOL * 0.9);
+type PW = ReturnType<typeof personWalk>;
+/** Goliath: ~57 kg of bronze on him — slower, heavier steps, a bigger hip bob, a small forward lean; the spear hand carries */
+const W_GOL = personWalk(rigGait({...GAIT_STYLES.normal, speed: 1.0, cadence: 96, arm: 0.8, lean: 3, bob: 1.25, lift: 0.8}), {load: 0.5});
+const W_D = personWalk(rigGait('normal'), {load: 0.4});
+/** world speed (m/s) of a walker: the rig moves walkSpeed rig units per second, 700 units = his height */
+const mps = (W: PW, H: number) => W.walkSpeed * H / 700;
+const walkLife = (W: PW, k = 1) => ({stepsPerSec: W.stepsPerSec, stride: {...W.stride, k}});
+/** an explicit hand target that still rides the walk: the arm swings opposite its own leg (×k: 1 free … 0.3 loaded) */
+const walkHands = (t: number, W: PW, seed: number, base: {l: P2; r: P2}, k: {l: number; r: number}, amt = 1) => {
+  const st = plantedStride(t, {speed: W.walkSpeed, stepsPerSec: W.stepsPerSec, seed, duty: W.stride.duty, liftH: W.stride.liftH});
+  const a = W.stride.arm * amt;
+  return {l: [base.l[0] + st.armL * a * k.l, base.l[1] - Math.abs(st.armL * a * k.l) * 0.25] as P2,
+    r: [base.r[0] + st.armR * a * k.r, base.r[1] - Math.abs(st.armR * a * k.r) * 0.25] as P2};
+};
+
+/* ============================== Goliath + his shield-bearer ============================== */
+const PLANT = 1.1;
+/** the spear hand: carried → driven down into the ground on PLANT (accelerating), a small rebound, rest */
+const plantHand = (t: number): P2 => {
+  const y = t < PLANT - 0.35 ? -420 : t < PLANT ? lerp(-420, -330, easeIn((t - (PLANT - 0.35)) / 0.35)) : -330 - 8 * Math.exp(-(t - PLANT) * 9) * Math.cos((t - PLANT) * 20);
+  return [128, y];
+};
+const REST_SPEAR = {l: [-112, -250] as P2, r: [128, -330] as P2};
+/** dust that rolls out along the ground where something strikes it, then lifts and thins, drifting with the wind */
+export const Plume: React.FC<{t: number; at: number; x: number; y: number; seed: number; power?: number; scale?: number; count?: number; life?: number}> = ({t, at, x, y, seed, power = 1, scale = 1, count = 16, life = 1.8}) => {
+  const puffs = dustPlume({seed, tSince: t - at, x, groundY: y, count, power, scale, life, dir: 0, drift: WIND.drift(t, [x, y])[0]});
+  return <g>{puffs.map((p, i) => <ellipse key={i} cx={p.x} cy={p.y} rx={p.r * 1.5} ry={p.r} fill="#D8C8A4" opacity={p.alpha} style={{filter: 'blur(4px)'}} />)}</g>;
+};
+const PLANT_HIT = impactSpec({massKg: 10, speed: 3, material: 'wood'});
+type RigX = Partial<React.ComponentProps<typeof Rig3>>;
+type GolOpts = {hands?: {l: P2; r: P2}; turn?: number; spearGlow?: number; extra?: (x: number, y: number, s: number) => React.ReactNode;
+  wrap?: (n: React.ReactNode, x: number, y: number, s: number) => React.ReactNode; noFace?: boolean; rigX?: RigX};
+/** Goliath (2.9 m) facing screen-left, the spear in his right hand, his left hand at his belt */
+export const goliathChar = (cam: Cam3, t: number, p: {X: number; Z: number} = GOL, o: GolOpts = {}): Char3 => hero('goliath', p.X, p.Z, H_GOL, (x, y, s) => {
+  const body = (
+    <Rig3 look={GOLIATH} x={x} y={y} scale={s} t={t} seed={41} flip pose="spear" hands={o.hands ?? REST_SPEAR} {...(o.noFace ? {} : {fl: GOL_LIFE})} hemAt={x}
+      turn={o.turn ?? 0.25} turnMode="threeQuarter" hold={{r: <GiantSpear up={760} down={300} glow={o.spearGlow ?? 0} />}} handShape={{l: 'relaxed'}}
+      light={SUN} formLight bounce="#D8C49A" lightWrap="#CFE0EE" {...(o.rigX ?? {})} />
+  );
+  return <g>{o.wrap ? o.wrap(body, x, y, s) : body}{o.extra?.(x, y, s)}</g>;
+}, {cam});
+const BEARER_MANN = mannFor(52, 0, 60, {persona: ['calm'], situation: 'waiting', exclude: ['handsBehindBack', 'touchChin', 'beardStroke', 'adjustMantle']});
+/** the shield-bearer: the REFERENCE man (1.72 m) — the big round shield on his arm */
+export const bearerChar = (cam: Cam3, t: number, p: {X: number; Z: number} = BEARER_AT, o: {turn?: number; rigX?: RigX} = {}): Char3 => hero('bearer', p.X, p.Z, H_BEARER, (x, y, s) => (
+  <Rig3 look={BEARER} x={x} y={y} scale={s} t={t} seed={52} flip hands={{l: [60, -330], r: [92, -318]}} hemAt={x} turn={o.turn ?? 0.3} turnMode="threeQuarter"
+    hold={{r: <g transform="translate(40 -10)"><RoundShield r={150} /></g>}} handShape={{l: 'grip', r: 'grip'}} aim={[-0.3, 0.05]} light={SUN} formLight mann={BEARER_MANN} {...(o.rigX ?? {})} />
+), {cam});
+
+/* ============================== B1 HOOK (0 → 1.8): Goliath from a boy's eye height (1.5 m), 24 mm; the spear plants on "hundred" ============================== */
+export const b1Cam = (t: number): Cam3 => {
+  const k = sineEase(t / CUT1);
+  const c = frameFig(GOL, H_GOL, -28, 1.5, 24, lerp(1150, 1260, k), lerp(470, 440, k), 0.55);
+  return shake(c, t, PLANT, PLANT_HIT.shakePx, 4);
+};
+const B1_BEARER = {X: 6.0, Z: 15.75};
+export const B1Picture: React.FC<{t: number}> = ({t}) => {
+  const cam = b1Cam(t);
+  const h = plantHand(t);
+  const chars: Char3[] = [
+    goliathChar(cam, t, GOL, {hands: {l: REST_SPEAR.l, r: h}, extra: (x, y, s) => {
+      const butt: P2 = [x - h[0] * s, y + (h[1] + 300) * s];
+      return <Plume t={t} at={PLANT} x={butt[0]} y={Math.min(butt[1], y + 20 * s)} seed={1} power={1.1} scale={s * 1.6} />;
+    }}),
+    bearerChar(cam, t, B1_BEARER, {turn: 0.45}),
+    ...armyChars(cam, t, {israel: false}),
+  ];
+  return <Frame3D cam={cam} t={t} chars={chars} seed="v3b1" />;
+};
+export const B1: React.FC<ShotProps> = ({t}) => <B1Picture t={t} />;
+
+/* ============================== B2 (1.8 → 4.19): the same giant, closer — truck across the bronze scale coat; the proof ============================== */
+export const B2: React.FC<ShotProps> = ({t}) => {
+  const k = sineEase((t - CUT1) / (T.one1 - CUT1));
+  const cam = frameFig(GOL, H_GOL, lerp(-36, -20, k), 1.5, 85, 1900, -700, lerp(0.6, 0.46, k));
+  return (
+    <Frame3D cam={cam} t={t} chars={[goliathChar(cam, t), ...armyChars(cam, t, {israel: false})]} seed="v3b2" particles={null}
+      focus={{back: 3.4, chars: (_d, id) => (id === 'goliath' ? 0 : 3)}}>
+      <Svg>
+        <Label x={540} y={760} text="5,000 SHEKELS" size={104} color="#FFD93B" t={t} at={T.bronze1 - 0.05} />
+        <Label x={540} y={870} text="≈ 125 LB OF BRONZE" size={62} color="#FFFFFF" t={t} at={T.bronze1 + 0.2} />
+        <Stamp text="1 SAMUEL 17:5" t={t} at={T.armor1} y={960} />
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B3a (4.19 → 5.40): from the sling — one stone flies through the depth at him ============================== */
+const SLING_POV: V3 = at3(DAV.X - 0.3, DAV.Z - 0.3, 1.3);
+const stoneFrom: V3 = at3(DAV.X + 0.15, DAV.Z - 0.15, 1.36);
+export const B3a: React.FC<ShotProps> = ({t}) => {
+  const cam = lookCam(SLING_POV, on(GOL, 1.9), 24, [0.55, 0.4]);
+  const t0 = T.one1 - 0.02, u = clamp((t - t0) / 1.4);
+  const to = forehead3(GOL);
+  const at = (v: number): V3 => [lerp(stoneFrom[0], to[0], v), lerp(stoneFrom[1], to[1], v) + Math.sin(v * Math.PI) * 0.5, lerp(stoneFrom[2], to[2], v)];
+  const fly = easeOut(u) * 0.8;
+  const pouch = smooth((t - t0 - 0.2) / 0.35);
+  return (
+    <Frame3D cam={cam} t={t} chars={[goliathChar(cam, t), bearerChar(cam, t, B1_BEARER), ...armyChars(cam, t, {israel: false})]} seed="v3b3a">
+      <Svg>
+        {t > t0 && <Stone3 cam={cam} p={at(fly)} rot={t * 900} streak={at(Math.max(0, fly - 0.05))} />}
+        {/* the sling's pouch just opened at the lens (out of focus, lower left), whipping away */}
+        <g style={{filter: 'blur(10px)'}} opacity={1 - pouch} transform={`translate(${-260 * pouch} ${200 * pouch})`}>
+          <path d="M -40 1700 Q 160 1560 330 1640 Q 300 1820 120 1900 Z" fill="#8A6A42" stroke="#16110C" strokeWidth={14} />
+          <path d="M 330 1640 Q 420 1400 520 1250" stroke="#5A3E22" strokeWidth={18} fill="none" />
+        </g>
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B3b (5.40 → 6.65): the stone FREEZES a hand's width from the bare forehead ("1 STONE"), then rewinds ============================== */
+export const B3b: React.FC<ShotProps> = ({t}) => {
+  const S = forehead3(GOL);
+  const cam = frameFig(GOL, H_GOL, -34, 1.6, 100, 1800, 120, 0.56);
+  const tf = T.spot1, rw = T.missed + 0.22;
+  const freeze = t >= tf && t <= rw;
+  const tt = freeze ? tf : t;
+  const from: V3 = [S[0] - 1.5, S[1] - 0.05, S[2] - 0.35];
+  let u = clamp((tt - (tf - 0.45)) / 0.45) * 0.93;
+  if (t > rw) u = Math.max(0, 0.93 - easeIn((t - rw) / 0.25) * 0.93);
+  const p: V3 = [lerp(from[0], S[0], u), lerp(from[1], S[1], u), lerp(from[2], S[2], u)];
+  const tail: V3 = [p[0] - 0.22, p[1], p[2] - 0.05];
+  return (
+    <Frame3D cam={cam} t={tt} chars={[goliathChar(cam, tt)]} seed="v3b3b" particles={null} focus={{back: 4, chars: (_d, id) => (id === 'goliath' ? 0 : 4)}}>
+      <Svg>
+        {u > 0.01 && <Stone3 cam={cam} p={p} rot={tt * 900} streak={freeze ? undefined : tail} />}
+        {freeze && <rect x={0} y={0} width={1080} height={1920} fill="#0A1420" opacity={0.16} />}
+        {freeze && <Label x={540} y={1060} text="1 STONE" size={110} color="#FFD93B" t={t} at={tf} />}
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B4 (6.65 → 11.04): the ledger — from the helmet up the spear; push onto the iron head on "fifteen" ============================== */
+export const B4: React.FC<ShotProps> = ({t}) => {
+  const helm = on(GOL, H_GOL * 0.93);
+  const tip = at3(GOL.X - 0.5, GOL.Z, 5.0);                        // the iron point: hand at 330 rig units + 760 of shaft ≈ 4.5 m up
+  const a = smooth((t - (T.iron - 0.15)) / (T.spear + 0.35 - T.iron));
+  const push = filmEase((t - (T.fifteen - 0.75)) / 0.75);
+  // tilt helmet → tip while widening so tip AND face both read; the push on "fifteen" stops while his face is still above the caption band
+  const Hs = lerp(lerp(4.9, 7.8, a), 6.3, push);
+  const from = bodyAt(on(GOL, 2.2), -24, distFor(Hs, 35), 1.5);
+  const aim: V3 = [lerp(helm[0], tip[0], a), lerp(helm[1], tip[1], a), lerp(helm[2], tip[2], a)];
+  const cam = lookCam(from, aim, 35, [lerp(0.71, 0.68, a), lerp(0.34, 0.09, a)]);
+  const glow = smooth((t - T.spear) / 0.2) * (1 - smooth((t - T.forty + 0.3) / 0.3));
+  return (
+    <Frame3D cam={cam} t={t} chars={[goliathChar(cam, t, GOL, {spearGlow: glow, extra: (x, y, s) => {
+      const k = smooth((t - T.helmetW + 0.1) / 0.15) * (1 - smooth((t - T.iron) / 0.3));
+      return k > 0.01 ? <ellipse cx={x - 10 * s} cy={y - 655 * s} rx={150 * s} ry={70 * s} fill="none" stroke="#FFD93B" strokeWidth={10} opacity={k} /> : null;
+    }}), bearerChar(cam, t, B1_BEARER, {turn: 0.4}), ...armyChars(cam, t, {israel: false})]} seed="v3b4">
+      <Svg>
+        <Ledger t={t} x={36} y={690} w={520} title="GOLIATH'S GEAR" at={T.helmet - 0.12} source="1 Samuel 17:5–7"
+          rows={[{label: 'COAT', value: '125 LB', at: T.helmet - 0.05, hot: true}, {label: 'HELMET', value: 'BRONZE', at: T.helmetW}, {label: 'SPEAR TIP', value: '15 LB', at: T.fifteen, hot: true}]} />
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B5 (11.04 → 14.95): forty days — a jib rises over the backs of Israel's front line ============================== */
+const FRONT = [{X: -19.6, Z: 13.6, i: 0}, {X: -20.4, Z: 15.9, i: 1}, {X: -19.4, Z: 18.3, i: 2}, {X: -21.2, Z: 11.4, i: 3}, {X: -20.8, Z: 20.4, i: 0}];
+const FRONT_MANN = FRONT.map((_m, k) => mannFor(300 + k, 10, 20, {persona: ['nervous'], situation: 'waiting', exclude: ['handsBehindBack', 'beardStroke', 'touchChin', 'scratchHead']}));
+export const B5: React.FC<ShotProps> = ({t}) => {
+  const day = Math.max(1, Math.min(40, Math.round(1 + 39 * easeIn((t - T.forty) / (T.nobody - 0.4 - T.forty)))));
+  const k = filmEase((t - (T.forty - 0.1)) / (T.nobody - T.forty));
+  const base = at3(-23.6, 15.6, 0);
+  const from: V3 = [base[0] - 1.2 * k, base[1] + lerp(1.8, 6.8, k), base[2]];
+  const aim = at3(GOL.X - 2, GOL.Z, lerp(2.0, 0.6, k));
+  const cam = lookCam(from, aim, 24, [0.5, lerp(0.44, 0.5, k)]);
+  // he walks out along his line, morning and evening (17:16): heavy constant-speed steps, the bearer before him.
+  // From behind Israel (looking +X) the valley's Z runs across the screen; he faces screen-left, so he walks toward +Z.
+  const v = mps(W_GOL, H_GOL), t0 = T.forty - 0.1;
+  const gZ = GOL.Z - 2.2 + v * (t - t0);
+  const W_B = {...W_GOL, walkSpeed: v * 700 / H_BEARER, stepsPerSec: W_GOL.stepsPerSec * 1.12, stride: {...W_GOL.stride, arm: W_GOL.stride.arm * 0.6}};
+  const men: Char3[] = FRONT.map((m, j) => hero(`front${j}`, m.X, m.Z, H_SOLDIER, (x, y, s) => (
+    <Rig3 look={SOLDIERS[m.i]} x={x} y={y} scale={s} t={t + j * 1.3} seed={300 + j} back pose="spear" hold={{r: <GiantSpear up={330} down={200} />}} hemAt={x}
+      light={SUN} mann={FRONT_MANN[j]} />
+  ), {cam}));
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b5" chars={[...men,
+      goliathChar(cam, t, {X: GOL.X + 1.5, Z: gZ}, {noFace: true, hands: walkHands(t, W_GOL, 41, REST_SPEAR, {l: 1, r: 0.3}),
+        rigX: {walking: true, walkSpeed: W_GOL.walkSpeed, life: walkLife(W_GOL), acting: [[-1, 'contempt', 0.6]] as Acting}}),
+      bearerChar(cam, t, {X: GOL.X + 0.4, Z: gZ + 1.6}, {rigX: {walking: true, walkSpeed: W_B.walkSpeed, life: walkLife(W_B), mann: undefined,
+        hands: walkHands(t, W_B, 52, {l: [60, -330], r: [92, -318]}, {l: 0.25, r: 0.25})}}),
+      ...armyChars(cam, t, {skip: (m) => FRONT.some((f) => Math.hypot(f.X - m.X, f.Z - m.Z) < 1.2) || (m.X < -21 && m.X > -26 && Math.abs(m.Z - 15.6) < 3)})]}>
+      <Svg>
+        <Label x={540} y={420} text={`DAY ${day}`} size={120} color="#FFD93B" t={t} at={T.forty - 0.05} />
+        <Label x={540} y={530} text="MORNING AND EVENING" size={50} color="#FFFFFF" t={t} at={T.days} />
+        <Stamp text="1 SAMUEL 17:16" t={t} at={T.days + 0.3} y={620} />
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B6 (14.95 → 16.11): "Nobody went." — three men in depth; their eyes drop; the camera refuses to move ============================== */
+const B6_MEN = [{X: -22.2, Z: 18.1, i: 1, turn: 0.35}, {X: -23.1, Z: 19.6, i: 2, turn: 0.5}, {X: -24.1, Z: 21.2, i: 3, turn: 0.25}];
+const B6_S = {X: -22.6, Z: 17.6};
+export const B6: React.FC<ShotProps> = ({t}) => {
+  const S = on(B6_S, eyeM(H_SOLDIER));
+  const cam = lookCam(bodyAt(S, 62, distFor(1.9, 50), 1.75), on({X: -23, Z: 19.2}, 1.35), 50, [0.5, 0.36]);
+  const chars = B6_MEN.map((m, j) => hero(`b6${j}`, m.X, m.Z, H_SOLDIER, (x, y, s) => (
+    <Rig3 look={SOLDIERS[m.i]} x={x} y={y} scale={s} t={t} seed={60 + j} turn={m.turn} turnMode="threeQuarter" pose="spear" hold={{r: <GiantSpear up={330} down={200} />}}
+      fl={SOLD_LIFE[j]} hemAt={x} light={SUN} formLight />
+  ), {cam}));
+  return <Frame3D cam={cam} t={t} seed="v3b6" grade="exile" chars={[...chars, ...armyChars(cam, t, {phil: false, skip: (m) => m.X < -19 && m.X > -27 && m.Z > 15 && m.Z < 24})]}
+    focus={stageFocus({mm: 50, fStop: 4, focus: distFor(2.7, 50), backDepth: 40, strength: 0.5, maxPx: 4})} />;
+};
+
+/* ============================== B7 (16.11 → 19.08): David walks screen-right into the camp; a spear rack passes the lens ============================== */
+const SpearRack: React.FC = () => (
+  <group position={at3(-25.2, 20.0, 0)}>
+    {[-0.5, 0.5].map((x) => <mesh key={x} position={[x, 0.9, 0]} rotation={[0, 0, x * 0.12]}><cylinderGeometry args={[0.04, 0.05, 1.8, 6]} /><meshToonMaterial color="#5A4230" /></mesh>)}
+    <mesh position={[0, 1.5, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.035, 0.035, 1.3, 6]} /><meshToonMaterial color="#6A4A2E" /></mesh>
+    {[-0.35, -0.12, 0.1, 0.32].map((x, i) => (
+      <group key={i} position={[x, 1.3, 0.06]} rotation={[0.12, 0, (i - 1.5) * 0.06]}>
+        <mesh><cylinderGeometry args={[0.022, 0.022, 2.6, 5]} /><meshToonMaterial color="#7A5634" /></mesh>
+        <mesh position={[0, 1.42, 0]}><coneGeometry args={[0.05, 0.24, 6]} /><meshToonMaterial color="#5E6266" /></mesh>
+      </group>
+    ))}
+  </group>
+);
+export const B7_Z = 22.6;
+const B7_END = -26.6;
+/** David's X while he walks in: constant speed, then a smooth stop (feet planted, never a slide) */
+export const davB7X = (t: number) => {
+  const tS = T.king - 0.5, D = 0.45, v = mps(W_D, H_DAV), u = clamp((t - (tS - D)) / D);
+  return t <= tS - D ? B7_END - v * D / 2 - v * (tS - D - t) : B7_END - v * D / 2 + v * D * (u - u * u / 2);
+};
+export const B7: React.FC<ShotProps> = ({t}) => {
+  // a real walk that STOPS: constant speed, then a slow-down over the last 0.45 s while the stride shrinks to feet-together
+  const tS = T.king - 0.5, D = 0.45;
+  const u = clamp((t - (tS - D)) / D);
+  const X = davB7X(t);
+  const kk = t <= tS - D ? 1 : 1 - smooth(u);
+  const S = on({X, Z: B7_Z}, eyeM(H_DAV));
+  // the operator walks with him (a follow, not a pan): same speed, a little behind and to the near side
+  const cam = lookCam(bodyAt(S, 18, distFor(2.9, 35), 1.5), S, 35, [0.34, 0.3]);
+  const hands = walkHands(t, W_D, 71, {l: [-104, -250], r: [132, -330]}, {l: 0.45, r: 0.6}, kk);
+  const dav = hero('david', X, B7_Z, H_DAV, (x, y, s) => (
+    <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy turn={0.5} turnMode="threeQuarter" walking={t < tS} walkSpeed={W_D.walkSpeed} life={walkLife(W_D, kk)} pose="staff"
+      hold={{r: <Staff up={330} down={360} />, l: <g transform="translate(0 40)"><BreadBundle /></g>}} hands={hands} handShape={{l: 'grip', r: 'grip'}} fl={DAV_LIFE} hemAt={x}
+      light={SUN} formLight bounce="#D8C49A" />
+  ), {cam});
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b7" chars={[dav, ...armyChars(cam, t, {phil: false, skip: (m) => Math.abs(m.Z - B7_Z) < 1.6 && Math.abs(m.X - X) < 3})]} mids={[{z: 20.0, node: <SpearRack />}]}>
+      <Svg>
+        <Label x={540} y={1060} text="DAVID" size={130} color="#FFD93B" t={t} at={T.david1 - 0.05} />
+        <Label x={540} y={1160} text="A SHEPHERD" size={56} color="#FFFFFF" t={t} at={T.david1 + 0.2} />
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B8 (19.08 → 21.39): King Saul — a head taller than anyone (1 Sam 9:2) — sets his own helmet on him ============================== */
+const HELM_Y = -700, HELM_W = 128;
+const DAV_CAMP = {X: CAMP.X, Z: CAMP.Z};
+export const B8: React.FC<ShotProps> = ({t}) => {
+  const S = on(DAV_CAMP, eyeM(H_DAV) + 0.2);
+  // camera high (3.3 m, looking down): Saul is 0.55 m behind and 0.4 m taller, so from up here his FACE clears the helmet in David's hands
+  // (from eye height it hid behind it) — and the high angle makes the boy small inside the king's armour
+  const cam = lookCam(bodyAt(S, -20, distFor(2.9, 50), 3.3), S, 50, [0.48, 0.36]);
+  // Saul stands right BEHIND David on the camera's line (as v2): his arms come down OUTSIDE David's head, never across his face
+  const dx = DAV_CAMP.X - cam.pos[0], dz = DAV_CAMP.Z + cam.pos[2], dl = Math.hypot(dx, dz) || 1;
+  const SAUL_AT = {X: DAV_CAMP.X + dx / dl * 0.55, Z: DAV_CAMP.Z + dz / dl * 0.55};
+  const land = T.armorS + 0.2;
+  const k = 1 - smooth((t - (T.king - 0.1)) / (land - T.king + 0.1));      // 1 = held up above his head, 0 = on
+  const rel = smooth((t - land - 0.25) / 0.45);                              // Saul lets go and steps back a little
+  const Sf = figAt(cam, SAUL_AT.X, SAUL_AT.Z, H_SAUL), Df = figAt(cam, DAV_CAMP.X, DAV_CAMP.Z, H_DAV);
+  const hw: P2 = [Df.x, Df.y + (HELM_Y - 140 * k) * Df.s];
+  const toS = (w: P2): P2 => [(w[0] - Sf.x) / Sf.s, (w[1] - Sf.y) / Sf.s];
+  // the hands lie ON the sides of the bowl; letting go they open and swing OUT past it, then down — never across David's face
+  const L = toS([hw[0] - HELM_W * 0.9 * Df.s, hw[1] + 30 * Df.s]), R = toS([hw[0] + HELM_W * 0.9 * Df.s, hw[1] + 30 * Df.s]);
+  const out = Math.sin(rel * Math.PI) * 70;
+  const hands = {l: [lerp(L[0], -104, rel) - out, lerp(L[1], -232, rel)] as P2, r: [lerp(R[0], 104, rel) + out, lerp(R[1], -232, rel)] as P2};
+  const eK = smooth(clamp(rel / 0.9));
+  const holdE = {l: [L[0] - 46, L[1] + 118] as P2, r: [R[0] + 46, R[1] + 118] as P2};
+  const sElb = {l: [lerp(holdE.l[0], -100, eK), lerp(holdE.l[1], -318, eK)] as P2, r: [lerp(holdE.r[0], 100, eK), lerp(holdE.r[1], -318, eK)] as P2};
+  const shape = {l: rel > 0.5 ? 'relaxed' : 'grip', r: rel > 0.5 ? 'relaxed' : 'grip'} as const;
+  // ONE Char3 for the pair: while he holds the helmet, Saul's arms are drawn OVER David + the helmet
+  const pair: Char3 = {id: 'pair', pos: at3(DAV_CAMP.X, DAV_CAMP.Z), render: () => (
+    <g>
+      <Rig3 look={SAUL} x={Sf.x} y={Sf.y - rel * 10 * Sf.s} scale={Sf.s} t={t} seed={81} hands={hands} elbows={sElb} handShape={shape} fl={SAUL_LIFE} hemAt={Sf.x} light={SUN} formLight
+        {...(rel < 0.5 ? {layer: 'body' as const} : {})} />
+      <Rig3 look={{...DAVID_ARMED, headLift: k} as Look} x={Df.x} y={Df.y} scale={Df.s} t={t} seed={71} holy fl={DAV_LIFE} hemAt={Df.x} pitch={-0.15 * k} light={SUN} formLight />
+      {rel < 0.5 && <Rig3 look={SAUL} x={Sf.x} y={Sf.y - rel * 10 * Sf.s} scale={Sf.s} t={t} seed={81} hands={hands} elbows={sElb} handShape={shape} fl={SAUL_LIFE} light={SUN} formLight layer="arms" feetHidden shadow={false} />}
+    </g>
+  )};
+  const saulShadow: Char3 = {id: 'saulsh', pos: at3(SAUL_AT.X, SAUL_AT.Z), render: () => null};
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b8" chars={[saulShadow, pair, ...armyChars(cam, t, {phil: false, skip: (m) => Math.hypot(m.X - CAMP.X, m.Z - CAMP.Z) < 3.5})]}
+      focus={{back: 2.2, chars: (_d, id) => (id === 'pair' || id === 'saulsh' ? 0 : 2.2)}}>
+      <Svg>
+        <Label x={540} y={1060} text="KING SAUL'S OWN" size={80} color="#FFD93B" t={t} at={T.king - 0.05} />
+        <Stamp text="1 SAMUEL 17:38" t={t} at={T.armorS} y={1150} />
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B9 (21.39 → 22.72): he lifts it off — "I cannot go with these" (17:39); the push lands on "off" ============================== */
+export const B9: React.FC<ShotProps> = ({t}) => {
+  const k = filmEase((t - (T.took - 0.1)) / (T.off - T.took + 0.1));
+  const cam = frameFig(DAV_CAMP, H_DAV, 22, 1.45, 65, lerp(1700, 1950, k), lerp(380, 330, k), 0.48);
+  const a0 = T.took - 0.1, a1 = T.took + 0.35, a2 = T.off + 0.05, a3 = T.off + 0.6;
+  const reach = smooth((t - a0) / (a1 - a0)), lift = smooth((t - a1) / (a2 - a1)), down = smooth((t - a2) / (a3 - a2));
+  const brimY = -598, held = lift > 0.02;
+  const hy = brimY - 18 * lift + (-330 - brimY + 18) * down, hw = HELM_W + 10 * down;
+  const rest: P2 = [-104, -232];
+  const hands = {l: [lerp(rest[0], -hw, reach), lerp(rest[1], hy + 8, reach)] as P2, r: [lerp(-rest[0], hw, reach), lerp(rest[1], hy + 8, reach)] as P2};
+  const dav = hero('david', DAV_CAMP.X, DAV_CAMP.Z, H_DAV, (x, y, s) => (
+    <g>
+      <Rig3 look={{...DAVID_ARMED, helm: held ? undefined : 'bronze'} as Look} x={x} y={y} scale={s} t={t} seed={71} holy pose="armsUp" hands={hands}
+        handShape={{l: reach > 0.6 ? 'grip' : 'relaxed', r: reach > 0.6 ? 'grip' : 'relaxed'}} fl={DAV_LIFE} hemAt={x} light={SUN} formLight />
+      {held && <HelmetProp x={x} y={y + (hy + 10) * s} s={s} sy={1.2} rot={-6 * down} />}
+    </g>
+  ), {cam});
+  return <Frame3D cam={cam} t={t} seed="v3b9" close chars={[dav, ...armyChars(cam, t, {phil: false, skip: (m) => Math.hypot(m.X - CAMP.X, m.Z - CAMP.Z) < 3.5})]}
+    focus={{back: 3, chars: (_d, id) => (id === 'david' ? 0 : 3)}} />;
+};
+
+/* ============================== B10 (22.72 → 25.82): his eyes at the brook — five smooth stones into the bag, counted ============================== */
+export const B10: React.FC<ShotProps> = ({t}) => {
+  const bx = brookX(BROOK_Z);
+  const look = at3(bx + 0.1, BROOK_Z + 0.45, -0.2);
+  const from = at3(bx + 0.95, BROOK_Z - 0.25, 1.2);
+  const rk = smooth((t - (T.five - 0.4)) / 0.5);
+  const cam = lookCam(from, look, 35, [0.5, 0.5]);
+  const drops = [T.chose + 0.1, T.sling1 + 0.15, T.five, T.five + 0.5, T.stones + 0.1];
+  const bag: P2 = [300, 1330];
+  let wrist: P2 = [720, 1560]; let curl = 0.7;
+  for (let i = 0; i < drops.length; i++) {
+    const d = drops[i], prev = i ? drops[i - 1] : T.chose - 0.5;
+    if (t >= prev && t < d) {
+      const u = (t - prev) / (d - prev);
+      const pick: P2 = [600 + i * 55, 1500 - (i % 2) * 40];
+      wrist = u < 0.45 ? [lerp(bag[0] - 30, pick[0], smooth(u / 0.45)), lerp(bag[1] - 40, pick[1], smooth(u / 0.45))]
+        : [lerp(pick[0], bag[0] - 30, smooth((u - 0.45) / 0.55)), lerp(pick[1], bag[1] - 40, smooth((u - 0.45) / 0.55)) - Math.sin(smooth((u - 0.45) / 0.55) * Math.PI) * 80];
+      curl = u < 0.4 ? 0.2 : 0.8;
+    }
+  }
+  if (t >= drops[4]) { const u = smooth((t - drops[4]) / 0.5); wrist = [lerp(bag[0] - 30, 860, u), lerp(bag[1] - 40, 1750, u)]; curl = 0.3; }
+  const count = drops.filter((d) => t >= d).length;
+  return (
+    <Frame3D cam={cam} t={t} chars={[]} seed="v3b10" particles={null} birds={false} close drift={0.4} focus={{back: lerp(0, 2.2, rk)}}>
+      <Svg>
+        <g transform={`translate(${bag[0]} ${bag[1]}) scale(1.25)`}>
+          <ellipse cx={20} cy={70} rx={150} ry={22} fill="#2A2416" opacity={0.3} />
+          <path d="M 60 -6 Q 160 -50 170 20 Q 176 74 100 82 Q 20 90 -40 70 Q -84 50 -80 10 Q -76 -30 -20 -34 Q 20 -36 60 -6 Z" fill="#7A5634" stroke="#16110C" strokeWidth={6} strokeLinejoin="round" />
+          <path d="M 70 4 Q 140 -24 152 24 Q 152 60 96 68" stroke="#5E4026" strokeWidth={10} fill="none" opacity={0.6} />
+          <path d="M -10 -20 Q 40 -24 80 6" stroke="#9A7650" strokeWidth={6} fill="none" opacity={0.7} />
+          <ellipse cx={-62} cy={16} rx={46} ry={56} fill="#3A2614" stroke="#16110C" strokeWidth={5} />
+          {[-30, -10, 10, 30].map((y, i) => <path key={i} d={`M -96 ${y} q -10 4 -16 0`} stroke="#5A3E22" strokeWidth={4} fill="none" />)}
+          {Array.from({length: count}).map((_, i) => <Stone key={i} x={-64 + (i % 2) * 18 - 8} y={-14 + i * 14} s={1.25} rot={i * 40} />)}
+          <path d="M -96 -20 Q -150 -40 -190 -10 Q -220 20 -200 60" stroke="#5A3E22" strokeWidth={7} fill="none" strokeLinecap="round" />
+          <path d="M 160 0 Q 240 -40 300 10 Q 340 60 280 110" stroke="#16110C" strokeWidth={16} fill="none" strokeLinecap="round" />
+          <path d="M 160 0 Q 240 -40 300 10 Q 340 60 280 110" stroke="#8A6234" strokeWidth={9} fill="none" strokeLinecap="round" />
+        </g>
+        <g transform="translate(90 1290) rotate(-12)"><Sling p={[200, 40]} stone={false} loose /></g>
+        {/* his own forearm from the bottom of frame (POV): a young shepherd's bare forearm */}
+        <PovHand arm={{entry: [wrist[0] + 300, 2420], wrist}} side={1} palm="down" s={1.15} skin="#DDA47A" shade="#BE865C" sleeve="#DDA47A" sleeveShade="#BE865C" curl={curl} />
+        {t < drops[4] && curl > 0.5 && <Stone x={wrist[0] - 40} y={wrist[1] - 130} s={1.4} />}
+        <Label x={540} y={430} text={`${Math.max(1, count)}`} size={190} color="#FFD93B" t={t} at={drops[0]} />
+        <Label x={540} y={560} text="SMOOTH STONES" size={54} color="#FFFFFF" t={t} at={T.five} />
+        <Stamp text="1 SAMUEL 17:40" t={t} at={T.stones - 0.2} y={650} />
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B11 (25.82 → 27.28): over David's shoulder, up at the giant stepping in behind his shield-bearer ============================== */
+const B11_CAM = at3(DAV.X - 1.3, DAV.Z - 0.55, 1.35);
+const davBack = (cam: Cam3, t: number): Char3 => hero('davback', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
+  <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} back holy shadow={false} hands={{l: [-104, -240], r: [112, -250]}} handShape={{r: 'fist'}} aim={[0.4, -0.3]}
+    acting={[[-1, 'neutral', 0.4]] as Acting} light={SUN} />
+), {cam});
+export const B11: React.FC<ShotProps> = ({t}) => {
+  const cam = lookCam(B11_CAM, on(GOL_C, eyeM(H_GOL)), 35, [0.62, 0.3]);
+  // the last strides of his slow heavy walk in, then planted
+  const stop = T.scoffed + 0.55, v = mps(W_GOL, H_GOL);
+  const gX = GOL_C.X + (t < stop ? v * (stop - t) : 0);
+  const bX = BEAR_C.X + (t < stop - 0.2 ? v * (stop - 0.2 - t) : 0);
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b11" grade="trial" chars={[davBack(cam, t),
+      goliathChar(cam, t, {X: gX, Z: GOL_C.Z}, t < stop ? {hands: walkHands(t, W_GOL, 41, REST_SPEAR, {l: 1, r: 0.3}), rigX: {walking: true, walkSpeed: W_GOL.walkSpeed, life: walkLife(W_GOL)}} : {}),
+      bearerChar(cam, t, {X: bX, Z: BEAR_C.Z}, {turn: 0.15}), ...armyChars(cam, t, {israel: false})]}
+      focus={{back: 1.6, chars: (_d, id) => (id === 'davback' ? 5 : id === 'goliath' || id === 'bearer' ? 0 : 1.6)}} />
+  );
+};
+
+/* ============================== B12 (27.28 → 30.32): "Am I a dog…?" — closer and lower on the sneer; the spear jabs on "sticks" ============================== */
+export const B12: React.FC<ShotProps> = ({t}) => {
+  const k = filmEase((t - (T.dog - 0.1)) / (T.but1 - T.dog));
+  const cam = frameFig(GOL_C, H_GOL, -40, 1.5, 50, lerp(1700, 1850, k), lerp(300, 280, k), 0.58);
+  // the jab: the spear hand draws back, then drives forward toward David on "sticks" and recovers
+  const j = T.sticks - 0.05;
+  const back = smooth((t - (j - 0.4)) / 0.3) * (1 - smooth((t - j) / 0.06));
+  const thrust = t > j ? Math.exp(-(t - j) * 3.2) * Math.sin(Math.min(Math.PI / 2, (t - j) * 14)) : 0;
+  const hand: P2 = [128 + 30 * back - 120 * thrust, -330 - 40 * thrust];
+  const q = smooth((t - 27.47) / 0.2);   // the card arrives as the "scoffed:" caption clears (27.12 + 0.35 hold), on "Am"
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b12" grade="trial" chars={[goliathChar(cam, t, GOL_C, {hands: {l: REST_SPEAR.l, r: hand}, turn: 0.35}), ...armyChars(cam, t, {israel: false})]}
+      focus={{back: 2.2, chars: (_d, id) => (id === 'goliath' ? 0 : 2.2)}}>
+      {q > 0.01 && (
+        <div style={{position: 'absolute', left: 80, top: 1130, width: 920, opacity: q, transform: `translateY(${(1 - q) * 30}px)`, textAlign: 'center'}}>
+          <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: '84px', color: '#FFFFFF', textShadow: '0 5px 0 #16110C, 4px 0 0 #16110C, -4px 0 0 #16110C, 0 -4px 0 #16110C, 0 8px 14px rgba(0,0,0,0.5)'}}>
+            “AM I A <span style={{color: '#FFD93B'}}>DOG</span>, THAT YOU COME AT ME WITH <span style={{color: '#FFD93B'}}>STICKS</span>?”</div>
+          <div style={{marginTop: 12, fontFamily: SERIF, fontStyle: 'italic', fontSize: 40, color: '#FFE9B0', textShadow: '0 3px 6px #000'}}>Goliath · 1 Samuel 17:43</div>
+        </div>)}
+    </Frame3D>
+  );
+};
+
+/* ============================== B13a/B13b (30.32 → 32.40): "But a sling is no stick." — the whirl, then an arc round David ============================== */
+const whirl = (t: number, w0: number) => {
+  const spin = Math.max(0, t - w0);
+  const turns = spin * Math.min(2.4, 0.9 + spin * 1.6);
+  const th = Math.PI / 2 + turns * 2 * Math.PI;
+  const R = 215, FX = 0.3;
+  return {th, R, FX, hand: [205 + Math.cos(th) * 12 * FX, -430 + Math.sin(th) * 12] as P2, pouch: [Math.cos(th) * R * FX, Math.sin(th) * R] as P2, near: 1 + 0.14 * Math.cos(th), blur: clamp(spin * 1.5)};
+};
+/** David whirling the sling: the loop is edge-on BESIDE him (never across his face) */
+const DavidSlinger: React.FC<{x: number; y: number; s: number; t: number; w0: number}> = ({x, y, s, t, w0}) => {
+  const W = whirl(t, w0);
+  const hw: P2 = [x + W.hand[0] * s, y + W.hand[1] * s];
+  return (
+    <g>
+      <ellipse cx={hw[0]} cy={hw[1]} rx={W.R * W.FX * s} ry={W.R * s} fill="none" stroke="#FFFFFF" strokeWidth={8} opacity={0.2 * W.blur} />
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy pose="armsUp" hands={{l: [-120, -255], r: W.hand}} handShape={{r: 'fist', l: 'relaxed'}} fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#D8C49A" />
+      <g transform={`translate(${hw[0]} ${hw[1]}) scale(${s})`}>
+        <g transform="translate(0 -40)"><Sling p={[W.pouch[0], W.pouch[1] + 40]} w={1.3 * W.near} /></g>
+        <path d={`M ${Math.cos(W.th - 1.1) * W.R * W.FX} ${Math.sin(W.th - 1.1) * W.R} A ${W.R * W.FX} ${W.R} 0 0 1 ${W.pouch[0]} ${W.pouch[1]}`} fill="none" stroke="#FFFFFF" strokeWidth={20} opacity={0.42 * W.blur} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+const W0 = T.but1 - 0.1;
+export const B13a: React.FC<ShotProps> = ({t}) => {
+  // tight on the sling hand from just below his shoulder: the pouch whips round past the lens
+  const cam = frameFig(DAV, H_DAV, 28, 1.25, 50, 1800, -50, 0.28);
+  const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => <DavidSlinger x={x} y={y} s={s} t={t} w0={W0} />, {cam});
+  return <Frame3D cam={cam} t={t} seed="v3b13a" grade="revelation" close particles={null} chars={[dav, ...armyChars(cam, t)]} focus={{back: 3.5, chars: (_d, id) => (id === 'david' ? 0 : 3.5)}} />;
+};
+export const B13b: React.FC<ShotProps> = ({t}) => {
+  const S = on(DAV, eyeM(H_DAV));
+  const k = sineEase((t - 31.4) / (T.best - 31.4));
+  const cam = lookCam(bodyAt(S, lerp(30, 20, k), distFor(2.6, 50), 1.35), S, 50, [0.42, 0.3]);
+  const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => <DavidSlinger x={x} y={y} s={s} t={t} w0={W0} />, {cam});
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b13b" grade="revelation" chars={[dav, ...armyChars(cam, t)]} focus={{back: 2, chars: (_d, id) => (id === 'david' ? 0 : 2)}}>
+      <Svg><Label x={540} y={1060} text="A WEAPON OF WAR" size={86} color="#FFD93B" t={t} at={T.nostick - 0.05} /></Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B14 (32.40 → 34.45): Judges 20:16 — read it ============================== */
+const VERSE_J: [string, boolean?][] = [['Every'], ['one'], ['could'], ['sling'], ['a'], ['stone'], ['at', true], ['a', true], ['hair', true], ['and', true], ['not', true], ['miss.', true]];
+export const B15_AT = 34.15;   // the cut card → hair (moved earlier so the hair is seen whole before the stone reaches it on "hair")
+export const B14: React.FC<ShotProps> = ({t}) => {
+  // the card over a SHARP slice of the valley (review 2026-12-18: not an empty blur): Israel's slope → the brook → the Philistine ridge,
+  // with a slow drift so the frame is never dead while the verse is read
+  const dk = sineEase((t - (T.best - 0.1)) / (B15_AT - T.best + 0.1));
+  const cam = lookCam(at3(-5.2 + 0.3 * dk, 1.5 + 0.8 * dk, 3.2), at3(-4.6, 30, 0.2), lerp(28, 30, dk), [0.5, 0.56]);   // down the valley: the brook runs away between the two camps
+  const page = smooth((t - (T.best - 0.1)) / 0.3);
+  const hi = smooth((t - (33.54 - 0.1)) / 0.4);   // the key words light up on "slingers" (the card leaves before "hair")
+  return (
+    <Frame3D cam={cam} t={t} chars={armyChars(cam, t)} seed="v3b14" focus={{back: 0.6, chars: () => 0.6}} particles={null}>
+      <div style={{position: 'absolute', left: 90, top: 300, width: 900, transform: `translateY(${(1 - page) * 60}px) rotate(-1deg)`, opacity: page,
+        background: 'linear-gradient(170deg, #F1E3BE 0%, #E2CC9A 100%)', borderRadius: 14, border: '3px solid #8A6E48', boxShadow: '0 22px 40px rgba(0,0,0,0.55)', padding: '30px 50px 36px'}}>
+        <div style={{textAlign: 'center', fontFamily: SERIF, fontWeight: 700, fontSize: 50, letterSpacing: 6, color: '#7A2A1E'}}>JUDGES 20:16</div>
+        <div style={{textAlign: 'center', fontFamily: SERIF, fontStyle: 'italic', fontSize: 26, color: '#8A6E48', marginBottom: 14}}>Israel's slingers</div>
+        <div style={{fontFamily: SERIF, fontSize: 64, lineHeight: '82px', color: '#33251A', textAlign: 'center'}}>
+          {VERSE_J.map(([w, key], i) => (
+            <React.Fragment key={i}>
+              <span style={key ? {fontWeight: 700, color: hi > 0.3 ? '#9A2A1A' : '#33251A', backgroundImage: 'linear-gradient(#F2C84A, #F2C84A)', backgroundRepeat: 'no-repeat',
+                backgroundSize: `${hi * 100}% 40%`, backgroundPosition: '0 85%'} : undefined}>{w}</span>{' '}
+            </React.Fragment>
+          ))}
+        </div>
+      </div>
+    </Frame3D>
+  );
+};
+
+/* ============================== B15 (34.15 → 36.34): ONE HAIR — a crisp insert. A single dark hair hangs from a terebinth twig in the
+   sun; a sling stone flies in nose-first on a true gravity arc and cuts it on "hair"; the top end swings on the twig, the bottom
+   piece flutters down. The valley behind is softly out of focus; the twig, hair and stone are sharp. ============================== */
+const HAIR_X = 560, HAIR_TOP = 520, HAIR_CUT = 805, HAIR_BOT = 1010;     // y 27 % → 53 %
+const ST0 = {x: -120, y: 905}, ST_T0 = B15_AT, ST_HIT = T.hair, ST_G = 1800;  // px, s, px/s²
+const ST_VX = (HAIR_X - ST0.x) / (ST_HIT - ST_T0);
+const ST_VY = (HAIR_CUT - ST0.y - 0.5 * ST_G * (ST_HIT - ST_T0) ** 2) / (ST_HIT - ST_T0);
+const stoneAt = (tt: number) => { const u = tt - ST_T0; return {x: ST0.x + ST_VX * u, y: ST0.y + ST_VY * u + 0.5 * ST_G * u * u, a: Math.atan2(ST_VY + ST_G * u, ST_VX) * 180 / Math.PI}; };
+export const B15: React.FC<ShotProps> = ({t}) => {
+  const dk = sineEase((t - B15_AT) / (T.all - 0.1 - B15_AT));
+  const cam = lookCam(at3(-15 + 0.35 * dk, 14, 2.3), at3(0, 34, 1), lerp(100, 106, dk), [0.5, 0.5]);
+  const cut = t >= ST_HIT, u = Math.max(0, t - ST_HIT);
+  // before the cut: the hair stirs in the breeze (bottom end leads, a few px)
+  const idle = Math.sin(t * 2.3) * 5 + Math.sin(t * 3.7 + 1) * 2;
+  // the top piece: a damped swing pushed right by the stone (light, so it swings wide and settles fast)
+  const swTop = cut ? 0.42 * Math.exp(-u * 1.7) * Math.sin(u * 8.5) : 0;
+  const L1 = HAIR_CUT - HAIR_TOP;
+  const topEnd: P2 = cut ? [HAIR_X + Math.sin(swTop) * L1, HAIR_TOP + Math.cos(swTop) * L1] : [HAIR_X + idle * 0.6, HAIR_CUT];
+  // the bottom piece: carried right by the stone's wake, falling with heavy air drag (a hair drifts, it never drops like a stone)
+  const vT = 260, k = 3.2;                       // terminal speed px/s, drag rate
+  const fx = cut ? (220 / k) * (1 - Math.exp(-k * u)) : 0;
+  const fy = cut ? vT * u - (vT / k) * (1 - Math.exp(-k * u)) : 0;
+  const L2 = HAIR_BOT - HAIR_CUT, sw2 = cut ? 0.5 * Math.exp(-u * 1.2) * Math.sin(u * 6.5 + 0.4) + 0.25 * (1 - Math.exp(-u * 2)) : 0;
+  const b0: P2 = cut ? [HAIR_X + fx, HAIR_CUT + fy] : topEnd;
+  const b1: P2 = cut ? [b0[0] + Math.sin(sw2) * L2, b0[1] + Math.cos(sw2) * L2] : [HAIR_X + idle, HAIR_BOT];
+  const hairPath = (a: P2, b: P2, bend: number) => `M ${a[0]} ${a[1]} Q ${(a[0] + b[0]) / 2 + bend} ${(a[1] + b[1]) / 2} ${b[0]} ${b[1]}`;
+  const flying = t >= ST_T0 && t < ST_HIT + 0.42;
+  const st = stoneAt(t);
+  const trail = flying ? Array.from({length: 7}, (_, i) => stoneAt(t - i * 0.012)) : [];
+  const glint = cut ? Math.exp(-u * 14) : 0;
+  return (
+    <Frame3D cam={cam} t={t} chars={armyChars(cam, t)} seed="v3b15" focus={{back: 6, chars: () => 6}} particles={null} close>
+      <Svg>
+        {/* sunlight caught behind the hair (out-of-focus bright field): the eye lands on the hair first */}
+        <defs><radialGradient id="v3b15sun"><stop offset="0" stopColor="#FFF1C4" stopOpacity={0.75} /><stop offset="0.55" stopColor="#FFE3A0" stopOpacity={0.3} /><stop offset="1" stopColor="#FFE3A0" stopOpacity={0} /></radialGradient></defs>
+        <ellipse cx={HAIR_X} cy={770} rx={330} ry={380} fill="url(#v3b15sun)" />
+        {/* the twig: a real terebinth branch with bark, a side shoot and leaflets on stalks — sharp, large, across the top of the frame */}
+        <g>
+          <path d="M -40 470 Q 300 430 520 505 Q 640 540 800 500 Q 940 470 1120 420" stroke="#16110C" strokeWidth={46} fill="none" strokeLinecap="round" />
+          <path d="M -40 470 Q 300 430 520 505 Q 640 540 800 500 Q 940 470 1120 420" stroke="#6E5238" strokeWidth={34} fill="none" strokeLinecap="round" />
+          <path d="M -40 460 Q 300 420 520 495 Q 640 530 800 490 Q 940 460 1120 410" stroke="#A3825C" strokeWidth={7} fill="none" strokeLinecap="round" opacity={0.8} />
+          {[[120, 452, 34], [260, 445, 28], [410, 476, 30], [700, 516, 26], [880, 478, 30], [1000, 452, 24]].map(([x, y, w], i) => (
+            <path key={i} d={`M ${x} ${y - 6} q ${w * 0.4} 5 ${w} 2`} stroke="#3E2C1C" strokeWidth={3.5} fill="none" strokeLinecap="round" />
+          ))}
+          {[[180, 450, -25], [330, 452, 18], [60, 462, -38], [700, 512, 22], [430, 478, -14]].map(([x, y, r], i) => (
+            <g key={i} transform={`translate(${x} ${y}) rotate(${r + WIND.speed(t, x) * 3})`}>
+              <path d="M 0 0 L 0 -16" stroke="#4A3A24" strokeWidth={5} />
+              <path d="M 0 -14 Q 30 -48 0 -96 Q -30 -48 0 -14 Z" fill="#5E7E3C" stroke="#16110C" strokeWidth={5} />
+              <path d="M 0 -20 L 0 -86" stroke="#3E5A26" strokeWidth={2.5} />
+            </g>
+          ))}
+          {/* where the hair is caught: a small knot round the twig */}
+          <ellipse cx={HAIR_X} cy={HAIR_TOP - 4} rx={9} ry={6} fill="#2A1C10" />
+        </g>
+        {/* the hair: dark, with a thin sunlit edge (so it reads against the bright field) */}
+        <path d={hairPath([HAIR_X, HAIR_TOP], topEnd, cut ? -swTop * 40 : idle * 0.5)} stroke="#21160C" strokeWidth={9} fill="none" strokeLinecap="round" />
+        <path d={hairPath([HAIR_X - 1.5, HAIR_TOP], [topEnd[0] - 1.5, topEnd[1]], cut ? -swTop * 40 : idle * 0.5)} stroke="#FFE2A0" strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.75} />
+        {cut && <path d={hairPath(b0, b1, -sw2 * 50 + 12)} stroke="#21160C" strokeWidth={9} fill="none" strokeLinecap="round" />}
+        {cut && <path d={hairPath([b0[0] - 1.5, b0[1]], [b1[0] - 1.5, b1[1]], -sw2 * 50 + 12)} stroke="#FFE2A0" strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.75} />}
+        {!cut && <path d={hairPath(topEnd, b1, idle * 0.6)} stroke="#21160C" strokeWidth={9} fill="none" strokeLinecap="round" />}
+        {!cut && <path d={hairPath([topEnd[0] - 1.5, topEnd[1]], [b1[0] - 1.5, b1[1]], idle * 0.6)} stroke="#FFE2A0" strokeWidth={1.8} fill="none" strokeLinecap="round" opacity={0.75} />}
+        {/* the cut: a tiny glint at the point of contact (2–3 frames) */}
+        {glint > 0.02 && <g opacity={glint}><circle cx={HAIR_X} cy={HAIR_CUT} r={26} fill="#FFF4C8" style={{filter: 'blur(6px)'}} />
+          <path d={`M ${HAIR_X - 30} ${HAIR_CUT} L ${HAIR_X + 30} ${HAIR_CUT} M ${HAIR_X} ${HAIR_CUT - 22} L ${HAIR_X} ${HAIR_CUT + 22}`} stroke="#FFFFFF" strokeWidth={4} /></g>}
+        {/* the stone: an oval sling stone, long axis along its path (nose-first), with a sub-frame streak behind it */}
+        {flying && <g>
+          <path d={`M ${trail.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' L ')}`} stroke="#FFFFFF" strokeWidth={22} opacity={0.3} fill="none" strokeLinecap="round" />
+          <g transform={`translate(${st.x} ${st.y}) rotate(${st.a})`}>
+            <ellipse rx={34} ry={23} fill="#A49C8C" stroke="#16110C" strokeWidth={5} />
+            <ellipse cx={5} cy={6} rx={22} ry={12} fill="#8E8676" opacity={0.8} />
+            <ellipse cx={-6} cy={-8} rx={13} ry={6} fill="#EEE8DA" />
+          </g>
+        </g>}
+        <Label x={300} y={690} text="1 HAIR" size={84} color="#FFFFFF" t={t} at={T.hair - 0.05} />
+        {/* the near terebinth, out of focus, framing the bottom corners (depth + darks; nothing important sits there) */}
+        <g style={{filter: 'blur(9px)'}}>
+          <path d="M -60 1980 Q 120 1700 330 1610" stroke="#2A2014" strokeWidth={40} fill="none" />
+          <path d="M 1140 1900 Q 980 1760 820 1730" stroke="#2A2014" strokeWidth={34} fill="none" />
+          {[[60, 1820, -30], [170, 1700, 10], [290, 1640, 40], [20, 1650, -60], [230, 1800, -10], [1010, 1800, 20], [900, 1745, -20], [1060, 1690, 50], [840, 1820, 0]].map(([x, y, r], i) => (
+            <path key={i} transform={`translate(${x} ${y}) rotate(${r + WIND.speed(t, x) * 4}) scale(2.2)`} d="M 0 0 Q 32 -50 0 -104 Q -32 -50 0 0 Z" fill={i % 3 ? '#2F5A1C' : '#3E6E24'} />
+          ))}
+        </g>
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B16a (36.02 → 38.35): all that bronze — a gold scan runs DOWN the armour from the helmet ============================== */
+export const B16a: React.FC<ShotProps> = ({t}) => {
+  const k = sineEase((t - (T.all - 0.1)) / (T.bare - T.all));
+  const cam = lookCam(bodyAt(on(GOL_C, 1.6), -26, distFor(4.6, 35), 1.5), on(GOL_C, lerp(2.2, 1.5, k)), 35, [0.56, 0.42]);
+  const scan = clamp((t - (T.all - 0.05)) / 1.6);
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b16a" grade="trial" chars={[goliathChar(cam, t, GOL_C, {extra: (x, y, s) => {
+      const top = y - 720 * s, bot = y - 40 * s, sy = lerp(top, bot, scan);
+      return (
+        // a THIN bright line sweeping down the bronze (no filled panel — owner: no boxes); the ends fade so it never reads as a frame edge
+        <g opacity={Math.sin(Math.PI * scan)}>
+          <defs><linearGradient id="v3b16scan" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#FFE680" stopOpacity={0} /><stop offset="0.25" stopColor="#FFE680" stopOpacity={1} />
+            <stop offset="0.75" stopColor="#FFE680" stopOpacity={1} /><stop offset="1" stopColor="#FFE680" stopOpacity={0} /></linearGradient></defs>
+          {scan > 0 && scan < 1 && <rect x={x - 260 * s} y={sy - 6} width={520 * s} height={12} fill="url(#v3b16scan)" opacity={0.35} style={{filter: 'blur(4px)'}} />}
+          {scan > 0 && scan < 1 && <rect x={x - 260 * s} y={sy - 1.5} width={520 * s} height={3} fill="url(#v3b16scan)" />}
+        </g>
+      );
+    }}), bearerChar(cam, t, BEAR_C, {turn: 0.2}), ...armyChars(cam, t, {israel: false})]}>
+      <Svg><Label x={540} y={1060} text="ALL BRONZE…" size={88} color="#FFFFFF" t={t} at={T.all + 0.1} /></Svg>
+    </Frame3D>
+  );
+};
+
+/* ============================== B16b (38.35 → 40.02): "bare: his forehead." — push into the one bare spot; the rest goes dim ============================== */
+export const B16b: React.FC<ShotProps> = ({t}) => {
+  const k = filmEase((t - 38.35) / (T.forehead - 38.35));
+  const cam = frameFig(GOL_C, H_GOL, -58, 0.95, 85, lerp(1700, 2000, k), lerp(280, 190, k), 0.55);
+  const G = figAt(cam, GOL_C.X, GOL_C.Z, H_GOL);
+  const fh: P2 = [G.x - 8 * G.s, G.y + FORE_U * G.s];
+  const ring = smooth((t - (T.bare - 0.1)) / 0.25), dim = smooth((t - (T.bare - 0.05)) / 0.3) * 0.5;
+  const rx = 72 * G.s, ry = 22 * G.s;
+  return (
+    <Frame3D cam={cam} t={t} chars={[goliathChar(cam, t, GOL_C)]} seed="v3b16b" grade="trial" particles={null} focus={{back: 3.5}}>
+      <Svg>
+        {dim > 0 && (
+          <g>
+            <defs><mask id="v3b16m"><rect x={0} y={0} width={1080} height={1920} fill="#fff" /><ellipse cx={fh[0]} cy={fh[1]} rx={rx} ry={ry} fill="#000" /></mask></defs>
+            <rect x={0} y={0} width={1080} height={1920} fill="#05080C" opacity={dim} mask="url(#v3b16m)" />
+          </g>
+        )}
+        {ring > 0.01 && <ellipse cx={fh[0]} cy={fh[1]} rx={rx * (1.5 + 0.3 * (1 - ring))} ry={ry * (1.7 + 0.3 * (1 - ring))} fill="none" stroke="#FF4D4D" strokeWidth={9} opacity={ring} />}
+        <Label x={540} y={1080} text="EXCEPT HERE" size={104} color="#FFD93B" t={t} at={T.bare} />
+      </Svg>
+    </Frame3D>
+  );
+};
+
+/* ---- the knock-out (v2 model, kept): the head snaps back ~3 frames, the legs give at once (near free fall onto the knees, ≈ 0.3 s),
+   limp on his knees the trunk tips forward under gravity alone (ImpactKit.topple) and lands on "fell"; the arms never catch him */
+const KO_IMP = T.sankW - 0.06, KO_SNAP = 0.1, KO_DROP = 0.3, KO_KNEES = KO_IMP + KO_SNAP + KO_DROP, KO_FACE = T.fell + 0.05;
+const KO_TRUNK_PX = 560, KO_PPM = 400 * 0.8 * 1.12;
+const KO_THETA0 = (() => { let lo = 0.2, hi = 30; for (let i = 0; i < 24; i++) { const m = (lo + hi) / 2; if (toppleDuration(KO_TRUNK_PX, {pxPerM: KO_PPM, theta0: m, landDeg: 86}) > KO_FACE - KO_KNEES) lo = m; else hi = m; } return (lo + hi) / 2; })();
+const koState = (t: number) => {
+  const u = clamp((t - KO_IMP - KO_SNAP) / KO_DROP);
+  const tip = t < KO_KNEES ? KO_THETA0 * u * u : topple(t, {t0: KO_KNEES, lengthPx: KO_TRUNK_PX, pxPerM: KO_PPM, theta0: KO_THETA0, landDeg: 86, e: 0.08}).angle;
+  return {drop: u * u, tip, snap: t > KO_IMP ? Math.sin(clamp((t - KO_IMP) / KO_SNAP) * Math.PI / 2) * (1 - clamp((t - KO_IMP - KO_SNAP) / 0.25)) : 0};
+};
+
+/* ============================== B17 (40.02 → 41.61): the stone sinks in — the ONE shake of the video, on him only ============================== */
+/** `thumb` (thumbnail only; the video never passes it): frame the head lower, under the words, and ring the bare strip */
+export const B17: React.FC<ShotProps & {thumb?: {crownY: number; figPx: number}}> = ({t, thumb}) => {
+  const ko = koState(t);
+  const follow = smooth((t - KO_IMP - 0.25) / 0.6);              // the operator tilts after him a beat late
+  let cam = thumb ? frameFig(GOL_C, H_GOL, -24, 2.2, 65, thumb.figPx, thumb.crownY, 0.56) : frameFig(GOL_C, H_GOL, -24, 2.2, 65, 1700, lerp(260, 640, follow), 0.58);
+  cam = shake(cam, t, KO_IMP, 4, 5);
+  const G = figAt(cam, GOL_C.X, GOL_C.Z, H_GOL);
+  const fh: P2 = [G.x - 8 * G.s, G.y + FORE_U * G.s];
+  const t0 = KO_IMP - 0.3, u = clamp((t - t0) / 0.3);
+  const after = t - KO_IMP;
+  const p: P2 = [lerp(-120, fh[0] - 10, easeIn(u)), lerp(fh[1] + 30, fh[1], u) - Math.sin(u * Math.PI) * 20];
+  const recoil = ko.snap * 18, sinkPx = ko.drop * 0.45 * 700 * G.s / H_GOL;
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b17" grade="trial" particles={null} focus={{back: 2.5}} chars={[goliathChar(cam, t, GOL_C, {turn: 0.35,
+      hands: {l: [-112, -250 + 30 * ko.drop], r: [128, -330 + 60 * ko.drop]},
+      wrap: (n, x, y, s) => <g transform={`translate(${recoil * 0.5 * s} ${-recoil * 0.3 * s + sinkPx}) rotate(${recoil * 0.25 - ko.tip * 0.6} ${x} ${y})`}>{n}</g>,
+      ...(after > 0 ? {noFace: true, rigX: {aim: [-0.25, 0.3] as P2, acting: [[-1, 'prayerful', 1]] as Acting, blinks: false, breathe: false}} : {})})]}>
+      <Svg>
+        {thumb && <ellipse cx={fh[0]} cy={fh[1]} rx={78 * G.s} ry={26 * G.s} fill="none" stroke="#E0302A" strokeWidth={10} />}
+        {thumb && <g><path d={`M ${fh[0] - 350} ${fh[1] + 22} L ${fh[0] - 700} ${fh[1] + 66}`} stroke="#FFFFFF" strokeWidth={34} strokeLinecap="round" opacity={0.45} />
+          <path d={`M ${fh[0] - 350} ${fh[1] + 22} L ${fh[0] - 540} ${fh[1] + 46}`} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.85} />
+          <Stone x={fh[0] - 325} y={fh[1] + 20} s={3.6} rot={-8} /></g>}
+        {!thumb && after < 0 && t > t0 && <g><path d={`M ${p[0]} ${p[1]} L ${p[0] - 150} ${p[1] + 14}`} stroke="#FFFFFF" strokeWidth={14} strokeLinecap="round" opacity={0.5} /><Stone x={p[0]} y={p[1]} s={1.6} rot={t * 900} /></g>}
+      </Svg>
+      {after >= 0 && after < 0.067 && <AbsoluteFill style={{background: '#FFFFFF', opacity: 0.5}} />}
+    </Frame3D>
+  );
+};
+
+/* ============================== B18 (41.61 → 43.62): THE FLIP — from above and far: he falls on his face toward David; dust; the helmet rolls ============================== */
+export const B18: React.FC<ShotProps> = ({t}) => {
+  const G0 = at3(GOL_C.X, GOL_C.Z);
+  const k = sineEase((t - 41.61) / 2.0);
+  // high and far from the near side (Israel still screen-LEFT): the giant goes down in the foreground right,
+  // the boy stands small but upright at the left — the scale flips in one picture (camera_card_v3 "the flip")
+  void G0;
+  // tightened (review 2026-12-18: at phone size the fallen giant was tiny): a medium-high camera 7 m from the giant, craning DOWN a little
+  // as he falls, so the body on the ground reads in one second; David stays small and upright at frame left (13 m away) — the flip
+  const cam = lookCam(at3(9 - 0.3 * k, 9, 5.0 - 0.6 * k), at3(1.0, 15.8, 0.6), 28, [0.45, 0.42]);
+  const ko = koState(t);
+  const after = t - KO_FACE;
+  const roll = after > 0 ? 1 - Math.exp(-after * 3) : 0;
+  const gol: Char3 = hero('goliath', GOL_C.X, GOL_C.Z, H_GOL, (x, y, s) => {
+    const headX = x - 640 * s;
+    return (
+      <g>
+        <Rig3 look={{...GOLIATH, helm: after > 0 ? undefined : 'bronze'} as Look} x={x} y={y} scale={s} t={t} seed={41} flip shadow={false} back={after > -0.02}
+          pose="kneel" kneelLegs kneelTip={-ko.tip} actionAt={KO_IMP + KO_SNAP} hands={{l: [-92, -222], r: [92, -222]}} aim={[-0.3, 0.4]}
+          acting={[[-1, 'prayerful', 1]] as Acting} light={SUN} blinks={false} breathe={false} />
+        {(() => {
+          const t0s = KO_IMP + 0.05, kk = clamp((t - t0s) / 0.75), a2 = -90 * kk * kk;
+          return <g transform={`translate(${x + 120 * s} ${y + 6 * s}) scale(${s}) rotate(${a2 + 8 * Math.exp(-Math.max(0, t - t0s - 0.75) * 8) * Math.sin(Math.max(0, t - t0s - 0.75) * 25)})`}>
+            <rect x={-11} y={-640} width={22} height={640} rx={8} fill="#7A5634" stroke="#16110C" strokeWidth={5} />
+            <path d="M 0 -800 Q 30 -720 12 -650 L -12 -650 Q -30 -720 0 -800 Z" fill="#5E6266" stroke="#16110C" strokeWidth={5} />
+          </g>;
+        })()}
+        {after > 0 && <ellipse cx={x - 300 * s} cy={y + 8 * s} rx={380 * s} ry={30 * s} fill="#2A2416" opacity={0.25} />}
+        {after > -0.1 && Array.from({length: 16}).map((_, i) => {
+          const v = Math.max(0, after + 0.1), kk = 1 - Math.exp(-v * 3.5);
+          const cx = headX + 60 * s + (h01(i, 1) - 0.35) * 360 * s * (0.5 + kk), cy = y - 20 * s - h01(i, 5) * 150 * s * kk;
+          const r = (50 + h01(i, 2) * 50) * (0.7 + 1.1 * kk) * s;
+          return <ellipse key={i} cx={cx} cy={cy} rx={r * 1.1} ry={r * 0.8} fill="#D8C79F" opacity={(0.75 - 0.75 * smooth((v - 0.5) / 0.9)) * 0.38 + 0.45 * Math.exp(-v * 7)} style={{filter: 'blur(4px)'}} />;
+        })}
+        {after > 0 && <HelmetProp x={headX - 40 * s - 230 * s * roll} y={y} s={0.62 * s} rot={-90 + roll * 260} />}
+      </g>
+    );
+  }, {cam, noShadow: true});
+  const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
+    <g>
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -240], r: [125, -390]}} handShape={{r: 'fist', l: 'relaxed'}}
+        fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.35} turnMode="threeQuarter" />
+      <HangingSling id="v3s18" t={t} t0={T.giant - 0.1} s={s} anchor={() => [x + 128 * s, y - 384 * s] as P2} />
+    </g>
+  ), {cam});
+  return <Frame3D cam={cam} t={t} seed="v3b18" grade="trial" chars={[gol, dav, bearerChar(cam, t, {X: BEAR_C.X + 3.2, Z: BEAR_C.Z + 2.6}, {turn: 0.2}), ...armyChars(cam, t)]} />;
+};
+
+/* ============================== B19 (43.62 → 45.77): stillness — the sling slips from his fingers; he looks up ============================== */
+export const B19: React.FC<ShotProps> = ({t}) => {
+  const cam = frameFig(DAV, H_DAV, 24, 1.3, 65, 1650, 380, 0.46);
+  const open = smooth((t - (T.thanked - 0.05)) / 0.2), drop = Math.max(0, t - (T.thanked + 0.1));
+  const D = figAt(cam, DAV.X, DAV.Z, H_DAV);
+  const anchor = () => [D.x + 128 * D.s, D.y - 384 * D.s] as P2;
+  const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
+    <g>
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -240], r: [lerp(125, 100, smooth((t - T.thanked - 0.15) / 0.5)), lerp(-390, -236, smooth((t - T.thanked - 0.15) / 0.5))]}}
+        handShape={{r: open > 0.5 ? 'relaxed' : 'fist', l: 'relaxed'}} fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.2} turnMode="threeQuarter" />
+      {open < 0.5 && <HangingSling id="v3s19" t={t} t0={T.never - 0.1} s={s} anchor={anchor} />}
+      {open >= 0.5 && drop < 0.7 && <g transform={`translate(0 ${0.5 * 9.8 * (700 * s / H_DAV) * drop * drop})`}><HangingSling id="v3s19" t={T.thanked - 0.05} t0={T.never - 0.1} s={s} anchor={anchor} /></g>}
+    </g>
+  ), {cam});
+  return <Frame3D cam={cam} t={t} seed="v3b19" grade="revelation" close chars={[dav, ...armyChars(cam, t)]} focus={{back: 2.6, chars: (_d, id) => (id === 'david' ? 0 : 2.6)}} />;
+};
+
+/* ============================== B20 (45.77 → 47.72): before the throw he had already said why — a hand raised to heaven; crane up ============================== */
+const b20Cam = (t: number) => {
+  const k = filmEase((t - (T.already - 0.1)) / (T.battle - T.already));
+  return frameFig(DAV, H_DAV, 58, lerp(1.15, 1.7, k), 50, 1250, lerp(430, 470, k), 0.45);
+};
+// "toward heaven": an OPEN hand lifted beside his head — palm out, all four fingers + the thumb spread, elbow below the shoulder.
+// Never a single raised finger in this video (at phone size a lone finger can be misread as a rude gesture).
+export const RAISE_OPEN: P2 = [188, -468];
+const DAV_UP = (t: number): P2 => { const k = smooth((t - (T.why - 0.45)) / 0.7); return [lerp(150, RAISE_OPEN[0], k), lerp(-300, RAISE_OPEN[1], k)]; };
+const RAISE_PROPS = {handShape: {r: 'open', l: 'relaxed'}, palmOut: {r: true}} as const;
+export const B20: React.FC<ShotProps> = ({t}) => {
+  const cam = b20Cam(t);
+  const anchorAt = (tt: number): P2 => { const c = b20Cam(tt), f = figAt(c, DAV.X, DAV.Z, H_DAV); return [f.x - 104 * f.s, f.y - 244 * f.s]; };
+  const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
+    <g>
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -244], r: DAV_UP(t)}} {...RAISE_PROPS}
+        fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.15} turnMode="threeQuarter" />
+      <HangingSling id="v3s20" t={t} t0={T.already - 0.1} s={s} stone anchor={anchorAt} />
+    </g>
+  ), {cam});
+  // the giant far off across the valley — this is BEFORE the throw
+  return <Frame3D cam={cam} t={t} seed="v3b20" grade="revelation" chars={[dav, goliathChar(cam, t, {X: GOL_C.X + 6, Z: GOL_C.Z + 3}, {noFace: true, rigX: {acting: [[-1, 'contempt', 0.6]] as Acting}}), ...armyChars(cam, t)]}
+    focus={{back: 2, chars: (_d, id) => (id === 'david' ? 0 : 2)}} />;
+};
+
+/* ============================== B21 (47.72 → end): "The battle is the Lord's." — a slow 3/4 push on David landing on "Lord's"; HARD cut to frame 0 ============================== */
+const WARM = {color: '#FFC98A', angle: 130, strength: 0.85};
+export const B21: React.FC<ShotProps> = ({t}) => {
+  const k = sineEase((t - (T.battle - 0.12)) / (T.lords + 0.1 - T.battle + 0.12));
+  const k2 = sineEase((t - T.lords - 0.1) / Math.max(0.1, T.end - T.lords));
+  const cam = frameFig(DAV, H_DAV, 22, 1.3, 85, lerp(1700, 1800, k) + 40 * k2, lerp(330, 310, k), 0.4);   // left of centre: the raised hand stays whole, out of the right UI band
+  const up = smooth((t - (T.battle + 0.2)) / 0.6);   // his eyes and head rise toward heaven on "the battle is the LORD's"
+
+  const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
+    <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: [-104, -244], r: RAISE_OPEN}} {...RAISE_PROPS} pitch={-0.5 * up} fl={DAV_LIFE} hemAt={x}
+      light={WARM} formLight bounce="#E0C08A" turn={0.2} turnMode="threeQuarter" />
+  ), {cam});
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b21" grade="revelation" close light={WARM} chars={[dav, ...armyChars(cam, t)]} focus={{back: 3, chars: (_d, id) => (id === 'david' ? 0 : 3)}}>
+      <Svg>
+        <Label x={540} y={1230} text="THE BATTLE" size={104} color="#FFFFFF" t={t} at={T.battle + 0.03} />
+        <Label x={540} y={1345} text="IS THE LORD'S" size={104} color="#FFD93B" t={t} at={T.lords - 0.25} />
+        <Stamp text="1 SAMUEL 17:47" t={t} at={T.lords} y={1435} />
+      </Svg>
+    </Frame3D>
+  );
+};

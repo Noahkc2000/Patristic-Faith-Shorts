@@ -3,8 +3,14 @@
 **Title:** Goliath's Armor Missed One Spot
 (alternates: "125 Pounds of Bronze. One Bare Spot." · "Why Goliath's Armor Didn't Save Him")
 
-**Thumbnail:** out/goliath/goliath_thumb.png — Goliath's bronze helmet in close-up, one small stone in the air heading for
-the bare strip of forehead, words "ONE SPOT".
+**Video (v3, 2026-12-18):** out/goliath/goliath_v3_final.mp4 (upload this one; 1080×1920, 50.1 s, −14.0 LUFS, TP −1.4 dBTP) ·
+phone copy out/goliath/goliath_v3_final_phone.mp4 (25.7 MB).
+
+**Thumbnail (v3):** out/goliath/goliath_thumb_v3.png — Goliath close in his bronze helmet, eyes on you, the sling stone a
+hand's width from the bare strip of forehead (thin red ring on it), his hand on the spear; words "ONE / SPOT" over the
+helmet dome (never over the face). Picked from 3 options compared at feed size (out/goliath/v3/thumb_compare_feed.png):
+the full-figure hook frame and David with the sling both put the words over a face; this one shows the claim at 180 px.
+(v2 thumbnail kept: out/goliath/goliath_thumb.png.)
 
 **Description:**
 Goliath wore about 125 pounds of bronze, yet one stone from a shepherd's sling found the one place it didn't cover — and
@@ -26,4 +32,6 @@ Sources 👇
 • "The battle is the Lord's": 1 Samuel 17:47 (said before the throw, 17:45–47)
 Question: what "armor" do people trust today the way Goliath trusted his?
 
-**Upload settings:** "Altered or synthetic content" = YES (AI narrator voice + AI-composed music). No paid promotion.
+**Upload settings:** "Altered or synthetic content" = YES (AI narrator voice + AI-composed music; some effects are AI-generated sounds). No paid promotion.
+
+**Sound (v3):** world sound planned with planSound (hillside bed, a far tense murmur from both camps, footfalls on the drawn heel strikes), hand-placed CC0 / FilmCow / generated one-shots (sling release, stone whiz, crack on the hit, armour + body on dirt for the fall, helmet), the story score carved under the voice. Nothing but the voice under the hook sentence; no sub-bass hits or risers.

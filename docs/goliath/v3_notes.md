@@ -1,0 +1,106 @@
+# David vs Goliath v3 — build notes (phase A: the picture) · 2026-12-18
+
+Same script, same Marcus voice (`public/goliath/voice.mp3`), same word times (`src/data/goliath_words.json`), same hook plan
+(`docs/goliath/hook_plan.json`), same claim ledger. v3 changes HOW it is filmed and HOW the people move: the whole MASTERY
+upgrade (hands, arms + mannerisms, FACS faces, living world, camera language) on a real 3D Valley of Elah.
+Shot plan: `docs/goliath/camera_plan_v3.md` + `camera_card_v3.json` (24 beats, `plan_camera` PASS).
+
+## [3-SECOND HOOK AUDIT] (0–7 s) — written before any v3 code
+```
+[3-SECOND HOOK AUDIT]
+Family: flash-forward (last two: wrong-answer, hidden-detail) — unchanged from v2 (same script and voice)
+Line 1 (≤ 11 words, ideally ≤ 8): "Goliath wore a hundred and twenty-five pounds of bronze." (10 words) · key word "Goliath" heard at 0.0 s ("hundred" 1.12 s)
+Frame 0: Goliath MS from a boy's eye height (1.5 m, 24 mm, looking UP ≈ −24°), full bronze (domed helmet, scale coat, greaves,
+  javelin between the shoulders, the weaver's-beam spear), eyes open on the viewer, hard noon sun flaring on the bronze; his
+  shield-bearer's shield edge at frame right (his head at Goliath's chest = the scale reference); Philistine tents in the haze
+  · motion: slow push-in from frame 0, breathing, plume/hem in the valley wind, dust drifting · sound: Marcus's first word
+  (phase B adds the bronze-scale jingle under it — the only world sound under the hook line, a real small sound)
+  · words on screen by 0.5 s: HookHeadline "GOLIATH: / 125 LB OF BRONZE" from frame 0
+Frame 30 (≈1 s): visible EVENT on the subject: he drives the spear butt into the ground on "hundred" (1.12 s) — dust rolls out
+  along the ground, the scales shake, a glint sweeps the bronze, a 3 px impact settle (not a shake on David — he is not in it)
+Frame 54 (1.8 s): first cut to the SAME subject, closer: an 85 mm INSERT trucking across the bronze scales —
+  5,000 SHEKELS ≈ 125 LB · 1 SAMUEL 17:5 (first proof on screen at 3.0 s)
+MEANING (0–7 s):
+  Frame-0 subject = line-1 subject: yes (Goliath / Goliath)
+  Familiar figure on frame 0, named by 1.5 s: Goliath / "Goliath" at 0.0 s
+  First cut keeps the subject: yes (his own armour)
+  Hook kind: concrete (a weight, a verse)
+  First PROOF on screen at 3.0 s (≤ 7 s): 5,000 SHEKELS ≈ 125 LB · 1 SAMUEL 17:5 over the scales
+2–7 s: line 2 "One stone found the spot it missed." · ≥ 2 new beats: POV from the sling — a stone flies through the depth at
+  him (4.2 s); ECU — the stone FREEZES a hand's width from the bare forehead and rewinds (5.4 s) · nothing answered before 8 s
+  (the forehead is named at 39.1 s)
+Promise: all that armour still missed one spot · first proof 3.0 s · second instalment 6.7–11 s (the ledger) · answer 39.1 s
+  (78 %) · paid = last line "The battle is the Lord's." (48.8 s)
+Topic clear on mute from frame 0: yes (the giant + GOLIATH: 125 LB OF BRONZE) · Frame-0 thumbnail test: pass (one big bright
+  figure, eyes open, the spear already moving)
+HOOK SCORE: see `python tools/hook_scorecard.py --script docs/goliath/script.md --plan docs/goliath/hook_plan.json` (v2: 100/100)
+```
+
+## The six mastery layers in v3 (where to look)
+Filled in during the build — see the section "Layers in the picture" at the end.
+
+## Layers in the picture (draft out/goliath/goliath_v3_render.mp4, 1503 frames, 50.1 s)
+
+- **3D Valley of Elah** (src/goliath/v3/ElahSet3D.tsx): rounded limestone hills, never pyramids; the brook with smooth stones on the
+  valley floor; terebinths; tents and standards on both camp shelves; one hard noon sun. Best seen at 0:11–0:15 (jib over
+  Israel's backs, with the DAY counter), 0:16–0:19 (David walks into the camp) and 0:41.6–0:43.6 (the flip).
+- **Living armies**: about 11 islands of men on each shelf, each man with his own idle life, never in sync (behind 0:05, 0:11–0:15,
+  0:20, 0:27). Birds wheel overhead in the wide shots.
+- **Scale grammar**: low angles on Goliath (0:00, 0:06–0:11, 0:27–0:30); the shield-bearer is the normal-sized man for
+  reference (0:00, 0:26, 0:38, 0:42). THE FLIP (0:41.6) is one high, far shot: the giant falls on his face toward David while the
+  boy stands small but upright at the left, with the brook between them.
+- **Hands**: `hands: 'defined'` plus handModel on everyone; handSize 1.15 full body, 1.0 close. The fingers can be counted on
+  Goliath's spear grip (0:06–0:10), Saul's grip on the helmet (0:19–0:21) and David's pointing hand (0:46–0:50).
+- **Faces**: AU faces through makeFaceLife, with the continuous Rhubarb mouth on Goliath's quote (0:27–0:30: the mouth shapes
+  "Am I a dog…"). David is calm the whole time (reverence guard): a brow flash on "the battle", eyes that dart, and blinks on
+  head turns.
+- **Arms / shoulders / hair**: real arms, roundShoulders, hairReal and the physical eyeTurn on every rig. 3/4 heads are used in
+  B7, B8, B11, B18 and B19.
+- **Mannerisms**: anyone standing longer than ~2 s gets mannerisms (Goliath's weight shifts and spear re-grip in B4/B12; David
+  in B19–B21; the soldiers in B6).
+- **Walks**: constant-speed personWalk(rigGait) (Goliath in B5 and B11, David in B7 with a planted stop, never a slide).
+- **Knock-out** (0:40.1–0:43.2): head snap, near free fall to the knees, gravity topple with kneelLegs/kneelTip, face down on
+  "face". The spear drops with dust at the butt, and the helmet rolls free.
+- **Camera**: one shake only (the hit, 4 px over 5 frames, plus a 2-frame flash). Nothing aggressive is used on David (no
+  worm's-eye, dutch, punch-in, whip or shake). The loop hard-cuts from David (0:50) to Goliath at frame 0; there is no whip.
+
+## Draft QA (2026-12-18)
+
+| Check | Result |
+|---|---|
+| plan_camera, card | PASS, 0 FAIL / 0 WARN |
+| plan_camera --audit shots_v3.json | PASS, 0 FAIL / 8 WARN (7 eye-jump, 1 scale) |
+| qa_continuity | PASS, 0 FAIL / 0 WARN / 5 INFO |
+| hook_scorecard | 100/100 |
+| qa_eyetrace | 75/100, mean jump 0.20 |
+| qa_all FULL | static/crossfade PASS, pose PASS, lipsync PASS |
+
+qa_all also flagged these:
+- **motion M4**: these are only the DAY counter ticks in B5.
+- **retention R8**: the motion part passes (1.13). It fails only on the last second of audio, which is voice-only for now; phase B fixes it.
+- **first-2 s F10**: no sound on frame 0 yet; that is phase B.
+
+## Review fixes (2026-12-18, coordinator review of the draft)
+1. **No single raised finger anywhere.** B20 and B21 used to show David pointing one finger up, which can read as a rude gesture at full size. Now he lifts an OPEN hand toward heaven (`RAISE_OPEN` r [188, −468], handShape 'open' + palmOut, four fingers and the thumb visible, elbow below the shoulder, hand beside the head). In B21 his eyes and head rise on "the battle is the Lord's". B21 is framed a little left (crownX 0.40) so the hand stays whole. Checked with full-size hand crops at 1400 / 1435 / 1502. No 'point' hand is left in v3.
+2. **B16a scan box removed.** Only a thin bright line (3 px plus a 12 px soft glow, ends fading) sweeps down the bronze. There is no filled panel.
+3. **B14 + B15 hair insert.** The Judges 20:16 card now sits over a SHARP slice of the valley: the camera looks down the dry brook bed between the camps. B15 starts at 34.15 s, so the hair is seen whole first. One dark hair hangs from a big terebinth twig (y 27→53 %), with sunlight behind it. An oval sling stone flies in nose-first on a true gravity arc (g 1800 px/s², sub-frame streak) and cuts the hair on "hair" (34.58 s). The top end swings on the twig (damped pendulum). The bottom piece drifts down with air drag. A blurred near branch frames the bottom corners.
+4. **B18 flip tightened.** A medium-high 28 mm camera 7 m from the giant cranes down a little as he falls. The fallen body is now large, and David stands small and upright at frame left. Goliath lands face-DOWN: the back of his head shows from the impact on, and a short dust puff hides the change. The shield-bearer has moved out of the way.
+5. **B21 caption clash.** The "THE BATTLE" label now waits until the "SHOUTED WHY" caption has gone.
+
+## Phase B — sound + master (2026-12-18)
+- **World plan.** Script: out/goliath/v3/sound_plan.tsx, using planSound. It has 6 sound scenes, one per stretch of the same place. Picture cuts keep the bed running, and the walla never restarts.
+  - hillside/noon bed from 4.24 s
+  - walla.tense from far, only while the armies are in view
+  - Silence Rule at "Nobody went." and "The stone sank"
+  - 21 footfalls on the drawn heel strikes (out/goliath/v3/gen_steps.tsx re-runs the rig's plantedStride; offset 0 frames)
+  - 8 story actions
+- **Premix + one-shots.** Premix: `tools/sound_premix.py` (with the voice pocket). Hand-placed one-shots: out/goliath/v3/sound_custom.py.
+  - Sources: CC0 lavender, FilmCow, and the ElevenLabs-generated files from v2.
+  - The one-shots have their own 0.9–4.5 kHz voice pocket.
+  - The hit is a high-passed crack and smack. The fall is armour and body on dirt, high-passed at 130 Hz and low-passed at 3 kHz. There are no sub-bass hits or risers.
+- **Score.** ../afa-sfx-private/music/goliath_score_v1.mp3 was carved with `tools/music_carve.py`, with HPF 150 Hz and LPF 8 kHz.
+  - It sits 19 LU under the voice, measured at 21.9 dB under while he speaks.
+  - It is silent under the hook sentence and fades in over 0.3 s from 4.24 s.
+- **Master.** `tools/sound_mix_master.py` brings the voice to −16 LUFS with one static gain (no time-stretch). Then a −1.6 dB limiter and a 0.25 s end fade.
+  - Result: −14.0 LUFS, TP −1.4 dBTP.
+- **Rebuild everything.** `bash out/goliath/v3/sound_all.sh`. Before that, run `npx tsx out/goliath/v3/sound_plan.tsx` and `tools/sound_premix.py … --voice public/goliath/voice.mp3`.

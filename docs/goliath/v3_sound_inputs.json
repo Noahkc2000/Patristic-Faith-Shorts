@@ -1,0 +1,425 @@
+{
+ "video": "goliath_v3",
+ "composition": "GoliathVideoV3",
+ "fps": 30,
+ "frames": 1503,
+ "place": "Valley of Elah (1 Sam 17:1–3): two armies on two hills, the valley floor between, a brook with smooth stones",
+ "hour": "noon (one hard sun)",
+ "weather": "dry heat, light breeze (WIND breeze, dir 180)",
+ "beds": [
+  "bed.battle.camp (both camps, distant)",
+  "bed.countryside (open valley, wind)",
+  "bed.stream (only near the brook: B10)"
+ ],
+ "extras": {
+  "israel": "11 islands of 4–10 men on the west camp shelf (X −19…−35 m)",
+  "philistines": "11 islands on the east camp shelf",
+  "walla": "walla.tense, far, never in sync; drops out under B6 \"Nobody went.\""
+ },
+ "animals": [],
+ "birds": [
+  {
+   "kind": "kite",
+   "n": 3,
+   "distM": 60,
+   "note": "wheeling high over the valley in wide shots"
+  }
+ ],
+ "walkers": [
+  {
+   "id": "goliath",
+   "beats": "B5 (forty days, constant 0.9 m/s), B11 (last strides in)"
+  },
+  {
+   "id": "bearer",
+   "beats": "B5, B11"
+  },
+  {
+   "id": "david",
+   "beats": "B7 (walks in, stops at king−0.5)"
+  }
+ ],
+ "rules": [
+  "voice first — every bed and effect sits under the narrator",
+  "Christian channel: no sub-bass hits or thuds on punch-ins/reveals; the hit is a crack, the fall is armour + dirt",
+  "hard cut loop at the end: audio runs to the last frame (0.25 s micro-fade), never a whip whoosh on David"
+ ],
+ "scenes": [
+  {
+   "id": "B1",
+   "name": "B1 hook: Goliath from a boy's eye height — the spear plants on \"hundred\"",
+   "from": 0,
+   "to": 54,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B2",
+   "name": "B2 truck across the scale coat — 5,000 SHEKELS ≈ 125 LB · 1 SAMUEL 17:5",
+   "from": 54,
+   "to": 126,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B3a",
+   "name": "B3a from the sling: one stone flies at him",
+   "from": 126,
+   "to": 162,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B3b",
+   "name": "B3b the stone freezes a hand from the forehead, rewinds",
+   "from": 162,
+   "to": 200,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B4",
+   "name": "B4 ledger: helmet → spear tip, push on \"fifteen\"",
+   "from": 200,
+   "to": 331,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B5",
+   "name": "B5 forty days: jib over Israel's backs",
+   "from": 331,
+   "to": 449,
+   "place": "battlefield",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B6",
+   "name": "B6 \"Nobody went.\" three men in depth",
+   "from": 449,
+   "to": 483,
+   "place": "battlefield",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B7",
+   "name": "B7 David walks into the camp",
+   "from": 483,
+   "to": 573,
+   "place": "battlefield",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B8",
+   "name": "B8 Saul sets his helmet on David",
+   "from": 573,
+   "to": 642,
+   "place": "battlefield",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B9",
+   "name": "B9 David lifts it off",
+   "from": 642,
+   "to": 682,
+   "place": "battlefield",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B10",
+   "name": "B10 POV: five smooth stones (the v2 brook insert, kept)",
+   "from": 682,
+   "to": 775,
+   "place": "wilderness",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt",
+   "note": "the brook (v2 insert): bed.stream close, water.slap on each pick"
+  },
+  {
+   "id": "B11",
+   "name": "B11 OTS from David: the giant steps in",
+   "from": 775,
+   "to": 818,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B12",
+   "name": "B12 \"Am I a dog…?\"",
+   "from": 818,
+   "to": 910,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B13a",
+   "name": "B13a the sling whirl, tight",
+   "from": 910,
+   "to": 942,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B13b",
+   "name": "B13b arc round David — A WEAPON OF WAR",
+   "from": 942,
+   "to": 972,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B14",
+   "name": "B14 Judges 20:16",
+   "from": 972,
+   "to": 1034,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt",
+   "note": "verse card: hold the bed low, nothing else"
+  },
+  {
+   "id": "B15",
+   "name": "B15 one hair, the stone passes L → R",
+   "from": 1034,
+   "to": 1080,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B16a",
+   "name": "B16a all that bronze: the scan",
+   "from": 1080,
+   "to": 1151,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B16b",
+   "name": "B16b push into the forehead — EXCEPT HERE",
+   "from": 1151,
+   "to": 1201,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B17",
+   "name": "B17 the hit (the one shake)",
+   "from": 1201,
+   "to": 1248,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B18",
+   "name": "B18 THE FLIP: he falls on his face",
+   "from": 1248,
+   "to": 1309,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B19",
+   "name": "B19 the sling slips",
+   "from": 1309,
+   "to": 1373,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B20",
+   "name": "B20 he had already said why",
+   "from": 1373,
+   "to": 1431,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  },
+  {
+   "id": "B21",
+   "name": "B21 \"The battle is the Lord's.\" — hard cut to frame 0",
+   "from": 1431,
+   "to": 1503,
+   "place": "hillside",
+   "hour": "noon",
+   "weather": "heat",
+   "surface": "dirt"
+  }
+ ],
+ "actions": [
+  {
+   "t": 0,
+   "slot": "metal.armour",
+   "id": "frame-0 armour shift (sound on frame 0)",
+   "db": -18
+  },
+  {
+   "t": 1.1,
+   "slot": "wood.knock",
+   "id": "spear butt planted on \"hundred\" (+ dust) — NO sub-bass",
+   "db": -16
+  },
+  {
+   "t": 4.27,
+   "slot": "sling.release",
+   "id": "B3a sling release + the stone flying away (needs a slot: short cloth/cord snap + air)",
+   "db": -16
+  },
+  {
+   "t": 5.49,
+   "slot": "freeze.tick",
+   "id": "B3b the stone freezes (a soft tick, then rewind whoosh at missed+0.22)",
+   "db": -20
+  },
+  {
+   "t": 6.27,
+   "slot": "rewind.whoosh",
+   "id": "B3b rewind",
+   "db": -20
+  },
+  {
+   "t": 7.39,
+   "slot": "metal.armour",
+   "id": "helmet ring-highlight (light bronze tap)",
+   "db": -20
+  },
+  {
+   "t": 9.76,
+   "slot": "metal.armour",
+   "id": "push onto the iron spear tip",
+   "db": -20
+  },
+  {
+   "t": 11.14,
+   "slot": "step.dirt",
+   "id": "B5 Goliath heavy steps (cadence 96/min, 1.6 steps/s) + bearer steps",
+   "db": -22
+  },
+  {
+   "t": 16.22,
+   "slot": "step.dirt",
+   "id": "B7 David walking (normal cadence) through the camp; stops at king-0.5",
+   "db": -22
+  },
+  {
+   "t": 19.18,
+   "slot": "metal.armour",
+   "id": "B8 helmet lowered onto David, lands armorS+0.2",
+   "db": -18
+  },
+  {
+   "t": 21.84,
+   "slot": "metal.armour",
+   "id": "B9 helmet lifted off",
+   "db": -18
+  },
+  {
+   "t": 22.93,
+   "slot": "stone.scrape",
+   "id": "B10 stone 1 into the bag (also sling1+0.15, five, five+0.5, stones+0.1)",
+   "db": -20
+  },
+  {
+   "t": 26.12,
+   "slot": "step.dirt",
+   "id": "B11 Goliath's last two heavy steps, planted at scoffed+0.55",
+   "db": -20
+  },
+  {
+   "t": 29.57,
+   "slot": "cloth.move",
+   "id": "B12 spear jab on \"sticks\"",
+   "db": -18
+  },
+  {
+   "t": 30.32,
+   "slot": "sling.whirl",
+   "id": "B13 sling whirl starts (accelerating loop, 0.9→2.4 rev/s) until best-0.1 — needs a whoosh-loop slot",
+   "db": -16
+  },
+  {
+   "t": 34.28,
+   "slot": "stone.pass",
+   "id": "B15 stone flicks past L→R (short air pass, pan L→R)",
+   "db": -18
+  },
+  {
+   "t": 40.78,
+   "slot": "stone.hit",
+   "id": "B17 THE HIT on his forehead — a sharp crack, NOT a sub-bass thud (channel rule); 2-frame flash + 4 px shake",
+   "db": -14
+  },
+  {
+   "t": 40.83,
+   "slot": "wood.knock",
+   "id": "spear drops: butt end lands, then slaps flat at +0.75 s",
+   "db": -18
+  },
+  {
+   "t": 41.18,
+   "slot": "metal.armour",
+   "id": "knees hit the ground (armour clank)",
+   "db": -16
+  },
+  {
+   "t": 42.52,
+   "slot": "metal.armour",
+   "id": "THE FALL: face-down, armour + body on dirt (no boom) + dust",
+   "db": -14
+  },
+  {
+   "t": 42.57,
+   "slot": "metal.roll",
+   "id": "helmet rolls free (~1 s, slowing)",
+   "db": -18
+  },
+  {
+   "t": 44.82,
+   "slot": "cloth.move",
+   "id": "B19 the sling slips from his fingers and drops",
+   "db": -22
+  }
+ ]
+}
