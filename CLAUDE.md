@@ -99,6 +99,19 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   impactSpec), src/engine/camera (Lens, operate, shot/otsShot/HOLY, Moves, shake3) + `npx tsx tools/qa_continuity.ts shots.json`;
 #   era first: src/lore/05–09 + eraPresets.ts + object-truth BIBLE_SCENE_ACCURACY_CHECKLIST.md. QA comps MotionUpgradeTest,
 #   FaceUpgradeTest, SecondaryPhysicsTest, CameraUpgradeTest.
+# ★★ MASTERY UPGRADE — "STEP INTO THE VIDEO" (owner 2026-12-18, Christian channel: viewers should "feel they stepped into my
+#   video … immersed … by the neat realism of my animations in my signature look"; hands "too big … awkward"; "move how people
+#   move"; faces; sound; camerawork "exceptionally above others"). Load `.claude/skills/channel-vision/` FIRST for every scene
+#   (the vision + the IMMERSION PASS), then its six layers, all opt-in (defaults pixel-identical, checked): HANDS
+#   animation-physics 09_HANDS_MASTERY.md (`handModel:'true'`, `handSize: 1.15` full-body / 1.0 close, `trueHand`) · ARMS +
+#   MANNERISMS skill body-language (`arms:'real'`, Mannerisms.ts, Gesture `fluid`, BodyTiming.ts; CMU-mocap numbers) · FACES
+#   face-acting FACE_ANATOMY_FACS.md + EYES_AND_SPEECH.md (AUFace.ts, continuous mouth, brow flash on stress) · PLACES skill
+#   living-world (`planDensity()` — it can say QUIET; src/engine/world 2D + World3D adapter; PremiumWater) · SOUND skill
+#   sound-design (`planSound()`, SoundScene, tools/qa_phone_mix.py; library index tools/sfx_index.py + sfx_find.py, raw files in
+#   C:\Users\user\SFX_Library, never in OneDrive/git) · CAMERA shot-design CAMERA_DOCTRINE + CAMERA_LANGUAGE_CARD (a card per
+#   video, CameraLanguage.ts checkCameraPlan, Rigs.ts jib/crane/wipe/rack/scale, tools/plan_camera.ts, tools/qa_eyetrace.py).
+#   Research + sources: docs/research/MASTERY_2026-12/00–06. QA comps HandMasteryTest, ArmRealismTest, MannerismTest,
+#   FaceMasterySheet, LivingWorldTest, SoundPlannerTest, CinematographyTest. Worked example: David vs Goliath v3.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
@@ -902,6 +915,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-18] PRO ANIMATION UPGRADE (owner: characters moving like real people in films, correct faces and physics, engaging camera, Bible accuracy): every new Christian-channel scene follows `/pro-animation` (docs/research/2026-12-18_UPGRADE/MASTER_PROMPT.md): era card first, shots.json + qa_continuity, `life.poseBlend:'inertial'` on every keyed pose (the old blend jumped from the previous KEY, 98 px in one frame), gestures on stressed words, distance-matched walks, makeFaceLife on every face MCU or closer, one wind per shot, props with weight. `overShoulder`: flip `side` for the reverse shot (same side crosses the line). Remaining rig milestones (robe-stride hem, continuous mouth, turnaround views) and missing Bible assets: 00_MASTER_GUIDE.md §4.
 * [2026-12-18] GOLIATH v2 + PHYSICS AUDIT (owner: "make sure all physics fit an appealing realistic physical movement in real life people … research and look these things up"): (1) walking arms swing ≈ 25° in total — feed walkers with `personWalk(rigGait(style), {load})` (motion/Gait.ts), never the rig's stiff ±5° default; a hand that carries swings less but still rides the step; a staff moves with the opposite foot; walkers move at a constant walkSpeed × scale px/s (no eased slides); (2) a knock-out has no stunned sway — head snap, near free-fall onto the knees, a gravity topple from the knees, landing on the word; (3) short tunics kneel with opt-in `kneelLegs` (+ `kneelTip` to fall from the knees), never the long robe pool. Details: skill LESSONS.md (Goliath v2).
 * [2026-12-18] NO MITTEN HANDS (owner: "make sure you are highly precise going forward and dont let hands on characters look like mits"): every new Christian-channel video sets `hands: 'defined'` in its CharacterStyleContext (fingers separated by thin lines, the thumb its own digit, a grip's fingers crossing OVER the shaft and stacked down it, never four bands along it); count the fingers on every hand ≥ 40 px at full size on every draft. Details: animation-physics 07 §1c; QA comp `HandDefinitionTest`.
+* [2026-12-18] MASTERY UPGRADE (owner: "step into the video", hands too big/awkward, "move how people move", faces, sound, camera): every new Christian-channel scene runs the channel-vision IMMERSION PASS and turns on the six opt-in layers (true hands, real arms + mannerisms, AU faces, living world, world sound, camera language card). Hands sized to the forearm (~0.95×, handSize 1.15 at full-body framing), never to the head; the right AMOUNT of background life per place/hour/mood/shot (planDensity can say QUIET); what is seen is heard; every camera move has a reason. Full rule: the ★★ MASTERY block at the top.
 * [YYYY-MM-DD] [the rule]
 
 
