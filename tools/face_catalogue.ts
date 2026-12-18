@@ -15,7 +15,7 @@ for (const f of Object.keys(fam)) {
   out += `\n`;
 }
 out += `## Beats (one-shot actions layered on top of any state)\n\n| beat | length (frames) |\n|---|---|\n`;
-for (const b of Object.keys(BEATS)) out += `| \`${b}\` | ${(BEAT_LEN as any)[b] ?? ''} |\n`;
+for (const b of BEATS) out += `| \`${b}\` | ${(BEAT_LEN as any)[b] ?? ''} |\n`;
 out += `\n## Sequence macros (\`...SEQ.name(startSec)\`)\n\n`;
 for (const s of Object.keys(SEQ)) out += `- \`${s}\`: ${(SEQ as any)[s](0).map((c: any) => `${c[0].toFixed(2)} s ${c[1]}`).join(' → ')}\n`;
 writeFileSync('.claude/skills/face-acting/references/EXPRESSION_CATALOGUE.md', out);

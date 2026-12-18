@@ -112,6 +112,7 @@ Focal objects reach **L3**, inserts **L4**. Detail goes where the eye goes (fram
 - Show the change of state on the prop itself: wiped smooth, carved in, struck through in red on the cross (Col 2:14).
 
 ## 5. Research protocol (when the card isn't in the library)
+0. (2026-12-18) For any Bible/church-history scene: run `references/BIBLE_SCENE_ACCURACY_CHECKLIST.md` and pick the era in `src/lore/eraPresets.ts` first; lore 05–09 cover every era from Creation to the 5th century.
 1. src/lore/ first (people, architecture, landscapes, staging).
 2. Two independent references: a museum collection photo or archaeological report plus one scholarly or encyclopaedic
    source. Note them in the card. If they disagree, say so and pick the safer depiction.

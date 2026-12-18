@@ -99,6 +99,10 @@ import {MotionLibrarySheet, MotionLibraryTest, sheetPages} from './engine/Motion
 import {FaceHairTest, ArmSideTest, EyeTurnTest} from './engine/FaceHairTest';
 import {FaceActingSheet, FaceActingDemo, FACE_SHEET_PAGES} from './engine/FaceActingSheet';
 import {MotionLabTest} from './engine/MotionLabTest';
+import {FaceUpgradeTest} from './engine/face/FaceUpgradeTest';
+import {CameraUpgradeTest} from './engine/camera/CameraUpgradeTest';
+import {SecondaryPhysicsTest} from './engine/secondary/SecondaryPhysicsTest';
+import {MotionUpgradeTest} from './engine/motion/MotionUpgradeTest';
 import {BioBodyTest, BioFaceTest} from './engine/BiomechanicsTest';
 import {PrayerPoseTest} from './prayer/PrayerTest';
 import {PrayerThumb} from './prayer/PrayerThumb';
@@ -265,6 +269,10 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="MotionLibrarySheet" component={MotionLibrarySheet} durationInFrames={sheetPages()} fps={FPS} width={W} height={H} defaultProps={{holy: false}} />
     <Composition id="MotionLibraryTest" component={MotionLibraryTest} durationInFrames={420} fps={FPS} width={W} height={H} />
     <Composition id="MotionLabTest" component={MotionLabTest} durationInFrames={150} fps={FPS} width={W} height={H} />
+    <Composition id="FaceUpgradeTest" component={FaceUpgradeTest} durationInFrames={300} fps={FPS} width={W} height={H} />
+    <Composition id="CameraUpgradeTest" component={CameraUpgradeTest} durationInFrames={300} fps={FPS} width={W} height={H} />
+    <Composition id="SecondaryPhysicsTest" component={SecondaryPhysicsTest} durationInFrames={180} fps={FPS} width={W} height={H} />
+    <Composition id="MotionUpgradeTest" component={MotionUpgradeTest} durationInFrames={360} fps={FPS} width={W} height={H} />
     <Composition id="BioBodyTest" component={BioBodyTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="BioFaceTest" component={BioFaceTest} durationInFrames={180} fps={FPS} width={W} height={H} />
     <Composition id="StickCast" component={StickCast} durationInFrames={90} fps={FPS} width={W} height={H} />

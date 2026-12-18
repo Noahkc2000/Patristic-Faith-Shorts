@@ -98,20 +98,20 @@ Tempo frames: snap 3 · quick 5 · normal 8 · slow 16 · verySlow 26
 
 | beat | length (frames) |
 |---|---|
-| `0` |  |
-| `1` |  |
-| `2` |  |
-| `3` |  |
-| `4` |  |
-| `5` |  |
-| `6` |  |
-| `7` |  |
-| `8` |  |
-| `9` |  |
-| `10` |  |
-| `11` |  |
-| `12` |  |
-| `13` |  |
+| `blink` | 6 |
+| `doubleBlink` | 12 |
+| `swallow` | 16 |
+| `gulp` | 18 |
+| `sigh` | 36 |
+| `nod` | 16 |
+| `nods` | 28 |
+| `shake` | 26 |
+| `browFlash` | 12 |
+| `thinkBeat` | 36 |
+| `doubleTake` | 24 |
+| `lipPress` | 14 |
+| `wince` | 16 |
+| `startle` | 16 |
 
 ## Sequence macros (`...SEQ.name(startSec)`)
 

@@ -164,3 +164,6 @@ For every line choose the picture from the ladder in `references/VISUAL_STORYTEL
 example → comparison → time made visible → visual metaphor → symbol; at least 4 rungs per video; fill the frame only with
 what belongs to the place and the hour; quiet zones (captions, headline, YouTube UI) are planned, not empty. One-second test
 on every metaphor. Worked example: docs/bury/script.md.
+
+## 2026-12-18 PRO UPGRADE — camera kit + continuity checker (opt-in)
+`src/engine/camera/` (report `docs/research/2026-12-18_UPGRADE/04_CAMERA.md`, SHOT MENU §3): `Lens.ts` (mm ↔ FOV, depth of field), `operate()` (a camera operator: dead/soft zones, look-ahead, lead room), `shot()` / `otsShot(…, lineSide)` / `HOLY.*` presets + `reverenceIssues`, `Moves.ts` (pushIn, arc, crane, dollyZoom, whipPan, rackTo, landOn, cutOnAction, J/L cuts), `shake3` by cause. ⚠ `overShoulder`: FLIP `side` for the reverse shot (keeping the same side crosses the 180° line), or use `otsShot` with one `lineSide`. Write `docs/<video>/shots.json` and run `npx tsx tools/qa_continuity.ts docs/<video>/shots.json` (180° line, 30° rule, eyelines, screen direction, coverage); cut points come from `--rhythm src/data/<name>_words.json`. In 9:16 two people go in DEPTH, never side by side in a medium shot. QA comp `CameraUpgradeTest`.

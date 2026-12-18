@@ -49,3 +49,11 @@ Each line: the trap → what is actually true (with the confidence to use).
 33. The crucifixion: Scripture mentions the nails (John 20:25). The channel SHOWS rope lashings (owner's all-ages/reverence
     rule); the narration never says nails weren't used.
 34. Halos, Western church buildings, modern objects → see CLAUDE.md §11 and object-truth.
+
+## Added 2026-12-18 (Bible-accuracy upgrade, src/lore/05–09)
+35. Moses with horns → a Vulgate translation of *qaran* ("shone"), Exodus 34:29. Never draw horns. certain.
+36. "Camels prove Genesis wrong" → domestic camels in the southern Levant are attested from ~10th c. BC; earlier use is debated. Say debated, don't mock either side.
+37. The Hanukkah oil miracle → a later rabbinic tradition (Talmud), not in 1–2 Maccabees. tradition.
+38. KJV "unicorn" → Hebrew *re'em* = wild ox (aurochs). certain.
+39. The Colosseum in Paul's lifetime → begun ~AD 70, finished AD 80; Paul never saw it. certain.
+40. The darkness at the crucifixion as a solar eclipse → impossible at Passover full moon. certain.

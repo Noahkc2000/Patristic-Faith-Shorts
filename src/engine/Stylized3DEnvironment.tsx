@@ -243,8 +243,9 @@ export const frameOn = (t: number, h: V3, H: number, faceY: number, yaw: number,
   return {t, pos: [tg[0] + d * Math.sin(y) * Math.cos(e), tg[1] + d * Math.sin(e), tg[2] + d * Math.cos(y) * Math.cos(e)], target: tg, fov};
 };
 /** Over-the-shoulder: the camera sits just behind and beside the LISTENER's head `from`, looking at the SPEAKER's face `to`.
-    `side` +1 = over the listener's right shoulder (camera's right), −1 = left. Keep the same side for the whole exchange
-    (180° rule). Draw the listener's back/shoulder as a near foreground plane (blurred, 20–30 % of the frame edge). */
+    `side` +1 = over the listener's right shoulder (camera's right), −1 = left. `side` is relative to the LISTENER, so for the
+    reverse shot of a pair FLIP `side` to stay on the same side of the line (180° rule) — or use `otsShot(…, lineSide)` from
+    src/engine/camera (line-relative; 2026-12-18 fix: keeping the same `side` both ways crosses the line). Draw the listener's back/shoulder as a near foreground plane (blurred, 20–30 % of the frame edge). */
 export const overShoulder = (t: number, from: V3, to: V3, side: 1 | -1 = 1, back = 0.75, up = 0.12, fov = 30): Cam3Key => {
   const dx = to[0] - from[0], dz = to[2] - from[2];
   const L = Math.hypot(dx, dz) || 1;

@@ -172,6 +172,10 @@ export type RigLife = {
    *  duty = planted fraction (0.62 walk, ≈ 0.35 run) · limp 0..1 (left leg) · arm = arm-swing multiplier · lean = forward lean
    *  in degrees (replaces the built-in 1–4°; elder / burdened walks lean more) */
   stride?: {k?: number; liftH?: number; duty?: number; limp?: number; arm?: number; lean?: number};
+  /** opt-in (2026-12-18, body-motion upgrade P1): 'inertial' = a pose/expression change that starts before the previous one
+   *  finished blends from where the arms/face ARE, not from the previous key (removes the hand/face POP when keys are closer
+   *  than 0.6 s / 0.9 s). Keys further apart render pixel-identical to the built-in blend. See src/engine/motion/Inertialize.ts. */
+  poseBlend?: 'inertial';
 };
 
 type Pt = [number, number];
@@ -267,6 +271,22 @@ function trackAt<T>(keys: [number, T][], t: number, dur: number): {prev: T; cur:
   for (let k = 0; k < keys.length; k++) if (t >= keys[k][0]) i = k;
   const prev = keys[Math.max(0, i - 1)][1];
   return {prev, cur: keys[i][1], p: i === 0 ? 1 : smooth((t - keys[i][0]) / dur)};
+}
+
+/** INERTIAL key weights (opt-in `life.poseBlend`): weight of every key at time t when each new blend starts from the blended
+ *  state at its own start time (recursive, ≤ 8 keys deep). With keys ≥ dur apart this equals trackAt exactly. */
+function trackWeights<T>(keys: [number, T][], t: number, dur: number, depth = 0): Map<number, number> {
+  let i = 0;
+  for (let k = 0; k < keys.length; k++) if (t >= keys[k][0]) i = k;
+  const m = new Map<number, number>();
+  if (i === 0 || depth > 8) { m.set(i, 1); return m; }
+  const p = smooth((t - keys[i][0]) / dur);
+  if (p < 1) {
+    const prev = trackWeights(keys.slice(0, i), keys[i][0], dur, depth + 1);
+    prev.forEach((w, k) => m.set(k, (m.get(k) ?? 0) + w * (1 - p)));
+  }
+  m.set(i, (m.get(i) ?? 0) + p);
+  return m;
 }
 
 const deg = Math.PI / 180;
@@ -536,7 +556,12 @@ export const Person: React.FC<PersonProps> = ({
   const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
   const uid = useId().replace(/:/g, '');
   const ex = trackAt(expressions ?? [[-1e9, expression]], t, 0.9);
-  const F0 = faceParams ?? blendFace(FACES[ex.prev], FACES[ex.cur], ex.p);
+  const exKeys: [number, Expression][] = expressions ?? [[-1e9, expression]];
+  const F0 = faceParams ?? (life?.poseBlend === 'inertial' && exKeys.length > 1
+    ? (() => { const ws = trackWeights(exKeys, t, 0.9); let acc: Face | null = null; let wsum = 0;
+        ws.forEach((w, k) => { const f = FACES[exKeys[k][1]]; acc = acc ? blendFace(acc, f, w / (wsum + w)) : f; wsum += w; });
+        return acc ?? FACES[ex.cur]; })()
+    : blendFace(FACES[ex.prev], FACES[ex.cur], ex.p));
   // per-character face temperament: some faces smile less (Christ), some have heavier lids — applied on top of every expression
   const F = look.face && (look.face.smile !== undefined || look.face.lids)
     ? {...F0, m: [F0.m[0], F0.m[1] > 0 ? F0.m[1] * (look.face.smile ?? 1) : F0.m[1], F0.m[2], F0.m[3]], lid: [Math.min(0.85, F0.lid[0] + (look.face.lids ?? 0)), F0.lid[1], F0.lid[2] * (look.face.smile ?? 1)]}
@@ -598,7 +623,12 @@ export const Person: React.FC<PersonProps> = ({
 
   const hA = handTargets(ps.prev, t, seed, talking);
   const hB = handTargets(ps.cur, t, seed, talking);
-  const hands0 = handsProp ?? {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt};
+  const poseKeys: [number, Pose][] = poses ?? [[-1e9, pose]];
+  const hands0 = handsProp ?? (life?.poseBlend === 'inertial' && poseKeys.length > 1 && !life?.gestureSnap
+    ? (() => { const ws = trackWeights(poseKeys, t, 0.6); const l: Pt = [0, 0], r: Pt = [0, 0];
+        ws.forEach((w, k) => { const h = handTargets(poseKeys[k][1], t, seed, talking); l[0] += h.l[0] * w; l[1] += h.l[1] * w; r[0] += h.r[0] * w; r[1] += h.r[1] * w; });
+        return {l, r}; })()
+    : {l: lerpArr(hA.l, hB.l, ps.p) as Pt, r: lerpArr(hA.r, hB.r, ps.p) as Pt});
   // walking arm swing (only on free resting arms): forward/back along the walk, opposite the same-side leg
   const swingK = walking && !handsProp && pose === 'idle' ? 1 : 0;
   const hands = swingK ? {l: [hands0.l[0] + wDir * stride.armL, hands0.l[1] - Math.abs(stride.armL) * 0.25] as Pt, r: [hands0.r[0] + wDir * stride.armR, hands0.r[1] - Math.abs(stride.armR) * 0.25] as Pt} : hands0;

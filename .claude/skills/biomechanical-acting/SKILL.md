@@ -87,3 +87,6 @@ Maintain grounded anatomical silhouettes across all stances:
 
 ## Our 2D rig specifically (owner-approved 2026-12-11)
 Arms in a flat front view and faces with beards have their own rules: `.claude/skills/animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md` (`elbowsAtSides`, `tools/qa_arm_targets.ts`, `withCleanBeard`, expressions that fit the line).
+
+## 2026-12-18 PRO UPGRADE — the code behind these rules
+`docs/research/2026-12-18_UPGRADE/00_MASTER_GUIDE.md` (also `/pro-animation`). The staggered joint chain and anticipation/overshoot/settle are in `poseAt` (`src/engine/motion/PoseGraph.ts`). Pelvis-first shifts: `weightShift` / `preStepShifts` (`Balance.ts`). Speech gestures with McNeill phases (prep → stroke ON the stressed word → hold ≥ 0.5 s → retract): `gesturePlan` + `gestureAt`, checked by `auditGestures` (`Gesture.ts`). FACS timing, blinks and saccades: `makeFaceLife` (`src/engine/face/`). Pops between poses: `life.poseBlend:'inertial'`.

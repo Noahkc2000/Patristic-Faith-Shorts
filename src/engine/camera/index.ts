@@ -1,0 +1,15 @@
+/* Camera kit (T4 camera upgrade 2026-12-18) — all opt-in; nothing here changes an existing video.
+   Lens (focal length ↔ fov, DOF, dolly-zoom solver, projection) · CameraOperator (follow/aim with dead zone, damping,
+   look-ahead, lead room) · Moves (push/pull/arc/crane/tilt/dolly-zoom/truck/reveal/whip/rack + landOn timing) · ShotPresets
+   (size × angle with lens + meaning, HOLY reverence presets, 180°-safe OTS) · Shake (profiles by cause) · Continuity
+   (180°/eyeline/30°/direction/caption-band/coverage checker) · EditRhythm (cut planner from word timings) · CameraFrame
+   (roll/whip blur wrapper) · BlockingDiagram (top-down plan). Doc: docs/research/2026-12-18_UPGRADE/04_CAMERA.md */
+export * from './Lens';
+export * from './Shake';
+export * from './CameraOperator';
+export * from './Moves';
+export * from './ShotPresets';
+export * from './Continuity';
+export * from './EditRhythm';
+export {CameraFrame} from './CameraFrame';
+export {BlockingDiagram} from './BlockingDiagram';

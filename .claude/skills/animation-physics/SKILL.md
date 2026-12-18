@@ -64,3 +64,11 @@ Explain to the owner in plain words — he is a beginner.
 8. **Gravity is 9.8 m/s²**: a 1 m fall takes 0.45 s (≈ 14 frames). Things fall and land; they don't drift.
 9. **The face and the body say the same emotion at the same time** (file 02), and the reaction comes AFTER its cause.
 10. **Breathing, blinking and small weight shifts never stop**, even when a character is "still".
+
+## 2026-12-18 PRO UPGRADE (Christian channel; opt-in; `/pro-animation`)
+Map: `docs/research/2026-12-18_UPGRADE/00_MASTER_GUIDE.md`. Code: `src/engine/motion/` (body) + `src/engine/secondary/` (physics). Full rules: `docs/research/2026-12-18_UPGRADE/01_BODY_MOTION.md` and `03_SECONDARY_PHYSICS.md` §Rules.
+- No pose pops: `life={{poseBlend:'inertial'}}` on CharacterRig/Person (blends from where the arm IS); explicit targets use `poseTrack` / `poseTrackLanding`.
+- Walks: `planWalk` + `walkAt` (distance-matched, foot-locked, styles elder/weary/grief/procession/burdened/run) → `auditWalk` clean. Weight: `weightShift`, `preStepShifts`, `counterLean`, `reachLean`.
+- Contact: `reachCheck` (move the person, never stretch the arm), `planHandover`, `touchTarget`, `handOn`, `leadByHand`, `embraceTargets`, `liftPartner`.
+- Hanging and trailing things: one `makeWind` per shot, `robeHem`, `clothStrip`, `hairClumps`, `beardLagFrom` → `life.beardLag`; props `heldProp` / `handOff` / `setDown`; impacts `impactSpec` + `hitStop` (never on holy figures).
+- QA comps `MotionUpgradeTest`, `SecondaryPhysicsTest`.

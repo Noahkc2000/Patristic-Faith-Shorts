@@ -97,3 +97,6 @@ Calibrated on moment_v3_1: it found a real one-frame 17 px camera jump at 14.23 
 ## Not used (owner confirmed 2026-12-10)
 No full 3D motion-capture suits, no AI-generated video, no paid animation plugins. Motion comes from the owner's own phone
 reference, our code simulations and our own QA tools. Don't suggest these again unless the owner brings them up.
+
+## 2026-12-18 PRO UPGRADE
+Simulated secondary motion now has a full kit: `src/engine/secondary/` (XPBD/Verlet core, one `makeWind` per shot, `robeHem`, `clothStrip`/`clothSheet`, jiggle bones, `footLock` + `measureSkate`, `heldProp`/`handOff`/`setDown`, ContactSolver, ImpactKit, AnimalSecondary, `crowdJostle`). Pro tips and numbers: `docs/research/2026-12-18_UPGRADE/03_SECONDARY_PHYSICS.md`. Reference clips (`/act-it-out`) still beat everything for a hero action; drive them through `poseAt` / `poseTrack` so blends never pop.

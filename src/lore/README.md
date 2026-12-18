@@ -9,6 +9,12 @@ needs BEFORE designing characters, sets, landscapes or a scene's staging. Stickm
 | `02_architecture_and_cities.md` | Galilean/Judean villages (basalt vs limestone, courtyard houses, flat roofs, proportions), Herodian masonry, the Temple Mount court by court, Upper/Lower City, tombs, Roman cities and crowds, house churches, Dura-Europos, catacombs, Constantinian basilicas, baptisteries, anachronism blacklist |
 | `03_levantine_landscapes_and_flora.md` | Geology and look of every zone, seasons, the plant table (olive, palm, fig, sycamore, vine, almond, terebinth, acacia, reeds…), the NEVER-draw list (prickly pear, agave, maize, tomatoes, eucalyptus, pine forests), Sea of Galilee / Jordan / Dead Sea, sky and light by time of day |
 | `04_iconic_bible_scenes_staging.md` | 25 staging blueprints (Creation → Road to Damascus): time, setting, props, blocking, beats, light, watch-outs |
+| `05_old_testament_eras.md` (2026-12-18) | Era by era from Creation to the Maccabees: people, dress, armour, buildings, objects, landscape, drawing traps; myth/Sunday-school mistake table |
+| `06_everyday_life_customs.md` (2026-12-18) | Meals (reclining vs sitting by era), prayer postures, greetings, mourning, weddings, burial, travel, work, markets, money, festivals |
+| `07_new_testament_world_and_acts.md` (2026-12-18) | The Roman East, Paul's cities (and buildings that came LATER — never draw them), the Acts 27 grain ship, synagogues, Roman dress classes, Revelation with reverence, early Church |
+| `08_flora_fauna_seasons.md` (2026-12-18) | Month-by-month farming/weather calendar, sky and moon, animals by era, plant mistakes per story |
+| `09_casting_appearance.md` (2026-12-18) | How people of each period looked (ancient DNA in plain words), hair/beards by period, ages AT THE SCENE for ~40 scenes, icon identifiers for ~45 figures |
+| `eraPresets.ts` (2026-12-18) | 15 typed era presets (dress, armour, architecture, flora, props, traps, palette refs) + lookup by story text — pick the era key FIRST |
 | `historicalPalettes.ts` | 7 palettes (`judeanLimestone`, `galileanGoldenHour`, `romanMarbleTerracotta`, `templeGoldPurple`, `candlelitUpperRoom`, `catacombTorchlight`, `desertTwilight`) with sky/light/haze/stone/ground/textile/accent colours, a matching light preset and FX sky; `paletteCSSVars()`, `crowdTextile()` |
 | `../components/environment/AtmosphericLighting.tsx` | `<LightRig preset>` (dawn, harshNoon, goldenHour, torchlight, moonlight) · `shadowFor()` · `<ContactShadow>` · `<CastShadow>` (the real silhouette laid on the ground) · `<Grounded>` · `<GodRays>` · `<DustMotes>` · `<LightGrade>` · `torchFlicker()` |
 | `loreCast.tsx` | **the cast in the CURRENT style**: holy figures exactly as in the finished videos (`CHRIST`, `THEOTOKOS`, `PETER_ICON`, `PAUL_ICON`, `JOHN_APOSTLE`, `JOHN_ELDER`, `ANDREW`, `JOHN_BAPTIST`) + period people (`PHARISEE`, `PHARISEE_PRAYING`, `SCRIBE`, `SADDUCEE`, `CAIAPHAS`, `HIGH_PRIEST`, `TEMPLE_PRIEST`, `LEVITE`, `ESSENE`, `ZEALOT`, `HERODIAN`, `SAMARITAN`, `FISHERMAN`, `GALILEAN_WOMAN`, `ROMAN_AUXILIARY`, `CENTURION`, `PILATE`), props (`ScrollRolled`, `SpearHeld`, `VitisHeld`, `OvalShield`), `LoreStyle` wrapper; sheet composition `LoreCastSheet` (frames 0/1/2) |
@@ -30,6 +36,8 @@ needs BEFORE designing characters, sets, landscapes or a scene's staging. Stickm
 5. **Light:** one `<LightRig>` per scene; every character and object gets a contact shadow + a cast shadow from that light;
    shadows and vignettes are hue-neutral (skin colour never changes); rays and dust behind/around figures, never a disc at a head.
 6. **Confidence:** [A] evidence, [B] consensus, [C] convention — narrate only [A]/[B] as fact; flag [C] in descriptions.
+7. **Era first (2026-12-18):** before any cast/set code pick the era key in `eraPresets.ts` and run
+   `.claude/skills/object-truth/references/BIBLE_SCENE_ACCURACY_CHECKLIST.md` (fill its Accuracy card).
 
 ## Using the engine (minimal example)
 ```tsx

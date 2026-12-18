@@ -30,6 +30,7 @@ implies.**
    no villain face on any religious group.
 
 ## 2. Vague New Testament terms → who to draw
+(Old Testament casting, ages at the scene and icon identifiers: `src/lore/09_casting_appearance.md` §6, 2026-12-18.)
 | The text says | Greek | Who they really were | Draw |
 |---|---|---|---|
 | a scribe / teachers of the law / a lawyer (Luke 10:25) | *grammateus* / *nomodidaskalos* / *nomikos* | experts in the Torah, copyists and legal teachers; many were Pharisees | `SCRIBE`: long robe (Mark 12:38), mantle with tassels, scroll or pen case; serious |
