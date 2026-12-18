@@ -1,0 +1,69 @@
+# 09 — Hands mastery (TRUE hands) — rules for every video
+
+Owner (2026-12-17): hands "too big … not pleasing", positions "awkward", finger movement and its physics "completely
+correct", never mittens. Research + sources + before/after: `docs/research/MASTERY_2026-12/01_HANDS.md`.
+Code: `src/characters/HandModel.tsx` (opt-in). QA comps: `HandMasteryTest` (pages 0–3), `HandMasteryShapes`.
+
+## 1. Turn it on (every NEW Christian-channel video)
+
+```tsx
+<CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1],
+  eyeTurn: 'physical', hands: 'defined', handModel: 'true'}}>
+```
+Old videos stay as they are (off = pixel-identical, checked on GoliathVideo f400 + HandDefinitionTest f0).
+
+## 2. Size — hands are sized to the FOREARM, never to the big head
+
+| setting | value | meaning |
+|---|---|---|
+| default length | 72 units (`handSize: 1`) | ≈ 0.95 × the forearm; a quarter smaller than the old hand |
+| `handStock` | 1.3 (default) | broader palm + thicker fingers to match our tube arms; 1 = anatomical |
+| women, youths | `trueHand={{r: {slender: true, size: 0.93}}}` | narrower, a little shorter |
+| children | `size: 0.75` | |
+| Goliath / big men | `size: 1.1` | never bigger than his forearm |
+Never scale a hand up "so it reads" — frame closer instead.
+
+## 3. Which shape for which action
+
+| action | kind | notes |
+|---|---|---|
+| arms hanging, listening | `relaxed` (auto from `idle`) | thumb edge toward the viewer, cascade curl |
+| pointing | `point` | index straight, others curled, thumb over the middle finger |
+| offering, teaching, receiving | `palmUp` | palm cheated toward the camera |
+| stop, blessing a crowd, cheering, warming hands | `palmOut` on the Person (→ palm to camera) | |
+| anger, resolve, a punch | `fist` | finger row + thumb across |
+| staff, spear, sword hilt, rope, oar | `grip` + `gripD` = shaft diameter in rig units (staff ≈ 14, spear ≈ 12, rope ≈ 8) | fingers wrap IN FRONT of the shaft |
+| bucket, lamp ring, bag strap | `hook` + `gripD` | fingers bent at PIP/DIP, thumb free |
+| pen / reed pen / brush | `tripod` | thumb + index pads, resting on the middle finger |
+| small object (coin, seed, bread crumb) | `pinch` | |
+| Christ / bishop blessing | `bless` (old `iconBlessing` pose maps to it) | index straight, middle curved, thumb on the ring finger, little curved |
+| praying (hands together) | `pray` | fingers up, little-finger edge toward the viewer |
+| water, grain, alms | `cup` | |
+| hand laid on a shoulder, table, wall | `rest` | fingers long, softly curved, wrist bent a little |
+| surprise, "look!" | `fan` | spread, a short overshoot |
+
+Override the view only when a shot needs it: `trueHand={{r: {kind: 'grip', gripD: 14, roll: 150}}}`
+(roll 0 back of the hand · 90 thumb edge · 180 palm; `pitch` + = fingers toward the camera; `flex` + = toward the palm).
+
+## 4. Finger timing (built in — do not fight it)
+
+- Shape changes go in a plan: `trueHand={{r: {plan: [[0, 'relaxed'], [T.word - 0.15, 'fist'], [T.next, 'open']]}}}`
+  (seconds). Start the change about 4–5 frames before the stressed word so it lands on it.
+- Closing: little finger first → index last, thumb last of all. Opening: thumb + index first, a small fan overshoot.
+- Each digit takes 5 frames, the next starts 1 frame later; the wrist leads by 1 frame. The whole cascade ≈ 0.13 s
+  (viewers notice more than 0.1 s of hand/finger mismatch — keep it tight).
+- Free hands get tenodesis (wrist back → fingers curl) and a tiny seeded idle curl. Never `Math.random`.
+- Never change both hands' shapes on the same frame (twinning) — offset the second hand by 3–6 frames.
+
+## 5. Arms first, then hands
+The hand only looks right if the arm is right: every explicit target still goes through `ikLimited`, `elbowsAtSides`
+and `npx tsx tools/qa_arm_targets.ts` (07 §1). Writers: hands ≈ l [−76, −232] / r [66, −236].
+
+## 6. Full-size finger check (every draft)
+For every hand ≥ 40 px on screen, at full size:
+1. Count the fingers you can see; is each finger its own shape (thin line between them)?
+2. Is the thumb on the INDEX side, and is it behind the palm in a back view / in front in a palm view?
+3. Grip: do the fingers wrap the object (in front of a shaft, under a handle), never pass through it?
+4. Size: hand length ≤ the forearm; never bigger than the face.
+5. Do the two hands do different things?
+6. Phone size (scale 0.36): does the shape still read (point, fist, open palm, grip)?

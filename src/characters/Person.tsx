@@ -2,6 +2,7 @@ import React, {useId} from 'react';
 import {RealShortFront, RealBobFront, RealBobBehind, RealNazareneFront, RealNazEvenLock} from './RealHair';
 import {C} from '../theme';
 import {plantedStride} from '../engine/PhysicsEngine';
+import {drawTrueHand, poseAt, trueKind, HandOpts, TrueHandKind} from './HandModel';
 
 /*
   ONE base body for every character, so everyone belongs in the same world.
@@ -18,7 +19,11 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
 /** `hands: 'defined'` (opt-in, owner 2026-12-18 "dont let hands on characters look like mits"): every finger reads as its own
  *  digit — a thin ink line between neighbouring fingers, the thumb drawn as a separate digit over the palm with its own
  *  outline, faint knuckle creases. Off = the original hands (pixel-identical). */
-export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'}>({});
+/** `handModel: 'true'` (opt-in, mastery 2026-12-17, src/characters/HandModel.tsx): TRUE hands — real size (sized to the forearm,
+ *  not the head), anatomical fingers with joint chains, the forearm roll (back / edge / palm), solved grips, staggered finger
+ *  timing. `handSize` scales the LENGTH (1 = 72 units ≈ 0.95 × the forearm, ~3/4 of the old open hand), `handStock` the build (breadth +
+ *  girth, default 1.3 = storybook-chunky; 1 = anatomical). Off = the original hands (pixel-identical). */
+export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handSize?: number; handStock?: number}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -115,6 +120,10 @@ export type PersonProps = {
    *  it reads as flipped. With palmOut the hand is mirrored (thumb on the body side when raised, outer side when hanging)
    *  and gets a palm crease instead of the knuckle line. Use it whenever the palm faces the viewer. */
   palmOut?: {l?: boolean; r?: boolean};
+  /** opt-in TRUE-hand options per hand (only with CharacterStyleContext `handModel: 'true'`): kind (incl. 'hook', 'tripod', 'rest',
+   *  'fan'), roll/pitch/flex/dev, gripD (held object diameter in rig units), curl, a timed `plan` of hand shapes (staggered
+   *  fingers), size, slender. See .claude/skills/animation-physics/references/09_HANDS_MASTERY.md */
+  trueHand?: {l?: HandOpts & {kind?: TrueHandKind; size?: number}; r?: HandOpts & {kind?: TrueHandKind; size?: number}};
   /** opt-in (2026-12-14): rounder, sloped shoulders (deltoid curve) instead of the boxy robe corner. Subtle. */
   roundShoulders?: boolean;
   viseme?: string; // Rhubarb mouth shape (A–H, X) — only for the character who is speaking
@@ -591,6 +600,7 @@ export const Person: React.FC<PersonProps> = ({
   hold,
   handShape,
   palmOut,
+  trueHand,
   roundShoulders,
   viseme,
   pitch = 0,
@@ -2029,7 +2039,8 @@ export const Person: React.FC<PersonProps> = ({
     const d = DEFAULT_HAND[pose] ?? ['relaxed', 'relaxed'];
     return side < 0 ? d[0] : d[1];
   };
-  const handLayers = (H: Pt, ang: number, side: number) => {
+  const handLayers = (H: Pt, ang: number, side: number): {back: React.ReactNode; front: React.ReactNode} => {
+    if (styleCtx.handModel === 'true') return trueHandLayers(H, ang, side);
     const k = handKind(side);
     const def = HANDS[k];
     const palm = !!(side < 0 ? palmOut?.l : palmOut?.r);
@@ -2048,6 +2059,29 @@ export const Person: React.FC<PersonProps> = ({
     );
     const front = def.front ? <g transform={tr}>{capsDraw(hd?.frontCaps ?? def.front, look.skin, 'f')}{hd && hd.front}</g> : null;
     return {back, front};
+  };
+  /** TRUE hands (opt-in): the hand is placed at the wrist (W = H − 16 along the forearm, where the cuff ends) or, for a grip /
+   *  pinch / hook, with its held point exactly on H (props are drawn at H). Parts nearer the camera than the held object go in
+   *  the FRONT layer (drawn after the prop), clipped at the wrist line so they never cover the cuff. */
+  const trueHandLayers = (H: Pt, ang: number, side: number) => {
+    const o = (side < 0 ? trueHand?.l : trueHand?.r) ?? {};
+    const kind = trueKind(o.kind ?? handKind(side));
+    const held = (side < 0 ? hold?.l : hold?.r) !== undefined;
+    const palm = !!(side < 0 ? palmOut?.l : palmOut?.r);
+    const L = 72 * (styleCtx.handSize ?? 1) * (o.size ?? 1);
+    const pose = poseAt(kind, t, seed + (side < 0 ? 0 : 7), held, palm, o, o.gripD !== undefined ? o.gripD / L : undefined, styleCtx.handStock ?? 1.3);
+    const key = `${side < 0 ? 'l' : 'r'}`;
+    const d = drawTrueHand(pose, {skin: look.skin, shade: look.skinShade ?? '#00000040', ink: INK, L, uid: `${uid}th`, inkW: L * 0.075}, held, key);
+    const inner = pose.anchor === 'wrist' ? `translate(-16 0) scale(1 ${side})` : `scale(1 ${side}) translate(${-d.anchor[0]} ${-d.anchor[1]})`;
+    const tr = `translate(${H[0]} ${H[1]}) rotate(${ang})`;
+    const cid = `${uid}thc${key}`;
+    return {
+      back: <g transform={tr}><g transform={inner}>{d.back}</g></g>,
+      front: held ? <g transform={tr}>
+        <clipPath id={cid}><rect x={-16} y={-400} width={800} height={800} /></clipPath>
+        <g clipPath={`url(#${cid})`}><g transform={inner}>{d.front}</g></g>
+      </g> : null,
+    };
   };
   const arm = (A: {E: Pt; H: Pt}, S: Pt, side: number) => {
     const sleeve = look.sleeves ?? 'normal';
@@ -2093,6 +2127,8 @@ export const Person: React.FC<PersonProps> = ({
           const P: Pt = [S[0] + (ex - S[0]) * 0.42, S[1] + (ey - S[1]) * 0.42];
           return <path d={seg(S, P, ws + 9, we + 9)} fill={look.armor === 'mail' ? MAIL : look.armor === 'scale' ? BRONZE : look.robe} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
         })()}
+        {/* TRUE hands on bare arms: a skin bridge over the forearm's end line so the wrist flows into the hand */}
+        {styleCtx.handModel === 'true' && sleeve === 'bare' && <path d={seg([W[0] - ux * 7, W[1] - uy * 7], [W[0] + ux * 3, W[1] + uy * 3], ww - 1.5, ww - 2.5)} fill={col} />}
         {/* a held prop is parented to the hand: drawn over the palm, under the wrapping fingers */}
         {held !== undefined && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
         {hand.front}
