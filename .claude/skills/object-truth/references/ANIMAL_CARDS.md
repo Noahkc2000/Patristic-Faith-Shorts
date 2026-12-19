@@ -90,3 +90,12 @@ against real footage before a close-up (motion-lab: film reference or study slow
 - Fish swimming: https://www.cs.ubc.ca/sites/default/files/tr/2001/TR-2001-19_0.pdf · https://arxiv.org/pdf/1812.02410 ·
   https://sites.harvard.edu/glauder/files/2022/02/DiSanto.Goerig.etal_.megakinematics.ALL_.2021.pdf
 - Breeds of the region (fat-tailed Awassi sheep, black goats, dromedary): src/lore/03 and general references (ck where marked).
+
+## Built animals (Ultra T17, 2026-12-19)
+
+The cards above say what each animal IS. The moving, drawn versions now live in `src/engine/animals/`: donkey, horse, ox,
+sheep, goat, camel, lion, dog (with real foot order and planted hooves), six birds, three Galilee fish, two vipers.
+Use them for every animal in a new scene. How: `docs/research/ULTRA_2026-12/17b_ANIMALS_BUILD.md`. Period traps for tack
+and riders (no stirrups, no nailed shoes, no horse collar, yoke on the neck, shepherd in front, one hump): its section 6.
+Proof sheets: composition `AnimalSheet` (pages 0-7). An animal that is not in that list still needs its card and a
+reference check before it is drawn.

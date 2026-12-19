@@ -118,6 +118,7 @@ import {TouchTest} from './engine/contact/TouchTest';
 import {StoryPoseSheet} from './engine/acting/StoryPoseSheet';
 import {HeroMomentTest} from './engine/acting/HeroMomentTest';
 import {PhysicsTest} from './engine/physics/PhysicsTest';
+import {AnimalSheet, AnimalWalkTest} from './engine/animals/AnimalSheet';
 import {ArmRealismTest, MannerismTest} from './engine/motion/ArmRealismTest';
 import {FaceActingSheet, FaceActingDemo, FACE_SHEET_PAGES} from './engine/FaceActingSheet';
 import {MotionLabTest} from './engine/MotionLabTest';
@@ -308,6 +309,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="TouchTest" component={TouchTest} durationInFrames={280} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="StoryPoseSheet" component={StoryPoseSheet} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{page: 0, holy: false, sil: false, at: 'play'}} />
     <Composition id="PhysicsTest" component={PhysicsTest} durationInFrames={300} fps={FPS} width={W} height={H} defaultProps={{page: 0, slow: 1, from: 0, notes: true}} />
+      <Composition id="AnimalSheet" component={AnimalSheet} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{page: 0, yaw: 38}} />
+      <Composition id="AnimalWalkTest" component={AnimalWalkTest} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{animal: 'donkey', gait: 'walk', yaw: 0, slow: 1}} />
       <Composition id="HeroMomentTest" component={HeroMomentTest} durationInFrames={236} fps={FPS} width={W} height={H} defaultProps={{mode: 'both', notes: true}} />
     <Composition id="ArmRealismTest" component={ArmRealismTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="MannerismTest" component={MannerismTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
