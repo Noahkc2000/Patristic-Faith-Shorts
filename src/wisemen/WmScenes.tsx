@@ -42,7 +42,7 @@ const KING_YOUNG: Look = R(withCleanBeard({skin: '#7A4E30', skinShade: '#5E3A22'
 const magus = (skin: string, shade: string, robe: string, robeShade: string, cloak: string, hair: string, beard: Look['beard'], face: Look['face']): Look =>
   R(withCleanBeard({skin, skinShade: shade, robe, robeShade, sleeves: 'normal', sleeveColor: robe, chlamys: cloak, belt: '#C8A050', stripes: '#E0C070',
     hair, hairStyle: 'short', beard, beardColor: hair, feet: '#4A3020', face} as Look));
-const MAGI: {look: Look; cap: string}[] = [
+export const MAGI: {look: Look; cap: string}[] = [
   {look: magus('#D6A47A', '#B8865C', '#8A2E2A', '#6A221E', '#3A4A7A', '#3A2A1E', 'full', {eyeGap: 45, eyeShape: 'deep', nose: 'hook', brow: 1.12, blush: 0, lines: true}), cap: '#C84A2A'},
   {look: magus('#C08A60', '#A06E46', '#2E5A6A', '#1E404E', '#8A3A2A', '#1E1410', 'pointed', {eyeGap: 47, eyeShape: 'almond', nose: 'long', brow: 1.1, blush: 0}), cap: '#2E6A8A'},
   {look: magus('#E0B48A', '#C2966C', '#6A4A8A', '#4E3468', '#C89A3A', '#D8D2C8', 'long', {eyeGap: 43, eyeShape: 'deep', nose: 'long', brow: 1.08, blush: 0, lines: true}), cap: '#7A3A8A'},
@@ -260,12 +260,12 @@ export const S4: React.FC<ShotProps> = ({t}) => {
 };
 
 /* ======================= the house (S5) ======================= */
-const HLIFT = 300;
+export const HLIFT = 300;
 const MARY_H = {x: 820, y: 1640, s: 0.95};
 const CHILD_H = {x: 640, y: 1650, s: CHILD_SCALE};
 /** Mary stands with the Child beside her, her near hand resting on his far shoulder (body → Child → her arms on top).
  *  The Child stands at her side on the same floor: his shoulder (≈ 216 units up) is where her hanging hand already is. */
-const MaryAndChild: React.FC<{t: number; childAim?: [number, number]; childPitch?: number}> = ({t, childAim = [-0.6, 0.1], childPitch = 0}) => {
+export const MaryAndChild: React.FC<{t: number; childAim?: [number, number]; childPitch?: number}> = ({t, childAim = [-0.6, 0.1], childPitch = 0}) => {
   const shoulder = (CHILD_H.y - MARY_H.y - 470 * CHILD_H.s * 0.98) / MARY_H.s;            // rig y of his shoulder, in Mary's units
   const dx = (CHILD_H.x + 46 - MARY_H.x) / MARY_H.s;                                      // his NEAR shoulder (the side toward her)
   const mp = {look: MARY, holy: true, x: MARY_H.x, y: MARY_H.y, scale: MARY_H.s, t, seed: 92, flip: true, turn: -0.3, turnMode: 'threeQuarter' as const,

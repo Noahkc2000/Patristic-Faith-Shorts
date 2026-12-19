@@ -2667,7 +2667,7 @@ export const Person: React.FC<PersonProps> = ({
     const marks = probe ? (() => {
       const pts: Record<string, Pt> = {w: [0, 0], x: [L, 0], h: pose.anchor === 'wrist' ? [16, 0] : d.anchor};
       d.digits.forEach((dg) => dg.pts.forEach((q, i) => { pts[`${i === 0 ? 'a' : 'b'}${dg.finger}`] = q; }));
-      return <RigProbeMarks rid={uid} part={side < 0 ? 'handl' : 'handr'} info={{kind, L, detail: d.detail, held, side, skin: look.skin, ink: INK, roll: Math.round(pose.roll), dev: Math.round(pose.dev),
+      return <RigProbeMarks rid={uid} part={side < 0 ? 'handl' : 'handr'} info={{kind, L, detail: d.detail, held, side, behind: !!(side < 0 ? armsBehind?.l : armsBehind?.r), skin: look.skin, ink: INK, roll: Math.round(pose.roll), dev: Math.round(pose.dev),
         across: Math.round(fingersAcross(pose)), palm: Math.round(palmFacing(pose) * 100) / 100, anchor: pose.anchor, aim: o.aim ?? o.point, shaft: o.aim !== undefined, flex: Math.round(pose.flex), ang: Math.round(ang), aimErr: aimErr === undefined ? undefined : Math.round(aimErr * 10) / 10,
         front: d.digits.filter((dg) => dg.front).map((dg) => dg.finger)}} pts={pts} />;
     })() : null;

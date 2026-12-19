@@ -191,3 +191,10 @@ Before any camera work read `references/CAMERA_DOCTRINE.md` (12 laws + the appro
    (focal point before vs after each cut; WARN > 0.33 frame widths). QA comp `CinematographyTest` (dolly-zoom, crane reveal,
    foreground wipe, rack focus, OTS pair both ways, scale wrong vs right). Research + Goliath v2 audit:
    `docs/research/MASTERY_2026-12/06_CINEMATOGRAPHY.md`; the Goliath v3 plan: `docs/goliath/camera_plan_v3.md`.
+
+## 2026-12-19 THE HERO MOMENT (Ultra T14, opt-in)
+One action per video gets film-level care. Camera rules for it (`src/engine/acting/HeroMoment.ts` `heroCamera`, checked by
+`checkHero`): cut into the shot 14+ frames before the action; creep in 2-4 % during the wind-up; ARRIVE 2-4 frames before
+the extreme, then only breathe; no cut for 20 frames after. Stage the hero nearest the subject with clear floor in front,
+the thing offered or touched in clear space, heads at different heights. Worked example: comp `HeroMomentTest`. Guide:
+`docs/research/ULTRA_2026-12/14b_ACTING_BUILD.md` section 5.

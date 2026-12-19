@@ -105,3 +105,8 @@ twelve, Mary speaks → answer: he doesn't say, he gets up → second turn: one 
 
 ## Christian scripts: `--christian` (2026-12-16)
 Pass `--christian` to `tools/qa_script.py` for every Christian-channel script: it adds the channel's concrete nouns (bishop, manger, innkeeper, sleigh, daughters, sell…) to the picture-word list, so a story line with a clear picture is not flagged as abstract. Default scoring (Jobs, Hard to Fathom (3D)) is unchanged. Santa: 72 without, 92 with.
+
+## 2026-12-19 LEAVE ROOM FOR ONE HERO MOMENT (Ultra T14)
+Each Christian script names its ONE hero moment (the action the story turns on) in the shot table and leaves 2.5-5 s for
+it: a short line, then a pause, or one slow line over the action. Follow the order of events in the text. Recipe:
+`docs/research/ULTRA_2026-12/14b_ACTING_BUILD.md` section 5.

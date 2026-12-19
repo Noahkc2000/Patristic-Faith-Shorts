@@ -65,6 +65,10 @@ def main():
         cells = [m for m in marks if m['part'] == 'cell']
         hands = [m for m in marks if m['part'] in ('handl', 'handr') and m.get('op', 1) > 0.5 and 'w' in m['scr']]
         contacts = [m for m in marks if m['part'] == 'contact']
+        # Ultra T14: a hand that is out of sight ON PURPOSE (round a person's back, under water, inside a bag) is declared by
+        # the scene with an 'unseen' mark (centre c, radius point r); a hand the rig put BEHIND the body says so itself
+        unseen = [m for m in marks if m['part'] == 'unseen' and 'c' in m['scr'] and 'r' in m['scr']]
+        n_unseen = 0
         recs = []
 
         def cell_of(p):
@@ -87,8 +91,18 @@ def main():
             inside = lambda q: lim[0] + 2 <= q[0] <= lim[2] - 2 and lim[1] + 2 <= q[1] <= lim[3] - 2
             if not all(inside(q) for q in scr.values()):
                 continue
+            if info.get('behind'):
+                n_unseen += 1
+                continue
+            _w = scr['w']
+            if any(math.hypot(_w[0] - u['scr']['c'][0], _w[1] - u['scr']['c'][1]) <= math.hypot(u['scr']['r'][0] - u['scr']['c'][0], u['scr']['r'][1] - u['scr']['c'][1]) for u in unseen):
+                n_unseen += 1
+                continue
             skin = hex_rgb(info['skin'])
             where = f"{shot['comp']} f{shot['frame']}" + (f" · {cell['info']['job']} ({cell['info']['size']})" if cell else '') + f" · {'left' if info['side'] < 0 else 'right'} hand ({info['kind']})"
+            # where in the picture (frame pixels), so a finding on a sheet of many figures can be found (Ultra T14)
+            _cx, _cy = sum(q[0] for q in scr.values()) / len(scr), sum(q[1] for q in scr.values()) / len(scr)
+            where += f" at {int(_cx)},{int(_cy)}"
             # --- which fingers show skin
             seen, model = {}, {}
             pts = {}

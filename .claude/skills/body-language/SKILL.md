@@ -76,3 +76,16 @@ still and only about half as far (measured: chest 52 %, hips 42 % of the head's 
 - `references/GESTURE_TIMING.md` — gesture phases, timing, space, asymmetry, the measured numbers.
 - `references/ARMS_FROM_THE_VIEWER.md` — shoulders, rest, elbows, foreshortening, arms behind the back, the blessing
   hand, hand size by framing, what the 2D rig cannot do (and the work-arounds).
+
+## 2026-12-19 STORY POSES + THE HERO MOMENT (Ultra T14, opt-in)
+- The big story actions (open arms, an embrace, pointing in accusation, falling to the knees, looking back, shielding the
+  eyes, lifting a child, washing feet, anointing, carrying a beam, the prayer postures) are on a shelf:
+  `src/engine/acting/StoryPoses.ts` (38 poses, 27 with a holy version). `poseById(id)` + `<StoryScene>` or `storyAt()`.
+  Start a pose `poseHit(pose)` seconds before its word so the EXTREME lands on the word.
+- Read every new pose as a BLACK SHAPE: `python tools/qa_silhouette.py --render`. On this big-headed figure only arms and
+  things held well clear of the body read; raised hands go 165+ units wide; never two mirrored hands by accident.
+- A `quiet` pose (read from the face) is framed MCU or closer.
+- One HERO MOMENT per video, planned at script time: `src/engine/acting/HeroMoment.ts` (`checkHero`, `heroCamera`,
+  `heroSound`). Film it on a phone and run `/act-it-out` when the action can be acted.
+- Guide, rules and limits: `docs/research/ULTRA_2026-12/14b_ACTING_BUILD.md`; pose cards with timings:
+  `docs/research/ULTRA_2026-12/14_ACTING_RESEARCH.md` section 4.

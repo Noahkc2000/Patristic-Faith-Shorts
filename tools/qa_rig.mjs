@@ -57,9 +57,18 @@ for (const f of framesSorted) {
   const rigs = reps.filter((r) => r.part === 'rig'), heads = Object.fromEntries(reps.filter((r) => r.part === 'head').map((r) => [r.rid, r]));
   // a figure drawn in two layers (body, then furniture, then arms) is two <Person>s: same seed, same place
   const alias = {};
-  const bodies = rigs.filter((r) => r.info.layer !== 'arms');
+  const same = (q, a) => q.info.seed === a.info.seed && Math.abs(q.info.x - a.info.x) < 2 && Math.abs(q.info.y - a.info.y) < 2;
+  // a body that bends at the hips (BodyActor: kneel, sit, bow) is drawn as THREE <Person>s in one place: the lower piece
+  // (layer 'body'), the whole figure clipped to the upper body, and the arms. The whole figure is the person; the other two
+  // are its own parts, never "another person in front of the face" (Ultra T14, 2026-12-19: the false alarm on every kneel)
+  const whole = rigs.filter((r) => r.info.layer !== 'arms' && r.info.layer !== 'body');
+  let bodies = rigs.filter((r) => r.info.layer !== 'arms');
+  for (const a of rigs.filter((r) => r.info.layer === 'body')) {
+    const w = whole.find((q) => same(q, a));
+    if (w) { alias[a.rid] = w.rid; bodies = bodies.filter((q) => q !== a); }
+  }
   for (const a of rigs.filter((r) => r.info.layer === 'arms')) {
-    const b = bodies.find((q) => q.info.seed === a.info.seed && Math.abs(q.info.x - a.info.x) < 2 && Math.abs(q.info.y - a.info.y) < 2 && q.info.layer === 'body');
+    const b = bodies.find((q) => same(q, a) && q.info.layer === 'body') ?? whole.find((q) => same(q, a) && rigs.some((z) => z.info.layer === 'body' && alias[z.rid] === q.rid));
     if (b) alias[a.rid] = b.rid; else bodies.push(a);
   }
   const figs = [];

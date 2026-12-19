@@ -115,6 +115,8 @@ import {CastSheet} from './characters/CastSheet';
 import {DesignBible} from './characters/DesignBible';
 import {LocomotionTest} from './engine/motion/LocomotionTest';
 import {TouchTest} from './engine/contact/TouchTest';
+import {StoryPoseSheet} from './engine/acting/StoryPoseSheet';
+import {HeroMomentTest} from './engine/acting/HeroMomentTest';
 import {ArmRealismTest, MannerismTest} from './engine/motion/ArmRealismTest';
 import {FaceActingSheet, FaceActingDemo, FACE_SHEET_PAGES} from './engine/FaceActingSheet';
 import {MotionLabTest} from './engine/MotionLabTest';
@@ -303,6 +305,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="DesignBible" component={DesignBible} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{who: 'christ'}} />
       <Composition id="LocomotionTest" component={LocomotionTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="TouchTest" component={TouchTest} durationInFrames={280} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
+    <Composition id="StoryPoseSheet" component={StoryPoseSheet} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{page: 0, holy: false, sil: false, at: 'play'}} />
+    <Composition id="HeroMomentTest" component={HeroMomentTest} durationInFrames={236} fps={FPS} width={W} height={H} defaultProps={{mode: 'both', notes: true}} />
     <Composition id="ArmRealismTest" component={ArmRealismTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="MannerismTest" component={MannerismTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="HandMasteryShapes" component={HandMasteryShapes} durationInFrames={60} fps={FPS} width={W} height={H} defaultProps={{view: 'shapes' as const}} />
