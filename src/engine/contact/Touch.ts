@@ -104,12 +104,14 @@ export type Shot = {
 };
 export type Touch = {
   id: string; title: string; note: string; verse?: string; dur: number;
+  /** (optional) whose arms are drawn again OVER the things, for a touch that is not in the stage's own list */
+  armsOver?: string[];
   /** stage window the cell shows: [left, right] in rig units */
   view: [number, number];
   cast: string[];
   at: (t: number) => Shot;
 };
-const marksFor = (who: string, name: string, h: {l?: HandNow; r?: HandNow}): Mark[] =>
+export const marksFor = (who: string, name: string, h: {l?: HandNow; r?: HandNow}): Mark[] =>
   (['l', 'r'] as Side[]).flatMap((s) => (h[s]?.p ? [{who, side: s, name, at: h[s]!.p!, held: h[s]!.held}] : []));
 const phaseOf = (t: number, k: [number, number, number, number, number]): Shot['phase'] =>
   t < k[0] ? 'before' : t < k[1] ? 'approach' : t < k[2] ? 'contact' : t < k[3] ? 'load' : t < k[4] ? 'release' : 'after';
@@ -521,17 +523,25 @@ export function routeAtDist(route: Route, d: number): number {
   for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (Math.abs(routeAt(route, m).x - route.x0) >= d) hi = m; else lo = m; }
   return d <= 0.01 ? route.t0 : hi;
 }
-export const rollStone: Touch = {
-  id: 'rollStone', title: 'rolling the stone', note: 'rocked loose, then rolled; the palm rides the rim up, comes off and goes back down', verse: 'Mark 16:3', dur: 8.5, view: [-600, 520], cast: ['roller'],
+/** THE STONE'S MOTION can come from outside (a baked physics run: src/engine/physics): `rolled` = how far it has gone
+ *  for good (never decreasing: the feet follow it), `rock` = the small there-and-back on top of that (the body takes it),
+ *  `turn` = its angle in degrees and `cy` = its centre height if they are not simply rolling on flat ground. */
+export type StoneMotion = {rolled: (t: number) => number; rock: (t: number) => number; turn?: (t: number) => number; cy?: (t: number) => number;
+  total: number; tStop: number; tOff: number; tEnd: number; dur: number};
+export const makeRollStone = (mo?: StoneMotion, id = 'rollStone'): Touch => {
+  const rolledF = mo?.rolled ?? stoneRolled, rockF = mo?.rock ?? stoneRock, tStopM = mo?.tStop ?? ST.tStop;
+  const routes = mo ? STONE_MEN.map((m, i) => planRoute({t0: 0, x0: 40 - m.D, legs: [{to: 40 - m.D + mo.total + 0.5, style: 'burdened', speedK: 0.5, maxStep: 84}], seed: 141 + i, firstFoot: i as 0 | 1})) : stoneRoutes;
+  return {
+  id, armsOver: mo ? ['roller'] : undefined, title: 'rolling the stone', note: 'rocked loose, then rolled; the palm rides the rim up, comes off and goes back down', verse: 'Mark 16:3', dur: mo?.dur ?? 8.5, view: [-600, 520], cast: ['roller'],
   at: (t) => {
-    const rolled = stoneRolled(t), rock = stoneRock(t), s = rolled + rock;
-    const c: Pt = [s + 40, -STONE_R], turn = (s / STONE_R) * 180 / Math.PI;
-    const tR0 = 0.2, tOn = 0.9, tOff = 7.4, tEnd = 8.0;
-    const lean = reachU(seg(t, tR0, tOn)) * (1 - mj(seg(t, tOff, tEnd))), drive = mj(seg(t, tOn, 1.25)) * (1 - mj(seg(t, ST.tStop, tOff)));
+    const rolled = rolledF(t), rock = rockF(t), s = rolled + rock;
+    const c: Pt = [s + 40, mo?.cy ? mo.cy(t) : -STONE_R], turn = mo?.turn ? mo.turn(t) : (s / STONE_R) * 180 / Math.PI;
+    const tR0 = 0.2, tOn = 0.9, tOff = mo?.tOff ?? 7.4, tEnd = mo?.tEnd ?? 8.0;
+    const lean = reachU(seg(t, tR0, tOn)) * (1 - mj(seg(t, tOff, tEnd))), drive = mj(seg(t, tOn, 1.25)) * (1 - mj(seg(t, tStopM, tOff)));
     const rim = (deg: number): Pt => add(c, rot([-STONE_R, 0], deg));       // 0 = the leftmost point; + = up the rim (it rolls clockwise)
     const out: Shot = {actors: {}, things: {stone: c, turn, lean: drive}, marks: [], phase: phaseOf(t, [tR0, tOn, ST.t0, ST.tStop, tEnd]), load: drive};
     (['roller'] as const).forEach((who, i) => {
-      const m = STONE_MEN[i], route = stoneRoutes[i];
+      const m = STONE_MEN[i], route = routes[i];
       const w = walker(route, routeAtDist(route, rolled));
       // the rock is taken by the body, not the feet: one degree of lean for every 7 units
       const P = mkBody(t, 141 + i, w.x, 1, {hinge: m.hinge * lean, drop: m.drop * lean, pitch: 0.04 * lean + 0.1 * drive, lookY: 0.15}, {feet: withLean(w.feet, m.lean * lean + rock / 7)});
@@ -542,7 +552,7 @@ export const rollStone: Touch = {
         if (phi < 1) return handOn(P, side, rim(a0 - per / 2 + phi * per), t, k);
         const now = rim(a0 - per / 2 + frac * per);
         if (frac < air && t < tOff) {                                     // in the air: from its old place (still riding up) to its new one
-          const u = Math.max(mj(frac / air), mj(seg(t, ST.tStop, ST.tStop + 0.3)));
+          const u = Math.max(mj(frac / air), mj(seg(t, tStopM, tStopM + 0.3)));
           const old = rim(a0 + per / 2 + frac * per), p = mix(old, now, u);
           return {p: [p[0] - 15 * Math.sin(Math.PI * u), p[1]], held: false, u};
         }
@@ -554,7 +564,9 @@ export const rollStone: Touch = {
     });
     return out;
   },
+  };
 };
+export const rollStone: Touch = makeRollStone();
 
 /* ---- 15. HAULING A NET by its rope, hand over hand ----
    feet apart, leaning back; one hand grips far out and pulls the rope in to the body while the other, open, goes

@@ -104,3 +104,25 @@ Simulated secondary motion now has a full kit: `src/engine/secondary/` (XPBD/Ver
 ## Cloth on the characters (Ultra T12, 2026-12-19, Christian channel, opt-in)
 
 Robes, beards, veils and wide sleeves that arrive late and settle: `<LampRig cloth>` (fabric name or `{wet, track}`), one `makeWind` per shot, `gustOnly()` for a planned gust. The cloth reads the figure's history, so give travel as `motion={(t) => [x, y]}` and a turn as `cloth.track`. Check with `npx tsx tools/qa_cloth.ts`; sheet `ClothTest`. Guide and limits: `docs/research/ULTRA_2026-12/10_CLOTH_HAIR.md`. Waiting for the owner's yes before it is on for every new video.
+
+## Things that fall, tip, break, roll, pour and float (Ultra T16, 2026-12-19, Christian channel, opt-in)
+
+Never hand-write the curve of something that HITS something. Pick the right tool:
+
+| Event | Tool | File |
+|---|---|---|
+| a jar breaks, a table goes over, coins spill, a stone rolls | BAKE it once, play it back | `tools/bake_physics.ts`, `src/engine/physics/scenes.ts`, `bakeAt()` in `Bake.ts` |
+| water poured, a basin filling | a formula of time | `pourStream`, `BasinWater` in `Fluids.tsx` |
+| a net or rope from a moving boat | its own small solver | `netAt()` in `Net.ts`, touch `haulOverSide` |
+| a boat on the lake | a spring that answers the waves | `floatAt()` in `Float.ts` → `<GalileeBoat motion>` (same `wind` as the water) |
+| fire, smoke, dust, sand, rain | the existing effects | which one for what: guide section 6 |
+
+The THING moves first; the hands are solved onto it (`PhysTouch.ts` + `<TouchScene renderThings>`).
+Change a scene, then bake again (`npx tsx tools/bake_physics.ts --all`). On every scene that uses these:
+`npx tsx tools/qa_physics.ts` (58 checks) and strips of consecutive frames round each event.
+
+Seven rules: a rolling thing is a true circle; stops are low ramps; small things get depth lanes; a broken thing is
+swapped for its pieces on the contact frame (cracks are never animated) and each piece is outlined once; hands push with
+a force that ends; a body that heaves needs follow-through; thin dust never hides the object.
+
+QA comp `PhysicsTest` (pages 0-5). Guide + limits: `docs/research/ULTRA_2026-12/16b_PHYSICS_BUILD.md`.

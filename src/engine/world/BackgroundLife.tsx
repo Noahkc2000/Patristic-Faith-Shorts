@@ -560,12 +560,15 @@ export const LAKE_WAVES: Record<'calm' | 'breeze', Wave[]> = {
  *  `X` world position (m) is only used for the wave phase. Sits IN the water: the hull is clipped at the waterline, a foam lip at the
  *  bow, a soft reflection, and (if `speed` > 0) a Kelvin wake (19.5°) squashed by perspective (camH/Z). */
 export const GalileeBoat: React.FC<{x: number; y: number; ppm: number; t: number; X: number; Z: number; camH?: number; speed?: number; flip?: boolean;
-  sail?: 'set' | 'furled' | 'none'; oars?: boolean; crew?: ExtraSpec[]; waves?: Wave[]; seed?: number; haze?: number; hazeColor?: string; water?: string}> =
-  ({x, y, ppm, t, X, Z, camH = 1.6, speed = 0, flip = false, sail = 'set', oars = false, crew = [], waves = LAKE_WAVES.calm, seed = 1, haze = 0, hazeColor = '#C8D0D8', water = '#4E7A86'}) => {
+  sail?: 'set' | 'furled' | 'none'; oars?: boolean; crew?: ExtraSpec[]; waves?: Wave[]; seed?: number; haze?: number; hazeColor?: string; water?: string;
+  /** opt-in (Ultra T16): how the boat sits, from `floatAt()` in src/engine/physics/Float.ts (metres down, degrees bow-down), in
+   *  place of the old slow bob. Give floatAt the same `wind` and seed as the <PremiumWater> the boat is on. */
+  motion?: {heave: number; pitch: number}}> =
+  ({x, y, ppm, t, X, Z, camH = 1.6, speed = 0, flip = false, sail = 'set', oars = false, crew = [], waves = LAKE_WAVES.calm, seed = 1, haze = 0, hazeColor = '#C8D0D8', water = '#4E7A86', motion}) => {
   const id = `bt${React.useId().replace(/:/g, '')}`;
   const hz = (c: string) => mixHex(c, hazeColor, haze);
   const k = ppm / 100;             // cm units
-  const B = buoyancy({x: X * 300, t, waves, baseY: 0, length: 8.3 * 300});
+  const B = motion ? {y: motion.heave * 300, rot: motion.pitch} : buoyancy({x: X * 300, t, waves, baseY: 0, length: 8.3 * 300});
   const heave = (B.y / 300) * 100, rot = B.rot * (flip ? -1 : 1);
   const sx = flip ? -1 : 1, ink = hz(INK);
   const hull = hz('#6A4A30'), hullL = hz('#8A6644'), wale = hz('#3A2818');

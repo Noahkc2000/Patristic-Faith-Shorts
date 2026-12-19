@@ -23,7 +23,7 @@ const VIDEOS = ['ArkCode', 'JonahCode', 'FigVideo', 'PrayerVideo', 'WarVideo', '
 const FRACS = [0.12, 0.45, 0.8];
 // rig sheets: cheap to render and they exercise many rig options at once
 const SHEETS = [['PoseSheet', 0], ['CharacterSheet', 0], ['FathersSheet', 0], ['BeardLayerTest', 0], ['EyeTurnTest', 30], ['RigUpgradeTest', 30],
-  ['HandMasteryTest', 30], ['ArmRealismTest', 30], ['FaceUpgradeTest', 30], ['FaceHairTest', 0], ['HandDefinitionTest', 0], ['LampstandSwitchTest', 30], ['ArmSolverTest', 30], ['SpineBendTest', 30], ['TurnaroundTest', 30], ['FaceConversationTest', 140], ['HandJobsTest', 30], ['ClothTest', 100], ['ProportionTest', 20], ['TouchTest', 60], ['StoryPoseSheet', 60], ['HeroMomentTest', 192], ['CastSheet', 20], ['DesignBible', 20], ['LocomotionTest', 150]];
+  ['HandMasteryTest', 30], ['ArmRealismTest', 30], ['FaceUpgradeTest', 30], ['FaceHairTest', 0], ['HandDefinitionTest', 0], ['LampstandSwitchTest', 30], ['ArmSolverTest', 30], ['SpineBendTest', 30], ['TurnaroundTest', 30], ['FaceConversationTest', 140], ['HandJobsTest', 30], ['ClothTest', 100], ['ProportionTest', 20], ['TouchTest', 60], ['StoryPoseSheet', 60], ['HeroMomentTest', 192], ['CastSheet', 20], ['DesignBible', 20], ['LocomotionTest', 150], ['PhysicsTest', 20]];
 
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);

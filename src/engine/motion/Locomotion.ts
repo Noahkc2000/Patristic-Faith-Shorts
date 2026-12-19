@@ -372,11 +372,17 @@ function runFrame(route: Route, run: Run, t: number, sideYaw: number): LocoFrame
   const hipBob = (st.run ? 1 : -1) * (bobPP / 2) * Math.cos(TAU * u) * clamp(k) + (st.feel.kind === 'stairsDown' ? 5 * Math.sin(Math.PI * u) * clamp(k) : 0);
   // sway toward the standing foot (the planted one nearest the body)
   const standing = L.planted && (!R.planted || Math.abs(L.fwd) <= Math.abs(R.fwd)) ? -1 : 1;
+  // how far over that foot the body is: all the way when it is right above the footprint (u = 0 or 1), nothing when it is
+  // midway between two footprints, which is exactly where the standing foot changes. (2026-12-19: this used to be largest
+  // at the change, so every step had a one-frame sideways jump of 2 degrees.) Between a left and a right print it is one
+  // smooth wave; anywhere else (feet together, a turn) it falls back to the same shape without the sign.
+  const pa = run.prints[i + 1], pb = run.prints[i + 2];
+  const over = pa && pb && pa.foot !== pb.foot ? (pa.foot === 0 ? -1 : 1) * Math.cos(Math.PI * u) : standing * Math.abs(Math.cos(Math.PI * u));
   const swayPP = (0.05 / 1.75) * 740 * (st.run ? 0.4 : 1) * st.sway;
   const sinceStart = t - run.t0;
   const shift = sinceStart < run.apa ? Math.sin(Math.PI * clamp(sinceStart / run.apa)) : 0;            // weight onto the standing foot before the first step
   const firstSwing = run.prints[0].foot;
-  const hipSway = standing * (swayPP / 2) * Math.cos(Math.PI * (u - 0.5)) * clamp(k) * (st.run ? 0.4 : 1) + (firstSwing === 0 ? 1 : -1) * 9 * shift;
+  const hipSway = over * (swayPP / 2) * clamp(k) * (st.run ? 0.4 : 1) + (firstSwing === 0 ? 1 : -1) * 9 * shift;
   // arm swing: each arm goes forward with the OPPOSITE foot; it dies away by itself when the feet come together
   const span = Math.max(30, 2 * st.duty * st.L);
   const sw = clamp((R.fwd - L.fwd) / span, -1, 1);
@@ -387,7 +393,7 @@ function runFrame(route: Route, run: Run, t: number, sideYaw: number): LocoFrame
     l: L, r: R, hipBob, hipSway,
     lean: st.lean * clamp(k) + (sinceStart < run.apa ? -1.5 * shift : 0),
     // the trunk rocks a little toward the standing foot (more in a sad or weary walk); a one-sided load adds a steady lean
-    sideLean: st.sideLean * clamp(0.4 + k) + standing * 1.1 * st.sway * Math.cos(Math.PI * (u - 0.5)) * clamp(k) * (st.run ? 0.3 : 1), headPitch: st.headDown * clamp(0.35 + k),
+    sideLean: st.sideLean * clamp(0.4 + k) + over * 1.1 * st.sway * clamp(k) * (st.run ? 0.3 : 1), headPitch: st.headDown * clamp(0.35 + k),
     armL: armAmp * sw * st.armL, armR: -armAmp * sw * st.armR,
     phase: sinceStart < run.apa && d < 1 ? 'shift' : d > 0.5 && d < run.D - 0.5 ? 'walk' : 'stand',
     kind: st.feel.kind, step: i, backward: run.backward, run: st.run,

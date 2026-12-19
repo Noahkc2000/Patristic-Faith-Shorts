@@ -56,7 +56,7 @@ const Cup: React.FC<{c: Pt; tilt?: number}> = ({c, tilt = 0}) => (
     <ellipse cx={0} cy={-18} rx={15} ry={4.5} fill={CLAY_D} stroke={INK} strokeWidth={4} />
   </g>
 );
-const JarShape: React.FC<{c: Pt; tilt?: number}> = ({c, tilt = 0}) => (
+export const JarShape: React.FC<{c: Pt; tilt?: number}> = ({c, tilt = 0}) => (
   <g transform={`translate(${c[0]} ${c[1]}) rotate(${tilt})`}>
     <path d="M -20 -70 L 20 -70 L 17 -54 Q 52 -40 50 0 Q 48 44 22 62 L -22 62 Q -48 44 -50 0 Q -52 -40 -17 -54 Z" fill={CLAY} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
     <path d="M 22 -44 Q 44 -28 42 4 Q 40 38 22 54" fill="none" stroke={CLAY_D} strokeWidth={9} strokeLinecap="round" opacity={0.7} />
@@ -262,21 +262,26 @@ const ORDER: Record<string, {order: string[]; armsOver?: string[]}> = {
   row: {order: ['rower'], armsOver: ['rower']},
 };
 
-export const TouchScene: React.FC<{touch: Touch; t: number; x: number; groundY: number; k: number; looks: Record<string, Look>; holy?: Record<string, boolean>; probeKey?: string}> = ({touch, t, x, groundY, k, looks, holy, probeKey}) => {
+/** `renderThings` (optional): draw the things yourself (a baked physics run, a simulated net...). It is called for the
+ *  three layers 'back' | 'mid' | 'front' inside the stage's own frame (rig units, feet line y = 0); return `undefined`
+ *  for a layer to keep the stage's own drawing of it. */
+export const TouchScene: React.FC<{touch: Touch; t: number; x: number; groundY: number; k: number; looks: Record<string, Look>; holy?: Record<string, boolean>; probeKey?: string;
+  renderThings?: (layer: 'back' | 'mid' | 'front', shot: ReturnType<Touch['at']>, t: number) => React.ReactNode | undefined}> = ({touch, t, x, groundY, k, looks, holy, probeKey, renderThings}) => {
   const tt = Math.max(0, Math.min(touch.dur, t));
   const shot = touch.at(tt);
   const S: Stage = {ox: x, gy: groundY, k};
-  const o = ORDER[touch.id] ?? {order: touch.cast};
+  const o = ORDER[touch.id] ?? {order: touch.cast, armsOver: touch.armsOver};
+  const things = (layer: 'back' | 'mid' | 'front') => { const own = renderThings?.(layer, shot, tt); return own !== undefined ? own : <TouchThings touch={touch} shot={shot} t={tt} layer={layer} />; };
   const stage = `translate(${x} ${groundY}) scale(${k})`;
   const act = (who: string, armsOnly?: boolean) => shot.actors[who] && (
     <TouchActor key={who + (armsOnly ? 'a' : '')} touch={touch} who={who} a={shot.actors[who]} t={tt} S={S} look={looks[who]} holy={holy?.[who]} armsOnly={armsOnly} />);
   return (
     <g>
-      <g transform={stage}><TouchThings touch={touch} shot={shot} t={tt} layer="back" /></g>
+      <g transform={stage}>{things('back')}</g>
       {o.order.map((who) => act(who))}
-      <g transform={stage}><TouchThings touch={touch} shot={shot} t={tt} layer="mid" /></g>
+      <g transform={stage}>{things('mid')}</g>
       {(o.armsOver ?? []).map((who) => act(who, true))}
-      <g transform={stage}><TouchThings touch={touch} shot={shot} t={tt} layer="front" /></g>
+      <g transform={stage}>{things('front')}</g>
       {probeOn() && shot.marks.map((m, i) => (
         <RigProbeMarks key={i} rid={`${probeKey ?? touch.id}.${m.who}.${m.side}`} part="contact"
           info={{touch: touch.id, who: m.who, side: m.side, name: m.name, held: m.held, seed: shot.actors[m.who].body.seed, k}} pts={{c: scr(S, m.at)}} />

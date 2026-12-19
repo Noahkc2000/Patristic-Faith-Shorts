@@ -146,6 +146,12 @@ The picture check earned its place on day one. The maths said zero slide, yet it
 - `MotionLibrary.ts`: four new actions (nothing existing touched).
 - `RigProbe.tsx`: a `feet` report.
 
+**Fixed 2026-12-19 (found by the motion check on a T16 clip):** the body's side-to-side sway changed side in ONE frame
+at the middle of every step (a 2.2° lean jump and a 21-unit hip jump, seen as the head twitching once per step). The
+sway now crosses over smoothly as the weight passes from one foot to the other (`runFrame`, the `over` term); the worst
+change is 0.23° a frame. All 48 engine checks still pass. This changes every PLANNED walk slightly (only test sheets
+use them so far; the `LocomotionTest` golden frame was re-made).
+
 ## 9. Honest limits
 
 1. **Turned walking depends on T05's turned views**, which wait for the owner's yes and still have gaps: a headcloth or a
