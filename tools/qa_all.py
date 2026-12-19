@@ -12,6 +12,8 @@ Mode (auto): a clip under 12 s = QUICK (segment), otherwise FULL; --final adds a
          test, headline, motion/sound/first word in 0–2 s) + code checks if --scenes
          (qa_pose, qa_lipsync, code_check)
   FINAL  + qa_audio (when the mix stems exist) + loudness (−14 LUFS ±1, TP ≤ −1)
+  --comp <CompId> (FULL/FINAL)  + RIG AUDIT: probe_scene.mjs + qa_rig.mjs (elbows in the torso, chicken wings, crossed forearms,
+         props / people / captions painted over a face, rows, twin poses) with evidence pictures in out/qa/<Comp>_rig/
 The full log goes to out/qa/<video>_<time>.txt. Exit 1 if any check FAILS. It never edits anything: Claude reads the
 result, fixes, re-renders only the changed frames, and runs it again.
 """
@@ -28,6 +30,7 @@ ap.add_argument('--scenes', default=None, help='scene .tsx file(s), comma-separa
 ap.add_argument('--audio-prefix', default=None, help='stem prefix for qa_audio (out/<prefix>_stem_vo.wav)')
 ap.add_argument('--shake', default='', help='passed to qa_motion: deliberate impact times (s)')
 ap.add_argument('--freeze', default='', help='passed to qa_motion: deliberate freeze ranges')
+ap.add_argument('--comp', default=None, help='composition id: also run the RIG AUDIT (tools/probe_scene.mjs + qa_rig.mjs) — elbows, crossed forearms, things painted over faces, rows')
 ap.add_argument('--cap-band', default=None, help='caption band rows for qa_retention (default = the y 62–72 %% standard; Christian-channel videos: auto = every band)')
 a = ap.parse_args()
 os.chdir(ROOT)
@@ -77,6 +80,10 @@ if mode in ('full', 'final'):
         if not stick:
             checks.append((f'pose {os.path.basename(sc)}', ['npx', '--yes', 'tsx', 'tools/qa_pose.ts', sc], None))
             checks.append((f'lipsync {os.path.basename(sc)}', ['python3', 'tools/qa_lipsync.py', sc], None))
+if a.comp and mode in ('full', 'final') and not stick:
+    # 2026-12-18 (Ultra T09/T32): look at the SOLVED rig — where elbows really ended up, what is painted over each face
+    checks.append(('rig probe', ['node', 'tools/probe_scene.mjs', a.comp, '--every', '3'], {'GL': os.environ.get('GL', 'angle')}))
+    checks.append(('rig audit', ['node', 'tools/qa_rig.mjs', f'out/qa/{a.comp}_probe.json', '--evidence', '8'], {'GL': os.environ.get('GL', 'angle')}))
 if mode == 'final' and has_audio:
     pfx = a.audio_prefix or name
     if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_fx_list.json'):
@@ -102,7 +109,7 @@ for label, cmd, env in checks:
     try:
         if cmd and cmd[0] in ('python3', 'python'): cmd = [sys.executable] + cmd[1:]   # Windows: 'python3' is the Store alias
         elif cmd and os.name == 'nt': cmd = [__import__('shutil').which(cmd[0]) or cmd[0]] + cmd[1:]   # Windows: npx → npx.cmd
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=900, env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1', **(env or {})})
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=3000 if label == 'rig probe' else 900, env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1', **(env or {})})
         out = (r.stdout or '') + (r.stderr or ''); code = r.returncode
     except subprocess.TimeoutExpired:
         out, code = 'timed out after 15 min', 2

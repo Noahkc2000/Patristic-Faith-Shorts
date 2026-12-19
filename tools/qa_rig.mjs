@@ -1,0 +1,256 @@
+// RIG AUDIT (Ultra T09-2 / T09-3 / T32-7, 2026-12-18): read a probe file (tools/probe_scene.mjs) and report mistakes that are
+// only visible in the SOLVED rig: where the elbow really ended up, what is really painted over a face.
+//
+//   node tools/qa_rig.mjs out/qa/<Comp>_probe.json [--evidence 12] [--json out/qa/<Comp>_rig.json] [--min-px 14] [--quiet-warn]
+//
+// Detectors (rig units: 400 = 1 m; shoulder at y -405, feet at y 0; +x = the figure's own left as drawn, before flip):
+//   FAIL ELBOW-IN-TORSO  elbow folded inside the body line (reads as an arm stuck to the stomach)
+//   FAIL CHICKEN-WING    upper arm out near shoulder height with the forearm hanging down
+//   FAIL FOREARM-CROSS   the two forearms cross in an X, or the hands have swapped sides
+//   FAIL FACE-CROSS      a held prop, another figure or a scene piece is painted over >= 25 % of a face
+//   WARN FACE-CROSS      ... over 14-25 % of a face
+//   WARN TEXT-ON-FACE    a caption or label is painted over a face
+//   WARN OWN-ARM-ON-FACE the figure's own arm or hand covers its face (fine for grief / thinking poses: those are skipped)
+//   WARN FREE-ARM        an arm with nothing in its hand, bent, hand at belt height (reads as "hand on hip" / crooked arm)
+//   WARN TWIN-ARMS       both arms raised in a mirror image
+//   WARN OVER-REACH      the hand could not reach where the scene asked (the rig clamped it)
+//   WARN ELBOW-UP        elbow above the shoulder with the hand below the elbow
+//   WARN ROW             three or more people standing in an evenly spaced row, all facing the lens
+//   WARN TWIN-POSE       two people holding the same arm pose
+// A finding must last a minimum time (per detector) before it is reported, and gives its peak frame.
+import fs from 'fs';
+import path from 'path';
+import {spawnSync} from 'child_process';
+
+const args = process.argv.slice(2);
+const file = args[0];
+if (!file) { console.log('usage: node tools/qa_rig.mjs <probe.json> [--evidence N] [--json out.json]'); process.exit(2); }
+const val = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
+const D = JSON.parse(fs.readFileSync(file, 'utf8'));
+const fps = D.fps, every = D.every, [VW, VH] = D.viewport ?? [D.width, D.height];
+const MINPX = Number(val('--min-px', '14'));
+const FEATPX = Number(val('--featured-px', '100'));   // a face on a figure at least this wide across the shoulders is one the viewer reads
+const SMALLPX = Number(val('--small-px', '40'));   // a figure narrower than this across the shoulders is a background extra: FAIL becomes WARN
+const evidenceN = Number(val('--evidence', '0'));
+
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const len = (v) => Math.hypot(v[0], v[1]);
+const deg = (r) => (r * 180) / Math.PI;
+const angBetween = (u, v) => deg(Math.acos(Math.max(-1, Math.min(1, (u[0] * v[0] + u[1] * v[1]) / ((len(u) || 1) * (len(v) || 1))))));
+const segX = (p1, p2, p3, p4) => {
+  const d = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+  const d1 = d(p3, p4, p1), d2 = d(p3, p4, p2), d3 = d(p1, p2, p3), d4 = d(p1, p2, p4);
+  return d1 * d2 < 0 && d3 * d4 < 0;
+};
+const tc = (f) => { const s = f / fps; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`; };
+const SYMMETRIC = new Set(['orans', 'armsUp', 'outstretch', 'cross', 'welcome', 'shrug', 'praying', 'headInHands', 'handsToCheeks', 'recoil', 'carry', 'tambourine']);
+const FACE_OK = new Set(['headInHands', 'handsToCheeks', 'grief', 'thinkChin']);
+
+/* ---------- 1. per frame: figures ---------- */
+const hits = [];   // {det, lvl, key, f, val, msg, box}
+const framesSorted = Object.keys(D.frames).map(Number).sort((a, b) => a - b);
+const where = (x) => (x < VW * 0.36 ? 'left' : x > VW * 0.64 ? 'right' : 'centre');
+let figureCount = 0;
+for (const f of framesSorted) {
+  const reps = D.frames[f];
+  const rigs = reps.filter((r) => r.part === 'rig'), heads = Object.fromEntries(reps.filter((r) => r.part === 'head').map((r) => [r.rid, r]));
+  // a figure drawn in two layers (body, then furniture, then arms) is two <Person>s: same seed, same place
+  const alias = {};
+  const bodies = rigs.filter((r) => r.info.layer !== 'arms');
+  for (const a of rigs.filter((r) => r.info.layer === 'arms')) {
+    const b = bodies.find((q) => q.info.seed === a.info.seed && Math.abs(q.info.x - a.info.x) < 2 && Math.abs(q.info.y - a.info.y) < 2 && q.info.layer === 'body');
+    if (b) alias[a.rid] = b.rid; else bodies.push(a);
+  }
+  const figs = [];
+  for (const r of bodies) {
+    if ((r.op ?? 1) < 0.3) continue;
+    const L = r.local, S = r.scr, I = r.info;
+    if (!S.SL || !S.SR) continue;
+    const shPx = len(sub(S.SL, S.SR));
+    const cx = (S.SL[0] + S.SR[0]) / 2, cy = (S.SL[1] + S.SR[1]) / 2;
+    if (cx < -VW * 0.1 || cx > VW * 1.1 || cy < -VH * 0.1 || cy > VH * 1.2) continue;   // off screen
+    const head = heads[r.rid];
+    const fig = {rid: r.rid, r, L, S, I, shPx, cx, cy, head, tiny: shPx < MINPX};
+    figs.push(fig);
+    figureCount++;
+    const who = `${where(cx)} figure (robe ${I.robe ?? '?'}${I.beard && I.beard !== 'none' ? ', bearded' : ''}${I.back ? ', back view' : ''})`;
+    const box = [Math.round(Math.min(S.SL[0], S.SR[0], S.HL?.[0] ?? cx, S.HR?.[0] ?? cx) - shPx * 0.3), Math.round((head?.scr.t?.[1] ?? cy - shPx * 1.4)),
+      Math.round(Math.max(S.SL[0], S.SR[0], S.HL?.[0] ?? cx, S.HR?.[0] ?? cx) + shPx * 0.3), Math.round(Math.max(S.HL?.[1] ?? cy, S.HR?.[1] ?? cy, cy + shPx * 1.2))];
+    const add = (det, lvl, side, v, msg) => hits.push({det, lvl: lvl === 'FAIL' && shPx < SMALLPX ? 'WARN' : lvl, key: `${det}|${r.rid}|${side}`, f, val: v, who, what: msg, tmpl: msg.replace(/-?\d+(\.\d+)?/g, '#'), px: shPx, box});
+    if (fig.tiny || I.hang > 0) { /* too small to read, or crucified (its own rules) */ }
+    else if (!I.back) {
+      const b = I.build ?? 1, edge = (I.round ? 100 : 90) * b;
+      const arms = {};
+      for (const [sd, s] of [['L', -1], ['R', 1]]) {
+        const Sp = L['S' + sd], E = L['E' + sd], H = L['H' + sd], T = L['T' + sd];
+        if (!Sp || !E || !H) continue;
+        const up = sub(E, Sp), fo = sub(H, E);
+        const elev = deg(Math.acos(Math.max(-1, Math.min(1, up[1] / (len(up) || 1)))));
+        const bend = angBetween(up, fo);
+        const held = sd === 'L' ? I.holdL : I.holdR, behind = sd === 'L' ? I.behindL : I.behindR;
+        arms[sd] = {Sp, E, H, elev, bend, held, s};
+        const name = sd === 'L' ? 'screen-left arm' : 'screen-right arm';
+        if (behind || I.layer === 'body') continue;
+        const inT = edge - s * E[0];
+        if (inT > 16 && E[1] > Sp[1] + 30 && !I.elb) add('ELBOW-IN-TORSO', 'FAIL', sd, inT, `${name}: elbow ${inT.toFixed(0)} units inside the body line (pose ${I.pose}${I.hands ? ', explicit hands' : ''})`);
+        if (elev > 62 && elev < 120 && H[1] > E[1] + 25 && bend > 50 && !I.elb) add('CHICKEN-WING', 'FAIL', sd, elev, `${name}: upper arm lifted ${elev.toFixed(0)}° with the forearm hanging down`);
+        if (E[1] < Sp[1] - 12 && H[1] > E[1] + 10 && !I.elb) add('ELBOW-UP', 'WARN', sd, Sp[1] - E[1], `${name}: elbow above the shoulder, hand below the elbow`);
+        if (T && len(sub(T, H)) > 14 && !I.elb) add('OVER-REACH', 'WARN', sd, len(sub(T, H)), `${name}: the hand stops ${len(sub(T, H)).toFixed(0)} units short of where the scene put it (out of reach, the rig clamped it)`);
+        if (!held && !I.elb && bend > 58 && H[1] > -335 && H[1] < -215 && s * H[0] > 40 * b && s * H[0] < 150 * b) {
+          const other = sd === 'L' ? 'R' : 'L';
+          const oH = L['H' + other], oHeld = other === 'L' ? I.holdL : I.holdR;
+          const acting = oHeld || (oH && oH[1] < -300);
+          add('FREE-ARM', 'WARN', sd, bend, `${name}: empty hand at belt height with the elbow bent ${bend.toFixed(0)}°${acting ? ' while the other arm acts' : ''} — reads as a hand on the hip`);
+        }
+      }
+      if (arms.L && arms.R && I.layer !== 'body') {
+        const A = arms.L, B = arms.R;
+        if (segX(A.E, A.H, B.E, B.H) || A.H[0] > B.H[0] + 12) add('FOREARM-CROSS', 'FAIL', '', 1, `the forearms cross (pose ${I.pose})`);
+        const raised = A.H[1] < -250 && B.H[1] < -250, apart = Math.abs(A.H[0] - B.H[0]) > 70;
+        if (raised && apart && !SYMMETRIC.has(I.pose) && Math.abs(A.H[0] + B.H[0]) < 8 && Math.abs(A.H[1] - B.H[1]) < 8 && Math.abs(A.E[0] + B.E[0]) < 8)
+          add('TWIN-ARMS', 'WARN', '', 1, `both arms raised as a mirror image (pose ${I.pose})`);
+      }
+    }
+    // what is painted over the face
+    const c = head?.cover;
+    if (c && c.n >= 8 && !fig.tiny) {
+      const by = (c.by ?? []).map((s) => s.replace(/rig (\w+) /, (m, id) => (alias[id] === r.rid ? 'own ' : m)));
+      const ownAlias = (c.by ?? []).filter((s) => { const m = /rig (\w+) /.exec(s); return m && alias[m[1]] === r.rid; }).reduce((a, s) => a + Number(/x(\d+)$/.exec(s)?.[1] ?? 0), 0);
+      const foreign = (c.ownProp + c.other + c.scenery - ownAlias) / c.n, own = (c.ownArm + ownAlias) / c.n, text = c.text / c.n;
+      const hbox = [Math.round(head.scr.c[0] - shPx * 0.9), Math.round(head.scr.t[1] - 8), Math.round(head.scr.c[0] + shPx * 0.9), Math.round(head.scr.b[1] + 8)];
+      const addH = (det, lvl, v, msg) => hits.push({det, lvl: lvl === 'FAIL' && shPx < SMALLPX ? 'WARN' : lvl, key: `${det}|${r.rid}|`, f, val: v, who, what: msg, tmpl: det, px: shPx, box: hbox});
+      // WHO covers it decides how bad it is: a prop (the figure's own, or someone else's) or a scene piece across a face is a
+      // mistake; another PERSON standing in front is staging (ranks of a crowd are skipped, a featured face is reported)
+      const cnt = (re) => (c.by ?? []).filter((s) => re.test(s) && !(alias[/rig (\w+) /.exec(s)?.[1]] === r.rid)).reduce((a, s) => a + Number(/x(\d+)$/.exec(s)?.[1] ?? 0), 0);
+      const otherProp = cnt(/^rig \w+ hold/) / c.n, otherBody = Math.max(0, c.other / c.n - otherProp - ownAlias / c.n);
+      const prop = c.ownProp / c.n + otherProp, scen = c.scenery / c.n;
+      const names = by.filter((s) => !s.startsWith('text') && !/^own arm/.test(s)).join(', ') || 'something';
+      const pc = (v) => (v * 100).toFixed(0);
+      const featured = shPx >= FEATPX;
+      if (prop >= 0.09 && prop >= otherBody && prop >= scen) hits.push({det: 'FACE-CROSS', lvl: featured ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|prop`, f, val: prop, who, what: `a held prop crosses the face (${pc(prop)} % covered by ${names})`, tmpl: 'FACE-CROSS prop', px: shPx, box: hbox});
+      else if (scen >= 0.14 && scen >= otherBody) hits.push({det: 'FACE-CROSS', lvl: featured && scen >= 0.25 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|scen`, f, val: scen, who, what: `${pc(scen)} % of the face is covered by a scene piece or loose prop (${names})`, tmpl: 'FACE-CROSS scenery', px: shPx, box: hbox});
+      else if (otherBody >= 0.25 && otherBody < 0.9 && featured) hits.push({det: 'FACE-CROSS', lvl: otherBody >= 0.5 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|person`, f, val: otherBody, who, what: `another person stands in front of ${pc(otherBody)} % of this face (${names})`, tmpl: 'FACE-CROSS person', px: shPx, box: hbox});
+      if (text >= 0.1) addH('TEXT-ON-FACE', 'WARN', text, `${(text * 100).toFixed(0)} % of the face is under ${by.filter((s) => s.startsWith('text')).join(', ')}`);
+      if (own >= 0.2 && !FACE_OK.has(I.pose) && !I.elb) addH('OWN-ARM-ON-FACE', 'WARN', own, `${(own * 100).toFixed(0)} % of the face is covered by the figure's own arm or hand (pose ${I.pose}${I.hands ? ', explicit hands' : ''})`);
+    }
+  }
+  // people in a row, all facing the lens
+  const big = figs.filter((g) => g.shPx >= MINPX && !g.I.back && Math.abs(g.I.turn ?? 0) < 0.2 && g.S.foot).sort((a, b) => a.S.foot[0] - b.S.foot[0]);
+  for (let i = 0; i + 2 < big.length; i++) {
+    const grp = [big[i]];
+    for (let j = i + 1; j < big.length; j++) if (Math.abs(big[j].S.foot[1] - big[i].S.foot[1]) < VH * 0.025 && Math.abs(big[j].shPx / big[i].shPx - 1) < 0.12) grp.push(big[j]);
+    if (grp.length < 3) continue;
+    const gaps = grp.slice(1).map((g, k) => g.S.foot[0] - grp[k].S.foot[0]);
+    const mean = gaps.reduce((a, b) => a + b, 0) / gaps.length, sd = Math.sqrt(gaps.reduce((a, b) => a + (b - mean) ** 2, 0) / gaps.length);
+    if (mean > 0 && sd / mean < 0.35 && mean < grp[0].shPx * 4.5) {
+      const xs = grp.map((g) => g.cx), ys = grp.map((g) => g.cy);
+      hits.push({det: 'ROW', lvl: 'WARN', key: `ROW|${grp.map((g) => g.rid).join('+')}|`, f, val: grp.length, who: 'group', what: `${grp.length} people stand in an evenly spaced row, all facing the lens`, tmpl: 'ROW', px: grp[0].shPx,
+        box: [Math.round(Math.min(...xs) - grp[0].shPx), Math.round(Math.min(...ys) - grp[0].shPx * 1.5), Math.round(Math.max(...xs) + grp[0].shPx), Math.round(Math.max(...ys) + grp[0].shPx * 2)]});
+      break;
+    }
+  }
+  // people holding the same arm pose (not the rest pose): one finding per pose, however many people share it
+  const posed = figs.filter((g) => !g.tiny && !g.I.back && g.L.HL && g.L.HR && (g.L.HL[1] < -260 || g.L.HR[1] < -260));
+  const clusters = {};
+  for (const g of posed) {
+    const q = (v) => Math.round(v / 12);
+    const m = g.I.flip ? -1 : 1;   // a mirrored twin is still a twin
+    const sig = m > 0 ? `${q(g.L.HL[0])},${q(g.L.HL[1])},${q(g.L.HR[0])},${q(g.L.HR[1])}` : `${q(-g.L.HR[0])},${q(g.L.HR[1])},${q(-g.L.HL[0])},${q(g.L.HL[1])}`;
+    (clusters[sig] ??= []).push(g);
+  }
+  for (const [sig, grp] of Object.entries(clusters)) {
+    if (grp.length < 2) continue;
+    const xs = grp.map((g) => g.cx), ys = grp.map((g) => g.cy), w = Math.max(...grp.map((g) => g.shPx));
+    hits.push({det: 'TWIN-POSE', lvl: 'WARN', key: `TWIN-POSE|${sig}|`, f, val: grp.length, who: 'group', px: w, tmpl: 'TWIN-POSE',
+      what: `${grp.length} of ${figs.filter((g) => !g.tiny).length} people hold the same arm pose (${grp[0].I.pose}${grp[0].I.hands ? ', explicit hands' : ''})`,
+      box: [Math.round(Math.min(...xs) - w), Math.round(Math.min(...ys) - w * 1.5), Math.round(Math.max(...xs) + w), Math.round(Math.max(...ys) + w * 2)]});
+  }
+}
+
+/* ---------- 2. join frames into findings that last ---------- */
+const MIN_S = {'ELBOW-IN-TORSO': 0.3, 'CHICKEN-WING': 0.3, 'FOREARM-CROSS': 0.2, 'FACE-CROSS': 0.15, 'TEXT-ON-FACE': 0.3, 'OWN-ARM-ON-FACE': 0.3,
+  'FREE-ARM': 0.5, 'TWIN-ARMS': 0.8, 'OVER-REACH': 0.3, 'ELBOW-UP': 0.3, ROW: 1.0, 'TWIN-POSE': 1.0};
+const byKey = {};
+for (const h of hits) (byKey[h.key] ??= []).push(h);
+const findings = [];
+for (const list of Object.values(byKey)) {
+  list.sort((a, b) => a.f - b.f);
+  let run = [list[0]];
+  const flush = () => {
+    const dur = (run[run.length - 1].f - run[0].f + every) / fps;
+    if (dur >= MIN_S[run[0].det] - 1e-6) {
+      const peak = run.reduce((a, b) => (b.val > a.val ? b : a));
+      const lvl = run.some((h) => h.lvl === 'FAIL') ? 'FAIL' : 'WARN';
+      findings.push({det: run[0].det, lvl, from: run[0].f, to: run[run.length - 1].f, dur, peak: peak.f, who: peak.who, what: peak.what, tmpl: peak.tmpl, px: Math.max(...run.map((h) => h.px)), box: peak.box, n: 1});
+    }
+  };
+  for (let i = 1; i < list.length; i++) {
+    if (list[i].f - list[i - 1].f <= every * 2) run.push(list[i]); else { flush(); run = [list[i]]; }
+  }
+  flush();
+}
+// the same mistake on many figures at the same time (a crowd of soldiers in one pose) is ONE finding: keep the biggest figure
+const merged = [];
+for (const x of findings.sort((a, b) => b.px - a.px)) {
+  const m = merged.find((y) => y.det === x.det && y.lvl === x.lvl && y.tmpl === x.tmpl && x.who !== 'group' && x.from <= y.to + every && x.to >= y.from - every);
+  if (m) { m.n++; m.from = Math.min(m.from, x.from); m.to = Math.max(m.to, x.to); m.dur = (m.to - m.from + every) / fps; } else merged.push({...x});
+}
+// the same mistake on the same character in several shots is ONE finding with a list of times
+const idOf = (who) => who.replace(/^(left|centre|right) figure/, 'figure');
+const perWho = [];
+for (const x of merged.sort((a, b) => a.from - b.from)) {
+  // (a named pose that is wrong is wrong on everyone who uses it: one finding for the whole cast)
+  const poseWide = !x.tmpl.includes('explicit hands') && /^(ELBOW-IN-TORSO|CHICKEN-WING|FOREARM-CROSS|ELBOW-UP|TWIN-POSE)$/.test(x.det);
+  const m = perWho.find((y) => y.det === x.det && y.tmpl === x.tmpl && (poseWide || (y.lvl === x.lvl && idOf(y.who) === idOf(x.who))));
+  if (m) {
+    if (!m.times.some(([a, b]) => a === x.from && b === x.to)) { m.times.push([x.from, x.to]); m.dur += x.dur; }
+    m.n = poseWide ? m.n + x.n : Math.max(m.n, x.n);
+    if (x.lvl === 'FAIL') m.lvl = 'FAIL';
+    if (x.px > m.px) { m.px = x.px; m.peak = x.peak; m.box = x.box; m.what = x.what; m.who = x.who; }
+  }
+  else perWho.push({...x, times: [[x.from, x.to]]});
+}
+findings.length = 0;
+findings.push(...perWho);
+findings.forEach((x) => { x.msg = `${x.who === 'group' ? '' : x.who + ' — '}${x.what}${x.n > 1 ? ` (${x.n} figure-shots like this)` : ''}`; });
+findings.sort((a, b) => (a.lvl !== b.lvl ? (a.lvl === 'FAIL' ? -1 : 1) : a.from - b.from));
+
+/* ---------- 3. report ---------- */
+const nFail = findings.filter((x) => x.lvl === 'FAIL').length, nWarn = findings.length - nFail;
+console.log(`RIG AUDIT ${D.comp}: ${framesSorted.length} frames with people (every ${every}), ${figureCount} figure-frames`);
+const counts = {};
+findings.forEach((x) => { counts[`${x.lvl} ${x.det}`] = (counts[`${x.lvl} ${x.det}`] ?? 0) + 1; });
+Object.entries(counts).sort().forEach(([k, v]) => console.log(`  ${String(v).padStart(3)}  ${k}`));
+console.log('');
+for (const x of findings) {
+  if (x.lvl === 'WARN' && args.includes('--quiet-warn')) continue;
+  const when = x.times.slice(0, 3).map(([a, b]) => `${tc(a)}-${tc(b + every)}`).join(', ') + (x.times.length > 3 ? `, +${x.times.length - 3} more` : '');
+  console.log(`${x.lvl} ${x.det.padEnd(16)} ${when} (${x.dur.toFixed(1)} s in all, look at frame ${x.peak}, ${Math.round(x.px)} px wide)\n       ${x.msg}`);
+}
+console.log(`\nRESULT: ${nFail ? 'FAIL' : nWarn ? 'PASS with warnings' : 'PASS'} — ${nFail} FAIL, ${nWarn} WARN`);
+const jsonOut = val('--json', file.replace(/_probe\.json$/, '_rig.json'));
+fs.writeFileSync(jsonOut, JSON.stringify({comp: D.comp, findings}, null, 1));
+
+/* ---------- 4. evidence pictures: the peak frame with the place boxed ---------- */
+if (evidenceN > 0 && findings.length) {
+  const pick = findings.slice(0, evidenceN);
+  const dir = path.join(path.dirname(file), `${D.comp}_rig`);
+  fs.mkdirSync(dir, {recursive: true});
+  const frames = [...new Set(pick.map((x) => x.peak))];
+  const sc = 0.5;
+  const r = spawnSync('node', ['tools/stills_multi.mjs', dir, String(sc), `${D.comp}:${frames.join(',')}`], {encoding: 'utf8', env: process.env});
+  if (r.status !== 0) console.log('evidence stills failed: ' + (r.stderr ?? '').split('\n')[0]);
+  pick.forEach((x, i) => {
+    const src = path.join(dir, `${D.comp}-${String(x.peak).padStart(4, '0')}.png`);
+    if (!fs.existsSync(src)) return;
+    const kx = (D.width / VW) * sc, ky = (D.height / VH) * sc;
+    const [x0, y0, x1, y1] = x.box;
+    const bx = Math.max(0, Math.round(x0 * kx)), by = Math.max(0, Math.round(y0 * ky));
+    const bw = Math.max(8, Math.round((x1 - x0) * kx)), bh = Math.max(8, Math.round((y1 - y0) * ky));
+    const out = path.join(dir, `${String(i + 1).padStart(2, '0')}_${x.lvl}_${x.det}_f${x.peak}.jpg`);
+    spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-vf', `drawbox=x=${bx}:y=${by}:w=${bw}:h=${bh}:color=${x.lvl === 'FAIL' ? 'red' : 'yellow'}@0.95:t=5`, '-q:v', '3', out]);
+  });
+  frames.forEach((f) => fs.rmSync(path.join(dir, `${D.comp}-${String(f).padStart(4, '0')}.png`), {force: true}));
+  console.log(`evidence pictures: ${dir}`);
+}
+process.exit(nFail ? 1 : 0);

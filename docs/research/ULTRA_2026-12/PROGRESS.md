@@ -14,7 +14,7 @@ Status: todo · doing · done · blocked (say why). One line of what was learned
 | T06 | A body that bends like a body | todo | | | |
 | T07 | Proportions and an adult face option | todo | | | |
 | T08 | A full cast for any story | todo | | | |
-| T09 | Arms that cannot go wrong + clip detector | todo | | | |
+| T09 | Arms that cannot go wrong + clip detector | PART done (detector) | 2026-12-18 | (rig audit commit) | `05_RIG_AUDIT.md`. Rig probe + `tools/probe_scene.mjs` + `tools/qa_rig.mjs` (12 detectors, evidence pictures, `qa_all.py --comp`). On the first Goliath v3 it catches the spear across the face, the crooked free arm and words over a face; NOT the hand in front of the shield. v3.3 is not quiet: 10 real FAILs (list in the report). STILL TO DO: the arm solver (item 1), the picture fallback for 3D sets (item 3). |
 | T10 | Hands, round two | todo | | | |
 | T11 | Faces, round two | todo | | | |
 | T12 | Clothing, hair and beards that behave | todo | | | |
@@ -37,7 +37,7 @@ Status: todo · doing · done · blocked (say why). One line of what was learned
 | T29 | The analytics loop | todo | | | |
 | T30 | Sound, round two | todo | | | |
 | T31 | The narrator's performance | todo | | | |
-| T32 | The QA super-suite | todo | | | |
+| T32 | The QA super-suite | PART done (golden frames) | 2026-12-18 | (rig audit commit) | `tools/qa_golden.mjs` + `qa/golden/manifest.json`: 58 stills from 15 finished videos + 12 rig sheets; PASS 58/58 after the Person.tsx probe edit. STILL TO DO: self-tests per check, one-pass wiring. |
 | T33 | Skills, rules and prompts in order | todo | | | |
 | T34 | The proof | todo | | | |
 | T35 | The channel as a whole | todo | | | |
@@ -46,11 +46,14 @@ Status: todo · doing · done · blocked (say why). One line of what was learned
 - Should the three finished videos with the missing round shoulders (Christmas, Santa, Goliath) be fixed if they are ever re-rendered? Default: leave them as published.
 - Stepped bodies (hold each body drawing 2 frames, benchmark C2) is a LOOK change: needs a 5-second A/B sample before any use (planned inside T14).
 - Three reference videos the owner admires, to measure the scorecard rows that have no published number.
+- Goliath v3.3 still has arm and staging problems the new rig audit found (`05_RIG_AUDIT.md` §3c; picture `out/ultra/t09/rig_audit_evidence.jpg`): Goliath's spear arm grows from his chest in the hook shot, every soldier's staff arm folds into the body, a spear crosses a face at 0:15, David's head hides Goliath at 0:26. Fix and re-render v3.4, or leave it as published? Default: leave; new videos get the fixes.
 
 ## Notes for the next chat
-- Order from here (prompt Part 8): the rig probe + T09 clip detector + T32 golden frames → T06 → T05 → T11 → T10 → T12 → T07 → T08 → movement → world/camera → story/sound → T33, T34, T35.
+- Order from here (prompt Part 8): (rig probe + T09 detector + T32 golden frames: DONE) → T09 arm solver → T06 → T05 → T11 → T10 → T12 → T07 → T08 → movement → world/camera → story/sound → T33, T34, T35.
 - The stills tool passes props as `'Comp:30:{"page":1}'`; rigs must be drawn INSIDE an `<svg>` (CharacterRig returns a `<g>`).
-- Golden-frame seeds for T32 are in `out/ultra/t04/` (GoliathVideoV3 400 + 1150, SantaVideo 300).
+- After ANY edit to Person.tsx / CharacterRig / engine files used by finished videos: `GL=angle node tools/qa_golden.mjs` must print PASS (≈ 5 min). After changing a QA sheet on purpose: `--make --only <Comp>`.
+- Rig audit of any comp: `GL=angle node tools/probe_scene.mjs <Comp> --every 3` (4–7 min for a Short) then `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8`. To test an OLD version of a video: extract its scene files with `git show <commit>:<path>` into a temp folder with its own entry file, pass `--entry`, delete the folder after.
+- T06 research is already written: `06_BODY_BEND_RESEARCH.md` (numbers, a build spec for 13 poses, drapery recipes). Flags from it: `weightShift()` defaults (3° / −1.8°) are probably too small to see; `KNEEL_DROP 104` is an upright kneel; the big head is the tallest part when lying down.
 - Render stills for many comps at once: `GL=angle node tools/stills_multi.mjs out/ultra/<task> 0.6 Comp:10,80 Other:0`.
 - Grep over the whole repo is slow on this PC (OneDrive). Search inside `src/<folder>` or use a node script.
 - Git on this PC has no user name set: commit with `git -c user.name="PC render session" -c user.email="$(git log -1 --pretty=%ae)" commit …`.

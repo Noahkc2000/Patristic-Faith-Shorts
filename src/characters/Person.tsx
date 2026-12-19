@@ -3,6 +3,7 @@ import {RealShortFront, RealBobFront, RealBobBehind, RealNazareneFront, RealNazE
 import {C} from '../theme';
 import {plantedStride} from '../engine/PhysicsEngine';
 import {drawTrueHand, poseAt, trueKind, HandOpts, TrueHandKind} from './HandModel';
+import {probeOn, probeTag, RigProbeMarks} from '../engine/qa/RigProbe';
 
 /*
   ONE base body for every character, so everyone belongs in the same world.
@@ -683,6 +684,9 @@ export const Person: React.FC<PersonProps> = ({
   const headT = `translate(0 -420) scale(${headScale}) translate(0 420)`;
   const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
   const uid = useId().replace(/:/g, '');
+  // RIG PROBE (QA only, src/engine/qa/RigProbe.tsx): off in every normal render -> `pt()` is undefined and nothing is added
+  const probe = probeOn();
+  const pt = (part: string) => probeTag(probe, uid, part);
   const ex = trackAt(expressions ?? [[-1e9, expression]], t, 0.9);
   const exKeys: [number, Expression][] = expressions ?? [[-1e9, expression]];
   const F0 = faceParams ?? (life?.poseBlend === 'inertial' && exKeys.length > 1
@@ -2189,7 +2193,7 @@ export const Person: React.FC<PersonProps> = ({
       ? [-1, 1].map((sd) => `M ${sd * (sW - 32)} -400 L ${sd * sW} -404 Q ${sd * (sW + 8)} -350 ${sd * (sW - 2)} -300 Q ${sd * (sW - 24)} -292 ${sd * (sW - 44)} -300 Q ${sd * (sW - 40)} -350 ${sd * (sW - 32)} -400 Z`)
       : [];
     return (
-      <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+      <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
         {ends.map((d, i) => (
           <g key={i}>
             <path d={d} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
@@ -2239,7 +2243,7 @@ export const Person: React.FC<PersonProps> = ({
       + `L ${sW + 6} ${hem} Q 0 ${hem + 34} ${-sW - 6} ${hem} L ${-sW} -404 C ${-sW - 4} -446, ${-HR - 9} ${HY + 66}, ${-HR - 9} ${HY + 8} `
       + `C ${-HR - 9} ${HY - 72}, -82 ${top}, 0 ${top} Z`;
     return (
-      <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+      <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
         <clipPath id={`${uid}drape`}><path d={d} /></clipPath>
         <path d={d} fill={col} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
         <g clipPath={`url(#${uid}drape)`}>
@@ -2359,7 +2363,7 @@ export const Person: React.FC<PersonProps> = ({
       // armsBehind: the UPPER arm stays in front at the side of the body (that is what you see from the front); the forearm
       // and hand were drawn behind the body, so the elbow reads as bending back round the hip
       return (
-        <g key={`u${side}`}>
+        <g key={`u${side}`} {...pt(side < 0 ? 'armL' : 'armR')}>
           <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
           <circle cx={ex} cy={ey} r={we + OUT} fill={INK} />
           {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1 + OUT} fill={INK} />}
@@ -2374,7 +2378,7 @@ export const Person: React.FC<PersonProps> = ({
       );
     }
     return (
-      <g key={side}>
+      <g key={side} {...pt(side < 0 ? 'armL' : 'armR')}>
         {/* the hand sits behind the sleeve cuff */}
         {hand.back}
         <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
@@ -2394,9 +2398,9 @@ export const Person: React.FC<PersonProps> = ({
         {/* TRUE hands on bare arms: a skin bridge over the forearm's end line so the wrist flows into the hand */}
         {styleCtx.handModel === 'true' && sleeve === 'bare' && <path d={seg([W[0] - ux * 7, W[1] - uy * 7], [W[0] + ux * 3, W[1] + uy * 3], ww - 1.5, ww - 2.5)} fill={col} />}
         {/* a held prop is parented to the hand: drawn over the palm, under the wrapping fingers */}
-        {held !== undefined && !(side < 0 ? holdOver?.l : holdOver?.r) && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
+        {held !== undefined && !(side < 0 ? holdOver?.l : holdOver?.r) && <g transform={`translate(${hx} ${hy})`} {...pt(side < 0 ? 'holdL' : 'holdR')}>{held}</g>}
         {hand.front}
-        {held !== undefined && (side < 0 ? holdOver?.l : holdOver?.r) && <g transform={`translate(${hx} ${hy})`}>{held}</g>}
+        {held !== undefined && (side < 0 ? holdOver?.l : holdOver?.r) && <g transform={`translate(${hx} ${hy})`} {...pt(side < 0 ? 'holdL' : 'holdR')}>{held}</g>}
       </g>
     );
   };
@@ -2460,7 +2464,7 @@ export const Person: React.FC<PersonProps> = ({
   if (layer === 'arms') {
     return (
       <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
-        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{nazLocks()}</g>
+        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{nazLocks()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
       </g>
     );
   }
@@ -2470,7 +2474,7 @@ export const Person: React.FC<PersonProps> = ({
       opacity={opacity}
     >
       {!hideBelow && life?.groundShadow !== false && !(hang > 0) && <ellipse cx={0} cy={2} rx={135 * build} ry={20} fill="#1B1208" opacity={0.18} />}
-      <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`}>
+      <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>
         <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={172} fill={C.gold} stroke={INK} strokeWidth={6} opacity={0.95} />}
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
@@ -2489,7 +2493,7 @@ export const Person: React.FC<PersonProps> = ({
             <path d={`M -78 -432 Q 0 ${-392} 78 -432`} fill={look.bishop ? "#FBF8F0" : look.robe} stroke={INK} strokeWidth={7} />
           </g>
         )}
-        <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+        <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
           {!back && !tq && look.hairStyle === 'short' && (!look.head || look.head === 'none' || look.head === 'band') && [-1, 1].map((sd) => (
             <g key={`fear${sd}`}>
               <ellipse cx={sd * (HR + 2)} cy={HY + 4} rx={16} ry={26} fill={look.skin} stroke={INK} strokeWidth={6} />
@@ -2645,6 +2649,7 @@ export const Person: React.FC<PersonProps> = ({
             </g>
           )}
           {!(back && (look.head === 'headcloth' || look.head === 'mantle')) && headwear()}
+          {probe && <RigProbeMarks rid={uid} part="head" info={{back}} pts={{c: [0, HY], r: [HR, HY], t: [0, HY - HR], b: [0, HY + HR]}} />}
         </g>
         {(() => {
           // AUTO beard layering (owner 2026-12-03): long beards fall in front of resting arms; raised hands in front of the chest stay on top.
@@ -2659,7 +2664,7 @@ export const Person: React.FC<PersonProps> = ({
             <>
               {draw(under)}
               {hasBeard && under.length > 0 && (
-                <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+                <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
                   <clipPath id={`${uid}bchin`}><rect x={-700} y={HY + HR - 12} width={1400} height={1400} /></clipPath>
                   <g clipPath={`url(#${uid}bchin)`}><g transform={look.face?.clean ? `rotate(${beardSway} 0 -452)` : `translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g></g>
                 </g>
@@ -2671,11 +2676,12 @@ export const Person: React.FC<PersonProps> = ({
         })()}
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined && armL.H[1] > -330 ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
+        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!back && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}
         {look.tefillin && !back && (
           // head tefillin: a small black leather box above the hairline, held by a strap round the head
-          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
             <path d={`M ${-HR + 2} ${HY - 52} Q 0 ${HY - 112} ${HR - 2} ${HY - 52}`} fill="none" stroke="#141214" strokeWidth={7} />
             <rect x={-15} y={HY - 120} width={30} height={28} rx={3} fill="#1A1718" stroke={INK} strokeWidth={4} />
             <path d="M -9 -652 L 9 -652" stroke="#4A4448" strokeWidth={3} />
@@ -2683,7 +2689,7 @@ export const Person: React.FC<PersonProps> = ({
         )}
         {(look.helm === 'roman' || look.helm === 'romanCrest') && (
           // 1st-c. Roman iron helmet (Imperial-Gallic type): bowl, brass-trimmed brow ridge, neck-guard flanges, hinged cheek pieces
-          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
             {look.helm === 'romanCrest' && (
               // centurion: a TRANSVERSE crest (side to side) of red horsehair
               <g>
@@ -2721,7 +2727,7 @@ export const Person: React.FC<PersonProps> = ({
           </g>
         )}
         {look.helm === 'nasal' && (
-          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`}>
+          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
             <path d="M -126 -612 Q -120 -740 0 -790 Q 120 -740 126 -612 Q 0 -640 -126 -612 Z" fill="#8E949A" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
             <path d="M 20 -786 Q 112 -730 126 -612 L 92 -620 Q 84 -720 10 -778 Z" fill="#5E646A" opacity={0.6} />
             <path d="M -60 -760 Q -20 -784 10 -786" fill="none" stroke="#D6DCE0" strokeWidth={6} strokeLinecap="round" />

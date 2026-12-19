@@ -8,7 +8,7 @@ import fs from 'fs';
 const [outDir = 'out/stills', scale = '0.5', ...jobs] = process.argv.slice(2);
 fs.mkdirSync(outDir, {recursive: true});
 const chromiumOptions = process.env.GL ? {gl: process.env.GL} : {};
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});
+const serveUrl = await bundle({entryPoint: path.resolve(process.env.STILLS_ENTRY ?? 'src/index.ts'), publicDir: path.resolve('public')});
 try {
   for (const job of jobs) {
     const i = job.indexOf(':');

@@ -18,6 +18,16 @@ per shot and a phone-size copy (270 × 480), go through the groups in order, and
 time · what is wrong · the fix. Which tool guards each line (and which have no guard yet):
 `docs/research/ULTRA_2026-12/03_OWNER_EYE.md`.
 
+## 0b. The rig audit and the golden frames (2026-12-18)
+`references/RIG_AUDIT.md`. Two checks that look at what the rig REALLY drew, not at numbers typed in the scene file:
+- **Rig audit** on every Christian draft: `GL=angle node tools/probe_scene.mjs <Comp> --every 3` then
+  `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8` (or `qa_all.py … --comp <Comp>`). It reports elbows folded
+  into the torso, chicken wings, crossed forearms, props / people / captions painted over a face, an empty hand that reads
+  as a hand on the hip, mirrored arms, out-of-reach hand targets, rows and twin poses, each with a time range and a boxed
+  evidence picture. Look at the picture, then fix every FAIL.
+- **Golden frames** after ANY edit to a shared rig or engine file: `GL=angle node tools/qa_golden.mjs` must print
+  `PASS — N identical, 0 changed`. It re-renders 58 stills from the finished videos and compares them to stored ones.
+
 ## 1. When
 - After the first draft render of any video, before you call it done or deliver it.
 - After every touch-up round: check the changed shots AND their neighbours (continuity).

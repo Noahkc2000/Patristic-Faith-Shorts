@@ -87,7 +87,9 @@ export const LampRig: React.FC<LampRigProps> = ({fl, mann, wind, windAt, hemGain
   const base = {
     roundShoulders: true,
     turnMode: 'threeQuarter' as const,
-    ...(p.hands && !p.elbows ? {elbowsAtSides: true} : {}),
+    // also when a mannerism places the hands (hand to chin, scratch by the ear): the rig audit caught the elbow folding 83 units
+    // into the chest there (2026-12-18)
+    ...((p.hands || mp.hands) && !p.elbows ? {elbowsAtSides: true} : {}),
   };
   const pitch = (p.pitch ?? 0) + (m?.pitch ?? 0), tilt = (p.tilt ?? 0) + (m?.tilt ?? 0);
   if (!f || !fl) return <CharacterRig {...base} {...p} {...mp} pitch={pitch} tilt={tilt} life={life} />;

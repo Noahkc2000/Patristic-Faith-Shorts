@@ -119,6 +119,12 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   code_check warns when a new video folder skips the switch. QA comp `LampstandSwitchTest`. And on EVERY draft, after the
 #   automatic checks pass, run `.claude/skills/frame-critic/references/OWNER_EYE_CHECKLIST.md` (every correction the owner has
 #   ever given, most-repeated first). Baseline, benchmark and task status: docs/research/ULTRA_2026-12/ (PROGRESS.md first).
+#   RIG AUDIT + GOLDEN FRAMES (Ultra T09/T32, 2026-12-18): on every Christian draft run the audit of the SOLVED rig —
+#   `GL=angle node tools/probe_scene.mjs <Comp> --every 3` → `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8` (or
+#   `qa_all.py … --comp <Comp>`): elbows inside the torso, chicken wings, crossed forearms, a prop / person / caption over a
+#   face, hand-on-hip free arms, rows, twin poses, each with a boxed picture; fix every FAIL. After ANY edit to Person.tsx or
+#   another shared rig/engine file: `GL=angle node tools/qa_golden.mjs` must print PASS (58 stills of finished videos).
+#   Guide: frame-critic references/RIG_AUDIT.md. Known bad named poses it found: `staff` and `spear` fold the elbow inward.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
@@ -924,6 +930,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-18] NO MITTEN HANDS (owner: "make sure you are highly precise going forward and dont let hands on characters look like mits"): every new Christian-channel video sets `hands: 'defined'` in its CharacterStyleContext (fingers separated by thin lines, the thumb its own digit, a grip's fingers crossing OVER the shaft and stacked down it, never four bands along it); count the fingers on every hand ≥ 40 px at full size on every draft. Details: animation-physics 07 §1c; QA comp `HandDefinitionTest`.
 * [2026-12-18] MASTERY UPGRADE (owner: "step into the video", hands too big/awkward, "move how people move", faces, sound, camera): every new Christian-channel scene runs the channel-vision IMMERSION PASS and turns on the six opt-in layers (true hands, real arms + mannerisms, AU faces, living world, world sound, camera language card). Hands sized to the forearm (~0.95×, handSize 1.15 at full-body framing), never to the head; the right AMOUNT of background life per place/hour/mood/shot (planDensity can say QUIET); what is seen is heard; every camera move has a reason. Full rule: the ★★ MASTERY block at the top.
 * [2026-12-18] ONE SWITCH (Ultra T04): approved rig upgrades were being forgotten because they are switched on in four places (round shoulders were silently off in Christmas, Santa and Goliath). Every new Christian video uses `LampstandStyle` + `LampRig` + `lampLook` from src/engine/Lampstand.tsx; a newly approved upgrade is added THERE. Finished videos are not changed. Every draft also gets the owner's-eye checklist (frame-critic references/OWNER_EYE_CHECKLIST.md).
+* [2026-12-18] RIG AUDIT (Ultra T09/T32): the old checks read numbers typed in scene files, so mannerisms, named poses and anything painted over a face went unseen (the `staff` pose folded elbows on 133 figure-shots of Goliath v3.3 with no warning). Every Christian draft now gets `probe_scene.mjs` + `qa_rig.mjs`, and every shared rig/engine edit gets `qa_golden.mjs`. Look at each evidence picture before fixing; a WARN can be right for the story.
 * [YYYY-MM-DD] [the rule]
 
 
