@@ -76,6 +76,9 @@ export type BlinkPlan = {
   maxGap?: number;
   /** how long to plan for (seconds, default 180) */
   until?: number;
+  /** Ultra T11 (opt-in): no flutter - after any blink, the next one that is not hand-placed waits at least this long
+   *  (seconds). Conversation.ts uses 0.9: several causes (a pause, a look away, a turn starting) often fall together. */
+  calm?: number;
 };
 
 const modeAt = (modes: [number, BlinkMode][] | undefined, t: number): BlinkMode => {
@@ -162,6 +165,7 @@ export function blinkEvents(plan: BlinkPlan): BlinkEvent[] {
   for (const e of kept) {
     const prev = res[res.length - 1];
     if (prev && e.t - prev.t < 0.3 && !(e.why.includes('double'))) continue;
+    if (prev && plan.calm !== undefined && e.t - prev.t < plan.calm && !e.why.startsWith('manual') && !e.why.includes('double')) continue;
     res.push(e);
   }
   return res;

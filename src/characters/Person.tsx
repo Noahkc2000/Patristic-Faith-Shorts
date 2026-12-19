@@ -46,7 +46,7 @@ export type Pose =
 /** Opt-in CLEAN facial hair (owner 2026-12-11): moustache above the lip, lips + chin window visible, mouth on top. */
 export const withCleanBeard = <L extends {face?: FaceShape}>(l: L): L => ({...l, face: {...(l.face ?? {}), clean: true}});
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
+export type FaceShape = {age?: number /* Ultra T11 opt-in: years - ageing lines come in gradually (forehead ~45, nose fold ~42, under-eye ~50, between the brows ~58) */; teeth?: {shade?: string; gaps?: number[]} /* Ultra T11 opt-in: this person's teeth - shade (default #F4EEE4; an old labourer #E3D5B4) and missing teeth as gaps at -1..1 across the mouth */; eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup' | 'palmUp';
 
 export type Look = {
@@ -190,6 +190,8 @@ export type PersonProps = {
   /** with `yaw`: the angle of the BODY (chest, hips, feet) when it differs from the head, e.g. a look over the shoulder.
    *  Kept within 75° of the head (a neck does not turn further). Default = the same as `yaw`. motion/Turn.ts gives both. */
   bodyYaw?: number;
+  /** opt-in (Ultra T11): per-eye look offset [screen-left eye, screen-right eye] added to lookX. FaceLife gives it. */
+  lookSplit?: [number, number];
   /** opt-in (2026-12-10): HANGING crucifixion body, 0..1. The hands stay fixed on the beam (y −440, the `cross` pose height)
    *  while the body sags under them: arms in a Y, shoulders up, head sunk forward, knees bent; when alive (`hangHeave`) the
    *  body pushes up for a breath every 2.6–3.8 s and sags again. Needs a bare-legged look (kilt + loincloth). */
@@ -211,6 +213,7 @@ export type RigLife = {
   blink?: number;                 // 0..1 eyelid closure that REPLACES the built-in blink (emotion-shaped blinks)
   dart?: [number, number];        // eye micro-dart that REPLACES the built-in saccade (lookX, lookY offsets)
   breathDepth?: number;           // torso breathing multiplier (1 = built-in ±0.8 %; 1.875 = ±1.5 %)
+  breathValue?: number;           // Ultra T11 (opt-in): −1..1 chest position from a breath track (face/Breath.ts) that REPLACES the built-in sine
   breathPeriod?: number;          // seconds per breath (built-in 3.6)
   hemLag?: number;                // extra robe-hem skew in degrees (spring follow-through)
   beardLag?: number;              // extra beard swing in degrees (spring follow-through)
@@ -694,6 +697,7 @@ export const Person: React.FC<PersonProps> = ({
   spine,
   yaw: yawProp,
   bodyYaw: bodyYawProp,
+  lookSplit,
   hang = 0,
   hangStyle = 'thief',
   hangHeave = true,
@@ -754,7 +758,7 @@ export const Person: React.FC<PersonProps> = ({
   pose = ps.p > 0.5 ? ps.cur : ps.prev;
 
   // --- life: breathing, walking bob, blinking ---
-  const breath = Math.sin((t + seed) * 2 * Math.PI / (life?.breathPeriod ?? 3.6));
+  const breath = life?.breathValue !== undefined ? life.breathValue : Math.sin((t + seed) * 2 * Math.PI / (life?.breathPeriod ?? 3.6));
   const walkPh = (t + seed * 0.37) * 2 * Math.PI * 1.6;
   // REAL WALK (owner 2026-12-07): planted stance foot, swing foot in an arc, 2 hip bobs per stride, arms opposite the legs,
   // a constant small lean into the walk — and NO side-to-side rocking. Move the figure at walkSpeed·scale px/s (walkTravel).
@@ -1504,7 +1508,10 @@ export const Person: React.FC<PersonProps> = ({
     return null;
   };
 
+  const lookXAll = lookX;
   const eye = (cx: number, side: number) => {
+    // Ultra T11 (opt-in `lookSplit`): each eye gets its own small look offset (the eyes turn in a little on a near face)
+    const lookX = lookXAll + (lookSplit ? lookSplit[side < 0 ? 0 : 1] : 0);
     if (faceStyle !== 'classic') {
       const fc = look.face ?? {};
       const ex = side * (fc.eyeGap ?? 50);
@@ -1632,6 +1639,7 @@ export const Person: React.FC<PersonProps> = ({
             })()}
             {almond && bs > 0.3 && <path d={`M ${ex - 20} ${cy2 - 10} Q ${ex} ${cy2 - 20} ${ex + 20} ${cy2 - 10}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
             {fc.lines && <path d={`M ${ex + side * 26} ${cy2 - 4} l ${side * 12} -6 M ${ex + side * 27} ${cy2 + 4} l ${side * 13} 4`} stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
+            {!fc.lines && fc.age !== undefined && fc.age > 38 && <path d={`M ${ex + side * 26} ${cy2 - 4} l ${side * 11} -5 M ${ex + side * 27} ${cy2 + 4} l ${side * 12} 4`} stroke={look.skinShade} strokeWidth={3} strokeLinecap="round" opacity={0.6 * Math.min(1, (fc.age - 38) / 24)} />}
           </g>
         );
       }
@@ -1920,7 +1928,8 @@ export const Person: React.FC<PersonProps> = ({
         {fillK > 0.01 && <clipPath id={`${uid}smm`}><path d={d} /></clipPath>}
         <path d={d} fill={clean ? mixHex(INK, '#3B1512', fillK) : '#3B1512'} fillOpacity={clean ? 1 : fillK} stroke={INK} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round" />
         {fillK > 0.01 && (tA > 0.01 || tongue > 0.01) && <g clipPath={`url(#${uid}smm)`}>
-          {tA > 0.01 && <rect x={xL} y={midU - 6} width={w * 2} height={9 + 3 * so} rx={2} fill="#F4EEE4" opacity={tA} />}
+          {tA > 0.01 && <rect x={xL} y={midU - 6} width={w * 2} height={9 + 3 * so} rx={2} fill={look.face?.teeth?.shade ?? '#F4EEE4'} opacity={tA} />}
+          {tA > 0.01 && (look.face?.teeth?.gaps ?? []).map((gp, gi) => <rect key={`tg${gi}`} x={dx + gp * w - 2.6} y={midU - 6} width={5.2} height={10 + 3 * so} fill="#3B1512" opacity={tA} />)}
           {tongue > 0.01 && <ellipse cx={dx} cy={midD - 2} rx={w * 0.55} ry={8} fill="#C2544A" opacity={tongue} />}
         </g>}
         {fillK > 0.01 && (tA > 0.01 || tongue > 0.01) && <path d={d} fill="none" stroke={INK} strokeWidth={sw} strokeLinejoin="round" strokeLinecap="round" />}
@@ -2800,7 +2809,7 @@ export const Person: React.FC<PersonProps> = ({
           ))}
           {yProf && <clipPath id={`${uid}yfc`}><circle cx={0} cy={HY} r={HR - 3} /><path d={yProf.fill} /></clipPath>}
           {!hb && (<>
-          {F.x && (F.x.foreheadH || F.x.foreheadC) ? <g transform={faceTr}>{skinLines(F.x, 'forehead')}</g> : null}
+          {F.x && (F.x.foreheadH || F.x.foreheadC) ? <g clipPath={yProf ? `url(#${uid}yfc)` : undefined}><g transform={faceTr}>{skinLines(F.x, 'forehead')}</g></g> : null}
           {tq && tqA > 0.3 && !physEyes && (look.hairStyle === 'short' || look.hairStyle === 'baldSides') ? (
             // 3/4: the temple hair on the FACE side turns out of view (it would collide with the nose and cheek)
             <>
@@ -2851,6 +2860,21 @@ export const Person: React.FC<PersonProps> = ({
           )}
           </NoseLift></g>
           {look.face?.lines && <path d={`M -44 ${HY - 78} Q 0 ${HY - 88} 44 ${HY - 78} M -32 ${HY - 66} Q 0 ${HY - 74} 32 ${HY - 66}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
+          {look.face?.age !== undefined && (() => {
+            // AGEING LINES BY AGE (Ultra T11, opt-in `face.age` in years): soft skin-shade marks that come in gradually -
+            // forehead lines from ~45, a rest line between the brows from ~58, the fold from the nose wing from ~42, the under-eye
+            // crease from ~50. They sit in the face group, so they turn and tilt with the head. Never dark, never a scar.
+            const a = look.face!.age!, r = (from: number, span: number) => Math.max(0, Math.min(1, (a - from) / span));
+            const fh = look.face?.lines ? 0 : r(45, 25), gl = r(58, 20), nf = r(42, 30), ue = r(50, 25);
+            const sh = look.skinShade, hasM = look.beard !== undefined && look.beard !== 'none';
+            return <g fill="none" stroke={sh} strokeLinecap="round">
+              {fh > 0.02 && <path d={`M -40 ${HY - 78} Q 0 ${HY - 87} 40 ${HY - 78} M -30 ${HY - 66} Q 0 ${HY - 73} 30 ${HY - 66}`} strokeWidth={3.2} opacity={0.6 * fh} />}
+              {a >= 66 && !look.face?.lines && <path d={`M -34 ${HY - 90} Q 0 ${HY - 98} 34 ${HY - 90}`} strokeWidth={3} opacity={0.5 * r(66, 14)} />}
+              {gl > 0.02 && <path d={`M -6 ${HY - 50} q -2 8 0 15`} strokeWidth={3} opacity={0.5 * gl} />}
+              {nf > 0.02 && [-1, 1].filter(eyeVis).map((sd) => <path key={`anf${sd}`} d={`M ${sd * 22} ${HY + 34} Q ${sd * 34} ${HY + 44} ${sd * (hasM ? 36 : 38)} ${HY + (hasM ? 54 : 66)}`} strokeWidth={3} opacity={0.5 * nf} />)}
+              {ue > 0.02 && [-1, 1].filter(eyeVis).map((sd) => { const ex = sd * (look.face?.eyeGap ?? 50); return <path key={`aue${sd}`} d={`M ${ex - 20} ${HY + 27} Q ${ex + sd * 2} ${HY + 36} ${ex + 22} ${HY + 26}`} strokeWidth={3} opacity={0.45 * ue} />; })}
+            </g>;
+          })()}
           {look.face?.hollow && !look.face?.hollowSoft && [-1, 1].map((sd) => <path key={`hc${sd}`} d={`M ${sd * 84} ${HY + 14} Q ${sd * 70} ${HY + 44} ${sd * 80} ${HY + 72}`} fill="none" stroke={look.skinShade} strokeWidth={7} strokeLinecap="round" />)}
           {look.face?.hollow && look.face?.hollowSoft && [-1, 1].map((sd) => <ellipse key={`hs${sd}`} cx={sd * 74} cy={HY + 44} rx={16} ry={30} fill={look.skinShade} opacity={0.38} style={{filter: 'blur(7px)'}} />)}
           {physEyes ? (<>
@@ -2861,7 +2885,8 @@ export const Person: React.FC<PersonProps> = ({
           {brow(1, F.br)}
           </>)}
           {knit > 0.02 && <path d={`M -7 ${HY - 64} Q -9 ${HY - 56} -7 ${HY - 48} M 7 ${HY - 64} Q 9 ${HY - 56} 7 ${HY - 48}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" opacity={knit * 0.55} />}
-          {faceExtras}
+          {/* turned past the far eye: tears, flush and sweat on the hidden side of the face are not drawn (Ultra T11) */}
+          {yf && yf.a > 48 && yf.a < 132 ? <><clipPath id={`${uid}yfx`}><rect x={yf.s < 0 ? -20 : -400} y={HY - 300} width={420} height={600} /></clipPath><g clipPath={`url(#${uid}yfx)`}>{faceExtras}</g></> : faceExtras}
           </g></g>
           </>)}
           {yOn && yf ? (<>

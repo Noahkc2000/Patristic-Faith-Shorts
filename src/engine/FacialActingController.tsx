@@ -339,10 +339,13 @@ export type ActingPersonProps = PersonProps & {
   /** opt-in PERFORMANCE LAYER (2026-12-16, src/engine/FacePerformance.tsx): nuanced FACS expressions, beats, flashes, look-at.
    *  When given it takes over from `acting` (which may then be omitted). Leave it out and nothing changes. */
   performance?: PerformanceInput;
+  /** opt-in (Ultra T11): tears, wet eyes, sweat and flush from the face engines (FaceLife `fx`); the larger of this and the
+   *  emotion's own value is drawn. Holy figures never sweat or flush here. */
+  fxAdd?: Partial<ActingState['fx']>;
 };
 
 /** <Person> driven by the controller. Everything else (look, hold, hands, viseme, layer…) passes straight through. */
-export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing, autoPose = true, aim, facePost, headAdd, performance, ...p}) => {
+export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing, autoPose = true, aim, facePost, headAdd, performance, fxAdd, ...p}) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
   const t = p.t ?? frame / fps;
@@ -366,7 +369,7 @@ export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing,
     <g transform={`translate(${x} ${y + o.bodyDy * (p.scale ?? 1)}) rotate(${o.bodyRot}) scale(${o.bodySx} ${o.bodySy}) translate(${-x} ${-y})`}>
       <Person {...p} t={t}
         faceParams={facePost ? facePost(face0) : face0}
-        faceExtras={<FaceFx fx={A.fx} t={t} skinShade={p.look.skinShade} seed={p.seed ?? 0} />}
+        faceExtras={<FaceFx fx={fxAdd ? {...A.fx, tears: Math.max(A.fx.tears, fxAdd.tears ?? 0), glisten: Math.max(A.fx.glisten, fxAdd.glisten ?? 0), sweat: holy ? 0 : Math.max(A.fx.sweat, fxAdd.sweat ?? 0), flush: holy ? 0 : Math.max(A.fx.flush, fxAdd.flush ?? 0)} : A.fx} t={t} skinShade={p.look.skinShade} seed={p.seed ?? 0} />}
         headOffset={[(o.headOffset[0] + (headAdd?.[0] ?? 0)) * (p.flip ? -1 : 1), o.headOffset[1] + (headAdd?.[1] ?? 0)]}
         lookX={Math.max(-1, Math.min(1, lx))} lookY={Math.max(-1, Math.min(1, o.lookY + (aim?.[1] ?? 0)))}
         pitch={(p.pitch ?? 0) + o.pitch} tilt={(p.tilt ?? 0) + o.tilt * (p.flip ? -1 : 1)}

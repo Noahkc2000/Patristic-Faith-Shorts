@@ -135,6 +135,13 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   180 back, every angle between, no swap frame) + `bodyYaw` on LampRig/Person (src/characters/Turnaround.ts); acted turns
 #   from `turnAt()` (src/engine/motion/Turn.ts: eyes, head, then body). QA comp `TurnaroundTest`. No walking near 90° yet;
 #   limits: docs/research/ULTRA_2026-12/07b_TURNAROUND_BUILD.md §4.
+#   FACES IN A CONVERSATION + STORY BEATS (Ultra T11, 2026-12-19, opt-in): every scene where two people talk or one face
+#   carries a turning point uses `conversation(parties, turns, {until})` (src/engine/face/Conversation.ts → `<LampRig fl={C.id}>`:
+#   speaker looks away at phrase starts, listener watches, nods and blinks in the pauses, mouths move on OWN words only) and
+#   the 14 beats in src/engine/face/FaceBeats.ts (`beats: [['griefHeldBack', T.word + 0.1]]`; a REACTION lands ~0.2 s after
+#   the END of the word that causes it; holy figures pass `holy`). Check: `npx tsx src/engine/face/qa_face.ts` (69 checks).
+#   QA comp `FaceConversationTest`. `face.age` + `face.teeth` wait for the owner's yes. Guide: face-acting
+#   references/STORY_BEATS_AND_CONVERSATION.md; build notes docs/research/ULTRA_2026-12/08_FACES_ROUND2.md.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).

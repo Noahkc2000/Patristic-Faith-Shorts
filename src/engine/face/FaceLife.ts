@@ -27,6 +27,7 @@ import {makeEmotionTrack, EmotionKey} from './EmotionSpace';
 import {makeAUTrack, AUCue, AUPlan} from './AUFace';
 import type {MouthCue} from './faceMath';
 import {clamp} from './faceMath';
+import {headMovesAt, HeadCue} from './HeadMoves';
 
 export type FaceLifePlan = {
   facing?: number;
@@ -41,6 +42,10 @@ export type FaceLifePlan = {
    *  lines, eyebrow flashes + nods on stressed words, and the smooth mouth / lid-follows-eye / lid-wipe drawing. When set,
    *  it supplies the face (`emotion` then only steers head + gaze), and the gaze lid coupling is drawn by the rig instead. */
   au?: AUPlan & {cues: AUCue[]};
+  /** Ultra T11 (opt-in): head actions on the face's clock - nods, a bowed head, a tilt, a look away (HeadMoves.ts) */
+  head?: HeadCue[];
+  /** Ultra T11 (opt-in): the chest rises and falls with THIS breath track (needs `breath`); the rig's own sine is replaced */
+  chest?: boolean;
 };
 
 export type FaceLifeFrame = {
@@ -50,7 +55,11 @@ export type FaceLifeFrame = {
   tilt: number;
   headAdd: [number, number];
   /** only the parts this plan drives (blink when `blink` is planned, dart [0,0] when `gaze` is) */
-  life: {blink?: number; dart?: [number, number]};
+  life: {blink?: number; dart?: [number, number]; breathValue?: number};
+  /** Ultra T11: tears, wet eyes, sweat and flush from the muscle track (with `au`); pass as `fxAdd` */
+  fx?: {tears: number; glisten: number; sweat: number; flush: number};
+  /** Ultra T11: per-eye look offset [screen-left eye, screen-right eye] (the eyes turn in a little on a near face); pass as `lookSplit` */
+  lookSplit?: [number, number];
   facePost: (f: FaceParams) => FaceParams;
   /** discrete lip sync only: pass as `viseme` */
   viseme?: string;
@@ -72,6 +81,7 @@ export function makeFaceLife(plan: FaceLifePlan) {
 
   const at = (t: number): FaceLifeFrame => {
     const g = G?.at(t), b = B?.at(t), br = Br?.at(t), e = E?.at(t);
+    const hm = plan.head ? headMovesAt(plan.head, t, {holy}) : undefined;
     const m = M && !discrete ? M.mouthAt(t) : undefined;
     const talking = !!m && m.jaw + m.press + m.round > 0.03;
     // eyes: GazeEngine in charge; an emotion's own gaze stays as a small bias (25 %), as in FacePerformance look tracks
@@ -84,9 +94,12 @@ export function makeFaceLife(plan: FaceLifePlan) {
       return f;
     };
     return {
-      aim, turn: g?.head.yaw ?? 0, pitch: (g?.head.pitch ?? 0) + (e?.head.pitch ?? 0) + (A ? A.headAt(t).pitch : 0), tilt: (e?.head.tilt ?? 0) * facing,
+      aim, turn: (g?.head.yaw ?? 0) + (hm?.turn ?? 0), pitch: (g?.head.pitch ?? 0) + (e?.head.pitch ?? 0) + (A ? A.headAt(t).pitch : 0) + (hm?.pitch ?? 0),
+      tilt: ((e?.head.tilt ?? 0) + (hm?.tilt ?? 0)) * facing,
       headAdd: [-facing * (e?.head.recoil ?? 0), (e?.head.drop ?? 0) - (br?.head ?? 0)],
-      life: {...(b ? {blink: b.closure} : {}), ...(g ? {dart: [0, 0] as [number, number]} : {})},
+      life: {...(b ? {blink: b.closure} : {}), ...(g ? {dart: [0, 0] as [number, number]} : {}), ...(br && plan.chest ? {breathValue: clamp((2 * br.fill - 1) * 1.5, -1.3, 1.9)} : {})},
+      ...(A ? {fx: A.fxAt(t)} : {}),
+      ...(g && g.vergence > 0 ? {lookSplit: [g.vergence, -g.vergence] as [number, number]} : {}),
       facePost, viseme: M && discrete ? M.visemeAt(t) : undefined,
       bodyRise: (br?.chest ?? 0) * 0.3,
       debug: {gaze: g, blink: b, breath: br, mouth: m, emotion: e?.active},

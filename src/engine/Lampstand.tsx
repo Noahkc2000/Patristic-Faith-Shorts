@@ -20,7 +20,8 @@
 import React from 'react';
 import {CharacterRig} from './CharacterRig';
 import {CharacterStyleContext, withCleanBeard, type Look} from '../characters/Person';
-import {makeFaceLife} from './face/FaceLife';
+import {makeFaceLife, type FaceLifePlan} from './face/FaceLife';
+import {makeBlinkTrack, modesFromCues} from './face/BlinkModel';
 import {mannerismAt, mannerismPlan, type MannerismPlan, type MannerismOpts} from './motion/Mannerisms';
 import {type Wind} from './secondary/WindField';
 import {idleStance, stanceAt, type StanceKey} from './motion/Spine';
@@ -65,6 +66,10 @@ export type LampRigProps = RigP & {
   /** the face engines (gaze, blinks, breath, AU face, continuous mouth) from `makeFaceLife({...})`. Give one to every face at
    *  MCU or closer, or about 90 px tall or more. */
   fl?: FaceLife;
+  /** the same thing as a PLAN (Ultra T11): `face={{gaze, blink, breath, mouth, au, head}}` and the rig builds the engines
+   *  itself (built once per plan object, so define the plan OUTSIDE the component, not inline). For two people talking use
+   *  `conversation(...)` from face/Conversation.ts and pass its result as `fl`. */
+  face?: FaceLifePlan;
   /** small unconscious movements while the hands are free, from `lampMannerisms(...)`. Anyone standing more than ~2 s. */
   mann?: MannerismPlan;
   /** the shot's ONE wind (`makeWind(...)`); the robe hem leans with it. `windAt` = the figure's screen x (defaults to `x`). */
@@ -83,7 +88,27 @@ export type LampRigProps = RigP & {
  *  round shoulders · true 3/4 head on any turn · inertial pose blending (no hand pops) · elbows kept at the sides when the
  *  hands are placed explicitly · the face engines · mannerisms · the shared wind on the hem.
  *  Every one can still be overridden by passing the prop yourself (e.g. `turnMode="slide"`, `elbowsAtSides={false}`). */
-export const LampRig: React.FC<LampRigProps> = ({fl, mann, wind, windAt, hemGain = -1.3, stance, ...p}) => {
+const FL_CACHE = new WeakMap<object, FaceLife>();
+const flOf = (plan: FaceLifePlan): FaceLife => {
+  let v = FL_CACHE.get(plan);
+  if (!v) { v = makeFaceLife(plan); FL_CACHE.set(plan, v); }
+  return v;
+};
+/** Ultra T11: a face played with `performance` (and no face engines) gets blinks that FIT the feeling - slow in grief,
+ *  none through terror or awe, quick when anxious - instead of the rig's neutral timer. Built once per cue list. */
+const PB_CACHE = new WeakMap<object, Map<string, ReturnType<typeof makeBlinkTrack>>>();
+const perfBlinks = (perf: NonNullable<RigP['performance']>, seed: number, holy: boolean) => {
+  const cues = (Array.isArray(perf) ? perf : perf.cues) as [number, string, number?][];
+  let m = PB_CACHE.get(perf as object);
+  if (!m) { m = new Map(); PB_CACHE.set(perf as object, m); }
+  const key = `${seed}|${holy}`;
+  let tr = m.get(key);
+  if (!tr) { tr = makeBlinkTrack({seed: `pb${seed}`, modes: modesFromCues(cues), ...(holy ? {rateScale: 0.8} : {})}); m.set(key, tr); }
+  return tr;
+};
+
+export const LampRig: React.FC<LampRigProps> = ({fl: flIn, face, mann, wind, windAt, hemGain = -1.3, stance, ...p}) => {
+  const fl = flIn ?? (face ? flOf(face) : undefined);
   const f = fl?.at(p.t);
   const m = mann ? mannerismAt(p.t, mann) : null;
   const hemLag = wind ? hemGain * wind.speed(p.t, windAt ?? (typeof p.x === 'number' ? p.x : 0)) : undefined;
@@ -102,10 +127,15 @@ export const LampRig: React.FC<LampRigProps> = ({fl, mann, wind, windAt, hemGain
     ...(stance || p.spine ? {weight: false} : {}),
   };
   const pitch = (p.pitch ?? 0) + (m?.pitch ?? 0), tilt = (p.tilt ?? 0) + (m?.tilt ?? 0);
-  if (!f || !fl) return <CharacterRig {...base} {...p} {...mp} pitch={pitch} tilt={tilt} life={life} />;
+  if (!f || !fl) {
+    // performance-driven blinks (only when the scene has not set blinks itself)
+    const pb = p.performance && p.blinks === undefined && p.life?.blink === undefined ? perfBlinks(p.performance, p.seed ?? 0, !!p.holy).at(p.t ?? 0) : undefined;
+    return <CharacterRig {...base} {...p} {...mp} pitch={pitch} tilt={tilt} {...(pb ? {blinks: false, life: {...life, blink: pb.closure}} : {life})} />;
+  }
   return (
     <CharacterRig {...base} {...p} {...mp} {...fl.rigFlags} acting={[[-1, 'neutral', 0.3]] as RigP['acting']} aim={f.aim}
-      turn={(p.turn ?? 0) + f.turn} pitch={pitch + f.pitch} tilt={tilt + f.tilt} headAdd={f.headAdd} facePost={f.facePost} life={life} />
+      turn={(p.turn ?? 0) + f.turn} pitch={pitch + f.pitch} tilt={tilt + f.tilt} headAdd={f.headAdd} facePost={f.facePost} life={life}
+      {...(f.fx ? {fxAdd: f.fx} : {})} {...(f.lookSplit ? {lookSplit: f.lookSplit} : {})} />
   );
 };
 
@@ -137,6 +167,7 @@ export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   {what: 'pro look shading on characters (ProLook)', task: 'T21'},
   {what: 'true turnaround: one angle turns head and body from front to profile to back (yaw= on LampRig / Person). Built 2026-12-18, sheet TurnaroundTest; walking in profile and held props in turned views still to build', task: 'T05'},
   {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},
+  {what: 'age lines by age (look.face.age) and teeth per person (look.face.teeth). Built 2026-12-19, sheet FaceConversationTest page 3', task: 'T11'},
   {what: 'adult proportions and adult face option', task: 'T07'},
   {what: 'simulated robe, sleeve, hair and beard cloth', task: 'T12'},
 ];

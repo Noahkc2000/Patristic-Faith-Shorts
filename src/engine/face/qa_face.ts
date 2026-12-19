@@ -11,6 +11,11 @@ import {PERF_NAMES} from '../FacePerformance';
 import {phrasesOf} from './faceMath';
 import {makeAUTrack, stressEvents} from './AUFace';
 import type {Word, MouthCue} from './faceMath';
+import type {FaceParams} from '../../characters/Person';
+import {makeFaceLife, FaceLifePlan} from './FaceLife';
+import {FACE_BEATS, withBeats, beat} from './FaceBeats';
+import {conversation} from './Conversation';
+import {headMovesAt, HeadCue} from './HeadMoves';
 
 let fails = 0;
 const ok = (name: string, pass: boolean, info = '') => { if (!pass) fails++; console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${info ? '  — ' + info : ''}`); };
@@ -150,6 +155,154 @@ ok('holy guard on all Bible emotions (inner brows ≥ level except zeal, no smir
   const E2 = makeAUTrack([[-1, 'neutral']], {seed: 'e', until: 30, emphasis: {words: words.filter((w) => w.start < 30)}});
   const e0 = ev[1]; let peakT = 0, peak = -1; for (let k = -15; k < 15; k++) { const v = E2.at(e0.t + k / fps).AU2L; if (v > peak) { peak = v; peakT = k / fps; } }
   ok('brow flash peaks just BEFORE the stressed word (≈ −60 ms, Flecha-García 2010)', peakT <= 0 && peakT >= -0.15, `${(peakT * 1000).toFixed(0)} ms`);
+}
+/* ---------------- Ultra T11: story beats, the conversation builder, head moves, tears / flush (2026-12-19) ---------------- */
+{
+  const NEUTRAL: FaceParams = {bl: [0, 0, -7], br: [0, 0, -7], lid: [0.12, 0, 0], pupil: 15, m: [20, 4, 0, 0]};
+  const base = (seed: string, holy = false): FaceLifePlan => ({facing: 1, holy, chest: true,
+    gaze: {seed, targets: {them: [0.45, 0]}, segments: [[-1, 'attend', {target: 'them'}]], until: 8},
+    blink: {seed, modes: [[-1, 'rest']], until: 8}, breath: {seed, modes: [[-1, 'calm']], until: 8},
+    au: {seed, until: 8, cues: [[-1, 'neutral']]}});
+  const LAND = 3;
+  const dist = (a: FaceParams, b: FaceParams) => Math.abs(a.bl[0] - b.bl[0]) + Math.abs(a.bl[1] - b.bl[1]) + Math.abs(a.m[1] - b.m[1]) + Math.abs(a.m[2] - b.m[2]) + 30 * Math.abs(a.lid[0] - b.lid[0]);
+  let worstPop = 0, worstPopName = '', lateName = '', blinkOnWord = '', holyBad = '', noThink = '';
+  for (const n of Object.keys(FACE_BEATS)) {
+    const d = FACE_BEATS[n];
+    const plan = withBeats(base('b' + n), [[n, LAND]], {target: 'them'});
+    const L = makeFaceLife(plan);
+    const face = (t: number) => L.at(t).facePost(NEUTRAL);
+    // a. no pop
+    for (let k = Math.floor((LAND - d.lead) * fps); k < (LAND + d.settle + 1) * fps; k++) {
+      const a = face((k - 1) / fps), b = face(k / fps);
+      const j = Math.max(Math.abs(a.bl[0] - b.bl[0]), Math.abs(a.m[1] - b.m[1]), Math.abs(a.m[2] - b.m[2]));
+      if (j > worstPop) { worstPop = j; worstPopName = n; }
+    }
+    // b. the feeling has mostly ARRIVED 0.2 s after the word (it started before it)
+    const mainCue = [...d.au].filter((c) => c[0] <= 0.05 && c[3]?.micro === undefined).pop();
+    const pre = face(LAND + (mainCue?.[0] ?? 0) - 0.05), on = face(LAND + 0.2);
+    if (mainCue) {
+      const tgt = makeAUTrack([[-1, mainCue[1], mainCue[2] ?? 1]], {seed: 'b' + n, asym: 0}).faceAt(3);
+      const total = dist(pre, tgt), left = dist(on, tgt);
+      if (total > 6 && left > 0.55 * total) lateName += ` ${n}(${(100 * (1 - left / total)).toFixed(0)} %)`;
+    }
+    // c. eyes OPEN on the word when the beat says so
+    if ((d.holdOpen ?? []).some(([a, b]) => a <= 0 && b >= 0.2)) {
+      for (let k = 0; k <= 6; k++) if ((L.at(LAND + k / fps).life.blink ?? 0) > 0.5) blinkOnWord += ` ${n}@+${k}f`;
+    }
+    // d. a thinking beat: SOMETHING happens before the word (eyes move, a blink, or an earlier face) for every beat ≥ 0.6 s lead
+    if (d.lead >= 0.6) {
+      const g0 = L.at(LAND - d.lead - 0.3).aim, moved = [0.2, 0.4, 0.6].some((u) => { const g = L.at(LAND - d.lead * u).aim; return Math.hypot(g[0] - g0[0], g[1] - g0[1]) > 0.12; });
+      const early = dist(face(LAND - d.lead * 0.4), pre) > 3;
+      const blinked = (L.tracks.blink?.events ?? []).some((e) => e.t > LAND - d.lead && e.t < LAND);
+      if (!moved && !early && !blinked) noThink += ' ' + n;
+    }
+    // e. holy: guard holds through the whole beat, no sweat or flush, quiet tears
+    const H = makeFaceLife(withBeats(base('h' + n, true), [[n, LAND]], {target: 'them'}));
+    for (let k = 0; k < 8 * fps; k += 2) {
+      const f = H.at(k / fps), fp = f.facePost(NEUTRAL), x = fp.x ?? {};
+      const zealOk = fp.bl[0] <= fp.bl[1] + 0.6 && fp.br[0] <= fp.br[1] + 0.6;
+      if (!zealOk || (x.noseWrinkle ?? 0) > 0 || (x.upperLip ?? 0) > 0 || (f.fx?.sweat ?? 0) > 0 || (f.fx?.flush ?? 0) > 0 || (f.fx?.tears ?? 0) > 0.5) { holyBad += ` ${n}@${(k / fps).toFixed(1)}`; break; }
+    }
+  }
+  ok(`beats: ${Object.keys(FACE_BEATS).length} beats, no face pop > 9 rig units a frame (a flicker is fast, never a jump)`, worstPop <= 9, `max ${worstPop.toFixed(1)} in ${worstPopName}`);
+  ok('beats: the feeling has arrived 0.2 s after the word (it starts BEFORE the word)', lateName === '', lateName || 'all');
+  ok('beats: eyes stay OPEN on the word where the beat holds them open', blinkOnWord === '', blinkOnWord || 'all');
+  ok('beats: every beat with a lead ≥ 0.6 s has a thinking beat first (eyes move, a blink or an earlier face)', noThink === '', noThink || 'all');
+  ok('beats on a HOLY face: guard holds, no sweat, no flush, tears ≤ 0.5', holyBad === '', holyBad || 'all');
+  ok('beats: a human-only beat asked of a holy figure is reported', beat('shame', 3, {holy: true}).notes.length === 1 && beat('compassionMoved', 3, {holy: true}).notes.length === 0);
+  // micro-expression: gone within 0.5 s
+  {
+    const A = makeAUTrack([[-1, 'neutral'], [1, 'grief', 0.8, {micro: 0.28}]], {seed: 'mi', until: 4, asym: 0});
+    const peak = Math.max(...Array.from({length: 30}, (_, k) => A.at(1 + k / fps).AU15L)), after = A.at(1 + 0.28 + 0.5).AU15L;
+    ok('a micro-expression shows (≥ 0.3) and is gone 0.5 s after it ends', peak >= 0.3 && after < 0.12 * Math.max(peak, 0.01) + 0.03, `peak ${peak.toFixed(2)}, after ${after.toFixed(2)}`);
+    const B2 = makeAUTrack([[-1, 'warm'], [1, {1: 0.45, 2: 0.55}, 1, {micro: 0.2, add: true}]], {seed: 'mi2', until: 4, asym: 0});
+    const smileMin = Math.min(...Array.from({length: 24}, (_, k) => B2.at(0.9 + k / fps).AU12L));
+    ok('an ADDED flicker keeps the face underneath (the smile stays under a brow flash)', smileMin > 0.3, `smile min ${smileMin.toFixed(2)}`);
+  }
+  // tears after wet eyes; flush slow
+  {
+    const A = makeAUTrack([[-1, 'neutral'], [1, 'grief']], {seed: 'tw', until: 8, asym: 0});
+    const first = (ch: string, lvl: number) => { for (let k = 0; k < 200; k++) if (A.at(1 + k / fps)[ch] >= lvl) return k / fps; return 99; };
+    const wet = first('AUW', 0.37), tear = first('AUT', 0.14), brow = first('AU1L', 0.45);
+    ok('grief: brows first, then the eyes fill, then a tear rolls', brow < wet && wet < tear, `brow ${brow.toFixed(2)} s · wet ${wet.toFixed(2)} s · tear ${tear.toFixed(2)} s`);
+    const S = makeAUTrack([[-1, 'neutral'], [1, 'shame']], {seed: 'fl', until: 8, asym: 0});
+    let t90 = 99; for (let k = 0; k < 200; k++) if (S.at(1 + k / fps).AUF >= 0.9 * 0.7) { t90 = k / fps; break; }
+    ok('a blush is slow (90 % after more than 1.2 s) and never a holy one', t90 > 1.2 && makeAUTrack([[-1, 'shame']], {holy: true}).fxAt(5).flush === 0, `${t90.toFixed(2)} s`);
+  }
+  // head moves
+  {
+    const pit = (t: number) => headMovesAt([[1, 'nod', 1]], t).pitch;
+    let pk = 0, tp = 0, end = 0; for (let k = 0; k < 40; k++) { const v = pit(1 + k / fps); if (v > pk) { pk = v; tp = k / fps; } if (v > 0.004) end = k / fps; }
+    ok('a nod goes DOWN faster than it comes back, 3–7°', tp < end - tp && pk > 0.07 && pk < 0.17, `down ${tp.toFixed(2)} s, back ${(end - tp).toFixed(2)} s, ${(pk * 40).toFixed(1)}°`);
+    let mx = 0; const cues: HeadCue[] = [[1, 'bow', 1], [2.2, 'away', 1, 1], [3.4, 'level'], [4, 'nods', 1]];
+    for (let k = 1; k < 180; k++) mx = Math.max(mx, Math.abs(headMovesAt(cues, k / fps).pitch - headMovesAt(cues, (k - 1) / fps).pitch));
+    ok('head moves never pop (≤ 0.05 pitch a frame ≈ 2°)', mx <= 0.05, `max ${mx.toFixed(3)}`);
+    ok('holy figures do not shake the head', headMovesAt([[1, 'shake', 1]], 1.3, {holy: true}).turn === 0);
+  }
+  // the conversation
+  {
+    const W: Word[] = JSON.parse(readFileSync('src/data/joseph_words.json', 'utf8'));
+    const M: MouthCue[] = JSON.parse(readFileSync('src/data/joseph_mouth.json', 'utf8')).mouthCues;
+    const HIS = W.filter((w) => w.start < 5.6), HERS = W.filter((w) => w.start >= 5.6 && w.start < 9);
+    const mk = () => conversation(
+      [{id: 'he', facing: 1, base: 'concern', baseK: 0.45}, {id: 'she', facing: -1, attitude: 'agree'}],
+      [{who: 'he', words: HIS, cues: M, stress: ['never']}, {who: 'she', words: HERS, cues: M, stress: ['pregnant']}], {until: 10});
+    const C = mk();
+    const hisEnd = HIS[HIS.length - 1].end, herStart = HERS[0].start, herEnd = HERS[HERS.length - 1].end;
+    const open = (id: string, t: number) => C[id].at(t).facePost(NEUTRAL).m[2];
+    let sheOpen = 0, heOpen = 0;
+    for (let t = 0.3; t < hisEnd - 0.1; t += 1 / fps) sheOpen = Math.max(sheOpen, open('she', t));
+    for (let t = herStart + 0.2; t < herEnd; t += 1 / fps) heOpen = Math.max(heOpen, open('he', t));
+    ok('conversation: the listener\'s mouth stays shut while the other talks', sheOpen < 2.5 && heOpen < 2.5, `she ${sheOpen.toFixed(1)}, he ${heOpen.toFixed(1)}`);
+    let heTalk = 0, sheTalk = 0;
+    for (let t = 0.2; t < hisEnd; t += 1 / fps) heTalk = Math.max(heTalk, open('he', t));
+    for (let t = herStart; t < herEnd; t += 1 / fps) sheTalk = Math.max(sheTalk, open('she', t));
+    ok('conversation: each mouth moves on its OWN words', heTalk > 6 && sheTalk > 6, `he ${heTalk.toFixed(1)}, she ${sheTalk.toFixed(1)}`);
+    const onT = (id: string, a: number, b: number) => { let n = 0, on = 0; for (let t = a; t < b; t += 1 / fps) { n++; const g = C[id].tracks.gaze!.at(t).gaze; if (Math.hypot(g[0] - 0.5, g[1]) < 0.13) on++; } return on / Math.max(1, n); };
+    const sheLooks = onT('she', 0.3, hisEnd), heLooks = onT('he', herStart, herEnd), heWhileTalking = onT('he', 0.3, hisEnd);
+    ok('conversation: the listener looks at the speaker most of the time (≥ 60 %)', sheLooks >= 0.6 && heLooks >= 0.6, `she ${(sheLooks * 100).toFixed(0)} %, he ${(heLooks * 100).toFixed(0)} %`);
+    ok('conversation: the speaker looks at the listener LESS than the listener looks at him (Kendon 1967)', heWhileTalking < sheLooks, `speaker ${(heWhileTalking * 100).toFixed(0)} % vs listener ${(sheLooks * 100).toFixed(0)} %`);
+    const gEnd = C.he.tracks.gaze!.at(hisEnd + 0.35).gaze;
+    ok('conversation: the speaker hands over with his eyes ON the listener', Math.hypot(gEnd[0] - 0.5, gEnd[1]) < 0.13, `${gEnd[0].toFixed(2)}, ${gEnd[1].toFixed(2)}`);
+    const br = C.she.tracks.breath!, f0 = br.at(herStart - 0.55).fill, f1 = br.at(herStart - 0.06).fill;
+    ok('conversation: the new speaker breathes IN before her first word', f1 > f0 + 0.15, `fill ${f0.toFixed(2)} → ${f1.toFixed(2)}`);
+    const nods = (C.$plans.she.head ?? []).filter((h) => h[1] === 'nod' || h[1] === 'nods');
+    const ends = phrasesOf(HIS, 0.25).map((p) => p.end);
+    ok('conversation: the listener nods, and only in the speaker\'s pauses (≤ 0.6 s after a phrase ends)', nods.length >= 1 && nods.every((n) => ends.some((e) => n[0] - e >= 0.15 && n[0] - e <= 0.62)), `${nods.length} nods`);
+    const hisNods = (C.$plans.he.head ?? []).filter((h) => (h[1] === 'nod' || h[1] === 'nods') && h[0] < hisEnd);
+    ok('conversation: nobody nods at his own words', hisNods.length === 0);
+    // nobody frozen
+    let worstStill = 0, who = '';
+    for (const id of ['he', 'she']) {
+      let run = 0;
+      for (let k = 1; k < 300; k++) {
+        const a = C[id].at((k - 1) / fps), b = C[id].at(k / fps), fa = a.facePost(NEUTRAL), fb = b.facePost(NEUTRAL);
+        const d = Math.abs(a.aim[0] - b.aim[0]) + Math.abs(a.aim[1] - b.aim[1]) + Math.abs(a.pitch - b.pitch) + Math.abs((a.life.blink ?? 0) - (b.life.blink ?? 0))
+          + 0.05 * (Math.abs(fa.bl[0] - fb.bl[0]) + Math.abs(fa.m[2] - fb.m[2]) + Math.abs(fa.m[1] - fb.m[1]));
+        run = d < 0.002 ? run + 1 : 0;
+        if (run > worstStill) { worstStill = run; who = id; }
+      }
+    }
+    ok('conversation: no face is still for more than 1.2 s (eyes, lids, head or muscles always doing something)', worstStill / fps <= 1.2, `longest ${(worstStill / fps).toFixed(2)} s (${who})`);
+    const rate = (id: string) => C[id].tracks.blink!.ratePerMin(0, 10);
+    ok('conversation: blink rates are human (6–40 a minute)', [rate('he'), rate('she')].every((r) => r >= 6 && r <= 40), `he ${rate('he').toFixed(0)}, she ${rate('she').toFixed(0)}`);
+    const flutter = ['he', 'she'].map((id) => { const e = C[id].tracks.blink!.events.filter((x) => !x.why.includes('double')); return Math.min(9, ...e.slice(1).map((x, i) => x.t - e[i].t)); });
+    ok('conversation: no blink flutter (≥ 0.9 s between separate blinks)', flutter.every((g) => g >= 0.9), `closest ${Math.min(...flutter).toFixed(2)} s`);
+    let split = 0, chestMax = 0, chestStep = 0;
+    for (let k = 1; k < 300; k++) {
+      const a = C.she.at((k - 1) / fps), b = C.she.at(k / fps);
+      split = Math.max(split, Math.abs(b.lookSplit?.[0] ?? 0));
+      chestMax = Math.max(chestMax, Math.abs(b.life.breathValue ?? 0)); chestStep = Math.max(chestStep, Math.abs((b.life.breathValue ?? 0) - (a.life.breathValue ?? 0)));
+    }
+    ok('per-eye look never reads cross-eyed (≤ 0.06) and the chest never jumps', split <= 0.0601 && chestMax <= 1.9 && chestStep <= 0.4, `split ${split.toFixed(3)}, chest max ${chestMax.toFixed(2)}, step ${chestStep.toFixed(2)}`);
+    const j1 = JSON.stringify(C.she.at(4.37)), j2 = JSON.stringify(mk().she.at(4.37));
+    ok('conversation is deterministic', j1 === j2);
+    // a holy listener: fewer nods, no startle, guard
+    const H = conversation([{id: 'he', facing: 1}, {id: 'lord', facing: -1, holy: true}], [{who: 'he', words: W.filter((w) => w.start < 30), cues: M, stress: ['never']}], {until: 30});
+    const P = conversation([{id: 'he', facing: 1}, {id: 'lord', facing: -1}], [{who: 'he', words: W.filter((w) => w.start < 30), cues: M, stress: ['never']}], {until: 30});
+    const nn = (c: typeof H) => (c.$plans.lord.head ?? []).filter((h) => h[1] === 'nod' || h[1] === 'nods').length;
+    ok('a holy listener nods less than an ordinary one and never startles', nn(H) < nn(P) && !(H.$plans.lord.au?.cues ?? []).some((c) => typeof c[1] !== 'string' && (c[1] as Record<string, number>)['5'] !== undefined), `${nn(H)} vs ${nn(P)} nods in 30 s`);
+  }
 }
 if (process.argv.includes('--table')) console.log('\n' + bibleEmotionTable());
 console.log(fails ? `\n${fails} FAIL` : '\nALL PASS');

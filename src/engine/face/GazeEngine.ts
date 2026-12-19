@@ -51,7 +51,8 @@ export type GazeMode =
   | 'recall'   // down and to the side, defocused
   | 'scan'     // searching the surroundings (fear, looking for someone): bigger jumps, short fixations
   | 'stare'    // locked on the target: no micro-saccades (terror, stunned, the miracle)
-  | 'down';    // reading / looking at the hands or an object below: small reading saccades
+  | 'down'     // reading / looking at the hands or an object below: small reading saccades
+  | 'lowered'; // eyes cast DOWN and held (shame, a bowed head, grief): almost still, a slow drift, a little to one side (Ultra T11)
 export type GazeSegment = [number, GazeMode, {target?: GazeTarget | string; side?: -1 | 1; amp?: number}?];
 
 export type GazePlan = {
@@ -162,6 +163,11 @@ function buildFixations(plan: GazePlan): Fix[] {
           const r = holy ? 0.35 : 0.75;
           push(t, [T.g[0] + (rand01(seed, 'scx', b, k) - 0.5) * 2 * r * amp, T.g[1] + (rand01(seed, 'scy', b, k) - 0.5) * 0.7 * amp], mode, false, 6);
           t += randLogNormal(0.38 * slow, 0.4, seed, 'sf', b, k); break;
+        }
+        case 'lowered': {
+          const base: XY = [T.g[0] * 0.3 - sd * 0.14 * amp, 0.55 * amp];
+          push(t, k === 0 ? base : [base[0] + (rand01(seed, 'ldx', b, k) - 0.5) * 0.06, base[1] + (rand01(seed, 'ldy', b, k) - 0.5) * 0.05], mode, false, 3);
+          t += randLogNormal(2.2 * slow, 0.35, seed, 'lw', b, k); break;
         }
         case 'down': {
           // reading-like: small steps left → right along a line, then a return sweep

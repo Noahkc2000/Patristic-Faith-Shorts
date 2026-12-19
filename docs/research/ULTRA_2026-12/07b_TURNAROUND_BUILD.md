@@ -95,7 +95,7 @@ blink not reaching the rig.
 2. **A body in profile is a narrow front view**, not a drawn side view: no chest/back curve, no arm hanging in front of the
    hip line, a belt stays a straight band. It reads at Shorts size; it will not hold a close-up of a profile body.
 3. **Walking in profile is not built.** The walk cycle still swings the legs for a front view. Do not use `yaw` near 90° on a
-   walking figure yet (T11).
+   walking figure yet (T13).
 4. **Held props in turned views** are carried with the hand but are not turned themselves (a book stays flat to the camera).
 5. **Hand thumb side** is not mirrored in the back view.
 6. **Christ's forward lock of hair** is hidden past 150° rather than seen from behind.

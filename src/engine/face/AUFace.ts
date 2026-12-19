@@ -24,7 +24,7 @@ import {clamp, rand01, randNorm, envelope, Word} from './faceMath';
 /* ------------------------------------------------ the action units ------------------------------------------------ */
 /** bilateral AUs (each side moves on its own) and centre AUs. Values 0..1 (FACS intensity A–E ≈ .2 .4 .6 .8 1). */
 export const SIDED = ['1', '2', '4', '6', '7', '10', '12', '14', '15'] as const;
-export const CENTRE = ['W', '5', '9', '17', '18', '20', '23', '24', '25', '26', '27', '43'] as const;
+export const CENTRE = ['W', 'T', 'S', 'F', '5', '9', '17', '18', '20', '23', '24', '25', '26', '27', '43'] as const;
 type Sided = typeof SIDED[number];
 type Centre = typeof CENTRE[number];
 /** a recipe: `'12': .8` = both sides, `'14R': .6` = one side only (R = screen-right of an unflipped rig, like `br`) */
@@ -36,6 +36,9 @@ export const CHANNELS: string[] = [...SIDED.flatMap((a) => [`AU${a}L`, `AU${a}R`
 /** muscle names (FACS manual; Ekman, Friesen & Hager 2002) — for docs/QA labels */
 export const AU_MUSCLE: Record<string, string> = {
   'W': 'NOT a FACS AU — wet, glistening eyes (tears welling); a companion channel so tears ease in/out like the face',
+  'T': 'NOT a FACS AU - a tear that rolls (comes after the wet eye, Ultra T11)',
+  'S': 'NOT a FACS AU - sweat at the temple (fear, effort, pain; never on holy figures)',
+  'F': 'NOT a FACS AU - flush on the cheeks (shame, anger, exertion; slow to come, slower to go)',
   '1': 'inner brow raiser — frontalis, pars medialis', '2': 'outer brow raiser — frontalis, pars lateralis',
   '4': 'brow lowerer — corrugator supercilii, depressor supercilii, procerus', '5': 'upper lid raiser — levator palpebrae superioris',
   '6': 'cheek raiser — orbicularis oculi, pars orbitalis', '7': 'lid tightener — orbicularis oculi, pars palpebralis',
@@ -54,14 +57,14 @@ export const AU_RECIPES: Record<string, AURecipe> = {
   serene: {12: 0.15, 43: 0.12},                                         // calm, kind face (Christ default)
   warm: {12: 0.4, 6: 0.25},                                             // gentle felt smile
   joy: {6: 0.85, 12: 0.9, 25: 0.35},                                    // Duchenne smile 6+12 (EMFACS happiness)
-  radiantJoy: {6: 0.9, 12: 1, 25: 0.6, 26: 0.3, 1: 0.15, 2: 0.1},
+  radiantJoy: {6: 0.9, 12: 1, 25: 0.6, 26: 0.3, 1: 0.15, 2: 0.1, F: 0.25},
   politeSmile: {12: 0.5},                                               // 12 without 6 — the social smile
   sadness: {1: 0.7, 4: 0.4, 15: 0.6, 17: 0.2, 43: 0.2, W: 0.3},                 // 1+4+15 (EMFACS sadness)
-  grief: {1: 0.9, 4: 0.6, 15: 0.8, 17: 0.3, 6: 0.2, 25: 0.35, 26: 0.15, 43: 0.4, W: 0.75},
+  grief: {1: 0.9, 4: 0.6, 15: 0.8, 17: 0.3, 6: 0.2, 25: 0.35, 26: 0.15, 43: 0.4, W: 0.75, T: 0.7},
   heldBackTears: {1: 0.65, 4: 0.4, 15: 0.4, 17: 0.7, 24: 0.45, 43: 0.3, W: 0.7},         // the chin raiser fighting the crying mouth
   surprise: {1: 0.9, 2: 0.95, 5: 0.85, 25: 0.4, 26: 0.9},                // 1+2+5B+26
-  fear: {1: 0.8, 2: 0.5, 4: 0.5, 5: 0.8, 7: 0.3, 20: 0.6, 25: 0.4, 26: 0.7},   // 1+2+4+5+7+20+26
-  anger: {4: 0.85, 5: 0.45, 7: 0.6, 23: 0.6, 24: 0.5, 17: 0.2},         // 4+5+7+23
+  fear: {1: 0.8, 2: 0.5, 4: 0.5, 5: 0.8, 7: 0.3, 20: 0.6, 25: 0.4, 26: 0.7, S: 0.6},   // 1+2+4+5+7+20+26
+  anger: {4: 0.85, 5: 0.45, 7: 0.6, 23: 0.6, 24: 0.5, 17: 0.2, F: 0.45},         // 4+5+7+23
   coldAnger: {4: 0.6, 7: 0.5, 24: 0.6, 17: 0.3},
   disgust: {9: 0.9, '10L': 0.9, '10R': 0.4, 15: 0.3, 17: 0.35, 4: 0.6, 7: 0.55, 6: 0.4},        // 9+15+16 / 10
   contempt: {'12R': 0.3, '14R': 0.7, '2L': 0.3, '4R': 0.25, '7R': 0.25, 43: 0.35},                                   // R12A+R14A — ONE side only
@@ -72,11 +75,11 @@ export const AU_RECIPES: Record<string, AURecipe> = {
   doubt: {'2R': 0.7, '4L': 0.5, '7L': 0.6, '14R': 0.45, 17: 0.25},
   curious: {1: 0.3, 2: 0.35, '2R': 0.15, 12: 0.1},
   resolve: {4: 0.45, 7: 0.35, 24: 0.5, 17: 0.4},
-  shame: {1: 0.35, 4: 0.3, 15: 0.4, 17: 0.3, 43: 0.35},
+  shame: {1: 0.35, 4: 0.3, 15: 0.4, 17: 0.3, 43: 0.35, F: 0.7},
   compassion: {1: 0.45, 4: 0.18, 12: 0.25, 6: 0.1, 43: 0.1},
   relief: {1: 0.3, 12: 0.35, 43: 0.2, 25: 0.15},
-  pain: {4: 0.7, 6: 0.5, 7: 0.6, 9: 0.2, 10: 0.3, 43: 0.3, 20: 0.2},   // PSPI pain units: 4, 6/7, 9/10, 43
-  exhaustion: {43: 0.45, 1: 0.2, 15: 0.25, 25: 0.15},
+  pain: {4: 0.7, 6: 0.5, 7: 0.6, 9: 0.2, 10: 0.3, 43: 0.3, 20: 0.2, S: 0.45},   // PSPI pain units: 4, 6/7, 9/10, 43
+  exhaustion: {43: 0.45, 1: 0.2, 15: 0.25, 25: 0.15, S: 0.4},
   prayer: {43: 0.55, 1: 0.2, 12: 0.08},
   holyZeal: {4: 0.4, 7: 0.25, 24: 0.35, 17: 0.2},                       // righteous anger, reverent form (guard allows `zeal`)
   temptation: {'12L': 0.3, 7: 0.2, 43: 0.15},
@@ -115,10 +118,14 @@ export const REGION: Record<string, Region> = {
   cheek: {on: 0.62, off: 0.8, zeta: 1, delay: 4},
   nose: {on: 0.4, off: 0.6, zeta: 1, delay: 2},
   mouth: {on: 0.55, off: 0.7, zeta: 1, delay: 2},
+  // Ultra T11 companions. A tear needs the eye to fill first (it starts ~0.5 s after the face); a blush reaches its peak
+  // seconds after its cause and fades slower still (Shearn et al. 1990: cheek blood flow peaks ~15 s; shortened for a Short)
+  tear: {on: 1.1, off: 1.6, zeta: 1, delay: 14},
+  skin: {on: 1.4, off: 2.8, zeta: 1, delay: 8},
   jaw: {on: 0.3, off: 0.45, zeta: 0.8, delay: 3},   // +3 f: the fast jaw must still visibly start AFTER the brows
 };
 const REGION_OF: Record<string, keyof typeof REGION> = {
-  'W': 'cheek', '1': 'brow', '2': 'brow', '4': 'brow', '5': 'lid', '7': 'lid', '43': 'lid', '6': 'cheek', '9': 'nose', '10': 'nose',
+  'W': 'cheek', 'T': 'tear', 'S': 'skin', 'F': 'skin', '1': 'brow', '2': 'brow', '4': 'brow', '5': 'lid', '7': 'lid', '43': 'lid', '6': 'cheek', '9': 'nose', '10': 'nose',
   '12': 'mouth', '14': 'mouth', '15': 'mouth', '17': 'mouth', '18': 'mouth', '20': 'mouth', '23': 'mouth', '24': 'mouth',
   '25': 'jaw', '26': 'jaw', '27': 'jaw',
 };
@@ -134,7 +141,9 @@ function k90(zeta: number): number {
 }
 
 /** cue: [time s, emotion name or an explicit AU recipe, intensity 0..1 (default 1), options] */
-export type AUCue = [number, string | AURecipe, number?, {posed?: boolean; micro?: number}?];
+/** `micro` (s) = a flicker: on, then back to what was. `add` (Ultra T11) = the flicker rides ON TOP of the current face
+ *  (a listener's brow flash keeps his smile) instead of replacing it. */
+export type AUCue = [number, string | AURecipe, number?, {posed?: boolean; micro?: number; add?: boolean}?];
 
 export type AUPlan = {
   fps?: number; seed?: string | number; holy?: boolean; zeal?: boolean; until?: number;
@@ -192,7 +201,7 @@ export function makeAUTrack(cues: AUCue[], plan: AUPlan = {}) {
     CHANNELS.forEach((ch) => (out[ch] = 0));
     Object.entries(r).forEach(([key, v]) => {
       if (v === undefined) return;
-      const m = /^(\d+|W)([LR]?)$/.exec(key); if (!m) return;
+      const m = /^(\d+|[WTSF])([LR]?)$/.exec(key); if (!m) return;
       const [, au, sd] = m;
       if ((SIDED as readonly string[]).includes(au)) {
         const a = clamp(asymAmt * randNorm(seed, i, au, 'asym'), -2 * asymAmt, 2 * asymAmt);
@@ -209,7 +218,7 @@ export function makeAUTrack(cues: AUCue[], plan: AUPlan = {}) {
       const c = sorted[i];
       if (c[0] > t) break;
       const micro = c[3]?.micro;
-      if (micro !== undefined) { if (t < c[0] + micro) v = targets[i][ch]; }   // a micro-expression: on, then back to what was
+      if (micro !== undefined) { if (t < c[0] + micro) v = c[3]?.add ? Math.max(v, targets[i][ch]) : targets[i][ch]; }   // a micro-expression: on, then back to what was
       else v = targets[i][ch];
     }
     return v;
@@ -266,7 +275,13 @@ export function makeAUTrack(cues: AUCue[], plan: AUPlan = {}) {
   };
   const faceAt = (t: number): FaceParams => auToFace(at(t), {holy, zeal: plan.zeal});
   const headAt = (t: number) => ({pitch: nodAt(t) * nodAmt});
-  return {at, faceAt, headAt, stress: em, channels: CHANNELS, fps, N};
+  /** Ultra T11: tears, sweat and flush on the SAME clock as the muscles (pass to the rig as `fxAdd`). Reverence: a holy
+   *  face may weep quietly (John 11:35) but never sweats from fear or flushes. */
+  const fxAt = (t: number) => {
+    const w = clamp(sample(data.AUW, t)), tr = clamp(sample(data.AUT, t)), sw = clamp(sample(data.AUS, t)), fl = clamp(sample(data.AUF, t));
+    return holy ? {tears: Math.min(tr, 0.5), glisten: 0.4 * Math.min(w, 0.7), sweat: 0, flush: 0} : {tears: tr, glisten: 0.5 * w, sweat: sw, flush: fl};   // the wet shine INSIDE the eye is FaceX.wet; this is only the line on the lower lid
+  };
+  return {at, faceAt, headAt, fxAt, stress: em, channels: CHANNELS, fps, N};
 }
 
 /* ------------------------------------------------ AUs → the storybook rig ------------------------------------------------ */
