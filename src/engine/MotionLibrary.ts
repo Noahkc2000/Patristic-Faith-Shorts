@@ -947,3 +947,43 @@ export function clothEdge(u: number, t: number, o: {wind?: number; bodySpeed?: n
   const wave = Math.sin(t * 5.2 - u * 4 + (o.seed ?? 0)) * 10 * w * u * u / st;
   return [stream + wave * 0.6 + 18 * w * u * u, Math.cos(t * 4.1 - u * 3.3) * 4 * w * u];
 }
+
+/* ================================================ ACTOR GEOMETRY ================================================ */
+/** THE ACTOR'S OWN GEOMETRY (Ultra T15): the exact drawing transforms of <BodyActor> (BodyActions.tsx), as numbers. `fwd` = a point of the
+ *  upper body (a hand, a shoulder, the chest; rig units, +x = the figure's own left-to-right as drawn before the flip) →
+ *  screen px; `inv` = the other way. Keep in step with the transform strings in BodyActor. */
+export type ActorXf = {fwd: (q: P, upper?: boolean) => P; inv: (px: P, upper?: boolean) => P; dir: number; s: number; root: P};
+export function actorXf(st: BodyState, o: {x: number; y: number; scale: number; flip?: boolean; frontK?: number; holy?: boolean; inPlace?: boolean}): ActorXf {
+  const s = o.scale, X = o.x, Y = o.y, frontK = o.frontK ?? 0;
+  const flip = !!o.flip !== st.flip, dir = flip ? -1 : 1, dir0 = o.flip ? -1 : 1;
+  const rx = X + (o.inPlace ? 0 : st.dx) * s * dir0, ry = Y + st.dy * s, lift = st.lift * s;
+  const sx = (o.holy ? 1 : st.sx) * st.widthK, sy = o.holy ? 1 : st.sy;
+  const split = st.legs !== 'stand' || Math.abs(st.hinge) > 10 || st.drop > 6;
+  const smallHinge = clamp(st.hinge, -10, 10) * 0.5 * (1 - frontK);
+  const hingeRot = Math.sign(st.hinge) * Math.max(0, Math.abs(st.hinge) - 10) * (1 - frontK) * dir;
+  const bd = bowDrop(st.hinge, frontK);
+  const ra = ((st.lean + smallHinge) * dir * Math.PI) / 180, ha = (hingeRot * Math.PI) / 180;
+  const tx = rx - X, ty = ry - Y - lift + (split ? 0 : st.drop * s);
+  const hipY = Y + HIP * s;
+  const rot = (px: number, py: number, cx: number, cy: number, a: number): P => { const x = px - cx, y = py - cy; return [cx + x * Math.cos(a) - y * Math.sin(a), cy + x * Math.sin(a) + y * Math.cos(a)]; };
+  const fwd = (q: P, upper = true): P => {
+    let p: P = [X + dir * q[0] * s, Y + q[1] * s];
+    if (split && upper) { p = rot(p[0], p[1], X, hipY, ha); p = [p[0], p[1] + (st.drop + bd) * s]; }
+    p = [X + (p[0] - X) * sx, Y + (p[1] - Y) * sy];
+    p = rot(p[0], p[1], X, Y, ra);
+    return [p[0] + tx, p[1] + ty];
+  };
+  const inv = (w: P, upper = true): P => {
+    let p: P = [w[0] - tx, w[1] - ty];
+    p = rot(p[0], p[1], X, Y, -ra);
+    p = [X + (p[0] - X) / sx, Y + (p[1] - Y) / sy];
+    if (split && upper) { p = [p[0], p[1] - (st.drop + bd) * s]; p = rot(p[0], p[1], X, hipY, -ha); }
+    return [((p[0] - X) / s) * dir, (p[1] - Y) / s];
+  };
+  return {fwd, inv, dir, s, root: [rx, ry]};
+}
+
+/** The current body state (for scenes that want to attach things: a held torch's flame, the other person's reaction). */
+export function useBodyState(plan: Plan, t: number, ctx: Ctx = {}) {
+  return bodyAt(t, plan, ctx);
+}

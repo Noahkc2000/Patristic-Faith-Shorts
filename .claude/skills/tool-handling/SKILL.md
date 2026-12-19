@@ -59,6 +59,22 @@ hands is ONE drawing passed through `bothHands()` so each half is layered with i
 Then run `GL=angle node tools/qa_fingers.mjs <name> 'Comp:FRAME'` on the start, middle and end of the action.
 Rules and numbers: `docs/research/ULTRA_2026-12/09_HANDS_ROUND2.md` §7.
 
+## 4c. Hands that stay on things while the body moves (Ultra T15, 2026-12-19, Christian channel, opt-in)
+
+When a person touches ANOTHER PERSON or works a thing over time (hand a cup or a jar, embrace, lead the blind, lift
+someone up, support a weak man, carry a stretcher, push, pull a rope, pour, eat and drink, write, open a door, roll the
+stone, haul a net, row), do not type hand numbers. Use an interaction from `src/engine/contact/Touch.ts` and draw it
+with `<TouchScene touch={…} t x groundY k looks holy>` (`src/engine/contact/TouchStage.tsx`). The thing is placed first,
+the hand is solved onto it, and it stays there through breath, steps, lean and acting.
+
+Nine rules (full text: `docs/research/ULTRA_2026-12/15b_CONTACT_BUILD.md` §5): each hand stays on its own side of the
+body · keep held points off the exact centre line · two people stand 380-440 units apart · a two-hand hold in front
+needs the thing to overlap the body · the lean arrives WITH the hands · a held contact uses a face-only expression
+(never `exhaustion`) · a supporting hand stays in view · when reach runs out move the feet, bend the hips or lean · a working hand is drawn CLEAR of the body's outline (a palm on the man's own chest reads as hugging himself, whatever the numbers say).
+
+Checks: `npx tsx tools/qa_contact.ts` (maths), then probe the draft `--every 1` to a file named `..._probe.json` and
+run `npx tsx tools/qa_contact.ts <that file>` (gap and slip of every held hand in the finished picture).
+
 ## 5. QA (full-size crops of the hands at the start, middle and end of the action)
 ☐ can a stranger say what the tool is and how it is held in 1 s? · ☐ each hand's job is different and readable
 ☐ handles/edges visible above or between the fingers · ☐ no crossed arms, no stacked fists, no L-arms (elbow above the hand

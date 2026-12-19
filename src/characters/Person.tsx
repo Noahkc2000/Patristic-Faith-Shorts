@@ -250,6 +250,10 @@ export type RigLife = {
    *  finished blends from where the arms/face ARE, not from the previous key (removes the hand/face POP when keys are closer
    *  than 0.6 s / 0.9 s). Keys further apart render pixel-identical to the built-in blend. See src/engine/motion/Inertialize.ts. */
   poseBlend?: 'inertial';
+  /** Ultra T15 (opt-in): the `hands` targets are given in the GROUND frame (the feet, as the scene sees the figure) instead of
+   *  the body's own frame, so a hand pinned to a door, a table or another person does not ride up and down with the breath
+   *  or rock with the idle sway. The rig removes its own bob and sway from the targets before it solves the arms. */
+  handsGround?: boolean;
   /** opt-in (2026-12-18, walk upgrade P2): the feet come from a DISTANCE-matched stride (`walkAt()` / `strideAtDistance()` in
    *  src/engine/motion/Gait.ts) instead of the built-in clock stride, so a walk can start, slow down and stop with the planted
    *  foot locked to the ground. fwd/lift in rig units (+ = ahead / up), pitch in degrees. armL/armR = hand travel along the walk
@@ -869,7 +873,8 @@ export const Person: React.FC<PersonProps> = ({
   const hA = handTargets(ps.prev, t, seed, talking);
   const hB = handTargets(ps.cur, t, seed, talking);
   const poseKeys: [number, Pose][] = poses ?? [[-1e9, pose]];
-  const hands0 = handsProp ?? (life?.poseBlend === 'inertial' && poseKeys.length > 1 && !life?.gestureSnap
+  const gndPt = (q: Pt): Pt => { const a = (-sway * Math.PI) / 180, gx = q[0], gy = q[1] - bob; return [gx * Math.cos(a) - gy * Math.sin(a), gx * Math.sin(a) + gy * Math.cos(a)]; };
+  const hands0 = handsProp && life?.handsGround ? {l: gndPt(handsProp.l), r: gndPt(handsProp.r)} : handsProp ?? (life?.poseBlend === 'inertial' && poseKeys.length > 1 && !life?.gestureSnap
     ? (() => { const ws = trackWeights(poseKeys, t, 0.6); const l: Pt = [0, 0], r: Pt = [0, 0];
         ws.forEach((w, k) => { const h = handTargets(poseKeys[k][1], t, seed, talking); l[0] += h.l[0] * w; l[1] += h.l[1] * w; r[0] += h.r[0] * w; r[1] += h.r[1] * w; });
         return {l, r}; })()

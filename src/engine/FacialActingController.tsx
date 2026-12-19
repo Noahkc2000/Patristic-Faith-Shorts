@@ -365,9 +365,19 @@ export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing,
   const usePose = autoPose && !p.pose && !p.poses && !p.hands && !p.hold && A.pose;
   // Person mirrors lookX/turn itself when flipped — feed it values in its own (unflipped) frame
   const lx = (o.lookX + (aim?.[0] ?? 0) * dir) * (p.flip ? -1 : 1);
+  // Ultra T15 (opt-in, life.handsGround): hands pinned to a place in the world are taken back through this body motion
+  // (the rise, slump, lean and squash of the acting), so the body can act while the hand stays exactly on its object.
+  const pinned = p.hands && p.life?.handsGround ? (() => {
+    const fs_ = p.flip ? -1 : 1, a = (-o.bodyRot * Math.PI) / 180;
+    const inv = (q: [number, number]): [number, number] => {
+      const X = q[0] * fs_, Y = q[1] - o.bodyDy;
+      return [((X * Math.cos(a) - Y * Math.sin(a)) / o.bodySx) * fs_, (X * Math.sin(a) + Y * Math.cos(a)) / o.bodySy];
+    };
+    return {hands: {l: inv(p.hands.l), r: inv(p.hands.r)}};
+  })() : undefined;
   return (
     <g transform={`translate(${x} ${y + o.bodyDy * (p.scale ?? 1)}) rotate(${o.bodyRot}) scale(${o.bodySx} ${o.bodySy}) translate(${-x} ${-y})`}>
-      <Person {...p} t={t}
+      <Person {...p} {...pinned} t={t}
         faceParams={facePost ? facePost(face0) : face0}
         faceExtras={<FaceFx fx={fxAdd ? {...A.fx, tears: Math.max(A.fx.tears, fxAdd.tears ?? 0), glisten: Math.max(A.fx.glisten, fxAdd.glisten ?? 0), sweat: holy ? 0 : Math.max(A.fx.sweat, fxAdd.sweat ?? 0), flush: holy ? 0 : Math.max(A.fx.flush, fxAdd.flush ?? 0)} : A.fx} t={t} skinShade={p.look.skinShade} seed={p.seed ?? 0} />}
         headOffset={[(o.headOffset[0] + (headAdd?.[0] ?? 0)) * (p.flip ? -1 : 1), o.headOffset[1] + (headAdd?.[1] ?? 0)]}

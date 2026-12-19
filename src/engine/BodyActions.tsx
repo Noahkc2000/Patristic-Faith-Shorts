@@ -18,7 +18,9 @@ import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {CharacterRig, CharacterRigProps} from './CharacterRig';
 import {contactShadowFor} from './CinematicLife';
-import {bodyAt, clothLag, Plan, BodyState, HIP, SIT_DROP, KNEEL_DROP, bowDrop, clamp, fromUpper, P, Ctx} from './MotionLibrary';
+import {bodyAt, clothLag, Plan, BodyState, HIP, SIT_DROP, KNEEL_DROP, bowDrop, clamp, fromUpper, P, Ctx, REST, actorXf, ActorXf} from './MotionLibrary';
+export {actorXf};
+export type {ActorXf};
 import {CharacterStyleContext} from '../characters/Person';
 import {mannerismAt, MannerismPlan} from './motion/Mannerisms';
 
@@ -46,14 +48,16 @@ export type BodyActorProps = Omit<CharacterRigProps, 'pose' | 'lift' | 'shadow' 
   /** mastery 2026-12-17 (opt-in): idle mannerisms (src/engine/motion/Mannerisms.ts) — used only while the plan leaves the hands
    *  at rest (no action is using them). Plan them with the SAME seed as this actor. */
   mannerisms?: MannerismPlan;
+  /** Ultra T15 (opt-in): change the body state the plan gives before it is drawn (add a lean against a load, a bend, a step) */
+  poseAdd?: (st: BodyState, t: number) => BodyState;
+  /** Ultra T15 (opt-in): where the hands must be ON SCREEN (px) this frame; a side left out keeps the plan's hand. The actor
+   *  turns the point back through its own lean, bend, sink and breath, so the hand lands exactly there if the arm can reach. */
+  handsAt?: (st: BodyState, xf: ActorXf) => {l?: P; r?: P} | null | undefined;
+  /** Ultra T15 (opt-in): draw ONLY the arms and hands (a second pass over something held in front of the body) */
+  armsOnly?: boolean;
 };
 
-/** The current body state (for scenes that want to attach things: a held torch's flame, the other person's reaction). */
-export function useBodyState(plan: Plan, t: number, ctx: Ctx = {}) {
-  return bodyAt(t, plan, ctx);
-}
-
-export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder, seat = true, fabric = 1, propAt, shadow = true, debug, inPlace, mannerisms, ...p}) => {
+export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder, seat = true, fabric = 1, propAt, shadow = true, debug, inPlace, mannerisms, poseAdd, handsAt, armsOnly, ...p}) => {
   const styleCtx = React.useContext(CharacterStyleContext);
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -68,9 +72,10 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
   const st0 = bodyAt(t, plan, ctx);
   // idle mannerisms fill the hands only while the plan is not using them
   const mf = mannerisms && !st0.hands && st0.legs === 'stand' && !st0.walk?.k ? mannerismAt(t, mannerisms) : null;
-  const st: BodyState = mf && mf.w > 0 ? {...st0, hands: mf.hands ?? st0.hands, handShape: mf.hands ? {...(st0.handShape ?? {}), ...(mf.handShape ?? {})} : st0.handShape,
+  const st1: BodyState = mf && mf.w > 0 ? {...st0, hands: mf.hands ?? st0.hands, handShape: mf.hands ? {...(st0.handShape ?? {}), ...(mf.handShape ?? {})} : st0.handShape,
     palmOut: mf.hands ? mf.palmOut : st0.palmOut, pitch: st0.pitch + mf.pitch, tilt: st0.tilt + mf.tilt, lookX: st0.lookX + mf.lookX,
     lookY: st0.lookY + mf.lookY, lean: st0.lean + mf.lean, dx: st0.dx + mf.dx} : st0;
+  const st: BodyState = poseAdd ? poseAdd(st1, t) : st1;
   const flip = !!p.flip !== st.flip;
   const dir = flip ? -1 : 1;
   const dir0 = p.flip ? -1 : 1;                       // dx is measured along the ORIGINAL facing
@@ -107,6 +112,18 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
     autoPose: st.hands ? false : p.autoPose,
     ...(mf?.armsBehind ? {armsBehind: mf.armsBehind} : {}),
   } as CharacterRigProps;
+  // Ultra T15: hands pinned to points on screen (a door, a stone, another person). The targets are turned back through this
+  // actor's own transforms; the rig then removes its breath and sway (life.handsGround); the idle weight shift is off.
+  if (handsAt) {
+    const want = handsAt(st, actorXf(st, {x: X, y: Y, scale: s, flip: p.flip, frontK, holy, inPlace}));
+    if (want && (want.l || want.r)) {
+      const xf = actorXf(st, {x: X, y: Y, scale: s, flip: p.flip, frontK, holy, inPlace});
+      const cur = (common.hands ?? REST) as {l: P; r: P};
+      common.hands = {l: want.l ? xf.inv(want.l) : cur.l, r: want.r ? xf.inv(want.r) : cur.r};
+      common.life = {...(common.life ?? {}), handsGround: true};
+      common.weight = false; common.autoPose = false;
+    }
+  }
   // the facial-acting head offset is added in screen terms (ActingPerson mirrors it)
   (common as {headAdd?: [number, number]}).headAdd = [st.headX * dir, st.headY];
 
@@ -134,6 +151,10 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
     return [rx + px * Math.cos(a) - py * Math.sin(a), ry - lift + px * Math.sin(a) + py * Math.cos(a)];
   })() : undefined;
 
+  if (armsOnly) {
+    const arms = <CharacterRig {...common} layer="arms" feetHidden />;
+    return <g transform={rootT}>{split ? <g transform={upperT}>{arms}</g> : arms}</g>;
+  }
   return (
     <g>
       <defs>

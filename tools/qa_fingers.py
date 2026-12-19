@@ -172,7 +172,7 @@ def main():
         # --- contacts: the hand is where the plan promised
         for c in contacts:
             cp = c['scr'].get('c')
-            if not cp:
+            if not cp or 'tol' not in c['info']:        # contact marks of src/engine/contact (Ultra T15) belong to tools/qa_contact.ts
                 continue
             cell = cell_of(cp)
             if cells and cell is None:
