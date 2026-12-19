@@ -65,7 +65,20 @@ for (const f of framesSorted) {
   const figs = [];
   for (const r of bodies) {
     if ((r.op ?? 1) < 0.3) continue;
-    const L = r.local, S = r.scr, I = r.info;
+    const S = r.scr, I = r.info;
+    let L = r.local;
+    if (I.sp) {
+      // a bending body (`spine`): the arm was solved in the chest's own frame and then carried with the chest. Take the
+      // shoulder, elbow and hand back into that frame, so every arm rule is judged against the chest it belongs to.
+      const th = -(I.sp.b * Math.PI) / 180, c = Math.cos(th), sn = Math.sin(th);
+      L = {...L};
+      for (const sd of ['L', 'R']) {
+        const S0 = I.sp['S' + sd], S1 = r.local['S' + sd];
+        if (!S0 || !S1) continue;
+        for (const k of ['E', 'H']) { const q = r.local[k + sd]; if (q) { const x = q[0] - S1[0], y = q[1] - S1[1]; L[k + sd] = [S0[0] + x * c + y * sn, S0[1] - x * sn + y * c]; } }
+        L['S' + sd] = S0;
+      }
+    }
     if (!S.SL || !S.SR) continue;
     const shPx = len(sub(S.SL, S.SR));
     const cx = (S.SL[0] + S.SR[0]) / 2, cy = (S.SL[1] + S.SR[1]) / 2;

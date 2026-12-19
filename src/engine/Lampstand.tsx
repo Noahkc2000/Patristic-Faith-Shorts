@@ -23,6 +23,7 @@ import {CharacterStyleContext, withCleanBeard, type Look} from '../characters/Pe
 import {makeFaceLife} from './face/FaceLife';
 import {mannerismAt, mannerismPlan, type MannerismPlan, type MannerismOpts} from './motion/Mannerisms';
 import {type Wind} from './secondary/WindField';
+import {idleStance, stanceAt, type StanceKey} from './motion/Spine';
 
 /* ---------------- 1. the style context ---------------- */
 /** Full-body and medium shots (a figure about 350–700 px tall): hands a touch larger so they read. */
@@ -71,13 +72,18 @@ export type LampRigProps = RigP & {
   windAt?: number;
   /** degrees of hem lean per unit of wind speed (default −1.3, as in Goliath v3) */
   hemGain?: number;
+  /** BODIES THAT BEND (Ultra T06, waiting for the owner's yes, so OFF unless you ask for it): weight on one leg.
+   *  'idle' = the person shifts from foot to foot by themself every few seconds (listeners, anyone waiting);
+   *  a list = shifts at the moments you give (`[{at: 2.4, side: 'l'}]`, seconds, side = the foot that takes the weight).
+   *  It replaces the old whole-body sway. Holy figures get a quieter version. Or pass `spine={…}` yourself. */
+  stance?: 'idle' | StanceKey[];
 };
 
 /** CharacterRig with every approved switch on:
  *  round shoulders · true 3/4 head on any turn · inertial pose blending (no hand pops) · elbows kept at the sides when the
  *  hands are placed explicitly · the face engines · mannerisms · the shared wind on the hem.
  *  Every one can still be overridden by passing the prop yourself (e.g. `turnMode="slide"`, `elbowsAtSides={false}`). */
-export const LampRig: React.FC<LampRigProps> = ({fl, mann, wind, windAt, hemGain = -1.3, ...p}) => {
+export const LampRig: React.FC<LampRigProps> = ({fl, mann, wind, windAt, hemGain = -1.3, stance, ...p}) => {
   const f = fl?.at(p.t);
   const m = mann ? mannerismAt(p.t, mann) : null;
   const hemLag = wind ? hemGain * wind.speed(p.t, windAt ?? (typeof p.x === 'number' ? p.x : 0)) : undefined;
@@ -91,6 +97,9 @@ export const LampRig: React.FC<LampRigProps> = ({fl, mann, wind, windAt, hemGain
     // also when a mannerism places the hands (hand to chin, scratch by the ear): the rig audit caught the elbow folding 83 units
     // into the chest there (2026-12-18)
     ...((p.hands || mp.hands) && !p.elbows ? {elbowsAtSides: true} : {}),
+    // a bending body carries the weight shift itself: the old whole-figure sway is switched off with it
+    ...(stance && !p.spine ? {spine: stance === 'idle' ? idleStance(p.t, p.seed ?? 0, {holy: !!p.holy}) : stanceAt(stance, p.t, {holy: !!p.holy})} : {}),
+    ...(stance || p.spine ? {weight: false} : {}),
   };
   const pitch = (p.pitch ?? 0) + (m?.pitch ?? 0), tilt = (p.tilt ?? 0) + (m?.tilt ?? 0);
   if (!f || !fl) return <CharacterRig {...base} {...p} {...mp} pitch={pitch} tilt={tilt} life={life} />;
@@ -127,7 +136,7 @@ export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   {what: 'real step length + robe opening over the stride (life.feet, life.robeStride)', task: 'T13'},
   {what: 'pro look shading on characters (ProLook)', task: 'T21'},
   {what: 'drawn turnaround views (3/4, profile, back)', task: 'T05'},
-  {what: 'hip/shoulder split, torso twist, legs under clothes', task: 'T06'},
+  {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},
   {what: 'adult proportions and adult face option', task: 'T07'},
   {what: 'simulated robe, sleeve, hair and beard cloth', task: 'T12'},
 ];

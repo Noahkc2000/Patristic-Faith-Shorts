@@ -128,6 +128,9 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   NATURAL ARMS (Ultra T09, 2026-12-18): `armSolve="natural"` (Person prop, ON in LampRig) keeps elbows at the sides for
 #   NAMED poses too, lets the free hand hang, stops a hand at the face edge, and never pops. QA comp `ArmSolverTest` (pages
 #   0–2); pops: probe `--every 1` + `qa_rig.mjs --jumps`. Report: docs/research/ULTRA_2026-12/05_RIG_AUDIT.md §6.
+#   BODIES THAT BEND (Ultra T06 part 1, 2026-12-18, opt-in, waiting for the owner's yes): `<LampRig stance="idle">` or
+#   `stance={[{at, side}]}` / `spine={contrapposto(k, side)}` (src/engine/motion/Spine.ts, src/characters/SpineWarp.tsx):
+#   weight on one leg, side bend, chest turn; holy figures capped. QA comp `SpineBendTest`. Limits: 06b_BODY_BEND_BUILD.md.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).

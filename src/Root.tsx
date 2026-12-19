@@ -105,6 +105,7 @@ import {HandMasteryShapes} from './engine/HandMasteryShapes';
 import {HandMasteryTest} from './engine/HandMasteryTest';
 import {LampstandSwitchTest} from './engine/LampstandSwitchTest';
 import {ArmSolverTest} from './engine/ArmSolverTest';
+import {SpineBendTest} from './engine/SpineBendTest';
 import {ArmRealismTest, MannerismTest} from './engine/motion/ArmRealismTest';
 import {FaceActingSheet, FaceActingDemo, FACE_SHEET_PAGES} from './engine/FaceActingSheet';
 import {MotionLabTest} from './engine/MotionLabTest';
@@ -283,6 +284,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="HandMasteryTest" component={HandMasteryTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0, size: 1}} />
     <Composition id="LampstandSwitchTest" component={LampstandSwitchTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="ArmSolverTest" component={ArmSolverTest} durationInFrames={180} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
+    <Composition id="SpineBendTest" component={SpineBendTest} durationInFrames={210} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="ArmRealismTest" component={ArmRealismTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="MannerismTest" component={MannerismTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="HandMasteryShapes" component={HandMasteryShapes} durationInFrames={60} fps={FPS} width={W} height={H} defaultProps={{view: 'shapes' as const}} />

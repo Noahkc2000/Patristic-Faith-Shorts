@@ -48,6 +48,14 @@ const r = reachAt(t, 3.1, [104, -218], [190, -330]);   // r.hand, minimum jerk, 
 ```
 Holy figures: pass `holy: true` to the plan — only handOnChest, claspFront, holdWrist, lookDownUp, shiftWeight, slower.
 
+## Weight on one leg (Ultra T06, 2026-12-18 — opt-in until the owner says yes)
+Nobody stands square on both feet for long. `<LampRig stance="idle" …>` makes a person shift from foot to foot by
+themself (listeners, anyone waiting); `stance={[{at: 2.4, side: 'l'}]}` shifts on a chosen moment (a beat before a line,
+never on it). The hips slide and tilt first, the shoulders answer two frames later, the head stays level. For a reach or
+a lean add `spine={spineAdd(contrapposto(0.7, 'l'), sideBend(10))}` (src/engine/motion/Spine.ts). Holy figures are
+capped at a quiet shift. Not for crowds (each bending body is drawn eight times). Sheet: comp `SpineBendTest`.
+Limits and what is still missing: docs/research/ULTRA_2026-12/06b_BODY_BEND_BUILD.md.
+
 ## Checks (every draft with people)
 - `ArmRealismTest` pages 0–2 and `MannerismTest` pages 0–3 (`node tools/stills_jobs.mjs …`) when you change any of this.
 - Full-size stills of every shot: shoulders lift on raised arms? hands at the sides at rest? no twins? no forearm X?

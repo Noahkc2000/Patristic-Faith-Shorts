@@ -4,6 +4,8 @@ import {C} from '../theme';
 import {plantedStride} from '../engine/PhysicsEngine';
 import {drawTrueHand, poseAt, trueKind, HandOpts, TrueHandKind} from './HandModel';
 import {probeOn, probeTag, RigProbeMarks} from '../engine/qa/RigProbe';
+import {spineFrame, SpineWarp, type SpinePose} from './SpineWarp';
+export type {SpinePose} from './SpineWarp';
 
 /*
   ONE base body for every character, so everyone belongs in the same world.
@@ -176,6 +178,10 @@ export type PersonProps = {
    *  the body line, the upper arm never shorter than 0.55 of its length); (2) FACE GUARD: a forearm never crosses the face —
    *  the hand stops at the edge of the face on the elbow's side. Explicit `elbows` win over all of it. Default: off. */
   armSolve?: 'natural';
+  /** Opt-in (Ultra T06): a body that bends — weight on one leg (hips slide and tilt, shoulders tilt the other way, head stays
+   *  level), side bends, a turned chest. See SpineWarp.tsx and `contrapposto()` in src/engine/motion/Spine.ts. Absent = the
+   *  old stiff body, pixel-identical. */
+  spine?: SpinePose | null;
   /** opt-in (2026-12-10): HANGING crucifixion body, 0..1. The hands stay fixed on the beam (y −440, the `cross` pose height)
    *  while the body sags under them: arms in a Y, shoulders up, head sunk forward, knees bent; when alive (`hangHeave`) the
    *  body pushes up for a breath every 2.6–3.8 s and sags again. Needs a bare-legged look (kilt + loincloth). */
@@ -677,6 +683,7 @@ export const Person: React.FC<PersonProps> = ({
   elbowsAtSides = false,
   elbows: elbowsProp,
   armSolve,
+  spine,
   hang = 0,
   hangStyle = 'thief',
   hangHeave = true,
@@ -782,6 +789,13 @@ export const Person: React.FC<PersonProps> = ({
   const mouthOpen = talking && !viseme ? speech(t, seed) : 0;
   const browTalk = talking ? Math.max(0, Math.sin(t * 1.6 + seed)) * -3 : 0;
 
+  // SPINE (opt-in `spine`, SpineWarp.tsx): the head rides on the moved neck and stays level
+  const spF = hang > 0 ? null : spineFrame(spine, {hemFollow: look.short ? 0 : 0.6});
+  const spHead: Pt = spF ? (() => { const n = spF.chest([0, -436]); return [n[0], n[1] + 436] as Pt; })() : [0, 0];
+  if (spF) {
+    const hr = (headTilt * Math.PI) / 180;
+    lift = `translate(${(spHead[0] * Math.cos(hr) + spHead[1] * Math.sin(hr)).toFixed(2)} ${(-spHead[0] * Math.sin(hr) + spHead[1] * Math.cos(hr)).toFixed(2)}) ${lift}`;
+  }
   const hA = handTargets(ps.prev, t, seed, talking);
   const hB = handTargets(ps.cur, t, seed, talking);
   const poseKeys: [number, Pose][] = poses ?? [[-1e9, pose]];
@@ -818,7 +832,7 @@ export const Person: React.FC<PersonProps> = ({
   // walking arm swing (only on free resting arms): forward/back along the walk, opposite the same-side leg
   const swingK = feetOn && !handsProp && pose === 'idle' ? 1 : 0;
   const aL = feetOv ? feetOv.armL ?? 0 : stride.armL, aR = feetOv ? feetOv.armR ?? 0 : stride.armR;
-  const hands = swingK ? {l: [hands0.l[0] + wDir * aL, hands0.l[1] - Math.abs(aL) * 0.25] as Pt, r: [hands0.r[0] + wDir * aR, hands0.r[1] - Math.abs(aR) * 0.25] as Pt} : hands0;
+  const handsPre = swingK ? {l: [hands0.l[0] + wDir * aL, hands0.l[1] - Math.abs(aL) * 0.25] as Pt, r: [hands0.r[0] + wDir * aR, hands0.r[1] - Math.abs(aR) * 0.25] as Pt} : hands0;
   const shrug = (ps.cur === 'shrug' ? ps.p : 0) + (ps.prev === 'shrug' ? 1 - ps.p : 0);
   const shoulderY = -405 - 16 * shrug - hangK * (hangIcon ? 5 : 14) * (1 - heave * 0.4);
   // roundShoulders also moves the shoulder JOINT out to the torso edge (owner 2026-12-14: arms must leave the body at the
@@ -826,6 +840,22 @@ export const Person: React.FC<PersonProps> = ({
   const shX = roundShoulders ? 94 : 80;
   const SL: Pt = [-shX * build, shoulderY];
   const SR: Pt = [shX * build, shoulderY];
+  // SPINE: the arms are solved in the chest's own frame. A hand at rest hangs by gravity from its (moved) shoulder, a hand
+  // that holds on to the world (`spine.anchor`) stays where the scene put it, every other hand rides with the chest.
+  const hands: {l: Pt; r: Pt} = spF ? (() => {
+    const idleT = handTargets('idle', t, seed, talking);
+    const dR = armsReal ? realRestDelta(t, seed, build, !!roundShoulders) : {l: [0, 0] as Pt, r: [0, 0] as Pt};
+    const one = (k: 'l' | 'r', S0: Pt): Pt => {
+      const T = handsPre[k];
+      if (spine?.anchor?.[k]) return spF.handIn(S0, T, 'world') as Pt;
+      const dd = Math.hypot(T[0] - idleT[k][0] - dR[k][0], T[1] - idleT[k][1] - dR[k][1]);
+      const u = Math.max(0, Math.min(1, (90 - dd) / 50)), w = u * u * (3 - 2 * u);
+      if (w <= 0) return T;
+      const Hg = spF.handIn(S0, T, 'hang');
+      return [T[0] + (Hg[0] - T[0]) * w, T[1] + (Hg[1] - T[1]) * w];
+    };
+    return {l: one('l', SL), r: one('r', SR)};
+  })() : handsPre;
   const big = !!handsProp || BIG_POSES.includes(pose) || hangK > 0;
   if (hangK > 0 && !handsProp) {
     // the wrists are fixed on the beam at world y −440: in the sagging body's frame that is higher by hangDrop (+ the breath bob)
@@ -949,10 +979,15 @@ export const Person: React.FC<PersonProps> = ({
   };
   const realL = armsReal ? realArm(SL, hands.l, -1) : null;
   const realR = armsReal ? realArm(SR, hands.r, 1) : null;
-  const armL = realL ? realL.A : sideArm(SL, hands.l, -1);
-  const armR = realR ? realR.A : sideArm(SR, hands.r, 1);
+  const armL0 = realL ? realL.A : sideArm(SL, hands.l, -1);
+  const armR0 = realR ? realR.A : sideArm(SR, hands.r, 1);
   if (realL) { SL[0] = realL.S[0]; SL[1] = realL.S[1]; }
   if (realR) { SR[0] = realR.S[0]; SR[1] = realR.S[1]; }
+  // SPINE: carry the solved arms with the chest (the solve itself stayed in the chest's own frame, so every arm rule holds)
+  const SL0: Pt = [SL[0], SL[1]], SR0: Pt = [SR[0], SR[1]];
+  const armL = spF ? {E: spF.armOut(SL0, armL0.E) as Pt, H: spF.armOut(SL0, armL0.H) as Pt} : armL0;
+  const armR = spF ? {E: spF.armOut(SR0, armR0.E) as Pt, H: spF.armOut(SR0, armR0.H) as Pt} : armR0;
+  if (spF) { const cL = spF.chest(SL0), cR = spF.chest(SR0); SL[0] = cL[0]; SL[1] = cL[1]; SR[0] = cR[0]; SR[1] = cR[1]; }
   const riseL = realL ? realL.rise + 16 * shrug : 0, riseR = realR ? realR.rise + 16 * shrug : 0;
 
   const robeW = (yy: number) => 84 + (135 - 84) * ((yy + 430) / 430);
@@ -2570,10 +2605,12 @@ export const Person: React.FC<PersonProps> = ({
   // at ~40°, so in physical mode the edge shows the cheekbone only.
   const tqProfile = physEyes ? 0 : smooth((tqA - 0.62) / 0.38);
 
+  const spW = (kind: 'body' | 'feet', node: React.ReactNode) => (spF ? <SpineWarp f={spF} kind={kind} id={`${uid}sw`}>{node}</SpineWarp> : node);
+  const spNaz = () => (spF ? <g transform={`translate(${spHead[0].toFixed(2)} ${spHead[1].toFixed(2)})`}>{nazLocks()}</g> : nazLocks());
   if (layer === 'arms') {
     return (
       <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
-        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{nazLocks()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
+        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{spNaz()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
       </g>
     );
   }
@@ -2589,15 +2626,15 @@ export const Person: React.FC<PersonProps> = ({
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
           {!back && veilBack()}
         </g>
-        {hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : strideHem || (robeStride && feetOv) ? <g transform={`rotate(${-sway}) translate(0 ${-bob})`}>{feet()}</g> : feet()}
+        {spW('feet', hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : strideHem || (robeStride && feetOv) ? <g transform={`rotate(${-sway}) translate(0 ${-bob})`}>{feet()}</g> : feet())}
         {armsBehind?.l && arm(armL, SL, -1)}
         {armsBehind?.r && arm(armR, SR, 1)}
-        <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build} ${breathScale})`}>{body()}</g>
+        {spW('body', <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build} ${breathScale})`}>{body()}</g>)}
         {armsBehind?.l && arm(armL, SL, -1, 'upper')}
         {armsBehind?.r && arm(armR, SR, 1, 'upper')}
         {back && !(look.head === 'headcloth' || look.head === 'mantle') && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{veilBack()}</g>}
         {neckLen > 0 && !look.kilt && (
-          <g>
+          <g transform={spF ? spF.chestMatrix : undefined}>
             <rect x={-26} y={-440 - neckLen} width={52} height={neckLen + 22} rx={10} fill={look.skinShade} stroke={INK} strokeWidth={7} />
             <path d={`M -78 -432 Q 0 ${-392} 78 -432`} fill={look.bishop ? "#FBF8F0" : look.robe} stroke={INK} strokeWidth={7} />
           </g>
@@ -2779,13 +2816,13 @@ export const Person: React.FC<PersonProps> = ({
                 </g>
               )}
               {draw(over)}
-              {nazLocks()}
+              {spNaz()}
             </>
           );
         })()}
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined && armL.H[1] > -330 ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
-        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
+        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!back && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}
         {look.tefillin && !back && (
