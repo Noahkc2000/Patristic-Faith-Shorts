@@ -56,6 +56,13 @@ a lean add `spine={spineAdd(contrapposto(0.7, 'l'), sideBend(10))}` (src/engine/
 capped at a quiet shift. Not for crowds (each bending body is drawn eight times). Sheet: comp `SpineBendTest`.
 Limits and what is still missing: docs/research/ULTRA_2026-12/06b_BODY_BEND_BUILD.md.
 
+## Turning to look (Ultra T05, 2026-12-18 — opt-in until the owner says yes)
+A person never turns as one stiff block. The eyes go first, the head follows about 0.05 s later, the chest and hips later
+still and only about half as far (measured: chest 52 %, hips 42 % of the head's turn). A quick 90° head turn takes about
+0.32 s, a calm one about 0.5 s; people blink on any turn over about 33°. `turnAt([{at, to, pace?, whole?}], t, {holy})`
+(src/engine/motion/Turn.ts) returns `yaw`, `bodyYaw`, `lookX` and `blink` (pass it as `eyesClosed`) for the rig's true turnaround. `whole: true`
+= the feet turn too (walking off, turning his back). Holy figures: 1.25× slower, no blink snap.
+
 ## Checks (every draft with people)
 - `ArmRealismTest` pages 0–2 and `MannerismTest` pages 0–3 (`node tools/stills_jobs.mjs …`) when you change any of this.
 - Full-size stills of every shot: shoulders lift on raised arms? hands at the sides at rest? no twins? no forearm X?

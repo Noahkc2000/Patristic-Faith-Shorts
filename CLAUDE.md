@@ -131,6 +131,10 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   BODIES THAT BEND (Ultra T06 part 1, 2026-12-18, opt-in, waiting for the owner's yes): `<LampRig stance="idle">` or
 #   `stance={[{at, side}]}` / `spine={contrapposto(k, side)}` (src/engine/motion/Spine.ts, src/characters/SpineWarp.tsx):
 #   weight on one leg, side bend, chest turn; holy figures capped. QA comp `SpineBendTest`. Limits: 06b_BODY_BEND_BUILD.md.
+#   TRUE TURNAROUND (Ultra T05 part 1, 2026-12-18, opt-in, waiting for the owner's yes): `yaw` (degrees; 0 front, 90 profile,
+#   180 back, every angle between, no swap frame) + `bodyYaw` on LampRig/Person (src/characters/Turnaround.ts); acted turns
+#   from `turnAt()` (src/engine/motion/Turn.ts: eyes, head, then body). QA comp `TurnaroundTest`. No walking near 90° yet;
+#   limits: docs/research/ULTRA_2026-12/07b_TURNAROUND_BUILD.md §4.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).

@@ -42,6 +42,14 @@ and OTS reverses need people who face each other: `turnMode="threeQuarter"` with
 (features toward the turned side, far eye narrower, side nose, the back ear); ±0.8…1 is near profile (the nose breaks the
 silhouette). Use it for every conversation, listener and reaction CU; keep `turn` 0 only for icon-like frontal shots.
 
+**True turnaround (Ultra T05, 2026-12-18, opt-in until the owner says yes):** `yaw` (degrees) on `LampRig` / `Person` turns the
+WHOLE figure through every angle with no jump: 0 front, 30 three-quarter, 60 near side, 90 profile (one eye, nose and chin
+on the outline, ear mid-head), 135 from behind, 180 back. `bodyYaw` lets the body turn less than the head (a look over the
+shoulder). For a turn that moves like a person, take both from `turnAt()` in src/engine/motion/Turn.ts (eyes first, head,
+then body; a blink on big turns; holy figures unhurried). Use ±50…70 for two people facing each other; true profile only
+for a deliberate two-shot or a walk-on, never for the speaker of a key line; no walking near 90° yet. QA comp
+`TurnaroundTest` (pages 0–3). Limits: docs/research/ULTRA_2026-12/07b_TURNAROUND_BUILD.md §4.
+
 ## 2. Staging in depth (blocking)
 - **Never a line of people parallel to the lens.** Put them on a DIAGONAL that recedes into the frame: the nearest one bigger
   and cut by the frame edge, the subject in the middle third, others further back and smaller.

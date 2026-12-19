@@ -21,3 +21,5 @@ export * as Mannerisms from './Mannerisms';
 export * as BodyTiming from './BodyTiming';
 export {mannerismPlan, mannerismAt, groupMannerisms, auditMannerisms, MANNERISMS, minJerk} from './Mannerisms';
 export {lookTurn, reachAt, reachDuration, SIT_STAND} from './BodyTiming';
+// Ultra T05 (2026-12-18): how a person turns (eyes, head, then body) for the rig's true turnaround (yaw / bodyYaw)
+export {turnAt, turnDuration} from './Turn';

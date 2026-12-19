@@ -10,7 +10,7 @@ Status: todo · doing · done · blocked (say why). One line of what was learned
 | T02 | Benchmark against the best 2D work | done | 2026-12-18 | (T02–T04 commit) | `02_BENCHMARK.md`. 59-row scorecard with our values. Biggest gaps: pro rigs hold 5 drawn views (we have 2), bodies are held on poses and moved fast (we ease every frame), light on characters is planned shapes from colour keys (we have 0 keys). 12 ranked changes in Section C. |
 | T03 | Owner's-eye checklist | done | 2026-12-18 | (T02–T04 commit) | `03_OWNER_EYE.md` + frame-critic `references/OWNER_EYE_CHECKLIST.md`. 127 kinds of mistake in 13 groups. Top repeats: wrong face for the moment (16 rounds), words on screen (14), bent-wrong elbows (12), props that read as something else (12). No tool looks at the SOLVED rig: build the rig probe first (§2.0). |
 | T04 | One switch for everything approved | done | 2026-12-18 | (T02–T04 commit) | `04_ONE_SWITCH.md`. `src/engine/Lampstand.tsx` (LampstandStyle, LampRig, lampLook). Found round shoulders silently off in Christmas, Santa, Goliath. code_check warns in new folders. |
-| T05 | True turnaround views | todo | | | |
+| T05 | True turnaround views | PART done (standing figure, every angle 0–180°, head and body separately, acted turns) | 2026-12-19 | (turnaround commit) | `07_TURNAROUND_RESEARCH.md` + `07b_TURNAROUND_BUILD.md`. Opt-in `yaw` + `bodyYaw` on Person/LampRig (`src/characters/Turnaround.ts`: one continuous ball-head model, no drawing swap), `turnAt()` in `motion/Turn.ts` (eyes, head, body; blink). QA comp `TurnaroundTest` pages 0–3. Golden 60/60 identical; slow turn 0 pop frames. NOT built: walking in profile (T11), drawn side-view body details (T07/T12), props turning with the hand (T10), seated/kneeling/hanging turned. Waiting for the owner's yes on the sheet. |
 | T06 | A body that bends like a body | PART done (weight shift, side bend, chest turn) | 2026-12-18 | (body bend commit) | `06_BODY_BEND_RESEARCH.md` + `06b_BODY_BEND_BUILD.md`. Opt-in `spine` on Person (`SpineWarp.tsx`: six bands cut with masks), presets in `motion/Spine.ts` (`contrapposto`, `sideBend`, `chestTurn`, `stanceAt`, `idleStance`), `LampRig stance=` (OFF until the owner says yes). Sheet `SpineBendTest`: audit 0 FAIL, 0 pops. Silhouette test only partly passed (short wide body). STILL TO DO: free knee and foot, seated / kneeling / lying bodies, flank creases. |
 | T07 | Proportions and an adult face option | todo | | | |
 | T08 | A full cast for any story | todo | | | |
@@ -43,13 +43,15 @@ Status: todo · doing · done · blocked (say why). One line of what was learned
 | T35 | The channel as a whole | todo | | | |
 
 ## Waiting on the owner
+- TRUE TURNAROUND (T05): look at `out/ultra/t05/turnaround_sheet.jpg` + `turn_strip_christ.jpg` and say yes / what to change. It stays off (opt-in `yaw`) until then.
+- BODIES THAT BEND (T06): turn on for all new videos, or keep off until the taller bodies (T07)? Asked 2026-12-18, no answer yet: OFF.
 - Should the three finished videos with the missing round shoulders (Christmas, Santa, Goliath) be fixed if they are ever re-rendered? Default: leave them as published.
 - Stepped bodies (hold each body drawing 2 frames, benchmark C2) is a LOOK change: needs a 5-second A/B sample before any use (planned inside T14).
 - Three reference videos the owner admires, to measure the scorecard rows that have no published number.
 - Goliath v3.3 still has arm and staging problems the new rig audit found (`05_RIG_AUDIT.md` §3c; picture `out/ultra/t09/rig_audit_evidence.jpg`): Goliath's spear arm grows from his chest in the hook shot, every soldier's staff arm folds into the body, a spear crosses a face at 0:15, David's head hides Goliath at 0:26. Fix and re-render v3.4, or leave it as published? Default: leave; new videos get the fixes.
 
 ## Notes for the next chat
-- Order from here (prompt Part 8): (rig probe + T09 detector + T32 golden frames: DONE) → (T09 arm solver: DONE) → (T06 part 1: DONE) → T05 → T05 → T11 → T10 → T12 → T07 → T08 → movement → world/camera → story/sound → T33, T34, T35.
+- Order from here (prompt Part 8): (rig probe + T09 detector + T32 golden frames: DONE) → (T09 arm solver: DONE) → (T06 part 1: DONE) → (T05 part 1: DONE) → T11 → T10 → T12 → T07 → T08 → movement → world/camera → story/sound → T33, T34, T35.
 - The stills tool passes props as `'Comp:30:{"page":1}'`; rigs must be drawn INSIDE an `<svg>` (CharacterRig returns a `<g>`).
 - After ANY edit to Person.tsx / CharacterRig / engine files used by finished videos: `GL=angle node tools/qa_golden.mjs` must print PASS (≈ 5 min). After changing a QA sheet on purpose: `--make --only <Comp>`.
 - Rig audit of any comp: `GL=angle node tools/probe_scene.mjs <Comp> --every 3` (4–7 min for a Short) then `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8`. To test an OLD version of a video: extract its scene files with `git show <commit>:<path>` into a temp folder with its own entry file, pass `--entry`, delete the folder after.

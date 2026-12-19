@@ -80,10 +80,12 @@ for (const f of framesSorted) {
       }
     }
     if (!S.SL || !S.SR) continue;
-    const shPx = len(sub(S.SL, S.SR));
+    let shPx = len(sub(S.SL, S.SR));
     const cx = (S.SL[0] + S.SR[0]) / 2, cy = (S.SL[1] + S.SR[1]) / 2;
     if (cx < -VW * 0.1 || cx > VW * 1.1 || cy < -VH * 0.1 || cy > VH * 1.2) continue;   // off screen
     const head = heads[r.rid];
+    // a turned figure's shoulders come together on screen: size it from its head instead (shoulders ≈ 1.5 head radii apart)
+    if (I.yaw && head?.scr?.r && head?.scr?.c) shPx = Math.max(shPx, 1.5 * len(sub(head.scr.r, head.scr.c)));
     if (ONLY_NAT && !I.nat) continue;
     const fig = {rid: r.rid, r, L, S, I, shPx, cx, cy, head, tiny: shPx < MINPX};
     figs.push(fig);
@@ -92,7 +94,10 @@ for (const f of framesSorted) {
     const box = [Math.round(Math.min(S.SL[0], S.SR[0], S.HL?.[0] ?? cx, S.HR?.[0] ?? cx) - shPx * 0.3), Math.round((head?.scr.t?.[1] ?? cy - shPx * 1.4)),
       Math.round(Math.max(S.SL[0], S.SR[0], S.HL?.[0] ?? cx, S.HR?.[0] ?? cx) + shPx * 0.3), Math.round(Math.max(S.HL?.[1] ?? cy, S.HR?.[1] ?? cy, cy + shPx * 1.2))];
     const add = (det, lvl, side, v, msg) => hits.push({det, lvl: lvl === 'FAIL' && shPx < SMALLPX ? 'WARN' : lvl, key: `${det}|${r.rid}|${side}`, f, val: v, who, what: msg, tmpl: msg.replace(/-?\d+(\.\d+)?/g, '#'), px: shPx, box});
-    if (fig.tiny || I.hang > 0) { /* too small to read, or crucified (its own rules) */ }
+    // a TURNED figure (`yaw`, true turnaround): its arms were solved in the front view and then turned with the body, so the
+    // front-view arm rules (elbow against the torso edge, chicken wing) do not describe what is on screen. Not judged yet.
+    const turned = Math.abs(I.byaw ?? I.yaw ?? 0) > 25;
+    if (fig.tiny || I.hang > 0 || turned) { /* too small to read, crucified (its own rules), or turned */ }
     else if (!I.back) {
       const b = I.build ?? 1, edge = (I.round ? 100 : 90) * b;
       const arms = {};

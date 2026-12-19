@@ -135,7 +135,7 @@ export const LAMPSTAND_APPROVED: {what: string; where: string; since: string}[] 
 export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   {what: 'real step length + robe opening over the stride (life.feet, life.robeStride)', task: 'T13'},
   {what: 'pro look shading on characters (ProLook)', task: 'T21'},
-  {what: 'drawn turnaround views (3/4, profile, back)', task: 'T05'},
+  {what: 'true turnaround: one angle turns head and body from front to profile to back (yaw= on LampRig / Person). Built 2026-12-18, sheet TurnaroundTest; walking in profile and held props in turned views still to build', task: 'T05'},
   {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},
   {what: 'adult proportions and adult face option', task: 'T07'},
   {what: 'simulated robe, sleeve, hair and beard cloth', task: 'T12'},
