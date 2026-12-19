@@ -140,7 +140,7 @@ const faceCover = (rid: string, c: Pt, r: number, frame: number): Cover | undefi
 const r1 = (v: number) => Math.round(v * 10) / 10;
 
 /** Invisible markers at rig points. `part="rig"` sits in the body frame, `part="head"` inside the head group. */
-export const RigProbeMarks: React.FC<{rid: string; part: 'rig' | 'head'; info?: Record<string, unknown>; pts: Record<string, Pt>}> = ({rid, part, info, pts}) => {
+export const RigProbeMarks: React.FC<{rid: string; part: 'rig' | 'head' | 'handl' | 'handr' | 'contact' | 'cell'; info?: Record<string, unknown>; pts: Record<string, Pt>}> = ({rid, part, info, pts}) => {
   const ref = useRef<SVGGElement>(null);
   const frame = Internals.Timeline.useTimelinePosition();
   useLayoutEffect(() => {

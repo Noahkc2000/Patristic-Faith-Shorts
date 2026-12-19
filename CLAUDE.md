@@ -142,6 +142,15 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   the END of the word that causes it; holy figures pass `holy`). Check: `npx tsx src/engine/face/qa_face.ts` (69 checks).
 #   QA comp `FaceConversationTest`. `face.age` + `face.teeth` wait for the owner's yes. Guide: face-acting
 #   references/STORY_BEATS_AND_CONVERSATION.md; build notes docs/research/ULTRA_2026-12/08_FACES_ROUND2.md.
+#   HANDS THAT HOLD (Ultra T10, 2026-12-19): every hand that holds, touches or meets something is placed with a PLAN from
+#   `src/engine/hands/TwoHands.ts` (`shaftHold`, `prayerHands`, `claspedHands`, `foldedHands`, `handOnChest`, `jarHold`,
+#   `scrollOpen`, `breadHands`, `cradle`, `handshake`, `leadByWrist`, `handOnShoulder`, `oneHand`; grips by object from
+#   `Grips.ts` `gripFor`) → `<LampRig {...rigProps(plan)} hold={…}>`; say what the hand does (`aim` shaft direction,
+#   `palm` [direction, toward camera], `point` finger direction), never guess `roll`/`flex`. Read `plan.notes`. The hand's
+#   view follows the FOREARM (level forearm for an upright staff / a bowl, rising forearms for prayer); each hand reaches
+#   only to the body's centre line. On every draft: `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>` (the
+#   FINGER COUNTER: covered hands, mittens, a hand off its object; also inside `qa_all.py --comp`). `handDetail: 'auto'`
+#   is ON in the switch (pass `viewZoom` = camera zoom). QA comp `HandJobsTest`. Guide: 09_HANDS_ROUND2.md §6–7.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
@@ -948,6 +957,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-18] MASTERY UPGRADE (owner: "step into the video", hands too big/awkward, "move how people move", faces, sound, camera): every new Christian-channel scene runs the channel-vision IMMERSION PASS and turns on the six opt-in layers (true hands, real arms + mannerisms, AU faces, living world, world sound, camera language card). Hands sized to the forearm (~0.95×, handSize 1.15 at full-body framing), never to the head; the right AMOUNT of background life per place/hour/mood/shot (planDensity can say QUIET); what is seen is heard; every camera move has a reason. Full rule: the ★★ MASTERY block at the top.
 * [2026-12-18] ONE SWITCH (Ultra T04): approved rig upgrades were being forgotten because they are switched on in four places (round shoulders were silently off in Christmas, Santa and Goliath). Every new Christian video uses `LampstandStyle` + `LampRig` + `lampLook` from src/engine/Lampstand.tsx; a newly approved upgrade is added THERE. Finished videos are not changed. Every draft also gets the owner's-eye checklist (frame-critic references/OWNER_EYE_CHECKLIST.md).
 * [2026-12-18] RIG AUDIT (Ultra T09/T32): the old checks read numbers typed in scene files, so mannerisms, named poses and anything painted over a face went unseen (the `staff` pose folded elbows on 133 figure-shots of Goliath v3.3 with no warning). Every Christian draft now gets `probe_scene.mjs` + `qa_rig.mjs`, and every shared rig/engine edit gets `qa_golden.mjs`. Look at each evidence picture before fixing; a WARN can be right for the story.
+* [2026-12-19] HANDS THAT HOLD (Ultra T10): hand views were being guessed with roll/flex numbers and a held prop cut through the wrist. Every hand that holds or touches something now comes from a plan in src/engine/hands/TwoHands.ts, and every Christian draft gets the finger counter (`tools/qa_fingers.mjs`). Learned: the hand's view follows the forearm; keep a held hand 60–90 units from the elbow; each hand reaches only to the centre line (no holding one's own wrist); a taken wrist needs a RISING forearm; a coin sticks out past the fingertips; a staff held in front ends below the chin; a blessing hand stays clear of long hair. Details: docs/research/ULTRA_2026-12/09_HANDS_ROUND2.md.
 * [YYYY-MM-DD] [the rule]
 
 

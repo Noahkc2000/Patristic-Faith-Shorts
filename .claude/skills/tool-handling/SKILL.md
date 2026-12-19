@@ -48,6 +48,17 @@ Name each hand's job in a code comment.
 If a hand pulls, the thing it pulls is visible and taut: a lead rope with a slight sag from the fist to the halter, a girth
 strap from the saddle through the fist, reins, a bucket rope. A fist pulling on nothing reads as a floating fist.
 
+## 4b. Solved grips and the finger counter (Ultra T10, 2026-12-19)
+
+For a NEW scene on the Christian channel, place the holding hands with a plan instead of typing hand targets and
+hand views: `src/engine/hands/TwoHands.ts` (`shaftHold` for any haft, staff, rope or strap in one or two hands;
+`jarHold`, `scrollOpen`, `cradle`, `breadHands`, `oneHand` with `gripFor({shape, d})` from `Grips.ts`), then
+`<LampRig {...rigProps(plan)} hold={…} />`. The plan gives the hand shape, the view (fingers across the haft, thumb
+toward its upper end) and the contact points, and warns in `plan.notes` when the arm cannot reach. A tool with two
+hands is ONE drawing passed through `bothHands()` so each half is layered with its own hand.
+Then run `GL=angle node tools/qa_fingers.mjs <name> 'Comp:FRAME'` on the start, middle and end of the action.
+Rules and numbers: `docs/research/ULTRA_2026-12/09_HANDS_ROUND2.md` §7.
+
 ## 5. QA (full-size crops of the hands at the start, middle and end of the action)
 ☐ can a stranger say what the tool is and how it is held in 1 s? · ☐ each hand's job is different and readable
 ☐ handles/edges visible above or between the fingers · ☐ no crossed arms, no stacked fists, no L-arms (elbow above the hand

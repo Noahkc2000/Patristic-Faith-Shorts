@@ -67,3 +67,22 @@ For every hand ≥ 40 px on screen, at full size:
 4. Size: hand length ≤ the forearm; never bigger than the face.
 5. Do the two hands do different things?
 6. Phone size (scale 0.36): does the shape still read (point, fist, open palm, grip)?
+
+## 7. Hands that HOLD something: use a plan (Ultra T10, 2026-12-19)
+
+Do not guess `roll` / `flex` for a hand that holds, touches or meets something. Use the plans and say what the hand does:
+
+- `src/engine/hands/Grips.ts` `gripFor({shape, d})`: the grip a real hand uses for 16 object shapes, with its reason.
+- `src/engine/hands/TwoHands.ts`: `shaftHold`, `prayerHands`, `claspedHands`, `foldedHands`, `handOnChest`,
+  `cuppedHands`, `jarHold`, `scrollOpen`, `breadHands`, `cradle`, `handshake`, `leadByWrist`, `handOnShoulder`,
+  `oneHand` → `<LampRig {...rigProps(plan)} hold={…} />`. Read `plan.notes`.
+- `trueHand` intent options: `aim` (direction of the held shaft, degrees), `thumbTo`, `palm: [direction, towardCamera]`,
+  `point` (finger direction). New shapes: `ball`, `lateral`, `platform`, `hug`.
+- One object in two hands: `bothHands(plan.hands, <object in figure coordinates/>, id)` from `HeldProps.tsx`.
+- Check the picture, not the numbers: `GL=angle node tools/qa_fingers.mjs <name> 'Comp:FRAME'` (HIDDEN, MITTEN,
+  CONTACT, ALONG, AIM, COVERED; evidence sheets beside the report).
+
+The seven rules with numbers (forearm first, 60–90 units from the elbow, reach ends at the centre line, rising forearm
+for a taken wrist, coin past the fingertips, staff below the chin, blessing clear of the hair):
+`docs/research/ULTRA_2026-12/09_HANDS_ROUND2.md` §7. Sheet: composition `HandJobsTest` (page 8 and 9 = view finders
+that show every hand shape from eight sides).

@@ -12,7 +12,7 @@
   "FaceUpgradeTest-00030": "bf25643904db8be1b5110a9b1adbd0de",
   "FaceHairTest-00000": "cd1d2a4a1c44a7cad03d7cd21ae568da",
   "HandDefinitionTest-00000": "92aee71d2cc50c73aed46b83e350de92",
-  "LampstandSwitchTest-00030": "d4abf95e997fec60ed6f4a752280878c",
+  "LampstandSwitchTest-00030": "590ad26206bc70d15a2cbdd29ca49df0",
   "ArkCode-00207": "79858b4430d259651644a847183cd874",
   "ArkCode-00777": "7c4e0d9422ff352893137d14645e77ca",
   "ArkCode-01382": "2a11d55a0bdfbbd1bd9d295fd1868733",
@@ -59,9 +59,10 @@
   "GoliathVideoV3-00180": "15940778a807006264492a303689b5cb",
   "GoliathVideoV3-00676": "61057f0d0834f5008e0aeaf26b33b298",
   "GoliathVideoV3-01202": "8fc9651bbb39dd90a24e5cb89475f63f",
-  "ArmSolverTest-00030": "6722bea30f36175592e943130d827096",
-  "SpineBendTest-00030": "54ce547c05948411a6cbe58fc66f3991",
-  "TurnaroundTest-00030": "8bbe1cbd381ddfa66aa1e4ea8c323c23",
-  "FaceConversationTest-00140": "662f9fd939edafe23f1f268e72aaf07d"
+  "ArmSolverTest-00030": "8407e0d6cd6dfafebd2ff0e88cf4df55",
+  "SpineBendTest-00030": "a140f2d3a394eda95ba819672b51844c",
+  "TurnaroundTest-00030": "c903d09815155dbda6b6ad5faeb9c282",
+  "FaceConversationTest-00140": "662f9fd939edafe23f1f268e72aaf07d",
+  "HandJobsTest-00030": "92af8dbf93670f34a83fe09556ab3609"
  }
 }

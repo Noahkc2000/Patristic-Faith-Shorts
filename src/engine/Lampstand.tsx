@@ -35,6 +35,7 @@ export const LAMPSTAND_STYLE = {
   handModel: 'true' as const,          // 2026-12-18 true finger lengths, grips by object width
   handSize: 1.15,                      // 2026-12-18 full-body framing
   arms: 'real' as const,               // 2026-12-18 shoulder rises with the arm, no twin arms
+  handDetail: 'auto' as const,         // 2026-12-19 a held prop no longer cuts the wrist; small hands drawn simpler (pass viewZoom = the camera zoom)
 };
 /** MCU and closer: hands at true size. */
 export const LAMPSTAND_STYLE_CLOSE = {...LAMPSTAND_STYLE, handSize: 1.0};
@@ -160,6 +161,7 @@ export const LAMPSTAND_APPROVED: {what: string; where: string; since: string}[] 
   {what: 'mannerisms while the hands are free', where: 'LampRig mann=', since: '2026-12-18'},
   {what: 'one wind per shot on the robe hem', where: 'LampRig wind=', since: '2026-12-18'},
   {what: 'natural arm solver: elbows at the sides for NAMED poses too, free hand hangs relaxed, hand stops at the face edge', where: 'LampRig armSolve=', since: '2026-12-18'},
+  {what: 'hand detail by size: a held prop never cuts the wrist, small hands get thicker lines and fewer details (a fix under the defined-hands rule)', where: 'style handDetail', since: '2026-12-19'},
 ];
 /** built, but NOT in the switch until the owner has seen a sample sheet and said yes */
 export const LAMPSTAND_PENDING: {what: string; task: string}[] = [

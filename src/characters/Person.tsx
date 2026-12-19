@@ -2,7 +2,7 @@ import React, {useId} from 'react';
 import {RealShortFront, RealBobFront, RealBobBehind, RealNazareneFront, RealNazEvenLock} from './RealHair';
 import {C} from '../theme';
 import {plantedStride} from '../engine/PhysicsEngine';
-import {drawTrueHand, poseAt, trueKind, HandOpts, TrueHandKind} from './HandModel';
+import {drawTrueHand, poseAt, trueKind, viewAxis, fingersAcross, palmFacing, HandOpts, AnyHandKind} from './HandModel';
 import {probeOn, probeTag, RigProbeMarks} from '../engine/qa/RigProbe';
 import {spineFrame, SpineWarp, type SpinePose} from './SpineWarp';
 import {yawFrame, yawEye, profilePath, hairCut, frontHair, yawEars, yawArm} from './Turnaround';
@@ -34,7 +34,11 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
  *  straight (≥ ~18° bend, as in every measured point/reach); (3) the resting hands hang at the SIDES of the thighs
  *  (≈ shoulder x + 24, measured) instead of in front of them, and the two hands are never mirror twins (seeded per person:
  *  one a little higher / more forward, each drifting on its own rhythm). Off = pixel-identical. */
-export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handSize?: number; handStock?: number; arms?: 'real'}>({});
+export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handSize?: number; handStock?: number; arms?: 'real';
+  /** Ultra T10 (opt-in): how much of a true hand to draw. 'auto' picks by the hand's size on screen (rig scale x viewZoom):
+   *  under 30 px 'far' (index + a three-finger mass + thumb, no inner detail), under 62 px 'mid' (no nails or creases), else 'full';
+   *  thin lines never drop under about 1.5 px. `viewZoom` = the camera zoom of the shot when the scene scales the whole stage. */
+  handDetail?: 'auto' | 'full' | 'mid' | 'far'; viewZoom?: number}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -139,7 +143,7 @@ export type PersonProps = {
   /** opt-in TRUE-hand options per hand (only with CharacterStyleContext `handModel: 'true'`): kind (incl. 'hook', 'tripod', 'rest',
    *  'fan'), roll/pitch/flex/dev, gripD (held object diameter in rig units), curl, a timed `plan` of hand shapes (staggered
    *  fingers), size, slender. See .claude/skills/animation-physics/references/09_HANDS_MASTERY.md */
-  trueHand?: {l?: HandOpts & {kind?: TrueHandKind; size?: number}; r?: HandOpts & {kind?: TrueHandKind; size?: number}};
+  trueHand?: {l?: HandOpts & {kind?: AnyHandKind; size?: number}; r?: HandOpts & {kind?: AnyHandKind; size?: number}};
   /** opt-in (2026-12-14): rounder, sloped shoulders (deltoid curve) instead of the boxy robe corner. Subtle. */
   roundShoulders?: boolean;
   /** opt-in (mastery 2026-12-17): turn on `arms: 'real'` for this person only (see CharacterStyleContext). */
@@ -2494,16 +2498,73 @@ export const Person: React.FC<PersonProps> = ({
     const held = (side < 0 ? hold?.l : hold?.r) !== undefined;
     const palm = !!(side < 0 ? palmOut?.l : palmOut?.r);
     const L = 72 * (styleCtx.handSize ?? 1) * (o.size ?? 1);
-    const pose = poseAt(kind, t, seed + (side < 0 ? 0 : 7), held, palm, o, o.gripD !== undefined ? o.gripD / L : undefined, styleCtx.handStock ?? 1.3);
+    let pose = poseAt(kind, t, seed + (side < 0 ? 0 : 7), held, palm, o, o.gripD !== undefined ? o.gripD / L : undefined, styleCtx.handStock ?? 1.3);
     const key = `${side < 0 ? 'l' : 'r'}`;
-    const d = drawTrueHand(pose, {skin: look.skin, shade: look.skinShade ?? '#00000040', ink: INK, L, uid: `${uid}th`, inkW: L * 0.075}, held, key);
+    // Ultra T10 `aim`: turn the wrist (deviation, inside its limits) until the fingers cross the shaft the scene drew
+    let aimErr: number | undefined;
+    const R2D = 180 / Math.PI, D2R = Math.PI / 180;
+    const wrap180 = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180;
+    if (o.palm && o.roll === undefined) {
+      // the palm faces a direction in the picture: only the forearm's roll can do that
+      const s = side * Math.sin((o.palm[0] - ang) * D2R), cam = (o.palm[1] ?? 0) * D2R;
+      pose = {...pose, roll: Math.atan2(s * Math.cos(cam), -Math.sin(cam)) * R2D};
+    }
+    if (o.aim !== undefined) {
+      // a held shaft: line the grip up with it. Search the wrist (deviation, flexion, inside their limits) and which side of
+      // the hand shows; prefer the thumb toward the shaft's upper end.
+      const want = side * (o.aim - ang), f0 = pose.flex;
+      const lineOff = (a: number) => { const v = (((a - want) % 180) + 180) % 180; return Math.min(v, 180 - v); };
+      let best = {roll: pose.roll, dev: pose.dev, flex: pose.flex}, bc = Infinity;
+      for (const roll of o.roll !== undefined ? [pose.roll] : [pose.roll, 180 - pose.roll]) {
+        for (let dv = o.dev !== undefined ? pose.dev : -38; dv <= (o.dev !== undefined ? pose.dev : 26); dv += 2) {
+          for (let fx = o.flex !== undefined ? f0 : -44; fx <= (o.flex !== undefined ? f0 : 44); fx += 4) {
+            const [a, len] = viewAxis({dev: dv, flex: fx, roll, pitch: pose.pitch}, 'y');
+            const scr = (ang + side * a) * D2R;   // where the thumb side of the grip points in the picture
+            const thumbCost = o.thumbTo !== undefined ? Math.abs(wrap180(ang + side * a - o.thumbTo)) * 0.5 : 34 * Math.max(0, Math.sin(scr) + 0.15);
+            const c = lineOff(a) + Math.abs(dv) * 0.1 + Math.abs(fx - f0) * 0.16 + thumbCost + (len < 0.45 ? 40 : 0);
+            if (c < bc) { bc = c; best = {roll, dev: dv, flex: fx}; }
+          }
+        }
+      }
+      pose = {...pose, ...best};
+      aimErr = lineOff(viewAxis(pose, 'y')[0]);
+    } else if (o.point !== undefined) {
+      // the fingers point a direction in the picture: bend the wrist toward it as far as it goes
+      const want = side * (o.point - ang), f0 = pose.flex, d0 = pose.dev;
+      let best = {dev: pose.dev, flex: pose.flex}, bc = Infinity;
+      for (let dv = o.dev !== undefined ? d0 : -38; dv <= (o.dev !== undefined ? d0 : 26); dv += 2) {
+        for (let fx = o.flex !== undefined ? f0 : -66; fx <= (o.flex !== undefined ? f0 : 66); fx += 3) {
+          const [a, len] = viewAxis({dev: dv, flex: fx, roll: pose.roll, pitch: pose.pitch}, 'x');
+          const c = Math.abs(wrap180(a - want)) + Math.abs(dv - d0) * 0.1 + Math.abs(fx - f0) * 0.1 + (len < 0.5 ? 60 * (0.5 - len) : 0);
+          if (c < bc) { bc = c; best = {dev: dv, flex: fx}; }
+        }
+      }
+      pose = {...pose, ...best};
+      aimErr = Math.abs(wrap180(viewAxis(pose, 'x')[0] - want));
+    }
+    const ppu = scale * (styleCtx.viewZoom ?? 1), hpx = L * ppu;
+    const hdm = styleCtx.handDetail;
+    // 'auto': by the hand's size on screen. Without `viewZoom` the camera's own zoom is unknown, so the three-finger bundle
+    // is kept for hands under 22 px (a 1.8x punch-in still leaves them under the 40 px where every finger must count).
+    const detail = hdm === undefined ? undefined : hdm === 'auto' ? (hpx < (styleCtx.viewZoom === undefined ? 22 : 30) ? 'far' : hpx < 62 ? 'mid' : 'full') : hdm;
+    const inkW0 = L * 0.075;
+    const inkW = detail && detail !== 'full' ? Math.max(inkW0, (detail === 'far' ? 2.0 : 1.9) / ppu) : inkW0;
+    const innerW = detail && detail !== 'full' ? Math.max(1.1, inkW0 * 0.42, 1.45 / ppu) : undefined;
+    const d = drawTrueHand(pose, {skin: look.skin, shade: look.skinShade ?? '#00000040', ink: INK, L, uid: `${uid}th`, inkW, innerW, detail, seam: hdm !== undefined}, held, key);
+    const marks = probe ? (() => {
+      const pts: Record<string, Pt> = {w: [0, 0], x: [L, 0], h: pose.anchor === 'wrist' ? [16, 0] : d.anchor};
+      d.digits.forEach((dg) => dg.pts.forEach((q, i) => { pts[`${i === 0 ? 'a' : 'b'}${dg.finger}`] = q; }));
+      return <RigProbeMarks rid={uid} part={side < 0 ? 'handl' : 'handr'} info={{kind, L, detail: d.detail, held, side, skin: look.skin, ink: INK, roll: Math.round(pose.roll), dev: Math.round(pose.dev),
+        across: Math.round(fingersAcross(pose)), palm: Math.round(palmFacing(pose) * 100) / 100, anchor: pose.anchor, aim: o.aim ?? o.point, shaft: o.aim !== undefined, flex: Math.round(pose.flex), ang: Math.round(ang), aimErr: aimErr === undefined ? undefined : Math.round(aimErr * 10) / 10,
+        front: d.digits.filter((dg) => dg.front).map((dg) => dg.finger)}} pts={pts} />;
+    })() : null;
     const inner = pose.anchor === 'wrist' ? `translate(-16 0) scale(1 ${side})` : `scale(1 ${side}) translate(${-d.anchor[0]} ${-d.anchor[1]})`;
     const tr = `translate(${H[0]} ${H[1]}) rotate(${ang})`;
     const cid = `${uid}thc${key}`;
     return {
-      back: <g transform={tr}><g transform={inner}>{d.back}</g></g>,
+      back: <g transform={tr}><g transform={inner}>{d.back}{marks}</g></g>,
       front: held ? <g transform={tr}>
-        <clipPath id={cid}><rect x={-16} y={-400} width={800} height={800} /></clipPath>
+        <clipPath id={cid}><rect x={hdm !== undefined ? -4000 : -16} y={hdm !== undefined ? -4000 : -400} width={8000} height={hdm !== undefined ? 8000 : 800} /></clipPath>
         <g clipPath={`url(#${cid})`}><g transform={inner}>{d.front}</g></g>
       </g> : null,
     };
