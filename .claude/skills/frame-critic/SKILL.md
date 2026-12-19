@@ -9,6 +9,15 @@ The owner keeps finding things we should have caught (Paul's arms, a flickering 
 They are all visible in ONE full-size still per shot. This skill is the routine for finding them first.
 The owner is a beginner: report findings in plain words with the time code and the fix.
 
+## 0. The owner's-eye checklist (2026-12-18) — run it on EVERY draft
+`references/OWNER_EYE_CHECKLIST.md` lists every kind of mistake the owner has ever pointed out, grouped (arms, hands,
+through / in front / floating, faces, hair, movement, places, accuracy, confusing pictures, hook and camera, story, sound,
+process), with how many review rounds each came back in. The top ten are at the top of the file. Use it AFTER the automatic
+checks pass: they measure brightness, timing and cuts; they do not see meaning. Make the 1-fps sheet, one full-size still
+per shot and a phone-size copy (270 × 480), go through the groups in order, and write each finding as
+time · what is wrong · the fix. Which tool guards each line (and which have no guard yet):
+`docs/research/ULTRA_2026-12/03_OWNER_EYE.md`.
+
 ## 1. When
 - After the first draft render of any video, before you call it done or deliver it.
 - After every touch-up round: check the changed shots AND their neighbours (continuity).

@@ -67,6 +67,22 @@ not the distance-matched planner; its sound was planned with the world-sound too
 composition, so `SoundScene` does not appear in its code. The camera plan was checked with `tools/plan_camera.ts` from a
 JSON card, not from scene code.
 
+### 2b. Found while building T04: round shoulders were silently OFF in three videos
+`roundShoulders` is a `Person` PROP. Three videos wrote it on the LOOK instead (`{...l, hairReal: true, roundShoulders: true} as Look`
+in `src/goliath/GoliathCast.tsx:10`, `src/santa/SantaScenes.tsx:20`, and the Christmas cast). The rig never reads it there.
+
+| Video | set on the Look (ignored) | passed as a real prop |
+|---|---|---|
+| Unforgivable | 1 | 2 |
+| Hell | 0 | 5 |
+| Wise men | 3 | 6 |
+| Christmas | 1 | **0** |
+| Santa | 1 | **0** |
+| Goliath v2 + v3 | 2 | **0** (v3 only tells the mannerism planner) |
+
+So the round shoulders the owner asked for on 2026-12-14 are missing from Christmas, Santa and Goliath. The finished videos
+are not changed (they are published). The one switch (`04_ONE_SWITCH.md`) passes it as a real prop, and code_check now warns.
+
 ## 3. Engine files by real use (import graph of `src/`, test sheets not counted)
 
 | Group | Count | What |

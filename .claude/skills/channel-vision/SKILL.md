@@ -39,7 +39,8 @@ description: Christian channel — the OWNER'S VISION for how every video must l
    in a layer behind the subject in every shot longer than ~2 s — unless the planner says quiet.
 3. **The subject still wins**: background life sits further back, lower contrast and lower saturation; nobody crosses the
    subject's face or a key action (`protect`); extras never look at the camera; nothing in sync.
-4. **People**: true hands, real arms, mannerisms for anyone standing more than ~2 s, AU faces on every face ≥ ~90 px,
+4. **People**: draw every person through the ONE SWITCH `src/engine/Lampstand.tsx` (`<LampstandStyle>` + `<LampRig>` +
+   `lampLook()`; it turns on every approved rig upgrade so none is forgotten). Then: true hands, real arms, mannerisms for anyone standing more than ~2 s, AU faces on every face ≥ ~90 px,
    period-correct casting for every extra (object-truth CASTING_PROTOCOL.md).
 5. **Sound** follows the picture: what is seen is heard, at its distance, in its space; the hook line has only the voice.
 6. **Camera**: from the camera language card; the move has a motivation and lands on its word; eye-trace flows across cuts.

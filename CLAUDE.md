@@ -112,6 +112,13 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   video, CameraLanguage.ts checkCameraPlan, Rigs.ts jib/crane/wipe/rack/scale, tools/plan_camera.ts, tools/qa_eyetrace.py).
 #   Research + sources: docs/research/MASTERY_2026-12/00–06. QA comps HandMasteryTest, ArmRealismTest, MannerismTest,
 #   FaceMasterySheet, LivingWorldTest, SoundPlannerTest, CinematographyTest. Worked example: David vs Goliath v3.
+# ★★ ONE SWITCH + OWNER'S EYE (Ultra Upgrade T03–T04, 2026-12-18, Christian channel): every NEW video draws its people through
+#   `src/engine/Lampstand.tsx` — `<LampstandStyle close?>` + `<LampRig>` + `lampLook(look)` (+ `lampMannerisms`) — which turns
+#   on all 14 approved rig switches in one place (list `LAMPSTAND_APPROVED`; waiting for the owner's yes `LAMPSTAND_PENDING`).
+#   WHY: `roundShoulders` is a Person PROP; Christmas, Santa and Goliath wrote it on the LOOK, so it was silently off.
+#   code_check warns when a new video folder skips the switch. QA comp `LampstandSwitchTest`. And on EVERY draft, after the
+#   automatic checks pass, run `.claude/skills/frame-critic/references/OWNER_EYE_CHECKLIST.md` (every correction the owner has
+#   ever given, most-repeated first). Baseline, benchmark and task status: docs/research/ULTRA_2026-12/ (PROGRESS.md first).
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
@@ -916,6 +923,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-18] GOLIATH v2 + PHYSICS AUDIT (owner: "make sure all physics fit an appealing realistic physical movement in real life people … research and look these things up"): (1) walking arms swing ≈ 25° in total — feed walkers with `personWalk(rigGait(style), {load})` (motion/Gait.ts), never the rig's stiff ±5° default; a hand that carries swings less but still rides the step; a staff moves with the opposite foot; walkers move at a constant walkSpeed × scale px/s (no eased slides); (2) a knock-out has no stunned sway — head snap, near free-fall onto the knees, a gravity topple from the knees, landing on the word; (3) short tunics kneel with opt-in `kneelLegs` (+ `kneelTip` to fall from the knees), never the long robe pool. Details: skill LESSONS.md (Goliath v2).
 * [2026-12-18] NO MITTEN HANDS (owner: "make sure you are highly precise going forward and dont let hands on characters look like mits"): every new Christian-channel video sets `hands: 'defined'` in its CharacterStyleContext (fingers separated by thin lines, the thumb its own digit, a grip's fingers crossing OVER the shaft and stacked down it, never four bands along it); count the fingers on every hand ≥ 40 px at full size on every draft. Details: animation-physics 07 §1c; QA comp `HandDefinitionTest`.
 * [2026-12-18] MASTERY UPGRADE (owner: "step into the video", hands too big/awkward, "move how people move", faces, sound, camera): every new Christian-channel scene runs the channel-vision IMMERSION PASS and turns on the six opt-in layers (true hands, real arms + mannerisms, AU faces, living world, world sound, camera language card). Hands sized to the forearm (~0.95×, handSize 1.15 at full-body framing), never to the head; the right AMOUNT of background life per place/hour/mood/shot (planDensity can say QUIET); what is seen is heard; every camera move has a reason. Full rule: the ★★ MASTERY block at the top.
+* [2026-12-18] ONE SWITCH (Ultra T04): approved rig upgrades were being forgotten because they are switched on in four places (round shoulders were silently off in Christmas, Santa and Goliath). Every new Christian video uses `LampstandStyle` + `LampRig` + `lampLook` from src/engine/Lampstand.tsx; a newly approved upgrade is added THERE. Finished videos are not changed. Every draft also gets the owner's-eye checklist (frame-critic references/OWNER_EYE_CHECKLIST.md).
 * [YYYY-MM-DD] [the rule]
 
 

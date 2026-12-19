@@ -32,6 +32,11 @@ def ik_issues(lx, ly, side):
     if outward < -30 and side * (lx - S[0]) < 0: out.append('elbow folds in toward the stomach/chest (war v2 rule)')
     return out
 
+# folders that existed before the one switch (2026-12-18): their videos keep rendering exactly as they are
+LEGACY_FOLDERS = set('''ark brand canon characters christmas components creative data engine experiments figtree forgive fx god god2
+goliath hell hooks iota iota3d jobs jonah joseph lib longform lore manger moment moral oneeye prayer props sack santa scenes sets
+sheets stickman trinity unforgivable utils war wisemen'''.split())
+
 def check(text, path):
     issues = []
     stick = '/stickman/' in path.replace('\\', '/')
@@ -56,6 +61,21 @@ def check(text, path):
                 issues.append(('WARN', 'Christ with pose "blessing" (mirrored) — use pose="iconBlessing" + the Gospel in the other hand'))
         if re.search(r'<QuillHeld\b', text):
             issues.append(('WARN', 'QuillHeld — 1st-century writers use a reed pen: <ReedPenHeld/> (object-truth)'))
+        # ONE SWITCH (Ultra T04, 2026-12-18): a NEW Christian video folder must draw its people through src/engine/Lampstand.tsx
+        # (LampstandStyle + LampRig + lampLook), so no approved rig upgrade is forgotten. Old folders are left alone.
+        mm = re.search(r'/src/([^/]+)/', path.replace('\\', '/'))
+        if mm and mm.group(1) not in LEGACY_FOLDERS:
+            full = text
+            try:
+                if os.path.exists(path): full = open(path, encoding='utf-8').read()
+            except Exception:
+                pass
+            if re.search(r'<(?:Person|ActingPerson|CharacterRig)\b', full) and 'engine/Lampstand' not in full:
+                issues.append(('WARN', 'this new video draws <Person>/<CharacterRig> without src/engine/Lampstand.tsx — use '
+                               '<LampstandStyle> + <LampRig> + lampLook() so every approved rig upgrade is on (round shoulders, real hair, '
+                               'clean beards, true hands, real arms, 3/4 heads, inertial blending)'))
+            if re.search(r'roundShoulders:\s*true[^}]*\}\s*as\s+Look', full):
+                issues.append(('WARN', 'roundShoulders set on a LOOK is ignored by the rig (it is a Person prop) — use <LampRig> or pass roundShoulders as a prop'))
     seen, out = set(), []
     for lvl, msg in issues:
         if msg not in seen: seen.add(msg); out.append((lvl, msg))
