@@ -176,9 +176,11 @@ export const yawEars = (f: YawFrame): {near: {x: number; rx: number; k: number; 
 
 /** turn one solved arm with the body. The front view only knows x and y; the missing depth of each bone is what its drawn
  *  length is short of its real length, and that depth points toward the camera (a gesture is made in front of the body). */
-export const yawArm = (f: YawFrame, S: P2, A: {E: P2; H: P2}, l1: number, l2: number): {S: P2; E: P2; H: P2; z: number; behind: boolean; wipe: number; keep: [number, number]} => {
+export const yawArm = (f: YawFrame, S: P2, A: {E: P2; H: P2}, l1: number, l2: number, swing = 0): {S: P2; E: P2; H: P2; z: number; behind: boolean; wipe: number; keep: [number, number]} => {
   const d1 = Math.hypot(A.E[0] - S[0], A.E[1] - S[1]), d2 = Math.hypot(A.H[0] - A.E[0], A.H[1] - A.E[1]);
-  const z1 = Math.sqrt(Math.max(0, l1 * l1 - d1 * d1)), z2 = z1 + Math.sqrt(Math.max(0, l2 * l2 - d2 * d2));
+  // `swing` (Ultra T13): a walking arm swings along the body's own forward axis (+ = ahead). The elbow leads less than the
+  // hand, and bends a little more on the forward swing.
+  const z1 = Math.sqrt(Math.max(0, l1 * l1 - d1 * d1)) + swing * 0.46, z2 = z1 - swing * 0.46 + Math.sqrt(Math.max(0, l2 * l2 - d2 * d2)) + swing * (swing > 0 ? 1.12 : 0.92);
   const c = Math.cos(f.rad), s = Math.sin(f.rad);
   const R = (p: P2, z: number): P2 => [p[0] * c + z * s, p[1]];
   const S2 = R(S, 0), E2 = R(A.E, z1), H2 = R(A.H, z2);

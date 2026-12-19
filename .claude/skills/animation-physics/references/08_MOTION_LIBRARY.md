@@ -100,3 +100,10 @@ gait (pubmed 26210370, 11292147; PMC3104090) · antalgic gait (en.wikipedia.org/
 learn.toonboom.com) · Overgrowth procedural animation (gdcvault.com/play/1020583) · foot IK (gdcvault.com/play/1023009) · hugs
 need contact constraints (animationmentor.com/?p=91941) · getting down to / up from the floor (fallsnetwork.neura.edu.au;
 PMC2802823) · timing for weight (SIGGRAPH education timing page).
+
+## New actions (Ultra T13, 2026-12-19)
+
+`lieDown` (3.6 s: knees, hip, elbow, down; `amount: 1` closes the eyes), `getUp` (4.2 s), `mount` (2.0 s; `amount` = the
+height of the animal's back in rig units), `dismount` (1.7 s). Use them through `floorPlan` / `FloorActor` / `DonkeyRide`
+in `src/engine/motion/Transitions.tsx`, which also give REAL times by age for sitting, kneeling and lying (the library's
+old defaults are quicker than real people and were left as they are for finished videos).

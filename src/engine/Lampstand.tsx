@@ -164,7 +164,13 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = 
   const viewZoom = styleNow.viewZoom ?? 1, fitK = styleNow.proportion?.fit ?? 1;
   const fl = flIn ?? (face ? flOf(face) : undefined);
   const co: Exclude<LampCloth, boolean | string> | null = clothIn ? (clothIn === true ? {} : typeof clothIn === 'string' ? {fabric: clothIn} : clothIn) : null;
-  const p1 = fitK !== 1 ? {...p0, scale: (p0.scale ?? 1) * fitK} : p0;            // a proportion bundle keeps the figure's height
+  // planned feet (life.feet) are given in the units of the `scale` the scene passes; a figure with its own size (a child,
+  // a tall man, a proportion bundle) is drawn fitK times that, so its feet are converted here or a planted foot would slide
+  // by the difference (found by tools/qa_walk.ts on a child of four, Ultra T13)
+  const ft = p0.life?.feet;
+  const feetFit = ft && fitK !== 1 ? {...ft, l: {...ft.l, fwd: ft.l.fwd / fitK, lift: ft.l.lift / fitK}, r: {...ft.r, fwd: ft.r.fwd / fitK, lift: ft.r.lift / fitK},
+    hipBob: ft.hipBob !== undefined ? ft.hipBob / fitK : undefined} : ft;
+  const p1 = fitK !== 1 ? {...p0, scale: (p0.scale ?? 1) * fitK, ...(ft ? {life: {...p0.life, feet: feetFit}} : {})} : p0;            // a proportion bundle keeps the figure's height
   const p = co?.wet ? {...p1, look: wetLook(p1.look, co.wet)} : p1;
   // CLOTH: the figure's history as a pure function of time. Only things that ARE functions of time go in (the path, the
   // face plan, the mannerism plan, the kneel); a number that the scene changes from frame to frame cannot be read back.
@@ -243,7 +249,7 @@ export const LAMPSTAND_APPROVED: {what: string; where: string; since: string}[] 
 ];
 /** built, but NOT in the switch until the owner has seen a sample sheet and said yes */
 export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
-  {what: 'real step length + robe opening over the stride (life.feet, life.robeStride)', task: 'T13'},
+  {what: 'real step length (maxStep 172 or 186 instead of 150) + robe opening over the stride (life.feet, life.robeStride). Planned walks built 2026-12-19 (src/engine/motion/Locomotion.ts), sheet LocomotionTest page 9 = the pick', task: 'T13'},
   {what: 'pro look shading on characters (ProLook)', task: 'T21'},
   {what: 'true turnaround: one angle turns head and body from front to profile to back (yaw= on LampRig / Person). Built 2026-12-18, sheet TurnaroundTest; walking in profile and held props in turned views still to build', task: 'T05'},
   {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},

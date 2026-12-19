@@ -325,7 +325,8 @@ export type ActionName =
   | 'point' | 'beckon' | 'teach' | 'bless' | 'raiseArms' | 'orans' | 'reachUp' | 'handToHeart' | 'stopHand'
   | 'embrace' | 'give' | 'receive' | 'layOnHands' | 'breakBread' | 'washFeet' | 'pickUp' | 'putDown'
   | 'carryShoulder' | 'carryHead' | 'carryFront' | 'carryChild'
-  | 'row' | 'haulNet' | 'dig' | 'sweep' | 'knead';
+  | 'row' | 'haulNet' | 'dig' | 'sweep' | 'knead'
+  | 'lieDown' | 'getUp' | 'mount' | 'dismount';
 
 const def = (name: ActionName, dur: number, about: string, fn: Fn, holySafe?: ActionName) => { A[name] = {dur, fn, about, holySafe}; };
 
@@ -759,6 +760,82 @@ def('knead', 3, 'knead dough / work at a table: lean over 16°, both palms push 
 
 /* ================================================ 5. RESOLVING A PLAN ================================================ */
 export type Plan = Step[];
+/* ---------- down to the ground and up again; on and off a donkey (Ultra T13, 2026-12-19) ---------- */
+// Timings from docs/research/ULTRA_2026-12/13_LOCOMOTION_RESEARCH.md §14-17: lying to standing takes a young adult about 4.2 s,
+// a healthy older adult 6 s, a child 2.1-2.4 s (pass `dur`); lying DOWN has no measured study (estimate 3-5 s).
+def('lieDown', 3.6, 'lie down on the ground (to sleep, 1 Sam 3; Gen 28:11): kneel → tip over the hip onto one elbow, the legs stretching out → the back goes down last → hands come to rest on the body. `amount` 1 = the eyes close (sleep)', (sec, dur0, from0, s, c) => {
+  const from = settleWalk(from0, sec);
+  const dur = c.elder ? dur0 * 1.7 : dur0;
+  const tk = dur * 0.3;
+  const kneeling = from.legs === 'kneel' && from.drop > KNEEL_DROP * 0.9;
+  const st = kneeling ? from : A.kneelDown.fn(Math.min(sec, tk), tk, from, s, c);
+  const u = clamp((sec - (kneeling ? 0 : tk * 0.9)) / Math.max(0.2, dur - (kneeling ? 0 : tk * 0.9)));
+  const tip = smoother(clamp(u / 0.56));                 // over the hip, onto the elbow
+  const low = smoother(clamp((u - 0.5) / 0.42));         // the back and the head go down last
+  const stretch = smoother(clamp((u - 0.1) / 0.5));      // the legs slide out from under the body
+  const h = handsOf(st);
+  const propU = Math.sin(Math.PI * clamp(u / 0.8));      // the ground-side arm props the body, then lets it down
+  const rest = ease.inOut(clamp((u - 0.7) / 0.3));
+  const drop = lerp(st.drop, 0, stretch);
+  return {...st, lean: lerp(st.lean, -90, tip), hinge: lerp(st.hinge, 0, tip) + 44 * tip * (1 - low), drop, legs: drop > 1.5 ? 'kneel' : 'stand',
+    dy: lerp(st.dy, -96, tip), pitch: lerp(st.pitch, 0, ease.inOut(u)), eyesClosed: lerp(st.eyesClosed, clamp(s.amount ?? 0), low),
+    hands: {l: lerpP(lerpP(h.l, [-158, -262], propU), [-46, -300], rest), r: lerpP(h.r, [44, -292], ease.inOut(clamp((u - 0.45) / 0.5)))},
+    handShape: {l: propU > 0.3 && rest < 0.5 ? 'open' : 'relaxed', r: 'relaxed'}, hem: 0, tag: u >= 1 ? 'lying' : undefined};
+});
+def('getUp', 4.2, 'get up from lying on the ground: wake / open the eyes → push up onto one elbow → over the hip onto the knees → one foot forward and stand, a small steadying sway. A child pops up in about 2 s (`dur: 2.2`); an old person takes 6 s and more and pauses on the knees (`elder`)', (sec, dur0, from, s, c) => {
+  const dur = c.elder ? dur0 * 1.5 : dur0;
+  const tStand = dur * 0.34, tFloor = dur - tStand;
+  const u = clamp(sec / tFloor);
+  const up = smoother(clamp((u - 0.06) / 0.34));          // onto the elbow
+  const tip = smoother(clamp((u - 0.32) / 0.5));          // over the hip onto the knees
+  const fold = smoother(clamp((u - 0.38) / 0.5));         // the legs fold under
+  const h = handsOf(from);
+  const propU = Math.sin(Math.PI * clamp((u - 0.04) / 0.8));
+  const drop = lerp(from.drop, KNEEL_DROP, fold);
+  const floor: BodyState = {...from, lean: lerp(from.lean, 0, tip), hinge: 44 * up * (1 - tip) + 8 * tip, drop, legs: drop > 1.5 ? 'kneel' : 'stand',
+    dy: lerp(from.dy, 0, tip), pitch: 0.1 * up, eyesClosed: lerp(from.eyesClosed, 0, ease.inOut(clamp(u / 0.12))),
+    hands: {l: lerpP(lerpP(h.l, [-158, -262], propU), [-88, -246], ease.inOut(clamp((u - 0.7) / 0.3))), r: lerpP(h.r, [84, -256], ease.inOut(clamp(u / 0.6)))},
+    handShape: {l: propU > 0.3 && u < 0.8 ? 'open' : 'relaxed', r: 'relaxed'}, tag: undefined};
+  if (sec <= tFloor) return floor;
+  const end: BodyState = {...floor, lean: 0, hinge: 8, drop: KNEEL_DROP, legs: 'kneel', dy: 0};
+  return A.standFromKneel.fn(Math.min(sec - tFloor, tStand), c.elder ? tStand / 1.5 : tStand, end, s, c);
+});
+// A donkey's back is only about 1.0-1.1 m high and it carries a pad, never stirrups. `amount` = how far the figure is LIFTED
+// when seated (rig units: the seat height minus the rig's own sitting hip height of 152). Draw the donkey first and the rider
+// over it: the robe below the knees then hangs down the near flank.
+def('mount', 2.0, 'get on a donkey from the ground: both hands on its back → a small dip (anticipation) → a hop up, the body leaning over the back → swing on and settle on the seat, sitting well back; hands come to rest', (sec, dur0, from0, s, c) => {
+  const from = settleWalk(from0, sec);
+  const dur = c.elder ? dur0 * 1.4 : dur0;
+  const u = clamp(sec / dur), H = s.amount ?? 178;
+  const reachU = ease.inOut(clamp(u / 0.24));
+  const dip = Math.sin(Math.PI * clamp((u - 0.1) / 0.28)) * 32;                       // ends at 0.38 = lift-off
+  const upK = act(clamp((u - 0.36) / 0.42), actO(c.holy, {ant: 0, over: 0.05, settle: 0.82}));
+  const seat = smoother(clamp((u - 0.4) / 0.34));
+  const over = Math.sin(Math.PI * clamp((u - 0.3) / 0.5));
+  const settle = ease.inOut(clamp((u - 0.76) / 0.24));
+  const h = handsOf(from);
+  const onBack: {l: P; r: P} = {l: [52, -318], r: [118, -306]};
+  return {...from, dy: -H * upK, drop: u < 0.38 ? dip : SIT_DROP * seat, legs: u < 0.38 ? 'stand' : 'sit', lean: 9 * over, hinge: 16 * over,
+    pitch: 0.2 * Math.sin(Math.PI * clamp(u / 0.6)),
+    hands: {l: lerpP(lerpP(h.l, onBack.l, reachU), [-70, -244], settle), r: lerpP(lerpP(h.r, onBack.r, reachU), [86, -262], settle)},
+    handShape: {l: settle > 0.5 ? 'relaxed' : 'open', r: settle > 0.5 ? 'grip' : 'open'}, tag: u >= 1 ? 'riding' : undefined};
+});
+def('dismount', 1.7, 'get off a donkey: lean forward, hands on its back → the legs come straight and the body slides down the flank → land on bent knees (a 3-frame give) → straighten, hands leave last', (sec, dur0, from, s, c) => {
+  const dur = c.elder ? dur0 * 1.5 : dur0;
+  const u = clamp(sec / dur), H = s.amount ?? 178;
+  const straight = smoother(clamp(u / 0.3));                                          // off the seat: legs hang straight
+  const fall = ease.in(clamp((u - 0.26) / 0.3));                                      // slides down under its own weight
+  const land = Math.sin(Math.PI * clamp((u - 0.56) / 0.36)) * 34;                     // the knees give, then straighten
+  const over = Math.sin(Math.PI * clamp(u / 0.62));
+  const h = handsOf(from);
+  const onBack: {l: P; r: P} = {l: [52, -318], r: [118, -306]};
+  const hold = ease.inOut(clamp(u / 0.34)), let_go = ease.inOut(clamp((u - 0.66) / 0.34));
+  const seated = u < 0.3;
+  return {...from, dy: -H * (1 - fall), drop: seated ? SIT_DROP * (1 - straight) : land, legs: seated ? 'sit' : 'stand', lean: 8 * over, hinge: 12 * over, pitch: 0.25 * over,
+    hands: {l: lerpP(lerpP(h.l, onBack.l, hold), REST.l, let_go), r: lerpP(lerpP(h.r, onBack.r, hold), REST.r, let_go)},
+    handShape: {l: let_go > 0.5 ? 'relaxed' : 'open', r: let_go > 0.5 ? 'relaxed' : 'open'}, tag: undefined};
+});
+
 /** actions that are never done by holy figures and what they become (reverence guard) */
 export const HOLY_SAFE: Partial<Record<ActionName, ActionName>> = {stumble: 'falter', despairCollapse: 'kneelDown', joyJump: 'raiseArms', fearRecoil: 'aweStepBack', run: 'walk'};
 export const actionNames = () => Object.keys(A) as ActionName[];

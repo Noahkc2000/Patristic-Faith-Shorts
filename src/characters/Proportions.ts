@@ -109,6 +109,12 @@ export function personProportion(base: Proportion | undefined, o: {age?: number;
   return {...b, fit: (b.fit ?? 1) * (o.heightK ?? 1), headStretch: [hs[0] * (o.headW ?? 1), hs[1]]};
 }
 
+/** How big this person is drawn against the standard figure (1 = the average adult; a child of four is about 0.6).
+ *  Walk planning needs it: a short person has short legs, so plan their route with `legU: 236 * figureFit({age})`. */
+export function figureFit(o: {age?: number; heightK?: number} = {}, base?: Proportion): number {
+  return personProportion(base, o)?.fit ?? 1;
+}
+
 /** A CHILD'S FACE on any look: bigger eyes, round cheeks with blush, a button nose, light brows, no lines, no facial hair. */
 export function childFace<L extends Look>(look: L, age: number, o: {girl?: boolean} = {}): L {
   const y = Math.max(0, Math.min(1, (ADULT_AGE - age) / 13)), f = look.face ?? {};

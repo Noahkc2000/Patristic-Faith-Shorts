@@ -168,6 +168,19 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   only to the body's centre line. On every draft: `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>` (the
 #   FINGER COUNTER: covered hands, mittens, a hand off its object; also inside `qa_all.py --comp`). `handDetail: 'auto'`
 #   is ON in the switch (pass `viewZoom` = camera zoom). QA comp `HandJobsTest`. Guide: 09_HANDS_ROUND2.md §6–7.
+#   WALKS THAT ARE PLANNED (Ultra T13, 2026-12-19, opt-in; the longer step waits for the owner's PICK): anyone who walks more than
+#   two steps is given a JOURNEY, not a slide: `planRoute({t0, x0, legs: [{to, style, pause, backward, load, holy}], ground})` →
+#   `routeAt(route, t)` → `<LampRig {...locoRig(f, {scale, groundY, front: true})}>` (src/engine/motion/Locomotion.ts). The
+#   footprints are laid first, so planted feet never slide: a weight shift before the first step, short first and last steps,
+#   a stop, a turn on the spot (1.7 s, four small steps, head first), backing away, `stairs` / `slope` / `roughGround`, moods and
+#   ages (`MOOD_GAITS`: joyful, proud, angry, fearful, sad, humble, hurried, child4, child8, aged, withCane), loads (head jar, beam,
+#   bucket, basket…), `followRoute` (leading someone; a child at the adult's speed with quicker steps), `crowdFlow` (a street).
+#   Holy figures pass `holy` (upright; never angry / fearful / proud). A calm walk is 16–19 frames a step (the old "24-frame walk"
+#   = 12 frames a step is a HURRIED walk). Lie down / get up / mount / dismount + real sit, kneel and lie times by age:
+#   src/engine/motion/Transitions.tsx (`floorPlan`, `FloorActor`, `DonkeyRide`). On every draft with a walker: probe `--every 1`
+#   over the walk, then `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (foot slide in the finished PICTURE; also in
+#   `qa_all.py --comp`); engine self-test `npx tsx tools/qa_locomotion.ts` (48 checks). QA comp `LocomotionTest` (pages 0–11).
+#   Guide + limits: docs/research/ULTRA_2026-12/13b_LOCOMOTION_BUILD.md. Side and three-quarter walking needs the yes for `yaw`.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
@@ -977,6 +990,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-19] CLOTH THAT BEHAVES (Ultra T12, opt-in, waiting for the owner's yes): robes leaned like boards and the old cloth sims trailed 15–20° at a steady walk. `<LampRig cloth>` now simulates skirt, beard, locks, mantle ends, veil edge and wide sleeves in the body's own frame (late at the start, past the body at the stop, at rest in about 2 s; fabrics; wet). The cloth reads HISTORY: give movement as functions of time (`motion`, face plan, `cloth.track`). Details: docs/research/ULTRA_2026-12/10_CLOTH_HAIR.md.
 * [2026-12-19] HANDS THAT HOLD (Ultra T10): hand views were being guessed with roll/flex numbers and a held prop cut through the wrist. Every hand that holds or touches something now comes from a plan in src/engine/hands/TwoHands.ts, and every Christian draft gets the finger counter (`tools/qa_fingers.mjs`). Learned: the hand's view follows the forearm; keep a held hand 60–90 units from the elbow; each hand reaches only to the centre line (no holding one's own wrist); a taken wrist needs a RISING forearm; a coin sticks out past the fingertips; a staff held in front ends below the chin; a blessing hand stays clear of long hair. Details: docs/research/ULTRA_2026-12/09_HANDS_ROUND2.md.
 * [2026-12-19] A FULL CAST (Ultra T08): extras were hand-made per video, so men shared faces and there were no children and few women. Everyone who is not a named figure now comes from the casting helper (src/characters/Casting.ts) with a casting card; children are drawn with `age`; named figures follow their design sheet (comp `DesignBible`). Learned: a figure on a still sheet needs `life={{blink: 0}}` or it may be caught mid-blink; a headband must end at the head's edge; long pointed beards only on older men; two groups in one scene are cast with `avoid` so nobody matches across groups. Details: docs/research/ULTRA_2026-12/12_FULL_CAST.md.
+* [2026-12-19] WALKS THAT ARE PLANNED (Ultra T13, opt-in): walks were eased slides over a fixed stride, so feet skated at every start, stop and turn, and there were no stairs, loads, backing away or lying down. A walk is now a planned journey with the footprints laid first (src/engine/motion/Locomotion.ts), and every draft with a walker gets the picture check `tools/qa_walk.ts`. Learned: the maths can say zero slide while the PICTURE slides (a child drawn at 0.6 size, a turned figure whose bare legs were squeezed) — always measure the finished picture; two people walking together share ONE speed and differ in rhythm; a body does not lean like a plank (only the first 3° tip the whole body, the rest is head and upper back); size an animal to the rider's BODY, never the big head; a headcloth or a bald-sided hair ring still draws badly in a turned view. Details: docs/research/ULTRA_2026-12/13b_LOCOMOTION_BUILD.md.
 * [YYYY-MM-DD] [the rule]
 
 

@@ -157,3 +157,28 @@ correction step), brush off the dust (two quick sweeps of the hand on the clothe
 - Recoil size scales with the hit: a bump = a step and a sway; a heavy blow = lifted off the feet only for huge forces.
 - Bumping into a wall/door: the face/hands stop, the body compresses 2–3 f, a bounce back, the hand goes to the hurt spot.
 - Christian channel: show the idea symbolically, no graphic violence (CLAUDE.md §11).
+
+## REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)
+
+Measured on real people (sources in `docs/research/ULTRA_2026-12/13_LOCOMOTION_RESEARCH.md`):
+
+| What | Number |
+|---|---|
+| Adult walk, slow / preferred / fast | 96 / 112 / 126 steps a minute = 19 / 16 / 14 frames a step at 30 fps; step 0.59 / 0.71 / 0.84 m |
+| "24-frame walk cycle" (12 frames a step) | 150 steps a minute: a HURRIED walk. Calm scenes: 16 to 19 frames a step |
+| Walk becomes a run | about 2.0 m/s |
+| Old people | keep the rhythm (102 to 114 a minute), SHORTEN the step, feet stay down longer |
+| A child of six | 145 steps a minute; about three steps to an adult's two at the same speed |
+| Starting | the weight shifts onto the standing leg for 0.36 to 0.38 s before the first foot lifts |
+| Turning round on the spot | three or four small steps, 1.7 to 3.1 s; the head leads the chest by about 20 degrees |
+| Walking backward | 70 to 75 % of the forward speed, shorter steps, toes land first |
+| Stairs | 0.57 m/s going up, 0.77 coming down; one tread per step |
+| A load on the head | about 0.85 m/s, no lean, the head glides |
+| Mood | speed changes first, then head and trunk, then arms. Sad: slow, head down, arms still, MORE side rock. Fear: quick short steps |
+| Sit to stand / sitting down | 1.5 to 2 s young, 2.6 s old / 2 to 2.8 s |
+| Lying to standing | child 2.1 to 2.4 s, young adult 4.2 s, old 6.0 s |
+| Foot slide a viewer notices | about 2 cm (8 rig units) |
+
+Code: `planRoute` / `routeAt` / `locoRig` in `src/engine/motion/Locomotion.ts`, floor actions and the donkey ride in
+`src/engine/motion/Transitions.tsx`. How to use them and their limits: `docs/research/ULTRA_2026-12/13b_LOCOMOTION_BUILD.md`.
+Checks: `npx tsx tools/qa_locomotion.ts` (the engine) and `npx tsx tools/qa_walk.ts <probe.json>` (the finished picture).

@@ -84,6 +84,8 @@ if a.comp and mode in ('full', 'final') and not stick:
     # 2026-12-18 (Ultra T09/T32): look at the SOLVED rig — where elbows really ended up, what is painted over each face
     checks.append(('rig probe', ['node', 'tools/probe_scene.mjs', a.comp, '--every', '3'], {'GL': os.environ.get('GL', 'angle')}))
     checks.append(('rig audit', ['node', 'tools/qa_rig.mjs', f'out/qa/{a.comp}_probe.json', '--evidence', '8'], {'GL': os.environ.get('GL', 'angle')}))
+    # WALK AUDIT (Ultra T13): planted feet must not slide in the finished picture; step length and rhythm must be human
+    checks.append(('walk audit', ['npx', '--yes', 'tsx', 'tools/qa_walk.ts', f'out/qa/{a.comp}_probe.json'], None))
     # the finger counter (Ultra T10): opens the rendered picture of every true hand - covered fingers, mittens, hands off their object
     checks.append(('finger counter', ['node', 'tools/qa_fingers.mjs', a.comp, '--scale', '1', '--every', '45', a.comp], {'GL': os.environ.get('GL', 'angle')}))
 if mode == 'final' and has_audio:
