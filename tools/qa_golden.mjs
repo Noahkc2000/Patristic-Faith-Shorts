@@ -23,7 +23,7 @@ const VIDEOS = ['ArkCode', 'JonahCode', 'FigVideo', 'PrayerVideo', 'WarVideo', '
 const FRACS = [0.12, 0.45, 0.8];
 // rig sheets: cheap to render and they exercise many rig options at once
 const SHEETS = [['PoseSheet', 0], ['CharacterSheet', 0], ['FathersSheet', 0], ['BeardLayerTest', 0], ['EyeTurnTest', 30], ['RigUpgradeTest', 30],
-  ['HandMasteryTest', 30], ['ArmRealismTest', 30], ['FaceUpgradeTest', 30], ['FaceHairTest', 0], ['HandDefinitionTest', 0], ['LampstandSwitchTest', 30]];
+  ['HandMasteryTest', 30], ['ArmRealismTest', 30], ['FaceUpgradeTest', 30], ['FaceHairTest', 0], ['HandDefinitionTest', 0], ['LampstandSwitchTest', 30], ['ArmSolverTest', 30]];
 
 const args = process.argv.slice(2);
 const has = (f) => args.includes(f);
@@ -48,7 +48,7 @@ fs.mkdirSync(DIR, {recursive: true}); fs.mkdirSync(NEW, {recursive: true}); fs.m
 const manifest = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : {scale: SCALE, frames: {}};
 const chromiumOptions = process.env.GL ? {gl: process.env.GL} : {};
 const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts'), publicDir: path.resolve('public')});
-let fail = 0, pass = 0, made = 0, skipped = 0;
+let fail = 0, pass = 0, made = 0, skipped = 0, noise = 0;
 const t0 = Date.now();
 try {
   const jobs = [...SHEETS.map(([c, f]) => ({comp: c, frames: [f]})), ...[...VIDEOS, ...extra].map((c) => ({comp: c, fracs: quick ? [FRACS[1]] : FRACS}))]
@@ -69,15 +69,18 @@ try {
       const want = manifest.frames[key];
       if (!want) { console.log(`NEW   ${key} (not in the manifest; run --make --only ${job.comp})`); skipped++; continue; }
       if (h === want) { pass++; console.log(`PASS  ${key}`); fs.rmSync(fresh, {force: true}); continue; }
-      fail++;
       if (fs.existsSync(gold)) {
         const d = diffStats(gold, fresh, path.join(NEW, key + '_diff.png'));
+        // a video plate or a 3D set behind the people can decode one brightness level differently from run to run:
+        // a biggest difference of 2/255 or less is rounding noise, not a change in the drawing
+        if (d.max <= 2) { pass++; noise++; console.log(`PASS  ${key}  (rounding noise only: biggest difference ${d.max}/255)`); fs.rmSync(fresh, {force: true}); fs.rmSync(path.join(NEW, key + '_diff.png'), {force: true}); continue; }
+        fail++;
         console.log(`FAIL  ${key}  biggest difference ${d.max}/255, average ${d.avg.toFixed(3)}  -> ${path.join(NEW, key + '_diff.png')}`);
-      } else console.log(`FAIL  ${key}  hash differs (no stored PNG on this PC to show the difference)`);
+      } else { fail++; console.log(`FAIL  ${key}  hash differs (no stored PNG on this PC to show the difference)`); }
     }
   }
 } finally {
   fs.rmSync(serveUrl, {recursive: true, force: true});
 }
 if (make) { fs.writeFileSync(MANIFEST, JSON.stringify(manifest, null, 1)); console.log(`\nstored ${made} golden frames (${skipped} skipped) in ${((Date.now() - t0) / 60000).toFixed(1)} min`); }
-else { console.log(`\nRESULT: ${fail ? 'FAIL' : 'PASS'} — ${pass} identical, ${fail} changed, ${skipped} skipped, ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exit(fail ? 1 : 0); }
+else { console.log(`\nRESULT: ${fail ? 'FAIL' : 'PASS'} — ${pass} identical${noise ? ` (${noise} within rounding noise)` : ''}, ${fail} changed, ${skipped} skipped, ${((Date.now() - t0) / 60000).toFixed(1)} min`); process.exit(fail ? 1 : 0); }

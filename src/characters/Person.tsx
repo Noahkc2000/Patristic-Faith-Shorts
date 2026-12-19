@@ -170,6 +170,12 @@ export type PersonProps = {
    *  arm points toward the camera (both bones foreshortened, e.g. head in hands, elbows forward under the chin), which a flat
    *  2-bone solve can only draw as crossed or winged arms. The hand stays on its target. */
   elbows?: {l?: [number, number]; r?: [number, number]};
+  /** opt-in (Ultra T09, 2026-12-18): 'natural' = the elbow rule of `elbowsAtSides` for EVERY pose that is not a big gesture
+   *  (named poses too: `staff` and `spear` used to fold the elbow 50-65 units into the chest), plus two repairs: (1) the hand
+   *  REACHES its target when the pinned elbow would leave it short (the elbow comes forward a little, at most 34 units inside
+   *  the body line, the upper arm never shorter than 0.55 of its length); (2) FACE GUARD: a forearm never crosses the face —
+   *  the hand stops at the edge of the face on the elbow's side. Explicit `elbows` win over all of it. Default: off. */
+  armSolve?: 'natural';
   /** opt-in (2026-12-10): HANGING crucifixion body, 0..1. The hands stay fixed on the beam (y −440, the `cross` pose height)
    *  while the body sags under them: arms in a Y, shoulders up, head sunk forward, knees bent; when alive (`hangHeave`) the
    *  body pushes up for a breath every 2.6–3.8 s and sags again. Needs a bare-legged look (kilt + loincloth). */
@@ -386,6 +392,25 @@ function ik(S: Pt, T: Pt, side: number): {E: Pt; H: Pt} {
   // pole vector: the elbow points DOWN (and a little outward), never up — no "chicken-wing" arms
   const score = (e: Pt) => e[1] + e[0] * side * 0.25;
   return {E: score(e1) > score(e2) ? e1 : e2, H};
+}
+
+/** The same two-bone solve, but where the two elbow candidates score nearly the same (the moment `ik` would flip from one to
+ *  the other in a single frame) it glides between them: the elbow swings through the front of the shoulder, foreshortened,
+ *  the way a real elbow does. Used by `armSolve="natural"` for explicit hands. Outside that narrow band it equals `ik`. */
+function ikSmooth(S: Pt, T: Pt, side: number): {E: Pt; H: Pt} {
+  const dx = T[0] - S[0], dy = T[1] - S[1];
+  const d = Math.hypot(dx, dy);
+  const maxD = L1 + L2 - 0.5;
+  const minD = Math.max(Math.abs(L1 - L2) + 1, 0.5 * (L1 + L2));
+  const dc = Math.min(Math.max(d, minD), maxD);
+  const ux = dx / (d || 1), uy = dy / (d || 1);
+  const H: Pt = [S[0] + ux * dc, S[1] + uy * dc];
+  const a = Math.acos((L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc));
+  const cand = (sgn: number): Pt => { const c = Math.cos(sgn * a), sn = Math.sin(sgn * a); return [S[0] + L1 * (ux * c - uy * sn), S[1] + L1 * (ux * sn + uy * c)]; };
+  const e1 = cand(1), e2 = cand(-1);
+  const score = (e: Pt) => e[1] + e[0] * side * 0.25;
+  const u = Math.max(0, Math.min(1, (score(e1) - score(e2)) / 84 + 0.5)), k = u * u * (3 - 2 * u);
+  return {E: [e2[0] + (e1[0] - e2[0]) * k, e2[1] + (e1[1] - e2[1]) * k], H};
 }
 
 /** Big gestures that may lift the upper arm above 60° (arms open wide, orans, the cross, reaching up). */
@@ -651,6 +676,7 @@ export const Person: React.FC<PersonProps> = ({
   turnMode = 'slide',
   elbowsAtSides = false,
   elbows: elbowsProp,
+  armSolve,
   hang = 0,
   hangStyle = 'thief',
   hangHeave = true,
@@ -775,6 +801,20 @@ export const Person: React.FC<PersonProps> = ({
       hands0.r[0] += d.r[0] * wIdle; hands0.r[1] += d.r[1] * wIdle;
     }
   }
+  // NATURAL ARMS (opt-in `armSolve="natural"`): the FREE hand of a named pose hangs like a resting hand. Many poses park the
+  // idle hand 20-45 units above rest ([-108, -235] in `staff`, [-110, -240] in `spear`, [-104, -250] in `talking`), which
+  // bends that elbow and reads as a hand on the hip (owner, Goliath v3: "the crooked free arm"). A hand within 36 units of the
+  // rest place goes all the way to rest; the pull fades out by 70 units, so a hand that is doing something is never touched.
+  if (armSolve === 'natural' && !handsProp && !(hang > 0)) {
+    const idleT = handTargets('idle', t, seed, talking);
+    const d = armsReal ? realRestDelta(t, seed, build, !!roundShoulders) : {l: [0, 0] as Pt, r: [0, 0] as Pt};
+    (['l', 'r'] as const).forEach((k) => {
+      const dd = Math.hypot(hands0[k][0] - idleT[k][0], hands0[k][1] - idleT[k][1]);
+      const u = Math.max(0, Math.min(1, (70 - dd) / 34));
+      const w = u * u * (3 - 2 * u);
+      if (w > 0) hands0[k] = [hands0[k][0] + (idleT[k][0] + d[k][0] - hands0[k][0]) * w, hands0[k][1] + (idleT[k][1] + d[k][1] - hands0[k][1]) * w];
+    });
+  }
   // walking arm swing (only on free resting arms): forward/back along the walk, opposite the same-side leg
   const swingK = feetOn && !handsProp && pose === 'idle' ? 1 : 0;
   const aL = feetOv ? feetOv.armL ?? 0 : stride.armL, aR = feetOv ? feetOv.armR ?? 0 : stride.armR;
@@ -794,6 +834,74 @@ export const Person: React.FC<PersonProps> = ({
     const hx = 80 * build + Math.sqrt(Math.max(0, reach * reach - dy * dy));
     hands.l = [-hx, hy]; hands.r = [hx, hy];
   }
+  // NATURAL ARM (opt-in `armSolve="natural"`, Ultra T09): see the prop's note. Continuous in the hand target (blends and a
+  // bisection, no branches that flip), so a moving hand never makes the elbow pop.
+  const naturalArm = (S: Pt, T: Pt, A: {E: Pt; H: Pt}, side: number): {E: Pt; H: Pt} => {
+    const edge = (roundShoulders ? 100 : 90) * build;
+    const dist = (a: Pt, b: Pt) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const mix = (a: Pt, b: Pt, k: number): Pt => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k];
+    let E: Pt = A.E, H: Pt = [A.H[0], A.H[1]];
+    {
+      const ex = side * A.E[0];
+      const inW = Math.min(1, Math.max(0, (edge - ex + 8) / 30));
+      const flareW = Math.min(1, Math.max(0, (side * S[0] - side * T[0]) / 24)) * Math.min(1, Math.max(0, (ex - 108 * build) / 28));
+      // an elbow at or above the shoulder is a raised arm: leave it to the plain solve (fades in over 24 units, no switch)
+      const below = Math.min(1, Math.max(0, (A.E[1] - S[1] + 20) / 40));
+      // a hand right by its own shoulder: the plain solve spins there (its direction flips as the hand passes the joint), so
+      // the elbow hangs at the side and the forearm comes straight up, like a hand laid on one's own shoulder
+      const nu = Math.min(1, Math.max(0, (115 - dist(T, S)) / 24));
+      const w = Math.max(Math.max(inW, flareW) * below * below * (3 - 2 * below), nu * nu * (3 - 2 * nu));
+      if (w > 0) {
+        // the pinned elbow: at the torso edge, hanging. If the forearm cannot reach the hand from there, the elbow first comes
+        // FORWARD (it rises along the body line and the upper arm shortens, never below 0.55 of its length), and only then a
+        // little INWARD (12 units inside the body line with a full-length upper arm, up to 34 when it is shortened by a
+        // quarter: an elbow may sit in front of the ribs only when it points at the camera). What is still missing, the hand gives up.
+        const px = edge + 4 * build;
+        const dx = Math.min(L1 - 1, Math.abs(px - side * S[0]));
+        const yHang = S[1] + Math.sqrt(L1 * L1 - dx * dx), yFwd = S[1] + Math.sqrt(Math.max(1, 0.3025 * L1 * L1 - dx * dx));
+        const onLine = (k: number): Pt => [side * px, yHang + (yFwd - yHang) * k];
+        let P: Pt = onLine(0);
+        if (dist(T, P) > L2) {
+          // kc = the point of that line nearest the hand. If even that cannot reach, the elbow waits there (it moves smoothly
+          // with the hand); if it can, the elbow takes the LOWEST place that reaches.
+          const kc = Math.min(1, Math.max(0, (yHang - T[1]) / (yHang - yFwd)));
+          let lo = 0, hi = kc;
+          if (dist(T, onLine(kc)) <= L2) { for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; if (dist(T, onLine(m)) > L2) lo = m; else hi = m; } }
+          P = onLine(hi);
+        }
+        const need = dist(T, P);
+        if (need > L2) {
+          const full: Pt = [T[0] + (P[0] - T[0]) * (L2 / need), T[1] + (P[1] - T[1]) * (L2 / need)];
+          const ok = (k: number) => { const Q = mix(P, full, k); const d = dist(Q, S); const sh = Math.max(0, Math.min(1, (L1 - d) / (0.25 * L1))); return edge - side * Q[0] <= (12 + 22 * sh * sh * (3 - 2 * sh)) * build && d >= 0.5 * L1 && d <= L1 + 0.5; };
+          let lo = 0, hi = 1;
+          if (!ok(1)) { for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; if (ok(m)) lo = m; else hi = m; } } else lo = 1;
+          P = mix(P, full, lo);
+        }
+        const wk = w * w * (3 - 2 * w);
+        E = mix(A.E, P, wk);
+        const fl = dist(T, E);
+        const Hn: Pt = fl > L2 ? [E[0] + ((T[0] - E[0]) / fl) * L2, E[1] + ((T[1] - E[1]) / fl) * L2] : [T[0], T[1]];
+        H = mix(A.H, Hn, wk);
+      }
+    }
+    // FACE GUARD: where the forearm would enter the inner face, the hand stops there (it touches the face, never crosses it)
+    const fc: Pt = [0, -420 + (HY + 420) * headScale];
+    const fa = HR * headScale * headStretch[0] * 0.56, fb = HR * headScale * headStretch[1] * 0.56;
+    const ox = (E[0] - fc[0]) / fa, oy = (E[1] - fc[1]) / fb, ddx = (H[0] - E[0]) / fa, ddy = (H[1] - E[1]) / fb;
+    const qa = ddx * ddx + ddy * ddy, qb = 2 * (ox * ddx + oy * ddy), qc = ox * ox + oy * oy - 1;
+    const disc = qb * qb - 4 * qa * qc;
+    if (qc > 0 && qa > 1e-9 && disc > 0) {
+      const u = (-qb - Math.sqrt(disc)) / (2 * qa);
+      if (u > 0 && u < 1) {
+        // how deep the forearm cuts into the face (0 = it only grazes the edge): the repair fades in with it, so a hand
+        // passing the face never jumps
+        const us = Math.max(0, Math.min(1, -(ox * ddx + oy * ddy) / qa));
+        const pen = Math.max(0, Math.min(1, (1 - Math.hypot(ox + us * ddx, oy + us * ddy)) / 0.55)), k = pen * pen * (3 - 2 * pen);
+        H = mix(H, [E[0] + (H[0] - E[0]) * u, E[1] + (H[1] - E[1]) * u], k);
+      }
+    }
+    return {E, H};
+  };
   const sideArm = (S: Pt, T: Pt, side: number): {E: Pt; H: Pt} => {
     const Ex = handsProp && elbowsProp ? (side < 0 ? elbowsProp.l : elbowsProp.r) : undefined;
     if (Ex) return {E: [Ex[0], Ex[1]] as Pt, H: [T[0], T[1]] as Pt};
@@ -806,6 +914,7 @@ export const Person: React.FC<PersonProps> = ({
       const EB: Pt = [side * (edge0 + 30 * build), S[1] + 94];
       return {E: [A.E[0] + (EB[0] - A.E[0]) * wB, A.E[1] + (EB[1] - A.E[1]) * wB], H: [T[0], T[1]]};
     }
+    if (armSolve === 'natural' && !BIG_POSES.includes(pose) && hangK <= 0) return naturalArm(S, T, handsProp ? ikSmooth(S, T, side) : A, side);
     if (!elbowsAtSides || !handsProp) return A;
     const edge = (roundShoulders ? 100 : 90) * build;          // torso edge at elbow height
     const ex = side * A.E[0];
@@ -2464,7 +2573,7 @@ export const Person: React.FC<PersonProps> = ({
   if (layer === 'arms') {
     return (
       <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
-        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{nazLocks()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
+        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{nazLocks()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
       </g>
     );
   }
@@ -2676,7 +2785,7 @@ export const Person: React.FC<PersonProps> = ({
         })()}
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined && armL.H[1] > -330 ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
-        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
+        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
         {back && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!back && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}
         {look.tefillin && !back && (

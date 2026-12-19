@@ -29,6 +29,7 @@ const val = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
 const D = JSON.parse(fs.readFileSync(file, 'utf8'));
 const fps = D.fps, every = D.every, [VW, VH] = D.viewport ?? [D.width, D.height];
 const MINPX = Number(val('--min-px', '14'));
+const ONLY_NAT = args.includes('--only-natural');   // QA sheets that pair an old-solver figure with a natural one
 const FEATPX = Number(val('--featured-px', '100'));   // a face on a figure at least this wide across the shoulders is one the viewer reads
 const SMALLPX = Number(val('--small-px', '40'));   // a figure narrower than this across the shoulders is a background extra: FAIL becomes WARN
 const evidenceN = Number(val('--evidence', '0'));
@@ -70,6 +71,7 @@ for (const f of framesSorted) {
     const cx = (S.SL[0] + S.SR[0]) / 2, cy = (S.SL[1] + S.SR[1]) / 2;
     if (cx < -VW * 0.1 || cx > VW * 1.1 || cy < -VH * 0.1 || cy > VH * 1.2) continue;   // off screen
     const head = heads[r.rid];
+    if (ONLY_NAT && !I.nat) continue;
     const fig = {rid: r.rid, r, L, S, I, shPx, cx, cy, head, tiny: shPx < MINPX};
     figs.push(fig);
     figureCount++;
@@ -92,7 +94,10 @@ for (const f of framesSorted) {
         const name = sd === 'L' ? 'screen-left arm' : 'screen-right arm';
         if (behind || I.layer === 'body') continue;
         const inT = edge - s * E[0];
-        if (inT > 16 && E[1] > Sp[1] + 30 && !I.elb) add('ELBOW-IN-TORSO', 'FAIL', sd, inT, `${name}: elbow ${inT.toFixed(0)} units inside the body line (pose ${I.pose}${I.hands ? ', explicit hands' : ''})`);
+        // a FULL-LENGTH upper arm slanting into the chest is the mistake. A shortened upper arm with the elbow a little inside
+        // the body line is an elbow coming toward the camera (hand to the chin, hand on the heart): that is how it really looks.
+        const upLen = len(up) / (98 * b), inward = deg(Math.atan2(-s * up[0], up[1]));
+        if (E[1] > Sp[1] + 30 && !I.elb && ((inT > 16 && upLen > 0.8 && inward > 12) || inT > 38 * b)) add('ELBOW-IN-TORSO', 'FAIL', sd, inT, `${name}: elbow ${inT.toFixed(0)} units inside the body line (pose ${I.pose}${I.hands ? ', explicit hands' : ''})`);
         if (elev > 62 && elev < 120 && H[1] > E[1] + 25 && bend > 50 && !I.elb) add('CHICKEN-WING', 'FAIL', sd, elev, `${name}: upper arm lifted ${elev.toFixed(0)}° with the forearm hanging down`);
         if (E[1] < Sp[1] - 12 && H[1] > E[1] + 10 && !I.elb) add('ELBOW-UP', 'WARN', sd, Sp[1] - E[1], `${name}: elbow above the shoulder, hand below the elbow`);
         if (T && len(sub(T, H)) > 14 && !I.elb) add('OVER-REACH', 'WARN', sd, len(sub(T, H)), `${name}: the hand stops ${len(sub(T, H)).toFixed(0)} units short of where the scene put it (out of reach, the rig clamped it)`);
@@ -165,6 +170,32 @@ for (const f of framesSorted) {
       what: `${grp.length} of ${figs.filter((g) => !g.tiny).length} people hold the same arm pose (${grp[0].I.pose}${grp[0].I.hands ? ', explicit hands' : ''})`,
       box: [Math.round(Math.min(...xs) - w), Math.round(Math.min(...ys) - w * 1.5), Math.round(Math.max(...xs) + w), Math.round(Math.max(...ys) + w * 2)]});
   }
+}
+
+/* ---------- 1b. --jumps: an elbow or hand that moves much more than its target did in one step (needs --every 1) ---------- */
+if (args.includes('--jumps')) {
+  const prev = {};
+  let worst = [];
+  for (const f of framesSorted) {
+    for (const r of D.frames[f]) {
+      if (r.part !== 'rig') continue;
+      for (const sd of ['L', 'R']) {
+        const E = r.local['E' + sd], H = r.local['H' + sd], T = r.local['T' + sd];
+        if (!E || !H || !T) continue;
+        const k = `${r.rid}|${sd}`, p = prev[k];
+        if (p && f - p.f === every) {
+          const dT = len(sub(T, p.T)), dE = len(sub(E, p.E)), dH = len(sub(H, p.H));
+          const excess = Math.max(dE - (2.2 * dT + 6 * every), dH - (1.5 * dT + 6 * every));
+          if (excess > 0) worst.push({f, k, dT, dE, dH, excess, pose: r.info.pose});
+        }
+        prev[k] = {f, E, H, T};
+      }
+    }
+  }
+  worst.sort((a, b) => b.excess - a.excess);
+  console.log(`JUMPS ${D.comp}: ${worst.length} step(s) where an elbow or hand moved much more than its target`);
+  worst.slice(0, 8).forEach((w) => console.log(`  frame ${w.f} ${w.k}: target moved ${w.dT.toFixed(1)}, elbow ${w.dE.toFixed(1)}, hand ${w.dH.toFixed(1)} units (pose ${w.pose})`));
+  if (worst.length) process.exitCode = 1;
 }
 
 /* ---------- 2. join frames into findings that last ---------- */

@@ -87,6 +87,7 @@ export const LampRig: React.FC<LampRigProps> = ({fl, mann, wind, windAt, hemGain
   const base = {
     roundShoulders: true,
     turnMode: 'threeQuarter' as const,
+    armSolve: 'natural' as const,
     // also when a mannerism places the hands (hand to chin, scratch by the ear): the rig audit caught the elbow folding 83 units
     // into the chest there (2026-12-18)
     ...((p.hands || mp.hands) && !p.elbows ? {elbowsAtSides: true} : {}),
@@ -119,6 +120,7 @@ export const LAMPSTAND_APPROVED: {what: string; where: string; since: string}[] 
   {what: 'face engines: gaze, blinks, breath, AU face, continuous mouth', where: 'LampRig fl=', since: '2026-12-18'},
   {what: 'mannerisms while the hands are free', where: 'LampRig mann=', since: '2026-12-18'},
   {what: 'one wind per shot on the robe hem', where: 'LampRig wind=', since: '2026-12-18'},
+  {what: 'natural arm solver: elbows at the sides for NAMED poses too, free hand hangs relaxed, hand stops at the face edge', where: 'LampRig armSolve=', since: '2026-12-18'},
 ];
 /** built, but NOT in the switch until the owner has seen a sample sheet and said yes */
 export const LAMPSTAND_PENDING: {what: string; task: string}[] = [

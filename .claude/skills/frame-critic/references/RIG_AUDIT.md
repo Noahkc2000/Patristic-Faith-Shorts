@@ -12,11 +12,13 @@ node tools/qa_rig.mjs out/qa/<CompId>_probe.json --evidence 8   # findings + box
 python3 tools/qa_all.py final.mp4 --final --comp <CompId> --scenes <scenes.tsx>
 ```
 One segment only: add `--from 300 --to 420`. A test sheet with props: `--props '{"page":1}'`.
+Elbow or hand POPS: probe every frame (`--every 1`) and add `--jumps` (it lists steps where an elbow or hand moved much more
+than its target did). `--only-natural` audits only figures drawn with the natural arm solver (for old-beside-new sheets).
 
 ## What it flags
 | Level | Name | Meaning | Usual fix |
 |---|---|---|---|
-| FAIL | ELBOW-IN-TORSO | the elbow folded inside the body line | `elbowsAtSides` (LampRig does it), or move the hand target out |
+| FAIL | ELBOW-IN-TORSO | a full-length upper arm slanting into the chest (> 16 units inside, > 12° inward), or any elbow > 38 units inside. A SHORTENED upper arm a little inside is allowed: that elbow points at the camera | `armSolve="natural"` (LampRig does it), or move the hand target out |
 | FAIL | CHICKEN-WING | upper arm out near shoulder height, forearm hanging | lower the elbow: bring the hand target in and down |
 | FAIL | FOREARM-CROSS | forearms cross in an X, or the hands swapped sides | separate the hand targets; hands meet, they never cross |
 | FAIL / WARN | FACE-CROSS | a prop, another person or a scene piece is painted over a face (≥ 25 % / ≥ 14 %) | move the prop or the person; step through the WHOLE move |

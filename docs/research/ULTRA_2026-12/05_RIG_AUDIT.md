@@ -88,9 +88,44 @@ fix the FAIL is gone.
 - **Meaning**: a wrong expression, a confusing picture. Stays with the owner's-eye checklist.
 
 ## 5. Still to do in T09 and T32
-- T09 item 1, the arm solver ("what the hand is doing" → a natural shoulder, elbow and palm): not built. The audit now
-  gives it a pass/fail test. First customers: the `staff` and `spear` poses, the chin-touch reach (the hand stops 43
-  units short of the chin).
+- T09 item 1, the arm solver: BUILT, see §6. Still open there: an "intent" layer (say what the hand is doing and get
+  the target for you), and better named-pose targets for `staff` and `spear` (the solver makes them safe, but the hand
+  still sits close to the chest; a staff reads best at about r [172, −308]).
 - T09 item 3, the picture-based fallback for 3D sets: not built.
 - T32: per-check self-tests (a bad clip and a good clip for every `qa_*` tool), captions-on-faces at full size,
   wiring every check into one pass. The golden frames and the rig audit are the first two parts.
+
+## 6. The natural arm solver (T09 item 1, built 2026-12-18)
+**What it is.** A new opt-in Person prop, `armSolve="natural"`. `LampRig` turns it on, so every new video gets it. Old
+videos do not pass it and render exactly as before (golden frames: every finished-video frame identical).
+
+**What it does, in plain words.**
+1. *Elbows stay at the sides for every pose.* The old "elbows at the sides" rule only worked when a scene typed its own
+   hand positions. Named poses (`staff`, `spear`, `book`, `hold`, `scroll`, `thinkChin`, `handOnHeart`, `talking`) went
+   around it. Now they do not. Big gestures (orans, arms up, reach, baptize …) are left alone.
+2. *The elbow comes forward before it comes inward.* When the hand is too far for the forearm, the elbow first rises
+   along the body line (the upper arm looks shorter: it points at the camera), and only then moves a little inside the
+   body line (12 units with a full-length upper arm, up to 34 when it is shortened). What is still missing, the hand
+   gives up. So a hand at the chin or on the heart has the elbow in front of the ribs, never an arm lying across the chest.
+3. *The free hand hangs.* Many named poses park the idle hand 20–45 units above rest, which bent that elbow and read
+   as a hand on the hip (the "crooked free arm" in Goliath). A hand within 36 units of rest now goes to rest.
+4. *A hand never goes across the face.* If the forearm would enter the inner face, the hand stops at the face edge
+   (the cheek or chin). Poses that are meant to cover the face use the explicit `elbows` prop, as before.
+5. *No pops.* A hand passing its own shoulder, or crossing from one elbow solution to the other, used to flip the
+   elbow in one frame (measured 158 units in a frame). Now it glides.
+
+**Proof.**
+- Sheet `ArmSolverTest` (pages 0 and 1): sixteen poses, old solver beside the new one. Rig audit on the new figures:
+  **0 FAIL** on both pages (`node tools/qa_rig.mjs … --only-natural`). The old figures on the same sheet: 7 FAIL.
+- Motion page (page 2, probed on every frame, `--jumps`): the worst elbow step fell from 158 to about 26 units a
+  frame, which is a fast arm, not a pop.
+- Golden frames after the Person.tsx edit: every finished-video still identical.
+
+**Where it is still weak (honest list).**
+- A hand TARGET swept quickly right through the face makes the hand step back to the face edge fast (up to about 67
+  units in one frame in the test). A scene should not put a hand target across a face in the first place.
+- `thinkChin`: the wrist stops about 55 units under its target, so the fist sits on the beard below the lip rather
+  than on the chin. It reads as "thinking", but a tighter chin touch needs a new target, not the solver.
+- The audit rule ELBOW-IN-TORSO changed with this: a SHORTENED upper arm a little inside the body line is now allowed
+  (that is an elbow pointing at the camera). A full-length upper arm slanting into the chest still fails, and anything
+  more than 38 units inside fails whatever its length.

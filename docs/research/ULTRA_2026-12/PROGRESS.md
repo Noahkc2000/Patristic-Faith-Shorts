@@ -14,7 +14,7 @@ Status: todo · doing · done · blocked (say why). One line of what was learned
 | T06 | A body that bends like a body | todo | | | |
 | T07 | Proportions and an adult face option | todo | | | |
 | T08 | A full cast for any story | todo | | | |
-| T09 | Arms that cannot go wrong + clip detector | PART done (detector) | 2026-12-18 | (rig audit commit) | `05_RIG_AUDIT.md`. Rig probe + `tools/probe_scene.mjs` + `tools/qa_rig.mjs` (12 detectors, evidence pictures, `qa_all.py --comp`). On the first Goliath v3 it catches the spear across the face, the crooked free arm and words over a face; NOT the hand in front of the shield. v3.3 is not quiet: 10 real FAILs (list in the report). STILL TO DO: the arm solver (item 1), the picture fallback for 3D sets (item 3). |
+| T09 | Arms that cannot go wrong + clip detector | MOSTLY done (detector + solver) | 2026-12-18 | (rig audit commit) | `05_RIG_AUDIT.md`. Rig probe + `tools/probe_scene.mjs` + `tools/qa_rig.mjs` (12 detectors, evidence pictures, `qa_all.py --comp`). On the first Goliath v3 it catches the spear across the face, the crooked free arm and words over a face; NOT the hand in front of the shield. v3.3 is not quiet: 10 real FAILs (list in the report). ARM SOLVER built 2026-12-18: `armSolve="natural"` in Person, ON in LampRig (report §6): elbows at the sides for named poses too, free hand hangs, hand stops at the face edge, no elbow pops (158 → 26 units a frame). Sheet `ArmSolverTest` (3 pages): 0 FAIL on the new figures, 7 FAIL on the old ones beside them. Audit gained `--jumps` and `--only-natural`; ELBOW-IN-TORSO now understands a shortened upper arm. STILL TO DO: an intent layer + better `staff`/`spear` targets, the picture fallback for 3D sets (item 3). |
 | T10 | Hands, round two | todo | | | |
 | T11 | Faces, round two | todo | | | |
 | T12 | Clothing, hair and beards that behave | todo | | | |
@@ -49,7 +49,7 @@ Status: todo · doing · done · blocked (say why). One line of what was learned
 - Goliath v3.3 still has arm and staging problems the new rig audit found (`05_RIG_AUDIT.md` §3c; picture `out/ultra/t09/rig_audit_evidence.jpg`): Goliath's spear arm grows from his chest in the hook shot, every soldier's staff arm folds into the body, a spear crosses a face at 0:15, David's head hides Goliath at 0:26. Fix and re-render v3.4, or leave it as published? Default: leave; new videos get the fixes.
 
 ## Notes for the next chat
-- Order from here (prompt Part 8): (rig probe + T09 detector + T32 golden frames: DONE) → T09 arm solver → T06 → T05 → T11 → T10 → T12 → T07 → T08 → movement → world/camera → story/sound → T33, T34, T35.
+- Order from here (prompt Part 8): (rig probe + T09 detector + T32 golden frames: DONE) → (T09 arm solver: DONE) → T06 → T05 → T11 → T10 → T12 → T07 → T08 → movement → world/camera → story/sound → T33, T34, T35.
 - The stills tool passes props as `'Comp:30:{"page":1}'`; rigs must be drawn INSIDE an `<svg>` (CharacterRig returns a `<g>`).
 - After ANY edit to Person.tsx / CharacterRig / engine files used by finished videos: `GL=angle node tools/qa_golden.mjs` must print PASS (≈ 5 min). After changing a QA sheet on purpose: `--make --only <Comp>`.
 - Rig audit of any comp: `GL=angle node tools/probe_scene.mjs <Comp> --every 3` (4–7 min for a Short) then `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8`. To test an OLD version of a video: extract its scene files with `git show <commit>:<path>` into a temp folder with its own entry file, pass `--entry`, delete the folder after.

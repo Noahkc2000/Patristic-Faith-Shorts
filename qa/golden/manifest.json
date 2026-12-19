@@ -12,7 +12,7 @@
   "FaceUpgradeTest-00030": "bf25643904db8be1b5110a9b1adbd0de",
   "FaceHairTest-00000": "cd1d2a4a1c44a7cad03d7cd21ae568da",
   "HandDefinitionTest-00000": "92aee71d2cc50c73aed46b83e350de92",
-  "LampstandSwitchTest-00030": "f6aadbc325b89e682869f7d4d9b01a84",
+  "LampstandSwitchTest-00030": "d4abf95e997fec60ed6f4a752280878c",
   "ArkCode-00207": "79858b4430d259651644a847183cd874",
   "ArkCode-00777": "7c4e0d9422ff352893137d14645e77ca",
   "ArkCode-01382": "2a11d55a0bdfbbd1bd9d295fd1868733",
@@ -58,6 +58,7 @@
   "GoliathVideo-01202": "9b9a601235bcf8e17fe5b249cab2efae",
   "GoliathVideoV3-00180": "15940778a807006264492a303689b5cb",
   "GoliathVideoV3-00676": "61057f0d0834f5008e0aeaf26b33b298",
-  "GoliathVideoV3-01202": "8fc9651bbb39dd90a24e5cb89475f63f"
+  "GoliathVideoV3-01202": "8fc9651bbb39dd90a24e5cb89475f63f",
+  "ArmSolverTest-00030": "6722bea30f36175592e943130d827096"
  }
 }

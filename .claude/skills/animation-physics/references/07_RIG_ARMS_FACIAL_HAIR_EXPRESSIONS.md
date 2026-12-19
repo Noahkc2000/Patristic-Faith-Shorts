@@ -49,6 +49,14 @@ y −405). In a front view a real forearm often points FORWARD, toward the camer
 Never: hands clasped under the chin (crossed forearms), hands crossing in front of the belt, hands on hips for a humble person,
 the back of the hand toward the listener when teaching (teaching hands are PALM UP — Trinity v3 rule).
 
+## 1a. The natural arm solver (2026-12-18, Ultra T09) — on in `LampRig`
+`armSolve="natural"` on Person (LampRig sets it; pass `armSolve={undefined}` to switch it off for one figure). It applies
+the elbows-at-the-sides rule to NAMED poses as well as explicit hands, brings the elbow FORWARD (a shorter upper arm)
+before it lets it go inward, lets a free hand that a pose parked near the hip hang at rest, stops a hand at the edge of
+the face, and glides instead of flipping when a hand passes the shoulder. Big gestures (`BIG_POSES`) and the explicit
+`elbows` prop are untouched. Check: `ArmSolverTest` pages 0–2; `qa_rig.mjs --only-natural` and `--jumps`.
+It does not choose the hand target for you: a staff still reads best with the hand out at about r [172, −308].
+
 ## 1b. Which way the hand faces + where the arm leaves the body (owner 2026-12-14, Unforgivable v3 — "hands flopped the
 wrong way or rotated opposite"; "arms and shoulders coming off the body in the right area … not too inward by the chest")
 
