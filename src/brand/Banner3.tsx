@@ -283,6 +283,16 @@ const Table: React.FC = () => {
 };
 
 /** Hue-neutral darkness with soft holes where the lamps light the scene. */
+/** v5: the warm pool the central lamp throws on the table top (soft, wide, brightest under the stand). */
+const TablePool: React.FC = () => {
+  const id = uidOf();
+  return (
+    <g style={{mixBlendMode: 'screen'}}>
+      <defs><radialGradient id={`${id}p`} cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#FFB45A" stopOpacity={0.7} /><stop offset="0.55" stopColor="#E08A30" stopOpacity={0.26} /><stop offset="1" stopColor="#E08A30" stopOpacity={0} /></radialGradient></defs>
+      <ellipse cx={CX} cy={(TB + TF) / 2} rx={820} ry={70} fill={`url(#${id}p)`} />
+    </g>
+  );
+};
 const SceneShade: React.FC<{lights: {x: number; y: number; r: number}[]; dark: number}> = ({lights, dark}) => {
   const id = uidOf();
   return (
@@ -459,7 +469,7 @@ const BookPile: React.FC<{x: number; y: number}> = ({x, y}) => (
 );
 
 /** The wordmark: gold Cinzel with a metal bevel, dark outline and soft shadow; a small-caps tagline between gold rules. */
-const Wordmark: React.FC<{name: string; tagline: string; size: number; y: number; tagW: number; tagSize?: number; rules?: boolean}> = ({name, tagline, size, y, tagW, tagSize = 37, rules = true}) => {
+const Wordmark: React.FC<{name: string; tagline: string; size: number; y: number; tagW: number; tagSize?: number; rules?: boolean; tagSpace?: number}> = ({name, tagline, size, y, tagW, tagSize = 37, rules = true, tagSpace = 3}) => {
   const id = uidOf();
   const ty = y + Math.round(size * 60 / 164);
   const rule = (sd: number) => {
@@ -491,8 +501,8 @@ const Wordmark: React.FC<{name: string; tagline: string; size: number; y: number
       <text x={CX} y={y + 5} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={size} letterSpacing={size * 0.1} fill="#5A3808" stroke="#120902" strokeWidth={size * 0.034} paintOrder="stroke" strokeLinejoin="round">{name}</text>
       <text x={CX} y={y} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={size} letterSpacing={size * 0.1} fill={`url(#${id}g)`} stroke="#120902" strokeWidth={size * 0.026} paintOrder="stroke" strokeLinejoin="round">{name}</text>
       <text x={CX} y={y} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={900} fontSize={size} letterSpacing={size * 0.1} fill="none" stroke="#FFF4CC" strokeWidth={1.6} opacity={0.55} clipPath={`url(#${id}c)`}>{name}</text>
-      <text x={CX} y={ty} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={tagSize} letterSpacing={3} fill="#000" opacity={0.8} filter={`url(#${id}s)`}>{tagline}</text>
-      <text x={CX} y={ty} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={tagSize} letterSpacing={3} fill="#F4E8CE" stroke="#120A04" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round">{tagline}</text>
+      <text x={CX} y={ty} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={tagSize} letterSpacing={tagSpace} fill="#000" opacity={0.8} filter={`url(#${id}s)`}>{tagline}</text>
+      <text x={CX} y={ty} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={tagSize} letterSpacing={tagSpace} fill="#F4E8CE" stroke="#120A04" strokeWidth={5} paintOrder="stroke" strokeLinejoin="round">{tagline}</text>
       {rules && <>{rule(-1)}{rule(1)}</>}
     </g>
   );
@@ -521,7 +531,11 @@ const STUDENT: Look = R(withCleanBeard({...LAYMAN_4C, skin: '#E0AE84', skinShade
   stripes: '#2A1C14', himation: '#E4DAC4', hair: '#6A4A30', hairStyle: 'short', beard: 'trimmed', beardColor: '#6A4A30',
   face: {eyeShape: 'almond', eyeGap: 44, nose: 'long', brow: 1.05, blush: 0.15, smile: 0.25, long: 1.05}} as Look));
 
-export type Banner3Props = {name: string; tagline: string; nameSize?: number; tagW?: number; t?: number; mobile?: boolean};
+export type Banner3Props = {name: string; tagline: string; nameSize?: number; tagW?: number; t?: number; mobile?: boolean;
+  /** v5 (owner 2026-12-18, opt-in): true hands with defined fingers + real arms, each man doing his own thing (the reader looks
+      up at the lamp, the copyist writes head down, the old teacher looks up at the student's question), the room lit from the
+      lamp (warm pool on the table, darker edges), a larger tagline for the phone strip. */
+  v5?: boolean};
 /** Where everything stands. `wide` = v3.1 (desktop look). `mobile` (owner 2026-12-15: "on mobile I can't see the characters"):
     the YouTube phone app shows only the centre strip x 507–2053 / y 508–931, so the two WRITERS sit inside it on either side of
     a smaller wordmark, and the two standing men stay just outside it (they still show on desktop and TV). */
@@ -533,22 +547,29 @@ const LAYOUTS = {
     codex: [1004, 0.84], scroll: 1700, pile: 1556, glowL: 470, glowR: 2300, shadeL: 520, shadeR: 2200, shadeLamp: 470,
     nameSize: 124, nameY: 772, tagSize: 29, rules: false},
 };
-export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize: ns, tagW = 1172, t = 1.3, mobile = false}) => {
+export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize: ns, tagW = 1172, t = 1.3, mobile = false, v5 = false}) => {
   const L = mobile ? LAYOUTS.mobile : LAYOUTS.wide;
+  type Act = {acting?: any; aim?: [number, number]; pitch?: number; eyesClosed?: number; turn?: number};
+  const EG_ACT: Act = v5 ? {acting: [[-1, 'calm', 0.6]], aim: [0.05, 1], pitch: 0.9, eyesClosed: 0.52} : {};
+  const EL_ACT: Act = v5 ? {acting: [[-1, 'curious', 0.7]], aim: [0.95, -0.1], pitch: 0.0, eyesClosed: 0, turn: 0.45} : {};
   const nameSize = ns ?? L.nameSize;
   /** A writer seated behind the table, seen from the front: upper arms hang at his sides, forearms lie forward on the table,
       the left hand flat holding the sheet, the right hand writing with a REED pen (never a quill: 4th century). */
-  const writer = (look: Look, x: number, y: number, seed: number, layer: 'body' | 'arms', turn: number, light: {color: string; angle: number; strength: number}, pen: number) => (
+  const writer = (look: Look, x: number, y: number, seed: number, layer: 'body' | 'arms', turn0: number, light: {color: string; angle: number; strength: number}, pen: number, act: Act = {}) => {
+    const turn = act.turn ?? turn0;
+    return (
     <CharacterRig look={look} x={x} y={y} scale={0.72} t={t + seed} seed={seed} layer={layer} hideBelow feetHidden shadow={false} blinks={false} darts={false}
-      acting={[[-1, 'calm', 0.6]]} aim={[turn * 0.2, 1]} pitch={0.62} turn={turn} turnMode="threeQuarter"
-      hands={{l: [-80, -268], r: [60 + pen, -264]}} handShape={{l: 'open', r: 'pinch'}} eyesClosed={0.24} hold={layer === 'arms' ? {r: <ReedPenHeld s={2.2} />} : undefined}
+      acting={act.acting ?? [[-1, 'calm', 0.6]]} aim={act.aim ?? [turn * 0.2, 1]} pitch={act.pitch ?? 0.62} turn={turn} turnMode="threeQuarter"
+      hands={{l: [-80, -268], r: [60 + pen, -264]}} handShape={{l: 'open', r: 'pinch'}} eyesClosed={act.eyesClosed ?? 0.24} hold={layer === 'arms' ? {r: <ReedPenHeld s={2.2} />} : undefined}
       elbowsAtSides roundShoulders light={light} formLight bounce="#8A6A48" autoPose={false} />
-  );
+    );
+  };
   const LEFT_LIGHT = {color: '#FFC870', angle: 25, strength: 0.9};       // lamps to his right (screen right) and above
   const RIGHT_LIGHT = {color: '#FFC870', angle: 155, strength: 0.9};     // the big lamp is to his left (screen left)
   const WY = 1062;
   return (
-    <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical'}}>
+    <CharacterStyleContext.Provider value={v5 ? {faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical', hands: 'defined', handModel: 'true', handSize: 1.05, arms: 'real'}
+      : {faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: 'physical'}}>
       <AbsoluteFill style={{background: '#000'}}>
         <svg viewBox={`0 0 ${BW} ${BH}`} width={BW} height={BH} style={{position: 'absolute', inset: 0}}>
           <Room />
@@ -559,27 +580,28 @@ export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize:
           <Glow x={L.glowR} y={760} r={420} o={0.38} col="#FFB050" />
           {/* left: the young reader standing with an open scroll held by both rollers, then the Egyptian copyist */}
           <CharacterRig look={READER3} x={L.reader} y={1060} scale={0.66} t={t + 3} seed={11} hideBelow feetHidden shadow={false} blinks={false} darts={false}
-            acting={[[-1, 'calm', 0.6]]} aim={[0.1, 0.6]} pitch={0.3} turn={0.3} turnMode="threeQuarter"
+            acting={v5 ? [[-1, 'wonder', 0.9]] : [[-1, 'calm', 0.6]]} aim={v5 ? [0.55, -0.9] : [0.1, 0.6]} pitch={v5 ? -0.4 : 0.3} turn={v5 ? 0.42 : 0.3} turnMode="threeQuarter"
             hands={{l: [-97, -268], r: [97, -268]}} handShape={{l: 'grip', r: 'grip'}} hold={{l: <OpenScrollHeld w={194} />}}
             elbowsAtSides roundShoulders light={LEFT_LIGHT} formLight bounce="#8A6A48" autoPose={false} />
-          {writer(SCRIBE_EG, L.eg, WY, 155, 'body', 0.22, LEFT_LIGHT, 0)}
+          {writer(SCRIBE_EG, L.eg, WY, 155, 'body', 0.22, LEFT_LIGHT, 0, EG_ACT)}
           {/* right: the old teacher writing in a codex */}
-          {writer(ELDER_GR, L.elder, WY, 367, 'body', -0.2, RIGHT_LIGHT, 4)}
+          {writer(ELDER_GR, L.elder, WY, 367, 'body', -0.2, RIGHT_LIGHT, 4, EL_ACT)}
           {/* far right: the young student standing with a codex at his chest, listening toward the centre */}
           <CharacterRig look={STUDENT} x={L.student} y={1060} scale={0.66} t={t + 5} seed={23} hideBelow feetHidden shadow={false} blinks={false} darts={false}
-            acting={[[-1, 'calm', 0.7]]} aim={[-0.3, 0.3]} pitch={0.15} turn={-0.32} turnMode="threeQuarter" pose="book" hold={{l: <GospelHeld />}}
+            acting={v5 ? [[-1, 'calm', 0.7]] : [[-1, 'calm', 0.7]]} aim={v5 ? [-0.65, 0.05] : [-0.3, 0.3]} pitch={v5 ? 0.05 : 0.15} turn={v5 ? -0.12 : -0.32} turnMode="threeQuarter" pose="book" hold={{l: <GospelHeld />}}
             roundShoulders light={RIGHT_LIGHT} formLight bounce="#8A6A48" autoPose={false} />
           <Table />
+          {v5 && <TablePool />}
           <Sheet cx={L.eg} w={270} />
           <Sheet cx={L.elder} w={270} />
           <InkPot x={L.egPot} y={TB + 34} />
           <InkPot x={L.elPot} y={TB + 36} />
-          {writer(SCRIBE_EG, L.eg, WY, 155, 'arms', 0.22, LEFT_LIGHT, 0)}
-          {writer(ELDER_GR, L.elder, WY, 367, 'arms', -0.2, RIGHT_LIGHT, 4)}
+          {writer(SCRIBE_EG, L.eg, WY, 155, 'arms', 0.22, LEFT_LIGHT, 0, EG_ACT)}
+          {writer(ELDER_GR, L.elder, WY, 367, 'arms', -0.2, RIGHT_LIGHT, 4, EL_ACT)}
           <OpenCodex3 x={L.codex[0]} y={TB + 48} s={L.codex[1]} />
           <g transform={`translate(${L.scroll} ${TB + 24})`}><ScrollRolled x={0} y={0} a={-4} s={0.5} len={140} /></g>
           <BookPile x={L.pile} y={TB + 50} />
-          <SceneShade dark={0.4} lights={[{x: CX, y: 640, r: 1050}, {x: L.shadeL, y: 620, r: 560}, {x: L.shadeR, y: 760, r: 560}, {x: L.shadeLamp, y: 820, r: 320}]} />
+          <SceneShade dark={v5 ? 0.62 : 0.4} lights={[{x: CX, y: 640, r: 1050}, {x: L.shadeL, y: 620, r: 560}, {x: L.shadeR, y: 760, r: 560}, {x: L.shadeLamp, y: 820, r: 320}]} />
           {/* the light sources themselves (drawn after the shade: they ARE the light) */}
           <HangingLamp2 x={L.hang} y={492} t={t} />
           <HeroLamp x={L.lampL} y={TB + 30} s={0.4} t={t + 0.7} bloom={0.7} />
@@ -587,8 +609,8 @@ export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize:
           <BronzeStand x={CX} y={TB + 26} h={244} dim={0.5} />
           <HeroLamp x={CX - 8} y={TB + 26 - 254} s={0.98} t={t} bloom={1.1} />
           <Bokeh t={t} />
-          <Wordmark name={name} tagline={tagline} size={nameSize} y={L.nameY} tagW={tagW} tagSize={L.tagSize} rules={L.rules} />
-          <defs><radialGradient id="bn3v" cx="0.5" cy="0.48" r="0.72"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={0.7} /></radialGradient></defs>
+          <Wordmark name={name} tagline={tagline} size={nameSize} y={L.nameY} tagW={tagW} tagSize={v5 ? 33 : L.tagSize} tagSpace={v5 ? 1 : 3} rules={L.rules} />
+          <defs><radialGradient id="bn3v" cx="0.5" cy="0.48" r="0.72"><stop offset="0.5" stopColor="#000" stopOpacity={0} /><stop offset="1" stopColor="#000" stopOpacity={v5 ? 0.82 : 0.7} /></radialGradient></defs>
           <rect width={BW} height={BH} fill="url(#bn3v)" />
         </svg>
       </AbsoluteFill>
@@ -599,3 +621,6 @@ export const ChannelBanner3: React.FC<Banner3Props> = ({name, tagline, nameSize:
 export const BannerLampstand3: React.FC = () => <ChannelBanner3 name="LAMPSTAND" tagline="Bible Questions · Real History · For Every Christian" />;
 
 export const BannerLampstand4: React.FC = () => <ChannelBanner3 mobile name="LAMPSTAND" tagline="Bible Questions · Real History · For Every Christian" />;
+
+/** v5 (owner 2026-12-18): BannerLampstand4 + true hands, each man his own action, lamp-lit room, larger tagline. */
+export const BannerLampstand5: React.FC = () => <ChannelBanner3 mobile v5 name="LAMPSTAND" tagline="Bible Questions · Real History · For Every Christian" />;
