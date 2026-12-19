@@ -25,6 +25,9 @@ import {makeBlinkTrack, modesFromCues} from './face/BlinkModel';
 import {mannerismAt, mannerismPlan, type MannerismPlan, type MannerismOpts} from './motion/Mannerisms';
 import {type Wind} from './secondary/WindField';
 import {idleStance, stanceAt, type StanceKey} from './motion/Spine';
+import {useVideoConfig} from 'remotion';
+import {wetColour, type ClothDrive, type ClothPose, type GarmentFabric} from './secondary/Garments';
+import {useBodyBalance} from '../hooks/useBiomechanics';
 
 /* ---------------- 1. the style context ---------------- */
 /** Full-body and medium shots (a figure about 350–700 px tall): hands a touch larger so they read. */
@@ -63,7 +66,7 @@ export const lampLook = <L extends Look>(look: L, o: {hairReal?: boolean; cleanB
 type RigP = React.ComponentProps<typeof CharacterRig>;
 export type FaceLife = ReturnType<typeof makeFaceLife>;
 
-export type LampRigProps = RigP & {
+export type LampRigProps = Omit<RigP, 'cloth'> & {
   /** the face engines (gaze, blinks, breath, AU face, continuous mouth) from `makeFaceLife({...})`. Give one to every face at
    *  MCU or closer, or about 90 px tall or more. */
   fl?: FaceLife;
@@ -83,7 +86,37 @@ export type LampRigProps = RigP & {
    *  a list = shifts at the moments you give (`[{at: 2.4, side: 'l'}]`, seconds, side = the foot that takes the weight).
    *  It replaces the old whole-body sway. Holy figures get a quieter version. Or pass `spine={…}` yourself. */
   stance?: 'idle' | StanceKey[];
+  /** CLOTH THAT BEHAVES (Ultra T12, waiting for the owner's yes, so OFF unless you ask for it): the robe's skirt, the beard,
+   *  long locks, mantle ends, veil tails and wide sleeves arrive late and settle. `true`, a fabric name, or options.
+   *  The cloth reads the figure's HISTORY, so give what moves as functions of time: `motion={(t) => [x, y]}` for a figure that
+   *  travels (not a changing `x`), the face plan (`fl` / `face`) for head moves, and `cloth={{track: (t) => ({yaw, feet})}}`
+   *  for a turn or a planned walk. With `wind` it catches the shot's gusts. */
+  cloth?: LampCloth;
 };
+export type LampCloth = boolean | GarmentFabric | {
+  fabric?: GarmentFabric;
+  /** 0..1 soaked through: darker, heavier, clings */
+  wet?: number;
+  /** seconds: the start of the shot (before it the cloth hangs at rest). Default 0. */
+  t0?: number;
+  /** 'far' = one lean for the whole skirt (figures under about 300 px tall get it by themselves) */
+  detail?: 'full' | 'far';
+  bands?: number; gain?: number;
+  /** extra history as a PURE function of time: `yaw` (degrees) for a turn, `feet`, `hands`, `drop`, `lean`, `head` */
+  track?: (t: number) => Partial<ClothPose>;
+};
+/** Darker cloth for a soaked figure (skin, hair and metal untouched). */
+export const wetLook = <L extends Look>(look: L, k: number): L => {
+  if (!(k > 0)) return look;
+  const out: Record<string, unknown> = {...look};
+  for (const f of ['robe', 'sleeveColor', 'headColor', 'headShade', 'phelonion', 'melote', 'stripes'] as const) {
+    const v = (look as Record<string, unknown>)[f];
+    if (typeof v === 'string') out[f] = wetColour(v, k);
+  }
+  return out as L;
+};
+const SIG_T = [0, 0.9, 2.3, 4.1, 7.7, 13.1, 24.7, 41.3];
+const hashStr = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
 
 /** CharacterRig with every approved switch on:
  *  round shoulders · true 3/4 head on any turn · inertial pose blending (no hand pops) · elbows kept at the sides when the
@@ -108,11 +141,36 @@ const perfBlinks = (perf: NonNullable<RigP['performance']>, seed: number, holy: 
   return tr;
 };
 
-export const LampRig: React.FC<LampRigProps> = ({fl: flIn, face, mann, wind, windAt, hemGain = -1.3, stance, ...p}) => {
+export const LampRig: React.FC<LampRigProps> = ({fl: flIn, face, mann, wind, windAt, hemGain = -1.3, stance, cloth: clothIn, ...p0}) => {
+  const {fps} = useVideoConfig();
+  const viewZoom = React.useContext(CharacterStyleContext).viewZoom ?? 1;
   const fl = flIn ?? (face ? flOf(face) : undefined);
+  const co: Exclude<LampCloth, boolean | string> | null = clothIn ? (clothIn === true ? {} : typeof clothIn === 'string' ? {fabric: clothIn} : clothIn) : null;
+  const p = co?.wet ? {...p0, look: wetLook(p0.look, co.wet)} : p0;
+  // CLOTH: the figure's history as a pure function of time. Only things that ARE functions of time go in (the path, the
+  // face plan, the mannerism plan, the kneel); a number that the scene changes from frame to frame cannot be read back.
+  let clothDrive: ClothDrive | undefined;
+  if (co) {
+    const s = p.scale ?? 1, qx = Math.round((p.x ?? 0) / 120) * 120, qy = Math.round((p.y ?? 0) / 120) * 120;
+    const kneelF = p.pose === 'kneel' ? (p.actionAt ?? 0.3) * fps : undefined;
+    const track = (tt: number): ClothPose => {
+      const [x, y] = p.motion ? p.motion(tt) : [qx, qy];
+      const ff = fl?.at(tt), mm = mann && !p.hands ? mannerismAt(tt, mann) : null;
+      const pose: ClothPose = {x, y, s,
+        head: {rot: (ff?.tilt ?? 0) + (mm?.tilt ?? 0) + (ff?.turn ?? 0) * 3, dx: ff?.headAdd?.[0] ?? 0, dy: ff?.headAdd?.[1] ?? 0},
+        ...(mm?.hands ? {hands: mm.hands} : {}),
+        ...(kneelF !== undefined ? {drop: useBodyBalance(tt * fps, fps, 'kneel', kneelF).bodyDy} : {})};
+      return co.track ? {...pose, ...co.track(tt)} : pose;
+    };
+    const sig = hashStr(JSON.stringify([SIG_T.map((tt) => { const q = track(tt); return [Math.round(q.x), Math.round(q.y), q.yaw ?? 0, q.drop ?? 0, q.head?.rot ?? 0, q.feet?.l ?? 0, q.hands?.l ?? 0].map((v) => (typeof v === 'number' ? Math.round(v * 10) : v)); }),
+      wind?.spec ?? 0, co.fabric ?? 0, co.wet ?? 0, co.t0 ?? 0, co.bands ?? 0, co.gain ?? 1, !!p.flip, !!p.holy, p.seed ?? 0, p.look.robe, p.look.short ?? 0, p.look.head ?? 0]));
+    const tall = 700 * s * viewZoom;
+    clothDrive = {key: sig, track, wind, fabric: co.fabric, wet: co.wet, t0: co.t0, fps, holy: !!p.holy, flip: !!p.flip,
+      detail: co.detail ?? (tall < 300 ? 'far' : 'full'), bands: co.bands, gain: co.gain};
+  }
   const f = fl?.at(p.t);
   const m = mann ? mannerismAt(p.t, mann) : null;
-  const hemLag = wind ? hemGain * wind.speed(p.t, windAt ?? (typeof p.x === 'number' ? p.x : 0)) : undefined;
+  const hemLag = wind && !co ? hemGain * wind.speed(p.t, windAt ?? (typeof p.x === 'number' ? p.x : 0)) : undefined;
   const life = {poseBlend: 'inertial' as const, ...(hemLag !== undefined ? {hemLag} : {}), ...(f?.life ?? {}), ...(p.life ?? {})};
   // a mannerism only takes the hands when the scene has not placed them
   const mp = m && !p.hands && m.hands ? {hands: m.hands, handShape: m.handShape, palmOut: m.palmOut} : {};
@@ -126,6 +184,7 @@ export const LampRig: React.FC<LampRigProps> = ({fl: flIn, face, mann, wind, win
     // a bending body carries the weight shift itself: the old whole-figure sway is switched off with it
     ...(stance && !p.spine ? {spine: stance === 'idle' ? idleStance(p.t, p.seed ?? 0, {holy: !!p.holy}) : stanceAt(stance, p.t, {holy: !!p.holy})} : {}),
     ...(stance || p.spine ? {weight: false} : {}),
+    ...(clothDrive ? {cloth: clothDrive} : {}),
   };
   const pitch = (p.pitch ?? 0) + (m?.pitch ?? 0), tilt = (p.tilt ?? 0) + (m?.tilt ?? 0);
   if (!f || !fl) {
@@ -171,5 +230,5 @@ export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},
   {what: 'age lines by age (look.face.age) and teeth per person (look.face.teeth). Built 2026-12-19, sheet FaceConversationTest page 3', task: 'T11'},
   {what: 'adult proportions and adult face option', task: 'T07'},
-  {what: 'simulated robe, sleeve, hair and beard cloth', task: 'T12'},
+  {what: 'cloth that behaves: skirt, beard, locks, mantle ends, veil tails and wide sleeves arrive late and settle; fabrics; wet cloth (LampRig cloth=). Built 2026-12-19, sheet ClothTest', task: 'T12'},
 ];

@@ -6,6 +6,8 @@ import {drawTrueHand, poseAt, trueKind, viewAxis, fingersAcross, palmFacing, Han
 import {probeOn, probeTag, RigProbeMarks} from '../engine/qa/RigProbe';
 import {spineFrame, SpineWarp, type SpinePose} from './SpineWarp';
 import {yawFrame, yawEye, profilePath, hairCut, frontHair, yawEars, yawArm} from './Turnaround';
+import {skirtSim, strandSim, type ClothDrive, type StrandOpts} from '../engine/secondary/Garments';
+import {SkirtWarp} from './ClothWarp';
 export type {SpinePose} from './SpineWarp';
 
 /*
@@ -187,6 +189,10 @@ export type PersonProps = {
    *  level), side bends, a turned chest. See SpineWarp.tsx and `contrapposto()` in src/engine/motion/Spine.ts. Absent = the
    *  old stiff body, pixel-identical. */
   spine?: SpinePose | null;
+  /** Opt-in (Ultra T12): cloth, hair and beard that arrive late and settle. The robe's skirt, the beard, long locks, mantle
+   *  ends, veil tails and wide sleeves are simulated in the body's own frame from `cloth.track` (a PURE function of time) and
+   *  the shot's wind. Build it with `<LampRig cloth>`; see src/engine/secondary/Garments.ts. Absent = as before. */
+  cloth?: ClothDrive | null;
   /** opt-in (Ultra T05, 2026-12-18): TRUE TURNAROUND. How far the whole figure has turned, in degrees: 0 = facing us,
    *  90 = profile with the face pointing screen-right, 180 = seen from behind, negative = the other way. One continuous
    *  model (Turnaround.ts), so a turn has no frame where the drawing is swapped. It replaces `turn`, `turnMode` and `back`. */
@@ -699,6 +705,7 @@ export const Person: React.FC<PersonProps> = ({
   elbows: elbowsProp,
   armSolve,
   spine,
+  cloth: clothProp,
   yaw: yawProp,
   bodyYaw: bodyYawProp,
   lookSplit,
@@ -783,7 +790,7 @@ export const Person: React.FC<PersonProps> = ({
   const bob = feetOv && feetOv.hipBob !== undefined ? breath * 2.5 * (walking ? 0 : 1) + feetOv.hipBob : walking ? (sOpt ? breath * 2.5 * (1 - sK) + stride.hipBob * sK : stride.hipBob) : breath * 2.5;
   const sway = walking ? (sOpt ? idleSway * (1 - sK) + wDir * stride.lean : wDir * stride.lean) : idleSway; // walking: steady lean, never a rock
   const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt + (hang > 0 && hangStyle === 'icon' ? -14 * Math.min(1, hang) : 0); // small natural head tilt, different for everyone
-  const hemSway = feetOv ? (life?.hemLag ?? 0) + wDir * (feetOv.l.fwd - feetOv.r.fwd) / 150 + Math.sin(t * 0.6 + seed) * 0.3 : (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 + (sOpt ? Math.sin(t * 0.6 + seed) * (1 - sK) : 0) : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
+  const hemSway0 = feetOv ? (life?.hemLag ?? 0) + wDir * (feetOv.l.fwd - feetOv.r.fwd) / 150 + Math.sin(t * 0.6 + seed) * 0.3 : (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 + (sOpt ? Math.sin(t * 0.6 + seed) * (1 - sK) : 0) : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
 
   // HANGING (opt-in `hang`): the body sags below hands fixed on the beam; a living man heaves up to breathe
   const hangK = Math.max(0, Math.min(1, hang));
@@ -799,7 +806,24 @@ export const Person: React.FC<PersonProps> = ({
     lift = `translate(${headOffset?.[0] ?? 0} ${-neckLen + (headOffset?.[1] ?? 0) + sink})`;
     pitch = pitch + hangK * (hangIcon ? 0.25 : 0.4) * (1 - heave * 0.7);
   }
-  const beardSway = (life?.beardLag ?? 0) + Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 * sK : 0);
+  // CLOTH (opt-in, Ultra T12). Everything the sims read is a pure function of time (cloth.track, cloth.wind), never this
+  // frame's own prop values, so frames can be rendered in any order.
+  const cloth = clothProp && layer !== 'arms' ? {...clothProp, flip: clothProp.flip ?? flip} : null;
+  const clothNow = cloth?.track ? cloth.track(t) : undefined;
+  const clothStrand = (o: StrandOpts) => (cloth ? strandSim(cloth, t, o, clothNow) : null);
+  const clothSkirt = cloth && !hideBelow && !look.kilt && !look.modern && !(hang > 0) ? skirtSim(cloth, t, {short: !!look.short}) : null;
+  const clothBands = !!clothSkirt && cloth?.detail !== 'far' && !spine;
+  // the rig's own step-by-step hem swing (and its small idle sway) stays, on top of the simulated lag
+  const stepSkew = clothSkirt ? hemSway0 - (life?.hemLag ?? 0) : 0;
+  const clothRows = clothSkirt && clothBands && Math.abs(stepSkew) > 1e-4 ? {...clothSkirt, rows: clothSkirt.rows.map((q, i) => {
+    const dx = (q.l[1] - clothSkirt.rows[0].l[1]) * Math.tan((stepSkew * Math.PI) / 180) * 1.4 * (i ? 1 : 0); // same hem shift as skewX about y -430
+    return {l: [q.l[0] + dx, q.l[1]] as [number, number], r: [q.r[0] + dx, q.r[1]] as [number, number]};
+  })} : clothSkirt;
+  const hemSway = clothSkirt ? (clothBands ? 0 : clothSkirt.skew + stepSkew) : hemSway0;
+  const beardLen = look.beard && look.beard !== 'none' ? -452 - ({trimmed: -452, short: -400, medium: -335, long: -262, pointed: -240, forked: -290, full: -392}[look.beard] ?? -452) : 0;
+  const clothBeard = beardLen >= 48 ? clothStrand({id: 'beard', parent: 'head', root: [0, -452], len: beardLen, om: 16, damp: 5.5, drag: 0.45, cap: 9}) : null;
+  const beardSway = clothBeard ? -clothBeard.swing + Math.sin(t * 1.1 + seed) * 0.5
+    : (life?.beardLag ?? 0) + Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 * sK : 0);
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
   const blinkT = ph * period; // seconds into cycle
@@ -2379,7 +2403,7 @@ export const Person: React.FC<PersonProps> = ({
       <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
         <g clipPath={clipId ? `url(#${clipId})` : undefined}>
         {ends.map((d, i) => (
-          <g key={i}>
+          <g key={i} transform={(() => { const sd = i ? 1 : -1, st = clothStrand({id: `end${i}`, parent: 'head', root: [sd * (sW - 16), -402], len: 100, om: 7, damp: 4.5, drag: 0.9, cap: 16}); return st ? `rotate(${(-st.swing).toFixed(2)} ${sd * (sW - 16)} -402)` : undefined; })()}>
             <path d={d} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
             <path d={`M ${(i ? 1 : -1) * (sW - 18)} -396 Q ${(i ? 1 : -1) * (sW - 14)} -350 ${(i ? 1 : -1) * (sW - 22)} -304`} fill="none" stroke={sh} strokeWidth={6} strokeLinecap="round" />
           </g>
@@ -2600,7 +2624,11 @@ export const Person: React.FC<PersonProps> = ({
     const nx = -uy, ny = ux;
     const cuffW = sleeve === 'wide' ? ww * 1.75 : ww * 1.18;
     const cuffBack: Pt = [W[0] - ux * (sleeve === 'wide' ? 46 : 16), W[1] - uy * (sleeve === 'wide' ? 46 : 16)];
-    const cuff = `M ${cuffBack[0] + nx * ww} ${cuffBack[1] + ny * ww} L ${W[0] + nx * cuffW} ${W[1] + ny * cuffW} Q ${W[0] + ux * 6} ${W[1] + uy * 6} ${W[0] - nx * cuffW} ${W[1] - ny * cuffW} L ${cuffBack[0] - nx * ww} ${cuffBack[1] - ny * ww} Z`;
+    // CLOTH: the mouth of a WIDE sleeve hangs toward the ground and swings a moment behind the hand
+    const slv = sleeve === 'wide' && part !== 'upper' ? clothStrand({id: side < 0 ? 'sleeveL' : 'sleeveR', parent: side < 0 ? 'handL' : 'handR', root: [side * 104, -218], len: 46, om: 8, damp: 4.5, drag: 0.9, cap: 40}) : null;
+    const sd0 = slv ? (10 + 0) * (0.35 + 0.65 * Math.abs(ux)) : 0, sa = slv ? (slv.swing * Math.PI) / 180 : 0;
+    const [qx, qy] = slv ? [Math.sin(sa) * sd0, Math.cos(sa) * sd0] : [0, 0];
+    const cuff = `M ${cuffBack[0] + nx * ww} ${cuffBack[1] + ny * ww} L ${W[0] + nx * cuffW + qx} ${W[1] + ny * cuffW + qy} Q ${W[0] + ux * 6 + qx} ${W[1] + uy * 6 + qy} ${W[0] - nx * cuffW + qx} ${W[1] - ny * cuffW + qy} L ${cuffBack[0] - nx * ww} ${cuffBack[1] - ny * ww} Z`;
     const hand = shrug > 0.5 ? handLayers(A.H, side > 0 ? -12 : 192, -side) : handLayers(A.H, ang, side);
     const held = side < 0 ? hold?.l : hold?.r;
     if (part === 'upper') {
@@ -2669,7 +2697,7 @@ export const Person: React.FC<PersonProps> = ({
     if (look.hairStyle !== 'nazarene' || (back && !yf) || (yf && yf.a > 150)) return null;
     const v = look.hairVariant ?? 'icon';
     const sides = v === 'both' || v === 'even' ? [-1, 1] : v === 'icon' ? [1] : [];
-    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})`} clipPath={yf ? `url(#${uid}${sd === yf.s ? 'yfh' : 'ycc'})` : undefined}>{look.hairReal && v === 'even' ? <RealNazEvenLock hc={look.hair ?? '#3a2a1e'} sd={sd} ink={INK} /> : <NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} />}</g>);
+    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})${(() => { const st = clothStrand({id: `lock${sd}`, parent: 'head', root: [sd * 96, -470], len: 120, om: 11, damp: 5, drag: 0.4, cap: 8}); return st ? ` rotate(${(-st.swing).toFixed(2)} ${sd * 96} -470)` : ''; })()}`} clipPath={yf ? `url(#${uid}${sd === yf.s ? 'yfh' : 'ycc'})` : undefined}>{look.hairReal && v === 'even' ? <RealNazEvenLock hc={look.hair ?? '#3a2a1e'} sd={sd} ink={INK} /> : <NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} />}</g>);
   };
   const breathScale = 1 + breath * 0.008 * (life?.breathDepth ?? 1);
   // TRUE 3/4 head (opt-in turnMode 'threeQuarter')
@@ -2790,6 +2818,27 @@ export const Person: React.FC<PersonProps> = ({
       <path d={yProf.line} fill="none" stroke={INK} strokeWidth={OUT} strokeLinecap="round" strokeLinejoin="round" />
     </g>
   );
+  // CLOTH: the free back edge of a mantle or headcloth. At rest it hangs hidden behind the body; a gust or a quick move
+  // carries it out past the silhouette on the lee side, and it settles back.
+  const clothTails = () => {
+    if (!cloth || back || yOn || !(look.head === 'headcloth' || look.head === 'mantle')) return null;
+    const isM = look.head === 'mantle', col = look.headColor ?? '#EFE3C8', sh = look.headShade ?? mixHex(col, '#000000', 0.18);
+    return [-1, 1].map((sd) => {
+      const st = clothStrand({id: `tail${sd}`, parent: 'body', root: [sd * 82 * build, -436], len: isM ? 214 : 118, n: 4, om: 2.4, damp: 2.4, drag: 1.25, cap: 80, fabric: 'veil'});
+      if (!st) return null;
+      // a SAIL, not a ribbon: the cloth stays attached down the back; its free edge is the simulated line
+      const P = st.pts, n = P.length - 1, tip = P[n], f = (v: number) => v.toFixed(1);
+      if ((tip[0] - P[0][0]) * sd < 26) return null;                     // still hidden behind the body
+      let edge = `M ${f(P[0][0] - sd * 30)} ${f(P[0][1] - 26)} L ${f(P[0][0])} ${f(P[0][1])}`;
+      for (let i = 1; i < n; i++) edge += ` Q ${f(P[i][0])} ${f(P[i][1])} ${f((P[i][0] + P[i + 1][0]) / 2)} ${f((P[i][1] + P[i + 1][1]) / 2)}`;
+      edge += ` L ${f(tip[0])} ${f(tip[1])}`;
+      const inY = P[0][1] + (isM ? 214 : 118) * 0.96;
+      const d = `${edge} Q ${f((tip[0] + sd * 40) / 2)} ${f(Math.max(tip[1], inY) + 10)} ${f(sd * 40)} ${f(inY)} L ${f(sd * 40)} ${f(P[0][1] - 26)} Z`;
+      const mid = P[Math.max(1, n >> 1)];
+      return <g key={`ct${sd}`}><path d={d} fill={mixHex(col, sh, 0.75)} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <path d={`M ${f(sd * 70)} ${f(P[0][1] + 20)} Q ${f((mid[0] + sd * 70) / 2)} ${f(mid[1] + 6)} ${f(mid[0] - sd * 16)} ${f(mid[1] + 34)}`} fill="none" stroke={sh} strokeWidth={5} strokeLinecap="round" opacity={0.8} /></g>;
+    });
+  };
   const spW = (kind: 'body' | 'feet', node: React.ReactNode) => (spF ? <SpineWarp f={spF} kind={kind} id={`${uid}sw`}>{node}</SpineWarp> : node);
   const spNaz = () => (spF ? <g transform={`translate(${spHead[0].toFixed(2)} ${spHead[1].toFixed(2)})`}>{nazLocks()}</g> : nazLocks());
   if (layer === 'arms') {
@@ -2811,12 +2860,15 @@ export const Person: React.FC<PersonProps> = ({
           {SHOW_HALOS && look.halo && <circle cx={0} cy={HY - 20} r={152} fill="none" stroke="#F3DE8A" strokeWidth={6} opacity={0.7} />}
           {!back && (yOn && yf ? <><clipPath id={`${uid}yvf`}><polygon points={hairCut(yf, yPhi, true)} /></clipPath><g clipPath={`url(#${uid}yvf)`}><g transform={`scale(${(yb ?? yf).bodyW.toFixed(3)} 1)`}>{veilBack()}</g></g></> : veilBack())}
         </g>
+        {clothTails()}
         {spW('feet', hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : strideHem || (robeStride && feetOv) ? <g transform={`rotate(${-sway}) translate(0 ${-bob})`}>{feet()}</g> : yb && (look.short || look.modern || look.kilt) ? <g transform={`translate(${(yb.s * 12 * Math.abs(Math.sin(yb.rad))).toFixed(1)} 0) scale(${Math.max(0.5, Math.abs(Math.cos(yb.rad))).toFixed(3)} 1)`}>{feet()}</g> : feet())}
         {armsBehind?.l && arm(armL, SL, -1)}
         {armsBehind?.r && arm(armR, SR, 1)}
         {yawBehindL && arm(armL, SL, -1)}
         {yawBehindR && arm(armR, SR, 1)}
-        {spW('body', <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build * (yb ? yb.bodyW : 1)} ${breathScale})`}>{body()}</g>)}
+        {clothBands && clothSkirt
+          ? <g transform={`scale(${build * (yb ? yb.bodyW : 1)} ${breathScale})`}><SkirtWarp sk={clothRows ?? clothSkirt} id={`${uid}cw`}>{body()}</SkirtWarp></g>
+          : spW('body', <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build * (yb ? yb.bodyW : 1)} ${breathScale})`}>{body()}</g>)}
         {armsBehind?.l && arm(armL, SL, -1, 'upper')}
         {armsBehind?.r && arm(armR, SR, 1, 'upper')}
         {(hb || yOn) && !(look.head === 'headcloth' || look.head === 'mantle') && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{yOn && yf ? <g clipPath={`url(#${uid}yc)`}><g transform={`scale(${(yb ?? yf).bodyW.toFixed(3)} 1)`}>{veilBack()}</g></g> : veilBack()}</g>}

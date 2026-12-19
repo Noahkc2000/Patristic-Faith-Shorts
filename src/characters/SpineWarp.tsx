@@ -172,3 +172,7 @@ export const SpineWarp: React.FC<{f: SpineFrame; kind: 'body' | 'feet'; id: stri
   }
   return <>{out}</>;
 };
+
+/** the two small helpers, for other warps of the drawn body (ClothWarp.tsx) */
+export const warpAffine = affine;
+export const warpGrow = grow;

@@ -97,3 +97,20 @@ export const makeWind = (o: WindSpec = {}) => ({
   },
 });
 export type Wind = ReturnType<typeof makeWind>;
+
+/** ONE PLANNED GUST (Ultra T12): the same wind, but only between `from` and `to` seconds (it rises over `rise` s, dies over
+ *  `fall` s; outside it the wind is `floor` x its normal strength, default 0 = still air). For "a gust lifts her veil on the
+ *  word": gustOnly(makeWind({...WIND_PRESETS.squall, dir: 0}), T.word - 0.3, T.word + 1.0). */
+export const gustOnly = (w: Wind, from: number, to: number, o: {rise?: number; fall?: number; floor?: number} = {}): Wind => {
+  const rise = o.rise ?? 0.35, fall = o.fall ?? 0.7, floor = o.floor ?? 0;
+  const sm = (u: number) => { const x = Math.max(0, Math.min(1, u)); return x * x * (3 - 2 * x); };
+  const env = (t: number) => floor + (1 - floor) * sm((t - from) / rise) * (1 - sm((t - to) / fall));
+  return {
+    spec: {...w.spec, gate: [from, to, rise, fall, floor]} as WindSpec,
+    accel: (t, p) => { const a = w.accel(t, p), k = env(t); return [a[0] * k, a[1] * k] as V2; },
+    speed: (t, x = 0, y = 0) => w.speed(t, x, y) * env(t),
+    gust: (t, x = 0) => w.gust(t, x) * env(t),
+    drift: (t, p, pxPerM = 400) => { const a = w.drift(t, p, pxPerM), k = env(t); return [a[0] * k, a[1] * k] as V2; },
+    bend: (t, x, u, stiffness = 1) => w.bend(t, x, u, stiffness) * env(t),
+  };
+};

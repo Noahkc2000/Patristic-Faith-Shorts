@@ -100,3 +100,7 @@ reference, our code simulations and our own QA tools. Don't suggest these again 
 
 ## 2026-12-18 PRO UPGRADE
 Simulated secondary motion now has a full kit: `src/engine/secondary/` (XPBD/Verlet core, one `makeWind` per shot, `robeHem`, `clothStrip`/`clothSheet`, jiggle bones, `footLock` + `measureSkate`, `heldProp`/`handOff`/`setDown`, ContactSolver, ImpactKit, AnimalSecondary, `crowdJostle`). Pro tips and numbers: `docs/research/2026-12-18_UPGRADE/03_SECONDARY_PHYSICS.md`. Reference clips (`/act-it-out`) still beat everything for a hero action; drive them through `poseAt` / `poseTrack` so blends never pop.
+
+## Cloth on the characters (Ultra T12, 2026-12-19, Christian channel, opt-in)
+
+Robes, beards, veils and wide sleeves that arrive late and settle: `<LampRig cloth>` (fabric name or `{wet, track}`), one `makeWind` per shot, `gustOnly()` for a planned gust. The cloth reads the figure's history, so give travel as `motion={(t) => [x, y]}` and a turn as `cloth.track`. Check with `npx tsx tools/qa_cloth.ts`; sheet `ClothTest`. Guide and limits: `docs/research/ULTRA_2026-12/10_CLOTH_HAIR.md`. Waiting for the owner's yes before it is on for every new video.

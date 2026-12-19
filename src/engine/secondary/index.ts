@@ -11,3 +11,4 @@ export * from './ContactSolver';
 export * from './ImpactKit';
 export * from './AnimalSecondary';
 export * from './CrowdJostle';
+export * from './Garments';
