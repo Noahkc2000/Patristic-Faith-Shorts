@@ -23,7 +23,7 @@ const Label: React.FC<{x: number; y: number; s?: number; children?: React.ReactN
   <text x={x} y={y} fontSize={s} fontFamily="Montserrat, Arial, sans-serif" fontWeight={800} fill={col} textAnchor={a}>{children}</text>
 );
 const Fig: React.FC<{look: Look; t: number; x: number; y: number; s: number; seed: number; holy?: boolean} & Partial<React.ComponentProps<typeof LampRig>>> = ({look, t, x, y, s, seed, holy, ...rest}) => (
-  <LampRig look={look} t={t} seed={seed} x={x} y={y} scale={s} pose="idle" holy={holy} rim={false} darts={false} weight={false} blinks={false} {...rest} />
+  <LampRig look={look} t={t} seed={seed} x={x} y={y} scale={s} pose="idle" holy={holy} rim={false} darts={false} weight={false} blinks={false} life={{blink: 0}} {...rest} />
 );
 const NAMES: ProportionName[] = ['storybook', 'grown', 'adult', 'tall'];
 const TITLE: Record<ProportionName, string> = {storybook: 'TODAY', grown: 'GROWN', adult: 'ADULT', tall: 'TALL'};

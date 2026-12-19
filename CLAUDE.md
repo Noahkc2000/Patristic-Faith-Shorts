@@ -142,6 +142,13 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   the END of the word that causes it; holy figures pass `holy`). Check: `npx tsx src/engine/face/qa_face.ts` (69 checks).
 #   QA comp `FaceConversationTest`. `face.age` + `face.teeth` wait for the owner's yes. Guide: face-acting
 #   references/STORY_BEATS_AND_CONVERSATION.md; build notes docs/research/ULTRA_2026-12/08_FACES_ROUND2.md.
+#   A FULL CAST (Ultra T08, 2026-12-19, opt-in; the new hair, lashes and child bodies wait for the owner's yes): every person who
+#   is NOT a named figure is cast with `castPerson({era, sex, age, cls, role, seed})` / `castCrowd(n, mix, seed, {avoid})` →
+#   `<LampRig {...castRig(p)}>` (src/characters/Casting.ts): period dress by era, people, class and role, a face no one else has,
+#   and a casting card (`p.card`) with A/B/C confidence. Children: `<LampRig age={8}>` + `childFace(look, age)`. Women and girls:
+#   `hairStyle: 'womanLong' | 'braid' | 'bun'`. Named figures still come from src/lore/loreCast.tsx and follow their design sheet
+#   (comp `DesignBible`, prop `who`: christ, theotokos, peter, paul, john, baptist, monk). Check: `npx tsx tools/qa_cast.ts`
+#   (35 checks). Proof sheets: comp `CastSheet` (pages 0–6). Guide + what is still missing: docs/research/ULTRA_2026-12/12_FULL_CAST.md.
 #   PROPORTIONS + ADULT FACE (Ultra T07, 2026-12-19, opt-in, waiting for the owner's PICK): the storybook figure is 2.44 heads
 #   tall (reads young). `<LampstandStyle proportion="grown" | "adult" | "tall">` (2.8 / 3.2 / 3.7 heads, same standing height)
 #   and `adultFace(look, {soft})` (smaller eyes, no blush, longer face, drawn nose, jaw shade) from src/characters/Proportions.ts.
@@ -969,6 +976,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-18] RIG AUDIT (Ultra T09/T32): the old checks read numbers typed in scene files, so mannerisms, named poses and anything painted over a face went unseen (the `staff` pose folded elbows on 133 figure-shots of Goliath v3.3 with no warning). Every Christian draft now gets `probe_scene.mjs` + `qa_rig.mjs`, and every shared rig/engine edit gets `qa_golden.mjs`. Look at each evidence picture before fixing; a WARN can be right for the story.
 * [2026-12-19] CLOTH THAT BEHAVES (Ultra T12, opt-in, waiting for the owner's yes): robes leaned like boards and the old cloth sims trailed 15–20° at a steady walk. `<LampRig cloth>` now simulates skirt, beard, locks, mantle ends, veil edge and wide sleeves in the body's own frame (late at the start, past the body at the stop, at rest in about 2 s; fabrics; wet). The cloth reads HISTORY: give movement as functions of time (`motion`, face plan, `cloth.track`). Details: docs/research/ULTRA_2026-12/10_CLOTH_HAIR.md.
 * [2026-12-19] HANDS THAT HOLD (Ultra T10): hand views were being guessed with roll/flex numbers and a held prop cut through the wrist. Every hand that holds or touches something now comes from a plan in src/engine/hands/TwoHands.ts, and every Christian draft gets the finger counter (`tools/qa_fingers.mjs`). Learned: the hand's view follows the forearm; keep a held hand 60–90 units from the elbow; each hand reaches only to the centre line (no holding one's own wrist); a taken wrist needs a RISING forearm; a coin sticks out past the fingertips; a staff held in front ends below the chin; a blessing hand stays clear of long hair. Details: docs/research/ULTRA_2026-12/09_HANDS_ROUND2.md.
+* [2026-12-19] A FULL CAST (Ultra T08): extras were hand-made per video, so men shared faces and there were no children and few women. Everyone who is not a named figure now comes from the casting helper (src/characters/Casting.ts) with a casting card; children are drawn with `age`; named figures follow their design sheet (comp `DesignBible`). Learned: a figure on a still sheet needs `life={{blink: 0}}` or it may be caught mid-blink; a headband must end at the head's edge; long pointed beards only on older men; two groups in one scene are cast with `avoid` so nobody matches across groups. Details: docs/research/ULTRA_2026-12/12_FULL_CAST.md.
 * [YYYY-MM-DD] [the rule]
 
 

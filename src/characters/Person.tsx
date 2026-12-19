@@ -8,6 +8,7 @@ import {spineFrame, SpineWarp, type SpinePose} from './SpineWarp';
 import {yawFrame, yawEye, profilePath, hairCut, frontHair, yawEars, yawArm} from './Turnaround';
 import {skirtSim, strandSim, type ClothDrive, type StrandOpts} from '../engine/secondary/Garments';
 import {SkirtWarp} from './ClothWarp';
+import {WomanHairFront, WomanHairBack, WomanBraid, WomanHairRear} from './WomenHair';
 export type {SpinePose} from './SpineWarp';
 
 /*
@@ -57,7 +58,7 @@ export type Pose =
 /** Opt-in CLEAN facial hair (owner 2026-12-11): moustache above the lip, lips + chin window visible, mouth on top. */
 export const withCleanBeard = <L extends {face?: FaceShape}>(l: L): L => ({...l, face: {...(l.face ?? {}), clean: true}});
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {jaw?: number /* Ultra T07 opt-in, 0..1: a soft shade under the cheekbones that narrows the round face to a jaw and chin (adult) */; age?: number /* Ultra T11 opt-in: years - ageing lines come in gradually (forehead ~45, nose fold ~42, under-eye ~50, between the brows ~58) */; teeth?: {shade?: string; gaps?: number[]} /* Ultra T11 opt-in: this person's teeth - shade (default #F4EEE4; an old labourer #E3D5B4) and missing teeth as gaps at -1..1 across the mouth */; eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
+export type FaceShape = {lashes?: number /* Ultra T08 opt-in, 0..1: two short lashes at the outer corner of each eye (women and girls of the cast pack) */; jaw?: number /* Ultra T07 opt-in, 0..1: a soft shade under the cheekbones that narrows the round face to a jaw and chin (adult) */; age?: number /* Ultra T11 opt-in: years - ageing lines come in gradually (forehead ~45, nose fold ~42, under-eye ~50, between the brows ~58) */; teeth?: {shade?: string; gaps?: number[]} /* Ultra T11 opt-in: this person's teeth - shade (default #F4EEE4; an old labourer #E3D5B4) and missing teeth as gaps at -1..1 across the mouth */; eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup' | 'palmUp';
 
 export type Look = {
@@ -68,7 +69,12 @@ export type Look = {
   sleeves?: 'wide' | 'normal' | 'bare';
   sleeveColor?: string;
   hair?: string;
-  hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long' | 'nazarene';
+  hairStyle?: 'none' | 'baldSides' | 'short' | 'bob' | 'long' | 'nazarene' | 'womanLong' | 'braid' | 'bun'; // womanLong / braid / bun (Ultra T08, opt-in): women's and girls' hair, src/characters/WomenHair.tsx
+  hairLen?: number; // womanLong / braid: length, 1 = to the chest (a small girl ~0.6)
+  robeCollar?: string; // Ultra T08 opt-in: a broad beaded collar on a ROBE or dress (Egyptian women and officials), this colour
+  hemBand?: string; // Ultra T08 opt-in: a woven border at the hem and neckline of a long robe (better cloth: coloured borders)
+  robePattern?: {kind: 'zigzag' | 'bands'; colors: string[]}; // Ultra T08 opt-in: patterned wool (Middle Bronze 'Asiatic' dress in the Beni Hasan painting: zigzag and banded cloth in red, blue and white)
+  mantleLen?: number; // head 'mantle': how far the two front ends hang, 1 = today (chest); 2.2 = a long shawl to the hips (Iron Age Judean women, Lachish reliefs)
   hairReal?: boolean; // opt-in (owner 2026-12-14): clumped, tapered-lock hair with strands instead of helmet/box shapes (src/characters/RealHair.tsx)
   hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
@@ -1363,10 +1369,34 @@ export const Person: React.FC<PersonProps> = ({
         </clipPath>
         <path d={robePath} fill={look.robe} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
         <g clipPath={`url(#${uid}robe)`}>
+          {look.robePattern && (
+            <g>
+              {Array.from({length: 9}).map((_, i) => {
+                const y = -400 + i * 50, c = look.robePattern!.colors[i % look.robePattern!.colors.length];
+                return look.robePattern!.kind === 'zigzag'
+                  ? <polyline key={i} points={Array.from({length: 17}).map((__, j) => `${-200 + j * 25},${y + (j % 2 ? 14 : -4)}`).join(' ')} fill="none" stroke={c} strokeWidth={9} strokeLinejoin="miter" opacity={0.9} />
+                  : <rect key={i} x={-200} y={y} width={400} height={i % 3 === 0 ? 16 : 8} fill={c} opacity={0.9} />;
+              })}
+            </g>
+          )}
           {look.stripes && (
             <g>
               <rect x={-60} y={-440} width={16} height={460} fill={look.stripes} transform="rotate(-4)" />
               <rect x={44} y={-440} width={16} height={460} fill={look.stripes} transform="rotate(4)" />
+            </g>
+          )}
+          {look.hemBand && !look.short && (
+            <g>
+              <rect x={-220} y={-34} width={440} height={70} fill={look.hemBand} />
+              <rect x={-220} y={-40} width={440} height={5} fill={INK} opacity={0.35} />
+              <path d="M -52 -452 Q 0 -398 52 -452" fill="none" stroke={look.hemBand} strokeWidth={13} strokeLinecap="round" />
+            </g>
+          )}
+          {look.robeCollar && (
+            <g>
+              <path d="M -88 -442 Q 0 -346 88 -442 L 60 -452 Q 0 -404 -60 -452 Z" fill={look.robeCollar} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+              <path d="M -74 -438 Q 0 -366 74 -438" fill="none" stroke="#2E6A8A" strokeWidth={6} opacity={0.85} />
+              <path d="M -66 -444 Q 0 -384 66 -444" fill="none" stroke="#9E2B22" strokeWidth={4} opacity={0.8} />
             </g>
           )}
           <path d="M 42 -440 Q 70 -250 52 20 L 200 20 L 200 -440 Z" fill={look.robeShade} opacity={0.9} />
@@ -1536,6 +1566,7 @@ export const Person: React.FC<PersonProps> = ({
       const d = `M 0 ${top} C 82 ${top}, ${HR + 9} ${HY - 72}, ${HR + 9} ${HY + 8} C ${HR + 9} ${HY + 66}, ${sW + 4} -446, ${sW} -404 L ${sW + 6} ${hem} Q 0 ${hem + 34} ${-sW - 6} ${hem} L ${-sW} -404 C ${-sW - 4} -446, ${-HR - 9} ${HY + 66}, ${-HR - 9} ${HY + 8} C ${-HR - 9} ${HY - 72}, -82 ${top}, 0 ${top} Z`;
       return <path d={d} fill={look.headShade ?? mixHex(hc, '#000000', 0.2)} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />;
     }
+    if (look.hairStyle === 'womanLong' || look.hairStyle === 'braid' || look.hairStyle === 'bun') return <WomanHairBack hc={look.hair ?? '#2b1d14'} ink={INK} style={look.hairStyle} len={look.hairLen} />;
     if (look.hairStyle === 'nazarene') return <NazareneBack hc={look.hair ?? '#3a2a1e'} />;
     if (look.hairStyle === 'bob' && look.hairReal) return <RealBobBehind hc={look.hair ?? '#1a1410'} ink={INK} out={OUT} />;
     if (look.hairStyle === 'bob') {
@@ -1656,6 +1687,7 @@ export const Person: React.FC<PersonProps> = ({
               {(fc.shine ?? 1) > 0.6 && !fc.blind && <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />}
               {wet > 0.02 && !fc.blind && <path d="M -13 10 Q 0 19 13 10" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" opacity={0.8 * wet} />}
               {wet > 0.02 && !fc.blind && <circle cx={-8} cy={-9} r={2.2} fill="#fff" opacity={0.7 * wet} />}
+              {(fc.lashes ?? 0) > 0 && cover < 0.5 && <path d={`M ${side * 13} -15 L ${side * 23} -22 M ${side * 16.5} -8 L ${side * 26} -12`} fill="none" stroke={INK} strokeWidth={3.6 / Math.max(0.5, sy)} strokeLinecap="round" opacity={fc.lashes} />}
               {(cover > 0.02 || lowerX > 0.02) && (
                 <g clipPath={`url(#${uid}sbl${side})`}>
                   {cover > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + cover * 42} fill={look.skin} />
@@ -2167,6 +2199,7 @@ export const Person: React.FC<PersonProps> = ({
 
   const hairFront = () => {
     const hc = look.hair ?? '#2b1d14';
+    if (look.hairStyle === 'womanLong' || look.hairStyle === 'braid' || look.hairStyle === 'bun') return <WomanHairFront hc={hc} ink={INK} style={look.hairStyle} under={look.head === 'mantle' || look.head === 'headcloth'} />;
     if (look.hairReal) {
       if (look.hairStyle === 'short') return <RealShortFront hc={hc} ink={INK} out={OUT} />;
       if (look.hairStyle === 'bob') return <RealBobFront hc={hc} ink={INK} out={OUT} />;
@@ -2363,6 +2396,13 @@ export const Person: React.FC<PersonProps> = ({
         );
       }
       case 'band':
+        // women's hair of the cast pack (Ultra T08): a fillet that sits ON the hair and ends at the head's edge
+        if (look.headBandFit === 'crown' || look.hairStyle === 'womanLong' || look.hairStyle === 'braid' || look.hairStyle === 'bun') return (
+          <g clipPath={`url(#${uid}head)`}>
+            <path d="M -140 -588 Q 0 -640 140 -588" fill="none" stroke={INK} strokeWidth={19} />
+            <path d="M -140 -588 Q 0 -640 140 -588" fill="none" stroke={look.headBand ?? C.red} strokeWidth={12} />
+          </g>
+        );
         return <path d="M -130 -590 Q 0 -640 130 -590" fill="none" stroke={look.headBand ?? C.red} strokeWidth={16} />;
       case 'zucchetto': // small round skullcap on the crown (pope: white)
         return <path d="M -70 -652 Q 0 -700 70 -652 Q 0 -664 -70 -652 Z" fill={look.headColor ?? '#F6F4EE'} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
@@ -2405,7 +2445,7 @@ export const Person: React.FC<PersonProps> = ({
       + `C -82 ${top}, ${-HR - 9} ${HY - 72}, ${-HR - 9} ${HY + 8} C ${-HR - 9} ${HY + 66}, ${-sW - 4} -446, ${-sW} -404 `
       + `L ${-sW + 32} -398 C -100 ${HY + 62}, -106 ${HY - 14}, -92 ${fy} Q 0 ${HY - 110} 92 ${fy} C 106 ${HY - 14}, 100 ${HY + 62}, ${sW - 32} -398 Z`;
     const ends = isMantle
-      ? [-1, 1].map((sd) => `M ${sd * (sW - 32)} -400 L ${sd * sW} -404 Q ${sd * (sW + 8)} -350 ${sd * (sW - 2)} -300 Q ${sd * (sW - 24)} -292 ${sd * (sW - 44)} -300 Q ${sd * (sW - 40)} -350 ${sd * (sW - 32)} -400 Z`)
+      ? [-1, 1].map((sd) => { const mE = -404 + 104 * (look.mantleLen ?? 1), mM = (-404 + mE) / 2 + 2; return `M ${sd * (sW - 32)} -400 L ${sd * sW} -404 Q ${sd * (sW + 8)} ${mM} ${sd * (sW - 2)} ${mE} Q ${sd * (sW - 24)} ${mE + 8} ${sd * (sW - 44)} ${mE} Q ${sd * (sW - 40)} ${mM} ${sd * (sW - 32)} -400 Z`; })
       : [];
     return (
       <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
@@ -2413,7 +2453,7 @@ export const Person: React.FC<PersonProps> = ({
         {ends.map((d, i) => (
           <g key={i} transform={(() => { const sd = i ? 1 : -1, st = clothStrand({id: `end${i}`, parent: 'head', root: [sd * (sW - 16), -402], len: 100, om: 7, damp: 4.5, drag: 0.9, cap: 16}); return st ? `rotate(${(-st.swing).toFixed(2)} ${sd * (sW - 16)} -402)` : undefined; })()}>
             <path d={d} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-            <path d={`M ${(i ? 1 : -1) * (sW - 18)} -396 Q ${(i ? 1 : -1) * (sW - 14)} -350 ${(i ? 1 : -1) * (sW - 22)} -304`} fill="none" stroke={sh} strokeWidth={6} strokeLinecap="round" />
+            <path d={`M ${(i ? 1 : -1) * (sW - 18)} -396 Q ${(i ? 1 : -1) * (sW - 14)} ${(-404 + (-404 + 104 * (look.mantleLen ?? 1))) / 2 + 2} ${(i ? 1 : -1) * (sW - 22)} ${-404 + 104 * (look.mantleLen ?? 1) - 4}`} fill="none" stroke={sh} strokeWidth={6} strokeLinecap="round" />
           </g>
         ))}
         <clipPath id={`${uid}hood`}><path d={hood} /></clipPath>
@@ -2702,6 +2742,10 @@ export const Person: React.FC<PersonProps> = ({
 
   // nazarene hair: the lock(s) that fall forward over the shoulder lie ON TOP of the arm (icon: over His left shoulder)
   const nazLocks = () => {
+    if (look.hairStyle === 'braid' && !back && !(yf && yf.a > 40) && !(look.head === 'mantle' || look.head === 'headcloth')) {
+      const st = clothStrand({id: 'braid', parent: 'head', root: [112, -486], len: 170 * (look.hairLen ?? 1), om: 9, damp: 4.5, drag: 0.5, cap: 10});
+      return <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}${st ? ` rotate(${(-st.swing).toFixed(2)} 112 -486)` : ''}`}><WomanBraid hc={look.hair ?? '#2b1d14'} ink={INK} len={look.hairLen} /></g>;
+    }
     if (look.hairStyle !== 'nazarene' || (back && !yf) || (yf && yf.a > 150)) return null;
     const v = look.hairVariant ?? 'icon';
     const sides = v === 'both' || v === 'even' ? [-1, 1] : v === 'icon' ? [1] : [];
@@ -2781,6 +2825,7 @@ export const Person: React.FC<PersonProps> = ({
                 </g>
               );
             }
+            if (look.hairStyle === 'womanLong' || look.hairStyle === 'braid' || look.hairStyle === 'bun') return <WomanHairRear hc={hc} ink={INK} out={OUT} style={look.hairStyle} len={look.hairLen} />;
             if (look.hairStyle === 'bob' || look.hairStyle === 'long') {
               return (
                 <g>
@@ -2806,7 +2851,7 @@ export const Person: React.FC<PersonProps> = ({
   const yCloth = look.head === 'headcloth' || look.head === 'mantle';
   const yPhi = yCloth ? 62 : !look.hairStyle || ['short', 'baldSides', 'bald', 'none'].includes(look.hairStyle as string) ? 84 : 76;
   const yFH = yf ? frontHair(yf) : null;
-  const yFHink = !!yFH && yFH.on > 0.02 && (yCloth || ['short', 'nazarene', 'bob', 'long'].includes((look.hairStyle ?? '') as string));
+  const yFHink = !!yFH && yFH.on > 0.02 && (yCloth || ['short', 'nazarene', 'bob', 'long', 'womanLong', 'braid', 'bun'].includes((look.hairStyle ?? '') as string));
   const yNose = ({dot: 0.75, button: 0.85, long: 1.1, hook: 1.2} as Record<string, number>)[look.face?.nose ?? 'dot'] ?? 0.8;
   // how far the jaw is open (0..1), for the profile: Rhubarb mouth shapes, the generic talking mouth, or an open-mouthed face
   const yJaw = !yf ? 0 : viseme && viseme !== 'X' ? ({A: 0, B: 0.3, C: 0.65, D: 1, E: 0.6, F: 0.3, G: 0.18, H: 0.45} as Record<string, number>)[viseme] ?? 0.3 : Math.min(1, mouthOpen * 1.15 + Math.max(0, (F.m?.[2] ?? 0) - 3) / 16);

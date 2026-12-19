@@ -141,7 +141,7 @@ export const ERA_PRESETS: Record<EraKey, EraPreset> = {
     flora: ['terebinth/oak (Mamre)', 'tamarisk (Beersheba)', 'olive', 'vine', 'fig', 'date palm in lowlands', 'wheat/barley'],
     fauna: ['donkeys (default)', 'sheep (fat-tailed)', 'black goats', 'cattle', 'camels only where the text names them', 'ram in a thicket (Gen 22:13)'],
     traps: [...COMMON_TRAPS, 'modern Bedouin keffiyeh + agal', 'camel caravans as default background', 'coins', 'iron tools', 'tassels (Mosaic law, later)', 'Herodian/Roman lamps'],
-    rig: {available: ['Person rig: short (kilt), robe colours', 'Donkey (src/manger/MangerSets.tsx)', 'Tent (src/goliath/GoliathSets.tsx — check style)'], missing: ['PATTERNED textile fill for robes (zigzag/chevron/fringe)', 'one-shoulder robe drape', 'fillet headband for women', 'camel (dromedary) rig with pace gait', 'goat-hair tent set', 'balance scale + silver rings prop', 'child rig']},
+    rig: {available: ['Person rig: short (kilt), robe colours', 'Donkey (src/manger/MangerSets.tsx)', 'Tent (src/goliath/GoliathSets.tsx — check style)', 'castPerson / castCrowd (src/characters/Casting.ts): men, women, children and elders of this era from a seed', 'patterned cloth (Look.robePattern zigzag / bands)', 'fillet band over long hair (hairStyle womanLong + head band)', 'children of any age (LampRig age=)'], missing: ['fringe on patterned robes', 'one-shoulder robe drape', 'camel (dromedary) rig with pace gait', 'goat-hair tent set', 'balance scale + silver rings prop']},
     confidence: 'B',
   },
 
@@ -247,7 +247,7 @@ export const ERA_PRESETS: Record<EraKey, EraPreset> = {
     flora: ['date palms of Jericho', 'barley and wheat fields', 'olive', 'terebinth (Deborah\'s palm, Judg 4:5)'],
     fauna: ['lion (Samson)', 'foxes/jackals (Judg 15:4)', 'donkeys', 'oxen', 'Midianite camels (Judg 6:5; 7:12 — textual, show them)'],
     traps: [...COMMON_TRAPS, 'Philistines as Greeks in Corinthian helmets or as Vikings', 'Roman-style legions', 'iron everywhere', 'domes', 'narrating Jericho\'s archaeology as proof (debated)'],
-    rig: {available: ['helm bronze, armor scale, greaves (Goliath, src/goliath/)', 'sling simulation (HangingSling)'], missing: ['Philistine feathered headdress (rig head)', 'banded corslet armour', 'round shield with central grip', 'four-room house set', 'threshing floor set', 'solid-wheeled ox cart', 'pillared Philistine temple set', 'women\'s long shawl veil (Lachish-style) rig head']},
+    rig: {available: ['helm bronze, armor scale, greaves (Goliath, src/goliath/)', 'sling simulation (HangingSling)'], missing: ['Philistine feathered headdress (rig head)', 'banded corslet armour', 'round shield with central grip', 'four-room house set', 'threshing floor set', 'solid-wheeled ox cart', 'pillared Philistine temple set']},
     confidence: 'B',
   },
 
@@ -443,7 +443,7 @@ export const ERA_PRESETS: Record<EraKey, EraPreset> = {
     flora: ['file 03 entire'],
     fauna: ['donkeys and colt', 'fish of Galilee', 'sheep/goats', 'doves', 'rooster', 'pigs only in the Decapolis'],
     traps: [...COMMON_TRAPS, 'Leonardo Last Supper table', 'legionaries with scutum in the Gospels', 'quills', 'round rolling stone on an ordinary tomb', 'kippahs, modern prayer shawls with stripes', 'tiled roofs in Galilean villages'],
-    rig: {available: ['loreCast.tsx (CHRIST, THEOTOKOS, PETER_GOSPEL, PAUL_ICON, PHARISEE, SCRIBE, SADDUCEE, CAIAPHAS, HIGH_PRIEST, TEMPLE_PRIEST, LEVITE, ESSENE, ZEALOT, HERODIAN, SAMARITAN, FISHERMAN, GALILEAN_WOMAN, ROMAN_AUXILIARY, CENTURION, PILATE)', 'Period1st.tsx (ReedPenHeld, HerodianLamp)', 'tassels, tefillin, gammadia, perizoma', 'manger, figtree, moment, joseph, forgive, hell sets'], missing: ['child rig (Jesus at 12, Jairus\' daughter)', 'women\'s variety (more than GALILEAN_WOMAN + THEOTOKOS)', 'synagogue set', 'Temple Mount hero set (D4)', 'reclining triclinium set with rig lying poses']},
+    rig: {available: ['loreCast.tsx (CHRIST, THEOTOKOS, PETER_GOSPEL, PAUL_ICON, PHARISEE, SCRIBE, SADDUCEE, CAIAPHAS, HIGH_PRIEST, TEMPLE_PRIEST, LEVITE, ESSENE, ZEALOT, HERODIAN, SAMARITAN, FISHERMAN, GALILEAN_WOMAN, ROMAN_AUXILIARY, CENTURION, PILATE)', 'Period1st.tsx (ReedPenHeld, HerodianLamp)', 'tassels, tefillin, gammadia, perizoma', 'manger, figtree, moment, joseph, forgive, hell sets', 'castPerson / castCrowd (src/characters/Casting.ts): men, women, children and elders of this era from a seed', 'children of any age (LampRig age=; Jesus at 12, Jairus\' daughter)', 'girls\' braid, long hair, bun (hairStyle braid / womanLong / bun)'], missing: ['synagogue set', 'Temple Mount hero set (D4)', 'reclining triclinium set with rig lying poses']},
     confidence: 'A',
   },
 
@@ -473,7 +473,7 @@ export const ERA_PRESETS: Record<EraKey, EraPreset> = {
     flora: ['olives, vines, plane trees, Mediterranean pines in Anatolia/Greece, cypresses', 'Malta scrub'],
     fauna: ['viper (Malta)', 'oxen with garlands', 'mules and donkeys on roads', 'gulls'],
     traps: [...COMMON_TRAPS, 'Colosseum (AD 80), Arch of Titus (81), Library of Celsus (c. 117), Pantheon dome (c. 125)', 'Athens drawn as white ruins', 'bearded Roman officials before Hadrian', 'galleys/central stern rudder for a merchant ship', 'codex books and quills for Paul', 'slaves in chains'],
-    rig: {available: ['ROMAN_AUXILIARY, CENTURION, PILATE', 'PAUL_ICON', 'Jonah Ship (Phoenician, OT-era)', 'Santa Myra harbour town (src/santa/SantaMyra.tsx — Lycian, 4th c. but reusable shapes)'], missing: ['Roman grain ship (big, square sail + artemon, two steering oars)', 'Greek/Roman women\'s looks (stola, palla, chiton)', 'toga look', 'lictor + fasces', 'Athens Acropolis/Agora set', 'Ephesus theatre set', 'Greco-Roman city street kit (colonnade, shops, fountain)']},
+    rig: {available: ['ROMAN_AUXILIARY, CENTURION, PILATE', 'PAUL_ICON', 'castPerson / castCrowd (src/characters/Casting.ts): men, women, children and elders of this era from a seed (Greeks, Romans, Judeans, Africans)', 'Jonah Ship (Phoenician, OT-era)', 'Santa Myra harbour town (src/santa/SantaMyra.tsx — Lycian, 4th c. but reusable shapes)'], missing: ['Roman grain ship (big, square sail + artemon, two steering oars)', 'Roman stola with shoulder straps (the cast helper gives tunic + palla + bun)', 'toga look', 'lictor + fasces', 'Athens Acropolis/Agora set', 'Ephesus theatre set', 'Greco-Roman city street kit (colonnade, shops, fountain)']},
     confidence: 'A',
   },
 

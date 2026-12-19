@@ -9,6 +9,11 @@ law", "the elders", "soldiers". Viewers who know the period notice a wrong costu
 other claim look careless. So **every person on screen gets a casting card, including the extras and the people a line only
 implies.**
 
+> **Tool (Ultra T08, 2026-12-19):** for anyone who is not a named figure, `castPerson({era, sex, age, cls, role, seed})` in
+> `src/characters/Casting.ts` returns a period-correct Look and a casting card (`p.card`, each choice marked A/B/C). Read the card
+> against this protocol before using the person. Crowds: `castCrowd`. Children: `<LampRig age={…}>`. Named figures: `src/lore/loreCast.tsx`
+> and their design sheet (comp `DesignBible`). Guide: docs/research/ULTRA_2026-12/12_FULL_CAST.md.
+
 ## 1. The protocol (before any character code)
 1. **List every person.** Go through the script AND the shot table: who is named, who is implied (a funeral implies mourners
    and bier carriers; a boat implies its crew; "the crowd" implies men, women, children, sick and old), and who stands in the

@@ -20,7 +20,7 @@
 import React from 'react';
 import {CharacterRig} from './CharacterRig';
 import {CharacterStyleContext, withCleanBeard, type Look, type Proportion} from '../characters/Person';
-import {proportionOf, type ProportionName} from '../characters/Proportions';
+import {proportionOf, personProportion, type ProportionName} from '../characters/Proportions';
 import {makeFaceLife, type FaceLifePlan} from './face/FaceLife';
 import {makeBlinkTrack, modesFromCues} from './face/BlinkModel';
 import {mannerismAt, mannerismPlan, type MannerismPlan, type MannerismOpts} from './motion/Mannerisms';
@@ -83,6 +83,12 @@ export type LampRigProps = Omit<RigP, 'cloth'> & {
   /** the shot's ONE wind (`makeWind(...)`); the robe hem leans with it. `windAt` = the figure's screen x (defaults to `x`). */
   wind?: Wind;
   windAt?: number;
+  /** THIS person's own body (Ultra T08, opt-in; spread `castRig(person)` from src/characters/Casting.ts to set all three):
+   *  `age` in years (under 16 = a child's proportions and height), `heightK` height against the average adult (0.9–1.12),
+   *  `headW` face width (0.92 narrow … 1.08 broad). */
+  age?: number;
+  heightK?: number;
+  headW?: number;
   /** degrees of hem lean per unit of wind speed (default −1.3, as in Goliath v3) */
   hemGain?: number;
   /** BODIES THAT BEND (Ultra T06, waiting for the owner's yes, so OFF unless you ask for it): weight on one leg.
@@ -145,7 +151,14 @@ const perfBlinks = (perf: NonNullable<RigP['performance']>, seed: number, holy: 
   return tr;
 };
 
-export const LampRig: React.FC<LampRigProps> = ({fl: flIn, face, mann, wind, windAt, hemGain = -1.3, stance, cloth: clothIn, ...p0}) => {
+export const LampRig: React.FC<LampRigProps> = ({age, heightK, headW, ...rest}) => {
+  const styleNow = React.useContext(CharacterStyleContext);
+  const own = React.useMemo(() => personProportion(styleNow.proportion, {age, heightK, headW}), [styleNow.proportion, age, heightK, headW]);
+  const value = React.useMemo(() => ({...styleNow, proportion: own}), [styleNow, own]);
+  if (own === styleNow.proportion) return <LampRigInner {...rest} />;
+  return <CharacterStyleContext.Provider value={value}><LampRigInner {...rest} /></CharacterStyleContext.Provider>;
+};
+const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = ({fl: flIn, face, mann, wind, windAt, hemGain = -1.3, stance, cloth: clothIn, ...p0}) => {
   const {fps} = useVideoConfig();
   const styleNow = React.useContext(CharacterStyleContext);
   const viewZoom = styleNow.viewZoom ?? 1, fitK = styleNow.proportion?.fit ?? 1;
@@ -235,6 +248,7 @@ export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   {what: 'true turnaround: one angle turns head and body from front to profile to back (yaw= on LampRig / Person). Built 2026-12-18, sheet TurnaroundTest; walking in profile and held props in turned views still to build', task: 'T05'},
   {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},
   {what: 'age lines by age (look.face.age) and teeth per person (look.face.teeth). Built 2026-12-19, sheet FaceConversationTest page 3', task: 'T11'},
+  {what: 'the full cast: children by age (LampRig age=), women\'s and girls\' hair (womanLong / braid / bun), lashes, long shawl, bead collar, hem band, patterned cloth, and the casting helper castPerson / castCrowd / castRig (src/characters/Casting.ts). Built 2026-12-19, sheets CastSheet + DesignBible', task: 'T08'},
   {what: 'proportion bundles (grown 2.8 / adult 3.2 / tall 3.7 heads) and the adult face (LampstandStyle proportion=, adultFace(look)). Built 2026-12-19, sheet ProportionTest', task: 'T07'},
   {what: 'cloth that behaves: skirt, beard, locks, mantle ends, veil tails and wide sleeves arrive late and settle; fabrics; wet cloth (LampRig cloth=). Built 2026-12-19, sheet ClothTest', task: 'T12'},
 ];

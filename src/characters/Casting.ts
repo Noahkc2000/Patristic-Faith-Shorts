@@ -1,0 +1,362 @@
+/* CASTING HELPER (Ultra T08, 2026-12-19) — any person a script names or implies, cast correctly on the first try.
+
+     const p = castPerson({era: 'herodianJudea', sex: 'f', age: 12, seed: 7});          // Jairus' daughter
+     <LampRig {...castRig(p)} t={t} x={540} y={1500} scale={0.6} />                      // castRig() already applies lampLook()
+     const crowd = castCrowd(20, {era: 'persian', people: 'persian'}, 3);               // twenty DIFFERENT people
+
+   WHAT IT KNOWS (from src/lore/01, 05, 06, 07, 09 and src/lore/eraPresets.ts; each choice carries its confidence
+   [A] primary text or excavated / carved evidence, [B] scholarly consensus, [C] reconstruction or convention):
+     • who lived there (`people`), their skin and hair range, who wore a beard, how hair was worn
+     • what each class wore: the poor in undyed wool, dyed cloth for the better off, purple and scarlet only for the elite
+     • era rules that are easy to get wrong: tassels only on Israelite men from the wilderness on (Num 15:38); clavi stripes
+       only in the Roman period; Greeks and Romans of the 1st century clean-shaven; Egyptians in white linen with wigs;
+       women covered in public from the wilderness on; girls with a braid and no mantle; boys in short tunics
+     • bodies: age (a child's proportions under 16), height, build and face width, all seeded
+   Every face is generated from the seed (eye shape, spacing and size, brows, nose, moustache, face length, face width), so no
+   two people share a template; `castCrowd` re-draws anyone who is too close to someone already cast.
+
+   Pure functions of the seed (no Math.random). Nothing here changes an existing look or video. */
+import type {Look, FaceShape} from './Person';
+import {withCleanBeard} from './Person';
+import type {EraKey} from '../lore/eraPresets';
+import {h01, mixHex} from '../engine/world/Ground2D';
+import {childFace, ADULT_AGE} from './Proportions';
+
+export type CastPeople = 'israelite' | 'egyptian' | 'mesopotamian' | 'persian' | 'greek' | 'roman' | 'african';
+export type CastClass = 'poor' | 'common' | 'wealthy' | 'elite';
+export type CastRole = 'any' | 'shepherd' | 'farmer' | 'fisherman' | 'servant' | 'craftsman' | 'merchant' | 'traveller' | 'official' | 'scribe' | 'widow' | 'beggar';
+export type CastSpec = {
+  era: EraKey;
+  sex: 'm' | 'f';
+  /** years */
+  age: number;
+  cls?: CastClass;
+  role?: CastRole;
+  /** which people; default = the era's main people (see ERA_PEOPLE) */
+  people?: CastPeople;
+  seed: number;
+  /** at home: a woman may be without her mantle */
+  indoors?: boolean;
+};
+export type CastPerson = {
+  spec: Required<Omit<CastSpec, 'indoors'>> & {indoors: boolean};
+  look: Look;
+  /** shoulder width (Person `build`) */
+  build: number;
+  /** height against the average adult of the cast (LampRig `heightK`); children get their height from `age` */
+  heightK: number;
+  /** face width (LampRig `headW`) */
+  headW: number;
+  /** standing height in metres, for the casting card (ancient adults were shorter than today: about 1.50–1.72 m) */
+  heightM: number;
+  /** the casting card: who this is and what they wear, each with its confidence */
+  card: string[];
+  /** what makes this person different from the others (used by castCrowd) */
+  sig: (string | number)[];
+};
+
+/** the main people of each era (a scene set in Egypt or Babylon can still ask for 'israelite') */
+export const ERA_PEOPLE: Record<EraKey, CastPeople> = {
+  primeval: 'israelite', patriarchs: 'israelite', egyptNewKingdom: 'egyptian', wilderness: 'israelite', conquestJudges: 'israelite',
+  unitedMonarchy: 'israelite', dividedKingdoms: 'israelite', babylonExile: 'mesopotamian', persian: 'persian', hellenistic: 'greek',
+  herodianJudea: 'israelite', apostolicGrecoRoman: 'greek', revelationVision: 'greek', earlyChurch: 'roman', imperialChurch: 'roman',
+};
+const ERA_ORDER: EraKey[] = ['primeval', 'patriarchs', 'egyptNewKingdom', 'wilderness', 'conquestJudges', 'unitedMonarchy', 'dividedKingdoms', 'babylonExile',
+  'persian', 'hellenistic', 'herodianJudea', 'apostolicGrecoRoman', 'revelationVision', 'earlyChurch', 'imperialChurch'];
+const eraAt = (e: EraKey) => ERA_ORDER.indexOf(e);
+const from = (e: EraKey, start: EraKey) => eraAt(e) >= eraAt(start);
+
+/* ---------------- colours (natural dyes only; src/lore/historicalPalettes.ts, lore 01 §dress) ---------------- */
+const SKIN: Record<CastPeople, string[]> = {
+  israelite: ['#D8A47A', '#CC9668', '#C58A58', '#DCAC80', '#C99A70', '#BF8A5E', '#D4A076', '#C08A60'],
+  egyptian: ['#B87A4E', '#A86C42', '#C08656', '#9A6038', '#B07248', '#C48E60'],
+  mesopotamian: ['#D0A078', '#C49468', '#CFA27A', '#B88A5E', '#D8AC84', '#BE8E62'],
+  persian: ['#D6A880', '#CA9A6E', '#D2A47C', '#BE9066', '#DCB088'],
+  greek: ['#E2B890', '#D8A880', '#E6BC95', '#CFA078', '#DCB088', '#C89A70'],
+  roman: ['#E2B890', '#D8A880', '#E6BC95', '#CFA078', '#DCB088', '#C89A70', '#C08A60'],
+  african: ['#8A5A3A', '#7A4E30', '#6A4228', '#96643E', '#5E3A24'],
+};
+const HAIR_DARK = ['#1E1610', '#2A1E16', '#3A2A1E', '#241A12', '#16100C'];
+const HAIR_MED = ['#3A2A1E', '#4A3222', '#5A4030', '#2A1E16', '#6A4A30', '#7A5A3A'];
+const GREY = ['#8A8278', '#A8A096', '#C8C0B4', '#DCD6CC'];
+const UNDYED = ['#E2D6BC', '#CDBE9E', '#B8A07A', '#8A6E50', '#9A8C76', '#7E7468', '#C4B08A', '#D8CCB0'];
+const DYED = ['#9A4A34', '#B05A3E', '#4E6278', '#5E6E82', '#B89A50', '#6A7A4E', '#7A5A44', '#8A5A3C'];
+const RICH = ['#A83228', '#3E5A8A', '#C8A040', '#4E7A5A', '#8A3A4A', '#2F5A8A'];
+const PURPLE = '#6A3A6E', WHITE_LINEN = '#EFE9DA', GOLD = '#C9A227', TZ = '#EDE6D6';
+const BELT = ['#5A3E26', '#4A3020', '#6A4A2A', '#3A2A1C', '#7A5A3A'];
+const HEADCLOTH = ['#EFE6D2', '#D8CCB0', '#C9B08A', '#A89878'];
+
+const pick = <T,>(arr: readonly T[], u: number): T => arr[Math.min(arr.length - 1, Math.floor(u * arr.length))];
+const shade = (c: string, k = 0.2) => mixHex(c, '#20160E', k);
+const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
+const round2 = (v: number) => Math.round(v * 100) / 100;
+
+function clothFor(cls: CastClass, u: number, o: {women?: boolean} = {}): string {
+  if (cls === 'poor') return pick(UNDYED.slice(2), u);
+  if (cls === 'common') return u < (o.women ? 0.4 : 0.62) ? pick(UNDYED, u / (o.women ? 0.4 : 0.62)) : pick(DYED, (u - (o.women ? 0.4 : 0.62)) / (o.women ? 0.6 : 0.38));
+  if (cls === 'wealthy') return u < 0.25 ? WHITE_LINEN : pick(RICH, (u - 0.25) / 0.75);
+  return u < 0.45 ? PURPLE : u < 0.7 ? WHITE_LINEN : pick(RICH, (u - 0.7) / 0.3);
+}
+
+/* ---------------- faces ---------------- */
+/** A face from a seed. No two seeds give the same set; the cast pack never reuses a template. */
+export function castFace(seed: number, o: {sex: 'm' | 'f'; age: number; people: CastPeople; thin?: boolean}): FaceShape {
+  const u = (i: number) => h01(seed, 60 + i);
+  const f = o.sex === 'f', old = o.age >= 55;
+  const noseM = o.people === 'israelite' || o.people === 'mesopotamian' || o.people === 'persian' ? (['long', 'hook', 'long', 'dot', 'button', 'hook'] as const) : (['long', 'dot', 'button', 'hook', 'long'] as const);
+  return {
+    eyeShape: pick(['round', 'almond', 'deep', 'round', 'almond'] as const, u(1)),
+    eyeGap: Math.round(lerp(41, 52, u(2))),
+    eyeScale: round2(lerp(0.9, 1.05, u(3)) + (f ? 0.03 : 0)),
+    brow: round2(f ? lerp(0.76, 0.9, u(4)) : lerp(0.92, 1.24, u(4))),
+    nose: f ? pick(['dot', 'button', 'dot', 'long'] as const, u(5)) : pick(noseM, u(5)),
+    stache: f ? undefined : pick(['full', 'droop', 'thin', 'full'] as const, u(6)),
+    long: round2(lerp(0.97, 1.08, u(7))),
+    lines: old,
+    hollowSoft: (o.thin && u(8) < 0.6) || (o.age >= 62 && u(8) < 0.45) ? true : undefined,
+    blush: f ? 0.45 : old ? 0.12 : 0.25,
+    smile: round2(lerp(0.55, 1, u(9))),
+    ...(f ? {lashes: 0.75} : {}),
+  };
+}
+
+/* ---------------- the person ---------------- */
+const WORK: CastRole[] = ['shepherd', 'farmer', 'fisherman', 'servant', 'craftsman'];
+const OUTDOOR: CastRole[] = ['shepherd', 'farmer', 'traveller'];
+
+export function castPerson(spec: CastSpec): CastPerson {
+  const era = spec.era, sex = spec.sex, age = spec.age, seed = spec.seed;
+  const people = spec.people ?? ERA_PEOPLE[era], role = spec.role ?? 'any';
+  const cls: CastClass = spec.cls ?? (role === 'beggar' ? 'poor' : role === 'official' ? 'wealthy' : 'common');
+  const u = (i: number) => h01(seed, i);
+  const child = age < ADULT_AGE, f = sex === 'f', old = age >= 65, greying = age >= 50;
+  const card: string[] = [];
+
+  // --- body ---
+  const skin0 = pick(SKIN[people], u(1));
+  const skin = WORK.includes(role) || role === 'traveller' ? mixHex(skin0, '#A86E40', 0.2) : skin0;       // sun
+  const hairPool = people === 'greek' || people === 'roman' ? HAIR_MED : HAIR_DARK;
+  let hair = pick(hairPool, u(2));
+  if (old) hair = pick(GREY.slice(1), u(3)); else if (greying) hair = mixHex(hair, pick(GREY, u(3)), 0.35 + 0.4 * u(4));
+  const thin = cls === 'poor' || role === 'beggar';
+  const build = round2((f ? lerp(0.86, 1.03, u(5)) : lerp(0.9, 1.13, u(5))) + (thin ? -0.04 : cls === 'wealthy' || cls === 'elite' ? 0.04 : 0));
+  const heightK = child ? 1 : round2((f ? lerp(0.88, 0.97, u(6)) : lerp(0.94, 1.06, u(6))) * (old ? 0.97 : 1));
+  const headW = round2(lerp(0.93, 1.07, u(7)));
+  const heightM = round2((child ? 1.68 * [0.44, 0.44, 0.51, 0.56, 0.6, 0.64, 0.68, 0.72, 0.75, 0.78, 0.81, 0.85, 0.88, 0.92, 0.95, 0.98][Math.max(1, Math.min(15, Math.round(age)))] : 1.62 * heightK) * (f && !child ? 0.97 : 1));
+  const face0 = castFace(seed, {sex, age, people, thin});
+  const base = {skin, skinShade: shade(skin, 0.17), hair, face: face0, feet: '#5A3A22'};
+  const who = `${people === 'israelite' ? (from(era, 'babylonExile') ? 'Judean' : eraAt(era) <= eraAt('egyptNewKingdom') ? 'Hebrew' : 'Israelite') : people[0].toUpperCase() + people.slice(1)} ${child ? (f ? 'girl' : 'boy') : f ? 'woman' : 'man'}, about ${Math.round(age)}, ${cls}${role !== 'any' ? `, ${role}` : ''}`;
+  card.push(who);
+
+  let look: Look;
+  const belt = pick(BELT, u(10));
+  const mainCloth = clothFor(cls, u(11), {women: f});
+  const second = clothFor(cls === 'poor' ? 'poor' : cls, u(12), {women: f});
+
+  if (f) look = dressWoman(); else look = dressMan();
+  if (child) look = childFace(look, age, {girl: f});
+  if (role === 'beggar') { look = {...look, robe: '#8A7A64', robeShade: '#6A5C4A', himation: undefined, tassels: undefined, hemBand: undefined, stripes: undefined}; card.push('worn, patched undyed cloth'); }
+
+  const sig: (string | number)[] = [look.head ?? 'none', look.hairStyle ?? 'none', look.beard ?? 'none', hueBucket(look.robe), look.himation ? hueBucket(look.himation) : look.headColor ? hueBucket(look.headColor) : 'x',
+    look.short ? 'short' : 'long', face0.eyeShape ?? '', face0.nose ?? '', Math.round((face0.eyeGap ?? 46) / 3), Math.round(headW * 25), Math.round(build * 12), lumBucket(skin), lumBucket(hair),
+    look.stripes || look.robePattern || look.hemBand ? 'trim' : 'plain', child ? Math.round(age / 3) : age >= 50 ? 'old' : 'adult'];
+  return {spec: {era, sex, age, cls, role, people, seed, indoors: !!spec.indoors}, look, build, heightK, headW, heightM, card, sig};
+
+  /* ----- men and boys ----- */
+  function dressMan(): Look {
+    const worker = WORK.includes(role);
+    // beards by people, era and age
+    let beard: Look['beard'] = 'none';
+    if (!child) {
+      const shaven = people === 'egyptian' || ((people === 'greek' || people === 'roman') && !from(era, 'earlyChurch') && u(20) < (age >= 45 ? 0.6 : 0.9))
+        || ((people === 'greek' || people === 'roman') && from(era, 'earlyChurch') && u(20) < 0.35);
+      if (!shaven) {
+        beard = age < 20 ? (u(21) < 0.5 ? 'none' : 'trimmed') : age < 26 ? pick(['trimmed', 'short', 'short'] as const, u(21))
+          : age < 34 ? pick(['short', 'trimmed', 'medium', 'full', 'short'] as const, u(21)) : age < 50 ? pick(['short', 'medium', 'trimmed', 'full', 'medium'] as const, u(21)) : pick(['medium', 'long', 'full', 'forked', 'pointed', 'long'] as const, u(21));
+        if (people === 'mesopotamian' && age >= 26) beard = pick(['long', 'full', 'long'] as const, u(21));
+        if (people === 'persian' && age >= 26) beard = pick(['full', 'medium', 'full'] as const, u(21));
+        if (era === 'patriarchs' && people === 'israelite' && age >= 22 && age < 50) beard = pick(['short', 'trimmed', 'short', 'medium'] as const, u(21));   // Beni Hasan: short pointed beards, no long ones
+      }
+    }
+    // hair
+    let hairStyle: Look['hairStyle'] = 'short';
+    if (people === 'egyptian') hairStyle = cls === 'poor' || worker ? (u(22) < 0.5 ? 'short' : 'none') : 'bob';
+    else if (people === 'persian') hairStyle = u(22) < 0.6 ? 'bob' : 'short';
+    else if (people === 'mesopotamian' || era === 'primeval') hairStyle = u(22) < 0.6 ? 'long' : 'short';
+    else if (!child && age >= 48 && u(22) < 0.34) hairStyle = 'baldSides';
+    else if (people === 'israelite' && !child && u(22) > 0.9) hairStyle = 'long';
+
+    if (people === 'egyptian' && !child && !worker && (cls === 'wealthy' || cls === 'elite' || role === 'official' || role === 'scribe')) {
+      card.push('long white linen robe of an official [A: New Kingdom tomb paintings]', 'black wig, broad collar [A]', 'clean-shaven [A]');
+      return {...base, hair: '#141010', robe: WHITE_LINEN, robeShade: '#D8D0BC', sleeves: u(24) < 0.5 ? 'bare' : 'normal', sleeveColor: WHITE_LINEN, hairStyle: 'bob', beard: 'none',
+        robeCollar: cls === 'common' ? '#4E8A8A' : GOLD, belt: cls === 'elite' ? '#9E2B22' : '#D8C8A0', ...(u(23) < 0.5 ? {head: 'band' as const, headBandFit: 'crown' as const, headBand: cls === 'elite' ? GOLD : '#9E2B22'} : {})};
+    }
+    if (people === 'egyptian') {
+      card.push('white linen kilt [A: tomb paintings]', cls === 'poor' || worker ? 'bare head, cropped hair [A]' : 'black wig [A]', 'clean-shaven [A]');
+      return {...base, hair: cls === 'poor' || worker ? base.hair : '#141010', robe: WHITE_LINEN, robeShade: '#D8D0BC', kilt: true, sleeves: 'bare', hairStyle, beard: 'none',
+        collar: cls === 'elite' || cls === 'wealthy' ? GOLD : '#B8A070', belt: cls === 'elite' ? '#9E2B22' : belt,
+        ...(cls !== 'poor' && !worker && u(23) < 0.4 ? {head: 'band' as const, headBandFit: 'crown' as const, headBand: '#9E2B22'} : {})};
+    }
+
+    const short = child || worker || (people === 'roman' && cls !== 'elite' && cls !== 'wealthy' && u(24) < 0.7) || (people === 'greek' && age < 40 && u(24) < 0.45)
+      || (era === 'patriarchs' && u(24) < 0.5) || (era === 'primeval' && u(24) < 0.6) || (cls === 'poor' && u(24) < 0.35);
+    const robe = era === 'primeval' ? pick(['#8A6E50', '#7A5A40', '#9A7A58', '#6E5238'], u(11)) : people === 'roman' && cls !== 'poor' && u(25) < 0.5 ? pick(['#E2D6BC', WHITE_LINEN, '#D8CCB0'], u(11)) : mainCloth;
+    let l: Look = {...base, robe, robeShade: shade(robe), sleeves: 'normal', sleeveColor: robe, hairStyle, beard, beardColor: base.hair, belt, ...(short ? {short: true} : {})};
+
+    if (era === 'primeval') { card.push('plain hide-coloured wrap [C: Gen 3:21 says skins; cut unknown]'); return {...l, sleeves: 'bare'}; }
+    if (era === 'patriarchs' && people === 'israelite') {
+      const pat = u(26) < 0.65;
+      card.push(pat ? 'patterned wool robe, red / blue / white [A: Beni Hasan tomb painting, c. 1890 BC]' : 'plain wool robe [B]', 'no tassels (before Num 15:38)');
+      return {...l, sleeves: 'bare', ...(pat ? {robe: '#E2D6BC', robeShade: '#C4B698', sleeveColor: '#E2D6BC', robePattern: {kind: u(27) < 0.6 ? 'zigzag' as const : 'bands' as const, colors: ['#9A3A2E', '#3E5A8A', '#F0E8D4']}} : {}),
+        ...(u(28) < 0.3 ? {head: 'band' as const, headBandFit: 'crown' as const, headBand: '#EFE6D2'} : {})};
+    }
+    if (people === 'mesopotamian') {
+      card.push('long fringed robe with a border [A: Babylonian and Assyrian reliefs]', 'long hair and beard [A]', 'headband [B]; the tall cap is not built yet');
+      const c = cls === 'poor' ? mainCloth : pick(['#9A4A34', '#3E5A8A', '#D8CCB0', '#B89A50', '#7A5A44'], u(11));
+      return {...l, short: undefined, robe: c, robeShade: shade(c), sleeveColor: c, hemBand: cls === 'poor' ? undefined : pick(['#C8A040', '#EFE6D2', '#9A3A2E'], u(29)), head: 'band', headBandFit: 'crown', headBand: pick(['#EFE6D2', '#C8A040', '#9A3A2E'], u(30))};
+    }
+    if (people === 'persian') {
+      card.push('long court robe with wide sleeves [A: Persepolis reliefs]', 'rounded beard, hair bunched at the nape [A]', 'fillet band [B]; the fluted cap is not built yet');
+      const c = cls === 'elite' ? PURPLE : pick(['#C8A040', '#3E5A8A', '#A83228', '#D8CCB0', '#4E7A5A'], u(11));
+      return {...l, short: undefined, robe: c, robeShade: shade(c), sleeves: 'wide', sleeveColor: c, hemBand: pick(['#C8A040', '#EFE6D2', '#3E5A8A'], u(29)), head: 'band', headBandFit: 'crown', headBand: pick(['#C8A040', '#EFE6D2'], u(30))};
+    }
+    if (people === 'greek' || people === 'roman' || people === 'african') {
+      const romanEra = from(era, 'herodianJudea');
+      const wrap = !short && (cls === 'wealthy' || cls === 'elite' || u(31) < 0.45);
+      const clavi = romanEra && (cls === 'wealthy' || cls === 'elite' || (from(era, 'earlyChurch') && u(32) < 0.6));
+      card.push(people === 'greek' ? 'chiton' + (wrap ? ' + himation, no tassels [A: vase painting, sculpture]' : ' [A]') : 'belted tunic' + (wrap ? ' + pallium / toga [A]' : ' [A]'),
+        beard === 'none' ? 'clean-shaven, short hair [A: portraits before Hadrian]' : from(era, 'earlyChurch') ? 'beard (fashionable from Hadrian on) [A]' : 'beard (philosopher / older man) [B]');
+      if (clavi) card.push('clavi stripes [A: Roman-period textiles]');
+      return {...l, ...(wrap ? {himation: cls === 'elite' ? WHITE_LINEN : second} : {}), ...(clavi ? {stripes: cls === 'elite' ? PURPLE : pick(['#6A3A6E', '#5A3A2A', '#7A2A2A'], u(33))} : {})};
+    }
+    // Israelite / Judean
+    const mantle = !child && !worker && (cls !== 'poor' || u(31) < 0.4) && u(31) < 0.82;
+    const tassels = mantle && from(era, 'wilderness');
+    const clavi = from(era, 'herodianJudea') && !child && u(32) < 0.45;
+    const cloth = !child && (OUTDOOR.includes(role) || (old && u(34) < 0.5) || u(34) < 0.22);
+    card.push(short ? 'short belted wool tunic [B]' : 'wool tunic to the ankle [B]');
+    if (mantle) card.push(tassels ? 'mantle with tassels at the corners [A: Num 15:38]' : 'mantle (no tassels in this era)');
+    if (clavi) card.push('clavi stripes [A: Masada and Cave of Letters textiles]');
+    if (cloth) card.push('headcloth [C: a convention for sun and travel]');
+    return {...l, ...(mantle ? {himation: pick(['#C9B08A', '#8A7A62', '#5A4A3A', '#A89878', '#6E6252', '#DCCFB2', second], u(35))} : {}), ...(tassels ? {tassels: TZ} : {}),
+      ...(clavi ? {stripes: shade(robe, 0.45)} : {}), ...(mantle && era === 'herodianJudea' && u(36) < 0.3 ? {gammadia: shade(robe, 0.5)} : {}),
+      ...(cls === 'wealthy' || cls === 'elite' ? {hemBand: cls === 'elite' ? GOLD : shade(robe, 0.4)} : {}),
+      ...(cloth ? {head: 'headcloth' as const, headColor: pick(HEADCLOTH, u(37)), headShade: '#BFB294', headBand: pick(['#4A3020', '#2A1E14', '#7A4A2A'], u(38)), headBandFit: 'crown' as const} : {})};
+  }
+
+  /* ----- women and girls ----- */
+  function dressWoman(): Look {
+    const robe = era === 'primeval' ? pick(['#8A6E50', '#7A5A40', '#9A7A58'], u(11)) : mainCloth;
+    const l: Look = {...base, robe, robeShade: shade(robe), sleeves: 'normal', sleeveColor: robe, beard: 'none', ...(u(40) < 0.65 ? {belt: pick(['#C9A86A', '#8A6A4A', '#D8C8A0', belt], u(41))} : {})};
+    const girl = age < 13;
+    if (people === 'egyptian') {
+      card.push('white linen sheath dress [A: tomb paintings]', 'black wig, kohl-lined eyes [A]', cls === 'poor' ? 'no collar' : 'broad bead collar [A]');
+      return {...l, hair: '#141010', robe: WHITE_LINEN, robeShade: '#D8D0BC', sleeves: 'bare', sleeveColor: WHITE_LINEN, hairStyle: girl ? 'braid' : 'bob', hairLen: 0.7, face: {...face0, lashes: 1},
+        ...(cls !== 'poor' ? {robeCollar: cls === 'common' ? '#4E8A8A' : GOLD} : {}), ...(!girl && cls !== 'poor' && u(42) < 0.55 ? {head: 'band' as const, headBandFit: 'crown' as const, headBand: cls === 'common' ? '#EFE6D2' : GOLD} : {})};
+    }
+    if (era === 'primeval') { card.push('plain hide-coloured wrap [C]', 'long uncovered hair [C]'); return {...l, sleeves: 'bare', hairStyle: 'womanLong', hairLen: 1.1}; }
+    if (girl) {
+      card.push('ankle tunic [B]', people === 'israelite' ? 'one braid, no mantle yet [B: lore 01 "girls braided"]' : 'one braid [B]');
+      return {...l, hairStyle: 'braid', hairLen: age < 7 ? 0.5 : 0.75};
+    }
+    if (era === 'patriarchs' && people === 'israelite') {
+      const pat = u(26) < 0.7, veil = u(43) < 0.35;
+      card.push(pat ? 'patterned wool dress [A: Beni Hasan]' : 'plain wool dress [B]', veil ? 'veil (Gen 24:65) [A]' : 'long hair with a fillet band [A: Beni Hasan]');
+      return {...l, ...(pat ? {robe: '#E2D6BC', robeShade: '#C4B698', sleeveColor: '#E2D6BC', robePattern: {kind: u(27) < 0.5 ? 'zigzag' as const : 'bands' as const, colors: ['#9A3A2E', '#3E5A8A', '#F0E8D4']}} : {}),
+        hairStyle: 'womanLong', ...(veil ? {head: 'mantle' as const, headColor: second, headShade: shade(second, 0.22)} : {head: 'band' as const, headBandFit: 'crown' as const, headBand: pick(['#EFE6D2', '#9A3A2E', '#C8A040'], u(44))})};
+    }
+    if (people === 'greek' || people === 'roman' || people === 'african') {
+      const covered = !spec.indoors && u(43) < (people === 'roman' ? 0.6 : 0.45);
+      const bare = people === 'greek' && u(45) < 0.5;
+      card.push(people === 'roman' ? 'long tunic + stola [A: statues, wall paintings]' : 'long chiton [A: vase painting, sculpture]', covered ? 'palla / himation drawn over the head [A]' : 'hair parted in the centre and drawn back to a knot [A: Julio-Claudian portraits]');
+      if (covered) return {...l, sleeves: bare ? 'bare' : 'normal', hairStyle: 'womanLong', head: 'mantle', headColor: second, headShade: shade(second, 0.22), ...(cls !== 'poor' && cls !== 'common' ? {hemBand: cls === 'elite' ? PURPLE : shade(robe, 0.4)} : {})};
+      return {...l, sleeves: bare ? 'bare' : 'normal', hairStyle: 'bun', himation: second, ...(u(46) < 0.5 ? {head: 'band' as const, headBandFit: 'crown' as const, headBand: pick(['#EFE6D2', '#C8A040', '#9A3A2E'], u(47))} : {}),
+        ...(cls !== 'poor' && cls !== 'common' ? {hemBand: cls === 'elite' ? PURPLE : shade(robe, 0.4)} : {})};
+    }
+    if (people === 'mesopotamian' || people === 'persian') {
+      card.push('long robe with a border [A: reliefs, seals]', 'veil over the head [B]', cls === 'wealthy' || cls === 'elite' ? 'gold collar [B]' : 'no jewellery');
+      const c = cls === 'elite' ? PURPLE : cls === 'poor' ? robe : pick(['#9A4A34', '#3E5A8A', '#C8A040', '#4E7A5A', '#8A3A4A'], u(11));
+      return {...l, robe: c, robeShade: shade(c), sleeveColor: c, hairStyle: 'womanLong', head: 'mantle', headColor: second, headShade: shade(second, 0.22), hemBand: cls === 'poor' ? undefined : pick(['#C8A040', '#EFE6D2'], u(29)),
+        ...(cls === 'wealthy' || cls === 'elite' ? {robeCollar: GOLD} : {})};
+    }
+    // Israelite / Judean
+    const widow = role === 'widow';
+    const covered = !(spec.indoors && u(43) < 0.6);
+    const mantle = widow ? pick(['#3A3430', '#4A3A30', '#2E3440'], u(48)) : pick(['#5E6E82', '#3E4A5A', '#7A6A58', '#4A3A30', '#8C7C64', '#6A4A3A', '#A08C70', second], u(48));
+    const longShawl = era === 'dividedKingdoms' || era === 'babylonExile';
+    card.push('ankle-length tunic [B]', covered ? (longShawl ? 'long head shawl to the hips [A: Lachish reliefs, 701 BC]' : 'mantle over the head in public [B]') : 'at home: hair uncovered [C]');
+    if (widow) card.push('dark mantle [C: a convention for mourning]');
+    return {...l, ...(widow ? {robe: '#5A4E46', robeShade: '#463C36', sleeveColor: '#5A4E46'} : {}), hairStyle: !covered && u(49) < 0.5 ? 'braid' : 'womanLong',
+      ...(covered ? {head: 'mantle' as const, headColor: mantle, headShade: shade(mantle, 0.22), ...(longShawl ? {mantleLen: 2.2} : {})} : {}),
+      ...(cls === 'wealthy' || cls === 'elite' ? {hemBand: cls === 'elite' ? GOLD : shade(robe, 0.4)} : {})};
+  }
+}
+
+function rgb(c: string) { return [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); }
+function hueBucket(c: string): string {
+  const [r, g, b] = rgb(c), mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+  if (mx - mn < 34) return l > 190 ? 'white' : l > 120 ? 'grey' : 'dark';
+  const h = mx === r ? ((g - b) / (mx - mn) + 6) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
+  return (h < 0.6 || h >= 5.5 ? 'red' : h < 1.3 ? (l > 150 ? 'tan' : 'brown') : h < 2.6 ? 'green' : h < 4.4 ? 'blue' : 'purple') + (l > 150 ? 'L' : 'D');
+}
+function lumBucket(c: string): number { const [r, g, b] = rgb(c); return Math.round((0.3 * r + 0.59 * g + 0.11 * b) / 40); }
+
+/** how many things differ between two people (silhouette items count double) */
+export function castDistance(a: CastPerson, b: CastPerson): number {
+  let d = 0;
+  a.sig.forEach((v, i) => { if (v !== b.sig[i]) d += i < 6 ? 2 : 1; });
+  return d;
+}
+
+/** What LampRig needs for this person: `<LampRig {...castRig(p)} … />`. Applies real hair and clean facial hair (the Lampstand
+ *  look switches) itself, so do NOT wrap the look in lampLook() again. */
+export function castRig(p: CastPerson): {look: Look; build: number; age: number; heightK: number; headW: number} {
+  const bearded = p.look.beard !== undefined && p.look.beard !== 'none';
+  const look: Look = {...p.look, hairReal: true};
+  return {look: bearded ? withCleanBeard(look) : look, build: p.build, age: p.spec.age, heightK: p.heightK, headW: p.headW};
+}
+
+export type CrowdMix = {
+  era: EraKey;
+  people?: CastPeople;
+  /** share of women (default 0.45) and of children (default 0.15) */
+  women?: number;
+  children?: number;
+  /** class weights (default poor 0.25, common 0.55, wealthy 0.17, elite 0.03) */
+  classes?: Partial<Record<CastClass, number>>;
+  roles?: CastRole[];
+  indoors?: boolean;
+};
+
+/** `n` DIFFERENT people for a scene: sex, age, class and role are drawn from the mix, and anyone too close to a person already
+ *  cast is drawn again (up to 14 times). */
+export function castCrowd(n: number, mix: CrowdMix, seed: number, o: {minDistance?: number; avoid?: CastPerson[]} = {}): CastPerson[] {
+  const out: CastPerson[] = [], minDistance = o.minDistance ?? 6, others = o.avoid ?? [];
+  const cw = {poor: 0.25, common: 0.55, wealthy: 0.17, elite: 0.03, ...(mix.classes ?? {})};
+  const roles: CastRole[] = mix.roles ?? ['any', 'any', 'any', 'farmer', 'shepherd', 'craftsman', 'merchant', 'servant', 'traveller'];
+  for (let i = 0; i < n; i++) {
+    let best: CastPerson | null = null, bestD = -1;
+    for (let k = 0; k < 14; k++) {
+      const s = seed * 977 + i * 131 + k * 7919 + 11, u = (j: number) => h01(s, 200 + j);
+      const isChild = u(1) < (mix.children ?? 0.15);
+      const sex: 'm' | 'f' = u(2) < (mix.women ?? 0.45) ? 'f' : 'm';
+      const age = isChild ? 4 + Math.floor(u(3) * 11) : u(3) < 0.2 ? 17 + u(4) * 8 : u(3) < 0.68 ? 26 + u(4) * 22 : u(3) < 0.86 ? 50 + u(4) * 14 : 65 + u(4) * 15;
+      let x = u(5) * (cw.poor + cw.common + cw.wealthy + cw.elite), cls: CastClass = 'common';
+      for (const c of ['poor', 'common', 'wealthy', 'elite'] as CastClass[]) { if (x < cw[c]) { cls = c; break; } x -= cw[c]; }
+      const role = isChild || sex === 'f' ? (sex === 'f' && !isChild && age > 45 && u(6) < 0.2 ? 'widow' : 'any') : pick(roles, u(6));
+      const p = castPerson({era: mix.era, people: mix.people, sex, age, cls, role, seed: s, indoors: mix.indoors});
+      const d = out.length + others.length ? Math.min(...[...others, ...out].map((q) => castDistance(p, q))) : 99;
+      if (d > bestD) { best = p; bestD = d; }
+      if (d >= minDistance) break;
+    }
+    out.push(best as CastPerson);
+  }
+  return out;
+}
+
+/** the smallest difference between any two people of a crowd, and which pair it is */
+export function crowdReport(people: CastPerson[]): {min: number; pair: [number, number]} {
+  let min = 99, pair: [number, number] = [0, 0];
+  for (let i = 0; i < people.length; i++) for (let j = i + 1; j < people.length; j++) { const d = castDistance(people[i], people[j]); if (d < min) { min = d; pair = [i, j]; } }
+  return {min, pair};
+}

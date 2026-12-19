@@ -66,3 +66,53 @@ export function adultFace<L extends Look>(look: L, o: {k?: number; soft?: boolea
     jaw: Math.max(f.jaw ?? 0, (o.soft ? 0.4 : bearded ? 0.5 : 0.7) * k),
   }} as L;
 }
+
+/* ===================== CHILDREN AND PER-PERSON SIZE (Ultra T08, 2026-12-19, opt-in) =====================
+   A child is not a small adult: the head is bigger against the body, the face rounder, the neck shorter, the shoulders
+   narrower. Real head-counts and heights by age (growth charts and figure-drawing canons, rounded):
+       age  1: 4 heads, 44 % of adult height     age  8: 6 heads, 75 %
+       age  4: 5 heads, 60 %                     age 12: 7 heads, 88 %
+       age  6: 5.5 heads, 68 %                   age 16+: 7.5 heads, 100 %
+   Our adults are stylised (2.44 heads), so a child's head-count is the adult bundle's, shrunk by (real / 7.5)^0.55: the same
+   ORDER of difference without turning a four-year-old into a bobble-head. Height uses the real ratio. */
+const AGE_TABLE: [number, number, number][] = [[1, 4.0, 0.44], [2, 4.4, 0.51], [4, 5.0, 0.6], [6, 5.5, 0.68], [8, 6.0, 0.75], [10, 6.5, 0.81], [12, 7.0, 0.88], [14, 7.3, 0.95], [17, 7.5, 1]];
+function ageRow(age: number): {heads: number; height: number} {
+  const a = Math.max(1, Math.min(17, age));
+  for (let i = 1; i < AGE_TABLE.length; i++) {
+    const [a0, h0, s0] = AGE_TABLE[i - 1], [a1, h1, s1] = AGE_TABLE[i];
+    if (a <= a1) { const u = (a - a0) / (a1 - a0); return {heads: h0 + (h1 - h0) * u, height: s0 + (s1 - s0) * u}; }
+  }
+  return {heads: 7.5, height: 1};
+}
+/** the youngest age the cast helper treats as an adult body */
+export const ADULT_AGE = 16;
+
+/** The bundle for a child of `age` years (1–15), built on the adult bundle in use (`base`, default storybook). */
+export function childProportion(age: number, base: Proportion = PROPORTIONS.storybook): Proportion {
+  const r = ageRow(age), y = Math.max(0, Math.min(1, (ADULT_AGE - age) / 13));            // 1 = toddler … 0 = grown
+  const baseHeads = measure(base).heads, heads = baseHeads * Math.pow(r.heads / 7.5, 0.55);
+  const bs = base.headStretch ?? STORY.headStretch, neck = (base.neck ?? STORY.neck) * (1 - 0.45 * y);
+  const headStretch: [number, number] = [bs[0] + (0.96 - bs[0]) * 0.7 * y, bs[1] + (1.04 - bs[1]) * 0.7 * y];
+  const headScale = (CHIN + neck) / (HEAD_D * headStretch[1] * (heads - 1));
+  const p: Proportion = {name: `child${Math.round(age)}`, headScale, headStretch, neck,
+    build: (base.build ?? 1) * (1 - 0.12 * y), limb: (base.limb ?? 1) * (1 - 0.1 * y), hand: (base.hand ?? 1) * (1 - 0.06 * y), foot: (base.foot ?? 1) * (1 - 0.04 * y)};
+  return {...p, fit: (r.height * STORY_H) / heightOf(p)};
+}
+
+/** One person's own body inside the bundle in use: age (a child under 16), height against the average adult (0.9–1.12),
+ *  face width (0.92 narrow … 1.08 broad). Returns `base` itself when nothing is asked, so nothing changes. */
+export function personProportion(base: Proportion | undefined, o: {age?: number; heightK?: number; headW?: number} = {}): Proportion | undefined {
+  const child = o.age !== undefined && o.age < ADULT_AGE;
+  if (!child && (o.heightK ?? 1) === 1 && (o.headW ?? 1) === 1) return base;
+  const b: Proportion = child ? childProportion(o.age as number, base ?? PROPORTIONS.storybook) : {...(base ?? {})};
+  const hs = b.headStretch ?? STORY.headStretch;
+  return {...b, fit: (b.fit ?? 1) * (o.heightK ?? 1), headStretch: [hs[0] * (o.headW ?? 1), hs[1]]};
+}
+
+/** A CHILD'S FACE on any look: bigger eyes, round cheeks with blush, a button nose, light brows, no lines, no facial hair. */
+export function childFace<L extends Look>(look: L, age: number, o: {girl?: boolean} = {}): L {
+  const y = Math.max(0, Math.min(1, (ADULT_AGE - age) / 13)), f = look.face ?? {};
+  return {...look, beard: 'none', face: {...f, eyeScale: (f.eyeScale ?? 1) * (1 + 0.1 * y), blush: Math.max(f.blush ?? 0, 0.5 + 0.4 * y), nose: 'button',
+    brow: (f.brow ?? 1) * (1 - 0.18 * y), long: (f.long ?? 1) * (1 - 0.04 * y), stache: undefined, lines: false, hollow: false, hollowSoft: false, jaw: 0, age: undefined,
+    clean: undefined, ...(o.girl ? {lashes: 0.7} : {})}} as L;
+}
