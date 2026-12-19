@@ -19,7 +19,8 @@
    `.claude/hooks/code_check.py` warns when a new Christian scene draws a rig without this file. */
 import React from 'react';
 import {CharacterRig} from './CharacterRig';
-import {CharacterStyleContext, withCleanBeard, type Look} from '../characters/Person';
+import {CharacterStyleContext, withCleanBeard, type Look, type Proportion} from '../characters/Person';
+import {proportionOf, type ProportionName} from '../characters/Proportions';
 import {makeFaceLife, type FaceLifePlan} from './face/FaceLife';
 import {makeBlinkTrack, modesFromCues} from './face/BlinkModel';
 import {mannerismAt, mannerismPlan, type MannerismPlan, type MannerismOpts} from './motion/Mannerisms';
@@ -47,11 +48,14 @@ export type LampstandStyleValue = typeof LAMPSTAND_STYLE;
 /** pick the hand size from how tall the figure is on screen (px, feet to crown) */
 export const lampStyleFor = (figurePx: number): LampstandStyleValue => (figurePx > 700 ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE);
 
-export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; children: React.ReactNode}> = ({close, figurePx, children}) => (
-  <CharacterStyleContext.Provider value={figurePx !== undefined ? lampStyleFor(figurePx) : close ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE}>
-    {children}
-  </CharacterStyleContext.Provider>
-);
+/** `proportion` (Ultra T07, opt-in, waiting for the owner's pick): 'grown' | 'adult' | 'tall' or your own bundle. It changes how
+ *  grown-up every figure inside reads (head against body, neck, shoulders, arms, hands, feet); LampRig keeps the figure's height. */
+export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; proportion?: ProportionName | Proportion; children: React.ReactNode}> = ({close, figurePx, proportion, children}) => {
+  const base = figurePx !== undefined ? lampStyleFor(figurePx) : close ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE;
+  const pp = proportionOf(proportion);
+  const value = React.useMemo(() => (pp && pp.name !== 'storybook' ? {...base, proportion: pp} : base), [base, pp]);
+  return <CharacterStyleContext.Provider value={value}>{children}</CharacterStyleContext.Provider>;
+};
 
 /* ---------------- 2. the look ---------------- */
 /** Apply the approved per-Look switches: real hair (never box hair, owner 2026-12-14) and, for bearded men, the clean facial
@@ -143,10 +147,12 @@ const perfBlinks = (perf: NonNullable<RigP['performance']>, seed: number, holy: 
 
 export const LampRig: React.FC<LampRigProps> = ({fl: flIn, face, mann, wind, windAt, hemGain = -1.3, stance, cloth: clothIn, ...p0}) => {
   const {fps} = useVideoConfig();
-  const viewZoom = React.useContext(CharacterStyleContext).viewZoom ?? 1;
+  const styleNow = React.useContext(CharacterStyleContext);
+  const viewZoom = styleNow.viewZoom ?? 1, fitK = styleNow.proportion?.fit ?? 1;
   const fl = flIn ?? (face ? flOf(face) : undefined);
   const co: Exclude<LampCloth, boolean | string> | null = clothIn ? (clothIn === true ? {} : typeof clothIn === 'string' ? {fabric: clothIn} : clothIn) : null;
-  const p = co?.wet ? {...p0, look: wetLook(p0.look, co.wet)} : p0;
+  const p1 = fitK !== 1 ? {...p0, scale: (p0.scale ?? 1) * fitK} : p0;            // a proportion bundle keeps the figure's height
+  const p = co?.wet ? {...p1, look: wetLook(p1.look, co.wet)} : p1;
   // CLOTH: the figure's history as a pure function of time. Only things that ARE functions of time go in (the path, the
   // face plan, the mannerism plan, the kneel); a number that the scene changes from frame to frame cannot be read back.
   let clothDrive: ClothDrive | undefined;
@@ -229,6 +235,6 @@ export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   {what: 'true turnaround: one angle turns head and body from front to profile to back (yaw= on LampRig / Person). Built 2026-12-18, sheet TurnaroundTest; walking in profile and held props in turned views still to build', task: 'T05'},
   {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},
   {what: 'age lines by age (look.face.age) and teeth per person (look.face.teeth). Built 2026-12-19, sheet FaceConversationTest page 3', task: 'T11'},
-  {what: 'adult proportions and adult face option', task: 'T07'},
+  {what: 'proportion bundles (grown 2.8 / adult 3.2 / tall 3.7 heads) and the adult face (LampstandStyle proportion=, adultFace(look)). Built 2026-12-19, sheet ProportionTest', task: 'T07'},
   {what: 'cloth that behaves: skirt, beard, locks, mantle ends, veil tails and wide sleeves arrive late and settle; fabrics; wet cloth (LampRig cloth=). Built 2026-12-19, sheet ClothTest', task: 'T12'},
 ];

@@ -110,6 +110,7 @@ import {TurnaroundTest} from './engine/TurnaroundTest';
 import {FaceConversationTest} from './engine/face/FaceConversationTest';
 import {HandJobsTest} from './engine/hands/HandJobsTest';
 import {ClothTest} from './engine/secondary/ClothTest';
+import {ProportionTest} from './characters/ProportionTest';
 import {ArmRealismTest, MannerismTest} from './engine/motion/ArmRealismTest';
 import {FaceActingSheet, FaceActingDemo, FACE_SHEET_PAGES} from './engine/FaceActingSheet';
 import {MotionLabTest} from './engine/MotionLabTest';
@@ -293,6 +294,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="FaceConversationTest" component={FaceConversationTest} durationInFrames={300} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="HandJobsTest" component={HandJobsTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="ClothTest" component={ClothTest} durationInFrames={180} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
+      <Composition id="ProportionTest" component={ProportionTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="ArmRealismTest" component={ArmRealismTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="MannerismTest" component={MannerismTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="HandMasteryShapes" component={HandMasteryShapes} durationInFrames={60} fps={FPS} width={W} height={H} defaultProps={{view: 'shapes' as const}} />

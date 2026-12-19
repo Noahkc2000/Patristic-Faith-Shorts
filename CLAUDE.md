@@ -142,6 +142,10 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   the END of the word that causes it; holy figures pass `holy`). Check: `npx tsx src/engine/face/qa_face.ts` (69 checks).
 #   QA comp `FaceConversationTest`. `face.age` + `face.teeth` wait for the owner's yes. Guide: face-acting
 #   references/STORY_BEATS_AND_CONVERSATION.md; build notes docs/research/ULTRA_2026-12/08_FACES_ROUND2.md.
+#   PROPORTIONS + ADULT FACE (Ultra T07, 2026-12-19, opt-in, waiting for the owner's PICK): the storybook figure is 2.44 heads
+#   tall (reads young). `<LampstandStyle proportion="grown" | "adult" | "tall">` (2.8 / 3.2 / 3.7 heads, same standing height)
+#   and `adultFace(look, {soft})` (smaller eyes, no blush, longer face, drawn nose, jaw shade) from src/characters/Proportions.ts.
+#   Use NEITHER until the owner has picked from the sheet `ProportionTest`. Guide: docs/research/ULTRA_2026-12/11_PROPORTIONS_ADULT_FACE.md.
 #   CLOTH THAT BEHAVES (Ultra T12, 2026-12-19, opt-in, waiting for the owner's yes): `<LampRig cloth>` (true | 'linen' |
 #   'wool' | 'heavyWool' | 'sackcloth' | {wet, track, t0}) simulates the robe's skirt, the beard, the forward lock, mantle ends,
 #   the veil's back edge and wide sleeves in the body's own frame (src/engine/secondary/Garments.ts; the drawn robe follows in

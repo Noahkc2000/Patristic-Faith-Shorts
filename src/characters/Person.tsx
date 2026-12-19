@@ -36,7 +36,12 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
  *  straight (≥ ~18° bend, as in every measured point/reach); (3) the resting hands hang at the SIDES of the thighs
  *  (≈ shoulder x + 24, measured) instead of in front of them, and the two hands are never mirror twins (seeded per person:
  *  one a little higher / more forward, each drifting on its own rhythm). Off = pixel-identical. */
-export const CharacterStyleContext = React.createContext<{faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handSize?: number; handStock?: number; arms?: 'real';
+/** PROPORTIONS (opt-in, Ultra T07): one bundle that changes how GROWN-UP every figure reads: the head against the body
+ *  (`headScale`, `headStretch`), a longer `neck`, shoulder width (`build`, multiplies each person's own build), arm
+ *  thickness (`limb`), `hand` and `foot` size. `fit` (used by LampRig) rescales the whole figure so it stands as tall as the
+ *  storybook figure did, so scenes need no new layout. Presets + measurements: src/characters/Proportions.ts. */
+export type Proportion = {name?: string; headScale?: number; headStretch?: [number, number]; neck?: number; build?: number; limb?: number; hand?: number; foot?: number; fit?: number};
+export const CharacterStyleContext = React.createContext<{proportion?: Proportion; faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handSize?: number; handStock?: number; arms?: 'real';
   /** Ultra T10 (opt-in): how much of a true hand to draw. 'auto' picks by the hand's size on screen (rig scale x viewZoom):
    *  under 30 px 'far' (index + a three-finger mass + thumb, no inner detail), under 62 px 'mid' (no nails or creases), else 'full';
    *  thin lines never drop under about 1.5 px. `viewZoom` = the camera zoom of the shot when the scene scales the whole stage. */
@@ -52,7 +57,7 @@ export type Pose =
 /** Opt-in CLEAN facial hair (owner 2026-12-11): moustache above the lip, lips + chin window visible, mouth on top. */
 export const withCleanBeard = <L extends {face?: FaceShape}>(l: L): L => ({...l, face: {...(l.face ?? {}), clean: true}});
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {age?: number /* Ultra T11 opt-in: years - ageing lines come in gradually (forehead ~45, nose fold ~42, under-eye ~50, between the brows ~58) */; teeth?: {shade?: string; gaps?: number[]} /* Ultra T11 opt-in: this person's teeth - shade (default #F4EEE4; an old labourer #E3D5B4) and missing teeth as gaps at -1..1 across the mouth */; eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
+export type FaceShape = {jaw?: number /* Ultra T07 opt-in, 0..1: a soft shade under the cheekbones that narrows the round face to a jaw and chin (adult) */; age?: number /* Ultra T11 opt-in: years - ageing lines come in gradually (forehead ~45, nose fold ~42, under-eye ~50, between the brows ~58) */; teeth?: {shade?: string; gaps?: number[]} /* Ultra T11 opt-in: this person's teeth - shade (default #F4EEE4; an old labourer #E3D5B4) and missing teeth as gaps at -1..1 across the mouth */; eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup' | 'palmUp';
 
 export type Look = {
@@ -712,7 +717,7 @@ export const Person: React.FC<PersonProps> = ({
   hang = 0,
   hangStyle = 'thief',
   hangHeave = true,
-  build = 1,
+  build: buildProp = 1,
   neck,
   eyesClosed = 0,
   tilt = 0,
@@ -740,11 +745,13 @@ export const Person: React.FC<PersonProps> = ({
   const turn = yf ? Math.max(-1, Math.min(1, yf.deg / 40)) : turnProp;
   const turnMode: 'slide' | 'threeQuarter' = yf ? 'threeQuarter' : turnModeProp;
   const styleCtx = React.useContext(CharacterStyleContext);
+  const PP = styleCtx.proportion;
+  const build = buildProp * (PP?.build ?? 1);
   const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
-  const headScale = headScaleProp ?? styleCtx.headScale ?? HEAD_SCALE;
-  const hs0 = headStretchProp ?? styleCtx.headStretch ?? [1, 1];
+  const headScale = headScaleProp ?? PP?.headScale ?? styleCtx.headScale ?? HEAD_SCALE;
+  const hs0 = headStretchProp ?? PP?.headStretch ?? styleCtx.headStretch ?? [1, 1];
   const headStretch: [number, number] = look.face?.long ? [hs0[0] / Math.sqrt(look.face.long), hs0[1] * look.face.long] : [hs0[0], hs0[1]];
-  const neckLen = neck ?? (headScale < 1.2 ? 24 : 0);
+  const neckLen = neck ?? PP?.neck ?? (headScale < 1.2 ? 24 : 0);
   let lift = `translate(${headOffset?.[0] ?? 0} ${-neckLen + (headOffset?.[1] ?? 0)})`;
   const headT = `translate(0 -420) scale(${headScale}) translate(0 420)`;
   const headShape = `translate(0 ${HY}) scale(${headStretch[0]} ${headStretch[1]}) translate(0 ${-HY})`;
@@ -1094,7 +1101,8 @@ export const Person: React.FC<PersonProps> = ({
   const sleeveCol = look.sleeveColor ?? (look.bishop ? look.phelonion ?? C.parchment : look.robe);
 
   // --- pieces ---
-  const feet = () => {
+  const feet = () => { const f = feetRaw(), k = PP?.foot ?? 1; return f && k !== 1 ? <g transform={`scale(${k})`}>{f}</g> : f; };
+  const feetRaw = () => {
     if (hideBelow) return null;
     const fs = (k: number) => (feetOv ? (k === 0 ? feetOv.l : feetOv.r) : (k === 0 ? stride.footL : stride.footR));
     const lift = (k: number) => (feetOn ? fs(k).lift : 0);
@@ -2521,7 +2529,7 @@ export const Person: React.FC<PersonProps> = ({
     const kind = trueKind(o.kind ?? handKind(side));
     const held = (side < 0 ? hold?.l : hold?.r) !== undefined;
     const palm = !!(side < 0 ? palmOut?.l : palmOut?.r);
-    const L = 72 * (styleCtx.handSize ?? 1) * (o.size ?? 1);
+    const L = 72 * (styleCtx.handSize ?? 1) * (PP?.hand ?? 1) * (o.size ?? 1);
     let pose = poseAt(kind, t, seed + (side < 0 ? 0 : 7), held, palm, o, o.gripD !== undefined ? o.gripD / L : undefined, styleCtx.handStock ?? 1.3);
     const key = `${side < 0 ? 'l' : 'r'}`;
     // Ultra T10 `aim`: turn the wrist (deviation, inside its limits) until the fingers cross the shaft the scene drew
@@ -2603,7 +2611,7 @@ export const Person: React.FC<PersonProps> = ({
     const ux = fx / fl, uy = fy / fl;
     const ang = (Math.atan2(fy, fx) * 180) / Math.PI;
     const W: Pt = [hx - ux * 16, hy - uy * 16];
-    const [ws, we, ww] = sleeve === 'bare' ? [16, 13, 10] : sleeve === 'wide' ? [27, 26, 24] : [24, 20, 16];
+    const [ws, we, ww] = (sleeve === 'bare' ? [16, 13, 10] : sleeve === 'wide' ? [27, 26, 24] : [24, 20, 16]).map((v) => v * (PP?.limb ?? 1));
     const seg = (P: Pt, Q: Pt, w0: number, w1: number) => {
       const dx = Q[0] - P[0], dy = Q[1] - P[1], l = Math.hypot(dx, dy) || 1;
       const nx = -dy / l, ny = dx / l;
@@ -2697,7 +2705,7 @@ export const Person: React.FC<PersonProps> = ({
     if (look.hairStyle !== 'nazarene' || (back && !yf) || (yf && yf.a > 150)) return null;
     const v = look.hairVariant ?? 'icon';
     const sides = v === 'both' || v === 'even' ? [-1, 1] : v === 'icon' ? [1] : [];
-    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})${(() => { const st = clothStrand({id: `lock${sd}`, parent: 'head', root: [sd * 96, -470], len: 120, om: 11, damp: 5, drag: 0.4, cap: 8}); return st ? ` rotate(${(-st.swing).toFixed(2)} ${sd * 96} -470)` : ''; })()}`} clipPath={yf ? `url(#${uid}${sd === yf.s ? 'yfh' : 'ycc'})` : undefined}>{look.hairReal && v === 'even' ? <RealNazEvenLock hc={look.hair ?? '#3a2a1e'} sd={sd} ink={INK} /> : <NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} />}</g>);
+    return sides.map((sd) => <g key={`nl${sd}`} transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2})${PP ? ` translate(0 -420) scale(${(headScale / (styleCtx.headScale ?? HEAD_SCALE)).toFixed(4)}) translate(0 420)` : ''}${(() => { const st = clothStrand({id: `lock${sd}`, parent: 'head', root: [sd * 96, -470], len: 120, om: 11, damp: 5, drag: 0.4, cap: 8}); return st ? ` rotate(${(-st.swing).toFixed(2)} ${sd * 96} -470)` : ''; })()}`} clipPath={yf ? `url(#${uid}${sd === yf.s ? 'yfh' : 'ycc'})` : undefined}>{look.hairReal && v === 'even' ? <RealNazEvenLock hc={look.hair ?? '#3a2a1e'} sd={sd} ink={INK} /> : <NazLock hc={look.hair ?? '#3a2a1e'} sd={sd} len={v === 'even' ? 0.6 : 1} />}</g>);
   };
   const breathScale = 1 + breath * 0.008 * (life?.breathDepth ?? 1);
   // TRUE 3/4 head (opt-in turnMode 'threeQuarter')
@@ -2892,6 +2900,11 @@ export const Person: React.FC<PersonProps> = ({
             <circle cx={0} cy={HY} r={HR - 4} />
           </clipPath>
           <path d={`M 60 ${HY - 108} A ${HR} ${HR} 0 0 1 60 ${HY + 110} Q 112 ${HY} 60 ${HY - 108} Z`} fill={look.skinShade} clipPath={`url(#${uid}head)`} />
+          {(look.face?.jaw ?? 0) > 0 && !hb && !yOn && [-1, 1].map((sd) => (
+            // ADULT JAW (opt-in): the round face is shaded away below the cheekbones, leaving a jaw and a chin
+            <path key={`jw${sd}`} d={`M ${sd * 130} ${HY + 26} Q ${sd * 92} ${HY + 62} ${sd * 62} ${HY + 96} Q ${sd * 44} ${HY + 116} ${sd * 22} ${HY + 132} L ${sd * 132} ${HY + 132} Z`}
+              fill={look.skinShade} opacity={Math.min(1, look.face!.jaw!) * (sd > 0 ? 0.5 : 0.62)} clipPath={`url(#${uid}head)`} />
+          ))}
           <circle cx={0} cy={HY} r={HR} fill="none" stroke={INK} strokeWidth={OUT} />
           {!hb && tq && tqA > 0.05 && (yOn ? yawFaceEdge() : (
             // TRUE 3/4: the cheekbone and jaw on the turned side bulge past the round skull; near profile the nose breaks the silhouette
