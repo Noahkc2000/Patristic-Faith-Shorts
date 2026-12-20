@@ -39,8 +39,11 @@ export type StoryStageT = {ox: number; gy: number; k: number};
 /** a static body from a key (the second person of a pose) */
 const keyState = (k: Key): BodyState => ({...NEUTRAL, ...(k as Partial<BodyState>), hands: k.hands ? {l: k.hands.l ?? REST.l, r: k.hands.r ?? REST.r} : undefined, handShape: undefined, palmOut: undefined} as BodyState);
 
-export const StoryScene: React.FC<{pose: StoryPose; t: number; x: number; groundY: number; k: number; look: Look; holy?: boolean; partnerLook?: Look; childLook?: Look; hold?: number; seed?: number; flip?: boolean; ground?: boolean}> =
-({pose, t, x, groundY, k, look, holy, partnerLook, childLook, hold, seed = 7, flip, ground = true}) => {
+export const StoryScene: React.FC<{pose: StoryPose; t: number; x: number; groundY: number; k: number; look: Look; holy?: boolean; partnerLook?: Look; childLook?: Look; hold?: number; seed?: number; flip?: boolean; ground?: boolean;
+  /** opt-in (Ultra T34): the caller's own face plan, in POSE time (0 = the pose starts), instead of neutral -> the pose's face.
+   *  For a figure that was drawn by another rig up to this moment, so the face does not jump at the hand-over. */
+  acting?: [number, string, number?][]}> =
+({pose, t, x, groundY, k, look, holy, partnerLook, childLook, hold, seed = 7, flip, ground = true, acting}) => {
   const K = keysOf(pose, holy);
   const P0 = K?.pose ?? pose;
   const cues = useCues(pose, holy);
@@ -57,7 +60,7 @@ export const StoryScene: React.FC<{pose: StoryPose; t: number; x: number; ground
     <BodyActor look={look} plan={P0.plan ?? IDLE} t={t} seed={seed} x={x} y={groundY} scale={k} flip={flip} turn={turn} view={view} seat={false} holy={holy}
       poseAdd={P0.plan ? undefined : () => now.st} handShape={now.shape} palmOut={now.palmOut} armsBehind={now.behind}
       hold={heldL || heldR ? {l: now.u > 0.02 || (P0.ant && t > 0) ? heldL : heldL, r: heldR} : undefined}
-      life={{poseBlend: 'inertial'}} roundShoulders armSolve="natural" turnMode="threeQuarter" weight={false} darts={false} rim={false} acting={cues as never} />
+      life={{poseBlend: 'inertial'}} roundShoulders armSolve="natural" turnMode="threeQuarter" weight={false} darts={false} rim={false} acting={(acting ?? cues) as never} />
   );
   const pt = P0.partner;
   const partner = pt ? (() => {

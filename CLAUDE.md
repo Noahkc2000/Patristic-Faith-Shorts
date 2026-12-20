@@ -517,6 +517,19 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   AI score, paid promotion only when true) and `docs/channel/SOURCE_SHEET_STANDARD.md` (the pinned comment: one honest
 #   question, then Scripture, ancient writer, modern book, with the ledger's own confidence word). Sponsor one-pager:
 #   `docs/channel/SPONSOR_KIT.md` (numbers are blanks for the owner; never estimate them).
+#   THE PROOF, PART 1 (Ultra T34, 2026-12-20): the twelve seconds of Forgive where most viewers left (16 to 28 s, the king
+#   and the 10,000 talents) were rebuilt with the new tools as a proof clip; the published video is untouched. Reel:
+#   `out/ultra/t34/forgive_king_before_after.mp4`; code `src/forgive/v11/KingRebuild.tsx` (comp `ForgiveKingRebuild`), its
+#   numbers `npx tsx tools/qa_king_rebuild.ts`; one-page summary `docs/research/ULTRA_2026-12/34_PROOF.md`. A reel of any
+#   two clips: `python tools/side_by_side.py OLD.mp4 NEW.mp4 OUT.mp4 --left .. --right ..`. Rules it added: (1) a WALL can be
+#   the reveal (stand the person close in front of the big thing, then pull back); (2) something huge is filmed from LOW
+#   down (coins seen from above are a floor); (3) a walk TOWARD the lens is framed from the knees up (this rig carries a
+#   front walker's feet with the body; `qa_walk.ts` no longer counts feet outside the picture); (4) one person drawn by two
+#   rigs in one shot (LampRig, then `StoryScene`): give both the same face plan (`StoryScene acting`, in pose time) and head
+#   turn, end any glance before the hand-over, and put the hand-over on the first frame of a big movement; (5) when
+#   `qa_motion.py` fails on a 3D shot with a big close figure or a slamming key word, read the camera path the probe
+#   recorded (`cams` in the probe file) before changing anything. Part 2 (the next new video, Bury) waits for the owner:
+#   the ending decision and the recording.
 # ★ FRAME CRITIC (2026-12-09, both channels): `.claude/skills/frame-critic/` — full-size 12-point shot review + measured rig
 #   proportions (400 rig units = 1 m; size props to the HANDS, never the head) + `python3 tools/qa_frames.py final.mp4` on every
 #   draft. Nature kit v2 (opt-in): `src/engine/NatureKit.tsx` (CanopyTree, FlowerMeadow, LimestoneCliff, FarRange).
@@ -1347,6 +1360,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-20] HOW THE NARRATOR READS IT (Ultra T31): scripts went to the voice with no plan and one take was used. Each script now gets a performance sheet (tools/voice_sheet.py), several takes are scored line by line from what was heard (tools/take_picker.py), and hard names live in one list (voiceover/pronunciations.json). Learned: measure pace in letters a second inside the line; a word's timing often includes the quiet after it, so the first run called every sentence end a drop-out; measure pauses in the sound, not between timings; speech-to-text writes Saint as St.; the one rushed sentence the owner ever heard (Moral v4) was only 1.10 times its take's pace, so the quickest lines are always listed for listening and the ear decides. On six real Goliath takes the best take was clean on every line. Details: docs/research/ULTRA_2026-12/31_NARRATOR.md.
 * [2026-12-20] ONE CHECKLIST (Ultra T33): the newest tools were built but nothing made a chat use them: the skill router named none of them, and a dry run on the next planned video found four planning steps nobody had done (the shape log, the hook plan file, the colour script, the hero moment and spectacle). There is now one checklist that reads a video's own files (tools/checklist.py) and the router points at it. Learned: a tool nobody is sent to does not exist; a list that is only a page is not followed, so the list is a tool that prints what is missing; old lines in skills that contradict a newer rule get a marked pointer, not a silent edit. Details: docs/research/ULTRA_2026-12/33_SKILLS_RULES.md.
 * [2026-12-20] THE CHANNEL PLAN (Ultra T35): the calendar, the series order, the next four videos and the road to long videos are in one page (docs/research/ULTRA_2026-12/35_CHANNEL_PLAN.md). Learned: the monetisation numbers change on 1 Feb 2027 and must be read in Studio, not from memory; Shorts will not pay a small channel, so the first long video (Holy Week) is planned now; most of the engine is fixed to the tall frame and needs three or four sessions before a wide video; a sponsor page never contains a number the owner has not read off Studio himself.
+* [2026-12-20] THE PROOF, PART 1 (Ultra T34): Forgive's weakest twelve seconds were rebuilt beside the published ones (7 shots became 4; the servant's face instead of his back; one pull-back that shows the heap; he falls to his knees on "million"). Learned: a high wide shot made the mountain of silver a floor of coins (film huge things from low down); the named king was out of the picture for seven seconds until his shoulder was put in the corner; a front walker's planted feet drift, so frame such a walk from the knees up; handing a man from the walking rig to the kneeling rig jumped until both had the same face plan and head turn; the motion check called a slamming word and a big close figure "camera jumps" while the recorded camera path had none. Nobody has watched it: only an upload can say whether it holds viewers. Details: docs/research/ULTRA_2026-12/34_PROOF.md.
 * [YYYY-MM-DD] [the rule]
 
 

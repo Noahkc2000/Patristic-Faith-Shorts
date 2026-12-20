@@ -37,7 +37,9 @@ for (const f of frames) {
   }
 }
 
-let fail = 0, warn = 0, walkers = 0;
+const PW: number = D.width ?? 1080, PH: number = D.height ?? 1920;
+const offScreen = (k: [number, number]) => k[1] > PH + 4 || k[1] < -4 || k[0] < -4 || k[0] > PW + 4;
+let fail = 0, warn = 0, walkers = 0, unseen = 0;
 const lines: string[] = [];
 for (const tr of tracks.values()) {
   if (tr.pts.length < 4) continue;
@@ -47,6 +49,8 @@ for (const tr of tracks.values()) {
     const a = tr.pts[i - 1], b = tr.pts[i];
     if (b.f - a.f !== every) { prevPl = b.pl; prevPr = b.pr; continue; }
     for (const [ka, kb, pa, pb] of [[a.fl, b.fl, a.pl, b.pl], [a.fr, b.fr, a.pr, b.pr]] as const) {
+      // (Ultra T34) a foot that is outside the picture in both frames cannot be SEEN to slide: it is not counted
+      if (pa && pb && offScreen(ka) && offScreen(kb)) { unseen++; continue; }
       if (pa && pb) { plantedPairs++; const slide = Math.abs(kb[0] - ka[0]) / every; if (slide > worst) { worst = slide; worstF = b.f; } }
     }
     if (prevPl === false && b.pl) landings++;
@@ -70,5 +74,6 @@ for (const tr of tracks.values()) {
 console.log(`WALK AUDIT ${D.comp}: ${walkers} walker(s) with planted feet in ${frames.length} probed frames (every ${every})`);
 lines.forEach((l) => console.log(l));
 if (!walkers) console.log('  (nobody walks with reported feet in this range: nothing to check)');
+if (unseen) console.log(`  (${unseen} planted-foot step(s) were outside the picture and were not counted: a foot nobody can see cannot be seen to slide)`);
 console.log(fail ? `FAIL: ${fail} walker(s) skate` : warn ? `PASS with ${warn} warning(s)` : 'PASS');
 process.exit(fail || (strict && warn) ? 1 : 0);

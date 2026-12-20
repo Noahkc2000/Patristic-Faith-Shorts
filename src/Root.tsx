@@ -65,6 +65,7 @@ import {TrinityVideo, trinityDuration} from './trinity/TrinityVideo';
 import {MomentVideo, momentDuration} from './moment/MomentVideo';
 import {JosephVideo, josephDuration} from './joseph/JosephVideo';
 import {ForgiveVideo, forgiveDuration} from './forgive/ForgiveVideo';
+import {KingRebuild, KR_FRAMES} from './forgive/v11/KingRebuild';
 import {ForgiveThumb} from './forgive/ForgiveThumb';
 import {ForgiveThumb2} from './forgive/ForgiveThumb2';
 import {UnforgivableThumb} from './unforgivable/UnforgivableThumb';
@@ -267,6 +268,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="JosephVideo" component={JosephVideo} durationInFrames={josephDuration} fps={FPS} width={W} height={H} />
     <Composition id="JosephVideoV3" component={JosephVideo} durationInFrames={josephDuration} fps={FPS} width={W} height={H} defaultProps={{hookV3: true}} />
     <Composition id="ForgiveVideo" component={ForgiveVideo} durationInFrames={forgiveDuration} fps={FPS} width={W} height={H} />
+    {/* Ultra T34 (2026-12-20): the king's story of Forgive (15.9 to 27.9 s) rebuilt as a proof clip; the published video is untouched */}
+    <Composition id="ForgiveKingRebuild" component={KingRebuild} durationInFrames={KR_FRAMES} fps={FPS} width={W} height={H} defaultProps={{captions: true, sound: true}} />
     <Composition id="ForgiveThumb" component={ForgiveThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="UnforgivableVideo" component={UnforgivableVideo} durationInFrames={unforgivableDuration} fps={FPS} width={W} height={H} />
     <Composition id="ForgiveThumb2" component={ForgiveThumb2} durationInFrames={1} fps={FPS} width={W} height={H} />
