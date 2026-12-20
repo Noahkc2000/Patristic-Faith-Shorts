@@ -1,6 +1,6 @@
 # Upload pack — daniel80 ("Daniel was about eighty")
 
-File to upload: `out/daniel80/daniel80_v1.mp4` (1080×1920, 30 fps, 45.8 s, −14 LUFS).
+File to upload: `out/daniel80/daniel80_v8.mp4` (1080×1920, 30 fps, 45.8 s, −14 LUFS).
 
 ## Title
 How Old Was Daniel in the Lions' Den?
