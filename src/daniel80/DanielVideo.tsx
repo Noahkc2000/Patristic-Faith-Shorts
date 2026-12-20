@@ -1,0 +1,34 @@
+/* "Daniel in the lions' den was about eighty" (daniel80), 45.8 s. The shot list, the words on screen and the voice.
+   Captions: the hook headline until the first cut (2.47 s), then the word captions in the locked band. */
+import React from 'react';
+import {AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {HookHeadline} from '../engine/HookHeadline';
+import {LampCaptions} from '../engine/words/WordsKit';
+import {CUT, T, danielFrames, tlD} from './danielTimes';
+import {SHOT_NAMES, Storybook, TeenAtGate} from './DanielShots';
+
+export const danielDuration = danielFrames;
+type Shot = {from: number; C: React.FC<{t: number}> | null};
+const SHOTS: Shot[] = [
+  {from: CUT.s1, C: Storybook}, {from: CUT.s2, C: Storybook},
+  {from: CUT.s3, C: TeenAtGate}, {from: CUT.s4, C: null}, {from: CUT.s5, C: null}, {from: CUT.s6, C: null}, {from: CUT.s7, C: null}, {from: CUT.s8, C: null},
+  {from: CUT.s9, C: null}, {from: CUT.s10, C: null}, {from: CUT.s11, C: null}, {from: CUT.s12, C: null}, {from: CUT.s13, C: null}, {from: CUT.s14, C: null}, {from: CUT.s15, C: null},
+];
+/** seconds with no word caption: the hook headline is up, or a card / key word says the same words */
+export const QUIET: [number, number][] = [[0, CUT.s2]];
+
+export const DanielVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({captions = true, sound = true}) => {
+  const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps;
+  let i = 0;
+  for (let k = 0; k < SHOTS.length; k++) if (t >= SHOTS[k].from - 1e-6) i = k;
+  const C = SHOTS[i].C;
+  return (
+    <AbsoluteFill style={{background: '#14100C'}}>
+      {C ? <C t={t} /> : <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', color: '#6A5A44', fontSize: 54, fontFamily: 'sans-serif'}}>{i + 1} · {SHOT_NAMES[i]}</AbsoluteFill>}
+      {captions && t < CUT.s2 && <HookHeadline tl={tlD} lines={['THE WRONG', 'DANIEL?']} keyWords={['WRONG']} until={CUT.s2} top={168} size={112} />}
+      {captions && <LampCaptions tl={tlD} quiet={QUIET} />}
+      {sound && <Audio src={staticFile('daniel80/voice.mp3')} />}
+    </AbsoluteFill>
+  );
+};
+void T;
