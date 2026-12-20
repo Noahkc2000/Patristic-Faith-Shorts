@@ -127,7 +127,7 @@ const hillCol: CFn = (x, z, y, slope) => {
   c = mix(c, C('#C9BD9E'), sstep(0.35, 0.65, slope) * 0.8);                      // limestone showing on the steep parts
   return mix(c, C('#6E7444'), sstep(0.7, 0.85, fbm(x * 1.5, z * 1.5, 80, 2)) * 0.5);
 };
-const RockFace: React.FC<{roll: number[]; glow: number[]; v2?: boolean}> = ({roll, glow, v2}) => (
+const RockFace: React.FC<{roll: number[]; glow: number[]; v2?: boolean; stone?: 'disc' | 'plug'}> = ({roll, glow, v2, stone = 'disc'}) => (
   <group>
     {v2 && <Terrain id="gol-hill" x0={3.5} x1={25.5} z0={-17} z1={-3.6} res={0.25} h={hillH} col={hillCol} />}
     {v2 && [[7.6, -6.4, 0.9, 61, 'olive'], [11.5, -8.6, 1.0, 62, 'olive'], [15.2, -6.0, 0.85, 63, 'olive'], [19.6, -7.6, 1.05, 64, 'olive'],
@@ -194,11 +194,19 @@ const RockFace: React.FC<{roll: number[]; glow: number[]; v2?: boolean}> = ({rol
           {/* the guide wall: a low wall of rock in front of the slot where the stone rests when it is rolled aside */}
           {!v2 && <InkBox pos={[-1.42, fy + 0.34, TOMB_Z + 0.89]} size={[1.25, 0.68, 0.16]} color="#988C72" kind="painted" tex="rock" edge={3} />}
           {/* the rolling stone (rolls left along the track into the slot behind the guide wall) */}
-          <group position={[dx, fy + STONE_R - 0.02, v2 ? STONE_Z_V2 : TOMB_Z + 0.44]} rotation={[0, 0, r * 1.15 / STONE_R]}>
+          {stone === 'disc' && <group position={[dx, fy + STONE_R - 0.02, v2 ? STONE_Z_V2 : TOMB_Z + 0.44]} rotation={[0, 0, r * 1.15 / STONE_R]}>
             <RollingStone seed={i + 3} />
-          </group>
+          </group>}
+          {/* opt-in (Ultra T18): the usual closing stone of the period, a squared PLUG block (over 98 % of the tombs round
+              Jerusalem): in the doorway when shut; pulled out and leaned on the rock beside the door when open */}
+          {stone === 'plug' && (() => { const z0 = (v2 ? CLIFF.z - 0.16 : TOMB_Z + 0.2) + 0.25; return (
+            <group position={[1.12 * r, fy + 0.5 - 0.03 * r, z0 + 0.34 * r]} rotation={[-0.2 * r, 0.25 * r, 0.1 * r]}>
+              <InkBox pos={[0, 0, 0]} size={[0.98, 1.0, 0.3]} color="#BDB296" kind="painted" tex="stone" edge={3} />
+              <InkBox pos={[0, 0.02, -0.22]} size={[0.74, 0.86, 0.16]} color="#A99E82" kind="painted" tex="stone" edge={3} />
+            </group>
+          ); })()}
           {/* the wedge stone that keeps it shut (kicked aside once it rolls) */}
-          <Boulder pos={[0.74 + r * 0.5, fy + 0.06, (v2 ? STONE_Z_V2 + 0.22 : TOMB_Z + 0.66) + r * 0.2]} r={0.11} color="#8E846C" seed={520 + i} />
+          {stone === 'disc' && <Boulder pos={[0.74 + r * 0.5, fy + 0.06, (v2 ? STONE_Z_V2 + 0.22 : TOMB_Z + 0.66) + r * 0.2]} r={0.11} color="#8E846C" seed={520 + i} />}
         </group>
       );
     })}
@@ -295,7 +303,7 @@ const Valley: React.FC<{t: number}> = ({t}) => (
   </group>
 );
 
-export const GolgothaSet: React.FC<{t: number; roll?: number[]; glow?: number[]; crosses?: boolean; v2?: boolean}> = ({t, roll = [1, 0, 0, 0, 0], glow = [0, 0, 0, 0, 0], crosses = true, v2}) => (
+export const GolgothaSet: React.FC<{t: number; roll?: number[]; glow?: number[]; crosses?: boolean; v2?: boolean; /** opt-in (Ultra T18): 'plug' = a squared plug stone instead of the rolling disc */ stone?: 'disc' | 'plug'}> = ({t, roll = [1, 0, 0, 0, 0], glow = [0, 0, 0, 0, 0], crosses = true, v2, stone}) => (
   <group>
     <Terrain id="golgotha" x0={-24} x1={30} z0={-22} z1={14} res={0.25} h={golgothaH} col={golgothaCol} />
     {crosses && (
@@ -305,7 +313,7 @@ export const GolgothaSet: React.FC<{t: number; roll?: number[]; glow?: number[];
         <Cross x={CROSS.otherX} z={CROSS.z} feet={feetY('other')} />
       </group>
     )}
-    <RockFace roll={roll} glow={glow} v2={v2} />
+    <RockFace roll={roll} glow={glow} v2={v2} stone={stone} />
     {/* the garden in front of the tombs: olives, flowers, grass */}
     {(v2 ? [[6.2, -1.4, 0.75, 41], [21.6, -1.2, 0.9, 45], [23.8, -2.2, 0.8, 46], [7.6, 1.6, 0.6, 47]] : [[6.4, -2.1, 0.7, 41], [10.9, -2.6, 0.62, 42], [13.3, -2.5, 0.72, 43], [18.2, -2.4, 0.78, 44], [21.0, -1.6, 0.9, 45]]).map(([x, z, s, sd]) => (
       v2 ? <CanopyTree key={sd} pos={[x, golgothaH(x, z) - 0.05, z]} s={s * 1.05} seed={sd} kind="olive" t={t} rotY={sd} />

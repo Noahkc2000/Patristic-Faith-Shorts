@@ -172,10 +172,10 @@ export const Hills: React.FC<{pos: V3; w?: number; d?: number; amp?: number; col
 /** ONE warm directional key light with soft shadows + a subtle hemisphere fill + distance fog. `keyDir` = where the light
     comes FROM (a direction, normalised internally); keep it low enough that shadows cover ~20–25% of the frame. */
 export const LightRig3D: React.FC<{keyDir?: V3; keyColor?: string; keyI?: number; sky?: string; ground?: string; fillI?: number;
-  fog?: [string, number, number]; bg?: string | null; shadows?: boolean; extent?: number}> = ({
+  fog?: [string, number, number]; bg?: string | null; shadows?: boolean; extent?: number; /** opt-in, very large sets only: how far away the key light sits (default 25 m) and how deep its shadows reach (default 60 m) */ dist?: number; shadowFar?: number}> = ({
   keyDir = [-0.55, 0.6, 0.45], keyColor = '#FFD9A0', keyI = 2.8, sky = '#C8D4E6', ground = '#6A5A46', fillI = 1.6,
-  fog = ['#1a1715', 12, 35], bg = '#1a1715', shadows = true, extent = 14}) => {
-  const d = new THREE.Vector3(...keyDir).normalize().multiplyScalar(25);
+  fog = ['#1a1715', 12, 35], bg = '#1a1715', shadows = true, extent = 14, dist = 25, shadowFar = 60}) => {
+  const d = new THREE.Vector3(...keyDir).normalize().multiplyScalar(dist);
   return (
     <>
       {bg && <color attach="background" args={[bg]} />}
@@ -184,13 +184,13 @@ export const LightRig3D: React.FC<{keyDir?: V3; keyColor?: string; keyI?: number
       <directionalLight position={[d.x, d.y, d.z]} color={keyColor} intensity={keyI} castShadow={shadows}
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={4}
         shadow-camera-left={-extent} shadow-camera-right={extent} shadow-camera-top={extent} shadow-camera-bottom={-extent}
-        shadow-camera-near={1} shadow-camera-far={60} />
+        shadow-camera-near={1} shadow-camera-far={shadowFar} />
     </>
   );
 };
 
 /* ---------------- camera (pure function of time) ---------------- */
-export type Cam3 = {pos: V3; target: V3; fov: number};
+export type Cam3 = {pos: V3; target: V3; fov: number; /** opt-in: how far this camera sees, metres (default 200; only very large sets need more) */ far?: number};
 export type Cam3Key = Cam3 & {t: number};
 const easeInOutCubic = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
@@ -261,7 +261,7 @@ const camQuat = (c: Cam3) => {
 const NEAR = 0.1, FAR = 200;
 /** Builds a plain three.js camera identical to the rendered one (used to place the 2D characters). */
 export const makeCamera = (c: Cam3) => {
-  const cam = new THREE.PerspectiveCamera(c.fov, W3 / H3, NEAR, FAR);
+  const cam = new THREE.PerspectiveCamera(c.fov, W3 / H3, NEAR, c.far ?? FAR);
   cam.position.set(...c.pos);
   cam.quaternion.copy(camQuat(c));
   cam.updateMatrixWorld(true);
@@ -276,7 +276,7 @@ export const project = (cam: THREE.PerspectiveCamera, p: V3) => {
   return {x: (v.x * 0.5 + 0.5) * W3, y: (-v.y * 0.5 + 0.5) * H3, depth};
 };
 const SceneCamera: React.FC<{cam: Cam3}> = ({cam}) => (
-  <PerspectiveCamera makeDefault position={cam.pos} quaternion={camQuat(cam)} fov={cam.fov} near={NEAR} far={FAR} />
+  <PerspectiveCamera makeDefault position={cam.pos} quaternion={camQuat(cam)} fov={cam.fov} near={NEAR} far={cam.far ?? FAR} />
 );
 
 /* ---------------- 2D characters on Z-depth planes (rule 4) ---------------- */
