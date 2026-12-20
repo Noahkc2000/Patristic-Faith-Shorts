@@ -1,0 +1,970 @@
+{
+ "video": "bury",
+ "version": "v4",
+ "tail": 0.5,
+ "captions": {
+  "maxWords": 3,
+  "maxChars": 12,
+  "emphasis": [
+   "FIRST",
+   "LATER"
+  ]
+ },
+ "cast": {
+  "jesus": {
+   "name": "Jesus",
+   "holy": true,
+   "colour": "#9E2B22",
+   "aliases": [
+    "Jesus"
+   ]
+  },
+  "son": {
+   "name": "the son",
+   "colour": "#B49A6C",
+   "aliases": [
+    "son"
+   ]
+  },
+  "father": {
+   "name": "his father",
+   "colour": "#D8CDB4"
+  },
+  "fisher_a": {
+   "name": "fisherman",
+   "colour": "#8C7B62"
+  },
+  "fisher_b": {
+   "name": "fisherman",
+   "colour": "#7C6A52"
+  },
+  "bearer_a": {
+   "name": "bearer",
+   "colour": "#6F6558"
+  },
+  "bearer_b": {
+   "name": "bearer",
+   "colour": "#7A6E5E"
+  },
+  "mourner_a": {
+   "name": "mourner",
+   "colour": "#5E5A66"
+  },
+  "mourner_b": {
+   "name": "mourner",
+   "colour": "#6A6470"
+  },
+  "flute": {
+   "name": "flute player",
+   "colour": "#8A7350"
+  },
+  "listener_a": {
+   "name": "listener",
+   "colour": "#9A8A66"
+  },
+  "listener_b": {
+   "name": "listener",
+   "colour": "#7F8A66"
+  },
+  "listener_c": {
+   "name": "listener",
+   "colour": "#8A6F66"
+  },
+  "mary": {
+   "name": "Mary",
+   "holy": true,
+   "colour": "#7A1F2B"
+  },
+  "john": {
+   "name": "John",
+   "holy": true,
+   "colour": "#B88A3C"
+  },
+  "seller": {
+   "name": "seller",
+   "colour": "#8A8A8A"
+  },
+  "buyer": {
+   "name": "buyer",
+   "colour": "#777777"
+  },
+  "mender": {
+   "name": "net mender",
+   "colour": "#999999"
+  }
+ },
+ "places": {
+  "shore": {
+   "label": "Capernaum shore, morning",
+   "ground": "#6E665C",
+   "sky": "#BFD9E6",
+   "props": [
+    {
+     "id": "boat",
+     "at": [
+      -1.8,
+      -3.6
+     ],
+     "w": 7,
+     "h": 1.3,
+     "colour": "#7A5B3C"
+    }
+   ]
+  },
+  "village": {
+   "label": "a basalt village",
+   "ground": "#8A7C68",
+   "sky": "#D6E2E8",
+   "props": [
+    {
+     "id": "gate",
+     "at": [
+      -5,
+      -5
+     ],
+     "w": 4,
+     "h": 4.2,
+     "colour": "#3F3A36"
+    },
+    {
+     "id": "houses",
+     "at": [
+      4,
+      -7
+     ],
+     "w": 8,
+     "h": 3.2,
+     "colour": "#4A443F"
+    }
+   ]
+  },
+  "tomb": {
+   "label": "the tomb outside the village",
+   "ground": "#9A8B70",
+   "sky": "#CFE0EA",
+   "props": [
+    {
+     "id": "rock tomb",
+     "at": [
+      0,
+      -4
+     ],
+     "w": 7,
+     "h": 4.4,
+     "colour": "#A8997C"
+    }
+   ]
+  },
+  "doorway": {
+   "label": "the father's doorway",
+   "ground": "#8A7C68",
+   "sky": "#D9E3E6",
+   "props": [
+    {
+     "id": "house",
+     "at": [
+      0,
+      -1.6
+     ],
+     "w": 6,
+     "h": 3.3,
+     "colour": "#4A443F"
+    },
+    {
+     "id": "fig tree",
+     "at": [
+      3.6,
+      -0.8
+     ],
+     "w": 2.4,
+     "h": 3.8,
+     "colour": "#5E7A3C"
+    }
+   ]
+  },
+  "hill": {
+   "label": "the hillside above the lake",
+   "ground": "#8FA36B",
+   "sky": "#C6DCEB"
+  },
+  "golgotha": {
+   "label": "Golgotha, the sky dark at noon",
+   "ground": "#6E6254",
+   "sky": "#5E6270",
+   "props": [
+    {
+     "id": "cross",
+     "at": [
+      0,
+      -0.4
+     ],
+     "w": 2.4,
+     "h": 4.6,
+     "colour": "#4A3526"
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "pov shore",
+   "place": "shore",
+   "pov": "son",
+   "subject": "jesus",
+   "size": "MCU",
+   "move": "pushIn",
+   "actors": {
+    "jesus": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     0.6,
+     4.6,
+     180
+    ],
+    "fisher_a": [
+     0.9,
+     -3.0,
+     200
+    ],
+    "fisher_b": [
+     -1.6,
+     -3.0,
+     160
+    ]
+   },
+   "shows": "Through the son's eyes: our hand points home up the hill; Jesus by the boat turns to us; fishermen shove the hull",
+   "why": "the viewer stands in the son's place, so the hard answer lands on us",
+   "feel": "something is about to be asked",
+   "text": [
+    "A SON ASKS TO BURY HIS FATHER"
+   ],
+   "beats": [
+    {
+     "at": 1.0,
+     "what": "Jesus' eyes meet ours; the boat lurches free"
+    }
+   ],
+   "tags": [
+    "hook"
+   ],
+   "intensity": 6,
+   "device": "literal",
+   "eyeY": 0.22
+  },
+  {
+   "id": "ots the answer",
+   "from": "Jesus says",
+   "place": "shore",
+   "ots": "son",
+   "subject": "jesus",
+   "size": "MCU",
+   "move": "pushIn",
+   "actors": {
+    "jesus": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     0.6,
+     4.6,
+     180
+    ],
+    "fisher_a": [
+     0.9,
+     -3.0,
+     200
+    ],
+    "fisher_b": [
+     -1.6,
+     -3.0,
+     160
+    ]
+   },
+   "shows": "Over the son's shoulder: Jesus says it calmly and steadily; the son's shoulders drop",
+   "why": "closer on the same subject as He speaks",
+   "feel": "shock: did He really say that?",
+   "text": [
+    "MATTHEW 8:22"
+   ],
+   "tags": [
+    "proof",
+    "dialogue"
+   ],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "heartless",
+   "from": "Heartless",
+   "place": "shore",
+   "subject": "son",
+   "size": "CU",
+   "yaw": 215,
+   "move": "punchIn",
+   "actors": {
+    "jesus": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     0.6,
+     4.6,
+     180
+    ],
+    "fisher_a": [
+     0.9,
+     -3.0,
+     200
+    ],
+    "fisher_b": [
+     -1.6,
+     -3.0,
+     160
+    ]
+   },
+   "shows": "The son's face from the front and a little to the side: brows up, hurt, not angry",
+   "feel": "hurt",
+   "tags": [
+    "dialogue"
+   ],
+   "intensity": 7,
+   "device": "literal",
+   "why": "the caption already says the word, so no second text; a quick punch-in on the one-word question"
+  },
+  {
+   "id": "funeral",
+   "from": "Burying your father",
+   "place": "village",
+   "at": [
+    0,
+    1.3,
+    0
+   ],
+   "size": "WS",
+   "angle": "high",
+   "move": "craneUp",
+   "actors": {
+    "flute": [
+     -3.0,
+     1.6,
+     90
+    ],
+    "bearer_a": [
+     -1.2,
+     0.5,
+     90
+    ],
+    "bearer_b": [
+     0.3,
+     -0.3,
+     90
+    ],
+    "mourner_a": [
+     1.9,
+     -1.6,
+     90
+    ],
+    "mourner_b": [
+     2.9,
+     -0.6,
+     90
+    ]
+   },
+   "shows": "An example, not the man himself: a village funeral going out of the gate, sons carrying the wrapped body on an open bier, veiled mourners, a flute player",
+   "why": "the duty shown as a moving story, not a card",
+   "feel": "weight: this was sacred",
+   "text": [
+    "EXODUS 20:12 · HONOR YOUR FATHER"
+   ],
+   "intensity": 5,
+   "device": "example",
+   "yaw": 62
+  },
+  {
+   "id": "same day",
+   "from": "But Jews",
+   "place": "tomb",
+   "at": [
+    0,
+    1.8,
+    -3.6
+   ],
+   "size": "WS",
+   "move": "drift",
+   "shows": "Time made visible: the same tomb, the sun crossing the sky from morning to sunset in two seconds, the stone sliding shut at sunset",
+   "text": [
+    "ACTS 5:6-10 · BURIED THE SAME DAY"
+   ],
+   "intensity": 4,
+   "device": "time",
+   "beats": [
+    {
+     "at": "fast",
+     "what": "the sun races across the sky"
+    },
+    {
+     "at": "same day",
+     "what": "the stone slides shut at sunset"
+    }
+   ],
+   "feel": "quick: this was over in a day"
+  },
+  {
+   "id": "why here",
+   "from": "So why",
+   "kind": "split",
+   "shows": "Left: the empty family courtyard, the door shut, no mourners. Right: the son on the shore in a clean tunic that is not torn",
+   "feel": "something does not add up",
+   "text": [
+    "NO MOURNERS",
+    "NO TORN ROBE"
+   ],
+   "intensity": 6,
+   "device": "comparison",
+   "beats": [
+    {
+     "at": "not at a grave",
+     "what": "the right half lights: a clean tunic, no ash"
+    }
+   ]
+  },
+  {
+   "id": "listen",
+   "from": "Listen",
+   "place": "shore",
+   "size": "WS",
+   "yaw": 240,
+   "move": "pushIn",
+   "actors": {
+    "jesus": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     0.6,
+     4.6,
+     180
+    ],
+    "fisher_a": [
+     0.9,
+     -3.0,
+     200
+    ],
+    "fisher_b": [
+     -1.6,
+     -3.0,
+     160
+    ]
+   },
+   "shows": "The two of them in one frame, seen from the side: the son, hand on his chest, says his own words to Jesus; the camera moves in on the son",
+   "feel": "lean in: hear the exact words",
+   "text": [
+    "MATTHEW 8:21"
+   ],
+   "tags": [
+    "dialogue"
+   ],
+   "intensity": 6,
+   "device": "literal",
+   "to": {
+    "size": "MS",
+    "subject": "son",
+    "yaw": 228
+   },
+   "why": "the one shot that shows where both stand; then in on the speaker",
+   "beats": [
+    {
+     "at": "first",
+     "what": "the word FIRST lights in the caption"
+    }
+   ],
+   "at": [
+    0.3,
+    1.45,
+    2.3
+   ]
+  },
+  {
+   "id": "first card",
+   "from": "First#2",
+   "kind": "card",
+   "shows": "The one word FIRST stamped onto parchment, alone",
+   "feel": "the hidden detail",
+   "text": [
+    "FIRST"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "father alive",
+   "from": "His father may",
+   "place": "doorway",
+   "subject": "father",
+   "size": "MS",
+   "move": "drift",
+   "actors": {
+    "father": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     1.0,
+     0.2,
+     0
+    ]
+   },
+   "shows": "The father ALIVE: an old man on a stone bench at his doorway, mending a net",
+   "feel": "oh: he may not be dead at all",
+   "text": [
+    "ONE VIEW · DEBATED"
+   ],
+   "tags": [
+    "rehook"
+   ],
+   "intensity": 7,
+   "device": "example"
+  },
+  {
+   "id": "stay",
+   "from": "Bury my father",
+   "kind": "insert",
+   "shows": "Two pairs of hands on one net: the son's hands take up the other end of his living father's net. He means to stay until the old man dies",
+   "why": "a close picture between two shots of the doorway, so the three do not look alike",
+   "feel": "this is a delay with no end date",
+   "text": [
+    "ANOTHER VIEW: REBURY THE BONES A YEAR LATER"
+   ],
+   "beats": [
+    {
+     "at": "let me stay",
+     "what": "the son's hands take the other end of the net"
+    }
+   ],
+   "intensity": 6,
+   "device": "example"
+  },
+  {
+   "id": "years",
+   "from": "That could",
+   "place": "doorway",
+   "subject": "father",
+   "size": "WS",
+   "move": "pushIn",
+   "actors": {
+    "father": [
+     0,
+     0,
+     0
+    ],
+    "son": [
+     1.0,
+     0.2,
+     0
+    ]
+   },
+   "shows": "The same doorway as the seasons turn: the fig tree leafs and drops, the father's beard whitens, the son still sits there; the shore road far below stays empty",
+   "text": [
+    "YEAR 1 · 2 · 3"
+   ],
+   "beats": [
+    {
+     "at": "years",
+     "what": "the counter turns: YEAR 1, 2, 3"
+    }
+   ],
+   "intensity": 6,
+   "device": "time",
+   "yaw": -20
+  },
+  {
+   "id": "me first",
+   "from": "Me first",
+   "kind": "insert",
+   "shows": "The son's hand flat on his own chest; a number 1 stamps beside it",
+   "feel": "the order he chose",
+   "text": [
+    "① ME"
+   ],
+   "intensity": 7,
+   "device": "symbol"
+  },
+  {
+   "id": "then you",
+   "from": "Then You",
+   "kind": "insert",
+   "shows": "The same hand opens toward the road where Jesus went; a number 2 stamps beside it and wobbles",
+   "feel": "Jesus comes second",
+   "text": [
+    "② JESUS"
+   ],
+   "in": "action",
+   "inNote": {
+    "action": "the hand leaves the chest and opens outward"
+   },
+   "intensity": 8,
+   "device": "symbol"
+  },
+  {
+   "id": "sermon",
+   "from": "But Jesus already",
+   "place": "hill",
+   "subject": "jesus",
+   "size": "FS",
+   "angle": -4,
+   "move": "pushIn",
+   "actors": {
+    "jesus": [
+     0,
+     0,
+     0
+    ],
+    "listener_a": [
+     -0.66,
+     1.7,
+     180
+    ],
+    "listener_b": [
+     0.62,
+     1.85,
+     180
+    ]
+   },
+   "shows": "Flashback: the hillside sermon, seen from among the listeners, looking up at Jesus as He teaches",
+   "feel": "He has said this word before",
+   "text": [
+    "MATTHEW 6:33"
+   ],
+   "intensity": 6,
+   "device": "evidence",
+   "why": "from the crowd's place, looking up: a high angle would look down on Him"
+  },
+  {
+   "id": "page",
+   "from": "Seek first",
+   "kind": "insert",
+   "shows": "A page of Matthew with BOTH first words lit: 6:33 and 8:21",
+   "text": [
+    "SAME WORD: FIRST"
+   ],
+   "intensity": 7,
+   "device": "evidence",
+   "feel": "the same word, twice, from the same mouth"
+  },
+  {
+   "id": "cross",
+   "from": "He isn't",
+   "place": "golgotha",
+   "subject": "jesus",
+   "size": "FS",
+   "angle": "eye",
+   "move": "pushIn",
+   "actors": {
+    "jesus": [
+     0,
+     0,
+     0,
+     0.9
+    ],
+    "mary": [
+     -0.7,
+     1.4,
+     180
+    ],
+    "john": [
+     0.6,
+     1.7,
+     180
+    ]
+   },
+   "shows": "Evidence by example: Jesus on the cross, His eyes on His mother below, gives her into John's care; Mary and John stand close under Him, seen from behind",
+   "feel": "tender: He cares for a parent with His last strength",
+   "text": [
+    "JOHN 19:26-27"
+   ],
+   "intensity": 7,
+   "device": "evidence",
+   "why": "level with Mary and John, so the three fit the narrow frame and nobody covers His face (a low angle from this far would put the camera under the ground)"
+  },
+  {
+   "id": "later",
+   "from": "He's against",
+   "place": "shore",
+   "subject": "son",
+   "size": "FS",
+   "angle": "eye",
+   "yaw": 22,
+   "move": "drift",
+   "actors": {
+    "son": [
+     0.6,
+     1.2,
+     180
+    ],
+    "jesus": [
+     -0.7,
+     -9,
+     0,
+     0.4
+    ]
+   },
+   "shows": "Back at the shore, from behind the son: the boat with Jesus is already twenty metres out; the son's foot steps INTO the water",
+   "feel": "the answer: it is the delay He refuses",
+   "text": [
+    "LATER ✕"
+   ],
+   "tags": [
+    "answer"
+   ],
+   "intensity": 8,
+   "device": "literal",
+   "beats": [
+    {
+     "at": "later",
+     "what": "his foot steps into the water"
+    }
+   ],
+   "why": "from behind, so the leaving boat and the son's step are one picture"
+  },
+  {
+   "id": "the dead?",
+   "from": "And the dead",
+   "place": "village",
+   "at": [
+    0,
+    2.2,
+    -4
+   ],
+   "size": "EWS",
+   "angle": "eye",
+   "move": "craneUp",
+   "in": "whip",
+   "actors": {
+    "seller": [
+     -2.2,
+     0.8,
+     0
+    ],
+    "buyer": [
+     -1.2,
+     1.2,
+     180
+    ],
+    "mender": [
+     1.8,
+     -2.6,
+     0
+    ]
+   },
+   "shows": "Up from the shore to the town above it: busy, loud, full of colour",
+   "feel": "wait: who are the dead?",
+   "intensity": 6,
+   "device": "literal"
+  },
+  {
+   "id": "grey town",
+   "from": "Likely",
+   "place": "village",
+   "at": [
+    0,
+    1.4,
+    -1
+   ],
+   "size": "WS",
+   "angle": "high",
+   "move": "pushIn",
+   "actors": {
+    "seller": [
+     -2.2,
+     0.8,
+     0
+    ],
+    "buyer": [
+     -1.2,
+     1.2,
+     180
+    ],
+    "mender": [
+     1.8,
+     -2.6,
+     0
+    ]
+   },
+   "shows": "Colour as meaning: in the market the colour drains out of every busy person; far below, only the boat on the lake keeps its colour",
+   "feel": "a different kind of dead",
+   "text": [
+    "LUKE 15:24 · WAS DEAD… IS ALIVE",
+    "ONE READING"
+   ],
+   "intensity": 7,
+   "device": "metaphor",
+   "yaw": -25,
+   "beats": [
+    {
+     "at": "spiritually dead",
+     "what": "the colour drains from every person"
+    },
+    {
+     "at": "far from God",
+     "what": "only the boat on the lake keeps its colour"
+    }
+   ]
+  },
+  {
+   "id": "luke adds",
+   "from": "Luke adds",
+   "kind": "insert",
+   "shows": "A page of Luke: the first half of the verse is the line we know; the second half, the half we skip, lights up",
+   "feel": "there is more to this verse",
+   "text": [
+    "LUKE 9:60"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "sending",
+   "from": "But you",
+   "place": "shore",
+   "ots": "son",
+   "subject": "jesus",
+   "size": "MCU",
+   "move": "pushIn",
+   "actors": {
+    "son": [
+     0.6,
+     1.6,
+     180
+    ],
+    "jesus": [
+     -1.0,
+     -3.6,
+     0
+    ]
+   },
+   "shows": "Over the son's shoulder: Jesus, standing in the boat, turns and opens His palm toward the villages along the shore",
+   "feel": "not a rebuke: a sending",
+   "tags": [
+    "turn",
+    "dialogue"
+   ],
+   "intensity": 9,
+   "device": "literal",
+   "beats": [
+    {
+     "at": "proclaim",
+     "what": "His open palm turns toward the villages"
+    }
+   ]
+  },
+  {
+   "id": "others bury",
+   "from": "Others can",
+   "place": "village",
+   "subject": "son",
+   "size": "FS",
+   "yaw": 160,
+   "move": "drift",
+   "actors": {
+    "son": [
+     0,
+     0,
+     180
+    ],
+    "bearer_a": [
+     -3.1,
+     4.2,
+     90
+    ],
+    "bearer_b": [
+     -0.6,
+     5.1,
+     90
+    ],
+    "mourner_a": [
+     -0.45,
+     6.4,
+     90
+    ]
+   },
+   "shows": "The son has turned from the lake to the village; behind him the grey funeral with its bearers and mourners passes, carried by others",
+   "feel": "that work will be done; mine is another",
+   "beats": [
+    {
+     "at": "bury",
+     "what": "he turns from the lake toward the village"
+    }
+   ],
+   "intensity": 7,
+   "device": "example"
+  },
+  {
+   "id": "wake them",
+   "from": "Jesus sends",
+   "place": "village",
+   "pov": "son",
+   "subject": "father",
+   "size": "MCU",
+   "move": "pushIn",
+   "actors": {
+    "son": [
+     0,
+     4.5,
+     180
+    ],
+    "father": [
+     0.4,
+     -2.6,
+     0
+    ],
+    "seller": [
+     -0.35,
+     1.2,
+     90
+    ]
+   },
+   "shows": "Through our eyes again: we walk up into the grey village; where we pass, colour returns to a face; last, an old man in a doorway looks up and his colour floods back",
+   "feel": "this is my job now",
+   "text": [
+    "EPHESIANS 5:14"
+   ],
+   "tags": [
+    "payoff",
+    "hero"
+   ],
+   "intensity": 10,
+   "device": "metaphor",
+   "in": "wipe",
+   "inNote": {
+    "by": "the last grey mourner of the funeral crosses close to the lens"
+   },
+   "beats": [
+    {
+     "at": "sends",
+     "what": "a face we pass takes its colour back"
+    },
+    {
+     "at": "wake",
+     "what": "the old man in the doorway looks up: his colour floods back"
+    }
+   ],
+   "to": {
+    "size": "MCU"
+   }
+  }
+ ],
+ "pauses": [
+  {
+   "after": "their own dead",
+   "add": 0.3,
+   "why": "let the hard line land before 'Heartless?'"
+  }
+ ]
+}

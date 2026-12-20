@@ -1,0 +1,677 @@
+[
+ {
+  "word": "A",
+  "start": 0.35,
+  "end": 0.518
+ },
+ {
+  "word": "son",
+  "start": 0.558,
+  "end": 0.842
+ },
+ {
+  "word": "asks",
+  "start": 0.882,
+  "end": 1.224
+ },
+ {
+  "word": "to",
+  "start": 1.264,
+  "end": 1.49
+ },
+ {
+  "word": "bury",
+  "start": 1.53,
+  "end": 1.872
+ },
+ {
+  "word": "his",
+  "start": 1.912,
+  "end": 2.196
+ },
+ {
+  "word": "father.",
+  "start": 2.236,
+  "end": 2.694
+ },
+ {
+  "word": "Jesus",
+  "start": 3.114,
+  "end": 3.514
+ },
+ {
+  "word": "says,",
+  "start": 3.554,
+  "end": 3.896
+ },
+ {
+  "word": "\"Let",
+  "start": 4.116,
+  "end": 4.4
+ },
+ {
+  "word": "the",
+  "start": 4.44,
+  "end": 4.724
+ },
+ {
+  "word": "dead",
+  "start": 4.764,
+  "end": 5.106
+ },
+ {
+  "word": "bury",
+  "start": 5.146,
+  "end": 5.488
+ },
+ {
+  "word": "their",
+  "start": 5.528,
+  "end": 5.928
+ },
+ {
+  "word": "own",
+  "start": 5.968,
+  "end": 6.252
+ },
+ {
+  "word": "dead.\"",
+  "start": 6.292,
+  "end": 6.634
+ },
+ {
+  "word": "Heartless?",
+  "start": 7.054,
+  "end": 7.686
+ },
+ {
+  "word": "Burying",
+  "start": 8.106,
+  "end": 8.622
+ },
+ {
+  "word": "your",
+  "start": 8.662,
+  "end": 9.004
+ },
+ {
+  "word": "father",
+  "start": 9.044,
+  "end": 9.502
+ },
+ {
+  "word": "was",
+  "start": 9.542,
+  "end": 9.826
+ },
+ {
+  "word": "a",
+  "start": 9.866,
+  "end": 10.034
+ },
+ {
+  "word": "son's",
+  "start": 10.074,
+  "end": 10.416
+ },
+ {
+  "word": "sacred",
+  "start": 10.456,
+  "end": 10.914
+ },
+ {
+  "word": "duty.",
+  "start": 10.954,
+  "end": 11.296
+ },
+ {
+  "word": "But",
+  "start": 11.716,
+  "end": 12.0
+ },
+ {
+  "word": "Jews",
+  "start": 12.04,
+  "end": 12.382
+ },
+ {
+  "word": "buried",
+  "start": 12.422,
+  "end": 12.88
+ },
+ {
+  "word": "their",
+  "start": 12.92,
+  "end": 13.32
+ },
+ {
+  "word": "dead",
+  "start": 13.36,
+  "end": 13.702
+ },
+ {
+  "word": "fast...",
+  "start": 13.742,
+  "end": 14.084
+ },
+ {
+  "word": "usually",
+  "start": 14.504,
+  "end": 15.02
+ },
+ {
+  "word": "the",
+  "start": 15.06,
+  "end": 15.344
+ },
+ {
+  "word": "same",
+  "start": 15.384,
+  "end": 15.726
+ },
+ {
+  "word": "day.",
+  "start": 15.766,
+  "end": 16.05
+ },
+ {
+  "word": "So",
+  "start": 16.47,
+  "end": 16.696
+ },
+ {
+  "word": "why",
+  "start": 16.736,
+  "end": 17.02
+ },
+ {
+  "word": "is",
+  "start": 17.06,
+  "end": 17.286
+ },
+ {
+  "word": "he",
+  "start": 17.326,
+  "end": 17.552
+ },
+ {
+  "word": "here",
+  "start": 17.592,
+  "end": 17.934
+ },
+ {
+  "word": "with",
+  "start": 17.974,
+  "end": 18.316
+ },
+ {
+  "word": "Jesus,",
+  "start": 18.356,
+  "end": 18.756
+ },
+ {
+  "word": "not",
+  "start": 18.976,
+  "end": 19.26
+ },
+ {
+  "word": "at",
+  "start": 19.3,
+  "end": 19.526
+ },
+ {
+  "word": "a",
+  "start": 19.566,
+  "end": 19.734
+ },
+ {
+  "word": "grave?",
+  "start": 19.774,
+  "end": 20.174
+ },
+ {
+  "word": "Listen:",
+  "start": 20.594,
+  "end": 21.052
+ },
+ {
+  "word": "\"Lord,",
+  "start": 21.472,
+  "end": 21.814
+ },
+ {
+  "word": "let",
+  "start": 22.034,
+  "end": 22.318
+ },
+ {
+  "word": "me",
+  "start": 22.358,
+  "end": 22.584
+ },
+ {
+  "word": "first",
+  "start": 22.624,
+  "end": 23.024
+ },
+ {
+  "word": "go",
+  "start": 23.064,
+  "end": 23.29
+ },
+ {
+  "word": "and",
+  "start": 23.33,
+  "end": 23.614
+ },
+ {
+  "word": "bury",
+  "start": 23.654,
+  "end": 23.996
+ },
+ {
+  "word": "my",
+  "start": 24.036,
+  "end": 24.262
+ },
+ {
+  "word": "father.\"",
+  "start": 24.302,
+  "end": 24.76
+ },
+ {
+  "word": "First.",
+  "start": 25.18,
+  "end": 25.58
+ },
+ {
+  "word": "His",
+  "start": 26.0,
+  "end": 26.284
+ },
+ {
+  "word": "father",
+  "start": 26.324,
+  "end": 26.782
+ },
+ {
+  "word": "may",
+  "start": 26.822,
+  "end": 27.106
+ },
+ {
+  "word": "still",
+  "start": 27.146,
+  "end": 27.546
+ },
+ {
+  "word": "be",
+  "start": 27.586,
+  "end": 27.812
+ },
+ {
+  "word": "alive.",
+  "start": 27.852,
+  "end": 28.252
+ },
+ {
+  "word": "\"Bury",
+  "start": 28.672,
+  "end": 29.014
+ },
+ {
+  "word": "my",
+  "start": 29.054,
+  "end": 29.28
+ },
+ {
+  "word": "father\"",
+  "start": 29.32,
+  "end": 29.778
+ },
+ {
+  "word": "can",
+  "start": 30.198,
+  "end": 30.482
+ },
+ {
+  "word": "mean:",
+  "start": 30.522,
+  "end": 30.864
+ },
+ {
+  "word": "let",
+  "start": 31.284,
+  "end": 31.568
+ },
+ {
+  "word": "me",
+  "start": 31.608,
+  "end": 31.834
+ },
+ {
+  "word": "stay",
+  "start": 31.874,
+  "end": 32.216
+ },
+ {
+  "word": "until",
+  "start": 32.256,
+  "end": 32.656
+ },
+ {
+  "word": "he",
+  "start": 32.696,
+  "end": 32.922
+ },
+ {
+  "word": "dies.",
+  "start": 32.962,
+  "end": 33.304
+ },
+ {
+  "word": "That",
+  "start": 33.724,
+  "end": 34.066
+ },
+ {
+  "word": "could",
+  "start": 34.106,
+  "end": 34.506
+ },
+ {
+  "word": "take",
+  "start": 34.546,
+  "end": 34.888
+ },
+ {
+  "word": "years.",
+  "start": 34.928,
+  "end": 35.328
+ },
+ {
+  "word": "Me",
+  "start": 35.748,
+  "end": 35.974
+ },
+ {
+  "word": "first.",
+  "start": 36.014,
+  "end": 36.414
+ },
+ {
+  "word": "Then",
+  "start": 36.834,
+  "end": 37.176
+ },
+ {
+  "word": "You.",
+  "start": 37.216,
+  "end": 37.5
+ },
+ {
+  "word": "But",
+  "start": 37.92,
+  "end": 38.204
+ },
+ {
+  "word": "Jesus",
+  "start": 38.244,
+  "end": 38.644
+ },
+ {
+  "word": "already",
+  "start": 38.684,
+  "end": 39.2
+ },
+ {
+  "word": "said:",
+  "start": 39.24,
+  "end": 39.582
+ },
+ {
+  "word": "\"Seek",
+  "start": 40.002,
+  "end": 40.344
+ },
+ {
+  "word": "first",
+  "start": 40.384,
+  "end": 40.784
+ },
+ {
+  "word": "the",
+  "start": 40.824,
+  "end": 41.108
+ },
+ {
+  "word": "kingdom",
+  "start": 41.148,
+  "end": 41.664
+ },
+ {
+  "word": "of",
+  "start": 41.704,
+  "end": 41.93
+ },
+ {
+  "word": "God.\"",
+  "start": 41.97,
+  "end": 42.254
+ },
+ {
+  "word": "He",
+  "start": 42.674,
+  "end": 42.9
+ },
+ {
+  "word": "isn't",
+  "start": 42.94,
+  "end": 43.282
+ },
+ {
+  "word": "against",
+  "start": 43.322,
+  "end": 43.838
+ },
+ {
+  "word": "fathers.",
+  "start": 43.878,
+  "end": 44.394
+ },
+ {
+  "word": "He's",
+  "start": 44.814,
+  "end": 45.098
+ },
+ {
+  "word": "against",
+  "start": 45.138,
+  "end": 45.654
+ },
+ {
+  "word": "\"later.\"",
+  "start": 45.694,
+  "end": 46.094
+ },
+ {
+  "word": "And",
+  "start": 46.514,
+  "end": 46.798
+ },
+ {
+  "word": "\"the",
+  "start": 46.838,
+  "end": 47.122
+ },
+ {
+  "word": "dead\"?",
+  "start": 47.162,
+  "end": 47.504
+ },
+ {
+  "word": "Likely",
+  "start": 47.924,
+  "end": 48.382
+ },
+ {
+  "word": "the",
+  "start": 48.422,
+  "end": 48.706
+ },
+ {
+  "word": "spiritually",
+  "start": 48.746,
+  "end": 49.494
+ },
+ {
+  "word": "dead:",
+  "start": 49.534,
+  "end": 49.876
+ },
+ {
+  "word": "people",
+  "start": 50.296,
+  "end": 50.754
+ },
+ {
+  "word": "far",
+  "start": 50.794,
+  "end": 51.078
+ },
+ {
+  "word": "from",
+  "start": 51.118,
+  "end": 51.46
+ },
+ {
+  "word": "God.",
+  "start": 51.5,
+  "end": 51.784
+ },
+ {
+  "word": "Luke",
+  "start": 52.204,
+  "end": 52.546
+ },
+ {
+  "word": "adds",
+  "start": 52.586,
+  "end": 52.928
+ },
+ {
+  "word": "what",
+  "start": 52.968,
+  "end": 53.31
+ },
+ {
+  "word": "we",
+  "start": 53.35,
+  "end": 53.576
+ },
+ {
+  "word": "skip:",
+  "start": 53.616,
+  "end": 53.958
+ },
+ {
+  "word": "\"But",
+  "start": 54.378,
+  "end": 54.662
+ },
+ {
+  "word": "you,",
+  "start": 54.702,
+  "end": 54.986
+ },
+ {
+  "word": "go",
+  "start": 55.206,
+  "end": 55.432
+ },
+ {
+  "word": "and",
+  "start": 55.472,
+  "end": 55.756
+ },
+ {
+  "word": "proclaim",
+  "start": 55.796,
+  "end": 56.37
+ },
+ {
+  "word": "the",
+  "start": 56.41,
+  "end": 56.694
+ },
+ {
+  "word": "kingdom",
+  "start": 56.734,
+  "end": 57.25
+ },
+ {
+  "word": "of",
+  "start": 57.29,
+  "end": 57.516
+ },
+ {
+  "word": "God.\"",
+  "start": 57.556,
+  "end": 57.84
+ },
+ {
+  "word": "Others",
+  "start": 58.26,
+  "end": 58.718
+ },
+ {
+  "word": "can",
+  "start": 58.758,
+  "end": 59.042
+ },
+ {
+  "word": "bury",
+  "start": 59.082,
+  "end": 59.424
+ },
+ {
+  "word": "the",
+  "start": 59.464,
+  "end": 59.748
+ },
+ {
+  "word": "dead.",
+  "start": 59.788,
+  "end": 60.13
+ },
+ {
+  "word": "Jesus",
+  "start": 60.55,
+  "end": 60.95
+ },
+ {
+  "word": "sends",
+  "start": 60.99,
+  "end": 61.39
+ },
+ {
+  "word": "you",
+  "start": 61.43,
+  "end": 61.714
+ },
+ {
+  "word": "to",
+  "start": 61.754,
+  "end": 61.98
+ },
+ {
+  "word": "wake",
+  "start": 62.02,
+  "end": 62.362
+ },
+ {
+  "word": "them.",
+  "start": 62.402,
+  "end": 62.744
+ }
+]
