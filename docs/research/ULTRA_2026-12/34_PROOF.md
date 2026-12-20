@@ -64,7 +64,8 @@ Counted: 7 shots became 4. The hall is entered by one cut instead of three. The 
 - **Nobody has watched it.** Whether these seconds now hold more viewers can only be learned from a real upload. It is a
   proof of craft, not of retention.
 - **The sound is not rebuilt.** Both sides of the reel carry the narrator only (the music file is not on this PC).
-- **Not used, because they wait for your yes:** the one light plan, cloth, turned bodies, the new proportions.
+- **Not used:** the one light plan (you approved it on 2026-12-20, after this clip was made; the clip does not have it),
+  and cloth, turned bodies and the new proportions, which still wait for your yes.
 - **Lost on purpose:** the old count-up number (43,510,000 rising to 60,000,000). The new clip says "60 MILLION DAYS'
   WAGES" once. The king's face is first seen 8.5 s into the clip (before that, his crown from behind).
 - **Still weak:** the king's brows read a little stern while he forgives (the look is the published one). The heap is the

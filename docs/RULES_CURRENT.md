@@ -63,7 +63,12 @@ The one list from idea to upload is `docs/BUILD_CHECKLIST.md` (`python tools/che
 | Samples | waived (12-05) | Still waived for videos. **A LOOK change needs a sample sheet and the owner's yes before it is used** |
 | The numbers | a note in a log | **`docs/<video>/stats.json` + `retention_sheet.md`** (T29); one change a video; a rule after three videos agree |
 
-**Built but OFF until the owner says yes or picks** (do not use in a video): the light plan on figures (T21) · cloth
+**Light on figures (owner's YES, 2026-12-20: "Yes, use it"):** every NEW video makes ONE light plan per shot and wraps each
+figure in `<Lit plan at>` (T21, `src/engine/light`). This wins over every older line that gives a figure its own `light`,
+`rim` or `formLight` by hand (`paintedCharLight`, the fixed warm rim). Finished videos are not changed. Pro Look's own
+shading is still OFF.
+
+**Built but OFF until the owner says yes or picks** (do not use in a video): cloth
 simulation (T12) · turned views `yaw` (T05) · bodies that bend (T06) · proportions `grown` / `adult` and the adult face
 (T07) · women's long hair, lashes, child bodies (T08) · face age lines and teeth (T11) · the longer step (T13) ·
 stepped bodies "on twos" (T14).

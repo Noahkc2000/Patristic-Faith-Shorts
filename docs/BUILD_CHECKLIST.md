@@ -45,6 +45,7 @@ A step marked *(if needed)* applies only when the video has that thing. LOOK = o
 |---|---|---|---|---|---|
 | D1 | People through the ONE switch | channel-vision FIRST, body-language, face-acting, animation-physics | `src/engine/Lampstand.tsx: LampstandStyle + LampRig + lampLook` | `src/{v}/**/*.tsx` | code_check warns when a new video folder skips the switch |
 | D2 | Cast, places, objects, land and light from the kits *(if needed)* | object-truth, scene-detail, living-world, painted-light | `castPerson / heroSet / KitProp / LandscapeShot / lightPlan / planCrowd` | `src/{v}/**/*.ts*` | start from the shelf, never from an empty file |
+| D2L | ONE light plan per shot, every figure inside <Lit> | painted-light, pro-look | `lightPlan / lightPlan3 / lampPlans3 -> <Lit plan at> (src/engine/light); npx tsx tools/qa_light.ts` | `src/{v}/**/*.tsx` | approved by the owner 2026-12-20; never also pass light / rim / formLight by hand |
 | D3 | Walks, hands, touch, physics, animals from the planners *(if needed)* | animation-physics (04, 09), tool-handling, motion-lab | `planRoute / TwoHands plans / TouchScene / bakeAt / planQuad` | `src/{v}/**/*.ts*` | nothing slides, nothing is placed by eye |
 | D4 | Camera from the one standard *(if needed)* | shot-design | `src/engine/camera/CameraStd.ts` | `src/{v}/**/*.ts*` | every move says why |
 | D5 | Words on screen from the kit | creative-visuals | `src/engine/words/WordsKit.tsx (VerseCard, KeyWord, LampCaptions)` | `src/{v}/**/*.tsx` | sizes are never chosen by eye |

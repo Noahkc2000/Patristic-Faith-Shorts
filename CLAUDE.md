@@ -279,8 +279,9 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   QA comps `NatureTest` (modes sky, land, plants, water, weather) and `LandscapeStills` (eight worked examples to copy).
 #   Limits (one fixed camera, no travel through the land; smooth ground; plain houses; heavy pictures; the 3D pieces were not
 #   built): docs/research/ULTRA_2026-12/20b_NATURE_BUILD.md section 8.
-#   ONE LIGHT FOR THE SET AND EVERY FIGURE + A COLOUR SCRIPT (Ultra T21, 2026-12-19, opt-in, a LOOK change waiting for the owner's
-#   yes): until now every person carried the same private light (same brightness, same warm edge on the upper left) whatever
+#   ONE LIGHT FOR THE SET AND EVERY FIGURE + A COLOUR SCRIPT (Ultra T21, 2026-12-19; the light plan was APPROVED by the owner 2026-12-20 ("Yes, use it"):
+#   every NEW Christian video uses it, `tools/checklist.py` step D2L and code_check look for it, finished videos are not
+#   changed; Pro Look's own shading still waits): until now every person carried the same private light (same brightness, same warm edge on the upper left) whatever
 #   the place. A NEW scene makes ONE light plan per shot and wraps each person in it: `const plan = lightPlan({view, when |
 #   from: {az, height, kind} | near: {kind: 'lamp', at: [right, up, away]}})` -> `const p = litPlace(plan, at)` ->
 #   `<Lit plan at><LampRig x={p.x} y={p.y} scale={p.scale} /></Lit>` (src/engine/light: LightPlan.ts, LightKit.tsx). The plan
@@ -496,7 +497,7 @@ Whenever I ask you to create, write, plan, edit, or render ANY video, Short, sce
 #   (28 checks). Limits (the one rushed line the owner ever heard measured only 1.10 x, so the ear still decides; no script
 #   recorded WITH a sheet yet; tone cannot be measured): docs/research/ULTRA_2026-12/31_NARRATOR.md section 7.
 #   ONE CHECKLIST FROM IDEA TO UPLOAD (Ultra T33, 2026-12-20, tools): a video is walked through ONE list, `docs/BUILD_CHECKLIST.md`
-#   (39 steps in 7 stages: idea and script, plan the picture, voice, build, check and finish, package, after the upload; each
+#   (40 steps in 7 stages: idea and script, plan the picture, voice, build, check and finish, package, after the upload; each
 #   step names the skill to load, the tool to run and the file it leaves). `python tools/checklist.py <video> --comp <Comp>`
 #   looks for those files and prints DONE / MISSING / LOOK (only a person can judge) and the NEXT step; run it at the start of
 #   every working session on a video, and `--upto plan --strict` before any scene code. To change a step, change the list
@@ -1361,6 +1362,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-20] ONE CHECKLIST (Ultra T33): the newest tools were built but nothing made a chat use them: the skill router named none of them, and a dry run on the next planned video found four planning steps nobody had done (the shape log, the hook plan file, the colour script, the hero moment and spectacle). There is now one checklist that reads a video's own files (tools/checklist.py) and the router points at it. Learned: a tool nobody is sent to does not exist; a list that is only a page is not followed, so the list is a tool that prints what is missing; old lines in skills that contradict a newer rule get a marked pointer, not a silent edit. Details: docs/research/ULTRA_2026-12/33_SKILLS_RULES.md.
 * [2026-12-20] THE CHANNEL PLAN (Ultra T35): the calendar, the series order, the next four videos and the road to long videos are in one page (docs/research/ULTRA_2026-12/35_CHANNEL_PLAN.md). Learned: the monetisation numbers change on 1 Feb 2027 and must be read in Studio, not from memory; Shorts will not pay a small channel, so the first long video (Holy Week) is planned now; most of the engine is fixed to the tall frame and needs three or four sessions before a wide video; a sponsor page never contains a number the owner has not read off Studio himself.
 * [2026-12-20] THE PROOF, PART 1 (Ultra T34): Forgive's weakest twelve seconds were rebuilt beside the published ones (7 shots became 4; the servant's face instead of his back; one pull-back that shows the heap; he falls to his knees on "million"). Learned: a high wide shot made the mountain of silver a floor of coins (film huge things from low down); the named king was out of the picture for seven seconds until his shoulder was put in the corner; a front walker's planted feet drift, so frame such a walk from the knees up; handing a man from the walking rig to the kneeling rig jumped until both had the same face plan and head turn; the motion check called a slamming word and a big close figure "camera jumps" while the recorded camera path had none. Nobody has watched it: only an upload can say whether it holds viewers. Details: docs/research/ULTRA_2026-12/34_PROOF.md.
+* [2026-12-20] THE LIGHT PLAN IS ON (owner: "Yes, use it"): every new Christian video makes one light plan per shot and wraps each figure in `<Lit plan at>` (src/engine/light); never also give a figure `light` / `rim` / `formLight` by hand. The checklist (step D2L) and the code check look for it. Finished videos are not changed. Still OFF until a yes or a pick: Pro Look shading, cloth, turned bodies, bodies that bend, proportions and the adult face, women's hair / lashes / child bodies, age lines and teeth, the longer step, bodies on twos.
 * [YYYY-MM-DD] [the rule]
 
 

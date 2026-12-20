@@ -247,11 +247,16 @@ export const LAMPSTAND_APPROVED: {what: string; where: string; since: string}[] 
   {what: 'natural arm solver: elbows at the sides for NAMED poses too, free hand hangs relaxed, hand stops at the face edge', where: 'LampRig armSolve=', since: '2026-12-18'},
   {what: 'hand detail by size: a held prop never cuts the wrist, small hands get thicker lines and fewer details (a fix under the defined-hands rule)', where: 'style handDetail', since: '2026-12-19'},
 ];
+/** APPROVED, but used PER SHOT, not inside the switch: it needs the shot's own camera and light, which a single figure
+ *  does not know. Every NEW video wraps each figure in it. (Kept apart from LAMPSTAND_APPROVED, which lists rig switches.) */
+export const LAMPSTAND_PER_SHOT: {what: string; where: string; since: string}[] = [
+  {what: 'one light plan for the set and every figure: light side, shadow side, rim, floor shadow and brightness from the shot\'s one light. Do NOT also pass light / rim / formLight by hand. Pro Look shading stays a separate, waiting switch',
+    where: 'const plan = lightPlan({...}) | lightPlan3 / lampPlans3 -> <Lit plan at><LampRig ... /></Lit> (src/engine/light)', since: '2026-12-20'},
+];
 /** built, but NOT in the switch until the owner has seen a sample sheet and said yes */
 export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   {what: 'real step length (maxStep 172 or 186 instead of 150) + robe opening over the stride (life.feet, life.robeStride). Planned walks built 2026-12-19 (src/engine/motion/Locomotion.ts), sheet LocomotionTest page 9 = the pick', task: 'T13'},
   {what: 'pro look shading on characters (ProLook)', task: 'T21'},
-  {what: 'one light plan for the set and every figure: light side, shadow side, rim, floor shadow and brightness from the shot\'s one light (<Lit plan at> round a LampRig, src/engine/light). Built 2026-12-19, sheets LightTest and LightShots (before and after)', task: 'T21'},
   {what: 'true turnaround: one angle turns head and body from front to profile to back (yaw= on LampRig / Person). Built 2026-12-18, sheet TurnaroundTest; walking in profile and held props in turned views still to build', task: 'T05'},
   {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},
   {what: 'age lines by age (look.face.age) and teeth per person (look.face.teeth). Built 2026-12-19, sheet FaceConversationTest page 3', task: 'T11'},

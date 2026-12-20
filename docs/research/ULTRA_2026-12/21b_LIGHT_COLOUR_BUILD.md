@@ -3,7 +3,8 @@
 Research: `21_LIGHT_COLOUR_RESEARCH.md` (68 sources). Code: `src/engine/light/`. Checks: `tools/qa_light.ts`,
 `tools/qa_hue.py` (version 2). Sheets: comps `LightTest` (pages 0 to 4) and `LightShots` (three places, before and after).
 
-**Status: BUILT, opt-in. It changes how figures are shaded, so it is a LOOK change and waits for the owner's yes.**
+**Status: the light plan was APPROVED by the owner on 2026-12-20 ("Yes, use it"). Every NEW video uses it; the checklist
+(step D2L) and the code check look for it. Pro Look's own shading is a separate switch and still waits.**
 Nothing happens to a video unless a figure is wrapped in `<Lit>`. Finished videos are untouched (golden check).
 
 ## 1. The problem in one paragraph

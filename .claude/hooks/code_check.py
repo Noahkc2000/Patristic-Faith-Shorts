@@ -74,6 +74,11 @@ def check(text, path):
                 issues.append(('WARN', 'this new video draws <Person>/<CharacterRig> without src/engine/Lampstand.tsx — use '
                                '<LampstandStyle> + <LampRig> + lampLook() so every approved rig upgrade is on (round shoulders, real hair, '
                                'clean beards, true hands, real arms, 3/4 heads, inertial blending)'))
+            # ONE LIGHT PLAN (Ultra T21, approved by the owner 2026-12-20): figures in a new video read the shot's one light
+            if '<LampRig' in full and not re.search(r'<Lit\b|lightPlan3?\(|lampPlans3\(|pickPlan\(', full):
+                issues.append(('WARN', 'this new video draws <LampRig> people with no light plan — make ONE plan per shot '
+                               '(lightPlan / lightPlan3 / lampPlans3, src/engine/light) and wrap each figure: <Lit plan={plan} at={...}>; '
+                               'do not also pass light / rim / formLight by hand (approved by the owner 2026-12-20)'))
             if re.search(r'roundShoulders:\s*true[^}]*\}\s*as\s+Look', full):
                 issues.append(('WARN', 'roundShoulders set on a LOOK is ignored by the rig (it is a Person prop) — use <LampRig> or pass roundShoulders as a prop'))
     seen, out = set(), []

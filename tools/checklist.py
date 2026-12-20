@@ -66,6 +66,8 @@ STEPS = [
      'code_check warns when a new video folder skips the switch'),
     ('build', 'D2', 'Cast, places, objects, land and light from the kits', 'object-truth, scene-detail, living-world, painted-light', 'castPerson / heroSet / KitProp / LandscapeShot / lightPlan / planCrowd',
      ['grep:src/{v}/**/*.ts*::castPerson|heroSet|KitProp|LandscapeShot|lightPlan|planCrowd'], False, 'start from the shelf, never from an empty file'),
+    ('build', 'D2L', 'ONE light plan per shot, every figure inside <Lit>', 'painted-light, pro-look', 'lightPlan / lightPlan3 / lampPlans3 -> <Lit plan at> (src/engine/light); npx tsx tools/qa_light.ts',
+     ['grep:src/{v}/**/*.tsx::<Lit\\b|lightPlan3?\\(|lampPlans3\\('], True, 'approved by the owner 2026-12-20; never also pass light / rim / formLight by hand'),
     ('build', 'D3', 'Walks, hands, touch, physics, animals from the planners', 'animation-physics (04, 09), tool-handling, motion-lab', 'planRoute / TwoHands plans / TouchScene / bakeAt / planQuad',
      ['grep:src/{v}/**/*.ts*::planRoute|rigProps\\(|TouchScene|bakeAt|planQuad'], False, 'nothing slides, nothing is placed by eye'),
     ('build', 'D4', 'Camera from the one standard', 'shot-design', 'src/engine/camera/CameraStd.ts', ['grep:src/{v}/**/*.ts*::CameraStd|frameExact|camSpring|springMove'], False, 'every move says why'),
