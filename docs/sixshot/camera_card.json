@@ -1,0 +1,19 @@
+{
+ "card": {
+  "video": "Six-shot camera test (Galilee shore, evening)",
+  "grammar": "journey",
+  "idea": "The camera walks into the place before it looks at a face: wide and travelling while the work is over, then close and still at the moment he understands what he sees, then away and up when the beat is done.",
+  "cast": {"simon": "hero", "andrew": "witness", "sail": "object", "basket": "object", "shore": "place"},
+  "reverent": ["simon"],
+  "screenSide": {"simon": "L", "andrew": "R"},
+  "sections": [
+   {"from": 0, "to": 3.4, "label": "the work is done", "intensity": 3},
+   {"from": 3.4, "to": 10.6, "label": "the place", "intensity": 2},
+   {"from": 10.6, "to": 13.8, "label": "the partner comes in", "intensity": 3},
+   {"from": 13.8, "to": 16.8, "label": "he understands", "intensity": 7},
+   {"from": 16.8, "to": 19.6, "label": "the sail", "intensity": 8},
+   {"from": 19.6, "to": 23.2, "label": "the beat is over", "intensity": 3}
+  ],
+  "notes": ["A test of six different moves, each with a reason; no speech."]
+ }
+}

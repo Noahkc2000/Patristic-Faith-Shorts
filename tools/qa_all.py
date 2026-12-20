@@ -92,6 +92,12 @@ if a.comp and mode in ('full', 'final') and not stick:
     checks.append(('walk audit', ['npx', '--yes', 'tsx', 'tools/qa_walk.ts', f'out/qa/{a.comp}_probe.json'], None))
     # the finger counter (Ultra T10): opens the rendered picture of every true hand - covered fingers, mittens, hands off their object
     checks.append(('finger counter', ['node', 'tools/qa_fingers.mjs', a.comp, '--scale', '1', '--every', '45', a.comp], {'GL': os.environ.get('GL', 'angle')}))
+    # CAMERA PLAN (Ultra T23): the probe run also recorded the 3D camera on every frame. Build the shot table from it (or use the
+    # one the video keeps by hand in docs/<video>/shots*.json) and run continuity, the camera language card and eye trace.
+    checks.append(('camera plan', ['python3', 'tools/qa_camera_plan.py', v, '--comp', a.comp, '--name', name], None))
+elif mode in ('full', 'final') and not stick and __import__('glob').glob(f'docs/{name}/shots*.json'):
+    # no --comp given, but the video keeps a shot table by hand: the camera checks still run on it
+    checks.append(('camera plan', ['python3', 'tools/qa_camera_plan.py', v, '--name', name], None))
 if mode == 'final' and has_audio:
     pfx = a.audio_prefix or name
     if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_fx_list.json'):

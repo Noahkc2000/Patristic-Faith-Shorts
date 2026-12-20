@@ -28,6 +28,7 @@ const t0 = Date.now();
 const serveUrl = await bundle({entryPoint: path.resolve(entry), publicDir: path.resolve('public')});
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rigprobe-'));
 const frames = {};   // frame -> {`${rid}:${part}`: report}
+const cams = {};     // frame -> [{cam, chars}] (Ultra T23: every 3D set reports its camera; a frame may hold more than one set)
 let viewport = null, lines = 0;
 try {
   const composition = await selectComposition({serveUrl, id: comp, inputProps, chromiumOptions, envVariables});
@@ -37,11 +38,13 @@ try {
     composition, serveUrl, inputProps, envVariables, chromiumOptions,
     frameRange: [from, to], everyNthFrame: every, scale, imageFormat: 'jpeg', jpegQuality: 20, outputDir: tmp,
     concurrency: Number(val('--conc', '3')),
+    muted: true,   // the probe reads the rig and the camera, never the sound: a video whose sound files are not on this PC can still be probed
     timeoutInMilliseconds: 240000,
     onStart: () => undefined,
     onFrameUpdate: (n) => { if (n - done >= 50) { done = n; process.stdout.write(`  ${n} frames probed\r`); } },
     onBrowserLog: (log) => {
       const s = log.text ?? '';
+      if (s.startsWith('CAMPROBE ')) { try { const r = JSON.parse(s.slice(9)); const k = JSON.stringify(r.cam); const a = (cams[r.f] ??= []); const i = a.findIndex((x) => x.key === k || x.chars.map((c) => c.id).join() === r.chars.map((c) => c.id).join()); const rec = {key: k, cam: r.cam, chars: r.chars}; if (i >= 0) a[i] = rec; else a.push(rec); } catch { /* a cut-off log line */ } return; }
       if (!s.startsWith('RIGPROBE ')) return;
       try {
         const r = JSON.parse(s.slice(9));
@@ -55,12 +58,14 @@ try {
   });
   // the renderer numbers frames 0..N; in probe output keep the composition's own frame numbers
   const data = {comp, fps: composition.fps, width: composition.width, height: composition.height, every, from, to, viewport,
-    frames: Object.fromEntries(Object.entries(frames).map(([f, v]) => [f, Object.values(v)]))};
+    frames: Object.fromEntries(Object.entries(frames).map(([f, v]) => [f, Object.values(v)])),
+    cams: Object.fromEntries(Object.entries(cams).map(([f, a]) => [f, a.map(({cam, chars}) => ({cam, chars}))]))};
   fs.mkdirSync(path.dirname(out), {recursive: true});
   fs.writeFileSync(out, JSON.stringify(data));
   const nf = Object.keys(frames).length;
   console.log(`\nprobed ${comp}: ${nf} frames with people, ${lines} reports, ${((Date.now() - t0) / 60000).toFixed(1)} min -> ${out}`);
-  if (!nf) console.log('NO REPORTS: either the composition draws no <Person>, or the probe setting did not reach the page.');
+  console.log(`cameras: ${Object.keys(cams).length} frames with a 3D set`);
+  if (!nf && !Object.keys(cams).length) console.log('NO REPORTS: either the composition draws no <Person>, or the probe setting did not reach the page.');
 } finally {
   fs.rmSync(serveUrl, {recursive: true, force: true});
   fs.rmSync(tmp, {recursive: true, force: true});

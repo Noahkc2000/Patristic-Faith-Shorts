@@ -97,8 +97,8 @@ export const presetFor = (def: HeroSetDef, hour: PaintedPresetName, a?: SetAngle
 
 /** One shot in a hero set. `characters` get the set's own light through `light` in their render (see paintedCharLight). */
 export const HeroSetShot: React.FC<{def: HeroSetDef; angle: string | number; hour?: PaintedPresetName; t: number; /** when this shot began, seconds */ t0?: number;
-  characters?: Char3[] | ((cam: Cam3, a: SetAngle) => Char3[]); /** use your own camera instead of the saved one (still inside this set) */ camera?: Cam3; children?: React.ReactNode}> =
-  ({def, angle, hour, t, t0 = 0, characters = [], camera, children}) => {
+  characters?: Char3[] | ((cam: Cam3, a: SetAngle) => Char3[]); /** use your own camera instead of the saved one (still inside this set) */ camera?: Cam3; /** Ultra T23 (opt-in): blur the set by this many px (lens focus on a near person) */ setBlur?: number; children?: React.ReactNode}> =
+  ({def, angle, hour, t, t0 = 0, characters = [], camera, setBlur, children}) => {
     const a = angleOf(def, angle), h = hourFor(def, a, hour);
     const cam = camera ?? angleCam(a, t - t0), P = presetFor(def, h, a), PL = paintedRig(P);
     const o: V3 = a.origin ? [a.origin[0], 0, a.origin[2]] : [0, 0, 0], sh = (p: V3): V3 => [p[0] - o[0], p[1], p[2] - o[2]];
@@ -112,7 +112,7 @@ export const HeroSetShot: React.FC<{def: HeroSetDef; angle: string | number; hou
         <Stylized3DEnvironment t={t} camera={camW} transparent light={a.extent ? {...PL.light, extent: a.extent, dist: Math.max(25, a.extent * 2.4), shadowFar: Math.max(60, a.extent * 4.8 + 40)} : PL.light}
           set={<PaintedWorld preset={P} t={t}><group position={[-o[0], 0, -o[2]]}><def.Set t={t} hour={h} angle={a.id} /></group></PaintedWorld>}
           foreground={def.Front && a.fg ? <PaintedWorld preset={P} t={t}><group position={[-o[0], 0, -o[2]]}><def.Front t={t} hour={h} angle={a.id} /></group></PaintedWorld> : undefined}
-          characters={people} />
+          characters={people} setBlur={setBlur} />
         {children}
       </div>
     );

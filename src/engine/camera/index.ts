@@ -17,3 +17,7 @@ export {BlockingDiagram} from './BlockingDiagram';
    Rigs (jib/crane reveal, foreground wipe, rack focus + stage DOF, the scale kit). Doc docs/research/MASTERY_2026-12/06_CINEMATOGRAPHY.md */
 export * from './CameraLanguage';
 export * from './Rigs';
+/* Ultra T23 camera round two (2026-12-20): CameraStd (one spring, one shake, exact framing, lens blur, depth planes, fast-move blur,
+   long takes, reveals, move reasons) + CameraStdKit (dofChars, Plane, MoveBlur, StdShot). Doc docs/research/ULTRA_2026-12/23b_CAMERA_R2_BUILD.md */
+export * from './CameraStd';
+export {dofChars, Plane, MoveBlur, StdShot} from './CameraStdKit';

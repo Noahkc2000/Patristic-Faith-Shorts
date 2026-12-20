@@ -22,6 +22,8 @@
    RENDERING: WebGL needs a GL backend in headless Chrome — `npx remotion render <Comp> out.mp4 --gl=angle` on a machine with a
    GPU (owner PC); in the cloud container (no GPU) use `--gl=swangle` (software, slower). */
 import React, {useMemo} from 'react';
+import {probeOn} from './qa/RigProbe';
+import {CamProbe} from './qa/CamProbe';
 import * as THREE from 'three';
 import {ThreeCanvas} from '@remotion/three';
 import {Edges, PerspectiveCamera} from '@react-three/drei';
@@ -351,8 +353,10 @@ export type Stylized3DProps = {
   light?: React.ComponentProps<typeof LightRig3D>;
   /** optional (default off): a see-through back canvas, so an SVG/HTML sky drawn BEHIND the component shows through */
   transparent?: boolean;
+  /** Ultra T23 (opt-in, default 0): blur the 3D SET by this many px (the lens is focused on a near person; see camera/CameraStd lensDof). People are not touched. */
+  setBlur?: number;
 };
-export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, foreground, characters = [], light = {}, transparent = false}) => {
+export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, foreground, characters = [], light = {}, transparent = false, setBlur = 0}) => {
   const cam = makeCamera(camera);
   const keyDir = light.keyDir ?? [-0.55, 0.6, 0.45];
   // farthest first, so nearer characters overlap farther ones
@@ -369,7 +373,8 @@ export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, f
   const canvasStyle: React.CSSProperties = {position: 'absolute', inset: 0};
   return (
     <div style={{position: 'absolute', inset: 0, width: W3, height: H3}}>
-      <ThreeCanvas width={W3} height={H3} shadows style={canvasStyle} gl={transparent ? {antialias: true, alpha: true} : {antialias: true}}>
+      {probeOn() && <CamProbe camera={camera} chars={characters} />}
+      <ThreeCanvas width={W3} height={H3} shadows style={setBlur >= 0.5 ? {...canvasStyle, filter: `blur(${setBlur.toFixed(2)}px)`} : canvasStyle} gl={transparent ? {antialias: true, alpha: true} : {antialias: true}}>
         <SceneCamera cam={camera} />
         <LightRig3D {...light} {...(transparent ? {bg: null} : {})} />
         {set}
