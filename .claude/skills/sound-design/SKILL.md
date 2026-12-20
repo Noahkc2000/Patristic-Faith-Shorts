@@ -69,6 +69,27 @@ const plan = planSound({
 <SoundScene plan={plan} silences={[Math.round(T.pivot * 30)]} />
 ```
 
+## Automatic foley (Ultra T30, 2026-12-20): no action sound is typed in as a time
+
+A sound welded to its picture event reads as ONE event (Chion: synchresis). So the time comes from the picture's own data:
+
+| The picture is drawn from | The sound comes from (`src/engine/sound/Foley.ts`) |
+|---|---|
+| a planned walk (`planRoute`) | `stepsFromRoute(route)` → `people[].steps` (+ `surfaceOnRoute` for stairs) |
+| a planned animal walk (`planQuad`) | `hoofsFromQuad(quadRoute)` → `animals[].steps` |
+| a planned touch (`giveJar`, `openDoor`, `pullRope`…) | `actionsFromTouch(touch, {t0, thing})` |
+| a baked physics scene | `actionsFromBake(bake, {t0})` |
+| a pour, a door, a moving body | `actionsFromPour`, `actionsFromDoor`, `clothFromMotion` |
+
+Merge them with `foleyActions(sources, {hookEnd, perMin: 12, dur})`, pass `.actions` into the scene, read `.report`.
+It refuses deep thuds, keeps the hook sentence clear, never repeats a sound inside 0.12 s and caps four a second.
+A sound is never early (people notice early sound about three times sooner than late sound).
+
+Before delivery: write the stems (`sound_premix.py ... --stems <folder of world.wav>/stems`), mix, then
+`qa_all.py --final` runs the phone check by itself. A phone check with silent stems FAILS (it used to pass at "101 dB").
+A re-mix of an old video is judged blind and at equal loudness: `python tools/ab_sound.py OLD NEW --out out/ab/<video>`.
+Self-test `npx tsx tools/qa_foley.ts`. Guide and limits: docs/research/ULTRA_2026-12/30_SOUND_R2.md.
+
 ## References
 - `references/DOCTRINE_CHRISTIAN.md` — why each rule, sacred scenes (Gethsemane, Golgotha, the tomb, Pentecost), what never to do.
 - `references/LAYERING_AND_PERSPECTIVE.md` — the layers, Murch 2½, distance maths, spaces, J/L cuts, foley sync.

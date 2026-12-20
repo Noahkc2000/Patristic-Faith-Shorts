@@ -105,6 +105,11 @@ if mode == 'final' and has_audio:
     pfx = a.audio_prefix or name
     if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_fx_list.json'):
         checks.append(('audio', ['python3', 'tools/qa_audio.py', v, pfx], None))
+    # PHONE MIX (Ultra T30): most Shorts are heard on a phone's own speaker. When the mix stems exist, the final is run through
+    # a phone model: the voice over the world, every word readable, mono safe. No stems = the row is not run (older mixes).
+    if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_stem_fx.wav'):
+        wj = f'src/data/{name}_words.json'
+        checks.append(('phone mix', ['python3', 'tools/qa_phone_mix.py', v, pfx] + (['--words', wj] if os.path.exists(wj) else []), None))
     checks.append(('loudness', None, None))
 
 os.makedirs('out/qa', exist_ok=True)

@@ -14,6 +14,10 @@ import argparse, json, os, subprocess, sys
 import numpy as np, soundfile as sf, pyloudnorm as pyln
 
 SR = 48000
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -66,6 +70,7 @@ def main():
     def stem(name):
         p = os.path.join(stems_dir, name + '.wav')
         if not os.path.exists(p):
+            print(f'WARNING: no stem {p} (run sound_premix.py with --stems {stems_dir}); the phone and audio checks will have nothing to check')
             return np.zeros((n, 2))
         x, _ = sf.read(p, dtype='float64', always_2d=True)
         return pad(x)

@@ -329,5 +329,28 @@
   "bed.countryside": -6,
   "bed.stream": -6,
   "bed.night.insects": -5
- }
+ },
+ "water.pour": [
+  "FC:L/liquid pouring 3.wav",
+  "FC:L/liquid pouring 5.wav",
+  "FC:L/liquid pouring 6.wav",
+  "FC:L/liquid pouring 7.wav"
+ ],
+ "pottery.break": [
+  "FC:C/ceramic statue breaking 1.wav",
+  "FC:C/ceramic statue breaking 2.wav",
+  "FC:C/ceramic statue breaking 4.wav",
+  "FC:C/ceramic statue breaking 5.wav"
+ ],
+ "door.wood": [
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/creak1.ogg",
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/creak2.ogg",
+  "LIB:CC0_lavender/100-CC0-wood-metal-SFX/door_open_01.ogg"
+ ],
+ "metal.coin": [
+  "LIB:CC0_lavender/80-CC0-RPG-SFX/item_coins_01.ogg",
+  "LIB:CC0_lavender/80-CC0-RPG-SFX/item_coins_02.ogg",
+  "LIB:CC0_lavender/80-CC0-RPG-SFX/item_coins_03.ogg",
+  "LIB:CC0_lavender/kenney_rpgaudio/Audio/handleCoins2.ogg"
+ ]
 }

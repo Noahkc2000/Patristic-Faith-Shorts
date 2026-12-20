@@ -23,6 +23,10 @@ import numpy as np
 from scipy import signal
 
 SR = 44100
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
 
 
 def dec(path, mono=True):
@@ -57,6 +61,7 @@ def main():
     ap.add_argument('final'); ap.add_argument('prefix')
     ap.add_argument('--words'); ap.add_argument('--png')
     ap.add_argument('--offset', type=float, default=0, help='seconds to add to word times (if the voice starts later)')
+    ap.add_argument('--allow-silent-world', action='store_true', help='a voice-only video: do not fail on an empty world stem')
     a = ap.parse_args()
     out = 'out'
     vo = dec(f'{out}/{a.prefix}_stem_vo.wav')
@@ -65,6 +70,13 @@ def main():
     if os.path.exists(room):
         r = dec(room); n = min(len(world), len(r)); world = world[:n] + r[:n]
     n = min(len(vo), len(world)); vo, world = vo[:n], world[:n]
+    # Ultra T30: a world stem with nothing in it is not a mix that survives a phone, it is a missing file. The first run of
+    # this check on the foley example "passed" at 101 dB because the stems had never been written.
+    if len(world) == 0 or 20 * np.log10(np.sqrt(np.mean(world ** 2)) + 1e-12) < -80:
+        if '--allow-silent-world' not in sys.argv:
+            print('PHONE MIX: FAIL  the world stems (out/%s_stem_fx.wav + _stem_room.wav) are silent or missing: nothing was checked.' % a.prefix)
+            print('   Write them first: sound_premix.py ... --stems <folder of world.wav>/stems, then sound_mix_master.py. A voice-only video: --allow-silent-world')
+            sys.exit(1)
     pv, pw = phone(vo), phone(world)
     ok, warn = True, False
     # 1

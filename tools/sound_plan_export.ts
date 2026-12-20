@@ -6,6 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import {livingWorldPlan} from '../src/engine/sound/livingWorldSound';
+import {foleyDemoPlan, FOLEY_FRAMES} from '../src/engine/sound/foleySound';
 import {cueDbAt, describeSound, type SoundPlan} from '../src/engine/sound/planSound';
 import {SPACES} from '../src/engine/sound/WorldSounds';
 
@@ -14,6 +15,9 @@ const avail = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/sfx_lib/world/a
 const words = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/goliath_words.json'), 'utf8'));
 const PLANS: Record<string, () => {plan: SoundPlan; silences: number[]; frames: number}> = {
   livingWorld: () => ({plan: livingWorldPlan(words, avail), silences: [Math.round(16.21 * 30)], frames: 720}),
+  // Ultra T30: the same 20 s heard two ways (old = rhythm steps, no actions; foley = every sound from the picture's data)
+  foleyDemo: () => ({plan: foleyDemoPlan('foley', words, avail).plan, silences: [], frames: FOLEY_FRAMES}),
+  foleyOld: () => ({plan: foleyDemoPlan('old', words, avail).plan, silences: [], frames: FOLEY_FRAMES}),
 };
 const [name = 'livingWorld', out = 'out/mastery/sound/plan.json'] = process.argv.slice(2);
 const {plan, silences, frames} = PLANS[name]();

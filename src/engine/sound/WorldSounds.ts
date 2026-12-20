@@ -97,6 +97,11 @@ export const SLOTS: Record<string, Slot> = {
   'metal.armour': {kind: 'spot', variants: 4, rel: -16, refM: 3, what: 'mail / armour jingle (Roman soldier moving)'},
   'stone.scrape': {kind: 'spot', variants: 3, rel: -14, refM: 3, what: 'stone on stone scrape (millstone, tomb stone)'},
   'paper.scroll': {kind: 'spot', variants: 3, rel: -16, refM: 1.5, what: 'scroll / parchment handled'},
+  /* Ultra T30 (automatic foley): three actions the engines can now report by themselves */
+  'water.pour': {kind: 'spot', variants: 4, rel: -16, refM: 2, what: 'water poured from a jar into a basin / cup'},
+  'pottery.break': {kind: 'spot', variants: 4, rel: -13, refM: 3, what: 'a clay jar breaking on a stone floor'},
+  'metal.coin': {kind: 'spot', variants: 4, rel: -17, refM: 2, what: 'coins on wood or stone (a few, not a bag)'},
+  'door.wood': {kind: 'spot', variants: 3, rel: -16, refM: 3, what: 'a wooden door swinging on its pivots (creak)'},
   'human.gasp': {kind: 'spot', variants: 3, rel: -16, refM: 2, vocal: true, what: 'a crowd / person gasp (reaction)'},
 };
 
