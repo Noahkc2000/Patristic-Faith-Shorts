@@ -1,0 +1,20 @@
+{
+ "card": {
+  "video": "Daniel in the lions' den was about eighty",
+  "grammar": "observer",
+  "idea": "The camera keeps the man's face from us. It stands behind him, beside his hands, at the bottom of the pit looking up, and only in the last shot comes round to his face. Still and close for prayer; one run at dawn; never a fast move on Daniel.",
+  "cast": {"daniel": "hero", "teen": "hero", "king": "witness", "rival_a": "antagonist", "rival_b": "antagonist", "guard_a": "extra", "guard_b": "extra", "lion_a": "object", "lion_b": "object", "lion_c": "object"},
+  "reverent": ["daniel", "teen"],
+  "screenSide": {"daniel": "L", "king": "R"},
+  "sections": [
+   {"from": 0, "to": 6.0, "label": "the picture everyone knows", "intensity": 6},
+   {"from": 6.0, "to": 11.43, "label": "count the years: 605 to 539", "intensity": 7},
+   {"from": 11.43, "to": 18.33, "label": "the trap", "intensity": 7},
+   {"from": 18.33, "to": 25.03, "label": "he prays anyway", "intensity": 8},
+   {"from": 25.03, "to": 33.43, "label": "the pit is sealed; the king runs back", "intensity": 9},
+   {"from": 33.43, "to": 41.83, "label": "alive; the sum", "intensity": 8},
+   {"from": 41.83, "to": 45.8, "label": "the face", "intensity": 10}
+  ],
+  "notes": ["The answer is the last line by design (docs/WHAT_HOLDS_OUR_VIEWERS.md: seconds that run on after the answer lose viewers)."]
+ }
+}

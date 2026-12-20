@@ -1,0 +1,854 @@
+{
+ "video": "daniel80",
+ "version": "v3",
+ "tail": 0.42,
+ "captions": {
+  "maxWords": 3,
+  "maxChars": 12,
+  "emphasis": [
+   "eighty."
+  ],
+  "keep": [
+   "young man;",
+   "teenage prisoner.",
+   "Babylon fell.",
+   "thirty days.",
+   "open window,",
+   "own law,",
+   "sixty-six years",
+   "about eighty."
+  ]
+ },
+ "cast": {
+  "daniel": {
+   "name": "Daniel",
+   "holy": true,
+   "colour": "#D8CDB4",
+   "aliases": [
+    "Daniel"
+   ]
+  },
+  "teen": {
+   "name": "Daniel, about fifteen",
+   "holy": true,
+   "colour": "#C9B48A",
+   "aliases": [
+    "teenage prisoner",
+    "teenager,"
+   ]
+  },
+  "king": {
+   "name": "King Darius",
+   "colour": "#7A2E6B",
+   "aliases": [
+    "king"
+   ]
+  },
+  "rival_a": {
+   "name": "a rival official",
+   "colour": "#3D6B5E"
+  },
+  "rival_b": {
+   "name": "a rival official",
+   "colour": "#5E3D3D"
+  },
+  "guard_a": {
+   "name": "guard",
+   "colour": "#6F6558"
+  },
+  "guard_b": {
+   "name": "guard",
+   "colour": "#7A6E5E"
+  },
+  "captive_a": {
+   "name": "captive youth",
+   "colour": "#9A8A66"
+  },
+  "captive_b": {
+   "name": "captive youth",
+   "colour": "#8C7B62"
+  },
+  "soldier": {
+   "name": "Babylonian soldier",
+   "colour": "#4A5E7A"
+  },
+  "persian_a": {
+   "name": "Persian soldier",
+   "colour": "#8E6B3D"
+  },
+  "persian_b": {
+   "name": "Persian soldier",
+   "colour": "#7A5B3C"
+  },
+  "lion_a": {
+   "name": "lion",
+   "colour": "#C89B4A"
+  },
+  "lion_b": {
+   "name": "lion",
+   "colour": "#B98A3E"
+  },
+  "lion_c": {
+   "name": "lion",
+   "colour": "#D2A75A"
+  }
+ },
+ "places": {
+  "page": {
+   "label": "the storybook picture: a bright den",
+   "ground": "#D9B77A",
+   "sky": "#F3E3B8",
+   "props": [
+    {
+     "id": "rock arch",
+     "at": [
+      0,
+      -2.6
+     ],
+     "w": 7,
+     "h": 4.2,
+     "colour": "#B08A55"
+    }
+   ]
+  },
+  "gate": {
+   "label": "Babylon, the Ishtar Gate, day",
+   "ground": "#B9A27C",
+   "sky": "#BFD9E6",
+   "props": [
+    {
+     "id": "blue gate",
+     "at": [
+      0,
+      -6
+     ],
+     "w": 9,
+     "h": 7.5,
+     "colour": "#2C4C9A"
+    },
+    {
+     "id": "lion wall",
+     "at": [
+      -4.5,
+      -1
+     ],
+     "w": 1,
+     "h": 3.4,
+     "colour": "#2C4C9A"
+    }
+   ]
+  },
+  "gateNight": {
+   "label": "the same gate, the night Babylon fell",
+   "ground": "#4A4658",
+   "sky": "#1B2340",
+   "props": [
+    {
+     "id": "blue gate",
+     "at": [
+      0,
+      -6
+     ],
+     "w": 9,
+     "h": 7.5,
+     "colour": "#1C2F66"
+    },
+    {
+     "id": "lion wall",
+     "at": [
+      -4.5,
+      -1
+     ],
+     "w": 1,
+     "h": 3.4,
+     "colour": "#1C2F66"
+    }
+   ]
+  },
+  "court": {
+   "label": "the palace: a pillared hall",
+   "ground": "#8A7460",
+   "sky": "#3A2E2A",
+   "props": [
+    {
+     "id": "columns",
+     "at": [
+      -3,
+      -3
+     ],
+     "w": 1,
+     "h": 5,
+     "colour": "#C9B48A"
+    },
+    {
+     "id": "doorway to Daniel's room",
+     "at": [
+      2.2,
+      -7
+     ],
+     "w": 2.2,
+     "h": 3.2,
+     "colour": "#F2D59A"
+    }
+   ]
+  },
+  "room": {
+   "label": "Daniel's upper room, the window toward Jerusalem",
+   "ground": "#9A8468",
+   "sky": "#D9C7A0",
+   "props": [
+    {
+     "id": "open window",
+     "at": [
+      0,
+      -3.2
+     ],
+     "w": 1.6,
+     "h": 1.5,
+     "colour": "#F6E6B8"
+    }
+   ]
+  },
+  "pitTop": {
+   "label": "the mouth of the lions' pit",
+   "ground": "#7A6E5E",
+   "sky": "#C9A27A",
+   "props": [
+    {
+     "id": "pit mouth and stone",
+     "at": [
+      0,
+      0
+     ],
+     "w": 2.4,
+     "h": 0.5,
+     "colour": "#5E564A"
+    },
+    {
+     "id": "wall",
+     "at": [
+      0,
+      -5
+     ],
+     "w": 12,
+     "h": 3.5,
+     "colour": "#8A7C68"
+    }
+   ]
+  },
+  "pit": {
+   "label": "inside the lions' pit",
+   "ground": "#5A4E42",
+   "sky": "#2A2420",
+   "props": [
+    {
+     "id": "pit wall",
+     "at": [
+      0,
+      -3.4
+     ],
+     "w": 9,
+     "h": 6,
+     "colour": "#6E6254"
+    },
+    {
+     "id": "light from the mouth",
+     "at": [
+      1.2,
+      -1.6
+     ],
+     "w": 1.4,
+     "h": 6,
+     "colour": "#F6E6B8"
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "storybook",
+   "place": "page",
+   "subject": "daniel",
+   "size": "FS",
+   "move": "pushIn",
+   "eyeY": 0.26,
+   "actors": {
+    "daniel": [
+     0,
+     0,
+     0
+    ],
+    "lion_a": [
+     -0.75,
+     -0.9,
+     40
+    ],
+    "lion_b": [
+     0.75,
+     -0.9,
+     320
+    ],
+    "lion_c": [
+     0.0,
+     -2.0,
+     0
+    ]
+   },
+   "shows": "The picture everyone knows, drawn as a children's Bible page: a rosy young Daniel kneeling among three friendly lions",
+   "why": "frame 0 is the thing line 1 is about; a face everyone knows",
+   "feel": "I know this picture",
+   "text": [
+    "THE WRONG DANIEL?"
+   ],
+   "beats": [
+    {
+     "at": 1.0,
+     "what": "a red question mark is stamped beside the young man; the page tips toward us"
+    }
+   ],
+   "tags": [
+    "hook"
+   ],
+   "intensity": 6,
+   "device": "example"
+  },
+  {
+   "id": "the young man",
+   "from": "wrong.",
+   "place": "page",
+   "subject": "daniel",
+   "size": "CU",
+   "move": "pushIn",
+   "actors": {
+    "daniel": [
+     0,
+     0,
+     0
+    ],
+    "lion_a": [
+     -0.75,
+     -0.9,
+     40
+    ],
+    "lion_b": [
+     0.75,
+     -0.9,
+     320
+    ],
+    "lion_c": [
+     0.0,
+     -2.0,
+     0
+    ]
+   },
+   "shows": "Closer on the same painted young face; the question mark still beside him; under him a bar of years begins to draw, its first mark 605 BC",
+   "why": "the first cut keeps the subject and goes closer; line 2 says what the picture shows and sets the task",
+   "feel": "so how old was he?",
+   "text": [],
+   "beats": [
+    {
+     "at": "count",
+     "what": "the bar of years starts to draw under him"
+    }
+   ],
+   "tags": [
+    "hook"
+   ],
+   "intensity": 7,
+   "device": "literal",
+   "eyeY": 0.36
+  },
+  {
+   "id": "teen at the gate",
+   "from": "He came",
+   "place": "gate",
+   "subject": "teen",
+   "size": "CU",
+   "yaw": 0,
+   "move": "pullOut",
+   "in": "match",
+   "inNote": {
+    "match": "the painted young face becomes the real fifteen-year-old's face: same place in the frame, same size, same outline"
+   },
+   "actors": {
+    "teen": [
+     0,
+     0,
+     0
+    ],
+    "captive_a": [
+     -0.9,
+     -1.3,
+     0
+    ],
+    "captive_b": [
+     0.8,
+     -2.2,
+     0
+    ],
+    "soldier": [
+     1.5,
+     -0.6,
+     330
+    ]
+   },
+   "shows": "The real Daniel at about fifteen, wrists roped, led with other captive youths under the blue Ishtar Gate with its striding lions",
+   "why": "the first proof, with its verse and date, on the same face",
+   "feel": "he really was a boy once",
+   "text": [
+    "DANIEL 1 · 605 BC",
+    "ABOUT 15"
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 6,
+   "device": "evidence",
+   "eyeY": 0.36,
+   "to": {
+    "size": "MS"
+   }
+  },
+  {
+   "id": "babylon falls",
+   "from": "He was still",
+   "place": "gateNight",
+   "subject": "daniel",
+   "size": "WS",
+   "yaw": 12,
+   "move": "pushIn",
+   "actors": {
+    "daniel": [
+     0,
+     0,
+     180
+    ],
+    "persian_a": [
+     -0.45,
+     -5.2,
+     20
+    ],
+    "persian_b": [
+     0.5,
+     -6.4,
+     20
+    ]
+   },
+   "shows": "The SAME gate, at night, torches: Persian soldiers march in. In front of us a grey-haired man watches, seen from behind. The bar of years runs from 605 to 539",
+   "why": "the same place and the same man make the jump in time readable; his face stays hidden for the ending",
+   "feel": "wait, that is a lot of years",
+   "text": [
+    "539 BC · BABYLON FALLS"
+   ],
+   "beats": [
+    {
+     "at": "night",
+     "what": "the year bar runs fast from 605 to 539"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "time"
+  },
+  {
+   "id": "the rivals",
+   "from": "His rivals",
+   "place": "court",
+   "ots": "rival_a",
+   "subject": "daniel",
+   "size": "FS",
+   "actors": {
+    "rival_a": [
+     0.5,
+     2.6,
+     180
+    ],
+    "rival_b": [
+     0.4,
+     -1.6,
+     200
+    ],
+    "daniel": [
+     2.2,
+     -6.4,
+     180
+    ]
+   },
+   "shows": "Over a rival official's shoulder: far down the hall, through a doorway, the grey-haired man kneels at a bright window. The second rival leans in and points",
+   "why": "the rivals and the thing they know in one frame; Daniel stays in the picture",
+   "feel": "they are setting a trap",
+   "text": [
+    "DANIEL 6:4"
+   ],
+   "beats": [
+    {
+     "at": "knew",
+     "what": "the second rival points at the kneeling man"
+    }
+   ],
+   "tags": [
+    "establishing"
+   ],
+   "intensity": 6,
+   "device": "literal"
+  },
+  {
+   "id": "the ban",
+   "from": "So they had",
+   "kind": "insert",
+   "shows": "A written decree on a table: the king's hand presses his seal ring into the clay. The words on it read NO PRAYER · 30 DAYS",
+   "why": "the law as an object the viewer can read",
+   "feel": "the trap is shut",
+   "text": [
+    "NO PRAYER · 30 DAYS",
+    "KING DARIUS · DANIEL 6:9"
+   ],
+   "beats": [
+    {
+     "at": "ban",
+     "what": "the ring presses into the clay"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "the window",
+   "from": "But Daniel",
+   "place": "room",
+   "subject": "daniel",
+   "size": "FS",
+   "yaw": 20,
+   "move": "pushIn",
+   "to": {
+    "size": "MS"
+   },
+   "actors": {
+    "daniel": [
+     0,
+     -1.2,
+     180
+    ]
+   },
+   "shows": "His upper room. From behind and a little to the side: the old man walks to the open window, kneels, and lifts his open hands toward the light",
+   "why": "the hero moment: the one act the whole story turns on, held",
+   "feel": "he does it anyway",
+   "text": [
+    "TOWARD JERUSALEM"
+   ],
+   "beats": [
+    {
+     "at": "knelt",
+     "what": "he kneels"
+    },
+    {
+     "at": "prayed.",
+     "what": "his hands open and lift"
+    }
+   ],
+   "tags": [
+    "hero",
+    "rehook"
+   ],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "as he did before",
+   "from": "\"As he",
+   "kind": "insert",
+   "shows": "Close on his two open hands lifted in the window light, the verse beside them with the words 'as he did before' lit as they are said",
+   "why": "the verse that proves the habit, on the act itself; a new size after the long kneel",
+   "feel": "this was every day",
+   "text": [
+    "DANIEL 6:10"
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "the king trapped",
+   "from": "So the king",
+   "place": "court",
+   "subject": "king",
+   "size": "MCU",
+   "angle": "low",
+   "yaw": 15,
+   "move": "pushIn",
+   "actors": {
+    "king": [
+     -1.0,
+     -1.0,
+     10
+    ],
+    "rival_a": [
+     0.9,
+     -2.4,
+     330
+    ],
+    "rival_b": [
+     1.8,
+     -3.0,
+     320
+    ]
+   },
+   "shows": "King Darius, close, stricken, the sealed decree in his own fist; the two rivals wait behind him",
+   "why": "who throws him in and why he must: his own law",
+   "feel": "even the king is caught",
+   "text": [
+    "A LAW HE CANNOT CHANGE"
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "the stone",
+   "from": "threw",
+   "place": "pitTop",
+   "size": "WS",
+   "angle": "high",
+   "yaw": 0,
+   "move": "craneDown",
+   "actors": {
+    "guard_a": [
+     -1.3,
+     0.9,
+     90
+    ],
+    "guard_b": [
+     1.3,
+     0.9,
+     270
+    ],
+    "king": [
+     0.0,
+     -0.9,
+     0
+    ]
+   },
+   "shows": "Dusk. Two guards drag the stone over the dark mouth of the pit; the king presses his ring into the clay seal",
+   "why": "the pit is shut: nobody can help him now",
+   "feel": "dread",
+   "beats": [
+    {
+     "at": "lions.",
+     "what": "the stone grinds shut; the seal is pressed"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 9,
+   "device": "literal",
+   "subject": "king"
+  },
+  {
+   "id": "the king runs",
+   "from": "At dawn",
+   "place": "pitTop",
+   "subject": "king",
+   "size": "FS",
+   "yaw": 330,
+   "move": "follow",
+   "actors": {
+    "king": [
+     3.4,
+     -0.6,
+     270
+    ]
+   },
+   "shows": "First light. The king runs to the sealed pit, robes flying, and drops to the stone",
+   "why": "the same place at a new hour; a run after the stillness",
+   "feel": "hurry: is he alive?",
+   "tags": [
+    "turn"
+   ],
+   "intensity": 8,
+   "device": "literal",
+   "in": "flash",
+   "inNote": {
+    "from": "dusk",
+    "to": "dawn"
+   }
+  },
+  {
+   "id": "the call",
+   "from": "\"Daniel!",
+   "place": "pit",
+   "pov": "daniel",
+   "subject": "king",
+   "size": "MCU",
+   "angle": "low",
+   "actors": {
+    "daniel": [
+     0,
+     0,
+     0
+    ],
+    "king": [
+     0.3,
+     -0.8,
+     0,
+     4.6
+    ]
+   },
+   "shows": "From the bottom of the pit, looking up: the stone slides away, a blade of dawn light falls in, and the king's face appears in the opening, calling down",
+   "why": "we are in the pit with Daniel, and still have not seen his face",
+   "feel": "is anyone alive down here?",
+   "text": [
+    "DANIEL 6:20"
+   ],
+   "beats": [
+    {
+     "at": "\"Daniel!",
+     "what": "the stone slides; light falls in"
+    }
+   ],
+   "tags": [
+    "dialogue"
+   ],
+   "intensity": 9,
+   "device": "literal"
+  },
+  {
+   "id": "the answer",
+   "from": "Daniel called",
+   "place": "pit",
+   "subject": "lion_a",
+   "size": "FS",
+   "yaw": 165,
+   "move": "truck",
+   "actors": {
+    "daniel": [
+     0.2,
+     1.4,
+     180
+    ],
+    "lion_a": [
+     -1.2,
+     -0.6,
+     90
+    ],
+    "lion_b": [
+     1.5,
+     -1.0,
+     250
+    ],
+    "lion_c": [
+     0.1,
+     -2.2,
+     0
+    ]
+   },
+   "shows": "Inside the pit, past the old man's shoulder: three lions lie quiet in the shaft of dawn light, their mouths shut; he lifts one hand toward the opening as he answers",
+   "why": "the king's question answered in the picture: alive, unhurt, the lions calm",
+   "feel": "relief and awe",
+   "text": [
+    "DANIEL 6:22"
+   ],
+   "beats": [
+    {
+     "at": "shut",
+     "what": "the nearest lion lowers its head onto its paws"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 8,
+   "device": "literal",
+   "ots": "daniel"
+  },
+  {
+   "id": "count the years",
+   "from": "But he had",
+   "kind": "split",
+   "shows": "The bar of years, whole: at its left end the fifteen-year-old at the gate, 605 BC; at its right end the grey-haired back in the pit, 539 BC; the bar fills and reads 66 YEARS",
+   "why": "the sum, made visible, one step before the answer",
+   "feel": "do the sum",
+   "text": [
+    "605 BC → 539 BC",
+    "66 YEARS"
+   ],
+   "beats": [
+    {
+     "at": "sixty-six",
+     "what": "the bar fills; 66 YEARS stamps"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 8,
+   "device": "time"
+  },
+  {
+   "id": "about eighty",
+   "from": "In that pit",
+   "place": "pit",
+   "subject": "daniel",
+   "size": "MS",
+   "yaw": 10,
+   "move": "pushIn",
+   "to": {
+    "size": "MCU"
+   },
+   "eyeY": 0.34,
+   "actors": {
+    "daniel": [
+     0,
+     0,
+     0
+    ],
+    "lion_a": [
+     -0.75,
+     -0.9,
+     40
+    ],
+    "lion_b": [
+     0.75,
+     -0.9,
+     320
+    ],
+    "lion_c": [
+     0.0,
+     -2.0,
+     0
+    ]
+   },
+   "shows": "The storybook picture's own composition, for real: the kneeling man among three lions turns his face into the dawn light, and it is an old man's face, white-bearded, at peace",
+   "why": "the answer is the last line and the last picture; the same composition as frame 0 makes the loop",
+   "feel": "oh. He was old.",
+   "text": [
+    "ABOUT 80"
+   ],
+   "beats": [
+    {
+     "at": "young:",
+     "what": "he lifts his face into the light"
+    },
+    {
+     "at": "eighty.",
+     "what": "ABOUT 80 lands"
+    }
+   ],
+   "tags": [
+    "answer",
+    "payoff"
+   ],
+   "intensity": 10,
+   "device": "comparison"
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+{
+ "name": "daniel80",
+ "script": "voiceover/scripts/daniel80.txt",
+ "base_lps": 11.6,
+ "total_s": 49.0,
+ "planned_pause_before": 13,
+ "pause_range": [
+  0.4,
+  0.9
+ ],
+ "gap_cap": 0.48,
+ "lines": [
+  {
+   "k": 1,
+   "line": "Most pictures of Daniel and the lions are wrong.",
+   "role": "hook",
+   "lps": 12.5,
+   "pace": "quick",
+   "wpm": 173,
+   "words": 9,
+   "letters": 39,
+   "dur": 3.12,
+   "start": 0.0,
+   "stress": [
+    "Daniel",
+    "wrong"
+   ],
+   "gap_before": 0.0,
+   "planned_pause": false,
+   "note": "Quick and sure. No pause inside it. The key word lands by 1.2 s.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 2,
+   "line": "They show a young man; count the years.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 186,
+   "words": 8,
+   "letters": 30,
+   "dur": 2.59,
+   "start": 3.4,
+   "stress": [
+    "young",
+    "years"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 3,
+   "line": "He came to Babylon as a teenage prisoner.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 169,
+   "words": 8,
+   "letters": 33,
+   "dur": 2.84,
+   "start": 6.27,
+   "stress": [
+    "teenage"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 4,
+   "line": "He was still there the night Babylon fell.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 164,
+   "words": 8,
+   "letters": 34,
+   "dur": 2.93,
+   "start": 9.39,
+   "stress": [
+    "fell"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 5,
+   "line": "His rivals wanted him gone, and knew he prayed.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 164,
+   "words": 9,
+   "letters": 37,
+   "dur": 3.29,
+   "start": 12.6,
+   "stress": [
+    "prayed"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 6,
+   "line": "So they had the king ban prayer for thirty days.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 178,
+   "words": 10,
+   "letters": 38,
+   "dur": 3.36,
+   "start": 16.17,
+   "stress": [
+    "thirty"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 7,
+   "line": "But Daniel went home, knelt at his open window, and prayed.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 155,
+   "words": 11,
+   "letters": 46,
+   "dur": 4.27,
+   "start": 19.81,
+   "stress": [
+    "Daniel",
+    "prayed"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 8,
+   "line": "\"As he did before,\" the Bible says.",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 175,
+   "words": 7,
+   "letters": 25,
+   "dur": 2.39,
+   "start": 24.37,
+   "stress": [
+    "before"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 9,
+   "line": "So the king, trapped by his own law, threw him to the lions.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 187,
+   "words": 13,
+   "letters": 45,
+   "dur": 4.18,
+   "start": 27.04,
+   "stress": [
+    "law"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 10,
+   "line": "At dawn he ran to the pit: \"Daniel! Did your God save you?\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 197,
+   "words": 13,
+   "letters": 42,
+   "dur": 3.95,
+   "start": 31.5,
+   "stress": [
+    "dawn",
+    "Daniel"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 11,
+   "line": "Daniel called back, unhurt: God had shut the lions' mouths.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 141,
+   "words": 10,
+   "letters": 47,
+   "dur": 4.25,
+   "start": 35.73,
+   "stress": [
+    "Daniel",
+    "unhurt"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 12,
+   "line": "But he had come as a teenager, sixty-six years earlier.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 154,
+   "words": 10,
+   "letters": 43,
+   "dur": 3.91,
+   "start": 40.27,
+   "stress": [
+    "sixty-six",
+    "years"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 13,
+   "line": "In that pit, Daniel was not young: he was about eighty.",
+   "role": "payoff",
+   "lps": 10.2,
+   "pace": "slow",
+   "wpm": 153,
+   "words": 11,
+   "letters": 42,
+   "dur": 4.32,
+   "start": 44.72,
+   "stress": [
+    "young",
+    "eighty"
+   ],
+   "gap_before": 0.55,
+   "planned_pause": true,
+   "note": "The slowest line. Level, not loud. Stop cleanly on the last word (no trailing breath).",
+   "watch": [],
+   "respell": []
+  }
+ ],
+ "send_text": "Most pictures of Daniel and the lions are wrong.\nThey show a young man; count the years.\nHe came to Babylon as a teenage prisoner.\nHe was still there the night Babylon fell.\nHis rivals wanted him gone, and knew he prayed.\nSo they had the king ban prayer for thirty days.\nBut Daniel went home, knelt at his open window, and prayed.\n\"As he did before,\" the Bible says.\nSo the king, trapped by his own law, threw him to the lions.\nAt dawn he ran to the pit: \"Daniel! Did your God save you?\"\nDaniel called back, unhurt: God had shut the lions' mouths.\nBut he had come as a teenager, sixty-six years earlier...\nIn that pit, Daniel was not young: he was about eighty.",
+ "faults": []
+}

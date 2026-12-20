@@ -1,0 +1,245 @@
+{
+ "script": "voiceover/scripts/daniel80.txt",
+ "family": "myth-smash",
+ "change": "the first frame is a PICTURE OF A PICTURE (the storybook page everyone knows), not the real scene: the famous figure is on screen at frame 0, but as the thing the video says is wrong",
+ "base_plan": {
+  "line1_subject": "pictures of Daniel and the lions",
+  "familiar_named": "Daniel",
+  "hook_kind": "concrete",
+  "first_instalment": "He came to Babylon as a teenage prisoner",
+  "key_word": "Daniel",
+  "answer": "about eighty",
+  "promise": "the Daniel in the famous picture is wrong: proved by the book's own dates (605 BC at 5.5 s, 539 BC at 9 s, the sum of 66 years at 40 s) and answered in the last line",
+  "paid": "The boy in the pictures was about eighty",
+  "sound_frame0": "a paper page turn as the page swings in, then the narrator's first word; nothing else under the hook sentence",
+  "event_by_1_3s": "green ticks pop onto the three lions and a red question mark lands beside the boy (1.0 to 1.3 s)",
+  "alive_second1": "the page swings in and settles, slow push-in from frame 0, the lions' tails flick, lamp light slides across the page",
+  "text_by_0_5s": "THE WRONG DANIEL? headline from frame 0 (above the boy's head); word captions after the first cut",
+  "cut1_at": 2.5,
+  "beats_2_7s": 3,
+  "lit_subject": "warm lamp light on a bright cream page, dark desk around it; luma about 95, range about 170"
+ },
+ "candidates": [
+  {
+   "id": "A",
+   "family": "myth-smash",
+   "name": "The storybook page",
+   "image": "",
+   "rough": true,
+   "frame0": "a children's Bible page, bright: a young Daniel kneeling among three friendly lions; the page tips toward us; a red question mark lands beside him at 1 s",
+   "headline": "THE WRONG DANIEL?",
+   "why": "Line 1 is about pictures of Daniel and the lions, and the eye lands on exactly that picture. Three words that add a question the voice does not say. The headline sits above his head.",
+   "subject_box": [
+    0.12,
+    0.2,
+    0.88,
+    0.76
+   ],
+   "face_box": [
+    0.36,
+    0.22,
+    0.64,
+    0.38
+   ],
+   "headline_box": [
+    0.12,
+    0.085,
+    0.88,
+    0.165
+   ],
+   "plan": {
+    "frame0_subject": "the storybook picture: a young Daniel kneeling among three lions",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   }
+  },
+  {
+   "id": "B",
+   "family": "big-number",
+   "name": "The old face and the number",
+   "image": "",
+   "rough": true,
+   "frame0": "the real Daniel close, white-bearded, in dawn light, a lion's head beside his shoulder",
+   "headline": "DANIEL WAS ABOUT 80",
+   "why": "The strongest single picture in the video, shown first.",
+   "subject_box": [
+    0.08,
+    0.12,
+    0.92,
+    0.78
+   ],
+   "face_box": [
+    0.2,
+    0.2,
+    0.8,
+    0.52
+   ],
+   "headline_box": [
+    0.1,
+    0.085,
+    0.9,
+    0.165
+   ],
+   "plan": {
+    "frame0_subject": "the old Daniel, close, with a lion",
+    "subject_match": false,
+    "familiar_shown": true,
+    "cut1_keeps_subject": false,
+    "answer_at": 0.0
+   },
+   "by_eye": [
+    "it gives the answer away on frame 0: nothing is left to stay for",
+    "line 1 is about the PICTURES, and no picture is on screen",
+    "the next shot has to jump to a storybook page: a new subject on the first cut"
+   ]
+  },
+  {
+   "id": "C",
+   "family": "split-contradiction",
+   "name": "Two Daniels, side by side",
+   "image": "",
+   "rough": true,
+   "frame0": "the frame split down the middle: left the rosy storybook youth among lions; right, in shadow, a grey-haired man seen from behind among the same lions",
+   "headline": "WHICH DANIEL?",
+   "why": "The contradiction is in one picture, and the viewer is asked to choose.",
+   "subject_box": [
+    0.04,
+    0.2,
+    0.96,
+    0.76
+   ],
+   "face_box": [
+    0.14,
+    0.24,
+    0.42,
+    0.4
+   ],
+   "headline_box": [
+    0.14,
+    0.085,
+    0.86,
+    0.165
+   ],
+   "plan": {
+    "frame0_subject": "two pictures of Daniel among lions: a youth, and a grey-haired man from behind",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   },
+   "by_eye": [
+    "each half is only 540 px wide: both figures are small and neither face is big enough to read at phone size",
+    "the grey hair on the right already shows the answer's direction in the first second"
+   ]
+  },
+  {
+   "id": "D",
+   "family": "mystery-object",
+   "name": "The sealed stone",
+   "image": "",
+   "rough": true,
+   "frame0": "dusk: the stone over the mouth of the pit, the king's clay seal on it, two lions' eyes shining in the gap",
+   "headline": "WHO IS UNDER THIS STONE?",
+   "why": "A sealed thing is a question by itself.",
+   "subject_box": [
+    0.1,
+    0.3,
+    0.9,
+    0.74
+   ],
+   "face_box": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "headline_box": [
+    0.1,
+    0.1,
+    0.9,
+    0.19
+   ],
+   "plan": {
+    "frame0_subject": "a sealed stone over a pit",
+    "subject_match": false,
+    "familiar_shown": false,
+    "cut1_keeps_subject": false
+   },
+   "by_eye": [
+    "nobody the viewer knows is on screen: a stone does not say Daniel",
+    "dark frame: the light floor would be hard to meet",
+    "line 1 is about pictures; this is not one"
+   ]
+  },
+  {
+   "id": "E",
+   "family": "direct-you",
+   "name": "Your own picture of him",
+   "image": "",
+   "rough": true,
+   "frame0": "our own hand holds a children's Bible open to the lions' den page; a thumb covers half of the young Daniel",
+   "headline": "YOU PICTURE HIM YOUNG",
+   "why": "It speaks to the viewer's own memory of the story.",
+   "subject_box": [
+    0.1,
+    0.22,
+    0.9,
+    0.78
+   ],
+   "face_box": [
+    0.38,
+    0.3,
+    0.6,
+    0.42
+   ],
+   "headline_box": [
+    0.1,
+    0.085,
+    0.9,
+    0.165
+   ],
+   "plan": {
+    "frame0_subject": "a hand holding a storybook open to Daniel among the lions",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   },
+   "by_eye": [
+    "a hand and a book edge take a third of the frame, so the picture itself is smaller than in A",
+    "a thumb over the figure hides the one thing the eye should land on",
+    "the headline tells the viewer what they think, and it gives away that the answer is about age two seconds early"
+   ]
+  }
+ ],
+ "thumbs": [
+  {
+   "words": "NOT A BOY",
+   "picture": "the old Daniel's face close in dawn light, a calm lion beside him; small in the corner, the storybook youth crossed with one red stroke",
+   "proves": "the white beard in the picture is the proof of the words"
+  },
+  {
+   "words": "ABOUT 80?",
+   "picture": "the storybook youth among lions on the left; on the right the same pose as a grey silhouette",
+   "proves": "the two shapes side by side are the claim; the question mark keeps it as strong as the evidence (the age is worked out, not stated)"
+  },
+  {
+   "words": "66 YEARS LATER",
+   "picture": "a boy with roped wrists under the blue gate on the left, the old man in the pit on the right, a bar of years between them",
+   "proves": "the two dated pictures and the bar show the count"
+  }
+ ],
+ "titles": [
+  "Daniel in the Lions' Den Was About 80",
+  "How Old Was Daniel in the Lions' Den?",
+  "Most Pictures of Daniel and the Lions Are Wrong",
+  "Daniel Was Not a Boy in the Lions' Den (Count the Years)"
+ ],
+ "search": [
+  "how old was Daniel in the lions den",
+  "Daniel in the lions den age",
+  "was Daniel old in the lions den",
+  "Daniel lions den explained"
+ ],
+ "_search_note": "written from how people ask this question, not measured: check them in YouTube search suggestions before upload",
+ "_frames_note": "no candidate picture was drawn for this lab: the five are compared as plans (who is in the frame, where the words sit); the animatic's first frame stands in for A"
+}

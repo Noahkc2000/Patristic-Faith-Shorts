@@ -1,0 +1,61 @@
+{
+ "video": "daniel80",
+ "dur": 45.8,
+ "acts": [
+  {
+   "id": "the storybook page: warm, bright, friendly",
+   "from": 0,
+   "to": 6,
+   "light": "lowSun",
+   "dominant": "orange-brown",
+   "second": "yellow-olive",
+   "warm": 82,
+   "value": 68,
+   "change": "first"
+  },
+  {
+   "id": "Babylon: the blue gate by day, then by night",
+   "from": 6,
+   "to": 11.43,
+   "light": "sun",
+   "dominant": "cyan-blue",
+   "second": "orange-brown",
+   "warm": 28,
+   "value": 52,
+   "change": "place"
+  },
+  {
+   "id": "the palace and his room: lamp and window gold",
+   "from": 11.43,
+   "to": 25.03,
+   "light": "lamp",
+   "dominant": "orange-brown",
+   "second": "red",
+   "warm": 84,
+   "value": 44,
+   "change": "place"
+  },
+  {
+   "id": "the trap shuts: dusk, the stone, the dark pit",
+   "from": 25.03,
+   "to": 37.67,
+   "light": "dusk",
+   "dominant": "purple",
+   "second": "cyan-blue",
+   "warm": 24,
+   "value": 40,
+   "change": "hour"
+  },
+  {
+   "id": "dawn in the pit: the count and the face",
+   "from": 37.67,
+   "to": 45.8,
+   "light": "lowSun",
+   "dominant": "orange-brown",
+   "second": "cyan-blue",
+   "warm": 58,
+   "value": 62,
+   "change": "hour"
+  }
+ ]
+}

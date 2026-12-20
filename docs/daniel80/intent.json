@@ -1,0 +1,255 @@
+{
+ "_how": "Fill this in BEFORE the cold read. Each idea is a list of words that would show the idea is there; any one counts.",
+ "script": "voiceover/scripts/daniel80.txt",
+ "message": "Daniel was not a boy in the lions' den: he was about eighty, and he was there because he kept praying as he always had.",
+ "message_ideas": [
+  [
+   "old",
+   "eighty",
+   "80",
+   "elderly",
+   "not a boy",
+   "not young"
+  ],
+  [
+   "pray",
+   "prayed",
+   "prayer",
+   "habit",
+   "always",
+   "every day"
+  ]
+ ],
+ "hook_question": "Most pictures of Daniel and the lions are wrong.",
+ "hook_answer_ideas": [
+  [
+   "old",
+   "eighty",
+   "80",
+   "elderly",
+   "age",
+   "not a boy",
+   "not young",
+   "too young"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "says": "Most pictures of Daniel and the lions are wrong.",
+   "why_ideas": [
+    [
+     "wrong",
+     "pictures",
+     "mistake"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "says": "They show a young man; count the years.",
+   "why_ideas": [
+    [
+     "young",
+     "age",
+     "years",
+     "old",
+     "count"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "says": "He came to Babylon as a teenage prisoner.",
+   "why_ideas": [
+    [
+     "young",
+     "teenage",
+     "teen",
+     "prisoner",
+     "captive"
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "says": "He was still there the night Babylon fell.",
+   "why_ideas": [
+    [
+     "long",
+     "years",
+     "stayed",
+     "still",
+     "time",
+     "old"
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "says": "His rivals wanted him gone, and knew he prayed.",
+   "why_ideas": [
+    [
+     "rivals",
+     "enemies",
+     "jealous",
+     "gone",
+     "rid",
+     "knew",
+     "against him",
+     "trap"
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "says": "So they had the king ban prayer for thirty days.",
+   "why_ideas": [
+    [
+     "ban",
+     "law",
+     "thirty",
+     "trap",
+     "forbid",
+     "illegal",
+     "catch",
+     "king",
+     "plan"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "says": "But Daniel went home, knelt at his open window, and prayed.",
+   "why_ideas": [
+    [
+     "anyway",
+     "kept",
+     "still prayed",
+     "disobey",
+     "did not stop",
+     "prayed",
+     "habit",
+     "before",
+     "despite",
+     "defi"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "says": "\"As he did before,\" the Bible says.",
+   "why_ideas": [
+    [
+     "always",
+     "habit",
+     "before",
+     "usual",
+     "every day"
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "says": "So the king, trapped by his own law, threw him to the lions.",
+   "why_ideas": [
+    [
+     "law",
+     "trapped",
+     "own law",
+     "forced",
+     "had to",
+     "punish",
+     "broke",
+     "ban",
+     "bound"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "says": "At dawn he ran to the pit: \"Daniel!",
+   "why_ideas": [
+    [
+     "king",
+     "worried",
+     "hoped",
+     "alive",
+     "save",
+     "morning",
+     "dawn",
+     "concern",
+     "care",
+     "asked"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "says": "Did your God save you?\"",
+   "why_ideas": [
+    [
+     "king",
+     "worried",
+     "hoped",
+     "alive",
+     "save",
+     "morning",
+     "dawn",
+     "concern",
+     "care",
+     "asked"
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "says": "Daniel called back, unhurt: God had shut the lions' mouths.",
+   "why_ideas": [
+    [
+     "god",
+     "shut",
+     "mouths",
+     "saved",
+     "alive",
+     "unhurt"
+    ]
+   ]
+  },
+  {
+   "id": "s13",
+   "says": "But he had come as a teenager, sixty-six years earlier.",
+   "why_ideas": [
+    [
+     "sixty",
+     "66",
+     "years",
+     "older",
+     "old",
+     "age",
+     "teen"
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "says": "In that pit, Daniel was not young: he was about eighty.",
+   "why_ideas": [
+    [
+     "eighty",
+     "80",
+     "old",
+     "not young",
+     "age"
+    ]
+   ]
+  }
+ ],
+ "open_questions": [
+  [
+   "the comment question, as words"
+  ]
+ ],
+ "known_terms": [],
+ "_steps_how": "Keep only the steps where something HAPPENS or is CLAIMED and a viewer could ask \"why?\". Delete the rest. An empty why_ideas means: no why needed."
+}
