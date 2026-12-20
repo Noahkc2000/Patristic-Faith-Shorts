@@ -41,6 +41,7 @@
        acting={[[-1, 'neutral'], [T.dead, 'shock'], [T.roots + 0.4, 'grief']]} poses={[[T.point, 'pointing']]} />
    In a Stylized3DEnvironment `characters` render function, pass shadow={false} (the 3D floor already draws its shadow). */
 import React from 'react';
+import {LitContext} from './light/LitContext';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
 import {ActingPerson, ActingPersonProps, actingAt, Cue} from './FacialActingController';
 import {ikLimited, HandKind, Pose} from '../characters/Person';
@@ -129,11 +130,15 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
 };
 
 export const CharacterRig: React.FC<CharacterRigProps> = ({
-  lift = 0, shadow: shadowIn = true, feetHidden = false, shadowOpacity = 0.5, rim = true, rimWidth = 2.4, breathe = true, blinks = true, darts = true,
-  weight = true, follow = true, snap = true, motion, plane = 1, formLight = false, formDepth = 0.3, bounce, lightWrap, light: lightIn,
+  lift = 0, shadow: shadowIn = true, feetHidden = false, shadowOpacity: shadowOpacityIn, rim: rimIn, rimWidth: rimWidthIn, breathe = true, blinks = true, darts = true,
+  weight = true, follow = true, snap = true, motion, plane = 1, formLight: formLightIn, formDepth: formDepthIn, bounce: bounceIn, lightWrap: lightWrapIn, light: lightIn,
   acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, kneelLegs, kneelTip = 0, ...p
 }) => {
   const shadow = shadowIn && !feetHidden;
+  // LIGHT PLAN (opt-in, T21): inside a <Lit> wrapper the plan supplies what the props leave out; with no plan the old defaults stand
+  const lit = React.useContext(LitContext);
+  const shadowOpacity = shadowOpacityIn ?? lit?.shadowOpacity ?? 0.5, rim = rimIn ?? lit?.rim ?? true, rimWidth = rimWidthIn ?? (lit && lit.rimWidth > 0 ? lit.rimWidth : 2.4);
+  const formLight = formLightIn ?? lit?.formLight ?? false, formDepth = formDepthIn ?? lit?.formDepth ?? 0.3, bounce = bounceIn ?? lit?.bounce, lightWrap = lightWrapIn ?? lit?.lightWrap;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const scene = useScene();
@@ -238,7 +243,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
   };
 
   // --- light ---
-  const L = lightIn ?? scene?.light ?? {color: '#FFB347', angle: 135, strength: 0.8};
+  const L = lightIn ?? lit?.light ?? scene?.light ?? {color: '#FFB347', angle: 135, strength: 0.8};
   const fx = !!(formLight || bounce || lightWrap);   // painted-light filter (opt-in); otherwise the original rim filter
   const th = (L.angle * Math.PI) / 180;
   const ox = -Math.cos(th) * rimWidth, oy = Math.sin(th) * rimWidth;   // shift the silhouette AWAY from the light

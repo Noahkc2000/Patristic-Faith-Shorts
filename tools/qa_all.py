@@ -73,6 +73,10 @@ if mode in ('full', 'final'):
     # owner 2026-12-12 (Forgive v6): a key prop's writing sat under YouTube's title/buttons and every check passed —
     # read the words on screen and flag any in the bottom 22 % / right 15 % (both channels)
     checks.append(('UI zones', ['python3', 'tools/qa_ui_zone.py', v], None))
+    # COLOUR ARC (Ultra T21): only when the video HAS a colour script (docs/<video>/colour_script.json, from
+    # src/engine/light/ColourScript.ts scriptJson). Then the picture must follow it: strict, a miss is a FAIL.
+    cs = next((c for c in [f'docs/{name}/colour_script.json', f'docs/{base}/colour_script.json'] if os.path.exists(c)), None)
+    if cs and not stick: checks.append(('colour arc', ['python3', 'tools/qa_hue.py', v, '--script', cs, '--strict', '--barcode', f'out/qa/{base}_barcode.png'], None))
     if not stick: checks.append(('shots', ['python3', 'tools/qa_shots.py', v, '--sheet', f'out/qa/{base}_shots.png'], None))
     checks.append(('retention', ['python3', 'tools/qa_retention.py', v] + ([words] if words else []) + (['--plan', plan] if plan and words else []), {'CAP_BAND': cap_band}))
     for sc in [s for s in (a.scenes or '').split(',') if s]:

@@ -292,6 +292,9 @@ export type Char3 = {
   render: (p: {x: number; y: number; scale: number}) => React.ReactNode;
   /** opt-in: no floor shadow (someone held off the ground, e.g. on a cross) */
   noShadow?: boolean;
+  /** opt-in (T21): this character's own direction TO the light, for a lamp or fire near it (shadows run away from a
+      flame, each in its own direction). Default = the scene's key light. Get it from `charKey3(plan, pos)`. */
+  keyDir?: V3;
 };
 
 /** A soft radial alpha texture for floor shadows (generated in code, deterministic). */
@@ -370,7 +373,7 @@ export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, f
         <SceneCamera cam={camera} />
         <LightRig3D {...light} {...(transparent ? {bg: null} : {})} />
         {set}
-        {characters.filter((c) => !c.noShadow).map((c) => <CharacterShadow key={c.id} pos={c.pos} keyDir={keyDir} height={c.height} floorY={c.pos[1]} />)}
+        {characters.filter((c) => !c.noShadow).map((c) => <CharacterShadow key={c.id} pos={c.pos} keyDir={c.keyDir ?? keyDir} height={c.height} floorY={c.pos[1]} />)}
       </ThreeCanvas>
       <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: outerStyle.eyeTurn, hands: outerStyle.hands}}>
         <svg viewBox={`0 0 ${W3} ${H3}`} width={W3} height={H3} style={canvasStyle}>
