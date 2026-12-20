@@ -1,0 +1,145 @@
+{
+ "_about": "Pronunciation list for the narrator (Ultra T31). \"proven\": true = a respelling the owner has HEARD and approved on the current voice; it is sent instead of the word (captions keep the real spelling). \"proven\": false = a word the voice may get wrong: the \"say\" value is how it SHOULD sound (a guide for the ear, NOT text to send). The performance sheet lists these words for each script and the take picker checks them against the transcript. When the owner hears a word read wrong, find a respelling that works, put it in \"say\" and set \"proven\" to true.",
+ "model": "eleven_v4",
+ "voice": "Marcus - Classic Audiobook Narrator",
+ "words": {
+  "Nyssa": {
+   "say": "Nissa",
+   "proven": true,
+   "note": "owner-checked (Episode 1)"
+  },
+  "Cyril": {
+   "say": "Seerul",
+   "proven": true,
+   "note": "owner-checked (Episode 1)"
+  },
+  "Chrysostom": {
+   "say": "KRISS-uh-stum",
+   "proven": false
+  },
+  "Athanasius": {
+   "say": "ath-uh-NAY-shus",
+   "proven": false
+  },
+  "Nicaea": {
+   "say": "nye-SEE-uh",
+   "proven": false
+  },
+  "Irenaeus": {
+   "say": "eye-ruh-NAY-us",
+   "proven": false
+  },
+  "Polycarp": {
+   "say": "POL-ee-karp",
+   "proven": false
+  },
+  "Eusebius": {
+   "say": "yoo-SEE-bee-us",
+   "proven": false
+  },
+  "Origen": {
+   "say": "OR-ih-jen",
+   "proven": false
+  },
+  "Theotokos": {
+   "say": "thay-oh-TOH-kohs",
+   "proven": false
+  },
+  "Gethsemane": {
+   "say": "geth-SEM-uh-nee",
+   "proven": false
+  },
+  "Capernaum": {
+   "say": "kuh-PER-nay-um",
+   "proven": false
+  },
+  "Caiaphas": {
+   "say": "KYE-uh-fus",
+   "proven": false
+  },
+  "Golgotha": {
+   "say": "GOL-guh-thuh",
+   "proven": false
+  },
+  "Septuagint": {
+   "say": "SEP-too-uh-jint",
+   "proven": false
+  },
+  "Arius": {
+   "say": "AIR-ee-us",
+   "proven": false
+  },
+  "Tertullian": {
+   "say": "ter-TULL-ee-un",
+   "proven": false
+  },
+  "Ignatius": {
+   "say": "ig-NAY-shus",
+   "proven": false
+  },
+  "Bethphage": {
+   "say": "BETH-fuh-jee",
+   "proven": false
+  },
+  "Emmaus": {
+   "say": "eh-MAY-us",
+   "proven": false
+  },
+  "Arimathea": {
+   "say": "air-ih-muh-THEE-uh",
+   "proven": false
+  },
+  "Pharisees": {
+   "say": "FAIR-ih-seez",
+   "proven": false
+  },
+  "Sadducees": {
+   "say": "SAD-yoo-seez",
+   "proven": false
+  },
+  "Magi": {
+   "say": "MAY-jye",
+   "proven": false
+  },
+  "Saturnalia": {
+   "say": "sat-er-NAY-lee-uh",
+   "proven": false
+  },
+  "Myra": {
+   "say": "MY-ruh",
+   "proven": false
+  },
+  "Basil": {
+   "say": "BAZ-ul",
+   "proven": false
+  },
+  "Ephrem": {
+   "say": "EF-rem",
+   "proven": false
+  },
+  "Sanhedrin": {
+   "say": "san-HEE-drin",
+   "proven": false
+  },
+  "Bethany": {
+   "say": "BETH-uh-nee",
+   "proven": false
+  },
+  "Nazareth": {
+   "say": "NAZ-uh-reth",
+   "proven": false
+  },
+  "Galilee": {
+   "say": "GAL-ih-lee",
+   "proven": false
+  },
+  "Antioch": {
+   "say": "AN-tee-ock",
+   "proven": false
+  },
+  "Smyrna": {
+   "say": "SMUR-nuh",
+   "proven": false
+  }
+ }
+}

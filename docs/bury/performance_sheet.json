@@ -1,0 +1,317 @@
+{
+ "name": "bury",
+ "script": "voiceover/scripts/bury.txt",
+ "base_lps": 11.6,
+ "total_s": 54.3,
+ "planned_pause_before": 15,
+ "pause_range": [
+  0.4,
+  0.9
+ ],
+ "gap_cap": 0.48,
+ "lines": [
+  {
+   "k": 1,
+   "line": "A son asks to bury his father.",
+   "role": "hook",
+   "lps": 12.5,
+   "pace": "quick",
+   "wpm": 228,
+   "words": 7,
+   "letters": 23,
+   "dur": 1.84,
+   "start": 0.0,
+   "stress": [
+    "father"
+   ],
+   "gap_before": 0.0,
+   "planned_pause": false,
+   "note": "Quick and sure. No pause inside it. The key word lands by 1.2 s.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 2,
+   "line": "Jesus says, \"Let the dead bury their own dead.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 163,
+   "words": 9,
+   "letters": 35,
+   "dur": 3.31,
+   "start": 2.12,
+   "stress": [
+    "dead"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 3,
+   "line": "Heartless? Burying your father was a son's sacred duty.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 139,
+   "words": 9,
+   "letters": 45,
+   "dur": 3.88,
+   "start": 5.71,
+   "stress": [
+    "Heartless"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 4,
+   "line": "But Jews buried their dead fast... usually the same day.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 153,
+   "words": 10,
+   "letters": 43,
+   "dur": 3.93,
+   "start": 9.87,
+   "stress": [
+    "day"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 5,
+   "line": "So why is he here with Jesus, not at a grave?",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 219,
+   "words": 11,
+   "letters": 33,
+   "dur": 3.02,
+   "start": 14.08,
+   "stress": [
+    "not",
+    "grave"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 6,
+   "line": "Listen: \"Lord, let me first go and bury my father.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 167,
+   "words": 10,
+   "letters": 37,
+   "dur": 3.59,
+   "start": 17.38,
+   "stress": [
+    "first"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 7,
+   "line": "First.",
+   "role": "beat",
+   "lps": 9.0,
+   "pace": "slow",
+   "wpm": 108,
+   "words": 1,
+   "letters": 5,
+   "dur": 0.56,
+   "start": 21.35,
+   "stress": [
+    "First"
+   ],
+   "gap_before": 0.38,
+   "planned_pause": false,
+   "note": "Slow. Every word gets its own weight. Leave a clear gap after it.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 8,
+   "line": "His father may still be alive. \"Bury my father\" can mean: let me stay until he dies.",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 173,
+   "words": 17,
+   "letters": 63,
+   "dur": 5.88,
+   "start": 22.29,
+   "stress": [
+    "alive"
+   ],
+   "gap_before": 0.38,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 9,
+   "line": "That could take years.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 155,
+   "words": 4,
+   "letters": 18,
+   "dur": 1.55,
+   "start": 28.45,
+   "stress": [
+    "years"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 10,
+   "line": "Me first. Then You.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 199,
+   "words": 4,
+   "letters": 14,
+   "dur": 1.21,
+   "start": 30.28,
+   "stress": [
+    "first"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 11,
+   "line": "But Jesus already said: \"Seek first the kingdom of God.\"",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 154,
+   "words": 10,
+   "letters": 43,
+   "dur": 3.91,
+   "start": 31.76,
+   "stress": [
+    "first"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 12,
+   "line": "He isn't against fathers. He's against \"later.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 124,
+   "words": 7,
+   "letters": 37,
+   "dur": 3.39,
+   "start": 35.95,
+   "stress": [
+    "later"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 13,
+   "line": "And \"the dead\"? Likely the spiritually dead: people far from God.",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 141,
+   "words": 11,
+   "letters": 50,
+   "dur": 4.69,
+   "start": 39.62,
+   "stress": [
+    "God"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 14,
+   "line": "Luke adds what we skip: \"But you, go and proclaim the kingdom of God.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 169,
+   "words": 14,
+   "letters": 52,
+   "dur": 4.97,
+   "start": 44.59,
+   "stress": [
+    "God"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 15,
+   "line": "Others can bury the dead. Jesus sends you to wake them.",
+   "role": "payoff",
+   "lps": 10.2,
+   "pace": "slow",
+   "wpm": 157,
+   "words": 11,
+   "letters": 43,
+   "dur": 4.22,
+   "start": 50.11,
+   "stress": [
+    "wake"
+   ],
+   "gap_before": 0.55,
+   "planned_pause": true,
+   "note": "The slowest line. Level, not loud. Stop cleanly on the last word (no trailing breath).",
+   "watch": [],
+   "respell": []
+  }
+ ],
+ "send_text": "A son asks to bury his father.\nJesus says, \"Let the dead bury their own dead.\"\nHeartless? Burying your father was a son's sacred duty.\nBut Jews buried their dead fast... usually the same day.\nSo why is he here with Jesus, not at a grave?\nListen: \"Lord, let me first go and bury my father.\"\nFirst.\nHis father may still be alive. \"Bury my father\" can mean: let me stay until he dies.\nThat could take years.\nMe first. Then You.\nBut Jesus already said: \"Seek first the kingdom of God.\"\nHe isn't against fathers. He's against \"later.\"\nAnd \"the dead\"? Likely the spiritually dead: people far from God.\nLuke adds what we skip: \"But you, go and proclaim the kingdom of God.\"\nOthers can bury the dead. Jesus sends you to wake them.",
+ "faults": []
+}

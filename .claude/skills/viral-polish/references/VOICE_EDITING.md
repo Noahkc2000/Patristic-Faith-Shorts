@@ -28,3 +28,17 @@ EDIT, not from the ElevenLabs take; the raw take said every word correctly.
 2. Speech-to-text the edited file and diff it with the script: every word present, in order.
 3. Letters per second per sentence: no sentence > ~13.5 l/s or ≥ 20 % above the take's average.
 4. Gaps left over 0.45 s are fine when they are real breaths (gap level −24 to −40 dB); dead digital silence never.
+
+## Before the edit: plan the read and choose the takes (Ultra T31, 2026-12-20)
+
+1. `python tools/voice_sheet.py voiceover/scripts/<name>.txt --name <video>` → `docs/<video>/performance_sheet.md`
+   (role, pace, stressed words, the ONE planned pause, words to watch, the text to send). Correct the stress column
+   with `--stress` where the rule guessed wrong.
+2. Record three takes or more. `tools/stt.py` on each.
+3. `python tools/take_picker.py docs/<video>/performance_sheet.json --takes ... --audio ...` → `docs/<video>/takes.md`:
+   the base take, the lines to take from other takes, every flag, and LISTEN FIRST (the quickest lines).
+4. Listen to the LISTEN FIRST lines. The numbers find gross faults; the one rushed line the owner ever heard measured
+   only 1.10 times its take's pace.
+5. Then edit as above: cuts inside measured silence, never a time-stretch.
+Names: `voiceover/pronunciations.json` (only proven respellings are sent). Guide: docs/research/ULTRA_2026-12/31_NARRATOR.md.
+

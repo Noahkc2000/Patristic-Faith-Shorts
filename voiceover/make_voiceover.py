@@ -21,6 +21,11 @@ HERE = Path(__file__).resolve().parent
 DEFAULT_VOICE = "C9fbwSpEaejywLWx722Z"  # Marcus - Classic Audiobook Narrator (owner pick 2026-12-05; old voices: eVbXsk380msCd98VvvmQ, zfc8CJQpe8Kqyl0vvCzo)
 # Spoken respellings (word -> what the voice is sent). Captions keep the real spelling.
 PRONUNCIATIONS = {"Nyssa": "Nissa", "Cyril": "Seerul"}
+# Ultra T31: more respellings come from voiceover/pronunciations.json (only the entries marked "proven": true are sent)
+try:
+    PRONUNCIATIONS.update({k: v["say"] for k, v in json.load(open(HERE / "pronunciations.json", encoding="utf-8"))["words"].items() if v.get("proven")})
+except Exception:
+    pass
 DEFAULT_MODEL = "eleven_v4"
 
 

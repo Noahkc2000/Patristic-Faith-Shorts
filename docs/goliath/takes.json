@@ -1,0 +1,664 @@
+{
+ "base": "c",
+ "pick": [
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c",
+  "c"
+ ],
+ "unclean": [],
+ "takes": [
+  {
+   "name": "a",
+   "total": 94.8,
+   "lines": [
+    {
+     "score": 97.0,
+     "flags": [],
+     "start": 0.0,
+     "end": 3.44
+    },
+    {
+     "score": 83.7,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 4.56,
+     "end": 6.8
+    },
+    {
+     "score": 97.4,
+     "flags": [],
+     "start": 7.28,
+     "end": 13.56
+    },
+    {
+     "score": 94.3,
+     "flags": [],
+     "start": 13.84,
+     "end": 17.72
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 18.0,
+     "end": 19.12
+    },
+    {
+     "score": 89.7,
+     "flags": [],
+     "start": 19.44,
+     "end": 22.36
+    },
+    {
+     "score": 96.9,
+     "flags": [],
+     "start": 22.64,
+     "end": 26.56
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 26.8,
+     "end": 29.88
+    },
+    {
+     "score": 98.7,
+     "flags": [],
+     "start": 30.16,
+     "end": 34.88
+    },
+    {
+     "score": 94.1,
+     "flags": [],
+     "start": 34.96,
+     "end": 37.0
+    },
+    {
+     "score": 98.8,
+     "flags": [],
+     "start": 37.28,
+     "end": 40.88
+    },
+    {
+     "score": 94.5,
+     "flags": [],
+     "start": 41.12,
+     "end": 45.32
+    },
+    {
+     "score": 95.9,
+     "flags": [],
+     "start": 45.6,
+     "end": 49.32
+    },
+    {
+     "score": 95.8,
+     "flags": [],
+     "start": 49.6,
+     "end": 51.84
+    },
+    {
+     "score": 98.5,
+     "flags": [],
+     "start": 51.88,
+     "end": 53.76
+    },
+    {
+     "score": 81.1,
+     "flags": [
+      "NO PAUSE"
+     ],
+     "start": 53.84,
+     "end": 55.68
+    }
+   ]
+  },
+  {
+   "name": "b",
+   "total": 95.0,
+   "lines": [
+    {
+     "score": 96.2,
+     "flags": [],
+     "start": 0.0,
+     "end": 3.44
+    },
+    {
+     "score": 84.9,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 4.48,
+     "end": 6.64
+    },
+    {
+     "score": 96.2,
+     "flags": [],
+     "start": 7.12,
+     "end": 13.4
+    },
+    {
+     "score": 96.0,
+     "flags": [],
+     "start": 13.68,
+     "end": 17.6
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 17.92,
+     "end": 18.72
+    },
+    {
+     "score": 88.9,
+     "flags": [],
+     "start": 19.28,
+     "end": 22.2
+    },
+    {
+     "score": 97.7,
+     "flags": [],
+     "start": 22.48,
+     "end": 26.32
+    },
+    {
+     "score": 94.8,
+     "flags": [],
+     "start": 26.56,
+     "end": 29.36
+    },
+    {
+     "score": 99.1,
+     "flags": [],
+     "start": 29.84,
+     "end": 34.56
+    },
+    {
+     "score": 98.6,
+     "flags": [],
+     "start": 34.64,
+     "end": 36.64
+    },
+    {
+     "score": 98.1,
+     "flags": [],
+     "start": 36.88,
+     "end": 40.48
+    },
+    {
+     "score": 94.7,
+     "flags": [],
+     "start": 40.72,
+     "end": 44.96
+    },
+    {
+     "score": 96.1,
+     "flags": [],
+     "start": 45.2,
+     "end": 48.96
+    },
+    {
+     "score": 90.9,
+     "flags": [],
+     "start": 49.2,
+     "end": 51.24
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 51.44,
+     "end": 53.44
+    },
+    {
+     "score": 87.2,
+     "flags": [
+      "NO PAUSE"
+     ],
+     "start": 53.48,
+     "end": 55.52
+    }
+   ]
+  },
+  {
+   "name": "c",
+   "total": 95.2,
+   "lines": [
+    {
+     "score": 98.8,
+     "flags": [],
+     "start": 0.0,
+     "end": 4.0
+    },
+    {
+     "score": 98.1,
+     "flags": [],
+     "start": 4.32,
+     "end": 6.72
+    },
+    {
+     "score": 94.7,
+     "flags": [],
+     "start": 6.96,
+     "end": 13.32
+    },
+    {
+     "score": 96.1,
+     "flags": [],
+     "start": 13.6,
+     "end": 17.2
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 17.76,
+     "end": 18.88
+    },
+    {
+     "score": 93.9,
+     "flags": [],
+     "start": 19.2,
+     "end": 22.12
+    },
+    {
+     "score": 97.0,
+     "flags": [],
+     "start": 22.4,
+     "end": 26.4
+    },
+    {
+     "score": 96.2,
+     "flags": [],
+     "start": 26.64,
+     "end": 29.6
+    },
+    {
+     "score": 99.5,
+     "flags": [],
+     "start": 29.84,
+     "end": 34.48
+    },
+    {
+     "score": 90.6,
+     "flags": [],
+     "start": 34.56,
+     "end": 36.6
+    },
+    {
+     "score": 97.1,
+     "flags": [],
+     "start": 36.88,
+     "end": 40.48
+    },
+    {
+     "score": 93.5,
+     "flags": [],
+     "start": 40.72,
+     "end": 45.08
+    },
+    {
+     "score": 89.3,
+     "flags": [],
+     "start": 45.36,
+     "end": 49.36
+    },
+    {
+     "score": 97.1,
+     "flags": [],
+     "start": 49.44,
+     "end": 51.68
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 51.76,
+     "end": 53.76
+    },
+    {
+     "score": 81.3,
+     "flags": [
+      "NO PAUSE"
+     ],
+     "start": 53.84,
+     "end": 55.68
+    }
+   ]
+  },
+  {
+   "name": "d",
+   "total": 92.8,
+   "lines": [
+    {
+     "score": 97.9,
+     "flags": [],
+     "start": 0.0,
+     "end": 3.92
+    },
+    {
+     "score": 92.9,
+     "flags": [],
+     "start": 4.24,
+     "end": 6.48
+    },
+    {
+     "score": 96.2,
+     "flags": [],
+     "start": 6.96,
+     "end": 13.32
+    },
+    {
+     "score": 95.6,
+     "flags": [],
+     "start": 13.6,
+     "end": 17.56
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 17.84,
+     "end": 18.92
+    },
+    {
+     "score": 58.0,
+     "flags": [
+      "RUSHED"
+     ],
+     "start": 19.2,
+     "end": 22.16
+    },
+    {
+     "score": 98.8,
+     "flags": [],
+     "start": 22.4,
+     "end": 26.44
+    },
+    {
+     "score": 97.8,
+     "flags": [],
+     "start": 26.64,
+     "end": 29.76
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 30.0,
+     "end": 34.72
+    },
+    {
+     "score": 92.5,
+     "flags": [],
+     "start": 34.8,
+     "end": 36.8
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 37.04,
+     "end": 40.96
+    },
+    {
+     "score": 93.1,
+     "flags": [],
+     "start": 41.08,
+     "end": 45.52
+    },
+    {
+     "score": 90.6,
+     "flags": [],
+     "start": 45.6,
+     "end": 49.6
+    },
+    {
+     "score": 91.0,
+     "flags": [],
+     "start": 49.72,
+     "end": 52.0
+    },
+    {
+     "score": 99.2,
+     "flags": [],
+     "start": 52.08,
+     "end": 54.08
+    },
+    {
+     "score": 81.5,
+     "flags": [
+      "NO PAUSE"
+     ],
+     "start": 54.2,
+     "end": 56.08
+    }
+   ]
+  },
+  {
+   "name": "e",
+   "total": 91.9,
+   "lines": [
+    {
+     "score": 97.0,
+     "flags": [],
+     "start": 0.0,
+     "end": 3.44
+    },
+    {
+     "score": 83.7,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 4.56,
+     "end": 6.8
+    },
+    {
+     "score": 50.6,
+     "flags": [
+      "WORDS"
+     ],
+     "start": 7.28,
+     "end": 11.879999999999999
+    },
+    {
+     "score": 94.3,
+     "flags": [],
+     "start": 12.159999999999998,
+     "end": 16.04
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 16.32,
+     "end": 17.439999999999998
+    },
+    {
+     "score": 89.7,
+     "flags": [],
+     "start": 17.759999999999998,
+     "end": 20.68
+    },
+    {
+     "score": 96.9,
+     "flags": [],
+     "start": 20.96,
+     "end": 24.879999999999995
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 25.119999999999997,
+     "end": 28.199999999999996
+    },
+    {
+     "score": 99.8,
+     "flags": [],
+     "start": 28.479999999999997,
+     "end": 33.2
+    },
+    {
+     "score": 94.1,
+     "flags": [],
+     "start": 33.28,
+     "end": 35.32
+    },
+    {
+     "score": 98.8,
+     "flags": [],
+     "start": 35.6,
+     "end": 39.2
+    },
+    {
+     "score": 94.5,
+     "flags": [],
+     "start": 39.44,
+     "end": 43.64
+    },
+    {
+     "score": 95.9,
+     "flags": [],
+     "start": 43.92,
+     "end": 47.64
+    },
+    {
+     "score": 95.8,
+     "flags": [],
+     "start": 47.92,
+     "end": 50.160000000000004
+    },
+    {
+     "score": 98.5,
+     "flags": [],
+     "start": 50.2,
+     "end": 52.08
+    },
+    {
+     "score": 81.1,
+     "flags": [
+      "NO PAUSE"
+     ],
+     "start": 52.160000000000004,
+     "end": 54.0
+    }
+   ]
+  },
+  {
+   "name": "f",
+   "total": 91.4,
+   "lines": [
+    {
+     "score": 98.3,
+     "flags": [],
+     "start": 0.0,
+     "end": 3.44
+    },
+    {
+     "score": 85.2,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 4.29,
+     "end": 6.53
+    },
+    {
+     "score": 49.1,
+     "flags": [
+      "WORDS"
+     ],
+     "start": 6.75,
+     "end": 11.16
+    },
+    {
+     "score": 93.3,
+     "flags": [],
+     "start": 11.14,
+     "end": 15.02
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 15.055,
+     "end": 16.175
+    },
+    {
+     "score": 91.1,
+     "flags": [],
+     "start": 16.215,
+     "end": 19.135
+    },
+    {
+     "score": 98.1,
+     "flags": [],
+     "start": 19.185,
+     "end": 22.85
+    },
+    {
+     "score": 98.8,
+     "flags": [],
+     "start": 22.825,
+     "end": 25.905
+    },
+    {
+     "score": 97.5,
+     "flags": [],
+     "start": 25.92,
+     "end": 30.34
+    },
+    {
+     "score": 93.1,
+     "flags": [],
+     "start": 30.42,
+     "end": 32.46
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 32.5,
+     "end": 36.1
+    },
+    {
+     "score": 92.8,
+     "flags": [
+      "LISTEN"
+     ],
+     "start": 36.115,
+     "end": 40.095
+    },
+    {
+     "score": 94.6,
+     "flags": [],
+     "start": 40.12,
+     "end": 43.71
+    },
+    {
+     "score": 91.0,
+     "flags": [],
+     "start": 43.72,
+     "end": 45.835
+    },
+    {
+     "score": 97.4,
+     "flags": [],
+     "start": 45.875,
+     "end": 47.755
+    },
+    {
+     "score": 82.3,
+     "flags": [
+      "NO PAUSE"
+     ],
+     "start": 47.835,
+     "end": 49.675
+    }
+   ]
+  }
+ ]
+}

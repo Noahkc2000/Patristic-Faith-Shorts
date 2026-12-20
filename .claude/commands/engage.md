@@ -73,6 +73,11 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    and the one change this video tests in `docs/<video>/hook_lab.json` (`python tools/hook_lab.py --template <video>`), draw the
    five as rough frames with the animatic tool, then `python tools/hook_lab.py <video> --log`. Build the pick; show the owner
    `docs/<video>/hook_lab.md` (the ranking, the reason, the prediction, and any higher-scoring opening that needs a script change).
+5g. PERFORMANCE SHEET (Ultra T31, 2026-12-20): with the approved script, `python tools/voice_sheet.py voiceover/scripts/<name>.txt
+   --name <video>` and give the owner `docs/<video>/performance_sheet.md` WITH the plain script (how each line is read, the one
+   planned pause, the text to send). Ask for three takes; when they come back: `tools/stt.py` on each, then `tools/take_picker.py`
+   (docs/research/ULTRA_2026-12/31_NARRATOR.md).
+
 6. PLAN THE PICTURE: a beat map in ~3-second windows — words · what appears/changes on screen · camera · face/gesture ·
    sound · which toolbox device. Flag any window where nothing changes or a named thing isn't shown, and fix it. Mark the frame-1 action and the cut by
    ~1.5 s, on-screen labels for names/dates/verses (mute viewers), and check every device against the brainrot table (§8E).
