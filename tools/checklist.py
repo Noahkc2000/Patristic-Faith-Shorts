@@ -1,0 +1,210 @@
+"""THE ONE BUILD CHECKLIST — a Christian-channel video from idea to upload (Ultra T33, 2026-12-20).
+
+    python tools/checklist.py <video> [--comp <Comp>] [--upto script|plan|voice|build|qa|package|after] [--strict]
+    python tools/checklist.py --write-md            # rebuild docs/BUILD_CHECKLIST.md from the list below
+
+Every step names the SKILL to load, the TOOL or command to run, and the EVIDENCE it leaves on disk. The tool looks for the
+evidence and prints DONE / MISSING / LOOK (a step only a person can judge) for the video, then the NEXT step.
+The list lives in ONE place (STEPS below); the page docs/BUILD_CHECKLIST.md is written from it, so they cannot disagree.
+--strict exits 1 when a required step before --upto is missing (use it before starting the next stage).
+`{v}` = the video's short name (its folder in docs/ and src/, its script in voiceover/scripts/). `{c}` = the composition id.
+"""
+import argparse, glob, os, re, sys
+
+try:
+    sys.stdout.reconfigure(encoding='utf-8')
+except Exception:
+    pass
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STAGES = [('script', 'A. IDEA AND SCRIPT'), ('plan', 'B. PLAN THE PICTURE (no scene code yet)'), ('voice', 'C. VOICE'), ('build', 'D. BUILD'),
+          ('qa', 'E. CHECK AND FINISH'), ('package', 'F. PACKAGE AND UPLOAD'), ('after', 'G. AFTER THE UPLOAD')]
+
+# evidence kinds:  file:<glob>   grep:<glob>::<regex>   row:<file>::<regex with {v}>   look (a person judges)   any:[...]
+STEPS = [
+    # ---------------- A
+    ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
+     'a famous story anyone gets in one second; a hidden detail; one message'),
+    ('script', 'A2', 'Research brief and claim ledger', 'scholar-script (COMMON_TRAPS)', 'python tools/qa_claims.py voiceover/scripts/{v}.txt docs/{v}/claims.md --sources', ['file:docs/{v}/claims.md'], True,
+     'score 100, no FAIL; every B or C claim goes to the owner'),
+    ('script', 'A3', 'Shape of this video (so no two are alike)', 'variation-engine', 'python tools/plan_variation.py --type <t> --suggest --dur <s>, then --check, then --add', ['row:docs/variation_log.md::{v}'], True,
+     'a row in the variation log'),
+    ('script', 'A4', 'Write the script as a shot table', 'retention-script, CLARITY_PASS', 'python tools/qa_script.py voiceover/scripts/{v}.txt --answer "..."', ['file:voiceover/scripts/{v}.txt', 'file:docs/{v}/script.md'], True,
+     '85 or more, no FAIL; the answer is the LAST line; no second question in the last 12 seconds'),
+    ('script', 'A5', 'A stranger hears it once (cold reader)', 'retention-script (cold reader section)', 'python tools/cold_reader.py template|prompt|score', ['file:docs/{v}/intent.json', 'file:docs/{v}/cold_read_*.json'], True,
+     'write intent.json FIRST; fix every line where the reader was lost; a new reader each time'),
+    ('script', 'A6', 'The first 7 seconds: plan and score', 'HOOK_MASTER_SKILL.md, swipe-stopper (PLAYBOOK_0_7S)', 'python tools/hook_scorecard.py --script voiceover/scripts/{v}.txt --plan docs/{v}/hook_plan.json', ['file:docs/{v}/hook_plan.json'], True,
+     'print the [3-SECOND HOOK AUDIT]; 85 or more'),
+    ('script', 'A7', 'Five first frames, one pick, one prediction', 'swipe-stopper (hook lab section)', 'python tools/hook_lab.py {v} --log', ['file:docs/{v}/hook_lab.json', 'file:docs/{v}/hook_lab.md', 'row:docs/opener_log.md::{v}'], True,
+     'never build the first idea; the prediction is logged BEFORE the video is made'),
+    ('script', 'A8', 'The four aims, with their evidence, shown to the owner', 'retention-script', 'python tools/script_gate.py {v} --answer "..."', ['look'], True,
+     'structure, claims, cold reader, pictures; the owner says yes to the script'),
+    # ---------------- B
+    ('plan', 'B1', 'Animatic: the whole video as block figures', 'shot-design (CAMERA_DOCTRINE), creative-visuals, staging-logic', 'npx tsx tools/make_animatic.ts docs/{v}/animatic.json --render', ['file:docs/{v}/animatic.json', 'file:docs/{v}/animatic_review.md'], True,
+     'no FAIL; keep every version; transitions are planned here'),
+    ('plan', 'B2', 'A picture for every line (more than one kind)', 'creative-visuals, shot-design (VISUAL_STORYTELLING)', 'python tools/picture_board.py check docs/{v}/animatic.json', ['file:docs/{v}/animatic.json'], True,
+     'four rungs or more, three not literal, a proof by 7 s'),
+    ('plan', 'B3', 'Camera checks on the plan', 'shot-design (CAMERA_LANGUAGE_CARD)', 'python tools/qa_camera_plan.py --name {v}', ['file:docs/{v}/shots.json'], True,
+     'continuity, the camera card, eye trace'),
+    ('plan', 'B4', 'Era card, casting cards, object cards', 'object-truth (CASTING_PROTOCOL, BIBLE_SCENE_ACCURACY_CHECKLIST), src/lore', 'npx tsx tools/qa_cast.ts; npx tsx tools/qa_props.ts --card <id>; npx tsx tools/qa_sets.ts --card <id>',
+     ['grep:docs/{v}/*.md::(?i)casting|cast card|object card|era card'], True, 'every person on screen, also the vague ones; every focal object'),
+    ('plan', 'B5', 'Colour script (3 to 5 acts)', 'painted-light, pro-look', 'npx tsx tools/qa_light.ts --script; save docs/{v}/colour_script.json', ['file:docs/{v}/colour_script.json'], True,
+     'no family over 60 %; a grade alone is refused'),
+    ('plan', 'B6', 'ONE hero moment and ONE spectacle, planned now', 'animation-physics, pro-vfx (section 3b)', 'npx tsx tools/qa_poses.ts --hero; npx tsx tools/qa_spectacle.ts',
+     ['grep:docs/{v}/*.md::(?i)hero moment', 'grep:docs/{v}/*.md::(?i)spectacle'], True, 'they need 2.5 to 5 s each: found at script time, not at build time'),
+    # ---------------- C
+    ('voice', 'C1', 'Performance sheet for the read', 'viral-polish (VOICE_EDITING)', 'python tools/voice_sheet.py voiceover/scripts/{v}.txt --name {v}', ['file:docs/{v}/performance_sheet.md'], True,
+     'give it to the owner WITH the plain script; ask for three takes'),
+    ('voice', 'C2', 'The owner records (ElevenLabs, Marcus, v4)', '-', 'the owner sends the audio', ['any:public/audio/{v}*.mp3|voiceover/output/{v}*.mp3|voiceover/output/{v}*.wav|public/{v}/voice.mp3'], True, 'only the owner can do this'),
+    ('voice', 'C3', 'Word timings from what was heard', '-', 'python tools/stt.py <take>.mp3 voiceover/output/{v}_<take>_words.json', ['any:src/data/{v}_words.json|voiceover/output/{v}*_words.json', 'any:public/audio/{v}*.mp3|voiceover/output/{v}*.mp3|voiceover/output/{v}*.wav|public/{v}/voice.mp3'], True, 'every cut and gesture is keyed to these (timings without a recording are only an estimate)'),
+    ('voice', 'C4', 'Choose the takes line by line', 'viral-polish (VOICE_EDITING)', 'python tools/take_picker.py docs/{v}/performance_sheet.json --takes ... --audio ...', ['file:docs/{v}/takes.md'], False,
+     'needed when there is more than one take; listen to the LISTEN FIRST lines'),
+    ('voice', 'C5', 'Pauses, pace, lip sync', 'viral-polish', 'python tools/voice_edit_clean.py ...; python tools/qa_pacing.py ...; bash tools/lipsync.sh ...', ['file:src/data/{v}_words.json', 'file:src/data/{v}_mouth.json'], True,
+     'cuts only inside silence; never a time-stretch'),
+    ('voice', 'C6', 'Animatic again with the real voice', 'shot-design', 'npx tsx tools/make_animatic.ts docs/{v}/animatic.json --render', ['look'], True, 'real timings change which shots are too long'),
+    # ---------------- D
+    ('build', 'D1', 'People through the ONE switch', 'channel-vision FIRST, body-language, face-acting, animation-physics', 'src/engine/Lampstand.tsx: LampstandStyle + LampRig + lampLook', ['grep:src/{v}/**/*.tsx::LampstandStyle'], True,
+     'code_check warns when a new video folder skips the switch'),
+    ('build', 'D2', 'Cast, places, objects, land and light from the kits', 'object-truth, scene-detail, living-world, painted-light', 'castPerson / heroSet / KitProp / LandscapeShot / lightPlan / planCrowd',
+     ['grep:src/{v}/**/*.ts*::castPerson|heroSet|KitProp|LandscapeShot|lightPlan|planCrowd'], False, 'start from the shelf, never from an empty file'),
+    ('build', 'D3', 'Walks, hands, touch, physics, animals from the planners', 'animation-physics (04, 09), tool-handling, motion-lab', 'planRoute / TwoHands plans / TouchScene / bakeAt / planQuad',
+     ['grep:src/{v}/**/*.ts*::planRoute|rigProps\\(|TouchScene|bakeAt|planQuad'], False, 'nothing slides, nothing is placed by eye'),
+    ('build', 'D4', 'Camera from the one standard', 'shot-design', 'src/engine/camera/CameraStd.ts', ['grep:src/{v}/**/*.ts*::CameraStd|frameExact|camSpring|springMove'], False, 'every move says why'),
+    ('build', 'D5', 'Words on screen from the kit', 'creative-visuals', 'src/engine/words/WordsKit.tsx (VerseCard, KeyWord, LampCaptions)', ['grep:src/{v}/**/*.tsx::WordsKit|VerseCard|LampCaptions'], True, 'sizes are never chosen by eye'),
+    ('build', 'D6', 'Sound planned from the scene', 'sound-design, viral-polish, channel-growth', 'planSound + src/engine/sound/Foley.ts; python tools/make_score.py --prompt-file docs/{v}/score_prompt.txt',
+     ['grep:src/{v}/**/*.ts*::planSound|foleyActions', 'file:docs/{v}/score_prompt.txt'], True, 'no thuds; the voice alone under the hook sentence; its own score'),
+    ('build', 'D7', 'After each scene: look at full-size stills', 'frame-critic, object-truth, staging-logic', 'npx remotion still {c} out/x.png --frame=N --gl=angle', ['look'], True, 'fix what a rule already covers without asking'),
+    # ---------------- E
+    ('qa', 'E1', 'Draft render with the checks riding along', 'frame-critic', 'bash tools/render_qa.sh {c} out/{v}_v1.mp4', ['any:out/{v}*.mp4'], True, 'never two renders at once'),
+    ('qa', 'E2', 'The audit of the solved rig', 'frame-critic (RIG_AUDIT)', 'GL=angle node tools/probe_scene.mjs {c} --every 3; node tools/qa_rig.mjs out/qa/{c}_probe.json --evidence 8', ['file:out/qa/{c}_probe.json'], True,
+     'look at every evidence picture; with walkers also qa_walk, with touch qa_contact, always qa_fingers'),
+    ('qa', 'E3', 'All checks in one', 'frame-critic', 'python tools/qa_all.py out/{v}_v1.mp4 --comp {c} --scenes src/{v}/<Scenes>.tsx', ['any:out/qa/{v}*_*.txt'], True, 'fix every FAIL and every real WARN; re-render only the changed frames'),
+    ('qa', 'E4', 'The owner\'s eye', 'frame-critic (OWNER_EYE_CHECKLIST), channel-vision (immersion pass)', 'a 1-fps sheet of the WHOLE video and full-size frames of every weak second', ['look'], True, 'every correction the owner has ever given'),
+    ('qa', 'E5', 'Master and the final gate', 'viral-polish, sound-design', 'sound_premix.py --stems, sound_mix_master.py; python tools/qa_all.py final.mp4 --final --comp {c}', ['any:out/{v}*final*.mp4', 'file:out/{v}_stem_vo.wav'], True,
+     '-14 LUFS, true peak -1 or lower; the phone speaker row runs when the stems exist'),
+    ('qa', 'E6', 'After a change to a shared rig file', 'frame-critic', 'GL=angle node tools/qa_golden.mjs', ['look'], False, 'must print PASS: finished videos never change'),
+    # ---------------- F
+    ('package', 'F1', 'Thumbnail (3 words at most)', 'apostolic-shorts (THUMBNAILS), channel-growth', 'src/components/ThumbKit.tsx; the hook lab already ranked three', ['any:src/{v}/*Thumb*.tsx'], True, 'no Orthodox cross; check arms and props at full size'),
+    ('package', 'F2', 'Title, description, pinned comment, captions file', 'channel-growth (PACKAGING_CHECKLIST), scholar-script (sources)', 'python tools/make_srt.py ...; python tools/qa_package.py docs/{v}/youtube.md', ['file:docs/{v}/youtube.md'], True,
+     '1 to 2 sentences, one sources line, 3 hashtags; full sources in the pinned comment'),
+    ('package', 'F3', 'Upload checklist and the disclosure boxes', 'variation-engine (YOUTUBE_RULES)', 'the PRE-UPLOAD CHECKLIST; tick "altered or synthetic" for the AI score', ['look'], True, 'only the owner uploads'),
+    ('package', 'F4', 'Logs and lessons', 'apostolic-shorts (LESSONS.md)', 'docs/opener_log.md, docs/engagement_log.md, docs/variation_log.md; a "Caught and fixed" list for the owner',
+     ['row:docs/opener_log.md::{v}', 'row:docs/engagement_log.md::{v}'], True, 'qa_all --final checks the log rows'),
+    # ---------------- G
+    ('after', 'G1', 'The owner sends the numbers', '-', 'python tools/yt_stats.py manual {v} --stayed .. --avg-viewed .. --curve ..', ['file:docs/{v}/stats.json'], True, 'stayed to watch, average viewed, the curve'),
+    ('after', 'G2', 'The curve beside what was said and shown', 'retention-script (after every upload)', 'python tools/retention_sheet.py {v} (+ --strip)', ['file:docs/{v}/retention_sheet.md'], True,
+     'write `shots` by eye from the strip; ONE change for the next video; a rule only after three videos agree'),
+]
+
+
+def find(pattern):
+    return glob.glob(os.path.join(ROOT, pattern), recursive=True)
+
+
+def check(ev, v, c):
+    ev = ev.replace('{v}', v).replace('{c}', c or '\x00')
+    if ev == 'look':
+        return None, 'a person judges'
+    kind, _, rest = ev.partition(':')
+    if kind == 'file':
+        hit = find(rest)
+        return bool(hit), (os.path.relpath(hit[0], ROOT).replace(os.sep, '/') if hit else rest)
+    if kind == 'any':
+        for pat in rest.split('|'):
+            hit = find(pat)
+            if hit:
+                return True, os.path.relpath(hit[0], ROOT).replace(os.sep, '/')
+        return False, rest.replace('|', ' or ')
+    if kind == 'grep':
+        pat, _, rx = rest.partition('::')
+        for f in find(pat):
+            try:
+                if re.search(rx, open(f, encoding='utf-8', errors='replace').read()):
+                    return True, os.path.relpath(f, ROOT).replace(os.sep, '/')
+            except OSError:
+                pass
+        return False, f'{pat} containing /{rx}/'
+    if kind == 'row':
+        f, _, rx = rest.partition('::')
+        p = os.path.join(ROOT, f)
+        if os.path.exists(p):
+            for line in open(p, encoding='utf-8', errors='replace'):
+                if re.search(r'\b%s\b' % rx, line, re.I):
+                    return True, f + ' (a row names it)'
+        return False, f'a row for {v} in {f}'
+    return False, ev
+
+
+def write_md():
+    L = ['# The build checklist: a video from idea to upload', '',
+         'Christian channel. Written by `python tools/checklist.py --write-md` from the list inside that tool: change the tool, not this page.',
+         'For one video: `python tools/checklist.py <video> --comp <Comp>` prints which steps are DONE, which are MISSING and what comes NEXT.',
+         'A step marked *(if needed)* applies only when the video has that thing. LOOK = only a person can judge it.', '']
+    for sid, title in STAGES:
+        L += [f'## {title}', '', '| # | Step | Load | Run | Leaves behind | Remember |', '|---|---|---|---|---|---|']
+        for (st, n, name, skill, tool, evs, req, note) in STEPS:
+            if st != sid:
+                continue
+            ev = '; '.join('LOOK' if e == 'look' else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
+            L.append(f"| {n} | {name}{'' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
+        L.append('')
+    L += ['## Three rules for the whole list', '',
+          '1. No scene code before stage B is done. The animatic costs a minute; a wrong shot costs an hour.',
+          '2. The owner is asked only for: a yes to the script, the recording, a pick between look options, and the upload. Everything a rule already covers is fixed without asking.',
+          '3. A step that is skipped is said out loud in the delivery note, with the reason.', '']
+    p = os.path.join(ROOT, 'docs', 'BUILD_CHECKLIST.md')
+    open(p, 'w', encoding='utf-8', newline='\n').write('\n'.join(L))
+    print(f'wrote docs/BUILD_CHECKLIST.md: {len(STEPS)} steps in {len(STAGES)} stages')
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('video', nargs='?'); ap.add_argument('--comp'); ap.add_argument('--upto', default='after', choices=[s for s, _ in STAGES])
+    ap.add_argument('--strict', action='store_true'); ap.add_argument('--write-md', action='store_true')
+    a = ap.parse_args()
+    if a.write_md:
+        write_md()
+        if not a.video:
+            return
+    if not a.video:
+        ap.error('give a video name, or --write-md')
+    order = [s for s, _ in STAGES]
+    upto = order.index(a.upto)
+    done = missing = look = 0
+    nxt, miss_req = None, []
+    print(f'BUILD CHECKLIST for "{a.video}"' + (f' (composition {a.comp})' if a.comp else ' (no --comp given: steps that need the composition id show as MISSING)'))
+    for sid, title in STAGES:
+        if order.index(sid) > upto:
+            break
+        print(f'\n{title}')
+        for (st, n, name, skill, tool, evs, req, note) in STEPS:
+            if st != sid:
+                continue
+            res = [check(e, a.video, a.comp) for e in evs]
+            if all(r[0] is None for r in res):
+                state = 'LOOK'; look += 1
+            elif all(r[0] for r in res if r[0] is not None):
+                state = 'DONE'; done += 1
+            else:
+                state = 'MISSING' if req else 'not used'
+                if req:
+                    missing += 1; miss_req.append((sid, n, name))
+                    if nxt is None:
+                        nxt = (n, name, tool, skill)
+            print(f'  {state:<8} {n}  {name}')
+            if state in ('MISSING',):
+                for (ok, where), e in zip(res, evs):
+                    if ok is False:
+                        print(f'             needs: {where}')
+                print(f'             run:   {tool.replace("{v}", a.video).replace("{c}", a.comp or "<Comp>")}')
+                print(f'             load:  {skill}')
+    print(f'\n{done} done, {missing} missing, {look} to look at by eye.')
+    if nxt:
+        print(f'NEXT: {nxt[0]} {nxt[1]}  ->  {nxt[2].replace("{v}", a.video).replace("{c}", a.comp or "<Comp>")}')
+    else:
+        print('NEXT: nothing is missing up to this stage. Go through the LOOK steps by eye.')
+    if a.strict and miss_req:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

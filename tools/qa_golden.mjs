@@ -38,10 +38,25 @@ const diffStats = (a, b, out) => {
   const r = spawnSync('ffmpeg', ['-v', 'info', '-y', '-i', a, '-i', b, '-filter_complex',
     '[0][1]blend=all_mode=difference,format=gray,signalstats,metadata=print:file=-', '-f', 'null', '-'], {encoding: 'utf8'});
   const txt = (r.stdout ?? '') + (r.stderr ?? '');
-  const max = Number(/YMAX=(\d+(\.\d+)?)/.exec(txt)?.[1] ?? NaN), avg = Number(/YAVG=(\d+(\.\d+)?)/.exec(txt)?.[1] ?? NaN);
+  let max = Number(/YMAX=(\d+(\.\d+)?)/.exec(txt)?.[1] ?? NaN), avg = Number(/YAVG=(\d+(\.\d+)?)/.exec(txt)?.[1] ?? NaN);
+  // Ultra T33: count the pixels themselves. The stats above could not tell ONE pixel that flipped by 4/255 (the GPU rounding
+  // one edge differently from run to run: the "flaky" TurnaroundTest sheet) from a real change in the drawing.
+  let over2 = NaN, n = NaN;
+  try {
+    const raw = (f) => spawnSync('ffmpeg', ['-v', 'error', '-i', f, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], {maxBuffer: 1 << 28}).stdout;
+    const A = raw(a), B = raw(b);
+    if (A && B && A.length === B.length && A.length > 0) {
+      let m = 0, c = 0, sum = 0;
+      for (let i = 0; i < A.length; i += 3) {
+        const d = Math.max(Math.abs(A[i] - B[i]), Math.abs(A[i + 1] - B[i + 1]), Math.abs(A[i + 2] - B[i + 2]));
+        if (d > m) m = d; if (d > 2) c++; sum += d;
+      }
+      max = m; over2 = c; n = A.length / 3; avg = sum / n;
+    }
+  } catch { /* keep the ffmpeg numbers */ }
   spawnSync('ffmpeg', ['-v', 'error', '-y', '-i', a, '-i', b, '-filter_complex',
     '[0][1]blend=all_mode=difference,eq=brightness=0:contrast=8[d];[0][1][d]hstack=3', out]);
-  return {max, avg};
+  return {max, avg, over2, n};
 };
 
 fs.mkdirSync(DIR, {recursive: true}); fs.mkdirSync(NEW, {recursive: true}); fs.mkdirSync(path.dirname(MANIFEST), {recursive: true});
@@ -73,9 +88,11 @@ try {
         const d = diffStats(gold, fresh, path.join(NEW, key + '_diff.png'));
         // a video plate or a 3D set behind the people can decode one brightness level differently from run to run:
         // a biggest difference of 2/255 or less is rounding noise, not a change in the drawing
-        if (d.max <= 2) { pass++; noise++; console.log(`PASS  ${key}  (rounding noise only: biggest difference ${d.max}/255)`); fs.rmSync(fresh, {force: true}); fs.rmSync(path.join(NEW, key + '_diff.png'), {force: true}); continue; }
+        // ... and so are a few single pixels (12 at most, none over 12/255): a moved line changes hundreds of pixels by 30 or more
+        const specks = d.over2 <= 12 && d.max <= 12;
+        if (d.max <= 2 || specks) { pass++; noise++; console.log(`PASS  ${key}  (rounding noise only: ${d.max <= 2 ? `biggest difference ${d.max}/255` : `${d.over2} pixel(s) differ, by ${d.max}/255 at most`})`); fs.rmSync(fresh, {force: true}); fs.rmSync(path.join(NEW, key + '_diff.png'), {force: true}); continue; }
         fail++;
-        console.log(`FAIL  ${key}  biggest difference ${d.max}/255, average ${d.avg.toFixed(3)}  -> ${path.join(NEW, key + '_diff.png')}`);
+        console.log(`FAIL  ${key}  biggest difference ${d.max}/255, ${Number.isFinite(d.over2) ? `${d.over2} pixels changed (${(100 * d.over2 / d.n).toFixed(3)} % of the picture)` : `average ${d.avg.toFixed(3)}`}  -> ${path.join(NEW, key + '_diff.png')}`);
       } else { fail++; console.log(`FAIL  ${key}  hash differs (no stored PNG on this PC to show the difference)`); }
     }
   }

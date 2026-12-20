@@ -83,7 +83,7 @@ Short list (full cards with frame-0 recipes, sounds, line patterns and examples:
 | `verse-slam` | Verse slam | a Bible page slams in, the shocking words highlight as they're read | the verse itself | interpretation, debate |
 | `myth-smash` | Myth smash | the familiar picture everyone knows — then it cracks / a piece pops off | "The Bible never says ___." | myth, interpretation |
 | `direct-you` | Direct "you" | a character turns and looks straight into the lens, mid-gesture | "You've been quoting this wrong." | question, interpretation |
-| `big-number` | Big number | a huge number stamps onto the scene with a thud | "969 years. Then the rain started." | mystery, history |
+| `big-number` | Big number | a huge number stamps onto the scene (Christian channel: a soft pop, never a thud) | "969 years. Then the rain started." | mystery, history |
 | `mystery-object` | Mystery object | extreme close-up of one strange object, slowly turning | "This jar was for the dead." | mystery, story |
 | `split-contradiction` | Split contradiction | the screen splits into two verses / two scenes that seem to clash | "Hate your parents. Honour your parents." | debate, hard passage |
 | `impossible-image` | Impossible image | something visibly impossible happening (a shadow going backwards, iron floating) | "The shadow moved backwards." | mystery, miracle |
@@ -107,6 +107,8 @@ Short list (full cards with frame-0 recipes, sounds, line patterns and examples:
 4. **Vary the "skin" too**, even inside a family: first-frame framing (ECU / close / low angle / overhead / OTS), the dominant
    colour of frame 0 (don't open two videos in a row on dark blue night), and the first sound (clank, page slam, thunder,
    gasp, breath-then-hit, crowd murmur, bell, wind gust).
+   **Christian channel (owner 2026-12-14, wins): the narrator's first word IS the frame-0 sound.** Nothing else under the hook
+   sentence except at most ONE soft real recording of what is seen; no hit, no thunder, no bell. Vary the first PICTURE instead.
 5. **Run the picker** — it reads the log and does rules 1–3:
    ```
    python3 tools/pick_opener.py --type story           # types: story argument myth mystery debate history question interpretation

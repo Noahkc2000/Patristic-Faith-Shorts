@@ -33,5 +33,40 @@ included) has to work it out again. Christian channel unless marked. If the owne
 | Opener families | 14 | **16** — Christian only adds `hidden-detail` and `three-way` (12-16) |
 | Folders | characters/, backgrounds/ … (Style Bible §12) | **src/<video>/ + src/engine, src/characters, src/lore, src/fx** (what the repo actually uses) |
 
+## Added 2026-12-20 (Ultra Upgrade): newer rules that win, and switches that are still OFF
+
+The one list from idea to upload is `docs/BUILD_CHECKLIST.md` (`python tools/checklist.py <video> --comp <Comp>`).
+
+| Topic | Older rule(s) still written somewhere | WINS now |
+|---|---|---|
+| Hook line length | 15 words (CHANNEL_DIRECTION §8), 11 (HOOK_MASTER) | **8 words as the aim, 11 as the hard limit** (swipe-stopper) |
+| Sound under the hook | "sound on frame 0" (swipe-stop contract); cloth + ambience from frame 0 (Forgive v7) | **The voice alone under the hook sentence** (12-14). The narrator's first word by 0.2 s IS the frame-0 sound; at most ONE soft real recording under it (`foleyActions frame0`); ambience, score and whooshes start after the sentence |
+| Deep hits | thuds on impacts, sub hits on reveals (viral-polish table) | **Never on the Christian channel** (12-12). `Foley.ts` refuses them (`FOLEY_DENY`) |
+| How many effect sounds | 8 to 12 a minute (v2 §10) | Steps and hooves are texture and do not count; **action sounds: `perMin: 12` in a calm video**, four a second at most (T30) |
+| When an action sound plays | a time typed by hand | **Read from the picture's data** (planned feet, touch, baked hits): `src/engine/sound/Foley.ts` (T30) |
+| Score | one piano + strings score for every video (12-05) | **Its own small ensemble written for each video's world** (`--prompt-file docs/<video>/score_prompt.txt`, 12-11), unresolved ending |
+| Walk timing | "24-frame walk" (biomechanical-acting) | **A calm walk is 16 to 19 frames a step**; 12 frames a step is hurried; walks are planned journeys (`planRoute`, T13) |
+| Held and touching hands | named poses `staff`, `spear`, `praying`, `iconBlessing`; hand targets by eye | **A plan from `src/engine/hands/TwoHands.ts`** (T10); those named poses fold the elbow inward and are not used in new scenes |
+| Hand size | "about 1/3 of the head width" (v2 §5) | **Sized to the forearm**: `handSize 1.15` full body, 1.0 close; `hands: 'defined'` (12-18) |
+| People in a new video | `<Person>` / `ActingPerson` with switches set per video | **`LampstandStyle` + `LampRig` + `lampLook`** (the one switch, T04) |
+| Extras | hand-made looks per video | **`castPerson` / `castCrowd`** with a casting card (T08); named figures from `loreCast` |
+| Camera framing | `frameOn` (exact only for a level camera) | **`frameExact` and the rest of `CameraStd.ts`** (T23); every move says why |
+| Fast-move blur | `<SubframeBlur>`, Remotion's motion-blur package | **`moveBlur` -> `<StdShot blur>`** (T23) |
+| Before any scene code | shot list, then code | **An animatic first** (`tools/make_animatic.ts`, T24), reviewed and written up |
+| Transitions | a whoosh and a whip on most cuts | **The hard cut on the beat is the default**; special transitions at most 30 % of cuts and planned in the animatic (T24) |
+| Text sizes | font sizes chosen per video (caption 112, labels by eye) | **Cap heights from `WordsStd.ts`**, text from `WordsKit.tsx`, measured by `qa_text_size.py` (T25) |
+| Scripture on screen | a page drawn per video | **`<VerseCard>`**: one design in every video (T25) |
+| Effects | added shot by shot | **ONE planned spectacle a video** (`SpectaclePlan.ts`, T26) and ONE hero moment (`HeroMoment.ts`, T14), both found at script time |
+| The opening | the first idea, if it passes | **Five first frames, ranked, one pick, a logged prediction** (`tools/hook_lab.py`, T28) |
+| The script before recording | `qa_script.py` 85 or more | **Also a stranger test, a picture board and the gate** (T27); the answer is the LAST line; no second question in the last 12 s |
+| The read | plain script to the voice, one take | **A performance sheet, three takes, the take picker** (T31) |
+| Samples | waived (12-05) | Still waived for videos. **A LOOK change needs a sample sheet and the owner's yes before it is used** |
+| The numbers | a note in a log | **`docs/<video>/stats.json` + `retention_sheet.md`** (T29); one change a video; a rule after three videos agree |
+
+**Built but OFF until the owner says yes or picks** (do not use in a video): the light plan on figures (T21) · cloth
+simulation (T12) · turned views `yaw` (T05) · bodies that bend (T06) · proportions `grown` / `adult` and the adult face
+(T07) · women's long hair, lashes, child bodies (T08) · face age lines and teeth (T11) · the longer step (T13) ·
+stepped bodies "on twos" (T14).
+
 Still open (ask the owner; don't decide alone): plain Greek cross on Byzantine domes; the narrator monk on screen; channel name
 (CLAUDE.md 12-05 open questions).

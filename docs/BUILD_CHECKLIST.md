@@ -1,0 +1,85 @@
+# The build checklist: a video from idea to upload
+
+Christian channel. Written by `python tools/checklist.py --write-md` from the list inside that tool: change the tool, not this page.
+For one video: `python tools/checklist.py <video> --comp <Comp>` prints which steps are DONE, which are MISSING and what comes NEXT.
+A step marked *(if needed)* applies only when the video has that thing. LOOK = only a person can judge it.
+
+## A. IDEA AND SCRIPT
+
+| # | Step | Load | Run | Leaves behind | Remember |
+|---|---|---|---|---|---|
+| A1 | Pick the idea | apostolic-shorts (High-Intrigue standards), memory: broad growth ideas | `docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>` | `docs/{v}/research.md`; `docs/{v}/script.md` | a famous story anyone gets in one second; a hidden detail; one message |
+| A2 | Research brief and claim ledger | scholar-script (COMMON_TRAPS) | `python tools/qa_claims.py voiceover/scripts/{v}.txt docs/{v}/claims.md --sources` | `docs/{v}/claims.md` | score 100, no FAIL; every B or C claim goes to the owner |
+| A3 | Shape of this video (so no two are alike) | variation-engine | `python tools/plan_variation.py --type <t> --suggest --dur <s>, then --check, then --add` | `docs/variation_log.md` | a row in the variation log |
+| A4 | Write the script as a shot table | retention-script, CLARITY_PASS | `python tools/qa_script.py voiceover/scripts/{v}.txt --answer "..."` | `voiceover/scripts/{v}.txt`; `docs/{v}/script.md` | 85 or more, no FAIL; the answer is the LAST line; no second question in the last 12 seconds |
+| A5 | A stranger hears it once (cold reader) | retention-script (cold reader section) | `python tools/cold_reader.py template|prompt|score` | `docs/{v}/intent.json`; `docs/{v}/cold_read_*.json` | write intent.json FIRST; fix every line where the reader was lost; a new reader each time |
+| A6 | The first 7 seconds: plan and score | HOOK_MASTER_SKILL.md, swipe-stopper (PLAYBOOK_0_7S) | `python tools/hook_scorecard.py --script voiceover/scripts/{v}.txt --plan docs/{v}/hook_plan.json` | `docs/{v}/hook_plan.json` | print the [3-SECOND HOOK AUDIT]; 85 or more |
+| A7 | Five first frames, one pick, one prediction | swipe-stopper (hook lab section) | `python tools/hook_lab.py {v} --log` | `docs/{v}/hook_lab.json`; `docs/{v}/hook_lab.md`; `docs/opener_log.md` | never build the first idea; the prediction is logged BEFORE the video is made |
+| A8 | The four aims, with their evidence, shown to the owner | retention-script | `python tools/script_gate.py {v} --answer "..."` | LOOK | structure, claims, cold reader, pictures; the owner says yes to the script |
+
+## B. PLAN THE PICTURE (no scene code yet)
+
+| # | Step | Load | Run | Leaves behind | Remember |
+|---|---|---|---|---|---|
+| B1 | Animatic: the whole video as block figures | shot-design (CAMERA_DOCTRINE), creative-visuals, staging-logic | `npx tsx tools/make_animatic.ts docs/{v}/animatic.json --render` | `docs/{v}/animatic.json`; `docs/{v}/animatic_review.md` | no FAIL; keep every version; transitions are planned here |
+| B2 | A picture for every line (more than one kind) | creative-visuals, shot-design (VISUAL_STORYTELLING) | `python tools/picture_board.py check docs/{v}/animatic.json` | `docs/{v}/animatic.json` | four rungs or more, three not literal, a proof by 7 s |
+| B3 | Camera checks on the plan | shot-design (CAMERA_LANGUAGE_CARD) | `python tools/qa_camera_plan.py --name {v}` | `docs/{v}/shots.json` | continuity, the camera card, eye trace |
+| B4 | Era card, casting cards, object cards | object-truth (CASTING_PROTOCOL, BIBLE_SCENE_ACCURACY_CHECKLIST), src/lore | `npx tsx tools/qa_cast.ts; npx tsx tools/qa_props.ts --card <id>; npx tsx tools/qa_sets.ts --card <id>` | `docs/{v}/*.md` | every person on screen, also the vague ones; every focal object |
+| B5 | Colour script (3 to 5 acts) | painted-light, pro-look | `npx tsx tools/qa_light.ts --script; save docs/{v}/colour_script.json` | `docs/{v}/colour_script.json` | no family over 60 %; a grade alone is refused |
+| B6 | ONE hero moment and ONE spectacle, planned now | animation-physics, pro-vfx (section 3b) | `npx tsx tools/qa_poses.ts --hero; npx tsx tools/qa_spectacle.ts` | `docs/{v}/*.md`; `docs/{v}/*.md` | they need 2.5 to 5 s each: found at script time, not at build time |
+
+## C. VOICE
+
+| # | Step | Load | Run | Leaves behind | Remember |
+|---|---|---|---|---|---|
+| C1 | Performance sheet for the read | viral-polish (VOICE_EDITING) | `python tools/voice_sheet.py voiceover/scripts/{v}.txt --name {v}` | `docs/{v}/performance_sheet.md` | give it to the owner WITH the plain script; ask for three takes |
+| C2 | The owner records (ElevenLabs, Marcus, v4) | - | `the owner sends the audio` | `public/audio/{v}*.mp3` or `voiceover/output/{v}*.mp3` or `voiceover/output/{v}*.wav` or `public/{v}/voice.mp3` | only the owner can do this |
+| C3 | Word timings from what was heard | - | `python tools/stt.py <take>.mp3 voiceover/output/{v}_<take>_words.json` | `src/data/{v}_words.json` or `voiceover/output/{v}*_words.json`; `public/audio/{v}*.mp3` or `voiceover/output/{v}*.mp3` or `voiceover/output/{v}*.wav` or `public/{v}/voice.mp3` | every cut and gesture is keyed to these (timings without a recording are only an estimate) |
+| C4 | Choose the takes line by line *(if needed)* | viral-polish (VOICE_EDITING) | `python tools/take_picker.py docs/{v}/performance_sheet.json --takes ... --audio ...` | `docs/{v}/takes.md` | needed when there is more than one take; listen to the LISTEN FIRST lines |
+| C5 | Pauses, pace, lip sync | viral-polish | `python tools/voice_edit_clean.py ...; python tools/qa_pacing.py ...; bash tools/lipsync.sh ...` | `src/data/{v}_words.json`; `src/data/{v}_mouth.json` | cuts only inside silence; never a time-stretch |
+| C6 | Animatic again with the real voice | shot-design | `npx tsx tools/make_animatic.ts docs/{v}/animatic.json --render` | LOOK | real timings change which shots are too long |
+
+## D. BUILD
+
+| # | Step | Load | Run | Leaves behind | Remember |
+|---|---|---|---|---|---|
+| D1 | People through the ONE switch | channel-vision FIRST, body-language, face-acting, animation-physics | `src/engine/Lampstand.tsx: LampstandStyle + LampRig + lampLook` | `src/{v}/**/*.tsx` | code_check warns when a new video folder skips the switch |
+| D2 | Cast, places, objects, land and light from the kits *(if needed)* | object-truth, scene-detail, living-world, painted-light | `castPerson / heroSet / KitProp / LandscapeShot / lightPlan / planCrowd` | `src/{v}/**/*.ts*` | start from the shelf, never from an empty file |
+| D3 | Walks, hands, touch, physics, animals from the planners *(if needed)* | animation-physics (04, 09), tool-handling, motion-lab | `planRoute / TwoHands plans / TouchScene / bakeAt / planQuad` | `src/{v}/**/*.ts*` | nothing slides, nothing is placed by eye |
+| D4 | Camera from the one standard *(if needed)* | shot-design | `src/engine/camera/CameraStd.ts` | `src/{v}/**/*.ts*` | every move says why |
+| D5 | Words on screen from the kit | creative-visuals | `src/engine/words/WordsKit.tsx (VerseCard, KeyWord, LampCaptions)` | `src/{v}/**/*.tsx` | sizes are never chosen by eye |
+| D6 | Sound planned from the scene | sound-design, viral-polish, channel-growth | `planSound + src/engine/sound/Foley.ts; python tools/make_score.py --prompt-file docs/{v}/score_prompt.txt` | `src/{v}/**/*.ts*`; `docs/{v}/score_prompt.txt` | no thuds; the voice alone under the hook sentence; its own score |
+| D7 | After each scene: look at full-size stills | frame-critic, object-truth, staging-logic | `npx remotion still {c} out/x.png --frame=N --gl=angle` | LOOK | fix what a rule already covers without asking |
+
+## E. CHECK AND FINISH
+
+| # | Step | Load | Run | Leaves behind | Remember |
+|---|---|---|---|---|---|
+| E1 | Draft render with the checks riding along | frame-critic | `bash tools/render_qa.sh {c} out/{v}_v1.mp4` | `out/{v}*.mp4` | never two renders at once |
+| E2 | The audit of the solved rig | frame-critic (RIG_AUDIT) | `GL=angle node tools/probe_scene.mjs {c} --every 3; node tools/qa_rig.mjs out/qa/{c}_probe.json --evidence 8` | `out/qa/{c}_probe.json` | look at every evidence picture; with walkers also qa_walk, with touch qa_contact, always qa_fingers |
+| E3 | All checks in one | frame-critic | `python tools/qa_all.py out/{v}_v1.mp4 --comp {c} --scenes src/{v}/<Scenes>.tsx` | `out/qa/{v}*_*.txt` | fix every FAIL and every real WARN; re-render only the changed frames |
+| E4 | The owner's eye | frame-critic (OWNER_EYE_CHECKLIST), channel-vision (immersion pass) | `a 1-fps sheet of the WHOLE video and full-size frames of every weak second` | LOOK | every correction the owner has ever given |
+| E5 | Master and the final gate | viral-polish, sound-design | `sound_premix.py --stems, sound_mix_master.py; python tools/qa_all.py final.mp4 --final --comp {c}` | `out/{v}*final*.mp4`; `out/{v}_stem_vo.wav` | -14 LUFS, true peak -1 or lower; the phone speaker row runs when the stems exist |
+| E6 | After a change to a shared rig file *(if needed)* | frame-critic | `GL=angle node tools/qa_golden.mjs` | LOOK | must print PASS: finished videos never change |
+
+## F. PACKAGE AND UPLOAD
+
+| # | Step | Load | Run | Leaves behind | Remember |
+|---|---|---|---|---|---|
+| F1 | Thumbnail (3 words at most) | apostolic-shorts (THUMBNAILS), channel-growth | `src/components/ThumbKit.tsx; the hook lab already ranked three` | `src/{v}/*Thumb*.tsx` | no Orthodox cross; check arms and props at full size |
+| F2 | Title, description, pinned comment, captions file | channel-growth (PACKAGING_CHECKLIST), scholar-script (sources) | `python tools/make_srt.py ...; python tools/qa_package.py docs/{v}/youtube.md` | `docs/{v}/youtube.md` | 1 to 2 sentences, one sources line, 3 hashtags; full sources in the pinned comment |
+| F3 | Upload checklist and the disclosure boxes | variation-engine (YOUTUBE_RULES) | `the PRE-UPLOAD CHECKLIST; tick "altered or synthetic" for the AI score` | LOOK | only the owner uploads |
+| F4 | Logs and lessons | apostolic-shorts (LESSONS.md) | `docs/opener_log.md, docs/engagement_log.md, docs/variation_log.md; a "Caught and fixed" list for the owner` | `docs/opener_log.md`; `docs/engagement_log.md` | qa_all --final checks the log rows |
+
+## G. AFTER THE UPLOAD
+
+| # | Step | Load | Run | Leaves behind | Remember |
+|---|---|---|---|---|---|
+| G1 | The owner sends the numbers | - | `python tools/yt_stats.py manual {v} --stayed .. --avg-viewed .. --curve ..` | `docs/{v}/stats.json` | stayed to watch, average viewed, the curve |
+| G2 | The curve beside what was said and shown | retention-script (after every upload) | `python tools/retention_sheet.py {v} (+ --strip)` | `docs/{v}/retention_sheet.md` | write `shots` by eye from the strip; ONE change for the next video; a rule only after three videos agree |
+
+## Three rules for the whole list
+
+1. No scene code before stage B is done. The animatic costs a minute; a wrong shot costs an hour.
+2. The owner is asked only for: a yes to the script, the recording, a pick between look options, and the upload. Everything a rule already covers is fixed without asking.
+3. A step that is skipped is said out loud in the delivery note, with the reason.

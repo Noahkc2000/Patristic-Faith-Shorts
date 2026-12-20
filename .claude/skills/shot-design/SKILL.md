@@ -19,7 +19,7 @@ Use this there only if the owner says so. It works WITH: swipe-stopper + HOOK_MA
 1. **Beat list** from the word timings: one row per spoken idea (≈ 1.5–3 s each).
 2. **Coverage pick** per beat from the menu (§1). Fill the per-video budget (§8).
 3. **Blocking plan**: a top-down sketch in the shot list (positions in metres), so people stand in depth (§2).
-4. **Camera per shot**: size, angle, lens, move, start/end word (§3, §4), written as `frameOn` / `overShoulder` / `camPath` keys.
+4. **Camera per shot**: size, angle, lens, move, start/end word (§3, §4), written as `frameOn` / `overShoulder` / `camPath` keys (NEW scenes, 2026-12-20: `frameExact`, `camSpring`, `springMove` and the rest of `src/engine/camera/CameraStd.ts`; `frameOn` is only exact for a level camera).
 5. **Composition check** at the first and last frame of every move (§5), captions included.
 6. **Render a stills sheet → run `python3 tools/qa_shots.py draft.mp4 --sheet out/<name>_shots.png`** → fix every WARN you can.
 

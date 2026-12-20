@@ -7,6 +7,10 @@ Channel rules never cross: a skill marked ✝ is Christian-only, ✦ Stickman-on
 
 ## Christian channel (Apostolic / Patristic Faith Animated)
 
+**Since 2026-12-20 the step-by-step list for this channel is `docs/BUILD_CHECKLIST.md`** (`python tools/checklist.py <video> --comp <Comp>`
+prints what is done, missing and next). The table below stays as the map of which skill belongs to which stage; where the two
+differ, the checklist is newer and wins.
+
 | # | Stage | Load / run (in order) | Evidence it was done |
 |---|---|---|---|
 | C0 | Any video request | `HOOK_MASTER_SKILL.md` (mandatory) · `docs/RULES_CURRENT.md` · ✝ `apostolic-shorts` (+ its LESSONS.md) | `[3-SECOND HOOK AUDIT]` printed first |

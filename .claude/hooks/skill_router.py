@@ -70,7 +70,7 @@ ch = ('3D ANIMATION CHANNEL "HARD TO FATHOM" (formerly Linchpin; tactile 3D "hid
 
 stages = []
 def has(rx): return re.search(rx, p) is not None
-new_video = has(r'\b(new video|make (a|the|this|my)? ?(video|short)|create (a|the)? ?(video|short)|idea|script|write)\b')
+new_video = has(r'\b(new video|next video|plan (the|a|my|our)? ?(next )?(video|short)|make (a|the|this|my)? ?(video|short)|create (a|the)? ?(video|short)|idea|script|write)\b')
 if new_video: stages.append('idea')
 if has(r'\bmp3|voice ?over|\bvo\b|elevenlabs|recorded|record(ing)?\b'): stages.append('voice')
 if new_video or has(r'\b(fix|change|redo|scene|shot|angle|camera|background|set|sky|tree|mountain|tomb|arm|hand|face|expression|pose|walk|prop|holding|light)'):
@@ -78,6 +78,9 @@ if new_video or has(r'\b(fix|change|redo|scene|shot|angle|camera|background|set|
 if new_video or has(r'\b(render|re-?render|draft|final|deliver|master|send)\b'): stages.append('qa')
 if has(r'\bthumbnail|banner|profile pic'): stages.append('thumb')
 if has(r'\b(film(ed)?|phone (video|clip)|acted|act it out|my clip)\b'): stages.append('ref')
+# Ultra T33 (2026-12-20): the owner sends a video's numbers -> the analytics loop, not a rebuild
+numbers = has(r'\b(my numbers|the numbers|analytics|retention|stayed to watch|\d+ ?% (stayed|viewed|swiped)|swiped away|viewed vs|average (percentage )?viewed|retention curve|studio (numbers|stats))')
+if numbers: stages = ['numbers'] + [x for x in stages if x in ('idea',)]
 if not stages: stages = ['build', 'qa']
 
 C = {
@@ -89,6 +92,14 @@ C = {
  'thumb': 'apostolic-shorts references/THUMBNAILS.md + src/components/ThumbKit.tsx (≤ 3 words, one lit face, no Orthodox cross, arms/props check at full size)',
  'ref': '/act-it-out (tools/ref_motion.py → refAt in src/engine/RefMotion.ts; ikLimited + reverence guard still win)',
 }
+# Ultra T33 (2026-12-20): the router named none of the tools built on 2026-12-18..20. One checklist is the map; each stage
+# names the new first step. Kept short on purpose: the detail is in docs/BUILD_CHECKLIST.md and CLAUDE.md.
+C['base'] += ' · docs/BUILD_CHECKLIST.md = the ONE list from idea to upload: `python tools/checklist.py <video> --comp <Comp>` prints what is done, what is missing and what is next'
+C['idea'] += ' · ULTRA: stranger test + picture board + the gate (tools/cold_reader.py, picture_board.py, script_gate.py; /engage 5e) · five first frames (tools/hook_lab.py <video> --log; 5f) · the performance sheet (tools/voice_sheet.py; 5g) · the answer is the LAST line'
+C['voice'] += ' · ULTRA: tools/voice_sheet.py BEFORE recording, three takes, tools/take_picker.py after; cuts only inside silence (voice_edit_clean.py), never a time-stretch; names in voiceover/pronunciations.json'
+C['build'] = ('ULTRA: ANIMATIC FIRST, no scene code before it (npx tsx tools/make_animatic.ts docs/<video>/animatic.json --render) · people through the ONE SWITCH src/engine/Lampstand.tsx (LampstandStyle + LampRig + lampLook) · start from the kits, never an empty file: castPerson, heroSet, KitProp / scatterRoom, LandscapeShot, lightPlan, planCrowd, planRoute, TwoHands plans, TouchScene, bakeAt, planQuad, CameraStd, WordsKit, SpectaclePlan, Foley.ts · ' + C['build'])
+C['qa'] += ' · ULTRA: `python tools/qa_all.py <mp4> --comp <Comp>` adds the rig audit, fingers, walk, contact, camera plan and text size · `GL=angle node tools/qa_golden.mjs` after ANY edit to a shared rig or engine file · frame-critic OWNER_EYE_CHECKLIST on every draft · the final gate runs the phone speaker check when the stems exist'
+C['numbers'] = 'the ANALYTICS LOOP: `python tools/yt_stats.py manual <video> --stayed .. --avg-viewed .. --curve "t:%,.."` -> `python tools/retention_sheet.py <video>` (+ `--strip`, write `shots` by eye) -> docs/WHAT_HOLDS_OUR_VIEWERS.md · `python tools/diagnose_retention.py` (hook problem or promise problem?) · put the real number beside the prediction in docs/opener_log.md · ONE change for the next video; a belief becomes a rule after three videos agree; never delete and re-upload a Short'
 S = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · skill stickman-videos (+ LESSONS.md, references/PRE_RENDER_CHECKLIST.md)',
  'idea': 'skill retention-script (`python3 tools/qa_script.py <script.txt> --stickman` ≥ 85) · skill original-shorts-storyteller (claim ledger, 2 sources per claim, the Fork) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md`',
@@ -117,6 +128,7 @@ X = {
  'ref': 'skill motion-lab /act-it-out (reference timing only)',
 }
 M = X if x3d else J if jobs else S if stick else C
+M.setdefault('numbers', '`python tools/diagnose_retention.py --stayed <%> --dur <s> --curve "t:%,.."` (a hook problem or a promise problem?) · one change per video; a rule only after three videos agree; never delete and re-upload a Short')
 if SESSION:
     try:
         try:
@@ -131,7 +143,7 @@ if SESSION:
         pass
 lines = [f'SKILL ROUTER (docs/VIDEO_PIPELINE.md) — channel: {ch}. Load these BEFORE working; say which you loaded:',
          f'• always: {M["base"]}']
-names = {'idea': 'idea/script', 'voice': 'voice/timings', 'build': 'build/fix', 'qa': 'render/QA/deliver', 'thumb': 'thumbnail', 'ref': 'video reference'}
+names = {'numbers': 'the numbers came in', 'idea': 'idea/script', 'voice': 'voice/timings', 'build': 'build/fix', 'qa': 'render/QA/deliver', 'thumb': 'thumbnail', 'ref': 'video reference'}
 for s in dict.fromkeys(stages):
     lines.append(f'• {names[s]}: {M[s]}')
 if x3d and re.search(r'full[- ]?(size|render|quality|version|animation)|re-?render|render (it|the|my)|on (my|this|the) pc', p):

@@ -1,0 +1,23 @@
+{
+ "line1_subject": "a son who asks to bury his father",
+ "familiar_named": "",
+ "hook_kind": "concrete",
+ "first_instalment": "Let the dead bury",
+ "key_word": "bury",
+ "answer": "He isn't against fathers",
+ "paid": "wake them",
+ "promise": "Jesus really said it, and it was not heartless: the verse is on screen by 2.5 s, the word FIRST and the same-day burial custom show why, and the answer comes at about 70 %",
+ "sound_frame0": "the narrator's first word at 0.15 s; under it only one soft wash of lake water and the boat's hull scraping on shingle (real recordings, no hit); the ambience starts after the hook sentence",
+ "event_by_1_3s": "Jesus turns His head to the son on 'bury' (1.0 s) and the boat lurches free behind them",
+ "alive_second1": "a slow push in from frame 0; the water moves; cloth and hair in a light wind",
+ "text_by_0_5s": "the headline from frame 0 (word captions stay off until the first cut)",
+ "cut1_at": 2.2,
+ "beats_2_7s": 3,
+ "lit_subject": "low morning sun from the left on the faces, the bright lake behind; luma about 90, range about 170",
+ "frame0_subject": "the son, close, facing us, pointing home; Jesus behind his shoulder",
+ "subject_match": true,
+ "familiar_shown": true,
+ "cut1_keeps_subject": true,
+ "_from": "hook lab (Ultra T28): candidate B, the pick. Written by the build checklist dry run (Ultra T33), 2026-12-20.",
+ "headline": "LET ME BURY MY FATHER FIRST"
+}

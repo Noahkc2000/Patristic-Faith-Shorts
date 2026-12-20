@@ -1,0 +1,61 @@
+{
+ "video": "bury",
+ "dur": 52.4,
+ "acts": [
+  {
+   "id": "the shore: the request and the hard answer",
+   "from": 0,
+   "to": 6.9,
+   "light": "sun",
+   "dominant": "cyan-blue",
+   "second": "orange-brown",
+   "warm": 28,
+   "value": 66,
+   "change": "first"
+  },
+  {
+   "id": "a funeral in the village, the tomb outside it",
+   "from": 6.9,
+   "to": 21.7,
+   "light": "sun",
+   "dominant": "orange-brown",
+   "second": "cyan-blue",
+   "warm": 72,
+   "value": 70,
+   "change": "place"
+  },
+  {
+   "id": "the father, alive, in his house by a lamp",
+   "from": 21.7,
+   "to": 31.5,
+   "light": "lamp",
+   "dominant": "orange-brown",
+   "second": "red",
+   "warm": 84,
+   "value": 38,
+   "change": "place"
+  },
+  {
+   "id": "the hillside: \"seek first\"",
+   "from": 31.5,
+   "to": 39.7,
+   "light": "sun",
+   "dominant": "green",
+   "second": "cyan-blue",
+   "warm": 26,
+   "value": 64,
+   "change": "place"
+  },
+  {
+   "id": "the grey town: the spiritually dead (colour comes back only in the last second)",
+   "from": 39.7,
+   "to": 52.4,
+   "light": "overcast",
+   "dominant": "neutral",
+   "second": "cyan-blue",
+   "warm": 22,
+   "value": 52,
+   "change": "weather"
+  }
+ ]
+}

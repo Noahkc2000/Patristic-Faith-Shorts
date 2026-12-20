@@ -258,7 +258,7 @@ letters, size 112 auto-shrink, placed at y 62–72 % (`CAPTION_LOCK`, viral-poli
 for the first ~1.5 s per HOOK_MASTER), 2–4 emphasis words, hard swap + 3-frame pop (no fades), never split a name, never on a
 face, safe zone (not bottom ~22%, right ~15%, top ~8%), exact to the VO; `scrim` on bright frames.
 Audio: a quiet STORY SCORE composed to the VO (2026-12-05 standard); continuous room tone per space (300–500 ms crossfades, never digital silence); effects per the
-viral-polish SoundEngine (whoosh 2 frames before cuts/whips, pops on labels, thuds on impacts, 1–2 risers into twists, ambience;
+viral-polish SoundEngine (whoosh 2 frames before cuts/whips, pops on labels, ambience; **NO thuds on impacts and NO sub hits on this channel, owner 2026-12-12**; the voice alone under the hook sentence, 2026-12-14; action sounds read from the picture's data with `src/engine/sound/Foley.ts`, 2026-12-20;
 effects −14…−22 dB, MusicBed −28 ducking to −38 under the voice), high-passed 120–150 Hz; VO 2:1 compression + mild de-ess;
 audio runs to the last frame with a 0.25 s micro-fade (hidden ending). Pipeline (copy the moral versions per video and rename): `tools/sfx_<name>.py` → `tools/mix_moral2.py`
 → `tools/master_moral2.sh` (hard-codes `public/moral/voice.mp3` and `out/moral2_*` — parameterise when copying).

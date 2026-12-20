@@ -42,7 +42,7 @@ Human facial muscles are small, fast, and non-linear. Enforce these exact frame 
 Maintain grounded anatomical silhouettes across all stances:
 - **Contraposto Idle (Standing):** Never stand with locked symmetrical knees and parallel shoulders. Angle the pelvis `3°`, counter-angle shoulders `-3°`, place weight on one leg, and subtly shift weight every `120–180 frames` (`4–6s`).
 - **Walk & Run Cycles:**
-  - **Walk (`24 frames` per full 2-step cycle at 30fps):** Include clear Contact, Down (lowest hip point, knee bend), Passing, and Up (highest hip point) poses. Arms swing in strict opposition to legs (`left leg forward = right arm forward`).
+  - **Walk (`24 frames` per full 2-step cycle at 30fps = a HURRIED walk; a calm walk is 32 to 38 frames a cycle, 16 to 19 a step. Christian channel, 2026-12-19: plan every walk of more than two steps with `planRoute`, src/engine/motion/Locomotion.ts):** Include clear Contact, Down (lowest hip point, knee bend), Passing, and Up (highest hip point) poses. Arms swing in strict opposition to legs (`left leg forward = right arm forward`).
   - **Run (`16 frames` per cycle):** Include a `2–3 frame` airborne suspension phase where both feet leave the ground, forward torso lean (`12°–18°`), and tighter elbow bend (`~75°`).
 - **Sitting & Kneeling:** Compress hip height smoothly (`10–14 frames`), hinge torso forward `15°–20°` during descent to keep center of gravity over the feet/knees, then straighten spine once seated.
 - **Flinch, Recoil & Fall:**
