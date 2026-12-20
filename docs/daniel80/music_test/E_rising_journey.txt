@@ -1,0 +1,11 @@
+Original underscore for a {length}-second narrated short about the prophet Daniel: a boy taken captive to Babylon, the night the city fell, rivals at court, a king's ban on prayer, an old man kneeling at his open window, a night in the lions' pit, and the dawn. RISING JOURNEY score with quiet momentum: a low string ostinato (cellos, short soft repeated notes), a hammered dulcimer or santur playing a simple travelling melody, soft hand drums (frame drum and a low tom played with fingers, never loud), a French horn or low brass pad used sparingly for warmth. An adventure told quietly: it keeps moving and keeps growing a little; about 92 bpm; Aeolian mode. It must stay under a narrator: no big hits, no cymbal crashes. Instrumental only, no vocals, no lyrics, no choir words. NO risers, NO trailer hits, NO deep booms, NO sub-bass drops, NO epic drums. It sits quietly under a narrator's voice: leave the middle register clear for speech, keep melodies sparse.
+0-3 s: almost nothing: the cello ostinato very soft, alone; the narrator speaks alone.
+3-8 s: the dulcimer states the travelling melody once; hand drum barely touched.
+8-11 s: darker: the ostinato drops an octave, the drum becomes a slow heartbeat.
+11-18 s: the ostinato tightens, the dulcimer melody returns a step higher, a little urgent.
+18-25 s: the drums stop; held strings and a slow dulcimer phrase, reverent.
+25-30 s: low held horn and cellos, heavy and sad, no pulse.
+30-34 s: the ostinato rushes back with the drum, then cuts off.
+34-38 s: warm horn and strings, relieved, still.
+38-42 s: the ostinato and the melody return together and climb.
+42-{length} s: a warm full swell of strings, horn and dulcimer on the reveal near 44.6 s, then UNRESOLVED: no final cadence, no slowing, no fade, it stops mid-phrase in the same texture as the opening so it loops seamlessly.

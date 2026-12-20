@@ -1,0 +1,11 @@
+Original underscore for a {length}-second narrated short about the prophet Daniel: a boy taken captive to Babylon, the night the city fell, rivals at court, a king's ban on prayer, an old man kneeling at his open window, a night in the lions' pit, and the dawn. STILL AWE score, almost ambient: a very soft sustained string bed (violas and cellos, no vibrato), a concert harp playing single slow notes, a bowed vibraphone or glass tone, one distant soft bell. Vast, reverent, spacious, like standing in a huge quiet room at night; very slow (about 56 bpm, almost no pulse), open fifths and suspended chords that never quite resolve. Very few notes. No rhythm section at all. Instrumental only, no vocals, no lyrics, no choir words. NO risers, NO trailer hits, NO deep booms, NO sub-bass drops, NO epic drums. It sits quietly under a narrator's voice: leave the middle register clear for speech, keep melodies sparse.
+0-3 s: one barely audible held string tone; the narrator speaks alone.
+3-8 s: the string bed opens to an open fifth; one harp note every two seconds.
+8-11 s: the bed sinks lower and darker, no harp.
+11-18 s: a suspended chord that leans and does not resolve; a bowed glass tone enters, uneasy but quiet.
+18-25 s: the purest moment: a single high sustained string note and three slow harp notes, like a prayer.
+25-30 s: the bed drops to a low hollow fifth, very quiet, sorrowful.
+30-34 s: the bed lifts a tone, the harp slightly quicker, then silence for half a second.
+34-38 s: a warm major chord appears for the first time, very soft.
+38-42 s: the chord slowly widens, a new string voice entering every two seconds.
+42-{length} s: the bed opens wide to a bright suspended chord with the single distant bell on the reveal near 44.6 s, then UNRESOLVED: no final cadence, no slowing, no fade, it stops mid-phrase in the same texture as the opening so it loops seamlessly.

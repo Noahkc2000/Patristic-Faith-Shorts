@@ -1,0 +1,11 @@
+Original underscore for a {length}-second narrated short about the prophet Daniel: a boy taken captive to Babylon, the night the city fell, rivals at court, a king's ban on prayer, an old man kneeling at his open window, a night in the lions' pit, and the dawn. CURIOUS INVESTIGATION score, light and forward-moving: pizzicato strings, a soft marimba or kalimba pattern like a clock quietly counting, light finger-snapped hand percussion, a clarinet or bass clarinet for small questioning phrases, pizzicato double bass. Playful-serious, like a detective working something out; about 100 bpm, steady pulse, minor mode with a raised sixth (Dorian). Never comic, never cartoon. Instrumental only, no vocals, no lyrics, no choir words. NO risers, NO trailer hits, NO deep booms, NO sub-bass drops, NO epic drums. It sits quietly under a narrator's voice: leave the middle register clear for speech, keep melodies sparse.
+0-3 s: almost nothing: two pizzicato notes and a tick of the marimba; the narrator speaks alone.
+3-8 s: the counting pattern starts on marimba with pizzicato strings answering; light and curious.
+8-11 s: the pulse drops to the bass alone, darker, a held low clarinet note.
+11-18 s: the pattern returns with a second layer, a little sly; clarinet asks a short question phrase twice.
+18-25 s: the pulse stops; sustained soft strings and a single slow marimba note, prayerful and still.
+25-30 s: hush: one low held string chord, a slow soft tick only.
+30-34 s: the pulse returns quicker and lighter, then stops dead.
+34-38 s: a warm held chord, the marimba plays three calm notes.
+38-42 s: the counting pattern returns and climbs step by step, adding one layer each bar.
+42-{length} s: the pattern arrives on a bright open chord with a single soft glockenspiel note on the reveal near 44.6 s, then UNRESOLVED: no final cadence, no slowing, no fade, it stops mid-phrase in the same texture as the opening so it loops seamlessly.

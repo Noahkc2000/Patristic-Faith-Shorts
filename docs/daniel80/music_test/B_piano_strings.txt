@@ -1,0 +1,11 @@
+Original underscore for a {length}-second narrated short about the prophet Daniel: a boy taken captive to Babylon, the night the city fell, rivals at court, a king's ban on prayer, an old man kneeling at his open window, a night in the lions' pit, and the dawn. Soft cinematic STORY SCORE: felt piano (close, warm, muted hammers) with a small warm string section and one solo cello. Tender, wondering, like a storyteller by lamplight; D minor turning toward F major. Instrumental only, no vocals, no lyrics, no choir words. NO risers, NO trailer hits, NO deep booms, NO sub-bass drops, NO epic drums. It sits quietly under a narrator's voice: leave the middle register clear for speech, keep melodies sparse.
+0-3 s: almost nothing: one soft felt-piano note and a held quiet string note; the narrator speaks alone.
+3-8 s: a simple curious felt-piano figure, three notes rising, about 80 bpm; strings barely breathing.
+8-11 s: darker: low strings alone, the piano drops to one low note.
+11-18 s: the piano figure returns a little restless; violas hold a questioning chord.
+18-25 s: everything thins to solo cello over two piano notes, slow and prayerful.
+25-30 s: sorrowful hush: low strings, the piano silent, one held chord.
+30-34 s: gentle urgency: the piano figure quicker, strings pulsing softly, then a full stop.
+34-38 s: quiet relief: warm strings and a few high piano notes.
+38-42 s: the three-note figure returns, building softly.
+42-{length} s: a gentle warm swell of strings with the piano's highest note on the reveal near 44.6 s, then UNRESOLVED: no final cadence, no slowing, no fade, it stops mid-phrase in the same texture as the opening so it loops seamlessly.

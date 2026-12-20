@@ -1,0 +1,11 @@
+Original underscore for a {length}-second narrated short about the prophet Daniel: a boy taken captive to Babylon, the night the city fell, rivals at court, a king's ban on prayer, an old man kneeling at his open window, a night in the lions' pit, and the dawn. QUIET MYSTERY score: something hidden is being uncovered. A plucked psaltery or zither playing a short five-note riddle motif that keeps returning slightly changed, a low breathy alto flute, muted pizzicato double bass walking slowly, a celesta or glass music-box tone for single surprising notes, very soft brushed frame drum like a held breath. Intriguing and a little suspenseful but never frightening: leaning minor-second and raised-fourth colours (D Phrygian dominant touched lightly), phrases that end on a question, small silences that make you lean in. About 76 bpm. Distinctive and strange in a beautiful way, not generic film music, no piano, no string pads. Instrumental only, no vocals, no lyrics, no choir words. NO risers, NO trailer hits, NO deep booms, NO sub-bass drops, NO epic drums. It sits quietly under a narrator's voice: leave the middle register clear for speech, keep melodies sparse.
+0-3 s: almost nothing: the riddle motif once on the psaltery, very soft, then air; the narrator speaks alone.
+3-8 s: the motif again with the pizzicato bass answering, one glass note that does not belong: curiosity.
+8-11 s: the bass alone, lower and slower, the flute breathes one dark note.
+11-18 s: light suspense: the motif repeats in a tighter loop, the bass creeps upward by half steps, a glass note on the off-beat.
+18-25 s: everything stops but the alto flute, slow and prayerful, with two soft psaltery notes.
+25-30 s: hush: a low held flute tone and a slow brushed drum, like waiting in the dark.
+30-34 s: the motif quickens and climbs, then cuts off into silence.
+34-38 s: the flute returns warm and calm; the bass rests.
+38-42 s: the riddle motif returns and for the first time starts to complete itself, one note longer each time.
+42-{length} s: the motif finally lands with a bright glass note and a warm low flute on the reveal near 44.6 s, then UNRESOLVED: no final cadence, no slowing, no fade, it stops mid-phrase in the same texture as the opening so it loops seamlessly.
