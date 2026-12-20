@@ -19,7 +19,7 @@ So this task adds four tools beside `tools/qa_script.py`, and two new rules insi
 | `tools/cold_reader.py` | Does a stranger who hears it ONCE get the message, the answer and every why? |
 | `tools/picture_board.py` | Is there one clear picture for every line, of more than one kind? |
 | `tools/script_gate.py` | The four aims and the clarity pass, in one block, each with its evidence |
-| `tools/qa_script_engine.py` | Self-test of all of the above: 37 checks |
+| `tools/qa_script_engine.py` | Self-test of all of the above: 40 checks |
 
 ## 2. The script against the real curve
 
@@ -28,6 +28,11 @@ So this task adds four tools beside `tools/qa_script.py`, and two new rules insi
 Viewers leave fastest at the start and ever more slowly after it, whatever is said. So a sentence is not judged against
 one flat rate. A smooth falling trend is fitted to the video's own curve after the hook (7 s), and a sentence is
 **costly** when it loses 1.4 times what the trend expects at that moment, and **holds** at 0.6 times or less.
+
+**The reading error (added 2026-12-20, task 29).** Both curves were read off a graph, and a graph moves in steps:
+Joseph's in steps of 0.7 points, Forgive's in steps of 0.3. A sentence whose loss differs from the trend by less than
+about one and a half steps proves nothing. The tool now marks those with a question mark (`costly?`, `holds?`).
+Three of the first findings from Joseph fell inside that error and were withdrawn; they are struck out below.
 
 ### Joseph (41.18 s, script score 100 on the written script)
 
@@ -41,17 +46,17 @@ After the hook (7 s) it loses **1.12 %** of its viewers a second and keeps **62 
 | 4 | 11.4-14.2 | 7.0 % | 2.21 | 2.41 | 0.9  | 8 | 6 | An angel says, "Take Mary as your wife." |
 | 5 | 14.6-16.1 | 2.8 % | 1.49 | 1.94 | 0.8  | 6 | 2 | He wakes up and does it. |
 | 6 | 16.5-18.0 | 2.1 % | 1.34 | 1.68 | 0.8  | 5 | 2 | Herod wants the child dead. |
-| 7 | 18.0-19.4 | 3.6 % | 2.10 | 1.47 | 1.4 **COSTLY** | 3 | 3 | "Flee to Egypt." |
+| 7 | 18.0-19.4 | 3.6 % | 2.10 | 1.47 | 1.4 costly? | 3 | 3 | "Flee to Egypt." |
 | 8 | 19.8-21.3 | 3.7 % | 1.98 | 1.28 | 1.5 **COSTLY** | 6 | 3 | He gets up that same night. |
 | 9 | 21.6-22.4 | 1.0 % | 1.33 | 1.16 | 1.1  | 2 | 1 | Herod dies. |
 | 10 | 22.4-23.4 | 1.4 % | 1.07 | 1.08 | 1.0  | 2 | 2 | "Go home." |
-| 11 | 23.7-24.4 | 0.2 % | 0.25 | 0.99 | 0.3 holds | 3 | 2 | He gets up. |
+| 11 | 23.7-24.4 | 0.2 % | 0.25 | 0.99 | 0.3 holds? | 3 | 2 | He gets up. |
 | 12 | 24.7-28.6 | 4.4 % | 1.06 | 0.83 | 1.3  | 10 | 4 | Three times Matthew writes the same words, "He got up." |
 | 13 | 28.9-32.5 | 1.9 % | 0.48 | 0.66 | 0.7  | 11 | 6 | Even when Jesus goes missing at 12, it's Mary who speaks. |
-| 14 | 32.9-35.9 | 2.9 % | 0.87 | 0.55 | 1.6 **COSTLY** | 10 | 3 | He doesn't say what he believes, he just gets up. |
-| 15 | 36.2-41.2 | 1.2 % | 0.24 | 0.47 | 0.5 holds | 15 | 6 | But the Bible does give him one word, the name he gave the boy, Jesus. |
+| 14 | 32.9-35.9 | 2.9 % | 0.87 | 0.55 | 1.6 costly? | 10 | 3 | He doesn't say what he believes, he just gets up. |
+| 15 | 36.2-41.2 | 1.2 % | 0.24 | 0.47 | 0.5 holds? | 15 | 6 | But the Bible does give him one word, the name he gave the boy, Jesus. |
 
-### Forgive (the live cut) (48.98 s, script score 92 before this task, 84 now)
+### Forgive (the live cut) (48.98 s, script score 84 (92 before this task))
 
 After the hook (7 s) it loses **1.10 %** of its viewers a second and keeps **54 %** of them to the end.
 
@@ -79,12 +84,14 @@ After the hook (7 s) it loses **1.10 %** of its viewers a second and keeps **54 
   Every one of these sentences had at least one picture word, so the data cannot say what a line with NO picture costs.
 - **The costliest line of all is Forgive's last line** (2.0 times expected), and the line before it is "God did just
   forgive.": the opening question, answered in its own words, 4 seconds before the end. Viewers heard the ending and left.
-- **Joseph's last line loses half of what is expected.** It tells the viewer something new ("the Bible does give him
-  one word").
+- ~~Joseph's last line loses half of what is expected.~~ Inside Joseph's reading error: not a finding. (What the
+  curve does show is that Joseph's last 40 % is almost flat.)
 - **A short line that only announces a story costs** (Forgive, "Jesus told this story.", 1.4 times).
-- **A summing-up line before the payoff costs** (Joseph, "He doesn't say what he believes, he just gets up.", 1.6 times).
-- **What holds:** a "But ..." or "Even ..." line that brings new information (0.4 and 0.7 times), and the short line
-  that completes a pattern the viewer has learned ("He gets up.", 0.3 times).
+- ~~A summing-up line before the payoff costs (Joseph, 1.6 times).~~ Inside the reading error: not a finding.
+- Joseph's one loss that stands is the second lap of its refrain ("He gets up that same night.", 1.5 times).
+- **What holds:** a turn that brings new information (Forgive: "The king forgives all of it and takes the whole loss
+  himself." 0.5 times; "But our debt isn't silver." 0.4 times). ~~The short third lap of Joseph's refrain (0.3
+  times)~~ is inside the reading error.
 - Both videos lose a little more than expected somewhere between 16 and 21 s. Two videos cannot say why.
 
 This is 24 sentences from two videos. It is a direction to test, never a law. The tool prints that line itself.

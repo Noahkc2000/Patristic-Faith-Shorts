@@ -21,6 +21,9 @@ import argparse
 import json
 import sys
 
+try: sys.stdout.reconfigure(encoding='utf-8')          # a Windows console cannot print the ≥ sign otherwise (2026-12-20)
+except Exception: pass
+
 A_STRONG, A_WEAK = 70.0, 60.0          # Galloway (O)
 B_HOLD, B_LEAK = 75.0, 62.0            # provisional (our curves: canon fell to ~65 by 8 s)
 BLEED_SLOPE = -0.9                     # points per second through the middle (provisional)

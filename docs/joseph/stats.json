@@ -1,0 +1,27 @@
+{
+ "title": "Joseph (the man who never speaks)",
+ "name": "joseph",
+ "version": "v3",
+ "uploaded": "2026-12-10",
+ "measured": "2026-12-14",
+ "script_md": "docs/joseph/script.md",
+ "stayed": 70.3,
+ "avg_viewed": 87.5,
+ "curve": "docs/joseph/retention_curve_2026-12-14.csv",
+ "source": "typed in from YouTube Studio",
+ "_sheet": {
+  "dur": 42.0,
+  "hold": 0.617,
+  "verdicts": [
+   "WORKING opening",
+   "LOOP / REWATCH"
+  ],
+  "costly_seconds": [],
+  "step": 0.7,
+  "costly_lines": [
+   "He gets up that same night."
+  ],
+  "holding_lines": []
+ },
+ "next_change": "Nothing in Joseph's curve stands out beyond the way the graph was read (steps of 0.7 points). Keep what it did: the first person stays on screen, a refrain the viewer can predict, and a last line that tells them something new. No change is taken from this video."
+}

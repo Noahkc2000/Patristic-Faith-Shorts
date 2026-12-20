@@ -90,6 +90,9 @@ def run(words_p, curve_p, name, hook, extra):
     dur = words[-1]['end']; end_t = min(dur, curve[-1][0])
     base = (1 - at(curve, end_t) / at(curve, hook)) * 100 / max(0.1, end_t - hook)      # the video's own rate after the hook, % a second
     rows = []; T = trend(curve, hook, end_t)
+    # THE CURVE'S READING ERROR: a curve read off a graph moves in steps (Joseph's: 0.7 points). A loss smaller than about
+    # one and a half steps away from what was expected cannot be told from the way the graph was read.
+    ds = sorted(set(round(abs(b[1] - a[1]), 2) for a, b in zip(curve, curve[1:]) if abs(b[1] - a[1]) > 0.05)); step = ds[0] if ds else 0.0
     for i, s in enumerate(S):
         t0, t1 = s[0]['start'], s[-1]['end']
         # a viewer who leaves decided a little earlier: count the loss from this sentence's first word to the NEXT sentence's first word
@@ -98,9 +101,12 @@ def run(words_p, curve_p, name, hook, extra):
         rate = (1 - r1 / r0) * 100 / span
         q = qr[i] if i < len(qr) and len(qr) == len(S) else {}
         exp = T((t0 + t1n) / 2)
-        rows.append({'i': i + 1, 't0': round(t0, 2), 't1': round(t1, 2), 'lost_pct': round((1 - r1 / r0) * 100, 2), 'rate': round(rate, 2), 'exp': round(exp, 2), 'x': round(rate / exp, 2) if exp > 0 else 0,
+        err = step / r0 * 100; lost = (1 - r1 / r0) * 100; x = rate / exp if exp > 0 else 0
+        sure = abs(lost - exp * span) >= 1.5 * err
+        rows.append({'i': i + 1, 't0': round(t0, 2), 't1': round(t1, 2), 'lost_pct': round(lost, 2), 'rate': round(rate, 2), 'exp': round(exp, 2), 'x': round(x, 2), 'err': round(err, 2), 'sure': bool(sure),
+                     'mark': 'hook' if t0 < hook else ('COSTLY' if x >= 1.4 and sure else 'costly?' if x >= 1.4 else 'holds' if x <= 0.6 and sure else 'holds?' if x <= 0.6 else ''),
                      'hook': t0 < hook, 'n': len(s), 'pic': q.get('pic'), 'abs': q.get('abs'), 'pos': round(t0 / dur, 2), 's': ' '.join(w['word'] for w in s)})
-    return {'name': name, 'dur': round(dur, 2), 'hook': hook, 'base_rate': round(base, 3), 'hold': round(at(curve, end_t) / at(curve, hook), 3), 'script_score': Q.get('score'),
+    return {'name': name, 'step': step, 'dur': round(dur, 2), 'hook': hook, 'base_rate': round(base, 3), 'hold': round(at(curve, end_t) / at(curve, hook), 3), 'script_score': Q.get('score'),
             'findings': Q.get('findings', []), 'rows': rows}
 
 def show(R):
@@ -108,9 +114,10 @@ def show(R):
     print(f"after the hook ({R['hook']:.0f} s) the video loses {R['base_rate']:.2f} % of its viewers a second and keeps {R['hold'] * 100:.0f} % of them to the end")
     print(' #   time         lost   %/s  trend   x   words pic abs  line')
     for r in R['rows']:
-        flag = '  hook ' if r['hook'] else (' COSTLY' if r['x'] >= 1.4 else ('  holds' if r['x'] <= 0.6 else '       '))
+        flag = f"{r.get('mark', ''):>7s}"
         print(f"{r['i']:2d}  {r['t0']:5.1f}-{r['t1']:5.1f}  {r['lost_pct']:5.1f}  {r['rate']:5.2f}  {r['exp']:5.2f} {r['x']:4.1f}  {r['n']:3d}  {str(r['pic'] if r['pic'] is not None else '-'):>3} {str(r['abs'] if r['abs'] is not None else '-'):>3} {flag} {r['s'][:92]}")
-    costly = [r for r in R['rows'] if not r['hook'] and r['x'] >= 1.4]
+    print(f"  this curve moves in steps of {R.get('step', 0):.1f} points: a mark with a ? is inside that reading error and proves nothing")
+    costly = [r for r in R['rows'] if r.get('mark') == 'COSTLY']
     print(f"costly lines after the hook: {len(costly)}" + (': ' + ', '.join('#' + str(r['i']) for r in costly) if costly else ''))
 
 def md(R):
@@ -118,7 +125,7 @@ def md(R):
          f"After the hook ({R['hook']:.0f} s) it loses **{R['base_rate']:.2f} %** of its viewers a second and keeps **{R['hold'] * 100:.0f} %** of them to the end.", '',
          '| # | Time | Lost | Rate, % a second | Expected then | Times expected | Words | Picture words | Line |', '|---|---|---|---|---|---|---|---|---|']
     for r in R['rows']:
-        tag = 'hook' if r['hook'] else ('**COSTLY**' if r['x'] >= 1.4 else ('holds' if r['x'] <= 0.6 else ''))
+        tag = {'COSTLY': '**COSTLY**'}.get(r.get('mark', ''), r.get('mark', ''))
         L.append(f"| {r['i']} | {r['t0']:.1f}-{r['t1']:.1f} | {r['lost_pct']:.1f} % | {r['rate']:.2f} | {r['exp']:.2f} | {r['x']:.1f} {tag} | {r['n']} | {r['pic'] if r['pic'] is not None else '-'} | {r['s']} |")
     return '\n'.join(L) + '\n'
 

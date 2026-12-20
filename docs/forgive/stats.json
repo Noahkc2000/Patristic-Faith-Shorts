@@ -1,0 +1,145 @@
+{
+ "title": "Forgive (couldn't God just forgive us?)",
+ "name": "forgive",
+ "version": "v10",
+ "uploaded": "2026-12-12",
+ "measured": "2026-12-14",
+ "script_md": "docs/forgive/script.md",
+ "notes": "Average viewed is about 77 % (read from Studio, rounded). Version 7 of the same video measured 50 % stayed to watch; the opening was rebuilt for version 8 and the numbers here are for the live version 10.",
+ "strip_image": "docs/forgive/retention_strip.jpg",
+ "stayed": 59.1,
+ "avg_viewed": 77.0,
+ "answer_at": 44.0,
+ "curve": "docs/forgive/retention_curve_2026-12-14.csv",
+ "source": "typed in from YouTube Studio",
+ "_sheet": {
+  "dur": 49.0,
+  "hold": 0.537,
+  "verdicts": [
+   "HOOK (frame 0) is the constraint",
+   "MID-CLIP CLIFF",
+   "SLOW BLEED",
+   "PROMISE PAID TOO LATE",
+   "EARLY BUMP (after the hook)",
+   "LOOP / REWATCH"
+  ],
+  "costly_seconds": [
+   7,
+   16,
+   17,
+   18,
+   19,
+   37,
+   38,
+   39,
+   44,
+   45,
+   46,
+   47,
+   48
+  ],
+  "step": 0.3,
+  "costly_lines": [
+   "Jesus told this story.",
+   "The cross is what it costs to forgive."
+  ],
+  "holding_lines": [
+   "The king forgives all of it and takes the whole loss himself.",
+   "But our debt isn't silver."
+  ]
+ },
+ "next_change": "For the next video (Bury): the line that answers the opening question is the LAST line, and the picture's payoff lands in the final second. Forgive answered in words at 45 s (\"God did just forgive.\") and showed its payoff picture at 46 s, then ran 3 more seconds and lost twice what the trend expects. Bury as written answers at about 38 s and then runs 12 more seconds on a second question, so its ending must be cut or re-ordered before it is recorded (the owner's call).",
+ "shots": [
+  {
+   "t": 0,
+   "picture": "Jesus on the cross in bright light, eyes on us",
+   "text": "COULDN'T GOD JUST FORGIVE US?"
+  },
+  {
+   "t": 3,
+   "picture": "NEW PLACE, NEW PERSON: over our shoulder, a debtor (a stranger) in a doorway",
+   "text": "OWES YOU: 1 YEAR'S WAGES"
+  },
+  {
+   "t": 6,
+   "picture": "the debtor alone, his hands open and empty"
+  },
+  {
+   "t": 8,
+   "picture": "insert: our hands wipe the wax tablet marked DEBT clean",
+   "text": "DEBT: WIPED"
+  },
+  {
+   "t": 10,
+   "picture": "the debtor walks out of the door, seen from behind",
+   "text": "FREE"
+  },
+  {
+   "t": 11,
+   "picture": "two tablets and a pile of silver coins; the word DEBT crosses from his tablet to ours",
+   "text": "IT DIDN'T VANISH, then THE DEBT -> YOU"
+  },
+  {
+   "t": 16,
+   "picture": "NEW PLACE, NEW PEOPLE: a street; Jesus tells the story to two listeners",
+   "text": "MATTHEW 18"
+  },
+  {
+   "t": 18,
+   "picture": "NEW PLACE AGAIN: a king's hall, over a servant's shoulder to the king on his throne",
+   "text": "10,000 TALENTS"
+  },
+  {
+   "t": 21,
+   "picture": "a great heap of silver; then the servant kneeling small before it, the king beyond",
+   "text": "about 60 million days' wages"
+  },
+  {
+   "t": 24,
+   "picture": "the king close, then closer; his hand moves",
+   "text": "MATTHEW 18:27"
+  },
+  {
+   "t": 26,
+   "picture": "the hall, wide; the heap is gone",
+   "text": "HE TAKES THE LOSS"
+  },
+  {
+   "t": 28,
+   "picture": "one tablet on blue-grey wood: DEBT, OURS"
+  },
+  {
+   "t": 30,
+   "picture": "NEW PLACE: a tomb with its stone shut, red flowers in front",
+   "text": "ROMANS 6:23, then DEATH"
+  },
+  {
+   "t": 34,
+   "picture": "Golgotha at dusk, three crosses, wide; then the middle cross closer"
+  },
+  {
+   "t": 37,
+   "picture": "Jesus standing in front of the crosses at dusk, speaking",
+   "text": "MARK 10:45"
+  },
+  {
+   "t": 41,
+   "picture": "the shut tomb again, closer on the stone",
+   "text": "HEBREWS 2:14-15"
+  },
+  {
+   "t": 44,
+   "picture": "the risen Jesus in front of the open, lit tomb",
+   "text": "DEATH: BROKEN"
+  },
+  {
+   "t": 45,
+   "picture": "the cross close, a tablet nailed to it: DEBT, OURS, struck through (the picture pays off here)"
+  },
+  {
+   "t": 47,
+   "picture": "the same cross a little wider, the same tablet, held to the end",
+   "text": "COLOSSIANS 2:14"
+  }
+ ]
+}

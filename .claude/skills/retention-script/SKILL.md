@@ -117,10 +117,10 @@ Four tools join `qa_script.py`. Guide and numbers: docs/research/ULTRA_2026-12/2
   which lost more than the video's own falling trend expects. Run it whenever the owner sends a curve. What our two
   curves say (Joseph, Forgive; 24 sentences, a direction, not a law): sentence length and picture-word count explain
   nothing; what costs is (a) a line that closes the opening question before the last line, and the line after it
-  (Forgive: 2.0 times expected), (b) a short line that only announces a new story (Forgive "Jesus told this story.":
-  1.4 times), (c) a summing-up line before the payoff (Joseph: 1.6 times). What holds: a "But..." or "Even..." line that
-  brings NEW information, the short line that completes a pattern, and a last line that tells the viewer something
-  they did not know (Joseph: half the expected loss).
+  (Forgive: 2.0 times expected), (b) a short line that only announces a new story, over a new place with new people
+  (Forgive "Jesus told this story.": 1.4 times, 9 points lost in 4 s). What holds: a turn that brings NEW information
+  (Forgive, 0.4 to 0.5 times). The curves were read off a graph in steps (Joseph 0.7 points, Forgive 0.3): a mark with
+  a ? is inside that reading error and proves nothing. Three early findings from Joseph were withdrawn for that reason.
 - **S18 and S19 in `qa_script.py`** are (a) and (b) as checks. Forgive now scores 84 (it was 92 and passed); Joseph 100.
 - **`tools/cold_reader.py`**: a stranger hears the script ONCE. Write the intent first. The reader is strict and noisy:
   fix the lines where it is LOST, read its questions, and trust a fault that two readers share.
@@ -130,3 +130,9 @@ Four tools join `qa_script.py`. Guide and numbers: docs/research/ULTRA_2026-12/2
 - An ENDING lesson that all three sources agree on (the Forgive curve, S18, three cold reads of Bury): when the main
   question is answered and the script then opens a SECOND question in its last 12 seconds, viewers hear a slogan, not
   an answer. Either the second question is the payoff and is set up early, or it is cut.
+
+## 2026-12-20 AFTER EVERY UPLOAD (Ultra T29)
+Numbers go into `docs/<video>/stats.json` with `tools/yt_stats.py`; `tools/retention_sheet.py <video>` puts the curve beside what
+was said and what was on screen; `--page` rebuilds `docs/WHAT_HOLDS_OUR_VIEWERS.md` (use that page, and its table of beliefs with
+the number of videos behind each, in place of adding rows to section 6 above). One change for the next video per sheet.
+Guide: docs/research/ULTRA_2026-12/29_ANALYTICS_LOOP.md.

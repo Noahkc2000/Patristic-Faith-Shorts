@@ -87,6 +87,16 @@ if os.path.exists(jp):
     ok(0.5 < Rj['hold'] < 0.9, 'the share kept from the hook to the end is reported')
     rc, out = run(['tools/script_curve.py', '--pool', jp, jp]); ok('POOLED: 12 sentences' in out, 'pooling leaves the hook sentences out')
 
+# a curve read in coarse steps: the same shape rounded to whole points must not claim a small difference as a finding
+r, coarse = 100.0, ['t,retention']
+for sec in range(0, 33):
+    coarse.append(f'{sec},{round(r):d}'); r *= (1 - (0.06 if sec < 7 else 0.012 if 16 <= sec < 20 else 0.008))
+jp2 = os.path.join(T, 'o2.json'); rc, out = run(['tools/script_curve.py', wp, put('c2.csv', '\n'.join(coarse)), '--name', 'coarse', '--json', jp2])
+if os.path.exists(jp2):
+    R2 = json.load(open(jp2, encoding='utf-8')); ok(R2['step'] >= 0.9, f"the curve's step is found ({R2['step']})")
+    ok(not any(r_['mark'] == 'COSTLY' for r_ in R2['rows']), 'a difference smaller than the steps the graph was read in is never called COSTLY')
+    ok('reading error' in out, 'the report says what the question mark means')
+
 # ---- 4. the two curve-backed rules of the script checker ------------------------------------------------------------
 def score(text, extra=()):
     rc, out = run(['tools/qa_script.py', put('q.txt', text), '--christian', *extra]); return out
