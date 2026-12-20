@@ -75,6 +75,38 @@ rack focus, `WhipCut`), `LoopWhip`, `SubframeBlur`, `src/fx/Weather.tsx` (Rain, 
 - Text FX: 1 Scripture card + ≤ 2 kinetic key words.
 - Grade: ONE arc for the whole video (dark/cold → warm/gold is the default; CLAUDE.md §8).
 
+## 3b. THE ONE SPECTACLE BEAT (Ultra T26, 2026-12-20)
+
+A video gets **one** moment people remember. It is planned at SCRIPT time, not added at the end. Code:
+`src/fx/spectacle/SpectaclePlan.ts` (the five recipes as data, the timing, the check) and `Spectacle.tsx` (the drawings).
+
+**The shape of every spectacle** (`spectacleTimes(plan)` counts back from the word the peak lands on):
+a QUIET BEAT (0.3 to 0.6 s: the picture goes a little darker, the sound thins) → the TURN (the change itself, slow in and
+slow out, never a pop) → the PEAK on the word → the result HELD for 24 frames or more. Everything in the 2 s before it is calm.
+
+| Recipe | It says | Use it when | NEVER |
+|---|---|---|---|
+| `lightReveal` `<LightReveal>` | something hidden is shown by light arriving through an OPENING | the open tomb, a vision, a veil torn, a dark room when the door opens | as decoration; as a ring or disc at a head; with a white-out over 4 frames |
+| `transformation` `<Transformation>` | the SAME frame becomes different, and the change TRAVELS across the picture | night to morning, storm to calm, withered to green, water to wine | as a plain crossfade; between two framings; on a face in close-up; on a holy figure |
+| `scaleReveal` `scaleRevealCam` | how big (or small) something really is: a person, then the whole | the Temple, the wall, the sea, the crowd, the stars | with nothing to give the size; ending on an empty wide shot |
+| `morph` (`MorphShape`) | this BECOMES that: two things the script says are one | a seed to a tree, a scroll to a book, a number to its picture | a holy figure as either end; two things that only look alike |
+| `zoomThrough` (`ZoomThrough`) | a jump of scale through a real opening | a map into the town, a page into its scene | through or toward a holy face; with no real opening |
+
+**Budget (checked by `checkSpectacle(plans, {dur, hero, busy})`, a FAIL stops it):** ONE per video · a reason in the script's
+own words · at most three effect layers at the peak · the result held 0.8 s or more · it must end before the video does
+(the hidden ending keeps its own last line) · a flash of the whole picture at most 0.5, and 0.35 with a holy figure in the
+shot · with a holy figure: no shake, a slower turn, and the holy figure is never the thing morphed, zoomed through or
+transformed. Warnings: inside the first 7 s (the hook has its own rules), near but not ON the hero moment, another strong
+effect in the 2 s before.
+
+**How to use:** write the plan with the script → `const T = spectacleTimes(plan)` → wrap the shot:
+`<LightReveal t times={T} source={[x, y]} holyHead?>{scene}</LightReveal>` (the source is the OPENING, never a head) or
+`<Transformation t times={T} a={before} b={after} dir="down" />` (the camera identical in both) or give the 3D shot
+`camera={scaleRevealCam(t, {t0: T.turn0, t1: T.peak, detail, wide, keep})}`. Sound: `spectacleSound(plan)` (thin, swell,
+peak; never a deep hit). Camera: `spectacleCamera(plan)` (arrive 2 to 4 frames before the peak, hold 20).
+Self-test: `npx tsx tools/qa_spectacle.ts` (`--say` lists the recipes). QA comp `SpectacleTest` (pages 0-2; `plain: true`
+= the same shot without it). Results and limits: docs/research/ULTRA_2026-12/26_SPECTACLE_BUILD.md.
+
 ## 4. Workflow
 1. In the shot list add an **FX column**: for each shot, the cause → the effect → the component (or "none").
 2. Build with the kit; pass `t` from `frame / fps` and keep seeds stable per shot.

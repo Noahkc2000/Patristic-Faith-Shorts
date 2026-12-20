@@ -68,10 +68,11 @@ export const GOLGOTHA: HeroSetDef = {
 
 /** which closing stone the tomb has: the rolling disc (the look the owner approved on 2026-12-10) or the squared plug stone
     (what over 98 % of the tombs of the period had). Set GARDEN_TOMB.options.stone = 'plug' to use the second. */
-const Garden: React.FC<SetProps> = ({t, hour, angle}) => {
-  const sealed = hour === 'golden' || hour === 'night';                 // the evening of the burial and the night: shut
+const Garden: React.FC<SetProps> = ({t, hour, angle, opts}) => {
+  // the evening of the burial and the night: shut. Ultra T26 (opt-in): opts.stone 'open' | 'shut' says it for one shot (John 20:1: still dark, the stone already taken away)
+  const sealed = opts?.stone === 'open' ? false : opts?.stone === 'shut' ? true : hour === 'golden' || hour === 'night';
   if (angle === 'inside') return <TombChamber t={t} />;
-  return <GolgothaSet t={t} v2 crosses={false} stone={GARDEN_TOMB.options?.stone === 'plug' ? 'plug' : 'disc'} roll={[sealed ? 0 : 1, 0, 0, 0, 0]} glow={[hour === 'dawn' ? 0.5 : 0, 0, 0, 0, 0]} />;
+  return <GolgothaSet t={t} v2 crosses={false} stone={GARDEN_TOMB.options?.stone === 'plug' ? 'plug' : 'disc'} roll={[sealed ? 0 : 1, 0, 0, 0, 0]} glow={[typeof opts?.glow === 'number' ? opts.glow : hour === 'dawn' ? 0.5 : 0, 0, 0, 0, 0]} />;
 };
 const fy = golgothaH(T0.x, TOMB_Z + 0.6);
 
