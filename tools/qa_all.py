@@ -95,6 +95,9 @@ if a.comp and mode in ('full', 'final') and not stick:
     # CAMERA PLAN (Ultra T23): the probe run also recorded the 3D camera on every frame. Build the shot table from it (or use the
     # one the video keeps by hand in docs/<video>/shots*.json) and run continuity, the camera language card and eye trace.
     checks.append(('camera plan', ['python3', 'tools/qa_camera_plan.py', v, '--comp', a.comp, '--name', name], None))
+    # TEXT SIZE (Ultra T25): the probe run also recorded every words-kit text (job, box, cap height). Readable on a phone, in the
+    # safe part of the frame, off faces, at most two fresh things besides the caption. A video without the kit prints SKIP.
+    checks.append(('text size', ['python3', 'tools/qa_text_size.py', f'out/qa/{a.comp}_probe.json'], None))
 elif mode in ('full', 'final') and not stick and __import__('glob').glob(f'docs/{name}/shots*.json'):
     # no --comp given, but the video keeps a shot table by hand: the camera checks still run on it
     checks.append(('camera plan', ['python3', 'tools/qa_camera_plan.py', v, '--name', name], None))
