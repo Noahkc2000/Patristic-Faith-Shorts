@@ -12,6 +12,8 @@ It estimates when every sentence lands (Marcus ≈ 157 words/min overall, pauses
   S10 a re-hook turn near 35–60 %   S11 a second turn near 62–90 %   S12 nothing ending-shaped before the last line
   S13 payoff = a short last line, no wrap-up words   S14 loop seam (last line echoes line 1)   S15 refrain (pattern the
   viewer can predict)   S16 names per 10 s (few voices)   S17 citations stacked after 55 %
+  S18 the opening question is not closed in its own words before the last line   S19 no short 'restart' line in the middle
+  (S18 and S19 come from our own curves: tools/script_curve.py, docs/research/ULTRA_2026-12/27_SCRIPT_ENGINE.md)
 Prints a per-sentence timeline, every finding, and a score /100 (target ≥ 85, no FAIL). Exit 1 on FAIL.
 A heuristic — it can't judge truth, reverence or taste. It catches the structural mistakes that cost viewers."""
 import argparse, json, re, sys
@@ -199,6 +201,30 @@ late_cites = [i for i, r in enumerate(rows) for _ in re.findall(CITE, r['s'].low
 if len(late_cites) >= 2:
     add('WARN', 'S17', f'{len(late_cites)} citations after 55 % (' + ', '.join(f'#{i+1}' for i in sorted(set(late_cites))) +
         ') — late lines should be new events or turns; keep one witness per point, the rest go in the pinned comment')
+
+# S18 the question closed before the last line (Ultra T27, 2026-12-20; measured with tools/script_curve.py: Forgive's "God did
+# just forgive." answered the hook in the hook's own words 4 s before the end, and the line AFTER it lost viewers at twice the
+# expected rate; Joseph's last line brought something new and lost half the expected rate). The echo belongs IN the last line.
+STOP18 = set('the a an of to in and is it he she they was that this for not but with you your our his her him them from are were be been have has had what who how why when just only even'.split())
+NAMES18 = set(w.lower() for w in mid_caps)      # a name comes back all through a script: sharing a NAME with line 1 closes nothing
+def content18(s): return set(w.lower().strip("’'") for w in words_of(s) if len(w) >= 3 and w.lower() not in STOP18 and w.lower() not in NAMES18)
+if len(rows) > 3:
+    first18 = content18(rows[0]['s'])
+    for i, r in enumerate(rows[1:-1], start=1):
+        if r['t0'] < 0.7 * total: continue
+        if r['s'].rstrip('"”’\' ').endswith('?'): continue      # a question opens something, it closes nothing
+        shared = first18 & content18(r['s'])
+        if len(shared) >= 2 or (len(shared) >= 1 and r['n'] <= 6):
+            add('WARN', 'S18', f'#{i+1} closes the opening question in its own words ({", ".join(sorted(shared))}) {total - r["t0"]:.0f} s before the end: "{r["s"]}" '
+                '(viewers hear an ending and leave). Put that echo IN the last line, or cut it')
+            break
+# S19 a restart in the middle (Ultra T27; measured: Forgive's "Jesus told this story." at 16 s lost 1.4 times the expected rate:
+# a short line that only announces a new story tells the viewer the set-up is starting again).
+RESTART = r"\b(told|tells|tell) (this|a|the|that|another) (story|parable)\b|^here'?s (the|what|why|how)\b|^let me (explain|show)|^consider this|^picture this|^think about (it|this)|^now,? (here|listen|watch)|^let'?s (go|look) back"
+for i, r in enumerate(rows[1:-1], start=1):
+    if 0.2 * total <= r['t0'] <= 0.75 * total and r['n'] <= 7 and re.search(RESTART, r['s'].lower()):
+        add('WARN', 'S19', f'#{i+1} is a restart at {r["t0"]:.0f} s: "{r["s"]}" (a short line that only announces what comes next). '
+            'Start the new story INSIDE a sentence that already moves ("Jesus told of a servant who owed...")')
 
 # ---- report -----------------------------------------------------------------------------------------------------------
 pen = sum(12 for f in findings if f[0] == 'FAIL') + sum(4 for f in findings if f[0] == 'WARN')

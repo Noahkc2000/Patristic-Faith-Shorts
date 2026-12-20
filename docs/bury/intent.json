@@ -1,0 +1,21 @@
+{
+ "_how": "Written BEFORE the cold read (2026-12-20). Each idea is a list of words that would show the idea is there; any one counts.",
+ "script": "voiceover/scripts/bury.txt",
+ "message": "Jesus was not being heartless: the man was putting Him off until later, and following Jesus cannot wait.",
+ "message_ideas": [
+  ["later", "wait", "delay", "put off", "postpone", "excuse", "first", "priority", "now", "stall"],
+  ["jesus", "god", "kingdom", "follow"]
+ ],
+ "hook_question": "Jesus says, \"Let the dead bury their own dead.\" Heartless?",
+ "hook_answer_ideas": [
+  ["alive", "not dead", "died yet", "not yet", "still living", "until he dies", "delay", "later", "excuse", "put off", "postpone", "stall", "wait"]
+ ],
+ "steps": [
+  {"id": "grave", "says": "So why is he here with Jesus, not at a grave?", "why_ideas": [["same day", "fast", "quick", "right away", "immediately", "soon"]]},
+  {"id": "alive", "says": "His father may still be alive.", "why_ideas": [["first", "until he dies", "stay", "mean", "phrase", "expression", "saying", "years"]]},
+  {"id": "later", "says": "He isn't against fathers. He's against later.", "why_ideas": [["first", "kingdom", "seek", "priority", "before"]]},
+  {"id": "dead", "says": "And the dead? Likely the spiritually dead.", "why_ideas": [["spiritual", "far from god", "without god", "away from god"]]}
+ ],
+ "open_questions": [["later"], ["putting off"], ["did the son follow", "son in fact follow", "what the son did", "son do"]],
+ "known_terms": ["Luke", "kingdom"]
+}

@@ -110,3 +110,23 @@ Pass `--christian` to `tools/qa_script.py` for every Christian-channel script: i
 Each Christian script names its ONE hero moment (the action the story turns on) in the shot table and leaves 2.5-5 s for
 it: a short line, then a pause, or one slow line over the action. Follow the order of events in the text. Recipe:
 `docs/research/ULTRA_2026-12/14b_ACTING_BUILD.md` section 5.
+
+## 2026-12-20 THE SCRIPT ENGINE, ROUND TWO (Ultra T27)
+Four tools join `qa_script.py`. Guide and numbers: docs/research/ULTRA_2026-12/27_SCRIPT_ENGINE.md.
+- **`tools/script_curve.py <words.json> <curve.csv>`**: lines every SENTENCE up with the real retention curve and says
+  which lost more than the video's own falling trend expects. Run it whenever the owner sends a curve. What our two
+  curves say (Joseph, Forgive; 24 sentences, a direction, not a law): sentence length and picture-word count explain
+  nothing; what costs is (a) a line that closes the opening question before the last line, and the line after it
+  (Forgive: 2.0 times expected), (b) a short line that only announces a new story (Forgive "Jesus told this story.":
+  1.4 times), (c) a summing-up line before the payoff (Joseph: 1.6 times). What holds: a "But..." or "Even..." line that
+  brings NEW information, the short line that completes a pattern, and a last line that tells the viewer something
+  they did not know (Joseph: half the expected loss).
+- **S18 and S19 in `qa_script.py`** are (a) and (b) as checks. Forgive now scores 84 (it was 92 and passed); Joseph 100.
+- **`tools/cold_reader.py`**: a stranger hears the script ONCE. Write the intent first. The reader is strict and noisy:
+  fix the lines where it is LOST, read its questions, and trust a fault that two readers share.
+- **`tools/picture_board.py`**: one picture a line, four rungs of the ladder or more, three or more not literal, a named
+  thing in its picture. An animatic's shot list is already a board.
+- **`tools/script_gate.py <video>`**: the four aims and the clarity pass in one block, each with its evidence.
+- An ENDING lesson that all three sources agree on (the Forgive curve, S18, three cold reads of Bury): when the main
+  question is answered and the script then opens a SECOND question in its last 12 seconds, viewers hear a slogan, not
+  an answer. Either the second question is the payoff and is set up early, or it is cut.

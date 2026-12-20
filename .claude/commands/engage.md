@@ -55,6 +55,20 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    → 100/100 (wording as strong as the evidence: debated = hedged, tradition = labelled), the fact-illustration plan
    (verse cards, word cards, number basis, layer labels), the SIGNATURE_VOICE "one of a kind" test. Show an "Accuracy
    check" block (claims · tiers · anything debated and how it is worded).
+5e. COLD READER + PICTURE BOARD + THE GATE (Ultra T27, 2026-12-20; the writer already knows the answer, a stranger does not):
+   (1) BEFORE the test write `docs/<video>/intent.json` (`python tools/cold_reader.py template <script.txt>`: the one message,
+   the answer to the opening question, the WHY of each step, as groups of words); (2) `python tools/cold_reader.py prompt
+   <script.txt>` and give that text, and nothing else, to a FRESH subagent (a small model; tell it to hand its JSON back with
+   its hand-back tool); save its answer as `docs/<video>/cold_read_1.json`; (3) `python tools/cold_reader.py score
+   docs/<video>/intent.json docs/<video>/cold_read_1.json --say`. Fix every line the reader was LOST at (one plain word is
+   often enough: who is speaking, which "it", which "dead"), then read again with a NEW reader (`cold_read_2.json`). One reader
+   is noisy: a line that two readers lose is a real fault; never change the intent to make a confused reader pass.
+   (4) The picture board: the animatic's shot list is the board (`device` = the rung of the ladder, `shows` = the picture):
+   `python tools/picture_board.py check docs/<video>/animatic.json` (or `template` -> `docs/<video>/board.json` before an
+   animatic exists). (5) ONE BLOCK for the owner: `python tools/script_gate.py <video> --answer "..."` runs the structure,
+   claims, cold-reader and picture checks and prints THE FOUR AIMS with their evidence; a missing file prints NOT DONE.
+   The script checker also warns on S18 (the opening question closed in its own words before the last line) and S19 (a short
+   "restart" line in the middle); both come from our own curves (`python tools/script_curve.py <words.json> <curve.csv>`).
 6. PLAN THE PICTURE: a beat map in ~3-second windows — words · what appears/changes on screen · camera · face/gesture ·
    sound · which toolbox device. Flag any window where nothing changes or a named thing isn't shown, and fix it. Mark the frame-1 action and the cut by
    ~1.5 s, on-screen labels for names/dates/verses (mute viewers), and check every device against the brainrot table (§8E).
