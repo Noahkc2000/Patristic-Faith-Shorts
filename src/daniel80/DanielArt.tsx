@@ -242,3 +242,138 @@ export const Tally: React.FC<{x: number; y: number; n: number; h?: number; gap?:
   }
   return <g opacity={0.95}>{out}</g>;
 };
+
+/* ------------------------------------------------------------------------------------------------ the decree */
+/** The king's decree seen from above (shot 6): a sheet of leather on a dark table, the words in English, a lump of clay
+    on a cord, and the king's right hand (purple sleeve, gold border, a gold ring) pressing his seal into the clay.
+    `press` = seconds since the ring met the clay (negative = still coming down). */
+export const DecreeInsert: React.FC<{t: number; press: number; skin: string; skinShade: string}> = ({t, press, skin, skinShade}) => {
+  const B = {x: 720, y: 1010};
+  const down = press < 0 ? ease(1 + press / 0.55) : press < 0.38 ? 1 : 1 - ease((press - 0.38) / 0.6);   // 0 = out of frame above, 1 = on the clay
+  const pressed = press > 0.02;
+  const hx = B.x + 26, hy = mix0(-420, B.y - 70, down), s = pressed && press < 0.38 ? 0.96 : 1;
+  const shadowA = 0.16 + 0.3 * down;
+  return (
+    <g>
+      <rect x={-200} y={-200} width={1480} height={2320} fill="#2E3644" />
+      {Array.from({length: 22}, (_, i) => <path key={i} d={`M -200 ${i * 100 + 30 * Math.sin(i)} C 300 ${i * 100 + 40} 700 ${i * 100 - 30} 1300 ${i * 100 + 20}`} fill="none" stroke="#222834" strokeWidth={6} opacity={0.5} />)}
+      {/* the leather sheet */}
+      <path d="M 150 336 Q 400 318 640 330 Q 820 322 934 344 Q 948 640 930 900 Q 944 1040 924 1132 Q 640 1148 420 1138 Q 260 1146 158 1124 Q 140 900 150 640 Q 136 480 150 336 Z" fill="#C9A472" stroke="#1B1611" strokeWidth={7} />
+      <path d="M 150 336 Q 400 318 640 330 Q 820 322 934 344 Q 948 640 930 900 Q 944 1040 924 1132 Q 640 1148 420 1138 Q 260 1146 158 1124 Q 140 900 150 640 Q 136 480 150 336 Z" fill="none" stroke="#8A6438" strokeWidth={26} opacity={0.35} />
+      <text x={540} y={560} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={112} fill="#2A1A10" letterSpacing={4}>NO PRAYER</text>
+      <text x={540} y={742} textAnchor="middle" fontFamily="'Cinzel', serif" fontWeight={700} fontSize={150} fill="#7A1E16" letterSpacing={6}>30 DAYS</text>
+      {[0, 1, 2].map((i) => <rect key={i} x={220} y={812 + i * 44} width={[620, 560, 420][i]} height={14} rx={7} fill="#5A3E22" opacity={0.45} />)}
+      {/* the cord and the clay */}
+      <path d={`M 924 980 Q 860 990 ${B.x + 30} ${B.y - 6}`} fill="none" stroke="#5A4028" strokeWidth={7} />
+      <ellipse cx={B.x} cy={B.y} rx={64} ry={56} fill="#9A6A44" stroke="#1B1611" strokeWidth={6} />
+      <ellipse cx={B.x - 14} cy={B.y - 14} rx={30} ry={20} fill="#B88462" opacity={0.6} />
+      {pressed && <g opacity={c01(press / 0.15)}>
+        <circle cx={B.x} cy={B.y} r={34} fill="#7A4E30" />
+        <circle cx={B.x} cy={B.y} r={34} fill="none" stroke="#5A3420" strokeWidth={5} />
+        <path d={`M ${B.x} ${B.y - 22} v 34 M ${B.x - 12} ${B.y - 6} h 24 M ${B.x - 10} ${B.y + 20} l 10 -8 l 10 8`} stroke="#5A3420" strokeWidth={5} fill="none" strokeLinecap="round" />
+      </g>}
+      {/* the hand's shadow on the leather: tighter and darker as it comes down */}
+      {down > 0.05 && <ellipse cx={hx + 30 + 60 * (1 - down)} cy={hy + 40 + 60 * (1 - down)} rx={110 + 60 * (1 - down)} ry={80 + 40 * (1 - down)} fill="#000" opacity={shadowA} style={{filter: 'blur(14px)'}} />}
+      {down > 0.01 && <g transform={`translate(${hx} ${hy}) scale(${s})`}>
+        {/* the sleeve: from the top of the frame, purple with a gold border at the wrist */}
+        <path d="M -90 -150 L -150 -1300 L 190 -1300 L 92 -150 Z" fill="#5A2E6A" stroke="#1B1611" strokeWidth={8} />
+        <path d="M -40 -160 L -70 -1300" stroke="#42204E" strokeWidth={26} opacity={0.6} />
+        <path d="M -96 -150 L 98 -150 L 104 -196 L -102 -196 Z" fill="#D8A83A" stroke="#1B1611" strokeWidth={6} />
+        {/* the back of the hand (a loose fist, palm down, fingers toward the viewer), the thumb on the right */}
+        <path d="M -66 -150 C -86 -110 -92 -40 -84 4 L 84 4 C 92 -40 88 -110 66 -150 Z" fill={skin} stroke="#1B1611" strokeWidth={7} />
+        <path d="M 30 -140 C 60 -100 70 -40 64 0 L 84 4 C 92 -40 88 -110 66 -150 Z" fill={skinShade} opacity={0.7} />
+        {[-63, -21, 21, 63].map((fx, i) => (
+          <g key={i}>
+            <rect x={fx - 21} y={-6} width={42} height={52} rx={19} fill={skin} stroke="#1B1611" strokeWidth={6} />
+            <path d={`M ${fx - 12} 6 q 12 -7 24 0`} stroke={skinShade} strokeWidth={4} fill="none" />
+          </g>
+        ))}
+        {/* a gold ring on the ring finger (second from the left: the thumb is on the right of this right hand) */}
+        <rect x={-45} y={10} width={48} height={14} rx={6} fill="#E0B040" stroke="#1B1611" strokeWidth={4} />
+        <path d="M 74 -96 C 108 -78 118 -26 100 10 C 92 22 76 20 72 6 C 82 -24 78 -56 64 -82 Z" fill={skin} stroke="#1B1611" strokeWidth={6} />
+      </g>}
+    </g>
+  );
+};
+const mix0 = (a: number, b: number, k: number) => a + (b - a) * k;
+
+/* ------------------------------------------------------------------------------------------------ inside the pit */
+/** The den from inside (shots 13 and 15): an underground pit lined with big stone blocks, an earth floor, and the light
+    that comes down ONLY through the mouth above the frame. `light` 0..1: how much dawn comes in. Draw people and lions
+    after it; draw <PitLight> over them so they stand IN the shaft. */
+export const PitInterior: React.FC<{t: number; light: number; floorY?: number; cx?: number; cool?: number}> = ({t, light, floorY = 1260, cx = 540, cool = 0}) => {
+  const sc = [92 + (56 - 92) * cool, 80 + (72 - 80) * cool, 66 + (106 - 66) * cool];
+  const rows: React.ReactNode[] = [];
+  for (let r = 0; r < 13; r++) {
+    const y0 = floorY - (r + 1) * 104; let x = -200 - (r % 2) * 90 - hash(r * 7) * 60, i = 0;
+    while (x < 1280) {
+      const w = 170 + hash(r * 31 + i * 7) * 90, tone = 0.86 + hash(r * 13 + i * 3) * 0.22;
+      rows.push(<rect key={`${r}-${i}`} x={x + 4} y={y0 + 4} width={w - 8} height={96} rx={14} fill={`rgb(${Math.round(sc[0] * tone)},${Math.round(sc[1] * tone)},${Math.round(sc[2] * tone)})`} stroke="#1B1611" strokeWidth={4} />);
+      x += w; i++;
+    }
+  }
+  return (
+    <g>
+      <rect x={-300} y={-300} width={1680} height={2520} fill={cool > 0.5 ? "#1A1C24" : "#241C15"} />
+      {rows}
+      {/* the floor: trodden earth and old straw */}
+      <path d={`M -300 ${floorY - 6} H 1380 V 2300 H -300 Z`} fill={`rgb(${Math.round(92 - 22 * cool)},${Math.round(70 - 2 * cool)},${Math.round(48 + 30 * cool)})`} />
+      <path d={`M -300 ${floorY - 6} H 1380`} stroke="#1B1611" strokeWidth={6} />
+      {Array.from({length: 40}, (_, i) => { const sx = -200 + hash(i + 5) * 1480, sy = floorY + 20 + hash(i * 3 + 2) * 640, a = (hash(i * 11) - 0.5) * 60; return <path key={i} d={`M ${sx} ${sy} l ${Math.cos((a * Math.PI) / 180) * 46} ${Math.sin((a * Math.PI) / 180) * 10}`} stroke="#8A7048" strokeWidth={5} strokeLinecap="round" opacity={0.7} />; })}
+      {/* the dark: the walls fall away into shadow toward the bottom and the sides */}
+      <rect x={-300} y={-300} width={1680} height={2520} fill="url(#pitDark)" />
+      <defs>
+        <radialGradient id="pitDark" cx={cx / 1080} cy="0.2" r="0.85"><stop offset="0" stopColor="#000" stopOpacity={0.15 - 0.15 * light} /><stop offset="0.55" stopColor="#000" stopOpacity={0.5 - 0.15 * light} /><stop offset="1" stopColor="#000" stopOpacity={0.82 - 0.2 * light} /></radialGradient>
+      </defs>
+      <rect x={-300} y={-300} width={1680} height={2520} fill="url(#pitDark)" />
+      {void t}
+    </g>
+  );
+};
+/** the shaft of dawn light from the pit's mouth (above the frame) down to a pool on the floor, with dust in it */
+export const PitLight: React.FC<{t: number; light: number; x?: number; floorY?: number; w0?: number; w1?: number; color?: [string, string]}> = ({t, light, x = 540, floorY = 1360, w0 = 150, w1 = 330, color = ['#FFE7B0', '#FFC870']}) => {
+  if (light <= 0.01) return null;
+  return (
+    <g style={{mixBlendMode: 'screen'}}>
+      <defs>
+        <linearGradient id="pitShaft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={color[0]} stopOpacity={0.62 * light} /><stop offset="1" stopColor={color[1]} stopOpacity={0.2 * light} /></linearGradient>
+        <radialGradient id="pitPool"><stop offset="0" stopColor={color[1]} stopOpacity={0.55 * light} /><stop offset="1" stopColor={color[1]} stopOpacity={0} /></radialGradient>
+      </defs>
+      <path d={`M ${x - w0} -300 L ${x + w0} -300 L ${x + w1} ${floorY} L ${x - w1} ${floorY} Z`} fill="url(#pitShaft)" style={{filter: 'blur(18px)'}} />
+      <ellipse cx={x} cy={floorY} rx={w1 * 1.3} ry={90} fill="url(#pitPool)" />
+      {Array.from({length: 26}, (_, i) => { const u = (t * 0.05 + hash(i * 9)) % 1, px = x + (hash(i * 3 + 1) - 0.5) * (w0 + (w1 - w0) * u) * 1.6, py = -100 + u * (floorY + 100); return <circle key={i} cx={px + Math.sin(t * 0.7 + i) * 8} cy={py} r={2 + hash(i) * 2.5} fill="#FFF1C8" opacity={0.55 * light * Math.sin(u * Math.PI)} />; })}
+    </g>
+  );
+};
+
+/** looking straight UP from the bottom of the pit (shot 12): rings of stone closing to the round mouth, the sky beyond */
+export const PitUp: React.FC<{t: number; open: number; mouth?: [number, number]; r?: number; cool?: number; children?: React.ReactNode}> = ({t, open, mouth = [540, 700], r = 250, cool = 0, children}) => {
+  const sc = [84 - 28 * cool, 72 - 4 * cool, 58 + 40 * cool];
+  const [mx, my] = mouth;
+  return (
+    <g>
+      <rect x={-300} y={-300} width={1680} height={2520} fill="#1E1711" />
+      {Array.from({length: 9}, (_, k) => { const rr = r + 70 + k * 150, tone = 0.55 + 0.45 * (1 - k / 9); return (
+        <g key={k}>
+          <circle cx={mx} cy={my + k * 60} r={rr + 75} fill={`rgb(${Math.round(sc[0] * tone)},${Math.round(sc[1] * tone)},${Math.round(sc[2] * tone)})`} />
+          {Array.from({length: 10 + k * 3}, (_, j) => { const a = (j / (10 + k * 3)) * Math.PI * 2 + k * 0.4; return <path key={j} d={`M ${mx + Math.cos(a) * rr} ${my + k * 60 + Math.sin(a) * rr} L ${mx + Math.cos(a) * (rr + 75)} ${my + k * 60 + Math.sin(a) * (rr + 75)}`} stroke="#1B1611" strokeWidth={4} opacity={0.8} />; })}
+          <circle cx={mx} cy={my + k * 60} r={rr + 75} fill="none" stroke="#1B1611" strokeWidth={5} />
+        </g>
+      ); }).reverse()}
+      <defs>
+        <clipPath id="pitMouth"><circle cx={mx} cy={my} r={r} /></clipPath>
+        <radialGradient id="pitSky"><stop offset="0" stopColor={cool > 0.5 ? "#F2F5FA" : "#FFF3D6"} /><stop offset="0.7" stopColor={cool > 0.5 ? "#C9D6E6" : "#F6D7A0"} /><stop offset="1" stopColor={cool > 0.5 ? "#9FB2CA" : "#E8B880"} /></radialGradient>
+      </defs>
+      <g clipPath="url(#pitMouth)">
+        <circle cx={mx} cy={my} r={r} fill="url(#pitSky)" />
+        {children}
+        {/* the stone, sliding off the mouth */}
+        <path d={`M ${mx - r * 1.3 + open * r * 2.6} ${my - r * 1.3} h ${r * 2.6} v ${r * 2.6} h ${-r * 2.6} Z`} fill="#6E604E" stroke="#1B1611" strokeWidth={6} />
+      </g>
+      <circle cx={mx} cy={my} r={r} fill="none" stroke="#1B1611" strokeWidth={8} />
+      {/* light falling in */}
+      <circle cx={mx} cy={my} r={r * 2.4} fill="#FFE2A8" opacity={0.16 * open} style={{filter: 'blur(40px)'}} />
+      {void t}
+    </g>
+  );
+};

@@ -77,3 +77,47 @@ he is; labels say when.
 ## Sound (after the picture is locked)
 Nothing under line 1 but the voice (one page turn on frame 0). World sound per `cards.md`. No deep thuds or sub hits. Own
 small-ensemble score, unresolved ending (`tools/make_score.py --prompt-file docs/daniel80/score_prompt.txt`).
+
+## Built (2026-12-20): all 15 shots, draft v1
+- Shots 4–15 are in `DanielShots.tsx`: `NightGate`, `Rivals`, `Decree`, `WindowPrayer` (the hero moment: `WINDOW_HERO`,
+  `checkHero` passes), `AsBefore`, `KingTrapped`, `StoneShut`, `KingRuns`, `PitCall`, `Answer`, `CountYears`, `Eighty`
+  (the spectacle: `SPECTACLE15`, `checkSpectacle` passes). New sets `PalaceHall`, `UpperRoomWest`, `PitYard` + `PitStone`;
+  new flat art `DecreeInsert`, `PitInterior`, `PitLight`, `PitUp`.
+- Old Daniel: medium grey short hair (white hair read as a cap from behind; a bald crown with a fringe read as a blindfold);
+  `DANIEL_OLD_BACK` (short beard) for every shot from behind, so the beard's edges never show past the ears like straps.
+- A walker toward/away from the lens: `walker()` (planned footprints, the feet's forward travel moved into depth).
+- The king's quoted words move his mouth from the word times (`visemeAt`): Rhubarb does not run on this PC.
+- Sound: `tools/sfx_daniel80.py` (beds per place, spots only for what is seen, nothing under the hook but one page turn),
+  score `public/sfx_lib/scores/daniel80_score_v2.mp3` (take 2: it keeps playing past the last frame; take 1 went silent
+  before the end), two-pass master −14.2 LUFS, TP −1.5. The score tool needs the ElevenLabs key from the Windows USER
+  environment (run it from PowerShell); there is no .env.
+- Render in three pieces (0–459, 460–919, 920–1372: the video is 1373 frames) and join with ffmpeg concat.
+
+## Checked and fixed (2026-12-20, drafts v1 → v8)
+
+What the automatic checks found, and what the by-eye review found after they were quiet.
+
+- COLOUR ARC failed twice (85 % orange-brown; act 4 was 95 % warm against a plan of 24 %). A brown stone pit, a brown paved
+  yard, a lamp-lit hall and a brown table are all the same colour to the eye. Fixed at the SOURCE, not with a filter: the
+  hall at dusk has no lamps lit and one violet window light; the yard, the stone and the pit are blue-grey before sunrise;
+  the decree lies on dark stone; the count is on a pale dawn page; only the last shot turns gold. `PitInterior cool`,
+  `PitUp cool`, `PitLight color`, `PitYard cool`, `PalaceHall unlit`.
+- A WALK TOWARD THE LENS SLIDES (the three soldiers, up to 28 px a frame). They now STAND in the gateway with torches.
+  Known rig limit: frame a front walker from the knees up, or do not walk him.
+- A SPEAR OR TORCH IN THE 'l' HAND RUNS UP THROUGH THE HOLDER'S FACE (`heldKit(..., {side: 'l'})`), whatever side of the
+  picture he stands on. Everyone here holds in the 'r' hand. The rig audit only caught one of the three.
+- A FAST PUSH READS AS A JUMP: 2 m in 0.6 s in the hall (3.5 m/s; the limit for a carried camera is 2.2) and the push
+  onto the kneel. Both now take a full second (`springMove(..., 1.0)`, started `springLead(1.0)` early).
+- A camera push that takes the FEET out of the frame is read by the walk check as a foot slide. Look at the frames.
+- The quoted call flapped once a LETTER; it now opens once a word (twice on a long word), and never to the wide red
+  shape (channel rule: no open shouting mouths).
+- A figure drawn IN A BOOK must not blink (`blinks={false} life={{blink: 0}}`): it blinked at 0.7 s, inside the hook.
+- Columns in an indoor set throw a slab of shadow on the wall behind (`Col` has no shadow switch): leave them out of a
+  shot where they are out of frame anyway (`PalaceHall noCols`).
+- The last face: `awe` on old Daniel slanted the brows down and opened the mouth; `wonder` (raised brows, closed mouth).
+- Words: three labels and a key word at once failed TWO; the two years became one label ("605 BC (AGE 15) TO 539 BC").
+  A label at size 40 measured 29 px cap height (the floor is 30): use 44.
+- Left as they are, checked by eye: the motion check's "pops" at 39.8 s (the key word arriving) and 44.4 s (the dawn
+  light rising), both in a shot with a still camera; "mitten" hands on two blurred captives far behind the boy; the
+  king's hands "hidden" while he is still below the rim; the caption at 18.3 s is on the robe, not a face; the loop
+  score of 0 (the hidden ending is the plan: the last frame is the answer, not the first frame).

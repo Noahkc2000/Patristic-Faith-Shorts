@@ -22,7 +22,7 @@ export const DANIEL_TEEN: Look = lampLook({skin: SKIN, skinShade: SKIN_SH, robe:
 /** Daniel at about eighty, 539 BC and after: white hair and a full white beard, deep-set eyes, lines; a long cream court
     robe with the blue sash. Upright and unhurried. Always `holy`. */
 export const DANIEL_OLD: Look = lampLook(withCleanBeard({skin: SKIN, skinShade: SKIN_SH, robe: CREAM, robeShade: CREAM_SH, sleeves: 'wide', sleeveColor: CREAM,
-  belt: SASH, hemBand: SASH, hair: '#ECE8E0', hairStyle: 'short', beard: 'medium', beardColor: '#F0ECE4', feet: '#6A4E34',
+  belt: SASH, hemBand: SASH, hair: '#A39C93', hairStyle: 'short', beard: 'medium', beardColor: '#D9D3CA', feet: '#6A4E34',
   face: {eyeGap: 44, eyeScale: 0.9, eyeShape: 'deep', nose: 'long', stache: 'full', brow: 0.82, blush: 0, lines: true, hollowSoft: true, smile: 0.25, long: 1.04}} as Look));
 
 /** King Darius (Dan 6): a Persian king: tall crown, long squared dark beard, purple robe with a gold border. He is
@@ -40,7 +40,11 @@ export const RIVAL_B: Look = lampLook(withCleanBeard({skin: '#D0A078', skinShade
   face: {eyeGap: 47, eyeScale: 0.92, eyeShape: 'deep', nose: 'hook', stache: 'droop', brow: 1.0, blush: 0, lines: true, smile: 0}} as Look));
 
 /** Persian guards (the glazed-brick archers of Susa): a long patterned robe, a twisted headband, a short curled beard */
-export const guard = (i: number): Look => lampLook(withCleanBeard({skin: i ? '#B07E54' : '#C89468', skinShade: i ? '#90623C' : '#A8764C', robe: i ? '#B8862E' : '#8A5A2A', robeShade: i ? '#94681E' : '#6A421C',
+export const guard = (i0: number): Look => guardLook(i0 % 3);
+const guardLook = (j: number): Look => j === 2 ? lampLook(withCleanBeard({skin: '#A87650', skinShade: '#8A5A36', robe: '#4A5A2A', robeShade: '#34401C', sleeves: 'wide', sleeveColor: '#4A5A2A',
+  robePattern: {kind: 'bands', colors: ['#E0C890', '#7A2E2A']}, belt: '#3A2616', hair: '#2A1C12', hairStyle: 'short', beard: 'full', beardColor: '#2A1C12', head: 'band', headColor: '#7A2E2A', feet: '#4A2E1E',
+  face: {eyeGap: 45, eyeScale: 0.9, eyeShape: 'deep', nose: 'hook', stache: 'full', brow: 1.05, blush: 0, lines: true, smile: 0}} as Look)) : guardI(j);
+const guardI = (i: number): Look => lampLook(withCleanBeard({skin: i ? '#B07E54' : '#C89468', skinShade: i ? '#90623C' : '#A8764C', robe: i ? '#B8862E' : '#8A5A2A', robeShade: i ? '#94681E' : '#6A421C',
   sleeves: 'wide', sleeveColor: i ? '#B8862E' : '#8A5A2A', robePattern: {kind: 'bands', colors: i ? ['#F0E2B8', '#5A3A1E'] : ['#E8D8A8', '#2E4A3A']}, belt: '#3A2616',
   hair: '#1E1410', hairStyle: 'short', beard: 'short', beardColor: '#1E1410', head: 'band', headColor: i ? '#3A5A4A' : '#C8A050', feet: '#4A2E1E',
   face: {eyeGap: i ? 46 : 43, eyeScale: 0.94, eyeShape: i ? 'round' : 'almond', nose: i ? 'button' : 'long', stache: 'full', brow: 1.1, blush: 0, smile: 0}} as Look));
@@ -54,3 +58,6 @@ export const BABYLONIAN: Look = lampLook(withCleanBeard({skin: '#B8845A', skinSh
 export const captive = (i: number): Look => lampLook({skin: i ? '#D2A078' : '#B88660', skinShade: i ? '#B28258' : '#986A46', robe: i ? '#C8B48E' : '#B49A74', robeShade: i ? '#A89670' : '#947C58',
   sleeves: 'normal', sleeveColor: i ? '#C8B48E' : '#B49A74', belt: '#6A5238', hair: i ? '#3A2616' : '#1E1410', hairStyle: 'short', beard: 'none', feet: '#6A4E34',
   face: {eyeGap: i ? 47 : 42, eyeScale: 1.02, eyeShape: i ? 'almond' : 'round', nose: i ? 'button' : 'dot', brow: 0.95, blush: 0.2, smile: 0}} as Look);
+
+/** the same man in the shots seen from BEHIND: a shorter beard, so its edges do not show past his ears like straps */
+export const DANIEL_OLD_BACK: Look = {...DANIEL_OLD, beard: 'short'};

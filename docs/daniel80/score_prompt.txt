@@ -1,0 +1,11 @@
+Original underscore for a {length}-second narrated short about the prophet Daniel: a boy taken captive to Babylon, the night the city fell, rivals at court, a king's ban on prayer, an old man kneeling at his open window, a night in the lions' pit, and the dawn. Small ancient-world ensemble ONLY: a frame drum played with the fingers (very soft), an oud or lute plucked, a solo duduk or low wooden flute, a quiet cello pair, a single small hand bell used once. Modal (D Hijaz colour, gentle, not exotic cliché). NO piano, NO choir, NO orchestra swells, NO synth pads, NO epic drums, NO risers, NO trailer hits, NO deep booms, no vocals. Sits quietly under a narrator: sparse, intimate, a detective counting years, then reverent.
+0-3 s: almost nothing: one held cello note and a single plucked oud note; the narrator speaks alone.
+3-8 s: a soft plucked oud figure like counting (about 84 bpm), the frame drum barely touched.
+8-11 s: darker: low cello, a muffled drum heartbeat (the night the city falls, no battle).
+11-18 s: tension in the court: the oud figure repeats, a little restless; duduk sustains a questioning line.
+18-25 s: everything thins to the duduk alone, slow and prayerful: the old man kneels at his window.
+25-30 s: dusk, sorrowful: low cello pair, the pulse stops; a held, hushed chord as the stone is laid.
+30-34 s: dawn, hurried: the oud figure returns quicker, the drum lightly urgent, then stops dead on the call.
+34-38 s: quiet relief: cello and duduk, warm and still.
+38-42 s: the counting figure returns on the oud, building softly toward the answer.
+42-{length} s: a gentle swell of cello and duduk with the single hand bell on the reveal near 44.6 s, then UNRESOLVED: no final cadence, no slowing, no fade, it stops mid-phrase in the same sparse texture as the opening so it loops seamlessly.

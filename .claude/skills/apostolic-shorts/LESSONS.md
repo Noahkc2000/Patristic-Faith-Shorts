@@ -1082,3 +1082,20 @@ timing and cuts — not MEANING. So after the numbers, always look at the first 
 - Letting go of a small object only loosens the fingers ('cup'); a full 'open' fan reads as a wave.
 - Waterside detail that reads: grass as tapered two-tone tufts swaying from the base; reeds with joints, leaves and plumes;
   a dragonfly that hovers, then darts (never a smooth glide).
+
+## Daniel was about eighty (daniel80 v1 → v8, built without owner review, 2026-12-20)
+
+Full list: docs/daniel80/build_notes.md ("Checked and fixed"). The ones worth carrying to the next video:
+
+- THE COLOUR ARC IS DECIDED BY WHAT THINGS ARE MADE OF. Stone, paving, lamp light and a wooden table are all orange-brown,
+  so a video set in palaces and pits measures 85 % one colour whatever the grade. Change the hour and the material at the
+  source (unlit dusk hall, blue-grey stone before sunrise, a pale dawn page) and keep gold for the one moment that earns it.
+- A front walker toward the lens slides; if the shot shows feet, let him stand.
+- `heldKit(..., {side: 'l'})` puts a spear or torch up through the holder's own face. Hold in 'r', and look at every
+  held shaft at full size: the rig audit missed two of three.
+- A camera move of more than about 2 m a second reads as a jump, and a push that takes the feet out of the frame is
+  reported as a foot slide. Give a big push a full second.
+- A quoted line gets one mouth opening a word, never the wide red shape.
+- A person drawn inside a book or a picture never blinks.
+- After every automatic check is quiet, the by-eye pass still found five things (a blink in the hook, two spears over
+  faces, a column shadow under a label, a shouting mouth, slanted brows on the last face). Always do it.
