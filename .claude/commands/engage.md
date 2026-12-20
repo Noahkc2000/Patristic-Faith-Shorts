@@ -69,6 +69,10 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    claims, cold-reader and picture checks and prints THE FOUR AIMS with their evidence; a missing file prints NOT DONE.
    The script checker also warns on S18 (the opening question closed in its own words before the last line) and S19 (a short
    "restart" line in the middle); both come from our own curves (`python tools/script_curve.py <words.json> <curve.csv>`).
+5f. HOOK LAB (Ultra T28, 2026-12-20): never build the first opening idea. Write FIVE first frames, three thumbnails, the titles
+   and the one change this video tests in `docs/<video>/hook_lab.json` (`python tools/hook_lab.py --template <video>`), draw the
+   five as rough frames with the animatic tool, then `python tools/hook_lab.py <video> --log`. Build the pick; show the owner
+   `docs/<video>/hook_lab.md` (the ranking, the reason, the prediction, and any higher-scoring opening that needs a script change).
 6. PLAN THE PICTURE: a beat map in ~3-second windows — words · what appears/changes on screen · camera · face/gesture ·
    sound · which toolbox device. Flag any window where nothing changes or a named thing isn't shown, and fix it. Mark the frame-1 action and the cut by
    ~1.5 s, on-screen labels for names/dates/verses (mute viewers), and check every device against the brainrot table (§8E).

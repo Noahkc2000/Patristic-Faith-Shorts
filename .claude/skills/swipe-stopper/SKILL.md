@@ -155,3 +155,10 @@ Run `python3 tools/retention_from_recording.py <recording.mp4> src/data/<name>_w
   "And that no is the reason you can be saved." The peak line and the payoff are ONE beat (or the payoff comes first).
 - **Nothing after the payoff that looks like an ending.** The cut comes 0.3–0.6 s after the last word, camera still moving.
 - **A start near 150 % is good** — people replay the opening / the loop works. Keep the whip-pan loop.
+
+## 2026-12-20 HOOK LAB: five first frames, one pick, one prediction (Ultra T28)
+Never build the first opening idea. Write five first frames, three thumbnails, the titles and the one change this video
+tests in `docs/<video>/hook_lab.json` (`python tools/hook_lab.py --template <video>`); draw the five as rough frames with
+the animatic tool; `python tools/hook_lab.py <video> --log` ranks them, writes the reason for the pick and logs a predicted
+"stayed to watch" band in `docs/opener_log.md` before the video exists. First run (Bury): the planned opening came last of
+five. Guide, rules learned and limits: docs/research/ULTRA_2026-12/28_HOOK_LAB.md.
