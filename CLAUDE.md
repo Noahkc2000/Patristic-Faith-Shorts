@@ -748,6 +748,11 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   Ideas 51–130 made with them: `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md`.
 #   Ideas 131–224 (big questions, verses quoted wrong, both-sides debates, Bible mysteries, strange stories, early Church,
 #   angels/end times + a top-12 for views): `docs/VIDEO_IDEAS_131_224.md` (2026-12-09).
+#   ★ THE WORKING LIST (2026-12-20, owner asked for 50 curated ideas with prompts and deliberate variety): `docs/VIDEO_IDEAS_TOP50_2027.md`
+#   = 50 ideas for January to June 2027 (two a week), each with line 1, the turn, the last line, its SHAPE and a prompt to paste; a MASTER
+#   PROMPT; a bench of 12 swaps; the owner's own ideas marked. Data `docs/ideas/top50_data.py`; `python docs/ideas/make_top50.py` checks the
+#   rotation (opener, structure, series, subject area, hook length, ending, length: no FAIL) and rewrites the page. Take the next video from
+#   THIS list, in order; change the data file, never the page. The owner's online copy is a Claude doc (he wants online docs, not Word files).
 # ★ CHANNEL OVERVIEW: `docs/CHANNEL_OVERVIEW.md` — who the channel is for, videos so far, what the owner liked.
 
 # ★ ENGAGEMENT (owner, 2026-12-03): for EVERY NEW VIDEO idea, run `/engage <idea>` (or follow it by hand): read
