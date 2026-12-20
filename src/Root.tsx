@@ -125,6 +125,7 @@ import {NatureTest} from './engine/nature/NatureTest';
 import {LandscapeStills} from './engine/nature/LandscapeStills';
 import {LightTest} from './engine/light/LightTest';
 import {LightShots} from './engine/light/LightShots';
+import {CrowdTest} from './engine/world/CrowdTest';
 import {ArmRealismTest, MannerismTest} from './engine/motion/ArmRealismTest';
 import {FaceActingSheet, FaceActingDemo, FACE_SHEET_PAGES} from './engine/FaceActingSheet';
 import {MotionLabTest} from './engine/MotionLabTest';
@@ -323,6 +324,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="LandscapeStills" component={LandscapeStills} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{page: 0, labels: true}} />
       <Composition id="LightTest" component={LightTest} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{page: 0}} />
       <Composition id="LightShots" component={LightShots} durationInFrames={150} fps={30} width={1080} height={1920} defaultProps={{shot: 0, after: true, label: true}} />
+      <Composition id="CrowdTest" component={CrowdTest} durationInFrames={300} fps={30} width={1080} height={1920} defaultProps={{page: 0, crowd: true, debug: false, label: true, seed: 7}} />
       <Composition id="HeroMomentTest" component={HeroMomentTest} durationInFrames={236} fps={FPS} width={W} height={H} defaultProps={{mode: 'both', notes: true}} />
     <Composition id="ArmRealismTest" component={ArmRealismTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="MannerismTest" component={MannerismTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
