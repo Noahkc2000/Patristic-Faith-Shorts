@@ -19,10 +19,10 @@ import {BreadBundle, GiantSpear, HangingSling, HelmetProp, Ledger, RoundShield, 
 import {BEARER, DAVID, DAVID_ARMED, GOLIATH, SAUL, SOLDIERS} from '../GoliathCast';
 import {FONT, Label, SERIF, Stamp} from '../../joseph/JosephScenes';
 import {PovHand} from '../../war/WarScenes';
-import {BEARER_AT, DAV, DAV_LIFE, Frame3D, GOL, GOL_LIFE, H_BEARER, H_DAV, H_GOL, H_SAUL, H_SOLDIER, P2, Rig3, SAUL_LIFE, SOLD_LIFE, SUN, T, WIND,
+import {BEARER_AT, DAV, DAV_LIFE, Frame3D, GOL, GOL_LIFE, H_BEARER, H_DAV, H_GOL, H_SAUL, H_SOLDIER, P2, Rig3, SAUL_LIFE, SAUL_LIFE_R, DAV_LIFE_R, SOLD_LIFE, SUN, T, WIND,
   armyChars, placedMen, at3, bodyAt, clamp, distFor, easeIn, easeOut, eyeM, filmEase, frameFig, hero, lerp, lookCam, mannFor, on, sineEase, smooth, golLook, GOL_TRUE} from './GoliathKitV3';
 import {CampGround, brookX, h01} from './ElahSet3D';
-import {ShotProps} from '../goliathTimes';
+import {ShotProps, TR} from '../goliathTimes';
 
 export const CUT1 = 1.8;
 type Acting = React.ComponentProps<typeof Rig3>['acting'];
@@ -1115,6 +1115,92 @@ export const B9x: React.FC<ShotProps> = ({t}) => {
     focus={{back: 3, chars: (_d, id) => (id === 'david' ? 0 : 3)}}>
     <Svg><Stamp text="1 SAMUEL 17:39" t={t} at={T.took} y={1150} /></Svg>
   </Frame3D>;
+};
+
+/* ---- B8y (19.08 -> 22.47): THE ARMOUR IS OFFERED AND TURNED DOWN (owner 2026-12-21: "he walks up with no helmet then takes
+   a helmet off after that which doesnt make sense"). One shot in place of B8x + B9x, on the re-voiced lines "King Saul gave him
+   his own armor. David wouldn't wear it." The helmet never goes on David's head, so he is bare-headed from the walk-in on.
+   They stand side by side, heads turned to each other. Saul carries his helmet between two hands on the sides of the bowl and
+   holds it out on "gave him"; David's near hand comes up, palm out, before "wouldn't"; Saul draws the helmet back.
+   The text has David try the armour first (17:38-39); the picture leaves that out and the words do not deny it. */
+const SAUL_SIDE = 0.92, SAUL_DEPTH = 0.15;
+export const B8y: React.FC<ShotProps> = ({t}) => {
+  const S = on(DAV_CAMP, eyeM(H_DAV) + 0.2);
+  const k0 = sineEase((t - (TR.king - 0.1)) / 3.5);
+  const cam = lookCam(bodyAt(S, -20 + 2.5 * k0, distFor(lerp(3.92, 3.74, k0), 50), 3.3), S, 50, [0.375, 0.37]);
+  const dx = DAV_CAMP.X - cam.pos[0], dz = DAV_CAMP.Z + cam.pos[2], dl = Math.hypot(dx, dz) || 1;
+  const px = -dz / dl, pz = dx / dl;                                         // the screen's own left-right on the ground (+ = the viewer's left)
+  const spot = (side: number, fwd: number) => ({X: DAV_CAMP.X + px * side - dx / dl * fwd, Z: DAV_CAMP.Z + pz * side - dz / dl * fwd});
+  const SAUL_AT = spot(-SAUL_SIDE, -SAUL_DEPTH);
+  const Sf = figAt(cam, SAUL_AT.X, SAUL_AT.Z, H_SAUL), Df = figAt(cam, DAV_CAMP.X, DAV_CAMP.Z, H_DAV);
+  // the helmet, in Saul's own units (brim centre): at his belly -> held out toward the boy -> drawn back
+  const offer = smooth((t - (TR.king + 0.3)) / 0.8), back = smooth((t - (TR.wouldnt + 0.12)) / 0.5);
+  const o = offer * (1 - back);
+  const hx = -6 - 30 * o, hy = -236 - 62 * o + 14 * back * offer, rot = -9 * o;
+  const hs = Df.s, w = (136 * hs) / Sf.s;                                    // the helmet is drawn at the size it had in the published shots
+  const HL: P2 = [hx - w, hy - 30], HR: P2 = [hx + w, hy - 30];
+  const sHands = {l: HL, r: HR};
+  const sElb = {l: [lerp(-120, -90, o), lerp(-316, -312, o)] as P2, r: [120, -316] as P2};
+  const toScr = (p: P2): P2 => [Sf.x + p[0] * Sf.s, Sf.y + p[1] * Sf.s];
+  const fingers = (h: P2, sgn: number) => (
+    <g>
+      {[0, 1, 2, 3].map((i) => {
+        const u = Sf.s * 0.86, fy = h[1] + (-26 + i * 14) * u, len = (36 - Math.abs(i - 1.2) * 4) * u, th = 12.5 * u;
+        const x0 = h[0] + sgn * 8 * u, x1 = h[0] - sgn * len;
+        return <rect key={i} x={Math.min(x0, x1)} y={fy} width={Math.abs(x1 - x0)} height={th} rx={th / 2} fill={SAUL.skin} stroke="#1B1611" strokeWidth={Math.max(1.6, 3.4 * u)} />;
+      })}
+    </g>
+  );
+  // David's near hand: from his side, out and up to a raised open palm between him and the helmet; it is up before "wouldn't"
+  const up = smooth((t - (TR.david - 0.18)) / 0.42);
+  const no = Math.max(0, t - (TR.david + 0.24));
+  const shake = 0.11 * Math.exp(-no * 2.2) * Math.sin(no * 10.5) * clamp(no / 0.1);   // one small "no" of the head that dies away
+  const dHands = {l: [-104, -218] as P2, r: [lerp(104, 136, up) + 26 * Math.sin(up * Math.PI), lerp(-218, -408, up)] as P2};
+  const pair: Char3 = {id: 'pair', pos: at3(DAV_CAMP.X, DAV_CAMP.Z), render: () => {
+    // his belt alone: the studded strap apron of the mail shirt is Roman, a thousand years late (the same trap as Goliath's)
+    const sRig = {look: {...SAUL, apron: 'none'} as Look, x: Sf.x - 5 * o * Sf.s, y: Sf.y, scale: Sf.s, t, seed: 81, hands: sHands, elbows: sElb, handShape: {l: 'fist', r: 'fist'} as const, fl: SAUL_LIFE_R, light: SUN, formLight: true,
+      turn: -0.3, turnMode: 'threeQuarter' as const, tilt: -0.02 * o};
+    const hc = toScr([hx - 5 * o, hy]);
+    return (
+      <g>
+        <Rig3 {...sRig} hemAt={Sf.x} layer="body" />
+        <HelmetProp x={hc[0]} y={hc[1]} s={hs} sy={1.16} rot={rot} />
+        <Rig3 {...sRig} layer="arms" feetHidden shadow={false} />
+        {fingers(toScr([HL[0] - 5 * o, HL[1]]), -1)}{fingers(toScr([HR[0] - 5 * o, HR[1]]), 1)}
+        <Rig3 look={DAVID} x={Df.x} y={Df.y} scale={Df.s} t={t} seed={71} holy hands={dHands} elbowsAtSides handShape={{l: 'relaxed', r: up > 0.45 ? 'open' : 'relaxed'}} palmOut={{r: up > 0.45}}
+          fl={DAV_LIFE_R} hemAt={Df.x} turn={0.3 + shake} turnMode="threeQuarter" light={SUN} formLight />
+      </g>
+    );
+  }};
+  // his staff and bundle lie beside him (he walked in with them one shot ago; 1 Sam 17:22), on the side away from the king
+  const gnd = (side: number, fwd: number) => { const q = spot(side, fwd); return scr(cam, at3(q.X, q.Z)); };
+  const TS = 0.46, TB = 0.55;                                               // TB: how far behind his feet they lie (clear of the caption band)
+  const thingsAt = spot(TS, 0.3 - TB);
+  const things: Char3 = {id: 'things', pos: at3(thingsAt.X, thingsAt.Z), render: () => {
+    const a = gnd(TS * 0.5, 0.2 - TB), b = gnd(TS * 1.3, -0.85 - TB), q = gnd(TS * 1.4, -1.02 - TB), e = gnd(TS * 1.12, -1.06 - TB), c = gnd(TS * 1.05, 0.2 - TB);
+    const wd = Math.max(3, 0.045 * a.ppm), bs = (0.42 * c.ppm) / 182;
+    const d = `M ${a.x} ${a.y} L ${b.x} ${b.y} Q ${q.x} ${q.y} ${e.x} ${e.y}`;
+    return (
+      <g>
+        <path d={d} stroke="#000" strokeWidth={wd * 2.6} fill="none" strokeLinecap="round" opacity={0.16} transform={`translate(${wd * 0.5} ${wd * 0.7})`} />
+        <path d={d} stroke="#1B1611" strokeWidth={wd * 1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke="#8A6A44" strokeWidth={wd} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx={c.x} cy={c.y + 2} rx={86 * bs} ry={20 * bs} fill="#000" opacity={0.24} />
+        <g transform={`translate(${c.x} ${c.y - 180 * bs}) scale(${bs})`}><ClothBundle t={0.66} /></g>
+      </g>
+    );
+  }};
+  const saulShadow: Char3 = {id: 'saulsh', pos: at3(SAUL_AT.X, SAUL_AT.Z), render: () => null};
+  const lx = Math.max(330, Math.min(700, Sf.x)), ly = Math.max(250, Sf.y - 808 * Sf.s);
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b8" standards={false} extraSet={CAMP_FLOOR} chars={[saulShadow, pair, things, ...campArmy(cam, t, (m) => Math.hypot(m.X - CAMP.X, m.Z - CAMP.Z) < 3.5, [cam])]}
+      focus={{back: 2.2, chars: (_d, id) => (id === 'pair' || id === 'saulsh' || id === 'things' ? 0 : 2.2)}}>
+      <Svg>
+        <Label x={lx} y={ly} text="ISRAEL'S KING" size={72} color="#FFD93B" t={t} at={TR.king - 0.05} />
+        <Stamp text="1 SAMUEL 17:38-39" t={t} at={TR.armor} y={430} />
+      </Svg>
+    </Frame3D>
+  );
 };
 
 /* ---- THE LEAD-UP (owner: "is there something to add just before, like David preparing to shoot ... it feels it goes straight

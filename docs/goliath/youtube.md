@@ -12,7 +12,18 @@ stones on the ground, David's bundle hanging from a straight arm and his staff h
 him and grip the brim (the published video crosses his arms for two frames there); (4) the lead-up to the hit: David is
 now SEEN whirling the sling (0:37.3 to 0:38.3) and casting the stone (0:39.6 to 0:40.5) before it lands, with the sling's
 sound under it.
-**Fifth pass, Goliath's gear (same day): THE FILE TO UPLOAD is now `out/goliath/goliath_hook4_final.mp4`** (phone copy
+**Sixth pass, the armor is turned down (same day): THE FILE TO UPLOAD is now `out/goliath/goliath_hook5_final.mp4`** (phone copy
+`goliath_hook5_final_phone.mp4`). Owner: David walks in bare-headed and then "took it off", which made no sense. Two sentences
+were voiced again (same narrator, same model) and spliced into the same 3.4 seconds, so every other word is where it was:
+**"King Saul gave him his own armor. David wouldn't wear it."** The picture is one new shot (0:19 to 0:22.5): Saul holds his
+helmet out, David's raised palm turns it down, Saul draws it back. The helmet never goes on David's head. Saul's belt lost its
+Roman strap apron too. Checks on this file: opening gate PASS, claims 100, audio PASS (-14.0 LUFS, TP -1.4), phone mix PASS,
+finished videos unchanged (golden PASS); the master check still prints FAIL on older rows (see v3_notes). The text has David
+try the armor first (1 Samuel 17:38-39); the picture leaves that out and the words do not deny it. Script:
+`voiceover/scripts/goliath_recut.txt`; ledger `docs/goliath/claims_recut.md` (100, PASS); words `src/data/goliath_recut_words.json`.
+In the description and pinned comment use the re-cut's source line: "Saul's armor offered to David, who would not wear it:
+1 Samuel 17:38-39".
+**Fifth pass, Goliath's gear (same day): the file was `out/goliath/goliath_hook4_final.mp4`** (phone copy
 `goliath_hook4_final_phone.mp4`). Checked against 1 Samuel 17: his belt no longer carries a Roman strap apron (a tasselled
 kilt now), the bronze javelin is on his back (17:6) and his sword is at his hip (17:45, 51); David's staff and bundle lie
 beside him while Saul fits the helmet, where before they were gone at the cut. Same sound, same length, same opening

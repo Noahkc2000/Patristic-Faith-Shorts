@@ -1,4 +1,5 @@
 import wordsJson from '../data/goliath_words.json';
+import recutJson from '../data/goliath_recut_words.json';
 import {Timeline, Word} from '../lib/timing';
 import {FPS} from '../theme';
 
@@ -31,3 +32,13 @@ export const T: Times = {
 T.lastWord = tlG.end("Lord's.\"");
 T.end = Math.round((T.lastWord + 0.42) * FPS) / FPS;   // HIDDEN ENDING: cut 0.4 s after the payoff, camera still moving → loop
 export const GOLIATH_TOTAL = T.end;
+
+/* THE RE-CUT'S VOICE (owner 2026-12-21: David walks in bare-headed and then "took it off": "doesnt make sense its not
+   consistant"). Two sentences were voiced again (Marcus, eleven_v4) and spliced into the same slot inside measured silence, so
+   every other word is where it was: "King Saul gave him his own armor. David wouldn't wear it." (1 Sam 17:38-39). The
+   published comp keeps wordsG / T; only the re-cut reads these. */
+export const tlR = new Timeline(recutJson as Word[], FPS);
+export const TR = {
+  king: tlR.at('King Saul'), gave: tlR.at('gave him'), armor: tlR.at('armor.', 15), armorEnd: tlR.end('armor.', 15),
+  david: tlR.at("David wouldn't"), wouldnt: tlR.at("wouldn't"), wear: tlR.at('wear it.'), wearEnd: tlR.end('wear it.'),
+};

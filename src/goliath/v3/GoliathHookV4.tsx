@@ -27,7 +27,7 @@ import {Label, Stamp} from '../../joseph/JosephScenes';
 import {ARMY_FIX, GOL_TRUE, DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
 import * as S from './GoliathScenesV3';
 import {SHOTS_GOLIATH_V3} from './GoliathVideoV3';
-import {ShotProps, GOLIATH_TOTAL, tlG} from '../goliathTimes';
+import {ShotProps, GOLIATH_TOTAL, tlR} from '../goliathTimes';
 
 export const QUESTION = ['HOW DID ONE STONE', 'BEAT GOLIATH?'];
 /** the first cut: after "twenty-five" (ends 2.24 s), before "pounds" (2.40 s) — never inside a word */
@@ -260,8 +260,9 @@ export const SHOTS_GOLIATH_V4: Shot[] = [
   ...SHOTS_GOLIATH_V3.filter((s) => s.s >= CUT_B4 - 1e-6).flatMap((sh): Shot[] => {
     if (sh.C === S.B6) return [{...sh, C: S.B6x}];
     if (sh.C === S.B7) return [{...sh, C: S.B7x}];
-    if (sh.C === S.B8) return [{...sh, C: S.B8x}];
-    if (sh.C === S.B9) return [{...sh, C: S.B9x}];
+    // the Saul beat (owner 2026-12-21): he walked in bare-headed, so the helmet is offered and turned down, never worn. One shot.
+    if (sh.C === S.B8) return [{...sh, C: S.B8y, name: 'B8y Saul holds his helmet out; David turns it down'}];
+    if (sh.C === S.B9) return [];
     if (sh.C === S.B16a) return [{...sh, C: S.B16ax}, {s: S.CUT_B16C, C: S.B16c, name: 'B16c David: the sling turning, his eyes on the giant'}];
     if (sh.C === S.B16b) return [sh, {s: S.CUT_B16D, C: S.B16d, name: 'B16d the cast: the stone leaves on "stone"'}];
     if (sh.C === S.B17) return [{...sh, s: S.CUT_B17X}];
@@ -270,7 +271,7 @@ export const SHOTS_GOLIATH_V4: Shot[] = [
 ];
 const CAPTIONS = {
   maxWords: 3, maxChars: 12, emphasis: ['forehead.', 'Lord\'s."'], emphasisAt: [T.foreheadW, T.lords],
-  keep: ['bronze armor.', 'One stone', 'iron spear tip,', 'forty days,', 'Nobody went.', 'young shepherd', 'took it off.', 'five smooth stones.', 'no stick.', 'a hair', 'not miss.', 'his forehead.', 'sank in.', 'on his face.', 'thanked the sling.'],
+  keep: ['bronze armor.', 'One stone', 'iron spear tip,', 'forty days,', 'Nobody went.', 'young shepherd', 'King Saul', 'wear it.', 'five smooth stones.', 'no stick.', 'a hair', 'not miss.', 'his forehead.', 'sank in.', 'on his face.', 'thanked the sling.'],
   hide: [['"Am', 'sticks?"'], ["Israel's", 'miss.'], ['"The battle', 'Lord\'s."']] as [string, string][],
   hideTrim: true,
 };
@@ -292,8 +293,8 @@ export const GoliathVideoV4: React.FC<{hideCaptions?: boolean; noVoice?: boolean
       <Body />
       {!hideCaptions && (t < CUT_Q
         ? <QuestionHeadline />
-        : <Captions tl={tlG} options={CAPTIONS} top={CAPTION_LOCK.top} size={CAPTION_LOCK.size} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />)}
-      {!noVoice && <Audio src={staticFile('goliath/voice.mp3')} />}
+        : <Captions tl={tlR} options={CAPTIONS} top={CAPTION_LOCK.top} size={CAPTION_LOCK.size} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />)}
+      {!noVoice && <Audio src={staticFile('goliath/voice_recut.mp3')} />}
     </AbsoluteFill>
   );
 };

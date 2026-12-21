@@ -84,7 +84,7 @@ export type Look = {
   // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
   short?: boolean; // knee-length tunic with bare shins + sandals (soldiers, fishermen at work)
   armor?: 'mail' | 'scale'; // scale (2026-12-17, opt-in) = a bronze scale coat (1 Sam 17:5), same cut as mail // Roman mail shirt (lorica hamata) to the hips, short mail sleeves, belt with a studded strap apron
-  apron?: 'tassels'; // with armor mail/scale: a Philistine kilt front (a hem band and three tassels, as on the Medinet Habu reliefs) in place of the Roman studded strap apron (opt-in 2026-12-21)
+  apron?: 'tassels' | 'none'; // with armor mail/scale: 'tassels' = a Philistine kilt front (a hem band and three tassels, as on the Medinet Habu reliefs) in place of the Roman studded strap apron; 'none' = the belt alone (anyone before Rome who is not a Philistine) (opt-in 2026-12-21)
   backJavelin?: boolean; // a bronze-headed javelin slung on the back by a strap, its head up behind the right shoulder (1 Sam 17:6; opt-in 2026-12-21)
   hipSword?: boolean; // a straight sword in its sheath at the left hip, hung from the belt (1 Sam 17:45, 51; opt-in 2026-12-21)
   greaves?: string; // bronze leg guards on the bare shins of a `short` tunic, this colour (1 Sam 17:6; opt-in 2026-12-17)
@@ -1334,7 +1334,7 @@ export const Person: React.FC<PersonProps> = ({
                 );
               })}
             </g>
-          ) : [-30, -10, 10, 30].map((x, i) => (
+          ) : look.apron === 'none' ? null : [-30, -10, 10, 30].map((x, i) => (
             <g key={`s${x}`}>
               <path d={`M ${x - 5} -182 L ${x - 5} -104 L ${x + 5} -104 L ${x + 5} -182 Z`} fill="#4A2E1A" stroke={INK} strokeWidth={2.5} />
               {[-168, -148, -128].map((yy) => <circle key={yy} cx={x} cy={yy + (i % 2) * 4} r={3.6} fill="#D8B45A" stroke={INK} strokeWidth={1.5} />)}

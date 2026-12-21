@@ -17,7 +17,7 @@ import {WIND_PRESETS, makeWind} from '../../engine/secondary/WindField';
 import {mannerismAt, mannerismPlan, type MannerismPlan} from '../../engine/motion/Mannerisms';
 import {SceneWrapper} from '../../engine/SceneWrapper';
 import {FocusVignette} from '../../engine/ViewerFocus';
-import {T, GOLIATH_TOTAL, wordsG} from '../goliathTimes';
+import {T, TR, GOLIATH_TOTAL, wordsG} from '../goliathTimes';
 import mouthJson from '../../data/goliath_mouth.json';
 import {ElahSet3D, ELAH_P, elahH, h01, inTent, tentBlocks} from './ElahSet3D';
 
@@ -94,6 +94,22 @@ export const SAUL_LIFE = makeFaceLife({
   blink: {seed: 'saul3', modes: [[-1, 'rest']], until: UNTIL},
   breath: {seed: 'saul3', modes: [[-1, 'calm']], until: UNTIL},
   au: {seed: 'saul3', until: UNTIL, cues: [[-1, 'concern', 0.35], [T.armorS, 'hope', 0.35], [T.took, 'doubt', 0.35]]},
+});
+/* the re-cut's Saul beat (B8y): they stand side by side; he holds his helmet out, David's raised hand turns it down */
+export const DAV_LIFE_R = makeFaceLife({
+  facing: 1, holy: true,
+  gaze: {seed: 'david3', holy: true, headShare: 0.6, until: UNTIL, targets: {saul: [0.5, -0.24], helm: [0.5, 0.1]},
+    segments: [[-1, 'attend', {target: 'saul'}], [TR.king + 0.45, 'attend', {target: 'helm'}], [TR.david - 0.1, 'attend', {target: 'saul'}]]},
+  blink: {seed: 'david3', modes: [[-1, 'rest']], until: UNTIL},
+  breath: {seed: 'david3', modes: [[-1, 'calm']], until: UNTIL},
+  au: {seed: 'david3', until: UNTIL, cues: [[-1, 'curious', 0.4], [TR.gave, 'concern', 0.35], [TR.david - 0.1, 'resolve', 0.5]]},
+});
+export const SAUL_LIFE_R = makeFaceLife({
+  facing: 1,
+  gaze: {seed: 'saul3', headShare: 0.5, until: UNTIL, targets: {d: [-0.5, 0.26], h: [-0.25, 0.5]}, segments: [[-1, 'attend', {target: 'd'}], [TR.wear - 0.1, 'attend', {target: 'h'}]]},
+  blink: {seed: 'saul3', modes: [[-1, 'rest']], until: UNTIL},
+  breath: {seed: 'saul3', modes: [[-1, 'calm']], until: UNTIL},
+  au: {seed: 'saul3', until: UNTIL, cues: [[-1, 'concern', 0.35], [TR.king + 0.3, 'hope', 0.4], [TR.wouldnt, 'doubt', 0.4]]},
 });
 const soldierLife = (i: number) => makeFaceLife({
   facing: 1,

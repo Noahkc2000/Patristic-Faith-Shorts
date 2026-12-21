@@ -177,3 +177,24 @@ Checked against 1 Samuel 17 on a 2-frames-a-second sheet of `goliath_hook3_final
 - KEPT, and said plainly: the text says David took his staff with him to the fight (17:40; it is the "sticks" of 17:43). We
   show only the sling there, so that "a sling is no stick" reads. Saul's own "coat of mail" (17:38) is shown as the helmet
   alone (third pass, 2026-12-21). Goliath's helmet shape and the sword's shape are our choice: the text gives none.
+
+## The armor is turned down (re-cut, 2026-12-21, sixth pass)
+Owner: "he walks up with no helmet then takes a helmet off after that which doesnt make sense its not consistant"; he asked
+whether the line could say David did not have armor.
+- **Words.** "King Saul put his own armor on him. David took it off." became "King Saul gave him his own armor. David
+  wouldn't wear it." Four takes were voiced with the sentence before and after for flow; take g was used (all four said the
+  right words; g was the shortest). It sits in the same slot: the old speech ran 19.05 to 22.46 s, the new runs 19.05 to
+  22.47 s, cut only inside measured silence, the pause between the two sentences 0.27 s, level matched to the sentence
+  before it. Nothing was time-stretched. Every other word keeps its time, so no other shot or sound moved.
+- **Files.** Voice `public/goliath/voice_recut.mp3` (never committed), words `src/data/goliath_recut_words.json`, times
+  `tlR` / `TR` in `src/goliath/goliathTimes.ts`. The published comp still reads the old voice, words and `T`.
+- **Picture.** One shot, `B8y`, in place of B8x + B9x: side by side, heads turned to each other; Saul holds his helmet out
+  between two hands on "gave him"; David's near hand is up, palm out, before "wouldn't", with one small shake of the head;
+  Saul draws the helmet back on "wear it". David's staff and bundle lie behind him on the side away from the king.
+- **Saul's belt.** His mail shirt carried the same Roman studded strap apron that was taken off Goliath in the gear pass.
+  In this shot he wears the belt alone (`apron: 'none'`, a new opt-in value on the Look; golden check run after the edit).
+- **Sound.** Same world, score and effects; only the voice stem changed. The two soft metal sounds at 19.4 and 22.0 s now
+  sit on the helmet going out and coming back. Mix rebuilt with `tools/sound_mix_master.py` + `out/goliath/saul_fix/sound_finish.py`;
+  outside 18.9 to 22.7 s the new mix differs from the old by less than -60 dB.
+- **Said plainly.** The text has David put the armor on and then take it off (17:38-39). The video now shows only the
+  refusal. "Wouldn't wear it" is true to "I cannot go with these"; it does not claim he never tried it.

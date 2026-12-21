@@ -1335,3 +1335,27 @@ Notes: `docs/furnace/build_notes.md`.
 5. A switch for a re-cut follows the one already there (`ARMY_FIX`, `GOL_TRUE` in GoliathKitV3.tsx): default off, set by the
    re-cut's own comp, so the published comp renders as it was. New rig pieces are opt-in Look fields (`apron`, `backJavelin`,
    `hipSword`) and the golden check runs after.
+
+## Goliath: the armor is turned down (2026-12-21)
+Owner: "he walks up with no helmet then takes a helmet off after that which doesnt make sense". This was the THIRD time this
+one beat confused him (armor from nowhere; "is goliath sauls son?"; now the helmet).
+1. **When the owner trips on the same beat twice, stop patching the picture and change the WORDS.** The line "David took it
+   off" forced a put-on and a take-off into three seconds. "David wouldn't wear it" needs one clear action: an offer and a
+   raised palm. Ask of every line: how many separate actions must the picture show to make this true? One is the limit for
+   a three-second beat.
+2. **A sentence can be replaced without moving anything else.** Voice the new sentence WITH its neighbours for flow, take
+   only the new words, place them in the old slot inside measured silence, match the level to the sentence before, and keep
+   every other word time. Give the re-cut its own words file, voice file and times (`tlR`, `TR`); the published comp is not
+   touched. Check the splice by transcript.
+3. **Tell the owner the words, then voice THOSE words.** I told him one line and first voiced another because it had the
+   same letter count. The picture I had promised only fitted the line I had told him. Voice what was agreed.
+4. **Two people side by side need the whole width of the tall frame.** Work out the width first (the things on the ground,
+   both bodies, the gap for the prop), then the height follows; the empty ground at the bottom lies under the captions and
+   YouTube's own text, so it costs nothing.
+5. **A re-cut gets its own claim ledger** when its words differ (`claims_recut.md`); one ledger cannot pass two scripts.
+6. **A costume fault found on one figure is looked for on every figure built from the same rig part.** Goliath's Roman strap
+   apron was fixed in the gear pass; Saul wore the same apron and nobody looked until he stood close in a new shot
+   (`apron: 'none'` = the belt alone). After a costume fix, grep the cast for the same field.
+7. **A full render of this video takes seven minutes; a splice took longer and slipped frames.** Copy-splicing H.264 with
+   B-frames at a cut is fragile (a seek lands on the keyframe before, a raw stream loses its timing). Splice only when a full
+   render is long, and then check the frame count and eight frames against the old file.

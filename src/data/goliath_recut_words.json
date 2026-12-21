@@ -1,0 +1,647 @@
+[
+{
+"word": "Goliath",
+"start": 0.0,
+"end": 0.48
+},
+{
+"word": "wore",
+"start": 0.56,
+"end": 0.8
+},
+{
+"word": "a",
+"start": 0.88,
+"end": 1.04
+},
+{
+"word": "hundred",
+"start": 1.12,
+"end": 1.36
+},
+{
+"word": "and",
+"start": 1.44,
+"end": 1.6
+},
+{
+"word": "twenty-five",
+"start": 1.76,
+"end": 2.24
+},
+{
+"word": "pounds",
+"start": 2.4,
+"end": 2.8
+},
+{
+"word": "of",
+"start": 2.88,
+"end": 2.96
+},
+{
+"word": "bronze",
+"start": 3.04,
+"end": 3.44
+},
+{
+"word": "armor.",
+"start": 3.52,
+"end": 4.24
+},
+{
+"word": "One",
+"start": 4.29,
+"end": 4.45
+},
+{
+"word": "stone",
+"start": 4.61,
+"end": 5.01
+},
+{
+"word": "found",
+"start": 5.17,
+"end": 5.33
+},
+{
+"word": "the",
+"start": 5.41,
+"end": 5.45
+},
+{
+"word": "spot",
+"start": 5.49,
+"end": 5.81
+},
+{
+"word": "it",
+"start": 5.89,
+"end": 5.97
+},
+{
+"word": "missed.",
+"start": 6.05,
+"end": 6.53
+},
+{
+"word": "A",
+"start": 6.75,
+"end": 6.83
+},
+{
+"word": "bronze",
+"start": 6.91,
+"end": 7.31
+},
+{
+"word": "helmet.",
+"start": 7.39,
+"end": 8.03
+},
+{
+"word": "An",
+"start": 8.08,
+"end": 8.24
+},
+{
+"word": "iron",
+"start": 8.4,
+"end": 8.64
+},
+{
+"word": "spear",
+"start": 8.8,
+"end": 9.04
+},
+{
+"word": "tip,",
+"start": 9.12,
+"end": 9.68
+},
+{
+"word": "fifteen",
+"start": 9.76,
+"end": 10.24
+},
+{
+"word": "pounds.",
+"start": 10.4,
+"end": 11.16
+},
+{
+"word": "For",
+"start": 11.14,
+"end": 11.38
+},
+{
+"word": "forty",
+"start": 11.46,
+"end": 11.78
+},
+{
+"word": "days,",
+"start": 11.86,
+"end": 12.42
+},
+{
+"word": "he",
+"start": 12.54,
+"end": 12.66
+},
+{
+"word": "dared",
+"start": 12.74,
+"end": 12.98
+},
+{
+"word": "Israel",
+"start": 13.06,
+"end": 13.46
+},
+{
+"word": "to",
+"start": 13.54,
+"end": 13.7
+},
+{
+"word": "send",
+"start": 13.82,
+"end": 13.94
+},
+{
+"word": "one",
+"start": 14.1,
+"end": 14.26
+},
+{
+"word": "man.",
+"start": 14.34,
+"end": 15.02
+},
+{
+"word": "Nobody",
+"start": 15.055,
+"end": 15.455
+},
+{
+"word": "went.",
+"start": 15.535,
+"end": 16.175
+},
+{
+"word": "Then",
+"start": 16.215,
+"end": 16.535
+},
+{
+"word": "a",
+"start": 16.775,
+"end": 16.855
+},
+{
+"word": "young",
+"start": 16.935,
+"end": 17.175
+},
+{
+"word": "shepherd",
+"start": 17.255,
+"end": 17.575
+},
+{
+"word": "named",
+"start": 17.655,
+"end": 17.895
+},
+{
+"word": "David",
+"start": 18.055,
+"end": 18.375
+},
+{
+"word": "showed",
+"start": 18.455,
+"end": 18.615
+},
+{
+"word": "up.",
+"start": 18.695,
+"end": 19.135
+},
+{
+"word": "King",
+"start": 19.185,
+"end": 19.325
+},
+{
+"word": "Saul",
+"start": 19.4,
+"end": 19.72
+},
+{
+"word": "gave",
+"start": 19.78,
+"end": 19.96
+},
+{
+"word": "him",
+"start": 20.0,
+"end": 20.1
+},
+{
+"word": "his",
+"start": 20.16,
+"end": 20.36
+},
+{
+"word": "own",
+"start": 20.46,
+"end": 20.66
+},
+{
+"word": "armor.",
+"start": 20.76,
+"end": 21.06
+},
+{
+"word": "David",
+"start": 21.37,
+"end": 21.71
+},
+{
+"word": "wouldn't",
+"start": 21.77,
+"end": 22.03
+},
+{
+"word": "wear",
+"start": 22.09,
+"end": 22.27
+},
+{
+"word": "it.",
+"start": 22.33,
+"end": 22.47
+},
+{
+"word": "He",
+"start": 22.825,
+"end": 22.985
+},
+{
+"word": "chose",
+"start": 23.065,
+"end": 23.225
+},
+{
+"word": "a",
+"start": 23.305,
+"end": 23.385
+},
+{
+"word": "sling",
+"start": 23.465,
+"end": 23.865
+},
+{
+"word": "and",
+"start": 24.025,
+"end": 24.185
+},
+{
+"word": "five",
+"start": 24.345,
+"end": 24.665
+},
+{
+"word": "smooth",
+"start": 24.745,
+"end": 25.065
+},
+{
+"word": "stones.",
+"start": 25.145,
+"end": 25.905
+},
+{
+"word": "Goliath",
+"start": 25.92,
+"end": 26.4
+},
+{
+"word": "scoffed:",
+"start": 26.56,
+"end": 27.12
+},
+{
+"word": "\"Am",
+"start": 27.38,
+"end": 27.54
+},
+{
+"word": "I",
+"start": 27.62,
+"end": 27.7
+},
+{
+"word": "a",
+"start": 27.78,
+"end": 27.9
+},
+{
+"word": "dog,",
+"start": 28.02,
+"end": 28.58
+},
+{
+"word": "that",
+"start": 28.66,
+"end": 28.74
+},
+{
+"word": "you",
+"start": 28.82,
+"end": 28.9
+},
+{
+"word": "come",
+"start": 28.98,
+"end": 29.06
+},
+{
+"word": "at",
+"start": 29.1,
+"end": 29.14
+},
+{
+"word": "me",
+"start": 29.22,
+"end": 29.3
+},
+{
+"word": "with",
+"start": 29.38,
+"end": 29.46
+},
+{
+"word": "sticks?\"",
+"start": 29.62,
+"end": 30.34
+},
+{
+"word": "But",
+"start": 30.42,
+"end": 30.5
+},
+{
+"word": "a",
+"start": 30.58,
+"end": 30.66
+},
+{
+"word": "sling",
+"start": 30.74,
+"end": 31.14
+},
+{
+"word": "is",
+"start": 31.3,
+"end": 31.46
+},
+{
+"word": "no",
+"start": 31.54,
+"end": 31.7
+},
+{
+"word": "stick.",
+"start": 31.78,
+"end": 32.46
+},
+{
+"word": "Israel's",
+"start": 32.5,
+"end": 33.14
+},
+{
+"word": "best",
+"start": 33.3,
+"end": 33.46
+},
+{
+"word": "slingers",
+"start": 33.54,
+"end": 33.94
+},
+{
+"word": "could",
+"start": 34.02,
+"end": 34.18
+},
+{
+"word": "hit",
+"start": 34.26,
+"end": 34.34
+},
+{
+"word": "a",
+"start": 34.42,
+"end": 34.5
+},
+{
+"word": "hair",
+"start": 34.58,
+"end": 34.9
+},
+{
+"word": "and",
+"start": 34.98,
+"end": 35.14
+},
+{
+"word": "not",
+"start": 35.22,
+"end": 35.38
+},
+{
+"word": "miss.",
+"start": 35.46,
+"end": 36.1
+},
+{
+"word": "And",
+"start": 36.115,
+"end": 36.355
+},
+{
+"word": "all",
+"start": 36.435,
+"end": 36.515
+},
+{
+"word": "that",
+"start": 36.595,
+"end": 36.755
+},
+{
+"word": "bronze",
+"start": 36.835,
+"end": 37.315
+},
+{
+"word": "left",
+"start": 37.395,
+"end": 37.635
+},
+{
+"word": "one",
+"start": 37.715,
+"end": 37.875
+},
+{
+"word": "spot",
+"start": 37.955,
+"end": 38.275
+},
+{
+"word": "bare:",
+"start": 38.435,
+"end": 39.015
+},
+{
+"word": "his",
+"start": 39.135,
+"end": 39.255
+},
+{
+"word": "forehead.",
+"start": 39.335,
+"end": 40.095
+},
+{
+"word": "The",
+"start": 40.12,
+"end": 40.2
+},
+{
+"word": "stone",
+"start": 40.28,
+"end": 40.76
+},
+{
+"word": "sank",
+"start": 40.84,
+"end": 41.08
+},
+{
+"word": "in.",
+"start": 41.16,
+"end": 41.67
+},
+{
+"word": "The",
+"start": 41.71,
+"end": 41.75
+},
+{
+"word": "giant",
+"start": 41.91,
+"end": 42.39
+},
+{
+"word": "fell",
+"start": 42.47,
+"end": 42.63
+},
+{
+"word": "on",
+"start": 42.71,
+"end": 42.79
+},
+{
+"word": "his",
+"start": 42.91,
+"end": 43.03
+},
+{
+"word": "face.",
+"start": 43.23,
+"end": 43.71
+},
+{
+"word": "But",
+"start": 43.72,
+"end": 43.88
+},
+{
+"word": "David",
+"start": 43.96,
+"end": 44.36
+},
+{
+"word": "never",
+"start": 44.52,
+"end": 44.68
+},
+{
+"word": "thanked",
+"start": 44.72,
+"end": 45.0
+},
+{
+"word": "the",
+"start": 45.04,
+"end": 45.08
+},
+{
+"word": "sling.",
+"start": 45.16,
+"end": 45.835
+},
+{
+"word": "He'd",
+"start": 45.875,
+"end": 46.075
+},
+{
+"word": "already",
+"start": 46.155,
+"end": 46.555
+},
+{
+"word": "shouted",
+"start": 46.635,
+"end": 46.955
+},
+{
+"word": "why...",
+"start": 47.035,
+"end": 47.755
+},
+{
+"word": "\"The",
+"start": 47.835,
+"end": 47.915
+},
+{
+"word": "battle",
+"start": 48.115,
+"end": 48.315
+},
+{
+"word": "is",
+"start": 48.395,
+"end": 48.555
+},
+{
+"word": "the",
+"start": 48.635,
+"end": 48.715
+},
+{
+"word": "Lord's.\"",
+"start": 48.795,
+"end": 49.675
+}
+]
