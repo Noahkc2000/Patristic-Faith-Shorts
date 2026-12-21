@@ -5,3 +5,4 @@ One row per video, in upload order. Written by `python tools/qa_question.py <vid
 | Date | Video | Door | Form | The question on screen |
 |---|---|---|---|---|
 | 2026-12-20 | cana | count | claim | HOW MUCH WINE DID JESUS MAKE? |
+| 2026-12-21 | goliath (hook 2 re-cut) | clash | claim | HOW DID ONE STONE BEAT GOLIATH? |

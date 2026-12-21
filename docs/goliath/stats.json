@@ -1,0 +1,13 @@
+{
+ "title": "Goliath's Armor Missed One Spot",
+ "name": "goliath",
+ "version": "v3",
+ "uploaded": "2026-12-18",
+ "measured": "2026-12-21",
+ "next_change": "The opening only (0 to 7 s): the question on screen from frame 0 and the stone already in the air at the giant's face. Everything after 7 s is unchanged.",
+ "notes": "Owner's numbers, given in words on 2026-12-21: about 40 % swiped away (about 60 % stayed to watch), average percentage viewed about 105 %. No curve was sent. Rounded figures. The upload date was not given: \"uploaded\" holds the render date of v3.",
+ "stayed": 60.0,
+ "avg_viewed": 105.0,
+ "answer_at": 39.1,
+ "source": "typed in from YouTube Studio"
+}

@@ -1,0 +1,22 @@
+{
+  "frame0_subject": "Goliath, close and bright, low angle in full bronze (helmet, scale coat, greaves), mid-stride, sunlight flaring on the bronze; the whole Philistine line small behind him",
+  "line1_subject": "Goliath (his 125 lb of bronze armor)",
+  "subject_match": true,
+  "familiar_shown": true,
+  "familiar_named": "Goliath",
+  "cut1_keeps_subject": true,
+  "hook_kind": "concrete",
+  "first_instalment": "bronze armor.",
+  "key_word": "Goliath",
+  "answer": "left one spot bare: his forehead",
+  "promise": "Goliath's armor was enormous and still missed one spot — the ledger proves the weight from 1 Samuel 17 (from 2.5 s), the spot is revealed at ~70 %, then David says what really won",
+  "paid": "The battle is the Lord's.",
+  "sound_frame0": "Marcus's first word + the clank of bronze scales as he steps (real foley, no hit)",
+  "event_by_1_3s": "he plants his huge spear butt in the ground on '125' (0.9 s): dust bursts, the scales shake, a glint sweeps across the bronze",
+  "alive_second1": "slow push-in from frame 0, his breathing, plume and cloak follow-through, dust drifting",
+  "text_by_0_5s": "GOLIATH: 125 LB OF BRONZE headline from frame 0 (HookHeadline); word captions after the cut",
+  "cut1_at": 1.8,
+  "beats_2_7s": 3,
+  "lit_subject": "hard low sun key on the bronze, blue sky behind; luma ~95, range ~170",
+  "_note": "Family flash-forward, SNAP hook (cut at 1.8 s, right after the spear plant): frame 0 = Goliath in his bronze, low angle; cut 1 = the same giant closer, the scale coat with 5,000 SHEKELS ≈ 125 LB · 1 SAMUEL 17:5 (first proof ~3.5 s); then the flash-forward — one stone flies at him, freezes, rewinds — into the tale-of-the-tape ledger."
+}

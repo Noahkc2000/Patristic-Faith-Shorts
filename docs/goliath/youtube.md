@@ -1,5 +1,35 @@
 # David vs Goliath — upload pack
 
+## ★ HOOK 2 (re-cut, 2026-12-21): a NEW upload with a new opening. Never delete the first one.
+
+**Why:** the first upload held about 60 % ("stayed to watch") with about 105 % average viewed: people who stay love it, and
+4 in 10 leave in the first seconds. Only the opening (0 to 6.65 s) is new; the voice and everything after are the same.
+
+**Video:** out/goliath/goliath_hook2_final.mp4 (upload this one; 1080×1920, 50.1 s, −14.2 LUFS, TP −1.5 dBTP) ·
+phone copy out/goliath/goliath_hook2_final_phone.mp4.
+
+**Title:** How Did One Stone Beat Goliath?
+(the same question that is on screen in the first frame; alternates: "Goliath's Armor Missed One Spot" is the FIRST upload's
+title, so do not reuse it · "David and Goliath: Where the Stone Hit")
+
+**Thumbnail:** use a different one from the first upload so the two are not twins on the channel page:
+the first upload's is out/goliath/goliath_thumb_v3.png ("ONE / SPOT"); for this one take the new first frame
+(Goliath's face, the stone beside it) with the words "125 LB. / MISSED." or no words at all. Not made yet: ask for it. (Shorts show frame 0 in the
+feed; the thumbnail only shows on the channel page and in search.)
+
+**Description, pinned comment, hashtags:** the same as below (same script, same sources).
+
+**Upload settings:** not made for kids · "Altered or synthetic content" = YES (AI narrator voice + AI-composed music) ·
+no paid promotion.
+
+**How to judge it:** wait for 1,000 or more "Shown in feed", then send "stayed to watch" and "average percentage viewed"
+(and the retention graph if Studio shows one). Prediction logged before the build: 65 to 73 % stayed (docs/opener_log.md).
+Leave the first upload up; do not post the two on the same day (a week or more apart is better).
+
+---
+
+## The first upload (v3, 2026-12-18) — kept for the record
+
 **Title:** Goliath's Armor Missed One Spot
 (alternates: "125 Pounds of Bronze. One Bare Spot." · "Why Goliath's Armor Didn't Save Him")
 

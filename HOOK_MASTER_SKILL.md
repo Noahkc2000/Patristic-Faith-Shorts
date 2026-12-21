@@ -101,7 +101,10 @@ Family: <family> (last two: <a>, <b>)
 Line 1 (≤ 11 words, ideally ≤ 8): "<line>" · key word "<word>" heard at x.x s
 QUESTION (Christian channel, 2026-12-20; skill instant-question; tools/qa_question.py ≥ 85): "<the question on screen, ≤ 7 words>" · door <door> · form <claim/spoken/character/you> · their guess "<guess>" named at x.x s (2–4 s) · cracked by <proof> at x.x s
 Frame 0: <subject> · motion <what moves> · sound <real small sound> · words on screen by 0.5 s: <headline/captions>
-Frame 30 (≈1 s): visible EVENT on the subject: <event>
+DEVICE (2026-12-21; swipe-stopper references/FIRST_2_DEVICES.md; tools/pick_opener.py --devices): <device> (last two: <a>, <b>) · never label-on-a-pose
+GAP by 2.0 s (scorecard gate G1): question on screen from frame 0: yes/no · or gap word "<word>" heard at x.x s
+Frame 30 (≈1 s): visible EVENT on the subject (something HAPPENING and unfinished; not a zoom, a label or a glint): <event>
+In frame: the subject and the thing acting on it are whole and easy to see on frames 0, 15, 30: yes/no
 Frame 60–84: first cut to <SAME subject, new angle / escalation>
 MEANING (0–7 s):
   Frame-0 subject = line-1 subject: yes/no (<subject> / <line-1 subject>)
@@ -115,3 +118,17 @@ Topic clear on mute from frame 0: yes/no · Frame-0 thumbnail test: pass/fail
 HOOK SCORE: <n>/100 (tools/hook_scorecard.py --script … --plan docs/<video>/hook_plan.json; ≥ 85 to animate)
 ```
 Other channels keep the older audit lines in the section above.
+
+**2026-12-21, after Goliath v3 (hook score 100, about 60 % stayed to watch, about 105 % average viewed = a HOOK problem):**
+a first frame can meet every line above and still be a poster. Three things are now checked before any opening is built:
+1. **THE GAP.** By 2.0 s the viewer has a question: it is on screen from frame 0 in 7 words or fewer, or a gap word has been
+   heard. A label that names the subject ("GOLIATH: 125 LB OF BRONZE") is not a hook. `tools/hook_scorecard.py` gate G1 caps
+   such a plan at 80.
+2. **THE EVENT.** The 1-second beat is something happening in the world and not yet finished (a stone stopped in the air, a
+   hand entering, a face changing, the light of the place changing). A punch-in, a label popping on or a glint does not
+   count. The subject and whatever acts on it are whole in the frame and easy to see.
+3. **THE DEVICE.** Pick the first-2-second device from the library of 18 and rotate it like the opener family
+   (`python tools/pick_opener.py --type <type> --devices --family <family> [--holy]`). Then answer the ten questions of the
+   FRAME-0 CHECKLIST. All of it: `.claude/skills/swipe-stopper/references/FIRST_2_DEVICES.md`.
+Reverence still wins: a holy figure is never frozen mid-fall, snapped, shaken or made the thing transformed; the page marks
+which devices may be used with a holy figure on frame 0.

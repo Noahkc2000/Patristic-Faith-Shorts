@@ -17,6 +17,16 @@ Tool: `tools/hook_scorecard.py`. Rules: `PLAYBOOK_0_7S.md`. Evidence: `docs/rese
 | **70–84** | rewrite the weakest rows first (usually S1/S3/S5), then re-score |
 | **< 70** | rewrite the hook before anything is animated (the tool exits 1) |
 
+## The gate (2026-12-21): G1, THE GAP
+Before the rows are added up the tool asks one thing: **by 2.0 s, has a question been opened?** It passes when the plan has a
+`question` of 7 words or fewer that is on screen from frame 0, or when a gap word (never, missed, only, wrong, hidden, why,
+how ...; the plan may name its own as `gap_word`) is heard by 2.0 s (2.3 s when only an estimated script is given). When it
+fails, **the score is capped at 80**, whatever the rows say, and the tool prints `G1 FAIL`.
+Why: Goliath v3 scored 100 and held about 60 %. Every row was true: a bright, close, familiar giant, named at once, a proof
+by 3 s. But frame 0 was a LABEL ("GOLIATH: 125 LB OF BRONZE") over a man standing still, and the first word that opened a
+gap ("missed") came at 6 s. A label is not a hook. With the gate the same plan scores 80 and would have been rewritten.
+The plan also names its `device` (the first-2-second device; `FIRST_2_DEVICES.md`), printed with the score.
+
 ## The rows (weights)
 | Row | Pts | Check | How it is judged |
 |---|---|---|---|
@@ -39,6 +49,9 @@ Tool: `tools/hook_scorecard.py`. Rules: `PLAYBOOK_0_7S.md`. Evidence: `docs/rese
 **Calibration (2026-12-16, real numbers):** Joseph 100 (70.3 % stayed) · Forgive v10 75 (59.1 %) · Forgive v7 65 (50 %) ·
 Christmas v4 62 (uploaded, no numbers yet = a prediction). The meaning rows (S, 55 pts) are why the order matches reality;
 the picture rows were nearly identical on all three. **Re-weight only when ≥ 6 logged videos disagree** (`TESTING_PLAN.md`).
+**Added 2026-12-21:** Goliath v3 100 on these rows, about 60 % stayed (verdict HOOK): the rows alone ranked it level with
+Joseph. The gap gate G1 (above) puts it at 80. Joseph, Christmas, Santa, Cana and Daniel pass the gate; the old Goliath plan
+and the planned Bury opening do not.
 
 ## Honesty rules for the plan file
 - Fill it BEFORE building the opening, from the picture and the words, not from what would score well.

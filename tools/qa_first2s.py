@@ -161,6 +161,13 @@ def main():
     ap.add_argument('--plan', help='Christian channel: docs/<name>/hook_plan.json -> also print the 0-7 s HOOK SCORECARD '
                     '(tools/hook_scorecard.py; opt-in, the default output is unchanged)')
     a = ap.parse_args()
+    # 2026-12-21: with a hook plan that names its on-screen QUESTION (docs/<video>/hook_plan.json "question"), that question
+    # is the frame-0 headline: F6 / F6b are judged on it without --hook (the default output without a plan is unchanged).
+    if a.plan and not a.hook and os.path.exists(a.plan):
+        try:
+            a.hook = (json.load(open(a.plan, encoding='utf-8')).get('question') or '').strip() or None
+        except (ValueError, OSError):
+            pass
 
     rows = []
     if a.still:

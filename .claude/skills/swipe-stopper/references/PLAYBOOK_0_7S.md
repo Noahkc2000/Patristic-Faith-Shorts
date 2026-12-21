@@ -21,6 +21,12 @@ differed in MEANING [O, n = 3]. So the first 7 seconds are built around five mea
 
 ## 1. Second by second (30 fps)
 
+> **Added 2026-12-21 (Goliath: score 100, about 60 % stayed).** Two things in this table are now requirements, not habits.
+> **M-F, THE GAP:** by 2.0 s a question is on screen (7 words or fewer, from frame 0) or a gap word has been heard; a label
+> that only names the subject fails (scorecard gate G1, capped at 80). **THE EVENT** in the 0.3 to 1.0 s row is something
+> happening in the world, caught unfinished, with the subject and the thing acting on it whole in frame; a zoom, a label or
+> a glint is not an event. Choose HOW from the device library and rotate it: `FIRST_2_DEVICES.md`.
+
 | Window | ON SCREEN | SAID | HEARD | CHANGING | NEVER |
 |---|---|---|---|---|---|
 | **Frame 0** (the thumbnail) | the hook's SUBJECT — a familiar figure/object (Jesus, Joseph, Mary, Peter, the cross, the manger, the tablets, the tomb) — big (≥ 30 % of the frame), lit by a motivated key (luma ≥ 55, range ≥ 120; brighter is fine but did not decide anything); words on screen by 0.5 s: the `<HookHeadline>` (3–5 words; good default) OR the first word captions | the first word starts by 0.12–0.3 s | the voice + one real small sound of the picture (cloth, straw, lamp); no hits, no sub-bass (Christian channel) | camera already pushing IN; the subject already mid-action / mid-emotion | a stranger standing in for the subject; a logo, title card, greeting, fade, black; a calm wide establishing shot; an AI-icon look |

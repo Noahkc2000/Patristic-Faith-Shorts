@@ -16,6 +16,16 @@ but every first second does the same job.
 Read with: `HOOK_MASTER_SKILL.md` (frame 0–90 timing, the [3-SECOND HOOK AUDIT]), `.claude/skills/apostolic-shorts/references/HOOKS.md`
 (hook tests, mute text), `docs/CHANNEL_DIRECTION.md` §8 (retention engine). Full family cards: `references/OPENER_FAMILIES.md`.
 
+> **★★ 2026-12-21: THE GAP, THE EVENT, THE DEVICE (read `references/FIRST_2_DEVICES.md` for every opening).**
+> Goliath v3 scored 100 on the scorecard and held about 60 %: its frame 0 was a LABEL over a man who was only standing there.
+> Three additions, all checked by tools: **(1) THE GAP** — by 2.0 s a question is on screen (7 words or fewer) or a gap
+> word has been heard; `hook_scorecard.py` gate **G1** caps the score at 80 when neither is true, so a label can never pass.
+> **(2) THE EVENT** — the 1-second beat is something HAPPENING in the world and not finished (a thing in flight that stops,
+> a face that changes, a hand that enters, the light of the place changing); a zoom, a label or a glint does not count; the
+> subject and the thing acting on it are WHOLE in the frame and easy to see. **(3) THE DEVICE** — pick one of 18 first-2-second
+> devices and rotate it like the family (`python tools/pick_opener.py --type <t> --devices --family <f> [--holy]`); a plan
+> with no device is `label-on-a-pose`, the thing that failed. Then the ten-question FRAME-0 CHECKLIST (section 4 there).
+
 ---
 
 ## ★ 0. RETENTION MAX — the 0–7 s standard (Christian channel, owner 2026-12-16) — READ FIRST
@@ -50,7 +60,7 @@ The Stickman / Jobs / Hard to Fathom (3D) channels are unchanged.
 | 3 | **ONE clear subject, big and bright:** a face mid-emotion (≥ ~30 % of the frame width, eyes OPEN), or one striking object filling 30–60 % of the frame — strong contrast against a darker, simpler background. Frame-0 brightness ≥ 75/255 and contrast (p95−p5) ≥ 150 (`tools/qa_first2s.py`). No murky, dark, washed, wide or crowded first frame. | The eye must lock on in ~150 ms. |
 | 4 | **The first word is heard by 0.2 s.** Trim the VO head; no breath-only openings. | Silence reads as "nothing's happening." |
 | 5 | **Line 1 ≤ 8 words** (hard max 11, HOOK_MASTER). It opens a gap the viewer needs closed. | Long first lines lose people before the point. |
-| 6 | **Something changes at ~1.0 s** (a punch-in, a prop lands, a head snaps, a light flares). | The brain re-checks at one second. |
+| 6 | **An EVENT at ~1.0 s** (2026-12-21: something HAPPENS in the world and is not finished: a thing in flight stops or lands, a face changes, a hand enters, the light of the place changes). A punch-in, a label or a glint alone no longer counts. `references/FIRST_2_DEVICES.md` §2. | The brain re-checks at one second; an unfinished event is a reason to see the next one. |
 | 7 | **A cut or whip between 2.0 and 2.8 s** to a new angle. | Resets attention for the next 3 seconds. |
 | 8 | **Line 2 raises the stakes immediately** — no background, no "so," no context dump. | The gap must widen, not close. |
 | 9 | **The picture, line 1 and the on-screen text say the SAME tension** (the hook stack). | Mixed signals = confusion = swipe. |
@@ -116,18 +126,23 @@ Short list (full cards with frame-0 recipes, sounds, line patterns and examples:
    ```
 6. **Two channels, two logs:** Christian Shorts → `docs/opener_log.md`; Stickman → `docs/opener_log_stickman.md`
    (`--log docs/opener_log_stickman.md`). Each channel's own rules still decide look and tone.
-7. **Log it** the day the video ships: add a row to `docs/opener_log.md` (date · video · family · first-frame framing ·
+7. **Rotate the DEVICE too (2026-12-21):** never the first-2-second device of either of the last 2 videos, none more than
+   twice in the last 6, never the same family + device pair as any of the last 8: `python3 tools/pick_opener.py --type story
+   --devices --family <family> [--holy]`. The Frame-0 cell of the log row starts with `device <id> ·`.
+8. **Log it** the day the video ships: add a row to `docs/opener_log.md` (date · video · family · first-frame framing ·
    first sound). When the owner sends numbers, fill in "Stayed to watch %". The picker then prefers families that keep ≥ 70 %.
 
 ---
 
 ## 4. How to build the opener (step by step, inside /engage)
 
-1. Decide the video type → run the picker → choose 1 family (say why, and name the last two used).
+1. Decide the video type → run the picker → choose 1 family (say why, and name the last two used). Then run it again with
+   `--devices --family <family>` and choose the DEVICE (what the eye sees happen in the first second).
 2. Write **3 hook options inside that family** (or 1 each from the top 3 families) — line 1 ≤ 8 words, all true.
 3. Run the HOOKS.md five tests + the contract (§1) on each; pick one.
 4. Write the [3-SECOND HOOK AUDIT] (family · line 1 · frame 0 motion + sound · on-screen words · frame 30 change · 2.0–2.8 s cut ·
-   line 2 escalation · framing/colour/sound skin · last two families).
+   line 2 escalation · framing/colour/sound skin · last two families · the DEVICE and the last two devices · the GAP: the
+   question on screen, or the gap word and when it is heard).
 5. Build frames 0–90 with the base kit (`SceneWrapper`, `CharacterRig`, `SoundEngine` frame-0 hit + whoosh on the cut, `muted`
    background + `vivid` subject, hook caption at 38–45 % then back to 62–72 %).
 6. QA: still of frame 0 at phone size (does it read in one glance, on mute?), `python3 tools/qa_values.py` on frame 0 (focal
@@ -174,3 +189,27 @@ question is SHOWN (a wrong answer crossed out, three doors, a mystery object), n
 frames of the hook lab are five ways to show the SAME question. Plan: `docs/<video>/question.json`; check:
 `python tools/qa_question.py <video> --add` (85 or more, no FAIL; door and form rotate in `docs/question_log.md`).
 At 2 to 4 s the video names the GUESS most viewers make; the proof by 7 s is what cracks it.
+
+## 2026-12-21 THE GAP GATE, THE EVENT and THE DEVICE LIBRARY (owner: early retention is the top priority)
+
+Why: David vs Goliath v3 = hook score 100, about 60 % stayed, about 105 % average viewed (`python tools/diagnose_retention.py
+--stayed 60 --dur 50.1 --avg-viewed 105` → HOOK). The frame was bright, close and familiar; it was also a label over a pose.
+What changed in the tools:
+- `tools/hook_scorecard.py`: gate **G1** (a question on screen, or a gap word heard by 2.0 s; else the score is capped at 80).
+  New plan fields `question`, `gap_word`, `device`. The old Goliath plan now scores 80; so does the planned Bury opening
+  (no question on screen: fix it before it is built).
+- `tools/hook_lab.py`: uses real word times when the voice exists (`"words"`), shows each candidate's family and device,
+  asks for four or more families among the five, and its prediction line now includes Goliath.
+- `tools/pick_opener.py --devices`: the device rotation.
+- `tools/diagnose_retention.py --stayed <%> --avg-viewed <%>`: a verdict from the two numbers when the owner has no curve.
+- `tools/qa_first2s.py --plan`: the plan's `question` is taken as the frame-0 headline (no `--hook` needed), so `qa_all.py`
+  judges the question's length and that a whole headline is on screen by 0.5 s.
+The page: `references/FIRST_2_DEVICES.md` (the gap, the event, 18 devices with when to use and when never, which may be used
+on a holy figure, the rotation, the ten-question frame-0 checklist, what is and is not proven).
+Worked example: the Goliath re-cut (`src/goliath/v3/GoliathHookV4.tsx`, `docs/goliath/hook_lab.md`): same voice, the question
+HOW DID ONE STONE BEAT GOLIATH? over the stone stopped in the air beside his face (family cold-open, device frozen-peak).
+Rules learned while building it: a moving key object is WHOLE inside the frame on the shot's first frame and clear of any
+pole or text (owner 2026-12-21: the subject and whatever hits it must be completely in frame and easy to see); a rig preset
+can half-shut the eyes ('fear' did): look at every face still of the first second; a hanging object reads best against sky,
+not against bronze or skin; labels go on the armour, never on the face; in a side-on shot a flight path reads left to right,
+while from behind the thrower it reads as a string hanging from the sky.

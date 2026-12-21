@@ -81,6 +81,7 @@ import {GoliathVideoV3, goliathV3Duration} from './goliath/v3/GoliathVideoV3';
 import {DanielVideo, danielDuration} from './daniel80/DanielVideo';
 import {CanaVideo, canaDuration} from './cana/CanaVideo';
 import {GoliathThumbV3} from './goliath/v3/GoliathThumbV3';
+import {GoliathVideoV4, goliathV4Duration, GoliathHookLab, GoliathV4Zones} from './goliath/v3/GoliathHookV4';
 import {BrookHandTest} from './goliath/v3/BrookHandTest';
 import {SantaThumb} from './santa/SantaThumb';
 import {GoliathThumb} from './goliath/GoliathThumb';
@@ -285,6 +286,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="SantaVideo" component={SantaVideo} durationInFrames={santaDuration} fps={FPS} width={W} height={H} />
     <Composition id="GoliathVideo" component={GoliathVideo} durationInFrames={goliathDuration} fps={FPS} width={W} height={H} />
     <Composition id="GoliathVideoV3" component={GoliathVideoV3} durationInFrames={goliathV3Duration} fps={FPS} width={W} height={H} />
+    <Composition id="GoliathVideoV4" component={GoliathVideoV4} durationInFrames={goliathV4Duration} fps={FPS} width={W} height={H} />
+    <Composition id="GoliathV4Zones" component={GoliathV4Zones} durationInFrames={goliathV4Duration} fps={FPS} width={W} height={H} />
+    <Composition id="GoliathHookLab" component={GoliathHookLab} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{cand: 'A' as const}} />
     <Composition id="DanielVideo" component={DanielVideo} durationInFrames={danielDuration} fps={FPS} width={W} height={H} />
     <Composition id="CanaVideo" component={CanaVideo} durationInFrames={canaDuration} fps={FPS} width={W} height={H} />
     <Composition id="BrookHandTest" component={BrookHandTest} durationInFrames={1} fps={FPS} width={W} height={H} />

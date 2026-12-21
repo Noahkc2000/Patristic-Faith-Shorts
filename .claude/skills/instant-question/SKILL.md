@@ -104,6 +104,18 @@ before line 1 ends. Then there is nothing to stay for. Three ways out:
 
 **Banned in line 1** (as before): "Have you ever wondered", "Did you know", "In this video", "What if I told you", greetings.
 
+**A label is not a question (2026-12-21).** "GOLIATH: 125 LB OF BRONZE" over a standing giant names the subject and gives a
+fact; it asks nothing. That opening scored 100 on the hook scorecard and held about 60 %. The scorecard now has a gate for
+it (G1: a question on screen, or a gap word heard by 2 s, or the score is capped at 80). When you catch yourself writing a
+headline with a colon and a fact, turn it into the question the fact raises: HOW DID ONE STONE BEAT GOLIATH?
+
+**When the voice is already recorded** (a re-cut): the form is `claim`. Keep the voice, and put on screen the question its
+first line raises; the last line of the video must answer that question in its own words. Check that the first PICTURE
+shows the question too (the stone and the giant in one frame), not only the words.
+
+**The question needs a picture that is happening.** The words ask; the first second must also show something unfinished
+(the device: `.claude/skills/swipe-stopper/references/FIRST_2_DEVICES.md`). A question over a still pose is a poster.
+
 ## 5. The eight tests (tools/qa_question.py)
 
 Write `docs/<video>/question.json` (`python tools/qa_question.py --template <video>`), then `python tools/qa_question.py
@@ -214,6 +226,8 @@ why/how (that rule is reasoning from the rows above); exact timings for pattern 
 - **Then** swipe-stopper (the first frame + the hook lab: the five first frames are five ways to SHOW this one question),
   variation-engine (the shape), retention-script (the script follows the six moves; qa_script.py), scholar-script (claims).
 - The `[3-SECOND HOOK AUDIT]` gains one line: `QUESTION: "<on screen>" · door · form · their guess`.
+- **Since 2026-12-21** the hook scorecard enforces it: `hook_plan.json` carries the same `question`, and a plan with no
+  question on screen and no gap word heard by 2 s is capped at 80 (gate G1). The audit also names the DEVICE.
 
 ## 11. Limits
 

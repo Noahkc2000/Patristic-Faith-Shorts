@@ -1,0 +1,201 @@
+{
+ "script": "voiceover/scripts/goliath.txt",
+ "words": "src/data/goliath_words.json",
+ "label": "goliath hook 2",
+ "family": "cold-open",
+ "change": "ONLY the opening (0 to 6.65 s): a QUESTION on screen from frame 0 over an event already happening (a sling stone stopped in the air in front of Goliath's face), in place of a label over a giant who was only standing there. Same voice, same words, the same shots from 6.65 s to the end. The published cut measured about 60 % stayed with about 105 % average viewed: a HOOK problem.",
+ "base_plan": {
+  "line1_subject": "Goliath (his 125 lb of bronze armor)",
+  "familiar_named": "Goliath",
+  "hook_kind": "concrete",
+  "first_instalment": "bronze armor.",
+  "key_word": "Goliath",
+  "answer": "left one spot bare: his forehead",
+  "promise": "one stone beat a man in 125 lb of bronze: the weight is proved from 1 Samuel 17:5 by 3 s, the sling is shown to be a weapon of war at 31 s, the bare spot is named at 39 s, and David himself says what won it in the last line",
+  "paid": "The battle is the Lord's.",
+  "sound_frame0": "the narrator's first word (\"Goliath\") at 0.0 s; nothing else under the hook sentence (world and score from 4.24 s)",
+  "cut1_at": 2.32,
+  "beats_2_7s": 3,
+  "lit_subject": "hard low sun on the bronze helmet and his face against a blue sky; luma about 100, range about 170"
+ },
+ "candidates": [
+  {
+   "id": "A",
+   "family": "cold-open",
+   "device": "frozen-peak",
+   "name": "The stone stopped in front of his face",
+   "rough": false,
+   "image": "out/goliath/hook2/lab/A.png",
+   "frame0": "Goliath close, alarm on his face, a sling stone already in the air and stopping dead beside his head; the whole question above it",
+   "headline": "HOW DID ONE STONE BEAT GOLIATH?",
+   "why": "The most famous moment of the story is already happening on frame 0 and is not finished: the stone hangs there. The question on screen is the one the whole video answers, and the last line answers it in David's own words. Line 1 (the 125 lb of bronze) is what makes the question bite, so picture, words and voice say one thing.",
+   "plan": {
+    "frame0_subject": "Goliath's face with a sling stone stopped in the air beside it",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "question": "HOW DID ONE STONE BEAT GOLIATH?",
+    "device": "frozen-peak",
+    "event_by_1_3s": "the stone stops dead in the air at 0.45 s and he pulls his head back from it; on 'hundred' (1.0 s) his alarm turns to fear and a line of light runs down the bronze helmet",
+    "alive_second1": "the stone flying in and braking, a slow arc of the camera round his head, his face changing, the stone still creeping forward",
+    "text_by_0_5s": "HOW DID ONE STONE BEAT GOLIATH? headline from frame 0 over the bronze helmet; word captions after the first cut"
+   }
+  },
+  {
+   "id": "B",
+   "family": "pov",
+   "device": "pov-threat",
+   "name": "Your sling, the giant ahead",
+   "rough": true,
+   "image": "out/goliath/hook2/lab/B.png",
+   "frame0": "from behind your own sling as the stone leaves it, the giant and his army across the valley",
+   "headline": "ONE STONE. WHERE DO YOU AIM?",
+   "why": "Puts the viewer in David's place and makes them choose before the story does.",
+   "plan": {
+    "frame0_subject": "your sling and the far giant",
+    "subject_match": false,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "question": "ONE STONE. WHERE DO YOU AIM?",
+    "device": "pov-threat",
+    "event_by_1_3s": "the sling opens and the stone flies out toward him",
+    "alive_second1": "the pouch whipping away, the stone shrinking into the distance",
+    "text_by_0_5s": "ONE STONE. WHERE DO YOU AIM? headline from frame 0"
+   },
+   "by_eye": [
+    "Goliath is a small figure across a wide valley: the one familiar face does not read at phone size",
+    "most church-goers answer 'the forehead' in their head at once: the question closes itself"
+   ]
+  },
+  {
+   "id": "C",
+   "family": "big-number",
+   "device": "scale-pair",
+   "name": "The weight on the coat",
+   "rough": true,
+   "image": "out/goliath/hook2/lab/C.png",
+   "frame0": "the bronze scale coat filling the frame with its weight on it",
+   "headline": "125 LB OF BRONZE. ONE STONE.",
+   "why": "Shows the proof first and sets the two sides against each other.",
+   "plan": {
+    "frame0_subject": "a bronze scale coat (no face)",
+    "subject_match": true,
+    "familiar_shown": false,
+    "cut1_keeps_subject": true,
+    "device": "scale-pair",
+    "event_by_1_3s": "the numbers land on the coat",
+    "alive_second1": "a slow truck across the scales",
+    "text_by_0_5s": "125 LB OF BRONZE. ONE STONE. headline from frame 0"
+   },
+   "by_eye": [
+    "no face in the frame: a torso of scales does not say 'Goliath' in one second (this was the published first cut)",
+    "a statement, not a question: nothing is left open"
+   ]
+  },
+  {
+   "id": "D",
+   "family": "flash-forward",
+   "device": "aftermath",
+   "name": "The giant already on his face",
+   "rough": true,
+   "image": "out/goliath/hook2/lab/D.png",
+   "frame0": "from above and far: Goliath face down in the dust, his helmet rolling away",
+   "headline": "HOW DID ONE STONE DO THIS?",
+   "why": "Starts on the result and asks how it happened.",
+   "plan": {
+    "frame0_subject": "the fallen giant from above",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "question": "HOW DID ONE STONE DO THIS?",
+    "device": "aftermath",
+    "event_by_1_3s": "the helmet rolls to a stop and the dust thins",
+    "alive_second1": "dust drifting, the helmet rolling",
+    "text_by_0_5s": "HOW DID ONE STONE DO THIS? headline from frame 0"
+   },
+   "by_eye": [
+    "it spends the video's own payoff picture (the fall at 42 s) in the first second",
+    "a man face down seen from far above is not recognisable as Goliath without his face",
+    "flash-forward was the published opening's family: the rotation blocks it"
+   ]
+  },
+  {
+   "id": "E",
+   "family": "hidden-detail",
+   "device": "hand-enters",
+   "name": "The boy under the king's helmet",
+   "rough": true,
+   "image": "out/goliath/hook2/lab/E.png",
+   "frame0": "David small under King Saul's bronze helmet as the king lowers it onto him",
+   "headline": "WHY DID DAVID REFUSE ARMOR?",
+   "why": "A motive question about a detail people half remember.",
+   "plan": {
+    "frame0_subject": "David with Saul's helmet coming down on him",
+    "subject_match": false,
+    "familiar_shown": true,
+    "cut1_keeps_subject": false,
+    "question": "WHY DID DAVID REFUSE ARMOR?",
+    "device": "hand-enters",
+    "event_by_1_3s": "the helmet comes down over his eyes",
+    "alive_second1": "the king's hands lowering the helmet",
+    "text_by_0_5s": "WHY DID DAVID REFUSE ARMOR? headline from frame 0"
+   },
+   "by_eye": [
+    "line 1 is about Goliath's armor, so the voice and the picture are about two different men",
+    "the script answers this at 22 s and the last line does not: the question on screen would not be the one the video pays"
+   ]
+  },
+  {
+   "id": "Z",
+   "family": "flash-forward",
+   "device": "label-on-a-pose",
+   "name": "REFERENCE: the published opening (about 60 % stayed)",
+   "rough": false,
+   "image": "out/goliath/hook2/lab/Z.png",
+   "frame0": "Goliath standing in full bronze from a boy's eye height, under a label",
+   "headline": "GOLIATH: 125 LB OF BRONZE",
+   "why": "Kept in the table as the measured baseline.",
+   "plan": {
+    "frame0_subject": "Goliath standing in his bronze",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "cut1_at": 1.8,
+    "event_by_1_3s": "he plants his spear butt on 'hundred' (1.1 s): dust and a small shake",
+    "alive_second1": "a slow push-in, his breathing, dust",
+    "text_by_0_5s": "GOLIATH: 125 LB OF BRONZE headline from frame 0"
+   },
+   "by_eye": [
+    "measured: about 60 % stayed. A label over a man who is only standing there: nothing to wonder about until line 2 at 4.3 s",
+    "its first cut (1.8 to 4.2 s) was a headless crop of the coat"
+   ]
+  }
+ ],
+ "titles": [
+  "How Did One Stone Beat Goliath?",
+  "Goliath's Armor Missed One Spot",
+  "David and Goliath: Where the Stone Hit"
+ ],
+ "search": [
+  "david and goliath",
+  "how did david beat goliath",
+  "goliath armor"
+ ],
+ "thumbs": [
+  {
+   "words": "ONE SPOT",
+   "picture": "the stone a hand's width from Goliath's bare forehead under the bronze helmet, his eyes on it (the owner's pick, 2026-12-18)",
+   "proves": "all bronze above and below, and the one strip of skin the stone is heading for"
+  },
+  {
+   "words": "125 LB. MISSED.",
+   "picture": "the whole giant in his bronze from low down, one small stone in the air in front of him",
+   "proves": "the size of the armor against the size of the stone"
+  },
+  {
+   "words": "NO ARMOR",
+   "picture": "low over David's shoulder: a boy with a sling and no armour under the whole bronze giant",
+   "proves": "the boy's bare tunic beside the giant's scale coat"
+  }
+ ]
+}

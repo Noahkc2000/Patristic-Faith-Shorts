@@ -50,3 +50,10 @@ and in the Stayed % cell, when the numbers come: `<stayed> (APV <x> %, curve 4�
 | Forgive v7 | 65 | — | 50 |
 | Christmas v4 (uploaded 2026-12-16) | 62 | ≤ 60 | — |
 | Unforgivable, Hell | (fill their hook_plan.json when numbers arrive) | | |
+| Goliath v3 (label over a standing giant) | 100 on the rows; 80 under the gap gate G1 | — | about 60 (average viewed about 105; verdict HOOK) |
+| Goliath hook 2 (re-cut 2026-12-21: same voice; question on screen + the stone stopped in the air; cold-open / frozen-peak) | 100 (G1 PASS; hook lab total 96) | 65 to 73 | — |
+
+**The Goliath re-cut is a clean test (2026-12-21).** Same voice, same script, same video from 6.65 s on; only 0 to 6.65 s
+changed (a question on screen, an unfinished event on frame 0, a first cut that keeps him whole). It is uploaded as a NEW
+video (never delete the first). If it lands 8 points or more above the first, the gap + event rules are supported once; a
+rule needs three videos. If it does not, the topic or the feed's audience is the limit and the opening is not.

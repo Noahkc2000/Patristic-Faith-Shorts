@@ -37,8 +37,18 @@ PLAN FILE (docs/<name>/hook_plan.json) — every field honest, written BEFORE bu
   "key_word": "never",             # M9: the word that opens the gap
   "answer": "He just gets up",     # S6: phrase where the hook's question is answered (must be >= 8 s)
   "promise": "the Bible never gives Joseph a line — the video proves it, then shows why",
-  "paid": "Jesus"                  # S7: phrase where the promise is paid in full (the payoff)
+  "paid": "Jesus",                 # S7: phrase where the promise is paid in full (the payoff)
+  "question": "HOW DID ONE STONE BEAT GOLIATH?",   # G1: the words ON SCREEN from frame 0 when they are the video's question
+  "gap_word": "never",             # G1: or the word of line 1 that opens the gap (never, nobody, missed, stolen ...), heard by 2 s
+  "device": "frozen-peak"          # the first-2-second device (swipe-stopper references/FIRST_2_DEVICES.md; rotated)
 }
+
+G1, THE GAP GATE (2026-12-21, after Goliath: hook score 100, stayed to watch about 60 %, average viewed about 105 %).
+Goliath's old opening passed every row: a famous figure on frame 0, named at 0.0 s, a concrete fact, proof at 3 s. But
+frame 0 was a LABEL ("GOLIATH: 125 LB OF BRONZE") over a man standing still, and nothing a viewer could wonder about was
+said or shown before 4.3 s. Joseph (70.3 %) had the gap word "never" inside line 1. So: by 2.0 s there must be an OPEN
+GAP: the video's question on screen from frame 0 (7 words or fewer, ends with a question mark; skill instant-question),
+or a gap word of line 1 heard by 2.0 s. No gap by 2 s = the score is capped at 80 (under the bar), whatever the rows say.
 """
 import argparse, json, os, re, sys
 
@@ -199,6 +209,34 @@ def score(plan, words, pm=None):
     return out, tp
 
 
+# words that open a gap by themselves when they sit inside line 1 (a fact with none of them is a label, not a hook)
+GAP_WORDS = set("never no not nobody nothing none nowhere didn't doesn't don't wasn't isn't can't couldn't won't wouldn't without "
+                "missed missing wrong stolen lost hidden secret only except until almost last first why how who what where "
+                "really actually but yet still forbidden refused failed empty gone dead killed".split())
+GAP_CAP = 80
+
+
+def gap_gate(plan, words, limit=2.0):
+    """G1: is a gap OPEN by 2.0 s?  -> (ok, note).  A question on screen from frame 0, or a gap word of line 1 heard by 2 s."""
+    q = (plan.get('question') or '').strip()
+    if not q:                                   # older plans: the headline is described in text_by_0_5s
+        m = re.search(r"([A-Z0-9][A-Z0-9 ,'’:\-]{6,}\?)", plan.get('text_by_0_5s') or '')
+        q = m.group(1).strip() if m else ''
+    if q.endswith('?'):
+        n = len(re.findall(r"[A-Za-z0-9’'\-]+", q))
+        if n <= 7:
+            return True, f'the question is on screen from frame 0: "{q}" ({n} words)'
+        return False, f'the question on screen is {n} words (7 at most: it must be read in under a second): "{q}"'
+    gw = plan.get('gap_word') or (plan.get('key_word') if norm(plan.get('key_word') or '') in GAP_WORDS else '')
+    if gw:
+        tg = find_phrase(words, gw)
+        if tg is not None and tg <= limit:
+            return True, f"gap word '{gw}' heard at {tg:.2f} s"
+        return False, (f"gap word '{gw}' is heard at {tg:.2f} s (after 2 s)" if tg is not None else f"gap word '{gw}' not found in the words")
+    return False, ('no question on screen from frame 0 and no gap word in line 1: the opening is a LABEL. Put the video\'s question on '
+                   'screen (plan field "question", 7 words or fewer, ends with ?) or name the "gap_word" heard by 2 s')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--plan', required=True)
@@ -217,11 +255,20 @@ def main():
     pm = picture_metrics(a.video) if a.video else None
     rows, tp = score(plan, words, pm)
     total = sum(r[1] for r in rows)
+    gap_ok, gap_note = gap_gate(plan, words, 2.0 if a.words else 2.3)   # script times are estimates: 0.3 s of slack
+    raw = total
+    if not gap_ok:
+        total = min(total, GAP_CAP)
     print(f"\nHOOK SCORECARD 0-7 s — {a.video or a.script}  ({'draft' if pm else 'script, times at 157 wpm'})")
     for i, got, mx, note in rows:
         lab = next(r[2] for r in ROWS if r[0] == i)
         st = 'PASS' if got >= mx else 'WARN' if got > 0 else 'FAIL'
         print(f"  {i:<3} {st:<4} {got:>4.1f}/{mx:<2}  {lab:<48} {note}")
+    print(f"  G1  {'PASS' if gap_ok else 'FAIL'}   gate   {'a gap is open by 2.0 s':<48} {gap_note}"
+          + ('' if gap_ok else f'  -> score capped at {GAP_CAP} (the rows add up to {raw:.0f})'))
+    dev = plan.get('device')
+    if dev:
+        print(f"  device: {dev}  (rotation: python tools/pick_opener.py --type <type> --devices)")
     print(f"\n  promise: {plan.get('promise', '—')}")
     print(f"  paid in full at: {tp:.1f} s" if tp is not None else '  paid in full at: phrase not found — say where the promise is paid')
     verdict = 'PASS — animate / ship' if total >= a.bar else 'REWRITE the weakest rows first' if total >= 70 else 'FAIL — rewrite the hook before animating'

@@ -8,6 +8,10 @@
 
 docs/<video>/hook_lab.json:
   script      the narration file
+  words       optional: the word timings of a voice that is already recorded (src/data/<name>_words.json); the scorecard
+              then uses the real times, not estimates (a re-cut of a finished video)
+  family      the opener family of the pick; each candidate may carry its own `family` and its first-2-second `device`
+              (swipe-stopper references/FIRST_2_DEVICES.md): five candidates should come from at least four families
   base_plan   the hook plan fields every candidate shares (see tools/hook_scorecard.py: answer, paid, promise, ...)
   change      the ONE thing this video changes against the last one (TESTING_PLAN: one change a video)
   candidates  FIVE first frames: {id, name, frame0 (what the eye lands on), why, plan: {the fields that differ},
@@ -28,7 +32,9 @@ What it does:
   4 RANK      score = the scorecard's points, minus 4 for each picture or headline fault; ties go to the earlier proof
   5 THUMBS    three, 3 words or fewer each, each adds a word the title does not have, no bait words
   6 TITLES    60 letters or fewer, the search phrase's words inside the first 40 letters, not all capitals
-  7 PREDICT   "stayed to watch" from our own measured videos (three of them: a rough line, said as a band)
+  7 PREDICT   "stayed to watch" from our own measured videos (four of them: a rough line, said as a band)
+The scorecard's G1 GAP GATE applies (2026-12-21): a candidate with no question on screen and no gap word heard by 2 s is
+capped at 80, so it cannot be the pick.
 The reason for the pick is written from the rows where the winner beat the runner-up. Exit 1 when the best candidate
 is under 85, when there are not five candidates or three thumbnails, or when no title passes."""
 import json, os, re, subprocess, sys, tempfile
@@ -39,7 +45,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 BAIT = ['shocking', "you won't believe", 'you wont believe', 'insane', 'crazy', 'exposed', 'destroyed', 'gone wrong', 'mind blowing', 'mind-blowing', 'secret they', 'what happens next', 'must watch', '!!!']
 SMALL = set('the a an of to in and is it he she they was that this for not but with you your our his her him them from are were be been have has had what who how why when did do does'.split())
 # our measured videos: hook score -> stayed to watch (docs/research/RETENTION_MAX_RESEARCH.md section 2)
-MEASURED = [(100, 70.3, 'Joseph'), (75, 59.1, 'Forgive v10'), (65, 50.0, 'Forgive v7')]
+MEASURED = [(100, 70.3, 'Joseph'), (75, 59.1, 'Forgive v10'), (65, 50.0, 'Forgive v7'), (80, 60.0, 'Goliath v3 (100 on the old card; 80 under the gap gate)')]
 
 def words(s): return re.findall(r"[A-Za-z0-9’'\-]+", s or '')
 def content(s): return [w.lower().strip("’'") for w in words(s) if w.lower() not in SMALL and len(w) > 1]
@@ -141,10 +147,11 @@ def title_check(t, search):
     return f, best, cover
 
 # ---- the run ----------------------------------------------------------------------------------------------------------
-def scorecard(script, plan):
+def scorecard(script, plan, words=None):
     with tempfile.TemporaryDirectory() as d:
         pp = os.path.join(d, 'plan.json'); json.dump(plan, open(pp, 'w', encoding='utf-8'))
-        p = subprocess.run([sys.executable, os.path.join(HERE, 'hook_scorecard.py'), '--script', os.path.join(ROOT, script), '--plan', pp], capture_output=True, env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
+        src = ['--words', os.path.join(ROOT, words)] if words else ['--script', os.path.join(ROOT, script)]
+        p = subprocess.run([sys.executable, os.path.join(HERE, 'hook_scorecard.py'), *src, '--plan', pp], capture_output=True, env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
         out = ((p.stdout or b'').decode('utf-8', 'replace') + (p.stderr or b'').decode('utf-8', 'replace')).replace('\r', '')
     m = re.search(r'SCORE (\d+)/100', out)
     rows = {r[0]: (r[1], float(r[2]), float(r[3]), re.sub(r'\s{2,}', ': ', r[4].strip())) for r in re.findall(r'^\s+([SM]\d)\s+(PASS|WARN|FAIL)\s+([\d.]+)/(\d+)\s+(.*)$', out, re.M)}
@@ -173,7 +180,7 @@ def main():
     for c in L.get('candidates', []):
         plan = {**L.get('base_plan', {}), **c.get('plan', {})}
         sp = c.get('script') or script
-        sc, rows, proof, _ = scorecard(sp, plan)
+        sc, rows, proof, sc_out = scorecard(sp, plan, None if c.get('script') else L.get('words'))
         faults = [('headline', x) for x in headline_faults(c.get('headline', ''), first_line(sp))]
         P = None; fr = load_frame(c)
         if fr is not None:
@@ -182,13 +189,16 @@ def main():
             o = overlap(c['headline_box'], c['face_box'])
             if o > 0.15: faults.append(('picture', f'{o * 100:.0f} % of the headline lies over a head'))
         faults += [('by eye', x) for x in c.get('by_eye', [])]
-        C.append({'c': c, 'score': sc, 'rows': rows, 'proof': proof, 'faults': faults, 'pic': P, 'total': sc - 4 * len(faults), 'needs': bool(c.get('script')), 'line1': first_line(sp)})
+        gap = re.search(r'G1\s+(PASS|FAIL)[^\n]*', sc_out)
+        C.append({'c': c, 'score': sc, 'rows': rows, 'proof': proof, 'faults': faults, 'pic': P, 'total': sc - 4 * len(faults), 'needs': bool(c.get('script')), 'line1': first_line(sp), 'gap': gap.group(0) if gap else ''})
     C.sort(key=lambda x: (-x['total'], x['proof']))
     top = C[0] if C else None
     C = [x for x in C if not x['needs']] + [x for x in C if x['needs']]            # the tool picks only among frames that need no script change
     if len(C) < 5: problems.append(f'{len(C)} candidates (five are needed: the first idea is rarely the best)')
     kinds = set((x['c'].get('plan', {}).get('frame0_subject') or x['c'].get('frame0') or '').strip().lower() for x in C)
     if len(kinds) < len(C): problems.append('two candidates have the same frame-0 subject: they are one candidate')
+    fams = [x['c'].get('family') for x in C]
+    if len(C) >= 5 and all(fams) and len(set(fams)) < 4: problems.append(f'the candidates come from only {len(set(fams))} opener families (four or more: five versions of one idea are one idea)')
     best = C[0] if C and not C[0]['needs'] else None; second = C[1] if len(C) > 1 and not C[1]['needs'] else None
     if C and not best: problems.append('every candidate needs a script change: write at least one for the script as it is')
     if best and best['total'] < 85: problems.append(f'the best candidate scores {best["total"]} (85 is the bar): write better candidates before anything is animated')
@@ -209,7 +219,8 @@ def main():
     out += ['']
     for x in C:
         c = x['c']; lost = [f"{k} {r[1]:.0f}/{r[2]:.0f} ({r[3][:90]})" for k, r in x['rows'].items() if r[1] < r[2]]
-        out.append(f"- **{c.get('id', '')}** {('· lost: ' + '; '.join(lost)) if lost else '· full marks on the scorecard'}" + ''.join(f' · {k}: {m}' for k, m in x['faults']))
+        out.append(f"- **{c.get('id', '')}** {('(' + ', '.join(z for z in [c.get('family'), ('device ' + c['device']) if c.get('device') else None] if z) + ') ') if c.get('family') or c.get('device') else ''}{('· lost: ' + '; '.join(lost)) if lost else '· full marks on the scorecard'}" + ''.join(f' · {k}: {m}' for k, m in x['faults'])
+                   + (' · gap gate FAILED (capped at 80): ' + re.sub(r'\s+', ' ', x['gap'])[:140] if 'FAIL' in x['gap'][:12] else ''))
         if x['pic'] and c.get('rough'): P = x['pic']; out.append(f"  - rough block-figure frame (composition only): the subject's box holds {P['on_subject'] * 100:.0f} % of the eye's pull ({P['lift']:.1f} times its share of the frame) · phone test: {'no text found' if P['phone_kept'] is None else str(round(P['phone_kept'] * 100)) + ' % of the text edge contrast kept'}")
         elif x['pic']: P = x['pic']; out.append(f"  - picture: luma {P['luma']:.0f}, range {P['range']:.0f} · the subject's box holds {P['on_subject'] * 100:.0f} % of the eye's pull ({P['lift']:.1f} times its share of the frame) · {P['ui'] * 100:.0f} % under YouTube's own title and buttons · phone test: {'no text found' if P['phone_kept'] is None else str(round(P['phone_kept'] * 100)) + ' % of the text edge contrast kept'}")
     if best:
@@ -222,7 +233,7 @@ def main():
         out += ['', f"## 2. The pick: {b.get('id', '')}, {b.get('name', '')}", '', f"{b.get('why', '')}", '', 'Why it beat the runner-up' + (f" ({second['c'].get('id', '')}, {second['total']})" if second else '') + ':', ''] + [f'- {w}' for w in why]
         out += ['', '## 3. The prediction (written before the video is made)', '',
                 f"Hook score {best['total']} -> **stayed to watch between {lo} % and {hi} %** (middle {mid} %).", '',
-                'This comes from a straight line through our three measured videos (' + ', '.join(f'{n}: score {s} -> {r} %' for s, r, n in MEASURED) + '). Three videos is a rough line: the band is wide on purpose. '
+                f'This comes from a straight line through our {len(MEASURED)} measured videos (' + ', '.join(f'{n}: score {s} -> {r} %' for s, r, n in MEASURED) + '). A handful of videos is a rough line: the band is wide on purpose. '
                 'When the real number comes in, write it beside this one in `docs/opener_log.md`; a miss outside the band is the lesson.']
     if top is not None and top['needs'] and best and top['total'] > best['total']:
         out += ['', f"**For the owner:** candidate {top['c'].get('id', '')} scores higher ({top['total']} against {best['total']}) but needs the script's first line changed to \"{top['line1']}\". The tool never picks a script change by itself."]
@@ -242,11 +253,11 @@ def main():
     print(f'  written: docs/{v}/hook_lab.md')
     if '--log' in a and best and not problems:
         lp = os.path.join(ROOT, 'docs/opener_log.md'); s = open(lp, encoding='utf-8', newline='').read(); nl = '\r\n' if '\r\n' in s else '\n'
-        tag = f'hook lab {v}'
+        tag = f"hook lab {L.get('label', v)}"
         if tag in s: print('  already in docs/opener_log.md (not added twice)')
         else:
             import datetime
-            row = (f"| {datetime.date.today().isoformat()} | {v} ({tag}: PLANNED, not made yet) | {L.get('family', best['c'].get('family', '?'))} | {best['c'].get('frame0', '')[:150]} | {L.get('base_plan', {}).get('sound_frame0', '-')[:60]} | "
+            row = (f"| {datetime.date.today().isoformat()} | {L.get('label', v)} ({tag}: PLANNED, not made yet) | {best['c'].get('family') or L.get('family', '?')} | {('device ' + best['c']['device'] + ' · ') if best['c'].get('device') else ''}{best['c'].get('frame0', '')[:150]} | {L.get('base_plan', {}).get('sound_frame0', '-')[:60]} | "
                    f"PREDICTION {lo}-{hi} % (hook score {best['total']}; picked from 5: {best['c'].get('id', '')}; one change: {L.get('change', '')[:90]}) |")
             lines = s.split(nl); idx = max(i for i, l in enumerate(lines) if l.startswith('| 20'))
             lines.insert(idx + 1, row); open(lp, 'w', encoding='utf-8', newline='').write(nl.join(lines)); print('  logged in docs/opener_log.md')

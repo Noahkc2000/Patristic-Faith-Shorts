@@ -34,10 +34,10 @@ STEPS = [
      '85 or more, no FAIL; the answer is the LAST line; no second question in the last 12 seconds'),
     ('script', 'A5', 'A stranger hears it once (cold reader)', 'retention-script (cold reader section)', 'python tools/cold_reader.py template|prompt|score', ['file:docs/{v}/intent.json', 'file:docs/{v}/cold_read_*.json'], True,
      'write intent.json FIRST; fix every line where the reader was lost; a new reader each time'),
-    ('script', 'A6', 'The first 7 seconds: plan and score', 'HOOK_MASTER_SKILL.md, swipe-stopper (PLAYBOOK_0_7S)', 'python tools/hook_scorecard.py --script voiceover/scripts/{v}.txt --plan docs/{v}/hook_plan.json', ['file:docs/{v}/hook_plan.json'], True,
-     'print the [3-SECOND HOOK AUDIT]; 85 or more'),
+    ('script', 'A6', 'The first 7 seconds: plan and score', 'HOOK_MASTER_SKILL.md, swipe-stopper (PLAYBOOK_0_7S + FIRST_2_DEVICES: the gap, the event, the device)', 'python tools/pick_opener.py --type <type> --devices --family <family>  ·  python tools/hook_scorecard.py --script voiceover/scripts/{v}.txt --plan docs/{v}/hook_plan.json', ['file:docs/{v}/hook_plan.json'], True,
+     'print the [3-SECOND HOOK AUDIT]; 85 or more AND gate G1 PASS (a question on screen, or a gap word heard by 2 s); the plan names its "question" and its "device" (never label-on-a-pose); the 1-second beat is an EVENT, with the subject and what acts on it whole in frame'),
     ('script', 'A7', 'Five first frames, one pick, one prediction', 'swipe-stopper (hook lab section)', 'python tools/hook_lab.py {v} --log', ['file:docs/{v}/hook_lab.json', 'file:docs/{v}/hook_lab.md', 'row:docs/opener_log.md::{v}'], True,
-     'never build the first idea; the prediction is logged BEFORE the video is made'),
+     'never build the first idea; five candidates from four or more opener families, each with its device; the prediction is logged BEFORE the video is made'),
     ('script', 'A8', 'The four aims, with their evidence, shown to the owner', 'retention-script', 'python tools/script_gate.py {v} --answer "..."', ['look'], True,
      'structure, claims, cold reader, pictures; the owner says yes to the script'),
     # ---------------- B

@@ -11,8 +11,9 @@ Made by `python tools/retention_sheet.py --page` from every `docs/<video>/stats.
 | 2026-12-08 | War | 64.5 % |  |  | no curve yet | numbers only |
 | 2026-12-10 | Joseph (the man who never speaks) | 70.3 % | 87.5 % | 62 % | WORKING opening | [sheet](joseph/retention_sheet.md) |
 | 2026-12-12 | Forgive (couldn't God just forgive us?) | 59.1 % | 77.0 % | 54 % | HOOK (frame 0) is the constraint | [sheet](forgive/retention_sheet.md) |
+| 2026-12-18 | Goliath's Armor Missed One Spot | 60.0 % | 105.0 % |  | no curve yet | numbers only |
 
-5 videos have numbers; 2 have a curve. A rule needs three videos that agree.
+6 videos have numbers; 2 have a curve. A rule needs three videos that agree.
 
 ## 2. Lines that cost us viewers
 
@@ -29,6 +30,7 @@ Made by `python tools/retention_sheet.py --page` from every `docs/<video>/stats.
 
 - **Joseph (the man who never speaks):** Nothing in Joseph's curve stands out beyond the way the graph was read (steps of 0.7 points). Keep what it did: the first person stays on screen, a refrain the viewer can predict, and a last line that tells them something new. No change is taken from this video.
 - **Forgive (couldn't God just forgive us?):** For the next video (Bury): the line that answers the opening question is the LAST line, and the picture's payoff lands in the final second. Forgive answered in words at 45 s ("God did just forgive.") and showed its payoff picture at 46 s, then ran 3 more seconds and lost twice what the trend expects. Bury as written answers at about 38 s and then runs 12 more seconds on a second question, so its ending must be cut or re-ordered before it is recorded (the owner's call).
+- **Goliath's Armor Missed One Spot:** The opening only (0 to 7 s): the question on screen from frame 0 and the stone already in the air at the giant's face. Everything after 7 s is unchanged.
 
 ## 5. What we believe so far, and how much stands behind it
 

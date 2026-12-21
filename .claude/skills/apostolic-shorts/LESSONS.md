@@ -1132,3 +1132,50 @@ The size was right (1080 x 1920, 30 fps); a phone crops nothing. The faults were
 - **The thought room.** An insert that shows what the viewer IMAGINES (the guess) takes the same cool pale page as the count
   at the end; the clay and the wood are the only warm things in it. It reads as a thought, and it breaks a warm run.
 
+## Goliath hook 2 (2026-12-21): a label is not a hook
+
+**The numbers (owner):** about 40 % swiped away (about 60 % stayed to watch), average viewed about 105 %. People who stayed
+watched all of it and some of it twice. So the body works and the FIRST TWO SECONDS lose people
+(`python tools/diagnose_retention.py --stayed 60 --dur 50.1 --avg-viewed 105` → HOOK).
+**What the published opening was:** a bright, close, famous giant under the words GOLIATH: 125 LB OF BRONZE. It scored 100
+on the hook scorecard. Nothing was happening and nothing was asked; the first word that opened a gap ("missed") came at 6 s;
+the first cut was a headless crop of his coat.
+**What changed (only 0 to 6.65 s; same voice, same video after):** the question HOW DID ONE STONE BEAT GOLIATH? on screen
+from frame 0, over the stone already in the air beside his face. It stops dead by 0.45 s, he flinches, a counter runs to
+125 LB as the narrator says it. Cut at 2.32 s to the whole giant with the proof on his coat (5,000 SHEKELS, 1 SAMUEL 17:5);
+4.19 s the stone close; 5.40 s the stone's path to him; on "missed" the stone runs back. The last line answers the question.
+Code: `src/goliath/v3/GoliathHookV4.tsx` (comp `GoliathVideoV4`); lab `docs/goliath/hook_lab.md`; file
+`out/goliath/goliath_hook2_final.mp4`.
+
+**Rules it added (all in swipe-stopper `references/FIRST_2_DEVICES.md`):**
+- **The gap.** A question on screen from frame 0 (7 words or fewer), or a gap word heard by 2 s. Without it the hook
+  scorecard is capped at 80 (gate G1). A headline with a colon and a fact is a label: turn it into the question the fact raises.
+- **The event.** By 1 s something is happening in the world and is not finished. A push-in, a label or a glint is not an event.
+- **The device.** What the eye sees happen in the first second is chosen from 18 devices and rotated
+  (`python tools/pick_opener.py --type story --devices --family <family>`); log it as `device <id> ·` in the opener log.
+- **In frame (owner, same day).** The main subject, anything hitting it and anything meant to be seen are whole inside the
+  frame, clear of poles, words and YouTube's cover zones, and easy to see.
+
+**What the stills showed that the numbers did not (four passes):**
+- The stone was half outside the frame on frame 0. A key object is WHOLE inside the frame on the shot's first frame; it can
+  still be moving.
+- By 1.5 s the stone had drifted onto his face, and it sat against the spear shaft. Hang it in clear sky: on this figure the
+  shaft stands 0.19 of the figure's picture height left of the head, the stone at 0.29.
+- The 'fear' face preset half-shut his eyes at 1 s, and the rig's own blink shut them on the last frame before the cut.
+  Use an open-eyed preset on a first frame and pass `life: {blink: 0}` through the opening.
+- A change of where the eyes LOOK cannot be seen on this rig at these sizes (the pupils move 8 to 11 rig units). The event
+  must be a face change, a flinch or a thing moving.
+- With `fl` (the face-life plan) on a hero, `acting` and `aim` are ignored: pass `noFace` and the face through `rigX`.
+- Labels lay across his face; a sheen line ran across the whole frame. Labels go on the armour, below the chin, and end
+  left of x 918 when they sit below mid-height (YouTube's buttons).
+- From behind the thrower the stone's path looked like a string hanging from the sky and the giant was tiny. From the side, with
+  the whole giant in frame, a thin path line reads at once and the rewind runs back along it.
+- The new shots must end on the SAME cut times as the old ones (2.32 / 4.19 / 5.40 / 6.65 s): the planned world sound and
+  its cut whooshes then need no change. Removed with the old picture: the sling release, the swish and the freeze tick.
+- Before a splice, compare a few frames either side of it with the old render (mean difference under about 1 = the same
+  picture): here frames 200 and later matched, so the new part is frames 0 to 199.
+- The fourth new shot was first framed almost like the published shot after it (same giant, same side, like size): the
+  motion check read the cut as a camera jump at 6.67 s. A new shot next to an old one must differ clearly in size: it is
+  now a wide (the whole giant at two thirds of the next shot's size, the stone's path across the sky).
+**Honest limit:** the lab predicts 65 to 73 % stayed. Nobody can know before YouTube reports it. One video is one result.
+

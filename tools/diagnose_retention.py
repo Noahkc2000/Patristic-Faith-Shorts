@@ -172,6 +172,36 @@ def diagnose(stayed, pts, dur, answer_at=None, words=()):
     return found, dict(start=start, b=b, b_rel=b_rel, slope=slope, end=end, late=late_slope)
 
 
+def two_numbers(stayed, avg, dur):
+    """No curve: the verdict from "stayed to watch" + "average percentage viewed" alone (2026-12-21, Goliath: 60 / 105).
+    Average percentage viewed is counted ONLY from people who stayed, so it judges the body; stayed judges the first seconds."""
+    a_lvl = 'high' if stayed >= A_STRONG else ('low' if stayed < A_WEAK else 'mid')
+    b_lvl = 'high' if avg >= 80 else ('low' if avg < 60 else 'mid')
+    print(f'\nCheckpoint A  stayed to watch: {stayed:.0f} %   (strong >= {A_STRONG:.0f}, weak < {A_WEAK:.0f})')
+    print(f'Body          average percentage viewed: {avg:.0f} % of {dur:.0f} s   (strong >= 80, weak < 60; over 100 = people rewatch)\n')
+    if a_lvl != 'high' and b_lvl == 'high':
+        print('1. HOOK (the first 2 seconds) is the constraint\n'
+              f'   {100 - stayed:.0f} of every 100 people swiped away, but the ones who stayed watched {avg:.0f} % of the video'
+              + (' (more than once)' if avg > 100 else '') + ': the body works.\n'
+              '   FIX: change ONLY the opening (0 to 7 s); keep the script body, the voice and the ending. Check that the QUESTION is on\n'
+              '   screen from frame 0, that the gap is open by 2 s and that the 1-second beat is a visible EVENT\n'
+              '   (swipe-stopper references/FIRST_2_DEVICES.md; tools/hook_scorecard.py row G1; tools/qa_first2s.py).\n')
+    elif a_lvl == 'high' and b_lvl == 'low':
+        print('1. COHERENCE or BODY: the opening holds, the video does not\n'
+              f'   stayed {stayed:.0f} % but average viewed only {avg:.0f} %.\n'
+              '   FIX: do NOT make the hook stronger. Ask the owner for the retention curve and run this tool with --curve.\n')
+    elif a_lvl != 'high' and b_lvl != 'high':
+        print('1. HOOK and BODY both need work\n'
+              f'   stayed {stayed:.0f} %, average viewed {avg:.0f} %.\n'
+              '   FIX: the first 2 seconds first (one change a video); ask for the curve before touching the body.\n')
+    else:
+        print('1. WORKING\n'
+              f'   stayed {stayed:.0f} %, average viewed {avg:.0f} %.\n'
+              '   Log the opener family and device (docs/opener_log.md); reuse the FORMAT, never the exact shot.\n')
+    print('No curve was given, so nothing is said about WHERE in the video people left. Rules: judge after >= 1,000 shown in feed; '
+          'one change per video; a rule changes only after 3 videos agree. Never delete and re-upload a Short.')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--stayed', type=float, required=True, help='"Stayed to watch" %% from Studio')
@@ -180,9 +210,14 @@ def main():
     ap.add_argument('--csv', help='t,retention CSV (retention_from_recording.py --csv)')
     ap.add_argument('--words', help='src/data/<name>_words.json to show which words sit on a drop')
     ap.add_argument('--answer-at', type=float, help='second the hook question is answered')
+    ap.add_argument('--avg-viewed', type=float, help='"Average percentage viewed" %% from Studio: with no curve, the two numbers alone '
+                    'still give a verdict (2026-12-21)')
     a = ap.parse_args()
     if not (a.curve or a.csv):
-        sys.exit('Give --curve or --csv.')
+        if a.avg_viewed is None:
+            sys.exit('Give --curve or --csv (or, when no curve was sent, --avg-viewed for the two-number verdict).')
+        two_numbers(a.stayed, a.avg_viewed, a.dur)
+        return
     pts = parse_curve(a.curve) if a.curve else read_csv(a.csv)
     if pts[0][0] > 0.5:
         pts = [(0.0, pts[0][1])] + pts
