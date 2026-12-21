@@ -108,6 +108,13 @@ C['idea'] += ' · FIRST 2 SECONDS (swipe-stopper references/FIRST_2_DEVICES.md):
 _OG = ' · ★ PRIORITY ONE, THE OPENING GATE (swipe-stopper references/OPENING_GATE.md): build seconds 0 to 2.5 FIRST, three versions of the first-second EVENT, `python tools/qa_opening.py <mp4> --name <video>` must PASS (by-eye verdict docs/<video>/hook_verdict.json: only VERY ENGAGING passes, GOOD is redone); never deliver below it; lead the delivery message with the opening verdict'
 for _k in ('idea', 'build', 'qa'):
     C[_k] += _OG
+# owner 2026-12-21: "add the prompt ... into my christian channel skills and don't make it for a specific video". The six proofs.
+_SIX = (' · THE SIX PROOFS (apostolic-shorts references/SIX_PROOFS.md): the opening is an event · hands have a job (clasped hands in ONE shot at most) · not a school photo '
+        '(a third of the shots at most are one person, centred, front-on, level) · the colour changes (3+ looks, no family over 60 %) · caption + 2 texts at most · every '
+        'figure in the light plan with a face that changes')
+C['idea'] += _SIX + ': plan them at SCRIPT time (a "hands" and a "face" column in the shot table, the colour script, a WANT and a STAKE in one line each: retention-script)'
+C['build'] += _SIX + ': the shot table says what the hands do in every shot'
+C['qa'] += _SIX + ' · `python tools/qa_six.py <mp4> --name <video> --comp <Comp>` prints all six in one block for the delivery message; say which were not met and why (tools/qa_event.py and tools/qa_acting.py are WARN rows inside qa_all)'
 C['numbers'] += ' · no curve? `python tools/diagnose_retention.py --stayed <%> --dur <s> --avg-viewed <%>` gives the verdict from the two numbers (low stayed + high average viewed = HOOK: change only the first 2 seconds, see FIRST_2_DEVICES.md)'
 S = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · skill stickman-videos (+ LESSONS.md, references/PRE_RENDER_CHECKLIST.md)',

@@ -146,3 +146,30 @@ about every 12 seconds), TURN (60 to 75 %, new information), SNAP (the last line
 ("a gap they feel closing") is now planned, not hoped for: the two stairs are written in `docs/<video>/question.json`
 before the script, and `python tools/qa_question.py <video>` must pass. The voice is the guide beside the viewer ("you",
 "we", plain talk, present tense for stories, say what we do not know, end on wonder). Nothing here changes qa_script.py.
+
+## 2026-12-21 A WANT AND A STAKE, and HOLD THEN SNAP (from the story research)
+
+Research: `docs/research/2026-12-21_GREAT_STORY_ANIMATION.md` section 2. Of the story rules that working studios name, this
+skill had all but one.
+
+**A want and a stake.** A story is someone who WANTS something and what is LOST if they fail (Pixar's story rules 16, 6
+and 19; craft consensus, not a study). Our scripts explain well and often have nobody who wants anything, so they play as
+a lesson with pictures. Before the shot table, write two lines in `docs/<video>/intent.json` or the script file:
+
+- `want`: who wants what, in one plain sentence ("The hosts have run out of wine and the feast is not over.")
+- `stake`: what is lost if they fail ("Shame on the family for years, in a village that never forgets.")
+
+The viewer should know both by about 8 s, in the picture or the words. Even a "how much / why / what really" video has one:
+the person inside the famous story. The question on screen is what the VIEWER wants to know; the want is what the PERSON
+in the story needs. A video with both holds twice. This is not a new section of the script and it must not delay the
+question or the first proof: it is usually one clause ("...and the wine was gone") and one face.
+
+Do not invent a want the text does not support. Where Scripture is silent, use the plain human one the scene implies and
+say it is ours.
+
+**Hold, then snap.** "Something changes every 1.5 to 3 s" does not mean every shot drifts gently. A change can be a HELD
+picture that ends in a fast move, and fast next to slow reads stronger than two medium beats (Tartakovsky: "animation is
+too fast; I wanted to slow things down"). Mark ONE hold-then-snap in the shot table, usually the beat before the turn:
+0.6 to 1.0 s where only breath and eyes move and the sound thins, then the action on the word. It pairs with the
+Silence Rule in the sound.
+

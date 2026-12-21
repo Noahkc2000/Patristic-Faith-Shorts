@@ -15,6 +15,19 @@ Made by `python tools/retention_sheet.py --page` from every `docs/<video>/stats.
 
 6 videos have numbers; 2 have a curve. A rule needs three videos that agree.
 
+## 1b. The opening of each video, beside its number
+
+World motion = the share of the frame anything in the WORLD moved through, camera and words taken out (`tools/qa_event.py`). It is a record, not a rule.
+
+| Video | Stayed to watch | Device | On screen at frame 0 | Gap word heard at | World motion by 1 s | by 2 s |
+|---|---|---|---|---|---|---|
+| Joseph (the man who never speaks) | 70.3 % | eyes-snap | a close face; in today's code the headline THE MAN WHO RAISED JESUS NEVER SPEAKS. | "never" 1.8 s | 1.6 % | 12.0 % |
+| War | 64.5 % |  | Peter with the sword among soldiers at night; word captions only | none in line 1 ("stopped" 3.7 s) | 1.6 % | 3.5 % |
+| Canon | 64.0 % |  | Constantine at a table of scrolls; CONSTANTINE CHOSE THE BIBLE? | "didn't" 3.9 s (a question is on screen from frame 0) | 0.2 % | 12.7 % |
+| Prayer | 63.3 % |  | Jesus kneeling at a rock under the moon; word captions only | "no" 0.9 s | 8.1 % | 35.8 % |
+| Goliath's Armor Missed One Spot | 60.0 % | label-on-a-pose | Goliath standing; GOLIATH: 125 LB OF BRONZE | "missed" 6.1 s | 0.8 % | 8.6 % |
+| Forgive (couldn't God just forgive us?) | 59.1 % | light-change | Jesus on the cross; COULDN'T GOD JUST FORGIVE US? | "couldn't" 0.1 s (a yes or no question, on screen and spoken) | 13.0 % | 52.0 % |
+
 ## 2. Lines that cost us viewers
 
 - Joseph (the man who never speaks): "He gets up that same night."

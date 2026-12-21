@@ -23,5 +23,13 @@
   ],
   "holding_lines": []
  },
- "next_change": "Nothing in Joseph's curve stands out beyond the way the graph was read (steps of 0.7 points). Keep what it did: the first person stays on screen, a refrain the viewer can predict, and a last line that tells them something new. No change is taken from this video."
+ "next_change": "Nothing in Joseph's curve stands out beyond the way the graph was read (steps of 0.7 points). Keep what it did: the first person stays on screen, a refrain the viewer can predict, and a last line that tells them something new. No change is taken from this video.",
+ "opening": {
+  "device": "eyes-snap",
+  "on_screen": "a close face; in today's code the headline THE MAN WHO RAISED JESUS NEVER SPEAKS.",
+  "gap_word": "\"never\" 1.8 s",
+  "e1": 1.6,
+  "e2": 12.0,
+  "measured_on": "JosephVideoV3 as the code stands 2026-12-21 (the older file out/joseph_v2.mp4, dark and with no headline, measures 8.6 and 10.7; it is not certain which one was uploaded)"
+ }
 }

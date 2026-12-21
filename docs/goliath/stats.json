@@ -9,5 +9,13 @@
  "stayed": 60.0,
  "avg_viewed": 105.0,
  "answer_at": 39.1,
- "source": "typed in from YouTube Studio"
+ "source": "typed in from YouTube Studio",
+ "opening": {
+  "device": "label-on-a-pose",
+  "on_screen": "Goliath standing; GOLIATH: 125 LB OF BRONZE",
+  "gap_word": "\"missed\" 6.1 s",
+  "e1": 0.8,
+  "e2": 8.6,
+  "measured_on": "out/goliath/goliath_v3_final.mp4"
+ }
 }

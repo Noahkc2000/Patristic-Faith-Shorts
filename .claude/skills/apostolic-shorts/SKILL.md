@@ -42,6 +42,12 @@ Files in this skill (open them when the step needs them):
 - **`../animation-physics/` — THE ANIMATION PHYSICS MASTER CLASS (owner, 2026-12-08), shared with the Stickman channel:
   load it before animating any person, animal or held object. File `references/04_HOLDING_AND_CARRYING.md` every time a hand
   touches anything; `06_CHECKLIST.md` on full-size stills before every render. Reverence rules here still win on holy figures.**
+- **`references/SIX_PROOFS.md` — THE SIX PROOFS, EVERY NEW VIDEO (owner, 2026-12-21: "add the prompt ... into my christian
+  channel skills and don't make it for a specific video"):** six things a draft shows with a number or a picture before it
+  is delivered: the opening is an event · hands have a job · not a school photo · the colour changes · few words at once ·
+  the people belong in the place. Plan them at script time (a "hands" and a "face" column, the colour script, a want and a
+  stake); print them with `python tools/qa_six.py <mp4> --name <video> --comp <Comp>`; say which were not met and why.
+  Evidence and what is NOT proven: `docs/research/2026-12-21_GREAT_STORY_ANIMATION.md`.
 - **`references/REALISM_STANDARD.md` — READ FOR EVERY VIDEO (owner, 2026-12-07): real detailed places (Blender plates), characters
   on measured ground, depth-slice parallax for camera moves, planted walking, rigid-body physics for anything that falls/tips,
   holy anger that reads, Christ's even hair, textures + colour grade, varied trees, research first.**

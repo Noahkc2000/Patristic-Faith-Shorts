@@ -60,3 +60,26 @@ no thuds/sub hits, nothing under the hook sentence but the voice.
 Intros, logos or title cards at the start of a Short · "like and subscribe" in the video · clickbait words · a red ✕ on
 Scripture · buying views · deleting and re-uploading a Short · posting filler to keep a schedule · committing sound files
 (FilmCow/Sonniss/ElevenLabs audio stays git-ignored or in the private repo).
+
+## 2026-12-21 What the large channels do that we can adopt (and one correction)
+
+From `docs/research/2026-12-21_GREAT_STORY_ANIMATION.md` section 4. Each is ONE test on ONE upload, never all at once.
+
+- **CORRECTION, posting hour.** Older lines here and in `references/GROWTH_RESEARCH.md`, `PLAN_90_DAYS.md` and
+  `docs/channel/UPLOAD_CHECKLIST.md` say to pick the upload hour from Studio's "when your viewers are on YouTube".
+  YouTube's Shorts lead has said that posting time and posting frequency are NOT levers for Shorts, and that a Short is
+  tested on a small first audience whenever it goes up. A regular slot is fine for the owner's own rhythm. It is not a
+  retention or reach tool, and a video is never held back to wait for an hour.
+- **The passage in the title**, in brackets at the end: "... (John 2)". Seen on The Chosen's uploads. It tells a searcher
+  the video is about the text and it is honest.
+- **The series name where a viewer can see it** (title end or first line of the description). We plan series in the
+  variation engine and then upload without the name.
+- **One behind-the-scenes Short** ("how I drew the six jars", the owner's hands or screen in it). Such Shorts are among
+  the biggest on two large Bible channels, and they answer the "AI slop" suspicion by showing the work.
+- **A long video for Shorts to point to.** Every large channel in the niche has long videos beside its Shorts, and the
+  "related video" link sends Short viewers there. Plan: `docs/research/ULTRA_2026-12/35_CHANNEL_PLAN.md`.
+- **Money from the audience before money from ads** (BibleProject is fully crowd-funded). Not before the channel has
+  viewers who return.
+- **The risk to watch:** channels of template Bible Shorts are being called "AI slop" and YouTube's inauthentic-content
+  rules were widened in July 2026. Our protection is what we already do: a different story and shape every video, public
+  sources, pictures drawn by our own code. Say so on the channel page.

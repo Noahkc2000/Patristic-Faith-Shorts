@@ -141,5 +141,13 @@
    "picture": "the same cross a little wider, the same tablet, held to the end",
    "text": "COLOSSIANS 2:14"
   }
- ]
+ ],
+ "opening": {
+  "device": "light-change",
+  "on_screen": "Jesus on the cross; COULDN'T GOD JUST FORGIVE US?",
+  "gap_word": "\"couldn't\" 0.1 s (a yes or no question, on screen and spoken)",
+  "e1": 13.0,
+  "e2": 52.0,
+  "measured_on": "ForgiveVideo as the code stands 2026-12-21"
+ }
 }

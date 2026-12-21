@@ -254,3 +254,13 @@ TOP REPEAT OFFENDERS — check these first, on every shot
 - [ ] Was every reused component looked at full size in its new place? (joseph v2)
 - [ ] After any change, were the stills checked from INSIDE the real set, at the extremes, and during the move? (3 —
       forgive v2 ×2, hell v3.2)
+
+## 14. Dull, not wrong (2026-12-21: these passed every check and still made the video look cheap)
+- [ ] In each shot, what are the main person's HANDS doing? "Hanging" or "clasped at the waist" in more than one shot is
+      a fault. `python tools/qa_acting.py out/qa/<Comp>_probe.json --say` (cana v5: idle 62 % of the time, clasped in 4 shots)
+- [ ] Put the shots side by side: are more than a third one person, centred, facing the lens, at eye level? (goliath re-cut: 6 of 24)
+- [ ] Look at the colour barcode (`qa_hue.py --barcode`): one colour from end to end? (cana v5: 61 % orange-brown; christmas 71 %)
+- [ ] Count the things to read in the busiest frame, the caption not included: more than two? (goliath re-cut: four)
+- [ ] Is there ONE held beat that ends in a fast move, or does every shot drift at the same gentle speed?
+- [ ] All six in one block: `python tools/qa_six.py <mp4> --name <video> --comp <Comp>` (apostolic-shorts references/SIX_PROOFS.md)
+

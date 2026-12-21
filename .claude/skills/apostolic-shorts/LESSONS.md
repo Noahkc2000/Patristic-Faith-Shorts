@@ -1249,3 +1249,34 @@ differ from the published video, so the new upload no longer tests the opening a
 - **A check that looks for motion by itself is fooled** by 2D people over a 3D set (they drift apart under any push): my
   first version passed the frozen stone at "10.8 % of the picture moves". The tool now checks a claim (two boxes) instead.
 - **Start on the cause, not the reaction.** Hook 2 opened on the alarmed face. With scorn on frame 0 the change IS the event.
+
+## The six proofs (owner 2026-12-21: "what is missing that maybe a large channel would have over me?" · "add the prompt ... into my christian channel skills")
+
+The two newest videos (Cana v5, the Goliath re-cut) were read frame by frame and measured, and three research passes were
+run on what makes a story animation great. Research: `docs/research/2026-12-21_GREAT_STORY_ANIMATION.md`. Standard:
+`references/SIX_PROOFS.md`.
+
+What was learned:
+1. **We knew the rules and skipped them.** Of fifteen craft practices that studios name, fourteen were already written in
+   our skills. A written rule is skipped when a render is waiting; a measured one is not. So the answer is six proofs with
+   a number each (`tools/qa_six.py`), not more pages.
+2. **The checks looked for WRONG, not for DULL.** The rig audit passed Cana because no elbow was inside a body. But the
+   main person's hands did nothing for 62 % of the screen time and were clasped at the waist in four shots. New check:
+   `tools/qa_acting.py` (idle hands, clasped hands, school-photo shots).
+3. **A bigger movement in the first second did not hold more viewers on our six videos.** Joseph (70.3 % stayed) is a
+   close face whose eyes open; Forgive (59.1 %) moved the most. Neither did a question on screen from frame 0 (Canon 64.0,
+   Forgive 59.1: both yes/no questions). `tools/qa_event.py` measures the movement and the number is LOGGED beside "stayed
+   to watch" (`docs/WHAT_HOLDS_OUR_VIEWERS.md` section 1b); it is not a gate. Never tell the owner "this is your swipe-away
+   problem" from a measurement alone.
+4. **Measuring "what moved" in our videos is hard**, because the 2D people slide against the 3D set whenever the camera
+   moves. A plain frame difference lit up every outline. The tool lines the frames up, finds up to three sliding layers
+   and counts a pixel only when no layer explains it. It still counts a face change as small, because it is small.
+5. **Our scripts explain; they rarely have someone who WANTS something.** Added to retention-script: a want and a stake,
+   one line each, known by about 8 s.
+6. **"Something changes every 1.5 to 3 s" had turned into a slow drift on every shot.** A hold that ends in a snap is a
+   change, and reads stronger.
+7. **Three things said to the owner were corrected by the research or the numbers:** posting hour is not a lever for
+   Shorts (YouTube's own staff); "every shot is a school photo" was a quarter of the shots or fewer by count (the real
+   cause of sameness is that bodies cannot turn until `yaw` is approved); and point 3 above.
+8. **Stop polishing finished videos.** A re-cut that changes five things teaches nothing about any of them. One change
+   per upload, logged with a prediction.

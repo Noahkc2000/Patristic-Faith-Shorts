@@ -4,5 +4,13 @@
  "measured": "2026-12-10",
  "notes": "Stayed to watch only; no curve on file. The lesson table records that the middle held.",
  "stayed": 64.5,
- "source": "typed in from YouTube Studio"
+ "source": "typed in from YouTube Studio",
+ "opening": {
+  "device": "",
+  "on_screen": "Peter with the sword among soldiers at night; word captions only",
+  "gap_word": "none in line 1 (\"stopped\" 3.7 s)",
+  "e1": 1.6,
+  "e2": 3.5,
+  "measured_on": "WarVideo as the code stands 2026-12-21"
+ }
 }

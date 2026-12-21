@@ -50,6 +50,29 @@ Check and fix as you go. Do not ask me about anything a rule already covers.
 Send me the draft with a short "Caught and fixed" list.
 ```
 
+## 5b. Build it to the six proofs (the standard for every new video, added 2026-12-21)
+
+Paste this with your idea. It names no video, so it works for all of them.
+
+```
+New Christian video: <idea>. Follow the build checklist (python tools/checklist.py <video>) and load instant-question,
+swipe-stopper and channel-vision first. Do not build new tools or skills in this session.
+
+This video shows the SIX PROOFS (.claude/skills/apostolic-shorts/references/SIX_PROOFS.md). Plan for them at script time:
+give the shot table a "hands" column and a "face" column, write the colour script before any scene code, and write the
+want and the stake in one line each.
+
+When the draft is rendered run:  python tools/qa_six.py <draft.mp4> --name <video> --comp <Comp>
+Fix what can be fixed. Then give me: the six-proofs block, the 2-second sheet with YouTube's cover zones drawn on, the
+colour barcode, the scores, and a "Caught and fixed" list. Tell me plainly which of the six were not fully met and why.
+Change ONE thing about the opening compared with the last video and log the prediction before you build.
+```
+
+What the six are, in plain words: (1) the first second is something happening, not a label on a person standing;
+(2) hands are doing something in every shot; (3) the shots are different KINDS of shot; (4) the colour changes at least
+three times; (5) never more than the caption and two other things to read; (6) people have the place's light on them, a
+shadow under them and a face that changes.
+
 ## 6. Fix one thing in a video
 
 ```

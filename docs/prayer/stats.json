@@ -4,5 +4,13 @@
  "measured": "2026-12-10",
  "notes": "Stayed to watch only; no curve on file. The lesson table records 23 points lost in the last 4 s, after a line that sounded like the end.",
  "stayed": 63.3,
- "source": "typed in from YouTube Studio"
+ "source": "typed in from YouTube Studio",
+ "opening": {
+  "device": "",
+  "on_screen": "Jesus kneeling at a rock under the moon; word captions only",
+  "gap_word": "\"no\" 0.9 s",
+  "e1": 8.1,
+  "e2": 35.8,
+  "measured_on": "PrayerVideo as the code stands 2026-12-21"
+ }
 }

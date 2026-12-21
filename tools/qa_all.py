@@ -72,6 +72,11 @@ if mode in ('full', 'final') or 'hook' in base:
 # THE OPENING GATE (owner 2026-12-21: "aim for or exceed the goal of each intro being engaging"): a Christian video with a hook
 # plan is not delivered until its first second is checked against the pixels AND judged VERY ENGAGING by eye
 # (docs/<video>/hook_verdict.json). Skill: swipe-stopper references/OPENING_GATE.md. Older videos with no hook plan are unchanged.
+# EVENT SIZE (2026-12-21, the Six Proofs, proof 1): how much of the frame the WORLD moves through in the first second, camera and
+# words taken out. A WARN and a number for the opener log, never a FAIL: on our six measured videos a bigger movement did not
+# go with more viewers staying (docs/research/2026-12-21_GREAT_STORY_ANIMATION.md section 6).
+if mode in ('full', 'final') and not stick:
+    checks.append(('event size', ['python3', 'tools/qa_event.py', v, '--map', f'out/qa/{base}_event_map.png'], None))
 if mode in ('full', 'final') and plan:
     checks.append(('opening gate', ['python3', 'tools/qa_opening.py', v, '--name', name], None))
 if mode in ('full', 'final'):
@@ -103,6 +108,9 @@ if a.comp and mode in ('full', 'final') and not stick:
     # TEXT SIZE (Ultra T25): the probe run also recorded every words-kit text (job, box, cap height). Readable on a phone, in the
     # safe part of the frame, off faces, at most two fresh things besides the caption. A video without the kit prints SKIP.
     checks.append(('text size', ['python3', 'tools/qa_text_size.py', f'out/qa/{a.comp}_probe.json'], None))
+    # ACTING SHARE (2026-12-21, the Six Proofs, proofs 2 and 3): the rig audit finds a WRONG arm; this counts DULL ones. Share of
+    # screen time the main person's hands do nothing, shots with hands clasped at the waist, school-photo shots. WARN only.
+    checks.append(('acting share', ['python3', 'tools/qa_acting.py', f'out/qa/{a.comp}_probe.json'], None))
 elif mode in ('full', 'final') and not stick and __import__('glob').glob(f'docs/{name}/shots*.json'):
     # no --comp given, but the video keeps a shot table by hand: the camera checks still run on it
     checks.append(('camera plan', ['python3', 'tools/qa_camera_plan.py', v, '--name', name], None))
@@ -143,7 +151,8 @@ for label, cmd, env in checks:
     log.write(f'== {label} ({time.time() - t0:.0f} s, exit {code})\n{out}\n')
     lines = [l.strip() for l in out.splitlines() if l.strip()]
     bad = [l for l in lines if re.match(r'^(FAIL|✗|❌)|\bFAIL\b', l) and 'RESULT' not in l]
-    warn = [l for l in lines if re.match(r'^(WARN|⚠)', l) or (label == 'first 2 s' and re.match(r'^F\d+b?\s+WARN', l))]
+    warn = [l for l in lines if re.match(r'^(WARN|⚠)', l) or (label == 'first 2 s' and re.match(r'^F\d+b?\s+WARN', l))
+            or (label in ('event size', 'acting share') and re.match(r'^[EA]\d\s+WARN', l))]
     # qa_video: "H5 crossfade check (...): [32.17]" — anything but "none" is a finding
     bad += [l for l in lines if re.match(r'^H\d .*:\s*\[', l) and label.startswith('static')]
     # qa_frames: one row per sampled time with WARN <KIND> inside — group the kinds with their times

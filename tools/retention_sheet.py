@@ -179,7 +179,18 @@ def page():
         sh = S.get('_sheet') or {}
         L.append(f"| {S.get('uploaded', '?')} | {S.get('title', S['_video'])} | {'' if S.get('stayed') is None else str(S['stayed']) + ' %'} | {'' if S.get('avg_viewed') is None else str(S['avg_viewed']) + ' %'} | {'' if sh.get('hold') is None else str(round(sh['hold'] * 100)) + ' %'} | {(sh.get('verdicts') or ['no curve yet'])[0][:60]} | {'[sheet](' + S['_video'] + '/retention_sheet.md)' if sh else 'numbers only'} |")
     full = [S for S in V if S.get('_sheet')]
-    L += ['', f'{len(V)} videos have numbers; {len(full)} have a curve. A rule needs three videos that agree.', '', '## 2. Lines that cost us viewers', '']
+    L += ['', f'{len(V)} videos have numbers; {len(full)} have a curve. A rule needs three videos that agree.']
+    # 2026-12-21: the OPENING of every measured video beside its number (stats.json "opening": device, question, gap word,
+    # and the world motion tools/qa_event.py measured). So a pattern can be SEEN when there are enough videos, and not guessed.
+    ops = [S for S in V if S.get('opening')]
+    if ops:
+        L += ['', '## 1b. The opening of each video, beside its number', '',
+              'World motion = the share of the frame anything in the WORLD moved through, camera and words taken out (`tools/qa_event.py`). It is a record, not a rule.', '',
+              '| Video | Stayed to watch | Device | On screen at frame 0 | Gap word heard at | World motion by 1 s | by 2 s |', '|---|---|---|---|---|---|---|']
+        for S in sorted(ops, key=lambda s: -(s.get('stayed') or 0)):
+            o = S['opening']
+            L.append(f"| {S.get('title', S['_video'])} | {'' if S.get('stayed') is None else str(S['stayed']) + ' %'} | {o.get('device', '')} | {o.get('on_screen', '')} | {o.get('gap_word', '')} | {'' if o.get('e1') is None else str(o['e1']) + ' %'} | {'' if o.get('e2') is None else str(o['e2']) + ' %'} |")
+    L += ['', '## 2. Lines that cost us viewers', '']
     for S in full:
         for s in S['_sheet'].get('costly_lines', []): L.append(f"- {S.get('title', S['_video'])}: \"{s}\"")
     L += ['', '## 3. Lines that held', '']
