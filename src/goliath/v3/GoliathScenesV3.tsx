@@ -929,6 +929,25 @@ export const B21: React.FC<ShotProps> = ({t}) => {
    the helmet hands, and no lead-up to the stone ("it just goes straight to that").
    ===================================================================================================================== */
 /** the camp floor up close: dry grass in clumps and small stones, thinner on the walked line */
+/* ---- B6x: the same shot; the men are NAMED (owner 2026-12-21: "is goliath sauls son? i dont get the story"): whose army is afraid ---- */
+export const B6x: React.FC<ShotProps> = ({t}) => {
+  const S = on(B6_S, eyeM(H_SOLDIER));
+  const cam = lookCam(bodyAt(S, 62, distFor(1.9, 50), 1.75), on({X: -23, Z: 19.2}, 1.35), 50, [0.5, 0.36]);
+  const chars = B6_MEN.map((m, j) => hero(`b6${j}`, m.X, m.Z, H_SOLDIER, (x, y, s) => (
+    <Rig3 look={SOLDIERS[m.i]} x={x} y={y} scale={s} t={t} seed={60 + j} turn={m.turn} turnMode="threeQuarter" pose="spear" hold={{r: <GiantSpear up={330} down={200} />}}
+      fl={SOLD_LIFE[j]} hemAt={x} light={SUN} formLight />
+  ), {cam}));
+  return (
+    <Frame3D cam={cam} t={t} seed="v3b6" grade="exile" chars={[...chars, ...armyChars(cam, t, {phil: false, skip: (m) => m.X < -19 && m.X > -27 && m.Z > 15 && m.Z < 24})]}
+      focus={stageFocus({mm: 50, fStop: 4, focus: distFor(2.7, 50), backDepth: 40, strength: 0.5, maxPx: 4})}>
+      <Svg>
+        <Label x={540} y={1060} text="ISRAEL'S ARMY" size={84} color="#FFD93B" t={t} at={T.went - 0.6} />
+        <Stamp text="1 SAMUEL 17:11" t={t} at={T.went - 0.4} y={1150} />
+      </Svg>
+    </Frame3D>
+  );
+};
+
 const CAMP_FLOOR = <CampGround x0={-34} x1={-18} z0={17} z1={32} path={{Z: B7_Z, half: 0.5}} />;
 const campArmy = (cam: Cam3, t: number, skip: (m: {X: number; Z: number}) => boolean, tentCams: Cam3[]) => armyChars(cam, t, {phil: false, skip, tentCams});
 
@@ -957,8 +976,8 @@ export const B7x: React.FC<ShotProps> = ({t}) => {
   return (
     <Frame3D cam={cam} t={t} seed="v3b7" standards={false} extraSet={CAMP_FLOOR} chars={[dav, ...watchers, ...campArmy(cam, t, (m) => (Math.abs(m.Z - B7_Z) < 1.6 && Math.abs(m.X - X) < 3) || (Math.abs(m.X + 27.3) < 1.6 && Math.abs(m.Z - 36.6) < 2), shotCams)]} mids={[{z: 20.0, node: <SpearRack />}]}>
       <Svg>
-        <Label x={540} y={1060} text="DAVID" size={130} color="#FFD93B" t={t} at={T.david1 - 0.05} />
-        <Label x={540} y={1160} text="A SHEPHERD" size={56} color="#FFFFFF" t={t} at={T.david1 + 0.2} />
+        <Label x={540} y={1034} text="DAVID" size={130} color="#FFD93B" t={t} at={T.david1 - 0.05} />
+        <Label x={540} y={1130} text="HE'LL FIGHT GOLIATH" size={56} color="#FFFFFF" t={t} at={T.david1 + 0.15} />
       </Svg>
     </Frame3D>
   );
@@ -967,6 +986,9 @@ export const B7x: React.FC<ShotProps> = ({t}) => {
 /* ---- B8x (19.08 -> 21.39): Saul sets his own helmet on him. He carries it between two OPEN hands on the sides of the bowl
    (fists on the brim, then arms that slid behind the boy and showed as two stumps); it lands, he presses it once, then the
    hands open away to the sides and stay in sight. His arms are drawn over David for the whole shot. */
+/** how far the king's helmet sinks on David once it is on (rig units): to his eyebrows. Saul stood a head taller than
+ *  anyone (1 Sam 9:2), so the helmet being too big is a fair picture of 17:39 ("I cannot go with these"). */
+const HELM_SINK = 30;
 export const B8x: React.FC<ShotProps> = ({t}) => {
   const S = on(DAV_CAMP, eyeM(H_DAV) + 0.2);
   const cam = lookCam(bodyAt(S, -20, distFor(2.9, 50), 3.3), S, 50, [0.48, 0.36]);
@@ -975,10 +997,11 @@ export const B8x: React.FC<ShotProps> = ({t}) => {
   const land = T.armorS + 0.2;
   const k = 1 - smooth((t - (T.king - 0.1)) / (land - T.king + 0.1));      // 1 = held up above his head, 0 = on
   const press = Math.sin(clamp((t - land) / 0.22) * Math.PI);              // one small push down as it seats
+  const sunk = smooth((t - land) / 0.2);                                   // the king's helmet is too big for the boy: it sinks to his eyes
   const set = Math.max(0, t - land - 0.22);                                // then he straightens it: a small turn that dies away
   const tw = 3.2 * Math.exp(-set * 5) * Math.sin(set * 11) * clamp(set / 0.08);
   const Sf = figAt(cam, SAUL_AT.X, SAUL_AT.Z, H_SAUL), Df = figAt(cam, DAV_CAMP.X, DAV_CAMP.Z, H_DAV);
-  const hw: P2 = [Df.x, Df.y + (HELM_Y - HELM_LIFT * k + 5 * press) * Df.s];
+  const hw: P2 = [Df.x, Df.y + (HELM_Y - HELM_LIFT * k + 5 * press + HELM_SINK * sunk) * Df.s];
   const toS = (w: P2): P2 => [(w[0] - Sf.x) / Sf.s, (w[1] - Sf.y) / Sf.s];
   const side = HELM_W * 1.02, at = 24;
   const hl: P2 = [hw[0] - side * Df.s, hw[1] + (at + tw * 2.2) * Df.s], hr: P2 = [hw[0] + side * Df.s, hw[1] + (at - tw * 2.2) * Df.s];
@@ -999,7 +1022,7 @@ export const B8x: React.FC<ShotProps> = ({t}) => {
   const pair: Char3 = {id: 'pair', pos: at3(DAV_CAMP.X, DAV_CAMP.Z), render: () => (
     <g>
       <Rig3 look={SAUL} x={Sf.x} y={Sf.y} scale={Sf.s} t={t} seed={81} hands={hands} elbows={sElb} handShape={shape} fl={SAUL_LIFE} hemAt={Sf.x} light={SUN} formLight layer="body" />
-      <Rig3 look={{...DAVID_ARMED, headLift: k * HELM_LIFT / 220} as Look} x={Df.x} y={Df.y + 3 * press * Df.s} scale={Df.s} t={t} seed={71} holy fl={DAV_LIFE} hemAt={Df.x} pitch={-0.15 * k + 0.05 * press}
+      <Rig3 look={{...DAVID, helm: 'bronze', headLift: (k * HELM_LIFT - HELM_SINK * sunk) / 220} as Look} x={Df.x} y={Df.y + 3 * press * Df.s} scale={Df.s} t={t} seed={71} holy fl={DAV_LIFE} hemAt={Df.x} pitch={-0.15 * k + 0.05 * press}
         tilt={tw * 0.012} light={SUN} formLight />
       <Rig3 look={SAUL} x={Sf.x} y={Sf.y} scale={Sf.s} t={t} seed={81} hands={hands} elbows={sElb} handShape={shape} fl={SAUL_LIFE} light={SUN} formLight layer="arms" feetHidden shadow={false} />
       {fingers(hl, -1)}{fingers(hr, 1)}
@@ -1010,7 +1033,7 @@ export const B8x: React.FC<ShotProps> = ({t}) => {
     <Frame3D cam={cam} t={t} seed="v3b8" standards={false} extraSet={CAMP_FLOOR} chars={[saulShadow, pair, ...campArmy(cam, t, (m) => Math.hypot(m.X - CAMP.X, m.Z - CAMP.Z) < 3.5, [cam])]}
       focus={{back: 2.2, chars: (_d, id) => (id === 'pair' || id === 'saulsh' ? 0 : 2.2)}}>
       <Svg>
-        <Label x={540} y={1060} text="KING SAUL'S OWN" size={80} color="#FFD93B" t={t} at={T.king - 0.05} />
+        <Label x={540} y={1060} text="ISRAEL'S KING" size={84} color="#FFD93B" t={t} at={T.king - 0.05} />
         <Stamp text="1 SAMUEL 17:38" t={t} at={T.armorS} y={1150} />
       </Svg>
     </Frame3D>
@@ -1024,8 +1047,8 @@ export const B9x: React.FC<ShotProps> = ({t}) => {
   const cam = frameFig(DAV_CAMP, H_DAV, 22, 1.45, 65, lerp(1700, 1950, k), lerp(380, 330, k), 0.48);
   const a0 = T.took - 0.1, a1 = T.took + 0.35, a2 = T.off + 0.05, a3 = T.off + 0.3;
   const reach = smooth((t - a0) / (a1 - a0)), lift = smooth((t - a1) / (a2 - a1)), down = smooth((t - a2) / (a3 - a2));
-  const brimY = -598, held = lift > 0.02;
-  const hy = brimY - 18 * lift + (-330 - brimY + 18) * down, hw = HELM_W + 10 * down;
+  const brimY = -598 + HELM_SINK, held = lift > 0.02;
+  const hy = brimY - (18 + HELM_SINK) * lift + (-330 - brimY + 18 + HELM_SINK) * down, hw = HELM_W + 10 * down;
   // THE REACH (re-cut 2): the old path let the arm solver fold the elbows into the chest (two frames of crossed arms) and
   // then swing the hands out wide ("hands up"). Now both the hand and the elbow follow a drawn path, as a person does it:
   // the forearms curl up in front of the body with the elbows at the sides, then the elbows lift as the hands pass outside
@@ -1056,7 +1079,7 @@ export const B9x: React.FC<ShotProps> = ({t}) => {
   const elbows = {l: el, r: [-el[0], el[1]] as P2};
   const shape = {l: reach > 0.8 ? 'grip' : 'relaxed', r: reach > 0.8 ? 'grip' : 'relaxed'} as const;
   const dav = hero('david', DAV_CAMP.X, DAV_CAMP.Z, H_DAV, (x, y, s) => {
-    const rig = {look: {...DAVID_ARMED, helm: held ? undefined : 'bronze'} as Look, x, y, scale: s, t, seed: 71, holy: true, hands, elbows, handShape: shape, fl: DAV_LIFE, light: SUN, formLight: true};
+    const rig = {look: {...DAVID, ...(held ? {} : {helm: 'bronze', headLift: -HELM_SINK / 220})} as Look, x, y, scale: s, t, seed: 71, holy: true, hands, elbows, handShape: shape, fl: DAV_LIFE, light: SUN, formLight: true};
     return (
       <g>
         <Rig3 {...rig} hemAt={x} layer="body" />
@@ -1066,7 +1089,9 @@ export const B9x: React.FC<ShotProps> = ({t}) => {
     );
   }, {cam});
   return <Frame3D cam={cam} t={t} seed="v3b9" close standards={false} extraSet={CAMP_FLOOR} chars={[dav, ...campArmy(cam, t, (m) => Math.hypot(m.X - CAMP.X, m.Z - CAMP.Z) < 3.5, [cam])]}
-    focus={{back: 3, chars: (_d, id) => (id === 'david' ? 0 : 3)}} />;
+    focus={{back: 3, chars: (_d, id) => (id === 'david' ? 0 : 3)}}>
+    <Svg><Stamp text="1 SAMUEL 17:39" t={t} at={T.took} y={1150} /></Svg>
+  </Frame3D>;
 };
 
 /* ---- THE LEAD-UP (owner: "is there something to add just before, like David preparing to shoot ... it feels it goes straight

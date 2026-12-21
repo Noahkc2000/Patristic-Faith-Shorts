@@ -229,6 +229,11 @@ TOP REPEAT OFFENDERS — check these first, on every shot
 - [ ] For every event shown: is its WHY said in words? Is every parallel named in one plain line? (3 — fig v4, war v1, christmas v4)
 - [ ] Does every question the hook asks get its answer SAID, and the obvious follow-up too? (3 — unforgivable v4, hell v3, christmas v4)
 - [ ] Any bare "it", "they", "that"? Certain of WHAT? (unforgivable v3)
+- [ ] WHO IS WHO: for every named person and every group, is it on screen whose side they are on (ISRAEL'S ARMY, ISRAEL'S
+      KING), in words that add to the caption? Could a stranger think two people are related or on the same side when
+      they are not (the same helmet on a friend and on the enemy)? (1 — goliath re-cut 2: "is goliath sauls son?")
+- [ ] COSTUME LINE: follow each person through the whole video on a 1-fps sheet. Does anything they wear or hold appear
+      or vanish between two shots without being seen or said? (1 — goliath re-cut 2: the mail coat from nowhere)
 - [ ] Is the payoff the last line, with one action landing on it, and no wrap-up, recap, fade or held tableau? (3 — jonah v5, 2026-12-05, hell v3.2)
 - [ ] At most two voices besides Scripture; no "early Christians explained". (2 — war v1, unforgivable v4)
 - [ ] Is the idea a famous story with one plain surprise anyone gets in a second? No Greek, no insider hook. (2 — 2026-12-08, growth phase)

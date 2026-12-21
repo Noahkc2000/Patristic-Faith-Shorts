@@ -1213,3 +1213,18 @@ render; then the long render, the sound re-mix, the splice and the check runs we
 an exact brief, and its results were checked here before delivery.
 **Honest limits:** the hands and the cast were judged on stills and sheets, not by a viewer; the opening AND the body now
 differ from the published video, so the new upload no longer tests the opening alone.
+
+### Goliath re-cut 2, third pass (owner, same day: "why does david not have armor then all of a sudden have armor that he is taking off?" · "is goliath sauls son? i dont get the story")
+- **The mail coat came from nowhere.** Tunic in the walk-in shot, a mail coat already on in the next, gone again two shots
+  later; only the helmet was ever put on or taken off on screen. This was in the PUBLISHED video too and no check saw it
+  (the checks look at one shot at a time). Fix: David keeps his tunic; the beat is told with the helmet alone, which is
+  seen going on and coming off. Rule: a costume line per person per shot; a change is seen or said, or it is not made.
+- **Why he takes it off** is not in the narration, so the picture shows it: the king's helmet sinks to his eyebrows
+  (`HELM_SINK`). Kept mild (his eyes stay clear): no comedy on David.
+- **The owner could not tell who was on whose side.** The script never says Saul is ISRAEL's king or that Goliath is the
+  enemy's man; it leans on everyone knowing the story. The voice was not changed. Three labels now carry it: ISRAEL'S ARMY
+  on the frightened soldiers, HE'LL FIGHT GOLIATH under DAVID (1 Sam 17:32), ISRAEL'S KING on Saul. Each replaced a label
+  that only repeated the caption (A SHEPHERD, KING SAUL'S OWN).
+- **Still open:** Saul's helmet is the same drawing as Goliath's (both "bronze"), which links the two men in the eye; a
+  different shape for Israel's helmet needs a rig option. And the script itself should name the sides in the next video:
+  for a famous story, one plain clause ("Israel's king, Saul") costs a second and saves the viewer.

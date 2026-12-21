@@ -96,6 +96,23 @@ looks as if he grew out of it. An army or crowd that is scattered by a rule (row
 - Who is carrying whom, who leads, what time it is, indoors/outdoors, and what was established must match the narration
   and the previous shot ("that same night" → night; "go home" → the doorway home in the shot).
 - Every event's cause is visible or said (CLARITY_PASS: say the why).
+- **WHAT A PERSON WEARS OR HOLDS NEVER CHANGES OFF SCREEN** (owner, Goliath re-cut 2, 2026-12-21: "why does david not have
+  armor then all of a sudden have armor that he is taking off?"). David walked in wearing a tunic; the next shot opened
+  with a mail coat already on him; only the helmet was put on and taken off on screen; two shots later the coat was gone
+  again. Rule: for every person, write down what they wear and hold in EACH shot (a "costume line" in the shot list). Any
+  change between two shots must be either SEEN happening (who gives it, whose hands, where it goes) or SAID in the
+  narration while a picture shows it. If there is no time to show a thing going on and coming off, do not put it on:
+  tell the beat with the ONE object you can show completely (here: only the helmet; David stays in his tunic).
+  A removed thing is last seen in a hand or on the ground, never just absent.
+- **SHOW WHY with the picture when the voice does not say it** (same review). "David took it off" has no reason in the
+  narration, so the picture gives one: the king's helmet sits too big on the boy, down at his eyebrows.
+- **EVERY PERSON'S SIDE IS NAMED ON SCREEN** (owner, same day: "is goliath sauls son? i dont get the story"). A famous story
+  is not known to everyone, and the owner himself could not tell who belonged to whom. Each named person and each group
+  gets ONE label that says whose they are, the first time they appear, in words that ADD to the caption (never repeat
+  it): ISRAEL'S ARMY, ISRAEL'S KING, HE'LL FIGHT GOLIATH. A label like "KING SAUL'S OWN" under the caption "KING SAUL PUT
+  HIS OWN ARMOR" adds nothing. Two people or sides must also LOOK different: if a friend's helmet is the same drawing as
+  the enemy's helmet, viewers link them. Test: could a stranger say, for every person on screen, "friend or enemy of the
+  hero, and why is he doing that"?
 
 ## 8. QA checklist — answer every line for every shot (first, middle, last frame)
 ☐ each walker faces their travel direction; feet planted at the travel speed; animals match

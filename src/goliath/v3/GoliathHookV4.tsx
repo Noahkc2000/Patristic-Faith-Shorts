@@ -216,6 +216,7 @@ export const SHOTS_GOLIATH_V4: Shot[] = [
   {s: CUT_H4, C: H4, name: 'H4 from the sling: the path; it rewinds on "missed"'},
   // the published shots from B4 on, with the owner's review fixes (2026-12-21) swapped in and the lead-up to the cast cut in
   ...SHOTS_GOLIATH_V3.filter((s) => s.s >= CUT_B4 - 1e-6).flatMap((sh): Shot[] => {
+    if (sh.C === S.B6) return [{...sh, C: S.B6x}];
     if (sh.C === S.B7) return [{...sh, C: S.B7x}];
     if (sh.C === S.B8) return [{...sh, C: S.B8x}];
     if (sh.C === S.B9) return [{...sh, C: S.B9x}];

@@ -12,6 +12,9 @@ stones on the ground, David's bundle hanging from a straight arm and his staff h
 him and grip the brim (the published video crosses his arms for two frames there); (4) the lead-up to the hit: David is
 now SEEN whirling the sling (0:37.3 to 0:38.3) and casting the stone (0:39.6 to 0:40.5) before it lands, with the sling's
 sound under it.
+**Third pass (same day):** David now stays in his tunic (the mail coat used to appear from nowhere); only the helmet goes
+on and comes off, and it sits too big on him, so you see why he takes it off. Three labels say who is who: ISRAEL'S ARMY
+(0:15), HE'LL FIGHT GOLIATH under DAVID (0:18), ISRAEL'S KING on Saul (0:19).
 
 **Video:** out/goliath/goliath_hook2_v2_final.mp4 (upload this one; 1080×1920, 50.1 s, −14.0 LUFS, TP −1.4 dBTP) ·
 phone copy out/goliath/goliath_hook2_v2_final_phone.mp4 (19 MB). The first pass (opening only) is kept as
