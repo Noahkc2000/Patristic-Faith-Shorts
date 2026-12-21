@@ -1,0 +1,238 @@
+{
+ "_how": "Fill this in BEFORE the cold read. Each idea is a list of words that would show the idea is there; any one counts.",
+ "script": "voiceover/scripts/cana.txt",
+ "message": "Jesus' first sign made far more wine than one wedding needed, six to nine hundred bottles, and the huge amount was on purpose: it was the sign that the day of rescue the prophets promised had come.",
+ "message_ideas": [
+  [
+   "hundred",
+   "hundreds",
+   "600",
+   "900",
+   "huge",
+   "lot",
+   "too much",
+   "far more",
+   "enormous",
+   "abundance",
+   "overflow"
+  ],
+  [
+   "sign",
+   "purpose",
+   "prophets",
+   "promise",
+   "promised",
+   "meant",
+   "point",
+   "deliberate",
+   "rescue",
+   "day"
+  ]
+ ],
+ "hook_question": "How much wine did Jesus make?",
+ "hook_answer_ideas": [
+  [
+   "six to nine hundred",
+   "600",
+   "900",
+   "six hundred",
+   "nine hundred",
+   "hundreds",
+   "huge",
+   "too much",
+   "far more",
+   "sign",
+   "prophets",
+   "rescue"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "says": "Jesus' first miracle made far too much wine.",
+   "why_ideas": [
+    [
+     "wine",
+     "miracle",
+     "too much"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "says": "You picture a few clay jugs, enough for one wedding.",
+   "why_ideas": [
+    [
+     "guess",
+     "few",
+     "small",
+     "jugs",
+     "picture",
+     "expect",
+     "assume",
+     "think",
+     "normal"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "says": "But John counted: six stone jars, twenty to thirty gallons each.",
+   "why_ideas": [
+    [
+     "six",
+     "jars",
+     "big",
+     "large",
+     "gallons",
+     "counted",
+     "size"
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "says": "When the wine ran out, His mother told Him: \"They have no wine.\"",
+   "why_ideas": [
+    [
+     "mother",
+     "mary",
+     "told",
+     "no wine",
+     "ran out",
+     "problem"
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "says": "Jesus said: fill those jars with water.",
+   "why_ideas": [
+    [
+     "fill",
+     "water",
+     "jars",
+     "told",
+     "servants"
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "says": "To the brim.",
+   "why_ideas": [
+    [
+     "brim",
+     "full",
+     "top",
+     "completely"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "says": "The servants drew out wine.",
+   "why_ideas": [
+    [
+     "wine",
+     "drew",
+     "became",
+     "turned",
+     "water"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "says": "The man running the feast tasted it: \"You have kept the good wine until now.\"",
+   "why_ideas": [
+    [
+     "good",
+     "best",
+     "tasted",
+     "kept",
+     "quality"
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "says": "Why so much?",
+   "why_ideas": [
+    [
+     "why",
+     "so much",
+     "reason",
+     "amount"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "says": "John calls it a sign: it points to something.",
+   "why_ideas": [
+    [
+     "sign",
+     "points",
+     "meaning",
+     "message"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "says": "The prophets had promised: when God comes to rescue His people, the hills will flow with wine.",
+   "why_ideas": [
+    [
+     "prophets",
+     "promise",
+     "promised",
+     "hills",
+     "flow",
+     "rescue",
+     "save",
+     "God"
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "says": "With Jesus, that day had come.",
+   "why_ideas": [
+    [
+     "day",
+     "come",
+     "arrived",
+     "here",
+     "fulfil",
+     "promise",
+     "jesus"
+    ]
+   ]
+  },
+  {
+   "id": "s13",
+   "says": "That's why He made far too much wine: six jars, six to nine hundred bottles.",
+   "why_ideas": [
+    [
+     "why",
+     "sign",
+     "reason",
+     "purpose",
+     "hundred",
+     "bottles",
+     "jars",
+     "too much",
+     "because"
+    ]
+   ]
+  }
+ ],
+ "open_questions": [
+  [
+   "the comment question, as words"
+  ]
+ ],
+ "known_terms": [],
+ "_steps_how": "Keep only the steps where something HAPPENS or is CLAIMED and a viewer could ask \"why?\". Delete the rest. An empty why_ideas means: no why needed."
+}

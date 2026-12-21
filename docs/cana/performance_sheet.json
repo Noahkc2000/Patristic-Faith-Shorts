@@ -1,0 +1,238 @@
+{
+ "name": "cana",
+ "script": "voiceover/scripts/cana.txt",
+ "base_lps": 11.6,
+ "total_s": 48.9,
+ "planned_pause_before": 11,
+ "pause_range": [
+  0.4,
+  0.9
+ ],
+ "gap_cap": 0.48,
+ "lines": [
+  {
+   "k": 1,
+   "line": "Jesus' first miracle made far too much wine.",
+   "role": "hook",
+   "lps": 12.5,
+   "pace": "quick",
+   "wpm": 167,
+   "words": 8,
+   "letters": 36,
+   "dur": 2.88,
+   "start": 0.0,
+   "stress": [
+    "first",
+    "wine"
+   ],
+   "gap_before": 0.0,
+   "planned_pause": false,
+   "note": "Quick and sure. No pause inside it. The key word lands by 1.2 s.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 2,
+   "line": "You picture a few clay jugs, enough for one wedding.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 165,
+   "words": 10,
+   "letters": 41,
+   "dur": 3.63,
+   "start": 3.16,
+   "stress": [
+    "wedding"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 3,
+   "line": "But John counted: six stone jars, twenty to thirty gallons each.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 140,
+   "words": 11,
+   "letters": 51,
+   "dur": 4.71,
+   "start": 7.07,
+   "stress": [
+    "each"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 4,
+   "line": "When the wine ran out, His mother told Him: \"They have no wine.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 173,
+   "words": 13,
+   "letters": 47,
+   "dur": 4.51,
+   "start": 12.07,
+   "stress": [
+    "no",
+    "wine"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 5,
+   "line": "Jesus said: fill those jars with water. To the brim.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 169,
+   "words": 10,
+   "letters": 40,
+   "dur": 3.55,
+   "start": 16.86,
+   "stress": [
+    "brim"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 6,
+   "line": "The servants drew out wine. The man running the feast tasted it: \"You have kept the good wine until now.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 159,
+   "words": 20,
+   "letters": 81,
+   "dur": 7.53,
+   "start": 20.69,
+   "stress": [
+    "now"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 7,
+   "line": "Why so much?",
+   "role": "beat",
+   "lps": 9.0,
+   "pace": "slow",
+   "wpm": 180,
+   "words": 3,
+   "letters": 9,
+   "dur": 1.0,
+   "start": 28.6,
+   "stress": [
+    "much"
+   ],
+   "gap_before": 0.38,
+   "planned_pause": false,
+   "note": "Slow. Every word gets its own weight. Leave a clear gap after it.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 8,
+   "line": "John calls it a sign: it points to something.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 173,
+   "words": 9,
+   "letters": 35,
+   "dur": 3.12,
+   "start": 29.98,
+   "stress": [
+    "something"
+   ],
+   "gap_before": 0.38,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 9,
+   "line": "The prophets had promised: when God comes to rescue His people, the hills will flow with wine.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 153,
+   "words": 17,
+   "letters": 75,
+   "dur": 6.67,
+   "start": 33.38,
+   "stress": [
+    "wine"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 10,
+   "line": "With Jesus, that day had come.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 173,
+   "words": 6,
+   "letters": 23,
+   "dur": 2.08,
+   "start": 40.32,
+   "stress": [
+    "come"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 11,
+   "line": "That's why He made far too much wine: six jars, six to nine hundred bottles.",
+   "role": "payoff",
+   "lps": 10.2,
+   "pace": "slow",
+   "wpm": 150,
+   "words": 15,
+   "letters": 59,
+   "dur": 5.98,
+   "start": 42.95,
+   "stress": [
+    "hundred"
+   ],
+   "gap_before": 0.55,
+   "planned_pause": true,
+   "note": "The slowest line. Level, not loud. Stop cleanly on the last word (no trailing breath).",
+   "watch": [],
+   "respell": []
+  }
+ ],
+ "send_text": "Jesus' first miracle made far too much wine.\nYou picture a few clay jugs, enough for one wedding.\nBut John counted: six stone jars, twenty to thirty gallons each.\nWhen the wine ran out, His mother told Him: \"They have no wine.\"\nJesus said: fill those jars with water. To the brim.\nThe servants drew out wine. The man running the feast tasted it: \"You have kept the good wine until now.\"\nWhy so much?\nJohn calls it a sign: it points to something.\nThe prophets had promised: when God comes to rescue His people, the hills will flow with wine.\nWith Jesus, that day had come...\nThat's why He made far too much wine: six jars, six to nine hundred bottles.",
+ "faults": []
+}

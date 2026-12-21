@@ -1,0 +1,17 @@
+{
+ "message": "Jesus' first miracle at the wedding made far too much wine, and John calls it a sign that the promised day of God's rescue had come.",
+ "hook_answer": "Why so much wine? Because John calls it a sign: the prophets had promised that when God came to rescue His people, the hills would flow with wine, and that day had come.",
+ "steps": [
+  {"what": "The wine ran out at a wedding feast, and Jesus' mother told Him, \"They have no wine.\"", "why": "The wine ran out; the narration gives no further reason."},
+  {"what": "Jesus told the servants to fill six stone jars with water, to the brim.", "why": "no reason given"},
+  {"what": "The servants drew out wine.", "why": "no reason given for how the water became wine; it follows Jesus' command."},
+  {"what": "The man running the feast tasted it and said the good wine had been kept until now.", "why": "He tasted it and was surprised by its quality."},
+  {"what": "John calls the miracle a sign, not just a miracle.", "why": "A sign points to something; the narration says the prophets promised wine-flowing hills when God comes to rescue His people."},
+  {"what": "So Jesus made far too much wine: six jars, six to nine hundred bottles.", "why": "Because the promised day had come, the abundance of the rescue was shown in the wine."}
+ ],
+ "questions": ["Which John is this, and why does his counting matter?", "How did the water become wine? The video never says how it happened.", "Why would a sign of God's rescue need so much wine, rather than just enough?", "What exactly does the 'day' that had come refer to?", "What were the stone jars for, and why were they used?"],
+ "lost_at": ["That day had come.", "John counted: six stone jars, twenty to thirty gallons each.", "The prophets had promised: when God comes to rescue His people, the hills will flow with wine."],
+ "terms": ["John", "sign", "stone jars", "the prophets", "the day that had come"],
+ "would_stop_at": "That day had come.",
+ "felt": "The ending pulled the answer together, but 'That day had come' came too quickly and left me guessing which day it meant until the wine point was tied back to the prophecy."
+}

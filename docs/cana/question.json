@@ -1,0 +1,15 @@
+{
+ "video": "cana",
+ "ask": "HOW MUCH WINE DID JESUS MAKE?",
+ "hook": "Jesus' first miracle made far too much wine.",
+ "door": "count",
+ "form": "claim",
+ "guess": "A few jugs. Enough for one wedding.",
+ "crack": "John 2:6 on a verse card over the six stone jars by 7 s: SIX JARS, 20 TO 30 GALLONS EACH; a bottle counter starts to run.",
+ "steps": [
+  "How big is one jar? (Twenty to thirty gallons: John counted six.)",
+  "Why so much? (The prophets promised hills flowing with wine; John calls it a sign that the day had come.)"
+ ],
+ "last": "That's why He made far too much wine: six jars, six to nine hundred bottles.",
+ "stake": "Everyone knows water into wine. Almost nobody has done the sum, and the sum is the point."
+}
