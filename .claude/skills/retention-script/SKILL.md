@@ -136,3 +136,13 @@ Numbers go into `docs/<video>/stats.json` with `tools/yt_stats.py`; `tools/reten
 was said and what was on screen; `--page` rebuilds `docs/WHAT_HOLDS_OUR_VIEWERS.md` (use that page, and its table of beliefs with
 the number of videos behind each, in place of adding rows to section 6 above). One change for the next video per sheet.
 Guide: docs/research/ULTRA_2026-12/29_ANALYTICS_LOOP.md.
+
+## 2026-12-20 THE INSTANT QUESTION: the script follows six moves (Christian channel)
+
+Load `.claude/skills/instant-question/` with this skill. A script is now written to six moves: ASK (0 to 2 s, the question
+on screen), GUESS (2 to 4 s, the answer most people would give), CRACK (by 7 s, one proof that the guess is wrong or not the
+whole story), STAIRCASE (two small questions, each ANSWERED, each answer opening the next with "but" or "so"; a small win
+about every 12 seconds), TURN (60 to 75 %, new information), SNAP (the last line answers the question on screen). Law 2
+("a gap they feel closing") is now planned, not hoped for: the two stairs are written in `docs/<video>/question.json`
+before the script, and `python tools/qa_question.py <video>` must pass. The voice is the guide beside the viewer ("you",
+"we", plain talk, present tense for stories, say what we do not know, end on wonder). Nothing here changes qa_script.py.

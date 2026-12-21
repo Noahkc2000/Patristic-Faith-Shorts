@@ -77,3 +77,11 @@ SUBSCRIBE (the series promise: "Hidden in the Bible, part 4"). Write which one i
 - Change more than ONE fixed brand element at a time, ever, and only on the owner's say.
 - Pick a device the story does not need just because the tool suggested it — the tool plans the shape; the script rules.
 - Re-upload or reuse whole scenes from older videos; a callback uses a NEW angle (CLAUDE.md §3).
+
+## 2026-12-20 Two more things rotate: the question's DOOR and FORM
+
+The Instant Question (`.claude/skills/instant-question/`) adds two rotated dimensions that `plan_variation.py` does not
+know: the DOOR the question comes from (eleven) and the FORM it takes in the first two seconds (claim, spoken, character,
+you). They are logged and checked by `python tools/qa_question.py <video> --add` (`docs/question_log.md`): never the same
+door three times running, never a spoken question twice running, a claim at most three times running. The six moves
+(ask, guess, crack, staircase, turn, snap) are a FIXED contract, like the hidden ending.

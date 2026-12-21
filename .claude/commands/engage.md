@@ -34,6 +34,11 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    story wants, swap the rest, then `--check "<profile>"` → no FAIL. Write the script to its TIMING MAP (when H0–H4 happen).
    Show a short "Variation" block (what is new vs the last 3 videos) + the ONE extra signal this video is built for
    (comment / share / save / rewatch / subscribe). Add the row to `docs/variation_log.md` when the video ships.
+4e. THE INSTANT QUESTION (owner 2026-12-20): load `.claude/skills/instant-question/SKILL.md`. Find the ONE question this
+   video plants in the first two seconds (run the question hunt; pick the door and the form; write the GUESS most viewers
+   will make, the proof that cracks it by 7 s, two stairs and the last line). `python tools/qa_question.py --template <video>`,
+   fill it, `python tools/qa_question.py <video> --say` (85 or more, no FAIL), then `--add`. Show the owner a short
+   "The question" block. The hooks in step 5 are ways to SHOW this question; the script follows the six moves.
 5. WRITE the LAST LINE FIRST (the hidden-ending payoff), then 3 hook options built as a HOOK STACK (picture + line 1 + on-screen
    text say the same tension; line 1 ≤ 15 words; readable on mute by ~1 s; CHANNEL_DIRECTION.md §8A) — say which you'd pick and why, the script with real spellings at the CHOSEN LENGTH (step 4b), and the
    ElevenLabs version (years as words, respellings, "…" pauses, no break tags). Check the script against the wording table

@@ -748,6 +748,23 @@ The owner is a beginner: explain what you're doing in plain, simple sentences.
 #   Ideas 51–130 made with them: `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md`.
 #   Ideas 131–224 (big questions, verses quoted wrong, both-sides debates, Bible mysteries, strange stories, early Church,
 #   angels/end times + a top-12 for views): `docs/VIDEO_IDEAS_131_224.md` (2026-12-09).
+#   ★★ THE INSTANT QUESTION (owner 2026-12-20: "a starting question that is instantly asked when someone watches the first 2 seconds …
+#   solidify a very creative and good way of keeping people watching"): load `.claude/skills/instant-question/` FIRST for every idea, hook
+#   and script. The angle: a thing the viewer already knows + ONE honest question about it they never thought to ask and cannot answer in
+#   their head + an answer that is really in the text or the record. The question is ON SCREEN from frame 0 (7 words or fewer); the voice
+#   usually makes a CLAIM that opens it (forms: claim / spoken / character / you; a spoken question only when concrete, never a bare
+#   yes/no, never twice running). Eleven DOORS questions come from (kid, missing, motive, count, word, really, dilemma, clash, life,
+#   proof, notice) rotate. Then the HOLD, six fixed moves: ASK 0-2 s, GUESS 2-4 s (say the answer most people would give), CRACK by 7 s
+#   (the proof breaks the guess), STAIRCASE (two small questions answered on the way, a small win about every 12 s), TURN 60-75 %,
+#   SNAP (the last line answers the question on screen). Told beside the viewer ("you", "we", plain talk, say what we do not know, end
+#   on wonder). Plan `docs/<video>/question.json` (`python tools/qa_question.py --template <video>`), check `python tools/qa_question.py
+#   <video> --add` (85 or more, no FAIL; log `docs/question_log.md`; self-test `--self-test`, 22 checks); /engage step 4e; checklist step
+#   A1Q; one QUESTION line in the hook audit. No label, no Greek, no church word in the first two seconds. Evidence and limits (no study
+#   tests this on Shorts; it becomes a fixed rule when three of our videos agree): docs/research/2026-12-20_INSTANT_QUESTION.md.
+#   ★ THE SECOND WORKING LIST (2026-12-20): `docs/VIDEO_IDEAS_QUESTIONS_50.md` = 50 question-led ideas for July to December 2027 (Tue and
+#   Fri, 29 Jun to 17 Dec; 14 tied to a date), each with the question on screen, line 1, the guess, the stairs, the last line, its SHAPE
+#   and a prompt; a QUESTION MASTER PROMPT; a bench of 14; four for Easter 2028; four that need the owner's yes. Data
+#   `docs/ideas/question50_data.py`; `python docs/ideas/make_question50.py` checks rotation AND every question (no FAIL) and rewrites the page.
 #   ★ THE WORKING LIST (2026-12-20, owner asked for 50 curated ideas with prompts and deliberate variety): `docs/VIDEO_IDEAS_TOP50_2027.md`
 #   = 50 ideas for January to June 2027 (two a week), each with line 1, the turn, the last line, its SHAPE and a prompt to paste; a MASTER
 #   PROMPT; a bench of 12 swaps; the owner's own ideas marked. Data `docs/ideas/top50_data.py`; `python docs/ideas/make_top50.py` checks the
@@ -1368,6 +1385,7 @@ Add a new line each time I correct something, with the date:
 * [2026-12-20] THE CHANNEL PLAN (Ultra T35): the calendar, the series order, the next four videos and the road to long videos are in one page (docs/research/ULTRA_2026-12/35_CHANNEL_PLAN.md). Learned: the monetisation numbers change on 1 Feb 2027 and must be read in Studio, not from memory; Shorts will not pay a small channel, so the first long video (Holy Week) is planned now; most of the engine is fixed to the tall frame and needs three or four sessions before a wide video; a sponsor page never contains a number the owner has not read off Studio himself.
 * [2026-12-20] THE PROOF, PART 1 (Ultra T34): Forgive's weakest twelve seconds were rebuilt beside the published ones (7 shots became 4; the servant's face instead of his back; one pull-back that shows the heap; he falls to his knees on "million"). Learned: a high wide shot made the mountain of silver a floor of coins (film huge things from low down); the named king was out of the picture for seven seconds until his shoulder was put in the corner; a front walker's planted feet drift, so frame such a walk from the knees up; handing a man from the walking rig to the kneeling rig jumped until both had the same face plan and head turn; the motion check called a slamming word and a big close figure "camera jumps" while the recorded camera path had none. Nobody has watched it: only an upload can say whether it holds viewers. Details: docs/research/ULTRA_2026-12/34_PROOF.md.
 * [2026-12-20] THE LIGHT PLAN IS ON (owner: "Yes, use it"): every new Christian video makes one light plan per shot and wraps each figure in `<Lit plan at>` (src/engine/light); never also give a figure `light` / `rim` / `formLight` by hand. The checklist (step D2L) and the code check look for it. Finished videos are not changed. Still OFF until a yes or a pick: Pro Look shading, cloth, turned bodies, bodies that bend, proportions and the adult face, women's hair / lashes / child bodies, age lines and teeth, the longer step, bodies on twos.
+* [2026-12-20] THE INSTANT QUESTION (owner: a question that lands in the first 2 seconds, 50 question ideas for newcomers, and a firm way of keeping people watching): we had rules for the first frame, the script and the shape, but none for the QUESTION itself. Every new Christian video now plants one question by 2 s (on screen; the voice usually claims), names the viewer's guess, cracks it by 7 s, pays two small answers on the way and gives the answer as the last line (skill instant-question, tools/qa_question.py). Learned: a yes/no question is answered in the viewer's head and loses them unless neither easy answer is right; a question about something unknown pulls nobody; the biggest searches are the most basic questions; "open with a question" must not mean a narrator asking one every time (four forms rotate, a spoken one never twice running); the evidence for all of it is indirect, so only three of our own uploads can make it a fixed rule. Details: docs/research/2026-12-20_INSTANT_QUESTION.md.
 * [YYYY-MM-DD] [the rule]
 
 

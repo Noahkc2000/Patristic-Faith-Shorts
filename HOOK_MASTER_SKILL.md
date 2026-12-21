@@ -99,6 +99,7 @@ The owner's rules above are unchanged. For the CHRISTIAN channel they now sit in
 [3-SECOND HOOK AUDIT]
 Family: <family> (last two: <a>, <b>)
 Line 1 (≤ 11 words, ideally ≤ 8): "<line>" · key word "<word>" heard at x.x s
+QUESTION (Christian channel, 2026-12-20; skill instant-question; tools/qa_question.py ≥ 85): "<the question on screen, ≤ 7 words>" · door <door> · form <claim/spoken/character/you> · their guess "<guess>" named at x.x s (2–4 s) · cracked by <proof> at x.x s
 Frame 0: <subject> · motion <what moves> · sound <real small sound> · words on screen by 0.5 s: <headline/captions>
 Frame 30 (≈1 s): visible EVENT on the subject: <event>
 Frame 60–84: first cut to <SAME subject, new angle / escalation>

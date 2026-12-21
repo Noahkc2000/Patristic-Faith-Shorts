@@ -38,6 +38,7 @@ CASES = [
     ('the retention curve for the forgive video dropped at 16 seconds', 'christian', ['numbers'], ['build'], ['yt_stats']),
     ("let's plan the next video about Peter walking on water", 'christian', ['idea'], [], ['voice_sheet']),
     ('make the joseph map more detailed', 'christian', ['build'], [], []),
+    ('give me a new video idea that opens with a question for the christian channel', 'christian', ['idea'], [], ['instant-question', 'qa_question']),
 ]
 passed, fails = 0, []
 for msg, ch, need, forbid, extra in CASES:

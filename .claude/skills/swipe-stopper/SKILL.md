@@ -164,3 +164,13 @@ tests in `docs/<video>/hook_lab.json` (`python tools/hook_lab.py --template <vid
 the animatic tool; `python tools/hook_lab.py <video> --log` ranks them, writes the reason for the pick and logs a predicted
 "stayed to watch" band in `docs/opener_log.md` before the video exists. First run (Bury): the planned opening came last of
 five. Guide, rules learned and limits: docs/research/ULTRA_2026-12/28_HOOK_LAB.md.
+
+## 2026-12-20 THE INSTANT QUESTION (Christian channel): the headline is a QUESTION
+
+Load `.claude/skills/instant-question/` before choosing the opener family. The headline on frame 0 (contract rule 2) is now
+the video's ONE question, 7 words or fewer, and the voice usually makes a CLAIM that opens it (form `claim`); a spoken
+question is allowed only when it is concrete and not yes/no, and never twice running. The opener family decides how the
+question is SHOWN (a wrong answer crossed out, three doors, a mystery object), not whether there is one. The five first
+frames of the hook lab are five ways to show the SAME question. Plan: `docs/<video>/question.json`; check:
+`python tools/qa_question.py <video> --add` (85 or more, no FAIL; door and form rotate in `docs/question_log.md`).
+At 2 to 4 s the video names the GUESS most viewers make; the proof by 7 s is what cracks it.

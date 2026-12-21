@@ -58,6 +58,8 @@ The one list from idea to upload is `docs/BUILD_CHECKLIST.md` (`python tools/che
 | Scripture on screen | a page drawn per video | **`<VerseCard>`**: one design in every video (T25) |
 | Effects | added shot by shot | **ONE planned spectacle a video** (`SpectaclePlan.ts`, T26) and ONE hero moment (`HeroMoment.ts`, T14), both found at script time |
 | The opening | the first idea, if it passes | **Five first frames, ranked, one pick, a logged prediction** (`tools/hook_lab.py`, T28) |
+| The hook words | a claim OR a question, chosen by feel; "spoken questions are weak" | **THE INSTANT QUESTION (2026-12-20): every video plants ONE question by 2 s. It is ON SCREEN (7 words or fewer); the voice usually makes a claim that opens it; a spoken question only when concrete and not yes/no. Then guess, crack by 7 s, staircase, turn, the answer as the last line** (skill instant-question, `tools/qa_question.py`) |
+| The next ideas | `docs/VIDEO_IDEAS_TOP50_2027.md` only | **Jan-Jun 2027: the Top 50. Jul-Dec 2027: `docs/VIDEO_IDEAS_QUESTIONS_50.md`** (data in `docs/ideas/`, never edit the pages) |
 | The script before recording | `qa_script.py` 85 or more | **Also a stranger test, a picture board and the gate** (T27); the answer is the LAST line; no second question in the last 12 s |
 | The read | plain script to the voice, one take | **A performance sheet, three takes, the take picker** (T31) |
 | Samples | waived (12-05) | Still waived for videos. **A LOOK change needs a sample sheet and the owner's yes before it is used** |

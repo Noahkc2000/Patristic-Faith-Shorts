@@ -24,6 +24,8 @@ STEPS = [
     # ---------------- A
     ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
      'a famous story anyone gets in one second; a hidden detail; one message'),
+    ('script', 'A1Q', 'The instant question: ONE question in the first two seconds', 'instant-question', 'python tools/qa_question.py --template {v}, fill it, then python tools/qa_question.py {v} --add', ['file:docs/{v}/question.json', 'row:docs/question_log.md::{v}'], True,
+     '85 or more, no FAIL; the guess is written; no bare yes/no; two stairs; the door and the form differ from the last videos'),
     ('script', 'A2', 'Research brief and claim ledger', 'scholar-script (COMMON_TRAPS)', 'python tools/qa_claims.py voiceover/scripts/{v}.txt docs/{v}/claims.md --sources', ['file:docs/{v}/claims.md'], True,
      'score 100, no FAIL; every B or C claim goes to the owner'),
     ('script', 'A3', 'Shape of this video (so no two are alike)', 'variation-engine', 'python tools/plan_variation.py --type <t> --suggest --dur <s>, then --check, then --add', ['row:docs/variation_log.md::{v}'], True,

@@ -9,6 +9,7 @@ A step marked *(if needed)* applies only when the video has that thing. LOOK = o
 | # | Step | Load | Run | Leaves behind | Remember |
 |---|---|---|---|---|---|
 | A1 | Pick the idea | apostolic-shorts (High-Intrigue standards), memory: broad growth ideas | `docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>` | `docs/{v}/research.md`; `docs/{v}/script.md` | a famous story anyone gets in one second; a hidden detail; one message |
+| A1Q | The instant question: ONE question in the first two seconds | instant-question | `python tools/qa_question.py --template {v}, fill it, then python tools/qa_question.py {v} --add` | `docs/{v}/question.json`; `docs/question_log.md` | 85 or more, no FAIL; the guess is written; no bare yes/no; two stairs; the door and the form differ from the last videos |
 | A2 | Research brief and claim ledger | scholar-script (COMMON_TRAPS) | `python tools/qa_claims.py voiceover/scripts/{v}.txt docs/{v}/claims.md --sources` | `docs/{v}/claims.md` | score 100, no FAIL; every B or C claim goes to the owner |
 | A3 | Shape of this video (so no two are alike) | variation-engine | `python tools/plan_variation.py --type <t> --suggest --dur <s>, then --check, then --add` | `docs/variation_log.md` | a row in the variation log |
 | A4 | Write the script as a shot table | retention-script, CLARITY_PASS | `python tools/qa_script.py voiceover/scripts/{v}.txt --answer "..."` | `voiceover/scripts/{v}.txt`; `docs/{v}/script.md` | 85 or more, no FAIL; the answer is the LAST line; no second question in the last 12 seconds |
