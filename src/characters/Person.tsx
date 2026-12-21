@@ -84,6 +84,9 @@ export type Look = {
   // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
   short?: boolean; // knee-length tunic with bare shins + sandals (soldiers, fishermen at work)
   armor?: 'mail' | 'scale'; // scale (2026-12-17, opt-in) = a bronze scale coat (1 Sam 17:5), same cut as mail // Roman mail shirt (lorica hamata) to the hips, short mail sleeves, belt with a studded strap apron
+  apron?: 'tassels'; // with armor mail/scale: a Philistine kilt front (a hem band and three tassels, as on the Medinet Habu reliefs) in place of the Roman studded strap apron (opt-in 2026-12-21)
+  backJavelin?: boolean; // a bronze-headed javelin slung on the back by a strap, its head up behind the right shoulder (1 Sam 17:6; opt-in 2026-12-21)
+  hipSword?: boolean; // a straight sword in its sheath at the left hip, hung from the belt (1 Sam 17:45, 51; opt-in 2026-12-21)
   greaves?: string; // bronze leg guards on the bare shins of a `short` tunic, this colour (1 Sam 17:6; opt-in 2026-12-17)
   phalerae?: boolean; // centurion's medal discs on a chest harness
   tassels?: string; // tzitzit at the mantle corners (Numbers 15:38), this colour, with one blue thread
@@ -1249,6 +1252,18 @@ export const Person: React.FC<PersonProps> = ({
   };
 
   // ---- 1st-century Judea costume pieces (Exodus 28; Numbers 15:38; Matthew 23:5; Josephus; added 2026-12-07) ----
+  /** the javelin on the back (opt-in `backJavelin`): a wooden shaft from behind the left hip up past the right shoulder, a
+   *  leaf-shaped bronze head above it. Front view: drawn BEHIND the body. Back view: drawn over the back. */
+  const slungJavelin = () => (
+    <g transform="translate(250 -590) rotate(-43)">
+      <line x1={-572} y1={0} x2={-70} y2={0} stroke={INK} strokeWidth={22} strokeLinecap="round" />
+      <line x1={-572} y1={0} x2={-70} y2={0} stroke="#7A5634" strokeWidth={13} strokeLinecap="round" />
+      <line x1={-566} y1={-3} x2={-74} y2={-3} stroke="#9A7448" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+      <rect x={-92} y={-10} width={20} height={20} rx={3} fill={BRONZE_D} stroke={INK} strokeWidth={3} />
+      <path d="M -84 0 Q -58 -22 4 0 Q -58 22 -84 0 Z" fill={BRONZE} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M -74 0 L -6 0" stroke={BRONZE_L} strokeWidth={3.5} strokeLinecap="round" />
+    </g>
+  );
   const judeanKit = () => {
     const longBeard = look.beard === 'long' || look.beard === 'pointed' || look.beard === 'forked';
     const out: React.ReactNode[] = [];
@@ -1304,13 +1319,53 @@ export const Person: React.FC<PersonProps> = ({
         <g key="belt">
           <path d="M -122 -206 Q 0 -192 122 -206 L 122 -184 Q 0 -170 -122 -184 Z" fill="#5A3A22" stroke={INK} strokeWidth={5} />
           {[-90, -50, 50, 90].map((x) => <rect key={x} x={x - 9} y={-204 + Math.abs(x) * 0.05} width={18} height={16} rx={3} fill="#C9A24A" stroke={INK} strokeWidth={2.5} />)}
-          {[-30, -10, 10, 30].map((x, i) => (
+          {look.apron === 'tassels' ? (
+            <g>
+              <path d="M -131 -137 Q 0 -119 131 -137 L 132 -123 Q 0 -105 -132 -123 Z" fill="#E0CFA0" stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+              <path d="M -128 -130 Q 0 -112 128 -130" fill="none" stroke="#9E7A3A" strokeWidth={3} strokeDasharray="10 8" />
+              {[-46, 0, 46].map((x) => {
+                const y0 = -122 + 9 * (1 - (x / 132) ** 2);
+                return (
+                  <g key={`t${x}`}>
+                    <path d={`M ${x - 3} ${y0 + 6} L ${x - 8} ${y0 + 30} Q ${x} ${y0 + 37} ${x + 8} ${y0 + 30} L ${x + 3} ${y0 + 6} Z`} fill="#E0CFA0" stroke={INK} strokeWidth={2.5} strokeLinejoin="round" />
+                    <path d={`M ${x - 2} ${y0 + 16} L ${x - 3} ${y0 + 30} M ${x + 2} ${y0 + 16} L ${x + 3} ${y0 + 30}`} stroke="#9E7A3A" strokeWidth={1.6} strokeLinecap="round" />
+                    <circle cx={x} cy={y0 + 4} r={5.5} fill="#9E7A3A" stroke={INK} strokeWidth={2.5} />
+                  </g>
+                );
+              })}
+            </g>
+          ) : [-30, -10, 10, 30].map((x, i) => (
             <g key={`s${x}`}>
               <path d={`M ${x - 5} -182 L ${x - 5} -104 L ${x + 5} -104 L ${x + 5} -182 Z`} fill="#4A2E1A" stroke={INK} strokeWidth={2.5} />
               {[-168, -148, -128].map((yy) => <circle key={yy} cx={x} cy={yy + (i % 2) * 4} r={3.6} fill="#D8B45A" stroke={INK} strokeWidth={1.5} />)}
               <path d={`M ${x - 6} -106 L ${x + 6} -106 L ${x} -94 Z`} fill="#D8B45A" stroke={INK} strokeWidth={1.5} />
             </g>
           ))}
+        </g>,
+      );
+    }
+    if (look.backJavelin) {
+      // the strap the javelin hangs by: over the right shoulder, down across the coat to the left hip
+      out.push(
+        <g key="jstrap">
+          <path d="M 64 -462 L -120 -210" stroke={INK} strokeWidth={20} strokeLinecap="butt" />
+          <path d="M 64 -462 L -120 -210" stroke="#4A2E1A" strokeWidth={12} strokeLinecap="butt" />
+          <path d="M 59 -463 L -125 -211" stroke="#7A5634" strokeWidth={2.5} opacity={0.7} />
+        </g>,
+      );
+    }
+    if (look.hipSword) {
+      // a straight sword in a leather sheath with a bronze throat and tip, hung from the belt at the left hip, the grip up
+      out.push(
+        <g key="sword" transform="translate(-116 -198) rotate(13)">
+          <path d="M -12 0 L 12 0 L 8 106 Q 0 124 -8 106 Z" fill="#5A3A22" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          <path d="M 4 10 L 3 98" stroke="#3A2616" strokeWidth={4} strokeLinecap="round" opacity={0.7} />
+          <path d="M -8.5 94 L 8.5 94 L 8 106 Q 0 124 -8 106 Z" fill={BRONZE} stroke={INK} strokeWidth={3} strokeLinejoin="round" />
+          <rect x={-13} y={-2} width={26} height={13} rx={2} fill={BRONZE} stroke={INK} strokeWidth={3} />
+          <rect x={-6.5} y={-44} width={13} height={36} rx={4} fill="#3A2616" stroke={INK} strokeWidth={3} />
+          <rect x={-20} y={-12} width={40} height={11} rx={4} fill={BRONZE} stroke={INK} strokeWidth={3} />
+          <circle cx={0} cy={-50} r={10.5} fill={BRONZE} stroke={INK} strokeWidth={3} />
+          <circle cx={-3} cy={-53} r={3.5} fill={BRONZE_L} opacity={0.85} />
         </g>,
       );
     }
@@ -1405,6 +1460,7 @@ export const Person: React.FC<PersonProps> = ({
     }
     return (
       <g>
+        {!back && look.backJavelin && slungJavelin()}
         <clipPath id={`${uid}robe`}>
           <path d={robePath} />
         </clipPath>
@@ -1495,6 +1551,7 @@ export const Person: React.FC<PersonProps> = ({
           {look.belt && <rect x={-200} y={-262} width={400} height={22} fill={look.belt} stroke={INK} strokeWidth={5} />}
         </g>
         {look.bishop && bishopVestments()}
+        {back && look.backJavelin && slungJavelin()}
         {!back && judeanKit()}
         {look.chestCross && !back && (
           <g>

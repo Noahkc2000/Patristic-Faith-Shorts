@@ -1319,3 +1319,19 @@ Notes: `docs/furnace/build_notes.md`.
    say so.
 14. **Eyes shut for seconds read as asleep, and a hand under a card is no gesture.** A bowed, humbled face keeps its
    eyes open and looks down; check what a verse card covers before giving the person something to do behind it.
+
+### Goliath gear pass (owner 2026-12-21: "is goliath accurately portrayed? also is david taking off his helmet after he walks up without it? ... make sure everything is consistent")
+1. A REUSED RIG PART CARRIES ITS OLD ERA WITH IT. The bronze scale coat was built on the Roman mail shirt, so Goliath wore a
+   Roman soldier's studded strap apron for five versions and no check saw it. When a costume is built from another era's
+   part, list every piece that came along (belt, apron, sleeves, sandals) and judge each one against the new era.
+2. READ THE VERSES AS A PACKING LIST. 1 Samuel 17:5-7 lists six things and 17:45 and 17:51 add a seventh (the sword). The cast
+   file's comment said "a bronze javelin across his back" and nothing drew it. For every figure whose kit the text lists,
+   write the list with its verses and tick each item ON A STILL, not in the code comment.
+3. WHAT A PERSON CARRIES IN ONE SHOT IS SOMEWHERE IN THE NEXT. David's staff and bundle vanished at a cut. If the hands must
+   be free, the things lie on the ground in the same shot, whole inside the frame (a long thing laid across a tight frame
+   runs out of it: lay it pointing away from the lens).
+4. A NEW THING ON THE MAIN FIGURE GOES ON THE SIDE AWAY FROM THE OPENING'S EVENT. The javelin went behind the spear-side
+   shoulder so the air between the stone and his brow stayed clear; a changed opening still gets a new verdict.
+5. A switch for a re-cut follows the one already there (`ARMY_FIX`, `GOL_TRUE` in GoliathKitV3.tsx): default off, set by the
+   re-cut's own comp, so the published comp renders as it was. New rig pieces are opt-in Look fields (`apron`, `backJavelin`,
+   `hipSword`) and the golden check runs after.

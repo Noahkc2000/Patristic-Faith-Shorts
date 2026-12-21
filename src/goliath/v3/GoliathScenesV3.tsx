@@ -20,7 +20,7 @@ import {BEARER, DAVID, DAVID_ARMED, GOLIATH, SAUL, SOLDIERS} from '../GoliathCas
 import {FONT, Label, SERIF, Stamp} from '../../joseph/JosephScenes';
 import {PovHand} from '../../war/WarScenes';
 import {BEARER_AT, DAV, DAV_LIFE, Frame3D, GOL, GOL_LIFE, H_BEARER, H_DAV, H_GOL, H_SAUL, H_SOLDIER, P2, Rig3, SAUL_LIFE, SOLD_LIFE, SUN, T, WIND,
-  armyChars, placedMen, at3, bodyAt, clamp, distFor, easeIn, easeOut, eyeM, filmEase, frameFig, hero, lerp, lookCam, mannFor, on, sineEase, smooth} from './GoliathKitV3';
+  armyChars, placedMen, at3, bodyAt, clamp, distFor, easeIn, easeOut, eyeM, filmEase, frameFig, hero, lerp, lookCam, mannFor, on, sineEase, smooth, golLook, GOL_TRUE} from './GoliathKitV3';
 import {CampGround, brookX, h01} from './ElahSet3D';
 import {ShotProps} from '../goliathTimes';
 
@@ -99,9 +99,9 @@ type GolOpts = {hands?: {l: P2; r: P2}; turn?: number; spearGlow?: number; extra
 /** Goliath (2.9 m) facing screen-left, the spear in his right hand, his left hand at his belt */
 export const goliathChar = (cam: Cam3, t: number, p: {X: number; Z: number} = GOL, o: GolOpts = {}): Char3 => hero('goliath', p.X, p.Z, H_GOL, (x, y, s) => {
   const body = (
-    <Rig3 look={GOLIATH} x={x} y={y} scale={s} t={t} seed={41} flip pose="spear" hands={o.hands ?? REST_SPEAR} {...(o.noFace ? {} : {fl: GOL_LIFE})} hemAt={x}
+    <Rig3 x={x} y={y} scale={s} t={t} seed={41} flip pose="spear" hands={o.hands ?? REST_SPEAR} {...(o.noFace ? {} : {fl: GOL_LIFE})} hemAt={x}
       turn={o.turn ?? 0.25} turnMode="threeQuarter" hold={{r: <GiantSpear up={760} down={300} glow={o.spearGlow ?? 0} />}} handShape={{l: 'relaxed'}}
-      light={SUN} formLight bounce="#D8C49A" lightWrap="#CFE0EE" {...(o.rigX ?? {})} />
+      light={SUN} formLight bounce="#D8C49A" lightWrap="#CFE0EE" {...(o.rigX ?? {})} look={golLook((o.rigX?.look as Look | undefined) ?? GOLIATH)} />
   );
   return <g>{o.wrap ? o.wrap(body, x, y, s) : body}{o.extra?.(x, y, s)}</g>;
 }, {cam});
@@ -813,7 +813,7 @@ export const B18: React.FC<ShotProps> = ({t}) => {
     const headX = x - 640 * s;
     return (
       <g>
-        <Rig3 look={{...GOLIATH, helm: after > 0 ? undefined : 'bronze'} as Look} x={x} y={y} scale={s} t={t} seed={41} flip shadow={false} back={after > -0.02}
+        <Rig3 look={golLook({...GOLIATH, helm: after > 0 ? undefined : 'bronze'} as Look)} x={x} y={y} scale={s} t={t} seed={41} flip shadow={false} back={after > -0.02}
           pose="kneel" kneelLegs kneelTip={-ko.tip} actionAt={KO_IMP + KO_SNAP} hands={{l: [-92, -222], r: [92, -222]}} aim={[-0.3, 0.4]}
           acting={[[-1, 'prayerful', 1]] as Acting} light={SUN} blinks={false} breathe={false} />
         {(() => {
@@ -990,6 +990,8 @@ export const B7x: React.FC<ShotProps> = ({t}) => {
 /** how far the king's helmet sinks on David once it is on (rig units): to his eyebrows. Saul stood a head taller than
  *  anyone (1 Sam 9:2), so the helmet being too big is a fair picture of 17:39 ("I cannot go with these"). */
 const HELM_SINK = 30;
+/** which side of David his staff and bundle lie on in B8x (metres along the screen's own left-right on the ground) */
+const THINGS_SIDE = 0.6;
 export const B8x: React.FC<ShotProps> = ({t}) => {
   const S = on(DAV_CAMP, eyeM(H_DAV) + 0.2);
   const cam = lookCam(bodyAt(S, -20, distFor(2.9, 50), 3.3), S, 50, [0.48, 0.36]);
@@ -1029,10 +1031,30 @@ export const B8x: React.FC<ShotProps> = ({t}) => {
       {fingers(hl, -1)}{fingers(hr, 1)}
     </g>
   )};
+  // HIS THINGS (owner 2026-12-21: "make sure everything is consistent"): he walked in with a staff and a bundle one shot ago, so
+  // they lie on the ground beside him here (he left what he carried before he went to the king, 1 Sam 17:22), not gone.
+  const px = -dz / dl, pz = dx / dl;
+  const gnd = (side: number, fwd: number) => scr(cam, at3(DAV_CAMP.X + px * side - dx / dl * fwd, DAV_CAMP.Z + pz * side - dz / dl * fwd));
+  const things: Char3 = {id: 'things', pos: at3(DAV_CAMP.X + px * THINGS_SIDE - dx / dl * 0.3, DAV_CAMP.Z + pz * THINGS_SIDE - dz / dl * 0.3), render: () => {
+    // the staff lies on the ground beside him, pointing away from the lens (laid across the picture it ran out of the frame);
+    // the bundle is set down by its near end. Every point is a point ON the ground.
+    const S = THINGS_SIDE, a = gnd(S * 0.5, 0.2), b = gnd(S * 1.3, -0.85), q = gnd(S * 1.4, -1.02), e = gnd(S * 1.12, -1.06), c = gnd(S * 1.05, 0.2);
+    const w = Math.max(3, 0.045 * a.ppm), bs = (0.42 * c.ppm) / 182;
+    const d = `M ${a.x} ${a.y} L ${b.x} ${b.y} Q ${q.x} ${q.y} ${e.x} ${e.y}`;
+    return (
+      <g>
+        <path d={d} stroke="#000" strokeWidth={w * 2.6} fill="none" strokeLinecap="round" opacity={0.16} transform={`translate(${w * 0.5} ${w * 0.7})`} />
+        <path d={d} stroke="#1B1611" strokeWidth={w * 1.8} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} stroke="#8A6A44" strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx={c.x} cy={c.y + 2} rx={86 * bs} ry={20 * bs} fill="#000" opacity={0.24} />
+        <g transform={`translate(${c.x} ${c.y - 180 * bs}) scale(${bs})`}><ClothBundle t={0.66} /></g>
+      </g>
+    );
+  }};
   const saulShadow: Char3 = {id: 'saulsh', pos: at3(SAUL_AT.X, SAUL_AT.Z), render: () => null};
   return (
-    <Frame3D cam={cam} t={t} seed="v3b8" standards={false} extraSet={CAMP_FLOOR} chars={[saulShadow, pair, ...campArmy(cam, t, (m) => Math.hypot(m.X - CAMP.X, m.Z - CAMP.Z) < 3.5, [cam])]}
-      focus={{back: 2.2, chars: (_d, id) => (id === 'pair' || id === 'saulsh' ? 0 : 2.2)}}>
+    <Frame3D cam={cam} t={t} seed="v3b8" standards={false} extraSet={CAMP_FLOOR} chars={[saulShadow, pair, ...(GOL_TRUE.gear ? [things] : []), ...campArmy(cam, t, (m) => Math.hypot(m.X - CAMP.X, m.Z - CAMP.Z) < 3.5, [cam])]}
+      focus={{back: 2.2, chars: (_d, id) => (id === 'pair' || id === 'saulsh' || id === 'things' ? 0 : 2.2)}}>
       <Svg>
         <Label x={540} y={1060} text="ISRAEL'S KING" size={84} color="#FFD93B" t={t} at={T.king - 0.05} />
         <Stamp text="1 SAMUEL 17:38" t={t} at={T.armorS} y={1150} />

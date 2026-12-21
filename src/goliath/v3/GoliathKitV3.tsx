@@ -168,6 +168,11 @@ export const ISRAEL_MEN = islands(-1, 11, 17), PHIL_MEN = islands(1, 11, 29);
  *  set, so a man who stands behind a tent was painted on its roof, and some stood inside a tent. With `tents` on, a man is left
  *  out when he stands in a tent's footprint or when a tent's canvas is between the lens and his feet, waist or head. */
 export const ARMY_FIX = {tents: false};
+/** RE-CUT SWITCH 2 (2026-12-21; default off): Goliath's kit as 1 Samuel 17 lists it. The published video drew him with a
+ *  Roman soldier's studded strap apron and without the javelin on his back (17:6) or his sword (17:45, 51). With `gear` on
+ *  he wears a tasselled Philistine kilt, the javelin slung behind his right shoulder and the sheathed sword at his left hip. */
+export const GOL_TRUE = {gear: false};
+export const golLook = <L extends object>(l: L): L => (GOL_TRUE.gear ? {...l, apron: 'tassels', backJavelin: true, hipSword: true} as L : l);
 /** The test must give the SAME answer on every frame of a shot, or a man pops out as the camera moves. So it is asked from
  *  fixed places: three eyes on the valley floor (where nearly every camera stands, looking out at a camp), plus the cameras a
  *  shot names itself (`tentCams`: its first, middle and last camera when it films inside a camp). */

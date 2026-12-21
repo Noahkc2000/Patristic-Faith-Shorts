@@ -24,7 +24,7 @@ import {Look} from '../../characters/Person';
 import {Stone} from '../GoliathSets';
 import {GOLIATH} from '../GoliathCast';
 import {Label, Stamp} from '../../joseph/JosephScenes';
-import {ARMY_FIX, DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
+import {ARMY_FIX, GOL_TRUE, DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
 import * as S from './GoliathScenesV3';
 import {SHOTS_GOLIATH_V3} from './GoliathVideoV3';
 import {ShotProps, GOLIATH_TOTAL, tlG} from '../goliathTimes';
@@ -279,8 +279,9 @@ const Body: React.FC = () => {
   let idx = 0;
   for (let i = 0; i < SHOTS_GOLIATH_V4.length; i++) if (t >= SHOTS_GOLIATH_V4[i].s - 1e-6) idx = i;
   const Cur = SHOTS_GOLIATH_V4[idx].C;
+  GOL_TRUE.gear = true;    // and Goliath's kit as 1 Samuel 17 lists it (kilt, javelin on his back, sword)
   ARMY_FIX.tents = true;   // the re-cut hides soldiers that a tent covers (the published comp leaves the switch off)
-  React.useEffect(() => () => { ARMY_FIX.tents = false; }, []);   // and off again when this comp leaves (Studio keeps one page for every comp)
+  React.useEffect(() => () => { ARMY_FIX.tents = false; GOL_TRUE.gear = false; }, []);   // and off again when this comp leaves (Studio keeps one page for every comp)
   return <Cur t={t} T={T} />;
 };
 export const goliathV4Duration = Math.round(GOLIATH_TOTAL * FPS);

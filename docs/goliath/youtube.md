@@ -12,7 +12,12 @@ stones on the ground, David's bundle hanging from a straight arm and his staff h
 him and grip the brim (the published video crosses his arms for two frames there); (4) the lead-up to the hit: David is
 now SEEN whirling the sling (0:37.3 to 0:38.3) and casting the stone (0:39.6 to 0:40.5) before it lands, with the sling's
 sound under it.
-**Fourth pass, the opening (same day): THE FILE TO UPLOAD is now `out/goliath/goliath_hook3_final.mp4`** (phone copy
+**Fifth pass, Goliath's gear (same day): THE FILE TO UPLOAD is now `out/goliath/goliath_hook4_final.mp4`** (phone copy
+`goliath_hook4_final_phone.mp4`). Checked against 1 Samuel 17: his belt no longer carries a Roman strap apron (a tasselled
+kilt now), the bronze javelin is on his back (17:6) and his sword is at his hip (17:45, 51); David's staff and bundle lie
+beside him while Saul fits the helmet, where before they were gone at the cut. Same sound, same length, same opening
+event (gate: PASS). Notes: `docs/goliath/v3_notes.md`, "Gear pass".
+**Fourth pass, the opening (same day): the file was `out/goliath/goliath_hook3_final.mp4`** (phone copy
 `goliath_hook3_final_phone.mp4`). The first two seconds were rebuilt: the stone is big and near the lens on the first frame,
 flies at his head and stops a hand from his brow at 0.4 s, and his sneer turns to alarm. Opening gate: PASS (verdict in
 `docs/goliath/hook_verdict.json`); hook score 100. Still a prediction until YouTube reports.

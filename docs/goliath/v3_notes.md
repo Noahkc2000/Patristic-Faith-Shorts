@@ -156,3 +156,24 @@ fly at the river could be cleaned up and enhanced". Whole video checked on a 2-f
 - Brook (0:22–0:25): the releasing hand fanned fully open (read as a wave) → a loose 'cup'; grass = 54 tapered tufts in two tones,
   greener at the water, some with wild-oat heads, each swaying from its base; the dragonfly = a scarlet darter (four veined wings,
   red segmented body) that hovers and darts between perches; the reeds gained joints, drooping leaves and last year's pale plumes.
+
+## Gear pass (owner 2026-12-21: "is goliath accurately portrayed? ... make sure everything is consistent")
+Checked against 1 Samuel 17 on a 2-frames-a-second sheet of `goliath_hook3_final.mp4`. Re-cut only (`GOL_TRUE.gear`, set by
+`GoliathVideoV4`; the published comp `GoliathVideoV3` is unchanged).
+- RIGHT already: bronze helmet (17:5), coat of bronze scales, 5,000 shekels = about 125 lb (17:5), bronze greaves (17:6), the
+  spear with an iron head of 600 shekels = about 15 lb (17:7), the shield-bearer in front of him (17:7, 41), clean-shaven
+  (Philistines on the Medinet Habu reliefs), the stone to the forehead and the fall on his face (17:49), no height number.
+- WRONG, fixed: (1) the belt carried a ROMAN soldier's studded strap apron (the scale coat reused the Roman mail shirt's belt):
+  now a kilt with a woven hem band and three tassels, as the Philistines are carved at Medinet Habu (`apron: 'tassels'`);
+  (2) no javelin on his back (17:6 "a javelin of bronze slung between his shoulders"; the cast file said it was there, nothing
+  drew it): now a bronze-headed javelin behind his right shoulder on a strap (`backJavelin`), on the spear's side so the air
+  round the stone in the opening stays clear; (3) no sword (17:45 "with sword and spear and javelin", 17:51 "drew it out of
+  its sheath"): now a sheathed straight sword at his left hip, under his resting hand (`hipSword`).
+- DAVID'S HELMET: in order and as the text has it. He walks in bare-headed (0:16 to 0:19), Saul sets his own helmet on him
+  (0:19 to 0:21, 17:38), David lifts it off (0:21 to 0:22, 17:39).
+- DAVID'S THINGS: he walked in with a staff and a bundle and they were simply gone one cut later. In the helmet shot they now
+  lie on the ground beside him (he left what he carried before he went to the king, 17:22). Laid across the picture the
+  staff ran out of the frame; it lies pointing away from the lens.
+- KEPT, and said plainly: the text says David took his staff with him to the fight (17:40; it is the "sticks" of 17:43). We
+  show only the sling there, so that "a sling is no stick" reads. Saul's own "coat of mail" (17:38) is shown as the helmet
+  alone (third pass, 2026-12-21). Goliath's helmet shape and the sword's shape are our choice: the text gives none.
