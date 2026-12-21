@@ -64,6 +64,10 @@ STEPS = [
      'cuts only inside silence; never a time-stretch'),
     ('voice', 'C6', 'Animatic again with the real voice', 'shot-design', 'npx tsx tools/make_animatic.ts docs/{v}/animatic.json --render', ['look'], True, 'real timings change which shots are too long'),
     # ---------------- D
+    ('build', 'D0', 'THE OPENING FIRST: build seconds 0 to 2.5, three versions of the event, judge by eye', 'swipe-stopper (OPENING_GATE) FIRST, HOOK_MASTER_SKILL.md',
+     'render 0 to 2.5 s; python tools/qa_opening.py <clip.mp4> --name {v} --template, look at the strip, fill docs/{v}/hook_verdict.json; python tools/qa_opening.py <clip.mp4> --name {v}',
+     ['file:docs/{v}/hook_verdict.json', 'grep:docs/{v}/hook_verdict.json::VERY ENGAGING'], True,
+     'priority one (owner 2026-12-21): only VERY ENGAGING passes, GOOD is redone; nothing else is built first; never delivered below the bar'),
     ('build', 'D1', 'People through the ONE switch', 'channel-vision FIRST, body-language, face-acting, animation-physics', 'src/engine/Lampstand.tsx: LampstandStyle + LampRig + lampLook', ['grep:src/{v}/**/*.tsx::LampstandStyle'], True,
      'code_check warns when a new video folder skips the switch'),
     ('build', 'D2', 'Cast, places, objects, land and light from the kits', 'object-truth, scene-detail, living-world, painted-light', 'castPerson / heroSet / KitProp / LandscapeShot / lightPlan / planCrowd',

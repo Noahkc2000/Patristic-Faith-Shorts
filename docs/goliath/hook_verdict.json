@@ -1,0 +1,44 @@
+{
+  "_how": "Look at out/qa/goliath_opening_strip.jpg (top row 0 to 0.73 s, every 2nd frame; bottom row 0.8 to 1.9 s; each frame is 216 px wide: multiply by 5 for picture pixels). Answer as a stranger with a thumb on the screen. Only VERY ENGAGING passes.",
+  "frames": [
+    "387f077f7f070600",
+    "387f077f7f0f0200",
+    "007f777f7f0f0200",
+    "00ff07bf7f2f0200"
+  ],
+  "happens": "A sling stone flies up at Goliath's head from the lens and stops dead a hand from his brow, and his sneer turns to alarm",
+  "mover": "the sling stone",
+  "mover_from": [
+    570,
+    1050,
+    920,
+    1350
+  ],
+  "mover_to": [
+    750,
+    655,
+    955,
+    830
+  ],
+  "alive": "the stone keeps creeping at his brow and turning; light runs down the helmet at 0.7 s; a count on his coat runs 25 to 125 LB from 1.0 s",
+  "face_change": "Goliath: scorn on frame 0, alarm with an open mouth and a pull of the head at 0.4 s",
+  "unfinished": "the stone has not hit him: it hangs a hand from his brow and is still closing",
+  "clear": "whole in frame at every moment; it rests in clear air on the side away from his spear, over a pale far hill with tents (far soldiers and flags behind it are left out); above mid-height, so clear of YouTube's buttons",
+  "beats_best": "I think yes. Joseph opened on eyes snapping open in a dim room; this is a bigger, brighter, faster event with the question on screen from frame 0. Joseph's spoken gap word (never) was stronger than this narration's first line. Not proven until YouTube reports.",
+  "weakest": "once it stops, the grey stone sits on a pale hill (a soft light behind it helps, a darker sky there would help more); 0.75 to 1.0 s is the quietest stretch; on frame 0 the stone overlaps his bronze coat",
+  "verdict": "VERY ENGAGING",
+  "_fields": {
+    "happens": "ONE sentence with a verb: what HAPPENS in the first second (cover the words; a zoom, a label, a thing hanging or a man standing is not an event)",
+    "mover": "what moves, e.g. \"the sling stone\"",
+    "mover_from": "its box on FRAME 0 in the finished 1080x1920 picture: [left, top, right, bottom]. If the event is a face changing: the face",
+    "mover_to": "its box at 1.0 s: [left, top, right, bottom] (the same box for a face)",
+    "alive": "what still moves between 1 s and 2 s besides the camera (a creep, a count, a second change). \"nothing\" is a fail",
+    "face_change": "whose face changes because of it and when (\"scorn to alarm at 0.4 s\"), or \"\" if none",
+    "unfinished": "what is NOT finished at 1 s: what the viewer waits to see",
+    "clear": "is the moving thing whole in frame, in clear air (nothing between it and what it acts on), outside YouTube's cover zones? Say what is behind it",
+    "beats_best": "beside the strip of the best opening so far (Joseph, 70.3 % stayed): would this one stop a thumb at least as well, and why",
+    "weakest": "the weakest thing still in it (there always is one; an empty answer is not honest)",
+    "verdict": "VERY ENGAGING | GOOD | NOT YET"
+  },
+  "_judged": "2026-12-21, third pass, on out/goliath/goliath_hook3_final.mp4 (strip out/qa/goliath_opening_strip.jpg)"
+}

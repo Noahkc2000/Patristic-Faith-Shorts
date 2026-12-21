@@ -16,6 +16,16 @@ but every first second does the same job.
 Read with: `HOOK_MASTER_SKILL.md` (frame 0–90 timing, the [3-SECOND HOOK AUDIT]), `.claude/skills/apostolic-shorts/references/HOOKS.md`
 (hook tests, mute text), `docs/CHANNEL_DIRECTION.md` §8 (retention engine). Full family cards: `references/OPENER_FAMILIES.md`.
 
+> **★★★ PRIORITY ONE, 2026-12-21: THE OPENING GATE (read `references/OPENING_GATE.md` before anything else).**
+> The owner: "aim for or exceed the goal of each intro being engaging ... you haven't made it priority". The Goliath re-cut
+> passed every check below and was still weak to the eye. So for every Christian video: **(1)** seconds 0 to 2.5 are built
+> FIRST, before any other scene; **(2)** three versions of the first-second EVENT are drawn and compared, not one;
+> **(3)** `python tools/qa_opening.py <video> --name <video>` must PASS: it checks the event against the pixels (one thing
+> at least 12 % of the frame width that travels 15 % or more by 1 s, or a face that changes; whole in frame; clear of the
+> cover zones) and needs a by-eye verdict in `docs/<video>/hook_verdict.json`; **only VERY ENGAGING passes, GOOD fails**;
+> **(4)** a video is never delivered below that bar, and the delivery message leads with the opening verdict and its
+> weakest point. `qa_all.py` runs it (row "opening gate"); checklist step D0.
+
 > **★★ 2026-12-21: THE GAP, THE EVENT, THE DEVICE (read `references/FIRST_2_DEVICES.md` for every opening).**
 > Goliath v3 scored 100 on the scorecard and held about 60 %: its frame 0 was a LABEL over a man who was only standing there.
 > Three additions, all checked by tools: **(1) THE GAP** — by 2.0 s a question is on screen (7 words or fewer) or a gap

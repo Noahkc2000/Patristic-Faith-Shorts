@@ -34,6 +34,10 @@ fact be the claim that makes the question bite (form `claim`). That is what the 
 
 ---
 
+> **Read `OPENING_GATE.md` with this page (2026-12-21, priority one).** Hook 2 of Goliath followed everything here and was
+> still weak: a device can be named and the event still be small, grey, already over and hidden behind a spear shaft.
+> The gate checks the BUILT first second against the pixels and by eye, and only "VERY ENGAGING" passes.
+
 ## 2. THE EVENT: by 1.0 s something HAPPENS in the world, and it is not finished
 
 The contract already asked for "a change at 1 s". Too many of ours were a zoom, a label popping in, or a small prop

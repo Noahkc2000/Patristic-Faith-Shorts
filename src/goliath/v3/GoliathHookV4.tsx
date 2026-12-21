@@ -33,7 +33,7 @@ export const QUESTION = ['HOW DID ONE STONE', 'BEAT GOLIATH?'];
 /** the first cut: after "twenty-five" (ends 2.24 s), before "pounds" (2.40 s) — never inside a word */
 export const CUT_Q = 2.32;
 const CUT_H3 = T.one1 - 0.1, CUT_H4 = 5.40, CUT_B4 = T.helmet - 0.1;
-const FREEZE = 0.45;            // the stone stops dead; from here only the camera, his eyes and the light move
+const FREEZE = 0.40;            // the stone stops dead; from here only the camera, his face, the light and a slow creep move
 const REWIND = T.missed + 0.22; // the published rewind time (the sound of it is already in the mix there)
 
 type Acting = React.ComponentProps<typeof Rig3>['acting'];
@@ -65,38 +65,59 @@ export const QuestionHeadline: React.FC<{lines?: string[]; keys?: string[]; top?
   );
 };
 
-/* ---------------- Goliath caught mid-moment: alarm from frame 0, eyes wide open the whole time ---------------- */
+/* ---------------- Goliath: sure of himself on frame 0, alarmed the moment the stone stops at his brow ---------------- */
+/* THIRD PASS (owner 2026-12-21: "aim for or exceed the goal of each intro being engaging"). The first re-cut passed every
+   check and was still weak to the eye: the stone was small, grey, already beside his head on frame 0 and moved 90 px in six
+   frames, with the spear shaft standing between it and his face; nothing else happened for two seconds. Now:
+     · the stone is on the side AWAY from the spear (the viewer's right), in clear sky, with nothing between it and his brow;
+     · on frame 0 it is BIG and near the lens, already flying at his head; it crosses a third of the frame in 0.4 s,
+       shrinking as it goes in, and stops dead a hand from his brow (a ring of still air marks the stop);
+     · his FACE CHANGES because of it: scorn on frame 0, alarm and a pull of the head by 0.5 s;
+     · it is never finished: through the freeze the stone keeps creeping at his brow, turning. */
 const ALARM_LOOK: Look = {...GOLIATH, face: {...GOLIATH.face!, lids: 0, eyeScale: 0.98}};
-const EYE_STONE: P2 = [-0.75, -0.05];
-/** his face through the opening: alarm from frame 0 (the 'fear' preset half-shut his eyes: never on a first frame), and when
- *  the stone rewinds, the look he had before it flew */
-const FACE: Acting = [[-1, 'shock', 0.8], [REWIND + 0.05, 'contempt', 0.6]] as Acting;
+const EYE_STONE: P2 = [0.75, -0.05];
+const FACE: Acting = [[-1, 'contempt', 0.42], [FREEZE - 0.06, 'shock', 0.85], [REWIND + 0.05, 'contempt', 0.6]] as Acting;
 const alarmed = (cam: Cam3, t: number, o: {extra?: (x: number, y: number, s: number) => React.ReactNode; turn?: number; lean?: number} = {}): Char3 =>
-  S.goliathChar(cam, t, GOL, {turn: o.turn ?? 0.35, noFace: true, extra: o.extra,
-    wrap: (n, x, y, s) => <g transform={`rotate(${(o.lean ?? 0) * 1.6} ${x} ${y}) translate(${(o.lean ?? 0) * 5 * s} 0)`}>{n}</g>,
+  S.goliathChar(cam, t, GOL, {turn: o.turn ?? -0.35, noFace: true, extra: o.extra,
+    wrap: (n, x, y, s) => <g transform={`rotate(${(o.lean ?? 0) * -2.6} ${x} ${y}) translate(${(o.lean ?? 0) * -9 * s} 0)`}>{n}</g>,
     rigX: {look: ALARM_LOOK, aim: EYE_STONE, acting: FACE, blinks: false, breathe: false, hemAt: undefined, life: {blink: 0}} as RigX});
 
 /** where his head is on screen for a frameFig camera (crown at [crownX, crownY], figure height F px): measured on the stills —
- *  helmet spike −0.276 F, brim +0.036 F, eyes +0.156 F, chin +0.334 F from the crown; the shaft stands 0.2 F left of the head */
+ *  helmet spike −0.276 F, brim +0.036 F, eyes +0.156 F, chin +0.334 F from the crown; the face is 0.27 F wide; the spear
+ *  shaft stands 0.2 F to the LEFT of the head, so everything about the stone happens on the right */
 type Head = {cx: number; C: number; F: number};
-const head = (crownX: number, crownY: number, F: number): Head => ({cx: crownX * 1080 + 0.02 * F, C: crownY, F});
-/** THE STONE, hanging in clear air to the LEFT of the spear shaft at forehead height (whole, sharp, never behind the shaft;
- *  the shaft stands 0.19 F left of his head, the stone 0.29 F):
- *  `far` px still to travel (0 = hanging), `streak` 0..1 */
-const HeadStone: React.FC<{h: Head; far?: number; rot: number; streak?: number; big?: number}> = ({h, far = 0, rot, streak = 0, big = 5.2}) => {
-  const k = h.F / 2450, x = h.cx - 0.29 * h.F - far, y = h.C + 0.105 * h.F + far * 0.1, s = big * k;
+const head = (crownX: number, crownY: number, F: number): Head => ({cx: crownX * 1080 + HEAD_DX * F, C: crownY, F});
+const HEAD_DX = 0.02;   // his head is turned toward the stone: the face sits a little right of the crown
+/** how far the stone still has to go to his brow, as a share of the gap it stopped at (1 at the stop; it never arrives) */
+const gapLeft = (t: number) => 1 - 0.74 * (1 - Math.exp(-Math.max(0, t - FREEZE) / 0.85));
+/** the stone's place beside his brow: centre x, y and drawn scale (a stone about 0.1 F wide) */
+const hangAt = (h: Head, t: number) => {
+  const w = 0.1 * h.F;
+  return {x: h.cx + 0.136 * h.F + 0.066 * h.F * gapLeft(t) + w / 2, y: h.C + 0.118 * h.F, s: w / 32};
+};
+/** THE STONE beside his brow in clear sky (whole, sharp, a soft light behind it so grey reads against blue) */
+const HeadStone: React.FC<{h: Head; t: number; glow?: number}> = ({h, t, glow = 1}) => {
+  const p = hangAt(h, t);
   return (
     <g>
-      {streak > 0.02 && <path d={`M ${x - 22 * k} ${y + 2 * k} L ${x - (22 + 520 * streak) * k} ${y + (2 + 56 * streak) * k}`} stroke="#FFFFFF" strokeWidth={46 * k} strokeLinecap="round" opacity={0.42 * Math.min(1, streak * 2)} />}
-      {streak > 0.02 && <path d={`M ${x - 22 * k} ${y + 2 * k} L ${x - (22 + 300 * streak) * k} ${y + (2 + 32 * streak) * k}`} stroke="#FFFFFF" strokeWidth={18 * k} strokeLinecap="round" opacity={0.85 * Math.min(1, streak * 2)} />}
-      <Stone x={x} y={y} s={s} rot={rot} />
+      <defs><radialGradient id="v4hs"><stop offset="0" stopColor="#FFF6D8" stopOpacity={0.55} /><stop offset="1" stopColor="#FFF6D8" stopOpacity={0} /></radialGradient></defs>
+      <circle cx={p.x} cy={p.y} r={p.s * 34} fill="url(#v4hs)" opacity={glow} />
+      <Stone x={p.x} y={p.y} s={p.s} rot={stoneRot(t)} />
     </g>
   );
 };
+/** CLEAR AIR ROUND THE STONE: a far soldier whose body would stand behind the stone, or in the gap between it and his brow,
+ *  is left out. Asked from the shot's FIXED moments (first, the stop, last), so nobody appears or vanishes during the shot. */
+const clearOfStone = (chars: Char3[], views: {cam: Cam3; h: Head; t: number}[]): Char3[] => chars.filter((c) => !views.some(({cam, h, t}) => {
+  const f = scr(cam, c.pos as V3), p = hangAt(h, t);
+  if (f.depth <= 0) return false;
+  const top = f.y - 1.9 * f.ppm, half = 0.4 * f.ppm;
+  return f.x + half > h.cx + 0.1 * h.F && f.x - half < p.x + 0.11 * h.F && top < p.y + 0.1 * h.F && f.y > p.y - 0.1 * h.F;
+}));
 /** a short line of light running down ONE piece of bronze (helmet or coat; never across his face) */
 const Sheen: React.FC<{id: string; x: number; y: number; s: number; k: number; top: number; bot: number; half?: number}> = ({id, x, y, s, k, top, bot, half = 175}) => {
   if (k <= 0 || k >= 1) return null;
-  const sy = y + lerp(top, bot, k) * s, cx = x - 14 * s;
+  const sy = y + lerp(top, bot, k) * s, cx = x + 14 * s;
   return (
     <g opacity={Math.sin(Math.PI * k)}>
       <defs><linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
@@ -111,47 +132,68 @@ const Sheen: React.FC<{id: string; x: number; y: number; s: number; k: number; t
 const FreezeVeil: React.FC<{k: number}> = ({k}) => (k > 0.01 ? <AbsoluteFill style={{background: '#0A1420', opacity: 0.1 * k}} /> : null);
 /** the world's own clock (the army, the trees): real time until the stone stops, then a crawl */
 const slow = (t: number) => Math.min(t, FREEZE) + Math.max(0, t - FREEZE) * 0.12;
-const stoneRot = (t: number) => -8 - Math.max(0, t - FREEZE) * 4.2;
+const stoneRot = (t: number) => -8 + Math.max(0, t - FREEZE) * 9;
 
-/* ============================== H1 (0 → 2.32): the stone, already in the air, stops in front of his face ============================== */
-const h1 = (t: number) => { const k = sineEase(t / CUT_Q); return {yaw: lerp(-22, -30, k), F: lerp(2000, 2200, k), C: lerp(606, 580, k), X: lerp(0.725, 0.705, k)}; };
+/* ============================== H1 (0 → 2.32): the stone flies at his head and stops a hand from his brow ============================== */
+/** a slow push the whole time, and a short push of 5 % that lands with the stop (Goliath is not a holy figure) */
+const h1 = (t: number) => {
+  const k = sineEase(t / CUT_Q), hit = 1 + 0.05 * (1 - Math.pow(1 - clamp((t - (FREEZE - 0.1)) / 0.2), 3));
+  return {yaw: lerp(-22, -30, k), F: lerp(1680, 1880, k) * hit, C: lerp(548, 520, k), X: lerp(0.365, 0.35, k)};
+};
 export const h1Cam = (t: number): Cam3 => { const f = h1(t); return frameFig(GOL, H_GOL, f.yaw, 2.2, 65, f.F, f.C, f.X); };
+const H1_VIEWS = [0, FREEZE, 1.3, CUT_Q].map((t) => { const f = h1(t); return {cam: h1Cam(t), h: head(f.X, f.C, f.F), t}; });
+/** the flight (0 → FREEZE): from near the lens, low in the frame, into the picture at his brow. `a` = how much is left (1 → 0) */
+const flight = (t: number) => Math.pow(1 - clamp(t / FREEZE), 1.35);
 export const H1: React.FC<ShotProps> = ({t}) => {
   const f = h1(t), cam = h1Cam(t), h = head(f.X, f.C, f.F);
-  const a = Math.exp(-(t + 0.05) / 0.105);                          // it is WHOLE inside the frame on frame 0 and stops by 0.45 s
-  const creep = Math.max(0, t - FREEZE) * 6;                        // …and still creeps: time is nearly, not fully, stopped
-  const flinch = smooth((t - 0.2) / 0.3);                           // he pulls his head back from it
-  const helm = clamp((t - 1.05) / 0.55), coat = clamp((t - 1.5) / 0.75);
+  const a = flight(t), p = hangAt(h, t);
+  const sx = p.x - 122 * a, sy = p.y + 440 * a, ss = p.s * (1 + 1.05 * a);   // on frame 0 its right edge is left of x 918 (YouTube's buttons)     // big and whole inside the frame on frame 0
+  const flinch = smooth((t - (FREEZE - 0.1)) / 0.2);                          // he pulls his head back from it
+  const ring = clamp((t - FREEZE) / 0.3);                                      // the air it stopped in
+  const helm = clamp((t - 0.7) / 0.5), coat = clamp((t - 1.5) / 0.75);   // the light on the helmet fills the quiet quarter second before the count
+  const cnt = clamp((t - 1.0) / 0.9);
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h1" particles={null} focus={{back: 2.2, chars: (_d, id) => (id === 'goliath' ? 0 : 3)}}
       chars={[alarmed(cam, t, {lean: flinch, extra: (x, y, s) => <g><Sheen id="v4h1a" x={x} y={y} s={s} k={helm} top={-800} bot={-655} /><Sheen id="v4h1b" x={x} y={y} s={s} k={coat} top={-440} bot={-250} half={210} /></g>}),
-        ...armyChars(cam, slow(t), {israel: false})]}>
+        ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H1_VIEWS)]} standards={false}>
       <FreezeVeil k={smooth((t - FREEZE) / 0.13)} />
       <Svg>
-        <HeadStone h={h} far={150 * a - creep} rot={stoneRot(t) + 700 * a} streak={Math.min(1, a * 3)} />
-        {/* the other side of the clash, counted up while he says it: one stone (above) against this much bronze (beside it) */}
-        <Label x={52} y={1190} text={`${Math.round(125 * clamp((t - 1.12) / 1.0))} LB`} size={104} color="#FFD93B" t={t} at={1.1} anchor="start" />
-        <Label x={56} y={1262} text="OF BRONZE" size={50} color="#FFFFFF" t={t} at={1.76} anchor="start" />
+        {a > 0.004 ? (
+          <g>
+            {/* its path behind it: two soft white strokes back toward the lens, longest while it is fastest */}
+            <path d={`M ${sx + 2 * a} ${sy + 20 * a} L ${sx + 22 * a} ${sy + 330 * a}`} stroke="#FFFFFF" strokeWidth={ss * 22} strokeLinecap="round" opacity={0.42} />
+            <path d={`M ${sx + 1 * a} ${sy + 14 * a} L ${sx + 13 * a} ${sy + 200 * a}`} stroke="#FFFFFF" strokeWidth={ss * 9} strokeLinecap="round" opacity={0.85} />
+            <Stone x={sx} y={sy} s={ss} rot={stoneRot(t) + 520 * a} />
+          </g>
+        ) : <HeadStone h={h} t={t} glow={smooth((t - FREEZE) / 0.25)} />}
+        {ring > 0 && ring < 1 && <circle cx={p.x} cy={p.y} r={p.s * (20 + 74 * Math.sqrt(ring))} fill="none" stroke="#FFFFFF" strokeWidth={lerp(9, 2, ring)} opacity={0.85 * (1 - ring)} />}
+        {/* the other side of the clash, counted up on his coat while the narrator says it: one stone against this much bronze */}
+        <Label x={h.cx + 0.03 * f.F} y={f.C + 0.43 * f.F} text={`${Math.round(25 + 100 * cnt)} LB`} size={112} color="#FFD93B" t={t} at={1.0} />
+        <Label x={h.cx + 0.03 * f.F} y={f.C + 0.43 * f.F + 78} text="OF BRONZE" size={52} color="#FFFFFF" t={t} at={1.66} />
       </Svg>
     </Frame3D>
   );
 };
 
 /* ============================== H2 (2.32 → 4.19): the same giant, all of the bronze; the proof on "bronze armor" ============================== */
-export const H2: React.FC<ShotProps> = ({t}) => {
+const h2 = (t: number) => {
   const k = sineEase((t - CUT_Q) / (CUT_H3 - CUT_Q));
-  const F = lerp(1340, 1420, k), C = lerp(432, 418, k), X = lerp(0.715, 0.695, k);
-  const cam = frameFig(GOL, H_GOL, lerp(-34, -24, k), 1.5, 50, F, C, X);
+  const F = lerp(1340, 1420, k), C = lerp(432, 418, k), X = lerp(0.35, 0.37, k);
+  return {F, C, X, cam: frameFig(GOL, H_GOL, lerp(-34, -24, k), 1.5, 50, F, C, X)};
+};
+const H2_VIEWS = [CUT_Q, (CUT_Q + CUT_H3) / 2, CUT_H3].map((t) => { const f = h2(t); return {cam: f.cam, h: head(f.X, f.C, f.F), t}; });
+export const H2: React.FC<ShotProps> = ({t}) => {
+  const {F, C, X, cam} = h2(t);
   const coat = clamp((t - (CUT_Q + 0.12)) / 0.95);
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h2" particles={null} focus={{back: 2.6, chars: (_d, id) => (id === 'goliath' ? 0 : 2.5)}}
-      chars={[alarmed(cam, t, {lean: 1, extra: (x, y, s) => <Sheen id="v4h2s" x={x} y={y} s={s} k={coat} top={-455} bot={-170} half={215} />}), ...armyChars(cam, slow(t), {israel: false})]}>
+      chars={[alarmed(cam, t, {lean: 1, extra: (x, y, s) => <Sheen id="v4h2s" x={x} y={y} s={s} k={coat} top={-455} bot={-170} half={215} />}), ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H2_VIEWS)]} standards={false}>
       <FreezeVeil k={1} />
       <Svg>
-        <HeadStone h={head(X, C, F)} far={-(t - FREEZE) * 6} rot={stoneRot(t)} />
-        {/* kept left of x 918: the right 15 % below mid-height is under YouTube's buttons */}
-        <Label x={520} y={1000} text="5,000 SHEKELS" size={90} color="#FFD93B" t={t} at={T.bronze1 - 0.05} />
-        <Label x={520} y={1100} text="≈ 125 LB" size={76} color="#FFFFFF" t={t} at={T.bronze1 + 0.2} />
+        <HeadStone h={head(X, C, F)} t={t} />
+        {/* on his coat, ending left of x 918: the right 15 % below mid-height is under YouTube's buttons */}
+        <Label x={470} y={1000} text="5,000 SHEKELS" size={90} color="#FFD93B" t={t} at={T.bronze1 - 0.05} />
+        <Label x={470} y={1100} text="≈ 125 LB" size={76} color="#FFFFFF" t={t} at={T.bronze1 + 0.2} />
         <Stamp text="1 SAMUEL 17:5" t={t} at={T.armor1} y={300} />
       </Svg>
     </Frame3D>
@@ -161,16 +203,16 @@ export const H2: React.FC<ShotProps> = ({t}) => {
 /* ============================== H3 (4.19 → 5.40): "One stone" — the stone itself, sharp; the giant's eye soft behind it ============================== */
 export const H3: React.FC<ShotProps> = ({t}) => {
   const k = sineEase((t - CUT_H3) / (CUT_H4 - CUT_H3));
-  const cam = frameFig(GOL, H_GOL, lerp(-40, -34, k), 1.9, 100, lerp(2500, 2650, k), lerp(250, 232, k), lerp(0.95, 0.93, k));   // his chin ends at 58 %: above the caption band
-  const sx = lerp(365, 395, k), sy = lerp(690, 672, k);   // more than half a stone of clear hill between it and the spear shaft
+  const cam = frameFig(GOL, H_GOL, lerp(-40, -34, k), 1.9, 100, lerp(2500, 2650, k), lerp(250, 232, k), lerp(0.07, 0.09, k));   // his chin ends at 58 %: above the caption band
+  const sx = lerp(715, 685, k), sy = lerp(690, 672, k);   // clear hill and sky all round it
   return (
-    <Frame3D cam={cam} t={slow(t)} seed="v4h3" particles={null} focus={{back: 5, chars: () => 4}} chars={[alarmed(cam, t, {lean: 1})]}>
+    <Frame3D cam={cam} t={slow(t)} seed="v4h3" particles={null} focus={{back: 5, chars: () => 4}} chars={[alarmed(cam, t, {lean: 1})]} standards={false}>
       <FreezeVeil k={1} />
       <Svg>
         <defs><radialGradient id="v4h3g"><stop offset="0" stopColor="#FFF3C8" stopOpacity={0.5} /><stop offset="1" stopColor="#FFF3C8" stopOpacity={0} /></radialGradient></defs>
         {/* the stone is the subject: whole, big, at 36 % of the height, level with his eyes; a soft light behind it (kept off his face) parts it from the hill */}
         <circle cx={sx} cy={sy} r={235} fill="url(#v4h3g)" />
-        <Stone x={sx} y={sy} s={lerp(8.2, 9.2, k)} rot={stoneRot(t) - (t - CUT_H3) * 22} />
+        <Stone x={sx} y={sy} s={lerp(8.2, 9.2, k)} rot={stoneRot(t) + (t - CUT_H3) * 22} />
       </Svg>
     </Frame3D>
   );
@@ -180,23 +222,22 @@ export const H3: React.FC<ShotProps> = ({t}) => {
 const stoneFrom: V3 = at3(DAV.X + 0.15, DAV.Z - 0.15, 1.36);
 export const H4: React.FC<ShotProps> = ({t}) => {
   const k = sineEase((t - CUT_H4) / (CUT_B4 - CUT_H4));
-  // from the near side of the valley, so the stone's flight (Israel → Philistines) runs left → right across the picture.
-  // WIDE on purpose: the next shot (the published B4) is a 4.9 m frame of the same giant from almost the same side; at a
-  // like size the cut read as a jump (qa_motion: camera jump at 6.67 s). Here he is two thirds of that size and the whole
-  // man, feet to helmet spike, stands above YouTube's bottom zone and left of its buttons.
-  const cam = frameFig(GOL, H_GOL, lerp(-40, -35, k), 1.3, 35, lerp(770, 810, k), lerp(700, 690, k), lerp(0.665, 0.655, k));
+  // from the FAR side of the valley, so the stone still comes from the viewer's right, as in the three shots before, and
+  // hangs on the side away from his spear. WIDE on purpose: the next shot (the published B4) is a 4.9 m frame of the same
+  // giant; at a like size the cut read as a jump. The whole man stands above YouTube's bottom zone.
+  const cam = frameFig(GOL, H_GOL, lerp(H4_YAW[0], H4_YAW[1], k), 1.3, 35, lerp(770, 810, k), lerp(700, 690, k), lerp(0.335, 0.345, k));
   const to = on(GOL, H_GOL * 0.9);
   const at = (v: number): V3 => [lerp(stoneFrom[0], to[0], v), lerp(stoneFrom[1], to[1], v) + Math.sin(v * Math.PI) * 0.5, lerp(stoneFrom[2], to[2], v)];
-  const HANG = 0.84;                                               // a stone's width of clear sky between it and the spear shaft
+  const HANG = 0.9;
   const back = t > REWIND ? easeIn(clamp((t - REWIND) / 0.3)) : 0;
-  const v = HANG - back * 0.42;                                     // back along its own path, out of the left edge
+  const v = HANG - back * 0.42;                                     // back along its own path, out of the frame edge
   const tw = slow(Math.min(t, REWIND)) + Math.max(0, t - REWIND);
   const p = scr(cam, at(v));
   const sz = Math.max(2.5, (0.11 * p.ppm) / 32);                    // drawn larger than life so it reads on a phone in the wide shot
   const tail = scr(cam, at(Math.min(HANG, v + 0.06)));
   const pts = Array.from({length: 25}, (_x, i) => scr(cam, at(0.5 + (v - 0.5) * (i / 24)))).filter((q) => q.depth > 0.4);
   return (
-    <Frame3D cam={cam} t={tw} seed="v4h4" particles={null} chars={[alarmed(cam, t, {lean: 1 - smooth((t - REWIND) / 0.2), turn: 0.3}), ...armyChars(cam, tw, {israel: false})]}>
+    <Frame3D cam={cam} t={tw} seed="v4h4" particles={null} chars={[alarmed(cam, t, {lean: 1 - smooth((t - REWIND) / 0.2), turn: -0.3}), ...armyChars(cam, tw, {israel: false})]}>
       <FreezeVeil k={1 - smooth((t - REWIND) / 0.15)} />
       <Svg>
         {pts.length > 2 && <path d={'M ' + pts.map((q) => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' L ')} fill="none" stroke="#FFFFFF" strokeWidth={7} strokeLinecap="round" opacity={0.6 * (1 - back)} />}
@@ -206,6 +247,7 @@ export const H4: React.FC<ShotProps> = ({t}) => {
     </Frame3D>
   );
 };
+const H4_YAW: [number, number] = [-140, -145];
 
 /* ============================== the composition: the new opening + the published shots from the ledger on ============================== */
 type Shot = {s: number; C: React.FC<ShotProps>; name: string};

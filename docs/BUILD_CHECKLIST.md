@@ -44,6 +44,7 @@ A step marked *(if needed)* applies only when the video has that thing. LOOK = o
 
 | # | Step | Load | Run | Leaves behind | Remember |
 |---|---|---|---|---|---|
+| D0 | THE OPENING FIRST: build seconds 0 to 2.5, three versions of the event, judge by eye | swipe-stopper (OPENING_GATE) FIRST, HOOK_MASTER_SKILL.md | `render 0 to 2.5 s; python tools/qa_opening.py <clip.mp4> --name {v} --template, look at the strip, fill docs/{v}/hook_verdict.json; python tools/qa_opening.py <clip.mp4> --name {v}` | `docs/{v}/hook_verdict.json`; `docs/{v}/hook_verdict.json` | priority one (owner 2026-12-21): only VERY ENGAGING passes, GOOD is redone; nothing else is built first; never delivered below the bar |
 | D1 | People through the ONE switch | channel-vision FIRST, body-language, face-acting, animation-physics | `src/engine/Lampstand.tsx: LampstandStyle + LampRig + lampLook` | `src/{v}/**/*.tsx` | code_check warns when a new video folder skips the switch |
 | D2 | Cast, places, objects, land and light from the kits *(if needed)* | object-truth, scene-detail, living-world, painted-light | `castPerson / heroSet / KitProp / LandscapeShot / lightPlan / planCrowd` | `src/{v}/**/*.ts*` | start from the shelf, never from an empty file |
 | D2L | ONE light plan per shot, every figure inside <Lit> | painted-light, pro-look | `lightPlan / lightPlan3 / lampPlans3 -> <Lit plan at> (src/engine/light); npx tsx tools/qa_light.ts` | `src/{v}/**/*.tsx` | approved by the owner 2026-12-20; never also pass light / rim / formLight by hand |

@@ -2,7 +2,7 @@
   "question": "HOW DID ONE STONE BEAT GOLIATH?",
   "device": "frozen-peak",
   "family": "cold-open",
-  "frame0_subject": "Goliath's helmeted face, close and bright against blue sky, his mouth open in alarm, eyes wide; one sling stone in the air beside his face, whole and sharp; the question in white and yellow above them",
+  "frame0_subject": "Goliath's helmeted face, close and bright against blue sky, sneering; a big sling stone (a third of the frame width) already flying up at his head from the lens on the viewer's right; the question in white and yellow above them",
   "line1_subject": "Goliath (his 125 lb of bronze armor) and the one stone",
   "subject_match": true,
   "familiar_shown": true,
@@ -15,11 +15,12 @@
   "promise": "One small stone beat a giant in 125 lb of bronze. How? The weight is proved from 1 Samuel 17:5 by 3 s, the stone is shown stopped at his face and taken back by 6.3 s, the bare spot comes at about 78 %, and David says what really won as the last line.",
   "paid": "The battle is the Lord's.",
   "sound_frame0": "Marcus's first word. Nothing else under the hook sentence (0 to 4.24 s).",
-  "event_by_1_3s": "a sling stone is ALREADY flying at his face on frame 0; it slows and stops dead in the air a hand from his forehead by 0.45 s, still turning; he flinches back from it; a counter beside him runs 0 to 125 LB as the narrator says the number",
-  "alive_second1": "the stone's flight and stop, his flinch, a slow push-in, the 125 LB counter",
+  "event_by_1_3s": "a sling stone, big and near the lens on frame 0, flies into the picture at his head (about 40 % of the frame in 0.4 s) and stops dead a hand from his brow; his face goes from scorn to alarm and his head pulls back; the stone keeps creeping at him; a count on his coat runs 25 to 125 LB as the narrator says the number",
+  "alive_second1": "the stone's flight and stop (a ring of still air), the face change and the pull of his head, a short push landing with the stop, light down the helmet at 0.7 s, the count from 1.0 s, the stone still creeping",
   "text_by_0_5s": "HOW DID ONE STONE BEAT GOLIATH? as one headline from frame 0; word captions after the cut at 2.32 s",
   "cut1_at": 2.32,
   "beats_2_7s": 4,
   "lit_subject": "hard low sun key on the bronze and his face, blue sky behind",
-  "_note": "Re-cut of the published v3 (2026-12-21). Same voice; only 0 to 6.65 s is new. H1 0 to 2.32 s: the stone stopped beside his face + the question. H2 2.32 to 4.19 s: the whole giant, 5,000 SHEKELS / about 125 LB / 1 SAMUEL 17:5 on his scale coat (the first proof, by 3 s). H3 4.19 to 5.40 s: the stone, close (ONE STONE). H4 5.40 to 6.65 s: the whole giant with the stone's path; on 'missed' the stone runs back along its path. Then the published video from the helmet on. Old plan: hook_plan_v3.json."
+  "_note": "Re-cut of the published v3 (2026-12-21). Same voice; only 0 to 6.65 s is new. H1 0 to 2.32 s: the stone stopped beside his face + the question. H2 2.32 to 4.19 s: the whole giant, 5,000 SHEKELS / about 125 LB / 1 SAMUEL 17:5 on his scale coat (the first proof, by 3 s). H3 4.19 to 5.40 s: the stone, close (ONE STONE). H4 5.40 to 6.65 s: the whole giant with the stone's path; on 'missed' the stone runs back along its path. Then the published video from the helmet on. Old plan: hook_plan_v3.json.",
+  "_note3": "Third pass 2026-12-21 (owner: aim for or exceed the goal of each intro being engaging). The stone is now on the side away from his spear, big and moving on frame 0; the side-on shot H4 is filmed from the far side of the valley so the stone still comes from the right. Gate: tools/qa_opening.py + docs/goliath/hook_verdict.json."
 }

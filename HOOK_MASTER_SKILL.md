@@ -132,3 +132,18 @@ a first frame can meet every line above and still be a poster. Three things are 
    FRAME-0 CHECKLIST. All of it: `.claude/skills/swipe-stopper/references/FIRST_2_DEVICES.md`.
 Reverence still wins: a holy figure is never frozen mid-fall, snapped, shaken or made the thing transformed; the page marks
 which devices may be used with a holy figure on frame 0.
+
+**2026-12-21, PRIORITY ONE: THE OPENING GATE** (owner: "aim for or exceed the goal of each intro being engaging ... you
+haven't made it priority"). The three checks above were all passed by an opening I would not call very engaging (a small
+grey stone already hanging beside his head, then two seconds of a slow push). So the audit now ends with a verdict that is
+judged BY EYE on the built opening, and nothing else is built or delivered until it passes:
+```
+OPENING VERDICT: VERY ENGAGING / GOOD (= redo) / NOT YET (= redo)
+  What happens in second one: <one sentence with a verb; never "stands", "hangs", "zoom", "label">
+  The thing that moves: <what> · <n> % of the frame width on frame 0 · travels <n> % by 1 s · face change: <who, when>
+  Unfinished at 1 s: <what the viewer waits for> · still moving 1 to 2 s: <what>
+  Weakest thing left: <there always is one>
+  python tools/qa_opening.py <video> --name <video>  ->  OPENING GATE: PASS
+```
+Seconds 0 to 2.5 are built FIRST, three versions of the event are compared, and only VERY ENGAGING passes.
+All of it: `.claude/skills/swipe-stopper/references/OPENING_GATE.md`.

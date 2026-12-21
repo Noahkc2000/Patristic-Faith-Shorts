@@ -69,6 +69,11 @@ if dur >= 5: checks.append(('static/crossfade', ['python3', 'tools/qa_video.py',
 # A segment counts only if it starts at frame 0 (its name has 'hook' or it is the full video).
 if mode in ('full', 'final') or 'hook' in base:
     checks.append(('first 2 s', ['python3', 'tools/qa_first2s.py', v] + (['--words', words] if words else []) + (['--plan', plan] if plan and words else []), None))
+# THE OPENING GATE (owner 2026-12-21: "aim for or exceed the goal of each intro being engaging"): a Christian video with a hook
+# plan is not delivered until its first second is checked against the pixels AND judged VERY ENGAGING by eye
+# (docs/<video>/hook_verdict.json). Skill: swipe-stopper references/OPENING_GATE.md. Older videos with no hook plan are unchanged.
+if mode in ('full', 'final') and plan:
+    checks.append(('opening gate', ['python3', 'tools/qa_opening.py', v, '--name', name], None))
 if mode in ('full', 'final'):
     # owner 2026-12-12 (Forgive v6): a key prop's writing sat under YouTube's title/buttons and every check passed —
     # read the words on screen and flag any in the bottom 22 % / right 15 % (both channels)

@@ -1228,3 +1228,24 @@ differ from the published video, so the new upload no longer tests the opening a
 - **Still open:** Saul's helmet is the same drawing as Goliath's (both "bronze"), which links the two men in the eye; a
   different shape for Israel's helmet needs a rig option. And the script itself should name the sides in the next video:
   for a famous story, one plain clause ("Israel's king, Saul") costs a second and saves the viewer.
+
+### Goliath hook 3: the opening is priority one (owner 2026-12-21: "aim for or exceed the goal of each intro being engaging ... you haven't made it priority")
+- **What went wrong.** Hook 2 passed every check (score 100, gap gate, device named). Asked "is it very engaging?" my
+  honest answer was no: the stone was 11 % of the frame width, grey, already beside his head on frame 0, with his spear
+  shaft between it and his face; it moved 90 px in six frames and then only a slow push ran for two seconds. I had treated
+  the checks as the goal. The owner's goal is the opening itself.
+- **What is different now.** `tools/qa_opening.py` + `swipe-stopper/references/OPENING_GATE.md`: the opening is built
+  first, three versions of the event are compared, the event is checked against the pixels, and a by-eye verdict is
+  written down. Only VERY ENGAGING passes. qa_all runs it; checklist step D0; the router names it in every stage.
+- **The rebuild (H1 in `src/goliath/v3/GoliathHookV4.tsx`).** The stone is 31 % of the width on frame 0, near the lens, and
+  flies up into the picture at his head (40 % of the frame in 0.4 s, shrinking); it stops dead a hand from his brow (a ring
+  of still air, a 5 % push landing with it); his face goes from scorn to alarm and his head pulls back; the stone keeps
+  creeping at him; light runs down the helmet at 0.7 s; the count 25 to 125 LB runs on his coat from 1.0 s.
+- **Side matters.** A right-handed man facing the lens has his spear on the viewer's left, always (the rig is a flat
+  figure that faces the camera). So the thing that comes at his face comes from the viewer's RIGHT, where the air is
+  clear. The side-on shot was moved to the far side of the valley so the stone still comes from the right there.
+- **Clear air is made, not found.** Far soldiers and a red flag stood behind the stone. `clearOfStone` leaves out anyone
+  whose body would be behind it at the shot's first, stop and last moments; `standards={false}` takes the flags out.
+- **A check that looks for motion by itself is fooled** by 2D people over a 3D set (they drift apart under any push): my
+  first version passed the frozen stone at "10.8 % of the picture moves". The tool now checks a claim (two boxes) instead.
+- **Start on the cause, not the reaction.** Hook 2 opened on the alarmed face. With scorn on frame 0 the change IS the event.

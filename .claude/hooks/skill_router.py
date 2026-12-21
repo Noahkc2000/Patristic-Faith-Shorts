@@ -104,6 +104,10 @@ C['qa'] += ' · ULTRA: `python tools/qa_all.py <mp4> --comp <Comp>` adds the rig
 C['numbers'] = 'the ANALYTICS LOOP: `python tools/yt_stats.py manual <video> --stayed .. --avg-viewed .. --curve "t:%,.."` -> `python tools/retention_sheet.py <video>` (+ `--strip`, write `shots` by eye) -> docs/WHAT_HOLDS_OUR_VIEWERS.md · `python tools/diagnose_retention.py` (hook problem or promise problem?) · put the real number beside the prediction in docs/opener_log.md · ONE change for the next video; a belief becomes a rule after three videos agree; never delete and re-upload a Short'
 # 2026-12-21 (owner: early retention is the top priority; Goliath scored 100 and held about 60 %): the gap, the event, the device.
 C['idea'] += ' · FIRST 2 SECONDS (swipe-stopper references/FIRST_2_DEVICES.md): THE GAP (a question on screen from frame 0, or a gap word heard by 2 s: hook_scorecard gate G1, else capped at 80; a label is not a hook) · THE EVENT (by 1 s something is HAPPENING and unfinished; subject and what acts on it whole in frame) · THE DEVICE, rotated (`python tools/pick_opener.py --type <type> --devices --family <family> [--holy]`) · the ten-question frame-0 checklist'
+# owner 2026-12-21: "aim for or exceed the goal of each intro being engaging ... you haven't made it priority". Priority one in every stage.
+_OG = ' · ★ PRIORITY ONE, THE OPENING GATE (swipe-stopper references/OPENING_GATE.md): build seconds 0 to 2.5 FIRST, three versions of the first-second EVENT, `python tools/qa_opening.py <mp4> --name <video>` must PASS (by-eye verdict docs/<video>/hook_verdict.json: only VERY ENGAGING passes, GOOD is redone); never deliver below it; lead the delivery message with the opening verdict'
+for _k in ('idea', 'build', 'qa'):
+    C[_k] += _OG
 C['numbers'] += ' · no curve? `python tools/diagnose_retention.py --stayed <%> --dur <s> --avg-viewed <%>` gives the verdict from the two numbers (low stayed + high average viewed = HOOK: change only the first 2 seconds, see FIRST_2_DEVICES.md)'
 S = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · skill stickman-videos (+ LESSONS.md, references/PRE_RENDER_CHECKLIST.md)',
