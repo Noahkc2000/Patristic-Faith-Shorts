@@ -115,7 +115,7 @@ const clearOfStone = (chars: Char3[], views: {cam: Cam3; h: Head; t: number}[]):
   return f.x + half > h.cx + 0.1 * h.F && f.x - half < p.x + 0.11 * h.F && top < p.y + 0.1 * h.F && f.y > p.y - 0.1 * h.F;
 }));
 /** a short line of light running down ONE piece of bronze (helmet or coat; never across his face) */
-const Sheen: React.FC<{id: string; x: number; y: number; s: number; k: number; top: number; bot: number; half?: number}> = ({id, x, y, s, k, top, bot, half = 175}) => {
+const Sheen: React.FC<{id: string; x: number; y: number; s: number; k: number; top: number; bot: number; half?: number; w?: number}> = ({id, x, y, s, k, top, bot, half = 175, w = 1}) => {
   if (k <= 0 || k >= 1) return null;
   const sy = y + lerp(top, bot, k) * s, cx = x + 14 * s;
   return (
@@ -123,8 +123,8 @@ const Sheen: React.FC<{id: string; x: number; y: number; s: number; k: number; t
       <defs><linearGradient id={id} x1="0" x2="1" y1="0" y2="0">
         <stop offset="0" stopColor="#FFF0A0" stopOpacity={0} /><stop offset="0.3" stopColor="#FFF0A0" stopOpacity={1} />
         <stop offset="0.7" stopColor="#FFF0A0" stopOpacity={1} /><stop offset="1" stopColor="#FFF0A0" stopOpacity={0} /></linearGradient></defs>
-      <rect x={cx - half * s} y={sy - 12} width={2 * half * s} height={24} fill={`url(#${id})`} opacity={0.4} style={{filter: 'blur(6px)'}} />
-      <rect x={cx - half * s} y={sy - 2.5} width={2 * half * s} height={5} fill={`url(#${id})`} />
+      <rect x={cx - half * s} y={sy - 12 * w} width={2 * half * s} height={24 * w} fill={`url(#${id})`} opacity={0.4} style={{filter: `blur(${6 * w}px)`}} />
+      <rect x={cx - half * s} y={sy - 2.5 * w} width={2 * half * s} height={5 * w} fill={`url(#${id})`} />
     </g>
   );
 };
@@ -150,11 +150,11 @@ export const H1: React.FC<ShotProps> = ({t}) => {
   const sx = p.x - 122 * a, sy = p.y + 440 * a, ss = p.s * (1 + 1.05 * a);   // on frame 0 its right edge is left of x 918 (YouTube's buttons)     // big and whole inside the frame on frame 0
   const flinch = smooth((t - (FREEZE - 0.1)) / 0.2);                          // he pulls his head back from it
   const ring = clamp((t - FREEZE) / 0.3);                                      // the air it stopped in
-  const helm = clamp((t - 0.7) / 0.5), coat = clamp((t - 1.5) / 0.75);   // the light on the helmet fills the quiet quarter second before the count
+  const helm = clamp((t - 0.7) / 0.5), coat = clamp((t - 0.98) / 0.85);   // the light on the helmet fills the quiet quarter second before the count
   const cnt = clamp((t - 1.0) / 0.9);
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h1" particles={null} focus={{back: 2.2, chars: (_d, id) => (id === 'goliath' ? 0 : 3)}}
-      chars={[alarmed(cam, t, {lean: flinch, extra: (x, y, s) => <g><Sheen id="v4h1a" x={x} y={y} s={s} k={helm} top={-800} bot={-655} /><Sheen id="v4h1b" x={x} y={y} s={s} k={coat} top={-440} bot={-250} half={210} /></g>}),
+      chars={[alarmed(cam, t, {lean: flinch, extra: (x, y, s) => <g><Sheen id="v4h1a" x={x} y={y} s={s} k={helm} top={-800} bot={-655} /><Sheen id="v4h1b" x={x} y={y} s={s} k={coat} top={-440} bot={-250} half={210} w={3} /></g>}),
         ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H1_VIEWS)]} standards={false}>
       <FreezeVeil k={smooth((t - FREEZE) / 0.13)} />
       <Svg>
@@ -203,7 +203,7 @@ export const H2: React.FC<ShotProps> = ({t}) => {
 /* ============================== H3 (4.19 → 5.40): "One stone" — the stone itself, sharp; the giant's eye soft behind it ============================== */
 export const H3: React.FC<ShotProps> = ({t}) => {
   const k = sineEase((t - CUT_H3) / (CUT_H4 - CUT_H3));
-  const cam = frameFig(GOL, H_GOL, lerp(-40, -34, k), 1.9, 100, lerp(2500, 2650, k), lerp(250, 232, k), lerp(0.07, 0.09, k));   // his chin ends at 58 %: above the caption band
+  const cam = frameFig(GOL, H_GOL, lerp(-40, -34, k), 1.9, 100, lerp(2500, 2650, k), lerp(250, 232, k), lerp(0.025, 0.045, k));   // his chin ends at 58 %: above the caption band
   const sx = lerp(715, 685, k), sy = lerp(690, 672, k);   // clear hill and sky all round it
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h3" particles={null} focus={{back: 5, chars: () => 4}} chars={[alarmed(cam, t, {lean: 1})]} standards={false}>

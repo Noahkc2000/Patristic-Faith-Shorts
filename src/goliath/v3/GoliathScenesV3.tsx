@@ -941,8 +941,9 @@ export const B6x: React.FC<ShotProps> = ({t}) => {
     <Frame3D cam={cam} t={t} seed="v3b6" grade="exile" chars={[...chars, ...armyChars(cam, t, {phil: false, skip: (m) => m.X < -19 && m.X > -27 && m.Z > 15 && m.Z < 24})]}
       focus={stageFocus({mm: 50, fStop: 4, focus: distFor(2.7, 50), backDepth: 40, strength: 0.5, maxPx: 4})}>
       <Svg>
-        <Label x={540} y={1060} text="ISRAEL'S ARMY" size={84} color="#FFD93B" t={t} at={T.went - 0.6} />
-        <Stamp text="1 SAMUEL 17:11" t={t} at={T.went - 0.4} y={1150} />
+        {/* under his beard, above the caption: never on the face */}
+        <Label x={540} y={1098} text="ISRAEL'S ARMY" size={78} color="#FFD93B" t={t} at={T.went - 0.6} />
+        <Stamp text="1 SAMUEL 17:11" t={t} at={T.went - 0.4} y={1172} />
       </Svg>
     </Frame3D>
   );

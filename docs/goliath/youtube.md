@@ -12,6 +12,10 @@ stones on the ground, David's bundle hanging from a straight arm and his staff h
 him and grip the brim (the published video crosses his arms for two frames there); (4) the lead-up to the hit: David is
 now SEEN whirling the sling (0:37.3 to 0:38.3) and casting the stone (0:39.6 to 0:40.5) before it lands, with the sling's
 sound under it.
+**Fourth pass, the opening (same day): THE FILE TO UPLOAD is now `out/goliath/goliath_hook3_final.mp4`** (phone copy
+`goliath_hook3_final_phone.mp4`). The first two seconds were rebuilt: the stone is big and near the lens on the first frame,
+flies at his head and stops a hand from his brow at 0.4 s, and his sneer turns to alarm. Opening gate: PASS (verdict in
+`docs/goliath/hook_verdict.json`); hook score 100. Still a prediction until YouTube reports.
 **Third pass (same day):** David now stays in his tunic (the mail coat used to appear from nowhere); only the helmet goes
 on and comes off, and it sits too big on him, so you see why he takes it off. Three labels say who is who: ISRAEL'S ARMY
 (0:15), HE'LL FIGHT GOLIATH under DAVID (0:18), ISRAEL'S KING on Saul (0:19).
