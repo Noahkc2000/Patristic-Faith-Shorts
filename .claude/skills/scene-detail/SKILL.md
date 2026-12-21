@@ -89,6 +89,9 @@ Most appealing for this channel (Holy Land, period-accurate, readable silhouette
 ## 6. Filling empty space — only with what belongs, only if needed
 Empty is fine if it is DESIGNED (sky, a calm wall behind a face). Fill when a large area is flat, unreadable or "unfinished":
 - open ground → a few limestone outcrops (one big + two small), clumps of grass and flowers, a path or wheel ruts;
+- a camp or yard floor seen CLOSE (the ground fills the lower half of the frame) → dry grass in clumps, patchy, thinned
+  along the line people walk, a few pale stones, nothing inside a tent or under a wall; small blades and pebbles get NO
+  ink hull (they read as black specks). Model: `CampGround` in src/goliath/v3/ElahSet3D.tsx (owner 2026-12-21);
 - between a foreground and a far city → an olive grove, dry-stone field walls (rows of small stones), 2–3 cypresses;
 - a blank cliff → beds, joints, stains, a ledge with scrub (LimestoneCliff), never decals on a box;
 - a skyline → the real buildings of that place (towers, the Temple, roofs with parapets, upper rooms), not repeated boxes.

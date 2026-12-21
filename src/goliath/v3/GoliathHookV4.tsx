@@ -24,7 +24,7 @@ import {Look} from '../../characters/Person';
 import {Stone} from '../GoliathSets';
 import {GOLIATH} from '../GoliathCast';
 import {Label, Stamp} from '../../joseph/JosephScenes';
-import {DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
+import {ARMY_FIX, DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
 import * as S from './GoliathScenesV3';
 import {SHOTS_GOLIATH_V3} from './GoliathVideoV3';
 import {ShotProps, GOLIATH_TOTAL, tlG} from '../goliathTimes';
@@ -214,7 +214,16 @@ export const SHOTS_GOLIATH_V4: Shot[] = [
   {s: CUT_Q, C: H2, name: 'H2 the same giant, all the bronze — 5,000 SHEKELS ≈ 125 LB · 1 SAMUEL 17:5'},
   {s: CUT_H3, C: H3, name: 'H3 "One stone": the stone itself'},
   {s: CUT_H4, C: H4, name: 'H4 from the sling: the path; it rewinds on "missed"'},
-  ...SHOTS_GOLIATH_V3.filter((s) => s.s >= CUT_B4 - 1e-6),
+  // the published shots from B4 on, with the owner's review fixes (2026-12-21) swapped in and the lead-up to the cast cut in
+  ...SHOTS_GOLIATH_V3.filter((s) => s.s >= CUT_B4 - 1e-6).flatMap((sh): Shot[] => {
+    if (sh.C === S.B7) return [{...sh, C: S.B7x}];
+    if (sh.C === S.B8) return [{...sh, C: S.B8x}];
+    if (sh.C === S.B9) return [{...sh, C: S.B9x}];
+    if (sh.C === S.B16a) return [{...sh, C: S.B16ax}, {s: S.CUT_B16C, C: S.B16c, name: 'B16c David: the sling turning, his eyes on the giant'}];
+    if (sh.C === S.B16b) return [sh, {s: S.CUT_B16D, C: S.B16d, name: 'B16d the cast: the stone leaves on "stone"'}];
+    if (sh.C === S.B17) return [{...sh, s: S.CUT_B17X}];
+    return [sh];
+  }),
 ];
 const CAPTIONS = {
   maxWords: 3, maxChars: 12, emphasis: ['forehead.', 'Lord\'s."'], emphasisAt: [T.foreheadW, T.lords],
@@ -227,6 +236,8 @@ const Body: React.FC = () => {
   let idx = 0;
   for (let i = 0; i < SHOTS_GOLIATH_V4.length; i++) if (t >= SHOTS_GOLIATH_V4[i].s - 1e-6) idx = i;
   const Cur = SHOTS_GOLIATH_V4[idx].C;
+  ARMY_FIX.tents = true;   // the re-cut hides soldiers that a tent covers (the published comp leaves the switch off)
+  React.useEffect(() => () => { ARMY_FIX.tents = false; }, []);   // and off again when this comp leaves (Studio keeps one page for every comp)
   return <Cur t={t} T={T} />;
 };
 export const goliathV4Duration = Math.round(GOLIATH_TOTAL * FPS);

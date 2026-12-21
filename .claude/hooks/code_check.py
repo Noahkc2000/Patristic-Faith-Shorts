@@ -61,6 +61,18 @@ def check(text, path):
                 issues.append(('WARN', 'Christ with pose "blessing" (mirrored) — use pose="iconBlessing" + the Gospel in the other hand'))
         if re.search(r'<QuillHeld\b', text):
             issues.append(('WARN', 'QuillHeld — 1st-century writers use a reed pen: <ReedPenHeld/> (object-truth)'))
+        # Goliath re-cut 2 (owner 2026-12-21: "davids arm ... facing the right way, no glitching, and grabbing things properly")
+        bad_pose = re.search(r'pose="(staff|spear)"', text)
+        if bad_pose:
+            issues.append(('WARN', f'pose="{bad_pose.group(1)}" folds the elbow in across the chest (rig audit, 133 figure-shots of Goliath v3.3) — '
+                           'give explicit hands with the elbow at the side instead: hands r ~[152, -316] + elbowsAtSides, the shaft in hold '
+                           '(tool-handling TOOL_CARDS "STAFF")'))
+        # people of a planned army / crowd are drawn OVER the 3D set: without an occluder test they stand on roofs and inside tents
+        if re.search(r'\b(armyChars|crowdChars3|castCrowd)\s*\(', text) and re.search(r'<(?:Tent|InkBox|Kit3|HeroSetShot|ElahSet3D|Frame3D)\b', text) \
+                and not re.search(r'keepVisible\(|hiddenBy\(|insideAny\(|tentCams|ARMY_FIX', text):
+            issues.append(('WARN', 'background people over a 3D set with no occluder test — 2D people are painted OVER the set, so a man behind '
+                           'or inside a tent, hut, wall or cart shows on top of it. Declare the solid pieces and filter the crowd with '
+                           'keepVisible() from src/engine/world/Occluders.ts (staging-logic §4c), then look at a still'))
         # ONE SWITCH (Ultra T04, 2026-12-18): a NEW Christian video folder must draw its people through src/engine/Lampstand.tsx
         # (LampstandStyle + LampRig + lampLook), so no approved rig upgrade is forgotten. Old folders are left alone.
         mm = re.search(r'/src/([^/]+)/', path.replace('\\', '/'))

@@ -346,8 +346,9 @@ export const TREES: {X: number; Z: number; s: number; seed: number}[] = [
 ];
 
 /* ---------------- the whole set ---------------- */
-export type ElahOpts = {t: number; /** hide pieces a close shot never sees (speed) */ near?: boolean; trees?: boolean; camps?: boolean};
-export const ElahSet3D: React.FC<ElahOpts> = ({t, trees = true, camps = true}) => (
+export type ElahOpts = {t: number; /** hide pieces a close shot never sees (speed) */ near?: boolean; trees?: boolean; camps?: boolean;
+  /** the camp standards (default on; a close shot turns them off when a pole would stand behind a head) */ standards?: boolean};
+export const ElahSet3D: React.FC<ElahOpts> = ({t, trees = true, camps = true, standards = true}) => (
   <group>
     <Terrain />
     <Brook t={t} />
@@ -357,8 +358,8 @@ export const ElahSet3D: React.FC<ElahOpts> = ({t, trees = true, camps = true}) =
     {trees && TREES.map((tr) => <CanopyTree key={tr.seed} pos={to3(tr.X, tr.Z, elahH(tr.X, tr.Z) - 0.05)} s={tr.s} seed={tr.seed} kind="terebinth" t={t} />)}
     {camps && TENTS_ISRAEL.map((tn) => <TentMesh key={`i${tn.seed}`} tent={tn} />)}
     {camps && TENTS_PHILISTIA.map((tn) => <TentMesh key={`p${tn.seed}`} tent={tn} />)}
-    {camps && [0, 1, 2].map((i) => <Standard key={`ps${i}`} X={24.5 + i * 3} Z={14 + i * 17} color="#9A2E22" t={t} seed={i} />)}
-    {camps && [0, 1].map((i) => <Standard key={`is${i}`} X={-25 - i * 4} Z={16 + i * 20} color="#2E4A6A" t={t} seed={i + 7} h={4.6} />)}
+    {camps && standards && [0, 1, 2].map((i) => <Standard key={`ps${i}`} X={24.5 + i * 3} Z={14 + i * 17} color="#9A2E22" t={t} seed={i} />)}
+    {camps && standards && [0, 1].map((i) => <Standard key={`is${i}`} X={-25 - i * 4} Z={16 + i * 20} color="#2E4A6A" t={t} seed={i + 7} h={4.6} />)}
     {/* the rounded hills down the valley, paling into the haze (aerial perspective) */}
     <FarRange z={-230} x0={-260} x1={260} amp={14} base={2} seed={4} color="#9C9472" haze="#E4EEF2" hazeK={0.45} />
     <FarRange z={-300} x0={-320} x1={320} amp={18} base={4} seed={9} color="#B2AE98" haze="#E4EEF2" hazeK={0.62} />
@@ -372,3 +373,100 @@ export const GroundAO: React.FC<{X: number; Z: number; size: [number, number]; o
 
 /** the painted preset for the valley: a hard late-morning sun from the upper LEFT (Israel's side), deep blue sky, long haze */
 export const ELAH_P: PaintedPreset = {...PAINTED_PRESETS.noon, keyDir: [-0.55, 0.72, 0.42] as V3, keyI: 3.2, fogNear: 28, fogFar: 230, fogAmt: 0.82, clouds: 0.22};
+
+/* ---------------- tents as volumes: who is hidden by one, who stands inside one (re-cut 2026-12-21) ---------------- */
+const TENT_VOL = [...TENTS_ISRAEL, ...TENTS_PHILISTIA].map((tn) => ({...tn, y: elahH(tn.X, tn.Z) - 0.05, c: Math.cos(tn.rot), s: Math.sin(tn.rot), R: Math.hypot(tn.w, tn.d) / 2 + 0.4}));
+/** the height of a tent's canvas above three-point (x, z) (−1 = not under this tent); `m` grows the footprint */
+const tentTop = (tn: typeof TENT_VOL[number], x: number, z: number, m: number) => {
+  const dx = x - tn.X, dz = z + tn.Z;
+  const lx = dx * tn.c - dz * tn.s, lz = dx * tn.s + dz * tn.c;
+  const hw = tn.w / 2 + m, hd = tn.d / 2 + m;
+  if (Math.abs(lx) >= hw || Math.abs(lz) >= hd) return -1;
+  return tn.y + tn.h * (1 - Math.abs(lx) / hw) + m;
+};
+/** a point of the ground inside a tent's footprint (grown by `m` metres)? */
+export const inTent = (X: number, Z: number, m = 0.3) => TENT_VOL.some((tn) => tentTop(tn, X, -Z, m) >= 0);
+/** is the three-point `p` hidden from the lens at `from` by a tent's canvas? */
+export const tentBlocks = (from: V3, p: V3) => {
+  const ax = p[0] - from[0], ay = p[1] - from[1], az = p[2] - from[2], L2 = ax * ax + az * az;
+  if (L2 < 0.01) return false;
+  const L = Math.sqrt(L2);
+  for (const tn of TENT_VOL) {
+    const u0 = ((tn.X - from[0]) * ax + (-tn.Z - from[2]) * az) / L2;
+    if (u0 < -0.05 || u0 > 1.05) continue;
+    const cx = from[0] + ax * u0 - tn.X, cz = from[2] + az * u0 + tn.Z;
+    if (cx * cx + cz * cz > tn.R * tn.R) continue;
+    const du = tn.R / L;
+    for (let i = 0; i <= 10; i++) {
+      const u = u0 - du + (2 * du * i) / 10;
+      if (u <= 0.01 || u >= 0.985) continue;
+      const top = tentTop(tn, from[0] + ax * u, from[2] + az * u, 0.05);
+      if (top >= 0 && from[1] + ay * u < top) return true;
+    }
+  }
+  return false;
+};
+
+/* ---------------- the camp floor up close: dry grass tufts + small stones on the trodden earth (re-cut 2026-12-21) ----------------
+   The camp shelf was one flat tone in a close shot (owner: "make sure grass texture and all else is good there"). Grass grows in
+   CLUMPS with bare earth between, thinner where men walk (`path`), never inside a tent. Tiny things get no ink hull. */
+export const CampGround: React.FC<{x0: number; x1: number; z0: number; z1: number; seed?: number; per?: number; path?: {Z: number; half: number}}> =
+  ({x0, x1, z0, z1, seed = 3, per = 3.2, path}) => {
+  const {blades, stones} = useMemo(() => {
+    const blades: {X: number; Z: number; h: number; lean: number; dir: number; tone: number}[] = [];
+    const stones: {X: number; Z: number; s: number; r: number; tone: number}[] = [];
+    const n = Math.round((x1 - x0) * (z1 - z0) * per);
+    for (let i = 0; i < n; i++) {
+      const X = x0 + h01(i, seed * 7 + 1) * (x1 - x0), Z = z0 + h01(i, seed * 7 + 2) * (z1 - z0);
+      if (inTent(X, Z, 0.15)) continue;
+      // patchy: more grass where the big noise says so, almost none on the walked line
+      const patch = fbm2(X * 0.45, Z * 0.45, 31 + seed);
+      if (h01(i, seed * 7 + 3) > 0.25 + 1.3 * Math.max(0, patch - 0.38)) continue;
+      if (path && Math.abs(Z - path.Z) < path.half && h01(i, seed * 7 + 4) > 0.18) continue;
+      const big = h01(i, seed * 7 + 5) > 0.88 ? 1.7 : 1;
+      const m = 5 + Math.floor(h01(i, seed * 7 + 6) * 4);
+      for (let j = 0; j < m; j++) {
+        const a = h01(i * 13 + j, seed + 9) * 6.28, r = 0.012 + h01(i * 13 + j, seed + 10) * 0.07 * big;
+        blades.push({X: X + Math.cos(a) * r, Z: Z + Math.sin(a) * r, h: (0.09 + 0.16 * h01(i * 13 + j, seed + 11)) * big, lean: 0.1 + 0.4 * h01(i * 13 + j, seed + 12), dir: a, tone: h01(i * 13 + j, seed + 13)});
+      }
+    }
+    const ns = Math.round((x1 - x0) * (z1 - z0) * 0.9);
+    for (let i = 0; i < ns; i++) {
+      const X = x0 + h01(i, seed * 5 + 21) * (x1 - x0), Z = z0 + h01(i, seed * 5 + 22) * (z1 - z0);
+      if (inTent(X, Z, 0.1)) continue;
+      stones.push({X, Z, s: 0.018 + 0.05 * h01(i, seed * 5 + 23) ** 2, r: h01(i, seed * 5 + 24) * 6.28, tone: h01(i, seed * 5 + 25)});
+    }
+    return {blades, stones};
+  }, [x0, x1, z0, z1, seed, per, path?.Z, path?.half]);
+  const bladeGeo = useMemo(() => { const g = new THREE.ConeGeometry(0.011, 1, 4, 1); g.translate(0, 0.5, 0); return g; }, []);
+  const stoneGeo = useMemo(() => new THREE.IcosahedronGeometry(1, 1), []);
+  const bRef = React.useRef<THREE.InstancedMesh>(null), sRef = React.useRef<THREE.InstancedMesh>(null);
+  React.useLayoutEffect(() => {
+    const o = new THREE.Object3D(), c = new THREE.Color();
+    const b = bRef.current;
+    if (b) {
+      blades.forEach((p, i) => {
+        o.position.set(...to3(p.X, p.Z, elahH(p.X, p.Z) - 0.01));
+        o.rotation.set(0, 0, 0); o.rotateY(p.dir); o.rotateZ(p.lean);
+        o.scale.set(1, p.h, 1); o.updateMatrix(); b.setMatrixAt(i, o.matrix);
+        c.set(p.tone > 0.66 ? '#B9A968' : p.tone > 0.33 ? '#8E8A4E' : '#747C46'); b.setColorAt(i, c);
+      });
+      b.instanceMatrix.needsUpdate = true; if (b.instanceColor) b.instanceColor.needsUpdate = true;
+    }
+    const st = sRef.current;
+    if (st) {
+      stones.forEach((p, i) => {
+        o.position.set(...to3(p.X, p.Z, elahH(p.X, p.Z) + p.s * 0.2));
+        o.rotation.set(0, p.r, 0); o.scale.set(p.s * 1.25, p.s * 0.6, p.s); o.updateMatrix(); st.setMatrixAt(i, o.matrix);
+        c.set(p.tone > 0.6 ? '#D6CDB4' : p.tone > 0.3 ? '#BDB296' : '#A89C82'); st.setColorAt(i, c);
+      });
+      st.instanceMatrix.needsUpdate = true; if (st.instanceColor) st.instanceColor.needsUpdate = true;
+    }
+  });
+  return (
+    <group>
+      {blades.length > 0 && <instancedMesh ref={bRef} args={[bladeGeo, undefined, blades.length]}><meshToonMaterial color="#FFFFFF" /></instancedMesh>}
+      {stones.length > 0 && <instancedMesh ref={sRef} args={[stoneGeo, undefined, stones.length]} receiveShadow><meshToonMaterial color="#FFFFFF" /></instancedMesh>}
+    </group>
+  );
+};

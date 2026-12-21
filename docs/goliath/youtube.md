@@ -3,10 +3,19 @@
 ## ★ HOOK 2 (re-cut, 2026-12-21): a NEW upload with a new opening. Never delete the first one.
 
 **Why:** the first upload held about 60 % ("stayed to watch") with about 105 % average viewed: people who stay love it, and
-4 in 10 leave in the first seconds. Only the opening (0 to 6.65 s) is new; the voice and everything after are the same.
+4 in 10 leave in the first seconds. The opening (0 to 6.65 s) is new; the voice is the same recording, not moved.
 
-**Video:** out/goliath/goliath_hook2_final.mp4 (upload this one; 1080×1920, 50.1 s, −14.0 LUFS, TP −1.4 dBTP) ·
-phone copy out/goliath/goliath_hook2_final_phone.mp4 (21 MB).
+**Second pass (owner review, same day):** four fixes after the opening, all in the picture, none in the voice:
+(1) the camp at 0:16 to 0:19: no soldiers on or inside the tents, two men of the camp watching from open ground, grass and
+stones on the ground, David's bundle hanging from a straight arm and his staff held with the elbow at his side;
+(2) 0:19 to 0:21: Saul's hands are seen on the helmet until the cut; (3) 0:21 to 0:22: David's hands come up in front of
+him and grip the brim (the published video crosses his arms for two frames there); (4) the lead-up to the hit: David is
+now SEEN whirling the sling (0:37.3 to 0:38.3) and casting the stone (0:39.6 to 0:40.5) before it lands, with the sling's
+sound under it.
+
+**Video:** out/goliath/goliath_hook2_v2_final.mp4 (upload this one; 1080×1920, 50.1 s, −14.0 LUFS, TP −1.4 dBTP) ·
+phone copy out/goliath/goliath_hook2_v2_final_phone.mp4 (19 MB). The first pass (opening only) is kept as
+out/goliath/goliath_hook2_final.mp4.
 
 **Title:** How Did One Stone Beat Goliath?
 (the same question that is on screen in the first frame; alternates: "Goliath's Armor Missed One Spot" is the FIRST upload's
@@ -25,6 +34,9 @@ no paid promotion.
 **How to judge it:** wait for 1,000 or more "Shown in feed", then send "stayed to watch" and "average percentage viewed"
 (and the retention graph if Studio shows one). Prediction logged before the build: 65 to 73 % stayed (docs/opener_log.md).
 Leave the first upload up; do not post the two on the same day (a week or more apart is better).
+**Honest note on the test:** this upload now differs from the first one in the opening AND in four later places. If it
+holds more viewers at the start, that is the opening (the later fixes come after 16 s). If average viewed changes, the
+lead-up to the hit is the likely reason. It is no longer a clean one-change test.
 
 ---
 

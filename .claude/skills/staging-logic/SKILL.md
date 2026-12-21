@@ -54,6 +54,27 @@ in under a second. This skill is the checklist that catches them first. It works
   in front — at eye level a back-row head hides behind the big rig heads in front.
 - **Nothing round behind a head** (a rosette, shield, lamp, window arch centred on it): it reads as a halo.
 
+## 4c. Nobody ON a roof, nobody INSIDE a tent (owner, Goliath re-cut 2, 2026-12-21: "people are in the middle of the tents as well as on top of the tents in the background")
+**Why it happens:** on this channel the 2D people are always painted OVER the 3D set. The set can never hide a person. So a
+man who stands BEHIND a tent, hut, wall, cart or rock is painted on its roof, and a man whose spot is INSIDE its footprint
+looks as if he grew out of it. An army or crowd that is scattered by a rule (rows, islands, random spots) WILL land there.
+- **Every solid piece near background people is declared, and the crowd is filtered:** `keepVisible(people, cams, occluders)`
+  from `src/engine/world/Occluders.ts` (boxes, ridge tents, cones; self-test `npx tsx tools/qa_occluders.ts`). It leaves out
+  anyone inside a footprint, wholly behind a solid, or HALF behind one (a head over a roof edge reads as a man on the roof).
+- **Ask from fixed cameras, never from "this frame's camera":** pass the shot's first, middle and last camera. A test that
+  changes with the frame makes a man pop out as the camera moves.
+- **A filtered camp can end up EMPTY.** Then place two or three people BY HAND in open ground you have checked (clear of
+  tents, rocks and the main person's head for the whole move), doing something that belongs there (watching the newcomer,
+  talking, carrying). Search for the spots with numbers (project the feet and the head through each camera), then look.
+- **Nothing tall behind the main person's head:** a flag pole, spear rack, tent pole or tree trunk that meets the head or
+  runs beside a held staff reads as a second staff or a horn. Switch it off for that shot (an opt-in on the set, e.g.
+  `standards={false}`) or move the camera. (Same rule as §4b, for set dressing.)
+- **A camp floor in a close shot is not a flat colour:** clumps of dry grass thinned on the walked line, a few stones, none
+  inside a tent (`CampGround` in src/goliath/v3/ElahSet3D.tsx is the model). No ink hulls on blades and pebbles.
+- **Look at it.** The code check warns when a crowd is drawn over a 3D set with no occluder test, but only a still shows a
+  man on a roof: on every draft, read each wide and each camp/street/court shot for heads above roof lines and bodies cut
+  by a wall.
+
 ## 5. Fill the frame with what belongs
 - No large empty areas behind the action. Build the PLACE: e.g. the Temple court = the sanctuary façade, the inner wall
   and gate, porticoes with columns, paving in perspective, altar smoke, pilgrims, a scribe, doves. A house = mats, jars,

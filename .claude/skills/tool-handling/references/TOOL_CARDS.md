@@ -74,6 +74,20 @@ Each card: what it is · how it is held · the motion · rig recipe · the tells
 ## STAFF / SHEPHERD'S CROOK
 - Gripped at chest height with the forearm level and the shaft through the fist; the foot of the staff planted ahead in
   the walk on the same side as the stepping foot. The elbow points down (r [172, −308] for an upright staff).
+- **NEVER `pose="staff"` or `pose="spear"`** (owner, Goliath re-cut 2, 2026-12-21: David's arm folded across his chest to the
+  staff). Both named poses fold the elbow inward. Give explicit hands instead and keep the elbow at the side:
+  `hands` r ≈ [152, −316] (walking: through `walkHands` so the hand still rides the step) + `elbowsAtSides`, the shaft in
+  `hold={{r: <Staff up={330} down={316} />}}` so its tip ENDS at the ground. The code check warns on both pose names.
+- The staff's tip touches the ground beside the foot; the top stays clear of the face and of anything tall behind the head.
+
+## BUNDLE / BAG / SACK CARRIED IN ONE HAND — built: Goliath re-cut `B7x` (`ClothBundle`)
+- A cloth bundle (bread and cheese for the brothers, 1 Sam 17:17–18) is carried BY ITS KNOT from a STRAIGHT arm: the fist
+  closed on the knot beside the thigh, the bundle hanging below the fist, clear of the ground. The arm is nearly straight
+  (the weight pulls it down), the shoulder on that side a little lower.
+- **Tells it is wrong:** the bundle pressed against the hip with the elbow bent in a zigzag; the bundle beside an open
+  hand; a bundle that does not swing a little late behind the step.
+- OUR RIG: hand ≈ [−102, −214] (rest), `elbowsAtSides`, the bundle in `hold={{l: …}}` scaled to the HAND (about 0.7 for
+  `ClothBundle`), a small swing from the walk (`walkHands` amplitude ≈ 0.3 on the carrying side, less than a free arm).
 
 ## WATER JAR
 - Large jar: carried on the shoulder (one hand up holding the handle/neck, elbow up — a BIG pose) or on the head with one
@@ -96,6 +110,15 @@ Each card: what it is · how it is held · the motion · rig recipe · the tells
   follows through. Throw time ≈ 6–8 f.
 - **Tells it is wrong:** cords from two hands; a stick; a rubber-band slingshot; the stone flying off radially; a stiff
   sling hanging sideways.
+- **THE CAST IS SHOWN BEFORE THE HIT** (owner, Goliath re-cut 2, 2026-12-21: "it just feels it goes straight to that").
+  Built: `DavidCast`, `B16c`, `B16d` in src/goliath/v3/GoliathScenesV3.tsx. The whirl's phase is corrected so the pouch is
+  at the TOP of its circle exactly on the release frame; the loop opens wider as the shoulders turn; after the release the
+  hand follows through down and forward and the EMPTY sling swings on; the stone leaves along the tangent with a short
+  streak and stays inside the frame for three frames or more (about 90 px a frame at 1080 wide; a true-speed stone is gone
+  in one). While the sling passes behind the thrower it is drawn UNDER the rig so it never crosses his face. Frame the
+  thrower small enough that the hand, the whole loop and the first metres of flight are inside the picture.
+  Sound: the whirl from the cut to the thrower, 5 dB lower while the picture is on the target, ending on the release with
+  one short swish; the hit keeps its own crack.
 
 ## HELMET (putting on / taking off) — built: Goliath S7, S7b (`Look.headLift` on `helm: 'bronze'`, `HelmetProp`)
 - A helmet is put on and taken off with BOTH hands on the brim at the sides of the head, elbows out and up, the head
@@ -105,3 +128,17 @@ Each card: what it is · how it is held · the motion · rig recipe · the tells
   head, lets go and steps back; the wearer's head dips 1–2° as the weight lands.
 - OUR RIG: hands top out at about y −590 (07 §0) — the brim, not the crown. Swap the rig helmet for `HelmetProp` (same
   shape) at the moment it leaves the head, the prop's brim exactly where the rig's was, and carry the prop in the hands.
+- **THE HANDS MUST BE SEEN ON THE BRONZE, FOR THE WHOLE ACTION** (owner, Goliath re-cut 2, 2026-12-21: "make sure the taking
+  off and or putting on their armor with their hands by david and saul looks realistic"; in v3 Saul's hands were tiny fists
+  that slid behind David and showed as two purple stumps, and David's hands hid behind the helmet). Built: `B8x`, `B9x`.
+  - **Layer order when someone ELSE puts it on:** giver `layer="body"` → wearer (whole) → giver `layer="arms"`
+    (`feetHidden shadow={false}`) → the giver's FINGERS drawn last, lying on the bowl. The giver's hand targets are computed
+    FROM the helmet's place in the picture (convert picture points into the giver's rig units), one hand on each side of the
+    bowl a little above the brim, with explicit `elbows` (≈ 50 out and 112 below each hand) so the arms never fold.
+  - **He does not vanish after it lands:** one small push down as it seats (the wearer dips 1–2°), then a small straightening
+    turn that dies away in about half a second, hands still on it at the cut. Never slide the arms behind the wearer.
+  - **Taking it off yourself:** the hands rise CLOSE to the body, pass OUTSIDE the cheeks only near the top (a path that goes
+    wide early reads as "hands up" or a shrug), relaxed on the way, closing to a `grip` in the last fifth of the reach, on
+    the brim at the SIDES of the head. Draw `layer="body"` → `HelmetProp` → `layer="arms"` so the fingers are IN FRONT of
+    the brim, then lift.
+  - Check five full-size stills: hands away, hands arriving, hands on, the push or lift, the last frame before the cut.

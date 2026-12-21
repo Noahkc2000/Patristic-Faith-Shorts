@@ -35,6 +35,7 @@ Use this there only if the owner says so. It works WITH: swipe-stopper + HOOK_MA
 | Power, triumph, resurrection | **LOW angle**, sky/light behind, crane up as he rises or steps | Wide hero frame | Eye level |
 | Time jump / place jump | Whip or match cut on a shape (cross beam → tomb lintel, sun → lamp) | A new establishing angle | A plain cut to an unrelated frame |
 | Callback to an earlier image | **Same subject, NEW angle and size** (e.g. the opening CU now from a high 3/4) | | The identical framing |
+| A blow, a shot, a throw, a fall LANDS (the stone and Goliath, the axe and the chest, the door shutting) | **Doer → target → doer → result**: the doer preparing (MS, 1 s or more), the target unaware (the weak spot), the doer's release (the thing leaves the hand, in frame), then the hit | Hold the result, then the reaction | The target alone, then the hit out of nowhere |
 
 **Code for coverage (2026-12-10):** OTS = `overShoulder()` camera + `<OtsShoulder look side t />` (src/engine/OtsShoulder.tsx:
 the listener's head + shoulder from BEHIND, big, blurred, darker, in the lower corner — never in the caption band). Two-shots
@@ -49,6 +50,26 @@ shoulder). For a turn that moves like a person, take both from `turnAt()` in src
 then body; a blink on big turns; holy figures unhurried). Use ±50…70 for two people facing each other; true profile only
 for a deliberate two-shot or a walk-on, never for the speaker of a key line; no walking near 90° yet. QA comp
 `TurnaroundTest` (pages 0–3). Limits: docs/research/ULTRA_2026-12/07b_TURNAROUND_BUILD.md §4.
+
+### 1b. Cause before effect: the lead-up to every big hit (owner, Goliath re-cut 2, 2026-12-21)
+The owner on the published Goliath: the knock-out "just feels it goes straight to that". For 4.8 s the picture was only the
+giant (armour scan, forehead ring); the stone then arrived in 0.3 s. Nobody had seen David cast it, so the biggest moment
+of the video had no wind-up. The script was fine; the PICTURES skipped the cause.
+- **Before any hit, show who does it and that it is coming.** Minimum three pictures: the doer getting ready (already in
+  motion: the sling whirling, the axe rising), the target with the weak spot, the release. Then the hit.
+- **It costs no extra seconds.** Cut the lead-up INTO the narration that is already there (here: "And all that bronze /
+  left one spot bare: / his forehead. / The stone sank in." became giant → David whirling → forehead → David casts → hit).
+  Put the new cuts in real silences between phrases, measured in the voice file, never inside a word. Never stretch or move
+  the voice for it.
+- **Intercut doer and target at different sizes** (a medium of the doer, a close of the target, a closer doer for the
+  release), so the two never read as a jump cut, and keep each on the SAME side of the line: the doer looks and throws
+  toward the side the target is on, and the thing enters the target's shot from that side.
+- **The release is the hinge.** The thing visibly leaves the hand inside the frame and flies toward the frame edge; cut
+  while it is still in flight (3 to 5 frames after the release); the next shot opens with it arriving. The hit lands on
+  its word. Sound carries the join: the wind-up sound runs under the target's shot, stops on the release, then the hit.
+- **A holy or good doer stays calm**: no punch-in, shake or dutch on him; the suspense is in the cutting and the sound.
+- **At script time** list every hit, fall, shot and slam in the video and write its lead-up shots into the animatic
+  (`inNote: 'action'`), so the checker sees them. A hit with no doer shot in the 5 s before it is a FAIL by eye.
 
 ## 2. Staging in depth (blocking)
 - **Never a line of people parallel to the lens.** Put them on a DIAGONAL that recedes into the frame: the nearest one bigger

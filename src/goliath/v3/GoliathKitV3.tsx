@@ -19,7 +19,7 @@ import {SceneWrapper} from '../../engine/SceneWrapper';
 import {FocusVignette} from '../../engine/ViewerFocus';
 import {T, GOLIATH_TOTAL, wordsG} from '../goliathTimes';
 import mouthJson from '../../data/goliath_mouth.json';
-import {ElahSet3D, ELAH_P, elahH, h01} from './ElahSet3D';
+import {ElahSet3D, ELAH_P, elahH, h01, inTent, tentBlocks} from './ElahSet3D';
 
 export {T, GOLIATH_TOTAL};
 export const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -164,13 +164,27 @@ const islands = (side: -1 | 1, n: number, seed0: number): Man[] => {
   return out;
 };
 export const ISRAEL_MEN = islands(-1, 11, 17), PHIL_MEN = islands(1, 11, 29);
+/** RE-CUT SWITCH (2026-12-21; default off, so the published video renders as it was): the 2D men are always drawn OVER the 3D
+ *  set, so a man who stands behind a tent was painted on its roof, and some stood inside a tent. With `tents` on, a man is left
+ *  out when he stands in a tent's footprint or when a tent's canvas is between the lens and his feet, waist or head. */
+export const ARMY_FIX = {tents: false};
+/** The test must give the SAME answer on every frame of a shot, or a man pops out as the camera moves. So it is asked from
+ *  fixed places: three eyes on the valley floor (where nearly every camera stands, looking out at a camp), plus the cameras a
+ *  shot names itself (`tentCams`: its first, middle and last camera when it films inside a camp). */
+const tentHides = (X: number, Z: number, cams?: Cam3[]) => {
+  if (inTent(X, Z, 0.35)) return true;
+  const g = elahH(X, Z);
+  const eyes: V3[] = [[0, 1.7, -Z], [0, 1.7, -(Z - 14)], [0, 1.7, -(Z + 14)], ...(cams ?? []).map((c) => c.pos as V3)];
+  return eyes.some((e) => [0.1, 0.85, 1.5].some((dy) => tentBlocks(e, [X, g + dy, -Z])));
+};
 /** the army men the camera can see, as Char3 (FarPerson when small, full rigs when near — Extra2D's LOD) */
-export const armyChars = (cam: Cam3, t: number, o: {israel?: boolean; phil?: boolean; skip?: (m: Man) => boolean; react?: number} = {}): Char3[] => {
+export const armyChars = (cam: Cam3, t: number, o: {israel?: boolean; phil?: boolean; skip?: (m: Man) => boolean; react?: number; tentCams?: Cam3[]} = {}): Char3[] => {
   const g = ground3D(cam);
   const out: Char3[] = [];
   const list = [...(o.israel !== false ? ISRAEL_MEN : []), ...(o.phil !== false ? PHIL_MEN : [])];
   for (const m of list) {
     if (o.skip?.(m)) continue;
+    if (ARMY_FIX.tents && tentHides(m.X, m.Z, o.tentCams)) continue;
     const s = toScreen(g, m.X, m.Z, elahH(m.X, m.Z));
     if (s.z < 1 || s.x < -120 || s.x > 1200 || s.y < -200 || s.y > 2200) continue;
     out.push(place3D(`a${m.seed}`, m.X, m.Z, (q) => (
@@ -180,13 +194,21 @@ export const armyChars = (cam: Cam3, t: number, o: {israel?: boolean; phil?: boo
   return out;
 };
 
+/** a few men of Israel stood on purpose in open ground (a close camp shot: the tents hide the scattered ones) */
+export const placedMen = (cam: Cam3, t: number, list: {X: number; Z: number; seed: number; flip?: boolean; turn?: number}[]): Char3[] => {
+  const g = ground3D(cam);
+  return list.map((m) => { const spec = israelSpec(m.seed); return place3D(`pm${m.seed}`, m.X, m.Z, (q) => (
+    <Extra2D spec={spec} x={q.x} y={q.y} ppm={q.ppm} t={t + h01(m.seed, 2) * 7} seed={m.seed} flip={m.flip} turn={m.turn ?? 0.3} haze={q.haze} hazeColor={HAZE.color} noContact />
+  ), {Y: elahH(m.X, m.Z), g, haze: HAZE}); });
+};
+
 /* ---------------- one frame of the valley ---------------- */
 export type StageFocus = React.ComponentProps<typeof World3DStage>['focus'];
 export const Frame3D: React.FC<{cam: Cam3; t: number; chars: Char3[]; mids?: {z: number; node: React.ReactNode}[]; foreground?: React.ReactNode;
-  focus?: StageFocus; extraSet?: React.ReactNode; overlay?: React.ReactNode; birds?: boolean; trees?: boolean; camps?: boolean;
+  focus?: StageFocus; extraSet?: React.ReactNode; overlay?: React.ReactNode; birds?: boolean; trees?: boolean; camps?: boolean; standards?: boolean;
   grade?: React.ComponentProps<typeof SceneWrapper>['grade']; seed: string; particles?: 'dust' | null; drift?: number; light?: typeof SUN; close?: boolean;
   children?: React.ReactNode}> =
-  ({cam, t, chars, mids, foreground, focus, extraSet, overlay, birds = true, trees = true, camps = true, grade = 'neutral', seed, particles = 'dust', drift = 0.6, light = SUN, close, children}) => {
+  ({cam, t, chars, mids, foreground, focus, extraSet, overlay, birds = true, trees = true, camps = true, standards = true, grade = 'neutral', seed, particles = 'dust', drift = 0.6, light = SUN, close, children}) => {
   const g: Ground2D = ground3D(cam);
   const horizonY = toScreen(g, cam.pos[0], 2000, cam.pos[1]).y;
   const wrap = (n: React.ReactNode) => <PaintedWorld preset={P} t={t}>{n}</PaintedWorld>;
@@ -199,7 +221,7 @@ export const Frame3D: React.FC<{cam: Cam3; t: number; chars: Char3[]; mids?: {z:
             <PaintedSky preset={P} t={t} horizon={horizonY} />
             {birds && horizonY > 300 && <SkyBirds t={t} kind="kite" n={3} centre={[700, Math.max(160, horizonY - 520)]} radius={[120, 60]} ppm={9} seed={7} drift={6} color="#3A3430" />}
           </svg>
-          <World3DStage camera={cam} light={RIG.light} wrap={wrap} set={<group><ElahSet3D t={t} trees={trees} camps={camps} />{extraSet}</group>}
+          <World3DStage camera={cam} light={RIG.light} wrap={wrap} set={<group><ElahSet3D t={t} trees={trees} camps={camps} standards={standards} />{extraSet}</group>}
             mids={mids} characters={chars} foreground={foreground} focus={focus} overlay={overlay} />
           {children}
         </AbsoluteFill>

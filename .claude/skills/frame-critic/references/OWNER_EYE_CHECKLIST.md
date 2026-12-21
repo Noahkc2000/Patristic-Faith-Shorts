@@ -82,6 +82,16 @@ TOP REPEAT OFFENDERS — check these first, on every shot
       line, black showing on a whip, a walker cut in half. (8 — pack 2, manger, trinity, moment v1, forgive v5 + v9,
       hell v3.2, goliath v3.1)
 - [ ] Is the action hidden behind a nearer head or body? (3 — ark, unforgivable v3, forgive v7)
+- [ ] BACKGROUND PEOPLE AND THE SET: is anyone standing ON a roof, INSIDE a tent, cut in two by a wall, or showing as a head
+      above a roof line? (2D people are painted over the 3D set: read every wide and every camp, street and court shot.)
+      Is the place empty once they are removed? Is a pole, rack or trunk standing behind the main person's head or beside
+      his staff? Is the ground a flat colour? (1 — goliath re-cut 2; staging-logic §4c)
+- [ ] PUTTING ON, TAKING OFF, HANDING OVER: can you SEE the fingers on the thing for the whole action, from before the
+      touch to the cut? Do the helper's arms stay in sight (never two stumps behind the other person)? Do the hands reach
+      by a path a person would use (close to the body, not out wide like "hands up")? (1 — goliath re-cut 2; TOOL_CARDS
+      "HELMET")
+- [ ] A CARRIED THING hangs from a straight arm by its knot, handle or strap; a staff is held with the elbow at the side
+      and its tip on the ground. No zigzag arm, no arm folded across the chest. (2 — goliath v3.3 rig audit, re-cut 2)
 - [ ] Does a hand still hold what it held before the cut? Any flicker between two frames? (2 — moment v1, goliath v3.2)
 
 ## 4. Faces
@@ -209,6 +219,9 @@ TOP REPEAT OFFENDERS — check these first, on every shot
 - [ ] Any shot unchanged for over ~3.5 s? The same framing used twice? (4 — jonah v5, moral, prayer, moment v3.1)
 - [ ] Are people standing in a row, square to the lens? Is a conversation ever shown in one frame? (3 — moment v3.1, forgive v5, pro audit)
 - [ ] Does a tracking camera keep the walker in frame with room ahead of him? (2 — forgive v1, v9)
+- [ ] THE LEAD-UP TO EVERY HIT: before each blow, shot, throw or fall, have you SEEN who does it getting ready, and the
+      thing leaving the hand, in the five seconds before? Or does the hit come out of nowhere? (1 — goliath re-cut 2;
+      shot-design §1b)
 - [ ] Any crossfade, long white washout, or one-frame camera jump? Is an over-the-shoulder shoulder really in frame? (4 —
       jonah v5, moral, motion lab, forgive v6)
 

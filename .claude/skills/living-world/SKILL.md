@@ -62,6 +62,11 @@ Research and numbers: `docs/research/MASTERY_2026-12/04_LIVING_WORLDS.md`. Code:
 - [ ] Nobody crosses a face or the key background action (`protect`); no extras in the keep-clear zone during key lines.
 - [ ] Walkers face where they go, arms swing, feet planted (no sliding), never in step; groups side by side.
 - [ ] Every person on the ground (feet on their depth line, contact shadow); hidden correctly by walls and stalls.
+- [ ] 2D people over a 3D set (owner 2026-12-21, soldiers "in the middle of the tents as well as on top of the tents"): the
+      set cannot hide a person, so everyone inside, behind or half behind a tent, hut, wall, cart or rock is LEFT OUT:
+      `keepVisible(people, cams, occluders)` from `src/engine/world/Occluders.ts`, asked from the shot's first, middle and
+      last camera. If the place is then empty, stand two or three people by hand in checked open ground. Read a still
+      of every wide for heads above roof lines (staging-logic §4c).
 - [ ] Far things simplified but correctly fashioned (no blobs); period-true clothes, buildings, animals, plants.
 - [ ] One wind for the whole shot (laundry, awnings, nets, trees agree).
 - [ ] Boats in the water with waterline foam; water has distance colour, reflection, crests, glints.

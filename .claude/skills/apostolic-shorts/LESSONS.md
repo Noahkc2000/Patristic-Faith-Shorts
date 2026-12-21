@@ -1179,3 +1179,37 @@ Code: `src/goliath/v3/GoliathHookV4.tsx` (comp `GoliathVideoV4`); lab `docs/goli
   now a wide (the whole giant at two thirds of the next shot's size, the stone's path across the sky).
 **Honest limit:** the lab predicts 65 to 73 % stayed. Nobody can know before YouTube reports it. One video is one result.
 
+
+## Goliath re-cut 2 (owner 2026-12-21: people on the tents, David's arm, the armor hands, "it just feels it goes straight to that")
+**What the owner saw on the re-cut (0:16 to 0:22, and the hit at 0:40):** soldiers standing in the middle of the tents and on
+top of them; a flat ground; David's arm bent the wrong way to his staff and his bundle jammed at the hip; Saul's and David's
+hands on the helmet not looking real; and the stone knocking the giant over with nothing leading up to it.
+
+**Causes, and the rule each one became:**
+- **People on roofs.** The army was scattered in "islands" that overlapped the tents, and 2D people are always painted over
+  the 3D set. Rule: declare the solid pieces and filter background people (`keepVisible`, src/engine/world/Occluders.ts;
+  Goliath's own version: `ARMY_FIX.tents`, `inTent`, `tentBlocks`). Ask from the shot's first, middle and last camera so
+  nobody pops out mid-shot. staging-logic §4c.
+- **The filter emptied the camp.** With the tents hiding the scattered men the camp shot had nobody in it. Two men were then
+  placed by hand in open ground (`placedMen`), found by projecting candidate spots through four cameras of the shot, clear
+  of tents, of a rock slab and of David's head. A first try stood them ON the rock slab: check rocks too.
+- **A flag pole behind his head** read as a second staff: `standards={false}` on the set for the two camp shots.
+- **Flat ground.** `CampGround`: clumps of grass thinned on the walked line, stones, none inside a tent, no ink hulls.
+- **The arm to the staff.** `pose="staff"` folds the elbow inward. Explicit hand + `elbowsAtSides`; the code check now
+  warns on `pose="staff"` and `pose="spear"`. The bundle hangs by its knot from a straight arm (TOOL_CARDS "BUNDLE").
+- **The armor hands.** Saul: body layer, David, Saul's arms layer, then his fingers drawn on the bronze; hands computed from
+  the helmet's place; he presses once and straightens it and is still holding it at the cut. David: hands close to the
+  body, outside the cheeks only near the top, gripping late, fingers in front of the brim. A first try with open palms
+  rising wide read as "hands up"; a second with the reach going wide early read as a shrug. TOOL_CARDS "HELMET".
+- **No lead-up to the hit.** 4.8 s of giant, then a stone from nowhere. Two shots of David were cut into the same narration
+  (whirling at 37.29 to 38.35 s; the cast at 39.63 to 40.46 s), in silences measured in the voice file; the voice was not
+  moved. shot-design §1b "cause before effect".
+- **The cast shot.** First framing cut David's face at the frame edge to keep the stone in view. Fix: a smaller figure
+  (picture height 1240 instead of 1500) so the whole face, the loop and three frames of flight all fit; the stone slowed to
+  about 90 px a frame. The main subject is never cut to make room for the thing he throws.
+
+**How it was done (repeat this):** four rounds of half-size stills of every changed shot, read by eye, before any long
+render; then the long render, the sound re-mix, the splice and the check runs went to a helper on Opus at high effort with
+an exact brief, and its results were checked here before delivery.
+**Honest limits:** the hands and the cast were judged on stills and sheets, not by a viewer; the opening AND the body now
+differ from the published video, so the new upload no longer tests the opening alone.
