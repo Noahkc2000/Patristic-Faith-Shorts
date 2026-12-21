@@ -39,6 +39,7 @@ The one list from idea to upload is `docs/BUILD_CHECKLIST.md` (`python tools/che
 
 | Topic | Older rule(s) still written somewhere | WINS now |
 |---|---|---|
+| Place, season, hour, people | built from memory or from the shot list | **Checked against the account first** (owner 2026-12-20): a WHEN / WHERE / WHO block with verses in docs/<video>/cards.md; everyone the text names or implies is on screen; a silent detail (the hour) is our likeliest choice, said so |
 | Hook line length | 15 words (CHANNEL_DIRECTION §8), 11 (HOOK_MASTER) | **8 words as the aim, 11 as the hard limit** (swipe-stopper) |
 | Sound under the hook | "sound on frame 0" (swipe-stop contract); cloth + ambience from frame 0 (Forgive v7) | **The voice alone under the hook sentence** (12-14). The narrator's first word by 0.2 s IS the frame-0 sound; at most ONE soft real recording under it (`foleyActions frame0`); ambience, score and whooshes start after the sentence |
 | Deep hits | thuds on impacts, sub hits on reveals (viral-polish table) | **Never on the Christian channel** (12-12). `Foley.ts` refuses them (`FOLEY_DENY`) |

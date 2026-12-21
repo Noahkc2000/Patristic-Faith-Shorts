@@ -1,0 +1,751 @@
+{
+ "video": "cana",
+ "version": "v2",
+ "tail": 0.42,
+ "captions": {
+  "maxWords": 3,
+  "maxChars": 12,
+  "emphasis": [
+   "hundred"
+  ],
+  "keep": [
+   "stone jars,",
+   "20 to 30",
+   "no wine.\"",
+   "the brim.",
+   "good wine",
+   "a sign.",
+   "flow with wine.",
+   "nine hundred"
+  ]
+ },
+ "cast": {
+  "jesus": {
+   "name": "Jesus",
+   "holy": true,
+   "colour": "#9E2B22",
+   "aliases": [
+    "Jesus'",
+    "Jesus"
+   ]
+  },
+  "mary": {
+   "name": "His mother",
+   "holy": true,
+   "colour": "#1F3A93",
+   "aliases": [
+    "mother"
+   ]
+  },
+  "servant_a": {
+   "name": "a servant",
+   "colour": "#8A7A5E"
+  },
+  "servant_b": {
+   "name": "a servant",
+   "colour": "#6E6450"
+  },
+  "steward": {
+   "name": "the man running the feast",
+   "colour": "#5E3D6B",
+   "aliases": [
+    "man running"
+   ]
+  },
+  "groom": {
+   "name": "the bridegroom",
+   "colour": "#C8A050"
+  },
+  "guest_a": {
+   "name": "a guest",
+   "colour": "#7A5B3C"
+  },
+  "guest_b": {
+   "name": "a guest",
+   "colour": "#3D6B5E"
+  }
+ },
+ "places": {
+  "yard": {
+   "label": "a Galilean house courtyard at a wedding, late afternoon",
+   "ground": "#9C8464",
+   "sky": "#E8C890",
+   "props": [
+    {
+     "id": "six stone jars by the door",
+     "at": [
+      -2.2,
+      -3.0
+     ],
+     "w": 3.2,
+     "h": 0.76,
+     "colour": "#E8E0CC"
+    },
+    {
+     "id": "house wall",
+     "at": [
+      0,
+      -3.6
+     ],
+     "w": 8,
+     "h": 2.6,
+     "colour": "#C8B08A"
+    },
+    {
+     "id": "awning",
+     "at": [
+      1.6,
+      -1.6
+     ],
+     "w": 3,
+     "h": 2.3,
+     "colour": "#B8452E"
+    }
+   ]
+  },
+  "table": {
+   "label": "the guess: a few clay jugs on a wedding table",
+   "ground": "#8A6A4A",
+   "sky": "#F0DDB0",
+   "props": [
+    {
+     "id": "low table",
+     "at": [
+      0,
+      -0.8
+     ],
+     "w": 1.6,
+     "h": 0.4,
+     "colour": "#7A5536"
+    }
+   ]
+  },
+  "hills": {
+   "label": "the hills of Galilee at sunset, terraced vineyards",
+   "ground": "#7A6A3A",
+   "sky": "#E89A5A",
+   "props": [
+    {
+     "id": "terraced hill",
+     "at": [
+      0,
+      -40
+     ],
+     "w": 60,
+     "h": 12,
+     "colour": "#8A6A44"
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "the wine appears",
+   "place": "yard",
+   "subject": "jesus",
+   "size": "MS",
+   "angle": "low",
+   "yaw": 0,
+   "move": "pushIn",
+   "eyeY": 0.5,
+   "actors": {
+    "jesus": [
+     -1.3,
+     -1.9,
+     0
+    ]
+   },
+   "shows": "Jesus at the wedding behind a big stone jar; a dipper rises out of the jar in front of Him and the water pouring off it turns red in the air",
+   "why": "frame 0 is the person line 1 is about, already in the miracle; the question is on screen",
+   "feel": "wait, how much?",
+   "text": [
+    "HOW MUCH WINE DID JESUS MAKE?"
+   ],
+   "beats": [
+    {
+     "at": "miracle",
+     "what": "the water off the dipper turns red"
+    }
+   ],
+   "tags": [
+    "hook"
+   ],
+   "intensity": 7,
+   "device": "literal"
+  },
+  {
+   "id": "the red dipper",
+   "from": "far too",
+   "place": "yard",
+   "subject": "jesus",
+   "size": "CU",
+   "angle": "low",
+   "yaw": 12,
+   "move": "pushIn",
+   "eyeY": 0.36,
+   "actors": {
+    "jesus": [
+     -1.3,
+     -1.9,
+     0
+    ]
+   },
+   "shows": "Closer and lower: the dipper full of red wine large in front, Jesus behind it",
+   "why": "the first cut keeps the subject and goes closer",
+   "feel": "too much?",
+   "text": [],
+   "tags": [
+    "hook"
+   ],
+   "intensity": 7,
+   "device": "literal"
+  },
+  {
+   "id": "the guess",
+   "from": "You picture",
+   "place": "table",
+   "kind": "insert",
+   "shows": "The viewer's own picture: a wedding table; three small clay jugs are set down on it one after another, then a cup and bread",
+   "why": "the guess, drawn so it can be broken",
+   "feel": "yes, that is what I thought",
+   "text": [],
+   "beats": [
+    {
+     "at": "few",
+     "what": "the first jug is set down"
+    },
+    {
+     "at": "jugs,",
+     "what": "the third jug is set down"
+    },
+    {
+     "at": "wedding,",
+     "what": "a garland drops across the table"
+    }
+   ],
+   "tags": [
+    "guess"
+   ],
+   "intensity": 6,
+   "device": "example"
+  },
+  {
+   "id": "six stone jars",
+   "from": "but John",
+   "place": "yard",
+   "subject": "servant_a",
+   "size": "WS",
+   "angle": "eye",
+   "yaw": -25,
+   "move": "truck",
+   "actors": {
+    "servant_a": [
+     -2.4,
+     -2.2,
+     20
+    ],
+    "servant_b": [
+     -1.9,
+     -2.5,
+     10
+    ]
+   },
+   "shows": "A red cross strikes the jugs and we cut to the real thing: SIX big white stone jars in a row along the house wall, two servants beside them for size; the numbers 1 to 6 pop on them as they are counted",
+   "why": "the first proof: John's own count, with its verse",
+   "feel": "that is a lot of water",
+   "text": [
+    "JOHN 2:6"
+   ],
+   "beats": [
+    {
+     "at": "counted",
+     "what": "the camera starts along the row"
+    },
+    {
+     "at": "six",
+     "what": "the count 1 to 6 runs along the jars"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "one jar",
+   "from": "20 to",
+   "place": "yard",
+   "subject": "servant_a",
+   "size": "MS",
+   "angle": "eye",
+   "yaw": -10,
+   "move": "pushIn",
+   "actors": {
+    "servant_a": [
+     -2.4,
+     -2.2,
+     20
+    ]
+   },
+   "shows": "One jar beside the servant: it comes up to his hip; a jug-mark ladder on it climbs to show what it holds",
+   "why": "the size of ONE, so the sum can be done",
+   "feel": "one of those is huge",
+   "text": [
+    "FOR WASHING"
+   ],
+   "beats": [
+    {
+     "at": "gallons",
+     "what": "the measure fills up the jar"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "no wine",
+   "from": "When the wine",
+   "place": "yard",
+   "kind": "insert",
+   "shows": "A servant tips a wineskin over a cup: one drop, then nothing",
+   "why": "the problem, shown in one object",
+   "feel": "uh oh",
+   "text": [],
+   "beats": [
+    {
+     "at": "out,",
+     "what": "the last drop falls"
+    }
+   ],
+   "tags": [],
+   "intensity": 6,
+   "device": "literal"
+  },
+  {
+   "id": "his mother",
+   "from": "his mother",
+   "place": "yard",
+   "subject": "mary",
+   "size": "MS",
+   "angle": "eye",
+   "yaw": 25,
+   "move": "pushIn",
+   "actors": {
+    "mary": [
+     -0.7,
+     -1.7,
+     330
+    ],
+    "jesus": [
+     -1.3,
+     -1.9,
+     30
+    ]
+   },
+   "shows": "Two-shot: His mother at His shoulder, turned to Him, telling Him; Jesus listening",
+   "why": "who asks Him and what she says, on her own mouth",
+   "feel": "she knows He can help",
+   "text": [
+    "JOHN 2:3"
+   ],
+   "beats": [
+    {
+     "at": "They have",
+     "what": "she speaks"
+    }
+   ],
+   "tags": [
+    "dialogue"
+   ],
+   "intensity": 6,
+   "device": "literal"
+  },
+  {
+   "id": "fill the jars",
+   "from": "Jesus said",
+   "place": "yard",
+   "subject": "jesus",
+   "size": "MCU",
+   "angle": "low",
+   "yaw": -40,
+   "move": "pushIn",
+   "ots": "servant_b",
+   "actors": {
+    "jesus": [
+     -1.3,
+     -1.9,
+     200
+    ],
+    "servant_b": [
+     -2.3,
+     -1.0,
+     20
+    ]
+   },
+   "shows": "Over a servant's shoulder: Jesus, calm, telling the servants to fill the jars",
+   "why": "His own words on His own mouth; the servants are the witnesses",
+   "feel": "fill them? with water?",
+   "text": [],
+   "beats": [
+    {
+     "at": "Fill",
+     "what": "He lifts a hand toward the jars"
+    }
+   ],
+   "tags": [
+    "dialogue"
+   ],
+   "intensity": 7,
+   "device": "literal"
+  },
+  {
+   "id": "to the brim",
+   "from": "to the brim",
+   "place": "yard",
+   "kind": "insert",
+   "shows": "Looking down into a stone jar: water poured in from a jug climbs the last finger to the rim and trembles there",
+   "why": "'to the brim' made visible",
+   "feel": "full",
+   "text": [],
+   "beats": [
+    {
+     "at": "brim.",
+     "what": "the water reaches the rim"
+    }
+   ],
+   "tags": [],
+   "intensity": 6,
+   "device": "time"
+  },
+  {
+   "id": "drawn out",
+   "from": "The servants drew",
+   "place": "yard",
+   "subject": "servant_b",
+   "size": "MS",
+   "angle": "eye",
+   "yaw": 30,
+   "move": "pushIn",
+   "actors": {
+    "servant_b": [
+     -1.9,
+     -2.5,
+     340
+    ],
+    "servant_a": [
+     -2.4,
+     -2.2,
+     320
+    ]
+   },
+   "shows": "A servant lifts the dipper out of the jar: it comes up red; his face, and the other servant's behind him",
+   "why": "the moment it happens, seen by the people who knew it was water",
+   "feel": "it is wine",
+   "text": [],
+   "beats": [
+    {
+     "at": "wine.",
+     "what": "the dipper comes up red"
+    }
+   ],
+   "tags": [
+    "rehook"
+   ],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "he tastes",
+   "from": "The man running",
+   "place": "yard",
+   "subject": "steward",
+   "size": "MCU",
+   "angle": "eye",
+   "yaw": -25,
+   "move": "pushIn",
+   "actors": {
+    "steward": [
+     1.2,
+     -0.6,
+     20
+    ]
+   },
+   "shows": "The man running the feast tastes from a cup; his brows lift",
+   "why": "the one man who did not know where it came from",
+   "feel": "and it is good",
+   "text": [],
+   "beats": [
+    {
+     "at": "tasted",
+     "what": "he sips"
+    }
+   ],
+   "tags": [],
+   "intensity": 7,
+   "device": "literal"
+  },
+  {
+   "id": "the good wine",
+   "from": "\"You have",
+   "place": "yard",
+   "subject": "steward",
+   "size": "MS",
+   "angle": "eye",
+   "yaw": 20,
+   "move": "pushIn",
+   "actors": {
+    "steward": [
+     1.2,
+     -0.6,
+     300
+    ],
+    "groom": [
+     1.9,
+     -1.1,
+     120
+    ]
+   },
+   "shows": "He turns to the bridegroom and tells him: you have kept the good wine until now; the bridegroom has no idea",
+   "why": "the best wine, said out loud",
+   "feel": "the best, last",
+   "text": [
+    "JOHN 2:10"
+   ],
+   "beats": [
+    {
+     "at": "good wine",
+     "what": "he lifts the cup"
+    }
+   ],
+   "tags": [
+    "dialogue"
+   ],
+   "intensity": 7,
+   "device": "evidence"
+  },
+  {
+   "id": "why so much",
+   "from": "Why so much",
+   "place": "yard",
+   "subject": "servant_a",
+   "size": "EWS",
+   "angle": "high",
+   "yaw": 20,
+   "move": "craneUp",
+   "actors": {
+    "jesus": [
+     -1.3,
+     -1.9,
+     0
+    ],
+    "mary": [
+     -0.7,
+     -1.7,
+     0
+    ],
+    "steward": [
+     1.2,
+     -0.6,
+     300
+    ],
+    "groom": [
+     1.9,
+     -1.1,
+     120
+    ],
+    "guest_a": [
+     0.6,
+     0.8,
+     40
+    ],
+    "guest_b": [
+     2.4,
+     0.3,
+     60
+    ],
+    "servant_a": [
+     -2.4,
+     -2.2,
+     20
+    ],
+    "servant_b": [
+     -1.9,
+     -2.5,
+     0
+    ]
+   },
+   "shows": "From above the courtyard: a small village wedding, and the six full jars by the door",
+   "why": "the size of the gift beside the size of the party",
+   "feel": "that is far more than they need",
+   "text": [],
+   "tags": [
+    "rehook"
+   ],
+   "intensity": 6,
+   "device": "comparison"
+  },
+  {
+   "id": "a sign",
+   "from": "John calls",
+   "place": "yard",
+   "subject": "jesus",
+   "size": "WS",
+   "angle": "eye",
+   "yaw": -10,
+   "move": "tiltUp",
+   "actors": {
+    "jesus": [
+     -1.3,
+     -1.9,
+     340
+    ]
+   },
+   "shows": "Behind the full jars, the camera tilts up past the courtyard wall to the hills of Galilee in the evening light; SIGN lands",
+   "why": "'it points to something': the camera itself points past the party",
+   "feel": "a sign of what?",
+   "text": [
+    "JOHN 2:11",
+    "SIGN"
+   ],
+   "beats": [
+    {
+     "at": "sign.",
+     "what": "the word SIGN lands"
+    },
+    {
+     "at": "points",
+     "what": "the camera tilts up to the hills"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 7,
+   "device": "symbol"
+  },
+  {
+   "id": "the promise",
+   "from": "The prophets",
+   "place": "hills",
+   "kind": "insert",
+   "shows": "The hills of Galilee at sunset, terraced with vines; the Amos verse appears and its words light as they are said; on 'flow with wine' red-gold light runs down the terraces like wine poured out",
+   "why": "the promise, in the prophet's own words",
+   "feel": "what did they promise?",
+   "text": [
+    "AMOS 9:13"
+   ],
+   "beats": [
+    {
+     "at": "promised,",
+     "what": "the verse card appears"
+    },
+    {
+     "at": "rescue",
+     "what": "the sun touches the ridge"
+    },
+    {
+     "at": "flow",
+     "what": "red light runs down the hills"
+    }
+   ],
+   "tags": [
+    "answer",
+    "spectacle"
+   ],
+   "intensity": 9,
+   "device": "metaphor"
+  },
+  {
+   "id": "that day",
+   "from": "With Jesus",
+   "place": "yard",
+   "subject": "jesus",
+   "size": "MCU",
+   "angle": "low",
+   "yaw": 15,
+   "move": "pushIn",
+   "eyeY": 0.36,
+   "actors": {
+    "jesus": [
+     -1.3,
+     -1.9,
+     0
+    ]
+   },
+   "shows": "Jesus at the wedding in the last sun, guests rejoicing out of focus behind Him",
+   "why": "who the promise was about",
+   "feel": "it was Him",
+   "text": [],
+   "beats": [
+    {
+     "at": "day",
+     "what": "He turns His eyes to us"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "far too much",
+   "from": "That's why",
+   "place": "table",
+   "kind": "insert",
+   "shows": "The three small jugs again, tiny; the six stone jars slide in beside them",
+   "why": "the guess and the truth side by side",
+   "feel": "far too much",
+   "text": [],
+   "beats": [
+    {
+     "at": "made",
+     "what": "the six jars slide in beside the jugs"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 8,
+   "device": "comparison"
+  },
+  {
+   "id": "the count",
+   "from": "Six jars",
+   "place": "table",
+   "kind": "insert",
+   "shows": "The sum fills in: 6 JARS x 20-30 GALLONS; on 'nine hundred' bottles stack up to ABOUT 600 TO 900 BOTTLES",
+   "why": "the answer to the question on screen, as a number with its basis",
+   "feel": "that is a lot of wine",
+   "text": [
+    "6 JARS x 20-30 GALLONS",
+    "ABOUT 600 TO 900 BOTTLES"
+   ],
+   "beats": [
+    {
+     "at": "Six",
+     "what": "the sum line appears"
+    },
+    {
+     "at": "six to",
+     "what": "bottles start to stack"
+    },
+    {
+     "at": "hundred",
+     "what": "the total lands"
+    }
+   ],
+   "tags": [
+    "answer",
+    "payoff",
+    "hero"
+   ],
+   "intensity": 9,
+   "device": "comparison"
+  }
+ ]
+}

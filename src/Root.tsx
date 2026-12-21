@@ -79,6 +79,7 @@ import {GoliathVideo, goliathDuration} from './goliath/GoliathVideo';
 import {GoliathCastSheet} from './goliath/GoliathCast';
 import {GoliathVideoV3, goliathV3Duration} from './goliath/v3/GoliathVideoV3';
 import {DanielVideo, danielDuration} from './daniel80/DanielVideo';
+import {CanaVideo, canaDuration} from './cana/CanaVideo';
 import {GoliathThumbV3} from './goliath/v3/GoliathThumbV3';
 import {BrookHandTest} from './goliath/v3/BrookHandTest';
 import {SantaThumb} from './santa/SantaThumb';
@@ -285,6 +286,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="GoliathVideo" component={GoliathVideo} durationInFrames={goliathDuration} fps={FPS} width={W} height={H} />
     <Composition id="GoliathVideoV3" component={GoliathVideoV3} durationInFrames={goliathV3Duration} fps={FPS} width={W} height={H} />
     <Composition id="DanielVideo" component={DanielVideo} durationInFrames={danielDuration} fps={FPS} width={W} height={H} />
+    <Composition id="CanaVideo" component={CanaVideo} durationInFrames={canaDuration} fps={FPS} width={W} height={H} />
     <Composition id="BrookHandTest" component={BrookHandTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="GoliathThumbV3" component={GoliathThumbV3} durationInFrames={1} fps={FPS} width={W} height={H} defaultProps={{v: 'd' as const}} />
     <Composition id="GoliathCastSheet" component={GoliathCastSheet} durationInFrames={1} fps={FPS} width={W} height={H} />

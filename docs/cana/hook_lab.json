@@ -1,0 +1,140 @@
+{
+ "script": "voiceover/scripts/cana.txt",
+ "family": "impossible-image",
+ "change": "the question is on screen from frame 0 (THE INSTANT QUESTION, first video under it): HOW MUCH WINE DID JESUS MAKE? over Jesus and the water turning red in the stream",
+ "base_plan": {
+  "line1_subject": "Jesus' first miracle (the wine at Cana)",
+  "familiar_named": "Jesus'",
+  "hook_kind": "concrete",
+  "first_instalment": {
+   "at": 6.92
+  },
+  "key_word": "miracle",
+  "answer": "six to nine hundred bottles",
+  "paid": "Six to nine hundred bottles",
+  "promise": "the amount of wine at Cana is far bigger than you think: proved by John's own count (the JOHN 2:6 card and the six jars at about 6.5 s), explained by the sign and the prophets at about 32 s, and the number given in the last line",
+  "sound_frame0": "water lapping in a stone jar and one drip from the dipper, then the narrator's first word; nothing else under the hook sentence",
+  "event_by_1_3s": "the water streaming off the dipper turns deep red in mid-air on 'miracle' (about 1.0 s) and the servant's face changes",
+  "alive_second1": "slow push-in from frame 0, the dipper rising and dripping, wedding guests moving softly behind, cloth awning breathing in the wind",
+  "text_by_0_5s": "HOW MUCH WINE DID JESUS MAKE? headline from frame 0, above His hair; word captions after the first cut",
+  "cut1_at": 2.17,
+  "beats_2_7s": 3,
+  "lit_subject": "warm low sun on Jesus and the pale limestone jars against a shaded courtyard wall; luma about 95, range about 160"
+ },
+ "candidates": [
+  {
+   "id": "A",
+   "family": "impossible-image",
+   "name": "The stream turns red (built)",
+   "image": "out/cana/frame0.png",
+   "rough": false,
+   "frame0": "Jesus at the wedding behind a white stone jar; a servant pours from a dipper, the stream turning red in mid-air on 'miracle'",
+   "headline": "HOW MUCH WINE DID JESUS MAKE?",
+   "why": "Line 1 is Jesus and the wine: the eye lands on His face, the red stream is the event, and the headline is the question the video answers last.",
+   "plan": {
+    "frame0_subject": "Jesus at Cana with the water turning to wine",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   }
+  },
+  {
+   "id": "B",
+   "family": "big-number",
+   "name": "The row of six jars",
+   "rough": true,
+   "frame0": "the six white jars in a row, Jesus behind them",
+   "headline": "SIX STONE JARS",
+   "why": "Shows the proof first.",
+   "plan": {
+    "frame0_subject": "six stone jars",
+    "subject_match": false,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   },
+   "by_eye": [
+    "it shows the proof before the guess, so the guess is broken before it is made"
+   ]
+  },
+  {
+   "id": "C",
+   "family": "split-contradiction",
+   "name": "Three jugs against six jars",
+   "rough": true,
+   "frame0": "split: three small clay jugs left, six big stone jars right",
+   "headline": "A FEW JUGS?",
+   "why": "Puts the guess and the answer side by side.",
+   "plan": {
+    "frame0_subject": "jugs and jars",
+    "subject_match": false,
+    "familiar_shown": false,
+    "cut1_keeps_subject": false
+   },
+   "by_eye": [
+    "no familiar figure: Jesus is not in the picture line 1 is about"
+   ]
+  },
+  {
+   "id": "D",
+   "family": "direct-you",
+   "name": "The cup held out to you",
+   "rough": true,
+   "frame0": "a cup of red wine held toward the lens, Jesus soft behind",
+   "headline": "HOW MUCH WINE?",
+   "why": "Puts the viewer at the feast.",
+   "plan": {
+    "frame0_subject": "a cup of wine, Jesus behind",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   },
+   "by_eye": [
+    "Jesus out of focus: the familiar face does not read at phone size"
+   ]
+  },
+  {
+   "id": "E",
+   "family": "character",
+   "name": "His mother: they have no wine",
+   "rough": true,
+   "frame0": "Mary close, turning to Jesus",
+   "headline": "THEY HAVE NO WINE",
+   "why": "Starts on the request.",
+   "plan": {
+    "frame0_subject": "Mary speaking to Jesus",
+    "subject_match": false,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   },
+   "by_eye": [
+    "line 1 is about the miracle's size, not the request: subject and line 1 do not match"
+   ]
+  }
+ ],
+ "titles": [
+  "How Much Wine Did Jesus Make at Cana?",
+  "Jesus Made Far Too Much Wine",
+  "Six Stone Jars at Cana"
+ ],
+ "search": [
+  "how much wine did jesus make",
+  "water into wine cana"
+ ],
+ "thumbs": [
+  {
+   "words": "TOO MUCH WINE?",
+   "picture": "the six white stone jars in a row, red wine in the nearest one, Jesus behind them",
+   "proves": "six huge jars where one wedding needed a few jugs"
+  },
+  {
+   "words": "SIX STONE JARS",
+   "picture": "the row of jars beside one servant for size",
+   "proves": "each jar is waist-high on a man"
+  },
+  {
+   "words": "900 BOTTLES?",
+   "picture": "the wall of red bottles under the six jars",
+   "proves": "the sum drawn out bottle by bottle (a question mark: it is our estimate)"
+  }
+ ]
+}

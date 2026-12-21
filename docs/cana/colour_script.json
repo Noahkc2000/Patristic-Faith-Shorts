@@ -1,0 +1,62 @@
+{
+ "video": "cana",
+ "dur": 48.74,
+ "acts": [
+  {
+   "id": "the wine appears, the guess: warm courtyard, a pale thought-room",
+   "from": 0,
+   "to": 7.3,
+   "light": "lowSun",
+   "dominant": "orange-brown",
+   "second": "yellow-olive",
+   "warm": 72,
+   "value": 62,
+   "change": "first"
+  },
+  {
+   "id": "the stone jars and the water: chalk white, blue water, shade",
+   "from": 7.3,
+   "to": 21.64,
+   "light": "lowSun",
+   "dominant": "orange-brown",
+   "second": "cyan-blue",
+   "warm": 55,
+   "value": 55,
+   "change": "light"
+  },
+  {
+   "id": "the wine: red in the cup, the feast",
+   "from": 21.64,
+   "to": 33.44,
+   "light": "lowSun",
+   "dominant": "orange-brown",
+   "second": "red",
+   "warm": 74,
+   "value": 56,
+   "change": "costume"
+  },
+  {
+   "id": "the hills in late winter: blue sky, green terraces, a crimson flow",
+   "from": 33.44,
+   "to": 42.58,
+   "light": "lowSun",
+   "dominant": "cyan-blue",
+   "second": "yellow-olive",
+   "warm": 35,
+   "value": 60,
+   "change": "place"
+  },
+  {
+   "id": "the count: a cool grey page, dark red bottles",
+   "from": 42.58,
+   "to": 48.74,
+   "light": "overcast",
+   "dominant": "yellow-olive",
+   "second": "red",
+   "warm": 95,
+   "value": 78,
+   "change": "place"
+  }
+ ],
+ "_note": "measured on cana_v4: orange-brown 63 % (limit 60) and acts 2/3 alike: the one plaster courtyard carries most of the video; left for the owner (repaint the walls cooler, or a second place)."
+}

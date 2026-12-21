@@ -1,0 +1,607 @@
+[
+ {
+  "word": "Jesus's",
+  "start": 0.16,
+  "end": 0.72
+ },
+ {
+  "word": "first",
+  "start": 0.82,
+  "end": 1.06
+ },
+ {
+  "word": "miracle",
+  "start": 1.14,
+  "end": 1.58
+ },
+ {
+  "word": "made",
+  "start": 1.76,
+  "end": 1.94
+ },
+ {
+  "word": "far",
+  "start": 2.16,
+  "end": 2.4
+ },
+ {
+  "word": "too",
+  "start": 2.48,
+  "end": 2.62
+ },
+ {
+  "word": "much",
+  "start": 2.66,
+  "end": 2.88
+ },
+ {
+  "word": "wine.",
+  "start": 2.96,
+  "end": 3.3
+ },
+ {
+  "word": "You",
+  "start": 3.85,
+  "end": 3.93
+ },
+ {
+  "word": "picture",
+  "start": 3.97,
+  "end": 4.29
+ },
+ {
+  "word": "a",
+  "start": 4.35,
+  "end": 4.43
+ },
+ {
+  "word": "few",
+  "start": 4.51,
+  "end": 4.71
+ },
+ {
+  "word": "clay",
+  "start": 4.79,
+  "end": 5.01
+ },
+ {
+  "word": "jugs,",
+  "start": 5.11,
+  "end": 5.49
+ },
+ {
+  "word": "enough",
+  "start": 5.81,
+  "end": 6.05
+ },
+ {
+  "word": "for",
+  "start": 6.11,
+  "end": 6.25
+ },
+ {
+  "word": "one",
+  "start": 6.35,
+  "end": 6.49
+ },
+ {
+  "word": "wedding,",
+  "start": 6.53,
+  "end": 6.83
+ },
+ {
+  "word": "but",
+  "start": 7.36,
+  "end": 7.48
+ },
+ {
+  "word": "John",
+  "start": 7.56,
+  "end": 7.84
+ },
+ {
+  "word": "counted",
+  "start": 7.92,
+  "end": 8.32
+ },
+ {
+  "word": "six",
+  "start": 9.0,
+  "end": 9.4
+ },
+ {
+  "word": "stone",
+  "start": 9.58,
+  "end": 9.94
+ },
+ {
+  "word": "jars,",
+  "start": 10.04,
+  "end": 10.48
+ },
+ {
+  "word": "20",
+  "start": 10.92,
+  "end": 11.3
+ },
+ {
+  "word": "to",
+  "start": 11.36,
+  "end": 11.52
+ },
+ {
+  "word": "30",
+  "start": 11.62,
+  "end": 11.9
+ },
+ {
+  "word": "gallons",
+  "start": 12.06,
+  "end": 12.52
+ },
+ {
+  "word": "each.",
+  "start": 12.62,
+  "end": 12.94
+ },
+ {
+  "word": "When",
+  "start": 13.49,
+  "end": 13.59
+ },
+ {
+  "word": "the",
+  "start": 13.63,
+  "end": 13.71
+ },
+ {
+  "word": "wine",
+  "start": 13.79,
+  "end": 14.01
+ },
+ {
+  "word": "ran",
+  "start": 14.07,
+  "end": 14.25
+ },
+ {
+  "word": "out,",
+  "start": 14.35,
+  "end": 14.55
+ },
+ {
+  "word": "his",
+  "start": 14.85,
+  "end": 14.99
+ },
+ {
+  "word": "mother",
+  "start": 15.05,
+  "end": 15.29
+ },
+ {
+  "word": "told",
+  "start": 15.35,
+  "end": 15.55
+ },
+ {
+  "word": "him,",
+  "start": 15.57,
+  "end": 15.71
+ },
+ {
+  "word": "\"They",
+  "start": 16.189,
+  "end": 16.33
+ },
+ {
+  "word": "have",
+  "start": 16.37,
+  "end": 16.53
+ },
+ {
+  "word": "no",
+  "start": 16.59,
+  "end": 16.75
+ },
+ {
+  "word": "wine.\"",
+  "start": 16.83,
+  "end": 17.21
+ },
+ {
+  "word": "Jesus",
+  "start": 17.735,
+  "end": 18.035
+ },
+ {
+  "word": "said,",
+  "start": 18.115,
+  "end": 18.335
+ },
+ {
+  "word": "\"Fill",
+  "start": 18.815,
+  "end": 19.015
+ },
+ {
+  "word": "those",
+  "start": 19.075,
+  "end": 19.275
+ },
+ {
+  "word": "jars",
+  "start": 19.355,
+  "end": 19.615
+ },
+ {
+  "word": "with",
+  "start": 19.675,
+  "end": 19.795
+ },
+ {
+  "word": "water,",
+  "start": 19.895,
+  "end": 20.175
+ },
+ {
+  "word": "to",
+  "start": 20.615,
+  "end": 20.675
+ },
+ {
+  "word": "the",
+  "start": 20.735,
+  "end": 20.835
+ },
+ {
+  "word": "brim.\"",
+  "start": 20.895,
+  "end": 21.235
+ },
+ {
+  "word": "The",
+  "start": 21.735,
+  "end": 21.835
+ },
+ {
+  "word": "servants",
+  "start": 21.915,
+  "end": 22.355
+ },
+ {
+  "word": "drew",
+  "start": 22.435,
+  "end": 22.615
+ },
+ {
+  "word": "out",
+  "start": 22.675,
+  "end": 22.855
+ },
+ {
+  "word": "wine.",
+  "start": 22.915,
+  "end": 23.255
+ },
+ {
+  "word": "The",
+  "start": 23.735,
+  "end": 23.815
+ },
+ {
+  "word": "man",
+  "start": 23.875,
+  "end": 24.075
+ },
+ {
+  "word": "running",
+  "start": 24.135,
+  "end": 24.335
+ },
+ {
+  "word": "the",
+  "start": 24.375,
+  "end": 24.455
+ },
+ {
+  "word": "feast",
+  "start": 24.555,
+  "end": 24.935
+ },
+ {
+  "word": "tasted",
+  "start": 25.015,
+  "end": 25.375
+ },
+ {
+  "word": "it.",
+  "start": 25.415,
+  "end": 25.555
+ },
+ {
+  "word": "\"You",
+  "start": 25.555,
+  "end": 26.175
+ },
+ {
+  "word": "have",
+  "start": 26.195,
+  "end": 26.335
+ },
+ {
+  "word": "kept",
+  "start": 26.415,
+  "end": 26.615
+ },
+ {
+  "word": "the",
+  "start": 26.655,
+  "end": 26.815
+ },
+ {
+  "word": "good",
+  "start": 26.875,
+  "end": 27.055
+ },
+ {
+  "word": "wine",
+  "start": 27.135,
+  "end": 27.335
+ },
+ {
+  "word": "until",
+  "start": 27.395,
+  "end": 27.675
+ },
+ {
+  "word": "now.",
+  "start": 27.755,
+  "end": 28.115
+ },
+ {
+  "word": "Why",
+  "start": 28.675,
+  "end": 28.895
+ },
+ {
+  "word": "so",
+  "start": 28.975,
+  "end": 29.135
+ },
+ {
+  "word": "much?\"",
+  "start": 29.195,
+  "end": 29.575
+ },
+ {
+  "word": "John",
+  "start": 30.165,
+  "end": 30.405
+ },
+ {
+  "word": "calls",
+  "start": 30.485,
+  "end": 30.725
+ },
+ {
+  "word": "it",
+  "start": 30.765,
+  "end": 30.885
+ },
+ {
+  "word": "a",
+  "start": 30.965,
+  "end": 31.045
+ },
+ {
+  "word": "sign.",
+  "start": 31.145,
+  "end": 31.525
+ },
+ {
+  "word": "It",
+  "start": 32.005,
+  "end": 32.125
+ },
+ {
+  "word": "points",
+  "start": 32.225,
+  "end": 32.525
+ },
+ {
+  "word": "to",
+  "start": 32.565,
+  "end": 32.665
+ },
+ {
+  "word": "something.",
+  "start": 32.725,
+  "end": 33.105
+ },
+ {
+  "word": "The",
+  "start": 33.57,
+  "end": 33.67
+ },
+ {
+  "word": "prophets",
+  "start": 33.73,
+  "end": 34.17
+ },
+ {
+  "word": "had",
+  "start": 34.19,
+  "end": 34.33
+ },
+ {
+  "word": "promised,",
+  "start": 34.39,
+  "end": 34.87
+ },
+ {
+  "word": "when",
+  "start": 35.35,
+  "end": 35.51
+ },
+ {
+  "word": "God",
+  "start": 35.59,
+  "end": 35.83
+ },
+ {
+  "word": "comes",
+  "start": 35.89,
+  "end": 36.11
+ },
+ {
+  "word": "to",
+  "start": 36.17,
+  "end": 36.29
+ },
+ {
+  "word": "rescue",
+  "start": 36.35,
+  "end": 36.69
+ },
+ {
+  "word": "his",
+  "start": 36.73,
+  "end": 36.89
+ },
+ {
+  "word": "people,",
+  "start": 36.95,
+  "end": 37.29
+ },
+ {
+  "word": "the",
+  "start": 37.63,
+  "end": 37.75
+ },
+ {
+  "word": "hills",
+  "start": 37.83,
+  "end": 38.21
+ },
+ {
+  "word": "will",
+  "start": 38.27,
+  "end": 38.47
+ },
+ {
+  "word": "flow",
+  "start": 38.59,
+  "end": 38.87
+ },
+ {
+  "word": "with",
+  "start": 38.91,
+  "end": 39.07
+ },
+ {
+  "word": "wine.",
+  "start": 39.15,
+  "end": 39.51
+ },
+ {
+  "word": "With",
+  "start": 40.03,
+  "end": 40.17
+ },
+ {
+  "word": "Jesus,",
+  "start": 40.25,
+  "end": 40.69
+ },
+ {
+  "word": "that",
+  "start": 41.07,
+  "end": 41.27
+ },
+ {
+  "word": "day",
+  "start": 41.33,
+  "end": 41.57
+ },
+ {
+  "word": "had",
+  "start": 41.61,
+  "end": 41.77
+ },
+ {
+  "word": "come.",
+  "start": 41.85,
+  "end": 42.15
+ },
+ {
+  "word": "That's",
+  "start": 42.74,
+  "end": 42.98
+ },
+ {
+  "word": "why",
+  "start": 43.04,
+  "end": 43.22
+ },
+ {
+  "word": "he",
+  "start": 43.28,
+  "end": 43.38
+ },
+ {
+  "word": "made",
+  "start": 43.42,
+  "end": 43.68
+ },
+ {
+  "word": "far",
+  "start": 43.78,
+  "end": 44.02
+ },
+ {
+  "word": "too",
+  "start": 44.08,
+  "end": 44.18
+ },
+ {
+  "word": "much",
+  "start": 44.24,
+  "end": 44.42
+ },
+ {
+  "word": "wine.",
+  "start": 44.5,
+  "end": 44.82
+ },
+ {
+  "word": "Six",
+  "start": 45.4,
+  "end": 45.68
+ },
+ {
+  "word": "jars,",
+  "start": 45.76,
+  "end": 46.18
+ },
+ {
+  "word": "six",
+  "start": 46.6,
+  "end": 46.86
+ },
+ {
+  "word": "to",
+  "start": 46.92,
+  "end": 47.04
+ },
+ {
+  "word": "900",
+  "start": 47.14,
+  "end": 47.92
+ },
+ {
+  "word": "bottles.",
+  "start": 47.98,
+  "end": 48.46
+ }
+]
