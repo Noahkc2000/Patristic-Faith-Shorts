@@ -1,0 +1,16 @@
+{
+ "video": "furnace",
+ "ask": "WHAT DID THE FIRE BURN?",
+ "hook": "Three men were tied up and thrown into a furnace.",
+ "door": "notice",
+ "form": "claim",
+ "guess": "Nothing. They walked out alive, so the fire did not burn anything (the narrator says this guess aloud at 5.44 s).",
+ "crack": "Daniel 3:22 by about 8.2 s: two scorched helmets and a spear on burnt brick, the key word NOTHING? struck through on 'killed', label DANIEL 3:22. The fire was hot enough to kill the soldiers who threw them in.",
+ "steps": [
+  "Why were they thrown in? (They would not bow to the king's gold statue: 12.6 s.)",
+  "Who was the fourth in the fire? (The king said their God had sent an angel: 34.7 s.)",
+  "Did the fire touch them at all? (Hair, clothes, smell: no, no, no: 38.9 to 43 s.)"
+ ],
+ "last": "On those three, the fire burned one thing: the ropes.",
+ "stake": "Everyone knows the three men in the fiery furnace. Almost nobody stops on the detail that they went in tied and were seen walking loose: the fire was real, and on them it burned only what held them."
+}

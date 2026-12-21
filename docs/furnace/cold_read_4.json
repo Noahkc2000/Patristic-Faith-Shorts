@@ -1,0 +1,59 @@
+{
+ "message": "Three men who refused to worship a king's gold statue were thrown into a super-hot furnace, and their God protected them so completely that the fire only burned the ropes tying them up.",
+ "hook_answer": "The fire was hot enough to kill the soldiers who threw them in, but it did not touch the three men. Something (an angel, the fourth figure) was in there with them, and the only thing the fire burned on them was their ropes, so they came out free.",
+ "steps": [
+  {
+   "what": "Three men (Shadrach, Meshach and Abednego) refused to bow to the king's gold statue",
+   "why": "No reason was given for the refusal itself. I assume it was because of their God, and their line 'we will not bow' suggests it, but the video never says the statue was an idol or why bowing was wrong."
+  },
+  {
+   "what": "They told the king their God could save them, but even if He didn't, they still would not bow",
+   "why": "Faith and loyalty to their God, given in their own words"
+  },
+  {
+   "what": "The king made the furnace seven times hotter",
+   "why": "He was furious that they refused"
+  },
+  {
+   "what": "They were tied up and thrown in, and the soldiers who threw them in died",
+   "why": "I guess because the furnace was so hot. I put that together myself: the 'seven times hotter' line comes about 15 seconds after the soldiers line, and nothing links the two"
+  },
+  {
+   "what": "The king looked in, jumped up and saw four men walking in the fire instead of three, and the fourth looked like a god",
+   "why": "No reason was given at that moment"
+  },
+  {
+   "what": "The king said their God had sent an angel",
+   "why": "His explanation for the fourth figure"
+  },
+  {
+   "what": "They came out with no singed hair, no burned clothes and no smell of smoke",
+   "why": "Their God protected them (implied)"
+  },
+  {
+   "what": "The only thing the fire burned on them was the ropes",
+   "why": "No reason given. I took it to mean God freed them while leaving them untouched"
+  }
+ ],
+ "questions": [
+  "Which king was this? Where and when did it happen?",
+  "Who was the fourth figure really, an angel or God Himself? The king says 'a god' and then 'an angel', and the video doesn't settle it",
+  "Why did the soldiers die? Was it only the heat? The video never ties it to the 'seven times hotter' line",
+  "What happened to the three men and to the king afterwards? Did he change his mind?",
+  "Why bow to a statue at all? Was everyone ordered to?",
+  "Is this from the Bible? Which book? Nothing told me"
+ ],
+ "lost_at": [
+  "You'd guess the fire burned nothing.",
+  "But when he looked into the fire, he jumped up.",
+  "Didn't we throw in three?",
+  "And the fourth looks like a god."
+ ],
+ "terms": [
+  "Shadrach, Meshach and Abednego: I've vaguely heard the names, but they come fast, all at once, with no tag saying who they are",
+  "'the king': never named, so I couldn't place him"
+ ],
+ "would_stop_at": "",
+ "felt": "The ending felt neat and satisfying: 'the ropes' lands like a little twist that means the fire set them free, though I'm still not sure who the fourth figure was.",
+ "_note": "Reader 4, a fresh reader, heard the exact FINAL wording (2026-12-21). It only HEARS: its lost-at notes were (1) 'You'd guess' needed a moment; (2,3) who 'he' is and who speaks: the picture shows the king; (4) 'a god' then 'an angel' did not quite match."
+}

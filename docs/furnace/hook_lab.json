@@ -1,0 +1,157 @@
+{
+ "script": "voiceover/scripts/furnace.txt",
+ "words": "src/data/furnace_words.json",
+ "family": "cold-open",
+ "change": "the answer to the question on screen is hidden in the first picture: the ropes are in frame 0 and are the last word",
+ "base_plan": {
+  "line1_subject": "three men tied up and thrown into a furnace",
+  "familiar_named": "Three men",
+  "hook_kind": "concrete",
+  "first_instalment": "but it killed",
+  "key_word": "tied",
+  "answer": "the ropes",
+  "promise": "the fire in this famous story did burn something, and it is already in the first picture: the crack at 7.77 s (it killed the soldiers, DANIEL 3:22), the staircase (why they were thrown in, who the fourth was, hair, clothes, smell: no), the answer as the last line",
+  "paid": "the ropes",
+  "question": "WHAT DID THE FIRE BURN?",
+  "gap_word": "nothing",
+  "sound_frame0": "the roar of the furnace and the rush of a falling body; the first word at 0.12 s; nothing else under the hook sentence but the voice and the fire",
+  "event_by_1_3s": "the first tied man falls toward the lens; the second is heaved off the sill after him",
+  "alive_second1": "the second and third men heaved in one after the other (the third on 'thrown', 1.82 s), flames licking across the bottom, the camera drifting back",
+  "text_by_0_5s": "WHAT DID THE FIRE BURN? on screen from frame 0, above the arch; word captions after the first cut",
+  "cut1_at": 2.23,
+  "beats_2_7s": 3,
+  "lit_subject": "the three lit white-gold from the fire below, blue sky behind the mouth: orange against blue"
+ },
+ "candidates": [
+  {
+   "id": "C",
+   "family": "cold-open",
+   "device": "mid-fall",
+   "name": "From inside the fire (DRAWN, chosen)",
+   "_still": "out/furnace/st3/FurnaceVideo-0000.png (an earlier pass) and out/qa/furnace_opening_strip.jpg (the current build)",
+   "frame0": "seen from INSIDE the furnace through its arched mouth: the three tied men on the sill, the first ALREADY in the air falling toward the lens, two soldiers behind, flames across the bottom and sides, blue sky and the king's dais far off",
+   "headline": "WHAT DID THE FIRE BURN?",
+   "why": "Bright, blue against orange; all three men and their ropes read at phone size; the arch says 'furnace' without a word; the bodies come TOWARD the viewer. Line 1 is about exactly these three tied men, and the answer (the ropes) is in the picture from frame 0.",
+   "by_eye": [
+    "the current build (out/qa/furnace_opening_strip.jpg, 09:00) still shows the three STANDING in a row on frame 0; the first man only starts to tip at about 0.13 s, so frame 0 is not yet 'already in the air' as designed"
+   ],
+   "plan": {
+    "frame0_subject": "the three tied men thrown into the furnace, seen from inside the fire, the first already falling toward the lens",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   }
+  },
+  {
+   "id": "A",
+   "family": "hidden-detail",
+   "device": "hand-enters",
+   "name": "The rope (DRAWN, rejected)",
+   "_still": "out/furnace/st1/FurnaceVideo-0000.png, out/furnace/st1/sheetA.png",
+   "frame0": "a close shot: a soldier's hands haul the last coil of rope tight across the first man's chest, the other two behind",
+   "headline": "WHAT DID THE FIRE BURN?",
+   "why": "It puts the answer (the rope) right in the middle of frame 0.",
+   "by_eye": [
+    "dark and brown all over: no blue, no bright subject",
+    "the soldier's back covers about a third of the frame and half of a face",
+    "no fire in frame 0: nothing says 'furnace' until the voice does",
+    "the other two men are hidden behind the first"
+   ],
+   "plan": {
+    "frame0_subject": "a soldier tying the rope tight across the first man's chest, close",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   }
+  },
+  {
+   "id": "B",
+   "family": "cold-open",
+   "device": "hand-enters",
+   "name": "Wide from outside (DRAWN, rejected)",
+   "_still": "out/furnace/st2/FurnaceOpenAlt-0000.png",
+   "frame0": "wide from outside: the three stand tied in front of the furnace mouth and are pushed back into it",
+   "headline": "WHAT DID THE FIRE BURN?",
+   "why": "The whole story in one picture: the men, the ropes and the fire behind them.",
+   "by_eye": [
+    "as they are pushed back they shrink and fade into the fire like ghosts",
+    "the action moves AWAY from the viewer",
+    "their faces are lost against the fire once they move"
+   ],
+   "plan": {
+    "frame0_subject": "the three tied men standing in front of the furnace mouth, wide",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   }
+  },
+  {
+   "id": "D",
+   "family": "flash-forward",
+   "device": "eyes-snap",
+   "name": "The king jumps up (ON PAPER)",
+   "frame0": "the king on his dais, leaping to his feet, staring into the fire",
+   "headline": "WHAT DID THE FIRE BURN?",
+   "why": "A strong face change on frame 0.",
+   "by_eye": [
+    "line 1 is about the three men, not the king",
+    "it gives away the turn ('I see four') before the video earns it"
+   ],
+   "plan": {
+    "frame0_subject": "the king jumping up from his throne",
+    "subject_match": false,
+    "familiar_shown": false,
+    "cut1_keeps_subject": false
+   }
+  },
+  {
+   "id": "E",
+   "family": "mystery-object",
+   "device": "light-change",
+   "name": "The helmets on scorched brick (ON PAPER)",
+   "frame0": "two bronze helmets and a spear lying on scorched brick in the fire's glow",
+   "headline": "WHAT DID THE FIRE BURN?",
+   "why": "It is the proof (Daniel 3:22) and a real mystery object.",
+   "by_eye": [
+    "nobody knows what the helmets are or whose they were in second 1",
+    "line 1 is about the three men, who are not in the picture"
+   ],
+   "plan": {
+    "frame0_subject": "two helmets and a spear on scorched brick",
+    "subject_match": false,
+    "familiar_shown": false,
+    "cut1_keeps_subject": false
+   }
+  }
+ ],
+ "thumbs": [
+  {
+   "words": "ONLY THE ROPES?",
+   "picture": "the three men standing in the white-gold fire, unhurt; the burnt ends of the ropes falling from their wrists as ash",
+   "proves": "the falling ash rope and the men's whole clothes and hair show that only the ropes burned; the question mark keeps it as strong as the evidence (an inference from 'bound' and 'loose')"
+  },
+  {
+   "words": "WHO IS FOURTH?",
+   "picture": "inside the fire: three men and a taller figure of light beside them, no face, the king's shocked face small outside the mouth",
+   "proves": "four shapes in the fire where three were thrown in"
+  },
+  {
+   "words": "SOLDIERS DIED",
+   "picture": "two scorched helmets and a spear on burnt brick in front of the glowing furnace mouth, three tied men small in the fire behind",
+   "proves": "the helmets left at the mouth show the fire was real enough to kill"
+  }
+ ],
+ "titles": [
+  "The Fiery Furnace Burned Exactly One Thing",
+  "What Did the Fire Burn in the Fiery Furnace?",
+  "Shadrach, Meshach and Abednego: What Burned?",
+  "The Detail Everyone Misses in the Fiery Furnace",
+  "Three Men in the Fire: It Burned One Thing"
+ ],
+ "search": [
+  "fiery furnace",
+  "shadrach meshach and abednego",
+  "three men in the fiery furnace",
+  "fourth man in the fire"
+ ]
+}

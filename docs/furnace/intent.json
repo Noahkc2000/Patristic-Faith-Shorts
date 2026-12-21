@@ -1,0 +1,63 @@
+{
+ "_how": "Fill this in BEFORE the cold read. Each idea is a list of words that would show the idea is there; any one counts.",
+ "_version": "v3, written 2026-12-21 for the FINAL recorded script (127 words). The intent for the older draft is kept as intent_v2_old.json.",
+ "script": "voiceover/scripts/furnace.txt",
+ "message": "Three men who would not bow to the king's gold statue were thrown tied into a furnace so hot it killed the soldiers who threw them in; they walked out unharmed, and on them the fire burned only one thing: the ropes that tied them.",
+ "message_ideas": [
+  ["rope", "ropes", "tied", "bound", "bonds", "untied", "freed", "loose"],
+  ["fire", "furnace", "burn", "burned", "flames"],
+  ["bow", "statue", "refuse", "refused", "worship", "faithful"],
+  ["unharmed", "unhurt", "alive", "survived", "untouched", "not burned", "no harm", "walked out", "came out"]
+ ],
+ "hook_question": "What did the fire burn?",
+ "hook_answer_ideas": [
+  ["rope", "ropes", "what tied them", "bonds", "the ties", "bindings", "what bound them"]
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "says": "Three men were tied up and thrown into a furnace.",
+   "why_ideas": [["bow", "statue", "refuse", "refused", "would not", "worship"]]
+  },
+  {
+   "id": "s4",
+   "says": "But it killed the soldiers who threw them in.",
+   "why_ideas": [["hot", "hotter", "heat", "seven times", "flames", "fire"]]
+  },
+  {
+   "id": "s5",
+   "says": "Shadrach, Meshach and Abednego would not bow to the king's gold statue.",
+   "why_ideas": [["God", "faith", "faithful", "worship", "their God", "idol"]]
+  },
+  {
+   "id": "s8",
+   "says": "Furious, he made the furnace seven times hotter.",
+   "why_ideas": [["furious", "angry", "anger", "rage", "refused", "would not bow", "defied"]]
+  },
+  {
+   "id": "s9",
+   "says": "But when he looked into the fire, he jumped up.",
+   "why_ideas": [["four", "fourth", "another", "extra", "saw"]]
+  },
+  {
+   "id": "s13",
+   "says": "The king said their God had sent an angel.",
+   "why_ideas": [["angel", "God sent", "sent", "God"]]
+  },
+  {
+   "id": "s14",
+   "says": "They came out. Hair not singed. Clothes not burned. No smell of smoke.",
+   "why_ideas": [["God", "angel", "protected", "saved", "with them"]]
+  },
+  {
+   "id": "s18",
+   "says": "On those three, the fire burned one thing: the ropes.",
+   "why_ideas": [["rope", "ropes", "tied", "bound", "freed", "loose"]]
+  }
+ ],
+ "open_questions": [
+  ["fourth", "who was the fourth", "angel", "son of God", "the fourth man"]
+ ],
+ "known_terms": ["Shadrach", "Meshach", "Abednego", "singed", "furnace"],
+ "_steps_how": "Keep only the steps where something HAPPENS or is CLAIMED and a viewer could ask \"why?\". Delete the rest. An empty why_ideas means: no why needed."
+}

@@ -1280,3 +1280,42 @@ What was learned:
    cause of sameness is that bodies cannot turn until `yaw` is approved); and point 3 above.
 8. **Stop polishing finished videos.** A re-cut that changes five things teaches nothing about any of them. One change
    per upload, logged with a prediction.
+
+## Furnace v1 (2026-12-21: the first video built opening-first, with helpers for the middle)
+
+Notes: `docs/furnace/build_notes.md`.
+
+1. **The first idea for the opening lost.** Three openings were DRAWN, not described. The close "rope" shot that read best
+   on paper was dark, brown and had a back across the face. The view from inside the fire won because it was bright, the
+   three men read in one second and the bodies came toward the lens. Draw them; do not argue them.
+2. **Start frame 0 with the first thing already happening.** With all three men standing on frame 0 the first quarter
+   second was only a lean. With the first man already in the air, something lands at 0.5, 1.0, 1.3 and 1.8 s.
+3. **The third number in a face cue is strength** (`[time, 'name', strength]`), not a blend time. `[t, 'warm', 0.3]` is a
+   face at a third strength: it looks like no acting at all. Leave it out unless a weak face is wanted.
+4. **`eyeShape: 'almond'` and `'deep'` read as stern on a calm or glad face** at our sizes (the lid line sits on the eye
+   like a lowered brow). For saints and for anyone who must look calm, relieved or glad: round eyes.
+5. **`life={{blink: 0}}` does not stop every blink.** A face that must be read on a key frame also takes `blinks={false}`.
+6. **A flame's blur grows with its width.** A flame wider than about 400 px is a soft blob. Build a wall of fire from a row
+   of middle-sized flames (`fireRow` in `src/furnace/FurnaceArt.tsx`; `Flame noBase soft`).
+7. **People inside something bright need the front of it lowered.** Flames and glow in front of the furnace mouth hid the
+   four figures until the front flames were cut to under half height and the glow to a third.
+8. **Helpers build shots well from a full brief** (story, word times, the world file, the rules, how to render stills, what
+   to hand back). Two built sixteen shots while the opening and the ending were made by hand. Their stills were still read
+   by eye afterwards, and the shared mistake (point 3) was in the brief's examples, so it reached them too.
+9. **A cold reader who only HEARS loses "who is he?" and "who is speaking?"** On this script every lost line was one the
+   picture answers (the king is seen, his mouth moves). Score it honestly as a fail of the words and say what the picture does.
+
+10. **A person who crosses a flat layer in depth pops in or out in one frame.** Men walking out of the furnace passed the
+   deep fire layer and appeared whole on one frame (the motion check named the second). Start people on the side of the
+   layer they will be seen from, or keep the layer out of their path. Look at the three frames round every "one-frame snap".
+11. **Bundle once, then render the pieces from the bundle** (`npx remotion bundle --out-dir …`, then `remotion render
+   <bundle dir> <Comp> … --frames=A-B`). Each plain render copies the whole public folder again (minutes each), and a
+   bundle also means the code can be edited while the pieces render.
+12. **Labels that arrive one by one are a SERIES.** `<Label ats={[…]} i={n}>` lets an older one go quiet when two newer
+   have come (three names, a tally); `g="count"` marks labels that are one thing to read (1, 2, 3 over three heads).
+13. **A colour plan written before the pictures is a guess.** The plan promised blue for half of a story that is set in
+   and around a furnace; the draft measured 62 % orange-brown. What helped: grey ash instead of tan for scorched ground,
+   blue sky behind the close-ups after the fire. What did not: pretending in the plan. Correct the plan to the film and
+   say so.
+14. **Eyes shut for seconds read as asleep, and a hand under a card is no gesture.** A bowed, humbled face keeps its
+   eyes open and looks down; check what a verse card covers before giving the person something to do behind it.

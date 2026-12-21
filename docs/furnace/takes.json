@@ -1,0 +1,263 @@
+{
+ "base": "furnace_a_heard",
+ "pick": [
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard",
+  "furnace_a_heard"
+ ],
+ "unclean": [],
+ "takes": [
+  {
+   "name": "furnace_a_heard",
+   "total": 93.7,
+   "lines": [
+    {
+     "score": 94.1,
+     "flags": [],
+     "start": 0.12,
+     "end": 3.12
+    },
+    {
+     "score": 85.7,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 3.68,
+     "end": 7.46
+    },
+    {
+     "score": 89.5,
+     "flags": [],
+     "start": 8.02,
+     "end": 10.1
+    },
+    {
+     "score": 93.7,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 11.1,
+     "end": 15.64
+    },
+    {
+     "score": 98.3,
+     "flags": [],
+     "start": 16.18,
+     "end": 21.54
+    },
+    {
+     "score": 93.0,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 22.4,
+     "end": 25.6
+    },
+    {
+     "score": 91.3,
+     "flags": [],
+     "start": 26.16,
+     "end": 28.66
+    },
+    {
+     "score": 99.7,
+     "flags": [],
+     "start": 28.68,
+     "end": 35.5
+    },
+    {
+     "score": 90.9,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 36.16,
+     "end": 38.72
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 39.26,
+     "end": 44.64
+    },
+    {
+     "score": 94.5,
+     "flags": [],
+     "start": 45.24,
+     "end": 48.94
+    }
+   ]
+  },
+  {
+   "name": "furnace_b_heard",
+   "total": 93.0,
+   "lines": [
+    {
+     "score": 94.6,
+     "flags": [],
+     "start": 0.12,
+     "end": 3.12
+    },
+    {
+     "score": 77.8,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 3.78,
+     "end": 7.46
+    },
+    {
+     "score": 89.2,
+     "flags": [],
+     "start": 8.02,
+     "end": 10.12
+    },
+    {
+     "score": 93.3,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 11.1,
+     "end": 15.66
+    },
+    {
+     "score": 98.1,
+     "flags": [],
+     "start": 16.2,
+     "end": 21.62
+    },
+    {
+     "score": 93.6,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 22.4,
+     "end": 25.58
+    },
+    {
+     "score": 90.1,
+     "flags": [],
+     "start": 26.16,
+     "end": 28.64
+    },
+    {
+     "score": 98.2,
+     "flags": [],
+     "start": 28.64,
+     "end": 35.4
+    },
+    {
+     "score": 93.6,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 36.08,
+     "end": 38.5
+    },
+    {
+     "score": 100.0,
+     "flags": [],
+     "start": 39.06,
+     "end": 44.32
+    },
+    {
+     "score": 94.1,
+     "flags": [],
+     "start": 45.04,
+     "end": 48.78
+    }
+   ]
+  },
+  {
+   "name": "furnace_c_heard",
+   "total": 92.0,
+   "lines": [
+    {
+     "score": 94.2,
+     "flags": [],
+     "start": 0.12,
+     "end": 3.18
+    },
+    {
+     "score": 84.7,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 3.74,
+     "end": 7.54
+    },
+    {
+     "score": 83.8,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 8.16,
+     "end": 10.3
+    },
+    {
+     "score": 94.0,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 11.24,
+     "end": 15.9
+    },
+    {
+     "score": 99.0,
+     "flags": [],
+     "start": 16.42,
+     "end": 21.98
+    },
+    {
+     "score": 93.9,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 22.8,
+     "end": 25.96
+    },
+    {
+     "score": 89.3,
+     "flags": [],
+     "start": 26.54,
+     "end": 28.98
+    },
+    {
+     "score": 86.4,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 29.54,
+     "end": 35.84
+    },
+    {
+     "score": 92.9,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 36.58,
+     "end": 39.06
+    },
+    {
+     "score": 99.3,
+     "flags": [],
+     "start": 39.58,
+     "end": 44.96
+    },
+    {
+     "score": 94.9,
+     "flags": [],
+     "start": 45.58,
+     "end": 49.44
+    }
+   ]
+  }
+ ]
+}

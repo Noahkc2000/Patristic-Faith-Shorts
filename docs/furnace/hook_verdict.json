@@ -1,0 +1,43 @@
+{
+  "_how": "Look at out/qa/furnace_opening_strip.jpg (top row 0 to 0.73 s, every 2nd frame; bottom row 0.8 to 1.9 s; each frame is 216 px wide: multiply by 5 for picture pixels). Answer as a stranger with a thumb on the screen. Only VERY ENGAGING passes.",
+  "frames": [
+    "007cd0a58381ffff",
+    "007ce0e50199feff",
+    "007ce2e18b93fbff",
+    "003c7ab1c39fdeff"
+  ],
+  "happens": "The first of three tied men is already falling into the fire toward us on frame 0; he plunges in by half a second, the flames leap where he went, and the second man is thrown in after him.",
+  "mover": "the second tied man (green robe, red cap): he stands at the right on frame 0 and at 1 s is in the air, tipped over, falling toward the middle of the frame (the first man, in blue, has already gone under by then)",
+  "mover_from": [
+    620,
+    560,
+    950,
+    1160
+  ],
+  "mover_to": [
+    380,
+    560,
+    720,
+    1260
+  ],
+  "alive": "the second man plunges into the flames (1.0 to 1.5 s), the fire leaps where he went in (1.3 s), and the third is shoved and goes on the word 'thrown' (1.8 s); a soldier's arms come out after each push",
+  "face_change": "the youngest (Meshach) watches the first man fall: his brows lift and his mouth opens in worry (0.1 to 0.45 s), then he sets his face again before his own turn",
+  "unfinished": "at 1 s the second man is in mid-air and the third still stands tied on the edge: the viewer waits for him, and for what the fire does to them",
+  "clear": "yes: he is whole in frame at both moments, nothing between him and the lens but the low flames at the bottom, and he comes to rest in the middle-left above the bottom zone and left of YouTube's buttons. Behind him: two soldiers, pale ground and a far awning (busy, not plain)",
+  "beats_best": "Joseph's opening is one close face whose eyes open. This one has no close face, but it is a picture every Christian knows in one second (three tied men, a furnace), it is bright (blue against orange), the bodies come TOWARD the viewer and there is something new at 0.5, 1.0, 1.3 and 1.8 s, with the question on screen from frame 0. I judge it at least as strong. Honest limit: on our six measured videos more movement did not go with more viewers staying, so this is a craft judgement, not a prediction.",
+  "weakest": "the men fall like stiff boards (a tilt, no cloth or hair moving), the two soldiers behind hardly act, and the flame that leaps after each plunge is one clean shape rather than a splash",
+  "verdict": "VERY ENGAGING",
+  "_fields": {
+    "happens": "ONE sentence with a verb: what HAPPENS in the first second (cover the words; a zoom, a label, a thing hanging or a man standing is not an event)",
+    "mover": "what moves, e.g. \"the sling stone\"",
+    "mover_from": "its box on FRAME 0 in the finished 1080x1920 picture: [left, top, right, bottom]. If the event is a face changing: the face",
+    "mover_to": "its box at 1.0 s: [left, top, right, bottom] (the same box for a face)",
+    "alive": "what still moves between 1 s and 2 s besides the camera (a creep, a count, a second change). \"nothing\" is a fail",
+    "face_change": "whose face changes because of it and when (\"scorn to alarm at 0.4 s\"), or \"\" if none",
+    "unfinished": "what is NOT finished at 1 s: what the viewer waits to see",
+    "clear": "is the moving thing whole in frame, in clear air (nothing between it and what it acts on), outside YouTube's cover zones? Say what is behind it",
+    "beats_best": "beside the strip of the best opening so far (Joseph, 70.3 % stayed): would this one stop a thumb at least as well, and why",
+    "weakest": "the weakest thing still in it (there always is one; an empty answer is not honest)",
+    "verdict": "VERY ENGAGING | GOOD | NOT YET"
+  }
+}

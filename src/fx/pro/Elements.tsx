@@ -125,7 +125,7 @@ const tonguePath = (cx: number, by: number, w: number, h: number, t: number, see
   }
   return d + ' Z';
 };
-export const Flame: React.FC<FlameProps> = ({t, x, y, w = 90, h = 220, tongues = 4, glow = true, onTwos = true, palette = 'fire', o = 1, seed = 'flame'}) => {
+export const Flame: React.FC<FlameProps & {/** opt-in (2026-12-21): no white-hot ellipse at the base (for flames that stand in a row, where the bases read as eggs) and a chosen softness in px */ noBase?: boolean; soft?: number}> = ({t, x, y, w = 90, h = 220, tongues = 4, glow = true, onTwos = true, palette = 'fire', o = 1, seed = 'flame', noBase = false, soft}) => {
   const id = fxId('flame', seed);
   const P = PAL[palette];
   const tt = onTwos ? stepped(t, 12) : t;
@@ -161,10 +161,10 @@ export const Flame: React.FC<FlameProps> = ({t, x, y, w = 90, h = 220, tongues =
           <ellipse cx={x} cy={y - h * 0.35} rx={w * 2.6 * f} ry={h * 1.25 * f} fill={`url(#${id}g)`} />
         </g>
       )}
-      <defs><filter id={`${id}s`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={Math.max(0.6, w * 0.012)} /></filter></defs>
+      <defs><filter id={`${id}s`} x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={soft ?? Math.max(0.6, w * 0.012)} /></filter></defs>
       <g filter={`url(#${id}s)`}>{layers}{licks}</g>
       {/* hot base: where fuel meets flame the colour is whitest */}
-      <ellipse cx={x} cy={y - h * 0.04} rx={w * 0.32} ry={h * 0.05} fill={P.core} opacity={0.6 * clamp01(f)} />
+      {!noBase && <ellipse cx={x} cy={y - h * 0.04} rx={w * 0.32} ry={h * 0.05} fill={P.core} opacity={0.6 * clamp01(f)} />}
     </g>
   );
 };

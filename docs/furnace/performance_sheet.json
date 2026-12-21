@@ -1,0 +1,243 @@
+{
+ "name": "furnace",
+ "script": "voiceover/scripts/furnace.txt",
+ "base_lps": 11.6,
+ "total_s": 48.8,
+ "planned_pause_before": 11,
+ "pause_range": [
+  0.4,
+  0.9
+ ],
+ "gap_cap": 0.48,
+ "lines": [
+  {
+   "k": 1,
+   "line": "Three men were tied up and thrown into a furnace.",
+   "role": "hook",
+   "lps": 12.5,
+   "pace": "quick",
+   "wpm": 192,
+   "words": 10,
+   "letters": 39,
+   "dur": 3.12,
+   "start": 0.0,
+   "stress": [
+    "tied",
+    "furnace"
+   ],
+   "gap_before": 0.0,
+   "planned_pause": false,
+   "note": "Quick and sure. No pause inside it. The key word lands by 1.2 s.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 2,
+   "line": "They walked out alive. You'd guess the fire burned nothing.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 145,
+   "words": 10,
+   "letters": 48,
+   "dur": 4.14,
+   "start": 3.4,
+   "stress": [
+    "nothing"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 3,
+   "line": "But it killed the soldiers who threw them in.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 170,
+   "words": 9,
+   "letters": 36,
+   "dur": 3.19,
+   "start": 7.82,
+   "stress": [
+    "soldiers"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 4,
+   "line": "Shadrach, Meshach and Abednego would not bow to the king's gold statue.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 141,
+   "words": 12,
+   "letters": 58,
+   "dur": 5.1,
+   "start": 11.28,
+   "stress": [
+    "bow"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 5,
+   "line": "They told him: \"Our God can save us. But even if He doesn't, we will not bow.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 191,
+   "words": 17,
+   "letters": 56,
+   "dur": 5.34,
+   "start": 16.66,
+   "stress": [
+    "even",
+    "bow"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 6,
+   "line": "Furious, he made the furnace seven times hotter.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 139,
+   "words": 8,
+   "letters": 39,
+   "dur": 3.46,
+   "start": 22.28,
+   "stress": [
+    "furnace",
+    "seven"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 7,
+   "line": "But when he looked into the fire, he jumped up.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 183,
+   "words": 10,
+   "letters": 36,
+   "dur": 3.29,
+   "start": 26.02,
+   "stress": [
+    "jumped"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 8,
+   "line": "\"Didn't we throw in three? I see four, walking in the fire. And the fourth looks like a god.\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 177,
+   "words": 19,
+   "letters": 69,
+   "dur": 6.43,
+   "start": 29.59,
+   "stress": [
+    "four",
+    "god"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 9,
+   "line": "The king said their God had sent an angel.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 190,
+   "words": 9,
+   "letters": 33,
+   "dur": 2.84,
+   "start": 36.3,
+   "stress": [
+    "God",
+    "angel"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 10,
+   "line": "They came out. Hair not singed. Clothes not burned. No smell of smoke.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 168,
+   "words": 13,
+   "letters": 54,
+   "dur": 4.66,
+   "start": 39.42,
+   "stress": [
+    "not",
+    "smoke"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 11,
+   "line": "On those three, the fire burned one thing: the ropes.",
+   "role": "payoff",
+   "lps": 10.2,
+   "pace": "slow",
+   "wpm": 142,
+   "words": 10,
+   "letters": 41,
+   "dur": 4.22,
+   "start": 44.63,
+   "stress": [
+    "one",
+    "ropes"
+   ],
+   "gap_before": 0.55,
+   "planned_pause": true,
+   "note": "The slowest line. Level, not loud. Stop cleanly on the last word (no trailing breath).",
+   "watch": [],
+   "respell": []
+  }
+ ],
+ "send_text": "Three men were tied up and thrown into a furnace.\nThey walked out alive. You'd guess the fire burned nothing.\nBut it killed the soldiers who threw them in.\nShadrach, Meshach and Abednego would not bow to the king's gold statue.\nThey told him: \"Our God can save us. But even if He doesn't, we will not bow.\"\nFurious, he made the furnace seven times hotter.\nBut when he looked into the fire, he jumped up.\n\"Didn't we throw in three? I see four, walking in the fire. And the fourth looks like a god.\"\nThe king said their God had sent an angel.\nThey came out. Hair not singed. Clothes not burned. No smell of smoke...\nOn those three, the fire burned one thing: the ropes.",
+ "faults": []
+}

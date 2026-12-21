@@ -1,0 +1,265 @@
+{
+ "_how": "Fill this in BEFORE the cold read. Each idea is a list of words that would show the idea is there; any one counts.",
+ "script": "voiceover/scripts/furnace.txt",
+ "message": "Three men were thrown tied into a furnace for refusing to bow; the fire was real (it killed the soldiers) but on them it burned only the ropes that tied them, and a fourth figure was with them in the fire.",
+ "message_ideas": [
+  [
+   "rope",
+   "ropes",
+   "tied",
+   "bound",
+   "untied",
+   "free",
+   "freed",
+   "loose",
+   "bonds"
+  ],
+  [
+   "fire",
+   "furnace",
+   "burn",
+   "burned"
+  ],
+  [
+   "bow",
+   "statue",
+   "refuse",
+   "refused",
+   "faith",
+   "God",
+   "trust"
+  ]
+ ],
+ "hook_question": "What did the fire burn?",
+ "hook_answer_ideas": [
+  [
+   "rope",
+   "ropes",
+   "what tied them",
+   "bonds",
+   "the ties"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "says": "Three men were tied up and thrown into a furnace.",
+   "why_ideas": [
+    [
+     "tied",
+     "furnace",
+     "thrown"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "says": "They walked out alive.",
+   "why_ideas": [
+    [
+     "alive",
+     "survived",
+     "lived"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "says": "You'd guess the fire burned nothing.",
+   "why_ideas": [
+    [
+     "guess",
+     "think",
+     "nothing",
+     "assume",
+     "expect"
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "says": "But it killed the soldiers who threw them in.",
+   "why_ideas": [
+    [
+     "hot",
+     "real",
+     "killed",
+     "soldiers"
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "says": "On those three, it burned one thing.",
+   "why_ideas": [
+    [
+     "one thing",
+     "only one",
+     "exactly one"
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "says": "Shadrach, Meshach and Abednego would not bow to the king's gold statue.",
+   "why_ideas": [
+    [
+     "bow",
+     "statue",
+     "refused",
+     "would not",
+     "worship"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "says": "They told him: \"Our God can save us.",
+   "why_ideas": [
+    [
+     "God",
+     "save",
+     "trust"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "says": "But even if He does not, we will not bow.\"",
+   "why_ideas": [
+    [
+     "even if",
+     "not bow",
+     "refuse",
+     "anyway"
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "says": "So he made the furnace seven times hotter.",
+   "why_ideas": [
+    [
+     "angry",
+     "anger",
+     "because",
+     "refused",
+     "hotter",
+     "punish",
+     "so"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "says": "But the king looked into the fire and jumped to his feet.",
+   "why_ideas": [
+    [
+     "saw",
+     "surprise",
+     "shock",
+     "four",
+     "looked"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "says": "\"Didn't we throw in three?",
+   "why_ideas": [
+    [
+     "three"
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "says": "I see four, walking.",
+   "why_ideas": [
+    [
+     "four",
+     "walking",
+     "extra",
+     "another"
+    ]
+   ]
+  },
+  {
+   "id": "s13",
+   "says": "The fourth looks like a son of the gods.\"",
+   "why_ideas": [
+    [
+     "god",
+     "gods",
+     "son",
+     "angel",
+     "divine",
+     "fourth"
+    ]
+   ]
+  },
+  {
+   "id": "s14",
+   "says": "They came out.",
+   "why_ideas": [
+    [
+     "out",
+     "came out",
+     "walked out"
+    ]
+   ]
+  },
+  {
+   "id": "s15",
+   "says": "Hair not singed.",
+   "why_ideas": [
+    [
+     "hair",
+     "unharmed",
+     "not"
+    ]
+   ]
+  },
+  {
+   "id": "s16",
+   "says": "Clothes not burned.",
+   "why_ideas": [
+    [
+     "clothes",
+     "unharmed",
+     "not"
+    ]
+   ]
+  },
+  {
+   "id": "s17",
+   "says": "Not even the smell of smoke.",
+   "why_ideas": [
+    [
+     "smoke",
+     "smell"
+    ]
+   ]
+  },
+  {
+   "id": "s18",
+   "says": "The fire burned one thing: the ropes.",
+   "why_ideas": [
+    [
+     "rope",
+     "ropes",
+     "tied",
+     "only",
+     "one thing"
+    ]
+   ]
+  }
+ ],
+ "open_questions": [
+  [
+   "the comment question, as words"
+  ]
+ ],
+ "known_terms": [],
+ "_steps_how": "Keep only the steps where something HAPPENS or is CLAIMED and a viewer could ask \"why?\". Delete the rest. An empty why_ideas means: no why needed."
+}

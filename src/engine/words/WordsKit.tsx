@@ -190,10 +190,13 @@ const Board: React.FC<{x: number; y: number; w: number; h: number; t: number; at
   t < at ? null : <div style={{position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 10, background: `linear-gradient(180deg, ${WORD_COL.page}, ${WORD_COL.pageEdge})`, boxShadow: '0 18px 40px rgba(0, 0, 0, 0.42)', transform: `scale(${pop(t, at, fps, 6, 0.92).toFixed(4)})`}}>{children}</div>;
 
 /** ONE LABEL on the picture (a verse reference, a layer tag, a name): bold capitals with an outline, popped in, cut out. */
-export const Label: React.FC<{text: string; at: number; until?: number; x?: number; y?: number; size?: number; color?: string; anchor?: 'start' | 'middle' | 'end'; t?: number}> = ({text, at, until, x = 470, y = 420, size, color, anchor, t: tp}) => {
+/* opt-in (furnace, 2026-12-21; defaults unchanged): `ats` + `i` make this label one of a SERIES that arrives one by one (the
+   three names, a tally): an older one goes quiet once two newer have come, as in the diagram kit. `g` marks labels that are
+   ONE thing to read (a count "1 2 3" written over three heads). */
+export const Label: React.FC<{text: string; at: number; until?: number; x?: number; y?: number; size?: number; color?: string; anchor?: 'start' | 'middle' | 'end'; t?: number; ats?: number[]; i?: number; g?: string}> = ({text, at, until, x = 470, y = 420, size, color, anchor, t: tp, ats, i, g}) => {
   const {t, fps} = useT(tp);
   if (t < at || (until !== undefined && t >= until)) return <TextScan />;
-  return <><TextScan /><Item text={text} x={x} y={y} ats={[at]} i={0} t={t} fps={fps} size={size} color={color} anchor={anchor} g={'label:' + text} /></>;
+  return <><TextScan /><Item text={text} x={x} y={y} ats={ats ?? [at]} i={ats ? i ?? 0 : 0} t={t} fps={fps} size={size} color={color} anchor={anchor} g={g ?? 'label:' + text} /></>;
 };
 
 /** A LEDGER: what is owed, row by row, and the total. Rows appear on their words; a row can be struck out (paid). */
