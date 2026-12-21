@@ -3,13 +3,15 @@
 File to upload: `out/cana/cana_v5.mp4` (1080×1920, 30 fps, 48.7 s, −14.1 LUFS, true peak −1.5 dB).
 
 ## Title
-How Much Wine Did Jesus Make at Cana?
+Jesus Turned Water Into Wine. But How Much?
 
-(Alternatives, if the first one under-performs after 48 h: "Jesus Made Far Too Much Wine" · "Six Stone Jars at Cana".)
+(Why: it names the story everyone knows in the words people search, "water into wine", and asks the question without
+giving the number away. Alternatives, if it under-performs after 48 h: "How Much Wine Did Jesus Make at Cana?" ·
+"Jesus Made Far Too Much Wine".)
 
 ## Description (1–2 sentences, one sources line, 3 hashtags)
-John counted six stone jars of twenty to thirty gallons each: far more wine than one village wedding needed. The prophets
-had said the hills would flow with wine on the day God came to rescue His people.
+John counted six stone jars of twenty to thirty gallons each. That is far more wine than one village wedding could
+drink, and the prophets had said the hills would flow with wine on the day God came to rescue His people.
 
 Sources: John 2:1-11; Amos 9:13-14; Joel 3:18; Isaiah 25:6. Full list in the pinned comment.
 
