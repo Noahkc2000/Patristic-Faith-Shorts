@@ -28,13 +28,18 @@ export type KitPropProps = {
   id: string; x: number; groundY: number; /** px per rig unit: use the scale of the people in the same shot */ k?: number;
   flip?: boolean; /** degrees it leans (a staff against a wall, a jar tipped over) */ lean?: number;
   lit?: boolean; t?: number; seed?: number;
+  /** opt-in (cana v5): draw at EXACTLY `k`. By default the drawing's scale is rounded to one decimal place (0.64 is drawn at
+      0.6), which is up to 8 % off and makes the thing JUMP in size when `k` changes over time (a camera move, a 3D floor). Pass
+      it on every prop whose size changes during a shot or that stands on a 3D floor. Default off: finished videos unchanged. */
+  exact?: boolean;
   /** false = no contact shadow (it is on a table that already has one) */ shadow?: boolean;
   /** it hangs on a wall peg: a peg is drawn above it and its shadow falls on the wall, not the floor */ hang?: boolean;
   /** 0..1 darker (hue-neutral), to sit the object into a dim room */ dim?: number;
   /** it stands in a small niche cut into the wall: the recess and its sill are drawn behind it */ niche?: boolean;
 };
 /** An object standing, leaning, lying or hanging, at its true size. (x, groundY) = the middle of its base. */
-export const KitProp: React.FC<KitPropProps> = ({id, x, groundY, k = 1, flip, lean = 0, lit, t = 0, seed = 0, shadow = true, hang, dim = 0, niche}) => {
+export const KitProp: React.FC<KitPropProps> = ({id, x, groundY, k = 1, flip, lean = 0, lit, t = 0, seed = 0, shadow = true, hang, dim = 0, niche, exact}) => {
+  const fk = (n: number) => (exact ? Math.round(n * 10000) / 10000 : f(n));
   const art = ART[id];
   if (!art) throw new Error(`prop kit: no drawing for "${id}"`);
   const {W, H} = propSize(id), lay = !hang && !lean ? LAY[id] ?? 0 : 0, foot = FOOT[id] ?? [0, 1];
@@ -61,7 +66,7 @@ export const KitProp: React.FC<KitPropProps> = ({id, x, groundY, k = 1, flip, le
         <g transform={`translate(${f(x + 7 * k)} ${f(groundY + 9 * k)}) scale(${f(k * (flip ? -1 : 1))} ${f(k)})`} opacity={0.2} style={{filter: 'brightness(0)'}}>{art(W, H, {t, lit: false, seed})}</g>
         {id !== 'torch' && <rect x={f(x - 3 * k)} y={f(groundY - (H + 9) * k)} width={f(6 * k)} height={f(13 * k)} rx={f(2 * k)} fill="#6B4320" stroke="#1B1611" strokeWidth={f(Math.max(1.2, 2.2 * k))} />}
       </g>}
-      <g transform={`${place} scale(${f(k * (flip && !lay ? -1 : 1))} ${f(k)})`}>{art(W, H, {t, lit, seed})}</g>
+      <g transform={`${place} scale(${fk(k * (flip && !lay ? -1 : 1))} ${fk(k)})`}>{art(W, H, {t, lit, seed})}</g>
       {hang && id === 'torch' && <g>{/* the iron ring of a wall bracket, across the shaft */}
         <rect x={f(x - (W / 2 + 5) * k)} y={f(groundY - H * 0.42 * k)} width={f((W + 10) * k)} height={f(7 * k)} rx={f(2.5 * k)} fill="#4A4A4E" stroke="#1B1611" strokeWidth={f(Math.max(1.2, 2.2 * k))} />
         <rect x={f(x - (W / 2 + 4) * k)} y={f(groundY - H * 0.1 * k)} width={f((W + 8) * k)} height={f(6 * k)} rx={f(2.5 * k)} fill="#4A4A4E" stroke="#1B1611" strokeWidth={f(Math.max(1.2, 2.2 * k))} />

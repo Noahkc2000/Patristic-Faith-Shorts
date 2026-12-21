@@ -52,7 +52,16 @@ export const Stream: React.FC<{t: number; x0: number; y0: number; x1: number; y1
 
 /** a clay dipper-juglet (the kind used to draw from big jars) in its own frame: the base at (0, 0), the mouth up; tilted
     by `tilt` degrees about the base; `lip` gives where its mouth is in the same frame (for the stream) */
-export const juglet = {lip: (tilt: number, s = 1): [number, number] => { const a = (tilt * Math.PI) / 180; return [Math.sin(a) * 88 * s, -Math.cos(a) * 88 * s]; }};
+const jRot = (x: number, y: number, tilt: number, s: number): [number, number] => { const a = (tilt * Math.PI) / 180; return [(x * Math.cos(a) - y * Math.sin(a)) * s, (x * Math.sin(a) + y * Math.cos(a)) * s]; };
+export const juglet = {
+  lip: (tilt: number, s = 1): [number, number] => jRot(0, -88, tilt, s),
+  /** the low edge of the mouth when it is tipped: the liquid leaves HERE (the side away from the handle) */
+  pour: (tilt: number, s = 1): [number, number] => jRot(17, -90, tilt, s),
+  /** the middle of its loop handle, from the base (a fist closes HERE: the juglet hangs from the hand, it is not pasted under it) */
+  handle: (tilt: number, s = 1): [number, number] => jRot(-36, -50, tilt, s),
+  /** the base, when the fist at (hx, hy) holds the handle */
+  baseFor: (hx: number, hy: number, tilt: number, s = 1): [number, number] => { const h = jRot(-36, -50, tilt, s); return [hx - h[0], hy - h[1]]; },
+};
 export const Juglet: React.FC<{x: number; y: number; tilt?: number; s?: number; wine?: number}> = ({x, y, tilt = 0, s = 1, wine = 0}) => (
   <g transform={`translate(${f(x)} ${f(y)}) rotate(${f(tilt)}) scale(${f(s)})`} strokeLinejoin="round">
     <path d="M -18 0 Q -40 -10 -40 -38 Q -40 -64 -14 -70 L -12 -84 Q -14 -90 -20 -92 L 20 -92 Q 14 -90 12 -84 L 14 -70 Q 40 -64 40 -38 Q 40 -10 18 0 Z" fill="#A8603A" stroke="#1B1611" strokeWidth={5} />
@@ -64,46 +73,86 @@ export const Juglet: React.FC<{x: number; y: number; tilt?: number; s?: number; 
   </g>
 );
 
-/** THE JAR SEEN FROM ABOVE (shot "to the brim"): the chalk rim of a stone jar filling most of the frame, the water climbing
-    the last finger to the rim and trembling there, the jug's stream from the top right (the jug held by a servant just out
-    of frame). `fill` 0..1 = how far below the rim (0 = 12 cm down, 1 = at the brim); `pour` 0..1 the stream. */
-export const JarMouth: React.FC<{t: number; fill: number; pour: number; cx?: number; cy?: number; R?: number}> = ({t, fill, pour, cx = 540, cy = 1000, R = 420}) => {
-  const ry = R * 0.62, inner = R * 0.8, iry = ry * 0.8;
-  // the water surface: smaller and lower when deep (the jar narrows below the shoulder of the mouth), the full ellipse at the brim
-  const k = c01(fill), wr = inner * (0.86 + 0.14 * k), wry = iry * (0.86 + 0.14 * k), wy = cy + (1 - k) * 46;
-  const tremble = k > 0.96 ? Math.sin(t * 22) * 1.4 : 0;
-  const rings = Array.from({length: 4}).map((_, i) => {
-    const ph = ((t * 1.6 + i / 4) % 1);
-    return <ellipse key={i} cx={f(cx + 120)} cy={f(wy - 40)} rx={f(20 + ph * 170)} ry={f((20 + ph * 170) * 0.6)} fill="none" stroke={WATER.hi} strokeWidth={f(3 * (1 - ph) * pour)} opacity={0.8 * (1 - ph)} />;
-  });
+/** the packed-earth floor of the courtyard seen from above, with the foot of a wall across the top (shots "to the brim" and
+    "why so much"). `warm` = late sun; otherwise the cool light of the cloud. `shadeTo` = the wall's shadow reaches this far down. */
+export const YardFloor: React.FC<{warm?: boolean; wallY?: number; shadeTo?: number; seed?: number}> = ({warm, wallY = 210, shadeTo = 0, seed = 3}) => {
+  const C = warm ? {floor: '#B99A6E', dark: '#8F7450', lite: '#D0B284', wall: '#D8C29A', wallD: '#A88E66', shade: '#3A2A1C'} : {floor: '#8F8C82', dark: '#6E6C66', lite: '#A6A49A', wall: '#B4B2A8', wallD: '#86847C', shade: '#22262A'};
+  const stones = Array.from({length: 46}).map((_, i) => { const x = h01(seed * 7 + i) * 1080, y = wallY + 40 + h01(seed * 11 + i) * (1920 - wallY - 40), r = 5 + h01(seed * 13 + i) * 9 * (0.5 + y / 1920);
+    return <ellipse key={i} cx={f(x)} cy={f(y)} rx={f(r)} ry={f(r * 0.6)} fill={i % 3 ? C.dark : C.lite} opacity={0.45} />; });
+  const joints = Array.from({length: 7}).map((_, i) => { const y = wallY + 150 + i * 250 + h01(seed + i) * 60, b = (h01(seed * 3 + i) - 0.5) * 70;
+    return <path key={i} d={`M -20 ${f(y)} Q ${f(300 + b * 2)} ${f(y + b)} 560 ${f(y - b * 0.4)} T 1100 ${f(y + b * 0.6)}`} fill="none" stroke={C.dark} strokeWidth={f(3 + i * 0.5)} opacity={0.32} />; });
   return (
     <g>
-      {/* the stone body seen past the rim, dark ground around it */}
-      <ellipse cx={cx} cy={cy + 120} rx={R * 1.18} ry={ry * 1.5} fill="#CFC6B2" stroke="#1B1611" strokeWidth={8} />
-      <ellipse cx={cx + 60} cy={cy + 160} rx={R * 1.05} ry={ry * 1.25} fill="#B5AA94" opacity={0.6} />
+      <defs><linearGradient id={`yf${seed}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={C.shade} stopOpacity={0.5} /><stop offset="1" stopColor={C.shade} stopOpacity={0} /></linearGradient></defs>
+      <rect width={1080} height={1920} fill={C.floor} />
+      {joints}{stones}
+      {/* the foot of the wall: two courses of stone, a dark line where it meets the ground */}
+      <rect width={1080} height={wallY} fill={C.wall} />
+      {[0.36, 0.72].map((u, i) => <path key={i} d={`M 0 ${f(wallY * u)} H 1080`} stroke={C.wallD} strokeWidth={4} opacity={0.6} />)}
+      {Array.from({length: 9}).map((_, i) => <path key={i} d={`M ${f(60 + i * 128 + (i % 2) * 50)} ${f(i % 2 ? wallY * 0.36 : wallY * 0.72)} v ${f(wallY * 0.3)}`} stroke={C.wallD} strokeWidth={4} opacity={0.5} />)}
+      <rect y={wallY - 5} width={1080} height={10} fill="#1B1611" opacity={0.7} />
+      <rect y={wallY} width={1080} height={Math.max(150, shadeTo - wallY)} fill={`url(#yf${seed})`} />
+    </g>
+  );
+};
+
+/** ONE STONE JAR SEEN FROM ABOVE at any size: the chalk rim, the dark inside, the liquid. `fill` 0..1 = how far below the
+    rim (0 = a hand down, 1 = at the brim). `wine` = red wine instead of water. Everything is in parts of `R`. */
+export const JarTop: React.FC<{t: number; cx: number; cy: number; R: number; fill?: number; wine?: boolean; seed?: number; shadow?: boolean}> = ({t, cx, cy, R, fill = 1, wine, seed = 0, shadow = true}) => {
+  const u = R / 420, ry = R * 0.62, inner = R * 0.8, iry = ry * 0.8, L = wine ? WINE : WATER;
+  // the surface: smaller and lower when deep (the jar narrows below the shoulder of the mouth), the full ellipse at the brim
+  const k = c01(fill), wr = inner * (0.86 + 0.14 * k), wry = iry * (0.86 + 0.14 * k), wy = cy + (1 - k) * 46 * u;
+  const tremble = k > 0.96 ? Math.sin(t * (wine ? 5 : 22) + seed * 1.7) * (wine ? 0.9 : 1.4) * u : 0, sw = Math.max(2.5, 8 * u);
+  const glint = 0.5 + 0.5 * Math.sin(t * 1.3 + seed * 2.1);
+  return (
+    <g>
+      {shadow && <ellipse cx={f(cx + 70 * u)} cy={f(cy + 300 * u)} rx={f(R * 1.3)} ry={f(ry * 1.25)} fill="#1B1611" opacity={0.26} />}
+      {/* the stone body seen past the rim */}
+      <ellipse cx={cx} cy={f(cy + 120 * u)} rx={f(R * 1.18)} ry={f(ry * 1.5)} fill="#CFC6B2" stroke="#1B1611" strokeWidth={f(sw)} />
+      <ellipse cx={f(cx + 60 * u)} cy={f(cy + 160 * u)} rx={f(R * 1.05)} ry={f(ry * 1.25)} fill="#B5AA94" opacity={0.6} />
       {/* turned band lines on the shoulder (a lathe-turned jar) */}
-      {[1.08, 1.15].map((m, i) => <ellipse key={i} cx={cx} cy={cy + 70 + i * 40} rx={R * m} ry={ry * m} fill="none" stroke="#9A907C" strokeWidth={3} />)}
+      {[1.08, 1.15].map((m, i) => <ellipse key={i} cx={cx} cy={f(cy + (70 + i * 40) * u)} rx={f(R * m)} ry={f(ry * m)} fill="none" stroke="#9A907C" strokeWidth={f(Math.max(1.4, 3 * u))} />)}
       {/* the rim: a thick chalk lip */}
-      <ellipse cx={cx} cy={cy} rx={R} ry={ry} fill="#E8E1D0" stroke="#1B1611" strokeWidth={8} />
+      <ellipse cx={cx} cy={cy} rx={R} ry={f(ry)} fill="#E8E1D0" stroke="#1B1611" strokeWidth={f(sw)} />
       {/* inside: dark wall going down */}
-      <ellipse cx={cx} cy={cy + 6} rx={inner} ry={iry} fill="#3A3428" stroke="#1B1611" strokeWidth={5} />
-      <ellipse cx={cx - 30} cy={cy + 2} rx={inner * 0.94} ry={iry * 0.86} fill="#5A5242" opacity={0.6} />
-      {/* the water */}
-      <ellipse cx={cx} cy={f(wy + tremble)} rx={f(wr)} ry={f(wry)} fill={WATER.deep} stroke={WATER.line} strokeWidth={4} />
-      <ellipse cx={cx - 40} cy={f(wy - 10 + tremble)} rx={f(wr * 0.78)} ry={f(wry * 0.6)} fill={WATER.body} opacity={0.55} />
-      {/* the sky and the rim mirrored in it */}
-      <path d={`M ${f(cx - wr * 0.7)} ${f(wy - wry * 0.35)} Q ${f(cx - wr * 0.1)} ${f(wy - wry * 0.75)} ${f(cx + wr * 0.55)} ${f(wy - wry * 0.45)}`} fill="none" stroke={WATER.hi} strokeWidth={10} strokeLinecap="round" opacity={0.7} />
-      {pour > 0.02 && rings}
+      <ellipse cx={cx} cy={f(cy + 6 * u)} rx={f(inner)} ry={f(iry)} fill="#3A3428" stroke="#1B1611" strokeWidth={f(Math.max(2, 5 * u))} />
+      <ellipse cx={f(cx - 30 * u)} cy={f(cy + 2 * u)} rx={f(inner * 0.94)} ry={f(iry * 0.86)} fill="#5A5242" opacity={0.6} />
+      {/* the liquid */}
+      <ellipse cx={cx} cy={f(wy + tremble)} rx={f(wr)} ry={f(wry)} fill={L.deep} stroke={L.line} strokeWidth={f(Math.max(1.6, 4 * u))} />
+      <ellipse cx={f(cx - 40 * u)} cy={f(wy - 10 * u + tremble)} rx={f(wr * 0.78)} ry={f(wry * 0.6)} fill={L.body} opacity={wine ? 0.8 : 0.55} />
+      {/* the sky mirrored in it */}
+      <path d={`M ${f(cx - wr * 0.7)} ${f(wy - wry * 0.35)} Q ${f(cx - wr * 0.1)} ${f(wy - wry * 0.75)} ${f(cx + wr * 0.55)} ${f(wy - wry * 0.45)}`} fill="none" stroke={L.hi} strokeWidth={f(Math.max(2, 10 * u))} strokeLinecap="round" opacity={wine ? 0.45 + 0.3 * glint : 0.7} />
       {/* the meniscus at the brim: a bright line along the rim once it is full */}
-      {k > 0.9 && <ellipse cx={cx} cy={cy + 6} rx={inner} ry={iry} fill="none" stroke={WATER.hi} strokeWidth={f(5 * (k - 0.9) * 10)} opacity={0.9} />}
-      {/* the pour from the top right: the jug's lip just inside the frame, the servant holding it is beyond the edge */}
-      {pour > 0.02 && <g>
-        <Stream t={t} x0={1010} y0={250} x1={cx + 120} y1={wy - 40} w={30} on={pour} seed={4} />
-        <g transform="translate(1110 170) rotate(128)">
-          <path d="M -70 -10 Q -92 -120 -40 -170 L 40 -170 Q 92 -120 70 -10 Q 60 30 0 34 Q -60 30 -70 -10 Z" fill="#B0683E" stroke="#1B1611" strokeWidth={7} />
-          <path d="M -34 -170 L -30 -196 L 30 -196 L 34 -170 Z" fill="#9A5634" stroke="#1B1611" strokeWidth={6} />
-        </g>
-      </g>}
+      {k > 0.9 && <ellipse cx={cx} cy={f(cy + 6 * u)} rx={f(inner)} ry={f(iry)} fill="none" stroke={L.hi} strokeWidth={f(Math.max(1.2, 5 * (k - 0.9) * 10 * u))} opacity={wine ? 0.6 : 0.9} />}
+    </g>
+  );
+};
+
+/** THE JAR SEEN FROM ABOVE (shot "to the brim"): the chalk rim of a stone jar filling most of the frame, the water climbing
+    the last finger to the rim and trembling there. The water comes from a clay jug tipped at the top right: its mouth and
+    half its body are in the picture (the servant holding its base is just past the corner), so the stream has a source. */
+export const JarMouth: React.FC<{t: number; fill: number; pour: number; cx?: number; cy?: number; R?: number}> = ({t, fill, pour, cx = 540, cy = 1000, R = 420}) => {
+  const k = c01(fill), wy = cy + (1 - k) * 46 * (R / 420), lx = cx + 120, ly = wy - 40;
+  const rings = Array.from({length: 4}).map((_, i) => {
+    const ph = ((t * 1.6 + i / 4) % 1);
+    return <ellipse key={i} cx={f(lx)} cy={f(ly)} rx={f(20 + ph * 170)} ry={f((20 + ph * 170) * 0.6)} fill="none" stroke={WATER.hi} strokeWidth={f(3 * (1 - ph) * pour)} opacity={0.8 * (1 - ph)} />;
+  });
+  /* the jug: its base toward the top right corner, its mouth pointing down and left at the jar. It tips back up as the pour stops. */
+  const rot = -128 + 26 * (1 - c01(pour)), a = (rot * Math.PI) / 180, bx = 1085, by = 125, mouth: [number, number] = [bx + Math.sin(a) * 200, by - Math.cos(a) * 200];
+  return (
+    <g>
+      <JarTop t={t} cx={cx} cy={cy} R={R} fill={fill} />
+      {pour > 0.02 && rings}
+      {pour > 0.02 && <Stream t={t} x0={mouth[0]} y0={mouth[1]} x1={lx} y1={ly} w={30} on={pour} seed={4} />}
+      <g transform={`translate(${bx} ${by}) rotate(${f(rot)})`} strokeLinejoin="round">
+        <path d="M 56 -150 Q 130 -120 96 -40" fill="none" stroke="#1B1611" strokeWidth={30} strokeLinecap="round" />
+        <path d="M 56 -150 Q 130 -120 96 -40" fill="none" stroke="#9A5634" strokeWidth={17} strokeLinecap="round" />
+        <path d="M -70 -10 Q -92 -120 -40 -170 L 40 -170 Q 92 -120 70 -10 Q 60 30 0 34 Q -60 30 -70 -10 Z" fill="#B0683E" stroke="#1B1611" strokeWidth={7} />
+        <path d="M 30 -168 Q 78 -118 60 -12 Q 54 22 10 32 Q 44 0 44 -60 Q 44 -130 16 -168 Z" fill="#7A4226" opacity={0.6} />
+        <path d="M -34 -170 L -30 -200 L 30 -200 L 34 -170 Z" fill="#9A5634" stroke="#1B1611" strokeWidth={6} />
+        <ellipse cx={0} cy={-200} rx={30} ry={8} fill="#3A2018" stroke="#1B1611" strokeWidth={5} />
+        <path d="M -48 -110 Q -56 -60 -40 -20" fill="none" stroke="#E0A070" strokeWidth={7} strokeLinecap="round" opacity={0.55} />
+      </g>
     </g>
   );
 };
@@ -111,19 +160,19 @@ export const JarMouth: React.FC<{t: number; fill: number; pour: number; cx?: num
 /** THE GUESS (and its return): a small wedding table with three clay jugs set down one after another, a cup and bread.
     `drop` = seconds each jug lands [three numbers]; `k` = the scale (1 = close). The table stands on (x, y) = its feet. */
 export const GuessTable: React.FC<{t: number; x: number; y: number; k: number; drop: [number, number, number]; dim?: number}> = ({t, x, y, k, drop, dim = 0}) => {
-  const jugs = [-140, 0, 140];
+  /* the kit's low table is 50 cm across (200 units) and 32 cm high (128 units); a jug is 13 cm across (52 units). The jugs
+     stand on its TOP, inside its edge: the outer two toward the front, the middle one a little further back. */
+  const jugs: [number, number][] = [[-60, -118], [0, -128], [60, -118]], order = [1, 0, 2];
   return (
     <g>
       <KitProp id="lowTable" x={x} groundY={y} k={k} dim={dim} />
-      {jugs.map((dx, i) => {
-        const s = t - drop[i], show = s > -0.18;
+      {order.map((i) => {
+        const [dx, top] = jugs[i], s = t - drop[i], show = s > -0.18;
         if (!show) return null;
         /* set down from a hand's height: it falls under gravity (no linear slide) and fades in over 3 frames, so it never pops */
         const fallY = s < 0 ? -60 * (s / -0.18) ** 2 : 0, hop = s > 0 && s < 0.2 ? -6 * Math.sin((s / 0.2) * Math.PI) : 0;
-        return <g key={i} opacity={c01((s + 0.18) / 0.1)}><KitProp id="jug" x={x + dx * k} groundY={y - 112 * k + fallY * k + hop * k} k={k} shadow={s > 0} dim={dim} seed={i} /></g>;
+        return <g key={i} opacity={c01((s + 0.18) / 0.1)}><KitProp id="jug" x={x + dx * k} groundY={y + top * k + fallY * k + hop * k} k={k} shadow={false} dim={dim} seed={i} /></g>;
       })}
-      <KitProp id="cup" x={x - 250 * k} groundY={y - 112 * k} k={k} dim={dim} shadow={false} />
-      <KitProp id="breadStack" x={x + 260 * k} groundY={y - 112 * k} k={k} dim={dim} shadow={false} />
     </g>
   );
 };

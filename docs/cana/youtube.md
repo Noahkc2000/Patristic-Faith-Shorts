@@ -1,6 +1,6 @@
 # Upload pack — cana ("How much wine did Jesus make?")
 
-File to upload: `out/cana/cana_v4.mp4` (1080×1920, 30 fps, 48.7 s, −14.1 LUFS, true peak −1.5 dB).
+File to upload: `out/cana/cana_v5.mp4` (1080×1920, 30 fps, 48.7 s, −14.1 LUFS, true peak −1.5 dB).
 
 ## Title
 How Much Wine Did Jesus Make at Cana?

@@ -77,11 +77,11 @@ export const SixJars: React.FC<{fill?: number; wine?: boolean}> = ({fill = 1, wi
 );
 
 /** the whole courtyard on the wedding day. `t` for life (lamps, leaves) */
-export const CanaYard: React.FC<{t: number; jars?: boolean; wine?: boolean; fill?: number; lamps?: boolean}> = ({t, jars = true, wine, fill = 1, lamps = true}) => (
+export const CanaYard: React.FC<{t: number; jars?: boolean; wine?: boolean; fill?: number; lamps?: boolean; /** false = the awning is out of this shot's view (its poles would stand behind a head) */ awning?: boolean}> = ({t, jars = true, wine, fill = 1, lamps = true, awning = true}) => (
   <group>
-    <NazarethYard t={t} bench={false} post={false} clutter={false} seamless lit={lamps ? 0.6 : 0} />
+    <NazarethYard t={t} bench={false} post={false} clutter={false} seamless lit={lamps ? 0.6 : 0} beamSeg={18} />
     {jars && <SixJars fill={fill} wine={wine} />}
-    <Awning t={t} />
+    {awning && <Awning t={t} />}
     <FeastTable pos={[1.75, 0, -1.6]} />
     {/* a serving shelf by the door: the empty wineskins hang on pegs, cups stacked */}
     <InkBox pos={[YARD.doorX + 1.05, 0.9, YARD.backZ + 0.2]} size={[0.8, 0.06, 0.32]} color={WOOD} kind="painted" tex="wood" edge={3} />

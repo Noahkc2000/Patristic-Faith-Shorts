@@ -1099,3 +1099,36 @@ Full list: docs/daniel80/build_notes.md ("Checked and fixed"). The ones worth ca
 - A person drawn inside a book or a picture never blinks.
 - After every automatic check is quiet, the by-eye pass still found five things (a blink in the hook, two spears over
   faces, a column shadow under a label, a shouting mouth, slanted brows on the last face). Always do it.
+
+## Cana v4 → v5 (owner 2026-12-20: "check and improve in all aspects ... will it fit a phone ... hands, movements, small hairline mistakes")
+The size was right (1080 x 1920, 30 fps); a phone crops nothing. The faults were all things the automatic checks cannot see.
+- **Draw YouTube's cover zones on the 1-fps sheet** (top 8 %, bottom 22 %, right 15 % below mid-height) and read every frame.
+  ffmpeg: `drawbox` lines at `ih*0.08`, `ih*0.78` and `iw*0.85` from `ih*0.5`.
+- **What holds it? Where does it come from?** A dipper hangs from the fist by its handle (`juglet.baseFor`), a stream leaves the
+  LOW edge of a mouth and needs a visible source, jugs stand ON the table top, a wineskin is emptied neck-down with two hands and
+  the last drop hangs before it falls, a dipper comes up out of a jar's MOUTH (clip it to the rim), never into its side.
+- **A counted thing must be countable.** Six 3D jars in a row were one white lump. Kit drawings (`KitProp stoneJar`) stood on the
+  3D floor as `Char3` things, each with its number, read at once. No people in a shot whose top third is a Scripture card.
+- **A crowd from above is a pile of heads in the tall frame.** "Why so much?" now shows the six jars full of wine from above.
+- **"Flow" is never a tint.** The hills now carry streams of wine: paths laid down the land's own slopes, cut into short pieces
+  that are each drawn at their own distance so a nearer rise hides them. No ink edge on the pieces (round ends made beads,
+  square ends a saw edge). A longer lens (`f: 4000`) and a lower horizon made the hills fill the frame.
+- **Holy mouths.** Shapes C, D, G show teeth and H is a round dark "O" under a moustache. Christ and His mother use A and B only.
+- **One floor.** Flat people pasted over a 3D set at three sizes looked like stickers. Put all of them on the 3D floor
+  (`floorAt(cam, pictureX, pxPerMetre)` gives the floor point for a wanted picture place and size), aim the camera so plain wall is
+  behind every head, and switch off set pieces that would stand behind a head (`CanaYard awning={false}`).
+- **A low evening sun blacks out a walled yard.** At 14 degrees the wall's shadow covered the floor; 30 degrees keeps the warm
+  light and a readable floor.
+- **Round timbers need sides.** Eight-sided beam ends read as iron bolts in close shots: `NazarethYard beamSeg={18}` (opt-in).
+- **Hair that fits the rig.** `baldSides` real hair on the feast master drew as upright grey blades; `short` + a medium beard reads.
+- **Tool note (Windows):** run the checks with `PYTHONUTF8=1` or `qa_all.py` can stop on a minus sign it cannot print.
+- **Kit props that change size: `exact`.** `KitProp` rounds its drawing's scale to one decimal place (0.64 is drawn at 0.6). A
+  still never shows it; in a moving shot one of six jars jumped 10 % in one frame, and jars farther away were drawn bigger than
+  nearer ones. Pass `exact` on every kit prop on a 3D floor or under a camera move. `qa_motion` found it ("one-frame snap"):
+  look at the frames it names before calling it a false alarm.
+- **A key word has a smallest size.** `KeyWord` never goes under the 60 px cap height, so a 15-letter key line is 871 px wide
+  whatever `size` says; only one `x` clears both the 44 px side margin and the button column. Read its real box in the probe
+  file (`texts`) instead of guessing.
+- **The thought room.** An insert that shows what the viewer IMAGINES (the guess) takes the same cool pale page as the count
+  at the end; the clay and the wood are the only warm things in it. It reads as a thought, and it breaks a warm run.
+

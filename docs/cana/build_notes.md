@@ -37,3 +37,55 @@ Voice: the owner's ElevenLabs take (Marcus, v4), pauses capped by `takes.md`; ti
 - The empty wineskin shook at 4 Hz (read as camera jitter) → a slow shake.
 - The first proof came at 7.3 s → the cut to the six jars moved into the breath after "wedding" (6.92 s).
 - Owner (mid-build): the disciples were missing (John 2:2) → Peter, Andrew and John added; the hills were in autumn → March.
+
+## Version 5: the owner's check (2026-12-20, "edit this video ... check and improve in all aspects ... will it fit a phone?")
+The size was already right for Shorts (1080 x 1920, 9:16, 30 fps): a phone shows the whole picture, nothing is cropped. What can
+hide things is YouTube's own layer (top 8 %, bottom 22 %, the button column on the right below mid-height). Version 4 was watched
+frame by frame with those zones drawn on. The voice, the cuts and the sound are unchanged; only pictures changed.
+
+Caught and fixed (what, where, how):
+- Hook (0-2.9 s): the dipper floated beside the servant's hand and his arm was folded up against his shoulder → the dipper hangs
+  from his fist by its handle and the arm reaches out over the jar; the stream leaves the low edge of the dipper's mouth.
+- The guess (4.5-6.9 s): the three jugs hung in front of the table → they stand ON the table top; the pale rectangle on the wall
+  is now a small deep window; the garland hangs from two pegs.
+- Six jars (6.9-9.5 s): the 3D jars were one white lump, nobody could count six → six separate true-size kit jars in a row, a
+  number on each; the two servants (their faces were under the Scripture card) are gone from this shot.
+- No wine (11.6-13.5 s): the wineskin lay like a loaf across his chest and a cup floated beside it → he tips the skin neck-down
+  with both hands and ONE last drop hangs and falls.
+- His mother (13.5-15.5 s): Mary did nothing with her hands on "They have no wine" → one palm-up hand toward the feast; both
+  heads now clear of the caption band.
+- "Fill the jars" (15.5-17.9 s): His lifted hand crossed His own chest and a dark shoulder filled a third of the frame → the hand
+  goes out to the side toward the jars, palm up; the shoulder is gone. Christ's and Mary's mouths no longer show teeth.
+- To the brim (17.9-20.3 s): a stream fell from nowhere onto a jar on a flat grey card → a clay jug is seen tipping at the top,
+  and the jar stands on the courtyard floor seen from above.
+- Drawn out (20.3-22.8 s): the dipper went into the jar's SIDE → it comes up out of the mouth, wine running off it; the servant
+  watches it.
+- The feast master (22.8-28.4 s): his grey hair stood up in blades → short hair that fits the rig; the cup comes to his lips.
+- "Why so much?" (28.4-31.0 s): thirteen people in a high wide shot were a pile of heads with the caption across them → a look
+  down along six jars full of wine (the thing the line asks about).
+- A sign (31.0-34.6 s): the same white lump of jars → six kit jars full of wine; the verse label moved off His hair.
+- The promise (34.6-39.4 s, the one spectacle): the hills were a thin strip with a dark empty lower half, and "flow with wine" was
+  only a pink tint → bigger hills (longer lens), six streams of wine running down the slopes into a river that winds to the
+  viewer. The card had a word that is not in the verse ("when") → the World English Bible wording.
+- That day (39.4-41.9 s): flat people pasted over the set at three sizes, an awning pole behind His head, a black floor → all
+  three stand on the 3D floor, plain wall behind every head, the sun 30 degrees up.
+- Far too much / the count (41.9-48.7 s): the jars overlapped in one lump and the two piles had no names → two clear rows with
+  the labels THE GUESS and WHAT JOHN COUNTED; on the count page the six jars stand on a shelf above the bottle wall, and the
+  bottle wall and "600-900 BOTTLES" are clear of YouTube's buttons.
+- Every shot: the roof beam ends were eight-sided and read as iron bolts → round logs (`beamSeg`, a new opt-in on the shared
+  yard; the default is unchanged).
+- Found by the automatic checks on version 5 and fixed: in the six-jars shot one jar JUMPED in size for a frame as the camera
+  moved (the prop kit rounds a drawing's scale to one decimal place) → the jars are drawn at their exact size (`KitProp exact`,
+  a new opt-in); Christ's speaking mouth drew a round dark "O" → parted lips only; the label "THE GUESS" was under the smallest
+  readable size → "GUESS", larger; "600-900 BOTTLES" was 26 px from the left edge → 44 px, still clear of the buttons.
+- The guess room (3.8-6.9 s) was cream, one more warm picture → the same cool pale "thought room" as the count page at the end,
+  where the same three jugs come back. Orange-brown fell from 65 % of the colour (version 3) toward the 60 % limit.
+
+Checked and left as they are (and why):
+- Captions cross HANDS at the waist in medium shots (the finger counter calls these hands "hidden"). No caption is on a face.
+- The last frame does not match the first (loop score low): the ending cuts on the last word, as planned; a whip back into
+  frame 1 would need a new sound in the mix.
+- Shots 4 and 15 are longer than 3.5 s: each has its own changes inside (the count 1-6 with the verse lighting up; the wine
+  running down the hills).
+- The video is warm by its story (a sunlit courtyard and wine); the colour check still lists that.
+

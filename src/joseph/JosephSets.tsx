@@ -23,7 +23,7 @@ const Slab: React.FC<{pos: V3; size: V3; color?: string}> = ({pos, size, color =
 
 /** the house front: back wall with a LOW DOORWAY (real thickness, a dark interior behind), flat roof with beam ends and a
     parapet, the outside stair rising along the wall to the roof */
-const House: React.FC<{doorOpen?: number; lit?: number; seamless?: boolean}> = ({doorOpen = 1, lit = 0, seamless = false}) => {
+const House: React.FC<{doorOpen?: number; lit?: number; seamless?: boolean; beamSeg?: number}> = ({doorOpen = 1, lit = 0, seamless = false, beamSeg = 8}) => {
   const {backZ, wallH, doorX, doorW, doorH, sideL, sideR} = YARD;
   const T = 0.5, zc = backZ - T / 2;
   const xL = sideL, xR = sideR, dl = doorX - doorW / 2, dr = doorX + doorW / 2;
@@ -65,7 +65,7 @@ const House: React.FC<{doorOpen?: number; lit?: number; seamless?: boolean}> = (
       {/* the flat roof: a thick clay slab, beam ends poking out under it, a low parapet on the edge */}
       <InkBox pos={[(xL + xR) / 2, wallH + 0.11, backZ - 2.0]} size={[xR - xL + 0.2, 0.22, 4.2]} color={MUD} kind="painted" tex="mud" />
       {Array.from({length: 11}).map((_, i) => (
-        <InkCylinder key={i} pos={[xL + 0.35 + i * ((xR - xL - 0.7) / 10), wallH - 0.04, backZ + 0.08]} rot={[Math.PI / 2, 0, 0]} r={0.065} h={0.2} seg={8} color={WOOD_D} kind="painted" tex="wood" edge={2} />
+        <InkCylinder key={i} pos={[xL + 0.35 + i * ((xR - xL - 0.7) / 10), wallH - 0.04, backZ + 0.08]} rot={[Math.PI / 2, 0, 0]} r={0.065} h={0.2} seg={beamSeg} color={WOOD_D} kind="painted" tex="wood" edge={2} />
       ))}
       <Slab pos={[(xL + xR) / 2, wallH + 0.38, backZ - 0.1]} size={[xR - xL + 0.2, 0.34, 0.24]} color={WALL_D} />
       {/* outside stair: solid stone treads built against the wall, rising to the roof on the right */}
@@ -184,11 +184,11 @@ const Beyond: React.FC<{t: number; egypt?: boolean; lakeside?: boolean}> = ({t, 
   </group>
 );
 
-export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number; lit?: number; bench?: boolean; egypt?: boolean; seamless?: boolean; /** opt-in (unforgivable): false = no donkey tether post */ post?: boolean; /** opt-in (unforgivable v2): the near olive behind the east wall becomes a date palm (lakeside Capernaum) */ lakeside?: boolean; /** opt-in (cana): false = no small store jars, sleeping mat or lamp ledge (the wall is left free for other things) */ clutter?: boolean}> = ({t, gate = 0, doorOpen = 1, lit = 0, bench = true, egypt, seamless, post = true, lakeside, clutter = true}) => (
+export const NazarethYard: React.FC<{t: number; gate?: number; doorOpen?: number; lit?: number; bench?: boolean; egypt?: boolean; seamless?: boolean; /** opt-in (unforgivable): false = no donkey tether post */ post?: boolean; /** opt-in (unforgivable v2): the near olive behind the east wall becomes a date palm (lakeside Capernaum) */ lakeside?: boolean; /** opt-in (cana): false = no small store jars, sleeping mat or lamp ledge (the wall is left free for other things) */ clutter?: boolean; /** opt-in (cana v5): sides of the roof beam ends (default 8; 18 = round logs: the eight-sided ends read as iron bolts in close shots) */ beamSeg?: number}> = ({t, gate = 0, doorOpen = 1, lit = 0, bench = true, egypt, seamless, post = true, lakeside, clutter = true, beamSeg = 8}) => (
   <group>
     {/* packed-earth courtyard */}
     <InkBox pos={[0, -0.05, -1]} size={[30, 0.1, 30]} color="#9C8464" kind="painted" tex="mud" edge={1} />
-    <House doorOpen={doorOpen} lit={lit} seamless={seamless} />
+    <House doorOpen={doorOpen} lit={lit} seamless={seamless} beamSeg={beamSeg} />
     <SideWalls gate={gate} />
     {bench && <Workbench pos={YARD.bench} />}
     <Oven pos={YARD.oven} />

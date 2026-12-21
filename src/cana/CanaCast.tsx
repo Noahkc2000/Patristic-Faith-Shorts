@@ -25,6 +25,9 @@ const STEWARD = castPerson({era: 'herodianJudea', sex: 'm', age: 55, cls: 'wealt
 const GROOM = castPerson({era: 'herodianJudea', sex: 'm', age: 22, cls: 'common', role: 'any', seed: 236});
 
 export const SA = castRig(SERVANT_A), SB = castRig(SERVANT_B), STW = castRig(STEWARD), GRM = castRig(GROOM);
+/* the man running the feast: the cast pack gave him a bald crown with a ring of hair, which the real-hair drawing turns
+   into upright blades at close range (it read as an ornament on his head). A short grey cut and a medium beard instead. */
+STW.look = {...STW.look, hairStyle: 'short', beard: 'medium'} as Look;
 for (const r of [SA, SB, STW, GRM]) r.look = lampLook(r.look);
 
 /** the wedding guests: men and women of a Galilean village, families together */
