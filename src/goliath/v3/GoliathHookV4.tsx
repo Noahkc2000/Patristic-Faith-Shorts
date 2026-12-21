@@ -161,15 +161,15 @@ export const H2: React.FC<ShotProps> = ({t}) => {
 /* ============================== H3 (4.19 → 5.40): "One stone" — the stone itself, sharp; the giant's eye soft behind it ============================== */
 export const H3: React.FC<ShotProps> = ({t}) => {
   const k = sineEase((t - CUT_H3) / (CUT_H4 - CUT_H3));
-  const cam = frameFig(GOL, H_GOL, lerp(-40, -34, k), 1.9, 100, lerp(2500, 2650, k), lerp(350, 330, k), lerp(0.95, 0.93, k));
-  const sx = lerp(400, 430, k), sy = lerp(760, 742, k);
+  const cam = frameFig(GOL, H_GOL, lerp(-40, -34, k), 1.9, 100, lerp(2500, 2650, k), lerp(250, 232, k), lerp(0.95, 0.93, k));   // his chin ends at 58 %: above the caption band
+  const sx = lerp(365, 395, k), sy = lerp(690, 672, k);   // more than half a stone of clear hill between it and the spear shaft
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h3" particles={null} focus={{back: 5, chars: () => 4}} chars={[alarmed(cam, t, {lean: 1})]}>
       <FreezeVeil k={1} />
       <Svg>
         <defs><radialGradient id="v4h3g"><stop offset="0" stopColor="#FFF3C8" stopOpacity={0.5} /><stop offset="1" stopColor="#FFF3C8" stopOpacity={0} /></radialGradient></defs>
-        {/* the stone is the subject: whole, big, at 39 % of the height, a soft light behind it so it parts from the hill */}
-        <circle cx={sx} cy={sy} r={300} fill="url(#v4h3g)" />
+        {/* the stone is the subject: whole, big, at 36 % of the height, level with his eyes; a soft light behind it (kept off his face) parts it from the hill */}
+        <circle cx={sx} cy={sy} r={235} fill="url(#v4h3g)" />
         <Stone x={sx} y={sy} s={lerp(8.2, 9.2, k)} rot={stoneRot(t) - (t - CUT_H3) * 22} />
       </Svg>
     </Frame3D>

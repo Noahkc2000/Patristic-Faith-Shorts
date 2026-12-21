@@ -5,8 +5,8 @@
 **Why:** the first upload held about 60 % ("stayed to watch") with about 105 % average viewed: people who stay love it, and
 4 in 10 leave in the first seconds. Only the opening (0 to 6.65 s) is new; the voice and everything after are the same.
 
-**Video:** out/goliath/goliath_hook2_final.mp4 (upload this one; 1080×1920, 50.1 s, −14.2 LUFS, TP −1.5 dBTP) ·
-phone copy out/goliath/goliath_hook2_final_phone.mp4.
+**Video:** out/goliath/goliath_hook2_final.mp4 (upload this one; 1080×1920, 50.1 s, −14.0 LUFS, TP −1.4 dBTP) ·
+phone copy out/goliath/goliath_hook2_final_phone.mp4 (21 MB).
 
 **Title:** How Did One Stone Beat Goliath?
 (the same question that is on screen in the first frame; alternates: "Goliath's Armor Missed One Spot" is the FIRST upload's
