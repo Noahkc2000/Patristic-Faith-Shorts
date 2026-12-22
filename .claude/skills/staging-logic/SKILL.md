@@ -114,6 +114,17 @@ looks as if he grew out of it. An army or crowd that is scattered by a rule (row
   the enemy's helmet, viewers link them. Test: could a stranger say, for every person on screen, "friend or enemy of the
   hero, and why is he doing that"?
 
+- **A BODY PART BELONGS TO SOMEONE, AND SO DOES THE HAND THAT TOUCHES IT** (owner, the furnace, 2026-12-21: "make it clear
+  on whose hair and clothes they are checking for burns and match it with someone unless the character wasn't shown
+  yet"). The ending cut to a lock of hair, a hem and a nose: three inserts of nobody. Rule: an insert of a part of a
+  person (hair, hem, hand, foot) STARTS ON THAT PERSON'S FACE in the same shot, then moves to the part; and whoever
+  touches or checks it is a person the video has already shown, in the same clothes (sleeve colour is enough to know
+  him), seen arriving before he acts. Three checks in a row use three different people and three different actions
+  (lift a lock, lift a hem with both hands, lean in and sniff). Never a new unnamed hand from off-frame.
+- **A HELPER NEVER STANDS EXACTLY BEHIND THE PERSON HE HANDLES** (same pass). Two soldiers stood straight behind the men
+  they push: their helmets sat on the men's heads like second hats and their faces were gone. Half a body to the outside,
+  reaching in, face in view. In a narrow frame count the heads at one depth first: five heads do not fit side by side.
+
 ## 8. QA checklist — answer every line for every shot (first, middle, last frame)
 ☐ each walker faces their travel direction; feet planted at the travel speed; animals match
 ☐ each person is where they would really be for this hour and action

@@ -163,9 +163,9 @@ export const KeyWord: React.FC<KeyWordProps> = ({text, at, until, x = 540 - 40, 
 /* ------------------------------------------------------------------ captions ------------------------------------------------------------------ */
 /** The channel's caption band (bold capitals, the spoken word yellow, y 62 %), with names, verse references, numbers with
     their unit and set phrases found by themselves and never split. `keep` adds a video's own phrases. */
-export const LampCaptions: React.FC<{tl: Timeline; keep?: string[]; emphasis?: string[]; hide?: [string, string][]; /** seconds [from, to] with no caption: while a key word or a card says the same words */ quiet?: [number, number][]; maxWords?: number; maxChars?: number; t?: number}> = ({tl, keep = [], emphasis, hide, quiet, maxWords = 3, maxChars = 12, t: tp}) => {
+export const LampCaptions: React.FC<{tl: Timeline; keep?: string[]; emphasis?: string[]; hide?: [string, string][]; /** seconds [from, to] with no caption: while a key word or a card says the same words */ quiet?: [number, number][]; maxWords?: number; maxChars?: number; t?: number; /** opt-in (furnace pass 2, 2026-12-21; default unchanged): cut times (s). A caption whose words have all been SAID is cleared at the cut, so the last word about one shot never hangs over the first frames of the next */ clearAt?: number[]}> = ({tl, keep = [], emphasis, hide, quiet, maxWords = 3, maxChars = 12, t: tp, clearAt}) => {
   const {t} = useT(tp);
-  const options: CaptionOptions = React.useMemo(() => ({maxWords, maxChars, emphasis, hide, hideTrim: true, keep: autoKeep(tl.spoken, keep)}), [tl, keep, emphasis, hide, maxWords, maxChars]);
+  const options: CaptionOptions = React.useMemo(() => ({maxWords, maxChars, emphasis, hide, hideTrim: true, keep: autoKeep(tl.spoken, keep), ...(clearAt ? {clearAt} : {})}), [tl, keep, emphasis, hide, maxWords, maxChars, clearAt]);
   if (quiet?.some(([a, b]) => t >= a && t < b)) return <TextScan />;
   return (
     <div data-txt-group="caption" data-cap={String(CAP_RATIO.montserrat)} style={{position: 'absolute', inset: 0}}>

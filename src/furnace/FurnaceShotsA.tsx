@@ -49,7 +49,7 @@ const horizonOf = (c: Cam3) => { const {f} = axes(c); return scr(c, [c.pos[0] + 
 const lerpPt = (a: Pt, b: Pt, k: number): Pt => [mix(a[0], b[0], k), mix(a[1], b[1], k)];
 const pulse = (t: number, a: number, up: number, hold: number, down: number) => ease((t - a) / up) * (1 - ease((t - a - up - hold) / down));
 /** a holy man's mouth on his own words: the lips part (B) and close (X), never the wide open shape with teeth */
-const holyViseme = (t: number, a: number, b: number) => { const v = visemeAt(t, a, b); return v === 'X' ? 'X' : 'B'; };
+const holyViseme = (t: number, a: number, b: number) => { const v = visemeAt(t, a, b); return v === 'X' ? 'X' : v === 'C' ? 'P' : 'A'; };   // (pass 2) shut at the edges of a word, PARTED LIPS ('P': a narrow lens) in its middle: the 'B' shape read as a small round "o" in a close shot
 const HOLY = {holy: true, shadow: false, autoPose: false, darts: false, blinks: false} as const;
 
 /* ------------------------------------------------------------------ the one geography of the exchange */
@@ -67,8 +67,8 @@ const YAW_KING = YAW_THREE + 180;                                               
    Meshach's eyes and open hands lift, Abednego nods once and his hand closes.
    ===================================================================================================================== */
 const S5: V3 = S8;
-const N5A = frameExact(0, [S5[0], 1.5, S5[2]], 3.8, 0.45 * 1920, YAW_THREE + 9, 0, 34, 540) as Cam3;
-const N5B = frameExact(0, [S5[0], 1.5, S5[2]], 3.4, 0.44 * 1920, YAW_THREE + 9, 0, 34, 540) as Cam3;
+const N5A = frameExact(0, [S5[0], 1.5, S5[2]], 3.8, 0.42 * 1920, YAW_THREE + 9, 0, 34, 540) as Cam3;
+const N5B = frameExact(0, [S5[0], 1.5, S5[2]], 3.98, 0.42 * 1920, YAW_THREE + 9, 0, 34, 540) as Cam3;   // (pass 2) was 3.4: by the third name the frame edge cut Meshach and Abednego
 const camNamed = (t: number) => drift(mixCam(N5A, N5B, ease((t - CUT.s6) / (CUT.s7 - CUT.s6))), c01((t - CUT.s6) / (CUT.s7 - CUT.s6)), [0.03, 0.01, -0.05]);
 const M5 = place(N5A, S5, 2.0, -0.95), A5 = place(N5A, S5, 1.8, 0.95);
 export const Named: Shot = ({t}) => {
@@ -162,6 +162,72 @@ const Bower: React.FC<{x: number; y: number; m: number; k: number; robe: string;
     </g>
   );
 };
+/* (pass 2) THE GOLD IMAGE, DRAWN: built from 3D cylinders and boxes it read as a tower with rocket boosters, twice. A far
+   thing a shot LANDS on is painted and held in the world: one drawing, in metres, stood on the statue's own spot and
+   scaled by the camera. A stiff, column-like figure in the Mesopotamian manner (hands clasped at the waist, a long
+   squared beard, a tall pointed cap, a robe in fringed tiers), 23 m of gold on a 4 m stepped stone base: 27 m in all,
+   and only about 4 m wide, as Daniel 3:1 gives it (60 cubits by 6). The sun is high and to the left. */
+const GOLD_L = '#F6D56A', GOLD_M = '#E2B03A', GOLD_D = '#B07E1E', GOLD_DD = '#7A5410';
+const GoldImage: React.FC<{t: number}> = ({t}) => {
+  const glint = 0.5 + 0.5 * Math.sin(t * 1.7);
+  const O = {stroke: '#181512', strokeWidth: 0.16, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
+  // the figure's outline, feet at y = -4 (on the base), the cap's tip at y = -27
+  const robe = 'M -1.75 -4 L -1.62 -9.6 C -1.58 -12.4 -1.7 -14.2 -1.95 -15.6 L -2.25 -18.3 C -2.2 -19.4 -1.5 -19.9 -0.9 -20 L 0.9 -20 C 1.5 -19.9 2.2 -19.4 2.25 -18.3 L 1.95 -15.6 C 1.7 -14.2 1.58 -12.4 1.62 -9.6 L 1.75 -4 Z';
+  return (
+    <g>
+      {/* the stepped stone base */}
+      <path d="M -4.5 0 L -4.5 -2.3 L 4.5 -2.3 L 4.5 0 Z" fill="#C9B48E" {...O} />
+      <path d="M -3.2 -2.3 L -3.2 -4 L 3.2 -4 L 3.2 -2.3 Z" fill="#BFA982" {...O} />
+      <path d="M 1.6 -2.3 H 4.5 V 0 H 2.4 Z M 1.3 -4 H 3.2 V -2.3 H 1.7 Z" fill="#000" opacity={0.2} />
+      {[-0.8, -1.55].map((y, i) => <path key={i} d={`M -4.5 ${y} H 4.5`} stroke="#8A7650" strokeWidth={0.06} opacity={0.6} />)}
+      <path d="M -3.2 -3.15 H 3.2" stroke="#8A7650" strokeWidth={0.06} opacity={0.6} />
+      {/* the robe: a long column that widens a little to the hem, in tiers of fringe */}
+      <path d={robe} fill={GOLD_M} {...O} />
+      <clipPath id="giR"><path d={robe} /></clipPath>
+      <g clipPath="url(#giR)">
+        <path d="M 0.5 -20 L 0.7 -4 L 2.4 -4 L 2.4 -20 Z" fill={GOLD_D} opacity={0.75} />
+        <path d="M -2.4 -20 L -1.2 -20 L -1.05 -4 L -2.4 -4 Z" fill={GOLD_L} opacity={0.6} />
+        {[-5.3, -7.2, -9.1, -11, -12.9].map((y, i) => <g key={i}>
+          <path d={`M -2.4 ${y} Q 0 ${y + 0.34} 2.4 ${y}`} fill="none" stroke={GOLD_DD} strokeWidth={0.13} />
+          {Array.from({length: 15}, (_, j) => <path key={j} d={`M ${-1.75 + j * 0.25} ${y + 0.12} v 0.42`} stroke={GOLD_DD} strokeWidth={0.07} opacity={0.75} />)}
+        </g>)}
+        <path d="M -2.4 -4.42 Q 0 -4.1 2.4 -4.42 L 2.4 -4 L -2.4 -4 Z" fill={GOLD_D} />
+        {/* the belt */}
+        <path d="M -2.4 -14.5 Q 0 -14.1 2.4 -14.5 L 2.4 -13.75 Q 0 -13.35 -2.4 -13.75 Z" fill={GOLD_D} stroke="#181512" strokeWidth={0.1} />
+      </g>
+      {/* the arms: close against the body, the forearms across the waist, the hands clasped */}
+      <path d="M -2.25 -18.3 C -2.75 -17.4 -2.7 -15.9 -2.3 -15.1 C -1.7 -14.75 -0.9 -14.9 -0.35 -15.25 L -0.3 -16.1 C -0.9 -15.9 -1.35 -15.95 -1.6 -16.3 L -1.55 -18.2 Z" fill={GOLD_L} {...O} />
+      <path d="M 2.25 -18.3 C 2.75 -17.4 2.7 -15.9 2.3 -15.1 C 1.7 -14.75 0.9 -14.9 0.35 -15.25 L 0.3 -16.1 C 0.9 -15.9 1.35 -15.95 1.6 -16.3 L 1.55 -18.2 Z" fill={GOLD_D} {...O} />
+      <path d="M -0.62 -16.25 C -0.2 -16.55 0.2 -16.55 0.62 -16.25 L 0.62 -15.15 C 0.2 -14.9 -0.2 -14.9 -0.62 -15.15 Z" fill={GOLD_M} {...O} />
+      <path d="M -0.62 -15.7 H 0.62" stroke={GOLD_DD} strokeWidth={0.07} />
+      {/* the hair falling to the shoulders at both sides, the head, the long squared beard, the tall pointed cap */}
+      <path d="M -1.5 -22.3 C -1.75 -21.4 -1.8 -20.5 -1.55 -19.75 L -0.7 -19.75 L -0.7 -22.3 Z M 1.5 -22.3 C 1.75 -21.4 1.8 -20.5 1.55 -19.75 L 0.7 -19.75 L 0.7 -22.3 Z" fill={GOLD_D} {...O} />
+      <path d="M -1.2 -22.7 L -1.2 -20.9 C -1.2 -20.2 1.2 -20.2 1.2 -20.9 L 1.2 -22.7 Z" fill={GOLD_L} {...O} />
+      <path d="M 0.45 -22.7 L 1.2 -22.7 L 1.2 -20.9 C 1.2 -20.5 0.8 -20.3 0.45 -20.3 Z" fill={GOLD_D} opacity={0.6} />
+      <path d="M -0.95 -21.3 L -0.85 -18.3 C -0.4 -18 0.4 -18 0.85 -18.3 L 0.95 -21.3 C 0.5 -20.9 -0.5 -20.9 -0.95 -21.3 Z" fill={GOLD_D} {...O} />
+      {[-20.6, -20, -19.4, -18.8].map((y, i) => <path key={i} d={`M -0.86 ${y} Q 0 ${y + 0.22} 0.86 ${y}`} fill="none" stroke={GOLD_DD} strokeWidth={0.08} />)}
+      <path d="M -0.62 -21.95 h 0.4 M 0.22 -21.95 h 0.4" stroke="#181512" strokeWidth={0.13} strokeLinecap="round" />
+      <path d="M 0 -21.95 L -0.12 -21.45 L 0.1 -21.42" fill="none" stroke={GOLD_DD} strokeWidth={0.09} strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M -1.32 -22.6 L -1.02 -25.6 C -0.5 -26 0.5 -26 1.02 -25.6 L 1.32 -22.6 Z" fill={GOLD_L} {...O} />
+      <path d="M 0.5 -25.95 C 0.75 -25.9 0.95 -25.75 1.02 -25.6 L 1.32 -22.6 L 0.62 -22.6 Z" fill={GOLD_D} opacity={0.65} />
+      <path d="M -1.36 -23.25 L -1.36 -22.5 L 1.36 -22.5 L 1.36 -23.25 Z" fill={GOLD_M} {...O} />
+      <path d="M -0.3 -25.85 L 0 -27 L 0.3 -25.85 Z" fill={GOLD_L} {...O} />
+      {/* the sun on the gold */}
+      <path d="M -1.15 -19.3 L -1.25 -5.2" stroke="#FFF6D0" strokeWidth={0.2} strokeLinecap="round" opacity={0.35 + 0.3 * glint} />
+      <path d="M -0.9 -25.2 L -1.05 -23.5" stroke="#FFF6D0" strokeWidth={0.18} strokeLinecap="round" opacity={0.5 + 0.3 * glint} />
+    </g>
+  );
+};
+/** the drawn statue as a person-layer item: it stands on the 3D ground at the statue's spot */
+export const statueP3 = (cam: Cam3, t: number): P3 => ({id: 'statue', pos: STATUE.pos, raw: true, draw: () => {
+  const s = scr(cam, STATUE.pos);
+  return (
+    <g transform={`translate(${s.x.toFixed(2)} ${s.y.toFixed(2)}) scale(${s.ppm.toFixed(4)})`}>
+      <ellipse cx={1.6} cy={0.1} rx={7.5} ry={0.5} fill="#3A2A14" opacity={0.3} />
+      <GoldImage t={t} />
+    </g>
+  );
+}});
 export const Statue: Shot = ({t}) => {
   const cam = camStatue(t);
   const crowd: P3[] = CROWD.map((q, n) => {
@@ -173,8 +239,10 @@ export const Statue: Shot = ({t}) => {
   const three: P3[] = THREE7.map((m, n) => ({id: m.id, pos: m.pos, draw: (p: PP) => <LampRig {...p} look={m.look} t={t + n * 1.3} seed={m.seed} {...HOLY} back weight={false}
     pitch={-0.1 * lift} hands={{l: [-102, -216], r: [102, -216]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />}));
   return (
-    <FStage t={t} cam={cam} seed="f7" horizon={horizonOf(cam)} people={[...crowd, ...three]} set={<Dura t={t} heat={0.2} smoke={false} />}>
-      <Label text="90 FT OF GOLD · DANIEL 3:1" at={T.gold - 0.05} until={CUT.s8} x={540} y={240} anchor="middle" size={54} t={t} />
+    <FStage t={t} cam={cam} seed="f7" horizon={horizonOf(cam)} people={[statueP3(cam, t), ...crowd, ...three]} set={<Dura t={t} heat={0.2} smoke={false} statue={false} />}>
+      {/* (pass 2) beside the statue, in clear sky: one line across the top ran over the tip of its cap while the camera was still moving */}
+      <Label text="90 FT OF GOLD" at={T.bow1 + 0.46} until={CUT.s8} x={268} y={300} anchor="middle" size={50} t={t} g="statue" />
+      <Label text="DANIEL 3:1" at={T.bow1 + 0.46} until={CUT.s8} x={268} y={362} anchor="middle" size={50} t={t} g="statue" />
     </FStage>
   );
 };
@@ -185,10 +253,11 @@ export const Statue: Shot = ({t}) => {
    behind him to the left. Behind them the plain and the sky. Shadrach speaks from "Our"; on "God" one open palm lifts
    toward heaven (on the side away from the others' faces) and stays up while he says what God can do.
    ===================================================================================================================== */
-const O8A = frameExact(0, [S8[0], 1.5, S8[2]], 3.25, 0.4 * 1920, YAW_THREE, 0, 34, 690) as Cam3;
-const O8B = frameExact(0, [S8[0], 1.5, S8[2]], 2.95, 0.39 * 1920, YAW_THREE, 0, 34, 680) as Cam3;
+/* (pass 2) a little wider and Shadrach further right: Abednego's face was cut in half by the left edge */
+const O8A = frameExact(0, [S8[0], 1.5, S8[2]], 3.6, 0.4 * 1920, YAW_THREE, 0, 34, 748) as Cam3;
+const O8B = frameExact(0, [S8[0], 1.5, S8[2]], 3.45, 0.39 * 1920, YAW_THREE, 0, 34, 736) as Cam3;
 const camTold = (t: number) => drift(mixCam(O8A, O8B, ease((t - CUT.s8) / (CUT.s9 - CUT.s8))), c01((t - CUT.s8) / (CUT.s9 - CUT.s8)), [0.02, 0.0, -0.05]);
-const M8 = place(O8A, S8, 1.1, -0.62), A8 = place(O8A, S8, 1.5, -1.3);
+const M8 = place(O8A, S8, 1.1, -0.62), A8 = place(O8A, S8, 1.5, -1.22);
 export const ToldHim: Shot = ({t}) => {
   const cam = camTold(t);
   const palm = ease((t - (T.god1 - 0.22)) / 0.3);
@@ -199,11 +268,12 @@ export const ToldHim: Shot = ({t}) => {
       hands={{l: [-104, -218], r: [104, -218]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />},
     {id: 'shad', pos: S8, draw: (p) => <LampRig {...p} look={SHADRACH} t={t} seed={51} {...HOLY} weight={false} life={{blink: 0}}
       acting={never([[-1, 'solemn'], [T.god1 + 0.1, 'warm', 0.4], [T.save + 0.3, 'solemn', 0.4]])} turn={-0.14} lookX={-0.4} lookY={0.06} pitch={-0.04 - 0.08 * palm}
-      viseme={holyViseme(t, T.our - 0.02, 20.8)} hands={{l: [-104, -218], r: lerpPt([104, -218], [196, -520], palm)}} handShape={never({l: 'relaxed', r: palm > 0.35 ? 'palmUp' : 'relaxed'})} />},
+      viseme={holyViseme(t, T.our - 0.02, 20.8)} hands={{l: [-104, -218], r: lerpPt([104, -218], [160, -498], palm)}} handShape={never({l: 'relaxed', r: palm > 0.35 ? 'point' : 'relaxed'})}
+      {...(palm > 0.35 ? {trueHand: {r: {kind: 'point' as const, point: -88, palm: [180, -85] as [number, number]}}} : {})} />},   // (pass 2) ONE FINGER UP on "our God" (the back of the hand to us, the index at the outer edge): the open palm beside his head read as a wave
   ];
   return (
     <FStage t={t} cam={cam} seed="f8" horizon={horizonOf(cam)} people={people} set={<Dura t={t} heat={0.2} />}>
-      <Over><LampstandStyle hands="classic">
+      <Over><LampstandStyle>
         <OtsShoulder look={KING} side="left" t={t} scale={2.5} y={3150} blur={4} dim={0.45} seed={71} drift={-30 * c01((t - CUT.s8) / 2.8)} />
       </LampstandStyle></Over>
     </FStage>
@@ -268,7 +338,7 @@ export const Furious: Shot = ({t}) => {
   const people: P3[] = [
     {id: 'king', pos: KING_AT, shade: true, draw: (p) => <LampRig {...p} look={KING} t={t} seed={71} shadow={false} autoPose={false} darts={false} blinks={false} life={{blink: 0}}
       acting={never([[-1, 'angry']])} viseme="X" turn={-0.3 * thrust} lookX={-0.75 * thrust} lookY={0.1}
-      hands={{l: h, r: [112, -300]}} handShape={never({l: thrust > 0.5 ? 'point' : 'fist', r: 'fist'})} />},
+      hands={{l: h, r: [110, -232]}} handShape={never({l: thrust > 0.5 ? 'point' : 'fist', r: 'fist'})} />},   // (pass 2) the other fist hangs clenched at his side (at -300 it read as a hand on his hip)
   ];
   return <FStage t={t} cam={cam} seed="f11" horizon={horizonOf(cam)} people={people} set={<Dura t={t} heat={0.3} />} />;
 };
@@ -279,8 +349,8 @@ export const Furious: Shot = ({t}) => {
    (left of the mouth), one shovels charcoal (right of it). The fire grows in steps with a count x1 .. x7 that lands ON
    "seven", and the smoke goes up over the sun; on "hotter" both turn their faces from the heat and step back.
    ===================================================================================================================== */
-const H12A: Cam3 = {pos: [2.3, 1.4, 10.6], target: [-0.6, 2.7, 0], fov: 50};
-const H12B: Cam3 = {pos: [2.0, 1.4, 9.6], target: [-0.6, 2.65, 0], fov: 50};
+const H12A: Cam3 = {pos: [2.3, 1.4, 10.6], target: [-0.32, 2.7, 0], fov: 50};      // (pass 2) aimed a little right and the shoveller a step in: the frame edge cut him in half
+const H12B: Cam3 = {pos: [2.0, 1.4, 9.6], target: [-0.32, 2.65, 0], fov: 50};
 /** the count's steps: x1 .. x6 quickly, x7 ON "seven" */
 const STEPS = [0, 1, 2, 3, 4, 5, 6].map((i) => mix(T.made + 0.04, T.seven, i / 6));
 const LOG_REL = T.furnace2 + 0.05;
@@ -295,7 +365,7 @@ export const Hotter: Shot = ({t}) => {
   const smoke = t >= T.seven - 0.02;
   // the heat on "hotter": both turn from it and step back
   const recoil = ease((t - (T.hotter + 0.05)) / 0.35);
-  const L1: V3 = [-1.7, 0, 1.6 + 0.7 * recoil], L2: V3 = [1.7, 0, 1.45 + 0.6 * recoil];
+  const L1: V3 = [-1.7, 0, 1.6 + 0.7 * recoil], L2: V3 = [1.56, 0, 1.45 + 0.6 * recoil];
   const p1 = scr(cam, L1), p2 = scr(cam, L2), sc1 = (p1.ppm * 1.75) / 700, sc2 = (p2.ppm * 1.75) / 700;
   const toPx = (p: {x: number; y: number}, sc: number, u: Pt): Pt => [p.x + u[0] * sc, p.y + u[1] * sc];
   // stoker 1, the LOG (left of the mouth): held at his right side, dipped back, swung up toward the mouth and let go
@@ -307,7 +377,9 @@ export const Hotter: Shot = ({t}) => {
   // stoker 2, the SHOVEL (right of the mouth): the blade scoops low, swings up into the mouth, throws, comes back (twice)
   const sPhase = (() => { for (const s of SHOVEL) { const u = (t - (s - 0.45)) / 0.8; if (u >= 0 && u <= 1) return u; } return -1; })();
   const swing = sPhase < 0 ? 0 : sPhase < 0.56 ? ease(sPhase / 0.56) : 1 - ease((sPhase - 0.56) / 0.44);
-  let l2: {l: Pt; r: Pt} = {l: lerpPt([-118, -246], [-150, -360], swing), r: lerpPt([12, -282], [10, -318], swing)};
+  // (pass 2) seen from behind, the haft passes in FRONT of him: its end and his back hand show at his right hip, the front hand at his left
+  // (the back hand was drawn on the middle of his back, a fist behind him)
+  let l2: {l: Pt; r: Pt} = {l: lerpPt([-118, -246], [-150, -360], swing), r: lerpPt([98, -262], [94, -304], swing)};
   if (recoil > 0.02) l2 = {l: lerpPt(l2.l, [-150, -530], recoil), r: lerpPt(l2.r, [120, -510], recoil)};
   // the log: in his hands, then flying into the mouth on a gravity arc in the world, cut by the arch once it is inside
   const logTau = t - LOG_REL, flight = 0.42;
@@ -346,10 +418,17 @@ export const Hotter: Shot = ({t}) => {
   const top = (
     <g>
       {/* charcoal thrown off the blade into the mouth (a short arc, shrinking into the fire) */}
-      {coals.map(({u: cu, j}) => Array.from({length: 7}, (_, i) => {
-        const sx = tip[0] + (i - 3) * 7, sy = tip[1] + ((i * 5) % 9), tx = mb.x + (i - 3) * 16, ty = mb.y + ((i * 7) % 11);
-        const x = mix(sx, tx, cu), y = mix(sy, ty, cu) - 90 * 4 * cu * (1 - cu);
-        return <circle key={`${j}-${i}`} cx={x} cy={y} r={Math.max(2.5, (0.035 - 0.015 * cu) * p2.ppm)} fill="#1E1612" stroke={cu > 0.55 ? '#FF9A3C' : INK} strokeWidth={2} opacity={1 - c01((cu - 0.85) / 0.15)} />;
+      {/* (pass 2) each lump leaves a moment after the one before, on its own arc and at its own size: seven dots in a
+          row read as a black squiggle hanging in the fire */}
+      {coals.map(({u: cu0, j}) => Array.from({length: 8}, (_, i) => {
+        const cu = c01((cu0 - i * 0.035) / (1 - 7 * 0.035)); if (cu <= 0 || cu >= 1) return null;
+        const jx = rnd(i + 3 * j, 11) - 0.5, jy = rnd(i + 3 * j, 12) - 0.5, big = 0.7 + 0.8 * rnd(i, 13 + j);
+        const sx = tip[0] + jx * 30, sy = tip[1] + jy * 18, tx = mb.x + jx * 150, ty = mb.y + 30 + jy * 90;
+        const x = mix(sx, tx, cu), y = mix(sy, ty, cu) - (70 + 70 * rnd(i, 14 + j)) * 4 * cu * (1 - cu), r = Math.max(3, (0.04 - 0.014 * cu) * p2.ppm * big);
+        const hot = cu > 0.5;
+        return <g key={`${j}-${i}`} opacity={1 - c01((cu - 0.86) / 0.14)} transform={`rotate(${(cu * 300 * (jx > 0 ? 1 : -1)).toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})`}>
+          <rect x={x - r} y={y - r * 0.8} width={2 * r} height={1.6 * r} rx={r * 0.45} fill="#241A14" stroke={hot ? '#FF9A3C' : '#0E0A08'} strokeWidth={hot ? 2.4 : 1.6} />
+        </g>;
       }))}
       {/* the heat itself: a white-gold wash out of the mouth as the fire steps up */}
       <defs><radialGradient id="hotX"><stop offset="0" stopColor="#FFF1C0" stopOpacity={0.85} /><stop offset="1" stopColor="#FF9A30" stopOpacity={0} /></radialGradient></defs>
@@ -357,9 +436,9 @@ export const Hotter: Shot = ({t}) => {
     </g>
   );
   return (
-    <FStage t={t} cam={cam} seed="f12" horizon={horizonOf(cam)} preset={smoke ? DURA_SMOKE : DURA_DAY} people={people} fire={{heat, burst}} fireLight={0.5 + 0.4 * heat} particles="embers" top={top}
+    <FStage t={t} cam={cam} seed="f12" horizon={horizonOf(cam)} preset={smoke ? DURA_SMOKE : DURA_DAY} people={people} fire={{heat, burst, white: c01((heat - 0.55) / 0.45)}} fireLight={0.5 + 0.4 * heat} particles="embers" top={top}
       set={<Dura t={t} heat={0.2 + 0.8 * heat} statue={false} dais={false} />}>
-      {[1, 2, 3, 4, 5, 6].map((n) => <Label key={n} text={`×${n}`} at={STEPS[n - 1]} until={STEPS[n]} x={540} y={300} anchor="middle" size={110} t={t} />)}
+      {[1, 2, 3, 4, 5, 6].map((n) => <Label key={n} text={`×${n}`} at={STEPS[n - 1]} until={STEPS[n]} x={540} y={300} anchor="middle" size={110} g="times" t={t} />)}
       <KeyWord text="×7" at={SEVEN_KEY[0]} until={SEVEN_KEY[1]} y={300} x={540} size={210} motion="slam" t={t} />
     </FStage>
   );
@@ -403,7 +482,7 @@ const THRONE: V3 = [0, 0.8, 18.0];
 const SEAT_DROP = 0.42;                                              // the seated man's head is this much lower than standing
 const RISE0 = T.jumped - 0.02, RISE_TOP = RISE0 + 5 / 30;
 const J13A = frameExact(0, [THRONE[0], 0.8 + 1.5 - SEAT_DROP, THRONE[2]], 2.1, 0.37 * 1920, 180, -4, 34, 540) as Cam3;
-const J13B = frameExact(0, [THRONE[0], 0.8 + 1.5, THRONE[2]], 2.3, 0.345 * 1920, 180, -4, 34, 540) as Cam3;
+const J13B = frameExact(0, [THRONE[0], 0.8 + 1.5, THRONE[2]], 2.5, 0.345 * 1920, 180, -4, 34, 540) as Cam3;   // (pass 2) was 2.3: his lifted hand was cut by the frame edge
 /** the rise: 0 seated .. 1 standing, 6 % past it at RISE_TOP, settled 8 frames later */
 const riseK = (t: number) => {
   const u = (t - RISE0) / (RISE_TOP - RISE0);
@@ -448,8 +527,10 @@ export const JumpedUp: Shot = ({t}) => {
     {id: 'king', pos, noShadow: true, draw: (p) => {
       const rig = <LampRig {...p} look={look} t={t} seed={71} shadow={false} autoPose={false} darts={false} blinks={false} life={{blink: 0}}
         acting={never(JUMP_FACE)} pitch={0.06 * lean - 0.05 * up} lookY={-0.06 * lean} lookX={0} tilt={-2 * lean}
-        hands={{l: lerpPt([-60, -262], [-150, -236], up), r: lerpPt([60, -262], [170, -420], up)}}
-        handShape={never(up < 0.3 ? {l: 'relaxed', r: 'relaxed'} : {l: 'fist', r: 'palmOut'})} />;
+        /* (pass 2) seated, his hands lie on the throne's two arm rests and close on them as he leans in (before: both
+           hands were tucked in under his beard and the sleeves crossed into an X); the left one pushes off as he rises */
+        hands={{l: lerpPt([-156, -238], [-150, -236], up), r: lerpPt([156, -238], [150, -428], up)}}
+        handShape={never(up < 0.3 ? {l: hold > 0.5 ? 'grip' : 'relaxed', r: hold > 0.5 ? 'grip' : 'relaxed'} : {l: 'fist', r: 'palmOut'})} />;
       // the lap goes as he stands: gone by the middle of the rise
       const lapK = 1 - c01(rk / 0.55);
       return (

@@ -16,7 +16,7 @@ import {Flame} from '../fx/pro/Elements';
 import {Over} from '../joseph/JosephScenes';
 import {Cam2} from '../daniel80/DanielArt';
 import {CUT, T, wordsF} from './furnaceTimes';
-import {ABEDNEGO, KING, MESHACH, OFFICIAL_A, OFFICIAL_B, SHADRACH, soldier} from './FurnaceCast';
+import {ABEDNEGO, KING, MESHACH, OFFICIAL_A, OFFICIAL_B, OFFICIAL_C, SHADRACH} from './FurnaceCast';
 import {Dura} from './FurnaceWorld';
 import {DURA_AFTER, DURA_SMOKE, FStage, INK, P3, Tally, c01, drift, ease, fireRow, mix, scr, visemeAt} from './FurnaceArt';
 
@@ -34,7 +34,7 @@ const NOTHING_KW = {text: 'NOTHING?', at: T.nothing, x: 478, y: 1080, size: 132,
    It is flat art over the picture (drawn after everyone), so it hides what is behind it the way a real shoulder would. */
 const FgBack: React.FC<{look: Look; t: number; x: number; y: number; scale: number; seed: number; blur?: number; dim?: number; tilt?: number}> = ({look, t, x, y, scale, seed, blur = 6, dim = 0.32, tilt = 0}) => (
   <g style={{filter: `blur(${blur}px) brightness(${1 - dim})`}} transform={tilt ? `rotate(${tilt.toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})` : undefined}>
-    <LampstandStyle hands="classic"><LampRig look={look} back x={x} y={y} scale={scale} t={t} seed={seed} hideBelow shadow={false} autoPose={false} darts={false} life={never({groundShadow: false})} /></LampstandStyle>
+    <LampstandStyle><LampRig look={look} back x={x} y={y} scale={scale} t={t} seed={seed} hideBelow shadow={false} autoPose={false} darts={false} life={never({groundShadow: false})} /></LampstandStyle>
   </g>
 );
 
@@ -261,9 +261,12 @@ export const KilledSoldiers: Shot = ({t}) => {
    (his mouth moves on his own words). The counsellors look from him to the fire; the far one nods (Dan 3:24 "True, O king").
    ===================================================================================================================== */
 const KING_AT: V3 = [0.75, 0.8, 16.4];
-const CA: V3 = [-0.52, 0.8, 17.35], CB: V3 = [-1.05, 0.8, 18.2];   // A stands clear of the king's shoulder (his face was half behind it)
-const Q1 = frameExact(0, [KING_AT[0], 2.3, KING_AT[2]], 3.1, 0.38 * 1920, 162, -5, 34, 420) as Cam3;
-const Q2 = frameExact(0, [KING_AT[0], 2.3, KING_AT[2]], 2.85, 0.37 * 1920, 165, -6, 34, 430) as Cam3;
+/* (pass 2) BOTH counsellors are seen, one behind each of the king's shoulders, whole faces: before, the grey one was cut by
+   the frame edge and the one in the cream cap was off the picture altogether, so when his teal sleeves checked the robe
+   at the end nobody had met him. They are the two who examine the three afterwards. Wider (4.2 m, then 3.95). */
+const CA: V3 = [-0.1, 0.8, 17.1], CB: V3 = [1.55, 0.8, 17.6];
+const Q1 = frameExact(0, [KING_AT[0], 2.3, KING_AT[2]], 4.2, 760, 178, -4, 34, 500) as Cam3;
+const Q2 = frameExact(0, [KING_AT[0], 2.3, KING_AT[2]], 3.95, 750, 180, -4, 34, 505) as Cam3;
 export const ThreeQ: Shot = ({t}) => {
   // a short push that lands on "three"
   const cam = drift(springMove(t, T.three2 - springLead(0.7), Q1, Q2, 0.7), ease(over(t, CUT.s14, CUT.s15)), [0.04, 0, 0.1]);
@@ -273,16 +276,16 @@ export const ThreeQ: Shot = ({t}) => {
   const nod = t > T.three2 + 0.35 ? Math.sin(c01((t - (T.three2 + 0.35)) / 0.5) * Math.PI) : 0;
   const people: P3[] = [
     {id: 'cb', pos: CB, shade: true, draw: (p) => <LampRig {...p} look={OFFICIAL_B} t={t + 1.3} seed={82} shadow={false} autoPose={false} darts={false}
-      acting={never([[-1, 'concern'], [T.three2 + 0.3, 'solemn', 0.4]])} turn={mix(0.38, -0.05, fire)} lookX={mix(-0.7, -0.15, fire)} pitch={0.22 * nod} headOffset={[0, 14 * nod]}
-      hands={{l: [-104, -220], r: [mix(104, 150, nod > 0 ? 1 : 0), mix(-218, -330, c01((t - (T.three2 + 0.3)) / 0.3))]}} handShape={never({l: 'relaxed', r: t > T.three2 + 0.3 ? 'palmUp' : 'relaxed'})} />},
+      acting={never([[-1, 'concern'], [T.three2 + 0.3, 'solemn', 0.4]])} turn={mix(-0.38, 0.05, fire)} lookX={mix(0.7, 0.15, fire)} pitch={0.22 * nod} headOffset={[0, 14 * nod]}
+      hands={{l: [-104, -220], r: [mix(104, 146, nod > 0 ? 1 : 0), mix(-218, -322, c01((t - (T.three2 + 0.3)) / 0.3))]}} handShape={never({l: 'relaxed', r: t > T.three2 + 0.3 ? 'palmUp' : 'relaxed'})} />},   // "Certainly, O king" (Dan 3:24): a nod and an open hand, on the side toward the king (never at the frame edge)
     {id: 'ca', pos: CA, shade: true, draw: (p) => <LampRig {...p} look={OFFICIAL_A} t={t + 2.1} seed={81} shadow={false} autoPose={false} darts={false}
       acting={never([[-1, 'shock'], [T.three2 + 0.2, 'concern', 0.5]])} turn={mix(0.3, -0.12, fire)} lookX={mix(-0.6, -0.25, fire)}
-      hands={{l: [-110, -222], r: [mix(104, 128, fire), mix(-220, -372, fire)]}} handShape={never({l: 'relaxed', r: 'palmOut'})} palmOut={{r: true}} />},
+      hands={{r: [108, -222], l: [-106, -222]}} handShape={never({r: 'relaxed', l: 'relaxed'})} />},   // (pass 2) his hands stay down: the raised palm was cut by the frame edge, and a hand at his chest tangled with the king's asking hand
     {id: 'king', pos: KING_AT, shade: true, draw: (p) => <LampRig {...p} look={KING} t={t} seed={71} shadow={false} autoPose={false} darts={false} life={{blink: 0}} blinks={false}
       acting={never([[-1, 'shock'], [T.three2 - 0.1, 'shock', 0.2]])} turn={0.36} lookX={0.62} headOffset={[0, -6 * beat]}
       viseme={visemeAt(t, T.didnt, T.three2 + 0.45)}
-      hands={{l: [mix(-108, -160, pt), mix(-224, -348 - 8 * beat, pt)], r: [mix(106, 150, ask), mix(-222, -335, ask)]}}
-      handShape={never({l: pt > 0.4 ? 'point' : 'relaxed', r: ask > 0.4 ? 'palmUp' : 'relaxed'})} />},
+      hands={{l: [-108, -224 - 6 * pt], r: [mix(106, 150, ask), mix(-222, -335 - 8 * beat, ask)]}}
+      handShape={never({l: 'fist', r: ask > 0.4 ? 'palmUp' : 'relaxed'})} />},   // (pass 2) he ASKS with one open hand, the other a fist at his side: the hand that pointed at the fire pointed at the lens, a lone finger in front of his counsellor
   ];
   return (
     <>
@@ -307,7 +310,7 @@ export const Angel: Shot = ({t}) => {
   const chest = ease((t - (T.god3 - 0.25)) / 0.7), bow = ease((t - (T.angel - 0.2)) / 0.6);
   const people: P3[] = [
     {id: 'king', pos: KING_AT, shade: true, draw: (p) => <LampRig {...p} look={KING} t={t} seed={71} shadow={false} autoPose={false} darts={false} life={{blink: 0}} blinks={false}
-      acting={never([[-1, 'awe'], [T.sent - 0.1, 'solemn']])} lookY={mix(-0.35, 0.55, bow)} pitch={mix(-0.12, 0.16, bow)} lookX={-0.05}
+      acting={never([[-1, 'awe', 0.6], [T.sent - 0.1, 'solemn']])} lookY={mix(-0.18, 0.55, bow)} pitch={mix(-0.03, 0.16, bow)} lookX={-0.05}
       hands={{l: [-104, -222], r: [108, -224]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />},   // his eyes lower (open, never shut for seconds); the hand that came to his chest was hidden under the verse card
   ];
   return (
@@ -325,27 +328,30 @@ const mixCam2 = (a: Cam3, b: Cam3, k: number): Cam3 => ({pos: [0, 1, 2].map((i) 
    three between them, seen from the shoulders up only. The officials lean in.
    ===================================================================================================================== */
 const THREE5: {look: Look; pos: V3; seed: number; face: string}[] = [
-  {look: MESHACH, pos: [-0.5, 0, 0.75], seed: 52, face: 'peaceful'}, {look: SHADRACH, pos: [0.04, 0, 1.0], seed: 51, face: 'solemn'}, {look: ABEDNEGO, pos: [0.56, 0, 0.7], seed: 53, face: 'peaceful'},
+  {look: MESHACH, pos: [-0.62, 0, 0.72], seed: 52, face: 'peaceful'}, {look: SHADRACH, pos: [0.02, 0, 1.0], seed: 51, face: 'solemn'}, {look: ABEDNEGO, pos: [0.66, 0, 0.68], seed: 53, face: 'peaceful'},
 ];
-const C5 = frameExact(0, [0.02, 1.5, 0.85], 3.3, 0.31 * 1920, 0, 3, 34, 540) as Cam3;
+const C5 = frameExact(0, [0.02, 1.5, 0.85], 3.75, 585, 0, 3, 34, 540) as Cam3;   // (pass 2) was 3.3: three heads did not fit, Abednego's face was half behind Shadrach
 export const CameOut: Shot = ({t}) => {
   const k = ease(over(t, CUT.s18, CUT.s19)), cam = drift(C5, k, [0, 0, -0.18]), lean = ease((t - CUT.s18) / 0.9);
   const people: P3[] = THREE5.map((m, i) => ({id: `m${i}`, pos: m.pos, noShadow: true, draw: (p: PP) => <LampRig {...p} look={m.look} t={t + i} seed={m.seed} holy shadow={false} autoPose={false} darts={false} weight={false}
     acting={never([[-1, m.face]])} lookX={[0.25, 0, -0.25][i]} hands={{l: [-100, -214], r: [100, -214]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />}));
   const fg = (
     <g>
-      <FgBack look={soldier(1)} t={t} x={560} y={1330 + 600 * 2.2 - 24 * lean} scale={2.2} seed={63} blur={5} />
-      <FgBack look={OFFICIAL_A} t={t + 0.7} x={110 + 50 * lean} y={1180 + 600 * 2.35} scale={2.35} seed={81} tilt={4 * lean} />
-      <FgBack look={OFFICIAL_B} t={t + 1.4} x={990 - 50 * lean} y={1170 + 600 * 2.35} scale={2.35} seed={82} tilt={-4 * lean} />
+      <FgBack look={OFFICIAL_C} t={t} x={560} y={1480 + 600 * 2.2 - 24 * lean} scale={2.2} seed={63} blur={5} />
+      <FgBack look={OFFICIAL_A} t={t + 0.7} x={70 + 40 * lean} y={1350 + 600 * 2.35} scale={2.35} seed={81} tilt={4 * lean} />
+      <FgBack look={OFFICIAL_B} t={t + 1.4} x={1030 - 40 * lean} y={1340 + 600 * 2.35} scale={2.35} seed={82} tilt={-4 * lean} />
     </g>
   );
   return <FStage t={t} cam={cam} preset={DURA_AFTER} seed="f18" people={people} fire={{heat: 0.25, noLick: true}} fireLight={0.2} particles={null} over={fg} set={<Dura t={t} heat={0.3} smoke={false} dais={false} statue={false} />} />;
 };
 
 /* =====================================================================================================================
-   S11b · 38.81 - 40.23 s · "Hair not singed."  ·  A close insert: an official's hand (his ochre sleeve from the top right
-   edge) lifts a lock of Shadrach's dark hair at the temple, under the gold-and-red band. The hair is whole and glossy.
-   Only the side of the head, the ear, the band and the edge of the eye are in frame. The tally runs top left.
+   S11b · 38.81 - 40.23 s · "Hair not singed."  ·  (pass 2, owner: "make it clear on whose hair and clothes they are
+   checking ... and match it with someone") SHADRACH HIMSELF, the real figure, face to us: an official's hand (the gold
+   sleeve and dark-red cuff of the grey-bearded counsellor we met beside the king) comes in from the right edge and
+   lifts a lock of his hair out to the side, against the sky. Shadrach's eyes go up to it. The other counsellor's back
+   (cream cap, teal shoulders), out of focus at the bottom, hides his chest. The tally runs top left.
+   (Before: a drawn profile of a head nobody had seen, with a gold-and-red band, while Shadrach's band was red.)
    ===================================================================================================================== */
 /** a tapered strand along a 4-point path (Catmull-Rom); `line` = only its centre line */
 const strand = (pts: [number, number][], w0: number, w1: number, line = false) => {
@@ -365,208 +371,184 @@ const strand = (pts: [number, number][], w0: number, w1: number, line = false) =
   });
   return `M ${L.join(' L ')} L ${R.join(' L ')} Z`;
 };
-const SKIN_S = '#C8946A', SKIN_SD = '#A8764E', HAIR_S = '#2A1C12';
-const HEAD_PATH = 'M 92 1150 C 80 960 150 700 360 572 C 540 470 840 476 1160 586 L 1160 1300 C 1060 1320 940 1320 860 1300 L 860 1190 C 720 1196 580 1186 470 1178 C 360 1170 220 1168 92 1150 Z';
-/* the hair: over the crown and the back of the head down to the nape, a sideburn in front of the ear, the hairline at the temple */
-const HAIR_PATH = 'M 90 1150 C 80 960 150 700 360 572 C 540 470 840 476 1160 590 L 1160 632 C 1040 610 940 616 884 646 C 856 700 846 760 852 820 C 858 880 846 940 820 990 L 770 1000 C 760 930 746 860 720 820 C 690 780 640 772 600 800 C 570 830 560 900 556 960 C 552 1030 540 1090 520 1128 C 400 1156 250 1166 90 1150 Z';
-const BEARD_PATH = 'M 816 986 C 820 1080 874 1160 966 1200 C 1040 1230 1100 1236 1170 1234 L 1170 1310 C 1080 1314 1000 1296 930 1266 C 830 1222 770 1120 768 1000 Z';
-/** the official's right hand, back toward us, thumb and index pinching; local: the pinch at (0, 0), the forearm going up-right */
-const PinchHand: React.FC<{x: number; y: number; rot: number; skin: string; skinD: string; sleeve: string; sleeveD: string; cuff: string}> = ({x, y, rot, skin, skinD, sleeve, sleeveD, cuff}) => (
-  <g transform={`translate(${x} ${y}) rotate(${rot})`} strokeLinejoin="round" strokeLinecap="round">
-    {/* the sleeve, from far off the frame edge, and its border */}
-    <path d="M -96 -300 C -110 -520 -150 -900 -170 -1300 L 190 -1300 C 170 -900 130 -520 104 -300 Z" fill={sleeve} stroke={INK} strokeWidth={7} />
-    <path d="M 40 -310 C 60 -600 90 -900 110 -1300 L 190 -1300 C 170 -900 130 -520 104 -300 Z" fill={sleeveD} opacity={0.7} />
-    <path d="M -100 -300 L 108 -300 L 112 -258 L -104 -258 Z" fill={cuff} stroke={INK} strokeWidth={6} />
-    {/* the curled middle, ring and little fingers (behind the back of the hand) */}
-    {[[8, -46, 50], [46, -58, 46], [78, -78, 40]].map(([fx, fy, l], i) => <rect key={i} x={fx - 19} y={fy - 4} width={38} height={l} rx={18} fill={skin} stroke={INK} strokeWidth={6} />)}
-    {/* the back of the hand */}
-    <path d="M -64 -262 C -82 -200 -72 -120 -50 -60 C -20 -40 60 -50 96 -92 C 104 -150 96 -220 84 -262 Z" fill={skin} stroke={INK} strokeWidth={7} />
-    <path d="M 40 -250 C 70 -200 84 -140 80 -96 C 90 -100 96 -110 96 -120 C 100 -170 94 -220 84 -262 Z" fill={skinD} opacity={0.55} />
-    {/* the index finger, bent down to the pinch */}
-    <path d="M -46 -78 C -36 -50 -18 -22 -2 -2 C 8 10 24 4 24 -8 C 10 -34 -4 -66 -12 -92 Z" fill={skin} stroke={INK} strokeWidth={6} />
-    {/* the thumb, from the side of the hand, meeting the index */}
-    <path d="M -64 -220 C -96 -160 -76 -70 -30 -18 C -16 -4 2 -12 -4 -26 C -36 -76 -46 -150 -30 -206 Z" fill={skin} stroke={INK} strokeWidth={6} />
-    <path d="M -24 -40 C -20 -30 -12 -22 -6 -18" stroke={skinD} strokeWidth={4} fill="none" opacity={0.6} />
-  </g>
-);
-export const Hair: Shot = ({t}) => {
-  const k = ease(over(t, CUT.s19, CUT.s20)), cam = {cx: mix(560, 590, k), cy: mix(880, 860, k), z: mix(1.0, 1.06, k), rot: 0};
-  // the lock is lifted from the temple on "hair", held up and turned in the fingers on "singed"
-  const lift = ease((t - (CUT.s19 + 0.05)) / 0.5), roll = Math.sin(c01((t - T.singed + 0.15) / 0.7) * Math.PI) * 6;
-  // the lock grows from the temple just under the band; lying, it runs down toward the ear; lifted, it rises over the band
-  // and stands out against the sky, its free end past the fingers
-  const root: [number, number] = [850, 712], pinch: [number, number] = [mix(872, 932, lift) + roll, mix(850, 500, lift)];
-  const ctl: [number, number] = [mix(858, 862, lift), mix(780, 636, lift)], tip: [number, number] = [mix(884, 866, lift) + roll * 0.5, mix(940, 430, lift)];
-  const lock = strand([root, ctl, pinch, tip], 96, 34);
-  const shine = 0.55 + 0.25 * Math.sin(t * 3.1);
+const HAIR_S = '#2A1C12';
+/** the official's hand, its back toward us, thumb and first finger pinching; local: the pinch at (0, 0), the hand and the
+    forearm going UP from it (turn it with `rot`). ONE piece of skin (owner, real hands): the outline runs round the whole
+    hand once, the lines between the fingers are a dark skin tone, the fingers differ in length, there is a shadow side
+    and three soft knuckles. */
+const PinchHand: React.FC<{x: number; y: number; rot: number; s?: number; skin: string; skinD: string; sleeve: string; sleeveD: string; cuff: string}> = ({x, y, rot, s = 1, skin, skinD, sleeve, sleeveD, cuff}) => {
+  const curled: [number, number, number][] = [[8, -46, 52], [44, -60, 46], [76, -80, 36]];
+  const BACK = 'M -64 -262 C -82 -200 -72 -120 -50 -60 C -20 -40 60 -50 96 -92 C 104 -150 96 -220 84 -262 Z';
+  const INDEX = 'M -46 -78 C -36 -50 -18 -22 -2 -2 C 8 10 24 4 24 -8 C 10 -34 -4 -66 -12 -92 Z';
+  const THUMB = 'M -64 -220 C -96 -160 -76 -70 -30 -18 C -16 -4 2 -12 -4 -26 C -36 -76 -46 -150 -30 -206 Z';
   return (
-    <Flat t={t} seed="f19" cam={cam} light={{color: '#FFE9C8', angle: 60, strength: 0.3}} vignette={0.12} top={<Tally t={t} />}>
-      <defs>
-        <linearGradient id="h1Bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#9CBAD4" /><stop offset="0.55" stopColor="#B8CCD8" /><stop offset="1" stopColor="#C8B49A" /></linearGradient>
-        <clipPath id="h1Head"><path d={HEAD_PATH} /></clipPath>
-        <clipPath id="h1Hair"><path d={HAIR_PATH} /></clipPath>
-        <linearGradient id="h1Sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#000" stopOpacity={0.35} /><stop offset="0.5" stopColor="#000" stopOpacity={0} /></linearGradient>
-      </defs>
-      <rect x={-300} y={-300} width={1680} height={2520} fill="url(#h1Bg)" />
-      {/* far off and soft: the furnace's brick at the lower left, low dying glow */}
-      <rect x={-300} y={1180} width={900} height={1100} fill="#A88468" opacity={0.6} style={{filter: 'blur(20px)'}} />
-      {/* the robe at the shoulder, with its gold neck band */}
-      <path d="M 0 1420 C 200 1350 500 1330 760 1350 C 960 1366 1100 1400 1200 1440 L 1200 2300 L -100 2300 Z" fill="#2E5A9A" stroke={INK} strokeWidth={8} />
-      <path d="M 400 1346 C 560 1336 720 1344 860 1360" fill="none" stroke="#D8A83A" strokeWidth={22} />
-      <path d="M 0 1560 C 300 1500 700 1500 1200 1580" fill="none" stroke="#20427A" strokeWidth={60} opacity={0.5} />
-      {/* the neck */}
-      <path d="M 470 1180 C 480 1260 470 1330 450 1360 L 880 1370 C 860 1300 850 1240 860 1180 Z" fill={SKIN_SD} stroke={INK} strokeWidth={7} />
-      {/* the head: skin, then the hair (it ends at the nape and in front of the ear), the short beard, the eye */}
-      <path d={HEAD_PATH} fill={SKIN_S} stroke={INK} strokeWidth={8} />
-      <g clipPath="url(#h1Head)">
-        <path d="M 900 600 C 870 700 880 800 890 880 C 900 960 880 1060 900 1140 L 960 1150 C 940 1060 950 960 950 880 C 948 800 930 700 940 620 Z" fill={SKIN_SD} opacity={0.4} />
-        <path d={HAIR_PATH} fill={HAIR_S} />
-        <path d={BEARD_PATH} fill={HAIR_S} />
-        <g clipPath="url(#h1Hair)" fill="none" strokeLinecap="round">
-          {/* hair texture: waves that follow the head, and the gloss of clean hair */}
-          {Array.from({length: 11}, (_, i) => { const y0 = 600 + i * 56; return <path key={i} d={`M ${160 + i * 8} ${y0 + 120} C ${360} ${y0 + 20} ${560} ${y0 - 10} ${880 - i * 8} ${y0 + 30}`} stroke="#4A3424" strokeWidth={6} opacity={0.6} />; })}
-          {[0, 1, 2].map((i) => <path key={`s${i}`} d={`M ${300 + i * 90} ${640 + i * 26} C ${420 + i * 60} ${580 + i * 20} ${560 + i * 40} ${580 + i * 20} ${680} ${600 + i * 30}`} stroke="#9AA6B4" strokeWidth={10} opacity={0.35 * shine} />)}
-        </g>
-        <path d={HAIR_PATH} fill="none" stroke={INK} strokeWidth={6} />
-        <path d={BEARD_PATH} fill="none" stroke={INK} strokeWidth={6} />
-        <path d={HEAD_PATH} fill="url(#h1Sh)" />
+    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${s})`} strokeLinejoin="round" strokeLinecap="round">
+      {/* the wide sleeve, from off the frame edge, and its border */}
+      <path d="M -96 -300 C -118 -520 -160 -900 -190 -1500 L 230 -1500 C 190 -900 140 -520 104 -300 Z" fill={sleeve} stroke={INK} strokeWidth={9} />
+      <path d="M 40 -310 C 60 -600 100 -900 130 -1500 L 230 -1500 C 190 -900 140 -520 104 -300 Z" fill={sleeveD} opacity={0.7} />
+      <path d="M -40 -330 C -50 -520 -70 -800 -84 -1100" fill="none" stroke={sleeveD} strokeWidth={9} opacity={0.55} />
+      <path d="M -102 -304 L 110 -304 L 114 -256 L -106 -256 Z" fill={cuff} stroke={INK} strokeWidth={8} />
+      {/* the whole hand's outline, once */}
+      <g fill={INK} stroke={INK} strokeWidth={10}>
+        {curled.map(([fx, fy, l], i) => <rect key={i} x={fx - 17} y={fy - 4} width={34} height={l} rx={16} />)}
+        <path d={BACK} /><path d={INDEX} /><path d={THUMB} />
       </g>
-      {/* the ear */}
-      <g strokeLinejoin="round">
-        <path d="M 640 796 C 700 776 744 818 740 884 C 738 946 712 996 666 1006 C 632 1012 614 990 620 966 C 626 944 612 920 604 896 C 594 850 604 808 640 796 Z" fill={SKIN_S} stroke={INK} strokeWidth={7} />
-        <path d="M 652 830 C 690 822 712 852 706 892 C 702 924 690 946 668 954" fill="none" stroke={SKIN_SD} strokeWidth={9} strokeLinecap="round" />
-        <path d="M 640 880 C 656 870 672 880 672 900" fill="none" stroke={SKIN_SD} strokeWidth={7} strokeLinecap="round" />
-      </g>
-      {/* the eye at the edge, calm, and the brow */}
-      <path d="M 976 744 Q 1030 724 1084 740" fill="none" stroke={HAIR_S} strokeWidth={16} strokeLinecap="round" />
-      <ellipse cx={1022} cy={810} rx={22} ry={30} fill={INK} />
-      <circle cx={1029} cy={800} r={7} fill="#FFFFFF" />
-      {/* the headband: gold, a red stripe; it wraps the head above the ear */}
-      <g clipPath="url(#h1Head)">
-        <path d="M 120 830 Q 560 640 1160 668" fill="none" stroke={INK} strokeWidth={64} />
-        <path d="M 120 830 Q 560 640 1160 668" fill="none" stroke="#D8A83A" strokeWidth={50} />
-        <path d="M 120 830 Q 560 640 1160 668" fill="none" stroke="#8A2E2A" strokeWidth={13} />
-        <path d="M 120 812 Q 560 622 1160 650" fill="none" stroke="#F2CE6A" strokeWidth={6} opacity={0.8} />
-      </g>
-      {/* the lifted lock: whole, glossy, its free end past the fingers */}
-      <path d={lock} fill={HAIR_S} stroke={INK} strokeWidth={5} />
-      {/* the strands of the lock: they gather in the fingers and fan out again at the free end */}
-      {Array.from({length: 9}, (_, i) => { const o = (i - 4) / 4, fan = 30 * o + 6 * Math.sin(i * 2.3);
-        return <path key={i} d={strand([[root[0] + o * 36, root[1] + Math.abs(o) * 6], [ctl[0] + o * 26, ctl[1]], [pinch[0] + o * 6, pinch[1]], [tip[0] + fan * 1.4, tip[1] + Math.abs(fan) * 0.4 - 10 * (1 - Math.abs(o))]], 0, 0, true)}
-          fill="none" stroke={i % 3 === 1 ? '#8A96A6' : '#5A4434'} strokeWidth={i % 3 === 1 ? 5 : 3.5} opacity={i % 3 === 1 ? shine : 0.85} strokeLinecap="round" />; })}
-      {Array.from({length: 7}, (_, i) => { const o = (i - 3) / 3, fan = 34 * o; return <path key={`e${i}`} d={`M ${tip[0] + fan * 0.6} ${tip[1] + 18} Q ${tip[0] + fan * 1.2} ${tip[1] - 4} ${tip[0] + fan * 1.6} ${tip[1] - 22 + Math.abs(o) * 14}`} fill="none" stroke={HAIR_S} strokeWidth={9 - Math.abs(o) * 4} strokeLinecap="round" />; })}
-      <PinchHand x={pinch[0]} y={pinch[1]} rot={22} skin={OFFICIAL_A.skin ?? '#C49468'} skinD={OFFICIAL_A.skinShade ?? '#A4764C'} sleeve="#B8862E" sleeveD="#94681E" cuff="#6A2E2A" />
-    </Flat>
+      {/* the three curled fingers behind the back of the hand, the lines between them in skin tone */}
+      {curled.map(([fx, fy, l], i) => <rect key={i} x={fx - 17} y={fy - 4} width={34} height={l} rx={16} fill={skin} stroke={skinD} strokeWidth={3.5} />)}
+      {/* the back of the hand, its shadow side, the knuckles */}
+      <path d={BACK} fill={skin} />
+      {[[2, -62], [38, -70], [70, -88]].map(([kx, ky], i) => <path key={i} d={`M ${kx - 9} ${ky} q 9 -8 18 0`} fill="none" stroke={skinD} strokeWidth={4} opacity={0.75} />)}
+      {/* the first finger bent down to the pinch, and the thumb meeting it */}
+      <path d={INDEX} fill={skin} stroke={skinD} strokeWidth={3.5} />
+      <path d="M -30 -62 C -24 -52 -18 -44 -12 -38" fill="none" stroke={skinD} strokeWidth={3.5} opacity={0.7} />
+      <path d={THUMB} fill={skin} stroke={skinD} strokeWidth={3.5} />
+      <path d="M -24 -40 C -20 -30 -12 -22 -6 -18" stroke={skinD} strokeWidth={4} fill="none" opacity={0.6} />
+    </g>
+  );
+};
+const SH9: V3 = [-0.4, 0, 4.9];
+/* he stands LEFT of centre so the hand and the lifted lock are whole, in clear sky, at the right */
+const HA9 = frameExact(0, [SH9[0], 1.5, SH9[2]], 2.5, 768, 135, 2, 34, 430) as Cam3;
+const HB9 = frameExact(0, [SH9[0], 1.5, SH9[2]], 2.38, 768, 135, 2, 34, 426) as Cam3;
+/** where things are on Shadrach in the hair shot (rig units, (0, 0) at his feet; set on full-size stills): where the lock
+    grows (above the band, at the side), where the fingers first take it, where they hold it out; the hand's turn and size */
+const HAIR9 = {root: [78, -712], lie: [130, -672], up: [190, -750], rot: 100, hand: 0.36, fgX: 330, fgEyes: 1650};
+/** a point a hair nearer the camera than `p` (so a drawing sorts in front of the person standing there) */
+const nearer = (cam: Cam3, p: V3, d = 0.03): V3 => { const v = [cam.pos[0] - p[0], cam.pos[1] - p[1], cam.pos[2] - p[2]], l = Math.hypot(v[0], v[1], v[2]) || 1; return [p[0] + (v[0] / l) * d, p[1], p[2] + (v[2] / l) * d]; };
+export const Hair: Shot = ({t}) => {
+  const k = ease(over(t, CUT.s19, CUT.s20)), cam = mixCam2(HA9, HB9, k);
+  // the lock is taken at the side of his head on "hair", drawn out and up, and turned in the fingers on "singed"
+  const lift = ease((t - (CUT.s19 + 0.04)) / 0.46), roll = Math.sin(c01((t - T.singed + 0.15) / 0.7) * Math.PI) * 3;
+  const root: [number, number] = [HAIR9.root[0], HAIR9.root[1]];
+  const pinch: [number, number] = [mix(HAIR9.lie[0], HAIR9.up[0], lift) + roll, mix(HAIR9.lie[1], HAIR9.up[1], lift) - roll * 0.4];
+  const ctl: [number, number] = [mix(root[0] + 14, root[0] + 40, lift), mix(root[1] + 10, root[1] - 30, lift)];
+  const tip: [number, number] = [pinch[0] + mix(10, 26, lift) + roll * 0.5, pinch[1] + mix(14, -16, lift)];
+  const lock = strand([root, ctl, pinch, tip], 26, 9);
+  const shine = 0.55 + 0.25 * Math.sin(t * 3.1);
+  const people: P3[] = [
+    {id: 'shad', pos: SH9, noShadow: true, draw: (p) => (
+      <LampRig {...p} look={SHADRACH} t={t} seed={51} holy shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}} blinks={false}
+        acting={never([[-1, 'peaceful'], [T.singed - 0.12, 'warm', 0.6]])} lookX={0.62 * lift} lookY={-0.5 * lift} turn={0.1 * lift}
+        hands={{l: [-100, -214], r: [100, -214]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />)},
+    /* the lifted lock and the official's hand: their own item, NOT inside the man's light wrapper (a drawing that runs
+       far off the frame inside it flooded the whole picture orange) */
+    {id: 'lock', pos: nearer(cam, SH9), raw: true, draw: (p) => (
+      <g transform={`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) scale(${p.scale.toFixed(4)})`}>
+        <path d={lock} fill={HAIR_S} stroke={INK} strokeWidth={3.2} strokeLinejoin="round" />
+        <ellipse cx={root[0] + 4} cy={root[1] + 2} rx={17} ry={15} fill={HAIR_S} />{/* the lock grows out of the hair: no outline across its root */}
+        {Array.from({length: 5}, (_, i) => { const o = (i - 2) / 2;
+          return <path key={i} d={strand([[root[0] + o * 8, root[1] + Math.abs(o) * 2], [ctl[0] + o * 6, ctl[1]], [pinch[0] + o * 2, pinch[1]], [tip[0] + o * 7, tip[1] + Math.abs(o) * 2]], 0, 0, true)}
+            fill="none" stroke={i % 2 === 1 ? '#8A96A6' : '#5A4434'} strokeWidth={i % 2 === 1 ? 1.8 : 1.3} opacity={i % 2 === 1 ? shine : 0.85} strokeLinecap="round" />; })}
+        {/* the free end past the fingers: the hairs fan out, whole and clean */}
+        {Array.from({length: 5}, (_, i) => { const o = (i - 2) / 2, fan = 9 * o; return <path key={`e${i}`} d={`M ${tip[0] + fan * 0.4 - 4} ${tip[1] + 3} Q ${tip[0] + fan * 0.9 + 4} ${tip[1] - 3 + fan * 0.2} ${tip[0] + fan * 1.2 + 12} ${tip[1] - 8 + fan * 0.8}`} fill="none" stroke={HAIR_S} strokeWidth={3.2 - Math.abs(o) * 1.2} strokeLinecap="round" />; })}
+        <PinchHand x={pinch[0]} y={pinch[1]} rot={HAIR9.rot} s={HAIR9.hand} skin={OFFICIAL_A.skin ?? '#C49468'} skinD={OFFICIAL_A.skinShade ?? '#A4764C'} sleeve="#B8862E" sleeveD="#94681E" cuff="#6A2E2A" />
+      </g>)},
+  ];
+  return (
+    <>
+      <FStage t={t} cam={cam} preset={DURA_AFTER} seed="f19" people={people} particles={null} close
+        over={<FgBack look={OFFICIAL_B} t={t} x={HAIR9.fgX} y={HAIR9.fgEyes + 600 * 2.2} scale={2.2} seed={82} blur={6} />} set={<Dura t={t} heat={0.3} smoke={false} dais={false} statue={false} palms={false} />} />
+      <Tally t={t} />
+    </>
   );
 };
 
 /* =====================================================================================================================
-   S11c · 40.23 - 41.87 s · "Clothes not burned."  ·  A close insert: an official's two hands (teal wide sleeves, gold cuffs,
-   from the lower edges) hold out the hem of Abednego's wine-red robe and turn it over: clean bright cloth, the weave and
-   the gold border with its rosettes crisp, front and back. The robe hangs from the upper right (he stands just out of frame).
+   S11c · 40.23 - 41.87 s · "Clothes not burned."  ·  (pass 2) ABEDNEGO HIMSELF, then HIS robe: the shot begins on his
+   face (he looks down at the man at his feet) and the camera goes straight down his wine-red robe to its hem, where the
+   second counsellor's two hands (the teal sleeves and gold cuffs of the man in the cream cap, who kneels in front of
+   him) take the hem and turn it up: the inside of the cloth is as clean as the outside. One move, never a whip: it
+   lands by "not", and the turn of the hem lands ON "burned".
+   (Before: a hem hanging in the sky like a curtain, held by the sleeves of a man the video had never shown.)
    ===================================================================================================================== */
-const ROBE = '#8A2E3A', ROBE_D = '#681E2A', ROBE_L = '#A8485A', GOLD_B = '#D8A83A';
-/** a point on the hem between the two hands (u 0 = left hand, 1 = right hand): it sags between them */
-const hemAt = (u: number, lift: number): [number, number] => [mix(190, 900, u), mix(850, 890, u) + 64 * Math.sin(u * Math.PI) - 30 * lift];
-const BAND = 86;
-const Rosette: React.FC<{x: number; y: number; r: number}> = ({x, y, r}) => (
-  <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
-    {Array.from({length: 8}, (_, i) => <ellipse key={i} cx={0} cy={-r * 0.55} rx={r * 0.22} ry={r * 0.45} transform={`rotate(${i * 45})`} fill="#F2D27A" stroke="#7A4E1A" strokeWidth={2} />)}
-    <circle r={r * 0.28} fill="#A8342A" stroke="#5A2010" strokeWidth={2} />
-  </g>
-);
-/** a hand holding the hem: back of the hand toward us, the fingers up BEHIND the cloth (only their lower joints show below
-    the hem), the thumb pressed on the FRONT of the border. Local: the grip at (0, 0) on the hem, the forearm going down.
-    `layer` 'back' = sleeve + hand (drawn before the cloth); 'thumb' = the thumb only (drawn after it). */
+const GOLD_B = '#D8A83A';
+/** a hand holding the hem from below, the BACK of the hand toward us: the fingers go up behind the cloth (the caller clips
+    this layer at the hem's edge, so only the back of the hand and the knuckle row show), the thumb lies on the FRONT of the
+    border. Local: the grip at (0, 0) on the hem's edge, the forearm going down. As drawn it is a RIGHT hand (thumb at the
+    left); `flip` makes the left. `layer` 'back' = sleeve, wrist, back of the hand; 'thumb' = the thumb only (drawn after the
+    cloth, never clipped). One piece of skin: one outline, skin-tone lines between the fingers, a knuckle each, a shadow side. */
 const HemHand: React.FC<{x: number; y: number; rot: number; s: number; flip?: boolean; layer: 'back' | 'thumb'}> = ({x, y, rot, s, flip, layer}) => {
   const sk = OFFICIAL_B.skin ?? '#AE7C52', skd = OFFICIAL_B.skinShade ?? '#8E6038';
+  const FING: [number, number][] = [[-50, 78], [-17, 90], [16, 88], [48, 72]];           // x, how long
+  const WRIST = 'M -70 140 C -76 110 -80 60 -74 10 L 82 10 C 88 60 86 110 78 140 Z';
+  const THUMB = 'M -70 92 C -96 58 -98 6 -80 -26 C -70 -42 -50 -38 -52 -22 C -60 2 -56 38 -38 64 Z';   // a short thumb lying on the border (a long one stood up like a thumbs-up)
   return (
     <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${flip ? -s : s} ${s})`} strokeLinejoin="round" strokeLinecap="round">
       {layer === 'back' ? <g>
         {/* the wide teal sleeve with its gold cuff, from off the frame */}
-        <path d="M -120 170 C -170 500 -210 900 -240 1400 L 260 1400 C 230 900 180 500 130 170 Z" fill="#2E6A6A" stroke={INK} strokeWidth={6} />
-        <path d="M 50 180 C 90 500 140 900 160 1400 L 260 1400 C 230 900 180 500 130 170 Z" fill="#1E4E4E" opacity={0.7} />
-        <path d="M -124 174 L 134 174 L 128 132 L -118 132 Z" fill={GOLD_B} stroke={INK} strokeWidth={5} />
-        {/* the wrist and the back of the hand */}
-        <path d="M -70 140 C -76 110 -80 60 -74 10 L 82 10 C 88 60 86 110 78 140 Z" fill={sk} stroke={INK} strokeWidth={6} />
+        <path d="M -120 170 C -170 500 -210 900 -240 2600 L 260 2600 C 230 900 180 500 130 170 Z" fill="#2E6A6A" stroke={INK} strokeWidth={9} />
+        <path d="M 50 180 C 90 500 140 900 160 2600 L 260 2600 C 230 900 180 500 130 170 Z" fill="#1E4E4E" opacity={0.7} />
+        <path d="M -40 200 C -60 480 -90 800 -110 1200" fill="none" stroke="#1E4E4E" strokeWidth={10} opacity={0.5} />
+        <path d="M -124 176 L 134 176 L 128 130 L -118 130 Z" fill={GOLD_B} stroke={INK} strokeWidth={8} />
+        <g fill={INK} stroke={INK} strokeWidth={10}><path d={WRIST} />{FING.map(([fx, l], i) => <rect key={i} x={fx - 16} y={26 - l} width={32} height={l} rx={15} />)}</g>
+        <path d={WRIST} fill={sk} />
         <path d="M 34 136 C 50 90 56 40 54 10 L 82 10 C 88 60 86 110 78 140 Z" fill={skd} opacity={0.5} />
-        {/* four fingers going up behind the cloth: their lower joints show, one by one, with a knuckle each */}
-        {[-52, -16, 20, 54].map((fx, i) => <g key={i}>
-          <rect x={fx - 17} y={-60} width={34} height={86} rx={16} fill={sk} stroke={INK} strokeWidth={5} />
-          <path d={`M ${fx - 8} 16 Q ${fx} 10 ${fx + 8} 16`} fill="none" stroke={skd} strokeWidth={4} />
+        {FING.map(([fx, l], i) => <g key={i}>
+          <rect x={fx - 16} y={26 - l} width={32} height={l} rx={15} fill={sk} stroke={skd} strokeWidth={3.5} />
+          <path d={`M ${fx - 8} 20 Q ${fx} 12 ${fx + 8} 20`} fill="none" stroke={skd} strokeWidth={4} opacity={0.8} />
         </g>)}
       </g> : <g>
-        {/* the thumb, pressed on the front of the border */}
-        <path d="M -70 92 C -100 50 -104 -20 -78 -66 C -66 -84 -44 -80 -46 -60 C -58 -20 -54 30 -36 64 Z" fill={sk} stroke={INK} strokeWidth={5} />
-        <path d="M -76 -60 C -68 -72 -58 -74 -52 -66" fill="none" stroke="#E6C4A8" strokeWidth={4} opacity={0.8} />
+        <path d={THUMB} fill={INK} stroke={INK} strokeWidth={10} />
+        <path d={THUMB} fill={sk} stroke={skd} strokeWidth={3.5} />
+        <path d="M -78 -22 C -72 -32 -62 -34 -56 -28" fill="none" stroke="#E6C4A8" strokeWidth={4} opacity={0.8} />
       </g>}
     </g>
   );
 };
+const AB9: V3 = [0.9, 0, 5.6];
+const CLA = frameExact(0, [AB9[0], 1.5, AB9[2]], 2.7, 760, 135, 0, 34, 700) as Cam3;   // his head stays clear of the tally's corner (top left)
+const CLB = frameExact(0, [AB9[0], 0.06, AB9[2]], 1.75, 900, 135, 8, 34, 640) as Cam3;
+/** where the hem is on him (rig units; set on full-size stills): its edge, the gold border's height, where the left hand
+    steadies it and where the right hand lifts it; the hands' size (the same as his own hands) */
+const HEM9 = {y: -3, band: 24, inside: '#5E1C28', xl: -96, xr: 34, hand: 0.3};
 export const Clothes: Shot = ({t}) => {
-  const k = ease(over(t, CUT.s20, CUT.s21)), cam = {cx: mix(560, 540, k), cy: mix(880, 860, k), z: mix(1.0, 1.06, k), rot: mix(0.6, -0.4, k)};
-  // the hands lift the hem a little and hold it out; on "burned" the right hand turns its corner over toward us, so the
-  // back of the cloth and the back of the border show: clean through and through
-  const lift = ease((t - CUT.s20) / 0.5), turn = ease((t - (T.burned2 - 0.5)) / 0.5);
-  const U0 = 0.6, F = 150 * turn, fold = (u: number) => (u <= U0 ? 0 : F * Math.pow((u - U0) / (1 - U0), 1.15));
-  const N = 24, us = Array.from({length: N + 1}, (_, i) => i / N), hem = us.map((u) => hemAt(u, lift));
-  const pathOf = (P: [number, number][]) => P.map((p, i) => `${i ? 'L' : 'M'} ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
-  const rev = (P: [number, number][]) => P.slice().reverse().map((p) => `L ${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join(' ');
-  const up = (h: (u: number) => number) => us.map((u, i) => [hem[i][0], hem[i][1] - h(u)] as [number, number]);
-  const band = up(() => BAND);
-  const hemL = hemAt(0, lift), hemR = hemAt(1, lift);
-  const robeD = `M 820 -160 L 1300 -160 L 1300 640 C 1120 760 ${hemR[0] + 40} ${hemR[1] - 40} ${hemR[0]} ${hemR[1]} ${rev(hem)} C 240 760 500 640 560 560 L 820 -160 Z`;
-  // the folded-over corner: the bottom strip of the cloth turned up toward us (its back), the back of the border at its top
-  const fu = us.filter((u) => u >= U0), fi = fu.map((u) => us.indexOf(u));
-  const flapTop = fi.map((i) => [hem[i][0], hem[i][1] - fold(us[i])] as [number, number]), flapBot = fi.map((i) => hem[i]);
-  const bandBack = fi.map((i) => [hem[i][0], hem[i][1] - fold(us[i]) + Math.min(BAND, fold(us[i]))] as [number, number]);
-  const gR: [number, number] = [hemR[0], hemR[1] - F];
-  return (
-    <Flat t={t} seed="f20" cam={cam} light={{color: '#FFE9C8', angle: 60, strength: 0.3}} vignette={0.12} top={<Tally t={t} />}>
-      <defs>
-        <linearGradient id="c1Bg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stopColor="#9CBAD4" /><stop offset="0.6" stopColor="#A8B8C4" /><stop offset="1" stopColor="#B49A80" /></linearGradient>
-        <pattern id="c1Weave" width={9} height={9} patternUnits="userSpaceOnUse"><path d="M 0 9 L 9 0" stroke="#4A1018" strokeWidth={1.6} /><path d="M -2 2 L 2 -2 M 7 11 L 11 7" stroke="#4A1018" strokeWidth={1.6} /></pattern>
-        <pattern id="c1WeaveB" width={9} height={9} patternUnits="userSpaceOnUse"><path d="M 0 0 L 9 9" stroke="#3A0C14" strokeWidth={1.6} /></pattern>
-        <clipPath id="c1Robe"><path d={robeD} /></clipPath>
-      </defs>
-      <rect x={-300} y={-300} width={1680} height={2520} fill="url(#c1Bg)" />
-      <rect x={-300} y={1250} width={1680} height={1000} fill="#9A8068" opacity={0.7} style={{filter: 'blur(24px)'}} />
-      {/* the hands' sleeves and fingers go behind the cloth */}
-      <HemHand x={hemL[0]} y={hemL[1]} rot={28} s={1.3} layer="back" />
-      {/* the robe: folds that run up to where he stands, the weave, a light streak */}
-      <path d={robeD} fill={ROBE} stroke={INK} strokeWidth={8} />
-      <g clipPath="url(#c1Robe)">
-        {[0.12, 0.3, 0.5, 0.68, 0.86].map((u, i) => { const p = hemAt(u, lift), tx = 860 + u * 300; return <path key={i} d={`M ${p[0] - 30} ${p[1]} L ${tx - 8} -160 L ${tx + 30} -160 L ${p[0] + 26} ${p[1]} Z`} fill={ROBE_D} opacity={0.55} />; })}
-        {[0.22, 0.6].map((u, i) => { const p = hemAt(u, lift), tx = 880 + u * 300; return <path key={`l${i}`} d={`M ${p[0] + 30} ${p[1]} L ${tx + 40} -160 L ${tx + 60} -160 L ${p[0] + 54} ${p[1]} Z`} fill={ROBE_L} opacity={0.5} />; })}
-        <rect x={-300} y={-300} width={1680} height={2520} fill="url(#c1Weave)" opacity={0.22} />
-        {/* the gold border along the hem, with its rosettes */}
-        <path d={`${pathOf(hem)} ${rev(band)} Z`} fill={GOLD_B} stroke={INK} strokeWidth={5} />
-        <path d={pathOf(band.map((p) => [p[0], p[1] + 13]))} fill="none" stroke="#8A2E2A" strokeWidth={5} />
-        <path d={pathOf(hem.map((p) => [p[0], p[1] - 13]))} fill="none" stroke="#8A2E2A" strokeWidth={5} />
-        {Array.from({length: 9}, (_, i) => { const p = hemAt((i + 0.5) / 9, lift); return <Rosette key={i} x={p[0]} y={p[1] - BAND / 2} r={25} />; })}
-      </g>
-      <path d={pathOf(hem)} fill="none" stroke={INK} strokeWidth={8} />
-      {/* the right hand holds the corner: its fingers go up behind the cloth, so it is drawn only below the hem (or below the
-          top of the turned corner, which then covers its fingers) */}
-      <clipPath id="c1Below"><path d={`M -300 2400 L -300 ${hem[0][1]} ${us.map((u, i) => `L ${hem[i][0].toFixed(1)} ${(hem[i][1] - fold(u)).toFixed(1)}`).join(' ')} L 1400 ${(hemR[1] - F).toFixed(1)} L 1400 2400 Z`} /></clipPath>
-      <g clipPath="url(#c1Below)"><HemHand x={gR[0]} y={gR[1]} rot={-28 + 18 * turn} s={1.3} flip layer="back" /></g>
-      {/* the turned corner: the back of the cloth, the back of the border (plain gold, its stitching) along the fold's top */}
-      {F > 4 && (
-        <g>
-          <path d={`${pathOf(flapBot)} ${rev(flapTop)} Z`} fill="#7A2832" stroke={INK} strokeWidth={6} />
-          <path d={`${pathOf(flapBot)} ${rev(flapTop)} Z`} fill="url(#c1WeaveB)" opacity={0.2} />
-          <path d={`${pathOf(flapTop)} ${rev(bandBack)} Z`} fill="#C99A3A" stroke={INK} strokeWidth={5} />
-          <path d={pathOf(flapTop.map((p, j) => [p[0], p[1] + Math.min(BAND, fold(fu[j])) * 0.5]))} fill="none" stroke="#7A4E1A" strokeWidth={3} strokeDasharray="12 9" />
-          <path d={pathOf(flapBot)} fill="none" stroke="#4A1018" strokeWidth={6} />
+  /* his FACE comes first (whose clothes these are), then the camera goes down his robe to the hem. (pass 2) It did that in
+     16 frames: a whip tilt, on one of the three (never a fast move on a holy figure), and the motion check called it a
+     jump. Now ONE slow jib down over a full second, eased at both ends: the face reads while it starts, and it lands two
+     frames before the hem is fully turned up. */
+  const go = ease((t - (CUT.s20 + 0.06)) / 1.0);
+  const cam = drift(mixCam2(CLA, CLB, go), over(t, CUT.s20, CUT.s21), [0.02, 0, 0.03]);
+  const turn = ease((t - (T.burned2 - 0.2)) / 0.4);                           // the hem is lifted and turned up: done ON "burned"
+  const H = HEM9, F = 12 + 58 * turn;                                         // how high the lifted hem stands (rig units)
+  const xa = H.xr - 62, xb = H.xr + 70, xp = H.xr + 4;
+  // the edge of the hem where it is lifted: an arch from the ground line up to the fingers and down again
+  const arch = (dy = 0) => `M ${xa} ${H.y} C ${xa + 28} ${H.y - F * 0.15 + dy} ${xp - 38} ${H.y - F + dy} ${xp} ${H.y - F + dy} C ${xp + 38} ${H.y - F + dy} ${xb - 28} ${H.y - F * 0.15 + dy} ${xb} ${H.y}`;
+  // everything BELOW the hem's edge (the hands' backs are clipped to it: their fingers are behind the cloth)
+  const below = `M -900 ${H.y} L ${xa} ${H.y} C ${xa + 28} ${H.y - F * 0.15} ${xp - 38} ${H.y - F} ${xp} ${H.y - F} C ${xp + 38} ${H.y - F} ${xb - 28} ${H.y - F * 0.15} ${xb} ${H.y} L 900 ${H.y} L 900 3000 L -900 3000 Z`;
+  const people: P3[] = [
+    {id: 'abed', pos: AB9, noShadow: true, draw: (p) => (
+      <LampRig {...p} look={ABEDNEGO} t={t} seed={53} holy shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}} blinks={false}
+        formDepth={mix(0.3, 0.05, go)}   /* the one hand-set light value in the film: this close, the shadow side of the hem read as a dark SMUDGE on the very cloth the line says is not burned */
+        acting={never([[-1, 'peaceful']])} lookX={-0.5} lookY={0.8} pitch={0.16} turn={-0.16}
+        hands={{l: [-102, -214], r: [102, -214]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />)},
+    /* the lifted hem and the official's two hands: their own item (never inside the man's light wrapper) */
+    {id: 'hem', pos: nearer(cam, AB9), raw: true, draw: (p) => (
+      <g transform={`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) scale(${p.scale.toFixed(4)})`} strokeLinejoin="round" strokeLinecap="round">
+        <defs><clipPath id="c9In"><path d={`${arch()} Z`} /></clipPath><clipPath id="c9Below"><path d={below} /></clipPath></defs>
+        {/* under the lifted hem: the INSIDE of the cloth (clean, a little darker), the back of the gold border along its edge */}
+        <path d={`${arch()} Z`} fill={H.inside} />
+        <g clipPath="url(#c9In)">
+          <path d={arch(H.band * 0.5)} fill="none" stroke="#C99A3A" strokeWidth={H.band} />
+          <path d={arch(H.band)} fill="none" stroke="#3A0C14" strokeWidth={1.6} opacity={0.6} />
+          <ellipse cx={(xa + xb) / 2} cy={H.y + 3} rx={(xb - xa) * 0.4} ry={F * 0.28} fill="#000" opacity={0.28} style={{filter: 'blur(3px)'}} />
         </g>
-      )}
-      {/* the thumbs on the front */}
-      <HemHand x={hemL[0]} y={hemL[1]} rot={28} s={1.3} layer="thumb" />
-      <HemHand x={gR[0]} y={gR[1]} rot={-28 + 18 * turn} s={1.3} flip layer="thumb" />
-    </Flat>
+        <path d={arch()} fill="none" stroke={INK} strokeWidth={3.2} />
+        <g clipPath="url(#c9Below)">
+          <HemHand x={H.xl} y={H.y} rot={44} s={H.hand} flip layer="back" />
+          <HemHand x={xp} y={H.y - F} rot={30 - 6 * turn} s={H.hand} layer="back" />
+        </g>
+        <HemHand x={H.xl} y={H.y} rot={44} s={H.hand} flip layer="thumb" />
+        <HemHand x={xp} y={H.y - F} rot={30 - 6 * turn} s={H.hand} layer="thumb" />
+      </g>)},
+  ];
+  return (
+    <>
+      <FStage t={t} cam={cam} preset={DURA_AFTER} seed="f20" people={people} particles={null} close
+        over={<FgBack look={OFFICIAL_B} t={t} x={120} y={mix(2900, 1790, go) + 600 * 2.2} scale={2.2} seed={82} blur={6} />} set={<Dura t={t} heat={0.3} smoke={false} dais={false} statue={false} palms={false} />} />
+      <Tally t={t} />
+    </>
   );
 };
-
 
 /* =====================================================================================================================
    S11d · 41.87 - 43.50 s · "No smell of smoke."  ·  A two-shot, shoulders up, cool late-afternoon light: an official leans in
@@ -577,8 +559,8 @@ export const Clothes: Shot = ({t}) => {
 /* Filmed across the plain (the furnace behind the camera's left, the dais out of frame), a little from above: Meshach
    farther, at the right; the official nearer, at the left, leaning in toward Meshach's shoulder. A soldier's back, out of
    focus at the lower right, hides Meshach's chest. The tally's corner (top left) stays plain sky. */
-const MESH8: V3 = [0.5, 0, 4.8], OFF8: V3 = [1.81, 0, 4.71];
-const S8 = frameExact(0, [MESH8[0], 1.5, MESH8[2]], 3.0, 700, 135, 3, 34, 760) as Cam3;   // a level camera: clear blue sky behind the heads (looking down, the whole frame was tan ground)
+const MESH8: V3 = [0.5, 0, 4.8], OFF8: V3 = [1.6, 0, 4.75];   // (pass 2) the official a step nearer and the frame a little wider: half his face was off the left edge
+const S8 = frameExact(0, [MESH8[0], 1.5, MESH8[2]], 3.15, 800, 135, 3, 34, 800) as Cam3;   // a level camera: clear blue sky behind the heads (looking down, the whole frame was tan ground)
 export const Smoke: Shot = ({t}) => {
   const k = ease(over(t, CUT.s21, CUT.s22)), cam = drift(S8, k, [0.05, 0, 0.06]);
   // in: leaning to the shoulder at the cut, two small sniffs; out: he straightens on "smell", brows up, his hands open a
@@ -595,15 +577,16 @@ export const Smoke: Shot = ({t}) => {
         <LampRig {...p} look={OFFICIAL_A} t={t + 0.9} seed={81} shadow={false} autoPose={false} darts={false} life={{blink: 0}} blinks={false}
           acting={never([[-1, 'curious'], [T.smell + 0.1, 'surprised', 0.25]])} turn={mix(0.42, 0.22, back) + 0.13 * shake} lookX={mix(0.75, 0.3, back) + 0.25 * shake} pitch={0.2 * lean}
           headOffset={[12 * lean, 26 * lean + 5 * sniff]}
-          hands={{l: [mix(-104, -150, open), mix(-222, -312, open)], r: [mix(150, 156, open), mix(-300, -318, open)]}}
-          handShape={never({l: open > 0.5 ? 'palmUp' : 'relaxed', r: open > 0.5 ? 'palmUp' : 'open'})} />
+          /* (pass 2, the finger counter) his "nothing" palm was on the side of the foreground cap and could not be seen: it is his OTHER hand now, in clear air above the caption */
+          hands={{l: [mix(-112, -152, open), mix(-230, -392, open)], r: [104, -222]}}
+          handShape={never({l: open > 0.5 ? 'palmUp' : 'relaxed', r: 'relaxed'})} />
       </g>
     )},
   ];
   return (
     <>
-      <FStage t={t} cam={cam} preset={DURA_AFTER} seed="f21" people={people} fire={{heat: 0.25, noLick: true}} fireLight={0.15} particles={null} close
-        over={<FgBack look={soldier(0)} t={t} x={900} y={1420 + 600 * 2.2} scale={2.2} seed={61} blur={6} />} set={<Dura t={t} heat={0.3} smoke={false} dais={false} statue={false} palms={false} />} />
+      <FStage t={t} cam={cam} preset={DURA_AFTER} seed="f21" people={people} particles={null} close
+        over={<FgBack look={OFFICIAL_B} t={t} x={900} y={1420 + 600 * 2.2} scale={2.2} seed={82} blur={6} />} set={<Dura t={t} heat={0.3} smoke={false} dais={false} statue={false} palms={false} />} />
       <Tally t={t} />
     </>
   );

@@ -68,6 +68,14 @@ freeze: `--shake 40.78,42.52 --freeze 0.4-6.3` (`qa_all.py` passes both through)
 on Goliath the leftovers were a counting label that swapped numbers in one frame (roll it over three), a blink that landed
 under a moving light (switch the blink off for that shot) and a five-frame reach (real, and kept). A travelling camera is
 not a foot slide: `tools/qa_walk.ts` now takes the ground's own movement out when the camera travels with the walker.
+
+**Give it the recorded camera when there is one (2026-12-21, the furnace).** The camera numbers are guessed from pixels. A
+fire that fills the frame, a big close figure or a key word slamming in moves many pixels and was called a camera pop or a
+shaky camera (four "pops" and eleven "jitter" windows on a video whose camera never jumped). `--probe
+out/qa/<Comp>_probe.json` (the rig probe of the same composition; `qa_all.py --comp` passes it by itself) reads the camera
+the scene really used and every kit text: a pixel mark where the RECORDED camera moves evenly, or only eases, is printed as
+a `note` naming the text that lands there, and is still to be LOOKED at; a real jump or zig-zag in the recorded path
+still fails; M4 snaps on a frame where a kit text appears, leaves or changes are notes. Without the option nothing changed.
 | M7 speed spike | camera > 40 px/frame | WhipCut / SubframeBlur |
 Captions (both bands) and the bottom UI band are masked out, and caption swaps are ignored. The plot shows the camera
 speed (top) and the subject motion per frame + per 1/3 s (bottom) with every flag marked: LOOK at it — a good shot's

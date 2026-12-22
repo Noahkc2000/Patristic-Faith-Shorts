@@ -12,7 +12,7 @@ const GOLD = '#D8A83A';
 
 /** Shadrach (Hananiah): the eldest of the three and their spokesman. Blue robe, a gold headband over short dark hair (never a round cap: it read as a soldier's helmet), short dark beard. */
 export const SHADRACH: Look = lampLook(withCleanBeard({skin: '#C8946A', skinShade: '#A8764E', robe: '#2E5A9A', robeShade: '#20427A', sleeves: 'normal', sleeveColor: '#2E5A9A',
-  belt: GOLD, hemBand: GOLD, hair: '#2A1C12', hairStyle: 'short', beard: 'short', beardColor: '#2A1C12', head: 'band', headColor: GOLD, feet: '#6A4E34',
+  belt: GOLD, hemBand: GOLD, hair: '#2A1C12', hairStyle: 'short', beard: 'short', beardColor: '#2A1C12', head: 'band', headColor: GOLD, headBand: GOLD, feet: '#6A4E34',
   face: {eyeGap: 44, eyeScale: 0.96, eyeShape: 'round', nose: 'long', stache: 'thin', brow: 1.0, blush: 0.1, smile: 0.25}} as Look));
 
 /** Meshach (Mishael): the youngest. Green robe, soft pointed red cap, no beard, a round open face. */
@@ -48,6 +48,13 @@ export const OFFICIAL_A: Look = lampLook(withCleanBeard({skin: '#C49468', skinSh
 export const OFFICIAL_B: Look = lampLook(withCleanBeard({skin: '#AE7C52', skinShade: '#8E6038', robe: '#2E6A6A', robeShade: '#1E4E4E', sleeves: 'wide', sleeveColor: '#2E6A6A',
   belt: GOLD, hemBand: GOLD, hair: '#1E1410', hairStyle: 'bob', beard: 'medium', beardColor: '#1E1410', head: 'pilleus', headColor: '#E6DCC2', feet: '#4A2E1E',
   face: {eyeGap: 43, eyeScale: 0.94, eyeShape: 'round', nose: 'button', stache: 'thin', brow: 1.05, blush: 0, smile: 0}} as Look));
+
+/** a third of the officials who crowd round the three afterwards ("the satraps, the prefects, the governors and the king's
+    counsellors", Dan 3:27), seen from behind: a slate-blue wound cloth, a rust robe. (pass 2: he stands where a helmeted
+    soldier stood; the soldiers at the mouth are dead by then, Dan 3:22, so a helmet there read as one of them.) */
+export const OFFICIAL_C: Look = lampLook(withCleanBeard({skin: '#B8875C', skinShade: '#98693F', robe: '#7A4A2A', robeShade: '#5C3620', sleeves: 'wide', sleeveColor: '#7A4A2A',
+  belt: '#3E2A1A', hemBand: '#C8A050', hair: '#2A2018', hairStyle: 'bob', beard: 'medium', beardColor: '#2A2018', head: 'turban', headColor: '#4A6078', feet: '#4A2E1E',
+  face: {eyeGap: 44, eyeScale: 0.93, eyeShape: 'almond', nose: 'long', stache: 'full', brow: 1.1, blush: 0, smile: 0}} as Look));
 
 /** people of the crowd on the plain who bow to the statue (seen small, mostly from behind) */
 export const bower = (i: number): Look => lampLook({skin: ['#C8946A', '#B4805A', '#D2A078', '#A87650'][i % 4], skinShade: ['#A8764E', '#94643E', '#B28258', '#8A5A36'][i % 4],

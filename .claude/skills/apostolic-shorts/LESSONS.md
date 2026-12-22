@@ -1474,3 +1474,79 @@ failing row is opened and looked at, then fixed in the video or fixed in the che
 14. **Read what the check really saw before changing the picture.** The finger counter said a hand was "painted over". I
     took it for the gear card and narrowed the card, which pushed two words together. The crop showed it was a caption
     word crossing his fist for half a second. The card went back. Look first, then change.
+
+## The furnace: the double check (2026-12-21)
+
+Owner: "for the 3 men in the fire story ... make all adjustments and enhancements you can find ... make all fixes just
+like you did for this video ... make it clear on whose hair and clothes they are checking for burns and match it with
+someone unless the character wasn't shown yet." Every shot was looked at by eye and every failing check row was opened.
+
+1. **Whose hair, whose clothes: start on the FACE, and show the checker before he checks.** The old ending cut to a
+   lock of hair, a hem and a nose with no person attached. Now "Hair not singed" starts on Shadrach's face and Official
+   A's ochre sleeve lifts a lock; "Clothes not burned" starts on Abednego's face, holds a third of a second, then the
+   camera goes down to his hem in Official B's two teal-sleeved hands; "No smell of smoke" is Official A sniffing at
+   Meshach's shoulder. The three officials are the men who stood by the king two shots earlier (same robes, same faces),
+   and they are seen walking up in the shot before. An insert of a body part is a body part of NOBODY until the face
+   has been in the same shot.
+2. **A drawing that runs off the frame must not sit inside a person's light wrapper.** The wrapper's filter takes the
+   drawing's whole box: a flame sheet or a ray fan flooded the frame with one colour. Such drawings go in their own
+   `raw` entry at the person's depth.
+3. **A figure at or behind the fire's back plane vanishes.** The fire's back sheet is a flat layer at one depth; a man
+   placed 10 cm behind it is simply not drawn. The four in the fire stand in front of it, spread across the opening so
+   the figure of light has clear fire on both sides.
+4. **A far landmark is DRAWN, not built.** The 27 m statue made of 3D boxes through a long lens was a stack of blocks.
+   It is now a flat drawing in metres placed in the world (a Neo-Babylonian standing figure on a tall base), and its
+   label stands beside it, never across its top.
+5. **White fire needs something deeper behind a white figure.** "Seven times hotter" is now a pale gold fire (the fire
+   option `white`). A figure of light on pale gold nearly disappeared: it got a deeper amber heart of fire behind it and
+   a deeper gold outline. When a background is made lighter, re-check everything light that stands on it.
+6. **A close cel-shade edge is a staircase.** On close figures the shadow side had a stepped edge (it is cut from an
+   8-bit height map). New opt-in `formEdge` on the rig, set for a whole shot with `<Lit edge={2}>`: the edge is blurred
+   by two units. Old videos are untouched.
+7. **A close hem's shadow side reads as a burn mark.** In the one shot that says "clothes not burned", the robe's form
+   shade looked like scorching. The shade fades out as the camera reaches the hem. Ask of every shadow in a shot about
+   damage: could this be taken for the damage?
+8. **A soldier exactly behind a man is a second hat.** In the opening the two soldiers stood straight behind the men
+   they push: their helmets sat on the men's heads like hats and their faces were hidden. Each soldier now stands half
+   a body to the outside and reaches in, and the one nearest the furnace shields his face from the heat.
+9. **Seen from behind, a two-handed tool needs both hands in view.** The stoker's back hand was a fist on his own back.
+   It is at his hip on the haft, and the haft passes in front of him.
+10. **Faces under YouTube's buttons.** Three shots had a face in the right 15 % below mid-height. The camera's aim was
+    lowered so the faces sit above mid-height. The 1-fps sheet with the cover zones drawn on is what found them.
+11. **When a shot is rebuilt, re-time its sounds.** The cloth sound played half a second before the hem was touched,
+    because the cue still sat on the old shot's word. The sound script's cues are checked against the new action times.
+12. **The flesh look makes the finger counter see every hand.** With the flesh look on, every hand is a true hand, so
+    the counter went from a handful of hands to all of them and printed 61 fails. Two were the check: it looked for ink
+    lines between fingers (the flesh look draws darker SKIN lines), and it failed a resting hand that is merely behind
+    a caption or a person. Both rules were fixed; an ACTING hand out of sight still fails, and that found the one real
+    fault (an open "nothing" palm hidden behind a foreground cap, moved to his clear side).
+13. **Three more check fixes, each proved on the old numbers.** A counter that rolls x1 to x7 in place is ONE text to
+    read, timed over its whole run. A face covered while its owner is falling or leaving is a pass, not a held face
+    (a warning now, with the speed printed). The motion check reads the camera the scene really used (`--probe`): a
+    pixel "jump" where the recorded camera moves evenly is printed as a note to look at, and a key word landing on that
+    frame is named. A real jump in the recorded path still fails, and without the option nothing changed.
+14. **Render bundles fill the disk.** Every bundle copies the whole `public` folder (3.7 GB). Eight of them filled the
+    drive and two tools died halfway. Delete a bundle when its render is done, and never start two bundling tools at
+    once (stills, probe, finger counter, golden check and render each make their own).
+15. **The opening's weakest point was worked on, not only named.** The old verdict said "the men fall like stiff boards,
+    the soldiers hardly act, the flame is one clean shape". Now each man turns over at his own rate and faster as he
+    falls, his head follows his body by an eighth of a second (`tilt` against the turn), his eyes lift over five frames;
+    the fire is THROWN where he goes in (a tall tongue, two leaning out, sparks on gravity arcs that do not all leave on
+    one frame or from one line: the first try was a dotted line); each soldier has his own man.
+16. **Count the heads that fit.** Five heads do not fit side by side in the furnace mouth. A soldier half a body to the
+    side of his man was a sliver of face at the arch's edge. He now stands straight behind his man with his head down
+    (bracing to shove; his helmet is lower than the man's cap, so no second hat) and steps into the clear as the man
+    goes. Either a face is seen or it is hidden; a sliver is the worst of both.
+17. **No fast camera move on one of the three, even a useful one.** The move from Abednego's face to his hem took 16
+    frames: a whip tilt on a holy figure, and the motion check called it a jump. It is one eased jib over a full second.
+    The check was also taught something true: a JUMP in the recorded camera is a step that stands above both its
+    neighbours; a move coming to rest is not one.
+18. **Captions are cleared at every cut.** "SINGED" hung over Abednego's face for three frames. `LampCaptions` takes
+    `clearAt` (opt-in): a caption whose words are all said ends at the cut. Check the second frame after EVERY cut on
+    one sheet.
+19. **When the mover's path changes, the opening gate's boxes change.** After the second man was made to fall less
+    across, the gate could no longer prove he moved (its two boxes overlapped). The boxes were re-read off the strip,
+    tight on his head and cap. The verdict is judged again whenever the first second changes, even by a little.
+20. **A person passing in front of a face is a pass.** The rig audit now follows the head of the person in front: if it
+    travels 1.2 shoulder widths a second or more (a man falling past), the row is a warning. A person who STANDS in
+    front of a face still fails.

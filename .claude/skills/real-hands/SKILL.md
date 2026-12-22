@@ -101,6 +101,11 @@ Before and after, six hand jobs: comps `FleshHandTest` (resting, pointing, offer
 1. `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>` (the finger counter: covered hands, mittens).
    With the flesh look the lines between fingers are dark skin, not black: a MITTEN row on a hand that plainly shows
    its fingers at full size is a false alarm. Look before changing anything.
+   (2026-12-21, the furnace) The counter now knows the flesh look: a finger line is a line DARKER THAN THE SKIN BESIDE
+   IT, not only ink. A RESTING hand (relaxed or a loose fist, holding nothing) that is out of sight behind a caption, a
+   person or flames is a WARN "COVERED: look at it"; a hand that ACTS (points, opens, grips, blesses) and is out of
+   sight is still a FAIL. When the flesh look is switched on for an older video the counter suddenly sees every hand:
+   expect many new rows and read them.
 2. Make a sheet of full-size crops of EVERY hand taller than 40 px, one per shot. For each, answer:
    - a line across the wrist? (must be no, on a bare arm)
    - black lines between the fingers? (must be no)

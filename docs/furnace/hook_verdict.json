@@ -1,31 +1,31 @@
 {
   "_how": "Look at out/qa/furnace_opening_strip.jpg (top row 0 to 0.73 s, every 2nd frame; bottom row 0.8 to 1.9 s; each frame is 216 px wide: multiply by 5 for picture pixels). Answer as a stranger with a thumb on the screen. Only VERY ENGAGING passes.",
   "frames": [
-    "007cd0a58381ffff",
-    "007ce0e50199feff",
-    "007ce2e18b93fbff",
-    "003c7ab1c39fdeff"
+    "007c68250981ffff",
+    "007c78255999feff",
+    "007c70601991ffff",
+    "003c7c110b8ffeff"
   ],
-  "happens": "The first of three tied men is already falling into the fire toward us on frame 0; he plunges in by half a second, the flames leap where he went, and the second man is thrown in after him.",
-  "mover": "the second tied man (green robe, red cap): he stands at the right on frame 0 and at 1 s is in the air, tipped over, falling toward the middle of the frame (the first man, in blue, has already gone under by then)",
+  "happens": "The first of three tied men is already tipping into the fire toward us on frame 0; he goes under by half a second, the fire is thrown up where he went in (a tall tongue, two leaning out, sparks), and the second man is shoved in after him.",
+  "mover": "the second tied man (green robe, red cap), boxed on his head and cap: he stands at the right on frame 0 and at 1 s is tipped over in the air, falling toward us and toward the middle of the frame (the first man, in blue, has already gone under by then)",
   "mover_from": [
-    620,
-    560,
-    950,
-    1160
+    660,
+    600,
+    930,
+    940
   ],
   "mover_to": [
-    380,
-    560,
-    720,
-    1260
+    450,
+    580,
+    760,
+    1000
   ],
-  "alive": "the second man plunges into the flames (1.0 to 1.5 s), the fire leaps where he went in (1.3 s), and the third is shoved and goes on the word 'thrown' (1.8 s); a soldier's arms come out after each push",
-  "face_change": "the youngest (Meshach) watches the first man fall: his brows lift and his mouth opens in worry (0.1 to 0.45 s), then he sets his face again before his own turn",
+  "alive": "the second man goes under (1.0 to 1.3 s), the fire is thrown up again with sparks that fly out and fall back (1.3 to 1.6 s), the soldier who threw him turns his face away behind a raised hand (from 1.25 s), and the third man is shoved and tips on the word 'thrown' (1.8 s)",
+  "face_change": "the youngest (Meshach) watches the first man go: his brows lift and his mouth opens in worry (0.1 to 0.45 s), then he sets his face again before his own turn; the soldier at the right goes from stern to a wince behind his hand at 1.25 s (the heat)",
   "unfinished": "at 1 s the second man is in mid-air and the third still stands tied on the edge: the viewer waits for him, and for what the fire does to them",
-  "clear": "yes: he is whole in frame at both moments, nothing between him and the lens but the low flames at the bottom, and he comes to rest in the middle-left above the bottom zone and left of YouTube's buttons. Behind him: two soldiers, pale ground and a far awning (busy, not plain)",
-  "beats_best": "Joseph's opening is one close face whose eyes open. This one has no close face, but it is a picture every Christian knows in one second (three tied men, a furnace), it is bright (blue against orange), the bodies come TOWARD the viewer and there is something new at 0.5, 1.0, 1.3 and 1.8 s, with the question on screen from frame 0. I judge it at least as strong. Honest limit: on our six measured videos more movement did not go with more viewers staying, so this is a craft judgement, not a prediction.",
-  "weakest": "the men fall like stiff boards (a tilt, no cloth or hair moving), the two soldiers behind hardly act, and the flame that leaps after each plunge is one clean shape rather than a splash",
+  "clear": "yes: he is whole in frame at both moments, nothing between him and the lens but the low flames at the bottom, and he comes to rest in the middle above the bottom zone and left of YouTube's buttons. Behind him: his soldier, who stands straight behind him until he goes and then steps into the clear with his arms still out; pale ground and the far awning with the king small in the gap",
+  "beats_best": "Joseph's opening is one close face whose eyes open. This one has no close face, but it is a picture every Christian knows in one second (three tied men, a furnace), it is bright (blue against orange), the bodies come TOWARD the viewer, and something new happens at 0.45, 1.0, 1.3 and 1.8 s with the question on screen from frame 0. After pass 2 each man turns over at his own rate with his head following his body, the fire answers each plunge with a splash, and the soldiers are seen doing it. I judge it at least as strong. Honest limit: on our six measured videos more movement did not go with more viewers staying, so this is a craft judgement, not a prediction.",
+  "weakest": "the robes and beards do not trail as the bodies fall (the cloth switch is not approved yet, so each body still turns as one piece below the neck), and by the reverence rule the three keep composed faces, so the danger is carried by the fire and the soldier's flinch, not by the men who fall; five heads do not fit in the furnace mouth, so one soldier is only a helmet behind his man for the first second",
   "verdict": "VERY ENGAGING",
   "_fields": {
     "happens": "ONE sentence with a verb: what HAPPENS in the first second (cover the words; a zoom, a label, a thing hanging or a man standing is not an event)",

@@ -52,9 +52,11 @@ const hits = [];   // {det, lvl, key, f, val, msg, box}
 const framesSorted = Object.keys(D.frames).map(Number).sort((a, b) => a - b);
 const where = (x) => (x < VW * 0.36 ? 'left' : x > VW * 0.64 ? 'right' : 'centre');
 let figureCount = 0;
+const headAt = {};   // frame -> rig id -> where that rig's head is on screen (to tell a person PASSING in front of a face from one standing there)
 for (const f of framesSorted) {
   const reps = D.frames[f];
   const rigs = reps.filter((r) => r.part === 'rig'), heads = Object.fromEntries(reps.filter((r) => r.part === 'head').map((r) => [r.rid, r]));
+  headAt[f] = Object.fromEntries(Object.entries(heads).filter(([, h]) => h.scr?.c).map(([id, h]) => [id, h.scr.c]));
   // a figure drawn in two layers (body, then furniture, then arms) is two <Person>s: same seed, same place
   const alias = {};
   const same = (q, a) => q.info.seed === a.info.seed && Math.abs(q.info.x - a.info.x) < 2 && Math.abs(q.info.y - a.info.y) < 2;
@@ -161,7 +163,11 @@ for (const f of framesSorted) {
       const featured = shPx >= FEATPX;
       if (prop >= 0.09 && prop >= otherBody && prop >= scen) hits.push({det: 'FACE-CROSS', lvl: featured ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|prop`, f, val: prop, who, what: `a held prop crosses the face (${pc(prop)} % covered by ${names})`, tmpl: 'FACE-CROSS prop', px: shPx, box: hbox});
       else if (scen >= 0.14 && scen >= otherBody) hits.push({det: 'FACE-CROSS', lvl: featured && scen >= 0.25 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|scen`, f, val: scen, who, what: `${pc(scen)} % of the face is covered by a scene piece or loose prop (${names})`, tmpl: 'FACE-CROSS scenery', px: shPx, box: hbox});
-      else if (otherBody >= 0.25 && otherBody < 0.9 && featured) hits.push({det: 'FACE-CROSS', lvl: otherBody >= 0.5 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|person`, f, val: otherBody, who, what: `another person stands in front of ${pc(otherBody)} % of this face (${names})`, tmpl: 'FACE-CROSS person', px: shPx, box: hbox});
+      else if (otherBody >= 0.25 && otherBody < 0.9 && featured) {
+        // who it is that stands in front (the rig with the most samples over this face): its head is followed in flush()
+        const front = (c.by ?? []).map((s) => [/^rig (\w+) (?!hold)/.exec(s)?.[1], Number(/x(\d+)$/.exec(s)?.[1] ?? 0)]).filter(([id]) => id && alias[id] !== r.rid && (alias[id] ?? id) !== r.rid).sort((a, b) => b[1] - a[1])[0]?.[0];
+        hits.push({det: 'FACE-CROSS', lvl: otherBody >= 0.5 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|person`, f, val: otherBody, who, what: `another person stands in front of ${pc(otherBody)} % of this face (${names})`, tmpl: 'FACE-CROSS person', px: shPx, box: hbox, front: front ? (alias[front] ?? front) : null});
+      }
       if (text >= 0.1) addH('TEXT-ON-FACE', 'WARN', text, `${(text * 100).toFixed(0)} % of the face is under ${by.filter((s) => s.startsWith('text')).join(', ')}`);
       if (own >= 0.2 && !FACE_OK.has(I.pose) && !I.elb) addH('OWN-ARM-ON-FACE', 'WARN', own, `${(own * 100).toFixed(0)} % of the face is covered by the figure's own arm or hand (pose ${I.pose}${I.hands ? ', explicit hands' : ''})`);
     }
@@ -238,8 +244,25 @@ for (const list of Object.values(byKey)) {
     const dur = (run[run.length - 1].f - run[0].f + every) / fps;
     if (dur >= MIN_S[run[0].det] - 1e-6) {
       const peak = run.reduce((a, b) => (b.val > a.val ? b : a));
-      const lvl = run.some((h) => h.lvl === 'FAIL') ? 'FAIL' : 'WARN';
-      findings.push({det: run[0].det, lvl, from: run[0].f, to: run[run.length - 1].f, dur, peak: peak.f, who: peak.who, what: peak.what, tmpl: peak.tmpl, px: Math.max(...run.map((h) => h.px)), box: peak.box, n: 1});
+      let lvl = run.some((h) => h.lvl === 'FAIL') ? 'FAIL' : 'WARN', what = peak.what;
+      // A FACE that is covered while its owner is MOVING FAST is a pass or an exit (a man falling into the flames, someone
+      // walking behind a pillar), not a face that is held behind something: a WARN to look at, never a FAIL (2026-12-21).
+      // Fast = the head travels more than 1.2 of its own shoulder width a second for the whole time it is covered.
+      if (run[0].det === 'FACE-CROSS' && lvl === 'FAIL' && run.length >= 2 && /\|(scen|person)$/.test(run[0].key)) {
+        const c = (h) => [(h.box[0] + h.box[2]) / 2, (h.box[1] + h.box[3]) / 2], a = c(run[0]), b = c(run[run.length - 1]);
+        const sp = Math.hypot(b[0] - a[0], b[1] - a[1]) / ((run[run.length - 1].f - run[0].f) / fps);
+        if (sp >= 1.2 * peak.px) { lvl = 'WARN'; what += ` (the figure is MOVING, ${sp.toFixed(0)} px a second: a pass or an exit, not a held face)`; }
+        // ... and the same when the person IN FRONT is the one moving fast (a man falling past a face that stands still):
+        // that person's head travels 1.2 shoulder widths of the covered figure a second or more across the run (2026-12-22)
+        else if (peak.front) {
+          const p0 = headAt[run[0].f]?.[peak.front], p1 = headAt[run[run.length - 1].f]?.[peak.front];
+          if (p0 && p1) {
+            const sf = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / ((run[run.length - 1].f - run[0].f) / fps);
+            if (sf >= 1.2 * peak.px) { lvl = 'WARN'; what += ` (the person in front is MOVING, ${sf.toFixed(0)} px a second: a pass, not a held face)`; }
+          }
+        }
+      }
+      findings.push({det: run[0].det, lvl, from: run[0].f, to: run[run.length - 1].f, dur, peak: peak.f, who: peak.who, what, tmpl: peak.tmpl, px: Math.max(...run.map((h) => h.px)), box: peak.box, n: 1});
     }
   };
   for (let i = 1; i < list.length; i++) {

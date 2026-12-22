@@ -1940,6 +1940,8 @@ export const Person: React.FC<PersonProps> = ({
       const my0 = soft ? HY + 76 : HY + 78;
       const D: Record<string, [number, number]> = {B: [14, 6], C: [16, 11], D: [19, 16], E: [13, 13], F: [8, 9], G: [15, 6], H: [16, 10]};
       if (viseme === 'A') return <path d={`M -15 ${my0 + 2} Q 0 ${my0 + 4} 15 ${my0 + 2}`} fill="none" stroke={INK} strokeWidth={10} strokeLinecap="round" />;
+      // 'P' (opt-in, 2026-12-21): PARTED LIPS for a holy speaker: a narrow lens between the lips, never the round "o" that 'B' reads as in a close shot
+      if (viseme === 'P') return <path d={`M -17 ${my0 + 3} Q 0 ${my0 - 1} 17 ${my0 + 3} Q 0 ${my0 + 10} -17 ${my0 + 3} Z`} fill="#3B1512" stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />;
       const [rx, ry] = D[viseme] ?? D.B;
       return (
         <g>

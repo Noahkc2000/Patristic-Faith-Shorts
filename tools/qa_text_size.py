@@ -69,6 +69,13 @@ def run_probe(path, say):
             if role not in ('caption', 'note') and it.get('live', 1) and it.get('op', 1) > 0.3: busy[int(f)].add(g)
     fails, warns, n_items = [], [], 0
     def t_of(f): return f'{int(f) / fps:.2f} s'
+    # A GROUP whose text changes in place (a counter that rolls x1 ... x6, a 1-2-3 count: several texts that share one `g`) is
+    # ONE thing to read: the eye follows the count, it does not read each number afresh. Its time on screen is the whole
+    # group's, judged once (2026-12-21; before, every step of a counter was called too short to read).
+    gspan, gdone = {}, set()
+    for (role, g, text), seen in life.items():
+        fs_ = [x[0] for x in seen]; a = gspan.get((role, g))
+        gspan[(role, g)] = (min(fs_ + ([a[0]] if a else [])), max(fs_ + ([a[1]] if a else [])), (a[2] if a else 0) + 1, max(len(text.split()), a[3] if a else 0))
     for (role, g, text), seen in sorted(life.items(), key=lambda kv: kv[1][0][0]):
         n_items += 1
         seen.sort(); caps = sorted(x[2] for x in seen); cap = caps[len(caps) // 2]      # the size at REST: a word that slams in is bigger for a few frames
@@ -91,6 +98,10 @@ def run_probe(path, say):
         elif onface: warns.append(f'FACE  {name}: touches a face in {onface} frame(s)')
         if role not in ('caption', 'verse'):
             dur = (seen[-1][0] - seen[0][0]) / fps + step; need = 0.4 + 0.2 * len(text.split())
+            gs = gspan[(role, g)]
+            if gs[2] > 1:                                             # a group that changes in place: judged once, on its whole span
+                if (role, g) in gdone: continue
+                gdone.add((role, g)); dur = (gs[1] - gs[0]) / fps + step; need = 0.4 + 0.2 * gs[3]; name = f'{role} group "{g}" ({gs[2]} texts) at {t_of(gs[0])}'
             if dur + 1e-6 < need and seen[-1][0] < max(int(x) for x in texts) - every: warns.append(f'TIME  {name}: on screen {dur:.1f} s, a first read needs {need:.1f} s')
     run, worst = 0, None
     for f in sorted(busy):

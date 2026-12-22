@@ -282,6 +282,14 @@ TOP REPEAT OFFENDERS — check these first, on every shot
 - [ ] After each cut: is the caption still showing words about the place we just left?
 - [ ] Seconds 1 to 3 of the opening: is the thing that moved still moving, and is the face still changing?
 
+- [ ] WHOSE IS IT (2026-12-21, the furnace: "make it clear on whose hair and clothes they are checking"): every insert of
+      a body part starts on that person's FACE; the one who touches or checks it has been shown before, in the same clothes.
+- [ ] A helper is never exactly behind the person he handles (his helmet becomes a second hat); his face is in view.
+- [ ] No face in the right 15 % below mid-height (YouTube's buttons): read the 1-fps sheet with the cover zones drawn on.
+- [ ] When a background was made lighter or darker, is everything that stands on it still easy to see (a white figure on
+      a pale fire)? Could any shadow in a shot ABOUT damage be taken for the damage?
+- [ ] A rebuilt shot: are its sounds on the new action times?
+
 ## 14. Dull, not wrong (2026-12-21: these passed every check and still made the video look cheap)
 - [ ] In each shot, what are the main person's HANDS doing? "Hanging" or "clasped at the waist" in more than one shot is
       a fault. `python tools/qa_acting.py out/qa/<Comp>_probe.json --say` (cana v5: idle 62 % of the time, clasped in 4 shots)

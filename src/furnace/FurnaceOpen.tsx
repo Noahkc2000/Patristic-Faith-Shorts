@@ -88,22 +88,48 @@ export const OpenRope: React.FC<{t: number}> = ({t}) => {
 const B1: Cam3 = {pos: [0.12, 1.66, -4.3], target: [0, 1.22, 0.4], fov: 52};
 /** a man heaved in: where his feet are `tau` seconds after he leaves the sill, and how far he has tipped (degrees).
     A film fall (about half of real gravity): the eye needs the half second to read a body in the air. */
-const heave = (tau: number, from: V3, dx: number, L = 0.42, pre = 0): {pos: V3; tip: number} => {
+const heave = (tau: number, from: V3, dx: number, L = 0.42, pre = 0, spin = 14, pw = 1): {pos: V3; tip: number} => {
   if (tau <= 0) { const lean = pre + (1 - pre) * ease((tau + L) / L); return {pos: [from[0], 0, from[2] - 0.16 * lean], tip: 9 * lean}; }
-  return {pos: [from[0] + dx * tau, 0.7 * tau - 2.6 * tau * tau, from[2] - 0.16 - 2.0 * tau], tip: 9 + 14 * c01(tau / 0.7)};
+  return {pos: [from[0] + dx * tau, 0.7 * tau - 2.6 * tau * tau, from[2] - 0.16 - 2.0 * tau], tip: 9 + spin * Math.pow(c01(tau / 0.7), pw)};
 };
 /** when each man leaves the sill. Frame 0: the first is ALREADY in the air (he plunges past the lens by 0.6 s); the second
     is in the air at 1 s; the third goes ON "thrown". One, two, three: the viewer counts with the picture. */
 export const GO = {shad: -0.12, mesh: 0.72, abed: T.thrown - 0.02};
 const MEN_B = [
-  {id: 'shad', look: SHADRACH, from: [0.05, 0, 0.42] as V3, t0: GO.shad, dx: 0.14, seed: 51, side: -1, L: 0.42, pre: 0},
-  {id: 'mesh', look: MESHACH, from: [-0.62, 0, 0.6] as V3, t0: GO.mesh, dx: 0.75, seed: 52, side: -1, L: 0.4, pre: 0},
-  {id: 'abed', look: ABEDNEGO, from: [0.7, 0, 0.66] as V3, t0: GO.abed, dx: -0.4, seed: 53, side: 1, L: 0.42, pre: 0},
+  {id: 'shad', look: SHADRACH, from: [0.05, 0, 0.42] as V3, t0: GO.shad, dx: 0.14, seed: 51, side: -1, L: 0.42, pre: 0, spin: 24, pw: 1.35},
+  {id: 'mesh', look: MESHACH, from: [-0.62, 0, 0.6] as V3, t0: GO.mesh, dx: 0.5, seed: 52, side: -1, L: 0.4, pre: 0, spin: 26, pw: 1.5},   // (pass 2) he falls more toward us and less across: his cap swept over Abednego's face
+  {id: 'abed', look: ABEDNEGO, from: [0.58, 0, 0.66] as V3, t0: GO.abed, dx: -0.4, seed: 53, side: 1, L: 0.42, pre: 0, spin: 20, pw: 1.25},
 ];
+/* (pass 2, the opening's weakest point: "the men fall like stiff boards") a body that is shoved and falls is not one plank:
+   the BODY goes first and the HEAD follows a moment later (it lags the turn, then catches up), each man turns over at his
+   own rate and faster as he falls (a tied man cannot catch himself), and the eyes lift over a few frames, never in one. */
+const HEAD_LAG = 0.13;
 /** a soldier's fingers over a man's shoulders, from behind (rig units): he is being shoved */
-const ShoveFingers: React.FC<{skin?: string}> = ({skin = '#BC8A5E'}) => (
-  <g>{[-1, 1].map((sd) => <g key={sd}>{[0, 1, 2, 3].map((i) => <rect key={i} x={sd * 104 - 7 + (i - 1.5) * 15 * sd} y={-470 + Math.abs(i - 1.5) * 3} width={14} height={36} rx={7} fill={skin} stroke={INK} strokeWidth={4} />)}</g>)}</g>
-);
+/* (pass 2, owner: no peg or puppet hands) one hand = ONE piece of skin: the four fingers lie side by side over the top of the
+   shoulder, each a different length, the lines between them in a dark skin tone (never ink), a knuckle crease where they
+   bend over, and a shadow side. The outline is drawn once, round the whole hand. */
+const ShoveFingers: React.FC<{skin?: string}> = ({skin = '#BC8A5E'}) => {
+  const LEN = [27, 35, 33, 24], W = 12.5, dark = '#8A5F3C';
+  return (
+    <g>{[-1, 1].map((sd) => {
+      const fingers = LEN.map((len, i) => ({x: sd * (84 + i * W), y: -468 + (i === 0 ? 5 : i === 3 ? 7 : 0) + i * 1.5, len, rot: sd * (i - 1.5) * 4}));
+      const shape = (f: typeof fingers[number], grow: number) => <rect x={f.x - W / 2 - grow} y={f.y - grow} width={W + 2 * grow} height={f.len + 2 * grow} rx={W / 2 + grow} transform={`rotate(${f.rot} ${f.x} ${f.y})`} />;
+      return (
+        <g key={sd}>
+          <g fill={INK}>{fingers.map((f, i) => <React.Fragment key={i}>{shape(f, 2.6)}</React.Fragment>)}<ellipse cx={sd * (84 + 1.5 * W)} cy={-466} rx={2.1 * W + 3} ry={9} /></g>
+          <ellipse cx={sd * (84 + 1.5 * W)} cy={-466} rx={2.1 * W} ry={6.5} fill={skin} />
+          <g fill={skin}>{fingers.map((f, i) => <React.Fragment key={i}>{shape(f, 0)}</React.Fragment>)}</g>
+          {/* the shadow side of each finger, the lines between them and the crease where they bend over the shoulder */}
+          {fingers.map((f, i) => <g key={i} transform={`rotate(${f.rot} ${f.x} ${f.y})`}>
+            <rect x={f.x + sd * W * 0.12 - (sd < 0 ? W * 0.38 : 0)} y={f.y + 3} width={W * 0.38} height={f.len - 6} rx={W * 0.19} fill={dark} opacity={0.28} />
+            {i > 0 && <path d={`M ${f.x - sd * W / 2} ${f.y + 3} v ${Math.min(f.len, fingers[i - 1].len) - 9}`} stroke={dark} strokeWidth={2} strokeLinecap="round" />}
+            <path d={`M ${f.x - W * 0.3} ${f.y + f.len * 0.42} h ${W * 0.6}`} stroke={dark} strokeWidth={1.6} strokeLinecap="round" opacity={0.7} />
+          </g>)}
+        </g>
+      );
+    })}</g>
+  );
+};
 /** the brick round the mouth, seen from INSIDE: drawn as flat art (an opaque mask with the arch cut out of it), because the
     2D people outside must be seen only THROUGH the arch */
 export const InnerArch: React.FC<{cam: Cam3; t: number; glow: number}> = ({cam, t, glow}) => {
@@ -130,22 +156,43 @@ export const InnerArch: React.FC<{cam: Cam3; t: number; glow: number}> = ({cam, 
 export const OpenInside: React.FC<{t: number}> = ({t}) => {
   const k = c01((t - CUT.s1) / (CUT.s2 - CUT.s1)), cam = drift(B1, k, [0, 0.03, -0.42]);
   const men: P3[] = MEN_B.map((m) => {
-    const tau = t - m.t0, f = heave(tau, m.from, m.dx, m.L, m.pre), air = tau > 0, shoved = tau > -m.L && tau < 0.06;
+    const tau = t - m.t0, f = heave(tau, m.from, m.dx, m.L, m.pre, m.spin, m.pw), shoved = tau > -m.L && tau < 0.06;
+    const airK = ease(tau / 0.16);                                                   // 0 on the sill .. 1 in the air
+    const lag = f.tip - heave(tau - HEAD_LAG, m.from, m.dx, m.L, m.pre, m.spin, m.pw).tip;   // how far the body has turned ahead of the head
+    const headTilt = -m.side * Math.min(15, lag * 1.15);
+    const jolt = c01((tau + m.L) / 0.1) * (1 - ease((tau + m.L - 0.1) / 0.22));       // the shove: the head is left behind for a moment
     // Meshach, the youngest, watches the first man go, then lifts his eyes
     const watch = m.id === 'mesh' ? ease((t - 0.04) / 0.2) * (1 - ease((t - 0.42) / 0.16)) : 0;
     return {id: m.id, pos: f.pos, noShadow: true, draw: (p: PP) => (
       <g transform={`rotate(${(f.tip * m.side).toFixed(2)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
         {tiedGroup(p, <LampRig {...p} look={m.look} t={t} seed={m.seed} holy shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
           acting={never(m.id === 'mesh' ? [[-1, 'solemn'], [0.08, 'concern'], [0.46, 'solemn']] : [[-1, 'solemn']])}
-          lookY={air ? -0.55 : 0.75 * watch} lookX={0.7 * watch} turn={0.3 * watch} pitch={air ? -0.12 : 0.12 * watch} {...TIED_HANDS} />, {seed: m.seed - 50})}
+          lookY={mix(0.75 * watch, -0.55, airK)} lookX={0.7 * watch} turn={0.3 * watch} pitch={mix(0.12 * watch, -0.12, airK) - 0.16 * jolt} tilt={headTilt} headOffset={[0, -7 * jolt]} {...TIED_HANDS} />, {seed: m.seed - 50})}
         {shoved && <g transform={`translate(${p.x.toFixed(2)} ${p.y.toFixed(2)}) scale(${p.scale.toFixed(4)})`}><ShoveFingers /></g>}
       </g>)};
   });
   // the two soldiers who throw them stand behind; after each heave the thrower's arms are still out
-  const lastGo = Math.max(...MEN_B.filter((m) => t > m.t0 - 0.1).map((m) => m.t0), -9), push = c01((t - lastGo + 0.1) / 0.12) * (1 - ease((t - lastGo - 0.25) / 0.3));
-  const sol: P3[] = [{x: -0.5, i: 0, s: 61}, {x: 0.58, i: 1, s: 62}].map((q) => ({id: `sol${q.i}`, pos: [q.x, 0, 1.42] as V3, height: 1.88,
-    draw: (p: PP) => <LampRig {...p} look={soldier(q.i)} t={t + q.i} seed={q.s} shadow={false} autoPose={false} darts={false} acting={never([[-1, 'stern']])}
-      hands={{l: [mix(-104, -70, push), mix(-230, -350, push)], r: [mix(104, 70, push), mix(-230, -352, push)]}} handShape={never(push > 0.3 ? {l: 'palmOut', r: 'palmOut'} : {l: 'relaxed', r: 'relaxed'})} />}));
+  /* (pass 2) each man has HIS thrower, and that soldier's arms are up for as long as his fingers are on the man's shoulders
+     (before: fingers lay on Abednego's shoulders while both soldiers stood with their hands at their sides, and both
+     pushed at once in the same pose). The one at x 0.58 throws Shadrach and Abednego, the other throws Meshach; when his
+     man has gone he feels the heat: he turns his face away behind a raised hand (Dan 3:22 is two seconds off). */
+  const pushOf = (ids: string[]) => Math.max(0, ...MEN_B.filter((m) => ids.includes(m.id)).map((m) => c01((t - (m.t0 - m.L)) / 0.16) * (1 - ease((t - m.t0 - 0.22) / 0.3))));
+  const heatK = ease((t - (GO.mesh + 0.5)) / 0.32);
+  /* (pass 2, the rig audit) each soldier stood exactly behind his man, so only a gold helmet showed above the man's cap, like a second hat.
+     Each now stands half a step to the OUTER side and leans his head out past the man: his face is seen; his hands go across to the man. */
+  const sol: P3[] = [{x: -0.97, i: 0, s: 61, men: ['mesh'], out: 1}, {x: 1.1, i: 1, s: 62, men: ['shad', 'abed'], out: -1}].map((q) => {
+    const push = pushOf(q.men), hk = q.i === 0 ? heatK : 0, wince = hk * (0.85 + 0.15 * Math.sin(t * 9));
+    /* (pass 2, the rig audit again) five heads do not fit side by side in the mouth. Meshach's soldier showed as a SLIVER of
+       face at the arch's edge for the first second. He now stands straight behind his man, head down as he braces to shove
+       (his helmet is lower than the man's cap, so no second hat), and steps out into the clear as the man goes. */
+    const behind = q.i === 0 ? 1 - ease((t - (GO.mesh - 0.06)) / 0.34) : 0;
+    const ax = -q.out * 96 * push * (1 - behind);                              // his hands go across to the man he shoves (rig units)
+    return {id: `sol${q.i}`, pos: [mix(q.x, -0.744, behind) + (q.i === 0 ? 0.2 * hk : 0), 0, 1.42 + (q.i === 0 ? 0.22 * hk : 0)] as V3, height: 1.88,
+      draw: (p: PP) => <LampRig {...p} look={soldier(q.i)} t={t + q.i} seed={q.s} shadow={false} autoPose={false} darts={false}
+        acting={never(q.i === 0 ? [[-1, 'stern'], [GO.mesh + 0.46, 'fear']] : [[-1, 'stern']])} turn={q.i === 0 ? mix(-0.3 * push * (1 - behind), -0.5, hk) : 0.3 * push} pitch={0.12 * hk + 0.3 * behind} headOffset={[0, 26 * behind]} lookX={q.i === 0 ? mix(-0.5 * push, -0.6, hk) : 0.5 * push}
+        hands={{l: [mix(-104, -70, push) + (q.out > 0 ? ax : ax * 0.45), mix(-230, -350, push)], r: [mix(mix(104, 70, push) + (q.out < 0 ? ax : ax * 0.45), 64, wince), mix(mix(-230, -352, push), -548, wince)]}}
+        handShape={never({l: push > 0.3 ? 'palmOut' : 'relaxed', r: push > 0.3 || hk > 0.3 ? 'palmOut' : 'relaxed'})} />};
+  });
   // the king, far off on his dais, watching (seen once the first man has gone)
   const king: P3 = {id: 'king', pos: [0.15, 0.8, 15.7], shade: true, draw: (p: PP) => <LampRig {...p} look={KING} t={t} seed={71} shadow={false} autoPose={false} darts={false} acting={never([[-1, 'stern']])} hands={{l: [-104, -225], r: [150, -380]}} handShape={never({l: 'relaxed', r: 'point'})} />};
   const arch: P3 = {id: 'arch', pos: [0, 0, -0.6], raw: true, draw: () => <InnerArch cam={cam} t={t} glow={0} />};
@@ -158,7 +205,24 @@ export const OpenInside: React.FC<{t: number}> = ({t}) => {
       <Flame t={t + 1.9} x={930} y={2000} w={520} h={820} tongues={5} glow={false} seed="of2" />
       <Flame t={t + 3.3} x={540} y={2010} w={760} h={540} tongues={7} glow={false} palette="holy" seed="of3" />
       {MEN_B.map((m, i) => { const ts = m.t0 + 0.5, u = c01((t - ts) / 0.09) * (1 - c01((t - ts - 0.09) / 0.5)); if (u <= 0.01) return null;
-        return <Flame key={m.id} t={t + i} x={[400, 560, 500][i]} y={2000} w={430} h={760 + 620 * u} tongues={4} glow={false} noBase soft={3} palette="holy" o={Math.min(1, u * 2)} seed={`pl${i}`} />; })}
+        const px = [400, 610, 500][i];
+        /* (pass 2: "the flame that leaps is one clean shape, not a splash") where a man goes in the fire is THROWN: the tall
+           tongue, two shorter ones leaning out to the sides, and sparks that fly up and out and fall back (gravity) */
+        const ta = t - ts;
+        return (
+          <g key={m.id}>
+            <g transform={`rotate(-26 ${px} 1860)`}><Flame t={t + i + 0.7} x={px - 60} y={1990} w={300} h={520 + 420 * u} tongues={3} glow={false} noBase soft={3} o={Math.min(1, u * 2)} seed={`plL${i}`} /></g>
+            <g transform={`rotate(24 ${px} 1860)`}><Flame t={t + i + 1.6} x={px + 60} y={1990} w={300} h={500 + 400 * u} tongues={3} glow={false} noBase soft={3} o={Math.min(1, u * 2)} seed={`plR${i}`} /></g>
+            <Flame t={t + i} x={px} y={2000} w={430} h={760 + 620 * u} tongues={4} glow={false} noBase soft={3} palette="holy" o={Math.min(1, u * 2)} seed={`pl${i}`} />
+            {Array.from({length: 11}, (_, j) => {
+              const r1 = ((j * 37 + i * 11) % 10) / 10, r2 = ((j * 53 + i * 7) % 10) / 10, life = 0.5 + 0.25 * r2;
+              const tj = ta - 0.07 * r1;                                   // they do not all leave on one frame, or from one line
+              if (tj < 0 || tj > life) return null;
+              const vx = (j - 5) * 105 + (r1 - 0.5) * 120, vy = -(700 + 700 * r2);
+              const sx = px + (j - 5) * 16 + (r2 - 0.5) * 40 + vx * tj, sy = 1540 + 70 * (r1 - 0.5) + vy * tj + 1500 * tj * tj, k2 = tj / life;
+              return <circle key={j} cx={sx} cy={sy} r={(12 - 7 * k2) * (0.6 + 0.7 * r2)} fill={j % 3 ? '#FFD35A' : '#FFF1B8'} opacity={1 - k2 * k2} />;
+            })}
+          </g>); })}
       <Flame t={t + 5.1} x={-30} y={1500} w={300} h={1000} tongues={3} glow={false} o={0.85} seed="of4" />
       <Flame t={t + 6.2} x={1110} y={1460} w={300} h={980} tongues={3} glow={false} o={0.85} seed="of5" />
     </g>

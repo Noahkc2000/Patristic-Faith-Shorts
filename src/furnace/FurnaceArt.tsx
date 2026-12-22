@@ -63,18 +63,20 @@ export const mouthBox = (cam: Cam3) => {
   const xs = ps.map((p) => p.x), ys = ps.map((p) => p.y);
   return {x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys)};
 };
-export type FireOpts = {/** 0 an ordinary firing .. 1 seven times hotter (whiter, taller) */ heat?: number; /** 0..1: the flames are thrown OUT of the mouth for a moment */ burst?: number;
+export type FireOpts = {/** 0 an ordinary firing .. 1 seven times hotter (whiter, taller) */ heat?: number; /** 0..1: the flames are thrown OUT of the mouth for a moment */ burst?: number; /** 0..1: white-hot (the fire made seven times hotter): paler and more gold than an ordinary firing */ white?: number;
   /** 0..1 how much of the fire is drawn (1) */ o?: number; /** draw nothing in front of the wall (no flames licking out) */ noLick?: boolean; id?: string;
   /** how tall the flames just inside the mouth stand (1); lower it when people INSIDE must be seen */ frontK?: number; /** how strong the glow on the air in front is (1) */ glowK?: number};
 /** The furnace's fire as three depth-sorted layers held in the world: deep inside the kiln, just inside the mouth, and the
     flames that lick out and up the wall. Add them to the stage with `fire={...}` (the stage calls this). */
 export const mouthFire = (cam: Cam3, t: number, o: FireOpts = {}): Char3[] => {
-  const {heat = 0.35, burst = 0, o: op = 1, noLick, id = 'mf', frontK = 1, glowK = 1} = o;
+  const {heat = 0.35, burst = 0, o: op = 1, noLick, id = 'mf', frontK = 1, glowK = 1, white = 0} = o;
+  // WHITE-HOT (pass 2): the fire that was made seven times hotter is white-gold, not the orange of an ordinary firing: the place itself looks different
+  const wf = white > 0.01 ? {filter: `hue-rotate(${(16 * white).toFixed(1)}deg) saturate(${(1 - 0.34 * white).toFixed(2)}) brightness(${(1 + 0.07 * white).toFixed(3)})`} : undefined;
   const B = mouthBox(cam), w = B.x1 - B.x0, h = B.y1 - B.y0, cx = (B.x0 + B.x1) / 2, pal = heat > 0.6 ? 'holy' : 'fire';
   const clip = <defs><clipPath id={`${id}c`}><path d={mouthPath(cam)} /></clipPath>
     <linearGradient id={`${id}g`} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={heat > 0.6 ? '#FFFBEA' : '#FFF0B8'} /><stop offset="0.32" stopColor={heat > 0.6 ? '#FFE27A' : '#FFC044'} /><stop offset="0.7" stopColor={heat > 0.6 ? '#FFB43C' : '#F07A24'} /><stop offset="1" stopColor={heat > 0.6 ? '#F08A2A' : '#C8361C'} /></linearGradient></defs>;
   const back: Char3 = {id: `${id}Back`, pos: [MOUTH.x, 0, -2.4], noShadow: true, render: () => (
-    <g opacity={op}>{clip}
+    <g opacity={op} style={wf}>{clip}
       <g clipPath={`url(#${id}c)`}>
         <rect x={B.x0 - 30} y={B.y0 - 30} width={w + 60} height={h + 60} fill={`url(#${id}g)`} />
         <Flame t={t} x={cx - w * 0.2} y={B.y1 + h * 0.06} w={w * 0.9} h={h * (0.92 + 0.3 * heat)} tongues={5} glow={false} palette={pal} seed={`${id}b1`} />
@@ -82,14 +84,14 @@ export const mouthFire = (cam: Cam3, t: number, o: FireOpts = {}): Char3[] => {
       </g>
     </g>)};
   const front: Char3 = {id: `${id}Front`, pos: [MOUTH.x, 0, -0.14], noShadow: true, render: () => (
-    <g opacity={op}>
+    <g opacity={op} style={wf}>
       <g clipPath={`url(#${id}c)`}>
         <Flame t={t + 1.3} x={cx} y={B.y1 + h * 0.05} w={w * 1.25} h={h * (0.5 + 0.22 * heat + 0.5 * burst) * frontK} tongues={6} glow={false} palette={pal} o={0.94} seed={`${id}f1`} />
       </g>
     </g>)};
   if (noLick) return [back, front];
   const lick: Char3 = {id: `${id}Lick`, pos: [MOUTH.x, 0, 0.04], noShadow: true, render: () => (
-    <g opacity={op}>
+    <g opacity={op} style={wf}>
       {/* the glow the fire throws on the air in front of the mouth */}
       <defs><radialGradient id={`${id}r`}><stop offset="0" stopColor="#FFB040" stopOpacity={(0.42 + 0.3 * burst) * glowK} /><stop offset="1" stopColor="#FF7A20" stopOpacity={0} /></radialGradient></defs>
       <ellipse cx={cx} cy={(B.y0 + B.y1) / 2} rx={w * (0.95 + 0.6 * burst)} ry={h * (0.72 + 0.3 * burst)} fill={`url(#${id}r)`} style={{mixBlendMode: 'screen'}} />
@@ -113,13 +115,16 @@ export const FStage: React.FC<{t: number; cam: Cam3; preset?: PaintedPreset; see
     if (q.raw) return {id: q.id, pos: q.pos, height: q.height, noShadow: true, render: q.draw};
     const at = at3(cam, q.pos, q.height ?? 1.75), plan = pickPlan(all, at);
     return {id: q.id, pos: q.pos, height: q.height, noShadow: q.noShadow, keyDir: charKey3(plan, q.pos, cam, preset.keyDir),
-      render: (p) => <LampstandStyle hands="classic" close={close}><Lit plan={plan} at={at} shadow={false} shade={q.shade} dim={dim}>{q.draw(p)}</Lit></LampstandStyle>};
+      render: (p) => <LampstandStyle close={close}><Lit plan={plan} at={at} shadow={false} shade={q.shade} dim={dim} edge={2}>{q.draw(p)}</Lit></LampstandStyle>};
   });
   return (
     <AbsoluteFill>
       <Wrap t={t} seed={seed} grade={grade} particles={particles}>
         <AbsoluteFill>
-          <Over><PaintedSky preset={preset} t={t} horizon={horizon} /></Over>
+          {/* (pass 2) late morning: the sun is HIGH, out of the top of the picture. The sky's default put a sun disc on
+              the horizon (behind Shadrach's ear in one shot, beside the king in another): the wrong hour, and never a
+              bright disc beside a holy head. */}
+          <Over><PaintedSky preset={preset} t={t} horizon={horizon} sunY={-520} /></Over>
           <Stylized3DEnvironment t={t} camera={cam as never} transparent light={PL.light}
             set={<PaintedWorld preset={preset} t={t}>{set}</PaintedWorld>} foreground={front ? <PaintedWorld preset={preset} t={t}>{front}</PaintedWorld> : undefined}
             characters={[...chars, ...(fire ? mouthFire(cam, t, fire) : []), ...extras]} />
@@ -198,17 +203,17 @@ export const LightFigure: React.FC<{x: number; y: number; h: number; t: number; 
   return (
     <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})`} opacity={o}>
       <defs>
-        <radialGradient id={`${id}a`}><stop offset="0" stopColor="#FFFFFF" stopOpacity={0.95} /><stop offset="0.45" stopColor="#FFF3C4" stopOpacity={0.5} /><stop offset="1" stopColor="#FFE9A0" stopOpacity={0} /></radialGradient>
+        <radialGradient id={`${id}a`}><stop offset="0" stopColor="#FFFFFF" stopOpacity={0.6} /><stop offset="0.45" stopColor="#FFF3C4" stopOpacity={0.3} /><stop offset="1" stopColor="#FFE9A0" stopOpacity={0} /></radialGradient>
         <linearGradient id={`${id}b`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFFFFF" /><stop offset="0.7" stopColor="#FFF6D6" /><stop offset="1" stopColor="#FFE9A8" stopOpacity={0.75} /></linearGradient>
       </defs>
       {/* a broad bloom behind the WHOLE figure (never a ring round the head) */}
       <ellipse cx={0} cy={-390} rx={330 * br} ry={520 * br} fill={`url(#${id}a)`} style={{mixBlendMode: 'screen'}} />
       {/* the robe and shoulders, the head, the lifted hand: soft-edged light with a thin warm outline */}
       <g style={{filter: 'blur(1.4px)'}}>
-        <path d="M -128 0 Q -150 -250 -104 -468 Q -96 -540 -40 -556 L 40 -556 Q 96 -540 104 -468 Q 150 -250 128 0 Z" fill={`url(#${id}b)`} stroke="#F2C860" strokeWidth={5} />
-        <ellipse cx={0} cy={-650} rx={92} ry={104} fill="#FFFFFF" stroke="#F2C860" strokeWidth={5} />
-        <path d="M 96 -452 Q 170 -470 196 -548 Q 206 -572 190 -580 Q 172 -584 160 -556 Q 138 -502 88 -500 Z" fill="#FFFDF2" stroke="#F2C860" strokeWidth={4} />
-        <path d="M -40 -420 Q -10 -250 -30 -20 M 36 -420 Q 20 -240 48 -20" stroke="#F6DC96" strokeWidth={5} fill="none" opacity={0.7} />
+        <path d="M -128 0 Q -150 -250 -104 -468 Q -96 -540 -40 -556 L 40 -556 Q 96 -540 104 -468 Q 150 -250 128 0 Z" fill={`url(#${id}b)`} stroke="#D9962A" strokeWidth={7} />
+        <ellipse cx={0} cy={-650} rx={92} ry={104} fill="#FFFFFF" stroke="#D9962A" strokeWidth={7} />
+        <path d="M 96 -452 Q 170 -470 196 -548 Q 206 -572 190 -580 Q 172 -584 160 -556 Q 138 -502 88 -500 Z" fill="#FFFDF2" stroke="#D9962A" strokeWidth={6} />
+        <path d="M -40 -420 Q -10 -250 -30 -20 M 36 -420 Q 20 -240 48 -20" stroke="#EDC670" strokeWidth={5} fill="none" opacity={0.8} />
       </g>
     </g>
   );

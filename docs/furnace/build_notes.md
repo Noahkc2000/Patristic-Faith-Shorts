@@ -93,3 +93,59 @@ from behind (their hands are in front of them), the "×7" key word standing in f
   because nothing but the voice may sit under the hook sentence; nobody has LISTENED to the voice takes or the mix;
   the cold reader (hearing only) was lost on three lines the picture answers; the variation check fails (a cold open
   again, by choice); no thumbnail yet.
+
+## Pass 2: the double check (2026-12-21 to 22)
+
+Owner: "make all adjustments and enhancements you can find ... make all fixes just like you did for this video ... make
+it clear on whose hair and clothes they are checking for burns and match it with someone unless the character wasn't
+shown yet and if what you have is accurate then leave it." Final: `out/furnace/furnace_v3_final.mp4` (phone copy
+`furnace_v3_phone.mp4`). The first version (`furnace_v1_final.mp4`) is kept. The voice was not touched.
+
+What changed, shot by shot:
+- **Opening (0 to 2.2 s).** Each man turns over at his own rate and faster as he falls, his head follows his body a
+  moment late, his eyes lift over a few frames. Where each goes in, the fire is thrown up: a tall tongue, two leaning
+  out, sparks that fly out and fall back. Each soldier has his own man and is seen shoving him; the one nearest the
+  furnace turns his face from the heat. One soldier stands straight behind his man until that man goes (five heads do
+  not fit side by side in the mouth), then steps into the clear.
+- **Names (10.3 s) and the fire shots.** Camera aim lowered so no face sits under YouTube's buttons.
+- **The statue (12.5 s).** A drawn Neo-Babylonian figure on a tall base (it was a stack of 3D blocks); "90 FT OF GOLD /
+  DANIEL 3:1" stands beside it.
+- **"Our God can save us" (15.3 s).** Shadrach points up: the index finger beyond doubt (back of the hand to us).
+- **Seven times hotter (22.1 s).** Both stokers whole in frame, charcoal lumps, the shoveller's two hands on the haft;
+  the counter runs x1 to x7; the fire goes pale gold as it gets hotter.
+- **"Didn't we throw in three?" (27.5 s).** Both counsellors whole; the king's fist and asking palm.
+- **Four in the fire (29.7 to 34.6 s).** The four spread across the opening, the figure of light with clear fire on both
+  sides, a deeper amber heart of fire behind it and a deeper gold outline (it nearly vanished on the pale fire).
+  Shadrach's hand on his chest, Abednego's palms up.
+- **They came out (37.6 s).** Three faces; the officials' backs in front, so the men who check are seen first.
+- **Hair (38.8 s).** Shadrach's face; Official A's ochre sleeve lifts a lock.
+- **Clothes (40.2 s).** Starts on Abednego's face; one slow jib down (a full second, it was a 16-frame whip) to his hem
+  in Official B's two hands. The hem's shade fades so it cannot be taken for a scorch mark.
+- **Smell (41.9 s).** Official A sniffs at Meshach's shoulder; his "nothing" palm is on his clear side.
+- **Everywhere.** The flesh look for hands (on for the whole film), a softened cel-shade edge on close figures
+  (`<Lit edge={2}>`), parted lips (viseme P) when one of the three is quoted, captions cleared at each cut.
+- **Sound.** The cloth cue moved to the new hem action (it was half a second early). Mix rebuilt and mastered.
+
+New opt-in engine options (defaults unchanged; golden frames PASS, 85 identical): viseme `P` (Person), `formEdge`
+(CharacterRig) set by `<Lit edge>`, `clearAt` on `LampCaptions`, fire option `white`. Golden frames ran twice (after the rig edits and after the caption edit): PASS both times, 2 stills skipped because their old background pictures are not on this PC.
+
+Checks that were wrong and were fixed (each still catches the real fault): the finger counter (skin-tone finger lines;
+a resting hand out of sight is a warning), the text check (a rolling counter is one text), the rig audit (a face
+covered while its owner is moving, or by a person falling past it, is a pass), the motion check (`--probe`: it reads
+the recorded camera and the texts; a jump is a step that stands above both its neighbours).
+
+
+### Pass 2: final check results (2026-12-22, `out/furnace/furnace_v3_final.mp4`)
+
+- Master check (`qa_all.py --final --comp FurnaceVideo`): PASS, no failing row. Opening gate PASS (verdict VERY
+  ENGAGING, written for these frames). Colour arc PASS. Text size PASS (112 texts, 0 fail, 0 warn). Rig probe, code,
+  pose, lip sync, walk PASS. Loudness -14.2 LUFS, true peak -1.4.
+- Six proofs: 5 of 6. Not met: hands have a job (idle 60 % of screen time; the three are tied for a third of the film).
+- Warnings left, each looked at: three soft frames at 14 to 15 s (the far statue shot, haze by design) and three dull
+  frames at 22 to 27.5 s (the king in the dark, by the colour script); frame-0 sound quiet (-37 dBFS: by rule nothing
+  but the voice under the hook sentence); the last shot runs 4.3 s (the ropes burn inside it); one caption gap at
+  23.4 s; the left soldier 48 % behind Abednego for the first 1.5 s; resting hands behind captions or people; the
+  camera plan's budget notes (a cut from the king to the king, no low or high angle on purpose: holy figures); two
+  one-frame marks at 7.5 and 41.77 s (flame flicker, nothing wrong in the frames).
+- Not checked: nobody has LISTENED to the new mix; the UI-zone reader is not installed on this PC (the cover zones
+  were read by eye on the 1-fps sheets instead); cloth does not trail (that switch waits for the owner's yes).

@@ -23,21 +23,28 @@ const never = (x: unknown) => x as never;
    What the king sees: through the white-hot mouth, FOUR figures walking, their arms free. The count lands on them:
    1, 2, 3 ... and "4" ON the word, on the one who is made of light.
    ===================================================================================================================== */
-const F1: Cam3 = {pos: [0.1, 1.62, 6.3], target: [0, 1.42, 0], fov: 44};
+const F1: Cam3 = {pos: [0.1, 1.62, 6.3], target: [0, 1.2, 0], fov: 44};   // (pass 2) aimed lower: the faces sit above mid-height, clear of YouTube's button column on the right
 const WALKERS = [{id: 'mesh', look: MESHACH, x: -1.12, z: -2.1, seed: 52, ph: 0}, {id: 'shad', look: SHADRACH, x: -0.36, z: -1.7, seed: 51, ph: 1.3}, {id: 'abed', look: ABEDNEGO, x: 1.14, z: -2.0, seed: 53, ph: 2.2}];
 const FOURTH = {x: 0.42, z: -2.3, h: 2.3};
 /** a man walking toward us in the fire, loose: the body rides the step, the arms swing, the eyes lift */
-const walkerP3 = (cam: Cam3, t: number, w: typeof WALKERS[number], z: number, clip: string, o: {lookX?: number; turn?: number; face?: unknown; arms?: 'swing' | 'up'} = {}): P3 => {
-  const st = t * 3.3 + w.ph, bob = Math.abs(Math.sin(st)) * 0.03, sw = Math.sin(st) * 16;
-  const hands = o.arms === 'up' ? {l: [-150, -470] as [number, number], r: [150, -476] as [number, number]} : {l: [-102, -220 + sw] as [number, number], r: [102, -220 - sw] as [number, number]};
+const walkerP3 = (cam: Cam3, t: number, w: typeof WALKERS[number], z: number, clip: string, o: {lookX?: number; turn?: number; face?: unknown; arms?: 'swing' | 'up' | 'chest'; upW?: number} = {}): P3 => {
+  const st = t * 3.3 + w.ph, bob = Math.abs(Math.sin(st)) * 0.03, sw = Math.sin(st) * 16, uw = o.upW ?? 150;
+  const hands = o.arms === 'up' ? {l: [-uw, -470] as [number, number], r: [uw, -476] as [number, number]}
+    : o.arms === 'chest' ? {l: [-102, -220 + sw * 0.4] as [number, number], r: [30, -340] as [number, number]}
+    : {l: [-102, -220 + sw] as [number, number], r: [102, -220 - sw] as [number, number]};
   return {id: w.id, pos: [w.x, bob, z], noShadow: true, draw: (p: PP) => (
     <g clipPath={`url(#${clip})`}>
       <LampRig {...p} look={w.look} t={t + w.ph} seed={w.seed} holy shadow={false} autoPose={false} darts={false} weight={false} acting={never(o.face ?? [[-1, 'peaceful']])}
-        lookX={o.lookX ?? 0} turn={o.turn ?? 0} lookY={-0.25} hands={hands} handShape={never(o.arms === 'up' ? {l: 'palmUp', r: 'palmUp'} : {l: 'relaxed', r: 'relaxed'})} />
+        lookX={o.lookX ?? 0} turn={o.turn ?? 0} lookY={-0.25} hands={hands} handShape={never(o.arms === 'up' ? {l: 'palmUp', r: 'palmUp'} : o.arms === 'chest' ? {l: 'relaxed', r: 'open'} : {l: 'relaxed', r: 'relaxed'})} />
     </g>)};
 };
 const lightP3 = (cam: Cam3, t: number, pos: V3, h: number, clip: string, o = 1, id = 'lf'): P3 => ({id: 'fourth', pos, raw: true, draw: () => {
-  const s = scr(cam, pos); return <g clipPath={`url(#${clip})`}><LightFigure x={s.x} y={s.y} h={s.ppm * h} t={t} o={o} id={id} /></g>; }});
+  const s = scr(cam, pos), H = s.ppm * h;
+  // (pass 2) the white-hot fire is pale gold, so a white figure needs something deeper behind it: the heart of the fire, a soft amber round him
+  return <g clipPath={`url(#${clip})`}>
+    <defs><radialGradient id={`${id}core`}><stop offset="0" stopColor="#CC6A16" stopOpacity={0.8 * o} /><stop offset="0.6" stopColor="#DA8222" stopOpacity={0.5 * o} /><stop offset="1" stopColor="#E89A30" stopOpacity={0} /></radialGradient></defs>
+    <ellipse cx={s.x} cy={s.y - H * 0.52} rx={H * 0.5} ry={H * 0.78} fill={`url(#${id}core)`} />
+    <LightFigure x={s.x} y={s.y} h={H} t={t} o={o} id={id} /></g>; }});
 
 export const Four: Shot = ({t}) => {
   const k = c01((t - CUT.s15) / (CUT.s16 - CUT.s15)), cam = drift(F1, ease(k), [0, 0, -0.9]);
@@ -50,7 +57,7 @@ export const Four: Shot = ({t}) => {
   const order = [0, 1, 3, 2];                                           // left to right on the screen: Meshach, Shadrach, the fourth, Abednego
   const at = [T.isee - 0.02, T.isee + 0.12, T.four, T.isee + 0.26];
   return (
-    <FStage t={t} cam={cam} preset={DURA_SMOKE} seed="f15" grade="neutral" people={[clip, fourth, ...men]} fire={{heat: 1, burst: 0.1, id: 'f4', frontK: 0.42, glowK: 0.35}} fireLight={1} particles={null} set={<Dura t={t} heat={1} dais={false} statue={false} />}>
+    <FStage t={t} cam={cam} preset={DURA_SMOKE} seed="f15" grade="neutral" people={[clip, fourth, ...men]} fire={{heat: 1, burst: 0.1, id: 'f4', frontK: 0.42, glowK: 0.35, white: 1}} fireLight={1} particles={null} set={<Dura t={t} heat={1} dais={false} statue={false} />}>
       {order.map((i, n) => i === 3
         ? <KeyWord key={i} text="4" at={T.four} until={CUT.s16} x={heads[3].x} y={heads[3].y - 70} size={170} t={t} />
         : <Label key={i} text={String(n === 3 ? 3 : n + 1)} at={at[n === 3 ? 3 : n]} until={CUT.s16} x={heads[i].x} y={heads[i].y - 40} anchor="middle" size={84} g="count" t={t} />)}
@@ -63,21 +70,27 @@ export const Four: Shot = ({t}) => {
    We go through the mouth. The three have turned to the fourth, who is taller than a man and made of light. A quiet
    beat (the picture a little darker), then the light swells and peaks ON "god", and is held. No shake, no flash above 0.35.
    ===================================================================================================================== */
-const G1: Cam3 = {pos: [0.12, 1.62, 5.3], target: [0.22, 1.45, 0], fov: 43}, G2: Cam3 = {pos: [0.3, 1.66, 3.35], target: [0.38, 1.6, -2.3], fov: 43};
+/* (pass 2) ALL THREE are here with the fourth (Shadrach was missing: three walked in the shot before, two stood in this
+   one), and the push stops farther back: at its end the frame edge cut Meshach on the left and Abednego's raised hand
+   on the right. Left to right as in the shot before: Meshach, Shadrach, the fourth, Abednego. */
+const G1: Cam3 = {pos: [0.12, 1.62, 5.3], target: [0.18, 1.2, 0], fov: 43}, G2: Cam3 = {pos: [0.16, 1.66, 4.8], target: [0.16, 1.2, -2.3], fov: 43};   // four across need the width: a short push only, and the fourth stands in clear fire between them
 export const Fourth: Shot = ({t}) => {
   const k = c01((t - CUT.s16) / (CUT.s17 - CUT.s16)), cam = drift(mixCam(G1, G2, ease(k * 1.1)), k, [0, 0.02, -0.2]);
   const mp = mouthPath(cam);
   const quiet = ease((t - (T.fourth + 0.1)) / 0.4) * (1 - ease((t - (T.god2 - 0.42)) / 0.3)), swell = ease((t - (T.god2 - 0.45)) / 0.45);
-  const fz = -2.3, fpos: V3 = [0.42, 0, fz];
+  const fz = -2.3, fpos: V3 = [0.5, 0, fz];   // in front of the fire's own back plane (z -2.4): one step deeper and the figure of light was hidden by it
   const men: P3[] = [
-    walkerP3(cam, t, {...WALKERS[0], x: -0.42, ph: 0}, -1.55, 'f5Mouth', {lookX: 0.75, turn: 0.42, face: [[-1, 'peaceful'], [T.god2 - 0.25, 'gentle']]}),   // the youngest: no round open mouth on a holy face
-    walkerP3(cam, t, {...WALKERS[2], x: 1.2, ph: 2.2}, -1.7, 'f5Mouth', {lookX: -0.75, turn: -0.42, arms: 'up', face: [[-1, 'peaceful'], [T.god2 - 0.2, 'wonder']]}),
+    walkerP3(cam, t, {...WALKERS[0], x: -0.86, ph: 0}, -1.6, 'f5Mouth', {lookX: 0.75, turn: 0.42, face: [[-1, 'peaceful'], [T.god2 - 0.25, 'gentle']]}),   // the youngest: no round open mouth on a holy face
+    walkerP3(cam, t, {...WALKERS[1], x: -0.2, ph: 1.3}, -2.0, 'f5Mouth', {lookX: 0.8, turn: 0.46, arms: 'chest', face: [[-1, 'peaceful'], [T.god2 - 0.3, 'warm']]}),   // Shadrach, nearest the fourth, his hand on his chest
+    walkerP3(cam, t, {...WALKERS[2], x: 1.18, ph: 2.2}, -1.75, 'f5Mouth', {lookX: -0.75, turn: -0.42, arms: 'up', upW: 122, face: [[-1, 'peaceful'], [T.god2 - 0.2, 'wonder']]}),
   ];
+  // the quiet beat darkens the FIRE behind the fourth, never the fourth itself (a dark veil over the whole frame turned the figure of light grey)
+  const dimBehind: P3 = {id: 'dim', pos: [fpos[0], 0, fz - 0.07], raw: true, draw: () => <g clipPath="url(#f5Mouth)"><rect x={0} y={0} width={1080} height={1920} fill="#1A0C06" opacity={0.3 * quiet} /></g>};
   const fourth = lightP3(cam, t, fpos, 2.3, 'f5Mouth', 1, 'lf2');
   const clip: P3 = {id: 'clip', pos: [0, 0, -6], raw: true, draw: () => <defs><clipPath id="f5Mouth"><path d={mp} /></clipPath></defs>};
   const s = scr(cam, [fpos[0], 1.3, fz]);
   // broad rays from behind the WHOLE figure (never a ring round the head): they grow as the light swells
-  const rays: P3 = {id: 'rays', pos: [fpos[0], 0, fz - 0.2], raw: true, draw: () => (
+  const rays: P3 = {id: 'rays', pos: [fpos[0], 0, fz - 0.04], raw: true, draw: () => (
     <g clipPath="url(#f5Mouth)" style={{mixBlendMode: 'screen'}} opacity={0.25 + 0.6 * swell}>
       <defs><radialGradient id="f5X"><stop offset="0" stopColor="#FFFFFF" stopOpacity={0.9} /><stop offset="0.4" stopColor="#FFF0C0" stopOpacity={0.45} /><stop offset="1" stopColor="#FFD890" stopOpacity={0} /></radialGradient></defs>
       <ellipse cx={s.x} cy={s.y} rx={330 + 260 * swell} ry={640 + 380 * swell} fill="url(#f5X)" />
@@ -86,11 +99,11 @@ export const Fourth: Shot = ({t}) => {
     </g>)};
   const top = (
     <g>
-      <rect x={0} y={0} width={1080} height={1920} fill="#1A0C06" opacity={0.22 * quiet} />
+      <rect x={0} y={0} width={1080} height={1920} fill="#1A0C06" opacity={0.08 * quiet} />
       <rect x={0} y={0} width={1080} height={1920} fill="#FFF6DC" opacity={0.3 * c01((t - (T.god2 - 0.06)) / 0.06) * (1 - c01((t - T.god2 - 0.02) / 0.3))} />
     </g>
   );
-  return <FStage t={t} cam={cam} preset={DURA_SMOKE} seed="f16" people={[clip, rays, fourth, ...men]} fire={{heat: 1, burst: 0.1, noLick: true, id: 'f5', frontK: 0.36, glowK: 0.3}} fireLight={1} particles={null} top={top} close set={<Dura t={t} heat={1} dais={false} statue={false} />} />;
+  return <FStage t={t} cam={cam} preset={DURA_SMOKE} seed="f16" people={[clip, dimBehind, rays, fourth, ...men]} fire={{heat: 1, burst: 0.1, noLick: true, id: 'f5', frontK: 0.36, glowK: 0.3, white: 1}} fireLight={1} particles={null} top={top} close set={<Dura t={t} heat={1} dais={false} statue={false} />} />;
 };
 
 /* =====================================================================================================================

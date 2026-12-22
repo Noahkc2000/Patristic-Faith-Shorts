@@ -132,16 +132,28 @@ def main():
                                 if dist < 2.5 * k:
                                     continue
                                 n = max(4, int(dist * 2))
-                                lo = min(lum(get(pa[0] + (pb[0] - pa[0]) * i / n, pa[1] + (pb[1] - pa[1]) * i / n)) for i in range(n + 1))
-                                sep = lo < 0.56 * lum(skin)                 # a dark line (shaded skin stays above 0.6)
+                                along = [lum(get(pa[0] + (pb[0] - pa[0]) * i / n, pa[1] + (pb[1] - pa[1]) * i / n)) for i in range(n + 1)]
+                                lo, hi = min(along), max(along)
+                                # a dark line (shaded skin stays above 0.6) ... OR, on the FLESH look (2026-12-21), a line in a darker
+                                # SKIN tone: clearly darker than the lit skin beside it (a finger's own shadow side is about 0.85 of it,
+                                # a thin skin-tone line reads 0.5 to 0.75). Measured against the lit skin ON THIS HAND, so a hand in the
+                                # figure's shadow is judged the same way as one in the light.
+                                sep = lo < 0.56 * lum(skin) or lo < 0.78 * hi
                                 if best is None or (sep and not best[2]):
                                     best = (pa, pb, sep)
                         if best:
                             pairs.append((f, best))
             n_sep = sum(1 for _, b in pairs if b[2])
             flags = []
+            # a hand AT REST (hanging relaxed, or a loose fist, holding nothing) that is out of sight is behind something: a
+            # caption in its band, a person standing nearer, flames. That is staging, not a hand fault: a WARN to look at. A hand
+            # that is DOING something (holding, pointing, an open or raised palm, a grip) and cannot be seen stays a FAIL.
+            resting = info.get('kind') in ('relaxed', 'fist') and not info.get('held')
             if size_css >= MIN_COUNT_PX and n_model >= 3 and n_seen <= max(1, n_model - 3):
-                flags.append(('FAIL', 'HIDDEN', f'the model shows {n_model} fingers, the picture shows skin on {n_seen}: something is painted over this hand'))
+                if resting:
+                    flags.append(('WARN', 'COVERED', f'a resting hand is out of sight (the model shows {n_model} fingers, skin on {n_seen}): it is behind something, look at it'))
+                else:
+                    flags.append(('FAIL', 'HIDDEN', f'the model shows {n_model} fingers, the picture shows skin on {n_seen}: something is painted over this hand'))
             elif size_css >= MIN_COUNT_PX and n_seen < n_model:
                 miss = [FINGER[f] for f in sorted(model) if not seen.get(f)]
                 flags.append(('WARN', 'COVERED', f"covered in the picture: {', '.join(miss)}"))

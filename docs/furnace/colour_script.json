@@ -19,6 +19,75 @@
    "to": 21.2,
    "light": "sun",
    "dominant": "cyan-blue",
+   "second": "orange-brown",
+   "warm": 35,
+   "value": 53,
+   "change": "place"
+  },
+  {
+   "id": "the furnace stoked seven times, smoke over the sun, the king jumps up in the dark of his awning",
+   "from": 21.2,
+   "to": 29.7,
+   "light": "fire",
+   "dominant": "orange-brown",
+   "second": "purple",
+   "warm": 72,
+   "value": 37,
+   "change": "weather"
+  },
+  {
+   "id": "inside the white-hot fire: pale gold, four walking",
+   "from": 29.7,
+   "to": 34.6,
+   "light": "fire",
+   "dominant": "orange-brown",
+   "second": "yellow-olive",
+   "warm": 96,
+   "value": 59,
+   "change": "place"
+  },
+  {
+   "id": "the king blesses their God; they come out and are looked over under a clear sky (hair, clothes, smell)",
+   "from": 34.6,
+   "to": 43.5,
+   "light": "sun",
+   "dominant": "orange-brown",
+   "second": "cyan-blue",
+   "warm": 67,
+   "value": 47,
+   "change": "place"
+  },
+  {
+   "id": "inside the fire again: what it burned (the look of the opening comes back for the loop)",
+   "from": 43.5,
+   "to": 47.75,
+   "light": "fire",
+   "dominant": "orange-brown",
+   "second": "red",
+   "warm": 94,
+   "value": 57,
+   "change": "place"
+  }
+ ],
+ "_first_plan": "the full script with shares (dominant 46/44/42/46/44 %, second 30/26/30/30/30 %, accent the gold statue 8 % in act 2) passed `npx tsx tools/qa_light.ts --script` 2026-12-21: PASS, 0 warnings; whole video cyan-blue 26 %, yellow-olive 18 %, orange-brown 14 %, neutral 6 %, purple 6 %, red 6 %; warm 53 %. Act 5 ends inside the fire (gold) for its last 4 s (43.5 to 47.75): that gold is its second family.",
+ "_acts_v1": [
+  {
+   "id": "inside the fire and at its mouth: orange fire, a blue day seen through the arch",
+   "from": 0,
+   "to": 10.3,
+   "light": "fire",
+   "dominant": "orange-brown",
+   "second": "red",
+   "warm": 98,
+   "value": 60,
+   "change": "first"
+  },
+  {
+   "id": "the plain of Dura by day and the court in cool shade (gold statue, blue sky)",
+   "from": 10.3,
+   "to": 21.2,
+   "light": "sun",
+   "dominant": "cyan-blue",
    "second": "purple",
    "warm": 38,
    "value": 54,
@@ -58,6 +127,6 @@
    "change": "hour"
   }
  ],
- "_first_plan": "the full script with shares (dominant 46/44/42/46/44 %, second 30/26/30/30/30 %, accent the gold statue 8 % in act 2) passed `npx tsx tools/qa_light.ts --script` 2026-12-21: PASS, 0 warnings; whole video cyan-blue 26 %, yellow-olive 18 %, orange-brown 14 %, neutral 6 %, purple 6 %, red 6 %; warm 53 %. Act 5 ends inside the fire (gold) for its last 4 s (43.5 to 47.75): that gold is its second family.",
- "_check": "CORRECTED TO THE FILM 2026-12-21. The first plan (kept above) was written before the pictures and promised blue for half of a story set in and around a furnace. Measured on out/furnace/furnace_v1_final.mp4 with tools/qa_hue.py: orange-brown 60-61 % of the colour (limit 60), warm 75 %, cyan-blue 21 %. The acts below are what the film is. NOT MET and said so in the delivery: one family just over 60 %, and acts 3, 4 and 5 are all led by orange-brown (the furnace is in every one). What was changed in the pictures to help: ash-grey scorched paving in the helmets shot, blue sky behind the three close-ups after the fire, a level camera with sky on 'no smell of smoke'."
+ "_check_v1": "CORRECTED TO THE FILM 2026-12-21. The first plan (kept above) was written before the pictures and promised blue for half of a story set in and around a furnace. Measured on out/furnace/furnace_v1_final.mp4 with tools/qa_hue.py: orange-brown 60-61 % of the colour (limit 60), warm 75 %, cyan-blue 21 %. The acts below are what the film is. NOT MET and said so in the delivery: one family just over 60 %, and acts 3, 4 and 5 are all led by orange-brown (the furnace is in every one). What was changed in the pictures to help: ash-grey scorched paving in the helmets shot, blue sky behind the three close-ups after the fire, a level camera with sky on 'no smell of smoke'.",
+ "_check": "PASS 2, 2026-12-21 (the double check). Measured on out/furnace/furnace_v3_final.mp4 with tools/qa_hue.py --strict: PASS, 0 failures. Orange-brown is 57-58 % of the colour (limit 60; it was 60-61 %), cyan-blue 22-24 %, warm 63 %. What changed in the PICTURES: the fire that was heated seven times is now pale gold (fire option `white`) in the hottest part of the stoking and in both shots with four in the fire; the three close shots after the fire stand under a clear blue sky. What changed in this FILE: the acts are now the six looks the film really has (the old act 4 put the king in the dark of his awning and the white fire in one act; the old act 5 put the clear sky and the last fire in one). HONEST LIMIT: five of the six acts are still led by orange-brown, because brick, skin, gold and fire are all in that family and the furnace is in every one of them. The check passes because neighbours differ clearly in brightness (37 against 59) or in warmth (96 against 67 against 94), not because the leading colour changes. The numbers in the acts are the measured ones."
 }

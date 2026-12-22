@@ -123,6 +123,10 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
   formLight?: boolean | 'soft' | 'cel';
   /** how dark the shadow side gets (0.15–0.45, default 0.3) */
   formDepth?: number;
+  /** opt-in (2026-12-21): soften the EDGE of the shadow side by this many rig px (times the figure's scale). The cel shade is
+   *  cut from an 8-bit height map, so at full size its edge is a staircase of 6 to 8 px steps; 2 makes it one smooth edge.
+   *  Default 0 = exactly as before. Also read from the light plan (`<Lit edge>`). */
+  formEdge?: number;
   /** floor bounce: a faint floor-coloured lift on down-facing edges (sleeve undersides, hem), e.g. warm sand '#E8C890' */
   bounce?: string;
   /** light wrap: when the character stands in front of a bright sky/window, that colour bleeds a few px over the silhouette */
@@ -134,14 +138,14 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
 
 export const CharacterRig: React.FC<CharacterRigProps> = ({
   lift = 0, shadow: shadowIn = true, feetHidden = false, shadowOpacity: shadowOpacityIn, rim: rimIn, rimWidth: rimWidthIn, breathe = true, blinks = true, darts = true,
-  weight = true, follow = true, snap = true, motion, plane = 1, formLight: formLightIn, formDepth: formDepthIn, bounce: bounceIn, lightWrap: lightWrapIn, light: lightIn,
+  weight = true, follow = true, snap = true, motion, plane = 1, formLight: formLightIn, formDepth: formDepthIn, formEdge: formEdgeIn, bounce: bounceIn, lightWrap: lightWrapIn, light: lightIn,
   acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, kneelLegs, kneelTip = 0, kneelCaps = true, ...p
 }) => {
   const shadow = shadowIn && !feetHidden;
   // LIGHT PLAN (opt-in, T21): inside a <Lit> wrapper the plan supplies what the props leave out; with no plan the old defaults stand
   const lit = React.useContext(LitContext);
   const shadowOpacity = shadowOpacityIn ?? lit?.shadowOpacity ?? 0.5, rim = rimIn ?? lit?.rim ?? true, rimWidth = rimWidthIn ?? (lit && lit.rimWidth > 0 ? lit.rimWidth : 2.4);
-  const formLight = formLightIn ?? lit?.formLight ?? false, formDepth = formDepthIn ?? lit?.formDepth ?? 0.3, bounce = bounceIn ?? lit?.bounce, lightWrap = lightWrapIn ?? lit?.lightWrap;
+  const formLight = formLightIn ?? lit?.formLight ?? false, formDepth = formDepthIn ?? lit?.formDepth ?? 0.3, formEdge = formEdgeIn ?? lit?.formEdge ?? 0, bounce = bounceIn ?? lit?.bounce, lightWrap = lightWrapIn ?? lit?.lightWrap;
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const scene = useScene();
@@ -281,7 +285,8 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                   <feComponentTransfer in="diff" result="shade">
                     <feFuncR type={fType} tableValues={table} /><feFuncG type={fType} tableValues={table} /><feFuncB type={fType} tableValues={table} />
                   </feComponentTransfer>
-                  <feBlend in="SourceGraphic" in2="shade" mode="multiply" result="sh0" />
+                  {formEdge > 0 && <feGaussianBlur in="shade" stdDeviation={Math.max(0.6, formEdge * scale)} result="shadeS" />}
+                  <feBlend in="SourceGraphic" in2={formEdge > 0 ? 'shadeS' : 'shade'} mode="multiply" result="sh0" />
                   <feComposite in="sh0" in2="SourceAlpha" operator="in" result="body0" />
                 </>
               ) : <feMerge result="body0"><feMergeNode in="SourceGraphic" /></feMerge>}

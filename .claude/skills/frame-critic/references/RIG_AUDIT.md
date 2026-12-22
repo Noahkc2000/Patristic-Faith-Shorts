@@ -34,6 +34,12 @@ than its target did). `--only-natural` audits only figures drawn with the natura
 Each finding has a time range, the frame to look at, and which figure (left / centre / right, robe colour). The evidence
 picture boxes the place: red = FAIL, yellow = WARN. **Look at the picture before fixing**: a WARN can be right for the story.
 
+**A face covered while its owner is MOVING is a pass (2026-12-21, the furnace).** A FACE-CROSS by scenery or another person
+is a WARN, with the speed printed, when the covered head travels 1.2 shoulder widths a second or more (a man falling into
+flames, someone leaving the frame), and the same when the PERSON IN FRONT is the one moving that fast (a man falling
+past a face that stands still). A face that is covered while its owner stands still stays a FAIL: that is how the two
+soldiers hidden behind the men they push were found.
+
 ## What it cannot see (use the owner's-eye checklist for these)
 - Anything drawn in the 3D set (WebGL): a pillar or a rock in front of a face is not seen. People, props held with
   `hold={{…}}`, 2D scene pieces and captions are seen.

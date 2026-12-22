@@ -91,10 +91,10 @@ export const FloorShadows: React.FC<{plan: LightPlan; figures: FigureAt[]; id?: 
 /** Light one figure from the plan. Every CharacterRig / LampRig inside takes its key side, shadow side, rim, bounce,
     wrap and contact shadow from the plan (a prop written on the rig still wins). `shadow={false}` when the floor
     shadows are drawn separately with <FloorShadows>, or on a 3D set that draws its own. */
-export const Lit: React.FC<{plan: LightPlan; at: FigureAt; close?: boolean; shadow?: boolean; /** this figure stands in a wall's or a tree's shade */ shade?: boolean; /** how much of the plan's dimming is drawn: true = all, false = none, a number = that share. In a 3D set whose walls are drawn evenly bright use 0.4 to 0.5, or the far people look dirty instead of dim. */ dim?: boolean | number; id?: string; children: React.ReactNode}> = ({plan, at, close, shadow = true, shade, dim = true, id, children}) => {
+export const Lit: React.FC<{plan: LightPlan; at: FigureAt; close?: boolean; shadow?: boolean; /** this figure stands in a wall's or a tree's shade */ shade?: boolean; /** how much of the plan's dimming is drawn: true = all, false = none, a number = that share. In a 3D set whose walls are drawn evenly bright use 0.4 to 0.5, or the far people look dirty instead of dim. */ dim?: boolean | number; id?: string; /** opt-in (2026-12-21): a smooth edge on the shadow side instead of the stepped one (CharacterRig `formEdge`; 2 is a good value). Off = as before. */ edge?: number; children: React.ReactNode}> = ({plan, at, close, shadow = true, shade, dim = true, id, edge, children}) => {
   const lit = figureLight(plan, at, {close, cast: shadow, shade}), dk = dim === true ? 1 : dim === false ? 0 : Math.max(0, Math.min(1, dim)), lv = 1 - (1 - lit.level) * dk, fl = lv < 0.995 ? levelFilter(lv) : undefined;
   return (
-    <LitContext.Provider value={lit.rig}>
+    <LitContext.Provider value={edge ? {...lit.rig, formEdge: edge} : lit.rig}>
       {shadow && !shade && <FloorShadow plan={plan} at={at} id={id} />}
       {fl ? <g style={{filter: fl}}>{children}</g> : children}
     </LitContext.Provider>

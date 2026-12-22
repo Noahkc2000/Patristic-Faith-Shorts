@@ -22,6 +22,8 @@ export const SHOTS: Shot[] = [
 ];
 /** seconds with no word caption: the hook headline is up, or a card / key word says the same words */
 /** when the word captions are silent: the hook headline, the three name labels, and every key word that says the caption's own word */
+/** (pass 2) every cut: a caption whose words are said is cleared there ("SINGED" hung over Abednego's face for three frames) */
+const CUTS_ALL: number[] = Object.values(CUT).filter((c) => c > 0);
 export const QUIET: [number, number][] = [[0, CUT.s2], [T.nothing - 0.02, CUT.s5], [CUT.s6, CUT.s7], A.EVEN_IF_KEY, A.SEVEN_KEY, [T.three2 - 0.02, CUT.s15], [T.four - 0.02, T.walking - 0.02], [CUT.s17, CUT.s18], [T.the9 - 0.05, CUT.end + 1]];
 
 export const FurnaceVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({captions = true, sound = true}) => {
@@ -33,7 +35,7 @@ export const FurnaceVideo: React.FC<{captions?: boolean; sound?: boolean}> = ({c
     <AbsoluteFill style={{background: '#14100C'}}>
       {C ? <C t={t} /> : <AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', color: '#6A5A44', fontSize: 54, fontFamily: 'sans-serif'}}>{i + 1} · {SHOTS[i].name}</AbsoluteFill>}
       {captions && t < CUT.s2 && <HookHeadline tl={tlF} lines={['WHAT DID THE', 'FIRE BURN?']} keyWords={['BURN?']} until={CUT.s2} top={168} size={108} />}
-      {captions && <LampCaptions tl={tlF} quiet={QUIET} maxChars={11} />}
+      {captions && <LampCaptions tl={tlF} quiet={QUIET} maxChars={11} clearAt={CUTS_ALL} />}
       {sound && <Audio src={staticFile('audio/furnace.mp3')} />}
     </AbsoluteFill>
   );

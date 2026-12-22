@@ -62,7 +62,9 @@ checks = []   # (label, cmd, env)
 mo = ['python3', 'tools/qa_motion.py', v, '--plot', f'out/qa/{base}_motion.png']
 if a.shake: mo += ['--shake', a.shake]
 if a.freeze: mo += ['--freeze', a.freeze]
-checks.append(('motion', mo, None))
+# (2026-12-21) with --comp the rig probe records the camera the scene really used and every kit text: the motion check then
+# runs AFTER the probe and reads it (--probe), so a flickering fire or a landing word is not called a camera jump.
+if not (a.comp and mode in ('full', 'final') and not stick): checks.append(('motion', mo, None))
 checks.append(('frames', ['python3', 'tools/qa_frames.py', v], None))
 if dur >= 5: checks.append(('static/crossfade', ['python3', 'tools/qa_video.py', v], None))
 # the first 2 seconds (2026-12-10: stayed % stuck at 55–65 %) — frame-0 thumbnail test, headline, motion, sound, first word.
@@ -98,6 +100,7 @@ if a.comp and mode in ('full', 'final') and not stick:
     # 2026-12-18 (Ultra T09/T32): look at the SOLVED rig — where elbows really ended up, what is painted over each face
     checks.append(('rig probe', ['node', 'tools/probe_scene.mjs', a.comp, '--every', '3'], {'GL': os.environ.get('GL', 'angle')}))
     checks.append(('rig audit', ['node', 'tools/qa_rig.mjs', f'out/qa/{a.comp}_probe.json', '--evidence', '8'], {'GL': os.environ.get('GL', 'angle')}))
+    checks.append(('motion', mo + ['--probe', f'out/qa/{a.comp}_probe.json'], None))
     # WALK AUDIT (Ultra T13): planted feet must not slide in the finished picture; step length and rhythm must be human
     checks.append(('walk audit', ['npx', '--yes', 'tsx', 'tools/qa_walk.ts', f'out/qa/{a.comp}_probe.json'], None))
     # the finger counter (Ultra T10): opens the rendered picture of every true hand - covered fingers, mittens, hands off their object

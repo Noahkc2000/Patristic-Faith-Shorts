@@ -30,20 +30,27 @@ export const GoldStatue: React.FC<{pos?: V3}> = ({pos = STATUE.pos}) => {
     <group>
       <InkBox pos={[x, 1.2, z]} size={[9, 2.4, 9]} color="#C9B48E" kind="painted" tex="stone" />
       <InkBox pos={[x, 3.2, z]} size={[6.4, 1.6, 6.4]} color="#BFA982" kind="painted" tex="stone" />
-      {/* the long robe (a narrow tapering block), the chest, the shoulders */}
-      <InkBox pos={[x, 10.2, z]} size={[2.9, 12.4, 2.3]} color={GOLD3} kind="toon" />
-      <InkBox pos={[x, 17.6, z]} size={[3.5, 2.6, 2.4]} color={GOLD3} kind="toon" />
-      {/* the arms: one at the side, one bent across the chest holding a staff */}
-      <InkBox pos={[x - 2.05, 15.6, z]} size={[0.62, 6.2, 0.9]} color="#D9A82E" kind="toon" />
-      <InkBox pos={[x + 2.05, 16.6, z]} size={[0.62, 4.2, 0.9]} color="#D9A82E" kind="toon" />
-      <InkBox pos={[x + 1.1, 15.3, z + 1.25]} size={[2.2, 0.62, 0.5]} color="#D9A82E" kind="toon" />
-      <InkCylinder pos={[x + 0.2, 13.2, z + 1.5]} r={0.13} h={12} color="#F2CE5A" kind="toon" />
-      {/* the neck, the head, the squared beard, the tall crown */}
-      <InkCylinder pos={[x, 19.3, z]} r={0.62} h={0.9} color="#D9A82E" kind="toon" />
-      <InkCylinder pos={[x, 21.1, z]} r={1.25} h={2.8} seg={18} color={GOLD3} kind="toon" />
-      <InkBox pos={[x, 19.9, z + 1.0]} size={[1.5, 1.7, 0.6]} color="#D9A82E" kind="toon" />
-      <InkCylinder pos={[x, 23.9, z]} r={1.3} rTop={0.95} h={2.8} seg={18} color="#F2CE5A" kind="toon" />
-      <InkCylinder pos={[x, 25.9, z]} r={0.45} rTop={0.05} h={1.3} seg={12} color="#F2CE5A" kind="toon" />
+      {/* (pass 2) the figure FACES the plain (-z: the crowd and the furnace): before, its beard and bent arm were on the far
+          side, so every shot saw its back and it read as a pillar. A long round robe that widens to the hem, a belt, the
+          chest and shoulders, two arms (one at the side, one bent across the waist), a head with a long squared beard,
+          the tall cap of a Babylonian king. */}
+      <InkCylinder pos={[x, 9.9, z]} r={1.85} rTop={1.3} h={11.8} seg={18} color={GOLD3} kind="toon" />
+      <InkCylinder pos={[x, 4.5, z]} r={1.98} rTop={1.9} h={1.0} seg={18} color="#D9A82E" kind="toon" />
+      <InkCylinder pos={[x, 15.6, z]} r={1.42} rTop={1.42} h={0.7} seg={18} color="#C9982A" kind="toon" />
+      <InkCylinder pos={[x, 17.3, z]} r={1.38} rTop={1.75} h={2.8} seg={18} color={GOLD3} kind="toon" />
+      <InkBox pos={[x, 18.75, z]} size={[4.5, 1.1, 2.1]} color={GOLD3} kind="toon" />
+      <InkCylinder pos={[x - 2.3, 15.4, z]} r={0.5} rTop={0.58} h={6.2} seg={12} color="#D9A82E" kind="toon" />
+      <InkCylinder pos={[x + 2.3, 16.7, z]} r={0.52} rTop={0.58} h={3.6} seg={12} color="#D9A82E" kind="toon" />
+      <InkBox pos={[x + 1.25, 15.2, z - 1.2]} size={[2.5, 0.8, 0.8]} color="#D9A82E" kind="toon" />
+      {/* the neck, the head, the long squared beard down the chest, the ears of hair at the sides, the tall cap */}
+      <InkCylinder pos={[x, 19.6, z]} r={0.7} h={0.8} color="#D9A82E" kind="toon" />
+      <InkCylinder pos={[x, 21.2, z]} r={1.3} rTop={1.22} h={2.6} seg={18} color={GOLD3} kind="toon" />
+      <InkBox pos={[x, 19.3, z - 1.02]} size={[1.7, 2.7, 0.7]} color="#C9982A" kind="toon" />
+      <InkBox pos={[x, 20.6, z + 0.25]} size={[3.0, 2.2, 1.5]} color="#C9982A" kind="toon" />
+      <InkBox pos={[x, 21.6, z - 1.3]} size={[0.34, 0.9, 0.3]} color="#D9A82E" kind="toon" />
+      <InkCylinder pos={[x, 23.9, z]} r={1.36} rTop={1.02} h={2.8} seg={18} color="#F2CE5A" kind="toon" />
+      <InkCylinder pos={[x, 22.75, z]} r={1.46} rTop={1.46} h={0.5} seg={18} color="#D9A82E" kind="toon" />
+      <InkCylinder pos={[x, 25.85, z]} r={0.42} rTop={0.06} h={1.2} seg={12} color="#F2CE5A" kind="toon" />
     </group>
   );
 };
@@ -60,6 +67,9 @@ export const KingDais: React.FC = () => {
       {/* the throne: seat, high back, two arm rests, a footstool */}
       <InkBox pos={[0, y + 0.3, z + 1.35]} size={[1.25, 0.6, 1.0]} color="#D9A82E" kind="toon" />
       <InkBox pos={[0, y + 1.25, z + 1.9]} size={[1.35, 2.5, 0.2]} color="#C9982A" kind="toon" />
+      {/* (pass 2) the back is upholstered: a wine-red panel inside the gold frame with a row of gold studs under the top
+          rail (a close shot of the seated king was one flat olive card) */}
+      <InkBox pos={[0, y + 1.52, z + 1.775]} size={[1.07, 1.72, 0.03]} color="#7A2A3C" kind="matte" />
       {[-0.72, 0.72].map((x) => <InkBox key={x} pos={[x, y + 0.62, z + 1.35]} size={[0.16, 0.34, 1.0]} color="#C9982A" kind="toon" />)}
       <InkBox pos={[0, y + 0.1, z + 0.55]} size={[0.8, 0.2, 0.45]} color="#7A2E3A" kind="matte" />
       {/* the awning */}

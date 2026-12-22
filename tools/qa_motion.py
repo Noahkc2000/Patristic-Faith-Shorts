@@ -33,6 +33,7 @@ ap.add_argument('--shake', default='')
 ap.add_argument('--freeze', default='')
 ap.add_argument('--json', default=None, help='write the measured curves as JSON')
 ap.add_argument('--width', type=int, default=270, help='analysis width in px (height follows 9:16)')
+ap.add_argument('--probe', default=None, help='the rig probe of this composition (out/qa/<Comp>_probe.json, from tools/probe_scene.mjs): its RECORDED camera path and kit texts are read, so a flickering fire, a big close figure or a landing word is not called a camera jump')
 a = ap.parse_args()
 
 # ---------- read frames (grey, small) ----------
@@ -145,9 +146,75 @@ for i in range(K, N):
     if not any(cut[j] for j in range(i - K + 1, i + 1)):
         total[i] = (np.abs(F[i].astype(np.float32) - F[i - K]) * (mask > 0)).mean()
 
-fails, warns = [], []
+fails, warns, notes = [], [], []
 def t(i): return i / FPS
 def near_cut(i, k=2): return any(abs(i - c) <= k for c in cuts)
+
+# ---------- the RECORDED camera and the kit texts (2026-12-21) ----------
+# The camera numbers above are ESTIMATED from the pixels. On a 3D set with 2D people, a fire that fills the frame, a big close
+# figure or a key word that slams in all move many pixels at once and read as "the camera jumped". When the probe of the same
+# composition is given, the camera path the scene really used is known: a pixel mark where the RECORDED camera moves evenly is
+# not a camera fault. It is printed as a note (still to be looked at), not counted as a FAIL. A real jump in the recorded path
+# stays a FAIL. Text: a kit text (not a caption) that appears, leaves or changes on the marked frame is a word landing.
+REC = None
+if a.probe:
+    try:
+        PB = json.load(open(a.probe, encoding='utf-8'))
+        EV = int(PB.get('every', 3))
+        CAMS = {int(k): v[0]['cam'] for k, v in PB.get('cams', {}).items() if v and v[0].get('cam')}
+        TXT = {int(k): frozenset((it.get('role'), it.get('text')) for it in v.get('items', []) if it.get('role') != 'caption' and it.get('op', 1) > 0.3)
+               for k, v in PB.get('texts', {}).items()}
+        REC = True
+    except Exception as e:
+        print(f'(--probe could not be read: {e})')
+
+def _cam_px(f0, f1):
+    """how far the picture moves (px at the source size) between two recorded camera samples"""
+    c0, c1 = CAMS.get(f0), CAMS.get(f1)
+    if not c0 or not c1: return None
+    p0, p1 = np.array(c0['pos'], float), np.array(c1['pos'], float); g0, g1 = np.array(c0['target'], float), np.array(c1['target'], float)
+    d0, d1 = g0 - p0, g1 - p1; n0, n1 = np.linalg.norm(d0), np.linalg.norm(d1)
+    if n0 < 1e-6 or n1 < 1e-6: return None
+    foc = (SRC_H / 2) / np.tan(np.radians(c0.get('fov', 40)) / 2)
+    ang = np.arccos(np.clip(np.dot(d0 / n0, d1 / n1), -1, 1))
+    return float(ang * foc + np.linalg.norm(p1 - p0) / max(n0, 0.5) * foc + abs(c1.get('fov', 40) - c0.get('fov', 40)) / max(c0.get('fov', 40), 1) * SRC_H / 2)
+
+def rec_even(i, span=5):
+    """True: the recorded camera moves evenly round frame i (no jump, no shake). False: it really jumps. None: no record."""
+    if not REC: return None
+    # A JUMP is one step of the recorded path that stands far above BOTH the step before it and the step after it. An eased
+    # move never does that: each step lies between its neighbours (242, 113, 19 px as a jib comes to rest is a move ending,
+    # not a jump; the first version compared a step with the median of the whole window and called that ending a jump).
+    f = (i // EV) * EV
+    st = {g: _cam_px(g, g + EV) for g in range(f - 3 * EV, f + 3 * EV, EV)}
+    if st.get(f - EV) is None or st.get(f) is None: return None
+    for g in (f - EV, f):
+        a_, b_ = st.get(g - EV), st.get(g + EV)
+        if a_ is None or b_ is None: return None
+        if st[g] > 3.0 * (max(a_, b_) + 1.0): return False
+    return True
+
+def rec_calm(i0, i1):
+    """True: across these frames the recorded camera does not ZIG-ZAG. An eased push or pull changes its speed in one
+    direction (faster, faster, faster; or slower, slower); one fast move or a cut is one rise and one fall. A shake is
+    speed going up and down again and again: two or more reversals of more than 2.5 px inside the window."""
+    if not REC: return None
+    st = [s for g in range((i0 // EV) * EV, i1, EV) for s in [_cam_px(g, g + EV)] if s is not None]
+    if len(st) < 3: return None
+    d = [x for x in np.diff(st) if abs(x) > 2.5 * SRC_W / 1080]
+    flips = sum(1 for a_, b_ in zip(d, d[1:]) if a_ * b_ < 0)
+    return flips <= 1
+
+def text_event(i):
+    """the kit text (not a caption) that appears, leaves or changes within a sample of frame i, or None"""
+    if not REC: return None
+    f = (i // EV) * EV
+    for g in (f - EV, f, f + EV):
+        s0, s1 = TXT.get(g), TXT.get(g + EV)
+        if s0 is None and s1 is None: continue
+        d = (s0 or frozenset()) ^ (s1 or frozenset())
+        if d: return sorted(x[1] for x in d if x[1])[0] if any(x[1] for x in d) else 'a text'
+    return None
 
 # M1 camera pops: acceleration spike, isolated, not at a cut
 # (2026-12-21) A camera jump moves the whole picture, so it must also show in the PIXELS. In a blurred close-up the only sharp
@@ -162,7 +229,10 @@ for i in range(3, N - 3):
     base = np.median(np.r_[speed[i - 6:i - 1], speed[i + 2:i + 7]]) if i > 7 else 0
     if speed[i] > 6 and speed[i] > 4 * max(base, 1.0) and speed[i - 1] < speed[i] * 0.3 and speed[i + 1] < speed[i] * 0.3:
         seen = pix_d[i] > 1.5 * max(float(np.median(np.r_[pix_d[i - 6:i - 1], pix_d[i + 2:i + 7]])), 0.2) if i > 7 else True
-        if seen: pops.append(round(t(i), 2))
+        if seen and rec_even(i) is True:
+            te = text_event(i)
+            notes.append(f'M1 at {t(i):.2f} s: the pixels jump but the RECORDED camera moves evenly there' + (f' (the text "{te}" lands or leaves on that frame)' if te else ' (flames, a big close figure or a light change): look at the frame'))
+        elif seen: pops.append(round(t(i), 2))
 if pops: fails.append(f'M1 camera pop (one-frame jump) at s: {pops[:12]}')
 print(f'M1 camera pops: {"none" if not pops else pops[:20]}')
 
@@ -189,7 +259,9 @@ for s0 in range(0, N - 15, 15):
     seg = range(s0, s0 + 15)
     if any(cut[k] for k in seg) or any(in_shake(t(k)) for k in seg): continue
     hx = np.abs(np.diff(vx[s0:s0 + 15], 2)).mean(); hy = np.abs(np.diff(vy[s0:s0 + 15], 2)).mean()
-    if max(hx, hy) > 3.5 * SRC_W / 1080: jit.append(round(t(s0), 1))
+    if max(hx, hy) > 3.5 * SRC_W / 1080:
+        if rec_calm(s0, s0 + 15) is True: notes.append(f'M3 at {t(s0):.1f} s: the pixels shake but the RECORDED camera does not (an eased move, one fast move or a cut the pixels did not show; or fire, embers, a big moving figure): look at it')
+        else: jit.append(round(t(s0), 1))
 print(f'M3 camera jitter (fast shake outside impacts): {"none" if not jit else jit[:20]}')
 if len(jit) >= 6: fails.append(f'M3 jittery camera in {len(jit)} half-second windows, from s {jit[:6]} — handheld must be slow (< 1 Hz) and small')
 elif jit: warns.append(f'M3 camera jitter at s {jit}')
@@ -200,7 +272,9 @@ for i in range(3, N - 3):
     if near_cut(i, 2) or in_shake(t(i)) or cap_swap[i]: continue
     base = np.median(np.r_[subj[max(1, i - 8):i - 1], subj[i + 2:i + 9]])
     if subj[i] > 0.9 and subj[i] > 5 * max(base, 0.12) and subj[i - 1] < 0.45 * subj[i] and subj[i + 1] < 0.45 * subj[i]:
-        spops.append(round(t(i), 2))
+        te = text_event(i)
+        if te: notes.append(f'M4 at {t(i):.2f} s: the text "{te}" lands, leaves or changes on that frame (a word on screen, not a body snap)')
+        else: spops.append(round(t(i), 2))
 print(f'M4 subject pops (one-frame snaps in the action area): {"none" if not spops else spops[:20]}')
 if spops: (fails if len(spops) > 2 else warns).append(f'M4 one-frame snap(s) in the action area at s {spops[:10]} — check those frames (pose snap, prop pop, teleport)')
 
@@ -250,6 +324,7 @@ if a.plot:
     except ImportError:
         print('(matplotlib not installed — no plot)')
 
+for n_ in notes: print('note', n_)
 for w in warns: print('WARN', w)
 for f in fails: print('FAIL', f)
 print('RESULT:', 'FAIL' if fails else ('PASS with warnings' if warns else 'PASS'))

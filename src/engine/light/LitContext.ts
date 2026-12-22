@@ -3,5 +3,5 @@
    exactly as it always has. A prop written on the rig itself always wins over the plan. */
 import React from 'react';
 
-export type LitRig = {light: {color: string; angle: number; strength: number}; formLight: false | 'soft' | 'cel'; formDepth: number; rim: boolean; rimWidth: number; bounce?: string; lightWrap?: string; shadowOpacity: number};
+export type LitRig = {light: {color: string; angle: number; strength: number}; formLight: false | 'soft' | 'cel'; formDepth: number; rim: boolean; rimWidth: number; bounce?: string; lightWrap?: string; shadowOpacity: number; /** opt-in (2026-12-21): soften the stepped edge of the shadow side (see CharacterRig `formEdge`) */ formEdge?: number};
 export const LitContext = React.createContext<LitRig | null>(null);

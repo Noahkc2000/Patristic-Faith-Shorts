@@ -35,7 +35,7 @@ T = dict(furnace1=word('furnace'), they1=word('they'), alive=word('alive'), noth
          would=word('would'), told=word('told'), but2=word('but', 17), we1=word('we', 19), furious=word('furious'), made=word('made'),
          hotter=word('hotter'), but3=word('but', 24), jumped=word('jumped'), didnt=word("didn't"), isee=word('i', 29), and4=word('and', 32),
          god2=word('god', 33), king=word('the', 34.5), came=word('came'), hair=word('hair'), clothes=word('clothes'), no=word('no', 41),
-         on=word('on', 43), burned3=word('burned', 44), the9=word('the', 46.5), ropes=word('ropes'))
+         on=word('on', 43), burned2=word('burned', 40.5), burned3=word('burned', 44), the9=word('the', 46.5), ropes=word('ropes'))
 # the cuts, as in src/furnace/furnaceTimes.ts (CUT.s1 ... CUT.end)
 CUT = [0, 2.23, 3.52, 5.34, 7.68, 10.28, 12.50, 15.30, 18.05, 19.59, 21.22, 22.14, 24.92, 27.54, 29.70, 32.13, 34.60, 37.64, 38.81, 40.23, 41.87, 43.50, END]
 
@@ -127,7 +127,7 @@ def main():
     place(spots, load('wood.knock', 1), T['jumped'] + 0.1, SPOT - 6, dur=0.25)    # the throne behind him
     for k in range(3):
         place(spots, load('step.stone', 1 + k % 3), T['came'] + 0.05 + 0.4 * k, SPOT - 5, dur=0.3)         # out onto the brick
-    place(spots, load('cloth.move', 1), T['clothes'] + 0.1, SPOT - 6, dur=0.5)    # the robe turned over in a hand
+    place(spots, load('cloth.move', 1), T['burned2'] - 0.16, SPOT - 6, dur=0.5)   # the hem turned up in two hands, ON "burned" (pass 2: it was half a second before the hands moved)
     place(spots, load('rope.creak', 1), T['burned3'] + 0.05, SPOT - 3, dur=0.8)   # the rope parting
     place(spots, load('cloth.move', 2), T['ropes'] - 0.12, SPOT - 4, dur=0.5)     # the freed hands rise
     # ---- duck the beds 4 dB under every word; the Silence Rule before "jumped up" and before "the ropes" ----
