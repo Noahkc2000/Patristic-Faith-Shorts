@@ -67,8 +67,15 @@ Not approved, so OFF (rule of RULES_CURRENT): adult proportions and adult face, 
 - **Size:** 60 cubits high, 6 wide (about 27 m by 2.7 m, 90 ft by 9 ft) — certain (3:1). A 10 to 1 shape is very narrow:
   likely an obelisk-like figure on a tall base, or a statue on a pillar — likely, not certain.
 - **Material:** "of gold" — probably wood overlaid with gold (as Isa 40:19, 44:9-17 describe idols) — likely.
-- **What it shows:** not said (a god, or the king) — our choice: a featureless standing figure on a tall plinth, far off,
-  never a recognisable deity; `STATUE.pos` [-15, 0, 64].
+- **What it shows:** not said (a god, or the king). Daniel 3:12, 14 and 18 set it beside "your gods" — certain.
+  OUR CHOICE (changed 2026-12-22, owner: "it almost looks like a regular man with beard"): an IDOL in the Babylonian
+  manner, so nobody takes it for a portrait of a man. Marks of a god in Babylonian art, each drawn: the HORNED crown
+  (pairs of bull's horns up a tall feathered cap: no man wears horns) — strong; wide inlaid eyes of shell and blue
+  stone — strong for cult statues in general; a robe covered in star discs and a dragon at the feet, as the statue of
+  Marduk is drawn on the seal of King Marduk-zakir-shumi (9th century BC) — strong for Marduk, inference for this image;
+  the rod and ring held at the chest — strong (the sign a god holds on Babylonian reliefs); a staff with a spade-shaped
+  head, Marduk's emblem — inference. The dragon is left out (the base is behind the three men's heads in the shot).
+  Never said in the voice or on screen to BE Marduk. `STATUE.pos` [-15, 0, 64].
 - **Traps:** no Greek or Roman statue; not a fat colossus (it is ten times taller than wide).
 
 ### The rope

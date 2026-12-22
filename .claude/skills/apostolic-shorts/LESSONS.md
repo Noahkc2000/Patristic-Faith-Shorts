@@ -1550,3 +1550,18 @@ someone unless the character wasn't shown yet." Every shot was looked at by eye 
 20. **A person passing in front of a face is a pass.** The rig audit now follows the head of the person in front: if it
     travels 1.2 shoulder widths a second or more (a man falling past), the row is a warning. A person who STANDS in
     front of a face still fails.
+
+## The furnace: the idol (2026-12-22)
+
+Owner: "can the idol or the other peoples god look different? it almost looks like a regular man with beard. what would
+their idol or statue looked like?"
+
+1. **A calm bearded figure in a pointed cap with clasped hands is a man.** An idol needs the marks its own people gave
+   their gods. For Babylon: the horned crown (three pairs of bull's horns up a tall feathered cap), wide inlaid eyes that
+   stare, a robe of star discs, the rod and ring at the chest, a staff with Marduk's spade-shaped head.
+2. **Say what is known.** Daniel 3:1 gives the size and the gold. It never says what the image showed (verses 12, 14 and
+   18 set it beside "your gods"). The look is our choice from Babylonian art; the card says so; the voice and the text
+   never name the god.
+3. **A horn rises all the way to its point.** The first try arched down again at the middle and read as scallops of hair,
+   and its two sides had different colours. Both horns of a pair share one colour and one clear outline.
+4. **Ask of every statue, at phone size: man or idol?** Look at the 405-pixel copy, not the full-size crop.

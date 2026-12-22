@@ -164,15 +164,39 @@ const Bower: React.FC<{x: number; y: number; m: number; k: number; robe: string;
 };
 /* (pass 2) THE GOLD IMAGE, DRAWN: built from 3D cylinders and boxes it read as a tower with rocket boosters, twice. A far
    thing a shot LANDS on is painted and held in the world: one drawing, in metres, stood on the statue's own spot and
-   scaled by the camera. A stiff, column-like figure in the Mesopotamian manner (hands clasped at the waist, a long
-   squared beard, a tall pointed cap, a robe in fringed tiers), 23 m of gold on a 4 m stepped stone base: 27 m in all,
-   and only about 4 m wide, as Daniel 3:1 gives it (60 cubits by 6). The sun is high and to the left. */
-const GOLD_L = '#F6D56A', GOLD_M = '#E2B03A', GOLD_D = '#B07E1E', GOLD_DD = '#7A5410';
+   scaled by the camera. 23 m of gold on a 4 m stepped stone base: 27 m in all, and narrow, as Daniel 3:1 gives it
+   (60 cubits by 6). The sun is high and to the left.
+   (pass 3, owner: "it almost looks like a regular man with beard") It is now an IDOL in the Babylonian manner, so nobody
+   takes it for a portrait of a man. What it showed is NOT said in the text (Daniel 3:12, 14 and 18 set it beside "your
+   gods"), so this is our choice, drawn from how Babylon drew its gods:
+   - the HORNED crown: pairs of bull's horns stacked up the front of a tall feathered cap. In Mesopotamian art horns on
+     the cap are the mark of a god; no man wears them;
+   - wide INLAID eyes that stare (shell and blue lapis in the gold), under one joined brow;
+   - a robe covered in star discs (as the statue of Marduk is drawn on the seal of Marduk-zakir-shumi, 9th century BC);
+   - the ROD AND RING held at the chest (the sign a god holds on Babylonian reliefs);
+   - a tall staff with the spade-shaped head that was Marduk's own emblem. */
+const GOLD_L = '#F6D56A', GOLD_M = '#E2B03A', GOLD_D = '#B07E1E', GOLD_DD = '#7A5410', LAPIS = '#27489E';
 const GoldImage: React.FC<{t: number}> = ({t}) => {
   const glint = 0.5 + 0.5 * Math.sin(t * 1.7);
   const O = {stroke: '#181512', strokeWidth: 0.16, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const};
-  // the figure's outline, feet at y = -4 (on the base), the cap's tip at y = -27
+  // the figure's outline, feet at y = -4 (on the base), the crown's feathers end at y = -27
   const robe = 'M -1.75 -4 L -1.62 -9.6 C -1.58 -12.4 -1.7 -14.2 -1.95 -15.6 L -2.25 -18.3 C -2.2 -19.4 -1.5 -19.9 -0.9 -20 L 0.9 -20 C 1.5 -19.9 2.2 -19.4 2.25 -18.3 L 1.95 -15.6 C 1.7 -14.2 1.58 -12.4 1.62 -9.6 L 1.75 -4 Z';
+  const crown = 'M -1.3 -22.6 L -1.44 -26.05 Q 0 -26.45 1.44 -26.05 L 1.3 -22.6 Z';
+  // one star disc of the robe: a ring, eight rays, a blue heart
+  const disc = (x: number, y: number, k: number) => (
+    <g key={k} transform={`translate(${x} ${y})`}>
+      <circle r={0.46} fill={GOLD_L} stroke={GOLD_DD} strokeWidth={0.11} />
+      {Array.from({length: 8}, (_, j) => { const a = (j * Math.PI) / 4; return <path key={j} d={`M ${(0.16 * Math.cos(a)).toFixed(3)} ${(0.16 * Math.sin(a)).toFixed(3)} L ${(0.4 * Math.cos(a)).toFixed(3)} ${(0.4 * Math.sin(a)).toFixed(3)}`} stroke={GOLD_DD} strokeWidth={0.07} />; })}
+      <circle r={0.15} fill={LAPIS} stroke="#181512" strokeWidth={0.05} />
+    </g>
+  );
+  // one pair of horns on the crown: each starts thick at the side of the cap and rises ALL the way to a point near the
+  // middle (a horn, not an arch: the first try came down again at the middle and read as scallops of hair)
+  const horns = (y: number, k: number) => (
+    <g key={k}>
+      {[-1, 1].map((d) => <path key={d} d={`M ${-1.46 * d} ${y} C ${-1.5 * d} ${y - 0.5} ${-0.98 * d} ${y - 0.86} ${-0.16 * d} ${y - 1.0} C ${-0.62 * d} ${y - 0.7} ${-0.8 * d} ${y - 0.38} ${-0.78 * d} ${y} Z`} fill="#FFF3C8" stroke="#181512" strokeWidth={0.12} strokeLinejoin="round" />)}
+    </g>
+  );
   return (
     <g>
       {/* the stepped stone base */}
@@ -181,40 +205,62 @@ const GoldImage: React.FC<{t: number}> = ({t}) => {
       <path d="M 1.6 -2.3 H 4.5 V 0 H 2.4 Z M 1.3 -4 H 3.2 V -2.3 H 1.7 Z" fill="#000" opacity={0.2} />
       {[-0.8, -1.55].map((y, i) => <path key={i} d={`M -4.5 ${y} H 4.5`} stroke="#8A7650" strokeWidth={0.06} opacity={0.6} />)}
       <path d="M -3.2 -3.15 H 3.2" stroke="#8A7650" strokeWidth={0.06} opacity={0.6} />
-      {/* the robe: a long column that widens a little to the hem, in tiers of fringe */}
+      {/* the staff: it stands on the base beside the figure and ends in the spade-shaped head, above the shoulder */}
+      <path d="M 2.62 -4 L 2.62 -21.5 L 2.88 -21.5 L 2.88 -4 Z" fill={GOLD_D} {...O} strokeWidth={0.11} />
+      <path d="M 2.75 -23.7 L 3.42 -21.75 L 2.08 -21.75 Z" fill={GOLD_L} {...O} strokeWidth={0.13} />
+      <path d="M 2.75 -23.7 L 3.42 -21.75 L 2.75 -21.75 Z" fill={GOLD_D} opacity={0.6} />
+      <path d="M 2.36 -21.72 H 3.14 V -21.3 H 2.36 Z" fill={GOLD_M} {...O} strokeWidth={0.1} />
+      {/* the robe: a long column that widens a little to the hem, covered in star discs */}
       <path d={robe} fill={GOLD_M} {...O} />
       <clipPath id="giR"><path d={robe} /></clipPath>
       <g clipPath="url(#giR)">
         <path d="M 0.5 -20 L 0.7 -4 L 2.4 -4 L 2.4 -20 Z" fill={GOLD_D} opacity={0.75} />
         <path d="M -2.4 -20 L -1.2 -20 L -1.05 -4 L -2.4 -4 Z" fill={GOLD_L} opacity={0.6} />
-        {[-5.3, -7.2, -9.1, -11, -12.9].map((y, i) => <g key={i}>
-          <path d={`M -2.4 ${y} Q 0 ${y + 0.34} 2.4 ${y}`} fill="none" stroke={GOLD_DD} strokeWidth={0.13} />
-          {Array.from({length: 15}, (_, j) => <path key={j} d={`M ${-1.75 + j * 0.25} ${y + 0.12} v 0.42`} stroke={GOLD_DD} strokeWidth={0.07} opacity={0.75} />)}
-        </g>)}
+        {[-6.15, -8.45, -10.75, -13.0].flatMap((y, r) => (r % 2 === 0 ? [-1.02, 0, 1.02] : [-0.52, 0.52]).map((x, c) => disc(x, y, r * 3 + c)))}
+        {/* the fringed hem */}
+        <path d="M -2.4 -5.0 Q 0 -4.68 2.4 -5.0" fill="none" stroke={GOLD_DD} strokeWidth={0.13} />
+        {Array.from({length: 15}, (_, j) => <path key={j} d={`M ${-1.75 + j * 0.25} -4.86 v 0.42`} stroke={GOLD_DD} strokeWidth={0.07} opacity={0.75} />)}
         <path d="M -2.4 -4.42 Q 0 -4.1 2.4 -4.42 L 2.4 -4 L -2.4 -4 Z" fill={GOLD_D} />
         {/* the belt */}
         <path d="M -2.4 -14.5 Q 0 -14.1 2.4 -14.5 L 2.4 -13.75 Q 0 -13.35 -2.4 -13.75 Z" fill={GOLD_D} stroke="#181512" strokeWidth={0.1} />
       </g>
-      {/* the arms: close against the body, the forearms across the waist, the hands clasped */}
+      {/* its left arm (our right): straight down, the fist closed on the staff */}
+      <path d="M 2.25 -18.3 C 2.85 -17.6 3.05 -16.2 3.0 -14.75 C 2.8 -14.45 2.45 -14.45 2.3 -14.75 L 1.62 -18.2 Z" fill={GOLD_D} {...O} />
+      <path d="M 2.28 -15.1 C 2.5 -15.3 3.0 -15.3 3.2 -15.1 L 3.2 -14.2 C 3.0 -13.98 2.5 -13.98 2.28 -14.2 Z" fill={GOLD_M} {...O} />
+      {[-14.88, -14.6, -14.32].map((y, i) => <path key={i} d={`M 2.36 ${y} H 3.12`} stroke={GOLD_DD} strokeWidth={0.06} />)}
+      {/* its right arm (our left): bent across the body, the fist at the chest holding the rod and ring */}
       <path d="M -2.25 -18.3 C -2.75 -17.4 -2.7 -15.9 -2.3 -15.1 C -1.7 -14.75 -0.9 -14.9 -0.35 -15.25 L -0.3 -16.1 C -0.9 -15.9 -1.35 -15.95 -1.6 -16.3 L -1.55 -18.2 Z" fill={GOLD_L} {...O} />
-      <path d="M 2.25 -18.3 C 2.75 -17.4 2.7 -15.9 2.3 -15.1 C 1.7 -14.75 0.9 -14.9 0.35 -15.25 L 0.3 -16.1 C 0.9 -15.9 1.35 -15.95 1.6 -16.3 L 1.55 -18.2 Z" fill={GOLD_D} {...O} />
-      <path d="M -0.62 -16.25 C -0.2 -16.55 0.2 -16.55 0.62 -16.25 L 0.62 -15.15 C 0.2 -14.9 -0.2 -14.9 -0.62 -15.15 Z" fill={GOLD_M} {...O} />
-      <path d="M -0.62 -15.7 H 0.62" stroke={GOLD_DD} strokeWidth={0.07} />
-      {/* the hair falling to the shoulders at both sides, the head, the long squared beard, the tall pointed cap */}
+      <path d="M -1.02 -18.15 L -1.02 -15.9" stroke="#181512" strokeWidth={0.4} strokeLinecap="round" />
+      <path d="M -1.02 -18.15 L -1.02 -15.9" stroke={GOLD_L} strokeWidth={0.2} strokeLinecap="round" />
+      <circle cx={-0.28} cy={-17.2} r={0.52} fill="none" stroke="#181512" strokeWidth={0.42} />
+      <circle cx={-0.28} cy={-17.2} r={0.52} fill="none" stroke={GOLD_L} strokeWidth={0.2} />
+      <path d="M -1.3 -16.4 C -0.9 -16.7 0.05 -16.7 0.4 -16.4 L 0.4 -15.4 C 0.05 -15.15 -0.9 -15.15 -1.3 -15.4 Z" fill={GOLD_M} {...O} />
+      {[-1.0, -0.66, -0.32, 0.02].map((x, i) => <path key={i} d={`M ${x} -16.5 V -15.3`} stroke={GOLD_DD} strokeWidth={0.06} />)}
+      {/* the hair falling to the shoulders at both sides, the head, the long squared beard in rows of curls */}
       <path d="M -1.5 -22.3 C -1.75 -21.4 -1.8 -20.5 -1.55 -19.75 L -0.7 -19.75 L -0.7 -22.3 Z M 1.5 -22.3 C 1.75 -21.4 1.8 -20.5 1.55 -19.75 L 0.7 -19.75 L 0.7 -22.3 Z" fill={GOLD_D} {...O} />
       <path d="M -1.2 -22.7 L -1.2 -20.9 C -1.2 -20.2 1.2 -20.2 1.2 -20.9 L 1.2 -22.7 Z" fill={GOLD_L} {...O} />
       <path d="M 0.45 -22.7 L 1.2 -22.7 L 1.2 -20.9 C 1.2 -20.5 0.8 -20.3 0.45 -20.3 Z" fill={GOLD_D} opacity={0.6} />
-      <path d="M -0.95 -21.3 L -0.85 -18.3 C -0.4 -18 0.4 -18 0.85 -18.3 L 0.95 -21.3 C 0.5 -20.9 -0.5 -20.9 -0.95 -21.3 Z" fill={GOLD_D} {...O} />
-      {[-20.6, -20, -19.4, -18.8].map((y, i) => <path key={i} d={`M -0.86 ${y} Q 0 ${y + 0.22} 0.86 ${y}`} fill="none" stroke={GOLD_DD} strokeWidth={0.08} />)}
-      <path d="M -0.62 -21.95 h 0.4 M 0.22 -21.95 h 0.4" stroke="#181512" strokeWidth={0.13} strokeLinecap="round" />
-      <path d="M 0 -21.95 L -0.12 -21.45 L 0.1 -21.42" fill="none" stroke={GOLD_DD} strokeWidth={0.09} strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M -1.32 -22.6 L -1.02 -25.6 C -0.5 -26 0.5 -26 1.02 -25.6 L 1.32 -22.6 Z" fill={GOLD_L} {...O} />
-      <path d="M 0.5 -25.95 C 0.75 -25.9 0.95 -25.75 1.02 -25.6 L 1.32 -22.6 L 0.62 -22.6 Z" fill={GOLD_D} opacity={0.65} />
-      <path d="M -1.36 -23.25 L -1.36 -22.5 L 1.36 -22.5 L 1.36 -23.25 Z" fill={GOLD_M} {...O} />
-      <path d="M -0.3 -25.85 L 0 -27 L 0.3 -25.85 Z" fill={GOLD_L} {...O} />
+      <path d="M -0.98 -21.2 L -0.88 -18.3 C -0.4 -18 0.4 -18 0.88 -18.3 L 0.98 -21.2 C 0.5 -20.92 -0.5 -20.92 -0.98 -21.2 Z" fill={GOLD_D} {...O} />
+      {[-20.55, -19.95, -19.35, -18.75].map((y, i) => <g key={i}>{[-0.6, -0.2, 0.2, 0.6].map((x, j) => <path key={j} d={`M ${x - 0.2} ${y} q 0.2 0.3 0.4 0`} fill="none" stroke={GOLD_DD} strokeWidth={0.08} />)}</g>)}
+      {/* the eyes: wide, inlaid, staring straight ahead; one joined brow; a short straight nose */}
+      {[-0.56, 0.56].map((x, i) => <g key={i}>
+        <ellipse cx={x} cy={-21.86} rx={0.4} ry={0.29} fill="#FFFDF2" stroke="#181512" strokeWidth={0.11} />
+        <circle cx={x} cy={-21.86} r={0.2} fill={LAPIS} />
+        <circle cx={x} cy={-21.86} r={0.09} fill="#0E0C0A" />
+      </g>)}
+      <path d="M -1.02 -22.28 Q -0.56 -22.6 0 -22.34 Q 0.56 -22.6 1.02 -22.28" fill="none" stroke="#181512" strokeWidth={0.15} strokeLinecap="round" />
+      <path d="M 0 -22.2 L 0 -21.42 M -0.13 -21.4 H 0.13" fill="none" stroke={GOLD_DD} strokeWidth={0.1} strokeLinecap="round" />
+      {/* the crown: a tall cap that widens upward, feathers standing along its top, three pairs of horns up its front, a band of blue stone */}
+      {[-3, -2, -1, 0, 1, 2, 3].map((i) => { const x = i * 0.4, top = -26.95 + 0.07 * Math.abs(i); return <path key={i} d={`M ${x - 0.2} -26.0 L ${x - 0.2} ${top + 0.3} Q ${x} ${top - 0.12} ${x + 0.2} ${top + 0.3} L ${x + 0.2} -26.0 Z`} fill={i > 0 ? GOLD_M : GOLD_L} {...O} strokeWidth={0.09} />; })}
+      <path d={crown} fill={GOLD_M} {...O} />
+      <path d="M 0.55 -26.3 Q 1.1 -26.2 1.44 -26.05 L 1.3 -22.6 L 0.62 -22.6 Z" fill={GOLD_D} opacity={0.65} />
+      <path d="M -1.42 -25.75 Q 0 -26.12 1.42 -25.75" fill="none" stroke={GOLD_DD} strokeWidth={0.09} />
+      {[-25.0, -23.95, -22.9].map((y, i) => horns(y, i))}
+      <path d="M -1.38 -23.2 L -1.38 -22.5 L 1.38 -22.5 L 1.38 -23.2 Z" fill={LAPIS} {...O} />
+      {[-0.92, -0.46, 0, 0.46, 0.92].map((x, i) => <circle key={i} cx={x} cy={-22.85} r={0.13} fill={GOLD_L} />)}
       {/* the sun on the gold */}
-      <path d="M -1.15 -19.3 L -1.25 -5.2" stroke="#FFF6D0" strokeWidth={0.2} strokeLinecap="round" opacity={0.35 + 0.3 * glint} />
-      <path d="M -0.9 -25.2 L -1.05 -23.5" stroke="#FFF6D0" strokeWidth={0.18} strokeLinecap="round" opacity={0.5 + 0.3 * glint} />
+      <path d="M -1.3 -12.2 L -1.34 -5.4" stroke="#FFF6D0" strokeWidth={0.2} strokeLinecap="round" opacity={0.35 + 0.3 * glint} />
+      <path d="M -1.12 -25.5 L -1.06 -24.0" stroke="#FFF6D0" strokeWidth={0.16} strokeLinecap="round" opacity={0.5 + 0.3 * glint} />
     </g>
   );
 };

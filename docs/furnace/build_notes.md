@@ -149,3 +149,11 @@ the recorded camera and the texts; a jump is a step that stands above both its n
   one-frame marks at 7.5 and 41.77 s (flame flicker, nothing wrong in the frames).
 - Not checked: nobody has LISTENED to the new mix; the UI-zone reader is not installed on this PC (the cover zones
   were read by eye on the 1-fps sheets instead); cloth does not trail (that switch waits for the owner's yes).
+
+### Pass 3: the idol (2026-12-22)
+
+Owner: the statue "almost looks like a regular man with beard". `GoldImage` (FurnaceShotsA.tsx) redrawn as a Babylonian
+idol: horned feathered crown with a band of blue stone, inlaid staring eyes under one brow, a robe of star discs, the
+rod and ring at the chest, a spade-headed staff. Same size and place (27 m, Daniel 3:1). Only the statue shot changed
+(frames 375 to 458); it was rendered alone and spliced in. The far 3D statue (`GoldStatue` in FurnaceWorld.tsx) is not
+seen in any other shot and was left as it is. Card: docs/furnace/cards.md "The gold image".
