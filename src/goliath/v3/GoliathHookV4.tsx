@@ -27,7 +27,7 @@ import {Label, Stamp} from '../../joseph/JosephScenes';
 import {ARMY_FIX, RecutLook, GOL_TRUE, DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
 import * as S from './GoliathScenesV3';
 import {SHOTS_GOLIATH_V3} from './GoliathVideoV3';
-import {ShotProps, GOLIATH_TOTAL, tlR} from '../goliathTimes';
+import {ShotProps, GOLIATH_TOTAL, tlR, TR} from '../goliathTimes';
 
 export const QUESTION = ['HOW DID ONE STONE', 'BEAT GOLIATH?'];
 /** the first cut: after "twenty-five" (ends 2.24 s), before "pounds" (2.40 s) — never inside a word */
@@ -76,11 +76,17 @@ export const QuestionHeadline: React.FC<{lines?: string[]; keys?: string[]; top?
      · it is never finished: through the freeze the stone keeps creeping at his brow, turning. */
 const ALARM_LOOK: Look = {...GOLIATH, face: {...GOLIATH.face!, lids: 0, eyeScale: 0.98}};
 const EYE_STONE: P2 = [0.75, -0.05];
+/* THE DOUBLE CHECK (owner 2026-12-21: "is the beginning boring or good?"): the first second was alive, the next two were not:
+   the stone turned 9 degrees a second and his face held one look while a number counted. Now the stone turns three times as
+   fast, his eyes stay ON it as it creeps in (they cross a little toward his brow), and he keeps drawing his head back from
+   it for as long as it keeps coming. Nothing in the first 0.4 s is changed. */
+const drawBack = (t: number) => 0.55 * (1 - Math.exp(-Math.max(0, t - (FREEZE + 0.15)) / 1.2));
+const eyeOn = (t: number): P2 => [EYE_STONE[0] - 0.24 * (1 - gapLeft(t)) / 0.74, EYE_STONE[1] + 0.03 * Math.sin(Math.max(0, t - FREEZE) * 1.3)];
 const FACE: Acting = [[-1, 'contempt', 0.42], [FREEZE - 0.06, 'shock', 0.85], [REWIND + 0.05, 'contempt', 0.6]] as Acting;
 const alarmed = (cam: Cam3, t: number, o: {extra?: (x: number, y: number, s: number) => React.ReactNode; turn?: number; lean?: number} = {}): Char3 =>
   S.goliathChar(cam, t, GOL, {turn: o.turn ?? -0.35, noFace: true, extra: o.extra,
     wrap: (n, x, y, s) => <g transform={`rotate(${(o.lean ?? 0) * -2.6} ${x} ${y}) translate(${(o.lean ?? 0) * -9 * s} 0)`}>{n}</g>,
-    rigX: {look: ALARM_LOOK, aim: EYE_STONE, acting: FACE, blinks: false, breathe: false, hemAt: undefined, life: {blink: 0}} as RigX});
+    rigX: {look: ALARM_LOOK, aim: eyeOn(t), acting: FACE, blinks: false, breathe: false, hemAt: undefined, life: {blink: 0}} as RigX});
 
 /** where his head is on screen for a frameFig camera (crown at [crownX, crownY], figure height F px): measured on the stills —
  *  helmet spike −0.276 F, brim +0.036 F, eyes +0.156 F, chin +0.334 F from the crown; the face is 0.27 F wide; the spear
@@ -132,7 +138,7 @@ const Sheen: React.FC<{id: string; x: number; y: number; s: number; k: number; t
 const FreezeVeil: React.FC<{k: number}> = ({k}) => (k > 0.01 ? <AbsoluteFill style={{background: '#0A1420', opacity: 0.1 * k}} /> : null);
 /** the world's own clock (the army, the trees): real time until the stone stops, then a crawl */
 const slow = (t: number) => Math.min(t, FREEZE) + Math.max(0, t - FREEZE) * 0.12;
-const stoneRot = (t: number) => -8 + Math.max(0, t - FREEZE) * 9;
+const stoneRot = (t: number) => -8 + Math.max(0, t - FREEZE) * 30;
 
 /* ============================== H1 (0 → 2.32): the stone flies at his head and stops a hand from his brow ============================== */
 /** a slow push the whole time, and a short push of 5 % that lands with the stop (Goliath is not a holy figure) */
@@ -154,7 +160,7 @@ export const H1: React.FC<ShotProps> = ({t}) => {
   const cnt = clamp((t - 1.0) / 0.9);
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h1" particles={null} focus={{back: 2.2, chars: (_d, id) => (id === 'goliath' ? 0 : 3)}}
-      chars={[alarmed(cam, t, {lean: flinch, extra: (x, y, s) => <g><Sheen id="v4h1a" x={x} y={y} s={s} k={helm} top={-800} bot={-655} /><Sheen id="v4h1b" x={x} y={y} s={s} k={coat} top={-440} bot={-250} half={210} w={3} /></g>}),
+      chars={[alarmed(cam, t, {lean: flinch * (1 + drawBack(t)), extra: (x, y, s) => <g><Sheen id="v4h1a" x={x} y={y} s={s} k={helm} top={-800} bot={-655} /><Sheen id="v4h1b" x={x} y={y} s={s} k={coat} top={-440} bot={-250} half={210} w={3} /></g>}),
         ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H1_VIEWS)]} standards={false}>
       <FreezeVeil k={smooth((t - FREEZE) / 0.13)} />
       <Svg>
@@ -187,7 +193,7 @@ export const H2: React.FC<ShotProps> = ({t}) => {
   const coat = clamp((t - (CUT_Q + 0.12)) / 0.95);
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h2" particles={null} focus={{back: 2.6, chars: (_d, id) => (id === 'goliath' ? 0 : 2.5)}}
-      chars={[alarmed(cam, t, {lean: 1, extra: (x, y, s) => <Sheen id="v4h2s" x={x} y={y} s={s} k={coat} top={-455} bot={-170} half={215} />}), ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H2_VIEWS)]} standards={false}>
+      chars={[alarmed(cam, t, {lean: 1 + drawBack(t), extra: (x, y, s) => <Sheen id="v4h2s" x={x} y={y} s={s} k={coat} top={-455} bot={-170} half={215} />}), ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H2_VIEWS)]} standards={false}>
       <FreezeVeil k={1} />
       <Svg>
         <HeadStone h={head(X, C, F)} t={t} />
@@ -206,13 +212,13 @@ export const H3: React.FC<ShotProps> = ({t}) => {
   const cam = frameFig(GOL, H_GOL, lerp(-40, -34, k), 1.9, 100, lerp(2500, 2650, k), lerp(250, 232, k), lerp(0.025, 0.045, k));   // his chin ends at 58 %: above the caption band
   const sx = lerp(715, 685, k), sy = lerp(690, 672, k);   // clear hill and sky all round it
   return (
-    <Frame3D cam={cam} t={slow(t)} seed="v4h3" particles={null} focus={{back: 5, chars: () => 4}} chars={[alarmed(cam, t, {lean: 1})]} standards={false}>
+    <Frame3D cam={cam} t={slow(t)} seed="v4h3" particles={null} focus={{back: 5, chars: () => 4}} chars={[alarmed(cam, t, {lean: 1 + drawBack(t)})]} standards={false}>
       <FreezeVeil k={1} />
       <Svg>
         <defs><radialGradient id="v4h3g"><stop offset="0" stopColor="#FFF3C8" stopOpacity={0.5} /><stop offset="1" stopColor="#FFF3C8" stopOpacity={0} /></radialGradient></defs>
         {/* the stone is the subject: whole, big, at 36 % of the height, level with his eyes; a soft light behind it (kept off his face) parts it from the hill */}
         <circle cx={sx} cy={sy} r={235} fill="url(#v4h3g)" />
-        <Stone x={sx} y={sy} s={lerp(8.2, 9.2, k)} rot={stoneRot(t) + (t - CUT_H3) * 22} />
+        <Stone x={sx} y={sy} s={lerp(8.2, 9.2, k)} rot={stoneRot(t) + (t - CUT_H3) * 8} />
       </Svg>
     </Frame3D>
   );
@@ -275,6 +281,7 @@ const CAPTIONS = {
   keep: ['bronze armor.', 'One stone', 'iron spear tip,', 'forty days,', 'Nobody went.', 'young shepherd', 'King Saul', 'wear it.', 'five smooth stones.', 'no stick.', 'a hair', 'not miss.', 'his forehead.', 'sank in.', 'on his face.', 'thanked the sling.'],
   hide: [['"Am', 'sticks?"'], ["Israel's", 'miss.'], ['"The battle', 'Lord\'s."']] as [string, string][],
   hideTrim: true,
+  clearAt: [TR.wearEnd],   // "WEAR IT" hung over the brook for a third of a second after the cut
 };
 const Body: React.FC = () => {
   const t = useCurrentFrame() / FPS;

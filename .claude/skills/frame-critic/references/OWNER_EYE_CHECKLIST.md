@@ -268,6 +268,20 @@ TOP REPEAT OFFENDERS — check these first, on every shot
 - [ ] After any change, were the stills checked from INSIDE the real set, at the extremes, and during the move? (3 —
       forgive v2 ×2, hell v3.2)
 
+## 13b. The double check (2026-12-21, goliath: "find anything that looks wrong ... even tiny fixes", "fix whats failing")
+- [ ] Is any check row still FAIL or WARN? Open its evidence picture. Fix the video, or fix the check and prove it still
+      catches the real fault. Never deliver with a row only listed. (goliath re-cut: 8 rig FAILs were all real)
+- [ ] Anything bowl-shaped in two hands (helmet, pot, basket): hands at its lower corners, held LOW, arms straight beside
+      it, no sleeve across it? (goliath: three tries)
+- [ ] Every spearman and staff holder: elbow at his side, not folded into the chest? (`armSolve="natural"`)
+- [ ] Over-the-shoulder shots: is the far person's face clear of the near head and of anything held, first and last frame?
+- [ ] A fallen or lying body from a low camera: does any limb stand up over the body like a wave?
+- [ ] A raised hand beside a head: does it read as the line's meaning or as a wave?
+- [ ] A pointing finger: is it the INDEX beyond doubt (at the outer edge of the fist, knuckles all on one side), at full
+      size? Folded fingers on both sides of it read as a rude gesture. (goliath: caught on the full-size crop and by the owner)
+- [ ] After each cut: is the caption still showing words about the place we just left?
+- [ ] Seconds 1 to 3 of the opening: is the thing that moved still moving, and is the face still changing?
+
 ## 14. Dull, not wrong (2026-12-21: these passed every check and still made the video look cheap)
 - [ ] In each shot, what are the main person's HANDS doing? "Hanging" or "clasped at the waist" in more than one shot is
       a fault. `python tools/qa_acting.py out/qa/<Comp>_probe.json --say` (cana v5: idle 62 % of the time, clasped in 4 shots)

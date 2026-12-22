@@ -142,3 +142,11 @@ Each card: what it is · how it is held · the motion · rig recipe · the tells
     the brim at the SIDES of the head. Draw `layer="body"` → `HelmetProp` → `layer="arms"` so the fingers are IN FRONT of
     the brim, then lift.
   - Check five full-size stills: hands away, hands arriving, hands on, the push or lift, the last frame before the cut.
+- **HOLDING IT OUT TO SOMEONE (owner, Goliath double check, 2026-12-21: "saul is gripping helmet unrealistic or weird").** A
+  helmet in the hands is a BOWL: carry it like a jar. `const plan = jarHold([hx, hy - 0.52 * w - 14], 1.96 * w)` then
+  `{...rigProps(plan)}` (w = the helmet's width in the holder's rig units): the hands sit at the bowl's lower corners,
+  palms in. Keep it LOW, in front of the belt (centre about y -195), 8 % smaller than on the head, and give explicit
+  `elbows` (about [-106, -308] and [106, -308]) so both arms hang straight beside it. Order: `layer="body"` → `HelmetProp`
+  → `layer="arms"`. NEVER raise it to the chest: a thing as wide as the chest cannot go there without a sleeve crossing
+  it. He offers it by carrying it ACROSS (about 50 units) and leaning with it. No hand-drawn thumbs or heels pasted on.
+  Built: `B8y` in src/goliath/v3/GoliathScenesV3.tsx.

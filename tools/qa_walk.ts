@@ -12,6 +12,13 @@
 // It also works on the OLD way of walking (`walking` + `walkSpeed`), where a figure that is moved with an eased slide
 // over a constant stride skates (the Wise Men S5 case).
 // With --every N (N > 1) the foot slide is measured per N frames and scaled; use --every 1 for a walk you care about.
+// A CAMERA THAT TRAVELS WITH THE WALKER (2026-12-21): the ground itself then moves across the picture, and so does a foot that
+// is planted on it. That is not a slide. When a walker's planted feet move steadily (more than 2 px a frame at the middle),
+// each planted step is measured against the ground's own movement at that moment (the middle value of the planted steps
+// within one sample of it), so only a foot that moves DIFFERENTLY from the ground counts. LIMIT: a walker who skates at one
+// steady speed for the whole shot under such a camera cannot be told from the ground by this file alone. The Goliath re-cut's walk-in
+// read 16.7 px a frame of 'slide' that was 12.3 of camera travel; its real fault (a stride shrunk under a planted foot at
+// the stop) still showed as about 9 px, and shows as 0.1 now that it is fixed.
 import fs from 'fs';
 import {auditWalk} from '../src/engine/motion/Gait';
 
@@ -44,6 +51,7 @@ const lines: string[] = [];
 for (const tr of tracks.values()) {
   if (tr.pts.length < 4) continue;
   let worst = 0, worstF = 0, plantedPairs = 0, landings = 0, dist = 0, time = 0;
+  const planted: {f: number; dx: number}[] = [];
   let prevPl: boolean | undefined, prevPr: boolean | undefined;
   for (let i = 1; i < tr.pts.length; i++) {
     const a = tr.pts[i - 1], b = tr.pts[i];
@@ -51,7 +59,7 @@ for (const tr of tracks.values()) {
     for (const [ka, kb, pa, pb] of [[a.fl, b.fl, a.pl, b.pl], [a.fr, b.fr, a.pr, b.pr]] as const) {
       // (Ultra T34) a foot that is outside the picture in both frames cannot be SEEN to slide: it is not counted
       if (pa && pb && offScreen(ka) && offScreen(kb)) { unseen++; continue; }
-      if (pa && pb) { plantedPairs++; const slide = Math.abs(kb[0] - ka[0]) / every; if (slide > worst) { worst = slide; worstF = b.f; } }
+      if (pa && pb) { plantedPairs++; const dx = (kb[0] - ka[0]) / every; planted.push({f: b.f, dx}); const slide = Math.abs(dx); if (slide > worst) { worst = slide; worstF = b.f; } }
     }
     if (prevPl === false && b.pl) landings++;
     if (prevPr === false && b.pr) landings++;
@@ -59,6 +67,19 @@ for (const tr of tracks.values()) {
     if (a.rx !== undefined && b.rx !== undefined) { const d = Math.abs(b.rx - a.rx); if (d > 0.05) { dist += d / (b.scale || 1); time += every / fps; } }
   }
   if (plantedPairs < 3 && landings < 2) continue;
+  // the camera travels with this walker: measure each planted step against the ground's own movement
+  const mid = (v: number[]) => { const s = [...v].sort((p, q) => p - q); return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2; };
+  const ground = planted.length >= 6 ? mid(planted.map((p) => p.dx)) : 0;
+  const travels = Math.abs(ground) > 2;
+  if (travels) {
+    worst = 0; worstF = 0;
+    for (const p of planted) {
+      const near = planted.filter((q) => Math.abs(q.f - p.f) <= every).map((q) => q.dx);
+      if (near.length < 3) continue;
+      const slide = Math.abs(p.dx - mid(near));
+      if (slide > worst) { worst = slide; worstF = p.f; }
+    }
+  }
   walkers++;
   const verdict = worst <= 0.5 ? 'ok' : worst <= 2 ? 'WARN' : 'FAIL';
   if (verdict === 'FAIL') fail++; else if (verdict === 'WARN') warn++;
@@ -68,6 +89,7 @@ for (const tr of tracks.values()) {
   if (au && tr.kid) au.warnings = au.warnings.filter((w) => !w.startsWith('PITTER'));
   if (au?.warnings.length) warn += au.warnings.length;
   lines.push(`  ${verdict.padEnd(4)} ${tr.kid ? 'child ' : 'person'} seed ${String(tr.seed).padEnd(5)} worst planted-foot slide ${worst.toFixed(2)} px/frame (frame ${worstF})` +
+    (travels ? ` (the camera travels with this walker: the ground moves ${Math.abs(ground).toFixed(1)} px/frame and is taken out)` : '') +
     (au ? `; step ${Math.round(au.stepLen)} units = ${au.stepOverLeg.toFixed(2)} x leg, ${Math.round(sps * 60)} steps/min` : '') +
     (au?.warnings.length ? `\n         ${au.warnings.join('\n         ')}` : ''));
 }

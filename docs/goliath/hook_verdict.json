@@ -2,9 +2,9 @@
   "_how": "Look at out/qa/goliath_opening_strip.jpg (top row 0 to 0.73 s, every 2nd frame; bottom row 0.8 to 1.9 s; each frame is 216 px wide: multiply by 5 for picture pixels). Answer as a stranger with a thumb on the screen. Only VERY ENGAGING passes.",
   "frames": [
     "787f077f7f070600",
-    "387f0f7f7f0f0200",
-    "287f777f7f0f0200",
-    "28ff27bfff2f0200"
+    "38ff077f7f0f0600",
+    "007f377f7f0f0400",
+    "00ff0fbfff2f0400"
   ],
   "happens": "A sling stone flies up at Goliath's head from the lens and stops dead a hand from his brow, and his sneer turns to alarm",
   "mover": "the sling stone",
@@ -20,12 +20,12 @@
     955,
     830
   ],
-  "alive": "the stone keeps creeping at his brow and turning; light runs down the helmet at 0.7 s; a count on his coat runs 25 to 125 LB from 1.0 s",
+  "alive": "the stone keeps creeping at his brow and now visibly turns (its highlight travels round it); his eyes follow it and his head keeps drawing back; light runs down the helmet at 0.7 s; a count on his coat runs 25 to 125 LB from 1.0 s",
   "face_change": "Goliath: scorn on frame 0, alarm with an open mouth and a pull of the head at 0.4 s",
   "unfinished": "the stone has not hit him: it hangs a hand from his brow and is still closing",
   "clear": "whole in frame at every moment; it rests in clear air on the side away from his spear, over a pale far hill with tents (far soldiers and flags behind it are left out); above mid-height, so clear of YouTube's buttons",
   "beats_best": "I think yes. Joseph opened on eyes snapping open in a dim room; this is a bigger, brighter, faster event with the question on screen from frame 0. Joseph's spoken gap word (never) was stronger than this narration's first line. Not proven until YouTube reports.",
-  "weakest": "once it stops, the grey stone sits on a pale hill (a soft light behind it helps, a darker sky there would help more); 0.75 to 1.0 s is the quietest stretch; on frame 0 the stone overlaps his bronze coat; since the gear pass a strap crosses the coat under the count (the count still reads)",
+  "weakest": "0.75 to 1.0 s is still the quietest stretch (the stone has stopped, the count has not started); once it stops, the grey stone sits on a pale hill (a soft light behind it helps, a darker sky there would help more); on frame 0 the stone overlaps his bronze coat; the narration's first line has no gap word, the question on screen carries the gap",
   "verdict": "VERY ENGAGING",
   "_fields": {
     "happens": "ONE sentence with a verb: what HAPPENS in the first second (cover the words; a zoom, a label, a thing hanging or a man standing is not an event)",
@@ -40,5 +40,5 @@
     "weakest": "the weakest thing still in it (there always is one; an empty answer is not honest)",
     "verdict": "VERY ENGAGING | GOOD | NOT YET"
   },
-  "_judged": "2026-12-21, third pass, on out/goliath/goliath_hook3_final.mp4; looked at again the same day after the gear pass (strap, javelin, sword, kilt) on out/goliath/goliath_hook4_final.mp4: the event, the face change and the clear air round the stone are unchanged"
+  "_judged": "2026-12-21, pass 9 (the double check), on out/goliath/goliath_hook7_final.mp4, from the strip: the first 0.4 s is unchanged; from 0.5 s the stone turns, his eyes track it and his head draws back, and his free arm now hangs (it was a hand on the hip). Judged again by eye: VERY ENGAGING for the first second; seconds 1 to 3 are better than before but are still the part to watch in the numbers"
 }

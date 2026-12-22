@@ -18,6 +18,9 @@ export type CaptionOptions = {
   maxChars?: number; // characters per caption when it has 2+ words (default 15)
   keep?: string[]; // names / set phrases that must never be split across captions (shown together, on two lines if long)
   hideTrim?: boolean; // opt-in: the caption before a hidden range clears when that range starts (no overlap with the on-screen quote)
+  /** opt-in (2026-12-21): picture cuts (seconds) at which a caption whose words are already SAID clears, so the last words about
+   *  one place never hang over the next place */
+  clearAt?: number[];
 };
 
 const ABBR = /^(st|sts|mt|dr)\.$/i;
@@ -107,6 +110,7 @@ export function buildChunks(tl: Timeline, opt: CaptionOptions): Chunk[] {
     const hold = chunks[i].title ? 0.9 : 0.35;
     chunks[i].end = next && next.start - chunks[i].end < 0.8 ? next.start : chunks[i].end + hold;
     if (chunks[i].cut !== undefined) chunks[i].end = Math.min(chunks[i].end, Math.max(chunks[i].cut!, chunks[i].words[chunks[i].words.length - 1].end));
+    for (const c of opt.clearAt ?? []) { const said = chunks[i].words[chunks[i].words.length - 1].end; if (said <= c + 0.04 && chunks[i].end > c) chunks[i].end = c; }
   }
   return chunks;
 }

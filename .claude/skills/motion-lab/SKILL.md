@@ -62,6 +62,12 @@ It runs BY ITSELF after every render (AUTO-QA hook → `tools/qa_all.py`, 2026-1
 | M4 SUBJECT snap | a one-frame burst in the action area that is not a cut | a pose/prop/expression switching without a blend, a prop appearing with no entrance, a sim reset |
 | M5 frozen subject (warn) | 2 s where the camera moves but nothing in the action area moves by itself | idle life (breath, blinks, weight shift) missing or too small to read |
 | M6 ALL-STOP (FAIL) | 0.7 s of nothing moving at all | add drift, or declare a deliberate freeze with `--freeze` |
+
+**Always tell it what you planned (2026-12-21, Goliath double check).** Give every planned impact shake and every deliberate
+freeze: `--shake 40.78,42.52 --freeze 0.4-6.3` (`qa_all.py` passes both through). Then LOOK at each frame it still names:
+on Goliath the leftovers were a counting label that swapped numbers in one frame (roll it over three), a blink that landed
+under a moving light (switch the blink off for that shot) and a five-frame reach (real, and kept). A travelling camera is
+not a foot slide: `tools/qa_walk.ts` now takes the ground's own movement out when the camera travels with the walker.
 | M7 speed spike | camera > 40 px/frame | WhipCut / SubframeBlur |
 Captions (both bands) and the bottom UI band are masked out, and caption swaps are ignored. The plot shows the camera
 speed (top) and the subject motion per frame + per 1/3 s (bottom) with every flag marked: LOOK at it — a good shot's

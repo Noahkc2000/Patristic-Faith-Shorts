@@ -368,7 +368,9 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
   const anc = mulv(anchorAt(ph.roll), Ldip / L_R);
   // POV: the forearm points AWAY from the eye, so it is strongly foreshortened — about two hand lengths show, widening toward
   // the elbow, which sits just under the bottom edge (never a long tube across the frame; owner rule 2026-12-02)
-  const PULL_R: P2 = [1180, 2240];
+  // RE-CUT (the double check, 2026-12-21): the forearm came up from the bottom corner and three hand-lengths of it showed, a
+  // long tube. It now comes in from the RIGHT edge, the elbow out to his side, and about a hand and a half of it shows.
+  const PULL_R: P2 = recut ? [1560, 1700] : [1180, 2240];
   let ang = -118, Wr: P2 = ph.H, E: P2 = ph.H;
   for (let k = 0; k < 3; k++) {
     Wr = sub(ph.H, rot([anc[0], -anc[1]], ang));
@@ -384,12 +386,13 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
   // ---- left hand: holds the near-left lip of the bag open; a small tug as each stone lands ----
   const jig = DROP.reduce((a, d) => { const u = (t - d) / 0.25; return a + (u > 0 && u < 1 ? Math.sin(u * Math.PI) * (1 - u) : 0); }, 0);
   const lipL = mouthPt(196);
-  const angL = -64 + 2 * Math.sin(t * 1.4);
+  const PULL_L: P2 = recut ? [-640, 1880] : [-220, 2200];
+  const angL = (recut ? -50 : -64) + 2 * Math.sin(t * 1.4);
   const poseL = prep({...TRUE_HANDS.hook, stock: STOCK, slender: true, roll: 18, flex: 8, prepared: false}, 0.07);
   const lh = drawTrueHand(poseL, {skin: SKIN, shade: SKIN_SH, ink: INK, inkW: 6, innerW: 2.6, L: 290, uid: 'b10l',
     ...(recut ? {flesh: {down: downIn(angL, 1), wrist: {back: 0, w: 49, ink: 6, at: [0, 0] as P2}}} : {})}, true, 'l');
   const WrL: P2 = sub(add(lipL, [6, 10 + 4 * jig]), rot([lh.anchor[0], lh.anchor[1]], angL));
-  const EL: P2 = add(WrL, mulv(sub([-220, 2200], WrL), 1100 / len(sub([-220, 2200], WrL))));
+  const EL: P2 = add(WrL, mulv(sub(PULL_L, WrL), 1100 / len(sub(PULL_L, WrL))));
 
   // ---- the falling stone: from the fingers at the release into its place in the pile ----
   const falling = REL.map((r, i) => {
@@ -641,15 +644,18 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
             <BagLipFront />
             {/* ---- his left arm and hand holding the lip open ---- */}
             <Limb A={EL} B={WrL} wa={260} wb={98} swell={0.05} fill={SKIN} shade={SKIN_SH} hi={SKIN_HI} />
-            <g transform={`translate(${WrL[0]} ${WrL[1]}) rotate(${angL})`}>{lh.back}{lh.front}</g>
+            <g transform={`translate(${WrL[0]} ${WrL[1]}) rotate(${angL})`}>{lh.back}{lh.front}{recut && <rect x={-38} y={-40} width={66} height={80} rx={18} fill={SKIN} />}</g>
             {/* ---- his right arm and hand ---- */}
-            <Limb A={E} B={Wr} wa={270} wb={Ldip * 0.34} swell={0.05} fill={SKIN} shade={SKIN_SH} hi={SKIN_HI} />
+            <Limb A={E} B={Wr} wa={270} wb={Ldip * (recut ? 0.39 : 0.34)} swell={0.05} fill={SKIN} shade={SKIN_SH} hi={SKIN_HI} />
             <g transform={`translate(${Wr[0]} ${Wr[1]}) rotate(${ang}) scale(1 -1)`}>
               {rh.back}
               {ph.held > 0 && ph.stone >= 0 && (
                 <g transform={`translate(${rh.anchor[0]} ${rh.anchor[1]}) scale(${Ldip / L_R})`}><SmoothStone r={STONE_R * 1.12} c={STONE_COL[ph.stone]} wet={1} rotDeg={ph.stone * 30} /></g>
               )}
               {rh.front}
+              {/* one piece of skin: the hand's own heel line and the forearm's end line met in a dark line ACROSS the wrist (a
+                  puppet's joint). A patch of plain skin lies over the joint, inside the outline, so no line crosses it. */}
+              {recut && <rect x={-Ldip * 0.13} y={-Ldip * 0.165} width={Ldip * 0.24} height={Ldip * 0.33} rx={Ldip * 0.07} fill={SKIN} />}
             </g>
             {/* in the water: the fingers under a film of the stream, a meniscus ring round them */}
             {ph.dip > 0.02 && (

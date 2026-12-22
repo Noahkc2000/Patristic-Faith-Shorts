@@ -1423,3 +1423,54 @@ one beat confused him (armor from nowhere; "is goliath sauls son?"; now the helm
     soft shading, in the SAME family on every person: one leg that narrows a little, a shadow side, a plain rounded shoe
     with one strap. Match the level of detail of the rest of the figure, and check a new body part beside two OTHER people
     in the video before keeping it.
+
+## Goliath: the double check (owner 2026-12-21: "saul is gripping helmet unrealistic or weird. find anything that looks wrong by doing a double check on the whole video ... make all changes necessary even if its a multitude of things and or tiny fixes or details" · "also fix whats failing and use max effort")
+
+What went wrong in the way of working: the last delivery listed failing checks (rig audit 8 FAIL, a skating walker, motion
+snaps) as "known" and shipped. Every one of those rows turned out to be a real fault, or a check that needed teaching. A
+failing row is opened and looked at, then fixed in the video or fixed in the check. It is never only listed.
+
+1. **A bowl is carried like a jar, LOW.** Saul held the helmet with hand-drawn heels and thumbs pasted on the bowl, arms
+   bent up to chest height. Now the hands come from `jarHold(centre, width)` + `rigProps(plan)` (TwoHands.ts), placed at the
+   bowl's lower corners, the helmet in front of his belt, explicit `elbows` so both arms hang straight beside it. Three
+   tries taught the rule: a thing as wide as the chest cannot be lifted to the chest without a sleeve crossing it. He
+   OFFERS it by carrying it across toward the boy and leaning with it (50 units across, 10 up), not by raising it.
+2. **`staff` and `spear` poses are never used; `armSolve="natural"` is.** Goliath, his shield bearer, the three soldiers
+   and the whole background army folded an elbow 50 to 60 units into the chest. In a re-cut that must leave the published
+   video alone, the switch is a getter that reads the re-cut flag (`NAT()`), so one line fixes every figure.
+3. **Over the shoulder: the face we came to see is in the clear.** Goliath's face was behind David's head and his own
+   spear for the whole shot (the audit said so; I had called it a warning). Camera farther back and to the side, a longer
+   lens, and the walk taken out (a front walker slides on this rig): he stands planted and lifts his chin on "scoffed".
+4. **Two faces in depth fit the tall frame, three do not.** "Nobody went" had three soldiers; the third was 86 % hidden
+   and the second stood behind the first man's spear. Two men, the second moved clear, read better than three.
+5. **A far arm on the ground is drawn UP from a low camera.** The fallen giant's far arm was flung out on the far side:
+   from the low camera it stood up over his back like a wave. It now lies along his side with the hand at his hip.
+6. **A raised open palm beside the head is a wave.** On "The battle is the Lord's" David now points one finger up
+   (`trueHand kind 'point'`, `point: -88`). The earlier shot keeps the open palm, so the two shots differ.
+7. **No blink under a light effect.** The gold scan line crossed Goliath's eyes on the frame his blink landed: the motion
+   check called it a pop, and it was one. `life={{blink: 0}}` for that shot.
+8. **Stopping: slow the step clock, keep the stride.** I had shrunk the stride over the stop. A planted foot is placed by
+   the stride, so shrinking it drags the foot (9 px a frame against the ground). Now the walker's own clock slows with his
+   speed (`tw`), the stride stays, and the measured slide is 0.1 px.
+9. **The close-up arm at the brook.** Three hand-lengths of forearm came up from the bottom corner, with a dark line
+   across the wrist where the forearm's outline closed. Now the forearm enters from the side edge, about a hand and a half
+   shows, its end is as wide as the hand's heel, and a plain skin patch lies over the joint inside the outline.
+10. **Small things that add up.** "WEAR IT" hung over the brook for a third of a second after the cut (`clearAt`); the
+    day counter swapped numbers in one frame (it rolls over three now); "SANK IN" lay across Goliath's nose (he is framed a
+    little smaller and higher); David's refusing palm touched Saul's sleeve (pulled back).
+11. **The opening after the first second.** The stone hung nearly still and the face held one look for two seconds. The
+    stone now turns 30 degrees a second, his eyes follow it and his head keeps drawing back. The first 0.4 s is unchanged.
+12. **Teach the check when the check is wrong, and prove it still bites.** The walk check counted the ground moving under
+    a travelling camera as a foot slide (12.3 px a frame). It now takes the ground's own movement out when the camera
+    travels with the walker, and it was tested on the old numbers: the real fault still fails. The motion check takes the
+    planned shakes and freezes (`--shake 40.78,42.52 --freeze 0.4-6.3`); what it still names is looked at frame by frame.
+13. **A pointing finger must be the index finger beyond doubt (owner, during this pass: "make sure the pointer finger looks
+    like a pointer not the middle finger ... it could be taken wrong way").** I had judged the new pointing hand on a
+    half-size still and called it good. At full size the raised finger had a folded thumb on one side and two folded
+    fingers on the other: the shape of a rude gesture, on David, on the last frame, which is also the loop frame. Four
+    views were rendered side by side; the back of the hand (index at the outer edge, three knuckles on one side, the
+    sign everyone knows) was the only one beyond doubt. Any new hand sign is judged at FULL size with the question "what
+    else could this be?" before it is called done.
+14. **Read what the check really saw before changing the picture.** The finger counter said a hand was "painted over". I
+    took it for the gear card and narrowed the card, which pushed two words together. The crop showed it was a caption
+    word crossing his fist for half a second. The card went back. Look first, then change.

@@ -150,13 +150,19 @@ def t(i): return i / FPS
 def near_cut(i, k=2): return any(abs(i - c) <= k for c in cuts)
 
 # M1 camera pops: acceleration spike, isolated, not at a cut
+# (2026-12-21) A camera jump moves the whole picture, so it must also show in the PIXELS. In a blurred close-up the only sharp
+# points can sit on one turning object, and the camera estimate then spikes for a frame while the picture barely changes
+# (Goliath re-cut, 5.03 s: frame differences 2.9, 2.9, 2.85 across the 'pop'). A pop now also needs the frame-to-frame
+# pixel change (caption bands masked) to stand 1.5 x above its neighbours.
+pix_d = np.r_[0, [(np.abs(F[i].astype(np.float32) - F[i - 1]) * mask).mean() for i in range(1, N)]]
 acc = np.zeros(N); acc[2:] = np.abs(np.diff(speed))[1:]
 pops = []
 for i in range(3, N - 3):
     if near_cut(i, 3) or not good[i] or in_shake(t(i)) or cap_swap[i]: continue
     base = np.median(np.r_[speed[i - 6:i - 1], speed[i + 2:i + 7]]) if i > 7 else 0
     if speed[i] > 6 and speed[i] > 4 * max(base, 1.0) and speed[i - 1] < speed[i] * 0.3 and speed[i + 1] < speed[i] * 0.3:
-        pops.append(round(t(i), 2))
+        seen = pix_d[i] > 1.5 * max(float(np.median(np.r_[pix_d[i - 6:i - 1], pix_d[i + 2:i + 7]])), 0.2) if i > 7 else True
+        if seen: pops.append(round(t(i), 2))
 if pops: fails.append(f'M1 camera pop (one-frame jump) at s: {pops[:12]}')
 print(f'M1 camera pops: {"none" if not pops else pops[:20]}')
 

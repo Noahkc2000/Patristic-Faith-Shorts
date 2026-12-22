@@ -87,6 +87,14 @@ of the video had no wind-up. The script was fine; the PICTURES skipped the cause
 - **Groups:** odd numbers, varied spacing, overlap (people in front of people), some 3/4, one back view. Not evenly spaced
   posts.
 - Characters never stand inside 3D objects; feet ON the ground at the right scale (frame-critic §4).
+- **Over the shoulder: the far person's FACE is in the clear on the first and last frame** (Goliath double check,
+  2026-12-21: his face sat behind David's head and his own spear for a whole shot). Camera farther back and well to the
+  side, a longer lens (46 mm worked), the far person on the open side of the near head. A spear or staff he holds is on
+  the side AWAY from the near head.
+- **The tall frame holds TWO faces in depth, not three.** A third person behind the second is hidden; leave him out and
+  move the second clear of whatever the first holds.
+- **A walk TOWARD the lens slides on this rig.** In a re-cut or a short shot, plant the person and give him one small
+  action on the word (a chin lift) in place of two sliding steps.
 
 ## 3. Angle + lens table for our 3D camera (1080×1920, metres; a person = 1.75 m)
 Helpers in `src/engine/Stylized3DEnvironment.tsx`: `frameOn(t, subjectPoint, H, faceY, yaw, elev, fov)` (H = metres of

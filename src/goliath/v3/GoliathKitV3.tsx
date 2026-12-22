@@ -213,7 +213,7 @@ export const armyChars = (cam: Cam3, t: number, o: {israel?: boolean; phil?: boo
     const s = toScreen(g, m.X, m.Z, elahH(m.X, m.Z));
     if (s.z < 1 || s.x < -120 || s.x > 1200 || s.y < -200 || s.y > 2200) continue;
     out.push(place3D(`a${m.seed}`, m.X, m.Z, (q) => (
-      <Extra2D spec={m.spec} x={q.x} y={q.y} ppm={q.ppm} t={t + h01(m.seed, 2) * 7} seed={m.seed} flip={m.flip} turn={m.turn} haze={q.haze} hazeColor={HAZE.color} noContact />
+      <Extra2D spec={m.spec} x={q.x} y={q.y} ppm={q.ppm} t={t + h01(m.seed, 2) * 7} seed={m.seed} flip={m.flip} turn={m.turn} haze={q.haze} hazeColor={HAZE.color} noContact {...(ARMY_FIX.tents ? {armSolve: 'natural' as const} : {})} />
     ), {Y: elahH(m.X, m.Z), g, haze: HAZE}));
   }
   return out;
@@ -223,7 +223,7 @@ export const armyChars = (cam: Cam3, t: number, o: {israel?: boolean; phil?: boo
 export const placedMen = (cam: Cam3, t: number, list: {X: number; Z: number; seed: number; flip?: boolean; turn?: number}[]): Char3[] => {
   const g = ground3D(cam);
   return list.map((m) => { const spec = israelSpec(m.seed); return place3D(`pm${m.seed}`, m.X, m.Z, (q) => (
-    <Extra2D spec={spec} x={q.x} y={q.y} ppm={q.ppm} t={t + h01(m.seed, 2) * 7} seed={m.seed} flip={m.flip} turn={m.turn ?? 0.3} haze={q.haze} hazeColor={HAZE.color} noContact />
+    <Extra2D spec={spec} x={q.x} y={q.y} ppm={q.ppm} t={t + h01(m.seed, 2) * 7} seed={m.seed} flip={m.flip} turn={m.turn ?? 0.3} haze={q.haze} hazeColor={HAZE.color} noContact {...(ARMY_FIX.tents ? {armSolve: 'natural' as const} : {})} />
   ), {Y: elahH(m.X, m.Z), g, haze: HAZE}); });
 };
 

@@ -70,6 +70,20 @@ Before and after, six hand jobs: comps `FleshHandTest` (resting, pointing, offer
 5. **Say which side of the hand we see**: palm up to offer, palm out to stop or refuse, back of the hand when it hangs.
 6. **A hand over 150 px tall is a close-up**: look at it at full size. Count four fingers and a thumb. Find the wrist: is
    there a line across it? Is there shading? Could you tell the palm from the back?
+7. **A close-up arm seen from its owner's side** (hands at a brook, on a book, on a table): about a hand and a half of
+   forearm shows, never three; it enters from the SIDE edge with the elbow out, not up from the bottom corner like a
+   pole; its end is as wide as the hand's heel; and where a hand-drawn forearm shape closes at the wrist, lay a plain
+   skin patch over the joint, inside the outline, so no line crosses it (Goliath double check: `BrookV3.tsx`).
+8. **A bowl-shaped thing is carried LOW with the jar hold** (`jarHold` + `rigProps`), arms hanging beside it; it is never
+   lifted to the chest (the sleeves cross it). An open palm beside the head reads as a wave: give the hand the line's
+   meaning (one finger up, a palm out to refuse). A fallen body's far arm lies along the body, never flung out behind.
+9. **A POINTING FINGER IS THE INDEX FINGER BEYOND DOUBT** (owner 2026-12-21: "make sure the pointer finger looks like a
+   pointer not the middle finger ... it could be taken wrong way if its not clearly the index finger"). A raised finger
+   with folded fingers on BOTH sides of it reads as a rude gesture, on a holy figure, in the last frame. The safe view is
+   the BACK of the hand: the index at the OUTER EDGE of the fist, the three knuckles all on ONE side, the nail showing:
+   `trueHand={{r: {kind: 'point', point: -88, palm: [180, -85]}}}`. Never the half-turned palm view (`palm: [180, 30]` put
+   the thumb on one side and two fingers on the other) and never edge-on. Full-size crop, then ask "which finger is that?"
+   before any render. Any hand sign at all gets the same question: "what else could this be?"
 
 ## 4. How a hand must MOVE
 

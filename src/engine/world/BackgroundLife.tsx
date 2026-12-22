@@ -194,6 +194,8 @@ export type ExtraDraw = {
   lodPx?: number; haze?: number; hazeColor?: string;
   /** no 2D contact ellipse (the 3D adapter draws the shadow on the 3D floor instead) */
   noContact?: boolean;
+  /** opt-in (2026-12-21): 'natural' = the rig's natural arm rule, so a carried staff or spear never folds the elbow into the chest */
+  armSolve?: 'natural';
 };
 
 /** Draw one extra: full rig when big enough, else FarPerson. Walking extras face their travel direction (never backwards). */
@@ -240,7 +242,7 @@ export const Extra2D: React.FC<ExtraDraw> = (p) => {
     <Person look={p.spec.look as Look} x={p.x} y={p.y} scale={scale} flip={flip} seed={p.seed % 97} t={p.t}
       walking={!!p.walking} walkSpeed={W?.walkSpeed} life={life} back={!!p.away} build={p.spec.build}
       turn={turn} turnMode="threeQuarter" roundShoulders talking={!!p.talking}
-      pose={carry === 'staff' || carry === 'spear' ? 'staff' : 'idle'} hold={hold}
+      pose={carry === 'staff' || carry === 'spear' ? 'staff' : 'idle'} hold={hold} {...(p.armSolve ? {armSolve: p.armSolve} : {})}
       {...(m && !p.walking ? {hands: m.hands, handShape: m.handShape, palmOut: m.palmOut, pitch: m.pitch, tilt: m.tilt, lookX: (p.lookTo ?? 0) + m.lookX, lookY: m.lookY} : {lookX: p.lookTo ?? 0, ...(walkArms ? {hands: walkArms} : {})})} />
   );
   return (

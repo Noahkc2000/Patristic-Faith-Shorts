@@ -239,3 +239,22 @@ The published video (`GoliathVideoV3`) is untouched; every change is behind the 
   toes. And every bare-legged person in the re-cut (David, Goliath, the bearer, soldiers) now has a simple leg that
   narrows gently, with a soft shadow side and a rounded shoe with one strap, in place of a straight stick with three bars
   (the flesh look, `Person.tsx`). Kept simple on the owner's word: no calf muscles, no toes; the same family on everyone.
+
+## Pass 9: the double check (2026-12-21, owner: "saul is gripping helmet unrealistic or weird. find anything that looks wrong ... even tiny fixes", "also fix whats failing")
+Files: `out/goliath/goliath_hook7_final.mp4`, `out/goliath/goliath_hook7_phone.mp4`. Re-cut only; `GoliathVideoV3` is untouched.
+- **Saul's helmet (`B8y`)**: the jar hold from the hand planner, hands at the bowl's lower corners, helmet low in front of
+  his belt, arms straight beside it; he offers it by carrying it across and leaning. David's refusing palm is clear of his sleeve.
+- **Arms**: Goliath, the shield bearer, the soldiers and the background army take `armSolve="natural"` in the re-cut
+  (`NAT()`, `REST_SPEAR`, `BEAR_HANDS`; `Extra2D armSolve`). No elbow folded into a chest.
+- **"Nobody went" (`B6x`)**: two soldiers, both faces clear (the third was hidden, the second stood behind a spear).
+- **Walk-in (`B7x`)**: the stop slows the step clock (`tw`) and keeps the stride; measured slide 0.1 px a frame (was 9).
+- **Over the shoulder (`B11`)**: new camera (46 mm, back and to the side), Goliath's face clear, planted, chin lift on "scoffed".
+- **Gold scan (`B16ax`)**: no blink. **Forehead shot (`B17`)**: framed smaller and higher, "SANK IN" off his face.
+- **The fall (`B18x`)**: the far arm lies along his side. **Last shot (`B21`)**: David points one finger up.
+- **Brook (`BrookV3.tsx`)**: forearms shorter and from the side edge, no line across the wrist.
+- **Opening (`GoliathHookV4.tsx`)**: from 0.5 s the stone turns 30 degrees a second, his eyes follow it, his head keeps
+  drawing back. The first 0.4 s is unchanged.
+- **Words**: "WEAR IT" clears at the cut to the brook (`clearAt`); the day counter rolls instead of snapping.
+- **Checks taught**: `tools/qa_walk.ts` takes out the ground's movement under a travelling camera; the motion check is
+  given the planned shakes and freezes (`--shake 40.78,42.52 --freeze 0.4-6.3`).
+
