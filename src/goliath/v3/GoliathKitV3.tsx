@@ -33,6 +33,10 @@ export type P2 = [number, number];
 export const STYLE_FULL = {faceStyle: 'storybook' as const, headScale: 1.12, headStretch: [0.9, 1.1] as [number, number], eyeTurn: 'physical' as const,
   hands: 'defined' as const, handModel: 'true' as const, handSize: 1.15, arms: 'real' as const};
 export const STYLE_CLOSE = {...STYLE_FULL, handSize: 1.0};
+/** the re-cut (2026-12-21, owner: "wooden puppet hands"): the FLESH hand look and slimmer fingers. The published video does
+ *  not set this, so it renders as it did. */
+export const RecutLook = React.createContext(false);
+const FLESH = {handLook: 'flesh' as const, handStock: 1.16};
 
 /* ---------------- light + wind ---------------- */
 export const P = ELAH_P;
@@ -233,9 +237,10 @@ export const Frame3D: React.FC<{cam: Cam3; t: number; chars: Char3[]; mids?: {z:
   const g: Ground2D = ground3D(cam);
   const horizonY = toScreen(g, cam.pos[0], 2000, cam.pos[1]).y;
   const wrap = (n: React.ReactNode) => <PaintedWorld preset={P} t={t}>{n}</PaintedWorld>;
+  const recut = React.useContext(RecutLook);
   // kites wheel high over the valley (they follow armies) — placed in the sky in screen space above the far hills
   return (
-    <CharacterStyleContext.Provider value={close ? STYLE_CLOSE : STYLE_FULL}>
+    <CharacterStyleContext.Provider value={recut ? {...(close ? STYLE_CLOSE : STYLE_FULL), ...FLESH} : close ? STYLE_CLOSE : STYLE_FULL}>
       <SceneWrapper t={t} seed={seed} light={light} grade={grade} particles={particles} vignette={0.18} grain={0.03} drift={drift}>
         <AbsoluteFill style={{backgroundColor: P.bg}}>
           <svg width={1080} height={1920} style={{position: 'absolute', inset: 0, ...(focus?.back ? {filter: `blur(${(focus.back * 1.1).toFixed(2)}px)`} : {})}}>

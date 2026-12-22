@@ -70,7 +70,7 @@ export const Storybook: React.FC<{t: number}> = ({t}) => {
               <StoryLion x={770} y={1212} k={0.78} flip t={t} seed={8} lookX={1} />
               <StoryLion x={214} y={1330} k={1.2} t={t} seed={3} lookX={1} />
               <StoryLion x={884} y={1342} k={1.16} flip t={t} seed={5} lookX={1} sleepy />
-              <LampstandStyle close={close}>
+              <LampstandStyle hands="classic" close={close}>
                 <Lit plan={BOOK_PLAN} at={atOfPx(BOOK_VIEW, BOOK.x, BOOK.groundY)} shadow={false} dim={false}>
                   <LampRig look={DANIEL_BOOK} x={BOOK.x} y={BOOK.groundY} scale={BOOK.k} t={t} seed={21} holy autoPose={false} darts={false} weight={false} blinks={false} life={{blink: 0}}
                     acting={[[-1, 'gentle']] as never} lookY={-0.6 * look} pitch={-0.1 * look} {...rigProps(HANDS)} />
@@ -103,7 +103,7 @@ export const Stage: React.FC<{t: number; cam: Cam3; preset: PaintedPreset; seed:
   const chars: Char3[] = people.map((q) => {
     const at = at3(cam, q.pos, q.height ?? 1.75), plan = pickPlan(all, at);
     return {id: q.id, pos: q.pos, height: q.height, noShadow: q.noShadow, keyDir: charKey3(plan, q.pos, cam, preset.keyDir),
-      render: (p) => <LampstandStyle close={close}><Lit plan={plan} at={at} shadow={false} shade={q.shade} dim={dim}>{q.draw(p)}</Lit></LampstandStyle>};
+      render: (p) => <LampstandStyle hands="classic" close={close}><Lit plan={plan} at={at} shadow={false} shade={q.shade} dim={dim}>{q.draw(p)}</Lit></LampstandStyle>};
   });
   return (
     <Wrap t={t} seed={seed} grade={grade} particles={particles}>
@@ -230,7 +230,7 @@ export const Rivals: React.FC<{t: number}> = ({t}) => {
   const ots = 1 - ease((t - (T.knew - 0.25)) / 0.6);
   return (
     <Stage t={t} cam={cam} preset={HALL_P} seed="d5" grade="covenant" plans={plans} set={<PalaceHall t={t} noCols />} people={people} dim={0.5}>
-      {ots > 0.01 && <Over><LampstandStyle><OtsShoulder look={RIVAL_A} side="left" t={t} scale={2.35} y={3020} blur={4} dim={0.35} seed={41} drift={-560 * (1 - ots)} /></LampstandStyle></Over>}
+      {ots > 0.01 && <Over><LampstandStyle hands="classic"><OtsShoulder look={RIVAL_A} side="left" t={t} scale={2.35} y={3020} blur={4} dim={0.35} seed={41} drift={-560 * (1 - ots)} /></LampstandStyle></Over>}
       <Label text="DANIEL 6:4" at={T.rivals + 0.05} until={CUT.s6} x={540} y={230} anchor="middle" size={56} t={t} />
     </Stage>
   );
@@ -300,7 +300,7 @@ const Flat: React.FC<{t: number; seed: string; grade?: Grade; light?: {color: st
 /** a person drawn flat, lit by ONE light plan made for where they stand */
 const Lit2: React.FC<{x: number; y: number; k: number; az: number; height: number; kind: LightKind; close?: boolean; children: React.ReactNode}> = ({x, y, k, az, height, kind, close, children}) => {
   const view = viewFromFigure(x, y, k), plan = lightPlan({view, from: {az, height, kind}});
-  return <LampstandStyle close={close}><Lit plan={plan} at={atOfPx(view, x, y)} shadow={false} dim={false}>{children}</Lit></LampstandStyle>;
+  return <LampstandStyle hands="classic" close={close}><Lit plan={plan} at={atOfPx(view, x, y)} shadow={false} dim={false}>{children}</Lit></LampstandStyle>;
 };
 const bump = (t: number, a: number, b: number) => (t <= a || t >= b ? 0 : Math.sin(((t - a) / (b - a)) * Math.PI));
 

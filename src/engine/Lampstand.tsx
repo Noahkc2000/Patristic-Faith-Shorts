@@ -43,6 +43,13 @@ export const LAMPSTAND_STYLE = {
 };
 /** MCU and closer: hands at true size. */
 export const LAMPSTAND_STYLE_CLOSE = {...LAMPSTAND_STYLE, handSize: 1.0};
+/** REAL HANDS (owner 2026-12-21: "they look like wooden puppet hands ... make this a skill and new implementation for all
+ *  people no more unrealistic hands"). The FLESH look of the true hand model: no ink line across the wrist (on a bare arm the
+ *  hand is one piece of skin with the forearm), the lines between fingers in dark skin tone instead of black ink, one shadow
+ *  tone per finger bone and on the palm, knuckle dimples and joint creases, a thinner outline, slimmer fingers. It is ON for
+ *  every figure drawn through <LampstandStyle>. A video finished before this date passes `hands="classic"` so it renders
+ *  exactly as it was. Skill: .claude/skills/real-hands/. Sheet: comps `FleshHandTest`, `FleshHandTest2`. */
+export const LAMPSTAND_FLESH = {handLook: 'flesh' as const, handStock: 1.16};
 export type LampstandStyleValue = typeof LAMPSTAND_STYLE;
 
 /** pick the hand size from how tall the figure is on screen (px, feet to crown) */
@@ -50,10 +57,13 @@ export const lampStyleFor = (figurePx: number): LampstandStyleValue => (figurePx
 
 /** `proportion` (Ultra T07, opt-in, waiting for the owner's pick): 'grown' | 'adult' | 'tall' or your own bundle. It changes how
  *  grown-up every figure inside reads (head against body, neck, shoulders, arms, hands, feet); LampRig keeps the figure's height. */
-export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; proportion?: ProportionName | Proportion; children: React.ReactNode}> = ({close, figurePx, proportion, children}) => {
+export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; proportion?: ProportionName | Proportion; hands?: 'flesh' | 'classic'; children: React.ReactNode}> = ({close, figurePx, proportion, hands = 'flesh', children}) => {
   const base = figurePx !== undefined ? lampStyleFor(figurePx) : close ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE;
   const pp = proportionOf(proportion);
-  const value = React.useMemo(() => (pp && pp.name !== 'storybook' ? {...base, proportion: pp} : base), [base, pp]);
+  const value = React.useMemo(() => {
+    const v = pp && pp.name !== 'storybook' ? {...base, proportion: pp} : base;
+    return hands === 'flesh' ? {...v, ...LAMPSTAND_FLESH} : v;
+  }, [base, pp, hands]);
   return <CharacterStyleContext.Provider value={value}>{children}</CharacterStyleContext.Provider>;
 };
 
@@ -246,6 +256,7 @@ export const LAMPSTAND_APPROVED: {what: string; where: string; since: string}[] 
   {what: 'one wind per shot on the robe hem', where: 'LampRig wind=', since: '2026-12-18'},
   {what: 'natural arm solver: elbows at the sides for NAMED poses too, free hand hangs relaxed, hand stops at the face edge', where: 'LampRig armSolve=', since: '2026-12-18'},
   {what: 'hand detail by size: a held prop never cuts the wrist, small hands get thicker lines and fewer details (a fix under the defined-hands rule)', where: 'style handDetail', since: '2026-12-19'},
+  {what: 'real hands (the flesh look): no wrist line on a bare arm, skin-tone finger lines, shaded finger bones and palm, slimmer fingers', where: 'LampstandStyle (hands="classic" pins a finished video)', since: '2026-12-21'},
 ];
 /** APPROVED, but used PER SHOT, not inside the switch: it needs the shot's own camera and light, which a single figure
  *  does not know. Every NEW video wraps each figure in it. (Kept apart from LAMPSTAND_APPROVED, which lists rig switches.) */

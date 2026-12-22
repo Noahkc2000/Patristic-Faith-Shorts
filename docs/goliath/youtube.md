@@ -12,7 +12,11 @@ stones on the ground, David's bundle hanging from a straight arm and his staff h
 him and grip the brim (the published video crosses his arms for two frames there); (4) the lead-up to the hit: David is
 now SEEN whirling the sling (0:37.3 to 0:38.3) and casting the stone (0:39.6 to 0:40.5) before it lands, with the sling's
 sound under it.
-**Sixth pass, the armor is turned down (same day): THE FILE TO UPLOAD is now `out/goliath/goliath_hook5_final.mp4`** (phone copy
+**Seventh pass, hands and the fall (same day): THE FILE TO UPLOAD is now `out/goliath/goliath_hook6_final.mp4`** (phone copy
+`goliath_hook6_final_phone.mp4`). Real hands in every shot, Saul's arms behind the helmet, a sharp far bank at the brook, the
+fall filmed nearer, Saul's coat as scale. Same voice, same words, same length. Notes: v3_notes.md, seventh pass.
+
+**Sixth pass, the armor is turned down (same day): the file was `out/goliath/goliath_hook5_final.mp4`** (phone copy
 `goliath_hook5_final_phone.mp4`). Owner: David walks in bare-headed and then "took it off", which made no sense. Two sentences
 were voiced again (same narrator, same model) and spliced into the same 3.4 seconds, so every other word is where it was:
 **"King Saul gave him his own armor. David wouldn't wear it."** The picture is one new shot (0:19 to 0:22.5): Saul holds his

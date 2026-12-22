@@ -198,3 +198,44 @@ whether the line could say David did not have armor.
   outside 18.9 to 22.7 s the new mix differs from the old by less than -60 dB.
 - **Said plainly.** The text has David put the armor on and then take it off (17:38-39). The video now shows only the
   refusal. "Wouldn't wear it" is true to "I cannot go with these"; it does not claim he never tried it.
+
+## Seventh pass (2026-12-21): hands, the helmet, the brook, the fall, and an accuracy audit
+
+Owner: Saul's "arms are showing through" the helmet; "unblur and make it alot more clear the grass and sky" at the brook;
+hands "look like wooden puppet hands"; change what is needed about Goliath's fall; "is all clothing on people accurate? is
+all the weight ... accurate ... as well as all the physics and movements?" File: `out/goliath/goliath_hook6_final.mp4`.
+The published video (`GoliathVideoV3`) is untouched; every change is behind the `RecutLook` context or in a re-cut-only shot.
+
+- **Hands (every shot).** The flesh look (`handLook: 'flesh'`, `handStock: 1.16`; skill `real-hands`): no line across a bare
+  wrist, skin-tone lines between fingers, a shadow side on each finger bone and the palm, slimmer fingers, a shadow band down
+  bare arms. Switched on for the whole re-cut in `Frame3D` and for the brook's close hands.
+- **Saul's helmet (`B8y`).** His arms now pass BEHIND the bowl; the hands hold it by its sides (the heel of each hand shows
+  past the rim, the thumbs come over the bronze). Draw order: Saul, his arms, the helmet, the thumbs, David.
+- **The brook (`B10V3`).** The far bank was a blurred group. In the re-cut it is drawn sharp: a sky with three clouds, the far
+  ridge with folds and terrace lines, the tents with a lit and a shadow side, a nearer slope, seven oaks, and the near
+  bank's grass without the soft filter.
+- **The fall (`B18x` in place of `B18`).** Camera 5 m away and lower (24 mm), the whole giant in frame from knees to
+  face-down. Same knock-out physics (limp onto his knees, the trunk tips under gravity alone and lands on "fell"). New: the
+  arms hang to where down is and flop out on landing, a shadow under the knees and then under the body, dust thrown out low
+  beside him in flat puffs, one short ground shake on the landing, the helmet stays on.
+- **Clothing audit.**
+  - Goliath: bronze helmet, coat of scale, bronze greaves, javelin between his shoulders, spear, sword, shield-bearer
+    before him (17:5-7, 41, 45). Kept.
+  - Saul: his coat was drawn as ring MAIL. Mail is centuries later than about 1000 BC, and 17:38 uses the same word as for
+    Goliath's coat. Changed to scale in his one shot. Gold circlet and purple-red robe are our choice (the text gives none).
+  - David: knee-length undyed tunic, belt, sandals, staff, bag, sling (17:40). Kept. Ruddy hair (17:42). Kept.
+  - Soldiers: tunics, some leather caps, spears. Kept. Philistine far figures wear a plain cap; the feathered headdress of
+    the Egyptian reliefs is about 150 years earlier and was left out on purpose.
+- **Builds.** Goliath 2.9 m and broad (build 1.32; "six cubits and a span", 17:4, Hebrew text), Saul 1.95 m (taller than
+  any of the people, 9:2), David 1.55 m and slim (a youth, 17:33, 42). Kept as they were.
+- **Movement, left as it is and why.** David's last step into the camp closes while his body is still slowing (the walk
+  check counts it as a slide; by eye it reads as a stop). The background soldiers still use the old `spear` pose that folds
+  the elbow in; they are small and far. Both are in the list of things not done.
+- **Added the same day after the owner's questions** ("are the feet of goliath realistic when falling?", "never make body
+  parts look mechanical or like they are dummy or puppet legs and arms", "make the same enhancements ... as you did with the
+  arms"): the fallen giant had NO lower legs or feet (the kneeling rig hides them). `B18x` now draws them: seen lying out
+  behind him as he goes over, flicking up once when the chest lands, then still; each is one simple leg with a bronze rim
+  on the shin side and a plain rounded shoe. The lens went from 24 to 20.5 mm so he fits from helmet to
+  toes. And every bare-legged person in the re-cut (David, Goliath, the bearer, soldiers) now has a simple leg that
+  narrows gently, with a soft shadow side and a rounded shoe with one strap, in place of a straight stick with three bars
+  (the flesh look, `Person.tsx`). Kept simple on the owner's word: no calf muscles, no toes; the same family on everyone.

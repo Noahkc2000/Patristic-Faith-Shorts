@@ -1,7 +1,7 @@
 /* QA sheet for the ONE SWITCH (src/engine/Lampstand.tsx, Ultra T04).
    LEFT  = a scene that only set the basic storybook style and used a plain CharacterRig (what a video that forgets the
            opt-ins looks like).
-   RIGHT = the same call written with <LampstandStyle> + <LampRig> + lampLook(), and nothing else. */
+   RIGHT = the same call written with <LampstandStyle hands="classic"> + <LampRig> + lampLook(), and nothing else. */
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {CharacterRig} from './CharacterRig';
@@ -53,7 +53,7 @@ export const LampstandSwitchTest: React.FC<{page?: number}> = ({page = 0}) => {
             <CharacterStyleContext.Provider value={BASIC}>
               <CharacterRig {...common} x={270} look={r.look} />
             </CharacterStyleContext.Provider>
-            <LampstandStyle>
+            <LampstandStyle hands="classic">
               <LampRig {...common} x={810} look={lampLook(r.look)} wind={WIND} mann={r.hands || r.pose ? undefined : lampMannerisms(common.seed, 0, 20, {holy: r.holy})} />
             </LampstandStyle>
           </React.Fragment>

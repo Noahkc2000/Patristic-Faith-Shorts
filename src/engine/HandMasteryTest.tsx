@@ -52,7 +52,8 @@ const cells = (t: number): Cell[][] => [[
     hands={{l: [-124, -260], r: [124, -260]}} handShape={{l: 'palmUp', r: 'palmUp'}} trueHand={{l: {slender: true, size: 0.93}, r: {slender: true, size: 0.93}}} />},
 ]];
 
-export const HandMasteryTest: React.FC<{page?: number; size?: number}> = ({page = 0, size = 1}) => {
+/** `flesh` (2026-12-21): pages 0 and 1 show the TRUE hands on the left and the FLESH look on the right (skill real-hands) */
+export const HandMasteryTest: React.FC<{page?: number; size?: number; flesh?: boolean}> = ({page = 0, size = 1, flesh = false}) => {
   const t = useCurrentFrame() / 30 + 1;
   if (page === 3) {
     const strips: [TrueHandKind, TrueHandKind, string][] = [['relaxed', 'fist', 'CLOSE: relaxed → fist'], ['fist', 'open', 'OPEN: fist → open'], ['open', 'point', 'open → point']];
@@ -94,13 +95,13 @@ export const HandMasteryTest: React.FC<{page?: number; size?: number}> = ({page 
           {[DAVID, GALILEAN_WOMAN, GOLIATH].map((look, r) => opts.map(([lab, s], c) => (
             <g key={`${r}${c}`}>
               <svg x={c * 270} y={r * 640} width={270} height={620} viewBox="-230 -800 460 1060">
-                <CharacterStyleContext.Provider value={{...BASE, handModel: s === null ? undefined : 'true', handSize: s ?? 1}}>
+                <CharacterStyleContext.Provider value={{...BASE, handModel: s === null ? undefined : 'true', handSize: s ?? 1, ...(flesh && c >= 2 ? {handLook: 'flesh' as const, handStock: 1.16} : {})}}>
                   <Person look={look} x={0} y={0} t={t} seed={3 + r} pose={r === 2 ? 'spear' : 'idle'} roundShoulders elbowsAtSides
                     hands={r === 2 ? {l: [-112, -250], r: [128, -330]} : {l: [-104, -218], r: [150, -270]}} handShape={r === 2 ? undefined : {r: 'palmUp'}}
                     hold={r === 2 ? {r: <GiantSpear up={760} down={300} />} : undefined} trueHand={r === 1 ? {l: {slender: true}, r: {slender: true}} : undefined} />
                 </CharacterStyleContext.Provider>
               </svg>
-              <text x={c * 270 + 135} y={r * 640 + 40} fontSize={30} textAnchor="middle" fontFamily="Montserrat" fontWeight={800}>{lab}</text>
+              <text x={c * 270 + 135} y={r * 640 + 40} fontSize={30} textAnchor="middle" fontFamily="Montserrat" fontWeight={800}>{flesh ? (c < 2 ? 'BEFORE' : 'NOW') : lab}</text>
             </g>
           )))}
         </svg>
@@ -111,13 +112,13 @@ export const HandMasteryTest: React.FC<{page?: number; size?: number}> = ({page 
   return (
     <AbsoluteFill style={{background: '#E8DDC6'}}>
       <svg width={1080} height={1920} viewBox="0 0 1080 1920">
-        <text x={270} y={44} fontSize={34} textAnchor="middle" fontFamily="Montserrat" fontWeight={800}>OLD (defined)</text>
-        <text x={810} y={44} fontSize={34} textAnchor="middle" fontFamily="Montserrat" fontWeight={800}>TRUE HANDS</text>
+        <text x={270} y={44} fontSize={34} textAnchor="middle" fontFamily="Montserrat" fontWeight={800}>{flesh ? 'BEFORE (true hands)' : 'OLD (defined)'}</text>
+        <text x={810} y={44} fontSize={34} textAnchor="middle" fontFamily="Montserrat" fontWeight={800}>{flesh ? 'NOW (flesh look)' : 'TRUE HANDS'}</text>
         {rows.map((c, i) => (
           <g key={i}>
             {[false, true].map((tr) => (
               <svg key={String(tr)} x={tr ? 540 : 0} y={60 + i * 310} width={540} height={300} viewBox={c.view} preserveAspectRatio="xMidYMid meet">
-                <CharacterStyleContext.Provider value={{...BASE, handModel: tr ? 'true' : undefined, handSize: size}}>{c.render()}</CharacterStyleContext.Provider>
+                <CharacterStyleContext.Provider value={flesh ? {...BASE, handModel: 'true', handSize: size, ...(tr ? {handLook: 'flesh' as const, handStock: 1.16} : {})} : {...BASE, handModel: tr ? 'true' : undefined, handSize: size}}>{c.render()}</CharacterStyleContext.Provider>
               </svg>
             ))}
             <text x={540} y={60 + i * 310 + 26} fontSize={22} textAnchor="middle" fontFamily="Montserrat" fontWeight={700} fill="#5A3A20">{c.label}</text>

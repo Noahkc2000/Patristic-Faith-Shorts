@@ -203,7 +203,7 @@ export const ToldHim: Shot = ({t}) => {
   ];
   return (
     <FStage t={t} cam={cam} seed="f8" horizon={horizonOf(cam)} people={people} set={<Dura t={t} heat={0.2} />}>
-      <Over><LampstandStyle>
+      <Over><LampstandStyle hands="classic">
         <OtsShoulder look={KING} side="left" t={t} scale={2.5} y={3150} blur={4} dim={0.45} seed={71} drift={-30 * c01((t - CUT.s8) / 2.8)} />
       </LampstandStyle></Over>
     </FStage>

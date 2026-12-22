@@ -41,7 +41,7 @@ const Sheet: React.FC<{silhouette?: boolean}> = ({silhouette}) => {
           {silhouette ? 'BODIES THAT BEND · silhouette test' : 'BODIES THAT BEND · twelve poses (1 = the old stiff body)'}
         </text>
         {/* a plumb line under each figure: where the middle of the feet is */}
-        <LampstandStyle>
+        <LampstandStyle hands="classic">
           {CELLS.map((c, i) => {
             const col = i % 4, row = Math.floor(i / 4);
             const cx = 135 + col * 270, fy = 640 + row * 610;
@@ -71,7 +71,7 @@ const Motion: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: '#EDE3CC'}}>
       <svg width={1080} height={1920}>
         <text x={540} y={54} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={800} fontSize={30} fill={INK}>BODIES THAT BEND · weight shifts in motion</text>
-        <LampstandStyle>
+        <LampstandStyle hands="classic">
           <LampRig x={270} y={880} scale={0.72} t={t} seed={3} look={lampLook(PETER_GOSPEL)} />
           <LampRig x={810} y={880} scale={0.72} t={t} seed={9} look={lampLook(PETER_GOSPEL)} spine={stanceAt(keys, t)} weight={false} />
           <LampRig x={270} y={1800} scale={0.72} t={t} seed={14} look={lampLook(FISHERMAN)} spine={idleStance(t + 20, 14, {every: 2.2})} weight={false} pose="talking" />
@@ -88,7 +88,7 @@ const Motion: React.FC = () => {
 const Raw: React.FC = () => (
   <AbsoluteFill style={{backgroundColor: '#EDE3CC'}}>
     <svg width={1080} height={1920}>
-      <LampstandStyle>
+      <LampstandStyle hands="classic">
         <Person x={300} y={1500} scale={1.5} t={3} seed={8} look={lampLook(PETER_GOSPEL)} spine={contrapposto(0.8, 'l')} roundShoulders />
         <LampRig x={800} y={1500} scale={1.5} t={3} seed={8} look={lampLook(PETER_GOSPEL)} spine={contrapposto(0.8, 'l')} weight={false} rim={false} />
       </LampstandStyle>

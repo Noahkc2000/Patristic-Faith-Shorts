@@ -113,7 +113,7 @@ export const FStage: React.FC<{t: number; cam: Cam3; preset?: PaintedPreset; see
     if (q.raw) return {id: q.id, pos: q.pos, height: q.height, noShadow: true, render: q.draw};
     const at = at3(cam, q.pos, q.height ?? 1.75), plan = pickPlan(all, at);
     return {id: q.id, pos: q.pos, height: q.height, noShadow: q.noShadow, keyDir: charKey3(plan, q.pos, cam, preset.keyDir),
-      render: (p) => <LampstandStyle close={close}><Lit plan={plan} at={at} shadow={false} shade={q.shade} dim={dim}>{q.draw(p)}</Lit></LampstandStyle>};
+      render: (p) => <LampstandStyle hands="classic" close={close}><Lit plan={plan} at={at} shadow={false} shade={q.shade} dim={dim}>{q.draw(p)}</Lit></LampstandStyle>};
   });
   return (
     <AbsoluteFill>

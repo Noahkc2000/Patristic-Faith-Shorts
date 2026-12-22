@@ -86,6 +86,15 @@ def check(text, path):
                 issues.append(('WARN', 'this new video draws <Person>/<CharacterRig> without src/engine/Lampstand.tsx — use '
                                '<LampstandStyle> + <LampRig> + lampLook() so every approved rig upgrade is on (round shoulders, real hair, '
                                'clean beards, true hands, real arms, 3/4 heads, inertial blending)'))
+            # REAL HANDS (owner 2026-12-21, skill real-hands): a new video that builds its own style object instead of
+            # <LampstandStyle> must switch the flesh look on itself, or its hands are the old "wooden puppet" ones.
+            if re.search(r"handModel:\s*'true'", full) and 'handLook' not in full and 'LampstandStyle' not in full:
+                issues.append(('WARN', "this new video sets handModel: 'true' in its own style but not the flesh look — add "
+                               "handLook: 'flesh', handStock: 1.16 (or draw people inside <LampstandStyle>): no wrist line, "
+                               'skin-tone finger lines, shaded fingers (skill real-hands; owner 2026-12-21 "no more unrealistic hands")'))
+            if mm.group(1) not in ('cana', 'daniel80', 'furnace') and re.search(r'<LampstandStyle[^>]*hands="classic"', full):
+                issues.append(('WARN', 'hands="classic" on <LampstandStyle> in a NEW video — that pin is only for videos finished '
+                               'before 2026-12-21. Remove it so the people get the real hands (skill real-hands)'))
             # ONE LIGHT PLAN (Ultra T21, approved by the owner 2026-12-20): figures in a new video read the shot's one light
             if '<LampRig' in full and not re.search(r'<Lit\b|lightPlan3?\(|lampPlans3\(|pickPlan\(', full):
                 issues.append(('WARN', 'this new video draws <LampRig> people with no light plan — make ONE plan per shot '

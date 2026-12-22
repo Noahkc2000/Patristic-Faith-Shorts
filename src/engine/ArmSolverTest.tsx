@@ -48,7 +48,7 @@ const Motion: React.FC = () => {
     <AbsoluteFill style={{backgroundColor: '#EDE3CC'}}>
       <svg width={1080} height={1920}>
         <text x={540} y={54} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={800} fontSize={30} fill={INK}>ARM SOLVER · motion (natural)</text>
-        <LampstandStyle>
+        <LampstandStyle hands="classic">
           <LampRig x={270} y={860} scale={0.7} t={t} seed={3} look={lampLook(PETER_GOSPEL)} poses={SWEEP_POSES} />
           <LampRig x={810} y={860} scale={0.7} t={t} seed={9} look={lampLook(GALILEAN_WOMAN)} hands={{l: REST_L, r: sweep(40, -400, 170, 190, 0)}} handShape={{r: 'open'}} />
           <LampRig x={270} y={1780} scale={0.7} t={t} seed={14} look={lampLook(FISHERMAN)} hands={{l: sweep(-60, -330, 120, 90, 1), r: sweep(60, -330, 120, 90, 2.6)}} />
@@ -68,7 +68,7 @@ export const ArmSolverTest: React.FC<{page?: number}> = ({page = 0}) => {
       <svg width={1080} height={1920}>
         <text x={540} y={54} textAnchor="middle" fontFamily="Montserrat, sans-serif" fontWeight={800} fontSize={30} fill={INK}>ARM SOLVER · left of each pair = old · right = natural</text>
         <line x1={540} y1={80} x2={540} y2={1900} stroke={INK} strokeOpacity={0.25} strokeWidth={2} />
-        <LampstandStyle>
+        <LampstandStyle hands="classic">
           {cells.map((c, i) => {
             const col = i % 2, row = Math.floor(i / 2);
             const cx = 270 + col * 540, y = 500 + row * 455;

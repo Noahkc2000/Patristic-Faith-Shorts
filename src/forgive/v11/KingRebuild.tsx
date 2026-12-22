@@ -151,7 +151,7 @@ const View: React.FC<{t: number; cam: Cam3; preset: PaintedPreset; seed: string;
     </Wrap>
   );
 };
-const person = (id: string, pos: V3, draw: (p: {x: number; y: number; scale: number}) => React.ReactNode): Char3 => ({id, pos, render: (p) => <LampstandStyle>{draw(p)}</LampstandStyle>});
+const person = (id: string, pos: V3, draw: (p: {x: number; y: number; scale: number}) => React.ReactNode): Char3 => ({id, pos, render: (p) => <LampstandStyle hands="classic">{draw(p)}</LampstandStyle>});
 
 /* the servant, standing still or walking, drawn from the front (he comes toward the lens) or from behind */
 const servantChar = (t: number, o: {back?: boolean; lookUp?: number; lookBack?: number; headBack?: number; acting: [number, string, number?][]}): Char3 => {
@@ -207,7 +207,7 @@ const HallShot: React.FC<{t: number; after?: boolean}> = ({t, after}) => {
         acting: FACE});
   return (
     <View t={t} cam={after ? camN5(t) : camN2(t)} preset={HALL_P} seed="k2" grade={after ? 'revelation' : 'covenant'} set={<Hall t={t} heap={!after} />} chars={[servant]}>
-      {(after || t > ST.turn0) && <Over><LampstandStyle><OtsShoulder look={lampLook(KING)} side="left" t={t} scale={2.3} y={3080} blur={5} dim={0.3} seed={91}
+      {(after || t > ST.turn0) && <Over><LampstandStyle hands="classic"><OtsShoulder look={lampLook(KING)} side="left" t={t} scale={2.3} y={3080} blur={5} dim={0.3} seed={91}
         drift={after ? 6 * (t - KR.n5) : -620 * (1 - ease((t - ST.turn0) / (ST.peak - ST.turn0)))} /></LampstandStyle></Over>}
       {after
         ? <KeyWord text="HE TAKES THE LOSS" at={T.whole - 0.05} until={KR.end} x={540} y={0.19 * 1920} size={84} motion="stamp" t={t} />

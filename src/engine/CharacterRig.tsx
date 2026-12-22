@@ -99,6 +99,9 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
   /** with `kneelLegs`: screen degrees the body tips about the KNEES (− = toward screen-left). The knees stay planted on the
    *  ground; thighs, tunic, torso and arms rotate (a limp fall forward from kneeling). 0 = upright. */
   kneelTip?: number;
+  /** with `kneelLegs`: `false` leaves out the two knee caps drawn on the ground, for a shot that draws the knees, shins and
+   *  feet itself (a body that ends face-down needs its lower legs: Goliath's fall, `B18x`). Default = drawn, as before. */
+  kneelCaps?: boolean;
   /** contact-shadow darkness (0.35–0.55) */
   shadowOpacity?: number;
   rim?: boolean;
@@ -132,7 +135,7 @@ export type CharacterRigProps = Omit<ActingPersonProps, 'acting' | 'pose'> & {
 export const CharacterRig: React.FC<CharacterRigProps> = ({
   lift = 0, shadow: shadowIn = true, feetHidden = false, shadowOpacity: shadowOpacityIn, rim: rimIn, rimWidth: rimWidthIn, breathe = true, blinks = true, darts = true,
   weight = true, follow = true, snap = true, motion, plane = 1, formLight: formLightIn, formDepth: formDepthIn, bounce: bounceIn, lightWrap: lightWrapIn, light: lightIn,
-  acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, kneelLegs, kneelTip = 0, ...p
+  acting, pose: poseIn, emotion, actionAt, pointAt, pointHand = 'r', speaking = false, voiceAmp, turns, lines, bio: bioIn, kneelLegs, kneelTip = 0, kneelCaps = true, ...p
 }) => {
   const shadow = shadowIn && !feetHidden;
   // LIGHT PLAN (opt-in, T21): inside a <Lit> wrapper the plan supplies what the props leave out; with no plan the old defaults stand
@@ -357,7 +360,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
           const tipT = KL && kneelTip ? `rotate(${kneelTip} ${x} ${y - 24 * scale})` : '';
           return (
             <g>
-              {KL && <g transform={`translate(${x} ${y}) scale(${scale * sgnFlip} ${scale})`}>{[-1, 1].map((sd) => <g key={sd}>
+              {KL && kneelCaps && <g transform={`translate(${x} ${y}) scale(${scale * sgnFlip} ${scale})`}>{[-1, 1].map((sd) => <g key={sd}>
                 <ellipse cx={sd * 57} cy={-24} rx={38} ry={24} fill={look.greaves ?? look.skin} stroke={INK} strokeWidth={7} />
                 {look.greaves && <path d={`M ${sd * 57 - 22} -34 Q ${sd * 57} -44 ${sd * 57 + 22} -34`} fill="none" stroke="#E8C07A" strokeWidth={5} strokeLinecap="round" opacity={0.85} />}
                 {look.greaves && <path d={`M ${sd * 57 - 28} -12 Q ${sd * 57} -2 ${sd * 57 + 28} -12`} fill="none" stroke="#7A5222" strokeWidth={6} strokeLinecap="round" opacity={0.6} />}

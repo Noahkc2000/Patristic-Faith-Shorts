@@ -1359,3 +1359,67 @@ one beat confused him (armor from nowhere; "is goliath sauls son?"; now the helm
 7. **A full render of this video takes seven minutes; a splice took longer and slipped frames.** Copy-splicing H.264 with
    B-frames at a cut is fragile (a seek lands on the keyframe before, a raw stream loses its timing). Splice only when a full
    render is long, and then check the frame count and eight frames against the old file.
+
+## Goliath re-cut 3: hands, the helmet, the fall (owner 2026-12-21: "wooden puppet hands ... a recurring skill that we really need to work on and perfect")
+
+1. **A correct hand can still look carved.** The true hand model had the right bones and still read as wood, for four
+   reasons that have nothing to do with shape: a black line across the wrist (a joint = a part bolted on), black lines
+   between the fingers (slats), one flat fill (a cut-out), fat fingers (a glove). The fix is the FLESH look
+   (`handLook: 'flesh'`, skill real-hands), now ON for everyone drawn through `<LampstandStyle>`.
+2. **On a bare arm the hand is drawn OVER the forearm's end.** Drawing the arm over the hand's heel leaves a line across the
+   wrist however the colours are matched. The hand goes on top, with a tapering piece of skin back onto the forearm that is
+   outlined on its sides only.
+3. **Lines inside a body part are dark SKIN, not ink.** Ink is for the outside edge. This is the same rule as the 2026-12-04
+   close-up hand ("no dark ink lines inside a hand"), now built into the model instead of left to each shot.
+4. **An arm must not show through the thing it holds up.** Saul's forearms were painted over the helmet's bowl. Order: body,
+   arms, the thing, then the thumbs and finger tips that come over its edge; the hands sit on the thing's SIDES, with the
+   heel of each hand just showing beyond its rim.
+5. **A far view the shot looks AT is drawn sharp.** The brook's far bank was a blurred group and read as a smear. Blur only a
+   thing nearer than the subject, or for a true focus pull. A sharp far view needs its own detail: a sky with clouds that
+   have form, a ridge with folds, tents with a lit and a shadow side, trees with trunks.
+6. **A re-cut-only look is a React context, not a copy of the shot.** `RecutLook` (GoliathKitV3) lets a shot that the
+   published video also uses draw differently in the re-cut, with the published picture untouched (golden check PASS).
+7. **A fall filmed from high and far is a dot tipping over.** The giant was thumb-sized and ended as a dark lump under a
+   blurred cloud. Now: the camera 5 m away and lower, the whole body in frame from knees to face-down.
+8. **A lying body is as LONG as the figure is tall.** At 2.9 m the fallen giant filled the whole width of the tall frame and
+   was cut at the helmet, then at the knees. Work out the lying length before choosing the lens (28 mm became 24 mm).
+9. **A limp body: the arms hang to where DOWN is.** Hands resting on the lap while the trunk tips read as a statue falling.
+   The hands now swing to wherever down is in the body's own frame, a few frames late, shorten as the ground comes up, and
+   flop out to the sides on landing.
+10. **Dust goes BESIDE the body, low, in crisp flat puffs.** A blurred cloud over the body hid the one thing the line is
+    about. And keep the helmet on when the head underneath is a plain dark shape: seen from behind, the bare head read as a
+    black ball and the bronze helmet is what says "Goliath".
+11. **Check armor against the DATE, not only the verse.** Saul wore ring mail. Mail is centuries later than 1000 BC; the
+    Hebrew word in 17:38 is the same as for Goliath's coat (scale). When a look says `armor: 'mail'` for anyone before about
+    300 BC, change it to scale.
+12. **The owner asked three "is it accurate?" questions in one message (clothes, builds, movement).** Answer each one by
+    one in the delivery, with what was checked and what was changed, not with "all good".
+13. **THE WHOLE BODY, EVERY TIME (owner, same day: "are the feet of goliath realistic when falling at least fixed as well?
+    you need to think more when editing my videos").** I rebuilt the fall (camera, arms, shadow, dust) and never asked where
+    his legs were. The kneeling rig draws two knee caps and hides the shins, so the giant who landed on his face had NO lower
+    legs and NO feet: the body ended at the knees, with one knee cap left lying by itself. The owner found it, not me.
+    Before any shot of a body in an unusual position (lying, fallen, kneeling, carried, seated, seen from behind) is called
+    done, go down the body out loud: head, neck, both shoulders, both arms, both hands, trunk, hips, both thighs, both
+    knees, both shins, both FEET. For each: is it drawn, is it attached, where does it rest, what does it do when the body
+    lands? A part the rig does not draw in that pose is drawn by the shot (`kneelCaps={false}` + the shot's own legs in `B18x`).
+14. **What a real body does when it pitches forward off its knees:** the thighs lever the shins up, so the feet flick off
+    the ground once as the chest lands, then drop and lie still with the soles up and the toes turned out. The knee is a
+    BEND in one leg, never a ball between two parts (a round outlined knee cap on a lying leg read as a puppet joint).
+15. **Adding the legs made the body longer than the frame again.** Every added part changes the framing: re-check that
+    the whole subject is inside the frame after each change (24 mm became 20.5 mm).
+16. **"Never make body parts look mechanical or like they are dummy or puppet legs and arms" (owner, same day).** My first
+    fallen legs had two bars across each calf, a hard half of bronze and a round outlined knee cap: segments and a ball
+    joint, exactly the puppet look. Redrawn as ONE leg of flesh: the calf swells and narrows, a soft shadow below and light
+    above, the greave only as a rim, the foot with a heel and toes. The tells and their fixes are a table in skill
+    real-hands section 6.
+17. **When one limb gets better, the other limbs get the same without being asked** (owner: "make the same enhancements and
+    changes as you did with the arms"). The rig's bare leg was a straight line of one width with three bars at the ankle
+    and a brown oval for a foot. The flesh look now draws it as a shaped, shaded leg with a real foot. After improving any
+    body part, list the other body parts and ask whether each now looks worse beside it.
+18. **Natural does not mean detailed (owner, same day: "simple legs without too much attention to detail on calves and all
+    that. I just want the legs and the shoes to look consistent with all people and to look natural"; "not exact same shoes
+    but similar animations and looks").** I answered "no puppet legs" with a calf muscle, ankle bones, a knee crease and a
+    foot with toes, on a storybook figure whose face is two ovals. The fix for "mechanical" is the right simple shape and
+    soft shading, in the SAME family on every person: one leg that narrows a little, a shadow side, a plain rounded shoe
+    with one strap. Match the level of detail of the rest of the figure, and check a new body part beside two OTHER people
+    in the video before keeping it.

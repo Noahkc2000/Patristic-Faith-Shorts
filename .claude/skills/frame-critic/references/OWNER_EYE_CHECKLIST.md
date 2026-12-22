@@ -46,6 +46,19 @@ TOP REPEAT OFFENDERS — check these first, on every shot
 - [ ] Is there a gesture the moment does not need? Take it out. (2 — moral, prayer v2)
 
 ## 2. Hands
+- [ ] WOODEN PUPPET HANDS? Crop every hand over 40 px at full size: a black line across a bare wrist, black lines between
+      the fingers, one flat fill, fat fingers, a resting hand held flat, two hands the same = wooden. New videos get the
+      flesh look from the one switch; a video with its own style adds `handLook: 'flesh', handStock: 1.16`. Skill
+      real-hands. (5 — moral v1.1, manger, goliath v2, mastery brief, goliath re-cut 2026-12-21: "wooden puppet hands")
+- [ ] MECHANICAL OR PUPPET LIMBS? A ball or circle at a knee or elbow, a limb of one width, bars across a limb, a black
+      line across a wrist or ankle, a dark oval for a foot, a body that falls like a board. Any one = fix it. Skill
+      real-hands section 6. (goliath re-cut 2026-12-21: "never make body parts look mechanical or like they are dummy or
+      puppet legs and arms")
+- [ ] A BODY IN AN UNUSUAL POSITION (fallen, lying, kneeling, carried, seated, from behind): go down it part by part, head
+      to both FEET. Is every part drawn and attached? A kneeling or lying rig may leave out the shins and feet. (goliath
+      re-cut 2026-12-21: the fallen giant had no lower legs; the owner found it: "you need to think more")
+- [ ] Does an ARM show through the thing it holds up (a helmet, a jar, a scroll)? The thing is held by its sides or from
+      behind: body, arms, the thing, then the thumbs over its edge. (goliath re-cut 2026-12-21, Saul's helmet)
 - [ ] Count the fingers on every hand taller than 40 px. Four fingers and a thumb, separated. No mittens, no blobs. (5 —
       moral v1.1, joseph thumbnail, assessment, goliath v2, mastery brief)
 - [ ] Is the hand the right size for the forearm and the person (a baby's hand is tiny)? (3 — manger, moral, mastery brief)

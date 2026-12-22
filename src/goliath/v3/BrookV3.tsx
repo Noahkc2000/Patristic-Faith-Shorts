@@ -13,6 +13,7 @@ import {AbsoluteFill} from 'remotion';
 import {Label, Stamp, Wrap, clamp, lerp, smooth} from '../../joseph/JosephScenes';
 import {TRUE_HANDS, blendPose, drawTrueHand, prep, type HandPose3, type TrueHandKind} from '../../characters/HandModel';
 import {ShotProps, T} from '../goliathTimes';
+import {RecutLook} from './GoliathKitV3';
 
 type P2 = [number, number];
 const W = 1080;
@@ -297,7 +298,62 @@ const Splash: React.FC<{p: P2; t: number; at: number}> = ({p, t, at}) => {
 
 /* ---------------- the shot ---------------- */
 /** `thumb` (thumbnail only; the video never passes it): no labels, and an extra layer drawn into the water's reflection */
+/** the FLESH hand look (re-cut): where shadows fall (down and right: the sun is upper left) in a hand's own frame */
+const downIn = (angDeg: number, side: number): P2 => { const a = (angDeg * Math.PI) / 180; return [0.6 * Math.cos(a) + 0.8 * Math.sin(a), (-0.6 * Math.sin(a) + 0.8 * Math.cos(a)) * side]; };
+/** the re-cut's far side (owner 2026-12-21: "unblur and make it a lot more clear the grass and sky"): the same valley drawn
+ *  SHARP. Distance is shown the way a painter shows it, paler and lower in contrast, never by a blur: a sky with real cloud
+ *  forms, the far ridge with a lit and a shaded face, terraces, the tents of the two camps with their shadow sides, oaks. */
+const FarValleySharp: React.FC<{t: number}> = ({t}) => {
+  const cloud = (cx: number, cy: number, s: number, k: number) => {
+    const x = cx + ((t * 5 * k) % 1500);
+    return (
+      <g key={`${cx}`} transform={`translate(${x > 1300 ? x - 1500 : x} ${cy}) scale(${s})`}>
+        <path d="M -150 20 Q -160 -12 -118 -18 Q -112 -58 -62 -52 Q -40 -92 14 -74 Q 46 -104 92 -70 Q 140 -72 146 -28 Q 176 -18 160 20 Z" fill="#FFFFFF" />
+        <path d="M -150 20 Q -156 0 -128 -6 Q -80 8 -20 -2 Q 50 12 110 -4 Q 150 -6 160 20 Z" fill="#C9D6E2" />
+        <path d="M -100 -22 Q -84 -44 -58 -40 M -24 -66 Q 6 -78 30 -62 M 70 -60 Q 100 -70 124 -44" stroke="#E4ECF2" strokeWidth={5} fill="none" strokeLinecap="round" />
+      </g>
+    );
+  };
+  return (
+    <g>
+      <defs>
+        <linearGradient id="b10skyS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5E9ACD" /><stop offset="0.6" stopColor="#A9CCE6" /><stop offset="1" stopColor="#E6EEF0" /></linearGradient>
+        <linearGradient id="b10ridge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#C2BB92" /><stop offset="1" stopColor="#ACA676" /></linearGradient>
+        <linearGradient id="b10slope" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#A9A572" /><stop offset="1" stopColor="#B2A76E" /></linearGradient>
+      </defs>
+      <rect x={-120} y={-160} width={1320} height={500} fill="url(#b10skyS)" />
+      {cloud(140, 108, 0.5, 1)}{cloud(600, 84, 0.62, 0.7)}{cloud(1000, 112, 0.44, 1.2)}
+      {/* the far ridge: a lit face and shaded folds, pale with distance */}
+      <path d="M -120 250 Q 60 176 200 190 Q 330 150 520 196 Q 690 160 820 150 Q 1010 150 1200 190 L 1200 420 L -120 420 Z" fill="url(#b10ridge)" stroke="#8E8A62" strokeWidth={2.5} />
+      {[[150, 196, 60, 70], [430, 180, 70, 90], [760, 160, 80, 100], [1010, 164, 60, 90]].map(([x, y, w, h], i) => (
+        <path key={`fd${i}`} d={`M ${x} ${y} q ${w * 0.5} ${h * 0.5} ${w * 0.2} ${h} l ${w * 0.9} 0 q ${-w * 0.1} ${-h * 0.6} ${-w * 1.1} ${-h} Z`} fill="#9C9870" opacity={0.5} />
+      ))}
+      {Array.from({length: 5}).map((_, i) => <path key={`tc${i}`} d={`M -120 ${222 + i * 16} Q 300 ${196 + i * 15} 640 ${214 + i * 14} Q 900 ${198 + i * 15} 1200 ${220 + i * 14}`} stroke="#9A956A" strokeWidth={1.6} fill="none" opacity={0.55} />)}
+      {/* the camps far up the slope: tents with a shadow side */}
+      {Array.from({length: 14}).map((_, i) => { const x = 60 + i * 80 + rnd(i, 70) * 30, y = 238 + rnd(i, 71) * 20, s = 0.85 + rnd(i, 75) * 0.4;
+        return <g key={`tn${i}`} transform={`translate(${x} ${y}) scale(${s})`}>
+          <path d="M -15 0 L 0 -18 L 15 0 Z" fill="#F2ECDA" stroke="#6E6648" strokeWidth={1.6} strokeLinejoin="round" />
+          <path d="M 0 -18 L 15 0 L 4 0 Z" fill="#C9C0A2" />
+          <path d="M 0 -18 L 0 -23" stroke="#5A5238" strokeWidth={1.4} />
+        </g>; })}
+      {/* the nearer slope down to the brook */}
+      <path d="M -120 300 Q 300 250 640 270 Q 900 255 1200 280 L 1200 420 L -120 420 Z" fill="url(#b10slope)" stroke="#8A8658" strokeWidth={2.5} />
+      {Array.from({length: 46}).map((_, i) => { const x = -100 + rnd(i, 76) * 1280, y = 286 + rnd(i, 77) * 40;
+        return <path key={`sg${i}`} d={`M ${x} ${y} q 3 -9 7 0 q 3 -8 7 0`} stroke="#8C8E50" strokeWidth={1.8} fill="none" strokeLinecap="round" />; })}
+      {/* oaks and terebinths on the slope: a trunk, a canopy with a lit top and a shaded underside, a ground shadow */}
+      {Array.from({length: 7}).map((_, i) => { const x = 40 + i * 170 + rnd(i, 72) * 60, y = 296 + rnd(i, 73) * 18, r = 24 + rnd(i, 74) * 12;
+        return <g key={`tr${i}`}>
+          <ellipse cx={x + r * 0.5} cy={y + r * 0.92} rx={r * 1.1} ry={r * 0.2} fill="#6E6E40" opacity={0.5} />
+          <path d={`M ${x - 3} ${y + r * 0.9} L ${x - 2} ${y + r * 0.2} L ${x + 3} ${y + r * 0.2} L ${x + 4} ${y + r * 0.9} Z`} fill="#5A4630" stroke="#3A2E1E" strokeWidth={1.4} />
+          <path d={`M ${x - r} ${y + r * 0.2} Q ${x - r * 1.15} ${y - r * 0.5} ${x - r * 0.45} ${y - r * 0.75} Q ${x} ${y - r * 1.15} ${x + r * 0.5} ${y - r * 0.72} Q ${x + r * 1.2} ${y - r * 0.4} ${x + r} ${y + r * 0.2} Q ${x} ${y + r * 0.45} ${x - r} ${y + r * 0.2} Z`} fill="#6F8040" stroke="#3E4A24" strokeWidth={2} strokeLinejoin="round" />
+          <path d={`M ${x - r * 0.9} ${y + r * 0.14} Q ${x} ${y + r * 0.02} ${x + r * 0.95} ${y + r * 0.12} Q ${x} ${y + r * 0.42} ${x - r * 0.9} ${y + r * 0.14} Z`} fill="#55662E" />
+          <path d={`M ${x - r * 0.5} ${y - r * 0.5} Q ${x - r * 0.1} ${y - r * 0.85} ${x + r * 0.3} ${y - r * 0.6}`} stroke="#93A455" strokeWidth={3.2} fill="none" strokeLinecap="round" />
+        </g>; })}
+    </g>
+  );
+};
 export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> = ({t, thumb}) => {
+  const recut = React.useContext(RecutLook);
   const st = t - B10V3_AT;
   // camera: a slow push toward the water with a breath of handheld (he is crouched, so a little bob with his breathing)
   const z = 1 + 0.045 * ease3(st / 3.4);
@@ -321,7 +377,8 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
     ang = (Math.atan2(Wr[1] - E[1], Wr[0] - E[0]) * 180) / Math.PI;
   }
   const pose = handPose(RIGHT_PLAN, t, ph.roll);
-  const rh = drawTrueHand(pose, {skin: SKIN, shade: SKIN_SH, ink: INK, inkW: 6, innerW: 2.6, L: Ldip, uid: 'b10r'}, ph.held > 0, 'r');
+  const rh = drawTrueHand(pose, {skin: SKIN, shade: SKIN_SH, ink: INK, inkW: 6, innerW: 2.6, L: Ldip, uid: 'b10r',
+    ...(recut ? {flesh: {down: downIn(ang, -1), wrist: {back: 0, w: Ldip * 0.17, ink: 6, at: [0, 0] as P2}}} : {})}, ph.held > 0, 'r');
   const stoneW: P2 = add(Wr, rot([rh.anchor[0], -rh.anchor[1]], ang));
 
   // ---- left hand: holds the near-left lip of the bag open; a small tug as each stone lands ----
@@ -329,7 +386,8 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
   const lipL = mouthPt(196);
   const angL = -64 + 2 * Math.sin(t * 1.4);
   const poseL = prep({...TRUE_HANDS.hook, stock: STOCK, slender: true, roll: 18, flex: 8, prepared: false}, 0.07);
-  const lh = drawTrueHand(poseL, {skin: SKIN, shade: SKIN_SH, ink: INK, inkW: 6, innerW: 2.6, L: 290, uid: 'b10l'}, true, 'l');
+  const lh = drawTrueHand(poseL, {skin: SKIN, shade: SKIN_SH, ink: INK, inkW: 6, innerW: 2.6, L: 290, uid: 'b10l',
+    ...(recut ? {flesh: {down: downIn(angL, 1), wrist: {back: 0, w: 49, ink: 6, at: [0, 0] as P2}}} : {})}, true, 'l');
   const WrL: P2 = sub(add(lipL, [6, 10 + 4 * jig]), rot([lh.anchor[0], lh.anchor[1]], angL));
   const EL: P2 = add(WrL, mulv(sub([-220, 2200], WrL), 1100 / len(sub([-220, 2200], WrL))));
 
@@ -411,7 +469,8 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
           </defs>
           <g transform={camT}>
             {/* ---- beyond the far bank: the valley, soft with distance (the camps far up the slopes) ---- */}
-            <g filter="url(#b10far)">
+            {recut && <FarValleySharp t={t} />}
+            <g filter="url(#b10far)" display={recut ? 'none' : undefined}>
               <rect x={-120} y={-120} width={1320} height={460} fill="url(#b10sky)" />
               <path d="M -120 250 Q 200 150 520 196 Q 820 150 1200 190 L 1200 420 L -120 420 Z" fill="#B7AE86" />
               <path d="M -120 300 Q 300 250 640 270 Q 900 255 1200 280 L 1200 420 L -120 420 Z" fill="#A7A070" />
@@ -420,7 +479,7 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
             </g>
             {/* ---- the far bank: dry grass on top, a damp cut face down to the water ---- */}
             <path d={`M -120 330 Q 300 300 600 322 Q 860 302 1200 330 L 1200 ${yFar(1200)} ${edgePath(yFar, W + 80, -80, -20).replace(/^M/, 'L')} Z`} fill="url(#b10bank)" />
-            <g filter="url(#b10soft)">
+            <g filter={recut ? undefined : 'url(#b10soft)'}>
               {FAR_PEB.map((p) => <Pebble key={`fp${p.i}`} p={p} ink={1.6} />)}
               {/* grass tufts: 5–7 tapered blades each (shadow tone behind, lit tone in front), green near the damp edge and
                   straw-dry higher up, a few wild-oat seed heads; the whole tuft bends from its base in the breeze */}

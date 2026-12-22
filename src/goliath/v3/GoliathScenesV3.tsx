@@ -849,6 +849,127 @@ export const B18: React.FC<ShotProps> = ({t}) => {
   return <Frame3D cam={cam} t={t} seed="v3b18" grade="trial" chars={[gol, dav, bearerChar(cam, t, {X: BEAR_C.X + 3.2, Z: BEAR_C.Z + 2.6}, {turn: 0.2}), ...armyChars(cam, t)]} />;
 };
 
+/* ---- B18x (re-cut, owner 2026-12-21: "anything else you would edit, enhance or change about goliath's fall then go ahead"):
+   the same fall, NEARER and HEAVIER. The published picture was a high wide shot: the giant was the size of a thumb, he tipped
+   like a statue with his hands on his lap, nothing marked where his knees met the ground, and he ended as a dark shape under
+   a blurred cloud. Here the camera stands 5 m from him (he is about twice as large; David is still in the picture, small and
+   upright, far left). The physics is the published knock-out (limp on his knees, the trunk tips under gravity alone and lands
+   on "fell"), with what a limp body does added to it:
+   - the arms HANG: they swing to wherever down is as the trunk tips, a few frames late, and flop forward on the ground after;
+   - a contact shadow under the knees and, as he comes down, under the whole body (he never floats);
+   - his LOWER LEGS AND FEET: seen lying out behind him as he goes over, flicking up once when the chest lands;
+   - the helmet STAYS ON (seen from behind it is still plainly Goliath; a bare dark head read as a black ball) and the
+     ground takes one short shake on the landing;
+   - the dust is kicked out low along the ground in crisp flat puffs beside him, never a blur over him. */
+export const B18x: React.FC<ShotProps> = ({t}) => {
+  const k = sineEase((t - 41.61) / 2.0);
+  const ko = koState(t);
+  const after = t - KO_FACE;
+  const cam = shake(lookCam(at3(8.0 - 0.25 * k, 13.0, 3.7 - 0.5 * k), at3(1.5, 15.7, 0.75), 20.5, [0.5, 0.335]), t, KO_FACE, 5, 6);
+  const tipNow = ko.tip, tipLate = koState(t - 0.08).tip;
+  // limp arms: where "down" is in his own frame (he is drawn mirrored), a moment late; on the ground they flop forward
+  const aL = (tipLate * Math.PI) / 180, LEN = 196 * lerp(1, 0.6, smooth(tipLate / 86)), SH = -418;   // the ground stops a hanging hand: the arm folds as he comes down
+  const flop = smooth(after / 0.2);
+  const hang = (sx: number, fx: number, fy: number): P2 => [lerp(sx + Math.sin(aL) * LEN * 0.92, fx, flop), lerp(SH + Math.cos(aL) * LEN, fy, flop)];
+  const hands = {l: hang(-92, -188, -520), r: hang(96, 196, -470)};   // on the ground: both arms sprawled out to his sides, the way a limp body lands
+  // HIS LOWER LEGS AND FEET (owner 2026-12-21: "are the feet of goliath realistic when falling?" They were not drawn at all:
+  // the kneeling rig shows two knee caps and hides the shins behind him, so the body that landed ended at the knees). The
+  // knees stay where they are planted; as the trunk goes over, the shins and feet are seen lying out BEHIND him along the
+  // ground; when the chest hits, the feet flick up off the ground once and drop (a real body does this: the thighs lever the
+  // shins up about the knees), then lie still with the soles up and the toes turned out.
+  const legs = (x: number, y: number, s: number) => {
+    const a = (-tipNow * Math.PI) / 180, rev = smooth((tipNow - 6) / 60);
+    const kick = after > 0 ? 17 * Math.exp(-after * 6.5) * Math.abs(Math.cos(after * 9.5)) : 0;
+    const SK = GOLIATH.skin, GR = '#B8833A', LS = 156 * rev, FL = 86 * rev;
+    const lying = after > -0.02, EX = lying ? 30 : 0;   // lying: the calf runs on over the end of the thigh, so the knee is a bend in ONE leg, never a ball joint
+    return [1, -1].map((sd) => {
+      // the bottom of this thigh in the rig, carried round the knees with the trunk (the rig is mirrored: local +x is screen-left)
+      const vx = -sd * 57 * s, vy = -6 * s;
+      const kx = x + (vx * Math.cos(a) - vy * Math.sin(a)), ky = y - 24 * s + (vx * Math.sin(a) + vy * Math.cos(a));
+      const far = ky < y - 24 * s;
+      return (
+        <g key={sd}>
+          {rev > 0.02 && <ellipse cx={kx + (LS * 0.6) * s} cy={ky + 38 * s} rx={(LS * 0.75 + 46) * s} ry={10 * s} fill="#1E180E" opacity={0.26 * rev} />}
+          <g transform={`translate(${kx} ${ky}) rotate(${-kick * (far ? 0.8 : 1)}) scale(${s * (far ? 0.94 : 1)})`}>
+            {rev > 0.02 && <g>
+              {/* the foot: lying on its top, the sole up, toes turned a little outward */}
+              <g transform={`translate(${LS} 0) rotate(${far ? -14 : 16})`} opacity={clamp((rev - 0.45) / 0.25)}>
+                {/* a plain rounded shoe like everyone's in the video (not a detailed foot), seen lying on its side, with one
+                    thong over the instep */}
+                <ellipse cx={FL * 0.5 - 6} cy={0} rx={FL * 0.5 + 10} ry={19} fill="#4A2E1A" stroke="#16110C" strokeWidth={6} />
+                <path d={`M ${FL * 0.3} -17 Q ${FL * 0.42} 0 ${FL * 0.32} 17`} stroke="#7A5634" strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.9} />
+              </g>
+              {/* the calf, with the edge of the bronze greave that wraps the front of the shin showing along the ground side */}
+              {/* ONE leg of flesh (owner 2026-12-21: "never make body parts look mechanical or like they are dummy or puppet legs
+                  and arms"): no bands across it, no ball at the knee. The calf muscle swells on the upper side and narrows to the
+                  ankle; the under side lies almost straight on the ground; form comes from a soft shadow below and a soft light
+                  above; the bronze greave that covers the front of the shin shows only as a rim along the ground side. */}
+              <path d={`M ${-EX} -35 L -6 -35 Q ${LS * 0.45} -37 ${LS + 4} -24 L ${LS + 4} 24 Q ${LS * 0.45} 37 -4 35 L ${-EX} 35 ${lying ? '' : 'Q -16 0 -6 -35'} Z`} fill={SK} stroke="#16110C" strokeWidth={6} strokeLinejoin="round" />
+              {lying && <rect x={-EX - 6} y={-31} width={12} height={62} fill={SK} />}
+              <path d={`M ${-EX} 12 Q ${LS * 0.45} 16 ${LS + 2} 9 L ${LS + 2} 21 Q ${LS * 0.45} 34 -4 32 L ${-EX} 32 Z`} fill="#3A1A0A" opacity={0.2} />
+              <path d={`M ${LS * 0.12} 24 Q ${LS * 0.5} 26 ${LS * 0.9} 16 L ${LS * 0.9} 21 Q ${LS * 0.5} 33 ${LS * 0.12} 32 Z`} fill={GR} />
+            </g>}
+            {/* the knee: its bronze cap, as the rig drew it while he knelt */}
+            {rev < 0.98 && <g opacity={1 - rev}>
+              <ellipse cx={0} cy={0} rx={38} ry={24} fill={GR} stroke="#16110C" strokeWidth={7} />
+              <path d="M -22 -10 Q 0 -20 22 -10" fill="none" stroke="#E8C07A" strokeWidth={5} strokeLinecap="round" opacity={0.85} />
+            </g>}
+          </g>
+        </g>
+      );
+    });
+  };
+  const gol: Char3 = hero('goliath', GOL_C.X, GOL_C.Z, H_GOL, (x, y, s) => {
+    const headX = x - 640 * s;
+    const down = clamp(tipNow / 86);
+    return (
+      <g>
+        {/* contact: under the knees while he kneels, spreading under the body as it comes down */}
+        <ellipse cx={x - 20 * s - 250 * s * down} cy={y + 6 * s} rx={(150 + 300 * down) * s} ry={(26 + 8 * down) * s} fill="#1E180E" opacity={0.3} />
+        {after <= -0.02 && legs(x, y, s)}
+        <Rig3 look={golLook(GOLIATH)} x={x} y={y} scale={s} t={t} seed={41} flip shadow={false} back={after > -0.02}
+          pose="kneel" kneelLegs kneelCaps={false} kneelTip={-ko.tip} actionAt={KO_IMP + KO_SNAP} hands={hands} handShape={{l: 'relaxed', r: 'relaxed'}} aim={[-0.3, 0.4]}
+          acting={[[-1, 'prayerful', 1]] as Acting} light={SUN} blinks={false} breathe={false} />
+        {(() => {
+          const t0s = KO_IMP + 0.05, kk = clamp((t - t0s) / 0.75), a2 = -90 * kk * kk;
+          return <g transform={`translate(${x + 120 * s} ${y + (6 + 105 * kk) * s}) scale(${s}) rotate(${a2 + 8 * Math.exp(-Math.max(0, t - t0s - 0.75) * 8) * Math.sin(Math.max(0, t - t0s - 0.75) * 25)})`}>
+            <rect x={-11} y={-640} width={22} height={640} rx={8} fill="#7A5634" stroke="#16110C" strokeWidth={5} />
+            <path d="M 0 -800 Q 30 -720 12 -650 L -12 -650 Q -30 -720 0 -800 Z" fill="#5E6266" stroke="#16110C" strokeWidth={5} />
+          </g>;
+        })()}
+        {after > -0.02 && legs(x, y, s)}
+        {/* the dust: flat puffs thrown out along the ground from under him on the landing, each with a lit top; they roll outward,
+            rise a little, thin and are gone in about a second. Beside the body, never over it. */}
+        {after > -0.03 && Array.from({length: 14}).map((_, i) => {
+          const v = Math.max(0, after + 0.03), kk = 1 - Math.exp(-v * 3.4);
+          const along = i / 13;                                               // 0 head ... 1 knees
+          const ahead = i < 4;                                                // four are thrown out AHEAD of his head; the rest leave on the camera's side
+          const bx = headX + along * 620 * s;
+          const cx = ahead ? headX - (70 + 60 * i + 150 * kk * (0.5 + h01(i, 3))) * s : bx + (h01(i, 3) - 0.5) * 60 * s - (1 - along) * 60 * s * kk;
+          const cy = ahead ? y - (20 + 30 * h01(i, 4)) * s - 30 * s * kk * h01(i, 5) : y + (96 + 80 * kk * (0.6 + 0.4 * h01(i, 4))) * s - 16 * s * kk * h01(i, 5);
+          const r = (26 + h01(i, 2) * 26) * (0.6 + 1.3 * kk) * s;
+          const op = clamp(v / 0.05) * (0.5 * (1 - smooth((v - 0.25) / 0.9))) * (0.7 + 0.3 * h01(i, 6));
+          if (op < 0.01) return null;
+          return (
+            <g key={i} opacity={op}>
+              <ellipse cx={cx} cy={cy} rx={r * 1.5} ry={r * 0.6} fill="#CDBB8E" />
+              <ellipse cx={cx - r * 0.2} cy={cy - r * 0.16} rx={r * 1.05} ry={r * 0.34} fill="#E9DCB6" />
+            </g>
+          );
+        })}
+      </g>
+    );
+  }, {cam, noShadow: true});
+  const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => (
+    <g>
+      <Rig3 look={DAVID} x={x} y={y} scale={s} t={t} seed={71} holy hands={{l: DAV_HANG_L, r: [125, -390]}} handShape={{r: 'fist', l: 'relaxed'}} elbowsAtSides
+        fl={DAV_LIFE} hemAt={x} light={SUN} formLight bounce="#E0C08A" turn={0.35} turnMode="threeQuarter" />
+      <HangingSling id="v4s18" t={t} t0={T.giant - 0.1} s={s} anchor={() => [x + 128 * s, y - 384 * s] as P2} />
+    </g>
+  ), {cam});
+  return <Frame3D cam={cam} t={t} seed="v3b18" grade="trial" chars={[gol, dav, bearerChar(cam, t, {X: BEAR_C.X + 3.2, Z: BEAR_C.Z + 2.6}, {turn: 0.2}), ...armyChars(cam, t)]} />;
+};
+
 /* ============================== B19 (43.62 → 45.77): stillness — the sling slips from his fingers; he looks up ============================== */
 export const B19: React.FC<ShotProps> = ({t}) => {
   const cam = frameFig(DAV, H_DAV, 24, 1.3, 65, 1650, 380, 0.46);
@@ -1136,18 +1257,33 @@ export const B8y: React.FC<ShotProps> = ({t}) => {
   // the helmet, in Saul's own units (brim centre): at his belly -> held out toward the boy -> drawn back
   const offer = smooth((t - (TR.king + 0.3)) / 0.8), back = smooth((t - (TR.wouldnt + 0.12)) / 0.5);
   const o = offer * (1 - back);
-  const hx = -6 - 30 * o, hy = -236 - 62 * o + 14 * back * offer, rot = -9 * o;
+  const hx = -6 - 30 * o, hy = -226 - 44 * o + 12 * back * offer, rot = -9 * o;
   const hs = Df.s, w = (136 * hs) / Sf.s;                                    // the helmet is drawn at the size it had in the published shots
-  const HL: P2 = [hx - w, hy - 30], HR: P2 = [hx + w, hy - 30];
+  // owner 2026-12-21: "his arms are showing through it ... it should be behind or on the side of it". He holds it by the SIDES
+  // of the bowl: the arms are drawn BEHIND the helmet, the hands end at its two edges, the four fingers are on the far side and
+  // only the two thumbs lie over the near side of the bronze.
+  const HL: P2 = [hx - w * 0.93, hy - 36], HR: P2 = [hx + w * 0.93, hy - 36];
   const sHands = {l: HL, r: HR};
-  const sElb = {l: [lerp(-120, -90, o), lerp(-316, -312, o)] as P2, r: [120, -316] as P2};
+  const sElb = {l: [lerp(-132, -152, o), lerp(-296, -306, o)] as P2, r: [lerp(132, 116, o), lerp(-296, -300, o)] as P2};
   const toScr = (p: P2): P2 => [Sf.x + p[0] * Sf.s, Sf.y + p[1] * Sf.s];
-  const fingers = (h: P2, sgn: number) => (
-    <g>
-      {[0, 1, 2, 3].map((i) => {
-        const u = Sf.s * 0.86, fy = h[1] + (-26 + i * 14) * u, len = (36 - Math.abs(i - 1.2) * 4) * u, th = 12.5 * u;
-        const x0 = h[0] + sgn * 8 * u, x1 = h[0] - sgn * len;
-        return <rect key={i} x={Math.min(x0, x1)} y={fy} width={Math.abs(x1 - x0)} height={th} rx={th / 2} fill={SAUL.skin} stroke="#1B1611" strokeWidth={Math.max(1.6, 3.4 * u)} />;
+  const SK = SAUL.skin, SKD = '#00000030';
+  /** in the helmet's own units (brim centre 0,0; the bowl is 138 each way): the heel of each hand at the edge, behind the bronze */
+  const heels = <g>{[-1, 1].map((sg) => <ellipse key={sg} cx={sg * 139} cy={-34} rx={17} ry={27} fill={SK} stroke="#1B1611" strokeWidth={5} />)}</g>;
+  /** ... and the two thumbs over its near side, pointing in and up */
+  const thumbs = (
+    <g strokeLinecap="round">
+      {[-1, 1].map((sg) => {
+        const a: P2 = [sg * 137, -22], b: P2 = [sg * 100, -56];
+        return (
+          <g key={sg}>
+            <path d={`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]}`} stroke="#1B1611" strokeWidth={27} />
+            <path d={`M ${a[0]} ${a[1]} L ${b[0]} ${b[1]}`} stroke={SK} strokeWidth={19} />
+            <path d={`M ${a[0] + 2} ${a[1] + 4} L ${b[0] + 2} ${b[1] + 4}`} stroke={SKD} strokeWidth={11} />
+            <path d={`M ${a[0] - 1} ${a[1] - 2} L ${b[0] - 1} ${b[1] - 2}`} stroke={SK} strokeWidth={14} />
+            <ellipse cx={b[0] + sg * 3} cy={b[1] + 2} rx={7.5} ry={5.5} transform={`rotate(${sg * 42} ${b[0] + sg * 3} ${b[1] + 2})`} fill="#F1D2B4" stroke="#00000040" strokeWidth={1.2} opacity={0.85} />
+            <path d={`M ${a[0] - sg * 13} ${a[1] - 21} q ${-sg * 2} 6 ${sg * 3} 11`} stroke="#00000048" strokeWidth={2} fill="none" />
+          </g>
+        );
       })}
     </g>
   );
@@ -1158,15 +1294,16 @@ export const B8y: React.FC<ShotProps> = ({t}) => {
   const dHands = {l: [-104, -218] as P2, r: [lerp(104, 136, up) + 26 * Math.sin(up * Math.PI), lerp(-218, -408, up)] as P2};
   const pair: Char3 = {id: 'pair', pos: at3(DAV_CAMP.X, DAV_CAMP.Z), render: () => {
     // his belt alone: the studded strap apron of the mail shirt is Roman, a thousand years late (the same trap as Goliath's)
-    const sRig = {look: {...SAUL, apron: 'none'} as Look, x: Sf.x - 5 * o * Sf.s, y: Sf.y, scale: Sf.s, t, seed: 81, hands: sHands, elbows: sElb, handShape: {l: 'fist', r: 'fist'} as const, fl: SAUL_LIFE_R, light: SUN, formLight: true,
+    const sRig = {look: {...SAUL, apron: 'none', armor: 'scale'} as Look, x: Sf.x - 5 * o * Sf.s, y: Sf.y, scale: Sf.s, t, seed: 81, hands: sHands, elbows: sElb, handShape: {l: 'cup', r: 'cup'} as const, fl: SAUL_LIFE_R, light: SUN, formLight: true,
       turn: -0.3, turnMode: 'threeQuarter' as const, tilt: -0.02 * o};
     const hc = toScr([hx - 5 * o, hy]);
     return (
       <g>
         <Rig3 {...sRig} hemAt={Sf.x} layer="body" />
-        <HelmetProp x={hc[0]} y={hc[1]} s={hs} sy={1.16} rot={rot} />
         <Rig3 {...sRig} layer="arms" feetHidden shadow={false} />
-        {fingers(toScr([HL[0] - 5 * o, HL[1]]), -1)}{fingers(toScr([HR[0] - 5 * o, HR[1]]), 1)}
+        <g transform={`translate(${hc[0]} ${hc[1]}) rotate(${rot}) scale(${hs} ${hs * 1.16})`}>{heels}</g>
+        <HelmetProp x={hc[0]} y={hc[1]} s={hs} sy={1.16} rot={rot} />
+        <g transform={`translate(${hc[0]} ${hc[1]}) rotate(${rot}) scale(${hs} ${hs * 1.16})`}>{thumbs}</g>
         <Rig3 look={DAVID} x={Df.x} y={Df.y} scale={Df.s} t={t} seed={71} holy hands={dHands} elbowsAtSides handShape={{l: 'relaxed', r: up > 0.45 ? 'open' : 'relaxed'}} palmOut={{r: up > 0.45}}
           fl={DAV_LIFE_R} hemAt={Df.x} turn={0.3 + shake} turnMode="threeQuarter" light={SUN} formLight />
       </g>

@@ -72,7 +72,7 @@ const Stage: React.FC<{t: number; cam: Cam3; preset: PaintedPreset; seed: string
   const chars: Char3[] = people.map((q) => {
     const at = at3(cam, q.pos, q.height ?? 1.75), plan = pickPlan(all, at);
     return {id: q.id, pos: q.pos, height: q.height, keyDir: charKey3(plan, q.pos, cam, preset.keyDir),
-      render: (p) => <LampstandStyle close={close}><Lit plan={plan} at={at} shadow={false} shade={q.shade} dim={dim}>{q.draw(p)}</Lit></LampstandStyle>};
+      render: (p) => <LampstandStyle hands="classic" close={close}><Lit plan={plan} at={at} shadow={false} shade={q.shade} dim={dim}>{q.draw(p)}</Lit></LampstandStyle>};
   });
   return (
     <Wrap t={t} seed={seed} grade={grade} particles={particles}>
@@ -88,7 +88,7 @@ const Stage: React.FC<{t: number; cam: Cam3; preset: PaintedPreset; seed: string
 const Lit2: React.FC<{x: number; y: number; k: number; az?: number; height?: number; kind?: LightKind; close?: boolean; children: React.ReactNode}> =
 ({x, y, k, az = 55, height = 24, kind = 'lowSun', close, children}) => {
   const view = viewFromFigure(x, y, k), plan = lightPlan({view, from: {az, height, kind}});
-  return <LampstandStyle close={close}><Lit plan={plan} at={atOfPx(view, x, y)} shadow={false} dim={false}>{children}</Lit></LampstandStyle>;
+  return <LampstandStyle hands="classic" close={close}><Lit plan={plan} at={atOfPx(view, x, y)} shadow={false} dim={false}>{children}</Lit></LampstandStyle>;
 };
 /** the courtyard as a soft background for the close shots (no people in it), a slow drift */
 const yardCam = (k: number, a: Cam3, b: Cam3) => mixCam(a, b, k);

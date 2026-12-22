@@ -42,7 +42,7 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
  *  thickness (`limb`), `hand` and `foot` size. `fit` (used by LampRig) rescales the whole figure so it stands as tall as the
  *  storybook figure did, so scenes need no new layout. Presets + measurements: src/characters/Proportions.ts. */
 export type Proportion = {name?: string; headScale?: number; headStretch?: [number, number]; neck?: number; build?: number; limb?: number; hand?: number; foot?: number; fit?: number};
-export const CharacterStyleContext = React.createContext<{proportion?: Proportion; faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handSize?: number; handStock?: number; arms?: 'real';
+export const CharacterStyleContext = React.createContext<{proportion?: Proportion; faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handLook?: 'flesh'; handSize?: number; handStock?: number; arms?: 'real';
   /** Ultra T10 (opt-in): how much of a true hand to draw. 'auto' picks by the hand's size on screen (rig scale x viewZoom):
    *  under 30 px 'far' (index + a three-finger mass + thumb, no inner detail), under 62 px 'mid' (no nails or creases), else 'full';
    *  thin lines never drop under about 1.5 px. `viewZoom` = the camera zoom of the shot when the scene scales the whole stage. */
@@ -1173,6 +1173,48 @@ export const Person: React.FC<PersonProps> = ({
     }
     if (look.short && !look.kilt) {
       const fwS = yb && feetOv ? fw : 1;       // a turned walker with PLANNED feet: legs closer together on screen (Ultra T13)
+      if (styleCtx.handLook === 'flesh') {
+        // NATURAL LEGS (owner 2026-12-21: "never make body parts look mechanical or like they are dummy or puppet legs and arms";
+        // then "simple legs without too much attention to detail on calves ... I just want the legs and the shoes to look
+        // consistent with all people and to look natural"). The old leg was a straight stick of one width with three bars
+        // across the ankle. Now: ONE simple leg that narrows gently from the knee to the ankle, a soft shadow side like the
+        // arms have, no bars, no joint marks; and the SAME plain rounded shoe every robed person wears (same size, same
+        // place, the look's own shoe colour), drawn over the leg's end so the ankle goes into it. Same anchor points as
+        // before, so planted feet stay where the walk planner put them.
+        return (
+          <g>
+            {[-1, 1].map((sd, k) => {
+              const ax = sd * 40 * fwS, ay = -132, bx = sd * 46 * fwS + fdx(k), by = -14 - lift(k);
+              const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L;   // n = toward the viewer's RIGHT of the leg
+              const P = (tt: number, w: number) => `${(ax + dx * tt + nx * w).toFixed(1)} ${(ay + dy * tt + ny * w).toFixed(1)}`;
+              const leg = `M ${P(0, 19)} Q ${P(0.4, 19)} ${P(1, 13)} L ${P(1, -13)} Q ${P(0.4, -19)} ${P(0, -19)} Z`;
+              const cid = `${uid}lg${k}`;
+              return (
+                <g key={sd}>
+                  <defs><clipPath id={cid}><path d={leg} /></clipPath></defs>
+                  <path d={leg} fill={look.skin} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+                  <g clipPath={`url(#${cid})`}><path d={`M ${P(0, 6)} L ${P(1, 4)} L ${P(1, 40)} L ${P(0, 40)} Z`} fill="#3A1A0A" opacity={0.2} /></g>
+                  {look.greaves && (() => {
+                    const gx = sd * 40 * fwS, gy = -126, hx = sd * 46 * fwS + fdx(k), hy = -40 - lift(k);
+                    return (
+                      <g>
+                        <path d={`M ${gx - 19} ${gy} L ${gx + 19} ${gy} L ${hx + 15} ${hy} Q ${hx} ${hy + 8} ${hx - 15} ${hy} Z`} fill={look.greaves} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                        <path d={`M ${gx + sd * 4} ${gy + 8} L ${hx + sd * 4} ${hy - 6}`} stroke={BRONZE_L} strokeWidth={4} strokeLinecap="round" opacity={0.85} />
+                        <path d={`M ${gx + 10} ${gy + 6} L ${hx + 9} ${hy - 4}`} stroke={BRONZE_D} strokeWidth={5} strokeLinecap="round" opacity={0.6} />
+                      </g>
+                    );
+                  })()}
+                  <ellipse cx={sd * 52 * fwS + fdx(k)} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />
+                  {/* a SANDAL, in the same family as the robed people's shoe (owner: "not exact same shoes but similar"): one thong
+                      over the instep and one tie round the ankle, both thin and curved with the limb */}
+                  <path d={`M ${sd * 52 * fwS + fdx(k) - 24} ${-7 - lift(k)} Q ${sd * 52 * fwS + fdx(k)} ${-16 - lift(k)} ${sd * 52 * fwS + fdx(k) + 24} ${-7 - lift(k)}`} stroke={look.skinShade ?? '#A4744C'} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.95} />
+                  <path d={`M ${P(0.84, -13.5)} Q ${(ax + dx * 0.9).toFixed(1)} ${(ay + dy * 0.9 + 5).toFixed(1)} ${P(0.84, 13.5)}`} stroke={col} strokeWidth={4} strokeLinecap="round" fill="none" />
+                </g>
+              );
+            })}
+          </g>
+        );
+      }
       // bare shins + strapped sandals (caligae for soldiers)
       return (
         <g>
@@ -2638,8 +2680,8 @@ export const Person: React.FC<PersonProps> = ({
     const d = DEFAULT_HAND[pose] ?? ['relaxed', 'relaxed'];
     return side < 0 ? d[0] : d[1];
   };
-  const handLayers = (H: Pt, ang: number, side: number): {back: React.ReactNode; front: React.ReactNode} => {
-    if (styleCtx.handModel === 'true') return trueHandLayers(H, ang, side);
+  const handLayers = (H: Pt, ang: number, side: number, bareW?: number): {back: React.ReactNode; front: React.ReactNode} => {
+    if (styleCtx.handModel === 'true') return trueHandLayers(H, ang, side, bareW);
     const k = handKind(side);
     const def = HANDS[k];
     const palm = !!(side < 0 ? palmOut?.l : palmOut?.r);
@@ -2662,7 +2704,7 @@ export const Person: React.FC<PersonProps> = ({
   /** TRUE hands (opt-in): the hand is placed at the wrist (W = H − 16 along the forearm, where the cuff ends) or, for a grip /
    *  pinch / hook, with its held point exactly on H (props are drawn at H). Parts nearer the camera than the held object go in
    *  the FRONT layer (drawn after the prop), clipped at the wrist line so they never cover the cuff. */
-  const trueHandLayers = (H: Pt, ang: number, side: number) => {
+  const trueHandLayers = (H: Pt, ang: number, side: number, bareW?: number) => {
     const o = (side < 0 ? trueHand?.l : trueHand?.r) ?? {};
     const kind = trueKind(o.kind ?? handKind(side));
     const held = (side < 0 ? hold?.l : hold?.r) !== undefined;
@@ -2720,7 +2762,13 @@ export const Person: React.FC<PersonProps> = ({
     const inkW0 = L * 0.075;
     const inkW = detail && detail !== 'full' ? Math.max(inkW0, (detail === 'far' ? 2.0 : 1.9) / ppu) : inkW0;
     const innerW = detail && detail !== 'full' ? Math.max(1.1, inkW0 * 0.42, 1.45 / ppu) : undefined;
-    const d = drawTrueHand(pose, {skin: look.skin, shade: look.skinShade ?? '#00000040', ink: INK, L, uid: `${uid}th`, inkW, innerW, detail, seam: hdm !== undefined}, held, key);
+    // the FLESH look (opt-in `handLook: 'flesh'`): shadows fall down and a little to the right of the picture (the key light is
+    // upper left); turned into this hand's own frame (rotated by the forearm, mirrored for the other side)
+    const fleshOn = styleCtx.handLook === 'flesh';
+    const aR = ang * D2R, sx = 0.3, sy = 0.954;
+    const flesh = fleshOn ? {down: [sx * Math.cos(aR) + sy * Math.sin(aR), (-sx * Math.sin(aR) + sy * Math.cos(aR)) * side] as Pt,
+      ...(bareW !== undefined ? {wrist: {back: 16, w: bareW, ink: OUT}} : {})} : undefined;
+    const d = drawTrueHand(pose, {skin: look.skin, shade: look.skinShade ?? '#00000040', ink: INK, L, uid: `${uid}th`, inkW, innerW, detail, seam: hdm !== undefined, flesh}, held, key);
     const marks = probe ? (() => {
       const pts: Record<string, Pt> = {w: [0, 0], x: [L, 0], h: pose.anchor === 'wrist' ? [16, 0] : d.anchor};
       d.digits.forEach((dg) => dg.pts.forEach((q, i) => { pts[`${i === 0 ? 'a' : 'b'}${dg.finger}`] = q; }));
@@ -2775,7 +2823,9 @@ export const Person: React.FC<PersonProps> = ({
     const sd0 = slv ? (10 + 0) * (0.35 + 0.65 * Math.abs(ux)) : 0, sa = slv ? (slv.swing * Math.PI) / 180 : 0;
     const [qx, qy] = slv ? [Math.sin(sa) * sd0, Math.cos(sa) * sd0] : [0, 0];
     const cuff = `M ${cuffBack[0] + nx * ww} ${cuffBack[1] + ny * ww} L ${W[0] + nx * cuffW + qx} ${W[1] + ny * cuffW + qy} Q ${W[0] + ux * 6 + qx} ${W[1] + uy * 6 + qy} ${W[0] - nx * cuffW + qx} ${W[1] - ny * cuffW + qy} L ${cuffBack[0] - nx * ww} ${cuffBack[1] - ny * ww} Z`;
-    const hand = shrug > 0.5 ? handLayers(A.H, side > 0 ? -12 : 192, -side) : handLayers(A.H, ang, side);
+    // flesh look on a BARE arm: the hand is drawn over the forearm's end and the wrist flows into it (no joint line)
+    const fleshBare = styleCtx.handModel === 'true' && styleCtx.handLook === 'flesh' && sleeve === 'bare' && shrug <= 0.5;
+    const hand = shrug > 0.5 ? handLayers(A.H, side > 0 ? -12 : 192, -side) : handLayers(A.H, ang, side, fleshBare ? ww : undefined);
     const held = side < 0 ? hold?.l : hold?.r;
     if (part === 'upper') {
       // armsBehind: the UPPER arm stays in front at the side of the body (that is what you see from the front); the forearm
@@ -2798,7 +2848,7 @@ export const Person: React.FC<PersonProps> = ({
     return (
       <g key={side} {...pt(side < 0 ? 'armL' : 'armR')}>
         {/* the hand sits behind the sleeve cuff */}
-        {hand.back}
+        {!fleshBare && hand.back}
         <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <path d={fore} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <circle cx={ex} cy={ey} r={we + OUT} fill={INK} />
@@ -2807,6 +2857,18 @@ export const Person: React.FC<PersonProps> = ({
         <path d={fore} fill={col} />
         {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1} fill={col} />}
         <circle cx={ex} cy={ey} r={we} fill={col} />
+        {fleshBare && (() => {
+          // flesh look: one shadow tone down the side of the bare arm away from the light (upper left), like the hand's
+          const band = (P0: Pt, Q0: Pt, w0: number, w1: number) => {
+            const dx = Q0[0] - P0[0], dy = Q0[1] - P0[1], l = Math.hypot(dx, dy) || 1, n: Pt = [-dy / l, dx / l];
+            const s = n[0] * 0.3 + n[1] * 0.954, sg = s >= 0 ? 1 : -1, th = 0.24 + 0.14 * Math.abs(s);
+            const o = (w: number): Pt => [n[0] * sg * w * (1 - th), n[1] * sg * w * (1 - th)];
+            const a = o(w0), b = o(w1);
+            // the limb's own bow (seg bends 3 units along +n): keep the band on it
+            return seg([P0[0] + a[0], P0[1] + a[1]], [Q0[0] + b[0], Q0[1] + b[1]], w0 * th, w1 * th);
+          };
+          return <g fill="#3A1A0A" opacity={0.2}><path d={band(S, A.E, ws, we)} /><path d={band(A.E, W, we, ww)} /></g>;
+        })()}
         {sleeve !== 'bare' && <path d={cuff} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
         {sleeve === 'bare' && (look.armor === 'mail' || look.armor === 'scale' || look.short) && (() => {
           // short sleeve over the upper arm: mail (soldiers) or the tunic's own sleeve
@@ -2814,7 +2876,8 @@ export const Person: React.FC<PersonProps> = ({
           return <path d={seg(S, P, ws + 9, we + 9)} fill={look.armor === 'mail' ? MAIL : look.armor === 'scale' ? BRONZE : look.robe} stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
         })()}
         {/* TRUE hands on bare arms: a skin bridge over the forearm's end line so the wrist flows into the hand */}
-        {styleCtx.handModel === 'true' && sleeve === 'bare' && <path d={seg([W[0] - ux * 7, W[1] - uy * 7], [W[0] + ux * 3, W[1] + uy * 3], ww - 1.5, ww - 2.5)} fill={col} />}
+        {styleCtx.handModel === 'true' && sleeve === 'bare' && !fleshBare && <path d={seg([W[0] - ux * 7, W[1] - uy * 7], [W[0] + ux * 3, W[1] + uy * 3], ww - 1.5, ww - 2.5)} fill={col} />}
+        {fleshBare && hand.back}
         {/* a held prop is parented to the hand: drawn over the palm, under the wrapping fingers */}
         {held !== undefined && !(side < 0 ? holdOver?.l : holdOver?.r) && <g transform={`translate(${hx} ${hy})`} {...pt(side < 0 ? 'holdL' : 'holdR')}>{held}</g>}
         {hand.front}

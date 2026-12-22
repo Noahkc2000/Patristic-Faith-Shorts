@@ -4,6 +4,10 @@ Owner (2026-12-17): hands "too big … not pleasing", positions "awkward", finge
 correct", never mittens. Research + sources + before/after: `docs/research/MASTERY_2026-12/01_HANDS.md`.
 Code: `src/characters/HandModel.tsx` (opt-in). QA comps: `HandMasteryTest` (pages 0–3), `HandMasteryShapes`.
 
+> **2026-12-21: the LOOK of the hand is its own skill now: `.claude/skills/real-hands/`** (no wrist line on a bare arm, skin-tone
+> finger lines, shaded finger bones, slimmer fingers: `handLook: 'flesh'`, ON in `<LampstandStyle>`). This file still decides
+> size, shape and finger timing.
+
 ## 1. Turn it on (every NEW Christian-channel video)
 
 ```tsx

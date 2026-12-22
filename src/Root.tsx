@@ -320,6 +320,9 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ArmSideTest" component={ArmSideTest} durationInFrames={30} fps={FPS} width={W} height={H} />
     <Composition id="HandDefinitionTest" component={HandDefinitionTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="HandMasteryTest" component={HandMasteryTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0, size: 1}} />
+    <Composition id="FleshHandTest" component={HandMasteryTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0, size: 1.15, flesh: true}} />
+    <Composition id="FleshLimbTest" component={HandMasteryTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 2, size: 1.15, flesh: true}} />
+    <Composition id="FleshHandTest2" component={HandMasteryTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 1, size: 1.15, flesh: true}} />
     <Composition id="LampstandSwitchTest" component={LampstandSwitchTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="ArmSolverTest" component={ArmSolverTest} durationInFrames={180} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="SpineBendTest" component={SpineBendTest} durationInFrames={210} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />

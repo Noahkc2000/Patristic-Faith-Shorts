@@ -24,7 +24,7 @@ import {Look} from '../../characters/Person';
 import {Stone} from '../GoliathSets';
 import {GOLIATH} from '../GoliathCast';
 import {Label, Stamp} from '../../joseph/JosephScenes';
-import {ARMY_FIX, GOL_TRUE, DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
+import {ARMY_FIX, RecutLook, GOL_TRUE, DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
 import * as S from './GoliathScenesV3';
 import {SHOTS_GOLIATH_V3} from './GoliathVideoV3';
 import {ShotProps, GOLIATH_TOTAL, tlR} from '../goliathTimes';
@@ -266,6 +266,7 @@ export const SHOTS_GOLIATH_V4: Shot[] = [
     if (sh.C === S.B16a) return [{...sh, C: S.B16ax}, {s: S.CUT_B16C, C: S.B16c, name: 'B16c David: the sling turning, his eyes on the giant'}];
     if (sh.C === S.B16b) return [sh, {s: S.CUT_B16D, C: S.B16d, name: 'B16d the cast: the stone leaves on "stone"'}];
     if (sh.C === S.B17) return [{...sh, s: S.CUT_B17X}];
+    if (sh.C === S.B18) return [{...sh, C: S.B18x, name: 'B18x the fall, nearer: limp arms, a shadow under him, dust along the ground'}];
     return [sh];
   }),
 ];
@@ -290,7 +291,7 @@ export const GoliathVideoV4: React.FC<{hideCaptions?: boolean; noVoice?: boolean
   const t = useCurrentFrame() / FPS;
   return (
     <AbsoluteFill style={{background: '#000'}}>
-      <Body />
+      <RecutLook.Provider value><Body /></RecutLook.Provider>
       {!hideCaptions && (t < CUT_Q
         ? <QuestionHeadline />
         : <Captions tl={tlR} options={CAPTIONS} top={CAPTION_LOCK.top} size={CAPTION_LOCK.size} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />)}

@@ -34,7 +34,7 @@ const NOTHING_KW = {text: 'NOTHING?', at: T.nothing, x: 478, y: 1080, size: 132,
    It is flat art over the picture (drawn after everyone), so it hides what is behind it the way a real shoulder would. */
 const FgBack: React.FC<{look: Look; t: number; x: number; y: number; scale: number; seed: number; blur?: number; dim?: number; tilt?: number}> = ({look, t, x, y, scale, seed, blur = 6, dim = 0.32, tilt = 0}) => (
   <g style={{filter: `blur(${blur}px) brightness(${1 - dim})`}} transform={tilt ? `rotate(${tilt.toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})` : undefined}>
-    <LampstandStyle><LampRig look={look} back x={x} y={y} scale={scale} t={t} seed={seed} hideBelow shadow={false} autoPose={false} darts={false} life={never({groundShadow: false})} /></LampstandStyle>
+    <LampstandStyle hands="classic"><LampRig look={look} back x={x} y={y} scale={scale} t={t} seed={seed} hideBelow shadow={false} autoPose={false} darts={false} life={never({groundShadow: false})} /></LampstandStyle>
   </g>
 );
 
