@@ -1,0 +1,53 @@
+{
+ "_note": "Cold read 34, of script VERSION 13 (rejected), heard once by a fresh small reader, 2026-12-22. Version 13 changed only lines 2 to 4 of version 11: 'Santa Claus means Saint Nicholas. Legend says he saved three sisters from being sold. Their father has lost everything. So young Nicholas throws a bag of gold through their window. At night.' (111 words). THE TEST, written before the reads: version 13 replaces version 11 only if all four listeners give the right message and answer, at most one of the four would have swiped, and no line loses two or more. RESULT: all four would have swiped, all at 'Santa Claus means Saint Nicholas.' Version 13 is rejected; version 11 stays. WHY IT LOST: 'he saved three sisters' tells the outcome before there is a story, so nothing pulls the listener past the name line. This file is NOT named cold_read_<n>.json on purpose: tools/script_gate.py scores the highest-numbered cold_read file against intent.json, and that must be a read of the script itself. The newest read of the script (version 11) is cold_read_30.json. The answer key these four reads were scored with is intent_v13_old.json, written before them.",
+ "message": "A legend says young Nicholas secretly gave gold at night to save three sisters from being sold, and that is why Santa comes at night so only God sees.",
+ "hook_answer": "Partly. The last line says Santa comes at night so only God will see, which suggests the answer is secret giving. But the link between that and the Santa we know (gifts, chimneys) is never drawn, so I am not sure this is the answer to 'Why?'.",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "stated as a fact, no explanation of how the name changed"
+  },
+  {
+   "what": "Legend says he saved three sisters from being sold.",
+   "why": "a legend, so I cannot tell if it is true; the reason the sisters were in danger is not made clear"
+  },
+  {
+   "what": "Their father has lost everything.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through the window at night, three times, to three daughters.",
+   "why": "no reason given for why he chose gold or why he chose the night; only the ending hints at it"
+  },
+  {
+   "what": "The father stays awake, catches Nicholas, who is the young man next door.",
+   "why": "the father stayed awake to find out who was helping, but the reason he has to thank that person is only that he 'has to know who to thank'"
+  },
+  {
+   "what": "Nicholas lifts the father up and makes him promise to tell no one.",
+   "why": "no reason given for the secrecy beyond the last line"
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "the closing claim, stated but not clearly tied to the story or to present-giving"
+  }
+ ],
+ "questions": [
+  "Why were the sisters going to be sold, and who would buy them?",
+  "Why did the father lose everything?",
+  "How did Saint Nicholas turn into Santa Claus?",
+  "Why does giving at night matter, and how does that connect to modern Santa?",
+  "Is the legend true, and what is the source?"
+ ],
+ "lost_at": [
+  "Santa Claus means Saint Nicholas.",
+  "Legend says he saved three sisters from being sold.",
+  "Santa comes at night so only God will see."
+ ],
+ "terms": [
+  "Saint Nicholas (who he is is not explained)",
+  "being sold (sold as what, to whom)"
+ ],
+ "would_stop_at": "Santa Claus means Saint Nicholas.",
+ "felt": "The ending was warm and tidy, but it arrived as a moral and did not clearly answer the 'Why?' I was left with, so it felt like a story that never connected back to Santa."
+}

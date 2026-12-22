@@ -1,0 +1,57 @@
+{
+ "_note": "Cold read 26, of script v11b (119 words): the danger brought forward as in v10, 'who to thank' for 'who is saving them', 'promise' for 'swear', and a last line that answers the question on screen in its own words: 'He still comes at night, so only God will see.' A second fresh small reader, heard once. 2026-12-22. Would NOT have swiped anywhere. THE FOUR LISTENERS OF VERSION 11 TOGETHER (reads 23 to 26): three of four would not have swiped at all (version 9: neither of two; version 10: one of two); all four gave the right answer and all four put Santa in their one-sentence message. The two last lines came out level (one of two lost at the last line in each pair). 11a is taken: it says only what is true of the custom (Santa comes at night), where 11b says the saint himself 'still comes', which part of our audience would not say, and the picture can land its cut back to Santa's window ON the word 'Santa'. The one line still flagged by several (four of the six listeners of versions 10 and 11): 'Legend says a father next door to him has lost everything.' ('who is him?'): version 12 tries 'Legend says his neighbor has lost everything.'",
+ "message": "Saint Nicholas secretly gave gold to a poor father's three daughters at night so they would not be sold, and he asked for no thanks, which is why Santa comes at night.",
+ "hook_answer": "Nicholas gave the gold secretly at night, and wanted only God to see it. The 'why' for Santa coming at night is that he still gives in secret.",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "A father next door has lost everything and is about to sell his three daughters.",
+   "why": "he lost everything; how or why he lost it is not said"
+  },
+  {
+   "what": "Young Nicholas, who is rich, throws a bag of gold through the window at night.",
+   "why": "the narration says he is rich; it does not say why he helps"
+  },
+  {
+   "what": "The first daughter is safe; a second bag and a second daughter follow.",
+   "why": "the bags of gold are the reason, but the narration does not say they paid the debt or how much was owed"
+  },
+  {
+   "what": "The father stays awake night after night to find out who to thank.",
+   "why": "he wants to thank whoever helped"
+  },
+  {
+   "what": "The third bag lands; the father runs out and catches Nicholas.",
+   "why": "he finally sees who is throwing the gold"
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks; Nicholas lifts him up and makes him promise to tell no one.",
+   "why": "no reason given for the promise, except the closing line"
+  },
+  {
+   "what": "Nicholas still comes at night so that only God will see.",
+   "why": "stated as the reason he comes at night; it is said only at the very end"
+  }
+ ],
+ "questions": [
+  "Why was the father in such debt, and how much did the bags of gold cover?",
+  "Is this a true story or only a legend? The narration says 'legend' but never says how much is known.",
+  "How does this story turn into presents on Christmas? The link between the gold bags and today's Santa is never spelled out.",
+  "Did the father ever keep his promise, or did people find out? The video does not say.",
+  "Why did Nicholas want to stay hidden, beyond 'only God will see'?"
+ ],
+ "lost_at": [
+  "He throws a bag of gold through their window. At night.",
+  "But the father has to know who to thank.",
+  "He still comes at night, so only God will see."
+ ],
+ "terms": [
+  "Legend (I could not tell how much of this is known history)",
+  "Saint Nicholas (I knew only the name, not what he did)"
+ ],
+ "would_stop_at": "",
+ "felt": "The ending was touching, but the last line ('He still comes at night, so only God will see') left me unsure whether it was history, legend, or a moral, and I was not sure how it answered why Santa comes at night."
+}

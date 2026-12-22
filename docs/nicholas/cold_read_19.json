@@ -1,0 +1,63 @@
+{
+ "_note": "Cold read 19, of script v9 (122 words): v6 with the wedding taken out of the voice ('Now one daughter is safe. A second bag. A second daughter.'). Fresh small reader, heard once. 2026-12-22.",
+ "message": "Saint Nicholas secretly saved a poor father's three daughters by throwing bags of gold through his window at night, so he gave in secret and only God would see.",
+ "hook_answer": "Because Nicholas gave his gifts at night, in secret, so that only God would see. The answer came only at the very end, and I had to connect it myself.",
+ "steps": [
+  {
+   "what": "The video says Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Legend says Nicholas was a rich young man with a secret.",
+   "why": "no reason given for the secret, and I don't know what kind of source 'legend' means here"
+  },
+  {
+   "what": "The next-door father has lost everything and is about to sell his three daughters.",
+   "why": "no reason given for how he lost everything or why selling daughters was the only option"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through their window at night, and one daughter is safe.",
+   "why": "implied: he is rich and wants to help, but the narration never says why he helps"
+  },
+  {
+   "what": "A second bag of gold saves a second daughter.",
+   "why": "no reason given beyond the first bag"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is saving them.",
+   "why": "the narration says he has to know, but not why it matters to him"
+  },
+  {
+   "what": "The third bag lands, the father runs out and catches Nicholas, the young man next door.",
+   "why": "he wanted to know who was helping; the reveal is the answer to that"
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks, and Nicholas lifts him up and makes him swear to tell no one.",
+   "why": "the narration gives no reason for the secrecy beyond the final line"
+  },
+  {
+   "what": "Nicholas came at night so only God would see.",
+   "why": "this is the stated reason for the night-time giving, and it answers the opening question"
+  }
+ ],
+ "questions": [
+  "How did the father lose everything?",
+  "Why would selling daughters be the only option, and what was the danger?",
+  "Why did Nicholas need to keep it secret from the father?",
+  "Does the father keep the promise, and what happens after?",
+  "How does this story connect to the Santa I know, with presents and a sleigh and chimneys?",
+  "Is this a true story or a legend, and which parts are history?"
+ ],
+ "lost_at": [
+  "Legend says he was a rich young man with a secret.",
+  "But the father has to know who is saving them.",
+  "He came at night so only God would see."
+ ],
+ "terms": [
+  "Saint Nicholas (I didn't know who he was)",
+  "Legend (I couldn't tell if it means a true story or a made-up one)",
+  "swear (in the sense of making a vow)"
+ ],
+ "would_stop_at": "Legend says he was a rich young man with a secret.",
+ "felt": "The ending answered the opening question in a quiet way and the reveal felt satisfying, but the middle moved fast and the answer arrived only in the last line, so I had to work it out myself."
+}

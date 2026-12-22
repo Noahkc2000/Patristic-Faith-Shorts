@@ -1,0 +1,62 @@
+{
+ "_note": "Cold read 33, of script VERSION 13 (rejected), heard once by a fresh small reader, 2026-12-22. Version 13 changed only lines 2 to 4 of version 11: 'Santa Claus means Saint Nicholas. Legend says he saved three sisters from being sold. Their father has lost everything. So young Nicholas throws a bag of gold through their window. At night.' (111 words). THE TEST, written before the reads: version 13 replaces version 11 only if all four listeners give the right message and answer, at most one of the four would have swiped, and no line loses two or more. RESULT: all four would have swiped, all at 'Santa Claus means Saint Nicholas.' Version 13 is rejected; version 11 stays. WHY IT LOST: 'he saved three sisters' tells the outcome before there is a story, so nothing pulls the listener past the name line. This file is NOT named cold_read_<n>.json on purpose: tools/script_gate.py scores the highest-numbered cold_read file against intent.json, and that must be a read of the script itself. The newest read of the script (version 11) is cold_read_30.json. The answer key these four reads were scored with is intent_v13_old.json, written before them.",
+ "message": "Santa comes at night because Saint Nicholas secretly saved three sisters from being sold by throwing gold through their window, so that only God would see.",
+ "hook_answer": "Santa comes at night so only God will see. The narration gives this only in its last sentence, so I had to hold the 'why?' open for 37 seconds before getting it.",
+ "steps": [
+  {
+   "what": "Santa Claus is said to mean Saint Nicholas.",
+   "why": "Stated as a plain fact, with no explanation of how the name came to be. I did not know this and it did not feel relevant yet."
+  },
+  {
+   "what": "Nicholas saves three sisters who were about to be sold.",
+   "why": "Legend says so. The narration does not say who would have bought them, or why they were to be sold."
+  },
+  {
+   "what": "Their father has lost everything.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through the window at night, and one daughter is safe.",
+   "why": "He wants to help the family. Why it has to be secret is not said until the end."
+  },
+  {
+   "what": "A second bag lands, and a second daughter is safe. A third bag follows.",
+   "why": "Repetition of the same act; the narration does not say why he kept going."
+  },
+  {
+   "what": "The father stays awake night after night to find out who is helping.",
+   "why": "He needs to know who to thank. This is clear enough."
+  },
+  {
+   "what": "The father catches Nicholas, the young man next door.",
+   "why": "He caught the giver. The narration does not say whether the father knew Nicholas before this."
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks. Nicholas lifts him up and tells him to tell no one.",
+   "why": "Nicholas wants no credit. The 'tell no one' is given without an explicit reason; the last line implies it."
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "The link to the present-day Santa (chimneys, reindeer, presents) is not drawn. The payoff is implied rather than stated."
+  }
+ ],
+ "questions": [
+  "Why did the father lose everything?",
+  "Who was going to buy the three sisters, and why?",
+  "Did the father ever tell anyone, or did he keep the secret?",
+  "How does a bag of gold through a window connect to the Santa with a sleigh and presents that I know?",
+  "Is this a true story or only a legend? The narration says 'legend' once and then tells it as fact.",
+  "Why does Nicholas want no one to know?"
+ ],
+ "lost_at": [
+  "Santa Claus means Saint Nicholas.",
+  "Legend says he saved three sisters from being sold.",
+  "Their father has lost everything."
+ ],
+ "terms": [
+  "Saint Nicholas (who he is and why he matters is not explained)",
+  "legend (the video uses it, then narrates the story as though it happened)"
+ ],
+ "would_stop_at": "Santa Claus means Saint Nicholas.",
+ "felt": "It ended on a neat line about God seeing, but I had to assemble the story myself, and the father's ruin, the sale and the reason for secrecy were all left unexplained."
+}

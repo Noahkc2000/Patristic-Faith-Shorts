@@ -1,0 +1,244 @@
+{
+ "_how": "Fill this in BEFORE the cold read. Each idea is a list of words that would show the idea is there; any one counts.",
+ "_version": "v13, written 2026-12-22 BEFORE cold reads 31 to 34, for script version 13 (111 words). The message, its ideas and the answer ideas are the same as in v1 to v11 (docs/nicholas/intent_v1_old.json to intent_v11_old.json): nothing was loosened. Only the step numbers and their quoted lines changed, because the lines changed; every list of why-words is the one used for v6. DECISION RULE, written before the reads: version 13 replaces version 11 only if all four listeners still give the right message and answer, at most one of the four would have swiped (version 11: two of four), and no line loses two or more of them. Not edited after the reads.",
+ "script": "voiceover/scripts/nicholas.txt",
+ "message": "Santa comes at night because the real Nicholas gave his gold in secret, in the dark, so that nobody but God would know it was him.",
+ "message_ideas": [
+  [
+   "secret",
+   "secretly",
+   "secrecy",
+   "hidden",
+   "unseen",
+   "anonymous",
+   "anonymously",
+   "no one would know",
+   "nobody would know",
+   "without anyone knowing",
+   "without being seen",
+   "tell no one",
+   "credit",
+   "recognition",
+   "praise",
+   "thanks",
+   "quietly",
+   "only God"
+  ],
+  [
+   "Nicholas",
+   "Santa",
+   "Saint Nicholas",
+   "St. Nicholas"
+  ],
+  [
+   "gave",
+   "give",
+   "gift",
+   "gifts",
+   "gold",
+   "giving",
+   "generous",
+   "generosity",
+   "helped",
+   "help",
+   "saved",
+   "save",
+   "charity"
+  ]
+ ],
+ "hook_question": "Why does Santa come at night?",
+ "hook_answer_ideas": [
+  [
+   "God",
+   "Lord",
+   "heaven",
+   "Father"
+  ],
+  [
+   "secret",
+   "unseen",
+   "no one would know",
+   "nobody would know",
+   "nobody would see",
+   "no one would see",
+   "no one else",
+   "nobody else",
+   "not be seen",
+   "anonymous",
+   "hidden",
+   "without being seen",
+   "only",
+   "credit",
+   "praise",
+   "recognition",
+   "thanks",
+   "private"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "s4",
+   "says": "Legend says he saved three sisters from being sold.",
+   "why_ideas": [
+    [
+     "lost everything",
+     "poor",
+     "poverty",
+     "no money",
+     "broke",
+     "money",
+     "debt",
+     "bankrupt",
+     "nothing",
+     "lost",
+     "ruined",
+     "penniless"
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "says": "So young Nicholas throws a bag of gold through their window.",
+   "why_ideas": [
+    [
+     "save",
+     "help",
+     "stop",
+     "sisters",
+     "daughters",
+     "sold",
+     "sell",
+     "rescue",
+     "wedding",
+     "protect",
+     "prevent"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "says": "Now one daughter is safe.",
+   "why_ideas": [
+    [
+     "wedding",
+     "married",
+     "marry",
+     "marriage",
+     "dowry",
+     "husband",
+     "paid",
+     "pays",
+     "gold",
+     "money"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "says": "But the father has to know who to thank.",
+   "why_ideas": [
+    [
+     "who",
+     "thank",
+     "find out",
+     "giver",
+     "helper",
+     "identity",
+     "know",
+     "see",
+     "behind",
+     "unseen",
+     "secret"
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "says": "So night after night, he stays awake.",
+   "why_ideas": [
+    [
+     "catch",
+     "see who",
+     "find out",
+     "wait",
+     "watch",
+     "who",
+     "see",
+     "know"
+    ]
+   ]
+  },
+  {
+   "id": "s17",
+   "says": "The father falls at his feet in thanks.",
+   "why_ideas": [
+    [
+     "thank",
+     "thanks",
+     "grateful",
+     "gratitude",
+     "saved",
+     "save",
+     "helped"
+    ]
+   ]
+  },
+  {
+   "id": "s19",
+   "says": "And makes him promise: tell no one.",
+   "why_ideas": [
+    [
+     "secret",
+     "only God",
+     "God",
+     "credit",
+     "praise",
+     "known",
+     "know",
+     "anonymous",
+     "humble",
+     "humility",
+     "recognition",
+     "thanks"
+    ]
+   ]
+  }
+ ],
+ "open_questions": [
+  [
+   "how do we know",
+   "how did",
+   "who told",
+   "told",
+   "know the story",
+   "found out",
+   "got out",
+   "if he swore",
+   "became known",
+   "kept the secret",
+   "keep the secret",
+   "keep his promise",
+   "kept his promise",
+   "keep the promise",
+   "kept the promise",
+   "break",
+   "broke"
+  ],
+  [
+   "true",
+   "real",
+   "really happen",
+   "legend",
+   "fact",
+   "actually happen",
+   "historical"
+  ]
+ ],
+ "known_terms": [
+  "Nicholas",
+  "Saint Nicholas",
+  "legend",
+  "Santa Claus"
+ ],
+ "_steps_how": "Only the steps where something HAPPENS or is CLAIMED and a viewer could ask \"why?\" are kept."
+}

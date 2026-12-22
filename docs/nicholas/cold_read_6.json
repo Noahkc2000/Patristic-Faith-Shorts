@@ -1,0 +1,73 @@
+{
+ "_note": "Cold read 6, of script v3 (the same 124 words), a second fresh small reader, heard once. 2026-12-22. Shared with read 5: both now give the right answer to the opening question and both know the young man is Nicholas; both are lost at 'show me your angel' (a real angel or a man?), and both ask how the story connects to Santa's presents and why a wedding makes a daughter safe.",
+ "message": "A rich young man named Nicholas secretly saved a ruined father's three daughters from being sold by leaving gold through their window at night, and made the father promise to tell no one.",
+ "hook_answer": "Santa only comes at night because Nicholas gave his gifts at night, so only God would see. The video says this only in its last line, at 44 s, and I did not link it to the 'Why?' at 2 s while I was listening.",
+ "steps": [
+  {
+   "what": "Santa only comes at night is claimed.",
+   "why": "no reason given until the last line"
+  },
+  {
+   "what": "In the old legend, Santa is a rich young man called Nicholas.",
+   "why": "the narration says it is an old legend, with no source or detail"
+  },
+  {
+   "what": "Next door, a father has three daughters and is ruined.",
+   "why": "no reason given for the ruin"
+  },
+  {
+   "what": "The father is about to sell his daughters.",
+   "why": "no reason given; poverty is only implied"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through their window at night.",
+   "why": "no reason given at this point"
+  },
+  {
+   "what": "The gold pays for a wedding, and one daughter is safe.",
+   "why": "the narration says the gold pays for a wedding but never says why a wedding is needed or what a dowry is"
+  },
+  {
+   "what": "A second bag of gold pays for a second wedding.",
+   "why": "same as the first; implied to be the same kind of help"
+  },
+  {
+   "what": "The father begs God to show him his angel.",
+   "why": "no reason given; I could not tell why he wants to see an angel or what he plans to do with it"
+  },
+  {
+   "what": "The father stays awake night after night.",
+   "why": "implied to be a watch for the giver, but the narration says only 'so'"
+  },
+  {
+   "what": "The third bag hits the floor, the father runs, and catches his angel.",
+   "why": "the angel is then revealed as Nicholas, but no reason is given for why the father's angel is Nicholas"
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks; Nicholas lifts him up and makes him swear to tell no one.",
+   "why": "the last line gives the reason: he came at night so only God would see"
+  }
+ ],
+ "questions": [
+  "Why would anyone sell their daughters, and why was the father ruined?",
+  "What is a wedding payment for, and why does it save a daughter?",
+  "Why did the father ask God for an angel, and what did he expect to see?",
+  "How does the old legend connect to modern Santa, chimneys, and presents?",
+  "Why did the third bag hit the floor and not go through the window like the others?",
+  "Why must Nicholas stay secret, and does the father keep the promise?"
+ ],
+ "lost_at": [
+  "But the father begs God: show me your angel.",
+  "He catches his angel.",
+  "It's Nicholas, the young man next door."
+ ],
+ "terms": [
+  "Santa (no link to the modern figure is made, only 'the old legend')",
+  "legend",
+  "angel (the narration never says whether it is a real angel or a man)",
+  "wedding payment (no word for dowry)",
+  "ruined"
+ ],
+ "would_stop_at": "But the father begs God: show me your angel.",
+ "felt": "The ending gave a warm answer to 'Why?', but it arrived so late and so fast that it felt like a story finishing rather than the question being answered, and I could not see how the opening Santa claim connects to the story until the very end."
+}

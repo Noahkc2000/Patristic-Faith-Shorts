@@ -1,0 +1,68 @@
+{
+ "_note": "Cold read 22, of script v10 (119 words): the danger brought forward ('Santa Claus means Saint Nicholas. Legend says a father next door to him has lost everything. He's about to sell his three daughters. But young Nicholas is rich. He throws a bag of gold through their window. At night. Now one daughter is safe. ...'), the rest as v9. A second fresh small reader, heard once. 2026-12-22. Shared with read 21: no line lost both; the middle is clean again; one would not have swiped at all and one would at the legend line (in version 9 both would). What BOTH still say, as nearly every listener since version 6 has: the last line answers for Nicholas ('He came at night ...') and they had to carry it over to Santa themselves ('felt tacked on', 'did not really explain why Santa comes at night'). So version 11 makes the last line answer the question that is on screen, in its own words. Read 21 also did not know why the father 'has to know' (the third listener to say so) and stumbled on 'swear'.",
+ "message": "A legend says Saint Nicholas secretly saved a poor father's three daughters from being sold, by throwing gold through their window at night so only God would see.",
+ "hook_answer": "He came at night so only God would see. (It was said only at the very end, and I was not sure how that answers 'Santa only comes at night'.)",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "A father next door to Nicholas has lost everything.",
+   "why": "no reason given (lost everything how?)"
+  },
+  {
+   "what": "The father is about to sell his three daughters.",
+   "why": "no reason given (sell them to whom, and why?)"
+  },
+  {
+   "what": "Nicholas is rich.",
+   "why": "stated, not explained"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through the window at night; one daughter is safe.",
+   "why": "implied: the gold saves her from being sold, but the narration never says what the gold is for"
+  },
+  {
+   "what": "A second bag and a second daughter are saved.",
+   "why": "same as the first bag"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is saving them.",
+   "why": "he needs to know who is helping, the narration says this but not why it matters to him"
+  },
+  {
+   "what": "The third bag lands, the father runs, catches Nicholas, and falls at his feet in thanks.",
+   "why": "he is thankful for the gift; the picture of the catch is clear"
+  },
+  {
+   "what": "Nicholas lifts him up and makes him swear to tell no one.",
+   "why": "no reason given at this point"
+  },
+  {
+   "what": "Nicholas came at night so only God would see.",
+   "why": "this is the only reason for the night-time giving, given in the last line"
+  }
+ ],
+ "questions": [
+  "How does a secret night gift become Santa coming at night, with presents, chimneys and Christmas?",
+  "What were the three daughters being sold for?",
+  "Why did the father lose everything?",
+  "Why did Nicholas have to keep it secret, beyond 'only God would see'?",
+  "Is this legend actually true, or just a story people tell?",
+  "How is Saint Nicholas linked to the name Santa Claus, beyond being told it means that?"
+ ],
+ "lost_at": [
+  "Santa only comes at night.",
+  "He's about to sell his three daughters.",
+  "He came at night so only God would see."
+ ],
+ "terms": [
+  "Santa Claus (only its meaning is given, not how the name arose)",
+  "Saint Nicholas (who he is is not explained)",
+  "Legend (not clear whether the story is true)",
+  "sell his three daughters (the meaning of sell in this context is never explained)"
+ ],
+ "would_stop_at": "Legend says a father next door to him has lost everything.",
+ "felt": "The ending gave one short answer, 'so only God would see', that did not really explain why Santa comes at night, so I was left wondering how the legend became Santa's habits, and I did not quite feel the question was closed."
+}

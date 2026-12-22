@@ -1,0 +1,68 @@
+{
+ "_note": "Cold read 10, of script v5 (the same 124 words), a second fresh small reader, heard once. 2026-12-22. Shared with read 9: for the first time BOTH retell the whole story with the link to Santa and give the right answer. Both lost at 'Because Jesus said: give in secret' (a sermon line that explains the ending away; a saying with no place given). Not shared: 'He's about to sell them' / 'can't marry off' (sold how? why does a wedding need money?), and the verbless fragment 'In legend, a rich young man', where this reader would have swiped.",
+ "message": "Santa's night visits come from Saint Nicholas, who secretly gave gifts at night so that only God would see.",
+ "hook_answer": "Nicholas came at night to give gifts in secret, so only God would see. The narration said this at the end, not at the start.",
+ "steps": [
+  {
+   "what": "Santa Claus is Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "In legend, Nicholas was a rich young man.",
+   "why": "no reason given; I could not tell if the video means legend as history or as story"
+  },
+  {
+   "what": "A penniless father cannot marry off his three daughters and is about to sell them.",
+   "why": "no reason given. I do not know why marrying them off needs money, or what selling them means"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through the window at night. It pays for one wedding.",
+   "why": "no reason given for why he gives it or why at night"
+  },
+  {
+   "what": "A second bag pays for a second wedding.",
+   "why": "same as above; the giving is repeated but never explained"
+  },
+  {
+   "what": "The father must find out who is giving, so he stays awake night after night.",
+   "why": "partly given: he wants to know who it is. Why he needs to know is not said"
+  },
+  {
+   "what": "The third bag lands. The father runs out, catches the giver, and finds it is Nicholas, the young man next door.",
+   "why": "the chase shows the father caught the secret giver"
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks.",
+   "why": "gratitude for the gold"
+  },
+  {
+   "what": "Nicholas makes the father swear to tell no one.",
+   "why": "the next line gives a reason, but the link to this swearing is weak"
+  },
+  {
+   "what": "Jesus said to give in secret, and Nicholas came at night so only God would see.",
+   "why": "Jesus's saying is named but not quoted or located, so I cannot check it"
+  }
+ ],
+ "questions": [
+  "Why can't a father with three daughters find a husband for them without money?",
+  "What does selling the daughters mean? Was it slavery, or a dowry thing?",
+  "Is this real history or only a legend? The video says legend once and then tells it as fact.",
+  "Where does Jesus say to give in secret? Which verse?",
+  "How does Santa coming at night connect to this story? The video never says it.",
+  "Why does the father have to know who it is?"
+ ],
+ "lost_at": [
+  "In legend, a rich young man.",
+  "Next door, a penniless father can't marry off his three daughters.",
+  "Because Jesus said: give in secret."
+ ],
+ "terms": [
+  "penniless (the words imply poverty, not the detail that makes it a crisis)",
+  "marry off (I could guess it means a wedding, but not why it needs money)",
+  "legend (no word on whether the story is true)",
+  "Jesus said: give in secret (no verse given)"
+ ],
+ "would_stop_at": "In legend, a rich young man.",
+ "felt": "The ending explained the night-time secret, but the video had already lost me in the middle, so the reveal felt more like a neat twist than a clear answer to my 'Why?'."
+}

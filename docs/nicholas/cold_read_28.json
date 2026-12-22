@@ -1,0 +1,62 @@
+{
+ "_note": "Cold read 28, of script v12 (114 words): version 11a with ONE line changed, 'Legend says a father next door to him has lost everything.' -> 'Legend says his neighbor has lost everything.' A second fresh small reader, heard once. 2026-12-22. RESULT OF THE LAST ROUND: the shorter line did NOT help. Both of these listeners would have swiped (one at the new line, one at the name line before it); neither listener of version 11a would have swiped anywhere. So the line goes back and VERSION 11a IS THE FINAL SCRIPT (reads 23, 24). No more rounds. What stays true of every version: about half of all listeners name a swipe point between 2.4 and 9 s, at the name line or the first legend line, whatever its wording. They only HEAR; in those seconds the picture has Santa's finger at his lips, the name rewriting itself and the match cut to the young man, and that is where the build has to earn its keep. Three questions come back in nearly every read and are left to the screen and the pinned comment: is it true or a legend, what 'sell' means, and how the legend became today's Santa.",
+ "message": "A poor neighbor was about to sell his three daughters, so the rich young Nicholas secretly tossed gold through their window at night, and that is why Santa comes at night, so only God sees.",
+ "hook_answer": "Why does Santa only come at night? Because Nicholas gave his gold in secret at night so the father would not know who helped, and only God would see. The video gets to this only in its last line, though.",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "A neighbor has lost everything.",
+   "why": "no reason given for the loss"
+  },
+  {
+   "what": "The father is about to sell his three daughters.",
+   "why": "implied by the lost everything, but no plain reason given; I did not know what selling daughters meant in that time"
+  },
+  {
+   "what": "Young Nicholas, who is rich, throws a bag of gold through the window at night.",
+   "why": "to save the daughters; this is only said in 'one daughter is safe'"
+  },
+  {
+   "what": "A second bag and a second daughter are saved.",
+   "why": "same as the first bag; implied"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is helping.",
+   "why": "he has to know who to thank; implied"
+  },
+  {
+   "what": "The third bag lands; the father runs and catches Nicholas, the young man next door.",
+   "why": "he was watching; the catch is shown, not explained"
+  },
+  {
+   "what": "The father thanks Nicholas, who lifts him up and makes him promise to tell no one.",
+   "why": "no reason given for the secrecy, except the last line"
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "the narration gives this as the answer, without saying how the night visits of Santa come from the story"
+  }
+ ],
+ "questions": [
+  "Is this a real history or only a legend? The word legend was said but not explained.",
+  "Why was the father going to sell his daughters, and why did the neighbor lose everything?",
+  "How does the story of Nicholas turn into Santa's night visits and gifts? The link is never said as a plain sentence.",
+  "Why does Nicholas want nobody to know? The video only says it at the very end.",
+  "Who is Saint Nicholas, and why is he the same person as Santa Claus?"
+ ],
+ "lost_at": [
+  "Santa Claus means Saint Nicholas.",
+  "He's about to sell his three daughters.",
+  "Santa comes at night so only God will see."
+ ],
+ "terms": [
+  "Saint Nicholas (no explanation of who he was)",
+  "legend (not said whether it is true)",
+  "sell his three daughters (no reason or context given)"
+ ],
+ "would_stop_at": "Santa Claus means Saint Nicholas.",
+ "felt": "The ending tied the night to the secret gift in a warm way, but it came fast, and I was not sure what 'so only God will see' meant or why it answered the question."
+}

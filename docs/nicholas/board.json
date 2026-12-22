@@ -1,0 +1,199 @@
+{
+ "_how": "rung = one of literal, evidence, example, comparison, time, metaphor, symbol. picture = what the viewer SEES, in 14 words or fewer. on_screen = who and what. why_this = one short reason (needed when the picture is not literal). Lines said over ONE picture may share it: give the later row \"same_as\": <row number>.",
+ "script": "voiceover/scripts/nicholas.txt",
+ "rows": [
+  {
+   "i": 1,
+   "t": 0.1,
+   "line": "Santa only comes at night.",
+   "rung": "literal",
+   "picture": "Santa leans in at a bedroom window at night, lowering a gift.",
+   "on_screen": "Santa; the headline WHY DOES SANTA COME AT NIGHT?; under it FOR THE SURPRISE?",
+   "why_this": ""
+  },
+  {
+   "i": 2,
+   "t": 2.1,
+   "line": "Why?",
+   "rung": "symbol",
+   "picture": "Close on Santa: one finger settles on his lips; the guess is struck out.",
+   "on_screen": "Santa; FOR THE SURPRISE? struck through",
+   "why_this": "the finger at the lips IS the secret; it comes back at the promise and in the last shot",
+   "explained": true
+  },
+  {
+   "i": 3,
+   "t": 2.4,
+   "line": "Santa Claus means Saint Nicholas.",
+   "rung": "evidence",
+   "picture": "Beside his face the name rewrites: SANTA CLAUS, SINTERKLAAS, SAINT NICHOLAS.",
+   "on_screen": "Santa; the name line rewriting in place",
+   "why_this": "the proof of the claim is the name itself"
+  },
+  {
+   "i": 4,
+   "t": 4.4,
+   "line": "Legend says a father next door to him has lost everything.",
+   "rung": "comparison",
+   "picture": "A young man looks from his tall house into a ruined father's bare room.",
+   "on_screen": "Nicholas (hooded, at a stone window); the father at a bare table; LYCIA (TODAY TURKEY) · ABOUT AD 300",
+   "why_this": "two houses wall to wall say rich and ruined without a word"
+  },
+  {
+   "i": 5,
+   "t": 8.6,
+   "line": "He's about to sell his three daughters.",
+   "rung": "symbol",
+   "picture": "The father draws a wax tablet close; three daughters sleep under an unused veil.",
+   "on_screen": "the father; three sleeping daughters; a bridal veil and a dry wreath on a peg",
+   "why_this": "the sale is never shown: the tablet stands for it, and the veil nobody has worn is what the gold will change",
+   "explained": true
+  },
+  {
+   "i": 6,
+   "t": 11.2,
+   "line": "But young Nicholas is rich.",
+   "rung": "literal",
+   "picture": "Nicholas kneels at an iron-bound chest full of small leather bags.",
+   "on_screen": "Nicholas; the chest",
+   "why_this": ""
+  },
+  {
+   "i": 7,
+   "t": 13.1,
+   "line": "He throws a bag of gold through their window.",
+   "rung": "literal",
+   "picture": "In the lane Nicholas tosses a tied bag in through the small window.",
+   "on_screen": "Nicholas (hooded); the bag; FROM THE OLDEST LIFE OF SAINT NICHOLAS",
+   "why_this": "the gold is inside the tied bag; it is seen when it spills at 'safe'"
+  },
+  {
+   "i": 8,
+   "t": 16.6,
+   "line": "At night.",
+   "rung": "literal",
+   "picture": "The empty lane at night under the moon; his hooded back walking away.",
+   "on_screen": "Nicholas from behind",
+   "why_this": ""
+  },
+  {
+   "i": 9,
+   "t": 17.3,
+   "line": "Now one daughter is safe.",
+   "rung": "example",
+   "picture": "Gold spills on the table; the eldest daughter walks out in the veil.",
+   "on_screen": "the father's hands; the eldest daughter; her two sisters; 1 OF 3 SAFE",
+   "why_this": "'safe' is shown by one case the viewer can read at once: a wedding morning"
+  },
+  {
+   "i": 10,
+   "t": 19.3,
+   "line": "A second bag.",
+   "rung": "literal",
+   "picture": "A second bag drops through the same blue window.",
+   "on_screen": "the bag; the father already sitting up",
+   "why_this": ""
+  },
+  {
+   "i": 11,
+   "t": 20.4,
+   "line": "A second daughter.",
+   "rung": "evidence",
+   "picture": "The tally lights its second wreath as the second daughter leaves the same door.",
+   "on_screen": "the second daughter; the youngest left at the doorpost; 2 OF 3 SAFE",
+   "why_this": "the line is a count, and the tally is the count on screen"
+  },
+  {
+   "i": 12,
+   "t": 21.6,
+   "line": "But the father has to know who to thank.",
+   "rung": "literal",
+   "picture": "The father at his window: an empty lane, footprints in the dew going away.",
+   "on_screen": "the father; then on his knees with the second bag, lips shut",
+   "why_this": ""
+  },
+  {
+   "i": 13,
+   "t": 25.0,
+   "line": "So night after night, he stays awake.",
+   "rung": "time",
+   "picture": "The same dark room, night after night; the moonlight moves across the floor.",
+   "on_screen": "the father awake against the wall",
+   "why_this": "three nights in three seconds: the moonlight is the clock"
+  },
+  {
+   "i": 14,
+   "t": 27.7,
+   "line": "The third bag lands.",
+   "rung": "literal",
+   "picture": "The third bag drops in through the window beside the waking father.",
+   "on_screen": "the father; the bag; 3 OF 3 SAFE",
+   "why_this": ""
+  },
+  {
+   "i": 15,
+   "t": 29.2,
+   "line": "The father runs.",
+   "rung": "literal",
+   "picture": "The father runs barefoot down the moonlit lane after a hooded back.",
+   "on_screen": "the father; Nicholas from behind",
+   "why_this": ""
+  },
+  {
+   "i": 16,
+   "t": 30.3,
+   "line": "He catches him.",
+   "rung": "literal",
+   "picture": "His hand closes on the shoulder of the dark cloak.",
+   "on_screen": "the father's hand; Nicholas from behind",
+   "why_this": ""
+  },
+  {
+   "i": 17,
+   "t": 31.5,
+   "line": "It's Nicholas, the young man next door.",
+   "rung": "literal",
+   "picture": "The hood slides back: Nicholas, the young man from the house next door.",
+   "on_screen": "Nicholas; the father; NICHOLAS · NOT YET A BISHOP",
+   "why_this": ""
+  },
+  {
+   "i": 18,
+   "t": 34.2,
+   "line": "The father falls at his feet in thanks.",
+   "rung": "literal",
+   "picture": "The father kneels, forehead to the ground, at the young man's feet.",
+   "on_screen": "the father; Nicholas bending to him",
+   "why_this": ""
+  },
+  {
+   "i": 19,
+   "t": 37.2,
+   "line": "But Nicholas lifts him up.",
+   "rung": "literal",
+   "picture": "Nicholas lifts him by both arms until he stands.",
+   "on_screen": "Nicholas; the father",
+   "why_this": ""
+  },
+  {
+   "i": 20,
+   "t": 39.1,
+   "line": "And makes him promise: tell no one.",
+   "rung": "symbol",
+   "picture": "The father's hand on his chest; Nicholas's finger at his own lips.",
+   "on_screen": "Nicholas; the father; the verse card JESUS SAID · MATTHEW 6:4",
+   "why_this": "the promise cannot be drawn: the hand on the chest and the finger at the lips say it",
+   "explained": true
+  },
+  {
+   "i": 21,
+   "t": 41.8,
+   "line": "Santa comes at night so only God will see.",
+   "rung": "comparison",
+   "picture": "Match cut: the same finger is Santa's; he lowers the gift again.",
+   "on_screen": "Santa; the verse card stays, 'your Father who sees in secret' lit",
+   "why_this": "one gesture on two men makes them one man; God is never drawn: the verse line lights instead",
+   "noun_ok": "God is never drawn: the verse line 'your Father who sees in secret' lights instead"
+  }
+ ]
+}

@@ -1,0 +1,286 @@
+{
+ "name": "nicholas",
+ "script": "voiceover/scripts/nicholas.txt",
+ "base_lps": 11.6,
+ "total_s": 46.4,
+ "planned_pause_before": 13,
+ "pause_range": [
+  0.4,
+  0.9
+ ],
+ "gap_cap": 0.48,
+ "lines": [
+  {
+   "k": 1,
+   "line": "Santa only comes at night. Why?",
+   "role": "hook",
+   "lps": 12.5,
+   "pace": "quick",
+   "wpm": 188,
+   "words": 6,
+   "letters": 24,
+   "dur": 1.92,
+   "start": 0.0,
+   "stress": [
+    "only",
+    "night"
+   ],
+   "gap_before": 0.0,
+   "planned_pause": false,
+   "note": "Quick and sure. No pause inside it. The key word lands by 1.2 s.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 2,
+   "line": "Santa Claus means Saint Nicholas. Legend says a father next door to him has lost everything.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 148,
+   "words": 16,
+   "letters": 75,
+   "dur": 6.47,
+   "start": 2.2,
+   "stress": [
+    "Nicholas",
+    "everything"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 3,
+   "line": "He's about to sell his three daughters.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 152,
+   "words": 7,
+   "letters": 32,
+   "dur": 2.76,
+   "start": 8.95,
+   "stress": [
+    "sell",
+    "three"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 4,
+   "line": "But young Nicholas is rich. He throws a bag of gold through their window. At night.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 167,
+   "words": 16,
+   "letters": 65,
+   "dur": 5.75,
+   "start": 11.98,
+   "stress": [
+    "gold",
+    "night"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 5,
+   "line": "Now one daughter is safe.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 174,
+   "words": 5,
+   "letters": 20,
+   "dur": 1.72,
+   "start": 18.02,
+   "stress": [
+    "safe"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 6,
+   "line": "A second bag. A second daughter.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 167,
+   "words": 6,
+   "letters": 25,
+   "dur": 2.16,
+   "start": 20.02,
+   "stress": [
+    "second",
+    "second"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 7,
+   "line": "But the father has to know who to thank.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 197,
+   "words": 9,
+   "letters": 31,
+   "dur": 2.74,
+   "start": 22.46,
+   "stress": [
+    "know",
+    "thank"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 8,
+   "line": "So night after night, he stays awake.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 158,
+   "words": 7,
+   "letters": 29,
+   "dur": 2.67,
+   "start": 25.48,
+   "stress": [
+    "night",
+    "awake"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 9,
+   "line": "The third bag lands. The father runs. He catches him.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 170,
+   "words": 10,
+   "letters": 41,
+   "dur": 3.53,
+   "start": 28.43,
+   "stress": [
+    "third",
+    "catches"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 10,
+   "line": "It's Nicholas, the young man next door.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 151,
+   "words": 7,
+   "letters": 31,
+   "dur": 2.77,
+   "start": 32.24,
+   "stress": [
+    "Nicholas"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 11,
+   "line": "The father falls at his feet in thanks.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 180,
+   "words": 8,
+   "letters": 31,
+   "dur": 2.67,
+   "start": 35.29,
+   "stress": [
+    "thanks"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 12,
+   "line": "But Nicholas lifts him up. And makes him promise: tell no one.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 166,
+   "words": 12,
+   "letters": 48,
+   "dur": 4.35,
+   "start": 38.24,
+   "stress": [
+    "promise",
+    "no"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 13,
+   "line": "Santa comes at night so only God will see.",
+   "role": "payoff",
+   "lps": 10.2,
+   "pace": "slow",
+   "wpm": 167,
+   "words": 9,
+   "letters": 33,
+   "dur": 3.24,
+   "start": 43.14,
+   "stress": [
+    "only",
+    "God"
+   ],
+   "gap_before": 0.55,
+   "planned_pause": true,
+   "note": "The slowest line. Level, not loud. Stop cleanly on the last word (no trailing breath).",
+   "watch": [],
+   "respell": []
+  }
+ ],
+ "send_text": "Santa only comes at night. Why?\nSanta Claus means Saint Nicholas. Legend says a father next door to him has lost everything.\nHe's about to sell his three daughters.\nBut young Nicholas is rich. He throws a bag of gold through their window. At night.\nNow one daughter is safe.\nA second bag. A second daughter.\nBut the father has to know who to thank.\nSo night after night, he stays awake.\nThe third bag lands. The father runs. He catches him.\nIt's Nicholas, the young man next door.\nThe father falls at his feet in thanks.\nBut Nicholas lifts him up. And makes him promise: tell no one...\nSanta comes at night so only God will see.",
+ "faults": []
+}

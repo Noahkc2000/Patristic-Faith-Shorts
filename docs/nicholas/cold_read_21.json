@@ -1,0 +1,63 @@
+{
+ "_note": "Cold read 21, of script v10 (119 words): the danger brought forward ('Santa Claus means Saint Nicholas. Legend says a father next door to him has lost everything. He's about to sell his three daughters. But young Nicholas is rich. He throws a bag of gold through their window. At night. Now one daughter is safe. ...'), the rest as v9. Fresh small reader, heard once. 2026-12-22. This reader would NOT have swiped anywhere.",
+ "message": "Santa is Saint Nicholas, who secretly saved a poor father's three daughters from being sold by throwing bags of gold through their window at night, and made the father keep it quiet.",
+ "hook_answer": "He came at night so only God would see. The video says this only in its last line, so I had to wait for it, and I had to connect it to Santa's night visits myself.",
+ "steps": [
+  {
+   "what": "Santa only comes at night.",
+   "why": "no reason given until the last line, where he came at night so only God would see"
+  },
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given; it is stated as a name fact"
+  },
+  {
+   "what": "A father next door has lost everything and is about to sell his three daughters.",
+   "why": "no reason given for how he lost everything or why he would sell them"
+  },
+  {
+   "what": "Young Nicholas is rich and throws a bag of gold through their window at night.",
+   "why": "no reason given for why he helps; it is only implied that he is generous"
+  },
+  {
+   "what": "The first daughter is saved, then a second bag and a second daughter.",
+   "why": "follows from the gold; no further reason given"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is saving them.",
+   "why": "the video does not say why he needs to know; I guessed gratitude"
+  },
+  {
+   "what": "The third bag lands, the father runs and catches Nicholas, the young man next door.",
+   "why": "no reason given for why the father could catch him, or why Nicholas did not get away"
+  },
+  {
+   "what": "The father falls at his feet in thanks, and Nicholas lifts him up and makes him swear to tell no one.",
+   "why": "no reason given for the secrecy, except the final line about God seeing"
+  },
+  {
+   "what": "Nicholas came at night so only God would see.",
+   "why": "this is the answer to the opening question, stated as a fact about motive; it is only given at the end"
+  }
+ ],
+ "questions": [
+  "Who was Saint Nicholas, and what is the link between him and the present-giving Santa?",
+  "Why did the father lose everything, and why was selling his daughters the only option?",
+  "Why does Nicholas want secrecy beyond the stated reason?",
+  "Did the father keep his promise, and did anyone ever find out?",
+  "How does a night gift of gold connect to chimneys, sleighs and children?",
+  "Is this history or a legend, and how sure are we?"
+ ],
+ "lost_at": [
+  "Legend says a father next door to him has lost everything.",
+  "But the father has to know who is saving them.",
+  "And makes him swear: tell no one."
+ ],
+ "terms": [
+  "Saint Nicholas (who he is is never explained)",
+  "legend (the video does not say how much of this is true)",
+  "selling his three daughters (no explanation of why this was done)"
+ ],
+ "would_stop_at": "",
+ "felt": "The last line gave a neat answer about God seeing, but it felt tacked on, and the link from the secret gifts to Santa's night visits was something I had to supply myself."
+}

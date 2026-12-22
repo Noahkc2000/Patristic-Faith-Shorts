@@ -1,0 +1,63 @@
+{
+ "_note": "Cold read 13, of script v7 (129 words: 'Santa only comes at night. Why? Because of a secret. Santa Claus means Saint Nicholas. Legend says he was a rich young man. ... The gold is a dowry. One daughter can marry. She's safe. ...'). Fresh small reader, heard once. 2026-12-22. (Two earlier readers of v7 finished without handing their answers back; those answers were never seen. Reads 13 and 14 are the next two fresh readers.)",
+ "message": "A rich young man named Nicholas secretly saved a poor father's three daughters from being sold by throwing bags of gold through their window at night, so only God would see.",
+ "hook_answer": "Because of a secret. The secret is that Nicholas gave the gold in secret at night, and he made the father swear to tell no one. The video does not name the secret until the end, so I had to wait for it.",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Legend says Nicholas was a rich young man.",
+   "why": "Legend says it. The video does not say which legend or how sure it is."
+  },
+  {
+   "what": "The next-door father lost everything and was about to sell his three daughters.",
+   "why": "He lost everything. The video does not say how or why, so the debt and the cause stay vague."
+  },
+  {
+   "what": "Nicholas threw a bag of gold through the window at night.",
+   "why": "The gold is a dowry, so the first daughter can marry and be safe."
+  },
+  {
+   "what": "A second bag of gold was thrown, and a second daughter married.",
+   "why": "The same dowry reason, given once already."
+  },
+  {
+   "what": "The father stayed awake night after night to find out who was saving them.",
+   "why": "He had to know who was saving them. No more reason is given for why he needed to know."
+  },
+  {
+   "what": "The third bag landed, the father ran out and caught Nicholas, and the father thanked him at his feet.",
+   "why": "He wanted to thank the one who saved them. The gratitude is shown and not explained further."
+  },
+  {
+   "what": "Nicholas lifted him up and made him swear to tell no one.",
+   "why": "no reason given. The only related line is that Nicholas came at night so only God would see, which is a reason for the night but not for the swearing."
+  },
+  {
+   "what": "Nicholas came at night so only God would see.",
+   "why": "He wanted only God to see the giving. This is the closest the video comes to saying why it was secret."
+  }
+ ],
+ "questions": [
+  "How does a story about one rich young man in the past make Santa come only at night, and why does Santa give presents today?",
+  "Who was the father and how did he lose everything?",
+  "Is this legend true, and how sure are the storytellers?",
+  "What happened to the three daughters after the third bag, and did the father keep the secret?",
+  "Why was it a secret, and why does the secret link to the Santa Claus name?",
+  "Where did the idea of Santa coming down chimneys or leaving gifts come from?"
+ ],
+ "lost_at": [
+  "A second wedding.",
+  "But the father has to know who is saving them.",
+  "The gold is a dowry."
+ ],
+ "terms": [
+  "dowry",
+  "Legend (which legend, and how reliable)",
+  "Saint Nicholas (who he was, beyond being named)"
+ ],
+ "would_stop_at": "Santa Claus means Saint Nicholas.",
+ "felt": "The ending was warm and the secret reveal worked, but I was left guessing how this old story turned into the Santa I know, and I was not sure what the second and third daughter lines were saying."
+}

@@ -1,0 +1,37 @@
+{
+ "_note": "Cold read 2 of script v1 (the same 115 words), a second fresh small reader, heard once. 2026-12-22. Both readers lost the thread at the same lines: a real fault.",
+ "message": "Nicholas secretly drops gold through a poor man's window to save his three daughters from being sold, and he later makes the young man who did it swear to tell no one, because God alone should see the gift.",
+ "hook_answer": "I could not tell: the opening says Santa got caught, but the story then shows Nicholas catching a young man, so I could not tell who was caught or why it matters.",
+ "steps": [
+  {"what": "Santa only comes at night (opening claim, no picture of Santa)", "why": "no reason given"},
+  {"what": "Santa once got caught", "why": "no reason given; I did not know who 'he' was"},
+  {"what": "In the old legend he is called Nicholas", "why": "no reason given; I did not know Santa and Nicholas were the same person until this line"},
+  {"what": "The father next door is about to sell his three daughters", "why": "the narration gives no reason; only 'his gold is gone' is said, a few seconds later"},
+  {"what": "A bag of gold flies through the window and pays for a wedding, so one daughter is safe", "why": "no reason given for who threw it or why"},
+  {"what": "A second bag of gold comes; then the man begs God: show me your angel", "why": "no reason given; I did not know who 'he' is in this line"},
+  {"what": "Night after night he stays awake", "why": "implied he wants to catch whoever throws the gold, but this is not said"},
+  {"what": "The third bag hits the floor, he runs, and catches the young man next door, who is giving away his inheritance", "why": "no reason given for why the young man gave his inheritance"},
+  {"what": "Nicholas pulls the young man to his feet and makes him swear: tell no one", "why": "the last line says he came at night so only God would see, which gives a reason for secrecy but not for the swearing"}
+ ],
+ "questions": [
+  "Who is 'he' in 'Once, he got caught'?",
+  "Whose gold is gone, and whose daughters are being sold?",
+  "Who threw the bags of gold, Nicholas or the young man?",
+  "Why did the young man give away his inheritance?",
+  "Did the man's prayer 'show me your angel' get an answer?",
+  "Why was Nicholas sitting up at night, and was he the one stopping the young man?",
+  "Why does Nicholas call the young man's gift a secret from everyone?"
+ ],
+ "lost_at": [
+  "Once, he got caught.",
+  "But now he begs God: show me your angel.",
+  "It's the young man next door, giving away his inheritance."
+ ],
+ "terms": [
+  "Nicholas (the link to Santa was stated only in one line)",
+  "inheritance (not explained: what it is, or why giving it away matters)",
+  "the old legend (which legend, and what it says)"
+ ],
+ "would_stop_at": "Once, he got caught.",
+ "felt": "The ending explained the secrecy, so it landed as a finished story, but I was still unsure who the young man was and who the 'he' in the middle lines meant."
+}

@@ -1,0 +1,57 @@
+{
+ "_note": "Cold read 7, of script v4 (126 words: 'Why? Legend says it began with three sisters, about to be sold. Their father has lost everything. No money, no weddings. But next door lives a rich young man: Saint Nicholas ... show me who you sent ...'). Fresh small reader, heard once. 2026-12-22.",
+ "message": "Saint Nicholas secretly gave a poor father gold for his three daughters' weddings, so they would not be sold, and he came at night so only God would see.",
+ "hook_answer": "Legend says it began with Saint Nicholas, who secretly threw gold through a poor father's window at night so his daughters could marry instead of being sold. He came at night so only God would see. That reason comes only in the last sentence, so I had to wait to hear it.",
+ "steps": [
+  {
+   "what": "Three sisters are about to be sold, and their father has lost everything.",
+   "why": "The narration never says how he lost everything or why being poor would mean the girls get sold."
+  },
+  {
+   "what": "No money means no weddings.",
+   "why": "It is stated, but not why money is needed for a wedding (I assumed a dowry). The word dowry is never used."
+  },
+  {
+   "what": "Next door, a rich young man, Saint Nicholas, throws a bag of gold through the window at night.",
+   "why": "No reason given for why he does it, beyond the picture of a rich neighbour helping. He is not said to be a saint-as-bishop or anything more."
+  },
+  {
+   "what": "The gold pays for one wedding and one daughter is safe. A second bag pays for a second wedding.",
+   "why": "Implied that the gold pays for the weddings, but not explained."
+  },
+  {
+   "what": "The father begs God to show him who sent the gifts.",
+   "why": "No reason given for why he wants to know. It is just stated."
+  },
+  {
+   "what": "The father stays awake night after night, the third bag lands, he runs out and catches Nicholas.",
+   "why": "The reason he stays awake is that he wants to see the giver, which is implied by the prayer."
+  },
+  {
+   "what": "Nicholas lifts him up and makes him swear to tell no one.",
+   "why": "Given only as 'He came at night so only God would see' at the very end. It answers the opening Why, but only at the end."
+  }
+ ],
+ "questions": [
+  "How did the father lose everything?",
+  "What is a wedding costing money for? Why would the daughters be sold if there was no wedding money?",
+  "Is this history or only a legend? Did it really happen?",
+  "How does this story connect to Santa with reindeer, chimneys and presents?",
+  "What did Nicholas gain by being secret, and why did he make the father swear?",
+  "Why does the father feel he must thank him at his feet?"
+ ],
+ "lost_at": [
+  "Legend says it began with three sisters, about to be sold.",
+  "No money, no weddings.",
+  "But next door lives a rich young man: Saint Nicholas.",
+  "But the father begs God: show me who you sent.",
+  "He came at night so only God would see."
+ ],
+ "terms": [
+  "Saint Nicholas (who he is, what a saint is, why he matters)",
+  "legend (I took it as a story that may not be true, but it was not explained)",
+  "dowry (never named; I had to guess the gold was needed for the wedding)"
+ ],
+ "would_stop_at": "Legend says it began with three sisters, about to be sold.",
+ "felt": "A nice secret-gift story with a warm ending, but I was left puzzled about the link to today's Santa and about why the wedding needed money, and the answer to 'Why?' came too late to feel satisfying."
+}

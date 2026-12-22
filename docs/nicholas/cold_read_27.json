@@ -1,0 +1,66 @@
+{
+ "_note": "Cold read 27, of script v12 (114 words): version 11a with ONE line changed, 'Legend says a father next door to him has lost everything.' -> 'Legend says his neighbor has lost everything.' Fresh small reader, heard once. 2026-12-22.",
+ "message": "Santa's night visits come from Saint Nicholas, who secretly saved a poor neighbor's three daughters from being sold by throwing bags of gold through their window at night.",
+ "hook_answer": "Santa only comes at night because Saint Nicholas gave in secret, so only God would see. The video says this only in its last line.",
+ "steps": [
+  {
+   "what": "Santa only comes at night (claim, and the question 'Why?' is asked straight after)",
+   "why": "no reason given until the last line"
+  },
+  {
+   "what": "Santa Claus means Saint Nicholas (a name link)",
+   "why": "no reason given for why the name matters or how the two are connected"
+  },
+  {
+   "what": "A neighbor has lost everything",
+   "why": "no reason given for how or why he lost it"
+  },
+  {
+   "what": "He is about to sell his three daughters",
+   "why": "no reason given beyond being in a legend; the poverty and the sale are not explained"
+  },
+  {
+   "what": "Young Nicholas is rich and throws a bag of gold through the window at night",
+   "why": "implied: to save the daughter from being sold, but the narration never says this in so many words"
+  },
+  {
+   "what": "A second bag and a second daughter are saved",
+   "why": "implied as a repeat of the first"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is helping",
+   "why": "stated: he has to know who to thank"
+  },
+  {
+   "what": "The third bag lands; the father runs and catches Nicholas, the young man next door",
+   "why": "no reason given for why he was not caught on the first two nights; the chase is shown, not explained"
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks; Nicholas lifts him and makes him promise to tell no one",
+   "why": "stated: thanks, and the promise is to keep the gift secret; the reason for the secrecy is only given at the end"
+  },
+  {
+   "what": "Santa comes at night so only God will see",
+   "why": "stated as the reason; it links the legend to gifts secretly given, but the link to today's Santa is asserted, not shown"
+  }
+ ],
+ "questions": [
+  "Is Santa real, or is this only a legend?",
+  "Why did the neighbor lose everything and why did he have to sell his daughters?",
+  "How does Santa Claus connect to Saint Nicholas and why does the name matter?",
+  "Did Nicholas do this for every child or only these three daughters?",
+  "Why did the father only catch him on the third night?",
+  "Does this story explain why Santa delivers presents on Christmas Eve, or only why he works at night?"
+ ],
+ "lost_at": [
+  "Santa Claus means Saint Nicholas.",
+  "Legend says his neighbor has lost everything.",
+  "But the father has to know who to thank."
+ ],
+ "terms": [
+  "Saint Nicholas (the link to Santa was given, but not who he was)",
+  "legend (said once, so it is unclear if this is history or a story)"
+ ],
+ "would_stop_at": "Legend says his neighbor has lost everything.",
+ "felt": "The ending gives a tidy answer to the 'why at night' question, but it is a little vague and leaves me wondering whether the story is true, so I feel satisfied but not fully convinced."
+}

@@ -1,0 +1,67 @@
+{
+ "_note": "Cold read 18, of script v8b (125 words): v6's opening unchanged ('Santa Claus means Saint Nicholas. Legend says he was a rich young man with a secret.'), with the set-up 'Next door, a poor father can't pay for his daughters' weddings. He's about to sell all three.' and the oath without 'lifts him up'. A second fresh small reader, heard once. 2026-12-22. Across the four listeners of the new set-up (reads 15 to 18): nobody was lost at 'It pays for a wedding' any more, but three of four were lost at 'a poor father can't pay for his daughters' weddings' (why does a wedding cost money?) and all four at 'He's about to sell all three.' (in version 6, 'has lost everything' then 'sell his three daughters' lost one of two). The wedding is the stumbling block wherever it is said, so version 9 takes it out of the voice and leaves it to the picture.",
+ "message": "A poor father was about to sell his three daughters, and a rich young man named Nicholas secretly saved them by throwing gold through their window at night, so the story of Santa starts with a secret kind act.",
+ "hook_answer": "He came at night so only God would see.",
+ "steps": [
+  {
+   "what": "Santa Claus is said to mean Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Legend says Nicholas was a rich young man with a secret.",
+   "why": "no reason given for why the secret matters"
+  },
+  {
+   "what": "A poor father next door cannot pay for his daughters' weddings and is about to sell all three.",
+   "why": "he is poor; no detail on what selling them means or why weddings cost so much"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through their window at night.",
+   "why": "the narration does not say why he helps, beyond his secret"
+  },
+  {
+   "what": "The first bag pays for one wedding, so the first daughter is safe.",
+   "why": "the gold pays for the wedding"
+  },
+  {
+   "what": "A second bag arrives and pays for the second wedding.",
+   "why": "same as before"
+  },
+  {
+   "what": "The father wants to know who is saving them, so he stays awake at night.",
+   "why": "he wants to thank or find the giver"
+  },
+  {
+   "what": "The third bag lands, the father runs, catches him, and it is Nicholas, the young man next door.",
+   "why": "he ran after the thrower to see who it was"
+  },
+  {
+   "what": "The father falls at his feet in thanks, and Nicholas makes him swear to tell no one.",
+   "why": "no reason given for the vow beyond the ending line"
+  },
+  {
+   "what": "Nicholas came at night so only God would see.",
+   "why": "this is the answer to the opening question, given only at the very end"
+  }
+ ],
+ "questions": [
+  "How does a story about secret gold bags connect to Santa coming down chimneys or to Christmas presents today?",
+  "Why is Nicholas rich and young, and why does his wealth or secret matter to the story?",
+  "Why did he want no one to know, and why does the video say only God should see?",
+  "Why could the father not pay for weddings, and what would happen to the daughters without them?",
+  "Did the father ever learn the secret, or keep it?",
+  "Is this legend, history, or both, and what is the source?"
+ ],
+ "lost_at": [
+  "Santa Claus means Saint Nicholas.",
+  "Legend says he was a rich young man with a secret.",
+  "He's about to sell all three."
+ ],
+ "terms": [
+  "Saint Nicholas (connection to Santa not explained)",
+  "legend (no source given)",
+  "weddings (no explanation of why a father must pay for them or what selling daughters means)"
+ ],
+ "would_stop_at": "Legend says he was a rich young man with a secret.",
+ "felt": "The last line answered the 'Why?' neatly and quietly, but the link to Santa was never made, so I was left wondering what the story had to do with Santa at all."
+}

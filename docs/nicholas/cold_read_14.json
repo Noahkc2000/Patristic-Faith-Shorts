@@ -1,0 +1,67 @@
+{
+ "_note": "Cold read 14, of script v7 (the same 129 words), a second fresh small reader, heard once. 2026-12-22. Shared with read 13, and WORSE than version 6: both lost at 'The gold is a dowry.' and both listed 'dowry' as a word they did not know (when the word was missing, four listeners asked for it; when it was said, two did not know it: the gap is the IDEA, why a wedding needs money, not the word); both lost at 'A second wedding.' (the parallel with 'It pays for a wedding' was gone). The new line 'Because of a secret.' lost this reader and did not stop read 13 from swiping at the name line. So version 7's three changes are all taken back.",
+ "message": "A rich young man named Nicholas secretly saved a poor father's three daughters from being sold by giving gold at night, and he made the father promise to tell no one.",
+ "hook_answer": "The secret is that Nicholas gave the gold at night, and he made the father swear to tell no one. The last line says he came at night so only God would see.",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "stated as a fact, no source given; 'Legend says' is only applied to the next line"
+  },
+  {
+   "what": "Nicholas was a rich young man next door, and the father had lost everything.",
+   "why": "no reason given for why the father lost everything"
+  },
+  {
+   "what": "The father was about to sell his three daughters.",
+   "why": "implied by 'lost everything'; the narration never says how or why this is the only option"
+  },
+  {
+   "what": "Nicholas threw a bag of gold through the window at night.",
+   "why": "no reason given for why he helped; only the closing line hints at it (he wanted only God to see)"
+  },
+  {
+   "what": "The gold is a dowry, and one daughter could marry and was safe.",
+   "why": "the narration says so, but 'dowry' is never explained"
+  },
+  {
+   "what": "A second bag gave a second wedding.",
+   "why": "reads as the second daughter's wedding; not stated clearly"
+  },
+  {
+   "what": "The father stayed awake at night to find out who was helping.",
+   "why": "his motive is given: he has to know who is saving them"
+  },
+  {
+   "what": "The third bag landed, the father ran out and caught Nicholas.",
+   "why": "the picture is said to show it; the cause is the father staying awake"
+  },
+  {
+   "what": "The father thanked Nicholas on his knees, and Nicholas lifted him up and made him swear to tell no one.",
+   "why": "no reason given for the swearing until the last line"
+  },
+  {
+   "what": "Nicholas came at night so only God would see.",
+   "why": "this is the answer given for the secrecy, in the last line"
+  }
+ ],
+ "questions": [
+  "Why did the father lose everything, and why can he only save himself by selling his daughters?",
+  "Why does Nicholas help at all, and why does he choose to be secret about it?",
+  "How does this story connect to Santa who 'only comes at night' today? The link is only implied.",
+  "Why must the father keep it secret, and what would happen if he told?",
+  "Is this the legend told as history, or a story the video is retelling? 'Legend says' is only said once."
+ ],
+ "lost_at": [
+  "Because of a secret.",
+  "A second bag.",
+  "A second wedding.",
+  "The gold is a dowry."
+ ],
+ "terms": [
+  "dowry",
+  "Saint Nicholas (only the link to Santa was given, not who he was)",
+  "legend (as a word for how we know this story)"
+ ],
+ "would_stop_at": "Legend says he was a rich young man.",
+ "felt": "The ending tied the secrecy back to the opening, which felt satisfying, but the middle left me unsure why the father lost everything and why Nicholas helped, so the story felt thin along the way."
+}

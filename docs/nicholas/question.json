@@ -1,0 +1,16 @@
+{
+ "video": "nicholas",
+ "ask": "WHY DOES SANTA COME AT NIGHT?",
+ "hook": "Santa only comes at night. Why?",
+ "door": "kid",
+ "form": "spoken",
+ "guess": "So the children are asleep and the surprise is not spoiled: it is just part of the magic. (Shown, not said: a sleeping child's pillow under the window in the first picture, and the small line FOR THE SURPRISE? under the headline, struck through ON 'Why?'.)",
+ "crack": "Lines 3 and 4, from 2.4 s. The guess FOR THE SURPRISE? is struck through and Santa's finger is at his lips. 'Santa Claus means Saint Nicholas.': the proof is on screen by about 4.4 s, the name rewriting itself beside his face (SANTA CLAUS, SINTERKLAAS, SAINT NICHOLAS). The cosy guess is gone: Santa is a real man's name, so the reason lies in that man's story. 'Legend says a father next door to him has lost everything.' (hard match cut to the same eyes under a plain hood, Roman Lycia, about AD 300; the camera follows his look to the house next door).",
+ "steps": [
+  "What will the ruined father do, and can anyone stop it? (He is about to sell his three daughters. Young Nicholas, who is rich, throws a bag of gold through their window, at night: one daughter is safe at about 20 s, two at about 23 s.)",
+  "Will the father find out who it is? (He has to know who to thank, stays awake night after night and catches the giver on the third bag: it is Nicholas, the young man next door, at about 36 s.)",
+  "What does the giver want back? (Nothing. He lifts the father up and makes him promise to tell no one: about 44 s.)"
+ ],
+ "last": "Santa comes at night so only God will see.",
+ "stake": "Everyone knows Santa comes at night and nobody asks why. The oldest Life of Saint Nicholas has the reason, and it is not about toys: three girls about to be sold, and a giver who did not want anyone to know it was him."
+}

@@ -1,0 +1,41 @@
+{
+ "_note": "Cold read 1 of script v1 (115 words: 'Once, he got caught ... It's the young man next door, giving away his inheritance'). Fresh small reader, heard once. 2026-12-22.",
+ "message": "Santa, here called Nicholas, secretly drops bags of gold at night to save a poor neighbour's three daughters from being sold, and he makes the person who did it promise to tell no one.",
+ "hook_answer": "I could not tell. The opening asks why Santa got caught, and the narration never says what was caught or who caught him. I guessed the young man next door caught him giving gold, but the narration does not say that.",
+ "steps": [
+  {"what": "Santa only comes at night.", "why": "no reason given"},
+  {"what": "Once, he got caught.", "why": "no reason given"},
+  {"what": "In the old legend he is still called Nicholas.", "why": "no reason given; it is not said that Nicholas and Santa are the same person"},
+  {"what": "The father next door is about to sell his three daughters, because his gold is gone.", "why": "no reason given for why he is selling them, beyond the gold being gone"},
+  {"what": "One night a bag of gold flies through Nicholas's window.", "why": "no reason given; it is not said who threw it"},
+  {"what": "The gold pays for a wedding, so one daughter is safe.", "why": "the gold paid for it (stated)"},
+  {"what": "A second bag comes.", "why": "no reason given"},
+  {"what": "Nicholas begs God to show him His angel.", "why": "no reason given"},
+  {"what": "Night after night he stays awake.", "why": "no reason given; it is not clear whether he is waiting for the bag or for the angel"},
+  {"what": "The third bag hits the floor. He runs and catches the thrower.", "why": "no reason given for running; it is only said that he catches him"},
+  {"what": "The thrower is the young man next door, giving away his inheritance.", "why": "no reason given for why he gives his inheritance away"},
+  {"what": "Nicholas pulls him to his feet and makes him swear to tell no one.", "why": "He came at night so only God would see (said only at the very end, and it is not clear this explains the swearing)"}
+ ],
+ "questions": [
+  "Who was caught, and by whom? Why does it matter?",
+  "Are Nicholas and Santa the same person, and how?",
+  "Who threw the first two bags, and was it the young man each time?",
+  "Why was the father going to sell his daughters, and did he ever learn where the gold came from?",
+  "Who is the he who begs God and stays awake: Nicholas or the young man?",
+  "Did the father sell the third daughter, or was she saved?",
+  "Why would the young man give away his inheritance?"
+ ],
+ "lost_at": [
+  "Once, he got caught.",
+  "But now he begs God: show me your angel.",
+  "He runs.",
+  "He catches him.",
+  "It's the young man next door, giving away his inheritance."
+ ],
+ "terms": [
+  "inheritance (not explained: what it is and why giving it away matters)",
+  "legend (the story's source is never named)"
+ ],
+ "would_stop_at": "So night after night, he stays awake.",
+ "felt": "The ending told me the gold was a secret gift and that the young man was part of it, but the switch from Nicholas to the young man came too fast, so I was not sure who did what."
+}

@@ -1,0 +1,58 @@
+{
+ "_note": "Cold read 16, of script v8a (129 words): v6 with the bridge 'Because Saint Nicholas did.' after 'Why?', the set-up 'Next door, a poor father can't pay for his daughters' weddings. He's about to sell all three.' and the oath without 'lifts him up' (text kept: out/qa/nicholas_v8a.txt is scratch; the wording is quoted here). A second fresh small reader, heard once. 2026-12-22. Shared with read 15: BOTH lost the thread at 'Because Saint Nicholas did.' and BOTH would have swiped there ('it only repeats the question', 'too thin'); both lost at the new set-up line and at 'He's about to sell all three.'. The bridge line is dropped.",
+ "message": "A rich young man named Nicholas secretly saved a poor father's three daughters from being sold by throwing bags of gold through his window at night, so only God would see, and that is why Santa comes at night.",
+ "hook_answer": "Because Saint Nicholas did. The answer is too thin: it did not say what he did at night until the very end (about 46 s), so I did not connect it when I heard it.",
+ "steps": [
+  {
+   "what": "Santa only comes at night.",
+   "why": "Because Saint Nicholas did (said at 2.4 s, with no explanation of what he did)."
+  },
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Nicholas was a rich young man with a secret (legend).",
+   "why": "no reason given; the secret is not named until 37 s"
+  },
+  {
+   "what": "A poor father cannot pay for his daughters' weddings and is about to sell all three.",
+   "why": "no reason given for why the father must pay for the weddings or why selling the daughters follows (I did not know the word dowry, and the narration never explains it)"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through the window at night, and it pays for a wedding; a second bag pays for a second wedding.",
+   "why": "no reason given for why he helps; the gold 'pays for' the weddings, which I took at face value"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is saving them.",
+   "why": "the narration gives the father's wish to know, not a reason for the secrecy"
+  },
+  {
+   "what": "The third bag lands, the father runs, catches Nicholas, and falls at his feet in thanks.",
+   "why": "the catch is the reveal; the thanks are shown as a natural reaction"
+  },
+  {
+   "what": "Nicholas makes the father swear to tell no one.",
+   "why": "He came at night so only God would see (said at 46 s, the only explanation of the secrecy)"
+  }
+ ],
+ "questions": [
+  "How does a secret gift in a legend connect to Santa's presents, chimneys or reindeer?",
+  "What is a wedding payment or dowry, and why did a father have to pay for daughters' weddings?",
+  "Is this a true story or only a legend, and where does it come from?",
+  "Did the father keep his promise? Did anyone ever find out?",
+  "Why did Nicholas choose gold for the window in particular?"
+ ],
+ "lost_at": [
+  "Because Saint Nicholas did.",
+  "Next door, a poor father can't pay for his daughters' weddings.",
+  "He's about to sell all three."
+ ],
+ "terms": [
+  "Saint Nicholas (the name was given but his role was not explained until the end)",
+  "Santa Claus (linked only by 'means Saint Nicholas')",
+  "dowry or wedding payment (never explained, so the father's need is unclear)"
+ ],
+ "would_stop_at": "Because Saint Nicholas did.",
+ "felt": "The ending explained the secret and was warm, but the opening answer came too thin and too early to tie back, so I was left wondering how the story related to Santa's presents and why the father had to pay at all."
+}

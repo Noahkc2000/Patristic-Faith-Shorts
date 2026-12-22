@@ -1,0 +1,58 @@
+{
+ "_note": "Cold read 12, of script v6 (the same 126 words), a second fresh small reader, heard once. 2026-12-22. Shared with read 11: both retell the whole story and give the right answer; this reader would NOT have swiped anywhere. Both lost at 'It pays for a wedding' (why does a wedding need money? the word dowry is missing: readers 6, 7, 11 and 12 have all asked for it). Not shared: read 11 would have swiped at 'Santa Claus means Saint Nicholas' (no reason why the name has to do with the night); this reader lost at 'He's about to sell his three daughters' and counts the long wait for the answer as a fault (it is the design: the answer is the last line).",
+ "message": "Saint Nicholas, a rich young man, secretly saved a poor father's three daughters from being sold by throwing gold through his window at night, and made the father promise to tell no one.",
+ "hook_answer": "He came at night so only God would see. (I only got this at the very end, after 44 seconds of waiting.)",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Nicholas was a rich young man with a secret.",
+   "why": "no reason given (the secret is not named until the last line)"
+  },
+  {
+   "what": "Next door, a father has lost everything and is about to sell his three daughters.",
+   "why": "no reason given for how he lost everything or why selling daughters was his only choice"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through the window at night; it pays for a wedding and one daughter is safe.",
+   "why": "the gold saves her from being sold; the narration never says it is a dowry, so 'pays for a wedding' is unclear"
+  },
+  {
+   "what": "A second bag of gold pays for a second wedding.",
+   "why": "same as above, the second daughter is saved"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is saving them.",
+   "why": "he wants to know who is helping, so he can thank them"
+  },
+  {
+   "what": "The third bag lands, the father runs and catches Nicholas, the young man next door.",
+   "why": "the father finds out who the secret giver was"
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks; Nicholas lifts him up and makes him swear to tell no one.",
+   "why": "Nicholas wants no praise; he came at night so only God would see"
+  }
+ ],
+ "questions": [
+  "Why did the father lose everything, and why was selling his daughters the only option?",
+  "What does 'pays for a wedding' mean? Why does a wedding need money paid?",
+  "Why does Nicholas want the secret kept? The reason only comes at the very end.",
+  "How does the legend connect to Santa only coming at night? The link is only implied.",
+  "Why is the young man 'rich' and what happened to him afterwards?"
+ ],
+ "lost_at": [
+  "Santa only comes at night.  Why?  (the answer was held back until the last line, so I waited 44 seconds with nothing)",
+  "He's about to sell his three daughters.",
+  "It pays for a wedding."
+ ],
+ "terms": [
+  "Saint Nicholas (only the name was given, not who he was)",
+  "legend (said once, not explained)",
+  "wedding payment (no word for a dowry)"
+ ],
+ "would_stop_at": "",
+ "felt": "The last line answered the 'why' neatly, but it came so late and the middle was so dark (daughters sold, no reason given) that I had little reason to stay."
+}

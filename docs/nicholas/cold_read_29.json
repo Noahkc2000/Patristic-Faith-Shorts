@@ -1,0 +1,65 @@
+{
+ "_note": "Cold read 29, of the FINAL text as it then stood (script v11a, 118 words), heard again by two more fresh listeners so that the text has four reads (23, 24, 29, 30) and the gate reads a read of the script itself. Fresh small reader, heard once. 2026-12-22.",
+ "message": "Santa comes only at night because Saint Nicholas secretly gave gold to a poor father's daughters so nobody but God would see.",
+ "hook_answer": "So only God will see. Nicholas gave in secret, and the video says that is why Santa comes at night.",
+ "steps": [
+  {
+   "what": "Santa only comes at night.",
+   "why": "no reason given at this point; the reason only comes at the very end"
+  },
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given; it is stated as a fact, and I did not know which Saint Nicholas or why he is linked to Santa"
+  },
+  {
+   "what": "A father next door to Nicholas has lost everything.",
+   "why": "no reason given for how he lost everything"
+  },
+  {
+   "what": "He is about to sell his three daughters.",
+   "why": "implied by losing everything, but not explained"
+  },
+  {
+   "what": "Nicholas is rich and throws a bag of gold through the window at night.",
+   "why": "to save the first daughter from being sold; this is only implied"
+  },
+  {
+   "what": "A second bag comes and a second daughter is saved.",
+   "why": "same gift again, implied"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is helping him.",
+   "why": "he wants to know who to thank"
+  },
+  {
+   "what": "The third bag lands, the father runs out and catches Nicholas.",
+   "why": "he was watching for the giver"
+  },
+  {
+   "what": "The father thanks Nicholas, who lifts him up and tells him to tell no one.",
+   "why": "no reason given for wanting it kept secret, apart from the last line"
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "stated as the meaning of the story; it is a claim that the legend is the origin of Santa's night visits"
+  }
+ ],
+ "questions": [
+  "How does a story about Saint Nicholas in the past connect to the Santa we know today?",
+  "Is this legend true, or where does it come from? No source is named.",
+  "Why did the father lose everything, and why was he going to sell his daughters?",
+  "Why is Nicholas rich, and how does he know this family?",
+  "Why does Nicholas want the gift kept secret, beyond the last line?",
+  "Does the story say that Santa only comes at night because of these gifts, or is that just a comparison?"
+ ],
+ "lost_at": [
+  "Legend says a father next door to him has lost everything.",
+  "Santa comes at night so only God will see."
+ ],
+ "terms": [
+  "Saint Nicholas (who he was, and that he was a real person, is not explained)",
+  "Legend (no source given)"
+ ],
+ "would_stop_at": "Legend says a father next door to him has lost everything.",
+ "felt": "The ending gave a tidy, moral answer to the question, but it felt a little like a lesson wrapped up at the end rather than a surprise."
+}

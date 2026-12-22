@@ -1,0 +1,40 @@
+{
+ "_note": "Cold read 3, of script v2 (118 words: 'In the old legend, he's just Nicholas ... All three ... But who? And why at night? ... It's the young man next door. But Nicholas lifts him from the ground'). Fresh small reader, heard once. 2026-12-22.",
+ "message": "Nicholas secretly saved three poor sisters from being sold by throwing gold through their window at night, and made the man he helped swear to tell no one.",
+ "hook_answer": "I could not tell. I heard 'Santa only comes at night' and never got a clear link from Santa to Nicholas, so I did not know what the question was until the end, and by then the answer was the reason he came at night.",
+ "steps": [
+  {"what": "Santa's old legend is about Nicholas, a young rich man.", "why": "no reason given"},
+  {"what": "A ruined father next door is about to sell his three daughters.", "why": "he is ruined, the narration gives no more detail than that"},
+  {"what": "Nicholas throws a bag of gold through their window at night.", "why": "to stop the father selling the daughters (implied, not said)"},
+  {"what": "The gold pays for a wedding, so one daughter is safe.", "why": "the gold pays the wedding (no reason why gold works like that was given)"},
+  {"what": "A second bag of gold brings a second wedding.", "why": "same as the first bag; the narration does not say who sent it"},
+  {"what": "The father begs God to show him his angel.", "why": "he wants to know who is helping; the narration does not say why he thinks an angel"},
+  {"what": "The father stays awake night after night.", "why": "to catch the helper, implied by the angel line"},
+  {"what": "The third bag hits the floor, the father runs and catches his angel.", "why": "the father wanted to see who was giving the gold"},
+  {"what": "The angel turns out to be the young man next door.", "why": "no reason given for why he was there, beyond being the helper"},
+  {"what": "Nicholas lifts the young man from the ground and makes him swear to tell no one.", "why": "no reason given in the narration"},
+  {"what": "Nicholas came at night so only God would see.", "why": "the reason he gave for working in secret, stated as the last line"}
+ ],
+ "questions": [
+  "Who is the young man next door, and is he the same person as Nicholas?",
+  "How does Nicholas connect to Santa? The narration only says Santa's legend is 'just Nicholas'.",
+  "Did the father ever learn it was Nicholas who sent the gold, or did he only learn it was the young man?",
+  "Why did the young man get the gold to give or was he the one who threw it?",
+  "Why does Nicholas make the young man swear to tell no one?",
+  "What happened to the third daughter, and why does the video stop at the third bag?"
+ ],
+ "lost_at": [
+  "All three.",
+  "But who?",
+  "It's the young man next door.",
+  "But Nicholas lifts him from the ground."
+ ],
+ "terms": [
+  "Santa (the link to Nicholas is not spelled out)",
+  "the old legend",
+  "ruined (no detail on how or why)",
+  "dowry (gold paying for a wedding was not explained)"
+ ],
+ "would_stop_at": "All three.",
+ "felt": "The ending was a warm reveal that Nicholas gave in secret, but the young man's role and the swear-to-silence were unclear, so the last line landed as a nice image without a clear payoff."
+}

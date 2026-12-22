@@ -1,0 +1,60 @@
+{
+ "_note": "Cold read 25, of script v11b (119 words): the danger brought forward as in v10, 'who to thank' for 'who is saving them', 'promise' for 'swear', and a last line that answers the question on screen in its own words: 'He still comes at night, so only God will see.' Fresh small reader, heard once. 2026-12-22. The only one of the four listeners of version 11 who would have swiped, at the legend line, and who said why: 'unsure who him is'.",
+ "message": "Santa comes at night because Saint Nicholas secretly saved a poor neighbour's three daughters by throwing gold through their window, and he wanted only God to see.",
+ "hook_answer": "Nicholas gives at night and in secret so that only God sees it. The narration gives this only at the very end, after the 'Why?' has been left open for about 40 seconds.",
+ "steps": [
+  {
+   "what": "Santa only comes at night.",
+   "why": "No reason given at this point."
+  },
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "Stated as a fact; no reason needed."
+  },
+  {
+   "what": "A father next door to Nicholas has lost everything and is about to sell his three daughters.",
+   "why": "No reason given for why he lost everything."
+  },
+  {
+   "what": "Young Nicholas, who is rich, throws a bag of gold through the window at night.",
+   "why": "Implied: to save the daughters from being sold. Not said outright."
+  },
+  {
+   "what": "A second bag lands and a second daughter is safe.",
+   "why": "Implied by the first bag; the gold pays the father's debt."
+  },
+  {
+   "what": "The father wants to know who to thank, so he stays awake night after night.",
+   "why": "Stated: he wants to know who helped him."
+  },
+  {
+   "what": "The third bag lands, the father runs out and catches Nicholas.",
+   "why": "Stated; the reason he runs is that he finally sees the giver."
+  },
+  {
+   "what": "The father thanks Nicholas, who lifts him up and makes him promise to tell no one.",
+   "why": "Not explained; the next line gives a partial reason."
+  },
+  {
+   "what": "Nicholas still comes at night, so only God will see.",
+   "why": "Stated as the reason for the night-time giving, and it is the answer to the opening question."
+  }
+ ],
+ "questions": [
+  "Is this a true event or just a legend? The narration says 'Legend says' and never says where it comes from.",
+  "Why did the father lose everything, and why is he about to sell his daughters?",
+  "How does a bag of gold through a window connect to the present-giving Santa I know (chimney, presents, Christmas Day)?",
+  "What year or place is this? Which country?",
+  "Is Nicholas 'Santa' because of this story, or is it an unrelated link?"
+ ],
+ "lost_at": [
+  "Legend says a father next door to him has lost everything.",
+  "Now one daughter is safe."
+ ],
+ "terms": [
+  "Legend (which legend, where from)",
+  "Saint Nicholas (named, but his role as a saint is not explained)"
+ ],
+ "would_stop_at": "Legend says a father next door to him has lost everything.",
+ "felt": "The answer to 'Why?' arrived in the last line and was satisfying, but the middle left me unsure who 'him' is and why the father was in trouble, so I was not sure what I was supposed to care about."
+}

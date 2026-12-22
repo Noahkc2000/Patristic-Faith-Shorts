@@ -1,0 +1,39 @@
+{
+ "_note": "Cold read 4, of script v2 (the same 118 words), a second fresh small reader, heard once. 2026-12-22. Shared with read 3: the Santa to Nicholas link is not said plainly; 'All three.' lost them; 'the young man next door' was not heard as Nicholas; 'lifts him from the ground' was unclear.",
+ "message": "Nicholas secretly saved a ruined father's three daughters from being sold, by throwing bags of gold through their window at night so that only God would see.",
+ "hook_answer": "I could not tell. The 'why at night' is answered only at the very end: he came at night so only God would see. The Santa link to Nicholas is never explained.",
+ "steps": [
+  {"what": "Nicholas, young and rich, is introduced as the old legend's figure.", "why": "no reason given"},
+  {"what": "A ruined father next door is about to sell his three daughters.", "why": "no reason given for the ruin; the sale is stated as fact"},
+  {"what": "Nicholas throws a bag of gold through their window at night.", "why": "implied only, to stop the sale; the narration never says it"},
+  {"what": "The gold pays for a wedding and one daughter is safe.", "why": "the gold pays for it, as stated"},
+  {"what": "A second bag of gold brings a second wedding.", "why": "implied only, same as the first bag"},
+  {"what": "The father begs God to show him His angel.", "why": "no reason given beyond wanting to know who was helping"},
+  {"what": "The father stays awake night after night.", "why": "implied: to catch the giver"},
+  {"what": "The third bag hits the floor, the father runs out and catches his angel.", "why": "the father hoped to see an angel; the bag's giver is the one caught"},
+  {"what": "The angel turns out to be the young man next door.", "why": "stated as a reveal; the narration never says the young man gave the gold"},
+  {"what": "Nicholas lifts him up and makes him swear to tell no one.", "why": "implied: he wants the gift secret"},
+  {"what": "He came at night so only God would see.", "why": "stated as the reason for the secrecy"}
+ ],
+ "questions": [
+  "How is 'Nicholas' the same person as Santa? The link is never said.",
+  "Why was the father ruined, and why was he selling his daughters?",
+  "Does the young man in the end refer to Nicholas, or was he a different person entirely?",
+  "Did the father or the daughters ever learn who helped them?",
+  "What did the young man do after he swore to tell no one?",
+  "Where do the presents, chimneys and Christmas come in?"
+ ],
+ "lost_at": [
+  "All three.",
+  "In the old legend, he's just Nicholas: young and rich.",
+  "So night after night, he stays awake.",
+  "It's the young man next door.",
+  "But Nicholas lifts him from the ground."
+ ],
+ "terms": [
+  "Santa (linked to Nicholas only by 'In the old legend')",
+  "the old legend (which legend, and where it comes from)"
+ ],
+ "would_stop_at": "All three.",
+ "felt": "The ending answered 'why at night' with a warm line about only God seeing, but the story had already left me guessing who the young man was and how Nicholas becomes Santa."
+}

@@ -1,0 +1,59 @@
+{
+ "_how": "Fill this in BEFORE the cold read. Each idea is a list of words that would show the idea is there; any one counts.",
+ "_version": "v1, written 2026-12-22 BEFORE the first cold read of the 115-word script (voiceover/scripts/nicholas.txt). Not edited after the read.",
+ "script": "voiceover/scripts/nicholas.txt",
+ "message": "Santa comes at night because the real Nicholas gave his gold in secret, in the dark, so that nobody but God would know it was him.",
+ "message_ideas": [
+  ["secret", "secretly", "secrecy", "hidden", "unseen", "anonymous", "anonymously", "no one would know", "nobody would know", "without anyone knowing", "without being seen", "tell no one", "credit", "recognition", "praise", "thanks", "quietly", "only God"],
+  ["Nicholas", "Santa", "Saint Nicholas", "St. Nicholas"],
+  ["gave", "give", "gift", "gifts", "gold", "giving", "generous", "generosity", "helped", "help", "saved", "save", "charity"]
+ ],
+ "hook_question": "Why does Santa come at night?",
+ "hook_answer_ideas": [
+  ["God", "Lord", "heaven", "Father"],
+  ["secret", "unseen", "no one would know", "nobody would know", "nobody would see", "no one would see", "no one else", "nobody else", "not be seen", "anonymous", "hidden", "without being seen", "only", "credit", "praise", "recognition", "thanks", "private"]
+ ],
+ "steps": [
+  {
+   "id": "s2",
+   "says": "Once, he got caught.",
+   "why_ideas": [["father", "stayed awake", "awake", "waited", "watch", "watched", "ran", "chased", "run"]]
+  },
+  {
+   "id": "s4",
+   "says": "Next door, a father is about to sell his three daughters.",
+   "why_ideas": [["gold is gone", "gold was gone", "poor", "poverty", "no money", "broke", "lost", "money", "debt", "ruined", "gone"]]
+  },
+  {
+   "id": "s6",
+   "says": "But one night, a bag of gold flies through his window.",
+   "why_ideas": [["Nicholas", "Santa", "young man", "neighbor", "neighbour", "help", "save", "secret", "secretly"]]
+  },
+  {
+   "id": "s8",
+   "says": "It pays for a wedding. One daughter is safe.",
+   "why_ideas": [["wedding", "married", "marry", "marriage", "dowry", "husband", "paid"]]
+  },
+  {
+   "id": "s10",
+   "says": "But now he begs God: show me your angel.",
+   "why_ideas": [["who", "thank", "find out", "giver", "helper", "identity", "know", "see"]]
+  },
+  {
+   "id": "s11",
+   "says": "So night after night, he stays awake.",
+   "why_ideas": [["catch", "see who", "find out", "wait", "watch", "who", "see"]]
+  },
+  {
+   "id": "s17",
+   "says": "And makes him swear: tell no one.",
+   "why_ideas": [["secret", "only God", "God", "credit", "praise", "known", "know", "anonymous", "humble", "humility", "recognition", "thanks"]]
+  }
+ ],
+ "open_questions": [
+  ["how do we know", "how did", "who told", "told", "know the story", "found out", "got out", "if he swore", "became known", "kept the secret", "keep the secret", "keep his promise", "kept his promise", "break", "broke"],
+  ["true", "real", "really happen", "legend", "fact", "actually happen", "historical"]
+ ],
+ "known_terms": ["Nicholas", "inheritance", "legend"],
+ "_steps_how": "Only the steps where something HAPPENS or is CLAIMED and a viewer could ask \"why?\" are kept."
+}

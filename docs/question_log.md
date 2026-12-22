@@ -7,3 +7,4 @@ One row per video, in upload order. Written by `python tools/qa_question.py <vid
 | 2026-12-20 | cana | count | claim | HOW MUCH WINE DID JESUS MAKE? |
 | 2026-12-21 | goliath (hook 2 re-cut) | clash | claim | HOW DID ONE STONE BEAT GOLIATH? |
 | 2026-12-21 | furnace | notice | claim | WHAT DID THE FIRE BURN? |
+| 2026-12-22 | nicholas | kid | spoken | WHY DOES SANTA COME AT NIGHT? |

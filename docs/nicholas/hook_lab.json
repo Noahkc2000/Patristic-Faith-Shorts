@@ -1,0 +1,153 @@
+{
+ "script": "voiceover/scripts/nicholas.txt",
+ "label": "Nicholas (why Santa comes at night)",
+ "family": "hidden-detail",
+ "change": "the first spoken-question hook on the channel (door kid, form spoken): line 1 says what everyone knows and asks Why? in one word, with the question on screen from frame 0; the answer is the last line",
+ "base_plan": {
+  "line1_subject": "Santa, who only comes at night",
+  "familiar_named": "Santa",
+  "hook_kind": "concrete",
+  "first_instalment": "Santa Claus means Saint Nicholas",
+  "key_word": "night",
+  "answer": "only God will see",
+  "promise": "the night visitor everyone knows has a reason for the dark, and it is a real man's story: the crack from 2.4 s (the guess struck out; Santa Claus means Saint Nicholas), the staircase (the daughters and the first bag, one safe at about 20 s; the catch at about 34 s; the promise at about 43 s), the answer as the last line",
+  "paid": "only God will see",
+  "question": "WHY DOES SANTA COME AT NIGHT?",
+  "gap_word": "only",
+  "sound_frame0": "a ribbon slipping through a glove; the first word at about 0.1 s; one floorboard creak at 0.9 s; nothing else under the hook sentence but the voice",
+  "event_by_1_3s": "the gift comes down on its ribbon; at 0.9 s a floorboard creaks: he stops dead with the gift a hand above the floor and his eyes snap to us",
+  "alive_second1": "the hard cut at 1.8 s to his face: one finger arrives at his lips ON 'Why?', a very small nod; the gift turns as it hangs, snow falls, the push goes on, the guess is struck through",
+  "text_by_0_5s": "WHY DOES SANTA COME AT NIGHT? on screen from frame 0, above the window; under it, small: FOR THE SURPRISE?; word captions after the first cut",
+  "cut1_at": 1.8,
+  "beats_2_7s": 3,
+  "lit_subject": "Santa lit warm (red, white, gold) by the tree lights against the blue night in the window: orange-red against blue"
+ },
+ "candidates": [
+  {
+   "id": "A",
+   "family": "hidden-detail",
+   "device": "eyes-snap",
+   "name": "Caught (ON PAPER, chosen)",
+   "frame0": "Santa at night, seen from a child's pillow: he leans in through the bedroom window, lit warm by the tree lights, lowering a ribbon-tied gift toward the floor, his eyes on his work; at 0.9 s a floorboard creaks, he freezes and his eyes snap to us",
+   "headline": "WHY DOES SANTA COME AT NIGHT?",
+   "why": "Line 1 is about exactly this man doing exactly this thing. One large warm face against a blue window. The event is a face that changes BECAUSE of something (the creak), and it is left unfinished: the gift hangs a hand above the floor until the last shot of the video. The finger at his lips is the whole story in one gesture, and it comes back at the promise and in the last shot.",
+   "plan": {
+    "frame0_subject": "Santa at night, leaning in at a child's bedroom window, lowering a ribbon-tied gift",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   }
+  },
+  {
+   "id": "B",
+   "family": "mystery-object",
+   "device": "hand-enters",
+   "name": "The red sleeve (ON PAPER)",
+   "frame0": "floor level, close: a child's hand asleep on the edge of a blanket; a red sleeve with a white cuff comes in from the right and sets a ribbon-tied gift down beside it; no face",
+   "headline": "WHY DOES SANTA COME AT NIGHT?",
+   "why": "A hand entering the frame is a strong first-second event, and the sleeve says Santa without a word.",
+   "by_eye": [
+    "no face: nothing can freeze, look at us or put a finger to its lips, so the question has no person to stick to",
+    "the familiar figure is only a sleeve: on mute it can be any adult",
+    "line 1 names Santa, and Santa is almost wholly off screen"
+   ],
+   "plan": {
+    "frame0_subject": "a red sleeve setting a gift down beside a sleeping child's hand",
+    "subject_match": true,
+    "familiar_shown": false,
+    "cut1_keeps_subject": true
+   }
+  },
+  {
+   "id": "C",
+   "family": "flash-forward",
+   "device": "aftermath",
+   "name": "A second too late (ON PAPER)",
+   "frame0": "the bedroom a second after he has gone: gifts under the tree, the window open, the curtain still swinging, wet boot prints on the floor leading to the sill",
+   "headline": "WHY DOES SANTA COME AT NIGHT?",
+   "why": "It makes the viewer feel what the question is about: nobody ever sees him.",
+   "by_eye": [
+    "Santa is not in frame 0: the subject of line 1 is missing",
+    "a still room: the only thing that moves is a curtain",
+    "on mute it reads as a break-in, not as Christmas"
+   ],
+   "plan": {
+    "frame0_subject": "an empty bedroom with gifts, an open window and wet boot prints",
+    "subject_match": false,
+    "familiar_shown": false,
+    "cut1_keeps_subject": false
+   }
+  },
+  {
+   "id": "D",
+   "family": "impossible-image",
+   "device": "split",
+   "name": "Two men, one gesture (ON PAPER)",
+   "frame0": "the frame split down the middle: on the left Santa tonight at a window, on the right a hooded young man at a stone window about AD 300; both raise one finger to their lips at the same instant",
+   "headline": "WHY DOES SANTA COME AT NIGHT?",
+   "why": "The whole thesis in one picture: the same man, the same secret.",
+   "by_eye": [
+    "two small faces where one large one is wanted",
+    "it gives away that Santa is someone else before the voice earns it at 2.4 s",
+    "the hooded man is a stranger in second 1: nobody knows who he is or why he is there"
+   ],
+   "plan": {
+    "frame0_subject": "Santa and a hooded young man side by side, each with a finger at his lips",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true
+   }
+  },
+  {
+   "id": "E",
+   "family": "pov",
+   "device": "light-change",
+   "name": "You, awake (ON PAPER)",
+   "frame0": "from the bed, through our own eyes: two small hands grip the top of the blanket; across the dark room a big shape crosses the moonlit window and the tree lights flicker on",
+   "headline": "WHY DOES SANTA COME AT NIGHT?",
+   "why": "It puts the viewer in the bed: the child who stayed awake.",
+   "by_eye": [
+    "dark: a shape against moonlight will not reach the light floor",
+    "Santa is a shadow: the familiar figure is not shown, and line 1 names him",
+    "the hands and the blanket sit low in the frame, under YouTube's own title"
+   ],
+   "plan": {
+    "frame0_subject": "a dark shape crossing a moonlit window, seen from a child's bed",
+    "subject_match": true,
+    "familiar_shown": false,
+    "cut1_keeps_subject": true
+   }
+  }
+ ],
+ "thumbs": [
+  {
+   "words": "TELL NO ONE",
+   "picture": "the young hooded Nicholas in moonlight, close, one finger at his lips and eyes on the viewer, a small tied bag of gold in his other hand; one dim window behind him",
+   "proves": "the finger at his lips and the bag in his hand show a gift that is meant to stay secret"
+  },
+  {
+   "words": "HE GOT CAUGHT.",
+   "picture": "a moonlit lane: a father's hand closing on the shoulder of a hooded man who is half turning; a small bag lies in the doorway behind them",
+   "proves": "the hand on the cloak is the catch itself"
+  },
+  {
+   "words": "NOT FOR TOYS",
+   "picture": "Santa's red glove holding out a small leather bag with gold coins showing at its neck, a dark stone window behind",
+   "proves": "gold coins in Santa's own hand, where everyone expects a toy"
+  }
+ ],
+ "titles": [
+  "Why Santa Only Comes at Night",
+  "The Real Reason Santa Comes at Night",
+  "Why Does Santa Come at Night? The Saint Nicholas Legend",
+  "Saint Nicholas and the Three Bags of Gold",
+  "The Legend Behind Santa's Night Visits"
+ ],
+ "search": [
+  "why does santa come at night",
+  "real story of santa claus",
+  "who was saint nicholas",
+  "saint nicholas three bags of gold",
+  "is santa claus saint nicholas"
+ ]
+}

@@ -1,0 +1,78 @@
+{
+ "_note": "Cold read 9, of script v5 (124 words: 'Santa Claus means Saint Nicholas. In legend, a rich young man. Next door, a penniless father can't marry off his three daughters. He's about to sell them ... But the father has to know who it is ... Because Jesus said: give in secret. He came at night so only God would see.'). Fresh small reader, heard once. 2026-12-22.",
+ "message": "Saint Nicholas secretly saved a poor father's three daughters from being sold by throwing gold through their window at night, and that is why Santa comes at night and gives in secret.",
+ "hook_answer": "Santa comes at night because Nicholas gave his gifts in secret at night, following what Jesus said, so only God would see.",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "A rich young man, Nicholas, is introduced as the legend's main figure.",
+   "why": "no reason given for why he is the one who acts"
+  },
+  {
+   "what": "A penniless father next door cannot marry off his three daughters.",
+   "why": "he is penniless, but the narration does not say why that stops the marriages"
+  },
+  {
+   "what": "The father is about to sell the daughters.",
+   "why": "no reason given; I cannot tell what 'sell them' means here, or whether a dowry or marriage is involved"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through the window at night.",
+   "why": "no reason given for gold, for a window, or for the timing"
+  },
+  {
+   "what": "The gold pays for a wedding and one daughter is safe.",
+   "why": "the gold pays for the wedding, which is as far as the narration goes"
+  },
+  {
+   "what": "A second bag comes and a second wedding follows.",
+   "why": "no reason given"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is giving the gold.",
+   "why": "he wants to know who it is, which the narration states but does not explain further"
+  },
+  {
+   "what": "The third bag lands, the father runs, catches Nicholas, and it is the young man next door.",
+   "why": "he catches him by running after the bag"
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks.",
+   "why": "he is grateful for the gold"
+  },
+  {
+   "what": "Nicholas makes the father swear to tell no one.",
+   "why": "because Jesus said: give in secret"
+  },
+  {
+   "what": "He came at night so only God would see.",
+   "why": "that is the point of giving in secret, as the narration frames it"
+  }
+ ],
+ "questions": [
+  "Is this a true story or a legend, and where does it come from?",
+  "Why would a father sell his daughters, and was that common then?",
+  "Who was the rich young man's family, and why was he 'next door'?",
+  "Which Jesus saying is meant, and where is it written?",
+  "How does 'Saint Nicholas at night' become the Santa who brings gifts at Christmas?",
+  "Why gold, and why through the window?",
+  "What happened to the father and daughters afterward?"
+ ],
+ "lost_at": [
+  "He's about to sell them.",
+  "So night after night, he stays awake.",
+  "Because Jesus said: give in secret."
+ ],
+ "terms": [
+  "Saint Nicholas (the link to Santa is stated, not explained)",
+  "legend (said once, not explained whether it is history)",
+  "penniless",
+  "marry off",
+  "sell them (what selling meant is not explained)"
+ ],
+ "would_stop_at": "Because Jesus said: give in secret.",
+ "felt": "The story was satisfying, but the ending turned into a sermon line that explained the whole thing, and the Santa connection arrived too late and too thin for me to feel I had been promised it."
+}

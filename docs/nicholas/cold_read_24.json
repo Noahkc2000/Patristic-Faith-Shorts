@@ -1,0 +1,52 @@
+{
+ "_note": "Cold read 24, of script v11a (118 words): the danger brought forward as in v10, 'who to thank' for 'who is saving them', 'promise' for 'swear', and a last line that answers the question on screen in its own words: 'Santa comes at night so only God will see.' A second fresh small reader, heard once. 2026-12-22. Would NOT have swiped anywhere. Shared with read 23: BOTH now begin their one-sentence message with Santa ('Santa gives his gifts at night because ...', 'Santa comes at night because ...'): the last line closes the question that is on screen, which no earlier version did. Both gave 'he wants to know who to thank' as the father's reason (the line that three earlier listeners had asked about). No line lost both.",
+ "message": "Santa comes at night because Saint Nicholas secretly gave gold to a poor family so that only God would see.",
+ "hook_answer": "Because Saint Nicholas gave secret gifts at night so that the family would not know who helped them, and only God sees.",
+ "steps": [
+  {
+   "what": "Santa only comes at night.",
+   "why": "no reason given"
+  },
+  {
+   "what": "A father next door has lost everything and is about to sell his three daughters.",
+   "why": "Poverty; the narration says he has lost everything, but not how or why."
+  },
+  {
+   "what": "Young Nicholas, who is rich, throws a bag of gold through the window at night, saving the first daughter.",
+   "why": "He is rich and wants to help; no more reason given."
+  },
+  {
+   "what": "A second bag and second daughter are saved the same way.",
+   "why": "Same as above; the narration gives no further reason."
+  },
+  {
+   "what": "The father stays awake to find out who is helping, and the third bag lands.",
+   "why": "He wants to know who to thank; the narration does not say why he stays awake beyond that."
+  },
+  {
+   "what": "The father catches Nicholas, who makes him promise to tell no one.",
+   "why": "Nicholas wants to stay secret; this is only implied by the promise."
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "Stated as the closing reason, but the link to the story is only implied."
+  }
+ ],
+ "questions": [
+  "Why is the story told as if it explains Santa's night visits, when the link is only said at the end?",
+  "Who is Nicholas, and why is he called young and rich at first?",
+  "Is this a true story, or a legend? The narration says legend but gives no source.",
+  "What happened to the father's debt and the daughters after the gifts?",
+  "Why does the father need to thank him, and why is secrecy so important?"
+ ],
+ "lost_at": [
+  "Legend says a father next door to him has lost everything.",
+  "Santa Claus means Saint Nicholas."
+ ],
+ "terms": [
+  "Saint Nicholas: I did not know who he was, and the narration does not say.",
+  "legend: I did not know if the story is real or made up."
+ ],
+ "would_stop_at": "",
+ "felt": "The ending gave a neat answer about secrecy, but I was not sure what Santa has to do with a poor family and a secret gift, so the link felt thin."
+}

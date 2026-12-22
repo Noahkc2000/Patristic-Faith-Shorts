@@ -1,0 +1,64 @@
+{
+ "_note": "Cold read 30, of the FINAL text as it then stood (script v11a, 118 words), heard again by two more fresh listeners so that the text has four reads (23, 24, 29, 30) and the gate reads a read of the script itself. A second fresh small reader, heard once. 2026-12-22. THE FOUR LISTENERS OF THIS TEXT (reads 23, 24, 29, 30): all four gave the right answer and put Santa in their one-sentence message; two would not have swiped anywhere; two would have swiped at 'Legend says a father next door to him has lost everything.' Across versions 10 to 12 and this text, five of ten listeners named that line (or its shorter form) as the place they would leave: a NEW person in a NEW place on a set-up line, four seconds in, which is the very thing our own retention sheet (Forgive) found costs viewers. So version 13 keeps Nicholas as the subject of that sentence and puts the danger in it: 'Legend says he saved three sisters from being sold. Their father has lost everything. So young Nicholas throws a bag of gold through their window. At night.'",
+ "message": "Santa comes at night because the story of Saint Nicholas is about secret giving: a rich young man secretly saved a poor father's daughters from being sold by throwing gold through their window.",
+ "hook_answer": "Santa only comes at night so that the giving stays secret. The narration says that only at the very end, in the last line, so I was guessing for most of the video.",
+ "steps": [
+  {
+   "what": "Santa only comes at night.",
+   "why": "no reason given (the question 'Why?' came two seconds later, and the answer only came at the end)"
+  },
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given; it is stated as a fact and I did not know who Saint Nicholas was"
+  },
+  {
+   "what": "A father next door to him has lost everything.",
+   "why": "no reason given; it says 'legend says' but not what the legend is or why he lost everything"
+  },
+  {
+   "what": "The father is about to sell his three daughters.",
+   "why": "implied by losing everything, but never stated as a reason"
+  },
+  {
+   "what": "Nicholas is rich and throws a bag of gold through the window at night.",
+   "why": "implied: to stop the first daughter being sold; not said outright"
+  },
+  {
+   "what": "A second bag, then a second daughter is saved.",
+   "why": "implied by the first gift; the same unstated reason"
+  },
+  {
+   "what": "The father wants to know who to thank, so he stays awake every night.",
+   "why": "given: he wants to find out who the giver is"
+  },
+  {
+   "what": "The third bag lands, the father runs and catches Nicholas.",
+   "why": "the father's watch from the previous line explains it"
+  },
+  {
+   "what": "Nicholas lifts him up and makes him promise to tell no one.",
+   "why": "no reason given; I had to guess it is about humility or keeping the gift secret"
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "given as the answer to the opening question, in one short line that does not explain how the old story leads to modern Santa"
+  }
+ ],
+ "questions": [
+  "Why did the father lose everything, and how did that happen?",
+  "Which legend is this, and how do we know it is true?",
+  "Who was Saint Nicholas, and where and when did he live?",
+  "How does the old story connect to the modern Santa with chimneys and presents?",
+  "Why did Nicholas want to stay anonymous? Only the last line hints at it."
+ ],
+ "lost_at": [
+  "At night.",
+  "He's about to sell his three daughters."
+ ],
+ "terms": [
+  "Saint Nicholas (who he was, what he did in life, and why he is called a saint)",
+  "Legend (which legend, and whether it is an old church story or a folk tale)"
+ ],
+ "would_stop_at": "Legend says a father next door to him has lost everything.",
+ "felt": "The last line finally answered the hook, but the middle had too many unexplained events (the father, the gold, the secrecy) for me to feel the story pulled me through it."
+}

@@ -1,0 +1,63 @@
+{
+ "_note": "Cold read 15, of script v8a (129 words): v6 with the bridge 'Because Saint Nicholas did.' after 'Why?', the set-up 'Next door, a poor father can't pay for his daughters' weddings. He's about to sell all three.' and the oath without 'lifts him up' (text kept: out/qa/nicholas_v8a.txt is scratch; the wording is quoted here). Fresh small reader, heard once. 2026-12-22.",
+ "message": "A rich young man named Nicholas secretly saved a poor father's three daughters from being sold by throwing gold through the window at night, which is why Santa comes at night.",
+ "hook_answer": "Because Saint Nicholas did. That only repeats the question and gives no reason. The real answer, that he gave gifts secretly at night, comes much later, at the bags of gold.",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas (said as a fact)",
+   "why": "no reason given"
+  },
+  {
+   "what": "Legend says Nicholas was a rich young man with a secret",
+   "why": "no reason given; 'legend' tells me it may not be history, but it is not said what the secret is until later"
+  },
+  {
+   "what": "Next door, a poor father cannot pay for his daughters' weddings and is about to sell all three",
+   "why": "the narration gives no reason he is poor, and 'sell' is not explained (sell the daughters to whom, and why would a wedding need money?)"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through their window at night; it pays for one wedding, so one daughter is safe",
+   "why": "implied that he wants to save them, but not said"
+  },
+  {
+   "what": "A second bag pays for a second wedding",
+   "why": "same as above; the reason is repeated, not explained"
+  },
+  {
+   "what": "The father has to know who is saving them, so he stays awake night after night",
+   "why": "the reason is given: he wants to know who is helping"
+  },
+  {
+   "what": "The third bag lands; the father runs and catches Nicholas, the young man next door",
+   "why": "no reason given for why the bag lands now or why the father runs; it is simply what happened"
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks",
+   "why": "gratitude, shown by the words"
+  },
+  {
+   "what": "Nicholas makes him swear to tell no one; he came at night so only God would see",
+   "why": "stated: he wanted only God to see the kindness"
+  }
+ ],
+ "questions": [
+  "Why was the father poor, and what does 'sell all three' mean?",
+  "How does a bag of gold pay for a wedding? What was the custom?",
+  "Did the father ever keep his promise, and did anyone find out?",
+  "How does this legend connect to the Santa we know: chimneys, presents, Christmas Day, or why the 'night' rule is still kept?",
+  "What does 'Legend says' mean here: is this true history or a story?"
+ ],
+ "lost_at": [
+  "Because Saint Nicholas did.",
+  "Next door, a poor father can't pay for his daughters' weddings.",
+  "He's about to sell all three."
+ ],
+ "terms": [
+  "Saint Nicholas (I knew the name but not why he matters here)",
+  "legend (not explained whether it is history or a story)",
+  "the custom of paying for a wedding (dowry, never named)",
+  "sell (sell whom, and why)"
+ ],
+ "would_stop_at": "Because Saint Nicholas did.",
+ "felt": "The ending was a satisfying secret-kindness story that closed on 'only God would see', but it also read like a moral tied off neatly, and I was left unsure what the 'sell' threat meant and how it links back to Santa."
+}

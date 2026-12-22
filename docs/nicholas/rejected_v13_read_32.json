@@ -1,0 +1,67 @@
+{
+ "_note": "Cold read 32, of script VERSION 13 (rejected), heard once by a fresh small reader, 2026-12-22. Version 13 changed only lines 2 to 4 of version 11: 'Santa Claus means Saint Nicholas. Legend says he saved three sisters from being sold. Their father has lost everything. So young Nicholas throws a bag of gold through their window. At night.' (111 words). THE TEST, written before the reads: version 13 replaces version 11 only if all four listeners give the right message and answer, at most one of the four would have swiped, and no line loses two or more. RESULT: all four would have swiped, all at 'Santa Claus means Saint Nicholas.' Version 13 is rejected; version 11 stays. WHY IT LOST: 'he saved three sisters' tells the outcome before there is a story, so nothing pulls the listener past the name line. This file is NOT named cold_read_<n>.json on purpose: tools/script_gate.py scores the highest-numbered cold_read file against intent.json, and that must be a read of the script itself. The newest read of the script (version 11) is cold_read_30.json. The answer key these four reads were scored with is intent_v13_old.json, written before them.",
+ "message": "Saint Nicholas secretly saved three poor sisters from being sold by leaving bags of gold through their window at night, and he made the father promise to tell no one, so the story of Santa coming at night is about secret giving.",
+ "hook_answer": "Santa only comes at night because Nicholas gave in secret so that only God would see. The reason for night itself was not really given; the last line just says it.",
+ "steps": [
+  {
+   "what": "Santa only comes at night.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "stated as a fact, no reason given"
+  },
+  {
+   "what": "Legend says he saved three sisters from being sold.",
+   "why": "the narration gives a legend as the source; it does not say sold as what or why they were at risk"
+  },
+  {
+   "what": "Their father has lost everything.",
+   "why": "no reason given for how he lost it"
+  },
+  {
+   "what": "Nicholas throws a bag of gold through the window at night.",
+   "why": "to save the daughters; no reason given for doing it at night"
+  },
+  {
+   "what": "A second and third bag, each for a daughter.",
+   "why": "the narration gives no reason beyond the first bag's purpose"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is helping.",
+   "why": "he has to know who to thank"
+  },
+  {
+   "what": "The father catches Nicholas, the young man next door.",
+   "why": "no reason given for how he knew to watch or why it was Nicholas"
+  },
+  {
+   "what": "The father falls at his feet in thanks; Nicholas lifts him and asks him to tell no one.",
+   "why": "no reason for the request stated beyond the last line"
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "the narration states the purpose as secrecy before God, but does not connect this to the modern Santa, chimneys or presents"
+  }
+ ],
+ "questions": [
+  "Why night specifically? The secrecy explains the gift, not the hour.",
+  "How did the father know a third bag was coming, and how did he finally see who it was?",
+  "Sold as what? Slavery, debt, or marriage?",
+  "Is this true history or a legend, and how much of it is the origin of the Santa we know?",
+  "How does a man giving gold in secret become the Santa with a sleigh and chimney?"
+ ],
+ "lost_at": [
+  "Santa only comes at night. / Why? (the question is answered only at the very end, and the link between secrecy and night is a leap)",
+  "Santa Claus means Saint Nicholas. (I did not know who this was tied to the gold story yet)",
+  "Legend says he saved three sisters from being sold. (sold, and how, was not made clear)",
+  "But the father has to know who to thank. (the reason was stated, but the move from 'it's a secret' to 'he must find out' came too fast)"
+ ],
+ "terms": [
+  "Saint Nicholas (not explained beyond being the name behind Santa)",
+  "legend (no real evidence named)",
+  "sold (what kind of selling)"
+ ],
+ "would_stop_at": "Santa Claus means Saint Nicholas.",
+ "felt": "The story is warm and the gold-through-the-window picture is good, but the opening question about night was answered only by a loose last line, so I was left wanting the real reason."
+}

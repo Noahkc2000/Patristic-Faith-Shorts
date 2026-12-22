@@ -1611,3 +1611,51 @@ on top of it and upgrade every weak spot." The skill is `.claude/skills/christia
 15. **Say out loud what a tool cannot see.** A list of facts with BUT typed before every line scored 84 with no FAIL:
     one warning away from a pass. The tool reads labels. The DELETE and SWAP tests are done on every script, whatever
     the score.
+
+## Nicholas: a script heard 34 times before it was recorded (2026-12-22)
+
+Owner: "should we redo the santa video? i want to try to post that again and see what people think if its told way better
+and alot more intriquing ... Give me the script and ill give you the audio after that". The redo is a NEW video named
+`nicholas` (a video recorded before the story rule, like `santa`, is not asked for a beat sheet, so a redo needs its own
+name). The older video stays up. The script went through thirteen versions; each was heard once by fresh small listeners
+(`tools/cold_reader.py`). What the listeners taught, in the order it was learned:
+
+1. **Say an identity with its reason.** "Santa is Saint Nicholas" was not believed. "Santa Claus means Saint Nicholas" (the
+   name itself is the proof) was the first wording both listeners retold whole.
+2. **A word the audience may not know is worse said than shown.** "The gold is a dowry" lost both listeners. When a
+   mechanism (why a wedding needs money) trips the ear in three versions running, take it out of the voice and give it to
+   the picture: "Now one daughter is safe. A second bag. A second daughter."
+3. **A slogan loses people** ("No money, no weddings"). So does a **half answer** given as a bridge ("Because of a
+   secret.", "Because Saint Nicholas did."): it is heard as a non-answer, and five of six listeners would have swiped.
+4. **A tease with nothing in it makes people leave** ("Legend says he was a rich young man with a secret"). Put the danger
+   in that sentence instead.
+5. **A "Jesus said" line just before the answer is heard as a sermon** and explains the ending away. The verse goes on the
+   SCREEN (the verse card); the voice keeps the story.
+6. **The last line answers the question that is ON SCREEN, in its own words.** "He came at night so only God would see"
+   answered for Nicholas and left Santa to the listener; "Santa comes at night so only God will see" did not.
+7. **Give a want its reason.** "The father wants to know who it is" raised "why?"; "has to know who to thank" did not.
+8. **A set-up line must not tell the outcome.** "Legend says he saved three sisters from being sold" gave the rescue away
+   before there was a story: all four listeners would have left one line earlier. Keep the danger open.
+9. **A shorter line is not automatically clearer** ("his neighbor" lost the thread that "a father next door to him" held).
+10. **Do not let a helpful picture be misread.** Money handed over at the door as a daughter leaves can look like the sale
+    itself: show the coins on the table, then the bride walking out.
+11. **A softened word leaves a real question** ("sell": as what?). Say in the pinned comment what was softened and why.
+12. **A legend is called a legend in the voice** (the claim checker wants the word in the same sentence), a disputed source
+    gets no date, and "his oldest legend" (the older video) was not what the sources say.
+
+How to run the listening test next time:
+
+- Write the answer key BEFORE each round and never loosen it. For a round that decides between two texts, write the pass
+  rule before the reads too (here: at most one of four may swipe).
+- Two fresh listeners a round; two wordings side by side when the choice is between two lines.
+- SET THE STOP RULE BEFORE STARTING. Here "last round" was said three times: 34 reads, about 176 thousand tokens each.
+  Stop when a round brings no gain; one more round after the best version only confirmed it.
+- The tool's pass mark has never been met by any of our scripts (any line a listener names is a FAIL: the furnace 20 to 60,
+  Daniel 20 to 48, Cana about 20, Bury 20 to 40, Nicholas 60 to 64). Read the score beside the others, read the lines two
+  listeners share ("a fault two readers share is real"), and for each one left say who carries it: the picture, the words on
+  screen or the pinned comment. Never report it as passed.
+- `tools/script_gate.py` scores the highest-numbered `cold_read_<n>.json`. Reads of a variant that is tried AFTER the final
+  text and rejected are filed under another name (`rejected_v13_read_31.json`), or the gate scores the wrong text.
+- What no wording cured: about half of the listeners name the hand-off from Santa to the legend (seconds 2.4 to 9) as the
+  place they would leave. They only hear. Those seconds belong to the picture: the name rewriting itself, the match cut,
+  the look into the house next door.

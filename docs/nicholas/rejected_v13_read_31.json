@@ -1,0 +1,56 @@
+{
+ "_note": "Cold read 31, of script VERSION 13 (rejected), heard once by a fresh small reader, 2026-12-22. Version 13 changed only lines 2 to 4 of version 11: 'Santa Claus means Saint Nicholas. Legend says he saved three sisters from being sold. Their father has lost everything. So young Nicholas throws a bag of gold through their window. At night.' (111 words). THE TEST, written before the reads: version 13 replaces version 11 only if all four listeners give the right message and answer, at most one of the four would have swiped, and no line loses two or more. RESULT: all four would have swiped, all at 'Santa Claus means Saint Nicholas.' Version 13 is rejected; version 11 stays. WHY IT LOST: 'he saved three sisters' tells the outcome before there is a story, so nothing pulls the listener past the name line. This file is NOT named cold_read_<n>.json on purpose: tools/script_gate.py scores the highest-numbered cold_read file against intent.json, and that must be a read of the script itself. The newest read of the script (version 11) is cold_read_30.json. The answer key these four reads were scored with is intent_v13_old.json, written before them.",
+ "message": "A poor father's three daughters were nearly sold, and a young man named Nicholas secretly saved them with gold, which is why Santa comes at night.",
+ "hook_answer": "Santa comes at night so only God will see. That is only said in the last line, so I had to work it out from the story: Nicholas gave in secret, so he gave at night.",
+ "steps": [
+  {
+   "what": "Santa only comes at night.",
+   "why": "no reason given at this point; the question 'Why?' came straight after, and the answer came only at the end"
+  },
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "stated as a fact with no reason and no link to the question about night"
+  },
+  {
+   "what": "Legend says he saved three sisters from being sold.",
+   "why": "the story says it is a legend, but gives no reason why they would be sold, beyond the next line"
+  },
+  {
+   "what": "Their father has lost everything.",
+   "why": "the narration says he lost everything but does not say how: no money lost, no debt, no job"
+  },
+  {
+   "what": "Young Nicholas throws a bag of gold through the window at night, then a second bag for a second daughter, then a third bag.",
+   "why": "to save the daughters from being sold; the reason is given, but the father's money trouble is never explained"
+  },
+  {
+   "what": "The father stays awake night after night to find out who is helping, then catches Nicholas, the young man next door.",
+   "why": "he needs to know who to thank; the reason is given"
+  },
+  {
+   "what": "Nicholas lifts the father up and makes him promise to tell no one.",
+   "why": "no reason given at that moment, only the final line later implies it was to keep the giving secret"
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "this is the answer to the opening question, given as the last line; it is a claim that the story leads to, not a fact the story checks"
+  }
+ ],
+ "questions": [
+  "Why was the family going to be sold, and how did the father lose everything?",
+  "Is this true history or a legend? The narrator called it a legend and never says how much of it is known.",
+  "How does a gift that 'only God will see' explain Santa coming down chimneys to children, and why does a Santa story need a bag of gold?",
+  "Where do the sisters' ages and the father's job fit in?"
+ ],
+ "lost_at": [
+  "Santa Claus means Saint Nicholas.",
+  "Their father has lost everything.",
+  "Santa comes at night so only God will see."
+ ],
+ "terms": [
+  "Saint Nicholas (not said who he was or when he lived)",
+  "Legend (not explained whether it is known to be true)"
+ ],
+ "would_stop_at": "Santa Claus means Saint Nicholas.",
+ "felt": "The answer to the 'why' came only in the last sentence and was short and a little moralising, so it felt like a neat lesson more than a payoff, and I was left with several gaps about the family's money and the legend."
+}

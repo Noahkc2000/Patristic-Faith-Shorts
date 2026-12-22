@@ -1,0 +1,55 @@
+{
+ "_note": "Cold read 23, of script v11a (118 words): the danger brought forward as in v10, 'who to thank' for 'who is saving them', 'promise' for 'swear', and a last line that answers the question on screen in its own words: 'Santa comes at night so only God will see.' Fresh small reader, heard once. 2026-12-22. Would NOT have swiped anywhere.",
+ "message": "Santa gives his gifts at night because Saint Nicholas secretly saved a poor family from having to sell their daughters, and he wanted God alone to see it.",
+ "hook_answer": "Santa only comes at night because Nicholas gave his gold in secret, at night, so that only God would see it. The answer arrives only in the last line, so I was holding the question for the whole video.",
+ "steps": [
+  {
+   "what": "Santa Claus is said to mean Saint Nicholas.",
+   "why": "Given as a plain fact, with no explanation of who Saint Nicholas was or why he matters."
+  },
+  {
+   "what": "A poor father next door has lost everything and is about to sell his three daughters.",
+   "why": "Stated as a legend. The narration gives no reason he lost everything and never explains why selling daughters was his choice."
+  },
+  {
+   "what": "Rich young Nicholas throws a bag of gold through the window at night, and one daughter is saved.",
+   "why": "He wants to help the family. The reason for the secrecy (night, through a window) is not said until the end."
+  },
+  {
+   "what": "A second bag of gold saves a second daughter.",
+   "why": "Repeat of the same act. No reason given beyond the first."
+  },
+  {
+   "what": "The father wants to know who to thank, so he stays awake every night.",
+   "why": "Given as his motive: he wants to find his benefactor."
+  },
+  {
+   "what": "A third bag lands, the father runs out and catches Nicholas.",
+   "why": "Shown as the moment the secret is broken. The narration does not say why the father could see Nicholas only then."
+  },
+  {
+   "what": "The father falls at Nicholas's feet in thanks, and Nicholas lifts him up and makes him promise to tell no one.",
+   "why": "Nicholas insists on secrecy. The narration gives no explicit reason for the promise until the final line."
+  },
+  {
+   "what": "Santa comes at night so only God will see.",
+   "why": "The final line gives the reason for the night-time secrecy: the gifts are meant for God alone to see."
+  }
+ ],
+ "questions": [
+  "Why did the father have to sell his daughters, and was that a normal thing to do?",
+  "Who was Saint Nicholas, and how does he connect to the Santa we know today?",
+  "Does the legend mean the gifts were the origin of Santa's night visits, or is this just a story about one man?",
+  "Why did the father only catch Nicholas on the third night and not the first?"
+ ],
+ "lost_at": [
+  "He's about to sell his three daughters.",
+  "Santa comes at night so only God will see."
+ ],
+ "terms": [
+  "Saint Nicholas: not introduced as a person, only named.",
+  "Legend: said as the source, but I was not told whether this is a true story or a folk tale."
+ ],
+ "would_stop_at": "",
+ "felt": "The payoff about God seeing the gifts is a nice turn, but it came very abruptly and I had to guess how it connects to the Santa I know, so I was left unsure what the story was really for."
+}

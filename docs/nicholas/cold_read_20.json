@@ -1,0 +1,48 @@
+{
+ "_note": "Cold read 20, of script v9 (122 words): v6 with the wedding taken out of the voice ('Now one daughter is safe. A second bag. A second daughter.'). A second fresh small reader, heard once. 2026-12-22. Shared with read 19: NOBODY was lost in the middle any more (the gold, the daughters, the count: the wedding lines were the trouble, and they are gone). But BOTH lost the thread, and both would have swiped, at 'Legend says he was a rich young man with a secret.' (a tease with nothing in it: 'the secret is not named', 'no reason given'). Of the six listeners who heard this exact bridge (reads 11, 12, 17, 18, 19, 20), five would have swiped at one of its two lines. So version 10 brings the danger forward into that place.",
+ "message": "A rich young man named Nicholas secretly saved a poor father's three daughters from being sold by throwing gold through their window at night, so Santa comes at night.",
+ "hook_answer": "He only comes at night because he gave in secret, so only God would see. That is only said in the very last line, though. Before that I was still waiting for the answer to the 'Why?'.",
+ "steps": [
+  {
+   "what": "Santa Claus means Saint Nicholas.",
+   "why": "no reason given"
+  },
+  {
+   "what": "Nicholas was a rich young man with a secret.",
+   "why": "Legend says it, but the secret is not named, so the reason is unclear"
+  },
+  {
+   "what": "The father next door lost everything and was about to sell his three daughters.",
+   "why": "no reason given for why he lost everything"
+  },
+  {
+   "what": "Nicholas threw a bag of gold through the window at night, and a daughter was saved; then a second bag and a second daughter.",
+   "why": "no reason given beyond the daughters being saved from being sold"
+  },
+  {
+   "what": "The father stayed awake to find out who was saving them, then ran and caught Nicholas when the third bag landed.",
+   "why": "he needed to know who was helping them"
+  },
+  {
+   "what": "The father thanked Nicholas, who lifted him up and made him swear to tell no one.",
+   "why": "The only reason given is at the end: he came at night so only God would see."
+  }
+ ],
+ "questions": [
+  "Why did the father lose everything?",
+  "Is the gold story true, or just a legend?",
+  "What did the father do after he swore to keep the secret?",
+  "How does this story connect to the Santa of today, beyond the name and the night?",
+  "Why does being seen by God matter more than being thanked?"
+ ],
+ "lost_at": [
+  "Santa Claus means Saint Nicholas.",
+  "Legend says he was a rich young man with a secret."
+ ],
+ "terms": [
+  "Saint Nicholas (who he was and why he matters was never explained)",
+  "legend (I could not tell how much of this is true)"
+ ],
+ "would_stop_at": "Legend says he was a rich young man with a secret.",
+ "felt": "The ending gave a nice secret-giving payoff, but the link to Santa only arrived in the last line, so I was left unsure how the story and the question fit together."
+}
