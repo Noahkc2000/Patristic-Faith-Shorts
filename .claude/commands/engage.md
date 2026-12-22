@@ -46,6 +46,19 @@ Do this before writing any scene code. Explain everything in plain, simple sente
 5a. Load `.claude/skills/retention-script/` (last line first, but/therefore chain, retention map) and write the script AS a
    shot table (narration · picture · camera · on-screen · sound · device). Score it: `python3 tools/qa_script.py
    voiceover/scripts/<name>.txt --answer "<phrase that answers the hook>"` → ≥ 85, no FAIL, before the owner records.
+5a2. THE STORY LAYER (owner 2026-12-22; Christian channel; do this BEFORE the shot table of 5a, the narration comes out of it):
+   load `.claude/skills/christian-storytelling-master/` and write the story as ONE BEAT SHEET `docs/<video>/beats.md`
+   (`python tools/qa_story.py --template <video>`): THE SPINE (the question, the kind of tension, the answer, who, want,
+   stake, struggle, what is in the text and what is ours), then every beat in four fields: `[TIME / BEAT]` with its link
+   (BUT or THEREFORE and the reason; never "and then"), `[VOICEOVER]` (11 words or fewer a sentence, and what the voice
+   ADDS to the picture), `[2D VISUAL & CHARACTER ACTING]` (shot, what is seen, each face and each pair of hands, a
+   contrast), `[SFX & PACING]` (FAST / STEADY / HOLD, the sounds of what is seen, the silence before the reveal). Write
+   the last beat first, then the hook, then read only the link lines aloud: they must be a story. `python tools/qa_story.py
+   <video>` → 85 or more, no FAIL. The tool reads what the sheet SAYS (a list of facts with BUT typed before each line can
+   pass), so do the skill's eight tests by eye whatever the score (CHAIN, DELETE, SWAP, COVER, MUTE, BREATH, FAIR, LOOP).
+   Then `python tools/qa_story.py <video> --vo --out voiceover/scripts/<name>.txt` writes
+   the narration file and 5a's `qa_script.py` runs on it as before. Show the owner THE STORY IN ONE BLOCK that the tool
+   prints. Worked example: `docs/furnace/beats.md`.
 5b. RETENTION PASS on the script (§8B): delete every sentence that doesn't earn its place; mark the re-hook (~40–50%), the
    second twist (60–75%), the one deliberate pause; no 3 long sentences in a row; one honest COMMENT QUESTION for the pinned
    comment (§8D). After the voiceover: `tools/tighten_vo.py` then `tools/qa_pacing.py` — fix every FAIL before building scenes.
@@ -83,7 +96,8 @@ Do this before writing any scene code. Explain everything in plain, simple sente
    planned pause, the text to send). Ask for three takes; when they come back: `tools/stt.py` on each, then `tools/take_picker.py`
    (docs/research/ULTRA_2026-12/31_NARRATOR.md).
 
-6. PLAN THE PICTURE: a beat map in ~3-second windows — words · what appears/changes on screen · camera · face/gesture ·
+6. PLAN THE PICTURE (Christian channel, 2026-12-22: the beat sheet of step 5a2 IS this map, already checked by
+   `tools/qa_story.py`; the animatic then turns each beat into one to three shots): a beat map in ~3-second windows — words · what appears/changes on screen · camera · face/gesture ·
    sound · which toolbox device. Flag any window where nothing changes or a named thing isn't shown, and fix it. Mark the frame-1 action and the cut by
    ~1.5 s, on-screen labels for names/dates/verses (mute viewers), and check every device against the brainrot table (§8E).
 7. Title + thumbnail pair (the thumbnail adds to the title), keywords, hashtags, pinned-comment question.

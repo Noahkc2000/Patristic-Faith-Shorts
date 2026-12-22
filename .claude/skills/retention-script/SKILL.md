@@ -38,6 +38,7 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 | ~12–18 s | (40–55 s videos) the SECOND instalment: a new concrete fact/picture that widens the gap again — the first wave of doubt arrives here (FIRST_2_SECONDS_RESEARCH E8) | vendor curves: ~60 % left at 15 s; Forgive v10 −9 at 16–20 s |
 | 35–60 % | RE-HOOK: a new fact or question that reframes ("Three times, Matthew writes the same words") | the sag |
 | 60–75 % | The ANSWER, in one plain line the viewer half-guessed | "I got it" moment |
+| ↑ SUPERSEDED for the Christian channel (2026-12-20 Forgive's curve; 2026-12-22 skill christian-storytelling-master) | **The TURN sits at 60–75 %. The ANSWER is the LAST line.** A video that answered its question here lost twice the expected viewers on its last line | the row above is kept for the other channels and for history |
 | 75–95 % | SECOND TURN: a bigger reveal opened by the answer ("But the Bible does give him one word.") | viewers learn the end isn't where it seems |
 | last line | PAYOFF ≤ 10 words, echoes line 1 (loop seam), no wrap-up; the peak line and the payoff are ONE beat | prayer lost viewers before a late payoff |
 

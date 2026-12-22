@@ -120,6 +120,15 @@ C['idea'] += _SIX + ': plan them at SCRIPT time (a "hands" and a "face" column i
 C['build'] += _SIX + ': the shot table says what the hands do in every shot'
 C['qa'] += _SIX + ' · `python tools/qa_six.py <mp4> --name <video> --comp <Comp>` prints all six in one block for the delivery message; say which were not met and why (tools/qa_event.py and tools/qa_acting.py are WARN rows inside qa_all)'
 C['numbers'] += ' · no curve? `python tools/diagnose_retention.py --stayed <%> --dur <s> --avg-viewed <%>` gives the verdict from the two numbers (low stayed + high average viewed = HOOK: change only the first 2 seconds, see FIRST_2_DEVICES.md)'
+# owner 2026-12-22: THE STORY LAYER (skill christian-storytelling-master): one beat sheet a video, checked by tools/qa_story.py.
+_ST = ('★ THE STORY LAYER (skill christian-storytelling-master): after the question, write ONE BEAT SHEET docs/<video>/beats.md (the spine: who, want, stake, '
+       'struggle, tension; then four fields a beat: [TIME / BEAT] with a BUT or THEREFORE link, [VOICEOVER] under 12 words a sentence + what the voice ADDS, '
+       '[2D VISUAL & CHARACTER ACTING], [SFX & PACING] with the pace and the silence) and pass `python tools/qa_story.py <video>` (85 or more, no FAIL) BEFORE '
+       'recording and before any scene code; the narration file comes out of the sheet (`--vo --out`); example docs/furnace/beats.md')
+C['idea'] = (C['idea'].replace(') · skill retention-script', ') · ' + _ST + ' · skill retention-script', 1)
+             if ') · skill retention-script' in C['idea'] else _ST + ' · ' + C['idea'])
+C['build'] += (' · THE STORY LAYER: build each beat of docs/<video>/beats.md as written (its acting, its contrast, its sounds, its silence); when the voice is '
+               'recorded put the real times in and run `python tools/qa_story.py <video>` again')
 S = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · skill stickman-videos (+ LESSONS.md, references/PRE_RENDER_CHECKLIST.md)',
  'idea': 'skill retention-script (`python3 tools/qa_script.py <script.txt> --stickman` ≥ 85) · skill original-shorts-storyteller (claim ledger, 2 sources per claim, the Fork) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md`',
@@ -170,6 +179,8 @@ if x3d and re.search(r'full[- ]?(size|render|quality|version|animation)|re-?rend
     lines.append('PC FULL-SIZE FINAL: run the /render-pc command (.claude/commands/render-pc.md → tools/x3d_render_pc.sh <video>); "boat/ship video" = schenectady. In the cloud it cannot use the PC: say so and point to /render-pc.')
 if not (x3d or jobs or stick) and re.search(r'\b(upload|title|description|pinned|playlist|series|season|growth|grow|subscri\w*|packag\w*|post(s|ing)?|sound|music|score|mix|brand|sting|signature|top channel)\b', p):
     lines.append('• growth/sound/upload: skill channel-growth (SOUND_UPGRADE.md levels; SoundKit / music_carve.py / make_score_plan.py opt-in; PACKAGING_CHECKLIST.md → `python3 tools/make_srt.py` + `python3 tools/qa_package.py docs/<video>/youtube.md` no FAIL; SERIES_FORMATS.md; PLAN_90_DAYS.md)')
+if not (x3d or jobs or stick) and 'idea' not in stages and re.search(r"\b(story ?telling|storyteller|beat sheet|beats\.md|but ?/ ?therefore|and[- ]then|stakes|preachy|reads like a list|weak ending|ending (is|feels) weak|over-?narrat\w*|show,? don'?t tell|the story (is|feels|drags|makes|doesn))", p):
+    lines.append('• story: skill christian-storytelling-master (the beat sheet docs/<video>/beats.md and `python tools/qa_story.py <video>`: the hook, BUT / THEREFORE links, a want and a stake, four fields a beat, rhythm and payoffs, the answer as the last line)')
 if ambiguous_new:
     lines.append('NOTE: "new channel" can mean the JOBS channel (2026-12-12) or the 3D EXPLAINER channel (2026-12-14, skill zack-style-3d) — decide from the conversation.')
 lines.append('Only what the moment needs — but never skip a row that applies. Fix rule-following mistakes without asking the owner.')

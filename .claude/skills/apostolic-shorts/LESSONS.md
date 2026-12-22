@@ -1565,3 +1565,49 @@ their idol or statue looked like?"
 3. **A horn rises all the way to its point.** The first try arched down again at the middle and read as scallops of hair,
    and its two sides had different colours. Both horns of a pair share one colour and one clear outline.
 4. **Ask of every statue, at phone size: man or idol?** Look at the 405-pixel copy, not the full-size crop.
+
+## The story layer: one beat sheet per video (owner 2026-12-22)
+
+Owner: "create or upgrade a dedicated storytelling skill ... Do NOT overwrite or delete what is already working well; build
+on top of it and upgrade every weak spot." The skill is `.claude/skills/christian-storytelling-master/`; its check is
+`tools/qa_story.py`; the worked example is `docs/furnace/beats.md`.
+
+1. **Measure before you say what is weak.** A reading of all 25 narration files found about 9 that are lists, about 10
+   that answer early, about 12 with no want or stake early. The script checker had shown none of this: its "and then"
+   check looked for two words and fired on 0 of 25.
+2. **A check for dullness needs a field that must be filled in.** The link between beats and what the voice adds cannot
+   be found by searching words. So the sheet makes the writer SAY them (`link: BUT (why)`, `adds: WHY`), and an empty or
+   weak answer is the fault. The tool reads what the sheet says; whether the link is true is judged by eye.
+3. **One form for every script.** Twelve script pages had nine layouts. The beat sheet is the one form: the spine, then
+   four fields a beat. The narration file is written FROM the sheet, so the two cannot drift apart.
+4. **The want belongs in the first 8 seconds.** The furnace says what the three want at 10 s. The picture can say it
+   sooner than the voice can (three men standing while a plain kneels).
+5. **Cut the word the picture already shows.** "the king's gold statue" over a gold statue: without "gold" the sentence
+   has 11 words and loses nothing.
+6. **A line that only describes the picture gives its beat away.** "But when he looked into the fire, he jumped up":
+   say "But then the king looked in." and let the jump happen in the silence.
+7. **When a brief meets an older rule, name the winner.** "Foley hits" met "no deep hits"; "rapid pacing" met "never
+   speed up the narrator"; "an Orthodox perspective" met "never labelled". Each is written in the skill's section 8 and
+   in `docs/RULES_CURRENT.md`, with the reason.
+8. **A new step nobody is sent to does not exist.** The skill is in the router, the checklist (A3S), /engage (5a2), the
+   script gate and the hook audit, and CLAUDE.md carries it as a mandatory rule.
+9. **Say what is not proven.** None of the six pillars is shown to hold viewers on our six measured videos. They are
+   craft. One change per upload, a prediction logged first.
+10. **A new check is attacked by someone who did not write it.** The checker's own 76 self-tests all passed. A second
+    reader with 72 trick sheets then found 15 kinds of fault: a note that ran on to a second line was read as
+    narration, a past tense ("grinned") slipped past the reverence words, one quoted word made any long sentence "a
+    quotation", a `length:` with a note switched the ending checks off. Each fault became a self-test (139 now).
+11. **A word list must know who the words are about.** "The crowd laughs at Daniel" is not Daniel laughing. "Daniel's
+    guards: panic" is about the guards. The check reads each part of a clause for its subject, and still fails "a grin
+    on Daniel's face".
+12. **Do not forbid what Scripture says.** Peter "was afraid" (Matthew 14:30). Fear, fury and laughter fail for Christ,
+    His mother and angels. For a saint they need their verse in `in_text:`.
+13. **The worked example is checked against the BUILT video, not the plan.** The furnace sheet said "no words on
+    screen" on the last beat (the video shows THE ROPES), had the king pointing (he asks with an open hand) and "the
+    drone alone" under his question (the fire and the court are heard). A worked example with wrong facts teaches the
+    wrong habit.
+14. **A step is DONE when its check passes, not when its file exists.** The checklist now runs the story check for step
+    A3S. And a video that was recorded before a rule is not failed by that rule: the script gate says so in words.
+15. **Say out loud what a tool cannot see.** A list of facts with BUT typed before every line scored 84 with no FAIL:
+    one warning away from a pass. The tool reads labels. The DELETE and SWAP tests are done on every script, whatever
+    the score.

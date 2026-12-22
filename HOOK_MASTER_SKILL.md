@@ -113,11 +113,19 @@ MEANING (0–7 s):
   Hook kind: concrete / abstract
   First PROOF on screen at x.x s (≤ 7 s): <the checkable fact and how it is shown>
 2–7 s: line 2 "<line>" · ≥ 2 new beats: <beat>, <beat> · nothing answered before 8 s
-Promise: <one sentence> · first proof x s · second instalment x s · answer x s (60–75 %) · paid = last line
+Promise: <one sentence> · first proof x s · second instalment x s · TURN x s (60–75 %) · the answer = the last line (2026-12-20; the older "answer at 60–75 %" is superseded)
 Topic clear on mute from frame 0: yes/no · Frame-0 thumbnail test: pass/fail
 HOOK SCORE: <n>/100 (tools/hook_scorecard.py --script … --plan docs/<video>/hook_plan.json; ≥ 85 to animate)
+STORY (Christian channel, 2026-12-22; skill christian-storytelling-master; tools/qa_story.py ≥ 85, no FAIL): tension <gap/misread/stakes/turning> · <who> wants <want>, can lose <stake> (stake known at x.x s, want at x.x s) · <n> turns, the longest stretch without a BUT or THEREFORE x.x s · last line "<line>" · STORY SCORE <n>/100
 ```
 Other channels keep the older audit lines in the section above.
+
+**2026-12-22, THE STORY LAYER.** A hook that passes every line above can still open a list of facts. So every Christian
+script is written as ONE beat sheet (`docs/<video>/beats.md`: the spine, then `[TIME / BEAT]`, `[VOICEOVER]`,
+`[2D VISUAL & CHARACTER ACTING]` and `[SFX & PACING]` for every beat) and the audit carries its `STORY:` line. The hook is
+beat 1 of that sheet: its `tension:` is one of four honest kinds (a gap, a misread verse, a person's stakes, a turning
+point), its first frame has a `contrast:`, and it must pass the reverence test for a hook (true, fair, not bait, paid,
+plain). All of it: `.claude/skills/christian-storytelling-master/SKILL.md`.
 
 **2026-12-21, after Goliath v3 (hook score 100, about 60 % stayed to watch, about 105 % average viewed = a HOOK problem):**
 a first frame can meet every line above and still be a poster. Three things are now checked before any opening is built:

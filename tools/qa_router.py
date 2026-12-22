@@ -13,7 +13,7 @@ HOOK = os.path.join(ROOT, '.claude', 'hooks', 'skill_router.py')
 say = '--say' in sys.argv
 CH = {'christian': 'CHRISTIAN "LAMPSTAND"', 'jobs': 'JOBS CHANNEL', '3d': 'HARD TO FATHOM', 'stick': 'STICKMAN'}
 ST = {'idea': '• idea/script:', 'voice': '• voice/timings:', 'build': '• build/fix:', 'qa': '• render/QA/deliver:', 'thumb': '• thumbnail:', 'ref': '• video reference:',
-      'numbers': '• the numbers came in:', 'growth': '• growth/sound/upload:'}
+      'numbers': '• the numbers came in:', 'growth': '• growth/sound/upload:', 'story': '• story:'}
 # (message, channel or None for silent, stages that MUST be there, stages that must NOT, extra text that must be there)
 CASES = [
     ('make the video for idea 51', 'christian', ['idea', 'build', 'qa'], [], ['BUILD_CHECKLIST', 'ANIMATIC FIRST', 'hook_lab']),
@@ -22,7 +22,9 @@ CASES = [
     ('render the final and send it', 'christian', ['qa'], ['idea'], ['qa_golden']),
     ('make a thumbnail for the goliath video', 'christian', ['thumb'], [], []),
     ('I filmed myself doing the kneel, here is my clip for the scene', 'christian', ['ref'], [], []),
-    ('write a script about why Jesus cursed the fig tree', 'christian', ['idea'], [], ['cold_reader']),
+    ('write a script about why Jesus cursed the fig tree', 'christian', ['idea'], ['story'], ['cold_reader', 'christian-storytelling-master', 'qa_story', 'beats.md']),
+    ('the story of the cana video feels preachy and the ending is weak', 'christian', ['story'], ['idea'], ['christian-storytelling-master', 'qa_story']),
+    ('jobs channel: the story feels preachy, fix the script', 'jobs', ['idea'], ['story'], []),
     ('what does this error in my settings mean', None, [], [], []),
     ('how do skills work', None, [], [], []),
     ("what's the weather like today", None, [], [], []),

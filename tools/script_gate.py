@@ -4,6 +4,7 @@
   python tools/script_gate.py <video> [--script voiceover/scripts/<video>.txt] [--answer "phrase that answers the hook"]
 
 It looks in docs/<video>/ for what the script stage leaves behind and runs each check that has its file:
+  the beat sheet        docs/<video>/beats.md                  -> tools/qa_story.py      (the story: links, stakes, four fields, rhythm, ending)
   the script            voiceover/scripts/<video>.txt          -> tools/qa_script.py     (structure, ending, pace)
   the claim ledger      docs/<video>/claims.md                 -> tools/qa_claims.py     (every claim sourced, worded as strongly as the evidence)
   the intent            docs/<video>/intent.json               \\
@@ -36,6 +37,17 @@ if __name__ == '__main__':
     script = opt('--script', f'voiceover/scripts/{v}.txt'); d = f'docs/{v}'
     ex = lambda p: os.path.exists(os.path.join(ROOT, p))
     rows, bad = [], 0
+    # the story (the beat sheet, skill christian-storytelling-master, 2026-12-22)
+    if ex(f'{d}/beats.md'):
+        rc, out = run(['tools/qa_story.py', v] + (['--script', script] if ex(script) else []))
+        t_line = last(r'^STORY SCORE: .*$', out, out.strip().splitlines()[-1] if out.strip() else '?'); t_ok = rc == 0; bad += not t_ok
+        t_codes = re.findall(r'^\s+(?:FAIL|WARN)\s+(\w+)', out, re.M)
+    else:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import qa_story
+        if qa_story.before_rule(v):                    # finished videos stay as they are; a NEW video needs its sheet, recorded or not
+            t_line, t_ok, t_codes = 'no beat sheet: this voice was recorded before the story rule (2026-12-22), so none is asked for', 'older', []
+        else: t_line, t_ok, t_codes = f'NOT DONE: no beat sheet at {d}/beats.md (python tools/qa_story.py --template {v})', None, []; bad += 1
     # structure
     if ex(script):
         rc, out = run(['tools/qa_script.py', script, '--christian'] + (['--answer', opt('--answer')] if opt('--answer') else []))
@@ -63,6 +75,7 @@ if __name__ == '__main__':
 
     yn = lambda x: 'yes' if x else ('NOT DONE' if x is None else 'NO')
     print(f'SCRIPT GATE · {v} · {script}')
+    print(f'  story            {t_line}' + (f'   ({", ".join(t_codes)})' if t_codes else ''))
     print(f'  structure        {s_line}' + (f'   ({", ".join(warns)})' if warns else ''))
     print(f'  claims           {c_line}')
     print(f'  cold reader      {r_line}' + (f'   (read {len(reads)} of {len(reads)})' if reads else ''))
@@ -70,7 +83,7 @@ if __name__ == '__main__':
     print()
     print('THE FOUR AIMS')
     print(f'  1 the viewer works it out      message said back by a stranger: {yn(None if r_ok is None else "MESSAGE" not in r_fail and "ANSWER" not in r_fail)} · no answer before 8 s: {yn(None if early is None else not early)}')
-    print(f'  2 entertained                  structure {s_score if s_score is not None else "NOT DONE"}/100 · a turn in the middle: {yn(turn)} · nothing ending-shaped before the last line: {yn(ending)} · pictures: {yn(b_ok)}')
+    print(f'  2 entertained                  structure {s_score if s_score is not None else "NOT DONE"}/100 · a turn in the middle: {yn(turn)} · nothing ending-shaped before the last line: {yn(ending)} · pictures: {yn(b_ok)} · the story (links, stakes, rhythm): {"older video, no sheet" if t_ok == "older" else yn(t_ok)}')
     print(f'  3 educated, clearly            every why said back: {yn(None if r_ok is None else "WHY" not in r_fail)} · lost nowhere: {yn(None if r_ok is None else not lost)} · claims: {yn(c_ok)}')
     print(f'  4 the owner\'s perspective      (for the owner to read) the message: {i_msg or "NOT DONE: write docs/" + v + "/intent.json"}')
     if r_msg: print(f'                                 what the stranger said:  {r_msg}')

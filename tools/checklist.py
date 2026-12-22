@@ -9,7 +9,7 @@ The list lives in ONE place (STEPS below); the page docs/BUILD_CHECKLIST.md is w
 --strict exits 1 when a required step before --upto is missing (use it before starting the next stage).
 `{v}` = the video's short name (its folder in docs/ and src/, its script in voiceover/scripts/). `{c}` = the composition id.
 """
-import argparse, glob, os, re, sys
+import argparse, glob, json, os, re, subprocess, sys
 
 try:
     sys.stdout.reconfigure(encoding='utf-8')
@@ -20,6 +20,7 @@ STAGES = [('script', 'A. IDEA AND SCRIPT'), ('plan', 'B. PLAN THE PICTURE (no sc
           ('qa', 'E. CHECK AND FINISH'), ('package', 'F. PACKAGE AND UPLOAD'), ('after', 'G. AFTER THE UPLOAD')]
 
 # evidence kinds:  file:<glob>   grep:<glob>::<regex>   row:<file>::<regex with {v}>   look (a person judges)   any:[...]
+#                  story:<video> (the beat sheet PASSES tools/qa_story.py: a file alone is not enough)
 STEPS = [
     # ---------------- A
     ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
@@ -30,8 +31,10 @@ STEPS = [
      'score 100, no FAIL; every B or C claim goes to the owner'),
     ('script', 'A3', 'Shape of this video (so no two are alike)', 'variation-engine', 'python tools/plan_variation.py --type <t> --suggest --dur <s>, then --check, then --add', ['row:docs/variation_log.md::{v}'], True,
      'a row in the variation log'),
+    ('script', 'A3S', 'The story: ONE beat sheet, four fields a beat', 'christian-storytelling-master', 'python tools/qa_story.py --template {v}, fill it, then python tools/qa_story.py {v}', ['file:docs/{v}/beats.md', 'story:{v}'], True,
+     '85 or more, no FAIL: a want and a stake by 8 s, every beat tied by BUT or THEREFORE, sentences under 12 words, what the voice adds to the picture, a hold and a silence before the reveal, the answer as the last line'),
     ('script', 'A4', 'Write the script as a shot table', 'retention-script, CLARITY_PASS', 'python tools/qa_script.py voiceover/scripts/{v}.txt --answer "..."', ['file:voiceover/scripts/{v}.txt', 'file:docs/{v}/script.md'], True,
-     '85 or more, no FAIL; the answer is the LAST line; no second question in the last 12 seconds'),
+     '85 or more, no FAIL; the answer is the LAST line; no second question in the last 12 seconds; the narration file is written from the beat sheet (python tools/qa_story.py {v} --vo --out voiceover/scripts/{v}.txt)'),
     ('script', 'A4W', 'A want and a stake; a hands column and a face column', 'retention-script (2026-12-21 section), apostolic-shorts (SIX_PROOFS)', 'write want: and stake: lines and the two columns in docs/{v}/script.md',
      ['grep:docs/{v}/*.md::(?i)\\bwant\\b.*:', 'grep:docs/{v}/*.md::(?i)\\bstake'], False, 'who wants what and what is lost if they fail, known by about 8 s; what the main person\'s hands do in every shot'),
     ('script', 'A5', 'A stranger hears it once (cold reader)', 'retention-script (cold reader section)', 'python tools/cold_reader.py template|prompt|score', ['file:docs/{v}/intent.json', 'file:docs/{v}/cold_read_*.json'], True,
@@ -135,6 +138,16 @@ def check(ev, v, c):
             except OSError:
                 pass
         return False, f'{pat} containing /{rx}/'
+    if kind == 'story':
+        if not os.path.exists(os.path.join(ROOT, 'docs', rest, 'beats.md')):
+            return False, f'a beat sheet that passes: python tools/qa_story.py {rest}'
+        try:
+            r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'qa_story.py'), rest, '--json'], capture_output=True, text=True,
+                               encoding='utf-8', errors='replace', timeout=180)
+            j = json.loads(r.stdout)
+            return bool(j.get('pass')), f'python tools/qa_story.py {rest}: {j.get("score")}/100, {j.get("fail")} FAIL (85 or more and no FAIL)'
+        except Exception as e:                                # the check could not run: say so, never call it done
+            return False, f'python tools/qa_story.py {rest} did not run ({type(e).__name__})'
     if kind == 'row':
         f, _, rx = rest.partition('::')
         p = os.path.join(ROOT, f)
@@ -156,7 +169,7 @@ def write_md():
         for (st, n, name, skill, tool, evs, req, note) in STEPS:
             if st != sid:
                 continue
-            ev = '; '.join('LOOK' if e == 'look' else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
+            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
             L.append(f"| {n} | {name}{'' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
         L.append('')
     L += ['## Three rules for the whole list', '',

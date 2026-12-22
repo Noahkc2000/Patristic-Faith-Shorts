@@ -78,3 +78,24 @@ stepped bodies "on twos" (T14).
 
 Still open (ask the owner; don't decide alone): plain Greek cross on Byzantine domes; the narrator monk on screen; channel name
 (CLAUDE.md 12-05 open questions).
+
+## Added 2026-12-22 (the story layer): the owner's storytelling brief, and which line wins where it met an older rule
+
+Every NEW Christian script is written as ONE beat sheet, `docs/<video>/beats.md` (skill `christian-storytelling-master`),
+and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before recording and before any scene code.
+
+| Topic | Older rule(s) still written somewhere | WINS now |
+|---|---|---|
+| The form of a script | 12 script pages in 9 table layouts; "a beat map in 3-second windows" (/engage step 6) | **ONE beat sheet**: the spine, then `[TIME / BEAT]`, `[VOICEOVER]`, `[2D VISUAL & CHARACTER ACTING]`, `[SFX & PACING]` for every beat. Older pages stay as they are |
+| "And then" | counted as two words (`qa_script.py` S7: it fired on 0 of 25 scripts) | **Every beat names its link**: BUT or THEREFORE with the reason, BECAUSE for the one rewind, AND is a fault. No BUT or THEREFORE for 8 s warns, 12 s fails |
+| Sentence length | line 1: 8 words, 11 the limit; other lines "about 20 at most"; 16 (signature voice) | **11 words or fewer in every sentence** (12 to 16 warns; three such, or one over 16, fails); a sentence that is mostly a quotation may run to 16 (over 22 fails); line 1 keeps its tighter limit |
+| A turn | "a turn every 8 to 12 s" (older playbook); the owner's brief: every 5 to 8 s | **8 s warns, 12 s fails** |
+| A payoff | "a small win about every 12 s" (instant-question); the brief: every 10 to 15 s | The same thing: **15 s warns, 20 s fails**; each payoff opens or holds a question |
+| Where the answer goes | "the answer at 60 to 75 %" (retention-script map, the hook audit's Promise line) | **The TURN at 60 to 75 %; the answer is the LAST line** (both older lines now carry a marked pointer) |
+| The want and the stake | optional lines in the script page (checklist A4W) | **Needed in the spine, with the human struggle, and marked on the beat where the viewer first has them** (by 8 s is the aim; later warns) |
+| Voice against picture | "say it, see it"; the hook stack | **Same subject, different information.** Each beat says what the voice ADDS; an echo is free in the first 7 s and in the last beat, a warning anywhere else |
+| "Foley hits" (the brief) | no deep thud, sub-bass or riser on this channel (12-12) | "Hit" means **the real sound of an action that is SEEN** (a soft thud of a log on the pile is fine when the sheet says what makes it); never a deep hit, a boom, a sub-bass hit, a riser or a stinger |
+| "Rapid pacing" (the brief) | the narrator is never sped up or stretched (12-15) | Fast = **short sentences and quick cuts at the same speaking speed** |
+| "An Orthodox Christian perspective" (the brief) | for every Christian; Orthodox in substance, never labelled (12-05) | **The theology guard checks the substance; the voice never uses the label** |
+| The moral | one message said plainly (clarity pass) | The message is said **as what HAPPENED or what IS**, in the last line; never "so remember", never "you should" |
+| Pauses | one planned pause before the last line (performance sheet) | **A `pace:` line on every beat, and a `silence:` line where there is one**; a HOLD and a silence before the main reveal, three silences at most |

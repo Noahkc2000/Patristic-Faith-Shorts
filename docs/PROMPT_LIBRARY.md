@@ -33,6 +33,12 @@ and what you would change in each, one at a time.
 PASTE THE SCRIPT
 ```
 
+```
+Write the story for: YOUR IDEA, as a beat sheet. Start with who wants what and what they can lose.
+Show me the story block and the score, and read me only the BUT / THEREFORE chain.
+Tell me in which beats the voice only repeats the picture, and where you would put the silence.
+```
+
 ## 4. I recorded the voice
 
 ```
