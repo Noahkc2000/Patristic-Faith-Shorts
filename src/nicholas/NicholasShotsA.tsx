@@ -28,7 +28,7 @@ import {Label} from '../engine/words/WordsKit';
 import {planRoute, routeAt, locoRig, type Route} from '../engine/motion/Locomotion';
 import {CUT, T} from './nicholasTimes';
 import {ELDEST, FATHER, NICHOLAS, NICHOLAS_HOODED, SECOND, YOUNGEST, bride} from './NicholasCast';
-import {DaughtersCorner, LOW_H, Lane, NICK_H, NickChest, NickRoom, PoorRoom, PoorTable, ROOM} from './NicholasWorld';
+import {DaughtersCorner, LOW_H, LOW_WALL, Lane, NICK_H, NICK_WALL, NickChest, NickRoom, PoorRoom, PoorTable, ROOM} from './NicholasWorld';
 import {ClipQuad, Coin, INK, LYCIA_MORNING, LYCIA_NIGHT, NICK_ROOM, FloorSandals, HandDetail, NStage, P3, Purse, ROOM_LAMP, ROOM_MOON, VeilOnPeg, WaxTablet, c01, drift, ease, mix, mixCam, openingQuad, ring, scr} from './NicholasArt';
 
 type PP = {x: number; y: number; scale: number};
@@ -202,16 +202,17 @@ export const NextDoor: Shot = ({t}) => {
   const u = t - CUT.s4, cam = mixCam(C4A, C4B, ease(u / (CUT.s5 - CUT.s4 + 0.02)));
   const people: P3[] = [
     {id: 'nick', pos: [NW.x, 0, -0.66], draw: (p: PP) => (
-      <ClipQuad id="a4nw" cam={cam} quad={openingQuad({x: NW.x, y: NW.y - 0.03, w: NW.w, h: NW.h + 0.03}, 0)}>
+      // each man is seen through the whole thickness of his wall (the outer AND the inner edge of the opening): he is behind his sill, never over it
+      <ClipQuad id="a4nw" cam={cam} quad={openingQuad({x: NW.x, y: NW.y, w: NW.w, h: NW.h}, 0)}><ClipQuad id="a4nwi" cam={cam} quad={openingQuad({x: NW.x, y: NW.y, w: NW.w, h: NW.h}, -NICK_WALL)}>
         <LampRig {...p} look={NICHOLAS} holy t={t} seed={21} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
           acting={never([[-1, 'concern']])} aim={[0.8, 0.1]} turn={0.3} pitch={0.04} hands={{l: [-104, -232], r: [100, -236]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />
-      </ClipQuad>
+      </ClipQuad></ClipQuad>
     )},
     {id: 'father', pos: [LW.x + 0.04, 0.24, -0.78], height: 1.8, draw: (p: PP) => (
-      <ClipQuad id="a4lw" cam={cam} quad={openingQuad({x: LW.x, y: LW.y - 0.02, w: LW.w, h: LW.h + 0.02}, 0)}>
+      <ClipQuad id="a4lw" cam={cam} quad={openingQuad({x: LW.x, y: LW.y, w: LW.w, h: LW.h}, 0)}><ClipQuad id="a4lwi" cam={cam} quad={openingQuad({x: LW.x, y: LW.y, w: LW.w, h: LW.h}, -LOW_WALL)}>
         <LampRig {...p} look={FATHER} t={t} seed={41} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
           acting={never([[-1, 'grief']])} aim={[0, 0.8]} pitch={0.42 + 0.03 * Math.sin(t * 1.2)} headOffset={[0, 14]} hands={{l: [-104, -232], r: [100, -236]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />
-      </ClipQuad>
+      </ClipQuad></ClipQuad>
     )},
   ];
   return (

@@ -18,7 +18,7 @@ import type {Cam3} from '../engine/camera/Lens';
 import {V3} from '../engine/Stylized3DEnvironment';
 import {CUT, T} from './nicholasTimes';
 import {NICHOLAS, NICHOLAS_CLOAK, SANTA} from './NicholasCast';
-import {BED, Bedroom, Lane, NICK_H} from './NicholasWorld';
+import {BED, Bedroom, Lane, NICK_H, NICK_WALL} from './NicholasWorld';
 import {BEDROOM, ClipQuad, Gift, INK, LYCIA_NIGHT, NStage, P3, Snow, c01, drift, ease, mix, mixCam, openingQuad, outExpo, ring, scr} from './NicholasArt';
 
 type PP = {x: number; y: number; scale: number};
@@ -266,10 +266,13 @@ export const YoungNicholas: React.FC<{t: number}> = ({t}) => {
   const eyes = ease((t - (T.father1 - 0.1)) / 0.14), head = ease((t - (T.father1 - 0.02)) / 0.3);
   const people: P3[] = [
     {id: 'nick', pos: NP, draw: (p: PP) => (
-      <ClipQuad id="n3win" cam={cam} quad={openingQuad({x: NW.x, y: NW.y - 0.03, w: NW.w, h: NW.h + 0.03}, 0)}>
+      // HE STANDS INSIDE, BEHIND THE SILL (owner 2026-12-23: "make sure the window sill coming across his body is covering his body"). The wall
+      // is half a metre thick: what is seen of the room is what shows through BOTH ends of the opening, its outer edge and its inner one.
+      // Clipped to the outer edge alone, his chest was drawn over the sill's top and its front.
+      <ClipQuad id="n3win" cam={cam} quad={openingQuad({x: NW.x, y: NW.y, w: NW.w, h: NW.h}, 0)}><ClipQuad id="n3wini" cam={cam} quad={openingQuad({x: NW.x, y: NW.y, w: NW.w, h: NW.h}, -NICK_WALL)}>
         <LampRig {...p} look={NICHOLAS} holy t={t} seed={21} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
           acting={never([[-1, 'solemn'], [T.father1 + 0.05, 'concern']])} aim={[mix(0, 0.8, eyes), 0]} turn={mix(0.03, 0.3, head)} />
-      </ClipQuad>
+      </ClipQuad></ClipQuad>
     )},
   ];
   return (

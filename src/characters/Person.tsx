@@ -282,6 +282,10 @@ const INK = C.ink;
 const OUT = 8; // outline width
 const HY = -545;
 const HR = 125;
+/** `beardRear: 'full'`: one side of a full beard seen from BEHIND (owner 2026-12-23: "make sure it's the correct shape"). It is the same beard as
+    from the front, which starts at the ear and is as wide as the head: so from behind each side is a crescent that leaves the ear and follows the
+    jaw down to the collar. The first shape was a round tuft that hung below the head with bare skin between it and the ear. */
+const REAR_BEARD = (X: (v: number) => number) => `M ${X(119)} ${HY + 30} C ${X(137)} ${HY + 50}, ${X(139)} ${HY + 98}, ${X(121)} ${HY + 128} C ${X(111)} ${HY + 142}, ${X(90)} ${HY + 146}, ${X(72)} ${HY + 134} C ${X(84)} ${HY + 112}, ${X(97)} ${HY + 84}, ${X(103)} ${HY + 58} C ${X(107)} ${HY + 46}, ${X(112)} ${HY + 36}, ${X(119)} ${HY + 30} Z`;
 /** head centre / radius in rig units — FacialActingController draws its micro-details (tears, sweat, flush) in this frame */
 export const HEAD_Y = HY;
 export const HEAD_R = HR;
@@ -3033,9 +3037,9 @@ export const Person: React.FC<PersonProps> = ({
             const bc = look.beardColor ?? '#3a2a1e', bd = mixHex(bc, '#000000', 0.24), X = (v: number) => sd * v;
             return (
               <g key={`br${sd}`}>
-                <path d={`M ${X(108)} ${HY + 40} C ${X(138)} ${HY + 46}, ${X(144)} ${HY + 96}, ${X(118)} ${HY + 126} C ${X(104)} ${HY + 142}, ${X(74)} ${HY + 142}, ${X(56)} ${HY + 126} C ${X(62)} ${HY + 96}, ${X(86)} ${HY + 64}, ${X(108)} ${HY + 40} Z`} fill={bc} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-                <path d={`M ${X(114)} ${HY + 62} C ${X(124)} ${HY + 84}, ${X(120)} ${HY + 108}, ${X(102)} ${HY + 124}`} fill="none" stroke={bd} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
-                <path d={`M ${X(98)} ${HY + 72} C ${X(104)} ${HY + 92}, ${X(96)} ${HY + 112}, ${X(82)} ${HY + 124}`} fill="none" stroke={bd} strokeWidth={4} strokeLinecap="round" opacity={0.55} />
+                <path d={REAR_BEARD(X)} fill={bc} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+                <path d={`M ${X(122)} ${HY + 52} C ${X(129)} ${HY + 78}, ${X(124)} ${HY + 106}, ${X(108)} ${HY + 128}`} fill="none" stroke={bd} strokeWidth={4.5} strokeLinecap="round" opacity={0.65} />
+                <path d={`M ${X(110)} ${HY + 58} C ${X(114)} ${HY + 84}, ${X(108)} ${HY + 108}, ${X(94)} ${HY + 128}`} fill="none" stroke={bd} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
               </g>
             );
           })}

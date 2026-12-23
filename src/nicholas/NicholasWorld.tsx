@@ -17,7 +17,11 @@ import {CanopyTree, MountainRange} from '../engine/NatureKit';
 
 export type Hour = 'night' | 'morning' | 'dawn';
 /** Nicholas's house: x0..x1 along the lane, height; his door and the lit ground-floor window (centre x, sill y, w, h) */
-export const NICK_H = {x0: -12, x1: -3.4, h: 6.2, door: {x: -10.6, w: 1.2, h: 2.2}, win: {x: -5.6, y: 1.0, w: 0.95, h: 1.3}};
+// THE SILL IS 0.9 m UP (owner 2026-12-23: he must be seen BEHIND his sill, "exactly how it is" otherwise). A man inside is cut off by the INNER edge
+// of the sill; with the sill at 1.0 m that left only his head. 10 cm lower, as much of his shoulders shows as before, and all of it is behind the sill.
+export const NICK_H = {x0: -12, x1: -3.4, h: 6.2, door: {x: -10.6, w: 1.2, h: 2.2}, win: {x: -5.6, y: 0.9, w: 0.95, h: 1.4}};
+/** how thick the front walls are (metres): a person inside is seen through the OUTER and the INNER edge of a window, so a clip needs both */
+export const NICK_WALL = 0.5, LOW_WALL = 0.4;
 /** the low house: its small window (sill 1.45 m: a bag tossed underhand from the lane goes UP through it) and its door */
 export const LOW_H = {x0: -3.4, x1: 3.4, h: 2.9, win: {x: -1.2, y: 1.45, w: 0.8, h: 0.7}, door: {x: 1.9, w: 0.95, h: 1.9}};
 export const LANE = {z0: 0, z1: 4.4};

@@ -468,7 +468,7 @@ const KNEE0 = X23 - 0.44;                                               // his k
 const C23a = frameExact(0, [D23A[0], 1.22, D23A[2]], 3.0, 650, -74, 2, 36, 552) as Cam3, C23a2 = frameExact(0, [D23A[0], 1.12, D23A[2]], 2.8, 560, -72, 2, 36, 552) as Cam3;   // the camera goes down with him: his face and hands stay above the captions
 const C23b = frameExact(0, [0.5425, 0, 0.6], 4.24, 1130, 0, 5, 24, 540) as Cam3, C23b2 = frameExact(0, [0.5425, 0, 0.6], 4.18, 1132, 0, 5, 24, 540) as Cam3;   // a long lens from across the lane, square to the wall
 const KNEEL23: Plan = [{at: KNEE0, do: 'kneelDown', dur: 0.44}];
-const BOW_LOOK = {skin: FATHER.skin, skinShade: FATHER.skinShade ?? SKIN_S, robe: FATHER.robe, robeShade: FATHER.robeShade ?? ROBE_S, belt: '#4A3220', hair: '#77706A', beard: '#8A827A', stripe: '#6A5444', feet: FATHER.feet};
+const BOW_LOOK = {skin: FATHER.skin, skinShade: FATHER.skinShade ?? SKIN_S, robe: FATHER.robe, robeShade: FATHER.robeShade ?? ROBE_S, belt: '#4A3220', hair: '#77706A', beard: '#8A827A', beardLight: '#B6B1AB', stripe: '#6A5444', feet: FATHER.feet};
 /** the bow over time: the hands lead, the trunk follows, the head lands ON "feet"; a sob on "thanks"; he starts to lift at the end */
 const bowAt = (t: number) => {
   const k = c01((t - X23) / (T.feet - X23)), fold0 = 0.24 + 0.76 * ease(Math.pow(k, 1.1));     // he is already tipping forward as the cut comes: his head is clear of the door post from the first frame
@@ -488,7 +488,7 @@ export const AtHisFeet: Shot = ({t}) => {
       {id: 'father', pos: D23A, draw: (p: PP) => (
         <BodyActor {...(RIGX as object)} kneelSoft look={FATHER} x={p.x} y={p.y} scale={p.scale} t={t} seed={35} plan={KNEEL23} view="front" shadow={false} darts={false} weight={false}
           life={{blink: 0, poseBlend: 'inertial'} as never} poseAdd={poseAdd} acting={never([[-1, 'wonder'], [KNEE0 - 0.02, 'grief']])}
-          {...(never({trueHand: {l: {kind: 'relaxed'}, r: {kind: drop > 0.5 ? 'relaxed' : 'open', palm: [90, 30]}}}) as object)} aim={[-0.1, mix(0.0, 0.7, drop)]} />
+          {...(never({trueHand: {l: {kind: 'relaxed'}, r: drop > 0.5 ? {kind: 'relaxed'} : {kind: 'relaxed', roll: 30, flex: 6, dev: 0}}}) as object)} aim={[-0.1, mix(0.0, 0.7, drop)]} />
       )},
     ];
     return <NStage t={t} cam={cam} seed="n23a" preset={LYCIA_NIGHT} light="moon" close people={people} set={<Lane t={t} {...LANE23} lowBeams={false} />} />;

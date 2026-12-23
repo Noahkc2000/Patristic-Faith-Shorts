@@ -33,7 +33,8 @@ const elbowOf = (a: Pt, b: Pt, l1: number, l2: number, sd: 1 | -1): Pt => {
 /** a hand can only be where the arm reaches: pull the wrist `g` in to `reach` from the shoulder `a` (arms never stretch) */
 const inReach = (a: Pt, g: Pt, reach = 184): Pt => { const d = Math.hypot(g[0] - a[0], g[1] - a[1]); return d <= reach ? g : [a[0] + ((g[0] - a[0]) * reach) / d, a[1] + ((g[1] - a[1]) * reach) / d]; };
 
-export type BowLook = {skin: string; skinShade: string; robe: string; robeShade: string; belt: string; hair: string; beard: string; stripe?: string; /** the leather of his shoes */ feet?: string};
+export type BowLook = {skin: string; skinShade: string; robe: string; robeShade: string; belt: string; hair: string; beard: string; stripe?: string; /** the leather of his shoes */ feet?: string;
+  /** the lighter hair of his moustache and the light strands of his beard (the front rig mixes the beard's colour with white) */ beardLight?: string};
 export type BowPose = {
   /** 0 = kneeling upright .. 1 = the brow on the ground */
   fold: number;
@@ -62,7 +63,14 @@ export const bowPoints = (pose: BowPose) => {
   return {H, th, S, ph, C, crown: add(C, rot([0, -152], -ph)) as Pt, back: add(H, rot([62, -96], -th)) as Pt, shoulder: add(S, rot([10, 26], -th)) as Pt};
 };
 
+/** where the beard's front edge (right under the moustache: a full beard shows no chin) and its back edge (where the hair comes down behind the
+    ear: hair and beard meet there, as they do from the front) meet the head's outline, in the head's own frame */
+const JF: Pt = [-120.2, 62], JB: Pt = [89.7, 110];
+/** the beard ON the face (head's frame; it is clipped to the head): the sideburn in front of the ear, the cheek line, the chin, the jaw */
+const JAW = 'M 24 -60 C 4 -36, -6 -4, -4 26 C -22 50, -48 62, -74 56 L -128 56 L -170 200 L 130 200 L 130 40 L 46 -20 Z';
+
 export const BowedFather: React.FC<{x: number; y: number; s: number; pose: BowPose; look: BowLook; id?: string}> = ({x, y, s, pose, look, id = 'bow'}) => {
+  const light = look.beardLight ?? '#B6B1AB';
   const f = c01(pose.fold), hk = c01(pose.hands ?? 1), lag = pose.lag ?? 0, eyes = c01(pose.eyes ?? 1);
   const {H, th, S, ph, C} = bowPoints(pose);
   const bulge = mix(54, 76, ease(f));                                                  // how far the back rounds out
@@ -103,6 +111,7 @@ export const BowedFather: React.FC<{x: number; y: number; s: number; pose: BowPo
     <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s.toFixed(4)})`}>
       <defs>
         <clipPath id={`${id}hd`}><ellipse cx={0} cy={0} rx={134} ry={152} /></clipPath>
+        <clipPath id={`${id}jw`}><path d={`M 0 0 L ${JF[0] * 2} ${JF[1] * 2} L -200 320 L 200 320 L ${JB[0] * 2} ${JB[1] * 2} Z`} /></clipPath>
         <clipPath id={`${id}gr`}><rect x={-3000} y={-3000} width={6000} height={3002} /></clipPath>
         <filter id={`${id}sb`} x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation={9} /></filter>
       </defs>
@@ -135,22 +144,34 @@ export const BowedFather: React.FC<{x: number; y: number; s: number; pose: BowPo
       </g>
       {/* the head, from the side (its own frame: the middle of the head at 0,0, the crown up, the face toward -x); nothing of it goes into the ground */}
       <g clipPath={`url(#${id}gr)`}><g transform={`translate(${C[0]} ${C[1]}) rotate(${-ph})`}>
+        {/* THE SAME MAN AS FROM THE FRONT (owner 2026-12-23: "if he looks different ... try to make minor changes to get him to look how he's supposed
+            to look"). From the front his beard starts AT THE EARS and covers the whole jaw. Here it hung only from under the chin, behind the head:
+            the jaw was bare skin, and with his head down that bare jaw was the biggest shape in the picture (a bald, beardless man). So the beard is
+            now two parts of one beard: the part ON the face (ear, jaw, chin: fixed to the head) and the part that hangs (it swings).
+            The head's outline is left open along the jaw so the two parts join without a line; a line of its own closes the jaw where the hanging
+            part has swung away. */}
+        <ellipse cx={0} cy={0} rx={135} ry={153} fill="none" stroke={INK} strokeWidth={8} clipPath={`url(#${id}jw)`} />
         {/* the beard hangs from the jaw: it swings a little behind the head's own turn */}
         <g transform={`rotate(${mix(0, 34, ease(f)) + lag * 1.2} -40 70)`}>
           <path d="M 30 44 C 10 70, -50 96, -112 76 C -132 118, -112 196, -66 214 C -24 206, 24 150, 44 70 Z" fill={look.beard} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-          <path d="M -70 110 C -74 150, -68 180, -60 200 M -30 104 C -34 140, -28 168, -20 184 M 6 90 C 4 120, 8 140, 14 152" fill="none" stroke="#6E6862" strokeWidth={4.5} strokeLinecap="round" opacity={0.7} />
+          <path d="M -70 110 C -74 150, -68 180, -60 200 M -30 104 C -34 140, -28 168, -20 184 M 6 90 C 4 120, 8 140, 14 152" fill="none" stroke={light} strokeWidth={4.5} strokeLinecap="round" opacity={0.5} />
         </g>
         {/* the skull and the face */}
-        <ellipse cx={0} cy={0} rx={132} ry={150} fill={look.skin} stroke={INK} strokeWidth={8} />
+        <ellipse cx={0} cy={0} rx={132} ry={150} fill={look.skin} />
         <g clipPath={`url(#${id}hd)`}>
           {/* the cheek's shadow side (toward the back of the jaw) and the hollow under the cheekbone */}
           <path d="M 60 150 C 20 120, 10 70, 30 30 L 140 30 L 140 160 Z" fill={look.skinShade} opacity={0.5} />
           <path d="M -58 40 C -40 56, -16 60, 6 50" fill="none" stroke={look.skinShade} strokeWidth={9} strokeLinecap="round" opacity={0.55} />
+          {/* the beard on the face: down in front of the ear, forward under the cheekbone to the corner of the mouth, the chin, the whole jaw */}
+          <path d={JAW} fill={look.beard} />
+          <path d="M 30 66 C 32 92, 40 110, 50 124 M -14 74 C -18 102, -14 126, -6 144 M -62 80 C -72 102, -76 122, -72 138" fill="none" stroke={light} strokeWidth={4.5} strokeLinecap="round" opacity={0.5} />
           {/* the hair: a cap over the crown and down the back of the head to the nape, a ragged fringe on the brow */}
           <path d="M -128 -62 L -100 -84 L -90 -56 L -62 -86 L -50 -54 L -20 -80 L -8 -44 L 22 -62 C 26 -30, 40 -8, 62 2 C 64 40, 70 80, 96 120 L 160 120 L 160 -170 L -150 -170 Z" fill={look.hair} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
           <path d="M -40 -150 C 0 -110, 20 -80, 24 -60 M 40 -160 C 70 -110, 80 -50, 76 0 M 100 -120 C 116 -70, 116 -10, 104 50" fill="none" stroke="#5E5852" strokeWidth={5} strokeLinecap="round" opacity={0.6} />
         </g>
-        <ellipse cx={0} cy={0} rx={132} ry={150} fill="none" stroke={INK} strokeWidth={8} />
+        <path d={`M ${JF[0]} ${JF[1]} A 132 150 0 1 1 ${JB[0]} ${JB[1]}`} fill="none" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+        {/* the beard's own edge on the face: the cheek line (behind the ear the hair's edge closes it) */}
+        <path d="M 24 -58 C 4 -36, -6 -4, -4 26 C -22 50, -48 62, -74 56" fill="none" stroke={INK} strokeWidth={6} strokeLinecap="round" />
         {/* the ear */}
         <ellipse cx={34} cy={18} rx={22} ry={33} fill={look.skin} stroke={INK} strokeWidth={6.5} />
         <path d="M 30 2 C 44 8, 44 26, 32 34" fill="none" stroke={look.skinShade} strokeWidth={5} strokeLinecap="round" />
@@ -163,7 +184,7 @@ export const BowedFather: React.FC<{x: number; y: number; s: number; pose: BowPo
         {pose.tears && <path d="M -78 14 C -84 26, -84 36, -76 38 C -68 36, -70 26, -78 14 Z" fill="#DCEBFF" stroke="#8FA8D0" strokeWidth={2.5} />}
         {/* the nose (long), and the moustache over a closed mouth */}
         <path d="M -126 -6 C -146 6, -160 30, -148 40 C -138 46, -126 42, -122 34" fill={look.skin} stroke={INK} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M -140 50 C -120 40, -92 42, -72 56 C -86 72, -120 74, -138 62 Z" fill={look.beard} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M -140 50 C -120 40, -92 42, -72 56 C -86 72, -120 74, -138 62 Z" fill={light} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
       </g></g>
       {/* the near shoulder and arm, over the trunk; the hand on the ground */}
       {hand(G, handRot, false)}
