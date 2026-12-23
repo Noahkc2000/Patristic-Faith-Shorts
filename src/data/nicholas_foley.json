@@ -1,0 +1,18 @@
+{
+ "lane": [
+  17.25
+ ],
+ "bride": [
+  18.683,
+  19.333
+ ],
+ "kept": [
+  17.25,
+  18.683,
+  19.333
+ ],
+ "report": [
+  "automatic foley: 3 sounds kept, 0 dropped",
+  "  step.stone x3"
+ ]
+}

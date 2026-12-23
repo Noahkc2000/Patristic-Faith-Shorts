@@ -1,0 +1,62 @@
+{
+ "video": "nicholas",
+ "dur": 45.89,
+ "acts": [
+  {
+   "id": "tonight: a bedroom in warm tree light, a blue snowy window (Santa in red)",
+   "from": 0,
+   "to": 4.67,
+   "light": "lamp",
+   "dominant": "red",
+   "second": "orange-brown",
+   "warm": 80,
+   "value": 48,
+   "change": "first"
+  },
+  {
+   "id": "Lycia at night: a moonlit stone lane, one weak lamp in the poor room, gold in a rich one",
+   "from": 4.67,
+   "to": 17.75,
+   "light": "fire",
+   "dominant": "cyan-blue",
+   "second": "orange-brown",
+   "warm": 30,
+   "value": 30,
+   "change": "place"
+  },
+  {
+   "id": "the wedding mornings, the second bag at night between them, and a grey dawn: sunlit stone, a saffron veil",
+   "from": 17.75,
+   "to": 24.85,
+   "light": "sun",
+   "dominant": "orange-brown",
+   "second": "cyan-blue",
+   "warm": 80,
+   "value": 54,
+   "change": "hour"
+  },
+  {
+   "id": "the nights of the watch, the chase and the catch: blue moonlight, warm lamp light from his open door",
+   "from": 24.85,
+   "to": 42.44,
+   "light": "fire",
+   "dominant": "cyan-blue",
+   "second": "orange-brown",
+   "warm": 34,
+   "value": 32,
+   "change": "hour"
+  },
+  {
+   "id": "tonight again: the bedroom of the first shot (the loop)",
+   "from": 42.44,
+   "to": 45.89,
+   "light": "lamp",
+   "dominant": "orange-brown",
+   "second": "cyan-blue",
+   "warm": 80,
+   "value": 48,
+   "change": "place"
+  }
+ ],
+ "_plan": "written 2026-12-22 before any scene code; to be measured on the draft with tools/qa_hue.py --script --strict"
+}

@@ -63,7 +63,7 @@ label FROM THE OLDEST LIFE OF SAINT NICHOLAS.
 ## THE SPINE
 - video: nicholas
 - title: Why Santa comes at night
-- length: 48.9
+- length: 45.89
 - message: Santa comes at night because the real Saint Nicholas gave his gold in secret, in the dark, so that nobody but God would know it was him.
 - question: WHY DOES SANTA COME AT NIGHT?
 - tension: gap
@@ -81,7 +81,7 @@ label FROM THE OLDEST LIFE OF SAINT NICHOLAS.
 ## THE BEATS
 
 ### B01 · THE HOOK
-[TIME / BEAT] 0.00-2.45
+[TIME / BEAT] 0.00-3.10
 - link: HOOK
 - plants: WANT, CLUE (he does not want to be seen: the dark, the freeze, a finger at his lips)
 - opens: why does he only come in the dark?
@@ -103,7 +103,7 @@ Santa only comes at night. Why?
 - silence: none
 
 ### B02 · THE NAME AND THE HOUSE NEXT DOOR
-[TIME / BEAT] 2.45-8.65
+[TIME / BEAT] 3.10-9.40
 - link: BUT (the easy guess is struck out, but the real reason starts with who he is: his name is a real man's name, and that man's story starts at the house next to his)
 - plants: STAKE (the ruin is said; before the beat ends the picture is inside the house next door, with the father and his three sleeping daughters)
 - pays: PROOF (the name itself, rewriting on screen beside his face: SANTA CLAUS is SINTERKLAAS is SAINT NICHOLAS)
@@ -127,7 +127,7 @@ Legend says a father next door to him has lost everything.
 - silence: none
 
 ### B03 · THREE DAUGHTERS
-[TIME / BEAT] 8.65-11.35
+[TIME / BEAT] 9.40-11.90
 - link: THEREFORE (he has nothing left, so he turns to the one terrible way out that is left to him)
 - plants: STAKE
 - opens: can anyone stop it?
@@ -148,7 +148,7 @@ He's about to sell his three daughters.
 - silence: none
 
 ### B04 · THE FIRST BAG
-[TIME / BEAT] 11.35-17.55
+[TIME / BEAT] 11.90-17.70
 - link: BUT (the sale is all but done, but the young man next door is rich and has seen the light in that window)
 - pays: STEP (help comes: the first answer to "can anyone stop it?")
 - opens: why does he not knock and hand it over?
@@ -171,7 +171,7 @@ At night.
 - silence: none
 
 ### B05 · ONE IS SAFE
-[TIME / BEAT] 17.55-20.35
+[TIME / BEAT] 17.70-19.85
 - link: THEREFORE (the gold has come, so the eldest can be married and is out of danger)
 - pays: STEP (what the gold does: one of three is safe, so two are not)
 - holds: why in the dark?
@@ -191,7 +191,7 @@ Now one daughter is safe.
 - silence: none
 
 ### B06 · AGAIN
-[TIME / BEAT] 20.35-22.95
+[TIME / BEAT] 19.85-22.35
 - link: THEREFORE (it worked and two are still in danger, so he comes again, the same way)
 - pays: STEP (two of three)
 - holds: why in the dark?
@@ -211,7 +211,7 @@ A second bag. A second daughter.
 - silence: none
 
 ### B07 · WHO TO THANK
-[TIME / BEAT] 22.95-26.65
+[TIME / BEAT] 22.35-24.85
 - link: BUT (he is being saved, but he cannot rest until he knows whom to thank: the helped man becomes the hunter)
 - opens: will he find out who it is?
 - holds: why at night?
@@ -231,7 +231,7 @@ But the father has to know who to thank.
 - silence: none
 
 ### B08 · THE WATCH
-[TIME / BEAT] 26.65-30.05
+[TIME / BEAT] 24.85-28.05
 - link: THEREFORE (he has to see the giver, so he gives up sleep to catch him)
 - holds: will he catch him?
 [VOICEOVER]
@@ -250,7 +250,7 @@ So night after night, he stays awake.
 - silence: 0.6 s after "awake" (only the crickets and his breath)
 
 ### B09 · THE THIRD BAG
-[TIME / BEAT] 30.05-33.95
+[TIME / BEAT] 28.05-32.05
 - link: BUT (the giver comes as before, but this time the man inside is awake)
 - pays: STEP (the count the viewer has been keeping: the third bag comes)
 - holds: what will he do when he sees who it is?
@@ -273,7 +273,7 @@ He catches him.
 - silence: none
 
 ### B10 · THE YOUNG MAN NEXT DOOR
-[TIME / BEAT] 33.95-36.85
+[TIME / BEAT] 32.05-34.90
 - link: THEREFORE (he caught him, so now he sees his face, and the secret is out)
 - pays: REVEAL (what the father finds: not a stranger, the rich young man from the house next to his)
 - holds: why give it in secret?
@@ -294,7 +294,7 @@ It's Nicholas, the young man next door.
 - silence: none
 
 ### B11 · AT HIS FEET
-[TIME / BEAT] 36.85-39.95
+[TIME / BEAT] 34.90-37.40
 - link: THEREFORE (now he has someone to thank, so he does the only thing he can)
 - holds: why give it in secret?
 [VOICEOVER]
@@ -314,7 +314,7 @@ The father falls at his feet in thanks.
 - silence: none
 
 ### B12 · TELL NO ONE
-[TIME / BEAT] 39.95-45.15
+[TIME / BEAT] 37.40-42.40
 - link: BUT (the father wants to thank him out loud, but Nicholas wants silence)
 - pays: INSIGHT (what the giver asks for in return: nothing but a promise never to say who it was)
 - holds: why at night?
@@ -335,7 +335,7 @@ But Nicholas lifts him up. And makes him promise: tell no one.
 - silence: 0.55 s before "Santa comes at night" (the string stops, the night air stays)
 
 ### B13 · THE ANSWER
-[TIME / BEAT] 45.15-48.90
+[TIME / BEAT] 42.40-45.89
 - link: THEREFORE (he wanted no one to know, so the one who bears his name still comes when no one can see)
 - pays: MAIN (so only God will see)
 [VOICEOVER]

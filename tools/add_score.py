@@ -20,6 +20,7 @@ ap.add_argument('--db', type=float, default=-20)
 ap.add_argument('--offset', type=float, default=0, help='seconds into the score file to start from')
 ap.add_argument('--start-fade', type=float, default=0.3)
 ap.add_argument('--end-fade', type=float, default=0.25)
+ap.add_argument('--fast', action='store_true', help='moving averages by running sum (same result to rounding; np.convolve took over 30 minutes on a busy PC, 2026-12-22)')
 a = ap.parse_args()
 dbf = lambda d: 10 ** (d / 20)
 
@@ -40,10 +41,17 @@ N = len(mix)
 vo = load(a.voice, ch=1)[:, 0]
 vo = np.pad(vo, (0, max(0, N - len(vo))))[:N]
 w = int(0.05 * SR)
-vr = np.sqrt(np.convolve(vo ** 2, np.ones(w) / w, 'same'))
+def box(x, n):
+    if not a.fast:
+        return np.convolve(x, np.ones(n) / n, 'same')
+    from scipy.ndimage import uniform_filter1d
+    return uniform_filter1d(x.astype(np.float64), n, mode='constant')
+
+
+vr = np.sqrt(np.maximum(0, box(vo ** 2, w)))
 speaking = vr > 0.08 * vr.max()
 speech_rms = np.sqrt(np.mean(mix.mean(1)[speaking] ** 2))   # the voice as it sits in THIS mix (effects are >= 10 dB under)
-sm = np.convolve(speaking.astype(float), np.ones(int(0.25 * SR)) / (0.25 * SR), 'same')
+sm = box(speaking.astype(float), int(0.25 * SR))
 duck = lfilter([0.0005], [1, -0.9995], 1 - (1 - dbf(-4)) * np.clip(sm * 3, 0, 1))
 
 sc = load(a.score, a.offset)

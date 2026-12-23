@@ -55,9 +55,26 @@ export type BodyActorProps = Omit<CharacterRigProps, 'pose' | 'lift' | 'shadow' 
   handsAt?: (st: BodyState, xf: ActorXf) => {l?: P; r?: P} | null | undefined;
   /** Ultra T15 (opt-in): draw ONLY the arms and hands (a second pass over something held in front of the body) */
   armsOnly?: boolean;
+  /** 2026-12-22 (opt-in): a kneeling ROBED figure gets a drawn lap (the robe over the thighs, rounded, with folds) in place of
+   *  the squashed robe, which read as a box the man stood behind (flat top, square corners, the belt stretched across it) */
+  kneelSoft?: boolean;
 };
 
-export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder, seat = true, fabric = 1, propAt, shadow = true, debug, inPlace, mannerisms, poseAdd, handsAt, armsOnly, ...p}) => {
+/** the lap of a kneeling robed figure, front view: from the hips the robe swells over the thighs and pools at the knees */
+const KneelLap: React.FC<{X: number; Y: number; s: number; dir: number; hip: number; build: number; fill: string; shade: string}> = ({X, Y, s, dir, hip, build, fill, shade}) => {
+  const W = 112 * build, K = 158 * build, top = hip - 18, m = hip * 0.55;
+  const d = `M ${-W} ${top} C ${-W - 10} ${hip + 34}, ${-K + 6} ${m}, ${-K} -26 Q ${-K - 2} 2 ${-K + 30} 3 Q ${-K * 0.5} 8 0 4 Q ${K * 0.5} 8 ${K - 30} 3 Q ${K + 2} 2 ${K} -26 C ${K - 6} ${m}, ${W + 10} ${hip + 34}, ${W} ${top} Z`;
+  return (
+    <g transform={`translate(${X} ${Y}) scale(${s * dir} ${s})`}>
+      <path d={d} fill={fill} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      <path d={`M ${K * 0.44} ${hip + 30} C ${K * 0.64} ${m}, ${K * 0.82} -44, ${K - 12} -8 L ${K * 0.52} -5 C ${K * 0.52} -50, ${K * 0.48} ${m}, ${K * 0.44} ${hip + 30} Z`} fill={shade} opacity={0.5} />
+      <path d={`M 0 ${hip + 42} C -3 ${m}, 3 -50, 0 -8`} fill="none" stroke={shade} strokeWidth={7} strokeLinecap="round" opacity={0.9} />
+      <path d={`M ${-K * 0.56} ${hip + 48} C ${-K * 0.62} ${m}, ${-K * 0.66} -40, ${-K * 0.62} -10`} fill="none" stroke={shade} strokeWidth={5} strokeLinecap="round" opacity={0.6} />
+    </g>
+  );
+};
+
+export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder, seat = true, fabric = 1, propAt, shadow = true, debug, inPlace, mannerisms, poseAdd, handsAt, armsOnly, kneelSoft, ...p}) => {
   const styleCtx = React.useContext(CharacterStyleContext);
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -180,9 +197,13 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
         {!split ? <CharacterRig {...common} /> : (
           <>
             {/* 1. lower body: robe below the hips + feet, squashed toward the ground */}
-            <g transform={lowerT}>
-              <g clipPath={`url(#${uid}lo)`}><CharacterRig {...common} layer="body" hideBelow={p.hideBelow || (st.legs === 'kneel' && k > 0.4)} rim={p.rim} /></g>
-            </g>
+            {kneelSoft && st.legs === 'kneel' && k > 0.4 && !look.short
+              ? <KneelLap X={X} Y={Y} s={s} dir={dir} hip={HIP + legDrop} build={p.build ?? 1} fill={robeCol} shade={look.robeShade ?? '#00000030'} />
+              : (
+                <g transform={lowerT}>
+                  <g clipPath={`url(#${uid}lo)`}><CharacterRig {...common} layer="body" hideBelow={p.hideBelow || (st.legs === 'kneel' && k > 0.4)} rim={p.rim} /></g>
+                </g>
+              )}
             {st.legs === 'sit' && k > 0.05 && (
               // the lap: the robe pulled over the knees makes a soft horizontal fold at knee height
               <g transform={`translate(${X} ${hipY}) scale(${s * dir} ${s})`} opacity={clamp(k * 2)}>

@@ -80,6 +80,8 @@ import {GoliathCastSheet} from './goliath/GoliathCast';
 import {GoliathVideoV3, goliathV3Duration} from './goliath/v3/GoliathVideoV3';
 import {DanielVideo, danielDuration} from './daniel80/DanielVideo';
 import {FurnaceVideo, FurnaceOpenAlt, furnaceDuration} from './furnace/FurnaceVideo';
+import {NicholasVideo, nicholasDuration} from './nicholas/NicholasVideo';
+import {NicholasSetTest} from './nicholas/NicholasSetTest';
 import {CanaVideo, canaDuration} from './cana/CanaVideo';
 import {GoliathThumbV3} from './goliath/v3/GoliathThumbV3';
 import {GoliathVideoV4, goliathV4Duration, GoliathHookLab, GoliathV4Zones} from './goliath/v3/GoliathHookV4';
@@ -292,6 +294,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="GoliathHookLab" component={GoliathHookLab} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{cand: 'A' as const}} />
     <Composition id="DanielVideo" component={DanielVideo} durationInFrames={danielDuration} fps={FPS} width={W} height={H} />
     <Composition id="FurnaceVideo" component={FurnaceVideo} durationInFrames={furnaceDuration} fps={FPS} width={W} height={H} />
+    <Composition id="NicholasSetTest" component={NicholasSetTest} durationInFrames={6} fps={FPS} width={W} height={H} />
+    <Composition id="NicholasVideo" component={NicholasVideo} durationInFrames={nicholasDuration} fps={FPS} width={W} height={H} defaultProps={{captions: true, sound: true, open: 'tiptoe' as const}} />
     <Composition id="FurnaceOpenAlt" component={FurnaceOpenAlt} durationInFrames={75} fps={FPS} width={W} height={H} defaultProps={{v: 'rope' as const}} />
     <Composition id="CanaVideo" component={CanaVideo} durationInFrames={canaDuration} fps={FPS} width={W} height={H} />
     <Composition id="BrookHandTest" component={BrookHandTest} durationInFrames={1} fps={FPS} width={W} height={H} />

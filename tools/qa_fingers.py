@@ -38,7 +38,12 @@ def lum(c):
 def is_skin(px, skin):
     """a lit or shaded skin pixel: every channel is a similar fraction of the skin colour (ink is ~0.1, cloth is off-hue)"""
     r = [px[i] / max(skin[i], 1) for i in range(3)]
-    return 0.60 <= min(r) and max(r) <= 1.22 and (max(r) - min(r)) <= 0.17
+    if 0.60 <= min(r): return max(r) <= 1.22 and (max(r) - min(r)) <= 0.17
+    # 2026-12-22: a figure inside a light plan is DIMMED (a room at night, a figure away from the lamp) and the flesh look
+    # adds a shadow side to every finger: such skin reads 0.40 to 0.60 of its colour with the hue kept. It was counted as
+    # "not skin", so plainly visible hands failed as HIDDEN (Nicholas: a palm flat on a table, Santa's open hand). Ink is
+    # about 0.1 and a dark robe or bag is off-hue (its channels differ by 0.2 or more), so both still fail here.
+    return 0.40 <= min(r) and (max(r) - min(r)) <= 0.12
 
 
 def main():

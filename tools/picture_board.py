@@ -58,7 +58,7 @@ def cmd_template(path, wpm=157.0):
 def cmd_check(path, say):
     B = json.load(open(path, encoding='utf-8')); rows = B.get('rows', []); animatic = 'shots' in B
     if animatic:      # the shot list of tools/make_animatic.ts: one row a shot
-        rows = [{'i': i + 1, 't': sh.get('t', sh.get('at', 0 if i == 0 else 99 if i > 4 else 5)), 'line': (sh.get('from') or '').split('#')[0], 'rung': sh.get('device', ''), 'picture': sh.get('shows', ''),
+        rows = [{'i': i + 1, 't': sh.get('t', sh.get('at', 0 if i == 0 else 99 if i > 4 else 5)), 'line': str(sh.get('from') or '').split('#')[0], 'rung': sh.get('device', ''), 'picture': sh.get('shows', ''),
                  'on_screen': ' '.join([str(sh.get('subject', ''))] + [str(x) for x in (sh.get('text') or [])] + [str(a) for a in (sh.get('actors') or {})]),
                  'why_this': sh.get('feel', '') or sh.get('why', ''), 'known': True, 'noun_ok': True} for i, sh in enumerate(B['shots'])]
     lim_fail, lim_warn = (60, 30) if animatic else (20, 14)

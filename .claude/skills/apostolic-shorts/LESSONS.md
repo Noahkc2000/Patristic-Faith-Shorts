@@ -1659,3 +1659,69 @@ How to run the listening test next time:
 - What no wording cured: about half of the listeners name the hand-off from Santa to the legend (seconds 2.4 to 9) as the
   place they would leave. They only hear. Those seconds belong to the picture: the name rewriting itself, the match cut,
   the look into the house next door.
+
+## Nicholas: the build (2026-12-22, "Why Santa only comes at night", built start to finish in one run)
+
+What the checks and the one-frame-a-second sheet found on the first full draft, and the rule each one leaves.
+
+- **JOIN THE SOUND BY NAME.** The draft's own file already has a sound track (the voice alone). `ffmpeg -i video -i master.wav
+  -c:v copy -c:a aac` picked THAT track: the "final" measured -22 LUFS and had no score and no effects. Always
+  `-map 0:v:0 -map 1:a:0`, and read the loudness row before listening to anything.
+- **MOONLIGHT ON WARM PLASTER IS GREY-BROWN.** A blue light tint over sand-coloured walls gave neutral grey, so the colour check
+  counted only skin and brown robes: the night acts measured 67 to 79 % WARM and the whole video 64 % one family. A room that is
+  read by moonlight gets blue-grey WALLS (`PoorRoom` picks them when the lamp is out and a moon patch is given), and the night
+  preset keeps a strong blue tint ([0.2, 0.33, 0.84] outside, [0.36, 0.48, 0.94] inside). A first try at [0.3, 0.44, 1.0] was
+  electric blue: look at a still before the full render.
+- **A KNEELING ROBED FIGURE STOOD BEHIND A BOX.** The body actor squashes the robe below the hips: a flat top wider than the
+  waist, square corners, the belt stretched across it. New opt-in `kneelSoft` on `<BodyActor>` draws a rounded lap (the robe
+  swelling over the thighs, a fold between them, a shaded side). Use it on every kneeling robed figure in a new video. A drawn
+  flat-art "seated on the floor with hands on raised knees" was worse (heart-shaped body, paw hands): kneel with the rig.
+- **FALLING AT SOMEONE'S FEET** is filmed from the side with the kneeler a body's length away (`view="side"`, 1.5 m apart), the
+  camera turned about 34 degrees so plain wall, not a black doorway, is behind both heads, and wide enough that the knees are
+  in frame. A bow pushed 34 degrees past the library's own made a man lying on his side: 20 is the limit. Standing close, the
+  kneeler only leaned his head on the other man's hip.
+- **THE THROWER, THE WALKER AND THE LANDING WERE IN YOUTUBE'S COVER STRIP.** A high wide shot puts a small person low in the
+  frame: his head sat under the caption and his body under the title strip. Aim the camera LOW (target 0.7 m lower) so the
+  person rides above the caption band; inside a room raise the camera and widen the lens (1.3 m up, 62 degrees) so the window,
+  the man and the floor where the bag lands are all above the captions.
+- **A VERSE CARD NEEDS ITS HEIGHT PLANNED.** The card is about 500 px tall: centred at 298 its heading sat under the top bar.
+  Centre at 372 or lower, and take it off (hard, on a word) before the last line so the last frame can match frame 0.
+- **TWO SHOTS SAT TOO LONG.** (1) The hand-off from Santa to Nicholas: the match cut moved from after the name to ON the name
+  (4.67 s, not 5.7): the face changes as "Nicholas" is said. (2) "Night after night": three framings, one per night, cut on the
+  count (wide, near on the tired man, wide from a step aside), instead of one locked shot of 4.75 s.
+- **A REFRAIN IS NOT THE SAME FRAMING TWICE.** The second bag is seen from the other side of the room and nearer.
+- **KEY WORDS HAVE A FLOOR SIZE.** `KeyWord size={56}` is ignored below the kit's floor, so a 17-letter guess ran off both edges.
+  A small line that is a guess or a note is a `Label` (and gets its own strike line: the kit's is tilted from the left end and
+  lifts off a long phrase). Captions: `maxChars={11}` keeps every caption at full height (12 letters shrank to 59 px).
+- **A WORN THING DRAWN BY THE SHOT COUNTS AS COVERING THE FACE.** The bride's wreath, drawn over her head by the shot, was 29 %
+  of her "face" to the rig audit. Seat it on the crown (4 units below the head top, not 26).
+- **A SLIVER OF A PERSON AT THE FRAME EDGE** (a sleeper's head beside the table, half a father after a pan) is either brought
+  fully in or taken out of the shot.
+- **SOUND:** the music service ignored the asked length three times (5-minute takes with silences): ask for a plain length a
+  little over the video and pick the take by measuring loudness every half second. `tools/add_score.py --fast` (opt-in) for
+  this PC. Sounds that land ON a word (the bag on "window", the door on "The") are turned down until the phone check's
+  consonant row clears 9 dB; the phone check needs three stems at the master's level (`out/<video>_stem_vo/_fx/_room.wav`).
+- **THE RIG:** `aim` moves the pupils but that is nearly invisible on these eyes: show a look with head `turn`, `pitch`, `tilt`.
+  A hand at the face needs explicit `elbows` (the natural solver pins the elbow at the side). A figure seen from behind,
+  running, pumps fists low and wide (level fists at the chest read as begging paws). New opt-in head `santaCap`.
+- **SECOND PASS OF THE CHECKS (the same day):** (1) the finger counter called plainly visible hands HIDDEN: skin on a figure
+  dimmed by the light plan reads 0.40 to 0.60 of its colour, under the old 0.60 floor. `tools/qa_fingers.py` now accepts dimmed
+  skin when the hue is kept (channels within 0.12); ink and dark cloth still fail. Proved on the furnace (still PASS) and on
+  Goliath and Cana (their old rows unchanged). (2) A hand that RESTS among things (in a chest of bags) or is in front of a body
+  seen from behind is a `relaxed` hand, not an `open` one: say what the hand is doing and the check reads it right. (3) A sob
+  drawn as a 4-degree shake at 24 radians a second is a one-frame snap at 30 frames a second (and flipped the planted arm):
+  2 degrees at 11. (4) A locked camera on a kneeling man is "dead frames": each night creeps in (12 cm over 3 s). (5) A corner
+  label and a head want the same corner in a near framing: widen the lens and tilt until the hair clears the label, then check
+  the floor where the bag lands is still above the caption. (6) Labels need their reading time (0.4 s + 0.2 s a word): start a
+  count label at the cut, not on the last word of the line. (7) `keep={["It's Nicholas"]}` puts a 13-letter caption on two
+  lines at full height instead of shrinking it under the floor. (8) Hands with nothing to do: the father lays his hand on his
+  chest ON "promise", lifts both hands off his knees when the second bag lands, rubs his eye on night two. (9) `tools/qa_light.ts
+  --script` wants the TypeScript colour script; the JSON beside the video is the measured form for `qa_hue.py` only. A plan
+  that said "orange-brown" for a bedroom led by a red suit was a wrong plan, and the plan was corrected, not the suit.
+- **THIRD PASS:** (1) "It's Nicholas" was glued as a NAME by the caption rule and shrunk 1 px under the floor: a sentence
+  opener with a contraction (It's, That's, He's, You'd) is not the first word of a name (`WordsStd.ts` `isCap`; compared on
+  all 44 voiceovers, only this one changed). (2) Which way a pan moves the picture depends on which way the camera faces:
+  render one still after a re-aim instead of trusting the sign (the sleepers went the wrong way twice). (3) The older audio
+  check `tools/qa_audio.py` needs `out/<video>_fx_list.json`: the sound script now writes it (start time of every spot
+  effect, two sounds of one event as one row). (4) Start a background chain with the old log deleted FIRST, or the wait
+  loop reads the last run's result.

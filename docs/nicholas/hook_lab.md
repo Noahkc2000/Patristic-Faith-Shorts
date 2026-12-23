@@ -51,3 +51,20 @@ This comes from a straight line through our 4 measured videos (Joseph: score 100
 | Saint Nicholas and the Three Bags of Gold | 41 | who was saint nicholas | 100 % | ok |
 | Why Does Santa Come at Night? The Saint Nicholas Legend | 55 | why does santa come at night | 100 % | ok |
 | The Legend Behind Santa's Night Visits | 38 | why does santa come at night | 50 % | ok |
+
+## 6. The first-second EVENT: three versions drawn and compared (2026-12-22, at build time)
+
+The pick above (A: Santa caught beside the bed) says WHAT the first frame is. The opening gate asks for three versions
+of the EVENT inside it. All three were drawn in the real set and looked at as strips (`out/nicholas/open/v_*`).
+
+| Version | What happens in the first second | What was seen | Result |
+|---|---|---|---|
+| lower | Santa stands still and lowers the present on its ribbon; a board creaks; his eyes come up | the only thing that travels is a small present (about 17 % of the width); the man is a standing figure, which the gate calls "not an event" | rejected |
+| sack | Santa swings the sack off his shoulder; the creak; the eyes | the sack hides half of him and the swing reads as a blur of red on red | rejected (weakest) |
+| step | Santa takes one step toward us; the creak; he freezes, eyes up | the only version where something BIG moves, and it comes toward the viewer | the base of the winner |
+| **tiptoe (built)** | the step made bigger: two tiptoe steps on a diagonal from the window to the bed, the present in his fist, his other arm out for balance; the board creaks under the second step at 0.6 s; he freezes on his toes, the present and the cap's bobble swing on, his eyes snap up to us; from 1.45 s his free hand starts for his lips | he grows by about a third and crosses 19 % of the width (measured by the gate); a face changes because of a cause that is heard; unfinished at 1 s | **built** |
+
+Opening gate on the built clip: PASS (size 46 % of the width, travel 19 %, in frame, clear of the cover zones);
+by-eye verdict VERY ENGAGING, weakest point written in `hook_verdict.json` (two small steps seen from the knees up;
+the caught face is mild by choice). The headline stays on until the first cut (2.05 s); the guess FOR THE SURPRISE?
+stamps in at the cut and is struck out on "Why?".

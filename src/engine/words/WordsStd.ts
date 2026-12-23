@@ -89,7 +89,8 @@ const UNIT = /^(days?|nights?|years?|months?|weeks?|hours?|men|people|talents?|d
 export const SET_PHRASES = ['Holy Spirit', 'Son of God', 'Son of Man', 'kingdom of God', 'kingdom of heaven', 'Lamb of God', 'Word of God', 'Old Testament', 'New Testament', 'Dead Sea', 'Red Sea', 'Sea of Galilee', 'Mount of Olives', 'Last Supper', 'Church Fathers', 'Roman Empire', 'the third day', 'Most High', 'Good News', 'Jesus Christ', 'Christ Jesus', 'Lord Jesus'];
 const stripL = (w: string) => w.replace(/^[“"'(\[]+/, ''), bare = (w: string) => stripL(w).replace(/[”"'.,;:!?…)\]—]+$/, '');
 const endsThought = (w: string) => /[.?!…:;,—]["”')]?$/.test(w);
-const isCap = (w: string) => (/^[A-Z][a-z’']/.test(bare(w)) || /^[A-Z]{2,}$/.test(bare(w))) && !NOT_NAME.has(norm(w));
+// a sentence opener with a contraction (It's, That's, He's, You'd) is not the first word of a name (2026-12-22: "It's Nicholas" was glued and shrunk under the caption floor)
+const isCap = (w: string) => (/^[A-Z][a-z’']/.test(bare(w)) || /^[A-Z]{2,}$/.test(bare(w))) && !NOT_NAME.has(norm(w)) && !NOT_NAME.has(norm(bare(w).replace(/['’](s|re|ll|ve|d|m)$/i, '')));
 const isAbbr = (w: string) => /^(st|sts|mt|dr)\.$/i.test(stripL(w));
 /** Phrases in a narration that a caption must never split: names of two or more words ("John the Baptist", "Mary
     Magdalene", "St. Paul"), a number with its unit ("three days", "40 years"), a verse reference ("Matthew 8:22"),

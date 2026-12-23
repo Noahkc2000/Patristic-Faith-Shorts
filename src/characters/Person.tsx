@@ -79,7 +79,7 @@ export type Look = {
   hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
-  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian' | 'pilleus'; // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
+  head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian' | 'pilleus' | 'santaCap'; // santaCap (2026-12-22, opt-in): fur band wrapping the brow, soft crown flopped to one side, a hanging bobble that swings by `headSwing` degrees // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
   helm?: 'nasal' | 'roman' | 'romanCrest' | 'bronze'; // bronze (2026-12-17, opt-in) = Iron Age domed bronze cap sitting HIGH on the skull: the forehead stays bare (1 Sam 17:5, 49) // roman = 1st-c. iron helmet (brow ridge, cheek pieces, neck guard); romanCrest = + a centurion's TRANSVERSE crest
   // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
   short?: boolean; // knee-length tunic with bare shins + sandals (soldiers, fishermen at work)
@@ -2505,6 +2505,27 @@ export const Person: React.FC<PersonProps> = ({
             <path d={`M ${30 + o * 0.5} ${HY - 156} C ${W - 4 + o * 0.3} ${HY - 130} ${W + o * 0.3} ${HY - 80} ${W - 6 + o * 0.3} ${rimS - 8} L ${W * 0.6 + o * 0.3} ${rimS - 24} C ${W * 0.7 + o * 0.3} ${HY - 90} ${50 + o * 0.5} ${HY - 150} ${20 + o * 0.5} ${HY - 186} Z`} fill="#000" opacity={0.16} />
             <path d={`M ${-60 + o * 0.4} ${HY - 120} Q ${-50 + o * 0.5} ${HY - 140} ${-14 + o * 0.6} ${HY - 158}`} fill="none" stroke="#fff" strokeWidth={8} opacity={0.22} strokeLinecap="round" />
             <path d={`M ${-W + o * 0.3} ${rimS} Q ${o * 0.5} ${rimF - 20} ${W + o * 0.3} ${rimS}`} fill="none" stroke="#000" strokeWidth={6} opacity={0.25} />
+          </g>
+        );
+      }
+      case 'santaCap': {
+        // Santa's cap (2026-12-22, opt-in): a white fur band that WRAPS the brow on a curve (lower at the sides), a soft red
+        // crown that flops over to one side, and a white bobble that hangs from the tip and swings (`look.headSwing`, degrees)
+        const W = HR + 11, rimS = HY - 2, rimF = HY - 52, sw = (look as {headSwing?: number}).headSwing ?? 0, a = ((10 + sw) * Math.PI) / 180;
+        const P: [number, number] = [150, HY - 142], L = 96, tip: [number, number] = [P[0] + Math.sin(a) * L, P[1] + Math.cos(a) * L];
+        const RED = look.headColor ?? '#C2202A', RED_D = '#8E141C', FUR = look.headBand ?? '#F6F4EE';
+        return (
+          <g transform="translate(0 -38)">{/* the band sits ABOVE the brows, so the brows can act */}
+            <path d={`M ${-W + 4} ${rimS - 20} C ${-W - 2} ${HY - 116} -78 ${HY - 196} 8 ${HY - 202} C 60 ${HY - 206} 104 ${HY - 186} ${W - 8} ${HY - 120} C ${W + 2} ${HY - 90} ${W} ${HY - 50} ${W - 4} ${rimS - 20} Q 0 ${rimF - 44} ${-W + 4} ${rimS - 20} Z`} fill={RED} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d={`M 40 ${HY - 198} C 96 ${HY - 176} ${W} ${HY - 110} ${W - 6} ${rimS - 26} L ${W * 0.58} ${rimS - 42} C ${W * 0.7} ${HY - 104} 70 ${HY - 160} 24 ${HY - 190} Z`} fill={RED_D} opacity={0.55} />
+            <path d={`M -84 ${HY - 110} Q -70 ${HY - 160} -26 ${HY - 184}`} fill="none" stroke="#fff" strokeWidth={9} opacity={0.24} strokeLinecap="round" />
+            <path d={`M 70 ${HY - 196} C 110 ${HY - 198} ${P[0] + 14} ${P[1] - 24} ${P[0] + 16} ${P[1] + 6} L ${tip[0] + 9} ${tip[1] - 6} L ${tip[0] - 11} ${tip[1] - 4} C ${P[0] - 18} ${P[1] + 26} 124 ${HY - 124} 96 ${HY - 112} Z`} fill={RED} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d={`M ${P[0] + 6} ${P[1] + 2} L ${tip[0] + 4} ${tip[1] - 8} L ${tip[0] - 9} ${tip[1] - 6} C ${P[0] - 12} ${P[1] + 26} 128 ${HY - 122} 104 ${HY - 114} Z`} fill={RED_D} opacity={0.5} />
+            <circle cx={tip[0]} cy={tip[1] + 16} r={27} fill={FUR} stroke={INK} strokeWidth={7} />
+            <path d={`M ${tip[0] - 14} ${tip[1] + 6} q 6 -10 16 -8`} fill="none" stroke="#fff" strokeWidth={6} strokeLinecap="round" />
+            <path d={`M ${tip[0] + 4} ${tip[1] + 34} q 12 -4 16 -16`} fill="none" stroke="#C9C5BC" strokeWidth={6} strokeLinecap="round" />
+            <path d={`M ${-W - 4} ${rimS + 6} Q 0 ${rimF - 20} ${W + 4} ${rimS + 6} L ${W + 2} ${rimS - 32} Q 0 ${rimF - 62} ${-W - 2} ${rimS - 32} Z`} fill={FUR} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+            <path d={`M ${-W + 8} ${rimS - 4} Q 0 ${rimF - 30} ${W - 8} ${rimS - 4}`} fill="none" stroke="#C9C5BC" strokeWidth={7} strokeLinecap="round" opacity={0.9} />
           </g>
         );
       }
