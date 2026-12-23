@@ -1881,3 +1881,40 @@ lifting hand "more of a better grab". The voice, the cuts and every camera staye
 - **WORKING NOTES:** a scripted edit pattern must match the file's real indent (shorten the pattern to start at the tag);
   `hstack` with three inputs needs `inputs=3`; a seek plus a `tile` filter gave frames from the wrong place, so render the
   stills with the still tool instead; a red-zone overlay drawn by hand on a sheet can be wrong, so read the pictures.
+
+## Nicholas v4: the ground outside stops flashing (2026-12-23)
+
+Owner, after v3: "whenever they are outside the floor seems to be flashing or flickering light for some reason ... make it
+not flashing but by keeping the same floor i just want the flashing specifically to stop". Full notes with the numbers:
+`docs/nicholas/v4_notes.md`.
+
+- **A FLASHING FLOOR IS TWO FLOORS IN ONE PLACE.** The lane's sand `Ground` and its stone `Paving` both had their top at
+  height 0. With two surfaces in exactly the same place the renderer shows one on some frames and the other on the rest:
+  the whole floor jumped about 14 levels brighter (or darker) for ONE frame, about one frame in four, in every outdoor
+  shot. The older rule "no coplanar 3D faces" (2026-12-09) was broken without anyone seeing it, because the two floors are
+  two kit pieces that each put their top at 0 by default. A floor laid on a ground: the ground goes 2 cm lower
+  (`<Ground y={-0.02}>`). Check every `Paving` on a `Ground` when a set is built.
+- **MEASURE BEFORE CHOOSING A CAUSE.** In v3 the same complaint was answered by thinning the paving joints in one shot: a
+  real but small effect, and not the cause (this corrects the v3 lesson "THIN LINES FAR FROM A MOVING CAMERA FLICKER":
+  keep it for thin lines, but it did not explain the flashing). Read one floor patch's brightness frame by frame first:
+  55 55 69 55 55 55 57 65 55 is a one-frame flash, seen at once. A still can never show it. Grain, texture filtering and
+  the shadow map were each ruled out with the numbers and with one normal frame beside one bright frame (only the floor
+  differed, evenly).
+- **KEEP THE LOOK THAT WAS ON SCREEN MOST.** When two looks alternate, the viewer knows the one seen on most frames. At
+  night that was the ground's tone, so the paving took the ground's colour and texture and the joints kept theirs. The
+  owner asked for "the same floor": the fix must not become a new floor.
+- **A KIT COLOUR HELPER MAY MIX IN LINEAR LIGHT.** The paving's default joint colour is `shade(color, 0.6)`, worked out in
+  linear light: for `#B4AA94` it is `#8F8775`, not 0.6 times the code (`#6C6659`, which came out darker than before).
+  Work the true value out with the same library before passing a colour by hand.
+- **THE NEW CHECK.** `python tools/qa_flicker.py <video.mp4> --sheet out.jpg` (self-test `--self-test`, 8 checks): inside
+  each shot it counts the frames on which a large part of the picture jumps in brightness and comes back on the next
+  frame. Three or more over 6 % of the picture is a FAIL. It is the row "flicker" in `tools/qa_all.py` (full and final
+  runs). It fails v3 on seven outdoor shots and passes v4. Its one WARN (0:13, indoors) was opened: Nicholas's body dips
+  twice as he weighs the bag, a movement and not a flash. A WARN is always looked at before it is called fine.
+- **THE STAND-UP POP IS NOW FIXED IN THE SHARED FILE** (this closes the v3 note that left it): the drawn kneeling lap now
+  draws in toward the standing robe's own hem as the kneel goes from 0.75 to 0.4 (`KneelLap k` in
+  `src/engine/BodyActions.tsx`), so the swap to the rig's lower body is a small change, not a round bag turning into a
+  square skirt. Rule: a rig that swaps one drawing for another morphs the first toward the second before the swap. The
+  golden check passed (only videos with `kneelSoft` are touched).
+- **THE SAME FAULT ELSEWHERE (not fixed, named):** `src/engine/sets/places/Synagogue.tsx` lays a `Paving` at height 0 on a
+  `Ground` whose top is at 0. Lower its ground 2 cm before that set is used in a video, then run the golden check.
