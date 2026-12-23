@@ -16,6 +16,7 @@ import {Over, Wrap} from '../joseph/JosephScenes';
 import {Char3, Stylized3DEnvironment, V3} from '../engine/Stylized3DEnvironment';
 import {PAINTED_PRESETS, PaintedPreset, PaintedSky, PaintedWorld, paintedRig} from '../engine/PaintedLight';
 import {LampstandStyle} from '../engine/Lampstand';
+import {CharacterStyleContext} from '../characters/Person';
 import {pickPlan, type LightKind, type LightPlan} from '../engine/light/LightPlan';
 import {at3, charKey3, lampPlans3, lightPlan3} from '../engine/light/LightPlan3';
 import {Lit} from '../engine/light/LightKit';
@@ -188,20 +189,63 @@ export const WaxTablet: React.FC<{x: number; y: number; s: number; rot?: number}
 
 /** A BRIDE'S VEIL folded over a wooden peg, with a wreath of dry leaves hung on the same peg (made ready, never used).
     Origin: the peg. `veil` false = only the bare peg (it has been worn). About 0.5 m wide, hangs 0.7 m. */
-export const VeilOnPeg: React.FC<{x: number; y: number; s: number; veil?: boolean; wreath?: boolean; sway?: number}> = ({x, y, s, veil = true, wreath = true, sway = 0}) => {
+/** Pins the rig's hand detail level for the figures inside. The rig picks the level by the hand's size on screen, so a camera that pushes
+    in carries a hand across the threshold (62 px) and the hand's drawing swaps in ONE frame: the motion check's "one-frame snap". */
+export const HandDetail: React.FC<{level: 'full' | 'mid' | 'far'; children: React.ReactNode}> = ({level, children}) => {
+  const ctx = React.useContext(CharacterStyleContext);
+  return <CharacterStyleContext.Provider value={{...ctx, handDetail: level}}>{children}</CharacterStyleContext.Provider>;
+};
+/** A pair of sandals left on the floor, drawn FLAT on the floor through the shot's own camera (so they turn with a pan): a foot-shaped
+    leather sole, a toe strap in a V, two side straps and a heel strap. `rot` 0 = toes away from us (toward -z). Three little boxes read
+    as wooden blocks (double check, 2026-12-22). Not lit by the light plan: the colours are the lamp-lit room's own. */
+export const FloorSandals: React.FC<{cam: Cam3; at: [number, number]; rot?: number; s?: number; gap?: number; sole?: string; strap?: string}> =
+({cam, at, rot = 0, s = 1, gap = 0.125, sole = '#94663A', strap = '#4A2A14'}) => {
+  const L = 0.25 * s, Wd = 0.094 * s;
+  const one = (off: number, side: number, r: number, key: string) => {
+    const c = Math.cos(r), sn = Math.sin(r);
+    // u = along the foot (toe +), v = across it; the pair stands side by side across the base direction
+    const P = (u: number, v: number) => scr(cam, [at[0] + off * Math.cos(rot) + u * sn + v * c, 0.012, at[1] + off * Math.sin(rot) - u * c + v * sn]);
+    const pts = Array.from({length: 24}, (_, i) => {
+      const a = (i / 24) * Math.PI * 2, u = (L / 2) * Math.cos(a);
+      const w = (Wd / 2) * (1 + 0.24 * Math.cos(a)) * (Math.sin(a) * side > 0 ? 1.08 : 0.9);      // wider at the toes; the outer edge fuller than the inner
+      return P(u, w * Math.sin(a));
+    });
+    const d = pts.map((q, i) => `${i ? 'L' : 'M'} ${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join(' ') + ' Z';
+    const k = pts[0].ppm;
+    const toe = P(L * 0.27, 0), sA = P(-L * 0.04, Wd * 0.5), sB = P(-L * 0.04, -Wd * 0.5), hA = P(-L * 0.3, Wd * 0.42), hB = P(-L * 0.3, -Wd * 0.42), hM = P(-L * 0.47, 0);
+    const sw = Math.max(2.2, 0.021 * k);
+    return (
+      <g key={key}>
+        <path d={d} transform={`translate(${(0.014 * k).toFixed(1)} ${(0.016 * k).toFixed(1)})`} fill="#000" opacity={0.3} />
+        <path d={d} fill={sole} stroke="#2A1A10" strokeWidth={Math.max(1.8, 0.012 * k)} strokeLinejoin="round" />
+        <path d={`M ${sA.x} ${sA.y} L ${toe.x} ${toe.y} L ${sB.x} ${sB.y}`} fill="none" stroke={strap} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`M ${sA.x} ${sA.y} L ${hA.x} ${hA.y} Q ${hM.x} ${hM.y} ${hB.x} ${hB.y} L ${sB.x} ${sB.y}`} fill="none" stroke={strap} strokeWidth={sw * 0.85} strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    );
+  };
+  return <g>{one(-gap / 2, -1, rot + 0.1, 'a')}{one(gap / 2, 1, rot - 0.16, 'b')}</g>;
+};
+export const VeilOnPeg: React.FC<{x: number; y: number; s: number; veil?: boolean; wreath?: boolean; sway?: number; /** squeeze the height (a wall seen from above is foreshortened) */ sy?: number}> = ({x, y, s, veil = true, wreath = true, sway = 0, sy = 1}) => {
   const u = s / 400;
+  // CLOTH ON A HOOK (owner 2026-12-22: the room needed "more feel and realism"; the first drawing was a flat yellow board):
+  // the veil is caught on the peg by its middle, gathered to a neck there, and falls in folds that fan out to a wavy hem.
   return (
-    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${u.toFixed(4)})`}>
-      <path d="M -10 0 L 46 -8" stroke={INK} strokeWidth={22} strokeLinecap="round" /><path d="M -10 0 L 46 -8" stroke="#6A4A2A" strokeWidth={13} strokeLinecap="round" />
+    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${u.toFixed(4)} ${(u * sy).toFixed(4)})`}>
       {veil && <g transform={`rotate(${sway.toFixed(2)})`}>
-        <path d="M -78 4 C -60 -22, 40 -30, 96 -4 C 108 60, 100 190, 86 276 C 60 268, 40 284, 14 272 C -10 286, -40 268, -64 280 C -84 190, -92 70, -78 4 Z" fill="#E2A53A" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
-        <path d="M 40 -14 C 70 -10, 90 0, 96 -4 C 108 60, 100 190, 86 276 C 70 270, 58 276, 48 276 C 60 190, 62 80, 40 -14 Z" fill="#B87E22" opacity={0.7} />
-        <path d="M -44 20 C -50 100, -46 190, -36 262 M -4 12 C -8 100, -4 200, 2 268" fill="none" stroke="#B87E22" strokeWidth={8} strokeLinecap="round" opacity={0.75} />
-        <path d="M -70 250 C -40 242, 40 246, 84 252" fill="none" stroke="#F6D88A" strokeWidth={7} strokeLinecap="round" opacity={0.8} />
+        <path d="M -16 2 C -30 40, -66 130, -84 262 C -62 252, -48 274, -26 264 C -8 254, 6 280, 26 268 C 44 256, 62 278, 90 262 C 76 140, 40 40, 22 0 C 10 -10, -8 -10, -16 2 Z" fill="#DDA23C" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        {/* the folds: shadow down the hollow of each, a light ridge beside it; the right side turns from the lamp */}
+        <path d="M 22 0 C 40 40, 76 140, 90 262 C 76 272, 62 270, 52 262 C 50 170, 36 70, 12 8 Z" fill="#B27A22" opacity={0.6} />
+        <path d="M -8 12 C -18 90, -44 190, -56 256 M 4 14 C 2 100, 0 190, -2 266" fill="none" stroke="#B27A22" strokeWidth={9} strokeLinecap="round" opacity={0.7} />
+        <path d="M -2 14 C -8 96, -24 190, -32 258 M 12 14 C 18 100, 22 190, 22 262" fill="none" stroke="#F1C766" strokeWidth={6} strokeLinecap="round" opacity={0.75} />
+        {/* a woven band near the hem, following its waves */}
+        <path d="M -78 236 C -58 226, -46 248, -26 238 C -8 228, 6 254, 26 242 C 44 230, 60 252, 84 238" fill="none" stroke="#8E2F22" strokeWidth={6} strokeLinecap="round" opacity={0.75} />
       </g>}
-      {wreath && <g transform="translate(26 62)">
-        <ellipse rx={62} ry={66} fill="none" stroke={INK} strokeWidth={30} /><ellipse rx={62} ry={66} fill="none" stroke="#7A7448" strokeWidth={19} />
-        {Array.from({length: 14}, (_, i) => { const a = (i / 14) * Math.PI * 2, cx = Math.cos(a) * 62, cy = Math.sin(a) * 66; return <ellipse key={i} cx={cx} cy={cy} rx={17} ry={8} transform={`rotate(${(a * 180 / Math.PI + 70).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})`} fill={i % 3 ? '#9A9258' : '#B4A45E'} />; })}
+      {/* the wooden peg it hangs on, over the gathered cloth */}
+      <path d="M -8 2 L 30 -6" stroke={INK} strokeWidth={20} strokeLinecap="round" /><path d="M -8 2 L 30 -6" stroke="#6A4A2A" strokeWidth={11} strokeLinecap="round" />
+      {wreath && <g transform="translate(6 74)">
+        <ellipse rx={44} ry={48} fill="none" stroke={INK} strokeWidth={26} /><ellipse rx={44} ry={48} fill="none" stroke="#6E6C3E" strokeWidth={16} />
+        {Array.from({length: 14}, (_, i) => { const a = (i / 14) * Math.PI * 2, cx = Math.cos(a) * 44, cy = Math.sin(a) * 48; return <ellipse key={i} cx={cx} cy={cy} rx={14} ry={6.5} transform={`rotate(${(a * 180 / Math.PI + 70).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})`} fill={i % 3 ? '#93905A' : '#B0A662'} />; })}
+        {[0.6, 2.4, 4.3].map((a, i) => <circle key={i} cx={Math.cos(a) * 44} cy={Math.sin(a) * 48} r={5.5} fill="#E8DCC0" />)}
       </g>}
     </g>
   );

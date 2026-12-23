@@ -48,7 +48,7 @@ beard. No halo on anyone, ever.
 | Who | Age at the scene | Look | Behaviour | Confidence |
 |---|---|---|---|---|
 | Nicholas | about 20 to 25 | short dark hair, a short dark beard, a good cream tunic with two dark-red stripes; at night a dark-brown hooded wool cloak drawn over the head | `holy`. Calm, grave, kind. Lips closed (he never speaks on screen). Never runs, never startled, never grins. From behind in the lane until the hood falls back | age likely ("the boy", "before his episcopal profession"); the look is our choice |
-| the father | about 50 | grey hair and beard, a once-good tunic now faded and frayed, bare feet in the chase | ashamed, then stunned, then searching, then thankful to the ground. NOT holy: he may weep and run | "well-off to indigence" certain; the look our choice |
+| the father | about 50 | grey hair and beard, a once-good tunic now faded and frayed, soft low leather shoes in EVERY shot (owner 2026-12-22: shoes if the context gives him shoes, and the right ones for the time. He stays up dressed to catch the giver and the lane is stone, so he has them on; closed one-piece leather shoes are found in the Roman East of the 200s, e.g. at Dura-Europos: B. The same plain rounded shoe as every figure on the channel, in a worn pale leather) | ashamed, then stunned, then searching, then thankful to the ground. NOT holy: he may weep and run | "well-off to indigence" certain; the look our choice |
 | eldest daughter | about 18 | sage-green tunic, cream mantle; as a bride a saffron veil and a wreath of leaves | asleep; then a small true smile looking back | veil and wreath likely (Roman and Greek brides were veiled and crowned); colours our choice |
 | second daughter | about 16 | plum tunic, sand mantle; the same veil and wreath on her morning | asleep; then walking out | as above |
 | youngest daughter | about 13 | slate-blue tunic, pale mantle, the smallest | asleep holding her sister's sleeve; later awake, watching her father | ages are our choice; the Life gives none |
@@ -70,6 +70,11 @@ beard. No halo on anyone, ever.
   and the wreath sits round her head, on the veil.
 - **The clay lamp.** A small mould-made lamp that fits in a palm; the flame is at the nozzle. In the poor room it is
   nearly out.
+- **The father's house, the same in every shot.** The door opens INWARD (the open leaf lies back inside, out of sight).
+  On the third night he watches in the dark by the window and his one lamp burns low on the table deep in the room, so
+  from the lane the open doorway is a DIM amber room with a faint light on the stones, from the moment the door flies
+  open to "tell no one" (one setting, `N3` in NicholasShotsB.tsx). The window has a plank shutter folded back, a
+  timber lintel, sill and two side jambs. Our staging; the Life names only the window.
 - **Santa's gift.** A box about 25 cm, wrapped in deep green paper with a gold ribbon; it hangs from the ribbon held in
   his fist, turns a little, and never floats.
 - **The verse card.** Matthew 6:4 in the World English Bible, from the words kit (one design in every video).

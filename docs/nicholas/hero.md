@@ -5,22 +5,27 @@ All times come from `src/nicholas/nicholasTimes.ts` (`T`, `CUT`); seconds below 
 ## The hero moment: the father falls at his feet, and is lifted up (shots S23 and S24, 34.80 to 40.75 s)
 Lines: "The father falls at his feet in thanks." ("falls" 35.46 · "feet" 36.12 · "thanks" 36.58) "But Nicholas lifts him
 up." ("lifts" 38.26 · "up" 38.70).
-- **Framing (S23):** from behind Nicholas's right shoulder and a little above (his cloaked shoulder in the top-left
-  corner, a back view), the father whole in frame in the lane. Nicholas is holy: the camera is on the FATHER, never
-  steeply down on Nicholas, no shake, no punch-in.
-- **Set-up (about 35 %), 34.80 to 35.4 s:** the father stands a step away, still breathing hard from the run, his hand
-  just off the cloak; his face goes from shock to recognition (S22 gave him the face). His knees start to give.
-- **Action, 35.4 to 36.2 s:** he drops to his knees on "falls" (shelf pose `fallToKnees`: a wind-up, then down, hands
-  catching the ground), and bows forward until his forehead is at Nicholas's feet on "feet" (`prostrate`).
-- **Settle and result, 36.2 to 37.4 s:** held about 1.1 s (33 frames; the check asks for 24): his shoulders shake once
-  on "thanks"; the camera only drifts. Eyes led the head on the way down; the tunic's hem and his hair arrive late.
-- **Second person:** Nicholas reacts 6 or more frames later and a different way: his hand comes down toward the man's
-  shoulder (36.9 s); he does not step back.
-- **The answer to it (S24), 37.40 to 40.75 s:** a level two-shot; Nicholas takes him by both upper arms and lifts him to
-  his feet, arriving on "up" (38.70 s) (touch `liftUp`: hands on the arms for the whole lift, the father's legs finish
-  it). On "promise" (39.88 s) the father's hand goes flat to his own chest and he nods once.
-- **The whole body, head to feet:** in both shots every part of the father is drawn and rests on something: head,
-  both arms, back, both lower legs, both bare feet behind him.
+- **Framing (S23), rebuilt 2026-12-22 (owner: the bow looked "boxed"; the background was weaker than in the run):**
+  TWO shots with a cut on the fall. **23a** (34.80 to 35.43 s): the father's own FACE, from the front, close, the lane
+  running away behind him as it did while he ran; his knees give and he goes down out of the bottom of his own close-up
+  (the camera goes down with him). **23b** (35.43 to 37.40 s, the cut is in the gap before "falls"): the two men from the
+  SIDE, a long lens square to the father's wall, both whole in frame, plain plaster behind both heads, his door behind
+  his feet. Nicholas is holy: the camera is level, never down on him, no shake, no punch-in.
+- **Action, 35.43 to 36.12 s:** the bow is its OWN side-view drawing (`src/nicholas/NicholasBow.tsx`), never the front
+  rig turned on its side: the hips go back and down onto the heels, the back ROUNDS, the hands reach the ground first
+  (an arm never stretches: the wrist stays inside its reach), the elbows bend back toward the knees, and the BROW comes
+  to rest on the ground ON "feet". The head never goes into the ground.
+- **Settle and result, 36.12 to 37.40 s:** held about 1.3 s (the check asks for 24 frames): his shoulders shake once on
+  "thanks", the beard swings and settles, the camera only drifts. He starts to lift from 37.08 s.
+- **Second person:** Nicholas reacts 6 or more frames later and a different way: his head turns and tips down to the
+  man, his hand comes toward him (36.9 s); he does not step back.
+- **The answer to it (S24), 37.40 to 40.75 s:** a NEW angle (the same side view twice would be a jump cut): over
+  Nicholas's shoulder (his back big on the left: the reverse of S22) onto the father's face. The father comes up onto
+  his knees, upright, and lifts his face; Nicholas bends, takes him by the upper arm (the hand is solved onto the arm
+  on every frame) and lifts; the father is on his feet on "up" (38.70 s) and the camera rises with him. On "promise"
+  (39.88 s) the father's free hand goes flat to his own chest and he nods once; Nicholas's hand goes to his shoulder.
+- **The whole body, head to feet:** in 23b every part of the father is drawn and rests on something: head, both arms,
+  the rounded back, the belt, both lower legs, both feet in their shoes behind him, a shadow under all of it.
 - **Faces:** the father: shock, then grief-with-thanks, then awe, lips closed; Nicholas: gentle, then solemn (holy).
 - **Sound:** knees on stone (soft, cloth first), cloth; nothing deep. The score turns tender at 34.8 s.
 

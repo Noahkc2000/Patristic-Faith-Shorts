@@ -59,15 +59,48 @@ const BedFoot: React.FC<{k?: number; t: number}> = ({k = 0, t}) => {
       <path d={`M -20 ${y + 40} C 200 ${y + 6}, 420 ${y + 22}, 600 ${y + 6} C 780 ${y - 12}, 940 ${y + 4}, 1100 ${y + 30} L 1100 1940 L -20 1940 Z`} fill="#6A3438" stroke={INK} strokeWidth={7} />
       {Array.from({length: 4}, (_, r) => Array.from({length: 7}, (_, c) => <rect key={`${r}-${c}`} x={-20 + c * 164 + (r % 2) * 60} y={y + 62 + r * 96} width={150} height={84} rx={8} fill={patch[(r * 2 + c) % 5]} opacity={0.9} />))}
       <path d={`M -20 ${y + 40} C 200 ${y + 6}, 420 ${y + 22}, 600 ${y + 6} C 780 ${y - 12}, 940 ${y + 4}, 1100 ${y + 30} L 1100 ${y + 70} C 900 ${y + 40}, 700 ${y + 34}, 540 ${y + 50} C 380 ${y + 62}, 180 ${y + 50}, -20 ${y + 80} Z`} fill="#F0EADC" stroke={INK} strokeWidth={6} />
-      {/* the bear, sitting on the quilt with his back to us */}
-      <g transform={`translate(246 ${y - 26})`}>
-        <circle cx={-66} cy={-150} r={34} fill="#B07A44" stroke={INK} strokeWidth={7} /><circle cx={66} cy={-150} r={34} fill="#B07A44" stroke={INK} strokeWidth={7} />
-        <circle cx={-66} cy={-150} r={15} fill="#8A5A2E" /><circle cx={66} cy={-150} r={15} fill="#8A5A2E" />
-        <ellipse cx={0} cy={0} rx={112} ry={96} fill="#A9723E" stroke={INK} strokeWidth={7} />
-        <circle cx={0} cy={-96} r={86} fill="#B07A44" stroke={INK} strokeWidth={7} />
-        <path d="M 30 -160 C 70 -140, 84 -100, 74 -60" fill="none" stroke="#8A5A2E" strokeWidth={12} strokeLinecap="round" opacity={0.6} />
-        <path d="M -60 20 C -30 44, 30 44, 60 20" fill="none" stroke="#8A5A2E" strokeWidth={9} strokeLinecap="round" opacity={0.6} />
-      </g>
+      <TeddyBear x={246} y={y - 40} />
+    </g>
+  );
+};
+/** THE TEDDY BEAR at the foot of the bed (owner 2026-12-22: "teddy bear arms and legs ... typical teddy bear eyes and face").
+    He sits on the quilt FACING the pillow (us): two stubby legs out in front with their paw pads toward us, two arms at his
+    sides, a round tummy, round ears, a pale muzzle with a dark nose and a stitched mouth, two bead eyes, a red bow.
+    Origin: the middle of his seat. About 300 px tall. Nothing in him moves (a toy). */
+const TeddyBear: React.FC<{x: number; y: number; s?: number}> = ({x, y, s = 1}) => {
+  const FUR = '#B07A44', FUR_D = '#8A5A2E', FUR_L = '#C8935A', PAD = '#E2C08C', DARK = '#2A1A12';
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {/* ears (behind the head) */}
+      {[-1, 1].map((k) => <g key={k}><circle cx={k * 64} cy={-166} r={33} fill={FUR} stroke={INK} strokeWidth={7} /><circle cx={k * 64} cy={-164} r={16} fill={PAD} /></g>)}
+      {/* arms (behind the body's edge): short, rounded, hanging a little forward, a pad on each paw */}
+      {[-1, 1].map((k) => <g key={k} transform={`translate(${k * 96} -22) rotate(${k * -20})`}>
+        <ellipse cx={0} cy={22} rx={31} ry={56} fill={FUR} stroke={INK} strokeWidth={7} />
+        <ellipse cx={0} cy={58} rx={15} ry={12} fill={PAD} opacity={0.9} />
+      </g>)}
+      {/* the body and its pale tummy */}
+      <ellipse cx={0} cy={0} rx={98} ry={90} fill={FUR} stroke={INK} strokeWidth={7} />
+      <ellipse cx={0} cy={8} rx={58} ry={56} fill={FUR_L} />
+      <path d="M 0 -30 C 2 -6, -2 22, 0 48" fill="none" stroke={FUR_D} strokeWidth={4} strokeLinecap="round" strokeDasharray="7 9" opacity={0.7} />
+      <path d="M 52 -62 C 84 -40, 96 0, 84 44" fill="none" stroke={FUR_D} strokeWidth={12} strokeLinecap="round" opacity={0.5} />
+      {/* legs: out in front of him, the round soles toward us */}
+      {[-1, 1].map((k) => <g key={k} transform={`translate(${k * 62} 66) rotate(${k * -10})`}>
+        <ellipse cx={0} cy={0} rx={44} ry={38} fill={FUR} stroke={INK} strokeWidth={7} />
+        <ellipse cx={0} cy={4} rx={24} ry={20} fill={PAD} />
+        {[-1, 0, 1].map((j) => <circle key={j} cx={j * 17} cy={-20 + Math.abs(j) * 4} r={6.5} fill={PAD} />)}
+      </g>)}
+      {/* the head */}
+      <circle cx={0} cy={-104} r={84} fill={FUR} stroke={INK} strokeWidth={7} />
+      <path d="M 34 -172 C 70 -150, 82 -112, 72 -72" fill="none" stroke={FUR_D} strokeWidth={12} strokeLinecap="round" opacity={0.5} />
+      {/* the muzzle, the nose, the stitched mouth */}
+      <ellipse cx={0} cy={-80} rx={41} ry={32} fill={PAD} stroke={INK} strokeWidth={4} />
+      <path d="M -14 -98 Q 0 -104 14 -98 Q 12 -84 0 -80 Q -12 -84 -14 -98 Z" fill={DARK} />
+      <path d="M 0 -80 V -70 M -17 -64 Q -8 -56 0 -70 Q 8 -56 17 -64" fill="none" stroke={DARK} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
+      {/* two bead eyes with a small light in each, and soft brows of darker fur */}
+      {[-1, 1].map((k) => <g key={k}><circle cx={k * 31} cy={-122} r={10.5} fill={DARK} /><circle cx={k * 31 - 3.5} cy={-125.5} r={3.4} fill="#FFFFFF" /></g>)}
+      {/* a red bow under his chin */}
+      <path d="M 0 -36 L -40 -54 C -48 -42, -48 -26, -40 -14 Z M 0 -36 L 40 -54 C 48 -42, 48 -26, 40 -14 Z" fill="#B8342E" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <circle cx={0} cy={-36} r={10} fill="#9A2620" stroke={INK} strokeWidth={5} />
     </g>
   );
 };
@@ -86,6 +119,9 @@ const Sack: React.FC<{x: number; y: number; s: number}> = ({x, y, s}) => (
 
 /** the cap's bobble: it swings when the head jolts or nods (each [time, degrees]) and rings down */
 export const capSwing = (t: number, kicks: [number, number][]) => kicks.reduce((s, [t0, a]) => s + a * ring(t, t0, 1.7, 2.3) * (t >= t0 ? 1 : 0), 0);
+/** the same for a NOD: each swing starts from rest and grows (the first form puts the bobble at its full swing on the kick's own frame,
+    which is right for a body that stops dead and wrong for a nod: the bobble jumped 8 to 12 degrees in one frame) */
+export const capSwingSoft = (t: number, kicks: [number, number][]) => kicks.reduce((s, [t0, a]) => s + (t < t0 ? 0 : 1.25 * a * Math.exp(-(t - t0) * 2.3) * Math.sin((t - t0) * 1.7 * Math.PI * 2)), 0);
 /** Santa with his cap's bobble swung by `deg` degrees */
 export const santaLook = (deg: number) => ({...SANTA, headSwing: deg}) as typeof SANTA;
 
@@ -206,7 +242,7 @@ export const SantaShh: React.FC<{t: number}> = ({t}) => {
   const nod = 0.1 * Math.sin(Math.PI * c01((t - T.nicholas1) / 0.5));
   const people: P3[] = [
     {id: 'santa', pos: S_AT, height: 1.78, draw: (p: PP) => (
-      <LampRig {...p} y={p.y - 9 * p.scale} look={santaLook(capSwing(t, [[CREAK, 30], [T.nicholas1, 10]]) + 3 * Math.sin(t * 2.1))} t={t} seed={11} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
+      <LampRig {...p} y={p.y - 9 * p.scale} look={santaLook(capSwing(t, [[CREAK, 30]]) + capSwingSoft(t, [[T.nicholas1, 10]]) + 3 * Math.sin(t * 2.1))} t={t} seed={11} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
         acting={never([[-1, 'wonder'], [T.why + 0.25, 'gentle']])} aim={[0, -0.02]} pitch={nod} turn={0.03}
         hands={{l: [mix(HALF_UP[0], SHH_HAND[0], k), mix(HALF_UP[1], SHH_HAND[1], k)], r: GIFT_HAND}} elbows={never({l: SHH_ELBOW})} handShape={never({l: 'point', r: 'fist'})}
         trueHand={never({l: SHH_TRUE})} hold={{r: <GiftHeld rot={24 * ring(t, CREAK, 1.45, 1.7) + 2.5 * Math.sin(t * 1.3)} />}} />
@@ -262,7 +298,7 @@ export const TellNoOne: React.FC<{t: number}> = ({t}) => {
     )},
   ];
   return (
-    <NStage t={t} cam={cam} seed="n25" preset={LYCIA_NIGHT} light="moon" people={people} set={<Lane t={t} hour="night" trees={false} lowLamp={0} />} />
+    <NStage t={t} cam={cam} seed="n25" preset={LYCIA_NIGHT} light="moon" people={people} set={<Lane t={t} hour="night" trees={false} lowLamp={0.15} lowDoor={1} lowSpill={0.45} />} />
   );
 };
 
@@ -284,7 +320,7 @@ export const SantaAgain: React.FC<{t: number}> = ({t}) => {
   const dy = -9 * (1 - back) - 15 * Math.abs(sway) * (bu < 1 ? 1 : 0);
   const people: P3[] = [
     {id: 'santa', pos: at(1 - back), height: 1.78, draw: (p: PP) => (
-      <LampRig {...p} y={p.y + dy * p.scale} look={santaLook(capSwing(t, [[T.night5 - 0.3, 8], [T.so2 - 0.2, 12], [B_T0, 9], [B_T0 + B_D / 2, 9]]) + 3 * Math.sin(t * 2.1))} t={t} seed={11} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
+      <LampRig {...p} y={p.y + dy * p.scale} look={santaLook(capSwingSoft(t, [[T.night5 - 0.3, 8], [T.so2 - 0.2, 12], [B_T0, 9], [B_T0 + B_D / 2, 9]]) + 3 * Math.sin(t * 2.1))} t={t} seed={11} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
         acting={never([[-1, 'gentle'], [T.so2 - 0.2, 'warm'], [CUT.end - 0.3, 'concern']])} aim={[0.16 * gone, mix(-0.02, 0.8, gone)]} pitch={nod + 0.34 * gone} turn={0.03 + 0.13 * gone} tilt={2.2 * sway}
         hands={{l: [mix(SHH_HAND[0], BALANCE[0], down), mix(SHH_HAND[1], BALANCE[1], down) - 5 * sway], r: [GIFT_HAND[0], GIFT_HAND[1] + 5 * sway]}}
         elbows={never(down < 0.55 ? {l: SHH_ELBOW} : {})} handShape={never({l: down < 0.45 ? 'point' : 'open', r: 'fist'})} trueHand={never(down < 0.45 ? {l: SHH_TRUE} : {})}

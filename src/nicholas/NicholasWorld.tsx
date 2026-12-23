@@ -11,7 +11,7 @@
    separately for the stage's `front` layer: PoorTable, NickChest). */
 import React from 'react';
 import {InkBox, InkCylinder, V3} from '../engine/Stylized3DEnvironment';
-import {Beams, BoxHouse, Card, DoorLeaf, FieldWall, FlatBox, FlatRoof, Ground, LampNiche, LightPool, OilLamp, Paving, ReedMat, Scatter, Wall} from '../engine/sets/Kit';
+import {Beams, Bench, BoxHouse, Card, DoorLeaf, FieldWall, FlatBox, FlatRoof, Ground, Heap, LampNiche, LightPool, OilLamp, Paving, ReedMat, Scatter, Stool, Vessel, Wall} from '../engine/sets/Kit';
 import {CanopyTree, MountainRange} from '../engine/NatureKit';
 
 export type Hour = 'night' | 'morning' | 'dawn';
@@ -68,7 +68,11 @@ export const NickHouse: React.FC<{t: number; lit?: number; door?: number}> = ({t
 };
 
 /** THE LOW HOUSE of the neighbour. `lamp` 0..1: the weak lamp seen in its window; `door` 0..1: the door stands open. */
-export const LowHouse: React.FC<{t: number; lamp?: number; door?: number}> = ({t, lamp = 0.4, door = 0}) => {
+/** how far the low house's door swings when it is fully open (radians; the sign that carries the leaf INTO the house) */
+const DOOR_IN = 1.9;
+export const LowHouse: React.FC<{t: number; lamp?: number; door?: number; /** 0..1: the lamp's light falls out of the open door onto the lane */ spill?: number;
+  /** false = no roof-beam ends (a camera close under the eave sees one as a dark lump at the top of the frame) */ beams?: boolean}> =
+({t, lamp = 0.4, door = 0, spill = 0, beams = true}) => {
   const H = LOW_H, L = H.x1 - H.x0;
   return (
     <group>
@@ -79,28 +83,54 @@ export const LowHouse: React.FC<{t: number; lamp?: number; door?: number}> = ({t
       <FlatBox pos={[H.win.x, 1.8, -1.5]} size={[2.6, 2.2, 0.04]} color="#1F1812" />
       {lamp > 0.02 && <LightPool pos={[H.win.x + 0.12, 1.66, -1.45]} rot={[0, 0, 0]} r={0.6} color="#FFA850" amt={0.55 * lamp * (0.86 + 0.14 * Math.sin(t * 9) * Math.sin(t * 3.7))} />}
       <FlatRoof x0={H.x0} x1={H.x1} z0={-4.8} z1={0} y={H.h} beams={8} parapet={0.4} color="#8E7E64" wall={PLASTER} />
-      {/* where the plaster has fallen: patches of the rubble wall under it */}
-      {[[-2.6, 0.5, 0.9, 0.7], [2.9, 0.9, 0.7, 1.0], [-0.2, 0.3, 0.8, 0.4]].map(([x, y, w, h], i) => <InkBox key={i} pos={[x, y, 0.012]} size={[w, h, 0.02]} color={i % 2 ? '#A09482' : '#A89C88'} kind="painted" tex="mud" edge={0} shadow={false} />)}
       {/* the window's plank shutter folded back, a rough timber lintel */}
       <Shutter x={H.win.x - H.win.w / 2 - 0.3} y={H.win.y - 0.02} w={0.5} h={H.win.h + 0.04} />
-      <InkBox pos={[H.win.x, H.win.y + H.win.h + 0.07, 0.03]} size={[H.win.w + 0.34, 0.14, 0.14]} color={WOOD} kind="painted" tex="wood" edge={3} />
-      <InkBox pos={[H.door.x, H.door.h + 0.08, 0.03]} size={[H.door.w + 0.4, 0.16, 0.14]} color={WOOD} kind="painted" tex="wood" edge={3} />
+      <InkBox pos={[H.win.x, H.win.y + H.win.h + 0.07, 0.03]} size={[H.win.w + 0.12, 0.14, 0.14]} color={WOOD} kind="painted" tex="wood" edge={3} shadow={false} />
+      {/* the window's two timber jambs: a window frame has sides (and the 5 cm of wall between the folded shutter and the opening showed the
+          plaster's worn edge as a jagged band in the close shot of the window) */}
+      {[-1, 1].map((k) => <InkBox key={`wj${k}`} pos={[H.win.x + k * (H.win.w / 2 + 0.035), H.win.y + H.win.h / 2, 0.055]} size={[0.07, H.win.h, 0.13]} color={WOOD} kind="painted" tex="wood" edge={3} shadow={false} />)}
+      {/* the window's sill: a rough board that stands out from the wall (what an arm leans on) */}
+      <InkBox pos={[H.win.x, H.win.y - 0.045, 0.05]} size={[H.win.w + 0.12, 0.09, 0.18]} color={WOOD} kind="painted" tex="wood" edge={3} shadow={false} />
+      {/* the wall stands on a footing of field stones (two lengths: the doorway is open between them) */}
+      {([[H.x0, H.door.x - H.door.w / 2 - 0.12], [H.door.x + H.door.w / 2 + 0.12, H.x1]] as [number, number][]).map(([a, b], i) => (
+        <Wall key={i} a={[a, 0.035]} b={[b, 0.035]} h={0.46} t={0.07} color="#A79C86" tex="stone" seed={41 + i} noClouds shadow={false} joints={{course: 0.23, block: 0.52, color: '#6E6654', opacity: 0.6, w: 0.018}} />
+      ))}
+      {/* the ends of the roof beams stand out under the parapet */}
+      {beams && Array.from({length: 9}, (_, i) => <InkCylinder key={i} pos={[H.x0 + 0.45 + i * ((L - 0.9) / 8), H.h - 0.1, 0.07]} rot={[Math.PI / 2, 0, 0]} r={0.055} h={0.12} seg={10} color="#7A5A3A" kind="painted" tex="wood" edge={2} shadow={false} />)}
+      {/* a stone bench against the wall, a storage jar by the door, a worn mat on the step */}
+      <Bench pos={[-2.52, 0, 0.24]} size={[1.35, 0.38, 0.4]} color="#A39882" />
+      <Vessel kind="juglet" pos={[-2.95, 0.42, 0.22]} s={1.5} rotY={1.2} />
+      <InkBox pos={[H.door.x, H.door.h + 0.08, 0.03]} size={[H.door.w + 0.4, 0.16, 0.14]} color={WOOD} kind="painted" tex="wood" edge={3} shadow={false} />
+      {/* the door's two timber posts */}
+      {[-1, 1].map((k) => <InkBox key={k} pos={[H.door.x + k * (H.door.w / 2 + 0.06), H.door.h / 2, 0.03]} size={[0.12, H.door.h, 0.14]} color={WOOD} kind="painted" tex="wood" edge={3} shadow={false} />)}
       <InkBox pos={[H.door.x, 0.05, 0.22]} size={[1.3, 0.1, 0.44]} color="#9A8E78" kind="painted" tex="stone" edge={3} />
-      <DoorLeaf pos={[H.door.x - H.door.w / 2, 0.1, -0.02]} w={H.door.w} h={H.door.h - 0.1} open={-1.9 * door} color="#6A4C2C" />
+      {/* THE DOOR OPENS INWARD, in every shot (a house door does; swung out into the lane its leaf was a black slab beside whoever stood near it,
+          and it stood open one way in one shot and another way in the next). Open, the leaf lies back along the inside of the wall, out of sight. */}
+      <DoorLeaf pos={[H.door.x - H.door.w / 2, 0.1, -0.02]} w={H.door.w} h={H.door.h - 0.1} open={DOOR_IN * door} color="#6A4C2C" />
+      {/* the lamp inside: its light shows in the open doorway and lies on the step and the stones of the lane */}
+      {spill > 0.02 && <group>
+        {/* a low lamp (spill under 0.75) shows a dim room, a bright one a lit room: the doorway never glows more than the room does */}
+        <FlatBox pos={[H.door.x, H.door.h * 0.45, -0.17]} size={[H.door.w, H.door.h * 0.9, 0.02]} color={spill > 0.75 ? '#5A3C22' : '#34261A'} />
+        <LightPool pos={[H.door.x - 0.25, H.door.h * 0.4, -0.15]} rot={[0, 0, 0]} r={0.75} color="#FFB060" amt={0.5 * spill} />
+        <LightPool pos={[H.door.x + 0.05, 0.03, 0.8]} r={1.55} color="#FFB45E" amt={0.42 * spill} />
+      </group>}
     </group>
   );
 };
 
 /** THE LANE with both houses, the neighbours along it, the field wall and trees across it, and the hills of Lycia. */
-export const Lane: React.FC<{t: number; hour?: Hour; nickLit?: number; nickDoor?: number; lowLamp?: number; lowDoor?: number; /** false = no trees across the lane (a shot where one would stand behind a head) */ trees?: boolean; children?: React.ReactNode}> =
-({t, hour = 'night', nickLit = 1, nickDoor = 0, lowLamp = 0.4, lowDoor = 0, trees = true, children}) => {
+export const Lane: React.FC<{t: number; hour?: Hour; nickLit?: number; nickDoor?: number; lowLamp?: number; lowDoor?: number; lowSpill?: number; lowBeams?: boolean; /** false = no trees across the lane (a shot where one would stand behind a head) */ trees?: boolean;
+  /** false = the field wall across the lane is left out (a camera that stands back where it runs would look through it) */ fieldWall?: boolean; /** how far the lane's paving runs toward the camera (m) */ paveTo?: number; children?: React.ReactNode}> =
+({t, hour = 'night', nickLit = 1, nickDoor = 0, lowLamp = 0.4, lowDoor = 0, lowSpill = 0, lowBeams = true, trees = true, fieldWall = true, paveTo = LANE.z1, children}) => {
   const night = hour === 'night', far = night ? '#2A3460' : hour === 'dawn' ? '#9AA0B0' : '#A8B8C8', haze = night ? '#26305A' : hour === 'dawn' ? '#B4B8C4' : '#D8E2EA';
   return (
     <group>
       <Ground x0={-70} x1={70} z0={-90} z1={60} color={night ? '#8C8672' : '#B8A888'} tex="sand" noClouds />
-      <Paving x0={-40} x1={40} z0={LANE.z0} z1={LANE.z1} size={[0.95, 0.7]} color="#B4AA94" tex="stone" seed={5} noClouds />
+      <Paving x0={-40} x1={40} z0={LANE.z0} z1={paveTo} size={[0.95, 0.7]} color="#B4AA94" tex="stone" seed={5} noClouds />
+      {/* the moon lies on the stones of the lane (night): the ground has a light side and is never one flat tone */}
+      {night && <LightPool pos={[-0.4, 0.028, 2.3]} r={4.2} color="#AFC0FF" amt={0.22} />}
       <NickHouse t={t} lit={night ? nickLit : 0} door={nickDoor} />
-      <LowHouse t={t} lamp={night ? lowLamp : 0} door={lowDoor} />
+      <LowHouse t={t} lamp={night ? lowLamp : 0} door={lowDoor} spill={night ? lowSpill : 0} beams={lowBeams} />
       {/* the neighbours along the same side of the lane, and one across it far down */}
       <BoxHouse pos={[6.4, 0, -2.4]} w={5.6} d={4.6} h={3.5} color="#C2B498" seed={3} door={-1.2} windows={2} />
       <BoxHouse pos={[13.2, 0, -2.6]} w={6.6} d={5} h={4.6} color="#B8AC94" tex="stone" course={0.45} seed={4} door={1.0} windows={2} stair={1} />
@@ -108,7 +138,7 @@ export const Lane: React.FC<{t: number; hour?: Hour; nickLit?: number; nickDoor?
       <BoxHouse pos={[-25, 0, -2.4]} w={7} d={4.6} h={3.3} color="#B4A88E" seed={6} door={0} windows={1} />
       <BoxHouse pos={[21, 0, -2.2]} w={6} d={4.4} h={3.2} color="#BCAE94" seed={7} door={-1} windows={1} />
       {/* across the lane: a dry-stone field wall, olives and cypresses behind it */}
-      <FieldWall a={[-40, 5.0]} b={[40, 5.0]} h={1.05} t={0.5} seed={8} />
+      {fieldWall && <FieldWall a={[-40, 5.0]} b={[40, 5.0]} h={1.05} t={0.5} seed={8} />}
       {trees && [[-9, 8.5, 'olive', 1.0], [-2.5, 9.5, 'cypress', 1.25], [4.5, 8.2, 'olive', 1.1], [11, 10, 'cypress', 1.3], [-16, 9, 'cypress', 1.2], [17, 8.6, 'olive', 0.95], [-23, 10, 'olive', 1.1]]
         .map(([x, z, k, s], i) => <CanopyTree key={i} pos={[x as number, 0, z as number]} s={s as number} seed={i + 31} kind={k as 'olive'} t={t} />)}
       {/* the hills of Lycia behind the houses and beyond the fields */}
@@ -131,7 +161,7 @@ export const ROOM = {x0: -3.1, x1: 3.1, z0: -4.3, z1: -0.4, h: 2.5,
   land: [-0.75, 0, -1.55] as V3, watch: [-2.2, 0, -0.95] as V3};
 
 /** `lamp` 0..1: the lamp niche on the back wall burns; `moon`: a square of moonlight on the floor (its centre x, z), or none */
-export const PoorRoom: React.FC<{t: number; lamp?: number; moon?: [number, number] | null; door?: number; east?: boolean; children?: React.ReactNode}> = ({t, lamp = 0.5, moon = null, door = 0, east = false, children}) => {
+export const PoorRoom: React.FC<{t: number; lamp?: number; moon?: [number, number] | null; door?: number; east?: boolean; /** the window's timber and the fallen plaster by the front wall (the watch shots) */ dress?: boolean; /** the water jar by the front wall (only in a framing that holds it whole) */ dressJar?: boolean; children?: React.ReactNode}> = ({t, lamp = 0.5, moon = null, door = 0, east = false, dress = false, dressJar = false, children}) => {
   // with the lamp out the plaster is read by moonlight: blue-grey (warm plaster under a blue light went grey-brown)
   const R = ROOM, cool = !!moon && lamp < 0.05, wall = cool ? '#8E96B8' : '#A89878', wallD = cool ? '#747CA0' : '#8C7E62';
   return (
@@ -145,10 +175,8 @@ export const PoorRoom: React.FC<{t: number; lamp?: number; moon?: [number, numbe
       {/* the ceiling: dark boards on round beams (no shadows from them) */}
       <FlatBox pos={[0, R.h + 0.14, (R.z0 + R.z1) / 2]} size={[R.x1 - R.x0 + 0.8, 0.08, R.z1 - R.z0 + 0.8]} color="#3A2C1E" />
       <Beams x0={R.x0} x1={R.x1} z0={R.z0} z1={R.z1} y={R.h} n={6} along="z" r={0.07} shadow={false} />
-      {/* an empty shelf, an empty jar lying on its side, a cracked patch: everything has been sold */}
+      {/* an empty shelf, an empty jar lying on its side: everything has been sold (no plaster patches: a pale rectangle on a wall reads as a box behind a head) */}
       <InkBox pos={[1.4, 1.5, R.z0 + 0.14]} size={[1.5, 0.06, 0.26]} color="#5E4226" kind="painted" tex="wood" edge={3} shadow={false} />
-      <FlatBox pos={[-0.4, 1.1, R.z0 + 0.012]} size={[0.9, 0.6, 0.02]} color="#96876A" />
-      <FlatBox pos={[2.2, 0.5, R.z0 + 0.012]} size={[0.7, 0.8, 0.02]} color="#9A8B6E" />
       <InkCylinder pos={[2.45, 0.16, R.z0 + 0.5]} rot={[0, 0.5, Math.PI / 2]} r={0.16} rTop={0.1} h={0.42} seg={12} color="#B07A4E" kind="toon" />
       <LampNiche pos={[R.lamp[0], 1.3, R.z0 + 0.02]} t={t} lit={lamp > 0.05} seed={2} wall={wall} pool={lamp > 0.05 ? 0.9 * lamp : 0} />
       {/* the sleeping mat in the back corner; straw on the floor */}
@@ -157,7 +185,49 @@ export const PoorRoom: React.FC<{t: number; lamp?: number; moon?: [number, numbe
       {/* the moonlight that comes through the small window */}
       {moon && <LightPool pos={[moon[0], 0.03, moon[1]]} r={0.62} color="#A9BEFF" amt={0.62} />}
       {moon && <LightPool pos={[R.win.x, R.win.y + R.win.h / 2, R.z1 + 0.02]} rot={[0, Math.PI, 0]} r={0.75} color="#93A8F0" amt={0.4} />}
+      {dress && <group>
+        {/* the window from inside: a timber lintel and a sill board */}
+        <InkBox pos={[R.win.x, R.win.y + R.win.h + 0.07, R.z1 - 0.03]} size={[R.win.w + 0.34, 0.14, 0.1]} color={cool ? '#4A4660' : '#5E4226'} kind="painted" tex="wood" edge={3} shadow={false} />
+        <InkBox pos={[R.win.x, R.win.y - 0.04, R.z1 - 0.05]} size={[R.win.w + 0.22, 0.08, 0.14]} color={cool ? '#4A4660' : '#5E4226'} kind="painted" tex="wood" edge={3} shadow={false} />
+        {/* a water jar in the corner, a three-legged stool, a basket: what a poor house still has */}
+        {dressJar && <Vessel kind="water" pos={[-0.55, 0, R.z1 - 0.34]} s={1.2} rotY={0.4} color={cool ? '#A89C94' : undefined} />}
+      </group>}
       {children}
+    </group>
+  );
+};
+/** A pair of worn leather sandals lying on the floor (soles 0.2 m long). */
+export const Sandals: React.FC<{pos: V3; rotY?: number; s?: number}> = ({pos, rotY = 0, s = 1}) => (
+  <group position={pos} rotation={[0, rotY, 0]} scale={s}>
+    {[-1, 1].map((k) => <group key={k} position={[k * 0.065, 0, k * 0.012]} rotation={[0, k * 0.12, 0]}>
+      <InkBox pos={[0, 0.012, 0]} size={[0.085, 0.022, 0.21]} color="#7A5A3A" kind="painted" tex="wood" edge={2} shadow={false} />
+      <InkBox pos={[0, 0.04, -0.04]} size={[0.09, 0.035, 0.018]} color="#4E3622" kind="painted" tex="wood" edge={2} shadow={false} />
+    </group>)}
+  </group>
+);
+/** THE DOWRY CHEST, open and EMPTY (0.74 m wide): four boards and a floor you can see, the lid thrown back. */
+export const EmptyChest: React.FC<{pos: V3; rotY?: number; /** false = the lid is off (a lid thrown back stands up behind the chest: from a high camera it would rise in front of whoever lies beyond it) */ lid?: boolean}> = ({pos, rotY = 0, lid = true}) => (
+  <group position={pos} rotation={[0, rotY, 0]}>
+    <InkBox pos={[0, 0.03, 0]} size={[0.74, 0.06, 0.44]} color="#5A4026" kind="painted" tex="wood" edge={3} shadow={false} />
+    <InkBox pos={[0, 0.2, -0.2]} size={[0.74, 0.4, 0.04]} color="#6E4E2C" kind="painted" tex="wood" edge={3} shadow={false} />
+    <InkBox pos={[-0.35, 0.2, 0]} size={[0.04, 0.4, 0.44]} color="#644628" kind="painted" tex="wood" edge={3} shadow={false} />
+    <InkBox pos={[0.35, 0.2, 0]} size={[0.04, 0.4, 0.44]} color="#644628" kind="painted" tex="wood" edge={3} shadow={false} />
+    <FlatBox pos={[0, 0.066, 0]} size={[0.66, 0.012, 0.36]} color="#241A12" />
+    <InkBox pos={[0, 0.2, 0.2]} size={[0.74, 0.4, 0.04]} color="#7A5632" kind="painted" tex="wood" edge={3} shadow={false} />
+    {[-0.24, 0.24].map((x) => <InkBox key={x} pos={[x, 0.2, 0.224]} size={[0.06, 0.41, 0.012]} color="#3A3A40" kind="toon" edge={2} shadow={false} />)}
+    {/* the lid, thrown back on its hinges */}
+    {lid && <group position={[0, 0.4, -0.22]} rotation={[-1.95, 0, 0]}>
+      <InkBox pos={[0, 0, 0.22]} size={[0.78, 0.045, 0.46]} color="#7A5632" kind="painted" tex="wood" edge={3} shadow={false} />
+    </group>}
+  </group>
+);
+/** the daughters' corner of the room, kept SMALL (owner 2026-12-22: "it can stay simple", "minimal enhancements"): the lamp's light lying on the
+    mat, and three pairs of sandals in a row at its foot (theirs: they are asleep). Placed for the shot's own camera: all three pairs clear of the captions. */
+export const DaughtersCorner: React.FC = () => {
+  const R = ROOM;
+  return (
+    <group>
+      <LightPool pos={[R.mat[0] + 0.3, 0.035, R.mat[2] - 0.1]} r={1.9} color="#FFC078" amt={0.34} />
     </group>
   );
 };

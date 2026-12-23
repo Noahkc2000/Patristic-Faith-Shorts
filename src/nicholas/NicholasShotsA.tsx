@@ -28,8 +28,8 @@ import {Label} from '../engine/words/WordsKit';
 import {planRoute, routeAt, locoRig, type Route} from '../engine/motion/Locomotion';
 import {CUT, T} from './nicholasTimes';
 import {ELDEST, FATHER, NICHOLAS, NICHOLAS_HOODED, SECOND, YOUNGEST, bride} from './NicholasCast';
-import {LOW_H, Lane, NICK_H, NickChest, NickRoom, PoorRoom, PoorTable, ROOM} from './NicholasWorld';
-import {ClipQuad, Coin, INK, LYCIA_MORNING, LYCIA_NIGHT, NICK_ROOM, NStage, P3, Purse, ROOM_LAMP, ROOM_MOON, VeilOnPeg, WaxTablet, c01, drift, ease, mix, mixCam, openingQuad, ring, scr} from './NicholasArt';
+import {DaughtersCorner, LOW_H, Lane, NICK_H, NickChest, NickRoom, PoorRoom, PoorTable, ROOM} from './NicholasWorld';
+import {ClipQuad, Coin, INK, LYCIA_MORNING, LYCIA_NIGHT, NICK_ROOM, FloorSandals, HandDetail, NStage, P3, Purse, ROOM_LAMP, ROOM_MOON, VeilOnPeg, WaxTablet, c01, drift, ease, mix, mixCam, openingQuad, ring, scr} from './NicholasArt';
 
 type PP = {x: number; y: number; scale: number};
 type Pt = [number, number];
@@ -85,7 +85,7 @@ const seatedFather = (cam: Cam3, id: string, rig: (layer: 'body' | 'arms', p: PP
     const hem = (
       <g transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.scale.toFixed(4)})`}>
         <ellipse cx={0} cy={F + 6} rx={190} ry={26} fill="#000" opacity={0.28} />
-        {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 30} ${F + 2} C ${sd * 30} ${F - 22}, ${sd * 78} ${F - 26}, ${sd * 92} ${F - 8} C ${sd * 98} ${F + 4}, ${sd * 80} ${F + 14}, ${sd * 58} ${F + 14} C ${sd * 40} ${F + 14}, ${sd * 30} ${F + 10}, ${sd * 30} ${F + 2} Z`} fill="#5A3E28" stroke={INK} strokeWidth={6} strokeLinejoin="round" />)}
+        {[-1, 1].map((sd) => <path key={sd} d={`M ${sd * 30} ${F + 2} C ${sd * 30} ${F - 22}, ${sd * 78} ${F - 26}, ${sd * 92} ${F - 8} C ${sd * 98} ${F + 4}, ${sd * 80} ${F + 14}, ${sd * 58} ${F + 14} C ${sd * 40} ${F + 14}, ${sd * 30} ${F + 10}, ${sd * 30} ${F + 2} Z`} fill={FATHER.feet ?? '#6A4A2E'} stroke={INK} strokeWidth={6} strokeLinejoin="round" />)}
         <path d={`M -122 ${F - 70} C -128 ${F - 36}, -140 ${F - 18}, -156 ${F - 4} C -120 ${F + 6}, -64 ${F - 2}, -40 ${F - 8} C -14 ${F - 14}, 14 ${F - 14}, 40 ${F - 8} C 64 ${F - 2}, 120 ${F + 6}, 156 ${F - 4} C 140 ${F - 18}, 128 ${F - 36}, 122 ${F - 70} Z`}
           fill={FATHER.robe} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
         <path d={`M 30 ${F - 60} C 60 ${F - 40}, 110 ${F - 20}, 140 ${F - 6}`} fill="none" stroke={FATHER.robeShade} strokeWidth={14} strokeLinecap="round" opacity={0.7} />
@@ -103,7 +103,8 @@ const SLEEP = [
   {look: SECOND, x: -1.82, zf: -2.88, h: 1.46, seed: 62, tilt: 2},
   {look: YOUNGEST, x: -1.15, zf: -2.9, h: 1.38, seed: 63, tilt: -2},
 ];
-const BLANKET = '#6A5A48', BLANKET_D = '#4E4234', BLANKET_L = '#86745C';
+/** each girl's own wool blanket: body, shade, light, the colour of its woven stripes */
+const BLANKETS = [['#7A5A44', '#5A4030', '#987458', '#D2B078'], ['#5E6474', '#464A58', '#7C8296', '#C4BC9C'], ['#8A7448', '#685632', '#AA9260', '#8A3E30']];
 /** the sleepers, drawn as ONE figure group, the farthest girl first; a thin wool blanket over each from the chest down.
     Each girl is the standing rig laid down in the picture: turned so its head points along her body's line on the mat,
     squeezed along that line by the view (a girl seen from her feet is short, never thin). `n` = how many are on the mat. */
@@ -119,15 +120,40 @@ const sleepers = (cam: Cam3, t: number, n = 3): P3 => ({
         const br = 1 + 0.02 * Math.sin(t * 1.6 + i * 2.1);
         return {depth: m.depth, el: (
           <g key={g.seed} transform={`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${ang.toFixed(2)}) translate(${(lsg * lift).toFixed(1)} 0) scale(1 ${ky.toFixed(4)})`}>
+            {/* the bolster under her head: a rolled cloth, wider than the head, low under the cheeks (never a disc round it) */}
+            <g transform={`scale(${sw.toFixed(4)})`}>
+              <path d="M -196 -452 C -214 -500, -150 -530, -60 -526 L 60 -526 C 150 -530, 214 -500, 196 -452 C 180 -410, 80 -404, 0 -404 C -80 -404, -180 -410, -196 -452 Z" fill="#B4A586" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+              <path d="M -150 -440 C -120 -424, -60 -416, -10 -416" fill="none" stroke="#8E8066" strokeWidth={7} strokeLinecap="round" opacity={0.7} />
+            </g>
             <LampRig x={0} y={0} scale={sw} look={g.look} t={t} seed={g.seed} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}} eyesClosed={1}
               acting={never([[-1, 'peaceful']])} hands={{l: [-60, -300], r: [70, -300]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />
-            <g transform={`scale(${sw.toFixed(4)})`}>
-              <path d={`M -108 32 C -150 22, ${-152 * br} -110, ${-142 * br} -250 C -134 -350, -150 -398, -108 -412 C -40 -428, 60 -422, 110 -406 C 148 -394, ${140 * br} -330, ${144 * br} -250 C 152 -110, 150 22, 110 34 C 60 48, -60 48, -108 32 Z`}
-                fill={BLANKET} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
-              <path d="M -118 -396 C -50 -380, 60 -384, 118 -392" fill="none" stroke={BLANKET_L} strokeWidth={16} strokeLinecap="round" opacity={0.8} />
-              <path d="M -40 10 C -50 -120, -30 -260, -60 -380" fill="none" stroke={BLANKET_D} strokeWidth={10} strokeLinecap="round" opacity={0.6} />
-              <path d="M 52 14 C 70 -100, 46 -220, 70 -360" fill="none" stroke={BLANKET_D} strokeWidth={8} strokeLinecap="round" opacity={0.5} />
-            </g>
+            {(() => {
+              const [B, BD, BL, BS] = BLANKETS[SLEEP.indexOf(g) % 3], gi = SLEEP.indexOf(g), top = -404 - 3 * (br - 1) * 50;
+              return (
+                <g transform={`scale(${sw.toFixed(4)})`}>
+                  {/* the blanket: narrower at the feet (two toes lift it), full at the hips, breathing at the chest */}
+                  <path d={`M -96 30 C -118 30, -128 10, -124 -20 C -134 -110, ${-150 * br} -190, ${-146 * br} -262 C -140 -336, -150 -384, -112 ${top} C -40 ${top - 16}, 60 ${top - 12}, 114 ${top + 4} C 150 -384, ${142 * br} -336, ${148 * br} -262 C 152 -190, 134 -110, 124 -20 C 128 10, 118 30, 96 30 C 74 44, 44 18, 24 30 C 8 40, -10 40, -24 30 C -44 18, -74 44, -96 30 Z`}
+                    fill={B} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+                  {/* her shadow side and the folds that fall between the legs and off the hip */}
+                  <path d={`M 60 ${top - 8} C 112 ${top}, 150 -384, ${142 * br} -336 C 150 -200, 134 -110, 124 -20 C 126 6, 118 26, 100 28 C 96 -60, 110 -220, 92 -320 C 86 -360, 76 -388, 60 ${top - 8} Z`} fill={BD} opacity={0.55} />
+                  <path d="M -8 16 C -14 -70, 2 -150, -10 -236" fill="none" stroke={BD} strokeWidth={9} strokeLinecap="round" opacity={0.6} />
+                  <path d="M -92 -300 C -70 -250, -76 -180, -58 -120" fill="none" stroke={BD} strokeWidth={7} strokeLinecap="round" opacity={0.45} />
+                  <path d="M -120 -250 C -112 -180, -108 -90, -104 -20" fill="none" stroke={BL} strokeWidth={9} strokeLinecap="round" opacity={0.5} />
+                  {/* two woven stripes near the foot, and the fringe along its edge */}
+                  <path d="M -122 -44 C -60 -34, 60 -34, 122 -44 M -124 -72 C -60 -62, 60 -62, 124 -72" fill="none" stroke={BS} strokeWidth={8} strokeLinecap="round" opacity={0.85} />
+                  {Array.from({length: 11}, (_, k) => <path key={k} d={`M ${-90 + k * 18} ${33 + ((k * 7) % 5)} l ${(k % 3) - 1} 15`} stroke={BL} strokeWidth={5} strokeLinecap="round" />)}
+                  {/* the top edge turned back over her chest: the paler underside, one stripe */}
+                  <path d={`M -116 ${top + 4} C -40 ${top - 16}, 60 ${top - 12}, 118 ${top + 8} C 122 ${top + 30}, 118 ${top + 44}, 110 ${top + 52} C 60 ${top + 34}, -40 ${top + 30}, -110 ${top + 50} C -120 ${top + 40}, -122 ${top + 22}, -116 ${top + 4} Z`} fill={BL} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+                  <path d={`M -106 ${top + 28} C -40 ${top + 10}, 60 ${top + 14}, 108 ${top + 32}`} fill="none" stroke={BS} strokeWidth={6} strokeLinecap="round" opacity={0.9} />
+                  {/* a hand out over the edge: the eldest's lies on her chest, the youngest holds the blanket's edge */}
+                  {gi === 0 && <g transform={`translate(34 ${top + 66}) rotate(-24)`}>
+                    <path d="M -46 -10 C -30 -22, 6 -24, 26 -16 C 40 -10, 42 6, 28 12 C 8 18, -28 16, -46 8 Z" fill={g.look.skin} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+                    <path d="M 2 -18 q 6 10 2 26 M 14 -17 q 6 10 2 24" fill="none" stroke={g.look.skinShade} strokeWidth={4} strokeLinecap="round" />
+                  </g>}
+                  {gi === 2 && [0, 1, 2, 3].map((k) => <ellipse key={k} cx={-64 + k * 15} cy={top + 14 + (k % 2) * 2} rx={8.5} ry={12} fill={g.look.skin} stroke={INK} strokeWidth={5} />)}
+                </g>
+              );
+            })()}
           </g>
         )};
       }).sort((a, b) => b.depth - a.depth).map((x) => x.el)}
@@ -136,17 +162,18 @@ const sleepers = (cam: Cam3, t: number, n = 3): P3 => ({
 
 /* --------------------------------------------------------------------------------------------- the father sitting on the floor */
 const FLOOR_DROP = 0.5;   // sitting on the floor: hips on the floor, the knees drawn up in front of him
-/** draw the father sitting on the floor, his back to the wall, knees up (his tunic over them), bare feet in front.
+/** draw the father sitting on the floor, his back to the wall, knees up (his tunic over them), his shoes in front.
     Body, then the knees, then the arms (forearms on the knees). Clipped at the floor. */
 const floorFather = (id: string, rig: (layer: 'body' | 'arms', p: PP) => React.ReactNode) => (p: PP) => {
   const q: PP = {...p, y: p.y + FLOOR_DROP * U * p.scale}, F = -FLOOR_DROP * U;   // F = the floor in the lowered rig's units
   const k = (y: number) => F + y;
   const knees = (
     <g transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)}) scale(${q.scale.toFixed(4)})`}>
-      {/* the bare feet, nearest the lens, flat on the floor */}
+      {/* his feet, nearest the lens, flat on the floor, in the same soft leather shoes he wears in every shot: a rounded toe, the seam down the middle */}
       {[-1, 1].map((sd) => <g key={sd}>
-        <path d={`M ${sd * 44} ${k(18)} C ${sd * 40} ${k(-6)}, ${sd * 60} ${k(-16)}, ${sd * 92} ${k(-8)} C ${sd * 122} ${k(0)}, ${sd * 126} ${k(22)}, ${sd * 100} ${k(30)} C ${sd * 80} ${k(36)}, ${sd * 52} ${k(34)}, ${sd * 44} ${k(18)} Z`} fill={FATHER.skin} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-        {[0, 1, 2, 3].map((i) => <path key={i} d={`M ${sd * (64 + i * 14)} ${k(28)} v 6`} stroke={FATHER.skinShade} strokeWidth={4} strokeLinecap="round" />)}
+        <path d={`M ${sd * 44} ${k(18)} C ${sd * 40} ${k(-6)}, ${sd * 60} ${k(-16)}, ${sd * 92} ${k(-8)} C ${sd * 122} ${k(0)}, ${sd * 126} ${k(22)}, ${sd * 100} ${k(30)} C ${sd * 80} ${k(36)}, ${sd * 52} ${k(34)}, ${sd * 44} ${k(18)} Z`} fill={FATHER.feet ?? '#6A4A2E'} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d={`M ${sd * 84} ${k(-10)} C ${sd * 88} ${k(2)}, ${sd * 88} ${k(16)}, ${sd * 84} ${k(30)}`} fill="none" stroke="#3A2414" strokeWidth={4} strokeLinecap="round" opacity={0.7} />
+        <path d={`M ${sd * 50} ${k(24)} C ${sd * 70} ${k(34)}, ${sd * 98} ${k(32)}, ${sd * 116} ${k(22)}`} fill="none" stroke="#3A2414" strokeWidth={5} strokeLinecap="round" opacity={0.75} />
       </g>)}
       {/* the shins and the knees, under the tunic */}
       <path d={`M -150 ${k(4)} C -160 ${k(-120)}, -150 ${k(-196)}, -96 ${k(-206)} C -62 ${k(-212)}, -26 ${k(-196)}, -6 ${k(-170)} C 26 ${k(-200)}, 64 ${k(-214)}, 98 ${k(-206)} C 150 ${k(-194)}, 160 ${k(-120)}, 150 ${k(4)} L 120 ${k(10)} C 112 ${k(-60)}, 96 ${k(-110)}, 76 ${k(-120)} C 70 ${k(-60)}, 40 ${k(0)}, 0 ${k(6)} C -40 ${k(0)}, -70 ${k(-60)}, -76 ${k(-120)} C -96 ${k(-110)}, -112 ${k(-60)}, -120 ${k(10)} Z`}
@@ -195,12 +222,27 @@ export const NextDoor: Shot = ({t}) => {
 /* ============================================================================================================ S5 THE BARE ROOM */
 const C5A: Cam3 = {pos: [5.5, 1.78, -2.15], target: [-1.1, 0.72, -2.5], fov: 35};        // closer and aimed low: his face and fists above the caption band; the mat is out of frame
 const C5B: Cam3 = {pos: [4.85, 1.72, -2.2], target: [-1.1, 0.72, -2.52], fov: 35};
-/** the father with his forehead on his fists, elbows on the table */
-const despair = (t: number, cam: Cam3, id: string, o: {fist?: number; handOnTable?: Pt} = {}) => seatedFather(cam, id, (layer, p) => (
-  <LampRig {...p} layer={layer} look={FATHER} t={t} seed={41} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
-    acting={never([[-1, 'grief']])} aim={[0, 0.9]} pitch={0.5 + 0.02 * Math.sin(t * 1.1)} headOffset={[0, 30]} tilt={-3}
-    hands={{l: [-40, -482], r: o.handOnTable ?? [36, -478]}} elbows={never(o.handOnTable ? {l: [-112, -392]} : {l: [-112, -392], r: [114, -390]})}
-    handShape={never({l: 'fist', r: o.handOnTable ? ((o.fist ?? 0) > 0.5 ? 'fist' : 'open') : 'fist'})} />
+/** A HAND OVER HIS OWN EYES (owner 2026-12-22: "his hands seem to be flipped"): the palm lies on the face, so what WE see is
+    the BACK of the hand, the fingers going up over the eye and the brow, the thumb toward the temple. Never a palm or the
+    curled fingers of a fist turned to the lens. */
+const OVER_EYE_L = {kind: 'relaxed', point: -84, palm: [0, -84]} as const, OVER_EYE_R = {kind: 'relaxed', point: -96, palm: [180, -84]} as const;
+/** a hand lying on the table: palm down, the back of the hand up */
+const ON_TABLE = {kind: 'rest', palm: [90, -66]} as const;
+/** the father with his face in both hands, elbows on the table.
+    THREE THINGS ARE PINNED (the motion check named 8.97 and 9.27 s; looked at frame by frame, 2026-12-22):
+    1. the wrists. A hand given by `point` is solved by a search, and here two answers cost the same (wrist bent 54 degrees forward =
+       a fist low on the cheek, or 45 back = the open hand over the eye). The 2-unit breath of the hands tipped it from one to the other
+       a third of a second into the shot: the hand jumped and changed shape in one frame. The right answer's own numbers are given
+       (`flex`, `dev`), so there is one answer for the whole shot.
+    2. the mouth. The grief face sits exactly ON the rig's open-mouth line (open 3, drawn open above 3) and its trembling lip adds up to
+       0.7, so the mouth flicked between a closed line and a dark open shape every few frames. At strength 0.8 it never reaches the line:
+       the lip still trembles, it no longer pops. The head's bow that the strength took away is given back by hand (pitch, tilt, drop).
+    3. the eyes. Shut: a man sobbing into his hands does not peer out between his fingers. */
+const despair = (t: number, cam: Cam3, id: string) => seatedFather(cam, id, (layer, p) => (
+  <HandDetail level="full"><LampRig {...p} layer={layer} look={FATHER} t={t} seed={41} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
+    acting={never([[-1, 'grief', 0.8]])} eyesClosed={1} aim={[0, 0.9]} pitch={0.6 + 0.02 * Math.sin(t * 1.1)} headOffset={[0, 32.6]} tilt={-3.6}
+    hands={{l: [-48, -472 + 2 * Math.sin(t * 1.1)], r: [44, -468 + 2 * Math.sin(t * 1.1)]}} elbows={never({l: [-108, -396], r: [110, -394]})}
+    handShape={never({l: 'relaxed', r: 'relaxed'})} trueHand={never({l: {...OVER_EYE_L, flex: -30, dev: 26}, r: {...OVER_EYE_R, flex: -45, dev: 24}})} /></HandDetail>
 ));
 /** the lamp on the table is nearly out; the tablet lies open in front of him */
 const tabletAt: V3 = [0.62, 0.745, -2.36];
@@ -218,30 +260,39 @@ export const BareRoom: Shot = ({t}) => {
 /* ============================================================================================================ S6 THE TABLET */
 // high in the south-east corner of the room: the father and the tablet, then a fast pan left onto the three asleep
 const C6A: Cam3 = {pos: [0.9, 2.05, -0.5], target: [0.42, 0.85, -2.45], fov: 48};
+// THE OWNER'S ANGLE, KEPT (owner 2026-12-22: "keep the angle of the scene of the 3 daughters sleeping the same and include minimal enhancements
+// or changes because i like the angle you had"): the same camera and the same pan as the first version. What changed is only what is drawn in it:
+// the girls' bedding, the veil as cloth, three pairs of sandals at the mat's foot, the lamp's light on the mat.
 const C6B: Cam3 = {pos: [0.45, 2.05, -0.5], target: [-2.0, -0.3, -3.45], fov: 54};   // all three sleepers whole in frame
 /** the dry wreath and the saffron veil hang on a peg on the west wall, above the mat (made ready; never worn) */
 const PEG: V3 = [ROOM.x0 + 0.02, 1.35, -3.45];
+const SANDALS6: [number, number, number, number][] = [[-2.34, 0.9, 0.3, 1], [-1.93, 0.96, -0.22, 0.93], [-1.53, 0.9, 0.34, 0.86]];
 export const Tablet: Shot = ({t}) => {
   const k = ease((t - (T.three - 0.5)) / 0.5), cam0 = mixCam(C6A, C6B, k);
   const cam = drift(cam0, c01((t - CUT.s6) / (CUT.s7 - CUT.s6)), [-0.05, 0.02, 0.06]);
   const fist = ease((t - (T.sell - 0.06)) / 0.14);
-  const people: P3[] = [
+  const all: P3[] = [
     seatedFather(cam, 'a6f', (layer, p) => {
       const hand = toRig(cam, {...p}, [0.6, 0.75, -2.72]);
       return (
         <LampRig {...p} layer={layer} look={FATHER} t={t} seed={41} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
           acting={never([[-1, 'grief'], [T.sell + 0.15, 'anguish']])} aim={[0.2, 0.9]} pitch={0.36} headOffset={[0, 16]}
-          hands={{l: [-60, -470], r: [hand[0] - 6 * fist, hand[1] - 4 * fist]}} elbows={never({l: [-114, -390]})}
-          handShape={never({l: 'fist', r: fist > 0.5 ? 'fist' : 'open'})} />
+          hands={{l: [-52, -470], r: [hand[0] - 6 * fist, hand[1] - 4 * fist]}} elbows={never({l: [-110, -394]})}
+          handShape={never({l: 'relaxed', r: fist > 0.5 ? 'fist' : 'relaxed'})} trueHand={never({l: OVER_EYE_L, r: fist > 0.5 ? {kind: 'fist', palm: [90, -66]} : ON_TABLE})} />
       );
     }),
     sleepers(cam, t),
     // the veil hangs on the back wall, so it is sorted by its depth and drawn BEHIND the father and the girls
-    {id: 'veil', pos: [PEG[0], 0, PEG[2]], raw: true, noShadow: true, draw: () => { const pg = scr(cam, PEG); return <VeilOnPeg x={pg.x} y={pg.y} s={pg.ppm} sway={1.2 * Math.sin(t * 0.9)} />; }},
+    {id: 'veil', pos: [PEG[0], 0, PEG[2]], raw: true, noShadow: true, draw: () => { const pg = scr(cam, PEG); return <VeilOnPeg x={pg.x} y={pg.y} s={pg.ppm} sway={1.0 * Math.sin(t * 0.9)} />; }},
+    // three pairs of sandals left at the mat's edge, toes toward the mat: flat drawings on the floor (three little boxes read as wooden blocks)
+    {id: 'sandals', pos: [-1.93, 0, ROOM.mat[2] + 0.92], raw: true, noShadow: true, draw: () => <g>{SANDALS6.map(([x, dz, r, s], i) => <FloorSandals key={i} cam={cam} at={[x, ROOM.mat[2] + dz]} rot={r} s={s} />)}</g>},
   ];
+  // the pan carries the father out to the right: once only a sliver of him would be left at the frame's edge he is taken out
+  // (the first version held a 40 px strip of his sleeve at the edge for the whole of the girls' framing)
+  const people = scr(cam, [ROOM.seat[0] - 0.4, 1.0, ROOM.seat[2]]).x > 990 ? all.slice(1) : all;
   return (
     <NStage t={t} cam={cam} seed="a6" preset={ROOM_LAMP} light="lamp" lamps={roomLamp(0.8 + 0.2 * Math.sin(t * 7) * Math.sin(t * 2.3))} lampsOnly dim={0.35} sky={false}
-      people={people} set={<PoorRoom t={t} lamp={0.35}><PoorTable t={t} lamp={0.3} /></PoorRoom>}
+      people={people} set={<PoorRoom t={t} lamp={0.35}><PoorTable t={t} lamp={0.3} /><DaughtersCorner /></PoorRoom>}
       over={<TabletArt cam={cam} />}>
       <Label text="THREE DAUGHTERS" at={10.9} until={CUT.s7} x={684} y={236} anchor="middle" size={52} t={t} g="dowry" />
       <Label text="NO DOWRY" at={10.9} until={CUT.s7} x={684} y={302} anchor="middle" size={52} t={t} g="dowry" />

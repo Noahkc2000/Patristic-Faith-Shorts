@@ -164,6 +164,10 @@ if a.probe:
         CAMS = {int(k): v[0]['cam'] for k, v in PB.get('cams', {}).items() if v and v[0].get('cam')}
         TXT = {int(k): frozenset((it.get('role'), it.get('text')) for it in v.get('items', []) if it.get('role') != 'caption' and it.get('op', 1) > 0.3)
                for k, v in PB.get('texts', {}).items()}
+        # where each of those texts is (2026-12-22): a key word that slams in overshoots and settles for several frames AFTER it has landed;
+        # it is the same text in both samples, so the rule above did not see it and the settle was reported as a body snap (Nicholas, 3.27 s)
+        TBOX = {int(k): {(it.get('role'), it.get('text')): it.get('box') for it in v.get('items', []) if it.get('role') != 'caption' and it.get('op', 1) > 0.3 and it.get('box')}
+                for k, v in PB.get('texts', {}).items()}
         REC = True
     except Exception as e:
         print(f'(--probe could not be read: {e})')
@@ -214,6 +218,11 @@ def text_event(i):
         if s0 is None and s1 is None: continue
         d = (s0 or frozenset()) ^ (s1 or frozenset())
         if d: return sorted(x[1] for x in d if x[1])[0] if any(x[1] for x in d) else 'a text'
+        b0, b1 = TBOX.get(g) or {}, TBOX.get(g + EV) or {}
+        for key in b0.keys() & b1.keys():                       # the same text, still growing, shrinking or travelling
+            (x0, y0, w0, h0), (x1, y1, w1, h1) = b0[key][:4], b1[key][:4]
+            if abs(w1 - w0) > 0.012 * max(w0, 1) or abs(h1 - h0) > 0.012 * max(h0, 1) or abs(x1 + w1 / 2 - x0 - w0 / 2) > 4 or abs(y1 + h1 / 2 - y0 - h0 / 2) > 4:
+                return key[1] or 'a text'
     return None
 
 # M1 camera pops: acceleration spike, isolated, not at a cut
@@ -273,7 +282,7 @@ for i in range(3, N - 3):
     base = np.median(np.r_[subj[max(1, i - 8):i - 1], subj[i + 2:i + 9]])
     if subj[i] > 0.9 and subj[i] > 5 * max(base, 0.12) and subj[i - 1] < 0.45 * subj[i] and subj[i + 1] < 0.45 * subj[i]:
         te = text_event(i)
-        if te: notes.append(f'M4 at {t(i):.2f} s: the text "{te}" lands, leaves or changes on that frame (a word on screen, not a body snap)')
+        if te: notes.append(f'M4 at {t(i):.2f} s: the text "{te}" lands, leaves, changes or is still settling on that frame (a word on screen, not a body snap)')
         else: spops.append(round(t(i), 2))
 print(f'M4 subject pops (one-frame snaps in the action area): {"none" if not spops else spops[:20]}')
 if spops: (fails if len(spops) > 2 else warns).append(f'M4 one-frame snap(s) in the action area at s {spops[:10]} — check those frames (pose snap, prop pop, teleport)')

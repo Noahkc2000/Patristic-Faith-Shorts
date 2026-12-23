@@ -261,15 +261,15 @@ He catches him.
 - adds: NUMBER (the third: the count is the voice's; the picture is one bag and one man running)
 - read: quick; clip "The father runs."; then "He catches him." flat and short
 [2D VISUAL & CHARACTER ACTING]
-- shot: the SAME locked WS for the bag -> four quick cuts as he goes: the door thrown open from outside; bare feet on stone, low; a cloak ahead in the dark from behind his shoulder; his reaching hand -> a low two-shot from the side as he reaches him
+- shot: the SAME locked WS for the bag -> four quick cuts as he goes: the door thrown open from outside; his feet on stone, low; a cloak ahead in the dark from behind his shoulder; his reaching hand -> a low two-shot from the side as he reaches him
 - seen: ON "lands" the bag drops in through the window beside him; he is on his feet before it stops moving, through the door and down the lane after a hooded back that is walking fast and does not look round; ON "catches" his hand closes on the shoulder of the cloak and the hooded man stops
-- acting: the father: the hold breaks in one move, up off the floor, shoulder to the door, running barefoot with one arm stretched out, then all five fingers closing on the dark cloth; the hooded man (Nicholas, from behind): a long quick stride, cloak pulled close, never a run, never a look back; when the hand lands he stands still
+- acting: the father: the hold breaks in one move, up off the floor, shoulder to the door, running with one arm stretched out, then all five fingers closing on the dark cloth; the hooded man (Nicholas, from behind): a long quick stride, cloak pulled close, never a run, never a look back; when the hand lands he stands still
 - contrast: three nights of stillness / one second of speed; the one who waits / the one who walks away
 - text: 3 OF 3 SAFE (the tally: the third wreath lights)
 - holy: Nicholas
 [SFX & PACING]
 - pace: FAST
-- sound: the bag's clink on the floor, the third time; the door; bare feet slapping stone, hard breathing; the score comes back as a quick low pulse on a frame drum, no strike louder than the voice; it stops dead when the hand lands
+- sound: the bag's clink on the floor, the third time; the door; his feet slapping stone, hard breathing; the score comes back as a quick low pulse on a frame drum, no strike louder than the voice; it stops dead when the hand lands
 - silence: none
 
 ### B10 · THE YOUNG MAN NEXT DOOR

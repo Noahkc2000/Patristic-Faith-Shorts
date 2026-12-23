@@ -120,7 +120,10 @@ elif mode in ('full', 'final') and not stick and __import__('glob').glob(f'docs/
 if mode == 'final' and has_audio:
     pfx = a.audio_prefix or name
     if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_fx_list.json'):
-        checks.append(('audio', ['python3', 'tools/qa_audio.py', v, pfx], None))
+        # the story score is the channel's standard: a video that has one (docs/<name>/score_prompt.txt, or SCORE set by hand) is checked
+        # with SCORE=1, or its own music fails the "sustained tones" row (Nicholas v2: FAIL here, PASS when run by hand with SCORE=1)
+        sc = {'SCORE': os.environ.get('SCORE') or '1'} if (os.environ.get('SCORE') or os.path.exists(f'docs/{name}/score_prompt.txt')) else None
+        checks.append(('audio', ['python3', 'tools/qa_audio.py', v, pfx], sc))
     # PHONE MIX (Ultra T30): most Shorts are heard on a phone's own speaker. When the mix stems exist, the final is run through
     # a phone model: the voice over the world, every word readable, mono safe. No stems = the row is not run (older mixes).
     if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_stem_fx.wav'):

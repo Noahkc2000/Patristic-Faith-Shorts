@@ -10,7 +10,7 @@ It reads the probe the rig audit already makes (GL=angle node tools/probe_scene.
 who the main person is and what they do, then three shares for the whole video:
 
   A1 IDLE HANDS     the main person's hands hold nothing and hardly move for the whole shot        WARN over 40 % of screen time
-  A2 CLASPED        both hands together at the waist (the "choir" pose)                           WARN in more than 1 shot
+  A2 CLASPED        both hands together at the waist, holding nothing (the "choir" pose)          WARN in more than 1 shot
   A3 SCHOOL PHOTO   one person, centred, facing the lens, level camera                            WARN over 1/3 of the shots
   A4 FRONT-ON       share of screen time the main person faces the lens square-on (no turn)         info
 
@@ -131,7 +131,8 @@ def analyse(D):
         for hl, hr in hands:
             if math.hypot(hl[0] - hr[0], hl[1] - hr[1]) < CLASP_GAP and BELT[0] < (hl[1] + hr[1]) / 2 < BELT[1]:
                 clasp += 1
-        clasped = bool(hands) and clasp > 0.6 * len(hands)
+        # two hands together AROUND A THING are a hold (a bag in two cupped palms, a bowl, a scroll), not the choir pose
+        clasped = bool(hands) and clasp > 0.6 * len(hands) and not held
         square = sum(1 for r in me if abs(r['turn']) < SQUARE and not r['back']) / len(me)
         centred = sum(1 for r in me if abs(r['cx'] - w / 2) < CENTRE) / len(me)
         tilts = [abs(r['tilt']) for r in me if r['tilt'] is not None]
@@ -195,6 +196,7 @@ def self_test():
         ('a turned person who reaches, off centre', video([(20, dict(cx=300, turn=0.4, hl=lambda i: [-92 - i * 6, -226 - i * 8], hr=[92, -226]))] * 3),
          dict(A1='PASS', A2='PASS', A3='PASS')),
         ('front-on but holding a thing, low camera', video([(20, dict(cx=540, turn=0, hold=True, tilt_y=2.6, **rest))] * 3), dict(A1='PASS', A2='PASS', A3='PASS')),
+        ('two hands together under a thing they hold, three times', video([(20, dict(cx=300, turn=0.3, hold=True, **clasp))] * 3), dict(A1='PASS', A2='PASS')),
         ('two people in depth', video([(20, dict(cx=540, turn=0, others=(820,), **rest))] * 3), dict(A1='WARN', A2='PASS', A3='PASS')),
     ]
     bad = 0

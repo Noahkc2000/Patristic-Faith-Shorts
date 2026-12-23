@@ -40,7 +40,7 @@ export const HookWords: React.FC = () => {
   </>
   );
 };
-const CUTS_ALL: number[] = Object.values(CUT).filter((c) => c > 0);
+const CUTS_ALL: number[] = [...Object.values(CUT).filter((c) => c > 0), B.X23].sort((a, b) => a - b);   // the cut inside S23 too
 /** seconds with no word caption: the hook's own words are up, or a key word says the caption's word */
 export const QUIET: [number, number][] = [[0, T.legend - 0.04]];
 
