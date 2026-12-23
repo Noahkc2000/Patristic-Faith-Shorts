@@ -85,6 +85,10 @@ if mode in ('full', 'final'):
     # owner 2026-12-12 (Forgive v6): a key prop's writing sat under YouTube's title/buttons and every check passed —
     # read the words on screen and flag any in the bottom 22 % / right 15 % (both channels)
     checks.append(('UI zones', ['python3', 'tools/qa_ui_zone.py', v], None))
+    # owner 2026-12-23 (Nicholas): "whenever they are outside the floor seems to be flashing". Two surfaces at one height: the
+    # whole floor jumped brighter for single frames and every other check passed. A part of the picture that flashes for one
+    # frame and comes back, three times or more in a shot, is a FAIL (both channels). tools/qa_flicker.py --self-test (8 checks).
+    checks.append(('flicker', ['python3', 'tools/qa_flicker.py', v, '--sheet', f'out/qa/{base}_flicker.jpg'], None))
     # COLOUR ARC (Ultra T21): only when the video HAS a colour script (docs/<video>/colour_script.json, from
     # src/engine/light/ColourScript.ts scriptJson). Then the picture must follow it: strict, a miss is a FAIL.
     cs = next((c for c in [f'docs/{name}/colour_script.json', f'docs/{base}/colour_script.json'] if os.path.exists(c)), None)

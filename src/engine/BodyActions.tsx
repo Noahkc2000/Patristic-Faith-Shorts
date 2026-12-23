@@ -61,9 +61,12 @@ export type BodyActorProps = Omit<CharacterRigProps, 'pose' | 'lift' | 'shadow' 
 };
 
 /** the lap of a kneeling robed figure, front view: from the hips the robe swells over the thighs and pools at the knees */
-const KneelLap: React.FC<{X: number; Y: number; s: number; dir: number; hip: number; build: number; fill: string; shade: string}> = ({X, Y, s, dir, hip, build, fill, shade}) => {
-  const W = 112 * build, K = 158 * build, top = hip - 18, m = hip * 0.55;
-  const d = `M ${-W} ${top} C ${-W - 10} ${hip + 34}, ${-K + 6} ${m}, ${-K} -26 Q ${-K - 2} 2 ${-K + 30} 3 Q ${-K * 0.5} 8 0 4 Q ${K * 0.5} 8 ${K - 30} 3 Q ${K + 2} 2 ${K} -26 C ${K - 6} ${m}, ${W + 10} ${hip + 34}, ${W} ${top} Z`;
+const KneelLap: React.FC<{X: number; Y: number; s: number; dir: number; hip: number; build: number; fill: string; shade: string; /** how far down he is (1 = kneeling, 0.4 = the moment the standing robe takes over) */ k?: number}> = ({X, Y, s, dir, hip, build, fill, shade, k = 1}) => {
+  // 2026-12-23: as he gets up the lap draws in toward the standing robe's own hem (138 wide, square corners), so the hand-over to
+  // the rig's robe at k = 0.4 is not a jump from a round bag to a square skirt
+  const e0 = clamp((k - 0.4) / 0.35), e = e0 * e0 * (3 - 2 * e0);
+  const W = 112 * build, K = (144 + 14 * e) * build, top = hip - 18, m = hip * 0.55, cy = -6 - 20 * e, cx = 8 + 22 * e, bl = 8 * e;
+  const d = `M ${-W} ${top} C ${-W - 10 * e} ${hip + 34}, ${-K + 6} ${m}, ${-K} ${cy} Q ${-K - 2 * e} 2 ${-K + cx} 3 Q ${-K * 0.5} ${bl} 0 ${bl * 0.5} Q ${K * 0.5} ${bl} ${K - cx} 3 Q ${K + 2 * e} 2 ${K} ${cy} C ${K - 6} ${m}, ${W + 10 * e} ${hip + 34}, ${W} ${top} Z`;
   return (
     <g transform={`translate(${X} ${Y}) scale(${s * dir} ${s})`}>
       <path d={d} fill={fill} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
@@ -198,7 +201,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
           <>
             {/* 1. lower body: robe below the hips + feet, squashed toward the ground */}
             {kneelSoft && st.legs === 'kneel' && k > 0.4 && !look.short
-              ? <KneelLap X={X} Y={Y} s={s} dir={dir} hip={HIP + legDrop} build={p.build ?? 1} fill={robeCol} shade={look.robeShade ?? '#00000030'} />
+              ? <KneelLap X={X} Y={Y} s={s} dir={dir} hip={HIP + legDrop} build={p.build ?? 1} fill={robeCol} shade={look.robeShade ?? '#00000030'} k={k} />
               : (
                 <g transform={lowerT}>
                   <g clipPath={`url(#${uid}lo)`}><CharacterRig {...common} layer="body" hideBelow={p.hideBelow || (st.legs === 'kneel' && k > 0.4)} rim={p.rim} /></g>

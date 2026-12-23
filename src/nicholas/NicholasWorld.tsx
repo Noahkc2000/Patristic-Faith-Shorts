@@ -183,8 +183,12 @@ export const Lane: React.FC<{t: number; hour?: Hour; nickLit?: number; nickDoor?
   const night = hour === 'night', far = night ? '#2A3460' : hour === 'dawn' ? '#9AA0B0' : '#A8B8C8', haze = night ? '#26305A' : hour === 'dawn' ? '#B4B8C4' : '#D8E2EA';
   return (
     <group>
-      <Ground x0={-70} x1={70} z0={-90} z1={60} color={night ? '#8C8672' : '#B8A888'} tex="sand" noClouds />
-      <Paving x0={-40} x1={40} z0={LANE.z0} z1={paveTo} size={[0.95, 0.7]} color="#B4AA94" tex="stone" seed={5} noClouds joints={!calmFrom} />
+      {/* THE GROUND LIES 2 cm UNDER THE PAVING (owner 2026-12-23: outside, "the floor seems to be flashing"). Both tops were at height 0:
+          two surfaces in one place, and the renderer showed the paving on some frames and the ground on others (the whole floor jumped
+          14 levels brighter for one frame, about one frame in four). At night the ground's tone was the one seen on three frames in four,
+          so the paving now HAS that tone and texture: the floor the viewer knew, on every frame. The joints keep their colour. */}
+      <Ground x0={-70} x1={70} z0={-90} z1={60} y={-0.02} color={night ? '#8C8672' : '#B8A888'} tex="sand" noClouds />
+      <Paving x0={-40} x1={40} z0={LANE.z0} z1={paveTo} size={[0.95, 0.7]} color={night ? '#8C8672' : '#B4AA94'} tex={night ? 'sand' : 'stone'} jointColor="#8F8775" seed={5} noClouds joints={!calmFrom} />
       {calmFrom && <CalmJoints x0={-40} x1={40} z0={LANE.z0} z1={paveTo} size={[0.95, 0.7]} seed={5} from={calmFrom} />}
       <LaneEnds t={t} night={night} far={far} haze={haze} />
       {/* the moon lies on the stones of the lane (night): the ground has a light side and is never one flat tone */}
