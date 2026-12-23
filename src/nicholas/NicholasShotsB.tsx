@@ -21,6 +21,7 @@ import type {Cam3} from '../engine/camera/Lens';
 import {V3} from '../engine/Stylized3DEnvironment';
 import {Label} from '../engine/words/WordsKit';
 import {foldedHands} from '../engine/hands/TwoHands';
+import {HAND_SHAPES, type HandPose3} from '../characters/HandModel';
 import {BowedFather} from './NicholasBow';
 import {RunLeg, STRIDE_T, footOf as runFoot, hipXu, hipY, legsAt} from './NicholasRun';
 import {CUT, T} from './nicholasTimes';
@@ -43,6 +44,16 @@ const ACTOR_CTX = (frontK: number, seed: number, holy = false): Ctx => ({holy, s
 /** a plan read at a WARPED time (a move done faster than the library's own timing, the shape kept) */
 const warpState = (plan: Plan, ctx: Ctx, tw: number): BodyState => bodyAt(tw, plan, ctx);
 const SKIN = '#C89A70', SKIN_S = '#A87A52', ROBE = '#8C7C64', ROBE_S = '#6C5E4A';
+/* HANDS OF A MAN SEEN FROM BEHIND (owner 2026-12-23: "its flipped the wrong way and his thumb on right hand is on the right it should be on
+   the left"). The rig draws a figure's two hands as it sees them from the FRONT; from behind, the hand on the right of the picture is his real
+   right hand, so its shape has to be the other hand's (`mirror`), or the thumb of a hand whose back we see is on the wrong side.
+   BEHIND = that switch. CLOSED_ON = a hand closed on a shoulder or an arm, its back toward us: the fingers go over and round the far side,
+   the thumb stays on our side. LAID_ON = an open hand laid on a shoulder, the fingers long and a little curved. */
+const BEHIND = {mirror: true} as const;
+// the library's own hand for this (`hug`: "the palm laid on a big round thing: a shoulder, an arm"; it is placed by its PALM): `grip` = how big the
+// thing it lies on is, in hand lengths. A small one wraps the fingers round an arm; a big one lays them over a shoulder.
+const CLOSED_ON: HandPose3 = {...HAND_SHAPES.hug, grip: 0.6, flex: 12}, LAID_ON: HandPose3 = {...HAND_SHAPES.hug, grip: 1.5};
+
 
 /* =====================================================================================================================
    S15 · WHO WAS IT · grey dawn, the lane. The father stands INSIDE at his small window and leans on its sill: his elbows
@@ -342,7 +353,8 @@ export const Ahead: Shot = ({t}) => {
     )},
     {id: 'father', pos: [fx, 0, FZ20], draw: (p: PP) => (
       <LampRig {...p} y={p.y + 8 * run * p.scale} look={FATHER} back t={t} seed={31} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
-        hands={{l: [mix(-112, -176, reach), mix(-250, -430, reach)], r: [118, -262 + 12 * run]}} handShape={never({l: reach > 0.5 ? 'open' : 'relaxed', r: 'relaxed'})} />
+        hands={{l: [mix(-112, -176, reach), mix(-250, -430, reach)], r: [118, -262 + 12 * run]}} handShape={never({l: reach > 0.5 ? 'open' : 'relaxed', r: 'relaxed'})}
+        trueHand={never({l: BEHIND})} />
     )},
   ];
   return <NStage t={t} cam={cam} seed="n20" preset={LYCIA_NIGHT} light="moon" people={people} set={<Lane t={t} hour="night" trees={false} lowLamp={N3.lamp} lowDoor={1} lowSpill={N3.spill} />} />;
@@ -371,7 +383,8 @@ export const Caught: Shot = ({t}) => {
       const tgt: Pt = [(shoulder[0] - p.x) / p.scale, (shoulder[1] - p.y) / p.scale + 6];
       const from: Pt = [-150, -480];
       return <LampRig {...p} look={FATHER} back t={t} seed={31} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
-        hands={{l: [mix(from[0], tgt[0], land), mix(from[1], tgt[1], land)], r: [110, -240]}} handShape={never({l: close > 0.5 ? 'grip' : 'open', r: 'relaxed'})} />;
+        hands={{l: [mix(from[0], tgt[0], land), mix(from[1], tgt[1], land)], r: [110, -240]}} handShape={never({l: 'open', r: 'relaxed'})}
+        trueHand={never({l: {...BEHIND, plan: [[-1, LAID_ON], [CUT.s21 + 0.05, CLOSED_ON]]}})} />;
     }},
   ];
   return <NStage t={t} cam={cam} seed="n21" preset={LYCIA_NIGHT} light="moon" close people={people} set={<Lane t={t} hour="night" trees={false} lowLamp={N3.lamp} lowDoor={1} lowSpill={N3.spill} />} />;
@@ -390,24 +403,29 @@ export const Hood: Shot = ({t}) => {
   const u = t - CUT.s22, cam = mixCam(C22a, C22b, ease((t - (T.youngMan - 0.1)) / 1.0));
   const cd = drift(cam, ease(u / 2.7), [0.0, 0.0, 0.05]);
   const up = ease((t - (HOOD_OFF - 0.24)) / 0.2), down = ease((t - (HOOD_OFF + 0.14)) / 0.42), hand = up * (1 - down);
-  const off = t >= HOOD_OFF, fall = c01((t - HOOD_OFF) / 0.13);
+  const off = t >= HOOD_OFF, fall = c01((t - HOOD_OFF) / 0.2);
   const tip = 0.09 * ease((t - (T.youngMan - 0.05)) / 0.5);
   const people: P3[] = [
     {id: 'nick', pos: NP, draw: (p: PP) => {
-      const s = p.scale, hx = p.x, hy = p.y - 640 * s;
+      // the middle of his head in the picture (the hood's shadow lies on the face; the hood falls BEHIND the head)
+      const s = p.scale, hx = p.x, hc = p.y - 565 * s;
+      const shade = off ? 0.3 * (1 - c01((t - HOOD_OFF) / 0.1)) : 0.62 * (1 - 0.5 * up);
+      // the cloth: at the frame the hood leaves his crown its back half still stands behind his head, then it drops behind his neck and
+      // shoulders (slow off the crown, then fast) and is gone behind him. It is drawn BEFORE him: nothing ever floats above his head.
+      const apex = hc + mix(-172, 118, fall * fall) * s, hw = mix(140, 104, fall) * s, base = hc + 150 * s, ctl = base + (apex - base) / 0.75;
       return <g>
+        {off && fall < 1 && <path d={`M ${hx - hw} ${base} C ${hx - hw} ${ctl}, ${hx + hw} ${ctl}, ${hx + hw} ${base} Z`} fill={CLOAK} stroke={INK} strokeWidth={8 * s} strokeLinejoin="round" />}
         <LampRig {...p} look={off ? NICHOLAS_CLOAK : NICHOLAS_HOODED} holy t={t} seed={21} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
           acting={never([[-1, 'solemn'], [HOOD_OFF + 0.2, 'gentle']])} aim={[0.32, 0.04]} turn={0.12} pitch={off ? 0 : 0.08 * (1 - up)}
           hands={{l: [-104, -222], r: [mix(104, 168, hand), mix(-222, -588, hand)]}} handShape={never({l: 'relaxed', r: hand > 0.5 ? 'open' : 'relaxed'})} />
-        {/* the face in the hood's deep shadow, until it goes back */}
-        {!off && <g opacity={0.62 * (1 - 0.5 * up)}>
-          <defs><filter id="s22sb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={18 * s} /></filter></defs>
-          <ellipse cx={hx + 4 * s} cy={hy - 30 * s} rx={118 * s} ry={104 * s} fill="#07050A" filter="url(#s22sb)" />
-        </g>}
-        {/* the hood falling back off the crown (drawn over three frames), then gone onto the shoulders behind */}
-        {off && fall < 1 && <g opacity={1 - 0.3 * fall}>
-          <path d={`M ${hx - 160 * s} ${hy - (60 + 70 * fall) * s} C ${hx - 150 * s} ${hy - (200 + 30 * fall) * s}, ${hx + 150 * s} ${hy - (200 + 30 * fall) * s}, ${hx + 160 * s} ${hy - (60 + 70 * fall) * s}
-            C ${hx + 110 * s} ${hy - (140 + 60 * fall) * s}, ${hx - 110 * s} ${hy - (140 + 60 * fall) * s}, ${hx - 160 * s} ${hy - (60 + 70 * fall) * s} Z`} fill={CLOAK} stroke={INK} strokeWidth={8 * s} strokeLinejoin="round" />
+        {/* the face in the hood's deep shadow: it lies INSIDE the hood's opening (never a dark cloud round his head), and it lifts in three frames
+            as the hood goes (the moon reaching his face) */}
+        {shade > 0.01 && <g opacity={shade}>
+          <defs>
+            <filter id="s22sb" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation={16 * s} /></filter>
+            <clipPath id="s22sc"><ellipse cx={hx} cy={hc + 4 * s} rx={116 * s} ry={140 * s} /></clipPath>
+          </defs>
+          <g clipPath="url(#s22sc)"><ellipse cx={hx + 4 * s} cy={hc - 34 * s} rx={124 * s} ry={118 * s} fill="#07050A" filter="url(#s22sb)" /></g>
         </g>}
       </g>;
     }},
@@ -533,7 +551,8 @@ export const LiftsHim: Shot = ({t}) => {
     // the hand on the side away from Nicholas goes flat on his own chest on "promise"; the arm Nicholas holds is a little lifted by the hold
     const h = st.hands ?? {l: [-92, -217] as Pt, r: [92, -217] as Pt};
     const r: Pt = [mix(h.r[0], 30, promise), mix(h.r[1], -336, promise)], l: Pt = [h.l[0] - 6 * take * (1 - letGo), h.l[1] - 20 * take * (1 - letGo)];
-    return {...st, hinge: st.hinge + 12 * (1 - rise), hands: {l, r}, handShape: {...(st.handShape ?? {}), r: promise > 0.5 ? 'open' : 'relaxed'} as BodyState['handShape'],
+    // hem: 0 = no robe skew while he gets up (the skirt's lower half slid out to one side as a dark square panel)
+    return {...st, hem: 0, hinge: st.hinge + 12 * (1 - rise), hands: {l, r}, handShape: {...(st.handShape ?? {}), r: promise > 0.5 ? 'open' : 'relaxed'} as BodyState['handShape'],
       pitch: st.pitch + nod + mix(0.55, mix(-0.26, -0.03, up), lookUp), eyesClosed: 0.8 * (1 - lookUp)};
   };
   // where the father is on screen this frame (the same numbers the stage uses), so Nicholas's hand is solved onto his arm
@@ -541,7 +560,7 @@ export const LiftsHim: Shot = ({t}) => {
   const dadXf = () => actorXf(dadAdd(bodyAt(t, LIFT_PLAN, dctx), t), {x: dq.x, y: dq.y, scale: dS, frontK: 1});
   const people: P3[] = [
     {id: 'father', pos: DAD24, draw: (p: PP) => (
-      <BodyActor {...(RIGX as object)} kneelSoft beardOverArms={false} look={FATHER} x={p.x} y={p.y} scale={p.scale} t={t} seed={35} plan={LIFT_PLAN} view="front" turn={-0.3} shadow={false} darts={false} weight={false}
+      <BodyActor {...(RIGX as object)} kneelSoft fabric={0} beardOverArms={false} look={FATHER} x={p.x} y={p.y} scale={p.scale} t={t} seed={35} plan={LIFT_PLAN} view="front" turn={-0.3} shadow={false} darts={false} weight={false}
         life={{blink: 0, poseBlend: 'inertial'} as never} poseAdd={dadAdd} acting={never([[-1, 'grief'], [T.up - 0.2, 'relief'], [T.promise + 0.1, 'solemn']])} aim={[-0.55, mix(-0.5, -0.06, up)]}
         {...(never({trueHand: promise > 0.5 ? {r: {kind: 'rest', palm: [180, -70], point: -160}} : undefined}) as object)} />
     )},
@@ -553,7 +572,8 @@ export const LiftsHim: Shot = ({t}) => {
       const tgt = reachTo([94, -405], [(on[0] - p.x) / p.scale, (on[1] - py) / p.scale], 184);
       return <LampRig {...p} y={py} look={NICHOLAS_CLOAK} holy back t={t} seed={21} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
         turn={0.2} pitch={0.3 * take * (1 - up)} hands={{l: [-104, -222], r: [mix(104, tgt[0], take), mix(-222, tgt[1], take)]}}
-        handShape={never({l: 'relaxed', r: take > 0.6 ? (letGo > 0.45 ? 'open' : 'grip') : 'relaxed'})} />;
+        handShape={never({l: 'relaxed', r: 'relaxed'})}
+        trueHand={never({r: {...BEHIND, plan: [[-1, LAID_ON], [T.but3 + 0.36, CLOSED_ON], [T.promise + 0.04, LAID_ON]]}})} />;
     }},
   ];
   return <NStage t={t} cam={cam} seed="n24" preset={LYCIA_NIGHT} light="moon" close people={people}

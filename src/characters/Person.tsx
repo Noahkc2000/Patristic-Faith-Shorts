@@ -79,6 +79,8 @@ export type Look = {
   hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
+  /** opt-in 2026-12-23: 'full' = seen from BEHIND a bearded man shows a filled mass of beard at each side of the jaw (the default is two thin slivers, which read as two strands of hair) */
+  beardRear?: 'full';
   head?: 'none' | 'klobuk' | 'headcloth' | 'mantle' | 'diadem' | 'band' | 'zucchetto' | 'papalCap' | 'dogeCap' | 'turban' | 'crown' | 'phrygian' | 'pilleus' | 'santaCap'; // santaCap (2026-12-22, opt-in): fur band wrapping the brow, soft crown flopped to one side, a hanging bobble that swings by `headSwing` degrees // crown/phrygian (2026-12-16): WRAP the skull (band on an ellipse round the head, far side behind it) // turban = priestly linen turban (Exodus 28:39–40)
   helm?: 'nasal' | 'roman' | 'romanCrest' | 'bronze'; // bronze (2026-12-17, opt-in) = Iron Age domed bronze cap sitting HIGH on the skull: the forehead stays bare (1 Sam 17:5, 49) // roman = 1st-c. iron helmet (brow ridge, cheek pieces, neck guard); romanCrest = + a centurion's TRANSVERSE crest
   // ---- 1st-century Judea (src/lore/01_biblical_figures_and_attire.md §Sects; added 2026-12-07, all optional) ----
@@ -159,7 +161,9 @@ export type PersonProps = {
   /** opt-in TRUE-hand options per hand (only with CharacterStyleContext `handModel: 'true'`): kind (incl. 'hook', 'tripod', 'rest',
    *  'fan'), roll/pitch/flex/dev, gripD (held object diameter in rig units), curl, a timed `plan` of hand shapes (staggered
    *  fingers), size, slender. See .claude/skills/animation-physics/references/09_HANDS_MASTERY.md */
-  trueHand?: {l?: HandOpts & {kind?: AnyHandKind; size?: number}; r?: HandOpts & {kind?: AnyHandKind; size?: number}};
+  /** `mirror` (opt-in 2026-12-23): draw this hand as the OTHER hand of the body. A figure seen from BEHIND (`back`) has its real right hand on
+   *  the right of the picture; without it the thumb of a hand whose back we see is on the wrong side. */
+  trueHand?: {l?: HandOpts & {kind?: AnyHandKind; size?: number; mirror?: boolean}; r?: HandOpts & {kind?: AnyHandKind; size?: number; mirror?: boolean}};
   /** opt-in (2026-12-14): rounder, sloped shoulders (deltoid curve) instead of the boxy robe corner. Subtle. */
   roundShoulders?: boolean;
   /** opt-in (mastery 2026-12-17): turn on `arms: 'real'` for this person only (see CharacterStyleContext). */
@@ -2729,6 +2733,7 @@ export const Person: React.FC<PersonProps> = ({
    *  the FRONT layer (drawn after the prop), clipped at the wrist line so they never cover the cuff. */
   const trueHandLayers = (H: Pt, ang: number, side: number, bareW?: number) => {
     const o = (side < 0 ? trueHand?.l : trueHand?.r) ?? {};
+    const gs = o.mirror ? -side : side;   // which hand of a body the SHAPE is (the arm it is on stays `side`)
     const kind = trueKind(o.kind ?? handKind(side));
     const held = (side < 0 ? hold?.l : hold?.r) !== undefined;
     const palm = !!(side < 0 ? palmOut?.l : palmOut?.r);
@@ -2741,21 +2746,21 @@ export const Person: React.FC<PersonProps> = ({
     const wrap180 = (a: number) => ((((a + 180) % 360) + 360) % 360) - 180;
     if (o.palm && o.roll === undefined) {
       // the palm faces a direction in the picture: only the forearm's roll can do that
-      const s = side * Math.sin((o.palm[0] - ang) * D2R), cam = (o.palm[1] ?? 0) * D2R;
+      const s = gs * Math.sin((o.palm[0] - ang) * D2R), cam = (o.palm[1] ?? 0) * D2R;
       pose = {...pose, roll: Math.atan2(s * Math.cos(cam), -Math.sin(cam)) * R2D};
     }
     if (o.aim !== undefined) {
       // a held shaft: line the grip up with it. Search the wrist (deviation, flexion, inside their limits) and which side of
       // the hand shows; prefer the thumb toward the shaft's upper end.
-      const want = side * (o.aim - ang), f0 = pose.flex;
+      const want = gs * (o.aim - ang), f0 = pose.flex;
       const lineOff = (a: number) => { const v = (((a - want) % 180) + 180) % 180; return Math.min(v, 180 - v); };
       let best = {roll: pose.roll, dev: pose.dev, flex: pose.flex}, bc = Infinity;
       for (const roll of o.roll !== undefined ? [pose.roll] : [pose.roll, 180 - pose.roll]) {
         for (let dv = o.dev !== undefined ? pose.dev : -38; dv <= (o.dev !== undefined ? pose.dev : 26); dv += 2) {
           for (let fx = o.flex !== undefined ? f0 : -44; fx <= (o.flex !== undefined ? f0 : 44); fx += 4) {
             const [a, len] = viewAxis({dev: dv, flex: fx, roll, pitch: pose.pitch}, 'y');
-            const scr = (ang + side * a) * D2R;   // where the thumb side of the grip points in the picture
-            const thumbCost = o.thumbTo !== undefined ? Math.abs(wrap180(ang + side * a - o.thumbTo)) * 0.5 : 34 * Math.max(0, Math.sin(scr) + 0.15);
+            const scr = (ang + gs * a) * D2R;   // where the thumb side of the grip points in the picture
+            const thumbCost = o.thumbTo !== undefined ? Math.abs(wrap180(ang + gs * a - o.thumbTo)) * 0.5 : 34 * Math.max(0, Math.sin(scr) + 0.15);
             const c = lineOff(a) + Math.abs(dv) * 0.1 + Math.abs(fx - f0) * 0.16 + thumbCost + (len < 0.45 ? 40 : 0);
             if (c < bc) { bc = c; best = {roll, dev: dv, flex: fx}; }
           }
@@ -2765,7 +2770,7 @@ export const Person: React.FC<PersonProps> = ({
       aimErr = lineOff(viewAxis(pose, 'y')[0]);
     } else if (o.point !== undefined) {
       // the fingers point a direction in the picture: bend the wrist toward it as far as it goes
-      const want = side * (o.point - ang), f0 = pose.flex, d0 = pose.dev;
+      const want = gs * (o.point - ang), f0 = pose.flex, d0 = pose.dev;
       let best = {dev: pose.dev, flex: pose.flex}, bc = Infinity;
       for (let dv = o.dev !== undefined ? d0 : -38; dv <= (o.dev !== undefined ? d0 : 26); dv += 2) {
         for (let fx = o.flex !== undefined ? f0 : -66; fx <= (o.flex !== undefined ? f0 : 66); fx += 3) {
@@ -2789,7 +2794,7 @@ export const Person: React.FC<PersonProps> = ({
     // upper left); turned into this hand's own frame (rotated by the forearm, mirrored for the other side)
     const fleshOn = styleCtx.handLook === 'flesh';
     const aR = ang * D2R, sx = 0.3, sy = 0.954;
-    const flesh = fleshOn ? {down: [sx * Math.cos(aR) + sy * Math.sin(aR), (-sx * Math.sin(aR) + sy * Math.cos(aR)) * side] as Pt,
+    const flesh = fleshOn ? {down: [sx * Math.cos(aR) + sy * Math.sin(aR), (-sx * Math.sin(aR) + sy * Math.cos(aR)) * gs] as Pt,
       ...(bareW !== undefined ? {wrist: {back: 16, w: bareW, ink: OUT}} : {})} : undefined;
     const d = drawTrueHand(pose, {skin: look.skin, shade: look.skinShade ?? '#00000040', ink: INK, L, uid: `${uid}th`, inkW, innerW, detail, seam: hdm !== undefined, flesh}, held, key);
     const marks = probe ? (() => {
@@ -2799,7 +2804,7 @@ export const Person: React.FC<PersonProps> = ({
         across: Math.round(fingersAcross(pose)), palm: Math.round(palmFacing(pose) * 100) / 100, anchor: pose.anchor, aim: o.aim ?? o.point, shaft: o.aim !== undefined, flex: Math.round(pose.flex), ang: Math.round(ang), aimErr: aimErr === undefined ? undefined : Math.round(aimErr * 10) / 10,
         front: d.digits.filter((dg) => dg.front).map((dg) => dg.finger)}} pts={pts} />;
     })() : null;
-    const inner = pose.anchor === 'wrist' ? `translate(-16 0) scale(1 ${side})` : `scale(1 ${side}) translate(${-d.anchor[0]} ${-d.anchor[1]})`;
+    const inner = pose.anchor === 'wrist' ? `translate(-16 0) scale(1 ${gs})` : `scale(1 ${gs}) translate(${-d.anchor[0]} ${-d.anchor[1]})`;
     const tr = `translate(${H[0]} ${H[1]}) rotate(${ang})`;
     const cid = `${uid}thc${key}`;
     return {
@@ -3023,7 +3028,18 @@ export const Person: React.FC<PersonProps> = ({
             }
             return null;
           })()}
-          {look.beard && look.beard !== 'none' && ['long', 'medium', 'pointed', 'forked'].includes(look.beard) && (
+          {look.beard && look.beard !== 'none' && look.beardRear === 'full' && [-1, 1].map((sd) => {
+            // the beard seen from behind: it stands out past the jaw at each side, under the ear, and wraps in toward the neck
+            const bc = look.beardColor ?? '#3a2a1e', bd = mixHex(bc, '#000000', 0.24), X = (v: number) => sd * v;
+            return (
+              <g key={`br${sd}`}>
+                <path d={`M ${X(108)} ${HY + 40} C ${X(138)} ${HY + 46}, ${X(144)} ${HY + 96}, ${X(118)} ${HY + 126} C ${X(104)} ${HY + 142}, ${X(74)} ${HY + 142}, ${X(56)} ${HY + 126} C ${X(62)} ${HY + 96}, ${X(86)} ${HY + 64}, ${X(108)} ${HY + 40} Z`} fill={bc} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+                <path d={`M ${X(114)} ${HY + 62} C ${X(124)} ${HY + 84}, ${X(120)} ${HY + 108}, ${X(102)} ${HY + 124}`} fill="none" stroke={bd} strokeWidth={5} strokeLinecap="round" opacity={0.7} />
+                <path d={`M ${X(98)} ${HY + 72} C ${X(104)} ${HY + 92}, ${X(96)} ${HY + 112}, ${X(82)} ${HY + 124}`} fill="none" stroke={bd} strokeWidth={4} strokeLinecap="round" opacity={0.55} />
+              </g>
+            );
+          })}
+          {look.beard && look.beard !== 'none' && look.beardRear !== 'full' && ['long', 'medium', 'pointed', 'forked'].includes(look.beard) && (
             <g fill={look.beardColor ?? '#3a2a1e'} stroke={INK} strokeWidth={5}>
               <path d={`M ${-HR + 6} ${HY + 50} Q ${-HR - 6} ${HY + 110} ${-HR + 30} ${HY + 140} Z`} />
               <path d={`M ${HR - 6} ${HY + 50} Q ${HR + 6} ${HY + 110} ${HR - 30} ${HY + 140} Z`} />

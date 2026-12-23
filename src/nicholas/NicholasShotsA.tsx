@@ -108,11 +108,12 @@ const BLANKETS = [['#7A5A44', '#5A4030', '#987458', '#D2B078'], ['#5E6474', '#46
 /** the sleepers, drawn as ONE figure group, the farthest girl first; a thin wool blanket over each from the chest down.
     Each girl is the standing rig laid down in the picture: turned so its head points along her body's line on the mat,
     squeezed along that line by the view (a girl seen from her feet is short, never thin). `n` = how many are on the mat. */
-const sleepers = (cam: Cam3, t: number, n = 3): P3 => ({
-  id: 'sleepers', pos: [ROOM.mat[0], 0, ROOM.mat[2]], noShadow: true, draw: () => (
+const sleepers = (cam: Cam3, t: number, n = 3, dz = 0): P3 => ({
+  id: 'sleepers', pos: [ROOM.mat[0], 0, ROOM.mat[2] + dz], noShadow: true, draw: () => (
     <g>
+      <defs><filter id="slpsh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation={16} /></filter></defs>
       {SLEEP.slice(3 - n).map((g, i) => {
-        const feet: V3 = [g.x, 0.07, g.zf], head: V3 = [g.x, 0.07, g.zf - g.h * 0.93], mid: V3 = [g.x, 0.07, g.zf - g.h * 0.46];
+        const zf = g.zf + dz, feet: V3 = [g.x, 0.07, zf], head: V3 = [g.x, 0.07, zf - g.h * 0.93], mid: V3 = [g.x, 0.07, zf - g.h * 0.46];
         const f = scr(cam, feet), hd = scr(cam, head), m = scr(cam, mid), len = Math.hypot(hd.x - f.x, hd.y - f.y);
         const sw = (m.ppm * g.h * 0.93) / 700, ky = Math.min(1, len / (700 * sw));
         const ang = (Math.atan2(hd.y - f.y, hd.x - f.x) * 180) / Math.PI + 90 + g.tilt;   // the rig's up -> toward the head
@@ -120,10 +121,14 @@ const sleepers = (cam: Cam3, t: number, n = 3): P3 => ({
         const br = 1 + 0.02 * Math.sin(t * 1.6 + i * 2.1);
         return {depth: m.depth, el: (
           <g key={g.seed} transform={`translate(${f.x.toFixed(1)} ${f.y.toFixed(1)}) rotate(${ang.toFixed(2)}) translate(${(lsg * lift).toFixed(1)} 0) scale(1 ${ky.toFixed(4)})`}>
+            {/* her weight on the mat: a soft shadow under her whole length, on the side away from the lamp (what lies on a floor shades it) */}
+            <g transform={`scale(${sw.toFixed(4)})`} filter="url(#slpsh)" opacity={0.3}>
+              <path d="M -150 40 C -190 -80, -196 -260, -176 -420 C -180 -520, -120 -560, -40 -556 L 40 -500 L 60 30 Z" fill="#1A1008" />
+            </g>
             {/* the bolster under her head: a rolled cloth, wider than the head, low under the cheeks (never a disc round it) */}
             <g transform={`scale(${sw.toFixed(4)})`}>
-              <path d="M -196 -452 C -214 -500, -150 -530, -60 -526 L 60 -526 C 150 -530, 214 -500, 196 -452 C 180 -410, 80 -404, 0 -404 C -80 -404, -180 -410, -196 -452 Z" fill="#B4A586" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
-              <path d="M -150 -440 C -120 -424, -60 -416, -10 -416" fill="none" stroke="#8E8066" strokeWidth={7} strokeLinecap="round" opacity={0.7} />
+              <path d="M -166 -452 C -182 -500, -130 -530, -56 -526 L 56 -526 C 130 -530, 182 -500, 166 -452 C 152 -410, 70 -404, 0 -404 C -70 -404, -152 -410, -166 -452 Z" fill="#B4A586" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+              <path d="M -126 -440 C -100 -424, -54 -416, -10 -416" fill="none" stroke="#8E8066" strokeWidth={7} strokeLinecap="round" opacity={0.7} />
             </g>
             <LampRig x={0} y={0} scale={sw} look={g.look} t={t} seed={g.seed} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}} eyesClosed={1}
               acting={never([[-1, 'peaceful']])} hands={{l: [-60, -300], r: [70, -300]}} handShape={never({l: 'relaxed', r: 'relaxed'})} />
@@ -267,6 +272,10 @@ const C6B: Cam3 = {pos: [0.45, 2.05, -0.5], target: [-2.0, -0.3, -3.45], fov: 54
 /** the dry wreath and the saffron veil hang on a peg on the west wall, above the mat (made ready; never worn) */
 const PEG: V3 = [ROOM.x0 + 0.02, 1.35, -3.45];
 const SANDALS6: [number, number, number, number][] = [[-2.34, 0.9, 0.3, 1], [-1.93, 0.96, -0.22, 0.93], [-1.53, 0.9, 0.34, 0.86]];
+/** owner 2026-12-23 ("make them look more realistically lying on the floor ... the direction of sleep"): the mat lay against the back wall, so each
+    head and bolster was drawn ON the wall and the girls read as propped up against it. The mat and the three on it are 0.34 m out from the wall:
+    floor shows beyond their heads, and each has her own soft shadow on the mat. The camera and the pan are the first version's. */
+const MAT6 = 0.34;
 export const Tablet: Shot = ({t}) => {
   const k = ease((t - (T.three - 0.5)) / 0.5), cam0 = mixCam(C6A, C6B, k);
   const cam = drift(cam0, c01((t - CUT.s6) / (CUT.s7 - CUT.s6)), [-0.05, 0.02, 0.06]);
@@ -281,18 +290,18 @@ export const Tablet: Shot = ({t}) => {
           handShape={never({l: 'relaxed', r: fist > 0.5 ? 'fist' : 'relaxed'})} trueHand={never({l: OVER_EYE_L, r: fist > 0.5 ? {kind: 'fist', palm: [90, -66]} : ON_TABLE})} />
       );
     }),
-    sleepers(cam, t),
+    sleepers(cam, t, 3, MAT6),
     // the veil hangs on the back wall, so it is sorted by its depth and drawn BEHIND the father and the girls
     {id: 'veil', pos: [PEG[0], 0, PEG[2]], raw: true, noShadow: true, draw: () => { const pg = scr(cam, PEG); return <VeilOnPeg x={pg.x} y={pg.y} s={pg.ppm} sway={1.0 * Math.sin(t * 0.9)} />; }},
     // three pairs of sandals left at the mat's edge, toes toward the mat: flat drawings on the floor (three little boxes read as wooden blocks)
-    {id: 'sandals', pos: [-1.93, 0, ROOM.mat[2] + 0.92], raw: true, noShadow: true, draw: () => <g>{SANDALS6.map(([x, dz, r, s], i) => <FloorSandals key={i} cam={cam} at={[x, ROOM.mat[2] + dz]} rot={r} s={s} />)}</g>},
+    {id: 'sandals', pos: [-1.93, 0, ROOM.mat[2] + 0.92], raw: true, noShadow: true, draw: () => <g>{SANDALS6.map(([x, dz, r, s], i) => <FloorSandals key={i} cam={cam} at={[x, ROOM.mat[2] + MAT6 * 0.62 + dz]} rot={r} s={s} />)}</g>},
   ];
   // the pan carries the father out to the right: once only a sliver of him would be left at the frame's edge he is taken out
   // (the first version held a 40 px strip of his sleeve at the edge for the whole of the girls' framing)
   const people = scr(cam, [ROOM.seat[0] - 0.4, 1.0, ROOM.seat[2]]).x > 990 ? all.slice(1) : all;
   return (
     <NStage t={t} cam={cam} seed="a6" preset={ROOM_LAMP} light="lamp" lamps={roomLamp(0.8 + 0.2 * Math.sin(t * 7) * Math.sin(t * 2.3))} lampsOnly dim={0.35} sky={false}
-      people={people} set={<PoorRoom t={t} lamp={0.35}><PoorTable t={t} lamp={0.3} /><DaughtersCorner /></PoorRoom>}
+      people={people} set={<PoorRoom t={t} lamp={0.35} matZ={ROOM.mat[2] + MAT6}><PoorTable t={t} lamp={0.3} /><DaughtersCorner matZ={ROOM.mat[2] + MAT6} /></PoorRoom>}
       over={<TabletArt cam={cam} />}>
       <Label text="THREE DAUGHTERS" at={10.9} until={CUT.s7} x={684} y={236} anchor="middle" size={52} t={t} g="dowry" />
       <Label text="NO DOWRY" at={10.9} until={CUT.s7} x={684} y={302} anchor="middle" size={52} t={t} g="dowry" />
@@ -481,7 +490,7 @@ export const AtNight: Shot = ({t}) => {
         {...({headAdd: [lr.headAdd[0] * kf, lr.headAdd[1]], life: {...lr.life, feet: {...ft, l: {...ft.l, fwd: ft.l.fwd * kf}, r: {...ft.r, fwd: ft.r.fwd * kf}, armL: ft.armL * 0.5, armR: ft.armR * 0.5, travel: 1}}} as object)} />;
     }},
   ];
-  return <NStage t={t} cam={cam} seed="a10" preset={LYCIA_NIGHT} light="moon" people={people} set={<Lane t={t} hour="night" lowLamp={0} />} />;
+  return <NStage t={t} cam={cam} seed="a10" preset={LYCIA_NIGHT} light="moon" people={people} set={<Lane t={t} hour="night" lowLamp={0} calmFrom={[C10A.pos[0], C10A.pos[2]]} />} />;
 };
 
 /* ============================================================================================================ S11 THE GOLD */

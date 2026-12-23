@@ -9,7 +9,8 @@
    4. BEDROOM: tonight, a child's bedroom: a wide window on the night, a tree with lights.
    2D people are painted OVER the 3D set, so nothing here is something a person stands behind (those pieces are exported
    separately for the stage's `front` layer: PoorTable, NickChest). */
-import React from 'react';
+import React, {useMemo} from 'react';
+import {Line} from '@react-three/drei';
 import {InkBox, InkCylinder, V3} from '../engine/Stylized3DEnvironment';
 import {Beams, Bench, BoxHouse, Card, DoorLeaf, FieldWall, FlatBox, FlatRoof, Ground, Heap, LampNiche, LightPool, OilLamp, Paving, ReedMat, Scatter, Stool, Vessel, Wall} from '../engine/sets/Kit';
 import {CanopyTree, MountainRange} from '../engine/NatureKit';
@@ -118,15 +119,74 @@ export const LowHouse: React.FC<{t: number; lamp?: number; door?: number; /** 0.
   );
 };
 
+/** THE LANE'S TWO ENDS (owner 2026-12-23: "make the end of the pathway complete ... im not sure what it would realistically lead to").
+    A lane in a walled Lycian town does not run out into nothing: it meets another street. WEST (the way Nicholas goes home, past his own
+    door): a house built across the lane, with a round-arched passage under its upper room that leads through to the next street (a
+    lamp burns somewhere beyond it), cypresses behind its roof, the hills. EAST: a garden wall with a plank gate, an olive over it, a
+    house and the hills behind. Both are OUR choice: the Life names no street. */
+const LaneEnds: React.FC<{t: number; night: boolean; far: string; haze: string}> = ({t, night, far, haze}) => {
+  const J = {course: 0.46, block: 0.95, color: '#7E745E', opacity: 0.5, w: 0.02};
+  return (
+    <group>
+      {/* ---- west */}
+      <Wall a={[-31, 8.2]} b={[-31, -3.4]} h={6.3} t={0.5} color="#BDB198" tex="stone" seed={61} noClouds joints={J}
+        openings={[{at: 6.0, w: 2.1, h: 3.1, arch: true, fill: night ? '#0E101C' : '#2A241C'}, {at: 2.6, w: 0.6, h: 0.95, y: 3.9, fill: '#12141E'}, {at: 9.4, w: 0.6, h: 0.95, y: 3.9, fill: '#12141E'}]} />
+      {/* a flat roof with a low parapet, as on the lane's other houses (a red tiled slope here drew a red bar beside Nicholas's head in the hood shot) */}
+      <InkBox pos={[-34.2, 3.15, 2.4]} size={[5.8, 6.3, 11.4]} color={STONE_D} kind="painted" tex="stone" />
+      <InkBox pos={[-30.95, 6.4, 2.4]} size={[0.9, 0.22, 12.0]} color={STONE_D} kind="painted" tex="stone" />
+      {/* the arch's ring of cut stones, a worn step, the lamp of the street beyond */}
+      <InkBox pos={[-30.68, 0.07, 2.2]} size={[0.7, 0.14, 2.7]} color={STONE_D} kind="painted" tex="stone" edge={3} />
+      {night && <LightPool pos={[-30.9, 1.15, 2.2]} rot={[0, Math.PI / 2, 0]} r={1.05} color="#FFB060" amt={0.3} />}
+      {night && <LightPool pos={[-29.6, 0.03, 2.2]} r={1.6} color="#FFB45E" amt={0.16} />}
+      <CanopyTree pos={[-38.6, 0, -1.6]} s={1.75} seed={71} kind="cypress" t={t} />
+      <CanopyTree pos={[-39.4, 0, 5.4]} s={1.5} seed={72} kind="cypress" t={t} />
+      <group rotation={[0, Math.PI / 2, 0]}><MountainRange z={-84} x0={-70} x1={70} base={0} amp={20} seed={14} {...({color: far, haze} as object)} /></group>
+      {/* ---- east */}
+      <Wall a={[27.6, -3.2]} b={[27.6, 8.2]} h={2.7} t={0.45} color={PLASTER} tex="plaster" seed={63} noClouds openings={[{at: 5.4, w: 1.3, h: 2.05, fill: '#3A2A1A'}]} />
+      <InkBox pos={[27.6, 2.76, 2.5]} size={[0.62, 0.12, 11.5]} color={STONE_D} kind="painted" tex="stone" edge={3} />
+      <InkBox pos={[27.36, 2.12, 2.2]} size={[0.14, 0.14, 1.7]} color={WOOD} kind="painted" tex="wood" edge={3} shadow={false} />
+      <CanopyTree pos={[30.4, 0, 5.6]} s={1.15} seed={73} kind="olive" t={t} />
+      <BoxHouse pos={[34.5, 0, 0.6]} w={9} d={6} h={4.4} rotY={-Math.PI / 2} color="#B8AC94" tex="stone" course={0.45} seed={9} door={null} windows={0} />
+      <CanopyTree pos={[39.5, 0, -3.5]} s={1.6} seed={74} kind="cypress" t={t} />
+      <group rotation={[0, -Math.PI / 2, 0]}><MountainRange z={-84} x0={-70} x1={70} base={0} amp={17} seed={15} {...({color: far, haze} as object)} /></group>
+    </group>
+  );
+};
+
+/** the lane's paving joints for ONE camera position (owner 2026-12-23: the floor "flashing" at 0:17). A joint is a line 1.6 cm wide: far
+    from the lens the short joints that lie ACROSS the view are thinner than a pixel and flicker as the camera moves. So they are drawn
+    only near `from` (the camera's place on the ground) and thin out with distance; the long joints that run along the lane stay. */
+const CalmJoints: React.FC<{x0: number; x1: number; z0: number; z1: number; size: [number, number]; seed: number; from: [number, number]; near?: number; far?: number}> = ({x0, x1, z0, z1, size, seed, from, near = 8, far = 17}) => {
+  const pts = useMemo(() => {
+    const h = (a: number, b: number) => { const v = Math.sin(a * 127.1 + b * 311.7 + seed * 74.7) * 43758.5453; return v - Math.floor(v); };
+    const p: [number, number, number][] = [], yy = 0.012;
+    const rows = Math.max(1, Math.round((z1 - z0) / size[1])), dz = (z1 - z0) / rows;
+    for (let r = 1; r < rows; r++) { const z = z0 + r * dz; p.push([Math.max(x0, from[0] - 34), yy, z], [Math.min(x1, from[0] + 34), yy, z]); }
+    for (let r = 0; r < rows; r++) {
+      let x = x0 + (r % 2 ? size[0] * 0.5 : 0) + h(r, 1) * size[0] * 0.3;
+      for (let i = 0; x < x1 - 0.2; i++) {
+        const d = Math.hypot(x - from[0], z0 + (r + 0.5) * dz - from[1]), keep = d <= near ? 1 : d >= far ? 0 : 1 - (d - near) / (far - near);
+        if (x > x0 + 0.2 && h(r * 13 + i, 7) < keep) p.push([x, yy, z0 + r * dz], [x, yy, z0 + (r + 1) * dz]);
+        x += size[0] * (0.75 + h(r, i + 2) * 0.55);
+      }
+    }
+    return p;
+  }, [x0, x1, z0, z1, size[0], size[1], seed, from[0], from[1], near, far]);   // eslint-disable-line react-hooks/exhaustive-deps
+  return <Line points={pts} segments worldUnits lineWidth={0.016} color="#6C6659" transparent opacity={0.55} />;
+};
+
 /** THE LANE with both houses, the neighbours along it, the field wall and trees across it, and the hills of Lycia. */
 export const Lane: React.FC<{t: number; hour?: Hour; nickLit?: number; nickDoor?: number; lowLamp?: number; lowDoor?: number; lowSpill?: number; lowBeams?: boolean; /** false = no trees across the lane (a shot where one would stand behind a head) */ trees?: boolean;
-  /** false = the field wall across the lane is left out (a camera that stands back where it runs would look through it) */ fieldWall?: boolean; /** how far the lane's paving runs toward the camera (m) */ paveTo?: number; children?: React.ReactNode}> =
-({t, hour = 'night', nickLit = 1, nickDoor = 0, lowLamp = 0.4, lowDoor = 0, lowSpill = 0, lowBeams = true, trees = true, fieldWall = true, paveTo = LANE.z1, children}) => {
+  /** false = the field wall across the lane is left out (a camera that stands back where it runs would look through it) */ fieldWall?: boolean; /** how far the lane's paving runs toward the camera (m) */ paveTo?: number;
+  /** the camera's place on the ground [x, z]: the paving's joints are thinned with distance from it (a long view down the lane: no flicker) */ calmFrom?: [number, number]; children?: React.ReactNode}> =
+({t, hour = 'night', nickLit = 1, nickDoor = 0, lowLamp = 0.4, lowDoor = 0, lowSpill = 0, lowBeams = true, trees = true, fieldWall = true, paveTo = LANE.z1, calmFrom, children}) => {
   const night = hour === 'night', far = night ? '#2A3460' : hour === 'dawn' ? '#9AA0B0' : '#A8B8C8', haze = night ? '#26305A' : hour === 'dawn' ? '#B4B8C4' : '#D8E2EA';
   return (
     <group>
       <Ground x0={-70} x1={70} z0={-90} z1={60} color={night ? '#8C8672' : '#B8A888'} tex="sand" noClouds />
-      <Paving x0={-40} x1={40} z0={LANE.z0} z1={paveTo} size={[0.95, 0.7]} color="#B4AA94" tex="stone" seed={5} noClouds />
+      <Paving x0={-40} x1={40} z0={LANE.z0} z1={paveTo} size={[0.95, 0.7]} color="#B4AA94" tex="stone" seed={5} noClouds joints={!calmFrom} />
+      {calmFrom && <CalmJoints x0={-40} x1={40} z0={LANE.z0} z1={paveTo} size={[0.95, 0.7]} seed={5} from={calmFrom} />}
+      <LaneEnds t={t} night={night} far={far} haze={haze} />
       {/* the moon lies on the stones of the lane (night): the ground has a light side and is never one flat tone */}
       {night && <LightPool pos={[-0.4, 0.028, 2.3]} r={4.2} color="#AFC0FF" amt={0.22} />}
       <NickHouse t={t} lit={night ? nickLit : 0} door={nickDoor} />
@@ -161,7 +221,7 @@ export const ROOM = {x0: -3.1, x1: 3.1, z0: -4.3, z1: -0.4, h: 2.5,
   land: [-0.75, 0, -1.55] as V3, watch: [-2.2, 0, -0.95] as V3};
 
 /** `lamp` 0..1: the lamp niche on the back wall burns; `moon`: a square of moonlight on the floor (its centre x, z), or none */
-export const PoorRoom: React.FC<{t: number; lamp?: number; moon?: [number, number] | null; door?: number; east?: boolean; /** the window's timber and the fallen plaster by the front wall (the watch shots) */ dress?: boolean; /** the water jar by the front wall (only in a framing that holds it whole) */ dressJar?: boolean; children?: React.ReactNode}> = ({t, lamp = 0.5, moon = null, door = 0, east = false, dress = false, dressJar = false, children}) => {
+export const PoorRoom: React.FC<{t: number; lamp?: number; moon?: [number, number] | null; door?: number; east?: boolean; /** the sleeping mat's middle along z (default: against the back wall) */ matZ?: number; /** the window's timber and the fallen plaster by the front wall (the watch shots) */ dress?: boolean; /** the water jar by the front wall (only in a framing that holds it whole) */ dressJar?: boolean; children?: React.ReactNode}> = ({t, lamp = 0.5, moon = null, door = 0, east = false, matZ = ROOM.mat[2], dress = false, dressJar = false, children}) => {
   // with the lamp out the plaster is read by moonlight: blue-grey (warm plaster under a blue light went grey-brown)
   const R = ROOM, cool = !!moon && lamp < 0.05, wall = cool ? '#8E96B8' : '#A89878', wallD = cool ? '#747CA0' : '#8C7E62';
   return (
@@ -180,8 +240,8 @@ export const PoorRoom: React.FC<{t: number; lamp?: number; moon?: [number, numbe
       <InkCylinder pos={[2.45, 0.16, R.z0 + 0.5]} rot={[0, 0.5, Math.PI / 2]} r={0.16} rTop={0.1} h={0.42} seg={12} color="#B07A4E" kind="toon" />
       <LampNiche pos={[R.lamp[0], 1.3, R.z0 + 0.02]} t={t} lit={lamp > 0.05} seed={2} wall={wall} pool={lamp > 0.05 ? 0.9 * lamp : 0} />
       {/* the sleeping mat in the back corner; straw on the floor */}
-      <ReedMat pos={[R.mat[0], 0.02, R.mat[2]]} size={[2.4, 1.45]} color="#A8946A" />
-      <Scatter x0={R.x0 + 0.3} x1={R.x1 - 0.3} z0={R.z0 + 0.3} z1={R.z1 - 0.3} n={34} seed={5} kind="straw" avoid={(x, z) => Math.abs(x - R.mat[0]) < 1.3 && z < R.mat[2] + 0.8} />
+      <ReedMat pos={[R.mat[0], 0.02, matZ]} size={[2.4, 1.45]} color="#A8946A" />
+      <Scatter x0={R.x0 + 0.3} x1={R.x1 - 0.3} z0={R.z0 + 0.3} z1={R.z1 - 0.3} n={34} seed={5} kind="straw" avoid={(x, z) => Math.abs(x - R.mat[0]) < 1.3 && z < matZ + 0.8} />
       {/* the moonlight that comes through the small window */}
       {moon && <LightPool pos={[moon[0], 0.03, moon[1]]} r={0.62} color="#A9BEFF" amt={0.62} />}
       {moon && <LightPool pos={[R.win.x, R.win.y + R.win.h / 2, R.z1 + 0.02]} rot={[0, Math.PI, 0]} r={0.75} color="#93A8F0" amt={0.4} />}
@@ -223,11 +283,11 @@ export const EmptyChest: React.FC<{pos: V3; rotY?: number; /** false = the lid i
 );
 /** the daughters' corner of the room, kept SMALL (owner 2026-12-22: "it can stay simple", "minimal enhancements"): the lamp's light lying on the
     mat, and three pairs of sandals in a row at its foot (theirs: they are asleep). Placed for the shot's own camera: all three pairs clear of the captions. */
-export const DaughtersCorner: React.FC = () => {
+export const DaughtersCorner: React.FC<{matZ?: number}> = ({matZ = ROOM.mat[2]}) => {
   const R = ROOM;
   return (
     <group>
-      <LightPool pos={[R.mat[0] + 0.3, 0.035, R.mat[2] - 0.1]} r={1.9} color="#FFC078" amt={0.34} />
+      <LightPool pos={[R.mat[0] + 0.3, 0.035, matZ - 0.1]} r={1.9} color="#FFC078" amt={0.34} />
     </group>
   );
 };

@@ -31,7 +31,7 @@ export const SANTA: Look = lampLook({skin: SKIN, skinShade: SKIN_S, robe: '#C220
 /** THE FATHER, about 50: "from being well-off to extreme indigence" (Life, sec. 10). Grey hair and beard, a once-good tunic
     now faded, a thin tired face. Not holy: he may weep and run. */
 export const FATHER: Look = lampLook({skin: '#C89A70', skinShade: '#A87A52', robe: '#8C7C64', robeShade: '#6C5E4A', sleeves: 'normal', sleeveColor: '#8C7C64',
-  stripes: '#6A5444', belt: '#4A3220', hair: '#77706A', hairStyle: 'short', beard: 'medium', beardColor: '#8A827A', feet: '#6A4A2E',   // soft low leather shoes, worn pale (he stayed up dressed to catch the giver; closed leather shoes are found in the Roman East of the 200s)
+  stripes: '#6A5444', belt: '#4A3220', hair: '#77706A', hairStyle: 'short', beard: 'medium', beardColor: '#8A827A', beardRear: 'full', feet: '#6A4A2E',   // soft low leather shoes, worn pale (he stayed up dressed to catch the giver; closed leather shoes are found in the Roman East of the 200s)
  
   face: {eyeGap: 44, eyeScale: 0.92, eyeShape: 'almond', nose: 'long', stache: 'full', lines: true, brow: 1.1, blush: 0, smile: 0, hollowSoft: true}} as Look);
 
