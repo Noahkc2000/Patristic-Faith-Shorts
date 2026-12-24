@@ -76,9 +76,13 @@ def mm_of(arcmin, view_cm=30.0):
     return 2 * math.tan(math.radians(arcmin / 60) / 2) * view_cm * 10
 
 # Floors for the angle a CAPITAL LETTER'S HEIGHT fills at the eye, in minutes of arc. See EYE.md for each source.
-#   16' = the least for text that must be read at all (ISO 9241-303 and ANSI/HFES 100: "minimum 16 minutes of arc")
-#   20-22' = the preferred range for comfortable reading in the same standards
-#   For words that are on screen for a second or two while the picture moves, the craft floor is higher.
+#   16' = the least for text that must be read at all (ANSI/HFES 100-2007: "minimum 16 minutes of arc")
+#   22' to 30' = what the same standard says a character's height SHOULD be
+#   20' = OUR CHOICE for words a viewer has a second to read: between the standard's least and its preferred range
+#   30' = OUR CHOICE for words read at a glance while the picture moves: the top of the standard's preferred range
+# An angle needs a DISTANCE, and nobody has measured how far people hold a phone to watch Shorts: the checks ASSUME 30 cm
+# held close and 36 cm held far (measured means for phone use in general run from 29 to 36 cm). The floors move with it:
+# at 40 cm every floor is a ninth higher than at 36.
 FLOOR_ARCMIN = dict(any=16.0, comfortable=20.0, glance=30.0)
 # What each kind of text is FOR decides its floor: a caption is read at a glance by everyone; a note is read by those who pause.
 ROLE_FLOOR = dict(caption='glance', headline='glance', key='glance', verse='comfortable', label='comfortable', ref='any', note='any')

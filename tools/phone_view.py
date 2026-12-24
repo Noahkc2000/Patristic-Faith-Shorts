@@ -13,13 +13,16 @@
   python tools/phone_view.py <final.mp4> --upload         write <final>_upload.mp4: the same picture with the colour labels YouTube asks for
   python tools/phone_view.py --svg <path.svg>             the cover shapes as a text picture (the skill keeps one)
   python tools/phone_view.py --zones                      write tools/phone/cover_zones.json (the shapes as numbers, for tools/review_pack.py)
+  python tools/phone_view.py --card                       the numbers a new video is built to, and whether the phone card carries them
   python tools/phone_view.py --ruler                      make the test clip for the owner's phone (out/phone/ruler.mp4)
   python tools/phone_view.py --calibrate shot.png [--device di61] [--save]
                                                           read a screenshot of the ruler on a real phone: the true numbers
   python tools/phone_view.py --self-test
 
-Everything is written under out/phone/<name>/ (never committed). The phone pictures are a MODEL (tools/phone/geometry.py),
-built from YouTube's published pictures of the player, its web player and Apple's screen sizes: not screenshots.
+Everything is written under out/phone/<name>/ (never committed). The phone pictures are DRAWN from one table
+(tools/phone/geometry.py), set from two published measurements of the app on a 6.3 inch iPhone (October 2026), YouTube's
+own pictures of the player, its web player and Apple's screen sizes. They are not screenshots, and the owner's own phone
+has not been measured: `--ruler`, then `--calibrate`, does that.
 Skill: .claude/skills/phone-screen/. Research: docs/research/TOPTIER_2026-12/01_PHONE_TRUTH_RESEARCH.md.
 """
 import argparse, json, math, os, subprocess, sys, time
@@ -132,7 +135,9 @@ def do_grain(src, ats=None):
 # ---------------------------------------------------------------- --mm, --table ----------------------------------------------------------------
 def do_mm(values, view=(30.0, 36.0)):
     say('How big a height of N frame pixels is on the glass, and the angle it fills at the eye (minutes of arc; 60 = 1 degree).')
-    say(f'Floors for a CAPITAL letter: {eye.FLOOR_ARCMIN["any"]:.0f} = the least for any text, {eye.FLOOR_ARCMIN["comfortable"]:.0f} = comfortable, {eye.FLOOR_ARCMIN["glance"]:.0f} = read at a glance while the picture moves.\n')
+    say(f'Floors for a CAPITAL letter: {eye.FLOOR_ARCMIN["any"]:.0f} = the least for any text (ANSI/HFES 100-2007, which says characters SHOULD be 22 to 30); '
+        f'{eye.FLOOR_ARCMIN["comfortable"]:.0f} = our choice for a label or a verse; {eye.FLOOR_ARCMIN["glance"]:.0f} = our choice for words read at a glance while the picture moves.')
+    say(f'The distances are ASSUMED ({view[0]:.0f} cm held close, {view[1]:.0f} cm held far): nobody has measured how far people hold a phone to watch Shorts.\n')
     say(f'{"phone":8s} {"1 px":>9s}' + ''.join(f'   {v:>4.0f} px: {"mm":>5s} {"@%d cm" % view[0]:>7s} {"@%d cm" % view[1]:>7s}' for v in values))
     for dev in G.DEVICES:
         m = G.mm_per_px(dev); line = f'{dev:8s} {m:6.4f} mm'
@@ -155,9 +160,43 @@ def do_table(md=False):
         for r in rows:
             say(f'{r["dev"]:7s} {r["pt"][0]:>4d}x{r["pt"][1]:<4d} {r["mm_wide"]:5.1f} {r["mm_per_px"]:7.4f} {r["crop_side"]:8.1f} {r["crop_tb"]:7.1f} {r["status_y"]:7.0f} {r["corner"][0]:5.0f},{r["corner"][1]:<5.0f} {r["rail"][0]:6.0f},{r["rail"][1]:<5.0f} {r["rail_worst_y"]:7.0f} {r["meta_y"]:7.0f} {r["meta_worst_y"]:7.0f}')
     say('')
-    for k, what in [('modern', 'today\'s iPhones, one-line title (what most viewers see)'), ('iphones', 'EVERY iPhone class, one-line title (the FAIL level of the checks)'), ('worst', 'every phone, busiest UI (the WARN level)')]:
-        v = z[k]; say(f'{k:8s} {what}: side {v["side"]:.0f}, clock to y {v["top"]:.0f}, corner x > {v["corner_x"]:.0f} y < {v["corner_y"]:.0f}, buttons x > {v["rail_x"]:.0f} from y {v["rail_y"]:.0f}, title block from y {v["meta_y"]:.0f}')
+    for k, what in [('modern', 'iPhones from 6.1 inch up, the layout as measured (drawn red on the sheets)'), ('iphones', 'every notch / Dynamic Island iPhone, 5.4 to 6.9 inch, as measured (the FAIL level of the checks)'),
+                    ('worst', 'every phone incl. the 16:9 SE and a tall Android, the busiest view (the WARN level)')]:
+        v = z[k]; say(f'{k:8s} {what}: side {v["side"]:.0f}, clock to y {v["top"]:.0f}, corner x > {v["corner_x"]:.0f} y < {v["corner_y"]:.0f}, buttons x > {v["rail_x"]:.0f} from y {v["rail_y"]:.0f}, title block from y {v["meta_y"]:.0f}'
+                      + (f', back arrow x < {v["back_x"]:.0f}' if v['back_x'] else ''))
+    rd = G.READINGS['di63']; say(f'measured on a 6.3 inch iPhone, October 2026 (two readings): side {rd["side"][0]} and {rd["side"][1]}, top icons end at y {rd["icons_end"][0]} and {rd["icons_end"][1]}, '
+                                 f'buttons from x {rd["rail_x"][0]}, y {rd["rail_y"][0]} and x {rd["rail_x"][1]}, y {rd["rail_y"][1]}, text block from y {rd["block_y"][0]} (the owner\'s view) and words kept above y {rd["block_y"][1]} (a viewer, with a related-video pill)')
     say(f'Google\'s own template for vertical ADS: safe box x {G.AD_SAFE[0]} to {G.AD_SAFE[2]}, y {G.AD_SAFE[1]} to {G.AD_SAFE[3]} (stricter: ads carry more buttons).')
+
+CARD_FILES = ['.claude/skills/phone-screen/PHONE_CARD.md', 'docs/research/TOPTIER_2026-12/01_skill_text/phone-screen/PHONE_CARD.md']
+def card_tokens():
+    """The words a phone card must hold to agree with the table."""
+    b = G.build_to()
+    return [f'x {b["left"]} and x {b["right"]}', f'y {b["top"]}', f'y {b["top_row"]}', f'x {b["rail_x"]}', f'y {b["rail_y"]}', f'y {b["bottom"]}', f'y {b["cap_y0"]} to {b["cap_y1"]}', f'{b["cap_w"]} px']
+
+def card_state(path):
+    """(True, []) when the card at `path` carries every build-to number of the table, else (False, the missing ones); None when there is no file."""
+    if not os.path.exists(path): return None
+    t = ' '.join(open(path, encoding='utf-8').read().replace('**', '').split()); miss = [k for k in card_tokens() if k not in t]
+    return (not miss, miss)
+
+def do_card():
+    b = G.build_to(); z = G.zones()
+    say(f'THE NUMBERS A NEW VIDEO IS BUILT TO (tools/phone/geometry.py; the table was last changed {G.TABLE_FINAL})')
+    say(f'  words between x {b["left"]} and x {b["right"]}')
+    say(f'  nothing to read above y {b["top"]}')
+    say(f'  every word at the top starts at y {b["top_row"]} or lower, on either side')
+    say(f'  left of x {b["rail_x"]} from y {b["rail_y"]} down')
+    say(f'  nothing important below y {b["bottom"]}')
+    say(f'  caption band y {b["cap_y0"]} to {b["cap_y1"]}; a caption line ends at x {b["cap_right"]}, so it is {b["cap_w"]} px wide at most')
+    for k, what in [('iphones', 'a failed row (bare covers, 5.4 to 6.9 inch iPhones)'), ('worst', 'a warning (bare covers, the worst case)')]:
+        v = z[k]; say(f'{what}: side {v["side"]:.0f}, clock to y {v["top"]:.0f}, top right icons x > {v["corner_x"]:.0f} y < {v["corner_y"]:.0f}, buttons x > {v["rail_x"]:.0f} from y {v["rail_y"]:.0f}, text block from y {v["meta_y"]:.0f}'
+                      + (f', back arrow x < {v["back_x"]:.0f}' if v['back_x'] else ''))
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for f in CARD_FILES:
+        st = card_state(os.path.join(root, f))
+        say(f'{f}: ' + ('no such file' if st is None else 'IN STEP with the table' if st[0] else 'OUT OF STEP with the table (it does not say: ' + '; '.join(st[1]) + ')'))
+    return 0
 
 def do_diagram(src=None, at=None, out=None):
     fr = None
@@ -203,7 +242,8 @@ def do_ruler(fixed=False, out=None, dur=10):
     back = media.grab(out, dur / 2).astype(float); want = np.asarray(mock.ruler_frame()).astype(float)
     err = max(abs(back[482, 96 + i * 60 + 30] - g).max() for i, g in enumerate(mock.RULER_GREYS)); errc = max(abs(back[807, 96 + i * 90 + 45] - np.array(c)).max() for i, c in enumerate(mock.RULER_COLOURS))
     say(f'       colours inside the file, read back: grey steps within {err:.0f} of 255, colour patches within {errc:.0f}' + ('' if max(err, errc) <= 4 else '   WARN  more than 4: the file is not a clean test picture'))
-    say('Upload it as a PRIVATE Short, open it in the YouTube app on the iPhone, take a screenshot, then: python tools/phone_view.py --calibrate <screenshot>'); return out
+    say('Upload it as a PRIVATE Short. On the iPhone open the YouTube app, tap You, Your videos, Shorts, tap the ruler and let it play. Take ONE screenshot')
+    say('(side button and volume up together). Get the picture to the PC at its full size, then: python tools/phone_view.py --calibrate <screenshot> --device <class> --save'); return out
 
 def _load_shot(path):
     im = Image.open(path)
@@ -218,11 +258,20 @@ def _load_shot(path):
 def calibrate(shot_rgb, dev=None):
     """Read a screenshot of the ruler playing in the app. Returns a dict of measured numbers (points and frame pixels)."""
     import cv2
-    Hs, Ws = shot_rgb.shape[:2]
+    Hs, Ws = shot_rgb.shape[:2]; exact = [k for k, d in G.DEVICES.items() if tuple(d['px']) == (Ws, Hs)]
     if dev is None:
-        best = min(G.DEVICES, key=lambda k: abs(G.DEVICES[k]['px'][0] / G.DEVICES[k]['px'][1] - Ws / Hs) + abs(G.DEVICES[k]['px'][0] - Ws) / 5000)
-        dev = best
-    d0 = G.DEVICES[dev]; ppp = Ws / d0['pt'][0]
+        if not exact:
+            return dict(ok=False, why=f'the picture is {Ws} x {Hs} px, which is not the screen of any phone in the table: it was made smaller on the way (a chat or mail app does that). '
+                                      f'It can still be read: say which phone it is with --device ({", ".join(G.DEVICES)})')
+        dev = exact[0]
+    d0 = G.DEVICES[dev]; size0 = (Ws, Hs)
+    if exact and dev not in exact:
+        return dict(ok=False, why=f'the picture is {Ws} x {Hs} px: that is exactly the screen of "{exact[0]}" ({G.DEVICES[exact[0]]["name"]}), not of "{dev}". Leave --device out, or give --device {exact[0]}')
+    if abs(Ws / Hs - d0['px'][0] / d0['px'][1]) > 0.012:
+        return dict(ok=False, why=f'the picture is {Ws} x {Hs} px: that is not the shape of the screen of "{dev}" ({d0["px"][0]} x {d0["px"][1]}). Was it cropped, or is it another phone?')
+    if not exact:      # shrunk on its way here: read it at the phone's own size, so every step below sees what it would see in a full-size screenshot
+        shot_rgb = cv2.resize(shot_rgb, tuple(d0['px']), interpolation=cv2.INTER_CUBIC if Ws < d0['px'][0] else cv2.INTER_AREA); Hs, Ws = shot_rgb.shape[:2]
+    ppp = Ws / d0['pt'][0]
     det = cv2.aruco.ArucoDetector(cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_50), cv2.aruco.DetectorParameters())
     corners, ids, _ = det.detectMarkers(cv2.cvtColor(shot_rgb, cv2.COLOR_RGB2GRAY))
     if ids is None or len(ids) < 2: return dict(ok=False, why=f'only {0 if ids is None else len(ids)} ruler markers were found in the screenshot (2 or more are needed): is the ruler clip on screen?')
@@ -233,7 +282,7 @@ def calibrate(shot_rgb, dev=None):
     ax, tx = np.polyfit(fx, sx, 1); ay, ty = np.polyfit(fy, sy, 1)
     res = float(np.sqrt(np.mean((np.array(fx) * ax + tx - sx) ** 2 + (np.array(fy) * ay + ty - sy) ** 2)))
     m = dict(ok=True, dev=dev, markers=int(len(set(int(i) for i in ids.flatten()))), px_per_frame_px=(float(ax), float(ay)), stretch=float(ax / ay), fit_error_px=res,
-             s=float((ax + ay) / 2 / ppp), x0=float(tx / ppp), y0=float(ty / ppp))
+             s=float((ax + ay) / 2 / ppp), x0=float(tx / ppp), y0=float(ty / ppp), resized=not exact, size=size0)
     # what part of our frame is on the screen at all
     vis = [max(0.0, (0 - tx) / ax), max(0.0, (0 - ty) / ay), min(1080.0, (Ws - tx) / ax), min(1920.0, (Hs - ty) / ay)]
     # the cover mask: the known ruler frame laid over the screenshot, the dark gradient taken out, what still differs is furniture
@@ -249,6 +298,10 @@ def calibrate(shot_rgb, dev=None):
     ui = ((resid > 30) & inside).astype(np.uint8)
     ui = cv2.morphologyEx(ui, cv2.MORPH_OPEN, np.ones((int(ppp * 2.5) | 1, int(ppp * 2.5) | 1), np.uint8))
     ui = cv2.morphologyEx(ui, cv2.MORPH_CLOSE, np.ones((int(ppp * 9) | 1, int(ppp * 9) | 1), np.uint8)) > 0
+    # the icons of the top row are thin white lines (a lens, a chevron): a finer net for that row only, or a shrunk screenshot loses half an icon
+    fine = ((resid > 20) & inside).astype(np.uint8)
+    fine = cv2.morphologyEx(fine, cv2.MORPH_OPEN, np.ones((int(ppp * 1.4) | 1, int(ppp * 1.4) | 1), np.uint8))
+    fine = cv2.morphologyEx(fine, cv2.MORPH_CLOSE, np.ones((int(ppp * 9) | 1, int(ppp * 9) | 1), np.uint8)) > 0
     # the bottom of the player area: the lowest screen row where the ruler is still seen at all
     match_row = ((resid < 30) & inside).mean(1); rows_ok = np.where(match_row > 0.25)[0]
     area_px = int(rows_ok.max()) + 1 if len(rows_ok) else Hs
@@ -262,8 +315,9 @@ def calibrate(shot_rgb, dev=None):
         (x0, y0), (x1, y1) = toF(xs.min(), ys.min()), toF(xs.max() + 1, ys.max() + 1); return [float(x0), float(y0), float(x1), float(y1)]
     yy, xx = np.mgrid[0:Hs, 0:Ws]; top_px = d0['top'] * ppp
     reg = dict(rail=(xx > Ws * 0.80) & (yy > Hs * 0.30) & (yy < area_px - ppp * 4), corner=(xx > Ws * 0.60) & (yy > top_px) & (yy < top_px + ppp * 70),
-               meta=(xx < Ws * 0.78) & (yy > Hs * 0.55) & (yy < area_px - ppp * 5), status=(yy < top_px))
-    m['boxes'] = {k: bbox(ui & r) for k, r in reg.items()}
+               meta=(xx < Ws * 0.78) & (yy > Hs * 0.55) & (yy < area_px - ppp * 5), status=(yy < top_px),
+               back=(xx < Ws * 0.25) & (yy > top_px) & (yy < top_px + ppp * 70))
+    m['boxes'] = {k: bbox((fine if k in ('corner', 'back') else ui) & r, (ppp * 4) ** 2 if k == 'back' else None) for k, r in reg.items()}
     rg = np.median(gain[:, :Ws // 2], axis=1); low = np.where((rg < 0.93) & (np.arange(Hs) > Hs * 0.4) & (np.arange(Hs) < area_px))[0]
     m['dim_from_y'] = float(toF(0, low.min())[1]) if len(low) else None
     W = d0['pt'][0]; U = {}
@@ -273,7 +327,8 @@ def calibrate(shot_rgb, dev=None):
     if b['corner']:
         U['top_icons_w'] = round(W - (b['corner'][0] * ax + tx) / ppp, 1); U['top_icons_r'] = round(max(0.0, W - (b['corner'][2] * ax + tx) / ppp), 1)
         U['top_icon'] = round((b['corner'][3] - b['corner'][1]) * ay / ppp, 1); U['top_icon_cy'] = round(((b['corner'][1] + b['corner'][3]) / 2 * ay + ty) / ppp - d0['top'], 1)
-    m['ui'] = U
+    if b['back']: U['back_w'] = round(((b['back'][0] + b['back'][2]) / 2 * ax + tx) / ppp + U.get('top_icon', G.UI['top_icon']) / 2, 1)     # the arrow's own middle, plus half an icon box: where its box ends
+    m['ui'] = U; m['back_arrow'] = bool(b['back'])
     # which way was the video fitted?
     sf, st = G.placement(dev, 'fill')['s'], G.placement(dev, 'fit')['s']
     m['fit'] = 'fill' if abs(m['s'] - sf) / sf < 0.012 and abs(sf - st) / sf > 0.02 else 'fit' if abs(m['s'] - st) / st < 0.012 and abs(sf - st) / sf > 0.02 else 'measured'
@@ -305,24 +360,34 @@ def do_calibrate(path, dev=None, save=False):
     if not m['ok']: say('FAIL  ' + m['why']); return 1
     dev = m['dev']; d0 = G.DEVICES[dev]; mod = G.placement(dev, 'fill'); fitp = G.placement(dev, 'fit')
     say(f'screenshot read as: {d0["name"]} ({dev}); {m["markers"]} ruler markers found; fit error {m["fit_error_px"]:.1f} screen px; stretch {m["stretch"]:.4f} (1 = none)')
+    if m['resized']:
+        k = m['size'][0] / d0['px'][0]
+        say(f'NOTE  the picture is {m["size"][0]} x {m["size"][1]} px, {k * 100:.0f} % of that phone\'s own {d0["px"][0]} x {d0["px"][1]}: it was shrunk on the way. '
+            + ('In our tests a shrunk JPEG gives the same scale, side cut, buttons, icons and text block as the full-size picture, to about 2 px of our frame (tested down to a third of the size).' if k >= 0.33 else
+               'WARN  under a third of the size is not tested: send the screenshot again at its full size (mail it to yourself as "Actual Size").'))
     say(f'\nHOW THE VIDEO IS FITTED: {m["fit"].upper()}')
     say(f'  scale {m["s"]:.4f} points per frame pixel   (the model: fill {mod["s"]:.4f}, fit {fitp["s"]:.4f})')
     c = m['crop']; say(f'  cut off: left {c["left"]:.0f} px, right {c["right"]:.0f} px, top {c["top"]:.0f} px, bottom {c["bottom"]:.0f} px of our 1080 x 1920   (the model: {G.covers(dev)[0]["rect"][2] if G.covers(dev)[0]["name"] == "crop left" else 0:.0f} px each side)')
     say(f'  the player area is {m["area_h"]:.0f} points tall   (the model: {mod["area"][3]:.0f})')
     say('\nWHAT COVERS THE PICTURE, in our frame\'s pixels (measured | the model)')
     model = {c2['name']: c2['rect'] for c2 in G.covers(dev, 'typical')}
-    for k, mk in [('status', 'status bar'), ('corner', 'search and menu'), ('rail', 'buttons'), ('meta', 'channel and title')]:
+    model['back arrow'] = {c2['name']: c2['rect'] for c2 in G.covers(dev, 'worst')}.get('back arrow')
+    for k, mk in [('status', 'status bar'), ('corner', 'search and menu'), ('back', 'back arrow'), ('rail', 'buttons'), ('meta', 'channel and title')]:
         b = m['boxes'][k]; r = model.get(mk)
         say(f'  {mk:18s} ' + (f'x {b[0]:5.0f} to {b[2]:5.0f}, y {b[1]:5.0f} to {b[3]:5.0f}' if b else 'nothing found' + ' ' * 22) + (f'   | x {r[0]:5.0f} to {r[2]:5.0f}, y {r[1]:5.0f} to {r[3]:5.0f}' if r else ''))
     if m['ui']: say('  in points: ' + ', '.join(f'{k} {v}' for k, v in m['ui'].items()))
+    say('  A screenshot of your OWN Short is the owner\'s view: its text block has rows that a viewer does not get, so it is the tallest block there is.')
+    say('  The back arrow is there because the Short was opened from a page; in the Shorts tab there is none.' if m['back_arrow'] else '  No back arrow in this screenshot (the Short was opened in the Shorts tab, or the app has changed).')
     cv = m['colour']
     if cv.get('ok'): say(f'\nCOLOURS: the patches match "{cv["best"]}" best. Mean error in levels of 255 for each reading: ' + '; '.join(f'{k} {v}' for k, v in cv['errors'].items()))
     else: say('\nCOLOURS: ' + cv.get('why', 'not read'))
     if save:
         cal = G.load_calibration(); cal[dev] = dict(s=m['s'], x0=m['x0'], y0=m['y0'], area_h=m['area_h'], fit=m['fit'], ui=m['ui'], source=os.path.basename(path), date=time.strftime('%Y-%m-%d'))
         with open(G.CALIBRATION, 'w', encoding='utf-8', newline='\n') as f: json.dump(cal, f, indent=1)
-        say(f'\nsaved to {G.CALIBRATION}: every phone tool now uses these numbers for {dev}.')
+        say(f'\nsaved to {G.CALIBRATION}: every phone tool now uses the measured scale and place for {dev}, and the measured sizes of the buttons, the icons and the text block'
+            + (' for every notch / Dynamic Island iPhone (the app lays them out in points).' if dev in G.FAMILY else f' for {dev} only.'))
         say(f'the zone file was written again from the measured numbers: {G.write_zones()}')
+        say('NEXT: python tools/phone_view.py --card   (the numbers to build to, and whether the phone card still agrees with them)')
     else: say('\n(not saved: add --save to make every phone tool use these numbers)')
     return 0
 
@@ -336,16 +401,32 @@ def self_test():
         ok('iPhone 15 (393 x 852 points, 83-point bottom bar) cuts 49.4 px off each side', abs(c['crop left'][2] - 49.4) < 0.2, c['crop left'][2])
         c = {x['name']: x['rect'] for x in G.covers('se')}
         ok('a 16:9 iPhone SE cuts nothing off the sides and 70 px off top and bottom', 'crop left' not in c and abs(c['crop top'][3] - 70.1) < 0.4, c.get('crop top'))
-        ok('on the SE the six buttons start at x 927, y 828 and the title block at y 1504', abs(c['buttons'][0] - 927.4) < 1 and abs(c['buttons'][1] - 827.5) < 1 and abs(c['channel and title'][1] - 1504.3) < 1, (c['buttons'][0], c['buttons'][1], c['channel and title'][1]))
-        c = {x['name']: x['rect'] for x in G.covers('di63')}
+        ok('on the SE (worked out, never measured) the six buttons start at x 927, y 828 and the text block at y 1392', abs(c['buttons'][0] - 927.4) < 1 and abs(c['buttons'][1] - 827.5) < 1 and abs(c['channel and title'][1] - 1392.0) < 1, (c['buttons'][0], c['buttons'][1], c['channel and title'][1]))
+        c = {x['name']: x['rect'] for x in G.covers('di63')}; rd = G.READINGS['di63']
         ok('on a 6.3 inch iPhone the table gives what two people measured in October 2026: 52 to 54 px off each side, buttons from x 898 to 906 and y 1061 to 1071, top icons down to y 232 to 245',
            51 < c['crop left'][2] < 55 and 896 < c['buttons'][0] < 908 and 1055 < c['buttons'][1] < 1073 and 231 < c['search and menu'][3] < 246, (c['crop left'][2], c['buttons'][:2], c['search and menu'][3]))
+        ok('there the text block starts at y 1534, the TALLER of the two readings (1534 and 1554): a mock or a check is never kinder than the app',
+           abs(c['channel and title'][1] - min(rd['block_y'])) < 1.5, c['channel and title'][1])
         a, b = {x['name']: x['rect'] for x in G.covers('di61', fit='fill')}, {x['name']: x['rect'] for x in G.covers('di61', fit='fit')}
         ok('if the app showed the whole picture instead (fit), every cover is smaller: the model is the safe case', 'crop left' not in b and b['buttons'][0] > a['buttons'][0] and b['channel and title'][1] > a['channel and title'][1], (a['buttons'][0], b['buttons'][0]))
         x, y = G.to_frame('di61', 393 / 2, 0); ok('the top middle of the screen is the top middle of the frame', abs(x - 540) < 0.01 and abs(y) < 0.01, (x, y))
         z = G.zones(); ok('levels nest: worst covers at least what the FAIL level covers, which covers at least today\'s iPhones',
                           z['worst']['side'] >= z['iphones']['side'] >= z['modern']['side'] and z['worst']['meta_y'] <= z['iphones']['meta_y'] <= z['modern']['meta_y'] and z['worst']['rail_x'] <= z['iphones']['rail_x'] <= z['modern']['rail_x'])
         ok('the caption band (y 1190 to 1382, 90 px from the sides) is clear on every iPhone', G.hit((90, 1190, 780, 192), 'iphones') == [], G.hit((90, 1190, 780, 192), 'iphones'))
+        b = G.build_to()
+        ok('the numbers a new video is built to: x 90 to 990, nothing above y 170, words at the top from y 260, left of x 870 from y 640 down, nothing below y 1490, a caption line 760 px wide',
+           b == dict(left=90, right=990, top=170, top_row=260, rail_x=870, rail_y=640, bottom=1490, cap_y0=1190, cap_y1=1382, cap_right=870, cap_w=760), b)
+        ki = dict(G.keepout('iphones')); kw = dict(G.keepout('worst'))
+        ok('each of them is at least as safe as the shape it comes from, to 3 px (the rounding to 10)',
+           b['left'] >= kw['the left edge of the screen'][2] - 3 and b['right'] <= kw['the right edge of the screen'][0] + 3 and b['top'] >= ki['the clock and the Dynamic Island'][3] - 3
+           and b['top_row'] >= ki['the search and menu icons'][3] and b['top_row'] >= max(rd['icons_end']) + G.AIR and b['rail_x'] <= kw['the button column'][0] and b['rail_y'] <= kw['the button column'][1] + 3
+           and b['bottom'] <= ki['the channel name and title'][1] + 3, (ki, kw))
+        ok('the worst case is the measured layout plus ONE step: one more button (417 points) and one more line of title (178 points)',
+           G.UI['rail_typ'] + G.UI['rail_step'] == 417 and G.block_pt(G.UI, 'worst') == 178 and G.block_pt(G.UI, 'typical') == 159 and G.block_pt(G.UI, 'long') == 178)
+        zs = G.device_zones('se'); zv = G.zones()
+        ok('the 16:9 SE is in the WARN level only: its buttons (from y 828) and its text block (from y 1392) reach further than the FAIL level (y 985 and y 1501)',
+           'se' not in G.FAMILY and zs['rail_y'] < zv['iphones']['rail_y'] - 100 and zs['meta_y'] < zv['iphones']['meta_y'] - 100 and zv['worst']['rail_y'] <= zs['rail_y'] and zv['worst']['meta_y'] <= zs['meta_y'],
+           (zs['rail_y'], zs['meta_y'], zv['iphones']['rail_y'], zv['iphones']['meta_y']))
         ok('a word 44 px from the left edge (the old side margin) is cut by the screen edge', any(n.startswith('the left edge') for n, _ in G.hit((44, 900, 300, 60), 'iphones')))
         ok('a word at x 900 to 1000, y 1200 sits under the buttons', any('button' in n for n, _ in G.hit((900, 1200, 100, 60), 'iphones')))
         ok('60 px on a 6.1 inch iPhone is 3.98 mm', abs(60 * G.mm_per_px('di61') - 3.98) < 0.03, 60 * G.mm_per_px('di61'))
@@ -354,7 +435,8 @@ def self_test():
         ok('tools/phone/cover_zones.json holds exactly the table\'s shapes (tools/review_pack.py draws them; write it again with --zones)', zf.get('zones') == zones_now, len(zf.get('zones') or []))
         zz = G.review_zones(); zn = {q['name']: q for q in zz}
         ok('the zone file has the form the review pack reads: named boxes as fractions of the frame', len(zz) == 6 and all(set(q) == {'name', 'x0', 'y0', 'x1', 'y1'} and 0 <= q['x0'] < q['x1'] <= 1 and 0 <= q['y0'] < q['y1'] <= 1 for q in zz), len(zz))
-        ok('in it the buttons start at x 894, y 828 and the title block at y 1504 (every iPhone, one-line title)', abs(zn['buttons']['x0'] * 1080 - 894) < 1.5 and abs(zn['buttons']['y0'] * 1920 - 828) < 2 and abs(zn['channel name and title']['y0'] * 1920 - 1504) < 2, (round(zn['buttons']['x0'] * 1080), round(zn['buttons']['y0'] * 1920)))
+        ok('in it the buttons start at x 894, y 985 and the text block at y 1501 (the iPhones from 5.4 to 6.9 inch, as measured)', abs(zn['buttons']['x0'] * 1080 - 894) < 1.5 and abs(zn['buttons']['y0'] * 1920 - 985) < 2 and abs(zn['channel name and title']['y0'] * 1920 - 1501) < 2, (round(zn['buttons']['x0'] * 1080), round(zn['buttons']['y0'] * 1920), round(zn['channel name and title']['y0'] * 1920)))
+        ok('the zone file carries the build-to numbers too', zf.get('build_to') == G.build_to(), zf.get('build_to'))
         import datetime
         ok('an old table says so: no line on the day it was read, a WARN line 300 days later', G.stale_line(datetime.date.fromisoformat(G.TABLE_DATE)) == '' and G.stale_line(datetime.date.fromisoformat(G.TABLE_DATE) + datetime.timedelta(days=300)).startswith('WARN  TABLE'))
         # a frame with a green stripe at its far left edge and a blue block where the buttons are
@@ -379,9 +461,46 @@ def self_test():
             mdl = {c2['name']: c2['rect'] for c2 in G.covers(dev, 'typical', fit)}; b = m['boxes']
             near = b['rail'] and abs(b['rail'][0] - mdl['buttons'][0]) < 22 and abs(b['rail'][1] - mdl['buttons'][1]) < 45 and b['meta'] and abs(b['meta'][1] - mdl['channel and title'][1]) < 45 and b['corner'] and abs(b['corner'][0] - mdl['search and menu'][0]) < 60
             ok(f'calibrate: finds the buttons, the title block and the top icons near where the model drew them ({dev}, {fit})', near, {k: [round(v) for v in b[k]] if b[k] else None for k in ('rail', 'meta', 'corner')})
+            if fit == 'fill':
+                ok(f'calibrate: reads the text block\'s height back to 4 points and the button column\'s to 8 ({dev}: {m["ui"].get("meta_typ")} and {m["ui"].get("rail_typ")} against {G.UI["meta_typ"]} and {G.UI["rail_typ"]})',
+                   abs(m['ui'].get('meta_typ', 0) - G.UI['meta_typ']) < 4 and abs(m['ui'].get('rail_typ', 0) - G.UI['rail_typ']) < 8, m['ui'])
             if fit == 'fill': ok(f'calibrate: measures the side cut ({dev})', abs(m['crop']['left'] - mdl['crop left'][2]) < 1.5, (round(m['crop']['left'], 1), mdl['crop left'][2]))
-            if dev == 'di61' and fit == 'fill': ok('calibrate: says the colours are shown correctly when they are', m['colour'].get('best') == 'shown correctly', m['colour'])
+            if dev == 'di61' and fit == 'fill':
+                ok('calibrate: says the colours are shown correctly when they are', m['colour'].get('best') == 'shown correctly', m['colour'])
+                mb = {c2['name']: c2['rect'] for c2 in G.covers(dev, 'worst', fit)}['back arrow']; mid = lambda r: ((r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
+                Gs, Gx = G.placement(dev, fit)['s'], G.placement(dev, fit)['x0']; ink = [b['back'][0] * Gs + Gx, b['back'][2] * Gs + Gx] if b['back'] else [0, 0]
+                ok('calibrate: finds the back arrow at the top left, its middle within 8 px of where the drawing put it, and the box it gives back holds the whole arrow',
+                   m['back_arrow'] and b['back'] and abs(mid(b['back'])[0] - mid(mb)[0]) < 8 and abs(mid(b['back'])[1] - mid(mb)[1]) < 8 and m['ui']['back_w'] - m['ui']['top_icon'] <= ink[0] + 0.5 and ink[1] <= m['ui']['back_w'] + 0.5,
+                   ([round(v) for v in b['back']] if b['back'] else None, [round(v) for v in mb], m['ui'].get('back_w'), m['ui'].get('top_icon'), [round(v, 1) for v in ink]))
         ok('calibrate: a picture with no ruler is refused, not guessed', calibrate(fr)['ok'] is False)
+        # the owner's road: the screenshot reaches the PC through a chat or mail app, at half size and as a JPEG
+        import io as _io
+        full_shot = mock.screen(rf, 'di63', 'typical', 'fill'); buf = _io.BytesIO(); full_shot.resize((full_shot.width // 2, full_shot.height // 2), Image.LANCZOS).save(buf, 'JPEG', quality=78)
+        small = np.asarray(Image.open(_io.BytesIO(buf.getvalue())).convert('RGB')); m0 = calibrate(np.asarray(full_shot)); m1 = calibrate(small); m2 = calibrate(small, 'di63')
+        ok('calibrate: a screenshot at the phone\'s own size names the phone by itself', m0['ok'] and m0['dev'] == 'di63' and not m0['resized'], m0.get('dev'))
+        ok('calibrate: a screenshot that a chat app shrank is not guessed at: it asks which phone', m1['ok'] is False and '--device' in m1['why'], m1.get('why', m1.get('dev')))
+        same = lambda ma, mb2, tol: all(ma['boxes'][k] and mb2['boxes'][k] and max(abs(u - v) for u, v in zip(ma['boxes'][k][:2] if k in ('rail', 'meta') else ma['boxes'][k], mb2['boxes'][k][:2] if k in ('rail', 'meta') else mb2['boxes'][k])) < tol for k in ('rail', 'meta', 'corner', 'back'))
+        ok('calibrate: told the phone, the shrunk JPEG gives the same scale, side cut, buttons, text block, top icons and back arrow as the full-size picture, to 3 px of our frame',
+           m2['ok'] and m2['resized'] and abs(m2['s'] - m0['s']) / m0['s'] < 0.004 and abs(m2['crop']['left'] - m0['crop']['left']) < 2 and same(m2, m0, 3)
+           and all(abs(m2['ui'][k] - m0['ui'][k]) < 1.0 for k in ('rail_typ', 'meta_typ', 'top_icons_w', 'back_w')),
+           {k: ([round(v) for v in m2['boxes'][k]] if m2['boxes'][k] else None, [round(v) for v in m0['boxes'][k]] if m0['boxes'][k] else None) for k in ('rail', 'meta', 'corner', 'back')} if m2.get('ok') else m2.get('why'))
+        buf3 = _io.BytesIO(); big = mock.screen(rf, 'di69', 'typical', 'fill'); big.resize((big.width // 3, big.height // 3), Image.LANCZOS).save(buf3, 'JPEG', quality=70)
+        m3 = calibrate(np.asarray(Image.open(_io.BytesIO(buf3.getvalue())).convert('RGB')), 'di69'); m3f = calibrate(np.asarray(big))
+        ok('calibrate: the same at a third of the size on the largest iPhone (the thin lens and the back arrow are not lost)', m3['ok'] and m3f['ok'] and same(m3, m3f, 3), {k: m3['boxes'][k] and [round(v) for v in m3['boxes'][k]] for k in ('corner', 'back')} if m3.get('ok') else m3.get('why'))
+        ok('calibrate: a picture with no buttons on it gives no buttons, no icons and no back arrow (nothing is invented)',
+           (lambda r: r['ok'] and not r['boxes']['corner'] and not r['boxes']['back'] and not r['boxes']['rail'] and not r['back_arrow'])(calibrate(np.asarray(mock.screen(rf, 'di61', 'typical', 'fill', clear=True)))))
+        ok('calibrate: a picture of the wrong shape for the phone named is refused', calibrate(small[:, :small.shape[1] * 3 // 4], 'di63')['ok'] is False)
+        ok('calibrate: a full-size screenshot of one phone given the name of another is refused, with the right name', (lambda r: r['ok'] is False and 'di63' in r['why'])(calibrate(np.asarray(full_shot), 'di61')))
+        # a measurement on ONE notch iPhone is used for all of them (the app lays out in points); the SE keeps the table
+        try:
+            json.dump({'di61': dict(ui=dict(rail_typ=340.0, meta_typ=150.0), date='2027-01-01')}, open(G.CALIBRATION, 'w', encoding='utf-8'))
+            u1, u2, u3 = G.ui_of('di61'), G.ui_of('di69'), G.ui_of('se'); zc = G.zones()
+            ok('a measurement on one iPhone moves the buttons and the text block on every notch / Dynamic Island iPhone, and leaves the 16:9 SE alone',
+               u1['rail_typ'] == 340.0 and u2['rail_typ'] == 340.0 and u2['meta_typ'] == 150.0 and u3['rail_typ'] == G.UI['rail_typ'] and u3['meta_typ'] == G.UI['meta_typ'], (u1['rail_typ'], u2['rail_typ'], u3['rail_typ']))
+            ok('with it the levels still nest, and the worst case is still one button and one line more than what was measured',
+               zc['worst']['rail_y'] <= zc['iphones']['rail_y'] <= zc['modern']['rail_y'] and zc['worst']['meta_y'] <= zc['iphones']['meta_y'] and G.block_pt(u2, 'worst') == 169.0, (zc['iphones']['rail_y'], zc['iphones']['meta_y']))
+        finally:
+            if os.path.exists(G.CALIBRATION): os.remove(G.CALIBRATION)
         # a short real clip through ffmpeg: sheet, mock clip, re-encode
         tmp = media.out_dir('selftest'); clip = os.path.join(tmp, 'test.mp4')
         r = subprocess.run([media.FFMPEG, '-v', 'error', '-y', '-f', 'lavfi', '-i', 'testsrc2=s=1080x1920:r=30:d=3', '-pix_fmt', 'yuvj420p', '-colorspace', 'bt470bg', '-c:v', 'libx264', '-crf', '20', '-preset', 'ultrafast', clip], capture_output=True, text=True)
@@ -408,7 +527,7 @@ def main():
     ap.add_argument('src', nargs='?'); ap.add_argument('--sheet', action='store_true'); ap.add_argument('--mock', action='store_true'); ap.add_argument('--youtube', action='store_true')
     ap.add_argument('--mm', nargs='*', type=float); ap.add_argument('--table', action='store_true'); ap.add_argument('--md', action='store_true'); ap.add_argument('--diagram', action='store_true')
     ap.add_argument('--grain', action='store_true'); ap.add_argument('--ruler', action='store_true'); ap.add_argument('--fixed', action='store_true'); ap.add_argument('--calibrate'); ap.add_argument('--save', action='store_true')
-    ap.add_argument('--upload', action='store_true'); ap.add_argument('--svg'); ap.add_argument('--zones', action='store_true')
+    ap.add_argument('--upload', action='store_true'); ap.add_argument('--svg'); ap.add_argument('--zones', action='store_true'); ap.add_argument('--card', action='store_true')
     ap.add_argument('--self-test', action='store_true'); ap.add_argument('--at'); ap.add_argument('--device'); ap.add_argument('--ui', default='typical', choices=['typical', 'long', 'worst'])
     ap.add_argument('--fit', default='fill', choices=['fill', 'fit', 'both']); ap.add_argument('--clear', action='store_true'); ap.add_argument('--clip', action='store_true'); ap.add_argument('--true', action='store_true')
     ap.add_argument('--from', dest='start', type=float, default=0.0); ap.add_argument('--dur', type=float, default=8.0); ap.add_argument('--presets'); ap.add_argument('--fps', type=float, default=1.0)
@@ -424,6 +543,7 @@ def main():
     if a.zones:
         say('zones: ' + G.write_zones()); did = True
         for q in G.review_zones(): say(f"  {q['name']:38s} x {q['x0'] * 1080:6.0f} to {q['x1'] * 1080:6.0f}   y {q['y0'] * 1920:6.0f} to {q['y1'] * 1920:6.0f}")
+    if a.card: do_card(); did = True
     if a.upload:
         if not a.src or not os.path.exists(a.src): raise SystemExit('give the finished video to make the upload file from')
         return do_upload(a.src, a.out)

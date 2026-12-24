@@ -1,7 +1,8 @@
 {
  "what": "Where the YouTube app covers or cuts a 1080 x 1920 Short on an iPhone. Written by `python tools/phone_view.py --zones` from tools/phone/geometry.py: never edit by hand.",
- "level": "iphones: every iPhone class, a one-line title. A word inside one of these boxes is lost for some iPhone viewers.",
+ "level": "iphones: every notch / Dynamic Island iPhone, 5.4 to 6.9 inch, the layout as measured on a 6.3 inch iPhone in October 2026 (the tallest measured text block). A word inside one of these boxes is lost for iPhone viewers.",
  "read": "2026-12-24",
+ "table_final": "2026-12-24 09:13 PST",
  "measured_on": [],
  "frame": [
   1080,
@@ -39,18 +40,31 @@
   {
    "name": "buttons",
    "x0": 0.828,
-   "y0": 0.431,
+   "y0": 0.513,
    "x1": 0.948,
-   "y1": 0.7835
+   "y1": 0.7819
   },
   {
    "name": "channel name and title",
    "x0": 0.052,
-   "y0": 0.7835,
+   "y0": 0.7819,
    "x1": 0.948,
    "y1": 1.0
   }
  ],
+ "build_to": {
+  "left": 90,
+  "right": 990,
+  "top": 170,
+  "top_row": 260,
+  "rail_x": 870,
+  "rail_y": 640,
+  "bottom": 1490,
+  "cap_y0": 1190,
+  "cap_y1": 1382,
+  "cap_right": 870,
+  "cap_w": 760
+ },
  "keepout_px": [
   {
    "name": "the left edge of the screen",
@@ -92,7 +106,7 @@
    "name": "the button column",
    "rect": [
     882.2,
-    815.5,
+    973.0,
     1080,
     1920
    ]
@@ -101,7 +115,7 @@
    "name": "the channel name and title",
    "rect": [
     0,
-    1492.3,
+    1489.2,
     1080,
     1920
    ]

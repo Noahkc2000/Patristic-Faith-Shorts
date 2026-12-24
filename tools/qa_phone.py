@@ -159,10 +159,37 @@ def self_test():
         rp.has('COVER', '"TO"', 'the button column', level='FAIL') and not rp.has('COVER', '"FATHER"'), [x['level'] + ' ' + x['msg'][:120] for x in rp.fails + rp.warns])
     tx = cap_frames([(0, 21, [('NIGHT', 300, 520, 40.0)]), (21, 45, [('NIGHT', 700, 1000, 54.0)])])
     for v in tx.values():
-        for it in v: it['role'] = 'label'; it['g'] = 'label:NIGHT'; it['box'][1] = 900.0; it['box'][3] = 60.0
+        for it in v: it['role'] = 'label'; it['g'] = 'label:NIGHT'; it['box'][1] = 1200.0; it['box'][3] = 60.0
     ap = checks.appearances(tx, 3, 30, 2.0); rp = checks.Report(quiet); checks.cover_eval(ap, rp, 0.1)
-    chk('probe: a label that comes back bigger in another place is two appearances, and the one under the buttons is a failed row',
-        len(ap) == 2 and rp.has('COVER', 'NIGHT', 'the button column', level='FAIL'), [(a['text'], round(a['cap']), len(a['samples'])) for a in ap] + [x['msg'][:100] for x in rp.fails + rp.warns])
+    chk('probe: a label that comes back bigger in another place is two appearances, and the one under the buttons is a failed row that names every iPhone size',
+        len(ap) == 2 and rp.has('COVER', 'NIGHT', 'the button column', 'lost on every iPhone size, 5.4 to 6.9 inch', level='FAIL'), [(a['text'], round(a['cap']), len(a['samples'])) for a in ap] + [x['msg'][:200] for x in rp.fails + rp.warns])
+    # WHO loses it: the row names the iPhone sizes, and what only the worst case covers is a warning that says why
+    def lab(x, y, w=300, h=60, cap=40.0, text='WORD'):
+        t1 = cap_frames([(0, 30, [(text, x, x + w, cap)])])
+        for v in t1.values():
+            for it in v: it['role'] = 'label'; it['g'] = 'label:' + text; it['box'][1] = float(y); it['box'][3] = float(h)
+        r1 = checks.Report(quiet); checks.cover_eval(checks.appearances(t1, 3, 30, 2.0), r1, 0.1); return r1
+    r1 = lab(700, 880)
+    chk('who: a label beside the buttons at y 880 (covered on a 16:9 iPhone SE only, whose layout nobody has measured) is a warning that says so, not a failed row',
+        not r1.fails and r1.has('COVER', 'the button column', 'worst case only', '16:9 iPhone SE', 'worked out and not measured', level='WARN'), [x['level'] + ' ' + x['msg'][:220] for x in r1.fails + r1.warns])
+    r1 = lab(700, 1000)
+    chk('who: the same label at y 1000 is lost on the 5.4 and 6.1 inch iPhones and clear on the larger ones (its letters end above y 1058, where the 6.3 inch column starts): a failed row that names them',
+        r1.has('COVER', 'the button column', 'lost on the 5.4 and 6.1 inch iPhones, clear on the 6.3, 6.5, 6.7 and 6.9 inch', level='FAIL'), [x['level'] + ' ' + x['msg'][:260] for x in r1.fails + r1.warns])
+    r1 = lab(120, 1400, 500)
+    chk('who: a label at y 1400 (above the text block on every notch iPhone, under it on a 16:9 SE) is a warning that says so',
+        not r1.fails and r1.has('COVER', 'the channel name and title', 'worst case only', '16:9 iPhone SE', level='WARN'), [x['level'] + ' ' + x['msg'][:220] for x in r1.fails + r1.warns])
+    r1 = lab(120, 1530, 500)
+    chk('who: a label at y 1530 is under the text block on the iPhones up to 6.7 inch and only touched on the 6.9 inch (its block starts at y 1570): a failed row that says both',
+        r1.has('COVER', 'the channel name and title', 'lost on the 5.4, 6.1, 6.3, 6.5 and 6.7 inch iPhones, less than half a letter on the 6.9 inch', level='FAIL'), [x['level'] + ' ' + x['msg'][:260] for x in r1.fails + r1.warns])
+    r1 = lab(95, 185, 300, 50, 34.0)
+    chk('who: a label in the top left corner is a warning that names the back arrow and when it is there',
+        not r1.fails and r1.has('COVER', 'the back arrow', 'opened from a page', level='WARN'), [x['level'] + ' ' + x['msg'][:220] for x in r1.fails + r1.warns])
+    r1 = lab(700, 185, 320, 50, 34.0)
+    chk('who: a label in the top right corner is under the search and menu icons on every iPhone size: a failed row',
+        r1.has('COVER', 'the search and menu icons', 'lost on every iPhone size', level='FAIL'), [x['level'] + ' ' + x['msg'][:220] for x in r1.fails + r1.warns])
+    r1 = lab(100, 262, 880, 56, 40.0, 'A QUESTION ACROSS THE TOP')
+    chk('who: a headline that starts at y 260 and runs from x 100 to x 980 is clear of everything, in the worst case too',
+        not r1.fails and not r1.warns, [x['level'] + ' ' + x['msg'][:220] for x in r1.fails + r1.warns])
     tx = cap_frames([(0, 3, [('SLAM', 380, 700, 120.0)]), (3, 6, [('SLAM', 400, 680, 100.0)]), (6, 45, [('SLAM', 420, 660, 90.0)])])
     for v in tx.values():
         for it in v: it['role'] = 'key'; it['g'] = 'key:SLAM'; it['box'][1] = 700.0

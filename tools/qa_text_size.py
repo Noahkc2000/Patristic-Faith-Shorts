@@ -18,10 +18,14 @@ and its cap height, and every rig reports where its head is. Checks:
 
   PHONE    (2026-12-24, phone truth) the same text against the TRUE cover shapes of the Shorts player on an iPhone
            (tools/phone/geometry.py): the two top right icons, the real button column, the side strips that tall phones
-           cut off. A text that the old SAFE zones pass and the true shapes cover is a WARN row, and becomes a failed
-           row with PHONE_STRICT=1 (to be switched on when the words standard takes the new numbers).              WARN
+           cut off. A text that the old SAFE zones pass and of which half a letter is covered on some iPhone size
+           (5.4 to 6.9 inch) is a WARN row that names the sizes, and becomes a failed row with PHONE_STRICT=1 (to be
+           switched on when the words standard takes the new numbers).                                              WARN
            Sizes are also given in millimetres on a 6.1 inch iPhone and on an iPhone SE, and a text that passes the
-           kit's floor but is under the reading floor at 36 cm, or on an SE, is named once per kind of text.        WARN
+           kit's floor but is under the reading floor at 36 cm, or on an SE, is named once per kind of text. The
+           reading floors assume a distance (30 cm close, 36 cm far): nobody has measured it for Shorts.            WARN
+
+  python tools/qa_text_size.py --self-test               (a made-up probe: the planted faults must be named, the clean file must pass)
 
 Exit code 1 on a FAIL. Numbers and their basis: src/engine/words/WordsStd.ts; the phone numbers: .claude/skills/phone-screen/."""
 import json, os, shutil, subprocess, sys, tempfile
@@ -118,13 +122,17 @@ def run_probe(path, say):
             for why, n in bad.items():
                 if n * step >= 0.1 or n == len(rest): fails.append(f'SAFE  {pname}: {why} ({n} of {len(rest)} frames looked at)'); old_bad = True
             if PC and not old_bad and role not in ('ref', 'note'):   # the true phone shapes: only what the old zones let through (the kit reports the box of the whole LINE for a reference or a note, so those two are judged on the picture by tools/qa_phone.py)
-                deep, dmax = defaultdict(int), {}
+                deep, dmax, lose = defaultdict(int), {}, PC.lose_px(pcap)
                 for f, box, _, _ in rest:
-                    for nm, d, _sh in PC.zone_hits(tight(box) if role != 'caption' else box, 'iphones'):
-                        if d >= PC.lose_px(pcap): deep[nm] += 1; dmax[nm] = max(dmax.get(nm, 0), d)
+                    bx = tight(box) if role != 'caption' else box
+                    for nm, d, _sh in PC.zone_hits(bx, 'iphones'):
+                        if d >= lose and PC.lost_on(bx, nm, lose):                        # half a letter under it on ONE iPhone size at least
+                            deep[nm] += 1
+                            if d > dmax.get(nm, (0, None))[0]: dmax[nm] = (d, bx)
                 for nm, n in deep.items():
                     if n * step >= 0.3 or n == len(rest):
-                        (fails if PHONE_STRICT else warns).append(f'PHONE {pname}: {"cut off by " if "edge of the screen" in nm else "under "}{nm} on an iPhone for {n * step:.1f} s ({dmax[nm]:.0f} px inside); the old zones do not cover this (python tools/phone_view.py --diagram)')
+                        d, bx = dmax[nm]
+                        (fails if PHONE_STRICT else warns).append(f'PHONE {pname}: {"cut off by " if "edge of the screen" in nm else "under "}{nm} for {n * step:.1f} s ({d:.0f} px inside{PC.who_text(PC.lost_on(bx, nm, lose), bx, nm, lose)}); the old zones do not cover this (python tools/phone_view.py --diagram)')
         if PC and MIN_CAP.get(role, 30) - 0.5 <= cap < PC.cap_floor(role)[1] - 0.5: soft[role].append((cap, text, seen[0][0]))
         onface = 0
         for f, box, _, _ in seen:
@@ -173,7 +181,66 @@ def run_ocr(video):
     print(f'TEXT SIZE (read off the picture, approximate): {len(rep.apps)} lines of words, {len(rep.fails) + len(rep.warns)} to look at. For the exact check probe the composition.')
     return 0
 
+def self_test():
+    """A made-up probe file: the clean one must pass with no row at all, and each planted fault must be named."""
+    import contextlib, io
+    global PHONE_STRICT
+    res = []
+    def chk(name, cond, detail=''):
+        res.append(bool(cond)); print(('PASS  ' if cond else 'FAIL  ') + name + (f'   [{str(detail)[:400]}]' if not cond else ''), flush=True)
+    def item(role, text, x, y, w, cap, g=None): return dict(role=role, text=text, g=g or f'{role}:{text}', box=[x, y, w, cap / 0.64], cap=cap, live=1, op=1.0)
+    def head(cx, cy, r): return dict(part='head', op=1, info={}, scr=dict(c=[cx, cy], r=[cx + r, cy], t=[cx, cy - r * 1.15], b=[cx, cy + r * 1.15]))
+    CAPTION = [item('caption', 'A', 150, 1190, 70, 62), item('caption', 'SECOND', 240, 1190, 330, 62), item('caption', 'BAG', 590, 1190, 190, 62)]
+    def run(extra=(), heads=(), n=45, captions=True):
+        d = dict(fps=30, every=3, viewport=[W, H], texts={}, frames={})
+        for f in range(0, n, 3):
+            d['texts'][str(f)] = dict(vw=W, items=[dict(i) for i in (CAPTION if captions else []) + list(extra)]); d['frames'][str(f)] = list(heads)
+        if not captions and not extra: d['texts'] = {}                  # a composition that uses no words-kit piece
+        tmp = tempfile.mkdtemp(prefix='qa_text_'); p = os.path.join(tmp, 'made_up_probe.json'); json.dump(d, open(p, 'w', encoding='utf-8')); buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf): code = run_probe(p, False)
+        finally: shutil.rmtree(tmp, ignore_errors=True)
+        return code, buf.getvalue()
+    rows = lambda out, lv: [ln for ln in out.splitlines() if ln.startswith(lv + '  ')]
+    LABEL = item('label', 'ABOUT AD 300', 150, 420, 420, 36)
+    code, out = run([LABEL], [head(540, 800, 150)])
+    chk('clean file: a caption in the band, one label and one face give PASS with no row at all', code == 0 and 'TEXT SIZE: PASS' in out and not rows(out, 'FAIL') and not rows(out, 'WARN'), out[-400:])
+    code, out = run([item('label', 'TOO SMALL', 150, 420, 300, 20)])
+    chk('SIZE: a label with capitals 20 px high is a failed row (the smallest for a label is 30)', code == 1 and any('SIZE' in r and 'TOO SMALL' in r and '30' in r for r in rows(out, 'FAIL')), rows(out, 'FAIL'))
+    code, out = run([item('label', 'UNDER TITLE', 150, 1640, 420, 36)])
+    chk('SAFE: a label in the bottom 22 % is a failed row', code == 1 and any('SAFE' in r and 'bottom 22 %' in r for r in rows(out, 'FAIL')), rows(out, 'FAIL'))
+    code, out = run([item('label', 'ON A FACE', 420, 780, 260, 36)], [head(540, 800, 150)])
+    chk('FACE: a label on a face for 1.5 s is a failed row', code == 1 and any('FACE' in r and 'ON A FACE' in r for r in rows(out, 'FAIL')), rows(out, 'FAIL'))
+    code, out = run([item('label', 'ONE', 150, 420, 200, 36), item('label', 'TWO', 150, 520, 200, 36), item('label', 'THREE', 150, 620, 240, 36)])
+    chk('TWO: three fresh things to read besides the caption is a failed row', code == 1 and any(r.startswith('FAIL  TWO') for r in rows(out, 'FAIL')), rows(out, 'FAIL'))
+    code, out = run([item('label', 'QUICK ONE', 150, 420, 300, 36)], n=9)
+    code2, out2 = run([item('label', 'QUICK ONE', 150, 420, 300, 36)], n=45)
+    chk('TIME: nothing is said about a text that stays to the end of the file, or one that stays 1.5 s', not any('TIME' in r for r in rows(out, 'WARN') + rows(out2, 'WARN')), rows(out, 'WARN') + rows(out2, 'WARN'))
+    if PC:
+        CORNER = item('label', 'TOP CORNER', 700, 180, 320, 34)          # the old zones pass this place: top 8 % ends at y 154, the right 15 % starts at mid-height
+        code, out = run([CORNER]); w = rows(out, 'WARN')
+        chk('PHONE: a label under the two top right icons, which the old zones pass, is a WARN row that names the iPhone sizes',
+            code == 0 and any('PHONE' in r and 'the search and menu icons' in r and 'lost on every iPhone size, 5.4 to 6.9 inch' in r for r in w), w + rows(out, 'FAIL'))
+        was = PHONE_STRICT; PHONE_STRICT = True
+        try: code, out = run([CORNER])
+        finally: PHONE_STRICT = was
+        chk('PHONE: with PHONE_STRICT=1 the same label is a failed row', code == 1 and any('PHONE' in r and 'the search and menu icons' in r for r in rows(out, 'FAIL')), rows(out, 'FAIL'))
+        code, out = run([item('label', 'TOP LEFT', 100, 262, 300, 34), item('label', 'EDGE', 60, 600, 200, 34)])
+        chk('PHONE: a label that starts at y 262 is clear, and one that starts 60 px from the left edge is not called lost (4 px of it is cut on the largest iPhone: less than half a letter)',
+            code == 0 and not any('PHONE' in r and ('TOP LEFT' in r or 'EDGE' in r) for r in rows(out, 'WARN') + rows(out, 'FAIL')), rows(out, 'WARN') + rows(out, 'FAIL'))
+        code, out = run([item('label', 'CUT WORD', 42, 600, 300, 34)])
+        chk('PHONE: a label that starts 42 px from the left edge, which the old 44 px rule passes, is named: half a letter of it is cut off on the 6.9 inch iPhone, less on the others',
+            any('PHONE' in r and 'CUT WORD' in r and 'cut off by the left edge of the screen' in r and 'lost on the 6.9 inch iPhone, less than half a letter on the 5.4, 6.1, 6.3, 6.5 and 6.7 inch' in r for r in rows(out, 'WARN')), rows(out, 'WARN') + rows(out, 'FAIL'))
+        code, out = run([item('label', 'SMALL BUT LEGAL', 150, 420, 300, 30)])
+        chk('PHONE: a 30 px label passes the kit floor and is named once as under the reading floor at 36 cm', code == 0 and any('PHONE' in r and 'pass the kit floor' in r for r in rows(out, 'WARN')), rows(out, 'WARN'))
+    else:
+        print('WARN  NOT RUN  five self-checks of the PHONE rows: numpy or opencv is missing (python -m pip install numpy opencv-python pillow)', flush=True)
+    code, out = run(captions=False)
+    chk('a probe file with no text reports says SKIP and is not a failed run', code == 0 and out.startswith('SKIP'), out[:120])
+    print(f'RESULT {sum(res)} of {len(res)} checks pass'); return 0 if all(res) else 1
+
 if __name__ == '__main__':
+    if '--self-test' in sys.argv: sys.exit(self_test())
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     if not args: print(__doc__); sys.exit(2)
     sys.exit(run_ocr(args[0]) if args[0].lower().endswith(('.mp4', '.mov', '.webm')) else run_probe(args[0], '--say' in sys.argv))

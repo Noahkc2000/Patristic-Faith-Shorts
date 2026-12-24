@@ -68,14 +68,14 @@ def _fit_text(d, text, font, maxw):
 
 def ui_layer(dev, ui='typical', SS=2, title=None, clear=False, paused=False):
     """The YouTube Shorts player's furniture for one phone on a transparent picture, at SS x the phone's real pixels."""
-    d0 = G.DEVICES[dev]; W, H = d0['pt']; k = d0['px'][0] / W * SS; U = {**G.UI, **G.load_calibration().get(dev, {}).get('ui', {})}
+    d0 = G.DEVICES[dev]; W, H = d0['pt']; k = d0['px'][0] / W * SS; U = G.ui_of(dev)
     area_h = H - U['tab'] - d0['home']; top = d0['top']
     Wp, Hp = int(round(W * k)), int(round(H * k)); P = lambda v: v * k
     # 1. dark gradients (so the app's white text reads)
-    meta = dict(typical=U['meta_typ'], long=U['meta_long'], worst=U['meta_worst'])[ui]
+    meta = G.block_pt(U, ui)
     alpha = np.zeros((Hp, Wp), np.float32)
     if not clear:
-        h = int(P(meta * U['scrim_bottom'])); y1 = int(P(area_h)); y0 = max(0, y1 - h)
+        h = int(P(G.shade_pt(U, ui))); y1 = int(P(area_h)); y0 = max(0, y1 - h)
         alpha[y0:y1, :] = np.maximum(alpha[y0:y1, :], (np.linspace(0, 1, y1 - y0) ** 1.4 * 0.55)[:, None])
         h = int(P((top + U['top_row']) * U['scrim_top'])); alpha[:h, :] = np.maximum(alpha[:h, :], (np.linspace(1, 0, h) ** 1.4 * 0.38)[:, None])
     scrim = np.zeros((Hp, Wp, 4), np.uint8); scrim[..., 3] = (alpha * 255).astype(np.uint8)
@@ -91,43 +91,49 @@ def ui_layer(dev, ui='typical', SS=2, title=None, clear=False, paused=False):
     d.rounded_rectangle([bx - P(12), cy - P(5.5), bx + P(12), cy + P(5.5)], radius=P(3.2), outline=soft, width=max(1, int(P(1))))
     d.rounded_rectangle([bx - P(10), cy - P(3.6), bx + P(6), cy + P(3.6)], radius=P(1.8), fill=white)
     for i in range(4): d.rectangle([bx - P(40) + i * P(4.6), cy + P(4.5) - P(2.5 + i * 2.1), bx - P(40) + i * P(4.6) + P(3), cy + P(4.5)], fill=white)
-    # 3. search and menu icons, top right (and the back arrow in the busiest case)
+    # 3. the app's top row: search and menu at the right; the back arrow at the left in EVERY view (the app shows it whenever
+    #    the Short was opened from a page, and the owner's own view of his Short has it: a mock is never kinder than the app);
+    #    a cast icon in the busiest case
     if not clear:
         iy = P(top + U['top_icon_cy']); ih = U['top_icon'] / 2
         _icon(d, 'search', P(W - U['top_icons_w'] + ih), iy, P(11)); _icon(d, 'dots', P(W - U['top_icons_r'] - ih), iy, P(12))
-        if ui == 'worst': _icon(d, 'back', P(U['back_w'] - ih), iy, P(11)); _icon(d, 'cast', P(W - U['top_cast_w'] + ih), iy, P(10))
+        _icon(d, 'back', P(U['back_w'] - ih), iy, P(11))
+        if ui == 'worst': _icon(d, 'cast', P(W - U['top_cast_w'] + ih), iy, P(10))
     # 4. the button column
     if not clear:
         rx = P(W - U['rail_w'] / 2 - 4); items = [('heart', '12K'), ('comment', '345'), ('save', 'Save'), ('share', 'Share'), ('remix', 'Remix')]     # the six of October 2026: these five and the sound tile
         if ui == 'worst': items = items[:3] + [('bag', 'Shop')] + items[3:]
-        y0 = area_h - (U['rail_worst'] if ui == 'worst' else U['rail_typ'])
+        y0 = area_h - (U['rail_typ'] + (U['rail_step'] if ui == 'worst' else 0))
         pitch = (area_h - U['rail_gap'] - 40 - 8 - y0) / len(items)
         for i, (kind, lab) in enumerate(items):
-            _icon(d, kind, rx, P(y0 + i * pitch + 16), P(14)); d.text((rx, P(y0 + i * pitch + 41)), lab, font=f(11.5, True), fill=white, anchor='mm')
+            _icon(d, kind, rx, P(y0 + i * pitch + 12), P(14)); d.text((rx, P(y0 + i * pitch + 37)), lab, font=f(11.5, True), fill=white, anchor='mm')     # the first icon's ink starts AT the table's top
         ty = area_h - U['rail_gap'] - 40
         d.rounded_rectangle([rx - P(20), P(ty), rx + P(20), P(ty + 40)], radius=P(7), fill=(70, 66, 62, 255), outline=white, width=max(1, int(P(1.6))))
         d.ellipse([rx - P(7), P(ty + 13), rx + P(7), P(ty + 27)], fill=(200, 196, 190, 255))
     else:
         _icon(d, 'back', P(W - 30), P(area_h - 34), P(10))
-    # 5. the text block: (a chip), channel row with Subscribe, title, sound row
+    # 5. the text block, drawn as the TALLEST one anybody has measured (reading 1, a Short seen by its owner): the channel row,
+    #    the title, a line of small text and a wide button under it. A viewer sees fewer rows: the block is then shorter.
+    #    'long' and 'worst' give the title a second line. The rows are spread over the block's real height, and the first
+    #    thing drawn (the channel picture) starts exactly where the table says the block starts: the measurement is of the ink.
     if not clear:
-        x0 = P(U['meta_left']); xr = P(W - U['meta_right']); y = area_h - meta
-        if ui == 'worst':
-            chip = 'Includes paid promotion'; tw = d.textlength(chip, font=f(12.5))
-            d.rounded_rectangle([x0, P(y + 2), x0 + tw + P(20), P(y + 28)], radius=P(13), fill=(20, 20, 20, 170)); d.text((x0 + P(10), P(y + 15)), chip, font=f(12.5), fill=white, anchor='lm'); y += 36
-        d.ellipse([x0, P(y + 4), x0 + P(32), P(y + 36)], fill=(150, 140, 126, 255), outline=white, width=max(1, int(P(1))))
-        name = '@channelname'; nf = f(14.5, True); d.text((x0 + P(40), P(y + 20)), name, font=nf, fill=white, anchor='lm')
-        sx = x0 + P(40) + d.textlength(name, font=nf) + P(10); sub = 'Subscribe'; sf = f(13, True); sw = d.textlength(sub, font=sf)
-        d.rounded_rectangle([sx, P(y + 5), sx + sw + P(24), P(y + 35)], radius=P(15), fill=white); d.text((sx + P(12), P(y + 20)), sub, font=sf, fill=(0, 0, 0, 255), anchor='lm')
-        tf = f(14.5); title = title or ('A title of about this many words, long enough to need a second line here on the phone' if ui != 'typical' else 'The title of the Short sits on this line')
-        if ui == 'typical':
-            d.text((x0, P(y + 56)), _fit_text(d, title, tf, xr - x0), font=tf, fill=white, anchor='lm'); y += 0
+        x0 = P(U['meta_left']); xr = P(W - U['meta_right']); y = area_h - meta; two = ui != 'typical'; q = (meta - (U['meta_line'] if two else 0)) / 159.0
+        d.ellipse([x0, P(y), x0 + P(34), P(y + 34)], fill=(186, 122, 86, 255), outline=white, width=max(1, int(P(1))))
+        name = '@channelname'; nf = f(14.5, True); cy0 = y + 17; d.text((x0 + P(42), P(cy0)), name, font=nf, fill=white, anchor='lm')
+        sx = x0 + P(42) + d.textlength(name, font=nf) + P(10); sub = 'Subscribe'; sf = f(13, True); sw = d.textlength(sub, font=sf)
+        d.rounded_rectangle([sx, P(cy0 - 15), sx + sw + P(24), P(cy0 + 15)], radius=P(15), fill=white); d.text((sx + P(12), P(cy0)), sub, font=sf, fill=(0, 0, 0, 255), anchor='lm')
+        tf = f(14.5); title = title or ('A title of about this many words, long enough to need a second line here on the phone' if two else 'The title of the Short sits on this line')
+        ty = y + 54 * q
+        if not two: d.text((x0, P(ty)), _fit_text(d, title, tf, xr - x0), font=tf, fill=white, anchor='lm')
         else:
             words = title.split(); line1 = ''
             while words and d.textlength((line1 + ' ' + words[0]).strip(), font=tf) <= xr - x0: line1 = (line1 + ' ' + words.pop(0)).strip()
-            d.text((x0, P(y + 56)), line1, font=tf, fill=white, anchor='lm'); d.text((x0, P(y + 76)), _fit_text(d, ' '.join(words), tf, xr - x0), font=tf, fill=white, anchor='lm'); y += 22
-        d.ellipse([x0, P(y + 78), x0 + P(12), P(y + 90)], outline=white, width=max(1, int(P(1.4))))
-        d.text((x0 + P(18), P(y + 84)), _fit_text(d, 'Original sound · channelname', f(12.5), xr - x0 - P(18)), font=f(12.5), fill=white, anchor='lm')
+            d.text((x0, P(ty)), line1, font=tf, fill=white, anchor='lm'); d.text((x0, P(ty + U['meta_line'])), _fit_text(d, ' '.join(words), tf, xr - x0), font=tf, fill=white, anchor='lm'); ty += U['meta_line']
+        d.text((x0, P(ty + 26 * q)), _fit_text(d, 'Public · 1.2K views', f(12.5), xr - x0), font=f(12.5), fill=soft, anchor='lm')
+        by = ty + 44 * q; bh = min(42 * q, area_h - U['progress'] - 8 - by); bt = 'Share your video'; bf = f(13, True); bw = d.textlength(bt, font=bf)
+        if bh > 18:
+            d.rounded_rectangle([x0, P(by), x0 + bw + P(28), P(by + bh)], radius=P(bh / 2), fill=(255, 255, 255, 60), outline=soft, width=max(1, int(P(1))))
+            d.text((x0 + P(14), P(by + bh / 2)), bt, font=bf, fill=white, anchor='lm')
     # 6. paused: the play mark in the middle
     if paused:
         d.ellipse([P(W / 2 - 34), P(area_h / 2 - 34), P(W / 2 + 34), P(area_h / 2 + 34)], fill=(0, 0, 0, 120)); _icon(d, 'play', P(W / 2), P(area_h / 2), P(22))
@@ -178,7 +184,7 @@ def phone(frame_rgb, dev='di61', ui='typical', fit='fill', px_per_mm=None, scale
     body = body.resize((max(2, int(round(body.width * scale))), max(2, int(round(body.height * scale)))), Image.LANCZOS)
     if not label: return body
     lines = [d0['name'], f'{"fills the height: " + str(round(G.covers(dev, ui, fit)[0]["rect"][2])) + " px cut off each side" if fit == "fill" and not d0["pt"][1] / d0["pt"][0] < 1.8 else ("fills the width" if fit == "fill" else "whole picture shown")}'
-             f' · 1 px = {G.mm_per_px(dev, fit):.3f} mm', 'MODEL of the YouTube app, not a screenshot']
+             f' · 1 px = {G.mm_per_px(dev, fit):.3f} mm', 'a drawing from measurements, not a screenshot', 'bottom block: the tallest one measured']
     fnt = media.font(max(13, body.width * 0.036)); pad = int(fnt.size * 0.5)
     out = Image.new('RGB', (body.width + 2 * pad, body.height + pad * 2 + (fnt.size + 5) * len(lines)), PAPER); out.paste(body, (pad, pad))
     d = ImageDraw.Draw(out)
@@ -199,9 +205,10 @@ def _dashed(d, box, col, w, dash=14):
             d.line([(ax + (bx - ax) * i / n, ay + (by - ay) * i / n), (ax + (bx - ax) * min(n, i + 1) / n, ay + (by - ay) * min(n, i + 1) / n)], fill=col, width=w)
 
 def mark(im, labels=False, old=False):
-    """Draw the cover shapes on a picture of the frame (any size). Red = hidden on today's iPhones with a normal title;
-    orange dashes = hidden in the worst case (a small 16:9 phone, a long title and a label, one more button);
-    hatched dark = cut off by the screen's edge. old=True draws the OLD rule instead (top 8 %, bottom 22 %, right 15 %)."""
+    """Draw the cover shapes on a picture of the frame (any size). Red = hidden on today's iPhones (6.1 inch and up) in the
+    layout measured in October 2026; orange dashes = hidden in the worst case (a 16:9 iPhone SE, a tall Android phone, one more
+    line of title, one more button, a cast icon, the back arrow); hatched dark = cut off by the screen's edge.
+    old=True draws the OLD rule instead (top 8 %, bottom 22 %, right 15 %)."""
     im = im.convert('RGB'); k = im.width / G.FRAME_W; S = lambda r: [r[0] * k, r[1] * k, r[2] * k, r[3] * k]
     ov = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); lw = max(2, int(round(5 * k))); fnt = media.font(max(11, 30 * k), True)
     def tag(r, text, col):
@@ -225,16 +232,25 @@ def mark(im, labels=False, old=False):
     red = [((0, 0, 1080, zm['top']), 'clock'), ((zm['corner_x'], 0, 1080, zm['corner_y']), 'icons'), ((zm['rail_x'], zm['rail_y'], 1080, 1920), 'buttons'), ((0, zm['meta_y'], zm['meta_x'], 1920), 'channel + title')]
     for r, t in red: d.rectangle(S(r), fill=RED + (105,), outline=RED + (255,), width=lw); tag(r, t, (255, 255, 255))
     # worst case, dashed
-    for r in [(zw['corner_x'], 0, 1080, zw['corner_y']), (zw['rail_x'], zw['rail_y'], 1080, 1920), (0, zw['meta_y'], 1080, 1920)]: _dashed(d, S(r), ORANGE + (255,), lw)
+    for r in [(zw['corner_x'], 0, 1080, zw['corner_y']), (0, zw['top'], zw['back_x'], zw['corner_y']), (zw['rail_x'], zw['rail_y'], 1080, 1920), (0, zw['meta_y'], 1080, 1920)]:
+        if r[2] - r[0] > 1: _dashed(d, S(r), ORANGE + (255,), lw)
     return Image.alpha_composite(im.convert('RGBA'), ov).convert('RGB')
 
 def legend(width, old=False):
-    fnt = media.font(max(14, width * 0.0125)); h = int(fnt.size * 2.4); im = Image.new('RGB', (width, h), (20, 20, 22)); d = ImageDraw.Draw(im); x = 14; cy = h / 2
+    """The key under a sheet. An item that would run past the right edge starts a new row (the three items are wider than a sheet)."""
+    fnt = media.font(max(14, width * 0.0125)); rowh = int(fnt.size * 2.0); probe = ImageDraw.Draw(Image.new('RGB', (4, 4)))
     items = [((40, 110, 220), 'the old rule: top 8 %, bottom 22 %, right 15 %')] if old else \
-            [(RED, 'hidden on today\'s iPhones (normal title)'), (ORANGE, 'worst case: small phone, long title + label, one more button'), ((120, 120, 120), 'hatched: cut off by the screen edge on tall phones')]
+            [(RED, 'hidden on today\'s iPhones (as measured, Oct 2026)'), (ORANGE, 'worst case: 16:9 SE, Android, longer title, one more button, cast, back arrow'), ((120, 120, 120), 'hatched: cut off by the screen edge')]
+    rows = [[]]; x = 14
     for col, t in items:
-        d.rectangle([x, cy - fnt.size * 0.45, x + fnt.size * 1.4, cy + fnt.size * 0.45], fill=col); x += int(fnt.size * 1.8)
-        d.text((x, cy), t, font=fnt, fill=(240, 240, 240), anchor='lm'); x += int(d.textlength(t, font=fnt) + fnt.size * 1.6)
+        w = int(fnt.size * 1.8 + probe.textlength(t, font=fnt) + fnt.size * 1.6)
+        if rows[-1] and x + w - fnt.size * 1.6 > width - 10: rows.append([]); x = 14
+        rows[-1].append((col, t, x)); x += w
+    im = Image.new('RGB', (width, int(rowh * len(rows) + fnt.size * 0.4)), (20, 20, 22)); d = ImageDraw.Draw(im)
+    for ri, row in enumerate(rows):
+        cy = fnt.size * 0.2 + rowh * (ri + 0.5)
+        for col, t, x in row:
+            d.rectangle([x, cy - fnt.size * 0.45, x + fnt.size * 1.4, cy + fnt.size * 0.45], fill=col); d.text((x + int(fnt.size * 1.8), cy), t, font=fnt, fill=(240, 240, 240), anchor='lm')
     return im
 
 def diagram(frame_rgb=None, h=1280):
@@ -246,7 +262,7 @@ def diagram(frame_rgb=None, h=1280):
     d.text((pad + w / 2, ty / 2), 'THE OLD RULE', font=big, fill=INK, anchor='mm'); d.text((2 * pad + w + w / 2, ty / 2), 'WHAT THE PHONE REALLY COVERS', font=big, fill=INK, anchor='mm')
     out.paste(a, (pad, ty)); out.paste(b, (2 * pad + w, ty)); x = 3 * pad + 2 * w; y = ty
     o = G.OLD_RULE
-    rows = [('in our 1080 x 1920 frame', 'old rule', 'new iPhones', 'every iPhone', 'worst case'),
+    rows = [('in our 1080 x 1920 frame', 'old rule', '6.1 in and up', '5.4 to 6.9 in', 'worst case'),
             ('cut off at each side', f'{o["side"]:.0f} px kept', f'{zm["side"]:.0f} px', f'{zi["side"]:.0f} px', f'{zw["side"]:.0f} px'),
             ('clock strip, down to y', f'{o["top"]:.0f}', f'{zm["top"]:.0f}', f'{zi["top"]:.0f}', f'{zw["top"]:.0f}'),
             ('top right icons, x over', 'no rule', f'{zm["corner_x"]:.0f}', f'{zi["corner_x"]:.0f}', f'{zw["corner_x"]:.0f}'),
@@ -258,11 +274,16 @@ def diagram(frame_rgb=None, h=1280):
     for i, r in enumerate(rows):
         for j, t in enumerate(r): d.text((cx[j], y + i * fnt.size * 1.9), t, font=media.font(fnt.size, i == 0), fill=cols[j] if i == 0 or j == 0 else INK)
     y += int(len(rows) * fnt.size * 1.9 + fnt.size)
-    notes = ['Red (new iPhones) = hidden on every tall iPhone since 2020 with a one-line title.', 'Every iPhone = the same plus the small 16:9 iPhone SE and the mini: the line the checks FAIL on.',
-             'Orange dashes (worst case) = a two-line title with a label row, one more button, a cast icon, tall Android phones.', 'Hatched = off the edge of the glass: tall phones fill the height and lose the sides.', '',
-             'What it means:', '1. Words must stay 90 px from each side (the old 44 px is cut off on tall phones).', f'2. The button column reaches in to x {zw["rail_x"]:.0f} to {zm["rail_x"]:.0f} and starts at y {zi["rail_y"]:.0f} on the smallest iPhone ({zm["rail_y"]:.0f} on the tall ones).',
-             '3. The top right corner has two icons: no rule covered it.', '4. The bottom 22 % rule was right. The caption band (62 to 72 % down) is clear on every phone.', '',
-             'Source: tools/phone/geometry.py. Set from two published measurements of the app on a 6.3 inch iPhone (October 2026) and Apple\'s screen sizes; other phone sizes are worked out. A screenshot from the owner\'s own iPhone will make it exact.']
+    bt = G.build_to()
+    notes = ['Red (6.1 inch and up) = hidden on every iPhone from 6.1 inch up, in the layout measured in October 2026.', '5.4 to 6.9 inch = the same plus the 5.4 inch mini: the line the checks FAIL on.',
+             'Orange dashes (worst case) = a 16:9 iPhone SE (worked out, never measured), a tall Android phone, one more line of title, one more button, a cast icon, the back arrow.',
+             'Hatched = off the edge of the glass: tall phones fill the height and lose the sides.', '',
+             'What it means:', f'1. Words stay between x {bt["left"]} and x {bt["right"]} (the old 44 px margin is cut off on tall phones).',
+             f'2. The button column reaches in to x {zw["rail_x"]:.0f} to {zm["rail_x"]:.0f} and starts at y {zi["rail_y"]:.0f} on the smallest notch iPhone ({zm["rail_y"]:.0f} on a 6.1 inch). Build to: left of x {bt["rail_x"]} from y {bt["rail_y"]} down.',
+             f'3. The top right corner has two icons and a back arrow can sit top left: no rule covered them. Every word at the top starts at y {bt["top_row"]} or lower.',
+             f'4. The bottom 22 % rule was right: nothing important below y {bt["bottom"]}. The caption band (62 to 72 % down) is clear on every iPhone; a caption line ends at x {bt["cap_right"]}.', '',
+             'Source: tools/phone/geometry.py. Set from two published measurements of the app on a 6.3 inch iPhone (October 2026) and Apple\'s screen sizes; other phone sizes are worked out. '
+             'The bottom block is the tallest one measured (a Short seen by its owner); a viewer sees a shorter one, which nobody has measured. A screenshot from the owner\'s own iPhone will make it exact.']
     def wrap(t, wmax):                                   # a note never runs off the picture's right edge
         cur, got = '', []
         for word in t.split(' '):
@@ -342,22 +363,25 @@ def svg(path):
         out.append(f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{x1 - x0:.0f}" height="{y1 - y0:.0f}" fill="{fill}" fill-opacity="{op}" stroke="{stroke}" stroke-width="{sw}"' + (f' stroke-dasharray="{dash}"' if dash else '') + '/>')
     def T(x, y, s, size=34, fill='#1b1611', bold=False, anchor='start'):
         out.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="{size}" fill="{fill}" text-anchor="{anchor}"' + (' font-weight="bold"' if bold else '') + f'>{s}</text>')
-    R(kw['the left edge of the screen'][2], 0.62 * FH, kw['the button column'][0], 0.72 * FH, '#3fae5a', 0.5)
-    for r in [(0, 0, zw['side'], FH), (FW - zw['side'], 0, FW, FH), (zw['rail_x'], zw['rail_y'], FW, FH), (0, zw['meta_y'], FW, FH)]: R(*r, '#ff9b2f', 0.16, '#ff9b2f', '18 12', 5)
+    bt = G.build_to()
+    R(bt['left'], bt['cap_y0'], bt['cap_right'], bt['cap_y1'], '#3fae5a', 0.5)
+    for r in [(0, 0, zw['side'], FH), (FW - zw['side'], 0, FW, FH), (zw['corner_x'], zw['top'], FW, zw['corner_y']), (0, zw['top'], zw['back_x'], zw['corner_y']),
+              (zw['rail_x'], zw['rail_y'], FW, FH), (0, zw['meta_y'], FW, FH)]: R(*r, '#ff9b2f', 0.16, '#ff9b2f', '18 12', 5)
     for r in [(0, 0, zi['side'], FH), (FW - zi['side'], 0, FW, FH), (0, 0, FW, zi['top']), (zi['corner_x'], 0, FW, zi['corner_y']), (zi['rail_x'], zi['rail_y'], FW, FH), (0, zi['meta_y'], FW, FH)]: R(*r, '#e23a2e', 0.5)
     for r in [(0, 0, FW, o['top']), (o['right'], o['right_from'], FW, FH), (0, o['bottom'], FW, FH), (0, 0, o['side'], FH), (FW - o['side'], 0, FW, FH)]: R(*r, 'none', 0, '#2f6fe2', '', 5)
     T(FW / 2, zi['top'] / 2 + 12, 'clock, Dynamic Island', 34, '#ffffff', True, 'middle')
     T((zi['corner_x'] + FW) / 2, (zi['top'] + zi['corner_y']) / 2 + 14, 'icons', 32, '#ffffff', True, 'middle')
     T((zi['rail_x'] + FW) / 2, zi['rail_y'] + 300, 'buttons', 30, '#ffffff', True, 'middle')
-    T(FW / 2 - 60, (zi['meta_y'] + FH) / 2 + 12, 'channel name, title, sound', 40, '#ffffff', True, 'middle')
+    T(FW / 2 - 60, (zi['meta_y'] + FH) / 2 + 12, 'channel name, title, the rows under it', 40, '#ffffff', True, 'middle')
     T(FW / 2 - 60, 0.67 * FH + 14, 'caption band, 62 to 72 %', 40, '#ffffff', True, 'middle')
-    T(FW / 2 - 60, zw['meta_y'] + 60, 'worst case: a two-line title and a label row on an old 16:9 iPhone', 26, '#ffd9a8', False, 'middle')
+    T(FW / 2 - 60, zw['meta_y'] + 60, 'worst case: an old 16:9 iPhone (worked out) with one more line of title', 26, '#ffd9a8', False, 'middle')
+    T(zw['back_x'] + 16, zw['corner_y'] - 22, 'back arrow', 24, '#ffd9a8')
     x = FW + 44; y = 90
     def P(s, size=32, bold=False, fill='#1b1611', gap=None):
         nonlocal y
         T(x, y, s, size, fill, bold); y += gap or int(size * 1.5)
     P('What an iPhone covers in a 1080 x 1920 Short', 46, True, gap=90)
-    P('RED: covered, or cut off, on an iPhone of some size', 34, True, '#b3261e')
+    P('RED: covered, or cut off, on an iPhone (5.4 to 6.9 inch)', 34, True, '#b3261e')
     P('(half a letter in here and the phone check fails)', 28, gap=58)
     P(f'each side: {zi["side"]:.0f} px (tall phones fill the height and cut the sides)')
     P(f'clock strip: above y {zi["top"]:.0f}')
@@ -365,22 +389,26 @@ def svg(path):
     P(f'button column: x over {zi["rail_x"]:.0f}, from y {zi["rail_y"]:.0f} down')
     P(f'channel name and title: below y {zi["meta_y"]:.0f}', gap=84)
     P('ORANGE DASHES: the worst case (a warning)', 34, True, '#b96a12')
-    P('(old 16:9 iPhone with a two-line title and a label row;', 28, gap=40)
-    P('one more button; a tall Android phone)', 28, gap=58)
+    P('(a 16:9 iPhone SE: worked out, never measured; a tall Android;', 28, gap=40)
+    P('one more line of title; one more button; a cast icon; the back arrow)', 28, gap=58)
     P(f'each side: {zw["side"]:.0f} px')
+    P(f'top row: a cast icon from x {zw["corner_x"]:.0f}, a back arrow left of x {zw["back_x"]:.0f}')
     P(f'button column: x over {zw["rail_x"]:.0f}, from y {zw["rail_y"]:.0f} down')
     P(f'title block: below y {zw["meta_y"]:.0f}', gap=84)
     P('BLUE LINES: the old rule', 34, True, '#2f6fe2')
     P('top 8 %, bottom 22 %, right 15 % below 45 %, 44 px sides', 28, gap=84)
     P('GREEN: the caption band. Clear on every iPhone.', 34, True, '#2c8a45', gap=84)
-    P('BUILD TO (the covers plus a little air)', 34, True)
-    P(f'words between x {kw["the left edge of the screen"][2]:.0f} and x {kw["the right edge of the screen"][0]:.0f}')
-    P(f'left of x {kw["the button column"][0]:.0f} from y {kw["the button column"][1]:.0f} down')
-    P(f'nothing to read above y {ki["the clock and the Dynamic Island"][3]:.0f}')
-    P(f'top right corner: nothing right of x {ki["the search and menu icons"][0]:.0f} above y {ki["the search and menu icons"][3]:.0f}')
-    P(f'nothing important below y {ki["the channel name and title"][1]:.0f} (the old 22 % line: it was right)', gap=84)
-    P('This is a MODEL of the YouTube app (June 2026 layout),', 28, fill='#7a2a22', gap=40)
-    P('not a screenshot. Table: references/GEOMETRY.md', 28, fill='#7a2a22')
+    P('BUILD TO (the covers plus a little air, rounded to 10)', 34, True)
+    P(f'words between x {bt["left"]} and x {bt["right"]}')
+    P(f'nothing to read above y {bt["top"]}')
+    P(f'every word at the top starts at y {bt["top_row"]} or lower, on either side')
+    P(f'left of x {bt["rail_x"]} from y {bt["rail_y"]} down')
+    P(f'nothing important below y {bt["bottom"]} (the old 22 % line was right)')
+    P(f'a caption line ends at x {bt["cap_right"]}: {bt["cap_w"]} px wide at most', gap=84)
+    P('Set from two published measurements of the app on a 6.3 inch', 28, fill='#7a2a22', gap=40)
+    P('iPhone (October 2026); other sizes are worked out. Not a screenshot.', 28, fill='#7a2a22', gap=40)
+    P('The bottom block is the tallest one measured (a Short seen by its', 28, fill='#7a2a22', gap=40)
+    P('owner). Table: references/GEOMETRY.md', 28, fill='#7a2a22')
     out.append('</svg>')
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     open(path, 'w', encoding='utf-8', newline='\n').write('\n'.join(out) + '\n'); return path

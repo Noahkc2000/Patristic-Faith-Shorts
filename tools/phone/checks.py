@@ -4,10 +4,13 @@
 
 What is checked, and against what:
   COVER     every word and every readable face against the TRUE cover shapes of the YouTube Shorts player
-            (tools/phone/geometry.py). Hidden or cut on an iPhone of any size = a failed row; the worst case
-            (iPhone SE with a two-line title and a label row, a tall Android phone) or a close call = a warning.
+            (tools/phone/geometry.py). Half a letter hidden or cut on a notch or Dynamic Island iPhone (5.4 to 6.9 inch,
+            the layout measured on a 6.3 inch one) = a failed row that says on which sizes; the worst case only (a 16:9
+            iPhone SE, never measured; a tall Android phone; one more line of title, one more button, a cast icon, the
+            back arrow) or a close call = a warning.
   SIZE      capital height in millimetres and in minutes of arc at the eye, against the reading floors
-            (ANSI/HFES 100: 16 minutes of arc at the least; 20 to 30 for words read at a glance).
+            (ANSI/HFES 100-2007: 16 minutes of arc at the least, "should be" 22 to 30; the distance is ASSUMED: 30 cm
+            held close, 36 cm held far. Nobody has measured how far viewers hold a phone to watch Shorts).
   CONTRAST  the letters against what is REALLY behind them in the finished picture (WCAG ratio, APCA Lc, and what is
             left of it outdoors in shade and in sun).
   SPEED     how far a word moves in one frame against the width of its own strokes (a 30 fps picture smears a moving
@@ -35,8 +38,9 @@ GLARE_ROOM = eye.PLACES['indoors'][0] * eye.REFLECT / math.pi / eye.PLACES['indo
 ROLE_ORDER = ['headline', 'key', 'caption', 'verse', 'label', 'ref', 'note']
 LINE_ROLES = ('ref', 'note')     # the words kit reports the box of the whole LINE for these two
 BUSY = 6.0                       # mean change of a region over two frames, in levels of 255: above this the moment is a cut, a swap or fast movement
-SMALL_ONLY = ' (only on the smallest iPhones, the SE and mini classes, where the layout is worked out and not measured: clear on a 6.1 inch iPhone and larger)'
-WORST_WHO = 'an iPhone SE with a two-line title and a label row, or a tall Android phone'
+SMALL_ONLY = ' (only on the 5.4 inch iPhone mini, where the layout is worked out and not measured: clear on a 6.1 inch iPhone and larger)'
+BUSY_VIEW = {'the button column': 'an iPhone that shows one more button', 'the channel name and title': 'an iPhone whose title runs to one more line',
+             'the search and menu icons': 'an iPhone that shows a cast icon beside search'}
 _K1 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)); _K2 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)); _K5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
 
 
@@ -74,9 +78,10 @@ class Report:
 
 # ------------------------------------------------------------------ floors ------------------------------------------------------------------
 def cap_floor(role):
-    """(fail below, comfortable from, minutes of arc) in frame pixels of CAPITAL height for a text role.
+    """(fail below, build to, minutes of arc) in frame pixels of CAPITAL height for a text role.
     fail = under the floor even held close (30 cm) on the commonest phone (6.1 inch);
-    comfortable = at the floor held far (36 cm) on a 6.1 inch AND close on the small iPhone SE."""
+    build to = at the floor held far (36 cm) on a 6.1 inch AND close on the small iPhone SE.
+    Both distances are ASSUMED (eye.py): nobody has measured how far a phone is held to watch Shorts."""
     am = eye.FLOOR_ARCMIN[eye.ROLE_FLOOR.get(role, 'comfortable')]
     return G.px_for_arcmin(am, 'di61', NEAR), max(G.px_for_arcmin(am, 'di61', FAR), G.px_for_arcmin(am, 'se', NEAR)), am
 
@@ -103,10 +108,11 @@ def lose_px(cap):
     return max(SURE, 0.35 * cap)
 
 
-def zone_hits(box, level='iphones'):
-    """[(zone name, px past the zone's BARE edge (0 or less = only inside the air margin), share of the box inside)], deepest first."""
+def zone_hits(box, level='iphones', z=None):
+    """[(zone name, px past the zone's BARE edge (0 or less = only inside the air margin), share of the box inside)], deepest first.
+    level = one of the table's levels; z = the zone numbers of ONE phone instead (G.device_zones)."""
     x, y, w, h = box; out = []
-    for name, (x0, y0, x1, y1) in G.keepout(level):
+    for name, (x0, y0, x1, y1) in (G.keepout_of(z) if z is not None else G.keepout(level)):
         ow = min(x + w, x1) - max(x, x0); oh = min(y + h, y1) - max(y, y0)
         if ow <= 0 or oh <= 0: continue
         air = G.SIDE_AIR if 'edge of the screen' in name else G.AIR
@@ -404,13 +410,54 @@ def text_contrast(frame, box, cap):
 
 # ------------------------------------------------------------------ the parts of the verdict ------------------------------------------------------------------
 def _small_only(b, nm):
-    """True when this box is clear of that cover on the tall iPhones since 2020: only the SE and mini classes lose it."""
+    """True when this box is clear of that cover on the iPhones from 6.1 inch up: only the 5.4 inch mini class touches it."""
     return not any(n2 == nm and d2 > 1 for n2, d2, _ in zone_hits(b, 'modern'))
+
+
+def _depth(b, nm, z):
+    """px of this box past the bare edge of the cover `nm` on ONE phone (0 when it does not reach it)."""
+    return max([d2 for n2, d2, _ in zone_hits(b, z=z) if n2 == nm] or [0.0])
+
+
+def lost_on(b, nm, lose):
+    """The iPhone classes (5.4 to 6.9 inch) on which half a letter of this box is under that cover. A level's shape is the
+    widest of all its phones, so a box can be deep in the level and deep on no single phone: then this is empty."""
+    return [dev for dev in G.FAMILY if _depth(b, nm, G.device_zones(dev)) >= lose]
+
+
+def _sizes(devs): return sorted({G.INCH[d] for d in devs}, key=float)
+def _and(xs): return xs[0] if len(xs) == 1 else ', '.join(xs[:-1]) + ' and ' + xs[-1]
+
+
+def who_text(lost, b=None, nm=None, lose=None):
+    """'; lost on ...' for a failed row: which iPhone sizes lose half a letter or more, and what the other sizes lose.
+    With the box given, the other sizes are split into those where LESS than half a letter is covered and those that are clear."""
+    sz, every = _sizes(lost), _sizes(G.FAMILY)
+    if sz == every: return f'; lost on every iPhone size, {every[0]} to {every[-1]} inch'
+    rest = [q for q in every if q not in sz]
+    if b is not None:
+        part = _sizes([dev for dev in G.FAMILY if G.INCH[dev] in rest and _depth(b, nm, G.device_zones(dev)) > 1]); clear = [q for q in rest if q not in part]
+        tail = (f', less than half a letter on the {_and(part)} inch' if part else '') + (f', clear on the {_and(clear)} inch' if clear else '')
+    else: tail = f', less than half a letter or nothing on the {_and(rest)} inch'
+    if sz == ['5.4']: return '; lost only on the 5.4 inch iPhone mini, where the layout is worked out and not measured' + tail
+    return f'; lost on the {_and(sz)} inch iPhone{"s" if len(sz) > 1 else ""}' + tail
+
+
+def worst_why(b, nm, lose):
+    """Which of the worst cases puts half a letter of this box under that cover, in plain words."""
+    if nm == 'the back arrow': return 'the arrow is there whenever the Short was opened from a page: Home, search or a channel'
+    why = []
+    if _depth(b, nm, G.device_zones('se')) >= lose: why.append('a 16:9 iPhone SE, whose layout is worked out and not measured')
+    if nm in BUSY_VIEW and any(_depth(b, nm, G.device_zones(dev, 'worst')) >= lose for dev in G.FAMILY): why.append(BUSY_VIEW[nm])
+    if any(_depth(b, nm, G.device_zones(dev)) >= lose for dev in G.DEVICES if G.DEVICES[dev].get('android')): why.append('a tall Android phone')
+    return ', or '.join(why) or 'a 16:9 iPhone SE or a tall Android phone in a busier view'
 
 
 def cover_eval(apps, rep, step_t, frame_at=None):
     """Words against the cover shapes. A text is LOST (a failed row) when half a letter or more of it is under a button or off
-    the screen on an iPhone of any size; less than that, or only inside the air margin, is a warning.
+    the screen on a notch or Dynamic Island iPhone of some size (5.4 to 6.9 inch: the layout measured on a 6.3 inch one, on
+    each screen); the row says on which sizes. Less than that, or only inside the air margin, is a warning. So is a loss
+    that only the worst case has: a 16:9 iPhone SE (never measured), a tall Android phone, or a busier view.
     Returns how many caption lines reach under the worst case's title block."""
     n_cap_worst = 0; near_g, worst_g = defaultdict(list), defaultdict(list)
     for a in apps:
@@ -436,10 +483,12 @@ def cover_eval(apps, rep, step_t, frame_at=None):
         else: long_enough = lambda lst: len(lst) >= need or len(lst) == len(rest)
         hit = False
         for nm, lst in deep.items():
-            s, d, b = max(lst, key=lambda q: q[1]); secs = len(lst) * step_t; so = SMALL_ONLY if _small_only(b, nm) else ''
+            s, d, b = max(lst, key=lambda q: q[1]); secs = len(lst) * step_t; lost = lost_on(b, nm, lose); so = who_text(lost, b, nm, lose) if lost else ''
             if a['src'] == 'ocr':
                 ts = sorted(q[0]['t'] for q in lst); gaps = [v - u for u, v in zip(ts, ts[1:])]; secs = ts[-1] - ts[0] + (min(gaps) if gaps else 0.0)
-            if long_enough(lst):
+            if long_enough(lst) and not lost:
+                rep.warn('COVER', f'{_name(a)} at {lst[0][0]["t"]:.1f} s touches {nm} for {secs:.1f} s: on each single iPhone size less than half a letter ({lose:.0f} px) of it is {_where(nm)}', t=s['t'], box=b); hit = True
+            elif long_enough(lst):
                 rep.fail('COVER', f'{_name(a)} at {lst[0][0]["t"]:.1f} s is {_where(nm)} for {secs:.1f} s ({d:.0f} px of it; half a letter is {lose:.0f} px){so}', t=s['t'], box=b); hit = True
             elif a['src'] == 'ocr':
                 lk = a.get('looked')
@@ -469,10 +518,10 @@ def cover_eval(apps, rep, step_t, frame_at=None):
             rep.warn('COVER', f'{len(L)} {role} texts come within {air} px of {nm} (the closest: "{_short(a["text"], 26)}" at {t0:.1f} s, {gap:.0f} px away; keep {air} px clear)', t=s['t'], box=b)
     for (role, nm), L in worst_g.items():
         if len(L) <= 2:
-            for d, a, t0, s, b in L: rep.warn('COVER', f'{_name(a)} at {t0:.1f} s is {_where(nm)} in the worst case ({WORST_WHO}), {d:.0f} px of it', t=s['t'], box=b)
+            for d, a, t0, s, b in L: rep.warn('COVER', f'{_name(a)} at {t0:.1f} s is {_where(nm)} in the worst case only ({worst_why(b, nm, lose_px(a["cap"]))}), {d:.0f} px of it', t=s['t'], box=b)
         else:
             d, a, t0, s, b = max(L, key=lambda q: q[0])
-            rep.warn('COVER', f'{len(L)} {role} texts are {_where(nm)} in the worst case ({WORST_WHO}); the deepest: "{_short(a["text"], 26)}" at {t0:.1f} s, {d:.0f} px of it', t=s['t'], box=b)
+            rep.warn('COVER', f'{len(L)} {role} texts are {_where(nm)} in the worst case only ({worst_why(b, nm, lose_px(a["cap"]))}); the deepest: "{_short(a["text"], 26)}" at {t0:.1f} s, {d:.0f} px of it', t=s['t'], box=b)
     return n_cap_worst
 
 
@@ -487,7 +536,7 @@ def size_eval(apps, rep):
         fail_px, ok_px, am = cap_floor(role); sm = min(lst, key=lambda a: a['cap']); c = sm['cap']; approx = 'about ' if sm['src'] == 'ocr' else ''
         rep.info('SIZE', f'{role:<8} {len(lst):>3} texts; smallest capital {approx}{c:.0f} px = {c * G.mm_per_px("di61"):.1f} mm on a 6.1 inch iPhone '
                          f'({G.arcmin(c, "di61", NEAR):.0f} arcmin at 30 cm, {G.arcmin(c, "di61", FAR):.0f} at 36 cm) and {c * G.mm_per_px("se"):.1f} mm on an iPhone SE; '
-                         f'floor {am:.0f} arcmin = {fail_px:.0f} px, comfortable from {ok_px:.0f} px')
+                         f'floor {am:.0f} arcmin = {fail_px:.0f} px, build to {ok_px:.0f} px or more')
         table.append(dict(role=role, n=len(lst), smallest_px=c, floor_px=fail_px, comfortable_px=ok_px, arcmin=am))
         bad = [a for a in lst if a['cap'] < fail_px - 0.5]; soso = [a for a in lst if fail_px - 0.5 <= a['cap'] < ok_px - 0.5]
         for a in bad:
@@ -498,7 +547,7 @@ def size_eval(apps, rep):
         if soso:
             a = min(soso, key=lambda q: q['cap']); s = a['rest'][len(a['rest']) // 2]
             rep.warn('SIZE', f'{len(soso)} {role} text(s) have capitals between {fail_px:.0f} and {ok_px:.0f} px (smallest: "{_short(a["text"])}" at {a["samples"][0]["t"]:.1f} s, '
-                             f'{a["cap"]:.1f} px; comfortable from {ok_px:.1f}): readable held close on a 6.1 inch iPhone, under the floor at 36 cm or on an iPhone SE', t=s['t'], box=s['box'])
+                             f'{a["cap"]:.1f} px; build to {ok_px:.1f} or more): readable held close on a 6.1 inch iPhone, under the floor at 36 cm or on an iPhone SE', t=s['t'], box=s['box'])
     return table
 
 
@@ -982,10 +1031,10 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
     if apps:
         ko = dict(G.keepout('iphones')); side = ko['the left edge of the screen'][2]
         n_cap = cover_eval(apps, rep, (every if src_kind == 'probe' else step_f) / fps, frame_at=lambda t: media.grab(video, max(0.0, t - 0.012), size))
-        rep.info('COVER', f'{len(apps)} texts checked. On every iPhone words must keep clear of: the sides by {side:.0f} px, the clock strip above y {ko["the clock and the Dynamic Island"][3]:.0f}, '
+        rep.info('COVER', f'{len(apps)} texts checked. On the iPhones from 5.4 to 6.9 inch words must keep clear of: the sides by {side:.0f} px, the clock strip above y {ko["the clock and the Dynamic Island"][3]:.0f}, '
                           f'the top right icons (x over {ko["the search and menu icons"][0]:.0f} and y under {ko["the search and menu icons"][3]:.0f}), '
                           f'the buttons (x over {ko["the button column"][0]:.0f} from y {ko["the button column"][1]:.0f}) and the title block (from y {ko["the channel name and title"][1]:.0f})')
-        if n_cap: rep.info('COVER', f'{n_cap} caption line(s) reach under the title block of the worst case ({WORST_WHO}): the caption band stays where it is, keep titles to one line')
+        if n_cap: rep.info('COVER', f'{n_cap} caption line(s) reach under the title block of the worst case only (a 16:9 iPhone SE, whose layout is worked out and not measured, with one more line of title): the caption band stays where it is, keep titles to one line')
     if scan_hits:
         tracks = []
         for f in sorted(scan_hits):
@@ -1000,15 +1049,16 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
         for tr in tracks:
             n = len(tr['hits']); f0 = tr['hits'][0][0]; _, b0, nm, d = max(tr['hits'], key=lambda q: q[3])
             tail = (tr['hits'][-1][0] - tr['hits'][-2][0]) / fps if n >= 2 else 0.0
+            lost = lost_on(b0, nm, lose_px(tr['cap']))
             msg = (f'words in the picture that the words kit did not draw, "{_short(tr["text"])}", are {_where(nm)} at {f0 / fps:.1f} s '
-                   f'({d:.0f} px of them; half a letter is {lose_px(tr["cap"]):.0f} px)')
+                   f'({d:.0f} px of them; half a letter is {lose_px(tr["cap"]):.0f} px{who_text(lost, b0, nm, lose_px(tr["cap"])) if lost else "; on each single iPhone size it is less than half a letter"})')
             held, stay, once = n >= 2, (tr['hits'][-1][0] - f0) / fps + tail, ' (seen in one sample)'
             if n == 1 and look_left[0] > 0:                 # seen in ONE sample of the scan: look again 0.1 and 0.2 s either side
                 look_left[0] -= 1; got = _sightings(video, size, fps, dur, f0 / fps, _same(tr['text'], b0), look_memo)
                 ts = sorted([f0 / fps] + [g[0] for g in got]); tr['conf'] = max([tr['conf']] + [g[2].get('conf', 0.0) for g in got])
                 held = _held(ts); stay = ts[-1] - ts[0] + LOOK_STEP; once = f' (on screen for about {LOOK_STEP * len(ts):.1f} s: seen in {len(ts)} of 5 looks {LOOK_STEP} s apart)'
             more = '' if n >= 2 else ' or more'
-            if held and tr['conf'] >= 0.7: rep.fail('COVER', msg + f' and stay for {stay:.1f} s{more}', t=f0 / fps, box=b0)
+            if held and tr['conf'] >= 0.7 and lost: rep.fail('COVER', msg + f' and stay for {stay:.1f} s{more}', t=f0 / fps, box=b0)
             elif held: rep.warn('COVER', msg + f' and stay for {stay:.1f} s{more} (the reader was not sure of the words: look at the crop)', t=f0 / fps, box=b0)
             else: rep.warn('COVER', msg + once, t=f0 / fps, box=b0)
     if apps:
@@ -1047,7 +1097,7 @@ def ui_zone_scan(video, every=0.3, min_conf=0.6, say=_say):
     n_cap = cover_eval(apps, rep, step_f / fps)
     rep.info('COVER', f'{len(apps)} lines of words read by {ocr.engine_name()} in {len(by_f)} samples, one every {every} s'
                       + (f'; {len(memo)} more frames read for a second look at words seen once under a cover' if memo else ''))
-    if n_cap: rep.info('COVER', f'{n_cap} caption line(s) reach under the title block of the worst case ({WORST_WHO})')
+    if n_cap: rep.info('COVER', f'{n_cap} caption line(s) reach under the title block of the worst case only (a 16:9 iPhone SE, whose layout is worked out and not measured, with one more line of title)')
     rep.result = 'FAIL' if rep.fails else 'PASS'; rep.apps = apps
     say(f'RESULT  UI-ZONE CHECK: {rep.result}  ({len(rep.fails)} to fix, {len(rep.warns)} to look at)')
     return rep
