@@ -284,7 +284,12 @@ export type RigLife = {
    *  src/engine/motion/Gait.ts) instead of the built-in clock stride, so a walk can start, slow down and stop with the planted
    *  foot locked to the ground. fwd/lift in rig units (+ = ahead / up), pitch in degrees. armL/armR = hand travel along the walk
    *  (walkAt's armL/armR), hipBob = hips down (+) — both optional. Works with or without `walking`. */
-  feet?: {l: {fwd: number; lift: number; pitch: number; planted?: boolean}; r: {fwd: number; lift: number; pitch: number; planted?: boolean}; armL?: number; armR?: number; hipBob?: number;
+  feet?: {l: {fwd: number; lift: number; pitch: number; planted?: boolean; dy?: number}; r: {fwd: number; lift: number; pitch: number; planted?: boolean; dy?: number}; armL?: number; armR?: number; hipBob?: number;
+    /** top-tier people (2026-12-24, opt-in; `locoRig`'s `place` fills them in): a walk seen in DEPTH. `dy` on a foot = how far
+     *  that foot stands below the body's own ground point in the picture (rig units, + = lower = nearer the camera), so a
+     *  foot planted on a floor that runs toward the lens stays on its floor point while the body comes on. `swing` = each
+     *  free hand's swing as a picture offset [x, y], in place of `armL` / `armR` along the picture's x. Left out = as before. */
+    swing?: {l: [number, number]; r: [number, number]};
     /** Ultra T13: forward lean in degrees (toward the way the figure faces). Leave out = no lean from the feet. */ lean?: number;
     /** Ultra T13: lean to the figure's own side in degrees (+ = its left); shows in front views, vanishes in profile */ roll?: number;
     /** Ultra T13: which way the figure TRAVELS on screen, -1..1 (+ = screen right). A walker crossing the screen in a
@@ -942,6 +947,7 @@ export const Person: React.FC<PersonProps> = ({
   // shows fully in profile and is foreshortened when the figure walks toward the camera
   const yawSwing = swingK && yb ? {l: aL, r: aR} : null;
   const handsPre = yawSwing ? {l: [hands0.l[0], hands0.l[1] - Math.abs(aL) * 0.14] as Pt, r: [hands0.r[0], hands0.r[1] - Math.abs(aR) * 0.14] as Pt}
+    : swingK && feetOv?.swing ? {l: [hands0.l[0] + feetOv.swing.l[0], hands0.l[1] + feetOv.swing.l[1]] as Pt, r: [hands0.r[0] + feetOv.swing.r[0], hands0.r[1] + feetOv.swing.r[1]] as Pt}
     : swingK ? {l: [hands0.l[0] + wDir * aL, hands0.l[1] - Math.abs(aL) * 0.25] as Pt, r: [hands0.r[0] + wDir * aR, hands0.r[1] - Math.abs(aR) * 0.25] as Pt} : hands0;
   const shrug = (ps.cur === 'shrug' ? ps.p : 0) + (ps.prev === 'shrug' ? 1 - ps.p : 0);
   const shoulderY = -405 - 16 * shrug - hangK * (hangIcon ? 5 : 14) * (1 - heave * 0.4);
@@ -1151,24 +1157,38 @@ export const Person: React.FC<PersonProps> = ({
     // the striding leg pushes the cloth: control points flare the side below the knee only
     const cL = -134 + (left + 138) * 0.5, cR = 134 + (right - 138) * 0.5;
     const leadFoot = wDir > 0 ? Math.max(fx[0], fx[1]) : Math.min(fx[0], fx[1]);
-    return {left, right, liftL, liftR, cL, cR, leadX: toBody(leadFoot), open: Math.max(0, lead)};
+    // a walk seen in DEPTH (feet with `dy`, 2026-12-24): the foot that stands nearer the camera carries the front of the hem
+    // down with it, or a strip of floor shows between the hem and the shoe. The body's own dip (`bob`) already lowers the hem,
+    // and the toe must still show under it, so the hem only follows where the foot goes lower than that (first look: a hem
+    // that followed all the way hid the foot at every step). 0 without `dy`: the hem is drawn as before.
+    const dyL = feetOv?.l.dy ?? 0, dyR = feetOv?.r.dy ?? 0, kn = dyL >= dyR ? 0 : 1;
+    const drop = feetOv && (feetOv.l.dy !== undefined || feetOv.r.dy !== undefined) ? Math.max(0, (kn === 0 ? dyL : dyR) - bob - 5) : 0;
+    const dropX = drop > 0 ? toBody(fx[kn]) * Math.min(1, drop / 12) : 0;
+    return {left, right, liftL, liftR, cL, cR, leadX: toBody(leadFoot), open: Math.max(0, lead), drop, dropX};
   })();
   const robePath = look.short
     ? `${SHL} L -132 -122 Q 0 -104 132 -122 ${SHR}`
     : strideHem
-      ? `${SHL} Q ${strideHem.cL.toFixed(1)} -90 ${strideHem.left.toFixed(1)} ${(-8 - strideHem.liftL).toFixed(1)} Q 0 10 ${strideHem.right.toFixed(1)} ${(-8 - strideHem.liftR).toFixed(1)} Q ${strideHem.cR.toFixed(1)} -90 ${SHR.replace(/^L /, '')}`
+      ? `${SHL} Q ${strideHem.cL.toFixed(1)} -90 ${strideHem.left.toFixed(1)} ${(-8 - strideHem.liftL).toFixed(1)} ${strideHem.drop > 0 ? `Q ${(2 * strideHem.dropX).toFixed(1)} ${(10 + 2 * strideHem.drop).toFixed(1)}` : 'Q 0 10'} ${strideHem.right.toFixed(1)} ${(-8 - strideHem.liftR).toFixed(1)} Q ${strideHem.cR.toFixed(1)} -90 ${SHR.replace(/^L /, '')}`
       : `${SHL} L -138 -8 Q 0 10 138 -8 ${SHR}`;
   const hemY = look.short ? -114 : 0;
+  const hemDrop = strideHem && strideHem.drop > 0 ? 2 * strideHem.drop + 12 : 0;   // how much lower the hem's front may hang (a walk seen in depth); 0 = as before
   const sleeveCol = look.sleeveColor ?? (look.bishop ? look.phelonion ?? C.parchment : look.robe);
 
   // --- pieces ---
   // QA (Ultra T13): in probe mode each foot reports where it really is on screen and whether it is planted, so
   // tools/qa_walk.ts can measure foot sliding in the finished picture. Draws nothing.
+  // A walk seen in depth, on legs that show (2026-12-24, only for feet that carry `dy`): under a long robe the foot group is
+  // counter-moved against the body's dip and sway (below, `robeStride`), so a planted foot stays on the ground while the
+  // hips go down and up. Bare legs, trousers and kilts were never counter-moved: the whole leg, foot and all, rode the
+  // hips (about 10 units up and down in a calm walk; measured on the first depth-walk page: a "planted" bare foot moved
+  // 3.3 px a frame). With `dy` the foot keeps the ground and the leg takes up the difference, as a knee does. 0 otherwise.
+  const feetBobFix = feetOv && !robeStride && hangK <= 0 && (feetOv.l.dy !== undefined || feetOv.r.dy !== undefined) ? bob : 0;
   const feetProbe = () => {
     if (!probe || !feetOn || hideBelow) return null;
-    const fo = (k: number) => (feetOv ? (k === 0 ? feetOv.l : feetOv.r) : (k === 0 ? stride.footL : stride.footR)) as {fwd: number; lift: number; planted?: boolean};
+    const fo = (k: number) => (feetOv ? (k === 0 ? feetOv.l : feetOv.r) : (k === 0 ? stride.footL : stride.footR)) as {fwd: number; lift: number; planted?: boolean; dy?: number};
     const kf = PP?.foot ?? 1, fwP = yb ? Math.max(0.24, Math.abs(Math.cos(yb.rad))) : 1 - 0.45 * Math.min(1, Math.abs(turn));
-    const at = (k: number): Pt => [(k === 0 ? -52 : 52) * fwP + (feetTravel * fo(k).fwd) / kf, -4 - fo(k).lift / kf];
+    const at = (k: number): Pt => [(k === 0 ? -52 : 52) * fwP + (feetTravel * fo(k).fwd) / kf, -4 - (fo(k).lift - (fo(k).dy ?? 0) + feetBobFix) / kf];
     // legs (2026-12-24): what the eye can see of them. Under a long robe the feet are slivers at the hem, and a foot that
     // travels with the body does not read as skating there; on bare legs or in trousers it does (tools/qa_walk.ts grades by it)
     return <RigProbeMarks rid={uid} part="feet" info={{seed, scale, pl: fo(0).planted, pr: fo(1).planted, travel: feetTravel, planned: !!feetOv, walking, wspd: walking ? walkSpeed : undefined, kid: !!PP?.name?.startsWith('child'), legs: look.short || look.kilt ? 'bare' : look.modern ? 'trousers' : 'robe'}} pts={{fl: at(0), fr: at(1)}} />;
@@ -1180,7 +1200,9 @@ export const Person: React.FC<PersonProps> = ({
     // the whole foot group is drawn scaled by the proportion's foot size: dividing here keeps each foot on its true spot
     // (no change at the default size 1; without it a child's planted foot slid by the missing share of the stride)
     const kfS = feetOv ? PP?.foot ?? 1 : 1;
-    const lift = (k: number) => (feetOn ? fs(k).lift / kfS : 0);
+    // `dy` (a walk seen in depth, 2026-12-24): a foot nearer the camera than the body is drawn lower, a farther one higher;
+    // the legs end at the feet, so a bare leg is foreshortened with it. Without `dy` the number is the same as before.
+    const lift = (k: number) => (feetOn ? (fs(k).lift - ((fs(k) as {dy?: number}).dy ?? 0) + feetBobFix) / kfS : 0);
     const fdx = (k: number) => (feetOn ? (feetTravel * fs(k).fwd) / kfS : 0);           // planted foot slides back at −speed = still on screen
     const fdy = (k: number) => (feetOn && yb && feetOv?.travel === undefined ? Math.cos(yb.rad) * fs(k).fwd * 0.2 : 0);            // a turned walker steps partly toward the camera (lower on screen)
     const fw = yb ? Math.max(0.24, Math.abs(Math.cos(yb.rad))) : 1 - 0.45 * Math.min(1, Math.abs(turn));   // feet closer together in a 3/4 view
@@ -1573,13 +1595,13 @@ export const Person: React.FC<PersonProps> = ({
           )}
           {look.stripes && (
             <g>
-              <rect x={-60} y={-440} width={16} height={460} fill={look.stripes} transform="rotate(-4)" />
-              <rect x={44} y={-440} width={16} height={460} fill={look.stripes} transform="rotate(4)" />
+              <rect x={-60} y={-440} width={16} height={460 + hemDrop} fill={look.stripes} transform="rotate(-4)" />
+              <rect x={44} y={-440} width={16} height={460 + hemDrop} fill={look.stripes} transform="rotate(4)" />
             </g>
           )}
           {look.hemBand && !look.short && (
             <g>
-              <rect x={-220} y={-34} width={440} height={70} fill={look.hemBand} />
+              <rect x={-220} y={-34} width={440} height={70 + hemDrop} fill={look.hemBand} />
               <rect x={-220} y={-40} width={440} height={5} fill={INK} opacity={0.35} />
               <path d="M -52 -452 Q 0 -398 52 -452" fill="none" stroke={look.hemBand} strokeWidth={13} strokeLinecap="round" />
             </g>
@@ -1592,6 +1614,7 @@ export const Person: React.FC<PersonProps> = ({
             </g>
           )}
           <path d="M 42 -440 Q 70 -250 52 20 L 200 20 L 200 -440 Z" fill={look.robeShade} opacity={0.9} />
+          {hemDrop > 0 && <rect x={52} y={20} width={148} height={hemDrop} fill={look.robeShade} opacity={0.9} />}
           {strideHem && strideHem.open > 2 && (
             // the striding leg under the cloth: a soft fold from the hip to the leading foot, a shorter one on the trailing leg
             <g opacity={Math.min(0.75, strideHem.open / 45)}>

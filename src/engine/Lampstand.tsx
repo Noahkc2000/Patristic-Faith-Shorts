@@ -220,7 +220,9 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = 
   // a tall man, a proportion bundle) is drawn fitK times that, so its feet are converted here or a planted foot would slide
   // by the difference (found by tools/qa_walk.ts on a child of four, Ultra T13)
   const ft = p0.life?.feet;
-  const feetFit = ft && fitK !== 1 ? {...ft, l: {...ft.l, fwd: ft.l.fwd / fitK, lift: ft.l.lift / fitK}, r: {...ft.r, fwd: ft.r.fwd / fitK, lift: ft.r.lift / fitK},
+  const feetFit = ft && fitK !== 1 ? {...ft, l: {...ft.l, fwd: ft.l.fwd / fitK, lift: ft.l.lift / fitK, ...(ft.l.dy !== undefined ? {dy: ft.l.dy / fitK} : {})},
+    r: {...ft.r, fwd: ft.r.fwd / fitK, lift: ft.r.lift / fitK, ...(ft.r.dy !== undefined ? {dy: ft.r.dy / fitK} : {})},
+    ...(ft.swing ? {swing: {l: [ft.swing.l[0] / fitK, ft.swing.l[1] / fitK] as [number, number], r: [ft.swing.r[0] / fitK, ft.swing.r[1] / fitK] as [number, number]}} : {}),
     hipBob: ft.hipBob !== undefined ? ft.hipBob / fitK : undefined} : ft;
   const p1 = fitK !== 1 ? {...p0, scale: (p0.scale ?? 1) * fitK, ...(ft ? {life: {...p0.life, feet: feetFit}} : {})} : p0;            // a proportion bundle keeps the figure's height
   const p = co?.wet ? {...p1, look: wetLook(p1.look, co.wet)} : p1;

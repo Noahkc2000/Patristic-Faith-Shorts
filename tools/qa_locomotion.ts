@@ -1,7 +1,7 @@
 // LOCOMOTION SELF-TEST (Ultra T13, 2026-12-19):  npx tsx tools/qa_locomotion.ts
 // Pure maths, no rendering: every kind of journey the planner can make is checked for sliding feet, feet off the ground,
 // broken rhythm, pops, and for the real-life facts it is meant to show (research file 13_LOCOMOTION_RESEARCH.md).
-import {planRoute, routeAt, locoRig, measureRouteSkate, auditRoute, stairs, slope, roughGround, followRoute, crowdFlow, withLoad, MOOD_GAITS, gaitOf,
+import {planRoute, routeAt, locoRig, measureRouteSkate, auditRoute, stairs, slope, roughGround, followRoute, crowdFlow, withLoad, MOOD_GAITS, gaitOf, placeLine2,
   type Route, type RouteLeg, type Ground} from '../src/engine/motion/Locomotion';
 import {measureSkate} from '../src/engine/secondary/FootLock';
 import {auditWalk, GAIT_STYLES} from '../src/engine/motion/Gait';
@@ -206,5 +206,64 @@ ok('a walk starts and ends at rest', routeAt(R.flat, R.flat.t0 + 0.02).v < 5 && 
   const a = planRoute({t0: 0, x0: 0, legs: [{to: 1800}], ground: roughGround({seed: 5}), seed: 9}), b = planRoute({t0: 0, x0: 0, legs: [{to: 1800}], ground: roughGround({seed: 5}), seed: 9});
   ok('the same plan gives the same walk every time (no random numbers)', [1.1, 2.7, 4.4].every((t) => JSON.stringify(routeAt(a, t)) === JSON.stringify(routeAt(b, t))));
 }
+/* a walk seen in DEPTH (`locoRig`'s `place`, 2026-12-24) */
+{
+  // a camera 1.6 m up over a flat floor, looking level: a floor point Z metres away lies f * 1.6 / Z below the horizon and a
+  // figure there is drawn f / Z / 400 px to the rig unit. The route runs from 12 m away to 4 m away, a little to the right.
+  const F = 1500, HOR = 800, cam = (X: number, Y: number, Z: number) => ({x: 540 + (F * X) / Z, y: HOR + (F * (1.6 - Y)) / Z, scale: F / Z / 400});
+  const worldOf = (x: number) => ({X: -0.4 + (x / 400) * 0.12, Z: 12 - (x / 400) * 0.99});
+  const place = (x: number, up = 0) => { const w = worldOf(x); return cam(w.X, up / 400, w.Z); };
+  const r = planRoute({t0: 0, x0: 0, legs: [{to: 3000, style: 'normal'}], seed: 5});
+  let worst = 0, n = 0, lowNear = 0, both = 0, armMove = 0;
+  let prev: {l?: [number, number]; r?: [number, number]} = {};
+  for (let fr = 0; fr <= Math.ceil(r.tEnd * FPS) + 6; fr++) {
+    const f = routeAt(r, fr / FPS), g = locoRig(f, {place}), ft = g.life.feet as {l: {fwd: number; dy?: number; planted?: boolean}; r: {fwd: number; dy?: number; planted?: boolean}; swing?: {l: [number, number]; r: [number, number]}};
+    const cur: typeof prev = {};
+    for (const k of ['l', 'r'] as const) {
+      const q = ft[k];
+      // the foot's pixel as the rig draws it: 52 units to its side of the body's ground point (less with the head turned),
+      // plus its own offset, all at the BODY'S scale
+      const sd = k === 'l' ? -1 : 1, half = 52 * (1 - 0.45 * Math.min(1, Math.abs((g as {turn: number}).turn)));
+      const px: [number, number] = [g.x + (sd * half + q.fwd) * g.scale, g.y + (q.dy ?? 0) * g.scale];
+      if (q.planted && f[k].planted) { cur[k] = px; const p0 = prev[k]; if (p0) { worst = Math.max(worst, Math.hypot(px[0] - p0[0], px[1] - p0[1])); n++; } }
+      // against the truth: the camera's own picture of that foot's floor point, the foot standing to its side at ITS OWN size
+      const tr = place(f[k].world); worst = Math.max(worst, Math.hypot(px[0] - (tr.x + sd * half * tr.scale), px[1] - tr.y));
+    }
+    if (f.phase === 'walk' && f.l.planted && f.r.planted) { both++; const near = f.l.world > f.r.world ? ft.l : ft.r, far = f.l.world > f.r.world ? ft.r : ft.l; if ((near.dy ?? 0) > (far.dy ?? 0)) lowNear++; }
+    if (ft.swing) armMove = Math.max(armMove, Math.abs(ft.swing.l[1]), Math.abs(ft.swing.r[1]));
+    prev = cur;
+  }
+  ok('a walk toward the lens with `place`: every planted foot stays on its floor point in the picture, and is drawn where the camera sees that point', worst < 0.01 && n > 100,
+    `worst ${worst.toFixed(4)} px over ${n} planted frame pairs`);
+  ok('...the foot nearer the camera is the lower one, and the arms swing toward and away from the camera (up and down in the picture)', both > 10 && lowNear === both && armMove > 2,
+    `${lowNear} of ${both} double stances; the largest hand travel up or down ${armMove.toFixed(1)} units`);
+  // the head turns by the sideways share of the walk ON THE FLOOR (here 0.12 of every metre), not by the drift in the picture
+  { const fm = routeAt(r, r.tEnd / 2), gm = locoRig(fm, {place}) as {turn: number}, b0 = place(fm.x), b1 = place(fm.x + 40), drift = (b1.x - b0.x) / Math.hypot(b1.x - b0.x, b1.y - b0.y);
+    ok('...the head turns by the walk\'s sideways share on the floor, not by its drift in the picture', Math.abs(gm.turn - 0.55 * 0.12) < 0.01 && Math.abs(drift) > 0.12,
+      `turn ${gm.turn.toFixed(3)} (0.55 x 0.12 = 0.066); in the picture the same walk drifts sideways by ${drift.toFixed(2)} of its travel`); }
+  // the same walk measured WITHOUT `place`, the way a finished video does it today: the body at the camera's point, the feet where the body is
+  let carried = 0; let pb: number | null = null;
+  for (let fr = 30; fr < 120; fr++) { const f = routeAt(r, fr / FPS), b = place(f.x); if (pb !== null) carried = Math.max(carried, Math.abs(b.y - pb)); pb = b.y; }
+  ok('...and without it the same foot rides with the body (what the walk check calls CARRIED)', carried > 0.3, `${carried.toFixed(2)} px a frame at this distance`);
+  // a route that runs straight ACROSS the picture, given as a `place`: the same feet as the old way, to the last digit
+  const S = 0.5, GY = 900, flat = (x: number, up = 0) => ({x: 100 + x * S, y: GY - up * S, scale: S});
+  let diff = 0, sw = 0;
+  for (let fr = 0; fr <= Math.ceil(r.tEnd * FPS); fr += 3) {
+    const f = routeAt(r, fr / FPS), a = locoRig(f, {scale: S, groundY: GY, originX: 100, front: true}), b = locoRig(f, {place: flat});
+    const fa = a.life.feet, fb = b.life.feet as typeof fa & {l: {dy?: number}; r: {dy?: number}; swing?: {l: [number, number]; r: [number, number]}};
+    diff = Math.max(diff, Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.scale - b.scale), Math.abs(fa.l.fwd * fa.travel - fb.l.fwd), Math.abs(fa.r.fwd * fa.travel - fb.r.fwd),
+      Math.abs(fb.l.dy ?? 0), Math.abs(fb.r.dy ?? 0), Math.abs((a as {turn?: number}).turn! - (b as {turn?: number}).turn!), Math.abs(fa.lean - fb.lean));
+    if (fb.swing) sw = Math.max(sw, Math.abs(fb.swing.l[0] - fa.travel * fa.armL), Math.abs(fb.swing.l[1] + Math.abs(fa.armL) * 0.25));
+  }
+  ok('a route straight across the picture, given as a `place`: the same body, feet, lean, head turn and arm swing as the old way', diff < 1e-9 && sw < 1e-9, `largest difference ${diff.toExponential(1)}, arms ${sw.toExponential(1)}`);
+  // without `place` nothing new is handed to the rig
+  const plain = locoRig(routeAt(r, 2), {scale: S, groundY: GY, front: true}).life.feet as Record<string, unknown>;
+  ok('without `place` the rig gets no new field (no `dy`, no `swing`)', !('swing' in plain) && !('dy' in (plain.l as object)) && !('dy' in (plain.r as object)));
+  // the 2D helper keeps the perspective: half-way along the FLOOR is nearer the far mark in the picture, and the scale is the harmonic mean
+  const A = {x: 200, y: 1500, scale: 0.9}, B = {x: 700, y: 1000, scale: 0.3}, P2 = placeLine2(A, B, 2000), m = P2(1000), e0 = P2(0), e1 = P2(2000);
+  ok('placeLine2: the ends are the two marks; half-way along the floor the figure has the harmonic-mean scale and stands nearer the far mark', Math.hypot(e0.x - A.x, e0.y - A.y) < 1e-9 && Math.hypot(e1.x - B.x, e1.y - B.y) < 1e-9
+    && Math.abs(m.scale - 2 / (1 / 0.9 + 1 / 0.3)) < 1e-9 && Math.abs(m.y - 1125) < 1e-6 && Math.abs(P2(1000, 100).y - (m.y - 100 * m.scale)) < 1e-9, `half-way: y ${m.y.toFixed(1)} (a straight mix would say 1250), scale ${m.scale.toFixed(3)}`);
+}
+
 console.log(`\n${fail ? 'FAIL' : 'ALL PASS'}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

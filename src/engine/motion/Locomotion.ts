@@ -445,16 +445,72 @@ export function routeAt(route: Route, t: number, o: {sideYaw?: number} = {}): Lo
 /** Props for <LampRig> / <Person> from a frame. `scale` = the figure's scale, `groundY` = screen y of ground height 0,
  *  `originX` = screen x of world x 0. Spread the result: `<LampRig {...locoRig(f, {...})} look=… t={t} />`.
  *  `front: true` keeps the old front-on body (turn instead of yaw) for videos that have not adopted turned views. */
-export function locoRig(f: LocoFrame, o: {scale: number; groundY: number; originX?: number; front?: boolean; arm?: number; robeStride?: boolean}) {
-  const s = o.scale, armK = o.arm ?? 1;
+/** WHERE A ROUTE LIES IN THE PICTURE (top-tier people, 2026-12-24). `x` = the route's own x (rig units, 400 = 1 m), `up` =
+ *  a height above the floor there (rig units). It answers with the pixel of that point and the figure scale at that spot. */
+export type RoutePlace = (x: number, up?: number) => {x: number; y: number; scale: number};
+
+/** A straight route in a picture that has NO 3D camera: it runs from the floor mark `a` (route x = 0) to the floor mark `b`
+ *  (route x = `len`); each mark is the pixel of the spot and the figure scale there. The perspective is kept: the figure
+ *  shrinks as 1 / distance, so equal steps cover less of the picture the farther away they are. In a 3D set use
+ *  `routePlace3` (src/engine/motion/WalkPlace3.ts), which asks the shot's own camera. */
+export function placeLine2(a: {x: number; y: number; scale: number}, b: {x: number; y: number; scale: number}, len: number): RoutePlace {
+  return (x, up = 0) => {
+    const u = x / len, wa = (1 - u) / a.scale, wb = u / b.scale, w = Math.max(1e-9, wa + wb), sc = 1 / w;
+    return {x: (wa * a.x + wb * b.x) / w, y: (wa * a.y + wb * b.y) / w - up * sc, scale: sc};
+  };
+}
+
+/** The planned walk as props for <LampRig>. Two ways to say where the walker is:
+ *  ACROSS THE PICTURE (as always): `scale`, `groundY`, `originX`. The route's x runs along the picture's x.
+ *  IN DEPTH (opt-in, 2026-12-24): `place`, the route seen in the picture. The body stands at `place(f.x)` and each foot at
+ *  `place` of ITS OWN spot on the route, so a planted foot stays on its floor point while the body comes toward the lens
+ *  and grows (or goes away and shrinks, or crosses a 3D floor at any angle). The nearer foot is drawn lower, the farther
+ *  one higher; the arms swing toward and away from the camera; the head turns only as far as the walk goes sideways.
+ *  With `place` the three numbers above are not read. Draw a walker who goes AWAY with `back` on the rig. */
+export function locoRig(f: LocoFrame, o: {scale?: number; groundY?: number; originX?: number; front?: boolean; arm?: number; robeStride?: boolean; place?: RoutePlace; /** with `place`: the x of the picture's middle (default 540) */ centerX?: number}) {
+  const s = o.scale ?? 1, armK = o.arm ?? 1;
   // A person does not lean like a plank: only the first few degrees tip the whole body from the ankles. The rest of a
   // forward lean is carried by the upper back and neck, which this rig shows as the head moving forward and down.
   const a = Math.abs(f.lean), bodyLean = Math.sign(f.lean) * (Math.min(a, 3) + Math.max(0, a - 3) * 0.4), extra = f.lean - bodyLean;
+  if (o.place) {
+    const P = o.place, b = P(f.x), sb = Math.max(1e-6, b.scale);
+    // `lat` = how much of the way ahead runs SIDEWAYS on the floor as the camera sees it (1 = straight across, 0 = straight
+    // at the lens or away from it). The figure's scale falls as 1 / distance, so a pixel offset from the picture's middle
+    // divided by the scale is a sideways distance on the floor. (The picture's own direction would be wrong here: a man
+    // one metre beside the lens axis who walks straight at the camera drifts outward in the picture, and his head must not
+    // turn for that. First look, 2026-12-24: it turned by a third.)
+    const cx = o.centerX ?? 540, ah = P(f.x + f.facing * 40);
+    const lat = Math.max(-1, Math.min(1, ((ah.x - cx) / Math.max(1e-6, ah.scale) - (b.x - cx) / sb) / 40));
+    const turn = 0.55 * lat * (f.phase === 'turn' ? Math.cos(Math.PI * f.turning / 2) : 1);
+    // the rig stands each foot 52 units to its side of the body (less when the head is turned), at the BODY'S size. A foot
+    // planted farther off or nearer is seen at its own size: without the last term it crept sideways as the body came on
+    // (0.13 px a frame on the first page).
+    const half = 52 * (1 - 0.45 * Math.min(1, Math.abs(turn)));
+    const foot = (q: LocoFoot, side: -1 | 1) => { const g = P(q.world); return {fwd: (g.x - b.x) / sb + side * half * (g.scale / sb - 1), dy: (g.y - b.y) / sb, lift: q.lift, pitch: q.pitch * lat, planted: q.planted && f.phase !== 'turn'}; };
+    // a free hand hangs about 218 units above the floor: its swing is the picture's own image of a point moved along the
+    // route at that height, plus the small rise of a pendulum at both ends
+    const hb = P(f.x, 218);
+    // A hand that swings toward the lens or away from it: in this flat rig a hand that rises, or that comes in toward the
+    // body, can only push its elbow out sideways (first and second look: it read as a hand on the hip). So by the share of
+    // the walk that runs in depth: no pendulum rise, half of the rise that perspective gives, and no swing INTO the body.
+    // A walk straight across the picture keeps the old swing to the last digit.
+    const A = Math.abs(lat);
+    const swing = (arm: number, side: -1 | 1): [number, number] => {
+      const g = P(f.x + f.facing * arm * armK, 218), dx = (g.x - hb.x) / sb, dy = (g.y - hb.y) / sb - Math.abs(arm * armK) * 0.25 * A;
+      return [side * dx < 0 ? dx * A : dx, dy < 0 ? dy * (A + (1 - A) * 0.5) : dy];
+    };
+    const feet = {l: foot(f.l, -1), r: foot(f.r, 1), armL: f.armL * armK, armR: f.armR * armK, swing: {l: swing(f.armL, -1), r: swing(f.armR, 1)},
+      hipBob: f.hipBob, lean: bodyLean * Math.abs(lat), roll: f.sideLean, travel: 1};
+    return {x: b.x, y: b.y - f.h * sb, scale: sb, pitch: f.headPitch + Math.max(0, extra) * 0.012,
+      headAdd: [lat * extra * 3.4 * 0.5, Math.abs(extra) * 1.1] as [number, number],
+      life: {feet, robeStride: o.robeStride ?? true},
+      turn};
+  }
   const feet = {
     l: {fwd: f.l.fwd, lift: f.l.lift, pitch: f.l.pitch, planted: f.l.planted && f.phase !== 'turn'}, r: {fwd: f.r.fwd, lift: f.r.lift, pitch: f.r.pitch, planted: f.r.planted && f.phase !== 'turn'},
     armL: f.armL * armK, armR: f.armR * armK, hipBob: f.hipBob, lean: bodyLean, roll: f.sideLean, travel: f.facing,
   };
-  const base = {x: (o.originX ?? 0) + f.x * s, y: o.groundY - f.h * s, scale: s, pitch: f.headPitch + Math.max(0, extra) * 0.012,
+  const base = {x: (o.originX ?? 0) + f.x * s, y: (o.groundY ?? 0) - f.h * s, scale: s, pitch: f.headPitch + Math.max(0, extra) * 0.012,
     headAdd: [f.facing * extra * 3.4 * (o.front ? 0.5 : 1), Math.abs(extra) * 1.1] as [number, number],
     life: {feet, robeStride: o.robeStride ?? true}};
   return o.front ? {...base, turn: 0.55 * f.facing * (f.phase === 'turn' ? Math.cos(Math.PI * f.turning / 2) : 1)}

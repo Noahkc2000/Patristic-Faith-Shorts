@@ -36,16 +36,24 @@
 // A RUN IS NOT A WALK (2026-12-24): above Froude 1 (about 2.4 m/s for this figure's legs) a body cannot walk at all, and a
 // runner's feet are in the air half the time. Steps taken that fast are not judged as a slide: they are named in a RUN
 // line (a warning) so that somebody looks. Nicholas 29.9 s: the father bursts out of the door past the lens at 5 m/s.
-// CARRIED FEET (2026-12-24): this rig cannot plant a foot in depth. In a walk toward or away from the lens, and when a
-// front-view walker is moved across the floor, the feet travel WITH the body. The line says so. With the legs in view (a
-// short tunic, trousers) that reads as skating and is a FAIL: frame from the knees up, or stage it side-on with the
-// planned walk. Under a long robe the feet are slivers at the hem and it seldom reads (looked at on three Nicholas
-// shots): a WARN, so that somebody looks at the hem against the floor. A figure that is slid along while it does not
-// walk at all is a FAIL in any dress, and so is a walker drawn SIDE-ON whose feet are dragged (there the step cycle is
-// too slow for the travel, and the feet show). (The probe says what the legs wear since 2026-12-24; an older probe file
-// does not, and a carried slide is then a FAIL that asks for a new probe.)
+// CARRIED FEET (2026-12-24): in a walk toward or away from the lens, and when a front-view walker is moved across the
+// floor, the feet are drawn where the body is, so they travel WITH the body. The line says so. With the legs in view (a
+// short tunic, trousers) that reads as skating and is a FAIL. The cure since 2026-12-24 (later the same day): plant the
+// feet in depth, `locoRig(f, {place: routePlace3(cam, at)})` (src/engine/motion/WalkPlace3.ts; `placeLine2` for a shot
+// drawn in 2D); or frame the walk from the knees up; or stage it side-on with the planned walk. Under a long robe the
+// feet are slivers at the hem and it seldom reads (looked at on three Nicholas shots): a WARN, so that somebody looks
+// at the hem against the floor. A figure that is slid along while it does not walk at all is a FAIL in any dress, and
+// so is a walker drawn SIDE-ON whose feet are dragged (there the step cycle is too slow for the travel, and the feet
+// show). (The probe says what the legs wear since 2026-12-24; an older probe file does not, and a carried slide is then
+// a FAIL that asks for a new probe.)
+// IN DEPTH TOO (2026-12-24): on a set's floor the slide is no longer measured across the picture alone. The part of it
+// that lies ALONG the body's own travel over the floor counts whichever way that travel runs in the picture: a walk
+// straight at the lens carries its feet DOWN the picture, and the old measure saw none of it (the test page
+// DepthWalkTest: a man walking at the lens on carried feet was a WARN of 1.9 px, his sideways drift alone). A foot that
+// stays on its floor point measures 0 either way. A shot drawn in 2D has no camera record and is measured as before.
 // LIMITS: a cut between two shots that show the same person at almost the same place with almost the same camera cannot be
-// told from a slide; a one-step punch-in is taken for a cut; only the sideways part of a slide is measured (as before).
+// told from a slide; a one-step punch-in is taken for a cut; a slide ACROSS the way the body travels is measured only in
+// its sideways part (as before), and so is every slide in a shot drawn in 2D.
 // Look at the frame a line names.
 import fs from 'fs';
 import {auditWalk, froude} from '../src/engine/motion/Gait';
@@ -171,6 +179,7 @@ export function auditProbe(D: any, byId = false, sayAll = false): {lines: WalkLi
       // the rounding of the recorded camera (millimetres) is worth up to half a pixel a step when the camera moved
       const slack = sa && sb && !sameCam(sa.cam, sb.cam) ? 0.5 / every : 0;
       const bodyOn = sa && sb ? toPicture(sb, bodyAt(a, sa)) : null;
+      const bodyNow = sa && sb ? toPicture(sb, bodyAt(b, sb)) : null;
       const side = Math.abs(b.turn) >= 0.5;   // drawn side-on (a walk across the picture), not from the front or from behind
       for (const [ka, kb, pa, pb] of [[a.fl, b.fl, a.pl, b.pl], [a.fr, b.fr, a.pr, b.pr]] as const) {
         // (Ultra T34) a foot that is outside the picture in both frames cannot be SEEN to slide: it is not counted
@@ -181,8 +190,13 @@ export function auditProbe(D: any, byId = false, sayAll = false): {lines: WalkLi
         const w = sa && sb ? toFloor(sa, ka) : null, pred = w ? toPicture(sb!, w) : null;
         if (pred) {
           if (Math.abs(pred[0] - ka[0]) / every > 40) { swished++; continue; }   // the floor itself streams past: a swish pan
-          const s = (kb[0] - pred[0]) / every;
-          floor.push({f: b.f, slide: Math.max(0, Math.abs(s) - slack), s, body: bodyOn && b.rx !== undefined ? (b.rx - bodyOn[0]) / every : 0, side});
+          const sx = (kb[0] - pred[0]) / every, sy = (kb[1] - pred[1]) / every;
+          // the body's travel OVER THE FLOOR as the picture shows it (from the stage's own record of where he stands, so the
+          // hips' dip and rise are not in it), and the part of the foot's slide that lies along that travel
+          const fx = bodyOn && bodyNow ? (bodyNow[0] - bodyOn[0]) / every : 0, fy = bodyOn && bodyNow ? (bodyNow[1] - bodyOn[1]) / every : 0, fl = Math.hypot(fx, fy);
+          const along = fl >= 1 ? (sx * fx + sy * fy) / fl : 0, inDepth = Math.abs(along) > Math.abs(sx) + 1e-9;
+          const s = inDepth ? along : sx;
+          floor.push({f: b.f, slide: Math.max(0, Math.abs(s) - slack), s, body: inDepth ? fl : bodyOn && b.rx !== undefined ? (b.rx - bodyOn[0]) / every : 0, side});
         } else { const dx = (kb[0] - ka[0]) / every; planted.push({f: b.f, dx, body: a.rx !== undefined && b.rx !== undefined ? (b.rx - a.rx) / every : 0, side}); const slide = Math.abs(dx); if (slide > worst) { worst = slide; worstF = b.f; } }
       }
       if (prevPl === false && b.pl) landings++;
@@ -227,11 +241,11 @@ export function auditProbe(D: any, byId = false, sayAll = false): {lines: WalkLi
     if (runSteps) warn++;
     const isCarried = !byId && !!top && worst > 0.5 && carried(top);
     const carriedText = !isCarried ? '' : sideOn ? `\n         CARRIED: the planted foot is dragged along with the body (${Math.abs(top!.body).toFixed(1)} px/frame over the floor) in a side-on walk: the step cycle runs much slower than the body travels. Use the planned walk (planRoute), which lays the footprints first`
-      : `\n         CARRIED: the planted foot travels with the body (${Math.abs(top!.body).toFixed(1)} px/frame over the floor). The rig cannot plant a foot in depth: this is a walk toward or away from the lens, or a front-view walker moved across the floor. ` +
-      (excused || (legs === 'robe' && walks && worst <= 2) ? `Under a long robe it seldom reads as skating: look at the hem and the shoe tips against the floor at frame ${worstF}`
+      : `\n         CARRIED: the planted foot travels with the body (${Math.abs(top!.body).toFixed(1)} px/frame over the floor). This is a walk toward or away from the lens, or a front-view walker moved across the floor, and its feet are drawn where the body is. ` +
+      (excused || (legs === 'robe' && walks && worst <= 2) ? `Under a long robe it seldom reads as skating: look at the hem and the shoe tips against the floor at frame ${worstF}, or plant the feet (locoRig with place: routePlace3(cam, at))`
         : legs === 'robe' ? `This figure does not walk while it is moved: it glides. Give it a walk, or do not move it`
-        : legs ? `With the legs in view (${legs === 'bare' ? 'bare legs' : 'trousers'}) it reads as skating: frame the walk from the knees up, or stage it side-on with the planned walk`
-        : `This probe file does not say what the legs wear (probe again with today's tools): under a long robe this is only a warning; with the legs in view, frame the walk from the knees up`);
+        : legs ? `With the legs in view (${legs === 'bare' ? 'bare legs' : 'trousers'}) it reads as skating: plant each foot on its own floor point (locoRig with place: routePlace3(cam, at), src/engine/motion/WalkPlace3.ts), or frame the walk from the knees up, or stage it side-on with the planned walk`
+        : `This probe file does not say what the legs wear (probe again with today's tools): under a long robe this is only a warning; with the legs in view, plant the feet (locoRig with place) or frame the walk from the knees up`);
     const text = `  ${verdict.padEnd(4)} ${tr.kid ? 'child ' : 'person'} seed ${String(tr.seed).padEnd(5)}${byId ? '' : ` frames ${tr.pts[0].f}-${tr.pts[tr.pts.length - 1].f}`} ${!byId && !steps.length && runSteps ? 'no planted step could be judged (see RUN)' : `worst planted-foot slide ${worst.toFixed(2)} px/frame (frame ${worstF})`}` +
       (travels ? ` (the camera travels with this walker: the ground moves ${Math.abs(ground).toFixed(1)} px/frame and is taken out)` : '') +
       (floor.length ? ` (${floor.length} step(s) measured on the set's floor, the recorded camera taken out)` : '') +
@@ -329,6 +343,18 @@ function selfTest(): number {
   t('k2 a clean planted walk drawn in 2D: ok', V(r) === 'ok', `${V(r)} ${r.lines[0]?.worst.toFixed(2)}`);
   r = A({n: 20, cam: () => still, body: side(1.1), feet: 'planted', slip: 0.012, every: 3});
   t('l  probed every 3 frames: the drag is still a FAIL', V(r) === 'FAIL', `${V(r)} ${r.lines[0]?.worst.toFixed(2)}`);
+  // IN DEPTH (2026-12-24): a walk STRAIGHT at the lens moves its carried feet down the picture, not across it
+  const straight = (v: number) => (f: number): V3 => [0, 0, -2 + (v * f) / 30];
+  r = A({n: 60, cam: () => still, body: straight(1.2), feet: 'carried', legs: 'bare'});
+  t('m  a walk STRAIGHT at the lens, feet carried, bare legs: FAIL with the CARRIED line (its sideways part alone is about 0.4 px a frame, which every threshold lets through)', V(r) === 'FAIL' && r.lines[0].carried, `${V(r)} ${r.lines[0]?.worst.toFixed(2)} carried ${r.lines[0]?.carried}`);
+  r = A({n: 60, cam: () => still, body: straight(1.2), feet: 'carried', legs: 'robe'});
+  t('m2 the same under a long robe: WARN with the CARRIED line', V(r) === 'WARN' && r.lines[0].carried, `${V(r)} ${r.lines[0]?.worst.toFixed(2)}`);
+  r = A({n: 60, cam: () => still, body: straight(1.2), feet: 'planted', legs: 'bare'});
+  t('m3 the same walk with each foot planted on its own floor point: ok', V(r) === 'ok', `${V(r)} ${r.lines[0]?.worst.toFixed(2)}`);
+  r = A({n: 60, cam: () => still, body: (f) => [0, 0, 0.4 - (1.2 * f) / 30], feet: 'carried', legs: 'bare'});
+  t('m4 a walk straight AWAY from the lens on carried feet: FAIL with the CARRIED line', V(r) === 'FAIL' && r.lines[0].carried, `${V(r)} ${r.lines[0]?.worst.toFixed(2)}`);
+  r = A({n: 60, cam: push, body: straight(1.2), feet: 'planted', legs: 'bare'});
+  t('m5 planted feet in a walk at a camera that itself pushes in: ok', V(r) === 'ok', `${V(r)} ${r.lines[0]?.worst.toFixed(2)}`);
   let bad = 0;
   for (const [name, ok, got] of tests) { if (!ok) bad++; console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}   [${got}]`); }
   console.log(bad ? `SELF-TEST FAIL: ${bad} of ${tests.length}` : `SELF-TEST PASS: ${tests.length} of ${tests.length} planted cases`);

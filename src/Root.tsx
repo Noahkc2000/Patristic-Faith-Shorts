@@ -126,6 +126,7 @@ import {LocomotionTest} from './engine/motion/LocomotionTest';
 import {PeopleUpgradeSheet, PEOPLE_UPGRADE_PAGES} from './sheets/toptier/people/PeopleUpgradeSheet';
 import {PeopleDecisionShots, PEOPLE_DECISION_DURATION} from './sheets/toptier/people/PeopleDecisionShots';
 import {ProcessionWalkTest, PROCESSION_WALK_FRAMES} from './sheets/toptier/people/ProcessionWalkTest';
+import {DepthWalkTest, DEPTH_WALK_FRAMES} from './sheets/toptier/people/DepthWalkTest';
 import {WorldsUpgradeSheet, WORLDS_UPGRADE_PAGES} from './sheets/toptier/worlds/WorldsUpgradeSheet';
 import {WorldsDecisionShots, WORLD_DECISION_DURATION} from './sheets/toptier/worlds/WorldsDecisionShots';
 import {WorldsLampSheet, WORLDS_LAMP_PAGES} from './sheets/toptier/worlds/WorldsLampSheet';
@@ -354,6 +355,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="PeopleUpgradeSheet" component={PeopleUpgradeSheet} durationInFrames={PEOPLE_UPGRADE_PAGES * 100} fps={FPS} width={W} height={H} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="ProcessionWalkTest" component={ProcessionWalkTest} durationInFrames={PROCESSION_WALK_FRAMES} fps={FPS} width={W} height={H} />
+      <Composition id="DepthWalkTest" component={DepthWalkTest} durationInFrames={DEPTH_WALK_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="WorldsUpgradeSheet" component={WorldsUpgradeSheet} durationInFrames={WORLDS_UPGRADE_PAGES} fps={FPS} width={W} height={H} />
       <Composition id="WorldsDecisionShots" component={WorldsDecisionShots} durationInFrames={WORLD_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="WorldsLampSheet" component={WorldsLampSheet} durationInFrames={WORLDS_LAMP_PAGES} fps={FPS} width={W} height={H} />
