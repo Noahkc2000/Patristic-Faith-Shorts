@@ -154,3 +154,14 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 - The Last Supper is on mats and cushions round a low table.
 - In NEW videos a line marked A on an era card wins over an older note.
 - The older thumbnails that fail the new title-cover row (the manger ones) are not remade unless he asks.
+- A script: show him the story in one block, then go on with the planning. Nothing is voiced until he records it himself.
+- Which idea list comes first: the Top 50 (January to June 2027), then the Questions 50. The growth list fills the days before January.
+- Which upload checklist: `docs/channel/UPLOAD_CHECKLIST.md` (written for him); the one in variation-engine holds the policy detail.
+- Blender: lens opening f/2.8 to 8 (wider only for a face close-up); 64 samples for tests, 128 to 256 for finals.
+- The casting helper is used for grown-up extras now. Children, women's long hair and lashes stay off (they are pending looks).
+- The icon card that introduced each saint is retired unless he asks for it: no later rule uses it and it stops the story.
+- The crucifixion is drawn in colour (his rules of 2026-12-10 and 2026-12-12), never as a silhouette except in a far view.
+
+**Still his own open questions (nothing changes until he answers):** a plain Greek cross or the three-bar cross on old church
+domes; whether the Red Sea crossing in any new video is at night and dawn (the account) or in sunshine (Episode 1 stays as it is).
+The reviewer's advice on each: `docs/proposals/short_claude/gap_fixes/REVIEW.md`, last table.
