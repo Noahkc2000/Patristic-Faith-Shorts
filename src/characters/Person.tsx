@@ -1203,6 +1203,13 @@ export const Person: React.FC<PersonProps> = ({
     // `dy` (a walk seen in depth, 2026-12-24): a foot nearer the camera than the body is drawn lower, a farther one higher;
     // the legs end at the feet, so a bare leg is foreshortened with it. Without `dy` the number is the same as before.
     const lift = (k: number) => (feetOn ? (fs(k).lift - ((fs(k) as {dy?: number}).dy ?? 0) + feetBobFix) / kfS : 0);
+    // A walk seen in depth (2026-12-24, only for feet that carry `dy`): the leg whose foot stands FARTHER from the camera is
+    // drawn first. On a walk at an angle the near leg leads across the far one on every second step; drawn left-then-right
+    // as always, the far FOOT lay on top of the near shin there (seen on the bier page: a foot half-way up the other leg).
+    // Without `dy` the order is left, then right, as before: [sd, k] = [-1, 0], [1, 1]. The two legs do not overlap at the
+    // moment the order changes (the feet are then level in depth, which on a walk at an angle is the wide-open step).
+    const dyOf = (k: number) => (fs(k) as {dy?: number}).dy;
+    const LEGS: [number, number][] = feetOn && dyOf(0) !== undefined && dyOf(1) !== undefined && (dyOf(0) as number) > (dyOf(1) as number) ? [[1, 1], [-1, 0]] : [[-1, 0], [1, 1]];
     const fdx = (k: number) => (feetOn ? (feetTravel * fs(k).fwd) / kfS : 0);           // planted foot slides back at −speed = still on screen
     const fdy = (k: number) => (feetOn && yb && feetOv?.travel === undefined ? Math.cos(yb.rad) * fs(k).fwd * 0.2 : 0);            // a turned walker steps partly toward the camera (lower on screen)
     const fw = yb ? Math.max(0.24, Math.abs(Math.cos(yb.rad))) : 1 - 0.45 * Math.min(1, Math.abs(turn));   // feet closer together in a 3/4 view
@@ -1230,7 +1237,7 @@ export const Person: React.FC<PersonProps> = ({
       const pc = look.modern.pants, sc = look.modern.shoes ?? '#2A2A30';
       return (
         <g>
-          {[-1, 1].map((sd, k) => (
+          {LEGS.map(([sd, k]) => (
             <g key={sd}>
               <path d={`M ${sd * 8} -236 L ${sd * 92} -236 L ${sd * 74} ${-20 - lift(k)} L ${sd * 22} ${-20 - lift(k)} Z`} fill={pc} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
               <path d={`M ${sd * 40} -200 L ${sd * 46} ${-30 - lift(k)}`} stroke="#000" strokeOpacity={0.15} strokeWidth={5} />
@@ -1253,7 +1260,7 @@ export const Person: React.FC<PersonProps> = ({
         // before, so planted feet stay where the walk planner put them.
         return (
           <g>
-            {[-1, 1].map((sd, k) => {
+            {LEGS.map(([sd, k]) => {
               const ax = sd * 40 * fwS, ay = -132, bx = sd * 46 * fwS + fdx(k), by = -14 - lift(k);
               const dx = bx - ax, dy = by - ay, L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L;   // n = toward the viewer's RIGHT of the leg
               const P = (tt: number, w: number) => `${(ax + dx * tt + nx * w).toFixed(1)} ${(ay + dy * tt + ny * w).toFixed(1)}`;
@@ -1290,7 +1297,7 @@ export const Person: React.FC<PersonProps> = ({
       // bare shins + strapped sandals (caligae for soldiers)
       return (
         <g>
-          {[-1, 1].map((sd, k) => (
+          {LEGS.map(([sd, k]) => (
             <g key={sd}>
               <line x1={sd * 40 * fwS} y1={-130} x2={sd * 46 * fwS + fdx(k)} y2={-16 - lift(k)} stroke={INK} strokeWidth={44} strokeLinecap="round" />
               <line x1={sd * 40 * fwS} y1={-130} x2={sd * 46 * fwS + fdx(k)} y2={-16 - lift(k)} stroke={look.skin} strokeWidth={30} strokeLinecap="round" />
@@ -1342,7 +1349,7 @@ export const Person: React.FC<PersonProps> = ({
     if (look.kilt) {
       return (
         <g>
-          {[-1, 1].map((sd, k) => (
+          {LEGS.map(([sd, k]) => (
             <g key={sd}>
               <line x1={sd * 38} y1={look.loincloth ? -130 : -80} x2={sd * 44 + fdx(k)} y2={-14 - lift(k)} stroke={INK} strokeWidth={42} strokeLinecap="round" />
               <line x1={sd * 38} y1={look.loincloth ? -130 : -80} x2={sd * 44 + fdx(k)} y2={-14 - lift(k)} stroke={look.skin} strokeWidth={28} strokeLinecap="round" />
@@ -1354,7 +1361,8 @@ export const Person: React.FC<PersonProps> = ({
     }
     // a turned walker (yaw): the far foot is drawn first and a touch higher (it stands deeper in the picture)
     const farSd = yb && feetOn ? (yb.s > 0 ? 1 : -1) : 0, depth = yb && feetOn ? 5 * Math.abs(Math.sin(yb.rad)) : 0;
-    const order = farSd === -1 ? [[-1, 0], [1, 1]] : farSd === 1 ? [[1, 1], [-1, 0]] : [[-1, 0], [1, 1]];
+    // (a walk in depth, feet that carry `dy`: the farther foot first, as for the bare legs; LEGS is left, then right, without `dy`)
+    const order = farSd === -1 ? [[-1, 0], [1, 1]] : farSd === 1 ? [[1, 1], [-1, 0]] : LEGS;
     return (
       <g>
         {order.map(([sd, k]) => formedShoe
