@@ -161,7 +161,7 @@ import {CanonThumbA, CanonThumbB, CanonThumbC} from './canon/CanonThumbs3';
 import {CanonThumbA2} from './canon/CanonThumbA2';
 import {BannerLamplightBible, BannerLamplit, BannerLampstand} from './brand/Banner';
 import {BannerLampstand2} from './brand/Banner2';
-import {BannerLampstand3, BannerLampstand4, BannerLampstand5} from './brand/Banner3';
+import {BannerLampstand3, BannerLampstand4, BannerLampstand5, BannerLampstand5NoName} from './brand/Banner3';
 import {ProfileLamp, ProfileLamp2, ProfileLampstand} from './brand/ProfilePic';
 import {FXCity, FXDawn, FXInterior, FXStorm} from './fx/FXLab';
 import {LoreLightingLab} from './lore/LoreLightingLab';
@@ -263,6 +263,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="BannerLampstand3" component={BannerLampstand3} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="BannerLampstand4" component={BannerLampstand4} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="BannerLampstand5" component={BannerLampstand5} durationInFrames={1} fps={FPS} width={2560} height={1440} />
+    <Composition id="BannerLampstand5NoName" component={BannerLampstand5NoName} durationInFrames={1} fps={FPS} width={2560} height={1440} />
     <Composition id="ProfileLamp" component={ProfileLamp} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="ProfileLamp2" component={ProfileLamp2} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="ProfileLampstand" component={ProfileLampstand} durationInFrames={1} fps={FPS} width={800} height={800} />

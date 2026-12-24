@@ -624,3 +624,6 @@ export const BannerLampstand4: React.FC = () => <ChannelBanner3 mobile name="LAM
 
 /** v5 (owner 2026-12-18): BannerLampstand4 + true hands, each man his own action, lamp-lit room, larger tagline. */
 export const BannerLampstand5: React.FC = () => <ChannelBanner3 mobile v5 name="LAMPSTAND" tagline="Bible Questions · Real History · For Every Christian" />;
+
+/** v5 with the channel NAME taken off (owner 2026-12-24: "take away the name lampstand ... leave all else the same"). */
+export const BannerLampstand5NoName: React.FC = () => <ChannelBanner3 mobile v5 name="" tagline="Bible Questions · Real History · For Every Christian" />;
