@@ -1,7 +1,7 @@
 # Upload pack — nicholas ("Why Santa comes at night")
 
-File to upload: `out/nicholas/nicholas_v1_final.mp4` (1080×1920, 30 fps, 45.9 s, −14.3 LUFS, true peak −1.4). Phone copy for a quick look:
-`out/nicholas/nicholas_v1_phone.mp4`. This is a NEW upload. The first Santa video stays up; never delete it.
+File to upload: `out/nicholas/nicholas_v5_final.mp4` (1080×1920, 30 fps, 45.9 s, −14.3 LUFS, true peak −1.4). Phone copy for a quick look:
+`out/nicholas/nicholas_v5_phone.mp4`. This is a NEW upload. The first Santa video stays up; never delete it.
 Best before 25 December.
 
 ## Title (use the first one)
