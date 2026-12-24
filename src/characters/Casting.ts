@@ -77,7 +77,7 @@ export type CastPerson = {
   /** the later periods only: every garment that is only approximated, in plain words (also on the card as "APPROX: ...") */
   approx?: string[];
   /** the later periods only: the period card and phase the dress comes from, and the card words that back each cited line */
-  source?: {card: string; phase: string; year: number; keys: string[]};
+  source?: {card: string; phase: string; year: number; keys: string[]; cites: string[]};
 };
 
 /** the main people of each era (a scene set in Egypt or Babylon can still ask for 'israelite') */
@@ -214,7 +214,7 @@ export function castPerson(spec: CastSpec): CastPerson {
     look.stripes || look.robePattern || look.hemBand ? 'trim' : 'plain', child ? Math.round(age / 3) : age >= 50 ? 'old' : 'adult'];
   return {spec: {era: spec.era, sex, age, cls, role, people, seed, indoors: !!spec.indoors, ...(P ? {year, ...(spec.order ? {order: spec.order} : {}), ...(spec.church ? {church: spec.church} : {})} : {})},
     look, build, heightK, headW, heightM, card, sig,
-    ...(late && P && period ? {fit: late.fit, approx: late.approx, source: {card: P.card, phase: periodPhase(period, year), year, keys: late.keys}} : {})};
+    ...(late && P && period ? {fit: late.fit, approx: late.approx, source: {card: P.card, phase: periodPhase(period, year), year, keys: late.keys, cites: late.cites}} : {})};
 
   /* ----- men and boys ----- */
   function dressMan(): Look {

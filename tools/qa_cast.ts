@@ -110,6 +110,15 @@ for (const period of PERIODS) {
   const text = readFileSync(`src/lore/eras/${CAST_PERIODS[period].card}.md`, 'utf8').toLowerCase();
   const keys = [...new Set(per(period).flatMap((p) => p.source!.keys))], miss = keys.filter((k) => !text.includes(k.toLowerCase()));
   ok(`every cited rule is still in the period card: ${period}`, keys.length >= 8 && miss.length === 0, miss.length ? `not found: ${miss.join(' | ')}` : `${keys.length} words found in src/lore/eras/${CAST_PERIODS[period].card}.md`);
+  // THE LETTER TOO (2026-12-24): a rule that says [A] or [B] must find its words in the card, and EVERY lettered card line that
+  // holds those words must carry that same letter TODAY. So each rule's words are chosen to sit in one card line (or in lines
+  // of one letter), and a rule cannot hide behind a common word. The cards' letters do change (that day 66 lines went from A
+  // to B: an A came to need a dated object in hand), and a casting card must never claim more than its period card does.
+  const lettered = text.split('\n').map((l) => /^\s*[-|]?\s*\[([abc])\]/.exec(l) ? {letter: /\[([abc])\]/.exec(l)![1].toUpperCase(), l} : null).filter(Boolean) as {letter: string; l: string}[];
+  const cites = [...new Set(per(period).flatMap((p) => p.source!.cites))].filter((c) => c[0] === 'A' || c[0] === 'B');
+  const wrong = cites.filter((c) => { const [L, k] = [c[0], c.slice(2).toLowerCase()], on = lettered.filter((x) => x.l.includes(k)); return !(on.length > 0 && on.every((x) => x.letter === L)); })
+    .map((c) => { const k = c.slice(2).toLowerCase(), on = [...new Set(lettered.filter((x) => x.l.includes(k)).map((x) => x.letter))]; return `${c} (the card: ${on.length ? on.map((x) => `[${x}]`).join(' ') : 'no lettered line has this word'})`; });
+  ok(`every cited rule keeps the letter its card line has today: ${period}`, wrong.length === 0, wrong.length ? wrong.join(' | ') : `${cites.length} rules marked [A] or [B], each on words that only lines of that letter hold`);
 }
 none('nothing of the older eras on a later person (tassels, tefillin, a kilt, priestly kit, patterned Bronze Age cloth)', late.filter((p) => p.look.tassels || p.look.tefillin || p.look.gammadia || p.look.priest || p.look.tzitz || p.look.kilt || p.look.collar || p.look.robeCollar || p.look.robePattern || p.look.melote));
 none('woven shoulder bands only in Byzantium before 700', late.filter((p) => p.look.stripes && !(p.spec.era === 'byzantium' && yearOf(p) < 700)));
