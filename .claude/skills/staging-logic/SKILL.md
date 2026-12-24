@@ -93,6 +93,11 @@ looks as if he grew out of it. An army or crowd that is scattered by a rule (row
 
 ## 4d. Behind a sill, a table, a counter (owner, Nicholas v5, 2026-12-23) and the ready sets: `docs/research/ULTRA_2026-12/18b_HERO_SETS_BUILD.md`
 - **A person seen through a window or a door is clipped to BOTH ends of the opening**, the wall's outer face AND its inner face: two nested `ClipQuad`s at z 0 and z minus the wall's thickness (`ClipQuad` in `src/nicholas/NicholasArt.tsx`; wall numbers in `NicholasWorld.tsx`). Clipped to the outer edge alone, the body is painted over the sill. When the true cut hides too much of the person, move the OPENING, never the camera the owner approved.
+- **In a NEW shot on a 3D set the ready-made cut is `<SeenThrough id cam hole>`** (`src/engine/sets/SeenThrough.tsx`). It cuts by both ends of the hole, for any camera. `hole` is a box as deep as the wall is thick: a ready set's own `room.open[i]`, or `{min, max}` in the set's metres. `cam` is the shot's own camera at that moment.
+  - Wrap only a person who stands BEYOND the wall. A hand or an arm that comes INTO the hole (hands on a sill) is drawn by itself with `ends="near"`.
+  - Before building, for the shot's first and last camera: `checkSeenThrough(cam, hole, [{name, at}])`. It names a person who should not be wrapped, one the opening does not show, a face cut by the edge and a sliver of a body.
+  - A slit nearly as deep as it is wide: say `axis`, the direction the hole goes through the wall (0 along x, 1 up and down, 2 along z).
+  - This figure's hair ends near 2.1 m and a period door is about 1.95 m, so the lintel cuts the hair of a man just outside. Stand him a step back if the head must be whole.
 - **Anything a person stands BEHIND goes in the set's `Front` piece** (a table, a counter, a column, a boat's edge) and the angle is marked `fg: true`, or the person stands on top of it.
 - **The frame is narrow:** the main person within about 14 degrees of the middle of the view.
 - **A low camera that looks up cuts people at the knees.** Stand them on the steps, or farther away.
@@ -148,6 +153,7 @@ looks as if he grew out of it. An army or crowd that is scattered by a rule (row
 - **THE SAME PLACE KEEPS THE SAME DOOR, STEP, FLOOR AND LAMP IN EVERY SHOT** (owner, Nicholas v2, 2026-12-22). A house door
   opens INWARD and the same way in every shot, and the light in a doorway is the light of the room we just saw (one constant
   for the night). Lay the stills of one place side by side and compare them.
+- **ONE PERSON KEEPS ONE STAGE NAME** (the `id` of his entry in `characters`) in every shot of the video. The probe, the first-cut check and the walk check follow a person by that name; a new name at a cut makes him a new person to every check.
 - **A HELPER NEVER STANDS EXACTLY BEHIND THE PERSON HE HANDLES** (same pass). Two soldiers stood straight behind the men
   they push: their helmets sat on the men's heads like second hats and their faces were gone. Half a body to the outside,
   reaching in, face in view. In a narrow frame count the heads at one depth first: five heads do not fit side by side.

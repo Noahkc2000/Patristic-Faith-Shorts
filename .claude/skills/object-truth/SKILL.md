@@ -39,6 +39,7 @@ carrying), frame-critic §4 (rig proportions: 400 rig units = 1 m; size props to
 
 ## 0. Before any object card: the ERA CARD and the REFERENCE BOARD (2026-12-24)
 1. Find the period: `python tools/era_card.py find "<story or year>"`, then `python tools/era_card.py show <id>` and `python tools/era_card.py traps <id>`. The cards are in `src/lore/eras/` (the format is in its README). A period with no card gets one first: `python tools/era_card.py template --id <id> --name "<name>"`, fill it, and `python tools/era_card.py check <id>` must PASS.
+   On a card the letter A needs something dated FROM the period: an object in a museum, a dig report, a dated picture or manuscript, a standing building, or a text of the time (Scripture included). An encyclopedia page alone is B, however good the page is. A line that mixes a fact the object shows with a reading scholars add is split: the fact A, the reading B. `check <id>` fails a card that breaks this.
 2. For every object on screen for a second or more: `python tools/ref_board.py "<thing>" --era <id>` (or `--from <year> --to <year>`). It gathers pictures of REAL objects from four open museums (public domain only) with date, museum, link and real size in cm, and makes `out/refs/<slug>/sheet.jpg`.
 3. LOOK at the sheet. Name the tiles that are not the thing or not the period, and leave them out.
 4. Write the object card from the board. SILHOUETTE and PARTS come from what the real objects show. SIZE is the board's real size (1 cm = 4 rig units). The sources are the board's RESTS ON lines.

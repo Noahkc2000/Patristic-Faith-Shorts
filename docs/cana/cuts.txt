@@ -1,0 +1,2 @@
+# frames where the picture cuts but the 3D camera does not move (first frame of the new picture, counted from 0)
+65   # shot 1 to shot 2: the medium shot of Jesus to the close one

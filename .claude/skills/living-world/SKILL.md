@@ -123,6 +123,8 @@ For new 3D scenes this comes before section 7: `planCrowd({place, hour, shot, pu
 - Keep people clear of nearer 3D things: people are always drawn over the set.
 - A body keeps its facing; only the head looks round, over half a second. Walkers pass a body's width from standing people.
 - Check the whole shot, not one frame: two people crossed through each other at 7 s while the still at 3 s looked fine.
+- A crowd of a LATER period: `planCrowd({..., era: 'byzantium' | 'medieval_west' | 'reformation' | 'c18_c19' | 'c20' | 'today', year})`. Everyone is dressed from that period's card. The figures of Roman Judea (Pharisee, scribe, priest, Levite) are left out and nobody carries a jar on the head. In `c20` and `today` nobody carries a clay jug, and only an old person has a stick. With no `era` the crowd is as before.
+- Only the PEOPLE change. The planner's places, business and small stories stay those of the ancient world (selling from a mat, drawing water, a led donkey). For a later period build the floor of the real place, pass `stories: []` unless a story truly belongs, read `plan.notes` (one starts with PERIOD:) and check each role against the period card.
 
 ## HONEST LIMITS
 - A crowd plan is made for ONE camera. A cut to another angle needs its own `checkCrowd` with that camera.

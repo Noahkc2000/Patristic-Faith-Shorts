@@ -147,6 +147,18 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 
 (Stepped bodies "on twos", T14, is not in that list and is also still OFF.)
 
+**Four looks for PLACES, also OFF until the owner's yes (2026-12-24).** Pictures and advice:
+`docs/research/TOPTIER_2026-12/05_DECISIONS_WORLDS.md`. Do not use them in a video.
+
+- W1, a shadow in the shape of the person (`shapeShadows`): in place of the soft oval on a 3D set.
+- W2, deeper air (`air={{subject, deepest}}`): far people sit in the haze of the wall beside them.
+- W3, a lamp that lights the room (`lampRoom3`): plain walls only; on painted walls it draws rings.
+- W4, a lamp-lit ready set that goes dark away from its lamps (`roomShade`). If he says yes: the warm darkness lies on
+  the SET only; people are only dimmed, so the skin rule holds (measured: 0.5 degrees of hue, 1 % saturation).
+
+Until a yes: keep `<Lit dim>` at 0.4 to 0.5 in an evenly bright ready set. These are tools, not looks, and may be used now:
+`<SeenThrough>` (a person beyond a door or window), `planCrowd({era})` for later periods, `docs/<video>/cuts.txt`.
+
 **Decided without asking on 2026-12-24 (the owner can overrule):**
 
 - Bishops before the year 400: named saints keep their known look; unnamed bishops are plain, with no band of crosses.

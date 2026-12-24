@@ -186,6 +186,7 @@ Rules:
   No tangents (an object edge just touching the frame or a head). Nothing half-visible poking in at an edge (door tips,
   stray poles).
 - **Frame within a frame:** doorways, arches, cross beams and branches frame the subject. They are free depth.
+- A person BEYOND a doorway or a window on a 3D set is cut to the opening with `<SeenThrough>` (staging-logic section 4d), or he is painted over the wall.
 - **Leading lines** (a road, a wall, a beam, a row of stones) point AT the subject.
 - **One focal point:** the brightest value, the strongest contrast and the most saturated colour sit on the subject
   (painted-light §2, viral-polish hierarchy). The squint test passes.
@@ -265,6 +266,7 @@ the thing offered or touched in clear space, heads at different heights. Worked 
 
 ## HONEST LIMITS
 - The shot table made from a probe knows the camera and where people stand, not where they look. Eyelines need a table by hand.
+- That table finds a cut by the 3D camera's own jump, also between two similar cameras. A cut the 3D camera takes no part in (a flat reframing or a zoom of the whole picture) is not in the record. Write its frame number in `docs/<video>/cuts.txt` (one a line, `#` for notes), or pass `--cuts`. The number is the FIRST frame of the new picture, counted from 0: read it off the video, not off the plan. `tools/qa_camera_plan.py` reads the file by itself and prints a `cuts:` line. The table is only as fine as the probe step (3 frames by default).
 - Videos drawn only in 2D have no camera to record. They need a table by hand.
 - The animatic's block figures do not act. A shot that depends on a face or a gesture can pass there and fail in the build.
 - The cut score finds bad cuts. It does not rank good ones, and it takes the emotion of a shot on the author's word.

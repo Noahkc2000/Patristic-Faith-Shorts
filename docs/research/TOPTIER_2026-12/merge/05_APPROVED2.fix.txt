@@ -1,0 +1,53 @@
+Worlds task, second pass: the skill blocks that may be installed now (checked 2026-12-24 by an independent reader).
+From docs/research/TOPTIER_2026-12/05_skills_proposed/SECOND_PASS_LINES.md: blocks 5, 6, 8, 9 and 10. All five are tools or
+habits; none tells a reader to use a look. Blocks 1, 2, 3, 4 and 7 are HELD: they describe looks W1 to W4, which are OFF until the
+owner's yes. Why, and what was reworded: merge/05_verify2.md.
+Format: the header of tools/apply_skill_fixes.py. That tool's ALLOWED list does not hold these four skills, so it refuses all
+six changes until the coordinator widens the list.
+
+### insert_after | .claude/skills/shot-design/SKILL.md | W2-05 cuts the camera record cannot show
+<<<<<<< ANCHOR
+- The shot table made from a probe knows the camera and where people stand, not where they look.
+======= TEXT
+- That table finds a cut by the 3D camera's own jump, also between two similar cameras. A cut the 3D camera takes no part in (a flat reframing or a zoom of the whole picture) is not in the record. Write its frame number in `docs/<video>/cuts.txt` (one a line, `#` for notes), or pass `--cuts`. The number is the FIRST frame of the new picture, counted from 0: read it off the video, not off the plan. `tools/qa_camera_plan.py` reads the file by itself and prints a `cuts:` line. The table is only as fine as the probe step (3 frames by default).
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/SKILL.md | W2-06 what the letter A needs on a period card
+<<<<<<< ANCHOR
+1. Find the period: `python tools/era_card.py find
+======= TEXT
+   On a card the letter A needs something dated FROM the period: an object in a museum, a dig report, a dated picture or manuscript, a standing building, or a text of the time (Scripture included). An encyclopedia page alone is B, however good the page is. A line that mixes a fact the object shows with a reading scholars add is split: the fact A, the reading B. `check <id>` fails a card that breaks this.
+>>>>>>> END
+
+### insert_after | .claude/skills/staging-logic/SKILL.md | W2-08a the ready-made cut for a person beyond a wall
+<<<<<<< ANCHOR
+- **A person seen through a window or a door is clipped to BOTH ends of the opening**
+======= TEXT
+- **In a NEW shot on a 3D set the ready-made cut is `<SeenThrough id cam hole>`** (`src/engine/sets/SeenThrough.tsx`). It cuts by both ends of the hole, for any camera. `hole` is a box as deep as the wall is thick: a ready set's own `room.open[i]`, or `{min, max}` in the set's metres. `cam` is the shot's own camera at that moment.
+  - Wrap only a person who stands BEYOND the wall. A hand or an arm that comes INTO the hole (hands on a sill) is drawn by itself with `ends="near"`.
+  - Before building, for the shot's first and last camera: `checkSeenThrough(cam, hole, [{name, at}])`. It names a person who should not be wrapped, one the opening does not show, a face cut by the edge and a sliver of a body.
+  - A slit nearly as deep as it is wide: say `axis`, the direction the hole goes through the wall (0 along x, 1 up and down, 2 along z).
+  - This figure's hair ends near 2.1 m and a period door is about 1.95 m, so the lintel cuts the hair of a man just outside. Stand him a step back if the head must be whole.
+>>>>>>> END
+
+### insert_after | .claude/skills/shot-design/SKILL.md | W2-08b pointer from the framing rule
+<<<<<<< ANCHOR
+- **Frame within a frame:** doorways, arches, cross beams and branches frame the subject.
+======= TEXT
+- A person BEYOND a doorway or a window on a 3D set is cut to the opening with `<SeenThrough>` (staging-logic section 4d), or he is painted over the wall.
+>>>>>>> END
+
+### insert_after | .claude/skills/living-world/SKILL.md | W2-09 crowds of later periods
+<<<<<<< ANCHOR
+- Check the whole shot, not one frame: two people crossed through each other at 7 s
+======= TEXT
+- A crowd of a LATER period: `planCrowd({..., era: 'byzantium' | 'medieval_west' | 'reformation' | 'c18_c19' | 'c20' | 'today', year})`. Everyone is dressed from that period's card. The figures of Roman Judea (Pharisee, scribe, priest, Levite) are left out and nobody carries a jar on the head. In `c20` and `today` nobody carries a clay jug, and only an old person has a stick. With no `era` the crowd is as before.
+- Only the PEOPLE change. The planner's places, business and small stories stay those of the ancient world (selling from a mat, drawing water, a led donkey). For a later period build the floor of the real place, pass `stories: []` unless a story truly belongs, read `plan.notes` (one starts with PERIOD:) and check each role against the period card.
+>>>>>>> END
+
+### insert_after | .claude/skills/staging-logic/SKILL.md | W2-10 one stage name for one person
+<<<<<<< ANCHOR
+  for the night). Lay the stills of one place side by side and compare them.
+======= TEXT
+- **ONE PERSON KEEPS ONE STAGE NAME** (the `id` of his entry in `characters`) in every shot of the video. The probe, the first-cut check and the walk check follow a person by that name; a new name at a cut makes him a new person to every check.
+>>>>>>> END
