@@ -3,7 +3,7 @@
    `t` = seconds from the start of the wind-up; put the WORD at `poseHit(pose)`. The scene draws the figure, the small
    things the pose needs (a basin, a beam, a lamb, a tear in the cloth) and a second person when the pose has one. */
 import React from 'react';
-import {BodyActor} from '../BodyActions';
+import {BodyActor, type KneelSoft} from '../BodyActions';
 import {Look} from '../../characters/Person';
 import {LampRig} from '../Lampstand';
 import {Plan, BodyState, NEUTRAL, REST, actorXf, P} from '../MotionLibrary';
@@ -42,8 +42,11 @@ const keyState = (k: Key): BodyState => ({...NEUTRAL, ...(k as Partial<BodyState
 export const StoryScene: React.FC<{pose: StoryPose; t: number; x: number; groundY: number; k: number; look: Look; holy?: boolean; partnerLook?: Look; childLook?: Look; hold?: number; seed?: number; flip?: boolean; ground?: boolean;
   /** opt-in (Ultra T34): the caller's own face plan, in POSE time (0 = the pose starts), instead of neutral -> the pose's face.
    *  For a figure that was drawn by another rig up to this moment, so the face does not jump at the hand-over. */
-  acting?: [number, string, number?][]}> =
-({pose, t, x, groundY, k, look, holy, partnerLook, childLook, hold, seed = 7, flip, ground = true, acting}) => {
+  acting?: [number, string, number?][];
+  /** opt-in (2026-12-24): a kneeling ROBED figure (and a kneeling partner) gets the drawn lap in place of the squashed robe:
+   *  `true` = plain, `'dressed'` = in the person's own cloth (BodyActor `kneelSoft`). The rig audit's KNEEL-BOX row asks for it. */
+  kneelSoft?: KneelSoft}> =
+({pose, t, x, groundY, k, look, holy, partnerLook, childLook, hold, seed = 7, flip, ground = true, acting, kneelSoft}) => {
   const K = keysOf(pose, holy);
   const P0 = K?.pose ?? pose;
   const cues = useCues(pose, holy);
@@ -60,7 +63,8 @@ export const StoryScene: React.FC<{pose: StoryPose; t: number; x: number; ground
     <BodyActor look={look} plan={P0.plan ?? IDLE} t={t} seed={seed} x={x} y={groundY} scale={k} flip={flip} turn={turn} view={view} seat={false} holy={holy}
       poseAdd={P0.plan ? undefined : () => now.st} handShape={now.shape} palmOut={now.palmOut} armsBehind={now.behind}
       hold={heldL || heldR ? {l: now.u > 0.02 || (P0.ant && t > 0) ? heldL : heldL, r: heldR} : undefined}
-      life={{poseBlend: 'inertial'}} roundShoulders armSolve="natural" turnMode="threeQuarter" weight={false} darts={false} rim={false} acting={(acting ?? cues) as never} />
+      life={{poseBlend: 'inertial'}} roundShoulders armSolve="natural" turnMode="threeQuarter" weight={false} darts={false} rim={false} acting={(acting ?? cues) as never}
+      {...(kneelSoft ? {kneelSoft} : {})} />
   );
   const pt = P0.partner;
   const partner = pt ? (() => {
@@ -74,7 +78,7 @@ export const StoryScene: React.FC<{pose: StoryPose; t: number; x: number; ground
     }
     return <BodyActor look={pl} plan={IDLE} t={t} seed={seed + 11} x={px} y={groundY} scale={k} flip={pflip} turn={0.6} view="side" seat={false}
       poseAdd={() => ks} handShape={pt.key.shape as never} armsBehind={pt.key.behind} life={{poseBlend: 'inertial'}} roundShoulders armSolve="natural" turnMode="threeQuarter"
-      weight={false} darts={false} rim={false} acting={[[-1, pt.expr ?? 'neutral']] as never} />;
+      weight={false} darts={false} rim={false} acting={[[-1, pt.expr ?? 'neutral']] as never} {...(kneelSoft ? {kneelSoft} : {})} />;
   })() : null;
 
   /* ---------- things behind the figure ---------- */

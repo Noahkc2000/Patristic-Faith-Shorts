@@ -5,7 +5,7 @@
    LAYERS: things at the back → people → things held in front of a body → the arms again on top (so fingers lie over a jar,
    a rope, an oar, a pole). In probe mode every promised contact also reports its screen position (tools/qa_contact.ts). */
 import React from 'react';
-import {BodyActor} from '../BodyActions';
+import {BodyActor, type KneelSoft} from '../BodyActions';
 import {Look} from '../../characters/Person';
 import {Plan} from '../MotionLibrary';
 import {RigProbeMarks, probeOn} from '../qa/RigProbe';
@@ -30,7 +30,7 @@ const useCues = (touch: Touch, who: string, holy?: boolean) => React.useMemo(() 
   return cues;
 }, [touch, who, holy]);
 
-export const TouchActor: React.FC<{touch: Touch; who: string; a: Actor; t: number; S: Stage; look: Look; holy?: boolean; armsOnly?: boolean}> = ({touch, who, a, t, S, look, holy, armsOnly}) => {
+export const TouchActor: React.FC<{touch: Touch; who: string; a: Actor; t: number; S: Stage; look: Look; holy?: boolean; armsOnly?: boolean; kneelSoft?: KneelSoft}> = ({touch, who, a, t, S, look, holy, armsOnly, kneelSoft}) => {
   const cues = useCues(touch, who, holy);
   const b = a.body;
   const hold = a.holds?.r === 'reedPen' ? {r: <ReedPenHeld s={1} />} : undefined;
@@ -41,7 +41,7 @@ export const TouchActor: React.FC<{touch: Touch; who: string; a: Actor; t: numbe
       handShape={a.shape} palmOut={a.palmOut} armsBehind={a.behind} hold={hold}
       life={{poseBlend: 'inertial', ...(b.feet ? {feet: b.feet, robeStride: true} : {})}}
       roundShoulders armSolve="natural" turnMode="threeQuarter" weight={false} darts={false} rim={false}
-      acting={cues as never} />
+      acting={cues as never} {...(kneelSoft ? {kneelSoft} : {})} />
   );
 };
 
@@ -266,7 +266,8 @@ const ORDER: Record<string, {order: string[]; armsOver?: string[]}> = {
  *  three layers 'back' | 'mid' | 'front' inside the stage's own frame (rig units, feet line y = 0); return `undefined`
  *  for a layer to keep the stage's own drawing of it. */
 export const TouchScene: React.FC<{touch: Touch; t: number; x: number; groundY: number; k: number; looks: Record<string, Look>; holy?: Record<string, boolean>; probeKey?: string;
-  renderThings?: (layer: 'back' | 'mid' | 'front', shot: ReturnType<Touch['at']>, t: number) => React.ReactNode | undefined}> = ({touch, t, x, groundY, k, looks, holy, probeKey, renderThings}) => {
+  /** opt-in (2026-12-24): the drawn lap for anyone in the touch who kneels in a long robe (BodyActor `kneelSoft`) */ kneelSoft?: KneelSoft;
+  renderThings?: (layer: 'back' | 'mid' | 'front', shot: ReturnType<Touch['at']>, t: number) => React.ReactNode | undefined}> = ({touch, t, x, groundY, k, looks, holy, probeKey, kneelSoft, renderThings}) => {
   const tt = Math.max(0, Math.min(touch.dur, t));
   const shot = touch.at(tt);
   const S: Stage = {ox: x, gy: groundY, k};
@@ -274,7 +275,7 @@ export const TouchScene: React.FC<{touch: Touch; t: number; x: number; groundY: 
   const things = (layer: 'back' | 'mid' | 'front') => { const own = renderThings?.(layer, shot, tt); return own !== undefined ? own : <TouchThings touch={touch} shot={shot} t={tt} layer={layer} />; };
   const stage = `translate(${x} ${groundY}) scale(${k})`;
   const act = (who: string, armsOnly?: boolean) => shot.actors[who] && (
-    <TouchActor key={who + (armsOnly ? 'a' : '')} touch={touch} who={who} a={shot.actors[who]} t={tt} S={S} look={looks[who]} holy={holy?.[who]} armsOnly={armsOnly} />);
+    <TouchActor key={who + (armsOnly ? 'a' : '')} touch={touch} who={who} a={shot.actors[who]} t={tt} S={S} look={looks[who]} holy={holy?.[who]} armsOnly={armsOnly} kneelSoft={kneelSoft} />);
   return (
     <g>
       <g transform={stage}>{things('back')}</g>

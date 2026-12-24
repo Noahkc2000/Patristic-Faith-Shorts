@@ -21,7 +21,7 @@ import {contactShadowFor} from './CinematicLife';
 import {bodyAt, clothLag, Plan, BodyState, HIP, SIT_DROP, KNEEL_DROP, bowDrop, clamp, fromUpper, P, Ctx, REST, actorXf, ActorXf} from './MotionLibrary';
 export {actorXf};
 export type {ActorXf};
-import {CharacterStyleContext} from '../characters/Person';
+import {CharacterStyleContext, type Look} from '../characters/Person';
 import {mannerismAt, MannerismPlan} from './motion/Mannerisms';
 
 const INK = '#1B1611';
@@ -57,16 +57,54 @@ export type BodyActorProps = Omit<CharacterRigProps, 'pose' | 'lift' | 'shadow' 
   armsOnly?: boolean;
   /** 2026-12-22 (opt-in): a kneeling ROBED figure gets a drawn lap (the robe over the thighs, rounded, with folds) in place of
    *  the squashed robe, which read as a box the man stood behind (flat top, square corners, the belt stretched across it) */
-  kneelSoft?: boolean;
+  kneelSoft?: boolean | 'dressed';
 };
+/** `kneelSoft` on anything that draws its people with BodyActor. `true` = the plain lap as first built (robe colour only);
+ *  `'dressed'` (opt-in 2026-12-24) = the lap in the person's OWN cloth: an outer robe (`himation`) covers it as it covers the
+ *  standing figure below the hips, and a hem band, shoulder stripes or a woven pattern carry on over the thighs. */
+export type KneelSoft = boolean | 'dressed';
 
 /** the lap of a kneeling robed figure, front view: from the hips the robe swells over the thighs and pools at the knees */
-const KneelLap: React.FC<{X: number; Y: number; s: number; dir: number; hip: number; build: number; fill: string; shade: string; /** how far down he is (1 = kneeling, 0.4 = the moment the standing robe takes over) */ k?: number}> = ({X, Y, s, dir, hip, build, fill, shade, k = 1}) => {
+const KneelLap: React.FC<{X: number; Y: number; s: number; dir: number; hip: number; build: number; fill: string; shade: string; /** how far down he is (1 = kneeling, 0.4 = the moment the standing robe takes over) */ k?: number;
+  /** 'dressed' only: the person's look (its outer robe, hem band, stripes and pattern are drawn on the lap) and an id for the clip */ look?: Look; uid?: string}> = ({X, Y, s, dir, hip, build, fill, shade, k = 1, look, uid}) => {
   // 2026-12-23: as he gets up the lap draws in toward the standing robe's own hem (138 wide, square corners), so the hand-over to
   // the rig's robe at k = 0.4 is not a jump from a round bag to a square skirt
   const e0 = clamp((k - 0.4) / 0.35), e = e0 * e0 * (3 - 2 * e0);
   const W = 112 * build, K = (144 + 14 * e) * build, top = hip - 18, m = hip * 0.55, cy = -6 - 20 * e, cx = 8 + 22 * e, bl = 8 * e;
   const d = `M ${-W} ${top} C ${-W - 10 * e} ${hip + 34}, ${-K + 6} ${m}, ${-K} ${cy} Q ${-K - 2 * e} 2 ${-K + cx} 3 Q ${-K * 0.5} ${bl} 0 ${bl * 0.5} Q ${K * 0.5} ${bl} ${K - cx} 3 Q ${K + 2 * e} 2 ${K} ${cy} C ${K - 6} ${m}, ${W + 10 * e} ${hip + 34}, ${W} ${top} Z`;
+  if (look && uid) {
+    // THE LAP IN THE PERSON'S OWN CLOTH. Standing, an outer robe covers everything below the hips (Person: the himation shape
+    // is the full width from y -230 down), so a kneeling Christ or apostle has a lap of that colour, with its folds in the
+    // same soft black the standing drape uses. Without one, what the standing robe carries to its hem carries on over the
+    // thighs: the woven pattern in rows, the two shoulder stripes, the border at the hem (now lying round the knees).
+    const him = look.himation, fl = him ? '#000000' : shade, fk = him ? 0.3 : 1, pat = look.robePattern;
+    return (
+      <g transform={`translate(${X} ${Y}) scale(${s * dir} ${s})`}>
+        <clipPath id={`${uid}lap`}><path d={d} /></clipPath>
+        <path d={d} fill={him ?? fill} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        <g clipPath={`url(#${uid}lap)`}>
+          {!him && pat && [5, 6, 7, 8].map((i) => {
+            const y = -400 + i * 50, c = pat.colors[i % pat.colors.length];
+            return pat.kind === 'zigzag'
+              ? <polyline key={i} points={Array.from({length: 17}).map((__, j) => `${-200 + j * 25},${y + (j % 2 ? 14 : -4)}`).join(' ')} fill="none" stroke={c} strokeWidth={9} strokeLinejoin="miter" opacity={0.9} />
+              : <rect key={i} x={-200} y={y} width={400} height={i % 3 === 0 ? 16 : 8} fill={c} opacity={0.9} />;
+          })}
+          {!him && look.stripes && [-1, 1].map((sd) => (
+            <path key={sd} d={`M ${sd * 60 * build} ${top - 4} L ${sd * 76 * build} ${top - 4} L ${sd * 90 * build} 12 L ${sd * 72 * build} 12 Z`} fill={look.stripes} />
+          ))}
+          {!him && look.hemBand && (
+            <g>
+              <rect x={-240} y={-30} width={480} height={60} fill={look.hemBand} />
+              <rect x={-240} y={-36} width={480} height={5} fill={INK} opacity={0.35} />
+            </g>
+          )}
+          <path d={`M ${K * 0.44} ${hip + 30} C ${K * 0.64} ${m}, ${K * 0.82} -44, ${K - 12} -8 L ${K * 0.52} -5 C ${K * 0.52} -50, ${K * 0.48} ${m}, ${K * 0.44} ${hip + 30} Z`} fill={fl} opacity={0.5 * fk} />
+          <path d={`M 0 ${hip + 42} C -3 ${m}, 3 -50, 0 -8`} fill="none" stroke={fl} strokeWidth={7} strokeLinecap="round" opacity={0.9 * fk} />
+          <path d={`M ${-K * 0.56} ${hip + 48} C ${-K * 0.62} ${m}, ${-K * 0.66} -40, ${-K * 0.62} -10`} fill="none" stroke={fl} strokeWidth={5} strokeLinecap="round" opacity={0.6 * fk} />
+        </g>
+      </g>
+    );
+  }
   return (
     <g transform={`translate(${X} ${Y}) scale(${s * dir} ${s})`}>
       <path d={d} fill={fill} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
@@ -201,7 +239,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
           <>
             {/* 1. lower body: robe below the hips + feet, squashed toward the ground */}
             {kneelSoft && st.legs === 'kneel' && k > 0.4 && !look.short
-              ? <KneelLap X={X} Y={Y} s={s} dir={dir} hip={HIP + legDrop} build={p.build ?? 1} fill={robeCol} shade={look.robeShade ?? '#00000030'} k={k} />
+              ? <KneelLap X={X} Y={Y} s={s} dir={dir} hip={HIP + legDrop} build={p.build ?? 1} fill={robeCol} shade={look.robeShade ?? '#00000030'} k={k} {...(kneelSoft === 'dressed' ? {look, uid} : {})} />
               : (
                 <g transform={lowerT}>
                   <g clipPath={`url(#${uid}lo)`}><CharacterRig {...common} layer="body" hideBelow={p.hideBelow || (st.legs === 'kneel' && k > 0.4)} rim={p.rim} /></g>
@@ -222,7 +260,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
             {/* 2. the hip cap: fills behind the hips when the torso bends (the seat of a bow) */}
             {Math.abs(hingeRot) > 0.5 && (
               <g clipPath={`url(#${uid}cap)`}>
-                <ellipse cx={X} cy={hipY} rx={118 * (p.build ?? 1) * s * wK} ry={70 * s} fill={robeCol} stroke={INK} strokeWidth={8 * s} />
+                <ellipse cx={X} cy={hipY} rx={118 * (p.build ?? 1) * s * wK} ry={70 * s} fill={kneelSoft === 'dressed' && look.himation ? look.himation : robeCol} stroke={INK} strokeWidth={8 * s} />
               </g>
             )}
             {/* 3. the upper body (with the arms above the hip line, beard layering intact) + the rest of the arms */}

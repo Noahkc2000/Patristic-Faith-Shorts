@@ -6,17 +6,21 @@
      page 2  a formed shoe                       <LampstandStyle shoes="formed">
      page 3  a formed limb (an arm with an elbow) <LampstandStyle limbs="formed">
      page 4  all four together, holy figures included, at the sizes people have in a shot
+     page 6  kneeling in a long robe: the squashed robe, the plain drawn lap, the lap in the person's own cloth (kneelSoft="dressed")
      page 5  the eye look under a SMILE (a raised lower lid): a warm smile still shows the look, an eye that a felt smile
              narrows is left as it is (the look fades out as the eye closes, from either lid)
 
-   One page per 100 frames:  GL=angle node tools/stills.mjs PeopleUpgradeSheet out/toptier/people/sheet 0,100,200,300,400,500 1
+   One page per 100 frames:  GL=angle node tools/stills.mjs PeopleUpgradeSheet out/toptier/people/sheet 0,100,200,300,400,500,600 1
    The pictures of the same switches inside REAL finished shots are made by PeopleDecisionShots (same folder). */
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
 import {type Look, type Pose, type HandKind} from '../../../characters/Person';
 import {CHRIST, MONK} from '../../../characters/cast';
-import {PETER_GOSPEL, GALILEAN_WOMAN, PHARISEE, FISHERMAN, JOHN_ELDER, SCRIBE, ROMAN_AUXILIARY, THEOTOKOS, ANDREW} from '../../../lore/loreCast';
+import {PETER_GOSPEL, GALILEAN_WOMAN, PHARISEE, FISHERMAN, JOHN_ELDER, SCRIBE, ROMAN_AUXILIARY, THEOTOKOS, ANDREW, SAMARITAN} from '../../../lore/loreCast';
 import {LampstandStyle, LampRig, lampLook, type LampRigProps} from '../../../engine/Lampstand';
+import {StoryScene} from '../../../engine/acting/StoryStage';
+import {poseById} from '../../../engine/acting/StoryPoses';
+import {type KneelSoft} from '../../../engine/BodyActions';
 
 const INK = '#1B1611', RED = '#8E2A22', GREEN = '#1F5A32', BG = '#EDE3CC';
 const FONT = 'Montserrat, Arial, sans-serif';
@@ -191,7 +195,42 @@ const PageLids: React.FC = () => (
   </g>
 );
 
-export const PEOPLE_UPGRADE_PAGES = 6;
+/* ---------------- page 6: kneeling in a long robe ---------------- */
+// The story poses, the floor actions and the planned touches draw a kneeling body as the STANDING robe squashed to half its
+// height (the rig audit's KNEEL-BOX row). The drawn lap (`kneelSoft`) could only be asked for on a bare BodyActor, and it was
+// one plain colour, so an outer robe, a hem border, stripes or a pattern stopped at the hips. Row 3 = `kneelSoft="dressed"`.
+const K_BASE: Look = {...SAMARITAN, himation: undefined, gammadia: undefined, tassels: undefined, head: 'none', hairStyle: 'short', hair: '#2A1E16'};
+const K_STRIPE: Look = {...K_BASE, robe: '#D8CCB0', robeShade: '#B8AC8E', sleeveColor: '#D8CCB0', stripes: '#6A3A2A', belt: '#4A3020'};
+const K_HEM: Look = {...K_BASE, robe: '#3E5A8A', robeShade: '#2E4468', sleeveColor: '#3E5A8A', stripes: undefined, belt: '#C9A86A', hemBand: '#C8A040'};
+const K_PAT: Look = {...K_BASE, stripes: undefined, belt: undefined, robe: '#E9E0CC', robeShade: '#CFC4AA', sleeveColor: '#E9E0CC', robePattern: {kind: 'zigzag', colors: ['#8E2A22', '#2F4A7A', '#B9853A']}};
+const KNEELERS: {look: Look; pose: string; holy?: boolean; x: number; note: string}[] = [
+  {look: CHRIST, pose: 'kneelPray', holy: true, x: 120, note: 'an outer robe (holy)'},
+  {look: PETER_GOSPEL, pose: 'kneelBeforeFather', x: 330, note: 'an outer robe'},
+  {look: K_STRIPE, pose: 'giftKneel', x: 545, note: 'stripes and a belt'},
+  {look: K_PAT, pose: 'kneelPray', x: 760, note: 'patterned cloth'},
+  {look: K_HEM, pose: 'kneelBeforeFather', x: 960, note: 'a border at the hem'},
+];
+const KRow: React.FC<{y: number; soft?: KneelSoft; label: string; labelC: string; notes?: boolean}> = ({y, soft, label, labelC, notes}) => (
+  <g>
+    <T x={30} y={y - 400} a="start" s={23} c={labelC} w={800}>{label}</T>
+    <LampstandStyle>
+      {KNEELERS.map((f, i) => (
+        <StoryScene key={i} pose={poseById(f.pose)!} t={4} hold={30} x={f.x} groundY={y} k={0.44} look={lampLook(f.look)} holy={f.holy} seed={90 + i} kneelSoft={soft} />
+      ))}
+    </LampstandStyle>
+    {notes && KNEELERS.map((f, i) => <T key={`n${i}`} x={f.x} y={y + 34} s={17} w={600} c="#4A4238">{f.note}</T>)}
+  </g>
+);
+const PageKneel: React.FC = () => (
+  <g>
+    <Title a="7 · KNEELING IN A LONG ROBE" b="the lap in the person's own cloth  ·  now also for story poses, floor actions and touches" />
+    <KRow y={600} label="TODAY IN A STORY POSE: the standing robe, squashed flat (a box)" labelC={RED} />
+    <KRow y={1150} soft label="FIRST BUILD: a plain lap. Outer robe and trim stop at the hips" labelC="#8A6A1E" />
+    <KRow y={1700} soft="dressed" label={'THE DRAWN LAP IN THE PERSON\'S OWN CLOTH: kneelSoft="dressed"'} labelC={GREEN} notes />
+  </g>
+);
+
+export const PEOPLE_UPGRADE_PAGES = 7;
 export const PeopleUpgradeSheet: React.FC = () => {
   const page = Math.min(PEOPLE_UPGRADE_PAGES - 1, Math.floor(useCurrentFrame() / 100));
   return (
@@ -203,6 +242,7 @@ export const PeopleUpgradeSheet: React.FC = () => {
         {page === 3 && <PageLimbs />}
         {page === 4 && <PageAll />}
         {page === 5 && <PageLids />}
+        {page === 6 && <PageKneel />}
       </svg>
     </AbsoluteFill>
   );

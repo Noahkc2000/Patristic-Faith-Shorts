@@ -40,7 +40,7 @@ A WARN is looked at, never only listed: fix the video, or say in one line why it
 | Arms | An elbow is a bend in ONE limb, down and at the side. No chicken wing. No arm through the thing it holds. |
 | Hands | Four fingers and a thumb. Palm or back chosen on purpose. A hanging hand shows its back or thumb edge. A grip is ON something. |
 | Trunk | It leans as hips, back and neck together; past about 25 degrees it is a new drawing. |
-| Legs, feet | A kneel shows knees and feet (`kneelSoft`, `kneelLegs`). Feet on the floor. Shoes of one family, one colour per person. |
+| Legs, feet | A kneel shows knees and feet (`kneelSoft="dressed"` for a robe, `kneelLegs` for a short tunic). Feet on the floor. Shoes of one family, one colour per person. |
 | Cloth | It follows the body late and never leads it. Nothing rises above a holy head. |
 | Layers | A beard lies over a resting arm. A person behind a sill is clipped to BOTH faces of the wall. |
 | The group | People who talk are turned toward each other. No row. No two people in one pose or in step. |

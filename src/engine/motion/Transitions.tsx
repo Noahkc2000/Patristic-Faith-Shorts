@@ -4,7 +4,7 @@
    (lie down / get up, mount / dismount). This file gives each one its measured time, by age, and plays it with the
    existing BodyActor. Numbers: docs/research/ULTRA_2026-12/13_LOCOMOTION_RESEARCH.md §14-17. */
 import React from 'react';
-import {BodyActor} from '../BodyActions';
+import {BodyActor, type KneelSoft} from '../BodyActions';
 import {Donkey} from '../world/BackgroundLife';
 import {bodyAt, type Plan, type ActionName} from '../MotionLibrary';
 import type {Look} from '../../characters/Person';
@@ -31,8 +31,9 @@ export const floorPlan = (act: FloorAct, t0: number, up?: number, o: {age?: AgeB
   return [{at: t0, do: act, dur: d * k, ...(act === 'lieDown' ? {amount: o.sleep ? 1 : 0} : {})}, ...(up !== undefined ? [{at: up, do: FLOOR_ACTS[act].up, dur: u * k}] : [])];
 };
 
-type ActorP = {act: FloorAct; t: number; t0: number; up?: number; look: Look; x: number; y: number; scale: number; seed?: number; age?: AgeBand; sleep?: boolean; flip?: boolean; holy?: boolean};
-export const FloorActor: React.FC<ActorP> = ({act, t, t0, up, look, x, y, scale, seed = 1, age = 'adult', sleep, flip, holy}) => {
+type ActorP = {act: FloorAct; t: number; t0: number; up?: number; look: Look; x: number; y: number; scale: number; seed?: number; age?: AgeBand; sleep?: boolean; flip?: boolean; holy?: boolean;
+  /** opt-in (2026-12-24): the drawn lap while a ROBED figure is on its knees, in place of the squashed robe (BodyActor `kneelSoft`) */ kneelSoft?: KneelSoft};
+export const FloorActor: React.FC<ActorP> = ({act, t, t0, up, look, x, y, scale, seed = 1, age = 'adult', sleep, flip, holy, kneelSoft}) => {
   const plan = floorPlan(act, t0, up, {age, sleep});
   // a lying body casts a long shadow along the ground, not a round one under the feet
   const st = bodyAt(t, plan, {elder: age === 'old', holy}), lie = Math.min(1, Math.abs(st.lean) / 90), dir = flip ? -1 : 1;
@@ -40,7 +41,8 @@ export const FloorActor: React.FC<ActorP> = ({act, t, t0, up, look, x, y, scale,
     <g>
       <ellipse cx={x - dir * lie * 330 * scale} cy={y + 3} rx={(150 + 290 * lie) * scale} ry={(26 - 6 * lie) * scale} fill="#0A0705" opacity={0.22} />
       <BodyActor look={look} x={x} y={y} scale={scale} t={t} seed={seed} plan={plan} elder={age === 'old'} holy={holy} shadow={false}
-        turn={0.7} turnMode="threeQuarter" view="side" roundShoulders armSolve="natural" flip={flip} acting={[[-1, holy ? 'peaceful' : 'neutral']]} />
+        turn={0.7} turnMode="threeQuarter" view="side" roundShoulders armSolve="natural" flip={flip} acting={[[-1, holy ? 'peaceful' : 'neutral']]}
+        {...(kneelSoft ? {kneelSoft} : {})} />
     </g>
   );
 };
