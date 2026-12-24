@@ -1,0 +1,81 @@
+{
+ "file": "docs/nicholas/nicholas_thumbnail.png",
+ "sha1": "bddd2a5b29af6a77707ff99f045400b41eada7bd",
+ "bytes": 1728345,
+ "size": [
+  1080,
+  1920
+ ],
+ "time": "2026-12-24T02:02:22",
+ "words": "TELL NO ONE.",
+ "verdict": "PASS",
+ "fails": 0,
+ "warns": 5,
+ "rows": [
+  {
+   "level": "WARN",
+   "code": "K0",
+   "message": "the picture is 1080 x 1920: YouTube recommends 2160 x 3840: render the still at double size"
+  },
+  {
+   "level": "PASS",
+   "code": "K1",
+   "message": "3 word(s): TELL NO ONE."
+  },
+  {
+   "level": "PASS",
+   "code": "K2",
+   "message": "the words add to the title, give no answer away, no bait (title: \"Why Santa Only Comes at Night\")"
+  },
+  {
+   "level": "PASS",
+   "code": "K4",
+   "message": "the biggest face is 47 % of the picture's width (head centre 572, 1085)"
+  },
+  {
+   "level": "PASS",
+   "code": "K5",
+   "message": "the words are clear of the face"
+  },
+  {
+   "level": "PASS",
+   "code": "K6a",
+   "message": "face and words are inside YouTube's safe middle (on 1080 x 1920: x 0 to 1080, y 150 to 1770)"
+  },
+  {
+   "level": "WARN",
+   "code": "K8",
+   "message": "Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC): line 1 of 2 (the smallest) has capitals 0.31 degrees high (1.8 mm): readable, but not at a glance (0.33)"
+  },
+  {
+   "level": "WARN",
+   "code": "K6",
+   "message": "Phone website, the big search card, one across: words are cut by the crop"
+  },
+  {
+   "level": "WARN",
+   "code": "K8",
+   "message": "Computer, beside a long video and on a channel's Home tab: line 1 of 2 (the smallest) has capitals 0.274 degrees high (2.9 mm): readable, but not at a glance (0.33)"
+  },
+  {
+   "level": "PASS",
+   "code": "K7",
+   "message": "the face reads at a glance on every surface"
+  },
+  {
+   "level": "PASS",
+   "code": "K9",
+   "message": "light: luma 75, range 229"
+  },
+  {
+   "level": "PASS",
+   "code": "K9",
+   "message": "the face stands 74 levels off its ground"
+  },
+  {
+   "level": "WARN",
+   "code": "K10",
+   "message": "busy: 35 % of the picture is edge at channel-grid size (over 26 %)"
+  }
+ ]
+}

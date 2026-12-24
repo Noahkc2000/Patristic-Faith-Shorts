@@ -1,0 +1,333 @@
+"""The script side of the thumbnail lab: the title, the beats, the word timings, the hook lab's three ideas, the answer;
+and the WORD OPTIONS for a moment.
+
+The words on a thumbnail follow the owner's standing rules (THUMBNAILS.md):
+  3 words at most · plain words · a word the title does not have (the words ADD a question, they never repeat the title)
+  · no bait words · never the answer (the hidden ending stays hidden) · the picture must PROVE the words.
+The tool cannot write clever copy. It collects honest options from three places and checks each one:
+  LAB      the ideas already in docs/<video>/hook_lab.json, only at a moment that PROVES them (Story.proof)
+  SCREEN   short words the video itself puts on screen at that moment (a label, a key word)
+  SPOKEN   whole short clauses of the narration around that moment ("Tell no one.")
+Claude adds up to three more by hand and has them checked with --try-words "A|B|C" (see the skill)."""
+import json, os, re
+
+SMALL = set('the a an of to in and is it he she they was that this for not but with you your our his her him them from are were be been have has had what who how why when did do does at on as by or so if then than there their its i we us me my'.split())
+LEAD_BAD = set('but and of to in at for with from the a an so then than or as by on that which who was were is are be has had have about'.split())
+TAIL_BAD = set("and of to in at for with from the a an his her their its my your our or as by on is was are were be has had have that this who which so about means says said he she they we i you it him's he's she's it's not no very into onto over like next will would can could if when but than then all these those one's them".split())
+GAP = set('no not never only why who what how secret hidden caught nothing without except before real true wrong missing last first alone nobody none still already almost really actually instead but until one'.split())
+BAIT = ['shocking', "you won't believe", 'you wont believe', 'insane', 'crazy', 'exposed', 'destroyed', 'gone wrong', 'mind blowing', 'mind-blowing', 'secret they', 'what happens next', 'must watch', '!!', 'omg', 'wtf', 'unbelievable', 'jaw dropping', 'jaw-dropping', 'they lied', 'banned']
+
+
+def tokens(s): return re.findall(r"[A-Za-z0-9’'\-]+", s or '')
+def norm(w): return w.lower().replace('’', "'").strip("'-")
+def stem(w):
+    w = norm(w)
+    for suf in ("'s", 'es', 's'):
+        if len(w) > 4 and w.endswith(suf): return w[:-len(suf)]
+    return w
+IRREGULAR = {'caught': 'catch', 'catches': 'catch', 'threw': 'throw', 'thrown': 'throw', 'gave': 'give', 'given': 'give', 'sold': 'sell', 'lost': 'lose', 'told': 'tell', 'knew': 'know', 'known': 'know',
+             'ran': 'run', 'fell': 'fall', 'fallen': 'fall', 'died': 'die', 'dead': 'die', 'burnt': 'burn', 'burned': 'burn', 'saw': 'see', 'seen': 'see', 'came': 'come', 'went': 'go', 'found': 'find', 'hid': 'hide', 'hidden': 'hide'}
+GAP_ANY = set('no not never nobody nothing none only without even but still yet instead'.split()) | set('one two three four five six seven eight nine ten eleven twelve twenty thirty forty fifty hundred thousand million'.split())
+GAP_FIRST = set('why who how what did will'.split())
+FLAT_NOTE = 'flat: it names or states, it adds no question'
+
+
+def opens_gap(text):
+    """do these words OPEN A GAP (a negation, a question, a number, a contrast word)? else they are FLAT: they name or state"""
+    ws = [norm(w) for w in tokens(text)]
+    if not ws: return False
+    return text.strip().endswith('?') or ws[0] in GAP_FIRST or any(w in GAP_ANY or w.endswith("n't") or re.search(r'\d', w) for w in ws)
+
+
+PROOF_SMALL = SMALL | set('got get gets getting really just'.split())
+
+
+def units(s):
+    """the CONTENT words of a word idea, for the proof rule: small words dropped, "no one" kept together, simple word forms joined"""
+    ws = [norm(w) for w in tokens(s)]; out = []; i = 0
+    while i < len(ws):
+        if ws[i] == 'no' and i + 1 < len(ws) and ws[i + 1] == 'one': out.append('no one'); i += 2; continue
+        w = ws[i]; i += 1
+        if not w or w in PROOF_SMALL: continue
+        out.append(IRREGULAR.get(w) or IRREGULAR.get(stem(w)) or stem(w))
+    return out
+
+
+def plain(s): return ' '.join(norm(w) for w in tokens(s))
+
+
+def content(s): return [stem(w) for w in tokens(s) if norm(w) not in SMALL and len(norm(w)) > 1]
+
+
+def read_json(path):
+    try:
+        with open(path, encoding='utf-8') as f: return json.load(f)
+    except Exception:
+        return None
+
+
+def find_title(root, video, override=None):
+    """the title the video will carry: --title, else the bold first title in docs/<video>/youtube.md, else the hook lab's first"""
+    if override: return override, 'given'
+    p = os.path.join(root, 'docs', video, 'youtube.md')
+    if os.path.exists(p):
+        md = open(p, encoding='utf-8').read()
+        m = re.search(r'^##\s*Title[^\n]*\n(.*?)(?=^##\s|\Z)', md, re.S | re.M | re.I)
+        if m:
+            b = re.search(r'\*\*(.+?)\*\*', m.group(1))
+            if b: return b.group(1).strip(), 'docs/%s/youtube.md' % video
+    h = read_json(os.path.join(root, 'docs', video, 'hook_lab.json')) or {}
+    if h.get('titles'): return h['titles'][0], 'docs/%s/hook_lab.json' % video
+    return '', 'none'
+
+
+def pack_thumb_words(root, video):
+    """the thumbnail words the upload pack names (docs/<video>/youtube.md, section Thumbnail): the first run of capitals"""
+    p = os.path.join(root, 'docs', video, 'youtube.md')
+    if not os.path.exists(p): return ''
+    md = open(p, encoding='utf-8').read()
+    m = re.search(r'^##\s*Thumbnail[^\n]*\n(.*?)(?=^##\s|\Z)', md, re.S | re.M | re.I)
+    if not m: return ''
+    c = re.search(r"\b([A-Z][A-Z'’]+(?:[ .,?!]+[A-Z0-9][A-Z0-9'’]*){0,4}[.?!]?)", m.group(1))
+    return c.group(1).strip() if c else ''
+
+
+def load_words(path):
+    w = read_json(path)
+    if w is None: return []
+    if isinstance(w, dict): w = w.get('words') or []
+    return [{'word': x.get('word', ''), 'start': float(x.get('start', 0)), 'end': float(x.get('end', 0))} for x in w if x.get('word')]
+
+
+def clauses(words):
+    """the narration cut at its own punctuation: [{'text', 'start', 'end', 'sentence_end'}]"""
+    out, cur = [], []
+    for w in words:
+        cur.append(w)
+        if re.search(r'[.?!,;:]["”’\']?$', w['word']):
+            out.append({'text': ' '.join(x['word'] for x in cur), 'start': cur[0]['start'], 'end': cur[-1]['end'], 'sentence_end': bool(re.search(r'[.?!]["”’\']?$', w['word']))})
+            cur = []
+    if cur: out.append({'text': ' '.join(x['word'] for x in cur), 'start': cur[0]['start'], 'end': cur[-1]['end'], 'sentence_end': True})
+    return out
+
+
+def sentences(words):
+    out, cur = [], []
+    for c in clauses(words):
+        cur.append(c)
+        if c['sentence_end']:
+            out.append({'text': ' '.join(x['text'] for x in cur), 'start': cur[0]['start'], 'end': cur[-1]['end']}); cur = []
+    if cur: out.append({'text': ' '.join(x['text'] for x in cur), 'start': cur[0]['start'], 'end': cur[-1]['end']})
+    return out
+
+
+def load_beats(path):
+    """docs/<video>/beats.md -> the spine and the beats (skill christian-storytelling-master, references/BEAT_SHEET.md)"""
+    if not os.path.exists(path): return {}, []
+    md = open(path, encoding='utf-8').read()
+    spine = {}
+    m = re.search(r'^##\s*THE SPINE\s*\n(.*?)(?=^##\s|\Z)', md, re.S | re.M)
+    if m:
+        for k, v in re.findall(r'^-\s*([a-z_]+):\s*(.+)$', m.group(1), re.M): spine[k] = v.strip()
+    beats = []
+    for bm in re.finditer(r'^###\s*(B\d+)\s*[·\-:]?\s*([^\n]*)\n(.*?)(?=^###\s|^##\s|\Z)', md, re.S | re.M):
+        body = bm.group(3)
+        tm = re.search(r'\[TIME / BEAT\]\s*([0-9.]+)\s*[-–]\s*([0-9.]+)', body)
+        if not tm: continue
+        b = {'id': bm.group(1), 'name': bm.group(2).strip(), 't0': float(tm.group(1)), 't1': float(tm.group(2))}
+        for k, v in re.findall(r'^-\s*([a-z0-9_]+):\s*(.+)$', body, re.M):
+            b.setdefault(k, v.strip())
+        vm = re.search(r'\[VOICEOVER\]\s*\n(.*?)(?=^-\s|^\[)', body, re.S | re.M)
+        b['vo'] = ' '.join(l.strip() for l in (vm.group(1) if vm else '').splitlines() if l.strip())
+        beats.append(b)
+    for i, b in enumerate(beats):
+        pays = (b.get('pays') or '').upper()
+        b['is_answer'] = bool(re.search(r'\bMAIN\b', pays)) or i == len(beats) - 1
+        b['is_reveal'] = bool(re.search(r'\bREVEAL\b', pays))
+        b['asks'] = bool(b.get('opens') or b.get('holds')) or (b.get('link', '').upper().startswith('HOOK'))
+        b['clue'] = bool(re.search(r'\b(CLUE|STAKE|WANT)\b', (b.get('plants') or '').upper()))
+    return spine, beats
+
+
+def beat_at(beats, t):
+    for b in beats:
+        if b['t0'] <= t < b['t1']: return b
+    return beats[-1] if beats and t >= beats[-1]['t0'] else None
+
+
+GUESS = ["you'd guess", 'you would guess', "you'd think", 'you would think', 'you might think', "you'd expect", 'you would expect', 'most people', 'everyone thinks', 'people say', 'we assume', 'it looks like', 'it seems']
+
+
+def guess_spans(words):
+    """the stretches of the narration that say what people GUESS, which the video then takes back: from a guess marker to the
+    next "but" / "yet" / sentence end. words = [{'word', 'start', 'end'}] -> [(start, end)] in seconds"""
+    clean = [re.sub(r"[^a-z0-9']", '', w['word'].lower().replace('\u2019', "'")) for w in words]; marks = [m.split() for m in GUESS]; out = []
+    for i in range(len(words)):
+        m = next((m for m in marks if clean[i:i + len(m)] == m), None)
+        if not m: continue
+        last = i
+        for j in range(i, len(words)):
+            if j > i and clean[j] in ('but', 'yet'): break
+            last = j
+            if re.search(r'[.!?]["\u201d\u2019\')]*$', words[j]['word'].strip()): break
+        out.append((words[i]['start'], words[last]['end']))
+    return out
+
+
+PROOF_WINDOW = 2.5       # seconds each way: what is said or shown this near to a moment belongs to it (our guess)
+PROOF_MIN = 0.5          # a hook-lab word idea needs at least this much proof at a moment ...
+PROOF_SHARE = 0.75       # ... and at least this share of the best proof it has anywhere in the video (both our guess)
+
+
+class Story:
+    """everything the lab knows about the video apart from its pictures"""
+    def __init__(self, root, video=None, words_path=None, title=None, answer=None, known=None, duration=None):
+        self.root, self.video = root, video
+        self.title, self.title_src = find_title(root, video, title) if (video or title) else ('', 'none')
+        self.lab = (read_json(os.path.join(root, 'docs', video, 'hook_lab.json')) or {}) if video else {}
+        self.question_plan = (read_json(os.path.join(root, 'docs', video, 'question.json')) or {}) if video else {}
+        self.spine, self.beats = load_beats(os.path.join(root, 'docs', video, 'beats.md')) if video else ({}, [])
+        wp = words_path or (self.lab.get('words') if self.lab else None)
+        if not wp and video:
+            for cand in (f'src/data/{video}_words.json',):
+                if os.path.exists(os.path.join(root, cand)): wp = cand
+        self.words_path = wp
+        self.words = load_words(os.path.join(root, wp) if wp and not os.path.isabs(wp) else wp) if wp else []
+        self.clauses = clauses(self.words); self.sentences = sentences(self.words)
+        base = self.lab.get('base_plan') or {}
+        self.answer = answer or self.spine.get('answer') or base.get('answer') or self.question_plan.get('answer') or ''
+        self.question = self.spine.get('question') or base.get('question') or self.question_plan.get('ask') or ''
+        kn = known or base.get('familiar_named') or ''
+        self.known = [k.strip().lower() for k in re.split(r'[,/]| and ', kn) if k.strip()] if isinstance(kn, str) else [str(k).lower() for k in kn]
+        self.duration = duration or (self.words[-1]['end'] if self.words else (self.beats[-1]['t1'] if self.beats else 0.0))
+        self.last_line = self.sentences[-1]['text'] if self.sentences else ''
+        self.thumbs = self.lab.get('thumbs') or []
+
+    # -- where in the story is this second? ------------------------------------------------------------------------------
+    def said_at(self, t, pad=0.0):
+        hit = [s for s in self.sentences if s['start'] - pad <= t <= s['end'] + pad]
+        if hit: return hit[0]['text']
+        before = [s for s in self.sentences if s['end'] <= t]
+        return before[-1]['text'] if before else (self.sentences[0]['text'] if self.sentences else '')
+
+    def place(self, t):
+        """-> (score 0..1, word, beat) : does a picture from this second ASK the video's question or give its answer away?"""
+        b = beat_at(self.beats, t)
+        dur = max(1e-6, self.duration)
+        if b is not None:
+            if b['is_answer']: return 0.30, 'the answer beat: a picture from here can give the ending away', b
+            if b['is_reveal']: return 0.55, 'a reveal beat: check it does not give the ending away', b
+            if b['asks'] and b['clue']: return 1.00, 'asks the question and shows a clue', b
+            if b['asks']: return 0.92, 'opens or holds the question', b
+            if b['clue']: return 0.85, 'plants a clue or the stake', b
+            return 0.70, 'a middle beat', b
+        if self.sentences and t >= self.sentences[-1]['start'] - 0.3: return 0.30, 'the last line: a picture from here can give the ending away', None
+        if t > 0.88 * dur: return 0.45, 'the last eighth of the video (the answer usually sits here)', None
+        if t < 3.2: return 0.92, 'the hook', None
+        return 0.72, 'the middle', None
+
+    # -- the words --------------------------------------------------------------------------------------------------------
+    def check_words(self, text):
+        """the standing rules on a thumbnail's words -> (faults, notes)"""
+        faults, notes = [], []
+        ws = tokens(text)
+        tw = set(content(self.title))
+        if not ws: return ['no words'], notes
+        if len(ws) > 3: faults.append(f'{len(ws)} words (3 at most)')
+        cw = content(text)
+        in_title = set(norm(w) for w in tokens(self.title))
+        if self.title and ((cw and not [w for w in cw if w not in tw]) or all(norm(w) in in_title for w in ws)): faults.append('adds no word the title does not already have')
+        if self.title and not cw: notes.append('only small words: they add nothing to the title by themselves')
+        low = ' ' + text.lower() + ' '
+        bad = [b for b in BAIT if b in low]
+        if bad: faults.append('bait: ' + ', '.join(bad))
+        if text.count('!') > 1: faults.append('more than one exclamation mark')
+        aw = set(content(self.answer)) | set()
+        if aw and cw:
+            share = sum(1 for w in cw if w in aw) / len(cw)
+            if share >= 0.5 and len(aw) >= 1: faults.append(f'gives the answer away ("{self.answer}")')
+        lw = set(content(self.last_line))
+        if lw and cw and all(w in lw for w in cw) and len(cw) >= 2 and not all(w in tw for w in cw): notes.append('all its words are in the last line: check it is not the ending')
+        longest = max(len(re.sub(r"[^A-Za-z0-9]", '', w)) for w in ws)
+        if longest > 10: notes.append(f'a {longest}-letter word: it will be small at feed size')
+        if sum(len(re.sub(r"[^A-Za-z0-9]", '', w)) for w in ws) > 16: notes.append('over 16 letters: two lines will be tight')
+        return faults, notes
+
+    def proves(self, text, beat):
+        """which of the option's words the beat's own picture notes also use: a hint that the picture can prove them"""
+        if not beat: return []
+        pic = set(content(' '.join(str(beat.get(k, '')) for k in ('seen', 'acting', 'frame0', 'text', 'contrast', 'name'))))
+        return [w for w in content(text) if w in pic]
+
+    def proof(self, words, t, screen_texts=()):
+        """does the moment at second t PROVE these words? -> (0..1, plain reason)
+        1.0 the exact phrase is said within 2.5 s or in the beat's voiceover; else the share of its content words said or on
+        screen there (x 0.8), or in the beat's own picture notes seen / acting / text (x 0.7). The best of the three counts."""
+        b = beat_at(self.beats, t) or {}
+        near = ' '.join(w['word'] for w in self.words if w['end'] >= t - PROOF_WINDOW and w['start'] <= t + PROOF_WINDOW)
+        ph = plain(words)
+        if ph and any((' ' + ph + ' ') in (' ' + plain(x) + ' ') for x in (near, b.get('vo', ''))): return 1.0, 'said here'
+        us = list(dict.fromkeys(units(words)))
+        if not us: return 0.0, 'only small words: nothing to prove'
+        said = set(units(near + ' . ' + b.get('vo', '') + ' . ' + ' . '.join((s.get('text') or '') for s in screen_texts)))
+        pic = set(units(' . '.join(str(b.get(k, '')) for k in ('seen', 'acting', 'text'))))
+        a = 0.8 * sum(1 for u in us if u in said) / len(us); c = 0.7 * sum(1 for u in us if u in pic) / len(us)
+        if max(a, c) == 0: return 0.0, 'not said, shown or noted here'
+        return (a, 'its words are said or shown here') if a >= c else (c, 'the beat\'s picture notes have its words')
+
+    def options(self, t, screen_texts=(), people_ids=(), limit=5, lab=None):
+        """word options for the moment at second t, best first: [{'words', 'from', 'faults', 'notes', 'proved', 'rank'}]"""
+        b = beat_at(self.beats, t)
+        t0, t1 = t - PROOF_WINDOW, t + PROOF_WINDOW
+        opts = {}
+
+        spans = guess_spans(self.words)
+
+        def add(words, src, bonus, why='', fault=None):
+            words = re.sub(r'\s+', ' ', words.strip().strip('"“”'))
+            if not words: return
+            key = re.sub(r'[^A-Z0-9 ]', '', words.upper()).strip()
+            if not key: return
+            faults, notes = self.check_words(words)
+            if fault: faults = faults + [fault]
+            proved = self.proves(words, b)
+            gap = sum(1 for w in tokens(words) if norm(w) in GAP) + (1 if words.strip().endswith('?') else 0)
+            rank = bonus + 1.2 * min(2, gap) + 0.8 * min(2, len(proved)) - 6 * len(faults) - 0.4 * len(notes)
+            o = {'words': words.upper(), 'from': src, 'faults': faults, 'notes': notes, 'proved': proved, 'rank': round(rank, 2), 'why': why, 'gap': opens_gap(words)}
+            if key not in opts or opts[key]['rank'] < o['rank']: opts[key] = o
+
+        # LAB: the hook lab's ideas, only where the moment PROVES them (`lab` = the ideas propose() found proven here)
+        if lab is None:
+            lab = []
+            for th in self.thumbs:
+                pv, why = self.proof(th.get('words', ''), t, screen_texts)
+                if pv >= PROOF_MIN: lab.append((th.get('words', ''), pv, why))
+        for wtxt, pv, why in lab:
+            add(wtxt, 'LAB', 6.0 + 4.0 * pv, f'a hook-lab idea; {why} (proof {pv:.2f})')
+        # SCREEN: short words the video itself shows at this moment
+        for s in screen_texts:
+            txt = (s.get('text') or '').strip()
+            if s.get('role') in ('caption', 'verse', 'ref') or not txt: continue
+            if 1 <= len(tokens(txt)) <= 3 and re.search(r'[A-Za-z]{3}', txt): add(txt, 'SCREEN', 4.0, 'the video itself puts these words on screen here')
+        # SPOKEN: whole short clauses around the moment, then the tail of a longer clause
+        near = [c for c in self.clauses if c['end'] >= t0 - 0.2 and c['start'] <= t1 + 0.2]
+        for c in near:
+            ws = [re.sub(r'^[^A-Za-z0-9]+|[^A-Za-z0-9?]+$', '', w) for w in c['text'].split()]
+            ws = [w for w in ws if w]
+            if not ws: continue
+            taken_back = 'a guess the video takes back' if any(a - 0.02 <= c['end'] - 0.02 <= b for a, b in spans) else None
+            q = '?' if c['text'].rstrip('"”’\'').endswith('?') else ''
+            if 1 <= len(ws) <= 3:
+                add(' '.join(w.rstrip('?') for w in ws) + q, 'SPOKEN', 3.0, 'a whole short line of the narration here', taken_back)
+            elif t0 - 0.2 <= c['end'] <= t1 + 0.2:                       # the END of a long clause is said near this moment
+                for n in (3, 2):
+                    for i in range(0, len(ws) - n + 1):
+                        g = [w.rstrip('?') for w in ws[i:i + n]]
+                        if norm(g[0]) in LEAD_BAD or norm(g[-1]) in TAIL_BAD: continue
+                        if not [w for w in g if norm(w) not in SMALL]: continue
+                        if i + n != len(ws): continue          # only the END of a clause: a scrap from its start or middle reads as nonsense
+                        edge = 1.0
+                        add(' '.join(g) + (q if i + n == len(ws) else ''), 'SPOKEN', 0.6 + edge, 'words said here', taken_back)
+        out = sorted(opts.values(), key=lambda o: (not o['gap'], -o['rank']))      # words that open a gap stand above flat ones
+        good = [o for o in out if not o['faults']]
+        return (good + [o for o in out if o['faults']])[:limit]
