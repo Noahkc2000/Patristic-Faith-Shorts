@@ -99,3 +99,13 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | "An Orthodox Christian perspective" (the brief) | for every Christian; Orthodox in substance, never labelled (12-05) | **The theology guard checks the substance; the voice never uses the label** |
 | The moral | one message said plainly (clarity pass) | The message is said **as what HAPPENED or what IS**, in the last line; never "so remember", never "you should" |
 | Pauses | one planned pause before the last line (performance sheet) | **A `pace:` line on every beat, and a `silence:` line where there is one**; a HOLD and a silence before the main reveal, three silences at most |
+
+## Added 2026-12-24 (top-tier upgrade): how a request is taken in, and who looks at a draft
+
+| Topic | Before | Now (this wins) |
+|---|---|---|
+| The owner's notes on a video | read once, worked through from memory; asks were lost or done twice | **Skill owner-brief first**: `python tools/asks.py new <video> --note <file> --final <mp4>` numbers every ask and cuts a strip of frames at each time he names; each ask is closed with a picture as proof; `asks.py check` must PASS; the reply follows `asks.py say` |
+| Who looks at a draft before the owner | the maker, who knows what it is meant to show | **Skill fresh-eyes**: five reviewers who have seen nothing else (`python tools/review_pack.py build / merge / check`, command `/fresh-eyes`); every shared or "must" finding gets a verdict after LOOKING at its picture. Measured on Nicholas: 12 of the 15 faults the owner named were found blind |
+| The final gate | the automatic rows | `qa_all.py --final` adds two rows: **asks** (an open ask fails) and **fresh eyes** (an open finding fails; no review at all warns) |
+| Questions to the owner in the middle of work | allowed | **Decide, do it, report the choice.** Still his alone: deleting for good, spending money, posting, accounts, passwords |
+| The automatic hooks on this PC | assumed to run | **They do not run on Windows** until `docs/proposals/HOOKS_FIX.md` is applied: load skills and run `qa_all.py` by hand |
