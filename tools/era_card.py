@@ -320,24 +320,36 @@ def words_of(text):
     return re.findall(r"[a-z0-9']+", (text or '').lower())
 
 
+def fold_word(w):
+    """crusades -> crusade, monks -> monk: a plural in a title still finds the card. Short words are left alone."""
+    return w[:-1] if len(w) > 4 and w.endswith('s') and not w.endswith('ss') else w
+
+
 def find_by_text(text, cards):
-    """score every card: a keyword that is in the text is strong, a word of the stories or the name is weak"""
-    t = ' ' + ' '.join(words_of(text)) + ' '
+    """score every card: a keyword that is in the text is strong, a word of the stories or the name is weak.
+    When any card is named by a keyword, cards that only share a loose word are left out."""
+    tw = [fold_word(w) for w in words_of(text)]
+    t = ' ' + ' '.join(tw) + ' '
     out = []
     for c in cards:
-        score = 0; why = []
+        score = 0; why = []; strong = False; seen = set()
         for kw in [k.strip().lower() for k in c['head'].get('keywords', '').split(',') if k.strip()]:
-            if ' ' + ' '.join(words_of(kw)) + ' ' in t:
-                score += 3 + len(kw.split()); why.append(kw)
-        pool = set(words_of(c['name'] + ' ' + c['head'].get('stories', '')))
-        for w in set(words_of(text)):
+            fk = ' '.join(fold_word(w) for w in words_of(kw))
+            if fk in seen: continue                      # "monk" and "monks" are one keyword, counted once
+            seen.add(fk)
+            if ' ' + fk + ' ' in t:
+                score += 3 + len(kw.split()); why.append(kw); strong = True
+        pool = set(fold_word(w) for w in words_of(c['name'] + ' ' + c['head'].get('stories', '')))
+        for w in set(tw):
             if len(w) > 4 and w in pool and w not in ' '.join(why): score += 1; why.append(w)
-        if score: out.append((score, c, why))
+        if score: out.append((score, c, why, strong))
     ym = re.search(r'(?<![\d-])(\d{3,4})\s*(bc|b\.c\.|ad|a\.d\.)?', text.lower())
     if ym and not out:
         y = int(ym.group(1)); y = -y if (ym.group(2) or '').startswith('b') else y
         return [(1, c, [f'year {y}']) for c in find_by_year(y, cards)[0]]
-    return sorted(out, key=lambda x: -x[0])
+    if any(x[3] for x in out):
+        out = [x for x in out if x[3]]
+    return sorted([x[:3] for x in out], key=lambda x: -x[0])
 
 
 # ------------------------------------------------------------------------------------------------ links
@@ -348,8 +360,11 @@ def check_links(card):
         url = r['link']
         if not url.startswith('https://'):
             print(f"  DEAD    {r['n']} no https link"); dead += 1; continue
+        # the Art Institute's own pages send a robot round a loop of redirects: ask its record service instead
+        m = re.match(r'https://www\.artic\.edu/artworks/(\d+)', url)
+        ask = f'https://api.artic.edu/api/v1/artworks/{m.group(1)}?fields=id' if m else url
         try:
-            req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (link check)', 'Accept': 'text/html,*/*'})
+            req = urllib.request.Request(ask, headers={'User-Agent': 'Mozilla/5.0 (link check)', 'Accept': 'text/html,*/*'})
             with urllib.request.urlopen(req, timeout=20) as resp:
                 resp.read(2048); ok += 1
         except urllib.error.HTTPError as e:
@@ -398,12 +413,16 @@ def build_index(cards):
             '  (Object.values(ERA_CARDS) as EraCardIndex[])',
             '    .filter((c) => c.from <= year && year <= c.to)',
             '    .sort((a, b) => a.to - a.from - (b.to - b.from));', '',
-            '/** The card a title or a script line belongs to, by its keywords; undefined when none is named. */',
+            "const foldWord = (w: string): string => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);",
+            "const foldText = (s: string): string =>",
+            "  s.toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim().split(' ').map(foldWord).join(' ');", '',
+            '/** The card a title or a script line belongs to, by its keywords; undefined when none is named.',
+            '    Plurals fold (crusades finds crusade), the same way as `python tools/era_card.py find`. */',
             'export const eraCardForText = (text: string): EraCardIndex | undefined => {',
-            "  const t = ` ${text.toLowerCase().replace(/[^a-z0-9']+/g, ' ')} `;",
+            '  const t = ` ${foldText(text)} `;',
             '  let best: EraCardIndex | undefined;', '  let score = 0;',
             '  for (const c of Object.values(ERA_CARDS) as EraCardIndex[]) {',
-            '    let s = 0;', '    for (const k of c.keywords) if (t.includes(` ${k} `)) s += 3 + k.split(\' \').length;',
+            '    let s = 0;', "    for (const k of new Set(c.keywords.map(foldText))) if (t.includes(` ${k} `)) s += 3 + k.split(' ').length;",
             '    if (s > score) {', '      score = s;', '      best = c;', '    }', '  }', '  return best;', '};', '',
             '/** The NEVER DRAW list of a card (run it as a checklist before scene code). */',
             'export const eraCardTraps = (id: EraCardId): string[] => ERA_CARDS[id].traps;', '']
@@ -614,7 +633,7 @@ def main():
                 f"{c['id']:22s} {year_text(c['from'])} to {year_text(c['to'])}   {c['name']}" for c in hit))
             return 0
         res = find_by_text(a.text, cards)
-        if not res: print('NO CARD FOUND for these words. Try: python tools/era_card.py find --year <year>, or: list'); return 1
+        if not res: print('NO CARD FOUND for these words. Try: python tools/era_card.py find --year <year>, or: list. Stories before Abraham (Eden, Noah, Babel) have no card, because no dated object exists: read src/lore/05_old_testament_eras.md section 1'); return 1
         for score, c, why in res[:4]:
             print(f"{c['id']:22s} {year_text(c['from'])} to {year_text(c['to'])}   {c['name']}   (because: {', '.join(why[:5])})")
         return 0

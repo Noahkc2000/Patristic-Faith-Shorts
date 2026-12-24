@@ -107,7 +107,7 @@ def tokens(text):
         if len(w) > 3 and w.endswith('es') and not w.endswith('ses'): w = w[:-1]     # presses -> presse (handled below)
         if len(w) > 3 and w.endswith('s') and not w.endswith('ss'): w = w[:-1]
         if w.endswith('sse'): w = w[:-1]                                              # presse -> press
-        if w and w not in STOP and not w.isdigit():
+        if w and w not in STOP and not any(ch.isdigit() for ch in w):          # "16th" and "1568" are dates, not words
             out.append(w)
     return out
 
@@ -122,6 +122,71 @@ def relevance(queries, hay):
         hit = sum(1 for w in qt if w in h or any(x.startswith(w) or w.startswith(x) for x in h if len(x) > 4 and len(w) > 4))
         best = max(best, hit / len(qt))
     return best
+
+
+class ServiceDown(Exception):
+    """a museum service refused us or was too busy: NOT the same as 'it has no such object'"""
+
+
+def why_down(e):
+    if isinstance(e, urllib.error.HTTPError):
+        return f'HTTP {e.code}' + (': too many requests' if e.code == 429 else ': refused' if e.code == 403 else '')
+    return str(e)[:70] if isinstance(e, ServiceDown) else type(e).__name__
+
+
+def head_noun(query):
+    """the thing's own name is the LAST word in English: 'Roman helmet' -> helmet, 'oil lamp' -> lamp"""
+    t = tokens(query)
+    return t[-1] if t else ''
+
+
+PLACE_STOP = {'christian', 'church', 'east', 'eastern', 'west', 'western', 'north', 'south', 'world', 'empire', 'kingdom',
+              'part', 'about', 'under', 'first', 'land', 'lands', 'countries', 'valley', 'shore', 'city', 'cities',
+              'field', 'fields', 'mission', 'colonies', 'colony', 'through', 'their', 'seen', 'then', 'after', 'before'}
+PLACE_ALIAS = {'greece': ('gree', 'helle', 'attic'), 'britain': ('brit', 'engl', 'scot'), 'england': ('engl', 'brit'),
+               'france': ('fren', 'fran'), 'netherlands': ('dutc', 'nethe', 'flem'), 'germany': ('germ',), 'german': ('germ',),
+               'spain': ('span',), 'italy': ('ital',), 'switzerland': ('swis',), 'scotland': ('scot',), 'ireland': ('iris',),
+               'america': ('amer',), 'russia': ('russ',), 'judea': ('juda', 'jude', 'jewi', 'isra'), 'judah': ('juda', 'jude', 'isra'),
+               'israel': ('isra', 'juda'), 'persia': ('pers', 'achae', 'iran'), 'babylon': ('baby', 'mesop'),
+               'assyria': ('assy', 'mesop'), 'rome': ('roma',), 'canaan': ('cana', 'levan'), 'minor': ('anat',),
+               'mesopotamia': ('mesop', 'baby', 'assy', 'sume'), 'europe': ('euro', 'fren', 'germ', 'ital', 'dutc', 'span')}
+
+
+# Lands far from almost every period this channel draws. A record that NAMES one is kept last and marked, unless the
+# era card's own "where" line names that land (the mission fields of the 1800s and 1900s do). Whole words only:
+# "chin strap", "Tiberius", "kore" and "Incarnation" must not count.
+FAR_LANDS = {'china', 'chinese', 'japan', 'japanese', 'korea', 'korean', 'india', 'indian', 'tibet', 'tibetan', 'nepal',
+             'nepalese', 'thailand', 'thai', 'vietnam', 'vietnamese', 'khmer', 'cambodia', 'cambodian', 'java', 'javanese',
+             'mongolia', 'mongolian', 'peru', 'peruvian', 'mexico', 'mexican', 'maya', 'mayan', 'aztec', 'inca', 'olmec',
+             'moche', 'nasca', 'nazca', 'buddhist', 'buddha', 'hindu', 'jain', 'ming', 'qing', 'zhou', 'meiji'}
+
+
+def place_prefixes(text):
+    """short word starts that say 'this record is from the era's own lands' (Byzantium -> byzan, Egypt -> egyp)"""
+    out = set()
+    for w in tokens(text):
+        out.update(PLACE_ALIAS.get(w, ()))
+        if len(w) < 4 or w in PLACE_STOP or w in ('asia', 'minor', 'citie', 'colonie', 'countrie'): continue
+        out.add(w[:5] if len(w) >= 6 else w[:4])
+    return out
+
+
+def far_lands(text):
+    """the far lands that an era's own lands do NOT name"""
+    own = set(tokens(text))
+    far = {f for f in FAR_LANDS if not any(f[:4] == o[:4] for o in own if len(o) >= 4)}
+    if any(o.startswith('amer') for o in own): far.discard('indian')            # "Plains Indian" is at home in America
+    return far
+
+
+def place_fit(r, place):
+    """place = (near word starts, far whole words) from the era card, or (). '' when nothing can be said."""
+    if not place: return ''
+    near, far = place
+    words = tokens(' '.join(str(r.get(k) or '') for k in ('culture', 'title', 'what')))
+    if any(w.startswith(p) for w in words for p in near): return 'era place'
+    if any(w in far for w in words): return 'OTHER PLACE'
+    return ''
 
 
 def licence_ok(lic_code, lic_short):
@@ -163,21 +228,20 @@ def clean_dims(d):
 def search_met(query, want, y0, y1, log):
     q = urllib.parse.quote(query)
     extra = f'&dateBegin={y0}&dateEnd={y1}' if y0 is not None and y1 is not None else ''
-    ids = []
-    for base in ('https://collectionapi.metmuseum.org/public/collection/v1.1/search',
-                 'https://collectionapi.metmuseum.org/public/collection/v1/search'):
-        try:
-            d = get_json(f'{base}?hasImages=true&q={q}&limit={want * 3}&offset=0{extra}')
-            ids = d.get('objectIDs') or []
-            if ids or 'total' in d: break
-        except Exception as e:
-            log(f'  met search: {type(e).__name__}')
-    recs = []
+    # the old address (.../v1/search) was retired on 2026-10-01 and now answers 410, so only v1.1 is asked.
+    # An error here goes up to run(), which reports "did not answer" (never "0 records").
+    d = get_json('https://collectionapi.metmuseum.org/public/collection/v1.1/search'
+                 f'?hasImages=true&q={q}&limit={want * 3}&offset=0{extra}')
+    ids = d.get('objectIDs') or []
+    recs, refused = [], 0
     for oid in ids[: want * 3]:
         if len(recs) >= want: break
         try:
             o = get_json(f'https://collectionapi.metmuseum.org/public/collection/v1/objects/{int(oid)}')
         except Exception:
+            refused += 1
+            if refused >= 4 and not recs:
+                raise ServiceDown('the search answered but the object records were refused')
             continue
         if not o.get('isPublicDomain') or not o.get('primaryImageSmall'): continue
         dims = {}
@@ -207,11 +271,8 @@ def search_aic(query, want, y0, y1, log):
               'is_public_domain,image_id,artwork_type_title,main_reference_number,classification_title,style_title')
     url = ('https://api.artic.edu/api/v1/artworks/search?q=' + urllib.parse.quote(query) + f'&limit={min(want * 3, 90)}'
            '&fields=' + fields + '&query[term][is_public_domain]=true')
-    try:
-        d = get_json(url)
-    except Exception as e:
-        log(f'  aic search: {type(e).__name__}'); return []
-    iiif = ((d.get('config') or {}).get('iiif_url') or 'https://www.artic.edu/iiif/2').rstrip('/')
+    d = get_json(url)                    # an error goes up to run(), which reports "did not answer" (never "0 records")
+    iiif =((d.get('config') or {}).get('iiif_url') or 'https://www.artic.edu/iiif/2').rstrip('/')
     recs = []
     for o in d.get('data') or []:
         if not o.get('is_public_domain') or not o.get('image_id'): continue
@@ -235,10 +296,7 @@ def search_cma(query, want, y0, y1, log):
            f'&cc0=1&has_image=1&limit={min(want * 3, 90)}')
     if y0 is not None and y1 is not None:
         url += f'&created_after={y0}&created_before={y1}'
-    try:
-        d = get_json(url)
-    except Exception as e:
-        log(f'  cma search: {type(e).__name__}'); return []
+    d = get_json(url)                    # an error goes up to run(), which reports "did not answer" (never "0 records")
     recs = []
     for o in d.get('data') or []:
         if (o.get('share_license_status') or '').upper() != 'CC0': continue
@@ -273,7 +331,7 @@ def search_commons(query, want, y0, y1, log):
         if 'error' in d:
             time.sleep(2.5 * (k + 1)); d = None; continue
         break
-    if not d: return []
+    if not d: raise ServiceDown('too busy, or it limits our requests')
     pages = sorted(((d.get('query') or {}).get('pages') or {}).values(), key=lambda p: p.get('index', 999))
     recs = []
     for p in pages:
@@ -306,10 +364,13 @@ SEARCH = {'met': search_met, 'aic': search_aic, 'cma': search_cma, 'commons': se
 
 
 # ------------------------------------------------------------------------------------------------ choosing
-def choose(recs, queries, y0, y1, n, must=(), loose=False, any_date=False, floor=0.5):
+def choose(recs, queries, y0, y1, n, must=(), loose=False, any_date=False, floor=0.5, place=()):
     """score, filter by words and years, drop doubles, then take turns between the museums.
-    A record must carry MORE than half of the words: "table lamp" is not an "oil lamp"."""
+    A record must carry MORE than half of the words: "table lamp" is not an "oil lamp".
+    It must also carry the thing's own name (the last word of one of the requests): a "Roman coin" is not a "Roman helmet".
+    With an era, records from the era's own lands come first; others fill a quarter at most and are marked."""
     seen, kept, dropped = set(), [], {'words': 0, 'years': 0, 'double': 0}
+    heads = {h for h in (head_noun(q) for q in queries) if h}
     for r in recs:
         key = (r['source'], r['id'])
         if key in seen: dropped['double'] += 1; continue
@@ -318,23 +379,32 @@ def choose(recs, queries, y0, y1, n, must=(), loose=False, any_date=False, floor
         hay_t = set(tokens(r.get('hay', '')))
         if must and not all(any(t in hay_t for t in tokens(m)) for m in must): dropped['words'] += 1; continue
         if not loose and r['score'] <= floor: dropped['words'] += 1; continue
+        if not loose and heads and not (hay_t & heads): dropped['words'] += 1; continue
         fit = None
         if y0 is not None and y1 is not None:
             fit = years_overlap(r.get('y0'), r.get('y1'), y0, y1)
             if fit is False and not any_date: dropped['years'] += 1; continue
         r['date_fit'] = {True: 'in range', False: 'OUT OF RANGE', None: 'date not given'}[fit] if y0 is not None else ''
+        r['place_fit'] = place_fit(r, place)
+        if r['place_fit'] == 'OTHER PLACE' and 'OTHER PLACE' not in (r.get('culture') or ''):
+            r['culture'] = (r.get('culture') or '') + ' (OTHER PLACE?)'
         kept.append(r)
     out = []
-    dated = [r for r in kept if r.get('date_fit') != 'date not given']
-    undated = [r for r in kept if r.get('date_fit') == 'date not given']
+    other = [r for r in kept if r.get('place_fit') == 'OTHER PLACE']
+    home = [r for r in kept if r.get('place_fit') != 'OTHER PLACE']
+    dated = [r for r in home if r.get('date_fit') != 'date not given']
+    undated = [r for r in home if r.get('date_fit') == 'date not given']
     # when years are asked for, records that GIVE a date come first; photos with no date get a quarter of the board at most
     # (a full board of wrong things is worse than a short board of right ones)
     asked = y0 is not None and y1 is not None
     cap = min(len(undated), max(1, n // 4)) if asked else len(undated)
-    for pool, room in ((dated, n - (cap if dated else 0)), (undated, cap if asked else n)):
+    for pool, room in ((dated, n - (cap if dated else 0)), (undated, cap if asked else n),
+                       (other, min(len(other), max(1, n // 4)))):
         took = 0
         for lo, hi in ((0.99, 9), (0.74, 0.99), (-1, 0.74)):       # best matches first; inside a tier the museums take turns
-            by = {s: [r for r in pool if r['source'] == s and lo < r['score'] <= hi] for s in SOURCES}
+            # inside one museum's list, records that name the era's own lands are taken first (the sort keeps the rest in order)
+            by = {s: sorted([r for r in pool if r['source'] == s and lo < r['score'] <= hi],
+                            key=lambda r: r.get('place_fit') != 'era place') for s in SOURCES}
             while len(out) < n and took < room and any(by.values()):
                 for s in SOURCES:
                     if by[s] and len(out) < n and took < room: out.append(by[s].pop(0)); took += 1
@@ -454,6 +524,20 @@ def era_years(era):
         return None
 
 
+def era_place(era):
+    """word starts for the lands of an era card (from its id, its name and its 'where' line), or ()"""
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import era_card
+        c = era_card.find_card(era)
+        if not c: return ()
+        head = c.get('head') or {}
+        text = ' '.join([str(era).replace('_', ' '), str(c.get('name') or ''), str(head.get('where') or '')])
+        return place_prefixes(text), far_lands(text)
+    except Exception:
+        return ()
+
+
 # ------------------------------------------------------------------------------------------------ run
 def run(args):
     say = (lambda *a: None) if args.json else (lambda *a: print(*a))
@@ -466,20 +550,29 @@ def run(args):
         y0, y1 = ys
     sources = [s for s in (args.sources.split(',') if args.sources else SOURCES) if s in SEARCH]
     per = max(6, args.n)
-    recs, answered = [], []
+    recs, answered, down = [], [], {}
     for s in sources:
-        got = []
+        got, err = [], ''
         for q in queries:
             try:
                 got += SEARCH[s](q, per, y0, y1, say)
             except Exception as e:
-                say(f'  {s}: {type(e).__name__}: {str(e)[:80]}')
-        say(f'{SOURCE_NAME[s]:28s} {len(got):3d} open-access records for the words')
+                err = why_down(e)
+        if err and not got:
+            down[s] = err                                  # refused or too busy is NOT "it has no such object"
+            say(f'{SOURCE_NAME[s]:28s} DID NOT ANSWER ({err}). The board will be thinner: run it again later.')
+        else:
+            say(f'{SOURCE_NAME[s]:28s} {len(got):3d} open-access records for the words')
         if got: answered.append(s)
         recs += got
     if not recs:
+        if down:
+            print('NO SERVICE ANSWERED (' + '; '.join(f'{SOURCE_NAME[s]}: {w}' for s, w in down.items()) +
+                  '). Wait some minutes and run it again.'); return 1
         print('NO SERVICE GAVE A RECORD. Check the network, or try other words.'); return 1
-    chosen, dropped = choose(recs, queries, y0, y1, args.n, must=args.must or (), loose=args.loose, any_date=args.any_date)
+    place = era_place(era) if era else ()
+    chosen, dropped = choose(recs, queries, y0, y1, args.n, must=args.must or (), loose=args.loose, any_date=args.any_date,
+                             place=place)
     if not chosen:
         print(f'NOTHING MATCHED ({dropped["words"]} left out for the words, {dropped["years"]} for the years). '
               f'Try --also "other words", --loose, wider years or --any-date.'); return 2
@@ -500,15 +593,22 @@ def run(args):
         print('RECORDS FOUND BUT NO PICTURE COULD BE READ.'); return 1
     title = args.thing + (f'  ({year_text(y0)} to {year_text(y1)})' if y0 is not None else '')
     sizes = write_board(folder, title, queries, y0, y1, era, final, dropped, answered)
+    if down:
+        with open(os.path.join(folder, 'board.md'), 'a', encoding='utf-8', newline='\n') as f:
+            f.write('\n## Services that did not answer this time\n\n' +
+                    ''.join(f'- {SOURCE_NAME[s]}: {w}\n' for s, w in down.items()) +
+                    '\nThe board may be thinner than it should be. Run it again later (not many boards at once).\n')
     sheet = make_sheet(folder, title, final)
     if args.json:
-        print(json.dumps({'folder': folder, 'records': len(final), 'sheet': sheet}))
+        print(json.dumps({'folder': folder, 'records': len(final), 'sheet': sheet, 'did_not_answer': sorted(down)}))
     else:
         print(f'\nBOARD: {len(final)} real objects from {len({r["source"] for r in final})} services -> {folder}')
         for r in final:
             print(f"  {r['n']} [{r['score']:.2f}] {r['title'][:54]:54s} {r['date'][:22]:22s} {SOURCE_NAME[r['source']]}")
         for a, n, lo, mid, hi in sizes:
             print(f'  real {a}: {lo:g} to {hi:g} cm, middle {mid:g} cm ({n} objects)')
+        for s, w in down.items():
+            print(f'  THINNER BOARD: {SOURCE_NAME[s]} did not answer ({w}). Run it again later.')
         print(f'  sheet: {sheet}\n  list:  {os.path.join(folder, "board.md")}')
     return 0
 
@@ -567,6 +667,29 @@ def self_test():
     check('choose: --must refuses a record without the word', [r['id'] for r in choose([dict(r) for r in recs], ['oil lamp'], -50, 150, 12, must=['Herodian'])[0]] == ['5'])
     s = size_summary(out)
     check('sizes: summary needs three objects and gives the middle', s == [('length', 3, 8.5, 9.0, 10.0)])
+    check('words: a date is not a word', tokens('16th-century printing press of 1568') == ['printing', 'press'])
+    helm = [{'source': 'met', 'id': 'h1', 'hay': 'Bronze helmet Roman', 'y0': 1, 'y1': 100, 'dims_cm': {}},
+            {'source': 'met', 'id': 'h2', 'hay': 'Roman coin of Tiberius, bronze', 'y0': 14, 'y1': 37, 'dims_cm': {}},
+            {'source': 'aic', 'id': 'h3', 'hay': 'Portrait bust of a Roman man', 'y0': 50, 'y1': 90, 'dims_cm': {}}]
+    out3, drop3 = choose([dict(r) for r in helm], ['Roman bronze helmet'], -50, 150, 12)
+    check('choose: a Roman coin is not a Roman helmet: the thing\'s own name is needed (planted fault)',
+          [r['id'] for r in out3] == ['h1'] and drop3['words'] == 2)
+    check('choose: --loose keeps them again', len(choose([dict(r) for r in helm], ['Roman bronze helmet'], -50, 150, 12, loose=True)[0]) == 3)
+    byz = 'byzantium Byzantium and the Christian East Constantinople, Asia Minor, Greece, Syria and Egypt'
+    place = (place_prefixes(byz), far_lands(byz))
+    cens = [{'source': 'aic', 'id': 'c1', 'hay': 'Tripod Censer', 'title': 'Tripod Censer', 'culture': 'China · Jin dynasty', 'y0': 1115, 'y1': 1234, 'dims_cm': {}},
+            {'source': 'aic', 'id': 'c2', 'hay': 'Censer bronze', 'title': 'Censer', 'culture': 'Byzantine', 'y0': 500, 'y1': 700, 'dims_cm': {}},
+            {'source': 'aic', 'id': 'c3', 'hay': 'Censer with chin strap chain', 'title': 'Censer with chin strap chain', 'culture': 'Coptic', 'y0': 500, 'y1': 700, 'dims_cm': {}}]
+    out4, _ = choose([dict(r) for r in cens], ['censer'], 500, 1453, 12, place=place)
+    check('era place: the era\'s own lands first, a far land last and marked, a neighbour unmarked (planted fault)',
+          [r['id'] for r in out4] == ['c2', 'c3', 'c1'] and 'OTHER PLACE?' in out4[2]['culture']
+          and 'OTHER PLACE' not in out4[0]['culture'] + out4[1]['culture'])
+    check('era place: a mission-field card keeps its own far lands', 'china' not in far_lands('Britain, America, India and China')
+          and 'japan' in far_lands('Britain, America, India and China'))
+    import urllib.error as ue
+    check('service: refused or too busy is told apart from "no such object"',
+          'refused' in why_down(ue.HTTPError('u', 403, 'x', None, None)) and 'too many' in why_down(ue.HTTPError('u', 429, 'x', None, None))
+          and why_down(ServiceDown('too busy')) == 'too busy')
     with tempfile.TemporaryDirectory() as tmp:
         buf = io.BytesIO(); Image.new('RGBA', (900, 600), (200, 120, 40, 255)).save(buf, 'PNG')
         w, h = save_preview(buf.getvalue(), os.path.join(tmp, 'R01_met_1.jpg'))
