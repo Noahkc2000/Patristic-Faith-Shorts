@@ -35,6 +35,31 @@ export const inTextSafe = (b: Box): {ok: boolean; why?: string} => {
   if (b.x + b.w > right + 1) return {ok: false, why: b.y + b.h > TEXT_SAFE.buttonsFrom ? 'under the buttons (right 15 %)' : 'too close to the right edge'};
   return {ok: true};
 };
+/* PHONE TRUTH (2026-12-24, skill phone-screen). ADDITIONS ONLY: nothing above changes, so finished videos lay out and
+   check as they did. The true cover shapes of the YouTube Shorts player, for NEW layouts and for a kit "phone mode".
+   The numbers are worked out in tools/phone/geometry.py; `npx tsx tools/qa_words.ts` checks that the two agree. */
+/** One frame pixel on the commonest iPhone (6.1 inch: 982 of our 1080 px are on the glass), and a middle viewing distance. */
+export const PHONE_2026 = {mmPerPx: 0.0663, viewCm: 33, tableDate: '2026-12-24'} as const;
+/** Where a WORD may sit on every phone in the table: 90 px from each side (tall phones cut the sides off), at y 260 or
+    lower (the clock strip ends at y 170; the app's icon row ends by y 260: search and menu at the right, a back arrow at
+    the left), left of the button column from y 640 down, above the text block. A caption line is 760 px wide at most
+    (the caption block is centred on x 490). These ARE `build_to` in tools/phone/cover_zones.json (the final table of
+    2026-12-24 09:13 PST); `python tools/phone_view.py --card` prints them. Faces and key props: `clock` is their top line. */
+export const PHONE_SAFE = {left: 90, rightAbove: 990, clock: 170, top: 260, right: 870, buttonsFrom: 640, bottom: 1490, captionWidth: 760} as const;
+export const inPhoneSafe = (b: Box): {ok: boolean; why?: string} => {
+  const S = PHONE_SAFE;
+  if (b.x < 0 || b.y < 0 || b.x + b.w > 1080 || b.y + b.h > 1920) return {ok: false, why: 'cut off by the edge of the frame'};
+  if (b.x < S.left - 1) return {ok: false, why: 'cut off at the left on tall phones (keep 90 px)'};
+  if (b.x + b.w > S.rightAbove + 1) return {ok: false, why: 'cut off at the right on tall phones (keep 90 px)'};
+  if (b.y < S.clock - 1) return {ok: false, why: 'under the clock strip (above y 170)'};
+  if (b.y < S.top - 1) return {ok: false, why: "in the app's top row: search and menu icons at the right, a back arrow at the left (words start at y 260 or lower)"};
+  if (b.y + b.h > S.buttonsFrom + 1 && b.x + b.w > S.right + 1) return {ok: false, why: "under YouTube's button column (right of x 870 from y 640 down)"};
+  if (b.y + b.h > S.bottom + 1) return {ok: false, why: 'under the channel name and title (below y 1490)'};
+  return {ok: true};
+};
+/** Capital heights to BUILD to, for an eye 30 to 36 cm from the phone. That distance is ASSUMED (measured for reading on
+    phones, not for Shorts: skill phone-screen, EYE.md), so these are as sure as it is. Only label and note differ from MIN_CAP. */
+export const MIN_CAP_PHONE: Record<TextRole, number> = {...MIN_CAP, label: 32, note: 26};
 export const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 
 /* ------------------------------------------------------------------ 3. how long words need ------------------------------------------------------------------ */

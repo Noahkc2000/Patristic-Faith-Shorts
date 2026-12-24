@@ -6,7 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import {buildChunks} from '../src/components/Captions';
 import {Timeline, Word} from '../src/lib/timing';
-import {CAP_RATIO, LIVE_MAX, MIN_CAP, PHONE, TEXT_SAFE, VERSE, autoKeep, capOf, capOnPhone, fontFor, inTextSafe, itemStrength, liveItems, readTime, splitNames, verseExcerpt, verseLighting, verseSize, wordTimes} from '../src/engine/words/WordsStd';
+import {CAP_RATIO, LIVE_MAX, MIN_CAP, MIN_CAP_PHONE, PHONE, PHONE_2026, PHONE_SAFE, TEXT_SAFE, inPhoneSafe, VERSE, autoKeep, capOf, capOnPhone, fontFor, inTextSafe, itemStrength, liveItems, readTime, splitNames, verseExcerpt, verseLighting, verseSize, wordTimes} from '../src/engine/words/WordsStd';
 
 const say = process.argv.includes('--say');
 let pass = 0, fail = 0; const fails: string[] = [], warns: string[] = [];
@@ -107,6 +107,23 @@ ok(readTime('one two three four five six seven eight', 'verse') >= 2.4, 'a verse
   ok(wordTimes(tl, 'first', 9).length === 0, 'a time that does not exist gives nothing, not a wrong one'); }
 
 /* 8. the checker (python) holds the same numbers */
+// PHONE TRUTH additions (2026-12-24): the new numbers ARE the build-to numbers of tools/phone/cover_zones.json, and the old ones did not move
+{ const Z = JSON.parse(fs.readFileSync('tools/phone/cover_zones.json', 'utf8')) as {build_to: Record<string, number>; table_final: string};
+  const B = Z.build_to;
+  ok(PHONE_SAFE.left === B.left && PHONE_SAFE.rightAbove === B.right, `phone safe: the sides are the table's (${B.left} / ${B.right}; the table of ${Z.table_final})`);
+  ok(PHONE_SAFE.clock === B.top && PHONE_SAFE.top === B.top_row, `phone safe: the clock strip and the app's top row are the table's (${B.top} / ${B.top_row})`);
+  ok(PHONE_SAFE.right === B.rail_x && PHONE_SAFE.buttonsFrom === B.rail_y, `phone safe: the button column is the table's (x ${B.rail_x} from y ${B.rail_y})`);
+  ok(PHONE_SAFE.bottom === B.bottom, `phone safe: the text block is the table's (${B.bottom})`);
+  ok(PHONE_SAFE.captionWidth === B.cap_w, `phone safe: the widest caption line is the table's (${B.cap_w})`);
+  ok(inPhoneSafe({x: 110, y: 1190, w: 760, h: 96}).ok, 'phone safe: the caption band, 760 px wide and centred on x 490, is clear');
+  ok(inPhoneSafe({x: 100, y: 262, w: 880, h: 90}).ok, 'phone safe: an opening question that starts at y 262 and runs the full width is clear');
+  ok(!inPhoneSafe({x: 44, y: 900, w: 300, h: 60}).ok && inTextSafe({x: 44, y: 900, w: 300, h: 60}).ok, 'phone safe: a word 44 px from the left edge is cut off on tall phones (the old box passes it)');
+  ok(!inPhoneSafe({x: 700, y: 180, w: 250, h: 60}).ok && inTextSafe({x: 700, y: 180, w: 250, h: 60}).ok, 'phone safe: a label in the top right corner is under the icons (the old box passes it)');
+  ok(!inPhoneSafe({x: 100, y: 180, w: 250, h: 60}).ok && inTextSafe({x: 100, y: 180, w: 250, h: 60}).ok, 'phone safe: a label in the top LEFT corner is where the back arrow sits (the old box passes it)');
+  ok(!inPhoneSafe({x: 560, y: 700, w: 340, h: 80}).ok && inTextSafe({x: 560, y: 700, w: 340, h: 80}).ok, 'phone safe: a word that ends at x 900 at y 700 to 780 is inside the button column of the worst case (the old box passes it)');
+  ok(!inPhoneSafe({x: 300, y: 1440, w: 300, h: 56}).ok && inTextSafe({x: 300, y: 1440, w: 300, h: 56}).ok, 'phone safe: a word that ends at y 1496 is in the text block (the old box passes it by 2 px)');
+  ok(MIN_CAP_PHONE.label === 32 && MIN_CAP_PHONE.note === 26 && (Object.keys(MIN_CAP) as (keyof typeof MIN_CAP)[]).every((r) => MIN_CAP_PHONE[r] >= MIN_CAP[r]), 'phone sizes: label 32, note 26, nothing smaller than the standard');
+  ok(Math.abs(PHONE_2026.mmPerPx * 982 - 65.1) < 0.2, 'a 6.1 inch iPhone shows 982 of our 1080 px on 65 mm of glass'); }
 { const py = fs.readFileSync('tools/qa_text_size.py', 'utf8'), m = /MIN_CAP = \{([^}]+)\}/.exec(py);
   const got: Record<string, number> = {}; (m?.[1] ?? '').split(',').forEach((kv) => { const [k, v] = kv.split(':'); got[k.replace(/['\s]/g, '')] = Number(v); });
   for (const role of Object.keys(MIN_CAP) as (keyof typeof MIN_CAP)[]) ok(got[role] === MIN_CAP[role], `the checker's smallest ${role} size matches the standard (${got[role]} / ${MIN_CAP[role]})`); }

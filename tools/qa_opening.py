@@ -120,7 +120,25 @@ def alike(a, b):
     return 0.0 if a is None or b is None else float(np.minimum(a, b).sum())
 
 
-ZONES = [(0, 0, 1080, 154, 'the top 8 %'), (0, 1498, 1080, 1920, 'the bottom 22 %'), (918, 960, 1080, 1498, "YouTube's buttons on the right")]
+OLD_ZONES = [(0, 0, 1080, 154, 'the top 8 %'), (0, 1498, 1080, 1920, 'the bottom 22 %'), (918, 960, 1080, 1498, "YouTube's buttons on the right")]
+
+
+def phone_zones():
+    """The true cover shapes of the Shorts player on iPhones (skill phone-screen, 2026-12-24): the six boxes of
+    tools/phone/cover_zones.json, which `python tools/phone_view.py --zones` writes from the phone table. They add the
+    side cuts of tall phones and the search and menu icons, and the button column is wider (from x 894; it starts at y 985).
+    The old three boxes are used when that file is missing or cannot be read."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'phone', 'cover_zones.json'), encoding='utf-8') as f:
+            Z = json.load(f)
+        W, H = Z.get('frame', [1080, 1920])
+        out = [(round(q['x0'] * W), round(q['y0'] * H), round(q['x1'] * W), round(q['y1'] * H), ('the part ' if q['name'][:3] == 'cut' else 'the ') + q['name']) for q in Z['zones']]
+        return out if len(out) >= 4 else OLD_ZONES
+    except Exception:
+        return OLD_ZONES
+
+
+ZONES = phone_zones()
 
 
 def measure(frames, v):

@@ -4,14 +4,19 @@
 # Usage: bash tools/master_polish.sh render.mp4 final.mp4 [name-for-qa]
 set -e
 IN="$1"; OUT="$2"; NAME="${3:-polish}"
+PY=$(command -v python || command -v python3)   # on the owner's PC python3 is the Store stub; in the cloud only python3 exists
+# PHONE (2026-12-24, skill phone-screen, references/PIPELINE.md): Remotion's frames are full-range JPEG colour (yuvj420p,
+# matrix bt470bg, no transfer, no primaries), so YouTube had to guess. This chain converts to what its upload page asks
+# for (BT.709, TV range, yuv420p) and writes the labels; each colour channel moves 0.6 of 255 at most.
+VF709="scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int+full_chroma_inp,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv"
 PRE="acompressor=threshold=-20dB:ratio=2:attack=10:release=150:makeup=1.2"
 M=$(ffmpeg -hide_banner -i "$IN" -af "$PRE,loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json" -f null - 2>&1 | sed -n '/^{/,/^}/p')
-gv() { echo "$M" | python3 -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
+gv() { echo "$M" | "$PY" -c "import json,sys; print(json.load(sys.stdin)['$1'])"; }
 ffmpeg -loglevel error -y -i "$IN" -map 0:v -map 0:a \
   -af "$PRE,loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(gv input_i):measured_TP=$(gv input_tp):measured_LRA=$(gv input_lra):measured_thresh=$(gv input_thresh):offset=$(gv target_offset):linear=true,aresample=48000" \
-  -c:v libx264 -crf 18 -preset medium -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart "$OUT"
+  -vf "$VF709" -c:v libx264 -crf 18 -preset medium -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv -c:a aac -b:a 192k -movflags +faststart "$OUT"
 # QA (this pipeline has no separate stems, so qa_audio.py's stem checks don't apply): loudness, true peak, digital silence
-python3 - "$OUT" <<'PY'
+"$PY" - "$OUT" <<'PY'
 import json, re, subprocess, sys
 f = sys.argv[1]
 r = subprocess.run(['ffmpeg', '-hide_banner', '-i', f, '-af', 'loudnorm=I=-14:TP=-1:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr

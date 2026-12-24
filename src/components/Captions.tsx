@@ -21,6 +21,10 @@ export type CaptionOptions = {
   /** opt-in (2026-12-21): picture cuts (seconds) at which a caption whose words are already SAID clears, so the last words about
    *  one place never hang over the next place */
   clearAt?: number[];
+  /** opt-in (phone truth, 2026-12-24): the widest a caption line may be, in px (default 860 = the block less 20). The block is
+   *  centred on x 490, so 760 ends every line at x 870, clear of YouTube's button column on every phone. Pair it with
+   *  maxChars 9 or the longest lines shrink under 60 px capitals. Default unchanged: finished videos render as they did. */
+  fitWidth?: number;
 };
 
 const ABBR = /^(st|sts|mt|dr)\.$/i;
@@ -198,7 +202,7 @@ export const Captions: React.FC<{tl: Timeline; options: CaptionOptions; top?: nu
 
   // auto-fit: shrink the font if the caption would be wider than the safe area (so letters are never cut off)
   const want = chunk.emphasis ? Math.round(baseSize * 1.2) : baseSize;
-  const avail = 1080 - 50 - 150 - 20;
+  const avail = options.fitWidth ?? 1080 - 50 - 150 - 20;
   const width = (ws: typeof chunk.words, sz: number) => ws.reduce((n, w) => n + clean(w.word).length, 0) * sz * 0.8 + (ws.length - 1) * 22 + sz * 0.35;
   // long names go on two lines instead of shrinking too far
   let lines = [chunk.words];

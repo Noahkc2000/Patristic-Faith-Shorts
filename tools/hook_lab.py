@@ -93,6 +93,22 @@ def saliency(gray):
     s = cv2.GaussianBlur(s.astype(np.float32), (0, 0), 2.5); s -= s.min()
     return s / (s.sum() + 1e-9)
 
+def ui_boxes():
+    """Where YouTube's own things lie over the picture, as fractions [x0, y0, x1, y1]. The true shapes on iPhones (skill
+    phone-screen, 2026-12-24) from tools/phone/cover_zones.json; the old three boxes when that file is missing."""
+    old = [[0, 0.78, 1, 1], [0.85, 0.5, 1, 0.78], [0, 0, 1, 0.08]]
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'phone', 'cover_zones.json'), encoding='utf-8') as f:
+            Z = json.load(f)['zones']
+        out = [[q['x0'], q['y0'], q['x1'], q['y1']] for q in Z]
+        return out if len(out) >= 4 else old
+    except Exception:
+        return old
+
+
+UI_BOXES = ui_boxes()
+
+
 def picture(frame, subject_box=None, headline_box=None):
     import cv2, numpy as np
     h, w = frame.shape[:2]; gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
@@ -100,7 +116,7 @@ def picture(frame, subject_box=None, headline_box=None):
     S = saliency(gray); sh, sw = S.shape
     box = subject_box or [0.15, 0.20, 0.85, 0.58]             # default: the action zone of the frame
     def mass(b): return float(S[int(b[1] * sh):max(int(b[1] * sh) + 1, int(b[3] * sh)), int(b[0] * sw):max(int(b[0] * sw) + 1, int(b[2] * sw))].sum())
-    on_subject = mass(box); ui = mass([0, 0.78, 1, 1]) + mass([0.85, 0.5, 1, 0.78]) + mass([0, 0, 1, 0.08])
+    on_subject = mass(box); ui = sum(mass(b) for b in UI_BOXES)
     ys, xs = np.mgrid[0:sh, 0:sw]; cx = float((S * xs).sum() / sw); cy = float((S * ys).sum() / sh)
     flat = np.sort(S.ravel())[::-1]; half = int(np.searchsorted(np.cumsum(flat), 0.5)) + 1; spread = half / flat.size     # share of the frame that holds half the pull
     area = max(1e-6, (box[2] - box[0]) * (box[3] - box[1]))
