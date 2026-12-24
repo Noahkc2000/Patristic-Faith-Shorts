@@ -16,7 +16,7 @@ Final version, 2026-12-24. It replaces version 1 (commit `cededa7`). Research: `
 6. **One of our checks never ran.** It printed "skip" and was shown as a pass on every draft. It runs now.
 7. **Your files carry the wrong colour labels**, so YouTube has to guess. `python tools/phone_view.py <final.mp4> --upload`
    writes a copy with the right ones and no visible change. Upload that copy.
-8. **Your captions stand out about 17 to 1 from the real picture behind them** (the standard asks 4.5 to 1). The weakest
+8. **Your captions stand out 13 to 17 to 1 from the real picture behind them** (the standard asks 4.5 to 1). The weakest
    words we draw are the thin red reference line on the verse card.
 9. **Film grain does not reach the phone.** After a stream like YouTube's the picture is the same with it and without
    it. It only doubles your file. I recommend leaving it out of new videos.
