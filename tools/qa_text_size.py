@@ -16,9 +16,22 @@ and its cap height, and every rig reports where its head is. Checks:
   TIME     a text is on screen long enough to be read once (0.4 s + 0.2 s a word)                            WARN
   QUIET    a reference or note is the only thing allowed under 30 px; everything else must not hide there    (in SIZE)
 
-Exit code 1 on a FAIL. Numbers and their basis: src/engine/words/WordsStd.ts."""
+  PHONE    (2026-12-24, phone truth) the same text against the TRUE cover shapes of the Shorts player on an iPhone
+           (tools/phone/geometry.py): the two top right icons, the real button column, the side strips that tall phones
+           cut off. A text that the old SAFE zones pass and the true shapes cover is a WARN row, and becomes a failed
+           row with PHONE_STRICT=1 (to be switched on when the words standard takes the new numbers).              WARN
+           Sizes are also given in millimetres on a 6.1 inch iPhone and on an iPhone SE, and a text that passes the
+           kit's floor but is under the reading floor at 36 cm, or on an SE, is named once per kind of text.        WARN
+
+Exit code 1 on a FAIL. Numbers and their basis: src/engine/words/WordsStd.ts; the phone numbers: .claude/skills/phone-screen/."""
 import json, os, shutil, subprocess, sys, tempfile
 from collections import defaultdict
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+try:
+    from phone import geometry as PG, checks as PC, ocr as POCR      # needs numpy and opencv; the kit's own checks below do not
+except Exception:
+    PG = PC = POCR = None
+PHONE_STRICT = os.environ.get('PHONE_STRICT') == '1'
 
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
@@ -67,7 +80,7 @@ def run_probe(path, say):
             box = [v * k for v in it['box']]; cap = it['cap'] * k; role = it['role']; g = it.get('g') or (role + ':' + it['text'])
             life[(role, g, it['text'])].append((int(f), box, cap, it.get('live', 1)))
             if role not in ('caption', 'note') and it.get('live', 1) and it.get('op', 1) > 0.3: busy[int(f)].add(g)
-    fails, warns, n_items = [], [], 0
+    fails, warns, n_items = [], [], 0; soft = defaultdict(list)
     def t_of(f): return f'{int(f) / fps:.2f} s'
     # A GROUP whose text changes in place (a counter that rolls x1 ... x6, a 1-2-3 count: several texts that share one `g`) is
     # ONE thing to read: the eye follows the count, it does not read each number afresh. Its time on screen is the whole
@@ -86,8 +99,18 @@ def run_probe(path, say):
         for f, box, _, _ in rest:
             why = safe(tight(box) if role != 'caption' else box)
             if why: bad[why] += 1
+        old_bad = False
         for why, n in bad.items():
-            if n * step >= 0.1 or n == len(rest): fails.append(f'SAFE  {name}: {why} ({n} of {len(rest)} frames looked at)')
+            if n * step >= 0.1 or n == len(rest): fails.append(f'SAFE  {name}: {why} ({n} of {len(rest)} frames looked at)'); old_bad = True
+        if PC and not old_bad and role not in ('ref', 'note'):   # the true phone shapes: only what the old zones let through (the kit reports the box of the whole LINE for a reference or a note, so those two are judged on the picture by tools/qa_phone.py)
+            deep, dmax = defaultdict(int), {}
+            for f, box, _, _ in rest:
+                for nm, d, _sh in PC.zone_hits(tight(box) if role != 'caption' else box, 'iphones'):
+                    if d >= PC.lose_px(cap): deep[nm] += 1; dmax[nm] = max(dmax.get(nm, 0), d)
+            for nm, n in deep.items():
+                if n * step >= 0.3 or n == len(rest):
+                    (fails if PHONE_STRICT else warns).append(f'PHONE {name}: {"cut off by " if "edge of the screen" in nm else "under "}{nm} on an iPhone for {n * step:.1f} s ({dmax[nm]:.0f} px inside); the old zones do not cover this (python tools/phone_view.py --diagram)')
+        if PC and MIN_CAP.get(role, 30) - 0.5 <= cap < PC.cap_floor(role)[1] - 0.5: soft[role].append((cap, text, seen[0][0]))
         onface = 0
         for f, box, _, _ in seen:
             tb = tight(box); ta = max(1, tb[2] * tb[3])
@@ -112,35 +135,27 @@ def run_probe(path, say):
             if run * step >= 0.3 and worst: fails.append(f'TWO   {worst[1]} fresh things to read at {t_of(worst[0])} for {run * step:.1f} s: {", ".join(x.split(":", 1)[-1][:22] for x in worst[2])}')
             run, worst = 0, None
     if run * step >= 0.3 and worst: fails.append(f'TWO   {worst[1]} fresh things to read at {t_of(worst[0])} for {run * step:.1f} s: {", ".join(x.split(":", 1)[-1][:22] for x in worst[2])}')
+    for role, lst in soft.items():
+        cap, text, f0 = min(lst); lo, ok, am = PC.cap_floor(role)
+        warns.append(f'PHONE {len(lst)} {role} text(s) pass the kit floor ({MIN_CAP.get(role, 30)} px) but are under {ok:.0f} px, where a {role} reaches {am:.0f} minutes of arc at 36 cm on a 6.1 inch iPhone and at 30 cm on an iPhone SE (smallest: "{text[:30]}" at {t_of(f0)}, {cap:.0f} px)')
     if say:
         for (role, g, text), seen in sorted(life.items(), key=lambda kv: kv[1][0][0]):
-            caps = sorted(x[2] for x in seen); cap = caps[len(caps) // 2]; mm = cap * 65 / 1080
-            print(f'  {role:8s} cap {cap:5.0f} px = {mm:4.1f} mm on a phone   {t_of(seen[0][0])}-{t_of(seen[-1][0])}   {text}')
+            caps = sorted(x[2] for x in seen); cap = caps[len(caps) // 2]
+            mm = f'{cap * PG.mm_per_px("di61"):4.1f} mm on a 6.1 inch iPhone ({PG.arcmin(cap, "di61", 30):.0f} arcmin at 30 cm), {cap * PG.mm_per_px("se"):4.1f} mm on an SE' if PG else f'{cap * 65 / 1080:4.1f} mm on a phone'
+            print(f'  {role:8s} cap {cap:5.0f} px = {mm}   {t_of(seen[0][0])}-{t_of(seen[-1][0])}   {text}')
     for x in fails: print('FAIL  ' + x)
     for x in warns: print('WARN  ' + x)
     print(f'TEXT SIZE: {"FAIL" if fails else "PASS"}  {n_items} texts in {len(texts)} frames, {len(fails)} fail, {len(warns)} warn')
     return 1 if fails else 0
 
 def run_ocr(video):
-    if not shutil.which('tesseract'):
-        print('SKIP  text check on a video file needs the tesseract program; probe the composition instead for the exact check')
+    """No probe file: read the words off the picture (places are true, sizes are estimates). Warnings only."""
+    if not (PC and POCR.engine_name()):
+        print('WARN  NOT RUN  text check on a video file: no reader is installed (python -m pip install rapidocr-onnxruntime). Probe the composition instead for the exact check')
         return 0
-    tmp = tempfile.mkdtemp(prefix='txtsize_')
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', video, '-vf', 'fps=2,scale=1080:-2', f'{tmp}/f%05d.png'], check=True)
-    fails, n = [], 0
-    for i, fn in enumerate(sorted(os.listdir(tmp))):
-        r = subprocess.run(['tesseract', f'{tmp}/{fn}', 'stdout', '--psm', '11', 'tsv'], capture_output=True, text=True)
-        for line in r.stdout.splitlines()[1:]:
-            c = line.split('\t')
-            if len(c) < 12 or not c[11].strip() or float(c[10]) < 70 or len(c[11].strip()) < 3: continue
-            x, y, w, h = map(float, c[6:10]); n += 1; word = c[11].strip()
-            cap = h if word.isupper() else h * 0.75
-            if cap < 22: fails.append(f'SIZE  "{word}" at {i / 2:.1f} s: about {cap:.0f} px tall')
-            why = safe((x, y, w, h))
-            if why and not (0.62 * H <= y <= 0.74 * H): fails.append(f'SAFE  "{word}" at {i / 2:.1f} s: {why}')
-    shutil.rmtree(tmp, ignore_errors=True)
-    for x in sorted(set(fails))[:40]: print('WARN  ' + x)
-    print(f'TEXT SIZE (OCR, approximate): {n} words read, {len(set(fails))} to look at. For the exact check probe the composition.')
+    soften = lambda line: print(('WARN  ' + line[6:]) if line.startswith('FAIL  ') else line, flush=True)
+    rep = PC.ui_zone_scan(video, say=soften); rep.say = soften; PC.size_eval(rep.apps, rep)
+    print(f'TEXT SIZE (read off the picture, approximate): {len(rep.apps)} lines of words, {len(rep.fails) + len(rep.warns)} to look at. For the exact check probe the composition.')
     return 0
 
 if __name__ == '__main__':

@@ -7,6 +7,15 @@ import numpy as np
 FFMPEG = shutil.which('ffmpeg') or 'ffmpeg'
 FFPROBE = shutil.which('ffprobe') or 'ffprobe'
 
+# swscale's fast paths are off by 2 to 4 levels of 255 (white comes back 253, 255, 253): always ask for the exact ones
+ACC = 'accurate_rnd+full_chroma_int+full_chroma_inp'
+SWS = ['-sws_flags', 'bicubic+' + ACC]
+# THE VERIFIED CHAIN to a correct BT.709, limited-range, fully labelled picture from any input (tested on 18 flat colour
+# patches made like our finals: worst error 2 of 255). NOTE: on ffmpeg 9.1 the plain output options -color_primaries and
+# -color_trc are NOT written when a filter chain runs (they came out "unknown"); setparams and -x264-params are.
+TO_709 = f'scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+{ACC},format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv'
+X264_709 = ['-x264-params', 'colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv']
+
 def run(cmd, **kw):
     return subprocess.run(cmd, capture_output=True, **kw)
 
@@ -33,18 +42,23 @@ def grab(path, t=0.0, size=None):
         return np.asarray(im)
     p = probe(path); w, h = size or (p['w'], p['h'])
     vf = ['-vf', f'scale={w}:{h}:flags=bicubic'] if size else []
-    r = run([FFMPEG, '-v', 'error', '-ss', f'{max(0.0, t):.4f}', '-i', path, '-frames:v', '1'] + vf + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+    r = run([FFMPEG, '-v', 'error'] + SWS + ['-ss', f'{max(0.0, t):.4f}', '-i', path, '-frames:v', '1'] + vf + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     if len(r.stdout) < w * h * 3:
         # past the end: take the last frame
-        r = run([FFMPEG, '-v', 'error', '-sseof', '-0.2', '-i', path, '-frames:v', '1'] + vf + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
+        r = run([FFMPEG, '-v', 'error'] + SWS + ['-sseof', '-0.2', '-i', path, '-frames:v', '1'] + vf + ['-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'])
     if len(r.stdout) < w * h * 3: raise RuntimeError(f'could not read a frame at {t:.2f} s from {path}: {r.stderr.decode(errors="ignore")[-300:]}')
     return np.frombuffer(r.stdout[:w * h * 3], np.uint8).reshape(h, w, 3)
 
 def stream(path, fps=1.0, size=None, ss=None, dur=None):
-    """Frames at a steady rate as (time, RGB picture), read through one ffmpeg process."""
+    """Frames at a steady rate as (time, RGB picture), read through one ffmpeg process. Each frame is the one ON SHOW at
+    its time: the latest frame at or before it. (ffmpeg's fps filter alone hands back the LAST frame of each slot, which
+    is up to half a slot later than the time it is labelled with: 0.22 s late at two a second, 0.47 s at one a second.
+    Measured 2026-12-24; it put crops and contrast readings on the wrong frame.) The 4 ms shift keeps a frame whose
+    time stamp is a millisecond late (WebM) in its own slot."""
     p = probe(path); w, h = size or (p['w'], p['h'])
-    vf = f'fps={fps}' + (f',scale={w}:{h}:flags=bicubic' if size else '')
-    cmd = [FFMPEG, '-v', 'error'] + (['-ss', f'{ss:.4f}'] if ss else []) + ['-i', path] + (['-t', f'{dur:.4f}'] if dur else []) + ['-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
+    sub = bool(p.get('fps')) and fps < p['fps'] * 0.75
+    vf = (f'setpts=PTS-STARTPTS-0.004/TB,fps={fps}:round=up' if sub else f'fps={fps}') + (f',scale={w}:{h}:flags=bicubic' if size else '')
+    cmd = [FFMPEG, '-v', 'error'] + SWS + (['-ss', f'{ss:.4f}'] if ss else []) + ['-i', path] + (['-t', f'{dur:.4f}'] if dur else []) + ['-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, bufsize=w * h * 3)
     n, i = w * h * 3, 0
     try:

@@ -61,9 +61,12 @@ UI = dict(
     meta_typ=120,        # channel row + a one-line title + the sound / related row
     meta_long=142,       # the same with a two-line title
     meta_worst=178,      # the same plus one more row: a search chip, a product, "Includes paid promotion", an AI label
-    top_row=48,          # the search and menu icons live in a row this tall, right under the status bar
-    top_icons_w=95,      # ... and take this much of the right end of that row
-    back_w=48,           # a back arrow at the left end of that row (only when the Short was opened from a page)
+    top_row=48,          # the search and menu icons live in a row this tall, right under the status bar (the dark gradient behind them follows it)
+    top_icons_w=85,      # from the right edge of the screen to the LEFT end of the search glyph
+    top_icons_r=13,      # ... and to the RIGHT end of the three-dot glyph
+    top_icon_cy=22,      # the middle of both glyphs, below the status strip
+    top_icon=24,         # the size of one glyph (the row around it is empty and only takes touches)
+    back_w=36,           # the right end of the back arrow's glyph (only when the Short was opened from a page)
     scrim_bottom=1.5,    # the dark gradient behind the text reaches about 1.5 x the text block
     scrim_top=1.3,
 )
@@ -80,8 +83,8 @@ def placement(dev, fit='fill'):
     """How the 1080 x 1920 picture is laid on the screen. Returns a dict in POINTS:
     s = points per frame pixel, (x0, y0) = where frame pixel (0, 0) lands, area = the box the player fills."""
     d = DEVICES[dev]; cal = load_calibration().get(dev, {})
-    W, H = d['pt']; area_h = H - UI['tab'] - d['home']
-    if cal.get('fit'): fit = cal['fit']
+    W, H = d['pt']; area_h = cal.get('area_h', H - UI['tab'] - d['home'])
+    if cal.get('fit') in ('fill', 'fit'): fit = cal['fit']
     if cal.get('s'):   # measured
         return dict(s=cal['s'], x0=cal['x0'], y0=cal['y0'], area=(0, 0, W, area_h), fit='measured')
     s_w, s_h = W / FRAME_W, area_h / FRAME_H
@@ -122,8 +125,9 @@ def covers(dev=DEFAULT_DEVICE, ui='typical', fit='fill'):
     add('crop bottom', 'crop', F(-1e4, area_h, 1e4, 1e4), 'below the player area (a 16:9 phone fills the width)')
     # (b) the top strip: clock, Dynamic Island or notch, battery; then the app's own icons
     add('status bar', 'solid', F(0, 0, W, d['top']), 'clock, notch or Dynamic Island, battery')
-    add('search and menu', 'solid', F(W - U['top_icons_w'], d['top'], W, d['top'] + U['top_row']), 'search icon and the three-dot menu')
-    if ui == 'worst': add('back arrow', 'solid', F(0, d['top'], U['back_w'], d['top'] + U['top_row']), 'back arrow when opened from a page')
+    iy0, iy1 = d['top'] + U['top_icon_cy'] - U['top_icon'] / 2, d['top'] + U['top_icon_cy'] + U['top_icon'] / 2
+    add('search and menu', 'solid', F(W - U['top_icons_w'], iy0, W - U['top_icons_r'], iy1), 'the search glyph and the three-dot glyph themselves')
+    if ui == 'worst': add('back arrow', 'solid', F(U['back_w'] - U['top_icon'], iy0, U['back_w'], iy1), 'back arrow when opened from a page')
     # (c) the button column
     rail_top = U['rail_worst'] if ui == 'worst' else U['rail_typ']
     add('buttons', 'solid', F(W - U['rail_w'], area_h - rail_top, W, area_h - U['rail_gap'] + 4), 'heart, comments, share, remix, sound')
@@ -149,40 +153,44 @@ def union(devs=None, ui='typical', fit='fill'):
 
 # ---------------------------------------------------------------- 5. the zones we build to ----------------------------------------------------------------
 def zones():
-    """THE NUMBERS TO BUILD TO, worked out from the table (never typed by hand):
-      modern = every 19.5:9 iPhone, normal title         -> what most viewers see
-      worst  = every phone in the table, the busiest UI  -> what nobody may lose a WORD to
-    Each gives: side (px lost at each edge), top (status strip), corner (top-right icons box), rail_x / rail_y, meta_y."""
+    """THE NUMBERS TO BUILD TO, worked out from the table (never typed by hand). Three levels:
+      modern  = every 19.5:9 iPhone since 2020, a normal one-line title   -> what most viewers see (drawn red)
+      iphones = EVERY iPhone class incl. the 16:9 SE and the mini, a one-line title -> a word here is LOST for some
+                iPhone viewers: the FAIL level of the checks
+      worst   = every phone in the table incl. the tall Android, the busiest UI (two-line title + a label row, one more
+                button, the back arrow) -> the WARN level
+    Each gives: side (px lost at each edge), top (status strip), corner (the top right icons), rail_x / rail_y, meta_y."""
     def pack(devs, ui):
         u = {c['name']: c['rect'] for c in union(devs, ui)}
         g = lambda n, i, default: u[n][i] if n in u else default
         return dict(side=max(g('crop left', 2, 0), FRAME_W - g('crop right', 0, FRAME_W)),
                     crop_top=g('crop top', 3, 0), crop_bottom=g('crop bottom', 1, FRAME_H),
                     top=g('status bar', 3, 0), corner_x=g('search and menu', 0, FRAME_W), corner_y=g('search and menu', 3, 0),
+                    back_x=g('back arrow', 2, 0),
                     rail_x=g('buttons', 0, FRAME_W), rail_y=g('buttons', 1, FRAME_H), meta_y=g('channel and title', 1, FRAME_H),
                     meta_x=g('channel and title', 2, FRAME_W))
-    return dict(modern=pack(MODERN, 'typical'), long=pack(MODERN, 'long'), worst=pack(list(DEVICES), 'worst'))
+    return dict(modern=pack(MODERN, 'typical'), long=pack(MODERN, 'long'), iphones=pack(IPHONES, 'typical'), worst=pack(list(DEVICES), 'worst'))
 
 # Google's own template for vertical ADS (in-stream, in-feed and Shorts placements): the safe box. Read from its PNG, 2026-12-24.
 AD_SAFE = (48, 288, 888, 1248)
 # What the project used until now (CLAUDE.md, viral-polish, WordsStd.ts): top 8 %, bottom 22 %, right 15 % below 45 % of the height.
 OLD_RULE = dict(top=0.08 * FRAME_H, bottom=0.78 * FRAME_H, right=0.85 * FRAME_W, right_from=0.45 * FRAME_H, side=44)
 
-def keepout(level='worst'):
-    """The rectangles a WORD or a FACE must stay out of, in frame pixels, for the level ('modern' | 'long' | 'worst').
+SIDE_AIR, AIR = 20, 12     # craft margins: a word needs a little air from the glass edge and from a button
+def keepout(level='iphones'):
+    """The rectangles a WORD or a FACE must stay out of, in frame pixels, for a level ('modern' | 'iphones' | 'worst').
     A margin is added to the bare cover so nothing touches a button: 20 px at the sides, 12 px elsewhere."""
-    z = zones()[level]; m = 12
-    r = [('edge of the screen (left)', (0, 0, z['side'] + 20, FRAME_H)),
-         ('edge of the screen (right)', (FRAME_W - z['side'] - 20, 0, FRAME_W, FRAME_H)),
-         ('clock and Dynamic Island', (0, 0, FRAME_W, z['top'] + m)),
-         ('search and menu icons', (z['corner_x'] - m, 0, FRAME_W, z['corner_y'] + m)),
+    z = zones()[level]; m = AIR
+    r = [('the left edge of the screen', (0, 0, z['side'] + SIDE_AIR, FRAME_H)),
+         ('the right edge of the screen', (FRAME_W - z['side'] - SIDE_AIR, 0, FRAME_W, FRAME_H)),
+         ('the clock and the Dynamic Island', (0, 0, FRAME_W, z['top'] + m)),
+         ('the search and menu icons', (z['corner_x'] - m, 0, FRAME_W, z['corner_y'] + m)),
          ('the button column', (z['rail_x'] - m, z['rail_y'] - m, FRAME_W, FRAME_H)),
-         ('channel name and title', (0, z['meta_y'] - m, FRAME_W, FRAME_H))]
-    if z['crop_top'] > 0: r.append(('edge of the screen (top, 16:9 phones)', (0, 0, FRAME_W, z['crop_top'] + m)))
-    if z['crop_bottom'] < FRAME_H: r.append(('edge of the screen (bottom, 16:9 phones)', (0, z['crop_bottom'] - m, FRAME_W, FRAME_H)))
+         ('the channel name and title', (0, z['meta_y'] - m, FRAME_W, FRAME_H))]
+    if z['back_x'] > 0: r.append(('the back arrow', (0, 0, z['back_x'] + m, z['corner_y'] + m)))
     return r
 
-def hit(box, level='worst'):
+def hit(box, level='iphones'):
     """box = (x, y, w, h) in frame pixels. Returns [(zone name, share of the box inside it)], biggest first."""
     x, y, w, h = box; a = max(1.0, w * h); out = []
     for name, (x0, y0, x1, y1) in keepout(level):
