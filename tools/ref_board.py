@@ -124,6 +124,22 @@ def relevance(queries, hay):
     return best
 
 
+def date_years(when):
+    """(first year, last year) read from a date in words: '1568', '586 BC', '3rd to early 4th century',
+    '18th to 17th century B.C.'; (None, None) when it cannot be read"""
+    if not when: return None, None
+    bc = bool(re.search(r'\bB\.?\s?C', when, re.I))
+    if re.search(r'centur', when, re.I):
+        nums = [int(x) for x in re.findall(r'(?<!\d)(\d{1,2})(?:st|nd|rd|th)\b', when)]
+        if nums:
+            return (-max(nums) * 100, -(min(nums) - 1) * 100) if bc else ((min(nums) - 1) * 100, max(nums) * 100)
+    m = re.search(r'(?<!\d)(\d{3,4})(?!\d)', when)
+    if m:
+        y = -int(m.group(1)) if bc else int(m.group(1))
+        return y, y
+    return None, None
+
+
 class ServiceDown(Exception):
     """a museum service refused us or was too busy: NOT the same as 'it has no such object'"""
 
@@ -343,16 +359,14 @@ def search_commons(query, want, y0, y1, log):
         thumb = (ii.get('thumburl') or '').split('?')[0]
         if not thumb: continue
         when = re.sub(r'\s*date QS:.*$', '', g('DateTimeOriginal'))
-        oy = None
-        if when and not re.search(r'\d\d:\d\d', when) and not re.search(r'\d{4}-\d\d-\d\d', when):
-            m = re.search(r'(?<!\d)(\d{3,4})(?!\d)', when)
-            if m: oy = -int(m.group(1)) if re.search(r'\bB\.?C', when, re.I) else int(m.group(1))
+        if re.search(r'\d\d:\d\d|\d{4}-\d\d-\d\d', when): when = ''     # the day the PHOTO was taken is not the object's date
+        oy, oy1 = date_years(when)
         name = re.sub(r'^File:', '', p.get('title') or '')
         name = re.sub(r'\.(jpe?g|png)$', '', name, flags=re.I)
         desc = g('ImageDescription')
         recs.append({
             'source': 'commons', 'id': str(p.get('pageid')), 'title': name[:140], 'what': g('ObjectName')[:80],
-            'date': when[:60], 'y0': oy, 'y1': oy, 'culture': '', 'material': '',
+            'date': when[:60], 'y0': oy, 'y1': oy1, 'culture': '', 'material': '',
             'size_text': '', 'dims_cm': {}, 'museum': 'Wikimedia Commons', 'ref': (g('Credit') or g('Artist'))[:80],
             'link': ii.get('descriptionurl') or '', 'licence': g('LicenseShortName') or g('License'),
             'image': thumb, 'note': desc[:300], 'hay': name + ' ' + desc,
@@ -593,6 +607,13 @@ def run(args):
         print('RECORDS FOUND BUT NO PICTURE COULD BE READ.'); return 1
     title = args.thing + (f'  ({year_text(y0)} to {year_text(y1)})' if y0 is not None else '')
     sizes = write_board(folder, title, queries, y0, y1, era, final, dropped, answered)
+    made = (f'python tools/ref_board.py "{args.thing}"' + ''.join(f' --also "{a}"' for a in (args.also or [])) +
+            ''.join(f' --must "{m}"' for m in (args.must or [])) + (f' --era {era}' if era else '') +
+            (f' --from {args.year_from} --to {args.year_to}' if args.year_from is not None and args.year_to is not None else '') +
+            f' --n {args.n}' + (f' --sources {args.sources}' if args.sources else '') + (' --loose' if args.loose else '') +
+            (' --any-date' if args.any_date else '') + (f' --slug {args.slug}' if args.slug else ''))
+    with open(os.path.join(folder, 'board.md'), 'a', encoding='utf-8', newline='\n') as f:
+        f.write(f'\n## Made with\n\n`{made}`\n')                 # so the same board can be made again from its own page
     if down:
         with open(os.path.join(folder, 'board.md'), 'a', encoding='utf-8', newline='\n') as f:
             f.write('\n## Services that did not answer this time\n\n' +
@@ -668,6 +689,9 @@ def self_test():
     s = size_summary(out)
     check('sizes: summary needs three objects and gives the middle', s == [('length', 3, 8.5, 9.0, 10.0)])
     check('words: a date is not a word', tokens('16th-century printing press of 1568') == ['printing', 'press'])
+    check('dates in words are read: centuries, BC, a plain year, nothing',
+          date_years('3rd to early 4th century') == (200, 400) and date_years('18th to 17th century B.C.') == (-1800, -1600)
+          and date_years('ca. 1568') == (1568, 1568) and date_years('586 BC') == (-586, -586) and date_years('') == (None, None))
     helm = [{'source': 'met', 'id': 'h1', 'hay': 'Bronze helmet Roman', 'y0': 1, 'y1': 100, 'dims_cm': {}},
             {'source': 'met', 'id': 'h2', 'hay': 'Roman coin of Tiberius, bronze', 'y0': 14, 'y1': 37, 'dims_cm': {}},
             {'source': 'aic', 'id': 'h3', 'hay': 'Portrait bust of a Roman man', 'y0': 50, 'y1': 90, 'dims_cm': {}}]
