@@ -8,7 +8,7 @@ Top-tier task 4 (people), 2026-12-24. Part A of the task: look first, count seco
 3. The pictures are on this PC in `out/toptier/people/diag/` (never committed). Section 6 says how to make them again.
 4. The count of the owner's corrections (section 2) is the evidence for the order. The full ledger, row by row: `04_PEOPLE_CORRECTIONS_COUNT.md`.
 5. The owner's yes or no to each switch is asked on ONE page: `docs/decisions/PENDING_SWITCHES.md`.
-6. When you build a shot with a person, use the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+6. When you build a shot with a person, use the one-page people card: `04_PEOPLE_CARD.md` in this folder (the prepared skill changes copy it to `.claude/skills/animation-physics/references/PEOPLE_CARD.md` when they are applied).
 7. Do not read "weakest" as "wrong": every item here passed the checks we had. They are dull or puppet-like, not broken.
 8. Nothing here is proven to hold viewers. It is a craft diagnosis.
 9. The limits of this page are in section 7.
@@ -98,6 +98,32 @@ How the two lists meet. The owner's corrections name **faults** (an elbow in a b
 | 10 back view | nothing | `qa_rig.mjs` row BACK-VIEW (beard, thumb side) |
 | a hand closed on nothing | only for a prop given with `hold` | `qa_rig.mjs` row EMPTY-GRIP |
 | a person over a window sill | nothing | nothing in my files: it belongs to sets and occluders (task 5); the exact ask is in my hand-over |
+
+## 5b. The new checks, measured on finished videos
+
+Every new row was run on finished videos and each find was looked at as a picture before it was believed.
+Nothing below was fixed: finished videos are not changed.
+
+| Row | What it found | Judged by eye |
+|---|---|---|
+| A5 twin arms (share of screen time, warns over 50 %) | Goliath re-cut 6 %, Nicholas 36 %, Cana 55 %, the furnace 73 % | True. It ranks the four videos the way the frame sheets look. Cana and the furnace warn. |
+| A6 eyes on the lens beside someone (warns over 60 %) | Nicholas 15 %, the furnace 28 %: both pass | True, and it changes item 3: the shots already aim the eyes at the other person most of the time. The aim is in the data. The PICTURE does not show it. That is what the new eye look (P1) is for. |
+| KNEEL-BOX | fires, with nothing planted, on the Forgive king rebuild and on the hero-moment test; silent on Nicholas v5, which uses the drawn lap | True on both. |
+| BOARD-TILT | the furnace 2.4 to 3.0 s: a man falls into the fire as one straight piece leaning 23 degrees | Right for THIS story, so not a fault: the three were bound (Daniel 3:21), and he is behind the flames. On real videos this row has not yet caught a true fault. Its proof is the planted cases; no probe exists of the early Nicholas bow that the reviewers named. |
+| EMPTY-GRIP | the furnace: four (a soldier's two hands on a shovel the scene draws by itself, 22.2 to 24.5 s; the king's two fists on the arms of his throne, 26.0 to 27.0 s) | The soldier: true (the shovel is not in the hand's own drawing, so the fingers do not wrap it). The king: clenched fists that act, right for the story. |
+| BACK-VIEW, hands | Nicholas v5: the hooded Nicholas 14.2 to 17.8 s, and the father 31.0 to 34.8 s. The furnace: the soldiers 2.3 to 3.0 s and 22.2 to 25.0 s, the three friends 12.5 to 15.3 s | True. The father's hanging hand shows its thumb on the outer side: the fault the owner named in Nicholas v3, fixed then on the hand that reaches and left on the hand that hangs. The furnace was finished before that rule existed. |
+| BACK-VIEW, beard | the furnace: two soldiers (2.3 to 2.8 s and 22.2 to 25.0 s) | True but small: under the helmet the jaw is bare from behind, and the same men have beards from the front. |
+
+**What looking changed in the check.** The first run of BACK-VIEW gave eleven rows on the two videos. Looking at each
+frame took four kinds of row out, because nothing wrong could be seen: a head under a hood, a short beard (it does not reach
+past the jaw), a jaw below the frame, and hands below the frame (a head that fills the corner of an over-the-shoulder
+shot). Six rows are left and each one is a real thing in the picture. BOARD-TILT learned the same rule: a body whose
+shoulders have left the picture is not judged. The self-test now holds a case for each
+(`node tools/qa_rig.mjs --self-test`: 36 of 36).
+
+**One thing found about the probe itself.** A probe taken every 5 frames makes one furnace row (a face covered by flames
+while the man falls) FAIL. At the standard step, every 3 frames, the same row passes, with the audit as it was before this
+task and as it is now. The pass for "covered while falling" needs the finer step. Keep `--every 3`.
 
 ## 6. How to make the pictures again
 

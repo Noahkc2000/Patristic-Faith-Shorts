@@ -220,7 +220,10 @@ for (const f of framesSorted) {
       const top = S.hipL && S.hipR ? mid(S.hipL, S.hipR) : mid(S.SL, S.SR), up = sub(top, S.foot);
       const a = deg(Math.atan2(up[0], -up[1])), q = squash(g.r);
       const lies = q !== null && q < FLOOR_VH;
-      (leans[person(g)] ??= []).push({f, a, hit: !lies && Math.abs(a) >= LEAN_MIN && Math.abs(a) <= LEAN_MAX
+      // a body whose shoulders have left the picture cannot be read as a board or as anything else (measured on the furnace:
+      // a bound man falling out of the bottom of the frame, behind the flames, was reported for 0.8 s)
+      const shY = (S.SL[1] + S.SR[1]) / 2, seen = shY > 0 && shY < VH;
+      (leans[person(g)] ??= []).push({f, a, hit: seen && !lies && Math.abs(a) >= LEAN_MIN && Math.abs(a) <= LEAN_MAX
         ? warn('BOARD-TILT', g, '', Math.abs(a), `the whole body leans ${Math.abs(a).toFixed(0)}° as one straight piece (a board): a bow or a fall bends at the hips and knees; use a side-view drawing or the kneel / fall poses`) : null});
     }
     // (c) EMPTY-GRIP. The hands are the ones of the piece that draws the arms; a prop on any piece of the figure counts.
@@ -238,9 +241,17 @@ for (const f of framesSorted) {
     }
     // (d) BACK-VIEW, only where the probe records the fields (probes made from 2026-12-24 on)
     if (I.back && g.shPx >= SMALLPX) {
-      if (I.beard && I.beard !== 'none' && I.brear === 'none')
+      // a hood, a headcloth or a veiled hat hides the jaw from behind, and a short or trimmed beard does not reach past it:
+      // measured 2026-12-24 on Nicholas v5, both gave a warning about nothing that could be seen
+      const jawHidden = ['mantle', 'headcloth', 'klobuk'].includes(I.head), beardShows = I.beard && !['none', 'short', 'trimmed'].includes(I.beard);
+      // only what is IN the picture counts (measured on the furnace: a head that fills the bottom corner of an over-the-shoulder
+      // shot has its jaw and both hands below the frame, and was warned about twice)
+      const inPic = (P, low) => !!P && P[0] > 0 && P[0] < VW && P[1] > 0 && P[1] < VH * low;
+      const hd = heads[g.r.rid] ?? heads[g.rid], jawSeen = !hd?.scr?.b || inPic(hd.scr.b, 0.9);
+      const front = (sd) => src.info['mir' + sd] === false && !src.info['behind' + sd] && inPic(src.scr['H' + sd], 0.98);
+      if (beardShows && !jawHidden && jawSeen && I.brear === 'none')
         hits.push(warn('BACK-VIEW', g, 'beard', 1, 'a bearded man seen from behind without his beard\'s rear shape (`beardRear: \'full\'` on the look): from behind he reads as another man'));
-      if (src.info.layer !== 'body' && ((src.info.mirL === false && !src.info.behindL) || (src.info.mirR === false && !src.info.behindR)))
+      if (src.info.layer !== 'body' && (front('L') || front('R')))
         hits.push(warn('BACK-VIEW', g, 'hands', 1, 'back view with front-view hands: the thumb is on the wrong side (`trueHand={{l: {mirror: true}, r: {mirror: true}}}`)'));
     }
   }
@@ -442,7 +453,7 @@ if (evidenceN > 0 && findings.length) {
   frames.forEach((f) => fs.rmSync(path.join(dir, `${D.comp}-${String(f).padStart(4, '0')}.png`), {force: true}));
   console.log(`evidence pictures: ${dir}`);
 }
-process.exit(nFail ? 1 : 0);
+process.exit(nFail || process.exitCode ? 1 : 0);   // --jumps sets exitCode 1 when it finds a pop: keep it (it was overwritten here until 2026-12-24)
 
 /* ---------- 5. --self-test: made-up probes, each 2026-12-24 detector proved both ways ---------- */
 function selfTest() {
@@ -472,6 +483,7 @@ function selfTest() {
     ['the whole figure tipped 25 degrees', probe(20, () => rig({lean: 25})), ['BOARD-TILT']],
     ['... with a new rig id every other frame (parallel tabs)', probe(20, (i) => rig({rid: `r${i % 2}`, lean: 25})), ['BOARD-TILT']],
     ['... tipped the other way', probe(20, () => rig({lean: -40})), ['BOARD-TILT']],
+    ['... tipped, but the shoulders are below the frame', probe(20, () => rig({lean: 25, y: 2600})), []],
     ['... a 10 degree lean', probe(20, () => rig({lean: 10})), []],
     ['... a lean that passes in 0.2 s', probe(20, (i) => rig({lean: i === 8 || i === 9 ? 20 : 0})), []],
     ['... a fall passing through at 120 degrees a second', probe(20, (i) => rig({lean: Math.min(90, i * 12)})), []],
@@ -495,9 +507,13 @@ function selfTest() {
     ['a bearded man from behind, no rear beard', probe(20, () => rig({info: {...back, brear: 'none'}})), ['BACK-VIEW'], {says: 'beardRear'}],
     ['... with the rear beard drawn', probe(20, () => rig({info: back})), [], {noNote: 'back-view'}],
     ['... a man with no beard', probe(20, () => rig({info: {...back, beard: 'none', brear: 'none'}})), []],
+    ['... a short beard (it does not reach past the jaw)', probe(20, () => rig({info: {...back, beard: 'short', brear: 'none'}})), []],
+    ['... a long beard under a hood', probe(20, () => rig({info: {...back, beard: 'long', head: 'mantle', brear: 'none'}})), []],
+    ['... a long beard under a plain band', probe(20, () => rig({info: {...back, beard: 'long', head: 'band', brear: 'none'}})), ['BACK-VIEW'], {says: 'beardRear'}],
     ['... the same look seen from the front', probe(20, () => rig({info: {brear: 'none', mirL: false, mirR: false}})), []],
     ['a back view with front-view hands', probe(20, () => rig({info: {...back, mirL: false, mirR: false}})), ['BACK-VIEW'], {says: 'thumb'}],
     ['... both of them hidden behind the body', probe(20, () => rig({info: {...back, mirL: false, mirR: false, behindL: true, behindR: true}})), []],
+    ['... over a shoulder: the jaw and both hands are below the frame', probe(20, () => rig({y: 2700, info: {...back, brear: 'none', mirL: false, mirR: false}})), []],
     ['a back view in an older probe (fields not recorded)', probe(20, () => rig({info: {...back, ...old}})), [], {note: 'back-view checks: not recorded in this probe'}],
   ];
   let bad = 0;

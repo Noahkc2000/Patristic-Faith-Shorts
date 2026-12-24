@@ -17,7 +17,7 @@ The pictures are in the folder `out/decisions/`. Two of the looks only show when
 | 6 | A full cast: women's hair, lashes, real children | **YES** | clear |
 | 7 | Proportions: how many heads tall | PICK "grown", on one video first | large: it changes the look |
 | 8 | Cloth that behaves | WATCH THE CLIP; my lean is yes | you see it when people move |
-| 9 | NEW: eyes that show where they look | **YES** | clear |
+| 9 | NEW: eyes that show where they look | **YES** | clear, where a person looks aside |
 | 10 | NEW: arms that rest like a person's | YES | clear in new videos |
 | 11 | NEW: a shoe with a sole | YES | very small |
 | 12 | NEW: an arm with an elbow | YES | very small |
@@ -37,7 +37,8 @@ finished shot has a person walking across the picture).
 - **What it does.** People take a longer step, nearer to a real one, and the robe opens a little over the leading leg.
   The steps come at the same beat, so a longer step is also a faster walk.
 - **My advice: pick B.** It is clearly a walk and not a shuffle, and the robe still hangs like a robe.
-  C is how far real people step, but on our short-legged figure the hem swings wide.
+  C is how far real people step, but on our short-legged figure the hem swings wide and a dark sliver shows at the back
+  of it.
 - **The risk.** A walker covers more ground, so he arrives sooner. It only changes new walks.
 
 ## 2. Pro Look: softer shading and a varied outline
@@ -124,6 +125,8 @@ the bottom row has cloth on).
 - **What it does.** Robes, beards, veils and hair arrive a moment late when a person starts, swing past when they stop,
   and then settle.
 - **My advice: watch the clip first.** My lean is yes, for people who walk, turn or kneel.
+- **About the picture.** It shows one walker, enlarged, at the two moments where cloth shows most. Even so a still shows
+  little: this one is decided on the clip.
 - **The risk.** Every move must be written as a movement over time, and it is heavier to render. In a shot where nobody
   moves it changes nothing.
 
@@ -138,8 +141,8 @@ Picture: `out/decisions/09_gaze_P1.jpg`.
 - **My advice: yes.** Our shots already say whom each person looks at, and today nobody can see it: every person in a
   group seems to look at the viewer.
 - **The risk.** It changes the eye you chose, but only while a person looks aside. With the head held still it can read as
-  a sly side-eye, so the head should turn too. A small glance still shows nothing, and a half-shut or grieving eye is
-  left as it is.
+  a sly side-eye, so the head should turn too. A small glance still shows nothing, and an eye that grief or a broad
+  smile has half shut is left as it is (on the crying father in the picture one lid line moves by a pixel).
 - **The other way to do it,** if you dislike the white: slide the whole dark eye across the face (the Peanuts film did
   this). It is not built.
 

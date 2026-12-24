@@ -2,6 +2,8 @@
 
 Christian channel. This card replaces no skill: each line names the skill that owns the rule. Holy figures keep the
 reverence guard in every line (calm face, no halo, no squash and stretch).
+A section dated 2026-12-24 comes from the prepared skill changes (`docs/research/TOPTIER_2026-12/04_skill_fixes/`). If you
+cannot find one in its skill, those changes are not applied yet, and this card is where the rule is written.
 
 ## 1. Before you build: five decisions, one line each in the shot table
 1. **WHO LOOKS AT WHOM.** A look that matters is a HEAD turn (`turn`, `pitch`, `tilt`): pupils alone are not seen at our
@@ -32,7 +34,7 @@ A WARN is looked at, never only listed: fix the video, or say in one line why it
 | Part | Ask |
 |---|---|
 | Head, hair, beard | The same man from the front, the side and behind? A beard starts at the ears. Nothing strong behind the head. |
-| Eyes | Where do they look, and does the HEAD agree? A grieving or half-shut eye shows no white. |
+| Eyes | Where do they look, and does the HEAD agree? A grieving, half-shut or broadly smiling eye shows no white. |
 | Mouth | It moves on his OWN words only. Troubled people do not smile. |
 | Shoulders | Round, at the edge of the torso; they rise with a raised arm; the two are not level twins. |
 | Arms | An elbow is a bend in ONE limb, down and at the side. No chicken wing. No arm through the thing it holds. |

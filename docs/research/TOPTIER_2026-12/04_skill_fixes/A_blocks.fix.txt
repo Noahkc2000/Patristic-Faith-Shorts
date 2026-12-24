@@ -208,7 +208,8 @@ read a look from the DARK part of the eye against the light part (Ricciardelli a
 our eye is one dark oval with nothing light beside it. With the switch, a clear look aside or up (the scene's `aim` or
 `lookX` / `lookY` of 0.2 or more) slides the dark eye inside its outline and opens a sliver of white on the other side;
 a look down brings the upper lid down a little instead. Straight ahead nothing changes. Never on blind eyes, and no white
-under a lowered lid (a grieving or half-shut eye stays dark). Sheet: comp `PeopleUpgradeSheet` page 0. LIMITS: with the
+in an eye that is two fifths shut or more, from either lid (a grieving or half-shut eye, and an eye that a felt smile
+narrows, stay as they are; a warm smile still shows the look). Sheet: comp `PeopleUpgradeSheet` pages 0 and 5. LIMITS: with the
 head still, a side look with white can read as a sly side-eye, so turn the head too when the look matters; the white
 changes the eye the owner chose on 2026-11-30, but only while a person looks aside; nobody has watched it in motion.
 
