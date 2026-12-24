@@ -163,6 +163,7 @@ import {BannerLamplightBible, BannerLamplit, BannerLampstand} from './brand/Bann
 import {BannerLampstand2} from './brand/Banner2';
 import {BannerLampstand3, BannerLampstand4, BannerLampstand5, BannerLampstand5NoName} from './brand/Banner3';
 import {ProfileLamp, ProfileLamp2, ProfileLampstand} from './brand/ProfilePic';
+import {ProfileOptions, PROFILE_OPTIONS} from './brand/ProfilePic2';
 import {FXCity, FXDawn, FXInterior, FXStorm} from './fx/FXLab';
 import {LoreLightingLab} from './lore/LoreLightingLab';
 import {LoreCastSheet} from './lore/loreCast';
@@ -267,6 +268,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="ProfileLamp" component={ProfileLamp} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="ProfileLamp2" component={ProfileLamp2} durationInFrames={1} fps={FPS} width={800} height={800} />
     <Composition id="ProfileLampstand" component={ProfileLampstand} durationInFrames={1} fps={FPS} width={800} height={800} />
+    <Composition id="ProfileOptions" component={ProfileOptions} durationInFrames={PROFILE_OPTIONS.length} fps={FPS} width={800} height={800} />
     <Composition id="Canon" component={CanonVideo} durationInFrames={canonDuration} fps={FPS} width={W} height={H} />
     <Composition id="PrayerPoseTest" component={PrayerPoseTest} durationInFrames={1} fps={FPS} width={W} height={H} />
     <Composition id="PrayerThumb" component={PrayerThumb} durationInFrames={1} fps={FPS} width={W} height={H} />
