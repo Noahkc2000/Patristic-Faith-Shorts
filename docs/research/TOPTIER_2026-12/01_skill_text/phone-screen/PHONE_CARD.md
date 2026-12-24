@@ -41,7 +41,7 @@ Size things to this table, then to the body they belong to. Never judge size on 
 - One of the two colours must be LIGHT. White, cream or yellow on dark with a dark outline; or dark ink on a light plate.
   Dark red, blue or brown words on a dark scene vanish outdoors: the glass throws back about 4.5 % of the daylight.
 - An outline counts from **4 px** (captions: 8 px). A hairline counts for nothing.
-- Small words need WEIGHT: thin strokes go grey in a small stream (a 26 px red serif line measured 2.8 : 1, its colours 6 : 1).
+- Small words need WEIGHT: thin strokes go grey in a small stream (a 31 px red serif line measured 2.8 : 1, its colours 6 : 1).
 - Plain red on dark: give it a pale outline or a light plate (about 8 % of men have a red-green colour weakness, for
   some of them red is 30 to 50 % darker, and the stream smears red detail finer than 8 px).
 

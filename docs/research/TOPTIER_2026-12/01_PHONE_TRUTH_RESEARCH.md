@@ -1,24 +1,32 @@
 # 01 PHONE TRUTH: how our Short really looks on an iPhone in the YouTube app
 
-Task 1 of 5 of the top-tier upgrade. Written 2026-12-24. Every platform fact carries the day it was read, because these
-facts go stale. Each claim has ONE confidence word in square brackets:
+Task 1 of 5 of the top-tier upgrade. Written 2026-12-24; sections A1 to A3 and A5 were written again the same day
+after a second pass that found measurements of the real app. Every platform fact carries the day it was read, because
+these facts go stale. Each claim has ONE confidence word in square brackets:
 **certain** (measured by us or stated by the maker), **strong** (several good sources agree), **debated** (good sources
 disagree), **weak** (one thin source, or seen only in a search summary), **our guess** (our own reasoning from the rest).
 
-The long tables live in the skill: `.claude/skills/phone-screen/references/GEOMETRY.md`, `PIPELINE.md`, `EYE.md`.
-The raw notes with every quote are beside this file: `01_raw_B_picture_pipeline.md`, `01_raw_C_eye.md`.
+The long tables live in the skill: `.claude/skills/phone-screen/references/GEOMETRY.md`, `PIPELINE.md`, `EYE.md`
+(the corrected copies of the second pass are in `01_skill_text/phone-screen/` until they are installed).
+The raw notes with every quote are beside this file: `01_raw_A_app_fit.md`, `01_raw_B_picture_pipeline.md`,
+`01_raw_C_eye.md`.
 
 ## The ten findings that change what we do
 
 1. **Tall phones cut the sides off the video.** The player fills the screen's height and 46 to 56 of our 1080 pixels fall
-   off each side on iPhones, 70 on a tall Android. Our words were allowed within 44 px of the edge. [certain for YouTube's
-   web player; strong for the app; not yet seen on a real iPhone with our video]
-2. **Two icons sit in the top right corner** (search, three dots) at about x 810 to 1000, y 130 to 236. No rule of ours
+   off each side on iPhones, 70 on a tall Android. Our words were allowed within 44 px of the edge. [strong: measured in
+   the iPhone app by two other people in October 2026 (54 and 53 px on a 6.3 inch iPhone; this table says 52); certain
+   for YouTube's web player; not yet seen on the owner's own iPhone]
+2. **Two icons sit in the top right corner** (search, three dots) at about x 805 to 1024, y 157 to 241. No rule of ours
    covered that corner, and in all three finished videos we checked the first line of the OPENING QUESTION ends under the
    search icon ("WHY DOES SANTA", "HOW DID ONE STONE", "WHAT DID THE"); Nicholas has eight more labels there. [strong
-   for the icons; certain for where our words are]
-3. **The button column reaches further in than we said**: x 882 to 900, not 918. A centred caption line wider than
-   660 px reaches the heart. [strong]
+   for the icons: both measurements; certain for where our words are]
+3. **The button column reaches further in and starts higher than we said**: x 894 to 907 (not 918), and with SIX buttons
+   (a Save button joined between June and October 2026) it starts at y 1024 to 1139 on today's iPhones and, worked out,
+   at y 828 on a 16:9 iPhone SE (our rule began at y 864). A caption line wider than 760 px ends right of x 870: our
+   caption block is centred on x 490, not 540. Measured at rest on four finished videos, 203 caption lines: 41 are
+   wider than 760 px, 12 end right of x 894, 2 lose half a letter under the column. [strong on a 6.3 inch iPhone;
+   worked out for the other sizes; certain for our own lines]
 4. **The bottom 22 % rule was right**, and the caption band is clear on every iPhone. [strong]
 5. **One frame pixel is 0.054 to 0.075 mm, not one size.** The old "1080 px = 65 mm" holds for one phone class. [certain]
 6. **Our size floors mostly hold.** By the reading standard, captions need capitals of 48 px (we use 60). Two floors are
@@ -43,18 +51,29 @@ None of these is shown to raise views. They make sure a thing we drew can be see
 
 ### A1. How a 9:16 video is fitted
 
+- **Measured in the iPhone app by others** (read 2026-12-24):
+  (a) GitHub, astrojams1/skills, pull request 80 (merged 2026-10-21): an untouched iPhone 16 Pro screenshot
+  (1206 x 2622) of the author's own Short, matched by computer to the 1080 x 1920 frame it came from (scale 1.238,
+  match 0.997). 2,377 of 2,622 rows hold video; the bottom bar is 81.7 points; **54 px of the frame are cut off each
+  side.** https://github.com/astrojams1/skills/pull/80 [strong: one phone, the method is shown]
+  (b) fooh.com, "Measured by FOOH on iPhone 17 Pro, October 2026": **53 px left**, 234 px top, 366 px bottom, 174 px
+  right. https://fooh.com/tools/safe-zones/youtube-shorts [strong where it agrees with (a)]
+  (c) a test picture with a red border on an iPhone 14, August 2025 (note.com/ichiro2077): both side bands gone, top
+  and bottom kept; on a 9:16 screen the opposite. [strong for the direction]
+  Raw notes of the search: `01_raw_A_app_fit.md`.
 - YouTube's mobile web Shorts player, opened in a browser set to 393 x 852 (an iPhone 15) on 2026-12-24: the video
   element has `object-fit: cover`. A 9:16 video got the box x -43 to 436, y 0 to 852. So the video is scaled to fill the
-  height, and 43 of 479 px are outside the screen on each side. The same at six other phone sizes. [certain, web player]
+  height, and 43 of 479 px are outside the screen on each side. The same at six other phone sizes. [certain, web player.
+  It cuts about twice what the app cuts, because on the web the picture runs under the browser's own bars]
 - YouTube's blog post on the new Shorts player (25 June 2026) shows the video running from the very top of the screen to
-  the tab bar, with no bars at the sides; the tab bar is 8.0 % of the screen's height in its pictures.
+  the tab bar, with no bars at the sides.
   https://blog.youtube/news-and-events/youtube-shorts-experience-updates-features/ [strong]
-- The App Store listing of the YouTube app (version 21.51.1, 21 December 2026, https://itunes.apple.com/lookup?id=544007664)
-  shows the same in its 6.5 inch picture. [strong]
-- In the app the video stops at the tab bar (49 points plus the home indicator), so less is cut than on the web: 46 to 56
-  px on iPhones. [our guess from the two facts above; this is the number only a real screenshot settles]
+- In the app the video stops at the tab bar (49 points plus the home indicator: 83; measured 81 and 81.7), so 46 to 56
+  px are cut on iPhones. [strong for the 6.3 inch class; the other sizes are the same rule on another screen]
 - A 16:9 iPhone (SE 2 and 3) is shorter than 9:16 once the tab bar is off. There the width is filled and about 70 px are
-  cut top and bottom. [our guess, same rule]
+  cut top and bottom. [our guess, same rule; nobody has published a measurement]
+- YouTube itself says nothing about the fit for ordinary Shorts. [certain]
+- No change of the layout was found between October and December 2026. [weak: an absence]
 
 ### A2. What is drawn over the picture
 
@@ -70,23 +89,34 @@ Labels: "Includes paid promotion" and "Altered or synthetic content" are one mor
 https://support.google.com/youtube/answer/154235 , https://support.google.com/youtube/answer/14328491 [strong that they
 exist; our guess for their height]
 
-The model built from these (`tools/phone/geometry.py`), in our frame's pixels:
+**The two October 2026 measurements of the app** (6.3 inch iPhones), in our frame's pixels and in points:
+the column holds SIX buttons ("like, comment, save, share, remix, then the sound thumbnail"), one every 60 points, 49 to
+53 points wide; it starts at x 898, y 1061 (a) and x 906, y 1071 (b), which is 351 to 356 points above the tab bar. The
+search and menu icons end at y 245 (a) and y 232 (b); (b) draws a third icon, a cast icon, left of search. The title
+stack starts at y 1642 in (b)'s drawing (115 points); (a), an owner's view with extra rows, has y 1534. [strong]
+So the first version of this table, built from YouTube's June 2026 pictures (five buttons, 312 points), put the top of
+the column 43 points too low. A measurement beats a picture: the table now follows the two measurements. The cast icon
+rests on one drawing and is counted in the worst case only. [weak]
 
-| Phone class | 1 frame px | Cut each side | Clock strip to y | Top right icons | Buttons from (x, y) | Buttons, worst y | Title block from y | Worst y |
-|---|---|---|---|---|---|---|---|---|
-| 4.7 in, 16:9 (SE 2 and 3, iPhone 8) | 0.0541 mm | 0 (70 top and bottom) | 128 | x > 835, y < 226 | 919, 951 | 767 | 1504 | 1337 |
-| 5.4 in (12 mini, 13 mini) | 0.0584 mm | 46 | 132 | x > 810, y < 221 | 886, 1098 | 930 | 1604 | 1451 |
-| 6.1 in notch (12, 13, 14, 16e) | 0.0657 mm | 48 | 119 | x > 818, y < 204 | 891, 1133 | 971 | 1617 | 1471 |
-| 6.1 in Dynamic Island (14 Pro, 15, 16) | 0.0663 mm | 49 | 147 | x > 818, y < 232 | 891, 1141 | 981 | 1620 | 1476 |
-| 6.3 in (16 Pro, 17, 17 Pro, 18 Pro) | 0.0682 mm | 52 | 150 | x > 822, y < 233 | 892, 1163 | 1007 | 1629 | 1488 |
-| 6.5 in (iPhone Air) | 0.0715 mm | 54 | 158 | x > 830, y < 236 | 897, 1197 | 1049 | 1642 | 1508 |
-| 6.7 in notch (12 / 13 Pro Max, 14 Plus) | 0.0730 mm | 53 | 107 | x > 834, y < 184 | 900, 1209 | 1064 | 1647 | 1515 |
-| 6.7 in Dynamic Island (14 / 15 Pro Max, 16 Plus) | 0.0732 mm | 54 | 133 | x > 834, y < 210 | 900, 1214 | 1070 | 1649 | 1518 |
-| 6.9 in (16, 17, 18 Pro Max) | 0.0753 mm | 56 | 136 | x > 837, y < 211 | 901, 1234 | 1093 | 1656 | 1528 |
-| Android 20:9, 6.2 to 6.7 in | 0.0682 mm | 70 | 91 | x > 816, y < 169 | 882, 1209 | 1063 | 1646 | 1514 |
+The table built from these (`tools/phone/geometry.py`), in our frame's pixels:
 
-Screen sizes and pixel counts are Apple's own [certain]. Everything derived from the pictures is [strong] for where a
-thing is and [our guess] for its last few pixels.
+| Phone class | 1 frame px | Cut off each side | Clock strip to y | Top right icons | Buttons from (x, y) | Buttons, worst y | Title block from y | Title block, worst y |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `se` 4.7 in, 16:9 (iPhone SE 2 and 3, iPhone 8) | 0.0541 mm | 0 px | 128 | x > 829, y < 231 | 927, 828 | 649 | 1504 | 1337 |
+| `mini` 5.4 in (iPhone 12 mini, 13 mini) | 0.0584 mm | 46 px | 132 | x > 805, y < 226 | 894, 985 | 822 | 1604 | 1451 |
+| `n61` 6.1 in notch (iPhone 12, 13, 14, 16e) | 0.0657 mm | 48 px | 119 | x > 812, y < 209 | 898, 1024 | 868 | 1617 | 1471 |
+| `di61` 6.1 in Dynamic Island (iPhone 14 Pro, 15, 15 Pro, 16) | 0.0663 mm | 49 px | 147 | x > 813, y < 237 | 898, 1034 | 879 | 1620 | 1476 |
+| `di63` 6.3 in (iPhone 16 Pro, 17, 17 Pro, 18 Pro) | 0.0682 mm | 52 px | 150 | x > 817, y < 238 | 899, 1058 | 908 | 1629 | 1488 |
+| `air` 6.5 in (iPhone Air) | 0.0715 mm | 54 px | 158 | x > 825, y < 241 | 904, 1098 | 954 | 1642 | 1508 |
+| `n67` 6.7 in notch (iPhone 12 / 13 Pro Max, 14 Plus) | 0.0730 mm | 53 px | 107 | x > 829, y < 189 | 907, 1112 | 970 | 1647 | 1515 |
+| `di67` 6.7 in Dynamic Island (14 Pro Max, 15 Plus / Pro Max, 16 Plus) | 0.0732 mm | 54 px | 133 | x > 830, y < 215 | 906, 1117 | 977 | 1649 | 1518 |
+| `di69` 6.9 in (iPhone 16 Pro Max, 17 Pro Max, 18 Pro Max) | 0.0753 mm | 56 px | 136 | x > 832, y < 216 | 907, 1139 | 1003 | 1656 | 1528 |
+| `a20x9` Android 20:9, 6.2-6.7 in (Pixel 8 / 9 class) | 0.0682 mm | 70 px | 91 | x > 811, y < 173 | 889, 1110 | 969 | 1646 | 1514 |
+
+Screen sizes and pixel counts are Apple's own [certain]. Only the 6.3 inch row has been measured on a phone, by others:
+side cut 52 px (measured 54 and 53), buttons from x 899, y 1058 (898, 1061 and 906, 1071), icons to y 238 (245 and 232).
+Every other row is the same layout in points on another screen: [strong] for where a thing is, [our guess] for its
+last few pixels, and for the 16:9 SE [our guess] altogether.
 
 The worst-case union and the comparison with the rule we had:
 
@@ -94,10 +124,10 @@ The worst-case union and the comparison with the rule we had:
 |---|---|---|---|
 | each side | 44 px | 56 px | 70 px |
 | top | y < 154 (8 %) | y < 158 | y < 158 |
-| top right corner | no rule | x > 810, y < 236 | the same, plus a back arrow at the top left |
-| buttons | x > 918 from y 864 | x > 886 from y 951 | x > 882 from y 767 |
+| top right corner | no rule | x > 805, y < 241 | x > 676 (a cast icon), plus a back arrow at the top left (x < 152) |
+| buttons | x > 918 from y 864 | x > 894 from y 828 (the SE; y 1024 on today's iPhones) | x > 889 from y 649 |
 | bottom | y > 1498 (22 %) | y > 1504 | y > 1337 |
-| caption band, y 1190 to 1382 | allowed | clear | its lowest 45 px are covered |
+| caption band, y 1190 to 1382 | allowed | clear; a line ends at x 870 | its lowest 45 px are covered |
 
 Google's one official safe-area picture is for vertical ADS: safe box x 48 to 888, y 288 to 1248, measured from its own
 PNG on 2026-12-24 (https://support.google.com/google-ads/answer/13547298). It is stricter because ads carry more
@@ -105,9 +135,12 @@ buttons. Nothing official exists for ordinary Shorts. [certain]
 
 ### A3. What only the owner's iPhone can settle, and exactly which screenshots
 
-Not settled by anything on the web: (1) whether the app cuts the sides as the web player does; (2) the exact top of the
-button column and of the text block; (3) where auto captions sit in the app; (4) how dark the two gradients are;
-(5) what the app does to our colours; (6) whether the iPhone's silent switch mutes a Short.
+Not settled by anything on the web: (1) the layout on the owner's own iPhone, and on any size but 6.3 inch: above
+all the 16:9 SE, whose worked-out button column sets the level the checks fail on; (2) how many viewers see a cast
+icon or a seventh button; (3) where auto captions sit in the app; (4) how dark the two gradients are; (5) what the app
+does to our colours; (6) whether the iPhone's silent switch mutes a Short (Apple's rule for video apps is that sound
+keeps playing [certain]; that YouTube follows it is [our guess]); (7) whether "Zoom to fill screen" or a pinch changes a
+Short [debated]; (8) the holding distance while WATCHING (general phone use: 32 to 37 cm) [weak].
 
 The test (optional, about five minutes). `python tools/phone_view.py --ruler` writes `out/phone/ruler.mp4`, a ten second
 test picture with a numbered grid. Upload it as a PRIVATE Short, open it in the YouTube app, and take:
@@ -122,68 +155,90 @@ switch on silent and note whether sound plays.
 
 ### A4. Other screens
 
-- Android: the same fit rule on a taller screen cuts about 70 px from each side. [strong for the rule, our guess for the buttons]
+- Android: the same fit rule on a taller screen cuts about 70 px from each side. One phone is reported cut at the sides in
+  the app, a Pixel 9 owner reports bars instead. [debated; our guess for the buttons]
 - Tablets: the screen is wider than 9:16, so nothing is cut. Not modelled. [weak]
 - TV: YouTube reports over 2 billion hours of Shorts a month on TVs (May 2026). The Short is shown whole with its text
   beside it. Small text is the risk there, not covers. [strong for the hours, weak for the layout]
 
 ### A5. What our own finished videos show
 
-The check `tools/qa_phone.py` was run on three finished videos (2026-12-24). None passes as a whole: all three were
-built to the old rule, and every failed row is a word under a shape the old rule did not have, or past an edge it
-allowed. [certain as measurements against the model of A2; the model itself is strong, not certain]
+The check `tools/qa_phone.py` was run on three finished videos (2026-12-24, the code of the second pass). None passes as
+a whole: all three were built to the old rule, and every failed row is a word under a shape the old rule did not have,
+or past an edge it allowed. [certain as measurements against the table of A2; the table itself is strong on one phone
+size and worked out for the rest]
 
 | | Nicholas v5 | Furnace v4 | Goliath hook 7 |
 |---|---|---|---|
 | words taken from | the probe file | the probe file | the picture (its probe holds no kit text) |
-| result | 9 to fix, 11 to look at | 2 to fix, 14 to look at | 4 to fix, 21 to look at |
-| contrast against the real picture, typical (weakest): key words | 12.5 (9.5) | 11.4 (8.0) | 11.7 (one text) |
-| captions | 16.7 (12.1) | 17.4 (11.9) | 12.7 (3.8) |
-| labels | 9.6 (6.3) | 13.1 (6.9) | 11.6 (1.8) |
+| result | 10 to fix, 13 to look at | 2 to fix, 15 to look at | 7 to fix, 26 to look at |
+| the same in version 2 (old table, reader twice a second) | 9 and 11 | 2 and 14 | 4 and 21 |
+| contrast against the real picture, typical (weakest): key words | 12.5 (9.5) | 11.4 (8.0) | 7.9 (4.4), two texts |
+| captions | 16.7 (12.1) | 17.4 (11.9) | 12.4 (4.3) |
+| labels | 9.6 (6.3) | 13.1 (6.9) | 11.7 (1.8) |
 | verse card: text / reference line / note | 11.2 / 2.8 / 4.2 | 4.2 / 2.8 / 4.3 | none |
-| smallest capitals: caption / label / note | 62 / 32 / 22 px | 62 / 36 / 22 px | about 46 / about 20 px / none |
+| smallest capitals: caption / label / note | 62 / 32 / 22 px | 62 / 36 / 22 px | about 44 / about 18 px / none |
 | a head in the picture | 41.2 of 45.9 s, typically 415 px (28 mm) | 38.2 of 47.8 s, typically 363 px (24 mm) | 44.9 of 50.1 s, typically 425 px (28 mm) |
 | seconds with no head over 110 px | 1.2 | 0.0 | 5.8 |
 | bright parts of the picture (1 = white) | 0.29 | 0.57 | 0.48 |
-| fine detail kept in the words, 720 / 608 stream | 87 % / 80 % | 88 % / 80 % | 91 % / 83 % |
-| fine detail kept in the faces, 720 / 608 stream | 90 % / 71 % | 95 % / 85 % | 91 % / 80 % |
+| fine detail kept in the words, 720 / 608 stream | 87 % / 80 % | 87 % / 80 % | 94 % / 86 % |
+| fine detail kept in the faces, 720 / 608 stream | 89 % / 71 % | 95 % / 85 % | 94 % / 83 % |
 | fastest word while it is read | 0.4 px a frame | 2.0 px a frame | not measured (no probe) |
-| moving grain in our file (levels of 255) | 0.43 | 0.46 | 0.55 |
+| moving grain in our file (levels of 255), at the still moments the run picked | 0.43 | 0.27 | 0.56 |
 | our file | 4.8 Mbit/s | 5.7 Mbit/s | 10.5 Mbit/s |
 
-To fix (each one looked at in the crops the tool writes):
+To fix (each kind looked at, in the tool's crops or drawn inside the phone):
 - **All three:** the first line of the opening question ends under the search icon: "WHY DOES SANTA" (60 px deep, 2.5 s),
-  "WHAT DID THE" (48 px, 1.5 s), "HOW DID ONE STONE" (56 px, 2.0 s). Half a letter is about 20 px.
+  "WHAT DID THE" (53 px, 1.5 s), "HOW DID ONE STONE" (58 px, 2.4 s). Half a letter is about 20 px.
 - **Nicholas:** eight more texts under the same two icons: FOR THE SURPRISE? 0.9 s, SANTA CLAUS 0.6 s, SINTERKLAAS 0.4 s,
-  SAINT NICHOLAS 2.4 s, THREE DAUGHTERS 1.1 s, NIGHT 1, 2 and 3 for 0.6, 1.1 and 2.7 s.
-- **Furnace:** the caption word BOW, 44 px under the button column for 0.9 s.
-- **Goliath:** two caption lines 64 px under the button column (1.5 s and 1.0 s), and the label GOLIATH'S GEAR 14 px off
-  the left edge for 1.0 s.
+  SAINT NICHOLAS 2.4 s, THREE DAUGHTERS 1.1 s, NIGHT 1, 2 and 3 for 0.6, 1.1 and 2.7 s. And one caption: the word TO of
+  "KNOW WHO TO", 31 px under the button column for 0.5 s (half a letter is 25 px). This row is new: the check used to
+  throw that word away.
+- **Furnace:** the caption word BOW of "WOULD NOT BOW", 36 px under the button column for 0.8 s.
+- **Goliath** (words read off the picture): the label GOLIATH'S GEAR, 20 px off the left edge for 4.2 s; the label
+  1 SAMUEL 17:40, 14 px off the left edge for 0.9 s; two caption lines 68 and 56 px under the button column (2.4 s and
+  1.5 s); the labels A WEAPON OF WAR (70 px, 0.9 s) and EXCEPT HERE (40 px, 1.2 s) under the button column. Three of
+  these seven are new: they are on screen for about a second, and reading twice a second saw them only once.
 
 **Clean stretches of the same videos pass** (`--from` / `--to` check only some seconds). Furnace from 13.8 s to its end
-(34 of 48 s): **PASS**, 0 to fix, 13 to look at. Nicholas from 29.7 s to its end (16 s): **PASS**, 0 to fix, 7 to look at.
-Goliath 8.8 to 28.2 s: 1 to fix, the label 1 SAMUEL 17:40, 14 px off the left edge (half a letter is 12). The whole-video
-run saw that label once and gave a warning: without a probe file the reader looks twice a second, so a label that is up
-for one second can fall either way.
+(34 of 48 s): **PASS**, 0 to fix, 12 to look at. Nicholas from 29.7 s to its end (16 s): **PASS**, 0 to fix, 7 to look at.
+Goliath 8.8 to 28.2 s: 2 to fix, the same two labels as in the whole run (GOLIATH'S GEAR and 1 SAMUEL 17:40). In
+version 2 the whole run and this stretch DISAGREED about 1 SAMUEL 17:40 (a warning in one, a failed row in the other).
+They agree now: that was the fault of the reader's moving box, fixed in this pass.
 
 Planted faults (`--prove`: eight faults drawn into a copy of the first 11 seconds): Furnace 8 of 8 caught, Nicholas 8 of
-8, Goliath 5 of 5 (three cannot be asked without a probe file). Self-tests: `qa_phone.py` 41 of 41, `phone_view.py` 38
-of 38. [certain]
+8, Goliath 5 of 5 (three cannot be asked without a probe file). Self-tests: `qa_phone.py` 53 of 53, `phone_view.py` 43
+of 43. [certain]
+
+**Caption lines, measured at rest** (the probe files of Furnace, Nicholas, Cana and Daniel; 203 lines; all four use
+`maxChars={11}`): 41 lines (20 %) are wider than 760 px, 27 end right of x 882, 12 end right of x 894 (the button
+column on the smallest iPhone), 2 lose half a letter: "WOULD NOT BOW" (881 px, right end x 930) and "KNOW WHO TO"
+(870 px, x 925). 62 lines were drawn smaller by the component's own fit. The fit works on an estimate (0.8 of the font
+size a letter); real lines are 0.87 of it at the median, 0.98 at the 95th line in a hundred and 1.05 at most, and the
+wide ones are lines of wide letters (W, K, M, O, H). So no letter count alone promises a width. A caption pops from
+0.9 to full size over three frames, so a line's size at rest is its LARGEST sighting: my first count took the
+smallest and was wrong (18 lines; widest 849 px). [certain]
 
 What the numbers say about our habits: captions are strong everywhere (17 : 1 where the kit draws them); the smallest
 kinds of text are the weak ones (the verse card's reference line and note, small italic labels); heads are big (24 to
 28 mm on a 6.1 inch iPhone) for nine tenths of every video; nothing moves fast enough to blur; none of the three is too
 dark for a lit room. So the faults are about WHERE words sit, not about how they are drawn. [certain for these three]
 
-Three faults in the check itself were found by looking at its crops, not by its self-tests, and fixed:
+Five faults in the check itself were found by looking and measuring, not by its self-tests, and fixed:
 1. Frames read at two a second were 0.22 s later than their label (ffmpeg's `fps` filter hands back the LAST frame of
-   each slot), so boxes and contrast readings landed on the wrong frame. Fixed in `tools/phone/media.py`; a self-test
-   now proves the frame is the one on show at its label.
+   each slot), so boxes and contrast readings landed on the wrong frame. Fixed in `tools/phone/media.py`.
 2. A big, perfectly readable face (head 700 px wide, in a dimmed scene) got a "lines too thin" warning, because the
    measure counted only detail finer than 5 px. The warning now needs the loss at the thing's own scale as well.
 3. The scan for words the kit did not draw looked only near the buttons, once a second, and missed the opening question
-   two times out of three. It now reads the whole frame, twice a second in the first three seconds. That is how the
-   opening-question finding was made.
+   two times out of three. It now reads the whole frame. That is how the opening-question finding was made.
+4. (second pass) A caption word was thrown away when the same word stood in the caption before it: "TO" of
+   "FATHER HAS TO" and "TO" of "KNOW WHO TO" were taken for one text, and only its commoner place was judged. Found
+   by measuring all 203 caption lines by hand and missing one in the check's rows. Captions are now judged caption by
+   caption. `tools/qa_text_size.py` had the same fault in an older form (one verdict for a word for the whole video).
+5. (second pass) The machine reader's box moves a few px from frame to frame, and its size estimate with it (30 to
+   35 px for one still label). The check kept only the sightings of the commonest size, so the same still label was
+   a failed row in one run and "seen once" in another. Found by comparing a whole run with a run of some seconds.
+   A still text read by the machine is now judged on its middle box, from all its sightings.
 
 ### A6. Our own measurements of the files
 
@@ -407,7 +462,7 @@ Three faults in the check itself were found by looking at its crops, not by its 
 - **Outdoor brightness** over 1,000 nits was reached only with automatic brightness on, on the one phone measured. [DisplayMate, 2022](https://displaymate.com/iPhone_14Pro_ShootOut_1P.htm) [strong]
 - **Polarised sunglasses** can darken a screen. Nothing in the picture fixes that. [our guess]
 - **Safe areas.** The old television margins protected against sets that hid the edges. A phone draws buttons ON TOP instead, mostly at the bottom and the right. [EBU R 95](https://tech.ebu.ch/docs/r/r095.pdf) [strong]
-- **An official safe area for ordinary Shorts** was not found. Google has one for ads only. [Google](https://support.google.com/google-ads/answer/9128498?hl=en) [certain] Measure a real screenshot.
+- **An official safe area for ordinary Shorts** was not found. Google has one for ads only. [Google](https://support.google.com/google-ads/answer/9128498?hl=en) [certain] Two people measured a real screenshot of the app in October 2026 (section A1); the owner's own phone would make a third.
 - **HDR.** An HDR Short just before ours could make ours look dull. [our guess] There is no reason for us to upload HDR.
 - **AI upscaling** is for uploads below 1080p. [9to5Google, October 2025](https://9to5google.com/2025/10/29/youtube-adds-ai-upscaled-super-resolution-for-low-quality-videos/) [strong] One more reason never to upload smaller.
 
@@ -424,8 +479,11 @@ Three faults in the check itself were found by looking at its crops, not by its 
 7. **"At most two fresh things besides the caption."** No disagreement with the evidence, but no proof either. Keep it as a craft choice. [our guess]
 8. **A pop of 3 to 6 frames.** It is over before the eye arrives. [our guess] Keep it as a signal, but the word must then stand still long enough to be read.
 9. **Red and yellow for key words.** Red on dark loses twice, in the video copy and for colour-blind viewers. Give red a light edge or a light card. [strong] Give yellow size as well as colour. [our guess]
-10. **Safe area.** Section A wins over the old three boxes: the bottom 22 % stays, the sides go from 44 to 90 px, the right column from x 918 to x 870, and the top right corner is new. An outside guide gives 22 % at the bottom and 12 % at the right for Shorts. [AdManage](https://admanage.ai/youtube-shorts-safe-zone) [weak] [summary] Nothing is official, so a real screenshot beats all of it.
+10. **Safe area.** Section A wins over the old three boxes: the bottom 22 % stays, the sides go from 44 to 90 px, the right column from x 918 below y 864 to x 870 below y 640, and the top right corner is new (nothing right of x 793 above y 253). An outside guide gives 22 % at the bottom and 12 % at the right for Shorts. [AdManage](https://admanage.ai/youtube-shorts-safe-zone) [weak] [summary] Nothing is official, so a real screenshot beats all of it: two published ones do (section A1).
 11. **The raw notes beside this file** assume in two places that a phone shows the whole width of a 9:16 video. Section A1 measured the opposite on YouTube's web player (the height is filled, the sides are cut). A1 wins; both raw files carry a pointer.
+12. **This report's own first table of the button column** (five buttons, starting 312 points above the tab bar, from YouTube's June 2026 pictures). Two measurements of the app in October 2026 win: six buttons, 351 to 356 points. A measurement beats a picture, and a newer measurement will beat this table: the tools print a warning when the table is 240 days old. [strong]
+13. **"A centred caption line 660 px wide at most"** (version 1 and 2 of this report and of the hand-over). Wrong by our own code: the caption block is centred on x 490, so the limit is 760 px. [certain]
+14. **The text-size check judged a word once for the whole video**, at its commonest size, so one wide caption could hide behind the same word elsewhere. The picture wins: it now judges every time a word is on screen (`tools/qa_text_size.py`), and so does the phone check. [certain]
 
 **Where the sources disagree with each other**
 

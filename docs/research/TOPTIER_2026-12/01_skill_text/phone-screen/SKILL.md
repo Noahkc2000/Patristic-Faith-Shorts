@@ -380,8 +380,8 @@ After 240 days every phone tool prints `WARN  TABLE`. Then, or whenever the owne
   "lines too thin" on a big face; an opening question missed; a caption word thrown away because the same word stood
   in the caption before it ("FATHER HAS TO", then "KNOW WHO TO" 31 px under the buttons); a still label that was a
   failed row in one run and a warning in the next, because the machine reader's box moves a few px from frame to
-  frame. Each is now a self-test. Expect more: the crops are part of the check, not decoration, and when a number
-  surprises you, measure the thing itself before you trust the row.
+  frame. All but the second are self-tests now. Expect more: the crops are part of the check, not decoration, and
+  when a number surprises you, measure the thing itself before you trust the row.
 - `tools/qa_text_size.py` had the same caption fault in an older form (it judged a word once for the whole video, at
   its commonest size). It now judges every time a word is on screen, so it can fail a draft that passed before.
 - The check sees kit text and rig heads. A word painted inside a prop, or a face drawn by hand, is seen only by the
