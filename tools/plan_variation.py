@@ -319,7 +319,8 @@ def timing(structure, dur, hook_len='standard', slot='mid'):
     fi0 = max(8.5, 0.22 * dur)
     fi1 = max(fi0 + 2.0, min(0.32 * dur, s0 * dur - 1.5))
     lines = [
-        f'(score the opening: python tools/hook_scorecard.py --script <txt> --plan docs/<video>/hook_plan.json, bar 85)',
+        f'(score the opening: python tools/hook_scorecard.py --script <txt> --plan docs/<video>/hook_plan.json, bar 85;\n'
+        f' write "hook_len": "{hook_len}" in that plan, so the first-cut row is scored against THIS hook length)',
         f'Timing map — {structure}, {dur:.0f} s, hook {hook_len}, re-hook {slot}',
         f'  0.0 s        frame 0: the subject of line 1, already in motion; the question on screen (7 words at most, not line 1 again); the voice alone, first word by 0.2 s (0.3 at most)',
         f'  ≤ 2.0 s      a gap word is heard (or the question is already on screen); a visible EVENT at ~1.0 s (not just a zoom)',

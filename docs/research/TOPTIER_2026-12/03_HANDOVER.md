@@ -114,6 +114,8 @@ in every one; the answer is the LAST line)". One line for the corrections log:
 - `.claude/skills/master-director/SKILL.md` line 50 (Jobs): a command says `python3 tools/pick_opener.py`.
 - `docs/bury/animatic.json` (the next planned video): the shot table passes its first cut (2.53 s keeps Jesus, closer), then brings in NEW people at 6.07 s (the son) and again at 6.93 s (the funeral). Two new sets of people inside one second is the Forgive pattern. Worth a look before Bury is built.
 - `docs/goliath/shots.json`: its first cut (1.80 s) goes to an insert of the coat. Run it with `--same goliath=coat` (PASS, closer).
+- The owner prefers online docs to files. `docs/ideas/WHAT_WE_KNOW.md` is written to be pasted into one as it stands. I did not
+  make an online doc: nobody asked this session for one, and the coordinator hands the work to the owner.
 
 ### 4. The independent check's claims, tested
 

@@ -43,7 +43,7 @@ word · **YOUTUBE** = YouTube's own pages · **HOUSE** = the owner's rule · **G
 | The chain | Every beat is CAUSED by the one before: BUT or THEREFORE at most every 8 s (12 fails). Judge the tie by eye | OUTSIDE strong for memory and understanding, untested for staying · GUESS for the clock |
 | Want and stake | Known by 8 s, in the picture if not in the voice | GUESS for the clock |
 | Small answers | A small question answered at most every 15 s (20 fails). Each turn brings NEW information; no line only announces | OUTSIDE weak (long waits turn curiosity into annoyance) · OURS 2 curves |
-| The turn | At about 60 to 75 % | GUESS (no data for any position) |
+| The turn | At about 60 to 75 %, in every structure | GUESS (no data for any position) |
 | The answer | It is the LAST line. Nothing answers the opening question before it, and nothing ending-shaped comes before it | OURS 3 (Canon, Prayer, Forgive each lost viewers after an early answer) |
 | The last line | 10 words or fewer; what IS, never what you SHOULD; cut 0.3 to 0.6 s after it; loop into frame 0; no question or "subscribe" in the voice | OURS 3 · OUTSIDE strong (what people remember of an experience is its strongest and its last moment) |
 | Sentences | 11 words or fewer (Scripture's own words to 16); plain words | HOUSE · OUTSIDE weak |
