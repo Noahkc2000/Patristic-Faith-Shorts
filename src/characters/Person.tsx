@@ -1869,7 +1869,8 @@ export const Person: React.FC<PersonProps> = ({
         const gzLid0 = gzOn ? 1 - Math.max(0, Math.min(1, (cover - 0.2) / 0.2)) : 0, gzLid = gzLid0 * gzLid0 * (3 - 2 * gzLid0);
         const gsx = (gzS * 8 + (gzS !== 0 ? Math.max(-1, Math.min(1, (lookX - gazeSide) * 4)) * Math.abs(gzS) : 0)) * gzLid, gsy = (gzV < 0 ? gzV * 5 : 0) * gzLid;
         const gzShow = gzOn && (Math.abs(gsx) > 0.05 || gsy < -0.05);
-        const coverR = gzV > 0 && gz <= 0 ? Math.min(0.8, cover + 0.17 * gzV) : cover;
+        // the lid that follows a look DOWN fades the same way: a lid that is already half shut is left exactly as it was
+        const coverR = gzV > 0 && gz <= 0 ? Math.min(0.8, cover + 0.17 * gzV * gzLid) : cover;
         return (
           <g key={side}>
             {deep && <path d={`M ${ex - 26} ${cy2 - 14} Q ${ex} ${cy2 - 34} ${ex + 26} ${cy2 - 14}`} fill="none" stroke={look.skinShade} strokeWidth={9} strokeLinecap="round" />}
