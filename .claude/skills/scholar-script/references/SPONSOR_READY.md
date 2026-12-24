@@ -9,7 +9,7 @@ direct support + sponsors); the reputation is built now, video by video.
 |---|---|
 | Brand safety: accuracy, no mocking, no outrage bait | the claim ledger + source sheet per video; COMMON_TRAPS avoided; fair to every Christian |
 | A clear audience | YouTube Studio audience data (age, country, returning viewers) in the media kit |
-| Engagement, not just views | stayed %, average viewed %, comments, shares, saves (variation_log + engagement_log) |
+| Engagement, not just views | "stayed to watch" %, average viewed % (it counts ONLY viewers who stayed, so give both) [changed 2026-12-24: was "stayed %, average viewed %"; audit W22], comments, shares, saves (variation_log + engagement_log) |
 | Consistency | a series structure and a steady upload rhythm |
 | Professional contact | a business email on the About page (the owner's choice — never the personal one), replies within 2 days |
 | Production value | the best 3 videos linked; a 30-second showreel later |

@@ -1,6 +1,7 @@
 # THE 0–7 SECOND PLAYBOOK — Christian channel (Lampstand), 2026-12-16
 
-Goal: "stayed to watch" ≥ 70 % on every video (floor), 75–80 % strong, 85 % the rare stretch; average % viewed > 80 %.
+Goal: hold as many people as an honest opening can. Our ordinary band for "stayed to watch" is 57 to 70 %; no outside benchmark exists. Average viewed counts only the viewers who stayed. [changed 2026-12-24: was "≥ 70 % on every video (floor), 75 to 80 % strong"; audit W13]
+The hook score is a checklist, not a forecast; log every prediction with `python tools/predict_log.py`. [added 2026-12-24; audit W21]
 Research + evidence levels: `docs/research/RETENTION_MAX_RESEARCH.md` ([Y] official · [S] study · [D] data · [C] creator ·
 [O] our own · [I] inference). Score every script AND draft with `tools/hook_scorecard.py` (`references/SCORECARD.md`);
 test one change per video (`references/TESTING_PLAN.md`).
@@ -29,13 +30,13 @@ differed in MEANING [O, n = 3]. So the first 7 seconds are built around five mea
 
 | Window | ON SCREEN | SAID | HEARD | CHANGING | NEVER |
 |---|---|---|---|---|---|
-| **Frame 0** (the thumbnail) | the hook's SUBJECT — a familiar figure/object (Jesus, Joseph, Mary, Peter, the cross, the manger, the tablets, the tomb) — big (≥ 30 % of the frame), lit by a motivated key (luma ≥ 55, range ≥ 120; brighter is fine but did not decide anything); words on screen by 0.5 s: the `<HookHeadline>` (3–5 words; good default) OR the first word captions | the first word starts by 0.12–0.3 s | the voice + one real small sound of the picture (cloth, straw, lamp); no hits, no sub-bass (Christian channel) | camera already pushing IN; the subject already mid-action / mid-emotion | a stranger standing in for the subject; a logo, title card, greeting, fade, black; a calm wide establishing shot; an AI-icon look |
+| **Frame 0** (the thumbnail) | the hook's SUBJECT — a familiar figure/object (Jesus, Joseph, Mary, Peter, the cross, the manger, the tablets, the tomb) — big (≥ 30 % of the frame), lit by a motivated key (luma ≥ 55, range ≥ 120; brighter is fine but did not decide anything); words on screen by 0.5 s: the question in `<HookHeadline>` from frame 0 (5 words or fewer is the aim, 7 the limit, NOT line 1 again), or a gap word heard by 2.0 s [changed 2026-12-24: was "3 to 5 words; good default, OR word captions"; audit W4] | the first word is heard by 0.2 s (0.3 s at most) [changed 2026-12-24: was "by 0.12 to 0.3 s"; audit W9] | the voice + one real small sound of the picture (cloth, straw, lamp); no hits, no sub-bass (Christian channel) | the subject already mid-action / mid-emotion; a push-in is craft, not the event [changed 2026-12-24: was "camera already pushing IN"; audit W8] | a stranger standing in for the subject; a logo, title card, greeting, fade, black; a calm wide establishing shot; an AI-icon look |
 | **0.0–0.3 s** | same | first word | voice on the first frame | push-in continues | silence; a breath-only start |
 | **0.3–1.0 s** | the subject's **EVENT**: eyes snap open, a shadow reaches the manger, a hand stops, a stone shifts, darkness rolls in [S4, O] | the **familiar name** ("Jesus", "Joseph", "Christmas") by ~1.0–1.5 s | the event's real sound, quiet | a visible change on the subject (measured spike ≥ 5) | a frozen picture (Forgive v7 was nearly frozen 0–2 s); cartoon snaps on holy figures (reverence guard) |
-| **1.0–2.0 s** | the same subject, closer | the **KEY word** that opens the gap ("never", "stolen", "one") heard by 2.0 s (ideally ≤ 1.5 s) | voice on top, nothing under the hook line | the push-in lands on the key word | a long line 1 (≤ 8 words, hard max 11); a context word before the key word ("Many think…" costs ~0.6 s) |
-| **2.0–3.0 s** | **FIRST CUT (1.8–3.2 s)** to a new ANGLE OF THE SAME SUBJECT or an escalation of it (closer, the thing it is holding, the place it stands, its proof) [O: Forgive v10 −16] | line 2 escalates | whoosh on the cut | new angle, same story-world | cutting to a stranger, a new country, a role-play, a map, a title |
+| **1.0–2.0 s** | the same subject, closer | the **KEY word** that opens the gap ("never", "stolen", "one") heard by 2.0 s, unless the question is on screen from frame 0 (earlier was not better on our videos) [changed 2026-12-24: was "ideally ≤ 1.5 s"; audit W10] | voice on top, nothing under the hook line | the push-in lands on the key word | a long line 1 (≤ 8 words, hard max 11); a context word before the key word ("Many think…" costs ~0.6 s) |
+| **2.0–3.0 s** | **FIRST CUT** (its time comes from the hook length; standard 2.0 to 2.8 s; check `python tools/qa_firstcut.py`) [changed 2026-12-24: was "1.8 to 3.2 s"; audit W11] to a new ANGLE OF THE SAME SUBJECT or an escalation of it (closer, the thing it is holding, the place it stands, its proof) [O: Forgive v10 −16] | line 2 escalates | no whoosh on the first cut; ambience, music and effects start after the hook sentence [changed 2026-12-24: was "whoosh on the cut"; audit W5] | new angle, same story-world | cutting to a stranger, a new country, a role-play, a map, a title |
 | **3.0–5.0 s** | **THE FIRST PROOF, on screen**: a checkable fact the viewer can see — a ledger (Joseph: WHO SPEAKS? ✓✓✓✓ —), a verse card with the words, a calendar with the date crossed out, a count, a before/after | the proof line ("Not one sentence anywhere in the Bible." / "Saturnalia? Over by December twenty-third.") | a pop when the proof label lands | the proof builds item by item (one per ~0.5 s) | set-up ("A man owes you…"), background, a context dump, the ANSWER |
-| **5.0–7.0 s** | the story starts moving forward from the proof, same world (Joseph → Mary, "JOSEPH'S BRIDE-TO-BE") or a 2nd proof | a "but/therefore" line that widens the gap | ambience starts | ≥ 2 new shots/beats in 2–7 s | answering the hook (answer ≥ 8 s; ideally 60–75 %); anything ending-shaped |
+| **5.0–7.0 s** | the story starts moving forward from the proof, same world (Joseph → Mary, "JOSEPH'S BRIDE-TO-BE") or a 2nd proof | a "but/therefore" line that widens the gap | ambience starts | ≥ 2 new shots/beats in 2–7 s | answering the hook (the answer is the LAST line) [changed 2026-12-24: was "answer ≥ 8 s; ideally 60 to 75 %"; audit W2]; anything ending-shaped |
 
 ## 2. The PROMISE → PAID rule (exact timing)
 Write a promise note before the script (it goes in `docs/<video>/hook_plan.json` and the audit):
@@ -44,8 +45,9 @@ Write a promise note before the script (it goes in `docs/<video>/hook_plan.json`
 Promise: <what frame 0 + line 1 promise, in one sentence>
 First proof (instalment 1): at ≤ 7 s (target 3–5 s) — a fact the viewer can check, ON SCREEN
 Second instalment: at 12–18 s (40–55 s videos) — a new concrete fact that widens the gap
-Answer: never before 8 s; target 60–75 % of the length
-Paid in full: the last line (the payoff), ≤ 10 words
+Turn (the step that changes the story): about 60 to 75 % of the length (a planning default, not a law)
+Answer, paid in full: the LAST line, 10 words or fewer; small answers are paid on the way
+[changed 2026-12-24: was "Answer: never before 8 s; target 60 to 75 %"; audit W2]
 ```
 
 - A promise the video can't pay in ≤ 7 s with at least ONE checkable fact is the wrong hook for a Short.
@@ -58,10 +60,10 @@ Paid in full: the last line (the payoff), ≤ 10 words
 |---|---|---|
 | 7–20 s | a new visible fact or picture every ~2 s; every beat joined by **but / therefore**, in causal order; no maps/dates/document close-ups unless they ARE the proof | [S12] causal order (d = .44); [O] canon/prayer curves |
 | 12–18 s | second instalment (40–55 s videos) | [O] Forgive v10 mid-clip cliff −9 at 16–20 s |
-| 35–60 % | RE-HOOK: a NEW question born from the last answer ("But the Bible does give him one word.") — never a recap | craft [C, H2]; no study |
-| 60–75 % | the ANSWER in one plain line the viewer half-guessed | craft + [O] |
-| 75–95 % | second turn: a bigger reveal the answer opens | craft |
-| last line | PAYOFF ≤ 10 words, no wrap-up, cut 0.3–0.6 s after it, `<LoopWhip>` into frame 0 | [Y2/H3] loop helps APV only |
+| 35 to 60 % (optional) | RE-HOOK, only if the story needs one; a fixed percent is untested [changed 2026-12-24: was given as a rule; audit W15]: a NEW question born from the last answer ("But the Bible does give him one word.") — never a recap | craft [C, H2]; no study |
+| about 60 to 75 % | the TURN: the step that changes the story. It does not answer the opening question [changed 2026-12-24: was "the ANSWER in one plain line"; audit W2] | planning default |
+| after the turn | the last steps toward the answer, nothing ending-shaped [changed 2026-12-24: was "second turn: a bigger reveal the answer opens"; audit W2] | [O] Canon, Prayer, Forgive lost viewers after an early answer |
+| last line | THE ANSWER to the opening question, 10 words or fewer, no wrap-up, cut 0.3–0.6 s after it, `<LoopWhip>` into frame 0 | [Y2/H3] loop helps APV only |
 | whole video | Marcus at **150–165 wpm**; real 0.3–0.5 s pauses before key lines; never speed up or time-stretch a line | [S10, S11] older listeners |
 | whole video | the score low and dropping on fact lines; nothing decorative during a fact line | [H5, S13] |
 
@@ -84,7 +86,7 @@ Paid in full: the last line (the payoff), ≤ 10 words
 - The voice posing as a spiritual authority ("God is telling you…") — it is a storyteller citing sources [A2].
 
 **Comments, shares, saves, subscribes** (no faith-specific share data exists; these are [I] from A3, A7):
-- Comment: end on ONE honest question that asks for a stance ("Which reason convinces you?"), pinned — never a fight bait.
+- Comment: ask ONE honest question that wants a stance ("Which reason convinces you?") in the PINNED COMMENT, never in the voice at the end, never as fight bait. [changed 2026-12-24: was "end on ONE honest question"; audit W20]
 - Share to family / church chats: the video must be safe to forward (accurate, reverent, nothing embarrassing) and feel
   like a gift ("you have to see this about Joseph") — forwarding implies endorsing it.
 - Save: something usable later — a verse, a short list, a date to remember.

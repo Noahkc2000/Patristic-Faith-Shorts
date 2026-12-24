@@ -1,7 +1,11 @@
 # Opener family cards (swipe-stopper §2)
 
-Every card still obeys the contract (SKILL.md §1): motion + sound on frame 0, words on screen by frame 6, one bright subject,
-first word by 0.2 s, line 1 ≤ 8 words, a change at 1.0 s, a cut at 2.0–2.8 s, line 2 escalates, honest, reverent.
+Every card still obeys the contract (SKILL.md §1): motion on frame 0, the question on screen from frame 0, one bright subject,
+first word by 0.2 s, line 1 ≤ 8 words, an unfinished event by 1.0 s, a first cut that keeps the subject, line 2 escalates, honest, reverent.
+**Christian channel, wins over every "Sound" line below:** the narrator's first word is the frame-0 sound. Under the hook
+sentence there is nothing else, except at most one soft real recording of something SEEN. No thud, hit, riser, bell or whoosh.
+**"2 to 2.8 s" in the cards is the STANDARD hook length only;** snap, held and double hooks cut at other times.
+[changed 2026-12-24: was "motion + sound on frame 0" and "a cut at 2.0 to 2.8 s"; audit W5, W11]
 Examples use ideas from docs/VIDEO_IDEAS*.md.
 
 ---
@@ -17,7 +21,7 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 ### 2. `verse-slam` — Verse slam
 - **Frame 0:** an open Bible page / scroll slams onto the table toward the camera, dust puffs; the key words highlight in
   yellow as they are read.
-- **Sound:** a book thud + paper flap.
+- **Sound:** the voice; at most a soft paper flap (Christian channel). [changed 2026-12-24: was "a book thud + paper flap"; audit W5]
 - **Line 1:** the verse itself, the most surprising half — "Unless you hate your father and mother…" (Luke 14:26).
 - **1.0 s:** the reference stamps (LUKE 14:26). **2–2.8 s:** whip to a person reacting / the scene the verse is about.
 - **Best for:** interpretation, hard passages. Scripture on screen from frame 0 (channel rule) is built in.
@@ -35,15 +39,15 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 ### 4. `direct-you` — Direct "you"
 - **Frame 0:** a character (narrator monk, apostle, ordinary person) already turning toward the lens, mid-gesture, eyes locking
   onto the viewer on frame 6–10.
-- **Sound:** cloth swish + a soft hit as the eyes land.
+- **Sound:** the voice; at most a soft cloth sound (Christian channel). [changed 2026-12-24: was "cloth swish + a soft hit"; audit W5]
 - **Line 1:** "You've been quoting this verse wrong."
 - **1.0 s:** they hold up / point to the thing. **2–2.8 s:** cut to the thing itself.
 - **Best for:** interpretation, questions. **Used:** manger (as a question).
 - **Watch out:** must feel like a friend telling you something, not an accusation; holy figures don't do this "gotcha" style.
 
 ### 5. `big-number` — Big number
-- **Frame 0:** a huge number stamps onto a live scene with a thud and a camera shake (969 · 390 DAYS · 30 SILVER · 0).
-- **Sound:** a deep thud (−10 dB) + the scene's ambience.
+- **Frame 0:** a huge number stamps onto a live scene (Christian channel: no thud) [changed 2026-12-24: was "with a thud and a camera shake"; audit W5] (969 · 390 DAYS · 30 SILVER · 0).
+- **Sound:** the voice alone; the scene's ambience starts after the hook sentence (Christian channel). [changed 2026-12-24: was "a deep thud + the scene's ambience"; audit W5]
 - **Line 1:** "969 years. Then the rain started."
 - **1.0 s:** the number ticks or changes (counts down, crosses out). **2–2.8 s:** cut to the person/thing it belongs to.
 - **Best for:** mysteries, history, anything with a striking real number.
@@ -61,7 +65,7 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 ### 7. `split-contradiction` — Split contradiction
 - **Frame 0:** the screen is already splitting into two halves: two verses or two scenes that seem to clash (HATE / HONOUR;
   "faith alone" / "not by faith alone").
-- **Sound:** a sharp slice/whoosh on the split.
+- **Sound:** the voice alone (Christian channel). [changed 2026-12-24: was "a sharp slice/whoosh on the split"; audit W5]
 - **Line 1:** "Hate your parents. Honour your parents. Which one?"
 - **1.0 s:** both references stamp. **2–2.8 s:** whip into one side.
 - **Best for:** debates, hard passages, "both sides" videos. **Used:** trinity (2026-12-08).
@@ -70,7 +74,7 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 ### 8. `impossible-image` — Impossible image
 - **Frame 0:** something visibly impossible already happening (a sundial shadow sliding backwards; an iron axe head rising
   from the river; a hand writing on a wall by itself; a dead man sitting up in a grave).
-- **Sound:** an eerie low tone that stops dead on the first word.
+- **Sound:** the voice alone, first word by 0.2 s (Christian channel). [changed 2026-12-24: was "an eerie low tone"; audit W5]
 - **Line 1:** "The shadow moved backwards."
 - **1.0 s:** a witness reacts. **2–2.8 s:** cut wide to show the place.
 - **Best for:** miracles, mysteries, strange stories.
@@ -78,7 +82,7 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 
 ### 9. `flash-forward` — Flash-forward
 - **Frame 0:** the most surprising END moment of the story (a king on all fours in a field; a man asleep in a storm-tossed boat).
-- **Sound:** that moment's sound, then a tape-rewind whoosh at ~1.5 s.
+- **Sound:** the voice; at most that moment's own soft sound, no rewind whoosh (Christian channel). [changed 2026-12-24: was "then a tape-rewind whoosh"; audit W5]
 - **Line 1:** "How did a king end up eating grass?"
 - **1.0 s:** freeze + REWIND effect. **2–2.8 s:** hard cut to the beginning ("Seven years earlier…").
 - **Best for:** stories with a strange ending.
@@ -95,7 +99,7 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 ### 11. `wrong-answer` — Wrong answer
 - **Frame 0:** a big common answer stamps on screen over a scene ("CLOUDS AND HARPS", "PETER'S GATE", "APPLE") — and a red ✕
   slams across it by frame 20.
-- **Sound:** a stamp thud, then a buzzer-free sharp hit on the ✕ (no game-show sounds).
+- **Sound:** the voice alone; the ✕ lands without a hit (Christian channel; no game-show sounds anywhere). [changed 2026-12-24: was "a stamp thud, then a sharp hit"; audit W5]
 - **Line 1:** "Most people picture heaven like this. Wrong."
 - **1.0 s:** the ✕ lands. **2–2.8 s:** cut toward the real answer.
 - **Best for:** myths, big questions.
@@ -103,7 +107,7 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 
 ### 12. `time-stamp` — Time stamp
 - **Frame 0:** live action with a date + place stamp slamming in (AD 363 · JERUSALEM).
-- **Sound:** a stamp thud + the place's ambience (wind, crowd, construction).
+- **Sound:** the voice; the place's ambience starts after the hook sentence (Christian channel). [changed 2026-12-24: was "a stamp thud + the place's ambience"; audit W5]
 - **Line 1:** "AD 363. An emperor tried to prove Jesus wrong."
 - **1.0 s:** the action escalates (workers start digging). **2–2.8 s:** cut to the emperor's face.
 - **Best for:** church history, archaeology.
@@ -120,7 +124,7 @@ Examples use ideas from docs/VIDEO_IDEAS*.md.
 
 ### 14. `shocking-claim` — Shocking true claim
 - **Frame 0:** the subject in a strong moment + a bold true claim that sounds wrong ("GOD SAID NO TO JESUS", "JESUS KILLED A TREE").
-- **Sound:** the scene's key sound (a cloud covering the moon with a low swell; a crack).
+- **Sound:** the scene's key sound only if it is soft and SEEN; no swell (Christian channel) [changed 2026-12-24: was "with a low swell; a crack"; audit W5].
 - **Line 1:** the claim itself, ≤ 6 words.
 - **1.0 s:** visual proof starts (the cloud covers the moon; the leaves wither). **2–2.8 s:** cut to the reason it matters.
 - **Best for:** hard questions, debates. **Used:** prayer (2026-12-06, 63.3 % stayed), figtree (2026-12-07).

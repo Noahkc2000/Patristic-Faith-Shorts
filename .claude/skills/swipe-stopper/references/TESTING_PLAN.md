@@ -18,18 +18,19 @@ and in the Stayed % cell, when the numbers come: `<stayed> (APV <x> %, curve 4�
 
 ## 3. When a result counts
 - Wait for **≥ 1,000 "Shown in feed"** and read at the same checkpoint (48 h after upload).
+[2026-12-24: the prediction ledger now carries this: python tools/predict_log.py (baseline, margin, plan, effects). Our videos differ from each other by about 4 points anyway, so one change tested once cannot be told from noise; twelve uploads in the order "predict_log.py plan" prints can show a difference of about 6 points.]
 - A single video moves the belief, never the rule. A rule changes only when **3 videos point the same way**.
 - Differences under **±4 points** of stayed % are noise until repeated.
 - Never delete and re-upload a Short to retest it (YouTube can treat it as spam).
 
 ## 4. Steps when the owner sends numbers
-1. Run `python3 tools/diagnose_retention.py --stayed <%> --dur <s> --curve "t:%,…"` (or `--csv` from
+1. Run `python tools/diagnose_retention.py --stayed <%> --dur <s> --curve "t:%,…"` (or `--csv` from
    `tools/retention_from_recording.py` if he sends a screen recording). Note the verdict.
 2. Only a **HOOK** verdict is about frames 0–60: compare the hook score and the stayed %.
    An **EARLY BUMP / COHERENCE** verdict is about 2–15 s: check S3 (first cut) and S5 (first proof).
    A **CLIFF / BLEED / END** verdict is about the body: retention-script, not the hook.
 3. Add the row (§2). Every 3 rows, re-check: does the hook score still rank the videos like their stayed %?
-   (`python3 tools/hook_scorecard.py` on each). If two in a row disagree by > 10 points, look for the meaning rule that
+   (`python tools/hook_scorecard.py` on each). If two in a row disagree by > 10 points, look for the meaning rule that
    separates them and write it into PLAYBOOK §0 as a hypothesis.
 4. After **6 logged videos**, re-weight the scorecard rows by how well each separated the high and low stayed % videos.
 
@@ -42,7 +43,10 @@ and in the Stayed % cell, when the numbers come: `<stayed> (APV <x> %, curve 4�
 | T4 | `three-way` comparison opener on a personal topic (prayer, forgiveness) | the best-performing faith-Shorts structure in the teardown [A8] | ≥ 70 % |
 | T5 | the owner screen-records 6 top faith Shorts (RETENTION_MAX §5) → run hook_scorecard on them | fills the teardown gap (frame 0 of other channels) | — |
 
-## 6. Predictions on record (score → expected stayed %)
+## 6. Predictions on record
+A hook score does not predict "stayed to watch". The plain guess for any video is 57 to 70 %. New predictions go in
+`python tools/predict_log.py`. [changed 2026-12-24: was "score → expected stayed %"; audit W21]
+
 | Video | Hook score | Predicted | Actual |
 |---|---|---|---|
 | Joseph (baseline) | 100 | — | 70.3 |

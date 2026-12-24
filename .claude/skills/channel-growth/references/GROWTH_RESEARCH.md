@@ -11,9 +11,12 @@ trade press / vendor blog (useful, not proof) · **[C]** our own channel's numbe
 ---
 
 ## A. What YouTube rewards in 2026
-1. **The swipe decision first.** Studio shows "chose to view" (viewed vs swiped away) for each Short. Third-party guides
-   quote 70–80 % as "strong"; YouTube publishes no threshold [P: ContentMatch, OutlierKit, Gyre]. Our numbers: 50–70.3 %
-   [C], best = Joseph (70.3 %, 87.5 % avg viewed, 24.7K views in 3.5 days). → The first second is still the #1 lever.
+1. **The swipe decision first.** The Help name is "Stayed to watch": the percentage of times viewers stayed past the
+   initial seconds of a Short (how many seconds is not published). Read the label in our own Studio. YouTube publishes no
+   threshold and no outside benchmark exists. Our numbers: 50–70.3 % [C], best = Joseph (70.3 %, 87.5 % avg viewed, 24.7K
+   views in 3.5 days); our ordinary band is 57 to 70 %. Average viewed counts only the viewers who stayed. → Judge the
+   opening over 0 to 7 s, not one second. [changed 2026-12-24: was "chose to view", "70–80 % strong", "first second is
+   the #1 lever"; audit W22, W13, W14]
 2. **Satisfaction, not just completion.** Guides describe a seed audience → wider audience loop driven by watch, replays,
    likes/shares and "watched more from the channel"; "bad abandonment" mid-video is the negative [P]. YouTube itself says
    it is building on spam/clickbait systems to reduce "low quality, repetitive content" and AI slop [O: Neal Mohan, CEO
@@ -28,8 +31,9 @@ trade press / vendor blog (useful, not proof) · **[C]** our own channel's numbe
    habit is now discovery, not only a subscriber notice.
 5. **Auto-dubbing scale.** > 6 million daily viewers watched ≥ 10 min of auto-dubbed content (Dec 2025) [O: CEO letter].
    An exact caption file gives the dub a correct starting text (`tools/make_srt.py`).
-6. **Loops and replays** push average % viewed above 100 %; one documented animator went from ~97 % to ~187 % APV after
-   designing loops [P: vidIQ looping article]. Our LoopWhip + hidden ending already do this; Joseph opened at 167 % [C].
+6. **Loops and replays.** A replay raises the view count and watch time, not engaged views or Partner Program progress, and
+   YouTube has not said loops lift reach. Keep the loop (LoopWhip + hidden ending) because it is good for the viewer; do
+   not chase it for numbers. [changed 2026-12-24: was one animator's "~97 % to ~187 % APV"; audit W22, W13]
 
 ## B. Comparable channels — what actually grew them
 | Channel | What it is | Growth fact | Lesson for us |
@@ -58,17 +62,20 @@ young adults online is real enough that clear, accurate, non-preachy content has
 ## D. Posting rhythm
 - vidIQ (10.2M channels, July 2026): median growth rises with upload frequency in every tier; correlational; "once a week" is
   a strong sustainable baseline [S-ish: vidiq.com/research/youtube-upload-frequency-study/].
-- Buffer (100K+ users, Jan 2025): CONSISTENT posting raised engagement per post ~5× across networks [S-ish]; best Shorts
-  slots in its 1.8M-video sample were Friday 4–7 pm (local) — but your own Studio "when your viewers are on YouTube" wins.
-- → A rhythm you can keep for a year beats bursts. Recommended: **3 Shorts/week** (Mon / Wed / Fri, same hour) + **1 Post/
-  week** minimum, **1 long-form/month from month 3**. Never post filler to keep a schedule (it hurts the channel-level
-  quality signal more than a skipped day).
+- Buffer (100K+ users, Jan 2025): CONSISTENT posting went with more engagement per post across networks [S-ish, a
+  correlation].
+- YouTube's own Help (page 16533387, read 2026-12-24) beats both studies: publish time "is not known to impact a video's
+  long-term performance", quality comes before a high frequency of uploads, and a break is not penalised [O].
+- → Post when the video is ready. Never hold a video back for an hour or a weekday, and never post filler to keep a
+  schedule. [changed 2026-12-24: was "3 Shorts/week (Mon / Wed / Fri, same hour)" and "Friday 4–7 pm"; audit W16]
 
 ## E. Packaging (titles, thumbnails, first frames)
-- Shorts surface in regular search; the title must name the thing people type; keep it ~40–50 characters, topic early, clear
-  over clever [P: vidIQ Shorts titles; Search Engine Journal]. Year-stuffing and tags matter little [P].
-- The feed shows frame 0, not the thumbnail; the custom/cover thumbnail shows on the channel page, search, subscriptions and
-  now in Shorts series [O]. Our rule: frame 0 = the thumbnail moment (swipe-stopper FIRST_2_SECONDS.md).
+- Shorts surface in regular search; the title must name the thing people type, early, clear over clever
+  [P: vidIQ Shorts titles; Search Engine Journal]. YouTube's limit is 100 characters and it publishes no visible length;
+  3 to 10 words is what strong channels do (observed, not proven) [changed 2026-12-24: was "~40–50 characters"; audit W17]. Year-stuffing and tags matter little [P].
+- The feed shows frame 0, not the thumbnail; the custom/cover thumbnail shows on the home page and the
+  channel page tabs and in search (measured 2026-12-24: 02_THUMBNAIL_RESEARCH.md) and in Shorts series [O]; subscriptions: not known. Every
+  creator can upload one since 23 Nov 2026 [changed 2026-12-24: was "channel page, search, subscriptions"; audit W22]. Our rule: frame 0 = the thumbnail moment (swipe-stopper FIRST_2_SECONDS.md).
 - Channel trailer: shown only to non-subscribers; keep it short (25–60 s guidance varies), lead with who the channel is for,
   match what the videos really are [P: vidIQ, Descript, YouTube blog]. For us: the best-retaining Short, or a 45 s cut of
   3 hooks + the promise line.
@@ -101,10 +108,11 @@ young adults online is real enough that clear, accurate, non-preachy content has
   [O: elevenlabs.io/docs].
 
 ## H. What we still don't know (and how we'll learn it)
-- Whether a series name on frame 0 raises or lowers "chose to view" for us → test it on 3 videos (one change at a time).
+- Whether a series name on frame 0 raises or lowers "stayed to watch" for us → test it on 3 videos (one change at a time).
 - Whether the verse tone / loop sting changes anything measurable (it shouldn't cost retention; it builds recognition over
   months) → watch the 0–1 s and last-2 s retention after adopting it.
-- Best posting hour → Studio "when your viewers are on YouTube" after 10+ uploads on the schedule.
+- (Not a question any more: the posting hour. YouTube says publish time is not known to affect long-term performance.
+  [changed 2026-12-24: was "Best posting hour" from Studio; audit W16])
 
 ## Sources
 Official: https://blog.youtube/inside-youtube/the-future-of-youtube-2026/ · https://blog.youtube/news-and-events/made-on-youtube-creators-shorts-series-tv-features/ ·

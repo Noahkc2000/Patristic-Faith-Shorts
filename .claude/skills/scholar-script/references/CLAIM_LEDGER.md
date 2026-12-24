@@ -1,6 +1,6 @@
 # The claim ledger — every fact, its source, how sure we are, how it is shown
 
-One file per video: `docs/<video>/claims.md`. Checked by `python3 tools/qa_claims.py <script> <ledger> [--sources]`.
+One file per video: `docs/<video>/claims.md`. Checked by `python tools/qa_claims.py <script> <ledger> [--sources]`.
 
 ## 1. Format (copy this header exactly)
 ```

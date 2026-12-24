@@ -4,9 +4,9 @@ Tool: `tools/hook_scorecard.py`. Rules: `PLAYBOOK_0_7S.md`. Evidence: `docs/rese
 
 ## When to run it
 1. **Script stage (before recording)** — fill `docs/<video>/hook_plan.json` honestly, then
-   `python3 tools/hook_scorecard.py --script voiceover/scripts/<video>.txt --plan docs/<video>/hook_plan.json`
+   `python tools/hook_scorecard.py --script voiceover/scripts/<video>.txt --plan docs/<video>/hook_plan.json`
    (word times are estimated at 157 wpm, Marcus's measured pace; picture rows are scored from what the plan promises).
-2. **Every draft** — `python3 tools/hook_scorecard.py --video out/<video>.mp4 --words src/data/<video>_words.json --plan docs/<video>/hook_plan.json`
+2. **Every draft** — `python tools/hook_scorecard.py --video out/<video>.mp4 --words src/data/<video>_words.json --plan docs/<video>/hook_plan.json`
    (real word times; picture rows measured from the video). `qa_all.py` runs it automatically through `qa_first2s.py --plan`
    and blends it into `qa_retention.py --plan` when `docs/<video>/hook_plan.json` exists.
 
@@ -16,6 +16,10 @@ Tool: `tools/hook_scorecard.py`. Rules: `PLAYBOOK_0_7S.md`. Evidence: `docs/rese
 | **≥ 85** | animate / ship |
 | **70–84** | rewrite the weakest rows first (usually S1/S3/S5), then re-score |
 | **< 70** | rewrite the hook before anything is animated (the tool exits 1) |
+
+**A score is not a forecast (2026-12-24, audit W21).** It is a checklist of practices. Scored once against a real number, it
+missed (Goliath: predicted 70 to 76 %, real 60 %). The plain guess for any video is 57 to 70 % stayed, whatever its score.
+Log every prediction: `python tools/predict_log.py`.
 
 ## The gate (2026-12-21): G1, THE GAP
 Before the rows are added up the tool asks one thing: **by 2.0 s, has a question been opened?** It passes when the plan has a
@@ -46,9 +50,13 @@ The plan also names its `device` (the first-2-second device; `FIRST_2_DEVICES.md
 | M8 | 5 | frame-0 light floor (luma ≥ 55, range ≥ 120) | video |
 | M9 | 5 | key word heard by 2.0 s (half ≤ 3 s) | words |
 
+[2026-12-24, audit W11: row M6 is what the tool measures, not the rule for every video. The time of the first cut comes from
+the chosen hook length; a held hook may lose these points on purpose. What matters is row S3: the cut keeps the subject.]
+
 **Calibration (2026-12-16, real numbers):** Joseph 100 (70.3 % stayed) · Forgive v10 75 (59.1 %) · Forgive v7 65 (50 %) ·
-Christmas v4 62 (uploaded, no numbers yet = a prediction). The meaning rows (S, 55 pts) are why the order matches reality;
-the picture rows were nearly identical on all three. **Re-weight only when ≥ 6 logged videos disagree** (`TESTING_PLAN.md`).
+Christmas v4 62 (uploaded, no numbers yet). The order fits on these three, but the rows were written from these same videos, so
+that proves nothing about the next one. [changed 2026-12-24: was "the meaning rows are why the order matches reality"; audit W21]
+The picture rows were nearly identical on all three. **Re-weight only when ≥ 6 logged videos disagree** (`TESTING_PLAN.md`).
 **Added 2026-12-21:** Goliath v3 100 on these rows, about 60 % stayed (verdict HOOK): the rows alone ranked it level with
 Joseph. The gap gate G1 (above) puts it at 80. Joseph, Christmas, Santa, Cana and Daniel pass the gate; the old Goliath plan
 and the planned Bury opening do not.

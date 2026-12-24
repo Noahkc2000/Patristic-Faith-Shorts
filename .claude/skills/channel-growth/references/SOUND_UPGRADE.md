@@ -40,7 +40,7 @@ hidden ending, 0.25 s micro-fade; −14 LUFS, true peak ≤ −1 dBTP.
 Why: speech intelligibility lives at 1–4 kHz and that is also where a phone speaker is loudest; the melody of a score sits
 there too. Ducking the whole track 10 dB makes the music "breathe" audibly and leaves almost nothing under the words.
 ```
-python3 tools/music_carve.py public/sfx_lib/scores/NAME_score_v1.mp3 src/data/NAME_words.json public/sfx/carved/NAME.wav --depth 7
+python tools/music_carve.py public/sfx_lib/scores/NAME_score_v1.mp3 src/data/NAME_words.json public/sfx/carved/NAME.wav --depth 7
 bash tools/prep_music_bed.sh public/sfx/carved/NAME.wav public/sfx/music_NAME.mp3
 <MusicBed src={staticFile('sfx/music_NAME.mp3')} fileDb={-20} words={WORDS} duck={-34} />
 ```
@@ -52,7 +52,7 @@ bash tools/prep_music_bed.sh public/sfx/carved/NAME.wav public/sfx/music_NAME.mp
 
 ## 3. Variants, not repeats
 ```
-python3 tools/prep_sfx_variants.py            # whoosh/whip/pop/cloth ×4, chime ×2 → public/sfx/ (git-ignored)
+python tools/prep_sfx_variants.py            # whoosh/whip/pop/cloth ×4, chime ×2 → public/sfx/ (git-ignored)
 <SoundKit preset="cinematic" cues={{…same cues as SoundEngine…}} />
 ```
 - Never the same file twice in a row (tested: 20 cuts, 0 back-to-back repeats), seeded ±1.5 dB, deterministic renders.
@@ -61,19 +61,21 @@ python3 tools/prep_sfx_variants.py            # whoosh/whip/pop/cloth ×4, chime
 
 ## 4. Music that follows the acts (sync points)
 ```
-python3 tools/make_score_plan.py NAME --palette "<the video's own ensemble>" --acts "build=<phrase>,rehook=<phrase>,answer=<phrase>,turn=<phrase>,payoff=<phrase>"
+python tools/make_score_plan.py NAME --palette "<the video's own ensemble>" --acts "build=<phrase>,rehook=<phrase>,answer=<phrase>,turn=<phrase>,payoff=<phrase>"
 # read/edit public/sfx_lib/scores/NAME_plan.json (free), then:
-python3 tools/make_score_plan.py NAME --compose --variants 2
+python tools/make_score_plan.py NAME --compose --variants 2
 ```
 - Act shapes: hook = sparse, one held note + soft pulse · build = warmer, theme begins · RE-HOOK = sudden thinning, the
   pulse stops (contrast makes the re-hook land without any whoosh) · answer = the full theme · turn = darker, lower ·
   payoff = rising, UNRESOLVED, same key/texture as the opening (loop).
+- 2026-12-24 (audit W2): the answer to the opening question is the LAST line, so it is the `payoff` act. `answer=` is only the
+  tool's name for a section: give it the phrase of the last SMALL answer paid on the way.
 - Chunks < 3 s are folded into the previous act. Score = video + 3 s so the model's tail falls after the cut.
 - Fallback: `make_score.py` (one prompt) stays the default when a plan sounds worse — always A/B two variants by ear.
 
 ## 5. The Lampstand signature (brand without a logo)
 ```
-python3 tools/make_sting.py [--root D] → 3 candidate sets in public/sfx/signature/ → listen → python3 tools/make_sting.py --install N
+python tools/make_sting.py [--root D] → 3 candidate sets in public/sfx/signature/ → listen → python tools/make_sting.py --install N
 ```
 - `sig-verse` (two warm mallet-glass notes a fifth apart, D5→A5 default, energy in the phone band) on Scripture cards;
   `sting-loop` (match strike + flame) at the loop seam; `sting-full` for the trailer, long-form chapter cards, Posts clips.

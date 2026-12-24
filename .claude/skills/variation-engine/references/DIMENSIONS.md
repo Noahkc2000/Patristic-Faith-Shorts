@@ -19,8 +19,10 @@ series "under-used"; SUSTAINABLE_CHANNEL_PLAN §3].
 | both-sides | Christians disagree: the best case for each side | Can a Christian go to war? |
 Must deliver: the title and frame 0 make the series promise obvious; a playlist per series on YouTube.
 
-## 2. `opener` — swipe-stopper's 14 families
-Cards: `.claude/skills/swipe-stopper/references/OPENER_FAMILIES.md`. `pick_opener.py` ranks them by measured "Stayed %".
+## 2. `opener`: swipe-stopper's 16 families [changed 2026-12-24: was "14 families"; audit W18]
+Cards: `.claude/skills/swipe-stopper/references/OPENER_FAMILIES.md`. `pick_opener.py` rotates
+them. A family's "Stayed %" counts only when three or more measured videos used it; until then rotation is for variety
+[changed 2026-12-24: was "ranks them by measured Stayed %"; audit W19].
 
 ## 3. `hook_len` — how long the first attention grab lasts (frame 0 → first cut)
 | id | Shape | Fits | Must deliver |
@@ -31,8 +33,8 @@ Cards: `.claude/skills/swipe-stopper/references/OPENER_FAMILIES.md`. `pick_opene
 | double | picture A (1.2 s) then picture B that contradicts it by ~2.5 s ("Peter cut off an ear" → "Jesus healed it") | debate, myth, argument | B must be readable alone on mute; the contradiction IS the question |
 Details and timing: HOOK_TIMING.md.
 
-## 4. `structure` — the shape of the whole video (answer position in brackets)
-| id | Shape | Answer at | Best for | Must deliver |
+## 4. `structure`: the shape of the whole video (the position of its TURN in the third column)
+| id | Shape | Turn at | Best for | Must deliver |
 |---|---|---|---|---|
 | mystery-box | a strange fact → clues → answer | 65–75 % | mysteries | each clue narrows; no clue is filler |
 | myth-bust | claim → 3 pieces of evidence → the truth | 55–65 % | myths | the myth stated fairly, sources on screen |
@@ -48,7 +50,13 @@ Details and timing: HOOK_TIMING.md.
 | witness-voice | told through a first-hand source on screen (a letter, an Apostle) | 65–78 % | history | the source named and dated on screen |
 | wrong-answer-ladder | 3 common answers fail one by one, the 4th fits | 68–80 % | questions, myths | each wrong answer fails for a reason you SHOW |
 
-## 5. `rehook` + `rehook_slot` — the reframe in the middle (35–60 %)
+The answer itself is the LAST line in every structure. [changed 2026-12-24: was an "Answer at" position of 55 to 88 %; audit W2]
+The turn (the step that changes the story) sits at about 60 to 75 %: a planning default, not a measured law.
+
+## 5. `rehook` + `rehook_slot`: the reframe in the middle (35–60 %, optional)
+A re-hook at a fixed percent is optional; the clock is untested. What is supported: every beat is CAUSED by the one before,
+and a small answer comes before the wait gets long. [changed 2026-12-24: was given as a fixed step; audit W15]
+
 | id | What it is | Example |
 |---|---|---|
 | new-number | a number that changes the size of the story | "60,000,000 days of wages" |
@@ -75,7 +83,7 @@ re-opens the question (the viewer has to stay to see how it fits).
 | id | Pattern | Must deliver |
 |---|---|---|
 | steady | a change every 2.2–2.6 s (most videos so far) | nothing unchanged > 3 s |
-| accelerate | 3 s shots tighten to 1.5 s toward the answer | the answer shot is HELD 2 s after the acceleration |
+| accelerate | 3 s shots tighten to 1.5 s toward the turn | the turn shot is HELD 2 s after the acceleration [changed 2026-12-24: was "toward the answer"; audit W2] |
 | breath-burst | calm 3 s shots, then a 4-cut burst on the re-hook | the calm shots still move (drift, idle life) |
 | pulse-hold | quick cuts, then ONE held 2.5–3.5 s shot just before the payoff (the Silence Rule) | the held shot has a slow push and room tone, never silence |
 

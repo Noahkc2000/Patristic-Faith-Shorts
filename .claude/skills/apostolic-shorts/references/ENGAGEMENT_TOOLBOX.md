@@ -1,5 +1,7 @@
 # ENGAGEMENT TOOLBOX — Apostolic Faith Animated (owner request, 2026-12-03)
 
+> **READ THIS FIRST (2026-12-24).** This file is from 2026-12-03, before the channel had any measured video. It is kept as a MENU of script and picture devices to dip into. The opener is no longer chosen here (`python tools/pick_opener.py`: 16 families, 18 first-2-second devices), nor the structure (`python tools/plan_variation.py`: 13 structures), nor the ending (the hidden ending: the answer is the last line). The path a script follows, and every number that wins, is on ONE page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. Where a line here disagrees with the card, the card wins.
+
 A MENU, not a recipe. The owner's words: "I don't want it to be commanded to do every video the same way, but I want it
 to have extensive knowledge… so it can find what is most engaging for the scripts that I give it."
 
@@ -20,7 +22,8 @@ current winners in docs/RULES_CURRENT.md).
 2. **Pick from the menu**: typically 1 hook type + 1 structure + 4–8 script devices + 8–15 visual devices. More is not
    better: every device must solve a real problem in THIS script.
 3. **Vary**: check `docs/engagement_log.md` — don't repeat last video's hook type, structure or signature visual device
-   unless the owner's numbers show it clearly works best. Log what you chose after the video ships.
+   unless three or more measured videos show it works best [changed 2026-12-24: had no minimum; audit W19]. Log what you
+   chose after the video ships.
 4. **Explain**: in the plan for the owner, list the chosen methods with a one-line reason each, and 2–3 strong options you
    deliberately did NOT use (so he can ask for them).
 
@@ -44,9 +47,9 @@ L3 **Change grabs attention; the onset of motion captures it** [R]. A thing that
 L4 **Say it and show it at the same moment** [R]. People learn better when narration and the matching picture come together
    (temporal contiguity), when key information is cued (signaling), and when distracting material is removed (coherence).
    → Every named thing appears on its word; highlight the key element; clutter never competes with the focal point.
-L5 **Eyes follow eyes; faces hold attention** [R]. Viewers automatically follow where a character looks, and direct eye
-   contact is detected faster and holds attention longer. → Use gaze to steer the viewer to the important thing; save
-   eye-contact-to-camera for the hook and the punch line.
+L5 **Eyes follow eyes** [R]. Viewers follow where a character looks. → Use gaze as a POINTER to the important thing. Eye
+   contact is optional: the direct-gaze effect was found with photographs, not with drawn faces. [changed 2026-12-24: was
+   "direct eye contact ... holds attention longer; save it for the hook"; audit W7]
 L6 **Peak and end** [R]. An experience is remembered mostly by its most intense moment and its ending (Kahneman). → Build
    ONE clear peak; craft the last 3 seconds as carefully as the first 3.
 L7 **High-arousal emotions spread** [R]. Content that evokes awe (or anger/anxiety) is shared more than content that evokes
@@ -54,11 +57,12 @@ L7 **High-arousal emotions spread** [R]. Content that evokes awe (or anger/anxie
    not outrage. Sorrow is fine mid-video if it resolves into awe, hope or resolve.
 L8 **Transportation** [R]. A well-structured story that combines attention, imagery and emotion "carries the viewer away"
    and is more persuasive than argument alone. → Even teaching videos run on a story: a person, a place, a moment.
-L9 **The swipe is decided by frame 1 + line 1 together** [D]. Shorts are judged by "viewed vs swiped away"; the first frame
-   is effectively the cover. If the words promise a problem but the frame shows something calm, the eye leaves before the
+L9 **Frame 1 and line 1 work together** [D]. YouTube's name for the number is "Stayed to watch"; it does not say how many
+   seconds that covers, so judge the opening over 0 to 7 s. In the swipe feed the first frame is the cover. [changed
+   2026-12-24: was "The swipe is decided by frame 1 + line 1", "viewed vs swiped away"; audit W22, W14] If the words promise a problem but the frame shows something calm, the eye leaves before the
    ear catches up. → The first frame SHOWS what the first line SAYS.
-L10 **Rewatches count** [D]. Shorts replay automatically and replays count, so a clean loop (last line resolves into the
-   first) raises average percentage viewed.
+L10 **A clean loop is good for the viewer** [D]. A replay raises the view count and watch time, not engaged views or Partner
+   Program progress, and YouTube has not said loops lift reach. [changed 2026-12-24: was "Rewatches count"; audit W22]
 
 ---------------------------------------------------------------------------------------------------------------------------
 ## 2. SCRIPT MENU
@@ -76,9 +80,11 @@ L10 **Rewatches count** [D]. Shorts replay automatically and replays count, so a
 | H8 | Skeptic's challenge | the strongest objection, said fairly | arguments for God | it's a strawman | "If there's no God, who decides what's evil?" |
 | H9 | Shocking number/detail | one concrete, true, surprising specific | history, Scripture details | the number needs context | "Eight hundred years. That's how long one apology took." |
 | H10 | Object mystery | an object on screen + "this changed everything" | icons, relics, artefacts | the object isn't visually striking | "This piece of bread has a seal. Here's why." |
-| H11 | Direct address | the narrator looks up from his book at you (the monk host is under review — CHANNEL_DIRECTION.md §7) | reflective/invitation videos | the topic needs action to hook | "Have you ever wondered why we face east?" |
+| H11 | Direct address | the voice speaks to "you", or a character in the story looks at us (the narrator is not on screen by default) [changed 2026-12-24: was "the narrator looks up from his book"; audit W17] | reflective/invitation videos | the topic needs action to hook | "Have you ever wondered why we face east?" |
 | H12 | Contradiction | two true things that seem impossible together | theology (God became man), paradoxes | it becomes abstract | "The One who made the stars learned to walk." |
-Rules: the hook is ≤ 12–15 words, a picture is in it, and the video delivers on it [D]. Write 3, pick 1, say why.
+Rules: line 1 is 8 words or fewer (the aim), 11 is the limit; a picture is in it, and the video delivers on it. A claim that
+opens a gap is as good as a question; never a bare yes/no question (so H3 needs more than "Was Christ created?"). Write 3,
+pick 1, say why. [changed 2026-12-24: was "≤ 12–15 words"; audit W1, W23]
 
 ### 2B. Structures (pick ONE; each fits a different kind of script)
 | # | Structure | Beats | Best for |
@@ -96,12 +102,17 @@ Rules: the hook is ≤ 12–15 words, a picture is in it, and the video delivers
 | S11 | Contrast pair | two people/ideas side by side (Arius vs Athanasius, "same" vs "similar") | doctrine, ethics |
 | S12 | Countdown/three things | "three reasons/three moments" — use RARELY, only when content truly is a list | quick explainers |
 
+In EVERY structure the answer to the opening question is the LAST line. A step written after it above ("meaning", "why it
+matters", "invitation") is told BEFORE it, or left out. [added 2026-12-24; audit W2]
+
 ### 2C. Retention devices inside the script (choose the ones the script needs)
-- **Open loop** [R/D] — plant a specific question early, answer it at 70–90%. Nest a smaller loop inside a bigger one.
+- **Open loop** [R/D]: plant a specific question early and answer it in the LAST line. Nest smaller questions inside it and
+  pay their small answers on the way (at most every 15 s, a working number). [changed 2026-12-24: was "answer it at
+  70–90%"; audit W2]
 - **But / therefore joints** [C] — check every beat transition; rewrite any "and then".
 - **Stakes raise** [C] — each beat should make it matter more (someone pays, something is lost, the faith itself at risk).
-- **Re-hook at the likely drop point** [D] — around 40–60% of the video add a turn ("But that wasn't the worst part.");
-  if the owner's retention graph shows a dip at a time, put a re-hook exactly there next time. Max 2 per video, always true.
+- **Re-hook** [C], optional, no fixed percent: a turn that brings NEW information, never a line that only announces one.
+  Max 2 per video, always true. [changed 2026-12-24: was "around 40–60% ... But that wasn't the worst part"; audit W15]
 - **Specificity** [C] — one vivid concrete detail beats three general ones (mules on marble > "they desecrated the church").
 - **Reversal** [C] — the expected thing doesn't happen (the pope who called the crusade condemns it).
 - **Name the obstacle** [C] — a clear opposing force (a heresy, an emperor, a storm, a debt) creates tension.
@@ -111,7 +122,8 @@ Rules: the hook is ≤ 12–15 words, a picture is in it, and the video delivers
 - **Callback** [C] — a line or image from the start returns changed at the end (new angle, new meaning).
 - **Reframe** [C] — the last beat changes how the first beat feels (horror → reconciliation).
 - **Define in four words** [R] — any term a newcomer might not know gets a 3–5-word gloss ("homoousios — 'of the same being'").
-- **Plain language** [D] — top Shorts read at a very low reading level; short words, short sentences, one idea each.
+- **Plain language** [C]: short words, short sentences (11 words or fewer), one idea each. [changed 2026-12-24: was "top
+  Shorts read at a very low reading level"; no primary source; audit W13]
 - **Rhythm** [C] — vary sentence length; a one-line paragraph or a "…" pause right before a reveal.
 
 ### 2C+. RETENTION ENGINE (owner 2026-12-05) — hook stack, dead air, drop-off points, mute-proofing, comment question, the
@@ -120,19 +132,20 @@ brainrot line: docs/CHANNEL_DIRECTION.md §8, checked with tools/qa_pacing.py an
 ### 2D. Endings (pick ONE) — and ALWAYS make it a HIDDEN ending (owner 2026-12-05, "crucial")
 Every ending type below is delivered as a hidden ending (full checklist: docs/CHANNEL_DIRECTION.md §5): the payoff IS the last
 line, no wrap-up words ("So…", "In the end…", "That's why…", "Remember…"), no recap/moral, no slow-down, no held tableau, no
-fade, unresolved score, camera still moving, loop into frame 1. Best shape: SECOND TWIST — answer the hook at 60–75% (it sounds
-like it could end), open a bigger turn, land it on the final words. E5 (invitation) and E4 (comment question) only if they are
-ONE short line that is itself surprising; otherwise use them in the pinned comment instead.
+fade, unresolved score, camera still moving, loop into frame 1. Best shape: the TURN at about 60 to
+75 % changes the story, and the answer to the opening question is the final words (10 words or fewer, what IS, never what
+you SHOULD). E4 (comment question) goes in the pinned comment, never in the voice; E5 (invitation) only when it is
+itself the answer. [changed 2026-12-24: was "SECOND TWIST: answer the hook at 60–75%, open a bigger turn"; audit W2, W3, W20]
 Research note [D] (2026-12-05): creator guides agree that spoken outros, end cards and "follow for more" give viewers a reason
 to swipe and break the loop; endings that run straight into the opening keep them. Claims that loops push retention above
 100% are creator-reported, not confirmed by YouTube — judge by the owner's own retention graphs.
 | # | Ending | Use when |
 |---|---|---|
 | E1 | Loop line — last words flow into the first | a strong first line exists (best for replays, L10) |
-| E2 | Peak-end payoff — the most beautiful/awe image + one line of meaning | stories that resolve in hope or glory (L6, L7) |
+| E2 | Peak-end payoff: the most beautiful/awe image while the last line gives the answer [changed 2026-12-24: was "+ one line of meaning"; audit W3] | stories that resolve in hope or glory (L6, L7) |
 | E3 | Quiet revelation — a short sentence that reframes everything | doctrine, typology |
-| E4 | Honest comment question | the topic invites a personal answer ("Would you have signed?") |
-| E5 | Invitation | arguments for God, the Church, prayer — gentle, never pushy |
+| E4 | Honest comment question: PINNED COMMENT ONLY, never the spoken ending [changed 2026-12-24; audit W20] | the topic invites a personal answer ("Would you have signed?") |
+| E5 | Invitation: only when it IS the answer, said as what IS, never what you SHOULD do [changed 2026-12-24; audit W3] | arguments for God, the Church, prayer — gentle, never pushy |
 | E6 | Callback image | a shot from the hook returns with new meaning |
 Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a preachy paragraph.
 
@@ -140,22 +153,28 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
 ## 3. VISUAL MENU
 
 ### 3A. First frame and hook visuals
-- **Start here (2026-12-10):** the first-second execution rules — frame 0 = thumbnail test, the HookHeadline, eye contact,
-  push-in, key word by ~1 s — are in `.claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md`. The items below are options.
+- **Start here:** the numbers that win are on `docs/ideas/SCRIPT_AND_HOOK_CARD.md`; the first-second detail (frame 0 as the
+  thumbnail test, the HookHeadline, the EVENT) is in the swipe-stopper skill (`references/OPENING_GATE.md`,
+  `FIRST_2_DEVICES.md`). Eye contact and a push-in are optional; a gap word is heard by 2.0 s or the question is on screen.
+  The items below are options. [changed 2026-12-24: was "eye contact, push-in, key word by ~1 s"; audit W7, W8, W10]
 - **Frame 1 = the line's promise, already moving** [D] (L9). If the line says "looted", frame 1 is fire on a cross shield.
 - **Start mid-motion** [R] (L3): the first frame contains an object STARTING to move (a door slamming, a coin falling, a
-  wave cresting), plus a sound on frame 1.
+  wave cresting). The frame-1 sound is the narrator's first word, with at most one soft real recording of what is seen
+  under it [changed 2026-12-24: was "plus a sound on frame 1"; audit W5].
 - **Extreme close-up opener** [C]: an ECU of a meaningful detail (an eye, a seal, a letter), pulling back on the twist.
-- **Face-to-camera opener** [R] (L5): the narrator monk or the hero looks straight at the viewer on the first word.
-- **Hook cut speed** [C]: 0.8–1.5 s shots for the first 3–5 s, then settle.
+- **Face opener** [C] (L5): the hero of the story, close; looking at the viewer is optional. The narrator is not on screen by
+  default. [changed 2026-12-24: was "the narrator monk or the hero looks straight at the viewer"; audit W17, W7]
+- **First cut** [C]: when the chosen hook length says (snap, standard 2.0 to 2.8 s, held, double). It keeps the person the
+  video opened on (`python tools/qa_firstcut.py`). [changed 2026-12-24: was "0.8–1.5 s shots for the first 3–5 s"; audit W11]
 - **Consistent channel signal** [D]: a recognisable look in frame 1 (our lamp-lit palette and caption style — no cross mark
   on thumbnails since 2026-12-05) helps returning viewers recognise the channel — but vary the composition.
 
 ### 3B. Rhythm and pacing
 - **Fluctuating shot lengths** [R] (Cutting): mix long and short shots in an irregular pattern (e.g. 2.4 s, 1.1 s, 0.9 s,
   3.2 s, 1.5 s…). Uniform cutting feels mechanical.
-- **Pacing curve** [C]: fast hook → steady story → accelerate into the peak → slow-motion impact → breathe on the payoff →
-  held final image 1–1.5 s.
+- **Pacing curve** [C]: fast hook → steady story → accelerate into the peak → slow-motion impact → one longer breath
+  before the last line → cut 0.3 to 0.6 s after it with the camera still moving. [changed 2026-12-24: was "held final image
+  1–1.5 s"; audit W20]
 - **Something changes every 1.5–3 s** (CLAUDE.md) — but the CHANGE can be small: a light shift, an eye dart, a caption
   emphasis, a drift reversal, a new layer of rain. Not every change needs a cut.
 - **Breathing room** [C]: after the peak, one longer shot (3–4 s) with slow movement lets the emotion land. Silence of the
@@ -179,7 +198,7 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
 | Rack focus (blur swap) | shifting attention near ↔ far (a letter in front, the emperor behind) |
 | Foreground wipe | a pillar/branch/candle passes the lens to hide a cut |
 | Handheld-style shake (light) | panic, battle — use briefly, never on holy calm |
-| Locked + ambient motion | icon-like holiness, the final held image |
+| Locked + ambient motion | icon-like holiness (never the last shot: it is cut while the camera still moves; audit W20) |
 
 ### 3D. Composition and focal point
 - **One focal point per shot** [R] (coherence/signaling): the brightest, sharpest, most saturated, most contrasty thing.
@@ -195,7 +214,8 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
   reads differently depending on what was shown before it (the Kuleshov effect) — use that to make the viewer feel.
 - **Gaze steering** [R] (L5): the character's eyes turn to the important object a few frames before the camera/cut goes
   there; the viewer follows.
-- **Eye contact on punch lines** [R]: the narrator/hero looks into camera on the hook and the key line, down or away otherwise.
+- **Eye contact** [C], optional: the hero may look into camera on a key line. [changed 2026-12-24: was a [R] rule for the hook
+  and the key line; audit W7]
 - **Expression arcs** [C]: emotions change through in-between states (worried → realization → wonder), never snap.
   Use the rig's names (SKILL.md §2.2) and the mood table; holy figures stay dignified.
 - **Eyes lead** [C]: eye dart → head turn → body follows (2–4 frames apart).
@@ -208,7 +228,8 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
 - **Anticipation → action → follow-through** [C]: a small wind-up before a big move; robes and hair settle after.
 - **Arcs, not straight lines** [C] for natural movement; ease every move (no linear motion).
 - **Secondary motion** [C]: smoke, dust, banners, water, birds — life in every layer.
-- **Motion direction meaning** [C]: left→right = toward God/progress; right→left = flight/resistance (SKILL.md §4).
+- **Motion direction** [C]: keep one screen direction for one journey so the viewer is never lost. No direction carries a
+  meaning by itself. [changed 2026-12-24: was "left→right = toward God/progress"; no primary source; audit W13]
 
 ### 3G. Speed and time tricks
 - **Slow motion** (4–8 frames) at impact/revelation [C].
@@ -243,7 +264,9 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
 - **Warm = hope/holiness, cold = threat/sin** [C] (CLAUDE.md §8), skin hue protected.
 
 ### 3K. Sound with picture (plus the quiet STORY SCORE, 2026-12-05 — its last section is UNRESOLVED for the hidden ending)
-- **A visible-action sound on frame 1** [D].
+- **The narrator's first word is the frame-1 sound.** Under the hook sentence nothing else but at most one soft real
+  recording of something SEEN: no thud, riser, bell or whoosh. Ambience, music and effects start after it. [changed
+  2026-12-24: was "A visible-action sound on frame 1"; audit W5]
 - **Hit sync** [C]: the sound lands on the frame the action lands.
 - **Near-silence before a reveal** [C]: drop to ambience for ~0.5 s, then the reveal.
 - **Ambience = place** [C]: harbour, crowd, stone church reverb, wind; crossfade at scene changes.
@@ -256,8 +279,9 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
   **shatter** (sparingly), **iris** (rarely) [C].
 
 ### 3M. Captions and on-screen text
-- **The hook is a HEADLINE, not captions (2026-12-10):** frames 0 → the 2–2.8 s cut show the whole line 1 as one block
-  (`<HookHeadline>`); word captions start after the cut.
+- **The hook is a HEADLINE, not captions:** from frame 0 to the first cut the QUESTION is on screen as one block
+  (`<HookHeadline>`), 5 words or fewer (the aim, 7 the limit), in words that are NOT line 1 again; word captions start after
+  the cut. [changed 2026-12-24: was "show the whole line 1 as one block"; audit W4]
 - **Quiz / Poll sticker (YouTube, 2026)** [Y]: added in the YouTube app at upload (not in the render). A Quiz sticker
   ("Which of these is the myth?") fits myth-smash and wrong-answer videos; keep it off the faces, and never let it give
   the answer before the payoff.
@@ -276,10 +300,10 @@ Never: "like and subscribe" in the voiceover, a recap, a fade to silence, a prea
 |---|---|---|---|
 | Historical drama (1204, persecutions) | H1 / H9 | S2 or S9 | dutch angles in chaos, slow-mo impact, place/date stamps, smash cut to the present, match-cut loop |
 | Doctrine / Christology | H2 / H3 / H12 | S11 or S1 | live diagram, split comparison, object transformation, low angle on Christ, quiet-revelation ending |
-| Saint portrait | H7 / H5 | S3 | close-ups + reaction shots, gaze steering, a recurring prop, held final portrait |
-| Argument for God | H8 / H3 | S7 | visible comparison, POV, the narrator to camera on the key line, invitation ending |
+| Saint portrait | H7 / H5 | S3 | close-ups + reaction shots, gaze steering, a recurring prop, a last shot that is still moving [changed 2026-12-24: was "held final portrait"; audit W20] |
+| Argument for God | H8 / H3 | S7 | visible comparison, POV, the answer as the last line [changed 2026-12-24: was "the narrator to camera", "invitation ending"; audit W17, W3] |
 | Bible story | H4 | S10 | follow-the-action camera, x-ray cutaway, step-by-step action beats, light comic touch on animals only |
-| Shared practice ("why do Christians…") | H5 / H10 | S5 or S1 | then-&-now match cuts, ECU of objects, warm candlelight, second-twist hidden ending |
+| Shared practice ("why do Christians…") | H5 / H10 | S5 or S1 | then-&-now match cuts, ECU of objects, warm candlelight, hidden ending (the answer is the last line; audit W2) |
 | Controversy between Christians | H6 / H8 / H3 | S11 or S4 | fair side-by-side split screen with real quotes, dates on screen, the oldest source as the reveal |
 | Moral / political issue | H8 / H3 | S7 or S4 | both sides' verses on screen, the Scripture that reframes it, a concrete solution image, last-line twist |
 | Myth-bust | H6 | S4 | source on screen, map, split screen, calm confident narrator |
@@ -296,8 +320,9 @@ other Christians or real people · anything irreverent toward holy figures.
 ---------------------------------------------------------------------------------------------------------------------------
 ## 6. Variety and learning
 - Log every video in `docs/engagement_log.md`: hook type, structure, ending, 3 signature devices, and (later) the owner's
-  numbers (viewed vs swiped away, average % viewed, biggest drop + what was on screen there).
-- Next video: choose differently unless the numbers point to a winner. Change one big variable at a time so results teach
+  numbers ("stayed to watch", average % viewed, shown in feed, biggest drop + what was on screen there). Average viewed
+  counts only the viewers who stayed. [changed 2026-12-24: was "viewed vs swiped away"; audit W22]
+- Next video: choose differently, unless three or more measured videos point the same way [audit W19]. Change one big variable at a time so results teach
   something (e.g. same structure, new hook type).
 - YouTube publishes no official Shorts benchmarks — compare with the channel's own earlier videos.
 
@@ -315,7 +340,7 @@ Updated research with confidence levels (YouTube-official / study / consensus / 
 - Kahneman et al., peak–end rule (1993 and later).
 - Berger & Milkman, "What Makes Online Content Viral?", Journal of Marketing Research 2012 — awe and arousal.
 - Green & Brock (2000, 2002) — narrative transportation.
-- YouTube Help: Shorts "Viewed (vs. swiped away)"; Paddy Galloway's 3.3-billion-view Shorts study; Jenny Hoyos interviews
+- YouTube Help: Shorts "Stayed to watch" (the name on the page in 2026); Paddy Galloway's 3.3-billion-view Shorts study; Jenny Hoyos interviews
   (first-frame hook, hook + last line written first, "but/so" storytelling, low reading level, rewatchability).
 - Parker & Stone, NYU talk — "but / therefore".
 - Ending/loop guides (2026-12-05, creator-marketing sources — anecdotal): asendify.co/blog/short-form-retention-editing,

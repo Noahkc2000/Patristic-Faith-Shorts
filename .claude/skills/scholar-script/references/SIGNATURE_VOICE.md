@@ -33,7 +33,7 @@ you the evidence and lets you get there a beat before he says it.
 3. Is the owner's conviction said plainly in one line?
 4. Is every fact in the ledger and every hedge in the wording?
 5. Would a pastor, a seminary teacher AND a curious sceptic each find nothing to correct and something new?
-6. Read aloud at 155 wpm: any line that trips the tongue or sounds like a sermon → rewrite.
+6. Read aloud at about 157 words a minute (our narrator, measured) [changed 2026-12-24: was "155 wpm"; audit W17]: any line that trips the tongue or sounds like a sermon → rewrite.
 
 ## 5. Professional finish
 - The narrator never stumbles, never rushes (letters/s check per sentence; regenerate a line that runs fast).

@@ -1,5 +1,7 @@
 # ENGAGEMENT PLAYBOOK — Apostolic Faith Animated (owner request, 2026-12-03)
 
+> 2026-12-24: this is the older process file, kept whole. The path and the numbers that win are on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. Where this file differs from it (line 1 of 12 to 15 words, where the answer goes, the endings, hashtags), the card wins.
+
 **2026-12-05: read `docs/CHANNEL_DIRECTION.md` first (broad Christian audience, wording table, political guardrails, HIDDEN
 ENDINGS). It wins over this file where they differ. Idea bank: `docs/VIDEO_IDEAS.md`.**
 

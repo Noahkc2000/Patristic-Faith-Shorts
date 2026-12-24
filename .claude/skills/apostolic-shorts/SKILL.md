@@ -66,7 +66,7 @@ Files in this skill (open them when the step needs them):
 - **`references/ENGAGEMENT_TOOLBOX.md` — the MENU of engagement/retention methods (12 hooks, 12 structures, endings, script
   devices, ~60 visual devices with evidence level, when to use / avoid). Choose per script; vary between videos
   (`docs/engagement_log.md`). Command: `/engage <idea>`.**
-- **`references/ENGAGEMENT_PLAYBOOK.md` — READ FIRST for every NEW video (owner, 2026-12-03): turns the owner's idea into an
+- **`references/ENGAGEMENT_PLAYBOOK.md` — READ FIRST for every NEW video (owner, 2026-12-03) (2026-12-24: read `docs/ideas/SCRIPT_AND_HOOK_CARD.md` FIRST; where the playbook differs from that card, the card wins): turns the owner's idea into an
   engaging brief + script (surprise core, 3 hooks, open loops, scorecard ≥16/20) and plans visual retention (change every
   1.5–3 s, say-it-see-it, pacing curve, speed ramps, shot-by-meaning, reaction cuts, loop ending, retention audit).**
 - `references/ACTING_AND_ENVIRONMENTS.md` — the owner's full acting + environment guide (mood tables, FACS-style expression
@@ -94,7 +94,7 @@ conviction said plainly, sources shown. Reused rig/style/intro is fine; the bulk
 ## 1. Workflow (in order)
 **Stage map (2026-12-10): `docs/VIDEO_PIPELINE.md` lists every skill/command/tool per stage with its evidence; the
 skill_router hook shows the rows for each request — use every row that applies.**
-1. **Script** — follow `references/ENGAGEMENT_PLAYBOOK.md` §1–2 (brief, 3 hooks, scorecard) → length chosen per idea in 30–55 s (≈ 75–135 words; owner 2026-12-06) — was ~125–145 words, 45–62 s, credible,
+1. **Script** — follow `references/ENGAGEMENT_PLAYBOOK.md` §1–2 (brief, 3 hooks, scorecard) (2026-12-24: read `docs/ideas/SCRIPT_AND_HOOK_CARD.md` FIRST; where the playbook differs from that card, the card wins) → length chosen per idea in 30–55 s (≈ 75–135 words; owner 2026-12-06) — was ~125–145 words, 45–62 s, credible,
    theologically precise, with sources. Owner approves.
    Then the **CLARITY PASS** (`references/CLARITY_PASS.md`): answer its 8 stranger questions, fix every gap (usually one
    short plain line), and show the owner the "Clarity check" block with the script. Re-check on the draft (captions only).
@@ -103,7 +103,7 @@ skill_router hook shows the rows for each request — use every row that applies
 3. **Word timings** — `python3 tools/stt.py voice.mp3 src/data/<name>_words.json`. Then check speaking speed per sentence
    (letters/s); a sentence far faster than the rest sounds glitchy → re-generate just that sentence (LESSONS: Voice).
 4. **Lip sync** — `tools/lipsync.sh public/<name>/voice.mp3 voiceover/scripts/<name>.txt src/data/<name>_mouth.json` → `viseme`.
-5. **Shot list** (`shotlist.yaml`) + the retention audit table (ENGAGEMENT_PLAYBOOK §4): per shot id, start/end word, framing, angle, camera move + easing, transition, SFX, and per
+5. **Shot list** (`shotlist.yaml`) + the retention audit table (ENGAGEMENT_PLAYBOOK §4; the card `docs/ideas/SCRIPT_AND_HOOK_CARD.md` wins where they differ): per shot id, start/end word, framing, angle, camera move + easing, transition, SFX, and per
    character: `emotion` (a reference name below), `intensity`, `reason` (MANDATORY, from the narration line), `gaze`,
    `gesture`, `speaking`. Run the **director pass** (§2.4) and show the owner the table.
 6. **Samples** — WAIVED by the owner (2026-12-05: "render with no stops"). Instead run the FRAME CRITIC (`../frame-critic/`) on

@@ -3,6 +3,20 @@ name: christian-storytelling-master
 description: Christian channel (Lampstand) — THE STORY LAYER of every Short: the one fixed BEAT SHEET that turns an idea into a story and that the 2D animation is built from. Load it for every new script, rewrite, re-cut, beat map or shot table, inside /engage (step 5a2), before any voiceover is recorded and before any scene code, and whenever the owner says story, storytelling, script, hook, stakes, pacing, "boring", "reads like a list", "preachy", "the ending is weak", "show don't tell". Six pillars — a reverent hook by 3 s; BUT / THEREFORE links, never "and then"; a want, a stake and a human struggle taken from the text (accurate, reverent, Orthodox in substance, never labelled); four fields a beat, [TIME / BEAT] [VOICEOVER] [2D VISUAL & CHARACTER ACTING] [SFX & PACING], where the voice never repeats the picture; fast-then-hold rhythm with a small payoff every 10 to 15 s; the answer as the last line, looping into frame 0. Checker tools/qa_story.py (85 or more, no FAIL). It binds the older script, hook, picture, face and sound skills and replaces none of them.
 ---
 
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. One beat sheet per video: `docs/<video>/beats.md`. Start it with `python tools/qa_story.py --template <video>`.
+2. Fill the spine first: the question, the kind of tension, the answer, who, want, stake, struggle.
+3. Write the last line first: the answer, 10 words or fewer, what IS.
+4. 9 to 13 beats in 45 s. Each beat has four fields: time and link, voiceover, picture and acting, sound and pace.
+5. Every beat after the first is linked BUT or THEREFORE, with its reason. AND is a fault.
+6. A want and a stake are known by 8 s, in the picture if not in the voice.
+7. The voice gives what the picture cannot. The picture gives what the voice does not say.
+8. A small answer at most every 15 s. A HOLD and a silence before the reveal. The answer is the last line.
+9. Check: `python tools/qa_story.py <video>` (85 or more, no FAIL), then the eight tests by eye. Show the owner THE STORY IN ONE BLOCK.
+10. No voiceover and no scene code before the sheet passes. The whole path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+
+
 # Christian Storytelling Master: the story layer and the beat sheet
 
 Owner (2026-12-22): *"create or upgrade a dedicated storytelling skill ... specifically engineered for a high-retention
@@ -144,7 +158,7 @@ on screen all say the same ONE thing, on purpose, so a viewer with the sound off
 costs nothing there. Beat 1 is line 1 and its picture: it ends at the first cut (over 5 s warns).
 **Detail lives in:** instant-question · swipe-stopper (FIRST_2_DEVICES, OPENING_GATE, PLAYBOOK_0_7S) ·
 HOOK_MASTER_SKILL.md. Their numbers still apply: line 1 has 8 words (11 at most); the question is open by 2 s;
-something is happening by 1 s; the first cut comes at 2.0 to 2.8 s and keeps the same subject; the first proof is on
+something is happening by 1 s; the first cut comes when the chosen hook length says (standard: 2.0 to 2.8 s) and keeps the person the video opened on (`python tools/qa_firstcut.py`) [changed 2026-12-24: was "at 2.0 to 2.8 s" for every video; audit W11]; the first proof is on
 screen by 7 s. `qa_story.py` shows these numbers and takes no points for them, because the older tools already do.
 
 ### Pillar 2 · BUT / THEREFORE, never "and then"
@@ -359,3 +373,11 @@ Six videos have numbers. Two have a curve. A rule needs three videos that agree 
 
 **One change per video.** Log a prediction before the upload. When a curve comes in, read it with
 `tools/retention_sheet.py` and write here which pillar it speaks to.
+
+## HONEST LIMITS, ADDED 2026-12-24 (after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- The causal chain (BUT, THEREFORE) is the best-supported pillar: events tied by cause are recalled better (r = 0.29), and a scrambled order costs about d = 0.44. All of that is memory and understanding. Nobody has tested it on staying.
+- The clocks (a link every 8 s, a small answer every 15 s, a want by 8 s, a turn at 60 to 75 %) have no source. They are working numbers that keep a sheet honest.
+- The ending rule has the most behind it: three of our own videos lost viewers after an early answer, and people judge an experience by its peak and its end (r = 0.58 across 174 effects). Length hardly matters to that judgement.
+- "The voice and the picture each give what the other does not" matches the strongest finding on words and pictures: the same sentence heard and shown at once does nothing or harms, and a few different key words help.
+- A story score of 85 says the sheet is well formed. It does not say viewers will stay: none of the six pillars is proven on our own videos yet.

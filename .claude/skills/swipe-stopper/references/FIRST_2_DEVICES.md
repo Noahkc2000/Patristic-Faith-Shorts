@@ -16,8 +16,9 @@ reason to stay. Family (what the opening is ABOUT) was already rotated. What was
 
 By two seconds the viewer must be holding a question they cannot answer yet. One of these two must be true:
 
-1. **A question is on screen from frame 0** (7 words or fewer, ends with a question mark, about something the viewer
-   already knows). This is the Instant Question (`.claude/skills/instant-question/`). It is the default.
+1. **A question is on screen from frame 0** (5 words or fewer is the aim, 7 the limit; NOT line 1 again; never a bare
+   yes/no question; ends with a question mark, about something the viewer already knows). [changed 2026-12-24: was "7 words
+   or fewer"; audit W4, W23] This is the Instant Question (`.claude/skills/instant-question/`). It is the default.
 2. **A gap word is HEARD by 2.0 s**: a word that says something is not as expected (never, nobody, missed, wrong, only,
    hidden, secret, stolen, except, lost, refused, missing, really, but, why, how; the full list is `GAP_WORDS` in
    `tools/hook_scorecard.py`, and the plan may name its own as `"gap_word"`). A plain fact with a number in it is not a gap.
@@ -103,7 +104,8 @@ is empty, this is what the plan is.
 - Never the same DEVICE as either of the last two videos; no device more than twice in the last six.
 - Never the same family + device pair as any of the last eight.
 - `python tools/pick_opener.py --type <type> --devices` lists the devices that fit, marks the blocked ones and ranks the
-  rest by how well their past uses held. It reads "device <id>" from the Frame-0 column of `docs/opener_log.md`.
+  rest by past results. Trust that order only for a device that three or more measured videos used; until then rotate for
+  variety. [changed 2026-12-24: was "by how well their past uses held"; audit W19] It reads "device <id>" from the Frame-0 column of `docs/opener_log.md`.
 - Log it: the Frame-0 cell of the video's row starts with `device <id> ·`. The hook lab's `--log` writes it by itself
   when the picked candidate has a `device`.
 
@@ -132,7 +134,7 @@ Four numbers are not a law. A device gets a "works" or "does not" mark only afte
 5. Do the words sit outside the top 8 %, the bottom 22 % and the right 15 % below mid-height, and off the face?
 6. Is the frame bright and clear (luma 55 or more, range 120 or more), with one focal colour?
 7. Do the picture, the words on screen and the first spoken line say ONE thing (they share a word or a subject)?
-8. Does the first cut (2.0 to 2.8 s) KEEP the subject and add the first proof by 7 s?
+8. Does the first cut (at the time the hook length says) [changed 2026-12-24: was "2.0 to 2.8 s"; audit W11] KEEP the subject and add the first proof by 7 s?
 9. Is it different from the last two videos in family AND device?
 10. Is it honest: will the last line answer the question on screen?
 

@@ -3,6 +3,20 @@ name: retention-script
 description: Write (or rewrite) the SCRIPT of any Short on either channel for high engagement and long watch time, designed together with the animation — load it for every new script, hook, rewrite or re-record, inside /engage (Christian) and original-shorts-storyteller (Stickman), and whenever the owner says script, watch time, retention, engagement, "people swipe", "drop-off". Gives the evidence-based rules (curiosity gap at the half-known sweet spot, but/therefore causal chains, one picture per sentence, refrains the viewer predicts, nothing ending-shaped before the payoff), the second-by-second retention map from the owner's own curves, the script-as-shot-table format, the pre-recording scorer tools/qa_script.py, and the post-upload learning loop. Channel skills still decide VOICE and RULES; this skill decides STRUCTURE.
 ---
 
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. Christian channel: the script is written as ONE beat sheet (skill christian-storytelling-master). This skill is the craft behind it.
+2. Pick a familiar story with one hidden, checkable detail. Score the idea before writing: `python tools/idea_score.py`.
+3. Write the last line first: the answer, 10 words or fewer, what IS.
+4. Line 1 is 8 words or fewer (11 at most). It opens a gap. It does not label the subject.
+5. Every beat happens BECAUSE of the one before: "but" or "therefore", never "and then".
+6. One picture per sentence. Say a thing when you show it. Never put the same sentence on screen and in the voice.
+7. Pay a small answer on the way, at most every 15 s. Put the TURN at about 60 to 75 %.
+8. Christian channel: the answer is the LAST line. Nothing ending-shaped comes before it, and nothing comes after it.
+9. Check: `python tools/qa_script.py <script> --answer "..."` (85 or more, no FAIL). Budget 157 words a minute (seconds x 2.6).
+10. The whole path, with every number that wins: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+
+
 # Retention Script — know before recording whether people will stay
 
 Owner (2026-12-10): *"write scripts to go along with your animated skills of engagement … knowing ahead of time what would
@@ -16,14 +30,17 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 ## 1. The seven laws (why people stay)
 1. **Half-known beats unknown** [R: Kang 2009, replicated]. Curiosity peaks when viewers partly know the answer. Best topic =
    a story they know + a detail they never noticed. Test: can a viewer say "I know this story" AND "wait, I never saw that"?
-2. **A gap they can feel closing** [R: Loewenstein; Ovsiankina]. One question is open at every second — never zero (they leave)
+2. **A gap they can feel closing** [R: Loewenstein, curiosity about a half-known thing; unfinished tasks are NOT remembered better, 2025 meta-analysis] [changed 2026-12-24: was "[R: Loewenstein; Ovsiankina]"; audit W13]. One question is open at every second — never zero (they leave)
    and never more than 2–3 at once (they get lost). The gap widens first (line 2), then narrows in steps, and closes on the last line.
 3. **But / therefore, never "and then"** [C: Parker & Stone]. Every beat is caused by the last one or reverses it. A beat you can
-   delete without breaking the chain gets deleted.
+   delete without breaking the chain gets deleted. [2026-12-24: well supported for memory and understanding (events tied
+   by cause are recalled better); never tested on whether viewers stay; audit W24]
 4. **A story carries the point** [R: narrative transportation]. A person, a place, a choice, a consequence. Explanation lines
    only between story beats, one at a time.
 5. **Every sentence is a picture** [R: concreteness; C: say-it-see-it]. Nouns you can draw and verbs you can see. If the
    animator can't draw a sentence, rewrite it. One sentence ≈ one shot ≈ 1.5–3 s.
+   A rule for clarity and for the ear, not a proven way to hold viewers (long sentences, few picture words):
+   [2026-12-24: our own two curves (24 sentences) did not show this]
 6. **Let them work it out** (the owner's first aim). Use a refrain or pattern the viewer can PREDICT ("He gets up." ×3), then
    confirm it with evidence ("Matthew writes the same words three times"). Discovery holds better than being told.
 7. **Nothing ending-shaped before the end** [O: prayer −23 points]. No line before the payoff that sounds final ("It didn't.",
@@ -32,17 +49,16 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
 ## 2. The retention map (second by second, from the owner's own curves)
 | Where | What the script must do | Measured reason |
 |---|---|---|
-| 0–3 s | Hook stack: the picture, line 1 (≤ 8 words) and the on-screen text say one tension (swipe-stopper family) | 1 in 3 decide in the first second |
-| 3–7 s | Line 2 WIDENS the gap; never answer the hook. **Christian channel (2026-12-16): the FIRST PROOF lands by ~5 s (≤ 7 s)** — a checkable fact ON SCREEN (a ledger, a verse card, a crossed-out date), never set-up or a role-play; the first cut keeps the hook's subject. Write the PROMISE NOTE in `docs/<video>/hook_plan.json`: promise · first proof ≤ 7 s · second instalment 12–18 s · answer 60–75 % · paid = last line. Score it: `tools/hook_scorecard.py` (≥ 85) — swipe-stopper `references/PLAYBOOK_0_7S.md` | Joseph's proof at 2.9 s → 70.3 % stayed; Forgive's first insight at 12.5 s → 50–59 %; canon answered at 3.9 s → −30 points 4–8 s |
+| 0–3 s | Hook stack: the picture, line 1 (≤ 8 words) and the on-screen text say one tension (swipe-stopper family) | the opening is where most viewers are lost; YouTube does not say how many seconds "stayed to watch" covers [changed 2026-12-24: was "1 in 3 decide in the first second"; no primary source; audit W13] |
+| 3–7 s | Line 2 WIDENS the gap; never answer the hook. **Christian channel (2026-12-16): the FIRST PROOF lands by ~5 s (≤ 7 s)** — a checkable fact ON SCREEN (a ledger, a verse card, a crossed-out date), never set-up or a role-play; the first cut keeps the hook's subject. Write the PROMISE NOTE in `docs/<video>/hook_plan.json`: promise · first proof ≤ 7 s · second instalment 12–18 s · TURN at about 60 to 75 % · the ANSWER = the last line [changed 2026-12-24: was "answer 60-75 %"; audit W2]. Score it: `tools/hook_scorecard.py` (≥ 85) — swipe-stopper `references/PLAYBOOK_0_7S.md` | Joseph's proof at 2.9 s → 70.3 % stayed; Forgive's first insight at 12.5 s → 50–59 %; canon answered at 3.9 s → −30 points 4–8 s |
 | 4–20 s | Only action + a new visible fact every ~2 s; no context, maps, dates, document close-ups (unless they ARE the proof); every beat joined by but/therefore, in causal order (intact causal order raises transportation, d = .44) | the decision zone (prayer/canon curves) |
-| ~12–18 s | (40–55 s videos) the SECOND instalment: a new concrete fact/picture that widens the gap again — the first wave of doubt arrives here (FIRST_2_SECONDS_RESEARCH E8) | vendor curves: ~60 % left at 15 s; Forgive v10 −9 at 16–20 s |
-| 35–60 % | RE-HOOK: a new fact or question that reframes ("Three times, Matthew writes the same words") | the sag |
-| 60–75 % | The ANSWER, in one plain line the viewer half-guessed | "I got it" moment |
-| ↑ SUPERSEDED for the Christian channel (2026-12-20 Forgive's curve; 2026-12-22 skill christian-storytelling-master) | **The TURN sits at 60–75 %. The ANSWER is the LAST line.** A video that answered its question here lost twice the expected viewers on its last line | the row above is kept for the other channels and for history |
-| 75–95 % | SECOND TURN: a bigger reveal opened by the answer ("But the Bible does give him one word.") | viewers learn the end isn't where it seems |
+| ~12–18 s | (40–55 s videos) the SECOND instalment: a new concrete fact/picture that widens the gap again — the first wave of doubt arrives here (FIRST_2_SECONDS_RESEARCH E8) | a vendor figure with no method (about 60 % left at 15 s): do not plan by it [changed 2026-12-24: no primary source; audit W13]; our own: Forgive v10 −9 at 16–20 s |
+| 35 to 60 %, optional | RE-HOOK, only if the story needs one: no fixed percent is proven [changed 2026-12-24: was "35-60 % RE-HOOK" as a fixed step; audit W15]. A new fact or question that reframes ("Three times, Matthew writes the same words") | the sag |
+| about 60 to 75 % | **The TURN: the step that changes the story.** A planning default, not a measured law. The ANSWER to the opening question is the LAST line; small answers to small questions are paid on the way [changed 2026-12-24: was "60-75 % The ANSWER, in one plain line"; audit W2. Other channels may still answer here] | Forgive answered its question here and lost twice the expected viewers on its last line |
+| 75–95 % | What the TURN sets off: a bigger step of the SAME story ("But the Bible does give him one word."). The opening question stays open; no new question in the last 12 s [changed 2026-12-24: was "SECOND TURN: a bigger reveal opened by the answer"; audit W2] | Forgive and three cold reads of Bury: a second question after the answer sounds like a slogan |
 | last line | PAYOFF ≤ 10 words, echoes line 1 (loop seam), no wrap-up; the peak line and the payoff are ONE beat | prayer lost viewers before a late payoff |
 
-**Pace (Christian channel, 2026-12-16):** Marcus at 150–165 wpm with real 0.3–0.5 s pauses before key lines. Older adults
+**Pace (Christian channel, 2026-12-16):** Marcus at about 157 words a minute (measured on our narrator; a taste, not a limit) with real 0.3–0.5 s pauses before key lines [changed 2026-12-24: was "150-165 wpm"; audit W17]. Older adults
 lose comprehension at fast speech (Murphy 2023, ≈ 330 per arm) and gain from pauses; never speed up or time-stretch a line.
 Don't justify open loops with "Zeigarnik" (failed to replicate, 2025 meta-analysis) — they work through curiosity about a
 half-known answer. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
@@ -50,22 +66,23 @@ half-known answer. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
 ## 3. Writing order (every script)
 1. **Angle**: state the familiar story + the hidden detail in one line (law 1). If there is no hidden detail, find another idea.
 2. **Last line first** (≤ 10 words; share a word or image with line 1 for the loop).
-3. **Hook**: run `python3 tools/pick_opener.py`, write 3 options inside the family, pick one (HOOKS.md tests).
+3. **Hook**: run `python tools/pick_opener.py`, write 3 options inside the family, pick one (HOOKS.md tests).
 4. **The chain**: list the beats as `BUT …` / `THEREFORE …`. Under each beat, write the viewer's open question at that moment.
 5. **Lines**: one picture each; vary lengths (short-short-long); present tense for story scenes; names tagged once; numbers concrete.
 6. **Script-as-shot-table**: write every line WITH its picture · camera · on-screen text · sound · device (the table in
    `docs/joseph/script.md` is the model). No picture → rewrite the line, before any recording.
-7. **Score it**: `python3 tools/qa_script.py voiceover/scripts/<name>.txt --answer "<phrase that answers the hook>"`
+7. **Score it**: `python tools/qa_script.py voiceover/scripts/<name>.txt --answer "<phrase that answers the hook>"`
    (`--stickman` for that channel) → ≥ 85 and no FAIL. Then the Clarity check (Christian) or the storyteller self-check (Stickman).
 8. **Read it aloud once, muted picture in mind**: does each sentence change what the viewer sees?
 9. After the voice: `tools/tighten_vo.py` → `tools/qa_pacing.py` (real timings replace the estimate).
 
 ## 4. Line craft (quick list)
-- Line 1 ≤ 8 words, concrete (a name, a number or a picture), no banned opener; line 2 escalates.
-- **Front-load line 1 (2026-12-10):** the word that opens the gap (never, no, didn't, killed, the name, the number) is
-  heard by ~1.0–1.2 s — start ON the stake, not a lead-in ("Joseph never says a word." not "The man who raised Jesus never
-  speaks."; "Constantine picked your Bible. Or did he?" not "You've probably heard Constantine picked…"). The headline on
-  frame 0 uses the same words (swipe-stopper references/FIRST_2_SECONDS.md §4).
+- Line 1: 8 words or fewer is the aim, 11 is the limit [changed 2026-12-24: was "Line 1 ≤ 8 words"; audit W1]; concrete (a name, a number or a picture), no banned opener; line 2 escalates.
+- **Front-load line 1 (2026-12-10):** the word that opens the gap (never, only, missed, wrong) is heard by 2.0 s, or the
+  question is on screen from frame 0. Earlier was not better on our videos [changed 2026-12-24: was "heard by ~1.0-1.2 s"; audit W10]. Start ON the stake, not a lead-in ("Joseph never says a word." not "The man who raised Jesus never
+  speaks."; "Constantine picked your Bible. Or did he?" not "You've probably heard Constantine picked…"). On
+  screen from frame 0: the question, 5 words or fewer is the aim and 7 the limit, in words that are NOT line 1 again
+  [changed 2026-12-24: was "The headline on frame 0 uses the same words"; audit W4].
 - Max ~20 words a sentence; never three sentences over 14 words in a row.
 - Kill fog words (significance, concept, essentially, ultimately, profound, aspect, meaning).
 - Use rhythm: three short beats, then a longer one; one deliberate pause (`...`) only right before the payoff word.
@@ -76,8 +93,10 @@ half-known answer. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
 ## 5. Predict, then learn (the loop that makes this master-level over time)
 1. Before recording: the qa_script score + the retention map. Write a one-line PREDICTION into the video's `docs/<video>/script.md` (copied into `docs/engagement_log.md` when it ships)
    ("expect the dip at the Luke line ~31 s").
+   [2026-12-24: also log the "stayed to watch" guess with `python tools/predict_log.py`. A script or hook score is a
+   checklist of practices, not a forecast; the plain guess for any video is 57 to 70 %; audit W21]
 2. After upload (≥ 1,000 impressions): the owner's retention screen recording →
-   `python3 tools/retention_from_recording.py <rec.mp4> src/data/<name>_words.json --dur <s> --stayed <%>` → which LINE each
+   `python tools/retention_from_recording.py <rec.mp4> src/data/<name>_words.json --dur <s> --stayed <%>` → which LINE each
    drop sits on + the diagnosis (hook / coherence / slow bleed / mid-clip cliff / end drop; `tools/diagnose_retention.py`
    works from typed numbers too).
 3. Compare with the prediction; add one row to §6 and, if a checker rule missed it, add the rule to `tools/qa_script.py`.
@@ -87,7 +106,7 @@ half-known answer. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
 |---|---|---|---|
 | Canon | 64.0 | steep loss 4–8 s after "He didn't." at 3.9 s | never answer the hook before ~8 s (qa_script S9) |
 | Prayer | 63.3 | −23 points after "It didn't." at 47.5 s, before the payoff | nothing ending-shaped before the payoff (S12) |
-| War | 64.5 | middle held (65–81 % viewed) | first-second swipes are the main loss → swipe-stopper |
+| War | 64.5 | middle held (65–81 % viewed) | the main loss is at the opening (YouTube does not publish which seconds) → swipe-stopper [changed 2026-12-24: was "first-second swipes are the main loss"; audit W13] |
 | Joseph | 70.3 | 167 % start (replays), 95 % at 12 s, last 40 % almost flat (−0.43 points/s), end 69 %; the predicted dip at the Luke line never came | a refrain the viewer predicts + a late promised reveal ("one word") holds the end; a late answer is fine when small pieces are paid all the way (watch rule, 1 video) |
 | Forgive (v10) | 59.1 | −16 at 4–6 s when the first cut left Jesus for a stranger; knee 16–20 s when a second parable restarted with a number dump; −0.95 points/s over the last 40 % (four citations in 18 s); −5 in the last 4 s | keep the hook's SUBJECT on screen through the first cut; never restart the story after its point has landed; late lines must be new events or turns, not citations (watch rules, 1 video) |
 
@@ -102,6 +121,7 @@ Angle: everyone knows Joseph from Christmas; nobody notices he never speaks. Las
 (echoes "Jesus" in line 1). Chain: never speaks → BUT his bride is pregnant → THEREFORE he plans to leave → BUT an angel says
 take her → he gets up → BUT Herod → he gets up → Herod dies → he gets up → re-hook: Matthew's same word three times → even at
 twelve, Mary speaks → answer: he doesn't say, he gets up → second turn: one word → payoff: Jesus. Full table: `docs/joseph/script.md`.
+[2026-12-24: read "answer" in this older example as the TURN. In a new script the answer to the opening question is the LAST line; audit W2]
 
 
 ## Christian scripts: `--christian` (2026-12-16)
@@ -143,7 +163,7 @@ Guide: docs/research/ULTRA_2026-12/29_ANALYTICS_LOOP.md.
 Load `.claude/skills/instant-question/` with this skill. A script is now written to six moves: ASK (0 to 2 s, the question
 on screen), GUESS (2 to 4 s, the answer most people would give), CRACK (by 7 s, one proof that the guess is wrong or not the
 whole story), STAIRCASE (two small questions, each ANSWERED, each answer opening the next with "but" or "so"; a small win
-about every 12 seconds), TURN (60 to 75 %, new information), SNAP (the last line answers the question on screen). Law 2
+about every 12 seconds (a working number, untested)), TURN (60 to 75 %, new information), SNAP (the last line answers the question on screen). Law 2
 ("a gap they feel closing") is now planned, not hoped for: the two stairs are written in `docs/<video>/question.json`
 before the script, and `python tools/qa_question.py <video>` must pass. The voice is the guide beside the viewer ("you",
 "we", plain talk, present tense for stories, say what we do not know, end on wonder). Nothing here changes qa_script.py.
@@ -174,3 +194,12 @@ too fast; I wanted to slow things down"). Mark ONE hold-then-snap in the shot ta
 0.6 to 1.0 s where only breath and eyes move and the sound thins, then the action on the word. It pairs with the
 Silence Rule in the sound.
 
+## HONEST LIMITS (added 2026-12-24, after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- "But / therefore" is well supported for memory and understanding: events tied by cause are recalled better (r = 0.29), and a scrambled order costs about d = 0.44. It has never been tested on whether viewers stay.
+- No data exists for any position or clock: the turn at 60 to 75 %, a re-hook every 10 to 15 s, a want and a stake by 8 s. They are planning defaults.
+- The ending rule rests on three of our own videos (each lost viewers after an early answer) and on the peak-end finding: people judge an experience by its peak and its end (r = 0.58 across 174 effects), and hardly by its length.
+- On our two curves (24 sentences) sentence length and the number of picture words explained none of the losses. What cost viewers was an early answer, and a line that only announces a story over a new place.
+- The Zeigarnik effect (unfinished things are remembered better) did not hold up in a 2025 meta-analysis. The reason to keep a question open is curiosity about a half-known thing.
+- Easier wording went with more finished articles in one large study (weak: articles, not video).
+- Speech rate is taste: understanding holds up to about twice normal speed. We keep 157 words a minute because it is our narrator's measured pace, and we never time-stretch.

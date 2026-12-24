@@ -1,10 +1,12 @@
 # Engagement beyond "stayed" — comments, shares, saves, rewatches, subscribers, satisfaction
 
-What YouTube says it weighs (staff interviews, not published weights; SUSTAINABLE_CHANNEL_PLAN §3): did people choose to
-watch (viewed vs swiped), how much they watched and rewatched, and **satisfaction** — survey ratings, likes, shares,
-comments, "not interested", subscribing after watching. Viewed-vs-swiped is the most-cited Shorts signal; the exact
-thresholds online (60 % / 70 % / 80 %) are creator guesses, not YouTube's numbers. Our working target stays ≥ 70 % stayed
-and ≥ 70 % average viewed (CHANNEL_DIRECTION §8F).
+What YouTube's own Help pages name as signals (read 2026-12-24; no weights are published): choosing to watch, how long and
+how much was watched, likes, shares, comments, survey responses, "not interested" feedback, subscriptions. The Help name
+for the swipe number is **"Stayed to watch"**: the percentage of times viewers stayed past the initial seconds (YouTube
+does not say how many seconds). **Average percentage viewed** counts ONLY the viewers who stayed, so read the two
+together. No outside benchmark exists; our ordinary band is 57 to 70 % stayed. Source:
+`docs/research/TOPTIER_2026-12/03_sources/C_platform_2026.md`. [changed 2026-12-24: was "staff interviews", "viewed vs
+swiped", "target ≥ 70 % stayed"; audit W22, W13]
 
 Pick ONE extra signal per video (rotate it like the other dimensions) and design the script and picture for it.
 
@@ -15,7 +17,8 @@ Pick ONE extra signal per video (rotate it like the other dimensions) and design
 | A small disagreement Christians really have ("Was Peter wrong to draw the sword?") — fair to every side | Political party fights; anything that mocks a group |
 | An invitation to add knowledge ("Which other verse do people quote wrong?") | "Let me know what you think" |
 Placed in: the pinned comment (always) and, at most, the description — never spoken in the video (it reads as an
-ending). Reply to the first 20 comments in the first hour; heart good answers; pin a great viewer answer later.
+ending). Answer comments because it builds regular viewers; no source exists for a first-hour effect
+[changed 2026-12-24: was "Reply to the first 20 comments in the first hour"; audit W16]; heart good answers; pin a great viewer answer later.
 
 ## 2. SHARES — a line people send to someone
 Write ONE "sendable" line per video: a surprising, true, short sentence a viewer would quote to a friend ("Joseph never
@@ -25,10 +28,13 @@ never smug.
 
 ## 3. SAVES — something worth having again
 A short list or verse the viewer will want later (the 3 times Jesus prayed the same prayer; the 4 Gospels' order). Show
-it as a clean ledger/card for ≥ 1.5 s near the end of the second turn (not as the ending).
+it as a clean ledger/card for ≥ 1.5 s near the turn, before the last line, and never let it give the answer early
+[changed 2026-12-24: was "near the end of the second turn"; audit W2].
 
 ## 4. REWATCHES — a reason to see it twice
-- The loop (fixed contract) — the >100 % starts on canon and prayer show it works [O].
+- The loop (fixed contract), kept because it is good for the viewer. A replay raises the view count and watch time, not
+  engaged views or Partner Program progress, and YouTube has not said loops lift reach. [changed 2026-12-24: was "the >100 %
+  starts on canon and prayer show it works"; audit W22]
 - A detail hidden in plain sight in frame 0 that only makes sense after the payoff (spot-it participation).
 - A callback-flip payoff that changes how line 1 sounds.
 Never fake a rewatch (unreadable fast text, cut-off endings) — that hurts satisfaction.

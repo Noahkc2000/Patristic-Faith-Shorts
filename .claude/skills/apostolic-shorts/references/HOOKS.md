@@ -1,7 +1,8 @@
 # HOOKS — the hook workshop (2026-12-06)
+> **READ THIS FIRST (2026-12-24).** This file is from 2026-12-06, before the channel had six measured videos. The path a script and its opening follow, and every number that wins, is on ONE page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. Where a line here disagrees with the card, the card wins. The banned openers and the five hook tests below still stand. The worked hooks are older examples: some have a line 1 of more than 11 words or a sound effect on frame 0, which the card no longer allows.
 
-The swipe is decided in about one second ([RETENTION_RESEARCH.md](../../../../docs/research/RETENTION_RESEARCH.md) §1, §3).
-This file is the WORKSHOP for building that second. Use it with:
+The opening is judged over 0 to 7 s; YouTube does not say how many seconds "stayed to watch" covers ([RETENTION_RESEARCH.md](../../../../docs/research/RETENTION_RESEARCH.md) §1, §3). [changed 2026-12-24: was "the swipe is decided in about one second"; audit W13, W14]
+This file is the WORKSHOP for building that opening. Use it with:
 - `ENGAGEMENT_TOOLBOX.md` §hooks: the 12 hook TYPES (H1–H12). Pick one type there, then build it here.
 - `docs/CHANNEL_DIRECTION.md` §8A: the short rules.
 - `tools/qa_retention.py`: measures the result (R1–R4).
@@ -19,15 +20,15 @@ Christian-audience section: `.claude/skills/swipe-stopper/references/PLAYBOOK_0_
 
 | Time | What must already be there | Why |
 |---|---|---|
-| **0.00 s** (frame 1) | The SUBJECT on screen, large and readable at phone size. Something is MOVING. A REAL sound from a visible action. | The feed autoplays: the viewer sees frame 1 before hearing anything. A still opening looks like a paused ad. |
-| **≤ 0.30 s** | The first spoken WORD. | No breath, logo, title card or silent beat. R3 in qa_retention. |
-| **≤ 1.0 s** | The on-screen text is readable. With the picture, it states the tension on mute. | 69 % watch with the sound off in public (Verizon). |
-| **≤ 1.5 s** | The first cut, punch-in or new element. | A visible change re-captures attention. R4. |
-| **≤ 4 s** | Line 1 finishes (≤ 15 words). The gap is SPECIFIC: the viewer could say in one sentence what they want to find out. | A vague curiosity gap creates no pull (Loewenstein). |
-| **≤ 5–8 s** | Beat 2 sharpens it: a stake, a surprising detail, or proof that the video will answer. | Many viewers decide again around 3–5 s. Give them a reason to commit. |
+| **0.00 s** (frame 1) | The SUBJECT on screen, large and readable at phone size. Something is MOVING. The narrator's first word is the sound; under it at most one soft real recording of something SEEN. [changed 2026-12-24: was "a REAL sound from a visible action"; audit W5] | The feed autoplays: the viewer sees frame 1 before hearing anything. A still opening looks like a paused ad. |
+| **0.2 s** (0.3 at most) | The first spoken WORD is heard. [changed 2026-12-24: was "≤ 0.30 s"; audit W9] | No breath, logo, title card or silent beat. R3 in qa_retention. |
+| **frame 0** | The question is on screen and readable. With the picture, it states the tension on mute. [changed 2026-12-24: was "≤ 1.0 s"; audit W4] | Some viewers watch muted; no reliable percent exists. [changed 2026-12-24: was "69 % watch with the sound off"; no primary source; audit W13] |
+| **~1.0 s**, then the first cut | An unfinished EVENT in the world by about 1 s. The first cut comes when the hook length says (snap, standard 2.0 to 2.8 s, held, double) and KEEPS the person the video opened on. [changed 2026-12-24: was "≤ 1.5 s: the first cut, punch-in or new element"; audit W11] | WHO is on screen after the cut matters: `python tools/qa_firstcut.py`. R4. |
+| **≤ 4 s** | Line 1 finishes (8 words or fewer is the aim, 11 the limit). [changed 2026-12-24: was "≤ 15 words"; audit W1] The gap is SPECIFIC: the viewer could say in one sentence what they want to find out. | A vague curiosity gap creates no pull (Loewenstein). |
+| **≤ 5–8 s** | Beat 2 sharpens it: a stake, a surprising detail, or proof that the video will answer. | The first proof is on screen by 7 s: give them a reason to commit. [changed 2026-12-24: was "many viewers decide again around 3 to 5 s"; no primary source; audit W13] |
 
-**The three-way match:** picture = spoken line 1 = on-screen text. If any of the three says something different, the hook
-splits attention and gets weaker. Quick test: cover the captions and ask whether the picture alone shows the tension. Then
+**The three-way match:** the picture, spoken line 1 and the on-screen text are about ONE thing, but the text is NOT line 1
+again (voice: the claim; screen: the question it opens). [changed 2026-12-24: was "picture = spoken line 1 = on-screen text"; audit W4] Quick test: cover the captions and ask whether the picture alone shows the tension. Then
 cover the picture and ask whether the words alone show it. **Both must pass.**
 
 ## 2. Word-level rules for line 1
@@ -41,7 +42,7 @@ cover the picture and ask whether the words alone show it. **Both must pass.**
 5. **Use the viewer's own belief as the setup** (H6/H8): "You've probably heard…", but only when most viewers really have
    heard it.
 6. **Put numbers on screen as digits** ("3,000", "86", "367"). The VO says them as words (ElevenLabs version).
-7. **Keep it short**: 8–12 words is the sweet spot; 15 is the ceiling. Two short sentences beat one long one.
+7. **Keep it short**: 8 words or fewer is the aim, 11 is the limit. Two short sentences beat one long one. [changed 2026-12-24: was "8 to 12 words is the sweet spot; 15 is the ceiling"; audit W1]
 8. **Say it the way people talk**: "He didn't." works better than "This assertion is historically inaccurate."
 9. **Use no hype words**: "insane", "shocking", "you won't believe", "mind-blowing". The fact itself must surprise.
 
@@ -73,7 +74,7 @@ contrast, one face or object, a few big words)?
 |---|---|---|
 | H1 Twist-ender | "[Normal-sounding statement], [the last 2–3 words flip it]." | The normal thing, with the flip element just entering the frame |
 | H2 Tiny cause | "[Tiny thing] [huge verb] [huge thing]." | Extreme close-up of the tiny thing, mid-motion |
-| H3 Stakes question | "[Plain, deep question]?" (≤ 8 words) | One face reacting, plus the question's object |
+| H3 Stakes question | "[Plain, deep question]?" (≤ 8 words; never a bare yes/no question; a claim that opens a gap is as good) [changed 2026-12-24: limits added; audit W23] | One face reacting, plus the question's object |
 | H4 In medias res | "[Subject] [violent/decisive verb] [object]." (present-feel past tense) | The action already happening |
 | H5 You already do it | "Every [day/Sunday/Christmas] you [practice]. [Hidden origin fact]." | The practice in a modern, relatable moment |
 | H6 Myth vs truth | "You've probably heard [myth]. [Short denial]." | The myth acted out, with a ✕ landing on the false part |
@@ -95,7 +96,7 @@ contrast, one face or object, a few big words)?
   the fast part.
 - **R-D Split contradiction**: two halves of the frame showing A and B (water→blood | water→wine), each half moving. Or a
   match cut at ~1 s.
-- **R-E Number slam**: the digits land with a physical sound (a stone set down, a stamp), with the counted things behind
+- **R-E Number slam**: the digits land under the voice alone, no thud or stamp hit under the hook sentence [changed 2026-12-24: was "land with a physical sound"; audit W5], with the counted things behind
   them (3,000 figures in silhouette).
 - **R-F Scripture spotlight**: an open codex page with ONE phrase lighting up (`"FAITH ALONE"` highlighted), plus the
   verse reference. It proves the claim at once and serves "Scripture on screen in every video".
@@ -104,24 +105,26 @@ a logo.
 
 ## 6. On-screen text for mute viewers (hook and labels)
 
-- **The hook text is 2–5 words, at most 2 lines**, with ≤ 14 characters per line at the 112 px caption size. The key word
+- **The hook text is the question: 5 words or fewer is the aim, 7 the limit, NOT line 1 again, at most 2 lines** [changed 2026-12-24: was "2 to 5 words"; audit W4], with ≤ 14 characters per line at the 112 px caption size. The key word
   is in yellow `#FFD93B`.
-- **It appears on frame 1 or with the first word**, is readable by ~1 s and stays ≥ 1.2 s. One text element at a time, in
+- **It is on screen and readable from frame 0** [changed 2026-12-24: was "on frame 1 or with the first word"; audit W4] and stays ≥ 1.2 s. One text element at a time, in
   the top third, never on a face, never in the bottom 22 %.
 - **Use the words-per-second budget**: a phone viewer reads about 3–4 words per second. A label stays at least
   `0.3 s × words + 0.4 s`.
 - **Labels for names, dates and verses are tiny and factual** ("ATHANASIUS · AD 367", "JOHN 8:6"). They prove credibility
   on mute. Show a verse reference within the first 5 s whenever the hook claims something about Scripture.
-- **The captions ARE the hook text** in most videos (bold standard). When a separate hook card is used (e.g. "NOT
-  CONSTANTINE"), hide the caption for that phrase. Never show the same words twice.
+- **The question is its own headline**, and the word captions stay off while it is up. Never show the same words twice.
+  [changed 2026-12-24: was "the captions ARE the hook text in most videos"; audit W4]
 
 ## 7. Re-hooks and loops inside the video
 
-- **Micro-loops**: every 8–12 s, end a beat on a small open question that the next beat answers ("So who did choose
-  them?"). Keep them specific, never "but wait, there's more".
-- **Re-hook at ~40–50 %**: a new, sharper question or a counter-intuitive fact. This is where the retention graph usually
-  sags.
-- **Second twist at 60–75 %**: the fact that reframes everything before it. The last line then lands it.
+- **The chain**: every beat is CAUSED by the one before. A BUT or THEREFORE at most every 8 s (12 fails) and a small answer at
+  most every 15 s (20 fails): working numbers, untested. Keep the small questions specific ("So who did choose them?"), never
+  "but wait, there's more". [changed 2026-12-24: was "micro-loops every 8 to 12 s"; audit W15]
+- **A re-hook at a fixed percent is optional**: use one when the story brings a sharper question. [changed 2026-12-24: was
+  "re-hook at 40 to 50 %"; audit W15]
+- **The TURN at about 60 to 75 %** (a planning default): the step that changes the story. The ANSWER to the opening question
+  is the LAST line, and nothing answers it earlier. [changed 2026-12-24: was "second twist at 60 to 75 %"; audit W2]
 - **Loop seam**: write the last line so that frame 1 and line 1 read as its continuation, or as the question it answers.
   Example (canon): "…He wrote down what the churches had already been reading for two hundred years." → loops to "You've
   probably heard Constantine picked the books of the Bible." The visual seam matches (same place, same colour, the camera
@@ -185,10 +188,10 @@ a logo.
 - [ ] Hook type chosen in ENGAGEMENT_TOOLBOX, different from the last video's (engagement_log)
 - [ ] 3 options written. Each passes the mute, one-second, so-what, promise–payoff and honesty tests. The choice is
       explained.
-- [ ] Line 1 ≤ 15 words, the strange noun in the first 5 words, no banned opener
-- [ ] Frame-1 recipe named (R-A…R-F), with motion and a real sound at 0.0 s
-- [ ] Hook text 2–5 words, readable by 1 s, verse or date label by 5 s
-- [ ] First change by 1.5 s; beat 2 by 5–8 s
-- [ ] Micro-loops every 8–12 s, re-hook at 40–50 %, second twist at 60–75 %
-- [ ] Last line pays the hook's gap and loops into frame 1
-- [ ] After the render: `python3 tools/qa_retention.py final.mp4 src/data/<name>_words.json` scores ≥ 85 with no FAIL
+- [ ] Line 1: 8 words or fewer is the aim, 11 the limit [changed 2026-12-24: was "≤ 15 words"; audit W1], the strange noun in the first 5 words, no banned opener
+- [ ] Frame-1 recipe named (R-A…R-F), with motion; the narrator's first word is the sound, heard by 0.2 s [changed 2026-12-24: was "a real sound at 0.0 s"; audit W5]
+- [ ] The question on screen from frame 0, 5 words or fewer (7 at most), NOT line 1 again [changed 2026-12-24: was "2 to 5 words, readable by 1 s"; audit W4]; verse or date label by 5 s
+- [ ] An unfinished event by about 1 s; the first cut KEEPS the opening person; first proof on screen by 7 s [changed 2026-12-24: was "first change by 1.5 s; beat 2 by 5 to 8 s"; audit W11, W14]
+- [ ] Every beat caused by the one before, small answers on the way, the turn at about 60 to 75 % [changed 2026-12-24: was "micro-loops every 8 to 12 s, re-hook, second twist"; audit W15, W2]
+- [ ] The last line IS the answer to the opening question (10 words or fewer) and loops into frame 1
+- [ ] After the render: `python tools/qa_retention.py final.mp4 src/data/<name>_words.json` scores ≥ 85 with no FAIL

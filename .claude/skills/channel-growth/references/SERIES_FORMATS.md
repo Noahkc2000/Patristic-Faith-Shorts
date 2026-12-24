@@ -1,8 +1,9 @@
 # Series formats for Lampstand (2026-12-16)
 
 Why series: viewers subscribe to a PROMISE ("what will the next one give me?"). Since 23 Sep 2026 YouTube lets Shorts be
-grouped into seasons and episodes with sequential playback (GROWTH_RESEARCH §A3). Both measured winners already fit a
-series: Joseph → Hidden in the Bible (70.3 % stayed), Forgive → Hard Questions.
+grouped into seasons and episodes with sequential playback (GROWTH_RESEARCH §A3). Two measured videos already fit a series:
+Joseph → Hidden in the Bible (70.3 % stayed), Forgive → Hard Questions (50 and 59.1 %). One video per series proves nothing
+about a series [changed 2026-12-24: was "Both measured winners"; audit W19].
 
 The 7 series use the SAME keys as the variation engine (`plan_variation.py --list` → series), so the variation log, the
 playlist and the Shorts season always agree. Rules (variation-engine DIMENSIONS §1): never the same series 3 times in a
@@ -23,7 +24,8 @@ What a series is allowed to repeat (brand) vs what must change (variation):
 - **Title patterns:** "The [person/thing] Nobody Notices in [story]" · "[Person] Never Says a Word" · "Why Did [X] Do [odd detail]?"
 - **Frame-0 signature:** an extreme close-up of the small detail (an object, a hand, a word on a page) in warm light, then
   the camera pulls back to the familiar scene on the first cut.
-- **Structure tendency:** refrain-pattern, clue-trail. Answer at 60–75 %, second turn.
+- **Structure tendency:** refrain-pattern, clue-trail. Turn at about 60 to 75 %; the answer is the LAST line [changed
+  2026-12-24: was "Answer at 60–75 %, second turn"; audit W2].
 - **Comment question:** "Had you ever noticed this?" / "Which detail changed the story for you?"
 - **Episodes:** 1. Jesus Washed Judas' Feet Too · 2. The Bible Never Says Mary Rode a Donkey · 3. Why Did Jesus Write in the
   Dirt? · 4. The Name Pilate Wrote Three Times · 5. Why Was Jesus Asleep in the Storm?

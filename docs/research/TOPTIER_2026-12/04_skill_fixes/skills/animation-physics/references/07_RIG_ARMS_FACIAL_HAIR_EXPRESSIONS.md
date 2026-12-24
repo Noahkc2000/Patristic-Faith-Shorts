@@ -150,7 +150,7 @@ cos(θ ± 30°) of its width:
 - 1st-century Jewish men: short to medium hair (the one surviving male hair sample from a 1st-century Jerusalem tomb is about
   3–4 in.), beards common; long hair on men was unusual outside a vow (e.g. the Nazirite vow). Roman men of the 1st century were
   usually clean-shaven.
-- REPLACED 2026-12-24 (see object-truth/SKILL.md "4b. Character truth — the person AT THE TIME of the scene (owner, Forgive v5, 2026-12-11)"; Peter in the Gospels is a man in his prime with dark hair: `PETER_GOSPEL`): Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
+- STILL TRUE, one detail changed 2026-12-24 (see object-truth/SKILL.md "4b. Character truth — the person AT THE TIME of the scene (owner, Forgive v5, 2026-12-11)"; Peter in the Gospels is a man in his prime with dark hair: `PETER_GOSPEL`): Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
   white beard), Paul (bald crown, long dark pointed beard), John the Apostle young and beardless.
 - Women: head covered in public (mantle/veil), as in the lore files.
 

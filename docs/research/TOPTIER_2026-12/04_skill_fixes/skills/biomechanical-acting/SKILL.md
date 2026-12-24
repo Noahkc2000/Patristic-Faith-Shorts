@@ -62,7 +62,7 @@ Maintain grounded anatomical silhouettes across all stances:
 - REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): **Sitting & Kneeling:** Compress hip height smoothly (`10–14 frames`), hinge torso forward `15°–20°` during descent to keep center of gravity over the feet/knees, then straighten spine once seated. (10 to 14 frames is the fast middle part alone.)
 - **Flinch, Recoil & Fall:**
   - **Flinch (`4 frames`):** Rapid shoulder hunch upward (`+8px`), chin tuck down, elbows pull inward to protect torso, eyes snap shut.
-  - REPLACED 2026-12-24 (see animation-physics/references/01_BODY_MECHANICS.md "Part A — The 15 laws of believable motion"; at most 5 %, none on holy figures): **Stumble/Fall:** Hips drop first (`gravity acceleration: frame^2`), arms windmill upward for balance, and body impacts with a `3-frame` squash compression + camera micro-shake.
+  - STILL TRUE, one detail changed 2026-12-24 (see animation-physics/references/01_BODY_MECHANICS.md "Part A — The 15 laws of believable motion"; at most 5 %, none on holy figures): **Stumble/Fall:** Hips drop first (`gravity acceleration: frame^2`), arms windmill upward for balance, and body impacts with a `3-frame` squash compression + camera micro-shake.
 
 ---
 
