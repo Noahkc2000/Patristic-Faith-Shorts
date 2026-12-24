@@ -288,10 +288,10 @@ Almost all of this is about the United States, and most of it is what people SAI
 | "The Zeigarnik effect: open loops are remembered" | No memory advantage in a 2025 meta-analysis | folklore |
 | "Post at the same days and hour" | YouTube's Help: publish time "is not known to impact a video's long-term performance" | out of date |
 | "Things coming toward the viewer grab attention, things moving away do not" | The authors took most of it back in 2005 | withdrawn |
-| "Eye contact stops the scroll", for drawn faces | Found with photographs only | folklore |
-| "Open with a question, it always wins" | Field tests are mixed to negative, and the gains are tiny | folklore |
+| "Eye contact stops the scroll", for drawn faces | Found with photographs only | not shown for drawn faces |
+| "Open with a question, it always wins" | Field tests are mixed to negative, and the gains are tiny | debated: our house style, under test |
 | "Re-hook every 10 to 15 seconds" | No primary source found | folklore |
-| "The turn belongs at 60 to 75 %" as a proven law | No data for any position. We keep it as a planning default | folklore |
+| "The turn belongs at 60 to 75 %" as a proven law | No data for any position. We keep it as a planning default | no data: a planning default |
 | "Never put spoken words on screen, the harm is 0.86" | The current figure is 0.10, and short reworded text helps | out of date |
 | "The Quiet Revival" in Britain | Withdrawn by the Bible Society on 26 March 2026 | withdrawn |
 | "The most Googled faith questions are..." | The article names no data and no method | folklore |
