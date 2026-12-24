@@ -178,7 +178,8 @@ Unchanged: `tools/phone/media.py`, `ocr.py`, `ytsim.py`, `01_raw_B_picture_pipel
 installed skill `.claude/skills/phone-screen/` is OUT OF DATE until the staged files are copied over it.
 
 Commits (on `main`, nothing pushed): `cededa7`, `52f7f3b`, `8bc2dc7`, `882f488` (first pass); `c3744df` (second pass);
-`41652c8` (version 3); and the commits of version 4, whose hashes are in the session's last message.
+`41652c8` (version 3); `f3736a7` (version 4: the nine tool files) and `e8a3e60` (version 4: this file, the staged skill,
+the pointer fix folder, the patches, the reports). A last small commit only wrote these two hashes into this line.
 
 ## FOR THE COORDINATOR (exact text, ready to paste)
 
