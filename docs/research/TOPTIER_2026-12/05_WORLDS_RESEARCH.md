@@ -240,7 +240,7 @@ That agreement is why the three upgrades below were chosen. It is still our read
 
 ## 6. The upgrades: designed, not built
 
-Design note: `05_upgrades_build.md`. Draft code, kept as text so it cannot run: `05_upgrades_wip/`.
+Design note: `05_upgrades_build.md`. (Second pass, the same day: the upgrades were BUILT, all switched off; that page now says what was built, and the draft folder `05_upgrades_wip/` is gone.)
 
 | | What | State |
 |---|---|---|

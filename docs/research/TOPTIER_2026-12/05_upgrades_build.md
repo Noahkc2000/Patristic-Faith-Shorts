@@ -1,125 +1,213 @@
-NOT BUILT INTO THE ENGINE. NOT PROVEN.
+# Four picture upgrades for the 3D sets: what was built (second pass, 2026-12-24)
 
-# Three picture upgrades for the 3D sets: a design note (2026-12-24)
+BUILT, and every one is switched OFF. No finished video changes: the golden check was run twice, after U1 to U3 and
+again after U4 (see Proof). The owner decides on each look: `05_DECISIONS_WORLDS.md`.
 
-This work was stopped before anything was rendered. No engine file was changed. There are no before and after pictures and no measured numbers. Everything below that is about how a picture will look is a plan or a sum on paper, not a result.
+The first version of this page (03:00, the same day) was a design note that said "NOT BUILT". This page replaces it.
+The design drafts in `05_upgrades_wip/` were removed: the real files are in `src/engine/light/`.
 
-The three upgrades:
-- **U1, shaped shadows.** A person throws a shadow in the shape of a person, across the floor and up the wall.
-- **U2, a lamp that lights the room.** The wall is bright beside the flame and darker far away.
-- **U3, depth air.** The far end of a lane steps back into the haze.
+U4 goes one step past the coordinator's order for the lamp ("if painted walls make rings, stop there and say so").
+The real flame DID make rings on painted walls and was stopped there (U3). U4 is a different thing, a darkness and
+not a light, built because all nine ready-made places have painted walls. It is its own switch and its own decision.
 
-U4 (crowd people read the light) was not started.
+| | The look | Switch | Where the code is | Proof sheet |
+|---|---|---|---|---|
+| U1 | A person's shadow has the person's shape | `shapeShadows` | `light/ShapedShadow.ts`, `light/ShapeCaster.tsx` | `WorldsUpgradeSheet` pages 0 to 3, 10 to 16 |
+| U2 | Far people and far walls take the air's colour | `air` | `light/DepthAir.ts` | `WorldsUpgradeSheet` pages 4 to 9 |
+| U3 | A flame that lights a room with PLAIN walls | `lampRoom3` + `lights` | `light/LampRoom3.tsx` | `WorldsLampSheet` pages 0 to 8 |
+| U4 | A lamp-lit room with PAINTED walls goes dark away from its lamps | `roomShade` | `light/RoomShade.tsx` | `WorldsLampSheet` pages 9 to 17 |
 
-## 1. What I learned by reading the engine
+One place switches U1, U2 and U4 on for a whole video: `<WorldSwitches shapeShadows air={...} roomShade>` (`light/WorldSwitches.tsx`).
+A setting on the shot itself wins over it. Frozen frames of a finished video, before and after: comp `WorldsDecisionShots`.
 
-**Does the painted material (PaintedMat) answer to a lamp?** Partly.
-- It keeps only ONE light at each spot: the one that faces the surface most squarely. It does not add lights up (`RE_Direct_Toon` in `src/engine/PaintedLight.tsx`).
-- It then draws three flat steps: shadow, middle, lit.
-- It measures every light against the strength of the set's key light. So turning the key light down does NOT darken a painted wall. The key divided by itself is always 1.
-- It ignores the lamp's colour. The colours come from the hour's preset.
-- A lamp's shadows do count: three.js takes them off the light before this code reads it. I read this in the code. I have not seen it in a picture.
-- With several lamps it picks the lamp that faces the wall most squarely, not the brightest one. That can choose a far lamp over a near one.
-- Matte and toon surfaces (`kind="matte"`, `kind="toon"`) use three.js's normal lighting, so lamps add up there as expected.
+---
 
-**How do interiors switch shadows off?** Piece by piece.
-- Walls, ceilings and beams are built with `shadow={false}` (example: `src/engine/sets/places/UpperRoom.tsx`). They do not throw shadows. They still RECEIVE them.
-- So a person's shadow can fall on such a wall.
-- But light also passes through such a wall. A person in the next room could throw a shadow through it.
-- The one-room house (`HouseRoom` in `src/joseph/JosephSets.tsx`) does not switch its walls off.
+## U1. Shaped shadows
 
-**Where does the invisible figure (the caster) go?** In the back canvas of `src/engine/Stylized3DEnvironment.tsx`, beside the line that draws `CharacterShadow`. It stands at the person's floor point.
+**What it is.** Until now every person on a 3D set stood on the same soft oval. With the switch each person gets a hidden
+3D body (a turned body shape and an oval head, never seen, it writes no colour) that the set's own key light throws on
+the floor and up the walls, the same way the buildings throw theirs. The small dark patch at the feet stays.
 
-**What does it need from the light rig?**
-- The key light must have shadows on, or a lamp must have `castShadow`.
-- The shadow map needs more dots: 4096 a side instead of 2048. `LightRig3D` has no setting for this today.
-- Props, boats and carts travel in the same list as people. `propChar3` and the boat already say `noShadow`. The goat in the crowd stories does not (`src/engine/world/Crowd3D.tsx`, line 212). It must say `shadowPose: 'ellipse'`, or it throws a person's shadow. I did not check the other animals. This edit is not in the edit file yet.
+**How to use it.**
+- A whole video: `<WorldSwitches shapeShadows>...</WorldSwitches>`. One shot: `shapeShadows` on `<Stylized3DEnvironment>`,
+  `<HeroSetShot>` or `<World3DStage>`.
+- A person who does not stand: `shadowPose: 'kneel' | 'sit' | 'lie'` on the Char3. A lying person also takes
+  `shadowHead` (the place of the drawn head, from `lieHead(cam, feet, {height, drawn, side})`).
+- Not a person (an animal, a prop, a boat, a group in one drawing): `shadowPose: 'ellipse'` or `noShadow`.
+  `crowdChars3` and `place3D` already mark theirs.
+- A person of another height: `shadowHeight` (crowd people and children get it by themselves).
 
-**A very low sun.** By the maths, a long shadow stays inside the shadow map longer than I expected, because it runs along the light's own direction. For a person at the middle of the set:
-- a 5 degree sun throws about 22 m and still fits;
-- a 2 degree sun throws about 54 m and does not fit.
+**Who gets a shaped shadow.** A person only when all of this holds: the switch is on, the set's light throws shadows,
+the person is lit by the set's key light (not by a private light direction), and the person stands inside the shadow
+area. Everyone else keeps the oval, so nothing ever loses its shadow.
 
-The real limit at a low sun is coarse steps. At 5 degrees one dot is about 8 cm long on the ground with 4096 dots, and about 16 cm with today's 2048.
+**Measured** on a frozen frame of a finished video (Nicholas, 17.0 s, the lane at night): 2.4 % of the picture changes,
+all of it on the ground beside the figure; the shadow is 28 % darker than the lit paving; the figure itself and the top
+700 rows of the frame are the same pixel for pixel. At 18.5 s (the father at his door): 3.1 % changes, on the wall and
+the ground behind the people.
 
-**The figure is drawn taller than its number.** A 1.75 m person's hair ends at about 1.90 m (measured on the golden still of the Nazareth yard). The caster uses the drawn height.
+**Limits.**
+1. The shadow area is 14 m each way round the middle of the set unless the shot's light says more (`extent`).
+   Frames of the furnace and of Goliath did not change at all: their people stand outside it.
+2. The hidden body is 3D and the drawn figure is flat. From a high camera the shadow leans a little away from the feet.
+3. The seat under a sitting person throws no shadow. A staff, a jar or a raised arm is not in the shadow either.
+4. `World3DStage` draws everyone at one height, so other heights need `shadowHeight`.
+5. A set wider than 15 m each way takes a finer shadow map (4096 dots a side) while the switch is on. I did not time it.
 
-**The default fog** starts at 12 m and ends at 35 m. Both kinds of material use the same smooth curve, so one sum works for both.
+## U2. Deeper air
 
-## 2. The designs
+**What it is.** Far walls already fade into the haze of a set. Far PEOPLE did not: a person thirty metres away was
+drawn as dark and sharp as one beside the camera. With the switch a person behind the main person takes the same share
+of haze as the wall they stand at (35 % at most). In a short set the fog itself is moved so the deepest wall sits
+at 30 to 55 % haze.
 
-### U1: `shapeShadows`
-- Turn on: `<Stylized3DEnvironment shapeShadows ... />` or `<HeroSetShot shapeShadows ... />`.
-- Per person: `shadowPose: 'stand' | 'kneel' | 'sit' | 'ellipse'` on `Char3`. The default is `'stand'`.
-- `ShapeCaster` is a flat cut-out, turned to `keyDir`. It writes no colour and no depth, so it should not be seen.
-- `CharacterShadow` gets `contactOnly`: the small dark patch at the feet stays, the long blurred oval goes.
-- `checkShapedShadow` warns, with numbers, when a shadow leaves the shadow map, leaves the picture, or turns coarse.
+**How to use it.**
+- One shot: `air={{subject, deepest}}`: metres from the camera to the main person and to the deepest wall.
+  In a hero set these may be floor spots of the plan.
+- A whole video: `<WorldSwitches air={{subject, deepest}}>`. From out there it only fades far people (it cannot know
+  whether the set inside is painted), unless `moveFog` is said for a plain set.
+- One far person the story is about: `noAir` on that Char3.
 
-### U2: `lampRoom3`
-- One lamp list gives both halves: `const room = lampRoom3({cam, t, lamps: [{at: [x, y, z]}]})`.
-- `room.light` and `room.lights` light the walls. `room.planAt(pos)` and `room.keyAt(pos)` light the people.
-- Plain set: spread `room.light` into `light`, and pass `lights={room.lights}`. Hero set: `<HeroSetShot room={room} />`.
-- It turns the key light away from every face the camera sees. It leaves a low fill. The key keeps its strength, because the painted material uses it as its ruler.
-- Paper sum for a matte wall with the lamp 0.8 m in front of it: 100 % at 1 m, about 59 to 64 % at 2 m, 38 to 47 % at 3 m, 29 to 40 % at 4 m. Settings: strength 9, fall-off 1.2. The lamp's real height above the flame was not in the sum.
-- On painted walls the sum gives two clean rings, not a smooth fall: lit to about 1.7 m, middle to about 2.8 m, then shadow. The angle of the wall makes them smaller.
-- Flicker is 3 % at most, and seeded.
+**What it does not touch.** The main person, and everyone nearer. A set whose own fog already puts 30 % or more on its
+deepest wall keeps its fog exactly (the Temple's porch, the Jerusalem street): there only the people change.
 
-### U3: `depthAir`
-- `depthAir({cam, subject, deepest, haze, strength})` gives the fog for this shot. No haze at the main person. 30 to 55 % haze at the deepest wall.
-- Plain set: `air={air}`, and `<PaintedWorld over={air.over}>` if the set is painted. Hero set: `air={{subject, deepest}}`.
-- Far people fade by the same share as their wall, 35 % at most. The share is exactly 0 up to the main person's distance.
+**Limits.** One haze colour per shot. The ink lines of far walls stay dark. A room with its deepest wall under about
+6 m should leave it off: the tool says so in its notes.
 
-### Lamp behind a head
-- `lampsBehindHeads({cam, flames, heads})` finds a flame that sits behind a head and would read as a halo.
+## U3. A flame that lights the room (plain walls only)
 
-## 3. What is written, and what is not
+**What it is.** `lampRoom3({cam, t, lamps})` switches the set's big light off and gives one real light per flame, with
+a gentle fall (the light left at 2 m is 44 %, at 3 m 27 %, at 4 m 19 %), a 3 % flicker, and the people's light plans
+from the same list of flames. With `shapeShadows` the first flame throws each person's own shape, soft and 55 % dark.
 
-In `docs/research/TOPTIER_2026-12/05_upgrades_wip/`:
+```tsx
+const room = lampRoom3({cam, t, lamps: [{at: [-1.2, 1.22, -2.2]}]});
+<Stylized3DEnvironment light={{...base, ...room.light}} lights={room.lights} shapeShadows characters={people} set={set} />
+// each person: plan = room.planAt(pos), keyDir = room.keyAt(pos), <Lit plan={plan} at={at3(cam, pos)} shadow={false} dim={0.75}>
+```
 
-| File | What it is | State |
-|---|---|---|
-| `ShapedShadow.ts.txt` | outlines, shadow check, lamp-behind-head check | its maths ran in the self-test |
-| `DepthAir.ts.txt` | the air sums | its maths ran in the self-test |
-| `LampRoom3.tsx.txt` | the lamp and the one-list helper | never run |
-| `engine_edits.py.txt` | the exact edits to `Stylized3DEnvironment.tsx` and `HeroSet.tsx` | never applied. A dry run found all 16 places |
-| `qa_light_additions.ts.txt` | sections 10, 11 and 12 for `tools/qa_light.ts` | see below |
+**Seen in pictures** (`WorldsLampSheet`): on plain walls the wall and the floor glow beside the flame and fall away
+smoothly, with no steps (page 1). Strength 9 was chosen by eye: 4.95 leaves the bottom of the frame dark (page 2),
+14.4 washes the wall out (page 3). Two flames work (page 6). People look best dimmed three quarters of the way.
 
-**The self-test.** `tools/qa_light.ts` alone printed PASS, 3,291 checks, 1 old warning. With my sections it printed 3,320 checks and 1 FAIL. The failing check was my own: I had planted a 5 degree sun as a fault, and it does fit the map. I corrected that text in the saved file (it now plants a 2 degree sun). I have NOT run the corrected version. The tool itself is back to its old state, byte for byte.
+**It does NOT work on painted walls.** The painted material (the one every hero set uses) draws light in three flat
+steps and measures every light against the set's key light. A flame becomes two rings and an orange band (page 5).
+Changing that needs `src/engine/PaintedLight.tsx`, which is not a file of this task. So `lampRoom3` is not wired into the
+hero sets. U4 is the answer for them.
 
-**Not done:** the sheet `WorldsUpgradeSheet`, its line in `src/Root.tsx`, U4, every still, every measured number, the type check, and the golden check. The golden check was waiting for the render lock and never started. So we do not know if it passes today.
+**Limits.** People do not receive each other's shadows (they are flat drawings over the set). A person standing right
+beside the flame throws a very large shadow. The strength was tuned on one room. No flame behind a head.
 
-## 4. Risks
+## U4. The room shade (painted walls)
 
-1. **The invisible caster may not behave.** It should throw a shadow while staying unseen. Only a still can prove it.
-2. **Set-built shadows may be too dark or too light** next to the wanted 35 to 55 %. On painted sets the darkness comes from the preset.
-3. **A flat cut-out is thin from the side.** With one main light it faces that light, so it is fine. With two lamps that both throw shadows, the second lamp may see its edge and throw a thin line. Let one lamp throw shadows.
-4. **A lamp lower than a head** throws the shadow up the wall and over the ceiling. It can cover the whole wall.
-5. **Painted rooms already have painted-on pools of light** (`LightPool`). With U2 on they add up, and may be too bright.
-6. **A lamp in a wall niche** lights its own wall at a grazing angle. The `out` setting moves only the light forward. The size of that move is a guess.
-7. **The haze on far people** puts a filter over the whole picture for each far person. That may slow a crowd shot.
-8. **`room` does not work with a hero-set angle that has its own `origin`** (the Temple). The lamps would be in the wrong place.
-9. **Import order.** `Stylized3DEnvironment` would import two new files from `light/`. They must stay free of imports back from it, or the two files load in a circle.
+**What it is.** Not a light. A darkness laid over the finished picture of the set, so it cannot make rings. For every
+part of the frame it asks which point of the room is seen there (the room is taken as a box), how far that point is
+from each flame, and how bright a PERSON standing there would be drawn. The set is darkened to that share. So a wall
+and the person in front of it fall off by the same rule: 1 m from a lamp 73 %, 2 m 53 %, 3 m 44 %, never under 36 %.
+Lamps add up.
 
-## 5. How to finish and prove each one
+Three details, each one found on a still and then fixed:
+- **The darkness is warm, not grey.** A cream wall under plain black turned olive. Now red keeps a little more and blue
+  a little less (`warmth`, default 0.6; 0 = plain black; under 0 = toward blue). People are not touched, so skin keeps
+  its hue.
+- **The flame stays bright, and only the flame.** Nothing within 14 cm of a flame is darkened. At 35 cm it read as a
+  pale disc on the wall.
+- **A doorway on the night is a hole in a wall, not a patch on it.** What is seen right THROUGH the opening is left as
+  painted. The opening's own sides, its top and its threshold are part of the room and go dark with the wall. (Before
+  this the side of the Upper Room's door stayed day-bright at night.)
 
-Do the shared steps once:
-1. Run `GL=angle node tools/qa_golden.mjs` with the render lock, before any edit. Write down the result.
-2. Copy the three source files back to `src/engine/light/` and drop `.txt`.
-3. Copy `engine_edits.py.txt` out as a `.py` file and run it with no flag. It must say 12 and 4 places. Then run it with `--write`.
-4. Add the sections from `qa_light_additions.ts.txt` to `tools/qa_light.ts`: the first two lines go with the imports, the rest goes before the final print. Run `PYTHONUTF8=1 npx tsx tools/qa_light.ts`. It must PASS.
-5. Run `npx tsc --noEmit -p .` in the background. No error may be in these files.
-6. Build `src/sheets/toptier/worlds/WorldsUpgradeSheet.tsx` (the frame number picks the page) and add its two lines to `src/Root.tsx`.
-7. Render the pages: `GL=angle node tools/stills.mjs WorldsUpgradeSheet out/toptier/worlds/sheet_1 0,1,2,3,4,5,6,7,8,9 1` (the last 1 means full size).
-8. Run the golden check again after the last edit. It must match step 1.
+**How to use it.**
+- A hero set: `<HeroSetShot roomShade ... />`, or `<WorldSwitches roomShade>` round the video. Three places know their
+  lamps, walls and openings: the Upper Room (six flames, not at noon), the room of the Nazareth house (one niche lamp
+  after dark), the cave at Bethlehem (one lamp at night; not the two views from outside).
+- Each place has its own strength, chosen on a still: the Upper Room uses the whole fall, Nazareth 60 % of it, the cave
+  50 %. One lamp cannot light a nine-metre cave: at the whole fall it kept 48 % on average and was hard to read.
+- The people: `const plans = setLampPlans(def, angle, hour, cam)`, then `pickPlan(plans, at3(cam, pos))` and
+  `<Lit plan={plan} at={...} shadow={false}>`. With the shade on, every `<Lit>` inside the shot takes the place's own
+  strength by itself (the SAME number as the walls), so nobody has to remember one. Say `dim` only to differ.
+  The old advice (`dim` 0.4 to 0.5) was for walls that stayed bright. Outside a hero set: `roomShadeAmount(def, roomShade)`
+  gives the number, and `<RoomDimContext.Provider value={0.6}>` hands it to every `<Lit>` inside.
+- Numbers before any render: `npx tsx tools/qa_sets.ts --shade` (darkest, average and brightest share per angle).
+- One shot softer, harder or greyer: `roomShade={{amount: 0.7}}`, `{floor: 0.5}`, `{warmth: 0}`.
+- A painted set of your own: `lights={<RoomShade cam={cam} flames={[{at}]} box={{min, max}} open={[...]} />}`.
+- A new place: give its definition `lamps: (hour, angle) => [{at}]` and `room: {box, open, skip, amount}`. An opening is
+  a box as deep as the wall is thick, standing OUTSIDE the room's box against one of its faces, from the threshold to
+  the lintel (a built doorway takes `soft: 0.05`, a rough rock mouth keeps the default 0.2). The set check fails a lamp
+  that stands outside its room and an opening that does not stand in a wall.
 
-Then each upgrade:
-- **U1, pages 0 to 3.** Page 0/1: a yard in low sun, wall about 1.3 m behind the people, sun from the front left at about 24 degrees. Page 2/3: `nazarethHouse`, angle `yard`, hour `golden`. Look for: no visible cut-out, the shadow touches the feet, it bends up the wall, there is no second shadow. Measure the floor inside the shadow against the lit floor beside it.
-- **U2, pages 4 to 7.** Page 4/5: a plain matte room, lamp 0.8 m from the back wall, one person 1 m from it and one 3 m. Page 6/7: `nazarethHouse`, angle `room`, hour `lamp`. Measure the wall at 1, 2 and 3 m from the flame. If the numbers miss, change `LAMP_I`, `LAMP_DECAY` and `fill`, in that order.
-- **U3, pages 8 and 9.** An 18 m night lane with people at about 3, 8 and 14 m. Measure the near wall against the far wall. Check that the near person's skin has the same pixel values on both pages.
+**Measured.** `qa_sets.ts --shade`: the Upper Room along the U keeps 54 % at its darkest, 67 % on average, 100 % by a
+lamp; the door view 49 / 63 / 100; the Nazareth room 65 / 78 / 100; the cave from the back 68 / 72 / 100. On the still
+of the Upper Room's door, with the shade: the wall keeps 64 % of its brightness, the door's side 60 %, the threshold
+58 %, and the night sky through the door is the same pixel as before (25, 34, 70). A person and a wall at the same
+distance from one lamp: 1 m 71.3 % and 71.4 %, 2 m 52.7 % and 53.0 %, 4 m 38.6 % and 38.8 %. Where the room keeps
+half its brightness, red keeps 54 %, green 50 % and blue 46 %: that is the warm darkness.
 
-## 6. What would need a file I was not allowed to edit
+**Limits.**
+1. The room is a box. A table, a pillar or a person-high jar takes the shade of the wall behind it, not its own.
+2. Nothing throws a shadow from the flame. (The set's own soft shadows stay as they were.)
+3. A thing inside the room that is seen in front of an open door is left as bright as the doorway behind it.
+4. The shade is steady on purpose. A whole room that pulses with the flame reads as a fault.
+5. It only darkens. It cannot add a flame's warm glow to a wall: the sets' own painted pools do that, and they stay.
+6. It was tuned by eye on three places, one camera angle each in pictures (the other angles in numbers only).
+   No video uses it yet.
 
-`src/engine/PaintedLight.tsx`, for a painted wall that truly falls off from a lamp. All of it must be off by default:
-1. Choose the winning light by facing times brightness, not by facing alone.
-2. Or better, add the lights up before the three steps are drawn.
-3. Take a share of the winning light's colour, so a lamp warms the wall.
-4. Give the base level its own setting, so a room can be made darker without changing its hour.
+---
+
+## Two tools added at the end of the second pass (they are not looks: nothing changes unless a shot uses them)
+
+**T1. A person seen through a door or a window** (`src/engine/sets/SeenThrough.tsx`, exported from `src/engine/sets`).
+People are painted over the 3D set. A person who stands beyond a wall is therefore painted over the wall. The Nicholas
+video solved this by hand for its own windows (two nested cuts, after the owner saw a sill lying across a body). The
+helper does it for any set: `<SeenThrough id cam hole>` cuts its children by both ends of the hole, where `hole` is a box
+as deep as the wall is thick (the same box the room shade uses for a doorway: `heroSet('upperRoom').room.open[0]`).
+- `seenThrough(cam, hole, point)` is the truth for one world point; `throughClip(...)` is what the component draws;
+  `holeQuads(cam, hole)` gives the two outlines in frame pixels; `checkSeenThrough(cam, hole, people)` says who to wrap
+  and how much of each person the opening shows.
+- A corner of the opening that lies behind the lens is cut at the lens plane (it would otherwise be drawn mirrored).
+  A camera that passes through the opening is cut by the end ahead of it only.
+- Proof in numbers: 2,995 seeded points from three cameras, every one drawn exactly as the two outlines say; 78 of them
+  pass the near end alone and are cut by the far end (the part a single cut would paint over the wall).
+- Proof in a picture: `WorldsLampSheet` pages 18 and 19 (a man on the stair landing outside the Upper Room's door).
+  Today his sleeve, his hand and the edge of his head are painted over the side of the doorway; with the helper they end
+  at it.
+- Limits: the hole is a straight box (no arch: an arched top is cut as its bounding box); one opening per wrap (a person
+  seen through two openings in a row takes two wraps); it cuts, it does not shade (a person outside at night still
+  takes the room's light plan unless the shot gives him his own); nothing calls it by itself, so a shot that forgets it
+  has the old fault, and no check reads the picture for it yet (see the hand-over: a probe mark is proposed).
+
+**T2. Crowds of later periods** (`src/engine/world/Crowd.ts`). `planCrowd` took only the fifteen older eras, so a street
+in Byzantium, a medieval market or a street of today had no planned crowd. It now takes `era` = one of the six later
+period cards and `year`, and hands both to the cast pack (the people session built the dress rules from the cards).
+- In a later period: the four Judean lore figures are cast as ordinary people of the period; a jar on the head becomes
+  a jug in the hand (a basket from 1700 on); in the last hundred years a clay jug becomes a basket and a traveller's
+  staff is dropped (an old person keeps a stick); `plan.notes` starts with a PERIOD line that says so.
+- With no `era` the plan is unchanged: twelve default plans (three floors, four seeds; every person, and everybody's
+  state at four moments) are the same to the last digit before and after the edit.
+- Limits, said plainly: the planner's places, roles, business and small stories are still the ancient world's. A
+  porter with a sack, a woman at a well and a led donkey are planned in 1990 as in the year 30 unless the shot leaves
+  them out. The three ready floors are ancient places. So this is the casting half of a later-period crowd, not the
+  whole of one. Looked at once: the market floor with medieval people and with people of today (stills under
+  `out/toptier/worlds/crowd_medieval/` and `crowd_today/`).
+
+---
+
+## Proof
+
+| Check | Result |
+|---|---|
+| Golden check after U1 to U3 (`out/toptier/worlds/golden_pass2.log`, 09:08) | PASS: 85 identical, 0 changed, the same 2 skips as the run before the edits |
+| Golden check after U4 (`out/toptier/worlds/golden_pass3.log`) | RESULT: PASS. 85 identical (2 within rounding noise), 0 changed, 2 skipped (the same two), 11.7 min |
+| `npx tsc --noEmit -p .` | 0 errors |
+| `PYTHONUTF8=1 npx tsx tools/qa_light.ts` | PASS, 3,415 checks; sections 10 (shaped shadows), 11 (deeper air), 12 (lamp room) and 13 (room shade) are new, with planted faults that must fail |
+| `npx tsx tools/qa_sets.ts` | 9 sets PASS, 0 warnings; `--shade` prints the room shade per angle; row "seen through": 25 checks |
+| `PYTHONUTF8=1 npx tsx tools/qa_crowd.ts` | PASS, 600 checks (466 before; the 134 new ones are six later periods on three floors) |
+| Golden check after T1 and T2 (`out/toptier/worlds/golden_pass4.log`) | RESULT: PASS. 85 identical (3 within rounding noise), 0 changed, 2 skipped (the same two), 7.9 min |
+| Stills looked at, full size | every page of both sheets and the four frozen frames; the room shade pages three times (grey, then warm, then the doorway) |
+
+## What would still need a file this task may not edit
+
+`src/engine/PaintedLight.tsx`, for a painted wall that answers to a real flame (then U3 could replace U4 in the hero
+sets, with true shadows from the flame). All of it would have to be off by default:
+1. Add the lights up before the three steps are drawn, instead of keeping only the best-facing one.
+2. Take a share of the flame's colour.
+3. Give the base level its own setting, so a room can be darker without changing its hour.
