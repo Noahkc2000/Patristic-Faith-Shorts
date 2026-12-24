@@ -64,7 +64,7 @@ Answer, paid in full: the LAST line, 10 words or fewer; small answers are paid o
 | about 60 to 75 % | the TURN: the step that changes the story. It does not answer the opening question [changed 2026-12-24: was "the ANSWER in one plain line"; audit W2] | planning default |
 | after the turn | the last steps toward the answer, nothing ending-shaped [changed 2026-12-24: was "second turn: a bigger reveal the answer opens"; audit W2] | [O] Canon, Prayer, Forgive lost viewers after an early answer |
 | last line | THE ANSWER to the opening question, 10 words or fewer, no wrap-up, cut 0.3–0.6 s after it, `<LoopWhip>` into frame 0 | [Y2/H3] loop helps APV only |
-| whole video | Marcus at **150–165 wpm**; real 0.3–0.5 s pauses before key lines; never speed up or time-stretch a line | [S10, S11] older listeners |
+| whole video | Marcus at about **157 wpm** (measured: seconds x 2.6 = words; a taste, not a limit) [changed 2026-12-24, second pass: was "150–165 wpm"; audit W17]; real 0.3–0.5 s pauses before key lines; never speed up or time-stretch a line | [S10, S11] older listeners |
 | whole video | the score low and dropping on fact lines; nothing decorative during a fact line | [H5, S13] |
 
 ## 4. Christian audience — what stops, what repels, what gets shared
@@ -90,7 +90,7 @@ Answer, paid in full: the LAST line, 10 words or fewer; small answers are paid o
 - Share to family / church chats: the video must be safe to forward (accurate, reverent, nothing embarrassing) and feel
   like a gift ("you have to see this about Joseph") — forwarding implies endorsing it.
 - Save: something usable later — a verse, a short list, a date to remember.
-- Subscribe: a recognisable series promise (Shorts seasons) — not a spoken "subscribe" (banned in the hook).
+- Subscribe: a recognisable series promise (Shorts seasons) — not a spoken "subscribe" (never in the voice, anywhere in the video) [changed 2026-12-24, second pass: was "banned in the hook"; audit W20].
 
 ## 5. What changed from the older rules (and why)
 | Old rule | Now | Why |

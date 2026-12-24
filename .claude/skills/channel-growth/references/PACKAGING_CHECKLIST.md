@@ -28,7 +28,7 @@ never a title card. `tools/qa_first2s.py` checks it.
 Upload file → With timing. Auto-dubbing starts from correct text; deaf viewers can use it. No YouTube statement says search
 reads it [changed 2026-12-24: was "Search reads it"; audit W22].
 
-## 4. Custom thumbnail / cover (channel page, search, subscriptions, Shorts series)
+## 4. Custom thumbnail / cover (channel page, search, Shorts series; subscriptions: not known)
 THUMBNAILS.md (apostolic-shorts) is the standard: one warm-lit face readable at 180 px, ≤ 3 words that ADD a question the
 title doesn't ask, no arrows/circles/shock faces, no Orthodox cross. For a Short, upload our own ThumbKit
 image: custom Shorts thumbnails are open to every creator since 23 Nov 2026 (9:16, 2160 × 3840). The swipe feed still shows

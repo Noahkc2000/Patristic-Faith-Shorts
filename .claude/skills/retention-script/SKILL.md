@@ -83,7 +83,8 @@ half-known answer. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
   speaks."; "Constantine picked your Bible. Or did he?" not "You've probably heard Constantine picked…"). On
   screen from frame 0: the question, 5 words or fewer is the aim and 7 the limit, in words that are NOT line 1 again
   [changed 2026-12-24: was "The headline on frame 0 uses the same words"; audit W4].
-- Max ~20 words a sentence; never three sentences over 14 words in a row.
+- Max ~20 words a sentence; never three sentences over 14 words in a row. Christian channel: 11 words or fewer a sentence,
+  Scripture's own words to 16 (the beat sheet, `tools/qa_story.py`) [added 2026-12-24, second pass].
 - Kill fog words (significance, concept, essentially, ultimately, profound, aspect, meaning).
 - Use rhythm: three short beats, then a longer one; one deliberate pause (`...`) only right before the payoff word.
 - Few voices: ≤ 2 sources besides Scripture (Christian); ≤ 3 new names per 10 s.

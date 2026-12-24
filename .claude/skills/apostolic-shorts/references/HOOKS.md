@@ -50,7 +50,7 @@ cover the picture and ask whether the words alone show it. **Both must pass.**
 "Have you ever wondered…" · "Did you know…" (unless the next three words are the shock itself) · "In this video…" ·
 "Today we're going to…" · "Let me tell you a story…" · "Hey guys / Welcome back" · the channel name · "Before we begin…" ·
 "In the year 325 AD…" (a date first) · "Most people don't know…" with nothing specific after it · "Wait for the end" ·
-"Like and subscribe" anywhere in the first 10 s · any line that needs a second line before it makes sense.
+"Like and subscribe" anywhere in the voice (not only in the first 10 s) [changed 2026-12-24, second pass; audit W20] · any line that needs a second line before it makes sense.
 
 ## 3. The five hook tests (run all of them on every hook option)
 
@@ -90,6 +90,9 @@ contrast, one face or object, a few big words)?
 - **R-A Face + symbol + place** (approved by the owner on sack1204 v4): a face looking at the viewer, the key symbol and the
   place behind, a dark crisp subject against a bright background, a visible action plus its sound (shield snaps up +
   clank), and a punch-in by 0.7–1 s.
+  [2026-12-24, second pass: this is the recipe the owner approved on sack1204 v4. On today's Christian videos the sound is the
+  narrator's first word plus at most one soft real recording of what is seen; looking at the viewer is optional (2026-12-16); the
+  punch-in stays as camera craft, but it is not the event; audit W5, W7, W8]
 - **R-B Object in hand**: an extreme close-up of a hand doing something with the mystery object (fingers writing in dust,
   a hand lifting a stone, a seal pressed into bread). The hand belongs to a visible person (hands rule).
 - **R-C Mid-action**: the story already moving (sailors heaving, a crowd shouting, a scroll being torn). Use motion blur on

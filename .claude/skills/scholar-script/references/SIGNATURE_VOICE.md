@@ -13,7 +13,7 @@ you the evidence and lets you get there a beat before he says it.
 7. **The last-word flip** — the last line reframes line 1 (a payoff a viewer wants to repeat).
 
 ## 2. House style
-- Sentences ≤ 16 words; mix one long sentence among short ones; no three long sentences in a row.
+- Sentences of 11 words or fewer (Scripture's own words to 16) [changed 2026-12-24, second pass: was "≤ 16 words"; the beat sheet's limit wins, `tools/qa_story.py`]; mix one longer sentence among short ones; no three long sentences in a row.
 - Concrete nouns and visible verbs (retention-script law 5). One metaphor per video, at most.
 - Say church words plainly or translate them on the spot: "ransom — a price paid to set someone free".
 - Present tense for stories ("A servant owes a king…") — it pulls the viewer inside.

@@ -59,7 +59,7 @@ TRUTH (scholar-script). None of them said how to find, build and test **the ques
 8. The guide's voice: how the story is told (section 7).
 9. **The ask box**: the viewers' own questions become the next videos (section 8).
 
-Everything fixed in the other skills stays fixed: motion and sound on frame 0, the first-frame subject is line 1's subject
+Everything fixed in the other skills stays fixed: motion on frame 0 with the narrator's first word as its sound [changed 2026-12-24, second pass: was "motion and sound on frame 0"; audit W5], the first-frame subject is line 1's subject
 and stays through the first cut, a familiar figure named by 1.5 s, proof by 7 s, no answer before 8 s, the answer is the
 LAST line, no second question in the last 12 seconds, honesty, clarity, reverence.
 
@@ -159,7 +159,7 @@ A good question earns two seconds. This is the plan for the other forty. The six
 
 | When (of a 30 to 55 s video) | Move | What it does | Rule |
 |---|---|---|---|
-| 0 to 2 s | **ASK** | the question is on screen; motion and sound on frame 0 | section 4 |
+| 0 to 2 s | **ASK** | the question is on screen; motion on frame 0, the narrator's first word is its sound | section 4 |
 | 2 to 4 s | **GUESS** | the video says the answer most people would give | spoken, or stamped in 3 words or fewer; honest ("most people say" only when it is true, else "you might guess") |
 | by 7 s | **CRACK** | ONE proof on screen that the guess is wrong or not the whole story | a verse card, a count, a date, an object; never set-up |
 | 7 s to about 60 % | **STAIRCASE** | two (at most three) small questions; each is ANSWERED, and its answer opens the next with "but" or "so" | a small win about every 12 seconds (a working number, untested); one picture a sentence; each step could go two ways |

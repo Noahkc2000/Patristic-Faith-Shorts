@@ -33,7 +33,7 @@ What a series is allowed to repeat (brand) vs what must change (variation):
 ## 2. Hard Questions (`hard-question`)
 - **Promise:** the question a sceptic (or you) really asks, answered fairly from Scripture and history.
 - **Title patterns:** "If God Is Good, Why [X]?" · "Couldn't God Just [X]?" · "Why Doesn't God [X]?"
-- **Frame-0 signature:** the familiar figure the question is about, eyes on the viewer, the question as the headline.
+- **Frame-0 signature:** the familiar figure the question is about, eyes open (looking at the viewer is optional), the question as the headline [changed 2026-12-24, second pass: was "eyes on the viewer"; audit W7].
 - **Structure tendency:** thought experiment, wrong-answer ladder; steelman the objection in the sceptic's words first.
 - **Comment question:** a two-sided choice from life ("Which answer helped you more, A or B?").
 - **Episodes:** 1. Why Doesn't God Just Show Himself? · 2. Why Did God Let Job Suffer? · 3. Does God Change His Mind? ·
@@ -72,7 +72,7 @@ What a series is allowed to repeat (brand) vs what must change (variation):
 - **Promise:** a verse everyone quotes — and what it actually says in context.
 - **Title patterns:** "'[Famous verse]' Doesn't Mean What You Think" · "The Other Half of '[verse]'" · "[Verse] Isn't About [X]"
 - **Frame-0 signature:** the famous line as people see it (a mug, a shoe, a tattoo, a poster) — then the full verse card
-  arrives on the first cut with the verse tone. (Never a red ✕ on Scripture itself — only on the wrong reading.)
+  arrives on the first cut (the verse tone only after the hook sentence has ended) [changed 2026-12-24, second pass; audit W5]. (Never a red ✕ on Scripture itself — only on the wrong reading.)
 - **Structure tendency:** verse slam, wrong answer; the context shown as a picture, not a lecture.
 - **Comment question:** "Where have you seen this verse used?"
 - **Episodes:** 1. "Judge Not" — the Half Nobody Quotes · 2. "I Can Do All Things" Isn't About Winning · 3. "Money Is the Root

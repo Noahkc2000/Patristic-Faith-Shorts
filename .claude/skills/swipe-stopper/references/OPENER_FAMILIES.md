@@ -4,6 +4,10 @@ Every card still obeys the contract (SKILL.md §1): motion on frame 0, the quest
 first word by 0.2 s, line 1 ≤ 8 words, an unfinished event by 1.0 s, a first cut that keeps the subject, line 2 escalates, honest, reverent.
 **Christian channel, wins over every "Sound" line below:** the narrator's first word is the frame-0 sound. Under the hook
 sentence there is nothing else, except at most one soft real recording of something SEEN. No thud, hit, riser, bell or whoosh.
+**Every other channel (never the Christian channel):** a real sound ON frame 0, as these cards said before 2026-12-24. Where a card's
+Sound line now names the Christian channel, the sound in its "was" note is history for the Christian channel and must not be brought
+back there (no thud, no riser, no sub-bass); only the other channels still use it (Jobs: the job's signature sound, skill master-director section 2).
+[added 2026-12-24, second pass]
 **"2 to 2.8 s" in the cards is the STANDARD hook length only;** snap, held and double hooks cut at other times.
 [changed 2026-12-24: was "motion + sound on frame 0" and "a cut at 2.0 to 2.8 s"; audit W5, W11]
 Examples use ideas from docs/VIDEO_IDEAS*.md.
@@ -150,7 +154,7 @@ Christians know, the first cut keeps it, a concrete hook, the first proof by ≤
 ### 16. `three-way` — Three-way comparison
 - **Frame 0:** three people side by side, each mid-action, the middle one (the surprise) lit brightest; the headline names
   the three ("NEVER PRAYS · PRAYED ONCE · NEVER STOPPED").
-- **Sound:** the voice + one small sound per figure as it lands.
+- **Sound:** the voice; at most ONE soft real sound of something SEEN (Christian channel) [changed 2026-12-24, second pass: was "the voice + one small sound per figure as it lands"; audit W5].
 - **Line 1:** the three, plainly — "One never forgave. One forgave once. One never stopped."
 - **1.0 s:** the first figure's outcome begins. **2–2.8 s:** cut into the middle figure — the first PROOF by 5 s (a verse
   that names the case, e.g. Matt 18:21–22 "seventy times seven" lit as read).

@@ -8,13 +8,16 @@ video shared the same frame 0: no hook words on screen, a dark or washed frame, 
 (or closed-eyed) face, and the key word of line 1 arriving after ~1.5 s. This was our guess on 2026-12-10. YouTube does not say
 how many seconds "stayed to watch" covers; judge the opening over 0 to 7 s. [changed 2026-12-24: was "the viewer decides in 0.3 to 1 s"; no primary source; audit W13] So the fix is the execution of frames 0–60, on top of the families (which stay).
 
-This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where they overlap, the stricter rule wins.
+This file ADDS to the swipe-stop contract (SKILL.md §1) and HOOK_MASTER; where they overlap on the Christian channel,
+`docs/ideas/SCRIPT_AND_HOOK_CARD.md` wins over this file and over section 1 of the skill; `HOOK_MASTER_SKILL.md` is still read in full first, with the dated list at its top;
+on other channels the stricter rule wins. [changed 2026-12-24, second pass: "the stricter rule wins" could bring back numbers that had lost]
 
 **★ 2026-12-16 (Christian channel) — read `PLAYBOOK_0_7S.md` first.** Measured on our own videos, the picture rules on this
 page did NOT separate the winner (Joseph 70.3 %) from the losers (Forgive 50 / 59.1 %): the losers were brighter and had the
 headline. They stay as FLOORS (light: luma ≥ 55 / range ≥ 120; words on screen by 0.5 s — headline or captions; eye contact
 optional, a visible event on the subject by ~1 s instead). The five MEANING rules of the playbook now come first. Where this
-page and the playbook disagree for the Christian channel, the playbook wins. Other channels: unchanged.
+page and the playbook disagree for the Christian channel, the playbook wins. Other channels: unchanged, and wherever a line below gives the Christian sound rule
+they keep a real sound ON frame 0 (Jobs: the job's signature sound, skill master-director section 2).
 
 ---
 
@@ -22,7 +25,7 @@ page and the playbook disagree for the Christian channel, the playbook wins. Oth
 
 | Time | Frames | What must be true |
 |---|---|---|
-| **0.00 s** | **0** | **Frame 0 = the thumbnail** (§2 test). The HEADLINE is already on screen. Christian channel: the narrator's first word is the sound, no hit. A push-in is allowed as craft, but it is not the hook. [changed 2026-12-24: was "a sound hits on this frame", "already pushing IN"; audit W5, W8] The subject is mid-action or mid-emotion, eyes open. |
+| **0.00 s** | **0** | **Frame 0 = the thumbnail** (§2 test). The HEADLINE is already on screen. Christian channel: the narrator's first word is the sound, no hit. Other channels: a real sound lands on this frame. A push-in is allowed as craft, but it is not the hook. [changed 2026-12-24: was "a sound hits on this frame", "already pushing IN"; audit W5, W8] The subject is mid-action or mid-emotion, eyes open. |
 | 0.03–0.20 s | 1–6 | **Motion onset:** the subject is already moving; the eyes point at what matters (eye contact is optional) [changed 2026-12-24: was "eyes snap/turn INTO the lens"; audit W7]; the first spoken word is heard by 0.2 s (0.3 s at most). |
 | 0.20–1.0 s | 6–30 | A gap word ("never", "only", "missed", "wrong") is heard by **2.0 s**, or the question is on screen from frame 0. Earlier was not better on our videos. [changed 2026-12-24: was "the KEY word is heard by 1.0 to 1.2 s"; audit W10] Nothing else competes for the eye (no second subject entering, no background flourish). |
 | ~1.0 s | ~30 | **Second beat on the SAME subject:** a light flares, a prop lands, a face changes (a punch-in alone does not count) [changed 2026-12-24: was "a punch-in 8 to 12 %, a light flares"; audit W8] — the picture PROVES what the line just said. |
@@ -75,18 +78,25 @@ page and the playbook disagree for the Christian channel, the playbook wins. Oth
 ## 4. The first words (script rules for line 1 — add to retention-script §4)
 - **Front-load:** a gap word is heard by 2.0 s, or the question is on screen from frame 0 [changed 2026-12-24: was "heard by 1.0 to 1.2 s"; audit W10]. Start ON the stake, not on a lead-in:
   ✘ "You've probably heard Constantine picked…" → ✔ "Constantine picked your Bible. Or did he?"
-  ✘ "The man who raised Jesus never speaks." (key at 1.8 s) → ✔ "Joseph never says a word. Not one." (key at ~0.5 s)
-  ✘ "If Jesus is God, who's talking to Him…" (key at 2 s) → ✔ "A voice talks to Jesus from the sky. If He's God — who?"
+  ✔ "The man who raised Jesus never speaks." (the gap word "never" at 1.8 s is inside 2.0 s. This is the real line 1 of
+    Joseph, our best measured video: 70.3 % stayed.) A shorter form to compare: "Joseph never says a word. Not one."
+  ✔ "If Jesus is God, who's talking to Him…" (the gap word "who's" at 1.8 s is inside 2.0 s. This video has no number on file.)
+    A shorter form to compare: "A voice talks to Jesus from the sky. If He's God — who?"
+  [changed 2026-12-24, second pass: both lines were marked ✘ beside the shorter form. The limit is a gap word by 2.0 s; an earlier
+  key word is not shown to hold more viewers on our videos, so the shorter form is a choice, not a correction; audit W10]
 - Honest tension words early (never, no, didn't, killed, wrong, dead, last) — sadness/loss words, not fear-bait.
 - First word ≤ 0.2 s (trim the VO head); delivery lifts on the key word (ask for energy in the VO direction: "…" pauses
   never inside line 1).
-- Never answer the hook in the first 8 s (swipe-stopper §6).
+- Christian channel: the answer to the opening question is the LAST line, with small answers paid on the way. Every channel:
+  never answer the hook in the first 8 s (swipe-stopper §6). [changed 2026-12-24, second pass; audit W2]
 
 ## 5. Sound in the first second
 - Christian channel: the narrator's first word is the frame-0 sound (heard by 0.2 s, 0.3 s at most). Under the hook sentence
   there is nothing else, except at most one soft real recording of something SEEN. No thud, riser, bell or whoosh.
-- Ambience, music and effects start after the hook sentence. [changed 2026-12-24: was "a real, short sound ON frame 0" and
+- Christian channel: ambience, music and effects start after the hook sentence. [changed 2026-12-24: was "a real, short sound ON frame 0" and
   "a short RISE into the key word"; audit W5]
+- Other channels: a real, short sound ON frame 0 (Jobs: the job's signature sound plus ambience, skill master-director
+  section 2), with the first word by 0.2 s. [added 2026-12-24, second pass]
 - Effects −14…−18 dB under the voice; the voice is the loudest thing.
 
 ## 6. AVOID in the first 2 seconds (each one seen in our own openings)
@@ -104,7 +114,7 @@ page and the playbook disagree for the Christian channel, the playbook wins. Oth
 | A camera move standing in for an event | none | an EVENT in the world; the camera move is craft, in or out, with a reason [changed 2026-12-24: was "push IN (looming) from frame 0"; audit W8] |
 | Fade-in, black, title card, logo, greeting | – | start inside the moment (eye-tracking: ads whose first look landed on a logo were watched 1.1–1.6 s, the shortest — research G3) |
 | Soft lead-in words; no gap word by 2.0 s and no question on screen [changed 2026-12-24: was "key word after 1.5 s"; audit W10] | Canon, Joseph, Trinity | front-load (§4) |
-| Silence or music fade-up on frame 0 | – | the voice by 0.2 s; it IS the frame-0 sound [changed 2026-12-24: was "a hit on frame 0"; audit W5] |
+| Silence or music fade-up on frame 0 | – | the voice by 0.2 s; on the Christian channel it IS the frame-0 sound, on other channels a real sound lands on frame 0 as well [changed 2026-12-24: was "a hit on frame 0"; audit W5] |
 | The same frame-0 look as the last video (night + CU + blue) | Prayer→War→Moment | rotate framing/colour/sound skins |
 | The key prop/its writing in the bottom 22 % (under the title) | Forgive v5 | prop + writing at y 20–72 %; `tools/qa_ui_zone.py` |
 | A "1.0 s change" that is only a 4 % zoom | Forgive v5 | an ACTION that proves the line (prop lifted, eyes drop to it, push-in) |
@@ -140,6 +150,7 @@ the gap) → SATISFY (the payoff).
 ☐ the eyes point at what matters (eye contact optional); an event, not just a push-in [changed 2026-12-24: was "eye contact/action-lock by frame 3; camera pushing in"; audit W7, W8]
 ☐ a gap word heard by 2.0 s, or the question on screen from frame 0; first word by 0.2 s (0.3 at most) [changed 2026-12-24: was "key word heard by 1.0 to 1.2 s"; audit W10]
 ☐ Christian channel: only the voice under the hook sentence (plus at most one soft real sound of something SEEN) [changed 2026-12-24: was "sound hit on frame 0; a rise into the key word"; audit W5]
+☐ other channels: a real sound ON frame 0 (Jobs: the job's signature sound)
 ☐ second beat at ~1.0 s on the same subject; the first cut KEEPS that subject, at the time the hook length says [changed 2026-12-24: was "cut to an escalating angle at 2.0 to 2.8 s"; audit W11]
 ☐ `python tools/qa_first2s.py draft.mp4 --words … --hook "…"` → no FAIL
 ☐ log the frame-0 numbers (brightness, headline yes/no, eye contact yes/no) in docs/opener_log.md

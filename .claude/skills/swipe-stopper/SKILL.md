@@ -8,7 +8,7 @@ description: Plan the first 3 seconds of EVERY Short on both channels so viewers
 1. Frame 0 shows the person or thing line 1 is about: someone the viewer already knows, in a simple, familiar picture.
 2. Something is already happening and is not finished: ONE clear change against a calm frame. A zoom, a label or a glint is not an event.
 3. The question is on screen by 0.5 s (5 words the aim, 7 the limit), or a gap word is heard by 2.0 s.
-4. Line 1 is 8 words or fewer (11 at most). The first word is heard by 0.2 s (0.3 at most). On the Christian channel the voice is alone under the hook sentence.
+4. Line 1 is 8 words or fewer (11 at most). The first word is heard by 0.2 s (0.3 at most). On the Christian channel the voice is alone under the hook sentence; every other channel keeps a real sound ON frame 0 (Jobs: the job's signature sound, skill master-director section 2).
 5. The first cut keeps the person the video opened on: `python tools/qa_firstcut.py`. Its time comes from the hook length the variation engine chose.
 6. Nothing is answered before 8 s. The first proof is on screen by 7 s.
 7. Pick the family and the device with `python tools/pick_opener.py`. Rotation is for variety. It is not a proven retention lever.
@@ -72,7 +72,9 @@ rule 12's eye contact is **optional** — a visible EVENT on the subject by ~1 s
 faces). Second-by-second table, promise → paid timing, 7 s → end rules, the Christian-audience section:
 **`references/PLAYBOOK_0_7S.md`**. Score: **`references/SCORECARD.md`** (`python tools/hook_scorecard.py`, bar 85; plan file
 `docs/<video>/hook_plan.json`). Testing: **`references/TESTING_PLAN.md`**. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
-The Stickman / Jobs / Hard to Fathom (3D) channels are unchanged.
+The Stickman / Jobs / Hard to Fathom (3D) channels are unchanged. Wherever this skill gives a sound rule for the Christian
+channel only, every other channel keeps a real sound ON frame 0 (Jobs: the job's signature sound, skill master-director section 2)
+[added 2026-12-24, second pass: the first pass left several sound lines Christian-only in a skill the Jobs channel also uses].
 
 ---
 
@@ -80,7 +82,7 @@ The Stickman / Jobs / Hard to Fathom (3D) channels are unchanged.
 
 | # | Rule | Why (what makes people swipe) |
 |---|---|---|
-| 1 | **Frame 0 is already moving.** Christian channel: the narrator's first word is its sound, with at most one soft real recording of something SEEN under the hook sentence [changed 2026-12-24: was "already moving, with a sound on it"; audit W5]. No fade, no black, no title card, no resting pose. | A still first frame looks like a photo or an ad. |
+| 1 | **Frame 0 is already moving.** Christian channel: the narrator's first word is its sound, with at most one soft real recording of something SEEN under the hook sentence [changed 2026-12-24: was "already moving, with a sound on it"; audit W5]. Every other channel: already moving, with a real sound on it. No fade, no black, no title card, no resting pose. | A still first frame looks like a photo or an ad. |
 | 2 | **The question or claim is ON SCREEN from frame 0** as ONE headline block (`<HookHeadline>`): 5 words or fewer is the aim, 7 the limit, in words that are NOT line 1 again, 26 to 45 % height; word-by-word captions OFF until the first cut [changed 2026-12-24: was "the whole hook, 3 to 7 bold words, each lighting up as spoken"; audit W4] (2026-12-10: fragments like "PROBABLY" or "WHO RAISED" don't count). | Some viewers watch muted, so the opening must read without sound. No reliable percent exists. [changed 2026-12-24: no primary source; audit W13] |
 | 3 | **ONE clear subject, big and bright:** a face mid-emotion (≥ ~30 % of the frame width, eyes OPEN), or one striking object filling 30–60 % of the frame — strong contrast against a darker, simpler background. Floors only: mean brightness 55 or more, range (p95 minus p5) 120 or more (`tools/qa_first2s.py`); brighter than the floor did not hold more viewers on our videos [changed 2026-12-24: was "brightness ≥ 75/255 and contrast ≥ 150"; audit W6]. No murky, dark, washed, wide or crowded first frame. | The viewer must see at once who or what this is. [changed 2026-12-24: no primary source for "150 ms"; audit W13] |
 | 4 | **The first word is heard by 0.2 s.** Trim the VO head; no breath-only openings. | Silence reads as "nothing's happening." |
@@ -118,7 +120,7 @@ Short list (full cards with frame-0 recipes, sounds, line patterns and examples:
 | `verse-slam` | Verse slam | a Bible page slams in, the shocking words highlight as they're read | the verse itself | interpretation, debate |
 | `myth-smash` | Myth smash | the familiar picture everyone knows — then it cracks / a piece pops off | "The Bible never says ___." | myth, interpretation |
 | `direct-you` | Direct "you" | a character turns and looks straight into the lens, mid-gesture | "You've been quoting this wrong." | question, interpretation |
-| `big-number` | Big number | a huge number stamps onto the scene (Christian channel: under the voice alone, no pop and no thud) [changed 2026-12-24: was "a soft pop, never a thud"; audit W5] | "969 years. Then the rain started." | mystery, history |
+| `big-number` | Big number | a huge number stamps onto the scene (Christian channel: under the voice alone, no pop and no thud; other channels: a soft pop, never a thud) [changed 2026-12-24: was "a soft pop, never a thud" for every channel; audit W5] | "969 years. Then the rain started." | mystery, history |
 | `mystery-object` | Mystery object | extreme close-up of one strange object, slowly turning | "This jar was for the dead." | mystery, story |
 | `split-contradiction` | Split contradiction | the screen splits into two verses / two scenes that seem to clash | "Hate your parents. Honour your parents." | debate, hard passage |
 | `impossible-image` | Impossible image | something visibly impossible happening (a shadow going backwards, iron floating) | "The shadow moved backwards." | mystery, miracle |
@@ -169,7 +171,7 @@ Short list (full cards with frame-0 recipes, sounds, line patterns and examples:
 4. Write the [3-SECOND HOOK AUDIT] (family · line 1 · frame 0 motion + sound · on-screen words · frame 30 change · the first cut (WHO is on screen after it; its time from the hook length) [changed 2026-12-24: was "2.0 to 2.8 s cut"; audit W11] ·
    line 2 escalation · framing/colour/sound skin · last two families · the DEVICE and the last two devices · the GAP: the
    question on screen, or the gap word and when it is heard).
-5. Build frames 0–90 with the base kit (`SceneWrapper`, `CharacterRig`, `SoundEngine` with nothing but the voice under the hook sentence on the Christian channel (at most one soft real recording of something SEEN; no hit, no whoosh on the first cut) [changed 2026-12-24: was "frame-0 hit + whoosh on the cut"; audit W5], `muted`
+5. Build frames 0–90 with the base kit (`SceneWrapper`, `CharacterRig`, `SoundEngine` with nothing but the voice under the hook sentence on the Christian channel (at most one soft real recording of something SEEN; no hit, no whoosh on the first cut) [changed 2026-12-24: was "frame-0 hit + whoosh on the cut"; audit W5] (other channels: their own kit, with a frame-0 sound and a whoosh on the cut as before), `muted`
    background + `vivid` subject, hook caption at 38–45 % then back to 62–72 %).
 6. QA: still of frame 0 at phone size (does it read in one glance, on mute?), `python tools/qa_values.py` on frame 0 (focal
    contrast ≥ 35), `python tools/qa_retention.py` (first word ≤ 0.3 s, hook checks).

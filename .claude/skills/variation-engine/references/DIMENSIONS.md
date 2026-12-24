@@ -33,25 +33,28 @@ them. A family's "Stayed %" counts only when three or more measured videos used 
 | double | picture A (1.2 s) then picture B that contradicts it by ~2.5 s ("Peter cut off an ear" → "Jesus healed it") | debate, myth, argument | B must be readable alone on mute; the contradiction IS the question |
 Details and timing: HOOK_TIMING.md.
 
-## 4. `structure`: the shape of the whole video (the position of its TURN in the third column)
-| id | Shape | Turn at | Best for | Must deliver |
-|---|---|---|---|---|
-| mystery-box | a strange fact → clues → answer | 65–75 % | mysteries | each clue narrows; no clue is filler |
-| myth-bust | claim → 3 pieces of evidence → the truth | 55–65 % | myths | the myth stated fairly, sources on screen |
-| thought-exp | "you" act it out → the principle appears (Forgive) | 60–72 % | hard questions | the viewer's hand/eyes in the picture |
-| refrain-pattern | the same beat 3× ("he gets up") → viewer predicts → confirmed (Joseph) | 65–78 % | stories | the 3rd repeat is varied or flipped |
-| clue-trail | 3 numbered clues ON SCREEN (1/3, 2/3, 3/3) | 70–80 % | mysteries, history | the numbers are a visible counter |
-| both-witnesses | best case for side A → best case for side B → what both missed | 70–82 % | debates | fair to both; the resolution has a cost |
-| time-jump | then ↔ now, or told backwards; the link revealed | 60–72 % | history | a clear time device (year counter, same place ageing) |
-| real-time | one moment told second by second (the thief's last minutes) | 70–85 % | stories | an on-screen clock or the light changing |
-| ledger-count | count something on screen: words, days, times, people | 60–72 % | mysteries, myths | the count is the picture; the final number lands as the turn |
-| zoom-out | a tiny detail grows into the huge picture (Manger's cave → galaxy) | 75–88 % | wonder topics | each step of scale is named |
-| parallel-cut | two stories intercut that meet at the answer (Jesus 3× ↔ Paul 3×) | 70–82 % | interpretation | the two are visually rhymed (same framing/colour) |
-| witness-voice | told through a first-hand source on screen (a letter, an Apostle) | 65–78 % | history | the source named and dated on screen |
-| wrong-answer-ladder | 3 common answers fail one by one, the 4th fits | 68–80 % | questions, myths | each wrong answer fails for a reason you SHOW |
+## 4. `structure`: the shape of the whole video
+| id | Shape | Best for | Must deliver |
+|---|---|---|---|
+| mystery-box | a strange fact → clues → answer | mysteries | each clue narrows; no clue is filler |
+| myth-bust | claim → 3 pieces of evidence → the truth | myths | the myth stated fairly, sources on screen |
+| thought-exp | "you" act it out → the principle appears (Forgive) | hard questions | the viewer's hand/eyes in the picture |
+| refrain-pattern | the same beat 3× ("he gets up") → viewer predicts → confirmed (Joseph) | stories | the 3rd repeat is varied or flipped |
+| clue-trail | 3 numbered clues ON SCREEN (1/3, 2/3, 3/3) | mysteries, history | the numbers are a visible counter |
+| both-witnesses | best case for side A → best case for side B → what both missed | debates | fair to both; the resolution has a cost |
+| time-jump | then ↔ now, or told backwards; the link revealed | history | a clear time device (year counter, same place ageing) |
+| real-time | one moment told second by second (the thief's last minutes) | stories | an on-screen clock or the light changing |
+| ledger-count | count something on screen: words, days, times, people | mysteries, myths | the count is the picture; the final number lands as the turn |
+| zoom-out | a tiny detail grows into the huge picture (Manger's cave → galaxy) | wonder topics | each step of scale is named |
+| parallel-cut | two stories intercut that meet at the answer (Jesus 3× ↔ Paul 3×) | interpretation | the two are visually rhymed (same framing/colour) |
+| witness-voice | told through a first-hand source on screen (a letter, an Apostle) | history | the source named and dated on screen |
+| wrong-answer-ladder | 3 common answers fail one by one, the 4th fits | questions, myths | each wrong answer fails for a reason you SHOW |
 
+The turn (the step that changes the story) sits at about 60 to 75 % in EVERY structure: a planning default, not a measured
+law. No data exists for any position, so this table no longer gives one per structure, and `python tools/plan_variation.py
+--timing` prints the same band for all thirteen. [changed 2026-12-24, second pass: the column "Turn at" held 55 to 88 %, nine of its
+thirteen rows outside the band; audit W2]
 The answer itself is the LAST line in every structure. [changed 2026-12-24: was an "Answer at" position of 55 to 88 %; audit W2]
-The turn (the step that changes the story) sits at about 60 to 75 %: a planning default, not a measured law.
 
 ## 5. `rehook` + `rehook_slot`: the reframe in the middle (35–60 %, optional)
 A re-hook at a fixed percent is optional; the clock is untested. What is supported: every beat is CAUSED by the one before,
@@ -118,7 +121,8 @@ voice is a different, clearly-marked character; mouths move only for the one spe
 
 ## 14. `length` — short 30–37 s · mid 38–46 s · long 47–55 s
 Chosen by the beats the idea needs (CHANNEL_DIRECTION §9), then rotated so the channel isn't all 50-second videos.
-[O] Argument videos held worse at 54 s (War ~65 % of the video) than story videos at 52 s (Prayer ~81 %).
+[O] Argument videos held worse at 54 s (War ~65 % of the video) than story videos at 52 s (Prayer ~81 %). One video each:
+not a finding [added 2026-12-24, second pass; audit W19].
 
 ---
 

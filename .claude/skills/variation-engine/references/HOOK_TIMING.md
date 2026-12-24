@@ -34,18 +34,20 @@ captions), eye contact optional (a visible EVENT on the subject by ~1 s instead)
 = line-1 subject, a familiar figure, the first cut keeps it, a concrete hook, the first proof by ≤ 7 s — scored by
 `tools/hook_scorecard.py` (bar 85). A held hook is fine as long as the first proof still lands by 7 s.
 
-## 3. Moving the turn (structure → "Turn at")
-The TURN moves with the structure: about 60 to 75 % is the planning default, not a measured law. The later the turn, the
-more H2 and H3 must carry (two new facts, not one). See the table in DIMENSIONS.md §4.
+## 3. Where the turn sits
+The TURN sits at about 60 to 75 % in every structure: a planning default, not a measured law (no data exists for any
+position; `python tools/plan_variation.py --timing` prints the band). The later the turn inside that band, the more H2 and
+H3 must carry (two new facts, not one). [changed 2026-12-24, second pass: was "The TURN moves with the structure", with a table of
+55 to 88 % in DIMENSIONS.md §4; audit W2]
 The answer itself is the LAST line in every structure. [changed 2026-12-24: was an "Answer at" position of 55 to 88 %; audit W2]
 
 ## 4. Moving the re-hook
-early (35–42 %) suits long videos with a slow middle; mid (45–52 %) is the classic sag fix; late (55–60 %) suits a
+A re-hook belongs somewhere at 35 to 60 % (the owner's rule); WHICH of the three slots is best is untested [added 2026-12-24, second pass; audit W15]. Early (35–42 %) suits long videos with a slow middle; mid (45–52 %) is the usual place; late (55–60 %) suits a
 refrain/clue structure where the 3rd beat IS the reframe. Never put a re-hook within 3 s of the turn: the two merge. [changed 2026-12-24: was "of the answer"; audit W2]
 
 ## 5. Length of the whole video
 30–37 s: one turn, no second witness, H2 at ~9 s. 38–46 s: one re-hook. 47–55 s: a re-hook and a fuller turn, with nothing after the
-answer [changed 2026-12-24: was "re-hook + second turn"; audit W2], and only for stories (argument videos sag past ~45 s [O]).
+answer [changed 2026-12-24: was "re-hook + second turn"; audit W2], and only for stories (one argument video sagged past ~45 s [O]: one video, not a rule).
 
 ## 6. Checks
 - `python tools/qa_first2s.py draft.mp4` (frame 0–2 s) · `python tools/qa_script.py script.txt --answer "…"` (early answer,

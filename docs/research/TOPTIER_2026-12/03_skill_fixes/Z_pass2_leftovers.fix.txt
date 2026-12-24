@@ -1,8 +1,10 @@
-SECOND PASS, 2026-12-24: leftovers found after the first 282 changes were applied (session hold-viewer, top-tier task 3).
-PREPARED, NOT APPLIED. This session changes nothing under .claude/. To apply, on the owner's own request for skill changes:
-  python tools/apply_skill_fixes.py --check docs/research/TOPTIER_2026-12/03_skill_fixes/Z_pass2_leftovers.fix.txt
-  python tools/apply_skill_fixes.py --apply docs/research/TOPTIER_2026-12/03_skill_fixes/Z_pass2_leftovers.fix.txt
-What it does and why, in plain words: README.md beside this file. Built from the live text by a script, so every old text is exact.
+APPROVED2, 2026-12-24: the second-pass fixes after the independent check (merge/03_verify2.md). 38 blocks: 31 as prepared, 7 reworded
+(HOOK_TIMING re-hook, FIRST_2_SECONDS card and W10, OPENER_FAMILIES sound, ENGAGEMENT_SIGNALS, HOOKS, ENGAGEMENT_PLAYBOOK), 0 held.
+PREPARED, NOT APPLIED. Only on the owner's own request for skill changes:
+  python tools/apply_skill_fixes.py --check docs/research/TOPTIER_2026-12/merge/03_APPROVED2.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/TOPTIER_2026-12/merge/03_APPROVED2.fix.txt
+Use this file INSTEAD of 03_skill_fixes/Z_pass2_leftovers.fix.txt, never both.
+
 
 ### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W2
 <<<<<<< OLD
@@ -75,7 +77,7 @@ H3 must carry (two new facts, not one). [changed 2026-12-24, second pass: was "T
 <<<<<<< OLD
 early (35–42 %) suits long videos with a slow middle; mid (45–52 %) is the classic sag fix;
 ======= NEW
-All three slots are optional and untested [added 2026-12-24, second pass; audit W15]. Early (35–42 %) suits long videos with a slow middle; mid (45–52 %) is the usual place;
+A re-hook belongs somewhere at 35 to 60 % (the owner's rule); WHICH of the three slots is best is untested [added 2026-12-24, second pass; audit W15]. Early (35–42 %) suits long videos with a slow middle; mid (45–52 %) is the usual place;
 >>>>>>> END
 
 ### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W19
@@ -127,7 +129,8 @@ channel only, every other channel keeps a real sound ON frame 0 (Jobs: the job's
 where they overlap, the stricter rule wins.
 ======= NEW
 where they overlap on the Christian channel,
-`docs/ideas/SCRIPT_AND_HOOK_CARD.md` wins; on other channels the stricter rule wins. [changed 2026-12-24, second pass: "the stricter rule wins" could bring back numbers that had lost]
+`docs/ideas/SCRIPT_AND_HOOK_CARD.md` wins over this file and over section 1 of the skill; `HOOK_MASTER_SKILL.md` is still read in full first, with the dated list at its top;
+on other channels the stricter rule wins. [changed 2026-12-24, second pass: "the stricter rule wins" could bring back numbers that had lost]
 >>>>>>> END
 
 ### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5-J
@@ -151,10 +154,11 @@ Christian channel: the narrator's first word is the sound, no hit. Other channel
   ✘ "If Jesus is God, who's talking to Him…" (key at 2 s) → ✔ "A voice talks to Jesus from the sky. If He's God — who?"
 ======= NEW
   ✔ "The man who raised Jesus never speaks." (the gap word "never" at 1.8 s is inside 2.0 s. This is the real line 1 of
-    Joseph, our best video: 70.3 % stayed.)
-  ✔ "If Jesus is God, who's talking to Him…" (the gap at 2 s is just inside.)
-  [changed 2026-12-24, second pass: both lines were marked ✘ beside an "earlier key word" rewrite; an earlier key word did not go with
-  a better number on our videos; audit W10]
+    Joseph, our best measured video: 70.3 % stayed.) A shorter form to compare: "Joseph never says a word. Not one."
+  ✔ "If Jesus is God, who's talking to Him…" (the gap word "who's" at 1.8 s is inside 2.0 s. This video has no number on file.)
+    A shorter form to compare: "A voice talks to Jesus from the sky. If He's God — who?"
+  [changed 2026-12-24, second pass: both lines were marked ✘ beside the shorter form. The limit is a gap word by 2.0 s; an earlier
+  key word is not shown to hold more viewers on our videos, so the shorter form is a choice, not a correction; audit W10]
 >>>>>>> END
 
 ### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W2
@@ -194,8 +198,9 @@ the voice by 0.2 s; on the Christian channel it IS the frame-0 sound, on other c
 <<<<<<< ANCHOR
 sentence there is nothing else, except at most one soft real recording of something SEEN. No thud, hit, riser, bell or whoosh.
 ======= TEXT
-**Every other channel:** a real sound ON frame 0, as these cards said before 2026-12-24. Where a card's Sound line now names the
-Christian channel, the sound in its "was" note is the one for the other channels (Jobs: the job's signature sound, skill master-director section 2).
+**Every other channel (never the Christian channel):** a real sound ON frame 0, as these cards said before 2026-12-24. Where a card's
+Sound line now names the Christian channel, the sound in its "was" note is history for the Christian channel and must not be brought
+back there (no thud, no riser, no sub-bass); only the other channels still use it (Jobs: the job's signature sound, skill master-director section 2).
 [added 2026-12-24, second pass]
 >>>>>>> END
 
@@ -312,9 +317,10 @@ says one word in the whole Bible"). Put it on screen as text at the moment it is
 never smug.
 ======= NEW
 says one word in the whole Bible"). Its key words may go on screen as it is spoken: two or three words, never the whole
-sentence again (the same sentence seen and heard at once does not help). Myths, misquoted verses and "you've been reading
-this wrong" videos may be shared more, because sending them makes the sender look knowledgeable (our guess, no data): always
-kind, never smug. [changed 2026-12-24, second pass: was "share best", stated as a fact, and the whole line on screen; audit W13]
+sentence again (the captions already carry it). A Scripture verse card is the exception: it shows the verse, and the words light as
+they are said. Myths, misquoted verses and "you've been reading this wrong" videos may be shared more, because sending them makes the
+sender look knowledgeable (our guess, no data): always kind, never smug. [changed 2026-12-24, second pass: was "share best", stated
+as a fact, and the whole line on screen; audit W13]
 >>>>>>> END
 
 ### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W20
@@ -329,13 +335,14 @@ kind, never smug. [changed 2026-12-24, second pass: was "share best", stated as 
   clank), and a punch-in by 0.7–1 s.
 ======= NEW
   clank), and a punch-in by 0.7–1 s.
-  [2026-12-24, second pass: on today's Christian videos the sound is the narrator's first word plus at most one soft real
-  recording of what is seen; looking at the viewer and the punch-in are optional; audit W5, W7, W8]
+  [2026-12-24, second pass: this is the recipe the owner approved on sack1204 v4. On today's Christian videos the sound is the
+  narrator's first word plus at most one soft real recording of what is seen; looking at the viewer is optional (2026-12-16); the
+  punch-in stays as camera craft, but it is not the event; audit W5, W7, W8]
 >>>>>>> END
 
 ### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md | SHORT
 <<<<<<< OLD
 Where this file differs from it (line 1 of 12 to 15 words, where the answer goes, the endings, hashtags), the card wins.
 ======= NEW
-Where this file differs from it, the card wins. The lines below that have lost (listed 2026-12-24, second pass; the lines themselves are left as they were): line 1 of 12 to 15 words (8 the aim, 11 the limit) · an open question "by 5 s" (on screen from frame 0, or a gap word by 2.0 s) · an answer at 70 to 90 % (the answer is the LAST line) · "a turn every 8 to 12 s" and micro-hooks (a BUT or THEREFORE at most every 8 s; a line must bring NEW information) · a line of meaning, a question to the viewer or a held image at the end (cut 0.3 to 0.6 s after the last word; the one honest question goes in the pinned comment) · a sound on frame 1 (the narrator's first word is the frame-0 sound; the voice alone under the hook sentence) · a cut or punch-in every 0.8 to 1.5 s in the hook (the first cut keeps the person the video opened on, at the time the hook length says) · eye contact on the hook and the narrator monk (both optional; no narrator on screen by default) · 133 to 150 words a minute (157) · "no music by default" (each video has its own quiet score) · "Viewed vs. swiped away" (Studio says "Stayed to watch"; ask for "Shown in feed" too) · "a clean loop earns replays" (not a reach lever) · the three-bar cross on thumbnails (none) · a 60-character title and 3 to 5 hashtags (see the upload checklist) · "write 3 hook options" (five first frames in the hook lab).
+Where this file differs from it, the card wins. The lines below that have lost (listed 2026-12-24, second pass; the lines themselves are left as they were): line 1 of 12 to 15 words (8 the aim, 11 the limit) · an open question "by 5 s" (on screen from frame 0, or a gap word by 2.0 s) · an answer at 70 to 90 % (the answer is the LAST line) · "a turn every 8 to 12 s" and micro-hooks (a BUT or THEREFORE every 8 s at most, 12 s fails; a line must bring NEW information; the re-hook at 35 to 60 % stays) · a line of meaning, a question to the viewer or a held image at the end (cut 0.3 to 0.6 s after the last word; the one honest question goes in the pinned comment) · a sound on frame 1 (the narrator's first word is the frame-0 sound; the voice alone under the hook sentence) · a cut or punch-in every 0.8 to 1.5 s in the hook (the first cut keeps the person the video opened on, at the time the hook length says) · eye contact on the hook (optional) · the narrator monk on screen (an open question for the owner: do not decide it here) · 133 to 150 words a minute (Marcus reads at about 157; never sped up or time-stretched) · "no music by default" (each video has its own quiet score) · "Viewed vs. swiped away" (Studio says "Stayed to watch"; ask for "Shown in feed" too) · "a clean loop earns replays" (no data shows it brings reach; the loop into frame 0 itself STAYS) · the three-bar cross on thumbnails (none) · a 60-character title and 3 to 5 hashtags (see the upload checklist) · "write 3 hook options" (five first frames in the hook lab).
 >>>>>>> END

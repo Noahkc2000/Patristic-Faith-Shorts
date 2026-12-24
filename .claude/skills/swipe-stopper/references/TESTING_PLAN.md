@@ -38,9 +38,9 @@ and in the Stayed % cell, when the numbers come: `<stayed> (APV <x> %, curve 4�
 | # | Change | Why it's the next most useful | Predict |
 |---|---|---|---|
 | T1 | Christmas re-plan opening (docs/christmas/HOOK_REPLAN_0_7S.md) — ONLY if a new Christmas video is made; never re-upload | S1 + S3 + S5 all flipped at once on a known topic | +6–10 vs the v4 upload |
-| T2 | the next video: proof as a VERSE CARD (words lit) at 3–5 s instead of a ledger | tests whether "Scripture on screen" is the proof format this audience trusts most [A2] | ≥ 68 % |
+| T2 | the next video: proof as a VERSE CARD (words lit) at 3–5 s instead of a ledger | tests whether "Scripture on screen" is the proof format this audience trusts most [A2] | 57 to 70 % (the plain guess; log your own band: `python tools/predict_log.py add`) |
 | T3 | `hidden-detail` family with NO headline, word captions only (Joseph style) | isolates the headline question | same as with headline (±4) |
-| T4 | `three-way` comparison opener on a personal topic (prayer, forgiveness) | the best-performing faith-Shorts structure in the teardown [A8] | ≥ 70 % |
+| T4 | `three-way` comparison opener on a personal topic (prayer, forgiveness) | one strong video in the teardown (one hit of 45: the topic mattered more than the template) [A8] | 57 to 70 % (the plain guess) [changed 2026-12-24, second pass: the two cells said "≥ 68 %" and "≥ 70 %"; audit W19, W21] |
 | T5 | the owner screen-records 6 top faith Shorts (RETENTION_MAX §5) → run hook_scorecard on them | fills the teardown gap (frame 0 of other channels) | — |
 
 ## 6. Predictions on record

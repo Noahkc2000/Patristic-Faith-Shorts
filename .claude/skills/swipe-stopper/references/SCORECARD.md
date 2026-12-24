@@ -45,7 +45,7 @@ The plan also names its `device` (the first-2-second device; `FIRST_2_DEVICES.md
 | M3 | 7 | a visible event by 1.3 s (picture change ≥ 5, text masked) | video |
 | M4 | 5 | picture alive in second 1 (mean change ≥ 1.0) | video |
 | M5 | 5 | words on screen by 0.5 s (headline or captions) | video |
-| M6 | 5 | first cut 1.8–3.2 s (half ≤ 4 s); a cut = the layout changes, not just the light | video |
+| M6 | 5 | first cut inside the window of the chosen hook length: standard 1.8–3.2 s (half ≤ 4 s), snap 1.0–2.0 s, held 3.2–5.4 s (plan field `hook_len`; no field = standard); a cut = the layout changes, not just the light [changed 2026-12-24, second pass: a snap or a held hook used to lose points for following its own plan; audit W11] | video |
 | M7 | 5 | ≥ 2 new shots/beats in 2–7 s | video |
 | M8 | 5 | frame-0 light floor (luma ≥ 55, range ≥ 120) | video |
 | M9 | 5 | key word heard by 2.0 s (half ≤ 3 s) | words |

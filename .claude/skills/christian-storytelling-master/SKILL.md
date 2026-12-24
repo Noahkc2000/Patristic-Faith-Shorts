@@ -248,7 +248,7 @@ paid something small, and each payoff opens the next question.
 | `STEADY` | 6 to 11 words | one clear picture for 2 to 3 s, one move | the bed and one or two action sounds |
 | `HOLD` (stretch) | no words, or one short line | the picture waits 0.6 to 1.0 s and only breath and eyes move; then one fast move, 4 to 5 frames long, lands ON the word | the background sound and the music get thinner 0.4 to 0.7 s before the line; the quiet sound of the room stays (never dead silence) |
 
-- **Fast means short sentences and quick cuts, never faster speech.** Marcus stays at 150 to 165 words a minute. The
+- **Fast means short sentences and quick cuts, never faster speech.** Marcus stays at about 157 words a minute (measured; seconds x 2.6 = words) [changed 2026-12-24, second pass: was "150 to 165"; audit W17]. The
   voice is never sped up or time-stretched.
 - **One big "wait, then a fast move" in each video,** on the beat just before the turn. A second, smaller one before
   the last line. Three silences at most in a video: more than that and they stop working.

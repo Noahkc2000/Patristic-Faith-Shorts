@@ -22,9 +22,11 @@ ending). Answer comments because it builds regular viewers; no source exists for
 
 ## 2. SHARES — a line people send to someone
 Write ONE "sendable" line per video: a surprising, true, short sentence a viewer would quote to a friend ("Joseph never
-says one word in the whole Bible"). Put it on screen as text at the moment it is spoken. Myths, misquoted verses and
-"you've been reading this wrong" videos share best because sending them makes the sender look knowledgeable — always kind,
-never smug.
+says one word in the whole Bible"). Its key words may go on screen as it is spoken: two or three words, never the whole
+sentence again (the captions already carry it). A Scripture verse card is the exception: it shows the verse, and the words light as
+they are said. Myths, misquoted verses and "you've been reading this wrong" videos may be shared more, because sending them makes the
+sender look knowledgeable (our guess, no data): always kind, never smug. [changed 2026-12-24, second pass: was "share best", stated
+as a fact, and the whole line on screen; audit W13]
 
 ## 3. SAVES — something worth having again
 A short list or verse the viewer will want later (the 3 times Jesus prayed the same prayer; the 4 Gospels' order). Show

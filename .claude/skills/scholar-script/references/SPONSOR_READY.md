@@ -31,7 +31,7 @@ offers, anything that conflicts with the faith. The owner decides every partner.
   rules) expects a clear disclosure; the brand and creator are both responsible.
 
 ## 4. How a sponsor fits a Short without breaking it
-- Never in frame 0–3 s (the hook) and never in the last line (the hidden ending/loop).
+- Never in the first 7 seconds (the hook) [changed 2026-12-24, second pass: was "frame 0–3 s"; the opening is judged over 0 to 7 s] and never in the last line (the hidden ending/loop).
 - Best: long-form integrations; for Shorts, a pinned-comment/description mention, or a sponsored SERIES where the product
   is honestly the tool shown (a Greek word looked up in a Bible app) — only if we really use it.
 - The script and facts stay ours; a sponsor never edits theology or the claim ledger.
