@@ -1,6 +1,9 @@
-/* qa_cast.ts (Ultra T08) — checks the casting helper (src/characters/Casting.ts) and the child bundles.
-   Run: npx tsx tools/qa_cast.ts      Exit code 1 on any FAIL. */
-import {castPerson, castCrowd, crowdReport, castRig, ERA_PEOPLE, type CastPerson} from '../src/characters/Casting';
+/* qa_cast.ts (Ultra T08; the later periods added 2026-12-24) — checks the casting helper (src/characters/Casting.ts,
+   src/characters/CastingLate.ts) and the child bundles.
+   Run: npx tsx tools/qa_cast.ts      Exit code 1 on any FAIL.     --say = also print how honestly each later period can be drawn */
+import {createHash} from 'crypto';
+import {readFileSync} from 'fs';
+import {castPerson, castCrowd, crowdReport, castRig, ERA_PEOPLE, CAST_PERIODS, PERIOD_PEOPLE, type CastPerson, type CastPeriod, type CastRole} from '../src/characters/Casting';
 import {childProportion, measure, PROPORTIONS, personProportion} from '../src/characters/Proportions';
 import {ERA_PRESETS, missingAssets, type EraKey} from '../src/lore/eraPresets';
 
@@ -25,14 +28,14 @@ const men = all.filter((p) => p.spec.sex === 'm' && p.spec.age >= 16), women = a
 ok('no tassels before the wilderness (Num 15:38)', all.filter((p) => ['primeval', 'patriarchs', 'egyptNewKingdom'].includes(p.spec.era)).every((p) => !p.look.tassels));
 ok('tassels only on Israelite men with a mantle', all.filter((p) => p.look.tassels).every((p) => p.spec.people === 'israelite' && p.spec.sex === 'm' && !!p.look.himation));
 ok('some Israelite men do wear tassels', men.some((p) => p.look.tassels));
-ok('clavi stripes only in the Roman period', all.filter((p) => p.look.stripes).every((p) => ERAS.indexOf(p.spec.era) >= ERAS.indexOf('herodianJudea')));
+ok('clavi stripes only in the Roman period', all.filter((p) => p.look.stripes).every((p) => ERAS.indexOf(p.spec.era as EraKey) >= ERAS.indexOf('herodianJudea')));
 ok('Egyptians: no beards', all.filter((p) => p.spec.people === 'egyptian').every((p) => (p.look.beard ?? 'none') === 'none'));
 ok('Egyptian men: white linen', men.filter((p) => p.spec.people === 'egyptian').every((p) => p.look.robe === '#EFE9DA'));
 const gr = men.filter((p) => p.spec.era === 'apostolicGrecoRoman' && (p.spec.people === 'greek' || p.spec.people === 'roman'));
 ok('1st-century Greeks and Romans mostly clean-shaven', gr.filter((p) => (p.look.beard ?? 'none') === 'none').length >= gr.length * 0.6, `${gr.filter((p) => (p.look.beard ?? 'none') === 'none').length} of ${gr.length}`);
 const isrMen = men.filter((p) => p.spec.people === 'israelite' && p.spec.age >= 26);
 ok('Israelite men of 26 and over are bearded', isrMen.every((p) => p.look.beard && p.look.beard !== 'none'), `${isrMen.length} men`);
-const isrW = women.filter((p) => p.spec.people === 'israelite' && ERAS.indexOf(p.spec.era) >= ERAS.indexOf('wilderness'));
+const isrW = women.filter((p) => p.spec.people === 'israelite' && ERAS.indexOf(p.spec.era as EraKey) >= ERAS.indexOf('wilderness'));
 ok('Israelite women are covered in public from the wilderness on', isrW.every((p) => p.look.head === 'mantle'), `${isrW.length} women`);
 ok('long shawl in the Lachish era', castPerson({era: 'dividedKingdoms', sex: 'f', age: 30, seed: 3}).look.mantleLen === 2.2);
 ok('purple only on the elite', all.filter((p) => p.look.robe === '#6A3A6E').every((p) => p.spec.cls === 'elite'));
@@ -59,6 +62,120 @@ const miss = missingAssets().map((x) => x.asset.toLowerCase());
 ok('missingAssets() no longer lists the child rig', !miss.some((x) => x.includes('child rig')));
 ok('missingAssets() no longer lists the women\'s pack', !miss.some((x) => x.includes('women')));
 ok('every era has a default people', ERAS.every((e) => !!ERA_PEOPLE[e]));
+
+/* ------------------------------------------------------------------------------------------------------------------
+   7. THE FIFTEEN OLDER ERAS ARE UNTOUCHED. A finished video (Cana) casts its guests with this helper, so a changed
+   person there is a changed published picture. These three fingerprints were taken before the later periods were added.
+   If you change an older era ON PURPOSE: look at the golden frames first (GL=angle node tools/qa_golden.mjs), then
+   update the three values. */
+{
+  const set: CastPerson[] = [...all];
+  const roles12 = ['any', 'shepherd', 'farmer', 'fisherman', 'servant', 'craftsman', 'merchant', 'traveller', 'official', 'scribe', 'widow', 'beggar'] as const;
+  for (const era of ERAS) for (let i = 0; i < 24; i++) set.push(castPerson({era, sex: i % 2 ? 'f' : 'm', age: 20 + i * 2.5, seed: 5000 + i * 7, role: roles12[i % 12], indoors: i % 3 === 0, people: i % 5 === 0 ? 'african' : undefined}));
+  const crowds = ERAS.map((era) => castCrowd(20, {era}, 5)).concat([castCrowd(30, {era: 'herodianJudea', women: 0.5, children: 0.2}, 11), castCrowd(12, {era: 'persian', people: 'israelite'}, 3)]);
+  const h = (x: unknown) => createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0, 16);
+  const got = [h(set), h(crowds), h(set.slice(0, 200).map((p) => castRig(p)))].join(' ');
+  ok('the fifteen older eras cast exactly the same people as before the later periods were added', got === 'db31310b70fc5fe1 8f2f9fa66d15196e 31fbbd7549ec2e45', got);
+}
+
+/* ------------------------------------------------------------------------------------------------------------------
+   8. AFTER THE YEAR 500: the six later period cards (src/characters/CastingLate.ts, src/lore/eras/). */
+const PERIODS = Object.keys(CAST_PERIODS) as CastPeriod[];
+const ALL_ROLES: CastRole[] = ['any', 'shepherd', 'farmer', 'fisherman', 'servant', 'craftsman', 'merchant', 'traveller', 'official', 'scribe', 'widow', 'beggar', 'monk', 'nun', 'clergy', 'bishop', 'soldier'];
+const CHURCH_ROLES: CastRole[] = ['monk', 'nun', 'clergy', 'bishop', 'soldier'];
+const late: CastPerson[] = [];
+let ln = 0, threw = '';
+for (const period of PERIODS) {
+  const P = CAST_PERIODS[period];
+  const years = P.phases.flatMap(([y0], i) => { const y1 = i + 1 < P.phases.length ? P.phases[i + 1][0] - 1 : P.to; return [y0, Math.round((y0 + y1) / 2), y1]; });
+  for (const year of years) for (const sex of ['m', 'f'] as const) for (const age of [4, 9, 14, 22, 38, 56, 72]) for (const cls of ['poor', 'common', 'wealthy', 'elite'] as const) for (const role of ALL_ROLES) for (const indoors of [false, true]) {
+    try { late.push(castPerson({era: period, year, sex, age, cls, role, indoors, seed: 7000 + (ln++) * 13})); } catch (e) { threw = threw || `${period} ${year} ${sex} ${age} ${cls} ${role}: ${String(e)}`; }
+  }
+}
+for (const order of ['benedictine', 'cistercian', 'franciscan', 'dominican'] as const) for (const year of [900, 1150, 1215, 1300, 1450]) for (const role of ['monk', 'nun'] as const)
+  late.push(castPerson({era: 'medieval_west', year, sex: role === 'nun' ? 'f' : 'm', age: 40, role, order, seed: 9000 + (ln++)}));
+for (const period of ['reformation', 'c18_c19', 'c20', 'today'] as const) for (const church of ['east', 'catholic', 'protestant'] as const) for (const role of ['clergy', 'bishop', 'monk'] as const)
+  late.push(castPerson({era: period, sex: 'm', age: 50, role, church, seed: 9500 + (ln++)}));
+const yearOf = (p: CastPerson) => p.spec.year as number, grown = (p: CastPerson) => p.spec.age >= 16;
+/** dressed as an everyday person: no church role or soldier, or one the helper could not give (a child, a woman where the card has only men) */
+const isLay = (p: CastPerson) => !CHURCH_ROLES.includes(p.spec.role) || p.spec.age < 16 || (p.spec.sex === 'f' && p.spec.role !== 'nun' && p.spec.role !== 'monk');
+const isNun = (p: CastPerson) => p.spec.age >= 16 && p.spec.sex === 'f' && (p.spec.role === 'nun' || p.spec.role === 'monk');
+const per = (period: CastPeriod) => late.filter((p) => p.spec.era === period);
+const none = (name: string, bad: CastPerson[]) => ok(name, bad.length === 0, bad.length ? `${bad.length} people, first: ${bad[0].card[0]}` : `${late.length} people`);
+ok('every later person can be cast (all periods, phases, ages, classes and roles)', threw === '', threw || `${late.length} people`);
+none('every later person says how honestly the rig can draw them', late.filter((p) => !p.fit || !p.approx || !p.source || p.card.length < 4 || !p.card[p.card.length - 1].startsWith('FIT:')));
+none('"true to the card" only when nothing is approximated', late.filter((p) => (p.fit === 'true') !== (p.approx!.length === 0)));
+none('every approximation is written on the casting card', late.filter((p) => !p.approx!.every((a) => p.card.includes(`APPROX: ${a}`))));
+for (const period of PERIODS) {
+  const text = readFileSync(`src/lore/eras/${CAST_PERIODS[period].card}.md`, 'utf8').toLowerCase();
+  const keys = [...new Set(per(period).flatMap((p) => p.source!.keys))], miss = keys.filter((k) => !text.includes(k.toLowerCase()));
+  ok(`every cited rule is still in the period card: ${period}`, keys.length >= 8 && miss.length === 0, miss.length ? `not found: ${miss.join(' | ')}` : `${keys.length} words found in src/lore/eras/${CAST_PERIODS[period].card}.md`);
+}
+none('nothing of the older eras on a later person (tassels, tefillin, a kilt, priestly kit, patterned Bronze Age cloth)', late.filter((p) => p.look.tassels || p.look.tefillin || p.look.gammadia || p.look.priest || p.look.tzitz || p.look.kilt || p.look.collar || p.look.robeCollar || p.look.robePattern || p.look.melote));
+none('woven shoulder bands only in Byzantium before 700', late.filter((p) => p.look.stripes && !(p.spec.era === 'byzantium' && yearOf(p) < 700)));
+none('no trousers before 1700', late.filter((p) => p.look.modern && yearOf(p) < 1700));
+none('1700 to 1799: trousers only on working men, never on a gentleman', late.filter((p) => p.look.modern && grown(p) && yearOf(p) >= 1700 && yearOf(p) < 1800 && isLay(p) && (p.spec.cls === 'wealthy' || p.spec.cls === 'elite' || p.spec.role === 'official' || p.spec.role === 'merchant')));
+none('women in trousers only from 1970', late.filter((p) => p.spec.sex === 'f' && grown(p) && p.look.modern && yearOf(p) < 1970));
+const AFTER_1500 = ['reformation', 'c18_c19', 'c20', 'today'];
+none('from 1500 on no everyday man is in a long robe (a small boy and a scholar may be)', late.filter((p) => AFTER_1500.includes(p.spec.era) && p.spec.sex === 'm' && p.spec.age >= 7 && isLay(p) && p.spec.role !== 'scribe' && !p.look.modern && !p.look.short));
+// today
+const now = castCrowd(40, {era: 'today'}, 21);
+ok('today with no year is 2026, and every such person is true to the card', now.every((p) => p.spec.year === 2026 && p.fit === 'true'), `${now.filter((p) => p.fit === 'true').length} of ${now.length}`);
+none('today: everyday people wear a top and trousers (or the long loose dress of 2020 to 2022)', per('today').filter((p) => isLay(p) && !p.look.modern && !(p.spec.sex === 'f' && grown(p) && yearOf(p) >= 2020 && yearOf(p) <= 2022)));
+none('today: white trainers only from 2011', per('today').filter((p) => p.look.modern?.shoes === '#EEEDE8' && yearOf(p) < 2011));
+none('today: nobody everyday wears a head covering', per('today').filter((p) => isLay(p) && p.look.head && p.look.head !== 'none'));
+{ const m = Array.from({length: 400}, (_, i) => castPerson({era: 'today', year: 2015, sex: 'm', age: 20 + (i % 25), seed: 12000 + i * 17})), b = m.filter((p) => (p.look.beard ?? 'none') !== 'none').length;
+  ok('today, 2015: beards are common on young men, not on all of them', b >= m.length * 0.25 && b <= m.length * 0.65, `${b} of ${m.length}`); }
+ok('today: a mixed crowd by default (like `crowdLook`, the present-day crowd of the finished videos)', new Set(now.map((p) => p.spec.people)).size >= 3 && PERIOD_PEOPLE.today.length >= 3, [...new Set(now.map((p) => p.spec.people))].join(', '));
+// Byzantium
+none('Byzantium: a woman out of doors has her hair covered', per('byzantium').filter((p) => p.spec.sex === 'f' && grown(p) && !p.spec.indoors && isLay(p) && p.look.head !== 'mantle' && p.look.head !== 'headcloth'));
+const bish = per('byzantium').filter((p) => p.spec.role === 'bishop' && p.spec.sex === 'm' && grown(p));
+none('Byzantium: a bishop wears the phelonion and the white band, bare-headed, bearded', bish.filter((p) => !p.look.bishop || (p.look.head && p.look.head !== 'none') || (p.look.beard ?? 'none') === 'none'));
+none('Byzantium: the phelonion covered with crosses only from 1100 and only on the highest bishops', bish.filter((p) => p.look.bishopPattern === 'polystavrion' && !(yearOf(p) >= 1100 && p.spec.cls === 'elite')));
+// the medieval West
+const monks = per('medieval_west').filter((p) => grown(p) && p.spec.sex === 'm' && (p.spec.role === 'monk' || p.spec.role === 'nun'));
+none('a Western nun before the 1960s wears white linen round the face under a dark veil', late.filter((p) => isNun(p) && (p.spec.era === 'medieval_west' || (p.spec.era === 'c20' && yearOf(p) < 1963)) && !(p.look.wimple && p.look.head === 'mantle')));
+none('the wimple is only ever on a nun', late.filter((p) => p.look.wimple && !isNun(p)));
+none('a Western monk or friar with his hood down has the shaved crown, and nothing that could be taken for a circlet', monks.filter((p) => p.look.head !== 'headcloth' && !(p.look.hairStyle === 'baldSides' && (p.look.head ?? 'none') === 'none')));
+const lum = (c: string) => (parseInt(c.slice(1, 3), 16) * 0.3 + parseInt(c.slice(3, 5), 16) * 0.59 + parseInt(c.slice(5, 7), 16) * 0.11);
+none('a Benedictine is in black, a Cistercian and a Dominican in pale wool, a Franciscan in grey or brown', monks.filter((p) => { const o = p.spec.order ?? 'benedictine', founded = {benedictine: 500, cistercian: 1098, franciscan: 1209, dominican: 1216}[o], real = yearOf(p) < founded ? 'benedictine' : o, l = lum(p.look.robe);
+  return real === 'benedictine' ? l > 60 : real === 'franciscan' ? l < 80 || l > 150 : l < 180; }));
+none('an order asked for before it existed is drawn as a Benedictine, and the card says so', monks.filter((p) => p.spec.order === 'franciscan' && yearOf(p) < 1209 && !p.card.some((l) => l.includes('begins in 1209'))));
+none('the medieval West: a married woman covers her hair with linen', per('medieval_west').filter((p) => p.spec.sex === 'f' && p.spec.age >= 20 && isLay(p) && p.look.head !== 'mantle' && p.look.head !== 'headcloth'));
+none('a Western bishop is a stand-in (no mitre in the rig), never passed off as true', late.filter((p) => p.spec.role === 'bishop' && p.spec.sex === 'm' && grown(p) && p.spec.era !== 'byzantium' && p.fit !== 'stand-in'));
+// the Reformation to 1900
+none('1500 to 1900: a grown woman out of doors has her head covered', late.filter((p) => (p.spec.era === 'reformation' || p.spec.era === 'c18_c19') && p.spec.sex === 'f' && grown(p) && isLay(p) && !p.spec.indoors && p.look.head !== 'headcloth' && p.look.head !== 'mantle'));
+none('a man in a doublet, a coat or a suit is never passed off as true (the rig has no coat)', late.filter((p) => AFTER_1500.includes(p.spec.era) && p.spec.sex === 'm' && grown(p) && isLay(p) && yearOf(p) < 1950 && p.spec.role !== 'scribe' && p.fit === 'true'));
+// the twentieth century
+none('the 1920s: a woman has bobbed hair and a knee-length dress', per('c20').filter((p) => p.spec.sex === 'f' && grown(p) && isLay(p) && yearOf(p) >= 1920 && yearOf(p) < 1930 && !(p.look.hairStyle === 'bob' && p.look.short)));
+// everyone
+none('later children: no beard, no moustache, no age lines', late.filter((p) => p.spec.age < 16 && ((p.look.beard ?? 'none') !== 'none' || p.look.face?.stache || p.look.face?.lines)));
+none('later women never get facial hair', late.filter((p) => p.spec.sex === 'f' && ((p.look.beard ?? 'none') !== 'none' || p.look.face?.stache)));
+// (the 1870s and the 2010s are left out of the second half: those cards ask for full beards on young men)
+none('no later man under 19 has a beard; before 1700 no everyday man under 30 has a big one', late.filter((p) => p.spec.sex === 'm' && ((p.spec.age < 19 && (p.look.beard ?? 'none') !== 'none') || (p.spec.age < 30 && yearOf(p) < 1700 && isLay(p) && p.spec.role !== 'scribe' && ['medium', 'full', 'long', 'forked', 'pointed'].includes(p.look.beard ?? 'none')))));
+none('later elders (65+) are grey or white and lined', late.filter((p) => p.spec.age >= 65 && !(parseInt((p.look.hair ?? '#000000').slice(1, 3), 16) > 120 && p.look.face?.lines === true)));
+none('later girls keep their hair (a braid or loose), boys are not given a woman\'s hair', late.filter((p) => p.spec.age < 16 && (p.spec.sex === 'f' ? !['braid', 'womanLong'].includes(p.look.hairStyle ?? '') : ['braid', 'womanLong', 'bun'].includes(p.look.hairStyle ?? ''))));
+for (const [era, year] of [['today', 2026], ['byzantium', 600], ['medieval_west', 1350], ['c18_c19', 1816]] as const) {
+  const r = crowdReport(castCrowd(20, {era, year}, 5));
+  ok(`20 different people: ${era} ${year}`, r.min >= 4, `closest pair differs in ${r.min} points`);
+}
+{ const a1 = castPerson({era: 'today', sex: 'f', age: 34, seed: 7}), b1 = castPerson({era: 'today', sex: 'f', age: 34, seed: 7});
+  ok('same seed, same person (later periods)', JSON.stringify(a1) === JSON.stringify(b1));
+  const out = castPerson({era: 'medieval_west', year: 1600, sex: 'm', age: 30, seed: 3});
+  ok('a year outside the card is drawn at the card\'s edge, and the casting card says so', out.spec.year === 1500 && out.card.some((l) => l.includes('outside this card')));
+  const old1 = castPerson({era: 'herodianJudea', sex: 'm', age: 40, seed: 77, role: 'monk'});
+  ok('a later-period role in an older era is dressed as an ordinary person, and the card says so', !old1.fit && old1.card.some((l) => l.includes('no dress rule before the year 500'))); }
+// how honest is each period? (printed with --say; the share of stand-ins is the list of garments still to build)
+const share = (xs: CastPerson[], f: string) => Math.round(100 * xs.filter((p) => p.fit === f).length / Math.max(1, xs.length));
+const layOf = (period: CastPeriod) => per(period).filter((p) => isLay(p));
+ok('Byzantium and today (2022 on) need no stand-in for everyday people', share(layOf('byzantium'), 'stand-in') === 0 && share(layOf('today'), 'stand-in') === 0);
+if (process.argv.includes('--say')) {
+  console.log('\nHOW HONESTLY EACH LATER PERIOD CAN BE DRAWN (everyday people, every phase, age and class)');
+  for (const period of PERIODS) { const l = layOf(period); console.log(`  ${period.padEnd(14)} true ${String(share(l, 'true')).padStart(3)} %   near ${String(share(l, 'near')).padStart(3)} %   stand-in ${String(share(l, 'stand-in')).padStart(3)} %`); }
+  const count = new Map<string, number>(); for (const p of late) for (const a of p.approx ?? []) count.set(a, (count.get(a) ?? 0) + 1);
+  console.log('\nWHAT THE RIG LACKS MOST OFTEN (each line = one thing to build before such a person comes close to the camera)');
+  for (const [a, n] of [...count.entries()].sort((x, y) => y[1] - x[1]).slice(0, 14)) console.log(`  ${String(n).padStart(6)}  ${a}`);
+}
 
 console.log(`\n${fail ? 'FAILED' : 'ALL PASS'}: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -116,6 +116,9 @@ export type Look = {
   /** 'crown' (opt-in, 2026-12-18): the headcloth cord sits ON the cloth around the crown, above the face opening — the old
    *  default arcs low enough to cross the forehead/brows on some faces */
   headBandFit?: 'crown';
+  /** head 'mantle' | 'headcloth' (2026-12-24, opt-in): a WIMPLE, linen in this colour round the face and under the chin, inside the
+   *  veil (a Western nun; a medieval woman's wimple). Front view only: from behind a veil hides it anyway. */
+  wimple?: string;
   belt?: string;
   stripes?: string; // vertical robe stripes colour
   bishop?: boolean; // phelonion + omophorion (4th-c. Byzantine bishop)
@@ -2698,6 +2701,18 @@ export const Person: React.FC<PersonProps> = ({
           </g>
         ))}
         <clipPath id={`${uid}hood`}><path d={hood} /></clipPath>
+        {look.wimple && (() => {
+          // the wimple fills the face opening except a window for the face; the veil's own outline is drawn over its outer edge
+          const open = `M ${-sW + 32} -398 C -100 ${HY + 62}, -106 ${HY - 14}, -92 ${fy} Q 0 ${HY - 110} 92 ${fy} C 106 ${HY - 14}, 100 ${HY + 62}, ${sW - 32} -398 Z`;
+          const win = `M 0 ${HY - 71} C 40 ${HY - 71}, 84 ${HY - 58}, 84 ${HY - 25} L 84 ${HY + 40} C 84 ${HY + 92}, 46 ${HY + 112}, 0 ${HY + 112} C -46 ${HY + 112}, -84 ${HY + 92}, -84 ${HY + 40} L -84 ${HY - 25} C -84 ${HY - 58}, -40 ${HY - 71}, 0 ${HY - 71} Z`;
+          return (
+            <g>
+              <path d={`${open} ${win}`} fill={look.wimple} fillRule="evenodd" />
+              <path d={`M -50 ${HY + 129} Q 0 ${HY + 143} 50 ${HY + 129}`} fill="none" stroke={mixHex(look.wimple, '#000000', 0.16)} strokeWidth={5} strokeLinecap="round" />
+              <path d={win} fill="none" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            </g>
+          );
+        })()}
         <path d={hood} fill={col} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
         <g clipPath={`url(#${uid}hood)`}>
           {/* shadow side, away from the light */}

@@ -15,18 +15,37 @@
    Every face is generated from the seed (eye shape, spacing and size, brows, nose, moustache, face length, face width), so no
    two people share a template; `castCrowd` re-draws anyone who is too close to someone already cast.
 
+   AFTER THE YEAR 500 (2026-12-24): `era` may also be one of the six later period cards, 'byzantium' | 'medieval_west' |
+   'reformation' | 'c18_c19' | 'c20' | 'today', with an optional `year` (the card's phase), and the roles 'monk' | 'nun' |
+   'clergy' | 'bishop' | 'soldier' (`order`, `church`). Those people are dressed by src/characters/CastingLate.ts from the cards
+   in src/lore/eras/, and each carries `fit` ('true' | 'near' | 'stand-in') and `approx`: the rig has no coat, collar, breeches,
+   hose or brimmed hat, so a person the rig cannot draw honestly SAYS SO on the casting card. Read p.fit before a close shot.
+
    Pure functions of the seed (no Math.random). Nothing here changes an existing look or video. */
 import type {Look, FaceShape} from './Person';
 import {withCleanBeard} from './Person';
 import type {EraKey} from '../lore/eraPresets';
 import {h01, mixHex} from '../engine/world/Ground2D';
 import {childFace, ADULT_AGE} from './Proportions';
+import {dressLate, isCastPeriod, periodPhase, CAST_PERIODS, type CastPeriod, type CastFit, type CastOrder, type CastChurch} from './CastingLate';
 
-export type CastPeople = 'israelite' | 'egyptian' | 'mesopotamian' | 'persian' | 'greek' | 'roman' | 'african';
+export {CAST_PERIODS, isCastPeriod, periodPhase};
+export type {CastPeriod, CastFit, CastOrder, CastChurch};
+/** an era of the first fifteen (src/lore/eraPresets.ts) or one of the six later period cards (src/lore/eras/) */
+export type CastEra = EraKey | CastPeriod;
+
+export type CastPeople = 'israelite' | 'egyptian' | 'mesopotamian' | 'persian' | 'greek' | 'roman' | 'african' | 'european' | 'eastAsian' | 'southAsian';
 export type CastClass = 'poor' | 'common' | 'wealthy' | 'elite';
-export type CastRole = 'any' | 'shepherd' | 'farmer' | 'fisherman' | 'servant' | 'craftsman' | 'merchant' | 'traveller' | 'official' | 'scribe' | 'widow' | 'beggar';
+export type CastRole = 'any' | 'shepherd' | 'farmer' | 'fisherman' | 'servant' | 'craftsman' | 'merchant' | 'traveller' | 'official' | 'scribe' | 'widow' | 'beggar'
+  // the later periods only (an older era dresses these as 'any'): church people and soldiers, as far as the period card has them
+  | 'monk' | 'nun' | 'clergy' | 'bishop' | 'soldier';
 export type CastSpec = {
-  era: EraKey;
+  era: CastEra;
+  /** the later periods only: the year, which picks the card's phase (no year = the period's best-known phase; see CAST_PERIODS) */
+  year?: number;
+  /** the later periods only: a monk's or nun's order, and which church a cleric belongs to */
+  order?: CastOrder;
+  church?: CastChurch;
   sex: 'm' | 'f';
   /** years */
   age: number;
@@ -39,7 +58,7 @@ export type CastSpec = {
   indoors?: boolean;
 };
 export type CastPerson = {
-  spec: Required<Omit<CastSpec, 'indoors'>> & {indoors: boolean};
+  spec: Required<Omit<CastSpec, 'indoors' | 'year' | 'order' | 'church'>> & {indoors: boolean; year?: number; order?: CastOrder; church?: CastChurch};
   look: Look;
   /** shoulder width (Person `build`) */
   build: number;
@@ -53,6 +72,12 @@ export type CastPerson = {
   card: string[];
   /** what makes this person different from the others (used by castCrowd) */
   sig: (string | number)[];
+  /** the later periods only: how honestly the rig can draw this person ('stand-in' = a crowd or a far figure only) */
+  fit?: CastFit;
+  /** the later periods only: every garment that is only approximated, in plain words (also on the card as "APPROX: ...") */
+  approx?: string[];
+  /** the later periods only: the period card and phase the dress comes from, and the card words that back each cited line */
+  source?: {card: string; phase: string; year: number; keys: string[]};
 };
 
 /** the main people of each era (a scene set in Egypt or Babylon can still ask for 'israelite') */
@@ -61,6 +86,14 @@ export const ERA_PEOPLE: Record<EraKey, CastPeople> = {
   unitedMonarchy: 'israelite', dividedKingdoms: 'israelite', babylonExile: 'mesopotamian', persian: 'persian', hellenistic: 'greek',
   herodianJudea: 'israelite', apostolicGrecoRoman: 'greek', revelationVision: 'greek', earlyChurch: 'roman', imperialChurch: 'roman',
 };
+/** the people a later period is cast from when none is named: one for the older three, a mix for the last two (our choice: the
+ *  cards say where the stories are set, never what the people look like; today's finished crowd, `crowdLook`, is mixed too) */
+export const PERIOD_PEOPLE: Record<CastPeriod, readonly CastPeople[]> = {
+  byzantium: ['greek'], medieval_west: ['european'], reformation: ['european'], c18_c19: ['european'],
+  c20: ['european', 'european', 'european', 'european', 'african'],
+  today: ['european', 'european', 'european', 'african', 'southAsian', 'eastAsian', 'greek'],
+};
+const PEOPLE_NAME: Partial<Record<CastPeople, string>> = {european: 'European', eastAsian: 'East Asian', southAsian: 'South Asian', african: 'African', greek: 'Mediterranean', roman: 'Mediterranean', israelite: 'Middle Eastern', egyptian: 'Egyptian', mesopotamian: 'Middle Eastern', persian: 'Persian'};
 const ERA_ORDER: EraKey[] = ['primeval', 'patriarchs', 'egyptNewKingdom', 'wilderness', 'conquestJudges', 'unitedMonarchy', 'dividedKingdoms', 'babylonExile',
   'persian', 'hellenistic', 'herodianJudea', 'apostolicGrecoRoman', 'revelationVision', 'earlyChurch', 'imperialChurch'];
 const eraAt = (e: EraKey) => ERA_ORDER.indexOf(e);
@@ -75,9 +108,13 @@ const SKIN: Record<CastPeople, string[]> = {
   greek: ['#E2B890', '#D8A880', '#E6BC95', '#CFA078', '#DCB088', '#C89A70'],
   roman: ['#E2B890', '#D8A880', '#E6BC95', '#CFA078', '#DCB088', '#C89A70', '#C08A60'],
   african: ['#8A5A3A', '#7A4E30', '#6A4228', '#96643E', '#5E3A24'],
+  european: ['#F0C9A0', '#EBC39C', '#E6BC95', '#F2CFAE', '#E4B690', '#DDB088', '#EEC6A4'],
+  eastAsian: ['#E8C39A', '#E0B88C', '#EBCBA4', '#D9AE82', '#E4BE94'],
+  southAsian: ['#B98A5E', '#A9794E', '#C4956A', '#9A6C44', '#B07E54'],
 };
 const HAIR_DARK = ['#1E1610', '#2A1E16', '#3A2A1E', '#241A12', '#16100C'];
 const HAIR_MED = ['#3A2A1E', '#4A3222', '#5A4030', '#2A1E16', '#6A4A30', '#7A5A3A'];
+const HAIR_EURO = ['#3A2A1E', '#4A3222', '#5A4030', '#6A4A30', '#7A5A3A', '#8A6A42', '#A8844E', '#C2A060', '#8A4A2A', '#2A1E16'];
 const GREY = ['#8A8278', '#A8A096', '#C8C0B4', '#DCD6CC'];
 const UNDYED = ['#E2D6BC', '#CDBE9E', '#B8A07A', '#8A6E50', '#9A8C76', '#7E7468', '#C4B08A', '#D8CCB0'];
 const DYED = ['#9A4A34', '#B05A3E', '#4E6278', '#5E6E82', '#B89A50', '#6A7A4E', '#7A5A44', '#8A5A3C'];
@@ -125,42 +162,59 @@ const WORK: CastRole[] = ['shepherd', 'farmer', 'fisherman', 'servant', 'craftsm
 const OUTDOOR: CastRole[] = ['shepherd', 'farmer', 'traveller'];
 
 export function castPerson(spec: CastSpec): CastPerson {
-  const era = spec.era, sex = spec.sex, age = spec.age, seed = spec.seed;
-  const people = spec.people ?? ERA_PEOPLE[era], role = spec.role ?? 'any';
-  const cls: CastClass = spec.cls ?? (role === 'beggar' ? 'poor' : role === 'official' ? 'wealthy' : 'common');
+  const sex = spec.sex, age = spec.age, seed = spec.seed;
   const u = (i: number) => h01(seed, i);
+  /** one of the six later period cards, or null for the first fifteen eras */
+  const period: CastPeriod | null = isCastPeriod(spec.era) ? spec.era : null;
+  const era = (period ? 'imperialChurch' : spec.era) as EraKey;      // the older dress rules below never run for a later period
+  const P = period ? CAST_PERIODS[period] : null;
+  const year = P ? Math.max(P.from, Math.min(P.to, Math.round(spec.year ?? P.year))) : 0;
+  const people = spec.people ?? (period ? pick(PERIOD_PEOPLE[period], u(90)) : ERA_PEOPLE[era]), role = spec.role ?? 'any';
+  const cls: CastClass = spec.cls ?? (role === 'beggar' ? 'poor' : role === 'official' ? 'wealthy' : 'common');
   const child = age < ADULT_AGE, f = sex === 'f', old = age >= 65, greying = age >= 50;
   const card: string[] = [];
 
   // --- body ---
   const skin0 = pick(SKIN[people], u(1));
   const skin = WORK.includes(role) || role === 'traveller' ? mixHex(skin0, '#A86E40', 0.2) : skin0;       // sun
-  const hairPool = people === 'greek' || people === 'roman' ? HAIR_MED : HAIR_DARK;
+  const hairPool = people === 'european' ? HAIR_EURO : people === 'greek' || people === 'roman' ? HAIR_MED : HAIR_DARK;
   let hair = pick(hairPool, u(2));
   if (old) hair = pick(GREY.slice(1), u(3)); else if (greying) hair = mixHex(hair, pick(GREY, u(3)), 0.35 + 0.4 * u(4));
   const thin = cls === 'poor' || role === 'beggar';
   const build = round2((f ? lerp(0.86, 1.03, u(5)) : lerp(0.9, 1.13, u(5))) + (thin ? -0.04 : cls === 'wealthy' || cls === 'elite' ? 0.04 : 0));
   const heightK = child ? 1 : round2((f ? lerp(0.88, 0.97, u(6)) : lerp(0.94, 1.06, u(6))) * (old ? 0.97 : 1));
   const headW = round2(lerp(0.93, 1.07, u(7)));
-  const heightM = round2((child ? 1.68 * [0.44, 0.44, 0.51, 0.56, 0.6, 0.64, 0.68, 0.72, 0.75, 0.78, 0.81, 0.85, 0.88, 0.92, 0.95, 0.98][Math.max(1, Math.min(15, Math.round(age)))] : 1.62 * heightK) * (f && !child ? 0.97 : 1));
+  const heightM = round2((child ? 1.68 * [0.44, 0.44, 0.51, 0.56, 0.6, 0.64, 0.68, 0.72, 0.75, 0.78, 0.81, 0.85, 0.88, 0.92, 0.95, 0.98][Math.max(1, Math.min(15, Math.round(age)))] : (period === 'today' || period === 'c20' ? 1.72 : period ? 1.66 : 1.62) * heightK) * (f && !child ? 0.97 : 1));
   const face0 = castFace(seed, {sex, age, people, thin});
   const base = {skin, skinShade: shade(skin, 0.17), hair, face: face0, feet: '#5A3A22'};
-  const who = `${people === 'israelite' ? (from(era, 'babylonExile') ? 'Judean' : eraAt(era) <= eraAt('egyptNewKingdom') ? 'Hebrew' : 'Israelite') : people[0].toUpperCase() + people.slice(1)} ${child ? (f ? 'girl' : 'boy') : f ? 'woman' : 'man'}, about ${Math.round(age)}, ${cls}${role !== 'any' ? `, ${role}` : ''}`;
+  const noun = child ? (f ? 'girl' : 'boy') : f ? 'woman' : 'man';
+  const who = P ? `${period === 'today' ? `${noun[0].toUpperCase()}${noun.slice(1)} of today` : `${P.name[0].toUpperCase()}${P.name.slice(1)} ${noun}`}, ${year}, about ${Math.round(age)}, ${cls}${role !== 'any' ? `, ${role}` : ''}`
+    : `${people === 'israelite' ? (from(era, 'babylonExile') ? 'Judean' : eraAt(era) <= eraAt('egyptNewKingdom') ? 'Hebrew' : 'Israelite') : people[0].toUpperCase() + people.slice(1)} ${child ? (f ? 'girl' : 'boy') : f ? 'woman' : 'man'}, about ${Math.round(age)}, ${cls}${role !== 'any' ? `, ${role}` : ''}`;
   card.push(who);
+  if (P && period) {
+    card.push(`dress from the period card src/lore/eras/${P.card}.md, phase ${periodPhase(period, year)}${spec.year === undefined ? ` (no year given: ${year}, where the card says most and the rig is closest)` : ''}`);
+    if (spec.year !== undefined && Math.round(spec.year) !== year) card.push(`the year asked for, ${spec.year}, is outside this card (${P.from} to ${P.to}): drawn as ${year}`);
+    card.push(`skin and hair: ${PEOPLE_NAME[people] ?? people} range [C: our choice; the card gives none]`);
+  }
 
   let look: Look;
   const belt = pick(BELT, u(10));
   const mainCloth = clothFor(cls, u(11), {women: f});
   const second = clothFor(cls === 'poor' ? 'poor' : cls, u(12), {women: f});
 
-  if (f) look = dressWoman(); else look = dressMan();
+  const late = period ? dressLate({period, year, sex, age, cls, role, indoors: !!spec.indoors, order: spec.order, church: spec.church, u, base}) : null;
+  if (late) { look = late.look; card.push(...late.card); }
+  else if (f) look = dressWoman(); else look = dressMan();
   if (child) look = childFace(look, age, {girl: f});
-  if (role === 'beggar') { look = {...look, robe: '#8A7A64', robeShade: '#6A5C4A', himation: undefined, tassels: undefined, hemBand: undefined, stripes: undefined}; card.push('worn, patched undyed cloth'); }
+  if (!period && (role === 'monk' || role === 'nun' || role === 'clergy' || role === 'bishop' || role === 'soldier')) card.push(`the role '${role}' has no dress rule before the year 500: dressed as an ordinary person (named looks: src/characters/cast.tsx, src/lore/loreCast.tsx)`);
+  if (role === 'beggar' && !period) { look = {...look, robe: '#8A7A64', robeShade: '#6A5C4A', himation: undefined, tassels: undefined, hemBand: undefined, stripes: undefined}; card.push('worn, patched undyed cloth'); }
 
-  const sig: (string | number)[] = [look.head ?? 'none', look.hairStyle ?? 'none', look.beard ?? 'none', hueBucket(look.robe), look.himation ? hueBucket(look.himation) : look.headColor ? hueBucket(look.headColor) : 'x',
-    look.short ? 'short' : 'long', face0.eyeShape ?? '', face0.nose ?? '', Math.round((face0.eyeGap ?? 46) / 3), Math.round(headW * 25), Math.round(build * 12), lumBucket(skin), lumBucket(hair),
+  const sig: (string | number)[] = [look.head ?? 'none', look.hairStyle ?? 'none', look.beard ?? 'none', hueBucket(look.robe), look.modern ? hueBucket(look.modern.pants) : look.himation ? hueBucket(look.himation) : look.headColor ? hueBucket(look.headColor) : 'x',
+    look.modern ? (look.modern.hood ? 'hoodie' : 'jumper') : look.short ? 'short' : 'long', face0.eyeShape ?? '', face0.nose ?? '', Math.round((face0.eyeGap ?? 46) / 3), Math.round(headW * 25), Math.round(build * 12), lumBucket(skin), lumBucket(hair),
     look.stripes || look.robePattern || look.hemBand ? 'trim' : 'plain', child ? Math.round(age / 3) : age >= 50 ? 'old' : 'adult'];
-  return {spec: {era, sex, age, cls, role, people, seed, indoors: !!spec.indoors}, look, build, heightK, headW, heightM, card, sig};
+  return {spec: {era: spec.era, sex, age, cls, role, people, seed, indoors: !!spec.indoors, ...(P ? {year, ...(spec.order ? {order: spec.order} : {}), ...(spec.church ? {church: spec.church} : {})} : {})},
+    look, build, heightK, headW, heightM, card, sig,
+    ...(late && P && period ? {fit: late.fit, approx: late.approx, source: {card: P.card, phase: periodPhase(period, year), year, keys: late.keys}} : {})};
 
   /* ----- men and boys ----- */
   function dressMan(): Look {
@@ -317,8 +371,11 @@ export function castRig(p: CastPerson): {look: Look; build: number; age: number;
 }
 
 export type CrowdMix = {
-  era: EraKey;
-  people?: CastPeople;
+  era: CastEra;
+  /** the later periods only: the year (the card's phase) */
+  year?: number;
+  /** one people, or several to mix (a later period with none named uses PERIOD_PEOPLE) */
+  people?: CastPeople | readonly CastPeople[];
   /** share of women (default 0.45) and of children (default 0.15) */
   women?: number;
   children?: number;
@@ -328,12 +385,23 @@ export type CrowdMix = {
   indoors?: boolean;
 };
 
+/** the everyday roles a crowd of a later period is drawn from (today's card has no dress by trade) */
+const LATE_ROLES: Record<CastPeriod, CastRole[]> = {
+  byzantium: ['any', 'any', 'farmer', 'craftsman', 'merchant', 'servant', 'shepherd', 'traveller'],
+  medieval_west: ['any', 'any', 'farmer', 'craftsman', 'merchant', 'servant', 'shepherd'],
+  reformation: ['any', 'any', 'farmer', 'craftsman', 'merchant', 'servant'],
+  c18_c19: ['any', 'any', 'farmer', 'craftsman', 'merchant', 'servant'],
+  c20: ['any', 'any', 'any', 'craftsman', 'farmer'],
+  today: ['any'],
+};
+
 /** `n` DIFFERENT people for a scene: sex, age, class and role are drawn from the mix, and anyone too close to a person already
  *  cast is drawn again (up to 14 times). */
 export function castCrowd(n: number, mix: CrowdMix, seed: number, o: {minDistance?: number; avoid?: CastPerson[]} = {}): CastPerson[] {
   const out: CastPerson[] = [], minDistance = o.minDistance ?? 6, others = o.avoid ?? [];
   const cw = {poor: 0.25, common: 0.55, wealthy: 0.17, elite: 0.03, ...(mix.classes ?? {})};
-  const roles: CastRole[] = mix.roles ?? ['any', 'any', 'any', 'farmer', 'shepherd', 'craftsman', 'merchant', 'servant', 'traveller'];
+  const period = isCastPeriod(mix.era) ? mix.era : null;
+  const roles: CastRole[] = mix.roles ?? (period ? LATE_ROLES[period] : ['any', 'any', 'any', 'farmer', 'shepherd', 'craftsman', 'merchant', 'servant', 'traveller']);
   for (let i = 0; i < n; i++) {
     let best: CastPerson | null = null, bestD = -1;
     for (let k = 0; k < 14; k++) {
@@ -344,7 +412,8 @@ export function castCrowd(n: number, mix: CrowdMix, seed: number, o: {minDistanc
       let x = u(5) * (cw.poor + cw.common + cw.wealthy + cw.elite), cls: CastClass = 'common';
       for (const c of ['poor', 'common', 'wealthy', 'elite'] as CastClass[]) { if (x < cw[c]) { cls = c; break; } x -= cw[c]; }
       const role = isChild || sex === 'f' ? (sex === 'f' && !isChild && age > 45 && u(6) < 0.2 ? 'widow' : 'any') : pick(roles, u(6));
-      const p = castPerson({era: mix.era, people: mix.people, sex, age, cls, role, seed: s, indoors: mix.indoors});
+      const people = Array.isArray(mix.people) ? pick(mix.people as readonly CastPeople[], u(7)) : (mix.people as CastPeople | undefined);
+      const p = castPerson({era: mix.era, people, sex, age, cls, role, seed: s, indoors: mix.indoors, ...(mix.year !== undefined ? {year: mix.year} : {})});
       const d = out.length + others.length ? Math.min(...[...others, ...out].map((q) => castDistance(p, q))) : 99;
       if (d > bestD) { best = p; bestD = d; }
       if (d >= minDistance) break;
