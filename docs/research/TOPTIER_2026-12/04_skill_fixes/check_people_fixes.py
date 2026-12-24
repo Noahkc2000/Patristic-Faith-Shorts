@@ -11,6 +11,12 @@ PREPARED as exact replacements, checked against the files, and left here. Nothin
   python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --list      one line per change
   python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --apply     ONLY on the owner's own request
   python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --make-card  write C_card.fix.txt again from 04_PEOPLE_CARD.md
+  python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --stage      write every changed file, whole, into skills/ in this folder
+
+THE STAGED TREE (added later the same day, at the coordinator's request). `skills/` in this folder holds each of the 23 files
+AS IT WOULD BE after the changes, in the same folder layout as `.claude/skills/` (skills/<skill>/SKILL.md, skills/<skill>/references/..).
+It is made by --stage from the live skills and the fix files, never by hand. --check also compares it with what the fixes
+would give today and says IN STEP or OUT OF STEP: copy the tree over `.claude/skills/` only while it is in step.
 
 The fix files (plain text, the format is at the top of tools/apply_skill_fixes.py), applied in this order:
   A_blocks.fix.txt     the short WHAT TO DO start of each skill, the HONEST LIMITS endings, the new sections
@@ -48,23 +54,89 @@ def make_card():
     print('C_card.fix.txt written from 04_PEOPLE_CARD.md: %d lines of card' % card.count('\n'))
 
 
-def main():
-    if '--make-card' in sys.argv:
-        return make_card()
+STAGE = os.path.join(HERE, 'skills')
+
+
+def load_tool():
     spec = importlib.util.spec_from_file_location('apply_skill_fixes', os.path.join(ROOT, 'tools', 'apply_skill_fixes.py'))
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)
     tool.FOLDER = HERE
     tool.ALLOWED = tuple('.claude/skills/' + s + '/' for s in PEOPLE_SKILLS)
+    return tool
+
+
+def patched(tool):
+    """-> (problems, {path below .claude/skills/: the whole file as it would be after the changes}). Writes nothing."""
+    import glob
+    ops, problems = tool.load(sorted(glob.glob(os.path.join(HERE, '*.fix.txt'))))
+    pr, mem = tool.run(ops, ROOT, apply=False)
+    base = os.path.join(ROOT, '.claude', 'skills')
+    return problems + pr, {os.path.relpath(p, base).replace('\\', '/'): s for p, s in mem.items()}
+
+
+def staged_now():
+    """{path below skills/: text} of what is in the staged tree today."""
+    import io
+    out = {}
+    for d, _, files in os.walk(STAGE):
+        for f in files:
+            p = os.path.join(d, f)
+            out[os.path.relpath(p, STAGE).replace('\\', '/')] = io.open(p, encoding='utf-8', newline='').read().replace('\r\n', '\n')
+    return out
+
+
+def stage_state(want):
+    """-> a list of differences between the staged tree and `want` (empty = in step)."""
+    have = staged_now()
+    return (['missing in skills/: ' + f for f in sorted(set(want) - set(have))] + ['not made by the fixes: skills/' + f for f in sorted(set(have) - set(want))]
+            + ['differs: skills/' + f for f in sorted(set(want) & set(have)) if want[f] != have[f]])
+
+
+def stage():
+    """Write every changed file, whole, into skills/ (the layout of .claude/skills/). Nothing outside this folder is written."""
+    import io
+    problems, want = patched(load_tool())
+    if problems:
+        for x in problems:
+            print('FAIL  ' + x)
+        print('NOTHING STAGED: %d changes do not fit the live skill files' % len(problems))
+        sys.exit(1)
+    for f in sorted(set(staged_now()) - set(want)):
+        os.remove(os.path.join(STAGE, f))
+    for f, text in sorted(want.items()):
+        p = os.path.join(STAGE, f)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        io.open(p, 'w', encoding='utf-8', newline='\n').write(text)
+    left = stage_state(want)
+    print('STAGED: %d files, whole, in %s (the layout of .claude/skills/); %s' % (
+        len(want), os.path.relpath(STAGE, ROOT).replace('\\', '/'), 'in step' if not left else 'NOT in step: ' + '; '.join(left)))
+    sys.exit(1 if left else 0)
+
+
+def main():
+    if '--make-card' in sys.argv:
+        return make_card()
+    if '--stage' in sys.argv:
+        return stage()
+    tool = load_tool()
     if not any(a in sys.argv for a in ('--check', '--apply', '--list', '--self-test')):
         sys.argv.append('--check')
+    code = 0
     try:
         tool.main()
-    finally:   # the shared tool names its OWN folder's command in its last line: say which command belongs to this folder
-        if '--check' in sys.argv:
-            print('For THIS folder (the people skills) the command is: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --apply'
-                  '  (only on the owner\'s own request; the line above names the command of another folder)')
-
+    except SystemExit as e:
+        code = e.code if isinstance(e.code, int) else (1 if e.code else 0)
+    if '--check' in sys.argv:
+        problems, want = patched(tool)
+        diff = ['(the fixes do not fit, so there is nothing to compare with)'] if problems else stage_state(want)
+        print('STAGED TREE skills/: ' + ('IN STEP, %d files (each is the live skill file with its changes made)' % len(want) if not diff else
+                                         'OUT OF STEP, do not copy it; make it again with --stage. ' + '; '.join(diff[:6])))
+        code = code or (1 if diff else 0)
+        # the shared tool names its OWN folder's command in its last line: say which command belongs to this folder
+        print('For THIS folder (the people skills) the command is: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --apply'
+              '  (only on the owner\'s own request; the line above names the command of another folder)')
+    sys.exit(code)
 
 if __name__ == '__main__':
     main()
