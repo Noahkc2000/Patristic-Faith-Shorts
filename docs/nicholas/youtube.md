@@ -34,7 +34,7 @@ Sources:
 ```
 
 ## Thumbnail (channel grid / search; the swipe feed shows frame 0)
-**Made 2026-12-23, the owner's pick: TELL NO ONE.** File: `nicholas_thumbnail.png` (project root; a copy in `out/nicholas/`).
+**Made 2026-12-23, the owner's pick: TELL NO ONE.** File: `docs/nicholas/nicholas_thumbnail.png` (copies in the project root and in `out/nicholas/`).
 Santa in the dark bedroom, close, eyes on the viewer, one finger at his lips, the gift hanging from his other fist. Three
 words that add a secret the title does not have. No cross mark, no arrows. Code: `src/nicholas/NicholasThumb.tsx`
 (comp `NicholasThumb`, frame 0). Two other options were built and are kept in the same comp: frame 1 HE GOT CAUGHT (Santa
