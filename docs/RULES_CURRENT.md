@@ -128,6 +128,16 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | How big a pixel is on a phone | 1080 px = 65 mm on every phone | **0.054 mm (iPhone SE) to 0.075 mm (Pro Max)** a pixel: `python tools/phone_view.py --mm 60 32` |
 | Smallest words | label 30, note 22 | **label 32, note 26** when building; the kit's own floors stay until `WordsStd.ts` is changed |
 | The file that is uploaded | the master itself | **the `_upload.mp4`** from `python tools/phone_view.py <final> --upload` |
+| The path from idea to script | the engage command, the toolbox, the playbook, four skills | **One page first: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.** `HOOK_MASTER_SKILL.md` and the skill christian-storytelling-master are still read for every video (the owner's two mandatory rules); any other long skill when the card's section 4 sends you there |
+| A target for "stayed to watch" | "70 % is the floor", "target 80 %" | **No outside benchmark exists. Our plain guess is 57 to 70 %** (six videos). Never promise a percent |
+| A hook score or an idea score | read as a forecast | **A checklist.** Trusted as a forecast only after five scored predictions beat the plain guess (`tools/predict_log.py`) |
+| Ranking opener families and structures | by one measured video | **Only with three or more measured videos**; until then rotation is for variety |
+| The first cut | "at 2.0 to 2.8 s" for every video | **It keeps the person we opened on** (`tools/qa_firstcut.py`, on the plan and on the draft). Its TIME follows the hook length: write `"hook_len"` (snap, standard, held or double) in `docs/<video>/hook_plan.json` and row M6 of the hook score uses that window. Our evidence for it is one video (Forgive) |
+| The TURN | thirteen positions, one per structure (55 to 88 %) | **About 60 to 75 % in every structure** (a planning default; no data exists for any position); the answer is the LAST line |
+| The re-hook | early, mid or late slot | **Somewhere at 35 to 60 % (the owner's rule).** Which slot is best is untested |
+| Eye contact, a push-in, the key word by 1.2 s, extra brightness | rules | **Optional.** Our own numbers support none of them. The floors stay (55 mean, 120 range) |
+| Posting hour, weekday, frequency, first-hour replies | a fixed plan | **No fixed plan.** YouTube says the hour does not matter in the long run; we have no data for the rest. Post when the video is ready |
+| The upload box for AI | "Altered or synthetic content" | **YouTube now calls it "AI use".** Tick yes for the score |
 
 **Switches still OFF until the owner's yes (2026-12-24)**, the twelve in `LAMPSTAND_PENDING` (`src/engine/Lampstand.tsx`); a picture of each:
 `docs/decisions/PENDING_SWITCHES.md`. Do not use them in a video.

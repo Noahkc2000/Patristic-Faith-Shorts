@@ -125,6 +125,12 @@ if a.comp and mode in ('full', 'final') and not stick:
     # ACTING SHARE (2026-12-21, the Six Proofs, proofs 2 and 3): the rig audit finds a WRONG arm; this counts DULL ones. Share of
     # screen time the main person's hands do nothing, shots with hands clasped at the waist, school-photo shots. WARN only.
     checks.append(('acting share', ['python3', 'tools/qa_acting.py', f'out/qa/{a.comp}_probe.json'], None))
+    # FIRST CUT (2026-12-24): does the first cut keep the person we opened on? When the picture cannot say (a 2D opening, no
+    # camera in the probe) the shot table answers. "NOT MEASURED in the picture" stays a WARN row, never a pass.
+    if christian and os.path.exists('tools/qa_firstcut.py'):
+        fc = ['python3', 'tools/qa_firstcut.py', f'out/qa/{a.comp}_probe.json'] + (['--words', words] if words else [])
+        if os.path.exists(f'docs/{name}/shots.json'): fc += ['--plan', f'docs/{name}/shots.json']
+        checks.append(('first cut', fc, None))
 elif mode in ('full', 'final') and not stick and __import__('glob').glob(f'docs/{name}/shots*.json'):
     # no --comp given, but the video keeps a shot table by hand: the camera checks still run on it
     checks.append(('camera plan', ['python3', 'tools/qa_camera_plan.py', v, '--name', name], None))
@@ -227,6 +233,11 @@ if mode == 'final' and christian:
         if not era: problems.append(f'[era of the video] WARN no `ERA:` line in {cf}: python tools/era_card.py find "<story or year>"')
     else:
         rows.append(('era of the video', 'SKIP', f'no {cf}'))
+    # PREDICTION (2026-12-24): logged before the upload? A miss is a WARN, never a FAIL, so it does not go through the loop above.
+    if os.path.exists('tools/predict_log.py'):
+        r = subprocess.run([sys.executable, 'tools/predict_log.py', 'has', name], capture_output=True, text=True, encoding='utf-8', errors='replace', env={**os.environ, 'PYTHONUTF8': '1'})
+        rows.append(('prediction', 'PASS' if r.returncode == 0 else 'WARN', (r.stdout or '').strip()[:150]))
+        if r.returncode != 0: problems.append('[prediction] WARN no prediction is logged for this video: python tools/predict_log.py add (before the upload)')
     # THE OWNER'S ASKS + FRESH EYES (2026-12-24). Two gates that read a sheet, not the picture.
     #  asks: when the owner's note on this video was turned into docs/<video>/asks_<v>.md (skill owner-brief), every ask must be
     #        closed with its proof before delivery: a FAIL here means something he asked for is still open.

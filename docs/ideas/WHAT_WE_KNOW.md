@@ -9,7 +9,7 @@ how many seconds that covers. "Average viewed" is how much of the video the peop
 
 ## 1. What our own six videos showed
 
-Six videos have numbers. They held between 59 and 70 %:
+Six videos have numbers. The six held between 59 and 70 %. An earlier version of Forgive held 50 %.
 Joseph 70.3 · War 64.5 · Canon 64.0 · Prayer 63.3 · Goliath 60.0 · Forgive 59.1.
 Only two of them have a full graph on file (Joseph and Forgive). For Canon and Prayer the loss was written down at
 the time, but the graph was not kept. So nothing below is proven.
@@ -17,12 +17,12 @@ A belief becomes a rule when three videos agree. Until then it is a direction.
 
 | What we saw | In how many videos |
 |---|---|
-| The question was closed before the last line, and viewers left right after. Canon answered at 4 seconds. Prayer sounded finished early. Forgive answered four seconds before its end. | 3 |
-| The first cut left the person we opened on, and viewers left. Forgive lost 16 points in two seconds. Joseph kept Joseph and lost nothing unusual. | 2 |
+| Three videos each lost viewers after closing something too soon, in three different ways. Canon answered at 4 seconds. Prayer sounded finished early. Forgive answered four seconds before its end. Only Forgive tests "the answer is the last line". | 1 |
+| Forgive's first cut went to a stranger and it lost 16 points between 4 and 6 s. Joseph kept Joseph, but fell about 15 points in the same two seconds. So this is a direction from one video, and a weak one. | 1 |
 | The same video held more with a known person on the first frame than with a stranger (Forgive: 50 %, then 59.1 %). | 1 pair |
 | A jump to a new place with new people, on a line that only sets up, lost viewers. | 1 (twice in Forgive) |
-| A turn that told the viewer something new held. A line that only announced a story did not. | 2 graphs |
-| A line the viewer can predict ("He got up") held the end. Joseph's last 40 % is almost flat. | 1 |
+| A turn that told the viewer something new held. A line that only announced a story did not. | 1 graph (Forgive) |
+| A line the viewer can predict ("He got up"): Joseph falls slowly at the end, 77 to 69 % over the last 40 %. Whether the refrain did that, nobody can say. | 1 |
 
 **What our numbers did NOT show,** though we worked hard on each one:
 a bigger movement in the first second · a brighter first frame · a headline on screen · the key word said earlier ·
@@ -36,7 +36,7 @@ Our best video opened nearly still. The video that moved the most held the least
 
 ## 2. What we only borrow from studies
 
-These come from published research. Good studies stand behind most of them.
+These come from published research. Some rest on good studies, some on weak or disputed ones; the research page says which.
 But none was measured on Shorts, and none on Christian videos.
 They were measured on memory, on learning, on web pages and on adverts.
 For us each one is a good reason to try something. It is not a finding.
@@ -50,8 +50,8 @@ For us each one is a good reason to try something. It is not a finding.
 - A question as a headline: the studies are mixed to negative. Our own two question openings held 64 and 59 %.
   Our best video opened with a claim. So "a question on screen" is our house style UNDER TEST. It is not a finding.
 
-**From YouTube's own pages** (certain, because YouTube says it): the posting hour is not a lever.
-Posting more often is not a lever. There is no ideal length.
+**From YouTube's own pages:** YouTube says the posting hour does not matter in the long run and that there is no ideal length.
+It advises quality before posting more often.
 
 **Often quoted, with no source behind it:** "70 % is the floor" · "viewers decide in one second" · "69 % watch muted".
 
@@ -61,14 +61,16 @@ Posting more often is not a lever. There is no ideal length.
 
 **The answer is the last line. Then the video stops.**
 
-- **Why this one.** It is the only belief that three of our own videos stand behind. Nothing else on this page has more.
+- **Why this one.** We chose it because Forgive's graph shows it most clearly and it costs nothing to do. One video stands
+  behind it. Nothing else on this page has more.
   It was taken from Forgive's graph on 20 December as the change for the next video. No upload has tested it yet.
-- **It needs nothing new.** Cana, Daniel, the furnace and Nicholas all end on their answer. So the next upload tests it,
+- **It needs nothing new.** Daniel, the furnace and Nicholas end on their answer. Cana does so for the question on
+  screen, not for its "why". So the next upload tests it,
   whichever of them goes up. Bury, the next planned video, is not written this way yet: its answer comes at about
   37 seconds and a second question follows. Its ending is the open decision that is already on your list.
-- **One upload is enough to read it.** We do not compare the new video with the old ones. They differ in a dozen ways.
+- **One upload gives one observation.** We do not compare the new video with the old ones. They differ in a dozen ways.
   We look inside its own graph. Do the last 12 seconds lose more viewers than the rest of the video leads us to expect?
-  Forgive lost twice as much there. If the next video does not, the rule has held once. Three times makes it a rule.
+  Forgive lost about one and a half times the expected share over its last 12 seconds, and twice in its last 4. If the next video does not, the rule has held once. Three times makes it a rule.
 - **What it needs with the numbers.** The retention GRAPH (a screenshot is enough) and "Shown in feed".
   Without the graph this test cannot be read. Without "Shown in feed" nobody can tell luck from a real change.
   When 1,000 people are shown a video, luck alone moves "stayed to watch" by about 3 points either way.

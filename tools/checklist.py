@@ -25,6 +25,8 @@ STEPS = [
     # ---------------- A
     ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
      'a famous story anyone gets in one second; a hidden detail; one message'),
+    ('script', 'A1S', 'Score the idea before any script', 'docs/ideas/SCRIPT_AND_HOOK_CARD.md', 'python tools/idea_score.py --one --title ".." --hook ".." --ask ".." --guess ".." --last ".." --frame0 ".." --proof ".."', [r'grep:docs/ideas/prediction_ledger.json::(?s)"folder": "{v}"(?:(?!"id": ").)*?"idea_score": \d'], False,
+     'a checklist, NOT a forecast: on our six measured videos it did not rank them as viewers did (-0.43). Use it to find the weak row, never to choose between two close ideas. Goes into the ledger with --idea-score at step A7P'),
     ('script', 'A1Q', 'The instant question: ONE question in the first two seconds', 'instant-question', 'python tools/qa_question.py --template {v}, fill it, then python tools/qa_question.py {v} --add', ['file:docs/{v}/question.json', 'row:docs/question_log.md::{v}'], True,
      '85 or more, no FAIL; the guess is written; no bare yes/no; two stairs; the door and the form differ from the last videos'),
     ('script', 'A2', 'Research brief and claim ledger', 'scholar-script (COMMON_TRAPS)', 'python tools/qa_claims.py voiceover/scripts/{v}.txt docs/{v}/claims.md --sources', ['file:docs/{v}/claims.md'], True,
@@ -43,6 +45,8 @@ STEPS = [
      'print the [3-SECOND HOOK AUDIT]; 85 or more AND gate G1 PASS (a question on screen, or a gap word heard by 2 s); the plan names its "question" and its "device" (never label-on-a-pose); the 1-second beat is an EVENT, with the subject and what acts on it whole in frame'),
     ('script', 'A7', 'Five first frames, one pick, one prediction', 'swipe-stopper (hook lab section)', 'python tools/hook_lab.py {v} --log', ['file:docs/{v}/hook_lab.json', 'file:docs/{v}/hook_lab.md', 'row:docs/opener_log.md::{v}'], True,
      'never build the first idea; five candidates from four or more opener families, each with its device; the prediction is logged BEFORE the video is made'),
+    ('script', 'A7P', 'Log the prediction and the ONE change', 'docs/ideas/SCRIPT_AND_HOOK_CARD.md', 'python tools/predict_log.py add {v} --lo .. --hi .. --why ".." --change ".." --idea-score .. --hook-score .. --factor question=on', [r'grep:docs/ideas/prediction_ledger.json::"folder": "{v}"'], True,
+     'before the build, never edited after. The plain guess is 57 to 70 %: a narrower band needs a reason you can name'),
     ('script', 'A8', 'The four aims, with their evidence, shown to the owner', 'retention-script', 'python tools/script_gate.py {v} --answer "..."', ['look'], True,
      'structure, claims, cold reader, pictures; the owner says yes to the script'),
     # ---------------- B
@@ -52,6 +56,8 @@ STEPS = [
      'four rungs or more, three not literal, a proof by 7 s'),
     ('plan', 'B3', 'Camera checks on the plan', 'shot-design (CAMERA_LANGUAGE_CARD)', 'python tools/qa_camera_plan.py --name {v}', ['file:docs/{v}/shots.json'], True,
      'continuity, the camera card, eye trace'),
+    ('plan', 'B3C', 'The first cut on the plan keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py docs/{v}/shots.json --json docs/{v}/firstcut_plan.json   (before shots.json exists: python tools/qa_firstcut.py docs/{v}/animatic.json)', [r'grep:docs/{v}/firstcut_plan.json::"verdict": "FIRST CUT[^"]*PASS'], True,
+     'FAIL = shot 2 leaves the frame-0 person: change shot 2. NOT JUDGED = the cut goes to an insert or to nobody: say who it is (--same goliath=coat) or judge by eye. "The two sizes could not be compared" beside a PASS means the named person was never measured in the frame: look at shot 2. It does not judge a LATE cut: the hook score row M6 does'),
     ('plan', 'B3E', 'Era card: which time and place this is', 'object-truth (section 0), scene-detail (references/WORLD_CARD.md)', 'python tools/era_card.py find "<story or year>"; python tools/era_card.py show <id>; python tools/era_card.py traps <id>',
      [r'grep:docs/{v}/*.md::(?m)^[\s*\-]*ERA:[\s*`]*[a-z][a-z0-9_]{2,}'], True, 'write `ERA: <id>` and the traps that matter in docs/{v}/cards.md; a story before Abraham has no card: write `ERA: none` and why'),
     ('plan', 'B3R', 'Reference board: real things beside our drawing', 'object-truth (section 0)', 'python tools/ref_board.py "<thing>" --era <id>',
@@ -97,6 +103,8 @@ STEPS = [
     ('qa', 'E2P', 'The people card, head to feet', 'animation-physics (PEOPLE_CARD), real-hands', 'python tools/qa_acting.py out/qa/{c}_probe.json; then part 3 of .claude/skills/animation-physics/references/PEOPLE_CARD.md on a full-size crop of every person at every change of pose', ['look'], True,
      'every WARN of qa_rig (BOARD-TILT, KNEEL-BOX, EMPTY-GRIP, BACK-VIEW) and qa_acting (A1, A2, A3, A5, A6) is LOOKED AT as a picture, then fixed or answered in one line; some are false alarms; a hand that HANGS keeps its thumb toward the body whatever BACK-VIEW says'),
     ('qa', 'E3', 'All checks in one', 'frame-critic', 'python tools/qa_all.py out/{v}_v1.mp4 --comp {c} --scenes src/{v}/<Scenes>.tsx', ['any:out/qa/{v}*_*.txt'], True, 'fix every FAIL and every real WARN; re-render only the changed frames'),
+    ('qa', 'E3C', 'The first cut keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py out/qa/{c}_probe.json --words src/data/{v}_words.json --plan docs/{v}/shots.json', ['look'], True,
+     'FAIL = the cut leaves the frame-0 person: fix it. NOT MEASURED (a 2D opening, or no cut in the probe) is not a pass: judge the cut by eye. One person = one stage name in every shot'),
     ('qa', 'E3P', 'The phone check: what an iPhone covers, cuts or makes too small', 'phone-screen', 'python tools/qa_phone.py out/{v}_v1.mp4 --probe out/qa/{c}_probe.json --name {v}; python tools/phone_view.py out/{v}_v1.mp4 --sheet; python tools/phone_view.py out/{v}_v1.mp4 --mock --at 1.2',
      ['grep:docs/{v}/phone_check.md::(?m)^PASSED', 'look'], True, 'look at out/phone/<draft>/qa_phone_crops.jpg, sheet.jpg and the mock; NOT RUN is not a pass; the shapes are a model of the app; a video finished before 2026-12-24 is not rebuilt for this'),
     ('qa', 'E3S', 'The six proofs in one block', 'apostolic-shorts (SIX_PROOFS)', 'python tools/qa_six.py out/{v}_v1.mp4 --name {v} --comp {c}', ['look'], True,
@@ -123,6 +131,8 @@ STEPS = [
      ['row:docs/opener_log.md::{v}', 'row:docs/engagement_log.md::{v}'], True, 'qa_all --final checks the log rows'),
     # ---------------- G
     ('after', 'G1', 'The owner sends the numbers', '-', 'python tools/yt_stats.py manual {v} --stayed .. --avg-viewed .. --curve ..', ['file:docs/{v}/stats.json'], True, 'stayed to watch, average viewed, the curve'),
+    ('after', 'G1P', 'Score the prediction', '-', 'python tools/predict_log.py result {v} --stayed .. --avg-viewed .. --shown .. then python tools/predict_log.py page', [r'grep:docs/ideas/prediction_ledger.json::(?s)"folder": "{v}"(?:(?!"id": ").)*?"stayed": \d(?!.*"folder": "{v}")'], True,
+     'write down "Shown in feed" too: without it nobody can tell luck from a change'),
     ('after', 'G2', 'The curve beside what was said and shown', 'retention-script (after every upload)', 'python tools/retention_sheet.py {v} (+ --strip)', ['file:docs/{v}/retention_sheet.md'], True,
      'write `shots` by eye from the strip; ONE change for the next video; a rule only after three videos agree'),
 ]
