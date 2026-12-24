@@ -1163,7 +1163,9 @@ export const Person: React.FC<PersonProps> = ({
     const fo = (k: number) => (feetOv ? (k === 0 ? feetOv.l : feetOv.r) : (k === 0 ? stride.footL : stride.footR)) as {fwd: number; lift: number; planted?: boolean};
     const kf = PP?.foot ?? 1, fwP = yb ? Math.max(0.24, Math.abs(Math.cos(yb.rad))) : 1 - 0.45 * Math.min(1, Math.abs(turn));
     const at = (k: number): Pt => [(k === 0 ? -52 : 52) * fwP + (feetTravel * fo(k).fwd) / kf, -4 - fo(k).lift / kf];
-    return <RigProbeMarks rid={uid} part="feet" info={{seed, scale, pl: fo(0).planted, pr: fo(1).planted, travel: feetTravel, planned: !!feetOv, walking, wspd: walking ? walkSpeed : undefined, kid: !!PP?.name?.startsWith('child')}} pts={{fl: at(0), fr: at(1)}} />;
+    // legs (2026-12-24): what the eye can see of them. Under a long robe the feet are slivers at the hem, and a foot that
+    // travels with the body does not read as skating there; on bare legs or in trousers it does (tools/qa_walk.ts grades by it)
+    return <RigProbeMarks rid={uid} part="feet" info={{seed, scale, pl: fo(0).planted, pr: fo(1).planted, travel: feetTravel, planned: !!feetOv, walking, wspd: walking ? walkSpeed : undefined, kid: !!PP?.name?.startsWith('child'), legs: look.short || look.kilt ? 'bare' : look.modern ? 'trousers' : 'robe'}} pts={{fl: at(0), fr: at(1)}} />;
   };
   const feet = () => { const f = feetRaw(), k = PP?.foot ?? 1, pr = feetProbe(); return f && k !== 1 ? <g transform={`scale(${k})`}>{f}{pr}</g> : pr ? <>{f}{pr}</> : f; };
   const feetRaw = () => {
