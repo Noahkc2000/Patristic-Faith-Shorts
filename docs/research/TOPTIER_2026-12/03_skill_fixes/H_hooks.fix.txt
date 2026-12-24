@@ -1,0 +1,897 @@
+Group H: the hook files (swipe-stopper skill, its references, HOOKS.md). Prepared 2026-12-24, top-tier task 3.
+Check with: python tools/apply_skill_fixes.py --check docs/research/TOPTIER_2026-12/03_skill_fixes/H_hooks.fix.txt
+
+==================== swipe-stopper/SKILL.md ====================
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W13
+<<<<<<< OLD
+"stayed to watch" (target ≥ 70 %).
+======= NEW
+"stayed to watch" (our ordinary band is 57 to 70 %; no outside benchmark exists) [changed 2026-12-24: was "target ≥ 70 %"; audit W13].
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W13
+<<<<<<< OLD
+**about 1 in 3 people decide to leave in the first second**.
+======= NEW
+**about 1 in 3 people leave during the opening** (YouTube does not say how many seconds the number covers) [changed 2026-12-24: was "1 in 3 people decide to leave in the first second"; audit W13].
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W13
+<<<<<<< OLD
+Goal: stayed ≥ 70 % every video (floor), 75–80 % strong, 85 % rare; APV > 80 %. No source can promise 80 %.
+======= NEW
+Goal: hold as many people as an honest opening can. Our ordinary band is 57 to 70 % stayed, and no outside benchmark exists. No source can promise 80 %. Average viewed counts only the viewers who stayed, so read the two together. [changed 2026-12-24: was "stayed ≥ 70 % every video (floor), 75 to 80 % strong"; audit W13]
+The hook score is a checklist of practices, not a forecast: its one scored prediction missed (Goliath: predicted 70 to 76 %, real 60 %). Log every prediction: `python tools/predict_log.py`. [added 2026-12-24; audit W21]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | PY
+<<<<<<< OLD
+(`python3 tools/hook_scorecard.py`, bar 85;
+======= NEW
+(`python tools/hook_scorecard.py`, bar 85;
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W5
+<<<<<<< OLD
+**Frame 0 is already moving, with a sound on it.**
+======= NEW
+**Frame 0 is already moving.** Christian channel: the narrator's first word is its sound, with at most one soft real recording of something SEEN under the hook sentence [changed 2026-12-24: was "already moving, with a sound on it"; audit W5].
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W4
+<<<<<<< OLD
+the whole hook, 3–7 bold words, 26–45 % height, each word lighting up as it is spoken; word-by-word captions OFF until the 2–2.8 s cut
+======= NEW
+5 words or fewer is the aim, 7 the limit, in words that are NOT line 1 again, 26 to 45 % height; word-by-word captions OFF until the first cut [changed 2026-12-24: was "the whole hook, 3 to 7 bold words, each lighting up as spoken"; audit W4]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W13
+<<<<<<< OLD
+Most people watch the first second on mute, and decide in under a second.
+======= NEW
+Some viewers watch muted, so the opening must read without sound. No reliable percent exists. [changed 2026-12-24: no primary source; audit W13]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W6
+<<<<<<< OLD
+Frame-0 brightness ≥ 75/255 and contrast (p95−p5) ≥ 150 (`tools/qa_first2s.py`).
+======= NEW
+Floors only: mean brightness 55 or more, range (p95 minus p5) 120 or more (`tools/qa_first2s.py`); brighter than the floor did not hold more viewers on our videos [changed 2026-12-24: was "brightness ≥ 75/255 and contrast ≥ 150"; audit W6].
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W13
+<<<<<<< OLD
+The eye must lock on in ~150 ms.
+======= NEW
+The viewer must see at once who or what this is. [changed 2026-12-24: no primary source for "150 ms"; audit W13]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W13
+<<<<<<< OLD
+The brain re-checks at one second; an unfinished event is a reason to see the next one.
+======= NEW
+An unfinished event is a reason to see the next second. [changed 2026-12-24: no primary source for "the brain re-checks at one second"; audit W13]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W11
+<<<<<<< OLD
+| 7 | **A cut or whip between 2.0 and 2.8 s** to a new angle. | Resets attention for the next 3 seconds. |
+======= NEW
+| 7 | **The first cut KEEPS the person the video opened on** (closer, or a new side). Its time comes from the chosen hook length (snap, standard 2.0 to 2.8 s, held, double: variation engine). Check: `python tools/qa_firstcut.py`. [changed 2026-12-24: was "a cut or whip between 2.0 and 2.8 s"; audit W11] | WHO is on screen after the cut matters more than its exact time. [the old reason, "resets attention for 3 seconds", has no primary source; audit W13] |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W7
+<<<<<<< OLD
+| 12 | **Eye contact or an action-lock by frame 3–6, and the camera pushes IN from frame 0** (looming), never pulls back. | Sudden eye contact and looming motion are the two strongest attention grabbers measured. |
+======= NEW
+| 12 | **Eye contact is optional.** A drawn character's gaze works as a POINTER: aim it at what matters. A push-in is camera craft, not an event and not a hook. [changed 2026-12-24: was "eye contact by frame 3 to 6, camera pushes IN from frame 0"; audit W7, W8] | Direct-gaze capture was found with photographs, not drawn faces. The idea that things coming toward the viewer grab more attention was taken back by its authors. |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W10
+<<<<<<< OLD
+| 13 | **The KEY word of line 1 is heard by ~1.0–1.2 s** — front-load it ("Joseph never says a word." not "The man who raised Jesus never speaks."). | The decision is made before a late key word arrives. |
+======= NEW
+| 13 | **A gap word (never, only, missed, wrong) is heard by 2.0 s, or the question is on screen from frame 0.** [changed 2026-12-24: was "the KEY word of line 1 is heard by 1.0 to 1.2 s"; audit W10] | Something must be open by 2 s. Earlier than that was not better on our videos. |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | PY
+<<<<<<< OLD
+Measure every draft: `python3 tools/qa_first2s.py
+======= NEW
+Measure every draft: `python tools/qa_first2s.py
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W19
+<<<<<<< OLD
+If two fit, pick the one with the better measured result; if neither
+   has numbers yet, pick the one used least.
+======= NEW
+If two fit, pick the one used least. Results decide only when three
+   or more measured videos used that family. Rotation is for variety, not a retention lever.
+   [changed 2026-12-24: was "pick the one with the better measured result"; audit W19]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | PY
+<<<<<<< OLD
+python3 tools/pick_opener.py --type story           # types
+======= NEW
+python tools/pick_opener.py --type story           # types
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | PY
+<<<<<<< OLD
+python3 tools/pick_opener.py --type myth --show-log
+======= NEW
+python tools/pick_opener.py --type myth --show-log
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | PY
+<<<<<<< OLD
+as any of the last 8: `python3 tools/pick_opener.py
+======= NEW
+as any of the last 8: `python tools/pick_opener.py
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W19
+<<<<<<< OLD
+The picker then prefers families that keep ≥ 70 %.
+======= NEW
+The picker may print BEST after one or two videos: read that as one result, not a proven family. A family counts as better only when three or more measured videos used it. [changed 2026-12-24: was "then prefers families that keep ≥ 70 %"; audit W19]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W11
+<<<<<<< OLD
+frame 30 change · 2.0–2.8 s cut ·
+======= NEW
+frame 30 change · the first cut (WHO is on screen after it; its time from the hook length) [changed 2026-12-24: was "2.0 to 2.8 s cut"; audit W11] ·
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W5
+<<<<<<< OLD
+`SoundEngine` frame-0 hit + whoosh on the cut, `muted`
+======= NEW
+`SoundEngine` with nothing but the voice under the hook sentence on the Christian channel (at most one soft real recording of something SEEN; no hit, no whoosh on the first cut) [changed 2026-12-24: was "frame-0 hit + whoosh on the cut"; audit W5], `muted`
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | PY
+<<<<<<< OLD
+`python3 tools/qa_values.py` on frame 0
+======= NEW
+`python tools/qa_values.py` on frame 0
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | PY
+<<<<<<< OLD
+`python3 tools/qa_retention.py` (first word
+======= NEW
+`python tools/qa_retention.py` (first word
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W14
+<<<<<<< OLD
+the hook is ≤ 3 s; by 3 s the video is moving forward.
+======= NEW
+the opening is judged over 0 to 7 s, and by 3 s the video is already moving toward its first proof (on screen by 7 s). [changed 2026-12-24: was "the hook is ≤ 3 s"; audit W14]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | PY
+<<<<<<< OLD
+Run `python3 tools/retention_from_recording.py
+======= NEW
+Run `python tools/retention_from_recording.py
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W2
+<<<<<<< OLD
+- **Don't answer the hook before ~8 s.** Canon said
+======= NEW
+- **The answer to the opening question is the LAST line** (before 8 s is the worst place for it). [changed 2026-12-24: was "don't answer the hook before ~8 s"; audit W2] Canon said
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W13
+<<<<<<< OLD
+- **A start near 150 % is good** — people replay the opening / the loop works. Keep the whip-pan loop.
+======= NEW
+- **A start above 100 % means some people replayed the opening.** That adds watch time; YouTube has not said it lifts reach, and no number is a target. Keep the whip-pan loop. [changed 2026-12-24: was "a start near 150 % is good"; no primary source; audit W13]
+>>>>>>> END
+
+### insert_after | .claude/skills/swipe-stopper/SKILL.md | W23
+<<<<<<< ANCHOR
+At 2 to 4 s the video names the GUESS most viewers make;
+======= TEXT
+[2026-12-24, audit W23: a question on screen is our house style UNDER TEST, not a finding. Question headlines test mixed to
+negative in field data, and our two measured question openings (both yes/no) held 64 % and 59 %. A CLAIM that opens a gap is
+as good as a question. Never a bare yes/no question. The headline is not line 1 again; 5 words or fewer is the aim.]
+>>>>>>> END
+
+==================== FIRST_2_SECONDS.md ====================
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | PY
+<<<<<<< OLD
+Measure: `python3 tools/qa_first2s.py final.mp4
+======= NEW
+Measure: `python tools/qa_first2s.py final.mp4
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W13
+<<<<<<< OLD
+The viewer decides in ~0.3–1 s, mostly from the
+PICTURE + the WORDS ON SCREEN. So the fix
+======= NEW
+This was our guess on 2026-12-10. YouTube does not say
+how many seconds "stayed to watch" covers; judge the opening over 0 to 7 s. [changed 2026-12-24: was "the viewer decides in 0.3 to 1 s"; no primary source; audit W13] So the fix
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5
+<<<<<<< OLD
+The HEADLINE is already on screen. A sound hits on this frame. The camera is already pushing IN. The subject
+======= NEW
+The HEADLINE is already on screen. Christian channel: the narrator's first word is the sound, no hit. A push-in is allowed as craft, but it is not the hook. [changed 2026-12-24: was "a sound hits on this frame", "already pushing IN"; audit W5, W8] The subject
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W7
+<<<<<<< OLD
+**Motion onset + eye contact:** eyes snap/turn INTO the lens (or lock on the action), head moves with them; the first spoken word starts ≤ 0.2 s and its headline word lights up.
+======= NEW
+**Motion onset:** the subject is already moving; the eyes point at what matters (eye contact is optional) [changed 2026-12-24: was "eyes snap/turn INTO the lens"; audit W7]; the first spoken word is heard by 0.2 s (0.3 s at most).
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W10
+<<<<<<< OLD
+The KEY word of the gap ("never", "no", "killed", the name, the number) is heard by **~1.0–1.2 s**.
+======= NEW
+A gap word ("never", "only", "missed", "wrong") is heard by **2.0 s**, or the question is on screen from frame 0. Earlier was not better on our videos. [changed 2026-12-24: was "the KEY word is heard by 1.0 to 1.2 s"; audit W10]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W8
+<<<<<<< OLD
+a punch-in 8–12 %, a light flares, a prop lands, a head snaps
+======= NEW
+a light flares, a prop lands, a face changes (a punch-in alone does not count) [changed 2026-12-24: was "a punch-in 8 to 12 %, a light flares"; audit W8]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W11
+<<<<<<< OLD
+| **2.0–2.8 s** | 60–84 | **Cut / whip to a new angle** that ESCALATES (line 2 widens the gap).
+======= NEW
+| **the first cut** (standard hook: 2.0 to 2.8 s) | from the hook length | **It KEEPS the person the video opened on** (closer, or a new side), and line 2 widens the gap. Snap, held and double hooks cut at other times (variation engine). Check: `python tools/qa_firstcut.py`. [changed 2026-12-24: was "2.0 to 2.8 s: cut / whip to a new angle"; audit W11]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W7
+<<<<<<< OLD
+2. **Eyes.** Open and either looking INTO the lens (direct gaze) or locked hard on the action/object we must look at.
+======= NEW
+2. **Eyes.** Open and locked on the action/object we must look at (a drawn gaze is a pointer). Looking into the lens is optional. [changed 2026-12-24: was "looking INTO the lens (direct gaze)"; audit W7]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W6
+<<<<<<< OLD
+mean brightness ≥ 75/255; the subject is the brightest, most contrasted thing (p95−p5 ≥ 150); a
+======= NEW
+floors only: mean brightness 55 or more, range (p95 minus p5) 120 or more [changed 2026-12-24: was "≥ 75/255" and "≥ 150"; audit W6]; the subject is the brightest, most contrasted thing; a
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W4
+<<<<<<< OLD
+- The WHOLE hook (line 1, or its 3–7-word core) is on screen from **frame 0** as one block
+======= NEW
+- The QUESTION (5 words or fewer is the aim, 7 the limit; people read about 4 words a second), in words that are NOT line 1 again, is on screen from **frame 0** [changed 2026-12-24: was "the WHOLE hook (line 1, or its 3 to 7-word core)"; audit W4] as one block
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W4
+<<<<<<< OLD
+- **Karaoke-lit:** every word is visible from frame 0 (white); each turns caption-yellow as it is spoken (text = voice, the
+  ABCD "supers match audio" rule). The key word is bigger.
+======= NEW
+- **Every word is visible from frame 0.** The key word is bigger. The headline is not a copy of the voice: the same sentence
+  seen and heard at once does nothing or harms. [changed 2026-12-24: was "karaoke-lit ... text = voice"; audit W4]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W11
+<<<<<<< OLD
+- It holds until the 2.0–2.8 s cut, then hands off
+======= NEW
+- It holds until the first cut (its time comes from the hook length) [changed 2026-12-24: was "until the 2.0 to 2.8 s cut"; audit W11], then hands off
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W4
+<<<<<<< OLD
+- Wording: the headline may be a tighter version of line 1 if line 1 is long ("THE MAN WHO RAISED JESUS NEVER SPEAKS" → fine,
+  7 words; "YOU'VE PROBABLY HEARD CONSTANTINE PICKED THE BOOKS OF THE BIBLE" → "CONSTANTINE PICKED THE BIBLE?"). Honest — it
+  must say what the voice says.
+======= NEW
+- Wording: the headline is about the same thing as line 1 but in other words (voice: the claim; screen: the question it
+  opens). Honest: it must be true to what the voice says. [changed 2026-12-24: was "a tighter version of line 1"; audit W4]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W10
+<<<<<<< OLD
+- **Front-load:** the word that creates the gap is heard by ~1.0–1.2 s. Start ON the stake
+======= NEW
+- **Front-load:** a gap word is heard by 2.0 s, or the question is on screen from frame 0 [changed 2026-12-24: was "heard by 1.0 to 1.2 s"; audit W10]. Start ON the stake
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5
+<<<<<<< OLD
+- A real, short sound ON frame 0 (impact, page slam, breath + hit, sword ring, thunder crack, crowd gasp) — never silence,
+  never a fade-up. Voice ≤ 0.2 s.
+- A short RISE (swell, wind, riser ≤ 0.8 s) into the key word holds attention better than a flat bed; the score starts under
+  the voice already playing (no intro bars).
+======= NEW
+- Christian channel: the narrator's first word is the frame-0 sound (heard by 0.2 s, 0.3 s at most). Under the hook sentence
+  there is nothing else, except at most one soft real recording of something SEEN. No thud, riser, bell or whoosh.
+- Ambience, music and effects start after the hook sentence. [changed 2026-12-24: was "a real, short sound ON frame 0" and
+  "a short RISE into the key word"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W7
+<<<<<<< OLD
+| eyes open, turning INTO the lens by frame 3 |
+======= NEW
+| eyes open or opening, pointed at what matters; eye contact optional [changed 2026-12-24: was "turning INTO the lens by frame 3"; audit W7] |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W6
+<<<<<<< OLD
+frame-0 luma < 75, frame 0 darker than the rest
+======= NEW
+frame-0 luma < 55 [changed 2026-12-24: was "< 75"; audit W6], frame 0 darker than the rest
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W8
+<<<<<<< OLD
+| Pull-back / receding first camera move, static camera | – | push IN (looming) from frame 0 |
+======= NEW
+| A camera move standing in for an event | none | an EVENT in the world; the camera move is craft, in or out, with a reason [changed 2026-12-24: was "push IN (looming) from frame 0"; audit W8] |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W10
+<<<<<<< OLD
+| Soft lead-in words; key word after 1.5 s |
+======= NEW
+| Soft lead-in words; no gap word by 2.0 s and no question on screen [changed 2026-12-24: was "key word after 1.5 s"; audit W10] |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5
+<<<<<<< OLD
+| a hit on frame 0, voice by 0.2 s |
+======= NEW
+| the voice by 0.2 s; it IS the frame-0 sound [changed 2026-12-24: was "a hit on frame 0"; audit W5] |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W8
+<<<<<<< OLD
+| Frame 0 on a decaying punch (a pull-OUT) | Forgive v5 | push IN from frame 0 |
+======= NEW
+| Frame 0 on a decaying punch (a pull-OUT left over from an effect) | Forgive v5 | a settled camera or one planned move with a reason [changed 2026-12-24: was "push IN from frame 0"; audit W8] |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W7
+<<<<<<< OLD
+- **direct-you / pov:** eye contact on frame 0 — this family gets the gaze effect for free.
+======= NEW
+- **direct-you / pov:** eye contact belongs to this family's idea, but no pull from it is proven for drawn faces: it still needs an event. [changed 2026-12-24: was "gets the gaze effect for free"; audit W7]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W4
+<<<<<<< OLD
+☐ headline on frame 0, 3–7 words, karaoke-lit, captions off until the cut
+======= NEW
+☐ the question on frame 0, 5 words or fewer (7 at most), NOT line 1 again, captions off until the first cut [changed 2026-12-24: was "3 to 7 words, karaoke-lit"; audit W4]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W7
+<<<<<<< OLD
+☐ eyes open + eye contact/action-lock by frame 3; camera pushing in on frame 0
+======= NEW
+☐ the eyes point at what matters (eye contact optional); an event, not just a push-in [changed 2026-12-24: was "eye contact/action-lock by frame 3; camera pushing in"; audit W7, W8]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W10
+<<<<<<< OLD
+☐ key word heard by ~1.0–1.2 s; first word ≤ 0.2 s
+======= NEW
+☐ a gap word heard by 2.0 s, or the question on screen from frame 0; first word by 0.2 s (0.3 at most) [changed 2026-12-24: was "key word heard by 1.0 to 1.2 s"; audit W10]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5
+<<<<<<< OLD
+☐ sound hit on frame 0; a rise into the key word; no fade-up
+======= NEW
+☐ Christian channel: only the voice under the hook sentence (plus at most one soft real sound of something SEEN) [changed 2026-12-24: was "sound hit on frame 0; a rise into the key word"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W11
+<<<<<<< OLD
+☐ second beat at ~1.0 s on the same subject; cut to an escalating angle at 2.0–2.8 s
+======= NEW
+☐ second beat at ~1.0 s on the same subject; the first cut KEEPS that subject, at the time the hook length says [changed 2026-12-24: was "cut to an escalating angle at 2.0 to 2.8 s"; audit W11]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | PY
+<<<<<<< OLD
+☐ `python3 tools/qa_first2s.py draft.mp4
+======= NEW
+☐ `python tools/qa_first2s.py draft.mp4
+>>>>>>> END
+
+==================== PLAYBOOK_0_7S.md ====================
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W13
+<<<<<<< OLD
+Goal: "stayed to watch" ≥ 70 % on every video (floor), 75–80 % strong, 85 % the rare stretch; average % viewed > 80 %.
+======= NEW
+Goal: hold as many people as an honest opening can. Our ordinary band for "stayed to watch" is 57 to 70 %; no outside benchmark exists. Average viewed counts only the viewers who stayed. [changed 2026-12-24: was "≥ 70 % on every video (floor), 75 to 80 % strong"; audit W13]
+The hook score is a checklist, not a forecast; log every prediction with `python tools/predict_log.py`. [added 2026-12-24; audit W21]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W4
+<<<<<<< OLD
+words on screen by 0.5 s: the `<HookHeadline>` (3–5 words; good default) OR the first word captions |
+======= NEW
+words on screen by 0.5 s: the question in `<HookHeadline>` from frame 0 (5 words or fewer is the aim, 7 the limit, NOT line 1 again), or a gap word heard by 2.0 s [changed 2026-12-24: was "3 to 5 words; good default, OR word captions"; audit W4] |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W9
+<<<<<<< OLD
+the first word starts by 0.12–0.3 s
+======= NEW
+the first word is heard by 0.2 s (0.3 s at most) [changed 2026-12-24: was "by 0.12 to 0.3 s"; audit W9]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W8
+<<<<<<< OLD
+camera already pushing IN; the subject already mid-action / mid-emotion
+======= NEW
+the subject already mid-action / mid-emotion; a push-in is craft, not the event [changed 2026-12-24: was "camera already pushing IN"; audit W8]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W10
+<<<<<<< OLD
+heard by 2.0 s (ideally ≤ 1.5 s)
+======= NEW
+heard by 2.0 s, unless the question is on screen from frame 0 (earlier was not better on our videos) [changed 2026-12-24: was "ideally ≤ 1.5 s"; audit W10]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W11
+<<<<<<< OLD
+**FIRST CUT (1.8–3.2 s)** to a new ANGLE OF THE SAME SUBJECT
+======= NEW
+**FIRST CUT** (its time comes from the hook length; standard 2.0 to 2.8 s; check `python tools/qa_firstcut.py`) [changed 2026-12-24: was "1.8 to 3.2 s"; audit W11] to a new ANGLE OF THE SAME SUBJECT
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W5
+<<<<<<< OLD
+| line 2 escalates | whoosh on the cut |
+======= NEW
+| line 2 escalates | no whoosh on the first cut; ambience, music and effects start after the hook sentence [changed 2026-12-24: was "whoosh on the cut"; audit W5] |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W2
+<<<<<<< OLD
+answering the hook (answer ≥ 8 s; ideally 60–75 %); anything ending-shaped
+======= NEW
+answering the hook (the answer is the LAST line) [changed 2026-12-24: was "answer ≥ 8 s; ideally 60 to 75 %"; audit W2]; anything ending-shaped
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W2
+<<<<<<< OLD
+Answer: never before 8 s; target 60–75 % of the length
+Paid in full: the last line (the payoff), ≤ 10 words
+======= NEW
+Turn (the step that changes the story): about 60 to 75 % of the length (a planning default, not a law)
+Answer, paid in full: the LAST line, 10 words or fewer; small answers are paid on the way
+[changed 2026-12-24: was "Answer: never before 8 s; target 60 to 75 %"; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W15
+<<<<<<< OLD
+| 35–60 % | RE-HOOK: a NEW question
+======= NEW
+| 35 to 60 % (optional) | RE-HOOK, only if the story needs one; a fixed percent is untested [changed 2026-12-24: was given as a rule; audit W15]: a NEW question
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W2
+<<<<<<< OLD
+| 60–75 % | the ANSWER in one plain line the viewer half-guessed | craft + [O] |
+| 75–95 % | second turn: a bigger reveal the answer opens | craft |
+| last line | PAYOFF ≤ 10 words, no wrap-up,
+======= NEW
+| about 60 to 75 % | the TURN: the step that changes the story. It does not answer the opening question [changed 2026-12-24: was "the ANSWER in one plain line"; audit W2] | planning default |
+| after the turn | the last steps toward the answer, nothing ending-shaped [changed 2026-12-24: was "second turn: a bigger reveal the answer opens"; audit W2] | [O] Canon, Prayer, Forgive lost viewers after an early answer |
+| last line | THE ANSWER to the opening question, 10 words or fewer, no wrap-up,
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W20
+<<<<<<< OLD
+- Comment: end on ONE honest question that asks for a stance ("Which reason convinces you?"), pinned — never a fight bait.
+======= NEW
+- Comment: ask ONE honest question that wants a stance ("Which reason convinces you?") in the PINNED COMMENT, never in the voice at the end, never as fight bait. [changed 2026-12-24: was "end on ONE honest question"; audit W20]
+>>>>>>> END
+
+==================== HOOKS.md ====================
+
+### insert_after | .claude/skills/apostolic-shorts/references/HOOKS.md | W14
+<<<<<<< ANCHOR
+# HOOKS — the hook workshop (2026-12-06)
+======= TEXT
+> **READ THIS FIRST (2026-12-24).** This file is from 2026-12-06, before the channel had six measured videos. The path a script and its opening follow, and every number that wins, is on ONE page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. Where a line here disagrees with the card, the card wins. The banned openers and the five hook tests below still stand. The worked hooks are older examples: some have a line 1 of more than 11 words or a sound effect on frame 0, which the card no longer allows.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W14
+<<<<<<< OLD
+The swipe is decided in about one second ([RETENTION_RESEARCH.md](../../../../docs/research/RETENTION_RESEARCH.md) §1, §3).
+This file is the WORKSHOP for building that second.
+======= NEW
+The opening is judged over 0 to 7 s; YouTube does not say how many seconds "stayed to watch" covers ([RETENTION_RESEARCH.md](../../../../docs/research/RETENTION_RESEARCH.md) §1, §3). [changed 2026-12-24: was "the swipe is decided in about one second"; audit W13, W14]
+This file is the WORKSHOP for building that opening.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W5
+<<<<<<< OLD
+Something is MOVING. A REAL sound from a visible action. |
+======= NEW
+Something is MOVING. The narrator's first word is the sound; under it at most one soft real recording of something SEEN. [changed 2026-12-24: was "a REAL sound from a visible action"; audit W5] |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W9
+<<<<<<< OLD
+| **≤ 0.30 s** | The first spoken WORD. |
+======= NEW
+| **0.2 s** (0.3 at most) | The first spoken WORD is heard. [changed 2026-12-24: was "≤ 0.30 s"; audit W9] |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W4
+<<<<<<< OLD
+| **≤ 1.0 s** | The on-screen text is readable. With the picture, it states the tension on mute. | 69 % watch with the sound off in public (Verizon). |
+======= NEW
+| **frame 0** | The question is on screen and readable. With the picture, it states the tension on mute. [changed 2026-12-24: was "≤ 1.0 s"; audit W4] | Some viewers watch muted; no reliable percent exists. [changed 2026-12-24: was "69 % watch with the sound off"; no primary source; audit W13] |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W11
+<<<<<<< OLD
+| **≤ 1.5 s** | The first cut, punch-in or new element. | A visible change re-captures attention. R4. |
+======= NEW
+| **~1.0 s**, then the first cut | An unfinished EVENT in the world by about 1 s. The first cut comes when the hook length says (snap, standard 2.0 to 2.8 s, held, double) and KEEPS the person the video opened on. [changed 2026-12-24: was "≤ 1.5 s: the first cut, punch-in or new element"; audit W11] | WHO is on screen after the cut matters: `python tools/qa_firstcut.py`. R4. |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W1
+<<<<<<< OLD
+Line 1 finishes (≤ 15 words).
+======= NEW
+Line 1 finishes (8 words or fewer is the aim, 11 the limit). [changed 2026-12-24: was "≤ 15 words"; audit W1]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W13
+<<<<<<< OLD
+Many viewers decide again around 3–5 s. Give them a reason to commit. |
+======= NEW
+The first proof is on screen by 7 s: give them a reason to commit. [changed 2026-12-24: was "many viewers decide again around 3 to 5 s"; no primary source; audit W13] |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W4
+<<<<<<< OLD
+**The three-way match:** picture = spoken line 1 = on-screen text. If any of the three says something different, the hook
+splits attention and gets weaker.
+======= NEW
+**The three-way match:** the picture, spoken line 1 and the on-screen text are about ONE thing, but the text is NOT line 1
+again (voice: the claim; screen: the question it opens). [changed 2026-12-24: was "picture = spoken line 1 = on-screen text"; audit W4]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W1
+<<<<<<< OLD
+7. **Keep it short**: 8–12 words is the sweet spot; 15 is the ceiling. Two short sentences beat one long one.
+======= NEW
+7. **Keep it short**: 8 words or fewer is the aim, 11 is the limit. Two short sentences beat one long one. [changed 2026-12-24: was "8 to 12 words is the sweet spot; 15 is the ceiling"; audit W1]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W23
+<<<<<<< OLD
+"[Plain, deep question]?" (≤ 8 words)
+======= NEW
+"[Plain, deep question]?" (≤ 8 words; never a bare yes/no question; a claim that opens a gap is as good) [changed 2026-12-24: limits added; audit W23]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W5
+<<<<<<< OLD
+- **R-E Number slam**: the digits land with a physical sound (a stone set down, a stamp), with the counted things behind
+======= NEW
+- **R-E Number slam**: the digits land under the voice alone, no thud or stamp hit under the hook sentence [changed 2026-12-24: was "land with a physical sound"; audit W5], with the counted things behind
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W4
+<<<<<<< OLD
+- **The hook text is 2–5 words, at most 2 lines**
+======= NEW
+- **The hook text is the question: 5 words or fewer is the aim, 7 the limit, NOT line 1 again, at most 2 lines** [changed 2026-12-24: was "2 to 5 words"; audit W4]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W4
+<<<<<<< OLD
+- **It appears on frame 1 or with the first word**, is readable by ~1 s and stays
+======= NEW
+- **It is on screen and readable from frame 0** [changed 2026-12-24: was "on frame 1 or with the first word"; audit W4] and stays
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W4
+<<<<<<< OLD
+- **The captions ARE the hook text** in most videos (bold standard). When a separate hook card is used (e.g. "NOT
+  CONSTANTINE"), hide the caption for that phrase. Never show the same words twice.
+======= NEW
+- **The question is its own headline**, and the word captions stay off while it is up. Never show the same words twice.
+  [changed 2026-12-24: was "the captions ARE the hook text in most videos"; audit W4]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W15
+<<<<<<< OLD
+- **Micro-loops**: every 8–12 s, end a beat on a small open question that the next beat answers ("So who did choose
+  them?"). Keep them specific, never "but wait, there's more".
+- **Re-hook at ~40–50 %**: a new, sharper question or a counter-intuitive fact. This is where the retention graph usually
+  sags.
+- **Second twist at 60–75 %**: the fact that reframes everything before it. The last line then lands it.
+======= NEW
+- **The chain**: every beat is CAUSED by the one before. A BUT or THEREFORE at most every 8 s (12 fails) and a small answer at
+  most every 15 s (20 fails): working numbers, untested. Keep the small questions specific ("So who did choose them?"), never
+  "but wait, there's more". [changed 2026-12-24: was "micro-loops every 8 to 12 s"; audit W15]
+- **A re-hook at a fixed percent is optional**: use one when the story brings a sharper question. [changed 2026-12-24: was
+  "re-hook at 40 to 50 %"; audit W15]
+- **The TURN at about 60 to 75 %** (a planning default): the step that changes the story. The ANSWER to the opening question
+  is the LAST line, and nothing answers it earlier. [changed 2026-12-24: was "second twist at 60 to 75 %"; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W1
+<<<<<<< OLD
+- [ ] Line 1 ≤ 15 words, the strange noun
+======= NEW
+- [ ] Line 1: 8 words or fewer is the aim, 11 the limit [changed 2026-12-24: was "≤ 15 words"; audit W1], the strange noun
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W5
+<<<<<<< OLD
+with motion and a real sound at 0.0 s
+======= NEW
+with motion; the narrator's first word is the sound, heard by 0.2 s [changed 2026-12-24: was "a real sound at 0.0 s"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W4
+<<<<<<< OLD
+- [ ] Hook text 2–5 words, readable by 1 s, verse
+======= NEW
+- [ ] The question on screen from frame 0, 5 words or fewer (7 at most), NOT line 1 again [changed 2026-12-24: was "2 to 5 words, readable by 1 s"; audit W4]; verse
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W11
+<<<<<<< OLD
+- [ ] First change by 1.5 s; beat 2 by 5–8 s
+- [ ] Micro-loops every 8–12 s, re-hook at 40–50 %, second twist at 60–75 %
+- [ ] Last line pays the hook's gap and loops into frame 1
+======= NEW
+- [ ] An unfinished event by about 1 s; the first cut KEEPS the opening person; first proof on screen by 7 s [changed 2026-12-24: was "first change by 1.5 s; beat 2 by 5 to 8 s"; audit W11, W14]
+- [ ] Every beat caused by the one before, small answers on the way, the turn at about 60 to 75 % [changed 2026-12-24: was "micro-loops every 8 to 12 s, re-hook, second twist"; audit W15, W2]
+- [ ] The last line IS the answer to the opening question (10 words or fewer) and loops into frame 1
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | PY
+<<<<<<< OLD
+After the render: `python3 tools/qa_retention.py
+======= NEW
+After the render: `python tools/qa_retention.py
+>>>>>>> END
+
+==================== SCORECARD.md ====================
+
+### replace | .claude/skills/swipe-stopper/references/SCORECARD.md | PY
+<<<<<<< OLD
+`python3 tools/hook_scorecard.py --script
+======= NEW
+`python tools/hook_scorecard.py --script
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/SCORECARD.md | PY
+<<<<<<< OLD
+`python3 tools/hook_scorecard.py --video
+======= NEW
+`python tools/hook_scorecard.py --video
+>>>>>>> END
+
+### insert_after | .claude/skills/swipe-stopper/references/SCORECARD.md | W21
+<<<<<<< ANCHOR
+| rewrite the hook before anything is animated (the tool exits 1) |
+======= TEXT
+
+**A score is not a forecast (2026-12-24, audit W21).** It is a checklist of practices. Scored once against a real number, it
+missed (Goliath: predicted 70 to 76 %, real 60 %). The plain guess for any video is 57 to 70 % stayed, whatever its score.
+Log every prediction: `python tools/predict_log.py`.
+>>>>>>> END
+
+### insert_after | .claude/skills/swipe-stopper/references/SCORECARD.md | W11
+<<<<<<< ANCHOR
+| M9 | 5 | key word heard by 2.0 s (half ≤ 3 s) | words |
+======= TEXT
+
+[2026-12-24, audit W11: row M6 is what the tool measures, not the rule for every video. The time of the first cut comes from
+the chosen hook length; a held hook may lose these points on purpose. What matters is row S3: the cut keeps the subject.]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/SCORECARD.md | W21
+<<<<<<< OLD
+(uploaded, no numbers yet = a prediction). The meaning rows (S, 55 pts) are why the order matches reality;
+the picture rows were nearly identical on all three.
+======= NEW
+(uploaded, no numbers yet). The order fits on these three, but the rows were written from these same videos, so
+that proves nothing about the next one. [changed 2026-12-24: was "the meaning rows are why the order matches reality"; audit W21]
+The picture rows were nearly identical on all three.
+>>>>>>> END
+
+==================== TESTING_PLAN.md ====================
+
+### insert_after | .claude/skills/swipe-stopper/references/TESTING_PLAN.md | W21
+<<<<<<< ANCHOR
+- Wait for **≥ 1,000 "Shown in feed"** and read at the same checkpoint
+======= TEXT
+[2026-12-24: the prediction ledger now carries this: python tools/predict_log.py (baseline, margin, plan, effects). Our videos differ from each other by about 4 points anyway, so one change tested once cannot be told from noise; twelve uploads in the order "predict_log.py plan" prints can show a difference of about 6 points.]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/TESTING_PLAN.md | PY
+<<<<<<< OLD
+1. Run `python3 tools/diagnose_retention.py
+======= NEW
+1. Run `python tools/diagnose_retention.py
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/TESTING_PLAN.md | PY
+<<<<<<< OLD
+(`python3 tools/hook_scorecard.py` on each)
+======= NEW
+(`python tools/hook_scorecard.py` on each)
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/TESTING_PLAN.md | W21
+<<<<<<< OLD
+## 6. Predictions on record (score → expected stayed %)
+======= NEW
+## 6. Predictions on record
+A hook score does not predict "stayed to watch". The plain guess for any video is 57 to 70 %. New predictions go in
+`python tools/predict_log.py`. [changed 2026-12-24: was "score → expected stayed %"; audit W21]
+
+>>>>>>> END
+
+==================== FIRST_2_DEVICES.md ====================
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_DEVICES.md | W4
+<<<<<<< OLD
+(7 words or fewer, ends with a question mark, about something the viewer
+   already knows).
+======= NEW
+(5 words or fewer is the aim, 7 the limit; NOT line 1 again; never a bare
+   yes/no question; ends with a question mark, about something the viewer already knows). [changed 2026-12-24: was "7 words
+   or fewer"; audit W4, W23]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_DEVICES.md | W19
+<<<<<<< OLD
+marks the blocked ones and ranks the
+  rest by how well their past uses held.
+======= NEW
+marks the blocked ones and ranks the
+  rest by past results. Trust that order only for a device that three or more measured videos used; until then rotate for
+  variety. [changed 2026-12-24: was "by how well their past uses held"; audit W19]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_DEVICES.md | W11
+<<<<<<< OLD
+8. Does the first cut (2.0 to 2.8 s) KEEP the subject
+======= NEW
+8. Does the first cut (at the time the hook length says) [changed 2026-12-24: was "2.0 to 2.8 s"; audit W11] KEEP the subject
+>>>>>>> END
+
+==================== OPENER_FAMILIES.md ====================
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+motion + sound on frame 0, words on screen by frame 6, one bright subject,
+first word by 0.2 s, line 1 ≤ 8 words, a change at 1.0 s, a cut at 2.0–2.8 s, line 2 escalates, honest, reverent.
+======= NEW
+motion on frame 0, the question on screen from frame 0, one bright subject,
+first word by 0.2 s, line 1 ≤ 8 words, an unfinished event by 1.0 s, a first cut that keeps the subject, line 2 escalates, honest, reverent.
+**Christian channel, wins over every "Sound" line below:** the narrator's first word is the frame-0 sound. Under the hook
+sentence there is nothing else, except at most one soft real recording of something SEEN. No thud, hit, riser, bell or whoosh.
+**"2 to 2.8 s" in the cards is the STANDARD hook length only;** snap, held and double hooks cut at other times.
+[changed 2026-12-24: was "motion + sound on frame 0" and "a cut at 2.0 to 2.8 s"; audit W5, W11]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** a book thud + paper flap.
+======= NEW
+- **Sound:** the voice; at most a soft paper flap (Christian channel). [changed 2026-12-24: was "a book thud + paper flap"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** cloth swish + a soft hit as the eyes land.
+======= NEW
+- **Sound:** the voice; at most a soft cloth sound (Christian channel). [changed 2026-12-24: was "cloth swish + a soft hit"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+stamps onto a live scene with a thud and a camera shake (969
+======= NEW
+stamps onto a live scene (Christian channel: no thud) [changed 2026-12-24: was "with a thud and a camera shake"; audit W5] (969
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** a deep thud (−10 dB) + the scene's ambience.
+======= NEW
+- **Sound:** the voice alone; the scene's ambience starts after the hook sentence (Christian channel). [changed 2026-12-24: was "a deep thud + the scene's ambience"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** a sharp slice/whoosh on the split.
+======= NEW
+- **Sound:** the voice alone (Christian channel). [changed 2026-12-24: was "a sharp slice/whoosh on the split"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** an eerie low tone that stops dead on the first word.
+======= NEW
+- **Sound:** the voice alone, first word by 0.2 s (Christian channel). [changed 2026-12-24: was "an eerie low tone"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** that moment's sound, then a tape-rewind whoosh at ~1.5 s.
+======= NEW
+- **Sound:** the voice; at most that moment's own soft sound, no rewind whoosh (Christian channel). [changed 2026-12-24: was "then a tape-rewind whoosh"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** a stamp thud, then a buzzer-free sharp hit on the ✕ (no game-show sounds).
+======= NEW
+- **Sound:** the voice alone; the ✕ lands without a hit (Christian channel; no game-show sounds anywhere). [changed 2026-12-24: was "a stamp thud, then a sharp hit"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** a stamp thud + the place's ambience (wind, crowd, construction).
+======= NEW
+- **Sound:** the voice; the place's ambience starts after the hook sentence (Christian channel). [changed 2026-12-24: was "a stamp thud + the place's ambience"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+(a cloud covering the moon with a low swell; a crack).
+======= NEW
+only if it is soft and SEEN; no swell (Christian channel) [changed 2026-12-24: was "with a low swell; a crack"; audit W5].
+>>>>>>> END
+
+==================== AUDIENCE_FIT.md ====================
+
+### replace | .claude/skills/swipe-stopper/references/AUDIENCE_FIT.md | W22
+<<<<<<< OLD
+specific hashtags (#Shorts #Bible #Jesus).
+======= NEW
+specific hashtags (3 at most: #Bible #Jesus; #Shorts is harmless but no YouTube page asks for it) [changed 2026-12-24: was "#Shorts #Bible #Jesus"; audit W22].
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/AUDIENCE_FIT.md | PY
+<<<<<<< OLD
+Then run `python3 tools/diagnose_retention.py
+======= NEW
+Then run `python tools/diagnose_retention.py
+>>>>>>> END
+
+==================== swipe-stopper/SKILL.md, one more ====================
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W5
+<<<<<<< OLD
+(Christian channel: a soft pop, never a thud)
+======= NEW
+(Christian channel: under the voice alone, no pop and no thud) [changed 2026-12-24: was "a soft pop, never a thud"; audit W5]
+>>>>>>> END

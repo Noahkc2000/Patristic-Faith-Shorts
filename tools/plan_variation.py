@@ -56,7 +56,7 @@ D = {
         'double':   ('DOUBLE 1.2 s + 1.3 s: picture A, then a picture that contradicts it by 2.5 s', {'debate', 'argument', 'myth', 'interpretation', 'question'}),
     }),
     'structure': ('Video structure', True, {
-        'mystery-box':      ('Mystery box: a strange fact, clues, the answer at 65–75 %', ALL),
+        'mystery-box':      ('Mystery box: a strange fact, clues, the turn at 65–75 %, the answer as the last line', ALL),
         'myth-bust':        ('Myth bust: the claim, 3 pieces of evidence, the truth', {'myth', 'history', 'interpretation'}),
         'thought-exp':      ('Thought experiment: "you" act it out, the principle appears', {'question', 'argument'}),
         'refrain-pattern':  ('Refrain pattern: the same beat 3×, the viewer predicts it, then it is confirmed', {'story', 'interpretation', 'mystery'}),

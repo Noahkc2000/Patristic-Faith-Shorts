@@ -63,7 +63,7 @@ ROWS = [  # id, points, label
     ('S5', 10, 'first instalment of proof by <= 7 s'),
     ('S6', 5, 'no answer before 8 s'),
     ('M1', 5, 'first word <= 0.3 s'),
-    ('M2', 3, 'sound on frame 0'),
+    ('M2', 3, 'sound by 0.3 s (the voice)'),
     ('M3', 7, 'a visible event in the picture by 1.3 s'),
     ('M4', 5, 'picture alive in second 1 (no frozen frame)'),
     ('M5', 5, 'words on screen by 0.5 s'),
@@ -149,7 +149,8 @@ def picture_metrics(video):
         if not cl or c - cl[-1] > 0.25:
             cl.append(c)
     txt05 = max(caption_pixels(fr[k]) for k in range(0, min(16, len(fr))))
-    d100, _ = first_rms_db(video)
+    d100, d500 = first_rms_db(video)
+    if d100 is not None and d500 is not None: d100 = max(d100, d500)   # 2026-12-24: a voice that starts at 0.2 s is the frame-0 sound
     beats_2_7 = [c for c in cl if 2.0 <= c <= 7.0]
     big = [t(i) for i, v in enumerate(pic) if 5.0 <= v <= 25 and 2.0 <= t(i) <= 7.0]
     ev = []
@@ -189,7 +190,7 @@ def score(plan, words, pm=None):
     tk = find_phrase(words, plan.get('key_word'))
     if pm:
         d = pm['db100']
-        row('M2', 1.0 if d is not None and d >= -40 else 0.0, f"first 100 ms {d:.0f} dBFS" if d is not None else 'no audio')
+        row('M2', 1.0 if d is not None and d >= -40 else 0.0, f"first 0.5 s {d:.0f} dBFS at best" if d is not None else 'no audio')
         row('M3', 1.0 if pm['spike'] >= 5 else 0.5 if pm['spike'] >= 3 else 0.0, f"biggest picture change 0.15-1.3 s: {pm['spike']:.1f}")
         row('M4', 1.0 if pm['energy1'] >= 1.0 else 0.0, f"picture motion in second 1: {pm['energy1']:.2f}")
         row('M5', 1.0 if pm['text05'] >= 0.002 else 0.0, f"text pixels by 0.5 s: {pm['text05'] * 100:.2f} %")

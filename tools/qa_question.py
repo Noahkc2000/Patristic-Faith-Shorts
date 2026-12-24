@@ -60,7 +60,7 @@ TEMPLATE = {
     'twist': 'Only for a yes/no question: why neither easy answer is right. Otherwise delete this line.',
     'crack': 'The proof on screen by 7 s that cracks the guess (a verse, a count, a date, an object).',
     'steps': ['Small question 1, answered by about 15 s', 'Small question 2, answered by about 60 %'],
-    'last': 'The last line: the answer to the question, 25 words or fewer.',
+    'last': 'The last line: the answer to the question. In the finished script it is 10 words or fewer (tools/qa_story.py checks it); a draft here may run to 25.',
     'stake': 'Why they care: the loved story or the part of their own life this touches.',
 }
 
@@ -89,7 +89,7 @@ def check_question(d):
     if not ask.endswith('?'): A('FAIL', 'Q1', 'the question on screen does not end with a question mark')
     if n == 0: A('FAIL', 'Q1', 'no question on screen')
     elif n > 9: A('FAIL', 'Q1', f'the question on screen is {n} words (7 or fewer; a headline is read in one second)')
-    elif n > 7: A('WARN', 'Q1', f'the question on screen is {n} words (aim for 7 or fewer)')
+    elif n > 7: A('WARN', 'Q1', f'the question on screen is {n} words (7 is the limit, 5 the aim: people read about 4 words a second)')
     else: A('OK', 'Q1', f'one breath: {n} words on screen')
     # Q2 plain words
     low = (ask + ' ' + hook).lower()
@@ -109,7 +109,7 @@ def check_question(d):
     nl = len(words(last))
     if not last: A('FAIL', 'Q4', 'no last line: write the answer before the script (last line first)')
     else:
-        if nl > 30: A('WARN', 'Q4', f'the last line is {nl} words (25 or fewer lands harder)')
+        if nl > 30: A('WARN', 'Q4', f'the last line is {nl} words (a draft may run to 25; the finished last line is 10 or fewer)')
         g, l = content(guess), content(last)
         if g and l and len(g & l) / max(1, len(g)) >= 0.8 and len(g) >= 2:
             A('WARN', 'Q4', 'the guess and the last line say nearly the same thing: if the viewer already guessed the answer there is nothing to stay for')

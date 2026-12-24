@@ -1,0 +1,214 @@
+Top and tail for the seven script and hook skills (task 3, 2026-12-24).
+Each skill gets a ten-line "what to do" at its top and its honest limits at its end (plan rule: skills are for Claude and
+may be long, but each starts with ten lines of what to do and ends with its limits). Nothing existing is removed.
+
+### insert_after_frontmatter | .claude/skills/instant-question/SKILL.md | TOP
+<<<<<<< TEXT
+
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. Start from a thing the viewer already knows: a famous story, a verse, a custom.
+2. Find ONE honest question about it that they never asked and cannot answer in their head. Never a bare yes/no question.
+3. Write the LAST line first: the answer, 10 words or fewer, said as what IS.
+4. Write the GUESS: what most people would answer. If the guess is the answer, there is no video.
+5. Put the question on screen from frame 0: 5 words is the aim, 7 the limit, in words that are not line 1 again. The voice usually makes a CLAIM that opens it.
+6. Crack the guess with a proof on screen by 7 s.
+7. Pay two small answers on the way (the staircase), so the wait never gets long.
+8. Put the TURN at about 60 to 75 % and the answer on the last line. Stop there.
+9. Check: `python tools/qa_question.py <video>` (85 or more, no FAIL). Score the idea first: `python tools/idea_score.py`.
+10. This is our house style UNDER TEST, not a proven law. Log every video with `--factor question=on` (or `off`) in `python tools/predict_log.py add`. The whole path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+>>>>>>> END
+
+### append | .claude/skills/instant-question/SKILL.md | LIMITS
+<<<<<<< TEXT
+
+## HONEST LIMITS (added 2026-12-24, after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- No study tests an opening question on Shorts. Field tests of question headlines (on clicks, not on watching) are mixed to negative.
+- Our two measured question openings were both yes/no questions. They held 64.0 % (Canon) and 59.1 % (Forgive). Our best video (Joseph, 70.3 %) opened with a claim. Two videos prove nothing either way.
+- Curiosity is real but small, and it is strongest when the viewer already knows half. A long wait turns it into annoyance (weak evidence). That is why the staircase matters more than the one big question.
+- A question asked first helps people remember ITS answer and does little for the rest. It works far better when the person makes a guess of their own than when they only read the question.
+- Our GUESS move, where the narrator says the guess for the viewer, is our own extension. Nothing tests it.
+- The rule becomes fixed only when three of our own videos agree. Until then every video logs `question=on` or `off`, and the owner's yes is needed before a video is made without the question on screen.
+>>>>>>> END
+
+### insert_after_frontmatter | .claude/skills/swipe-stopper/SKILL.md | TOP
+<<<<<<< TEXT
+
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. Frame 0 shows the person or thing line 1 is about: someone the viewer already knows, in a simple, familiar picture.
+2. Something is already happening and is not finished: ONE clear change against a calm frame. A zoom, a label or a glint is not an event.
+3. The question is on screen by 0.5 s (5 words the aim, 7 the limit), or a gap word is heard by 2.0 s.
+4. Line 1 is 8 words or fewer (11 at most). The first word is heard by 0.2 s (0.3 at most). On the Christian channel the voice is alone under the hook sentence.
+5. The first cut keeps the person the video opened on: `python tools/qa_firstcut.py`. Its time comes from the hook length the variation engine chose.
+6. Nothing is answered before 8 s. The first proof is on screen by 7 s.
+7. Pick the family and the device with `python tools/pick_opener.py`. Rotation is for variety. It is not a proven retention lever.
+8. Build seconds 0 to 2.5 first, compare three versions of the event, and pass `python tools/qa_opening.py` (the owner's bar: VERY ENGAGING).
+9. `python tools/hook_scorecard.py` must reach 85. It is a checklist, not a forecast.
+10. Log a prediction before the build: `python tools/predict_log.py add`. The whole path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+>>>>>>> END
+
+### append | .claude/skills/swipe-stopper/SKILL.md | LIMITS
+<<<<<<< TEXT
+
+## HONEST LIMITS (added 2026-12-24, after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- YouTube does not say how many seconds "stayed to watch" covers. In real feed logs views split into fast skips and finishers, so an opening is judged over its first 5 to 9 seconds. Any exact second ("1.7 s", "3 s") is folklore.
+- On our six measured videos NONE of these went with a better number: the opener family, a headline on screen, a brighter frame, a larger first-second movement, an earlier key word, eye contact, a question on screen.
+- What the curves inside our videos do show: viewers leave at a first cut to a new place with new people, and right after an early answer.
+- Eye contact: the studies that found it grabs attention used photographs. Drawn faces showed no such effect. A drawn face's gaze still points the viewer's eye at what it looks at.
+- The hook score was scored once against a real number and missed (Goliath v3: predicted 70 to 76 %, real 60 %).
+- "Average viewed" counts only viewers who stayed. Read it together with "stayed to watch".
+- No outside benchmark exists. "70 % is the floor" is one consultant's 2023 sample. Our ordinary range is 57 to 70 %.
+- The opening gate is the owner's craft bar: it makes sure the opening is seen, alive and judged hard. It is not evidence about viewers, and nothing we have shows that a larger first-second movement keeps more of them.
+>>>>>>> END
+
+### insert_after_frontmatter | .claude/skills/retention-script/SKILL.md | TOP
+<<<<<<< TEXT
+
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. Christian channel: the script is written as ONE beat sheet (skill christian-storytelling-master). This skill is the craft behind it.
+2. Pick a familiar story with one hidden, checkable detail. Score the idea before writing: `python tools/idea_score.py`.
+3. Write the last line first: the answer, 10 words or fewer, what IS.
+4. Line 1 is 8 words or fewer (11 at most). It opens a gap. It does not label the subject.
+5. Every beat happens BECAUSE of the one before: "but" or "therefore", never "and then".
+6. One picture per sentence. Say a thing when you show it. Never put the same sentence on screen and in the voice.
+7. Pay a small answer on the way, at most every 15 s. Put the TURN at about 60 to 75 %.
+8. Christian channel: the answer is the LAST line. Nothing ending-shaped comes before it, and nothing comes after it.
+9. Check: `python tools/qa_script.py <script> --answer "..."` (85 or more, no FAIL). Budget 157 words a minute (seconds x 2.6).
+10. The whole path, with every number that wins: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+>>>>>>> END
+
+### append | .claude/skills/retention-script/SKILL.md | LIMITS
+<<<<<<< TEXT
+
+## HONEST LIMITS (added 2026-12-24, after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- "But / therefore" is well supported for memory and understanding: events tied by cause are recalled better (r = 0.29), and a scrambled order costs about d = 0.44. It has never been tested on whether viewers stay.
+- No data exists for any position or clock: the turn at 60 to 75 %, a re-hook every 10 to 15 s, a want and a stake by 8 s. They are planning defaults.
+- The ending rule rests on three of our own videos (each lost viewers after an early answer) and on the peak-end finding: people judge an experience by its peak and its end (r = 0.58 across 174 effects), and hardly by its length.
+- On our two curves (24 sentences) sentence length and the number of picture words explained none of the losses. What cost viewers was an early answer, and a line that only announces a story over a new place.
+- The Zeigarnik effect (unfinished things are remembered better) did not hold up in a 2025 meta-analysis. The reason to keep a question open is curiosity about a half-known thing.
+- Easier wording went with more finished articles in one large study (weak: articles, not video).
+- Speech rate is taste: understanding holds up to about twice normal speed. We keep 157 words a minute because it is our narrator's measured pace, and we never time-stretch.
+>>>>>>> END
+
+### insert_after_frontmatter | .claude/skills/christian-storytelling-master/SKILL.md | TOP
+<<<<<<< TEXT
+
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. One beat sheet per video: `docs/<video>/beats.md`. Start it with `python tools/qa_story.py --template <video>`.
+2. Fill the spine first: the question, the kind of tension, the answer, who, want, stake, struggle.
+3. Write the last line first: the answer, 10 words or fewer, what IS.
+4. 9 to 13 beats in 45 s. Each beat has four fields: time and link, voiceover, picture and acting, sound and pace.
+5. Every beat after the first is linked BUT or THEREFORE, with its reason. AND is a fault.
+6. A want and a stake are known by 8 s, in the picture if not in the voice.
+7. The voice gives what the picture cannot. The picture gives what the voice does not say.
+8. A small answer at most every 15 s. A HOLD and a silence before the reveal. The answer is the last line.
+9. Check: `python tools/qa_story.py <video>` (85 or more, no FAIL), then the eight tests by eye. Show the owner THE STORY IN ONE BLOCK.
+10. No voiceover and no scene code before the sheet passes. The whole path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+>>>>>>> END
+
+### append | .claude/skills/christian-storytelling-master/SKILL.md | LIMITS
+<<<<<<< TEXT
+
+## HONEST LIMITS, ADDED 2026-12-24 (after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- The causal chain (BUT, THEREFORE) is the best-supported pillar: events tied by cause are recalled better (r = 0.29), and a scrambled order costs about d = 0.44. All of that is memory and understanding. Nobody has tested it on staying.
+- The clocks (a link every 8 s, a small answer every 15 s, a want by 8 s, a turn at 60 to 75 %) have no source. They are working numbers that keep a sheet honest.
+- The ending rule has the most behind it: three of our own videos lost viewers after an early answer, and people judge an experience by its peak and its end (r = 0.58 across 174 effects). Length hardly matters to that judgement.
+- "The voice and the picture each give what the other does not" matches the strongest finding on words and pictures: the same sentence heard and shown at once does nothing or harms, and a few different key words help.
+- A story score of 85 says the sheet is well formed. It does not say viewers will stay: none of the six pillars is proven on our own videos yet.
+>>>>>>> END
+
+### insert_after_frontmatter | .claude/skills/scholar-script/SKILL.md | TOP
+<<<<<<< TEXT
+
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. Truth ranks above reverence, reverence above clarity, clarity above engagement. A better hook never fixes a script that is not true.
+2. Write a research brief first: the passage, the date, the people, what is disputed.
+3. Run the common-traps pass (references/COMMON_TRAPS.md).
+4. Write the claim ledger `docs/<video>/claims.md`: every claim, its source tier (1 Scripture to 5 unsourced) and ONE confidence word.
+5. Word each claim as strongly as its evidence, never more strongly.
+6. Check: `python tools/qa_claims.py <script> <ledger> --sources` (= 100, no FAIL). The printed list is the pinned comment.
+7. On screen: Scripture looks like Scripture, tradition like tradition. A number shows its basis.
+8. Sources go in the pinned comment, never in the hook and never in the last line.
+9. Paid promotion: only when true, with the box ticked, never in the hook or the last line.
+10. The whole script path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+>>>>>>> END
+
+### append | .claude/skills/scholar-script/SKILL.md | LIMITS
+<<<<<<< TEXT
+
+## HONEST LIMITS (added 2026-12-24, after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- Nobody has tested whether Scripture on screen, named sources or a pinned source list raise a viewer's trust. We do them because they are honest, not because they are proven to hold viewers.
+- Faith Shorts by other channels almost never show sources (observed on public pages, one day). That makes ours different. It does not make it a lever.
+- 73 % of US adults say AI should play no role in advising about faith (Pew, June 2025). Nothing tests how viewers react to an AI narrator voice or to the "AI use" label. Care with sources is the answer we have.
+- Christians know the famous stories by name more than in detail: 24 to 39 % of US Protestant churchgoers say they can tell five famous stories accurately (Lifeway, 2023). A wrong detail in a famous story will be believed, so the ledger matters most there.
+- `qa_claims.py` checks that every claim has a row and a source. It cannot check that the source says what the row claims. A person reads the source.
+>>>>>>> END
+
+### insert_after_frontmatter | .claude/skills/variation-engine/SKILL.md | TOP
+<<<<<<< TEXT
+
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. The fixed contracts never vary: honesty, clarity, reverence, the hidden ending (the answer is the last line), the brand's voice and captions.
+2. The SHAPE varies: opener, hook length, structure, where the turn sits, camera grammar, rhythm, colour arc, payoff, loop, length.
+3. Plan it: `python tools/plan_variation.py --type <type> --suggest --dur <seconds>`.
+4. Check it: `--check` (no FAIL). Write to its timing map. Then `--add` the row to the log.
+5. In every structure the map shows the TURN. The answer itself is always the last line.
+6. Variation is for variety and for YouTube's repetitive-content policy. It is not a proven retention lever.
+7. An option is ranked by results only when three or more measured videos used it.
+8. One change per upload, so a result can be traced to its cause: `python tools/predict_log.py plan`.
+9. Before upload: the checklist in references/YOUTUBE_RULES.md.
+10. The whole script path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+>>>>>>> END
+
+### append | .claude/skills/variation-engine/SKILL.md | LIMITS
+<<<<<<< TEXT
+
+## HONEST LIMITS (added 2026-12-24, after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- Three opener families have one measured video each: 63.3, 64.0 and 64.5 % stayed. That is no difference. Rotation has not been shown to raise or lower staying.
+- YouTube says each video is judged on its own: "An individual video's underperformance does not penalize a channel overall" (Help page 16559651, read 2026-12-24). One weak shape does not sink the channel.
+- YouTube says publish time is not known to affect a video's long-term performance, and asks for quality before frequency (Help page 16533387). Hour and weekday are not worth varying.
+- No data exists for where a turn belongs in a video. The percentages are planning defaults.
+- The repetitive-content policy is judged across the whole channel, by people and systems we cannot see. Variety lowers that risk. Nobody outside YouTube can say by how much.
+>>>>>>> END
+
+### insert_after_frontmatter | .claude/skills/channel-growth/SKILL.md | TOP
+<<<<<<< TEXT
+
+## WHAT TO DO (ten lines, added 2026-12-24)
+
+1. Reach comes from what viewers do: they stay, they finish, they are satisfied (surveys, "not interested"), they share. Nothing else is a known lever.
+2. NOT levers, in YouTube's own words: posting hour, posting more often, video length, tags, the AI label. Post when the video is ready.
+3. Keep to one subject area, so the feed can learn who the channel is for.
+4. Series: put the series name in the title of every part. That is a test, not a proven lever: log it.
+5. Titles: name the known thing early. 3 to 10 words is what strong channels do (observed). YouTube's limit is 100 characters.
+6. Never ask for a subscribe or a comment in the voice. One honest question goes in the pinned comment.
+7. The swipe feed shows frame 0, not the thumbnail. The custom thumbnail shows on the channel page, in search and in subscriptions.
+8. Tick "AI use" for the score. Audience is "not made for kids": a video YouTube judges child-directed loses comments and saves, and YouTube can override the setting.
+9. With every upload write down "Shown in feed", "Stayed to watch" and "Average viewed": `python tools/predict_log.py result <video> --stayed .. --shown ..`.
+10. Shorts ads will not pay a small channel: the first long video is planned in `docs/research/ULTRA_2026-12/35_CHANNEL_PLAN.md`. The script path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.
+>>>>>>> END
+
+### append | .claude/skills/channel-growth/SKILL.md | LIMITS
+<<<<<<< TEXT
+
+## HONEST LIMITS (added 2026-12-24, after the research pass: `docs/research/TOPTIER_2026-12/03_HOLD_VIEWER_RESEARCH.md`)
+
+- No independent dataset on Shorts retention exists. Outside "benchmarks" are vendors' samples.
+- A typical early Short gets about 1,300 views in 30 days, and a channel's first ten Shorts show no rise (vidIQ, July 2026: strong as a description, not as advice).
+- No animated faith channel in our sample has strong Shorts reach. The faith channels with huge Short numbers post invented Jesus stories, which this channel will never do.
+- Subscriber count does not predict Shorts reach, and posting more often does not line up with views per Short (observed on public pages, one day).
+- Whether a series name in the title helps is seen on one history channel only (weak).
+- YouTube has not said that loops or replays lift reach. A replay raises views and watch time, not engaged views.
+- From 1 February 2027 new Partner Program applicants need 8,000 watch hours or 20 million Shorts views, and Shorts ad sharing needs 10 million Shorts views every 90 days. Read the current numbers in Studio before planning on them.
+>>>>>>> END

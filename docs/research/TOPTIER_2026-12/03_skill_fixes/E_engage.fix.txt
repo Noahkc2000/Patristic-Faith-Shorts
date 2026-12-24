@@ -1,0 +1,1025 @@
+### replace | .claude/skills/variation-engine/SKILL.md | W19
+<<<<<<< OLD
+(2) Viewers learn a format: once they can predict the shape, the curiosity
+gap closes early and they swipe. (3)
+======= NEW
+(2) Viewers may tire of one shape: our reasoning, not a measured
+effect [changed 2026-12-24: was "the curiosity gap closes early and they swipe"; audit W19]. (3)
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | W19
+<<<<<<< OLD
+Variety is protection AND
+retention — but only variety of the SHAPE. The quality contracts never vary.
+======= NEW
+Variety is protection
+(YouTube's repetitive-content policy), not a retention lever [changed 2026-12-24: was "protection AND retention"; audit
+W19]. Only the SHAPE varies. The quality contracts never vary.
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | W5
+<<<<<<< OLD
+Swipe-stop contract: motion + sound on frame 0, whole hook on screen by frame 6, key word ≤ 1.2 s, a visible EVENT at ~1 s, first cut escalates (swipe-stopper)
+======= NEW
+Swipe-stop contract: motion on frame 0, and the narrator's first word is the frame-0 sound (heard by 0.2 s, 0.3 s at most; nothing else under the hook sentence but at most one soft real recording of something seen); the question on screen from frame 0 (5 words or fewer is the aim, 7 the limit, not line 1 again); a gap word heard by 2.0 s, or that question on screen; a visible EVENT at ~1 s; the first cut keeps the person the video opened on (swipe-stopper) [changed 2026-12-24: was "motion + sound on frame 0, whole hook on screen by frame 6, key word ≤ 1.2 s"; audit W5, W4, W10, W11]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | W2
+<<<<<<< OLD
+Never answer the hook before ~8 s; the FIRST PROOF
+======= NEW
+The answer to the opening question is the LAST line; small answers are paid on the way [changed 2026-12-24: was "Never answer the hook before ~8 s"; audit W2]; the FIRST PROOF
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | W2
+<<<<<<< OLD
+Structure (13) and where its answer lands (55–85 %)
+======= NEW
+Structure (13) and where its TURN sits (about 60 to 75 %, a planning default; the answer itself is always the LAST line) [changed 2026-12-24: was "where its answer lands (55–85 %)"; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | PY
+<<<<<<< OLD
+1. `python3 tools/plan_variation.py --type <story
+======= NEW
+1. `python tools/plan_variation.py --type <story
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | PY
+<<<<<<< OLD
+3. `python3 tools/plan_variation.py --type <t> --check
+======= NEW
+3. `python tools/plan_variation.py --type <t> --check
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | W19
+<<<<<<< OLD
+when the numbers come (the planner then favours options that measured well).
+======= NEW
+when the numbers come. An option is ranked by results only when three or more measured videos used it; until then
+   rotation is for variety [changed 2026-12-24: was "the planner then favours options that measured well"; audit W19].
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | W19
+<<<<<<< OLD
+- Proven elements of the winners (object/refrain through-line, last-word/callback payoff, whip/sentence loop, try-it /
+  predict / count participation) get a bonus so variety never throws away what works — they return as soon as the
+  rotation allows.
+======= NEW
+- Elements our better videos used (object/refrain through-line, last-word/callback payoff, whip/sentence loop, try-it /
+  predict / count participation) get a small bonus in the tool. That is a habit, not a finding: one or two videos prove
+  nothing, so the story decides [changed 2026-12-24: was "Proven elements of the winners ... what works"; audit W19].
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/SKILL.md | W22
+<<<<<<< OLD
+SUBSCRIBE (the series promise: "Hidden in the Bible, part 4"). Write which one in the brief.
+======= NEW
+SUBSCRIBE (the series promise: "Hidden in the Bible, part 4"). Write which one in the brief. YouTube has not said that
+rewatches lift reach, and the subscribe signal is weak: never spend seconds of a Short asking for it [added 2026-12-24;
+audit W22].
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W18
+<<<<<<< OLD
+## 2. `opener` — swipe-stopper's 14 families
+======= NEW
+## 2. `opener`: swipe-stopper's 16 families [changed 2026-12-24: was "14 families"; audit W18]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W19
+<<<<<<< OLD
+`pick_opener.py` ranks them by measured "Stayed %".
+======= NEW
+`pick_opener.py` rotates
+them. A family's "Stayed %" counts only when three or more measured videos used it; until then rotation is for variety
+[changed 2026-12-24: was "ranks them by measured Stayed %"; audit W19].
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W2
+<<<<<<< OLD
+## 4. `structure` — the shape of the whole video (answer position in brackets)
+======= NEW
+## 4. `structure`: the shape of the whole video (the position of its TURN in the third column)
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W2
+<<<<<<< OLD
+| id | Shape | Answer at | Best for | Must deliver |
+======= NEW
+| id | Shape | Turn at | Best for | Must deliver |
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W2
+<<<<<<< OLD
+| 68–80 % | questions, myths | each wrong answer fails for a reason you SHOW |
+======= NEW
+| 68–80 % | questions, myths | each wrong answer fails for a reason you SHOW |
+
+The answer itself is the LAST line in every structure. [changed 2026-12-24: was an "Answer at" position of 55 to 88 %; audit W2]
+The turn (the step that changes the story) sits at about 60 to 75 %: a planning default, not a measured law.
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W15
+<<<<<<< OLD
+## 5. `rehook` + `rehook_slot` — the reframe in the middle (35–60 %)
+======= NEW
+## 5. `rehook` + `rehook_slot`: the reframe in the middle (35–60 %, optional)
+A re-hook at a fixed percent is optional; the clock is untested. What is supported: every beat is CAUSED by the one before,
+and a small answer comes before the wait gets long. [changed 2026-12-24: was given as a fixed step; audit W15]
+
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W2
+<<<<<<< OLD
+| accelerate | 3 s shots tighten to 1.5 s toward the answer | the answer shot is HELD 2 s after the acceleration |
+======= NEW
+| accelerate | 3 s shots tighten to 1.5 s toward the turn | the turn shot is HELD 2 s after the acceleration [changed 2026-12-24: was "toward the answer"; audit W2] |
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | PY
+<<<<<<< OLD
+Print a map for any plan: `python3 tools/plan_variation.py
+======= NEW
+Print a map for any plan: `python tools/plan_variation.py
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W15
+<<<<<<< OLD
+| H3 | Re-hook | 35–60 % | reframe:
+======= NEW
+| H3 | Re-hook (optional: no fixed percent is proven; audit W15) | 35–60 % | reframe:
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W2
+<<<<<<< OLD
+| H4 | Second turn | right after the answer | why it matters to YOU — gives the last 25 % a reason |
+======= NEW
+| H4 | The turn | about 60 to 75 % (a planning default) | the step that changes the story and leads to the last line, which is the answer [changed 2026-12-24: was "Second turn, right after the answer, why it matters to YOU"; audit W2] |
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W2
+<<<<<<< OLD
+Then the payoff = the last line, and the loop.
+======= NEW
+Then the payoff = the last line, and the loop. The last line IS the answer to the opening question; nothing comes after it.
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W5
+<<<<<<< OLD
+**Rule for every length:** motion and sound on frame 0, the whole hook on screen by frame 6, the key word heard by ~1.2 s,
+eyes open and looking at us by frame 3–6 when a face leads (swipe-stopper FIRST_2_SECONDS.md).
+======= NEW
+**Rule for every length:** motion on frame 0. The narrator's first word is the frame-0 sound, heard by 0.2 s (0.3 s at
+most), with nothing else under the hook sentence but at most one soft real recording of something seen. The question is on
+screen from frame 0 (5 words or fewer is the aim, 7 the limit, not line 1 again), or a gap word (never, only, missed, wrong)
+is heard by 2.0 s. Eyes are open when a face leads; eye contact is optional. [changed 2026-12-24: was "motion and sound on
+frame 0 ... key word heard by ~1.2 s ... looking at us by frame 3–6"; audit W5, W4, W10, W7]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W2
+<<<<<<< OLD
+## 3. Moving the answer (structure → answer position)
+The answer may land anywhere from 55 % to 88 % — that is a big, healthy source of variety — but never before ~8 s and never
+after the payoff. The later the answer, the more H2 and H3 must carry (two new facts, not one). See the table in
+DIMENSIONS.md §4.
+======= NEW
+## 3. Moving the turn (structure → "Turn at")
+The TURN moves with the structure: about 60 to 75 % is the planning default, not a measured law. The later the turn, the
+more H2 and H3 must carry (two new facts, not one). See the table in DIMENSIONS.md §4.
+The answer itself is the LAST line in every structure. [changed 2026-12-24: was an "Answer at" position of 55 to 88 %; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W2
+<<<<<<< OLD
+Never put a re-hook within 3 s of the answer — the two merge.
+======= NEW
+Never put a re-hook within 3 s of the turn: the two merge. [changed 2026-12-24: was "of the answer"; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W2
+<<<<<<< OLD
+47–55 s: re-hook + second turn, and only for
+stories
+======= NEW
+47–55 s: a re-hook and a fuller turn, with nothing after the
+answer [changed 2026-12-24: was "re-hook + second turn"; audit W2], and only for stories
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | PY
+<<<<<<< OLD
+- `python3 tools/qa_first2s.py draft.mp4` (frame 0–2 s) · `python3 tools/qa_script.py script.txt
+======= NEW
+- `python tools/qa_first2s.py draft.mp4` (frame 0–2 s) · `python tools/qa_script.py script.txt
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | PY
+<<<<<<< OLD
+`python3 tools/qa_pacing.py` (dead air) · after upload `python3 tools/diagnose_retention.py`
+======= NEW
+`python tools/qa_pacing.py` (dead air) · after upload `python tools/diagnose_retention.py`
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/ENGAGEMENT_SIGNALS.md | W22
+<<<<<<< OLD
+What YouTube says it weighs (staff interviews, not published weights; SUSTAINABLE_CHANNEL_PLAN §3): did people choose to
+watch (viewed vs swiped), how much they watched and rewatched, and **satisfaction** — survey ratings, likes, shares,
+comments, "not interested", subscribing after watching. Viewed-vs-swiped is the most-cited Shorts signal; the exact
+thresholds online (60 % / 70 % / 80 %) are creator guesses, not YouTube's numbers. Our working target stays ≥ 70 % stayed
+and ≥ 70 % average viewed (CHANNEL_DIRECTION §8F).
+======= NEW
+What YouTube's own Help pages name as signals (read 2026-12-24; no weights are published): choosing to watch, how long and
+how much was watched, likes, shares, comments, survey responses, "not interested" feedback, subscriptions. The Help name
+for the swipe number is **"Stayed to watch"**: the percentage of times viewers stayed past the initial seconds (YouTube
+does not say how many seconds). **Average percentage viewed** counts ONLY the viewers who stayed, so read the two
+together. No outside benchmark exists; our ordinary band is 57 to 70 % stayed. Source:
+`docs/research/TOPTIER_2026-12/03_sources/C_platform_2026.md`. [changed 2026-12-24: was "staff interviews", "viewed vs
+swiped", "target ≥ 70 % stayed"; audit W22, W13]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/ENGAGEMENT_SIGNALS.md | W16
+<<<<<<< OLD
+Reply to the first 20 comments in the first hour; heart good answers;
+======= NEW
+Answer comments because it builds regular viewers; no source exists for a first-hour effect
+[changed 2026-12-24: was "Reply to the first 20 comments in the first hour"; audit W16]; heart good answers;
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/ENGAGEMENT_SIGNALS.md | W2
+<<<<<<< OLD
+it as a clean ledger/card for ≥ 1.5 s near the end of the second turn (not as the ending).
+======= NEW
+it as a clean ledger/card for ≥ 1.5 s near the turn, before the last line, and never let it give the answer early
+[changed 2026-12-24: was "near the end of the second turn"; audit W2].
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/ENGAGEMENT_SIGNALS.md | W22
+<<<<<<< OLD
+- The loop (fixed contract) — the >100 % starts on canon and prayer show it works [O].
+======= NEW
+- The loop (fixed contract), kept because it is good for the viewer. A replay raises the view count and watch time, not
+  engaged views or Partner Program progress, and YouTube has not said loops lift reach. [changed 2026-12-24: was "the >100 %
+  starts on canon and prayer show it works"; audit W22]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+- Mid-2026 restructuring into named categories ("generic or repetitive", "unsatisfying", AI personas advising on
+  sensitive topics) is reported by third-party sites only [secondary — unconfirmed].
+======= NEW
+- The policy page now has three named groups: "Generic or Repetitive Content", "Unsatisfying or Off-putting Content" and
+  "AI Personas Related to Sensitive Topics" (health, legal, financial, political) [official: Help 1311392, read
+  2026-12-24]. [changed 2026-12-24: was "reported by third-party sites only"; audit W22]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+template changes made only to look different are discouraged [press reports of YouTube's announcement: 9to5Google,
+  Search Engine Journal, Digital Music News].
+======= NEW
+template changes made only to look different are discouraged [press reports of YouTube's announcement: 9to5Google,
+  Search Engine Journal, Digital Music News]. Looked at again 2026-12-24: still only via press; YouTube's own post would not open.
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+## 4. AI disclosure ("altered or synthetic content")
+======= NEW
+## 4. AI disclosure (the box is now called "AI use") [changed 2026-12-24: was "altered or synthetic content"; audit W22]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+for animated content any disclosure shows only in
+  the expanded description [official help page; YouTube blog, May 2026].
+======= NEW
+for unrealistic, animated pictures the
+  disclosure shows in the expanded description [official help page; YouTube blog, May 2026].
+- "AI generated music" is on YouTube's list of what must be disclosed, and for it "a label in the video player may also
+  appear." Which applies to an animated Short with an AI score is not stated [Help 14328491, read 2026-12-24].
+  [changed 2026-12-24: was "shows only in the expanded description" for all animated content; audit W22]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+tick "altered or synthetic" on every video that uses the ElevenLabs score (AI music)
+  and the ElevenLabs narrator. It costs nothing for animated videos and removes all doubt.
+======= NEW
+tick "AI use: Yes" on every video that uses the ElevenLabs score (AI music) and the
+  ElevenLabs narrator (a stock AI narrator voice is not named either way by YouTube). YouTube: "Disclosing AI content alone
+  won't limit a video's audience or impact its eligibility to earn money." [changed 2026-12-24: was "altered or
+  synthetic"; audit W22]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+one line of sources + 3 hashtags (#Shorts first); no keyword lists.
+======= NEW
+one line of sources + 3 hashtags; no keyword lists. No YouTube page asks for
+   #Shorts (harmless) [changed 2026-12-24: was "3 hashtags (#Shorts first)"; audit W22].
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+6. ☐ "Altered or synthetic content": YES when the score or the ElevenLabs narrator is used.
+======= NEW
+6. ☐ "AI use": YES when the score or the ElevenLabs narrator is used [changed 2026-12-24: the box was called "Altered or
+   synthetic content"; audit W22]. Keep the old name in the upload pack as well: `tools/qa_package.py` (A1) looks for it.
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+the Short → Related video; not available through the API).
+======= NEW
+the Short → Related video). Set in Studio on the web; needs advanced features [changed 2026-12-24: was "not available
+   through the API", which nobody re-checked; audit W22].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/SKILL.md | W16
+<<<<<<< OLD
+5. **A rhythm you can keep + one change per video.** 3 Shorts/week, 1 Post/week, numbers every Tuesday
+   (references/PLAN_90_DAYS.md).
+======= NEW
+5. **Post when the video is ready + one change per video.** YouTube's own Help: publish time is not known to affect a
+   video's long-term performance, quality comes before frequency, and a break is not penalised (page 16533387, read
+   2026-12-24). Reading the numbers every Tuesday stays (references/PLAN_90_DAYS.md). [changed 2026-12-24: was "3
+   Shorts/week, 1 Post/week"; audit W16]
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/SKILL.md | PY
+<<<<<<< OLD
+| `python3 tools/make_sting.py` →
+======= NEW
+| `python tools/make_sting.py` →
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/SKILL.md | PY
+<<<<<<< OLD
+| `python3 tools/prep_sfx_variants.py` |
+======= NEW
+| `python tools/prep_sfx_variants.py` |
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/SKILL.md | PY
+<<<<<<< OLD
+| `python3 tools/music_carve.py score words out` |
+======= NEW
+| `python tools/music_carve.py score words out` |
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/SKILL.md | PY
+<<<<<<< OLD
+| `python3 tools/make_score_plan.py NAME
+======= NEW
+| `python tools/make_score_plan.py NAME
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/SKILL.md | PY
+<<<<<<< OLD
+| `python3 tools/make_srt.py words.json out.srt` |
+======= NEW
+| `python tools/make_srt.py words.json out.srt` |
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/SKILL.md | PY
+<<<<<<< OLD
+| `python3 tools/qa_package.py <pack> / --all` |
+======= NEW
+| `python tools/qa_package.py <pack> / --all` |
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/GROWTH_RESEARCH.md | W22
+<<<<<<< OLD
+1. **The swipe decision first.** Studio shows "chose to view" (viewed vs swiped away) for each Short. Third-party guides
+   quote 70–80 % as "strong"; YouTube publishes no threshold [P: ContentMatch, OutlierKit, Gyre]. Our numbers: 50–70.3 %
+   [C], best = Joseph (70.3 %, 87.5 % avg viewed, 24.7K views in 3.5 days). → The first second is still the #1 lever.
+======= NEW
+1. **The swipe decision first.** The Help name is "Stayed to watch": the percentage of times viewers stayed past the
+   initial seconds of a Short (how many seconds is not published). Read the label in our own Studio. YouTube publishes no
+   threshold and no outside benchmark exists. Our numbers: 50–70.3 % [C], best = Joseph (70.3 %, 87.5 % avg viewed, 24.7K
+   views in 3.5 days); our ordinary band is 57 to 70 %. Average viewed counts only the viewers who stayed. → Judge the
+   opening over 0 to 7 s, not one second. [changed 2026-12-24: was "chose to view", "70–80 % strong", "first second is
+   the #1 lever"; audit W22, W13, W14]
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/GROWTH_RESEARCH.md | W22
+<<<<<<< OLD
+6. **Loops and replays** push average % viewed above 100 %; one documented animator went from ~97 % to ~187 % APV after
+   designing loops [P: vidIQ looping article]. Our LoopWhip + hidden ending already do this; Joseph opened at 167 % [C].
+======= NEW
+6. **Loops and replays.** A replay raises the view count and watch time, not engaged views or Partner Program progress, and
+   YouTube has not said loops lift reach. Keep the loop (LoopWhip + hidden ending) because it is good for the viewer; do
+   not chase it for numbers. [changed 2026-12-24: was one animator's "~97 % to ~187 % APV"; audit W22, W13]
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/GROWTH_RESEARCH.md | W16
+<<<<<<< OLD
+- Buffer (100K+ users, Jan 2025): CONSISTENT posting raised engagement per post ~5× across networks [S-ish]; best Shorts
+  slots in its 1.8M-video sample were Friday 4–7 pm (local) — but your own Studio "when your viewers are on YouTube" wins.
+- → A rhythm you can keep for a year beats bursts. Recommended: **3 Shorts/week** (Mon / Wed / Fri, same hour) + **1 Post/
+  week** minimum, **1 long-form/month from month 3**. Never post filler to keep a schedule (it hurts the channel-level
+  quality signal more than a skipped day).
+======= NEW
+- Buffer (100K+ users, Jan 2025): CONSISTENT posting went with more engagement per post across networks [S-ish, a
+  correlation].
+- YouTube's own Help (page 16533387, read 2026-12-24) beats both studies: publish time "is not known to impact a video's
+  long-term performance", quality comes before a high frequency of uploads, and a break is not penalised [O].
+- → Post when the video is ready. Never hold a video back for an hour or a weekday, and never post filler to keep a
+  schedule. [changed 2026-12-24: was "3 Shorts/week (Mon / Wed / Fri, same hour)" and "Friday 4–7 pm"; audit W16]
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/GROWTH_RESEARCH.md | W17
+<<<<<<< OLD
+the title must name the thing people type; keep it ~40–50 characters, topic early, clear
+  over clever [P: vidIQ Shorts titles; Search Engine Journal].
+======= NEW
+the title must name the thing people type, early, clear over clever
+  [P: vidIQ Shorts titles; Search Engine Journal]. YouTube's limit is 100 characters and it publishes no visible length;
+  3 to 10 words is what strong channels do (observed, not proven) [changed 2026-12-24: was "~40–50 characters"; audit W17].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/GROWTH_RESEARCH.md | W22
+<<<<<<< OLD
+the custom/cover thumbnail shows on the channel page, search, subscriptions and
+  now in Shorts series [O].
+======= NEW
+the custom/cover thumbnail shows on the home page and the
+  channel page tabs (reported) and in Shorts series [O]; for search and subscriptions there is no YouTube source. Every
+  creator can upload one since 23 Nov 2026 [changed 2026-12-24: was "channel page, search, subscriptions"; audit W22].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/GROWTH_RESEARCH.md | W22
+<<<<<<< OLD
+- Whether a series name on frame 0 raises or lowers "chose to view" for us
+======= NEW
+- Whether a series name on frame 0 raises or lowers "stayed to watch" for us
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/GROWTH_RESEARCH.md | W16
+<<<<<<< OLD
+- Best posting hour → Studio "when your viewers are on YouTube" after 10+ uploads on the schedule.
+======= NEW
+- (Not a question any more: the posting hour. YouTube says publish time is not known to affect long-term performance.
+  [changed 2026-12-24: was "Best posting hour" from Studio; audit W16])
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | PY
+<<<<<<< OLD
+Run `python3 tools/qa_package.py docs/<video>/youtube.md`
+======= NEW
+Run `python tools/qa_package.py docs/<video>/youtube.md`
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W4
+<<<<<<< OLD
+one bright close
+subject, eyes open on the viewer, the whole hook as `<HookHeadline>` from frame 0, peak emotion already happening, key word
+heard by ~1.0–1.2 s, a sound on frame 0 (voice only under the hook sentence).
+======= NEW
+one bright close
+subject, eyes open (eye contact optional), the question as `<HookHeadline>` from frame 0 (5 words or fewer is the aim, 7 the
+limit, not line 1 again), peak emotion already happening. The narrator's first word is the frame-0 sound, with nothing else
+under the hook sentence but at most one soft real recording of something seen. [changed 2026-12-24: was "the whole hook",
+"eyes on the viewer", "key word by ~1.0–1.2 s"; audit W4, W5, W7, W10]
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W17
+<<<<<<< OLD
+- ≤ 50 characters (Shorts shelves cut longer titles); the topic word people type within the first ~4 words.
+======= NEW
+- Name the known thing early: the topic word people type within the first ~4 words. 3 to 10 words is what strong channels do
+  (observed, not proven). YouTube's limit is 100 characters and it publishes no visible length. [changed 2026-12-24: was
+  "≤ 50 characters (Shorts shelves cut longer titles)"; audit W17]
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W22
+<<<<<<< OLD
+## 3. Captions file (one minute, real reach)
+`python3 tools/make_srt.py
+======= NEW
+## 3. Captions file (one minute, for viewers and for dubbing)
+`python tools/make_srt.py
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W22
+<<<<<<< OLD
+Upload file → With timing. Search reads it; auto-dubbing starts from correct text; deaf viewers can use it.
+======= NEW
+Upload file → With timing. Auto-dubbing starts from correct text; deaf viewers can use it. No YouTube statement says search
+reads it [changed 2026-12-24: was "Search reads it"; audit W22].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W22
+<<<<<<< OLD
+For a Short, pick the cover in the app from the best
+frame, or upload the ThumbKit image where custom Shorts thumbnails are offered.
+======= NEW
+For a Short, upload our own ThumbKit
+image: custom Shorts thumbnails are open to every creator since 23 Nov 2026 (9:16, 2160 × 3840). The swipe feed still shows
+frame 0. [changed 2026-12-24: was "where custom Shorts thumbnails are offered"; audit W22]
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W22
+<<<<<<< OLD
+ONE sources line, 3 hashtags with #Shorts first
+(#Shorts #Bible #<topic>).
+======= NEW
+ONE sources line, 3 hashtags about the story. Three
+show by the title; no YouTube page asks for #Shorts (harmless) [changed 2026-12-24: was "3 hashtags with #Shorts first";
+audit W22].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W16
+<<<<<<< OLD
+Post and pin it within
+a minute of publishing; reply to the first comments in the first hour; a day later, pin a great viewer answer instead.
+======= NEW
+Post and pin it when
+you publish. Answer comments because it builds regular viewers; no source exists for a first-hour effect [changed
+2026-12-24: was "reply to the first comments in the first hour"; audit W16]. A day later, pin a great viewer answer instead.
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W22
+<<<<<<< OLD
+- "Altered or synthetic content: Yes" whenever the Marcus AI voice or an AI score is used (`qa_package.py` A1 = FAIL).
+======= NEW
+- "AI use: Yes" whenever the Marcus AI voice or an AI score is used [changed 2026-12-24: the box was called "Altered or
+  synthetic content"; audit W22]. Keep the old name in the pack as well: `qa_package.py` A1 fails without it.
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PLAN_90_DAYS.md | W22
+<<<<<<< OLD
+Targets (honest, not promises): "chose to view" ≥ 65 % on most Shorts (best so far 70.3 %), average % viewed ≥ 80 %,
+subscribers per 1,000 views
+======= NEW
+What to expect (not promises): "stayed to watch" between 57 and 70 % is our ordinary band (best so far 70.3 %). Average %
+viewed counts only the viewers who stayed, so read the two together. [changed 2026-12-24: was "chose to view ≥ 65 %,
+average % viewed ≥ 80 %"; audit W22, W13] Also: subscribers per 1,000 views
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PLAN_90_DAYS.md | W16
+<<<<<<< OLD
+Rhythm: **3 Shorts a week** (Mon / Wed / Fri, same hour — pick it from Studio "when your viewers are on YouTube"), **1 Post a
+week**, comments answered in the first hour. If a week is short of time: 2 good Shorts beat 3 rushed ones. Never filler.
+======= NEW
+Rhythm: post when the video is ready. YouTube's own Help (page 16533387, read 2026-12-24): publish time is not known to
+affect a video's long-term performance, quality before frequency, a break is not penalised. Answer comments because it
+builds regular viewers. 2 good Shorts beat 3 rushed ones. Never filler. [changed 2026-12-24: was "3 Shorts a week (Mon /
+Wed / Fri, same hour)", "comments in the first hour"; audit W16]
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PLAN_90_DAYS.md | W22
+<<<<<<< OLD
+tick "Altered or synthetic content" on every past upload that lacks it
+======= NEW
+tick "AI use" (once called "Altered or synthetic content") on every past upload that lacks it
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PLAN_90_DAYS.md | W16
+<<<<<<< OLD
+- Keep 3 Shorts/week; two of them tease the long video's topic
+======= NEW
+- Keep making Shorts, each posted when it is ready [changed 2026-12-24: was "3 Shorts/week"; audit W16]; two of them tease the long video's topic
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PLAN_90_DAYS.md | W19
+<<<<<<< OLD
+which series has the best subs/1K views? Give it 2 of every 6 slots for the next month.
+======= NEW
+which series has the best subs/1K views? Compare only series with three or more
+  measured videos, then give the best one 2 of every 6 slots for the next month [changed 2026-12-24: had no minimum; audit W19].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PLAN_90_DAYS.md | W19
+<<<<<<< OLD
+the numbers by series, the best opener families, the posting hour, subs gained; write the
+  next 90-day plan from them.
+======= NEW
+the numbers by series, opener families only where three or more measured videos used one,
+  subs gained; write the next 90-day plan from them [changed 2026-12-24: was "the best opener families, the posting hour";
+  audit W19, W16].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PLAN_90_DAYS.md | W16
+<<<<<<< OLD
+| Mon / Wed / Fri | upload with the pack; online for the first hour of comments |
+======= NEW
+| When a video is ready | upload with the pack; answer comments when you can [changed 2026-12-24: was "Mon / Wed / Fri", "first hour of comments"; audit W16] |
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SERIES_FORMATS.md | W19
+<<<<<<< OLD
+Both measured winners already fit a
+series: Joseph → Hidden in the Bible (70.3 % stayed), Forgive → Hard Questions.
+======= NEW
+Two measured videos already fit a series:
+Joseph → Hidden in the Bible (70.3 % stayed), Forgive → Hard Questions (50 and 59.1 %). One video per series proves nothing
+about a series [changed 2026-12-24: was "Both measured winners"; audit W19].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SERIES_FORMATS.md | W2
+<<<<<<< OLD
+- **Structure tendency:** refrain-pattern, clue-trail. Answer at 60–75 %, second turn.
+======= NEW
+- **Structure tendency:** refrain-pattern, clue-trail. Turn at about 60 to 75 %; the answer is the LAST line [changed
+  2026-12-24: was "Answer at 60–75 %, second turn"; audit W2].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SOUND_UPGRADE.md | PY
+<<<<<<< OLD
+python3 tools/music_carve.py public/sfx_lib
+======= NEW
+python tools/music_carve.py public/sfx_lib
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SOUND_UPGRADE.md | PY
+<<<<<<< OLD
+python3 tools/prep_sfx_variants.py            #
+======= NEW
+python tools/prep_sfx_variants.py            #
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SOUND_UPGRADE.md | PY
+<<<<<<< OLD
+python3 tools/make_score_plan.py NAME --palette
+======= NEW
+python tools/make_score_plan.py NAME --palette
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SOUND_UPGRADE.md | PY
+<<<<<<< OLD
+python3 tools/make_score_plan.py NAME --compose
+======= NEW
+python tools/make_score_plan.py NAME --compose
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SOUND_UPGRADE.md | PY
+<<<<<<< OLD
+python3 tools/make_sting.py [--root D] → 3 candidate sets in public/sfx/signature/ → listen → python3 tools/make_sting.py --install N
+======= NEW
+python tools/make_sting.py [--root D] → 3 candidate sets in public/sfx/signature/ → listen → python tools/make_sting.py --install N
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SOUND_UPGRADE.md | W2
+<<<<<<< OLD
+  payoff = rising, UNRESOLVED, same key/texture as the opening (loop).
+======= NEW
+  payoff = rising, UNRESOLVED, same key/texture as the opening (loop).
+- 2026-12-24 (audit W2): the answer to the opening question is the LAST line, so it is the `payoff` act. `answer=` is only the
+  tool's name for a section: give it the phrase of the last SMALL answer paid on the way.
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/SKILL.md | W22
+<<<<<<< OLD
+and YouTube's inauthentic-content
+  rules were widened in July 2026.
+======= NEW
+and YouTube's inauthentic-content
+  policy page now names three groups (reported July 2026) [changed 2026-12-24: was "rules were widened"; audit W22].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PLAN_90_DAYS.md | W16
+<<<<<<< OLD
+| next week's 3 scripts through retention-script + scholar-script |
+======= NEW
+| the next scripts through retention-script + scholar-script [changed 2026-12-24: was "next week's 3 scripts"; audit W16] |
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+- [Disclosing use of altered or synthetic content](https
+======= NEW
+- [Disclosing use of GenAI content (the page's title now)](https
+>>>>>>> END
+
+### insert_after | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W2
+<<<<<<< ANCHOR
+# ENGAGEMENT TOOLBOX — Apostolic Faith Animated (owner request, 2026-12-03)
+======= TEXT
+
+> **READ THIS FIRST (2026-12-24).** This file is from 2026-12-03, before the channel had any measured video. It is kept as a MENU of script and picture devices to dip into. The opener is no longer chosen here (`python tools/pick_opener.py`: 16 families, 18 first-2-second devices), nor the structure (`python tools/plan_variation.py`: 13 structures), nor the ending (the hidden ending: the answer is the last line). The path a script follows, and every number that wins, is on ONE page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. Where a line here disagrees with the card, the card wins.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W19
+<<<<<<< OLD
+   unless the owner's numbers show it clearly works best. Log what you chose after the video ships.
+======= NEW
+   unless three or more measured videos show it works best [changed 2026-12-24: had no minimum; audit W19]. Log what you
+   chose after the video ships.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W7
+<<<<<<< OLD
+L5 **Eyes follow eyes; faces hold attention** [R]. Viewers automatically follow where a character looks, and direct eye
+   contact is detected faster and holds attention longer. → Use gaze to steer the viewer to the important thing; save
+   eye-contact-to-camera for the hook and the punch line.
+======= NEW
+L5 **Eyes follow eyes** [R]. Viewers follow where a character looks. → Use gaze as a POINTER to the important thing. Eye
+   contact is optional: the direct-gaze effect was found with photographs, not with drawn faces. [changed 2026-12-24: was
+   "direct eye contact ... holds attention longer; save it for the hook"; audit W7]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W22
+<<<<<<< OLD
+L9 **The swipe is decided by frame 1 + line 1 together** [D]. Shorts are judged by "viewed vs swiped away"; the first frame
+   is effectively the cover.
+======= NEW
+L9 **Frame 1 and line 1 work together** [D]. YouTube's name for the number is "Stayed to watch"; it does not say how many
+   seconds that covers, so judge the opening over 0 to 7 s. In the swipe feed the first frame is the cover. [changed
+   2026-12-24: was "The swipe is decided by frame 1 + line 1", "viewed vs swiped away"; audit W22, W14]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W22
+<<<<<<< OLD
+L10 **Rewatches count** [D]. Shorts replay automatically and replays count, so a clean loop (last line resolves into the
+   first) raises average percentage viewed.
+======= NEW
+L10 **A clean loop is good for the viewer** [D]. A replay raises the view count and watch time, not engaged views or Partner
+   Program progress, and YouTube has not said loops lift reach. [changed 2026-12-24: was "Rewatches count"; audit W22]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W17
+<<<<<<< OLD
+| H11 | Direct address | the narrator looks up from his book at you (the monk host is under review — CHANNEL_DIRECTION.md §7) |
+======= NEW
+| H11 | Direct address | the voice speaks to "you", or a character in the story looks at us (the narrator is not on screen by default) [changed 2026-12-24: was "the narrator looks up from his book"; audit W17] |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W1
+<<<<<<< OLD
+Rules: the hook is ≤ 12–15 words, a picture is in it, and the video delivers on it [D]. Write 3, pick 1, say why.
+======= NEW
+Rules: line 1 is 8 words or fewer (the aim), 11 is the limit; a picture is in it, and the video delivers on it. A claim that
+opens a gap is as good as a question; never a bare yes/no question (so H3 needs more than "Was Christ created?"). Write 3,
+pick 1, say why. [changed 2026-12-24: was "≤ 12–15 words"; audit W1, W23]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W2
+<<<<<<< OLD
+| S12 | Countdown/three things | "three reasons/three moments" — use RARELY, only when content truly is a list | quick explainers |
+======= NEW
+| S12 | Countdown/three things | "three reasons/three moments" — use RARELY, only when content truly is a list | quick explainers |
+
+In EVERY structure the answer to the opening question is the LAST line. A step written after it above ("meaning", "why it
+matters", "invitation") is told BEFORE it, or left out. [added 2026-12-24; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W2
+<<<<<<< OLD
+- **Open loop** [R/D] — plant a specific question early, answer it at 70–90%. Nest a smaller loop inside a bigger one.
+======= NEW
+- **Open loop** [R/D]: plant a specific question early and answer it in the LAST line. Nest smaller questions inside it and
+  pay their small answers on the way (at most every 15 s, a working number). [changed 2026-12-24: was "answer it at
+  70–90%"; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W15
+<<<<<<< OLD
+- **Re-hook at the likely drop point** [D] — around 40–60% of the video add a turn ("But that wasn't the worst part.");
+  if the owner's retention graph shows a dip at a time, put a re-hook exactly there next time. Max 2 per video, always true.
+======= NEW
+- **Re-hook** [C], optional, no fixed percent: a turn that brings NEW information, never a line that only announces one.
+  Max 2 per video, always true. [changed 2026-12-24: was "around 40–60% ... But that wasn't the worst part"; audit W15]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W13
+<<<<<<< OLD
+- **Plain language** [D] — top Shorts read at a very low reading level; short words, short sentences, one idea each.
+======= NEW
+- **Plain language** [C]: short words, short sentences (11 words or fewer), one idea each. [changed 2026-12-24: was "top
+  Shorts read at a very low reading level"; no primary source; audit W13]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W2
+<<<<<<< OLD
+Best shape: SECOND TWIST — answer the hook at 60–75% (it sounds
+like it could end), open a bigger turn, land it on the final words. E5 (invitation) and E4 (comment question) only if they are
+ONE short line that is itself surprising; otherwise use them in the pinned comment instead.
+======= NEW
+Best shape: the TURN at about 60 to
+75 % changes the story, and the answer to the opening question is the final words (10 words or fewer, what IS, never what
+you SHOULD). E4 (comment question) goes in the pinned comment, never in the voice; E5 (invitation) only when it is
+itself the answer. [changed 2026-12-24: was "SECOND TWIST: answer the hook at 60–75%, open a bigger turn"; audit W2, W3, W20]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W3
+<<<<<<< OLD
+| E2 | Peak-end payoff — the most beautiful/awe image + one line of meaning |
+======= NEW
+| E2 | Peak-end payoff: the most beautiful/awe image while the last line gives the answer [changed 2026-12-24: was "+ one line of meaning"; audit W3] |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W20
+<<<<<<< OLD
+| E4 | Honest comment question | the topic invites a personal answer ("Would you have signed?") |
+| E5 | Invitation | arguments for God, the Church, prayer — gentle, never pushy |
+======= NEW
+| E4 | Honest comment question: PINNED COMMENT ONLY, never the spoken ending [changed 2026-12-24; audit W20] | the topic invites a personal answer ("Would you have signed?") |
+| E5 | Invitation: only when it IS the answer, said as what IS, never what you SHOULD do [changed 2026-12-24; audit W3] | arguments for God, the Church, prayer — gentle, never pushy |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W7
+<<<<<<< OLD
+- **Start here (2026-12-10):** the first-second execution rules — frame 0 = thumbnail test, the HookHeadline, eye contact,
+  push-in, key word by ~1 s — are in `.claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md`. The items below are options.
+======= NEW
+- **Start here:** the numbers that win are on `docs/ideas/SCRIPT_AND_HOOK_CARD.md`; the first-second detail (frame 0 as the
+  thumbnail test, the HookHeadline, the EVENT) is in the swipe-stopper skill (`references/OPENING_GATE.md`,
+  `FIRST_2_DEVICES.md`). Eye contact and a push-in are optional; a gap word is heard by 2.0 s or the question is on screen.
+  The items below are options. [changed 2026-12-24: was "eye contact, push-in, key word by ~1 s"; audit W7, W8, W10]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W5
+<<<<<<< OLD
+  wave cresting), plus a sound on frame 1.
+======= NEW
+  wave cresting). The frame-1 sound is the narrator's first word, with at most one soft real recording of what is seen
+  under it [changed 2026-12-24: was "plus a sound on frame 1"; audit W5].
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W17
+<<<<<<< OLD
+- **Face-to-camera opener** [R] (L5): the narrator monk or the hero looks straight at the viewer on the first word.
+- **Hook cut speed** [C]: 0.8–1.5 s shots for the first 3–5 s, then settle.
+======= NEW
+- **Face opener** [C] (L5): the hero of the story, close; looking at the viewer is optional. The narrator is not on screen by
+  default. [changed 2026-12-24: was "the narrator monk or the hero looks straight at the viewer"; audit W17, W7]
+- **First cut** [C]: when the chosen hook length says (snap, standard 2.0 to 2.8 s, held, double). It keeps the person the
+  video opened on (`python tools/qa_firstcut.py`). [changed 2026-12-24: was "0.8–1.5 s shots for the first 3–5 s"; audit W11]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W20
+<<<<<<< OLD
+slow-motion impact → breathe on the payoff →
+  held final image 1–1.5 s.
+======= NEW
+slow-motion impact → one longer breath
+  before the last line → cut 0.3 to 0.6 s after it with the camera still moving. [changed 2026-12-24: was "held final image
+  1–1.5 s"; audit W20]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W20
+<<<<<<< OLD
+| Locked + ambient motion | icon-like holiness, the final held image |
+======= NEW
+| Locked + ambient motion | icon-like holiness (never the last shot: it is cut while the camera still moves; audit W20) |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W7
+<<<<<<< OLD
+- **Eye contact on punch lines** [R]: the narrator/hero looks into camera on the hook and the key line, down or away otherwise.
+======= NEW
+- **Eye contact** [C], optional: the hero may look into camera on a key line. [changed 2026-12-24: was a [R] rule for the hook
+  and the key line; audit W7]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W13
+<<<<<<< OLD
+- **Motion direction meaning** [C]: left→right = toward God/progress; right→left = flight/resistance (SKILL.md §4).
+======= NEW
+- **Motion direction** [C]: keep one screen direction for one journey so the viewer is never lost. No direction carries a
+  meaning by itself. [changed 2026-12-24: was "left→right = toward God/progress"; no primary source; audit W13]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W5
+<<<<<<< OLD
+- **A visible-action sound on frame 1** [D].
+======= NEW
+- **The narrator's first word is the frame-1 sound.** Under the hook sentence nothing else but at most one soft real
+  recording of something SEEN: no thud, riser, bell or whoosh. Ambience, music and effects start after it. [changed
+  2026-12-24: was "A visible-action sound on frame 1"; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W4
+<<<<<<< OLD
+- **The hook is a HEADLINE, not captions (2026-12-10):** frames 0 → the 2–2.8 s cut show the whole line 1 as one block
+  (`<HookHeadline>`); word captions start after the cut.
+======= NEW
+- **The hook is a HEADLINE, not captions:** from frame 0 to the first cut the QUESTION is on screen as one block
+  (`<HookHeadline>`), 5 words or fewer (the aim, 7 the limit), in words that are NOT line 1 again; word captions start after
+  the cut. [changed 2026-12-24: was "show the whole line 1 as one block"; audit W4]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W20
+<<<<<<< OLD
+| Saint portrait | H7 / H5 | S3 | close-ups + reaction shots, gaze steering, a recurring prop, held final portrait |
+| Argument for God | H8 / H3 | S7 | visible comparison, POV, the narrator to camera on the key line, invitation ending |
+======= NEW
+| Saint portrait | H7 / H5 | S3 | close-ups + reaction shots, gaze steering, a recurring prop, a last shot that is still moving [changed 2026-12-24: was "held final portrait"; audit W20] |
+| Argument for God | H8 / H3 | S7 | visible comparison, POV, the answer as the last line [changed 2026-12-24: was "the narrator to camera", "invitation ending"; audit W17, W3] |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W2
+<<<<<<< OLD
+warm candlelight, second-twist hidden ending |
+======= NEW
+warm candlelight, hidden ending (the answer is the last line; audit W2) |
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W22
+<<<<<<< OLD
+  numbers (viewed vs swiped away, average % viewed, biggest drop + what was on screen there).
+- Next video: choose differently unless the numbers point to a winner.
+======= NEW
+  numbers ("stayed to watch", average % viewed, shown in feed, biggest drop + what was on screen there). Average viewed
+  counts only the viewers who stayed. [changed 2026-12-24: was "viewed vs swiped away"; audit W22]
+- Next video: choose differently, unless three or more measured videos point the same way [audit W19].
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md | W22
+<<<<<<< OLD
+- YouTube Help: Shorts "Viewed (vs. swiped away)"; Paddy Galloway's
+======= NEW
+- YouTube Help: Shorts "Stayed to watch" (the name on the page in 2026); Paddy Galloway's
+>>>>>>> END
+
+### write | .claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md | SHORT
+<<<<<<< TEXT
+# ENGAGEMENT PLAYBOOK — Apostolic Faith Animated (owner request, 2026-12-03)
+
+Shortened on 2026-12-24. This was the channel's first process file (2026-12-03). The process now lives in the `/engage` command and on one page, `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. The full old text is in git history (`git log -- .claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md`).
+
+## Where each old section lives now
+
+"The card" = `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. "Toolbox" = `ENGAGEMENT_TOOLBOX.md` in this folder. Row ids (W2 ...) = the
+audit of 2026-12-24, `docs/research/TOPTIER_2026-12/03_AUDIT.md`.
+
+| Old section | What it said | Where it lives now |
+|---|---|---|
+| 0 How Shorts are judged | swiped or stayed, average viewed, replays | the card, sections 2 and 3; "Stayed to watch" is the name now (W22) |
+| 1 The engaging brief | research, surprise core, promise, emotion, format | steps 2 to 4 are kept below; research: skill `scholar-script`; format: `channel-growth/references/SERIES_FORMATS.md` |
+| 2.1 The hook | first sentence, eight patterns, three options | the card, section 2 (retired: "≤ 12–15 words", W1); patterns: Toolbox 2A and `tools/pick_opener.py` |
+| 2.2 The body | open loop, but / so, turns, concrete, names | the card, section 2, and skill `christian-storytelling-master` (retired: answer at 70 to 90 %, W2; a turn every 8 to 12 s, W15); two lines kept below |
+| 2.3 Payoff and ending | one line of meaning, question, held image | retired: the answer is the last line, 10 words or fewer (W2, W3, W20) |
+| 2.4 Write for ElevenLabs | years as words, respellings, pauses, word count | `/engage` steps 5 and 5g, `tools/voice_sheet.py`, `voiceover/pronunciations.json` (retired: 133 to 150 words a minute, W17) |
+| 2.5 Script self-check | ten points, scored 0 to 2 | the card, section 1: `tools/qa_story.py`, `tools/qa_script.py`, `tools/script_gate.py` |
+| 2.6 Clarity pass | eight stranger questions; the fig tree lesson | `CLARITY_PASS.md`; the fig tree lesson is in `LESSONS.md` (fig v4) |
+| 3.1 Frame 1 | striking, moving, sound, fast cuts | the card, section 2, and skill `swipe-stopper` (retired: cuts every 0.8 to 1.5 s, W11; a sound hit, W5) |
+| 3.2 Say it, see it | every named noun appears on its word | kept below |
+| 3.3 Change every 1.5 to 3 s | a list of ways to change the picture | the number: the card, section 2; the list is kept below |
+| 3.4 Pacing curve | fast hook, steady, climax, breathe, held image | Toolbox 3B and the variation engine's `rhythm` (retired: the held final image, W20) |
+| 3.5 Speed tricks | slow motion, ramps, time-lapse, smash cut, freeze | Toolbox 3G |
+| 3.6 Detail, one focal point | depth layers, small living details, clear focus | Toolbox 3D and 3H; skills `scene-detail`, `living-world` |
+| 3.7 Camera by meaning | a table of moments and shots | Toolbox 3C and skill `shot-design` (retired: 12 to 20 shots in 60 s, W17) |
+| 3.8 Faces and acting | reactions, eyes lead, expression arcs | Toolbox 3E; skills `face-acting`, `body-language` (retired: eye contact as a rule, W7) |
+| 3.9 Make ideas visible | comparisons, split screen, maps, numbers, stamps | Toolbox 3I; skills `creative-visuals`, `illustrated-maps` |
+| 3.10 Colour, light, sound | colour script, motivated light, visible-action sounds | Toolbox 3J; skills `painted-light`, `sound-design` (retired: no music by default, W17; sound on frame 1, W5) |
+| 3.11 Captions | bold style, two to four emphasis words | Toolbox 3M and `docs/RULES_CURRENT.md` |
+| 3.12 The loop | last two seconds flow into frame 1 | Toolbox 3N and the variation engine's `loop` (not a reach lever, W22) |
+| 4 Retention audit | a table in 3-second windows | the beat sheet (`docs/<video>/beats.md`, `tools/qa_story.py`) and the animatic (`tools/make_animatic.ts`) |
+| 5 Title and thumbnail | a pair, signature format, hashtags | `THUMBNAILS.md` and `channel-growth/references/PACKAGING_CHECKLIST.md` (retired: gold three-bar cross, 3 to 5 hashtags, W17) |
+| 6 Channel formats | eight series ideas | `channel-growth/references/SERIES_FORMATS.md`; two formats not named there are kept below |
+| 7 Tools to build once | eight reusable components | kept below |
+| 8 Learn from every upload | ask for the numbers, log them | the card, section 3: `tools/predict_log.py`, `tools/yt_stats.py`, `tools/retention_sheet.py` |
+| 9 What to hand the owner | six items in one message | the card, section 1, step 9, and `/engage` step 8 |
+
+## STILL ONLY HERE (kept word for word)
+
+From old section 1, the brief:
+
+2. **Find the SURPRISE CORE** — the one true fact that breaks what a normal viewer expects. Ask:
+   - What's the twist? (the crusaders were Christians; one letter = heresy vs orthodoxy; Jonah's story points to the Resurrection)
+   - What's at stake for the viewer TODAY? (you say it every Sunday; it decides who Jesus is; it's about your conscience)
+   - Who chose something costly? (Athanasius exiled five times; a pope apologising after 800 years)
+   - What's the smallest detail with the biggest consequence? (one letter, one word, one night, one vote)
+3. **Write the one-sentence promise**: "By the end, the viewer will know ___ and feel ___." The video must deliver it.
+4. **Pick the emotional arc** (one): mystery → answer · tragedy → reconciliation · danger → rescue · confusion → clarity ·
+   challenge → invitation. Match it to the colour script (CLAUDE.md §8).
+
+From old section 2.2, the body:
+
+- **Concrete over abstract:** smashed altar, mules on marble, a cracked seal, a candle passed hand to hand — things the
+  animation can SHOW. If a sentence can't be drawn, rewrite it.
+- **Few names:** at most 3–4 proper names; give each a picture the first time ("Venice's blind old ruler").
+
+Old section 3.2, "Say it, see it":
+
+Every noun or action named in the voiceover appears on screen within ~0.3 s of the word — a person, an object, a place
+stamp, a diagram action. Make a beat map: word time → what appears. If nothing new appears for 3 s, add something.
+
+From old section 3.3, pattern interrupts:
+
+Use a different tool each time so it never feels repetitive:
+cut to a new framing · punch-in on a stressed word · camera drift direction change · a new element enters (character,
+prop, map arrow, label) · lighting shift (a candle catches, a cloud covers the sun) · reaction cut to a face · emphasis
+caption · speed change · weather/particles start · depth change (foreground object passes the lens).
+
+From old section 6, two formats that `SERIES_FORMATS.md` does not name:
+
+| Format | What it is | Example |
+|---|---|---|
+| One Word That Changed Everything | a word/letter/phrase and the fight behind it | homoousios, Theotokos, filioque, "Christ is risen" |
+| Icons Decoded | one icon explained detail by detail (camera moves across it) | the Anastasis, the Hospitality of Abraham |
+
+Old section 7, engagement tools to build ONCE and reuse (add to the library when a video first needs them):
+
+- `PlaceStamp` — outlined Cinzel place + year, pops in on scene changes (no box).
+- `CountUp` — big number counting up with a tick sound, for exiles/years/miles.
+- `SpeedRamp` helper — remaps scene time for slow-mo/ramps on a frame range.
+- `RackFocus` — swaps blur between two depth layers over 8–12 frames.
+- `ReactionCut` — standard 1–1.5 s face insert (MCU) with eye dart + expression change, for after big lines.
+- `MapJourney` — `RomanMap` + animated route line + city pops.
+- `SplitCompare` — two panels (SAME | SIMILAR, 1204 | 2004) sliding in from the sides.
+- `Easter egg` — the hidden recurring lamb (CLAUDE.md idea), placed once per video in a natural spot.
+Record each new tool in SKILL.md (Reusable pieces) when built.
+>>>>>>> END

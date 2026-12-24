@@ -19,7 +19,8 @@ Checks (thresholds and why: FIRST_2_SECONDS.md §3):
   F7 motion on frame 0-6      mean abs diff frames 0->6                   FAIL < 1.0 (a still first frame looks like a photo/ad)
   F8 change by 1.0 s          biggest frame-to-frame jump in 0.6-1.4 s     WARN if nothing changes (< 4)
   F9 cut by 2.0-2.8 s         a hard cut/whip in 1.8-3.0 s                 WARN if none
-  F10 sound on frame 0        RMS of the first 100 ms                      FAIL < -40 dBFS (silence), WARN < -30
+  F10 sound by 0.3 s          RMS of the first 100 ms and of the first 500  FAIL when both are < -40 dBFS (silence), WARN < -30
+                              (2026-12-24: the narrator's first word IS the frame-0 sound; it may start at 0.2 s)
   F11 first word              first word start (from --words)              FAIL > 0.3 s · WARN > 0.2 s
   F12 frame-0 = loop target   similarity of the last frame to frame 0      info only (the LoopWhip should make it high)
 """
@@ -219,8 +220,9 @@ def main():
     rows.append(('F9', 'cut/whip in 1.8-3.0 s', f'{cut:.1f}', 'WARN' if cut < 18 else 'PASS', 'cut to a new angle between 2.0 and 2.8 s'))
     d100, d500 = first_rms_db(a.video)
     if d100 is not None:
-        rows.append(('F10', 'sound in first 100 ms', f'{d100:.0f} dBFS', 'FAIL' if d100 < -40 else 'WARN' if d100 < -30 else 'PASS',
-                     'a real sound ON frame 0 (impact, breath+hit, voice) — not a fade-up'))
+        best = max(d100, d500) if d500 is not None else d100   # 2026-12-24: a voice that starts at 0.2 s is the frame-0 sound
+        rows.append(('F10', 'sound by 0.3 s', f'{d100:.0f} dBFS in the first 100 ms, {best:.0f} at best in the first 500', 'FAIL' if best < -40 else 'WARN' if best < -30 else 'PASS',
+                     "the narrator's first word is the frame-0 sound (by 0.2 s, 0.3 at most); Christian channel: nothing else under the hook sentence"))
     lf = last_frame(a.video)
     if lf is not None:
         sim = 1 - float(np.abs(cv2.cvtColor(lf, cv2.COLOR_RGB2GRAY).astype(np.float32) - g[0]).mean()) / 255
