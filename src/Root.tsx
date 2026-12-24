@@ -120,9 +120,10 @@ import {HandJobsTest} from './engine/hands/HandJobsTest';
 import {ClothTest} from './engine/secondary/ClothTest';
 import {ProportionTest} from './characters/ProportionTest';
 import {CastSheet} from './characters/CastSheet';
+import {CastSheetLate} from './characters/CastSheet';
 import {DesignBible} from './characters/DesignBible';
 import {LocomotionTest} from './engine/motion/LocomotionTest';
-import {PeopleUpgradeSheet} from './sheets/toptier/people/PeopleUpgradeSheet';
+import {PeopleUpgradeSheet, PEOPLE_UPGRADE_PAGES} from './sheets/toptier/people/PeopleUpgradeSheet';
 import {PeopleDecisionShots, PEOPLE_DECISION_DURATION} from './sheets/toptier/people/PeopleDecisionShots';
 import {TouchTest} from './engine/contact/TouchTest';
 import {StoryPoseSheet} from './engine/acting/StoryPoseSheet';
@@ -343,9 +344,10 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="ClothTest" component={ClothTest} durationInFrames={180} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="ProportionTest" component={ProportionTest} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="CastSheet" component={CastSheet} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
+      <Composition id="CastSheetLate" component={CastSheetLate} durationInFrames={5} fps={FPS} width={W} height={H} />
       <Composition id="DesignBible" component={DesignBible} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{who: 'christ'}} />
       <Composition id="LocomotionTest" component={LocomotionTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
-      <Composition id="PeopleUpgradeSheet" component={PeopleUpgradeSheet} durationInFrames={600} fps={FPS} width={W} height={H} />
+      <Composition id="PeopleUpgradeSheet" component={PeopleUpgradeSheet} durationInFrames={PEOPLE_UPGRADE_PAGES * 100} fps={FPS} width={W} height={H} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="TouchTest" component={TouchTest} durationInFrames={280} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="StoryPoseSheet" component={StoryPoseSheet} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{page: 0, holy: false, sil: false, at: 'play'}} />
