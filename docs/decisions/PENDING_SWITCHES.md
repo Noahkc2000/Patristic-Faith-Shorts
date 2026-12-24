@@ -246,6 +246,19 @@ Picture: `out/decisions/13_all_four_new.jpg`. Three finished shots with 9 to 12 
 nothing about a person should look new, only less like a puppet. On the holy figures the arms only hang and the calm eyes
 are unchanged.
 
+## Four more looks, for PLACES
+
+They have their own page, with one picture each: `docs/research/TOPTIER_2026-12/05_DECISIONS_WORLDS.md`. Answer with the letters.
+
+| # | The look | Advice | How big is the change |
+|---|---|---|---|
+| W1 | A shadow in the shape of the person | YES | clear, wherever the sun or the moon is low |
+| W2 | Deeper air: far people sit in the haze | YES | small |
+| W3 | A lamp that lights a plain-walled room | YES, with the people dimmed three quarters of the way | large |
+| W4 | A ready-made lamp-lit room goes dark away from its lamps | YES | large in the Upper Room, gentle elsewhere |
+
+All four are OFF. No finished video uses them. Faces get darker in W3 and W4, but the skin keeps its colour (measured).
+
 ---
 
 ## What is not on this page
