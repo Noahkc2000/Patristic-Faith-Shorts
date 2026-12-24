@@ -103,6 +103,9 @@ ok('a walk starts and ends at rest', routeAt(R.flat, R.flat.t0 + 0.02).v < 5 && 
     ['sad', 'humble', 'joyful', 'angry', 'hurried'].map((m) => `${m} ${Math.round(v(m))}`).join(', ') + `, normal ${Math.round(walkSpeed(R.flat))}`);
   const fr = (m: string) => routeAt(R[`mood:${m}`], mid(R[`mood:${m}`]));
   ok('sad: head down, arms nearly still, more side rock; proud and joyful: head up', fr('sad').headPitch > 0.3 && fr('proud').headPitch < 0 && fr('joyful').headPitch < 0 && MOOD_GAITS.sad.arm < 0.4 && MOOD_GAITS.sad.sway! > 1.4);
+  { const so = R['mood:solemn'], arms = Array.from({length: 60}, (_, i) => routeAt(so, so.t0 + ((so.tEnd - so.t0) * (i + 0.5)) / 60)).map((f) => Math.max(Math.abs(f.armL), Math.abs(f.armR)));
+    ok('solemn (a procession): the slowest walk, under half a metre a second, upright, the arms all but still', MOOD_GAITS.solemn.speed <= 0.5 && v('solemn') < v('sad') && Math.max(...arms) < 4 && fr('solemn').headPitch < 0.2 && Math.abs(fr('solemn').lean) < 2,
+      `speed ${Math.round(v('solemn'))} against sad ${Math.round(v('sad'))}; the largest arm swing ${Math.max(...arms).toFixed(1)} units (a calm walk: ${(43 * GAIT_STYLES.normal.arm).toFixed(0)})`); }
   ok('fearful: quick short steps, arms held in', MOOD_GAITS.fearful.cadence > 120 && MOOD_GAITS.fearful.arm < 0.3 && R['mood:fearful'].runs[0].gait.stepLen < R.flat.runs[0].gait.stepLen);
   const holy = planRoute({t0: 0, x0: 0, legs: [{to: 1200, style: 'sad', holy: true}]}), hf = routeAt(holy, mid(holy));
   ok('reverence guard: a holy figure in a sad walk stays upright (only pace and arms change)', Math.abs(hf.lean) <= 3.1 && hf.headPitch <= 0.11 && walkSpeed(holy) < walkSpeed(R.flat));
