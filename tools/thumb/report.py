@@ -1,9 +1,9 @@
 """The page and the sheets the thumbnail lab leaves behind.
 
-  docs/<video>/thumb_lab.md          the six moments, their words, the reasons, the builder's brief (tracked in git)
-  out/thumb/<video>/contact.jpg      the six mocks side by side with rank, time, score and words
-  out/thumb/<video>/frames.jpg       the six video frames as they are, with what the tool found boxed
-  out/thumb/<video>/grid.png         the six as a channel's Shorts tab at true phone size (2 px per point), dark and light
+  docs/<video>/thumb_lab.md          the moments (six at most), their words, the reasons, the builder's brief (tracked in git)
+  out/thumb/<video>/contact.jpg      the mocks side by side with rank, time, score and words
+  out/thumb/<video>/frames.jpg       the video frames as they are, with what the tool found boxed
+  out/thumb/<video>/grid.png         the mocks as a channel's Shorts tab at true phone size (2 px per point), dark and light
   out/thumb/<video>/NN_surfaces.png  each candidate on every surface that shows a thumbnail
   out/thumb/<video>/NN_mock.jpg      each mock at 1080x1920 (a PLAN, not a deliverable)"""
 import os
@@ -26,7 +26,7 @@ def contact_sheet(cands, path, title=''):
         im = M.to_pil(c['mock']).resize((cw, ch), Image.LANCZOS)
         sheet.paste(im, (x, y + head))
         _txt(d, (x, y), f"{i + 1}  ·  {c['t']:.1f} s  ·  score {c['score']:.0f}", M.font(24, 'uib'), (255, 217, 59))
-        _txt(d, (x, y + 30), (c['words'] or '(no words)')[:30], M.font(20, 'uib'))
+        _txt(d, (x, y + 30), ((c['words'] or 'NO WORDS') + ('  (borrowed)' if 'borrowed' in (c.get('words_note') or '') else ''))[:30], M.font(20, 'uib'))
         import textwrap
         for n, ln in enumerate(textwrap.wrap(c['one_line'], 46)[:2]): _txt(d, (x, y + 56 + 18 * n), ln, M.font(15, 'ui'), (200, 200, 205))
     sheet.save(path, quality=90)
@@ -43,6 +43,8 @@ def frames_sheet(cands, path):
             cv2.ellipse(fr, (int(q['cx']), int(q['cy'])), (int(q['rx']), int(q['rx'])), 0, 0, 360, col, 5)
         for b in c['text_boxes']:
             cv2.rectangle(fr, (int(b[0]), int(b[1])), (int(b[0] + b[2]), int(b[1] + b[3])), (40, 40, 230), 4)
+        eb = c['q'].get('event_box')                           # what happens: boxed in magenta
+        if eb: cv2.rectangle(fr, (int(eb[0]), int(eb[1])), (int(eb[0] + eb[2]), int(eb[1] + eb[3])), (255, 0, 255), 6)
         cv2.rectangle(fr, (int(rf['x0']), int(max(0, rf['y0']))), (int(rf['x0'] + rf['cw']), int(min(fr.shape[0] - 1, rf['y0'] + rf['ch']))), (0, 220, 255), 6)
         t = cv2.resize(fr, (360, 640), interpolation=cv2.INTER_AREA)
         cv2.rectangle(t, (0, 0), (360, 30), (0, 0, 0), -1)
@@ -93,8 +95,13 @@ def write_md(path, video, story, cands, meta):
     A(f"Video: `{meta['video']}` ({meta['dur']:.1f} s). Probe: {meta['probe_note']}.")
     A(f"Title it must add to: **{story.title or '(none found: give --title)'}**. The video's question: {story.question or '(not written down)'}.")
     A("")
-    A("These are CANDIDATES, not thumbnails. Each mock is a blown-up video frame with the words taken out. A final is drawn")
+    A("These are CANDIDATES, not thumbnails. Each mock is a blown-up video frame with the video's own lettering taken out. A final is drawn")
     A("sharp from the scene code with `ThumbKit` (THUMBNAILS.md). Pick one or two, then build them and run `--check` on the result.")
+    A("")
+    A("Three rules of this page. (1) The tool does not write words and does not cut them out of the narration: words come from")
+    A("the plan's own ideas, from `--try-words`, or from what the video itself puts on screen; else the mock has NO words, and")
+    A("no words is better than weak words. (2) A picture where something HAPPENS ranks above a calm face. (3) Fewer than six")
+    A("moments is better than twins: the same person doing the same thing is proposed once.")
     A("")
     A("## How big this lever is")
     A("")
@@ -107,19 +114,21 @@ def write_md(path, video, story, cands, meta):
     A("")
     A(S.KEEP_BAND)
     A("")
-    A("## The six moments")
+    A(f"## The {len(cands)} moment{'s' if len(cands) != 1 else ''}")
     A("")
-    A("| # | Time | Score | Words (best option) | Why this moment | Watch out |")
-    A("|---|---|---|---|---|---|")
+    A("| # | Time | Score | What happens | Words on the mock | Why this moment | Watch out |")
+    A("|---|---|---|---|---|---|---|")
     for i, c in enumerate(cands):
-        A(f"| {i + 1} | {c['t']:.1f} s | {c['score']:.0f} | {c['words'] or '(none found)'}{' (' + c['words_note'] + ')' if c.get('words_note') else ''} | {c['why']} | {c['watch'] or 'nothing found by the tool'} |")
+        A(f"| {i + 1} | {c['t']:.1f} s | {c['score']:.0f} | {c['q']['event_word']} | {c['words'] or 'NO WORDS'}{' (' + c['words_note'] + ')' if c.get('words_note') else ''} | {c['why']} | {c['watch'] or 'nothing found by the tool'} |")
     A("")
+    if meta.get('fewer'): A(meta['fewer']); A("")
     if cands:
-        A(f"**The tool's first choice is {1}: {cands[0]['t']:.1f} s, {cands[0]['words'] or 'no words'}.** {cands[0]['why']}")
+        w0 = cands[0]['words'] or 'no words'
+        A(f"**The tool's first choice is {1}: {cands[0]['t']:.1f} s, {w0}{'' if w0[-1] in '.?!' else '.'}** {cands[0]['why']}")
         A("The tool ranks what it can measure. It cannot tell whether a picture makes a person curious. Do the by-eye test below before building.")
     A("")
-    A("Pictures (not in git): `" + meta['out'] + "/contact.jpg` (the six mocks), `frames.jpg` (the frames with what the tool found),")
-    A("`grid.png` (the six as the channel's Shorts tab on the phone website, two across, true size; the light half is what was measured), `NN_surfaces.png` (each on every surface).")
+    A("Pictures (not in git): `" + meta['out'] + "/contact.jpg` (the mocks), `frames.jpg` (the frames with what the tool found: the head green, what happens magenta, the crop yellow),")
+    A("`grid.png` (the mocks as the channel's Shorts tab on the phone website, two across, true size; the light half is what was measured), `NN_surfaces.png` (each on every surface).")
     A("")
     A("## Who is in this video, and who viewers already know")
     A("")
@@ -128,17 +137,20 @@ def write_md(path, video, story, cands, meta):
     if meta.get('cast'):
         A("| Person (ids in the probe) | Seconds as the biggest clear face | Known figure |")
         A("|---|---|---|")
-        for r in meta['cast'][:10]: A(f"| {', '.join(r['ids']) or 'not named: ' + ', '.join(r['rids'][:4])} | {r['secs']:.1f} | {'yes' if r['known'] else 'no'} |")
+        for r in meta['cast'][:10]: A(f"| {', '.join(r['ids']) or 'not named: ' + ', '.join(r['rids'][:4]) + ' · robe ' + str((r['who'].get('look') or {}).get('robe'))} | {r['secs']:.1f} | {'yes' if r['known'] else 'no'} |")
         A("")
     if meta.get('ideas'):
-        A("## The hook lab's word ideas, and where the picture proves them")
+        A("## The word ideas a person wrote, and where the video shows them")
         A("")
-        A("An idea is offered only at a moment that proves it (the words are said, shown or noted there).")
+        A("From `--try-words`, `docs/" + str(video) + "/hook_lab.json` and the Thumbnail section of `youtube.md`. An idea is drawn at the best moment that SHOWS it:")
+        A("its words are said, shown or noted there, or the plan's own picture of it fits that moment. The plan's pick is also lent once to the tool's best moment.")
         A("")
-        A("| Words | Best proof (0 to 1) | Best at | Moments it is offered at | Rules |")
-        A("|---|---|---|---|---|")
+        A("| Words | From | Shown best (0 to 1) | Best at | Drawn at | Rules | The plan's own picture of it |")
+        A("|---|---|---|---|---|---|---|")
         for w, v in meta['ideas'].items():
-            A(f"| {w} | {v['best']:.2f} | {'%.1f s' % v['at'] if v['at'] is not None else 'nowhere'} | {v['moments']} | {'pass' if not v['faults'] else 'FAIL: ' + '; '.join(v['faults'])} |")
+            rules = 'pass' if not v['faults'] else 'FAIL: ' + '; '.join(v['faults'])
+            if v.get('notes'): rules += ' (' + '; '.join(v['notes']) + ')'
+            A(f"| {w} | {v['src']}{', the pick' if v['pick'] else ''} | {v['best']:.2f} | {'%.1f s' % v['at'] if v['at'] is not None else 'nowhere'} | {v['placed'] or 'nowhere'} | {rules} | {v.get('picture') or 'not written down'} |")
         A("")
     A("## By eye, before building (the tool cannot do these)")
     A("")
@@ -156,7 +168,9 @@ def write_md(path, video, story, cands, meta):
         if c.get('beat'): A(f"- **Beat:** {c['beat']['id']} {c['beat']['name']} ({c['place_word']})")
         else: A(f"- **Place in the story:** {c['place_word']}")
         A(f"- **Who:** {c['who']}")
+        A(f"- **What happens:** {c['q']['event_word']}")
         A(f"- **Eyes and face (from the {c['face_src']}):** {c['eyes_word']}; {c['feel_word']}" + (f"; {c['gesture_word']}" if c['gesture_word'] else ''))
+        A(f"- **Words on the mock:** {c['words'] or 'NONE'}" + (f" · {c['words_note']}" if c.get('words_note') else ''))
         A(f"- **Why:** {c['why']}")
         if c['watch']: A(f"- **Watch out:** {c['watch']}")
         A("")
@@ -165,18 +179,19 @@ def write_md(path, video, story, cands, meta):
         for name, pts, full, note in c['rows']:
             A(f"| {name} | {pts:.1f} of {full} | {note} |")
         A("")
-        A("Word options (3 words at most, a word the title lacks, never the answer):")
+        A("Words at this moment (3 at most, a word the title lacks, never the answer or the ending). SAID lines are raw material for a person: the tool never draws them.")
         A("")
-        A("| Words | From | Rules | The picture notes also say |")
-        A("|---|---|---|---|")
+        A("| Words | From | On a mock? | Rules | The picture notes also say |")
+        A("|---|---|---|---|---|")
         for o in c['options']:
             rules = 'pass' if not o['faults'] else 'FAIL: ' + '; '.join(o['faults'])
             if not o.get('gap', True): rules += ' · flat: it names or states, it adds no question'
             if o['notes']: rules += ' (' + '; '.join(o['notes']) + ')'
-            A(f"| {o['words']} | {o['from']} | {rules} | {', '.join(w.lower() for w in ST.tokens(o['words']) if set(ST.content(w)) & set(o['proved'])) or 'nothing: check by eye'} |")
-        if not c['options']: A("| (none found: write them by hand and run `--try-words`) | | | |")
+            on = 'DRAWN here' if (c['words'] and ST.plain(o['words']) == ST.plain(c['words'])) else 'may be drawn' if o.get('draw') else 'no: ' + (o.get('why_not') or 'not drawn')
+            A(f"| {o['words']} | {o['from']} | {on} | {rules} | {', '.join(w.lower() for w in ST.tokens(o['words']) if set(ST.content(w)) & set(o['proved'])) or 'nothing: check by eye'} |")
+        if not c['options']: A("| (none: write them by hand and run `--try-words`) | | | | |")
         A("")
-        A("What still reads on each surface (head width and capital height as angles at the eye; the mock's own layout):")
+        A("What still reads on each surface (head width and capital height as angles at the eye; the layout the brief below gives):")
         A("")
         A("| Surface | Picture width | Face | Words (lead / key) | Cut or covered |")
         A("|---|---|---|---|---|")
@@ -190,12 +205,15 @@ def write_md(path, video, story, cands, meta):
     A("")
     A("- The score says how READY a moment is as a thumbnail: readable, clear, honest, inside the house rules. It is not a forecast of taps. No study we found can forecast them.")
     A("- The rows for eyes on the viewer, the word count and a simple ground are the owner's house rules. The published evidence for them is mixed or missing.")
-    A("- The score is built from things a program can measure: how big and whole the figure is, whether the eyes are open and")
-    A("  on the viewer, what the lids and mouth are doing, how many heads there are, how plain the ground behind the head is,")
-    A("  how much is going on, colour and light, text over the picture, whether it is a held moment, whether it survives each")
-    A("  surface, and where in the story it sits. The weights are our own choice. No part of it is proven to raise taps.")
-    A("- It does not read the brows (the probe does not record them), so a feeling is judged from lids, mouth and hands only.")
+    A("- The score is built from things a program can measure: whether something happens (a hand at the face, another person's")
+    A("  hand at the head, a thing in the air beside it), how big and whole the figure is, whether the eyes are open and on the")
+    A("  viewer, how many heads there are, how plain the ground behind the head is, how much is going on, colour and light, text")
+    A("  over the picture, whether it is a held moment, whether it survives each surface, and where in the story it sits. The")
+    A("  weights are our own choice. No part of it is proven to raise taps.")
+    A("- 'What happens' is read from the probe's hands and from what moves in the picture. It does not read the brows (the probe")
+    A("  does not record them), and it cannot tell WHAT the moving thing is, only that one compact thing moves beside the head.")
+    A("- The words are never the tool's own. It cannot judge whether an idea is clever, only whether it breaks a rule and where the video shows it.")
     A("- 'Who is known' comes from the hook lab's `familiar_named` or `--known`. When it matches nobody, nobody gets those points.")
-    A("- A mock's sizes are the mock's own layout. The final's real sizes are measured with `--check`.")
+    A("- A mock's layout is the brief's layout: head size and word place are worked out together and judged by the rules `--check` uses. The final's real sizes are still measured with `--check`.")
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         f.write('\n'.join(L) + '\n')

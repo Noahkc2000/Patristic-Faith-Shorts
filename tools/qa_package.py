@@ -2,7 +2,7 @@
 """UPLOAD-PACK CHECK — reads docs/<video>/youtube.md and checks the packaging against the channel's rules
 (skill channel-growth, references/PACKAGING_CHECKLIST.md; YouTube rules: variation-engine/references/YOUTUBE_RULES.md).
 
-  python3 tools/qa_package.py docs/christmas/youtube.md     (or --all for every docs/*/youtube.md)
+  python tools/qa_package.py docs/christmas/youtube.md     (or --all for every docs/*/youtube.md)
 
 Checks (FAIL = fix before upload, WARN = look at it):
   T1 a title is marked (first **bold** line under a "## Title" heading)          FAIL if none
@@ -10,13 +10,21 @@ Checks (FAIL = fix before upload, WARN = look at it):
   T3 honest wording: no clickbait words, no ALL-CAPS words, no "!!", no emoji       FAIL
   T4 searchable: a question or a plain topic phrase (≥ 1 word of 5+ letters that isn't filler) WARN
   K1 thumbnail text ≤ 3 words and not a copy of the title (it should ADD a question) WARN
+  K2 the thumbnail's own check (python tools/thumb_lab.py --check <png> --name <video>, kept in docs/<video>/thumb_check.json):
+     FAIL when the picture on disk failed it · WARN when the pack names a thumbnail and no check was written, when the picture
+     changed after the check or is gone, or when the checked words are not among the words this pack names
   D1 description: ≤ 3 sentences before the sources line; a "Sources:" line; 3 hashtags with #Shorts first   WARN
   P1 pinned comment section with a question ("?") and sources                      WARN
   A1 "Altered or synthetic content" ticked (AI voice / AI music)                     FAIL if not mentioned
   S1 series / playlist named (Shorts series & playlist on upload)                    WARN
   R1 related video named (the link under a Short)                                     WARN
 Exit code 1 when any FAIL."""
-import glob, re, sys
+import glob, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+for _s in (sys.stdout, sys.stderr):                       # the packs hold arrows and dashes: never crash on a Windows console
+    try: _s.reconfigure(encoding='utf-8', errors='replace')
+    except Exception: pass
 
 CLICKBAIT = ['shocking', "won't believe", 'wont believe', 'gone wrong', 'exposed', 'destroyed', 'insane', 'must watch',
              'you need to see', 'secret they', "they don't want", 'banned', 'leaked', 'no one is talking', '100%', 'proof']
@@ -29,6 +37,26 @@ def section(md, name):
     if m: return m.group(1)
     m = re.search(rf'^\*\*{name}:?\*\*:?(.*?)(?=^\*\*[A-Z][^*\n]*\*\*|^##\s|\Z)', md, re.S | re.M | re.I)
     return m.group(1) if m else ''
+
+
+def thumb_row(path, ksec, add):
+    """K2: is there a thumbnail check for this video, is it for the picture on disk, did it pass, and for which words?"""
+    try: from thumb import evidence as EV, story as ST
+    except Exception as e:
+        add('WARN', 'K2', f'the thumbnail check could not be read (tools/thumb is missing: {e})'); return
+    folder = os.path.dirname(os.path.abspath(path)); video = os.path.basename(folder); root = os.path.dirname(os.path.dirname(folder))
+    st = EV.state(root, video)
+    if st['state'] == 'MISSING':
+        if ksec.strip(): add('WARN', 'K2', f'the pack names a thumbnail but it was never checked: python tools/thumb_lab.py --check <png> --name {video}')
+        return
+    if st['state'] in ('STALE', 'NOFILE'):
+        add('WARN', 'K2', f"the thumbnail check is out of date: {st['why']}"); return
+    if st['verdict'] != 'PASS':
+        add('FAIL', 'K2', f"the thumbnail on disk FAILED its check ({st['fails']} FAIL, {st['file']}): python tools/thumb_lab.py --check {st['file']} --name {video}"); return
+    key = lambda t: re.sub(r'[^A-Z0-9]', '', (t or '').upper())
+    named = [key(x) for x in ST.pack_thumb_ideas(root, video)]
+    if st['words'] and named and key(st['words']) not in named:
+        add('WARN', 'K2', f"the checked thumbnail says \"{st['words']}\" but this pack's Thumbnail section does not name those words: which is right?")
 
 
 def check(path):
@@ -64,6 +92,7 @@ def check(path):
         if n > 3: add('WARN', 'K1', f'thumbnail text {n} words (≤ 3): "{t}"')
         if title and set(re.findall(r"[a-z']+", t.lower())) <= set(re.findall(r"[a-z']+", title.lower())):
             add('WARN', 'K1', f'thumbnail text "{t}" only repeats the title — make it add a question')
+    thumb_row(path, ksec, add)
     dsec = section(md, 'Description')
     if dsec:
         body = dsec.split('Sources:')[0]

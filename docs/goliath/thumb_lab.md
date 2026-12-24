@@ -2,13 +2,18 @@
 
 Made on 2026-12-24 by this command:
 
-`python tools/thumb_lab.py out/goliath/goliath_hook7_final.mp4 --name goliath --probe out/qa/GoliathVideoV4_probe.json --timings src/data/goliath_recut_words.json`
+`python tools/thumb_lab.py out/goliath/goliath_hook7_final.mp4 --name goliath --probe out/qa/GoliathVideoV4_probe.json --timings src/data/goliath_recut_words.json --known #8E2A22,#C9B08A`
 
 Video: `out/goliath/goliath_hook7_final.mp4` (50.1 s). Probe: `out/qa/GoliathVideoV4_probe.json` (agrees with the picture at 100 % of 14 checked faces); it records no 3D camera; it records no kit texts (text found by its outlined letters).
 Title it must add to: **How Did One Stone Beat Goliath?**. The video's question: HOW DID ONE STONE BEAT GOLIATH?.
 
-These are CANDIDATES, not thumbnails. Each mock is a blown-up video frame with the words taken out. A final is drawn
+These are CANDIDATES, not thumbnails. Each mock is a blown-up video frame with the video's own lettering taken out. A final is drawn
 sharp from the scene code with `ThumbKit` (THUMBNAILS.md). Pick one or two, then build them and run `--check` on the result.
+
+Three rules of this page. (1) The tool does not write words and does not cut them out of the narration: words come from
+the plan's own ideas, from `--try-words`, or from what the video itself puts on screen; else the mock has NO words, and
+no words is better than weak words. (2) A picture where something HAPPENS ranks above a calm face. (3) Fewer than six
+moments is better than twins: the same person doing the same thing is proposed once.
 
 ## How big this lever is
 
@@ -19,45 +24,45 @@ channel is in Studio, under how viewers find your Shorts). That is not the share
 A good thumbnail cannot rescue a weak opening. It can stop a good video being passed over where it is one small tile among many.
 Sizes and sources: `docs/research/TOPTIER_2026-12/02_raw_A_surfaces.md` (measured on the website, not in the app).
 
-Keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear: tiles cut the top and bottom, and the title is drawn over the lower part (our guess, worked out from measured tiles).
+Where things go (worked out from the measured tiles): the words start at y 278 or lower, below every tile's top cut; the eyes, the mouth and the hand that carries the story stay above y 1320, where the phone's search tile starts to write the title; the top right corner stays clear (a menu button sits there). Head size and word place are one sum: take both from the layout line, never by hand.
 
-## The six moments
+## The 3 moments
 
-| # | Time | Score | Words (best option) | Why this moment | Watch out |
-|---|---|---|---|---|---|
-| 1 | 43.7 s | 61 | HIS FACE (flat: it names or states, it adds no question) | The figure is big and whole, one subject. | flat: it names or states, it adds no question; a resting face with idle hands: the picture may say nothing; the head does not stand off its ground (15 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: card: "HIS" is cut; the head is bigger in the video than a thumbnail wants, so the mock's edges are filled in: the builder pulls the camera back |
-| 2 | 31.4 s | 60 | ME WITH STICKS? | The figure is big and whole, eyes open, on the viewer, a hand raised, one subject. | the head does not stand off its ground (10 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: card: "ME" is cut; "WITH STICKS?" is cut |
-| 3 | 37.3 s | 60 | NOT MISS | The figure is big and whole, a hand raised, one subject. | the head does not stand off its ground (18 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: card: "NOT" is cut |
-| 4 | 0.4 s | 59 | (none found) | The figure is big and whole, one subject, the hook. | the head does not stand off its ground (30 levels): darken or simplify behind it; a busy picture: simplify; the head is bigger in the video than a thumbnail wants, so the mock's edges are filled in: the builder pulls the camera back; no word option passed the rules here: shown with no words (a thumbnail may have none) |
-| 5 | 15.0 s | 58 | NOBODY WENT | The figure is big and whole. | the head does not stand off its ground (30 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: card: "NOBODY" is cut; the head is bigger in the video than a thumbnail wants, so the mock's edges are filled in: the builder pulls the camera back |
-| 6 | 19.1 s | 56 | DAVID SHOWED UP (flat: it names or states, it adds no question) | The figure is big and whole. | flat: it names or states, it adds no question; a resting face with idle hands: the picture may say nothing; the head does not stand off its ground (2 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: shelf: the head is under the title; card: "DAVID" is cut |
+| # | Time | Score | What happens | Words on the mock | Why this moment | Watch out |
+|---|---|---|---|---|---|---|
+| 1 | 0.2 s | 75 | a thing in the air beside the head | ONE SPOT (borrowed: the plan's pick (said at 37.3 s, not here). Use it only if this picture shows it.) | A thing in the air beside the head, the figure is big and whole and known, eyes open, on what happens, one subject, the hook. | the head does not stand off its ground (20 levels): darken or simplify behind it; a busy picture: simplify; 47 % of what the tiles show lies outside the video's frame, so the mock's edge is a soft fill: the builder pulls the camera back and draws the set there |
+| 2 | 37.3 s | 74 | a hand raised | ONE SPOT (the plan's own idea; said here) | A hand raised, the figure is big and whole and known, one subject. | the head does not stand off its ground (26 levels): darken or simplify behind it; a busy picture: simplify; 32 % of what the tiles show lies outside the video's frame, so the mock's edge is a soft fill: the builder pulls the camera back and draws the set there |
+| 3 | 6.4 s | 70 | a thing in the air beside the head | 125 LB. MISSED. (the plan's own idea; the plan's picture of it fits this moment (60 % of its telling words)) | A thing in the air beside the head, the figure is big and whole and known, eyes open, on what happens, one subject. | the head does not stand off its ground (15 levels): darken or simplify behind it; a busy picture: simplify |
 
-**The tool's first choice is 1: 43.7 s, HIS FACE.** The figure is big and whole, one subject.
+Only 3 of the 18 scored moments are proposed, not 6. The others were left out on purpose: the same person doing the same thing as a picture above, the calm version of a picture above, a picture of the ending, a near copy, a frame with the video's own red ring or graphic, or (from the fourth on) a moment scoring under 85 % of the best one. Fewer is better than twins or fillers.
+
+**The tool's first choice is 1: 0.2 s, ONE SPOT.** A thing in the air beside the head, the figure is big and whole and known, eyes open, on what happens, one subject, the hook.
 The tool ranks what it can measure. It cannot tell whether a picture makes a person curious. Do the by-eye test below before building.
 
-Pictures (not in git): `out/thumb/goliath/contact.jpg` (the six mocks), `frames.jpg` (the frames with what the tool found),
-`grid.png` (the six as the channel's Shorts tab on the phone website, two across, true size; the light half is what was measured), `NN_surfaces.png` (each on every surface).
+Pictures (not in git): `out/thumb/goliath/contact.jpg` (the mocks), `frames.jpg` (the frames with what the tool found: the head green, what happens magenta, the crop yellow),
+`grid.png` (the mocks as the channel's Shorts tab on the phone website, two across, true size; the light half is what was measured), `NN_surfaces.png` (each on every surface).
 
 ## Who is in this video, and who viewers already know
 
-The probe names nobody. "Known" could not be judged for goliath: no moment gets those 10 points, so every score here is out of 90. Judge it by eye.
+The figure viewers know: the figure in robe #8E2A22, the figure in robe #C9B08A. A moment with that figure gets 8 points for it.
 
 | Person (ids in the probe) | Seconds as the biggest clear face | Known figure |
 |---|---|---|
-| not named: r8, rh, rv, r14 | 19.0 | no |
-| not named: r27, r4l, r4q, r5m | 14.5 | no |
-| not named: r2l | 3.5 | no |
-| not named: r1u | 1.2 | no |
+| not named: r8, rh, rv, r14 · robe #8E2A22 | 19.0 | yes |
+| not named: r27, r4l, r4q, r5m · robe #C9B08A | 14.5 | yes |
+| not named: r2l · robe #5E2E4A | 3.5 | no |
+| not named: r1u · robe #5E6A58 | 1.2 | no |
 
-## The hook lab's word ideas, and where the picture proves them
+## The word ideas a person wrote, and where the video shows them
 
-An idea is offered only at a moment that proves it (the words are said, shown or noted there).
+From `--try-words`, `docs/goliath/hook_lab.json` and the Thumbnail section of `youtube.md`. An idea is drawn at the best moment that SHOWS it:
+its words are said, shown or noted there, or the plan's own picture of it fits that moment. The plan's pick is also lent once to the tool's best moment.
 
-| Words | Best proof (0 to 1) | Best at | Moments it is offered at | Rules |
-|---|---|---|---|---|
-| ONE SPOT | 1.00 | 37.3 s | 7 | FAIL: gives the answer away ("left one spot bare: his forehead") |
-| 125 LB. MISSED. | 0.27 | 6.4 s | 0 | pass |
-| NO ARMOR | 0.40 | 31.4 s | 0 | pass |
+| Words | From | Shown best (0 to 1) | Best at | Drawn at | Rules | The plan's own picture of it |
+|---|---|---|---|---|---|---|
+| ONE SPOT | hook_lab.json, the pick | 1.00 | 37.3 s | 37.3 s and lent to 0.2 s | pass | the stone a hand's width from Goliath's bare forehead under the bronze helmet, his eyes on it (the owner's pick, 2026-12-18) |
+| 125 LB. MISSED. | hook_lab.json | 0.54 | 39.7 s | 6.4 s | pass | the whole giant in his bronze from low down, one small stone in the air in front of him |
+| NO ARMOR | hook_lab.json | 0.40 | 31.4 s | nowhere | pass | low over David's shoulder: a boy with a sling and no armour under the whole bronze giant |
 
 ## By eye, before building (the tool cannot do these)
 
@@ -68,343 +73,197 @@ An idea is offered only at a moment that proves it (the words are said, shown or
 5. No arrows, no red circles, no shock face. It gives no part of the ending away.
 6. On a small tile only a smile or surprise is read reliably. Sorrow, fear and anger are not (a study on photographs). Do not count on a sad face to carry a small tile.
 
-## 1 · 43.70 s (frame 1311) · score 61
-
-- **Said here:** "The giant fell on his face."
-- **Place in the story:** the middle
-- **Who:** robe #C9B08A
-- **Eyes and face (from the probe, eyes checked in the picture):** on the viewer; a resting face
-- **Why:** The figure is big and whole, one subject.
-- **Watch out:** flat: it names or states, it adds no question; a resting face with idle hands: the picture may say nothing; the head does not stand off its ground (15 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: card: "HIS" is cut; the head is bigger in the video than a thumbnail wants, so the mock's edges are filled in: the builder pulls the camera back
-
-| Measure | Points | What was measured |
-|---|---|---|
-| figure | 10.0 of 20 | head 55 % of the frame's width in the video, whole; the probe names nobody, so who is known could not be judged |
-| eyes | 13.1 of 16 | on the viewer (lid 0.14, turn +0.22); 100 % of the face clear |
-| feeling | 2.5 of 10 | a resting face (lids, mouth and hands only: brows are not recorded) |
-| one | 8.0 of 8 | 1 head(s) of like size in the frame |
-| ground | 2.8 of 12 | head 15 levels off its ground (want 45+); the ground is busy (16 % edge) |
-| clutter | 0.6 of 6 | 25 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 17 colour patches |
-| colour | 5.0 of 5 | colourfulness 64 (45+ is rich); luma 114, range 168 (floors 55 and 120) |
-| clean | 5.0 of 5 | no baked-in text in the reframed picture (lettering is taken out of the mock; the builder draws without any of it) |
-| held | 2.9 of 4 | the head's patch moves 1.8 levels between neighbours (under 2.5 is a held moment); sharpness 83 |
-| surfaces | 5.7 of 6 | card: "HIS" is cut |
-| story | 5.8 of 8 | the middle |
-
-Word options (3 words at most, a word the title lacks, never the answer):
-
-| Words | From | Rules | The picture notes also say |
-|---|---|---|---|
-| HIS FACE | SPOKEN | pass · flat: it names or states, it adds no question | nothing: check by eye |
-| THANKED THE SLING | SPOKEN | pass · flat: it names or states, it adds no question | nothing: check by eye |
-
-What still reads on each surface (head width and capital height as angles at the eye; the mock's own layout):
-
-| Surface | Picture width | Face | Words (lead / key) | Cut or covered |
-|---|---|---|---|---|
-| Phone, search and Home shelf, two across | 29 mm | 2.6° (15.0 mm) · reads | 0.42° / 0.81° · reads | clear |
-| Phone website, the channel's Shorts tab, two across | 32 mm | 2.9° (16.8 mm) · reads | 0.47° / 0.91° · reads | clear |
-| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.9° (11.0 mm) · reads | 0.31° / 0.60° · small | clear |
-| Phone website, a row on a channel's Home tab | 26 mm | 2.3° (13.3 mm) · reads | 0.37° / 0.72° · reads | clear |
-| Phone website, the big search card, one across | 65 mm | 5.8° (33.6 mm) · reads | 0.93° / 1.82° · reads | "HIS" is cut |
-| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.7° (28.6 mm) · reads | 0.44° / 0.85° · reads | clear |
-| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.7° (17.9 mm) · reads | 0.27° / 0.53° · small | clear |
-
-**For the builder** (draw it sharp from the scene; do not blow up this frame):
-
-- Moment: 43.70 s = frame 1311 of the video (comp `GoliathVideoV4`); shot 30. Said there: "The giant fell on his face.".
-- Who: robe #C9B08A. Keep the pose of this moment: eyes on the viewer; a resting face.
-- Hands in the frame: L hand `relaxed`, R hand `fist`. Every hand gets a job or leaves the picture.
-- Framing: in the video the head is 55 % of the width at (461, 640). For the thumbnail make it about 52 % of the width (the mock zooms 1.0x) with the head's centre at 56 % of the height. No 3D camera is recorded for this video: frame it by eye from the scene.
-- Words: HIS FACE in `ThumbText` (white lead, yellow key). The mock has them at top=150, the very edge of what tiles show. In the final start them at top=240 or lower and move the head down to match; nothing of the head may meet them.
-- Leave out: the caption, every label and card, the hook headline. Draw the ground behind the head darker or plainer than the head (one warm light on the face).
-- Place: Keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear: tiles cut the top and bottom, and the title is drawn over the lower part (our guess, worked out from measured tiles).
-- Size: render the still at DOUBLE size, 2160 x 3840 (YouTube's recommended size; 9:16, JPG or PNG, up to 50 MB).
-- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath`.
-
-## 2 · 31.40 s (frame 942) · score 60
-
-- **Said here:** "But a sling is no stick."
-- **Place in the story:** the middle
-- **Who:** robe #C9B08A
-- **Eyes and face (from the probe, eyes checked in the picture):** on the viewer; a resting face; a hand raised
-- **Why:** The figure is big and whole, eyes open, on the viewer, a hand raised, one subject.
-- **Watch out:** the head does not stand off its ground (10 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: card: "ME" is cut; "WITH STICKS?" is cut
-
-| Measure | Points | What was measured |
-|---|---|---|
-| figure | 10.0 of 20 | head 38 % of the frame's width in the video, whole; the probe names nobody, so who is known could not be judged |
-| eyes | 16.0 of 16 | on the viewer (lid 0.14, turn +0.02); 100 % of the face clear |
-| feeling | 3.5 of 10 | a resting face; a hand raised (lids, mouth and hands only: brows are not recorded) |
-| one | 8.0 of 8 | 1 head(s) of like size in the frame |
-| ground | 0.3 of 12 | head 10 levels off its ground (want 45+); the ground is busy (21 % edge) |
-| clutter | 0.0 of 6 | 28 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 15 colour patches |
-| colour | 5.0 of 5 | colourfulness 59 (45+ is rich); luma 124, range 175 (floors 55 and 120) |
-| clean | 5.0 of 5 | no baked-in text in the reframed picture (lettering is taken out of the mock; the builder draws without any of it) |
-| held | 2.8 of 4 | the head's patch moves 2.8 levels between neighbours (under 2.5 is a held moment); sharpness 89 |
-| surfaces | 3.6 of 6 | card: "ME" is cut; "WITH STICKS?" is cut |
-| story | 5.8 of 8 | the middle |
-
-Word options (3 words at most, a word the title lacks, never the answer):
-
-| Words | From | Rules | The picture notes also say |
-|---|---|---|---|
-| ME WITH STICKS? | SPOKEN | pass | nothing: check by eye |
-| NO STICK | SPOKEN | pass | nothing: check by eye |
-
-What still reads on each surface (head width and capital height as angles at the eye; the mock's own layout):
-
-| Surface | Picture width | Face | Words (lead / key) | Cut or covered |
-|---|---|---|---|---|
-| Phone, search and Home shelf, two across | 29 mm | 2.6° (15.0 mm) · reads | 0.23° / 0.41° · lost | clear |
-| Phone website, the channel's Shorts tab, two across | 32 mm | 2.9° (16.8 mm) · reads | 0.26° / 0.46° · lost | clear |
-| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.9° (11.0 mm) · reads | 0.17° / 0.30° · lost | clear |
-| Phone website, a row on a channel's Home tab | 26 mm | 2.3° (13.3 mm) · reads | 0.21° / 0.37° · lost | clear |
-| Phone website, the big search card, one across | 65 mm | 5.8° (33.6 mm) · reads | 0.52° / 0.92° · reads | "ME" is cut; "WITH STICKS?" is cut |
-| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.7° (28.6 mm) · reads | 0.24° / 0.43° · lost | clear |
-| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.7° (17.9 mm) · reads | 0.15° / 0.27° · lost | clear |
-
-**For the builder** (draw it sharp from the scene; do not blow up this frame):
-
-- Moment: 31.40 s = frame 942 of the video (comp `GoliathVideoV4`); shot 15. Said there: "But a sling is no stick.".
-- Who: robe #C9B08A. Keep the pose of this moment: eyes on the viewer; a resting face; a hand raised.
-- Hands in the frame: L hand `relaxed`, R hand `fist`. Every hand gets a job or leaves the picture.
-- Framing: in the video the head is 38 % of the width at (449, 552). For the thumbnail make it about 52 % of the width (the mock zooms 1.4x) with the head's centre at 56 % of the height. No 3D camera is recorded for this video: frame it by eye from the scene.
-- Words: ME WITH STICKS? in `ThumbText` (white lead, yellow key). The mock has them at top=150, the very edge of what tiles show. In the final start them at top=240 or lower and move the head down to match; nothing of the head may meet them.
-- Leave out: the caption, every label and card, the hook headline. Draw the ground behind the head darker or plainer than the head (one warm light on the face).
-- Place: Keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear: tiles cut the top and bottom, and the title is drawn over the lower part (our guess, worked out from measured tiles).
-- Size: render the still at DOUBLE size, 2160 x 3840 (YouTube's recommended size; 9:16, JPG or PNG, up to 50 MB).
-- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath`.
-
-## 3 · 37.30 s (frame 1119) · score 60
-
-- **Said here:** "And all that bronze left one spot bare: his forehead."
-- **Place in the story:** the middle
-- **Who:** robe #C9B08A
-- **Eyes and face (from the probe, eyes checked in the picture):** on the viewer; a resting face; a hand raised
-- **Why:** The figure is big and whole, a hand raised, one subject.
-- **Watch out:** the head does not stand off its ground (18 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: card: "NOT" is cut
-
-| Measure | Points | What was measured |
-|---|---|---|
-| figure | 10.0 of 20 | head 48 % of the frame's width in the video, whole; the probe names nobody, so who is known could not be judged |
-| eyes | 13.1 of 16 | on the viewer (lid 0.14, turn +0.22); 100 % of the face clear |
-| feeling | 3.5 of 10 | a resting face; a hand raised (lids, mouth and hands only: brows are not recorded) |
-| one | 8.0 of 8 | 1 head(s) of like size in the frame |
-| ground | 2.0 of 12 | head 18 levels off its ground (want 45+); the ground is busy (21 % edge) |
-| clutter | 0.0 of 6 | 27 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 17 colour patches |
-| colour | 5.0 of 5 | colourfulness 65 (45+ is rich); luma 124, range 177 (floors 55 and 120) |
-| clean | 4.0 of 5 | 3 % of the reframed picture is baked-in text (lettering is taken out of the mock; the builder draws without any of it) |
-| held | 2.8 of 4 | the head's patch moves 1.4 levels between neighbours (under 2.5 is a held moment); sharpness 76 |
-| surfaces | 5.7 of 6 | card: "NOT" is cut |
-| story | 5.8 of 8 | the middle |
-
-Word options (3 words at most, a word the title lacks, never the answer):
-
-| Words | From | Rules | The picture notes also say |
-|---|---|---|---|
-| NOT MISS | SPOKEN | pass | nothing: check by eye |
-| ONE SPOT | LAB | FAIL: gives the answer away ("left one spot bare: his forehead") | nothing: check by eye |
-| ONE SPOT BARE | SPOKEN | FAIL: gives the answer away ("left one spot bare: his forehead") | nothing: check by eye |
-| HIS FOREHEAD | SPOKEN | FAIL: gives the answer away ("left one spot bare: his forehead") · flat: it names or states, it adds no question | nothing: check by eye |
-| SPOT BARE | SPOKEN | FAIL: gives the answer away ("left one spot bare: his forehead") · flat: it names or states, it adds no question | nothing: check by eye |
-
-What still reads on each surface (head width and capital height as angles at the eye; the mock's own layout):
-
-| Surface | Picture width | Face | Words (lead / key) | Cut or covered |
-|---|---|---|---|---|
-| Phone, search and Home shelf, two across | 29 mm | 2.6° (15.0 mm) · reads | 0.42° / 0.81° · reads | clear |
-| Phone website, the channel's Shorts tab, two across | 32 mm | 2.9° (16.8 mm) · reads | 0.47° / 0.91° · reads | clear |
-| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.9° (11.0 mm) · reads | 0.31° / 0.60° · small | clear |
-| Phone website, a row on a channel's Home tab | 26 mm | 2.3° (13.3 mm) · reads | 0.37° / 0.72° · reads | clear |
-| Phone website, the big search card, one across | 65 mm | 5.8° (33.6 mm) · reads | 0.93° / 1.82° · reads | "NOT" is cut |
-| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.7° (28.6 mm) · reads | 0.44° / 0.85° · reads | clear |
-| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.7° (17.9 mm) · reads | 0.27° / 0.53° · small | clear |
-
-**For the builder** (draw it sharp from the scene; do not blow up this frame):
-
-- Moment: 37.30 s = frame 1119 of the video (comp `GoliathVideoV4`); shot 19. Said there: "And all that bronze left one spot bare: his forehead.".
-- Who: robe #C9B08A. Keep the pose of this moment: eyes on the viewer; a resting face; a hand raised.
-- Hands in the frame: L hand `relaxed`, R hand `fist`. Every hand gets a job or leaves the picture.
-- Framing: in the video the head is 48 % of the width at (360, 607). For the thumbnail make it about 52 % of the width (the mock zooms 1.1x) with the head's centre at 56 % of the height. No 3D camera is recorded for this video: frame it by eye from the scene.
-- Words: NOT MISS in `ThumbText` (white lead, yellow key). The mock has them at top=150, the very edge of what tiles show. In the final start them at top=240 or lower and move the head down to match; nothing of the head may meet them.
-- Leave out: the caption, every label and card, the hook headline. Draw the ground behind the head darker or plainer than the head (one warm light on the face).
-- Place: Keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear: tiles cut the top and bottom, and the title is drawn over the lower part (our guess, worked out from measured tiles).
-- Size: render the still at DOUBLE size, 2160 x 3840 (YouTube's recommended size; 9:16, JPG or PNG, up to 50 MB).
-- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath`.
-
-## 4 · 0.40 s (frame 12) · score 59
+## 1 · 0.20 s (frame 6) · score 75
 
 - **Said here:** "Goliath wore a hundred and twenty-five pounds of bronze armor."
 - **Place in the story:** the hook
 - **Who:** robe #8E2A22
-- **Eyes and face (from the probe, eyes checked in the picture):** three-quarter; lips parted; holding something
-- **Why:** The figure is big and whole, one subject, the hook.
-- **Watch out:** the head does not stand off its ground (30 levels): darken or simplify behind it; a busy picture: simplify; the head is bigger in the video than a thumbnail wants, so the mock's edges are filled in: the builder pulls the camera back; no word option passed the rules here: shown with no words (a thumbnail may have none)
+- **What happens:** a thing in the air beside the head
+- **Eyes and face (from the probe, eyes checked in the picture):** on what happens; mouth to one side; holding something
+- **Words on the mock:** ONE SPOT · borrowed: the plan's pick (said at 37.3 s, not here). Use it only if this picture shows it.
+- **Why:** A thing in the air beside the head, the figure is big and whole and known, eyes open, on what happens, one subject, the hook.
+- **Watch out:** the head does not stand off its ground (20 levels): darken or simplify behind it; a busy picture: simplify; 47 % of what the tiles show lies outside the video's frame, so the mock's edge is a soft fill: the builder pulls the camera back and draws the set there
 
 | Measure | Points | What was measured |
 |---|---|---|
-| figure | 10.0 of 20 | head 59 % of the frame's width in the video, whole; the probe names nobody, so who is known could not be judged |
-| eyes | 9.3 of 16 | three-quarter (lid 0.17, turn -0.35); 100 % of the face clear |
-| feeling | 4.2 of 10 | lips parted; holding something (lids, mouth and hands only: brows are not recorded) |
-| one | 8.0 of 8 | 1 head(s) of like size in the frame |
-| ground | 4.3 of 12 | head 30 levels off its ground (want 45+); the ground is busy (21 % edge) |
-| clutter | 0.8 of 6 | 24 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 15 colour patches |
-| colour | 5.0 of 5 | colourfulness 70 (45+ is rich); luma 99, range 166 (floors 55 and 120) |
-| clean | 4.0 of 5 | 4 % of the reframed picture is baked-in text (lettering is taken out of the mock; the builder draws without any of it) |
-| held | 0.0 of 4 | the head's patch moves 34.2 levels between neighbours (under 2.5 is a held moment); sharpness 61 |
+| event | 20.0 of 20 | a thing in the air beside the head (hands from the probe, moving things from the picture; brows are not recorded) |
+| figure | 16.0 of 16 | head 55 % of the frame's width in the video, whole; the figure viewers know (unnamed) |
+| eyes | 10.2 of 12 | on what happens (lid 0.28, turn -0.35); 100 % of the face clear |
+| ground | 1.7 of 10 | head 20 levels off its ground (want 45+); the ground is busy (30 % edge) |
+| story | 6.4 of 10 | the hook |
+| one | 6.0 of 6 | 1 head(s) of like size in the frame |
+| clean | 2.4 of 6 | 3 % of the reframed picture is baked-in text; 47 % of what the tiles show lies outside the video's frame and was filled in (lettering is taken out of the mock; the builder draws without any of it) |
 | surfaces | 6.0 of 6 | whole and clear on every surface |
-| story | 7.4 of 8 | the hook |
+| clutter | 1.2 of 5 | 22 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 16 colour patches |
+| colour | 5.0 of 5 | colourfulness 58 (45+ is rich); luma 84, range 162 (floors 55 and 120) |
+| held | 0.0 of 4 | the head's patch moves 39.9 levels between neighbours (under 2.5 is a held moment); sharpness 65 |
 
-Word options (3 words at most, a word the title lacks, never the answer):
+Words at this moment (3 at most, a word the title lacks, never the answer or the ending). SAID lines are raw material for a person: the tool never draws them.
 
-| Words | From | Rules | The picture notes also say |
-|---|---|---|---|
-| (none found: write them by hand and run `--try-words`) | | | |
+| Words | From | On a mock? | Rules | The picture notes also say |
+|---|---|---|---|---|
+| (none: write them by hand and run `--try-words`) | | | | |
 
-What still reads on each surface (head width and capital height as angles at the eye; the mock's own layout):
+What still reads on each surface (head width and capital height as angles at the eye; the layout the brief below gives):
 
 | Surface | Picture width | Face | Words (lead / key) | Cut or covered |
 |---|---|---|---|---|
-| Phone, search and Home shelf, two across | 29 mm | 2.5° (14.4 mm) · reads | no words · n/a | clear |
-| Phone website, the channel's Shorts tab, two across | 32 mm | 2.8° (16.1 mm) · reads | no words · n/a | clear |
-| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.8° (10.6 mm) · reads | no words · n/a | clear |
-| Phone website, a row on a channel's Home tab | 26 mm | 2.2° (12.8 mm) · reads | no words · n/a | clear |
-| Phone website, the big search card, one across | 65 mm | 5.6° (32.3 mm) · reads | no words · n/a | clear |
-| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.6° (27.5 mm) · reads | no words · n/a | clear |
-| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.6° (17.2 mm) · reads | no words · n/a | clear |
+| Phone, search and Home shelf, two across | 29 mm | 2.0° (11.3 mm) · reads | 0.51° / 0.70° · reads | clear |
+| Phone website, the channel's Shorts tab, two across | 32 mm | 2.2° (12.6 mm) · reads | 0.57° / 0.78° · reads | clear |
+| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.4° (8.3 mm) · reads | 0.37° / 0.52° · reads | clear |
+| Phone website, a row on a channel's Home tab | 26 mm | 1.7° (10.0 mm) · reads | 0.45° / 0.62° · reads | clear |
+| Phone website, the big search card, one across | 65 mm | 4.4° (25.2 mm) · reads | 1.13° / 1.57° · reads | clear |
+| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.0° (21.5 mm) · reads | 0.53° / 0.74° · reads | clear |
+| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.3° (13.4 mm) · reads | 0.33° / 0.46° · reads | clear |
 
 **For the builder** (draw it sharp from the scene; do not blow up this frame):
 
-- Moment: 0.40 s = frame 12 of the video (comp `GoliathVideoV4`); shot 1. Said there: "Goliath wore a hundred and twenty-five pounds of bronze armor.".
-- Who: robe #8E2A22. Keep the pose of this moment: eyes three-quarter; lips parted; holding something.
+- Moment: 0.20 s = frame 6 of the video (comp `GoliathVideoV4`); shot 1. Said there: "Goliath wore a hundred and twenty-five pounds of bronze armor."
+- Who: robe #8E2A22. Keep the pose of this moment: eyes on what happens; mouth to one side; holding something.
+- What happens: a thing in the air beside the head. That is the picture: keep it whole, inside the frame and above y 1320 (the phone's search tile writes the video's title from there down).
 - Hands in the frame: L hand `relaxed`, R hand `grip` holding something. Every hand gets a job or leaves the picture.
-- Framing: in the video the head is 59 % of the width at (369, 900). For the thumbnail make it about 50 % of the width (the mock zooms 0.8x) with the head's centre at 56 % of the height. No 3D camera is recorded for this video: frame it by eye from the scene.
-- Words: (choose) in `ThumbText` (white lead, yellow key). The mock has them at top=150, the very edge of what tiles show. In the final start them at top=240 or lower and move the head down to match; nothing of the head may meet them.
+- Layout (head and words worked out TOGETHER; it passes the check's own rules): the head 39 % of the picture's width (421 px), its centre at x 540, y 1151; the top of the helmet or hat near y 643. A bigger head or lower words put the head under the title: change one and the other must change too (`python tools/thumb_lab.py --layout "ONE SPOT" --up 2.412 --points "1.520,0.407"` works it out again).
+- Why the head is only 39 %: the helmet or hat is tall (its top is 2.4 head half-widths above the head's centre; a bare head has 1.5). A bigger head, 43 %, is possible when the words start at y 223 and not at y 278: the phone website's big search card (about 5 % of the views by our guess) then cuts the top of the first line. `python tools/thumb_lab.py --layout "ONE SPOT" --up 2.412 --points "1.520,0.407" --from-tile` gives those numbers. Your choice; the mock shows the careful one.
+- Words: `<ThumbText lead="ONE" keyWord="SPOT" leadSize={156} keySize={216} top={256} />` (white lead, yellow key). The capitals are 109 px and 151 px high and run from y 278 to y 615: the words start below every tile's top cut; both lines read at a glance on every measured tile. Where the words come from: borrowed: the plan's pick (said at 37.3 s, not here). Use it only if this picture shows it.
+- Framing: in the video the head is 55 % of the width at (414, 825). For the thumbnail make it 39 % of the width (the mock zooms 0.7x) with the eyes at y 1157. No 3D camera is recorded for this video: frame it by eye from the scene, then let `--check` measure it.
+- The plan's own check: 0 FAIL, 0 WARN on every measured tile. The finished still is measured again with `--check`. In this video's own frame the face finder reads this head +2 % against the probe, so `--check` will call it about 40 % wide. It also measures the top of the helmet or hat against the words: the plan leaves 26 px there.
 - Leave out: the caption, every label and card, the hook headline. Draw the ground behind the head darker or plainer than the head (one warm light on the face).
-- Place: Keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear: tiles cut the top and bottom, and the title is drawn over the lower part (our guess, worked out from measured tiles).
+- Place: Where things go (worked out from the measured tiles): the words start at y 278 or lower, below every tile's top cut; the eyes, the mouth and the hand that carries the story stay above y 1320, where the phone's search tile starts to write the title; the top right corner stays clear (a menu button sits there). Head size and word place are one sum: take both from the layout line, never by hand.
 - Size: render the still at DOUBLE size, 2160 x 3840 (YouTube's recommended size; 9:16, JPG or PNG, up to 50 MB).
-- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath`.
+- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath --words "ONE SPOT"` (add `--keep "what it is:x,y,w,h"` with the box of the thing that carries the story in the finished still: the check then FAILS if a tile cuts or covers it).
 
-## 5 · 15.00 s (frame 450) · score 58
+## 2 · 37.30 s (frame 1119) · score 74
 
-- **Said here:** "For forty days, he dared Israel to send one man."
+- **Said here:** "And all that bronze left one spot bare: his forehead."
 - **Place in the story:** the middle
-- **Who:** medium beard, robe #5E6A58
-- **Eyes and face (from the probe, eyes checked in the picture):** three-quarter; lips parted; holding something
-- **Why:** The figure is big and whole.
-- **Watch out:** the head does not stand off its ground (30 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: card: "NOBODY" is cut; the head is bigger in the video than a thumbnail wants, so the mock's edges are filled in: the builder pulls the camera back
+- **Who:** robe #C9B08A
+- **What happens:** a hand raised
+- **Eyes and face (from the probe, eyes checked in the picture):** on the viewer; a resting face; a hand raised
+- **Words on the mock:** ONE SPOT · the plan's own idea; said here
+- **Why:** A hand raised, the figure is big and whole and known, one subject.
+- **Watch out:** the head does not stand off its ground (26 levels): darken or simplify behind it; a busy picture: simplify; 32 % of what the tiles show lies outside the video's frame, so the mock's edge is a soft fill: the builder pulls the camera back and draws the set there
 
 | Measure | Points | What was measured |
 |---|---|---|
-| figure | 10.0 of 20 | head 59 % of the frame's width in the video, whole; the probe names nobody, so who is known could not be judged |
-| eyes | 9.3 of 16 | three-quarter (lid 0.10, turn +0.35); 100 % of the face clear |
-| feeling | 4.3 of 10 | lips parted; holding something (lids, mouth and hands only: brows are not recorded) |
-| one | 6.8 of 8 | 2 head(s) of like size in the frame |
-| ground | 4.3 of 12 | head 30 levels off its ground (want 45+); the ground is busy (22 % edge) |
-| clutter | 0.0 of 6 | 30 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 11 colour patches |
-| colour | 5.0 of 5 | colourfulness 62 (45+ is rich); luma 77, range 147 (floors 55 and 120) |
-| clean | 5.0 of 5 | no baked-in text in the reframed picture (lettering is taken out of the mock; the builder draws without any of it) |
-| held | 1.9 of 4 | the head's patch moves 2.7 levels between neighbours (under 2.5 is a held moment); sharpness 24 |
-| surfaces | 5.7 of 6 | card: "NOBODY" is cut |
-| story | 5.8 of 8 | the middle |
+| event | 14.0 of 20 | a hand raised (hands from the probe, moving things from the picture; brows are not recorded) |
+| figure | 16.0 of 16 | head 48 % of the frame's width in the video, whole; the figure viewers know (unnamed) |
+| eyes | 9.8 of 12 | on the viewer (lid 0.14, turn +0.22); 100 % of the face clear |
+| ground | 3.5 of 10 | head 26 levels off its ground (want 45+); the ground is busy (19 % edge) |
+| story | 8.0 of 10 | the middle; it shows an idea of the plan (ONE SPOT) |
+| one | 6.0 of 6 | 1 head(s) of like size in the frame |
+| clean | 3.0 of 6 | no baked-in text in the reframed picture; 32 % of what the tiles show lies outside the video's frame and was filled in (lettering is taken out of the mock; the builder draws without any of it) |
+| surfaces | 6.0 of 6 | whole and clear on every surface |
+| clutter | 0.0 of 5 | 26 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 15 colour patches |
+| colour | 5.0 of 5 | colourfulness 56 (45+ is rich); luma 109, range 175 (floors 55 and 120) |
+| held | 2.8 of 4 | the head's patch moves 1.4 levels between neighbours (under 2.5 is a held moment); sharpness 76 |
 
-Word options (3 words at most, a word the title lacks, never the answer):
+Words at this moment (3 at most, a word the title lacks, never the answer or the ending). SAID lines are raw material for a person: the tool never draws them.
 
-| Words | From | Rules | The picture notes also say |
-|---|---|---|---|
-| NOBODY WENT | SPOKEN | pass | nothing: check by eye |
-| FOR FORTY DAYS | SPOKEN | pass | nothing: check by eye |
-| SEND ONE MAN | SPOKEN | pass | nothing: check by eye |
-| ONE MAN | SPOKEN | FAIL: gives the answer away ("left one spot bare: his forehead") | nothing: check by eye |
+| Words | From | On a mock? | Rules | The picture notes also say |
+|---|---|---|---|---|
+| ONE SPOT | PLAN | DRAWN here | pass | nothing: check by eye |
+| ONE SPOT BARE | SAID | no: said here: the tool lists the narration, it never draws it | pass | nothing: check by eye |
 
-What still reads on each surface (head width and capital height as angles at the eye; the mock's own layout):
+What still reads on each surface (head width and capital height as angles at the eye; the layout the brief below gives):
 
 | Surface | Picture width | Face | Words (lead / key) | Cut or covered |
 |---|---|---|---|---|
-| Phone, search and Home shelf, two across | 29 mm | 2.6° (15.0 mm) · reads | 0.42° / 0.81° · reads | clear |
-| Phone website, the channel's Shorts tab, two across | 32 mm | 2.9° (16.8 mm) · reads | 0.47° / 0.91° · reads | clear |
-| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.9° (11.0 mm) · reads | 0.31° / 0.60° · small | clear |
-| Phone website, a row on a channel's Home tab | 26 mm | 2.3° (13.3 mm) · reads | 0.37° / 0.72° · reads | clear |
-| Phone website, the big search card, one across | 65 mm | 5.8° (33.6 mm) · reads | 0.93° / 1.82° · reads | "NOBODY" is cut |
-| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.7° (28.6 mm) · reads | 0.44° / 0.85° · reads | clear |
-| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.7° (17.9 mm) · reads | 0.27° / 0.53° · small | clear |
+| Phone, search and Home shelf, two across | 29 mm | 2.5° (14.4 mm) · reads | 0.55° / 0.76° · reads | clear |
+| Phone website, the channel's Shorts tab, two across | 32 mm | 2.8° (16.1 mm) · reads | 0.61° / 0.85° · reads | clear |
+| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.8° (10.6 mm) · reads | 0.40° / 0.56° · reads | clear |
+| Phone website, a row on a channel's Home tab | 26 mm | 2.2° (12.8 mm) · reads | 0.48° / 0.67° · reads | clear |
+| Phone website, the big search card, one across | 65 mm | 5.6° (32.3 mm) · reads | 1.22° / 1.70° · reads | clear |
+| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.6° (27.5 mm) · reads | 0.57° / 0.80° · reads | clear |
+| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.6° (17.2 mm) · reads | 0.36° / 0.50° · reads | clear |
 
 **For the builder** (draw it sharp from the scene; do not blow up this frame):
 
-- Moment: 15.00 s = frame 450 of the video (comp `GoliathVideoV4`); shot 8. Said there: "For forty days, he dared Israel to send one man.".
-- Who: medium beard, robe #5E6A58. Keep the pose of this moment: eyes three-quarter; lips parted; holding something.
-- Hands in the frame: L hand `relaxed`, R hand `grip` holding something. Every hand gets a job or leaves the picture.
-- Framing: in the video the head is 59 % of the width at (320, 618). For the thumbnail make it about 52 % of the width (the mock zooms 0.9x) with the head's centre at 56 % of the height. No 3D camera is recorded for this video: frame it by eye from the scene.
-- Words: NOBODY WENT in `ThumbText` (white lead, yellow key). The mock has them at top=150, the very edge of what tiles show. In the final start them at top=240 or lower and move the head down to match; nothing of the head may meet them.
+- Moment: 37.30 s = frame 1119 of the video (comp `GoliathVideoV4`); shot 19. Said there: "And all that bronze left one spot bare: his forehead."
+- Who: robe #C9B08A. Keep the pose of this moment: eyes on the viewer; a resting face; a hand raised.
+- What happens: a hand raised. That is the picture: keep it whole, inside the frame and above y 1320 (the phone's search tile writes the video's title from there down).
+- Hands in the frame: L hand `relaxed`, R hand `fist`. Every hand gets a job or leaves the picture.
+- Layout (head and words worked out TOGETHER; it passes the check's own rules): the head 50 % of the picture's width (540 px), its centre at x 540, y 1104; the top of the hair near y 670. A bigger head or lower words put the head under the title: change one and the other must change too (`python tools/thumb_lab.py --layout "ONE SPOT" --up 1.606` works it out again).
+- Words: `<ThumbText lead="ONE" keyWord="SPOT" leadSize={168} keySize={234} top={255} />` (white lead, yellow key). The capitals are 118 px and 164 px high and run from y 278 to y 641: the words start below every tile's top cut; both lines read at a glance on every measured tile. Where the words come from: the plan's own idea; said here.
+- Framing: in the video the head is 48 % of the width at (360, 607). For the thumbnail make it 50 % of the width (the mock zooms 1.0x) with the eyes at y 1112. No 3D camera is recorded for this video: frame it by eye from the scene, then let `--check` measure it.
+- The plan's own check: 0 FAIL, 0 WARN on every measured tile. The finished still is measured again with `--check`. In this video's own frame the face finder reads this head -3 % against the probe, so `--check` will call it about 48 % wide. It also measures the top of the hair against the words: the plan leaves 26 px there.
 - Leave out: the caption, every label and card, the hook headline. Draw the ground behind the head darker or plainer than the head (one warm light on the face).
-- Place: Keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear: tiles cut the top and bottom, and the title is drawn over the lower part (our guess, worked out from measured tiles).
+- Place: Where things go (worked out from the measured tiles): the words start at y 278 or lower, below every tile's top cut; the eyes, the mouth and the hand that carries the story stay above y 1320, where the phone's search tile starts to write the title; the top right corner stays clear (a menu button sits there). Head size and word place are one sum: take both from the layout line, never by hand.
 - Size: render the still at DOUBLE size, 2160 x 3840 (YouTube's recommended size; 9:16, JPG or PNG, up to 50 MB).
-- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath`.
+- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath --words "ONE SPOT"` (add `--keep "what it is:x,y,w,h"` with the box of the thing that carries the story in the finished still: the check then FAILS if a tile cuts or covers it).
 
-## 6 · 19.10 s (frame 573) · score 56
+## 3 · 6.40 s (frame 192) · score 70
 
-- **Said here:** "Then a young shepherd named David showed up."
+- **Said here:** "One stone found the spot it missed."
 - **Place in the story:** the middle
-- **Who:** headwear `band`, medium beard, robe #5E2E4A
-- **Eyes and face (from the probe, eyes checked in the picture):** three-quarter; a resting face
-- **Why:** The figure is big and whole.
-- **Watch out:** flat: it names or states, it adds no question; a resting face with idle hands: the picture may say nothing; the head does not stand off its ground (2 levels): darken or simplify behind it; a busy picture: simplify; surface trouble: shelf: the head is under the title; card: "DAVID" is cut
+- **Who:** robe #8E2A22
+- **What happens:** a thing in the air beside the head
+- **Eyes and face (from the probe, eyes checked in the picture):** on what happens; mouth open; holding something
+- **Words on the mock:** 125 LB. MISSED. · the plan's own idea; the plan's picture of it fits this moment (60 % of its telling words)
+- **Why:** A thing in the air beside the head, the figure is big and whole and known, eyes open, on what happens, one subject.
+- **Watch out:** the head does not stand off its ground (15 levels): darken or simplify behind it; a busy picture: simplify
 
 | Measure | Points | What was measured |
 |---|---|---|
-| figure | 10.0 of 20 | head 27 % of the frame's width in the video, whole; the probe names nobody, so who is known could not be judged |
-| eyes | 10.8 of 16 | three-quarter (lid 0.13, turn -0.30); 100 % of the face clear |
-| feeling | 2.5 of 10 | a resting face (lids, mouth and hands only: brows are not recorded) |
-| one | 6.8 of 8 | 2 head(s) of like size in the frame |
-| ground | 2.9 of 12 | head 2 levels off its ground (want 45+); the ground is busy (12 % edge) |
-| clutter | 0.3 of 6 | 25 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 11 colour patches |
-| colour | 4.3 of 5 | colourfulness 44 (45+ is rich); luma 127, range 178 (floors 55 and 120) |
-| clean | 5.0 of 5 | no baked-in text in the reframed picture (lettering is taken out of the mock; the builder draws without any of it) |
-| held | 4.0 of 4 | the head's patch moves 1.0 levels between neighbours (under 2.5 is a held moment); sharpness 386 |
-| surfaces | 3.3 of 6 | shelf: the head is under the title; card: "DAVID" is cut |
-| story | 5.8 of 8 | the middle |
+| event | 13.3 of 20 | a thing in the air beside the head (hands from the probe, moving things from the picture; brows are not recorded) |
+| figure | 16.0 of 16 | head 27 % of the frame's width in the video, whole; the figure viewers know (unnamed) |
+| eyes | 10.2 of 12 | on what happens (lid 0.21, turn -0.30); 100 % of the face clear |
+| ground | 0.8 of 10 | head 15 levels off its ground (want 45+); the ground is busy (29 % edge) |
+| story | 6.7 of 10 | the middle; it shows an idea of the plan (125 LB. MISSED.) |
+| one | 6.0 of 6 | 1 head(s) of like size in the frame |
+| clean | 4.8 of 6 | 4 % of the reframed picture is baked-in text (lettering is taken out of the mock; the builder draws without any of it) |
+| surfaces | 6.0 of 6 | whole and clear on every surface |
+| clutter | 0.9 of 5 | 23 % of the reframed picture is edge at 120 px wide (under 10 % is calm, over 26 % is busy); 17 colour patches |
+| colour | 5.0 of 5 | colourfulness 77 (45+ is rich); luma 139, range 201 (floors 55 and 120) |
+| held | 0.0 of 4 | the head's patch moves 41.1 levels between neighbours (under 2.5 is a held moment); sharpness 143 |
 
-Word options (3 words at most, a word the title lacks, never the answer):
+Words at this moment (3 at most, a word the title lacks, never the answer or the ending). SAID lines are raw material for a person: the tool never draws them.
 
-| Words | From | Rules | The picture notes also say |
-|---|---|---|---|
-| DAVID SHOWED UP | SPOKEN | pass · flat: it names or states, it adds no question | nothing: check by eye |
-| SHOWED UP | SPOKEN | pass · flat: it names or states, it adds no question | nothing: check by eye |
-| HIS OWN ARMOR | SPOKEN | pass · flat: it names or states, it adds no question | nothing: check by eye |
-| OWN ARMOR | SPOKEN | pass · flat: it names or states, it adds no question | nothing: check by eye |
+| Words | From | On a mock? | Rules | The picture notes also say |
+|---|---|---|---|---|
+| 125 LB. MISSED. | PLAN | DRAWN here | pass | nothing: check by eye |
+| A BRONZE HELMET | SAID | no: said here: the tool lists the narration, it never draws it | pass · flat: it names or states, it adds no question | nothing: check by eye |
+| BRONZE ARMOR | SAID | no: said here: the tool lists the narration, it never draws it | pass · flat: it names or states, it adds no question | nothing: check by eye |
+| SPOT IT MISSED | SAID | no: said here: the tool lists the narration, it never draws it | pass · flat: it names or states, it adds no question | nothing: check by eye |
 
-What still reads on each surface (head width and capital height as angles at the eye; the mock's own layout):
+What still reads on each surface (head width and capital height as angles at the eye; the layout the brief below gives):
 
 | Surface | Picture width | Face | Words (lead / key) | Cut or covered |
 |---|---|---|---|---|
-| Phone, search and Home shelf, two across | 29 mm | 2.6° (15.0 mm) · reads | 0.26° / 0.46° · lost | the head is under the title |
-| Phone website, the channel's Shorts tab, two across | 32 mm | 2.9° (16.8 mm) · reads | 0.29° / 0.52° · small | clear |
-| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.9° (11.0 mm) · reads | 0.19° / 0.34° · lost | clear |
-| Phone website, a row on a channel's Home tab | 26 mm | 2.3° (13.3 mm) · reads | 0.23° / 0.41° · lost | clear |
-| Phone website, the big search card, one across | 65 mm | 5.8° (33.6 mm) · reads | 0.58° / 1.04° · reads | "DAVID" is cut |
-| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.7° (28.6 mm) · reads | 0.27° / 0.49° · small | clear |
-| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.7° (17.9 mm) · reads | 0.17° / 0.30° · lost | clear |
+| Phone, search and Home shelf, two across | 29 mm | 2.0° (11.6 mm) · reads | 0.51° / 0.66° · reads | clear |
+| Phone website, the channel's Shorts tab, two across | 32 mm | 2.2° (12.9 mm) · reads | 0.57° / 0.73° · reads | clear |
+| Phone APP, the channel's Shorts tab, three across (OUR GUESS: the app cannot be measured from this PC) | 21 mm | 1.5° (8.5 mm) · reads | 0.37° / 0.48° · reads | clear |
+| Phone website, a row on a channel's Home tab | 26 mm | 1.8° (10.2 mm) · reads | 0.45° / 0.58° · reads | clear |
+| Phone website, the big search card, one across | 65 mm | 4.5° (25.8 mm) · reads | 1.13° / 1.47° · reads | clear |
+| Computer, the channel's Shorts tab and the search shelf | 55 mm | 2.1° (22.0 mm) · reads | 0.53° / 0.69° · reads | clear |
+| Computer, beside a long video and on a channel's Home tab | 34 mm | 1.3° (13.8 mm) · reads | 0.33° / 0.43° · reads | clear |
 
 **For the builder** (draw it sharp from the scene; do not blow up this frame):
 
-- Moment: 19.10 s = frame 573 of the video (comp `GoliathVideoV4`); shot 10. Said there: "Then a young shepherd named David showed up.".
-- Who: headwear `band`, medium beard, robe #5E2E4A. Keep the pose of this moment: eyes three-quarter; a resting face.
-- Framing: in the video the head is 27 % of the width at (783, 594). For the thumbnail make it about 52 % of the width (the mock zooms 2.0x) with the head's centre at 56 % of the height. No 3D camera is recorded for this video: frame it by eye from the scene.
-- Words: DAVID SHOWED UP in `ThumbText` (white lead, yellow key). The mock has them at top=150, the very edge of what tiles show. In the final start them at top=240 or lower and move the head down to match; nothing of the head may meet them.
+- Moment: 6.40 s = frame 192 of the video (comp `GoliathVideoV4`); shot 5. Said there: "One stone found the spot it missed."
+- Who: robe #8E2A22. Keep the pose of this moment: eyes on what happens; mouth open; holding something.
+- What happens: a thing in the air beside the head. That is the picture: keep it whole, inside the frame and above y 1320 (the phone's search tile writes the video's title from there down).
+- Hands in the frame: L hand `relaxed`, R hand `grip` holding something. Every hand gets a job or leaves the picture.
+- Layout (head and words worked out TOGETHER; it passes the check's own rules): the head 40 % of the picture's width (432 px), its centre at x 508, y 1147; the top of the helmet or hat near y 630. A bigger head or lower words put the head under the title: change one and the other must change too (`python tools/thumb_lab.py --layout "125 LB. MISSED." --up 2.393 --points "1.978,-0.700"` works it out again).
+- Why the head is only 40 %: the helmet or hat is tall (its top is 2.4 head half-widths above the head's centre; a bare head has 1.5). A bigger head, 43 %, is possible when the words start at y 223 and not at y 278: the phone website's big search card (about 5 % of the views by our guess) then cuts the top of the first line. `python tools/thumb_lab.py --layout "125 LB. MISSED." --up 2.393 --points "1.978,-0.700" --from-tile` gives those numbers. Your choice; the mock shows the careful one.
+- Words: `<ThumbText lead="125 LB." keyWord="MISSED." leadSize={156} keySize={202} top={256} />` (white lead, yellow key). The capitals are 109 px and 141 px high and run from y 278 to y 604: the words start below every tile's top cut; both lines read at a glance on every measured tile. Where the words come from: the plan's own idea; the plan's picture of it fits this moment (60 % of its telling words).
+- Framing: in the video the head is 27 % of the width at (361, 829). For the thumbnail make it 40 % of the width (the mock zooms 1.5x) with the eyes at y 1153. No 3D camera is recorded for this video: frame it by eye from the scene, then let `--check` measure it.
+- The plan's own check: 0 FAIL, 0 WARN on every measured tile. The finished still is measured again with `--check`. In this video's own frame the face finder reads this head +3 % against the probe, so `--check` will call it about 41 % wide. It also measures the top of the helmet or hat against the words: the plan leaves 26 px there.
 - Leave out: the caption, every label and card, the hook headline. Draw the ground behind the head darker or plainer than the head (one warm light on the face).
-- Place: Keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear: tiles cut the top and bottom, and the title is drawn over the lower part (our guess, worked out from measured tiles).
+- Place: Where things go (worked out from the measured tiles): the words start at y 278 or lower, below every tile's top cut; the eyes, the mouth and the hand that carries the story stay above y 1320, where the phone's search tile starts to write the title; the top right corner stays clear (a menu button sits there). Head size and word place are one sum: take both from the layout line, never by hand.
 - Size: render the still at DOUBLE size, 2160 x 3840 (YouTube's recommended size; 9:16, JPG or PNG, up to 50 MB).
-- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath`.
+- Then: take the render lock, `npx remotion still <ThumbComp> docs/goliath/goliath_thumbnail.png --scale=2 --gl=angle`, and `python tools/thumb_lab.py --check docs/goliath/goliath_thumbnail.png --name goliath --words "125 LB. MISSED."` (add `--keep "what it is:x,y,w,h"` with the box of the thing that carries the story in the finished still: the check then FAILS if a tile cuts or covers it).
 
 ## What the numbers can and cannot say
 
 - The score says how READY a moment is as a thumbnail: readable, clear, honest, inside the house rules. It is not a forecast of taps. No study we found can forecast them.
 - The rows for eyes on the viewer, the word count and a simple ground are the owner's house rules. The published evidence for them is mixed or missing.
-- The score is built from things a program can measure: how big and whole the figure is, whether the eyes are open and
-  on the viewer, what the lids and mouth are doing, how many heads there are, how plain the ground behind the head is,
-  how much is going on, colour and light, text over the picture, whether it is a held moment, whether it survives each
-  surface, and where in the story it sits. The weights are our own choice. No part of it is proven to raise taps.
-- It does not read the brows (the probe does not record them), so a feeling is judged from lids, mouth and hands only.
+- The score is built from things a program can measure: whether something happens (a hand at the face, another person's
+  hand at the head, a thing in the air beside it), how big and whole the figure is, whether the eyes are open and on the
+  viewer, how many heads there are, how plain the ground behind the head is, how much is going on, colour and light, text
+  over the picture, whether it is a held moment, whether it survives each surface, and where in the story it sits. The
+  weights are our own choice. No part of it is proven to raise taps.
+- 'What happens' is read from the probe's hands and from what moves in the picture. It does not read the brows (the probe
+  does not record them), and it cannot tell WHAT the moving thing is, only that one compact thing moves beside the head.
+- The words are never the tool's own. It cannot judge whether an idea is clever, only whether it breaks a rule and where the video shows it.
 - 'Who is known' comes from the hook lab's `familiar_named` or `--known`. When it matches nobody, nobody gets those points.
-- A mock's sizes are the mock's own layout. The final's real sizes are measured with `--check`.
+- A mock's layout is the brief's layout: head size and word place are worked out together and judged by the rules `--check` uses. The final's real sizes are still measured with `--check`.

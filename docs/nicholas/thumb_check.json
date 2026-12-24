@@ -6,11 +6,13 @@
   1080,
   1920
  ],
- "time": "2026-12-24T02:02:22",
+ "time": "2026-12-24T09:57:34",
  "words": "TELL NO ONE.",
+ "keep": [],
+ "accepted": {},
  "verdict": "PASS",
  "fails": 0,
- "warns": 5,
+ "warns": 6,
  "rows": [
   {
    "level": "WARN",
@@ -25,7 +27,7 @@
   {
    "level": "PASS",
    "code": "K2",
-   "message": "the words add to the title, give no answer away, no bait (title: \"Why Santa Only Comes at Night\")"
+   "message": "the words add to the title, give no answer and no ending away, no bait (title: \"Why Santa Only Comes at Night\")"
   },
   {
    "level": "PASS",
@@ -35,7 +37,7 @@
   {
    "level": "PASS",
    "code": "K5",
-   "message": "the words are clear of the face"
+   "message": "the words are clear of the face, and 37 px above its hair or hat"
   },
   {
    "level": "PASS",
@@ -58,6 +60,11 @@
    "message": "Computer, beside a long video and on a channel's Home tab: line 1 of 2 (the smallest) has capitals 0.274 degrees high (2.9 mm): readable, but not at a glance (0.33)"
   },
   {
+   "level": "WARN",
+   "code": "K6h",
+   "message": "what looks like a hand (skin colour, inked all round) (x 805 to 887, y 1572 to 1647) lies under the views count on \"Phone, search and Home shelf, two across\"; the title on \"Phone website, a row on a channel's Home tab\": if it carries the story, lift it or make the head smaller"
+  },
+  {
    "level": "PASS",
    "code": "K7",
    "message": "the face reads at a glance on every surface"
@@ -76,6 +83,11 @@
    "level": "WARN",
    "code": "K10",
    "message": "busy: 35 % of the picture is edge at channel-grid size (over 26 %)"
+  },
+  {
+   "level": "PASS",
+   "code": "K12",
+   "message": "no three-bar cross found (a cross that leans, is shaded or is under about 60 px tall can be missed: look)"
   }
  ]
 }

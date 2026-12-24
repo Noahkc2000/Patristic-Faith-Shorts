@@ -6,19 +6,18 @@ drawn sharp from the scene code with ThumbKit (THUMBNAILS.md). The mock answers 
 is built: does this moment make a thumbnail, do these words fit above this head, and does it still read when it is
 28 mm wide on a phone.
 
-The framing rule the mocks use (measured on the owner's own pick, docs/nicholas/nicholas_thumbnail.png: head 47 % of
-the width, eyes at 57 % of the height, capitals 90 and 155 px, words from 168 to 491 px, the cap starts at 517): the head
-is 38 to 52 % of the width, as large as leaves the key word room above it."""
+WHERE THE HEAD AND THE WORDS GO is worked out in layout.py (one planner for the mock, the brief and the check). The mock
+draws the words with ThumbText's own numbers, so a mock and a still built from its brief have the same layout."""
 import math, os
+from . import layout as LY
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(HERE))
 W, H = 1080, 1920
-HEAD_SHARE = (0.38, 0.52)  # the head's width as a share of the picture's width: as large as leaves room for the key word
-HEAD_Y = 0.565             # the head's centre as a share of the picture's height (0.565 in the owner's pick)
-KEY_CAP_MIN = 140          # px at 1080 wide: the key word's capitals the head must leave room for (the owner's pick has 155)
-WORDS_TOP = 150            # px from the top (ThumbText top={150} in the newest thumbnails)
 YELLOW = (255, 217, 59); WHITE = (255, 255, 255); BLACK = (0, 0, 0)
-HEADWEAR_ROOM = {'none': 0.28, 'santaCap': 1.02, 'mantle': 0.3, 'band': 0.28, 'pilleus': 0.5, 'crown': 0.55, 'phrygian': 0.8, 'turban': 0.5, 'klobuk': 0.8, 'helm': 0.5, 'roman': 0.5, 'romanCrest': 0.9}
+# how far headwear rises above the top of the bare head, in head half-widths. MEASURED on frames of finished videos
+# (2026-12-24): santaCap 1.11, phrygian 0.87, turban 0.63, a bronze or soldier's helmet 0.73 to 0.82, a king's crown 0.27,
+# plain hair 0.09 to 0.17. The rest are our guesses, on the high side: a top guessed too low puts the words on the hat.
+HEADWEAR_ROOM = {'none': 0.28, 'santaCap': 1.12, 'mantle': 0.3, 'band': 0.28, 'pilleus': 0.6, 'crown': 0.55, 'phrygian': 0.88, 'turban': 0.65, 'klobuk': 0.9, 'helm': 0.82, 'roman': 0.82, 'romanCrest': 1.0}
 
 _FONTS = {}
 
@@ -53,45 +52,25 @@ def to_bgr(im):
 
 
 # ---- the framing ---------------------------------------------------------------------------------------------------------
-def head_top(person):
-    """the top of what sits on the head (hair, a cap, a crown), in frame pixels: the probe's head is the bare head only"""
+def head_top(person, frame=None):
+    """the top of what sits on the head (hair, a cap, a crown), in frame pixels: the probe's head is the bare head only.
+    The table gives an estimate by the name of the headwear. With the frame, the top is also MEASURED in the picture
+    (faces.crown_top) and the higher of the two is used: the table knew a Santa cap 24 px too low and a helmet the probe
+    does not name not at all, and the words then sat on the hat. person['hat_room'] (set by thumb_lab.hat_rooms: what
+    this person's frames AGREE on) is used in place of this frame's own measure. The measure starts where the picture
+    shows the head (faces.head_place), and nothing is measured on a head whose face the picture does not show."""
     wear = (person.get('look') or {}).get('head')
-    room = HEADWEAR_ROOM.get(str(wear), 0.6) if wear else 0.28          # a helmet the probe does not name is not counted
-    return person['top'] - room * person['rx']
-
-
-def reframe(person, fw=W, fh=H, include=(), max_zoom=3.2, share=0.50):
-    """the 9:16 crop of the frame that puts this head where a thumbnail wants it. The crop may run past the frame (up to a
-    quarter of its width in all, and off the top) when the head is already bigger than a thumbnail wants.
-    -> {'x0','y0','cw','ch','k' (scale to 1080 wide),'pad_top','head': {cx, cy, rx, top} in the 1080x1920 picture,'share','zoom'}"""
-    rx = max(4.0, person['rx'])
-    cw = min(1.25 * fw, max(fw / max_zoom, 2 * rx / share)); ch = cw * H / W
-    x0 = person['cx'] - cw / 2
-    for px, py in include:                                   # keep a raised hand or a held thing inside the picture
-        if abs(px - person['cx']) > 2.0 * rx: continue
-        if px < x0 + 0.07 * cw: x0 = px - 0.07 * cw
-        if px > x0 + 0.93 * cw: x0 = px - 0.93 * cw
-    x0 = min(x0, person['cx'] - rx - 0.03 * cw); x0 = max(x0, person['cx'] + rx + 0.03 * cw - cw)      # the head stays whole
-    if cw <= fw: x0 = max(0.0, min(fw - cw, x0))
-    else: x0 = max(fw - cw, min(0.0, x0))
-    y0 = person['cy'] - HEAD_Y * ch
-    if ch <= fh: y0 = min(y0, fh - ch)
-    k = W / cw
-    return {'x0': x0, 'y0': y0, 'cw': cw, 'ch': ch, 'k': k, 'pad_top': max(0.0, -y0), 'zoom': fw / cw,
-            'head': {'cx': (person['cx'] - x0) * k, 'cy': (person['cy'] - y0) * k, 'rx': rx * k, 'top': (head_top(person) - y0) * k, 'bottom': (person['bottom'] - y0) * k},
-            'share': 2 * rx * k / W}
-
-
-def fit_share(person, words, fw=W, fh=H, include=()):
-    """the largest head share (0.52 down to 0.38) that still leaves the key word its size above the head or its hat"""
-    if not words: return 0.50
-    full = word_sizes(words, None)[0]                         # as large as the width alone allows
-    n = int(round((HEAD_SHARE[1] - HEAD_SHARE[0]) * 100))
-    for i in range(n + 1):
-        sh = HEAD_SHARE[1] - i * 0.01
-        size, _, fits = word_sizes(words, reframe(person, fw, fh, include, share=sh)['head']['top'])
-        if fits and CAP_PER_EM * size >= min(KEY_CAP_MIN, 0.98 * CAP_PER_EM * full): return sh
-    return HEAD_SHARE[0]
+    room = HEADWEAR_ROOM.get(str(wear), 0.8) if wear else 0.28          # a helmet the probe does not name is only found by measuring
+    seen = person.get('hat_room'); base = person['top']                # hat_room = what this person's frames agree on (thumb_lab.hat_rooms)
+    if frame is not None and not person.get('nobody') and not person.get('back'):
+        from . import faces as F
+        hp = F.head_place(frame, person)                               # where the picture shows the bare crown: a bowed head is not where the probe has it
+        if hp is not None:
+            base = hp[1]
+            if seen is None:                                           # no agreed height: this frame alone
+                y = F.crown_top(frame, hp[0], hp[1], person['rx'])
+                if y is not None: seen = (hp[1] - y) / person['rx']
+    return base - max(room, seen or 0.0) * person['rx']
 
 
 # ---- taking the baked-in words out -----------------------------------------------------------------------------------------
@@ -166,104 +145,70 @@ def clean_plate(frame, texts):
 
 
 def crop_picture(frame, rf, others=()):
-    """the reframed crop, 1080x1920. Where the crop runs past the frame the picture is continued by its own edge: mirrored
-    when nothing of the head is near that edge, else stretched and blurred (the builder draws real set there)."""
+    """the reframed crop, 1080x1920. Where the crop runs past the frame nothing is invented: the edge's own colours are
+    carried out, blurred until no stripe is left and darkened (the builder draws real set there)."""
     import cv2, numpy as np
     fh, fw = frame.shape[:2]
     xa, ya = int(round(rf['x0'])), int(round(rf['y0'])); xb, yb = xa + int(round(rf['cw'])), ya + int(round(rf['ch']))
     t, b, l, r = max(0, -ya), max(0, yb - fh), max(0, -xa), max(0, xb - fw)
     src = frame
     if t or b or l or r:
-        top_px = rf['head']['top'] / rf['k'] + rf['y0']                         # the top of the head or hat, in the frame
-        mirror = t < 0.9 * top_px and not any(q['rx'] > 12 and -q['rx'] < q['cy'] < t + 1.6 * q['rx'] for q in others)
         src = cv2.copyMakeBorder(frame, t, b, l, r, cv2.BORDER_REPLICATE)
-        if t and mirror:
-            src[0:t, l:l + fw] = frame[1:t + 1][::-1]
-            if l: src[0:t, 0:l] = src[0:t, l:l + 1]
-            if r: src[0:t, l + fw:] = src[0:t, l + fw - 1:l + fw]
-        soft = cv2.GaussianBlur(src, (0, 0), 16)
-        if t and not mirror: src[0:t] = soft[0:t]
-        if b: src[t + fh:] = soft[t + fh:]
-        if l: src[:, 0:l] = soft[:, 0:l]
-        if r: src[:, l + fw:] = soft[:, l + fw:]
+        sg = max(24.0, 0.045 * fw)                                              # wide enough to melt a hat or a beam into its surround
+        soft = cv2.GaussianBlur(src, (0, 0), sg)
+        m = np.zeros(src.shape[:2], np.float32); m[t:t + fh, l:l + fw] = 1.0     # 1 inside the frame
+        far = cv2.GaussianBlur(m, (0, 0), 2.2 * sg)[:, :, None]                 # how near the frame a filled pixel is (1 at the edge .. 0 far out)
+        fill = soft.astype(np.float32) * (0.62 + 0.30 * far)
+        keep = m[:, :, None]
+        src = (src.astype(np.float32) * keep + fill * (1 - keep)).clip(0, 255).astype(np.uint8)
     crop = src[ya + t:yb + t, xa + l:xb + l]
     return cv2.resize(crop, (W, H), interpolation=cv2.INTER_CUBIC if rf['k'] > 1 else cv2.INTER_AREA)
 
 
 # ---- the words -------------------------------------------------------------------------------------------------------------
-def split_words(text):
-    """ThumbText has a white lead line and a big yellow key line: the first word leads, the rest is the key
-    (one word: key only). 'A / B' forces the split."""
-    text = ' '.join(text.upper().split())
-    if '/' in text:
-        a, b = [p.strip() for p in text.split('/', 1)]
-        return a, b
-    ws = text.split(' ')
-    if len(ws) == 1: return '', ws[0]
-    if len(ws) == 2: return ws[0], ws[1]
-    return ws[0], ' '.join(ws[1:])
+split_words = LY.split_words
+CAP_PER_EM = LY.CAP        # Montserrat ExtraBold: capital height / font size
 
 
-CAP_PER_EM = 0.70          # Montserrat ExtraBold: capital height / font size
+def default_sizes(text, top):
+    """sizes for words drawn with no plan (a planted fault): as wide as the picture allows, 128 and 222 at most (the owner's pick)"""
+    lead, key = LY.split_words(text)
+    return (min(128.0, LY.widest(lead, False, start=128)) if lead else 0.0), min(222.0, LY.widest(key, True, start=222))
 
 
-def word_sizes(text, head_top_y=None, top=WORDS_TOP, key_max=250, bottom_gap=26, iw=W, ih=H):
-    """the font sizes that fit the width and stand above the head: -> (key size, lead size, fits)"""
-    from PIL import Image, ImageDraw
-    lead, key = split_words(text); d = ImageDraw.Draw(Image.new('L', (8, 8))); sc = iw / W
-    limit = (head_top_y - bottom_gap * sc) if head_top_y is not None else top * sc + 0.26 * ih
-    size = key_max * sc
-
-    def wide(t, s, k):
-        b = d.textbbox((0, 0), t, font=font(s, 'thumb'), stroke_width=max(2, int(round(k * s)))); return b[2] - b[0]
-    while True:
-        ls = min(128 * sc, max(96 * size / key_max, 0.56 * size)) if lead else 0
-        while lead and ls > 40 * sc and wide(lead, ls, 0.07) > 0.93 * iw: ls *= 0.94
-        bottom = top * sc + (0.98 * ls + 10 * sc if lead else 0) + 0.98 * size
-        fits = wide(key, size, 0.058) <= 0.93 * iw and bottom <= limit
-        if fits or size < 62 * sc: return size, ls, fits
-        size *= 0.97
-
-
-def draw_words(im, text, head_top_y=None, top=WORDS_TOP, key_max=250, bottom_gap=26):
-    """draw the words in the ThumbText style on a PIL picture. -> (picture, lines [{text, box (x, y, w, h), cap, colour}], fits)"""
+def draw_words(im, text, top, lead_size=None, key_size=None):
+    """draw the words on a PIL picture exactly where ThumbText puts them (layout.py has its numbers).
+    -> (picture, lines [{text, role, box (x, y, w, h) = the capitals, cap, colour}])"""
     from PIL import ImageDraw
-    lead, key = split_words(text)
     d = ImageDraw.Draw(im); iw, ih = im.size; sc = iw / W
-    size, ls, fits = word_sizes(text, head_top_y, top, key_max, bottom_gap, iw, ih)
-    fk = font(size, 'thumb'); sk = max(2, int(round(0.058 * size)))
-    fl = font(ls, 'thumb') if lead else None; sl = max(2, int(round(0.07 * ls))) if lead else 0
-    lines = []
-    y = top * sc
-    if lead:
-        b = d.textbbox((0, 0), lead, font=fl, stroke_width=sl); x = (iw - (b[2] - b[0])) / 2 - b[0]
-        d.text((x, y), lead, font=fl, fill=WHITE, stroke_width=sl, stroke_fill=BLACK)
-        cb = d.textbbox((x, y), 'H', font=fl); cap = cb[3] - cb[1]
-        tb = d.textbbox((x, y), lead, font=fl)
-        lines.append({'text': lead, 'box': (tb[0], tb[1], tb[2] - tb[0], tb[3] - tb[1]), 'cap': cap, 'colour': 'white'})
-        y += 0.98 * ls + 10 * sc
-    b = d.textbbox((0, 0), key, font=fk, stroke_width=sk); x = (iw - (b[2] - b[0])) / 2 - b[0]
-    d.text((x, y), key, font=fk, fill=YELLOW, stroke_width=sk, stroke_fill=BLACK)
-    cb = d.textbbox((x, y), 'H', font=fk); cap = cb[3] - cb[1]
-    tb = d.textbbox((x, y), key, font=fk)
-    lines.append({'text': key, 'box': (tb[0], tb[1], tb[2] - tb[0], tb[3] - tb[1]), 'cap': cap, 'colour': 'yellow'})
-    return im, lines, fits
+    if lead_size is None or key_size is None: lead_size, key_size = default_sizes(text, top)
+    lines, _ = LY.word_lines(text, top, lead_size, key_size)
+    for L in lines:
+        key = L['role'] == 'key'; f = font(L['size'] * sc, 'thumb'); sw = max(2, int(round(LY.STROKE[L['role']] * sc)))
+        x = L['box'][0] * sc; base = (L['box'][1] + L['box'][3]) * sc; fill = YELLOW if key else WHITE
+        for ch in L['text']:                                   # letter by letter: the key line has letter-spacing -4
+            d.text((x, base), ch, font=f, fill=fill, stroke_width=sw, stroke_fill=BLACK, anchor='ls')
+            x += d.textlength(ch, font=f) + (LY.KEY_SPACING * sc if key else 0)
+        if sc != 1.0: L['box'] = tuple(v * sc for v in L['box']); L['cap'] *= sc
+    return im, lines
 
 
-def compose(frame, person, words=None, texts=(), include=(), share=None, others=()):
-    """a moment -> the mock thumbnail (BGR 1080x1920) and what is where in it. info['plain'] = the same picture with no words;
-    info['graphics'] = baked-in graphics (boxes in the frame) that could not be taken out. others = everyone in the frame
-    (so nobody is mirrored upside down above it)"""
+def compose(frame, person, words=None, texts=(), points=(), wide=(-1.0, 1.0), others=(), head_max=None, soft=()):
+    """a moment -> the mock thumbnail (BGR 1080x1920) and what is where in it. points = what must stay above the search
+    tile's title, soft = the same when it costs little, wide = what must stay inside the picture (all in head half-widths
+    from the head's centre; see layout.plan). info['plain'] = the same picture with no words; info['plan'] = the layout;
+    info['graphics'] = baked-in graphics (boxes in the frame) that could not be taken out. others = everyone in the frame."""
     fh, fw = frame.shape[:2]
-    if share is None: share = fit_share(person, words, fw, fh, include)
-    rf = reframe(person, fw, fh, include=include, share=share)
+    hat = head_top(person, frame)
+    up = (person['cy'] - hat) / max(4.0, person['rx'])
+    P = LY.plan(up, words or '', points, wide, head_max, soft)
+    rf = LY.frame_crop(person, P, fw, fh, hat, others)
     plate, graphics = clean_plate(frame, texts)
     pic = crop_picture(plate, rf, others)
-    info = {'reframe': rf, 'head': rf['head'], 'lines': [], 'fits': True, 'words': words or '', 'plain': pic, 'graphics': graphics}
-    if words:
-        im, lines, fits = draw_words(to_pil(pic), words, head_top_y=rf['head']['top'])
-        info['fits'] = fits
-        if fits or lines[-1]['box'][1] + lines[-1]['box'][3] < rf['head']['cy'] - 0.55 * rf['head']['rx']: pic = to_bgr(im); info['lines'] = lines
+    info = {'reframe': rf, 'head': rf['head'], 'lines': [], 'fits': P['fits'], 'words': P['words'], 'plain': pic, 'graphics': graphics, 'plan': P}
+    if P['words']:
+        im, lines = draw_words(to_pil(pic), P['words'], P['top'], P['lead_size'], P['key_size'])
+        pic = to_bgr(im); info['lines'] = lines
     return pic, info
 
 

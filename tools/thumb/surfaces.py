@@ -79,8 +79,9 @@ SURFACES = [
      'over': [], 'weight': 0.10, 'cols': 6, 'source': MEASURED, 'confidence': 'certain'},
 ]
 # our guess, worked out from the measurements above
-KEEP_BAND = ("Keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear: tiles cut the top "
-             "and bottom, and the title is drawn over the lower part (our guess, worked out from measured tiles).")
+KEEP_BAND = ("Where things go (worked out from the measured tiles): the words start at y 278 or lower, below every tile's top cut; the eyes, the mouth "
+             "and the hand that carries the story stay above y 1320, where the phone's search tile starts to write the title; the top right corner "
+             "stays clear (a menu button sits there). Head size and word place are one sum: take both from the layout line, never by hand.")
 NOT_KNOWN = 'NOT KNOWN, so not in the table and never drawn: the television, Subscriptions, notifications, Google Search and Discover.'
 
 
@@ -121,6 +122,13 @@ def to_tile(s, box, src_ratio=9 / 16):
     tb, vis, _ = picture_rect(s, src_ratio)
     sx = (tb[2] - tb[0]) / (vis[2] - vis[0]); sy = (tb[3] - tb[1]) / (vis[3] - vis[1])
     return [tb[0] + (box[0] - vis[0]) * sx, tb[1] + (box[1] - vis[1]) * sy, tb[0] + (box[2] - vis[0]) * sx, tb[1] + (box[3] - vis[1]) * sy]
+
+
+def from_tile(s, box, src_ratio=9 / 16):
+    """the other way: a box in TILE shares -> the same box in PICTURE shares"""
+    tb, vis, _ = picture_rect(s, src_ratio)
+    sx = (vis[2] - vis[0]) / (tb[2] - tb[0]); sy = (vis[3] - vis[1]) / (tb[3] - tb[1])
+    return [vis[0] + (box[0] - tb[0]) * sx, vis[1] + (box[1] - tb[1]) * sy, vis[0] + (box[2] - tb[0]) * sx, vis[1] + (box[3] - tb[1]) * sy]
 
 
 def overlap_share(a, b):

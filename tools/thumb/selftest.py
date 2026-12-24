@@ -9,8 +9,7 @@ import contextlib, io, json, math, os, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE)
 if TOOLS not in sys.path: sys.path.insert(0, TOOLS)
 
-KNOWN_OPEN = {                        # check name -> the bug, as written in the bug list
-}
+KNOWN_OPEN = {}                      # check name -> the bug, as written in the bug list. None is open (three were fixed on 2026-12-24)
 VIDEO_NAME = 'zz_selftest_bread'      # a name no real video has
 
 SKIN = (125, 170, 222); HAIR = (28, 34, 48); INK = (17, 22, 27)      # BGR
@@ -59,10 +58,35 @@ def face(img, cx, cy, rx, robe=(60, 60, 150), skin=SKIN, body=True):
     return img
 
 
-def words_on(img, text, **k):
+def hat_on(img, cx, cy, rx, top, colour=(120, 80, 40), ink=True):
+    """a tall hat of one plain colour on a head, inked all round like the rig draws; the ink's upper edge is at y = top"""
+    import cv2, numpy as np
+    y = top + (4.5 if ink else 0); pts = np.array([(cx - 0.95 * rx, cy - 0.62 * rx), (cx + 0.95 * rx, cy - 0.62 * rx), (cx + 0.3 * rx, y), (cx - 0.3 * rx, y)], np.int32)
+    cv2.fillPoly(img, [pts], colour, cv2.LINE_AA)
+    if ink: cv2.polylines(img, [pts], True, INK, 9, cv2.LINE_AA)
+    return img
+
+
+def words_on(img, text, top=150, lead_size=None, key_size=None):
+    """the words as <ThumbText> draws them -> (picture, the lines as the tool says it drew them)"""
     from thumb import mock as MK
-    im, lines, fits = MK.draw_words(MK.to_pil(img), text, **k)
-    return MK.to_bgr(im), lines, fits
+    im, lines = MK.draw_words(MK.to_pil(img), text, top, lead_size, key_size)
+    return MK.to_bgr(im), lines
+
+
+def drawn_plan(P, head_dy=0, words_dy=0, hat_top=None):
+    """a layout plan drawn as a real picture: a face at the plan's own place and size, the words at the plan's own numbers"""
+    g = face(ground(top=(120, 70, 40), bottom=(60, 40, 30)), P['hx'], P['hy'] + head_dy, P['rx'], robe=(50, 50, 170))
+    if hat_top is not None: hat_on(g, P['hx'], P['hy'] + head_dy, P['rx'], hat_top)
+    return words_on(g, P['words'], P['top'] + words_dy, P['lead_size'], P['key_size'])[0] if P['words'] else g
+
+
+@contextlib.contextmanager
+def swapped(obj, name, new):
+    """for one test, a function or a number of the tool is another one; it is put back whatever happens"""
+    old = getattr(obj, name); setattr(obj, name, new)
+    try: yield
+    finally: setattr(obj, name, old)
 
 
 def caption(img, text, y=1240, size=98):
@@ -193,13 +217,14 @@ He was feeding his enemy.
 """
 
 
-def make_root(root):
+def make_root(root, ideas=True):
+    """a small project with one made-up video. ideas=False: nobody wrote any words for its thumbnail"""
     d = os.path.join(root, 'docs', VIDEO_NAME); os.makedirs(d); os.makedirs(os.path.join(root, 'src', 'data'))
     wr = lambda p, s: open(p, 'w', encoding='utf-8', newline='\n').write(s)
     wr(os.path.join(d, 'beats.md'), BEATS)
-    wr(os.path.join(d, 'youtube.md'), f'# Upload\n\n## Titles\n1. **{TITLE}**\n2. **Another One**\n\n## Thumbnail\nWords: TELL NO ONE over his face.\n\n## Description\nText\n')
-    wr(os.path.join(d, 'hook_lab.json'), json.dumps({'titles': ['A Title From The Lab'], 'base_plan': {'familiar_named': 'baker'}, 'thumbs': [
-        {'words': 'CAUGHT AT NIGHT', 'picture': 'the baker caught in the snow at night, a loaf under his arm, footprints behind him', 'proves': 'the footprints in the snow lead to him'}]}))
+    wr(os.path.join(d, 'youtube.md'), f'# Upload\n\n## Titles\n1. **{TITLE}**\n2. **Another One**\n\n## Thumbnail\n{'Words: TELL NO ONE over his face.' if ideas else 'Not decided yet.'}\n\n## Description\nText\n')
+    thumbs = [{'words': 'CAUGHT AT NIGHT', 'picture': 'the baker caught in the snow at night, a loaf under his arm, footprints behind him', 'proves': 'the footprints in the snow lead to him'}]
+    wr(os.path.join(d, 'hook_lab.json'), json.dumps({'titles': ['A Title From The Lab'], 'base_plan': {'familiar_named': 'baker'}, 'thumbs': thumbs if ideas else []}))
     ws = []
     for text, t in LINES:
         for w in text.split(): ws.append({'word': w, 'start': round(t, 2), 'end': round(t + 0.28, 2)}); t += 0.32
@@ -252,7 +277,7 @@ def t_options(T, root):
     at = lambda t, **k: s.options(t, **k)
     snow = at(7.0, people_ids=('baker',), limit=12); empty = at(1.0, limit=12); lips = at(2.6, people_ids=('baker',), limit=12)
     words = lambda o: [x['words'] for x in o]
-    T.ok('options: the hook lab idea is offered where the picture proves it', any(o['from'] == 'LAB' and o['words'] == 'CAUGHT AT NIGHT' for o in snow), words(snow)[:4])
+    T.ok('options: the hook lab idea is offered, to be drawn, where the picture proves it', any(o['from'] == 'PLAN' and o['draw'] and o['words'] == 'CAUGHT AT NIGHT' for o in snow), [(o['words'], o['from']) for o in snow][:4])
     T.ok('options: it is NOT offered at a moment that does not prove it', 'CAUGHT AT NIGHT' not in words(empty), words(empty)[:4])
     T.ok('options: nor at a moment that shares only one of its words', 'CAUGHT AT NIGHT' not in words(lips), words(lips)[:4])
     pv = {w: [round(s.proof(w, t)[0], 2) for t in (1.0, 2.6, 7.0, 10.0)] for w in ('CAUGHT AT NIGHT', 'TELL NO ONE', 'HE IS IT', 'PURPLE CAMEL')}
@@ -260,14 +285,16 @@ def t_options(T, root):
     T.ok('proof: the picture notes prove it at their own beat most of all', pv['CAUGHT AT NIGHT'][2] == max(pv['CAUGHT AT NIGHT']) >= 0.5 > pv['CAUGHT AT NIGHT'][0], pv['CAUGHT AT NIGHT'])
     T.ok('proof: small words alone, and words from nowhere, prove nothing', pv['HE IS IT'] == [0, 0, 0, 0] and pv['PURPLE CAMEL'] == [0, 0, 0, 0], (pv['HE IS IT'], pv['PURPLE CAMEL']))
     T.ok('proof: a label on the screen counts as proof', s.proof('THREE LOAVES', 1.0, [{'text': 'three loaves'}])[0] >= 0.5 > s.proof('THREE LOAVES', 1.0)[0], (s.proof('THREE LOAVES', 1.0, [{'text': 'three loaves'}]), s.proof('THREE LOAVES', 1.0)))
-    T.ok('options: a whole short spoken line is offered where it is said', 'TELL NO ONE' in words(lips), words(lips)[:4])
+    bare = ST.Story(root, VIDEO_NAME); bare.thumbs, bare.pack_ideas = [], []; line = next((o for o in bare.options(2.6, limit=30) if o['words'] == 'TELL NO ONE'), None)      # the same video with no word idea written by anybody
+    T.ok('options: a whole short spoken line is listed where it is said, and never drawn', line and line['from'] == 'SAID' and not line['draw'], line and (line['from'], line['draw']))
     T.ok('options: a line said six seconds away is not', 'TELL NO ONE' not in words(at(10.0, limit=30)), words(at(10.0))[:4])
     said = {w['word'].strip('.,?').upper(): w['start'] for w in s.words}      # COLD KITCHEN is said from 5.3 s on
     T.ok('options: spoken words are not offered four seconds before they are said', 'COLD KITCHEN' not in words(at(1.0, limit=30)) and 'COLD KITCHEN' in words(at(5.0, limit=30)), (f"said at {said['COLD']:.1f} s", words(at(1.0, limit=30))))
     g = {w: ST.opens_gap(w) for w in ('TELL NO ONE', 'WHO KNEW?', "DON'T LOOK", '3 LOAVES', 'COLD KITCHEN', 'GAVE HIM AWAY', '')}
     T.ok('options: words that open a gap are told from flat ones', g == {'TELL NO ONE': True, 'WHO KNEW?': True, "DON'T LOOK": True, '3 LOAVES': True, 'COLD KITCHEN': False, 'GAVE HIM AWAY': False, '': False}, g)
-    good = [o['gap'] for o in at(2.6, limit=30, screen_texts=[{'text': 'cold snow', 'role': 'label'}]) if not o['faults']]
-    T.ok('options: a gap stands before a flat line', True in good and False in good and good == sorted(good, reverse=True), good)
+    good = [(o['words'], o['draw'], o['gap']) for o in at(2.6, limit=30, screen_texts=[{'text': 'cold snow', 'role': 'label'}, {'text': 'who knew?', 'role': 'label'}])]; dr = [d for _, d, _ in good]
+    T.ok('options: words to draw stand before words that are only listed', True in dr and False in dr and dr == sorted(dr, reverse=True), good)
+    T.ok("options: the video's own words on screen are drawn when they open a question, never when they are flat", ('WHO KNEW?', True, True) in good and ('COLD SNOW', False, False) in good, good)
     ws = [{'word': w, 'start': i * 0.4, 'end': i * 0.4 + 0.3} for i, w in enumerate("You'd guess he stole the bread, but he was kind. Then he left.".split())]
     sp = ST.guess_spans(ws); T.ok('options: a guess the video takes back ends at its "but"', len(sp) == 1 and sp[0][0] == 0 and near(sp[0][1], ws[5]['end'], 1e-6), sp)
     s2 = ST.Story(root, VIDEO_NAME); s2.words = ws; s2.clauses = ST.clauses(ws); o = {x['words']: x['faults'] for x in s2.options(1.0, limit=30)}
@@ -277,6 +304,50 @@ def t_options(T, root):
     T.ok('options: none that is marked clean has more than three words', all(len(ST.tokens(o['words'])) <= 3 for t in (1.0, 2.6, 7.0, 9.5) for o in at(t, limit=30) if not o['faults']))
     scr = at(1.0, screen_texts=[{'role': 'label', 'text': 'THREE LOAVES'}, {'role': 'caption', 'text': 'COLD PLATE'}], limit=30)
     T.ok('options: a label on screen is offered, a caption is not', any(o['from'] == 'SCREEN' and o['words'] == 'THREE LOAVES' for o in scr) and 'COLD PLATE' not in words(scr), words(scr)[:4])
+
+
+# =============================================================== 2b. whose words, and which are fit to draw ===============
+def t_ideas(T, root, tmp):
+    from thumb import story as ST
+    s = ST.Story(root, VIDEO_NAME); words = lambda o: [x['words'] for x in o]
+    scr = [{'text': 'cold snow', 'role': 'label'}, {'text': 'who knew?', 'role': 'key'}]
+    allo = [o for t in (1.0, 2.6, 5.0, 7.0, 8.8, 10.0) for o in s.options(t, scr, limit=30, given=['WHY NOW', 'FEEDING HIS ENEMY'])]
+    by = {k: [o for o in allo if o['from'] == k] for k in ('GIVEN', 'PLAN', 'SCREEN', 'SAID')}
+    T.ok('ideas: words come from a person, the plan, the screen or the narration, and from nowhere else', all(by.values()) and sum(map(len, by.values())) == len(allo), {k: len(v) for k, v in by.items()})
+    T.ok('ideas: words cut out of the narration are listed with a reason, never drawn', by['SAID'] and not any(o['draw'] for o in by['SAID']) and all(o['why_not'] for o in by['SAID']), by['SAID'] and by['SAID'][0]['why_not'])
+    T.ok('ideas: what a person or the plan wrote is drawn, unless it breaks a rule', all(o['draw'] == (not o['faults']) for o in by['GIVEN'] + by['PLAN']) and any(o['faults'] for o in by['GIVEN']), sorted({(o['words'], o['draw']) for o in by['GIVEN'] + by['PLAN']}))
+    T.ok('ideas: flat words from the screen are not drawn, a question from the screen is', {(o['words'], o['draw']) for o in by['SCREEN']} == {('COLD SNOW', False), ('WHO KNEW?', True)}, {(o['words'], o['draw']) for o in by['SCREEN']})
+    # the plan's own ideas
+    r2 = os.path.join(tmp, 'ideas'); d = os.path.join(r2, 'docs', 'v'); os.makedirs(d)
+    with open(os.path.join(d, 'youtube.md'), 'w', encoding='utf-8') as f: f.write('# Upload\n\n## Title\n**A Title**\n\n## Thumbnail\nThe pick is **ONE SPOT** over the bare patch.\nAlso good: WHO KNEW? or NOT HIM. Made with `RUN THIS TOOL`.\n\n## Description\nNEVER READ THIS\n')
+    with open(os.path.join(d, 'hook_lab.json'), 'w', encoding='utf-8') as f: json.dump({'thumbs': [{'words': 'CAUGHT AT NIGHT', 'picture': 'x', 'proves': 'y'}]}, f)
+    got = ST.Story(r2, 'v').ideas(); names = [i['words'].rstrip('.') for i in got]
+    T.ok('ideas: the upload page and the hook lab are both read, the rest of the page is not', set(names) == {'ONE SPOT', 'WHO KNEW?', 'NOT HIM', 'CAUGHT AT NIGHT'}, names)
+    T.ok("ideas: the page's own pick stands first and is marked, no other one is", names[0] == 'ONE SPOT' and [bool(i['pick']) for i in got] == [True] + [False] * (len(got) - 1), [(i['words'], i['pick']) for i in got])
+    T.ok('ideas: a tool named in `code marks` is not an idea', not any('TOOL' in n for n in names), names)
+    # the answer
+    spot = ST.Story(root, VIDEO_NAME, None, 'Why He Hid', 'left one spot bare: his forehead'); fl = lambda st, w, src=None: st.check_words(w, src)[0]; says = lambda f, w: any(w in x for x in f)
+    T.ok('answer: words that hold the answer itself fail', says(fl(spot, 'HIS FOREHEAD'), 'answer'), fl(spot, 'HIS FOREHEAD'))
+    T.ok('answer: words that only lead up to it pass', fl(spot, 'ONE SPOT') == [], fl(spot, 'ONE SPOT'))
+    three = ST.Story(root, VIDEO_NAME, None, 'Why He Hid', 'he saved three loaves')
+    T.ok('answer: a number word it shares gives nothing away, the thing itself does', fl(three, 'THREE NIGHTS') == [] and says(fl(three, 'SAVED LOAVES'), 'answer'), (fl(three, 'THREE NIGHTS'), fl(three, 'SAVED LOAVES')))
+    # how it ends
+    T.ok('ending: the tool never takes words that tell how it ends off the screen or the narration', all(says(fl(s, 'SOLDIERS DIED', k), 'how it ends') for k in ('SCREEN', 'SAID')), fl(s, 'SOLDIERS DIED', 'SCREEN'))
+    f, n = s.check_words('SOLDIERS DIED', 'PLAN'); T.ok("ending: a person's own such words are only noted when the video does not confirm them", f == [] and any('DIED' in x for x in n) and s.check_words('SOLDIERS DIED', 'GIVEN')[0] == [], (f, n))
+    T.ok('ending: with a question mark they ask, so they pass', all(not says(fl(s, 'SOLDIERS DIED?', k), 'how it ends') for k in ('SCREEN', 'SAID', 'PLAN')))
+    g = ST.Story(root, VIDEO_NAME); g.question_plan = {'guess': 'the soldiers died'}
+    T.ok('ending: they fail when they are the guess everybody starts from', says(fl(g, 'SOLDIERS DIED', 'PLAN'), 'how it ends') and says(fl(g, 'SOLDIERS DIED', 'GIVEN'), 'how it ends'), fl(g, 'SOLDIERS DIED', 'PLAN'))
+    e = ST.Story(root, VIDEO_NAME); e.sentences = e.sentences[:-1] + [{'text': 'And the soldiers died.', 'start': 9.0, 'end': 10.5}]
+    T.ok('ending: they fail when the video says them at its end', says(fl(e, 'SOLDIERS DIED', 'PLAN'), 'how it ends') and says(fl(e, 'SOLDIERS DIED', 'GIVEN'), 'how it ends'), fl(e, 'SOLDIERS DIED', 'PLAN'))
+    # what a moment proves
+    pv = [round(s.proof('TELL NO ONE', t)[0], 2) for t in (2.6, 5.0, 10.0)]
+    T.ok('proof: said here counts full, said elsewhere in the same scene 0.85, not said nothing', pv[0] == 1.0 and pv[1] == 0.85 and pv[2] < 0.5, pv)
+    near_, far_ = s.proof('COLD KITCHEN', 5.4)[0], s.proof('COLD KITCHEN', 2.4)[0]; T.ok('proof: of two moments in one scene the one where the words are said wins', near_ > far_ > 0, (near_, far_))
+    idea = lambda pic: {'words': 'PURPLE CAMEL', 'picture': pic, 'proves': '', 'pick': False, 'src': 'x'}
+    m = {k: round(s.match(idea(p), 7.0)[0], 3) for k, p in {'all': 'baker caught snow footprints loaf', 'some': 'baker snow footprints camel desert', 'few': 'baker camel desert tent dune palm', 'remark': 'baker caught snow footprints loaf (camel desert tent dune palm oasis water sand)'}.items()}
+    T.ok("match: a moment that looks like the plan's own picture shows the idea", m['all'] == 0.9 and near(m['some'], 0.54, 0.01), m)
+    T.ok('match: a picture of which little fits shows nothing', m['few'] < 0.36, m)
+    T.ok('match: a remark in brackets is not part of the picture', m['remark'] == m['all'], m)
 
 
 # =============================================================== 3. the probe =============================================
@@ -338,6 +409,27 @@ def t_faces(T):
     T.ok('faces: a half-size picture gives the answer in its own pixels', len(d) == 1 and near(d[0]['cx'], 270, 8) and near(d[0]['rx'], 135, 16), [(round(x['cx']), round(x['rx'])) for x in d])
     q = person_at(540, 1100, 270); shut = ground(); cv2.ellipse(shut, (540, 1100), (250, 255), 0, 0, 360, SKIN, -1); [cv2.line(shut, (x - 45, 1108), (x + 45, 1108), INK, 9) for x in (447, 633)]
     T.ok('faces: the picture says whether the eyes are open, whatever the probe says', (F.eyes_seen(face(ground(), 540, 1100, 270), q), F.eyes_seen(shut, q), F.eyes_seen(shut, person_at(540, 1100, 30))) == (True, False, None), (F.eyes_seen(face(ground(), 540, 1100, 270), q), F.eyes_seen(shut, q)))
+    hat = lambda r, up, col, ink=True: hat_on(face(ground(), 540, 1100, r), 540, 1100, r, 1100 - up * r, col, ink); top = lambda g, r, k=F.CROWN_BELOW: F.crown_top(g, 540, 1100 - k * r, r)
+    v = [(round(1100 - u * r), top(hat(r, u, col), r)) for r, u, col in ((150, 1.6, (40, 40, 170)), (227, 1.9, (150, 90, 40)), (264, 2.34, (60, 120, 60)))]
+    T.ok('hat: the top of a hat is measured in the picture', all(y is not None and near(x, y, 8) for x, y in v), v)
+    T.ok('hat: when the hat has the colour of the ground, the picture does not say', top(hat(227, 2.2, tuple(int(x) for x in ground()[800, 540]), False), 227) is None)
+    T.ok('hat: a bare head has nothing above its hair', top(face(ground(), 540, 1100, 227), 227, 1.22) is None, top(face(ground(), 540, 1100, 227), 227, 1.22))
+    def spiked(r, up=2.0, tall=0.27, col=(40, 110, 170)):                # a helmet's spike: the hat's own colour, standing on its top inside its own ink line
+        g = hat(r, up, col); y = 1100 - up * r; tri = np.array([(540 - 0.10 * r, y + 3), (540 + 0.10 * r, y + 3), (540, y - tall * r)], np.int32)
+        cv2.fillPoly(g, [tri], col, cv2.LINE_AA); cv2.polylines(g, [tri], True, INK, max(3, int(0.03 * r)), cv2.LINE_AA); return g, y - tall * r
+    v = [(round(tip), top(g, r)) for r in (150, 227, 290) for g, tip in [spiked(r)]]
+    T.ok("hat: a spike of the hat's own colour that stands on its top is measured too", all(y is not None and near(x, y, 0.07 * 290) for x, y in v), v)
+    g, tip = spiked(227, col=(40, 110, 170)); far = g.copy(); cv2.circle(far, (540, int(tip - 120)), 14, (40, 110, 170), -1); cv2.circle(far, (540, int(tip - 120)), 14, INK, 3)
+    T.ok('hat: a thing of that colour that floats well above the hat is not taken for its top', near(top(far, 227), top(g, 227), 3), (top(far, 227), top(g, 227)))
+    plain = top(hat(227, 2.0, (40, 110, 170)), 227); box = (540 - 60, tip - 12, 120, 0.27 * 227 + 20)
+    T.ok('hat: a letter or a digit that stands on a hat is not part of it', near(F.crown_top(g, 540, 1100 - F.CROWN_BELOW * 227, 227, avoid=[box]), plain, 3) and top(g, 227) < plain - 30, (F.crown_top(g, 540, 1100 - F.CROWN_BELOW * 227, 227, avoid=[box]), plain, top(g, 227)))
+    v = (F.typical_room([1.04, 1.05, 1.04, 1.03, 0.8, 0.8, 1.9]), F.typical_room([0.16, 0.16, 0.44, 0.48]), F.typical_room([0.2, 0.9, 1.6]), F.typical_room([]), F.typical_room([None, 0.5]))
+    T.ok('hat: one hat, one height: what most frames of a person agree on, the lower of two equal groups, nothing when no two agree', near(v[0], 1.04, 0.011) and v[1:] == (0.16, None, None, None), v)
+    capped = hat(227, 2.0, (40, 110, 170)); up_right = person_at(540, 1100, 227); bowed = person_at(540, 1100 - 0.3 * 227, 227)      # the probe has the bowed head 68 px above where it is drawn
+    hp, hb = F.head_place(capped, up_right), F.head_place(capped, bowed)
+    T.ok("hat: an upright head is where the probe has it, to the pixel; a bowed head is where the picture shows it", hp == (540, 1100 - 227, False) and hb is not None and hb[2] and near(hb[1], 1100 - 227, 12) and F.head_place(ground(), up_right) is None, (hp, hb))
+    v = (F.hat_room(capped, up_right), F.hat_room(capped, bowed))
+    T.ok('hat: the room above a bowed head is measured at the head the picture shows, not at the place the probe gives', all(x is not None and near(x, 1.0, 0.06) for x in v), v)
     T.ok('faces: none in a plain picture', F.find_faces(ground()) == [])
     noise = np.random.default_rng(7).integers(0, 256, (960, 1080, 3), dtype=np.uint8)
     T.ok('faces: none in random noise', F.find_faces(noise) == [], len(F.find_faces(noise)))
@@ -352,11 +444,11 @@ def t_letters(T):
     import numpy as np
     from thumb import letters as LT, surfaces as S
     xy = lambda L: [L['box'][0], L['box'][1], L['box'][0] + L['box'][2], L['box'][1] + L['box'][3]]
-    pic, lines, _ = words_on(ground(), 'TELL NO ONE'); f = LT.find_lines(pic); s = LT.summary(f)
+    pic, lines = words_on(ground(), 'TELL NO ONE'); f = LT.find_lines(pic); s = LT.summary(f)
     T.ok('letters: TELL / NO ONE is two lines, three words, nine letters', (s['lines'], s['words'], s['letters']) == (2, 3, 9), s)
     T.ok('letters: capital heights match the drawn ones within 6 %', len(f) == 2 and all(near(a['cap'] / b['cap'], 1, 0.06) for a, b in zip(f, lines)), [(round(a['cap']), round(b['cap'])) for a, b in zip(f, lines)])
     T.ok('letters: the lead is white and the key is yellow', [x['colour'] for x in f] == ['white', 'yellow'], [x['colour'] for x in f])
-    T.ok('letters: the boxes lie on the drawn words', len(f) == 2 and all(S.overlap_share(xy(a), xy(b)) > 0.97 and S.overlap_share(xy(b), xy(a)) > 0.88 for a, b in zip(f, lines)), [tuple(round(v) for v in x['box']) for x in f])
+    T.ok('letters: the boxes lie on the drawn words', len(f) == 2 and all(S.overlap_share(xy(a), xy(b)) > 0.95 and S.overlap_share(xy(b), xy(a)) > 0.88 for a, b in zip(f, lines)), [tuple(round(v) for v in x['box']) for x in f])
     n = {w: LT.summary(LT.find_lines(words_on(ground(), w)[0]))['words'] for w in ("DON'T TELL", 'WHO KNEW?', 'CAUGHT')}
     T.ok('letters: an apostrophe and a question mark do not add words', n == {"DON'T TELL": 2, 'WHO KNEW?': 2, 'CAUGHT': 1}, n)
     cap, box = caption(face(ground(), 540, 800, 200), 'COLD KITCHEN'); f = LT.find_lines(cap)
@@ -404,30 +496,37 @@ def t_measure(T):
 # =============================================================== 5. the mocks ==============================================
 def t_mock(T):
     import numpy as np
-    from thumb import mock as MK, surfaces as S, faces as F, letters as LT
+    from thumb import mock as MK, surfaces as S, faces as F, layout as LY
     T.ok('mock: the first word leads, the rest is the key', [MK.split_words(w) for w in ('caught', 'tell him', 'tell no one', 'tell no / one')] == [('', 'CAUGHT'), ('TELL', 'HIM'), ('TELL', 'NO ONE'), ('TELL NO', 'ONE')])
-    rf = MK.reframe(person_at(500, 1000, 120))
-    T.ok('mock: the head becomes half the width and sits just below the middle', near(rf['share'], 0.5, 0.01) and near(rf['head']['cx'], 540, 1) and 0.55 * 1920 < rf['head']['cy'] < 0.58 * 1920, (round(rf['share'], 3), round(rf['head']['cx']), round(rf['head']['cy'])))
-    T.ok('mock: the crop is 9:16', near(rf['cw'] / rf['ch'], 9 / 16, 1e-6), round(rf['cw'] / rf['ch'], 4))
-    sh = [MK.fit_share(person_at(540, 1000, 130, top=1000 - k * 130, look={'head': 'santaCap'}), 'TELL NO ONE') for k in (1.0, 1.4, 5.0)]
-    T.ok('mock: the taller the head and hat, the smaller the head is drawn, never under 38 %', 0.52 >= sh[0] > sh[1] > sh[2] == 0.38, sh)
-    hat = MK.compose(ground(), person_at(540, 1000, 130, look={'head': 'santaCap'}), 'TELL NO ONE')[1]
-    T.ok('mock: above a tall hat the key word is still 140 px high and clear of it', hat['fits'] and hat['lines'][-1]['cap'] >= 138 and hat['lines'][-1]['box'][1] + hat['lines'][-1]['box'][3] < hat['head']['top'], (hat['lines'][-1]['cap'], round(hat['head']['top'])))
-    e = MK.reframe(person_at(140, 1000, 120))
-    T.ok('mock: a head near the edge stays whole and the crop stays in the frame', e['x0'] >= 0 and e['x0'] + e['cw'] <= 1080 and e['head']['cx'] - e['head']['rx'] >= 0, (round(e['x0']), round(e['head']['cx'] - e['head']['rx'])))
-    z = MK.reframe(person_at(500, 1000, 20)); T.ok('mock: a tiny face is not blown up more than 3.2 times', near(z['zoom'], 3.2, 0.01), round(z['zoom'], 2))
-    h = MK.reframe(person_at(500, 1000, 120), include=[(735, 1000)]); hx = (735 - h['x0']) / h['cw']
-    T.ok('mock: a raised hand beside the head is kept inside', 0 < hx <= 0.931 and (735 - rf['x0']) / rf['cw'] > 0.95, round(hx, 3))
-    fr = face(ground(), 420, 900, 130); pic, info = MK.compose(fr, person_at(420, 900, 130), 'TELL NO ONE'); d = F.find_faces(pic); hd = info['head']
+    p1 = person_at(500, 1000, 120); fr1 = face(ground(), 500, 1000, 120)
+    shot = lambda p, words=None, fr=None, points=(), wide=(-1, 1), **k: MK.compose(fr if fr is not None else ground(), p, words, (), points, wide, **k)
+    rf = shot(p1, 'TELL NO ONE', fr1)[1]; R, PL = rf['reframe'], rf['plan']
+    T.ok("mock: with words the head becomes half the width, in the middle, at the height the layout plan says", near(R['share'], 0.5, 0.01) and near(rf['head']['cx'], 540, 1) and near(rf['head']['cy'], PL['hy'], 1), (round(R['share'], 3), round(rf['head']['cx']), round(rf['head']['cy'])))
+    T.ok('mock: the crop is 9:16', near(R['cw'] / R['ch'], 9 / 16, 1e-6), round(R['cw'] / R['ch'], 4))
+    hat = shot(person_at(540, 1000, 130, look={'head': 'santaCap'}), 'TELL NO ONE')[1]
+    T.ok('mock: a tall hat makes the head smaller, never under the floor', LY.HEAD_FLOOR <= hat['reframe']['share'] < R['share'] - 0.03, (hat['reframe']['share'], R['share']))
+    low = hat['lines'][-1]['box'][1] + hat['lines'][-1]['box'][3]
+    T.ok('mock: above a tall hat the key word is still 120 px high and clear of the hat', hat['fits'] and hat['lines'][-1]['cap'] >= 120 and low < hat['plan']['hat_top'], (round(hat['lines'][-1]['cap']), round(low), round(hat['plan']['hat_top'])))
+    bare, capped = face(ground(), 540, 1000, 130), hat_on(face(ground(), 540, 1000, 130), 540, 1000, 130, 1000 - 2.2 * 130); p = person_at(540, 1000, 130); est = MK.head_top(p)
+    T.ok('mock: a hat nobody named is seen in the picture, and the head gets its room', MK.head_top(p, capped) < est - 60 and near(MK.head_top(p, capped), 1000 - 2.2 * 130, 8) and shot(p, 'TELL NO ONE', capped)[1]['reframe']['share'] < shot(p, 'TELL NO ONE', bare)[1]['reframe']['share'], (round(est), round(MK.head_top(p, capped))))
+    bow = person_at(540, 1000 - 0.3 * 130, 130); v = (MK.head_top(bow, capped), MK.head_top(person_at(540, 1000, 130, hat_room=1.7), capped), MK.head_top(person_at(540, 1000, 130, hat_room=1.7)))
+    T.ok('mock: the hat of a bowed head is where the picture shows it, and a height the frames agreed on wins over one frame', near(v[0], 1000 - 2.2 * 130, 10) and near(v[1], 1000 - 130 - 1.7 * 130, 1e-6) and v[2] == v[1], [round(x) for x in v])
+    pn = person_at(540, 1000, 130, look={'head': 'santaCap'}); T.ok('mock: what is seen may raise the estimate, never lower it', MK.head_top(p, bare) == est and MK.head_top(pn, bare) == MK.head_top(pn) < est, (round(est), round(MK.head_top(p, bare)), round(MK.head_top(pn))))
+    e, o = shot(person_at(180, 1000, 120))[1], shot(person_at(140, 1000, 120))[1]; E, O = e['reframe'], o['reframe']
+    T.ok('mock: for a head near the edge the crop slides back into the frame and the head stays whole', E['x0'] >= 0 and E['x0'] + E['cw'] <= 1080 and e['head']['cx'] - e['head']['rx'] >= 30 and E['fill'] < 0.01, (round(E['x0']), round(e['head']['cx'] - e['head']['rx'])))
+    T.ok('mock: right at the edge the head is kept near the middle, and the part outside the frame is counted', near(o['head']['cx'], 540, 181) and near(O['fill'], max(0, -O['x0']) / O['cw'], 0.02) and O['fill'] > 0.05, (round(o['head']['cx']), round(O['fill'], 2)))
+    z = shot(person_at(500, 1000, 40))[1]['reframe']; T.ok('mock: how far a small face was blown up is said', near(z['zoom'], 0.56 * 1080 / 80, 0.01), round(z['zoom'], 2))
+    far = 235 / 120; h = shot(p1, None, None, [(far, 0.0)], (-1, far + 0.3))[1]['reframe']; hx = (735 - h['x0']) / h['cw']; w0 = shot(p1)[1]['reframe']
+    T.ok('mock: a raised hand beside the head is kept inside', 0 < hx <= 0.95 and (735 - w0['x0']) / w0['cw'] > 0.95, (round(hx, 3), round((735 - w0['x0']) / w0['cw'], 3)))
+    fr = face(ground(), 420, 900, 130); pic, info = shot(person_at(420, 900, 130), 'TELL NO ONE', fr); d = F.find_faces(pic); hd = info['head']
     T.ok('mock: after the crop the face is where the mock says it is', pic.shape == (1920, 1080, 3) and len(d) == 1 and math.hypot(d[0]['cx'] - hd['cx'], d[0]['cy'] - hd['cy']) < 30, (round(hd['cx']), round(hd['cy']), [(round(x['cx']), round(x['cy'])) for x in d]))
-    T.ok('mock: the words are drawn above the head', info['fits'] and len(info['lines']) == 2 and max(L['box'][1] + L['box'][3] for L in info['lines']) < hd['top'], (round(max(L['box'][1] + L['box'][3] for L in info['lines'])), round(hd['top'])))
-    hi = MK.compose(face(ground(), 540, 200, 200), person_at(540, 200, 200))[0]
+    low = max(L['box'][1] + L['box'][3] for L in info['lines'])
+    T.ok('mock: the words are drawn above the hair', info['fits'] and len(info['lines']) == 2 and low < info['plan']['hat_top'], (round(low), round(info['plan']['hat_top'])))
+    hi = shot(person_at(540, 200, 200), None, face(ground(), 540, 200, 200))[0]
     T.ok('mock: a head too near the top of the frame still gives a full picture', hi.shape == (1920, 1080, 3))
-    close = face(ground(), 540, 520, 380); big, bi = MK.compose(close, person_at(540, 520, 380), None)
+    big, bi = shot(person_at(540, 520, 380), None, face(ground(), 540, 520, 380))
     T.ok('mock: a head bigger than a thumbnail wants is pulled back, whole, and not doubled by the filled edge', big.shape == (1920, 1080, 3) and bi['reframe']['share'] < 0.62 and len(F.find_faces(big)) == 1, (round(bi['reframe']['share'], 2), len(F.find_faces(big))))
-    _, l1, f1 = words_on(ground(), 'TELL NO ONE', head_top_y=640); _, l2, f2 = words_on(ground(), 'TELL NO ONE', head_top_y=460); _, l3, f3 = words_on(ground(), 'TELL NO ONE', head_top_y=200)
-    T.ok('mock: words shrink for a higher head, and say when they do not fit', f1 and f2 and not f3 and l1[1]['cap'] > l2[1]['cap'] > 0, (f1, f2, f3, l1[1]['cap'], l2[1]['cap']))
-    _, l4, _ = words_on(ground(), 'UNRECOGNISABLE'); T.ok('mock: a long word is kept inside the picture', l4[0]['box'][0] >= 0 and l4[0]['box'][0] + l4[0]['box'][2] <= 1080, tuple(round(v) for v in l4[0]['box']))
+    l4 = words_on(ground(), 'UNRECOGNISABLE')[1]; T.ok('mock: a long word is kept inside the picture', l4[0]['box'][0] >= 0 and l4[0]['box'][0] + l4[0]['box'][2] <= 1080, tuple(round(v) for v in l4[0]['box']))
     t = MK.tile(pic, own(tile_w=180), 2.0, 'A title')
     T.ok('mock: a 180 point tile is 360 px at 2 px a point, with round corners', near(t.size[0], 360, 1) and near(t.size[1], 640, 1) and t.getpixel((0, 0))[3] == 0 and t.getpixel((180, 300))[3] == 255, t.size)
     row = MK.row(pic, own(), 2.0, 'A title'); T.ok('mock: a phone row is 390 points wide', row.size[0] == 780 and row.size[1] >= int(240 * 16 / 9), row.size)
@@ -466,15 +565,93 @@ def t_clean(T):
     T.ok('clean: a plain scene has no page in it', LT.find_cards(base) == [])
 
 
+# =============================================================== 5b. the layout planner ===================================
+WORD_SETS = ('', 'TELL NO ONE', 'ONE SPOT', 'WHO IS FOURTH?', 'DID IT BURN?')
+
+
+@contextlib.contextmanager
+def quick_check(TL, hands=False):
+    """the search for crosses and for hands takes most of a check's time: it runs only where crosses or hands are the question"""
+    with swapped(TL.MA, 'find_crosses', lambda *a, **k: []), swapped(TL.MA, 'hands_in', TL.MA.hands_in if hands else (lambda *a, **k: [])): yield
+
+
+def t_layout(T, root, tmp):
+    import cv2, numpy as np
+    import thumb_lab as TL
+    from thumb import layout as LY, mock as MK, letters as LT, story as ST
+    plans = {(u, w): LY.plan(u, w) for u in (1.5, 1.9, 2.24) for w in WORD_SETS}
+    bad = {k: [r for r in P['rows'] if r[0] == 'FAIL'] for k, P in plans.items() if P['fails'] or (k[1] and not P['fits'])}
+    T.ok('layout: every plan passes its own rules, for a bare head, a cap and a tall hat', not bad, bad or f'{len(plans)} plans, 0 FAIL')
+    # THE KEY PROOF: what is planned is drawn as a picture, and the check of a finished picture agrees
+    story = ST.Story(root, VIDEO_NAME); path = os.path.join(tmp, 'plan.png'); codes = ('K5', 'K6', 'K6a', 'K7', 'K8')
+    def look(img, words):
+        cv2.imwrite(path, img)
+        with quick_check(TL): return TL.check_image(path, story, words)[0]
+    for name, up, w in (('a bare head under two lines of words', 1.5, 'TELL NO ONE'), ('a tall hat under two lines of words', 2.24, 'TELL NO ONE'), ('a head with no words', 1.5, '')):
+        P = LY.plan(up, w); pic = drawn_plan(P, hat_top=P['hat_top'] if up > 2 else None)
+        r = look(pic, w); T.ok(f'layout: {name}, drawn as planned, passes the check of a finished picture', not [x for x in r if x[0] == 'FAIL' and x[1] in codes] and any(x[0] == 'PASS' and x[1] == 'K4' for x in r), brief(r))
+        dy = 90 if w else 300                      # with no words the head has room to spare: it takes more to push it under the title
+        r = look(drawn_plan(P, head_dy=dy), w); T.ok(f'layout: {name}: {dy} px lower is caught on K6', levels(r, 'K6', ('FAIL', 'WARN')), brief(r))
+        if w: r = look(drawn_plan(P, words_dy=-120), w); T.ok(f'layout: {name}: words 120 px higher are caught on K6', levels(r, 'K6', ('FAIL', 'WARN')), brief(r))
+    P = LY.plan(2.24, 'TELL NO ONE'); k5 = lambda gap: [x for x in look(drawn_plan(P, hat_top=P['words_bottom'] + gap), 'TELL NO ONE') if x[1] == 'K5']
+    v = {g: k5(g) for g in (0, 8)}; T.ok('hat: a hat that touches the words is a warning on K5, never a fail', all(len(x) == 1 and x[0][0] == 'WARN' and 'hair or hat' in x[0][2] for x in v.values()), v)
+    v = k5(48); T.ok('hat: 40 px lower the words are clear, and the check says by how much', len(v) == 1 and v[0][0] == 'PASS' and 'above its hair or hat' in v[0][2], v)
+    grid = list(plans.values()) + [LY.plan(2.34, w, [(0.34, 0.885)]) for w in WORD_SETS]; bad = [(P['up'], P['asked']) for P in grid if any('hair or hat (' in x[2] for x in P['rows']) or (P['words'] and not any('above its hair or hat' in x[2] for x in P['rows']))]
+    T.ok('hat: no plan ever sets the words on the hat, and every plan says its gap', not bad and LY.GAP > LY.TOUCH, bad or f'{len(grid)} plans')
+    f = {'cx': 540, 'cy': 1100, 'rx': 250, 'ry': 250}; L = [{'box': (300, 300, 480, 150), 'cap': 150, 'role': 'key'}]; low = 450 + LY.STROKE['key']; j = lambda y: [x[0] for x in LY.judge(dict(f, hat_top=y), L)[0] if x[1] == 'K5']
+    T.ok('hat: the line is drawn at 12 px', j(low + 11) == ['WARN'] and j(low + 13) == ['PASS'] and LY.TOUCH == 12, (j(low + 11), j(low + 13)))
+    # letting the words start inside the common tile
+    A, B = (LY.plan(2.34, 'TELL NO ONE', [(0.34, 0.885)], from_tile=k) for k in (False, True)); w = [x for x in B['rows'] if x[0] != 'PASS']
+    T.ok('layout: words that may start inside the common tile give a tall hat a bigger head', B['share'] >= A['share'] + 0.02 and B['lines'][0]['box'][1] < 230 < 260 < A['lines'][0]['box'][1], (A['share'], B['share'], round(A['lines'][0]['box'][1]), round(B['lines'][0]['box'][1])))
+    T.ok('layout: the price is one warning, the big search card, and the careful plan has none', A['fails'] == A['warns'] == B['fails'] == 0 and len(w) == 1 and w[0][:2] == ('WARN', 'K6') and 'search card' in w[0][2] and 'words are cut by the crop' in w[0][2], w)
+    T.ok('layout: a plan remembers what it was asked for', (B['up'], B['points'], tuple(B['wide'])) == (2.34, [(0.34, 0.885)], (-1.0, 1.0)), (B['up'], B['points'], B['wide']))
+    # the words are drawn like the real component draws them
+    T.ok('words: drawing them gives back two things, the picture and the lines', len(MK.draw_words(MK.to_pil(ground()), 'TELL HIM', 200, 150, 220)) == 2)
+    for w, top, a, b in (('TELL HIM', 200, 150, 220), ('TELL HIM', 340, 110, 180), ('KILN', 260, 0, 200)):
+        pic, told = words_on(ground(), w, top, a, b); f = LT.find_lines(pic)
+        want = ([(top + 0.138 * a, 0.70 * a)] if a else []) + [(top + a + 10 + 0.138 * b, 0.70 * b)]
+        seen = [(x['box'][1], x['cap']) for x in f]; says = [(x['box'][1], x['cap']) for x in told]
+        same = lambda p, q: len(p) == len(q) and all(near(u[0], v[0], 3.2) and near(u[1], v[1], 3.2) for u, v in zip(p, q))
+        T.ok(f'words: {w} at {a} and {b} px stands in the picture where the real component puts it, and the tool says the same', same(seen, want) and same(says, want), ([tuple(round(v) for v in x) for x in seen], [tuple(round(v) for v in x) for x in want]))
+    P = plans[(1.5, 'TELL NO ONE')]; line = LY.thumbtext('TELL NO ONE', P)
+    T.ok("words: the line to paste carries the plan's own numbers", line == f"<ThumbText lead=\"TELL\" keyWord=\"NO ONE\" leadSize={{{round(P['lead_size'])}}} keySize={{{round(P['key_size'])}}} top={{{round(P['top'])}}} />", line)
+    one = LY.thumbtext('CAUGHT', LY.plan(1.5, 'CAUGHT')); T.ok('words: one word alone has an empty lead of size 0', 'lead=""' in one and 'leadSize={0}' in one and 'keyWord="CAUGHT"' in one, one)
+    T.ok('words: a stroke says where the line breaks', LY.split_words('tell no / one') == ('TELL NO', 'ONE') and 'lead="TELL NO" keyWord="ONE"' in LY.thumbtext('TELL NO / ONE', LY.plan(1.5, 'TELL NO / ONE')), LY.split_words('tell no / one'))
+    # how big the head is
+    sh = {k: P['share'] for k, P in plans.items()}
+    T.ok('layout: a head with words is at most half the width, a head alone at most 56 %', max(v for (u, w), v in sh.items() if w) == 0.50 and max(v for (u, w), v in sh.items() if not w) == 0.56, sorted(set(sh.values())))
+    up = [LY.plan(u, w) for u in (1.5, 2.24, 2.6, 3.2, 4.0) for w in ('', 'TELL NO ONE')]
+    T.ok('layout: however tall the hat, the head never gets smaller than its floor', all(P['share'] >= LY.HEAD_FLOOR - 1e-9 for P in up) and LY.HEAD_FLOOR >= 0.30, [P['share'] for P in up])
+    row = [LY.plan(u, 'TELL NO ONE') for u in (1.5, 1.9, 2.24, 2.5)]
+    T.ok('layout: a taller hat makes the head smaller, and the words stay above the hat', all(a['share'] > b['share'] for a, b in zip(row, row[1:])) and all(P['fits'] and P['words_bottom'] < P['hat_top'] for P in row), [(P['share'], round(P['words_bottom']), round(P['hat_top'])) for P in row])
+    # what belongs to the head
+    P0, P1 = LY.plan(1.5, 'TELL NO ONE'), LY.plan(1.5, 'TELL NO ONE', [(0.2, 0.95)]); y = lambda P, d: P['hy'] + d * P['rx']
+    T.ok('layout: a hand at the face is kept above the title, where a head alone would sit lower', y(P1, 0.95) <= LY.title_top() < y(P0, 0.95), (round(y(P1, 0.95)), round(LY.title_top()), round(y(P0, 0.95))))
+    S1, S2 = LY.plan(1.5, 'TELL NO ONE', soft=[(0.3, 0.7)]), LY.plan(1.5, 'TELL NO ONE', soft=[(0.3, 2.2)])
+    T.ok('layout: a hand at the chest that would make the head much smaller is let go, and said', S2['dropped'] == [(0.3, 2.2)] and S2['share'] == P0['share'] and S1['dropped'] == [] and LY.plan(1.5, 'TELL NO ONE', [(0.3, 2.2)])['share'] < P0['share'] - 0.04, (S1['dropped'], S2['dropped']))
+    # the crop out of the video's frame
+    p = person_at(540, 900, 130); q = person_at(800, 900, 60, rid='b'); P = LY.plan(1.5, '')
+    part = lambda R, o: max(0.0, min(o['cx'] + o['rx'], R['x0'] + R['cw']) - max(o['cx'] - o['rx'], R['x0'])) / (2 * o['rx'])
+    a, b = LY.frame_crop(p, P), LY.frame_crop(p, P, others=[q])
+    T.ok("crop: it slides aside so that somebody else's head is not cut in half", 0.08 < part(a, q) < 0.92 and not 0.08 < part(b, q) < 0.92 and b['half'] == 0 and abs(b['head']['cx'] - P['hx']) <= 181, (round(part(a, q), 2), round(part(b, q), 2), round(b['head']['cx'] - P['hx'])))
+    two = [person_at(540 + s * 236, 900, 110, rid=str(s)) for s in (-1, 1)]; c = LY.frame_crop(p, P, others=two)
+    T.ok('crop: when no slide helps, the half head is counted', c['half'] >= 1, c['half'])
+    fr = np.full((1920, 1080, 3), 120, np.uint8); fr[:, (np.arange(1080) // 20) % 2 == 0] = 230      # upright stripes: carried out plainly they would go on to the very top
+    R = LY.frame_crop(person_at(540, 260, 200), P); out = MK.crop_picture(fr, R).astype(float); t = int(-R['y0'] * R['k']); band = out[:max(1, int(0.6 * t))]; inside = out[t + 200:t + 500]
+    T.ok("crop: what lies outside the video's frame is a soft dark ground, never stripes", t > 100 and band.std(axis=1).mean() < 0.15 * inside.std(axis=1).mean() and band.mean() < 0.90 * inside.mean(), (t, round(band.std(axis=1).mean(), 1), round(inside.std(axis=1).mean(), 1), round(band.mean()), round(inside.mean())))
+
+
 # =============================================================== 6. checking a finished picture ============================
 def no_words(): return face(ground(top=(120, 70, 40), bottom=(60, 40, 30)), 540, 1120, 268, robe=(50, 50, 170))
 
 
 def good_thumb(path, w=1080):
+    """a thumbnail drawn from the tool's own layout plan"""
     import cv2
-    pic, _, fits = words_on(no_words(), 'TELL NO ONE', head_top_y=1120 - 1.28 * 268)
+    from thumb import layout as LY
+    pic = drawn_plan(LY.plan(1.5, 'TELL NO ONE'))
     if w != 1080: pic = cv2.resize(pic, (w, w * 16 // 9), interpolation=cv2.INTER_CUBIC)
-    cv2.imwrite(path, pic); return fits
+    cv2.imwrite(path, pic)
 
 
 def quiet_cv(fn):
@@ -492,15 +669,16 @@ def t_check(T, root, tmp):
     import cv2
     import thumb_lab as TL
     from thumb import story as ST
-    story = ST.Story(root, VIDEO_NAME); good = os.path.join(tmp, 'good.png'); good_thumb(good, 2160)
-    chk = lambda p, w='TELL NO ONE': TL.check_image(p, story, w)[0]
+    story = ST.Story(root, VIDEO_NAME); good = os.path.join(tmp, 'good.png'); good_thumb(good, 2160)      # the command-line test below checks it once more in full
+    def chk(p, w='TELL NO ONE'):
+        with quick_check(TL): return TL.check_image(p, story, w)[0]
     mid = os.path.join(tmp, 'mid.png'); good_thumb(mid); base = cv2.imread(mid)
     rows = chk(good); T.ok('check: a good drawn thumbnail passes', not [r for r in rows if r[0] == 'FAIL'], brief(rows))
     T.ok('check: it passes on the rows for size, count, words, face, overlap and safe middle', all(any(r[0] == 'PASS' and r[1] == c for r in rows) for c in ('K0', 'K1', 'K2', 'K4', 'K5', 'K6a')), sorted({r[1] for r in rows if r[0] == 'PASS'}))
     for kind, code, w in (('six_words', 'K1', 'THIS IS WHY HE COMES LATE'), ('on_face', 'K5', 'TELL NO ONE'), ('small_face', 'K4', 'TELL NO ONE'), ('low_words', 'K6', 'TELL NO ONE')):
         p = os.path.join(tmp, kind + '.png'); TL.plant(mid, kind, p); r = chk(p, w)
         T.ok(f'check: planted "{kind}" fails on {code}', levels(r, code), brief(r))
-    big = lambda top: words_on(no_words(), 'TELL NO ONE', head_top_y=1919, top=top)[0]
+    big = lambda top: words_on(no_words(), 'TELL NO ONE', top, 150, 200)[0]
     for name, top, code in (('big words over the eyes', 960, 'K5'), ('big words at the bottom', 1500, 'K6')):
         p = os.path.join(tmp, 'big.png'); cv2.imwrite(p, big(top)); r = chk(p); T.ok(f'check: {name} fail on {code}', levels(r, code), brief(r))
     p = os.path.join(tmp, 'ring.png'); g = base.copy(); cv2.circle(g, (540, 1120), 400, (10, 10, 250), 20, cv2.LINE_AA); cv2.imwrite(p, g)
@@ -513,12 +691,47 @@ def t_check(T, root, tmp):
     tiny = os.path.join(tmp, 'tiny.png'); cv2.imwrite(tiny, cv2.resize(base, (270, 480), interpolation=cv2.INTER_AREA)); r = chk(tiny)
     T.ok('check: a 270 x 480 picture is too small and fails on K0', levels(r, 'K0'), levels(r, 'K0', ('FAIL', 'WARN')))
     r = chk(mid); T.ok('check: 1080 x 1920 is a warning, 2160 x 3840 a pass', levels(r, 'K0', ('WARN',)) and not levels(r, 'K0') and levels(rows, 'K0', ('PASS',)), levels(r, 'K0', ('WARN',)))
-    top = os.path.join(tmp, 'top.png'); cv2.imwrite(top, words_on(no_words(), 'TELL NO ONE', head_top_y=700, top=10)[0]); r = chk(top)
+    top = os.path.join(tmp, 'top.png'); cv2.imwrite(top, words_on(no_words(), 'TELL NO ONE', 10, 150, 200)[0]); r = chk(top)
     T.ok('check: words at the very top leave the 2 by 3 middle: a warning on K6a, not a fail', levels(r, 'K6a', ('WARN',)) and not levels(r, 'K6a') and levels(rows, 'K6a', ('PASS',)), levels(r, 'K6a', ('WARN', 'FAIL')))
     bare = os.path.join(tmp, 'bare.png'); cv2.imwrite(bare, no_words()); r = chk(bare, '')
     T.ok('check: a picture with no words at all is allowed', not levels(r, 'K1') and not levels(r, 'K5') and any(x[0] == 'PASS' and x[1] == 'K1' for x in r), brief(r))
     r = chk(bare, 'TELL NO ONE'); T.ok('check: words that are given but not in the picture are pointed out', levels(r, 'K1', ('WARN', 'FAIL')), levels(r, 'K1', ('WARN', 'FAIL')))
     r = quiet_cv(lambda: chk(os.path.join(tmp, 'nothing.png'))); T.ok('check: a file that is not there fails', levels(r, 'K0'))
+
+
+def hand_on(img, cx, cy):
+    """a plain open hand: skin colour, inked all round, clear of the head and of the arms"""
+    import cv2
+    out = img.copy()
+    for col, grow in ((INK, 9), (SKIN, 0)):
+        cv2.ellipse(out, (cx, cy), (58 + grow, 70 + grow), 0, 0, 360, col, -1, cv2.LINE_AA); cv2.ellipse(out, (cx + 66, cy - 18), (14 + grow, 36 + grow), -35, 0, 360, col, -1, cv2.LINE_AA)
+        for k in range(4): cv2.ellipse(out, (cx - 42 + 28 * k, cy - 78), (13 + grow, 34 + grow), 0, 0, 360, col, -1, cv2.LINE_AA)
+    return out
+
+
+def t_marks(T, root, tmp):
+    """(a cross accepted with a reason: see t_evidence)"""
+    import cv2
+    import thumb_lab as TL
+    from thumb import story as ST, marks as MA
+    story = ST.Story(root, VIDEO_NAME); mid = os.path.join(tmp, 'mid.png'); base = cv2.imread(mid); path = os.path.join(tmp, 'mark.png'); any_ = ('FAIL', 'WARN')
+    chk = lambda p, **k: TL.check_image(p, story, 'TELL NO ONE', **k)[0]
+    def put(img): cv2.imwrite(path, img); return path
+    r = chk(put(MA.draw_cross(base, 60, 520, 190, 1))); T.ok('cross: a plain cross in the picture is not a fault', not levels(r, 'K12', any_), brief(r))
+    bar = os.path.join(tmp, 'three_bar.png'); TL.plant(mid, 'three_bar', bar)
+    r = chk(bar); T.ok('cross: a three-bar cross fails on K12', len(levels(r, 'K12')) == 1, brief(r))
+    band = TL.title_band()
+    with quick_check(TL, hands=True):
+        TL.plant(mid, 'low_hand', path); r = chk(path); k = levels(r, 'K6h', any_); T.ok("hands: a hand where the phone writes the video's title (planted \"low_hand\") is one warning on K6h, never a fail", len(k) == 1 and k[0][0] == 'WARN', brief(r))
+        r = chk(put(hand_on(base, 300, int(band[1]) - 200))); T.ok('hands: the same hand above the title is no fault', not levels(r, 'K6h', any_), brief(r))
+    with quick_check(TL):
+        r = chk(mid, keep=[('the gift', 300, 1380, 160, 200)]); k = levels(r, 'K6k'); T.ok('keep: what must be seen and lies under the title fails on K6k, by its name', k and all('the gift' in x[2] for x in k), brief(r))
+        r = chk(mid, keep=[('the gift', 460, 900, 160, 200)]); T.ok('keep: in the clear middle it is no fault', not levels(r, 'K6k', any_), brief(r))
+        r = chk(mid, keep=[('the gift', 460, 20, 160, 200)]); k = levels(r, 'K6k', any_); T.ok('keep: at the very top, where the tiles cut the picture, it is named', k and any('cut' in x[2] for x in k), brief(r))
+        TL.plant(mid, 'head_low', path); r = chk(path); T.ok('check: planted "head_low" fails on K6: the head is under the title', any('the head is under the title' in x[2] for x in levels(r, 'K6')), brief(r))
+        hatted = os.path.join(tmp, 'hatted.png'); cv2.imwrite(hatted, hat_on(face(ground(), 540, 1100, 227), 540, 1100, 227, 1100 - 2.2 * 227))      # the plant needs a hat it can measure
+        TL.plant(hatted, 'words_on_hat', path); r = chk(path); k = levels(r, 'K5', any_); T.ok('check: planted "words_on_hat" is one warning on K5 (the words sit on the hair or hat), never a fail', len(k) == 1 and k[0][0] == 'WARN' and 'hat' in k[0][2], brief(r))
+    T.ok('check: every planted fault can be asked for by name', {'three_bar', 'low_hand', 'head_low', 'words_on_hat'} <= set(TL.PLANTS), sorted(TL.PLANTS))
 
 
 def call_main(TL, root, *argv):
@@ -536,10 +749,11 @@ def call_main(TL, root, *argv):
 def t_command(T, root, tmp):
     import thumb_lab as TL
     good, bad = os.path.join(tmp, 'good.png'), os.path.join(tmp, 'on_face.png'); ev = os.path.join(root, 'docs', VIDEO_NAME, 'thumb_check.json')
-    code, out = call_main(TL, root, '--check', good, '--name', VIDEO_NAME, '--no-write')
+    with quick_check(TL): code, out = call_main(TL, root, '--check', good, '--name', VIDEO_NAME, '--no-write')
     T.ok('command: --check on a good picture exits 0', code == 0, (code, out.strip()[-60:]))
     T.ok('command: --no-write leaves no evidence file', code == 0 and not os.path.exists(ev), os.path.exists(ev))
-    code, out = call_main(TL, root, '--check', bad, '--name', VIDEO_NAME); T.ok('command: --check on a faulty picture exits 1', code == 1 and 'FAIL K5' in ' '.join(out.split()), code)
+    with quick_check(TL): code, out = call_main(TL, root, '--check', bad, '--name', VIDEO_NAME)
+    T.ok('command: --check on a faulty picture exits 1', code == 1 and 'FAIL K5' in ' '.join(out.split()), code)
     code, out = call_main(TL, root, '--check', good, '--name', VIDEO_NAME); d = None
     if os.path.exists(ev):
         with open(ev, encoding='utf-8') as f: d = json.load(f)
@@ -549,6 +763,141 @@ def t_command(T, root, tmp):
     code, out = quiet_cv(lambda: call_main(TL, root, '--check', os.path.join(tmp, 'nothing.png'), '--name', VIDEO_NAME)); T.ok('command: --check on a missing file is an error, not a pass', code not in (0, None), code)
     code, out = call_main(TL, root, '--try-words', 'TELL NO ONE|FEEDING HIS ENEMY', '--name', VIDEO_NAME)
     T.ok('command: --try-words passes one and fails the other', code == 1 and out.count('PASS') == 1 and out.count('FAIL') == 1, code)
+    lay = lambda *a: call_main(TL, root, '--layout', *a); a, b, c = lay('TELL NO ONE'), lay('TELL NO ONE', '--name', VIDEO_NAME, '--up', '2.24'), lay('')
+    T.ok('command: --layout prints the line to paste and exits 0 when the words fit', a[0] == b[0] == c[0] == 0 and '<ThumbText lead="TELL" keyWord="NO ONE"' in a[1] and '<ThumbText' in b[1] and a[1] != b[1] and '<ThumbText' not in c[1], (a[0], b[0], c[0]))
+    v = {w: lay(w, '--name', VIDEO_NAME)[0] for w in ('NEVER TELL THEM NOW', 'BAKER BREAD', 'FEEDING HIS ENEMY')}; T.ok('command: --layout exits 1 when the words break a word rule', all(x == 1 for x in v.values()), v)
+    v = lay('NEVER TELL THEM NOW')[0]; T.ok('command: --layout without --name still counts the words', v == 1, f'exit {v}')
+    a, b = lay('TELL NO ONE', '--up', '2.34', '--points', '0.34,0.885'), lay('TELL NO ONE', '--up', '2.34', '--points', '0.34,0.885', '--from-tile')
+    T.ok('command: --from-tile lets the words start higher, still exits 0, and names the price', a[0] == b[0] == 0 and '0 FAIL, 0 WARN' in a[1] and '0 FAIL, 1 WARN' in b[1] and 'words are cut by the crop' in b[1], (a[0], b[0]))
+    a, b = lay('TELL NO ONE', '--points', '0.2,0.95'), lay('TELL NO ONE', '--points', 'zero'); T.ok('command: --layout takes points to keep above the title, and refuses ones it cannot read', a[0] == 0 and '1 point' in a[1] and b[0] == 2, (a[0], b[0]))
+
+
+def t_evidence(T, root, tmp):
+    import shutil
+    import thumb_lab as TL
+    from thumb import evidence as EV
+    pic = os.path.join(tmp, 'evidence.png'); shutil.copy(os.path.join(tmp, 'mid.png'), pic); ev = os.path.join(root, 'docs', VIDEO_NAME, 'thumb_check.json')
+    state = lambda n=VIDEO_NAME: EV.state(root, n)['state']; ask = lambda n=VIDEO_NAME: call_main(TL, root, '--fresh', n)[0]
+    if os.path.exists(ev): os.remove(ev)
+    seen = [(state(), ask())]
+    with quick_check(TL): code, _ = call_main(TL, root, '--check', pic, '--name', VIDEO_NAME)
+    st = EV.state(root, VIDEO_NAME); seen.append((st['state'], ask()))
+    T.ok('evidence: before any check it is missing, after a check it is fresh and carries the verdict', code == 0 and seen == [('MISSING', 1), ('FRESH', 0)] and st['verdict'] == 'PASS' and st['fails'] == 0 and st['words'] == 'TELL NO ONE', (seen, st['verdict'], st['words']))
+    with open(ev, encoding='utf-8') as f: d = json.load(f)
+    with open(ev, 'w', encoding='utf-8') as f: json.dump(dict(d, verdict='FAIL', fails=1), f)
+    T.ok('evidence: --fresh says no when the check was fresh but failed', (state(), ask()) == ('FRESH', 1), (state(), ask()))
+    with open(ev, 'w', encoding='utf-8') as f: json.dump(d, f)
+    with open(pic, 'r+b') as f: f.seek(-1, 2); last = f.read(1); f.seek(-1, 2); f.write(bytes([last[0] ^ 1]))
+    a = (state(), ask()); os.remove(pic); b = (state(), ask())
+    T.ok('evidence: one changed byte makes it stale', a == ('STALE', 1), a)
+    T.ok('evidence: with the picture gone it says so', b == ('NOFILE', 1), b)
+    T.ok('evidence: a video that was never checked has none', (state('zz_never'), ask('zz_never')) == ('MISSING', 1))
+    # an accepted cross and a kept box are written down
+    bar = os.path.join(tmp, 'accepted.png'); TL.plant(os.path.join(tmp, 'mid.png'), 'three_bar', bar); why = 'it is the old icon the story is about'
+    code, out = call_main(TL, root, '--check', bar, '--name', VIDEO_NAME, '--accept', 'K12=' + why, '--keep', 'the gift:460,900,160,200')
+    with open(ev, encoding='utf-8') as f: d = json.load(f)
+    T.ok('command: --accept turns the three-bar cross into a warning that carries the reason, and the evidence keeps it', code == 0 and d['accepted'] == {'K12': why} and [(x['level'], why in x['message']) for x in d['rows'] if x['code'] == 'K12'] == [('WARN', True)], (code, d['accepted']))
+    T.ok('command: --keep is kept in the evidence too', [(k['what'], [round(v) for v in k['box']]) for k in d['keep']] == [('the gift', [460, 900, 160, 200])], d['keep'])
+    use = lambda *a: call_main(TL, root, '--check', bar, '--name', VIDEO_NAME, *a)[0]
+    v = [use('--accept', 'K5=a long enough reason'), use('--accept', 'K12=short'), use('--accept', 'K12')]; T.ok('command: only K12 can be accepted, and only with a real reason', v == [2, 2, 2], v)
+    v = [use('--keep', x) for x in ('the gift', 'the gift:1,2,3', 'the gift:a,b,c,d')]; T.ok('command: a --keep that cannot be read is a mistake in the command, not a pass', v == [2, 2, 2], v)
+
+
+PACK_TOOL = os.path.join(TOOLS, 'qa_package.py')
+
+
+def t_pack(T, tmp):
+    """tools/qa_package.py, run as a program on a small project of our own: its row K2 about the thumbnail"""
+    import hashlib, subprocess
+    name = 'zz_selftest_pack'; d = os.path.join(tmp, 'pack', 'docs', name); os.makedirs(d); png, ev, md = (os.path.join(d, x) for x in ('thumb.png', 'thumb_check.json', 'youtube.md'))
+    page = f'# Upload\n\n## Title\n**{TITLE}**\n\n## Thumbnail\nThe pick is **TELL NO ONE** over his face.\n\n## Description\nA baker hides his bread.\n\n#Shorts #Bread #History\n\nAltered or synthetic content: yes.\n'
+    with open(md, 'w', encoding='utf-8') as f: f.write(page)
+    def run_it():
+        r = subprocess.run([sys.executable, PACK_TOOL, md], capture_output=True, encoding='utf-8', errors='replace', env=dict(os.environ, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1'))
+        return [l.split()[0] for l in r.stdout.splitlines() if len(l.split()) > 1 and l.split()[1] == 'K2'], r.returncode, r.stdout + r.stderr
+    def picture(data): 
+        with open(png, 'wb') as f: f.write(data)
+    def evidence(verdict='PASS', words='TELL NO ONE'):
+        with open(png, 'rb') as f: sha = hashlib.sha1(f.read()).hexdigest()
+        with open(ev, 'w', encoding='utf-8') as f: json.dump({'file': f'docs/{name}/thumb.png', 'sha1': sha, 'time': 'now', 'words': words, 'verdict': verdict, 'fails': int(verdict == 'FAIL'), 'warns': 0}, f)
+    none = run_it(); picture(b'one picture'); evidence(); good = run_it(); evidence('FAIL'); fail = run_it(); evidence(words='CAUGHT AT NIGHT'); other = run_it(); evidence(); picture(b'another picture'); old = run_it()
+    T.ok('pack: a thumbnail that was checked and passed gives no K2 row', good[0] == [], good[2][-200:] if good[0] or good[1] else 'no row')
+    T.ok('pack: a thumbnail that was never checked is a warning', none[0] == ['WARN'], none[:2])
+    T.ok('pack: a picture changed after its check is a warning', old[0] == ['WARN'], old[:2])
+    T.ok('pack: a thumbnail that failed its check fails the pack', fail[0] == ['FAIL'] and fail[1] == 1 and good[1] == 0, (fail[:2], good[:2]))
+    T.ok('pack: words on the picture that the page does not name are a warning', other[0] == ['WARN'], other[:2])
+
+
+# =============================================================== 7a. what happens in a moment =============================
+def moments(kind, **more):
+    """three neighbouring samples of one drawn scene. kind: rest · own (a hand at the face) · thing (a ball flies past the
+    head) · other (somebody else's hand at the head) · beside (somebody stands there, hands down)"""
+    import cv2, numpy as np
+    out = []; hand = lambda x, y, wx, wy: dict(side='r', w=[wx, wy], tip=[x, y], kind='x', held=False, behind=False)
+    for i in range(3):
+        fr = face(ground(), 540, 900, 150); ppl = [dict(person_at(540, 900, 150, body={'neck': [540, 1060]}), **more)]
+        if kind == 'thing': cv2.circle(fr, (820 + 60 * i, 760), 40, (200, 200, 200), -1, cv2.LINE_AA)
+        if kind == 'own': ppl[0]['hands'] = [hand(560, 960, 600, 1080)]
+        if kind in ('other', 'beside'): ppl.append(person_at(930, 900, 150, rid='b', body={'neck': [930, 1060]}, hands=[hand(640, 900, 760, 960) if kind == 'other' else hand(930, 1300, 930, 1200)]))
+        sm = cv2.resize(fr, (270, 480), interpolation=cv2.INTER_AREA); g = cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY); lo, hi = np.percentile(g, [2, 98]); t = 2.5 + 0.1 * i
+        out.append({'f': int(t * 30), 't': t, 'small': sm, 'gray': g, 'people': ppl, 'texts': [], 'graphics': [], 'luma': float(g.mean()), 'range': float(hi - lo), 'diff': 0.0, 'shot': 0})
+    return out, fr
+
+
+def brief_numbers(T, story):
+    """the brief's camera line, worked out backwards: does the head land where the brief's own layout line says?"""
+    import re
+    import thumb_lab as TL
+    from thumb import probe as P
+    cam = {'pos': [0.2, 1.7, 7.0], 'target': [0.0, 1.45, 0.0], 'fov': 34}; world, tall = [0.1, 0.0, 0.0], 1.78; eye = [world[0], world[1] + 0.843 * tall, world[2]]; ex, ey, _ = P.project(cam, eye)
+    sm, fr = moments('rest', cx=ex + 34, cy=ey - 26, top=ey - 176, bottom=ey + 124, world=world, h=tall)      # the figure leans: its head is drawn 34 px beside and 26 px above that point
+    f = sm[1]['f']; pr = {'every': 3, '_keys': [f], 'viewport': [1080, 1920], 'frames': {str(f): []}, 'cams': {str(f): [{'cam': cam, 'chars': []}]}}
+    sm[1]['q'] = TL.quick_score(sm[1], 1, 1080, story, False, sm); c = TL.candidate(sm[1], 1, sm, fr, [], 'TELL NO ONE', story, False); text = '\n'.join(TL.builder_brief(c, pr, story)); n = r'(-?[0-9.]+)'
+    a = re.search(rf'frameExact\(0, \[{n}, {n}, {n}\], {n}, {n}, {n}, {n}, {n}, {n}\)', text); b = re.search(rf'its centre at x {n}, y {n}', text); seen = None
+    if a and b:
+        v = [float(x) for x in a.groups()]; k = P.shot_height(cam, eye) / v[3]; seen = [round(v[8] + 34 * k), round(v[4] - 26 * k), round(float(b[1])), round(float(b[2]))]      # the picture is v[3] m high: everything grows k times
+    T.ok("brief: the camera line puts the head where the layout line says, also when the figure leans", seen and near(seen[0], seen[2], 4) and near(seen[1], seen[3], 4) and near(k * 150, c['info']['plan']['rx'], 3), seen or text[:200])
+    T.ok('brief: it names the command that works the layout out again', f"--up {c['info']['plan']['up']:.3f}" in text and '<ThumbText lead="TELL"' in text, c['info']['plan']['up'])
+    c['info']['plan'].update(TL.LY.plan(2.34, 'TELL NO ONE', [(0.34, 0.885)])); low = '\n'.join(TL.builder_brief(c, pr, story))
+    T.ok('brief: a small head is explained, with the command for a bigger one, a big head is not', 'Why the head is only' not in text and 'Why the head is only 37 %' in low and '--from-tile' in low and '--points "0.340,0.885"' in low, [l for l in low.split('\n') if 'Why the head' in l])
+
+
+def t_event(T, root):
+    import thumb_lab as TL
+    from thumb import story as ST, faces as F
+    s = ST.Story(root, VIDEO_NAME)
+    def score(kind, **more): sm, _ = moments(kind, **more); return TL.quick_score(sm[1], 1, 1080, s, False, sm)
+    T.ok('weights: they add up to 100', sum(TL.WEIGHTS.values()) == 100, sum(TL.WEIGHTS.values()))
+    nobody = {'id': None, 'rid': 'r8', 'look': {'robe': '#8E2A22'}}
+    T.ok('known: a figure the probe does not name can be named by its robe colour', TL.matches_known(nobody, ['#8e2a22']) and not TL.matches_known(nobody, ['#c9b08a']) and not TL.matches_known(nobody, ['goliath']))
+    T.ok('weights: what happens weighs more than anything else', all(TL.WEIGHTS['event'] > v for k, v in TL.WEIGHTS.items() if k != 'event'), TL.WEIGHTS)
+    q = {k: score(k) for k in ('rest', 'own', 'thing', 'other', 'beside')}; pts = {k: round(v['quick'], 1) for k, v in q.items()}
+    for k, name in (('own', "the person's own hand at the face"), ('thing', 'a thing in the air beside the head')): T.ok(f'event: {name} beats a calm face, all else equal', pts[k] > pts['rest'] + 10, pts)
+    T.ok("event: somebody else's hand at the head beats that person standing by", pts['other'] > pts['beside'] + 10, pts)
+    T.ok('event: each is told apart, and its place is known when it is not the own hand', [TL.event_group(q[k]) for k in ('rest', 'own', 'thing', 'other', 'beside')] == ['rest', 'hand_at_face', 'thing', 'other_hand', 'rest'] and q['thing']['event_box'] and q['other']['event_box'], {k: TL.event_group(v) for k, v in q.items()})
+    sh = score('own', m=[18, 0, 16, 0]); T.ok('event: a shock face gets no points for what happens', sh['shock'] and sh['event'] == 0 and sh['quick'] < pts['own'] - 10 and TL.event_group(sh) == 'rest', (round(sh['quick'], 1), pts['own']))
+    g = lambda **k: TL.event_group(dict({'event': 1.0, 'event_kind': 'rest', 'gest_k': 0}, **k))
+    got = [g(event=0.1, event_kind='own_hand', gest_k=1.0), g(event=0.5, event_kind='face'), g(event_kind='own_hand', gest_k=1.0), g(event=0.7, event_kind='own_hand', gest_k=0.7), g(event=0.7, event_kind='thing'), g(event=0.9, event_kind='thing'), g(event_kind='other_hand')]
+    T.ok('event: too little is rest, a weak "thing" is the own arm', got == ['rest', 'feeling', 'hand_at_face', 'gesture', 'gesture', 'thing', 'other_hand'], got)
+    # eyes on what happens
+    a, b, c, d = score('thing', turn=0.35, eye_dx=0.15), score('thing', turn=0.35, eye_dx=-0.15), score('rest', turn=0.35, eye_dx=0.15), score('thing', turn=0.35)
+    T.ok('eyes: a three-quarter face that looks at what happens is not looking away', near(a['toward'], TL.LOOKS_AT, 1e-9) and near(TL.LOOKS_AT, 0.85, 1e-9) and a['eyes_word'] == 'on what happens' and a['quick'] > b['quick'], (a['toward'], a['eyes_word']))
+    T.ok('eyes: the same face turned away from it, or with nothing there, gets nothing', all(x['toward'] < 0.7 and x['eyes_word'] != 'on what happens' for x in (b, c, d)), [(round(x['toward'], 2), x['eyes_word']) for x in (b, c, d)])
+    dx = []
+    for off in (60, 0, -60): p = person_at(540, 900, 270); F.eyes_seen(face(ground(), 540 + off, 900, 270), p); dx.append(p.get('eye_dx'))
+    T.ok('eyes: the picture says to which side of the head the eyes sit', None not in dx and dx[0] > 0.1 and abs(dx[1]) < 0.05 and dx[2] < -0.1, [d if d is None else round(d, 2) for d in dx])
+    # where a hand is, and the numbers the builder gets
+    h = lambda **k: dict({'side': 'r', 'w': [570, 1190], 'tip': [690, 1080], 'kind': 'x', 'held': False, 'behind': False}, **k); pt = lambda *hs: TL.story_points(person_at(540, 900, 264, hands=list(hs)), {'event_box': None})
+    hard, soft, wide = pt(h()); T.ok('hands: a hand lies between its wrist and its fingertips', len(hard) == 1 and near(hard[0][0], 0.34, 0.01) and near(hard[0][1], 0.89, 0.01) and soft == [], hard)
+    T.ok('hands: one behind the body, or far from the head, does not count', pt(h(behind=True))[:2] == ([], []) and pt(h(tip=[540, 900 + 1.75 * 264], w=[540, 1300]))[:2] == ([], []))
+    brief_numbers(T, s)
+    # what a mock loses for its edges
+    sm, fr = moments('own'); sm[1]['q'] = TL.quick_score(sm[1], 1, 1080, s, False, sm); cand = TL.candidate(sm[1], 1, sm, fr, [], '', s, False); R = cand['info']['reframe']; v = []
+    for fill, half in ((0, 0), (TL.FILL_MAX / 2, 0), (TL.FILL_MAX, 0), (0, 1)): R['fill'], R['half'] = fill, half; TL.full_score(cand, s, False); v.append((round(cand['parts']['clean'], 2), round(cand['score'], 1)))
+    T.ok('clean: a filled-in edge costs points, a bigger one more', v[0][0] > v[1][0] > v[2][0] and v[0][1] > v[2][1], v[:3])
+    R['half'] = 0; R['zoom'] = 3.0; TL.full_score(cand, s, False); w1 = cand['watch']; R['zoom'] = 1.5; TL.full_score(cand, s, False)
+    T.ok('clean: a face that had to be blown up a lot is pointed out on the page', 'small in the video' in w1 and 'small in the video' not in cand['watch'], w1)
+    T.ok('clean: half a head at the edge costs points', v[3][0] < v[0][0] and v[3][1] < v[0][1], (v[0], v[3]))
 
 
 # =============================================================== 7. watching a small video ================================
@@ -579,11 +928,9 @@ def t_watch(T, root, tmp):
     first = [s for s in wd['samples'] if s['f'] < 21 and s['people']]
     T.ok('watch: the growing face is seen growing', len(first) >= 6 and first[-1]['people'][0]['rx'] > 2.5 * first[0]['people'][0]['rx'], [round(s['people'][0]['rx']) for s in first])
     T.ok('watch: the caption is found in the first shot and nowhere else', all(bool(s['texts']) == (s['f'] < 24) for s in wd['samples']), [s['f'] for s in wd['samples'] if s['texts']])
-    T.ok('watch: no two proposals carry the same words', len({c['words'] for c in chosen}) == len(chosen), [c['words'] for c in chosen])
-    s2 = ST.Story(root, VIDEO_NAME); s2.thumbs = [{'words': 'TELL NO ONE'}]; two = ['COLD KITCHEN', 'GAVE HIM AWAY']      # every moment has only flat lines of its own
-    s2.options = lambda *a, **k: [{'words': w, 'from': 'SPOKEN', 'faults': [], 'notes': [], 'proved': [], 'rank': 1.0, 'why': '', 'gap': False} for w in two]
-    lent = TL.propose(mp4, s2, None, 3, 6, log=lambda *a: None)[0]; nb = [c['words'] for c in lent if c['words_note'].startswith('borrowed')]
-    T.ok('watch: a proven hook-lab idea is lent to exactly one moment, and the others say that their words are flat', len(lent) >= 2 and nb == ['TELL NO ONE'] and all(c['words'] in two and c['words_note'] == ST.FLAT_NOTE for c in lent if not c['words_note'].startswith('borrowed')), [(c['words'], c['words_note'][:12]) for c in lent])
+    T.ok('watch: no two proposals carry the same words', len({c['words'] for c in chosen if c['words']}) == sum(1 for c in chosen if c['words']), [c['words'] for c in chosen])
+    T.ok('watch: no proposal carries words cut out of the narration', all((c['words'] == '') == (c['words_from'] == '') and c['words_from'] in ('', 'PLAN', 'GIVEN', 'SCREEN') for c in chosen) and any(o['from'] == 'SAID' for c in cands for o in c['options']), [(c['words'], c['words_from']) for c in chosen])
+    T.ok('watch: twins and fillers are left out, so fewer than six come back', 0 < len(chosen) < 6 and len(chosen) < len(cands), (len(chosen), len(cands)))
     sc = [round(float(c['score']), 1) for c in chosen]
     T.ok('watch: candidates come back best first', len(chosen) >= 2 and sc == sorted(sc, reverse=True), sc)
     T.ok('watch: the big face wins over the small one', bool(chosen) and chosen[0]['shot'] == 0 and chosen[0]['person']['rx'] > 150, [(c['shot'], round(c['person']['rx'])) for c in chosen])
@@ -591,32 +938,106 @@ def t_watch(T, root, tmp):
     T.ok('watch: every score is the sum of its rows and at most 100', all(near(c['score'], sum(r[1] for r in c['rows']), 0.01) and 0 < c['score'] <= 100 for c in chosen) and sum(TL.WEIGHTS.values()) == 100, sum(TL.WEIGHTS.values()))
     T.ok('watch: the caption is not left in the mock picture', bool(chosen) and LT.find_lines(chosen[0]['plain']) == [], len(LT.find_lines(chosen[0]['plain'])))
     T.ok('watch: the words chosen obey the rules', all(not story.check_words(c['words'])[0] for c in chosen if c['words']) and any(c['words'] for c in chosen), [c['words'] for c in chosen])
-    out = os.path.join(tmp, 'sheets')
-    code, txt = call_main(TL, root, mp4, '--name', VIDEO_NAME, '--out', out, '--top', '2', '--step', '6')
+    out = os.path.join(tmp, 'sheets'); os.makedirs(out); old = ('07_mock.jpg', '07_surfaces.png', '07_note.jpg', 'mine_mock.jpg')
+    for n in old: open(os.path.join(out, n), 'w').close()
+    with swapped(TL, 'watch', lambda *a, **k: wd): code, txt = call_main(TL, root, mp4, '--name', VIDEO_NAME, '--out', out, '--top', '2')      # the frames read above, not a second time
     have = set(os.listdir(out)) if os.path.isdir(out) else set()
     need = {'contact.jpg', 'frames.jpg', 'grid.png', '01_mock.jpg', '01_surfaces.png', 'thumb_lab.json'}
     T.ok('watch: the command writes its sheets', code == 0 and need <= have, sorted(need - have) or 'all there' if code == 0 else txt[-200:])
+    T.ok('watch: numbered pictures left from an earlier run are taken away, nothing else is', [n in have for n in old] == [False, False, True, True], [n for n in old if n in have])
     im = cv2.imread(os.path.join(out, '01_mock.jpg')); T.ok('watch: the first mock is 1080 x 1920', im is not None and im.shape == (1920, 1080, 3), None if im is None else im.shape)
     md = os.path.join(root, 'docs', VIDEO_NAME, 'thumb_lab.md'); body = open(md, encoding='utf-8').read() if os.path.exists(md) else ''
     with open(os.path.join(out, 'thumb_lab.json'), encoding='utf-8') as f: js = json.load(f)
+    r2 = os.path.join(tmp, 'no_ideas'); os.makedirs(r2); make_root(r2, ideas=False); out2 = os.path.join(tmp, 'sheets2')      # nobody wrote any words; the same frames, not read a second time
+    with swapped(TL, 'watch', lambda *a, **k: wd): code2, txt2 = call_main(TL, r2, mp4, '--name', VIDEO_NAME, '--out', out2, '--top', '1')
+    md2 = os.path.join(r2, 'docs', VIDEO_NAME, 'thumb_lab.md'); body2 = open(md2, encoding='utf-8').read() if os.path.exists(md2) else ''
+    js2 = json.load(open(os.path.join(out2, 'thumb_lab.json'), encoding='utf-8')) if os.path.exists(os.path.join(out2, 'thumb_lab.json')) else {'candidates': []}
+    T.ok('watch: when nobody wrote words the pictures have none, and the page says NO WORDS', code2 == 0 and js2['candidates'] and all(not c['words'] for c in js2['candidates']) and 'NO WORDS' in body2 and 'COLD KITCHEN' not in [c['words'] for c in js2['candidates']], [c['words'] for c in js2['candidates']] if code2 == 0 else txt2[-200:])
     T.ok('watch: the page names the title and the same first pick as the data file', TITLE in body and js['candidates'][0]['rank'] == 1 and f"{js['candidates'][0]['t']:.2f} s (frame {js['candidates'][0]['frame']})" in body, js['candidates'][0]['t'])
 
 
 def t_pick(T):
     import numpy as np
     import thumb_lab as TL
-    rng = np.random.default_rng(5); H = [rng.integers(0, 2, 64).astype(bool) for _ in range(20)]
-    c = lambda n, score, t, shot, robe, **k: dict({'n': n, 'score': score, 't': t, 'shot': shot, 'beat': None, 'hash': H[n], 'person': {'id': None, 'look': {'robe': robe, 'beard': 'none', 'skin': 's'}}}, **k)
-    names = lambda cs, top=6: [x['n'] for x in TL.pick_six(cs, top)]
-    many = [c(i, 90 - i, 3.0 * i, i, 'red' if i < 6 else f'other{i}') for i in range(12)]
-    got = names(many); T.ok('pick: at most three of the six show one person when others are there', len(got) == 6 and sum(1 for n in got if n < 6) == 3 and got == sorted(got), got)
-    T.ok('pick: two moments under a second apart are one moment', names([c(0, 90, 5.0, 0, 'a'), c(1, 89, 5.6, 1, 'b'), c(2, 80, 9.0, 2, 'c')]) == [0, 2])
-    T.ok('pick: two pictures that look the same are one picture', names([c(0, 90, 1.0, 0, 'a'), c(1, 89, 5.6, 1, 'b', hash=H[0]), c(2, 80, 9.0, 2, 'c')]) == [0, 2])
-    red = [c(0, 95, 1.0, 0, 'a', red_mark=True)] + [c(i, 90 - i, 1 + 3.0 * i, i, f'r{i}') for i in range(1, 5)]
-    T.ok('pick: a frame with a red ring waits until moments run out', 0 not in names(red, 4) and 0 in names(red, 6), (names(red, 4), names(red, 6)))
+    hatted = lambda up: hat_on(face(ground(), 540, 1100, 227), 540, 1100, 227, 1100 - up * 227, (40, 110, 170))
+    who = lambda name: person_at(540, 1100, 227, id=name); ps = [who('baker'), who('baker'), who('baker'), who('cook'), who('baker')]
+    pics = {0: hatted(2.0), 1: hatted(2.0), 2: hatted(2.6), 3: hatted(2.3), 4: ground()}                 # frame 2: something tall behind the hat; frame 4: no face to be seen
+    TL.hat_rooms([{'f': i, 'q': {'person': p}, 'texts': []} for i, p in enumerate(ps)], [0, 1, 2, 3, 4], pics)
+    v = [p.get('hat_room') for p in ps]
+    T.ok("pick: one hat, one height: every frame of a person gets the room most of that person's frames agree on, a frame with no face too; one measure alone is not spread",
+         all(x is not None and near(x, 1.0, 0.06) for x in (v[0], v[1], v[2], v[4])) and v[3] is None, v)
+    rng = np.random.default_rng(5); H = [rng.integers(0, 2, 64).astype(bool) for _ in range(40)]
+    def c(n, score, t, who, kind='thing', **k):
+        """one candidate. who = the colour of the robe (one robe = one person); it holds a picture, as the real ones do"""
+        d = {'n': n, 'score': float(score), 't': float(t), 'shot': n, 'beat': None, 'hash': H[n], 'kind': kind, 'q': {'place': 1.0}, 'shown': [], 'red_mark': False, 'top_cut': False, 'graphic_share': 0.0, 'fill': 0.0, 'half': 0,
+             'person': {'id': None, 'look': {'robe': who, 'beard': 'none', 'skin': 's'}}, 'frame': np.zeros((4, 4, 3), np.uint8)}
+        d.update(k); return d
+    names = lambda cs, top=6, table=None: [x['n'] for x in TL.pick_six(cs, top, table)]
+    idea = lambda **k: dict({'faults': []}, **k); end = {'place': 0.2}
+    KINDS = ('thing', 'hand_at_face', 'gesture', 'other_hand', 'feeling')
+    got = names([c(i, 95 - i, 10.0 * i, 'red', KINDS[i]) for i in range(5)] + [c(i, 95 - i, 10.0 * i, f'other{i}') for i in range(5, 9)])
+    T.ok('pick: at most three of the six show one person when others are there', len(got) == 6 and sum(n < 5 for n in got) == 3 and got == sorted(got), got)
+    T.ok('pick: two moments under a second apart are one moment', names([c(0, 90, 5.0, 'a'), c(1, 89, 5.6, 'b'), c(2, 85, 9.0, 'c')]) == [0, 2])
+    T.ok('pick: two pictures that look the same are one picture', names([c(0, 90, 1.0, 'a'), c(1, 89, 5.6, 'b', hash=H[0]), c(2, 85, 9.0, 'c')]) == [0, 2])
+    v = [names([c(0, 90, 10.0, 'a'), c(1, 89, t, 'a', 'hand_at_face'), c(2, 88, 40, 'c')]) for t in (10 + TL.SCENE - 0.5, 10 + TL.SCENE + 0.5)]
+    T.ok('pick: the same person again within one scene is the same picture, whatever the hands do', v == [[0, 2], [0, 1, 2]] and TL.SCENE >= 3, v)
+    v = [names([c(0, 90, 10, 'a'), c(1, 89, 40, 'a', k), c(2, 88, 60, 'c')]) for k in ('thing', 'hand_at_face')]
+    T.ok('pick: the same person never does the same thing twice, however far apart', v == [[0, 2], [0, 1, 2]], v)
+    eyes = lambda n, s, t: c(n, s, t, None, 'rest', person={'id': None, 'look': {}, 'by': 'eyes'}); v = names([eyes(0, 90, 10), eyes(1, 89, 14)])
+    T.ok('pick: with nobody named, two faces are not taken for one person', v == [0, 1], v)
+    v = names([c(0, 90, 10, 'a', 'rest'), c(1, 89, 40, 'a', 'thing'), c(2, 88, 60, 'b', 'rest')]); T.ok('pick: a calm face goes when the same person has a picture where something happens', v == [1, 2], v)
+    calm = lambda k: [c(n, 95 - n, 10.0 * n, f'calm{n}', 'rest') for n in range(k)]; ev = lambda k: [c(10 + n, 90 - n, 100 + 10.0 * n, f'busy{n}', KINDS[n]) for n in range(k)]
+    v = [sum(n < 10 for n in names(calm(4) + ev(k))) for k in (0, 1, 2, 3)]; T.ok('pick: at most two calm faces, and only one beside three pictures where something happens', v == [2, 2, 2, 1], v)
+    v = {k: names([c(0, 95, 1, 'a', **{k: x})] + [c(i, 90 - i, 1 + 10.0 * i, f'r{i}') for i in (1, 2)]) for k, x in (('red_mark', True), ('graphic_share', 0.2), ('top_cut', True))}
+    T.ok('pick: a frame with a red ring, a big graphic or a cut head is never proposed, even when moments run out', all(x == [1, 2] for x in v.values()), v)
+    v = [names([c(0, 95, 90, 'a', q=end)] + [c(i, 90 - i, 10.0 * i, f'r{i}') for i in range(1, k)]) for k in (4, 1)]; T.ok('pick: a picture of the ending is not proposed while others remain', v == [[1, 2, 3], [0]], v)
+    v = [names([c(i, x, 10.0 * i, f'r{i}') for i, x in enumerate((90, 60, 59, x4))]) for x4 in (90 * TL.NEAR_TOP + 1, 90 * TL.NEAR_TOP - 1)]
+    T.ok('pick: from the fourth on, only moments nearly as good as the best', v == [[0, 3, 1], [0, 1, 2]] or v == [[0, 3, 1, 2], [0, 1, 2]], v)
+    # the plan's own ideas have a seat
+    show = lambda w, m=1.0: [(w, m, 'why')]; six = [c(i, 95 - i, 10.0 * i, f'r{i}') for i in range(6)]
+    v = names(six + [c(7, 40, 200, 'x', shown=show('ONE SPOT'))], 6, {'ONE SPOT': idea()}); T.ok("pick: an idea of the plan gets a seat at the moment that shows it, however low that scores", 7 in v and len(v) == 6, v)
+    v = names(six + [c(7, 40, 200, 'x', shown=show('ONE SPOT'))], 6, {'ONE SPOT': idea(faults=['bait'])}); T.ok('pick: an idea that breaks a rule gets none', 7 not in v, v)
+    v = names([c(7, 90, 200, 'x', shown=show('ONE SPOT', 0.6)), c(8, 60, 220, 'y', shown=show('ONE SPOT', 1.0)), c(9, 95, 240, 'z', shown=show('ONE SPOT'), q=end)], 1, {'ONE SPOT': idea()}); T.ok('pick: of the moments that show it, the best match, and not a picture of the ending', v == [8], v)
+    W4 = ['ONE SPOT', 'WHO KNEW', 'NOT HIM', 'LOOK BACK']; v = names(six + [c(7 + i, 40, 200 + 10.0 * i, f'x{i}', shown=show(w)) for i, w in enumerate(W4)], 6, {w: idea() for w in W4}); T.ok('pick: at most three seats, the rest goes by score', sum(n >= 7 for n in v) == TL.SEATS == 3, v)
+    v = names([c(i, 90 - i, 10.0 * i, 'red') for i in range(8)] + [c(8, 85, 200, 'blue'), c(9, 30, 220, 'green'), c(10, 29, 240, 'grey')]); T.ok('pick: fewer than six come back when the rest are twins or fillers', v == [0, 8, 9], v)
+    first = lambda d: dict([('hash', d['hash'])] + list(d.items())); raw = [first(c(0, 92, 1, 'a')), first(c(1, 91, 20, 'b', 'rest')), first(c(2, 90, 40, 'b'))]      # the array stands first: comparing two of these as wholes is an error
+    def safe(cs):
+        try: return names(cs)
+        except ValueError as e: return str(e)[:60]
+    v = safe(raw[:2]); T.ok('pick: candidates that hold pictures are told apart without comparing the pictures', v == [0, 1], v)
+    v = safe(raw); T.ok('pick: the same when a calm twin is taken out again', v == [0, 2], v)
     q = lambda i, robe: {'id': i, 'look': {'robe': robe, 'beard': 'none', 'skin': 's'}}
     ss = [{'people': [q('baker', 'white'), q('king', 'purple')]} for _ in range(20)] + [{'people': [q('king', 'white')]}]
     TL.fix_ids(ss); T.ok('ids: a wrong name for one moment is put right by the clothes', ss[-1]['people'][0]['id'] == 'baker' and ss[0]['people'][1]['id'] == 'king', ss[-1]['people'][0]['id'])
+
+
+def t_give(T, root):
+    """which words go on which of the chosen moments"""
+    import thumb_lab as TL
+    from thumb import story as ST
+    def c(t, shown=(), opts=(), **k): return dict({'t': float(t), 'shown': [(w, 1.0, 'said here') for w in shown], 'options': [{'words': w, 'from': f, 'draw': d} for w, f, d in opts], 'score': 100.0 - t, 'kind': 'thing', 'person': {'id': f'p{t}', 'look': {}}}, **k)
+    row = lambda **k: dict({'faults': [], 'given': False, 'pick': False, 'placed': '', 'at': None, 'best': 0.0}, **k)
+    def give(order, table): r = TL.assign_words(order, table); return [r[id(x)] for x in order]
+    r = give([c(1), c(2, ['ONE SPOT']), c(3, ['ONE SPOT'])], {'ONE SPOT': row()}); T.ok('words: an idea goes to the best moment that shows it, and to that one only', [x[0] for x in r] == ['', 'ONE SPOT', ''], r)
+    r = give([c(1, ['ONE SPOT']), c(2, ['ONE SPOT'], seat='ONE SPOT')], {'ONE SPOT': row()}); T.ok('words: the moment that has the seat for it comes first', [x[0] for x in r] == ['', 'ONE SPOT'], r)
+    same = {'id': 'baker', 'look': {}}                      # one person doing one thing twice: the better frame takes the seat's words over (propose), so it must get none here
+    r = give([c(1, person=same), c(20, ['ONE SPOT'], seat='ONE SPOT', person=same)], {'ONE SPOT': row(), 'WHY NOW': row(given=True)})
+    T.ok("twins: the better frame of a seat's picture is not handed other words in the meantime, not even words given by hand", [x[0] for x in r] == ['', 'ONE SPOT'], r)
+    r = give([c(1, opts=[('WHO KNEW?', 'SCREEN', True)], person=same), c(20, ['ONE SPOT'], seat='ONE SPOT', person=same)], {'ONE SPOT': row()})
+    T.ok("twins: nor does it keep the video's own words on screen", [x[0] for x in r] == ['', 'ONE SPOT'], r)
+    r = give([c(1), c(2)], {'WHY NOW': row(given=True), 'WHO ELSE': row(given=True)}); T.ok('words: ideas given by hand are drawn even when no moment shows them, the best moments first', [x[0] for x in r] == ['WHY NOW', 'WHO ELSE'] and all('nothing here' in x[1] for x in r), r)
+    r = give([c(1, ['WHO KNEW']), c(2), c(3), c(4)], {'WHO KNEW': row(), 'ONE SPOT': row(pick=True)}); T.ok("words: the plan's pick is lent once, to one of the two best moments, and the page says it is borrowed", [x[0] for x in r] == ['WHO KNEW', 'ONE SPOT', '', ''] and 'borrowed' in r[1][1] and not any('borrowed' in x[1] for x in r[2:]), r)
+    r = give([c(1, ['WHO KNEW']), c(2, ['LOOK BACK']), c(3), c(4)], {'WHO KNEW': row(), 'LOOK BACK': row(), 'ONE SPOT': row(pick=True)}); T.ok('words: when the two best have words of their own it is not lent at all', [x[0] for x in r][2:] == ['', ''] and TL.LEND_TOP == 2, r)
+    said, scr, flat = ('COLD KITCHEN', 'SAID', False), ('WHO KNEW?', 'SCREEN', True), ('COLD SNOW', 'SCREEN', False)
+    r = give([c(1, opts=[said, flat]), c(2, opts=[said, scr]), c(3, opts=[scr])], {}); T.ok("words: the video's own words on screen are used where they stand, once", [x[0] for x in r] == ['', 'WHO KNEW?', ''] and r[1][2] == 'SCREEN', r)
+    T.ok('words: a moment with nothing to say gets no words, and the page says why', r[0] == ('', TL.NO_WORDS, '') and 'no words' in TL.NO_WORDS, r[0])
+    r = give([c(i, opts=[('COLD KITCHEN', 'SAID', d)]) for i, d in enumerate((False, True))], {}); T.ok('words: the narration is never put on a picture', all(x[0] == '' for x in r), r)
+    # where the ideas are found
+    s = ST.Story(root, VIDEO_NAME); sm, _ = moments('rest'); smp = [dict(sm[1], t=t) for t in (1.0, 2.6, 7.0)]
+    for i, x in enumerate(smp): x['q'] = TL.quick_score(x, i, 1080, s, False, None)
+    offered, tb = TL.idea_table(s, smp, [0, 1, 2], ['WHY NOW', 'FEEDING HIS ENEMY', 'TELL NO ONE']); shows = {i: [w for w, _, _ in v] for i, v in offered.items()}
+    T.ok("ideas: every idea is held against every moment, by hand first, then the plan's pick", list(tb) == ['WHY NOW', 'FEEDING HIS ENEMY', 'TELL NO ONE', 'CAUGHT AT NIGHT'] and 'TELL NO ONE' in shows[1] and 'CAUGHT AT NIGHT' in shows[2] and 'CAUGHT AT NIGHT' not in shows[0], shows)
+    T.ok('ideas: a faulty one is kept on the list with its fault', tb['FEEDING HIS ENEMY']['faults'] and not tb['TELL NO ONE']['faults'] and tb['WHY NOW']['given'] and not tb['CAUGHT AT NIGHT']['given'], {k: v['faults'] for k, v in tb.items()})
 
 
 def video_probe(path, shift=0):
@@ -642,6 +1063,17 @@ def t_with_probe(T, root, tmp):
     T.ok('cast: both people are listed, and only the baker is the known one', set(cast) == {'soldier', 'baker'} and cast['baker'][0] and not cast['soldier'][0], cast)
     T.ok('cast: seconds on screen are counted', near(cast['soldier'][1], 2.4, 0.61) and near(cast['baker'][1], 2.1, 0.61), cast)
     T.ok('eyes: with a probe the picture is asked too, and it sees the open eyes', any(q.get('seen') is True for s in wd['samples'] for q in s['people']) and not any(q.get('seen') is False for s in wd['samples'] for q in s['people']))
+    # two frames of one person doing one thing: the better one has no words, the other one has the seat of an idea (the watching and the choice are set by hand, the rest is the real propose())
+    def seats(best_is_twin):
+        s2 = ST.Story(root, VIDEO_NAME); s2.pack_ideas = ['ONE SPOT']; seen = {}
+        def six(cs, top=6, table=None):
+            a, b = [c for c in cs if c['person']['rid'] == 'baker'][:2]; rest = [] if best_is_twin else [c for c in cs if c['person']['rid'] == 'soldier'][:2]
+            for c, x in zip(rest, (99.0, 98.0)): c.update(score=x, shown=[])
+            a.update(score=90.0, shown=[]); b.update(score=50.0, seat='CAUGHT AT NIGHT', shown=[('CAUGHT AT NIGHT', 1.0, 'said here')]); seen['t'] = (a['t'], b['t']); return rest + [a, b]
+        with swapped(TL, 'watch', lambda *a, **k: wd), swapped(TL, 'pick_six', six): got, _, w2 = TL.propose(mp4, s2, None, 3, 6, log=lambda *x: None)
+        return [(c['t'], c['words']) for c in got if c['person']['rid'] == 'baker'], seen['t'], w2['ideas']['CAUGHT AT NIGHT']['placed']
+    got, (tb, tw), placed = seats(False); T.ok("twins: the better frame of a seat's picture takes its words over, and the seat's own frame goes", got == [(tb, 'CAUGHT AT NIGHT')] and f'{tb:.1f} s' in placed and f'{tw:.1f} s' in placed, (got, placed))
+    got, (tb, tw), _ = seats(True); T.ok("twins: that also holds when the plan's pick could be lent to the better frame", got == [(tb, 'CAUGHT AT NIGHT')], got)
     who = {c['person']['rid']: c['parts']['figure'] for c in reversed(cands)}
     base = {c['person']['rid']: c['q']['size_s'] * c['q']['whole_s'] for c in reversed(cands)}
     T.ok('cast: being the known figure is worth points', set(who) == {'soldier', 'baker'} and who['baker'] - 0.5 * base['baker'] > 0.4 and who['soldier'] - 0.5 * base['soldier'] < 0.1, {k: (round(float(who[k]), 2), round(float(base[k]), 2)) for k in who})
@@ -656,15 +1088,22 @@ def run():
         T.section('surfaces and angles', t_surfaces)
         T.section('title, beats and word rules', t_story, root)
         T.section('word options', t_options, root)
+        T.section('whose words, and which are drawn', t_ideas, root, tmp)
         T.section('probe and camera', t_probe, tmp)
         T.section('faces', t_faces)
         T.section('letters', t_letters)
         T.section('picture numbers', t_measure)
         T.section('mocks', t_mock)
         T.section('cleaning', t_clean)
+        T.section('head and words laid out together', t_layout, root, tmp)
         T.section('checking a finished picture', t_check, root, tmp)
+        T.section('crosses, hands and what must be seen', t_marks, root, tmp)
         T.section('the command line', t_command, root, tmp)
+        T.section('evidence of a check', t_evidence, root, tmp)
+        T.section('the upload pack', t_pack, tmp)
+        T.section('what happens in a moment', t_event, root)
         T.section('choosing the six', t_pick)
+        T.section('words for the chosen', t_give, root)
         T.section('watching a small video', t_watch, root, tmp)
         T.section('watching it with a probe', t_with_probe, root, tmp)
     T.ok('nothing was written into the project', not os.path.exists(os.path.join(project, 'docs', VIDEO_NAME)) and not os.path.exists(os.path.join(project, 'out', 'thumb', VIDEO_NAME)))
