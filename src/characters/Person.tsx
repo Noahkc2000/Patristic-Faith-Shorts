@@ -46,7 +46,17 @@ export const CharacterStyleContext = React.createContext<{proportion?: Proportio
   /** Ultra T10 (opt-in): how much of a true hand to draw. 'auto' picks by the hand's size on screen (rig scale x viewZoom):
    *  under 30 px 'far' (index + a three-finger mass + thumb, no inner detail), under 62 px 'mid' (no nails or creases), else 'full';
    *  thin lines never drop under about 1.5 px. `viewZoom` = the camera zoom of the shot when the scene scales the whole stage. */
-  handDetail?: 'auto' | 'full' | 'mid' | 'far'; viewZoom?: number}>({});
+  handDetail?: 'auto' | 'full' | 'mid' | 'far'; viewZoom?: number;
+  /** TOP-TIER PEOPLE (2026-12-24, all three opt-in and waiting for the owner's yes; nothing changes without them).
+   *  `gazeLook: 'read'` = the storybook eye SHOWS where it looks: the dark eye slides inside its own outline and a sliver of
+   *  eye-white opens on the side it looks away from (looking down, the upper lid comes down instead). Looking straight ahead
+   *  it is the eye of today. `shoeLook: 'formed'` = a plain shoe with a flat sole and a rounded toe in place of the dark oval
+   *  (robed people and the flesh-look bare leg; same place, same size, same colour). `limbLook: 'formed'` = the arm is ONE
+   *  limb with an elbow: a soft point on the outside of the bend, a crease on the inside, a forearm that swells and tapers,
+   *  a sleeve whose underside hangs. Guide: docs/research/TOPTIER_2026-12/04_PEOPLE_RESEARCH.md. */
+  gazeLook?: 'read'; shoeLook?: 'formed'; limbLook?: 'formed';
+  /** read by LampRig only (src/engine/Lampstand.tsx): 'natural' = free arms take a rest attitude, never mirror twins */
+  restLook?: 'natural'}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -868,6 +878,7 @@ export const Person: React.FC<PersonProps> = ({
   const sacN = Math.floor((t + seed * 0.7) / 1.6);
   const sacX = (life?.dart ? life.dart[0] : (rnd(seed * 31 + sacN) - 0.5) * 0.35) * (1 - eyesClosed);
   const sacY = (life?.dart ? life.dart[1] : (rnd(seed * 17 + sacN * 3) - 0.5) * 0.2) * (1 - eyesClosed);
+  const gazeUpDown = lookY, gazeSide = lookX;   // where the scene aimed the eyes, before the dart and the head's own pitch (used by gazeLook 'read')
   lookX = lookX + sacX;
   lookY = lookY + sacY + pitch * 0.6;
   const mouthOpen = talking && !viseme ? speech(t, seed) : 0;
@@ -1164,6 +1175,23 @@ export const Person: React.FC<PersonProps> = ({
     const fw = yb ? Math.max(0.24, Math.abs(Math.cos(yb.rad))) : 1 - 0.45 * Math.min(1, Math.abs(turn));   // feet closer together in a 3/4 view
     const fyx = yb ? yb.s * 18 * Math.abs(Math.sin(yb.rad)) * (0.7 + 0.3 * Math.cos(yb.rad)) : 0, frx = yb ? 12 * Math.abs(Math.sin(yb.rad)) : 0;   // side view: longer shoes, toes toward the face
     const col = look.feet ?? '#5a3a22';
+    // FORMED SHOE (opt-in `shoeLook: 'formed'`, top-tier people 2026-12-24). The foot was an ellipse: under a long robe only its
+    // round bottom showed, so a person stood on two dark balls. A plain shoe instead: a FLAT sole on the ground (it drops 3
+    // units toward the toe, which is nearer the camera), a rounded toe that points a little outward, a low instep that goes
+    // up under the hem or into the ankle, one darker sole line. Same place, same length, same colour (`look.feet`) and the
+    // same pivot when a walking foot rolls, so planted feet stay exactly where the walk planner put them. One shape for
+    // everyone (owner 2026-12-21: shoes "consistent with all people", "simple").
+    const formedShoe = styleCtx.shoeLook === 'formed';
+    const shoe = (cx: number, cy: number, toe: number, len = 36, key?: React.Key, rot?: string) => {
+      const a = len, b = len - 7, X = (v: number) => (cx + toe * v).toFixed(1), Y = (v: number) => (cy + v).toFixed(1);
+      const d = `M ${X(-b)} ${Y(12)} L ${X(a - 10)} ${Y(15)} Q ${X(a + 1)} ${Y(15.5)} ${X(a)} ${Y(6)} Q ${X(a - 4)} ${Y(-4)} ${X(9)} ${Y(-8)} Q ${X(-6)} ${Y(-12)} ${X(-17)} ${Y(-10)} Q ${X(-b - 6)} ${Y(-7)} ${X(-b - 3)} ${Y(5)} Q ${X(-b - 3)} ${Y(12)} ${X(-b)} ${Y(12)} Z`;
+      return (
+        <g key={key} transform={rot}>
+          <path d={d} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <path d={`M ${X(-b + 2)} ${Y(8)} L ${X(a - 9)} ${Y(10.6)}`} stroke="#000" strokeOpacity={0.3} strokeWidth={3} strokeLinecap="round" fill="none" />
+        </g>
+      );
+    };
     if (look.modern) {
       const pc = look.modern.pants, sc = look.modern.shoes ?? '#2A2A30';
       return (
@@ -1212,10 +1240,12 @@ export const Person: React.FC<PersonProps> = ({
                       </g>
                     );
                   })()}
-                  <ellipse cx={sd * 52 * fwS + fdx(k)} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />
+                  {formedShoe ? shoe(sd * 52 * fwS + fdx(k), -4 - lift(k), sd) : <ellipse cx={sd * 52 * fwS + fdx(k)} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />}
                   {/* a SANDAL, in the same family as the robed people's shoe (owner: "not exact same shoes but similar"): one thong
                       over the instep and one tie round the ankle, both thin and curved with the limb */}
-                  <path d={`M ${sd * 52 * fwS + fdx(k) - 24} ${-7 - lift(k)} Q ${sd * 52 * fwS + fdx(k)} ${-16 - lift(k)} ${sd * 52 * fwS + fdx(k) + 24} ${-7 - lift(k)}`} stroke={look.skinShade ?? '#A4744C'} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.95} />
+                  {formedShoe
+                    ? <path d={`M ${sd * 52 * fwS + fdx(k) - sd * 21} ${-8 - lift(k)} Q ${sd * 52 * fwS + fdx(k) + sd * 2} ${-15 - lift(k)} ${sd * 52 * fwS + fdx(k) + sd * 21} ${-3 - lift(k)}`} stroke={look.skinShade ?? '#A4744C'} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.95} />
+                    : <path d={`M ${sd * 52 * fwS + fdx(k) - 24} ${-7 - lift(k)} Q ${sd * 52 * fwS + fdx(k)} ${-16 - lift(k)} ${sd * 52 * fwS + fdx(k) + 24} ${-7 - lift(k)}`} stroke={look.skinShade ?? '#A4744C'} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.95} />}
                   <path d={`M ${P(0.84, -13.5)} Q ${(ax + dx * 0.9).toFixed(1)} ${(ay + dy * 0.9 + 5).toFixed(1)} ${P(0.84, 13.5)}`} stroke={col} strokeWidth={4} strokeLinecap="round" fill="none" />
                 </g>
               );
@@ -1293,7 +1323,10 @@ export const Person: React.FC<PersonProps> = ({
     const order = farSd === -1 ? [[-1, 0], [1, 1]] : farSd === 1 ? [[1, 1], [-1, 0]] : [[-1, 0], [1, 1]];
     return (
       <g>
-        {order.map(([sd, k]) => (
+        {order.map(([sd, k]) => formedShoe
+          ? shoe(sd * 52 * fw + fdx(k) + fyx, -4 - lift(k) + fdy(k) - (sd === farSd ? depth : 0), yb && Math.abs(Math.sin(yb.rad)) > 0.5 ? yb.s : sd, 36 + frx, sd,
+            feetOn ? `rotate(${feetTravel * fs(k).pitch} ${sd * 52 * fw + fdx(k)} ${-4 - lift(k) + fdy(k)})` : undefined)
+          : (
           <ellipse key={sd} cx={sd * 52 * fw + fdx(k) + fyx} cy={-4 - lift(k) + fdy(k) - (sd === farSd ? depth : 0)} rx={36 + frx} ry={15} fill={col} stroke={INK} strokeWidth={6}
             transform={feetOn ? `rotate(${feetTravel * fs(k).pitch} ${sd * 52 * fw + fdx(k)} ${-4 - lift(k) + fdy(k)})` : undefined} />
         ))}
@@ -1819,6 +1852,19 @@ export const Person: React.FC<PersonProps> = ({
         const sy = k * es * (almond ? 0.72 : deep ? 0.85 : 1);
         const closedArc = coverG > 0.82 && bsE > 0.3; // eyes closed in prayer / grief: a soft downward arc
         const happyArc = lower > 0.3 && bsE > 0.3;   // real smile: the eyes smile too (an upward arc)
+        // READABLE GAZE (opt-in `gazeLook: 'read'`, top-tier people 2026-12-24). The storybook eye is one dark oval, so a look to
+        // the side only slid both ovals 8 units and nobody could tell where a person was looking. People read the direction
+        // of a look from the dark-and-white balance inside the eye opening, so: the eye's OUTLINE stays where it is, the dark
+        // eye slides inside it toward what it looks at (up to 8 units) and a sliver of eye-white opens on the other side.
+        // Looking UP shows white below the dark eye; looking DOWN the upper lid comes down instead (a real lid follows the
+        // eye down). A dead band (under 0.2) keeps the small idle darts from flickering a white line; the dart then only
+        // nudges a look that is already clear. Straight ahead nothing is added: it is the eye of today. Never on blind eyes.
+        const gzOn = styleCtx.gazeLook === 'read' && !fc.blind;
+        const gzRamp = (v: number) => { const u = Math.max(0, Math.min(1, (Math.abs(v) - 0.2) / 0.4)); return (v < 0 ? -1 : 1) * u * u * (3 - 2 * u); };
+        const gzS = gzOn ? gzRamp(gazeSide + (lookSplit ? lookSplit[side < 0 ? 0 : 1] : 0)) : 0, gzV = gzOn ? gzRamp(gazeUpDown) : 0;
+        const gsx = gzS * 8 + (gzS !== 0 ? Math.max(-1, Math.min(1, (lookX - gazeSide) * 4)) * Math.abs(gzS) : 0), gsy = gzV < 0 ? gzV * 5 : 0;
+        const gzShow = gzOn && (Math.abs(gsx) > 0.05 || gsy < -0.05);
+        const coverR = gzV > 0 && gz <= 0 ? Math.min(0.8, cover + 0.3 * gzV) : cover;
         return (
           <g key={side}>
             {deep && <path d={`M ${ex - 26} ${cy2 - 14} Q ${ex} ${cy2 - 34} ${ex + 26} ${cy2 - 14}`} fill="none" stroke={look.skinShade} strokeWidth={9} strokeLinecap="round" />}
@@ -1829,17 +1875,31 @@ export const Person: React.FC<PersonProps> = ({
             ) : (
             <g transform={`translate(${px2} ${py2}) scale(${k * es} ${k * es * bsE * (almond ? 0.72 : deep ? 0.85 : 1)})`}>
               <clipPath id={`${uid}sbl${side}`}><ellipse cx={0} cy={0} rx={19.5} ry={23.5} /></clipPath>
+              {gzShow ? (
+                <>
+                  <clipPath id={`${uid}sbg${side}`}><ellipse cx={0} cy={0} rx={16.1} ry={20.1} /></clipPath>
+                  <ellipse cx={0} cy={0} rx={16} ry={20} fill="#FBF6EC" stroke="#2A1A12" strokeWidth={2} />
+                  <g clipPath={`url(#${uid}sbg${side})`}>
+                    <ellipse cx={gsx} cy={gsy} rx={17} ry={21} fill="#2A1A12" />
+                    <circle cx={5 + gsx * 0.55} cy={-7 + gsy * 0.55} r={6.5 * (0.45 + 0.55 * (fc.shine ?? 1)) * (1 + 0.32 * wet)} fill="#fff" opacity={0.55 + 0.45 * (fc.shine ?? 1)} />
+                    {(fc.shine ?? 1) > 0.6 && <circle cx={-6 + gsx * 0.55} cy={8 + gsy * 0.55} r={3} fill="#fff" opacity={0.8} />}
+                  </g>
+                </>
+              ) : (
+                <>
               <ellipse cx={0} cy={0} rx={17} ry={21} fill={fc.blind ? '#C9D0D4' : '#2A1A12'} stroke={fc.blind ? '#8E979C' : 'none'} strokeWidth={3} />
               {fc.blind && <ellipse cx={0} cy={2} rx={7} ry={8} fill="#A7B0B6" />}
               {!fc.blind && <circle cx={5} cy={-7} r={6.5 * (0.45 + 0.55 * (fc.shine ?? 1)) * (1 + 0.32 * wet)} fill="#fff" opacity={0.55 + 0.45 * (fc.shine ?? 1)} />}
               {(fc.shine ?? 1) > 0.6 && !fc.blind && <circle cx={-6} cy={8} r={3} fill="#fff" opacity={0.8} />}
+                </>
+              )}
               {wet > 0.02 && !fc.blind && <path d="M -13 10 Q 0 19 13 10" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" opacity={0.8 * wet} />}
               {wet > 0.02 && !fc.blind && <circle cx={-8} cy={-9} r={2.2} fill="#fff" opacity={0.7 * wet} />}
-              {(fc.lashes ?? 0) > 0 && cover < 0.5 && <path d={`M ${side * 13} -15 L ${side * 23} -22 M ${side * 16.5} -8 L ${side * 26} -12`} fill="none" stroke={INK} strokeWidth={3.6 / Math.max(0.5, sy)} strokeLinecap="round" opacity={fc.lashes} />}
-              {(cover > 0.02 || lowerX > 0.02) && (
+              {(fc.lashes ?? 0) > 0 && coverR < 0.5 && <path d={`M ${side * 13} -15 L ${side * 23} -22 M ${side * 16.5} -8 L ${side * 26} -12`} fill="none" stroke={INK} strokeWidth={3.6 / Math.max(0.5, sy)} strokeLinecap="round" opacity={fc.lashes} />}
+              {(coverR > 0.02 || lowerX > 0.02) && (
                 <g clipPath={`url(#${uid}sbl${side})`}>
-                  {cover > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + cover * 42} fill={look.skin} />
-                    <line x1={-24} x2={24} y1={-21 + cover * 42} y2={-21 + cover * 42} stroke={INK} strokeWidth={5 / Math.max(0.5, sy)} /></g>}
+                  {coverR > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + coverR * 42} fill={look.skin} />
+                    <line x1={-24} x2={24} y1={-21 + coverR * 42} y2={-21 + coverR * 42} stroke={INK} strokeWidth={5 / Math.max(0.5, sy)} /></g>}
                   {lowerX > 0.02 && <ellipse cx={0} cy={21 + lowRy - lowerX * 60} rx={26} ry={lowRy} fill={look.skin} stroke={INK} strokeWidth={4} />}
                 </g>
               )}
@@ -2839,6 +2899,48 @@ export const Person: React.FC<PersonProps> = ({
     };
     const upper = seg(S, A.E, ws, we);
     const fore = seg(A.E, W, we, ww);
+    // FORMED LIMB (opt-in `limbLook: 'formed'`, top-tier people 2026-12-24). The arm was two tapered bars with a disc over the
+    // joint, so a bent arm read as a bent hose. Here it is ONE outline: the outer line of the upper arm runs into the outer
+    // line of the forearm through a soft POINT (the elbow bone), the inner lines meet in a corner with a short CREASE running
+    // into the limb, a bare forearm swells below the elbow and tapers to the wrist, and the underside of a sleeve hangs a
+    // little when the bone under it is level. Straight against curve: the outer line of each bone is straight, the inner
+    // one is curved. Same joints, same widths at shoulder, elbow and wrist, so every solver, hand and held thing is unchanged.
+    // A very short (foreshortened) bone falls back to the old drawing.
+    const limbOne = (() => {
+      if (styleCtx.limbLook !== 'formed' || part === 'upper') return null;
+      const a1x = ex - S[0], a1y = ey - S[1], l1 = Math.hypot(a1x, a1y), a2x = W[0] - ex, a2y = W[1] - ey, l2 = Math.hypot(a2x, a2y);
+      if (l1 < 30 || l2 < 22) return null;
+      const d1: Pt = [a1x / l1, a1y / l1], d2: Pt = [a2x / l2, a2y / l2];
+      const cr = d1[0] * d2[1] - d1[1] * d2[0], dot = Math.max(-1, Math.min(1, d1[0] * d2[0] + d1[1] * d2[1]));
+      const os = cr < 0 ? 1 : -1;                                                 // which normal side is the OUTSIDE of the bend
+      const n1: Pt = [-d1[1] * os, d1[0] * os], n2: Pt = [-d2[1] * os, d2[0] * os];
+      const th = Math.acos(dot), mf = 1 / Math.max(0.42, Math.cos(th / 2));     // bend angle (0 = straight) and the corner's reach
+      const bl = Math.hypot(n1[0] + n2[0], n1[1] + n2[1]) || 1, bn: Pt = [(n1[0] + n2[0]) / bl, (n1[1] + n2[1]) / bl];
+      const bendK = Math.max(0, Math.min(1, (th - 0.22) / 0.7));                  // 0 under about 13 degrees, 1 from about 53
+      const Mo: Pt = [ex + bn[0] * we * Math.min(mf, 1.42), ey + bn[1] * we * Math.min(mf, 1.42)];
+      const Mi: Pt = [ex - bn[0] * we * Math.min(mf, 1.6), ey - bn[1] * we * Math.min(mf, 1.6)];
+      const r = we * (0.35 + 0.3 * bendK);
+      const bare = sleeve === 'bare', sagK = bare ? 0 : sleeve === 'wide' ? 7 : 4;
+      // how far each contour bulges: a bare limb's inner line carries the muscle; a sleeve hangs on whichever side faces the ground
+      const sag = (n: Pt, d: Pt, sign: number) => (n[1] * sign > 0.2 ? sagK * Math.abs(d[0]) * n[1] * sign : 0);
+      const gUo = sag(n1, d1, 1), gUi = (bare ? 2.2 : 1.2) + sag(n1, d1, -1), gFo = (bare ? 2.6 : 0.6) + sag(n2, d2, 1), gFi = (bare ? 2.2 : 1) + sag(n2, d2, -1);
+      const P = (q: Pt, n: Pt, w: number): Pt => [q[0] + n[0] * w, q[1] + n[1] * w];
+      const f = (q: Pt) => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`;
+      // a curve from A to B that bulges g along m, the bulge sitting `at` of the way along (0.5 = the middle)
+      const cv = (A0: Pt, B0: Pt, m: Pt, g: number, at = 0.5) => {
+        const c1: Pt = [A0[0] + (B0[0] - A0[0]) * at * 0.6 + m[0] * g * 1.5, A0[1] + (B0[1] - A0[1]) * at * 0.6 + m[1] * g * 1.5];
+        const c2: Pt = [A0[0] + (B0[0] - A0[0]) * Math.min(0.95, at + 0.35) + m[0] * g * 1.1, A0[1] + (B0[1] - A0[1]) * Math.min(0.95, at + 0.35) + m[1] * g * 1.1];
+        return `C ${f(c1)} ${f(c2)} ${f(B0)}`;
+      };
+      const So = P(S, n1, ws), Si = P(S, n1, -ws), Wo = P([W[0], W[1]], n2, ww), Wi = P([W[0], W[1]], n2, -ww);
+      const Ma: Pt = [Mo[0] - d1[0] * r, Mo[1] - d1[1] * r], Mb: Pt = [Mo[0] + d2[0] * r, Mo[1] + d2[1] * r];
+      const ni1: Pt = [-n1[0], -n1[1]], ni2: Pt = [-n2[0], -n2[1]];
+      const d = `M ${f(So)} ${cv(So, Ma, n1, gUo)} Q ${f(Mo)} ${f(Mb)} ${cv(Mb, Wo, n2, gFo, 0.3)} L ${f(Wi)} ${cv(Wi, Mi, ni2, gFi, 0.62)} ${cv(Mi, Si, ni1, gUi)} Z`;
+      // the crease: from the inner corner into the limb, longer the more the arm is bent; a sleeve gets a second, shorter fold
+      const cl = we * (0.55 + 0.75 * bendK), c0: Pt = [Mi[0] + bn[0] * 2.5, Mi[1] + bn[1] * 2.5], c1: Pt = [Mi[0] + bn[0] * cl - d1[0] * 3, Mi[1] + bn[1] * cl - d1[1] * 3];
+      const f2: Pt = [Mi[0] + bn[0] * cl * 0.62 + d2[0] * we * 0.75, Mi[1] + bn[1] * cl * 0.62 + d2[1] * we * 0.75];
+      return {d, bendK, crease: bendK > 0.04 ? `M ${f(c0)} L ${f(c1)}` : '', fold: !bare && bendK > 0.3 ? `M ${f([c0[0] + d2[0] * 4, c0[1] + d2[1] * 4])} L ${f(f2)}` : ''};
+    })();
     // the round deltoid cap: `arms: 'real'` slides it up the arm as the arm rises (no skin ball left in the armpit)
     const capC: Pt = (() => {
       if (!armsReal) return [S[0] - side * 2, S[1] + 4];
@@ -2881,14 +2983,17 @@ export const Person: React.FC<PersonProps> = ({
       <g key={side} {...pt(side < 0 ? 'armL' : 'armR')}>
         {/* the hand sits behind the sleeve cuff */}
         {!fleshBare && hand.back}
+        {limbOne ? <path d={limbOne.d} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" /> : <>
         <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <path d={fore} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
-        <circle cx={ex} cy={ey} r={we + OUT} fill={INK} />
+        <circle cx={ex} cy={ey} r={we + OUT} fill={INK} /></>}
         {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1 + OUT} fill={INK} />}
+        {limbOne ? <path d={limbOne.d} fill={col} /> : <>
         <path d={upper} fill={col} />
-        <path d={fore} fill={col} />
+        <path d={fore} fill={col} /></>}
         {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1} fill={col} />}
-        <circle cx={ex} cy={ey} r={we} fill={col} />
+        {!limbOne && <circle cx={ex} cy={ey} r={we} fill={col} />}
+        {limbOne && limbOne.crease && <path d={`${limbOne.crease} ${limbOne.fold}`} fill="none" stroke={sleeve === 'bare' ? '#3A1A0A' : INK} strokeWidth={sleeve === 'bare' ? 3 : 3.4} strokeLinecap="round" opacity={(sleeve === 'bare' ? 0.42 : 0.5) * Math.min(1, limbOne.bendK * 2.2)} />}
         {fleshBare && (() => {
           // flesh look: one shadow tone down the side of the bare arm away from the light (upper left), like the hand's
           const band = (P0: Pt, Q0: Pt, w0: number, w1: number) => {
@@ -3283,7 +3388,7 @@ export const Person: React.FC<PersonProps> = ({
             {hb && backHeadArt(true)}
             {!(hb && (look.head === 'headcloth' || look.head === 'mantle')) && headwear()}
           </>)}
-          {probe && <RigProbeMarks rid={uid} part="head" info={{back}} pts={{c: [0, HY], r: [HR, HY], t: [0, HY - HR], b: [0, HY + HR]}} />}
+          {probe && <RigProbeMarks rid={uid} part="head" info={{back, lx: gazeSide, ly: gazeUpDown, gaze: styleCtx.gazeLook}} pts={{c: [0, HY], r: [HR, HY], t: [0, HY - HR], b: [0, HY + HR]}} />}
         </g>
         {(() => {
           // AUTO beard layering (owner 2026-12-03): long beards fall in front of resting arms; raised hands in front of the chest stay on top.

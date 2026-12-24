@@ -1,0 +1,184 @@
+/* PEOPLE UPGRADE SHEET (top-tier people upgrade, 2026-12-24). A QA sheet, never part of a video.
+
+   Four looks that are BUILT and WAITING for the owner's yes, each shown TODAY against WITH THE SWITCH on the same figures:
+     page 0  eyes that show where they look      <LampstandStyle gaze="read">
+     page 1  rest attitudes (no twin arms)       <LampstandStyle rest="natural">  /  <LampRig rest="natural">
+     page 2  a formed shoe                       <LampstandStyle shoes="formed">
+     page 3  a formed limb (an arm with an elbow) <LampstandStyle limbs="formed">
+     page 4  all four together, holy figures included, at the sizes people have in a shot
+
+   One page per 100 frames:  GL=angle node tools/stills.mjs PeopleUpgradeSheet out/toptier/people/sheet 0,100,200,300,400 1
+   The pictures of the same switches inside REAL finished shots are made by PeopleDecisionShots (same folder). */
+import React from 'react';
+import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {type Look, type Pose, type HandKind} from '../../../characters/Person';
+import {CHRIST, MONK} from '../../../characters/cast';
+import {PETER_GOSPEL, GALILEAN_WOMAN, PHARISEE, FISHERMAN, JOHN_ELDER, SCRIBE, ROMAN_AUXILIARY, THEOTOKOS, ANDREW} from '../../../lore/loreCast';
+import {LampstandStyle, LampRig, lampLook, type LampRigProps} from '../../../engine/Lampstand';
+
+const INK = '#1B1611', RED = '#8E2A22', GREEN = '#1F5A32', BG = '#EDE3CC';
+const FONT = 'Montserrat, Arial, sans-serif';
+type P2 = [number, number];
+type StyleP = {gaze?: 'read'; shoes?: 'formed'; limbs?: 'formed'; rest?: 'natural'};
+type Fig = {look: Look; seed: number; holy?: boolean; turn?: number; aim?: P2; pose?: Pose; hands?: {l: P2; r: P2}; handShape?: {l?: HandKind; r?: HandKind};
+  note?: string; rest?: LampRigProps['rest']; pitch?: number};
+
+const T = (p: {x: number; y: number; s?: number; c?: string; w?: number; a?: 'start' | 'middle' | 'end'; children: React.ReactNode}) => (
+  <text x={p.x} y={p.y} textAnchor={p.a ?? 'middle'} fontFamily={FONT} fontWeight={p.w ?? 700} fontSize={p.s ?? 26} fill={p.c ?? INK}>{p.children}</text>
+);
+
+/** one figure, standing with its feet at (x, y) */
+const One: React.FC<{f: Fig; x: number; y: number; scale: number; t: number}> = ({f, x, y, scale, t}) => (
+  <LampRig look={lampLook(f.look)} x={x} y={y} scale={scale} t={t} seed={f.seed} holy={f.holy} turn={f.turn ?? 0} aim={f.aim} pose={f.pose} hands={f.hands}
+    handShape={f.handShape} rest={f.rest} pitch={f.pitch} life={{blink: 0}} shadow />
+);
+
+/** a row of figures; `clip` shows only a window of each (heads, feet) */
+const Row: React.FC<{figs: Fig[]; y: number; scale: number; t: number; style: StyleP; close?: boolean; x0?: number; x1?: number; label: string; labelC: string;
+  clip?: {top: number; h: number}; notes?: boolean}> = ({figs, y, scale, t, style, close, x0 = 60, x1 = 1020, label, labelC, clip, notes}) => {
+  const n = figs.length, dx = (x1 - x0) / n;
+  const id = `c${Math.round(y)}${label.length}`;
+  return (
+    <g>
+      <T x={x0 - 30} y={clip ? y - clip.top + 30 : y - 740 * scale - 18} a="start" s={24} c={labelC} w={800}>{label}</T>
+      {clip && <clipPath id={id}><rect x={0} y={y - clip.top} width={1080} height={clip.h} /></clipPath>}
+      <g clipPath={clip ? `url(#${id})` : undefined}>
+        <LampstandStyle close={close} {...style}>
+          {figs.map((f, i) => <One key={i} f={f} x={x0 + dx * (i + 0.5)} y={y} scale={scale} t={t} />)}
+        </LampstandStyle>
+      </g>
+      {notes && figs.map((f, i) => f.note ? <T key={`n${i}`} x={x0 + dx * (i + 0.5)} y={y + 30} s={17} w={600} c="#4A4238">{f.note}</T> : null)}
+    </g>
+  );
+};
+
+const Title: React.FC<{a: string; b: string}> = ({a, b}) => (
+  <g>
+    <rect x={0} y={0} width={1080} height={104} fill="#2A2420" />
+    <T x={540} y={46} s={34} c="#F4E9D0" w={800}>{a}</T>
+    <T x={540} y={84} s={21} c="#E6C65C" w={600}>{b}</T>
+  </g>
+);
+
+/* ---------------- page 0: gaze ---------------- */
+const GAZE_A: Fig[] = [-1, -0.5, 0, 0.5, 1].map((v, i) => ({look: [PETER_GOSPEL, GALILEAN_WOMAN, JOHN_ELDER, SCRIBE, ANDREW][i], seed: 3 + i, aim: [v, 0] as P2, note: v === 0 ? 'straight ahead' : `look ${v < 0 ? 'left' : 'right'} ${Math.abs(v)}`}));
+const GAZE_B: Fig[] = [
+  {look: GALILEAN_WOMAN, seed: 21, aim: [0, -0.9], note: 'eyes up'},
+  {look: PETER_GOSPEL, seed: 22, aim: [0, 0.9], note: 'eyes down'},
+  {look: SCRIBE, seed: 23, aim: [-0.8, -0.5], note: 'up and left'},
+  {look: JOHN_ELDER, seed: 24, turn: 0.4, aim: [0.8, 0], note: 'head and eyes right'},
+  {look: CHRIST, seed: 25, holy: true, aim: [0.7, 0], note: 'holy: calm, same eye'},
+];
+const GAZE_TWO: Fig[] = [
+  {look: PETER_GOSPEL, seed: 31, turn: 0.35, aim: [0.8, 0]},
+  {look: GALILEAN_WOMAN, seed: 32, turn: -0.35, aim: [-0.8, 0.1]},
+  {look: FISHERMAN, seed: 33, turn: 0.3, aim: [0.85, -0.5]},
+  {look: JOHN_ELDER, seed: 34, turn: -0.3, aim: [-0.85, 0.5]},
+];
+const PageGaze: React.FC = () => (
+  <g>
+    <Title a="1 · EYES THAT SHOW WHERE THEY LOOK" b='gaze="read"  ·  straight ahead it is the eye of today' />
+    <Row figs={GAZE_A} y={690} scale={0.62} t={2} style={{}} close label="TODAY" labelC={RED} clip={{top: 560, h: 300}} />
+    <Row figs={GAZE_A} y={1000} scale={0.62} t={2} style={{gaze: 'read'}} close label="WITH THE SWITCH" labelC={GREEN} clip={{top: 560, h: 300}} notes />
+    <Row figs={GAZE_B} y={1340} scale={0.62} t={2} style={{}} close label="TODAY" labelC={RED} clip={{top: 560, h: 300}} />
+    <Row figs={GAZE_B} y={1650} scale={0.62} t={2} style={{gaze: 'read'}} close label="WITH THE SWITCH" labelC={GREEN} clip={{top: 560, h: 300}} notes />
+    <T x={540} y={1722} s={22} w={800}>AT THE SIZE OF A SHOT: who is looking at whom?</T>
+    <g>
+      <LampstandStyle>{GAZE_TWO.map((f, i) => <One key={i} f={f} x={90 + i * 118 + (i > 1 ? 30 : 0)} y={1905} scale={0.23} t={2} />)}</LampstandStyle>
+      <LampstandStyle gaze="read">{GAZE_TWO.map((f, i) => <One key={i} f={f} x={590 + i * 118 + (i > 1 ? 30 : 0)} y={1905} scale={0.23} t={2} />)}</LampstandStyle>
+      <T x={280} y={1748} s={18} c={RED}>today</T><T x={780} y={1748} s={18} c={GREEN}>with the switch</T>
+    </g>
+  </g>
+);
+
+/* ---------------- page 1: rest ---------------- */
+const REST: Fig[] = [
+  {look: PHARISEE, seed: 41}, {look: PETER_GOSPEL, seed: 42}, {look: GALILEAN_WOMAN, seed: 43}, {look: JOHN_ELDER, seed: 44}, {look: SCRIBE, seed: 46}, {look: CHRIST, seed: 47, holy: true},
+];
+const REST_FIX: Fig[] = [
+  {look: PHARISEE, seed: 51, rest: {attitude: 'hang', side: 'l'}, note: 'hang'},
+  {look: PETER_GOSPEL, seed: 52, rest: {attitude: 'gather', side: 'l'}, note: 'gather the robe'},
+  {look: GALILEAN_WOMAN, seed: 53, rest: {attitude: 'sling', side: 'l'}, note: 'hand in the mantle'},
+  {look: JOHN_ELDER, seed: 54, rest: {attitude: 'sling', side: 'r'}, note: 'the other hand'},
+  {look: SCRIBE, seed: 55, rest: {attitude: 'gather', side: 'r'}, note: 'gather, other hand'},
+  {look: CHRIST, seed: 56, holy: true, rest: 'natural', note: 'holy: hang only'},
+];
+const PageRest: React.FC = () => (
+  <g>
+    <Title a="2 · ARMS THAT REST LIKE A PERSON'S" b='rest="natural"  ·  only when the scene gave the arms nothing to do' />
+    <Row figs={REST} y={540} scale={0.5} t={3} style={{}} label="TODAY: every arm hangs the same way, both sides alike" labelC={RED} />
+    <Row figs={REST} y={980} scale={0.5} t={3} style={{rest: 'natural'}} label="WITH THE SWITCH, at 3 seconds" labelC={GREEN} />
+    <Row figs={REST} y={1420} scale={0.5} t={13} style={{rest: 'natural'}} label="THE SAME PEOPLE at 13 seconds (each has changed once)" labelC={GREEN} />
+    <Row figs={REST_FIX} y={1860} scale={0.5} t={3} style={{}} label="THE THREE ATTITUDES, chosen by the scene" labelC={INK} notes />
+  </g>
+);
+
+/* ---------------- page 2: shoes ---------------- */
+const SHOES: Fig[] = [
+  {look: PETER_GOSPEL, seed: 61}, {look: GALILEAN_WOMAN, seed: 62}, {look: FISHERMAN, seed: 63}, {look: ROMAN_AUXILIARY, seed: 64}, {look: CHRIST, seed: 65, holy: true},
+];
+const PageShoes: React.FC = () => (
+  <g>
+    <Title a="3 · A SHOE THAT STANDS ON THE GROUND" b='shoes="formed"  ·  same place, same size, same colour' />
+    <Row figs={SHOES} y={600} scale={0.6} t={2} style={{}} label="TODAY: a dark oval" labelC={RED} />
+    <Row figs={SHOES} y={1110} scale={0.6} t={2} style={{shoes: 'formed'}} label="WITH THE SWITCH: a flat sole and a rounded toe" labelC={GREEN} />
+    <T x={540} y={1180} s={22} w={800}>THE FEET, CLOSE</T>
+    <Row figs={SHOES.slice(0, 3)} y={1470} scale={1.5} t={2} style={{}} close label="TODAY" labelC={RED} clip={{top: 250, h: 300}} x0={-40} x1={1120} />
+    <Row figs={SHOES.slice(0, 3)} y={1800} scale={1.5} t={2} style={{shoes: 'formed'}} close label="WITH THE SWITCH" labelC={GREEN} clip={{top: 250, h: 300}} x0={-40} x1={1120} />
+  </g>
+);
+
+/* ---------------- page 3: limbs ---------------- */
+const LIMBS: Fig[] = [
+  {look: PHARISEE, seed: 71, pose: 'explain', note: 'sleeve · explaining'},
+  {look: FISHERMAN, seed: 72, hands: {l: [-104, -222], r: [150, -330]}, handShape: {l: 'relaxed', r: 'palmUp'}, note: 'bare arm · offering'},
+  {look: MONK, seed: 73, pose: 'handOnHeart', note: 'wide sleeve · hand on heart'},
+  {look: PETER_GOSPEL, seed: 74, pose: 'stop', note: 'sleeve · palm raised'},
+  {look: ROMAN_AUXILIARY, seed: 75, hands: {l: [-150, -300], r: [108, -222]}, handShape: {l: 'fist', r: 'relaxed'}, note: 'bare arm · bent'},
+];
+const PageLimbs: React.FC = () => (
+  <g>
+    <Title a="4 · AN ARM WITH AN ELBOW" b='limbs="formed"  ·  one limb that bends, not two bars and a disc' />
+    <Row figs={LIMBS} y={600} scale={0.6} t={2} style={{}} label="TODAY" labelC={RED} />
+    <Row figs={LIMBS} y={1110} scale={0.6} t={2} style={{limbs: 'formed'}} label="WITH THE SWITCH" labelC={GREEN} notes />
+    <T x={540} y={1190} s={22} w={800}>THE ELBOWS, CLOSE</T>
+    <Row figs={[LIMBS[1], LIMBS[0], LIMBS[4]]} y={1900} scale={1.25} t={2} style={{}} close label="TODAY" labelC={RED} clip={{top: 690, h: 330}} x0={-10} x1={1090} />
+    <Row figs={[LIMBS[1], LIMBS[0], LIMBS[4]]} y={2240} scale={1.25} t={2} style={{limbs: 'formed'}} close label="WITH THE SWITCH" labelC={GREEN} clip={{top: 690, h: 330}} x0={-10} x1={1090} />
+  </g>
+);
+
+/* ---------------- page 4: all four ---------------- */
+const ALL: Fig[] = [
+  {look: CHRIST, seed: 81, holy: true, turn: 0.3, aim: [0.7, 0]},
+  {look: THEOTOKOS, seed: 82, holy: true, turn: -0.3, aim: [-0.7, 0.2]},
+  {look: PETER_GOSPEL, seed: 83, turn: 0.35, aim: [0.8, 0]},
+  {look: FISHERMAN, seed: 84, turn: -0.3, aim: [-0.8, 0], pose: 'explain'},
+  {look: GALILEAN_WOMAN, seed: 85, turn: -0.35, aim: [-0.8, 0.3]},
+];
+const ALL4: StyleP = {gaze: 'read', shoes: 'formed', limbs: 'formed', rest: 'natural'};
+const PageAll: React.FC = () => (
+  <g>
+    <Title a="5 · ALL FOUR TOGETHER" b="holy figures stay calm · the look stays simple and the same on everyone" />
+    <Row figs={ALL} y={620} scale={0.62} t={4} style={{}} label="TODAY" labelC={RED} />
+    <Row figs={ALL} y={1150} scale={0.62} t={4} style={ALL4} label="WITH ALL FOUR SWITCHES" labelC={GREEN} />
+    <T x={540} y={1230} s={22} w={800}>AT THE SIZE PEOPLE HAVE IN A WIDE SHOT (about 330 px tall)</T>
+    <Row figs={ALL} y={1560} scale={0.44} t={4} style={{}} label="TODAY" labelC={RED} />
+    <Row figs={ALL} y={1900} scale={0.44} t={4} style={ALL4} label="WITH ALL FOUR" labelC={GREEN} />
+  </g>
+);
+
+export const PEOPLE_UPGRADE_PAGES = 5;
+export const PeopleUpgradeSheet: React.FC = () => {
+  const page = Math.min(PEOPLE_UPGRADE_PAGES - 1, Math.floor(useCurrentFrame() / 100));
+  return (
+    <AbsoluteFill style={{backgroundColor: BG}}>
+      <svg width={1080} height={1920}>
+        {page === 0 && <PageGaze />}
+        {page === 1 && <PageRest />}
+        {page === 2 && <PageShoes />}
+        {page === 3 && <PageLimbs />}
+        {page === 4 && <PageAll />}
+      </svg>
+    </AbsoluteFill>
+  );
+};

@@ -24,6 +24,7 @@ import {proportionOf, personProportion, type ProportionName} from '../characters
 import {makeFaceLife, type FaceLifePlan} from './face/FaceLife';
 import {makeBlinkTrack, modesFromCues} from './face/BlinkModel';
 import {mannerismAt, mannerismPlan, type MannerismPlan, type MannerismOpts} from './motion/Mannerisms';
+import {restAt, type RestSpec} from './motion/RestAttitudes';
 import {type Wind} from './secondary/WindField';
 import {idleStance, stanceAt, type StanceKey} from './motion/Spine';
 import {useVideoConfig} from 'remotion';
@@ -55,15 +56,39 @@ export type LampstandStyleValue = typeof LAMPSTAND_STYLE;
 /** pick the hand size from how tall the figure is on screen (px, feet to crown) */
 export const lampStyleFor = (figurePx: number): LampstandStyleValue => (figurePx > 700 ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE);
 
+/** TOP-TIER PEOPLE (2026-12-24): four looks that are BUILT and WAITING for the owner's yes (docs/decisions/PENDING_SWITCHES.md).
+ *  Nothing uses them unless a scene asks: `<LampstandStyle gaze="read" shoes="formed" limbs="formed" rest="natural">`.
+ *  This is all four at once, as style-context fields (the sheets use it). */
+export const LAMPSTAND_PEOPLE2 = {gazeLook: 'read' as const, shoeLook: 'formed' as const, limbLook: 'formed' as const, restLook: 'natural' as const};
+
+/** PREVIEW (decision sheets only; never in a video). A sheet that wraps a FINISHED shot in this provider sees that shot with a
+ *  waiting switch turned on, without one character of the finished video being edited: `style` is merged into the style
+ *  context of every <LampstandStyle> inside, `proportion` replaces its proportion, `rig` may change the props of every
+ *  <LampRig> inside (add cloth, a stance, a turned body, a changed look). With no provider (every video) nothing happens. */
+export type LampPreview = {
+  style?: Partial<React.ContextType<typeof CharacterStyleContext>>;
+  proportion?: ProportionName | Proportion;
+  rig?: (p: LampRigProps) => LampRigProps;
+};
+export const LampstandPreviewContext = React.createContext<LampPreview | null>(null);
+
 /** `proportion` (Ultra T07, opt-in, waiting for the owner's pick): 'grown' | 'adult' | 'tall' or your own bundle. It changes how
- *  grown-up every figure inside reads (head against body, neck, shoulders, arms, hands, feet); LampRig keeps the figure's height. */
-export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; proportion?: ProportionName | Proportion; hands?: 'flesh' | 'classic'; children: React.ReactNode}> = ({close, figurePx, proportion, hands = 'flesh', children}) => {
+ *  grown-up every figure inside reads (head against body, neck, shoulders, arms, hands, feet); LampRig keeps the figure's height.
+ *  `gaze` / `shoes` / `limbs` / `rest` (top-tier people 2026-12-24, opt-in, waiting for the owner's yes): eyes that show where
+ *  they look, a shoe with a flat sole, an arm with an elbow, free arms that rest like a person's (see Person.tsx
+ *  CharacterStyleContext and motion/RestAttitudes.ts). */
+export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; proportion?: ProportionName | Proportion; hands?: 'flesh' | 'classic';
+  gaze?: 'read'; shoes?: 'formed'; limbs?: 'formed'; rest?: 'natural'; children: React.ReactNode}> = ({close, figurePx, proportion, hands = 'flesh', gaze, shoes, limbs, rest, children}) => {
+  const pv = React.useContext(LampstandPreviewContext);
   const base = figurePx !== undefined ? lampStyleFor(figurePx) : close ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE;
-  const pp = proportionOf(proportion);
+  const pp = proportionOf(pv?.proportion ?? proportion);
+  const pvStyle = pv?.style;
   const value = React.useMemo(() => {
     const v = pp && pp.name !== 'storybook' ? {...base, proportion: pp} : base;
-    return hands === 'flesh' ? {...v, ...LAMPSTAND_FLESH} : v;
-  }, [base, pp, hands]);
+    const w = hands === 'flesh' ? {...v, ...LAMPSTAND_FLESH} : v;
+    if (!gaze && !shoes && !limbs && !rest && !pvStyle) return w;
+    return {...w, ...(gaze ? {gazeLook: gaze} : {}), ...(shoes ? {shoeLook: shoes} : {}), ...(limbs ? {limbLook: limbs} : {}), ...(rest ? {restLook: rest} : {}), ...(pvStyle ?? {})};
+  }, [base, pp, hands, gaze, shoes, limbs, rest, pvStyle]);
   return <CharacterStyleContext.Provider value={value}>{children}</CharacterStyleContext.Provider>;
 };
 
@@ -112,6 +137,12 @@ export type LampRigProps = Omit<RigP, 'cloth'> & {
    *  travels (not a changing `x`), the face plan (`fl` / `face`) for head moves, and `cloth={{track: (t) => ({yaw, feet})}}`
    *  for a turn or a planned walk. With `wind` it catches the shot's gusts. */
   cloth?: LampCloth;
+  /** REST ATTITUDES (top-tier people 2026-12-24, waiting for the owner's yes, so OFF unless you ask for it): 'natural' = when
+   *  the scene has given the arms nothing to do, they rest like a person's and never as mirror twins (one hand in front of
+   *  the thigh, a hand holding the robe, a hand in the fold of the mantle; by `seed`). Or fix one:
+   *  `rest={{attitude: 'sling', side: 'l'}}`. `false` switches it off for this figure when the style turned it on.
+   *  It never touches a figure with `hands`, `hold`, a named pose, a walk or a back view. motion/RestAttitudes.ts. */
+  rest?: RestSpec | false;
 };
 export type LampCloth = boolean | GarmentFabric | {
   fabric?: GarmentFabric;
@@ -161,16 +192,27 @@ const perfBlinks = (perf: NonNullable<RigP['performance']>, seed: number, holy: 
   return tr;
 };
 
-export const LampRig: React.FC<LampRigProps> = ({age, heightK, headW, ...rest}) => {
+export const LampRig: React.FC<LampRigProps> = (propsIn) => {
+  const pv = React.useContext(LampstandPreviewContext);
+  const {age, heightK, headW, ...rest} = pv?.rig ? pv.rig(propsIn) : propsIn;
   const styleNow = React.useContext(CharacterStyleContext);
   const own = React.useMemo(() => personProportion(styleNow.proportion, {age, heightK, headW}), [styleNow.proportion, age, heightK, headW]);
   const value = React.useMemo(() => ({...styleNow, proportion: own}), [styleNow, own]);
   if (own === styleNow.proportion) return <LampRigInner {...rest} />;
   return <CharacterStyleContext.Provider value={value}><LampRigInner {...rest} /></CharacterStyleContext.Provider>;
 };
-const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = ({fl: flIn, face, mann, wind, windAt, hemGain = -1.3, stance, cloth: clothIn, ...p0}) => {
+/** does this person wear a draped outer garment a hand can rest in? (allows the `sling` rest attitude) */
+const wearsMantle = (look: Look): boolean => !!look.himation || look.head === 'mantle' || !!look.phelonion || !!look.melote;
+const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = ({fl: flIn, face, mann: mannIn, wind, windAt, hemGain = -1.3, stance, cloth: clothIn, rest: restIn, ...p0}) => {
   const {fps} = useVideoConfig();
   const styleNow = React.useContext(CharacterStyleContext);
+  // REST ATTITUDES (opt-in): only when the scene has given the arms nothing to do
+  const restSpec: RestSpec | undefined = restIn === false ? undefined : restIn ?? (styleNow.restLook === 'natural' ? 'natural' : undefined);
+  const restFree = !!restSpec && !p0.hands && !p0.hold && !p0.elbows && !p0.trueHand && !p0.poses && (p0.pose === undefined || p0.pose === 'idle') && !p0.walking && !p0.life?.feet
+    && !((p0.hang ?? 0) > 0) && (p0.layer === undefined || p0.layer === 'all') && !p0.back && !p0.armsBehind;
+  const restO = restFree ? {seed: p0.seed ?? 0, holy: !!p0.holy, mantle: wearsMantle(p0.look), build: (p0.build ?? 1) * (styleNow.proportion?.build ?? 1), ...(typeof restSpec === 'object' ? restSpec : {})} : null;
+  // a mannerism starts from the attitude and returns to it
+  const mann = mannIn && restO ? {...mannIn, rest: (tt: number) => restAt(tt, restO).hands} : mannIn;
   const viewZoom = styleNow.viewZoom ?? 1, fitK = styleNow.proportion?.fit ?? 1;
   const fl = flIn ?? (face ? flOf(face) : undefined);
   const co: Exclude<LampCloth, boolean | string> | null = clothIn ? (clothIn === true ? {} : typeof clothIn === 'string' ? {fabric: clothIn} : clothIn) : null;
@@ -193,7 +235,7 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = 
       const ff = fl?.at(tt), mm = mann && !p.hands ? mannerismAt(tt, mann) : null;
       const pose: ClothPose = {x, y, s,
         head: {rot: (ff?.tilt ?? 0) + (mm?.tilt ?? 0) + (ff?.turn ?? 0) * 3, dx: ff?.headAdd?.[0] ?? 0, dy: ff?.headAdd?.[1] ?? 0},
-        ...(mm?.hands ? {hands: mm.hands} : {}),
+        ...(mm?.hands ? {hands: mm.hands} : restO ? {hands: restAt(tt, restO).hands} : {}),
         ...(kneelF !== undefined ? {drop: useBodyBalance(tt * fps, fps, 'kneel', kneelF).bodyDy} : {})};
       return co.track ? {...pose, ...co.track(tt)} : pose;
     };
@@ -207,8 +249,10 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = 
   const m = mann ? mannerismAt(p.t, mann) : null;
   const hemLag = wind && !co ? hemGain * wind.speed(p.t, windAt ?? (typeof p.x === 'number' ? p.x : 0)) : undefined;
   const life = {poseBlend: 'inertial' as const, ...(hemLag !== undefined ? {hemLag} : {}), ...(f?.life ?? {}), ...(p.life ?? {})};
-  // a mannerism only takes the hands when the scene has not placed them
-  const mp = m && !p.hands && m.hands ? {hands: m.hands, handShape: m.handShape, palmOut: m.palmOut} : {};
+  // a mannerism only takes the hands when the scene has not placed them; a rest attitude holds them the rest of the time
+  const rf = restO ? restAt(p.t ?? 0, restO) : null;
+  const mp = m && !p.hands && m.hands ? {hands: m.hands, handShape: rf ? {l: m.handShape?.l ?? rf.handShape.l, r: m.handShape?.r ?? rf.handShape.r} : m.handShape, palmOut: m.palmOut}
+    : rf ? {hands: rf.hands, handShape: rf.handShape} : {};
   const base = {
     roundShoulders: true,
     turnMode: 'threeQuarter' as const,
@@ -274,4 +318,9 @@ export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   {what: 'the full cast: children by age (LampRig age=), women\'s and girls\' hair (womanLong / braid / bun), lashes, long shawl, bead collar, hem band, patterned cloth, and the casting helper castPerson / castCrowd / castRig (src/characters/Casting.ts). Built 2026-12-19, sheets CastSheet + DesignBible', task: 'T08'},
   {what: 'proportion bundles (grown 2.8 / adult 3.2 / tall 3.7 heads) and the adult face (LampstandStyle proportion=, adultFace(look)). Built 2026-12-19, sheet ProportionTest', task: 'T07'},
   {what: 'cloth that behaves: skirt, beard, locks, mantle ends, veil tails and wide sleeves arrive late and settle; fabrics; wet cloth (LampRig cloth=). Built 2026-12-19, sheet ClothTest', task: 'T12'},
+  // top-tier people upgrade, 2026-12-24. One page with a before-and-after picture of each: docs/decisions/PENDING_SWITCHES.md
+  {what: 'eyes that show where they look: the dark eye slides inside its outline and a sliver of eye-white opens on the other side; straight ahead it is the eye of today (LampstandStyle gaze="read"). Built 2026-12-24, sheet PeopleUpgradeSheet', task: 'P1'},
+  {what: 'rest attitudes: free arms rest like a person\'s and never as mirror twins: a hand in front of the thigh, a hand holding the robe, a hand in the fold of the mantle (LampRig rest="natural" / LampstandStyle rest="natural"). Built 2026-12-24, sheet PeopleUpgradeSheet', task: 'P2'},
+  {what: 'a formed shoe: flat sole and rounded toe in place of the dark oval (LampstandStyle shoes="formed"). Built 2026-12-24, sheet PeopleUpgradeSheet', task: 'P3'},
+  {what: 'a formed limb: the arm is one limb with an elbow point, an inner crease, a forearm that swells and tapers, a sleeve whose underside hangs (LampstandStyle limbs="formed"). Built 2026-12-24, sheet PeopleUpgradeSheet', task: 'P4'},
 ];

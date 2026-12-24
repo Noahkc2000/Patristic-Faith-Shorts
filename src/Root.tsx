@@ -122,6 +122,8 @@ import {ProportionTest} from './characters/ProportionTest';
 import {CastSheet} from './characters/CastSheet';
 import {DesignBible} from './characters/DesignBible';
 import {LocomotionTest} from './engine/motion/LocomotionTest';
+import {PeopleUpgradeSheet} from './sheets/toptier/people/PeopleUpgradeSheet';
+import {PeopleDecisionShots, PEOPLE_DECISION_FRAMES} from './sheets/toptier/people/PeopleDecisionShots';
 import {TouchTest} from './engine/contact/TouchTest';
 import {StoryPoseSheet} from './engine/acting/StoryPoseSheet';
 import {HeroMomentTest} from './engine/acting/HeroMomentTest';
@@ -340,6 +342,8 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CastSheet" component={CastSheet} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="DesignBible" component={DesignBible} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{who: 'christ'}} />
       <Composition id="LocomotionTest" component={LocomotionTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
+      <Composition id="PeopleUpgradeSheet" component={PeopleUpgradeSheet} durationInFrames={500} fps={FPS} width={W} height={H} />
+      <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="TouchTest" component={TouchTest} durationInFrames={280} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="StoryPoseSheet" component={StoryPoseSheet} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{page: 0, holy: false, sil: false, at: 'play'}} />
     <Composition id="PhysicsTest" component={PhysicsTest} durationInFrames={300} fps={FPS} width={W} height={H} defaultProps={{page: 0, slow: 1, from: 0, notes: true}} />
