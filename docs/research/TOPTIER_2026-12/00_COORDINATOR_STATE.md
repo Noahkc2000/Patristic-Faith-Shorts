@@ -112,3 +112,25 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - Still to do by the coordinator: read the merge helper's diff and commit; one try at a CLAUDE.md block (24 lines at
   most, from merge/CLAUDE_BLOCKS.md; if refused, leave it in the short-file package); LESSONS.md entry; push; the
   owner's report as an ONLINE doc with the decision page (docs/decisions/PENDING_SWITCHES.md) and HOOKS_FIX.md.
+
+## Update 08:15 PST
+- Golden PASS on today's tree (85 identical; out/qa/golden_2026-12-24.log). PUSHED up to 58dfb22 at 07:35; later
+  commits (43d6ece, 67c5a8d, 7b84d29, df707be, 796dd3b and this one) are local: push again at the end.
+- All five hand-overs verified (merge/01..05_verify.md). Wired into tools/checklist.py (53 steps: B3E, B3R, E2P, E3P,
+  E4F, E7, F1, F1D, F2U) and tools/qa_all.py (rows: asks, fresh eyes, phone, values tall frame, thumbnail, era).
+- CLAUDE.md edit REFUSED by auto mode (one try, 07:50). Final: the block waits in
+  docs/proposals/CLAUDE_BLOCK_2026-12-24.md for the owner's "yes, add it". LESSONS.md has today's section.
+- Gap fixes APPLIED (df707be): 73 reviewed blocks; rules that lived only in CLAUDE.md are now in skills; the Stickman
+  spec is .claude/skills/stickman-videos/references/MASTER_SPEC.md. Held: one phone-screen block (session working).
+- Short rules package (docs/proposals/short_claude/) is up to date with today; verify_split prints SPLIT OK. Still
+  untested in a real chat. The switch needs the owner's own word (CLAUDE.md is protected anyway).
+- WAITING ON the five sessions' second pass (each updates NN_HANDOVER.md, section "Second pass"). When one reports:
+  read that section, check its self-tests and commits, golden PASS if it touched shared rig or engine files, then merge
+  anything for the checklist / qa_all. Phone: when 01_HANDOVER.md says FINAL TABLE, add PHONE_SAFE beside TEXT_SAFE in
+  src/engine/words/WordsStd.ts (new constant only; finished videos keep TEXT_SAFE; tsc + golden) and apply its pointer
+  fix file (01_skill_fixes/) after a skim; apply any new people / hold-viewer fix files the same way
+  (scratchpad apply_approved.py pattern: tool.load, widen ALLOWED in memory, refuse hooks / settings / CLAUDE.md).
+- THEN: final push; the owner's report as an ONLINE doc (what is new, proven or not, what waits on him: hooks page,
+  CLAUDE block page, short rules file, the twelve looks page docs/decisions/PENDING_SWITCHES.md with the reviewer's
+  second opinion, the optional iPhone screenshot; follow-ups: Nicholas findings, three videos fail the phone check,
+  21 GB of old bundles in Temp, Synagogue floors); wrap_up; closing message.

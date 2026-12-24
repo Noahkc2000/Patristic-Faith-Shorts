@@ -118,13 +118,28 @@ options; its default output never changes. A change the owner asks for on one vi
 - **Real hands, arms, legs and feet.** Never wooden, never puppet joints. The flesh look is on in the one switch. Look at
   every hand of 40 px or more at full size, and go down every body from head to both feet. Skill real-hands;
   `qa_fingers.mjs`.
-- **The phone check.** A 1-frame-a-second sheet of the WHOLE video with YouTube's cover zones drawn on, every frame read.
-  What holds each thing? Can counted things be counted? Skill apostolic-shorts (LESSONS, Cana v5); `tools/qa_ui_zone.py`.
+- **Phone truth.** Tall iPhones cut about 50 px off each side, two icons cover the top right corner, and the buttons start
+  higher than the old rule. Words between x 90 and 990; top words start at y 260 or lower; left of x 870 from y 640 down;
+  nothing below y 1492; the caption band 62 to 72 % stays. Also read a 1-frame-a-second sheet of the WHOLE video: what
+  holds each thing, can counted things be counted? Skill phone-screen (PHONE_CARD); `python tools/qa_phone.py <mp4> --probe
+  ... --name <video>` on every draft; `python tools/phone_view.py <final.mp4> --upload` makes the file to upload.
 - **Owner brief.** FIRST, whenever the owner asks for work. Every ask becomes a numbered line closed with proof he can see.
   Measure before choosing a cause. Look for the same fault elsewhere. Do not do more than he asked. Skill owner-brief;
   `python tools/asks.py new`, then `check` must print PASS, then `say`.
 - **Fresh eyes.** Before ANY delivery, five reviewers who have seen nothing else look at the draft. Open the picture at
   full size before each verdict. Skill fresh-eyes; `python tools/review_pack.py build`, `merge`, then `check` must PASS.
+- **Any time period.** `python tools/era_card.py find "<story or year>"`, then `show` and `traps` (18 cards, Abraham to
+  today; every line A, B or C). Write `ERA: <id>` in `docs/<video>/cards.md`. `python tools/ref_board.py "<thing>" --era
+  <id>` shows real objects: LOOK at it, a board can hold a wrong picture. Decide in the World Card's order: period, place
+  and hour, light, camera, things. Skills object-truth, scene-detail (references/WORLD_CARD.md).
+- **The people card.** On every draft with people, walk it from head to feet. `qa_rig.mjs` also warns BOARD-TILT,
+  KNEEL-BOX, EMPTY-GRIP, BACK-VIEW: look first, some are false alarms; a hand that HANGS keeps its thumb toward the body.
+  Skill animation-physics (references/PEOPLE_CARD.md).
+- **Thumbnail lab.** `python tools/thumb_lab.py <final.mp4> --name <video>` watches the finished video and offers six
+  moments with words. Choose by eye, draw the pick from scene code, then `--check` must print PASS. Skill thumbnail-lab.
+- **Script and hook card.** One page with every number that wins: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. A prediction
+  before every build (`python tools/predict_log.py add`), `python tools/qa_firstcut.py` on every draft. Never promise a
+  percent: the plain guess for any video is 57 to 70 % stayed to watch.
 
 ## F. The kits: never draw from nothing, never place by eye
 
