@@ -26,6 +26,10 @@ import {PerspectiveCamera} from '@react-three/drei';
 import {useFrame} from '@react-three/fiber';
 import {CharacterStyleContext} from '../../characters/Person';
 import {type Cam3, type Char3, type V3, InkBox, InkCylinder, LightRig3D, CharacterShadow, SurfaceMat, makeCamera, project, RIG_HEIGHT, W3, H3} from '../Stylized3DEnvironment';
+import {sameLight, shadowInMap, lieHead, shapedMapSize, type ShapedPose} from '../light/ShapedShadow';
+import {ShapeCaster} from '../light/ShapeCaster';
+import {depthAir, hazeMatrix, personAir, type DepthAir} from '../light/DepthAir';
+import {WorldSwitchContext} from '../light/WorldSwitches';
 import {ContactAO, PaintedMat} from '../PaintedLight';
 import {GLTFProp} from '../GLTFProp';
 import {type Ground2D, hazeAt, h01, toScreen} from './Ground2D';
@@ -101,7 +105,7 @@ export function place3D(id: string, X: number, Z: number, draw: (s: {x: number; 
   o: {Y?: number; shadow?: boolean; g?: Ground2D; haze?: Haze3} = {}): Char3 {
   const depth = o.g ? toScreen(o.g, X, Z, o.Y ?? 0).z : Z;
   const haze = hz(depth, o.haze);
-  return {id, pos: to3(X, Z, o.Y ?? 0), noShadow: o.shadow === false, render: (p) => draw({x: p.x, y: p.y, ppm: ppmOf(p.scale), haze})};
+  return {id, pos: to3(X, Z, o.Y ?? 0), noShadow: o.shadow === false, shadowPose: 'ellipse', render: (p) => draw({x: p.x, y: p.y, ppm: ppmOf(p.scale), haze})};
 }
 
 /* =============================================== 3. the layered stage =============================================== */
@@ -150,6 +154,12 @@ export type World3DStageProps = {
    *  (far → near, the same order as the mid bands), the foreground canvas, and each character by its view depth. Build it from a lens with
    *  `stageFocus()` (camera/Rigs.ts) and pull focus with `rackFocus()`. Leave it out = the stage renders exactly as before. */
   focus?: {back?: number; mids?: number[]; fore?: number; chars?: (depth: number, id: string) => number};
+  /** Top-tier worlds (opt-in, default off): people lit by the key light throw a shadow in their own shape (light/ShapedShadow.ts).
+   *  This stage draws every person 1.75 m tall: give a taller or smaller one `shadowHeight`. */
+  shapeShadows?: boolean;
+  /** Top-tier worlds (opt-in, default off): people BEHIND the main person take their wall's share of the haze (light/DepthAir.ts).
+   *  This stage cannot move the fog (a painted hour lives in the caller's `wrap`), so here the air only fades the far people. */
+  air?: DepthAir;
 };
 const blurStyle = (base: React.CSSProperties, px?: number): React.CSSProperties => (px !== undefined && px > 0.05 ? {...base, filter: `blur(${px.toFixed(2)}px)`} : base);
 
@@ -162,9 +172,15 @@ const bands = (mids: MidPiece[], merge = 1.5, maxLayers = 3) => {
   return out;   // far → near
 };
 
-export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap = (n) => n, set, mids = [], foreground, characters, transparent = true, overlay, shadowCasters = true, focus}) => {
+export const World3DStage: React.FC<World3DStageProps> = ({camera, light: light0, wrap = (n) => n, set, mids = [], foreground, characters, transparent = true, overlay, shadowCasters = true, focus, shapeShadows, air: air0}) => {
+  const sw = React.useContext(WorldSwitchContext), airId = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const shapeOn = (shapeShadows ?? sw.shapeShadows ?? false) && light0.shadows !== false;
+  const air = air0 ?? (sw.air ? depthAir({cam: camera, subject: sw.air.subject, deepest: sw.air.deepest, amt: sw.air.amt, haze: sw.air.haze ?? light0.fog?.[0] ?? '#1a1715', own: {near: light0.fog?.[1] ?? 12, far: light0.fog?.[2] ?? 35}, keep: true}) : undefined);
+  // the people's shadows fall in the back canvas: only that one gets the finer shadow map. Both switches off = the very same `light` object as before
+  const light = shapeOn ? {mapSize: shapedMapSize(light0.extent), ...light0} : light0;
   const cam = makeCamera(camera);
   const keyDir = light.keyDir ?? [-0.55, 0.6, 0.45];
+  const shaped = (c: Char3) => shapeOn && !c.noShadow && c.shadowPose !== 'ellipse' && sameLight(c.keyDir, keyDir) && shadowInMap(c.pos, keyDir, light);
   const outerStyle = React.useContext(CharacterStyleContext);
   const placed = characters.map((c) => {
     const feet = project(cam, c.pos), head = project(cam, [c.pos[0], c.pos[1] + 1.75, c.pos[2]]);
@@ -177,9 +193,16 @@ export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap =
   const charLayer = (list: typeof placed, key: string) => (
     <CharacterStyleContext.Provider key={key} value={{...outerStyle, faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1]}}>
       <svg viewBox={`0 0 ${W3} ${H3}`} width={W3} height={H3} style={canvasStyle}>
-        {list.map(({c, feet, scale}) => {
-          const px = focus?.chars ? focus.chars(feet.depth, c.id) : 0;
-          return px > 0.05 ? <g key={c.id} style={{filter: `blur(${px.toFixed(2)}px)`}}>{c.render({x: feet.x, y: feet.y, scale})}</g> : <g key={c.id}>{c.render({x: feet.x, y: feet.y, scale})}</g>;
+        {list.map((q) => {
+          const {c, feet, scale} = q, px = focus?.chars ? focus.chars(feet.depth, c.id) : 0, m = air && !c.noAir ? personAir(air, feet.depth) : 0, fid = `air${airId}_${placed.indexOf(q)}`;
+          // deeper air: someone behind the main person takes their wall's share of the haze (their own see-through parts are kept)
+          const body = m < 0.004 ? c.render({x: feet.x, y: feet.y, scale}) : (
+            <g filter={`url(#${fid})`}>
+              <filter id={fid} filterUnits="userSpaceOnUse" x={0} y={0} width={W3} height={H3} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={hazeMatrix(air!.haze, m)} /></filter>
+              {c.render({x: feet.x, y: feet.y, scale})}
+            </g>
+          );
+          return px > 0.05 ? <g key={c.id} style={{filter: `blur(${px.toFixed(2)}px)`}}>{body}</g> : <g key={c.id}>{body}</g>;
         })}
       </svg>
     </CharacterStyleContext.Provider>
@@ -193,7 +216,7 @@ export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap =
     layers.push(
       <ThreeCanvas key={`m${k}`} width={W3} height={H3} shadows style={blurStyle(canvasStyle, focus?.mids?.[k])} gl={{antialias: true, alpha: true}}>
         {camEl}
-        <LightRig3D {...light} bg={null} />
+        <LightRig3D {...light0} bg={null} />
         {wrap(<>
           {near.map((m, i) => <React.Fragment key={i}>{m.node}</React.Fragment>)}
           {shadowCasters && <ShadowOnly>{set}{rest.map((m, i) => <React.Fragment key={i}>{m.node}</React.Fragment>)}</ShadowOnly>}
@@ -209,14 +232,15 @@ export const World3DStage: React.FC<World3DStageProps> = ({camera, light, wrap =
         {camEl}
         <LightRig3D {...light} {...(transparent ? {bg: null} : {})} />
         {wrap(<>{set}{mids.map((m, i) => <React.Fragment key={i}>{m.node}</React.Fragment>)}</>)}
-        {characters.filter((c) => !c.noShadow).map((c) => <CharacterShadow key={c.id} pos={c.pos} keyDir={keyDir} floorY={c.pos[1]} />)}
+        {characters.filter((c) => !c.noShadow && !(c.shadowPose === 'lie' && shaped(c))).map((c) => <CharacterShadow key={c.id} pos={c.pos} keyDir={keyDir} floorY={c.pos[1]} contactOnly={shaped(c)} />)}
+        {shapeOn && characters.filter(shaped).map((c) => <ShapeCaster key={`cast_${c.id}`} pos={c.pos} camPos={camera.pos} drawn={c.shadowHeight} pose={c.shadowPose as ShapedPose | undefined} head={c.shadowHead ?? (c.shadowPose === 'lie' ? lieHead(camera, c.pos, {drawn: c.shadowHeight}) : undefined)} />)}
       </ThreeCanvas>
       {layers}
       {overlay && <svg viewBox={`0 0 ${W3} ${H3}`} width={W3} height={H3} style={canvasStyle}>{overlay}</svg>}
       {foreground && (
         <ThreeCanvas width={W3} height={H3} style={blurStyle(canvasStyle, focus?.fore)} gl={{antialias: true, alpha: true}}>
           {camEl}
-          <LightRig3D {...light} bg={null} shadows={false} />
+          <LightRig3D {...light0} bg={null} shadows={false} />
           {wrap(foreground)}
         </ThreeCanvas>
       )}

@@ -14,6 +14,8 @@ import {Cam3, Char3, Stylized3DEnvironment, V3, camPath, makeCamera, project as 
 const project = (cam: Cam3, p: V3) => project3(makeCamera(cam), p);
 import {PaintedPreset, PaintedPresetName, PaintedSky, PaintedWorld, PAINTED_PRESETS, paintedRig} from '../PaintedLight';
 import type {PlaceKind} from '../world/Density';
+import {depthAir, type DepthAirSpec} from '../light/DepthAir';
+import {WorldSwitchContext} from '../light/WorldSwitches';
 
 export type Conf = 'A' | 'B' | 'C';
 export type SetFact = {what: string; conf: Conf; src?: string};
@@ -97,10 +99,16 @@ export const presetFor = (def: HeroSetDef, hour: PaintedPresetName, a?: SetAngle
 
 /** One shot in a hero set. `characters` get the set's own light through `light` in their render (see paintedCharLight). */
 export const HeroSetShot: React.FC<{def: HeroSetDef; angle: string | number; hour?: PaintedPresetName; t: number; /** when this shot began, seconds */ t0?: number;
-  characters?: Char3[] | ((cam: Cam3, a: SetAngle) => Char3[]); /** use your own camera instead of the saved one (still inside this set) */ camera?: Cam3; /** Ultra T23 (opt-in): blur the set by this many px (lens focus on a near person) */ setBlur?: number; /** Ultra T26 (opt-in): per-shot settings handed to the set (see SetProps.opts) */ opts?: Record<string, string | number>; children?: React.ReactNode}> =
-  ({def, angle, hour, t, t0 = 0, characters = [], camera, setBlur, opts, children}) => {
+  characters?: Char3[] | ((cam: Cam3, a: SetAngle) => Char3[]); /** use your own camera instead of the saved one (still inside this set) */ camera?: Cam3; /** Ultra T23 (opt-in): blur the set by this many px (lens focus on a near person) */ setBlur?: number; /** Ultra T26 (opt-in): per-shot settings handed to the set (see SetProps.opts) */ opts?: Record<string, string | number>;
+  /** Top-tier worlds (opt-in, default off): people lit by the key light throw a shadow in their own shape (light/ShapedShadow.ts) */ shapeShadows?: boolean;
+  /** Top-tier worlds (opt-in, default off): deeper air for this shot (light/DepthAir.ts): the main person and the deepest wall, as floor spots of the plan or as metres from the camera. The haze is the hour's own unless given. */
+  air?: Omit<DepthAirSpec, 'haze' | 'amt'> & {haze?: string}; children?: React.ReactNode}> =
+  ({def, angle, hour, t, t0 = 0, characters = [], camera, setBlur, opts, shapeShadows, air, children}) => {
+    const sw = React.useContext(WorldSwitchContext), airSpec = air ?? sw.air;
     const a = angleOf(def, angle), h = hourFor(def, a, hour);
-    const cam = camera ?? angleCam(a, t - t0), P = presetFor(def, h, a), PL = paintedRig(P);
+    const cam = camera ?? angleCam(a, t - t0), P0 = presetFor(def, h, a);
+    // deeper air keeps the hour's fog (or, in a short set, moves only its two distances); with the switch off P is the very same preset as before
+    const A = airSpec ? depthAir({...airSpec, cam, haze: airSpec.haze ?? P0.fog[1], amt: P0.fogAmt, own: {near: P0.fogNear, far: P0.fogFar}}) : undefined, P = A ? {...P0, ...A.over} : P0, PL = paintedRig(P);
     const o: V3 = a.origin ? [a.origin[0], 0, a.origin[2]] : [0, 0, 0], sh = (p: V3): V3 => [p[0] - o[0], p[1], p[2] - o[2]];
     const camW: Cam3 = {pos: sh(cam.pos), target: sh(cam.target), fov: cam.fov, far: cam.far ?? a.far};
     const kl = Math.hypot(P.keyDir[0], P.keyDir[1], P.keyDir[2]) || 1, sp = project(camW, [camW.pos[0] + (P.keyDir[0] / kl) * 5000, camW.pos[1] + (P.keyDir[1] / kl) * 5000, camW.pos[2] + (P.keyDir[2] / kl) * 5000]);
@@ -112,7 +120,7 @@ export const HeroSetShot: React.FC<{def: HeroSetDef; angle: string | number; hou
         <Stylized3DEnvironment t={t} camera={camW} transparent light={a.extent ? {...PL.light, extent: a.extent, dist: Math.max(25, a.extent * 2.4), shadowFar: Math.max(60, a.extent * 4.8 + 40)} : PL.light}
           set={<PaintedWorld preset={P} t={t}><group position={[-o[0], 0, -o[2]]}><def.Set t={t} hour={h} angle={a.id} opts={opts} /></group></PaintedWorld>}
           foreground={def.Front && a.fg ? <PaintedWorld preset={P} t={t}><group position={[-o[0], 0, -o[2]]}><def.Front t={t} hour={h} angle={a.id} opts={opts} /></group></PaintedWorld> : undefined}
-          characters={people} setBlur={setBlur} />
+          characters={people} setBlur={setBlur} shapeShadows={shapeShadows} air={A} />
         {children}
       </div>
     );

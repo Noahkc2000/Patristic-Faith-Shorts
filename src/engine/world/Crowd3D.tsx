@@ -33,6 +33,7 @@ import {idleAt, leadQuad, ropePath} from '../animals/AnimalLife';
 import {BIRDS, birdWalk} from '../animals/Creatures';
 import {BirdArt} from '../animals/CreatureArt';
 import {h01} from './Ground2D';
+import {drawnHeight} from '../light/ShapedShadow';
 import {crowdAt, crowdProject, camFloor, floorY, gazeFor, wellStand, type CrowdCam, type CrowdPerson, type CrowdPlan, type LoreKind, type P2, type PersonNow, type Story, type Carry} from './Crowd';
 
 const INK = '#1B1611', U = 400;
@@ -209,11 +210,11 @@ function storyChars(plan: CrowdPlan, st: Story, t: number, cam: CrowdCam, o: Dra
     const yaw = (Math.acos(clamp(ac)) * 180) / Math.PI * (g.away * R.sign >= 0 ? 1 : -1);
     const world = (x: number): P2 => [R.origin[0] + R.dir[0] * ((R.sign * x) / U), R.origin[1] + R.dir[1] * ((R.sign * x) / U)];
     const gf = quadAt(R.goat!, t), gp = world(gf.x), cf = routeAt(R.child!, t), cp = world(cf.x);
-    out.push({id: st.id + '_goat', pos: at3(gp, R.dir), noShadow: false, render: (q) => {
+    out.push({id: st.id + '_goat', pos: at3(gp, R.dir), noShadow: false, shadowPose: 'ellipse', render: (q) => {
       const view: QuadView = {x: q.x - gf.x * Math.cos((yaw * Math.PI) / 180) * q.scale, groundY: q.y, k: q.scale, yaw};
       return <g style={{filter: mute(crowdProject(cam, at3(gp)).depth, o).filter}}><QuadAnimal frame={gf} view={view} t={t} seed={st.seed % 31} shadow={false} life={idleAt(R.goat!.spec, t, {seed: st.seed % 31})} /></g>;
     }});
-    out.push({id: st.id + '_child', pos: at3(cp, R.dir), render: (q) => {
+    out.push({id: st.id + '_child', pos: at3(cp, R.dir), shadowHeight: drawnHeight() * (body.heightM / 1.7), render: (q) => {
       const lr = locoRig(cf, {scale: q.scale, groundY: q.y, originX: 0, front: true}), ft = lr.life.feet;
       const feet = {...ft, l: {...ft.l, fwd: ft.l.fwd * ac}, r: {...ft.r, fwd: ft.r.fwd * ac}};
       return <g style={{filter: mute(crowdProject(cam, at3(cp)).depth, o).filter}}><LampstandStyle figurePx={q.scale * 500}>
@@ -227,7 +228,7 @@ function storyChars(plan: CrowdPlan, st: Story, t: number, cam: CrowdCam, o: Dra
     const mf = routeAt(R.man!, t), mp = world(mf.x), qf = quadAt(R.led!, t), qp = world(qf.x), mS = crowdProject(cam, at3(mp, R.dir));
     // the hand on the rope is the one on the animal's side: it stays down and a little back
     const hx = -mf.facing * 108, handScreen: [number, number] = [mS.x + hx * (mS.ppm / U), mS.y - 222 * (mS.ppm / U)];
-    out.push({id: st.id + '_animal', pos: at3(qp, R.dir), render: (q) => {
+    out.push({id: st.id + '_animal', pos: at3(qp, R.dir), shadowPose: 'ellipse', render: (q) => {
       const view: QuadView = {x: q.x - qf.x * Math.cos((yaw * Math.PI) / 180) * q.scale, groundY: q.y, k: q.scale, yaw}, P = quadPose(qf), a = quadScreen(qf, view, P.anchors.halter);
       const len = Math.hypot(a[0] - handScreen[0], a[1] - handScreen[1]) + (qf.moving ? 10 : 26) * q.scale;
       return <g style={{filter: mute(crowdProject(cam, at3(qp)).depth, o).filter}}>
@@ -251,7 +252,7 @@ function storyChars(plan: CrowdPlan, st: Story, t: number, cam: CrowdCam, o: Dra
     const yl = hand(0), yr = hand(0.5), dip = done ? 0 : Math.sin(c * Math.PI * 2) * 0.6;
     // she stands beside the well and faces it; the hand nearer the well reaches out over the rim, the other stays at her own middle
     const hands = sd < 0 ? {l: [6, yl] as [number, number], r: [78, yr] as [number, number]} : {l: [-78, yl] as [number, number], r: [-6, yr] as [number, number]};
-    out.push({id: st.id, pos: at3(s.at), render: (q) => {
+    out.push({id: st.id, pos: at3(s.at), shadowPose: 'ellipse', render: (q) => {
       const sc = q.scale * (wS.ppm / kS.ppm), wx = q.x + (wS.x - kS.x), wy = q.y + (wS.y - kS.y), hy = Math.min(yl, yr), hx = -sd * 44;
       return <g style={{filter: mute(kS.depth, o).filter}}>
         <g transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`}><Kerb ppm={q.scale * U} tilt={tilt} layer="back" /></g>
@@ -283,7 +284,7 @@ export function crowdChars3(plan: CrowdPlan, t: number, cam: CrowdCam = plan.spe
   for (const n of now) {
     if (!n.active) continue;
     const p = byId.get(n.id)!;
-    out.push({id: `crowd_${p.id}`, pos: n.pos, render: (q) => <Figure p={p} n={n} x={q.x} y={q.y} scale={q.scale} t={t} plan={plan} o={o} />});
+    out.push({id: `crowd_${p.id}`, pos: n.pos, shadowHeight: drawnHeight() * (p.body.heightM / 1.7), render: (q) => <Figure p={p} n={n} x={q.x} y={q.y} scale={q.scale} t={t} plan={plan} o={o} />});
   }
   // the goods at every stall that has a seller
   const used = new Set(plan.people.filter((p) => p.business.kind === 'trade').map((p) => (p.business as {spot: string}).spot));

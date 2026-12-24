@@ -31,6 +31,10 @@ import {CharacterStyleContext} from '../characters/Person';
 import {muted, vivid as vividColor} from './ViewerFocus';
 import {PaintedMat} from './PaintedLight';
 import type {BrushKind} from './paintedTextures';
+import {sameLight, shadowInMap, lieHead, shapedMapSize, type ShadowPose, type ShapedPose} from './light/ShapedShadow';
+import {ShapeCaster} from './light/ShapeCaster';
+import {depthAir, hazeMatrix, personAir, type DepthAir} from './light/DepthAir';
+import {WorldSwitchContext} from './light/WorldSwitches';
 
 export type V3 = [number, number, number];
 export const W3 = 1080, H3 = 1920;
@@ -174,9 +178,9 @@ export const Hills: React.FC<{pos: V3; w?: number; d?: number; amp?: number; col
 /** ONE warm directional key light with soft shadows + a subtle hemisphere fill + distance fog. `keyDir` = where the light
     comes FROM (a direction, normalised internally); keep it low enough that shadows cover ~20–25% of the frame. */
 export const LightRig3D: React.FC<{keyDir?: V3; keyColor?: string; keyI?: number; sky?: string; ground?: string; fillI?: number;
-  fog?: [string, number, number]; bg?: string | null; shadows?: boolean; extent?: number; /** opt-in, very large sets only: how far away the key light sits (default 25 m) and how deep its shadows reach (default 60 m) */ dist?: number; shadowFar?: number}> = ({
+  fog?: [string, number, number]; bg?: string | null; shadows?: boolean; extent?: number; /** opt-in, very large sets only: how far away the key light sits (default 25 m) and how deep its shadows reach (default 60 m) */ dist?: number; shadowFar?: number; /** opt-in: dots along one side of the shadow map (default 2048; shaped shadows ask for 4096 on a set wider than 15 m each way) */ mapSize?: number}> = ({
   keyDir = [-0.55, 0.6, 0.45], keyColor = '#FFD9A0', keyI = 2.8, sky = '#C8D4E6', ground = '#6A5A46', fillI = 1.6,
-  fog = ['#1a1715', 12, 35], bg = '#1a1715', shadows = true, extent = 14, dist = 25, shadowFar = 60}) => {
+  fog = ['#1a1715', 12, 35], bg = '#1a1715', shadows = true, extent = 14, dist = 25, shadowFar = 60, mapSize = 2048}) => {
   const d = new THREE.Vector3(...keyDir).normalize().multiplyScalar(dist);
   return (
     <>
@@ -184,7 +188,7 @@ export const LightRig3D: React.FC<{keyDir?: V3; keyColor?: string; keyI?: number
       <fog attach="fog" args={fog} />
       <hemisphereLight args={[sky, ground, fillI]} />
       <directionalLight position={[d.x, d.y, d.z]} color={keyColor} intensity={keyI} castShadow={shadows}
-        shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={4}
+        shadow-mapSize-width={mapSize} shadow-mapSize-height={mapSize} shadow-bias={-0.0004} shadow-normalBias={0.02} shadow-radius={4}
         shadow-camera-left={-extent} shadow-camera-right={extent} shadow-camera-top={extent} shadow-camera-bottom={-extent}
         shadow-camera-near={1} shadow-camera-far={shadowFar} />
     </>
@@ -297,6 +301,16 @@ export type Char3 = {
   /** opt-in (T21): this character's own direction TO the light, for a lamp or fire near it (shadows run away from a
       flame, each in its own direction). Default = the scene's key light. Get it from `charKey3(plan, pos)`. */
   keyDir?: V3;
+  /** opt-in, read ONLY when the shot has `shapeShadows` (light/ShapedShadow.ts): the shape this person throws. Default
+      'stand'. 'kneel', 'sit', 'lie' (the head is taken to lie to the viewer's left of the feet, as the rig's `lieDown` draws it;
+      give `shadowHead` when it does not). 'ellipse' keeps the old soft oval (an animal, a cart). */
+  shadowPose?: ShadowPose;
+  /** with shadowPose 'lie': the floor spot [x, z] where the head rests (`pos` is the feet) */
+  shadowHead?: [number, number];
+  /** with `shapeShadows`: how tall this one is DRAWN, in metres, when it is not a plain figure (a child drawn smaller) */
+  shadowHeight?: number;
+  /** opt-in, read ONLY when the shot has `air` (light/DepthAir.ts): this far person keeps full colour (someone the story is about, seen far off) */
+  noAir?: boolean;
 };
 
 /** A soft radial alpha texture for floor shadows (generated in code, deterministic). */
@@ -321,7 +335,7 @@ const shadowTex = (() => {
 })();
 /** Grounded floor shadows under a 2D character, drawn ON the 3D floor in perspective: a dark contact shadow under the feet +
     a lighter cast shadow stretched away from the key light. */
-export const CharacterShadow: React.FC<{pos: V3; keyDir?: V3; height?: number; floorY?: number}> = ({pos, keyDir = [-0.55, 0.6, 0.45], height = 1.75, floorY = 0}) => {
+export const CharacterShadow: React.FC<{pos: V3; keyDir?: V3; height?: number; floorY?: number; /** opt-in: only the small dark patch under the feet (the shaped shadow does the rest) */ contactOnly?: boolean}> = ({pos, keyDir = [-0.55, 0.6, 0.45], height = 1.75, floorY = 0, contactOnly = false}) => {
   const away = new THREE.Vector2(-keyDir[0], -keyDir[2]).normalize();
   const elev = Math.atan2(keyDir[1], Math.hypot(keyDir[0], keyDir[2]));
   const len = Math.min(height / Math.tan(Math.max(elev, 0.35)), height * 2.2);
@@ -332,10 +346,10 @@ export const CharacterShadow: React.FC<{pos: V3; keyDir?: V3; height?: number; f
         <planeGeometry args={[0.9, 0.42]} />
         <meshBasicMaterial map={shadowTex()} transparent opacity={0.8} depthWrite={false} />
       </mesh>
-      <mesh position={[away.x * len * 0.5, 0.002, away.y * len * 0.5]} rotation={[-Math.PI / 2, 0, -ang]} renderOrder={1}>
+      {!contactOnly && <mesh position={[away.x * len * 0.5, 0.002, away.y * len * 0.5]} rotation={[-Math.PI / 2, 0, -ang]} renderOrder={1}>
         <planeGeometry args={[len, 0.5]} />
         <meshBasicMaterial map={shadowTex()} transparent opacity={0.4} depthWrite={false} />
-      </mesh>
+      </mesh>}
     </group>
   );
 };
@@ -355,8 +369,25 @@ export type Stylized3DProps = {
   transparent?: boolean;
   /** Ultra T23 (opt-in, default 0): blur the 3D SET by this many px (the lens is focused on a near person; see camera/CameraStd lensDof). People are not touched. */
   setBlur?: number;
+  /** Top-tier worlds (opt-in, default off; a <WorldSwitches> round the video can also turn it on): every person lit by the
+      key light throws a shadow in the shape of a person, by the set's own shadow map (light/ShapedShadow.ts). */
+  shapeShadows?: boolean;
+  /** Top-tier worlds (opt-in, default off): the air worked out for this shot (light/DepthAir.ts `depthAir`): it sets the
+      fog, and people BEHIND the main person take the same share of haze as their wall. */
+  air?: DepthAir;
+  /** Top-tier worlds (opt-in, default none): extra lights for the set, drawn beside the key light in the back canvas and in
+      the foreground canvas (the flames of light/LampRoom3.tsx). They light plain walls (matte or toon); on a painted wall a
+      flame draws rings. With `shapeShadows` in such a lamp room, the first flame throws every person's shape on the walls. */
+  lights?: React.ReactNode;
 };
-export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, foreground, characters = [], light = {}, transparent = false, setBlur = 0}) => {
+export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, foreground, characters = [], light: light0 = {}, transparent = false, setBlur = 0, shapeShadows, air: air0, lights}) => {
+  const sw = React.useContext(WorldSwitchContext), airId = React.useId().replace(/[^a-zA-Z0-9]/g, '');
+  const shapeOn = (shapeShadows ?? sw.shapeShadows ?? false) && light0.shadows !== false;
+  // a lamp room (light/LampRoom3.tsx: the key light throws no shadows, the flames in `lights` do): the same switch gives people a shape for the flame to throw
+  const lampShapes = (shapeShadows ?? sw.shapeShadows ?? false) && light0.shadows === false && lights != null;
+  const air = air0 ?? (sw.air ? depthAir({cam: camera, subject: sw.air.subject, deepest: sw.air.deepest, strength: sw.air.strength, amt: sw.air.amt, haze: sw.air.haze ?? light0.fog?.[0] ?? '#1a1715', own: {near: light0.fog?.[1] ?? 12, far: light0.fog?.[2] ?? 35}, keep: !sw.air.moveFog}) : undefined);
+  // both switches off = the very same `light` object as before
+  const light = shapeOn || air ? {...(shapeOn ? {mapSize: shapedMapSize(light0.extent)} : {}), ...light0, ...(air ? {fog: air.fog} : {})} : light0;
   const cam = makeCamera(camera);
   const keyDir = light.keyDir ?? [-0.55, 0.6, 0.45];
   // farthest first, so nearer characters overlap farther ones
@@ -371,24 +402,40 @@ export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, f
     .filter((p) => p.feet.depth > NEAR)
     .sort((a, b) => b.feet.depth - a.feet.depth);
   const canvasStyle: React.CSSProperties = {position: 'absolute', inset: 0};
+  // a shaped shadow for everyone the key light lights; a person with their own flame keeps the oval that runs away from it
+  const shaped = (c: Char3) => lampShapes ? !c.noShadow && c.shadowPose !== 'ellipse'
+    : shapeOn && !c.noShadow && c.shadowPose !== 'ellipse' && sameLight(c.keyDir, keyDir) && shadowInMap(c.pos, keyDir, light, c.height);
   return (
     <div style={{position: 'absolute', inset: 0, width: W3, height: H3}}>
       {probeOn() && <CamProbe camera={camera} chars={characters} />}
       <ThreeCanvas width={W3} height={H3} shadows style={setBlur >= 0.5 ? {...canvasStyle, filter: `blur(${setBlur.toFixed(2)}px)`} : canvasStyle} gl={transparent ? {antialias: true, alpha: true} : {antialias: true}}>
         <SceneCamera cam={camera} />
         <LightRig3D {...light} {...(transparent ? {bg: null} : {})} />
+        {lights}
         {set}
-        {characters.filter((c) => !c.noShadow).map((c) => <CharacterShadow key={c.id} pos={c.pos} keyDir={c.keyDir ?? keyDir} height={c.height} floorY={c.pos[1]} />)}
+        {characters.filter((c) => !c.noShadow && !(c.shadowPose === 'lie' && shaped(c))).map((c) => <CharacterShadow key={c.id} pos={c.pos} keyDir={c.keyDir ?? keyDir} height={c.height} floorY={c.pos[1]} contactOnly={shaped(c)} />)}
+        {(shapeOn || lampShapes) && characters.filter(shaped).map((c) => <ShapeCaster key={`cast_${c.id}`} pos={c.pos} camPos={camera.pos} height={c.height} drawn={c.shadowHeight} pose={c.shadowPose as ShapedPose | undefined} head={c.shadowHead ?? (c.shadowPose === 'lie' ? lieHead(camera, c.pos, {height: c.height, drawn: c.shadowHeight}) : undefined)} />)}
       </ThreeCanvas>
       <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1], eyeTurn: outerStyle.eyeTurn, hands: outerStyle.hands}}>
         <svg viewBox={`0 0 ${W3} ${H3}`} width={W3} height={H3} style={canvasStyle}>
-          {placed.map(({c, feet, scale}) => <g key={c.id}>{c.render({x: feet.x, y: feet.y, scale})}</g>)}
+          {placed.map(({c, feet, scale}, i) => {
+            const m = air && !c.noAir ? personAir(air, feet.depth) : 0;
+            if (m < 0.004) return <g key={c.id}>{c.render({x: feet.x, y: feet.y, scale})}</g>;
+            // deeper air: someone behind the main person takes their wall's share of the haze (the filter keeps their own see-through parts)
+            return (
+              <g key={c.id} filter={`url(#air${airId}_${i})`}>
+                <filter id={`air${airId}_${i}`} filterUnits="userSpaceOnUse" x={0} y={0} width={W3} height={H3} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={hazeMatrix(air!.haze, m)} /></filter>
+                {c.render({x: feet.x, y: feet.y, scale})}
+              </g>
+            );
+          })}
         </svg>
       </CharacterStyleContext.Provider>
       {foreground && (
         <ThreeCanvas width={W3} height={H3} style={canvasStyle} gl={{antialias: true, alpha: true}}>
           <SceneCamera cam={camera} />
           <LightRig3D {...light} bg={null} shadows={false} />
+          {lights}
           {foreground}
         </ThreeCanvas>
       )}

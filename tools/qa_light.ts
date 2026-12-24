@@ -5,11 +5,16 @@
          npx tsx tools/qa_light.ts --script file.json  (check one video's colour script: a ColourScript saved as JSON)
    It prints PASS only when nothing failed. */
 import {readFileSync} from 'fs';
+import React from 'react';
 import {LIGHT_TYPES, lightPlan, figureLight, rimPhi, skinShift, levelFilter, luxAt, pickPlan, floorPx, SHADE_LEVEL, describeLight, type LightKind, type LightPlan} from '../src/engine/light/LightPlan';
 import {lightPlan3, lampPlans3, at3, toCam3, charKey3, camBasis3, type V3} from '../src/engine/light/LightPlan3';
 import {ACT_KITS, act, checkColourScript, actsDiffer, scriptJson, type ColourScript, type ActKit} from '../src/engine/light/ColourScript';
 import {dofBlurPx, type DofOpts} from '../src/engine/camera/Lens';
 import {shadowLength} from '../src/engine/nature/SunMoon';
+import {checkShapedShadow, drawnHeight, outlineTop, shadowOutline, sameLight, shadowInMap, lieHead, shapedMapSize, SHADOW_BODY, SHADOW_HEAD, KNEEL_DOWN, SIT_DOWN} from '../src/engine/light/ShapedShadow';
+import {depthAir, checkDepthAir, airMix, personAir, hazeMatrix, AIR_MIN, AIR_MAX, PEOPLE_MAX} from '../src/engine/light/DepthAir';
+import {lampRoom3, lampFall, lampPower, LAMP_I, LAMP_DECAY, LAMP_FLICKER, LAMP_SHADE} from '../src/engine/light/LampRoom3';
+import {roomLux, levelAt, roomHit, shadeAt, shadeGrid, checkRoomShade, ROOM_FLOOR, GLOW_R, type RoomShadeSpec} from '../src/engine/light/RoomShade';
 
 let n = 0, fails = 0, warns = 0;
 const ok = (c: boolean, msg: string) => { n++; if (!c) { fails++; console.log('  FAIL  ' + msg); } };
@@ -180,6 +185,148 @@ console.log('9. the colour script (research 9 to 11)');
   ok(has({...good, acts: good.acts.map((a, i) => (i === 0 ? {...a, dominant: {family: 'yellow-olive' as const, share: 0.8}} : a))}, '60 %'), 'a leading family above 60 % is refused');
   ok(actsDiffer(good.acts[0], good.acts[1]) && !actsDiffer(good.acts[0], {...good.acts[0], warm: good.acts[0].warm + 10, value: good.acts[0].value + 5}), 'two acts differ by family, 25 points of warm share or 12 of brightness; less is not a change');
   const j = scriptJson(good); ok(j.acts.length === 4 && j.acts[1].dominant === 'orange-brown' && j.acts[3].to === 48, 'the script is saved in the form tools/qa_hue.py --script reads');
+}
+
+// ───────────────────────────── 10. SHAPED SHADOWS (top-tier worlds, opt-in) ─────────────────────────────
+console.log('10. shaped shadows (light/ShapedShadow.ts)');
+{ const cam = {pos: [0, 1.6, 7] as V3, target: [0, 1.4, 0] as V3, fov: 40}, e = (deg: number, az = 30): V3 => [Math.sin(az / DEG) * Math.cos(deg / DEG), Math.sin(deg / DEG), Math.cos(az / DEG) * Math.cos(deg / DEG)];
+  const good = checkShapedShadow({cam, pos: [0, 0, 0], key: e(35)}); ok(good.ok && good.inMap === 1, `a person in the middle of the yard under a 35 degree sun: a ${good.length.toFixed(1)} m shadow, whole and in the picture (${good.warns.join(' | ')})`);
+  ok(Math.abs(good.length - drawnHeight(1.75) * outlineTop('stand') / Math.tan(35 / DEG)) < 1e-6, 'its length is the drawn height over the tangent of the sun\'s height');
+  const low = checkShapedShadow({cam, pos: [0, 0, 0], key: e(2)}); ok(!low.ok && low.warns.some((w) => w.includes('outside the shadow map')) && low.warns.some((w) => /\d+\.\d m long/.test(w)), `planted fault: a 2 degree sun throws ${low.length.toFixed(0)} m, past the map, and is reported with the numbers`);
+  const five = checkShapedShadow({cam, pos: [0, 0, 0], key: e(5)}); ok(five.inMap === 1 && !five.ok && five.warns.some((w) => w.includes('one dot')), `a 5 degree sun (${five.length.toFixed(0)} m) still fits the map, but its dots are ${five.dotCm.toFixed(1)} cm long: reported`);
+  ok(checkShapedShadow({cam, pos: [0, 0, 0], key: e(2), wallAt: 2}).inMap === 1, 'the same low sun with a wall 2 m behind the person: the floor part stays inside the map');
+  ok(!checkShapedShadow({cam, pos: [13.5, 0, -10], key: e(35, -60)}).ok, 'planted fault: a person at the edge of the map loses the shadow');
+  const off = checkShapedShadow({cam, pos: [1.2, 0, 0], key: e(20, -90)}); ok(!off.ok && off.warns.some((w) => w.includes('inside the picture')), `planted fault: a shadow that runs off the side of the picture is reported (${(off.inPicture * 100).toFixed(0)} % seen)`);
+  ok(Math.abs(outlineTop('stand') - 1) < 0.02 && outlineTop('sit') < outlineTop('stand') && outlineTop('kneel') < outlineTop('sit') && outlineTop('lie') < 0.4, `standing ${outlineTop('stand').toFixed(2)}, seated ${outlineTop('sit').toFixed(2)}, kneeling ${outlineTop('kneel').toFixed(2)}, lying ${outlineTop('lie').toFixed(2)} of the drawn height, in that order`);
+  ok(Math.abs(outlineTop('kneel') - (1 - 104 / 760)) < 1e-9 && Math.abs(outlineTop('sit') - (1 - 84 / 760)) < 1e-9 && KNEEL_DOWN > SIT_DOWN, 'the kneeling and seated shapes come down by the rig\'s own numbers (104 and 84 of 760 units), not by a guess');
+  for (const k of ['stand', 'kneel', 'sit'] as const) {
+    const b = SHADOW_BODY[k], h = SHADOW_HEAD[k], neck = b[b.length - 2];
+    ok(b[0][0] === 0 && b[b.length - 1][0] === 0 && b.slice(1).every((q, i) => q[1] >= b[i][1]) && b.every((q) => q[0] >= 0 && q[0] < 0.25), `${k}: the half outline starts and ends on the middle line, rises all the way and is never wider than a quarter of the height`);
+    ok(neck[0] < h.rx && neck[0] < Math.max(...b.map((q) => q[0])) * 0.7 && neck[1] > h.cy - h.ry && neck[1] < h.cy, `${k}: a head on a body: the neck (${neck[0]}) is narrower than the head (${h.rx}) and the shoulders, and it meets the head inside the head's lower half`);
+    const o = shadowOutline(k); ok(o.every((q, i) => Math.abs(q[0] + o[o.length - 1 - i][0]) < 1e-9 && Math.abs(q[1] - o[o.length - 1 - i][1]) < 1e-9), `${k}: the whole outline is the same on both sides`);
+  }
+  ok(shadowInMap([0, 0, 0], e(35)) && shadowInMap([9, 0, -6], e(35)) && !shadowInMap([0.8, 0, -22], e(49)) && shadowInMap([0.8, 0, -22], e(49), {extent: 40, dist: 96, shadowFar: 232}), 'a person 22 m from the middle of the plan is outside the shadow map (and keeps the old oval) unless the set widens it');
+  ok(!shadowInMap([0, 0, 0], e(35), {extent: 14, dist: 25, shadowFar: 20}), 'a person the light cannot reach in depth is outside the map too');
+  ok(shapedMapSize() === 2048 && shapedMapSize(14) === 2048 && shapedMapSize(15) === 2048 && shapedMapSize(30) === 4096 && (2 * 14) / shapedMapSize(14) < 0.015 && (2 * 30) / shapedMapSize(30) < 0.015,
+    'a set of the usual size keeps its own shadow map (2048 dots, so its own shadows do not change); a bigger set gets 4096; one dot stays under 1.5 cm up to 30 m');
+  ok(checkShapedShadow({cam, pos: [0, 0, 0], key: e(35)}).dotCm < 2.5 && checkShapedShadow({cam, pos: [0, 0, 0], key: e(35), reach: {extent: 30}}).dotCm < 2.7, 'under a 35 degree sun one dot of the shadow is under 2.7 cm long on the ground, in a usual set and in a 30 m one');
+  // a lying figure: the body is as long as it is DRAWN (the rig turns the drawn figure in the picture)
+  {
+    const feet: [number, number, number] = [1.55, 0, 1.1], H = drawnHeight(), len = (h: [number, number]) => Math.hypot(h[0] - feet[0], h[1] - feet[2]);
+    const level = {pos: [1.55, 1.6, 12] as [number, number, number], target: [1.55, 1.2, 0] as [number, number, number]}, high = {pos: [0.2, 5.2, 7.0] as [number, number, number], target: [0.3, 0.4, -0.6] as [number, number, number]};
+    const a1 = lieHead(level, feet), a2 = lieHead(high, feet), a3 = lieHead(level, feet, {side: 'right'}), a4 = lieHead({pos: [1.55, -2, 12], target: [1.55, 1, 0]}, feet);
+    ok(Math.abs(len(a1) / H - 1) < 0.06 && a1[0] < feet[0] && Math.abs(a1[1] - feet[2]) < 0.05, `a level camera: a lying body is its true length (${len(a1).toFixed(2)} m of ${H.toFixed(2)}), head to the viewer's left`);
+    ok(len(a2) / H > 0.8 && len(a2) / H < 0.92 && a2[0] < feet[0], `a high camera (looking down 32 degrees): the drawn body is shorter on the floor, ${(len(a2) / H * 100).toFixed(0)} % of true`);
+    ok(a3[0] > feet[0] && Math.abs(len(a3) - len(a1)) < 0.02, 'side right: the head is on the other side, the same length');
+    ok(Math.abs(len(a4) - H) < 1e-6, 'a camera under the floor: no floor to measure on, so the true length is used');
+    ok(Math.abs(len(lieHead(level, feet, {height: 1.45})) / drawnHeight(1.45) - 1) < 0.06 && Math.abs(len(lieHead(level, feet, {drawn: 1.2})) / 1.2 - 1) < 0.06, 'a child and a given drawn height are followed');
+  }
+  ok(sameLight(undefined, [1, 2, 3]) && sameLight([2, 4, 6], [1, 2, 3]) && !sameLight([0.5, 0.36, 0.8], [-0.55, 0.6, 0.45]), 'a person with no light of their own, or the key light\'s own direction, gets a shaped shadow; a person lit by a flame from another side keeps the soft oval');
+  ok(Math.abs(drawnHeight(1.75) - 1.899) < 0.002 && drawnHeight(1.2) < 1.2, `the figure is drawn ${drawnHeight(1.75).toFixed(2)} m tall for a height of 1.75, and a small height counts twice (1.2 gives ${drawnHeight(1.2).toFixed(2)} m)`);
+}
+
+// ───────────────────────────── 11. DEEPER AIR (top-tier worlds, opt-in) ─────────────────────────────
+console.log('11. deeper air (light/DepthAir.ts)');
+{ const cam = {pos: [0, 1.6, 2.3] as V3, target: [0, 1.4, -8] as V3}, PLAIN = {near: 12, far: 35};
+  // a SHORT set: the fog is moved for this shot
+  for (const amt of [1, 0.85]) for (const st of [0, 0.5, 1]) { const a = depthAir({cam, subject: [0, 0, -1], deepest: [0, 1.5, -16], haze: '#46527A', strength: st, amt, own: PLAIN});
+    ok(!a.kept && checkDepthAir(a, a.subjectAt, a.deepestAt).length === 0, `short set, strength ${st}, fog strength ${amt}: the fog is moved: clear at the main person, ${(airMix(a, a.deepestAt) * 100).toFixed(0)} % haze at the deepest wall`);
+    ok(Math.abs(airMix(a, a.deepestAt) - a.wallMix) < 1e-6 && a.wallMix >= AIR_MIN - 1e-9 && a.wallMix <= AIR_MAX + 1e-9 && a.base === 0, `short set, strength ${st}, fog strength ${amt}: the far wall gets exactly the share asked for`);
+    ok(personAir(a, a.subjectAt) === 0 && personAir(a, a.subjectAt - 1) === 0 && personAir(a, 999) <= PEOPLE_MAX + 1e-9 && personAir(a, a.deepestAt) > 0.2, `short set, strength ${st}, fog strength ${amt}: nobody at or in front of the main person is touched; nobody gets more than 35 %`); }
+  const weak = depthAir({cam, subject: 3.2, deepest: 15, haze: '#D8C4A2', amt: 0.35, own: {near: 14, far: 60}});
+  ok(!weak.kept && weak.wallMix >= AIR_MIN && weak.wallMix < 0.36, `a painted room whose fog is weak (strength 0.35): the far wall still gets ${(weak.wallMix * 100).toFixed(0)} % (the most that fog can give)`);
+  // a DEEP set: the set's own fog is kept, only the people change
+  const deep = depthAir({cam, subject: 4, deepest: 30, haze: '#7C86A8', own: PLAIN});
+  ok(deep.kept && deep.near === 12 && deep.far === 35 && deep.fog[1] === 12 && deep.fog[2] === 35 && deep.over.fogNear === 12 && deep.over.fogFar === 35 && deep.notes.some((x) => x.includes('stays as it is')), `a deep plain set (30 m): its own fog already puts ${(deep.wallMix * 100).toFixed(0)} % on the far wall, so not one number of it is changed`);
+  ok(checkDepthAir(deep, deep.subjectAt, deep.deepestAt).length === 0, 'a kept fog is not told off for being thicker than 55 %: it is the set\'s own design');
+  ok(personAir(deep, 4) === 0 && personAir(deep, 9) === 0 && Math.abs(personAir(deep, 19) - airMix(deep, 19)) < 1e-9 && personAir(deep, 19) > 0.15 && personAir(deep, 29) === PEOPLE_MAX, `in it, a person 19 m away takes ${(personAir(deep, 19) * 100).toFixed(0)} % of the haze (the share of the wall beside them) and a person at 29 m the cap of 35 %; a person in front of the fog takes none`);
+  const hour = depthAir({cam, subject: 15, deepest: 56, haze: '#E8D2A8', amt: 0.9, own: {near: 8, far: 46}});
+  ok(hour.kept && hour.base > 0.05 && personAir(hour, 15) === 0 && personAir(hour, 16) < 0.04 && personAir(hour, 16) > 0, `a main person who stands IN the hour's fog (${(hour.base * 100).toFixed(0)} % on the walls there) is still untouched, and someone a metre behind takes only ${(personAir(hour, 16) * 100).toFixed(1)} %: no step between two people who stand together`);
+  for (let z = 4; z < 60; z += 0.5) if (personAir(deep, z + 0.5) < personAir(deep, z) - 1e-9 || personAir(hour, z + 0.5) < personAir(hour, z) - 1e-9) { ok(false, `the people's haze must never get less with distance (it does at ${z} m)`); break; }
+  ok(true, 'the people\'s haze only grows with distance');
+  // no `own` given = the distances are always worked out (a caller who wants that says so by leaving it out)
+  ok(!depthAir({cam, subject: 4, deepest: 30, haze: '#7C86A8'}).kept, 'with no fog of its own named, the distances are worked out');
+  const old = checkDepthAir(PLAIN, 3.3, 18.3); ok(old.length === 1 && old[0].includes('deepest wall'), `planted fault: the default fog (12 to 35 m) in an 18 m lane is refused (${old[0]})`);
+  ok(checkDepthAir({near: 0, far: 9}, 3.3, 18.3).length === 2, 'planted fault: fog over the main person and a drowned far wall are both refused');
+  ok(depthAir({cam, subject: 3, deepest: 4.5, haze: '#46527A'}).notes.some((x) => x.includes('small room')), 'a small room is told to leave the air off');
+  ok(Object.keys(depthAir({cam, subject: 3, deepest: 20, haze: '#46527A'}).over).sort().join() === 'fogFar,fogNear', 'a painted hour keeps its own colours and mist: only its two fog distances can move');
+  ok(hazeMatrix('#FF0000', 0.25).split(' ').length === 20 && hazeMatrix('#FF0000', 0.25).startsWith('0.7500 0 0 0 0.2500'), 'the people\'s haze is a plain mix toward the haze colour, and their see-through parts stay as they are');
+}
+
+console.log('12. a lamp that lights the room (light/LampRoom3.tsx)');
+{
+  const cam = {pos: [0.65, 2.4, 6.4] as V3, target: [0.15, 0.9, -2.0] as V3, fov: 40}, flame: V3 = [-1.2, 1.22, -2.2], flame2: V3 = [2.25, 1.22, -2.2];
+  ok(lampFall(1) === 1 && Math.abs(lampFall(2) - 1 / 2 ** LAMP_DECAY) < 1e-9 && lampFall(3) < lampFall(2) && lampFall(8) > 0, 'the light is whole at one metre and only falls with distance');
+  ok(lampFall(2) > 0.25, `the fall is gentler than true inverse-square (${Math.round(lampFall(2) * 100)} % left at 2 m, not 25 %): a phone must still read the far wall`);
+  ok(lampFall(0.01) === lampFall(0.2), 'a wall touching the flame is not blown out without end (the fall stops growing inside 20 cm)');
+  ok(lampPower({at: flame}) === LAMP_I && Math.abs(lampPower({at: flame}, 2) - LAMP_I / Math.SQRT2) < 1e-9, 'two lamps in a room are each turned down, so the room does not double in brightness');
+  ok(lampPower({at: flame, kind: 'torch'}) > lampPower({at: flame}) && lampPower({at: flame, n: 4}) === LAMP_I * 2, 'a torch is stronger than a lamp, and four flames together give twice one');
+  ok(LAMP_FLICKER <= 0.03 && LAMP_SHADE > 0.3 && LAMP_SHADE < 0.8, 'the flicker is small and the flame\'s shadow is never black');
+  const plain = lampRoom3({cam, t: 2, lamps: [{at: flame}]}), painted = lampRoom3({cam, t: 2, lamps: [{at: flame}], painted: true});
+  ok(plain.light.keyI === 0 && plain.light.shadows === false, 'plain walls: the old big light is switched off and throws no shadow');
+  ok(painted.light.keyI === LAMP_I && painted.light.shadows === false, 'painted walls: the old light stays as the ruler that material measures by');
+  const kd = plain.light.keyDir!, fwd = camBasis3(cam).f;
+  ok(Math.abs(kd[1]) < 1e-9 && kd[0] * fwd[0] + kd[2] * fwd[2] > 0, 'that light is sent level and away from the camera, onto faces the camera does not see');
+  ok((plain.light.fillI ?? 0) > 0.5 && (plain.light.fillI ?? 0) < 1.6, 'a low glow is left in the corners (less than a daylight set)');
+  const near: V3 = [-0.5, 0, -2.0], far: V3 = [1.3, 0, -1.9], k = plain.keyAt(near);
+  ok(k[0] < 0 && Math.hypot(k[0], k[1], k[2]) > 0.99, 'a person\'s light side is toward the flame');
+  const two = lampRoom3({cam, t: 2, lamps: [{at: flame}, {at: flame2}]});
+  ok(two.plans.length === 2 && two.keyAt(near)[0] < 0 && two.keyAt(far)[0] > 0, 'with two lamps each person takes the flame that lights him most');
+  ok(two.flames.length === 2 && React.Children.count((two.lights as any).props.children) === 2, 'one light is made for each flame');
+  const kids = (two.lights as any).props.children as any[];
+  ok(kids[0].props.shadow === true && kids[1].props.shadow === false, 'only the first flame throws shadows unless a lamp asks for it');
+  ok(lampRoom3({cam, t: 2, lamps: [{at: flame}], power: 5}).lights !== undefined && (lampRoom3({cam, t: 2, lamps: [{at: flame}], power: 5}).lights as any).props.children[0].props.power === 5, 'the strength can be set for a shot');
+}
+
+console.log('13. a room that goes dark away from its lamps (light/RoomShade.tsx)');
+{
+  const cam = {pos: [0.4, 1.6, 6.0] as V3, target: [0, 1.2, -2.0] as V3, fov: 40}, box = {min: [-3, 0, -3.9] as V3, max: [3, 3.2, 3.7] as V3};
+  const lamp: V3 = [-1.2, 1.5, -3.6], spec: RoomShadeSpec = {cam, flames: [{at: lamp}], box};
+  // the same rule as a person: stand someone at several distances from one lamp and compare the two brightnesses
+  for (const d of [0.4, 1, 2, 3, 4, 6]) {
+    const pos: V3 = [lamp[0] + d, 0, lamp[2] + 0.2], plan = lightPlan3({cam, lamp: {kind: 'lamp', at: lamp}}), chest: V3 = [pos[0], 1.75 * 0.72, pos[2]];
+    const person = figureLight(plan, at3(cam, pos), {cast: false}).level, wall = levelAt(roomLux([{at: lamp}], chest));
+    ok(Math.abs(person - wall) < 0.07, `at ${d} m a wall keeps ${Math.round(wall * 100)} % and a person ${Math.round(person * 100)} %: the same rule`);
+  }
+  ok(levelAt(4) === 1 && levelAt(1e-6) === ROOM_FLOOR && levelAt(0) === ROOM_FLOOR, 'full brightness at 4 lux (half a metre from a lamp), never under the floor');
+  ok(levelAt(roomLux([{at: lamp}, {at: [lamp[0] + 2, lamp[1], lamp[2]]}], [lamp[0] + 1, 1.2, lamp[2]])) > levelAt(roomLux([{at: lamp}], [lamp[0] + 1, 1.2, lamp[2]])), 'two lamps add up');
+  ok(roomLux([{at: lamp, kind: 'torch'}], [lamp[0] + 3, 1.5, lamp[2]]) > 3 * roomLux([{at: lamp}], [lamp[0] + 3, 1.5, lamp[2]]), 'a torch reaches much farther than a lamp');
+  // where a view ray ends
+  const fwd = camBasis3(cam).f, hit = roomHit(spec, fwd)!;
+  ok(Math.abs(hit[2] - box.min[2]) < 1e-6 && hit[1] > 0 && hit[1] < 3.2, 'from outside the open front, the ray through the middle of the frame ends on the back wall');
+  const down = roomHit(spec, [fwd[0], -0.6, fwd[2]])!; ok(Math.abs(down[1]) < 1e-6 && down[2] > box.min[2], 'a ray that looks down ends on the floor');
+  const up = roomHit(spec, [fwd[0], 0.5, fwd[2]])!; ok(Math.abs(up[1] - 3.2) < 1e-6, 'a ray that looks up ends on the ceiling');
+  const inside = roomHit({...spec, cam: {...cam, pos: [0, 1.5, 1]}}, [1, 0, 0])!; ok(Math.abs(inside[0] - 3) < 1e-6, 'from inside the room a ray to the right ends on the right wall');
+  const nobox = roomHit({cam, flames: [{at: lamp}]}, fwd)!; ok(nobox !== null && nobox[2] < lamp[2], 'with no box given, a wall facing the camera is assumed one metre behind the farthest flame');
+  ok(roomHit({cam, flames: [{at: lamp}]}, [fwd[0], -0.6, fwd[2]])![1] < 1e-6, 'with no box given, the floor is still the floor');
+  // the picture
+  const near = shadeAt(spec, 0.33, 0.47), corner = shadeAt(spec, 0.98, 0.98);
+  ok(near > 0.9 && corner < 0.6 && corner >= ROOM_FLOOR, `beside the flame the set keeps ${Math.round(near * 100)} %, in the near corner ${Math.round(corner * 100)} %`);
+  ok(shadeAt({...spec, flames: []}, 0.5, 0.5) === 1 && shadeAt({...spec, amount: 0}, 0.98, 0.98) === 1, 'no flame or amount 0 = nothing is darkened');
+  ok(Math.abs(shadeAt({...spec, amount: 0.5}, 0.98, 0.98) - (1 - (1 - corner) / 2)) < 1e-9, 'amount 0.5 = half the fall');
+  ok(shadeAt({...spec, floor: 0.6}, 0.98, 0.98) >= 0.6, 'the floor of the fall can be raised for a shot that must stay readable');
+  const g = shadeGrid(spec, 27, 48); ok(g.length === 27 * 48 && Math.max(...g) <= Math.round((1 - ROOM_FLOOR) * 255) && Math.min(...g) < 26, 'the darkness for the whole frame: never darker than the floor, clear beside the flame');
+  // rows run from the bottom: the top of the picture (the ceiling, far from a lamp at 1.5 m) and the bottom differ from the lamp's row
+  let smooth = true; for (let j = 0; j < 48; j++) for (let i = 1; i < 27; i++) if (Math.abs(g[j * 27 + i] - g[j * 27 + i - 1]) > 40) smooth = false;
+  ok(smooth, 'no step between neighbouring cells (a box has no hidden edges for the light to jump at)');
+  const c = checkRoomShade(spec); ok(c.warns.length === 0 && c.max > 0.9 && c.mean > 0.5, `this view passes: the brightest part keeps ${Math.round(c.max * 100)} %, the average ${Math.round(c.mean * 100)} %`);
+  ok(checkRoomShade({...spec, flames: [{at: [40, 1.5, 40]}]}).warns.some((w) => w.includes('near a flame')), 'planted fault: a lamp placed far outside the room is reported');
+  ok(checkRoomShade({...spec, flames: []}).warns.some((w) => w.includes('no flame')), 'planted fault: no flame is reported');
+  // a lamp on a stand in the middle of the room, 2.4 m in front of the back wall: the wall behind it is dim, the flame is not
+  const mid: V3 = [0.1, 1.25, -1.5], st: RoomShadeSpec = {cam, flames: [{at: mid}], box}, b3 = camBasis3(cam), dm: V3 = [mid[0] - cam.pos[0], mid[1] - cam.pos[1], mid[2] - cam.pos[2]];
+  const zc = dm[0] * b3.f[0] + dm[1] * b3.f[1] + dm[2] * b3.f[2], th = Math.tan((cam.fov * Math.PI) / 360);
+  const uF = ((dm[0] * b3.r[0] + dm[1] * b3.r[1] + dm[2] * b3.r[2]) / zc / (th * 9 / 16) + 1) / 2, vF = (1 - (dm[0] * b3.u[0] + dm[1] * b3.u[1] + dm[2] * b3.u[2]) / zc / th) / 2;
+  const wallBehind = levelAt(roomLux([{at: mid}], roomHit(st, dm)!));
+  ok(wallBehind < 0.6 && shadeAt(st, uF, vF) === 1, `a lamp standing out in the room keeps its flame bright (the wall behind it is at ${Math.round(wallBehind * 100)} %)`);
+  const off = (GLOW_R * 1.3) / zc / th / 2; ok(shadeAt(st, uF, vF - off) < 0.75 && shadeAt(st, uF + off * 16 / 9, vF) < 0.75, 'and that glow ends a hand above and beside the flame: it is the lamp, not a disc on the wall');
+  ok(shadeAt({...st, cam: {...cam, pos: [0.1, 1.25, -3.6], target: [0.1, 1.25, 6]}}, 0.5, 0.5) === 1, 'the flame is found from the other side of the room too');
+  ok(shadeAt({...st, cam: {...cam, pos: [0.1, 1.25, -1.0], target: [0.1, 1.25, 6]}}, 0.5, 0.5) < 0.6, 'a flame BEHIND the camera gives no glow in the picture');
+  const behindWall: RoomShadeSpec = {cam, flames: [{at: [0, 1.5, -9]}], box}; ok(shadeAt(behindWall, 0.5, 0.45) < 0.6, 'a flame beyond the wall the view ends on gives no glow through that wall');
+  // a doorway in the back wall, far from the lamp: what is seen through it is left as it was painted
+  const far: RoomShadeSpec = {cam, flames: [{at: [-2.8, 1.5, 2.5]}], box}, doorway = {min: [-0.5, 0, -4.2] as V3, max: [0.5, 2.0, -3.6] as V3};
+  const hitMid = roomHit(far, camBasis3(cam).f)!; ok(hitMid[0] > -0.5 && hitMid[0] < 0.5 && hitMid[1] < 2.0, 'the middle of this view ends inside the doorway');
+  ok(shadeAt(far, 0.5, 0.5) < 0.6 && shadeAt({...far, open: [doorway]}, 0.5, 0.5) === 1, 'with the doorway named, the night seen through it is not darkened by the room\'s lamp');
+  ok(shadeAt({...far, open: [doorway]}, 0.95, 0.5) === shadeAt(far, 0.95, 0.5), 'and the wall beside the doorway is shaded as before');
 }
 
 console.log(`\n${fails ? 'FAIL' : 'PASS'}  ${n} checks, ${fails} failed, ${warns} warning(s)`);
