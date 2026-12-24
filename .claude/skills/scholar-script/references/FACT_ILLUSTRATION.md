@@ -7,7 +7,7 @@ picture that does three jobs: makes it understood (the meaning), makes it checka
 ## 1. The basic contract (every fact on screen)
 - One fact per card; ≤ 7 words + a reference; (2026-12-24: the words kit wins, `WordsStd.ts`, 2026-12-20: label 30 px, verse 34, key word 60) in-picture text ≥ 46 px cap height at 1080 wide.
 - On screen ≥ 1.2 s + 0.25 s per 3 words; appears ON the spoken word, never before it.
-- In the action/caption safe bands (viral-polish); never over a face; never under YouTube's title (bottom 22 %).
+- SEE ALSO 2026-12-24 (phone-screen/PHONE_CARD.md "1. WHERE": the app also covers a top row, a button column and both side edges): In the action/caption safe bands (viral-polish); never over a face; never under YouTube's title (bottom 22 %).
 - The noun named is the noun shown (staging-logic): "ten thousand talents" = the heap of silver, not a generic coin.
 
 ## 2. The LAYER is visible (so tradition never looks like Scripture)

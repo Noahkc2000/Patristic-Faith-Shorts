@@ -818,8 +818,8 @@ reaching in) — 6 m out, 0.55 m aside put the tree across the Temple. Keep a co
 Every automatic check PASSED v5's opening, yet a frame-by-frame look found five real faults. The checks measure brightness,
 timing and cuts — not MEANING. So after the numbers, always look at the first 8 s yourself with these questions:
 - WHERE IS THE KEY PROP? The DEBT tablet (the thing that tells a muted viewer what the hook is about) sat in the bottom 22 %,
-  under YouTube's title. Key props, their writing and labels live at y 20–72 %, x < 85 %. NEW CHECK: `tools/qa_ui_zone.py`
-  (OCR every 0.5 s; inside qa_all FULL/FINAL) flags any word in the bottom 22 % / right 15 %.
+  under YouTube's title. (2026-12-24: the right side has new numbers, phone-screen/PHONE_CARD.md "1. WHERE") Key props, their writing and labels live at y 20–72 %, x < 85 %. NEW CHECK: `tools/qa_ui_zone.py`
+  (OCR every 0.5 s; inside qa_all FULL/FINAL) flags any word in (2026-12-24: the check now reads the app's real shapes, phone-screen/PHONE_CARD.md "1. WHERE") the bottom 22 % / right 15 %.
 - IS THE 1.0 s BEAT VISIBLE? "a change at 1 s" passed on a 4 % push nobody notices. The beat must be an ACTION that proves
   the line: on "forgive" your hand lifts the tablet toward him, his eyes drop to it and come back to you, the camera pushes in.
 - DOES THE FIRST CUT ESCALATE? v5 cut from the CU to a WIDER, emptier shot on "Try it yourself" — the line that should pull the
@@ -1108,7 +1108,7 @@ Full list: docs/daniel80/build_notes.md ("Checked and fixed"). The ones worth ca
 
 ## Cana v4 → v5 (owner 2026-12-20: "check and improve in all aspects ... will it fit a phone ... hands, movements, small hairline mistakes")
 The size was right (1080 x 1920, 30 fps); a phone crops nothing. The faults were all things the automatic checks cannot see.
-- **Draw YouTube's cover zones on the 1-fps sheet** (top 8 %, bottom 22 %, right 15 % below mid-height) and read every frame.
+- REPLACED 2026-12-24 (`python tools/phone_view.py <video> --sheet` draws the app's real shapes; the numbers are on phone-screen/PHONE_CARD.md "1. WHERE"): **Draw YouTube's cover zones on the 1-fps sheet** (top 8 %, bottom 22 %, right 15 % below mid-height) and read every frame.
   ffmpeg: `drawbox` lines at `ih*0.08`, `ih*0.78` and `iw*0.85` from `ih*0.5`.
 - **What holds it? Where does it come from?** A dipper hangs from the fist by its handle (`juglet.baseFor`), a stream leaves the
   LOW edge of a mouth and needs a visible source, jugs stand ON the table top, a wineskin is emptied neck-down with two hands and
@@ -1133,7 +1133,7 @@ The size was right (1080 x 1920, 30 fps); a phone crops nothing. The faults were
   nearer ones. Pass `exact` on every kit prop on a 3D floor or under a camera move. `qa_motion` found it ("one-frame snap"):
   look at the frames it names before calling it a false alarm.
 - **A key word has a smallest size.** `KeyWord` never goes under the 60 px cap height, so a 15-letter key line is 871 px wide
-  whatever `size` says; only one `x` clears both the 44 px side margin and the button column. Read its real box in the probe
+  whatever `size` says; only one `x` clears both (2026-12-24: the sides and the column have new numbers, phone-screen/PHONE_CARD.md "1. WHERE") the 44 px side margin and the button column. Read its real box in the probe
   file (`texts`) instead of guessing.
 - **The thought room.** An insert that shows what the viewer IMAGINES (the guess) takes the same cool pale page as the count
   at the end; the clay and the wood are the only warm things in it. It reads as a thought, and it breaks a warm run.
@@ -1173,7 +1173,7 @@ Code: `src/goliath/v3/GoliathHookV4.tsx` (comp `GoliathVideoV4`); lab `docs/goli
   must be a face change, a flinch or a thing moving.
 - With `fl` (the face-life plan) on a hero, `acting` and `aim` are ignored: pass `noFace` and the face through `rigX`.
 - Labels lay across his face; a sheen line ran across the whole frame. Labels go on the armour, below the chin, and end
-  left of x 918 when they sit below mid-height (YouTube's buttons).
+  (2026-12-24: the column reaches further in and can start higher, phone-screen/PHONE_CARD.md "1. WHERE") left of x 918 when they sit below mid-height (YouTube's buttons).
 - From behind the thrower the stone's path looked like a string hanging from the sky and the giant was tiny. From the side, with
   the whole giant in frame, a thin path line reads at once and the rewind runs back along it.
 - The new shots must end on the SAME cut times as the old ones (2.32 / 4.19 / 5.40 / 6.65 s): the planned world sound and
@@ -1517,7 +1517,7 @@ someone unless the character wasn't shown yet." Every shot was looked at by eye 
    a body to the outside and reaches in, and the one nearest the furnace shields his face from the heat.
 9. **Seen from behind, a two-handed tool needs both hands in view.** The stoker's back hand was a fist on his own back.
    It is at his hip on the haft, and the haft passes in front of him.
-10. **Faces under YouTube's buttons.** Three shots had a face in the right 15 % below mid-height. The camera's aim was
+10. **Faces under YouTube's buttons.** Three shots had a face in (2026-12-24: the column reaches further in and can start higher, phone-screen/PHONE_CARD.md "1. WHERE") the right 15 % below mid-height. The camera's aim was
     lowered so the faces sit above mid-height. The 1-fps sheet with the cover zones drawn on is what found them.
 11. **When a shot is rebuilt, re-time its sounds.** The cloth sound played half a second before the hem was touched,
     because the cue still sat on the old shot's word. The sound script's cues are checked against the new action times.
@@ -1690,7 +1690,7 @@ What the checks and the one-frame-a-second sheet found on the first full draft, 
   frame: his head sat under the caption and his body under the title strip. Aim the camera LOW (target 0.7 m lower) so the
   person rides above the caption band; inside a room raise the camera and widen the lens (1.3 m up, 62 degrees) so the window,
   the man and the floor where the bag lands are all above the captions.
-- **A VERSE CARD NEEDS ITS HEIGHT PLANNED.** The card is about 500 px tall: centred at 298 its heading sat under the top bar.
+- SEE ALSO 2026-12-24 (phone-screen/SKILL.md "2. What is drawn over the picture": where the app's top row really is, and where a card sits clear of it): **A VERSE CARD NEEDS ITS HEIGHT PLANNED.** The card is about 500 px tall: centred at 298 its heading sat under the top bar.
   Centre at 372 or lower, and take it off (hard, on a word) before the last line so the last frame can match frame 0.
 - **TWO SHOTS SAT TOO LONG.** (1) The hand-off from Santa to Nicholas: the match cut moved from after the name to ON the name
   (4.67 s, not 5.7): the face changes as "Nicholas" is said. (2) "Night after night": three framings, one per night, cut on the
@@ -1980,7 +1980,7 @@ and an independent check of each task are in `docs/research/TOPTIER_2026-12/`. T
   because its reader was not installed. Every draft "passed" unread. NOT RUN is never a pass, and it is shown as a
   warning. The three hooks had the same fault: they call `python3`, which is a dead shortcut on this PC.
 - **THE OLD COVER ZONES WERE TOO KIND.** Tall iPhones cut about 50 px off each side, two icons sit in the top right
-  corner, and the button column starts higher and reaches further in. Build to the phone card; finished videos are
+  corner, and (corrected later on 2026-12-24: on the iPhones as measured the column starts LOWER than the old rule said and reaches further in; only the worst case starts higher, phone-screen/PHONE_CARD.md "1. WHERE") the button column starts higher and reaches further in. Build to the phone card; finished videos are
   not rebuilt for it.
 - **A SESSION'S REPORT IS A CLAIM.** Each hand-over was re-run by an independent reviewer before anything was merged.
   They found: a thumbnail brief that contradicted its own check; a check whose advice would undo the owner's own

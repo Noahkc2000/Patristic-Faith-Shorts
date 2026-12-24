@@ -19,8 +19,8 @@ lines at the end of the "Corrections log" list, above the `* [YYYY-MM-DD] [the r
 #   --tag <vN> --probe out/qa/<Comp>_probe.json`, five blind reviewers in one message, `merge`, a verdict on every shared or "must"
 #   finding after LOOKING, `check` PASS. On Nicholas they found 12 of the 15 faults he had to name himself.
 #   (3) PHONE TRUTH (skill `phone-screen`, one page PHONE_CARD.md): tall iPhones CUT about 50 px off each side, two icons cover the
-#   top right corner, the button column reaches further in and starts higher than our old rule. Words between x 90 and 990; words at
-#   the top start at y 260 or lower; left of x 870 from y 640 down; nothing below y 1492; a centred caption line 660 px wide at most;
+#   top right corner, a back arrow can sit at the top left, the button column reaches further in than our old rule. Words between x 90 and 990; words at
+#   the top start at y 260 or lower; left of x 870 from y 640 down; nothing important below y 1490; a caption line 760 px wide at most;
 #   the caption band 62 to 72 % stays. Every draft: `python tools/qa_phone.py <mp4> --probe out/qa/<Comp>_probe.json --name <video>`
 #   and LOOK at its crops. Before upload: `python tools/phone_view.py <final.mp4> --upload` and upload that copy.
 #   (4) THUMBNAIL LAB (skill `thumbnail-lab`): `python tools/thumb_lab.py <final.mp4> --name <video> --probe ...` watches the FINISHED
@@ -38,8 +38,8 @@ lines at the end of the "Corrections log" list, above the `* [YYYY-MM-DD] [the r
 #   opened on). The plain guess for any video is 57 to 70 % stayed to watch; never promise a percent.
 #   ON THIS PC: call `python`, never `python3` (a dead shortcut). So the three hooks do NOT run here until
 #   `docs/proposals/HOOKS_FIX.md` is applied: load the skills and run `python tools/qa_all.py` by hand.
-#   HONEST LIMITS: none of this is proven to hold a viewer; only an upload with its numbers can show that. The phone shapes are a
-#   model, never checked on the owner's own phone. A short version of this file waits for his yes: docs/proposals/short_claude/.
+#   HONEST LIMITS: none of this is proven to hold a viewer; only an upload with its numbers can show that. The phone shapes are
+#   set from two published measurements on a 6.3 inch iPhone, other sizes worked out; never checked on the owner's own phone. A short version of this file waits for his yes: docs/proposals/short_claude/.
 ```
 
 ## The corrections-log lines

@@ -57,7 +57,7 @@ options; its default output never changes. A change the owner asks for on one vi
 - **Mouths:** only the person whose own words are heard moves the mouth. A frozen mouth on a quoted speaker is a fault too.
   The speaker stays in the picture while those words play; a cut-away returns within 2 seconds.
 - **Look:** stylized toon 3D sets with 2D people, never photoreal. Hard cuts, no crossfades. Important things at y 20 to
-  58 %, captions at y 62 to 72 %, nothing important in the bottom 22 % or the right 15 %.
+  58 %, captions at y 62 to 72 %, nothing important in the bottom 22 % or under the buttons (Phone truth, below).
 - **Old videos never change.** Everything new is opt-in. After ANY edit to a shared rig or engine file,
   `GL=angle node tools/qa_golden.mjs` must print PASS.
 
@@ -118,9 +118,9 @@ options; its default output never changes. A change the owner asks for on one vi
 - **Real hands, arms, legs and feet.** Never wooden, never puppet joints. The flesh look is on in the one switch. Look at
   every hand of 40 px or more at full size, and go down every body from head to both feet. Skill real-hands;
   `qa_fingers.mjs`.
-- **Phone truth.** Tall iPhones cut about 50 px off each side, two icons cover the top right corner, and the buttons start
-  higher than the old rule. Words between x 90 and 990; top words start at y 260 or lower; left of x 870 from y 640 down;
-  nothing below y 1492; the caption band 62 to 72 % stays. Also read a 1-frame-a-second sheet of the WHOLE video: what
+- **Phone truth.** Tall iPhones cut about 50 px off each side, two icons cover the top right corner, a back arrow can sit at the top
+  left, and the buttons reach further in than the old rule. Words between x 90 and 990; top words start at y 260 or lower; left of x 870 from y 640 down;
+  nothing important below y 1490; a caption line 760 px wide at most; the caption band 62 to 72 % stays. Also read a 1-frame-a-second sheet of the WHOLE video: what
   holds each thing, can counted things be counted? Skill phone-screen (PHONE_CARD); `python tools/qa_phone.py <mp4> --probe
   ... --name <video>` on every draft; `python tools/phone_view.py <final.mp4> --upload` makes the file to upload.
 - **Owner brief.** FIRST, whenever the owner asks for work. Every ask becomes a numbered line closed with proof he can see.

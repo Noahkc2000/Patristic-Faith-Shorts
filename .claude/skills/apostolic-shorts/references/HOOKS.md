@@ -111,7 +111,7 @@ a logo.
 - **The hook text is the question: 5 words or fewer is the aim, 7 the limit, NOT line 1 again, at most 2 lines** [changed 2026-12-24: was "2 to 5 words"; audit W4], with ≤ 14 characters per line at the 112 px caption size. The key word
   is in yellow `#FFD93B`.
 - **It is on screen and readable from frame 0** [changed 2026-12-24: was "on frame 1 or with the first word"; audit W4] and stays ≥ 1.2 s. One text element at a time, in
-  the top third, never on a face, never in the bottom 22 %.
+  (SEE ALSO 2026-12-24, phone-screen/PHONE_CARD.md "1. WHERE": the app's own top row covers the highest part of it) the top third, never on a face, never in the bottom 22 %.
 - **Use the words-per-second budget**: a phone viewer reads about 3–4 words per second. A label stays at least
   `0.3 s × words + 0.4 s`.
 - **Labels for names, dates and verses are tiny and factual** ("ATHANASIUS · AD 367", "JOHN 8:6"). They prove credibility

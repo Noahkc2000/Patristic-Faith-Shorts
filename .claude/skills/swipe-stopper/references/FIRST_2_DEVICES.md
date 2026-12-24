@@ -131,7 +131,7 @@ Four numbers are not a law. A device gets a "works" or "does not" mark only afte
 2. Is there a QUESTION on screen, 7 words or fewer, that I cannot answer in my head? (If not: is the gap word heard by 2 s?)
 3. Is something ALREADY HAPPENING and not finished (section 2), and is its device written in the plan?
 4. Are the subject and the thing acting on it both WHOLE in the frame, clear of poles, pillars and text?
-5. Do the words sit outside the top 8 %, the bottom 22 % and the right 15 % below mid-height, and off the face?
+5. REPLACED 2026-12-24 (see phone-screen/PHONE_CARD.md "1. WHERE": the app's top row reaches lower than the top 8 %, which put three opening questions under the search icon; the right side and the sides have new numbers too): Do the words sit outside the top 8 %, the bottom 22 % and the right 15 % below mid-height, and off the face?
 6. Is the frame bright and clear (luma 55 or more, range 120 or more), with one focal colour?
 7. Do the picture, the words on screen and the first spoken line say ONE thing (they share a word or a subject)?
 8. Does the first cut (at the time the hook length says) [changed 2026-12-24: was "2.0 to 2.8 s"; audit W11] KEEP the subject and add the first proof by 7 s?

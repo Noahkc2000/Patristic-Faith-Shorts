@@ -53,7 +53,7 @@ too (coherence). Fill by this order:
 2. **What advances the idea.** Put the second half of a comparison in the empty half of the frame (the road Jesus took stays
    EMPTY during the "years" time-lapse, so the emptiness itself means something).
 3. **Life in every layer.** One living element per plane: water lapping, a goat, smoke from an oven, wind in a fig tree, a child.
-4. **Quiet zones are planned.** The caption band (62–72 %), the hook headline band (38–45 %) and the YouTube UI (bottom 22 %,
+4. **Quiet zones are planned.** The caption band (62–72 %), the hook headline band (38–45 %) and the YouTube UI (REPLACED 2026-12-24 for the right side and the top, see phone-screen/PHONE_CARD.md "1. WHERE": bottom 22 %,
    right 15 %) are kept calm on purpose: dark, low-contrast and detail-free, but not empty-looking (a shadowed wall, water, sky gradient).
 5. **Never fill with:** a random prop with no story reason, a tree behind a holy head, bokeh blobs, a second focal point that
    competes with the speaker, or anything period-wrong.

@@ -268,10 +268,10 @@ feet on the ground at the right scale, low contrast behind faces, darker/clean b
 - Blender renders are slow (~25–45 s/frame with Freestyle): test with `--preview --still N`, render the final range once.
 
 ## 7. Captions, audio, QA
-Captions: `Captions` bold white ALL-CAPS Montserrat ExtraBold, black outline, spoken word yellow `#FFD93B`, max 3 words / 12
+Captions: `Captions` bold white ALL-CAPS Montserrat ExtraBold, black outline, spoken word yellow `#FFD93B`, SEE ALSO 2026-12-24 (phone-screen/PHONE_CARD.md "1. WHERE": a caption line has a greatest width, so a new video allows fewer letters): max 3 words / 12
 letters, size 112 auto-shrink, placed at y 62–72 % (`CAPTION_LOCK`, viral-polish 2026-12-08; the hook caption may sit at 38–45 %
 for the first ~1.5 s per HOOK_MASTER), 2–4 emphasis words, hard swap + 3-frame pop (no fades), never split a name, never on a
-face, safe zone (not bottom ~22%, right ~15%, top ~8%), exact to the VO; `scrim` on bright frames.
+face, safe zone (REPLACED 2026-12-24 for the right side, the top and the sides, see phone-screen/PHONE_CARD.md "1. WHERE": not bottom ~22%, right ~15%, top ~8%), exact to the VO; `scrim` on bright frames.
 Audio: a quiet STORY SCORE composed to the VO (2026-12-05 standard); continuous room tone per space (300–500 ms crossfades, never digital silence); effects per the
 viral-polish SoundEngine (whoosh 2 frames before cuts/whips, pops on labels, ambience; **NO thuds on impacts and NO sub hits on this channel, owner 2026-12-12**; the voice alone under the hook sentence, 2026-12-14; action sounds read from the picture's data with `src/engine/sound/Foley.ts`, 2026-12-20;
 effects −14…−22 dB, MusicBed −28 ducking to −38 under the voice), high-passed 120–150 Hz; VO 2:1 compression + mild de-ess;

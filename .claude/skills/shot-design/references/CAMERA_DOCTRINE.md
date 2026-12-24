@@ -64,4 +64,4 @@ push-in meant nothing, and every person faced the lens at eye level ("a school p
 - a crossfade (banned) · the same framing twice without a new size or angle · a move on every shot · a push-in as the default
 - two people side by side in a medium shot in 9:16 · everyone frontal at eye level · a giant filmed at his own eye height
 - a whip, punch, shake, dutch or worm's-eye on a holy figure · a camera that moves without a reason · the subject in the
-  caption band (y 62–72 %) or in the YouTube UI (bottom 22 %, right 15 %).
+  caption band (y 62–72 %) or in the YouTube UI (REPLACED 2026-12-24 for the right side and the top, see phone-screen/PHONE_CARD.md "1. WHERE": bottom 22 %, right 15 %).

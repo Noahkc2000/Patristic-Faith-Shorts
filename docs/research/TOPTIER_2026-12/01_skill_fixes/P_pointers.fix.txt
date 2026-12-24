@@ -32,9 +32,9 @@ Check: python docs/research/TOPTIER_2026-12/01_skill_fixes/check_phone_fixes.py 
 ## The map of the frame
 ======= NEW
 ## The map of the frame
-REPLACED 2026-12-24 for the three YouTube rows of this map (the top bar, the bottom UI and the right 15 %): the app's real
-shapes and the numbers to build to are on phone-screen/PHONE_CARD.md "1. WHERE". The action band, the caption band and the eye
-heights stand.
+REPLACED 2026-12-24 for two YouTube rows of this map (the top bar and the right 15 %): the app's real shapes and the
+numbers to build to are on phone-screen/PHONE_CARD.md "1. WHERE". The bottom UI row (the bottom 22 %), the action band,
+the caption band and the eye heights stand.
 >>>>>>> END
 
 ### replace | .claude/skills/shot-design/references/CAMERA_DOCTRINE.md | P05 CD:67 never list

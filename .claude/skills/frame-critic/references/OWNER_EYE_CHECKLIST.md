@@ -215,7 +215,7 @@ TOP REPEAT OFFENDERS — check these first, on every shot
   - [ ] at most two text items besides the caption;
   - [ ] no label that repeats the caption word; no name shown twice;
   - [ ] big enough to read on a phone, squared to the camera, not cut off;
-  - [ ] nothing in the bottom 22 % or right 15 %; labels out of the caption band;
+  - [ ] REPLACED 2026-12-24 for the right side and the top (see phone-screen/PHONE_CARD.md "1. WHERE"; `python tools/qa_phone.py` measures it): nothing in the bottom 22 % or right 15 %; labels out of the caption band;
   - [ ] a caption never overlaps a quote shown on screen.
 - [ ] A comparison is complete about one second before the cut. A before/after uses the identical frame. A time jump
       has a clear device. (3 — sack v3, forgive v9, hell v3.3)
@@ -285,7 +285,7 @@ TOP REPEAT OFFENDERS — check these first, on every shot
 - [ ] WHOSE IS IT (2026-12-21, the furnace: "make it clear on whose hair and clothes they are checking"): every insert of
       a body part starts on that person's FACE; the one who touches or checks it has been shown before, in the same clothes.
 - [ ] A helper is never exactly behind the person he handles (his helmet becomes a second hat); his face is in view.
-- [ ] No face in the right 15 % below mid-height (YouTube's buttons): read the 1-fps sheet with the cover zones drawn on.
+- [ ] REPLACED 2026-12-24 (see phone-screen/PHONE_CARD.md "1. WHERE": the button column reaches further in; the sheet with the app's real shapes is `python tools/phone_view.py <video> --sheet`): No face in the right 15 % below mid-height (YouTube's buttons): read the 1-fps sheet with the cover zones drawn on.
 - [ ] When a background was made lighter or darker, is everything that stands on it still easy to see (a white figure on
       a pale fire)? Could any shadow in a shot ABOUT damage be taken for the damage?
 - [ ] A rebuilt shot: are its sounds on the new action times?

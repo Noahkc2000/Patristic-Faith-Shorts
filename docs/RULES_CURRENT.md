@@ -19,7 +19,7 @@ included) has to work it out again. Christian channel unless marked. If the owne
 | Backgrounds: look | flat painted gradients (early); photoreal Blender plates for every place (REALISM 12-07) | **STYLIZED TOON 3D** (12-08) + **PAINTED LIGHT** (12-09); REALISM keeps: real detailed places, measured ground, parallax, planted walks, physics |
 | Blender renderer | EEVEE main for animated shots (3D standard 12-02) | **Cycles + AgX + HDRI** for the Blender asset workflow (12-06); most shots are now Three.js toon sets anyway |
 | Picture texture | no grain, no paper overlay, no boil (11-30) | **3.5 % film grain + 18 % vignette** via `SceneWrapper` (cinematic 12-08); still no boil/wobble, no paper overlay, no sepia |
-| Safe zones | faces/captions above y 1536 and left of x 940; faces below y ≈ 600 under top captions | **action y 20–58 %, captions y 62–72 %, nothing important in the bottom 22 % or right 15 %** (viral-polish 12-08) |
+| Safe zones | faces/captions above y 1536 and left of x 940; faces below y ≈ 600 under top captions | **action y 20–58 %, captions y 62–72 %, nothing important in the bottom 22 %** (viral-polish 12-08). The right side, the top and the sides: REPLACED 2026-12-24 by the rows "Words near the sides" to "Caption band" below (skill phone-screen) |
 | Lighting look | sunny afternoon (Ep 1) vs dark candlelit (Style Bible) | **Per scene, motivated** (painted-light colour key per scene, 12-09) |
 | Voice | Brady J, Mark, eleven_multilingual_v2 | **Marcus `C9fbwSpEaejywLWx722Z`, Eleven v4** (12-05) |
 | Length | 45–62 s, under 60 s | **30–55 s, chosen per idea** (12-06) |
@@ -123,10 +123,10 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | Words near the sides | 44 px from each side | **x 90 to 990**: tall phones cut 46 to 56 px off each side (skill phone-screen) |
 | The button column | right 15 %: x 918 from y 864 (`TEXT_SAFE`) or "below mid-height" | **left of x 870 from y 640 down** (a Save button was added in autumn 2026) |
 | The top of the frame | clear above y 154 | **clear above y 170; every word at the top starts at y 260 or lower**: search icon and dots at the right, a back arrow at the left |
-| The bottom | bottom 22 % clear | **stays: nothing below y 1492.** Give the Short a one-line title; anything vital sits above y 1382 |
-| Caption band 62 to 72 % | clear | **stays, but a centred line is 660 px wide at most** |
+| The bottom | bottom 22 % clear | **stays: nothing important below y 1490.** Give the Short a one-line title; anything vital sits above y 1382 |
+| Caption band 62 to 72 % | clear | **stays; a caption line is 760 px wide at most** (the block is centred on x 490, so it ends at x 870): `maxChars={8}` on `LampCaptions`. Any other line, centred on x 540 below y 640, is 660 px at most |
 | How big a pixel is on a phone | 1080 px = 65 mm on every phone | **0.054 mm (iPhone SE) to 0.075 mm (Pro Max)** a pixel: `python tools/phone_view.py --mm 60 32` |
-| Smallest words | label 30, note 22 | **label 32, note 26** when building; the kit's own floors stay until `WordsStd.ts` is changed |
+| Smallest words | label 30, note 22 | **label 32, note 26** when building (they assume the phone is 30 to 36 cm from the eye); the kit's other floors stay (caption 60, headline 54, verse 34) |
 | The file that is uploaded | the master itself | **the `_upload.mp4`** from `python tools/phone_view.py <final> --upload` |
 | The path from idea to script | the engage command, the toolbox, the playbook, four skills | **One page first: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.** `HOOK_MASTER_SKILL.md` and the skill christian-storytelling-master are still read for every video (the owner's two mandatory rules); any other long skill when the card's section 4 sends you there |
 | A target for "stayed to watch" | "70 % is the floor", "target 80 %" | **No outside benchmark exists. Our plain guess is 57 to 70 %** (six videos). Never promise a percent |

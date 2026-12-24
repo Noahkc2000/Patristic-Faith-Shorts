@@ -93,7 +93,7 @@ When generating Remotion TSX animation code for the opening 90 frames (3 seconds
   for a standard-length hook, and something on screen changes every 1.5 to 3 s
   [changed 2026-12-24: was "changes at least every 1.0 s"; audit W12].
 - **Captions:** in the first 3 seconds the hook caption sits at 38–45 % of the height (this file). After 3 s captions go back
-  to the standing band at 62–72 % (viral-polish safe-zone lock). Nothing ever sits in the bottom 22 % or right 15 %.
+  to the standing band at 62–72 % (viral-polish safe-zone lock). REPLACED 2026-12-24 for the right side and the top (see .claude/skills/phone-screen/PHONE_CARD.md "1. WHERE"): Nothing ever sits in the bottom 22 % or right 15 %.
 - **Reverence still wins on the Christian channel:** Christ, the Theotokos, saints and angels never get exaggerated "wide
   eyes", squash-and-stretch or cartoon snaps. For them "mid-action or mid-emotion" means a strong pose already in motion
   (a hand already reaching, a head already turning, robes moving) with the `holy` guard on. Ordinary people, animals and

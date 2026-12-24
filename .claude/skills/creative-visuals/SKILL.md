@@ -104,7 +104,7 @@ If a metaphor needs a caption to explain it, it failed — go down a rung (VISUA
 - **Debates are shown fairly**: both readings get the same panel size in a SplitCompare; a "ONE VIEW / DEBATED" tag.
 - **Numbers honest:** ≈ and the basis ("EACH COIN = 1,000,000 DAYS · MATTHEW 18:24").
 - **No crossfades** (zoom-throughs use solid iris windows; before/after uses an identical-frame wipe).
-- **Safe zones:** devices sit in the action zone (y 20–58 %), labels off faces, nothing in the bottom 22 % / right 15 %.
+- **Safe zones:** devices sit in the action zone (y 20–58 %), labels off faces, REPLACED 2026-12-24 for the right side and the top (see phone-screen/PHONE_CARD.md "1. WHERE"): nothing in the bottom 22 % / right 15 %.
 
 ## 6. The kit (src/creative/, all OPT-IN; QA comp `CreativeKitTest`, 37 s)
 | Device | Component | Use it for | Example |

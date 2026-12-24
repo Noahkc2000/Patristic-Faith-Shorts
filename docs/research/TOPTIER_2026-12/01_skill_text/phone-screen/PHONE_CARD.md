@@ -27,8 +27,8 @@ A failed row of the check names the iPhone sizes that lose half a letter (5.4 to
 
 | Thing | Never under | Build to | On a 6.1 inch iPhone |
 |---|---|---|---|
-| caption, headline, key word | 40 px | 48 px or more (the kit asks 54 to 60: keep that) | 60 px = 4.0 mm |
-| label, verse text | 26 px | 32 px or more | 32 px = 2.1 mm |
+| caption, headline, key word | 40 px | **caption and key word 60, headline 54** (the kit's floors; the eye alone needs 48) | 60 px = 4.0 mm |
+| label, verse text | 26 px | label 32 px or more, verse 34 or more | 32 px = 2.1 mm |
 | note, reference | 21 px | 26 px or more | 26 px = 1.7 mm |
 | a head whose face must be READ | 55 px wide (joy or surprise only) | 110 px or more wide; a feeling that carries a beat: 300 or more | 110 px = 7.3 mm |
 | a prop that must be known at a glance | 54 px | 112 px | 54 px = 3.6 mm |

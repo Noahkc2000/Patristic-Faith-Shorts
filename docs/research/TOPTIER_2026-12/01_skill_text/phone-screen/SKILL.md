@@ -14,7 +14,7 @@ to see those things."
 1. Open `PHONE_CARD.md` while you plan or build a scene. It is one page: where, how big, contrast, motion, dark, stream.
 2. Place words between x 90 and x 990, below y 170, above y 1490; left of x 870 from y 640 down; out of the app's top
    row (every word at the top starts at y 260 or lower, on EITHER side). Faces and key props too.
-3. Size by the eye, not by the monitor: caption 48 px capitals or more, label 32, note 26; a face that must be read is a
+3. Size by the eye, not by the monitor: captions and key words 60 px capitals (the kit's floor; the eye alone needs 48), headline 54, verse 34, label 32, note 26; a face that must be read is a
    head 110 px wide or more; ink lines 4 px or more. `python tools/phone_view.py --mm <px>` gives millimetres.
 4. Letters stand out 4.5 : 1 or more from what touches them, and one of the two colours is light.
 5. Words are read at rest. Dark scenes keep their brightest parts over sRGB 56.
@@ -125,7 +125,8 @@ What follows for building:
   with `--mock`), so the check gives no row. It is a craft point: the app's icons sit on the card. A reference of
   more than about 20 letters would run under the search icon (worked out from the Daniel card: 28 px a letter).
   For a NEW video centre the card at y 505 or lower: its first word then starts at about y 296, which is the rule
-  above, and its top edge clears the icons.
+  above, and its top edge clears the icons. Below y 640 the card's lines can still reach x 912: that costs nothing on the
+  5.4 to 6.9 inch iPhones, only in the worst case (an SE, one more button). Keep the lower lines short if you can.
 - **One-line titles.** One more line of title lifts the block by 19 points: to y 1451 on a 5.4 inch iPhone and, worked
   out, to y 1337 on a 16:9 iPhone SE, where it covers the lower part of a two-line caption.
 - A face may sit in the dimmed strip above the title block. It may not sit under the block or under the buttons.

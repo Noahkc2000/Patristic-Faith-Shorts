@@ -65,10 +65,10 @@ and the phone-speaker check — lives in `.claude/skills/sound-design/` (`planSo
 ## 3. YouTube Shorts safe-zone lock (1080 × 1920)
 - Characters and focal action: y 20 %–58 % (384–1114 px) — faces in the upper part of it (`ZONE.action`, `inActionZone`).
 - Captions: bold 1–3 words, heavy dark outline + drop shadow, locked to y 62 %–72 % (top 1190, text ends by 1382):
-  `CAPTION_LOCK` (top 1190, size ~104). Max 3 words / 12 letters, spoken word highlighted, 3-frame pop, never on a face.
-- Nothing important in the bottom 22 % (below y 1498) or the rightmost 15 % (right of x 918) — YouTube's buttons and title.
+  `CAPTION_LOCK` (top 1190, size ~104). SEE ALSO 2026-12-24 (phone-screen/PHONE_CARD.md "1. WHERE": the band stays; a caption line has a greatest width, so a new video allows fewer letters): Max 3 words / 12 letters, spoken word highlighted, 3-frame pop, never on a face.
+- REPLACED 2026-12-24 for the right side, the top and the sides (see phone-screen/PHONE_CARD.md "1. WHERE"; the bottom 22 % stays): Nothing important in the bottom 22 % (below y 1498) or the rightmost 15 % (right of x 918) — YouTube's buttons and title.
 - Labels, verses and name cards go ABOVE the action zone (y ≈ 300–420) or inside it beside the subject — never in the caption band.
-- QA: render key stills with `<SafeZoneGuide/>` on top (green = action, yellow = captions, red = unsafe); every face, label
+- SEE ALSO 2026-12-24 (phone-screen/SKILL.md "7. The tools": `python tools/phone_view.py <video> --sheet` and `--mock` draw the app's real shapes; `<SafeZoneGuide/>` still draws the old bottom 22 % and right 15 %): QA: render key stills with `<SafeZoneGuide/>` on top (green = action, yellow = captions, red = unsafe); every face, label
   and focal prop must sit in its zone. Camera moves keep the subject inside the action zone for the whole move.
 
 ## 4. Seamless rewatch loop

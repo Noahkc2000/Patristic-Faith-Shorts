@@ -5,6 +5,9 @@ vertical video is still thin (mostly practitioner guides, see sources) — these
 research on moving pictures, and from our own measured videos.
 
 ## The map of the frame
+REPLACED 2026-12-24 for two YouTube rows of this map (the top bar and the right 15 %): the app's real shapes and the
+numbers to build to are on phone-screen/PHONE_CARD.md "1. WHERE". The bottom UI row (the bottom 22 %), the action band,
+the caption band and the eye heights stand.
 ```
  y 0 –  8 %  top bar (YouTube title/search) ............ nothing important
  y 8 – 20 %  headroom / sky / the giant's head breaking out the top
