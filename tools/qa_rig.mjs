@@ -96,7 +96,12 @@ for (const f of framesSorted) {
     if (w) { alias[a.rid] = w.rid; bodies = bodies.filter((q) => q !== a); }
   }
   for (const a of rigs.filter((r) => r.info.layer === 'arms')) {
-    const b = bodies.find((q) => same(q, a) && q.info.layer === 'body') ?? whole.find((q) => same(q, a) && rigs.some((z) => z.info.layer === 'body' && alias[z.rid] === q.rid));
+    // (2026-12-24, later) a kneel with the drawn lap (`kneelSoft`) has NO 'body' piece: the whole figure is drawn, the lap over
+    // its lower half, then its arms a second time over the lap. Those arms are the same person, never a second figure (they
+    // were counted as one: TWIN-POSE "2 of 2 people hold the same arm pose" on one kneeling man, Nicholas 19.9 to 20.9 s, and
+    // "another person in front of this face" when his own hand came near it). `--by-id` keeps the old pairing, to compare.
+    const b = bodies.find((q) => same(q, a) && q.info.layer === 'body') ?? whole.find((q) => same(q, a) && rigs.some((z) => z.info.layer === 'body' && alias[z.rid] === q.rid))
+      ?? (BY_ID ? undefined : whole.find((q) => same(q, a)));
     if (b) alias[a.rid] = b.rid; else bodies.push(a);
   }
   const figs = [];
@@ -538,6 +543,8 @@ function selfTest() {
     ['... with a new rig id on every frame (parallel tabs)', probe(20, (i) => rig({...fold, rid: `t${i}`})), [], {all: ['ELBOW-IN-TORSO']}],
     ['... two men in turn under ONE rig id, 0.2 s each: not glued', probe(20, (i) => rig({...fold, info: i % 4 < 2 ? {} : {seed: 2, robe: '#333333'}})), [], {clean: true}],
     ['... two men with the SAME seed and robe, ids new each frame (not followed: the known limit)', probe(20, (i) => [...rig({...fold, rid: `a${i}`, x: 300}), ...rig({...fold, rid: `b${i}`, x: 780})]), [], {all: ['TWIN-POSE']}],
+    // a kneel with the drawn lap: the whole figure, then its arms a second time over the lap. One person, not two
+    ['a kneeling man with the drawn lap: his arms drawn again are not a second person', probe(20, () => [...rig({rid: 'up'}), ...rig({rid: 'ar', info: {layer: 'arms'}})]), [], {clean: true}],
   ];
   let bad = 0;
   for (const [name, P, want, o = {}] of cases) {
