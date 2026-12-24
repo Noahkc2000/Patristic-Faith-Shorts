@@ -1,0 +1,78 @@
+/* SHAPED SHADOWS: the maths (top-tier worlds U1, 2026-12-24, opt-in). A person in a 3D set can throw a shadow in the shape
+   of a person: an invisible flat figure stands at their feet, turned to face the light, and the set's own shadow map does
+   the rest (across the floor, up a wall, over steps). The mesh is <ShapeCaster> in Stylized3DEnvironment.tsx.
+
+     <Stylized3DEnvironment shapeShadows ... />      <HeroSetShot shapeShadows ... />
+     characters={[{id, pos, shadowPose: 'kneel', render}]}                    // default 'stand'
+
+   Here: the outlines, how tall the figure is DRAWN, and `checkShapedShadow` (is the shadow inside the shadow map, and in the
+   picture?). Pure maths: no three.js, no clock. Metres, y up, floor y = 0. */
+import type {V3, CamLike} from './LightPlan3';
+import {toCam3} from './LightPlan3';
+
+/** 'ellipse' = keep the old soft floor shadow for this one (an animal, a boat: not the shape of a person) */
+export type ShadowPose = 'stand' | 'kneel' | 'sit' | 'ellipse';
+
+/** The storybook figure is drawn taller than its nominal height (its hair ends about 1.90 m up when `height` is 1.75,
+    measured on HeroSetSheet). The engine sizes a figure by px(height) x height / 1.75, so a small `height` counts twice. */
+export const DRAWN_K = 1.085;
+export const drawnHeight = (height = 1.75) => ((height * height) / 1.75) * DRAWN_K;
+
+type P2 = [number, number];
+/** one outline: the left side from the ground up, the head as an oval, then the right side down. In drawn heights. */
+const figure = (side: P2[], cy: number, rx: number, ry: number): P2[] => {
+  const neck = side[side.length - 1][1], a = Math.asin(Math.max(-1, Math.min(1, (neck - cy) / ry))), pts: P2[] = [...side], n = 22;
+  for (let i = 0; i <= n; i++) { const q = Math.PI - a - ((Math.PI - 2 * a) * i) / n; pts.push([rx * Math.cos(q), cy + ry * Math.sin(q)]); }
+  return [...pts, ...[...side].reverse().map(([x, y]) => [-x, y] as P2)];
+};
+/** the outline goes 1 % under the floor, so no line of light shows between the feet and the shadow */
+export const SHADOW_OUTLINES: Record<Exclude<ShadowPose, 'ellipse'>, P2[]> = {
+  stand: figure([[-0.17, -0.01], [-0.172, 0.12], [-0.166, 0.25], [-0.185, 0.34], [-0.186, 0.42], [-0.172, 0.5], [-0.14, 0.565], [-0.095, 0.59]], 0.77, 0.185, 0.23),
+  kneel: figure([[-0.21, -0.01], [-0.215, 0.05], [-0.18, 0.13], [-0.18, 0.2], [-0.15, 0.27], [-0.095, 0.3]], 0.48, 0.185, 0.23),
+  sit: figure([[-0.19, -0.01], [-0.2, 0.14], [-0.22, 0.21], [-0.2, 0.28], [-0.18, 0.34], [-0.145, 0.4], [-0.095, 0.425]], 0.605, 0.185, 0.23),
+};
+export const outlineTop = (pose: Exclude<ShadowPose, 'ellipse'> = 'stand') => Math.max(...SHADOW_OUTLINES[pose].map((p) => p[1]));
+
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], cross = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm = (a: V3): V3 => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
+
+export type ShadowCheck = {ok: boolean; /** metres on flat ground */ length: number; /** share of the shadow inside the shadow map / the picture */ inMap: number; inPicture: number; /** one shadow-map dot, stretched along the shadow, cm */ dotCm: number; warns: string[]};
+/** Will this person's shaped shadow be drawn whole, and will anyone see it? `key` = the set's key light (direction TO it), or
+    `lamp` = a flame's place. `wallAt` = metres from the feet to the wall the shadow climbs (the floor part stops there).
+    `reach` = the shadow map of LightRig3D (extent 14 m, light 25 m away, 60 m deep) or of a lamp (`lampReach`, 14 m). */
+export function checkShapedShadow(o: {cam: CamLike & {fov: number}; pos: V3; key?: V3; lamp?: V3; height?: number; pose?: Exclude<ShadowPose, 'ellipse'>; wallAt?: number; id?: string;
+  reach?: {extent?: number; dist?: number; shadowFar?: number; mapSize?: number; lampReach?: number}}): ShadowCheck {
+  const H = drawnHeight(o.height) * outlineTop(o.pose), {extent = 14, dist = 25, shadowFar = 60, mapSize = 4096, lampReach = 14} = o.reach ?? {}, warns: string[] = [], who = o.id ? `${o.id}: ` : '';
+  const k = norm(o.lamp ? [o.lamp[0] - o.pos[0], o.lamp[1] - o.pos[1], o.lamp[2] - o.pos[2]] : o.key ?? [-0.55, 0.6, 0.45]), flat = Math.hypot(k[0], k[2]) || 1e-6, dir: P2 = [-k[0] / flat, -k[2] / flat];
+  const g = o.lamp ? Math.hypot(o.lamp[0] - o.pos[0], o.lamp[2] - o.pos[2]) : 0, up = o.lamp ? o.lamp[1] - o.pos[1] : 0;
+  const length = o.lamp ? (up > H * 1.04 ? (g * H) / (up - H) : 99) : (H * flat) / Math.max(1e-3, k[1]), L = Math.min(length, o.wallAt ?? Infinity, 60);
+  // the light's own picture plane (three.js lookAt the origin, y up)
+  const f: V3 = [-k[0], -k[1], -k[2]], r = norm(cross(f, [0, 1, 0])), u = cross(r, f), F = 960 / Math.tan((o.cam.fov * Math.PI) / 360);
+  let map = 0, pic = 0, n = 0;
+  for (let i = 0; i <= 30; i++) for (const w of [-0.3, 0, 0.3]) {
+    const s = (L * i) / 30, p: V3 = [o.pos[0] + dir[0] * s - dir[1] * w, o.pos[1], o.pos[2] + dir[1] * s + dir[0] * w]; n++;
+    if (o.lamp) { if (Math.hypot(p[0] - o.lamp[0], p[1] - o.lamp[1], p[2] - o.lamp[2]) <= lampReach) map++; }
+    else { const d = dist - dot(p, k); if (Math.abs(dot(p, r)) <= extent && Math.abs(dot(p, u)) <= extent && d >= 1 && d <= shadowFar) map++; }
+    const c = toCam3(o.cam, p); if (c[2] > 0.1) { const x = 540 + (F * c[0]) / c[2], y = 960 - (F * c[1]) / c[2]; if (x >= 0 && x <= 1080 && y >= 0 && y <= 1920) pic++; }
+  }
+  const inMap = map / n, inPicture = pic / n, dotCm = o.lamp ? 0 : ((2 * extent) / mapSize / Math.max(0.02, k[1])) * 100;
+  if (inMap < 0.999) warns.push(`${who}the shadow is ${length.toFixed(1)} m long and ${((1 - inMap) * 100).toFixed(0)} % of it lies outside the shadow map (it reaches ${o.lamp ? `${lampReach} m from the lamp` : `${extent} m round the origin`}): it will be cut off. Raise \`extent\`, move the set nearer the origin, or raise the sun`);
+  if (inPicture < 0.5) warns.push(`${who}only ${(inPicture * 100).toFixed(0)} % of the shadow (${Math.min(length, 60).toFixed(1)} m long) falls inside the picture: nobody will see it. Turn the light, or move the person`);
+  if (dotCm > 6) warns.push(`${who}the sun is so low that one dot of the shadow map is ${dotCm.toFixed(1)} cm long on the ground: the tip will show steps. Raise the sun or make \`extent\` smaller`);
+  return {ok: warns.length === 0, length, inMap, inPicture, dotCm, warns};
+}
+
+export type HaloHit = {lamp: number; head: string; px: number; need: number; behind: boolean};
+/** NO LAMP BEHIND A HEAD: a glow centred on a head reads as a halo, which is never drawn on this channel. Every flame and every
+    head is projected; a flame nearer to a head's centre than the head's own half-width plus the glow is reported. `behind` =
+    the flame is further from the camera than the head (must be fixed); false = it stands in front of the face (look at it). */
+export function lampsBehindHeads(o: {cam: CamLike & {fov: number}; flames: V3[]; heads: {id: string; pos: V3; height?: number; pose?: Exclude<ShadowPose, 'ellipse'>}[]; /** radius of the flame's bright core, m */ glow?: number}): HaloHit[] {
+  const F = 960 / Math.tan((o.cam.fov * Math.PI) / 360), px = (p: V3) => { const c = toCam3(o.cam, p); return {x: 540 + (F * c[0]) / c[2], y: 960 - (F * c[1]) / c[2], z: c[2], k: F / c[2]}; }, out: HaloHit[] = [];
+  o.flames.forEach((fl, i) => { const a = px(fl); if (a.z <= 0.1) return;
+    for (const h of o.heads) {
+      const H = drawnHeight(h.height), b = px([h.pos[0], h.pos[1] + H * (outlineTop(h.pose) - 0.23), h.pos[2]]); if (b.z <= 0.1) continue;
+      const d = Math.hypot((a.x - b.x) / 0.185, (a.y - b.y) / 0.23) / (H * b.k), need = 1 + ((o.glow ?? 0.12) * a.k) / (0.2 * H * b.k);      // 1 = on the head's outline
+      if (d < need) out.push({lamp: i, head: h.id, px: Math.hypot(a.x - b.x, a.y - b.y), need: need * 0.2 * H * b.k, behind: a.z > b.z});
+    } });
+  return out;
+}
