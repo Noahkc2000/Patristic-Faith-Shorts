@@ -95,6 +95,11 @@ export const UPPER_ROOM: HeroSetDef = {
   hours: ['lamp', 'noon'], hour: 'lamp',
   over: {lamp: NIGHT_ROOM, noon: DAY_ROOM},
   Set: Room, Front,
+  // the six flames that burn at night (four wall niches, two stands) and the inside of the room: the people's light plans and the room shade read these
+  lamps: (hour) => (hour === 'noon' ? [] : ([[-1.13, 1.55, UPPER.z0 + 0.12], [-UPPER.x + 0.12, 1.55, 0.3], [UPPER.x - 0.12, 1.55, -1.9], [UPPER.x - 0.12, 1.55, 0.6], [-2.54, 1.28, -3.54], [2.66, 1.28, -3.54]] as [number, number, number][]).map((at) => ({at}))),
+  room: {box: {min: [-UPPER.x, 0, UPPER.z0], max: [UPPER.x, UPPER.h, UPPER.z1]},
+    // the door on the night, in the right wall: the hole itself, as deep as the wall is thick (0.5 m), so that its sides and threshold go dark with the room
+    open: [{min: [UPPER.x, 0, UPPER.door - 0.475], max: [UPPER.x + 0.5, 1.95, UPPER.door + 0.475], soft: 0.05}]},
   place: 'houseInterior', palette: 'candlelitUpperRoom',
   bounds: {x: [-2.85, 2.85], z: [-3.75, 3.55]},
   spots: {centre: [0, 0, -2.35], host: [-1.6, 0, -1.4], beloved: [-1.6, 0, -0.65], peter: [1.6, 0, -1.4], judas: [-1.6, 0, 0.1], door: [2.4, 0, 2.45], server: [0, 0, 2.3], washer: [2.45, 0, -0.5], feet: [1.9, 0, -0.5], thomas: [0.8, 0, 1.9]},

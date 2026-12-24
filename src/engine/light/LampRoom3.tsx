@@ -47,6 +47,6 @@ export function lampRoom3(o: {cam: CamLike; lamps: RoomLamp[]; t: number; floor?
     // PLAIN walls: the old key light is switched off (strength 0), so only the flames and the low fill are left.
     // PAINTED walls: that material measures every light against the key light, so the key keeps the lamp's strength as a ruler and is
     // sent to the far side, where it mostly touches faces the camera cannot see (a side wall can still catch a little of it).
-    light: {keyDir: [f[0] / fl, 0, f[2] / fl], keyColor: LIGHT_TYPES[o.lamps[0]?.kind ?? 'lamp'].colour, keyI: o.painted ? power : 0, shadows: false, sky: o.sky ?? '#8A7E86', ground: o.ground ?? '#8A6E58', fillI: 1.1 * (o.fill ?? 1)},
+    light: {keyDir: [f[0] / fl, 0, f[2] / fl], keyColor: LIGHT_TYPES[o.lamps[0]?.kind ?? 'lamp'].colour, keyI: o.painted ? power : 0, shadows: false, flameShadows: true, sky: o.sky ?? '#8A7E86', ground: o.ground ?? '#8A6E58', fillI: 1.1 * (o.fill ?? 1)},
     lights: <>{o.lamps.map((l, i) => <LampLight3 key={i} at={l.at} out={l.out} t={o.t} seed={i + 1} decay={o.decay} power={lampPower(l, n, o.power)} color={LIGHT_TYPES[l.kind ?? 'lamp'].colour} shadow={l.shadow ?? i === 0} shade={o.shade} mapSize={o.shadowMap} />)}</>};
 }

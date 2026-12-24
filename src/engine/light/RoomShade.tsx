@@ -12,6 +12,11 @@
    People are drawn over the set and are not touched: light them with `lampPlans3` + `pickPlan` and give `<Lit dim={0.8}>`
    (with the shade on, the wall behind them is as dim as they are, so they no longer look dirty).
    A lamp that stands out in the room keeps its own flame and bowl bright: nothing within `GLOW_R` of a flame is darkened.
+   The darkness is WARM, not grey: a cream wall multiplied by plain black turns olive, so the dark keeps a little more red
+   and loses a little more blue (`warmth`, 0 = plain black, default 0.6). People are not touched, so skin keeps its hue.
+   How much of the fall is used is `amount` (1 = the people's full rule). Give the people's <Lit dim> the SAME number.
+   An opening on the night (`open`: a doorway, a cave mouth) is left as it was painted where the view passes right through
+   it; its own sides, top and threshold are part of the room and go dark with the wall.
    HONEST LIMITS: the room is a box, so a pillar or a table takes the shade of the wall behind it; nothing throws a shadow;
    the shade is steady (it does not flicker with the flame, on purpose: a whole room that pulses reads as a fault). */
 import React, {useEffect, useMemo} from 'react';
@@ -21,16 +26,46 @@ import {camBasis3, type CamLike, type V3} from './LightPlan3';
 
 export type RoomFlame = {/** the flame, in the set's metres */ at: V3; kind?: 'lamp' | 'candle' | 'torch' | 'fire'; /** how many flames burn together here */ n?: number};
 export type RoomBox = {min: V3; max: V3};
+/** A hole in a wall (a doorway, a cave mouth): a box as DEEP AS THE WALL IS THICK, standing outside the room's box against one of its faces, from the threshold to the lintel */
+export type RoomOpening = RoomBox & {/** how far inside this opening's edge the darkness has faded out, metres (a built doorway about 0.05; default: the shade's `openSoft`) */ soft?: number};
 export type RoomShadeSpec = {cam: CamLike & {fov: number}; flames: RoomFlame[]; /** the inside of the room: floor, walls and ceiling (metres). Without it: the floor and one wall facing the camera behind the farthest flame */ box?: RoomBox;
-  /** openings in the walls (a doorway on the night, a cave mouth): where the view leaves the room through one of these boxes, nothing is darkened, because what is seen there is not lit by the lamp */ open?: RoomBox[];
+  /** openings in the walls (a doorway on the night, a cave mouth): where the view passes right THROUGH one of these, nothing is darkened, because what is seen there is not lit by the lamp. The opening's own sides, top and threshold belong to the room and are darkened like the wall */ open?: RoomOpening[];
+  /** how far inside an opening's edge the darkness has faded out, metres (default 0.2: a rough rock mouth never gets a ruled edge) */ openSoft?: number;
   floorY?: number; /** the darkest the room gets, as a share of its own brightness (default 0.36, the people's own floor) */ floor?: number;
-  /** how much of the fall is used, 0 to 1 (default 1) */ amount?: number; /** width over height of the picture (default 9 / 16) */ aspect?: number};
+  /** how much of the fall is used, 0 to 1 (default 1) */ amount?: number; /** the colour of the darkness: 0 = plain black, 1 = a deep warm brown, under 0 = toward blue (default 0.6) */ warmth?: number;
+  /** width over height of the picture (default 9 / 16) */ aspect?: number};
 
 /** the darkest a lamp-lit wall is drawn (the same floor the light plan gives a person) */
 export const ROOM_FLOOR = LIGHT_TYPES.lamp.floor;
 /** the flame, its bowl and the air right round it are never darkened: metres round each flame, as the camera sees it */
-export const GLOW_R = 0.35;
+export const GLOW_R = 0.14;
+/** the default colour of the darkness (see `warmth`) */
+export const SHADE_WARMTH = 0.6;
+/** What each colour channel of the set keeps where the room keeps `level` of its brightness: red a little more, blue a
+    little less, so that a dark wall stays warm. At level 1 nothing changes; at warmth 0 all three are `level`. */
+export function tintMul(level: number, warmth = SHADE_WARMTH): V3 {
+  const L = clamp(level, 0.0001, 1), w = clamp(warmth, -1, 1);
+  return [Math.pow(L, 1 - 0.18 * w), Math.pow(L, 1 + 0.02 * w), Math.pow(L, 1 + 0.22 * w)];
+}
 const clamp = (x: number, a: number, b: number) => Math.max(a, Math.min(b, x));
+/** How much of a view ray really leaves the room through an opening, 0 to 1. The ray counts only if it goes in through the
+    opening's face on the room's side and comes out through the opposite one. A ray that ends on the opening's own side,
+    its top or its threshold sees a part of the room: 0, so it takes the wall's shade (a doorway's reveal does not stay
+    day-bright at night). Fades out over `soft` metres inside the opening's edges. */
+export function throughOpening(o: V3, d: V3, h: RoomOpening, room?: RoomBox, soft = h.soft ?? 0.2) {
+  // the face that lies outside the room: the axis along which the opening sticks out of the room's box the most; with no box (or an opening inside it), its thinnest axis, away from the camera
+  let ax = 0, side = 1, best = -Infinity;
+  if (room) for (let k = 0; k < 3; k++) { const hi = h.max[k] - room.max[k], lo = room.min[k] - h.min[k]; if (hi > best) { best = hi; ax = k; side = 1; } if (lo > best) { best = lo; ax = k; side = -1; } }
+  if (!room || best <= 1e-6) { const ext = [0, 1, 2].map((k) => h.max[k] - h.min[k]); ax = ext.indexOf(Math.min(...ext)); side = d[ax] >= 0 ? 1 : -1; }
+  if (d[ax] * side <= 1e-9) return 0;
+  const tin = ((side > 0 ? h.min[ax] : h.max[ax]) - o[ax]) / d[ax], tout = ((side > 0 ? h.max[ax] : h.min[ax]) - o[ax]) / d[ax];
+  if (tout <= 0) return 0;
+  let edge = Infinity;
+  for (const t of [Math.max(tin, 0), tout]) for (let k = 0; k < 3; k++) if (k !== ax) { const q = o[k] + d[k] * t; edge = Math.min(edge, q - h.min[k], h.max[k] - q); }
+  if (edge <= 0) return 0;
+  const s = clamp(edge / Math.max(1e-6, soft), 0, 1);
+  return s * s * (3 - 2 * s);
+}
 
 /** light at a point from every flame, in lux (one candle at one metre = 1) */
 export const roomLux = (flames: RoomFlame[], p: V3) => flames.reduce((s, f) => {
@@ -68,7 +103,7 @@ export function shadeAt(spec: RoomShadeSpec, u: number, v: number) {
   const d: V3 = [f[0] + r[0] * sx + up[0] * sy, f[1] + r[1] * sx + up[1] * sy, f[2] + r[2] * sx + up[2] * sy], dl = Math.hypot(d[0], d[1], d[2]) || 1, o = spec.cam.pos;
   const p = roomHit(spec, d), floor = spec.floor ?? ROOM_FLOOR, reach = p ? Math.hypot(p[0] - o[0], p[1] - o[1], p[2] - o[2]) : Infinity;
   let level = p && spec.flames.length ? levelAt(roomLux(spec.flames, p), floor) : spec.flames.length ? floor : 1;
-  if (p && spec.open?.some((h) => p[0] >= h.min[0] && p[0] <= h.max[0] && p[1] >= h.min[1] && p[1] <= h.max[1] && p[2] >= h.min[2] && p[2] <= h.max[2])) level = 1;
+  if (p && spec.open) for (const h of spec.open) level += (1 - level) * throughOpening(o, d, h, spec.box, h.soft ?? spec.openSoft);
   // a flame that stands out in the room, in front of the wall this ray ends on: the view passes close by it, so nothing is darkened there
   for (const q of spec.flames) {
     const along = ((q.at[0] - o[0]) * d[0] + (q.at[1] - o[1]) * d[1] + (q.at[2] - o[2]) * d[2]) / dl;
@@ -94,16 +129,20 @@ export function checkRoomShade(spec: RoomShadeSpec) {
   return {min, max, mean, warns};
 }
 
-/** The darkness itself: one flat piece held in front of the lens, drawn last. It only darkens what the canvas has already
+/** The darkness itself: one flat piece held in front of the lens, drawn last. It multiplies what the canvas has already
     drawn (an empty part of a see-through canvas stays empty), so it is safe in the foreground canvas over the people too. */
 export const RoomShade: React.FC<RoomShadeSpec & {/** how fine the darkness is worked out (default 54 x 96; twice as fine when there are openings, whose edges are sharp) */ cells?: [number, number]}> = (p) => {
-  const {cam, flames, box, open, floorY, floor, amount, aspect = 9 / 16, cells = open?.length ? [108, 192] : [54, 96]} = p;
-  const key = JSON.stringify([cam.pos, cam.target, cam.fov, flames, box, open, floorY, floor, amount, aspect, cells]);
+  const {cam, flames, box, open, openSoft, floorY, floor, amount, warmth, aspect = 9 / 16, cells = open?.length ? [108, 192] : [54, 96]} = p;
+  const key = JSON.stringify([cam.pos, cam.target, cam.fov, flames, box, open, openSoft, floorY, floor, amount, warmth, aspect, cells]);
   const tex = useMemo(() => {
-    const [nx, ny] = cells, a = shadeGrid({cam, flames, box, open, floorY, floor, amount, aspect}, nx, ny), data = new Uint8Array(nx * ny * 4);
-    for (let i = 0; i < nx * ny; i++) data[i * 4 + 3] = a[i];
+    const [nx, ny] = cells, spec = {cam, flames, box, open, openSoft, floorY, floor, amount, aspect}, data = new Uint8Array(nx * ny * 4);
+    // what each channel keeps, cell by cell, rows from the bottom. Stored as sRGB so that the picture is multiplied by these very numbers.
+    for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+      const m = tintMul(shadeAt(spec, (i + 0.5) / nx, 1 - (j + 0.5) / ny), warmth), k = (j * nx + i) * 4;
+      data[k] = Math.round(m[0] * 255); data[k + 1] = Math.round(m[1] * 255); data[k + 2] = Math.round(m[2] * 255); data[k + 3] = 255;
+    }
     const t = new THREE.DataTexture(data, nx, ny, THREE.RGBAFormat);
-    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+    t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
     return t;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
@@ -116,9 +155,9 @@ export const RoomShade: React.FC<RoomShadeSpec & {/** how fine the darkness is w
   return (
     <mesh position={[cam.pos[0] + b.f[0] * D, cam.pos[1] + b.f[1] * D, cam.pos[2] + b.f[2] * D]} quaternion={q} renderOrder={9999} frustumCulled={false}>
       <planeGeometry args={[2 * th * aspect, 2 * th]} />
-      {/* picture x (1 - darkness); the canvas's own see-through parts are kept as they are */}
-      <meshBasicMaterial map={tex} color="#000000" transparent depthTest={false} depthWrite={false} fog={false} toneMapped={false}
-        blending={THREE.CustomBlending} blendEquation={THREE.AddEquation} blendSrc={THREE.ZeroFactor} blendDst={THREE.OneMinusSrcAlphaFactor}
+      {/* picture x this piece's colour, channel by channel; the canvas's own see-through parts are kept as they are */}
+      <meshBasicMaterial map={tex} transparent depthTest={false} depthWrite={false} fog={false} toneMapped={false}
+        blending={THREE.CustomBlending} blendEquation={THREE.AddEquation} blendSrc={THREE.DstColorFactor} blendDst={THREE.ZeroFactor}
         blendSrcAlpha={THREE.ZeroFactor} blendDstAlpha={THREE.OneFactor} />
     </mesh>
   );

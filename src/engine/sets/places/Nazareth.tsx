@@ -32,6 +32,10 @@ export const NAZARETH_HOUSE: HeroSetDef = {
   hours: ['dawn', 'noon', 'golden', 'night', 'lamp'], hour: 'golden',
   over: {lamp: {fogNear: 6, fogFar: 22}},
   Set, Front,
+  // the one lamp in its wall niche burns after dark, in the view from inside the room; the room is open toward the camera
+  lamps: (hour, angle) => (angle === 'room' && !isDay(hour) ? [{at: [N[0] + 0.09, N[1] + 0.05, N[2] - 0.07]}] : []),
+  // one lamp, and this room is already painted dark at night: 60 % of the fall is enough (seen on a still)
+  room: {box: {min: [-ROOM.halfW, 0, ROOM.backZ], max: [ROOM.halfW, ROOM.h, 4.6]}, amount: 0.6},
   place: 'courtyard', palette: 'judeanLimestone',
   bounds: {x: [YARD.sideL + 0.4, YARD.sideR - 0.4], z: [YARD.backZ + 0.3, 4.5]},
   spots: {door: [YARD.doorX, 0, YARD.backZ + 0.9], bench: [YARD.bench[0], 0, YARD.bench[2] - 0.75], oven: [YARD.oven[0] + 0.9, 0, YARD.oven[2]], yard: [-0.4, 0, -0.6], mat: [-0.6, 0, ROOM.backZ + 1.3], gate: [2.6, 0, 0.2]},

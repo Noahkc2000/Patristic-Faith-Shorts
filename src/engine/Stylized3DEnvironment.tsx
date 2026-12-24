@@ -178,7 +178,7 @@ export const Hills: React.FC<{pos: V3; w?: number; d?: number; amp?: number; col
 /** ONE warm directional key light with soft shadows + a subtle hemisphere fill + distance fog. `keyDir` = where the light
     comes FROM (a direction, normalised internally); keep it low enough that shadows cover ~20–25% of the frame. */
 export const LightRig3D: React.FC<{keyDir?: V3; keyColor?: string; keyI?: number; sky?: string; ground?: string; fillI?: number;
-  fog?: [string, number, number]; bg?: string | null; shadows?: boolean; extent?: number; /** opt-in, very large sets only: how far away the key light sits (default 25 m) and how deep its shadows reach (default 60 m) */ dist?: number; shadowFar?: number; /** opt-in: dots along one side of the shadow map (default 2048; shaped shadows ask for 4096 on a set wider than 15 m each way) */ mapSize?: number}> = ({
+  fog?: [string, number, number]; bg?: string | null; shadows?: boolean; extent?: number; /** opt-in, very large sets only: how far away the key light sits (default 25 m) and how deep its shadows reach (default 60 m) */ dist?: number; shadowFar?: number; /** opt-in: dots along one side of the shadow map (default 2048; shaped shadows ask for 4096 on a set wider than 15 m each way) */ mapSize?: number; /** opt-in (set by lampRoom3): a flame handed in through the stage's `lights` throws the shadows instead of this key light; the stage reads it, this rig does nothing with it */ flameShadows?: boolean}> = ({
   keyDir = [-0.55, 0.6, 0.45], keyColor = '#FFD9A0', keyI = 2.8, sky = '#C8D4E6', ground = '#6A5A46', fillI = 1.6,
   fog = ['#1a1715', 12, 35], bg = '#1a1715', shadows = true, extent = 14, dist = 25, shadowFar = 60, mapSize = 2048}) => {
   const d = new THREE.Vector3(...keyDir).normalize().multiplyScalar(dist);
@@ -384,7 +384,7 @@ export const Stylized3DEnvironment: React.FC<Stylized3DProps> = ({camera, set, f
   const sw = React.useContext(WorldSwitchContext), airId = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   const shapeOn = (shapeShadows ?? sw.shapeShadows ?? false) && light0.shadows !== false;
   // a lamp room (light/LampRoom3.tsx: the key light throws no shadows, the flames in `lights` do): the same switch gives people a shape for the flame to throw
-  const lampShapes = (shapeShadows ?? sw.shapeShadows ?? false) && light0.shadows === false && lights != null;
+  const lampShapes = (shapeShadows ?? sw.shapeShadows ?? false) && light0.shadows === false && light0.flameShadows === true && lights != null;
   const air = air0 ?? (sw.air ? depthAir({cam: camera, subject: sw.air.subject, deepest: sw.air.deepest, strength: sw.air.strength, amt: sw.air.amt, haze: sw.air.haze ?? light0.fog?.[0] ?? '#1a1715', own: {near: light0.fog?.[1] ?? 12, far: light0.fog?.[2] ?? 35}, keep: !sw.air.moveFog}) : undefined);
   // both switches off = the very same `light` object as before
   const light = shapeOn || air ? {...(shapeOn ? {mapSize: shapedMapSize(light0.extent)} : {}), ...light0, ...(air ? {fog: air.fog} : {})} : light0;

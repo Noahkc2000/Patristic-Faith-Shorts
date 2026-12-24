@@ -6,6 +6,7 @@
    It prints PASS only when nothing failed. */
 import {readFileSync} from 'fs';
 import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
 import {LIGHT_TYPES, lightPlan, figureLight, rimPhi, skinShift, levelFilter, luxAt, pickPlan, floorPx, SHADE_LEVEL, describeLight, type LightKind, type LightPlan} from '../src/engine/light/LightPlan';
 import {lightPlan3, lampPlans3, at3, toCam3, charKey3, camBasis3, type V3} from '../src/engine/light/LightPlan3';
 import {ACT_KITS, act, checkColourScript, actsDiffer, scriptJson, type ColourScript, type ActKit} from '../src/engine/light/ColourScript';
@@ -14,7 +15,9 @@ import {shadowLength} from '../src/engine/nature/SunMoon';
 import {checkShapedShadow, drawnHeight, outlineTop, shadowOutline, sameLight, shadowInMap, lieHead, shapedMapSize, SHADOW_BODY, SHADOW_HEAD, KNEEL_DOWN, SIT_DOWN} from '../src/engine/light/ShapedShadow';
 import {depthAir, checkDepthAir, airMix, personAir, hazeMatrix, AIR_MIN, AIR_MAX, PEOPLE_MAX} from '../src/engine/light/DepthAir';
 import {lampRoom3, lampFall, lampPower, LAMP_I, LAMP_DECAY, LAMP_FLICKER, LAMP_SHADE} from '../src/engine/light/LampRoom3';
-import {roomLux, levelAt, roomHit, shadeAt, shadeGrid, checkRoomShade, ROOM_FLOOR, GLOW_R, type RoomShadeSpec} from '../src/engine/light/RoomShade';
+import {Lit} from '../src/engine/light/LightKit';
+import {RoomDimContext} from '../src/engine/light/LitContext';
+import {roomLux, levelAt, roomHit, shadeAt, shadeGrid, checkRoomShade, tintMul, throughOpening, ROOM_FLOOR, GLOW_R, SHADE_WARMTH, type RoomShadeSpec} from '../src/engine/light/RoomShade';
 
 let n = 0, fails = 0, warns = 0;
 const ok = (c: boolean, msg: string) => { n++; if (!c) { fails++; console.log('  FAIL  ' + msg); } };
@@ -264,6 +267,7 @@ console.log('12. a lamp that lights the room (light/LampRoom3.tsx)');
   ok(LAMP_FLICKER <= 0.03 && LAMP_SHADE > 0.3 && LAMP_SHADE < 0.8, 'the flicker is small and the flame\'s shadow is never black');
   const plain = lampRoom3({cam, t: 2, lamps: [{at: flame}]}), painted = lampRoom3({cam, t: 2, lamps: [{at: flame}], painted: true});
   ok(plain.light.keyI === 0 && plain.light.shadows === false, 'plain walls: the old big light is switched off and throws no shadow');
+  ok((plain.light as any).flameShadows === true, 'and the stage is told that a flame throws the shadows now (so `shapeShadows` gives people a body for it, and only then)');
   ok(painted.light.keyI === LAMP_I && painted.light.shadows === false, 'painted walls: the old light stays as the ruler that material measures by');
   const kd = plain.light.keyDir!, fwd = camBasis3(cam).f;
   ok(Math.abs(kd[1]) < 1e-9 && kd[0] * fwd[0] + kd[2] * fwd[2] > 0, 'that light is sent level and away from the camera, onto faces the camera does not see');
@@ -322,11 +326,44 @@ console.log('13. a room that goes dark away from its lamps (light/RoomShade.tsx)
   ok(shadeAt({...st, cam: {...cam, pos: [0.1, 1.25, -3.6], target: [0.1, 1.25, 6]}}, 0.5, 0.5) === 1, 'the flame is found from the other side of the room too');
   ok(shadeAt({...st, cam: {...cam, pos: [0.1, 1.25, -1.0], target: [0.1, 1.25, 6]}}, 0.5, 0.5) < 0.6, 'a flame BEHIND the camera gives no glow in the picture');
   const behindWall: RoomShadeSpec = {cam, flames: [{at: [0, 1.5, -9]}], box}; ok(shadeAt(behindWall, 0.5, 0.45) < 0.6, 'a flame beyond the wall the view ends on gives no glow through that wall');
-  // a doorway in the back wall, far from the lamp: what is seen through it is left as it was painted
-  const far: RoomShadeSpec = {cam, flames: [{at: [-2.8, 1.5, 2.5]}], box}, doorway = {min: [-0.5, 0, -4.2] as V3, max: [0.5, 2.0, -3.6] as V3};
+  // a doorway in the back wall (0.5 m thick), far from the lamp: what is seen THROUGH it is left as it was painted; its own sides and threshold are part of the room
+  const far: RoomShadeSpec = {cam, flames: [{at: [-2.8, 1.5, 2.5]}], box}, doorway = {min: [-0.5, 0, box.min[2] - 0.5] as V3, max: [0.5, 2.0, box.min[2]] as V3};
   const hitMid = roomHit(far, camBasis3(cam).f)!; ok(hitMid[0] > -0.5 && hitMid[0] < 0.5 && hitMid[1] < 2.0, 'the middle of this view ends inside the doorway');
   ok(shadeAt(far, 0.5, 0.5) < 0.6 && shadeAt({...far, open: [doorway]}, 0.5, 0.5) === 1, 'with the doorway named, the night seen through it is not darkened by the room\'s lamp');
   ok(shadeAt({...far, open: [doorway]}, 0.95, 0.5) === shadeAt(far, 0.95, 0.5), 'and the wall beside the doorway is shaded as before');
+  const eye: V3 = [0, 1.2, 2], zw = box.min[2], to = (x: number, y: number, z: number): V3 => [x - eye[0], y - eye[1], z - eye[2]];
+  ok(throughOpening(eye, to(0, 1.2, zw - 3), doorway, box) === 1, 'a ray straight through the middle of the doorway sees the outside');
+  ok(throughOpening(eye, to(0.8, 1.2, zw), doorway, box) === 0, 'a ray to the wall beside the doorway does not');
+  // from far to the left, a ray that enters the doorway near its right-hand side ends on that side (the reveal): it is part of the room
+  const side: V3 = [-2.6, 1.2, 0]; ok(throughOpening(side, [0.45 - side[0], 0, zw - side[2]], doorway, box) === 0, 'a slanting ray that goes into the doorway and ends on its far side (the reveal) takes the wall\'s shade');
+  ok(throughOpening(side, [-0.3 - side[0], 0, zw - side[2]], doorway, box) > 0, 'while a slanting ray with room to pass comes out the far side of the wall');
+  ok(throughOpening(eye, to(0, 0.02, zw - 0.2), doorway, box) === 0, 'a ray that looks down onto the threshold between the jambs takes the wall\'s shade');
+  ok(throughOpening(eye, to(0, 1.2, 9), doorway, box) === 0 && throughOpening([0, 1.2, zw - 3], [0, 0, 1], doorway, box) === 0, 'a ray that looks away from the doorway, or INTO the room from outside, is not counted');
+  const e1 = throughOpening(eye, to(0.46, 1.2, zw - 0.25), doorway, box), e2 = throughOpening(eye, to(0.46, 1.2, zw - 0.25), {...doorway, soft: 0.02}, box);
+  ok(e1 > 0 && e1 < 1 && e2 > e1, `the edge of an opening is soft (a rough rock mouth never gets a ruled line): ${Math.round(e1 * 100)} % a hand inside the edge, and a built doorway can ask for a crisper one (${Math.round(e2 * 100)} %)`);
+  ok(throughOpening(eye, to(0, 1.2, zw - 3), {min: [-0.5, 0, zw - 0.1], max: [0.5, 2, zw + 0.3]}) === 1, 'with no room box given, the opening\'s thin side is taken as the way through');
+  // the colour of the darkness: warm, never grey, and nothing where the room is fully lit
+  const m1 = tintMul(1), m0 = tintMul(0.5, 0), mw = tintMul(0.5), mc = tintMul(0.5, -1);
+  ok(m1[0] === 1 && m1[1] === 1 && m1[2] === 1, 'where the room keeps all of its brightness no colour is changed');
+  ok(m0[0] === 0.5 && m0[1] === 0.5 && m0[2] === 0.5, 'warmth 0 is a plain darkening');
+  ok(mw[0] > mw[1] && mw[1] > mw[2] && mw[0] - mw[2] < 0.12 && Math.abs(mw[1] - 0.5) < 0.01, `the default darkness is warm: at half brightness red keeps ${Math.round(mw[0] * 100)} %, green ${Math.round(mw[1] * 100)} %, blue ${Math.round(mw[2] * 100)} %`);
+  ok(mc[2] > mc[0], 'a warmth under 0 turns the darkness toward blue');
+  let mono = true; for (let L = 0.36; L < 1; L += 0.02) for (let k = 0; k < 3; k++) if (tintMul(L + 0.02)[k] < tintMul(L)[k]) mono = false;
+  ok(mono && SHADE_WARMTH > 0 && SHADE_WARMTH <= 1, 'every channel only grows with the light (no band can appear)');
+  // a wall of cream plaster in the dark stays a warm brown: its red stays well above its blue, more than under a plain black
+  const cream = [245, 217, 160], dk = tintMul(0.5).map((v, i) => v * cream[i]);
+  ok(dk[0] / dk[2] > (cream[0] / cream[2]) * 1.05, `cream plaster at half brightness is ${dk.map((v) => Math.round(v)).join(', ')}: warmer than the same wall under plain black (${cream.map((v) => Math.round(v / 2)).join(', ')})`);
+  // the people of a place with its room shade on take the place's own strength by themselves (RoomDimContext)
+  {
+    const planL = lightPlan3({cam, lamp: {kind: 'lamp', at: lamp}}), where = at3(cam, [lamp[0] + 3, 0, lamp[2] + 0.2]), kid = React.createElement('g', {id: 'kid'});
+    const lit = (dim?: number) => React.createElement(Lit, {plan: planL, at: where, shadow: false, ...(dim == null ? {} : {dim})}, kid);
+    const html = (el: React.ReactElement) => renderToStaticMarkup(React.createElement('svg', null, el));
+    const inRoom = (v: number, el: React.ReactElement) => React.createElement(RoomDimContext.Provider, {value: v}, el);
+    const plain = html(lit()), full = html(lit(1)), half = html(lit(0.5));
+    ok(plain === full && plain !== half && plain.includes('kid'), 'with no room shade round it a <Lit> dims a person all the way, as it always has');
+    ok(html(inRoom(0.5, lit())) === half, 'inside a place whose room shade runs at 50 %, a <Lit> that says nothing dims its person 50 % of the way: the same as the walls');
+    ok(html(inRoom(0.5, lit(1))) === full, 'and a <Lit> that says its own `dim` keeps it');
+  }
 }
 
 console.log(`\n${fails ? 'FAIL' : 'PASS'}  ${n} checks, ${fails} failed, ${warns} warning(s)`);

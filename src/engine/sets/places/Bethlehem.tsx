@@ -105,6 +105,12 @@ export const BETHLEHEM_CAVE: HeroSetDef = {
   hours: ['night', 'dawn'], hour: 'night',
   over: {night: LAMP_NIGHT, dawn: {...LAMP_NIGHT, keyI: 1.5, shadowVal: 0.42, sky: 'dawn', bg: PAINTED_PRESETS.dawn.bg, fog: ['#3A2A1E', '#6A5A60', PAINTED_PRESETS.dawn.bg]}},
   Set: Cave,
+  // the one lamp on its ledge burns at night (at dawn it is out); the mouth opens on the night and is not darkened; the two views from outside the cave are left as they are
+  lamps: (hour) => (hour === 'dawn' ? [] : [{at: [CAVE.lamp[0] + 0.22, CAVE.lamp[1] + 0.05, CAVE.lamp[2] + 0.04]}]),
+  room: {box: {min: [-CAVE.halfW, 0, CAVE.mouth], max: [CAVE.halfW, 2.65, CAVE.back + 0.3]},
+    // the mouth is a rough arch through 0.55 m of rock, from the ground outside (0.5 m up: the steps below it are inside the cave) to under the arch; its box is kept inside the
+    // rock's edge and fades in softly. One lamp in a nine-metre cave: half of the fall (seen on a still)
+    open: [{min: [CAVE.mouthAt - CAVE.mouthW / 2 + 0.22, CAVE.out, CAVE.mouth - CAVE.thick], max: [CAVE.mouthAt + CAVE.mouthW / 2 - 0.22, CAVE.lintel - 0.3, CAVE.mouth]}], skip: ['outside', 'shepherds'], amount: 0.5},
   place: 'houseInterior', palette: 'candlelitUpperRoom',
   bounds: {x: [-2.2, 2.2], z: [-4.2, 4.3]},
   spots: {mary: [-0.7, 0, -0.3], joseph: [0.9, 0, -1.3], ox: [1.5, 0, 0.7], donkey: [-1.6, 0, -2.2], shepherd1: [0.3, 0, -3.0], shepherd2: [-0.8, 0, -3.5], back: [0.3, 0, 3.6]},

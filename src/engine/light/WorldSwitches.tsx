@@ -4,7 +4,10 @@
      <WorldSwitches shapeShadows>...the whole video or one shot...</WorldSwitches>
      <WorldSwitches air={{subject: 4.2, deepest: 16}}>...one shot...</WorldSwitches>      // metres from the camera
 
-   Both stages read it: <Stylized3DEnvironment> (and so <HeroSetShot>) and <World3DStage>.
+     <WorldSwitches roomShade>...the lamp-lit rooms of a video...</WorldSwitches>           // hero sets that know their lamps
+
+   Both stages read the first two: <Stylized3DEnvironment> (and so <HeroSetShot>) and <World3DStage>. `roomShade` is read
+   by <HeroSetShot> only (a set must know its own lamps and walls; in your own set pass <RoomShade> through `lights`).
    A prop on the shot itself (`<Stylized3DEnvironment shapeShadows={false}>`, `<HeroSetShot air={...}>`) wins over this.
 
    `air` thrown from out here only FADES THE FAR PEOPLE: it cannot know whether the set inside is painted, so it never moves
@@ -18,8 +21,11 @@ export type WorldSwitchValue = {
   /** deeper air for the shot (./DepthAir.ts): metres from the camera to the main person and to the deepest wall.
       `amt` = the painted hour's fog strength when the set is painted (its `fogAmt`, 0.35 to 0.92; default 1). */
   air?: {subject: number; deepest: number; haze?: string; strength?: number; amt?: number; moveFog?: boolean};
+  /** a lamp-lit hero set goes dark away from its lamps (./RoomShade.tsx). `amount` 0 to 1 = how much of the fall is used;
+      `floor` = the darkest the room gets (default 0.36, the same as a person). */
+  roomShade?: boolean | {amount?: number; floor?: number; warmth?: number};
 };
 export const WorldSwitchContext = React.createContext<WorldSwitchValue>({});
-export const WorldSwitches: React.FC<WorldSwitchValue & {children: React.ReactNode}> = ({children, shapeShadows, air}) => (
-  <WorldSwitchContext.Provider value={{shapeShadows, air}}>{children}</WorldSwitchContext.Provider>
+export const WorldSwitches: React.FC<WorldSwitchValue & {children: React.ReactNode}> = ({children, shapeShadows, air, roomShade}) => (
+  <WorldSwitchContext.Provider value={{shapeShadows, air, roomShade}}>{children}</WorldSwitchContext.Provider>
 );

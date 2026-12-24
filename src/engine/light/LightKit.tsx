@@ -14,7 +14,7 @@
    <DepthLayer> blurs a layer by the lens (focal length, f-stop, focus distance), <AirLayer> lays the air between
    two depths. All opt-in. */
 import React from 'react';
-import {LitContext} from './LitContext';
+import {LitContext, RoomDimContext} from './LitContext';
 import {figureLight, floorPx, levelFilter, type LightPlan, type FigureLight, type LightView} from './LightPlan';
 import {dofBlurPx, type DofOpts} from '../camera/Lens';
 import {hazeAmount, airFor, type Air, type AirName} from '../nature/Air';
@@ -91,7 +91,9 @@ export const FloorShadows: React.FC<{plan: LightPlan; figures: FigureAt[]; id?: 
 /** Light one figure from the plan. Every CharacterRig / LampRig inside takes its key side, shadow side, rim, bounce,
     wrap and contact shadow from the plan (a prop written on the rig still wins). `shadow={false}` when the floor
     shadows are drawn separately with <FloorShadows>, or on a 3D set that draws its own. */
-export const Lit: React.FC<{plan: LightPlan; at: FigureAt; close?: boolean; shadow?: boolean; /** this figure stands in a wall's or a tree's shade */ shade?: boolean; /** how much of the plan's dimming is drawn: true = all, false = none, a number = that share. In a 3D set whose walls are drawn evenly bright use 0.4 to 0.5, or the far people look dirty instead of dim. */ dim?: boolean | number; id?: string; /** opt-in (2026-12-21): a smooth edge on the shadow side instead of the stepped one (CharacterRig `formEdge`; 2 is a good value). Off = as before. */ edge?: number; children: React.ReactNode}> = ({plan, at, close, shadow = true, shade, dim = true, id, edge, children}) => {
+export const Lit: React.FC<{plan: LightPlan; at: FigureAt; close?: boolean; shadow?: boolean; /** this figure stands in a wall's or a tree's shade */ shade?: boolean; /** how much of the plan's dimming is drawn: true = all, false = none, a number = that share. In a 3D set whose walls are drawn evenly bright use 0.4 to 0.5, or the far people look dirty instead of dim. */ dim?: boolean | number; id?: string; /** opt-in (2026-12-21): a smooth edge on the shadow side instead of the stepped one (CharacterRig `formEdge`; 2 is a good value). Off = as before. */ edge?: number; children: React.ReactNode}> = ({plan, at, close, shadow = true, shade, dim: dimSaid, id, edge, children}) => {
+  // said on the figure, else the room shade's own strength (inside a hero set that has it on), else all of it: as always
+  const roomDim = React.useContext(RoomDimContext), dim = dimSaid ?? roomDim ?? true;
   const lit = figureLight(plan, at, {close, cast: shadow, shade}), dk = dim === true ? 1 : dim === false ? 0 : Math.max(0, Math.min(1, dim)), lv = 1 - (1 - lit.level) * dk, fl = lv < 0.995 ? levelFilter(lv) : undefined;
   return (
     <LitContext.Provider value={edge ? {...lit.rig, formEdge: edge} : lit.rig}>

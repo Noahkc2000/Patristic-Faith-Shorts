@@ -16,6 +16,10 @@ import {PaintedPreset, PaintedPresetName, PaintedSky, PaintedWorld, PAINTED_PRES
 import type {PlaceKind} from '../world/Density';
 import {depthAir, type DepthAirSpec} from '../light/DepthAir';
 import {WorldSwitchContext} from '../light/WorldSwitches';
+import {RoomShade, checkRoomShade, type RoomBox, type RoomFlame, type RoomOpening} from '../light/RoomShade';
+import {RoomDimContext} from '../light/LitContext';
+import {lampPlans3} from '../light/LightPlan3';
+import type {LightPlan} from '../light/LightPlan';
 
 export type Conf = 'A' | 'B' | 'C';
 export type SetFact = {what: string; conf: Conf; src?: string};
@@ -67,6 +71,14 @@ export type HeroSetDef = {
   palette: string;
   /** switches a video may set on this place (for example which closing stone a tomb has) */
   options?: Record<string, string>;
+  /** Top-tier worlds: the flames that BURN in this place at an hour, for an angle (metres, the flame itself). The people's light
+      plans (`setLampPlans`) and the room shade read this one list, so walls and people answer to the same lamps. */
+  lamps?: (hour: PaintedPresetName, angle: string) => RoomFlame[];
+  /** Top-tier worlds: the inside of the room for the room shade (light/RoomShade.tsx): floor, walls and ceiling as a box, its
+      openings on the night (a door, a cave mouth), and the angles the shade does not fit (a camera that stands OUTSIDE the room). */
+  room?: {box: RoomBox; open?: RoomOpening[]; skip?: string[];
+    /** this place's own softness, chosen by eye on a still: how much of the fall is used (default 1; a place with ONE lamp is too dark at 1), the darkest it gets, the colour of the dark */
+    amount?: number; floor?: number; warmth?: number};
   facts: SetFact[]; traps: string[];
   /** where scholars disagree and which choice this set draws */
   choices: string[];
@@ -96,15 +108,27 @@ export function hourFor(def: HeroSetDef, a: SetAngle, hour?: PaintedPresetName):
   return hour;
 }
 export const presetFor = (def: HeroSetDef, hour: PaintedPresetName, a?: SetAngle): PaintedPreset => ({...PAINTED_PRESETS[hour], ...(def.over?.[hour] ?? {}), ...(a?.over ?? {})});
+/** The set's own lit lamps as light plans for its people (give the list to `pickPlan(plans, at3(cam, pos))`): the same flames
+    the room shade uses. Empty when no lamp burns at that hour (then light the people with `lightPlan3({cam, key: preset.keyDir})`). */
+export type RoomShadeProp = boolean | {amount?: number; floor?: number; warmth?: number};
+/** How much of the lamps' fall a shot uses (the place's own number unless the shot says another). Give the people's <Lit dim>
+    this same number, so that a wall and the person in front of it are dimmed alike. 0 when the shade is off. */
+export const roomShadeAmount = (def: HeroSetDef, rs?: RoomShadeProp): number => (!rs || !def.room ? 0 : typeof rs === 'object' && rs.amount != null ? rs.amount : def.room.amount ?? 1);
+export const setLampPlans = (def: HeroSetDef, angle: string | number, hour: PaintedPresetName | undefined, cam: Cam3, t = 0): LightPlan[] => {
+  const a = angleOf(def, angle), fl = def.lamps?.(hourFor(def, a, hour), a.id) ?? [];
+  return fl.length ? lampPlans3({cam, t, lamps: fl.map((f) => ({kind: f.kind ?? ('lamp' as const), at: f.at, n: f.n}))}) : [];
+};
 
 /** One shot in a hero set. `characters` get the set's own light through `light` in their render (see paintedCharLight). */
 export const HeroSetShot: React.FC<{def: HeroSetDef; angle: string | number; hour?: PaintedPresetName; t: number; /** when this shot began, seconds */ t0?: number;
   characters?: Char3[] | ((cam: Cam3, a: SetAngle) => Char3[]); /** use your own camera instead of the saved one (still inside this set) */ camera?: Cam3; /** Ultra T23 (opt-in): blur the set by this many px (lens focus on a near person) */ setBlur?: number; /** Ultra T26 (opt-in): per-shot settings handed to the set (see SetProps.opts) */ opts?: Record<string, string | number>;
   /** Top-tier worlds (opt-in, default off): people lit by the key light throw a shadow in their own shape (light/ShapedShadow.ts) */ shapeShadows?: boolean;
   /** Top-tier worlds (opt-in, default off): deeper air for this shot (light/DepthAir.ts): the main person and the deepest wall, as floor spots of the plan or as metres from the camera. The haze is the hour's own unless given. */
-  air?: Omit<DepthAirSpec, 'haze' | 'amt'> & {haze?: string}; children?: React.ReactNode}> =
-  ({def, angle, hour, t, t0 = 0, characters = [], camera, setBlur, opts, shapeShadows, air, children}) => {
-    const sw = React.useContext(WorldSwitchContext), airSpec = air ?? sw.air;
+  air?: Omit<DepthAirSpec, 'haze' | 'amt'> & {haze?: string};
+  /** Top-tier worlds (opt-in, default off): a lamp-lit place goes dark away from its own lamps (light/RoomShade.tsx; only where the set lists `lamps` and `room`). Light the people with `setLampPlans` + `pickPlan` and <Lit plan at shadow={false}>: with the shade on, <Lit> takes the place's own strength by itself (say `dim` only to differ). */
+  roomShade?: RoomShadeProp; children?: React.ReactNode}> =
+  ({def, angle, hour, t, t0 = 0, characters = [], camera, setBlur, opts, shapeShadows, air, roomShade, children}) => {
+    const sw = React.useContext(WorldSwitchContext), airSpec = air ?? sw.air, rs = roomShade ?? sw.roomShade;
     const a = angleOf(def, angle), h = hourFor(def, a, hour);
     const cam = camera ?? angleCam(a, t - t0), P0 = presetFor(def, h, a);
     // deeper air keeps the hour's fog (or, in a short set, moves only its two distances); with the switch off P is the very same preset as before
@@ -114,20 +138,39 @@ export const HeroSetShot: React.FC<{def: HeroSetDef; angle: string | number; hou
     const kl = Math.hypot(P.keyDir[0], P.keyDir[1], P.keyDir[2]) || 1, sp = project(camW, [camW.pos[0] + (P.keyDir[0] / kl) * 5000, camW.pos[1] + (P.keyDir[1] / kl) * 5000, camW.pos[2] + (P.keyDir[2] / kl) * 5000]);
     const sun = sp.depth > 0 ? {sunX: sp.x, sunY: sp.y} : {sunX: -1400, sunY: -900};
     const people = (typeof characters === 'function' ? characters(cam, a) : characters).map((c) => (a.origin ? {...c, pos: sh(c.pos)} : c));
-    return (
+    // the room shade: only when asked for, and only where this set knows its lamps and walls and this angle is filmed from inside
+    const flames = rs && def.room && !def.room.skip?.includes(a.id) ? def.lamps?.(h, a.id) ?? [] : [], shb = <B extends RoomBox>(b: B): B => ({...b, min: sh(b.min), max: sh(b.max)});
+    const shade = flames.length && def.room ? <RoomShade cam={camW} flames={flames.map((f) => ({...f, at: sh(f.at)}))} box={shb(def.room.box)} open={def.room.open?.map(shb)}
+      amount={def.room.amount} floor={def.room.floor} warmth={def.room.warmth} {...(typeof rs === 'object' ? rs : {})} /> : undefined;
+    const stage = (
       <div style={{position: 'absolute', inset: 0, background: P.bg}}>
         <svg width={1080} height={1920} style={{position: 'absolute', inset: 0}}><PaintedSky preset={P} t={t} {...sun} horizon={Math.max(200, Math.min(1700, horizonY(camW)))} /></svg>
         <Stylized3DEnvironment t={t} camera={camW} transparent light={a.extent ? {...PL.light, extent: a.extent, dist: Math.max(25, a.extent * 2.4), shadowFar: Math.max(60, a.extent * 4.8 + 40)} : PL.light}
           set={<PaintedWorld preset={P} t={t}><group position={[-o[0], 0, -o[2]]}><def.Set t={t} hour={h} angle={a.id} opts={opts} /></group></PaintedWorld>}
           foreground={def.Front && a.fg ? <PaintedWorld preset={P} t={t}><group position={[-o[0], 0, -o[2]]}><def.Front t={t} hour={h} angle={a.id} opts={opts} /></group></PaintedWorld> : undefined}
-          characters={people} setBlur={setBlur} shapeShadows={shapeShadows} air={A} />
+          characters={people} setBlur={setBlur} shapeShadows={shapeShadows} air={A} lights={shade} />
         {children}
       </div>
     );
+    // with the shade on, every <Lit> inside takes the place's own strength unless it says its own `dim`
+    return shade ? <RoomDimContext.Provider value={roomShadeAmount(def, rs)}>{stage}</RoomDimContext.Provider> : stage;
   };
 
 /* ------------------------------------------------------------------------------------------------ checks (no rendering) */
 export type SetIssue = {set: string; level: 'FAIL' | 'WARN'; what: string};
+/** What the room shade does in each saved angle of a place, in numbers (no rendering): how much of its brightness the set keeps at
+    its darkest, on average and at its brightest, and what to watch. Used by `tools/qa_sets.ts --shade`. A dark angle is a choice,
+    not a fault: a video softens it with `roomShade={{amount: 0.7}}` or `{floor: 0.5}`. */
+export function roomShadeReport(def: HeroSetDef) {
+  const rows: {angle: string; hour: PaintedPresetName; flames: number; skipped: boolean; min: number; mean: number; max: number; warns: string[]}[] = [];
+  if (!def.lamps || !def.room) return rows;
+  for (const a of def.angles) for (const h of a.hours ?? def.hours) {
+    const fl = def.lamps(h, a.id); if (!fl.length) continue;
+    const skipped = !!def.room.skip?.includes(a.id), r = checkRoomShade({cam: a.cam, flames: fl, box: def.room.box, open: def.room.open, amount: def.room.amount, floor: def.room.floor});
+    rows.push({angle: a.id, hour: h, flames: fl.length, skipped, min: r.min, mean: r.mean, max: r.max, warns: skipped ? [] : r.warns});
+  }
+  return rows;
+}
 const SAFE = {x0: 60, x1: 1020, y0: 250, y1: 1500};
 /** The rules every hero set must keep. Used by tools/qa_sets.ts. */
 export function checkHeroSet(def: HeroSetDef): SetIssue[] {
@@ -173,5 +216,18 @@ export function checkHeroSet(def: HeroSetDef): SetIssue[] {
       if (d < 1.0 && dy < 25 && Math.abs(a.cam.fov - b.cam.fov) < 12) bad(`angles "${a.id}" and "${b.id}" are nearly the same shot`);
     }
   });
+  // the lamps and the room shade (top-tier worlds): every lamp stands in its room. How dark each angle gets is a report, not a fault: `roomShadeReport`
+  if (def.room && !def.lamps) bad('gives a room for the room shade but lists no lamps');
+  if (def.room) for (const k of def.room.skip ?? []) if (!def.angles.some((a) => a.id === k)) bad(`the room shade skips an angle "${k}" that this set does not have`);
+  if (def.lamps) for (const a of def.angles) for (const h of a.hours ?? def.hours) {
+    const fl = def.lamps(h, a.id); if (!fl.length) continue;
+    if (!def.room) { warn(`lamps burn at "${h}" but no room is given: the room shade cannot be used here`); break; }
+    const B = def.room.box;
+    for (const f of fl) if ([0, 1, 2].some((k) => f.at[k] < B.min[k] - 0.3 || f.at[k] > B.max[k] + 0.3)) bad(`angle "${a.id}", hour "${h}": a lamp at ${f.at.map((v) => v.toFixed(1)).join(', ')} is outside the room's box`);
+    for (const o of def.room.open ?? []) {
+      if ([0, 1, 2].some((k) => o.max[k] < B.min[k] || o.min[k] > B.max[k])) bad('an opening of the room does not touch the room\'s box');
+      else if (![0, 1, 2].some((k) => o.max[k] - B.max[k] > 0.05 || B.min[k] - o.min[k] > 0.05)) bad('an opening of the room must stand IN THE WALL: outside the room\'s box, against one of its faces, as deep as the wall is thick (it lies inside the room)');
+    }
+  }
   return out;
 }
