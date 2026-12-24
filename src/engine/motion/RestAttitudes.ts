@@ -13,15 +13,17 @@
      sling   one hand lies in the fold of the mantle at the chest, the other hangs. Only for a person who wears a mantle or
              a himation. It is the standing pose of draped figures in Greek and Roman portrait sculpture, so it also fits
              the period.
-   The attitude is held for 7 to 11 seconds and then changes over 0.9 s on a smooth curve, the second hand a tenth of a
-   second behind the first. Which attitude, which hand and when all come from the person's `seed`, so three people in a row
+   The attitude is held for 12 to 20 seconds and then changes over 0.9 s on a smooth curve, the second hand a tenth of a
+   second behind the first. (People watched in queues and streets kept one standing attitude for about 30 s on average, and
+   93 % of attitudes lasted under a minute: J. W. Smith, "The Act of Standing", early 1950s. So inside a shot of a few seconds
+   an attitude does not change; the first version changed every 7 to 11 s, which was busier than people are.) Which attitude, which hand and when all come from the person's `seed`, so three people in a row
    stand three ways and the same person stands the same way in every render.
 
    WHEN IT STAYS OUT OF THE WAY. Only when the scene has not given the arms anything to do: no `hands`, no `hold`, no named
    pose, no walk, not seen from behind. A mannerism (hand to the chin, a rub of the hands) starts from the attitude and
    returns to it (the plan's `rest` hook), so nothing pops.
 
-   LIMITS. Hands rest ON the body, they do not grip cloth: no fold is drawn in the fist. The attitude does not know what the
+   LIMITS. Hands rest ON the body (back of the hand to the viewer), they do not grip cloth: no fold is drawn under the hand. The attitude does not know what the
    other people in the shot are doing: two neighbours can pick the same one (cast them with different seeds and look).
    It is NOT a substitute for giving hands a job (the six proofs, proof 2): it only makes doing nothing look human. */
 import type {HandKind} from '../../characters/Person';
@@ -42,13 +44,17 @@ export type RestOpts = {
   attitude?: RestAttitude;
   side?: 'l' | 'r';
 };
-export type RestFrame = {hands: {l: Vec2; r: Vec2}; handShape: {l: HandKind; r: HandKind}; attitude: RestAttitude; from: RestAttitude; w: number};
+/** how the true-hand model draws a resting hand: `rest` = laid on the body, palm toward the body, so its BACK shows */
+export type RestHand = {kind: 'rest' | 'relaxed'; palm?: [number, number]};
+export type RestFrame = {hands: {l: Vec2; r: Vec2}; handShape: {l: HandKind; r: HandKind}; trueHand?: {l: RestHand; r: RestHand}; attitude: RestAttitude; from: RestAttitude;
+  w: number};
 
 const h01 = (a: number, b: number) => { const x = Math.sin(a * 127.1 + b * 311.7 + 74.7) * 43758.5453; return x - Math.floor(x); };
 const mj = (u: number) => { const x = Math.max(0, Math.min(1, u)); return x * x * x * (x * (6 * x - 15) + 10); };
 
 /** one attitude as two hand places (no drift). `d` = +1 when the acting hand is the rig's `r`, -1 when it is `l`. */
-export function restPose(a: RestAttitude, d: number, seed: number, o: {holy?: boolean; build?: number} = {}): {l: Vec2; r: Vec2; shape: {l: HandKind; r: HandKind}} {
+export function restPose(a: RestAttitude, d: number, seed: number, o: {holy?: boolean; build?: number} = {}): {l: Vec2; r: Vec2; shape: {l: HandKind; r: HandKind};
+  th?: {l: RestHand; r: RestHand}} {
   const b = o.build ?? 1, X0 = 94 * b, q = h01(seed, 11), q2 = h01(seed, 12);
   // the two ways a hand hangs: in FRONT of the thigh (elbow a little bent, so the hand is higher and further in) and at the SIDE
   const front: Vec2 = o.holy ? [X0 + 12, -225 - 3 * q] : [X0 + 1 + 7 * q, -231 - 7 * q2];
@@ -57,7 +63,12 @@ export function restPose(a: RestAttitude, d: number, seed: number, o: {holy?: bo
   const other: Vec2 = a === 'hang' ? side : a === 'sling' ? [front[0] + 4, front[1] + 4] : side;
   const A: Vec2 = [d * act[0], act[1]], O: Vec2 = [-d * other[0], other[1]];
   const shape: {l: HandKind; r: HandKind} = {l: 'relaxed', r: 'relaxed'};
-  return d > 0 ? {l: O, r: A, shape} : {l: A, r: O, shape};
+  // A hand that rests ON the body lies with its palm on the cloth: the viewer sees its BACK, fingers toward the middle of
+  // the body (the same view the hand planner uses for a hand on the chest and for folded hands). The first sheet drew it
+  // as an open palm, and an open palm at the chest or the belt reads as a wave or as begging, not as rest.
+  const laid: RestHand | null = a === 'sling' ? {kind: 'rest', palm: [90, -74]} : a === 'gather' ? {kind: 'rest', palm: [90, -72]} : null;
+  const th = laid ? (d > 0 ? {l: {kind: 'relaxed'} as RestHand, r: laid} : {l: laid, r: {kind: 'relaxed'} as RestHand}) : undefined;
+  return d > 0 ? {l: O, r: A, shape, th} : {l: A, r: O, shape, th};
 }
 
 /** which attitude this person holds in the n-th stretch of time, and with which hand */
@@ -76,7 +87,7 @@ function pick(n: number, o: RestOpts): {a: RestAttitude; d: number} {
 
 /** The rest at time t (seconds): hand places, hand shapes, and which attitude it is. A pure function of (t, options). */
 export function restAt(t: number, o: RestOpts): RestFrame {
-  const P = 7 + 4 * h01(o.seed, 3), off = P * h01(o.seed, 5);
+  const P = 12 + 8 * h01(o.seed, 3), off = P * h01(o.seed, 5);
   const fixed = !!o.attitude;
   const n = fixed ? 0 : Math.floor((t + off) / P), s = fixed ? 99 : t + off - n * P;
   const cur = pick(n, o), prev = fixed ? cur : pick(n - 1, o);
@@ -93,7 +104,7 @@ export function restAt(t: number, o: RestOpts): RestFrame {
   // the same slow breathing drift the rig's own rest has, so a resting hand is never frozen
   const dl = 2 * Math.sin(t * 1.3 + o.seed * 2), dr = 2 * Math.sin(t * 2.1 + o.seed);
   const L = mix('l'), R = mix('r');
-  return {hands: {l: [L[0], L[1] + dl], r: [R[0], R[1] + dr]}, handShape: u > 0.5 ? B.shape : A.shape, attitude: cur.a, from: prev.a, w: u};
+  return {hands: {l: [L[0], L[1] + dl], r: [R[0], R[1] + dr]}, handShape: u > 0.5 ? B.shape : A.shape, trueHand: u > 0.5 ? B.th : A.th, attitude: cur.a, from: prev.a, w: u};
 }
 
 /** the rest as a function of time, for a mannerism plan's `rest` hook */

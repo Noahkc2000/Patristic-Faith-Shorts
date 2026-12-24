@@ -1864,7 +1864,7 @@ export const Person: React.FC<PersonProps> = ({
         const gzS = gzOn ? gzRamp(gazeSide + (lookSplit ? lookSplit[side < 0 ? 0 : 1] : 0)) : 0, gzV = gzOn ? gzRamp(gazeUpDown) : 0;
         const gsx = gzS * 8 + (gzS !== 0 ? Math.max(-1, Math.min(1, (lookX - gazeSide) * 4)) * Math.abs(gzS) : 0), gsy = gzV < 0 ? gzV * 5 : 0;
         const gzShow = gzOn && (Math.abs(gsx) > 0.05 || gsy < -0.05);
-        const coverR = gzV > 0 && gz <= 0 ? Math.min(0.8, cover + 0.3 * gzV) : cover;
+        const coverR = gzV > 0 && gz <= 0 ? Math.min(0.8, cover + 0.17 * gzV) : cover;
         return (
           <g key={side}>
             {deep && <path d={`M ${ex - 26} ${cy2 - 14} Q ${ex} ${cy2 - 34} ${ex + 26} ${cy2 - 14}`} fill="none" stroke={look.skinShade} strokeWidth={9} strokeLinecap="round" />}
@@ -2936,10 +2936,13 @@ export const Person: React.FC<PersonProps> = ({
       const Ma: Pt = [Mo[0] - d1[0] * r, Mo[1] - d1[1] * r], Mb: Pt = [Mo[0] + d2[0] * r, Mo[1] + d2[1] * r];
       const ni1: Pt = [-n1[0], -n1[1]], ni2: Pt = [-n2[0], -n2[1]];
       const d = `M ${f(So)} ${cv(So, Ma, n1, gUo)} Q ${f(Mo)} ${f(Mb)} ${cv(Mb, Wo, n2, gFo, 0.3)} L ${f(Wi)} ${cv(Wi, Mi, ni2, gFi, 0.62)} ${cv(Mi, Si, ni1, gUi)} Z`;
-      // the crease: from the inner corner into the limb, longer the more the arm is bent; a sleeve gets a second, shorter fold
+      // the crease: ONE short line from the inner corner into the limb, and only on an arm that is really bent. It fades in
+      // between about 40 and 70 degrees of bend and there is none on an arm that hangs (the first sheet drew it from 14 degrees
+      // and it read as a pen scratch on every resting sleeve). A sleeve gets a second, shorter fold on a sharp bend.
+      const creaseK = Math.max(0, Math.min(1, (th - 0.7) / 0.52));
       const cl = we * (0.55 + 0.75 * bendK), c0: Pt = [Mi[0] + bn[0] * 2.5, Mi[1] + bn[1] * 2.5], c1: Pt = [Mi[0] + bn[0] * cl - d1[0] * 3, Mi[1] + bn[1] * cl - d1[1] * 3];
       const f2: Pt = [Mi[0] + bn[0] * cl * 0.62 + d2[0] * we * 0.75, Mi[1] + bn[1] * cl * 0.62 + d2[1] * we * 0.75];
-      return {d, bendK, crease: bendK > 0.04 ? `M ${f(c0)} L ${f(c1)}` : '', fold: !bare && bendK > 0.3 ? `M ${f([c0[0] + d2[0] * 4, c0[1] + d2[1] * 4])} L ${f(f2)}` : ''};
+      return {d, bendK, creaseK, crease: creaseK > 0.05 ? `M ${f(c0)} L ${f(c1)}` : '', fold: !bare && creaseK > 0.6 ? `M ${f([c0[0] + d2[0] * 4, c0[1] + d2[1] * 4])} L ${f(f2)}` : ''};
     })();
     // the round deltoid cap: `arms: 'real'` slides it up the arm as the arm rises (no skin ball left in the armpit)
     const capC: Pt = (() => {
@@ -2993,7 +2996,7 @@ export const Person: React.FC<PersonProps> = ({
         <path d={fore} fill={col} /></>}
         {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1} fill={col} />}
         {!limbOne && <circle cx={ex} cy={ey} r={we} fill={col} />}
-        {limbOne && limbOne.crease && <path d={`${limbOne.crease} ${limbOne.fold}`} fill="none" stroke={sleeve === 'bare' ? '#3A1A0A' : INK} strokeWidth={sleeve === 'bare' ? 3 : 3.4} strokeLinecap="round" opacity={(sleeve === 'bare' ? 0.42 : 0.5) * Math.min(1, limbOne.bendK * 2.2)} />}
+        {limbOne && limbOne.crease && <path d={`${limbOne.crease} ${limbOne.fold}`} fill="none" stroke={sleeve === 'bare' ? '#3A1A0A' : INK} strokeWidth={sleeve === 'bare' ? 3 : 3.4} strokeLinecap="round" opacity={(sleeve === 'bare' ? 0.42 : 0.46) * limbOne.creaseK} />}
         {fleshBare && (() => {
           // flesh look: one shadow tone down the side of the bare arm away from the light (upper left), like the hand's
           const band = (P0: Pt, Q0: Pt, w0: number, w1: number) => {
@@ -3206,7 +3209,7 @@ export const Person: React.FC<PersonProps> = ({
   if (layer === 'arms') {
     return (
       <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
-        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{spNaz()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
+        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{spNaz()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), brear: look.beardRear ?? 'none', mirL: !!trueHand?.l?.mirror, mirR: !!trueHand?.r?.mirror, palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
       </g>
     );
   }
@@ -3427,7 +3430,7 @@ export const Person: React.FC<PersonProps> = ({
         })()}
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined && armL.H[1] > -330 ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
-        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
+        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), brear: look.beardRear ?? 'none', mirL: !!trueHand?.l?.mirror, mirR: !!trueHand?.r?.mirror, palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
         {yOn && yf ? (yCloth && <>{yf.a < 160 && frontDrape(`${uid}yfh`)}{yf.a > 6 && <g filter={`url(#${uid}yink)`}>{backDrape(`${uid}ycg`)}</g>}{backDrape(`${uid}yc`)}</>) : (<>
         {hb && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!hb && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}

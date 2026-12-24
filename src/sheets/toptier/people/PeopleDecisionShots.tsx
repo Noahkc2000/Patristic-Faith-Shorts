@@ -90,6 +90,10 @@ const Vid: React.FC<{video: string; f: number}> = ({video, f}) => (
 );
 
 export const PEOPLE_DECISION_FRAMES = DECISION_SHOTS.length;
+/** The composition must be LONGER than the latest frame it freezes: Remotion clamps the time inside <Freeze> to the
+ *  composition's own length, so with 47 frames every still showed frame 46 of its video (found 2026-12-24 by comparing
+ *  the stills with the published video at the same seconds). Only frames 0 to PEOPLE_DECISION_FRAMES - 1 are rendered. */
+export const PEOPLE_DECISION_DURATION = 1800;
 
 export const PeopleDecisionShots: React.FC = () => {
   const frame = useCurrentFrame();

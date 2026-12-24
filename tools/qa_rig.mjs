@@ -2,6 +2,7 @@
 // only visible in the SOLVED rig: where the elbow really ended up, what is really painted over a face.
 //
 //   node tools/qa_rig.mjs out/qa/<Comp>_probe.json [--evidence 12] [--json out/qa/<Comp>_rig.json] [--min-px 14] [--quiet-warn]
+//   node tools/qa_rig.mjs --self-test        (made-up figures: every 2026-12-24 detector proved both ways)
 //
 // Detectors (rig units: 400 = 1 m; shoulder at y -405, feet at y 0; +x = the figure's own left as drawn, before flip):
 //   FAIL ELBOW-IN-TORSO  elbow folded inside the body line (reads as an arm stuck to the stomach)
@@ -17,22 +18,31 @@
 //   WARN ELBOW-UP        elbow above the shoulder with the hand below the elbow
 //   WARN ROW             three or more people standing in an evenly spaced row, all facing the lens
 //   WARN TWIN-POSE       two people holding the same arm pose
+//   WARN BOARD-TILT      the whole standing figure tipped like a plank (a bow or a fall that does not bend at the hips)
+//   WARN KNEEL-BOX       a kneeling body drawn as the standing robe squashed into a box (no knees, no feet)
+//   WARN EMPTY-GRIP      a hand closed as if gripping, with nothing recorded in it and nobody within reach (the 8 longest)
+//   WARN BACK-VIEW       a bearded man from behind without the beard's rear shape, or front-view hands on a back view
 // A finding must last a minimum time (per detector) before it is reported, and gives its peak frame.
 import fs from 'fs';
 import path from 'path';
 import {spawnSync} from 'child_process';
 
 const args = process.argv.slice(2);
-const file = args[0];
-if (!file) { console.log('usage: node tools/qa_rig.mjs <probe.json> [--evidence N] [--json out.json]'); process.exit(2); }
+const SELF = args.includes('--self-test');
+const file = SELF ? null : args[0];
+if (!file && !SELF) { console.log('usage: node tools/qa_rig.mjs <probe.json> [--evidence N] [--json out.json]'); process.exit(2); }
 const val = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
-const D = JSON.parse(fs.readFileSync(file, 'utf8'));
-const fps = D.fps, every = D.every, [VW, VH] = D.viewport ?? [D.width, D.height];
 const MINPX = Number(val('--min-px', '14'));
 const ONLY_NAT = args.includes('--only-natural');   // QA sheets that pair an old-solver figure with a natural one
 const FEATPX = Number(val('--featured-px', '100'));   // a face on a figure at least this wide across the shoulders is one the viewer reads
 const SMALLPX = Number(val('--small-px', '40'));   // a figure narrower than this across the shoulders is a background extra: FAIL becomes WARN
 const evidenceN = Number(val('--evidence', '0'));
+// the 2026-12-24 detectors (what a blind review saw and no check did); the measured numbers behind them are beside each use
+const LEAN_MIN = 14, LEAN_MAX = 75, LEAN_RATE = 40;   // degrees off upright; degrees a second above which it is a fall passing through
+const FLOOR_VH = 0.85;   // a figure this much shorter than wide is seen through a floor projection: it LIES there, it is not a tipped board
+const KNEEL_VH = 0.8;    // the lower body's height scale over its width scale (a standing robe 0.95-1.0, a full kneel 0.49-0.51)
+const GRIP_PX = 60, GRIP_NEAR = 0.6, GRIP_OWN = 0.35, GRIP_KEEP = 8;   // px across the shoulders; then shoulder-widths
+const GRIPPING = new Set(['grip', 'hug', 'pinch']);
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
 const len = (v) => Math.hypot(v[0], v[1]);
@@ -43,15 +53,29 @@ const segX = (p1, p2, p3, p4) => {
   const d1 = d(p3, p4, p1), d2 = d(p3, p4, p2), d3 = d(p1, p2, p3), d4 = d(p1, p2, p4);
   return d1 * d2 < 0 && d3 * d4 < 0;
 };
-const tc = (f) => { const s = f / fps; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`; };
+const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+// how squashed a rig is drawn: its hip-to-foot scale on screen over its hip-to-hip scale (1 = not squashed)
+const squash = (r) => {
+  const S = r.scr, L = r.local;
+  if (!S.hipL || !S.hipR || !S.foot || !L.hipL || !L.hipR || !L.foot) return null;
+  const v = len(sub(mid(S.hipL, S.hipR), S.foot)) / len(sub(mid(L.hipL, L.hipR), L.foot)), h = len(sub(S.hipL, S.hipR)) / len(sub(L.hipL, L.hipR));
+  return h > 0 ? v / h : null;
+};
+const tcAt = (f, fps) => { const s = f / fps; return `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, '0')}`; };
 const SYMMETRIC = new Set(['orans', 'armsUp', 'outstretch', 'cross', 'welcome', 'shrug', 'praying', 'headInHands', 'handsToCheeks', 'recoil', 'carry', 'tambourine']);
 const FACE_OK = new Set(['headInHands', 'handsToCheeks', 'grief', 'thinkChin']);
+
+/* ---------- the analysis of ONE probe (a function, so that --self-test can run it on made-up figures) ---------- */
+function analyse(D) {
+const fps = D.fps, every = D.every, [VW, VH] = D.viewport ?? [D.width, D.height];
 
 /* ---------- 1. per frame: figures ---------- */
 const hits = [];   // {det, lvl, key, f, val, msg, box}
 const framesSorted = Object.keys(D.frames).map(Number).sort((a, b) => a - b);
 const where = (x) => (x < VW * 0.36 ? 'left' : x > VW * 0.64 ? 'right' : 'centre');
 let figureCount = 0;
+const leans = {};   // person -> [{f, a: signed lean, hit}] (BOARD-TILT is decided after the loop: it needs the speed of the lean)
+let recBeard = false, recMirror = false;   // does this probe carry the back-view fields at all?
 const headAt = {};   // frame -> rig id -> where that rig's head is on screen (to tell a person PASSING in front of a face from one standing there)
 for (const f of framesSorted) {
   const reps = D.frames[f];
@@ -104,6 +128,7 @@ for (const f of framesSorted) {
     const who = `${where(cx)} figure (robe ${I.robe ?? '?'}${I.beard && I.beard !== 'none' ? ', bearded' : ''}${I.back ? ', back view' : ''})`;
     const box = [Math.round(Math.min(S.SL[0], S.SR[0], S.HL?.[0] ?? cx, S.HR?.[0] ?? cx) - shPx * 0.3), Math.round((head?.scr.t?.[1] ?? cy - shPx * 1.4)),
       Math.round(Math.max(S.SL[0], S.SR[0], S.HL?.[0] ?? cx, S.HR?.[0] ?? cx) + shPx * 0.3), Math.round(Math.max(S.HL?.[1] ?? cy, S.HR?.[1] ?? cy, cy + shPx * 1.2))];
+    fig.who = who; fig.box = box;
     const add = (det, lvl, side, v, msg) => hits.push({det, lvl: lvl === 'FAIL' && shPx < SMALLPX ? 'WARN' : lvl, key: `${det}|${r.rid}|${side}`, f, val: v, who, what: msg, tmpl: msg.replace(/-?\d+(\.\d+)?/g, '#'), px: shPx, box});
     // a TURNED figure (`yaw`, true turnaround): its arms were solved in the front view and then turned with the body, so the
     // front-view arm rules (elbow against the torso edge, chicken wing) do not describe what is on screen. Not judged yet.
@@ -172,6 +197,60 @@ for (const f of framesSorted) {
       if (own >= 0.2 && !FACE_OK.has(I.pose) && !I.elb) addH('OWN-ARM-ON-FACE', 'WARN', own, `${(own * 100).toFixed(0)} % of the face is covered by the figure's own arm or hand (pose ${I.pose}${I.hands ? ', explicit hands' : ''})`);
     }
   }
+  // ---- what a blind review saw and the arm rules did not (2026-12-24): all WARN, "look at this picture" ----
+  // (a kneel with the soft lap draws no 'body' piece, so its 'arms' piece is not in `alias`: pair it with its whole figure here)
+  const own = {...alias};
+  for (const a of rigs) if (a.info.layer === 'arms' && !own[a.rid]) { const w = whole.find((q) => same(q, a)); if (w) own[a.rid] = w.rid; }
+  const ownId = (id) => own[id] ?? id;
+  const partsOf = (g) => rigs.filter((q) => q === g.r || ownId(q.rid) === g.rid);
+  // the browser tabs of one probe run can give the same person different rig ids from frame to frame, which would cut a
+  // held fault into pieces too short to report: follow the PERSON (seed + robe) wherever that names one figure in the frame
+  const person = (g) => { const k = `${g.I.seed}/${g.I.robe}`; return figs.filter((q) => !own[q.rid] && `${q.I.seed}/${q.I.robe}` === k).length === 1 ? k : g.rid; };
+  const warn = (det, g, side, v, msg) => ({det, lvl: 'WARN', key: `${det}|${person(g)}|${side}`, f, val: v, who: g.who, what: msg, tmpl: msg.replace(/-?\d+(\.\d+)?/g, '#'), px: g.shPx, box: g.box});
+  // the points of every person on screen, and the points a planned touch recorded (a hand ON a jar or a rope is not empty)
+  const people = reps.filter((q) => (q.part === 'rig' || q.part === 'head') && (q.op ?? 1) >= 0.3)
+    .map((q) => ({id: ownId(q.rid), pts: Object.entries(q.scr).filter(([k]) => k !== 'TL' && k !== 'TR').map(([, p]) => p)}));
+  const contacts = reps.filter((q) => q.part === 'contact' && q.scr?.c).map((q) => q.scr.c);
+  for (const r of rigs) { if (r.info.brear !== undefined) recBeard = true; if (r.info.mirL !== undefined || r.info.mirR !== undefined) recMirror = true; }
+  for (const g of figs) {
+    if (g.tiny || g.I.hang > 0 || own[g.rid]) continue;
+    const parts = partsOf(g), S = g.S, I = g.I;
+    // (a) BOARD-TILT. A body drawn in pieces (with an 'arms' or 'body' partner) already bends at the hips: not judged.
+    if (I.layer !== 'arms' && I.layer !== 'body' && parts.length === 1 && S.foot) {
+      const top = S.hipL && S.hipR ? mid(S.hipL, S.hipR) : mid(S.SL, S.SR), up = sub(top, S.foot);
+      const a = deg(Math.atan2(up[0], -up[1])), q = squash(g.r);
+      const lies = q !== null && q < FLOOR_VH;
+      (leans[person(g)] ??= []).push({f, a, hit: !lies && Math.abs(a) >= LEAN_MIN && Math.abs(a) <= LEAN_MAX
+        ? warn('BOARD-TILT', g, '', Math.abs(a), `the whole body leans ${Math.abs(a).toFixed(0)}° as one straight piece (a board): a bow or a fall bends at the hips and knees; use a side-view drawing or the kneel / fall poses`) : null});
+    }
+    // (c) EMPTY-GRIP. The hands are the ones of the piece that draws the arms; a prop on any piece of the figure counts.
+    const src = parts.find((q) => q.info.layer === 'arms') ?? g.r;
+    if (g.shPx >= GRIP_PX && src.info.layer !== 'body') {
+      for (const sd of ['L', 'R']) {
+        const shape = src.info['hs' + sd], H = src.scr['H' + sd], O = src.scr[sd === 'L' ? 'HR' : 'HL'];
+        if (!GRIPPING.has(shape) || !H || src.info['behind' + sd] || parts.some((q) => q.info['hold' + sd])) continue;
+        if (H[0] < 0 || H[0] > VW || H[1] < 0 || H[1] > VH) continue;   // the hand is outside the picture
+        if (O && len(sub(H, O)) <= GRIP_OWN * g.shPx) continue;
+        if (contacts.some((p) => len(sub(H, p)) <= GRIP_OWN * g.shPx)) continue;
+        if (people.some((q) => q.id !== g.rid && q.pts.some((p) => len(sub(H, p)) <= GRIP_NEAR * g.shPx))) continue;
+        hits.push(warn('EMPTY-GRIP', g, sd, 1, `${src.scr['S' + sd][0] < g.cx ? 'screen-left' : 'screen-right'} hand: a closed hand (${shape}) with nothing recorded in it and nobody within reach: if it holds a thing the scene draws, pass the thing with \`hold\` so the fingers wrap it; if it takes hold of a person, place the hand by its palm on the body`));
+      }
+    }
+    // (d) BACK-VIEW, only where the probe records the fields (probes made from 2026-12-24 on)
+    if (I.back && g.shPx >= SMALLPX) {
+      if (I.beard && I.beard !== 'none' && I.brear === 'none')
+        hits.push(warn('BACK-VIEW', g, 'beard', 1, 'a bearded man seen from behind without his beard\'s rear shape (`beardRear: \'full\'` on the look): from behind he reads as another man'));
+      if (src.info.layer !== 'body' && ((src.info.mirL === false && !src.info.behindL) || (src.info.mirR === false && !src.info.behindR)))
+        hits.push(warn('BACK-VIEW', g, 'hands', 1, 'back view with front-view hands: the thumb is on the wrong side (`trueHand={{l: {mirror: true}, r: {mirror: true}}}`)'));
+    }
+  }
+  // (b) KNEEL-BOX: the lower piece of a kneeling body, wherever the pairing above put it
+  for (const r of rigs) {
+    if (r.info.layer !== 'body' || !r.info.hideBelow || (r.op ?? 1) < 0.3) continue;
+    const g = figs.find((q) => q.rid === ownId(r.rid)), q = squash(r);
+    if (!g || g.shPx < SMALLPX || q === null || q >= KNEEL_VH) continue;
+    hits.push(warn('KNEEL-BOX', g, '', 1 - q, 'the kneeling body is the standing robe squashed into a box with no knees or feet: give the body action `kneelSoft` (long robe) or `kneelLegs` (short tunic), or draw the folded body as its own side view'));
+  }
   // people in a row, all facing the lens
   const big = figs.filter((g) => g.shPx >= MINPX && !g.I.back && Math.abs(g.I.turn ?? 0) < 0.2 && g.S.foot).sort((a, b) => a.S.foot[0] - b.S.foot[0]);
   for (let i = 0; i + 2 < big.length; i++) {
@@ -205,6 +284,15 @@ for (const f of framesSorted) {
   }
 }
 
+// BOARD-TILT: keep the frames where the lean is HELD; faster than LEAN_RATE is a body on its way down (or a cut)
+for (const list of Object.values(leans)) {
+  list.forEach((x, i) => {
+    if (!x.hit) return;
+    const near = [list[i - 1], list[i + 1]].filter((y) => y && Math.abs(y.f - x.f) <= every * 2);
+    if (near.every((y) => Math.abs(y.a - x.a) / (Math.abs(y.f - x.f) / fps) <= LEAN_RATE)) hits.push(x.hit);
+  });
+}
+
 /* ---------- 1b. --jumps: an elbow or hand that moves much more than its target did in one step (needs --every 1) ---------- */
 if (args.includes('--jumps')) {
   const prev = {};
@@ -233,7 +321,8 @@ if (args.includes('--jumps')) {
 
 /* ---------- 2. join frames into findings that last ---------- */
 const MIN_S = {'ELBOW-IN-TORSO': 0.3, 'CHICKEN-WING': 0.3, 'FOREARM-CROSS': 0.2, 'FACE-CROSS': 0.15, 'TEXT-ON-FACE': 0.3, 'OWN-ARM-ON-FACE': 0.3,
-  'FREE-ARM': 0.5, 'TWIN-ARMS': 0.8, 'OVER-REACH': 0.3, 'ELBOW-UP': 0.3, ROW: 1.0, 'TWIN-POSE': 1.0};
+  'FREE-ARM': 0.5, 'TWIN-ARMS': 0.8, 'OVER-REACH': 0.3, 'ELBOW-UP': 0.3, ROW: 1.0, 'TWIN-POSE': 1.0,
+  'BOARD-TILT': 0.4, 'KNEEL-BOX': 0.4, 'EMPTY-GRIP': 0.5, 'BACK-VIEW': 0.5};
 const byKey = {};
 for (const h of hits) (byKey[h.key] ??= []).push(h);
 const findings = [];
@@ -293,15 +382,34 @@ for (const x of merged.sort((a, b) => a.from - b.from)) {
 }
 findings.length = 0;
 findings.push(...perWho);
+// many empty grips would bury the rest of the list: keep the longest ones and say how many more there were
+const notes = [];
+const grips = findings.filter((x) => x.det === 'EMPTY-GRIP').sort((a, b) => b.dur - a.dur), extra = new Set(grips.slice(GRIP_KEEP));
+if (extra.size) {
+  findings.splice(0, findings.length, ...findings.filter((x) => !extra.has(x)));
+  notes.push(`EMPTY-GRIP: ${extra.size} more, shorter, not listed (the ${GRIP_KEEP} longest are)`);
+}
+const missing = [!recBeard && 'beard', !recMirror && 'hands'].filter(Boolean);
+if (missing.length) notes.push(`back-view checks${missing.length === 1 ? ` (${missing[0]})` : ''}: not recorded in this probe (made before 2026-12-24)`);
 findings.forEach((x) => { x.msg = `${x.who === 'group' ? '' : x.who + ' — '}${x.what}${x.n > 1 ? ` (${x.n} figure-shots like this)` : ''}`; });
 findings.sort((a, b) => (a.lvl !== b.lvl ? (a.lvl === 'FAIL' ? -1 : 1) : a.from - b.from));
 
+return {findings, notes, framesSorted, figureCount};
+}
+
+if (SELF) process.exit(selfTest());
+
 /* ---------- 3. report ---------- */
+const D = JSON.parse(fs.readFileSync(file, 'utf8'));
+const fps = D.fps, every = D.every, [VW, VH] = D.viewport ?? [D.width, D.height];
+const tc = (f) => tcAt(f, fps);
+const {findings, notes, framesSorted, figureCount} = analyse(D);
 const nFail = findings.filter((x) => x.lvl === 'FAIL').length, nWarn = findings.length - nFail;
 console.log(`RIG AUDIT ${D.comp}: ${framesSorted.length} frames with people (every ${every}), ${figureCount} figure-frames`);
 const counts = {};
 findings.forEach((x) => { counts[`${x.lvl} ${x.det}`] = (counts[`${x.lvl} ${x.det}`] ?? 0) + 1; });
 Object.entries(counts).sort().forEach(([k, v]) => console.log(`  ${String(v).padStart(3)}  ${k}`));
+notes.forEach((n) => console.log(`  ${n}`));
 console.log('');
 for (const x of findings) {
   if (x.lvl === 'WARN' && args.includes('--quiet-warn')) continue;
@@ -335,3 +443,72 @@ if (evidenceN > 0 && findings.length) {
   console.log(`evidence pictures: ${dir}`);
 }
 process.exit(nFail ? 1 : 0);
+
+/* ---------- 5. --self-test: made-up probes, each 2026-12-24 detector proved both ways ---------- */
+function selfTest() {
+  // one clean standing person: feet at (x, y), `k` px per rig unit, one arm hanging and one a little forward, a prop in neither.
+  // `lean` tips the whole drawing about the feet, `sy` squashes it toward the ground, `info` / `local` change what is recorded.
+  const rig = (o = {}) => {
+    const {rid = 'r1', x = 540, y = 1500, k = 1.4, lean = 0, sy = 1, info = {}, local = {}} = o;
+    const L = {SL: [-94, -405], SR: [94, -405], EL: [-108, -310], HL: [-104, -218], ER: [104, -308], HR: [128, -262], foot: [0, 0], hipL: [-100, -300], hipR: [100, -300], neck: [0, -430], ...local};
+    L.TL ??= L.HL; L.TR ??= L.HR;
+    const a = (lean * Math.PI) / 180, to = ([u, v]) => { const p = u * k, q = v * k * sy; return [x + p * Math.cos(a) - q * Math.sin(a), y + p * Math.sin(a) + q * Math.cos(a)]; };
+    const scr = (pts) => Object.fromEntries(Object.entries(pts).map(([n, p]) => [n, to(p)]));
+    const I = {seed: 1, x, y, scale: k, flip: false, back: false, turn: 0.3, pitch: 0, tilt: 0, pose: 'idle', layer: 'all', hands: true, holdL: false, holdR: false, hsL: 'relaxed', hsR: 'relaxed',
+      build: 1, round: true, nat: true, behindL: false, behindR: false, elb: false, hang: 0, walking: false, hideBelow: false, robe: '#5A4030', skin: '#C89468', beard: 'medium', brear: 'full', mirL: true, mirR: true, ...info};
+    for (const n of Object.keys(I)) if (I[n] === undefined) delete I[n];   // as JSON does
+    const H = {c: [0, -545], r: [125, -545], t: [0, -670], b: [0, -420]};
+    return [{rid, part: 'rig', op: 1, info: I, scr: scr(L), local: L},
+      ...(I.layer === 'all' ? [{rid, part: 'head', op: 1, info: {back: I.back}, scr: scr(H), local: H, cover: {n: 20, face: 20, ownArm: 0, ownProp: 0, other: 0, text: 0, scenery: 0, by: []}}] : [])];
+  };
+  const probe = (n, at) => ({comp: 'SelfTest', fps: 30, every: 3, width: 1080, height: 1920, viewport: [1080, 1920], frames: Object.fromEntries(Array.from({length: n}, (_, i) => [i * 3, at(i)]))});
+  const kneel = (sy, info = {}, k = 1.4) => () => [...rig({rid: 'lo', k, sy, info: {layer: 'body', hideBelow: true, ...info}}), ...rig({rid: 'up', k}), ...rig({rid: 'ar', k, info: {layer: 'arms'}})];
+  const grip = {info: {hsR: 'grip'}, local: {HR: [150, -330]}};
+  const crowd = (n) => probe(12 * n, (i) => (i % 12 > 8 ? [] : rig({...grip, info: {hsR: 'grip', robe: `#0000${10 + Math.floor(i / 12)}`}})));   // n different men, one after the other
+  const old = {brear: undefined, mirL: undefined, mirR: undefined}, back = {back: true};
+  const NEW = ['BOARD-TILT', 'KNEEL-BOX', 'EMPTY-GRIP', 'BACK-VIEW'];
+  const cases = [   // name, probe, the new rows it must give (no more, no less), a note it must or must not print
+    ['a clean standing figure (no row of any kind)', probe(20, () => rig()), [], {clean: true}],
+    ['the whole figure tipped 25 degrees', probe(20, () => rig({lean: 25})), ['BOARD-TILT']],
+    ['... with a new rig id every other frame (parallel tabs)', probe(20, (i) => rig({rid: `r${i % 2}`, lean: 25})), ['BOARD-TILT']],
+    ['... tipped the other way', probe(20, () => rig({lean: -40})), ['BOARD-TILT']],
+    ['... a 10 degree lean', probe(20, () => rig({lean: 10})), []],
+    ['... a lean that passes in 0.2 s', probe(20, (i) => rig({lean: i === 8 || i === 9 ? 20 : 0})), []],
+    ['... a fall passing through at 120 degrees a second', probe(20, (i) => rig({lean: Math.min(90, i * 12)})), []],
+    ['... a body lying at 85 degrees', probe(20, () => rig({lean: 85})), []],
+    ['... a sleeper on the floor (foreshortened by the projection)', probe(20, () => rig({lean: 60, sy: 0.72})), []],
+    ['... a bow drawn in pieces, bent at the hips', probe(20, () => [...rig({rid: 'up', lean: 30}), ...rig({rid: 'ar', lean: 30, info: {layer: 'arms'}})]), []],
+    ['a kneeling robe squashed to half its height', probe(20, kneel(0.5)), ['KNEEL-BOX']],
+    ['... a lower piece that is not squashed (kneelLegs)', probe(20, kneel(1)), []],
+    ['... squashed for 0.2 s only (on the way down)', probe(20, (i) => kneel(i === 8 || i === 9 ? 0.5 : 1)()), []],
+    ['... a sitting body (feet drawn)', probe(20, kneel(0.75, {hideBelow: false})), []],
+    ['... a small far figure', probe(20, kneel(0.5, {}, 0.2)), []],
+    ['a gripping hand with nothing in it', probe(20, () => rig(grip)), ['EMPTY-GRIP']],
+    ['... the same grip WITH hold', probe(20, () => rig({...grip, info: {hsR: 'grip', holdR: true}})), []],
+    ['... the same grip next to another figure', probe(20, () => [...rig(grip), ...rig({rid: 'r2', x: 870, info: {seed: 2, robe: '#333333'}})]), []],
+    ['... another figure on the far side of the frame', probe(20, () => [...rig({...grip, x: 240, k: 0.8}), ...rig({rid: 'r2', x: 900, k: 0.8, info: {seed: 2, robe: '#333333'}})]), ['EMPTY-GRIP']],
+    ['... gripping his own other hand', probe(20, () => rig({info: {hsR: 'grip'}, local: {HL: [-20, -250], HR: [22, -262]}})), []],
+    ['... on a planned touch (a jar, a rope)', probe(20, () => { const r = rig(grip); return [...r, {rid: 't', part: 'contact', info: {}, scr: {c: r[0].scr.HR}, local: {c: [0, 0]}}]; }), []],
+    ['... for 0.3 s only', probe(20, (i) => rig(i > 4 && i < 8 ? grip : {})), []],
+    ['... a figure 50 px wide', probe(20, () => rig({...grip, k: 0.265})), []],
+    ['ten men with empty grips: eight are listed', crowd(10), ['EMPTY-GRIP'], {count: 8, note: 'EMPTY-GRIP: 2 more'}],
+    ['a bearded man from behind, no rear beard', probe(20, () => rig({info: {...back, brear: 'none'}})), ['BACK-VIEW'], {says: 'beardRear'}],
+    ['... with the rear beard drawn', probe(20, () => rig({info: back})), [], {noNote: 'back-view'}],
+    ['... a man with no beard', probe(20, () => rig({info: {...back, beard: 'none', brear: 'none'}})), []],
+    ['... the same look seen from the front', probe(20, () => rig({info: {brear: 'none', mirL: false, mirR: false}})), []],
+    ['a back view with front-view hands', probe(20, () => rig({info: {...back, mirL: false, mirR: false}})), ['BACK-VIEW'], {says: 'thumb'}],
+    ['... both of them hidden behind the body', probe(20, () => rig({info: {...back, mirL: false, mirR: false, behindL: true, behindR: true}})), []],
+    ['a back view in an older probe (fields not recorded)', probe(20, () => rig({info: {...back, ...old}})), [], {note: 'back-view checks: not recorded in this probe'}],
+  ];
+  let bad = 0;
+  for (const [name, P, want, o = {}] of cases) {
+    const {findings, notes} = analyse(P);
+    const mine = findings.filter((x) => NEW.includes(x.det)), got = [...new Set(mine.map((x) => x.det))];
+    const ok = got.sort().join() === [...want].sort().join() && mine.every((x) => x.lvl === 'WARN') && (!o.clean || findings.length === 0) && (!o.count || mine.length === o.count)
+      && (!o.note || notes.filter((n) => n.includes(o.note)).length === 1) && (!o.noNote || !notes.some((n) => n.includes(o.noNote))) && (!o.says || (mine.length === 1 && mine[0].what.includes(o.says)));
+    if (!ok) bad++;
+    console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name.padEnd(62)} ${got.join(', ') || '-'}${ok ? '' : `   (wanted ${want.join(', ') || 'nothing'}; notes: ${notes.join(' | ') || 'none'}; all: ${findings.map((x) => x.det).join(', ')})`}`);
+  }
+  console.log(`\nSELF-TEST: ${bad ? 'FAIL' : 'PASS'}, ${cases.length - bad} of ${cases.length} cases`);
+  return bad ? 1 : 0;
+}

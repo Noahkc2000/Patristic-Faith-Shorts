@@ -252,7 +252,7 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = 
   // a mannerism only takes the hands when the scene has not placed them; a rest attitude holds them the rest of the time
   const rf = restO ? restAt(p.t ?? 0, restO) : null;
   const mp = m && !p.hands && m.hands ? {hands: m.hands, handShape: rf ? {l: m.handShape?.l ?? rf.handShape.l, r: m.handShape?.r ?? rf.handShape.r} : m.handShape, palmOut: m.palmOut}
-    : rf ? {hands: rf.hands, handShape: rf.handShape} : {};
+    : rf ? {hands: rf.hands, handShape: rf.handShape, ...(rf.trueHand ? {trueHand: rf.trueHand} : {})} : {};
   const base = {
     roundShoulders: true,
     turnMode: 'threeQuarter' as const,
