@@ -34,9 +34,12 @@ Sources:
 ```
 
 ## Thumbnail (channel grid / search; the swipe feed shows frame 0)
-Not made yet (waiting for the owner's word). First pick from the hook lab: **TELL NO ONE** — the young Nicholas in
-moonlight, close, one finger at his lips, eyes on the viewer, a small tied bag of gold in his other hand. Other two:
-HE GOT CAUGHT. · NOT FOR TOYS. No cross mark, no arrows.
+**Made 2026-12-23, the owner's pick: TELL NO ONE.** File: `nicholas_thumbnail.png` (project root; a copy in `out/nicholas/`).
+Santa in the dark bedroom, close, eyes on the viewer, one finger at his lips, the gift hanging from his other fist. Three
+words that add a secret the title does not have. No cross mark, no arrows. Code: `src/nicholas/NicholasThumb.tsx`
+(comp `NicholasThumb`, frame 0). Two other options were built and are kept in the same comp: frame 1 HE GOT CAUGHT (Santa
+stopped mid-step, from the pillow), frame 2 NOT TOYS. GOLD. (young Nicholas at his lit window, a bag of gold on the sill).
+Render: `GL=angle node tools/stills.mjs NicholasThumb out/nicholas/thumb/s 0,1,2 1`.
 
 ## Upload checklist (the owner ticks these himself; docs/channel/UPLOAD_CHECKLIST.md)
 - [ ] Audience: **No, it's not made for kids** (it is about Santa, but it is made for a general audience; "made for kids" turns comments off)

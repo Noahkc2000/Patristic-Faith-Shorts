@@ -19,7 +19,7 @@ import {V3} from '../engine/Stylized3DEnvironment';
 import {CUT, T} from './nicholasTimes';
 import {NICHOLAS, NICHOLAS_CLOAK, SANTA} from './NicholasCast';
 import {BED, Bedroom, Lane, NICK_H, NICK_WALL} from './NicholasWorld';
-import {BEDROOM, ClipQuad, Gift, INK, LYCIA_NIGHT, NStage, P3, Snow, c01, drift, ease, mix, mixCam, openingQuad, outExpo, ring, scr} from './NicholasArt';
+import {BEDROOM, ClipQuad, Gift, INK, LYCIA_NIGHT, NStage, P3, Purse, Snow, c01, drift, ease, mix, mixCam, openingQuad, outExpo, ring, scr} from './NicholasArt';
 
 type PP = {x: number; y: number; scale: number};
 const never = (x: unknown) => x as never;
@@ -28,10 +28,11 @@ const SP = BED.santa, EYES: V3 = [SP[0], 1.5, SP[2]];
 const LAMPS = [{kind: 'lamp' as const, at: [BED.tree[0] - 0.3, 1.3, BED.tree[2] + 0.5] as V3, n: 9}];
 
 /** the houses across the street, seen through the window (flat art UNDER the 3D wall), and the falling snow */
-const Outside: React.FC<{cam: Cam3; t: number}> = ({cam, t}) => {
+const Outside: React.FC<{cam: Cam3; t: number; /** a lower framing (the thumbnail) sees below the houses' eaves at the window's edge: fill that strip with the night's own blue */ fill?: boolean}> = ({cam, t, fill}) => {
   const H = [[-5.2, 3.2, 3.6, -9], [-1.4, 2.5, 3.0, -10], [1.9, 3.5, 3.4, -9.5], [5.4, 2.7, 3.2, -10.5]];
   return (
     <g>
+      {fill && <rect x={0} y={scr(cam, [0, 0, -9]).y - 520} width={1080} height={524} fill="#232B58" />}
       {H.map(([x, h, w, z], i) => { const a = scr(cam, [x - w / 2, 0, z]), b = scr(cam, [x + w / 2, h, z]), top = scr(cam, [x, h + 1.1, z]);
         return <g key={i}>
           <rect x={a.x} y={b.y} width={b.x - a.x} height={a.y - b.y} fill={i % 2 ? '#1E2850' : '#243060'} />
@@ -134,7 +135,7 @@ export const santaLook = (deg: number) => ({...SANTA, headSwing: deg}) as typeof
 export const CREAK = 0.6;
 /** where he comes from (by the window) and where the board stops him */
 export const S_FROM: V3 = [-0.62, 0, 0.72], S_AT: V3 = [0.05, 0, 1.72];
-const EYES_AT: V3 = [S_AT[0], 1.5, S_AT[2]];
+export const EYES_AT: V3 = [S_AT[0], 1.5, S_AT[2]];
 /** the pillow view: a wide lens close to him, so two steps toward us are a big change of size */
 const PILLOW = frameExact(0, EYES_AT, 3.3, 790, 6, -3, 55, 540) as Cam3;
 export const openCam = (t: number): Cam3 => drift(PILLOW, c01(t / 2.4), [0.03, 0.0, -0.12]);
@@ -146,8 +147,8 @@ const tiptoe = (t: number) => (t < CREAK ? -15 * Math.abs(Math.sin((Math.PI * t)
 /** the hands while he sneaks: the gift carried low on its ribbon, the other arm out for balance */
 const GIFT_HAND: [number, number] = [142, -312], BALANCE: [number, number] = [-166, -306], HALF_UP: [number, number] = [-72, -356];
 
-export const SantaCaught: React.FC<{t: number}> = ({t}) => {
-  const cam = openCam(t), c = t - CREAK;
+export const SantaCaught: React.FC<{t: number; /** another framing of the same moment (the thumbnail) */ cam?: Cam3; /** how far the bed's foot is lowered with that framing (1 = 60 px) */ foot?: number}> = ({t, cam: camO, foot = 0}) => {
+  const cam = camO ?? openCam(t), c = t - CREAK;
   const k = stepsIn(Math.min(t, CREAK));
   const eyesUp = ease((c - 0.03) / 0.1);                                    // the eyes snap up first (3 frames)...
   const headUp = ease((c - 0.07) / 0.24);                                   // ...the head follows
@@ -169,7 +170,7 @@ export const SantaCaught: React.FC<{t: number}> = ({t}) => {
   ];
   return (
     <NStage t={t} cam={cam} seed="n1" preset={BEDROOM} lamps={LAMPS} lampsOnly dim={0.3} close horizon={1010} people={people}
-      set={<Bedroom t={t} />} under={<Outside cam={cam} t={t} />} over={<BedFoot t={t} />} />
+      set={<Bedroom t={t} />} under={<Outside cam={cam} t={t} />} over={<BedFoot t={t} k={foot} />} />
   );
 };
 
@@ -224,7 +225,7 @@ export const MATCH = {H: 2.4, eyes: 880, x: 532};
 /** the framing of the LAST match (Nicholas's finger at his lips, then Santa's): wide enough for the verse card above the head */
 export const END = {H: 3.0, eyes: 950, x: 532};
 /** on his toes he stands a little taller */
-const EYES_T: V3 = [S_AT[0], 1.5 + 9 / 400, S_AT[2]];
+export const EYES_T: V3 = [S_AT[0], 1.5 + 9 / 400, S_AT[2]];
 const B0 = frameExact(0, EYES_T, MATCH.H * 1.07, MATCH.eyes, 5, -1, 32, MATCH.x) as Cam3;
 const B1 = frameExact(0, EYES_T, MATCH.H, MATCH.eyes, 4, -1, 32, MATCH.x) as Cam3;
 /** the finger at the lips: the hand's place (rig units), its elbow (at the side, lifted a little, so the forearm comes up
@@ -235,8 +236,8 @@ export const SHH_ELBOW: [number, number] = [-100, -344];
 export const SHH_TRUE = {kind: 'point' as const, point: -90, palm: [0, -80] as [number, number], size: 1.12};
 const REST_L: [number, number] = [-108, -232];
 
-export const SantaShh: React.FC<{t: number}> = ({t}) => {
-  const u = t - CUT.s2, cam = mixCam(B0, B1, outExpo(u / 0.45) * 0.5 + 0.5 * ease(u / 3.6));
+export const SantaShh: React.FC<{t: number; cam?: Cam3}> = ({t, cam: camO}) => {
+  const u = t - CUT.s2, cam = camO ?? mixCam(B0, B1, outExpo(u / 0.45) * 0.5 + 0.5 * ease(u / 3.6));
   // the hand was already half way up before the cut; it ARRIVES on "Why?" and holds; one small nod on "Nicholas"
   const k = outExpo((t - (T.why - 0.22)) / 0.28);
   const nod = 0.1 * Math.sin(Math.PI * c01((t - T.nicholas1) / 0.5));
@@ -250,7 +251,7 @@ export const SantaShh: React.FC<{t: number}> = ({t}) => {
   ];
   return (
     <NStage t={t} cam={cam} seed="n2" preset={BEDROOM} lamps={LAMPS} lampsOnly dim={0.3} close horizon={1010} people={people}
-      set={<Bedroom t={t} />} under={<Outside cam={cam} t={t} />} />
+      set={<Bedroom t={t} />} under={<Outside cam={cam} t={t} fill={!!camO} />} />
   );
 };
 
@@ -261,8 +262,8 @@ export const SantaShh: React.FC<{t: number}> = ({t}) => {
 const NW = NICK_H.win, NP: V3 = [NW.x, 0, -0.66], NEYES: V3 = [NW.x, 1.5, -0.66];
 const N0 = frameExact(0, NEYES, MATCH.H, MATCH.eyes, 3, 0, 32, MATCH.x) as Cam3;
 const N1 = frameExact(0, NEYES, MATCH.H * 1.06, MATCH.eyes, 1.5, 0, 32, MATCH.x) as Cam3;
-export const YoungNicholas: React.FC<{t: number}> = ({t}) => {
-  const u = t - CUT.s3, cam = mixCam(N0, N1, ease(u / 1.5));
+export const YoungNicholas: React.FC<{t: number; cam?: Cam3; /** the thumbnail only: a finger at his lips (the thumbnail draws the gold on the sill itself) */ secret?: boolean}> = ({t, cam: camO, secret}) => {
+  const u = t - CUT.s3, cam = camO ?? mixCam(N0, N1, ease(u / 1.5));
   const eyes = ease((t - (T.father1 - 0.1)) / 0.14), head = ease((t - (T.father1 - 0.02)) / 0.3);
   const people: P3[] = [
     {id: 'nick', pos: NP, draw: (p: PP) => (
@@ -271,7 +272,8 @@ export const YoungNicholas: React.FC<{t: number}> = ({t}) => {
       // Clipped to the outer edge alone, his chest was drawn over the sill's top and its front.
       <ClipQuad id="n3win" cam={cam} quad={openingQuad({x: NW.x, y: NW.y, w: NW.w, h: NW.h}, 0)}><ClipQuad id="n3wini" cam={cam} quad={openingQuad({x: NW.x, y: NW.y, w: NW.w, h: NW.h}, -NICK_WALL)}>
         <LampRig {...p} look={NICHOLAS} holy t={t} seed={21} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
-          acting={never([[-1, 'solemn'], [T.father1 + 0.05, 'concern']])} aim={[mix(0, 0.8, eyes), 0]} turn={mix(0.03, 0.3, head)} />
+          acting={never([[-1, 'solemn'], [T.father1 + 0.05, 'concern']])} aim={[mix(0, 0.8, eyes), 0]} turn={mix(0.03, 0.3, head)}
+          {...(secret ? {hands: {l: SHH_HAND, r: [104, -222] as [number, number]}, elbows: never({l: SHH_ELBOW}), handShape: never({l: 'point', r: 'relaxed'}), trueHand: never({l: SHH_TRUE})} : {})} />
       </ClipQuad></ClipQuad>
     )},
   ];
@@ -285,19 +287,21 @@ export const YoungNicholas: React.FC<{t: number}> = ({t}) => {
    S25 · 40.75 - 42.44 s · "tell no one..."  ·  Nicholas, in the lane, lays one finger on his closed lips. The verse card
    comes up above his head (NicholasVideo draws it; it stays over the match cut to Santa).
    ===================================================================================================================== */
-const TP: V3 = [0.55, 0, 1.7], TEYES: V3 = [0.55, 1.5, 1.7];
+const TP: V3 = [0.55, 0, 1.7];
+export const TEYES: V3 = [0.55, 1.5, 1.7];
 const E0 = frameExact(0, TEYES, END.H * 1.05, END.eyes, -4, 0, 32, END.x) as Cam3;
 const E1 = frameExact(0, TEYES, END.H, END.eyes, -3, 0, 32, END.x) as Cam3;
-export const TellNoOne: React.FC<{t: number}> = ({t}) => {
-  const u = t - CUT.s25, cam = mixCam(E0, E1, outExpo(u / 0.5) * 0.4 + 0.6 * ease(u / 1.7));
+export const TellNoOne: React.FC<{t: number; cam?: Cam3; /** the thumbnail only: a bag of gold lies on his other palm */ gold?: boolean}> = ({t, cam: camO, gold}) => {
+  const u = t - CUT.s25, cam = camO ?? mixCam(E0, E1, outExpo(u / 0.5) * 0.4 + 0.6 * ease(u / 1.7));
   // the hand is already on its way at the cut and arrives ON "Tell"
   const k = 0.3 + 0.7 * outExpo((t - (T.tell - 0.14)) / 0.28);
   const people: P3[] = [
     {id: 'nick', pos: TP, draw: (p: PP) => (
       <LampRig {...p} look={NICHOLAS_CLOAK} holy t={t} seed={21} shadow={false} autoPose={false} darts={false} weight={false} life={{blink: 0}}
         acting={never([[-1, 'solemn'], [T.no + 0.1, 'gentle']])} aim={[0, 0]} pitch={0.05 * Math.sin(Math.PI * c01((t - T.oneE) / 0.5))} turn={0.03}
-        hands={{l: [mix(REST_L[0], SHH_HAND[0], k), mix(REST_L[1], SHH_HAND[1], k)], r: [104, -222]}} elbows={never({l: SHH_ELBOW})}
-        handShape={never({l: 'point', r: 'relaxed'})} trueHand={never({l: SHH_TRUE})} />
+        hands={{l: [mix(REST_L[0], SHH_HAND[0], k), mix(REST_L[1], SHH_HAND[1], k)], r: gold ? [168, -316] : [104, -222]}} elbows={never({l: SHH_ELBOW})}
+        handShape={never({l: 'point', r: gold ? 'palmUp' : 'relaxed'})} trueHand={never({l: SHH_TRUE})}
+        hold={gold ? {r: <Purse x={0} y={8} s={520} rot={-5} glint={0.85} />} : undefined} />
     )},
   ];
   return (
