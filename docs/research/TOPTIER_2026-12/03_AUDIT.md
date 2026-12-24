@@ -71,7 +71,7 @@ Each row names the losing wording, the winner, and the reason. "OURS" = our own 
 
 | Tool | What was wrong | Now |
 |---|---|---|
-| `qa_script.py` | S11 asked for "a second turn" after the answer. S13 warned only over 12 words. S9's message quoted "canon lost ~30 points", a number no file of ours holds. | S11 asks for the TURN and says the answer is the last line. S13 warns over 10 words. S9 says what three videos showed. |
+| `qa_script.py` | S11 asked for "a second turn" after the answer. S13 warned only over 12 words. S9's message said only "canon lost ~30 points doing this". | S11 asks for the TURN and says the answer is the last line. S13 warns over 10 words. S9 says what Canon showed: answered at 3.9 s, about 30 points lost between 4 and 8 s (read off the owner's recording, 2026-12-09). |
 | `plan_variation.py` | The timing map put "the answer" at 55 to 75 % and a "second turn" after it; frame 0 was "motion + sound + the whole hook on screen"; "key word ≤ 1.2 s"; one measured video could rank an option. | The map shows the TURN and the answer as the last line; the voice alone; a gap word by 2.0 s; ranking needs three measured videos. |
 | `pick_opener.py` | Printed BEST for a family or device with one measured video at 70 % or more. | Needs three. A single result prints "(n=1: not ranked)". |
 | `diagnose_retention.py` | Advised "move the answer to 60 to 75 %" and "a re-hook at 35 to 60 %"; quoted the "70 % floor" with no caveat. | Advises the answer as the last line and a small answer on the way; says where the 70 % figure comes from and gives our own band. |

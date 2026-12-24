@@ -151,7 +151,7 @@ if dz: add('FAIL' if len(dz) >= 2 else 'WARN', 'S8', 'danger zone 4–20 s holds
 # S9 early answer
 if a.answer:
     hit = next((r for r in rows if a.answer.lower() in r['s'].lower()), None)
-    if hit and hit['t0'] < 8: add('FAIL', 'S9', f'the hook is answered at {hit["t0"]:.1f} s (Canon, Prayer and Forgive each lost viewers right after an early answer) — hold it past ~8 s')
+    if hit and hit['t0'] < 8: add('FAIL', 'S9', f'the hook is answered at {hit["t0"]:.1f} s (Canon answered at 3.9 s and lost about 30 points between 4 and 8 s) — hold it past ~8 s')
     elif not hit: add('WARN', 'S9', f'--answer phrase not found: "{a.answer}"')
 else:
     early = [i for i, r in enumerate(rows) if r['t0'] < 8 and i > 0 and re.search(ANSWER_SHAPE, r['s'].lower())]
