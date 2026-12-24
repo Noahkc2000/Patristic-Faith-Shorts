@@ -1918,3 +1918,40 @@ not flashing but by keeping the same floor i just want the flashing specifically
   golden check passed (only videos with `kneelSoft` are touched).
 - **THE SAME FAULT ELSEWHERE (not fixed, named):** `src/engine/sets/places/Synagogue.tsx` lays a `Paving` at height 0 on a
   `Ground` whose top is at 0. Lower its ground 2 cm before that set is used in a video, then run the golden check.
+
+## Nicholas v5: behind the sill, and the same man from every side (2026-12-23)
+
+The owner's third frame notes on "Why Santa only comes at night": "make Nicholas and his body actually look like he's
+inside behind the window ... the window sill coming across his body is covering his body instead of his body shown to
+be over the sill", the father's hand at 0:35 ("his thumb should be facing his body"), "double check the shot from behind
+the father of his beard and make sure it's the correct shape", and "tell me what your thoughts are on the father's looks
+and appearance when he bows down ... If he looks different or too different then try to make minor changes". Voice,
+script, cuts, cameras and sound unchanged. Notes: `docs/nicholas/v5_notes.md`.
+
+- **A PERSON IN A WINDOW IS CLIPPED TO BOTH ENDS OF THE OPENING.** The 2D people are painted over the 3D set, so a
+  person indoors is cut to the window's shape. I had cut him to the OUTER edge only. The wall is half a metre thick and
+  the camera looks down onto the sill's top, so the edge that really hides his body is the INNER one, higher in the
+  picture: his chest was painted over the sill. Two nested `ClipQuad`s (the wall's outer face and its inner face; the
+  thicknesses are `NICK_WALL` and `LOW_WALL` in `NicholasWorld.tsx`). The same fault was on the father at his window in
+  the wide shot: a fault found on one person is looked for on everyone drawn the same way.
+- **MOVE THE OPENING, NOT THE CAMERA.** The true cut left only his head and beard above the sill. The owner wanted it
+  "exactly how it is", and the shot is a match cut, so the camera stayed and the sill went 10 cm lower: as much of him
+  shows as before, all of it behind the sill. Then every other shot that sees that wall was looked at.
+- **A SECOND DRAWING OF A PERSON IS CHECKED AGAINST HIS FRONT VIEW, FEATURE BY FEATURE.** The bow is its own side-view
+  drawing. In it the beard hung only from under the chin, behind the head, and the jaw was bare skin. From the front his
+  beard covers the jaw from the ears. With his head down, the bare jaw was the biggest shape in the picture and he read
+  as a bald man with no beard. Check: where the hair ends, where the beard STARTS and how wide it is, the moustache's
+  tone, the ears, the clothes, and check them in the pose's EXTREME, not only at its start. The fix was small (beard on
+  the jaw from the ear, hair and beard meeting behind the ear, the lighter moustache); the pose was not touched.
+- **A BEARD FROM BEHIND STARTS AT THE EAR.** The v3 shape was a round tuft on each side hanging BELOW the head with bare
+  skin under the ear. It is now a crescent that leaves the ear and follows the jaw to the collar (`REAR_BEARD` in
+  `Person.tsx`, drawn only for a look with `beardRear: 'full'`; the golden check passed).
+- **A HANGING HAND SHOWS ITS BACK, THUMB TO THE BODY.** The half-out hand was `kind: 'open'` with the palm to the camera
+  and the fingers down, so the thumb was on the outside: the stiff, turned-out arm of an anatomy chart. Now `{kind:
+  'relaxed', roll: 30, flex: 6}`. A palm toward the viewer is a gesture and needs a raised forearm. An `open` hand with a
+  small roll put the thumb on the right side but sticking straight up: look at the crop after every change.
+- **WHEN THE OWNER ASKS FOR MY VIEW, GIVE IT PLAINLY.** He asked whether the bowing father looked different and said to
+  leave it if it was fine. Put the drawing beside the reference, say yes or no and why, and change only what makes the
+  two differ.
+- **Left, with the reason:** the caption "NO" touches Nicholas's beard for one frame at 40.8 s (the framing is a match
+  cut); the one flicker warning at 0:13 is his body dipping as he weighs the bag.
