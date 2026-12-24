@@ -25,7 +25,7 @@ A thousand years is far too long for one look. Pick the phase first, then the co
 - [A] Charlemagne himself wore this common dress on most days, with a blue cloak, a sword at his side and a fur coat of otter or marten in winter. (R1)
 - [A] A complete outfit of the mid 1300s from a Swedish bog has a long wool tunic, a mantle open on the right side, a pointed hood, long wool hose, a leather belt and flat leather shoes. (R2)
 - [A] The hood was a separate garment that covered head, neck and shoulders, so it could be worn as a cap or a scarf. (R2)
-- [A] The tail on that hood is a thin strip about 90 cm long and 2 cm wide, so draw a ribbon, not a sack. (R3)
+- [B] The tail on that hood is a thin strip about 90 cm long and 2 cm wide, so draw a ribbon, not a sack. (R3)
 - [A] Hose were two separate long stockings held up by leather straps to an inner belt; the shirt and linen drawers showed when the tunic was tucked up. (R2, R4)
 - [B] From the mid 1300s rich men wore a doublet, a short, fitted, quilted jacket laced down the front, while working men kept the loose tunic. (R4)
 - [A] A merchant of the 1380s or 1390s is described in patterned cloth called motley, with a Flemish beaver hat, a forked beard and neatly buckled boots. (R5)
@@ -95,7 +95,7 @@ A thousand years is far too long for one look. Pick the phase first, then the co
 - [A] An early village church at Escomb, built in the 600s of reused Roman stone, is one tall narrow room 13.2 m long and 4.4 m wide with a small square room behind. (R38, R39)
 - [A] Its windows are few, tiny and high in the wall, so the inside is dim. (R38)
 - [B] The first castles after 1066 were earth mounds with timber towers and fences; stone came later or beside them. (R40, R41)
-- [A] The castle at Hen Domen stayed a timber castle from the late 1000s to about 1300, with a tower, a bridge, a hall and a granary. (R40)
+- [B] The castle at Hen Domen stayed a timber castle from the late 1000s to about 1300, with a tower, a bridge, a hall and a granary. (R40)
 - [A] Durham Cathedral, built 1093 to 1133, shows the round-arched style: huge thick pillars and round arches. (R42, R43)
 - [A] Chartres Cathedral, rebuilt after a fire in 1194, shows the Gothic style: pointed arches, a very tall nave and big coloured windows. (R44)
 - [A] In Norway churches were built of upright timbers with carved doorways; the one at Urnes is from the 1100s and 1200s. (R45)
@@ -130,7 +130,7 @@ A thousand years is far too long for one look. Pick the phase first, then the co
 - [A] Glasses that pinch the nose, with no arms over the ears, are first painted in 1352 in Treviso. (R58)
 
 ## 8. WEAPONS AND ARMOUR
-- [A] A Norwegian helmet of about 950 to 975 is a plain round iron cap with a guard like spectacles, and it has no horns. (R59)
+- [B] A Norwegian helmet of about 950 to 975 is a plain round iron cap with a guard like spectacles, and it has no horns. (R59)
 - [A] In 1066 a knight wore a cone helmet with a nose bar, a knee-length mail coat and a long shield. (R41)
 - [A] A mail shirt is thousands of small linked rings; one of about 1400 has short sleeves and a split skirt and hangs like heavy cloth. (R60)
 - [A] By the late 1300s a knight could wear a pointed helmet with a snout-shaped visor, narrow eye slits and breathing holes. (R61)

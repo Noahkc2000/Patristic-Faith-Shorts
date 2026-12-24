@@ -16,14 +16,14 @@
 - [A] A Roman citizen at a formal event wears the toga: one huge pale wool cloth that leaves the right arm freer and falls in deep curved folds to the shins. (R1)
 - [A] Under the toga there is a tunic; a big curved fold crosses the front, and the left forearm carries the hanging cloth. (R1)
 - [A] Rich customers in a cloth shop of about AD 50 sit on a bench in long tunics and togas, while the shop men hold up the cloth for them. (R2)
-- [A] A baker or office holder of Pompeii is painted in a white toga with a papyrus roll in his hand. (R3)
+- [B] A baker or office holder of Pompeii is painted in a white toga with a papyrus roll in his hand. (R3)
 - [A] A boy in Egypt, painted a little later, wears a white tunic with one thin purple stripe down from the shoulder. (R4)
 - [B] Everyday men in Greek cities wear a belted tunic to the knee and a rectangular mantle, with no toga at all. (R5)
 ### Women
 - [A] A young woman in a portrait from Egypt wears a strong red tunic with a dark stripe, a gold leaf wreath, earrings and a necklace. (R6)
 - [A] A girl's portrait of about AD 25 to 37 has a pale tunic, a purple mantle with gold marks on one shoulder, and fine gold jewellery. (R7)
 - [A] A well-off matron is the main figure in a shop scene, while the shop men pull out a fine cloth for the buyers. (R2)
-- [A] The baker's wife of Pompeii is painted as her husband's equal, in front of him, with a writing tablet and a metal pen. (R3)
+- [B] The baker's wife of Pompeii is painted as her husband's equal, in front of him, with a writing tablet and a metal pen. (R3)
 - [B] A free woman outdoors wears a floor-length tunic and a large mantle that can be drawn over the back of the head. (R5)
 ### Children and the old
 - [A] A boy has very short dark hair cut close round the ears, and a plain white tunic. (R4)
@@ -60,14 +60,14 @@
 - [A] The theatre held about 17,000 to 25,000 people. (R14, R15)
 - [B] A block of flats has shops on the street and three or more floors of small rented rooms above, darker and poorer rooms with few windows. (R16)
 - [B] Shops under the flats have a back room and a small upper floor inside the shop; the best examples, at Ostia, are later. (R17)
-- [A] A snack bar in Pompeii has a stone counter with big jars sunk into it, and a painted front that shows food animals. (R18)
-- [A] Wooden racks for wine jars hang from the ceiling behind the bar. (R18)
+- [B] A snack bar in Pompeii has a stone counter with big jars sunk into it, and a painted front that shows food animals. (R18)
+- [B] Wooden racks for wine jars hang from the ceiling behind the bar. (R18)
 - [A] A cloth-cleaning workshop in Pompeii has three linked stone tubs, five treading basins, a press by the wall, and a flat roof for drying. (R19)
 - [C] Paul's workshop is a street shop with an open front: a low bench, stools, rolled hides or heavy cloth, awls, thick thread and a knife; no picture of a tent shop from these years was found.
 - [A] Real army tents were made of many leather panels; hundreds of panels survive from one fort. (R43)
 - [A] A rich town house has a hall with an opening in the roof and a shallow basin in the floor below it that catches the rain. (R44)
-- [A] Behind the hall lies a garden court with rooms opening on it, and painted pictures cover the walls. (R45)
-- [A] Servants, cook, kitchen and stores have their own small, separate hall at the side. (R45)
+- [B] Behind the hall lies a garden court with rooms opening on it, and painted pictures cover the walls. (R45)
+- [B] Servants, cook, kitchen and stores have their own small, separate hall at the side. (R45)
 - [A] The town square is lined with columns, with statues on tall bases in front and sellers between the columns. (R5)
 - [A] In Corinth the judge's platform stands in the open square among shops, and Paul was brought before Gallio there. (R20)
 - [A] A paved place in Corinth has a Latin line cut in the stone: Erastus paid for the paving. (R20)
@@ -75,8 +75,8 @@
 
 ## 5. FURNITURE
 - -> src/lore/06_everyday_life_customs.md section 1 (meal postures and furniture)
-- [A] A Roman dining room has three couches round one low table, with the fourth side open for the people who serve. (R22)
-- [A] Diners lie on the left side, on cushions, and the couches slope gently away from the table. (R22)
+- [B] A Roman dining room has three couches round one low table, with the fourth side open for the people who serve. (R22)
+- [B] Diners lie on the left side, on cushions, and the couches slope gently away from the table. (R22)
 - [A] Shops sell cushions and draped cloth, so a bench in a good house can have a cushion on it. (R2)
 - [A] A wall painting puts a chair, a rolled-out papyrus and a wax tablet together, with no desk in the picture. (R23)
 
@@ -106,8 +106,8 @@
 
 ## 9. TRANSPORT
 - -> src/lore/07_new_testament_world_and_acts.md section 3 (ships and the sea, the grain ship, the wreck)
-- [A] A big Roman trader is a high round wooden ship with a wide square sail, and it is steered by two great oars at the stern. (R33)
-- [A] One big wreck of the kind was about 40 m long and carried about 400 tons. (R33)
+- [B] A big Roman trader is a high round wooden ship with a wide square sail, and it is steered by two great oars at the stern. (R33)
+- [B] One big wreck of the kind was about 40 m long and carried about 400 tons. (R33)
 - [A] A carved harbour scene shows a small mast leaning forward at the bow and a carved goose neck and head at the stern. (R34)
 - [A] At the stern is a cabin with a flat roof, big enough for three people to stand on. (R34)
 - [A] Paul's ship had 276 people on board, a small boat, four anchors at the stern, cables round the hull and a load of wheat. (R35)
@@ -120,7 +120,7 @@
 ## 10. FOOD AND VESSELS
 - [A] Bread is a flat round loaf cut on top into eight wedges, and some loaves carry the baker's stamp. (R38)
 - [A] Small ring-shaped dry breads were sold in stacks at the snack bars. (R38)
-- [A] One snack bar jar still held burnt nuts; other jars held food or wine. (R18)
+- [B] One snack bar jar still held burnt nuts; other jars held food or wine. (R18)
 - [A] A baker is carved beside round loaves in two neat rows, with a sieve above him. (R39)
 - [A] Cooked food is sold near an arch in the open square. (R5)
 - [A] Good tableware is glossy orange-red clay with a small ring foot and thin lines round the wall; one little bowl is 7.4 cm wide. (R46)

@@ -96,10 +96,10 @@ Two warnings before using this card. (1) The Bible never names the Pharaoh of th
 ## 9. TRANSPORT
 - [A] A chariot is a very light two-wheeled car for two men, a driver and an archer, open at the back and pulled by two horses. (R27)
 - [A] The floor is a net of leather thongs, and one man could carry the car on his shoulder. (R27)
-- [A] One of Tutankhamun's chariots is 1.02 m wide and only 44 cm deep: the two men stand SIDE BY SIDE. (R28)
+- [B] One of Tutankhamun's chariots is 1.02 m wide and only 44 cm deep: the two men stand SIDE BY SIDE. (R28)
 - [A] SIX spokes is the standard wheel; four spokes came first, and one king (Thutmose IV) had eight for a short time. (R27)
 - [A] The bow case and quiver hang on the side of the car. (R27)
-- [A] The car has a bent wooden frame, thin wooden rims and leather; one of Tutankhamun's has green leather. (R28)
+- [B] The car has a bent wooden frame, thin wooden rims and leather; one of Tutankhamun's has green leather. (R28)
 - [B] Goods and people move on the Nile: north with the current and oars, south with the wind in one square sail.
 - [B] On land the load animal is the donkey; working carts and camel trains are not part of the picture.
 

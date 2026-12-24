@@ -24,38 +24,41 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - [A] The cloth is plain cream linen, and the ornament is woven in coloured wool, most often dark purple-brown. (R1, R2)
 - [A] Ornament sits in fixed places: a band down from each shoulder, square or round patches near the hem, and round patches at the shoulders. (R1, R3)
 - [A] One real tunic patch is a 21 by 20 cm square with two riders inside a leafy border, about the size of an open hand with the fingers spread. (R2)
-- [A] A cloak is not buttoned: a brooch holds it shut, because buttons were not used to close clothes. (R4)
+- [B] A cloak is not buttoned: a brooch holds it shut, because buttons were not used to close clothes. (R4)
 - [B] The cloak is pinned on the wearer's RIGHT shoulder, so the right arm is free and the cloth covers the left side. (R7, R48)
 - [B] Soldiers wear trousers under the tunic, and we give close leggings to travellers and men in the cold north too. (R38)
 ### Women
 - [B] Women wear a long tunic to the ankles, wide in the sleeve, with two coloured bands from the shoulders, and a mantle over it that can cover the head. (R1, R22)
 - [A] In the year 303 one African church owned 82 women's garments and 38 veils, so tunic and veil are the normal pair for women of plain means. (R22)
-- [A] A rich Christian bride on a silver box of the later 300s wears a long-sleeved tunic, a short-sleeved one over it and a large necklace; her husband wears a long-sleeved tunic and pinned cloak. (R41)
+- [B] A rich Christian bride on a silver box of the later 300s wears a long-sleeved tunic, a short-sleeved one over it and a large necklace; her husband wears a long-sleeved tunic and pinned cloak. (R41)
 ### Children and the old
 - [C] Children wear a smaller copy of the grown-up's belted tunic, and we draw the old in the same clothes with a heavier cloak.
 ### The rich and the rulers
-- [A] An emperor wears a band of pearls round the head, tied behind, and a cloak held on the shoulder by a round jewelled brooch with hanging strings. (R5, R7)
+- [A] An emperor wears a band round the head, tied behind: a plain one on coins from 325 on, and with pearls from 326 on. (R7, R50)
+- [A] His cloak is held on the shoulder by a round jewelled brooch with hanging strings. (R5, R7)
+- [B] Before 325 coins show Constantine in a laurel wreath, so at the Milvian Bridge in 312 draw a laurel wreath or a helmet, never pearls. (R50, R51)
 - [A] At Nicaea in 325 Constantine came in wearing a purple robe bright with gold and jewels, and sat on a low chair of worked gold only after the bishops had signed to him. (R9)
-- [A] A high official stands in a long patched cloak pinned with a crossbow brooch, and covers his hands with the cloak when he receives something from the emperor. (R5)
+- [B] A high official stands in a long patched cloak pinned with a crossbow brooch, and covers his hands with the cloak when he receives something from the emperor. (R5)
 - [B] The court cloak falls nearly to the ground and has a big square panel of another colour on its front edge at chest height; the emperor's is purple with a gold panel. (R36)
 - [B] A senator in the city from 382 on wears a plain round poncho-like cloak with a hole for the head; the toga is kept for state days. (R37)
-- [A] The emperor's guards wear neck rings and long hair and carry large shields. (R5)
+- [B] The emperor's guards wear neck rings and long hair and carry large shields. (R5)
 - [A] The crossbow brooch looks like a small cross with a round knob on each of its three short arms, about 9 to 10 cm long, in gilded bronze for the rich and plain bronze for others. (R4, R48)
 ### Workers, the poor, slaves and servants
 - [C] Workers and the poor wear the same tunic shape in undyed or faded cloth, shorter, patched by mending and with little or no woven ornament.
 ### Bishops, priests and deacons
 - [B] In the 300s a bishop at church wears the good clothes of a respectable man: a long clean tunic and a large plain cloak, not a special costume. (R10, R11)
 - [A] Augustine, a bishop, wore clothes and shoes that were modest but good enough, neither too fine nor too poor. (R11)
-- [A] In 428 the bishop of Rome still scolded some bishops of Gaul for wearing special clothes, and said clergy should stand out by their learning and not by their dress. (R35)
-- [A] The bishop's long white wool band with crosses, worn loosely over the shoulders, is first explained in a text of about 400; no picture is surely older than the fifth century. (R10)
-- [B] So for Nicaea in 325, a plain band or none is the safe picture, and a band with crosses is safe only from about 400 on. (R10)
+- [A] In 428 the bishop of Rome still scolded some bishops of Gaul for wearing special clothes, and said clergy should stand out by their learning and not by their dress. (R35, R52)
+- [A] The bishop's band is first explained in a letter of about 400: it is wool and not linen, and stands for the lost sheep on the shepherd's shoulders; the words we could read do not speak of crosses. (R10, R53)
+- [B] It is long and worn loosely over the shoulders, and no picture of it is surely older than the fifth century. (R10)
+- [B] So for Nicaea in 325 a plain band or none is the safe picture, and a plain wool band is safe from about 400 on; we did not find the date when crosses came onto it. (R10, R53)
 - [A] A church council of the later 300s says that lower helpers, readers and singers may not wear the narrow scarf, so by then a scarf already marked the deacon or a higher rank. (R12)
 - [C] Our own named saints (Basil, the Gregories, Chrysostom, Athanasius, Nicholas) keep their icon looks by the owner's choice; use the plain dress above for unnamed bishops and crowds.
 ### Monks
 - [A] Egyptian monks wear a linen tunic with sleeves only to about the elbow, a belt, and a very small hood that covers just the head, neck and shoulders. (R13)
 - [A] Over it go a goatskin, a short narrow shoulder cape and woollen cords crossed at the neck and armpits, and the monk carries a staff. (R13)
 - [A] Antony owned little more than two sheepskins, a cloak that he lay on and a rough hair garment, and left them to friends when he died. (R19)
-- [A] Basil asks his monks for a thick tunic held by a belt at the waist, dull colours and cheap strong shoes. (R14)
+- [A] In a letter Basil advises a thick tunic held by a belt at the waist, dull colours and cheap strong shoes; it is advice, not a report of what monks wore. (R14)
 
 ## 2. HAIR AND BEARDS
 - [A] Constantine is clean-shaven on his coins, and so is Theodosius, with short thick hair coming down onto the forehead. (R7, R49)
@@ -66,8 +69,9 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 
 ## 3. FOOTWEAR
 - [A] Egyptian monks go barefoot as a rule, use sandals only when ill, cold or on hot ground, and take them off for the holy service. (R13)
-- [A] Monks in Cappadocia wear cheap shoes that last. (R14)
-- [C] In towns we draw plain closed leather shoes for men and women, and ankle boots for soldiers and travellers; we have not found a dated museum shoe for this card.
+- [A] Basil advises cheap shoes that last. (R14)
+- [A] In 303 the church at Cirta in Africa had 13 pairs of men's shoes, 47 pairs of women's shoes and 18 country overshoes in its store. (R22)
+- [C] In towns we draw plain closed leather shoes for men and women, and ankle boots for soldiers and travellers; real shoes of about 320 were found with the Deurne helmet, but we have not seen their shape. (R54)
 
 ## 4. BUILDINGS AND ROOMS
 - [A] The church at Tyre, about 315, stood behind an outer wall with a tall gate to the east, then a square court with four rows of columns and fountains. (R15)
@@ -100,17 +104,19 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - -> src/lore/06_everyday_life_customs.md section 9 (lamps, sleep and water at home)
 
 ## 7. WRITING AND BOOKS
-- [A] The Bible is now a book with pages: a great one of the mid 300s has parchment leaves 38 by 34 cm with four narrow columns of writing on a page. (R24)
-- [A] The writing is all large rounded capital letters, set along ruled lines, with very few marks between them. (R24)
+- [A] The Bible is now a book with pages: a great one of the mid 300s has parchment leaves 38 by 34 cm with four narrow columns of writing on a page. (R24, R55)
+- [A] The writing is all large rounded capital letters, set along ruled lines. (R24, R55)
+- [B] There are very few marks between the words. (R24)
 - [A] Singers in church go up to a raised place and sing from a book. (R12)
 - [B] Smaller Egyptian books of the 300s are papyrus pages in soft leather covers; twelve of them were found together in a sealed jar. (R42)
 - [A] In his last illness Augustine had psalms copied on sheets and hung on the wall by his bed, so that he could read them lying down. (R11)
 - [C] A writer may sit with the sheet on the knee or at a table: draw either, but never a sloping medieval desk with a book rest. (R25)
 
 ## 8. WEAPONS AND ARMOUR
-- [A] The soldier's helmet is a rounded iron bowl made in two or four parts and joined by a raised ridge from front to back, with cheek pieces. (R26)
-- [A] Rich helmets of this kind are covered in thin silver-gilt sheet and can have a nose guard. (R26)
-- [A] The guards on the emperor's silver dish stand with large shields, not the curved oblong shield of the first century. (R5)
+- [B] The soldier's helmet is a rounded iron bowl made in two or four parts and joined by a raised ridge from front to back, with cheek pieces. (R26)
+- [A] Rich helmets of this kind are covered in thin silver-gilt sheet. (R26, R54, R56)
+- [B] They can have a nose guard. (R26)
+- [A] The guards on the emperor's silver dish stand with large shields, not the curved oblong shield of the first century. (R5, R57)
 - [A] Constantine's army standard was a long gilded spear with a crossbar, a gold wreath with the letters X and P on top, and a square jewelled cloth hanging from the bar. (R8)
 - [B] A soldier wears a long-sleeved tunic, trousers, boots and a cloak with a brooch, and officers out of battle often wear a small round woollen cap. (R4, R38)
 - [B] His sword is long and straight, with a blade of roughly 60 to 90 cm, and hangs on the LEFT side. (R38, R39)
@@ -145,7 +151,8 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - [A] At evening prayer in Jerusalem the lamps are lit, psalms are sung, the bishop comes in and sits high, and at the end the people come one by one to his hand. (R17)
 - [A] Candidates for baptism give in their names at the start of Lent and are taught three hours a day for forty days, with the bishop in his chair and the people round him. (R17)
 - [A] For great feasts the church is hung with silk curtains striped with gold. (R17)
-- [A] In the round-end picture of Rome's Santa Pudenziana, about 400, Christ sits on a jewelled throne among apostles dressed as Roman senators, with a jewelled cross on a hill behind. (R32)
+- [A] In the round-end picture of Rome's Santa Pudenziana, about 400, Christ sits on a throne among apostles dressed as Roman senators, with a jewelled cross above Him. (R32, R58)
+- [B] The throne is set with jewels and the cross stands on a hill. (R32)
 - [B] The cross as a public sign is now common, but it is a bare or jewelled cross with no figure on it. (R8, R32)
 - [B] People pray standing, with the hands raised and open at the sides. (R33)
 - -> src/lore/07_new_testament_world_and_acts.md section 8 (the Church from the second to the fifth century)
@@ -156,7 +163,7 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - First-century soldiers with hoop armour, red crests and curved oblong shields: draw the ridge helmet, a round or oval shield, long sleeves and a long sword.
 - A desert monk as a friar in a big brown hooded robe with a rope: draw a small hood, elbow-length linen sleeves, a goatskin, a staff and bare feet.
 - A church with a dome, a steeple, pews, stained glass or a wall of icons: draw a long hall with columns, a timber roof, a round end, a low lattice screen and standing people.
-- Constantine with a beard or a medieval crown: he is clean-shaven and wears a cloth or jewelled head-band.
+- Constantine with a beard or a medieval crown: he is clean-shaven and wears a laurel wreath before 325 and a cloth or jewelled head-band after it.
 - Patrick with a mitre, a curled staff, a green robe, a shamrock and snakes: those come from much later legends and pictures (the snakes from the late 1100s, the shamrock from 1726); draw a plain late Roman or British cleric in tunic and cloak.
 - Everybody in a white toga: the toga is now for a few men on formal days; draw tunics with patches and pinned cloaks.
 - A crucifix with a figure over the altar in the 300s: draw a plain or jewelled cross, or none.
@@ -223,6 +230,15 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - R47 | gold solidus of Arkadios | 395 to 408 | Cleveland Museum of Art 1968.53 | https://clevelandart.org/art/1968.53
 - R48 | crossbow brooch, bronze | about 350 to 400 | Cleveland Museum of Art 1955.545 | https://clevelandart.org/art/1955.545
 - R49 | gold solidus of Constantine, clean-shaven | late 324 to early 325 | Art Institute of Chicago 1922.4903 | https://api.artic.edu/api/v1/artworks/96052
+- R50 | study of Constantine's head-band on his dated coins, by Lars Ramskold | coins of 324 to 327 | journal Nis and Byzantium 11 | https://www.nisandbyzantium.org.rs/doc/zbornik11/PDF-XI/27%20lars.pdf
+- R51 | gold medallion of Constantine with pearl-edged band, and note on the change from the wreath | 327 | coin sale record, Siscia mint | https://www.cngcoins.com/Coin.aspx?CoinID=170131
+- R52 | letter of Celestine of Rome, long passage in English | 428 | in Macalister, Ecclesiastical Vestments | https://www.gutenberg.org/files/56494/56494-h/56494-h.htm
+- R53 | Isidore of Pelusium, letter 1.136, on the bishop's wool band | about 400 | text quoted in English | https://ikony.hour.sk/en/gallery/christ-the-high-priest-romania-half-of-the-eighteenth-century-66-5-x-45-5/
+- R54 | gilded helmet, shoes, brooch and coins from the bog at Deurne | about 319 to 320 | Rijksmuseum van Oudheden, Leiden | https://www.pimdeklerk-palynology.eu/research-projects/roman-helmet-of-deurne-se-netherlands/
+- R55 | Codex Sinaiticus, library record: 380 x 345 mm, four columns, capitals, ruled | mid 300s | British Library, Add MS 43725 | https://searcharchives.bl.uk/catalog/032-002169711
+- R56 | gilded ridge helmet from the river Wertach, photograph | 300s | Germanisches Nationalmuseum, Nuremberg | https://commons.wikimedia.org/wiki/File:Spaetroemischer_Kammhelm.JPG
+- R57 | silver dish of Theodosius, old photograph of the whole dish | 388 | Real Academia de la Historia, Madrid; slide of the University of Louvain | https://commons.wikimedia.org/wiki/File:Missorium_van_Theodosius_I,_GD000328.jpg
+- R58 | apse mosaic of Santa Pudenziana, described with photographs | about 402 to 417 | church, Rome | https://understandingrome.wordpress.com/2013/01/14/roman-christian-ness-or-christian-roman-ness-the-apse-mosaics-of-santa-pudenziana/
 
 ## 17. HOW TO DRAW IT WITH OUR RIG
 - Unnamed bishops use the plain look `BISHOP_HIST`; `BISHOP_ICON` is for icon-style pictures only.

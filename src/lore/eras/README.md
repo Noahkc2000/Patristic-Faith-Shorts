@@ -34,6 +34,10 @@ the rich, workers) · `2 HAIR AND BEARDS` · `3 FOOTWEAR` · `4 BUILDINGS AND RO
 - **[A]** we have the object, a dated picture or a text FROM the period. **[B]** what scholars agree on from several
   finds. **[C]** our best reconstruction, or a later convention (icons, films, Sunday school). Be strict: a museum essay
   that says "probably" is [B] at best.
+- **An encyclopedia page alone never carries an [A]** (decided 2026-12-24, after an independent check found 108 such lines).
+  Open the dated object, picture or text the page speaks of and cite THAT; if you cannot, the line is [B]. A line that
+  holds a fact the object shows and a reading scholars add is split in two: the fact [A], the reading [B].
+  The check now fails a card that breaks this. What was changed and why: `docs/research/TOPTIER_2026-12/05_cards_recheck.md`.
 - Say what to DRAW: the garment's real name once, then plain words; its length (knee, calf, ankle); cloth; colours that
   the dyes of the time could make; how it closes (pin, belt, lacing, buttons and from when); sizes in cm or m.
 - Write differences as differences: by class, by region, by phase ("after about 1340 men's tunics get short and tight").
@@ -59,8 +63,8 @@ would not open, find another source or drop the line. `python tools/era_card.py 
 
 All header fields; every part present; enough lines in each part (10 for dress, which must cover men, women and
 children); a letter on every line; every `(R..)` that is cited exists; 12 or more real things, each with a link;
-half or more of the lines name what they rest on (70 % is the aim); 8 or more traps; 2 or more debated points; phases
-when the card is long. It reads FORM. Whether a line is true is still checked by a person opening its source.
+half or more of the lines name what they rest on (70 % is the aim); no [A] line that rests on encyclopedia pages alone;
+8 or more traps; 2 or more debated points; phases when the card is long. It reads FORM. Whether a line is true is still checked by a person opening its source.
 
 ## The cards
 

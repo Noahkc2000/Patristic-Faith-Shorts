@@ -74,7 +74,7 @@ counted here as about 45 cm.
 - [A] The Ark is a chest of acacia wood covered in gold inside and out, 2.5 x 1.5 x 1.5 cubits, about 112 x 67 x 67 cm (Exodus 25:10-11). (R19)
 - [A] Two poles go through gold rings at its feet and are never taken out (Exodus 25:12-15). (R19)
 - [A] Two cherubim of beaten gold stand on the lid, FACING each other, looking down, with wings spread up over it (Exodus 37:7-9). (R20)
-- [A] A real carried chest of the age, from Tutankhamun's tomb, is gilded wood with two long poles, 2.7 m long with the poles: the Ark is that kind of object. (R21)
+- [B] A real carried chest of the age, from Tutankhamun's tomb, is gilded wood with two long poles, 2.7 m long with the poles: the Ark is that kind of object. (R21)
 - [A] The table is small: 90 cm long, 45 cm wide and 67 cm high, covered in gold, with rings and poles (Exodus 25:23-28). (R19)
 - [A] The incense altar is a small square gold stand, 45 cm wide and 90 cm high, with horns on the corners (Exodus 30:1-5). (R22)
 - [C] In a family tent: mats, skins, rolled bedding, bags hung from the poles; no chairs and no table.
@@ -89,7 +89,7 @@ counted here as about 45 cm.
 
 ## 7. WRITING AND BOOKS
 - [A] The tablets are two, of stone, written on BOTH sides, front and back (Exodus 32:15). (R4)
-- [A] A very early alphabet was scratched on rocks by Semitic workers at the turquoise mines of Serabit el-Khadim in Sinai. (R24)
+- [B] A very early alphabet was scratched on rocks by Semitic workers at the turquoise mines of Serabit el-Khadim in Sinai. (R24)
 - [C] The size and outline of the tablets are not told; draw two plain slabs a man can hold in his arms, the writing as texture only.
 
 ## 8. WEAPONS AND ARMOUR
@@ -108,7 +108,7 @@ counted here as about 45 cm.
 ## 10. FOOD AND VESSELS
 - [A] Manna lies on the ground at dawn like coriander seed, white, and tastes like wafers with honey (Exodus 16:31). (R29)
 - [A] People grind it in handmills or beat it in mortars, boil it in pots and make cakes (Numbers 11:8). (R30)
-- [A] Real desert mills are heavy sandstone slabs with a hollow, and granite hammers, as found at Timna. (R17)
+- [B] Real desert mills are heavy sandstone slabs with a hollow, and granite hammers, as found at Timna. (R17)
 - [A] Water is carried in skins: an Egyptian clay flask of the age, 13.5 cm, copies the shape of a leather bag. (R31)
 - [A] The vessels of the holy place are bronze in the court and gold inside the tent. (R13, R19)
 
@@ -121,7 +121,7 @@ counted here as about 45 cm.
 - [A] Acacia is the wood of the tabernacle (Exodus 26:15). (R14)
 - [B] A living acacia is a thorny desert tree with a flat, wide top and tiny leaves.
 - [A] In the evening quail cover the camp, small brown ground birds (Exodus 16:13). (R29)
-- [A] The copper hills of Timna are sandstone cliffs about 300 m high. (R17)
+- [B] The copper hills of Timna are sandstone cliffs about 300 m high. (R17)
 - [B] Sinai itself is bare granite peaks, grey, pink and red, with dry stony valleys; trees stand only along the valley floors.
 
 ## 13. WORSHIP AND THE CHURCH

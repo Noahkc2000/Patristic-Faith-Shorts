@@ -120,7 +120,7 @@
 ## 10. FOOD AND VESSELS
 
 - -> src/lore/06_everyday_life_customs.md section 1 (meals)
-- [A] The exiles' villages grew barley and dates on leased land and paid their rent and taxes from them. (R27)
+- [B] The exiles' villages grew barley and dates on leased land and paid their rent and taxes from them. (R27)
 - [B] So a plain meal is barley bread, dates, onions, fish and beer.
 - [A] The palace gave measured oil to captives, among them the king of Judah and his five sons; the list is on a clay tablet about 10 cm wide. (R23)
 - [A] Drinking cups are thin clay bowls with round bottoms, or tall bell-shaped beakers with no handle. (R6)

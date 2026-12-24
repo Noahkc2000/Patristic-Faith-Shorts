@@ -60,7 +60,7 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - [A] From the street it looks like its neighbours: a plain wall and a door, with the rooms set round an open court about 8 m square. (R1, R19)
 - [A] Its meeting hall was made by taking out the wall between two rooms: about 13 m long, 5 m wide and 5 m high, with a low platform at the east end. (R1, R19)
 - [A] Its baptism room is small, about 7 by 3 m, with a step-in basin under a small arched roof on pillars painted like dark green marble. (R1, R19)
-- [A] The ceiling over the basin is dark blue with white stars. (R19)
+- [B] The ceiling over the basin is dark blue with white stars. (R19)
 - [A] On its walls are the shepherd with his flock, the woman at the well, Jesus walking on the water, the healed man carrying his bed, and women with torches coming to a tomb. (R1, R19)
 - [A] Justin lived in rented rooms over a bath house in Rome and taught whoever came to him there. (R13)
 - [A] By about 300 larger church halls had been put up in many towns, and in 303 they were pulled down. (R20)
@@ -79,7 +79,7 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 
 ## 6. LIGHT SOURCES
 - [A] The church at Cirta owned seven silver lamps, seven short bronze candlesticks with lamps, and eleven bronze lamps on chains. (R7)
-- [A] Women at the painted tomb in Dura carry burning torches. (R19)
+- [B] Women at the painted tomb in Dura carry burning torches. (R19)
 - [B] A plain home is lit by small clay oil lamps with the flame at the spout, set on a stand, a shelf or a wall niche.
 - -> src/lore/06_everyday_life_customs.md section 9 (lamps, sleep and water at home)
 
@@ -88,10 +88,10 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - [B] An early copy of John's Gospel is a small thick book of papyrus with pages only about 14 by 16 cm, almost square. (R22)
 - [B] Outside the Church most books are still rolls, so a governor, a teacher or a clerk holds a roll or a wax tablet. (R14, R22)
 - [A] At Cyprian's trial the governor read the sentence aloud from a tablet. (R14)
-- [A] In the year 250 everyone had to sacrifice before local officials, and a papyrus paper signed by them proved it. (R34)
+- [B] In the year 250 everyone had to sacrifice before local officials, and a papyrus paper signed by them proved it. (R34)
 
 ## 8. WEAPONS AND ARMOUR
-- [A] A real soldier's shield left at Dura in 256 is curved and oblong, about 105 by 41 cm, of thin glued wood painted with an eagle in a wreath, winged figures and a lion. (R23)
+- [B] A real soldier's shield left at Dura in 256 is curved and oblong, about 105 by 41 cm, of thin glued wood painted with an eagle in a wreath, winged figures and a lion. (R23)
 - [A] The men sent to fetch Polycarp were police on horseback with their usual weapons. (R3)
 - [A] A centurion's mark of rank is a vine stick. (R24)
 - [A] A soldier on duty wears a heavy cloak, boots and a sword at his side. (R18, R24)

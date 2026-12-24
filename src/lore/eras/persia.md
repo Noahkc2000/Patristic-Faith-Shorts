@@ -114,7 +114,7 @@
 
 - -> src/lore/06_everyday_life_customs.md section 6 (travel by era)
 - [A] A chariot is a small box on two tall wheels pulled by four small horses side by side, with a driver and one passenger, both in riding dress. (R28)
-- [A] The Royal Road from Sardis to Susa had 111 stages, about 2,500 km and ninety days on foot; the road was about 6 m wide where it was dug up. (R29)
+- [B] The Royal Road from Sardis to Susa had 111 stages, about 2,500 km and ninety days on foot; the road was about 6 m wide where it was dug up. (R29)
 - [A] Royal messages go by relay: a fresh horse and rider wait at every stage. (R19, R29)
 - [B] Families going home from Babylon walk with donkeys, camels and carts for months, up the river and round the desert, not straight across it.
 

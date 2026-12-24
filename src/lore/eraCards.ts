@@ -275,6 +275,9 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
       'Never Bar Kokhba\'s men in the dress of Bible kings (draw farmers in tunics with captured Roman swords)',
       'Never the fall of Masada shown as a fight with bodies (show the ramp, the smoke, the empty rooms, the name written on a potsherd)',
       'Never everyone in beige (add stripes, red, blue and yellow wool, and dark corner signs on pale mantles)',
+      'Never the Last Supper at a high table with chairs (draw everyone lying on mats and cushions round a low table) (R48, R49)',
+      'Never a feather quill in a writer\'s hand (draw a pen cut from a reed and a small ink pot) (R50)',
+      'Never a round rolling stone at every tomb (draw a square plug of stone in a low doorway; the channel keeps the round stone for the tomb of Christ only) (R51)',
     ],
   },
   apostles_world: {
@@ -347,7 +350,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
       'First-century soldiers with hoop armour, red crests and curved oblong shields: draw the ridge helmet, a round or oval shield, long sleeves and a long sword.',
       'A desert monk as a friar in a big brown hooded robe with a rope: draw a small hood, elbow-length linen sleeves, a goatskin, a staff and bare feet.',
       'A church with a dome, a steeple, pews, stained glass or a wall of icons: draw a long hall with columns, a timber roof, a round end, a low lattice screen and standing people.',
-      'Constantine with a beard or a medieval crown: he is clean-shaven and wears a cloth or jewelled head-band.',
+      'Constantine with a beard or a medieval crown: he is clean-shaven and wears a laurel wreath before 325 and a cloth or jewelled head-band after it.',
       'Patrick with a mitre, a curled staff, a green robe, a shamrock and snakes: those come from much later legends and pictures (the snakes from the late 1100s, the shamrock from 1726); draw a plain late Roman or British cleric in tunic and cloak.',
       'Everybody in a white toga: the toga is now for a few men on formal days; draw tunics with patches and pinned cloaks.',
       'A crucifix with a figure over the altar in the 300s: draw a plain or jewelled cross, or none.',

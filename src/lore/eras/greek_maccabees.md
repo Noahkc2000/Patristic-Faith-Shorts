@@ -80,8 +80,8 @@
 - [A] Its Hasmonean synagogue is a small hall about 11 by 6.7 m with wide low benches along three walls and an open stone-paved middle. (R14)
 - [A] That synagogue has red, yellow and white painted plaster on the walls and a low square platform about 1.1 m wide. (R14)
 - [A] A rich Seleucid office house at Tel Kedesh has reception rooms with moulded, brightly painted plaster and plain mosaic floors. (R15)
-- [A] Jason's Tomb in Jerusalem has a court, a porch with one round Doric column, and eight burial slots cut in the rock; a ship is drawn on its wall. (R28)
-- [A] A great lord's hall east of the Jordan (Qasr al-Abd) is a white stone building about 40 by 20 m, 13 m high and two floors, with big cats carved on it. (R23)
+- [B] Jason's Tomb in Jerusalem has a court, a porch with one round Doric column, and eight burial slots cut in the rock; a ship is drawn on its wall. (R28)
+- [B] A great lord's hall east of the Jordan (Qasr al-Abd) is a white stone building about 40 by 20 m, 13 m high and two floors, with big cats carved on it. (R23)
 - [A] A thick wall, a tower base about 20 m long and a steep smooth slope were found in the City of David, with sling bullets and arrowheads. (R16)
 - [B] A public square in a Greek town holds tall stone slabs cut with the king's letters in neat rows of Greek capitals. (R32)
 
@@ -102,10 +102,10 @@
 - [B] In the Temple the lamps stand on a lampstand made new in 164 BC, after the old one was carried off. (R34, R19)
 
 ## 7. WRITING AND BOOKS
-- [A] A book is a roll: the Great Isaiah Scroll is 17 sheets of skin sewn side by side, 7.34 m long and about 26 cm high. (R11)
-- [A] Its 54 columns of square Hebrew letters stand side by side, so the reader rolls from one hand to the other. (R11)
-- [A] The Greek Law of Moses was copied on papyrus rolls in even round capital letters, about 33 lines in a column. (R13)
-- [A] In one early Greek roll the name of God is written in square Hebrew letters inside the Greek line. (R13)
+- [B] A book is a roll: the Great Isaiah Scroll is 17 sheets of skin sewn side by side, 7.34 m long and about 26 cm high. (R11)
+- [B] Its 54 columns of square Hebrew letters stand side by side, so the reader rolls from one hand to the other. (R11)
+- [B] The Greek Law of Moses was copied on papyrus rolls in even round capital letters, about 33 lines in a column. (R13)
+- [B] In one early Greek roll the name of God is written in square Hebrew letters inside the Greek line. (R13)
 - [A] Letters and deals are on papyrus, sometimes on the back of an old account; receipts can be written twice and sealed. (R21)
 - [A] A papyrus letter or deed is rolled, tied and closed with small lumps of clay pressed with a seal ring: over 2,000 were found at Tel Kedesh. (R15)
 - [A] The seal pictures are tiny gods, kings' heads and animals. (R15)
@@ -153,8 +153,8 @@
 - [A] The big silver coin (tetradrachm) is about 2.5 to 3 cm wide, with the king's head on one side and a seated god on the other. (R8, R9)
 - [A] Alexander's coin shows a young face in a lion-skin hood, and it was struck for years after his death. (R12)
 - [A] The Ptolemies' coin has Ptolemy I on the front and an eagle standing on a thunderbolt on the back. (R30)
-- [A] Hasmonean coins are small thin bronze pieces with no human face: two horns of plenty, an anchor, a lily, or a star with rays. (R33)
-- [A] They carry old Hebrew letters, and King Jannaeus also writes "of King Alexander" in Greek round the anchor. (R33)
+- [B] Hasmonean coins are small thin bronze pieces with no human face: two horns of plenty, an anchor, a lily, or a star with rays. (R33)
+- [B] They carry old Hebrew letters, and King Jannaeus also writes "of King Alexander" in Greek round the anchor. (R33)
 - [B] Coins are uneven, a little off-centre and never perfectly round. (R8, R33)
 
 ## 12. PLANTS AND ANIMALS

@@ -166,6 +166,12 @@ def bullets(sec):
     return [l.strip() for l in (sec or {}).get('lines', []) if l.strip().startswith('- ')]
 
 
+# general encyclopedias: good for finding things, never enough alone for a line marked [A] (second pass, 2026-12-24).
+# A photograph of the real thing on commons.wikimedia.org is NOT in this list: it shows the object itself.
+ENCYCLOPEDIA = re.compile(r'//(?:[a-z0-9-]+\.)*(?:wikipedia\.org|encyclopedia\.com|britannica\.com|jewishvirtuallibrary\.org|'
+                          r'worldhistory\.org|newworldencyclopedia\.org|jewishencyclopedia\.com)/', re.I)
+
+
 def is_pointer(b):
     return b.startswith('- ->') or b.startswith('- →')
 
@@ -238,6 +244,8 @@ def check_card(card):
     wiki = sum(1 for r in rows if re.search(r'//[a-z]+\.wikipedia\.org/', r['link']))
     if rows and wiki > len(rows) / 3: W.append(f'RESTS ON: {wiki} of {len(rows)} links are encyclopedia pages; a museum, a dig report or the period text is stronger')
 
+    weak = {r['n'] for r in rows if ENCYCLOPEDIA.search(r['link'])}
+    a_weak = []
     letters = {'A': 0, 'B': 0, 'C': 0}
     facts = cited = 0
     used = set()
@@ -259,6 +267,7 @@ def check_card(card):
             letters[L] += 1; n_fact += 1; facts += 1
             cs = cites(b)
             if cs: cited += 1
+            if L == 'A' and cs and all(c in weak for c in cs): a_weak.append(b)
             for c in cs:
                 used.add(c)
                 if c not in known: F.append(f'part {num}: {c} is cited but is not in RESTS ON')
@@ -279,6 +288,7 @@ def check_card(card):
     if span > PHASE_SPAN:
         ph = [b for b in bullets(card['sections'].get(PHASES[0])) if b.count('|') >= 2]
         if len(ph) < 2: F.append(f'PHASES: the card covers {span} years; part 0 must give 2 or more phases (years | name | the look)')
+    if a_weak: F.append(f'{len(a_weak)} line(s) marked [A] rest on an encyclopedia page alone: make each [B], or name the dated object, picture or text that shows it: {a_weak[0][:80]}')
     share = (cited / facts) if facts else 0.0
     if facts and share < 0.5: F.append(f'only {round(share * 100)} % of the fact lines name what they rest on; 50 % or more is needed')
     elif facts and share < 0.7: W.append(f'{round(share * 100)} % of the fact lines name what they rest on; 70 % is the aim')
@@ -605,6 +615,11 @@ def self_test():
         for text, want in (('AD 33', {'apostles_world', 'roman_judea'}), ('AD 70', {'apostles_world', 'roman_judea'}),
                            ('2000 BC', {'patriarchs'}), ('1054', {'byzantium', 'medieval_west'})):
             check(f'a date alone finds its cards: {text}', {x[1]['id'] for x in find_by_text(text, real)} == want)
+        enc = GOOD_CARD.replace('https://example.org/11', 'https://en.wikipedia.org/wiki/Oil_lamp')
+        F, _, _ = check_card(card_from(enc))
+        check('planted fault: a line marked A that rests on an encyclopedia page alone fails', any('encyclopedia page alone' in x for x in F))
+        check('the same line marked B passes', not check_card(card_from(enc.replace('- [A] A clay oil lamp. (R11)', '- [B] A clay oil lamp. (R11)').replace('- [A] Olive oil as fuel. (R11)', '- [B] Olive oil as fuel. (R11)')))[0])
+        check('an A line with an encyclopedia page AND a real object passes', not check_card(card_from(enc.replace('(R11)', '(R11, R9)')))[0])
         ts = build_index([a, b])
         check('index: both cards, their traps and the lookups are written', "'testland'" in ts and "'later'" in ts and 'Never a stirrup (draw a cloth).' in ts and 'eraCardsForYear' in ts)
         tpl = card_from(TEMPLATE.format(name='X', id='x', today='2026-12-24', span=PHASE_SPAN), 'x.md')

@@ -61,14 +61,14 @@ reconstruction or a later convention: never narrate a [C] as fact. A Bible line 
 - [B] The Israelite house has three long rooms side by side and one broad room across the back; you enter through the middle long room. (R12, R13)
 - [B] A house of the 1100s BC is about 10 to 12 m long and 8 to 10 m wide, with walls near 1 m thick at the outside. (R14)
 - [B] Rows of pillars, not walls, divide the long rooms; the ground floor is for animals, cooking, craft and storage and the family sleeps upstairs. (R12, R14)
-- [A] A Philistine town house at Tell Qasile was 13.5 by 8.5 m with a row of five wooden posts on stone bases and about 80 storage jars inside; houses stood in rows along straight streets. (R16)
-- [A] The Philistine temple at Tell Qasile was small: 14.5 by 8 m, with two cedar posts on round stone bases about 2 m apart, plastered benches along the walls and a stepped platform 90 cm high. (R16)
-- [A] A big Philistine hall at Ekron has a round open hearth paved with pebbles in the middle of its floor. (R34)
-- [A] The walled town at Khirbet Qeiyafa (about 1000 BC) has a double wall with rooms inside it, about 700 m round, and the houses lean against it so that the wall room is their back room. (R24)
+- [B] A Philistine town house at Tell Qasile was 13.5 by 8.5 m with a row of five wooden posts on stone bases and about 80 storage jars inside; houses stood in rows along straight streets. (R16)
+- [B] The Philistine temple at Tell Qasile was small: 14.5 by 8 m, with two cedar posts on round stone bases about 2 m apart, plastered benches along the walls and a stepped platform 90 cm high. (R16)
+- [B] A big Philistine hall at Ekron has a round open hearth paved with pebbles in the middle of its floor. (R34)
+- [B] The walled town at Khirbet Qeiyafa (about 1000 BC) has a double wall with rooms inside it, about 700 m round, and the houses lean against it so that the wall room is their back room. (R24)
 - [A] The first Temple by the text is 60 cubits long, 20 wide and 30 high (about 27 x 9 x 13.5 m), with a porch 10 cubits deep, windows narrower outside than inside, and three storeys of side rooms round it. (R30)
 - [A] Inside it the walls are cedar carved with cherubim, palm trees and open flowers, the floor is cypress, and gold covers them; no stone is seen. (R30)
 - [A] Its two bronze pillars are 18 cubits high and 12 cubits round (about 8 m by 1.7 m thick) with capitals of 5 cubits, net-work and rows of pomegranates. (R31)
-- [A] A real temple of the same age and plan stands at 'Ain Dara in Syria: about 30 x 20 m, dark basalt, lions and a sphinx by the steps, two piers in the open porch. (R29)
+- [B] A real temple of the same age and plan stands at 'Ain Dara in Syria: about 30 x 20 m, dark basalt, lions and a sphinx by the steps, two piers in the open porch. (R29)
 - [A] A painted stone model box from Khirbet Qeiyafa shows how a grand door looked about 1000 BC: a tall doorway inside three stepped frames, with beam ends in groups of three above it, painted red. (R25)
 
 ## 5. FURNITURE
@@ -84,8 +84,8 @@ reconstruction or a later convention: never narrate a [C] as fact. A Bible line 
 - [A] Gideon's men carry a burning torch hidden inside an empty jar, torch in the left hand and horn in the right. (R32)
 
 ## 7. WRITING AND BOOKS
-- [A] A farmer's list of the year from Gezer (900s BC) is scratched on a soft limestone plaque 11 by 7 cm that fits in a hand. (R22)
-- [A] The Khirbet Qeiyafa text is five lines on a broken pot sherd about 15 by 16.5 cm. (R23)
+- [B] A farmer's list of the year from Gezer (900s BC) is scratched on a soft limestone plaque 11 by 7 cm that fits in a hand. (R22)
+- [B] The Khirbet Qeiyafa text is five lines on a broken pot sherd about 15 by 16.5 cm. (R23)
 - [B] Letters are the early linear alphabet, thin scratched or inked strokes, never like today's square Hebrew letters. (R22, R23)
 
 ## 8. WEAPONS AND ARMOUR
@@ -119,13 +119,13 @@ reconstruction or a later convention: never narrate a [C] as fact. A Bible line 
 
 ## 12. PLANTS AND ANIMALS
 - -> src/lore/08_flora_fauna_seasons.md section 1 (the farming year) and src/lore/03_levantine_landscapes_and_flora.md section 3 (plants)
-- [A] The farm year on the Gezer plaque runs: gathering, sowing, late sowing, pulling flax or hay, barley harvest, last harvest, vine work, summer fruit. (R22)
+- [B] The farm year on the Gezer plaque runs: gathering, sowing, late sowing, pulling flax or hay, barley harvest, last harvest, vine work, summer fruit. (R22)
 - [A] The bones at Khirbet Qeiyafa are sheep, goats and cattle and no pig; Philistine towns did eat pig. (R25, R34)
-- [A] A bronze bull from a hill shrine near Samaria (1100s BC) is 17.5 cm long and 12.4 cm high and carefully made, with real-looking ears and eyes: a hill farmer's most valued animal. (R44)
+- [B] A bronze bull from a hill shrine near Samaria (1100s BC) is 17.5 cm long and 12.4 cm high and carefully made, with real-looking ears and eyes: a hill farmer's most valued animal. (R44)
 
 ## 13. WORSHIP AND THE CHURCH
 - -> src/lore/04_iconic_bible_scenes_staging.md scene 8 (the first Temple) and src/lore/05_old_testament_eras.md section 5 (Shiloh)
-- [A] A hilltop shrine of the judges' time is a ring of big field stones about 23 by 21 m with one standing stone and a small paved patch, open to the sky. (R44)
+- [B] A hilltop shrine of the judges' time is a ring of big field stones about 23 by 21 m with one standing stone and a small paved patch, open to the sky. (R44)
 - [A] A clay offering stand from Taanach is a square hollow tower 54 cm high in four storeys, with lions and winged creatures on it; it belongs to Canaanite worship. (R45)
 - [A] The bronze Sea is 10 cubits across and 5 high (about 4.5 by 2.3 m) with a rim like a lily, on twelve bronze oxen in four groups of three that face outward. (R31)
 - [A] Ten wheeled bronze stands, 4 cubits square, stand five and five along the house; their wheels are like chariot wheels, 1.5 cubits (about 70 cm) high. (R31)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """qa_camera_plan.py — every camera check on one video, in one call (Ultra T23, camera round two).
 
-  python tools/qa_camera_plan.py [video.mp4] [--comp <Comp>] [--name <video>] [--shots file] [--card file]
+  python tools/qa_camera_plan.py [video.mp4] [--comp <Comp>] [--name <video>] [--shots file] [--card file] [--cuts 64,945]
 
 Plain words: the camera had three good checks that nobody ran, because each needed a shot table written by hand:
   1. continuity   (tools/qa_continuity.ts): the 180 degree line, jump cuts, size steps, reverence rules for holy subjects
@@ -13,6 +13,8 @@ This tool finds the shot table and runs all three:
     (GL=angle node tools/probe_scene.mjs <Comp> --every 3) by tools/shots_from_probe.ts.
 When both exist it also compares them: a cut in the plan that is not in the picture (or the other way round) is a WARN,
 so a plan is CHECKED against the film, not just written.
+A cut between two shots that share one camera cannot be seen in the camera record: give its frame with --cuts, or keep
+the frames in docs/<video>/cuts.txt (numbers with commas or spaces; read by itself, so the master check gets them too).
 With no shot table and no probe it says so and passes (a video drawn only in 2D has no 3D camera to check).
 Exit 1 only when a check reports a FAIL."""
 import argparse, glob, json, os, re, shutil, subprocess, sys
@@ -22,6 +24,7 @@ except Exception: pass
 ap = argparse.ArgumentParser()
 ap.add_argument('video', nargs='?')
 ap.add_argument('--comp'); ap.add_argument('--name'); ap.add_argument('--shots'); ap.add_argument('--card')
+ap.add_argument('--cuts', help='frames where the picture cuts but the camera does not move (commas between them); default: docs/<video>/cuts.txt')
 a = ap.parse_args()
 base = os.path.splitext(os.path.basename(a.video))[0] if a.video else (a.name or a.comp or '')
 name = a.name or re.sub(r'(_v\d+(_\d+)?|_final|_draft|_seg\w*|_master\w*)+$', '', base)
@@ -44,10 +47,13 @@ if probe and os.path.exists(probe):
     except Exception: has = False
     if has:
         auto = f'out/qa/{a.comp}_shots.json'
-        code, out = run(['npx', '--yes', 'tsx', 'tools/shots_from_probe.ts', probe, '--out', auto])
+        cuts = a.cuts
+        if not cuts and os.path.exists(f'docs/{name}/cuts.txt'):
+            cuts = ','.join(re.findall(r'\d+', re.sub(r'#.*', '', open(f'docs/{name}/cuts.txt', encoding='utf-8').read())))
+        code, out = run(['npx', '--yes', 'tsx', 'tools/shots_from_probe.ts', probe, '--out', auto] + (['--cuts', cuts] if cuts else []))
         print(next((l for l in out.splitlines() if 'shots from' in l), out.strip()[:200]))
         for l in out.splitlines():
-            if l.startswith('moves:') or l.startswith('gaps'): print('  ' + l)
+            if l.startswith('moves:') or l.startswith('gaps') or l.startswith('cuts:'): print('  ' + l)
         if code != 0 or not os.path.exists(auto): auto = None
 shots = hand or auto
 if not shots:

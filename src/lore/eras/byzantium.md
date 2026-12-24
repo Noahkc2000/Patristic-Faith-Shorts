@@ -43,13 +43,14 @@
 
 - [A] A child's wool tunic from Egypt (600 to 900) is dark green with a sewn-on hood, red and tan bands and a fringe, about 89 cm long. (R14)
 - [A] A plainer child's tunic is tan linen, wide and straight, with thin dark lines at the neck and cuffs, about 58 cm long. (R15)
-- [A] The palace floor mosaics show a child with a donkey and a boy with a dog. (R16)
+- [A] The palace floor mosaics show a boy holding a feed bag for a donkey. (R16, R100)
+- [B] They also show a boy with a dog. (R16)
 - [A] Old men and prophets are shown in a long tunic with a long wrapped mantle, bearded, as Samuel is on the plate where David is anointed. (R4)
 
 ### The rich and the rulers
 
 - [A] About 547 Justinian is pictured in a long purple cloak with a gold square panel, a jewelled crown and a big round brooch; the officials beside him wear white cloaks with a purple panel. (R6, R17)
-- [A] Theodora is pictured in a purple cloak and a crown with hanging strings of pearls, with a wide jewelled collar. (R17)
+- [A] Theodora is pictured in a purple cloak and a crown with hanging strings of pearls, with a wide jewelled collar. (R17, R101)
 - [B] The emperor's cloak pin of the 500s is round with hanging pearls; his officials use a long crossbow-shaped pin. (R6)
 - [B] The long half-round cloak (chlamys) with a square panel stays the dress of office from the 500s to the 1100s; among women only the empress may wear it. (R6)
 - [B] The loros is a long narrow jewelled scarf wrapped round the emperor's body, the end laid over the left arm; it is worn on Easter and other great days, not every day. (R18)
@@ -58,7 +59,7 @@
 - [B] Silk is woven at home from the 550s, when silkworm eggs were brought in; patterns are small leaves and hearts first, then big circles with pairs of animals or riders in the 700s to 900s. (R19)
 - [B] In the 1300s rank is read from the hat: a wide or pointed brimmed shade hat (skiadion), or a tall stiff hat with the emperor's picture on it (skaranikon). (R6, R20)
 - [A] About 1315 to 1320 the minister Theodore Metochites is pictured kneeling in a long patterned coat and a huge tall hat like a turban. (R6, R21)
-- [A] In 1438 the emperor John VIII wore a hat with a high dome and a sharply turned-up brim, drawn by Italian artists who saw him. (R7)
+- [A] In 1438 the emperor John VIII wore a hat with a high dome and a sharply turned-up brim, drawn by Italian artists who saw him. (R7, R102, R103)
 
 ### Workers, the poor, slaves and servants
 
@@ -75,7 +76,7 @@
 - [B] From the 700s on most grown men wear beards, trimmed and combed; court eunuchs are beardless. (R7)
 - [B] Monks and many clergy wear beards, and monks let the hair grow. (R7)
 - [B] Rich women wear the hair up, rolled and pinned round the head, under a cap or a jewelled band. (R7)
-- [A] An opponent's untidy hair is a joke of the time: a psalter of the mid 800s gives the anti-icon patriarch John wild hair sticking out on all sides. (R25)
+- [A] An opponent's untidy hair is a joke of the time: a psalter of the mid 800s gives the anti-icon patriarch John wild hair sticking out on all sides. (R25, R104)
 
 ## 3. FOOTWEAR
 
@@ -89,17 +90,19 @@
 ## 4. BUILDINGS AND ROOMS
 
 - -> src/lore/02_architecture_and_cities.md (Byzantine churches, domes and brickwork)
-- [A] Hagia Sophia was built 532 to 537; the first dome fell in 558 and a higher one, about 32 m across, was finished by 562. (R29)
+- [A] The first dome of Hagia Sophia fell in 558, and the rebuilt church was opened again at the end of 562. (R29, R30)
+- [B] The church was built 532 to 537; the new dome is higher than the first and about 32 m across. (R29)
 - [B] Inside it has coloured marble panels on the walls, plain gold ceilings and light from windows all round the foot of the dome; the building is about 82 m long and 73 m wide. (R29)
 - [A] A poem of 563 says the top of the dome held a cross inside a circle in fine mosaic, and that the marbles were green, rose, white, black and purple-flecked. (R30)
-- [A] After 740 the rebuilt church of Hagia Eirene got one large plain cross on gold in the apse and no human figure; it still stands. (R31)
+- [A] After 740 the rebuilt church of Hagia Eirene got one large plain cross on gold in the apse and no human figure; it still stands. (R31, R105)
 - [B] From the 900s the usual church is small: a square with a cross plan inside, one round dome on a drum, walls of stone and thin red brick, about 10 to 20 m long. (R32)
 - [B] The land walls of the city are three lines: an inner wall about 12 m high with 96 towers about 18 m high, a lower second wall, and a moat; striped stone and red brick. (R33)
 - [A] Shops at Sardis (400s to early 600s) stand in a row behind a covered walk with columns: one or two small rooms, a tile floor, a wooden stair to an upper floor. (R34)
 - [A] Those shops had stone benches, hearths and serving windows, and the owners' crosses or menorahs show Christians and Jews trading side by side. (R34)
 - [B] A town house of the 900s to 1100s turns inward: rooms and stores round a small yard with a well and an oven, a plain wall to the street.
-- [A] Late streets, as at Mystras, are steep footpaths with no carts; a rich house of the early 1400s has vaulted cellars for water and animals and one big room above with a balcony and a fireplace. (R35)
-- [A] Palace floors of the 500s or early 600s carry pictures in small coloured stones on white: hunts, animals, shepherds, a woman with a pot. (R16)
+- [A] Late streets, as at Mystras, are steep, narrow cobbled alleys; a rich house of about 1350 to 1450 has three levels, with the main room on top and a large balcony. (R35, R106)
+- [B] There are no carts in such streets, and the house has vaulted cellars for water and animals and a fireplace. (R35)
+- [A] Palace floors of the 500s or early 600s carry pictures in small coloured stones on white: hunts, animals, shepherds, a woman with a pot. (R16, R100)
 
 ## 5. FURNITURE
 
@@ -128,7 +131,8 @@
 - [A] A writer is shown sitting with the page on his lap or knee, copying from a book on a stand; ink pots, pens and a knife lie on the low table. (R28)
 - [A] The pen in Greek pictures is a cut reed, not a feather; ink wells, knives, a sponge and a pen case lie on the table. (R50)
 - [A] Letters and orders are closed with a round lead seal about the size of a large coin; high officers also seal with a gold ring, as the officer John did in the 900s. (R51)
-- [A] A picture book of plants made in Constantinople about 515 has pages 37 by 30 cm and a portrait of the lady it was made for. (R52)
+- [A] A picture book of plants made in Constantinople about 512 has a portrait of the lady it was made for. (R52, R107)
+- [B] Its pages are 37 by 30 cm. (R52)
 - [B] The first Slavonic letters, from Cyril and Methodius in the 860s, are the looped Glagolitic ones; Cyrillic grows up a little later in Bulgaria. (R53)
 
 ## 8. WEAPONS AND ARMOUR
@@ -141,7 +145,7 @@
 - [B] The spear is the main weapon, 2.4 to 4 m long; the straight sword is about 70 to 80 cm in the blade. (R56)
 - [B] Stirrups are used from about 600. (R54)
 - [B] Greek fire, from about 672, shoots out of a metal tube at the ship's bow with thunder and thick smoke; draw orange flame and black smoke on the water. (R57)
-- [A] The Madrid Skylitzes, a history book painted in Sicily in the 1100s with 574 pictures, shows armies, sieges and the fire ship. (R58)
+- [A] The Madrid Skylitzes, a history book painted in Sicily in the 1100s with 574 pictures, shows armies, sieges and the fire ship. (R58, R108)
 - [B] In 1453 the besiegers bring many cannon, the largest about 8 m long, that throw stone balls; the 7,000 or so defenders use crossbows, hand guns and a few small cannon. (R59)
 
 ## 9. TRANSPORT
@@ -152,7 +156,8 @@
 - [A] A trading ship that sank about 1025 was 15 m long and 5 m wide, with two masts, and carried glass, jars and the crew's own tools and combs. (R62)
 - [B] The war galley (dromon) has 50 oars or more, one or two rows a side, and a spur ABOVE the water at the bow, not a ram below it. (R61)
 - [B] In 1453 a great chain held up by floating logs closes the mouth of the Golden Horn harbour. (R59)
-- [A] On land goods and people go by donkey and camel: the palace mosaics show both ridden. (R16)
+- [A] A palace mosaic shows people riding a camel. (R16, R100)
+- [B] On land goods and people go by donkey and camel. (R16)
 - [C] Farm carts have two solid or spoked wooden wheels and are pulled by oxen; roads in the hills are for pack animals only.
 
 ## 10. FOOD AND VESSELS
@@ -183,7 +188,8 @@
 
 - [B] Fields hold wheat and barley, with millet and rye in the Balkans; hillsides hold olives and vines. (R63)
 - [B] Gardens give figs, pomegranates, peaches, plums, apples, pears, cherries, walnuts and almonds. (R63)
-- [A] Palace mosaics show goats, sheep, dogs, donkeys, one-humped camels, bears, lions, eagles and an elephant with a rider. (R16)
+- [A] Palace mosaics show goats, sheep, dogs, donkeys, camels, bears, lions, eagles and an elephant with a rider. (R16, R100)
+- [B] The camel there has one hump. (R16)
 - [A] Peacocks and other birds stand on the borders of Gospel pages of the 1000s. (R36)
 - [C] Around the capital draw cypress, plane trees, stone pine, laurel and ivy; in Syria and Egypt date palms.
 
@@ -196,10 +202,11 @@
 - [B] By the late 1000s the screen of columns and beam is normal, with curtains between the columns; icons fill the gaps bit by bit from the 1000s to the 1300s. (R78)
 - [B] Carved wooden screens come after about 1261, and the tall wall of several rows of icons only in the 1400s. (R78)
 - [A] An icon of about 1425 to 1450 made for such a screen is 96 by 70 cm, tempera and gold on wood. (R80)
-- [A] Icons of the 500s are painted in hot coloured wax on wood; the Christ at Sinai is 84 by 46 cm. (R81)
+- [A] Icons of the 500s are painted in hot coloured wax on wood, like the Christ at Sinai. (R81, R109)
+- [B] The Christ at Sinai is 84 by 46 cm. (R81)
 - [A] An icon can also be woven: a wool hanging of the Virgin from the 500s is 179 cm high. (R82)
 - [B] Between about 730 and 843, with a break, church pictures of holy people are taken down or covered; a plain cross takes their place. (R25, R31)
-- [A] The mid 800s psalter shows an opponent of icons wiping out a round picture of Christ with a sponge on a pole. (R25)
+- [A] The mid 800s psalter shows an opponent of icons wiping out a round picture of Christ with a sponge on a pole. (R25, R110)
 - [B] A bishop of any phase wears a wide bell-shaped cape to the feet (phelonion) and a long white band with crosses over the shoulders (omophorion), and his head is BARE. (R83, R84)
 - [B] The phelonion hangs full length all round and is gathered up on the arms; the cut-away front comes only about the 1400s. (R83)
 - [B] A phelonion covered with many crosses is seen from about 1100, first only on patriarchs and the highest bishops. (R83)
@@ -355,6 +362,17 @@
 - R97 | The semantron and bells | 500s to 1453 | encyclopedia page | https://en.wikipedia.org/wiki/Semantron
 - R98 | Church of the Tithes, Kyiv | 989 to 996 | ruins, Kyiv (Encyclopedia of Ukraine) | https://www.encyclopediaofukraine.com/pages%5CC%5CH%5CChurchoftheTithes.htm
 - R99 | Armenian church building | 400s to 1300s | standing buildings (encyclopedia page) | https://en.wikipedia.org/wiki/Armenian_architecture
+- R100 | Floor mosaics of the Great Palace, list of the scenes | 500s | Great Palace Mosaic Museum, Istanbul; The Byzantine Legacy | https://www.thebyzantinelegacy.com/mosaic-museum
+- R101 | Justinian and Theodora mosaics, their dress piece by piece | about 547 | San Vitale, Ravenna; Fashion Institute of Technology, New York | https://fashionhistory.fitnyc.edu/545-549-san-vitale/
+- R102 | Lead medal of John VIII by Pisanello, 10.4 cm | about 1438 to 1439 | Cleveland Museum of Art, 1974.109 | https://clevelandart.org/art/1974.109
+- R103 | Pen sketches of John VIII and his men by Pisanello | 1438 | Art Institute of Chicago, 1961.331 | https://www.artic.edu/artworks/113568
+- R104 | Chludov Psalter, description of its pictures and of John's hair | mid 800s | Moscow, Historical Museum; facsimile catalogue | https://www.facsimiles.com/facsimiles/chludov-psalter
+- R105 | Hagia Eirene and its cross mosaic | rebuilt after 740 | standing building, Istanbul; The Byzantine Legacy | https://www.thebyzantinelegacy.com/hagia-eirene
+- R106 | Mystras: streets and the Frangopoulos house | 1262 to 1460 | standing ruins, Greece; guide of the Greek UNESCO monuments | https://greekunescomonuments.s3.eu-central-1.amazonaws.com/wp-content/uploads/2023/03/10_%CE%9C%CE%A5%CE%A3%CE%A4%CE%A1%CE%91%CE%A3-en.pdf
+- R107 | Vienna Dioscurides, made for Anicia Juliana | shortly before 512 | Austrian National Library, Vienna; The Byzantine Legacy | https://www.thebyzantinelegacy.com/vienna-dioscurides
+- R108 | Madrid Skylitzes, 574 pictures, 35.5 x 27 cm | about 1170 | National Library of Spain, MS Vitr. 26-2; textbook site of three art historians | https://artofthemiddleages.com/s/main/item/4795
+- R109 | Christ Pantocrator, hot wax on wood | mid 500s | St Catherine's Monastery, Sinai; record that names the study of Chatzidakis | https://www.christianiconography.info/Wikimedia%20Commons/pantocratorStCatherines.html
+- R110 | Chludov Psalter, folio 67r, sponge and picture of Christ | mid 800s | Moscow, Historical Museum, MS D.129; textbook site of three art historians | https://artofthemiddleages.com/s/main/item/2284
 
 ## 17. HOW TO DRAW IT WITH OUR RIG
 

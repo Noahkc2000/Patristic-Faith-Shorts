@@ -72,7 +72,7 @@
 - [A] To about 1560 shoes are flat, low and very broad across the toe, of black or brown leather, with no heel at all. (R37)
 - [A] A Tudor child's shoe is the same shape as an adult's and only 17.1 cm long. (R38)
 - [A] In 1697 a lady's shoe has a square pointed toe, a waisted heel and a ribbon tie over a high tongue. (R39)
-- [A] Shoe buckles come late: the diarist Samuel Pepys first put them on in January 1660. (R40)
+- [B] Shoe buckles come late: the diarist Samuel Pepys first put them on in January 1660. (R40)
 - [A] Buckles of the late 1600s are small and rectangular, set with glass stones. (R41)
 - [B] Before buckles, shoes close with two straps tied by a lace or a ribbon over the tongue; use this for the Mayflower. (R17, R40)
 

@@ -57,12 +57,12 @@ The Assyrian reliefs also show cruelty. We never draw it: a siege is ramps, towe
 - -> src/lore/05_old_testament_eras.md section 7 (cities of Judah and Israel, Samaria, tombs)
 - [A] Assyrian palace gates are guarded by winged bulls with a man's head, set in pairs; the one at a Khorsabad city gate is about 3.8 m tall and 3.9 m long and weighs about 20 tons. (R8)
 - [A] Such a bull has five legs, so that it stands still from the front and walks from the side: draw two legs from the front and four from the side. (R8)
-- [A] Palace and temple doors were huge cedar leaves crossed by eight bands of beaten bronze full of small figures; those of Balawat stood about 6.8 m high and turned on posts in stone sockets, not on hinges. (R9)
-- [A] The room of the Lachish carvings at Nineveh was only about 12 by 5 m, with a continuous stone picture 2.5 m high round the walls. (R6)
+- [B] Palace and temple doors were huge cedar leaves crossed by eight bands of beaten bronze full of small figures; those of Balawat stood about 6.8 m high and turned on posts in stone sockets, not on hinges. (R9)
+- [B] The room of the Lachish carvings at Nineveh was only about 12 by 5 m, with a continuous stone picture 2.5 m high round the walls. (R6)
 - [A] Those wall slabs are pale gypsum and were painted; traces of colour survive. (R14, R16)
 - [B] A Judean family still lives in the pillared house with three long rooms and one broad room at the back, now packed wall to wall in walled towns. (R17)
-- [A] Jerusalem's Broad Wall was 7 m thick; 65 m of it is still there. (R20)
-- [A] Hezekiah's tunnel is 533 m long and winding, cut through solid rock from both ends; water runs along the floor. (R18)
+- [B] Jerusalem's Broad Wall was 7 m thick; 65 m of it is still there. (R20)
+- [B] Hezekiah's tunnel is 533 m long and winding, cut through solid rock from both ends; water runs along the floor. (R18)
 
 ## 5. FURNITURE
 - -> src/lore/06_everyday_life_customs.md section 1 (sitting and reclining)
@@ -77,10 +77,10 @@ The Assyrian reliefs also show cruelty. We never draw it: a siege is ramps, towe
 - [B] In Judah late in this age the lamp has a thick, high disc foot; in the north it has a low flat base. (R31)
 
 ## 7. WRITING AND BOOKS
-- [A] Hebrew is written in the old letters (Paleo-Hebrew): the six lines cut in the wall of Hezekiah's tunnel are the best model. (R19)
-- [A] A letter or deed is a rolled, tied papyrus closed with a tiny lump of clay: King Hezekiah's seal mark is only 13 by 12 mm, with a winged sun between two ankh signs. (R32)
-- [A] Royal store jars of Judah have a stamp pressed in the clay handle: a winged sign, the word "lmlk" (for the king) and one of four place names, Hebron, Ziph, Socoh or mmst. (R33)
-- [A] Kings set up stones of black basalt with writing: that of Mesha of Moab (about 840 BC) is about 1 m high and has 34 lines. (R34)
+- [B] Hebrew is written in the old letters (Paleo-Hebrew): the six lines cut in the wall of Hezekiah's tunnel are the best model. (R19)
+- [B] A letter or deed is a rolled, tied papyrus closed with a tiny lump of clay: King Hezekiah's seal mark is only 13 by 12 mm, with a winged sun between two ankh signs. (R32)
+- [B] Royal store jars of Judah have a stamp pressed in the clay handle: a winged sign, the word "lmlk" (for the king) and one of four place names, Hebron, Ziph, Socoh or mmst. (R33)
+- [B] Kings set up stones of black basalt with writing: that of Mesha of Moab (about 840 BC) is about 1 m high and has 34 lines. (R34)
 
 ## 8. WEAPONS AND ARMOUR
 - -> src/lore/05_old_testament_eras.md section 7 (Assyrian army and siege)
@@ -119,7 +119,7 @@ The Assyrian reliefs also show cruelty. We never draw it: a siege is ramps, towe
 ## 13. WORSHIP AND THE CHURCH
 - -> src/lore/04_iconic_bible_scenes_staging.md scene 8 (the first Temple, still standing in this age)
 - [A] Elijah's altar on Carmel is twelve rough stones with a trench round it, wood and a bull on top, and four jars of water emptied over it three times. (R43)
-- [A] A small Judean temple of this age stood in the fort at Arad: its inner room had two stone incense altars, a larger and a smaller, and standing stones at the back. (R44)
+- [B] A small Judean temple of this age stood in the fort at Arad: its inner room had two stone incense altars, a larger and a smaller, and standing stones at the back. (R44)
 - [A] Assyrian guardian spirits are winged men with a bucket in one hand, in a horned cap or a headband, in long fringed robes; they stand beside kings and sacred trees. (R14, R15, R45)
 
 ## 14. NEVER DRAW
