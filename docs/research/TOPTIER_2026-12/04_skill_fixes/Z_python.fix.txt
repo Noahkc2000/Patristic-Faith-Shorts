@@ -1,0 +1,38 @@
+People skills: `python3` becomes `python` (top-tier task 4, 2026-12-24). This PC has only `python`; a line that says
+`python3` fails when it is copied. Five lines in three files. Applied AFTER the pointers (the files sort by name).
+Check: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check
+
+### replace | .claude/skills/animation-physics/references/06_CHECKLIST.md | Z01 AP06:36
+<<<<<<< OLD
+python3 tools/qa_motion.py
+======= NEW
+python tools/qa_motion.py
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/SKILL.md | Z02 AP:42
+<<<<<<< OLD
+python3 tools/qa_motion.py
+======= NEW
+python tools/qa_motion.py
+>>>>>>> END
+
+### replace | .claude/skills/motion-lab/SKILL.md | Z03 ML:56
+<<<<<<< OLD
+python3 tools/qa_motion.py draft.mp4 --plot out/motion.png [--shake
+======= NEW
+python tools/qa_motion.py draft.mp4 --plot out/motion.png [--shake
+>>>>>>> END
+
+### replace | .claude/skills/motion-lab/SKILL.md | Z04 ML:19
+<<<<<<< OLD
+python3 tools/qa_motion.py
+======= NEW
+python tools/qa_motion.py
+>>>>>>> END
+
+### replace | .claude/skills/motion-lab/SKILL.md | Z05 ML:26
+<<<<<<< OLD
+python3 tools/ref_motion.py
+======= NEW
+python tools/ref_motion.py
+>>>>>>> END

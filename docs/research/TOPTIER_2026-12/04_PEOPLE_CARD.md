@@ -1,0 +1,59 @@
+# THE PEOPLE CARD: one page to walk on every draft with a person (2026-12-24)
+
+Christian channel. This card replaces no skill: each line names the skill that owns the rule. Holy figures keep the
+reverence guard in every line (calm face, no halo, no squash and stretch).
+
+## 1. Before you build: five decisions, one line each in the shot table
+1. **WHO LOOKS AT WHOM.** A look that matters is a HEAD turn (`turn`, `pitch`, `tilt`): pupils alone are not seen at our
+   sizes. Eyes on the lens only when the person speaks to the viewer. (face-acting; body-language "Turning to look")
+2. **NOBODY IS A MIRROR.** In each pair (shoulders, elbows, hands, feet) one side is higher or does something else. Resting
+   hands are never typed as an exact mirror. (body-language rule 1)
+3. **EVERY HAND HAS A JOB, or is declared resting.** A held or touched thing comes from a hand plan and is passed as `hold`.
+   (real-hands 3; tool-handling 2; animation-physics 09 section 7)
+4. **ONE LEADING PART PER MOVE**, and one in-between pose that is not halfway (a different spine curve, head tilt or hand
+   shape). A stagger of frames alone does not give weight. (biomechanical-acting 2 and its 2026-12-24 section)
+5. **A BODY THAT FOLDS, OR IS SEEN FROM A NEW SIDE, IS ITS OWN DRAWING with the same head.** A bow past about 25 degrees, a
+   prostration, a crawl, a kneel in a robe, a back view. Never the standing figure tipped over.
+   (animation-physics 03 "FOLDED BODIES AND BACK VIEWS (2026-12-24)")
+
+## 2. On the draft, by tool (all read the probe: `GL=angle node tools/probe_scene.mjs <Comp> --every 3`)
+| Run | It must show |
+|---|---|
+| `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8` | no FAIL. Look at every WARN picture: the elbow rows, BOARD-TILT (a body tipped 14 degrees or more as one straight piece), KNEEL-BOX (a kneel that is a box on a bell), EMPTY-GRIP (a closed hand with nothing in it), BACK-VIEW (a back view without `beardRear` or mirrored hands) |
+| `python tools/qa_acting.py out/qa/<Comp>_probe.json` | idle hands 40 % of screen time at most; clasped at the waist in ONE shot at most; twin arms (A5) 50 % at most; eyes on the lens (A6) 60 % at most |
+| `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>` | no covered hand, no mitten, no hand off its object |
+| `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (probe `--every 1` over the walk) | planted feet do not slide |
+| `npx tsx tools/qa_contact.ts <probe of the touch>` | a touching hand stays on its thing |
+| `npx tsx tools/qa_arm_targets.ts` | every typed hand target can be reached; no elbow in the torso |
+
+A WARN is looked at, never only listed: fix the video, or say in one line why it is right for the story.
+
+## 3. By eye, head to feet (a full-size crop of every person at every change of pose)
+| Part | Ask |
+|---|---|
+| Head, hair, beard | The same man from the front, the side and behind? A beard starts at the ears. Nothing strong behind the head. |
+| Eyes | Where do they look, and does the HEAD agree? A grieving or half-shut eye shows no white. |
+| Mouth | It moves on his OWN words only. Troubled people do not smile. |
+| Shoulders | Round, at the edge of the torso; they rise with a raised arm; the two are not level twins. |
+| Arms | An elbow is a bend in ONE limb, down and at the side. No chicken wing. No arm through the thing it holds. |
+| Hands | Four fingers and a thumb. Palm or back chosen on purpose. A hanging hand shows its back or thumb edge. A grip is ON something. |
+| Trunk | It leans as hips, back and neck together; past about 25 degrees it is a new drawing. |
+| Legs, feet | A kneel shows knees and feet (`kneelSoft`, `kneelLegs`). Feet on the floor. Shoes of one family, one colour per person. |
+| Cloth | It follows the body late and never leads it. Nothing rises above a holy head. |
+| Layers | A beard lies over a resting arm. A person behind a sill is clipped to BOTH faces of the wall. |
+| The group | People who talk are turned toward each other. No row. No two people in one pose or in step. |
+
+## 4. Numbers worth keeping (sources and how sure: docs/research/TOPTIER_2026-12/04_PEOPLE_RESEARCH.md)
+- Four standing people in five have their weight on one leg, and one standing attitude lasts about 30 s. So inside a shot
+  of 3 to 5 s nobody changes leg unless the story asks. (certain, as counted in the 1950s)
+- A listener repeats the speaker's big head move, smaller, about 18 frames later, and nods small and quick about a fifth of
+  the time, on the speaker's stressed words. (strong; "on stressed words" is our guess)
+- A mouth changes 1 to 2 frames early inside a sentence and 4 to 6 after a silence; no shape under 3 frames; it stays open
+  2 to 3 frames after a phrase unless the phrase ends in M, P or B. (strong)
+- Twin arms, measured on our own videos: Goliath re-cut 6 %, Nicholas 36 %, Cana 55 %, the furnace 73 % of screen time.
+
+## 5. Waiting for the owner's yes: do NOT switch on
+Step length and robe opening · Pro Look shading · turned bodies (`yaw`) · bodies that bend (`stance`) · age lines and teeth ·
+women's hair, lashes and child bodies · proportions and the adult face · cloth · and the four of 2026-12-24: eyes that show
+where they look (`gaze`), rest attitudes (`rest`), the formed shoe (`shoes`), the formed limb (`limbs`).
+One picture, one sentence and a recommendation for each: `docs/decisions/PENDING_SWITCHES.md`.

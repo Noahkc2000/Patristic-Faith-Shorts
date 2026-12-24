@@ -29,6 +29,8 @@ PAGES = os.path.join(ROOT, 'out', 'toptier', 'people', 'sheet')
 DIAG = os.path.join(ROOT, 'out', 'toptier', 'people', 'diag')
 REVIEW = os.path.join(ROOT, 'out', 'toptier', 'people', 'review')
 OUT = os.path.join(ROOT, 'out', 'decisions')
+STEP = os.path.join(ROOT, 'out', 'toptier', 'people', 'step')
+CLIPF = os.path.join(ROOT, 'out', 'toptier', 'people', 'clipframes')
 
 PAPER, INK, GREY, GREEN, RED = (239, 227, 200), (27, 22, 17), (92, 84, 74), (31, 90, 50), (142, 42, 34)
 W = 1640          # sheet width in pixels
@@ -55,8 +57,39 @@ def still_path(key):
     return os.path.join(STILLS, 'PeopleDecisionShots-%04d.png' % keys.index(key))
 
 
+def walker(frame, band):
+    """One walker cut out of the step test page (LocomotionTest page 9): three bands of 640 px, one walker in each.
+    The walker is found by colour (he is the only thing between the label and the ground that is not paper)."""
+    im = Image.open(os.path.join(STEP, 'LocomotionTest-%04d.png' % frame)).convert('RGB')
+    top = band * 640
+    strip = im.crop((0, top + 150, 1080, top + 548))
+    px = strip.load()
+    bg = px[5, 5]
+    cols = [x for x in range(0, 1080, 2) if any(sum(abs(px[x, y][i] - bg[i]) for i in range(3)) > 90 for y in range(0, 398, 4))]
+    cx = (min(cols) + max(cols)) // 2 if cols else 540
+    x0 = max(0, min(1080 - 440, cx - 220))
+    return im.crop((x0, top + 110, x0 + 440, top + 600))
+
+
+def clip_frame(name, seconds):
+    """One frame of a short test clip in out/decisions (cut with ffmpeg and kept beside the stills)."""
+    out = os.path.join(CLIPF, '%s_%05d.png' % (os.path.splitext(name)[0], int(round(seconds * 1000))))
+    if not os.path.exists(out):
+        os.makedirs(CLIPF, exist_ok=True)
+        import subprocess
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % seconds, '-i', os.path.join(OUT, name), '-frames:v', '1', '-update', '1', out], check=True)
+    return Image.open(out).convert('RGB')
+
+
 def load(src):
-    """src = a still key ('A_before'), 'page:N' (a page of PeopleUpgradeSheet) or 'diag:name.jpg' or a path."""
+    """src = a still key ('A_before'), 'page:N' (a page of PeopleUpgradeSheet), 'diag:name.jpg', 'step:FRAME:BAND' (a walker of
+    the step test page), 'clip:NAME.mp4:SECONDS' (a frame of a test clip in out/decisions) or a path."""
+    if src.startswith('step:'):
+        _, fr, band = src.split(':')
+        return walker(int(fr), int(band))
+    if src.startswith('clip:'):
+        _, name, sec = src.split(':')
+        return clip_frame(name, float(sec))
     if src.startswith('page:'):
         path = os.path.join(PAGES, 'PeopleUpgradeSheet-%04d.png' % (int(src[5:]) * 100))
     elif src.startswith('diag:'):
@@ -152,6 +185,7 @@ def build(sheet, loader=load):
 # Crops are boxes (left, top, right, bottom) in the 1080 x 1920 still. 'before' = grey label, 'after' = green label.
 B, A = 'before', 'after'
 TODAY, WITH = 'TODAY (as published)', 'WITH THE SWITCH'
+STEP_WIDE, STEP_PASS = 104, 112    # frames of the step test page: the widest moment of the stride, and the legs passing
 
 SHEETS = [
     {'file': '00_ten_weakest.jpg', 'title': 'The ten weakest things about our drawn people today (most damaging first)',
@@ -165,10 +199,135 @@ SHEETS = [
                      ('diag:nic_back.jpg', None, '10  cloth is a board; no turned bodies', 'bad')]},
      ],
      'say': ['Where each frame comes from, and what answers each item: docs/research/TOPTIER_2026-12/04_PEOPLE_DIAGNOSIS.md, section 3.']},
-    {'file': '01_step_T13.jpg', 'title': '1. A real step length, and a robe that opens over the step (T13)',
-     'sub': 'Test page (no finished shot has a person walking ACROSS the picture, which is where a step shows).',
-     'rows': [{'panels': [('L_step', None, 'TEST PAGE: three step lengths, A = today', B)], 'max_h': 1500}],
-     'say': []},
+    # ---------------------------------------------------------------- the eight switches that were already waiting
+    {'file': '01_step_T13.jpg', 'title': '1. A longer step, and a robe that opens over it',
+     'sub': 'A test page, not a finished shot: no finished shot has a person walking ACROSS the picture, which is where a step shows. '
+            'The same man, the same moment of the stride. Watch it move: out/decisions/01_step_T13_clip.mp4',
+     'rows': [{'head': 'At the widest moment of the stride', 'max_h': 760,
+               'panels': [('step:%d:0' % STEP_WIDE, None, 'A. TODAY: step 150', B), ('step:%d:1' % STEP_WIDE, None, 'B. LONGER: step 172', A),
+                          ('step:%d:2' % STEP_WIDE, None, 'C. A FULL REAL STEP: 186', A)]},
+              {'head': 'Half a step later (the legs pass each other)', 'max_h': 560,
+               'panels': [('step:%d:0' % STEP_PASS, None, 'A. TODAY', B), ('step:%d:1' % STEP_PASS, None, 'B. LONGER', A),
+                          ('step:%d:2' % STEP_PASS, None, 'C. FULL', A)]}],
+     'say': ['WHAT IT DOES: people take a longer step, nearer to a real one, and the robe opens a little over the leading leg. The steps come at the same beat, so a longer step is also a faster walk.',
+             'MY ADVICE: PICK B. It is clearly a walk and not a shuffle, and the robe still hangs like a robe. C is how far real people step, but on our short-legged figure the hem swings wide.',
+             'THE RISK: a walk planned for today\'s step covers more ground with B, so a walker arrives sooner. It only changes NEW walks.']},
+
+    {'file': '02_prolook_T21.jpg', 'title': '2. Pro Look: softer shading and a varied outline',
+     'sub': 'The furnace, 19.0 s and 10.5 s. Left as published, right the same frame wrapped in Pro Look.',
+     'rows': [{'head': 'A close face', 'panels': [('B_before', (120, 260, 1040, 1180), TODAY, B), ('B_pro', (120, 260, 1040, 1180), WITH, A)]},
+              {'head': 'The edge of the head, enlarged four times', 'max_h': 640,
+               'panels': [('B_before', (640, 300, 1000, 760), TODAY + ': a crisp line', B), ('B_pro', (640, 300, 1000, 760), 'WITH: a soft dark band outside the line', A)]},
+              {'head': 'Whole figures', 'panels': [('A_before', (0, 600, 1080, 1640), TODAY, B), ('A_pro', (0, 600, 1080, 1640), WITH, A)]},
+              {'head': 'The floor under a figure, enlarged', 'max_h': 330,
+               'panels': [('A_before', (300, 1420, 820, 1660), TODAY + ': a soft shadow', B), ('A_pro', (300, 1420, 820, 1660), 'WITH: a pale plate with a dark rim', A)]}],
+     'say': ['WHAT IT DOES: softer shading on skin and cloth, and an outline that gets thicker on the shadow side.',
+             'MY ADVICE: NOT YET. The softer face shading is pleasant. But the thicker outline is a soft dark band OUTSIDE the line, and in a close shot the crisp line of your look reads a little out of focus. Under each figure the soft floor shadow turns into a pale plate. It also makes every render 10 to 25 % slower.',
+             'THE RISK IF YES: the crisp line gets softer in every close shot. I would first build a version without the outer band and show you the two side by side.']},
+
+    {'file': '03_turned_T05.jpg', 'title': '3. Turned bodies: people who face each other',
+     'sub': 'The furnace, 28.5 s (the king and two officials) and Nicholas, 19.45 s (a father and his daughters). The people at the sides are turned 32 degrees toward the middle.',
+     'rows': [{'panels': [('C_before', (0, 540, 1080, 1560), TODAY, B), ('C_yawA', (0, 540, 1080, 1560), WITH, A)]},
+              {'panels': [('F_before', (0, 480, 1080, 1480), TODAY, B), ('F_yawA', (0, 480, 1080, 1480), WITH, A)]}],
+     'say': ['WHAT IT DOES: a person can stand turned toward the one they talk to, at any angle, instead of always facing the camera.',
+             'MY ADVICE: YES, for people who stand and talk. Of everything on this page it does the most to make a group read as people who are WITH each other, not a school photo.',
+             'THE RISK: a turned person cannot walk yet when turned nearly side-on. A headcloth, or hair that is bald at the sides, can draw badly when turned, so every turned person is looked at.']},
+
+    {'file': '04_stance_T06.jpg', 'title': '4. Bodies that bend: the weight on one leg',
+     'sub': 'The furnace, 10.5 s and 28.5 s. In this preview everyone leans the same way; in a real shot left and right are mixed.',
+     'rows': [{'panels': [('A_before', (0, 600, 1080, 1640), TODAY, B), ('A_stance', (0, 600, 1080, 1640), WITH, A)]},
+              {'panels': [('C_before', (0, 540, 1080, 1560), TODAY, B), ('C_stance', (0, 540, 1080, 1560), WITH, A)]}],
+     'say': ['WHAT IT DOES: a standing person puts the weight on one leg, so the hips and shoulders tilt a little. Four standing people in five stand this way.',
+             'MY ADVICE: YES, as a stance that is HELD (real people keep one for about half a minute), never as a constant sway.',
+             'THE RISK: it is a small gain. Under a long robe the legs are hidden, so it reads as a slight lean. It is heavy to draw, so it is for the main people, not for crowds. Holy figures get a smaller tilt.']},
+
+    {'file': '05_age_T11.jpg', 'title': '5. Age lines (and teeth)',
+     'sub': 'Cana, 28.0 s (the steward) and the furnace, 42.6 s (the old official).',
+     'rows': [{'panels': [('G_before', (0, 380, 1080, 1200), TODAY, B), ('G_age', (0, 380, 1080, 1200), WITH, A)]},
+              {'panels': [('H_before', (0, 512, 760, 1262), TODAY, B), ('H_age', (0, 512, 760, 1262), WITH, A)]}],
+     'say': ['WHAT IT DOES: older people get quiet lines under the eyes, beside the nose and on the forehead. The same switch can show teeth in an open mouth.',
+             'MY ADVICE: YES to the age lines, for people of about fifty and older. NOT YET to teeth: no finished shot showed any, so I could not judge them.',
+             'THE RISK: on a small far face the lines can read as dirt. They are for close and medium shots.']},
+
+    {'file': '06_cast_T08.jpg', 'title': '6. A full cast: women\'s hair, lashes, children drawn as children',
+     'sub': 'Nicholas, 19.45 s. With the switch the three daughters have lashes and the youngest is drawn as a girl of thirteen.',
+     'rows': [{'panels': [('F_before', (0, 480, 1080, 1480), TODAY, B), ('F_cast', (0, 480, 1080, 1480), WITH, A)]},
+              {'head': 'The two sisters, enlarged', 'max_h': 700, 'panels': [('F_before', (560, 560, 1080, 1340), TODAY, B), ('F_cast', (560, 560, 1080, 1340), WITH, A)]}],
+     'say': ['WHAT IT DOES: women get their own hair and lashes, and a child is drawn as a child (a smaller body, a rounder face) instead of a small adult.',
+             'MY ADVICE: YES. The cast helper behind it already chose the wedding guests in Cana. (These women wear head cloths, so the new hair is not in this picture; it is on the test sheet CastSheet.)',
+             'THE RISK: lashes are fine lines, so they are left off far faces.']},
+
+    {'file': '07_proportion_T07.jpg', 'title': '7. Proportions: how many heads tall',
+     'sub': 'The furnace, 10.5 s. Everyone keeps the same standing height; the head gets smaller and the body longer. The face also gets smaller eyes and a longer shape.',
+     'rows': [{'panels': [('A_before', (0, 600, 1080, 1640), 'TODAY: 2.4 heads', B), ('A_grown', (0, 600, 1080, 1640), '"GROWN": 2.8 heads', A)]},
+              {'panels': [('A_adult', (0, 600, 1080, 1640), '"ADULT": 3.2 heads', A), ('A_tall', (0, 600, 1080, 1640), '"TALL": 3.7 heads', A)]}],
+     'say': ['WHAT IT DOES: adults read as adults. Today the figure is 2.4 heads tall, which is where people start to read a body as a small child.',
+             'MY ADVICE: PICK "GROWN", on ONE new video first. It is the smallest step that makes the men read as men, and the picture is still clearly your channel. "Adult" and "tall" are a different style.',
+             'THE RISK: it changes the look of the channel a little, so old and new videos will differ. Every hand position that was typed for the big head must be checked again.']},
+
+    {'file': '08_cloth_T12.jpg', 'title': '8. Cloth that behaves',
+     'sub': 'A test page, not a finished shot: cloth only shows when a person MOVES, and a still of a finished shot shows no difference (bottom row). '
+            'Top of each picture: today. Bottom: with cloth. Watch it move: out/decisions/08_cloth_T12_clip.mp4',
+     'rows': [{'head': 'Walk, then stop: just after the start, in the middle of the walk, just after the stop', 'max_h': 900,
+               'panels': [('clip:08_cloth_T12_clip.mp4:0.80', (0, 150, 1080, 1850), '0.8 s: they have just started', A),
+                          ('clip:08_cloth_T12_clip.mp4:2.00', (0, 150, 1080, 1850), '2.0 s: walking', A),
+                          ('clip:08_cloth_T12_clip.mp4:3.17', (0, 150, 1080, 1850), '3.2 s: they have just stopped', A)]},
+              {'head': 'A finished shot where nobody moves (the furnace, 10.5 s): no difference', 'max_h': 520,
+               'panels': [('A_before', (0, 600, 1080, 1640), TODAY, B), ('A_cloth', (0, 600, 1080, 1640), WITH, A)]}],
+     'say': ['WHAT IT DOES: robes, beards, veils and hair arrive a moment late when a person starts, swing past when they stop, and then settle.',
+             'MY ADVICE: WATCH THE CLIP FIRST. My lean is yes, for people who walk, turn or kneel.',
+             'THE RISK: every move must be written as a movement over time, and it is heavier to render. In a shot where nobody moves it changes nothing.']},
+
+    # ---------------------------------------------------------------- the four new looks of 2026-12-24
+    {'file': '09_gaze_P1.jpg', 'title': '9. NEW: eyes that show where they look',
+     'sub': 'Nicholas, 19.45 s and 38.5 s. The shot ALREADY tells the father and the sisters to look at the bride; today you cannot see it. Nothing but the switch is changed.',
+     'rows': [{'max_h': 560, 'panels': [('F_before', (60, 560, 1060, 1060), TODAY + ': everyone seems to look at you', B)]},
+              {'max_h': 560, 'panels': [('F_gaze', (60, 560, 1060, 1060), WITH + ': the father and the sisters look at the bride', A)]},
+              {'head': 'Their eyes, enlarged',
+               'panels': [('F_before', (170, 590, 400, 730), 'THE FATHER, today', B), ('F_gaze', (170, 590, 400, 730), 'WITH', A),
+                          ('F_before', (690, 660, 1010, 860), 'THE SISTERS, today', B), ('F_gaze', (690, 660, 1010, 860), 'WITH', A)]},
+              {'head': 'A grieving face with heavy lids is left alone', 'max_h': 420,
+               'panels': [('M_before', (380, 640, 920, 1100), TODAY, B), ('M_all4', (380, 640, 920, 1100), 'WITH: unchanged, on purpose', A)]},
+              {'head': 'Test page: straight ahead nothing changes; a look to the side, up, and down', 'max_h': 620,
+               'panels': [('page:0', (0, 150, 1080, 1010), 'TEST PAGE', A)]}],
+     'say': ['WHAT IT DOES: when a person clearly looks to the side or up, the dark of the eye slides that way and a little white shows, so you can see WHO they are looking at. Looking straight ahead, nothing changes.',
+             'MY ADVICE: YES. Our shots already say whom each person looks at, and today nobody can see it: every person in a group seems to look at the viewer.',
+             'THE RISK: it changes the eye you chose, but only while a person looks aside. With the head held still it can read as a sly side-eye, so the head should turn too. A small glance still shows nothing, and a half-shut or grieving eye is left as it is.']},
+
+    {'file': '10_rest_P2.jpg', 'title': '10. NEW: arms that rest like a person\'s',
+     'sub': 'The furnace, 28.5 s. In this picture the arms that the shot parked at the sides were handed to the new rest. '
+            'That is what the switch does in a NEW video; in a finished shot most arms are placed by the shot itself.',
+     'rows': [{'panels': [('C_before', (0, 560, 1080, 1560), TODAY + ': both arms hang as mirror images', B), ('C_rest', (0, 560, 1080, 1560), WITH + ': one hand rests at the belt', A)]},
+              {'head': 'The three ways an arm can rest (test page): hang, a hand at the belt, a hand in the fold of the mantle', 'max_h': 760,
+               'panels': [('page:1', (0, 250, 1080, 1250), 'TEST PAGE', A)]}],
+     'say': ['WHAT IT DOES: arms with nothing to do stop hanging as two mirror images. One hand rests at the belt or in the fold of the mantle, the other hangs. Each person finds their own way and keeps it for 12 to 20 seconds. Holy figures only let their arms hang.',
+             'MY ADVICE: YES, for new videos. Measured today: in the furnace video a person\'s two arms are mirror images for 73 % of the time.',
+             'THE RISK: a hand resting at the chest can be taken for a gesture. And it never replaces giving a hand a real job.']},
+
+    {'file': '11_shoes_P3.jpg', 'title': '11. NEW: a shoe with a sole',
+     'sub': 'The furnace, 22.6 s (a soldier from behind); Cana, 41.0 s (robed figures) and 13.4 s (a servant in sandals). Enlarged.',
+     'rows': [{'max_h': 620, 'panels': [('E_before', (700, 1240, 1080, 1700), TODAY, B), ('E_shoes', (700, 1240, 1080, 1700), WITH, A),
+                                        ('K_before', (400, 1360, 960, 1760), TODAY + ' (sandals)', B), ('K_shoes', (400, 1360, 960, 1760), WITH, A)]},
+              {'panels': [('N_before', (120, 1200, 1000, 1580), TODAY + ': dark ovals under the hem', B), ('N_shoes', (120, 1200, 1000, 1580), WITH + ': flat toes', A)]}],
+     'say': ['WHAT IT DOES: a foot becomes a small shoe with a flat sole and a heel instead of a dark oval. One family of shoe for everyone; each person keeps their own colour, and a sandal keeps its strap.',
+             'MY ADVICE: YES.',
+             'THE RISK: it is a very small change. On a phone you will hardly see it; it only stops feet from looking like blobs in the shots that show them.']},
+
+    {'file': '12_limbs_P4.jpg', 'title': '12. NEW: an arm with an elbow',
+     'sub': 'The furnace, 17.3 s (a man points up) and Cana, 13.4 s (a servant, one hand on a jar). Enlarged.',
+     'rows': [{'panels': [('D_before', (430, 620, 1080, 1320), TODAY + ': two tubes and a round joint', B), ('D_limbs', (430, 620, 1080, 1320), WITH + ': one shape, a soft elbow', A)]},
+              {'panels': [('K_before', (280, 1040, 1000, 1620), TODAY, B), ('K_limbs', (280, 1040, 1000, 1620), WITH, A)]}],
+     'say': ['WHAT IT DOES: a bent arm is one smooth shape with a soft elbow and one small crease, instead of two tubes with a ball between them. Hands and held things stay exactly where they were.',
+             'MY ADVICE: YES.',
+             'THE RISK: it is a very small change, seen only in close shots. Legs are not changed (you asked for simple legs).']},
+
+    {'file': '13_all_four_new.jpg', 'title': '13. The four new looks together (9 to 12): nothing breaks',
+     'sub': 'The furnace, 10.5 s; Nicholas, 19.45 s; Cana, 41.0 s (the reverence check: a holy figure with all four on).',
+     'rows': [{'panels': [('A_before', (0, 600, 1080, 1640), TODAY, B), ('A_all4', (0, 600, 1080, 1640), 'WITH ALL FOUR', A)]},
+              {'panels': [('F_before', (0, 480, 1080, 1480), TODAY, B), ('F_all4', (0, 480, 1080, 1480), 'WITH ALL FOUR', A)]},
+              {'panels': [('N_before', (0, 440, 1080, 1600), TODAY, B), ('N_all4', (0, 440, 1080, 1600), 'WITH ALL FOUR', A)]}],
+     'say': ['WHAT YOU SEE: the same three finished shots with the four new looks switched on together. They are meant to be small: nothing about a person should look new, only less like a puppet.',
+             'On the holy figures (first and third shot) the arms only hang, the calm eyes are unchanged, and there is no squash or stretch.']},
 ]
 
 
@@ -216,7 +375,7 @@ def self_test():
     keys = shot_keys()
     check('the shot list is read from decisionShots.ts (%d stills)' % len(keys), len(keys) >= 30 and keys[0][0] == 'A_before')
     check('every key is used once', len({k for k, _, _, _ in keys}) == len(keys))
-    used = {p[0] for s in SHEETS for r in s['rows'] for p in r['panels'] if not p[0].startswith(('page:', 'diag:'))}
+    used = {p[0] for s in SHEETS for r in s['rows'] for p in r['panels'] if not p[0].startswith(('page:', 'diag:', 'step:', 'clip:'))}
     check('every sheet panel names a still that exists in the list', used <= {k for k, _, _, _ in keys})
     fake = lambda src: Image.new('RGB', (1080, 1920), (120, 120, 120))
     im = build({'file': 'x.jpg', 'title': 'A test title that is long enough to wrap onto a second line of the sheet when it is drawn',

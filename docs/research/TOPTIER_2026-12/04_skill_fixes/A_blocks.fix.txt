@@ -1,0 +1,549 @@
+People skills: NEW BLOCKS (top-tier task 4, 2026-12-24). Format: top of tools/apply_skill_fixes.py.
+Each of the eight people skills gets a short WHAT TO DO start and an HONEST LIMITS ending, the findings of 2026-12-24 go
+into the skill a person would open for that action, and the fixes of the last three days (kneeling, bowing, back views,
+a person behind a sill) move out of CLAUDE.md and LESSONS into the skills. Nothing is deleted.
+Check: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check
+
+============================== real-hands ==============================
+
+### insert_after | .claude/skills/real-hands/SKILL.md | A01 start
+<<<<<<< ANCHOR
+# Real hands — no more wooden puppet hands
+======= TEXT
+
+## WHAT TO DO (ten lines)
+1. Draw everyone through `<LampstandStyle>` and `<LampRig>`; the flesh look is then on by itself. (section 2)
+2. Place the THING first; take the hand from a plan: `shaftHold`, `jarHold`, `oneHand` (TwoHands.ts), or Touch.ts for work. (section 3)
+3. Draw in this order: body, arms, the thing, then thumbs and finger ends over its edge. (section 3)
+4. Size: `handSize` 1.15 for a full body, 1.0 close; never by the head. (section 3)
+5. Say which side shows: palm up to offer, palm out to refuse, the BACK when it hangs or lies on the body. (section 3)
+6. A hand with no job is `relaxed`, never `open`. (section 4)
+7. Pointing: `trueHand {kind: 'point', point: -88, palm: [180, -85]}`. (section 3)
+8. A grip closes over 3 to 5 frames as it arrives. (section 4)
+9. Do the body walk out loud, head to both feet. (section 6)
+10. Run `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>`, then look at every hand over 40 px at full size. (section 5)
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+>>>>>>> END
+
+### insert_after | .claude/skills/real-hands/SKILL.md | A02 the hanging hand
+<<<<<<< ANCHOR
+5. **Say which side of the hand we see**
+======= TEXT
+   A hand that HANGS, or is half out from the body, shows its BACK or its thumb edge, the thumb toward the body
+   (`trueHand {kind: 'relaxed', roll: 30}`). An open palm turned to the viewer on a hanging arm reads as a stiff, turned-out
+   arm: a palm toward the viewer is a gesture and needs a raised forearm (owner, Nicholas v5, 2026-12-23). A hand LAID on
+   the body (on the chest, at the belt) shows its back too: `{kind: 'rest', palm: [90, -74]}`. A figure drawn from BEHIND
+   takes `trueHand={{l: {mirror: true}, r: {mirror: true}}}`, or the thumbs are on the wrong side (Nicholas v3).
+>>>>>>> END
+
+### insert_after | .claude/skills/real-hands/SKILL.md | A03 formed limb and shoe
+<<<<<<< ANCHOR
+flesh? resting on what? what does it do when the body moves or lands?
+======= TEXT
+
+## 6b. Waiting for the owner's yes (2026-12-24): a formed limb and a formed shoe
+
+Two opt-in looks answer two lines of section 7. Both are OFF: no video uses them until the owner says yes on
+`docs/decisions/PENDING_SWITCHES.md`. Sheet to look at: comp `PeopleUpgradeSheet`, pages 2 (shoes) and 3 (limbs).
+
+- **The formed limb**, `<LampstandStyle limbs="formed">` (`limbLook: 'formed'`). The arm is ONE outline: the outer line of
+  the upper arm runs into the outer line of the forearm through a soft point (the elbow), the inner lines meet in a corner,
+  a bare forearm swells a little below the elbow, and ONE short crease appears only on an arm that is really bent (it fades
+  in between about 40 and 70 degrees; none on an arm that hangs). Straight on the stretched side, curved on the folded side.
+  Same joints and the same widths at shoulder, elbow and wrist, so solvers, hands and held things do not move.
+- **The formed shoe**, `<LampstandStyle shoes="formed">` (`shoeLook: 'formed'`). The foot is a low wedge with a flat sole, a
+  rounded toe and a heel, in the person's own `look.feet` colour; a sandal keeps its strap. Under a long robe only the
+  toes show, as a flat dark edge instead of two ovals. One family on everyone.
+- LIMITS: on a sleeved arm in a wide shot the change is small (measured on five real shots: you see it in a close crop,
+  hardly on a phone). A very short, foreshortened bone falls back to the old arm. Legs are not changed (the owner asked
+  for simple legs). A shoe on the far foot flips its direction in one frame when a turning body passes the half-way
+  angle. Nobody has watched either in a moving shot.
+>>>>>>> END
+
+### replace | .claude/skills/real-hands/SKILL.md | A04 limit: the arm
+<<<<<<< OLD
+- The ARM is a tapered tube with a shadow side.
+======= NEW
+- SEE ALSO 2026-12-24 (section 6b: an elbow form is built as the opt-in `limbs="formed"` and waits for the owner's yes): The ARM is a tapered tube with a shadow side.
+>>>>>>> END
+
+### replace | .claude/skills/real-hands/SKILL.md | A05 limit: the kneeling thighs
+<<<<<<< OLD
+- The kneeling rig's thighs (front view) are still two plain blocks of skin.
+======= NEW
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)": a robed kneel takes `kneelSoft`, and `tools/qa_rig.mjs` warns KNEEL-BOX): The kneeling rig's thighs (front view) are still two plain blocks of skin.
+>>>>>>> END
+
+### replace | .claude/skills/real-hands/SKILL.md | A06 limit: robed feet
+<<<<<<< OLD
+- Robed figures show only their feet, and those are still dark ovals under the hem.
+======= NEW
+- SEE ALSO 2026-12-24 (section 6b: a shoe with a flat sole is built as the opt-in `shoes="formed"` and waits for the owner's yes): Robed figures show only their feet, and those are still dark ovals under the hem.
+>>>>>>> END
+
+============================== body-language ==============================
+
+### insert_after | .claude/skills/body-language/SKILL.md | A10 start
+<<<<<<< ANCHOR
+# Body language — people who move like people (mastery 2, 2026-12-17)
+======= TEXT
+
+## WHAT TO DO (ten lines)
+1. Switch on `arms: 'real'` with `elbowsAtSides` and `roundShoulders` (the one switch has them on). ("How to use it")
+2. List who speaks, who listens, who waits. Nobody is a mirror image. (rule 1)
+3. Give each listener a `mannerismPlan` with `busy` windows; `holy: true` where it applies. ("How to use it")
+4. For a group use `groupMannerisms`, then `auditMannerisms` until it returns nothing. ("How to use it")
+5. Plan the speaker's hands with `gesturePlan` (fluid, asym) on the stressed words. (references/GESTURE_TIMING.md)
+6. A look that matters is a HEAD turn: `lookTurn`, so chest and hips follow by their measured share. ("Turning to look")
+7. Reach with `reachAt` (0.5 to 0.9 s). ("How to use it")
+8. A big story action comes from the pose shelf: `poseById`, started `poseHit` seconds early. (the 2026-12-19 section)
+9. Plan one hero moment and pass `checkHero`. (the 2026-12-19 section)
+10. Run `tools/qa_arm_targets.ts`, `tools/qa_silhouette.py`, `tools/qa_acting.py` and `tools/qa_motion.py`; look at full-size stills. ("Checks")
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+>>>>>>> END
+
+### replace | .claude/skills/body-language/SKILL.md | A11 rule 3 and the rest attitudes
+<<<<<<< OLD
+3. **Hands rest at the sides, not in front.**
+======= NEW
+3. SEE ALSO 2026-12-24 ("How people really stand, and rest attitudes" below: with the opt-in rest attitudes ONE hand may lie at the belt or in the fold of the mantle, never both and never floating in front): **Hands rest at the sides, not in front.**
+>>>>>>> END
+
+### replace | .claude/skills/body-language/SKILL.md | A12 rule 4 and how long an attitude lasts
+<<<<<<< OLD
+4. **Listeners are never statues.**
+======= NEW
+4. SEE ALSO 2026-12-24 ("How people really stand, and rest attitudes" below: a small self-touch every 8 to 20 s is right, but a real change of the supporting leg comes about every 30 s, so not inside a short shot): **Listeners are never statues.**
+>>>>>>> END
+
+### insert_after | .claude/skills/body-language/SKILL.md | A13 how people stand
+<<<<<<< ANCHOR
+Limits and what is still missing: docs/research/ULTRA_2026-12/06b_BODY_BEND_BUILD.md.
+======= TEXT
+
+## How people really stand, and rest attitudes (2026-12-24; the rest attitudes are opt-in until the owner says yes)
+**What was counted.** Of 1,810 people watched standing in streets and queues, 1,423 had their weight on ONE leg and 387 on
+both. One standing attitude lasted about 30 s (15 to 85 s by person), and 93 % lasted under a minute. Between changes the
+trunk and legs are almost still, while head, eyes and hands go on moving (J. W. Smith, "The Act of Standing", early 1950s;
+certain, as counted then). So: four standing people in five stand on one leg, left and right mixed; inside one shot of 3 to
+5 s nobody changes leg unless the story asks; a body that sways all the time is false. When `stance` is approved, use it
+as a HELD stance (`stance={[{at: 0, side}]}`, sides mixed across the group), not as a loop.
+
+**Rest attitudes** (`<LampstandStyle rest="natural">`, or `<LampRig rest>` on one person; OFF until the owner's yes).
+Arms that the scene leaves free (no `hands`, `hold`, named pose, walk or back view) take one of three attitudes by the
+person's `seed`: `hang` (one hand in front of the thigh, the other at the side), `gather` (one hand lies on the robe at the
+belt, the other hangs), `sling` (one hand lies in the fold of the mantle at the chest; only for a person who wears a
+mantle). The hand that lies on the body shows its BACK. An attitude is held 12 to 20 s and changes over 0.9 s. Holy
+figures only ever hang their arms. A mannerism starts from the attitude and returns to it. Code:
+`src/engine/motion/RestAttitudes.ts`. Sheet: comp `PeopleUpgradeSheet` page 1. LIMITS: no fold of cloth is drawn under the
+resting hand; two neighbours can pick the same attitude (give them different seeds and look); in a finished shot most arms
+are typed by the scene, so the switch does little there; it is no substitute for giving a hand a job.
+
+**The measure.** `python tools/qa_acting.py out/qa/<Comp>_probe.json` prints A5 TWIN ARMS: the share of screen time in which
+a person's two free arms are mirror images (WARN over 50 %). Measured: Goliath re-cut 6 %, Nicholas 36 %, Cana 55 %, the
+furnace 73 %. It also prints A6 EYES ON THE LENS (WARN over 60 %; it needs a probe made on or after 2026-12-24).
+>>>>>>> END
+
+### insert_after | .claude/skills/body-language/SKILL.md | A14 checks
+<<<<<<< ANCHOR
+no pops when a mannerism starts or ends.
+======= TEXT
+- `python tools/qa_acting.py out/qa/<Comp>_probe.json`: idle hands, clasped hands, TWIN ARMS (A5), EYES ON THE LENS (A6).
+- `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8`: besides the elbow rows it now warns BOARD-TILT (a body
+  tipped 14 degrees or more as one straight piece for 0.4 s), KNEEL-BOX, EMPTY-GRIP and BACK-VIEW (2026-12-24). Look at
+  each picture; a WARN can be right for the story.
+>>>>>>> END
+
+### append | .claude/skills/body-language/SKILL.md | A15 limits
+<<<<<<< TEXT
+## HONEST LIMITS
+- Folded arms cannot be drawn: the forearm is too short for the chest. (references/ARMS_FROM_THE_VIEWER.md)
+- The chest cannot turn by itself; use the head turn and a small body shift, until `yaw` is approved.
+- In `embrace` the near arm crosses the chest; `point` has little body behind it.
+- An arm cannot point at the camera unless you give the elbow.
+- Correct hands look small from far away, because the head is big.
+- `stance`, `turnAt` and the rest attitudes wait for the owner's yes; `stance` is too heavy for crowds.
+- None of this is proven to hold viewers. It is how a drawn person reads, checked on stills and sheets.
+>>>>>>> END
+
+============================== face-acting ==============================
+
+### insert_after | .claude/skills/face-acting/SKILL.md | A20 start
+<<<<<<< ANCHOR
+# Face acting — "the face thinks before it moves"
+======= TEXT
+
+## WHAT TO DO (ten lines)
+1. Two people talking: open references/STORY_BEATS_AND_CONVERSATION.md and use `conversation()`.
+2. Mark each person's beats on the words; at most one change per 1.5 s. (section 4)
+3. Decide: a feeling he BRINGS lands on the word; a REACTION lands about 0.2 s after the END of the word that causes it.
+4. Pick the preset from references/EXPRESSION_CATALOGUE.md. (section 4)
+5. Write the cues and a look track for the speaker and every listener. A look that matters turns the HEAD. (section 4)
+6. Pass `holy` on holy figures. (section 1)
+7. Speech: `makeFaceLife` with mouth `{mode: 'continuous'}`; never also `viseme`. (the 2026-12-17 section)
+8. Render 3 to 5 stills at the beats and one at phone size; run references/CHECKLIST.md. (section 4)
+9. Run `npx tsx src/engine/face/qa_face.ts`.
+10. Log the owner's notes in `.claude/skills/apostolic-shorts/LESSONS.md`. (section 4)
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+>>>>>>> END
+
+### append | .claude/skills/face-acting/SKILL.md | A21 eyes that show where they look
+<<<<<<< TEXT
+## Where a person looks (2026-12-24)
+**The head carries the look.** A viewer reads another person's EYE direction only on the face he is watching (within about
+4 degrees of where he looks); HEAD direction is read everywhere in the picture (Loomis and others, Perception 37, 2008;
+strong). Our own lessons already said it ("pupils alone are invisible", Nicholas build). So: a look that matters is shown
+with `turn`, `pitch` or `tilt`; listeners and background people look with the head; an eye-only glance is for the face
+that the shot is about. Eyes on the lens only when the person speaks to the viewer: `python tools/qa_acting.py` prints the
+share as A6 EYES ON THE LENS (WARN over 60 %).
+
+**Eyes that show where they look** (`<LampstandStyle gaze="read">`, `gazeLook: 'read'`; OFF until the owner's yes). People
+read a look from the DARK part of the eye against the light part (Ricciardelli and others, Cognition 77, 2000; strong), and
+our eye is one dark oval with nothing light beside it. With the switch, a clear look aside or up (the scene's `aim` or
+`lookX` / `lookY` of 0.2 or more) slides the dark eye inside its outline and opens a sliver of white on the other side;
+a look down brings the upper lid down a little instead. Straight ahead nothing changes. Never on blind eyes, and no white
+under a lowered lid (a grieving or half-shut eye stays dark). Sheet: comp `PeopleUpgradeSheet` page 0. LIMITS: with the
+head still, a side look with white can read as a sly side-eye, so turn the head too when the look matters; the white
+changes the eye the owner chose on 2026-11-30, but only while a person looks aside; nobody has watched it in motion.
+
+**Listeners.** A listener repeats the slow part of the speaker's head movement, smaller, about 18 frames later, and nods
+small and quick about a fifth of the listening time (a speaker: a tenth). What builds contact is that each nod is tied to
+what the speaker is doing at that moment: never loop a nod (Hale and others 2020; Gratch and others 2007; strong).
+`conversation()` does not do this by itself yet: key the nods to the speaker's stressed words by hand.
+
+**The talking mouth, finer than our old rule.** Inside a sentence the mouth leads the sound by 1 to 2 frames; after a
+silence by 4 to 6. No mouth shape lasts under 3 frames at 30 fps. At the end of a phrase the mouth stays open 2 to 3 frames
+into the silence, unless the phrase ends in M, P or B (Schwartz and Savariaux 2014; Aneja and Li 2019; strong). The
+lip-sync data is not filtered this way yet.
+>>>>>>> END
+
+### append | .claude/skills/face-acting/SKILL.md | A22 limits
+<<<<<<< TEXT
+## HONEST LIMITS
+- A bearded man's mouth is almost invisible on a phone; act with brows, lids and head. (references/PHONE_READABILITY.md)
+- Veils and fringes hide raised brows and forehead lines.
+- Small signs (corner lifts, cheek folds, a lip press) do not carry in a medium shot or wider.
+- A face under about 60 px carries only the big expressions.
+- A correct one-frame eye jump may be flagged by `qa_motion.py` as M4. (references/EYES_AND_SPEECH.md)
+- Beats of human weakness play at 60 % on a holy figure. (references/STORY_BEATS_AND_CONVERSATION.md)
+- No study we could find tests a solid dark cartoon eye. The gaze findings are carried over from real eyes by reasoning.
+>>>>>>> END
+
+### insert_after | .claude/skills/face-acting/references/CHECKLIST.md | A23 where the eyes look
+<<<<<<< ANCHOR
+Nobody seems to talk on narration lines
+======= TEXT
+- [ ] Each person looks at the person or thing the line is about, and the HEAD agrees (`turn` / `pitch`): pupils alone are
+      not seen at our sizes. Eyes on the lens only when the person speaks to the viewer (`qa_acting.py` row A6).
+>>>>>>> END
+
+============================== animation-physics ==============================
+
+### insert_after | .claude/skills/animation-physics/SKILL.md | A30 start
+<<<<<<< ANCHOR
+# Animation physics — the master class (owner, 2026-12-08)
+======= TEXT
+
+## WHAT TO DO (ten lines)
+1. List the actions in the beat: who moves, what they touch, what they feel.
+2. Open the file that covers each one; ALWAYS 04 when a hand touches anything. ("The files")
+3. A walk of more than two steps: `planRoute`, `routeAt`, `locoRig`. Other whole-body actions: references/08_MOTION_LIBRARY.md.
+4. A body that folds or is seen from a new side (a deep bow, a prostration, a crawl, a robed kneel, a back view) is its own
+   drawing with the same head: references/03 "FOLDED BODIES AND BACK VIEWS (2026-12-24)".
+5. Block the key poses as stills first: weight over the feet, hands ON the object.
+6. Held things: a plan from `src/engine/hands/TwoHands.ts`. (references/09 section 7)
+7. Arms: the natural solver (on in `LampRig`); check typed targets with `tools/qa_arm_targets.ts`. (references/07 sections 1, 1a)
+8. Take the times from the newest table and land the key pose on the stressed word. (references/03, last numbered section)
+9. Add what hangs and trails, 2 to 6 frames late, then go through references/06_CHECKLIST.md on full-size stills.
+10. Run `python tools/qa_motion.py draft.mp4`, the rig audit (`tools/qa_rig.mjs`), and `tools/qa_walk.ts` when someone walks.
+
+On every draft with a person, walk the one-page people card: `references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: see "Who owns which rule (2026-12-24)" below.
+>>>>>>> END
+
+### append | .claude/skills/animation-physics/SKILL.md | A31 unusual positions, checked by tool
+<<<<<<< TEXT
+## Bodies in unusual positions and back views: checked by tool (2026-12-24)
+Five fresh reviewers of the Nicholas video agreed most on these faults: a kneeling body that is a box on a bell, a bow that
+tips like a board, the same man unrecognisable from behind, a catching hand that closes on nothing. The fixes were known
+but written only in CLAUDE.md. They now live in references/03 "FOLDED BODIES AND BACK VIEWS (2026-12-24)", and
+`node tools/qa_rig.mjs out/qa/<Comp>_probe.json` warns on each (WARN rows; they change no result that passed before):
+
+| Row | It fires when | Measured on our videos |
+|---|---|---|
+| BOARD-TILT | a body leans 14 to 75 degrees as ONE straight piece for 0.4 s or more | the furnace 2.4 to 3.3 s: a man thrown as one straight 23-degree piece |
+| KNEEL-BOX | a kneeling figure is drawn as a body with its lower part hidden and is wider than it is tall | the Forgive king rebuild and the hero-moment test (ratio 0.48 to 0.51; a standing figure is 0.94 to 1.00) |
+| EMPTY-GRIP | a hand is closed (`grip`, `hug`, `pinch`) with no `hold` for 0.5 s or more | five cases in the four newest videos, all things the scene draws beside the hand |
+| BACK-VIEW | a bearded figure is seen from behind without `beardRear`, or a back-view hand is not mirrored | needs a probe made on or after 2026-12-24 |
+
+LIMITS: a long robe that kneels through `CharacterRig` records no kneel and is not caught; a thing drawn by the scene next
+to a closed hand is reported until it is passed as `hold`; the rows read the rig's numbers, not the pixels.
+>>>>>>> END
+
+### append | .claude/skills/animation-physics/SKILL.md | A32 who owns which rule
+<<<<<<< TEXT
+## Who owns which rule (2026-12-24)
+Seventeen rules about people are written out in more than one skill. ONE text owns each; the other copies are short
+reminders. When two copies differ, the owner below wins; when you change a rule, change it THERE.
+
+| Rule | Owner |
+|---|---|
+| Blinks: shape, rate, triggers | face-acting/references/EYES_AND_SPEECH.md "Blinks" |
+| Eyes, then head, then body | body-language/SKILL.md "Turning to look" |
+| Joints start late one after another | biomechanical-acting/SKILL.md section 2 (the owner's numbers) |
+| Elbow and shoulder limits | animation-physics/references/07, sections 0 to 1a |
+| Contact, wrap, layers of a held thing | animation-physics/references/04, Parts A and C |
+| Use a hand plan | animation-physics/references/09, section 7 |
+| Hand switches and hand size | real-hands/SKILL.md section 2 |
+| The full-size finger check | real-hands/SKILL.md section 5 |
+| The reverence guard for faces | face-acting/references/FACE_ANATOMY_FACS.md section 4 |
+| Walk numbers and walk code | animation-physics/references/03, "REAL NUMBERS AND THE PLANNED WALK" |
+| Listeners are never statues | body-language/SKILL.md rule 4 (the body); face-acting STORY_BEATS section 2 (the face) |
+| Hanging and trailing things | motion-lab/SKILL.md section 2 |
+| How to use `qa_motion.py` | motion-lab/SKILL.md section 4 |
+| Speed of a face change | face-acting/references/TIMING.md |
+| Weight on one leg, how people stand | body-language/SKILL.md "Weight on one leg" and "How people really stand" |
+| The talking mouth | face-acting/references/EYES_AND_SPEECH.md "Mouth while talking" |
+| Palm or back of the hand | animation-physics/references/07, section 1b |
+>>>>>>> END
+
+### append | .claude/skills/animation-physics/SKILL.md | A33 limits
+<<<<<<< TEXT
+## HONEST LIMITS
+- A hand cannot get above the head or onto the crown. (references/07 section 0)
+- The arm solver does not choose the hand's target for you.
+- There is no true profile head in the 3/4 mode; a profile needs its own drawing.
+- Bowing past about 55 degrees in the library makes the far shoulder float: a deep bow is its own side-view drawing.
+- The library's sitting and kneeling times are quicker than real people. (references/08)
+- `tools/qa_pose.ts` checks only named poses; the rig audit reads the solved rig.
+- References 01 to 06 carry no date of their own (2026-12-08). Where they differ from a dated section, the dated one wins.
+>>>>>>> END
+
+### append | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | A34 folded bodies and back views
+<<<<<<< TEXT
+## FOLDED BODIES AND BACK VIEWS (2026-12-24)
+The rule: **a rig that is tipped over or squashed is never a new view.** A body that folds, or is seen from a side the
+drawing does not have, is its OWN drawing, with the SAME head code so the person stays the person and the face still acts.
+Studios that work with cut-out rigs do the same (Archer puts one head rig on every drawn body; a feature crew calls
+knowing when to redraw the core skill: docs/research/TOPTIER_2026-12/04_PEOPLE_RESEARCH.md, finding 10; strong).
+
+**Draw it new when any ONE is true** (our working test, our guess): the torso leans more than about 25 degrees; a thigh
+lifts toward level; the outline gets a new part in front (knees, the back, the soles); the camera sees a side the current
+drawing does not have. Otherwise use the rig. Only the first 3 degrees of a lean tip the whole body; the rest is head and
+upper back.
+
+| Position | Use | Never |
+|---|---|---|
+| A robed figure kneels | `kneelSoft` on `<BodyActor>` (a drawn rounded lap that grows out of the standing robe) | the robe squashed to a box with a round cap on top |
+| A short tunic kneels | `kneelLegs` (+ `kneelTip` to fall from the knees) | the long-robe pool |
+| A deep bow, a prostration, a crawl | a SIDE-VIEW drawing: a back that rounds, hands that reach the ground first, one smooth leg from hip to ankle, a foot that turns about its toes (models `src/nicholas/NicholasBow.tsx`, `NicholasRun.tsx`); check it on a pose sheet first | the front rig rotated about the hips |
+| A body lying from its knees | the shot draws the lower legs and feet (`kneelCaps={false}`) | a body that ends at the knees |
+| A man seen from behind | look field `beardRear: 'full'` (the beard leaves the ear and follows the jaw to the collar); `trueHand={{l: {mirror: true}, r: {mirror: true}}}`; a mantle is ONE cloth from the crown down the back | a round tuft under the head; front-view hands, thumbs on the wrong side |
+| A hood that comes off | it falls back and DOWN behind the head, drawn before the figure | anything that rises above a holy head |
+| A person seen through a window or a door | clipped to BOTH faces of the wall (the outer face AND the inner face, two nested clips) | clipped to the outer edge only: the body is painted over the sill |
+
+**A second drawing of a person is checked against his FRONT view, feature by feature, before it is used:** where the hair
+ends, where the beard STARTS (at the ears) and how wide it is, the moustache's tone, the ears, the clothes, the shoes; and
+again in the pose's extreme (a head turned down shows the jaw as its biggest shape).
+
+**The checks.** `node tools/qa_rig.mjs out/qa/<Comp>_probe.json` warns BOARD-TILT (a body tipped 14 degrees or more as one
+straight piece), KNEEL-BOX (a kneel that is a box), EMPTY-GRIP (a closed hand with nothing in it) and BACK-VIEW (a back view
+without `beardRear` or mirrored hands). Each prints a boxed picture: look at it.
+
+LIMITS: the checks read the rig's numbers, so a folded body drawn by the shot itself is not judged; a long robe kneeling
+through `CharacterRig` is not caught; the 25-degree line is our guess.
+>>>>>>> END
+
+### append | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | A35 a person behind an opening
+<<<<<<< TEXT
+
+**A person seen through an opening (a window, a door, an arch), 2026-12-23:** he is clipped to BOTH ends of the opening,
+the wall's outer face AND its inner face (two nested clips at the wall's two depths). Clipped to the outer edge alone, the
+body is painted over the sill's top and front. When the true cut hides more of the person than you want, move the
+OPENING (a sill 10 cm lower), never the camera. Look for it in every shot that sees that wall (Nicholas v5).
+>>>>>>> END
+
+### append | .claude/skills/animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md | A36 back views
+<<<<<<< TEXT
+## Back views (2026-12-24)
+A bearded man from behind, mirrored back-view hands, and checking a second drawing against the front view: see
+03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)". `tools/qa_rig.mjs` warns BACK-VIEW.
+>>>>>>> END
+
+============================== biomechanical-acting ==============================
+
+### insert_after | .claude/skills/biomechanical-acting/SKILL.md | A40 start
+<<<<<<< ANCHOR
+# Biomechanical Character Acting & Facial Physics Standard
+======= TEXT
+
+## WHAT TO DO (ten lines)
+1. Move the hips first, then the shoulders. (section 2)
+2. Start each joint later than the one above: 0, +2, +4, +6 frames. (section 2)
+3. Wind up an arm gesture 3 to 5 frames the other way. (section 2)
+4. Send hands on arcs, never straight lines. (section 2)
+5. Overshoot 5 to 8 % and settle; none on holy figures. (section 2)
+6. Change the face 4 to 8 frames before a character's OWN line. (section 1)
+7. Snap the eyes, then hold; blink on a head turn over 20 degrees. (section 1)
+8. Never `Easing.linear` on a limb or a face.
+9. Name ONE leading part for each important move and give it one in-between pose that is not halfway. (the 2026-12-24 section)
+10. Check with `npx --yes tsx tools/qa_biomech.ts` and the sheets `BioBodyTest` and `BioFaceTest`.
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+>>>>>>> END
+
+### append | .claude/skills/biomechanical-acting/SKILL.md | A41 newer evidence and limits
+<<<<<<< TEXT
+## 2026-12-24: what newer evidence adds (the owner's rules above are unchanged)
+- **A stagger alone does not give weight.** Shifting each part's start by a frame or two gives overlap only at the END of
+  a move, and often a hitch. Weight comes from the body changing SHAPE on the way: the spine bends away from the direction
+  of travel, head and arms trail. So keep the stagger of section 2, and add: every important move names ONE leading part
+  (it may lead by 10 frames or more) and has one in-between pose that is not halfway between its two ends (Keith Lango,
+  2009; Lighthouse Studios on The Cuphead Show!, 2022; strong).
+- **Standing still is mostly still.** People watched standing kept one attitude about 30 s (93 % under a minute); between
+  changes the trunk and legs hardly move while head, eyes and hands do (J. W. Smith, early 1950s; certain, as counted). The
+  rig's weight shift every 4 to 6 s is a small sway and stays; a real change of the supporting leg belongs to the story,
+  not to a clock, and not inside a shot of 3 to 5 s.
+- **A slow walk does not twist.** Below about 0.5 m/s the chest nearly follows the hips and the arms do not swing one
+  against the other (gait review, 2021; strong). A solemn or processional walk keeps the arms nearly still.
+Sources and what is not known: docs/research/TOPTIER_2026-12/04_PEOPLE_RESEARCH.md.
+
+## HONEST LIMITS
+- The rig's own limits (no separate hip and shoulder bones, a flinch that is only the head sinking, a jaw that cannot slide
+  back, no robed figure has ever run on screen) are listed under "How to use it in code" above.
+- The frame counts above are the owner's standard and were not measured on our own figures; where a later, measured table
+  exists (walks, sitting, kneeling, blinks) the lines above carry a pointer to it.
+>>>>>>> END
+
+============================== motion-lab ==============================
+
+### insert_after | .claude/skills/motion-lab/SKILL.md | A50 start
+<<<<<<< ANCHOR
+# Motion Lab — measure it, film it, simulate it, check it (2026-12-10)
+======= TEXT
+
+## WHAT TO DO (nine lines)
+1. Pick the 1 to 3 actions the video's meaning rests on. (section 1)
+2. Ask for a phone clip if one would help (references/FILMING_REFERENCE.md). (section 1)
+3. Run `python tools/ref_motion.py clip.mp4 --name <beat> --sheet out/ref_<beat>.png`; look at the sheet. (section 1)
+4. Drive the rig with `refAt()`, or key by the times it prints. (section 1)
+5. Things that hang: `chainAt`, never a sine. (section 2)
+6. Things that hit each other: bake them, `npx tsx tools/bake_physics.ts`. (the 2026-12-19 section)
+7. A fast limb: `<SubframeBlur>`, only on the moving part. (section 3)
+8. Measure: `python tools/qa_motion.py draft.mp4 --plot out/motion.png`, with `--shake`, `--freeze` and `--probe`. (section 4)
+9. Look at every frame it names. Fix the video or fix the check. (section 4)
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+>>>>>>> END
+
+### replace | .claude/skills/motion-lab/SKILL.md | A51 setup line
+<<<<<<< OLD
+- Setup (new container): `pip install --break-system-packages mediapipe`
+======= NEW
+- SEE ALSO 2026-12-24 (HONEST LIMITS below: this line is for the Linux cloud; on the owner's Windows PC mediapipe is not installed, so `tools/ref_motion.py` cannot run there yet): Setup (new container): `pip install --break-system-packages mediapipe`
+>>>>>>> END
+
+### append | .claude/skills/motion-lab/SKILL.md | A52 limits
+<<<<<<< TEXT
+## HONEST LIMITS
+- Filmed reference gives no fingers and no faces. (references/FILMING_REFERENCE.md)
+- Two people touching must be filmed one at a time.
+- Very fast spins are not tracked. It is reference, not motion capture.
+- On the owner's Windows PC mediapipe is not installed (checked 2026-12-24): the reference tool needs
+  `python -m pip install mediapipe` first. Not done: nobody has sent a clip yet.
+- Blur multiplies the render time and does not work on the 3D canvas.
+- Without `--probe` the camera is guessed from pixels, and a key word or a big figure can be called a jump. (section 4)
+- Cloth on the characters is opt-in and waits for the owner's yes.
+>>>>>>> END
+
+============================== pro-look ==============================
+
+### insert_after | .claude/skills/pro-look/SKILL.md | A60 start
+<<<<<<< ANCHOR
+# Pro Look — make the same characters and sets read like a several-hundred-thousand-subscriber channel
+======= TEXT
+
+## WHAT TO DO (five lines)
+1. STOP: the shading and the line treatment wait for the owner's yes. Do not wrap a video in `<ProLook>`. (docs/RULES_CURRENT.md, "switches that are still OFF")
+2. Light figures with the one light plan instead (`<Lit plan at>`): that one is approved.
+3. Use section 4 today: fill empty dark areas, break brown on brown, no cards in boxes, no flat far planes, no seams.
+4. To show the owner the look: comp `ProLookCompare`, and decision sheet 02 in `docs/decisions/PENDING_SWITCHES.md`.
+5. After his yes: section 1 to switch it on, then the rules in section 3.
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+>>>>>>> END
+
+### insert_after | .claude/skills/pro-look/SKILL.md | A61 waiting
+<<<<<<< ANCHOR
+## 1. Turn it on (one line)
+======= TEXT
+WAITING (2026-12-24): this section is for AFTER the owner's yes. Until then no video is wrapped in `<ProLook>`
+(docs/RULES_CURRENT.md "Added 2026-12-20 (Ultra Upgrade): newer rules that win, and switches that are still OFF").
+>>>>>>> END
+
+### insert_after | .claude/skills/pro-look/SKILL.md | A62 what a real shot showed
+<<<<<<< ANCHOR
+in the sky at x ≈ 210) — check every shot edge.
+======= TEXT
+
+## 4b. What a real shot and newer evidence say (2026-12-24)
+- **Seen on a finished close shot** (the furnace, 19.0 s, decision sheet 02): the face shading gets softer, which is
+  pleasant; but the line treatment lays a soft dark band OUTSIDE the outline on the shadow side, so the crisp line of the
+  channel's look reads slightly out of focus, and two tiny white specks appeared at the end of a headband. Recommended to
+  the owner: keep it off until a version without the outer band has been seen beside it.
+- **How artists really vary a line** (Goodwin, Vollick, Hertzmann, NPAR 2007; strong): thicker for bigger and nearer forms
+  (torso over legs over arms over fingers), thinner toward the light, thicker under a form; INSIDE lines taper at their
+  ends, the OUTER contour mostly does not. That disagrees with thickening and softening the outer line. Not built.
+- **Where one shadow tone goes** (Gurney 2010; certain): its edge sits on the turning line of each part, at right angles
+  to the light, not at an even distance from the outline; with a second tone to spend, spend it on CONTACTS (under the
+  chin and beard, a sleeve round the wrist, an arm on the body, the hem over the feet). Not built.
+>>>>>>> END
+
+============================== tool-handling ==============================
+
+### insert_after | .claude/skills/tool-handling/SKILL.md | A70 start
+<<<<<<< ANCHOR
+# Tool handling — "the hands follow the tool"
+======= TEXT
+
+## WHAT TO DO (ten lines)
+1. Find the object's card in references/TOOL_CARDS.md and read all of it.
+2. Put the object in the world first, at the size of the hands. (section 2)
+3. Lower the work surface so the forearms slope down (k about 0.66). (section 2)
+4. Get both hands from a plan (`shaftHold`, `jarHold` ...) and read `plan.notes`. (section 4b)
+5. A person working a thing over time: a touch from `src/engine/contact/Touch.ts`. (section 4c)
+6. Give each hand its own job. (section 3)
+7. Draw what connects them: rope, strap, chain. (section 4)
+8. Layer: body, surface, object, arms. Pass the object as `hold` so the checks can see it. (section 2)
+9. Let the body move with the stroke. (section 2)
+10. Run `tools/qa_fingers.mjs`, `tools/qa_contact.ts` and the rig audit; crop the hands at the start, middle and end. (section 5)
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+>>>>>>> END
+
+### append | .claude/skills/tool-handling/SKILL.md | A71 empty grips and limits
+<<<<<<< TEXT
+## 6. A hand that closes on nothing (2026-12-24)
+`node tools/qa_rig.mjs out/qa/<Comp>_probe.json` now warns EMPTY-GRIP: a hand in a closed shape (`grip`, `hug`, `pinch`)
+with no `hold` for half a second or more. A catching hand that closes on air was one of the faults five fresh reviewers
+agreed on. Every thing a hand holds is passed through `hold={{l, r}}` or a hand plan, so the check can see it. A thing that
+the scene draws beside a closed hand is reported too: pass it as `hold`, or say in one line that it is held by the scene.
+Taking hold of a PERSON: the hand library's `hug` shape, placed by its PALM (closed on an arm
+`{...HAND_SHAPES.hug, grip: 0.6, flex: 12}`, laid on a shoulder `grip: 1.5`), never a fist placed by its wrist.
+
+## HONEST LIMITS
+- The big head puts the shoulder at about 1.0 m, and an arm reaches only about 0.47 m. (section 1)
+- A real-size bench sits at shoulder height on this rig, so benches are drawn lower than life.
+- When a plan warns in `plan.notes`, the arm cannot reach: move the feet, not the arm.
+- Hands cannot go above the head: no overhead swing, no hand on a helmet's crown.
+- The numbers can pass while the picture is wrong (a palm on the man's own chest). Look at it.
+>>>>>>> END

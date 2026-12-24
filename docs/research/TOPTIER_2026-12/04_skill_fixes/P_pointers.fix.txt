@@ -1,0 +1,628 @@
+People skills: POINTERS on the lines that lose (top-tier task 4, 2026-12-24). Format: top of tools/apply_skill_fixes.py.
+Made by a script from the audit of the eight people skills; every old line was read before its pointer was written.
+Nothing is deleted or moved: a pointer is put in front of the old words (REPLACED = the named text wins; SEE ALSO = both
+hold, the named text says when). The row id is the file and the line number as they were on 2026-12-24.
+Check: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P01 AP01:62
+<<<<<<< OLD
+| Walking step (normal) | 15–16 (two steps ≈ 1 s) |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"): Walking step (normal) | 15–16 (two steps ≈ 1 s) |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | P02 AP03:10
+<<<<<<< OLD
+**Key poses per step (one step = 15–16 f at a normal 1.4 m/s; a stride = two steps):**
+======= NEW
+REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"): **Key poses per step (one step = 15–16 f at a normal 1.4 m/s; a stride = two steps):**
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | P03 AP03:34
+<<<<<<< OLD
+| Normal | 15–16 f | as above |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"): Normal | 15–16 f | as above |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P04 AP01:170
+<<<<<<< OLD
+- **Hand size:** palm length ≈ fingers length; whole hand ≈ face height chin→hairline (≈ 0.75–0.8 of the head height);
+======= NEW
+- REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with a hand in it"): **Hand size:** palm length ≈ fingers length; whole hand ≈ face height chin→hairline (≈ 0.75–0.8 of the head height);
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | P05 AP04:119
+<<<<<<< OLD
+   - the hand is about 0.75–0.8 of the head height;
+======= NEW
+   - REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with a hand in it"): the hand is about 0.75–0.8 of the head height;
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/06_CHECKLIST.md | P06 AP06:32
+<<<<<<< OLD
+☐ Arms are not stretched to reach; hands are ~0.75–0.8 head height; limbs sized to the person (children, babies)
+======= NEW
+REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with a hand in it"): ☐ Arms are not stretched to reach; hands are ~0.75–0.8 head height; limbs sized to the person (children, babies)
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/09_HANDS_MASTERY.md | P07 AP09:28
+<<<<<<< OLD
+Never scale a hand up "so it reads" — frame closer instead.
+======= NEW
+REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with a hand in it"; `handSize: 1.15` for a full body is in the one switch): Never scale a hand up "so it reads" — frame closer instead.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P08 AP01:51
+<<<<<<< OLD
+| Blink (close 2, closed 1–2, open 3) | 6–8 |
+======= NEW
+| REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Blinks"): Blink (close 2, closed 1–2, open 3) | 6–8 |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P09 AP01:104
+<<<<<<< OLD
+- **Blink on big turns.** Humans almost always blink during a head turn of more than ~30°: the blink starts with the turn.
+======= NEW
+- REPLACED 2026-12-24 (see biomechanical-acting/SKILL.md "1. Facial Muscle Physics & Micro-Expressions (FACS Timing Rules)"; the owner's own number: a blink on a HEAD turn over 20°; 33° is the figure for a jump of the GAZE): **Blink on big turns.** Humans almost always blink during a head turn of more than ~30°: the blink starts with the turn.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P10 AP01:198
+<<<<<<< OLD
+- **Idle list for anyone on screen (always on):** breathing · blinks every 2–6 s (calm slower, anxious faster, some
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Blinks"): **Idle list for anyone on screen (always on):** breathing · blinks every 2–6 s (calm slower, anxious faster, some
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P11 AP02:31
+<<<<<<< OLD
+- Rate: calm 8–12 per minute (every 5–7 s); talking 20–25 per minute; anxious/lying 30–50; concentrating/reading 3–8;
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Blinks"): Rate: calm 8–12 per minute (every 5–7 s); talking 20–25 per minute; anxious/lying 30–50; concentrating/reading 3–8;
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P12 AP02:33
+<<<<<<< OLD
+- Shape: close in 2 f (upper lid drops fast, lower lid rises a hair), closed 1–2 f, open in 3–4 f (slower). Long blinks
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Blinks"): Shape: close in 2 f (upper lid drops fast, lower lid rises a hair), closed 1–2 f, open in 3–4 f (slower). Long blinks
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P13 AP02:35
+<<<<<<< OLD
+- Blink on head turns > 30°, at the start of a thought, on shocks (a startle blink at the moment of the stimulus), at
+======= NEW
+- REPLACED 2026-12-24 (see biomechanical-acting/SKILL.md "1. Facial Muscle Physics & Micro-Expressions (FACS Timing Rules)"; the owner's own number: a blink on a HEAD turn over 20°; 33° is the figure for a jump of the GAZE): Blink on head turns > 30°, at the start of a thought, on shocks (a startle blink at the moment of the stimulus), at
+>>>>>>> END
+
+### replace | .claude/skills/biomechanical-acting/SKILL.md | P14 BA:37
+<<<<<<< OLD
+  - **Anticipation (`3–5 frames`):** Before pointing, raising a hand, or lunging forward, pull the limb `10–15%` in the *opposite* direction.
+======= NEW
+  - SEE ALSO 2026-12-24 (animation-physics/references/01_BODY_MECHANICS.md "Part A — The 15 laws of believable motion"; for a WHOLE-BODY action the wind-up grows with the action; this line is the value for an ARM GESTURE): **Anticipation (`3–5 frames`):** Before pointing, raising a hand, or lunging forward, pull the limb `10–15%` in the *opposite* direction.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P15 AP02:15
+<<<<<<< OLD
+- **Onset → apex → hold → offset.** Genuine emotions: onset 0.3–0.5 s (9–15 f), hold 0.5–4 s, offset slower (0.5–1.5 s).
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/TIMING.md "Tempo (how a preset arrives)"): **Onset → apex → hold → offset.** Genuine emotions: onset 0.3–0.5 s (9–15 f), hold 0.5–4 s, offset slower (0.5–1.5 s).
+>>>>>>> END
+
+### replace | .claude/skills/face-acting/references/FACE_ANATOMY_FACS.md | P16 FACS:39
+<<<<<<< OLD
+- A felt expression takes ~0.5–0.75 s to arrive and fades SLOWER than it came. A posed / social one is faster and even
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/TIMING.md "Tempo (how a preset arrives)"): A felt expression takes ~0.5–0.75 s to arrive and fades SLOWER than it came. A posed / social one is faster and even
+>>>>>>> END
+
+### replace | .claude/skills/biomechanical-acting/SKILL.md | P17 BA:50
+<<<<<<< OLD
+  - **Stumble/Fall:** Hips drop first (`gravity acceleration: frame^2`), arms windmill upward for balance, and body impacts with a `3-frame` squash compression + camera micro-shake.
+======= NEW
+  - REPLACED 2026-12-24 (see animation-physics/references/01_BODY_MECHANICS.md "Part A — The 15 laws of believable motion"; at most 5 %, none on holy figures): **Stumble/Fall:** Hips drop first (`gravity acceleration: frame^2`), arms windmill upward for balance, and body impacts with a `3-frame` squash compression + camera micro-shake.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/06_CHECKLIST.md | P18 AP06:31
+<<<<<<< OLD
+☐ Elbows point down/back; no chicken wings, no T-poses, no arms glued straight
+======= NEW
+SEE ALSO 2026-12-24 (animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "1a. The natural arm solver (2026-12-18, Ultra T09) — on in `LampRig`"; from the front the elbows sit at the body's SIDES; the solver does it, the check is still done by eye): ☐ Elbows point down/back; no chicken wings, no T-poses, no arms glued straight
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md | P19 AP07:93
+<<<<<<< OLD
+- THE RULE: every new Christian-channel video sets `hands: 'defined'` in its `CharacterStyleContext` (with `eyeTurn:
+======= NEW
+- REPLACED 2026-12-24 (see real-hands/SKILL.md "2. How to switch it on"; the flesh look from the one switch replaces the ink lines between the fingers): THE RULE: every new Christian-channel video sets `hands: 'defined'` in its `CharacterStyleContext` (with `eyeTurn:
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/09_HANDS_MASTERY.md | P20 AP09:24
+<<<<<<< OLD
+| `handStock` | 1.3 (default) | broader palm + thicker fingers to match our tube arms; 1 = anatomical |
+======= NEW
+| REPLACED 2026-12-24 (see real-hands/SKILL.md "2. How to switch it on"; the flesh look uses `handStock: 1.16`): `handStock` | 1.3 (default) | broader palm + thicker fingers to match our tube arms; 1 = anatomical |
+>>>>>>> END
+
+### replace | .claude/skills/biomechanical-acting/SKILL.md | P21 BA:22
+<<<<<<< OLD
+  - **Audio-Driven Head & Jaw Coupling:** Drive subtle vertical head nods (`±1.5°`) and jaw openness directly from voiceover RMS amplitude (`useAudioData`), delayed by `1 frame` behind the audio transient.
+======= NEW
+  - REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Mouth while talking"; the narrator's loudness is not the character's speech: a mouth moves only on the character's OWN words): **Audio-Driven Head & Jaw Coupling:** Drive subtle vertical head nods (`±1.5°`) and jaw openness directly from voiceover RMS amplitude (`useAudioData`), delayed by `1 frame` behind the audio transient.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P22 AP02:193
+<<<<<<< OLD
+- Mouths move ONLY on that character's own words (Rhubarb visemes A–H, X; channel rules decide who speaks).
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Mouth while talking"; still true: only on the character's own words; what changed is HOW: the continuous mouth, never `viseme` as well): Mouths move ONLY on that character's own words (Rhubarb visemes A–H, X; channel rules decide who speaks).
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | P23 AP04:137
+<<<<<<< OLD
+| **Pen / quill** | tripod grip, the shaft resting in the thumb web pointing back over the knuckle | on the paper; the forearm rests on the desk, the other hand flat holding the paper | the wrist and fingers write, the elbow barely moves |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "3. Which shape for which action"; a reed pen, never a quill): **Pen / quill** | tripod grip, the shaft resting in the thumb web pointing back over the knuckle | on the paper; the forearm rests on the desk, the other hand flat holding the paper | the wrist and fingers write, the elbow barely moves |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P24 AP02:57
+<<<<<<< OLD
+- Holy figures: `warm`/gentle (closed or barely open smile, soft eyes), never a laugh.
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/SKILL.md "2. The acting rules"; Christ barely smiles: warm eyes and cheeks, the mouth almost level): Holy figures: `warm`/gentle (closed or barely open smile, soft eyes), never a laugh.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P25 AP02:102
+<<<<<<< OLD
+- Holy figures: righteous anger = level, lowered brows (holy zeal), firm closed mouth, strong decisive body, still
+======= NEW
+- SEE ALSO 2026-12-24 (face-acting/references/EXPRESSION_CATALOGUE.md, row `holyZeal`; the one exception to level brows: at the Temple (Mark 3:5, John 2:17) the preset `holyZeal` knits the brows and He is clearly angry, never a snarl or an open mouth; every other holy face keeps its inner brows at or above level): Holy figures: righteous anger = level, lowered brows (holy zeal), firm closed mouth, strong decisive body, still
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/06_CHECKLIST.md | P26 AP06:51
+<<<<<<< OLD
+☐ Channel rules: holy figures pass the reverence guard (no snarl, smirk, laugh, terror; inner brows never below level)
+======= NEW
+SEE ALSO 2026-12-24 (face-acting/references/EXPRESSION_CATALOGUE.md, row `holyZeal`; the one exception to level brows: at the Temple (Mark 3:5, John 2:17) the preset `holyZeal` knits the brows and He is clearly angry, never a snarl or an open mouth; every other holy face keeps its inner brows at or above level): ☐ Channel rules: holy figures pass the reverence guard (no snarl, smirk, laugh, terror; inner brows never below level)
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/08_MOTION_LIBRARY.md | P27 AP08:35
+<<<<<<< OLD
+| `walk` + styles | ∞ | planted stride; root speed = foot speed (no skate). normal 110 u/s 1.8 steps/s · brisk 170/2.3 · stroll 80/1.5 · elder 62/1.75, short steps, lean 5°, crouch · weary · grief (head 0.42 down, no arm swing) · procession (55/1.3, arms still) · cautious (lift 18, crouch) · limp (`limp` warps the phase: short stance on the bad leg + a dip) · burdened · crossBearer (lean 9°, uneven) | 60/40 stance/swing; elders 103–112 steps/min, shorter steps; antalgic gait shortens stance on the painful side |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; more than two steps: plan the walk with `planRoute`): `walk` + styles | ∞ | planted stride; root speed = foot speed (no skate). normal 110 u/s 1.8 steps/s · brisk 170/2.3 · stroll 80/1.5 · elder 62/1.75, short steps, lean 5°, crouch · weary · grief (head 0.42 down, no arm swing) · procession (55/1.3, arms still) · cautious (lift 18, crouch) · limp (`limp` warps the phase: short stance on the bad leg + a dip) · burdened · crossBearer (lean 9°, uneven) | 60/40 stance/swing; elders 103–112 steps/min, shorter steps; antalgic gait shortens stance on the painful side |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P28 AP01:64
+<<<<<<< OLD
+| Slow/old walk step | 20–24 |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; keep the rhythm, SHORTEN the step): Slow/old walk step | 20–24 |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | P29 AP03:36
+<<<<<<< OLD
+| Slow / tired / old | 20–28 f | short steps, feet barely lift (shuffle), head down, knees bent, maybe a staff (3-point gait: staff then weak leg then strong leg) |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; keep the rhythm, SHORTEN the step): Slow / tired / old | 20–28 f | short steps, feet barely lift (shuffle), head down, knees bent, maybe a staff (3-point gait: staff then weak leg then strong leg) |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/08_MOTION_LIBRARY.md | P30 AP08:38
+<<<<<<< OLD
+| `kneelDown` | 1.1 (elder ×1.4) | eyes down → lunge, back knee to the floor → other knee → hips settle on the heels; drop 104 u | fall-recovery literature: lunge → one knee → both |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/08_MOTION_LIBRARY.md "New actions (Ultra T13, 2026-12-19)"): `kneelDown` | 1.1 (elder ×1.4) | eyes down → lunge, back knee to the floor → other knee → hips settle on the heels; drop 104 u | fall-recovery literature: lunge → one knee → both |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/08_MOTION_LIBRARY.md | P31 AP08:40
+<<<<<<< OLD
+| `sitDown` / `standFromSit` | 1.0 / 1.1 | sit: look back, hips back, lower under control (eases IN — no plop). stand: 4 phases — flexion-momentum (lean 25°), momentum transfer (seat-off), extension, stabilisation | Schenkman 4-phase sit-to-stand (healthy ≈ 1.5–3 s; elder slower) |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/08_MOTION_LIBRARY.md "New actions (Ultra T13, 2026-12-19)"): `sitDown` / `standFromSit` | 1.0 / 1.1 | sit: look back, hips back, lower under control (eases IN — no plop). stand: 4 phases — flexion-momentum (lean 25°), momentum transfer (seat-off), extension, stabilisation | Schenkman 4-phase sit-to-stand (healthy ≈ 1.5–3 s; elder slower) |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/08_MOTION_LIBRARY.md | P32 AP08:44
+<<<<<<< OLD
+| `turnAround` / `turnToBack` / `turnToFront` / `lookBack` | 0.6 | eyes 0 f → head +3 f → body +5 f; width ×0.88 at the narrowest frame where the mirror/back view swaps; blink on frame 2; hem swings out and back | Williams: eyes lead the turn |
+======= NEW
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; a full turn on the spot is three or four small steps, 1.7 to 3.1 s): `turnAround` / `turnToBack` / `turnToFront` / `lookBack` | 0.6 | eyes 0 f → head +3 f → body +5 f; width ×0.88 at the narrowest frame where the mirror/back view swaps; blink on frame 2; hem swings out and back | Williams: eyes lead the turn |
+>>>>>>> END
+
+### replace | .claude/skills/face-acting/references/TIMING.md | P33 TIMING:39
+<<<<<<< OLD
+- Eye tracks: eyes 3 f, head follows ~10 f later with ~35 % of the turn.
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Eyes"; the eyes lead the head by 2 to 4 frames): Eye tracks: eyes 3 f, head follows ~10 f later with ~35 % of the turn.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P34 AP01:102
+<<<<<<< OLD
+  the chest follows another 2–4 f later if the turn is more than ~60°, then the hips/feet if more than ~100°. The eyes
+======= NEW
+  REPLACED 2026-12-24 (see body-language/SKILL.md "Turning to look (Ultra T05, 2026-12-18 — opt-in until the owner says yes)"): the chest follows another 2–4 f later if the turn is more than ~60°, then the hips/feet if more than ~100°. The eyes
+>>>>>>> END
+
+### replace | .claude/skills/face-acting/references/CHECKLIST.md | P35 CHK:22
+<<<<<<< OLD
+- [ ] Each change lands on or just before its word (lead 5 f), never after.
+======= NEW
+- [ ] REPLACED 2026-12-24 (see face-acting/references/STORY_BEATS_AND_CONVERSATION.md "4. Where the beat lands"; true for a feeling the person BRINGS to his own line; a REACTION lands about 0.2 s after the END of the word that causes it): Each change lands on or just before its word (lead 5 f), never after.
+>>>>>>> END
+
+### replace | .claude/skills/face-acting/SKILL.md | P36 FA:36
+<<<<<<< OLD
+  `lead` = frames the face changes BEFORE the cue (default 5; 2 for `snap` tempo) — the face reacts before the
+======= NEW
+  SEE ALSO 2026-12-24 (face-acting/references/STORY_BEATS_AND_CONVERSATION.md "4. Where the beat lands"; a REACTION to something lands about 0.2 s after the END of the word that causes it): `lead` = frames the face changes BEFORE the cue (default 5; 2 for `snap` tempo) — the face reacts before the
+>>>>>>> END
+
+### replace | .claude/skills/biomechanical-acting/SKILL.md | P37 BA:38
+<<<<<<< OLD
+  - **Overshoot (`2–3 frames`):** Pass the target angle by `5–8%`.
+======= NEW
+  - SEE ALSO 2026-12-24 (body-language/references/GESTURE_TIMING.md "Gesture timing (src/engine/motion/Gesture.ts)"; a gesture takes its overshoot from Gesture.ts; holy figures: none): **Overshoot (`2–3 frames`):** Pass the target angle by `5–8%`.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P38 AP02:24
+<<<<<<< OLD
+- **Asymmetry** only for contempt, smugness, doubt, a crooked/wry smile, confusion (one brow up). Everything else is
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/FACE_ANATOMY_FACS.md "3. Order and speed"): **Asymmetry** only for contempt, smugness, doubt, a crooked/wry smile, confusion (one brow up). Everything else is
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P39 AP02:18
+<<<<<<< OLD
+- **Micro-expressions** (a true feeling leaking through a mask): 5–15 f (0.17–0.5 s), then the mask returns. Great for a
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/TIMING.md "Flashes (micro-expressions)"): **Micro-expressions** (a true feeling leaking through a mask): 5–15 f (0.17–0.5 s), then the mask returns. Great for a
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P40 AP01:173
+<<<<<<< OLD
+  nervousness = fidgeting (rubbing fingers, touching the face/neck, adjusting clothes, about every 2–4 s);
+======= NEW
+  REPLACED 2026-12-24 (see body-language/references/MANNERISM_LIBRARY.md "Mannerism library (src/engine/motion/Mannerisms.ts)"): nervousness = fidgeting (rubbing fingers, touching the face/neck, adjusting clothes, about every 2–4 s);
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/02_FACE_AND_EMOTION.md | P41 AP02:178
+<<<<<<< OLD
+- Body: fidgeting every 1–3 s (hands rubbing, touching the face/hair/neck, tapping a foot, adjusting clothing),
+======= NEW
+- REPLACED 2026-12-24 (see body-language/references/MANNERISM_LIBRARY.md "Mannerism library (src/engine/motion/Mannerisms.ts)"): Body: fidgeting every 1–3 s (hands rubbing, touching the face/hair/neck, tapping a foot, adjusting clothing),
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | P42 AP04:239
+<<<<<<< OLD
+   (the index first for a pinch; for a power grip the little finger closes 1–2 f later).
+======= NEW
+   REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "4. Finger timing (built in — do not fight it)"): (the index first for a pinch; for a power grip the little finger closes 1–2 f later).
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md | P43 AP07:44
+<<<<<<< OLD
+| Rest | l [−104, −218] r [104, −218] | relaxed |
+======= NEW
+| REPLACED 2026-12-24 (see body-language/references/ARMS_FROM_THE_VIEWER.md "Arms seen from the front (our 2D rig)"; never type the two rest hands as an exact mirror: leave `hands` out so the rig gives its own uneven rest, or move one hand 6 to 10 units): Rest | l [−104, −218] r [104, −218] | relaxed |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/09_HANDS_MASTERY.md | P44 AP09:34
+<<<<<<< OLD
+| arms hanging, listening | `relaxed` (auto from `idle`) | thumb edge toward the viewer, cascade curl |
+======= NEW
+| SEE ALSO 2026-12-24 (real-hands/SKILL.md "3. Rules for building a shot with a hand in it"; what the viewer SEES of a hanging hand is its back or its thumb edge, thumb toward the body, never an open palm (owner 2026-12-23)): arms hanging, listening | `relaxed` (auto from `idle`) | thumb edge toward the viewer, cascade curl |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P45 AP01:146
+<<<<<<< OLD
+- **Rest pose:** upper arms hang 5–15° from the body, elbows bent 10–25°, palms facing the thighs (thumbs forward), fingers
+======= NEW
+- SEE ALSO 2026-12-24 (real-hands/SKILL.md "3. Rules for building a shot with a hand in it"; what the viewer SEES of a hanging hand is its back or its thumb edge, thumb toward the body, never an open palm (owner 2026-12-23)): **Rest pose:** upper arms hang 5–15° from the body, elbows bent 10–25°, palms facing the thighs (thumbs forward), fingers
+>>>>>>> END
+
+### replace | .claude/skills/tool-handling/SKILL.md | P46 TH:18
+<<<<<<< OLD
+- Hands are cartoon-big (a fist ≈ 55 units ≈ 14 cm). A true-size tool disappears under two fists.
+======= NEW
+- REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "2. Size — hands are sized to the FOREARM, never to the big head"): Hands are cartoon-big (a fist ≈ 55 units ≈ 14 cm). A true-size tool disappears under two fists.
+>>>>>>> END
+
+### replace | .claude/skills/motion-lab/SKILL.md | P47 ML:44
+<<<<<<< OLD
+  The hanging OBJECT is sized to our oversized HANDS (frame-critic), so `HangingCenser size` defaults to 1.45.
+======= NEW
+  REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "2. Size — hands are sized to the FOREARM, never to the big head"): The hanging OBJECT is sized to our oversized HANDS (frame-critic), so `HangingCenser size` defaults to 1.45.
+>>>>>>> END
+
+### replace | .claude/skills/motion-lab/references/SECONDARY_MOTION.md | P48 SEC:27
+<<<<<<< OLD
+- **Scale check**: the hanging object sized to the HAND (rig hands are oversized), the chain to real metres.
+======= NEW
+- REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "2. Size — hands are sized to the FOREARM, never to the big head"): **Scale check**: the hanging object sized to the HAND (rig hands are oversized), the chain to real metres.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/06_CHECKLIST.md | P49 AP06:13
+<<<<<<< OLD
+☐ The object is the right size next to the head and hand (size table below)
+======= NEW
+REPLACED 2026-12-24 (see tool-handling/SKILL.md "2. The pattern (do all six)"): ☐ The object is the right size next to the head and hand (size table below)
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | P50 AP04:365
+<<<<<<< OLD
+| Object scale wrong (a giant cup, a tiny jar) | Use the size table (file 06); compare with the head and hand. |
+======= NEW
+| REPLACED 2026-12-24 (see tool-handling/SKILL.md "2. The pattern (do all six)"): Object scale wrong (a giant cup, a tiny jar) | Use the size table (file 06); compare with the head and hand. |
+>>>>>>> END
+
+### replace | .claude/skills/tool-handling/references/TOOL_CARDS.md | P51 TC:124
+<<<<<<< OLD
+- A helmet is put on and taken off with BOTH hands on the brim at the sides of the head, elbows out and up, the head
+======= NEW
+- REPLACED 2026-12-24 (see tool-handling/references/TOOL_CARDS.md "HELMET (putting on / taking off)", its last point; the elbows stay DOWN beside it; never raise it to the chest: it is carried low, in front of the belt): A helmet is put on and taken off with BOTH hands on the brim at the sides of the head, elbows out and up, the head
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/05_ACTIVITIES.md | P52 AP05:155
+<<<<<<< OLD
+| **Sling** (David) | The two cords' ends are held in the throwing hand (one tied to a finger loop, the other pinched); the stone sits in the pouch. | Whirl it overhead 1–3 times (or an underarm swing), then release one cord at the right point. The stone flies straight on a tangent. Little body movement apart from the arm and the step. |
+======= NEW
+| SEE ALSO 2026-12-24 (animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; on OUR rig a hand tops out near the hair line (about y -590): plan the action below that, or draw the arm in the shot): **Sling** (David) | The two cords' ends are held in the throwing hand (one tied to a finger loop, the other pinched); the stone sits in the pouch. | Whirl it overhead 1–3 times (or an underarm swing), then release one cord at the right point. The stone flies straight on a tangent. Little body movement apart from the arm and the step. |
+>>>>>>> END
+
+### replace | .claude/skills/tool-handling/references/TOOL_CARDS.md | P53 TC:43
+<<<<<<< OLD
+- Splitting on a block: raise overhead (anticipation 10 f), swing down in an arc, the head lands IN the log top
+======= NEW
+- SEE ALSO 2026-12-24 (animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; on OUR rig a hand tops out near the hair line (about y -590): plan the action below that, or draw the arm in the shot): Splitting on a block: raise overhead (anticipation 10 f), swing down in an arc, the head lands IN the log top
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | P54 AP04:152
+<<<<<<< OLD
+| **Torch** (60–80 cm) | power grip at the lower third, raised forward or overhead | head height | the flame and smoke trail behind as it moves |
+======= NEW
+| SEE ALSO 2026-12-24 (animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; on OUR rig a hand tops out near the hair line (about y -590): plan the action below that, or draw the arm in the shot): **Torch** (60–80 cm) | power grip at the lower third, raised forward or overhead | head height | the flame and smoke trail behind as it moves |
+>>>>>>> END
+
+### replace | .claude/skills/pro-look/SKILL.md | P55 PL:55
+<<<<<<< OLD
+- Wrap every NEW Christian-channel video in `<ProLook>` (auto grades) and pick a grade per scene from its colour key line
+======= NEW
+- REPLACED 2026-12-24 (see docs/RULES_CURRENT.md "Added 2026-12-20 (Ultra Upgrade): newer rules that win, and switches that are still OFF"; Pro Look's shading and ink wait for the owner's yes: docs/decisions/PENDING_SWITCHES.md): Wrap every NEW Christian-channel video in `<ProLook>` (auto grades) and pick a grade per scene from its colour key line
+>>>>>>> END
+
+### replace | .claude/skills/pro-look/SKILL.md | P56 PL:60
+<<<<<<< OLD
+- Keep the key light angle honest (`light.angle` on SceneWrapper/CharacterRig = where the light comes FROM): the heavy line,
+======= NEW
+- REPLACED 2026-12-24 (see docs/RULES_CURRENT.md "Added 2026-12-20 (Ultra Upgrade): newer rules that win, and switches that are still OFF"; the one light plan per shot (`<Lit plan at>`) gives the light side; never set it by hand as well): Keep the key light angle honest (`light.angle` on SceneWrapper/CharacterRig = where the light comes FROM): the heavy line,
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md | P57 AP07:153
+<<<<<<< OLD
+- Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
+======= NEW
+- REPLACED 2026-12-24 (see object-truth/SKILL.md "4b. Character truth — the person AT THE TIME of the scene (owner, Forgive v5, 2026-12-11)"; Peter in the Gospels is a man in his prime with dark hair: `PETER_GOSPEL`): Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | P58 AP04:378
+<<<<<<< OLD
+- `handShape={{l: 'grip', r: 'pinch'}}` overrides the pose's hands (`relaxed · open · point · fist · grip · pinch · bless ·
+======= NEW
+- REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "3. Which shape for which action"; the list of hand shapes is longer now): `handShape={{l: 'grip', r: 'pinch'}}` overrides the pose's hands (`relaxed · open · point · fist · grip · pinch · bless ·
+>>>>>>> END
+
+### replace | .claude/skills/face-acting/references/TIMING.md | P59 TIMING:38
+<<<<<<< OLD
+- Saccades: snaps of 1–2 f, then holds of 25–60 f.
+======= NEW
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Eyes"): Saccades: snaps of 1–2 f, then holds of 25–60 f.
+>>>>>>> END
+
+### replace | .claude/skills/biomechanical-acting/SKILL.md | P60 BA:19
+<<<<<<< OLD
+  - **Saccadic Eye Darts:** Eyes never glide smoothly between targets unless tracking a moving object. Eye shifts must snap in `1–2 frames` with a slight `0.5px` overshoot, followed by a `25–60 frame` stillness hold.
+======= NEW
+  - SEE ALSO 2026-12-24 (face-acting/references/EYES_AND_SPEECH.md "Eyes"; measured holds run from about 0.3 to 1.5 s; listening eyes also move after 9 frames): **Saccadic Eye Darts:** Eyes never glide smoothly between targets unless tracking a moving object. Eye shifts must snap in `1–2 frames` with a slight `0.5px` overshoot, followed by a `25–60 frame` stillness hold.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P61 AP01:175
+<<<<<<< OLD
+- **Talking hands:** beat gestures peak on the stressed syllable, about one every 1.5–3 s, inside a box from the waist to
+======= NEW
+- REPLACED 2026-12-24 (see body-language/references/GESTURE_TIMING.md "Gesture timing (src/engine/motion/Gesture.ts)"; the gesture box is between the eyes and the chest): **Talking hands:** beat gestures peak on the stressed syllable, about one every 1.5–3 s, inside a box from the waist to
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/08_MOTION_LIBRARY.md | P62 AP08:21
+<<<<<<< OLD
+- `view`: `'side'` (3/4: a bow ROTATES the torso about the hips), `'front'` (a bow LOWERS + pitches the torso), `'auto'` (from
+======= NEW
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)"; a deep bow, a prostration or a crawl is its own SIDE-VIEW drawing, never this rig tipped over (owner 2026-12-22, Nicholas v2)): `view`: `'side'` (3/4: a bow ROTATES the torso about the hips), `'front'` (a bow LOWERS + pitches the torso), `'auto'` (from
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/08_MOTION_LIBRARY.md | P63 AP08:27
+<<<<<<< OLD
+- When the body bends (kneel, sit, bow, crouch) BodyActor draws the rig in three passes: lower robe squashed to the ground
+======= NEW
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)"; a robed kneel takes `kneelSoft` (a drawn lap), a short tunic `kneelLegs`; without them the kneeling body is a box on a bell): When the body bends (kneel, sit, bow, crouch) BodyActor draws the rig in three passes: lower robe squashed to the ground
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/08_MOTION_LIBRARY.md | P64 AP08:87
+<<<<<<< OLD
+- Kneel drawn by moving a standing figure down (legs vanish into the floor) → `kneelDown` squashes the robe and shows the soles
+======= NEW
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)"; a robed kneel takes `kneelSoft` (a drawn lap), a short tunic `kneelLegs`; without them the kneeling body is a box on a bell): Kneel drawn by moving a standing figure down (legs vanish into the floor) → `kneelDown` squashes the robe and shows the soles
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/08_MOTION_LIBRARY.md | P65 AP08:89
+<<<<<<< OLD
+- Prostrating past ~55° in 3/4 → the far shoulder floats; keep 45–52°.
+======= NEW
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)"; a deep bow, a prostration or a crawl is its own SIDE-VIEW drawing, never this rig tipped over (owner 2026-12-22, Nicholas v2)): Prostrating past ~55° in 3/4 → the far shoulder floats; keep 45–52°.
+>>>>>>> END
+
+### replace | .claude/skills/biomechanical-acting/SKILL.md | P66 BA:47
+<<<<<<< OLD
+- **Sitting & Kneeling:** Compress hip height smoothly (`10–14 frames`), hinge torso forward `15°–20°` during descent to keep center of gravity over the feet/knees, then straighten spine once seated.
+======= NEW
+- REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): **Sitting & Kneeling:** Compress hip height smoothly (`10–14 frames`), hinge torso forward `15°–20°` during descent to keep center of gravity over the feet/knees, then straighten spine once seated. (10 to 14 frames is the fast middle part alone.)
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P67 AP01:60
+<<<<<<< OLD
+| Stand up from a chair | 30–45 |
+======= NEW
+| REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): Stand up from a chair | 30–45 |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P68 AP01:61
+<<<<<<< OLD
+| Sit down onto a chair | 30–40 |
+======= NEW
+| REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): Sit down onto a chair | 30–40 |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P69 AP01:71
+<<<<<<< OLD
+| Getting up from lying | 45–90 |
+======= NEW
+| REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): Getting up from lying | 45–90 |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | P70 AP03:80
+<<<<<<< OLD
+**Sit down (30–40 f):** look back at the seat (or feel it with the back of the legs) → feet placed close to the seat →
+======= NEW
+REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): **Sit down (30–40 f):** look back at the seat (or feel it with the back of the legs) → feet placed close to the seat →
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | P71 AP03:85
+<<<<<<< OLD
+**Stand up (30–45 f):** feet pulled back under the knees → lean the chest forward until the nose is over the toes
+======= NEW
+REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): **Stand up (30–45 f):** feet pulled back under the knees → lean the chest forward until the nose is over the toes
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | P72 AP03:104
+<<<<<<< OLD
+- **Getting up from lying (45–90 f):** roll to the side → push up on the arm → sit → hands and knees or a kneel → stand.
+======= NEW
+- REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): **Getting up from lying (45–90 f):** roll to the side → push up on the arm → sit → hands and knees or a kneel → stand.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P73 AP01:148
+<<<<<<< OLD
+- **Arm swing in a walk:** 20–30° forward, 10–15° back from the shoulder, the forearm a few degrees more (it lags), the arm
+======= NEW
+- REPLACED 2026-12-24 (owner 2026-12-18, Goliath v2: about 25° of arm swing in all, fed by `personWalk(rigGait())`, src/engine/motion/Gait.ts): **Arm swing in a walk:** 20–30° forward, 10–15° back from the shoulder, the forearm a few degrees more (it lags), the arm
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | P74 AP03:25
+<<<<<<< OLD
+- **Arms** swing opposite to the legs, 20–30° forward / 10–15° back; forearm lags 2–3 f; elbows slightly bent.
+======= NEW
+- REPLACED 2026-12-24 (owner 2026-12-18, Goliath v2: about 25° of arm swing in all, fed by `personWalk(rigGait())`, src/engine/motion/Gait.ts): **Arms** swing opposite to the legs, 20–30° forward / 10–15° back; forearm lags 2–3 f; elbows slightly bent.
+>>>>>>> END
+
+### insert_after | .claude/skills/animation-physics/references/09_HANDS_MASTERY.md | P75 AP09:12
+<<<<<<< ANCHOR
+## 1. Turn it on (every NEW Christian-channel video)
+======= TEXT
+REPLACED 2026-12-24 (see real-hands/SKILL.md "2. How to switch it on"): the sample below switches on the true hand WITHOUT the flesh look; a new video draws its people through `<LampstandStyle>`, which sets both.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/05_ACTIVITIES.md | P76 AP05:198
+<<<<<<< OLD
+  a rail, the edge of a bed) when kneeling, or hold them low at the waist (owner rule 2026-12-06).
+======= NEW
+  a rail, the edge of a bed) when kneeling, REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "7. Hands that HOLD something: use a plan (Ultra T10, 2026-12-19)"; kneeling = hands clasped ON a surface, standing = the `prayerHands` plan at the upper chest below the beard line, low at the belt = `foldedHands`, which is not prayer; the owner's rule of 2026-12-06 still holds: never under the chin, never in front of the face): or hold them low at the waist (owner rule 2026-12-06).
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/09_HANDS_MASTERY.md | P77 AP09:43
+<<<<<<< OLD
+| Christ / bishop blessing | `bless` (old `iconBlessing` pose maps to it) | index straight, middle curved, thumb on the ring finger, little curved |
+======= NEW
+| Christ / bishop blessing | `bless` (REPLACED 2026-12-24 (see body-language/references/ARMS_FROM_THE_VIEWER.md "Arms seen from the front (our 2D rig)"; the named pose is not used in new scenes: use the `bless` hand with explicit `elbows`): old `iconBlessing` pose maps to it) | index straight, middle curved, thumb on the ring finger, little curved |
+>>>>>>> END
+
+### replace | .claude/skills/body-language/SKILL.md | P78 BL:62
+<<<<<<< OLD
+0.32 s, a calm one about 0.5 s; people blink on any turn over about 33°. `turnAt([{at, to, pace?, whole?}], t, {holy})`
+======= NEW
+0.32 s, a calm one about 0.5 s; REPLACED 2026-12-24 (see biomechanical-acting/SKILL.md "1. Facial Muscle Physics & Micro-Expressions (FACS Timing Rules)"; 33° is the figure for a jump of the GAZE, a HEAD turn over 20° brings a blink): people blink on any turn over about 33°. `turnAt([{at, to, pace?, whole?}], t, {holy})`
+>>>>>>> END
+
+### replace | .claude/skills/body-language/SKILL.md | P79 BL:25
+<<<<<<< OLD
+// style for every new video
+======= NEW
+// REPLACED 2026-12-24 (see real-hands/SKILL.md "2. How to switch it on"; a new video draws its people through <LampstandStyle>, which also sets the flesh look): style for every new video
+>>>>>>> END
+
+### replace | .claude/skills/biomechanical-acting/SKILL.md | P80 BA:77
+<<<<<<< OLD
+  `useBodyBalance(frame, fps, stance, trigger, opts)` (contrapposto, breathing ±1.5 %, action envelope, walk 24 f, run 16 f,
+======= NEW
+  `useBodyBalance(frame, fps, stance, trigger, opts)` (contrapposto, breathing ±1.5 %, action envelope, REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; a calm walk is 16 to 19 frames a STEP): walk 24 f, run 16 f,
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | P81 AP03:3
+<<<<<<< OLD
+All at 30 fps. Use `walkCycle` / `plantedStride` / `walkTravel` (src/engine/PhysicsEngine.ts) for Christian-channel walks;
+======= NEW
+All at 30 fps. REPLACED 2026-12-24 (see the last section of this file, "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)": a walk of more than two steps is planned with `planRoute`): Use `walkCycle` / `plantedStride` / `walkTravel` (src/engine/PhysicsEngine.ts) for Christian-channel walks;
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/01_BODY_MECHANICS.md | P82 AP01:182
+<<<<<<< OLD
+  the free knee bends and points a little inward, its heel may lift. Shift the weight every 4–10 s (a 20–30 f shift).
+======= NEW
+  the free knee bends and points a little inward, its heel may lift. REPLACED 2026-12-24 (see biomechanical-acting/SKILL.md "How this fits this repo", the owner's own number: a weight shift every 4–6 s): Shift the weight every 4–10 s (a 20–30 f shift).
+>>>>>>> END
+
+### replace | .claude/skills/face-acting/SKILL.md | P83 FA:74
+<<<<<<< OLD
+    helpless; zeal = level hard brows + firm mouth. The guard wins over any preset.
+======= NEW
+    helpless; zeal = level hard brows + firm mouth (SEE ALSO 2026-12-24: face-acting/references/EXPRESSION_CATALOGUE.md, row `holyZeal`; the one exception to level brows: at the Temple (Mark 3:5, John 2:17) the preset `holyZeal` knits the brows and He is clearly angry, never a snarl or an open mouth; every other holy face keeps its inner brows at or above level). The guard wins over any preset.
+>>>>>>> END
+
+### replace | .claude/skills/face-acting/references/FACE_ANATOMY_FACS.md | P84 FACS:49
+<<<<<<< OLD
+earnest and dignified, never helpless; zeal = brows down and level + lips pressed (`holyZeal`).
+======= NEW
+earnest and dignified, never helpless; zeal = brows down and level + lips pressed (`holyZeal`) (SEE ALSO 2026-12-24: face-acting/references/EXPRESSION_CATALOGUE.md, row `holyZeal`; the one exception to level brows: at the Temple (Mark 3:5, John 2:17) the preset `holyZeal` knits the brows and He is clearly angry, never a snarl or an open mouth; every other holy face keeps its inner brows at or above level).
+>>>>>>> END
+
+### replace | .claude/skills/motion-lab/SKILL.md | P85 ML:23
+<<<<<<< OLD
+  reach, an embrace, a fall, a throw, a head turn toward someone). Not idles, not walks (PhysicsEngine has those).
+======= NEW
+  reach, an embrace, a fall, a throw, a head turn toward someone). Not idles, not walks (REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; walks are planned with `planRoute`): PhysicsEngine has those).
+>>>>>>> END
+
+### replace | .claude/skills/motion-lab/SKILL.md | P86 ML:100
+<<<<<<< OLD
+    no hand > 40 u/frame, no elbow above the shoulder) and look at `MotionLibrarySheet` at full size. A walk that starts or
+======= NEW
+    no hand > 40 u/frame, no elbow above the shoulder) and look at `MotionLibrarySheet` at full size. REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; a walk of more than two steps is planned with `planRoute`): A walk that starts or
+>>>>>>> END
+
+### replace | .claude/skills/tool-handling/references/TOOL_CARDS.md | P87 TC:75
+<<<<<<< OLD
+- Gripped at chest height with the forearm level and the shaft through the fist; the foot of the staff planted ahead in
+======= NEW
+- Gripped at chest height with the forearm level and the shaft through the fist; REPLACED 2026-12-24 (see animation-physics/references/04_HOLDING_AND_CARRYING.md "Part D — Object-by-object table"; a staff plants with the OPPOSITE foot (owner 2026-12-18); the grip comes from the `shaftHold` plan): the foot of the staff planted ahead in
+>>>>>>> END
+
+### replace | .claude/skills/tool-handling/SKILL.md | P88 TH:16
+<<<<<<< OLD
+  because the head is oversized. Upper arm 98, forearm 92 → **reach ≈ 190 units (0.47 m)**.
+======= NEW
+  because the head is oversized. Upper arm 98, forearm 92 → REPLACED 2026-12-24 (see animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; about 186 measured on the drawn arm): **reach ≈ 190 units (0.47 m)**.
+>>>>>>> END
+
+### replace | .claude/skills/tool-handling/SKILL.md | P89 TH:81
+<<<<<<< OLD
+with a flat forearm at shoulder height) · ☐ every explicit target passes ikLimited (≤ 60°, elbow below shoulder, reach ≤ 190)
+======= NEW
+with a flat forearm at shoulder height) · ☐ every explicit target passes ikLimited (≤ 60°, elbow below shoulder, REPLACED 2026-12-24 (see animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; about 186 measured on the drawn arm): reach ≤ 190)
+>>>>>>> END
