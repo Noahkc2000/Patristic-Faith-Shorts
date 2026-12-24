@@ -59,6 +59,7 @@
  "predictions": [
   {
    "id": "christmas-v4",
+   "folder": "christmas",
    "title": "Christmas (stolen from pagans?)",
    "predicted_on": "2026-12-16",
    "lo": 50.0,
@@ -83,6 +84,7 @@
   },
   {
    "id": "santa",
+   "folder": "santa",
    "title": "Santa (Santa was a real man)",
    "predicted_on": "2026-12-16",
    "lo": 68.0,
@@ -107,6 +109,7 @@
   },
   {
    "id": "goliath-v3",
+   "folder": "goliath",
    "title": "Goliath v3 (the spot the armor missed)",
    "predicted_on": "2026-12-17",
    "lo": 70.0,
@@ -136,6 +139,7 @@
   },
   {
    "id": "bury",
+   "folder": "bury",
    "title": "Bury (let me first bury my father)",
    "predicted_on": "2026-12-20",
    "lo": 64.0,
@@ -160,6 +164,7 @@
   },
   {
    "id": "daniel80",
+   "folder": "daniel80",
    "title": "Daniel (he was about eighty)",
    "predicted_on": "2026-12-20",
    "lo": 67.0,
@@ -184,6 +189,7 @@
   },
   {
    "id": "cana",
+   "folder": "cana",
    "title": "Cana (how much wine did Jesus make?)",
    "predicted_on": "2026-12-20",
    "lo": 67.0,
@@ -210,6 +216,7 @@
   },
   {
    "id": "goliath-hook2",
+   "folder": "goliath",
    "title": "Goliath hook 2 (re-cut: only 0 to 6.65 s is new)",
    "predicted_on": "2026-12-21",
    "lo": 65.0,
@@ -236,6 +243,7 @@
   },
   {
    "id": "furnace",
+   "folder": "furnace",
    "title": "The furnace (what did the fire burn?)",
    "predicted_on": "2026-12-21",
    "lo": 60.0,
@@ -262,6 +270,7 @@
   },
   {
    "id": "nicholas",
+   "folder": "nicholas",
    "title": "Nicholas (why Santa comes at night)",
    "predicted_on": "2026-12-22",
    "lo": 67.0,

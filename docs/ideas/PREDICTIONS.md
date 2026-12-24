@@ -28,13 +28,13 @@ Our 6 measured videos sit around **64 %**. Four times in five the next one shoul
 
 ## 3. Why each guess was made
 
-- **Christmas (stolen from pagans?)** (50 to 60 %): Written as 'stayed 60 % or less': its hook score sat with Forgive v7 and v10 (65 and 75, which measured 50 and 59 %). The owner said it did poorly; no number was sent. Written in `docs/christmas/HOOK_REPLAN_0_7S.md`.
+- **Christmas (stolen from pagans?)** (50 to 60 %): Written as 'stayed 60 % or less': its hook score sat with Forgive v7 and v10 (65 and 75, which measured 50 and 59 %). The owner said it did poorly; no number was sent. Written in `docs/christmas/HOOK_REPLAN_0_7S.md`. Logged as `christmas-v4`; its files are in `docs/christmas/`.
 - **Santa (Santa was a real man)** (68 to 74 %): A familiar face on frame 0 and December search. Written in `docs/opener_log.md`.
-- **Goliath v3 (the spot the armor missed)** (70 to 76 %): A famous figure on frame 0, a concrete number, the first proof at 3.0 s. The one change: (none named) Written in `docs/goliath/script.md`.
+- **Goliath v3 (the spot the armor missed)** (70 to 76 %): A famous figure on frame 0, a concrete number, the first proof at 3.0 s. The one change: (none named) Written in `docs/goliath/script.md`. Logged as `goliath-v3`; its files are in `docs/goliath/`.
 - **Bury (let me first bury my father)** (64 to 72 %): Hook score 95, picked from five first frames. The one change: who the eye lands on at frame 0: the person line 1 is about, who is not famous (the son) Written in `docs/opener_log.md`.
 - **Daniel (he was about eighty)** (67 to 75 %): Hook score 100, picked from five first frames. The one change: the first frame is a picture of a picture (the storybook page everyone knows) Written in `docs/opener_log.md`.
 - **Cana (how much wine did Jesus make?)** (67 to 75 %): Hook score 100, picked from five first frames. The one change: the question is on screen from frame 0 (first video under the Instant Question) Written in `docs/cana/hook_lab.md`.
-- **Goliath hook 2 (re-cut: only 0 to 6.65 s is new)** (65 to 73 %): Hook score 96. The body of Goliath v3 held (about 105 % average viewed); only the opening changed. The one change: only the opening: a question on screen from frame 0 over an event already happening Written in `docs/goliath/hook_lab.md`.
+- **Goliath hook 2 (re-cut: only 0 to 6.65 s is new)** (65 to 73 %): Hook score 96. The body of Goliath v3 held (about 105 % average viewed); only the opening changed. The one change: only the opening: a question on screen from frame 0 over an event already happening Written in `docs/goliath/hook_lab.md`. Logged as `goliath-hook2`; its files are in `docs/goliath/`.
 - **The furnace (what did the fire burn?)** (60 to 68 %): Hook score 87, picked from five first frames. The one change: the answer to the question on screen is hidden in the first picture (the ropes are in frame) Written in `docs/furnace/hook_lab.md`.
 - **Nicholas (why Santa comes at night)** (67 to 75 %): Hook score 100 on the plan; picked from five first frames; three versions of the first-second event compared. Written in `docs/nicholas/hook_lab.md`.
 

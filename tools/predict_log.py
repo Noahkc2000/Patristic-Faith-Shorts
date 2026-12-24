@@ -10,16 +10,26 @@ knowledge yet. This tool keeps the score, so we find out which of our rules real
   python tools/predict_log.py baseline             the plain guess: the middle of our measured videos and its 80 % band
   python tools/predict_log.py add <id> --lo 62 --hi 70 --why "..." --change "the ONE change" [--title ".."] [--method ".."]
         [--factor question=on --factor face=close] [--idea-score 78] [--hook-score 92] [--date 2026-12-24] [--source file]
-  python tools/predict_log.py result <id> --stayed 61.4 [--avg-viewed 88] [--shown 2400] [--measured 2026-12-30]
+        [--folder <name>]   the docs/<name>/ this video's files are in, when it cannot be told from the id (see NAMES)
+  python tools/predict_log.py result <id or folder> --stayed 61.4 [--avg-viewed 88] [--shown 2400] [--measured 2026-12-30]
   python tools/predict_log.py sync                 reads every docs/<video>/stats.json into the list of measured videos
   python tools/predict_log.py margin --stayed 64 --shown 1200 [--other-shown 900]   how sure one number is
   python tools/predict_log.py plan --factor "question:claim|question" --factor "frame0:face|event" [--n 12] [--sd 4]
         the order of the next uploads: ONE thing flips at every upload, and after n uploads each factor has been tried
         both ways on half the videos (a Gray-code order). Prints the smallest difference that plan can show.
   python tools/predict_log.py effects              what each factor did so far, with how sure we are
-  python tools/predict_log.py has <video>          exit 0 when a prediction is logged for it (for the checklist), 1 when not
+  python tools/predict_log.py has <video> [--scored]   exit 0 when a prediction is logged for it (for the checklist), 1 when
+        not. <video> is an id or a folder name; the NEWEST prediction of that folder answers. --scored: exit 0 only when
+        that newest prediction has its result
+  python tools/predict_log.py folders              every prediction with its docs/<folder>/ and the plan files found there;
+        fills in a missing `folder` (nothing else in a row is touched)
   python tools/predict_log.py page                 writes docs/ideas/PREDICTIONS.md (plain words, for the owner)
   python tools/predict_log.py --self-test
+
+NAMES (second pass, 2026-12-24): a prediction's `id` names ONE upload (goliath-v3, goliath-hook2, christmas-v4). Its
+`folder` names where that video's files are (docs/goliath/, docs/christmas/), so a row can be joined to its hook plan,
+beat sheet and stats. Two uploads may share a folder; an id is never reused. The folder is worked out when the row is
+added: --folder, else the folder of its numbers (--stats), else the id itself, else the id with a version tail taken off.
 
 RULES IT KEEPS: a prediction is written before the result and is never edited after it; the baseline band is frozen into
 the row on the day of the prediction (from the videos measured on or before that day); a band is a HIT when the real number is
@@ -27,7 +37,7 @@ inside it; a method "beats the baseline" only after five scored predictions with
 The ledger is docs/ideas/prediction_ledger.json. Numbers are "stayed to watch" in percent unless it says otherwise.
 HONEST LIMITS: with a handful of videos every figure here is rough. "Stayed to watch" also depends on who YouTube showed
 the video to, which no change of ours controls. The tool measures our guessing; it cannot make a video hold viewers."""
-import argparse, datetime, glob, json, math, os, sys
+import argparse, datetime, glob, json, math, os, re, sys
 
 try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
@@ -91,6 +101,48 @@ def save(L, path=LEDGER):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8', newline='\n').write(json.dumps(L, ensure_ascii=False, indent=1) + '\n')
 
+VERSION_TAIL = re.compile(r'[-_ ](?:v\d+(?:[._]\d+)*|hook\d*|re-?cut\d*|cut\d+|take\d+|draft\d*|final|\d+)$', re.I)
+
+def folder_of(pid, stats=None, source='', folder=None, exists=None):
+    """the docs/<folder>/ a prediction's files are in: said outright; else the folder its numbers come from (`stats`); else
+    its id; else its id with a version tail taken off (goliath-v3, goliath-hook2 -> goliath); else the folder its source
+    file is in, when the id begins with that folder's name. None when no such folder exists."""
+    exists = exists or (lambda f: os.path.isdir(os.path.join(ROOT, 'docs', f)))
+    if folder: return folder
+    if stats: return stats
+    base = pid
+    while base:
+        if exists(base): return base
+        m = VERSION_TAIL.search(base)
+        if not m: break
+        base = base[:m.start()]
+    m = re.match(r'docs/([^/]+)/', (source or '').replace('\\', '/'))
+    if m and pid.lower().startswith(m.group(1).lower()) and exists(m.group(1)): return m.group(1)
+    return None
+
+def fill_folders(L, exists=None):
+    """every row gets its `folder`, right after its id. Nothing else in a row is touched: the prediction itself never changes.
+    -> how many rows were given one"""
+    n = 0
+    for i, p in enumerate(L['predictions']):
+        f = p.get('folder') or folder_of(p['id'], p.get('stats'), p.get('source') or '', None, exists)
+        if p.get('folder') != f or list(p)[:2] != ['id', 'folder']: n += 1
+        L['predictions'][i] = {'id': p['id'], 'folder': f, **{k: v for k, v in p.items() if k not in ('id', 'folder')}}
+    return n
+
+def rows_for(L, name):
+    """every prediction a name means: the one with that id and every one whose files are in docs/<name>/, oldest first"""
+    return sorted((p for p in L['predictions'] if name in (p['id'], p.get('folder'), p.get('stats'))), key=lambda p: p['predicted_on'])
+
+def resolve(L, name):
+    """the ONE prediction a result belongs to: the row with that id, else the only prediction of docs/<name>/ still waiting"""
+    if any(p['id'] == name for p in L['predictions']): return name
+    rows = rows_for(L, name); waiting = [p for p in rows if (p.get('result') or {}).get('stayed') is None]
+    if len(waiting) == 1: return waiting[0]['id']
+    if not rows: return name                                         # set_result explains what to do
+    raise SystemExit(f"REFUSED: docs/{name}/ has {len(rows)} predictions ({', '.join(p['id'] for p in rows)}) and {len(waiting)} of them wait for a result: "
+                     'say which upload the number belongs to by its id')
+
 def known_before(L, date):
     """every 'stayed' number we had before that day: one per video (measured list + scored predictions)"""
     seen = {}
@@ -108,7 +160,8 @@ def add(L, a, today=None):
         raise SystemExit(f"REFUSED: {a['id']} already has its result ({old['result']['stayed']} %). A prediction is never changed after the number is in.")
     if a['lo'] > a['hi']: raise SystemExit('REFUSED: --lo is above --hi')
     if not (a.get('why') or '').strip(): raise SystemExit('REFUSED: a prediction needs its reasons (--why): a band with no reason teaches nothing when it misses')
-    row = {'id': a['id'], 'title': a.get('title') or a['id'], 'predicted_on': date, 'lo': a['lo'], 'hi': a['hi'],
+    row = {'id': a['id'], 'folder': folder_of(a['id'], a.get('stats'), a.get('source') or '', a.get('folder'), a.get('_exists')),
+           'title': a.get('title') or a['id'], 'predicted_on': date, 'lo': a['lo'], 'hi': a['hi'],
            'mid': a.get('mid') if a.get('mid') is not None else round((a['lo'] + a['hi']) / 2.0, 1), 'method': a.get('method') or 'by hand',
            'why': a['why'].strip(), 'change': (a.get('change') or '').strip(), 'factors': a.get('factors') or {},
            'idea_score': a.get('idea_score'), 'hook_score': a.get('hook_score'), 'source': a.get('source') or '', 'stats': a.get('stats'),
@@ -195,6 +248,10 @@ def print_score(L):
         print(f"  bands that held the real number: method {S['hits']} of {S['n']} · plain guess {S['b_hits']} of {S['n']}")
     print(f"  VERDICT: {S['verdict']}")
     if now: print(f"  the plain guess for the next video: {now['mid']:.0f} %, band {now['lo']:.0f} to {now['hi']:.0f} (from {now['n']} measured videos, spread {now['sd']:.1f} points)")
+    other = [f"{p['id']} -> docs/{p['folder']}/" for p in L['predictions'] if p.get('folder') and p['folder'] != p['id']]
+    none = [p['id'] for p in L['predictions'] if not p.get('folder')]
+    if other: print('  files under another name: ' + ' · '.join(other))
+    if none: print('  NO FOLDER KNOWN for: ' + ', '.join(none) + '  (python tools/predict_log.py folders, or add it again with --folder)')
     return S
 
 def write_page(L):
@@ -214,7 +271,8 @@ def write_page(L):
                   f"if nothing important changes. A result inside that band is ordinary. Only a result outside it is news.", '']
     o += ['## 3. Why each guess was made', '']
     for p in L['predictions']:
-        o.append(f"- **{p['title']}** ({p['lo']:.0f} to {p['hi']:.0f} %): {p['why']}" + (f" The one change: {p['change']}" if p['change'] else '') + (f" Written in `{p['source']}`." if p['source'] else ''))
+        o.append(f"- **{p['title']}** ({p['lo']:.0f} to {p['hi']:.0f} %): {p['why']}" + (f" The one change: {p['change']}" if p['change'] else '') + (f" Written in `{p['source']}`." if p['source'] else '')
+                 + ('' if p.get('folder') == p['id'] else f" Logged as `{p['id']}`; its files are in `docs/{p['folder']}/`." if p.get('folder') else f" Logged as `{p['id']}`; no folder of files is known for it."))
     o += ['', '## 4. What each tested change did', '']
     if not E: o.append('No change has been tried on enough videos yet. A change needs at least three videos each way before the tool says anything.')
     for e in E:
@@ -281,6 +339,27 @@ def self_test():
     for i, (q, x) in enumerate([('on', 68), ('off', 61)]):
         add(L4, {'id': f'a{i}', 'lo': 60, 'hi': 70, 'why': 'test', 'factors': {'question': q}}); set_result(L4, f'a{i}', x)
     ok('anecdote' in effects(L4)[0]['note'], 'one video each way is called an anecdote, never a finding')
+    # names: an id is one upload, a folder is where its files are
+    ex = lambda f: f in ('goliath', 'christmas', 'nicholas', 'research')
+    ok(folder_of('nicholas', exists=ex) == 'nicholas' and folder_of('goliath-v3', exists=ex) == 'goliath' and folder_of('goliath-hook2', exists=ex) == 'goliath'
+       and folder_of('christmas_v4.1', exists=ex) == 'christmas', 'the folder is the id, or the id with its version tail taken off')
+    ok(folder_of('war2', stats='war', exists=ex) == 'war' and folder_of('x', folder='moment', exists=ex) == 'moment' and folder_of('unknown-v2', exists=ex) is None
+       and folder_of('xmas', source='docs/research/notes.md', exists=ex) is None and folder_of('christmas-special', source='docs/christmas/plan.md', exists=ex) == 'christmas',
+       'the folder said outright or the folder of the numbers wins; a source file only counts when the id begins with its folder; no folder is None, never a guess')
+    L5 = {'measured': [], 'predictions': []}
+    add(L5, {'id': 'goliath-v3', 'lo': 70, 'hi': 76, 'why': 'w', 'date': '2026-12-17', '_exists': ex}); set_result(L5, 'goliath-v3', 60.0, None, None, '2026-12-21')
+    add(L5, {'id': 'goliath-hook2', 'lo': 65, 'hi': 73, 'why': 'w', 'date': '2026-12-21', '_exists': ex}); add(L5, {'id': 'nicholas', 'lo': 67, 'hi': 75, 'why': 'w', 'date': '2026-12-22', '_exists': ex})
+    ok([p['folder'] for p in L5['predictions']] == ['goliath', 'goliath', 'nicholas'] and list(L5['predictions'][0])[:2] == ['id', 'folder'], 'a new row carries its folder right after its id')
+    ok([p['id'] for p in rows_for(L5, 'goliath')] == ['goliath-v3', 'goliath-hook2'] and rows_for(L5, 'goliath')[-1]['result'] is None and [p['id'] for p in rows_for(L5, 'nicholas')] == ['nicholas'],
+       'a folder name finds every upload made from it, oldest first: the newest one answers for the checklist')
+    ok(resolve(L5, 'goliath') == 'goliath-hook2' and resolve(L5, 'goliath-v3') == 'goliath-v3' and resolve(L5, 'nobody') == 'nobody', 'a result given by folder goes to the one upload still waiting; an id is always taken as said')
+    add(L5, {'id': 'goliath-hook3', 'lo': 65, 'hi': 73, 'why': 'w', 'date': '2026-12-23', '_exists': ex})
+    try: resolve(L5, 'goliath'); ok(False, 'a result by folder with two uploads waiting must be refused')
+    except SystemExit as e: ok('REFUSED' in str(e) and 'goliath-hook2' in str(e), 'a result by folder with two uploads waiting is refused and the ids are listed')
+    old = {'id': 'christmas-v4', 'title': 't', 'predicted_on': '2026-12-16', 'lo': 50, 'hi': 60, 'mid': 55, 'why': 'w', 'stats': None, 'source': '', 'result': None}
+    L6 = {'measured': [], 'predictions': [dict(old)]}; n6 = fill_folders(L6, ex); new = L6['predictions'][0]
+    ok(n6 == 1 and list(new)[:2] == ['id', 'folder'] and new['folder'] == 'christmas' and {k: v for k, v in new.items() if k != 'folder'} == old and fill_folders(L6, ex) == 0,
+       'an old row is given its folder and nothing else in it changes; a second run changes nothing')
     for b in bad: print('FAIL  ' + b)
     print(f'PREDICT LOG: {"FAIL" if bad else "PASS"}  {ok_n + len(bad)} checks, {len(bad)} failed'); sys.exit(1 if bad else 0)
 
@@ -288,12 +367,12 @@ def self_test():
 def main():
     if '--self-test' in sys.argv: self_test()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('cmd', nargs='?', default='score', choices=['score', 'baseline', 'add', 'result', 'sync', 'margin', 'plan', 'effects', 'page', 'has'])
+    ap.add_argument('cmd', nargs='?', default='score', choices=['score', 'baseline', 'add', 'result', 'sync', 'margin', 'plan', 'effects', 'page', 'has', 'folders'])
     ap.add_argument('id', nargs='?')
     for k in ('lo', 'hi', 'mid', 'stayed', 'avg-viewed', 'idea-score', 'hook-score', 'sd'): ap.add_argument('--' + k, type=float)
     for k in ('shown', 'other-shown', 'n'): ap.add_argument('--' + k, type=int)
-    for k in ('why', 'change', 'title', 'method', 'date', 'source', 'stats', 'measured'): ap.add_argument('--' + k)
-    ap.add_argument('--factor', action='append', default=[])
+    for k in ('why', 'change', 'title', 'method', 'date', 'source', 'stats', 'measured', 'folder'): ap.add_argument('--' + k)
+    ap.add_argument('--factor', action='append', default=[]); ap.add_argument('--scored', action='store_true')
     a = ap.parse_args(); L = load()
     if a.cmd == 'score': print_score(L)
     elif a.cmd == 'baseline':
@@ -303,12 +382,13 @@ def main():
     elif a.cmd == 'add':
         if not a.id or a.lo is None or a.hi is None: ap.error('add needs <id> --lo --hi --why')
         r = add(L, {'id': a.id, 'lo': a.lo, 'hi': a.hi, 'mid': a.mid, 'why': a.why or '', 'change': a.change, 'title': a.title, 'method': a.method, 'date': a.date, 'source': a.source,
-                    'stats': a.stats, 'idea_score': a.idea_score, 'hook_score': a.hook_score, 'factors': dict(f.split('=', 1) for f in a.factor)})
+                    'stats': a.stats, 'folder': a.folder, 'idea_score': a.idea_score, 'hook_score': a.hook_score, 'factors': dict(f.split('=', 1) for f in a.factor)})
         save(L); b = r['baseline']
         print(f"logged: {r['id']} · {r['lo']:.0f} to {r['hi']:.0f} % · the plain guess on that day: {fmt_band(b)}" + ('' if not b or r['hi'] - r['lo'] >= 6 else '  (a band under 6 points wide is narrower than our videos have ever allowed)'))
+        print(f"  its files: docs/{r['folder']}/" if r['folder'] else f"  NO FOLDER docs/{r['id']}/ was found: add it again with --folder <name>, so the row can be joined to the video's plan files")
     elif a.cmd == 'result':
         if not a.id or a.stayed is None: ap.error('result needs <id> --stayed')
-        p = set_result(L, a.id, a.stayed, a.avg_viewed, a.shown, a.measured); save(L)
+        p = set_result(L, resolve(L, a.id), a.stayed, a.avg_viewed, a.shown, a.measured); save(L)
         print(f"{p['id']}: real {a.stayed} % against {p['lo']:.0f} to {p['hi']:.0f} -> {'HIT' if p['lo'] <= a.stayed <= p['hi'] else 'MISS'}"
               + (f" · sure to within ± {margin(a.stayed, a.shown):.1f} points" if a.shown else ' · give --shown (Shown in feed) so the margin is known'))
     elif a.cmd == 'sync': n = sync(L); save(L); print(f'{n} measured videos read from docs/*/stats.json')
@@ -332,9 +412,18 @@ def main():
         for e in E: print(f"  {e['factor']}: " + (f"{e['a']} ({e['na']}) against {e['b']} ({e['nb']}): {e['diff']:+.1f} points" + (f", band {e['lo']:+.1f} to {e['hi']:+.1f}" if 'lo' in e else '') + ' · ' if 'a' in e else '') + e['note'])
     elif a.cmd == 'page': write_page(L)
     elif a.cmd == 'has':   # for the build checklist: exit 0 when a prediction is logged for this video, 1 when not
-        p = next((x for x in L['predictions'] if x['id'] == a.id or x.get('stats') == a.id), None)
-        print(f"{a.id}: " + (f"predicted {p['lo']:.0f} to {p['hi']:.0f} % on {p['predicted_on']}" if p else 'NO PREDICTION LOGGED: python tools/predict_log.py add ' + str(a.id) + ' --lo .. --hi .. --why ".."'))
-        sys.exit(0 if p else 1)
+        rows = rows_for(L, a.id); p = rows[-1] if rows else None; x = ((p or {}).get('result') or {}).get('stayed')
+        print(f"{a.id}: " + ((f"predicted {p['lo']:.0f} to {p['hi']:.0f} % on {p['predicted_on']}" + ('' if p['id'] == a.id else f" (logged as {p['id']})")
+                             + (f" · real {x} %" if x is not None else ' · the result is not in yet') + (f" · {len(rows)} uploads logged for this folder; this is the newest" if len(rows) > 1 else ''))
+                            if p else 'NO PREDICTION LOGGED: python tools/predict_log.py add ' + str(a.id) + ' --lo .. --hi .. --why ".."'))
+        sys.exit(0 if p and (x is not None or not a.scored) else 1)
+    elif a.cmd == 'folders':   # every prediction with the folder its video's files are in
+        n = fill_folders(L)
+        if n: save(L)
+        for p in L['predictions']:
+            f = p.get('folder'); here = [x for x in ('question.json', 'hook_plan.json', 'hook_lab.json', 'beats.md', 'animatic.json', 'shots.json', 'stats.json') if f and os.path.exists(os.path.join(ROOT, 'docs', f, x))]
+            print(f"  {p['id']:<16} {('docs/' + f + '/') if f else 'NO FOLDER FOUND':<18} {', '.join(here) if here else ('' if not f else 'none of the plan files yet')}")
+        print(f"{len(L['predictions'])} predictions · {n} row(s) were given a folder just now" + ('' if n else ' (the ledger was not changed)'))
 
 
 if __name__ == '__main__':
