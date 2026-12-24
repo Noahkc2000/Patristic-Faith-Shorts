@@ -173,14 +173,18 @@ Most of these were first collected by task 1 (`01_raw_C_eye.md`).
 
 In the tool: a word under 0.27 degrees fails; under 0.33 it warns ("readable, not at a glance"); the biggest line must reach 0.33. The face levels (head width 0.8 and 1.2 degrees) are OUR GUESS between the two disagreeing sources.
 
-What that means in pixels of a picture drawn 1080 wide (with the tile sizes the tool holds today; part A may change them):
+What that means in pixels of a picture drawn 1080 wide, with the tiles of part A (a phone held at 33 cm; a computer screen at 60 cm, which is our guess). The numbers are capital heights:
 
-| Tile | read with time | at a glance | comfortable |
-|---|---|---|---|
-| Channel page, three across on a phone | capital height 79 px | 97 px | 117 px |
-| Shelf, two across on a phone | 55 px | 68 px | 82 px |
+| Tile | read with time | at a glance | comfortable | how sure of the tile |
+|---|---|---|---|---|
+| Phone: search and Home shelf, two across | 58 px | 71 px | 86 px | certain (website) |
+| Phone: channel Shorts tab, two across | 52 px | 64 px | 77 px | certain (website) |
+| Phone: row on a channel's Home tab | 66 px | 80 px | 98 px | certain (website) |
+| Phone: channel Shorts tab in the app, three across | 79 px | 97 px | 117 px | our guess |
+| Computer: channel Shorts tab, search shelf | 55 px | 68 px | 82 px | certain |
+| Computer: small tiles (beside a long video, a channel's Home tab) | 89 px | 109 px | 132 px | certain |
 
-So in our house style the big yellow key word (capital height about 155 px) reads everywhere. The white lead word, at the sizes `THUMBNAILS.md` gives (font 112 to 124 px, capital height about 80 to 87 px), is UNDER the glance size on the channel page. A lead word needs a font of about 140 px, or is left out.
+So in our house style the big yellow key word (capital height about 155 px) reads everywhere. The white lead word, at the sizes `THUMBNAILS.md` gives (font 112 to 124 px, capital height about 80 to 90 px), reads at a glance on the big phone tiles and on the main computer tiles. It is UNDER the glance size on the smallest tiles: the small computer tiles (measured) and the app's three-across channel tab (our guess). A lead word of about 140 px (capital height about 100 px) reads on those too. So: make it that big when it fits; this is a "better", not a "must".
 
 One more useful fact: on a small tile only a smile or surprise is read reliably. Sorrow, fear and anger are not. Do not count on a sad face to carry a small tile.
 
@@ -196,12 +200,11 @@ One more useful fact: on a small tile only a smile or surprise is read reliably.
 ## WHERE NEW EVIDENCE MEETS AN OLD RULE
 
 - `THUMBNAILS.md` section 0 says a Short's thumbnail is set in the phone app. NEW: a picture can be uploaded in Studio on a computer and in the Studio phone app. The new fact wins; the phone app picker stays as the fallback.
-- `THUMBNAILS.md` section 4 checks "at feed size 180 px". NEW: the size differs by surface, and YouTube trims the picture on some. The surface table in the tool wins.
-- `THUMBNAILS.md` section 2 gives the white lead word 112 to 124 px. NEW (part B3): at that size it is under the glance size on the channel page. The reading number wins: a lead word of about 140 px or more, or no lead word. (This rests on the tile size of the channel page, which part A is measuring.)
+- `THUMBNAILS.md` section 2 gives the white lead word 112 to 124 px. NEW (part B3): at that size it reads on the big tiles but is under the glance size on the smallest ones (the small computer tiles, measured; the app's three-across channel tab, our guess). Make the lead word about 140 px when it fits. The old size is not wrong; it is small for the smallest tiles.
 - The signature format asks for a DARK background. NEW (part B2): darkness itself is not supported. The look stays, because it is the owner's choice. The reason changes to "light and contrast on the face, a simple ground", and the tool never rewards darkness.
 - "At most 3 words" stays. Its reason is now size, not a proven number.
 - "Eyes on the viewer" stays as the owner's house rule. The evidence is debated; nobody should call it proven.
 - YouTube's help page advises a shocked face. Our rule says none. Ours stays.
 - `THUMBNAILS.md` section 4 checks the picture "at feed size 180 px". NEW (part A2): the width was about right, but the tile is CUT to 2:3 and the phone search tile draws the title over its lower part. The measured tiles in the tool win.
-- The newest thumbnail (Nicholas) starts its words at y 150, exactly on the edge of the 2:3 cut, and the big search card cuts them. NEW: start the words at about 14 % of the height (y 270) or lower, and keep the face above 67 %.
+- The newest thumbnail (Nicholas) starts its words at y 150, exactly on the edge of the 2:3 cut; the big search card cuts them, and YouTube's own drawing of the safe area starts at 12.4 % (y 238). NEW: start the words at y 240 to 270, and keep the eyes and the mouth above 67 %.
 - `THUMBNAILS.md` section 0 says the custom thumbnail is for Partner Program creators only. NEW (parts A3 and C1): reported open to every creator since 2026-11-23, in Studio on a computer and in the Studio phone app. The owner should look whether the button shows.

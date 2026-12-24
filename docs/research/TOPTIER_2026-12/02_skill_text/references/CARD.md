@@ -22,7 +22,8 @@ The command is `python`, never `python3`. Prefix `PYTHONUTF8=1`.
 - The picture proves them. No bait. Never the answer.
 - A question mark when the claim is only likely.
 - White lead, big yellow key, black outline, at the top. Never on a face. Never yellow on gold.
-- Lead word font 140 px or more, or no lead word. Words start at about y 270 (14 % of the height).
+- Lead word font about 140 px when it fits (the old 112 to 124 is small for the smallest tiles).
+- Words start at y 240 to 270, not at the very top.
 - Face and words between 14 % and 67 % of the height. Top right corner clear. Tiles cut the top and bottom.
 
 ## BY EYE (the tool cannot)
@@ -38,8 +39,8 @@ The command is `python`, never `python3`. Prefix `PYTHONUTF8=1`.
 
 ## SAY IT EVERY TIME
 
-"In the Shorts feed people see the video, not this picture. It is seen on your channel page, in search, on the Home
-shelf and in Subscriptions." Never: "this will raise views."
+"In the Shorts feed people see the video, not this picture. It is seen on your channel page, in search and on the
+Home shelf." Never: "this will raise views."
 
 ## NEVER
 

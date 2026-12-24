@@ -54,8 +54,9 @@ being said, which beat it is, and the house rules.
 ## 2. THE HONEST SIZE OF THE LEVER
 
 - In the Shorts swipe feed no thumbnail is shown. The video plays. Frame 0 is the "thumbnail" there. (strong)
-- A Short's thumbnail is seen on the channel page (Shorts tab), in search, on the Home shelf, in Subscriptions and on
-  hashtag and sound pages. (strong)
+- A Short's thumbnail is seen in search, on a channel's Shorts tab and Home tab, on hashtag pages and beside long
+  videos on a computer (certain: measured on the website); on the phone's Home shelf (reported). Subscriptions, the TV,
+  notifications and Google: not known.
 - Most views of a Short come from the swipe feed. A thumbnail can be SEEN on perhaps 10 to 30 % of a Short's views
   (our guess, from one mixed data set: `02_THUMBNAIL_RESEARCH.md` part A5). That is not the share it CAUSES. Never quote
   it as a fact. For this channel the true share is in Studio: a Short, Analytics, "How viewers find your Shorts".
@@ -136,9 +137,9 @@ Rules (the tool checks the first four; the rest are by eye):
 - As strong as the evidence: a question mark when the claim is only likely.
 - White lead word, big yellow key word (`#FFD93B`), thick black outline, at the top. Never yellow over a yellow or gold
   wall. Never on a face. Never under the head.
-- SIZE: the key word's capital height is 130 px or more (of 1080). A lead word needs a font of about 140 px or more
-  (capital height about 100 px) to be read at a glance on the smallest tiles; when it will not fit, leave it out.
-  This reading size, not a proven number, is the real reason for "3 words at most".
+- SIZE: the key word's capital height is 130 px or more (of 1080). The lead word at the old size (font 112 to 124 px)
+  reads on the big tiles but not at a glance on the smallest ones. Make it about 140 px (capital height about 100 px)
+  when it fits. This reading size, not a proven number, is the real reason for "3 words at most".
 
 Where options come from: LAB (the hook lab's ideas, only where proven), SCREEN (a short label or key word on screen at
 that moment), SPOKEN (a short clause said near it). Every option is listed on the page with the rule it failed, if any.
@@ -159,7 +160,8 @@ Fixed points:
 - WHAT IS DRAWN OVER IT: on the phone search tile the title lies across 72 to 88 % of the tile's height, the views under
   it, a menu button at the top right, a dark fade over the bottom 30 %. Computer tiles have nothing on the picture.
 - SO: keep the face and the words between 14 % and 67 % of the picture's height, and the top right corner clear
-  (our guess, worked out from the measurements). Start the words at about y 270, not at y 150.
+  (our guess, worked out from the measurements). Start the words at y 240 to 270, not at y 150: y 150 is the very
+  edge of what a tile shows, and YouTube's own drawing of the safe area starts at 12.4 % (y 238).
 - The phone numbers are the mobile WEBSITE. The phone app and the TV could not be measured: the app's channel tab
   (three across) is our guess and is marked so; the TV is not drawn at all.
 - The tool measures reading as a visual angle: the tile's real size in millimetres and the viewing distance (phone
@@ -243,7 +245,8 @@ still PASS `--check`, and every planted fault must still FAIL.
   feeling is not: judge it by eye.
 - The lettering finder knows the house style only (white or yellow with a black outline). Other lettering is not seen.
   It counts letters and words; it does not READ them (a reader such as `rapidocr` is not installed).
-- Surface sizes for the phone app and the TV app cannot be measured from this PC. They come from published sources and
-  from the mobile web site; each has its confidence word. The reading floors are partly our own guess.
+- The surfaces were measured on YouTube's website (2026-12-24). The phone APP and the TV cannot be measured from this
+  PC: the app's three-across channel tab is our guess, the TV is not drawn. The weights that decide FAIL against WARN
+  between surfaces, the computer's viewing distance (60 cm) and the face levels are our own guess.
 - The mocks are rough: a reframed frame with baked lettering painted out. They show the moment, not the final quality.
 - The check cannot see a cross, a ring behind a head, a wrong hand or a wrong feeling. That is what section 5 is for.
