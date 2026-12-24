@@ -1,7 +1,7 @@
 # Stickman rig, physics engine and emotion system — build spec (owner, 2026-12-07)
 
 The owner's specification for the next-generation Stickman character. It goes with the MASTER REMOTION 2D STICKMAN
-ANIMATION & ENGAGEMENT SPECIFICATION at the end of CLAUDE.md (motion principles, lighting, pacing, code structure).
+ANIMATION & ENGAGEMENT SPECIFICATION, now `MASTER_SPEC.md` beside this file, before 2026-12-24 at the end of CLAUDE.md (motion principles, lighting, pacing, code structure).
 
 How it fits the existing channel (check with the owner before overriding any of these):
 - **Where the code lives:** Stickman code stays in `src/stickman/` (never mixed with the Christian `Person` rig), so the

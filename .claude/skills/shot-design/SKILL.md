@@ -91,6 +91,7 @@ of the video had no wind-up. The script was fine; the PICTURES skipped the cause
 - **Three planes in every wide and medium shot:** foreground (an object 0.5–2 m from the lens: a beam, branch, spear,
   doorway edge or shoulder, blurred, 10–30 % of the frame edge) · subject plane · far world (haze-coloured). In code: the
   `foreground` prop of `Stylized3DEnvironment` (drawn OVER the characters) + SceneWrapper `focus` for the rack.
+- **Flat painted layers only** (v2 standards, 2026-12-01): Parallax 3–5 layers (≈0.2/0.5/1.0/1.4); foreground elements sometimes pass the lens. In a 3D set one camera gives the true parallax.
 - **Cheat 3/4:** people who talk face each other at 30–45° off the lens (rig `turn` 0.25–0.45 toward each other, with eyes
   `aim` at the other's face), never square to the camera unless they address the viewer.
 - **180° rule:** draw the line between two speakers. The camera stays on one side for the whole exchange, so A always looks

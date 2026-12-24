@@ -75,6 +75,9 @@ marked (convention) follows the icon tradition rather than archaeology.
 - A roughly squared plug stone, ≈ 0.6–0.9 m, shaped like a stopper (a wider outer face, a narrower inner part that fits the
   door), with small chocks at its foot. Use it for ordinary tombs and cemeteries.
 
+### B4 A skull, seen from the front (Santa review, 2026-12-17)
+- a skull is drawn from its real front-view anatomy (vault, temples over the cheek arches, squarish orbits, pear-shaped nasal opening, teeth on an arch, ramus + angle + chin).
+
 ---
 ## C. Writing (1st century)
 
@@ -130,6 +133,9 @@ marked (convention) follows the icon tradition rather than archaeology.
   climb hillsides in terraces with varied heights and a few courtyards and trees between.
 - TRAPS: white sugar cubes with no doors or windows; domes; pitched tile roofs in Judea.
 
+### D2b A tile-roofed coast town (Myra; Santa review, 2026-12-17; NOT Judea)
+- towns = real houses (front + sunlit side face, LOW-pitch tile roofs, shuttered windows, doors, balconies, stairs, terraces with retaining walls on a hillside — nothing floating) — `src/santa/SantaMyra.tsx`
+
 ### D3 Doors and gates
 - Leaf thickness 6–10 cm (wood boards held by battens, or iron-banded), turning on PIVOTS in sockets at the threshold and the
   lintel (that is how ancient doors hung), set in a frame with a threshold stone. City gates have studs and a bar.
@@ -177,6 +183,12 @@ marked (convention) follows the icon tradition rather than archaeology.
 - About 8.2 m long, 2.3 m wide, 1.3 m deep, of mixed timbers with many repairs. A single mast with a square sail, oars, a
   steering oar at the stern, and a raised stern deck. It sits IN the water with half the hull below the surface (CLAUDE.md
   2026-12-01). [Wachsmann, *The Sea of Galilee Boat*, 1995]
+
+### G2 Jonah's ship (owner, 2026-12-01)
+- Ships match the period: for Jonah, a Phoenician round merchant ship (curved stern post with goose head, steering oar, wicker rail, square sail with brails, amphorae). Code: `Ship` in src/jonah/JonahProps.tsx.
+
+### G3 A late Roman harbour boat (Santa review, 2026-12-17)
+- boats = carvel hull, stem/stern posts, wale, eye, steering oar, furled sail, sitting IN the water.
 
 ---
 ## H. How to add a card

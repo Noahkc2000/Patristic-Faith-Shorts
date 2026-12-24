@@ -37,6 +37,6 @@ you the evidence and lets you get there a beat before he says it.
 
 ## 5. Professional finish
 - The narrator never stumbles, never rushes (letters/s check per sentence; regenerate a line that runs fast).
-- Pronunciations of names checked (Nyssa = NISS-uh; Cyril = SEER-ul; add new ones to CLAUDE.md "Voice").
+- Pronunciations of names checked (Nyssa = NISS-uh; Cyril = SEER-ul; (2026-12-24: add new ones to `voiceover/pronunciations.json`, narrator tools 31, 2026-12-20) add new ones to CLAUDE.md "Voice").
 - Captions match the VO exactly; on-screen spelling is the real spelling.
 - Titles in sentence case or title case consistently; no ALL-CAPS titles; no emojis in titles.

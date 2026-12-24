@@ -25,6 +25,9 @@ Do the steps in order. Don't stop at the first failure: note it, carry on, and r
    Test each one cheaply: ElevenLabs `curl -s https://api.elevenlabs.io/v1/user -H "xi-api-key: proxy-injected"` (the proxy fills
    in the key); Gemini `curl -s https://generativelanguage.googleapis.com/v1beta/openai/models -H "Authorization: Bearer
    proxy-injected"`. A 401/403 right after saving can take about a minute to clear, so retry once.
+   AI images: NOT USING AI BACKGROUNDS FOR NOW. (owner, 2026-12-05) Enabling Gemini billing needs a $30 non-refundable prepay (credits expire after 1 year). Don't ask the owner to enable billing again unless they bring it up.
+   If the owner later says "billing is on": pay only "Prepay – AI Studio", never the Cloud "Postpay" box.
+   Image models available: gemini-3.1-flash-image, gemini-3-pro-image, gemini-2.5-flash-image. (List of 2026-12-01: check it before use.)
 5. **Proof render.** `npx remotion still MangerThumb2 out/setup_check.png --frame=0`, look at it, and send it with SendUserFile.
 6. **Save the set-up.** If get_environment shows `has_setup_script: false`, propose a setup script with update_environment
    (or create_environment when the description says so) containing only the install commands from step 2 that worked

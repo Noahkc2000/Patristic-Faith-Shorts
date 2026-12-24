@@ -176,6 +176,7 @@ reused shot (callbacks get a new angle).
 ### 3.9 Make ideas visible (the channel's teaching scenes)
 - Abstract ideas get a VISIBLE comparison (CLAUDE.md 2026-12-02/03): a title naming whose view it is, big labels on both
   sides, one action per spoken word, one verdict (✓ / ✕). `LineDiagram` is the model.
+  (owner, 2026-12-03) Keep camera zoom ≤ 1.1 so edge labels are never cut.
 - Same vs similar / before vs after → split screen or one object transforming (the coin cut in two).
 - Journeys and empires → animated map with a moving arrow and city names popping in (`RomanMap`).
 - Numbers → count up on screen ("5 EXILES", "800 YEARS").

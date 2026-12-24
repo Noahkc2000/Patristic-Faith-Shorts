@@ -100,6 +100,8 @@ Focal objects reach **L3**, inserts **L4**. Detail goes where the eye goes (fram
 ## 4. On the person (garments, held things, posture)
 - Garments hang from the SHOULDERS and the WAIST (belt/girdle). Folds radiate from those points and from the bent joints.
   Hems swing after the body (follow-through). Head coverings sit ON the crown (CLAUDE.md 2026-12-01 hood rules).
+- **The hood rules, back** (owner, 2026-12-01): a mantle/headcloth is ONE piece of cloth that sits on the crown, follows the round of the head, narrows onto the shoulders and falls straight down the back with soft folds (never a flat box flaring out around the head); it covers the shoulders and upper arms (drawn over the arms, hands show below); a headcloth shows its cord around the back of the head. Bare heads show ears and a natural hairline that tapers behind the ears and curves at the nape (never a bowl/helmet).
+- **The hood rules, front** (owner, 2026-12-01): the cloth sits on the crown, frames the face (forehead and cheeks, inner edge in shadow), falls down both sides of the head onto the shoulders (drawn over the upper arms), and behind the head follows the head/shoulder shape — never a flat panel flaring out. Mantle ends hang a little way down the chest; headcloths show a two-turn cord. Sample sheet: `HoodSample` composition.
 - Each garment has its construction: a tunic is a tube with sleeves and a belt; a himation is ONE large rectangle wrapped and
   thrown over the LEFT shoulder; a loincloth (perizoma) is wrapped and knotted at the hip with drape folds, never a box.
 - Held things follow animation-physics 04 (grip, contact, weight, layering). Size props to the hand.
@@ -144,6 +146,8 @@ Focal objects reach **L3**, inserts **L4**. Detail goes where the eye goes (fram
 ## 5. Research protocol (when the card isn't in the library)
 0. (2026-12-18) For any Bible/church-history scene: run `references/BIBLE_SCENE_ACCURACY_CHECKLIST.md` and pick the era in `src/lore/eraPresets.ts` first; lore 05–09 cover every era from Creation to the 5th century.
 1. src/lore/ first (people, architecture, landscapes, staging).
+   The short list (Style Bible): No anachronisms: no glass bottles, modern lamps, clocks, paper sheets, eyeglasses, or printed books in early scenes.
+   Newer: the era card wins (2026-12-24): small coloured glass scent bottles and glass inkwells are real in the first century (src/lore/eras/apostles_world.md). Modern clear bottles never are.
 2. Two independent references: a museum collection photo or archaeological report plus one scholarly or encyclopaedic
    source. Note them in the card. If they disagree, say so and pick the safer depiction.
 3. Look at real photos for the SHAPE TELLS and the STRUCTURE (how it is joined and held up). Never copy a photo's look; we

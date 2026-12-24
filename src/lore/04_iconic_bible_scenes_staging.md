@@ -305,7 +305,7 @@ Engagement choices (hook, structure, pacing) still come from `/engage` — these
 - **Props:** three crosses (the *patibulum* crossbeam carried — Simon of Cyrene, Mark 15:21), the *titulus* in Hebrew/Aramaic, Latin, Greek
   ("Jesus of Nazareth, King of the Jews", John 19:19–20), soldiers dicing for the seamless tunic (John 19:23–24), a sponge of sour wine on
   hyssop (19:29), the spear (19:34), the women at a distance and Mary with John near the cross (19:25–27).
-- **Blocking:** CLAUDE.md "Shadow play (F)": dark silhouettes against the sky; Christ's cross centre, slightly higher; the two others lower SL/SR;
+- **Blocking:** (2026-12-24: for the Crucifixion the owner's later rules win, 2026-12-10 Moment v3 and 2026-12-12 Forgive v8: the three are drawn in COLOUR, hanging, a rope at each wrist, under the noon sky going dark, Christ's face seen. A silhouette is only for a far view.) CLAUDE.md "Shadow play (F)": dark silhouettes against the sky; Christ's cross centre, slightly higher; the two others lower SL/SR;
   Mary and John at the foot SL; the soldiers at the base SR; the centurion facing the cross (Mark 15:39). Prefer distance, silhouettes,
   the crowd's faces, Mary's face, the darkening sky.
 - **Beats:** the road and the fall of the crossbeam → Simon helps → (the nailing NEVER shown — cut to the sky / the hammer silhouette at a

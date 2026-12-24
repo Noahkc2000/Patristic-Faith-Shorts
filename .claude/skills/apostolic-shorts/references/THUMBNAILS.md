@@ -35,6 +35,7 @@ built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbTex
   can read sly; the infant has `wide` for open, wondering eyes; Christ uses `solemn`). No ring or disc of light at a holy head:
   divine light = a broad bloom behind the whole figure, rays or threads.
 - Hue-neutral dark vignette (`ThumbVignette`); warm light drawn behind figures (skin colour never shifts).
+- (owner, early style rules; "the other channel" here is the outside channel whose thumbnails he sent as examples, not the Jobs or Stickman channel) The other channel's thumbnails are inspiration for the general style only — never copy their characters.
 
 ## 4. Checks before sending (every time)
 1. Render: `npx remotion still <Comp> out/<name>/thumb_vN.png`.

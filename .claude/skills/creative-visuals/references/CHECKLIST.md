@@ -21,7 +21,7 @@
 
 ## C. The draft (after render: 1-fps sheet + full-size stills of each device)
 - [ ] Every device lands ON its word (± 3 frames), never before.
-- [ ] Labels readable (≥ 46 px cap height), off faces, in the action zone; nothing in the bottom 22 % / right 15 %
+- [ ] Labels readable (2026-12-24: the words kit wins, SKILL section 6b, 2026-12-20: label 30 px or more) (≥ 46 px cap height), off faces, in the action zone; nothing in the bottom 22 % / right 15 %
       (`tools/qa_ui_zone.py`).
 - [ ] Comparisons are ALIGNED (same framing/scale); before/after is the IDENTICAL frame.
 - [ ] Zoom-throughs: no ghost/double image at any frame (`tools/qa_video.py` crossfade check passes).

@@ -32,6 +32,8 @@ How it fits the repo's other rules:
 - **STYLIZED TOON 3D** (CLAUDE.md) stays the base for Christian-channel sets: Three.js toon/matte geometry, ink edges, one key
   light + hemisphere fill + fog. This skill is the **lighting and texture layer on top of it**. It never brings back photoreal
   scans or Cycles plates.
+- **The signature look in one sentence** (2026-12-11): the signature look = simple bevelled stone/arch/hill shapes + ONE warm low key with rim light + colour fog + big soft painted textures + a camera that trucks/dollies through real depth (one camera = true parallax); flat painted planes only for FAR layers (sky, ranges, skylines); Blender = the workshop for baked glTF props/pieces, not a shot renderer. Test comp `SignatureLookTest`. Plan + sources: docs/research/LOOK_TOOLS_VOICE_PLAN.md.
+  Newer: "ONE warm low key" is one light source for each scene, not one colour for every video. Its hour and colour come from the scene and the colour script (2026-12-19: three looks or more, one act cool or neutral). On people the rim comes from the light plan (section 3a, 2026-12-20).
 - **Skin-hue protection** (CLAUDE.md §7) still applies to characters. Coloured shadows, coloured fog and grades go on the
   **set**. Light on a character changes brightness only, plus a rim in the key colour. Darkness over people stays hue-neutral
   (`Shade`).

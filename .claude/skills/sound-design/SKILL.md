@@ -17,6 +17,7 @@ Research and measurements: `docs/research/MASTERY_2026-12/05_SOUND.md`.
    - No sub-bass hits or risers on reveals.
    - The narrator is never reverbed and never time-stretched.
 2. **Place first.** Every shot gets the bed of its place + hour (`SOUNDSCAPES`, 24 kinds). Effects only for what is seen, or for life that belongs just off-screen.
+   - A book on screen (owner, 2026-12-02): A soft page-turn sound on each turn.
 3. **Murch 2½.** Per kind (feet / calls / things / actions): 2 streams at full level, the 3rd at −6 dB, the rest fold into the bed. At most 5 spot streams at once.
 4. **Distance is true.** −6 dB per doubling, the highs close with distance, reverb grows with distance, pan ±0.5 at most, and ONE space per shot.
 5. **Calls only in pauses.** A bray, bleat, bark or bird moves into a narration pause ≥ 0.45 s within ±3 s, or it is dropped.

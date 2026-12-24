@@ -1,0 +1,716 @@
+APPROVED (review of 2026-12-24). NOTHING HERE HAS BEEN APPLIED.
+
+Every SAFE block unchanged and every REWORD block with the reviewer's text, in the order A_rules, B_contradictions, BY_HAND.
+The held block (R63, phone-screen) is left out. Reasons: REVIEW.md in this folder.
+tools/apply_skill_fixes.py refuses most of these files on purpose. Its list is not to be widened for this:
+they go in by hand, or by a chat the owner has asked for it.
+
+### insert_after | .claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md | R10
+<<<<<<< ANCHOR
+one verdict (✓ / ✕). `LineDiagram` is the model.
+======= TEXT
+  (owner, 2026-12-03) Keep camera zoom ≤ 1.1 so edge labels are never cut.
+>>>>>>> END
+
+### insert_after | .claude/skills/channel-growth/SKILL.md | R59
+<<<<<<< ANCHOR
+"related video" link sends Short viewers there.
+======= TEXT
+- **Whose voice in the long videos** (owner, Style Bible): "Long-form (later — my own voice)". "Same style rules. Slower pacing is fine."
+  Newer: Marcus narrates every video for now (2026-12-05). The owner's own voice is a plan that waits for his word (docs/research/LOOK_TOOLS_VOICE_PLAN.md, 2026-12-11).
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/FACT_ILLUSTRATION.md | C02
+<<<<<<< OLD
+in-picture text ≥ 46 px cap height at 1080 wide.
+======= NEW
+(2026-12-24: the words kit wins, `WordsStd.ts`, 2026-12-20: label 30 px, verse 34, key word 60) in-picture text ≥ 46 px cap height at 1080 wide.
+>>>>>>> END
+
+### replace | HOOK_MASTER_SKILL.md | C04
+<<<<<<< OLD
+Sync a punchy, non-jarring foley hit (sub-bass thud
+======= NEW
+(2026-12-24: on the Christian channel point 3 at the top of this file wins, owner 2026-12-12: no sub-bass thud, riser, bell or whoosh) Sync a punchy, non-jarring foley hit (sub-bass thud
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/SIGNATURE_VOICE.md | C22
+<<<<<<< OLD
+add new ones to CLAUDE.md "Voice").
+======= NEW
+(2026-12-24: add new ones to `voiceover/pronunciations.json`, narrator tools 31, 2026-12-20) add new ones to CLAUDE.md "Voice").
+>>>>>>> END
+
+### insert_after | .claude/skills/staging-logic/SKILL.md | R01
+<<<<<<< ANCHOR
+- A group travelling together: leader at the animal
+======= TEXT
+- (owner, 2026-11-30) people never walk through each other; important animals/props are large enough to read; no symbolic action that looks odd (e.g. a spear stabbing an empty cross).
+>>>>>>> END
+
+### insert_after | .claude/skills/staging-logic/SKILL.md | R30
+<<<<<<< ANCHOR
+- People's feet on the floor plane (contact shadow); props on surfaces; carried things in hands.
+======= TEXT
+- (3D sets, owner 2026-12-08) Characters never stand inside a 3D object; check feet on the floor and occlusion order.
+>>>>>>> END
+
+### insert_after | .claude/skills/apostolic-shorts/SKILL.md | R02+R03
+<<<<<<< ANCHOR
+- Pair `ashamed`/`sad` with `lookY` down
+======= TEXT
+- **If an icon card is used** (owner, 2026-11-30; no video needs one, only when he asks): Living Icon cards have no red/black frame lines (gold mosaic, green ground and red name only).
+  Newer (owner, 2026-12-01): no mosaic pattern behind it. The gold is a smooth gradient sky with soft light rays, and still no halo.
+  Saints on icon cards: moderate, adult smile (`gentle` expression), adult head proportions (headScale 1.0), lighter cheek blush on bearded men — never "kiddish".
+>>>>>>> END
+
+### insert_after | .claude/skills/apostolic-shorts/SKILL.md | R45+R47
+<<<<<<< ANCHOR
+(letters/s); a sentence far faster than the rest sounds glitchy
+======= TEXT
+   Frame numbers for phrases: `node tools/key_frames.mjs "crash down@0.5"` (it reads Episode 1 unless you set
+   `WORDS=src/data/<name>_words.json`). The older path `python3 tools/sync_voiceover.py <episode>` → copies MP3 to `public/audio/` and timings to `src/data/`. (Here: `python`.)
+>>>>>>> END
+
+### insert_after | .claude/skills/apostolic-shorts/SKILL.md | R46
+<<<<<<< ANCHOR
+   owner's upload. Check the uploaded audio is really this video's script
+======= TEXT
+   Old voices retired: `eVbXsk380msCd98VvvmQ` (Brady J), Mark – Natural Conversations (owner's UI voice before; too common).
+>>>>>>> END
+
+### insert_after | .claude/skills/apostolic-shorts/SKILL.md | R31
+<<<<<<< ANCHOR
+`/engage`, the engagement toolbox and the CLARITY PASS. Idea bank made with them:
+======= TEXT
+(Ideas 131–224 (big questions, verses quoted wrong, both-sides debates, Bible mysteries, strange stories, early Church, angels/end times + a top-12 for views): `docs/VIDEO_IDEAS_131_224.md` (2026-12-09). The next video still comes from the working lists.)
+>>>>>>> END
+
+### insert_after | .claude/skills/apostolic-shorts/SKILL.md | G01
+<<<<<<< ANCHOR
+`gesture`, `speaking`. Run the **director pass**
+======= TEXT
+   (2026-12-16) Read the eight rules in `docs/assessment/2026-12-16_PRO_CHANNEL_AUDIT.md` section 3 (no rows; every arm has
+   a job; a colour script; fill the bottom third; two text items at most besides the caption; one spectacle beat; three non-literal pictures;
+   key light side with a cast shadow). Light on people comes from the light plan (painted-light section 3a).
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | C04
+<<<<<<< OLD
+Use low sub-bass hits (`-10dB`)
+======= NEW
+(2026-12-24: NOT on the Christian channel; section 7 of this file wins, owner 2026-12-12: no thuds, no sub hits) Use low sub-bass hits (`-10dB`)
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | C04
+<<<<<<< OLD
+`reveals` (sub-bass hit −10 dB, 1–2 per video)
+======= NEW
+(2026-12-24: NOT on the Christian channel; section 7 of this file wins, owner 2026-12-12: no thuds, no sub hits) `reveals` (sub-bass hit −10 dB, 1–2 per video)
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | C04
+<<<<<<< OLD
+- Sub-bass hit −10 dB vs the moral v1 complaint
+======= NEW
+- (2026-12-24: REPLACED: the owner took the hits out again on 2026-12-12; section 7 of this file wins)
+- Sub-bass hit −10 dB vs the moral v1 complaint
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | C06
+<<<<<<< OLD
+3–5 hashtags / pinned comment / thumbnail.
+======= NEW
+(2026-12-24: 3 hashtags, section 8 and docs/RULES_CURRENT.md win, 2026-12-05) 3–5 hashtags / pinned comment / thumbnail.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | C17
+<<<<<<< OLD
+Expressions blend over the rig's ease (~0.9 s for `expressions` lists);
+======= NEW
+(2026-12-24: FACS timing wins, biomechanical-acting, 2026-12-09: brows up in 3 to 5 frames, relax in 12 to 18; the face changes 4 to 8 frames before the line) Expressions blend over the rig's ease (~0.9 s for `expressions` lists);
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | C18
+<<<<<<< OLD
+**`iconBlessing` + `hold={{r: <GospelHeld/>}}`**
+======= NEW
+(2026-12-24: in a NEW scene the hand comes from a plan in `src/engine/hands/TwoHands.ts`, 2026-12-20; which hand blesses stays as written here) **`iconBlessing` + `hold={{r: <GospelHeld/>}}`**
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | C18
+<<<<<<< OLD
+`outstretch`, `cross`, `grief` (hand to cheek, icon), `scroll`, `writing`, `staff`
+======= NEW
+(2026-12-24: never `staff` or `spear` in a new scene, they fold the elbow inward: use `shaftHold` in `src/engine/hands/TwoHands.ts`) `outstretch`, `cross`, `grief` (hand to cheek, icon), `scroll`, `writing`, `staff`
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/SKILL.md | R04+R05
+<<<<<<< ANCHOR
+Head coverings sit ON the crown (CLAUDE.md 2026-12-01 hood rules).
+======= TEXT
+- **The hood rules, back** (owner, 2026-12-01): a mantle/headcloth is ONE piece of cloth that sits on the crown, follows the round of the head, narrows onto the shoulders and falls straight down the back with soft folds (never a flat box flaring out around the head); it covers the shoulders and upper arms (drawn over the arms, hands show below); a headcloth shows its cord around the back of the head. Bare heads show ears and a natural hairline that tapers behind the ears and curves at the nape (never a bowl/helmet).
+- **The hood rules, front** (owner, 2026-12-01): the cloth sits on the crown, frames the face (forehead and cheeks, inner edge in shadow), falls down both sides of the head onto the shoulders (drawn over the upper arms), and behind the head follows the head/shoulder shape — never a flat panel flaring out. Mantle ends hang a little way down the chest; headcloths show a two-turn cord. Sample sheet: `HoodSample` composition.
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/SKILL.md | R58
+<<<<<<< ANCHOR
+1. src/lore/ first (people, architecture, landscapes, staging).
+======= TEXT
+   The short list (Style Bible): No anachronisms: no glass bottles, modern lamps, clocks, paper sheets, eyeglasses, or printed books in early scenes.
+   Newer: the era card wins (2026-12-24): small coloured glass scent bottles and glass inkwells are real in the first century (src/lore/eras/apostles_world.md). Modern clear bottles never are.
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/references/OBJECT_CARDS.md | R06+R12
+<<<<<<< ANCHOR
+2026-12-01). [Wachsmann, *The Sea of Galilee Boat*, 1995]
+======= TEXT
+
+### G2 Jonah's ship (owner, 2026-12-01)
+- Ships match the period: for Jonah, a Phoenician round merchant ship (curved stern post with goose head, steering oar, wicker rail, square sail with brails, amphorae). Code: `Ship` in src/jonah/JonahProps.tsx.
+
+### G3 A late Roman harbour boat (Santa review, 2026-12-17)
+- boats = carvel hull, stem/stern posts, wale, eye, steering oar, furled sail, sitting IN the water.
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/references/OBJECT_CARDS.md | R12
+<<<<<<< ANCHOR
+- TRAPS: white sugar cubes with no doors or windows; domes; pitched tile roofs in Judea.
+======= TEXT
+
+### D2b A tile-roofed coast town (Myra; Santa review, 2026-12-17; NOT Judea)
+- towns = real houses (front + sunlit side face, LOW-pitch tile roofs, shuttered windows, doors, balconies, stairs, terraces with retaining walls on a hillside — nothing floating) — `src/santa/SantaMyra.tsx`
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/references/OBJECT_CARDS.md | R12
+<<<<<<< ANCHOR
+  door), with small chocks at its foot. Use it for ordinary tombs and cemeteries.
+======= TEXT
+
+### B4 A skull, seen from the front (Santa review, 2026-12-17)
+- a skull is drawn from its real front-view anatomy (vault, temples over the cheek arches, squarish orbits, pear-shaped nasal opening, teeth on an arch, ramus + angle + chin).
+>>>>>>> END
+
+### insert_after | .claude/skills/animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md | R06
+<<<<<<< ANCHOR
+usually clean-shaven.
+======= TEXT
+- (owner, 2026-12-01) Short hair must end above the ears with ears showing; beards start on the cheeks (no dark "boxes" down the sides of the face).
+>>>>>>> END
+
+### insert_after | .claude/skills/scene-detail/SKILL.md | R07+R12
+<<<<<<< ANCHOR
+- Sun: a soft disc + broad glow, never a ring around it
+======= TEXT
+- (owner, 2026-12-01) No checkered/mosaic pattern fills for large backgrounds (they read as pixelated). Icon scenes use a smooth gold gradient sky, soft light rays, faint sparkles and terraced icon mountains on both sides.
+- Night town (owner, Santa review 2026-12-17): night-town glow = lit panes + tight soft halos + light pooled on the ground, never big discs.
+>>>>>>> END
+
+### insert_after | .claude/skills/scene-detail/SKILL.md | R16
+<<<<<<< ANCHOR
+- A village or a far hillside needs a long lens (`f: 2700` to `3300`), or it is a row of specks.
+======= TEXT
+- (2026-12-19) trees need a leaf mass at every limb end or they read as umbrella skeletons; foam is a ragged band along a crest, never a white disc; marks on water that run away from the camera read as scratches.
+>>>>>>> END
+
+### insert_after | .claude/skills/scene-detail/SKILL.md | R27+R28+R29
+<<<<<<< ANCHOR
+Acting: `plea` preset (src/engine/FacialActingController.tsx).
+======= TEXT
+
+**The numbers of the toon 3D set** (owner, 2026-12-08; src/engine/Stylized3DEnvironment.tsx):
+- Material: MeshToonMaterial (crisp 3-band gradient) or smooth MeshStandardMaterial roughness 0.85, metalness 0.05 (`SurfaceMat kind="toon"|"matte"`).
+  Newer (2026-12-09): the painted material wins for new sets, `kind="painted"` with a `tex` (painted-light section 3).
+- Ink: `<Edges threshold={15} color="#181512" />` on every building, arch, column, prop and terrain piece (`<Ink/>`; lineWidth 5 px at 1080x1920 — drei's default 1 px is too thin to read). Edges only draws hard corners, so CURVED pieces (column shafts, domes, rocks) also get an inverted-hull silhouette (built into InkCylinder; `HULL_W` 0.024 m). Check every new prop at full size: corners AND silhouettes outlined.
+  Newer: ink thins with distance (section 1), and small blades and pebbles get no hull (section 6).
+- Fog: distance fog `<fog attach="fog" args={['#1a1715', 12, 35]} />` (`LightRig3D`; default for interiors and night). Daylight exteriors: same 12–35 m distances with the fog/background set to the sky haze colour so the horizon is never a black void (Stylized3DDemo uses '#D8C4A2').
+  Newer (2026-12-09): `<PaintedWorld>` fog changes colour with distance (painted-light, rule 5). For far mountain ranges raise `fogFar` (section 3).
+>>>>>>> END
+
+### insert_after | .claude/skills/scene-detail/SKILL.md | R61
+<<<<<<< ANCHOR
+- a skyline → the real buildings of that place
+======= TEXT
+- Hades or a cave (toolkit, owner 2026-12-01): far + near rock layers moving at different speeds, rim light on the edges facing the light, stalactites under jutting rock, drifting mist bands, rising embers + falling ash, a dull red glow from below. Model: J4 in src/jonah/.
+>>>>>>> END
+
+### insert_after | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | R08
+<<<<<<< ANCHOR
+  4. The hand returns. The other hand holds the book open.
+======= TEXT
+  - (owner, 2026-12-02) Books close properly: the left leaf swings over the spine (`OverheadCodex`). Hand size about 1/3 of a page width.
+>>>>>>> END
+
+### insert_after | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | R12
+<<<<<<< ANCHOR
+    (`projectile`). Long things fly nose-first (arrows, spears).
+======= TEXT
+  - Thrown INTO a place (owner, Santa review 2026-12-17): a throw = hold → wind-up → swing fastest at release → follow-through toward the target, the object leaving the hand on a true gravity arc and passing THROUGH the opening (clipped, shrinking into the room), then landing inside with a thud, a small hop, spill and dust; people nearby flinch slightly on the landing.
+    The thud is the soft real sound of the thing landing, never a deep hit (Christian channel, owner 2026-12-12: no thuds, no sub-bass).
+>>>>>>> END
+
+### insert_after | .claude/skills/sound-design/SKILL.md | R09
+<<<<<<< ANCHOR
+2. **Place first.** Every shot gets the bed
+======= TEXT
+   - A book on screen (owner, 2026-12-02): A soft page-turn sound on each turn.
+>>>>>>> END
+
+### insert_after | .claude/skills/painted-light/SKILL.md | R11
+<<<<<<< ANCHOR
+  scans or Cycles plates.
+======= TEXT
+- **The signature look in one sentence** (2026-12-11): the signature look = simple bevelled stone/arch/hill shapes + ONE warm low key with rim light + colour fog + big soft painted textures + a camera that trucks/dollies through real depth (one camera = true parallax); flat painted planes only for FAR layers (sky, ranges, skylines); Blender = the workshop for baked glTF props/pieces, not a shot renderer. Test comp `SignatureLookTest`. Plan + sources: docs/research/LOOK_TOOLS_VOICE_PLAN.md.
+  Newer: "ONE warm low key" is one light source for each scene, not one colour for every video. Its hour and colour come from the scene and the colour script (2026-12-19: three looks or more, one act cool or neutral). On people the rim comes from the light plan (section 3a, 2026-12-20).
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/references/CASTING_PROTOCOL.md | R13
+<<<<<<< ANCHOR
+- Galilean soldiers dressed as Roman legionaries
+======= TEXT
+- (2026-12-19) long pointed beards only on older men. A named figure keeps his own sheet (Basil and Paul have one).
+>>>>>>> END
+
+### insert_after | .claude/skills/motion-lab/SKILL.md | R14
+<<<<<<< ANCHOR
+a force that ends; a body that heaves needs follow-through; thin dust never hides the object.
+======= TEXT
+The reason (2026-12-19): a heave is fastest as it leaves the hands.
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/references/ANIMAL_CARDS.md | R15
+<<<<<<< ANCHOR
+- Code: `quadrupedGait` in src/engine/PhysicsEngine.ts (walk/trot/canter/gallop).
+======= TEXT
+- (2026-12-19) an animal's back anchors must follow the real back or a rider floats when it kneels; a short neck cannot reach the ground unless it swings from low on the shoulder.
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/references/ANIMAL_CARDS.md | R15
+<<<<<<< ANCHOR
+- **Tells (wrong):** a single ox with a yoke; fast motion; a yoke on the back instead of the neck.
+======= TEXT
+- (2026-12-19) two oxen in step look like one ox copied (start the second on the other hind foot) and must be turned a little toward the camera or one hides the other; a yoke bow on the shoulder reads as a horseshoe (pegs down the neck and a cord under the throat).
+>>>>>>> END
+
+### insert_after | .claude/skills/object-truth/references/ANIMAL_CARDS.md | R15
+<<<<<<< ANCHOR
+- **Look:** Asiatic-type lion; the mane is often smaller than an African lion's (ck). Shown for Daniel, Samson, David.
+======= TEXT
+- (2026-12-19) a lion's mane is a ruff down the chest, not a sun round the face.
+>>>>>>> END
+
+### replace | .claude/skills/object-truth/references/ANIMAL_CARDS.md | C05
+<<<<<<< OLD
+the yoked pair walks in step.
+======= NEW
+(2026-12-24: the animal kit wins, 17b, 2026-12-19: OUT of step, the second ox starts on the other hind foot) the yoked pair walks in step.
+>>>>>>> END
+
+### insert_after | .claude/skills/apostolic-shorts/LESSONS.md | R50
+<<<<<<< ANCHOR
+- The flood hits only the Egyptians; the Israelites stay in front, dry.
+======= TEXT
+  The numbers (Episode 1): the surging water, sheets and waterline stay at the far end behind them (front y ≤ ~1055), and the Israelites are drawn in front of it.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C09
+<<<<<<< OLD
+- Explain simply; show stills / a short sample
+======= NEW
+- (2026-12-24: samples are WAIVED for videos since 2026-12-05; only a change of LOOK needs a sheet and his yes: docs/RULES_CURRENT.md "Samples")
+- Explain simply; show stills / a short sample
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C10
+<<<<<<< OLD
+hands ~1/3 head width.
+======= NEW
+(2026-12-24: hands are sized to the FOREARM, 2026-12-18, docs/RULES_CURRENT.md "Hand size") hands ~1/3 head width.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C11
+<<<<<<< OLD
+OT wording follows the Septuagint;
+======= NEW
+(2026-12-24: pictures follow the Septuagint; the NARRATION uses the wording most viewers know, docs/CHANNEL_DIRECTION.md section 3, 2026-12-05) OT wording follows the Septuagint;
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C12
+<<<<<<< OLD
+- End on a strong held image with sound
+======= NEW
+- (2026-12-24: the HIDDEN ENDING wins, 2026-12-05: the payoff is the last line, no held image, no fade, loop into frame 0: docs/RULES_CURRENT.md "Ending")
+- End on a strong held image with sound
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C12
+<<<<<<< OLD
+fade before the last frame.
+======= NEW
+(2026-12-24: the HIDDEN ENDING wins: sound runs to the last frame with a 0.25 s micro-fade) fade before the last frame.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C13
+<<<<<<< OLD
+top ≈ 430, pop with no
+
+======= NEW
+(2026-12-24: captions sit at y 62 to 72 % since 2026-12-08, docs/RULES_CURRENT.md "Captions: position") top ≈ 430, pop with no
+
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C13
+<<<<<<< OLD
+the caption band (y 430–690)
+======= NEW
+(2026-12-24: captions sit at y 62 to 72 % since 2026-12-08, docs/RULES_CURRENT.md "Captions: position") the caption band (y 430–690)
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C13
+<<<<<<< OLD
+the caption zone (430-700)
+======= NEW
+(2026-12-24: captions sit at y 62 to 72 % since 2026-12-08, docs/RULES_CURRENT.md "Captions: position") the caption zone (430-700)
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C14
+<<<<<<< OLD
+- Owner: Christ's eyes must not "sparkle"
+======= NEW
+- (2026-12-24: REPLACED the next day, 2026-12-03: His eyes are the same as everyone's, no `shine`)
+- Owner: Christ's eyes must not "sparkle"
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C15
+<<<<<<< OLD
+- PRAYING HANDS: the rig
+======= NEW
+- (2026-12-24: the hands are WRONG here; "Prayer v2 fixes" below wins, 2026-12-06: clasped hands REST ON a surface, never under the chin)
+- PRAYING HANDS: the rig
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | C16
+<<<<<<< OLD
+- THUMBNAILS — THE STANDARD (owner:
+======= NEW
+- (2026-12-24: NO Orthodox cross on any thumbnail since 2026-12-05, references/THUMBNAILS.md section 3)
+- THUMBNAILS — THE STANDARD (owner:
+>>>>>>> END
+
+### insert_after | .claude/skills/shot-design/SKILL.md | R38
+<<<<<<< ANCHOR
+  `foreground` prop of `Stylized3DEnvironment` (drawn OVER the characters) + SceneWrapper `focus` for the rack.
+======= TEXT
+- **Flat painted layers only** (v2 standards, 2026-12-01): Parallax 3–5 layers (≈0.2/0.5/1.0/1.4); foreground elements sometimes pass the lens. In a 3D set one camera gives the true parallax.
+>>>>>>> END
+
+### replace | .claude/skills/face-acting/references/EYES_AND_SPEECH.md | R40+R41
+<<<<<<< OLD
+A quoted line moves only the quoted person, only during the
+   quote.
+======= NEW
+A quoted line moves only the quoted person, only during the
+   quote.
+   (v2 standards, 2026-12-01) a frozen mouth on a quoted speaker is a bug. Never use the generic `talking` flapping.
+>>>>>>> END
+
+### insert_after | .claude/skills/apostolic-shorts/references/THUMBNAILS.md | R49
+<<<<<<< ANCHOR
+- Hue-neutral dark vignette (`ThumbVignette`); warm light drawn behind figures
+======= TEXT
+- (owner, early style rules; "the other channel" here is the outside channel whose thumbnails he sent as examples, not the Jobs or Stickman channel) The other channel's thumbnails are inspiration for the general style only — never copy their characters.
+>>>>>>> END
+
+### insert_after | .claude/skills/creative-visuals/references/TECHNIQUES.md | R68
+<<<<<<< ANCHOR
+| 64 | Playful prop/animal beat
+======= TEXT
+
+**Shadow play** (signature look, 2026-11-30): for dramatic moments (the cross, judgment, martyrdom): dark silhouettes against a warm sky.
+Newer, and it wins for the Crucifixion: use the coloured, reverent figure, never a shadow-play cut-out. The owner's
+rules of 2026-12-10 (hanging figure, darkness at noon as back light and rim, never a grey filter) and 2026-12-12 (Jesus on
+the cross in bright late-morning light) come after every line that asks for a silhouette. Our big round heads also read as
+scarecrows in silhouette (LESSONS, Prayer video, 2026-12-06).
+>>>>>>> END
+
+### insert_after | .claude/commands/setup-account.md | R71+R73+R74
+<<<<<<< ANCHOR
+   proxy-injected"`. A 401/403 right after saving
+======= TEXT
+   AI images: NOT USING AI BACKGROUNDS FOR NOW. (owner, 2026-12-05) Enabling Gemini billing needs a $30 non-refundable prepay (credits expire after 1 year). Don't ask the owner to enable billing again unless they bring it up.
+   If the owner later says "billing is on": pay only "Prepay – AI Studio", never the Cloud "Postpay" box.
+   Image models available: gemini-3.1-flash-image, gemini-3-pro-image, gemini-2.5-flash-image. (List of 2026-12-01: check it before use.)
+>>>>>>> END
+
+### append | .claude/skills/apostolic-shorts/references/BLENDER_PRO_PIPELINE.md | R34-R37, R75-R81
+<<<<<<< TEXT
+---
+
+## PART 12 — CARRIED OVER FROM CLAUDE.md (2026-12-24; the rules are word for word)
+
+### 12.1 This PC and the Blender link (3D standard, 2026-12-02)
+- Update the NVIDIA driver (installed one is from 2023-03) before GPU renders.
+- Owner currently has Blender 5.3.0 installed (not the pinned 5.2 LTS) — recommend adding 5.2 LTS side by side.
+- `look` mode=viewport can return a blank image if Blender is behind other windows — use mode=angles/camera instead.
+- Shader cost switches (master_materials.py): AFA_AO_SAMPLES (6), AFA_BEVEL_SAMPLES (4), AFA_EDGE_NORMAL (0 = off).
+
+Note: check the first two on the PC before you rely on them: they describe 2 December 2026.
+
+### 12.2 BLENDER RENDERING RULES — MANDATORY (owner, 2026-12-06). For this asset-library workflow these WIN over the older
+"EEVEE is the main renderer" note in the 3D STANDARD section above. Folders: models → ./assets/models/, HDRIs →
+./assets/hdris/, sound → ./assets/sfx/ (git-ignored, never committed), scripts → ./blender_scripts/, renders for Remotion → ./public/.
+- RENDER: always `scene.render.engine = 'CYCLES'`, `scene.cycles.device = 'GPU'` (enable the CUDA/OptiX devices in
+  preferences; if no GPU exists — e.g. the cloud workspace — fall back to CPU and SAY SO), denoising on
+  (`scene.cycles.use_denoising = True`, denoiser `OPENIMAGEDENOISE`), colour management `view_transform = 'AgX'`,
+  `look = 'AgX - Medium High Contrast'`. Samples: 64 for previews/tests, 128–256 for finals.
+- LIGHT: always an `.exr`/`.hdr` from ./assets/hdris/ as the world: Texture Coordinate → `ShaderNodeMapping` →
+  `ShaderNodeTexEnvironment` → `ShaderNodeBackground` (strength 0.8–1.5) → `ShaderNodeOutputWorld`. Rotate the HDRI with the
+  Mapping node's Z rotation to place the key light.
+- MODELS: never build complex real-world objects (furniture, buildings, props, people, vehicles) from basic primitives —
+  import `.glb`/`.gltf` (`bpy.ops.import_scene.gltf`) or append from `.blend` in ./assets/models/; then smooth shading
+  (shade smooth / shade auto smooth) + a Bevel modifier (small width, 2–3 segments, limit method Angle). Primitives only for
+  simple shapes (floor planes, blocking, backdrops).
+- CAMERA: focal length 35–85 mm, depth of field on (`cam.data.dof.use_dof = True`, `aperture_fstop` 1.8–4.0, focus on the
+  subject with `focus_object` or `focus_distance`), and every keyframe interpolation `BEZIER` (never linear/constant).
+- Single-frame test: render `test_frame.png` (64 samples) to ./public/ before any animation render; check it at full size.
+
+Note: "the 3D STANDARD section above" was in CLAUDE.md. In this file it means Part 0.1, step 1 (a weak GPU uses EEVEE).
+Note: two numbers above are not settled against older notes (the lens opening and the test samples): docs/proposals/short_claude/GAPS.md, part 2b.
+Christian channel sets are drawn in the toon 3D look (2026-12-08); this block is for work that is really rendered in Blender.
+Not for the 3D channel (Hard to Fathom): it has its own render rules (`zack-style-3d`: Khronos PBR Neutral, not AgX).
+>>>>>>> END
+
+### write | .claude/skills/stickman-videos/references/MASTER_SPEC.md | R82-R85
+<<<<<<< TEXT
+> **The Stickman animation specification (that channel is PAUSED).** Carried over word for word from the end of CLAUDE.md, 2026-12-24.
+> Only for a Stickman video, only when the owner names it.
+
+# ★★ STICKMAN CHANNEL ONLY — MASTER REMOTION 2D STICKMAN ANIMATION & ENGAGEMENT SPECIFICATION (owner, 2026-12-07)
+# Applies to every Stickman ("Told by Noah") video. The rig/physics/emotion build spec that goes with it is in
+# `.claude/skills/stickman-videos/references/RIG_ENGINE_SPEC.md`. How it fits the existing Stickman rules (ask the owner
+# before overriding any of these):
+#   • Code location: the channel rule keeps Stickman code in `src/stickman/` (never mixed with the Christian rig), so the
+#     `src/components/character/` modules below live at `src/stickman/character/` unless the owner says otherwise.
+#   • Voiceover reactivity: the narration is the narrator's voice, not a character's. Syllable-driven head-bobs, gestures and
+#     the active-speaker lean apply to a character only while THEIR OWN quoted line plays; during narration characters get
+#     idle life + reactions (listeners nod / shift weight). Mouths still move only on that character's quoted words (LESSONS.md).
+#   • Pacing: the 2.5-second reset rule is the minimum; Stickman shots still average 1.2–2 s (BREAKDOWN.md).
+
+You are an expert Motion Designer, Technical Animator, and Remotion Engineer. Your objective is to produce high-retention, broadcast-quality 2D stickman storytelling videos set against rich, detailed environments. Every component, scene, and animation you write must strictly adhere to the following architectural, visual, and pacing standards.
+
+## 1. CORE ANIMATION & MOTION PRINCIPLES
+- **Zero Linear Movement:** Strictly forbid `interpolate()` with linear easing for character motion, camera moves, or prop appearances. All spatial translations, rotations, and scales must be driven by Remotion’s `spring()` physics or custom cubic-bezier curves (`Easing.bezier(...)`) that mimic real-world momentum.
+- **The 12 Principles of Animation in Code:**
+  - **Anticipation:** Every major action (jumping, running, pointing, throwing, reacting) must be preceded by a 3-to-6-frame counter-movement (e.g., crouching down before jumping, pulling the arm back before pointing).
+  - **Follow-Through & Overlapping Action:** Limbs, head tilts, and accessories must never stop on the exact same frame. Offset joint rotations by 2–4 frames (e.g., torso stops -> neck/head settles 3 frames later -> hands settle 2 frames after that).
+  - **Squash & Stretch:** Dynamically calculate `scaleX` and `scaleY` inversely proportional to vertical and horizontal velocity (`scaleX = 1 / scaleY` to preserve volume). Squash on floor impact; stretch at peak velocity.
+  - **Arcs:** No limb or projectile may travel in a straight vector line. All hand gestures, head turns, and jumps must follow curved parabolic or rotational arcs.
+
+## 2. ENVIRONMENTAL INTEGRATION & LIGHTING
+Because the characters are 2D vectors placed inside detailed, high-craft backgrounds, they must never look like flat stickers pasted on top of an image:
+- **Dynamic Grounded Contact Shadows:** Every character must render a dark, blurred radial-gradient ellipse directly beneath their feet at ground plane (`y = floorLevel`). As the character’s `y` height increases (jumping, floating, falling), the shadow must dynamically decrease in `scale` and `opacity` and increase in `blur`.
+- **Directional Rim-Lighting & Color Bleed:** Every character container must accept a `lightColor` and `lightAngle` prop matching the scene's background light source. Apply a crisp SVG `<feDropShadow>` or layered CSS `drop-shadow` to cast a subtle 1px–3px rim highlight on the edge of the stickman facing the light, plus a soft ambient shadow on the opposite side.
+- **Atmospheric Depth & Z-Layering:** Separate every scene into at least 4 distinct Z-planes:
+  1. `Z-0` Far Background (slowest parallax, slight Gaussian blur if depth-of-field is active).
+  2. `Z-1` Midground Environment / Set Pieces.
+  3. `Z-2` Active Stickman Characters & Interactive Props.
+  4. `Z-3` Foreground Framing Elements / Floating Dust Motes / Light Leaks (fastest parallax).
+
+## 3. AUDIO-VISUAL SYNC & MICRO-ACTING
+- **Voiceover Amplitude Reactivity:** Use `@remotion/media-utils` (`useAudioData` and `visualizeAudio`) to read the active voiceover track's real-time volume/frequency spectrum.
+  - Drive subtle, organic head-bobs, upper-torso lean, and gesture emphasis synced to vocal syllables.
+  - When multiple characters are on screen, apply a subtle active-speaker glow or slight forward scale/lean to whichever character matches the active audio track, while the listener subtly nods or shifts weight.
+- **Mandatory Idle Life:** No character may ever be 100% frozen. Even during pauses, apply a continuous, multi-layered sine-wave idle loop:
+  - Slow chest/torso breathing cycle (`Math.sin(frame * 0.08)`).
+  - Asynchronous micro-sway in the wrists/hands and subtle weight shifts between feet.
+  - Natural eye/brow micro-blinks every 90–140 frames.
+
+## 4. HIGH-RETENTION PACING & CAMERA CHOREOGRAPHY
+- **The 2.5-Second Visual Reset Rule:** Viewer retention drops if a frame remains static. Every 60 to 90 frames (2 to 3 seconds at 30fps), execute at least one deliberate visual shift:
+  - A smooth spring-driven camera punch-in (e.g., `1.0x` to `1.18x` on a dramatic line).
+  - A whip-pan with directional motion blur to a new focal point.
+  - A character posture/emotion state transition.
+  - A spring-animated visual metaphor or prop pop-in.
+- **Virtual Handheld Camera Rig:** Wrap every scene in a `<CameraRig>` component that applies continuous, low-frequency Perlin-noise or multi-sine floating drift (`translateX`, `translateY`, and sub-degree `rotate`) so the frame always feels alive and cinematic.
+- **Reusable `<PropPop />` System:** Build a standardized component for visual gags, icons, thought bubbles, charts, and objects. Props must spawn at the character's hand or shoulder with a snappy spring overshoot (`damping: 12, stiffness: 180`), slight rotational wobble, and crisp drop shadow.
+
+## 5. CODE STRUCTURE & CLEANLINESS
+- Keep all character rigging, inverse kinematics, physics constants, and pose libraries strictly modular inside `src/components/character/`.
+- Expose clean, declarative props on the `<Stickman />` component (`action`, `emotion`, `facing`, `intensity`, `speaking`, `lightColor`) so scene timelines remain readable and easy to direct frame-by-frame.
+>>>>>>> END
+
+### replace | .claude/skills/creative-visuals/references/CHECKLIST.md | C02
+<<<<<<< OLD
+(≥ 46 px cap height)
+======= NEW
+(2026-12-24: the words kit wins, SKILL section 6b, 2026-12-20: label 30 px or more) (≥ 46 px cap height)
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/REALISM_STANDARD.md | C08
+<<<<<<< OLD
+- **Backgrounds are Blender plates by default**
+======= NEW
+- (2026-12-24: REPLACED: stylized toon 3D sets with painted light win, 2026-12-08 and 2026-12-09, docs/RULES_CURRENT.md "Backgrounds: look". The rest of this section stands: real detailed places, one camera, filled space, right history.)
+- **Backgrounds are Blender plates by default**
+>>>>>>> END
+
+### replace | .claude/skills/stickman-videos/SKILL.md | C20
+<<<<<<< OLD
+- **This skill ON** when the owner says "Stickman videos"
+======= NEW
+- (2026-12-24: "the other channel" means JOBS since 2026-12-13; this skill is ON only when the owner names Stickman)
+- **This skill ON** when the owner says "Stickman videos"
+>>>>>>> END
+
+### replace | .claude/skills/stickman-videos/SKILL.md | C21
+<<<<<<< OLD
+  ANIMATION & ENGAGEMENT SPECIFICATION at the end of CLAUDE.md (no linear motion
+======= NEW
+  ANIMATION & ENGAGEMENT SPECIFICATION, now `references/MASTER_SPEC.md`, before 2026-12-24 at the end of CLAUDE.md (no linear motion
+>>>>>>> END
+
+### replace | .claude/skills/stickman-videos/references/RIG_ENGINE_SPEC.md | C21
+<<<<<<< OLD
+ANIMATION & ENGAGEMENT SPECIFICATION at the end of CLAUDE.md
+======= NEW
+ANIMATION & ENGAGEMENT SPECIFICATION, now `MASTER_SPEC.md` beside this file, before 2026-12-24 at the end of CLAUDE.md
+>>>>>>> END
+
+### append | BLENDER_PRO_PIPELINE.md | R34-R37, R75-R81
+<<<<<<< TEXT
+---
+
+## PART 12 — CARRIED OVER FROM CLAUDE.md (2026-12-24; the rules are word for word)
+
+### 12.1 This PC and the Blender link (3D standard, 2026-12-02)
+- Update the NVIDIA driver (installed one is from 2023-03) before GPU renders.
+- Owner currently has Blender 5.3.0 installed (not the pinned 5.2 LTS) — recommend adding 5.2 LTS side by side.
+- `look` mode=viewport can return a blank image if Blender is behind other windows — use mode=angles/camera instead.
+- Shader cost switches (master_materials.py): AFA_AO_SAMPLES (6), AFA_BEVEL_SAMPLES (4), AFA_EDGE_NORMAL (0 = off).
+
+Note: check the first two on the PC before you rely on them: they describe 2 December 2026.
+
+### 12.2 BLENDER RENDERING RULES — MANDATORY (owner, 2026-12-06). For this asset-library workflow these WIN over the older
+"EEVEE is the main renderer" note in the 3D STANDARD section above. Folders: models → ./assets/models/, HDRIs →
+./assets/hdris/, sound → ./assets/sfx/ (git-ignored, never committed), scripts → ./blender_scripts/, renders for Remotion → ./public/.
+- RENDER: always `scene.render.engine = 'CYCLES'`, `scene.cycles.device = 'GPU'` (enable the CUDA/OptiX devices in
+  preferences; if no GPU exists — e.g. the cloud workspace — fall back to CPU and SAY SO), denoising on
+  (`scene.cycles.use_denoising = True`, denoiser `OPENIMAGEDENOISE`), colour management `view_transform = 'AgX'`,
+  `look = 'AgX - Medium High Contrast'`. Samples: 64 for previews/tests, 128–256 for finals.
+- LIGHT: always an `.exr`/`.hdr` from ./assets/hdris/ as the world: Texture Coordinate → `ShaderNodeMapping` →
+  `ShaderNodeTexEnvironment` → `ShaderNodeBackground` (strength 0.8–1.5) → `ShaderNodeOutputWorld`. Rotate the HDRI with the
+  Mapping node's Z rotation to place the key light.
+- MODELS: never build complex real-world objects (furniture, buildings, props, people, vehicles) from basic primitives —
+  import `.glb`/`.gltf` (`bpy.ops.import_scene.gltf`) or append from `.blend` in ./assets/models/; then smooth shading
+  (shade smooth / shade auto smooth) + a Bevel modifier (small width, 2–3 segments, limit method Angle). Primitives only for
+  simple shapes (floor planes, blocking, backdrops).
+- CAMERA: focal length 35–85 mm, depth of field on (`cam.data.dof.use_dof = True`, `aperture_fstop` 1.8–4.0, focus on the
+  subject with `focus_object` or `focus_distance`), and every keyframe interpolation `BEZIER` (never linear/constant).
+- Single-frame test: render `test_frame.png` (64 samples) to ./public/ before any animation render; check it at full size.
+
+Note: "the 3D STANDARD section above" was in CLAUDE.md. In this file it means Part 0.1, step 1 (a weak GPU uses EEVEE).
+Note: two numbers above are not settled against older notes (the lens opening and the test samples): docs/proposals/short_claude/GAPS.md, part 2b.
+Christian channel sets are drawn in the toon 3D look (2026-12-08); this block is for work that is really rendered in Blender.
+Not for the 3D channel (Hard to Fathom): it has its own render rules (`zack-style-3d`: Khronos PBR Neutral, not AgX).
+>>>>>>> END
+
+### insert_after | src/lore/01_biblical_figures_and_attire.md | R51-R57, R64-R67
+<<<<<<< ANCHOR
+if a video discusses "what did Jesus look like?", say this openly.
+======= TEXT
+
+### 4.1 The Church Fathers and other recurring figures (Style Bible, carried over word for word 2026-12-24)
+Newer rules win where they differ: for the 300s and 400s read `src/lore/eras/constantine_fathers.md` first (2026-12-24); a person is cast at his age AT THE SCENE (object-truth section 4b), and a named figure follows his own sheet (comp `DesignBible`).
+
+(The two lines for Christ and Mary are left out here: the table above has them.)
+
+* (2026-12-01: he has FULL dark hair and a thin face) St. Basil the Great: tall and thin, long dark pointed beard, bishop's vestments.
+* St. Gregory the Theologian: older, balding, full white bushy beard.
+* (2026-12-01: his beard is SHORT and SPARSE, his face gaunt with hollow cheeks) St. John Chrysostom: high forehead, balding, short dark-to-gray beard, thin face.
+* St. Athanasius: older, white beard, bishop's vestments.
+* St. Nicholas: bald on top, short rounded white beard, kind face.
+* (2026-12-24: before the year 400 only a NAMED saint wears the band; unnamed bishops wear a plain long tunic and a plain cloak, docs/RULES_CURRENT.md) Bishops: wear the omophorion (a white band with black crosses over the shoulders).
+* (2026-12-24: for the desert monks of Egypt the era card wins, see 4.2) Monks: black habit, hood up or down. The storyteller monk (from the channel banner) wears a black hood and sits by an oil lamp.
+* Church Fathers (all built on the St. Gregory design: vestments (no halo), a beard that fits the saint; robe colours vary per saint — see `src/characters/cast.tsx` and the `FathersSheet` composition):
+   * St. Gregory of Nyssa — grey beard, white phelonion, blue inner robe.
+   * St. Cyril of Jerusalem — darker beard, white phelonion.
+   * St. Basil the Great — tall and thin (draw narrower), long dark pointed beard, deep blue robe, cream phelonion.
+   * St. Gregory the Theologian — older, balding, full white bushy beard, deep red robe, cream phelonion.
+   * St. John Chrysostom — high forehead, balding, short dark-grey beard, black robe, blue phelonion.
+   * St. Athanasius — older, white beard, blue robe, cream phelonion.
+   * St. Nicholas — bald on top, short rounded white beard, deep red robe.
+   * St. Anthony the Great (monk) — black habit and hood, long white beard, prayer rope.
+   * St. Ephrem the Syrian (monk-deacon) — dark habit, thin grey beard, prayer rope.
+
+### 4.2 PERIOD ACCURACY NOTES (researched 2026-11-30; sources are general overviews, so verify before publishing)
+- (2026-12-24: the era card wins: the band is first explained in a text of about 400, so no band on unnamed bishops before that) **Bishops (4th c.):** linen tunic base; the paenula/phelonion cloak; the omophorion is the earliest distinctive bishop's
+  vestment (Eastern bishops, 4th c.). I found NO reliable date for the polystavrion (crossed-pattern phelonion) — it is an
+  icon convention, probably later. Use `BISHOP_HIST` (plain phelonion) for historical scenes, `BISHOP_ICON` for icon style.
+- (2026-12-24: the era card has the sources on veils: one African church owned 38 veils in the year 303) **Everyday dress (Late Roman East):** the tunic is the main garment of nearly everyone; clavi (stripes) on tunics; pallium/
+  paenula cloaks; women wear long tunics with a mantle (palla) — my search found nothing specific on women's head coverings.
+- **Old Testament people:** evidence is scarce (textiles rarely survive). Wool, linen and goat hair; cloak pins; dress close to
+  neighbouring Canaanite/Egyptian art. Keep Israelites simple: undyed/earthy wool tunic, striped mantle, rope belt, headcloth.
+- (2026-12-24: Constantine IS clean-shaven, on his own coins: era card, marked A) **Beards:** Church Fathers praised beards as manly; Apostolic Constitutions (late 4th c.) forbids shaving. Constantine is
+  often said to be clean-shaven (popular sources, uncertain). Christ was often beardless in the earliest art, bearded later.
+  I found nothing specific on Basil's or Gregory's beards — follow icon convention (see Church Fathers list).
+- (2026-12-24: the era card wins, marked A: linen tunic with sleeves to about the elbow, belt, very small hood, goatskin, short cape, cords, staff) **Desert Fathers (Egypt):** sleeveless/short linen tunic, sheepskin melote on one shoulder, hood, belt, staff.
+>>>>>>> END
+
+### replace | src/lore/01_biblical_figures_and_attire.md | R51-R57
+<<<<<<< OLD
+see CLAUDE.md "Church Fathers" list
+======= NEW
+see section 4.1 below (2026-12-24: carried over; it was only in CLAUDE.md "Church Fathers" list)
+>>>>>>> END
+
+### replace | docs/channel/UPLOAD_CHECKLIST.md | C03
+<<<<<<< OLD
+- [YOU] Schedule for the regular slot
+======= NEW
+- (2026-12-24: the hour is NOT a lever for Shorts, channel-growth "posting hour", 2026-12-21. Never hold a video back for an hour. A regular slot is only for your own rhythm.)
+- [YOU] Schedule for the regular slot
+>>>>>>> END
+
+### replace | docs/CHANNEL_DIRECTION.md | C19
+<<<<<<< OLD
+- **Line 1 ≤ 15 words, finished by ~4 s**
+======= NEW
+- (2026-12-24: line 1 is 8 words as the aim, 11 the limit: docs/ideas/SCRIPT_AND_HOOK_CARD.md)
+- **Line 1 ≤ 15 words, finished by ~4 s**
+>>>>>>> END
+
+### replace | docs/CHANNEL_DIRECTION.md | C19
+<<<<<<< OLD
+- **Pace** 145–175 words/min overall.
+======= NEW
+- (2026-12-24: pace 150 to 165 words a minute: docs/RULES_CURRENT.md)
+- **Pace** 145–175 words/min overall.
+>>>>>>> END
+
+### replace | docs/CHANNEL_DIRECTION.md | C19
+<<<<<<< OLD
+Answer the hook's question around 60–75%;
+======= NEW
+(2026-12-24: the TURN comes at 60 to 75 %; the answer is the LAST line: docs/RULES_CURRENT.md "Where the answer goes") Answer the hook's question around 60–75%;
+>>>>>>> END
+
+### replace | docs/CHANNEL_DIRECTION.md | C19
+<<<<<<< OLD
+the answer moment (60–75%) — "I got it"
+======= NEW
+(2026-12-24: the TURN, not the answer; the answer is the last line) the answer moment (60–75%) — "I got it"
+>>>>>>> END
+
+### replace | docs/CHANNEL_DIRECTION.md | C19
+<<<<<<< OLD
+THIS FILE WINS (CLAUDE.md points here).
+======= NEW
+(2026-12-24: over OLDER rules only. Where docs/RULES_CURRENT.md or a newer dated rule differs, that one wins: line 1, pace, the place of the answer, captions, music) THIS FILE WINS (CLAUDE.md points here).
+>>>>>>> END
+
+### replace | docs/VIDEO_PIPELINE.md | C21
+<<<<<<< OLD
+the MASTER STICKMAN SPEC (CLAUDE.md end)
+======= NEW
+the MASTER STICKMAN SPEC (`references/MASTER_SPEC.md`; before 2026-12-24: CLAUDE.md end)
+>>>>>>> END

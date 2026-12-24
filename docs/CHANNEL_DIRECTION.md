@@ -2,7 +2,7 @@
 
 Read this before EVERY new video idea, script, title, thumbnail or scene plan. It changes the channel's FOCUS, WORDING and
 ENDINGS. Everything else stays: every skill, the art and animation rules, reverence, honesty, sources, the story score, the
-engagement toolbox and the QA checks. Where an older rule conflicts with this file, THIS FILE WINS (CLAUDE.md points here).
+engagement toolbox and the QA checks. Where an older rule conflicts with this file, (2026-12-24: over OLDER rules only. Where docs/RULES_CURRENT.md or a newer dated rule differs, that one wins: line 1, pace, the place of the answer, captions, music) THIS FILE WINS (CLAUDE.md points here).
 Idea bank: `docs/VIDEO_IDEAS.md`.
 
 ## 1. What changed, in one paragraph
@@ -78,7 +78,7 @@ watching the loop. (Research notes and sources: ENGAGEMENT_TOOLBOX.md §2D/§3N.
    ~1.5 s, then cut 0.3–0.6 s after the last word. Nothing after the reveal: no moral paragraph, no recap, no "so remember…".
 2. **Banned wrap-up signals** in the last 10 s: "So…", "In the end…", "And that's why…", "Today…", "The lesson is…",
    "Next time you…", "Remember…", "Amen", any summary, "follow for more", "like and subscribe", end cards, logos, titles.
-3. **Second twist.** Answer the hook's question around 60–75%; that's the moment it SOUNDS like it could end. Then open a
+3. **Second twist.** (2026-12-24: the TURN comes at 60 to 75 %; the answer is the LAST line: docs/RULES_CURRENT.md "Where the answer goes") Answer the hook's question around 60–75%; that's the moment it SOUNDS like it could end. Then open a
    bigger turn ("But that's not the strangest part.") and pay THAT off in the last line. Viewers learn the video's end isn't
    where it seems.
 4. **Keep the pace to the cut.** The last 8 s are as dense as the middle: no slower VO, no long pause, no lingering wide
@@ -128,6 +128,7 @@ evidence `docs/research/RETENTION_MAX_RESEARCH.md`. Targets: stayed ≥ 70 % eve
   The subject is already on screen and something is already moving.
 - **Hook stack:** the PICTURE, the SPOKEN line and the ON-SCREEN TEXT all say the same tension at once. A muted viewer must
   understand the question by ~1 s from the captions plus the image.
+- (2026-12-24: line 1 is 8 words as the aim, 11 the limit: docs/ideas/SCRIPT_AND_HOOK_CARD.md)
 - **Line 1 ≤ 15 words, finished by ~4 s**, and it states the tension (a question, a contradiction, a twist, stakes). No
   setup before it: never "Have you ever wondered…", "In this video…", "Let me tell you a story…", a date or a name first.
   Context comes AFTER the hook, in one short sentence.
@@ -139,6 +140,7 @@ evidence `docs/research/RETENTION_MAX_RESEARCH.md`. Targets: stayed ≥ 70 % eve
 - **No dead air.** No gap between sentences > 0.45 s except ONE deliberate pause (≤ 0.8 s) right before a reveal.
   `python3 tools/tighten_vo.py voice.mp3 words.json out.mp3 out_words.json --keep <word before the dramatic pause>`
   shortens every other pause and shifts the word timings exactly (tested: 1.9 s removed from the manger VO, timings ±0.02 s).
+- (2026-12-24: pace 150 to 165 words a minute: docs/RULES_CURRENT.md)
 - **Pace** 145–175 words/min overall. Every sentence must earn its place: delete any sentence whose removal doesn't hurt
   the story. Aim 110–140 words for 45–55 s.
 - **Picture:** a visible change every 1.5–3 s (cut, punch-in, new element, action onset); vary the rhythm (long-short-short-
@@ -149,7 +151,7 @@ evidence `docs/research/RETENTION_MAX_RESEARCH.md`. Targets: stayed ≥ 70 % eve
   | 2–4 s: the hook promised something but nothing is happening | an action/onset on the first key word; the second beat by 5 s |
   | the context dump (names, dates, background) | max ONE sentence of context at a time, shown with a stamp/label, never 3 long sentences in a row |
   | ~40–50%: the "sag" | a re-hook turn ("But that wasn't the strange part.") + a new location/angle/visual idea |
-  | the answer moment (60–75%) — "I got it" | the SECOND TWIST (§5.3): the answer opens a bigger question |
+  | (2026-12-24: the TURN, not the answer; the answer is the last line) the answer moment (60–75%) — "I got it" | the SECOND TWIST (§5.3): the answer opens a bigger question |
   | the end signal | the hidden ending (§5) |
 - **Mute-proof:** captions on every spoken word (the bold caption standard); key numbers, names, dates and Bible references
   as short on-screen labels; every idea SHOWN, not only said. Test: watch the draft muted — the story must still read.

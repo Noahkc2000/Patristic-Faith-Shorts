@@ -37,6 +37,7 @@ The boxes marked [YOU] are clicked by the owner in YouTube Studio; only he can.
 
 ## Visibility
 
+- (2026-12-24: the hour is NOT a lever for Shorts, channel-growth "posting hour", 2026-12-21. Never hold a video back for an hour. A regular slot is only for your own rhythm.)
 - [YOU] Schedule for the regular slot (Tuesday or Friday, the hour your viewers are on: Studio, Analytics, Audience).
 - [YOU] Never delete and re-upload a Short. A weak start is information; a re-upload throws it away.
 

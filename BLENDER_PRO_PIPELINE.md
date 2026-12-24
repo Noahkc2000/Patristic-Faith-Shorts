@@ -421,3 +421,38 @@ Build these once, test them, and use them everywhere:
 - No real brand logos, no copyrighted characters or designs.
 - Style consistency between 3D sets/props and the 2D characters (rim light, contact shadows, matching palette).
 - When unsure what a real object or place looked like (era, region, liturgical use), research it first and note the source, then build.
+
+---
+
+## PART 12 — CARRIED OVER FROM CLAUDE.md (2026-12-24; the rules are word for word)
+
+### 12.1 This PC and the Blender link (3D standard, 2026-12-02)
+- Update the NVIDIA driver (installed one is from 2023-03) before GPU renders.
+- Owner currently has Blender 5.3.0 installed (not the pinned 5.2 LTS) — recommend adding 5.2 LTS side by side.
+- `look` mode=viewport can return a blank image if Blender is behind other windows — use mode=angles/camera instead.
+- Shader cost switches (master_materials.py): AFA_AO_SAMPLES (6), AFA_BEVEL_SAMPLES (4), AFA_EDGE_NORMAL (0 = off).
+
+Note: check the first two on the PC before you rely on them: they describe 2 December 2026.
+
+### 12.2 BLENDER RENDERING RULES — MANDATORY (owner, 2026-12-06). For this asset-library workflow these WIN over the older
+"EEVEE is the main renderer" note in the 3D STANDARD section above. Folders: models → ./assets/models/, HDRIs →
+./assets/hdris/, sound → ./assets/sfx/ (git-ignored, never committed), scripts → ./blender_scripts/, renders for Remotion → ./public/.
+- RENDER: always `scene.render.engine = 'CYCLES'`, `scene.cycles.device = 'GPU'` (enable the CUDA/OptiX devices in
+  preferences; if no GPU exists — e.g. the cloud workspace — fall back to CPU and SAY SO), denoising on
+  (`scene.cycles.use_denoising = True`, denoiser `OPENIMAGEDENOISE`), colour management `view_transform = 'AgX'`,
+  `look = 'AgX - Medium High Contrast'`. Samples: 64 for previews/tests, 128–256 for finals.
+- LIGHT: always an `.exr`/`.hdr` from ./assets/hdris/ as the world: Texture Coordinate → `ShaderNodeMapping` →
+  `ShaderNodeTexEnvironment` → `ShaderNodeBackground` (strength 0.8–1.5) → `ShaderNodeOutputWorld`. Rotate the HDRI with the
+  Mapping node's Z rotation to place the key light.
+- MODELS: never build complex real-world objects (furniture, buildings, props, people, vehicles) from basic primitives —
+  import `.glb`/`.gltf` (`bpy.ops.import_scene.gltf`) or append from `.blend` in ./assets/models/; then smooth shading
+  (shade smooth / shade auto smooth) + a Bevel modifier (small width, 2–3 segments, limit method Angle). Primitives only for
+  simple shapes (floor planes, blocking, backdrops).
+- CAMERA: focal length 35–85 mm, depth of field on (`cam.data.dof.use_dof = True`, `aperture_fstop` 1.8–4.0, focus on the
+  subject with `focus_object` or `focus_distance`), and every keyframe interpolation `BEZIER` (never linear/constant).
+- Single-frame test: render `test_frame.png` (64 samples) to ./public/ before any animation render; check it at full size.
+
+Note: "the 3D STANDARD section above" was in CLAUDE.md. In this file it means Part 0.1, step 1 (a weak GPU uses EEVEE).
+Note: two numbers above are not settled against older notes (the lens opening and the test samples): docs/proposals/short_claude/GAPS.md, part 2b.
+Christian channel sets are drawn in the toon 3D look (2026-12-08); this block is for work that is really rendered in Blender.
+Not for the 3D channel (Hard to Fathom): it has its own render rules (`zack-style-3d`: Khronos PBR Neutral, not AgX).

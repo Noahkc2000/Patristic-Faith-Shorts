@@ -51,6 +51,7 @@ nazarethHouse, bethlehemCave, upperRoom, galileeShore, synagogue, cityStreet, te
 - Plants stand in groups with gaps and follow the month (the fig is bare from December to March). Never in water or on the acting floor (`keep`).
 - Clouds have a flat base and rounded tops. Judean hilltops stand near one level; only Sinai is jagged.
 - A village or a far hillside needs a long lens (`f: 2700` to `3300`), or it is a row of specks.
+- (2026-12-19) trees need a leaf mass at every limb end or they read as umbrella skeletons; foam is a ragged band along a crest, never a white disc; marks on water that run away from the camera read as scratches.
 
 ## 1. "Clean" means
 - One readable focal point; the background quieter (muted ≤ 40 % saturation, lower contrast) — viral-polish hierarchy.
@@ -98,6 +99,8 @@ nazarethHouse, bethlehemCave, upperRoom, galileeShore, synagogue, cityStreet, te
 - Storm/darkness: low heavy deck, scud streaks, a last light band on the far horizon. `DarkeningSky` (src/moment/MomentSky.tsx).
 - Remove floating "dust" particles over dark skies — they read as stars (SceneWrapper `particles={null}`).
 - Sun: a soft disc + broad glow, never a ring around it (reads as a halo/moon).
+- (owner, 2026-12-01) No checkered/mosaic pattern fills for large backgrounds (they read as pixelated). Icon scenes use a smooth gold gradient sky, soft light rays, faint sparkles and terraced icon mountains on both sides.
+- Night town (owner, Santa review 2026-12-17): night-town glow = lit panes + tight soft halos + light pooled on the ground, never big discs.
 
 ## 5. Trees & plants — which, and how
 Most appealing for this channel (Holy Land, period-accurate, readable silhouettes), all in `CanopyTree` / `DatePalm` (NatureKit):
@@ -125,6 +128,7 @@ Empty is fine if it is DESIGNED (sky, a calm wall behind a face). Fill when a la
 - between a foreground and a far city → an olive grove, dry-stone field walls (rows of small stones), 2–3 cypresses;
 - a blank cliff → beds, joints, stains, a ledge with scrub (LimestoneCliff), never decals on a box;
 - a skyline → the real buildings of that place (towers, the Temple, roofs with parapets, upper rooms), not repeated boxes.
+- Hades or a cave (toolkit, owner 2026-12-01): far + near rock layers moving at different speeds, rim light on the edges facing the light, stalactites under jutting rock, drifting mist bands, rising embers + falling ash, a dull red glow from below. Model: J4 in src/jonah/.
 Never fill with things that weren't there (no random modern props, no wrong plants), never put detail behind captions or faces.
 - LIFE (owner 2026-12-18, "feel like they stepped into my video"): people, animals, boats, smoke and laundry are planned by
   `.claude/skills/living-world/` — `planDensity()` decides how much for the place × hour × mood × shot (and when to stay QUIET),
@@ -135,6 +139,14 @@ Never fill with things that weren't there (no random modern props, no wrong plan
 hewn facades, door cuts, `w: 0` facade-only cuts for stone slots), MountainRange, FarRange. `src/moment/MomentSky.tsx`: DarkeningSky.
 `src/moment/MomentSets.tsx`: CityBeyond (Jerusalem from Golgotha), Valley (grove + field walls), the tomb hillside (`hillH`).
 Acting: `plea` preset (src/engine/FacialActingController.tsx). Ropes: `Lashing` in src/moment/MomentScenes.tsx.
+
+**The numbers of the toon 3D set** (owner, 2026-12-08; src/engine/Stylized3DEnvironment.tsx):
+- Material: MeshToonMaterial (crisp 3-band gradient) or smooth MeshStandardMaterial roughness 0.85, metalness 0.05 (`SurfaceMat kind="toon"|"matte"`).
+  Newer (2026-12-09): the painted material wins for new sets, `kind="painted"` with a `tex` (painted-light section 3).
+- Ink: `<Edges threshold={15} color="#181512" />` on every building, arch, column, prop and terrain piece (`<Ink/>`; lineWidth 5 px at 1080x1920 — drei's default 1 px is too thin to read). Edges only draws hard corners, so CURVED pieces (column shafts, domes, rocks) also get an inverted-hull silhouette (built into InkCylinder; `HULL_W` 0.024 m). Check every new prop at full size: corners AND silhouettes outlined.
+  Newer: ink thins with distance (section 1), and small blades and pebbles get no hull (section 6).
+- Fog: distance fog `<fog attach="fog" args={['#1a1715', 12, 35]} />` (`LightRig3D`; default for interiors and night). Daylight exteriors: same 12–35 m distances with the fog/background set to the sky haze colour so the horizon is never a black void (Stylized3DDemo uses '#D8C4A2').
+  Newer (2026-12-09): `<PaintedWorld>` fog changes colour with distance (painted-light, rule 5). For far mountain ranges raise `fogFar` (section 3).
 
 ## 8. Checklist before any render (with frame-critic + qa_frames)
 1. Research note written in the code; time of day / season / place match the text.

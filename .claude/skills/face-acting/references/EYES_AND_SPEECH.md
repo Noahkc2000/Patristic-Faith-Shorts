@@ -28,6 +28,7 @@ Research and sources: `docs/research/MASTERY_2026-12/03_FACES.md` (§1, §3). En
    fear). The tongue only in a wide-open mouth.
 9. Only the person speaking moves their mouth (owner rule). A quoted line moves only the quoted person, only during the
    quote.
+   (v2 standards, 2026-12-01) a frozen mouth on a quoted speaker is a bug. Never use the generic `talking` flapping.
 
 ## Face while talking
 10. Brows must not freeze while someone talks (the strongest "uncanny" sign). The AU layer gives SOME stressed words a

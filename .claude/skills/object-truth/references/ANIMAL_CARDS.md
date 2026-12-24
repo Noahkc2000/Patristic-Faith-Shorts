@@ -13,6 +13,7 @@ against real footage before a close-up (motion-lab: film reference or study slow
 - **Overlap:** the head, ears and tail settle 2–4 frames after the body (follow-through).
 - **Weight:** the belly sways side to side; hooves plant and do not slide (planted feet, contact shadow).
 - Code: `quadrupedGait` in src/engine/PhysicsEngine.ts (walk/trot/canter/gallop).
+- (2026-12-19) an animal's back anchors must follow the real back or a rider floats when it kneels; a short neck cannot reach the ground unless it swings from low on the shoulder.
 
 ## Donkey (the most common riding/carrying animal of Judea)
 - **Look:** about 1.0–1.3 m at the shoulder (much smaller than a horse); long ears (about a third of the head length) that
@@ -50,8 +51,9 @@ against real footage before a close-up (motion-lab: film reference or study slow
 
 ## Ox (plough and cart)
 - **Look:** heavy, short legs, deep chest, short horns; usually worked in PAIRS under a wooden yoke over the necks.
-- **Movement:** very slow, heavy plodding walk, head low; the yoked pair walks in step.
+- **Movement:** very slow, heavy plodding walk, head low; (2026-12-24: the animal kit wins, 17b, 2026-12-19: OUT of step, the second ox starts on the other hind foot) the yoked pair walks in step.
 - **Tells (wrong):** a single ox with a yoke; fast motion; a yoke on the back instead of the neck.
+- (2026-12-19) two oxen in step look like one ox copied (start the second on the other hind foot) and must be turned a little toward the camera or one hides the other; a yoke bow on the shoulder reads as a horseshoe (pegs down the neck and a cord under the throat).
 
 ## Dove / pigeon (rock dove)
 - **Look:** see the Trinity v3 rule: one-piece wings with notched primaries, scalloped secondaries, a fan tail, eyes on
@@ -70,6 +72,7 @@ against real footage before a close-up (motion-lab: film reference or study slow
 
 ## Lion (Judean hills and Jordan thickets, now extinct there)
 - **Look:** Asiatic-type lion; the mane is often smaller than an African lion's (ck). Shown for Daniel, Samson, David.
+- (2026-12-19) a lion's mane is a ruff down the chest, not a sun round the face.
 - **Movement:** shoulder blades rise and fall at each step; head low when stalking; a heavy, deliberate walk.
 - **Reverence/violence:** never a mauling on screen; show threat by posture and shadow (CLAUDE.md §11).
 

@@ -75,3 +75,4 @@ is as visible as a wrong costume.
 - "The Jews" drawn as one hostile crowd → resolve to the real group.
 - A disciple in the same robe as Jesus → every follower is distinct; Jesus keeps the red chiton + blue himation.
 - Galilean soldiers dressed as Roman legionaries → auxiliary or Herodian kit.
+- (2026-12-19) long pointed beards only on older men. A named figure keeps his own sheet (Basil and Paul have one).

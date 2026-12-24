@@ -12,6 +12,7 @@ description: PAUSED 2026-12-13 (replaced by the Jobs channel) — use only when 
 The owner is a beginner: explain in plain, simple sentences. This is a **different channel** from the Christian one.
 
 ## 0. Switching channels (read first)
+- (2026-12-24: "the other channel" means JOBS since 2026-12-13; this skill is ON only when the owner names Stickman)
 - **This skill ON** when the owner says "Stickman videos" / "stickman" / "the other channel" / `/stickman-videos`.
   Then the Christian-channel rules in CLAUDE.md (reverence, Orthodox visuals, Scripture on screen, CHANNEL_DIRECTION.md,
   Marcus voice, the story score, the Person rig, the Christian thumbnail standard) **do not apply**.
@@ -78,7 +79,7 @@ The owner is a beginner: explain in plain, simple sentences. This is a **differe
 - **`references/RIG_ENGINE_SPEC.md` — the owner's rig / physics / emotion build spec (2026-12-07): hierarchical SVG
   skeleton with IK, walk/run/sneak/sit/jump/fall/push cycles, 12 face+body emotion presets with blending, one-shot
   reactions (flinch, nod, point, facepalm) and a `StickmanSceneDemo`. Goes with the MASTER REMOTION 2D STICKMAN
-  ANIMATION & ENGAGEMENT SPECIFICATION at the end of CLAUDE.md (no linear motion, 12 principles, contact shadows, rim
+  ANIMATION & ENGAGEMENT SPECIFICATION, now `references/MASTER_SPEC.md`, before 2026-12-24 at the end of CLAUDE.md (no linear motion, 12 principles, contact shadows, rim
   light, 4 depth planes, idle life, 2.5 s visual reset, CameraRig drift, PropPop). Follow both for every video.**
 - `references/BREAKDOWN.md` — the reverse-engineering of the reference videos (owner's two screen recordings, 2026-12-06;
   LEFT = main reference): measured pacing, story structure, shot grammar, captions, sound, sets, how they are made, and the

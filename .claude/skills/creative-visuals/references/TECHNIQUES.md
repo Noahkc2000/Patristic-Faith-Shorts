@@ -100,6 +100,12 @@ kit component (src/creative) or existing engine piece. "Typical of" names the ki
 | 63 | Personify an IDEA (never a holy figure) | "later" as a calendar page the son keeps turning | procrastination, delay | faces on objects get silly | — |
 | 64 | Playful prop/animal beat | the family cat taps the bauble on "turn pagan" (Christmas) | a light beat | never in a solemn beat; never on holy figures | — |
 
+**Shadow play** (signature look, 2026-11-30): for dramatic moments (the cross, judgment, martyrdom): dark silhouettes against a warm sky.
+Newer, and it wins for the Crucifixion: use the coloured, reverent figure, never a shadow-play cut-out. The owner's
+rules of 2026-12-10 (hanging figure, darkness at noon as back light and rim, never a grey filter) and 2026-12-12 (Jesus on
+the cross in bright late-morning light) come after every line that asks for a silhouette. Our big round heads also read as
+scarecrows in silhouette (LESSONS, Prayer video, 2026-12-06).
+
 ## Picking quickly
 - Abstract word → H59 (Scripture's picture) → A1 (consequence) → B11 (comparison) → G53 (kinetic) last.
 - A number → C21/C22. A date → D28. A place → E36/E37. A myth → B14 + G54 + G56 (once).

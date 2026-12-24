@@ -271,12 +271,48 @@ any ring/disc at a holy head** (owner rule) — recognition comes from these fea
 | **St. John the Baptist** | wild long hair and beard, camel-hair garment under a green-brown himation, sometimes wings (angel of the desert) in icons | `JOHN_BAPTIST` (loreCast; = the iota3d icon Baptist + camel-hair melote). **No wings** unless the topic is the icon itself; leather belt |
 | **Moses** | grey beard, the tablets, a staff; often young and beardless at the Burning Bush | |
 | **Elijah** | white wild hair and beard, sheepskin/hair mantle, the fiery chariot | |
-| **Church Fathers** | see CLAUDE.md "Church Fathers" list (Basil full dark hair + long dark pointed beard; Chrysostom balding, sparse short beard, gaunt) | cast.tsx; omophorion, bare-headed |
+| **Church Fathers** | see section 4.1 below (2026-12-24: carried over; it was only in CLAUDE.md "Church Fathers" list) (Basil full dark hair + long dark pointed beard; Chrysostom balding, sparse short beard, gaunt) | cast.tsx; omophorion, bare-headed |
 
 **Historical-reality note (for narration honesty):** the earliest images of Christ (catacomb frescoes, 3rd c.) often show Him
 young and beardless as the Good Shepherd; the bearded long-haired type becomes standard from the 4th–6th c. Real 1st-century
 Judean men usually wore hair shorter (Taylor 2018). We keep the icon look for Christ on purpose (recognisability and reverence);
 if a video discusses "what did Jesus look like?", say this openly.
+
+### 4.1 The Church Fathers and other recurring figures (Style Bible, carried over word for word 2026-12-24)
+Newer rules win where they differ: for the 300s and 400s read `src/lore/eras/constantine_fathers.md` first (2026-12-24); a person is cast at his age AT THE SCENE (object-truth section 4b), and a named figure follows his own sheet (comp `DesignBible`).
+
+(The two lines for Christ and Mary are left out here: the table above has them.)
+
+* (2026-12-01: he has FULL dark hair and a thin face) St. Basil the Great: tall and thin, long dark pointed beard, bishop's vestments.
+* St. Gregory the Theologian: older, balding, full white bushy beard.
+* (2026-12-01: his beard is SHORT and SPARSE, his face gaunt with hollow cheeks) St. John Chrysostom: high forehead, balding, short dark-to-gray beard, thin face.
+* St. Athanasius: older, white beard, bishop's vestments.
+* St. Nicholas: bald on top, short rounded white beard, kind face.
+* (2026-12-24: before the year 400 only a NAMED saint wears the band; unnamed bishops wear a plain long tunic and a plain cloak, docs/RULES_CURRENT.md) Bishops: wear the omophorion (a white band with black crosses over the shoulders).
+* (2026-12-24: for the desert monks of Egypt the era card wins, see 4.2) Monks: black habit, hood up or down. The storyteller monk (from the channel banner) wears a black hood and sits by an oil lamp.
+* Church Fathers (all built on the St. Gregory design: vestments (no halo), a beard that fits the saint; robe colours vary per saint — see `src/characters/cast.tsx` and the `FathersSheet` composition):
+   * St. Gregory of Nyssa — grey beard, white phelonion, blue inner robe.
+   * St. Cyril of Jerusalem — darker beard, white phelonion.
+   * St. Basil the Great — tall and thin (draw narrower), long dark pointed beard, deep blue robe, cream phelonion.
+   * St. Gregory the Theologian — older, balding, full white bushy beard, deep red robe, cream phelonion.
+   * St. John Chrysostom — high forehead, balding, short dark-grey beard, black robe, blue phelonion.
+   * St. Athanasius — older, white beard, blue robe, cream phelonion.
+   * St. Nicholas — bald on top, short rounded white beard, deep red robe.
+   * St. Anthony the Great (monk) — black habit and hood, long white beard, prayer rope.
+   * St. Ephrem the Syrian (monk-deacon) — dark habit, thin grey beard, prayer rope.
+
+### 4.2 PERIOD ACCURACY NOTES (researched 2026-11-30; sources are general overviews, so verify before publishing)
+- (2026-12-24: the era card wins: the band is first explained in a text of about 400, so no band on unnamed bishops before that) **Bishops (4th c.):** linen tunic base; the paenula/phelonion cloak; the omophorion is the earliest distinctive bishop's
+  vestment (Eastern bishops, 4th c.). I found NO reliable date for the polystavrion (crossed-pattern phelonion) — it is an
+  icon convention, probably later. Use `BISHOP_HIST` (plain phelonion) for historical scenes, `BISHOP_ICON` for icon style.
+- (2026-12-24: the era card has the sources on veils: one African church owned 38 veils in the year 303) **Everyday dress (Late Roman East):** the tunic is the main garment of nearly everyone; clavi (stripes) on tunics; pallium/
+  paenula cloaks; women wear long tunics with a mantle (palla) — my search found nothing specific on women's head coverings.
+- **Old Testament people:** evidence is scarce (textiles rarely survive). Wool, linen and goat hair; cloak pins; dress close to
+  neighbouring Canaanite/Egyptian art. Keep Israelites simple: undyed/earthy wool tunic, striped mantle, rope belt, headcloth.
+- (2026-12-24: Constantine IS clean-shaven, on his own coins: era card, marked A) **Beards:** Church Fathers praised beards as manly; Apostolic Constitutions (late 4th c.) forbids shaving. Constantine is
+  often said to be clean-shaven (popular sources, uncertain). Christ was often beardless in the earliest art, bearded later.
+  I found nothing specific on Basil's or Gregory's beards — follow icon convention (see Church Fathers list).
+- (2026-12-24: the era card wins, marked A: linen tunic with sleeves to about the elbow, belt, very small hood, goatskin, short cape, cords, staff) **Desert Fathers (Egypt):** sleeveless/short linen tunic, sheepskin melote on one shoulder, hood, belt, staff.
 
 ---
 

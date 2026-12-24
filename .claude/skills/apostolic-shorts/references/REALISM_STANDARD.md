@@ -12,6 +12,7 @@ textures … render things with depth", "focus on color", "trees … various dif
 This file is the standard for EVERY Christian-channel video from now on. It wins over older 2D-background habits.
 
 ## 1. Every shot happens in a REAL, DETAILED place
+- (2026-12-24: REPLACED: stylized toon 3D sets with painted light win, 2026-12-08 and 2026-12-09, docs/RULES_CURRENT.md "Backgrounds: look". The rest of this section stands: real detailed places, one camera, filled space, right history.)
 - **Backgrounds are Blender plates by default** (Cycles, AgX Medium High Contrast, HDRI sky, Poly Haven scans). Code-drawn SVG
   backgrounds only for diagrams, maps and deliberate stylised beats (a split screen's frame, a counter). Never a flat colour
   band, an empty court, a "box" temple or a void behind a character.

@@ -100,12 +100,18 @@ skill_router hook shows the rows for each request — use every row that applies
    short plain line), and show the owner the "Clarity check" block with the script. Re-check on the draft (captions only).
 2. **Voiceover** — ElevenLabs voice Marcus `C9fbwSpEaejywLWx722Z`, model eleven_v4 (owner pick 2026-12-05) (`voiceover/make_voiceover.py`), or the
    owner's upload. Check the uploaded audio is really this video's script (once it was the wrong video's VO).
+   Old voices retired: `eVbXsk380msCd98VvvmQ` (Brady J), Mark – Natural Conversations (owner's UI voice before; too common).
 3. **Word timings** — `python3 tools/stt.py voice.mp3 src/data/<name>_words.json`. Then check speaking speed per sentence
    (letters/s); a sentence far faster than the rest sounds glitchy → re-generate just that sentence (LESSONS: Voice).
+   Frame numbers for phrases: `node tools/key_frames.mjs "crash down@0.5"` (it reads Episode 1 unless you set
+   `WORDS=src/data/<name>_words.json`). The older path `python3 tools/sync_voiceover.py <episode>` → copies MP3 to `public/audio/` and timings to `src/data/`. (Here: `python`.)
 4. **Lip sync** — `tools/lipsync.sh public/<name>/voice.mp3 voiceover/scripts/<name>.txt src/data/<name>_mouth.json` → `viseme`.
 5. **Shot list** (`shotlist.yaml`) + the retention audit table (ENGAGEMENT_PLAYBOOK §4; the card `docs/ideas/SCRIPT_AND_HOOK_CARD.md` wins where they differ): per shot id, start/end word, framing, angle, camera move + easing, transition, SFX, and per
    character: `emotion` (a reference name below), `intensity`, `reason` (MANDATORY, from the narration line), `gaze`,
    `gesture`, `speaking`. Run the **director pass** (§2.4) and show the owner the table.
+   (2026-12-16) Read the eight rules in `docs/assessment/2026-12-16_PRO_CHANNEL_AUDIT.md` section 3 (no rows; every arm has
+   a job; a colour script; fill the bottom third; two text items at most besides the caption; one spectacle beat; three non-literal pictures;
+   key light side with a cast shadow). Light on people comes from the light plan (painted-light section 3a).
 6. **Samples** — WAIVED by the owner (2026-12-05: "render with no stops"). Instead run the FRAME CRITIC (`../frame-critic/`) on
    full-size stills of every shot and fix before delivering. Send samples only if the owner asks for them again.
 7. **Draft render** → 2 fps contact sheet → automated QA (§7) → fix → final. AUTO-QA (2026-12-10): checks run BY THEMSELVES
@@ -113,7 +119,7 @@ skill_router hook shows the rows for each request — use every row that applies
    renders); fix every FAIL at once without asking, re-render only changed frames, and hand the owner a "Caught and fixed" list.
 8. **Audio last** — room tone + soft visible-action SFX + the STORY SCORE (tools/make_score.py → tools/add_score.py; owner standard 2026-12-05, see LESSONS.md); −14 LUFS, TP ≤ −1 dBTP; print the numbers.
 9. **Deliver** — `<topic>_v<N>.mp4` in /home/user (keep old versions), send with SendUserFile (never claim a file was sent
-   without calling it), commit + push. Then title / description with sources / 3–5 hashtags / pinned comment / thumbnail.
+   without calling it), commit + push. Then title / description with sources / (2026-12-24: 3 hashtags, section 8 and docs/RULES_CURRENT.md win, 2026-12-05) 3–5 hashtags / pinned comment / thumbnail.
 10. **Every correction** from the owner → fix it AND add a dated rule to the CLAUDE.md Corrections log (and LESSONS.md here).
 
 **Save the owner's usage:** small changes = re-render only the changed frame range
@@ -159,9 +165,12 @@ level mouth), `relief`, `surprised`, `fear`, `thinking`, `smile`.
   (joy = `warm`, never a laugh). Theotokos & saints: serene, warm, prayerful, sorrowful. Narrator monk: thoughtful and warm —
   concerned on dark lines, firm on truths, inviting at the end. Villains/mockers may be angry/smug/disgusted, never graphic.
 - Pair `ashamed`/`sad` with `lookY` down, `awe`/`reachUp` moments with `lookY` up + `pitch`.
+- **If an icon card is used** (owner, 2026-11-30; no video needs one, only when he asks): Living Icon cards have no red/black frame lines (gold mosaic, green ground and red name only).
+  Newer (owner, 2026-12-01): no mosaic pattern behind it. The gold is a smooth gradient sky with soft light rays, and still no halo.
+  Saints on icon cards: moderate, adult smile (`gentle` expression), adult head proportions (headScale 1.0), lighter cheek blush on bearded men — never "kiddish".
 
 ### 2.3 Timing
-Expressions blend over the rig's ease (~0.9 s for `expressions` lists); shock fast, sadness slow. Never snap between opposite
+(2026-12-24: FACS timing wins, biomechanical-acting, 2026-12-09: brows up in 3 to 5 frames, relax in 12 to 18; the face changes 4 to 8 frames before the line) Expressions blend over the rig's ease (~0.9 s for `expressions` lists); shock fast, sadness slow. Never snap between opposite
 emotions without an in-between beat (realization, surprise, relief). Asymmetry only for smug/curious/confused. Real smiles
 include the eyes (`warm`, `joy`). Blinks: calm = slow and rare, anxiety = faster.
 
@@ -181,7 +190,7 @@ contradicting the line · non-speaking mouth moving · reverence violation. Prin
 | Orans | `orans` | liturgical prayer, praise |
 | Hands clasped | `praying` (avoid in wide shots — reads as crossed arms) | personal prayer, pleading |
 | Hand on heart | `handOnHeart` | sincerity, conscience, "I believe" |
-| Blessing + Gospel | **`iconBlessing` + `hold={{r: <GospelHeld/>}}`** (as in the icons: the figure's RIGHT hand — screen-left — blesses, the LEFT holds the Gospel). Old `blessing` is mirrored: don't use it for Christ or saints | Christ / bishop / saints |
+| Blessing + Gospel | (2026-12-24: in a NEW scene the hand comes from a plan in `src/engine/hands/TwoHands.ts`, 2026-12-20; which hand blesses stays as written here) **`iconBlessing` + `hold={{r: <GospelHeld/>}}`** (as in the icons: the figure's RIGHT hand — screen-left — blesses, the LEFT holds the Gospel). Old `blessing` is mirrored: don't use it for Christ or saints | Christ / bishop / saints |
 | Book at chest | `book` + `hold` | reading, carrying Scripture |
 | Raise lamp | `carry` + `hold={{r: lamp}}`; carried at the side: `ClayLampHeld` in the other hand | lighting the way |
 | Reach up to light | `reachUp` | longing for God |
@@ -192,7 +201,7 @@ contradicting the line · non-speaking mouth moving · reverence violation. Prin
 | Stop / warning | `stop` | rebuke, "do not" |
 | Triumph | `armsUp` | Resurrection joy |
 | Comfort | `comfort` (neighbour to screen-right) | consoling |
-| Also | `outstretch`, `cross`, `grief` (hand to cheek, icon), `scroll`, `writing`, `staff`, `baptize`, `spear`, `chop`, `reins`, `tambourine` | as named |
+| Also | (2026-12-24: never `staff` or `spear` in a new scene, they fold the elbow inward: use `shaftHold` in `src/engine/hands/TwoHands.ts`) `outstretch`, `cross`, `grief` (hand to cheek, icon), `scroll`, `writing`, `staff`, `baptize`, `spear`, `chop`, `reins`, `tambourine` | as named |
 Not yet in the rig: kneeling, cowering (need leg poses) — build once when a script needs them.
 Mechanics: eyes → head (2–4 f) → torso → arms; arcs; anticipation → action → overshoot → settle; hold ≥ 0.5 s with idle life on;
 speaker makes a beat gesture every 1.5–3 s peaking on the stressed syllable; only gestures the moment needs (someone looking up
@@ -375,7 +384,7 @@ Apply these four pillars to every animated scene to elevate 2D characters inside
 - **Ambient Beds:** Maintain a continuous low-volume environmental bed (`-26dB` to `-30dB`) matched to the setting (desert wind, crackling fire, distant crowd murmur, stone interior reverb).
 - **Dramatic Punctuation & Silence:**
   - Use subtle whooshes (`-14dB`) on whip pans and rapid gestures.
-  - Use low sub-bass hits (`-10dB`) on major plot turns or theological reveals.
+  - (2026-12-24: NOT on the Christian channel; section 7 of this file wins, owner 2026-12-12: no thuds, no sub hits) Use low sub-bass hits (`-10dB`) on major plot turns or theological reveals.
   - **The Silence Rule:** Cut ambient beds and music completely for `0.4–0.7 seconds` (`12–21 frames`) immediately before a pivotal line or climax to maximize dramatic weight.
 
 ### How it is built — the base components (use them for EVERY new Christian-channel scene)
@@ -401,7 +410,7 @@ Apply these four pillars to every animated scene to elevate 2D characters inside
   camera change (move, punch, cut) at least every 2.5 s — the drift keeps it alive in between but is not a substitute.
 - **Sound:** `<SoundEngine preset="cinematic" cues={{…}}>` — `swishes` (rapid gestures, −14 dB), whips at −14 dB,
   `gestures` (cloth −20 dB), `steps: [{frame, surface: 'stone'|'sand'|'wood'}]` (−22 dB, 4 variations; frames from
-  `footPlantTimes(t0, t1, {speed, seed})` in `src/engine/CinematicLife.ts`), `reveals` (sub-bass hit −10 dB, 1–2 per video),
+  `footPlantTimes(t0, t1, {speed, seed})` in `src/engine/CinematicLife.ts`), (2026-12-24: NOT on the Christian channel; section 7 of this file wins, owner 2026-12-12: no thuds, no sub hits) `reveals` (sub-bass hit −10 dB, 1–2 per video),
   ambience beds at −28 dB, `silences: [first frame of the pivotal line]` (beds + music out for 0.55 s; pass the same list to
   `<MusicBed silences>`). Hard cuts keep the polish whoosh (−22 dB). Sounds: `python3 tools/prep_sfx_polish.py`.
   MUSIC: make a −20 dB copy with `bash tools/prep_music_bed.sh score.mp3 public/sfx/music_<name>.mp3` and pass
@@ -412,6 +421,7 @@ Apply these four pillars to every animated scene to elevate 2D characters inside
 ### Where it meets older rules (decided 2026-12-08; tell the owner, he can override)
 - Silence Rule vs "never digital silence": beds and music really drop out, and a near-inaudible room tone (≈ −67 dBFS
   pre-master) fills the gap so `tools/master_polish.sh` never sees a digital hole.
+- (2026-12-24: REPLACED: the owner took the hits out again on 2026-12-12; section 7 of this file wins)
 - Sub-bass hit −10 dB vs the moral v1 complaint about "a sub-bass boom": allowed now because the owner asked for it, but only
   on 1–2 major turns per video, never on ordinary cuts, and it must never cover a word (place it in the pause the Silence Rule
   makes, right on the pivotal line's first word or just before it).
@@ -425,6 +435,7 @@ Apply these four pillars to every animated scene to elevate 2D characters inside
 ## High-Intrigue & Universal Christian Discovery Standards
 (owner, 2026-12-08 — PERMANENT. Use these for every idea list, pitch, title and script, alongside `docs/CHANNEL_DIRECTION.md`,
 `/engage`, the engagement toolbox and the CLARITY PASS. Idea bank made with them: `docs/VIDEO_IDEAS_HIGH_INTRIGUE.md`, ideas 51–90.)
+(Ideas 131–224 (big questions, verses quoted wrong, both-sides debates, Bible mysteries, strange stories, early Church, angels/end times + a top-12 for views): `docs/VIDEO_IDEAS_131_224.md` (2026-12-09). The next video still comes from the working lists.)
 
 ### High-Intrigue & Universal Christian Discovery Standards
 - **Invisible Theological Lens & Broad Appeal:** Shape every interpretation silently through deep, historic Christian truth, but NEVER use denominational labels (never say "In the Orthodox Church," "According to Orthodoxy," or "Eastern tradition teaches"). Let the biblical text, original Greek/Hebrew words, and ancient historical context carry the primary weight so any Christian feels immediately welcome.
@@ -451,6 +462,6 @@ Apply these four pillars to every animated scene to elevate 2D characters inside
    Hierapolis mixed with cold from Colossae" (archaeology disputed, 2023–25) · Jewish-wedding "I go to prepare a place" customs ·
    "shepherds were despised outcasts" · Golgotha = Goliath's skull. A myth may be the TOPIC ("everyone says X — the evidence says Y").
    Later Jewish sources (Mishnah, Talmud) are named as later; contested scholarly proposals are named as proposals.
-5. Visual prompts obey the reverence and safety rules (no halo; Christ serene and never comic; the crucifixion in silhouette;
+5. Visual prompts obey the reverence and safety rules (no halo; Christ serene and never comic; the crucifixion in silhouette (2026-12-24: the owner's later rules win, 2026-12-10 and 2026-12-12: the Crucified is drawn in colour, hanging, a rope at each wrist, never graphic; a silhouette only for a far view);
    no graphic violence, no violence against children, no slavery imagery, no mocking image of Christ).
 6. End every list with a top 5 and one line on why; log owner reactions in `docs/engagement_log.md` so later lists improve.

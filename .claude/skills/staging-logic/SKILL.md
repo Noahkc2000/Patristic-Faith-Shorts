@@ -35,6 +35,7 @@ in under a second. This skill is the checklist that catches them first. It works
   (Equine `speed` m/s). A slower cycle than the travel = skating; faster = moonwalking.
 - Never move a front-facing figure UP the screen (reads as walking backwards) — use `back` for walking away.
 - A group travelling together: leader at the animal's head, rider/carrier beside or behind, all facing the same way.
+- (owner, 2026-11-30) people never walk through each other; important animals/props are large enough to read; no symbolic action that looks odd (e.g. a spear stabbing an empty cross).
 
 ## 2. Where would they really be? (place logic)
 - People sleep INDOORS at night (1st-century Galilee/Judea: a mat on the floor of the house's main room or upper room, a
@@ -57,6 +58,7 @@ in under a second. This skill is the checklist that catches them first. It works
   inside the frame or behind a clearly lower foreground object — never run down past people's feet and off the bottom.
 - Walls have footings, buildings have ground lines, doors have thresholds and thickness, steps lead somewhere.
 - People's feet on the floor plane (contact shadow); props on surfaces; carried things in hands.
+- (3D sets, owner 2026-12-08) Characters never stand inside a 3D object; check feet on the floor and occlusion order.
 - A light source is carried, mounted or set down: torches in hands (a person holding each), lamps on stands/niches/in hands.
 
 ## 4b. Tangents and group shots (owner, Forgive v5: "the face line is weird and the hair is cut off")

@@ -94,6 +94,8 @@ From `docs/research/2026-12-21_GREAT_STORY_ANIMATION.md` section 4. Each is ONE 
   the biggest on two large Bible channels, and they answer the "AI slop" suspicion by showing the work.
 - **A long video for Shorts to point to.** Every large channel in the niche has long videos beside its Shorts, and the
   "related video" link sends Short viewers there. Plan: `docs/research/ULTRA_2026-12/35_CHANNEL_PLAN.md`.
+- **Whose voice in the long videos** (owner, Style Bible): "Long-form (later — my own voice)". "Same style rules. Slower pacing is fine."
+  Newer: Marcus narrates every video for now (2026-12-05). The owner's own voice is a plan that waits for his word (docs/research/LOOK_TOOLS_VOICE_PLAN.md, 2026-12-11).
 - **Money from the audience before money from ads** (BibleProject is fully crowd-funded). Not before the channel has
   viewers who return.
 - **The risk to watch:** channels of template Bible Shorts are being called "AI slop" and YouTube's inauthentic-content

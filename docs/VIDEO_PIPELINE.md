@@ -35,7 +35,7 @@ differ, the checklist is newer and wins.
 | S2 | Voice → timings | owner PVC voice · `tools/stt.py` · `tools/tighten_vo.py` · RETENTION_SPEC_RICKS (gaps > 0.7 s → 0.25 s) | words.json |
 | S3 | Shot plan | stickman `references/CINEMATOGRAPHY.md` (MODE A) · RETENTION_SPEC_RICKS (1.8–2.5 s beats) · ⇄ `viral-polish` safe zones | beat timeline `src/stickman/<video>/timeline.ts` |
 | S4 | World + sets | ⇄ `staging-logic` · ⇄ `tool-handling` · ⇄ `illustrated-maps` · stickman `SETS.md` · `WORLD_PHYSICS.md` (LEARN-IT protocol) · `PEOPLE_AND_DRESS.md` · ⇄ `scene-detail` · ⇄ `painted-light` (only what the owner set for this channel) · Blender rules in CLAUDE.md | plates + anchors |
-| S5 | Characters / acting | ✦ `CHARACTERS.md` + `RIG_ENGINE_SPEC.md` + the MASTER STICKMAN SPEC (CLAUDE.md end) · ⇄ `animation-physics` (04 HOLDING) · ⇄ `biomechanical-acting` · ⇄ `motion-lab` | code_check hook silent |
+| S5 | Characters / acting | ✦ `CHARACTERS.md` + `RIG_ENGINE_SPEC.md` + the MASTER STICKMAN SPEC (`references/MASTER_SPEC.md`; before 2026-12-24: CLAUDE.md end) · ⇄ `animation-physics` (04 HOLDING) · ⇄ `biomechanical-acting` · ⇄ `motion-lab` | code_check hook silent |
 | S6 | Sound | ⇄ `viral-polish` SoundEngine · stickman SOUND RULE in LESSONS.md (no music/background noise unless asked) | mix stems |
 | S7 | Draft QA (automatic) | AUTO-QA hook → `tools/qa_all.py` (Stickman mode) · ⇄ `frame-critic` · ⇄ `/physics-audit` · `PRE_RENDER_CHECKLIST.md` | "Caught and fixed" list |
 | S8 | Master + deliver + log | `tools/master_stick.sh` / master_polish → `qa_all.py --final` · SendUserFile · title, Fork comment · `docs/opener_log_stickman.md` row · stickman LESSONS.md | final PASS |

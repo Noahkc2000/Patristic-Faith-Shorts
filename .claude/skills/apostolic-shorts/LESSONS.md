@@ -4,6 +4,7 @@ Videos: Episode 1 "Pharaoh's army drowns again" (Exodus/baptism, Gregory of Nyss
 and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argument, v1→v9). Full dated rules: CLAUDE.md.
 
 ## Working with the owner
+- (2026-12-24: samples are WAIVED for videos since 2026-12-05; only a change of LOOK needs a sheet and his yes: docs/RULES_CURRENT.md "Samples")
 - Explain simply; show stills / a short sample before any full render and WAIT for "looks good" (unless told to render).
 - Protect their weekly usage: re-render only changed frame ranges and splice; check on half-size stills first; don't over-iterate.
 - Always actually send the file (SendUserFile) and put deliverables in /home/user; keep previous versions (`_vN`).
@@ -21,6 +22,7 @@ and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argume
   down and land; lightning stays in the sky behind objects; boats sit half in the water; tombs cut into rock hillsides; people face
   what they look at or walk toward; walking away = drawn from behind and shrinking (never a front-facing figure moving up).
 - The flood hits only the Egyptians; the Israelites stay in front, dry.
+  The numbers (Episode 1): the surging water, sheets and waterline stay at the far end behind them (front y ≤ ~1055), and the Israelites are drawn in front of it.
 - Never depict violence against children etc. — symbolize (the moral video used an opinion bubble / crowd / board, not the act).
 
 ## Faces and expressions
@@ -36,7 +38,7 @@ and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argume
 - Keep the `storybook` eyes (owner chose them); lids now carry expression (serene, smug, ashamed, prayerful, joy).
 
 ## Arms, hands, props
-- No chicken-wing, tube or T-pose arms; no blob/circle hands; no tiny fists. 2-bone IK with elbows down; hands ~1/3 head width.
+- No chicken-wing, tube or T-pose arms; no blob/circle hands; no tiny fists. 2-bone IK with elbows down; (2026-12-24: hands are sized to the FOREARM, 2026-12-18, docs/RULES_CURRENT.md "Hand size") hands ~1/3 head width.
 - Shrug = elbows out in a V, forearms up and out, palms up at chest height (owner's reference).
 - Props are held, never floating: a held book RESTS ON THE PALM with fingers over its bottom edge and a page-edge strip
   (`GospelHeld`); lamps by the handle, elbow down; carried things go in the hand that is NOT pointing.
@@ -53,7 +55,7 @@ and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argume
 - Anastasis: on broken gates laid as a cross, scattered locks/keys, Adam and Eve pulled up by the wrists.
 - Churches: Byzantine/onion domes, THREE-BAR cross, never Western steeples; modern parishioners in present-day scenes.
 - 4th-c. bishops bare-headed, phelonion + omophorion (`BISHOP_HIST` for historical, `BISHOP_ICON` for icon style); clay lamps,
-  codices, round arches; OT wording follows the Septuagint; Jonah's ship = Phoenician round merchant ship.
+  codices, round arches; (2026-12-24: pictures follow the Septuagint; the NARRATION uses the wording most viewers know, docs/CHANNEL_DIRECTION.md section 3, 2026-12-05) OT wording follows the Septuagint; Jonah's ship = Phoenician round merchant ship.
 - No slapstick on holy figures; light jokes only on animals/props in happy moments (whale wink, crab, seaweed).
 
 ## Camera, pacing, transitions
@@ -62,6 +64,7 @@ and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argume
 - Big beats: anticipation → impact (shake/flash/smash) → brief slow-mo → reaction.
 - No crossfades (muddy doubles, ghost captions); a shatter must not end in a crossfade; no long white washouts (1–1.5 s flagged).
 - Don't reuse the same framing (the monk framed identically 3×); callbacks need a new angle.
+- (2026-12-24: the HIDDEN ENDING wins, 2026-12-05: the payoff is the last line, no held image, no fade, loop into frame 0: docs/RULES_CURRENT.md "Ending")
 - End on a strong held image with sound — never an empty set, silence, or a fade with a leftover glow.
 
 ## Backgrounds and light
@@ -75,12 +78,12 @@ and code-drawn v5) · "Can God Die?" · "Who Decides What's Evil?" (moral argume
 - Picture quality: crisp lines; no wobble/boil filter, paper overlay, sepia tint or sky glow haze ("hazy, ripples like water").
 
 ## Captions
-- Current style (owner chose it): bold white caps, black outline, yellow spoken word, ≤3 words/12 letters, top ≈ 430, pop with no
+- Current style (owner chose it): bold white caps, black outline, yellow spoken word, ≤3 words/12 letters, (2026-12-24: captions sit at y 62 to 72 % since 2026-12-08, docs/RULES_CURRENT.md "Captions: position") top ≈ 430, pop with no
   fade, 2–4 emphasis words, never over faces or split names; captions hidden or scrimmed on bright frames; check every 0.5 s.
 
 ## Audio and voice
 - (2026-12-05: replaced by the STORY SCORE standard — see below) NO music by default ("too intense / too loud"); no drones, pads, booms, risers or a sound on every cut; never digital silence —
-  continuous room tone; effects only for visible actions, well under the voice; −14 LUFS, TP ≤ −1; fade before the last frame.
+  continuous room tone; effects only for visible actions, well under the voice; −14 LUFS, TP ≤ −1; (2026-12-24: the HIDDEN ENDING wins: sound runs to the last frame with a 0.25 s micro-fade) fade before the last frame.
 - Voice glitches = a sentence far faster than the rest (moral v4: 20 vs 12 letters/s). Re-generate ONLY that sentence with
   ElevenLabs (same voice/model, `previous_text`/`next_text`, a few seeds), verify the transcript with STT, splice into the
   surrounding silence so nothing else moves, update word timings, re-run Rhubarb, keep `voice_v1_original.mp3`.
@@ -114,6 +117,7 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   in a wide shot. The interior bench works with a hue-neutral Shade + gold glow.
 
 ## "One Letter" (homoousios, 2026-12-02)
+- (2026-12-24: REPLACED the next day, 2026-12-03: His eyes are the same as everyone's, no `shine`)
 - Owner: Christ's eyes must not "sparkle" — `face.shine: 0.3` on CHRIST (smaller, softer highlight, no second dot).
 - Teaching devices that worked on stills: the two Greek words with the extra iota lit + a dotted gap in the other word;
   the Creator/creation LINE diagram (Son below the line = Arius, above with the Father = Nicaea, wobbling on it = "similar");
@@ -174,7 +178,7 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
   NO caption scrim (the thick outline is enough), place/name titles as outlined lettering with a soft shadow, quotes as
   outlined text — no boxes.
 - Don't show the same name twice (caption + name card at the same moment): drop the card.
-- On-screen quote text must sit clear of the caption band (y 430–690) or captions must hide while it shows.
+- On-screen quote text must sit clear of (2026-12-24: captions sit at y 62 to 72 % since 2026-12-08, docs/RULES_CURRENT.md "Captions: position") the caption band (y 430–690) or captions must hide while it shows.
 - Maps: keep every labelled city inside the frame (re-centre / rescale the projection), anchor labels near the right edge to
   the END, offset labels of neighbouring cities so they never overlap.
 - v3 (owner approved the ideas): repeated parchment word shots → put the words on real objects in the story (the confession held
@@ -248,6 +252,7 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 
 - REALISTIC HANDS IN CLOSE-UPS (owner: Mary's hand "looked like a wooden hand"): no dark ink lines inside a hand (no tendon lines, knuckle arcs, heavy creases) — form comes from ONE soft blurred shadow tone + a soft highlight; at most faint creases in a skin shadow tone. Size hands to the person (a young woman: slender finger, narrow wrist, fingertip-to-wrist ≈ 1.4x a newborn's head); folded fingers show as gentle bumps on the outline, not separate sausages; a small almond nail. Babies' fingers are tiny and soft. Model: `FingerGrip` in src/manger/MangerScenes.tsx.
 
+- (2026-12-24: NO Orthodox cross on any thumbnail since 2026-12-05, references/THUMBNAILS.md section 3)
 - THUMBNAILS — THE STANDARD (owner: "an engaging thumbnail which I want every time I ask for a thumbnail"): every thumbnail follows `.claude/skills/apostolic-shorts/references/THUMBNAILS.md` and uses `src/components/ThumbKit.tsx` (model: `src/manger/MangerThumb.tsx`): the video's paradox/stakes in ONE image, ONE big warm-lit face looking at the viewer (readable at 180 px wide), a dark background with strong contrast, an honest 2-line question that ADDS to the title (white lead-in + huge yellow key word, top third), the gold three-bar cross top-left; check at feed size and the face at full size before sending.
 - THUMBNAIL TEXT (owner: "do big channels use text… we could do better"): research — Shorts thumbnails don't show in the swipe feed (frame 1 does; the custom thumbnail shows in channel grid/search/subscriptions); big channels use 0–3 words. So: AT MOST 3 WORDS, ideally a 2-word paradox the PICTURE proves, and the picture must intrigue with the words covered. Model now `src/manger/MangerThumb2.tsx` ("NEWBORN. / ALMIGHTY?" over the baby's tiny raised hand under a galaxy). Details in THUMBNAILS.md §0.
 - THUMBNAIL v3/v4 (owner): (1) MAKE THE HOLY FIGURE RECOGNISABLE — zoom out enough to show what identifies them (the Christ Child lying IN a carved stone manger with hay, the ox and donkey beside Him), not a close-up of an anonymous baby. (2) BODY PARTS SIZED TO THE PERSON — a newborn's hand is about 0.45 of His head height and the forearm about 0.5: short, chubby, a soft wrist roll, broad palm, short tapering fingers splayed a little when reaching, the arm coming free of the swaddling near the chest. Never adult-length limbs on a baby. Model: `RaisedHand` in src/manger/MangerThumb2.tsx.
@@ -272,7 +277,7 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 - [2026-12-05] OWNER WAIVED SAMPLES for the canon video ("i dont need samples just follow what you know with precision, be
   meticulous and put alot of effort into each video ... render this one now with no stops"): build, self-QA every frame
   (stills sheet + full-size crops + all QA tools), render and deliver the final without stopping for approval. Self-QA catches
-  from canon: labels must never sit in the caption zone (430-700) while a caption shows; a raised voting hand needs
+  from canon: labels must never sit in (2026-12-24: captions sit at y 62 to 72 % since 2026-12-08, docs/RULES_CURRENT.md "Captions: position") the caption zone (430-700) while a caption shows; a raised voting hand needs
   handShape 'open' (the default fist reads as a protest); place/date stamps REPLACE the caption words (hide) so a name is never
   shown twice; hook text that must stay readable through a punch-in goes in SCREEN space, not inside the Cam.
 - [2026-12-05] CANON v1 OWNER FIXES: (1) writers at a desk — draw `<Person layer="body">`, then a deep desk top, then
@@ -312,6 +317,7 @@ QA scripts in `tools/qa_*` · `ExpressionSheet` / `GestureSheet` / `PoseSheet` c
 ## Prayer video ("Why doesn't God answer some prayers?", 2026-12-06) — what building it taught
 - KNEELING exists now: `Kneeling` in src/prayer/PrayerProps.tsx (the rig torso clipped at the belt over a pooled robe with the
   soles showing; `sink` = bowing / "fell on His face"). Reuse it for any prayer, repentance or adoration scene.
+- (2026-12-24: the hands are WRONG here; "Prayer v2 fixes" below wins, 2026-12-06: clasped hands REST ON a surface, never under the chin)
 - PRAYING HANDS: the rig's `praying` pose reads as FOLDED ARMS at every framing. Use clasped hands under the chin instead:
   `pose="idle" hands={{l: [-12, -402], r: [12, -402]}} handShape={{l: 'pray', r: 'pray'}}` (PRAY_H in PrayerScenes.tsx).
   Wide-open palms at waist height (orans-low) read as a shrug or "ta-da"; raised orans reads as "hands up" — avoid both.

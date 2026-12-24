@@ -152,6 +152,7 @@ Change a scene, then bake again (`npx tsx tools/bake_physics.ts --all`). On ever
 Seven rules: a rolling thing is a true circle; stops are low ramps; small things get depth lanes; a broken thing is
 swapped for its pieces on the contact frame (cracks are never animated) and each piece is outlined once; hands push with
 a force that ends; a body that heaves needs follow-through; thin dust never hides the object.
+The reason (2026-12-19): a heave is fastest as it leaves the hands.
 
 QA comp `PhysicsTest` (pages 0-5). Guide + limits: `docs/research/ULTRA_2026-12/16b_PHYSICS_BUILD.md`.
 

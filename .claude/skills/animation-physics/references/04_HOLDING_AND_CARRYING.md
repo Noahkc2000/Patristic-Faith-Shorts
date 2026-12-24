@@ -281,6 +281,8 @@ Size the lean to the load: a 10 kg bucket tilts an adult about 5–8°.
   4. Follow-through: the arm continues down across the body, the back foot comes off the ground.
   - 10–15 f wind-up, 4–6 f throw. The object leaves on a tangent to the hand's arc and then flies a parabola
     (`projectile`). Long things fly nose-first (arrows, spears).
+  - Thrown INTO a place (owner, Santa review 2026-12-17): a throw = hold → wind-up → swing fastest at release → follow-through toward the target, the object leaving the hand on a true gravity arc and passing THROUGH the opening (clipped, shrinking into the room), then landing inside with a thud, a small hop, spill and dust; people nearby flinch slightly on the landing.
+    The thud is the soft real sound of the thing landing, never a deep hit (Christian channel, owner 2026-12-12: no thuds, no sub-bass).
 - **Underarm toss:** a gentle pendulum swing, released at about 45° forward.
 - **Catch:**
   1. The eyes track the object.
@@ -312,6 +314,7 @@ Size the lean to the load: a 10 kg bucket tilts an adult about 5–8°.
   2. Lift and carry it over the spine.
   3. Let go, and the page falls the rest of the way with a curl.
   4. The hand returns. The other hand holds the book open.
+  - (owner, 2026-12-02) Books close properly: the left leaf swings over the spine (`OverheadCodex`). Hand size about 1/3 of a page width.
 - **Tearing/breaking bread:** both hands, thumbs together on top, the fingers under; the thumbs push down and apart, and
   the bread bends then splits with crumbs falling.
 - **Writing:** the forearm rests on the desk and the other hand holds the paper flat; the pen hand moves in small strokes
