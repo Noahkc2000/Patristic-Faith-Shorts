@@ -69,12 +69,84 @@ One piece of advice from YouTube matters for our check: keep faces and words ins
 - Sizes, crops and what the interface draws over the picture on each surface: NOT YET.
 - The share of a Short's views that come from surfaces where a thumbnail is seen: NOT YET.
 
-## PART B: WHAT MAKES A THUMBNAIL GET TAPPED
+## PART B: WHAT MAKES A THUMBNAIL GET TAPPED (evidence against folklore)
 
-NOT YET.
+The raw report with every source is `02_raw_B_taps.md`. Many papers could be read only as abstracts; each is marked there.
+
+### B1. The honest headline
+
+1. No experiment with readable results shows which picture feature gets a video tapped. (strong, as a statement about what exists)
+2. Every YouTube study is a correlation, and most have no comparison group. The one that has (Eden 2026, a seller: 1,486 hits against 1,474 flops, from 507,478 LONG videos) found almost no difference for faces, face size, eye contact, brightness, contrast, saturation, text, or repeating the title. (weak)
+3. So the score in our tool means READINESS: readable, clear, honest, inside the house rules. It is not a forecast of taps.
+4. YouTube picks the winner of its own A/B test by watch time share, not by clicks. It says clickbait videos get short viewing and are less likely to be recommended. (certain that they say it)
+5. A cover that promises what the video does not show can be removed and may bring a strike. (certain)
+6. Netflix (2016): faces with complex emotion beat stoic ones; recognisable characters do well; more than three people wins less often; the best picture differs by country. No sample sizes or effect sizes were published. (strong for the direction)
+7. Clickbait headlines got 48 % fewer shares and lowered trust in the source (Mukherjee 2022; headlines, not covers). (strong)
+
+### B2. Our house rules against the evidence
+
+| House rule | What the evidence says | Confidence | What we do |
+|---|---|---|---|
+| At most 3 words | Not supported as a number (4 to 6 words were slightly commoner among hits). | weak | KEEP, for SIZE: few words fit a small tile at a readable size (B3). |
+| Words add to the title | No difference seen. | weak | KEEP. It is the owner's rule and costs nothing. |
+| Words open a question | Tiny, mixed gains in headline tests. Not tested on pictures. | debated | KEEP. Never bait. |
+| One big face | A face: mild support. ONE: supported against crowds, not against two people. BIG: not shown. | debated | KEEP. The real reason is reading size. |
+| Eyes on the viewer | A live advert got more clicks with the eyes turned away. Direct gaze caught attention in photographs, not in schematic faces. | debated | KEEP as the owner's rule, and say that it is a house rule. |
+| Dark background | Not supported; slightly contradicted. | weak | The REASON changes: what helps is light and contrast on the face. The tool rewards a face that stands off its ground, never darkness. |
+| Simple background | Clutter hurts attention, liking and recognition. Taps not tested. | strong (attention) | KEEP. |
+| No arrows, no red circles | No click evidence either way. | weak | KEEP, as taste. |
+| No shock faces | Nothing is lost by leaving them out. | weak | KEEP. But keep real feeling in the face: complex emotion beats stoic. |
+| A figure or story people already know | Supported by analogy (recognisable characters, celebrity covers). | strong (Netflix) | KEEP. It is half of the tool's "figure" row. |
+| Reverence | Not addressed by any click data. | our guess for taps | Our own standard. It wins anyway. |
+| Flat cartoon art | Not tested on video. Cartoon faces are READ faster than photographs. | weak (taps) | Nothing to change. |
+| Honest, never bait | Supported. | certain; strong | KEEP. |
+
+Note: YouTube's own help page still advises "a shocked face" for casual viewers, with no data. Our rule (none) is the owner's and stays.
+
+### B3. Numbers the tool uses
+
+Most of these were first collected by task 1 (`01_raw_C_eye.md`).
+
+| Measure | Value | Source | Confidence |
+|---|---|---|---|
+| Capital height that can be read with time | 0.27 degrees (16 arcmin) | ANSI/HFES 100-2007; FAA guidance | certain |
+| Capital height that is read AT A GLANCE | 0.33 degrees (20 arcmin) | ISO 15008, quoted by Dobres 2016 | strong |
+| Comfortable capital height | 0.40 to 0.50 degrees | FAA; ANSI/HFES | certain |
+| Phone viewing distance | 33 cm (measured means 29 to 40) | four measured studies, all while reading | strong |
+| TV viewing distance | 3.0 to 3.4 m | families filmed at home, 1985; TV design guidance assumes 3 m | strong, but old |
+| Smallest face at which an expression reads | sources disagree: about 2 degrees (one abstract) against 0.33 to 0.5 (a guess) | Cunningham 2004; the eye file | weak |
+| Which expressions survive when the face is small | happiness .98 and surprise .88 are read; fear .44 and sadness .39 are not reliable | Du and Martinez 2011, photographs | strong |
+| Time a person gives one tile | about 1.8 s per title (Netflix), 1.7 s per feed item (Facebook) | company statements | weak |
+
+In the tool: a word under 0.27 degrees fails; under 0.33 it warns ("readable, not at a glance"); the biggest line must reach 0.33. The face levels (head width 0.8 and 1.2 degrees) are OUR GUESS between the two disagreeing sources.
+
+What that means in pixels of a picture drawn 1080 wide (with the tile sizes the tool holds today; part A may change them):
+
+| Tile | read with time | at a glance | comfortable |
+|---|---|---|---|
+| Channel page, three across on a phone | capital height 79 px | 97 px | 117 px |
+| Shelf, two across on a phone | 55 px | 68 px | 82 px |
+
+So in our house style the big yellow key word (capital height about 155 px) reads everywhere. The white lead word, at the sizes `THUMBNAILS.md` gives (font 112 to 124 px, capital height about 80 to 87 px), is UNDER the glance size on the channel page. A lead word needs a font of about 140 px, or is left out.
+
+One more useful fact: on a small tile only a smile or surprise is read reliably. Sorrow, fear and anger are not. Do not count on a sad face to carry a small tile.
+
+### B4. Not found
+
+- Any experiment on YouTube that changed one picture feature and published results.
+- Any study of Shorts, Reels or TikTok covers against taps, or of taps from a profile grid.
+- Cartoon against photograph covers on video.
+- Sensational against reverent packaging for religious audiences.
+- The smallest size at which a CARTOON expression reads.
+- Evidence for "three colours", yellow text, contrast with YouTube's page, or a face filling a third of the frame.
 
 ## WHERE NEW EVIDENCE MEETS AN OLD RULE
 
 - `THUMBNAILS.md` section 0 says a Short's thumbnail is set in the phone app. NEW: a picture can be uploaded in Studio on a computer and in the Studio phone app. The new fact wins; the phone app picker stays as the fallback.
 - `THUMBNAILS.md` section 4 checks "at feed size 180 px". NEW: the size differs by surface, and YouTube trims the picture on some. The surface table in the tool wins.
-- More after parts A and B.
+- `THUMBNAILS.md` section 2 gives the white lead word 112 to 124 px. NEW (part B3): at that size it is under the glance size on the channel page. The reading number wins: a lead word of about 140 px or more, or no lead word. (This rests on the tile size of the channel page, which part A is measuring.)
+- The signature format asks for a DARK background. NEW (part B2): darkness itself is not supported. The look stays, because it is the owner's choice. The reason changes to "light and contrast on the face, a simple ground", and the tool never rewards darkness.
+- "At most 3 words" stays. Its reason is now size, not a proven number.
+- "Eyes on the viewer" stays as the owner's house rule. The evidence is debated; nobody should call it proven.
+- YouTube's help page advises a shocked face. Our rule says none. Ours stays.
+- More after part A.
