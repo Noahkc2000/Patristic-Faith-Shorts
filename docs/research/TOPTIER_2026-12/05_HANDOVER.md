@@ -20,9 +20,15 @@ This file is kept current. The research is in `05_WORLDS_RESEARCH.md`.
 8. I studied the four newest videos frame by frame. The main finding: the light has no shape. A lamp-lit room is as
    bright in the far corner as beside the flame. People throw no real shadow, so you cannot tell where the sun is.
 9. NOT YET: three picture upgrades that fix this. All are opt-in: finished videos do not change.
-10. NOT YET: the table of which engines the videos really use, the cleaned-up skills, and the one-page World Card.
+10. DONE: the one-page World Card (`05_WORLD_CARD.md`): place, hour, light, camera, things, in that order, each
+    with its tool, and the six world faults to look for on every draft.
+11. NOT YET: the table of which engines the videos really use, and the cleaned-up skills.
 
-What you must decide: nothing yet.
+What you must decide:
+- ONE THING SO FAR. Auto mode stopped me from changing files under `.claude/skills` (the nine world skills are
+  there). So nothing in the skills has changed. The changes are being written as ready files in
+  `docs/research/TOPTIER_2026-12/05_skills_proposed/`, with a list of which file replaces which. Say yes and they
+  can be copied in. Say no and the skills stay as they are; the tools and cards work either way.
 
 ## FILES
 
@@ -32,6 +38,8 @@ New (all mine):
 - `src/lore/eras/README.md`: the card format in ten lines, the sixteen parts, what counts as evidence.
 - `docs/research/TOPTIER_2026-12/05_WORLDS_RESEARCH.md`: the diagnosis and the research.
 - `docs/research/TOPTIER_2026-12/05_HANDOVER.md`: this file.
+- `docs/research/TOPTIER_2026-12/05_WORLD_CARD.md`: the one-page World Card. Its home should be
+  `.claude/skills/scene-detail/references/WORLD_CARD.md` (blocked for me: see "What you must decide").
 
 Changed: none yet. No file that existed before was edited.
 Commits: see the top of the final message (the first commit holds the five files above).
