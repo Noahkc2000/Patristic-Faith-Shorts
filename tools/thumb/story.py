@@ -24,8 +24,9 @@ def tokens(s): return re.findall(r"[A-Za-z0-9’'\-]+", s or '')
 def norm(w): return w.lower().replace('’', "'").strip("'-")
 def stem(w):
     w = norm(w)
-    for suf in ("'s", 'es', 's'):
-        if len(w) > 4 and w.endswith(suf): return w[:-len(suf)]
+    if len(w) > 4 and w.endswith("'s"): return w[:-2]
+    if len(w) > 4 and re.search(r'(ss|x|z|ch|sh)es$', w): return w[:-2]
+    if len(w) > 4 and w.endswith('s') and not w.endswith('ss'): return w[:-1]          # ropes -> rope (it was "rop", so JUST THE ROPE passed)
     return w
 IRREGULAR = {'caught': 'catch', 'catches': 'catch', 'threw': 'throw', 'thrown': 'throw', 'gave': 'give', 'given': 'give', 'sold': 'sell', 'lost': 'lose', 'told': 'tell', 'knew': 'know', 'known': 'know',
              'ran': 'run', 'fell': 'fall', 'fallen': 'fall', 'died': 'die', 'dead': 'die', 'burnt': 'burn', 'burned': 'burn', 'saw': 'see', 'seen': 'see', 'came': 'come', 'went': 'go', 'found': 'find', 'hid': 'hide', 'hidden': 'hide'}
@@ -67,7 +68,7 @@ def units(s):
 def plain(s): return ' '.join(norm(w) for w in tokens(s))
 
 
-def content(s): return [stem(w) for w in tokens(s) if norm(w) not in SMALL and len(norm(w)) > 1]
+def content(s): return [IRREGULAR.get(norm(w)) or IRREGULAR.get(stem(w)) or stem(w) for w in tokens(s) if norm(w) not in SMALL and len(norm(w)) > 1]
 
 
 def read_json(path):

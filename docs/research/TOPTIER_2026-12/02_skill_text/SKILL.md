@@ -1,11 +1,7 @@
 ---
 name: thumbnail-lab
-description: Christian channel (and any channel whose Shorts are drawn in code) — THUMBNAILS proposed by our own tool that WATCHES the finished video. Load it whenever the owner asks for a thumbnail, thumbnail options, "which frame", a cover, the words on a thumbnail, an upload pack, or asks about thumbnail generators or analysers. The tool `tools/thumb_lab.py` watches the final mp4, scores every moment (what HAPPENS in the picture counts most), proposes up to six that differ, gives each the plan's own words or NO words (it never cuts words out of the narration), mocks each at its true size on every YouTube surface, works out head size and word place TOGETHER (`--layout`), CHECKS a finished thumbnail (`--check`, PASS or FAIL: words, face, crops, the title over hands, words on a hat, a three-bar cross, a stale check) and writes a builder's brief with the camera and `ThumbText` numbers so the final is drawn sharp from scene code, never a blown-up frame. It also holds the honest size of the lever (the Shorts swipe feed shows no thumbnail) and the review of outside generators (none fits). Works with apostolic-shorts THUMBNAILS.md (the house look), channel-growth (packaging) and hook lab (the word ideas).
+description: Christian channel (and any channel whose Shorts are drawn in code) — THUMBNAILS proposed by our own tool that WATCHES the finished video. Load it whenever the owner asks for a thumbnail, thumbnail options, "which frame", a cover, the words on a thumbnail, an upload pack, or about thumbnail generators or analysers. `tools/thumb_lab.py` scores every moment of the final mp4, proposes up to six that differ with the plan's own words or none, works out head size and word place together (`--layout`), CHECKS a finished thumbnail (`--check`, PASS or FAIL) and writes a brief so the final is drawn sharp from scene code, never a blown-up frame. Also the honest size of the lever (the swipe feed shows no thumbnail) and the review of outside generators (none fits). Works with apostolic-shorts THUMBNAILS.md (the house look), channel-growth (packaging) and hook lab (the word ideas).
 ---
-
-<!-- SECOND PASS, 2026-12-24 (session thumb-lab). This is the text for `.claude/skills/thumbnail-lab/SKILL.md`. The
-     installed copy is the first pass plus two fixes by the coordinator. What changed, section by section, is listed in
-     `docs/research/TOPTIER_2026-12/02_HANDOVER.md`, section "SECOND PASS", part S7. -->
 
 # THUMBNAIL LAB
 
@@ -168,6 +164,10 @@ The rules (the tool checks them on every source):
 - NOT THE OUTCOME: an outcome word (alive, survived, saved, died, fell ...) with no question mark fails when the
   video confirms it: it is the guess in `question.json`, or it is said in the last fifth of the video. From the
   machine's own sources it always fails. (WALKED OUT ALIVE fails. SOLDIERS DIED is only marked: check it by eye.)
+- The answer rule matches WORDS, not meaning: BETWEEN HIS EYES passes when the answer is "his forehead". Ask yourself: do
+  these words tell the ending? (by eye)
+- A second upload of one story: not the words, nor the picture, of the thumbnail already on the channel. Read the pack's
+  Thumbnail note. (by eye)
 - Plain words a child knows. No Greek, no church word. (by eye)
 - As strong as the evidence: a question mark when the claim is only likely. (by eye)
 - White lead word, big yellow key word (`#FFD93B`), thick black outline, at the top. Never yellow over a yellow or gold
@@ -226,7 +226,8 @@ the hat or hair, the head, and the hand that carries the story. So the head's si
   where the probe has it: behind the bowed father the wall was taken for a hat). ONE HAT, ONE HEIGHT: every frame of
   a person gets the height that most of that person's frames agree on (`faces.typical_room`). One frame alone is
   wrong too often: the video's own headline lay over Goliath's helmet and hid its spike; a tree stood behind David's
-  hair. The plan leaves 26 px between the words and the hat.
+  hair. The plan leaves 26 px between the words and the hat
+  (a thin spike is read about 14 px too low: on the Goliath mocks the gap was 11 to 13 px, so look).
 
 ## 8. BUILDING THE FINAL FROM THE BRIEF
 

@@ -23,7 +23,7 @@ The command is `python`, never `python3`. Prefix `PYTHONUTF8=1`.
 - They come from the plan (`hook_lab.json`, the Thumbnail section of `youtube.md`) or from you: `--try-words "A B|C D"`.
 - NO WORDS is better than weak words.
 - 3 words at most. A word the title lacks. Never the title again. No bait.
-- Never the answer. Never the outcome (WALKED OUT ALIVE). A question mark when the claim is only likely.
+- Never the answer, also not in other words (the tool only matches words). Never the outcome (WALKED OUT ALIVE). A question mark when the claim is only likely.
 - The picture shows them (the tool cannot see that: you look).
 - White lead, big yellow key, black outline, at the top. Never on a face. Never on the hat. Never yellow on gold.
 

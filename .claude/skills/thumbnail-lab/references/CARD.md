@@ -6,38 +6,49 @@ The command is `python`, never `python3`. Prefix `PYTHONUTF8=1`.
 
 1. WATCH (video finished and probed)
    `python tools/thumb_lab.py <final.mp4> --name <video> --probe out/qa/<Comp>_probe.json`
-   Read the cast table. Known figure not matched? Add `--known <rig ids>`.
+   Read the cast table. Known figure not matched? Add `--known <rig ids>`, or the robe colour it prints: `--known "#8E2A22"`.
    It leaves `docs/<video>/thumb_lab.md` and `out/thumb/<video>/contact.jpg`, `grid.png`, `frames.jpg`.
+   It proposes UP TO six. Fewer is normal: no twins, no fillers.
 2. SHOW. Open both sheets at full size. Do the by-eye tests. Send the owner the two sheets, one line per option,
    and your pick with the reason. CANDIDATES ONLY.
-3. DRAW the pick from scene code with `ThumbKit`, from the builder's brief on the page. One still at double size:
+3. DRAW the pick from scene code with `ThumbKit`. COPY the brief's two lines from the page, do not tune them:
+   `frameExact(...)` (the camera) and `<ThumbText .../>` (the words). One still at double size, inside the render lock:
    `npx remotion still <Comp> docs/<video>/<video>_thumbnail.png --scale=2 --gl=angle` (one bundling tool at a time).
 4. CHECK `python tools/thumb_lab.py --check docs/<video>/<video>_thumbnail.png --name <video>` must print PASS.
-   It leaves `docs/<video>/thumb_check.json`. Then the by-eye tests again, on the still.
+   It leaves `docs/<video>/thumb_check.json`. Then the by-eye tests again, on the still. A PASS is not the end.
 
 ## THE WORDS
 
-- HEAD SIZE (checked 2026-12-24): words from y 260 to 270 only fit with a SMALLER head: about 35 to 40 % of the width, its centre near y 1060
-  to 1085. The Nicholas thumbnail (head 47 %) moved down by 60 px or more FAILS: the search tile's title covers the face.
-- 3 words at most. None is allowed.
-- A word the title lacks. Never the title again.
-- The picture proves them. No bait. Never the answer.
-- A question mark when the claim is only likely.
-- White lead, big yellow key, black outline, at the top. Never on a face. Never yellow on gold.
-- Lead word font about 140 px when it fits (the old 112 to 124 is small for the smallest tiles).
-- Words start at y 240 to 270, not at the very top.
-- Face and words between 14 % and 67 % of the height. Top right corner clear. Tiles cut the top and bottom.
+- The tool does not write words. It never cuts them out of the narration.
+- They come from the plan (`hook_lab.json`, the Thumbnail section of `youtube.md`) or from you: `--try-words "A B|C D"`.
+- NO WORDS is better than weak words.
+- 3 words at most. A word the title lacks. Never the title again. No bait.
+- Never the answer, also not in other words (the tool only matches words). Never the outcome (WALKED OUT ALIVE). A question mark when the claim is only likely.
+- The picture shows them (the tool cannot see that: you look).
+- White lead, big yellow key, black outline, at the top. Never on a face. Never on the hat. Never yellow on gold.
+
+## HEAD AND WORDS: ONE PLAN
+
+- Never by hand. Never move one thing alone.
+  `python tools/thumb_lab.py --layout "WORDS" --up <n> [--points "dx,dy"]` gives both.
+- What to expect, with words from y 278: bare head 50 % wide · a helmet with its spike 39 % · tall cap and a hand at the lips 37 %.
+  No words: 56 %.
+- The hand that carries the story stays above y 1320 (the search tile writes the title there).
+- A bigger head under a tall hat: `--from-tile` (about 4 points more; one small page then cuts the first word).
+- Something else carries the story (a stone, a gift)? Name it: `--check ... --keep "the gift:300,1380,160,200"`.
 
 ## BY EYE (the tool cannot)
 
 1. One second, phone size: who is it, what is happening?
-2. Eyes on the viewer.
+2. Eyes on the viewer, or on the thing that happens.
 3. The feeling fits. No shock face. No grin on a holy figure.
 4. Arms, hands, props: nothing through anything.
 5. No arrow, red circle, three-bar cross, or ring behind a holy head.
 6. Words covered: the picture still asks the question. Title covered: the words add something.
 7. It does not give the ending away.
 8. The video pays what it promises.
+9. THIS picture shows THESE words.
+10. The hat is clear of the words. No hand under the title.
 
 ## SAY IT EVERY TIME
 
@@ -50,7 +61,10 @@ Home shelf." Never: "this will raise views."
 - An AI generator for our characters or a holy figure.
 - A designed still at the start of the video for the thumbnail's sake.
 - A final picture before the owner has picked.
+- A three-bar cross (the check fails it: K12).
 
 ## AFTER EDITING THE TOOL
 
-`--self-test` passes · the real Nicholas thumbnail still passes `--check` · every `--plant` fault still fails.
+`--self-test` passes · the real Nicholas thumbnail still passes `--check` · every `--plant` fault is still caught
+(seven FAIL, two WARN) · `python tools/thumb_lab.py --fresh <video>` says whether a check on file is still good.
+After a change to a RULE also `python tools/thumb/breaks.py`: its last line must say 0 missed and 0 stale.

@@ -1,0 +1,17 @@
+Thumbnail lab, second pass, after the independent check (merge/02_verify2.md, merge item 4). Two lines that are out of date.
+
+### replace | .claude/skills/apostolic-shorts/references/THUMBNAILS.md | 02-V2-4a
+<<<<<<< OLD
+- To section 2: lead word about 140 px when it fits. Start the words at y 260 to 270, with a head about 35 to 40 % of the width; a
+  bigger head then lies under the search tile's title.
+======= NEW
+- To section 2: head size and word place come from `python tools/thumb_lab.py --layout "WORDS" --up <n>` or from the brief, never by hand
+  (words from y 278, lead font 156 or more; a bare head 50 % wide, a tall hat 37 to 39 %).
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/THUMBNAILS.md | 02-V2-4b
+<<<<<<< OLD
+  Six rough candidates with words, on
+======= NEW
+  Up to six rough candidates, with the plan's words or none, on
+>>>>>>> END
