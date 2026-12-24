@@ -1,0 +1,16 @@
+Rules that lived only in CLAUDE.md, added to the skill that needs them (2026-12-24). Nothing old is removed.
+Row = the rule number in ../GAPS.md part 1. The rule words are word for word from ../rules/.
+
+### insert_after | .claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md | R10
+<<<<<<< ANCHOR
+one verdict (✓ / ✕). `LineDiagram` is the model.
+======= TEXT
+  (owner, 2026-12-03) Keep camera zoom ≤ 1.1 so edge labels are never cut.
+>>>>>>> END
+
+### insert_after | .claude/skills/channel-growth/SKILL.md | R59
+<<<<<<< ANCHOR
+"related video" link sends Short viewers there.
+======= TEXT
+- **Whose voice in the long videos** (owner, Style Bible): "Long-form (later — my own voice)". "Same style rules. Slower pacing is fine."
+>>>>>>> END

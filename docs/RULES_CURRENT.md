@@ -120,6 +120,14 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | The Last Supper | mats or couches: open | **Mats and cushions round a low table**, never a high table with chairs |
 | Pictures of real things | searched when in doubt | **A reference board** (`python tools/ref_board.py "<thing>" --era <id>`) for each object on screen a second or more. It is looked at by eye before it is used |
 | Over-the-shoulder camera | 0.6 to 0.9 m behind the shoulder | **About 3 m back on a long lens** (`otsShot` with `back`) |
+| Words near the sides | 44 px from each side | **x 90 to 990**: tall phones cut 46 to 56 px off each side (skill phone-screen) |
+| The button column | right 15 %: x 918 from y 864 (`TEXT_SAFE`) or "below mid-height" | **left of x 870 from y 640 down** (a Save button was added in autumn 2026) |
+| The top of the frame | clear above y 154 | **clear above y 170; every word at the top starts at y 260 or lower**: search icon and dots at the right, a back arrow at the left |
+| The bottom | bottom 22 % clear | **stays: nothing below y 1492.** Give the Short a one-line title; anything vital sits above y 1382 |
+| Caption band 62 to 72 % | clear | **stays, but a centred line is 660 px wide at most** |
+| How big a pixel is on a phone | 1080 px = 65 mm on every phone | **0.054 mm (iPhone SE) to 0.075 mm (Pro Max)** a pixel: `python tools/phone_view.py --mm 60 32` |
+| Smallest words | label 30, note 22 | **label 32, note 26** when building; the kit's own floors stay until `WordsStd.ts` is changed |
+| The file that is uploaded | the master itself | **the `_upload.mp4`** from `python tools/phone_view.py <final> --upload` |
 
 **Switches still OFF until the owner's yes (2026-12-24)**, the twelve in `LAMPSTAND_PENDING` (`src/engine/Lampstand.tsx`); a picture of each:
 `docs/decisions/PENDING_SWITCHES.md`. Do not use them in a video.

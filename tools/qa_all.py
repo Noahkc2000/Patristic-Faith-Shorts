@@ -128,6 +128,14 @@ if a.comp and mode in ('full', 'final') and not stick:
 elif mode in ('full', 'final') and not stick and __import__('glob').glob(f'docs/{name}/shots*.json'):
     # no --comp given, but the video keeps a shot table by hand: the camera checks still run on it
     checks.append(('camera plan', ['python3', 'tools/qa_camera_plan.py', v, '--name', name], None))
+# PHONE (2026-12-24, skill phone-screen): what an iPhone covers, cuts off or makes too small (tools/phone/geometry.py, a model of the
+# YouTube app checked against two published iPhone readings). FAIL: half a letter covered or cut, a word under its size floor, contrast
+# under 3:1, a word moving too fast to read, a second of near black. No reader on the machine prints NOT RUN, which is shown as a WARN.
+if mode in ('full', 'final') and not stick:
+    if os.path.exists('tools/qa_phone.py'):
+        pb = f'out/qa/{a.comp}_probe.json' if a.comp else ''
+        checks.append(('phone', ['python3', 'tools/qa_phone.py', v, '--quick'] + (['--probe', pb] if pb else []), None))
+    else: skips.append(('phone', 'SKIP', 'tools/qa_phone.py is missing'))
 if mode == 'final' and has_audio:
     pfx = a.audio_prefix or name
     if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_fx_list.json'):

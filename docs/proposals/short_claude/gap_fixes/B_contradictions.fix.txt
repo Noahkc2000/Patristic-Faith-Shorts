@@ -1,0 +1,23 @@
+A dated pointer in FRONT of each old line that loses to a newer rule (2026-12-24). Every old word stays.
+Row C01 to C23 = the rows of ../GAPS.md part 2a, in order.
+
+### replace | .claude/skills/scholar-script/references/FACT_ILLUSTRATION.md | C02
+<<<<<<< OLD
+in-picture text ≥ 46 px cap height at 1080 wide.
+======= NEW
+(2026-12-24: the words kit wins, `WordsStd.ts`, 2026-12-20: label 30 px, verse 34, key word 60) in-picture text ≥ 46 px cap height at 1080 wide.
+>>>>>>> END
+
+### replace | HOOK_MASTER_SKILL.md | C04
+<<<<<<< OLD
+Sync a punchy, non-jarring foley hit (sub-bass thud
+======= NEW
+(2026-12-24: on the Christian channel point 3 at the top of this file wins, owner 2026-12-12: no sub-bass thud, riser, bell or whoosh) Sync a punchy, non-jarring foley hit (sub-bass thud
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/SIGNATURE_VOICE.md | C22
+<<<<<<< OLD
+add new ones to CLAUDE.md "Voice").
+======= NEW
+(2026-12-24: add new ones to `voiceover/pronunciations.json`, narrator tools 31, 2026-12-20) add new ones to CLAUDE.md "Voice").
+>>>>>>> END

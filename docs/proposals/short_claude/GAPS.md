@@ -159,3 +159,105 @@ Other sessions are editing the skills, so look before changing a line. **The old
 
 163 lines in 80 files say "see CLAUDE.md". The full list is the appendix of `blocks_b.md`. Table I of the short file maps the old
 words to the new files, so nothing breaks on day one. Section 11 keeps its number in the short file, so "CLAUDE.md §11" still works.
+
+## 3. After the gap fixes
+
+Made 2026-12-24. The fixes are prepared in `gap_fixes/`, **not applied**. Until they are applied, a rule marked "tool" or "by
+hand" lives only in the rules file named in part 1. Paths are from `.claude/skills/` unless they start with another folder.
+
+- **short file**: `CLAUDE.short.md` says it. Nothing to do.
+- **tool**: in `gap_fixes/A_rules.fix.txt`; the tool can put it in.
+- **by hand**: in `gap_fixes/BY_HAND.txt`; the tool refuses that file.
+- **already there**: the skill said it before this job.
+
+| # | Rule | Where it lives | How |
+|---|---|---|---|
+| 1 | Staging: nobody walks through anyone, props large enough to read, no odd symbols | `staging-logic/SKILL.md` | by hand |
+| 2 | Icon cards: no red or black frame lines | `apostolic-shorts/SKILL.md` | by hand |
+| 3 | Icon card saints: moderate adult smile, headScale 1.0, never kiddish | `apostolic-shorts/SKILL.md` | by hand |
+| 4 | Back views: mantle and headcloth as one piece of cloth; natural hairline | `object-truth/SKILL.md` | by hand |
+| 5 | Front views of mantles and headcloths; two-turn cord | `object-truth/SKILL.md` | by hand |
+| 6 | Jonah's ship parts; short hair above the ears; beards start on the cheeks | `object-truth/references/OBJECT_CARDS.md`, `animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md` | by hand |
+| 7 | Icon scenes: smooth gold sky, soft rays, terraced mountains | `scene-detail/SKILL.md` | by hand |
+| 8 | Close-up hands: a third of a page width; the leaf swings over the spine | `animation-physics/references/04_HOLDING_AND_CARRYING.md` | by hand |
+| 9 | A soft page-turn sound on each turn | `sound-design/SKILL.md` | by hand |
+| 10 | Teaching diagrams: camera zoom 1.1 or less | `apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md` | tool |
+| 11 | The signature look in one sentence; Blender is the workshop, not a shot renderer | `painted-light/SKILL.md` | by hand |
+| 12 | Santa review: real town houses, boat parts, skull anatomy, a full throw, night-town glow | `object-truth/references/OBJECT_CARDS.md`, `scene-detail/SKILL.md`, `animation-physics/references/04_HOLDING_AND_CARRYING.md` | by hand |
+| 13 | Long pointed beards only on older men | `object-truth/references/CASTING_PROTOCOL.md` | by hand |
+| 14 | A heave is fastest as it leaves the hands | `motion-lab/SKILL.md` | by hand |
+| 15 | Animals: rider anchors, short necks, oxen out of step, yoke and mane shapes | `object-truth/references/ANIMAL_CARDS.md` | by hand |
+| 16 | Trees, foam and water marks: what makes them read wrong | `scene-detail/SKILL.md` | by hand |
+| 17 | Raw sound files stay in SFX_Library, never in OneDrive or git | `CLAUDE.short.md` | short file |
+| 18 | A new place is built from the shared set kit | `CLAUDE.short.md` and `scene-detail/SKILL.md` | short file |
+| 19 | A new place is registered in sets/index.ts | `CLAUDE.short.md` | short file |
+| 20 | Run the checklist at the start of every working session | `CLAUDE.short.md` | short file |
+| 21 | UPLOAD_CHECKLIST with every upload pack | `CLAUDE.short.md` | short file |
+| 22 | SOURCE_SHEET_STANDARD for the pinned comment | `CLAUDE.short.md` | short file |
+| 23 | Every session commits and pushes finished work to main | `CLAUDE.short.md` | short file |
+| 24 | Side branches are merged into main; no rules or code left on one | `CLAUDE.short.md` | short file |
+| 25 | Leave the owner's "Unverified" commits; never force-push for it | `CLAUDE.short.md` | short file |
+| 26 | Leave the PC render session's STATUS commits | `CLAUDE.short.md` | short file |
+| 27 | Ink edges: threshold 15, colour #181512, on every 3D piece | `scene-detail/SKILL.md` | by hand |
+| 28 | Matte material: roughness 0.85, metalness 0.05 | `scene-detail/SKILL.md` | by hand |
+| 29 | Distance fog numbers for interiors and night | `scene-detail/SKILL.md` | by hand |
+| 30 | People never stand inside a 3D object; check feet and drawing order | `staging-logic/SKILL.md` | by hand |
+| 31 | Where ideas 131 to 224 are | `apostolic-shorts/SKILL.md` | by hand |
+| 32 | Next video from the working list, in order; change the data file, not the page | `CLAUDE.short.md` | short file |
+| 33 | The owner gets online docs, not Word files | `CLAUDE.short.md` | short file |
+| 34 | Blender link: `look` in viewport mode can come back blank | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 35 | Shader cost switches | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 36 | Update the NVIDIA driver before GPU renders | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 37 | Blender 5.3.0 is installed, 5.2 LTS is the pinned one | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 38 | Flat painted layers: 3 to 5, with parallax speeds | `shot-design/SKILL.md` | by hand |
+| 39 | A speaker stays on screen while their words play; cut-aways 2 s | `CLAUDE.short.md` | short file |
+| 40 | Never the generic `talking` mouth | `face-acting/references/EYES_AND_SPEECH.md` | by hand |
+| 41 | A frozen mouth on a quoted speaker is a fault | `CLAUDE.short.md` and `face-acting/references/EYES_AND_SPEECH.md` | short file, by hand |
+| 42 | Radiant white and gold allowed at the Resurrection | `CLAUDE.short.md` | short file |
+| 43 | Sea creatures may be an awe-inspiring ketos | `CLAUDE.short.md` | short file |
+| 44 | How Pascha is shown | `CLAUDE.short.md` | short file |
+| 45 | Tool that gives frame numbers for phrases | `apostolic-shorts/SKILL.md` | by hand |
+| 46 | Retired voices and their ids | `apostolic-shorts/SKILL.md` | by hand |
+| 47 | Tool that syncs a voiceover into the project | `apostolic-shorts/SKILL.md` | by hand |
+| 48 | Scenes start from spoken phrases, never typed seconds | `CLAUDE.short.md` | short file |
+| 49 | Other channels' thumbnails: style only, never copy characters | `apostolic-shorts/references/THUMBNAILS.md` | by hand |
+| 50 | The flood stays behind the Israelites (the numbers) | `apostolic-shorts/LESSONS.md` | by hand |
+| 51 | Look of St. Gregory the Theologian | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 52 | Look of St. Athanasius | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 53 | Look of St. Nicholas | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 54 | Look of St. Gregory of Nyssa | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 55 | Look of St. Cyril of Jerusalem | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 56 | Look of St. Anthony the Great | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 57 | Look of St. Ephrem the Syrian | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 58 | Short list of things that must not appear in early scenes | `object-truth/SKILL.md` | by hand |
+| 59 | Long videos later, in the owner's own voice | `channel-growth/SKILL.md` | tool |
+| 60 | Only music and sounds with clear rights; ask if unsure | `CLAUDE.short.md` | short file |
+| 61 | Hades and cave picture recipe | `scene-detail/SKILL.md` | by hand |
+| 62 | Never send a file that is not complete | `CLAUDE.short.md` | short file |
+| 63 | JPEG quality 95, final encode CRF 18 | `phone-screen/references/PIPELINE.md` | by hand |
+| 64 | No reliable date for the crossed phelonion | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 65 | Apostolic Constitutions forbids shaving | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 66 | Constantine clean-shaven: often said, uncertain | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 67 | Dress of the Desert Fathers | `src/lore/01_biblical_figures_and_attire.md` | by hand |
+| 68 | Shadow play for dramatic moments | `creative-visuals/references/TECHNIQUES.md` | by hand |
+| 69 | Outline widths: background 4, people about 8 | `scene-detail/SKILL.md` section 1 | already there |
+| 70 | AI backgrounds are not used | `CLAUDE.short.md` | short file |
+| 71 | What turning on Gemini billing costs | `commands/setup-account.md` | by hand |
+| 72 | Do not ask the owner to turn on billing | `CLAUDE.short.md` | short file |
+| 73 | If billing is on: only "Prepay, AI Studio" | `commands/setup-account.md` | by hand |
+| 74 | Image model names | `commands/setup-account.md` | by hand |
+| 75 | Blender: fall back to CPU and say so | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 76 | Blender samples: 64 for tests, 128 to 256 for finals | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 77 | Blender sky picture strength 0.8 to 1.5 | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 78 | Blender: real objects are imported, never built from basic shapes | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 79 | Blender aperture 1.8 to 4.0 | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 80 | Blender keys always BEZIER | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 81 | Blender: one test frame before any animation | `BLENDER_PRO_PIPELINE.md`, `apostolic-shorts/references/BLENDER_PRO_PIPELINE.md` | by hand |
+| 82 | Stickman: the 2.5 second visual reset | `stickman-videos/references/MASTER_SPEC.md` | by hand |
+| 83 | Stickman: light colour and angle on every figure | `stickman-videos/references/MASTER_SPEC.md` | by hand |
+| 84 | Stickman: small blinks every 90 to 140 frames | `stickman-videos/references/MASTER_SPEC.md` | by hand |
+| 85 | Stickman: at least 4 depth planes | `stickman-videos/references/MASTER_SPEC.md` | by hand |
+
+Part 2a after the fixes: rows 1 (over the shoulder) and 7 (lighting people) were already marked in the skills today. Row 23
+(number of steps) needs nothing: the short file gives no number. The other 20 get a dated pointer in front of
+the old line (`gap_fixes/README.md`). Part 2b is untouched: those ten are for the owner.
