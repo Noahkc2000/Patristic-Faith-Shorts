@@ -143,6 +143,15 @@ Rules (the tool checks the first four; the rest are by eye):
 
 Where options come from: LAB (the hook lab's ideas, only where proven), SCREEN (a short label or key word on screen at
 that moment), SPOKEN (a short clause said near it). Every option is listed on the page with the rule it failed, if any.
+
+Three marks the tool puts on words, and what to do with each:
+- FLAT ("it names or states, it adds no question": SANTA CLAUS, HE JUMPED UP). Words that open a gap (a no, a question,
+  a number, an "even" or "but") are ranked above flat ones. A flat option is a reason to write better words by hand.
+- BORROWED ("said at 42.5 s, not here"). The video's best-proven idea is lent ONCE, to the best moment that has no
+  gap-opening words of its own. The tool cannot see that a gesture shows the words (a finger at the lips for TELL NO
+  ONE). Use borrowed words only when the picture really shows them.
+- A GUESS THE VIDEO TAKES BACK ("You'd guess the fire burned nothing, but ...") fails: the video itself says it is wrong.
+The tool still offers weak or wrong words sometimes. The by-eye test decides, never the rank.
 To try your own: `python tools/thumb_lab.py --try-words "A B|C D E" --name <video>`.
 
 ## 7. THE SURFACES
