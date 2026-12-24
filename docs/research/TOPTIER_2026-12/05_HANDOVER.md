@@ -33,7 +33,7 @@ ONLY YOU CAN DO THIS ONE:
 
 ## FILES
 
-Commits, oldest first (none pushed): `24700ef`, `9385f1a`, `dcccf16`, `eb2c182`, `ce30343`, `2bf1b26`, then the commit that adds this page (`git log --oneline -- docs/research/TOPTIER_2026-12/05_HANDOVER.md`).
+Commits, oldest first (none pushed): `24700ef`, `9385f1a`, `dcccf16`, `eb2c182`, `ce30343`, `2bf1b26`, `bec1445`, and one last commit that only adds this list of hashes.
 
 New tools:
 - `tools/era_card.py`: look up, show, list traps, check, link-check, template and code index for the period cards. Self-test.
