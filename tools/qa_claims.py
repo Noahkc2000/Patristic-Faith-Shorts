@@ -18,8 +18,8 @@ hedged in the wording, "tradition" sentences say it is tradition · absolute wor
 certain/strong rows from tier 1–2 · every verse reference in the script/on-screen text is in the ledger · no open rows.
 
 Usage:
-  python3 tools/qa_claims.py docs/forgive/script.md docs/forgive/claims.md
-  python3 tools/qa_claims.py voiceover/scripts/forgive.txt docs/forgive/claims.md --sources   # + pinned-comment source list
+  python tools/qa_claims.py docs/forgive/script.md docs/forgive/claims.md
+  python tools/qa_claims.py voiceover/scripts/forgive.txt docs/forgive/claims.md --sources   # + pinned-comment source list
 Exit code 1 on any FAIL. Score = 100 − 12 per FAIL − 3 per WARN (aim: 100, never below 90).
 """
 import argparse

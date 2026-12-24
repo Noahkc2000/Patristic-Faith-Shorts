@@ -4,11 +4,12 @@
 Reads docs/opener_log.md and applies the rotation rules:
   1. never the same family as either of the last 2 videos
   2. no family more than twice in the last 6 videos
-  3. must fit the video type; ranked by measured "Stayed %" (>= 70 % preferred), then by how rarely it has been used
+  3. must fit the video type; ranked by how rarely it has been used; a measured "Stayed %" counts only when THREE or more videos used it
+     (2026-12-24: one video cannot rank a family; rotation is for variety, not a proven retention lever)
 Usage:
-  python3 tools/pick_opener.py --type story     (story argument myth mystery debate history question interpretation)
-  python3 tools/pick_opener.py --type myth --show-log
-  python3 tools/pick_opener.py --type story --devices [--family cold-open] [--holy]
+  python tools/pick_opener.py --type story     (story argument myth mystery debate history question interpretation)
+  python tools/pick_opener.py --type myth --show-log
+  python tools/pick_opener.py --type story --devices [--family cold-open] [--holy]
       the FIRST-2-SECOND DEVICE (what the eye sees happen in frames 0 to 60; 2026-12-21): never the device of either of the
       last 2 videos, none more than twice in the last 6. Devices are read from "device <id>" in the Frame-0 column of the log.
       --holy = a holy figure is the subject of frame 0 (devices that may not be used on one are blocked).
@@ -97,13 +98,13 @@ def pick_device(rows, a):
         res = [r['stayed'] for r in tagged if r['device'] == did and r['stayed'] is not None]
         avg = sum(res) / len(res) if res else None
         uses = sum(1 for r in tagged if r['device'] == did)
-        out.append((blocked, -((avg if avg is not None else 66.0) - uses * 1.5), did, what, avg, uses, why))
+        out.append((blocked, -((avg if len(res) >= 3 else 66.0) - uses * 1.5), did, what, avg, uses, why, len(res)))
     out.sort()
     print(f"First-2-second devices for a '{a.type}' video" + (f", family {a.family}" if a.family else '') + (', holy figure on frame 0' if a.holy else '')
           + f" (last two used: {', '.join(last2) or 'none logged'}):\n")
-    for blocked, _s, did, what, avg, uses, why in out:
-        tag = 'BLOCKED' if blocked else ('BEST  ' if avg is not None and avg >= 70 else 'OK    ')
-        res = f'{avg:.1f}% stayed' if avg is not None else 'no numbers yet'
+    for blocked, _s, did, what, avg, uses, why, nres in out:
+        tag = 'BLOCKED' if blocked else ('BEST  ' if nres >= 3 and avg >= 70 else 'OK    ')
+        res = (f'{avg:.1f}% stayed' + ('' if nres >= 3 else f' (n={nres}: not ranked)')) if avg is not None else 'no numbers yet'
         print(f"  [{tag}] {did:16} used {uses}x · {res:15} {what}" + (f"  ({'; '.join(why)})" if why else ''))
     ok = [o for o in out if not o[0]]
     if not ok:
@@ -143,13 +144,13 @@ def main():
         res = [r['stayed'] for r in rows if r['family'] == fid and r['stayed'] is not None]
         avg = sum(res) / len(res) if res else None
         uses = sum(1 for r in rows if r['family'] == fid)
-        score = (avg if avg is not None else 66.0) - uses * 1.5   # unmeasured families get a neutral score
-        out.append((blocked, -score, fid, name, avg, uses, why))
+        score = (avg if len(res) >= 3 else 66.0) - uses * 1.5   # fewer than three measured videos = a neutral score (2026-12-24)
+        out.append((blocked, -score, fid, name, avg, uses, why, len(res)))
     out.sort()
     print(f"Opener families for a '{a.type}' video (last two used: {', '.join(r['family'] for r in rows[-2:]) or 'none'}):\n")
-    for blocked, negs, fid, name, avg, uses, why in out:
-        tag = 'BLOCKED' if blocked else ('BEST  ' if avg is not None and avg >= 70 else 'OK    ')
-        res = f'{avg:.1f}% stayed' if avg is not None else 'no numbers yet'
+    for blocked, negs, fid, name, avg, uses, why, nres in out:
+        tag = 'BLOCKED' if blocked else ('BEST  ' if nres >= 3 and avg >= 70 else 'OK    ')
+        res = (f'{avg:.1f}% stayed' + ('' if nres >= 3 else f' (n={nres}: not ranked)')) if avg is not None else 'no numbers yet'
         print(f"  [{tag}] {fid:20} {name:22} used {uses}x · {res}" + (f"  ({'; '.join(why)})" if why else ''))
     ok = [o for o in out if not o[0]]
     if not ok:

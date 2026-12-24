@@ -3,7 +3,7 @@
 cuts, clear on-screen text, hooked even on mute". Complements qa_pacing.py (script/VO) and qa_video.py (static shots,
 crossfades). Rules and evidence: docs/research/RETENTION_RESEARCH.md, docs/CHANNEL_DIRECTION.md §8.
 
-  python3 tools/qa_retention.py final.mp4 [src/data/NAME_words.json] [--json out.json] [--plan docs/NAME/hook_plan.json]
+  python tools/qa_retention.py final.mp4 [src/data/NAME_words.json] [--json out.json] [--plan docs/NAME/hook_plan.json]
   --plan (Christian channel, 2026-12-16): the final score = half this picture score + half the 0-7 s HOOK SCORECARD
   (tools/hook_scorecard.py). Picture checks alone ranked Forgive v7 (50 % stayed) ABOVE Joseph (70 %); the blend ranks
   Joseph > Forgive v10 > Forgive v7, like the real numbers. Without --plan the score is unchanged.

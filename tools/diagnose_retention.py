@@ -7,12 +7,14 @@ Two checkpoints (FIRST_2_SECONDS_RESEARCH.md Part G):
       keep them once they knew what the video is?")
 Then the SHAPE of the rest of the curve (cliff · slow bleed · mid-clip cliff · end drop).
 
-  python3 tools/diagnose_retention.py --stayed 64 --dur 50 --curve "0:100,4:90,8:70,12:66,20:63,30:60,40:55,46:42,50:40"
-  python3 tools/diagnose_retention.py --stayed 64 --dur 50 --csv curve.csv [--words src/data/<name>_words.json]
+  python tools/diagnose_retention.py --stayed 64 --dur 50 --curve "0:100,4:90,8:70,12:66,20:63,30:60,40:55,46:42,50:40"
+  python tools/diagnose_retention.py --stayed 64 --dur 50 --csv curve.csv [--words src/data/<name>_words.json]
       [--answer-at 31]   # second the hook's question is answered (the "promise paid" moment)
   (retention_from_recording.py --csv curve.csv writes the CSV from the owner's screen recording.)
 
-Bands for A come from Galloway's Shorts study (< 60 % rarely performs, 70–90 % strong). Bands for B and the slopes are
+Bands for A come from Galloway's Shorts study (< 60 % rarely performs, 70–90 % strong): one consultant's 2023 sample of 33
+hand-picked large channels, older than the 2025 change to how Shorts views are counted. A direction only. Our own ordinary
+band is 57 to 70 % (python tools/predict_log.py baseline). Bands for B and the slopes are
 PROVISIONAL (our own 3 measured videos + vendor curves): replace them with the channel's own median once ≥ 5 videos are
 logged in .claude/skills/retention-script/SKILL.md §6. Judge only after ≥ 1,000 "shown in feed", always at the same
 checkpoint (48 h), and change a production rule only after 3 videos point the same way.
@@ -135,7 +137,7 @@ def diagnose(stayed, pts, dur, answer_at=None, words=()):
     late_slope = (late[-1][1] - late[0][1]) / (late[-1][0] - late[0][0]) if len(late) > 1 else 0.0
     if late_slope <= BLEED_SLOPE:                         # judged on the last 40 %: early decay is loopers leaving
         found.append(('SLOW BLEED', f'the middle falls {slope:.2f} points/s, the last 40 % {late_slope:.2f} points/s.',
-                      'Information density: a new visible fact or picture every ~2 s, a re-hook at 35–60 %, shorter '
+                      'Information density: a new visible fact or picture every ~2 s, a small answer on the way (at most every 15 s), shorter '
                       'video (the shortest length that lands).'))
     end = at(pts, dur - 4) - at(pts, dur)
     if end >= END_DROP:
@@ -146,7 +148,7 @@ def diagnose(stayed, pts, dur, answer_at=None, words=()):
         frac = answer_at / dur
         if frac < 0.5:
             found.append(('PROMISE PAID TOO EARLY', f'the hook is answered at {answer_at:.0f} s ({frac:.0%} of the video).',
-                          'Move the answer to 60–75 % and give the 3–15 s stretch a widening fact instead (retention-script §2).'))
+                          'Move the answer to the LAST line; the turn sits at 60–75 %; give the 3–15 s stretch a widening fact instead.'))
         elif frac > 0.85 and (late_slope <= BLEED_SLOPE or end >= END_DROP / 2):
             # a late answer is only a problem when people leave before it (Joseph 2026-12-14: answer at 95 %, last
             # 40 % fell only -0.43 points/s because small pieces were paid all the way — that is a WORKING late payoff)
@@ -198,7 +200,7 @@ def two_numbers(stayed, avg, dur):
         print('1. WORKING\n'
               f'   stayed {stayed:.0f} %, average viewed {avg:.0f} %.\n'
               '   Log the opener family and device (docs/opener_log.md); reuse the FORMAT, never the exact shot.\n')
-    print('No curve was given, so nothing is said about WHERE in the video people left. Rules: judge after >= 1,000 shown in feed; '
+    print('No curve was given, so nothing is said about WHERE in the video people left. Rules: write down "shown in feed" with every number (1,000 people = about ± 3 points: python tools/predict_log.py margin); '
           'one change per video; a rule changes only after 3 videos agree. Never delete and re-upload a Short.')
 
 
@@ -227,7 +229,7 @@ def main():
     print(f'Middle slope {m["slope"]:.2f} points/s · last 40 % {m["late"]:.2f} points/s · last 4 s {-m["end"]:+.0f} points · start {m["start"]:.0f} %\n')
     for i, (label, detail, fix) in enumerate(found, 1):
         print(f'{i}. {label}\n   {detail}\n   FIX: {fix}\n')
-    print('Rules: judge after ≥ 1,000 shown in feed, same 48 h checkpoint; change one thing per video; a rule changes only '
+    print('Rules: write down "shown in feed" (1,000 people = about ± 3 points), read at the same checkpoint each time; change one thing per video; a rule changes only '
           'after 3 videos agree. Never delete and re-upload a Short to retest it (YouTube: can be treated as spam).')
 
 

@@ -50,6 +50,21 @@ MEASURED = [(100, 70.3, 'Joseph'), (75, 59.1, 'Forgive v10'), (65, 50.0, 'Forgiv
 def words(s): return re.findall(r"[A-Za-z0-9’'\-]+", s or '')
 def content(s): return [w.lower().strip("’'") for w in words(s) if w.lower() not in SMALL and len(w) > 1]
 
+def _baseline_note():
+    """2026-12-24: the plain guess, printed beside every hook-score prediction (tools/predict_log.py)"""
+    try:
+        import predict_log as PL
+        b = PL.band([m['stayed'] for m in PL.load()['measured']])
+        band = f"{b['lo']:.0f} to {b['hi']:.0f} %" if b else '57 to 70 %'
+    except Exception: band = '57 to 70 %'
+    return (f'**Read this beside it:** the plain guess for ANY video of ours is {band} stayed to watch. The straight line above has been scored once against a real '
+            'number and it missed (Goliath v3: predicted 70 to 76 %, real 60 %; the line was re-drawn afterwards). Until five scored predictions beat the plain guess, '
+            'trust the plain guess. Log this prediction: `python tools/predict_log.py add <video> --lo .. --hi .. --why ".." --change ".."`.')
+
+
+BASELINE_NOTE = _baseline_note()
+
+
 def predict(score):
     n = len(MEASURED); mx = sum(a for a, _, _ in MEASURED) / n; my = sum(b for _, b, _ in MEASURED) / n
     k = sum((a - mx) * (b - my) for a, b, _ in MEASURED) / sum((a - mx) ** 2 for a, _, _ in MEASURED); c = my - k * mx
@@ -234,7 +249,8 @@ def main():
         out += ['', '## 3. The prediction (written before the video is made)', '',
                 f"Hook score {best['total']} -> **stayed to watch between {lo} % and {hi} %** (middle {mid} %).", '',
                 f'This comes from a straight line through our {len(MEASURED)} measured videos (' + ', '.join(f'{n}: score {s} -> {r} %' for s, r, n in MEASURED) + '). A handful of videos is a rough line: the band is wide on purpose. '
-                'When the real number comes in, write it beside this one in `docs/opener_log.md`; a miss outside the band is the lesson.']
+                'When the real number comes in, write it beside this one in `docs/opener_log.md`; a miss outside the band is the lesson.', '',
+                BASELINE_NOTE]
     if top is not None and top['needs'] and best and top['total'] > best['total']:
         out += ['', f"**For the owner:** candidate {top['c'].get('id', '')} scores higher ({top['total']} against {best['total']}) but needs the script's first line changed to \"{top['line1']}\". The tool never picks a script change by itself."]
     out += ['', '## 4. Thumbnails (three, at most three words, the picture proves the words)', '', '| Words | Picture | What proves the words | Check |', '|---|---|---|---|']

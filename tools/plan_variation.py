@@ -8,13 +8,13 @@ narration mode, length) and plans the next one so it is clearly different from t
 fixed contracts (swipe-stop contract, clarity, honesty, hidden ending, safe zones).
 
 Usage:
-  python3 tools/plan_variation.py --type story --suggest            # propose a full profile for the next video
-  python3 tools/plan_variation.py --type myth --suggest --dur 42    # + the timing map (when each hook happens)
-  python3 tools/plan_variation.py --check "opener=cold-open,structure=refrain-pattern,..."   # test a chosen profile
-  python3 tools/plan_variation.py --timing --structure mystery-box --dur 45 [--hook-len snap] [--rehook-slot mid]
-  python3 tools/plan_variation.py --add "date=2026-12-20,video=Name,type=story,opener=..." # append a row to the log
-  python3 tools/plan_variation.py --show                            # print the log as the tool reads it
-  python3 tools/plan_variation.py --list                            # every option of every dimension
+  python tools/plan_variation.py --type story --suggest            # propose a full profile for the next video
+  python tools/plan_variation.py --type myth --suggest --dur 42    # + the timing map (when each hook happens)
+  python tools/plan_variation.py --check "opener=cold-open,structure=refrain-pattern,..."   # test a chosen profile
+  python tools/plan_variation.py --timing --structure mystery-box --dur 45 [--hook-len snap] [--rehook-slot mid]
+  python tools/plan_variation.py --add "date=2026-12-20,video=Name,type=story,opener=..." # append a row to the log
+  python tools/plan_variation.py --show                            # print the log as the tool reads it
+  python tools/plan_variation.py --list                            # every option of every dimension
 
 Options per dimension and what each one must still deliver: .claude/skills/variation-engine/references/DIMENSIONS.md
 Log: docs/variation_log.md (newest rows at the BOTTOM). --log points elsewhere (e.g. jobs_channel/variation_log.md).
@@ -169,6 +169,8 @@ REQUIRES = [
 ]
 
 # Timing map: where the answer lands per structure (fraction of the video).
+# 2026-12-24: this is where the TURN sits (a planning default; no data exists for any position). The ANSWER itself is the
+# LAST line in every structure: three of our measured videos lost viewers after an early answer.
 ANSWER_AT = {'mystery-box': (0.65, 0.75), 'myth-bust': (0.55, 0.65), 'thought-exp': (0.60, 0.72),
              'refrain-pattern': (0.65, 0.78), 'clue-trail': (0.70, 0.80), 'both-witnesses': (0.70, 0.82),
              'time-jump': (0.60, 0.72), 'real-time': (0.70, 0.85), 'ledger-count': (0.60, 0.72),
@@ -288,7 +290,7 @@ def suggest(vtype, rows, seed, fixed):
             last = next((len(rows) - i for i, r in enumerate(rows) if r.get(k) == oid), None)
             since = (len(rows) - last) if last is not None else 99
             measured = [r['stayed'] for r in rows if r.get(k) == oid and r.get('stayed') is not None]
-            perf = (sum(measured) / len(measured) - 62.0) if measured else 0.0
+            perf = (sum(measured) / len(measured) - 62.0) if len(measured) >= 3 else 0.0   # 2026-12-24: one or two videos cannot rank an option
             jitter = int(hashlib.md5(f'{seed}:{k}:{oid}'.encode()).hexdigest(), 16) % 100 / 100.0
             score = (min(since, 3) + perf * 0.4 + jitter * 0.8
                      + (1.5 if (k, oid) in PROVEN else 0.0) - (1.2 if (k, oid) in COSTLY else 0.0))
@@ -311,17 +313,17 @@ def timing(structure, dur, hook_len='standard', slot='mid'):
     fi0 = max(8.5, 0.22 * dur)
     fi1 = max(fi0 + 2.0, min(0.32 * dur, s0 * dur - 1.5))
     lines = [
-        f'(score the opening: python3 tools/hook_scorecard.py --script <txt> --plan docs/<video>/hook_plan.json, bar 85)',
+        f'(score the opening: python tools/hook_scorecard.py --script <txt> --plan docs/<video>/hook_plan.json, bar 85)',
         f'Timing map — {structure}, {dur:.0f} s, hook {hook_len}, re-hook {slot}',
-        f'  0.0 s        frame 0: motion + sound + the whole hook on screen (HookHeadline), first word ≤ 0.2 s',
-        f'  ≤ 1.2 s      the hook\'s key word is heard; a visible EVENT at ~1.0 s (not just a zoom)',
+        f'  0.0 s        frame 0: the subject of line 1, already in motion; the question on screen (7 words at most, not line 1 again); the voice alone, first word by 0.2 s (0.3 at most)',
+        f'  ≤ 2.0 s      a gap word is heard (or the question is already on screen); a visible EVENT at ~1.0 s (not just a zoom)',
         f'  {h0:.1f}–{h1:.1f} s    first cut: SAME subject, closer or escalated (never a new stranger/place) — line 2 widens the question',
         f'  3.0–7.0 s    FIRST PROOF on screen by ~5 s (≤ 7 s): a ledger, a verse card, a crossed-out date — never set-up (2026-12-16)',
         f'  ≤ 8 s        never answer the hook here; tease it',
         f'  {fi0:4.1f}–{fi1:4.1f} s second instalment: one concrete new fact/picture (the "small second hook")',
         f'  {s0 * dur:4.1f}–{s1 * dur:4.1f} s re-hook (reframe: new number / witness / reversal / reveal)',
-        f'  {a0 * dur:4.1f}–{a1 * dur:4.1f} s the answer, in one plain line the viewer half-guessed',
-        f'  {a1 * dur:4.1f}–{dur - 2:4.1f} s second turn: why it matters to YOU (no wrap-up words)',
+        f'  {a0 * dur:4.1f}–{a1 * dur:4.1f} s THE TURN: the step that changes the story (the answer itself is the LAST line)',
+        f'  {a1 * dur:4.1f}–{dur - 2:4.1f} s the last small answers and the last proof; then the ANSWER as the last line (10 words or fewer, what IS)',
         f'  {dur - 1.5:4.1f}–{dur:4.1f} s payoff = the LAST line; cut 0.3–0.6 s after it, camera still moving; loop into frame 0',
     ]
     return '\n'.join(lines)

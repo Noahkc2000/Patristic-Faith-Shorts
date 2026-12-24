@@ -5,8 +5,8 @@
 Measures what a viewer actually gets in the moment they decide to stay or swipe (frames 0-60) and prints PASS / WARN / FAIL
 with the fix. Works on a finished video, or on a folder/list of stills (frame 0 only).
 
-  python3 tools/qa_first2s.py final.mp4 [--words src/data/<name>_words.json] [--hook "LINE ONE ON SCREEN"]
-  python3 tools/qa_first2s.py --still out/x_f0.png [--still out/y_f0.png ...]      # frame-0 picture checks only
+  python tools/qa_first2s.py final.mp4 [--words src/data/<name>_words.json] [--hook "LINE ONE ON SCREEN"]
+  python tools/qa_first2s.py --still out/x_f0.png [--still out/y_f0.png ...]      # frame-0 picture checks only
 
 Checks (thresholds and why: FIRST_2_SECONDS.md §3):
   F1 frame-0 brightness       mean luma of frame 0 (Rec.709, 0-255)       FAIL < 55 · WARN < 75  (dark night frames read as "nothing")

@@ -5,9 +5,9 @@ Rules: .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md (§ numbers belo
 
 ONE score out of 100 for the first 7 seconds, run TWICE per video:
   1. on the SCRIPT before recording (times estimated at 157 wpm, our measured Marcus pace):
-       python3 tools/hook_scorecard.py --script voiceover/scripts/<name>.txt --plan docs/<name>/hook_plan.json
+       python tools/hook_scorecard.py --script voiceover/scripts/<name>.txt --plan docs/<name>/hook_plan.json
   2. on every DRAFT (times from the real word timings, picture measured from the video):
-       python3 tools/hook_scorecard.py --video out/<name>.mp4 --words src/data/<name>_words.json --plan docs/<name>/hook_plan.json
+       python tools/hook_scorecard.py --video out/<name>.mp4 --words src/data/<name>_words.json --plan docs/<name>/hook_plan.json
   (qa_first2s.py --plan <plan.json> prints the same score.)
 
 Bar: >= 85 animate / ship · 70-84 rewrite the weakest rows first · < 70 rewrite the hook before anything is animated.
@@ -273,6 +273,7 @@ def main():
     print(f"  paid in full at: {tp:.1f} s" if tp is not None else '  paid in full at: phrase not found — say where the promise is paid')
     verdict = 'PASS — animate / ship' if total >= a.bar else 'REWRITE the weakest rows first' if total >= 70 else 'FAIL — rewrite the hook before animating'
     print(f"\n  SCORE {total:.0f}/100 · {verdict}")
+    print("  (a checklist of practices, not a forecast: scored once against a real number, it missed. The plain guess for any video is 57 to 70 % stayed: python tools/predict_log.py)")
     sys.exit(0 if total >= 70 else 1)
 
 

@@ -1,0 +1,247 @@
+Group S: the script and story files (prepared 2026-12-24). Nothing here is applied until the owner asks.
+
+### replace | .claude/skills/retention-script/SKILL.md | W13
+<<<<<<< OLD
+2. **A gap they can feel closing** [R: Loewenstein; Ovsiankina].
+======= NEW
+2. **A gap they can feel closing** [R: Loewenstein, curiosity about a half-known thing; unfinished tasks are NOT remembered better, 2025 meta-analysis] [changed 2026-12-24: was "[R: Loewenstein; Ovsiankina]"; audit W13].
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W24
+<<<<<<< OLD
+   delete without breaking the chain gets deleted.
+======= NEW
+   delete without breaking the chain gets deleted. [2026-12-24: well supported for memory and understanding (events tied
+   by cause are recalled better); never tested on whether viewers stay; audit W24]
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W13
+<<<<<<< OLD
+   animator can't draw a sentence, rewrite it. One sentence ≈ one shot ≈ 1.5–3 s.
+======= NEW
+   animator can't draw a sentence, rewrite it. One sentence ≈ one shot ≈ 1.5–3 s.
+   A rule for clarity and for the ear, not a proven way to hold viewers (long sentences, few picture words):
+   [2026-12-24: our own two curves (24 sentences) did not show this]
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W13
+<<<<<<< OLD
+| 1 in 3 decide in the first second |
+======= NEW
+| the opening is where most viewers are lost; YouTube does not say how many seconds "stayed to watch" covers [changed 2026-12-24: was "1 in 3 decide in the first second"; no primary source; audit W13] |
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W2
+<<<<<<< OLD
+second instalment 12–18 s · answer 60–75 % · paid = last line.
+======= NEW
+second instalment 12–18 s · TURN at about 60 to 75 % · the ANSWER = the last line [changed 2026-12-24: was "answer 60-75 %"; audit W2].
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W13
+<<<<<<< OLD
+| vendor curves: ~60 % left at 15 s; Forgive v10
+======= NEW
+| a vendor figure with no method (about 60 % left at 15 s): do not plan by it [changed 2026-12-24: no primary source; audit W13]; our own: Forgive v10
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W15
+<<<<<<< OLD
+| 35–60 % | RE-HOOK: a new fact or question that reframes
+======= NEW
+| 35 to 60 %, optional | RE-HOOK, only if the story needs one: no fixed percent is proven [changed 2026-12-24: was "35-60 % RE-HOOK" as a fixed step; audit W15]. A new fact or question that reframes
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W2
+<<<<<<< OLD
+| 60–75 % | The ANSWER, in one plain line the viewer half-guessed | "I got it" moment |
+| ↑ SUPERSEDED for the Christian channel (2026-12-20 Forgive's curve; 2026-12-22 skill christian-storytelling-master) | **The TURN sits at 60–75 %. The ANSWER is the LAST line.** A video that answered its question here lost twice the expected viewers on its last line | the row above is kept for the other channels and for history |
+| 75–95 % | SECOND TURN: a bigger reveal opened by the answer ("But the Bible does give him one word.") | viewers learn the end isn't where it seems |
+======= NEW
+| about 60 to 75 % | **The TURN: the step that changes the story.** A planning default, not a measured law. The ANSWER to the opening question is the LAST line; small answers to small questions are paid on the way [changed 2026-12-24: was "60-75 % The ANSWER, in one plain line"; audit W2. Other channels may still answer here] | Forgive answered its question here and lost twice the expected viewers on its last line |
+| 75–95 % | What the TURN sets off: a bigger step of the SAME story ("But the Bible does give him one word."). The opening question stays open; no new question in the last 12 s [changed 2026-12-24: was "SECOND TURN: a bigger reveal opened by the answer"; audit W2] | Forgive and three cold reads of Bury: a second question after the answer sounds like a slogan |
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W17
+<<<<<<< OLD
+Marcus at 150–165 wpm with real 0.3–0.5 s pauses before key lines.
+======= NEW
+Marcus at about 157 words a minute (measured on our narrator; a taste, not a limit) with real 0.3–0.5 s pauses before key lines [changed 2026-12-24: was "150-165 wpm"; audit W17].
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | PY
+<<<<<<< OLD
+run `python3 tools/pick_opener.py`
+======= NEW
+run `python tools/pick_opener.py`
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | PY
+<<<<<<< OLD
+`python3 tools/qa_script.py voiceover/scripts/
+======= NEW
+`python tools/qa_script.py voiceover/scripts/
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W1
+<<<<<<< OLD
+- Line 1 ≤ 8 words, concrete (a name, a number or a picture)
+======= NEW
+- Line 1: 8 words or fewer is the aim, 11 is the limit [changed 2026-12-24: was "Line 1 ≤ 8 words"; audit W1]; concrete (a name, a number or a picture)
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W10
+<<<<<<< OLD
+- **Front-load line 1 (2026-12-10):** the word that opens the gap (never, no, didn't, killed, the name, the number) is
+  heard by ~1.0–1.2 s — start ON the stake
+======= NEW
+- **Front-load line 1 (2026-12-10):** the word that opens the gap (never, only, missed, wrong) is heard by 2.0 s, or the
+  question is on screen from frame 0. Earlier was not better on our videos [changed 2026-12-24: was "heard by ~1.0-1.2 s"; audit W10]. Start ON the stake
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W4
+<<<<<<< OLD
+The headline on
+  frame 0 uses the same words (swipe-stopper references/FIRST_2_SECONDS.md §4).
+======= NEW
+On
+  screen from frame 0: the question, 5 words or fewer is the aim and 7 the limit, in words that are NOT line 1 again
+  [changed 2026-12-24: was "The headline on frame 0 uses the same words"; audit W4].
+>>>>>>> END
+
+### insert_after | .claude/skills/retention-script/SKILL.md | W21
+<<<<<<< ANCHOR
+   ("expect the dip at the Luke line ~31 s").
+======= TEXT
+   [2026-12-24: also log the "stayed to watch" guess with `python tools/predict_log.py`. A script or hook score is a
+   checklist of practices, not a forecast; the plain guess for any video is 57 to 70 %; audit W21]
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | PY
+<<<<<<< OLD
+`python3 tools/retention_from_recording.py <rec.mp4>
+======= NEW
+`python tools/retention_from_recording.py <rec.mp4>
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W13
+<<<<<<< OLD
+| first-second swipes are the main loss → swipe-stopper |
+======= NEW
+| the main loss is at the opening (YouTube does not publish which seconds) → swipe-stopper [changed 2026-12-24: was "first-second swipes are the main loss"; audit W13] |
+>>>>>>> END
+
+### insert_after | .claude/skills/retention-script/SKILL.md | W2
+<<<<<<< ANCHOR
+twelve, Mary speaks → answer: he doesn't say, he gets up
+======= TEXT
+[2026-12-24: read "answer" in this older example as the TURN. In a new script the answer to the opening question is the LAST line; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | W15
+<<<<<<< OLD
+about every 12 seconds), TURN (60 to 75 %, new information)
+======= NEW
+about every 12 seconds (a working number, untested)), TURN (60 to 75 %, new information)
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W15
+<<<<<<< OLD
+small questions answered on the way, a small win about every 12 seconds (section 6).
+======= NEW
+small questions answered on the way, a small win about every 12 seconds (a working number, untested) (section 6).
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W4
+<<<<<<< OLD
+one headline, 7 words or fewer, 26 to 45 % height
+======= NEW
+one headline, 5 words or fewer is the aim, 7 is the limit (people read about 4 words a second) [changed 2026-12-24: was "7 words or fewer"; audit W4], 26 to 45 % height
+>>>>>>> END
+
+### insert_after | .claude/skills/instant-question/SKILL.md | W23
+<<<<<<< ANCHOR
+WordsKit). It pops in whole by frame 6. What the VOICE does rotates:
+======= TEXT
+
+[2026-12-24: a question on screen is our house style UNDER TEST, not a finding. Question headlines test mixed to negative
+in field data, and our two measured question openings (both yes/no) held 64 % and 59 %. A CLAIM that opens a gap is as
+good as a question. Never a bare yes/no question; audit W23]
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W4
+<<<<<<< OLD
+| Q1 one breath | the question on screen is 7 words or fewer and ends with a question mark |
+======= NEW
+| Q1 one breath | the question on screen: 5 words or fewer is the aim, 7 is the limit (people read about 4 words a second); it ends with a question mark [changed 2026-12-24: was "7 words or fewer"; audit W4] |
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W1
+<<<<<<< OLD
+| Q5 line 1 | 11 words or fewer, no banned opener |
+======= NEW
+| Q5 line 1 | 8 words or fewer is the aim, 11 is the limit; no banned opener [changed 2026-12-24: was "11 words or fewer"; audit W1] |
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W15
+<<<<<<< OLD
+| a small win about every 12 seconds; one picture a sentence;
+======= NEW
+| a small win about every 12 seconds (a working number, untested); one picture a sentence;
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W3
+<<<<<<< OLD
+the plain answer to the question on screen, 25 words or fewer |
+======= NEW
+the plain answer to the question on screen, 10 words or fewer, said as what IS, never what you SHOULD [changed 2026-12-24: was "25 words or fewer"; audit W3] |
+>>>>>>> END
+
+### insert_after | .claude/skills/instant-question/SKILL.md | W23
+<<<<<<< ANCHOR
+  only told things. With it, the viewer is being checked.
+======= TEXT
+  [2026-12-24: the studies behind this found their effect when the VIEWER makes the guess. Where the pace allows, show the guess in the picture or leave half a second for it. Untested.]
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W23
+<<<<<<< OLD
+| Question headlines out-click statements; "you" questions most | Lai & Farbrot 2014 | weak (one small Twitter test; clicks, not watching) |
+======= NEW
+| Question headlines against plain statements | worse in a large headline archive (Banerjee & Urminsky, 2021 draft); better in one small Twitter test (Lai & Farbrot 2014) | mixed to negative; clicks, not watching [changed 2026-12-24: was "Question headlines out-click statements"; audit W23] |
+>>>>>>> END
+
+### replace | .claude/skills/christian-storytelling-master/SKILL.md | W11
+<<<<<<< OLD
+the first cut comes at 2.0 to 2.8 s and keeps the same subject;
+======= NEW
+the first cut comes when the chosen hook length says (standard: 2.0 to 2.8 s) and keeps the person the video opened on (`python tools/qa_firstcut.py`) [changed 2026-12-24: was "at 2.0 to 2.8 s" for every video; audit W11];
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/SKILL.md | PY
+<<<<<<< OLD
+`python3 tools/qa_claims.py <script> docs/
+======= NEW
+`python tools/qa_claims.py <script> docs/
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/CLAIM_LEDGER.md | PY
+<<<<<<< OLD
+`python3 tools/qa_claims.py <script> <ledger>
+======= NEW
+`python tools/qa_claims.py <script> <ledger>
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/SIGNATURE_VOICE.md | W17
+<<<<<<< OLD
+6. Read aloud at 155 wpm: any line
+======= NEW
+6. Read aloud at about 157 words a minute (our narrator, measured) [changed 2026-12-24: was "155 wpm"; audit W17]: any line
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/SPONSOR_READY.md | W22
+<<<<<<< OLD
+| stayed %, average viewed %, comments, shares, saves
+======= NEW
+| "stayed to watch" %, average viewed % (it counts ONLY viewers who stayed, so give both) [changed 2026-12-24: was "stayed %, average viewed %"; audit W22], comments, shares, saves
+>>>>>>> END

@@ -3,13 +3,13 @@
 of time what would create very high engagement and long watch time for every video"). Rules + evidence:
 .claude/skills/retention-script/SKILL.md and docs/research/SCRIPT_RETENTION_RESEARCH.md.
 
-Usage:  python3 tools/qa_script.py voiceover/scripts/<name>.txt [--wpm 155] [--stickman] [--answer "phrase that answers the hook"]
+Usage:  python tools/qa_script.py voiceover/scripts/<name>.txt [--wpm 155] [--stickman] [--answer "phrase that answers the hook"]
         [--json out.json]
 It estimates when every sentence lands (Marcus ≈ 157 words/min overall, pauses included (measured on 4 videos); Stickman PVC ≈ 175), then checks:
   S1 hook length + banned openers   S2 hook is concrete (a name, number or picture)   S3 length in range
   S4 long sentences / context dumps S5 every sentence is a PICTURE (concrete nouns, visible verbs) S6 abstract fog
   S7 causal chain ("and then" chains)  S8 the 4–20 s danger zone holds only pictures   S9 hook not answered before ~8 s
-  S10 a re-hook turn near 35–60 %   S11 a second turn near 62–90 %   S12 nothing ending-shaped before the last line
+  S10 a re-hook turn near 35–60 %   S11 the TURN near 62–90 % (the answer itself is the last line)   S12 nothing ending-shaped before the last line
   S13 payoff = a short last line, no wrap-up words   S14 loop seam (last line echoes line 1)   S15 refrain (pattern the
   viewer can predict)   S16 names per 10 s (few voices)   S17 citations stacked after 55 %
   S18 the opening question is not closed in its own words before the last line   S19 no short 'restart' line in the middle
@@ -151,7 +151,7 @@ if dz: add('FAIL' if len(dz) >= 2 else 'WARN', 'S8', 'danger zone 4–20 s holds
 # S9 early answer
 if a.answer:
     hit = next((r for r in rows if a.answer.lower() in r['s'].lower()), None)
-    if hit and hit['t0'] < 8: add('FAIL', 'S9', f'the hook is answered at {hit["t0"]:.1f} s (canon lost ~30 points doing this) — hold it past ~8 s')
+    if hit and hit['t0'] < 8: add('FAIL', 'S9', f'the hook is answered at {hit["t0"]:.1f} s (Canon, Prayer and Forgive each lost viewers right after an early answer) — hold it past ~8 s')
     elif not hit: add('WARN', 'S9', f'--answer phrase not found: "{a.answer}"')
 else:
     early = [i for i, r in enumerate(rows) if r['t0'] < 8 and i > 0 and re.search(ANSWER_SHAPE, r['s'].lower())]
@@ -160,7 +160,7 @@ else:
 def turn_in(f0, f1):
     return [i for i, r in enumerate(rows) if f0 * total <= r['t0'] <= f1 * total and re.search(TURN, r['s'].lower())]
 if not turn_in(0.35, 0.60): add('WARN', 'S10', 'no re-hook turn between 35 and 60 % (the "sag") — add a "but"/new question/new fact')
-if not turn_in(0.62, 0.90): add('WARN', 'S11', 'no second turn between 62 and 90 % — the answer moment needs a bigger turn after it')
+if not turn_in(0.62, 0.90): add('WARN', 'S11', 'no turn between 62 and 90 %: the TURN (the step that changes the story) belongs here; the answer itself is the LAST line')
 # S12 ending-shaped lines before the last
 for i, r in enumerate(rows[:-1]):
     if r['t0'] > total - 12 and (re.search(ENDING_SHAPE, r['s'].lower()) or re.search(WRAP, r['s'].lower())):
@@ -169,7 +169,7 @@ for i, r in enumerate(rows[:-1]):
 if rows:
     last = rows[-1]
     if re.search(WRAP, last['s'].lower()) or re.search(r"^(so,? |and that'?s)", last['s'].lower()): add('FAIL', 'S13', f'last line is a wrap-up: "{last["s"]}"')
-    if last['n'] > 12: add('WARN', 'S13', f'last line is {last["n"]} words — payoffs land harder short (≤ 10)')
+    if last['n'] > 10: add('WARN', 'S13', f'last line is {last["n"]} words — payoffs land harder short (≤ 10)')
     if re.search(WRAP, ' '.join(r['s'] for r in rows if r['t0'] > total - 10).lower()): add('FAIL', 'S13', 'wrap-up words in the last 10 s')
 # S14 loop seam
 if len(rows) > 1:
