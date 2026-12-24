@@ -155,3 +155,18 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
      passes), qa_phone, qa_motion --probe, qa_all --final; send him the phone copy; lead with the opening verdict.
 - Second-pass verifiers (Opus) running: reports land in merge/01_verify2.md, 02_verify2.md, 03_verify2.md (+
   03_APPROVED2.fix.txt), 05_verify2.md (+ 05_APPROVED2.fix.txt). People session still on its second pass.
+
+## Update about 13:30 PST
+- Second pass of FOUR sessions checked by independent Opus reviewers and INSTALLED: worlds (cf77624), hold-viewer
+  (db4e51f, 1edbbfa), phone (dcce1e9 + the five code patches), thumbnail (b992ebd). Golden PASS on the patched tree
+  (85 identical, 0 changed, 2 skipped; out/qa/golden_2026-12-24_pm.log; it also covered the people session's committed
+  rig work). PUSHED: origin and HEAD equal after the phone-code commit.
+- Checklist now 58 steps. Reviews: merge/01_verify2.md, 02_verify2.md, 03_verify2.md, 05_verify2.md.
+- STILL OPEN: (1) people session second pass (working): when it reports, verify with an Opus reviewer, install any fix
+  file, golden if rig files changed. (2) worlds session is fixing three small things on its owner's page (uncommitted
+  files of its own in the tree). (3) Thumbnail picks: reviewer says Goliath's ONE SPOT repeats the first upload's
+  words (use no words or 125 LB), furnace pick = calm face in the flames, no words; furnace pages still show DID IT
+  BURN? until the tool is rerun. (4) docs/what_holds_rules.md rows 1 and 7 still over-claim ("Joseph lost nothing
+  unusual"): correct, then rebuild docs/WHAT_HOLDS_OUR_VIEWERS.md with tools/retention_sheet.py. (5) RULES_CURRENT
+  line about older thumbnails: new text in 02_verify2.md merge item 3. (6) The owner's final report as an online doc.
+  (7) GOLIATH after the baptism render (plan above). (8) Baptism script session running.
