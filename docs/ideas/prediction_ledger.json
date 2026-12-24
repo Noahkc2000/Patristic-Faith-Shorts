@@ -1,0 +1,290 @@
+{
+ "about": "Predictions of \"stayed to watch\", written before each video and scored after. Made by tools/predict_log.py: do not edit by hand.",
+ "measured": [
+  {
+   "video": "canon",
+   "title": "Canon",
+   "stayed": 64.0,
+   "avg_viewed": null,
+   "shown": null,
+   "measured": "2026-12-10",
+   "uploaded": "2026-12-05"
+  },
+  {
+   "video": "prayer",
+   "title": "Prayer",
+   "stayed": 63.3,
+   "avg_viewed": null,
+   "shown": null,
+   "measured": "2026-12-10",
+   "uploaded": "2026-12-06"
+  },
+  {
+   "video": "war",
+   "title": "War",
+   "stayed": 64.5,
+   "avg_viewed": null,
+   "shown": null,
+   "measured": "2026-12-10",
+   "uploaded": "2026-12-08"
+  },
+  {
+   "video": "forgive",
+   "title": "Forgive (couldn't God just forgive us?)",
+   "stayed": 59.1,
+   "avg_viewed": 77.0,
+   "shown": null,
+   "measured": "2026-12-14",
+   "uploaded": "2026-12-12"
+  },
+  {
+   "video": "joseph",
+   "title": "Joseph (the man who never speaks)",
+   "stayed": 70.3,
+   "avg_viewed": 87.5,
+   "shown": null,
+   "measured": "2026-12-14",
+   "uploaded": "2026-12-10"
+  },
+  {
+   "video": "goliath",
+   "title": "Goliath's Armor Missed One Spot",
+   "stayed": 60.0,
+   "avg_viewed": 105.0,
+   "shown": null,
+   "measured": "2026-12-21",
+   "uploaded": "2026-12-18"
+  }
+ ],
+ "predictions": [
+  {
+   "id": "christmas-v4",
+   "title": "Christmas (stolen from pagans?)",
+   "predicted_on": "2026-12-16",
+   "lo": 50.0,
+   "hi": 60.0,
+   "mid": 55.0,
+   "method": "by hand from the hook scorecard (score 62)",
+   "why": "Written as 'stayed 60 % or less': its hook score sat with Forgive v7 and v10 (65 and 75, which measured 50 and 59 %). The owner said it did poorly; no number was sent.",
+   "change": "",
+   "factors": {},
+   "idea_score": null,
+   "hook_score": 62.0,
+   "source": "docs/christmas/HOOK_REPLAN_0_7S.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.5,
+    "hi": 71.0,
+    "mid": 64.2,
+    "n": 5,
+    "sd": 4.0
+   },
+   "result": null
+  },
+  {
+   "id": "santa",
+   "title": "Santa (Santa was a real man)",
+   "predicted_on": "2026-12-16",
+   "lo": 68.0,
+   "hi": 74.0,
+   "mid": 71.0,
+   "method": "by hand from the hook scorecard (score 100)",
+   "why": "A familiar face on frame 0 and December search.",
+   "change": "",
+   "factors": {},
+   "idea_score": null,
+   "hook_score": 100.0,
+   "source": "docs/opener_log.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.5,
+    "hi": 71.0,
+    "mid": 64.2,
+    "n": 5,
+    "sd": 4.0
+   },
+   "result": null
+  },
+  {
+   "id": "goliath-v3",
+   "title": "Goliath v3 (the spot the armor missed)",
+   "predicted_on": "2026-12-17",
+   "lo": 70.0,
+   "hi": 76.0,
+   "mid": 73.0,
+   "method": "by hand from the hook scorecard (score 100)",
+   "why": "A famous figure on frame 0, a concrete number, the first proof at 3.0 s.",
+   "change": "(none named)",
+   "factors": {},
+   "idea_score": null,
+   "hook_score": 100.0,
+   "source": "docs/goliath/script.md",
+   "stats": "goliath",
+   "baseline": {
+    "lo": 57.5,
+    "hi": 71.0,
+    "mid": 64.2,
+    "n": 5,
+    "sd": 4.0
+   },
+   "result": {
+    "stayed": 60.0,
+    "avg_viewed": 105.0,
+    "shown": null,
+    "measured": "2026-12-21"
+   }
+  },
+  {
+   "id": "bury",
+   "title": "Bury (let me first bury my father)",
+   "predicted_on": "2026-12-20",
+   "lo": 64.0,
+   "hi": 72.0,
+   "mid": 68.0,
+   "method": "hook lab: a straight line through 4 videos' hook scores",
+   "why": "Hook score 95, picked from five first frames.",
+   "change": "who the eye lands on at frame 0: the person line 1 is about, who is not famous (the son)",
+   "factors": {},
+   "idea_score": null,
+   "hook_score": 95.0,
+   "source": "docs/opener_log.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.5,
+    "hi": 71.0,
+    "mid": 64.2,
+    "n": 5,
+    "sd": 4.0
+   },
+   "result": null
+  },
+  {
+   "id": "daniel80",
+   "title": "Daniel (he was about eighty)",
+   "predicted_on": "2026-12-20",
+   "lo": 67.0,
+   "hi": 75.0,
+   "mid": 71.0,
+   "method": "hook lab: a straight line through 4 videos' hook scores",
+   "why": "Hook score 100, picked from five first frames.",
+   "change": "the first frame is a picture of a picture (the storybook page everyone knows)",
+   "factors": {},
+   "idea_score": null,
+   "hook_score": 100.0,
+   "source": "docs/opener_log.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.5,
+    "hi": 71.0,
+    "mid": 64.2,
+    "n": 5,
+    "sd": 4.0
+   },
+   "result": null
+  },
+  {
+   "id": "cana",
+   "title": "Cana (how much wine did Jesus make?)",
+   "predicted_on": "2026-12-20",
+   "lo": 67.0,
+   "hi": 75.0,
+   "mid": 71.0,
+   "method": "hook lab: a straight line through 4 videos' hook scores",
+   "why": "Hook score 100, picked from five first frames.",
+   "change": "the question is on screen from frame 0 (first video under the Instant Question)",
+   "factors": {
+    "question": "on"
+   },
+   "idea_score": null,
+   "hook_score": 100.0,
+   "source": "docs/cana/hook_lab.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.5,
+    "hi": 71.0,
+    "mid": 64.2,
+    "n": 5,
+    "sd": 4.0
+   },
+   "result": null
+  },
+  {
+   "id": "goliath-hook2",
+   "title": "Goliath hook 2 (re-cut: only 0 to 6.65 s is new)",
+   "predicted_on": "2026-12-21",
+   "lo": 65.0,
+   "hi": 73.0,
+   "mid": 69.0,
+   "method": "hook lab: a straight line through 4 videos' hook scores",
+   "why": "Hook score 96. The body of Goliath v3 held (about 105 % average viewed); only the opening changed.",
+   "change": "only the opening: a question on screen from frame 0 over an event already happening",
+   "factors": {
+    "question": "on"
+   },
+   "idea_score": null,
+   "hook_score": 96.0,
+   "source": "docs/goliath/hook_lab.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.2,
+    "hi": 69.9,
+    "mid": 63.5,
+    "n": 6,
+    "sd": 3.98
+   },
+   "result": null
+  },
+  {
+   "id": "furnace",
+   "title": "The furnace (what did the fire burn?)",
+   "predicted_on": "2026-12-21",
+   "lo": 60.0,
+   "hi": 68.0,
+   "mid": 64.0,
+   "method": "hook lab: a straight line through 4 videos' hook scores",
+   "why": "Hook score 87, picked from five first frames.",
+   "change": "the answer to the question on screen is hidden in the first picture (the ropes are in frame)",
+   "factors": {
+    "question": "on"
+   },
+   "idea_score": null,
+   "hook_score": 87.0,
+   "source": "docs/furnace/hook_lab.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.2,
+    "hi": 69.9,
+    "mid": 63.5,
+    "n": 6,
+    "sd": 3.98
+   },
+   "result": null
+  },
+  {
+   "id": "nicholas",
+   "title": "Nicholas (why Santa comes at night)",
+   "predicted_on": "2026-12-22",
+   "lo": 67.0,
+   "hi": 75.0,
+   "mid": 71.0,
+   "method": "hook lab: a straight line through 4 videos' hook scores",
+   "why": "Hook score 100 on the plan; picked from five first frames; three versions of the first-second event compared.",
+   "change": "",
+   "factors": {
+    "question": "on"
+   },
+   "idea_score": null,
+   "hook_score": 100.0,
+   "source": "docs/nicholas/hook_lab.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.2,
+    "hi": 69.9,
+    "mid": 63.5,
+    "n": 6,
+    "sd": 3.98
+   },
+   "result": null
+  }
+ ]
+}
