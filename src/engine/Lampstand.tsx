@@ -76,9 +76,11 @@ export const LampstandPreviewContext = React.createContext<LampPreview | null>(n
  *  grown-up every figure inside reads (head against body, neck, shoulders, arms, hands, feet); LampRig keeps the figure's height.
  *  `gaze` / `shoes` / `limbs` / `rest` (top-tier people 2026-12-24, opt-in, waiting for the owner's yes): eyes that show where
  *  they look, a shoe with a flat sole, an arm with an elbow, free arms that rest like a person's (see Person.tsx
- *  CharacterStyleContext and motion/RestAttitudes.ts). */
+ *  CharacterStyleContext and motion/RestAttitudes.ts).
+ *  `lashes={false}` (2026-12-24, opt-in): nobody inside is drawn with lashes, whatever their look says (the cast pack gives
+ *  women and girls lashes; this is for an owner's "yes to the full cast, no lashes"). */
 export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; proportion?: ProportionName | Proportion; hands?: 'flesh' | 'classic';
-  gaze?: 'read'; shoes?: 'formed'; limbs?: 'formed'; rest?: 'natural'; children: React.ReactNode}> = ({close, figurePx, proportion, hands = 'flesh', gaze, shoes, limbs, rest, children}) => {
+  gaze?: 'read'; shoes?: 'formed'; limbs?: 'formed'; rest?: 'natural'; lashes?: false; children: React.ReactNode}> = ({close, figurePx, proportion, hands = 'flesh', gaze, shoes, limbs, rest, lashes, children}) => {
   const pv = React.useContext(LampstandPreviewContext);
   const base = figurePx !== undefined ? lampStyleFor(figurePx) : close ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE;
   const pp = proportionOf(pv?.proportion ?? proportion);
@@ -86,9 +88,9 @@ export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; propo
   const value = React.useMemo(() => {
     const v = pp && pp.name !== 'storybook' ? {...base, proportion: pp} : base;
     const w = hands === 'flesh' ? {...v, ...LAMPSTAND_FLESH} : v;
-    if (!gaze && !shoes && !limbs && !rest && !pvStyle) return w;
-    return {...w, ...(gaze ? {gazeLook: gaze} : {}), ...(shoes ? {shoeLook: shoes} : {}), ...(limbs ? {limbLook: limbs} : {}), ...(rest ? {restLook: rest} : {}), ...(pvStyle ?? {})};
-  }, [base, pp, hands, gaze, shoes, limbs, rest, pvStyle]);
+    if (!gaze && !shoes && !limbs && !rest && lashes !== false && !pvStyle) return w;
+    return {...w, ...(gaze ? {gazeLook: gaze} : {}), ...(shoes ? {shoeLook: shoes} : {}), ...(limbs ? {limbLook: limbs} : {}), ...(rest ? {restLook: rest} : {}), ...(lashes === false ? {noLashes: true} : {}), ...(pvStyle ?? {})};
+  }, [base, pp, hands, gaze, shoes, limbs, rest, lashes, pvStyle]);
   return <CharacterStyleContext.Provider value={value}>{children}</CharacterStyleContext.Provider>;
 };
 

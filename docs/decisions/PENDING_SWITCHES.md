@@ -5,25 +5,34 @@ For each one there is ONE picture: a frame of one of your own finished videos as
 
 **How to answer.** Tell me the numbers you say yes to. For 1 and 7 tell me which one you pick. A yes only changes NEW videos.
 
-The pictures are in the folder `out/decisions/`. Two of the looks only show when people move, so they also have a short clip.
+**Two opinions, side by side.** I built these looks, so I am not a fair judge of them. Another Claude session looked at
+all twelve pictures on its own, without my notes. Its view is in the column "A second opinion" and in blue under each
+picture. Where it found a fault and I repaired it afterwards, the line says so. It has not seen the repaired pictures.
 
-| # | The look | My advice | How big is the change |
-|---|---|---|---|
-| 1 | A longer step, and a robe that opens over it | PICK B | you see it in every walk |
-| 2 | Pro Look: now only a heavier outer line | NO | very small |
-| 3 | Turned bodies: people who face each other | **YES** | large |
-| 4 | Bodies that bend: the weight on one leg | YES | small |
-| 5 | Age lines (and teeth) | YES to lines, NOT YET to teeth | small |
-| 6 | A full cast: women's hair, lashes, real children | **YES** | clear |
-| 7 | Proportions: how many heads tall | PICK "grown", on one video first | large: it changes the look |
-| 8 | Cloth that behaves | WATCH THE CLIP; my lean is yes | you see it when people move |
-| 9 | NEW: eyes that show where they look | **YES** | clear, where a person looks aside |
-| 10 | NEW: arms that rest like a person's | YES | clear in new videos |
-| 11 | NEW: a shoe with a sole | YES | very small |
-| 12 | NEW: an arm with an elbow | YES | very small |
+The pictures are in the folder `out/decisions/`. Three of the looks show best when people move, so they also have a short
+clip: 1, 3 and 8.
 
-If you only want to say yes to three things, say yes to 3, 9 and 6. Together they turn a row of people who look at the camera
-into people who are with each other.
+| # | The look | My advice | A second opinion | How big is the change |
+|---|---|---|---|---|
+| 1 | A longer step, and a robe that opens over it | PICK B | also B | you see it in every walk |
+| 2 | Pro Look: now only a heavier outer line | NO | no | very small |
+| 3 | Turned bodies: people who face each other | YES, on ONE new video first | NOT YET (it saw the first picture; three faults are repaired since) | large |
+| 4 | Bodies that bend: the weight on one leg | YES | yes, held only | small |
+| 5 | Age lines (and teeth) | YES to lines, NOT YET to teeth | the same | small |
+| 6 | A full cast: women's hair, lashes, real children | **YES** | yes, WITHOUT the lashes | clear |
+| 7 | Proportions: how many heads tall | PICK "grown", on one video first | the same; your pick | large: it changes the look |
+| 8 | Cloth that behaves | WATCH THE CLIP; my lean is yes | wait for you to watch it | you see it when people move |
+| 9 | NEW: eyes that show where they look | **YES** | yes, with the head turned too | clear, where a person looks aside |
+| 10 | NEW: arms that rest like a person's | **YES** | yes, and FIRST | clear in new videos |
+| 11 | NEW: a shoe with a sole | YES, but small | optional | very small |
+| 12 | NEW: an arm with an elbow | YES, but small | optional | very small |
+
+**If you only want to say yes to three things, say yes to 10, 9 and 6.** Both of us would start there. They are safe and
+you can see them: arms that rest like a person's, eyes that show whom they look at, and children drawn as children.
+
+Until today my three were 3, 9 and 6. I took 3 out. The other session found that its picture sliced an arm with a
+straight line, and it was right. That is repaired now, but 3 is still the look with the most left to go wrong. So my
+advice for 3 is: try it on ONE new video.
 
 ---
 
@@ -39,6 +48,8 @@ finished shot has a person walking across the picture).
 - **My advice: pick B.** It is clearly a walk and not a shuffle, and the robe still hangs like a robe.
   C is how far real people step, but on our short-legged figure the hem swings wide and a dark sliver shows at the back
   of it.
+- **A second opinion: also B.** It adds that the man seen from the side on the test page looks weak, with his head pushed
+  forward. That is the side view of our figure, not the step. It is true, and it is not repaired.
 - **The risk.** A walker covers more ground, so he arrives sooner. It only changes new walks.
 
 ## 2. Pro Look: its own shading, and a heavier outer line
@@ -56,6 +67,7 @@ Picture: `out/decisions/02_prolook_T21.jpg`. Left as published, middle all of Pr
   made your crisp line look out of focus. It changes about 1 % of the picture.
 - **My advice: no. Leave it off.** On a phone you can hardly see it. It also adds a filter to every figure, so every render
   gets slower (10 to 25 % with all of Pro Look; I have not timed the line alone).
+- **A second opinion: no.** In the middle picture it still saw a fuzzy dark band and a pale plate.
 - **If you like the right-hand pictures better,** say yes to 2 and new videos get the heavier outer line, nothing else.
 - **Fixed on the way.** The pale plate that Pro Look drew under each figure is gone.
 
@@ -63,13 +75,27 @@ Picture: `out/decisions/02_prolook_T21.jpg`. Left as published, middle all of Pr
 
 ![turned](../../out/decisions/03_turned_T05.jpg)
 
-Picture: `out/decisions/03_turned_T05.jpg`.
+Picture: `out/decisions/03_turned_T05.jpg`. This is the SECOND picture. The bottom row shows what was repaired.
+Clip: `out/decisions/03_turned_T05_clip.mp4` (four seconds: six people turn a little and turn back. It is a test page,
+because no finished shot has a turned person).
 
-- **What it does.** A person can stand turned toward the one they talk to, at any angle, instead of always facing the camera.
-- **My advice: yes,** for people who stand and talk. Of everything on this page it does the most to make a group read as
-  people who are WITH each other, not a school photo.
-- **The risk.** A turned person cannot walk yet when turned nearly side-on. A headcloth, or hair that is bald at the sides,
-  can draw badly when turned, so every turned person is looked at.
+- **What it does.** A person can stand turned toward the one they talk to, instead of always facing the camera.
+- **My advice: yes, on ONE new video first, and only up to about 30 degrees.** Of everything on this page it does the most
+  to make a group read as people who are WITH each other, not a school photo. It is also the look with the most left to
+  go wrong, so it is no longer one of my first three.
+- **A second opinion: not yet.** In the first picture it saw the far arm and hand sliced by a straight line, beards that
+  ended in sharp corners, and a veil lying over a far eye. It called that the "puppet" fault. It was right.
+- **What I repaired after that.** Those three. A far arm now comes out from behind the body's own outline, or lies whole
+  in front of the chest when the hand is at the chest. A turned beard ends in a drawn curve. The face opening of a veil
+  or a head cloth turns with the head, so both eyes show. I also found thin stray lines one pixel high, under a hand or
+  across a belt, and took them out.
+- **Watching it move.** After the repair I made the clip and measured every frame of it. The first time, the far arm
+  blinked away behind the body in a tenth of a second. That is repaired too: the arm now slides behind the body while the
+  person turns the first 12 degrees. One thing is left. On a woman's mantle, the cloth that hangs down her back comes into
+  view quite suddenly, at 14 degrees. Look at the woman in the clip. If it bothers you, tell me.
+- **The risk.** Long loose hair still draws badly past about 20 degrees. That is Christ, and a woman with her hair down.
+  Past about 40 degrees everyone gets weaker. A turned person cannot walk yet when turned nearly side-on. It has only
+  been watched on a test page, never in a finished video. So every turned person is looked at.
 
 ## 4. Bodies that bend: the weight on one leg
 
@@ -80,6 +106,7 @@ Picture: `out/decisions/04_stance_T06.jpg`.
 - **What it does.** A standing person puts the weight on one leg, so the hips and shoulders tilt a little.
   Four standing people in five stand this way.
 - **My advice: yes,** as a stance that is HELD (real people keep one for about half a minute), never as a constant sway.
+- **A second opinion: yes, as a held stance only.** The same as mine.
 - **The risk.** It is a small gain. Under a long robe the legs are hidden, so it reads as a slight lean. It is heavy to draw,
   so it is for the main people, not for crowds. Holy figures get a smaller tilt.
 
@@ -93,22 +120,29 @@ Picture: `out/decisions/05_age_T11.jpg`.
   show teeth in an open mouth.
 - **My advice: yes to the age lines,** for people of about fifty and older. **Not yet to teeth:** no finished shot showed
   any, so I could not judge them.
+- **A second opinion: the same.** Yes to the lines, not yet to teeth.
 - **The risk.** On a small far face the lines can read as dirt. They are for close and medium shots.
 
 ## 6. A full cast: women's hair, lashes, children drawn as children
 
 ![cast](../../out/decisions/06_cast_T08.jpg)
 
-Picture: `out/decisions/06_cast_T08.jpg`.
+Picture: `out/decisions/06_cast_T08.jpg`. The enlarged rows show each face three ways: as published, with lashes, and
+with the lashes left off.
 
 - **What it does.** Women get their own hair and lashes, and a child is drawn as a child (a smaller body, a rounder face)
   instead of a small adult.
 - **My advice: yes.** The cast helper behind it already chose the wedding guests in Cana.
+- **A second opinion: yes, but WITHOUT the lashes.** In the first picture they make the bride look cross. I agree that
+  they are heavy on her. So I built a way to leave them off, and the right-hand pictures show it. The other session
+  has not seen those.
+- **You can have either.** Say "yes to 6" for the faces in the middle, or "yes to 6, no lashes" for the faces on the
+  right. The child's body and face are the same in both.
 - **New on 24 December.** The same helper now also makes people after the year 500: Byzantium, the Middle Ages, later
   times and today. People of today and of Byzantium are ready. For the times between, our figures cannot yet draw a coat,
   a collar or a hat, and each such person's card says so. A yes or no here covers them too.
-- **The risk.** Lashes are fine lines, so they are left off far faces. The women in this picture wear head cloths, so the
-  new hair is not in it; it is on the test sheet `CastSheet`.
+- **The risk.** Lashes are fine lines, so they are left off far faces. Close up they can make a calm face look stern.
+  The women in this picture wear head cloths, so the new hair is not in it; it is on the test sheet `CastSheet`.
 
 ## 7. Proportions: how many heads tall
 
@@ -120,6 +154,7 @@ Picture: `out/decisions/07_proportion_T07.jpg`.
   as a small child. Everyone keeps the same standing height; the head gets smaller and the body longer.
 - **My advice: pick "grown", on ONE new video first.** It is the smallest step that makes the men read as men, and the
   picture is still clearly your channel. "Adult" and "tall" are a different style.
+- **A second opinion: the same.** "Grown", on one video first. It is your pick.
 - **The risk.** It changes the look of the channel a little, so old and new videos will differ. Every hand position that
   was typed for the big head must be checked again.
 
@@ -133,6 +168,7 @@ the bottom row has cloth on).
 - **What it does.** Robes, beards, veils and hair arrive a moment late when a person starts, swing past when they stop,
   and then settle.
 - **My advice: watch the clip first.** My lean is yes, for people who walk, turn or kneel.
+- **A second opinion: wait until you have watched the clip.** The same as mine.
 - **About the picture.** It shows one walker, enlarged, at the two moments where cloth shows most. Even so a still shows
   little: this one is decided on the clip.
 - **The risk.** Every move must be written as a movement over time, and it is heavier to render. In a shot where nobody
@@ -148,6 +184,7 @@ Picture: `out/decisions/09_gaze_P1.jpg`.
   shows, so you can see WHO they are looking at. Looking straight ahead, nothing changes.
 - **My advice: yes.** Our shots already say whom each person looks at, and today nobody can see it: every person in a
   group seems to look at the viewer.
+- **A second opinion: yes, with the head turned too.** With the head held still, the two sisters look a little startled.
 - **The risk.** It changes the eye you chose, but only while a person looks aside. With the head held still it can read as
   a sly side-eye, so the head should turn too. A small glance still shows nothing, and an eye that grief or a broad
   smile has half shut is left as it is (on the crying father in the picture one lid line moves by a pixel).
@@ -165,7 +202,9 @@ Picture: `out/decisions/10_rest_P2.jpg`.
   their arms hang.
 - **My advice: yes,** for new videos. Measured today: in the furnace video a person's two arms are mirror images for 73 %
   of the time.
-- **The risk.** A hand resting at the chest can be taken for a gesture. And it never replaces giving a hand a real job.
+- **A second opinion: yes, and it would turn this one on FIRST.** It is the clearest gain of the four new looks.
+- **The risk.** A hand resting at the chest can be taken for a gesture (the other session warns of this too). And it never
+  replaces giving a hand a real job.
 - **About the picture.** In a finished shot most arms are placed by the shot itself, so the switch alone does little
   there. For this picture the arms that the shot had parked at the sides were handed to the new rest. That is what the
   switch does in a new video.
@@ -177,10 +216,14 @@ Picture: `out/decisions/10_rest_P2.jpg`.
 Picture: `out/decisions/11_shoes_P3.jpg`.
 
 - **What it does.** A foot becomes a small shoe with a flat sole and a heel instead of a dark oval. One family of shoe for
-  everyone; each person keeps their own colour, and a sandal keeps its strap.
-- **My advice: yes.**
-- **The risk.** It is a very small change. On a phone you will hardly see it; it only stops feet from looking like blobs
-  in the shots that show them.
+  everyone; each person keeps their own colour.
+- **My advice: yes, but it is the smallest look on this page.**
+- **A second opinion: optional.** Under a long robe it sees two flat blocks, no clearer than the two ovals.
+- **The risk.** On a phone you will hardly see it. It only stops feet from looking like blobs in the shots that show
+  them.
+- **Corrected.** The first picture also showed a servant in sandals from Cana, and my words said "a sandal keeps its
+  strap". That pair showed no change at all: Cana keeps its older legs, and the shoe look does not reach them. The other
+  session caught it. The pair and the words are taken out.
 
 ## 12. NEW: an arm with an elbow
 
@@ -190,7 +233,9 @@ Picture: `out/decisions/12_limbs_P4.jpg`.
 
 - **What it does.** A bent arm is one smooth shape with a soft elbow and one small crease, instead of two tubes with a
   ball between them. Hands and held things stay exactly where they were.
-- **My advice: yes.**
+- **My advice: yes, but it is small.**
+- **A second opinion: optional.** It read the crease on the raised arm as a stray tick. That crease was two lines that
+  met at a point. It is one short soft line now, and this picture is the new one.
 - **The risk.** It is a very small change, seen only in close shots. Legs are not changed (you asked for simple legs).
 
 ## The four new looks together
@@ -206,8 +251,10 @@ are unchanged.
 ## What is not on this page
 
 - **Nothing here is proven to keep viewers watching.** These are looks. Only an upload can say whether people stay longer.
-- **A still cannot show movement.** Numbers 1 and 8 are judged on the two clips, and 4 (the stance) is a held pose, so its
-  still is fair.
+- **Nobody has watched these looks move in a finished video.** Every picture is one frozen frame. The first video that
+  uses a look is its real test.
+- **A still cannot show movement.** Numbers 1 and 8 are judged on their clips (3 has one too), and 4 (the stance) is a
+  held pose, so its still is fair.
 - **The worst faults five fresh reviewers found in the Nicholas video are not switches.** A kneeling body drawn as a box,
   a bow that tips like a board, a man who is someone else from behind, a hand that closes on nothing: these are now
   caught by a check on every draft (see `docs/research/TOPTIER_2026-12/04_HANDOVER.md`).
@@ -222,10 +269,10 @@ through the one switch to its old look, and run `GL=angle node tools/qa_golden.m
 |---|---|---|
 | 1 | T13 | per walk: `planRoute({legs: [{to, maxStep: 172}]})` with `life={{robeStride: true}}`; pick B = 172, C = 186 |
 | 2 | T21 | the outer line alone: `<ProLook {...PRO_LOOK_CRISP}>` around the video (src/engine/ProLook.tsx). The shading passes are no longer offered: they double the light plan |
-| 3 | T05 | `yaw` (degrees) and `bodyYaw` on `<LampRig>`; acted turns from `turnAt()` |
+| 3 | T05 | `yaw` (degrees) and `bodyYaw` on `<LampRig>`, ALWAYS with `yawStyle="clean"` (the repaired far arm, beard cut and veil; without it the first pass is drawn). A person who stands turned: 12 to about 30 degrees (under 12 a hanging far arm is half-way behind the body); Christ and long loose hair up to about 20. Acted turns from `turnAt()`: quick, or started on a cut (the back of a mantle comes into view in one frame at 14 degrees). Proof page: comp `TurnedStandTest` (frames 240 to 359 = a small turn) |
 | 4 | T06 | `<LampRig stance={[{at: 0, side: 'l'}]}>` (held) or `stance="idle"` |
 | 5 | T11 | `look.face.age` (lines); `look.face.teeth` stays off |
-| 6 | T08 | `castPerson` / `castRig`; `<LampRig age={8}>` + `childFace`; `hairStyle: 'womanLong' \| 'braid' \| 'bun'`; `face.lashes` |
+| 6 | T08 | `castPerson` / `castRig`; `<LampRig age={8}>` + `childFace`; `hairStyle: 'womanLong' \| 'braid' \| 'bun'`; `face.lashes`. If the owner says "no lashes": `<LampstandStyle lashes={false}>` (it sets the style field `noLashes`, so no look has to change and the golden sheet `CastSheet` stays as it is) |
 | 7 | T07 | `<LampstandStyle proportion="grown">` + `adultFace(look)` |
 | 8 | T12 | `<LampRig cloth>` with movement given as functions of time |
 | 9 | P1 | `<LampstandStyle gaze="read">` |
@@ -235,4 +282,6 @@ through the one switch to its old look, and run `GL=angle node tools/qa_golden.m
 
 9 to 12 at once: `LAMPSTAND_PEOPLE2`. To see any of them inside a finished shot without editing the video: the composition
 `PeopleDecisionShots` (it wraps the video in `LampstandPreviewContext`). To make the pictures again:
-`python docs/decisions/make_decision_sheets.py` (the header of that file gives the render commands).
+`python docs/decisions/make_decision_sheets.py` (the header of that file gives the render commands). The second opinions
+are kept in ONE place, the list `SECOND` in that file, and come from `docs/research/TOPTIER_2026-12/merge/04_verify.md`,
+section (d).

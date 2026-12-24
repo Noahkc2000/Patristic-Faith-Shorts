@@ -4,8 +4,12 @@ Session `people`, 2026-12-24. Kept current after every item. Nothing was pushed:
 
 **Where it stands.** The core (parts A to E) was done and committed by 03:42 PST. After the stop was lifted at 07:00 PST
 I worked down my own "not done" list in order of value for the next videos. Section 0 below is that second round:
-thirteen things, the last one proven at 11:11 PST. I stopped where what was left would not change a video, and section 7
+fifteen things, the last one proven at 13:15 PST. I stopped where what was left would not change a video, and section 7
 says what that was. One thing was built and then taken out again (the slow walk named `solemn`): items 6 and 12 say why.
+
+**After that (13:20 PST): an independent check of this hand-over.** The coordinator sent five points from it. I tested
+each on the frames. All five were true. Section 0b says what was done about each; its last proof was at 15:46 PST.
+My advice to the owner changed in one place because of it: turned bodies are no longer one of my first three.
 
 **Timing of the first round, for the record.** The message with the 03:00 PST deadline reached this session at 03:42 PST,
 when its long turn ended; the work was already committed. The last two rig edits of that round (`a391301`, `dd90783`) were
@@ -15,13 +19,14 @@ proven after 03:00, not before it: golden PASS at 03:08 and 03:33 PST.
 
 ## 0. THE SECOND ROUND (after the stop was lifted)
 
-Thirteen things. The first seven I ranked when the stop was lifted. The next four came out of proving the first seven:
+Fifteen things. The first seven I ranked when the stop was lifted. The next four came out of proving the first seven:
 each was a fault in one of my own checks, found by running it once more on real videos or on the period cards as they are
-today. The last two came from reading the plan of the next video, Bury. Each decision here was mine; nobody was asked.
+today. The last four came from reading the plan of the next video, Bury: its funeral has mourners (12, 13), it walks out
+of a gate toward the camera (14), and its sons carry a bier (15). Each decision here was mine; nobody was asked.
 
 | # | What | Result |
 |---|---|---|
-| 1 | The prepared skill changes also as whole files | done (`5f2232e`); the coordinator installed all 128 in `d2b5519`. Round-two skill text (7 small changes and two changed lines of the people card) waits in `04_skill_fixes/`: section 3 (e) 1 |
+| 1 | The prepared skill changes also as whole files | done (`5f2232e`); the coordinator installed all 128 in `d2b5519`. Round-two skill text (ten small changes and two changed lines of the people card) waits in `04_skill_fixes/`: section 3 (e) 1 |
 | 2 | Pro Look made fair to judge | measured on six finished shots. Its shading shades a second time over the light plan, so it is no longer offered. What is left is a clean heavier outer line (`PRO_LOOK_CRISP`). My advice to the owner is no. The pale plate under figures is fixed |
 | 3 | The rig audit follows the PERSON | every row of `qa_rig.mjs`, old and new, now follows a person by seed and robe, not by a rig id that changes between frames. `--by-id` gives the old way. Before and after on 42 probes: section 6 |
 | 4 | A kneeling robe is a lap everywhere, in the person's own cloth | `kneelSoft` now also works in story poses, floor actions and touches, and `kneelSoft="dressed"` draws the lap in the outer robe's colour with the stripes, the hem border or the pattern |
@@ -34,6 +39,8 @@ today. The last two came from reading the plan of the next video, Bury. Each dec
 | 11 | A casting card never claims more than its period card | the worlds session re-read its period cards the same morning: the letter A now needs a dated object in hand, and 66 lines went from A to B. One of my dress rules still said A. My self-test only looked for one word of the card, so it could not see that. Now it compares the letter too. Details below |
 | 12 | The procession walk, measured and seen | the walk for a procession or a burial is the existing style `procession`: on this figure a step every 21 frames, 0.51 m a second, the arms still, no foot slides, the walk check clean. A ten-second test page shows it beside a calm walk, with a funeral line of three. The slower mood of item 6 is gone. Details below |
 | 13 | Mourners | the next video (Bury) has a village funeral, and its key picture is a son whose robe is NOT torn. The rig could not draw a torn robe and the cast had no mourner. Now there are a torn neckline, bare feet, dust on the head and the mantle over the head: four look fields, a helper `mourning(look)` and a cast role `'mourner'`. All opt-in. Details below |
+| 14 | A walk toward the camera keeps its feet on the floor | until today a planned walk could plant its feet only ACROSS the picture. On a walk toward the lens or away from it each "planted" foot was drawn where the body is and travelled with it, and the rule was to frame such a walk from the knees up. Now the scene tells the walk where its route lies in the picture, and each foot is drawn on its own floor point. On the test page planted feet slide 0.1 to 0.2 px a frame; the same walk the old way, 5.1. The walk check now measures in depth too. All opt-in. Details below |
+| 15 | Four bearers and a bier, as an example to copy | Bury's funeral shot, built once in a people file: four mourning bearers carry a wrapped body on a bier out of a gate, three mourners follow, the camera travels with them. A small helper plans the carriers. All seven walkers: no planted foot slides. It took four pictures, and what each taught is written down. The bier itself is my stand-in drawing. Details below |
 
 **Looked at afterwards, for item 4 (test sheet page 7): the rig's own kneel beside the lap.** `<LampRig pose="kneel">` is
 how the older videos kneel (Daniel, Forgive, Christmas): the robe spreads on the floor as a pool. I put it beside the lap,
@@ -131,7 +138,7 @@ every new video.
   the floor point under a planted foot is found in one frame and its place in the next frame is worked out through that
   frame's camera: only what the foot does besides that is a slide. Shots drawn in 2D are measured as before.
   `--by-id` gives the check exactly as it was, to compare. `--steps` lists every step that slid. `--self-test` runs 18
-  planted cases (each built from a small world: a camera, a body, two feet).
+  planted cases (each built from a small world: a camera, a body, two feet). Since item 14 it runs 23.
 - **A run is not a walk.** Above about 2.4 m/s nobody can walk on this figure's legs (Froude number 1; the textbook
   limit, strong). Steps taken that fast are not judged as a slide. They get a RUN line, a warning, so somebody looks.
 - **CARRIED: the decision I made.** This rig cannot plant a foot in depth. In a walk toward or away from the lens, and
@@ -144,6 +151,8 @@ every new video.
   at. A robed figure that is moved while it does not walk at all (it glides) stays a FAIL, and so does a walker drawn
   side-on whose feet are dragged. For this the rig's probe now says what the legs wear (one probe-only field, `legs`).
   A probe file made before today does not say it; there a carried slide is a FAIL that asks for a new probe.
+  **Later the same day the rig learnt to plant a foot in depth (item 14),** for a planned walk that is given `place`. The
+  grading in this bullet still holds for every walk that is not; the CARRIED line now names that cure first.
 - **A swish pan is not judged.** While the floor itself streams through the picture faster than 40 px a frame nobody can
   see a foot slide, so those steps are left out and counted in a note.
 
@@ -253,8 +262,276 @@ Limits, plainly:
 - **What the funeral shot still needs, and I did not build:** a bier with a wrapped body and a double pipe (props, the
   worlds session's kit: section 3 e 14), the bearers' hands on the bier's poles (the walk planner's load and a `grip`
   hand do it, as page 7 of `LocomotionTest` shows for a beam), and the flute player's two hands at the mouth (a hand at
-  the face needs explicit elbows).
+  the face needs explicit elbows). Since item 15 the bearers and their hands are built, on a stand-in bier: below.
 
+### A walk toward the camera: feet planted in depth (item 14)
+
+**Why.** Bury's funeral "goes out of the gate" toward the camera, and its bearers have bare legs. The walk check of item
+8 would fail that shot (CARRIED, with the legs in view), and its only cures were to cut the walk off at the knees or to
+turn it side-on. The rule of 2026-12-20 ("a walk TOWARD the lens is framed from the knees up") came from the same gap.
+
+- **What was wrong.** The stage hands the rig ONE floor point for a person, and the rig drew both feet from the body. A
+  planned walk laid its footprints along a line, but the rig could only show that line ACROSS the picture.
+- **What it does now.** The scene gives `locoRig` one more thing, `place`: the route as the picture shows it.
+  `routePlace3(cam, lineAt(from, to))` on the 3D stage, with the shot's own camera at this frame, so a moving camera is
+  fine; `placeLine2(a, b, len)` in a shot drawn in 2D (`src/engine/motion/WalkPlace3.ts`,
+  `src/engine/motion/Locomotion.ts`). The body stands at `place` of its own spot and each foot at `place` of ITS spot.
+  So the foot nearer the camera is drawn lower, with a longer bare leg, and the farther one higher. Everything else of
+  the planned walk works as before: styles, moods, loads, stops, `followRoute`, `back` for someone who walks away.
+- **Opt-in, to the last digit.** With no `place` the rig gets no new field (a self-test says so), and the golden check
+  passed with 0 changed frames (12:01 PST).
+- **Five faults that the first pictures showed, each fixed before the commit.** (1) The hem of a long robe hid the foot
+  at every step: the hem now follows the nearer foot down only past the body's own dip. (2) A man who walked straight
+  at the lens from the side of the picture turned his head away: the head now turns by the walk's sideways share ON
+  THE FLOOR, not in the picture. (3) A planted bare foot rode up and down with the hips, about 10 units (3.3 px a
+  frame on that page). This flaw is older than today and nobody had measured it. It is fixed for walks that give
+  `place` and left alone for all others, because finished videos have it. (4) A planted foot crept sideways: its side
+  offset was scaled like the body, not like the foot. (5) The elbows flared: an arm that swings toward the lens was
+  drawn swinging into the body.
+- **A sixth, found one item later on the bier page and fixed with it.** Where two bare legs cross on a walk at an
+  angle, the far FOOT lay on top of the near shin: a foot half-way up the other leg. The rig always drew the left leg,
+  then the right. On a walk in depth it now draws first the leg whose foot stands farther from the camera, so the near
+  leg lies over the far foot; the two shoes under a long robe follow the same order. The order changes only at a
+  moment when the two legs are apart in the picture (worked out for any angle of the way, in the code's comment), so
+  nothing pops. Opt-in like the rest: only for feet that carry the depth field (golden PASS at 13:15 PST (85 identical, 2 within rounding noise, 0 changed, 2 skipped)).
+- **The walk check was blind here too.** It measured only the sideways part of a slide. A walk straight at the lens
+  moves its feet DOWN the picture, so carried feet passed. It now measures along the body's own travel over the floor,
+  in any direction of the picture (`tools/qa_walk.ts`; 23 planted cases, 5 of them new). Its CARRIED line names the cure.
+
+Measured on the test page (comp `DepthWalkTest`, 19 seconds: three men walk at a still camera, then two cross under a
+camera that rises; `out/toptier/people/depth_walk.mp4`, not in git):
+
+| Who | Feet | Worst planted-foot slide |
+|---|---|---|
+| the left man of part 1, kept the old way on purpose | carried | 5.14 px a frame: FAIL, with the CARRIED line |
+| the middle man, short tunic | planted in depth | 0.20 |
+| the right man, long robe | planted in depth | 0.09 |
+| the two who cross in part 2 | planted in depth | 0.10 and 0.10 |
+
+The stricter check on the older probes. Five keep their verdicts (the furnace, Cana, the Goliath re-cut,
+the Forgive king rebuild, the procession page). Four change, and each was read:
+
+| Probe | Before item 14 | After | What it is |
+|---|---|---|---|
+| Nicholas, the father, frames 501 to 531 | ok 0.45 | FAIL 2.12 with CARRIED on the old probe; WARN 2.12 on the probe that says what the legs wear | a walk in depth under a long robe |
+| Daniel, frames 555 to 582 | WARN 0.86 | FAIL 6.40 with CARRIED | Daniel walks to his window, seen from behind. The old probe does not say what the legs wear. I looked at four frames of the finished video: a floor-length robe, the feet are slivers at the hem, no skate to be seen |
+| Daniel, frames 879 to 933 | WARN 1.32 | FAIL 2.78 with CARRIED | the king comes to the pit, toward the lens, in a long robe. I looked: not readable as a skate |
+| Moment, the thief goes in | FAIL 3.56 | FAIL 14.13 | the same fault, now with its part in depth |
+| The six-shot camera test, the led fisherman | WARN 1.27, FAIL 3.06, WARN 1.22 | FAIL 14.93, FAIL 3.43, WARN 1.81 | bare legs, led toward the lens (section 3 e 11) |
+
+Limits, plainly:
+
+- **The figure is still the front or the back drawing.** Such a walk reads by its feet, its growing size and the floor,
+  not by a turning body. On a walk at an angle the bare legs open wide on one step and cross on the next: the feet
+  follow the way, the drawn hips face the camera.
+- **Far away the two feet are close.** At 8 m from a camera at eye height they stand about 20 px apart, up and down; at
+  12 m, 10 px. True, but hard to see: bring the camera nearer or higher when the walk matters.
+- **A figure drawn smaller than the standard (a child) is not proven,** and the hem that follows the nearer foot was
+  judged on the test page only.
+- **A walk without `place` is drawn exactly as before.** No finished video changed.
+
+### Four bearers and a bier (item 15)
+
+**Why.** It was item 2 of my own "next" list, and it is the first shot of Bury in which people do one thing together.
+
+- **What was built.** `src/engine/motion/CarryParty.ts`: `carryParty({t0, x0, to, side, spots})` plans one walk for each
+  carrier at the same pace to the last digit (the thing they share is never stretched; measured 0.00 units apart over a
+  whole walk), each on the other foot from his neighbour. With it: `bierSpots(len, half)`, `leadSide`, `shoulderAt`
+  (where a carrier's shoulder is in the picture), `handOnPole`, `poleGrip` (the carrying hand, from the hand planner),
+  `carried` (the feet numbers without lean and sideways sway). And the page `BierProcessionTest`, ten seconds: four bearers cast as mourners, a wrapped body on a bier, three
+  mourners on walks of their own behind (`grief`, `procession`, `sad`), a wall with a gate, a camera that travels with
+  them and rises. Every foot is planted in depth (item 14).
+- **It took four pictures.** (1) A bier of true width (0.55 m) with a body of real proportions was a toy stretcher
+  between heads that are 0.7 m wide. A pole carried on the shoulder toward the bier lay across a bearer's chest. The
+  far bearer seemed to hold a white bundle. The wall was black, because the light grazed it. (2) Sized to this figure
+  and carried on the leading shoulder, from a camera 5 m up: the wrapped head and the far back bearer's head lay on
+  top of each other, and the near front bearer's head hid the rest of the body. (3) From 9 m up, with narrower lanes:
+  it read. But the far bearer's arm, drawn once more over the bier so that his hand would show, lay on the wrapping
+  like an arm coming out of it. (4) That second arm taken out: the picture as it stands. I had given this item two
+  rounds of looking and fixing. The last change to the page was the removal of one drawing, so I made it. (5) Then a
+  strip of frames from the clip showed a far foot drawn over a near shin where two legs cross. That was a fault of
+  the rig, not of the page: item 14's sixth fault. I fixed it in `Person.tsx` and made the clip again.
+- **Then the hands (13:23 and 13:34 PST, in the same commit).** The rig audit named the bearers' closed hands as empty
+  grips, and the acting check counted every hand on the page as idle. Each carrying hand now comes from the hand
+  planner: `poleGrip` gives a shaft hold at the pole's own angle in the picture, and a short piece of the pole is
+  passed as `hold`, so the fingers wrap it. Two of the three mourners act their grief with a hand at the chest (a
+  woman's fist on her breast, Luke 23:27; a young man's clasped hands, our choice); the third is still. A hand laid on
+  the head (2 Sam 13:19) is not drawn: this figure's arm does not reach the top of its own head. After it the rig
+  audit has one row left (the four bearers share one arm pose, which is right for four men under one bier), and idle
+  hands went from 100 % of screen time to 0 %.
+- **What it teaches** (in the helper's header and in the skill text R10). Size what is carried to this figure. Draw it
+  THROUGH the drawn shoulders, never projected by itself: a pole projected truly lands 15 to 63 rig units beside the
+  drawn shoulder. Everybody carries on the LEADING shoulder as the picture shows it. The order of drawing: the far
+  pole, the farthest carrier, the thing, the near pole, the others. A high camera at about 45 degrees to the way.
+  The carrying hand from the hand planner, with a piece of the pole passed as `hold`.
+- **Measured.** `npx tsx tools/qa_walk.ts out/qa/BierProcessionTest_probe.json`: seven walkers, 300 frames, the worst
+  planted-foot slide 0.00 px a frame for each. PASS with one note: SLOW-MO on the young mourner at 72 steps a minute.
+  He keeps the bier's speed (0.42 m a second) with his own step, and that is right behind a load. The bearers walk 78
+  steps a minute, a step of 0.32 m.
+- **Seen.** Five stills across the ten seconds and a doubled crop of the party; then, from the clip
+  (`out/toptier/people/bier_procession.mp4`, not in git), eight frames six apart, a strip of 24 frames through two
+  steps of one bare-legged bearer, and a four-times zoom on two bearers' legs where they cross, before and after the
+  rig fix.
+
+Limits, plainly:
+
+- **The bier is a stand-in drawing:** a slatted bed between two poles, and a wrapped form with a bound head. The real
+  one belongs to the prop kit (section 3 e 14), at the size this page found.
+- **The far back bearer's carrying hand is hidden** behind the wrapped head. He reads as the man at the head end.
+- **The four bearers keep one beat** (78 steps a minute), neighbours on opposite feet. Men under one load walk so, but
+  their strides open and close at the same moments.
+- **Flat figures on a walk at 45 degrees.** Everyone faces the camera while the party walks to its right (the first
+  limit of item 14).
+- **The camera had to be 9 m up.** A level shot of a bier party hides the body behind the big heads. Bury's plan says
+  "wide, high, crane up" for this shot, which fits.
+- **No flute player** (no double pipe in the kit), **no light plan on the page**, a plain wall, and the party walks one
+  straight way at one pace.
+- **Nobody has watched it play.** I judged stills and strips of frames.
+
+
+---
+
+## 0b. AFTER THE REVIEW (13:20 PST to 15:46 PST)
+
+At 13:20 PST the coordinator sent five points from an independent check of this hand-over
+(`docs/research/TOPTIER_2026-12/merge/04_verify.md`, sections (a), (d) and (e)). I tested each one on the frames before
+changing anything. All five were true. Two were faults of mine that I had not seen, and the first of them could have
+undone a correction the owner gave.
+
+| # | The point | How it was tested | What was done |
+|---|---|---|---|
+| 1 | BACK-VIEW told a hanging hand seen from behind to be mirrored. Mirrored, its thumb points AWAY from the body | Nicholas v5 at 31.0 s, both of the father's hands at four times size, beside the owner's note on v5: "his thumb should be facing his body" | TRUE, and my diagnosis had the father's thumb side the wrong way round. The check, the diagnosis, the people card and four skill lines are corrected |
+| 2 | Turned bodies were among my first three yeses, and their own sample picture sliced the far arm with a straight line | the two sample stills at full size | TRUE. The look is REPAIRED (a second pass, opt-in) and it is ALSO out of my first three. The picture is remade |
+| 3 | BOARD-TILT counted a body hidden by flames, EMPTY-GRIP a fist that is meant | the furnace at 2.5 to 3.0 s and at 26.0 s | TRUE. Both rows are tightened and the cases are in the self-test (54 of 54) |
+| 4 | Save every golden run's output under `out/qa/` | | done for every run of today: section 6 names the files |
+| 5 | A second opinion on the twelve looks belongs beside my own advice | I read it against the twelve pictures at full size | it is on the decision page: a column in the table, a line under every look, and in blue under every picture. Four of its findings were faults in a DRAWING or in a picture's claim; those are repaired |
+
+### Back-view hands (point 1)
+
+- **What was wrong.** The rig draws both hands as seen from the front. My audit row said: in a back view, mirror every
+  hand. For a hand whose back or palm we see (it reaches, holds, or is laid on something) that is right. For a hand
+  that HANGS it is wrong: its thumb is toward the body from the front and from behind, and mirrored it points away.
+  The owner's note on Nicholas v5 says exactly that. Followed, my advice would have undone his correction.
+- **What I had got wrong on top of it.** My diagnosis said the father's hanging hand had its thumb on the outer side.
+  I had not looked at both of his hands at full size. Looked at now: the hand the row named is right. The thumb that
+  points outward is on his OTHER hand, which is already mirrored for the catch that follows and hangs like that for
+  a fifth of a second.
+- **Now.** `tools/qa_rig.mjs` prints a row for a reaching hand that is not mirrored, a row for a hanging hand that is,
+  and a NOTE ("look at the thumb") for a hand between the two. The diagnosis row is corrected and says what I got
+  wrong. The people card says: the thumb toward the body, from the front AND from behind. Skill text V01, V04, V05, V07.
+- **Two lines in files I do not own still say "every hand".** Section 3 (e) 15 gives the corrected wording.
+- **Limit.** The rig has no drawing of a hand SEEN FROM BEHIND: `mirror` flips the front-view hand. So a hand in a back
+  view is still looked at, at full size, every time.
+
+### Two rows that counted what was meant (point 3)
+
+- **BOARD-TILT.** The probe does not record what a scene draws in front of a person, so the check cannot know about
+  flames. Two things it can know were added: the legs must be in the picture down to the knees, and a tipped body whose
+  feet go down the picture faster than 2.5 shoulder widths a second is falling past. That one is a note now, not a row.
+- **EMPTY-GRIP.** Two closed hands low at both sides that mirror each other are two fists, or two hands on a thing of
+  the set (the arm rests of a throne). They are a note now, not rows. A fist that is meant takes the shape `fist`.
+- **Old against new on all 46 saved probes:** BACK-VIEW 9 rows to 7, BOARD-TILT 4 to 2, EMPTY-GRIP 20 to 16; every other
+  kind of row, and every FAIL, the same (35 before and after).
+- **Limit.** BOARD-TILT has still caught no true fault on a finished video.
+
+### Turned bodies: the second pass (point 2)
+
+**Why the first pass failed here.** It was built for a turn that passes THROUGH the angles. Between 20 and 48 degrees it
+wipes the far arm away with a straight line, so that the arm is gone when the body is side-on. A person who STANDS and
+talks is held at 20 to 35 degrees. There the wipe is frozen half-way, across the sleeve, the cuff and the hand. The
+reviewer called it the owner's "puppet" fault. It is.
+
+**What `yawStyle="clean"` does.** Opt-in, given with `yaw`. Without it the first pass is drawn to the pixel (the golden
+sheet `TurnaroundTest` is unchanged).
+
+1. **The far arm is in front of the body or behind it, never cut.** Which of the two is decided by where the far HAND
+   is. Over the body (at the chest, at the belt, on a thing held in front): the arm stays whole, in front, up to 55
+   degrees. Otherwise it slides behind the body between 2 and 12 degrees, and from there on it comes out from behind
+   the body's own outline, a little forward of the far shoulder (`FAR_OUT` in `src/characters/Turnaround.ts`).
+2. **A turned beard ends in a drawn curve** with an ink line (first pass: a straight edge with no line).
+3. **The face opening of a mantle or a head cloth turns with the head,** so the far edge of the cloth no longer lies
+   over the far eye. Not for a wimple. Long hair is not done.
+4. **No stray hairlines.** Looking at the first repair I found a line one pixel high under a woman's hand. I blamed my
+   own new clip first, wrongly. Counting pixel rows showed the cause: a copy of a drawing that is sent through an ink
+   filter (to give a cut edge its line) shows the last pixel row of its layer wherever the clip lets it through. The
+   first pass has the same lines: under a hand, across a belt, beside a head, out into the background. Under `clean`
+   every inked copy is clipped, outside its filter, to the narrow band where the ink is meant to show.
+
+**Proof.** A new page, comp `TurnedStandTest` (360 frames): six people (a long beard with wide sleeves, a mantle, a head
+cloth, short hair, Christ, a bare-headed Roman) at 12, 22, 32, 42, 55 and 70 degrees in the first pass, in the second,
+and turned the other way; the far arm doing six jobs at 32 degrees, the first pass above the second; a slow turn to 60
+degrees and back, then a small one to 32. A search for one-pixel seams on nine stills (a row of 12 or more pixels that differs from the row
+above while the rows above and below are equal): the first-pass page 2 rows; the second-pass pages and the turn frames
+0, but for one that I looked at, a true sliver of neck. The two finished shots with the second pass, at full size: no
+sliced arm, whole beards, both eyes of both veiled sisters.
+
+**Watched moving, and measured (15:05 to 15:35 PST).** A still cannot show a pop. So the last check of the round was a
+clip of the two turns (`out/toptier/people/turned_turn.mp4`, eight seconds) and a count, person by person, of the
+pixels that change from one frame to the next. A smooth turn gives a smooth curve. A part that goes in a frame or two
+stands above the frames beside it.
+
+- **Found: the far arm blinked away.** A man with a hanging far arm, in the small turn: 2,685 changed pixels at 4.7
+  degrees, then 4,714, 6,389, 6,360 and 3,867, then 2,446 at 8 degrees. Enlarged, the whole arm went behind the body
+  between 5 and 7 degrees, and from 7 to 10 degrees the man had no far arm at all. The cause was mine: I had eased the
+  edge that wipes the arm over 3 to 9 degrees, across the first pass's wide span, so the edge was outside the arm for
+  two thirds of those six degrees.
+- **Repaired.** The edge now crosses the arm at an even pace from 2 to 11.5 degrees, over a span little wider than the
+  arm (`yawArm` in `src/characters/Turnaround.ts`, the `clean` branch only). The same man, the same frames: 3,063,
+  3,683, 4,551, 5,019, 5,575, 5,596, 5,749, 5,835, 5,135. No frame stands above its neighbours: the arm narrows over
+  about ten frames. The count finds no pop on any of the six people in either turn.
+- **What follows from it.** Under 12 degrees a hanging far arm is half-way behind the body, cut by a straight inked
+  edge. So a person who STANDS turned is given 12 degrees or more. The skill text (V11) and the decision page say so.
+- **Left as it is: the back of a mantle.** On the woman the count steps from 4,136 pixels at 13.5 degrees to 7,503 at
+  14.3 and stays near 6,900. Enlarged: the cloth that hangs down her back comes into view on the near side with a
+  first step about 14 units wide, and then widens. It is the first pass's cut (`hairCut` keeps the cut off the figure
+  until the hairline has passed the edge of the head), and the first pass does the same. I did not soften it. A softer
+  cut leaves a thick dark line beside the near arm at held angles of 11 to 13 degrees, and the held picture is the main
+  use. The decision page tells the owner to look at the woman in the clip.
+- **For the owner** the small turn alone is `out/decisions/03_turned_T05_clip.mp4` (four seconds).
+
+**What else I got wrong on the way.** A far hand that peeks out past a turned chest looked like a fault to me. Worked
+out, it is right: when the body is turned, forward is toward the far side, so a hand held forward of the far shoulder
+shows beyond the far edge of the chest.
+
+**My advice changed.** From "yes, one of the first three" to "yes, on ONE new video first, up to about 30 degrees".
+
+Limits, plainly:
+
+- **Long loose hair (Christ; a woman with her hair down) is weak past about 20 degrees.** At 32 the far lock hangs as a
+  loose flap; at 42 it covers the far eye. Looked at on the proof page; not repaired.
+- **Past about 40 degrees everyone is weaker:** the cheek's blush shows in the bump of the profile, and the far end of
+  a head cloth crosses the cheek. The first pass and the second alike.
+- **The first pass keeps its hairlines.** It must stay as it is to the pixel, so `yaw` without `yawStyle="clean"` still
+  has them. Nothing uses `yaw` yet.
+- **The cure for the hairline is a clip, not the cause.** A FUTURE inked copy inside a figure can leave one again. The
+  seam search finds it, and the page's header says how.
+- **Not tried:** `clean` on a person who walks while turned. A turned person who walks nearly side-on is still not
+  possible at all. A turn has been watched on the test page only, never in a finished video.
+- **Between about 9 and 11 degrees very little of a hanging far arm shows** (a dark line, then a sliver). From 12
+  degrees the sliver grows to about a third of the sleeve at 32. In a turn that passes it is a frame or two.
+- **The back of a mantle comes into view in one step at 14 degrees** (above). The first pass and the second alike.
+- **`TurnedStandTest` is not one of the golden sheets** (those are the coordinator's), so the second pass has no pixel
+  guard yet: section 3 (e) 16.
+
+### The other faults the second opinion found (point 5)
+
+- **The elbow crease read as a stray tick.** Confirmed at three times size on the furnace still: the crease and a
+  second, shorter fold line met at the inner corner of the arm. It is one short soft line now, under half the limb's
+  width. Every still that shows the look was made again.
+- **The shoe picture claimed something it did not show.** The pair from Cana (a servant in sandals) showed no change at
+  all: Cana is pinned to the classic hands, and with them it keeps its older bare legs, which the shoe look does not
+  reach. The pair, and the words "a sandal keeps its strap", are out of the page.
+- **Found while looking at the shoe picture again: a man seen from behind stood on two shoes turned straight out to
+  the sides.** From behind, the toe is on the far side of the foot. The shoe is now drawn shorter from behind: the
+  heel and a little of the outer side.
+- **Lashes "make the bride look cross".** I agree: they are heavy on her. The lash drawing is on the golden sheet
+  `CastSheet`, so I did not redraw it. Built instead: `<LampstandStyle lashes={false}>` leaves them off for everyone
+  inside it, and the picture of look 6 now shows the daughters three ways: as published, with lashes, without. The
+  owner can say "yes to 6, no lashes".
+- **Eyes that look aside while the head is held still look a little startled.** True on the two sisters. The page says
+  the head should turn too. Not built: in a new video the face plan turns the head.
+- **The man seen from the side on the step test looks weak,** his head pushed forward. True. That is this figure's side
+  view, not the step. It is named on the page and not repaired.
 
 ---
 
@@ -270,18 +547,19 @@ Limits, plainly:
    a sole · an arm with an elbow. No finished video changed (85 saved reference frames are the same as before).
 5. Eight older looks were already built and OFF, so twelve now wait for your yes. ONE page asks you:
    `docs/decisions/PENDING_SWITCHES.md`. Each look has one picture: a frame of your own video as published, and the same
-   frame with the look on. Two looks only show when people move, so they also have a short clip.
-6. My advice: yes to 3 (people turned toward each other), 9 (eyes) and 6 (a full cast) first. For the step pick B. Try
+   frame with the look on. Three looks show best when people move, so they also have a short clip (1, 3 and 8).
+6. My advice: yes to 10 (arms that rest like a person's), 9 (eyes) and 6 (a full cast) first. Try 3 (people turned
+   toward each other) on ONE new video: it does the most, and it has the most left to go wrong. For the step pick B. Try
    "grown" proportions on one video. No to Pro Look: I measured it on six of your shots. Its shading shades people a
    second time, now that every new video has the light plan. Only a slightly heavier outer line is left of it, and that
    is too small to be worth slower renders. A yes only changes NEW videos.
 7. Four new checks run on every draft: a body tipped like a board, a kneeling body that is a box, a closed hand with
    nothing in it, a man drawn wrongly from behind. Two new numbers: how long a person's two arms are mirror images, and
    how long he looks at the viewer while someone stands beside him.
-8. The checks found small leftovers in two finished videos (for example a thumb on the outer side of a hanging hand seen
-   from behind, in Nicholas). I did not touch finished videos. The list is in section 3 (f).
+8. The checks found small leftovers in two finished videos (for example soldiers seen from behind in the furnace, whose
+   pushing hands have the thumb on the wrong side). I did not touch finished videos. The list is in section 3 (f).
 9. I prepared 128 small changes to the eight people skills, and one page to walk on every draft (the people card). The
-   coordinator has installed them. Eight more small changes for the newest pieces wait the same way.
+   coordinator has installed them. Twenty-three more small changes for the newest pieces wait the same way.
 10. New since the morning: people of later times. The cast helper could only make people up to about the year 500. It
     now also makes people of Byzantium, the Middle Ages, the Reformation, 1700 to 1900, the 1900s and today. People of
     today and of Byzantium are ready for any shot. For the times between, the helper says on each person's card when a
@@ -298,7 +576,29 @@ Limits, plainly:
 14. I also built a very slow walk for the funeral and took it out again. Once I saw it in a picture it looked like slow
     motion, and my own check said so. The walk we already had for a procession is the right one. There is a ten-second
     test clip of it with three mourners.
-15. Not proven: nobody has watched any of this in a video, and three of the four new looks are small in finished shots.
+15. New at midday: people can now walk toward you. Until today, when someone walked toward the camera, his feet slid
+    over the ground, so such walks had to be cut off at the knees. Now each foot stays on its own spot on the floor.
+    There is a 19-second test clip.
+16. For your next video (Bury) I built the burial party once, as an example to copy: four men carry the wrapped body out
+    of the town gate, and three mourners follow. No foot slides. There is a ten-second clip. The bier is my own simple
+    drawing for now; a proper one belongs on the shelf of period objects. One thing I learned: the camera must look down
+    from high up, or the men's big heads hide the body. Your plan for that shot already says "from high".
+17. In the afternoon another Claude session checked my work without my notes. It found five things, and all five were
+    right. The worst: one of my new checks gave advice that would have undone a correction of yours. It said to flip a
+    hanging hand seen from behind, which turns the thumb away from the body. You had said the thumb should face the
+    body. That advice is corrected everywhere I own.
+18. The same check looked at the twelve pictures and gave its own advice. It is now on the decision page beside mine,
+    in the table and in blue under every picture, so you see both.
+19. It was right about look 3 (people turned toward each other): the picture sliced a man's arm with a straight line.
+    I repaired that, and a beard that ended in a straight cut, and a veil that lay over an eye. The picture is new. I
+    also took look 3 out of my first three. My first three are now 10, 9 and 6, the same as the other session's.
+    Then I watched look 3 move on a test clip and measured it. The far arm blinked away at the start of a turn. That is
+    repaired too. One small thing is left: a woman's mantle shows its back quite suddenly at one point of the turn.
+    The clip is `out/decisions/03_turned_T05_clip.mp4`.
+20. Three smaller repairs from the same check: the crease at the elbow is one soft line now (it read as a stray tick), a
+    man seen from behind no longer stands on shoes turned out to the sides, and you can now say "yes to 6, no lashes"
+    (the picture shows the daughters with and without them).
+21. Not proven: nobody has watched any of this in a video, and three of the four new looks are small in finished shots.
     Whether people watch longer because of it, only an upload can say.
 
 **You decide:** yes or no for each of the twelve (which one for 1 and 7).
@@ -315,7 +615,7 @@ All new behaviour is opt-in. Defaults draw the same pixels as before.
 |---|---|
 | `src/characters/Person.tsx` | three opt-in looks read from the style (`gazeLook: 'read'`, `shoeLook: 'formed'`, `limbLook: 'formed'`); the probe now records where the scene aims the eyes (`lx`, `ly`, `gaze`), the rear beard (`brear`) and mirrored hands (`mirL`, `mirR`) |
 | `src/engine/Lampstand.tsx` | `<LampstandStyle gaze shoes limbs rest>`; `<LampRig rest>`; `LampstandPreviewContext` (turn any switch on from OUTSIDE a finished shot, for pictures only); `LAMPSTAND_PEOPLE2`; four new entries P1 to P4 in `LAMPSTAND_PENDING` |
-| `src/Root.tsx` | only my own lines: four imports and four `<Composition>` entries (`PeopleUpgradeSheet`, one page per 100 frames; `PeopleDecisionShots`; second round `CastSheetLate` and `ProcessionWalkTest`). In the second round the working copy also held lines of the worlds session; I committed my four lines alone (`99c1db4`) and left theirs for them |
+| `src/Root.tsx` | only my own lines: six imports and six `<Composition>` entries (`PeopleUpgradeSheet`, one page per 100 frames; `PeopleDecisionShots`; second round `CastSheetLate`, `ProcessionWalkTest`, `DepthWalkTest` and `BierProcessionTest`). In the second round the working copy also held lines of the worlds session; I committed my four lines alone (`99c1db4`) and left theirs for them |
 | `tools/qa_rig.mjs` | four new WARN rows: BOARD-TILT, KNEEL-BOX, EMPTY-GRIP, BACK-VIEW. Second round: EVERY row, old and new, follows a person by seed and robe, not by rig id (`--by-id` = the old way); `--jumps` keeps its exit code; self-test 40 cases |
 | `tools/qa_acting.py` | two new rows: A5 twin arms, A6 eyes on the lens beside someone; self-test 17 cases |
 | second round: `src/characters/Person.tsx` | one more opt-in look field, `wimple` (white linen round the face inside a veil) |
@@ -335,6 +635,19 @@ All new behaviour is opt-in. Defaults draw the same pixels as before.
 | second round: `src/engine/BodyActions.tsx` | the soles of the kneeling lap follow `barefoot` |
 | second round: `04_skill_fixes/check_people_fixes.py`, `R_round2.fix.txt`, `C_card.fix.txt`, `00_README.md` | two more skill changes (how to read the walk check) and one more card line; the check fails on an unclosed change block |
 | second round: `docs/decisions/PENDING_SWITCHES.md`, `docs/decisions/make_decision_sheets.py` | item 2 (Pro Look) rewritten with what was measured; its picture rebuilt |
+| second round, item 14: `src/engine/motion/Locomotion.ts` | `RoutePlace`, `placeLine2`, and `locoRig(f, {place, centerX})`: a planned walk seen in depth (the body at `place` of its spot, each foot at `place` of its own; a per-foot offset across and up or down; the arm swing as picture offsets; head turn and lean by the walk's sideways share on the floor). With no `place` nothing changes |
+| second round, item 14: `src/characters/Person.tsx`, `src/engine/Lampstand.tsx` | the rig draws a foot lower or higher than the body's floor line (`dy` on a foot), with a longer or shorter bare leg; the hem of a long robe follows the nearer foot down; the hips' dip no longer moves a planted bare foot; the arm swing may come as picture offsets (`swing`). All of it only when the feet carry the new fields |
+| second round, item 14: `tools/qa_walk.ts`, `tools/qa_locomotion.ts` | the walk check measures a slide along the body's own travel over the floor, in any direction of the picture (it measured sideways only), and its CARRIED line names the cure; 23 planted cases (was 18). The walk self-test has 57 checks (was 50): the route seen in depth, `placeLine2`, no new field without `place` |
+| second round, item 15: `src/characters/Person.tsx` | on a walk in depth the leg whose foot stands farther from the camera is drawn first (the four leg loops of the feet drawing, and the two shoes under a long robe). With no depth field on the feet the order is left, then right, as before |
+| second round, items 14 and 15: `04_skill_fixes/R_round2.fix.txt`, `C_card.fix.txt`, `00_README.md`, the staged files, `04_PEOPLE_CARD.md` | three more skill changes (R08 a walk in depth, R09 the cure in the CARRIED line, R10 several people carry one thing) and the cure named on the people card |
+| after the review: `tools/qa_rig.mjs` | BACK-VIEW names a reaching hand that is not mirrored and a hanging hand that is, with a note for a hand between the two; BOARD-TILT needs the legs in the picture and says a body falling past in a note; EMPTY-GRIP says two closed hands low at both sides in a note; self-test 54 cases (was 41) |
+| after the review: `src/characters/Person.tsx`, `src/characters/Turnaround.ts` | the opt-in `yawStyle="clean"`: the second pass at a body that stands turned (the far arm in front of the body or behind it, the beard's cut as a drawn curve, the face opening of a cloth turns with the head, every inked copy clipped to its band; the far arm slides behind the body at an even pace over the first 12 degrees). Without it the first pass, to the pixel |
+| after the review: `src/characters/Person.tsx` | three small changes to looks that wait for a yes: the elbow crease of `limbLook: 'formed'` is one short soft line; the shoe of `shoeLook: 'formed'` is shorter from behind; the style field `noLashes` (no lashes even where a look asks for them) |
+| after the review: `src/engine/Lampstand.tsx` | `<LampstandStyle lashes={false}>` sets `noLashes` |
+| after the review: `src/sheets/toptier/people/PeopleDecisionShots.tsx`, `decisionShots.ts` | five more stills (75 now): the second pass of the turn at 32 and at 22 degrees on two shots, and the daughters without lashes |
+| after the review: `docs/decisions/PENDING_SWITCHES.md`, `docs/decisions/make_decision_sheets.py` | a second opinion beside my advice (a table column, a line under each look, blue under each picture); look 3 rewritten and its picture remade; look 6 with and without lashes; the shoe picture made honest; my first three are 10, 9 and 6 |
+| after the review: `04_PEOPLE_DIAGNOSIS.md`, `04_PEOPLE_CARD.md`, `04_skill_fixes/R_round2.fix.txt`, `C_card.fix.txt`, `00_README.md`, the staged files | the back-view row corrected, with what I got wrong; a part "What an independent check changed"; the card's thumb line; the hand planner named for bearers and mourners (R02, R10) |
+| `src/Root.tsx`, once more | my two lines for the page `TurnedStandTest` (seven imports and seven `<Composition>` entries of mine in all) |
 
 ### New
 
@@ -343,9 +656,15 @@ All new behaviour is opt-in. Defaults draw the same pixels as before.
 | `src/engine/motion/RestAttitudes.ts` | three ways free arms rest (hang, a hand at the belt, a hand in the fold of the mantle), chosen by seed, never twins, held 12 to 20 s, changed with one slow eased move; holy figures only hang |
 | `src/sheets/toptier/people/PeopleUpgradeSheet.tsx` | test sheet, nine pages: each new look, today against with the switch (pages 0 to 8 are frames 0, 100, ... 800; page 5 is the eye look under a smile, page 6 the kneeling lap: today, first build, in the person's own cloth; page 7 the rig's own kneel beside the lap; page 8 mourners) |
 | second round: `src/sheets/toptier/people/ProcessionWalkTest.tsx` | ten seconds: a calm walk, the procession walk, a funeral line of three mourners, the procession walk from the side |
-| `src/sheets/toptier/people/decisionShots.ts` | the list of 70 stills for the decision page and the Pro Look comparison (frame N = entry N) |
+| second round, item 14: `src/engine/motion/WalkPlace3.ts` | `lineAt(from, to)` and `routePlace3(cam, at)`: a route on the 3D floor as the shot's own camera sees it |
+| second round, item 14: `src/sheets/toptier/people/DepthWalkTest.tsx` | 19 seconds: three men walk at a still camera (one the old way, two with planted feet), then two cross under a camera that rises |
+| second round, item 15: `src/engine/motion/CarryParty.ts` | several people carry one thing: `carryParty`, `bierSpots`, `leadSide`, `shoulderAt`, `handOnPole`, `carried`; its header holds what four pictures taught |
+| second round, item 15: `src/sheets/toptier/people/BierProcessionTest.tsx` | ten seconds: four bearers and a wrapped body on a stand-in bier walk out of a gate, three mourners behind, the camera travelling with them. The worked example to copy |
+| after the review: `src/sheets/toptier/people/TurnedStandTest.tsx` | 360 frames: six people turned 12 to 70 degrees, first pass and second; the far arm doing six jobs; a slow turn to 60 degrees and a small one to 32. Its header holds what the page taught, the hairline, the seam search and the count that finds a pop in a turn |
+| after the review: `docs/research/TOPTIER_2026-12/04_skill_fixes/V_review.fix.txt` | twelve small skill changes after the review (not applied): which hand of a back view is mirrored, what the three tightened rows count, a body that stands turned, the crease, the shoe from behind |
+| `src/sheets/toptier/people/decisionShots.ts` | the list of stills for the decision page and the Pro Look comparison (frame N = entry N): 70 at first, 75 since the review |
 | second round: `src/characters/CastingLate.ts` | the dress rules of the six later periods, each line with the period card's own letter and a few words that only that card line holds |
-| second round: `docs/research/TOPTIER_2026-12/04_skill_fixes/R_round2.fix.txt` | seven small skill changes for the second round (not applied) |
+| second round: `docs/research/TOPTIER_2026-12/04_skill_fixes/R_round2.fix.txt` | ten small skill changes for the second round (not applied) |
 | `src/sheets/toptier/people/PeopleDecisionShots.tsx` | plays ONE frozen frame of a finished video per frame, as published or with one switch on |
 | `docs/decisions/PENDING_SWITCHES.md` | **the owner's page**: twelve looks, one picture each, what it does, my advice, the risk |
 | `docs/decisions/make_decision_sheets.py` | builds the thirteen pictures in `out/decisions/` from the stills (`--self-test`, `--only NN`); its header gives the render commands |
@@ -362,8 +681,14 @@ All new behaviour is opt-in. Defaults draw the same pixels as before.
 the stills in `out/toptier/people/` (second round: `sheet_p6_kneel.png`, `sheet_p7_kneel_two.png` and the five pages of the later-period cast);
 the probes `out/qa/NicholasVideo_people2_probe.json`, `out/qa/FurnaceVideo_people2_probe.json` and, second round,
 `out/qa/NicholasVideo_people3_probe.json` (frames 495 to 948, made with today's rig: it says what the legs wear).
-Last: the mourners page `out/toptier/people/mourn_d/PeopleUpgradeSheet-0800.png`, the walk clip
+Then: the mourners page `out/toptier/people/mourn_d/PeopleUpgradeSheet-0800.png`, the walk clip
 `out/toptier/people/procession_walk.mp4` and its probe `out/qa/ProcessionWalkTest_probe.json`.
+After the review: the proof stills `out/toptier/people/turned/TurnedStandTest-*.png`, the turn clips
+`out/toptier/people/turned_turn.mp4` (8 s) and `out/decisions/03_turned_T05_clip.mp4` (4 s, for the owner), the remade
+decision pictures (all of `out/decisions/`), and the golden logs `out/qa/golden_2026-12-24_people_<HHMM>.log` (section 6).
+Before it: the clips `out/toptier/people/depth_walk.mp4` (19 s) and `out/toptier/people/bier_procession.mp4` (10 s), their
+probes `out/qa/DepthWalkTest_probe.json` and `out/qa/BierProcessionTest_probe.json`, and the stills in
+`out/toptier/people/bier_d/` (the three earlier tries are in `bier_a`, `bier_b`, `bier_c`).
 
 ### Commits (all by exact path, none pushed)
 
@@ -373,8 +698,11 @@ the cast after the year 500, the wimple, the proof pages · `bd5730d` the solemn
 `src/Root.tsx` · `256a8a0` the probe says what the legs wear · `26d6a32` the walk check · `ca4fa2f` a kneeling man is one
 person in the rig audit · `41a208b` test sheet page 7 · `c78e101` the skill text of the second round as a checked
 package · `5124a1f` the hand-over of the second round · `34f4fd4` a casting card never claims more than its period card ·
-`e14e03a` mourners, the procession page, the mood `solemn` taken out · `33ad5aa` the skill text for them · and the commit
-that holds this page.
+`e14e03a` mourners, the procession page, the mood `solemn` taken out · `33ad5aa` the skill text for them · `715e0f5` the
+hand-over for items 12 and 13 · `c6545b1` feet planted in depth, the test page, the stricter walk check · `94fa511`
+several people carry one thing (the carry helper, the bier page, the bearers' hands) and the leg order on a walk in
+depth · and ONE commit for the whole review round, which also holds this page (its hash is in the session's last
+message and in `git log`; its subject begins "people (top-tier task 4), after the review").
 
 First round:
 
@@ -402,11 +730,11 @@ page and its picture builder, the measured results · and the commit that holds 
 #   latest frozen second, or every still shows the same frame). On EVERY draft with people walk the ONE-PAGE PEOPLE CARD
 #   (docs/research/TOPTIER_2026-12/04_PEOPLE_CARD.md): `qa_rig.mjs` now also warns BOARD-TILT, KNEEL-BOX, EMPTY-GRIP and BACK-VIEW (only
 #   what is IN the picture counts); `qa_acting.py` prints A5 twin arms (WARN over 50 %; the furnace 73 %) and A6 eyes on the lens. The eight
-#   people skills took 128 changes from this task (installed 2026-12-24); eight more wait in docs/research/TOPTIER_2026-12/04_skill_fixes/
+#   people skills took 128 changes from this task (installed 2026-12-24); 23 more wait in docs/research/TOPTIER_2026-12/04_skill_fixes/
 #   (`check_people_fixes.py --check`). Sheet: comp `PeopleUpgradeSheet` (nine pages, one per 100 frames). Limits: 04_HANDOVER.md.
 ```
 
-### (a2) A second block for `CLAUDE.md`, for the second round (28 lines)
+### (a2) A second block for `CLAUDE.md`, for the second round (44 lines)
 
 ```
 #   PEOPLE, SECOND PASS (top-tier task 4, 2026-12-24, all opt-in): (1) PEOPLE AFTER THE YEAR 500: `castPerson` / `castCrowd` also take the six
@@ -423,20 +751,58 @@ page and its picture builder, the measured results · and the commit that holds 
 #   mood of 66 steps a minute was built, read as slow motion and a glide in the picture, and was taken out the same day.
 #   (4) `qa_rig.mjs` follows the PERSON (seed and robe) in every row; `--by-id` is the old way. (5) PRO LOOK: its shading shades a second time
 #   over the light plan and is no longer offered; only `<ProLook {...PRO_LOOK_CRISP}>` (a heavier outer line) is left, OFF, advice no.
-#   (6) THE WALK CHECK (`npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json`; self-test `--self-test`, 18 planted cases) prints one line each
+#   (6) THE WALK CHECK (`npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json`; self-test `--self-test`, 23 planted cases) prints one line each
 #   time a PERSON is on screen and, on a 3D set, takes the recorded camera out exactly (a push-in on a man who stands is no slide; a skate
-#   under a travelling camera is found). Three things it can say: CARRIED = the planted foot travels with the body (this rig cannot plant a
-#   foot in depth: a walk toward or away from the lens, or a front-view walker moved across the floor): with the legs in view a FAIL (frame
-#   from the knees up, or stage it side-on with the planned walk), under a long robe a WARN (look at the hem at the frame it names); RUN =
+#   under a travelling camera is found). It measures a slide along the body's own travel over the floor, in depth too. Three things it can
+#   say: CARRIED = the planted foot travels with the body (a walk toward or away from the lens, or a front-view walker moved across the
+#   floor, with the feet drawn where the body is): with the legs in view a FAIL (plant the feet in depth, (9); or frame from the knees up;
+#   or stage it side-on with the planned walk), under a long robe a WARN (look at the hem at the frame it names, or plant the feet); RUN =
 #   faster than anyone can walk (about 2.4 m/s): the feet are not judged, a run needs its own drawing or the feet out of the picture; a
 #   slide with neither word = the plain skate (the step cycle and the travel disagree: use `planRoute`). `--steps` lists the steps,
-#   `--by-id` is the check as it was. (7) A man who kneels with the drawn lap is ONE figure in the rig audit (41 self-test cases).
+#   `--by-id` is the check as it was. (7) A man who kneels with the drawn lap is ONE figure in the rig audit (54 self-test cases).
 #   (8) MOURNERS (Israel and Judea before the year 500): `castPerson({era, role: 'mourner'})`, or `mourning(look)` on any look, a named one
 #   too (src/characters/Casting.ts; look fields `tornNeck`, `tornUnder`, `ashes`, `barefoot`): the garment torn down from the neckline on the
 #   wearer's left (Gen 37:34; 2 Sam 1:11), bare feet (2 Sam 15:30), the mantle over the head, dust on some heads (2 Sam 1:2), no smile built
 #   into the mouth, NEVER black. A woman's tear shows her under-tunic, never skin (`under: true`). A long beard hides the tear, so such a man
 #   always has the dust. The dress says who they are; the grief is ACTED. The one who does NOT mourn keeps a whole neckline and his sandals.
 #   Proof: comp `PeopleUpgradeSheet` frame 800; `npx tsx tools/qa_cast.ts` (110 checks).
+#   (9) A WALK TOWARD THE CAMERA OR AWAY FROM IT: PLANT THE FEET IN DEPTH. Give the planned walk its route as the picture shows it:
+#   `const at = lineAt(from, to)` (metres on the floor), `{id, pos: at(f.x), render: () => <LampRig {...locoRig(f, {place: routePlace3(cam,
+#   at)})} ... pose="idle" autoPose={false} weight={false} />}` (src/engine/motion/WalkPlace3.ts; `cam` = the shot's camera at THIS frame; in
+#   a 2D shot `placeLine2(a, b, len)`). Each foot is then drawn on its own floor point: measured 0.1 to 0.2 px a frame, against 5.1 on carried
+#   feet. Give `locoRig` nothing beside `place`; `back` on the rig for someone who walks away. This replaces "frame a walk toward the lens
+#   from the knees up" (2026-12-20) wherever the walk is a planned one. Limits: the figure is still the front or back drawing (on a walk at
+#   an angle the bare legs open wide on one step and cross on the next); far away the feet are a few pixels apart (bring the camera
+#   nearer or higher); a child-size figure is not proven. Proof comp `DepthWalkTest`; `npx tsx tools/qa_locomotion.ts` (57 checks).
+#   (10) SEVERAL PEOPLE CARRY ONE THING (a bier, a litter, a beam): `carryParty({t0, x0, to, side, spots})` (src/engine/motion/CarryParty.ts)
+#   plans one walk per carrier at one pace, neighbours on opposite feet. Size the thing to THIS figure (the head is 0.7 m wide: a bed a head
+#   wide, a wrapped body as long as a bearer is tall); draw it THROUGH the drawn shoulders (`shoulderAt`, `carried`); the carrying hand from
+#   the hand planner (`poleGrip`, with a piece of the pole passed as `hold`); everybody
+#   on the LEADING shoulder (`leadSide`); draw the far pole, the farthest carrier, the thing, the near pole, then the others; film it from
+#   HIGH (about 9 m) at about 45 degrees to the way, or the heads hide the load. Worked example to copy: comp `BierProcessionTest` (the bier
+#   there is a stand-in until the prop kit has one).
+```
+
+### (a3) A third block for `CLAUDE.md`, after the review (17 lines)
+
+```
+#   PEOPLE, AFTER AN INDEPENDENT CHECK (top-tier task 4, 2026-12-24; docs/research/TOPTIER_2026-12/merge/04_verify.md): (1) A HAND SEEN FROM
+#   BEHIND: `mirror` only the hand that REACHES, HOLDS or is LAID on something (`trueHand={{r: {mirror: true}}}`, that hand only). A hand that
+#   HANGS keeps the front-view drawing: its thumb is toward the body from the front and from behind, and mirrored it points away (the owner on
+#   Nicholas v5: "his thumb should be facing his body"). In between, look at the thumb. This corrects "on every hand in view" in the Nicholas
+#   v3 line. `qa_rig.mjs` BACK-VIEW says which hand; BOARD-TILT needs the legs in the picture and says a body falling past in a note;
+#   EMPTY-GRIP says two closed hands low at both sides in a note (a fist that is meant takes the shape `fist`); self-test 54 cases.
+#   (2) A BODY THAT STANDS TURNED (still waiting for the owner's yes with `yaw`): always `yaw` WITH `yawStyle="clean"`. The first pass was
+#   built for a turn that passes through the angles; held at 20 to 35 degrees it slices the far arm with a straight line, ends a beard in a
+#   straight cut and lays a veil over the far eye. `clean`: a far arm whose hand is over the body stays whole in front, any other far arm comes
+#   out from behind the body's own outline; the beard's cut is a drawn curve; the face opening of a cloth turns with the head. From 12 up to
+#   about 30 degrees (under 12 a hanging far arm is half-way behind the body); long loose hair (Christ) about 20. A turn we WATCH is quick or
+#   starts on a cut, and is checked by counting the pixels that change from frame to frame: a part that goes in one frame stands above the
+#   frames beside it. Proof comp `TurnedStandTest`. (3) AN INK FILTER LEAVES A ONE-PIXEL LINE: a copy of a drawing
+#   sent through an ink filter shows the last pixel row of its layer (under a hand, across a belt). Clip such a copy, outside its filter, to
+#   the band where the ink is meant to show, and search proof stills for a row of 12 or more pixels that differs from the row above while the
+#   rows above and below are equal. (4) THE DECISION PAGE NOW CARRIES TWO OPINIONS (docs/decisions/PENDING_SWITCHES.md): the builder's and an
+#   independent one. Both would start with 10 (rest), 9 (eyes) and 6 (a full cast; `<LampstandStyle lashes={false}>` if the owner says "no lashes").
 ```
 
 ### (b) Words for the skill router
@@ -485,15 +851,21 @@ FAIL, with the audit as it was before this task and as it is now.
 ### (e) Changes proposed for files I do not own, each with its evidence
 
 1. **`.claude/skills/`, the eight people skills.** The first 128 changes are INSTALLED (the coordinator, `d2b5519`).
-   ROUND TWO waits: seven small changes in `04_skill_fixes/R_round2.fix.txt` (the kneeling lap in the person's own cloth,
-   the procession walk and its mourners in two places, how to read the walk check in two places, what is left of Pro Look and what was
-   measured) and two changed lines of the people card (`C_card.fix.txt`).
+   TWENTY-THREE MORE WAIT, in three fix files. ROUND TWO, ten small changes in `04_skill_fixes/R_round2.fix.txt` (the
+   kneeling lap in the person's own cloth, the procession walk and its mourners in two places, a walk in depth, several
+   people who carry one thing, how to read the walk check in three places, what is left of Pro Look and what was
+   measured). AFTER THE REVIEW, twelve in `V_review.fix.txt` (which hand of a back view is mirrored, in four places;
+   what the three tightened rows count; a closed hand that is meant; the elbow crease; the shoe from behind; a body that
+   stands turned, in two places). And five changed lines of the people card (`C_card.fix.txt`). **Four of them (V01,
+   V04, V05, V07) correct advice that is installed today and can do harm: "mirror both hands of a back view".**
    `python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check` prints
-   `SKILL FIXES: PASS 135 changes in 23 files ...: 8 to apply, 127 already in place; 0 do not fit` and
-   `STAGED TREE skills/: IN STEP, 23 files`. To install: copy the five files of `04_skill_fixes/skills/` that differ from
-   the live ones over `.claude/skills/` (animation-physics `SKILL.md`, `references/03_LOCOMOTION_FALLS_LIFTING.md` and
-   `references/PEOPLE_CARD.md`; motion-lab `SKILL.md`; pro-look `SKILL.md`; the tree is today's live files with the eight
-   changes made, nothing else), or run the same script with `--apply`. I did not try to write under `.claude/` again. My checker crashed for a while this morning because
+   `SKILL FIXES: PASS 150 changes in 23 files from 6 fix file(s): 23 to apply, 127 already in place; 0 do not fit` and
+   `STAGED TREE skills/: IN STEP, 23 files`. To install, ONLY ON THE OWNER'S OWN REQUEST: copy the nine files of
+   `04_skill_fixes/skills/` that differ from the live ones over `.claude/skills/` (animation-physics `SKILL.md`,
+   `references/03_LOCOMOTION_FALLS_LIFTING.md`, `references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md` and
+   `references/PEOPLE_CARD.md`; body-language, motion-lab, pro-look, real-hands and tool-handling `SKILL.md`; the tree is
+   today's live files with the 23 changes made, nothing else), or run the same script with `--apply`. The table of all
+   23 is in `04_skill_fixes/00_README.md`. I did not try to write under `.claude/` again. My checker crashed for a while this morning because
    the shared tool `tools/apply_skill_fixes.py` gained a third return value; it now reads both forms and knows the
    installed state.
 2. **`.claude/hooks/code_check.py`, two new warnings.**
@@ -501,9 +873,12 @@ FAIL, with the audit as it was before this task and as it is now.
      within 10, on a figure that holds nothing. Text: `resting hands typed as a mirror pair: a resting pair is never a mirror image
      (leave the arms free and use rest="natural", or move one hand)`. Evidence: A5 measures mirror arms for 73 % of the furnace's
      screen time and 55 % of Cana's; animation-physics 07 line 44 still teaches the mirror target `l [-104, -218] r [104, -218]`.
-   - A `back` figure with a hand in view and no `trueHand ... mirror`, or with a beard longer than short and no `beardRear` on the
-     look. Text: `back view: give every hand in view trueHand {mirror: true}, and a bearded look beardRear: 'full'`.
-     Evidence: BACK-VIEW found both in two finished videos (section 3 f); the owner corrected this fault in Nicholas v3 and v5.
+   - A `back` figure with a beard longer than short and no `beardRear` on the look. Text: `back view: a bearded look takes
+     beardRear: 'full'`. Evidence: BACK-VIEW found it in the furnace (section 3 f); the owner corrected it in Nicholas v3 and v5.
+   - CORRECTED after the review. I had also proposed: `back view: give every hand in view trueHand {mirror: true}`. Do NOT
+     add that text. It is the advice that turns a hanging thumb away from the body (section 0b, point 1). A code check
+     cannot know whether a typed hand hangs or reaches, so the most it can honestly say is: `back view: look at the thumb
+     side of each hand at full size (mirror only a hand that reaches, holds or is laid on something)`.
 3. **`docs/RULES_CURRENT.md`, four rows** (each is a newer rule that today lives only in CLAUDE.md or in a lesson):
 
    ```
@@ -512,13 +887,19 @@ FAIL, with the audit as it was before this task and as it is now.
    | A look that matters | is a HEAD turn; eyes alone are read only on the face the viewer is already watching | face-acting "Where a person looks" (2026-12-24); Loomis 2008 |
    | Expression timing | the tempo table of face-acting references/TIMING.md (it is what the code plays); biomechanical-acting's 3 to 5 frames is the BROW in a quick reaction | face-acting TIMING.md "Tempo" |
    ```
+   And a fifth row, since item 14 of the second round:
+
+   ```
+   | A walk toward the lens or away from it | a PLANNED walk plants its feet in depth: `locoRig(f, {place: routePlace3(cam, at)})`. The rule of 2026-12-20 (frame such a walk from the knees up) stays only for a walk that is not planned | 04_HANDOVER.md section 0, item 14; animation-physics 03 "A walk toward the camera or away from it"; comp `DepthWalkTest` |
+   ```
 4. **`.claude/skills/frame-critic/references/RIG_AUDIT.md`**, add to the list of rows:
 
    ```
-   WARN BOARD-TILT   the whole body leans 14 to 75 degrees as one straight piece for 0.4 s or more (not a figure lying on the floor, not a body drawn in pieces, not a body whose shoulders have left the picture)
+   WARN BOARD-TILT   the whole body leans 14 to 75 degrees as one straight piece for 0.4 s or more, with its legs in the picture down to the knees (not a figure lying on the floor, not a body drawn in pieces, not a body whose shoulders have left the picture; a tipped body FALLING PAST is said in a note: look at it)
    WARN KNEEL-BOX    the lower piece of a kneeling body is the standing robe squashed (height over width under 0.8): use the drawn lap (kneelSoft) or drawn legs (kneelLegs)
-   WARN EMPTY-GRIP   a gripping hand shape with nothing passed in `hold`, no planned touch within reach and nobody near: the scene drew the thing by itself, so the fingers do not wrap it
-   WARN BACK-VIEW    a back view whose hands in the picture are front-view hands (no `mirror`), or a beard longer than short with no `beardRear`, the jaw in the picture and no hood over it
+   WARN EMPTY-GRIP   a gripping hand shape with nothing passed in `hold`, no planned touch within reach and nobody near: the scene drew the thing by itself, so the fingers do not wrap it (two closed hands low at both sides that mirror each other are said in a note; a fist that is meant takes the shape `fist`)
+   WARN BACK-VIEW    a back view with a hand that REACHES or holds drawn as a front-view hand (it needs `mirror`), or with a hand that HANGS mirrored (it must not be: the thumb is toward the body); a hand between the two is a note: look at the thumb. Or a beard longer than short with no `beardRear`, the jaw in the picture and no hood over it
+   (the three rows above were corrected after the review, section 0b)
    ```
    and one row in `OWNER_EYE_CHECKLIST.md`: `The people card walked, head to feet, on every person at every change of pose (04_PEOPLE_CARD.md part 3)`.
    And one paragraph for the same file, for the second round:
@@ -575,9 +956,15 @@ FAIL, with the audit as it was before this task and as it is now.
     and 1.2 to 1.3 px a frame in two other shots (the new walk check, on the saved probe). The rule of 2026-12-20 already
     says to frame a walk toward the lens from the knees up; the example that every new scene copies does not. Ask the
     owner of that file: frame those shots from the knees up, or give the walker a long robe.
+    **Since item 14 there is a better cure, and the numbers are worse.** Measured in depth, the same three walks slide
+    14.9, 3.4 and 1.8 px a frame. The cure is one option on the walker: `locoRig(f, {place: routePlace3(cam, at)})` with
+    the walker's own line on the floor (`lineAt`), in place of the three numbers it is given now. The owner of that file
+    can copy it from `src/sheets/toptier/people/DepthWalkTest.tsx`.
 12. **`tools/qa_all.py` (not mine): nothing to change.** The row "walk audit" runs the same command. Know only that a
     draft with a bare-legged walk toward the lens now FAILS that row with the word CARRIED, where it used to pass or
-    print nothing. That is intended.
+    print nothing. That is intended. Since item 14 the row is stricter once more: it measures in depth, so a walk
+    STRAIGHT at the lens on carried feet fails too (before, only its sideways part was measured). On the saved probes
+    this changes four videos (the table in section 0, item 14). The cure is in the line it prints.
 13. **Task 5 (`worlds`), the period cards (`src/lore/eras/*.md`, not mine): nothing to change.** Know only that
     `npx tsx tools/qa_cast.ts` now fails when a card line that a dress rule cites loses its words or changes its letter
     (item 11 of section 0). That is intended. The failing line names the rule and the letters the card has now, for
@@ -592,22 +979,45 @@ FAIL, with the audit as it was before this task and as it is now.
     shows a beam carried on the shoulder). And the casting protocol
     (`.claude/skills/object-truth/references/CASTING_PROTOCOL.md`, not mine) could name `mourning()` and the role
     `'mourner'` where it speaks of funerals.
+    **The sizes, since item 15.** My page `BierProcessionTest` carries a stand-in bier, drawn in the page. What it found:
+    size the bier to THIS figure, not to a real person. The bed about a head wide in the picture (0.7 m or a little
+    more), the two poles 2.7 m between the carrying shoulders plus 0.25 m behind the back pair and 0.5 m ahead of the
+    front pair, the wrapped body as long as a bearer is tall (1.75 m) with a head as big as theirs. A kit bier that is
+    drawn between four points in the picture (the four shoulders, from `shoulderAt`) could replace mine line for line;
+    one that is a flat drawing at one place and scale cannot lie on four shoulders under a moving camera.
+15. **Two lines in files I do not own still tell a session to mirror EVERY hand of a back view** (point 1 of the review).
+    Followed on a hand that hangs, they turn its thumb away from the body, against the owner's note on Nicholas v5.
+    - `CLAUDE.md`, the line of 2026-12-23 "NICHOLAS v3", rule (1): "a figure drawn from BEHIND takes
+      `trueHand={{l | r: {mirror: true}}}` on every hand in view". Proposed: "a figure drawn from BEHIND takes
+      `trueHand={{r: {mirror: true}}}` on a hand that REACHES, HOLDS or is LAID on something, that hand only; a hand
+      that HANGS keeps the front-view drawing (thumb toward the body); check the thumb side of both hands at full size".
+    - `.claude/skills/apostolic-shorts/LESSONS.md`, the Nicholas v3 lesson "A FIGURE SEEN FROM BEHIND HAS ITS HANDS THE
+      OTHER WAY ROUND": its sentence "the thumb of a hanging or reaching hand is on the side nearer the body's middle
+      when the palm faces away from us" is right, but the lines before it read as "mirror both". Proposed addition: "A
+      hand that HANGS is not mirrored: it already has its thumb toward the body (Nicholas v5)."
+    Block (a3) above says the same for `CLAUDE.md`.
+16. **A pixel guard for the second pass of the turn.** `tools/qa_golden.mjs` is the coordinator's. Today `yawStyle="clean"`,
+    `limbLook`, `shoeLook`, `gazeLook` and `restLook` are in no golden still, so a later edit to `Person.tsx` could change
+    them unseen. Proposed, when the owner has said yes or no: add frames 30 and 90 of `TurnedStandTest` and pages 2 and 3
+    of `PeopleUpgradeSheet` to the golden list (new stills, so nothing is re-baselined).
 
 ### (f) Found by the new checks in finished videos, NOT fixed (finished videos are not changed)
 
 | Video | Where | What |
 |---|---|---|
-| Nicholas v5 | 31.0 to 34.8 s, the father from behind | his hanging hand is a front-view hand: the thumb is on the outer side (the fault of v3, fixed then on the reaching hand only) |
-| Nicholas v5 | 14.2 to 17.8 s, the hooded Nicholas from behind | his hands have no `mirror` (small on screen) |
+| Nicholas v5 | 31.0 to 31.2 s, the father from behind | CORRECTED after the review: I had named the wrong hand. His hanging right hand is right as drawn. His LEFT hand is already mirrored for the catch that follows, so for a fifth of a second it hangs with the thumb outward. Too short to see |
+| Nicholas v5 | 14.2 to 17.8 s, the hooded Nicholas from behind | CORRECTED after the review: not a fault. Both hands hang with the thumbs toward the body, which is right |
 | The furnace v4 | 2.3 to 3.0 s and 22.2 to 25.0 s, the soldiers from behind | raised palms are front-view hands; a bare jaw under the helmet on men who are bearded from the front |
-| The furnace v4 | 12.5 to 15.3 s, the three friends from behind | hands with no `mirror` (small: 92 px across the shoulders) |
+| The furnace v4 | 12.5 to 15.3 s, the three friends from behind | too small to say (92 px across the shoulders) |
+| The furnace v4 | 28.5 s, the officials before the king | seen while judging the turned bodies: the shadow side of a robe covers the far part of its yellow hem border |
 | The furnace v4 | 22.2 to 24.5 s | the soldier's shovel is drawn by the scene, not passed with `hold`: the fingers do not wrap it |
 | The furnace v4, Cana v5 | whole video | a person's two arms are mirror images for 73 % and 55 % of screen time |
 | Nicholas v5 | 18.4 to 19.3 s, the bride walks in the lane | the walk check, second round: her planted feet travel with her body, about 10 px a frame (a front-view walker moved across the floor). I looked: under her long robe, partly behind the caption, it does not read as a skate |
 | Nicholas v5 | 31.0 to 31.4 s, Nicholas from behind | the same, about 10 px a frame, followed by the camera. I looked: not readable under the robe |
 | Nicholas v5 | 29.6 to 30.2 s, the father bursts out of the door | he moves at about 5 m/s on walking feet: a run drawn as a walk, for half a second, past the lens |
 | Moment v3.1 | 22.4 to 24.9 s, the thief goes in | the step cycle runs while the body eases in and out (3.6 px a frame at the start), and he moves at up to 3.6 m/s in depth. The old check failed this shot too |
-| Daniel | 18.5 to 19.4 s and 29.3 to 31.1 s | small slides of 0.9 and 1.3 px a frame (warnings). The old check saw nobody walk in this video |
+| Daniel | 18.5 to 19.4 s and 29.3 to 31.1 s | small slides of 0.9 and 1.3 px a frame (warnings). The old check saw nobody walk in this video. Measured in depth since item 14: 6.4 and 2.8 px a frame, carried feet on a walk away from the lens and one toward it. I looked at the finished frames: both men wear floor-length robes and the feet are slivers at the hem, so it does not read as a skate |
+| Nicholas v5 | 16.7 to 17.7 s, the father | measured in depth since item 14: his planted feet travel with him, 2.1 px a frame, under a long robe (a warning on a probe that says what the legs wear) |
 
 ---
 
@@ -658,25 +1068,34 @@ which keeps its copy in the session's own results folder outside the repo; both 
 
 | Check | Result |
 |---|---|
-| `npx tsc --noEmit -p .` on the final tree | 0 errors. Ten runs in the first round. Second round: after every edit to a file under `src/`, the last at 10:57 PST, after the last edit under `src/` (the mourning looks, the procession page, the mood taken out) |
-| `GL=angle node tools/qa_golden.mjs` | `RESULT: PASS` five times in the first round. Second round: PASS at 08:40 PST (85 identical, 3 of them within rounding noise, 0 changed, 2 skipped) after every shared-file edit of the round, and PASS at 09:21 PST (85 identical, 2 within rounding noise, 0 changed, 2 skipped) after the probe field; PASS at 10:05 PST (85 identical, 3 within rounding noise, 0 changed, 2 skipped) after the cast letters; and PASS at 11:11 PST (85 identical, 3 within rounding noise, 0 changed, 2 skipped) after the last edits to shared files (the mourning looks in `Person.tsx`, the walk planner, the lap's soles). The 2 skipped are stills of a video whose picture files are not on this PC |
+| `npx tsc --noEmit -p .` on the final tree | 0 errors. Ten runs in the first round. Second round: after every edit to a file under `src/`, at 10:57 PST after the mourning looks, at 11:50 PST after the feet planted in depth, and at 13:06 PST after the last edit under `src/` (the carry helper, the bier page, the leg order) |
+| `GL=angle node tools/qa_golden.mjs` | `RESULT: PASS` five times in the first round. Second round: PASS at 08:40 PST (85 identical, 3 of them within rounding noise, 0 changed, 2 skipped) after every shared-file edit of the round, and PASS at 09:21 PST (85 identical, 2 within rounding noise, 0 changed, 2 skipped) after the probe field; PASS at 10:05 PST (85 identical, 3 within rounding noise, 0 changed, 2 skipped) after the cast letters; PASS at 11:11 PST (85 identical, 3 within rounding noise, 0 changed, 2 skipped) after the mourning looks in `Person.tsx`, the walk planner and the lap's soles; PASS at 12:01 PST (85 identical, 2 within rounding noise, 0 changed, 2 skipped) after the feet planted in depth (`Person.tsx`, `Lampstand.tsx`, `Locomotion.ts`); PASS at 13:03 PST (85 identical, 3 within rounding noise, 0 changed, 2 skipped) with the carry helper and the bier page in the tree; and PASS at 13:15 PST (85 identical, 2 within rounding noise, 0 changed, 2 skipped) after the last edit to a shared file (the leg order on a walk in depth, `Person.tsx`), on the tree as committed. The 2 skipped are stills of a video whose picture files are not on this PC |
 | My tool scripts type-checked by themselves | 0 errors in `qa_walk.ts`, `qa_locomotion.ts`, `qa_cast.ts` after the fixes (section 3 e 10 says what it found) |
-| `node tools/qa_rig.mjs --self-test` | PASS, 41 of 41 cases (36 in the first round) |
-| `npx tsx tools/qa_walk.ts --self-test` | PASS, 18 of 18 planted cases (new) |
+| `node tools/qa_rig.mjs --self-test` | PASS, 54 of 54 cases (36 in the first round, 41 in the second; the 13 new ones are the review's cases, each both ways) |
+| After the review: `npx tsc --noEmit -p .` | 0 errors after every edit under `src/`, the last at 15:46 PST |
+| After the review: `GL=angle node tools/qa_golden.mjs` | PASS three times, each on the tree as it then was: at 14:52 PST after the second pass of the turn, the crease and the shoe from behind; at 15:04 PST after the no-lashes switch; at 15:43 PST after the last edit to a shared rig file (the even pace of the far arm, `src/characters/Turnaround.ts`). Each run: 85 identical (3 within rounding noise), 0 changed, 2 skipped. Logs: `out/qa/golden_2026-12-24_people_1452.log`, `..._1504.log`, `..._1543.log`. After the last run only a comment in the proof page changed |
+| The golden logs of today (point 4 of the review) | `out/qa/golden_2026-12-24.log` (the coordinator's run) and `out/qa/golden_2026-12-24_people_<HHMM>.log` for every run of this session (`ls out/qa/golden_2026-12-24_people_*.log`). Not in git, like everything under `out/` |
+| After the review: every self-test again | all ten at 15:46 to 15:47 PST, on the final code: `qa_rig.mjs --self-test` 54 of 54 · `qa_walk.ts --self-test` 23 of 23 · `qa_locomotion.ts` 57 checks · `qa_cast.ts` 110 checks · `qa_acting.py --self-test` 17 of 17 · `qa_crowd.ts` 600 checks, 0 failed · `qa_poses.ts` PASS · `qa_contact.ts` PASS · `qa_motion_library.ts` 0 FAIL, 31 warn (as before) · `make_decision_sheets.py --self-test` PASS |
+| The turn, watched and measured | `out/toptier/people/turned_turn.mp4` (frames 120 to 359 of `TurnedStandTest`): the count of pixels that change from frame to frame, six people, two turns. Before the repair the far arm of every person whose far arm hangs went in two or three frames (6,389 pixels against 2,700); after it 0 pops on all six. The back of a mantle still steps in at 14 degrees (4,136 to 7,503) |
+| The seam search on the turned-body page | nine stills of `TurnedStandTest`: the first-pass page 2 one-pixel rows (they were there before today); the second-pass pages and the turn frames 0, but for one row that I looked at, a true sliver of neck |
+| The rig audit, old against new, after the review | all 46 saved probes: BACK-VIEW 9 rows to 7, BOARD-TILT 4 to 2, EMPTY-GRIP 20 to 16; every other kind of row and every FAIL the same (35 FAIL before and after) |
+| `npx tsx tools/qa_walk.ts --self-test` | PASS, 23 of 23 planted cases (18 before item 14; the five new ones are walks in depth: carried feet toward the lens and away from it must fail, planted feet must pass, also under a camera that pushes in) |
 | `npx tsx tools/qa_cast.ts` | ALL PASS, 110 checks (35 before; 20 of them for mourners); the three fingerprints of the older eras unchanged; 137 rules marked A or B, each on words that only card lines of that letter hold |
 | The cast, before and after the letters were re-pointed | 651,168 later people: 0 looks differ, 0 fit or approximation differ; 480 casting cards differ, each by the one corrected letter. 3,600 people of the 15 older eras, compared whole: 0 differ. Crowds of 20 in each later period: 0 differ |
-| `npx tsx tools/qa_locomotion.ts` | ALL PASS, 50 checks (48 before): the procession walk is measured (0.51 m a second, the arms still, the walk audit clean), and a mood slower than 78 steps a minute fails |
+| `npx tsx tools/qa_locomotion.ts` | ALL PASS, 57 checks (48 before the round, 50 after item 12): the procession walk is measured (0.51 m a second, the arms still, the walk audit clean), a mood slower than 78 steps a minute fails, and seven checks for the route seen in depth (with no `place` the rig gets no new field) |
+| The walk check on the depth-walk page | `npx tsx tools/qa_walk.ts out/qa/DepthWalkTest_probe.json`: the four walkers with planted feet 0.20, 0.09, 0.10 and 0.10 px a frame; the one kept the old way FAIL 5.14 with CARRIED (the page intends it, so the run ends FAIL) |
+| The walk check on the bier page | `npx tsx tools/qa_walk.ts out/qa/BierProcessionTest_probe.json`: PASS with one note; seven walkers, 300 frames, the worst planted-foot slide 0.00 px a frame for each; the probe and the clip were made again from the code as committed |
 | The walk check on the procession page | `npx tsx tools/qa_walk.ts out/qa/ProcessionWalkTest_probe.json`: PASS, no warning; six walkers, 300 frames, the worst planted-foot slide 0.00 px a frame for each. The same page with the mood `solemn`: PASS with 10 warnings (SLOW-MO and GLIDE on each of five walkers) |
-| The other self-tests that use the walk engine or the cast, after the last edit | `qa_crowd.ts` 600 checks PASS (the worlds session's tool); `qa_poses.ts` PASS; `qa_contact.ts` PASS; `qa_walk.ts --self-test` 18 of 18; `qa_motion_library.ts` 0 FAIL |
+| The other self-tests that use the walk engine or the cast, after the last edit under `src/` (all run again at 13:10 PST) | `qa_crowd.ts` 600 checks PASS (the worlds session's tool); `qa_poses.ts` PASS; `qa_contact.ts` PASS; `qa_motion_library.ts` 0 FAIL; `qa_rig.mjs --self-test` 41 of 41; `qa_locomotion.ts` 57; `qa_walk.ts --self-test` 23 of 23; `qa_cast.ts` 110; `qa_acting.py --self-test` 17 of 17 |
 | `python tools/qa_acting.py --self-test` | PASS, 17 of 17 planted cases |
-| `python docs/decisions/make_decision_sheets.py --self-test` | PASS |
-| `python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check` | PASS, 135 changes in 23 files: 8 to apply, 127 already in place, 0 do not fit; the staged tree is in step. A change block without its END line is caught (planted: FAIL, exit 1). This session wrote nothing under `.claude/` |
+| `python docs/decisions/make_decision_sheets.py --self-test` | PASS (two checks more since the review: every second opinion belongs to a sheet, and a sheet with one prints it) |
+| `python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check` | PASS, 150 changes in 23 files from 6 fix files: 23 to apply (R 10, V 12, the card 1), 127 already in place, 0 do not fit; the staged tree is in step. A change block without its END line is caught (planted: FAIL, exit 1). This session wrote nothing under `.claude/` |
 | Old audit results unchanged, first round | the audit as it was before this task against the new one, on 32 probes in `out/qa` (and seven word-kit pages one edit earlier): no old line lost, the same exit codes |
 | The rig audit by person, old against new | 42 probes: 35 reports identical; FAIL 36 to 35, findings 203 to 200 (held faults became one row with their true length) |
 | A kneeling man is one person, old against new | 42 probes: 38 reports identical; 4 changed (two Nicholas probes, two pages of the touch test) and lost only the false TWIN-POSE row or its figure count; every exit code the same |
 | The walk check, old against new | 13 probes with walkers: 7 identical line by line (the Forgive king rebuild, the Goliath re-cut, both hero-moment tests, two pages of the touch test, the stride test); 6 differ and each was read: the table below |
 | The new probe field, end to end | a fresh probe of Nicholas frames 495 to 948 with today's rig: all three walkers report `legs: robe`; the walk check prints two WARN lines with CARRIED, one ok and one RUN, exit 0. The old way on the same probe: two lines, both ok |
-| Sheets and stills LOOKED AT | all nine pages of `PeopleUpgradeSheet` (pages 6, 7 and 8 in the second round; page 8, the mourners, four times, whole and in doubled crops); six frames and a step strip of the procession page; the five pages of `CastSheetLate`; all thirteen decision pictures at full size, the Pro Look picture again after it was rebuilt; both clips, frame by frame at the moments that differ most; the real frames of the Nicholas walks the walk check names |
+| Sheets and stills LOOKED AT | all nine pages of `PeopleUpgradeSheet` (pages 6, 7 and 8 in the second round; page 8, the mourners, four times, whole and in doubled crops); six frames and a step strip of the procession page; the five pages of `CastSheetLate`; all thirteen decision pictures at full size, the Pro Look picture again after it was rebuilt; both clips, frame by frame at the moments that differ most; the real frames of the Nicholas walks the walk check names; for item 14 four frames of the depth-walk clip's second part and a full-size crop of the back-view man's hands; for item 15 the stills of all four tries, a doubled crop of the party, eight frames six apart, a 24-frame strip of one bearer's legs, and a four-times zoom of two bearers' legs where they cross, before and after the leg order; the real frames of the two Daniel walks |
 | The last eye fix changed no decision picture | the twelve decision stills that have the eye look on, before and after it: 0 pixels differ |
 
 ### The walk check, old against new, on the six probes that differ
@@ -707,9 +1126,17 @@ which keeps its copy in the session's own results folder outside the repo; both 
 
 **Limits of the work**
 
-- **The first 128 skill changes are installed; round two is not.** Seven small changes and two lines of the people card
-  wait in `04_skill_fixes/` (section 3 e 1). Until they are in, the skills do not name `kneelSoft="dressed"`, the
-  procession walk and its mourners, or what was measured about Pro Look.
+- **The first 128 skill changes are installed; the 23 after them are not.** Ten of round two, twelve after the review
+  and five changed lines of the people card wait in `04_skill_fixes/` (section 3 e 1). Until they are in, the skills
+  do not name `kneelSoft="dressed"`, the procession walk and its mourners, a walk in depth, carrying together, what
+  was measured about Pro Look, or `yawStyle="clean"`. AND UNTIL THEN THE INSTALLED SKILLS STILL SAY "mirror both hands
+  of a back view" in four places (V01, V04, V05, V07 correct them): that is the one waiting change that can do harm.
+- **The second opinion has not seen the repaired pictures.** Its "not yet" for look 3 and its "stray tick" for look 12
+  are about the pictures before the repair. Nobody but me has judged the new ones.
+- **Turned bodies have their own limits,** listed in section 0b: long loose hair past about 20 degrees, every head
+  past about 40, the first pass keeps its hairlines, no pixel guard for the second pass.
+- **The shoe from behind was judged on one still** (a soldier at the furnace). Under a long robe from behind I did not
+  look at it.
 - **The later-period people were looked at as still figures on five pages, front view, standing.** Nobody has seen one
   walk, turn, kneel or stand in a set. The wimple is a front-view drawing: I did not look at it on a turned head.
 - **In four of the six later periods many people are stand-ins.** A layman of 1500 to 1950 has a coat, a collar, breeches
@@ -723,8 +1150,11 @@ which keeps its copy in the session's own results folder outside the repo; both 
 - **The planned crowd takes a later period since the worlds session's commit `73be1ae`,** for the casting only: its
   places, business and stories are still the ancient world's (section 3 e 9). I ran their self-test, nothing more.
 - **`kneelSoft="dressed"` was looked at in the held pose only** (five looks, one page), not while the body goes down.
-- **The procession walk was seen on a plain test page only** (front view and side view, a flat ground strip, ten
-  seconds). Nobody has seen it in a set, under a bier or at the shot sizes of Bury.
+- **The procession walk was seen on plain test pages only:** front view and side view on a flat ground strip, and
+  since item 15 under a bier, at 45 degrees, before a plain wall. Nobody has seen it in Bury's own set or light.
+- **A walk in depth and a carried bier have their own limits,** listed with items 14 and 15 in section 0: flat figures
+  that face the camera on a walk at an angle, feet a few pixels apart far away, a stand-in bier, a hidden hand, a
+  camera that must be high.
 - **Mourners were seen standing and walking on test pages only.** Their limits are listed with item 13 in section 0:
   the dress does not act; the tear is small in a wide shot and hidden by a long beard; no tear on a turned body.
 - **The heavier outer line of Pro Look was judged on six stills,** not in motion.
@@ -738,8 +1168,9 @@ which keeps its copy in the session's own results folder outside the repo; both 
 - **Three of the four new looks are small in finished shots.** The shoe and the elbow are a few pixels. The rest attitudes
   act only on arms the scene left free, and finished shots place most arms themselves; for the picture I handed the parked
   arms to the new rest, and the page says so.
-- **BOARD-TILT has not yet caught a true fault in a real video.** Its one real find is right for its story. Its proof is
-  planted cases. No probe exists of the early Nicholas bow that the reviewers named.
+- **BOARD-TILT has not yet caught a true fault in a real video.** Its one find was a bound man dropped behind the
+  flames, whom nobody sees; since the review the check says that in a note. Its proof is planted cases. No probe exists
+  of the early Nicholas bow that the reviewers named.
 - **Nobody has watched any of it in motion.** I judged stills and frame pairs. The two clips were made for the owner; I
   looked at their frames, not at them playing.
 - **Found late and fixed: the eye look under a felt smile.** On a new test page (page 5) a thankful or joyful eye, narrowed
@@ -751,9 +1182,9 @@ which keeps its copy in the session's own results folder outside the repo; both 
 - **KNEEL-BOX does not look at a kneel made with `pose="kneel"`**, the rig's own pool. I looked at that drawing in the
   second round (test sheet page 7): it is not a box, so that is right. It is plain cloth below the hips, though, and no
   check says so.
-- **The walk check measures only the sideways part of a slide** (as before). A foot that slides straight toward or away
-  from the lens moves little in the picture and is not counted; what the eye sees there is the body growing while the
-  feet stay under it, which the CARRIED line names when the body also drifts sideways.
+- **Fixed in item 14: the walk check measured only the sideways part of a slide.** It now measures along the body's
+  own travel over the floor, so a walk straight at the lens on carried feet is found. On a 2D shot with no camera
+  record it still measures in the picture, as before.
 - **The walk check's robe allowance rests on three shots of one video** (Nicholas: the bride, Nicholas from behind, the
   father). I judged stills and neighbouring frames, not the shots playing. If a robed walk toward the lens ever reads as
   skating, change one line of `tools/qa_walk.ts` (`excused`) and the self-test case g.
@@ -773,19 +1204,23 @@ which keeps its copy in the session's own results folder outside the repo; both 
 **What I would do next, in this order**
 
 Done in the second round: Pro Look made fair to judge, the procession walk measured and seen (and a too-slow walk taken
-out again), mourners, the person key for every audit row, the walk check, the kneeling pool looked at.
+out again), mourners, the person key for every audit row, the walk check, the kneeling pool looked at, feet planted in
+depth, and the burial party as a worked example. Done after the review: its five points (section 0b).
 
 Why I stopped here: what is left below needs the owner's yes first (1), belongs to another session's files (2), or is
 for periods and shots that no planned video has yet (3 to 6). I wrote "none of it would change the next video" once
 before, without having read that video's plan, and it was wrong (items 12 and 13). This time I read
 `docs/bury/animatic.json` shot by shot for what its people need. What it asks of the people area exists now: mourners
-and the one who does not mourn, a procession walk and a bearer's load, a hand on the chest and two pairs of hands on a
-net (the hand planner; the touch `haulNet`), a planned walk and the walk check. What it still lacks is two props (2).
+and the one who does not mourn, a procession walk and a bearer's load, a walk toward the camera with planted feet, four
+bearers under one bier, a hand on the chest and two pairs of hands on a net (the hand planner; the touch `haulNet`), a
+planned walk and the walk check. What it still lacks is two props (2).
 
 1. After the owner's yes or no: move each approved entry in `src/engine/Lampstand.tsx`, pin finished videos, golden PASS.
+   If he says yes to turned bodies: `yaw` only with `yawStyle="clean"`, and the first video that uses it is its test.
+   Then long loose hair on a turned head (Christ at 32 degrees), which is the next real fault of that look.
 2. For Bury's funeral: a bier with a wrapped body and a double pipe in the prop kit (the worlds session's files; section
-   3 e 14). Then one worked example in a people file: four bearers, each planned as `procession` with the beam load, the
-   pole on the shoulder and the near hand up on it, the two sides out of step.
+   3 e 14, with the sizes). The worked example of the people side is DONE (item 15), on a stand-in bier; when the kit
+   has a bier, put it in place of the stand-in. Then the flute player: two hands at the mouth, explicit elbows.
 3. Garments for the later periods, in the order the cast self-test prints: a jacket or coat front with a collar over the
    trousers figure (it turns the suits of 1800 to 2000, the coats and the clerical collar from stand-in to near); knee
    breeches with stockings (a coloured lower leg) for men of 1500 to 1800; a brimmed hat and a close cap as head shapes; a

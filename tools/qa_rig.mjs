@@ -18,10 +18,13 @@
 //   WARN ELBOW-UP        elbow above the shoulder with the hand below the elbow
 //   WARN ROW             three or more people standing in an evenly spaced row, all facing the lens
 //   WARN TWIN-POSE       two people holding the same arm pose
-//   WARN BOARD-TILT      the whole standing figure tipped like a plank (a bow or a fall that does not bend at the hips)
+//   WARN BOARD-TILT      the whole standing figure tipped like a plank (a bow that does not bend at the hips); its legs must be in
+//                        the picture; a tipped body FALLING PAST is not counted, it is said in a note (look at it)
 //   WARN KNEEL-BOX       a kneeling body drawn as the standing robe squashed into a box (no knees, no feet)
-//   WARN EMPTY-GRIP      a hand closed as if gripping, with nothing recorded in it and nobody within reach (the 8 longest)
-//   WARN BACK-VIEW       a bearded man from behind without the beard's rear shape, or front-view hands on a back view
+//   WARN EMPTY-GRIP      a hand closed as if gripping, with nothing recorded in it and nobody within reach (the 8 longest); two
+//                        closed hands low at both sides (fists; hands on arm rests) are not counted, they are said in a note
+//   WARN BACK-VIEW       a bearded man from behind without the beard's rear shape; a hand that REACHES or holds drawn as a front-view
+//                        hand; a hand that HANGS drawn mirrored (it keeps the front-view drawing: thumb toward the body)
 // A finding must last a minimum time (per detector) before it is reported, and gives its peak frame.
 import fs from 'fs';
 import path from 'path';
@@ -44,6 +47,14 @@ const FLOOR_VH = 0.85;   // a figure this much shorter than wide is seen through
 const KNEEL_VH = 0.8;    // the lower body's height scale over its width scale (a standing robe 0.95-1.0, a full kneel 0.49-0.51)
 const GRIP_PX = 60, GRIP_NEAR = 0.6, GRIP_OWN = 0.35, GRIP_KEEP = 8;   // px across the shoulders; then shoulder-widths
 const GRIPPING = new Set(['grip', 'hug', 'pinch']);
+// 2026-12-24 (later), after an independent look at every row of the first run (docs/research/TOPTIER_2026-12/merge/04_verify.md):
+const LEG_SEEN = 0.6;   // BOARD-TILT: this share of the line from the feet to the hips must be inside the picture (the knees and up)
+const FLY = 2.5;        // ... and a body whose feet go DOWN the picture faster than this many shoulder widths a second is falling past
+//                         (a walk toward the lens is under 1.5; the bound man dropped into the furnace measured 5 to 7)
+const HANG_DOWN = 0.72, HANG_SIDE = 0.4, OUT_DOWN = 0.55, OUT_SIDE = 0.6;   // a hand from its own shoulder, in shoulder widths: it HANGS /
+//                         it is held up or OUT (measured: hanging hands 0.79 to 0.99 down and under 0.2 out; a hand on its way up 0.58)
+const PAIR_TOL = 0.08;  // two closed hands low at both sides that mirror each other this closely (the king on his throne: 0.00; a
+//                         shovel held low across the body: 0.11)
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
 const len = (v) => Math.hypot(v[0], v[1]);
@@ -55,6 +66,20 @@ const segX = (p1, p2, p3, p4) => {
   return d1 * d2 < 0 && d3 * d4 < 0;
 };
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+// where a hand is, measured from its own shoulder in shoulder widths: [away from the body's middle, down the body].
+// `w` = the figure's shoulder width in px (a turned figure's shoulders come together on screen, so the caller gives it)
+const handRel = (r, sd, w) => {
+  const S = r.scr, H = S['H' + sd], A = S['S' + sd], B = S[sd === 'L' ? 'SR' : 'SL'];
+  if (!H || !A || !B) return null;
+  const d0 = len(sub(A, B));
+  if (!(d0 > 0) || !(w > 0)) return null;
+  const u = [(A[0] - B[0]) / d0, (A[1] - B[1]) / d0];   // from the other shoulder to this one: outward
+  let v = [-u[1], u[0]];                                // square to it ...
+  const dn = S.foot ? sub(S.foot, mid(A, B)) : [0, 1];
+  if (v[0] * dn[0] + v[1] * dn[1] < 0) v = [-v[0], -v[1]];   // ... on the side where the feet are: down the body
+  const d = sub(H, A), W = Math.max(w, d0);
+  return [(d[0] * u[0] + d[1] * u[1]) / W, (d[0] * v[0] + d[1] * v[1]) / W];
+};
 // how squashed a rig is drawn: its hip-to-foot scale on screen over its hip-to-hip scale (1 = not squashed)
 const squash = (r) => {
   const S = r.scr, L = r.local;
@@ -77,6 +102,8 @@ const where = (x) => (x < VW * 0.36 ? 'left' : x > VW * 0.64 ? 'right' : 'centre
 let figureCount = 0;
 const leans = {};   // person -> [{f, a: signed lean, hit}] (BOARD-TILT is decided after the loop: it needs the speed of the lean)
 let recBeard = false, recMirror = false;   // does this probe carry the back-view fields at all?
+// what the rules cannot decide is COUNTED and said in a note (person -> frames), never reported as a row and never dropped in silence
+const flown = new Set(), pairs = {}, unsure = {};
 const headAt = {};   // frame -> rig id -> where that rig's head is on screen (to tell a person PASSING in front of a face from one standing there)
 for (const f of framesSorted) {
   const reps = D.frames[f];
@@ -241,12 +268,17 @@ for (const f of framesSorted) {
       // a body whose shoulders have left the picture cannot be read as a board or as anything else (measured on the furnace:
       // a bound man falling out of the bottom of the frame, behind the flames, was reported for 0.8 s)
       const shY = (S.SL[1] + S.SR[1]) / 2, seen = shY > 0 && shY < VH;
-      (leans[person(g)] ??= []).push({f, a, hit: seen && !lies && Math.abs(a) >= LEAN_MIN && Math.abs(a) <= LEAN_MAX
+      // ... and a board is read from the LEGS in one line with the trunk: the line from the feet to the hips must be in the
+      // picture down to about the knees. Cut at the waist (a medium shot, or a body sinking out of the frame), a lean can as
+      // well be a bend at hips nobody sees (2026-12-24, later: the same furnace man was still reported for 0.5 s)
+      const legIn = Array.from({length: 21}, (_, i) => [S.foot[0] + (up[0] * i) / 20, S.foot[1] + (up[1] * i) / 20]).filter((p) => p[0] >= 0 && p[0] <= VW && p[1] >= 0 && p[1] <= VH).length / 21;
+      (leans[person(g)] ??= []).push({f, a, foot: S.foot, sh: g.shPx, hit: seen && legIn >= LEG_SEEN && !lies && Math.abs(a) >= LEAN_MIN && Math.abs(a) <= LEAN_MAX
         ? warn('BOARD-TILT', g, '', Math.abs(a), `the whole body leans ${Math.abs(a).toFixed(0)}° as one straight piece (a board): a bow or a fall bends at the hips and knees; use a side-view drawing or the kneel / fall poses`) : null});
     }
     // (c) EMPTY-GRIP. The hands are the ones of the piece that draws the arms; a prop on any piece of the figure counts.
     const src = parts.find((q) => q.info.layer === 'arms') ?? g.r;
     if (g.shPx >= GRIP_PX && src.info.layer !== 'body') {
+      const cand = [];
       for (const sd of ['L', 'R']) {
         const shape = src.info['hs' + sd], H = src.scr['H' + sd], O = src.scr[sd === 'L' ? 'HR' : 'HL'];
         if (!GRIPPING.has(shape) || !H || src.info['behind' + sd] || parts.some((q) => q.info['hold' + sd])) continue;
@@ -254,8 +286,16 @@ for (const f of framesSorted) {
         if (O && len(sub(H, O)) <= GRIP_OWN * g.shPx) continue;
         if (contacts.some((p) => len(sub(H, p)) <= GRIP_OWN * g.shPx)) continue;
         if (people.some((q) => q.id !== g.rid && q.pts.some((p) => len(sub(H, p)) <= GRIP_NEAR * g.shPx))) continue;
-        hits.push(warn('EMPTY-GRIP', g, sd, 1, `${src.scr['S' + sd][0] < g.cx ? 'screen-left' : 'screen-right'} hand: a closed hand (${shape}) with nothing recorded in it and nobody within reach: if it holds a thing the scene draws, pass the thing with \`hold\` so the fingers wrap it; if it takes hold of a person, place the hand by its palm on the body`));
+        cand.push(warn('EMPTY-GRIP', g, sd, 1, `${src.scr['S' + sd][0] < g.cx ? 'screen-left' : 'screen-right'} hand: a closed hand (${shape}) with nothing recorded in it and nobody within reach: if it holds a thing the scene draws, pass the thing with \`hold\` so the fingers wrap it; if it takes hold of a person, place the hand by its palm on the body; if the closed hand is meant (a fist; a hand closed on a thing of the set, such as an arm rest), give it the shape \`fist\`, which this row does not count`));
       }
+      // TWO closed hands LOW AT BOTH SIDES that mirror each other are two fists, or two hands closed on a thing of the set (the
+      // arm rests of a throne: the furnace king, 26.0 s, reported as two empty grips until 2026-12-24, later). Nothing can be
+      // seen to be missing from them. Not counted; said once in a note, because one thing carried low between two hands
+      // (a plank, the two poles of a litter) looks the same to this check.
+      const rl = handRel(src, 'L', g.shPx), rr = handRel(src, 'R', g.shPx);
+      if (cand.length === 2 && rl && rr && src.info.hsL === src.info.hsR && rl[1] >= HANG_DOWN && rr[1] >= HANG_DOWN && Math.abs(rl[0] - rr[0]) <= PAIR_TOL && Math.abs(rl[1] - rr[1]) <= PAIR_TOL)
+        pairs[person(g)] = (pairs[person(g)] ?? 0) + 1;
+      else hits.push(...cand);
     }
     // (d) BACK-VIEW, only where the probe records the fields (probes made from 2026-12-24 on)
     if (I.back && g.shPx >= SMALLPX) {
@@ -266,11 +306,28 @@ for (const f of framesSorted) {
       // shot has its jaw and both hands below the frame, and was warned about twice)
       const inPic = (P, low) => !!P && P[0] > 0 && P[0] < VW && P[1] > 0 && P[1] < VH * low;
       const hd = heads[g.r.rid] ?? heads[g.rid], jawSeen = !hd?.scr?.b || inPic(hd.scr.b, 0.9);
-      const front = (sd) => src.info['mir' + sd] === false && !src.info['behind' + sd] && inPic(src.scr['H' + sd], 0.98);
+      // HANDS. The rig draws a figure's two hands as seen from the FRONT. From behind, the hand at the right of the picture is
+      // his real right hand, so a hand whose back or palm we see (one that reaches, holds or is laid on something) must be the
+      // other hand's drawing (`mirror`), or its thumb is on the wrong side. A hand that HANGS is the other case: its thumb is
+      // toward the body from the front AND from behind, so it keeps the front-view drawing, and mirrored its thumb points away
+      // from the body (the owner on Nicholas v5: on a hand that hangs "his thumb should be facing his body"). Until 2026-12-24
+      // (later) this row told every front-view hand of a back view to be mirrored: on Nicholas v5 at 31.0 s it named the
+      // father's hand that was RIGHT (not mirrored, thumb inward) and passed the one that was wrong (mirrored, thumb outward).
+      const shown = (sd) => src.info['mir' + sd] !== undefined && !src.info['behind' + sd] && inPic(src.scr['H' + sd], 0.98);
+      const holds = (sd) => parts.some((q) => q.info['hold' + sd]);
+      const state = (sd) => { const p = handRel(src, sd, g.shPx); return !p ? 'between' : p[1] >= HANG_DOWN && Math.abs(p[0]) <= HANG_SIDE ? 'hang' : p[1] <= OUT_DOWN || Math.abs(p[0]) >= OUT_SIDE ? 'out' : 'between'; };
+      const name = (sd) => `${src.scr['S' + sd][0] < g.cx ? 'screen-left' : 'screen-right'} hand (\`${sd.toLowerCase()}\`)`;
       if (beardShows && !jawHidden && jawSeen && I.brear === 'none')
         hits.push(warn('BACK-VIEW', g, 'beard', 1, 'a bearded man seen from behind without his beard\'s rear shape (`beardRear: \'full\'` on the look): from behind he reads as another man'));
-      if (src.info.layer !== 'body' && (front('L') || front('R')))
-        hits.push(warn('BACK-VIEW', g, 'hands', 1, 'back view with front-view hands: the thumb is on the wrong side (`trueHand={{l: {mirror: true}, r: {mirror: true}}}`)'));
+      if (src.info.layer !== 'body') {
+        const both = ['L', 'R'].filter(shown);
+        const reach = both.filter((sd) => src.info['mir' + sd] === false && state(sd) === 'out');
+        const hung = both.filter((sd) => src.info['mir' + sd] === true && state(sd) === 'hang' && !holds(sd));
+        if (reach.length) hits.push(warn('BACK-VIEW', g, 'reach', 1, `back view, ${reach.map(name).join(' and ')}: a hand that reaches or holds is drawn as a front-view hand. From behind it is his other hand, so the thumb is on the wrong side: \`trueHand={{${reach.map((sd) => `${sd.toLowerCase()}: {mirror: true}`).join(', ')}}}\`. Only that hand: a hand that hangs keeps the front-view drawing`));
+        if (hung.length) hits.push(warn('BACK-VIEW', g, 'hang', 1, `back view, ${hung.map(name).join(' and ')}: a hand that HANGS is mirrored, so its thumb points away from the body. A hanging hand keeps the front-view drawing (thumb toward the body): take \`mirror\` off while it hangs, and put it on from the moment the hand leaves the side`));
+        // between hanging and reaching, or hanging with a thing in it: the rule cannot decide which drawing is right
+        if (both.some((sd) => state(sd) === 'between' || (state(sd) === 'hang' && holds(sd)))) unsure[person(g)] = (unsure[person(g)] ?? 0) + 1;
+      }
     }
   }
   // (b) KNEEL-BOX: the lower piece of a kneeling body, wherever the pairing above put it
@@ -318,6 +375,10 @@ for (const list of Object.values(leans)) {
   list.forEach((x, i) => {
     if (!x.hit) return;
     const near = [list[i - 1], list[i + 1]].filter((y) => y && Math.abs(y.f - x.f) <= every * 2);
+    // a tipped body whose feet go DOWN the picture fast, before this frame and after it, is falling past (the bound man dropped
+    // into the furnace, hidden by the flames, was reported for 0.5 s). The probe does not record what the scene draws in front
+    // of a person, so the check cannot say whether such a fall is seen: it is not counted, and said in a note to look at.
+    if (near.length && near.every((y) => (y.foot[1] - x.foot[1]) / ((y.f - x.f) / fps) > FLY * x.sh)) { flown.add(x.hit.key); return; }
     if (near.every((y) => Math.abs(y.a - x.a) / (Math.abs(y.f - x.f) / fps) <= LEAN_RATE)) hits.push(x.hit);
   });
 }
@@ -422,6 +483,10 @@ if (extra.size) {
   findings.splice(0, findings.length, ...findings.filter((x) => !extra.has(x)));
   notes.push(`EMPTY-GRIP: ${extra.size} more, shorter, not listed (the ${GRIP_KEEP} longest are)`);
 }
+const held = (o, min) => Object.values(o).filter((c) => (c * every) / fps >= min - 1e-6).length;
+if (flown.size) notes.push(`BOARD-TILT: ${flown.size} tipped ${flown.size === 1 ? 'body' : 'bodies'} FALLING PAST not counted (the feet go down the picture faster than ${FLY} shoulder widths a second). Look at it once: a fall that is seen bends at the hips and knees`);
+if (held(pairs, MIN_S['EMPTY-GRIP'])) notes.push(`EMPTY-GRIP: ${held(pairs, MIN_S['EMPTY-GRIP'])} figure(s) with two closed hands low at both sides not counted (two fists, or two hands on a thing of the set). Look once: if they carry one thing between them, pass it with \`hold\``);
+if (held(unsure, MIN_S['BACK-VIEW'])) notes.push(`BACK-VIEW hands: ${held(unsure, MIN_S['BACK-VIEW'])} figure(s) with a hand between hanging and reaching, or hanging with a thing in it. The rule cannot decide: look at the thumb (toward the body on a hand that hangs; \`mirror\` once it reaches or holds)`);
 const missing = [!recBeard && 'beard', !recMirror && 'hands'].filter(Boolean);
 if (missing.length) notes.push(`back-view checks${missing.length === 1 ? ` (${missing[0]})` : ''}: not recorded in this probe (made before 2026-12-24)`);
 findings.forEach((x) => { x.msg = `${x.who === 'group' ? '' : x.who + ' — '}${x.what}${x.n > 1 ? ` (${x.n} figure-shots like this)` : ''}`; });
@@ -488,7 +553,7 @@ function selfTest() {
     const a = (lean * Math.PI) / 180, to = ([u, v]) => { const p = u * k, q = v * k * sy; return [x + p * Math.cos(a) - q * Math.sin(a), y + p * Math.sin(a) + q * Math.cos(a)]; };
     const scr = (pts) => Object.fromEntries(Object.entries(pts).map(([n, p]) => [n, to(p)]));
     const I = {seed: 1, x, y, scale: k, flip: false, back: false, turn: 0.3, pitch: 0, tilt: 0, pose: 'idle', layer: 'all', hands: true, holdL: false, holdR: false, hsL: 'relaxed', hsR: 'relaxed',
-      build: 1, round: true, nat: true, behindL: false, behindR: false, elb: false, hang: 0, walking: false, hideBelow: false, robe: '#5A4030', skin: '#C89468', beard: 'medium', brear: 'full', mirL: true, mirR: true, ...info};
+      build: 1, round: true, nat: true, behindL: false, behindR: false, elb: false, hang: 0, walking: false, hideBelow: false, robe: '#5A4030', skin: '#C89468', beard: 'medium', brear: 'full', mirL: false, mirR: false, ...info};
     for (const n of Object.keys(I)) if (I[n] === undefined) delete I[n];   // as JSON does
     const H = {c: [0, -545], r: [125, -545], t: [0, -670], b: [0, -420]};
     return [{rid, part: 'rig', op: 1, info: I, scr: scr(L), local: L},
@@ -507,6 +572,10 @@ function selfTest() {
     ['... with a new rig id every other frame (parallel tabs)', probe(20, (i) => rig({rid: `r${i % 2}`, lean: 25})), ['BOARD-TILT']],
     ['... tipped the other way', probe(20, () => rig({lean: -40})), ['BOARD-TILT']],
     ['... tipped, but the shoulders are below the frame', probe(20, () => rig({lean: 25, y: 2600})), []],
+    ['... cut at the waist by the frame: the legs are not seen', probe(20, () => rig({lean: 25, y: 2330})), [], {noNote: 'BOARD-TILT'}],
+    ['... cut at the ankles: the knees and up are seen', probe(20, () => rig({lean: 25, y: 1990})), ['BOARD-TILT']],
+    ['... a tipped body falling past (the furnace: dropped behind the flames)', probe(20, (i) => rig({lean: 23, y: 900 + i * 81})), [], {note: 'FALLING PAST'}],
+    ['... a tipped walker coming at the lens (1.2 shoulder widths a second)', probe(20, (i) => rig({lean: 25, y: 1100 + i * 32})), ['BOARD-TILT'], {noNote: 'BOARD-TILT'}],
     ['... a 10 degree lean', probe(20, () => rig({lean: 10})), []],
     ['... a lean that passes in 0.2 s', probe(20, (i) => rig({lean: i === 8 || i === 9 ? 20 : 0})), []],
     ['... a fall passing through at 120 degrees a second', probe(20, (i) => rig({lean: Math.min(90, i * 12)})), []],
@@ -526,6 +595,10 @@ function selfTest() {
     ['... on a planned touch (a jar, a rope)', probe(20, () => { const r = rig(grip); return [...r, {rid: 't', part: 'contact', info: {}, scr: {c: r[0].scr.HR}, local: {c: [0, 0]}}]; }), []],
     ['... for 0.3 s only', probe(20, (i) => rig(i > 4 && i < 8 ? grip : {})), []],
     ['... a figure 50 px wide', probe(20, () => rig({...grip, k: 0.265})), []],
+    ['two closed hands low at both sides (the furnace king on his throne)', probe(20, () => rig({info: {hsL: 'grip', hsR: 'grip'}, local: {HL: [-156, -238], HR: [156, -238]}})), [], {note: 'two closed hands'}],
+    ['... one of them further out (a shovel held low across the body)', probe(20, () => rig({info: {hsL: 'grip', hsR: 'grip'}, local: {HL: [-128, -245], HR: [98, -260]}})), ['EMPTY-GRIP'], {noNote: 'two closed hands'}],
+    ['... both held up (two grips at chest height)', probe(20, () => rig({info: {hsL: 'grip', hsR: 'grip'}, local: {HL: [-150, -330], HR: [150, -330]}})), ['EMPTY-GRIP'], {noNote: 'two closed hands'}],
+    ['... two fists named as fists (never counted, no note)', probe(20, () => rig({info: {hsL: 'fist', hsR: 'fist'}, local: {HL: [-104, -218], HR: [104, -218]}})), [], {noNote: 'EMPTY-GRIP'}],
     ['ten men with empty grips: eight are listed', crowd(10), ['EMPTY-GRIP'], {count: 8, note: 'EMPTY-GRIP: 2 more'}],
     ['a bearded man from behind, no rear beard', probe(20, () => rig({info: {...back, brear: 'none'}})), ['BACK-VIEW'], {says: 'beardRear'}],
     ['... with the rear beard drawn', probe(20, () => rig({info: back})), [], {noNote: 'back-view'}],
@@ -534,7 +607,12 @@ function selfTest() {
     ['... a long beard under a hood', probe(20, () => rig({info: {...back, beard: 'long', head: 'mantle', brear: 'none'}})), []],
     ['... a long beard under a plain band', probe(20, () => rig({info: {...back, beard: 'long', head: 'band', brear: 'none'}})), ['BACK-VIEW'], {says: 'beardRear'}],
     ['... the same look seen from the front', probe(20, () => rig({info: {brear: 'none', mirL: false, mirR: false}})), []],
-    ['a back view with front-view hands', probe(20, () => rig({info: {...back, mirL: false, mirR: false}})), ['BACK-VIEW'], {says: 'thumb'}],
+    ['a back view, both hands hang, front-view drawings (right as drawn)', probe(20, () => rig({info: {...back, mirL: false, mirR: false}})), [], {noNote: 'BACK-VIEW'}],
+    ['... a front-view hand that reaches', probe(20, () => rig({info: back, local: {HR: [150, -330]}})), ['BACK-VIEW'], {says: 'r: {mirror: true}'}],
+    ['... the same reaching hand, mirrored', probe(20, () => rig({info: {...back, mirR: true}, local: {HR: [150, -330]}})), [], {noNote: 'BACK-VIEW'}],
+    ['... a mirrored hand that hangs (Nicholas v5, 31.0 s: thumb outward)', probe(20, () => rig({info: {...back, mirL: true}})), ['BACK-VIEW'], {says: 'HANGS'}],
+    ['... a front-view hand half-way up (the rule cannot decide)', probe(20, () => rig({info: back, local: {HR: [140, -285]}})), [], {note: 'look at the thumb'}],
+    ['... a hanging hand with a thing in it (the rule cannot decide)', probe(20, () => rig({info: {...back, holdL: true}})), [], {note: 'look at the thumb'}],
     ['... both of them hidden behind the body', probe(20, () => rig({info: {...back, mirL: false, mirR: false, behindL: true, behindR: true}})), []],
     ['... over a shoulder: the jaw and both hands are below the frame', probe(20, () => rig({y: 2700, info: {...back, brear: 'none', mirL: false, mirR: false}})), []],
     ['a back view in an older probe (fields not recorded)', probe(20, () => rig({info: {...back, ...old}})), [], {note: 'back-view checks: not recorded in this probe'}],

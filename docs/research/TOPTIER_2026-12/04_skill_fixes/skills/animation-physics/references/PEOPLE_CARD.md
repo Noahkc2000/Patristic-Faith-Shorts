@@ -21,10 +21,10 @@ cannot find one in its skill, those changes are not applied yet, and this card i
 ## 2. On the draft, by tool (all read the probe: `GL=angle node tools/probe_scene.mjs <Comp> --every 3`)
 | Run | It must show |
 |---|---|
-| `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8` | no FAIL. Look at every WARN picture: the elbow rows, BOARD-TILT (a body tipped 14 degrees or more as one straight piece), KNEEL-BOX (a kneel that is a box on a bell), EMPTY-GRIP (a closed hand with nothing in it), BACK-VIEW (a back view without `beardRear` or mirrored hands) |
+| `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8` | no FAIL. Look at every WARN picture: the elbow rows, BOARD-TILT (a body tipped 14 degrees or more as one straight piece), KNEEL-BOX (a kneel that is a box on a bell), EMPTY-GRIP (a closed hand with nothing in it), BACK-VIEW (a back view without `beardRear`; a reaching hand that is not mirrored; a hanging hand that is). Read the NOTES under the counts too: what the check cannot decide (a tipped body falling past, two closed hands low at both sides, a back-view hand half-way up) is said there, to look at |
 | `python tools/qa_acting.py out/qa/<Comp>_probe.json` | idle hands 40 % of screen time at most; clasped at the waist in ONE shot at most; twin arms (A5) 50 % at most; eyes on the lens (A6) 60 % at most |
 | `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>` | no covered hand, no mitten, no hand off its object |
-| `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (probe `--every 1` over the walk) | planted feet do not slide; a line that says CARRIED or RUN names a frame to look at |
+| `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (probe `--every 1` over the walk) | planted feet do not slide; a line that says CARRIED or RUN names a frame to look at. CARRIED on a walk toward the camera or away from it has a cure: plant each foot on its own floor point, `locoRig(f, {place: routePlace3(cam, at)})` (src/engine/motion/WalkPlace3.ts) |
 | `npx tsx tools/qa_contact.ts <probe of the touch>` | a touching hand stays on its thing |
 | `npx tsx tools/qa_arm_targets.ts` | every typed hand target can be reached; no elbow in the torso |
 
@@ -38,7 +38,7 @@ A WARN is looked at, never only listed: fix the video, or say in one line why it
 | Mouth | It moves on his OWN words only. Troubled people do not smile. |
 | Shoulders | Round, at the edge of the torso; they rise with a raised arm; the two are not level twins. |
 | Arms | An elbow is a bend in ONE limb, down and at the side. No chicken wing. No arm through the thing it holds. |
-| Hands | Four fingers and a thumb. Palm or back chosen on purpose. A hanging hand shows its back or thumb edge. A grip is ON something. |
+| Hands | Four fingers and a thumb. Palm or back chosen on purpose. A hanging hand shows its back or thumb edge, the thumb toward the body, from the front AND from behind (from behind, `mirror` only the hand that reaches or holds). A grip is ON something. |
 | Trunk | It leans as hips, back and neck together; past about 25 degrees it is a new drawing. |
 | Legs, feet | A kneel shows knees and feet (`kneelSoft="dressed"` for a robe, `kneelLegs` for a short tunic). Feet on the floor. Shoes of one family, one colour per person. |
 | Cloth | It follows the body late and never leads it. Nothing rises above a holy head. |
@@ -55,7 +55,7 @@ A WARN is looked at, never only listed: fix the video, or say in one line why it
 - Twin arms, measured on our own videos: Goliath re-cut 6 %, Nicholas 36 %, Cana 55 %, the furnace 73 % of screen time.
 
 ## 5. Waiting for the owner's yes: do NOT switch on
-Step length and robe opening · Pro Look shading · turned bodies (`yaw`) · bodies that bend (`stance`) · age lines and teeth ·
+Step length and robe opening · Pro Look shading · turned bodies (`yaw`, always with `yawStyle="clean"`) · bodies that bend (`stance`) · age lines and teeth ·
 women's hair, lashes and child bodies · proportions and the adult face · cloth · and the four of 2026-12-24: eyes that show
 where they look (`gaze`), rest attitudes (`rest`), the formed shoe (`shoes`), the formed limb (`limbs`).
 One picture, one sentence and a recommendation for each: `docs/decisions/PENDING_SWITCHES.md`.

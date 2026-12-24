@@ -52,4 +52,9 @@ export const DECISION_SHOTS: DecisionShot[] = [
   S('A_proI4', 'furnace', 10.5, 'proI4'), S('A_proL4', 'furnace', 10.5, 'proL4'), S('A_proC6', 'furnace', 10.5, 'proC6'),
   S('B_proI4', 'furnace', 19.0, 'proI4'), S('B_proL4', 'furnace', 19.0, 'proL4'), S('B_proC6', 'furnace', 19.0, 'proC6'),
   S('N_proL4', 'cana', 41.0, 'proL4'), S('F_proL4', 'nicholas', 19.45, 'proL4'), S('M_proL4', 'nicholas', 38.5, 'proL4'), S('G_proL4', 'cana', 28.0, 'proL4'),
+  // 70 to 73, turned bodies again (2026-12-24, after an independent check found the far arm sliced by a straight line):
+  // the second pass `yawStyle="clean"` at 32 degrees and at 22 degrees, on the same two shots
+  S('C_yawC', 'furnace', 28.5, 'yawC'), S('F_yawC', 'nicholas', 19.45, 'yawC'), S('C_yawD', 'furnace', 28.5, 'yawD'), S('F_yawD', 'nicholas', 19.45, 'yawD'),
+  // 74: the full cast with the lashes left off (`<LampstandStyle lashes={false}>`), for the owner's "yes to 6, no lashes"
+  S('F_castNoLash', 'nicholas', 19.45, 'castNoLash'),
 ];

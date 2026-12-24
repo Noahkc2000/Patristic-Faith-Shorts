@@ -101,10 +101,10 @@ but written only in CLAUDE.md. They now live in references/03 "FOLDED BODIES AND
 
 | Row | It fires when | Measured on our videos |
 |---|---|---|
-| BOARD-TILT | a body leans 14 to 75 degrees as ONE straight piece for 0.4 s or more | the furnace 2.4 to 3.3 s: a man thrown as one straight 23-degree piece |
+| BOARD-TILT | a body leans 14 to 75 degrees as ONE straight piece for 0.4 s or more, with its legs in the picture down to the knees. A tipped body FALLING PAST (its feet go down the picture faster than 2.5 shoulder widths a second) is not counted: the check says it in a note, look at it | no row on a finished video since 2026-12-24 (later). Its one catch, the furnace 2.5 to 3.0 s, was a bound man dropped behind the flames, where nobody sees him. Two test pages give it |
 | KNEEL-BOX | a kneeling figure is drawn as a body with its lower part hidden and is wider than it is tall | the Forgive king rebuild and the hero-moment test (ratio 0.48 to 0.51; a standing figure is 0.94 to 1.00) |
-| EMPTY-GRIP | a hand is closed (`grip`, `hug`, `pinch`) with no `hold` for 0.5 s or more | five cases in the four newest videos, all things the scene draws beside the hand |
-| BACK-VIEW | a bearded figure is seen from behind without `beardRear`, or a back-view hand is not mirrored | needs a probe made on or after 2026-12-24 |
+| EMPTY-GRIP | a hand is closed (`grip`, `hug`, `pinch`) with no `hold` for 0.5 s or more. TWO closed hands low at both sides that mirror each other (two fists; two hands on the arm rests of a throne) are not counted: the check says them in a note, look once. A fist that is meant takes the shape `fist`, which is never counted | four cases in the four newest videos, all things the scene draws beside the hand (the fifth, the furnace king at 26.0 s, was two hands closed on his throne's arm rests) |
+| BACK-VIEW | a bearded figure is seen from behind without `beardRear`; a back-view hand that REACHES or holds is drawn as a front-view hand (it needs `mirror`); a back-view hand that HANGS is mirrored (it keeps the front-view drawing, thumb toward the body). A hand between the two is said in a note: look at the thumb | needs a probe made on or after 2026-12-24. The furnace: the soldiers' pushing hands, 2.3 to 3.0 s (true). Nicholas v5: no row on its hanging hands, which are right as drawn |
 
 LIMITS: a long robe that kneels through `CharacterRig` records no kneel and is not caught; a thing drawn by the scene next
 to a closed hand is reported until it is passed as `hold`; the rows read the rig's numbers, not the pixels.

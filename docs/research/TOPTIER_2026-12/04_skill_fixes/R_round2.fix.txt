@@ -1,7 +1,8 @@
 People skills: ROUND TWO (top-tier task 4, 2026-12-24, after the first 128 changes were installed in commit d2b5519).
-Format: top of tools/apply_skill_fixes.py. Eight small changes for what was built after that install: the kneeling lap in
-the person's own cloth, the procession walk and the mourners who walk in it, how to read the walk check, and what was
-measured about Pro Look. Nothing is deleted.
+Format: top of tools/apply_skill_fixes.py. Ten small changes for what was built after that install: the kneeling lap in
+the person's own cloth, the procession walk and the mourners who walk in it, a walk toward the camera with its feet
+planted in depth, several people who carry one thing, how to read the walk check, and what was measured about Pro Look.
+Nothing is deleted.
 Check: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check
 (The one-page people card changes by one line too; that change rides in C_card.fix.txt, made by --make-card.)
 
@@ -42,10 +43,96 @@ the wearer's left, down to the heart (keriah: Gen 37:34; 2 Sam 1:11; the later w
 the first century); a woman's tear shows her under-tunic, never skin (`under: true`; the same rule); bare feet (2 Sam 15:30;
 Ezek 24:17); the mantle over the head on most; dust on the head on some (2 Sam 1:2; Job 2:12); no smile built into the
 mouth. NEVER black (later and Western). The dress only says who these people are: the grief is ACTED (a face cue; the story
-poses `beatBreast`, `tearGarment`). A long beard hides the tear, as it would in life, so such a man always has the dust.
+poses `beatBreast`, `tearGarment`). On a walk the hands act it too, and they come from the hand planner: a closed hand on
+the breast, `oneHand('r', [40, -356], {kind: 'fist', palm: [90, -72]})` (beating the breast in grief: said outright in
+Luke 23:48 and 18:13, Nahum 2:7, Isaiah 32:12; the Greek word for the mourning women of Luke 23:27 and 8:52 means the
+same act; strong for the act); clasped hands at the chest, `claspedHands([0, -338], 'l')`
+(our choice, no verse); one mourner in three with still hands, so the group is not a row of one gesture. A hand laid on
+the head (2 Sam 13:19; Jer 2:37) is NOT drawn: this figure's arm does not reach the top of its own big head, and a
+mourner's head is under the mantle. Mind the size of the shot: a chest gesture placed for a close shot (y -330) sits at
+the BELT in a wide one, and the rig audit reads it as a hand on the hip; in a wide shot the breast is near y -356.
+A long beard hides the tear, as it would in life, so such a man always has the dust.
 The tear reads beside a short or medium beard from a medium shot inward: put such a man where the camera looks. The one who
 does NOT mourn keeps a whole neckline and his sandals: that contrast is what the viewer reads. Not for a holy figure drawn
 after an icon, and not for the dead. Proof page: comp `PeopleUpgradeSheet`, frame 800. Check: `npx tsx tools/qa_cast.ts`.
+>>>>>>> END
+
+### insert_after | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | R08 a walk toward the camera or away from it
+<<<<<<< ANCHOR
+## REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)
+======= TEXT
+
+**A walk toward the camera or away from it (2026-12-24): plant the feet in depth.** A planned walk used to plant its feet
+only ACROSS the picture. In a walk at the lens the feet were drawn where the body is, so each "planted" foot rode along
+with the body (the walk check: `CARRIED`), and the rule was to frame such a walk from the knees up. Now the scene tells
+the planner where the route lies in the picture, and each foot is drawn on its own floor point:
+
+    const at = lineAt(from, to);            // the route on the floor: rig units along it -> metres [x, y, z]
+    const f = routeAt(route, t);
+    {id, pos: at(f.x), render: () =>
+      <LampRig {...locoRig(f, {place: routePlace3(cam, at)})} look={...} t={t} seed={n} pose="idle" autoPose={false} weight={false} />}
+
+(`src/engine/motion/WalkPlace3.ts`. `cam` is the shot's own camera at THIS frame, so a camera that moves is fine. A shot
+drawn in 2D: `placeLine2(a, b, len)` from two marks read off the picture, a = {x, y, scale} of the figure standing at the
+route's start, b at its end.) Give `locoRig` nothing beside `place`: the figure's place and size come from it. Plan the
+route as always, so styles, moods, loads, stops and `followRoute` all work; `back` on the rig for someone who walks away.
+What changes in the picture: the foot nearer the camera is drawn lower and its bare leg longer, the farther one higher;
+the hem of a long robe follows the nearer foot down, so no floor shows between hem and shoe; the hips' dip no longer moves
+a planted bare foot (it used to ride the hips, about 10 units up and down); the leg, or under a long robe the shoe,
+whose foot stands farther from the camera is drawn first, so where two legs cross the near one lies over the far foot;
+the arms swing toward and away from the lens, which is a little up and down in the picture and never into the body; the
+head turns by the walk's sideways share ON THE FLOOR, so a man who walks straight at the lens from one side of the
+picture keeps his face to it.
+Measured on the proof page (comp `DepthWalkTest`, 19 seconds: three men walk at a still camera, then two cross under a
+camera that rises): planted feet slide 0.1 to 0.2 px a frame; the same walk on carried feet 5.1 px a frame.
+Limits, so nobody expects more: the figure is still the front or the back drawing, so such a walk reads by its feet, its
+growing size and the floor, not by a turning body; on a walk at an angle the bare legs open wide on one step and cross
+on the next (the feet follow the way, the drawn hips face the camera); the two feet stand about 20 px apart, up and
+down, at 8 m from a camera at eye height and 10 px at 12 m (true, but hard to see: bring the camera nearer or higher
+when the walk matters); a figure drawn smaller than the standard (a child) is not proven yet.
+On every draft with such a walk: probe every frame and run the walk check. It measures in depth since the same day.
+>>>>>>> END
+
+### insert_after | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | R10 several people carry one thing
+<<<<<<< ANCHOR
+On every draft with such a walk: probe every frame and run the walk check. It measures in depth since the same day.
+======= TEXT
+
+**Several people carry ONE thing (a bier, a litter, a beam, a pole with a load; 2026-12-24).** The people side is
+`carryParty({t0, x0, to, side, spots})` (src/engine/motion/CarryParty.ts): one planned walk for each carrier, all at the
+same pace to the last digit, so the thing they share is never stretched. They keep one beat, each on the other foot from
+his neighbour. The walk is `procession` under a shared load (on this figure 0.42 m a second, 78 steps a minute). Each
+carrier is drawn with his feet planted in depth (the paragraph above). People who walk behind take
+`followRoute(party.men[i].plan, {gap, lag, style})`: they keep the carriers' speed with their own step.
+Six things the proof page taught, each seen in a picture before it was fixed:
+- SIZE THE THING TO THIS FIGURE. The head is 0.7 m wide, wider than the shoulders. A bier of true width (0.55 m) with a
+  body of real proportions was a toy stretcher between the heads. What is carried is sized to the drawn people: a wrapped
+  body as long as a bearer is tall, with a head as big as theirs; a bed a head wide; the shoulders 2.7 m apart along it
+  (`bierSpots(len, half)`).
+- DRAW THE THING THROUGH THE DRAWN SHOULDERS (`shoulderAt`), never projected by itself. The figures are flat and face the
+  camera while the party walks at an angle, so a pole projected truly lands 15 to 63 rig units beside the shoulder.
+  `carried(feet)` takes the lean and the sideways sway out, so the shoulders stay on those points.
+- THE CARRYING HAND COMES FROM THE HAND PLANNER, AND THE POLE IS IN IT. `poleGrip(side, direction, {build, ahead})` gives
+  a shaft hold at the pole's own angle: spread `rigProps(grip.plan)` on the rig, and pass a short piece of the pole as
+  `hold={{[side]: <piece angle={grip.angle} />}}`, so the fingers are drawn OVER the pole and the rig knows the hand is
+  full. With a bare `grip` shape and no `hold` the first proof page broke two checks at once: the rig audit said
+  EMPTY-GRIP on all four bearers and the acting check counted idle hands at 100 %. With the planner: no such row, 0 %.
+  (`handOnPole` is the plain point on the pole, for a hand that only steadies it.)
+- ALL ON THE LEADING SHOULDER, as the picture shows it (`leadSide`). On the shoulder toward the thing, a pole lay across
+  a chest.
+- THE ORDER OF DRAWING: the far pole, the FARTHEST carrier, the thing, the near pole, then the other carriers. So every
+  pole passes behind a head and every hand is over its pole. All of it is one entry of `characters`; an entry that draws
+  nothing (`render: () => null`) gives each carrier his floor shadow. Do not draw the far man's arm once more over the
+  thing: on a wrapped body it read as an arm coming out of the wrapping. His carrying hand may be hidden by a tall load;
+  that is the smaller fault.
+- A HIGH CAMERA, AT ABOUT 45 DEGREES TO THE WAY. From 5 m up the load and the far man's head lay on top of each other,
+  and the near man's head hid the rest. From 9 m up and 12 m back all four carriers and the load read. Straighter at the lens the back
+  pair hides behind the front pair; more across the picture the party is too wide for the tall frame.
+Measured on the proof page (comp `BierProcessionTest`, ten seconds: four bearers and a wrapped body on a bier walk out of
+a gate, three mourners behind, the camera travelling with them): seven walkers, every planted foot 0.00 px a frame.
+Limits: the bier on that page is a plain stand-in (a bier and a double pipe belong to the prop kit); the party walks one
+straight way at one pace; on a walk at an angle the bare legs open wide on one step and cross on the next (the limit
+of the paragraph above); nothing checks that the thing you draw clears the heads: look.
 >>>>>>> END
 
 ### replace | .claude/skills/animation-physics/SKILL.md | R03 the procession walk, named where the planned walk is named
@@ -73,6 +160,24 @@ who stands still is not a slide, and a walker who skates under a travelling came
 - A slide with neither word is the plain skate: the step cycle runs at another speed than the body, mostly where a move
   eases in or out. Use the planned walk (`planRoute`), which lays the footprints first.
 `--steps` lists every step that slid; `--by-id` is the check as it was before that day; `--self-test` runs its planted cases.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | R09 CARRIED has a cure now
+<<<<<<< OLD
+- `CARRIED`: the planted foot travels with the body. This rig cannot plant a foot in depth, so a walk toward or away from
+  the lens, and a front-view walker who is moved across the floor, carry their feet. With the legs in view (a short tunic,
+  trousers) that is a FAIL: frame the walk from the knees up, or stage it side-on with the planned walk. Under a long robe
+  it is a WARN: look at the hem and the shoe tips against the floor at the frame it names. A robed figure that is moved
+  while it does not walk at all is a FAIL (it glides), and so is a walker drawn side-on whose feet are dragged along.
+======= NEW
+- `CARRIED`: the planted foot travels with the body: a walk toward or away from the lens, or a front-view walker who is
+  moved across the floor, with the feet drawn where the body is. Since later the same day the check measures this in
+  depth too (a walk straight at the lens moves its feet DOWN the picture, and the sideways measure alone let it through).
+  With the legs in view (a short tunic, trousers) it is a FAIL. The cure: plant each foot on its own floor point,
+  `locoRig(f, {place: routePlace3(cam, at)})` (the paragraph "A walk toward the camera or away from it" above); or frame
+  the walk from the knees up; or stage it side-on with the planned walk. Under a long robe it is a WARN: look at the hem
+  and the shoe tips against the floor at the frame it names, or plant the feet. A robed figure that is moved while it
+  does not walk at all is a FAIL (it glides), and so is a walker drawn side-on whose feet are dragged along.
 >>>>>>> END
 
 ============================== motion-lab ==============================

@@ -102,6 +102,10 @@ anticipation, a push driven by the hips, follow-through, and a reset (lift on th
 with no `hold` for half a second or more. A catching hand that closes on air was one of the faults five fresh reviewers
 agreed on. Every thing a hand holds is passed through `hold={{l, r}}` or a hand plan, so the check can see it. A thing that
 the scene draws beside a closed hand is reported too: pass it as `hold`, or say in one line that it is held by the scene.
+A closed hand that is MEANT (a fist of anger; a hand closed on a thing of the set, such as the arm rest of a throne, where
+nothing can be passed as `hold`) takes the shape `fist`: the check never counts a `fist`. Two closed hands low at both
+sides that mirror each other are not counted either; the check says them in a note, because one thing carried low between
+two hands (a plank, the two poles of a litter) looks the same to it. Look once.
 Taking hold of a PERSON: the hand library's `hug` shape, placed by its PALM (closed on an arm
 `{...HAND_SHAPES.hug, grip: 0.6, flex: 12}`, laid on a shoulder `grip: 1.5`), never a fist placed by its wrist.
 

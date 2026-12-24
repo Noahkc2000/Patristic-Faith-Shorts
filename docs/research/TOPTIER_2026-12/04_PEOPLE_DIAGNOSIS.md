@@ -109,9 +109,9 @@ Nothing below was fixed: finished videos are not changed.
 | A5 twin arms (share of screen time, warns over 50 %) | Goliath re-cut 6 %, Nicholas 36 %, Cana 55 %, the furnace 73 % | True. It ranks the four videos the way the frame sheets look. Cana and the furnace warn. |
 | A6 eyes on the lens beside someone (warns over 60 %) | Nicholas 15 %, the furnace 28 %: both pass | True, and it changes item 3: the shots already aim the eyes at the other person most of the time. The aim is in the data. The PICTURE does not show it. That is what the new eye look (P1) is for. |
 | KNEEL-BOX | fires, with nothing planted, on the Forgive king rebuild and on the hero-moment test; silent on Nicholas v5, which uses the drawn lap | True on both. |
-| BOARD-TILT | the furnace 2.4 to 3.0 s: a man falls into the fire as one straight piece leaning 23 degrees | Right for THIS story, so not a fault: the three were bound (Daniel 3:21), and he is behind the flames. On real videos this row has not yet caught a true fault. Its proof is the planted cases; no probe exists of the early Nicholas bow that the reviewers named. |
-| EMPTY-GRIP | the furnace: four (a soldier's two hands on a shovel the scene draws by itself, 22.2 to 24.5 s; the king's two fists on the arms of his throne, 26.0 to 27.0 s) | The soldier: true (the shovel is not in the hand's own drawing, so the fingers do not wrap it). The king: clenched fists that act, right for the story. |
-| BACK-VIEW, hands | Nicholas v5: the hooded Nicholas 14.2 to 17.8 s, and the father 31.0 to 34.8 s. The furnace: the soldiers 2.3 to 3.0 s and 22.2 to 25.0 s, the three friends 12.5 to 15.3 s | True. The father's hanging hand shows its thumb on the outer side: the fault the owner named in Nicholas v3, fixed then on the hand that reaches and left on the hand that hangs. The furnace was finished before that rule existed. |
+| BOARD-TILT | the furnace 2.5 to 3.0 s: a man falls into the fire as one straight piece leaning 23 degrees | Right for THIS story, so not a fault: the three were bound (Daniel 3:21), and he is behind the flames. On real videos this row has not yet caught a true fault. Its proof is the planted cases; no probe exists of the early Nicholas bow that the reviewers named. **Since the review (below) the check no longer prints this row:** a tipped body falling past is said in a note. |
+| EMPTY-GRIP | the furnace: four (a soldier's two hands on a shovel the scene draws by itself, 22.2 to 24.5 s; the king's two fists on the arms of his throne, 26.0 to 27.0 s) | The soldier: true (the shovel is not in the hand's own drawing, so the fingers do not wrap it). The king: not a fault. The scene's own note says his hands "lie on the throne's two arm rests and close on them": a thing of the set, which cannot be passed as `hold`. **Since the review the check no longer prints the king's two rows:** two closed hands low at both sides are said in a note. |
+| BACK-VIEW, hands | Nicholas v5: the hooded Nicholas 14.2 to 17.8 s, and the father 31.0 to 34.8 s. The furnace: the soldiers 2.3 to 3.0 s and 22.2 to 25.0 s, the three friends 12.5 to 15.3 s | **CORRECTED after the review. Only the furnace soldiers were true.** Their pushing hands (2.3 to 3.0 s) are raised with their backs to us and drawn as front-view hands: the thumb is on the wrong side. The Nicholas rows were WRONG. I wrote that the father's hanging hand had its thumb on the outer side without looking at both of his hands at full size. Looked at now (31.0 s, four times size): the hand the row named, his right, is not mirrored and has its thumb toward the body, which is right. The thumb that points outward is on his LEFT hand, the one that is already mirrored for the catch that follows; it hangs like that for a fifth of a second. The hooded Nicholas at 14.2 to 17.8 s has two hanging hands with the thumbs toward the body: right as drawn. The three friends at 12.5 s are too small to see. |
 | BACK-VIEW, beard | the furnace: two soldiers (2.3 to 2.8 s and 22.2 to 25.0 s) | True but small: under the helmet the jaw is bare from behind, and the same men have beards from the front. |
 
 **What looking changed in the check.** The first run of BACK-VIEW gave eleven rows on the two videos. Looking at each
@@ -120,6 +120,33 @@ past the jaw), a jaw below the frame, and hands below the frame (a head that fil
 shot). Six rows are left and each one is a real thing in the picture. BOARD-TILT learned the same rule: a body whose
 shoulders have left the picture is not judged. The self-test now holds a case for each
 (`node tools/qa_rig.mjs --self-test`: 36 of 36).
+
+**What an independent check changed (2026-12-24, later).** Another session looked at every row above without my notes
+(`merge/04_verify.md`, sections (a) and (e)). It found three things, and each was tested on the frames before the check was
+changed.
+
+1. **BACK-VIEW told every hand of a back view to be mirrored. That is wrong for a hand that hangs.** The rig draws both
+   hands as seen from the front. From behind, the hand at the right of the picture is his real right hand, so a hand whose
+   back or palm we see (it reaches, holds or lies on something) needs the other hand's drawing: `mirror`. A hand that hangs
+   has its thumb toward the body from the front and from behind, so it keeps the front-view drawing; mirrored, its thumb
+   points away from the body. That is the owner's own note on Nicholas v5: on a hand that hangs "his thumb should be facing
+   his body". The old advice, followed, would have undone it. Now: a row for a reaching hand that is not mirrored, a row
+   for a hanging hand that is, and a note ("look at the thumb") for a hand between the two.
+2. **BOARD-TILT counted a body nobody sees.** The probe does not record what a scene draws in front of a person (flames,
+   a wall), so the check cannot know. Two things it can know were added: the legs must be in the picture down to the knees
+   (a board is read from the legs in one line with the trunk), and a tipped body whose feet go down the picture faster than
+   2.5 shoulder widths a second is falling past. That one is not a row any more. It is a note: look at it.
+3. **EMPTY-GRIP counted two closed hands that hold nothing on purpose.** Two closed hands low at both sides that mirror
+   each other are two fists or two hands on a thing of the set. They are not rows any more. They are a note, because one
+   thing carried low between two hands looks the same to the check. A fist that is meant takes the shape `fist`.
+
+Old check against new on all 46 saved probes (finished videos and test pages): BACK-VIEW 9 rows to 7, BOARD-TILT 4 to 2,
+EMPTY-GRIP 20 to 16; every other kind of row, and every FAIL, the same (35 FAIL before and after). What is left: the
+soldiers' pushing hands and the stoker's shovel on the furnace (true), a hand behind a thrown bag on Nicholas (true in
+principle, too hidden to see), a mirrored hand that hangs for half a second on Nicholas at 37.5 s (under the caption), two
+test pages for BOARD-TILT. The self-test holds a case for each change, both ways
+(`node tools/qa_rig.mjs --self-test`: 54 of 54). Honest limit: BOARD-TILT has still caught no true fault on a finished
+video, and KNEEL-BOX only on two older test pages and the Forgive rebuild.
 
 **One thing found about the probe itself.** A probe taken every 5 frames makes one furnace row (a face covered by flames
 while the man falls) FAIL. At the standard step, every 3 frames, the same row passes, with the audit as it was before this

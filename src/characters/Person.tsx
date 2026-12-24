@@ -55,6 +55,11 @@ export const CharacterStyleContext = React.createContext<{proportion?: Proportio
    *  limb with an elbow: a soft point on the outside of the bend, a crease on the inside, a forearm that swells and tapers,
    *  a sleeve whose underside hangs. Guide: docs/research/TOPTIER_2026-12/04_PEOPLE_RESEARCH.md. */
   gazeLook?: 'read'; shoeLook?: 'formed'; limbLook?: 'formed';
+  /** opt-in (2026-12-24): draw NO lashes, even where a look asks for them. `face.lashes` comes from three places of the cast
+   *  pack (women, one people's rule, a girl's face in Proportions.ts), so this is the ONE place to leave them off:
+   *  `<LampstandStyle lashes={false}>`. Built for the owner's possible "yes to the full cast, no lashes": an independent
+   *  eye found that lashes can make a calm face look cross (docs/decisions/PENDING_SWITCHES.md, look 6). */
+  noLashes?: boolean;
   /** read by LampRig only (src/engine/Lampstand.tsx): 'natural' = free arms take a rest attitude, never mirror twins */
   restLook?: 'natural'}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
@@ -237,6 +242,17 @@ export type PersonProps = {
   /** with `yaw`: the angle of the BODY (chest, hips, feet) when it differs from the head, e.g. a look over the shoulder.
    *  Kept within 75° of the head (a neck does not turn further). Default = the same as `yaw`. motion/Turn.ts gives both. */
   bodyYaw?: number;
+  /** opt-in with `yaw` (2026-12-24): the second pass at a body that STANDS turned 12 to 45 degrees. 'clean' =
+   *  (1) a far arm that hangs or reaches outward goes behind the body from 12 degrees on and comes out behind the body's
+   *  own outline; a far arm whose hand is over the body stays in front, whole, until 55 degrees (the first pass froze a
+   *  straight wipe line across the far sleeve, hand and beard at 20 to 48 degrees); (2) where a turned beard is cut on the
+   *  far side of the jaw, the cut is a curve with an ink line (first pass: a straight edge with none); (3) the face opening
+   *  of a mantle or headcloth turns WITH the head, so the far eye is not covered by the far edge of the cloth (not with a
+   *  wimple; long hair is not done); (4) every inked copy that gives a cut edge its line is drawn only in the narrow band
+   *  where the ink is meant to show (the first pass leaves one-pixel ink lines under a hand, across a belt and in the
+   *  background: the last pixel row of an ink filter's layer). Use it up to about 30 degrees; long loose hair up to about
+   *  20. Absent = the first pass, as before. See `yawArm` in Turnaround.ts and the proof page TurnedStandTest. */
+  yawStyle?: 'clean';
   /** opt-in (Ultra T11): per-eye look offset [screen-left eye, screen-right eye] added to lookX. FaceLife gives it. */
   lookSplit?: [number, number];
   /** opt-in (2026-12-10): HANGING crucifixion body, 0..1. The hands stay fixed on the beam (y −440, the `cross` pose height)
@@ -763,6 +779,7 @@ export const Person: React.FC<PersonProps> = ({
   cloth: clothProp,
   yaw: yawProp,
   bodyYaw: bodyYawProp,
+  yawStyle,
   lookSplit,
   hang = 0,
   hangStyle = 'thief',
@@ -1105,7 +1122,8 @@ export const Person: React.FC<PersonProps> = ({
   const armR1 = spF ? {E: spF.armOut(SR0, armR0.E) as Pt, H: spF.armOut(SR0, armR0.H) as Pt} : armR0;
   if (spF) { const cL = spF.chest(SL0), cR = spF.chest(SR0); SL[0] = cL[0]; SL[1] = cL[1]; SR[0] = cR[0]; SR[1] = cR[1]; }
   // YAW: turn each solved arm with the body (the far arm goes behind the body)
-  const yaL = yb ? yawArm(yb, [SL[0], SL[1]], armL1, L1, L2, yawSwing?.l ?? 0) : null, yaR = yb ? yawArm(yb, [SR[0], SR[1]], armR1, L1, L2, yawSwing?.r ?? 0) : null;
+  const yClean = yawStyle === 'clean';
+  const yaL = yb ? yawArm(yb, [SL[0], SL[1]], armL1, L1, L2, yawSwing?.l ?? 0, yClean) : null, yaR = yb ? yawArm(yb, [SR[0], SR[1]], armR1, L1, L2, yawSwing?.r ?? 0, yClean) : null;
   const armL = yaL ? {E: yaL.E as Pt, H: yaL.H as Pt} : armL1;
   const armR = yaR ? {E: yaR.E as Pt, H: yaR.H as Pt} : armR1;
   if (yaL && yaR) { SL[0] = yaL.S[0]; SR[0] = yaR.S[0]; }
@@ -1223,6 +1241,10 @@ export const Person: React.FC<PersonProps> = ({
     // same pivot when a walking foot rolls, so planted feet stay exactly where the walk planner put them. One shape for
     // everyone (owner 2026-12-21: shoes "consistent with all people", "simple").
     const formedShoe = styleCtx.shoeLook === 'formed';
+    // FROM BEHIND the long toe is on the far side of the foot: what shows is the heel and a little of the outer side, so
+    // the shoe is shorter (27, not 36). Drawn at full length, a soldier seen from behind stood with both feet turned
+    // straight out to the sides (seen on the decision picture of this look, 2026-12-24).
+    const shoeLen = back && !(yb && Math.abs(Math.sin(yb.rad)) > 0.5) ? 27 : 36;
     const shoe = (cx: number, cy: number, toe: number, len = 36, key?: React.Key, rot?: string) => {
       const a = len, b = len - 7, X = (v: number) => (cx + toe * v).toFixed(1), Y = (v: number) => (cy + v).toFixed(1);
       const d = `M ${X(-b)} ${Y(12)} L ${X(a - 10)} ${Y(15)} Q ${X(a + 1)} ${Y(15.5)} ${X(a)} ${Y(6)} Q ${X(a - 4)} ${Y(-4)} ${X(9)} ${Y(-8)} Q ${X(-6)} ${Y(-12)} ${X(-17)} ${Y(-10)} Q ${X(-b - 6)} ${Y(-7)} ${X(-b - 3)} ${Y(5)} Q ${X(-b - 3)} ${Y(12)} ${X(-b)} ${Y(12)} Z`;
@@ -1281,7 +1303,7 @@ export const Person: React.FC<PersonProps> = ({
                       </g>
                     );
                   })()}
-                  {formedShoe ? shoe(sd * 52 * fwS + fdx(k), -4 - lift(k), sd) : <ellipse cx={sd * 52 * fwS + fdx(k)} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />}
+                  {formedShoe ? shoe(sd * 52 * fwS + fdx(k), -4 - lift(k), sd, shoeLen) : <ellipse cx={sd * 52 * fwS + fdx(k)} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />}
                   {/* a SANDAL, in the same family as the robed people's shoe (owner: "not exact same shoes but similar"): one thong
                       over the instep and one tie round the ankle, both thin and curved with the limb */}
                   {bareFoot ? null : formedShoe
@@ -1366,7 +1388,7 @@ export const Person: React.FC<PersonProps> = ({
     return (
       <g>
         {order.map(([sd, k]) => formedShoe
-          ? shoe(sd * 52 * fw + fdx(k) + fyx, -4 - lift(k) + fdy(k) - (sd === farSd ? depth : 0), yb && Math.abs(Math.sin(yb.rad)) > 0.5 ? yb.s : sd, 36 + frx, sd,
+          ? shoe(sd * 52 * fw + fdx(k) + fyx, -4 - lift(k) + fdy(k) - (sd === farSd ? depth : 0), yb && Math.abs(Math.sin(yb.rad)) > 0.5 ? yb.s : sd, shoeLen + frx, sd,
             feetOn ? `rotate(${feetTravel * fs(k).pitch} ${sd * 52 * fw + fdx(k)} ${-4 - lift(k) + fdy(k)})` : undefined)
           : (
           <ellipse key={sd} cx={sd * 52 * fw + fdx(k) + fyx} cy={-4 - lift(k) + fdy(k) - (sd === farSd ? depth : 0)} rx={36 + frx} ry={15} fill={col} stroke={INK} strokeWidth={6}
@@ -1948,7 +1970,7 @@ export const Person: React.FC<PersonProps> = ({
               )}
               {wet > 0.02 && !fc.blind && <path d="M -13 10 Q 0 19 13 10" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" opacity={0.8 * wet} />}
               {wet > 0.02 && !fc.blind && <circle cx={-8} cy={-9} r={2.2} fill="#fff" opacity={0.7 * wet} />}
-              {(fc.lashes ?? 0) > 0 && coverR < 0.5 && <path d={`M ${side * 13} -15 L ${side * 23} -22 M ${side * 16.5} -8 L ${side * 26} -12`} fill="none" stroke={INK} strokeWidth={3.6 / Math.max(0.5, sy)} strokeLinecap="round" opacity={fc.lashes} />}
+              {(fc.lashes ?? 0) > 0 && !styleCtx.noLashes && coverR < 0.5 && <path d={`M ${side * 13} -15 L ${side * 23} -22 M ${side * 16.5} -8 L ${side * 26} -12`} fill="none" stroke={INK} strokeWidth={3.6 / Math.max(0.5, sy)} strokeLinecap="round" opacity={fc.lashes} />}
               {(coverR > 0.02 || lowerX > 0.02) && (
                 <g clipPath={`url(#${uid}sbl${side})`}>
                   {coverR > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + coverR * 42} fill={look.skin} />
@@ -2728,6 +2750,14 @@ export const Person: React.FC<PersonProps> = ({
     const hood = `M ${sW} -404 C ${sW + 4} -446, ${HR + 9} ${HY + 66}, ${HR + 9} ${HY + 8} C ${HR + 9} ${HY - 72}, 82 ${top}, 0 ${top} `
       + `C -82 ${top}, ${-HR - 9} ${HY - 72}, ${-HR - 9} ${HY + 8} C ${-HR - 9} ${HY + 66}, ${-sW - 4} -446, ${-sW} -404 `
       + `L ${-sW + 32} -398 C -100 ${HY + 62}, -106 ${HY - 14}, -92 ${fy} Q 0 ${HY - 110} 92 ${fy} C 106 ${HY - 14}, 100 ${HY + 62}, ${sW - 32} -398 Z`;
+    // `yawStyle="clean"`: THE FACE OPENING TURNS WITH THE HEAD. The first pass leaves the front drawing of the cloth where it
+    // is while the face slides toward the far side, so from about 25° the far edge of the cloth lies over the far eye. On a
+    // real head that edge is on the side of the ball and moves toward the far outline as the head turns (by 24 units at
+    // 32°, and it is at the outline from there on); the top of the head and the lower ends do not move. So the drawing is
+    // sheared: nothing at the ends' top (y -400), `yDr` at the height of the face, more at the crown. It is cut to the
+    // cloth's own outline, which is then drawn again, so the outline of the head does not change. Not with a wimple.
+    const yDr = yClean && yf && yf.a > 0.5 && !look.wimple ? yf.s * 24 * smooth(yf.a / 34) : 0;
+    const hoodOut = `M ${sW} -404 C ${sW + 4} -446, ${HR + 9} ${HY + 66}, ${HR + 9} ${HY + 8} C ${HR + 9} ${HY - 72}, 82 ${top}, 0 ${top} C -82 ${top}, ${-HR - 9} ${HY - 72}, ${-HR - 9} ${HY + 8} C ${-HR - 9} ${HY + 66}, ${-sW - 4} -446, ${-sW} -404`;
     const ends = isMantle
       ? [-1, 1].map((sd) => { const mE = -404 + 104 * (look.mantleLen ?? 1), mM = (-404 + mE) / 2 + 2; return `M ${sd * (sW - 32)} -400 L ${sd * sW} -404 Q ${sd * (sW + 8)} ${mM} ${sd * (sW - 2)} ${mE} Q ${sd * (sW - 24)} ${mE + 8} ${sd * (sW - 44)} ${mE} Q ${sd * (sW - 40)} ${mM} ${sd * (sW - 32)} -400 Z`; })
       : [];
@@ -2740,6 +2770,8 @@ export const Person: React.FC<PersonProps> = ({
             <path d={`M ${(i ? 1 : -1) * (sW - 18)} -396 Q ${(i ? 1 : -1) * (sW - 14)} ${(-404 + (-404 + 104 * (look.mantleLen ?? 1))) / 2 + 2} ${(i ? 1 : -1) * (sW - 22)} ${-404 + 104 * (look.mantleLen ?? 1) - 4}`} fill="none" stroke={sh} strokeWidth={6} strokeLinecap="round" />
           </g>
         ))}
+        {yDr !== 0 && <clipPath id={`${uid}hoodo`}><path d={`${hoodOut} L ${-sW} -380 L ${sW} -380 Z`} /></clipPath>}
+        <g clipPath={yDr !== 0 ? `url(#${uid}hoodo)` : undefined}><g transform={yDr !== 0 ? `matrix(1 0 ${(-yDr / 145).toFixed(4)} 1 ${((yDr / 145) * -400).toFixed(2)} 0)` : undefined}>
         <clipPath id={`${uid}hood`}><path d={hood} /></clipPath>
         {look.wimple && (() => {
           // the wimple fills the face opening except a window for the face; the veil's own outline is drawn over its outer edge
@@ -2777,6 +2809,8 @@ export const Person: React.FC<PersonProps> = ({
             </>}
           </g>
         )}
+        </g></g>
+        {yDr !== 0 && <path d={hoodOut} fill="none" stroke={INK} strokeWidth={OUT} strokeLinejoin="round" strokeLinecap="round" />}
         </g>
       </g>
     );
@@ -2785,7 +2819,7 @@ export const Person: React.FC<PersonProps> = ({
   // Back view of a mantle (palla) or headcloth: one piece of cloth that sits on the crown, follows the round of the head,
   // narrows onto the shoulders and falls straight down the back with soft folds. Drawn OVER the arms, because the cloth
   // covers the shoulders and upper arms; only the forearms and hands show below it.
-  const backDrape = (clipId?: string) => {
+  const backDrape = (clipId?: string, inkId?: string) => {
     const isMantle = look.head === 'mantle';
     const col = look.headColor ?? '#EFE3C8';
     const sh = look.headShade ?? mixHex(col, '#000000', 0.18);
@@ -2795,6 +2829,21 @@ export const Person: React.FC<PersonProps> = ({
     const d = `M 0 ${top} C 82 ${top}, ${HR + 9} ${HY - 72}, ${HR + 9} ${HY + 8} C ${HR + 9} ${HY + 66}, ${sW + 4} -446, ${sW} -404 `
       + `L ${sW + 6} ${hem} Q 0 ${hem + 34} ${-sW - 6} ${hem} L ${-sW} -404 C ${-sW - 4} -446, ${-HR - 9} ${HY + 66}, ${-HR - 9} ${HY + 8} `
       + `C ${-HR - 9} ${HY - 72}, -82 ${top}, 0 ${top} Z`;
+    // `inkId` (only from `yawStyle="clean"`): THE INKED COPY, CUT TO THE CLOTH'S OWN OUTLINE. The first pass draws this copy
+    // through an ink filter and clips it only to the half-plane beyond the turn's cut. The shade inside the cloth is a big
+    // polygon that the cloth's clip hides, but it still counts in the size of the filter's layer, and the last pixel row of
+    // that layer shows as an ink hairline 20 to 40 units BELOW the hem: under the near hand, across a belt, out into the
+    // background (found on the proof page TurnedStandTest with a search for one-pixel rows; it is in the first pass too).
+    // Cut to the outline, grown by 6 %, that row is not drawn. The filter goes inside the two clips.
+    const cy0 = (top + hem + 17) / 2;
+    if (inkId) return (
+      <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
+        <clipPath id={`${uid}drapeo`}><path d={d} transform={`translate(0 ${cy0}) scale(1.06) translate(0 ${-cy0})`} /></clipPath>
+        <g clipPath={`url(#${uid}drapeo)`}><g clipPath={clipId ? `url(#${clipId})` : undefined}><g filter={`url(#${inkId})`}>
+          <path d={d} fill={col} stroke={INK} strokeWidth={OUT} strokeLinejoin="round" />
+        </g></g></g>
+      </g>
+    );
     return (
       <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
         <g clipPath={clipId ? `url(#${clipId})` : undefined}>
@@ -3003,11 +3052,12 @@ export const Person: React.FC<PersonProps> = ({
       const d = `M ${f(So)} ${cv(So, Ma, n1, gUo)} Q ${f(Mo)} ${f(Mb)} ${cv(Mb, Wo, n2, gFo, 0.3)} L ${f(Wi)} ${cv(Wi, Mi, ni2, gFi, 0.62)} ${cv(Mi, Si, ni1, gUi)} Z`;
       // the crease: ONE short line from the inner corner into the limb, and only on an arm that is really bent. It fades in
       // between about 40 and 70 degrees of bend and there is none on an arm that hangs (the first sheet drew it from 14 degrees
-      // and it read as a pen scratch on every resting sleeve). A sleeve gets a second, shorter fold on a sharp bend.
+      // and it read as a pen scratch on every resting sleeve). It is SHORT (under half the limb's width) and soft. A sleeve
+      // had a second, shorter fold on a sharp bend: the two lines met at the inner corner and an independent eye read them
+      // as a stray tick on a raised arm (2026-12-24), so there is one line now.
       const creaseK = Math.max(0, Math.min(1, (th - 0.7) / 0.52));
-      const cl = we * (0.55 + 0.75 * bendK), c0: Pt = [Mi[0] + bn[0] * 2.5, Mi[1] + bn[1] * 2.5], c1: Pt = [Mi[0] + bn[0] * cl - d1[0] * 3, Mi[1] + bn[1] * cl - d1[1] * 3];
-      const f2: Pt = [Mi[0] + bn[0] * cl * 0.62 + d2[0] * we * 0.75, Mi[1] + bn[1] * cl * 0.62 + d2[1] * we * 0.75];
-      return {d, bendK, creaseK, crease: creaseK > 0.05 ? `M ${f(c0)} L ${f(c1)}` : '', fold: !bare && creaseK > 0.6 ? `M ${f([c0[0] + d2[0] * 4, c0[1] + d2[1] * 4])} L ${f(f2)}` : ''};
+      const cl = we * (0.4 + 0.35 * bendK), c0: Pt = [Mi[0] + bn[0] * 2.5, Mi[1] + bn[1] * 2.5], c1: Pt = [Mi[0] + bn[0] * cl - d1[0] * 3, Mi[1] + bn[1] * cl - d1[1] * 3];
+      return {d, bendK, creaseK, crease: creaseK > 0.05 ? `M ${f(c0)} L ${f(c1)}` : '', fold: ''};
     })();
     // the round deltoid cap: `arms: 'real'` slides it up the arm as the arm rises (no skin ball left in the armpit)
     const capC: Pt = (() => {
@@ -3061,7 +3111,7 @@ export const Person: React.FC<PersonProps> = ({
         <path d={fore} fill={col} /></>}
         {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1} fill={col} />}
         {!limbOne && <circle cx={ex} cy={ey} r={we} fill={col} />}
-        {limbOne && limbOne.crease && <path d={`${limbOne.crease} ${limbOne.fold}`} fill="none" stroke={sleeve === 'bare' ? '#3A1A0A' : INK} strokeWidth={sleeve === 'bare' ? 3 : 3.4} strokeLinecap="round" opacity={(sleeve === 'bare' ? 0.42 : 0.46) * limbOne.creaseK} />}
+        {limbOne && limbOne.crease && <path d={`${limbOne.crease} ${limbOne.fold}`} fill="none" stroke={sleeve === 'bare' ? '#3A1A0A' : INK} strokeWidth={sleeve === 'bare' ? 3 : 3.4} strokeLinecap="round" opacity={(sleeve === 'bare' ? 0.42 : 0.34) * limbOne.creaseK} />}
         {fleshBare && (() => {
           // flesh look: one shadow tone down the side of the bare arm away from the light (upper left), like the hand's
           const band = (P0: Pt, Q0: Pt, w0: number, w1: number) => {
@@ -3271,6 +3321,19 @@ export const Person: React.FC<PersonProps> = ({
   const yCloth = look.head === 'headcloth' || look.head === 'mantle';
   const yPhi = yCloth ? 62 : !look.hairStyle || ['short', 'baldSides', 'bald', 'none'].includes(look.hairStyle as string) ? 84 : 76;
   const yFH = yf ? frontHair(yf) : null;
+  // `yawStyle="clean"`: where a turned beard is cut on the far side of the jaw (so that it never sticks out past the cheek)
+  // the cut is a gentle curve, and a band of the beard just outside it is drawn in ink: the cut becomes the beard's own
+  // drawn edge. First pass: a straight edge with no line, which ends in a hard corner.
+  const yBeardCut = yClean && yf && yf.a > 10 && yf.beardOn && !!look.beard && look.beard !== 'none' ? (() => {
+    const X = (x: number) => (yf.s * x).toFixed(1);
+    const A = [56, HY + 66], Cq = [107.8, HY + 87.4], B = [136, HY + 136];
+    const at = (u: number, g: number): string => { const k = 1 - u; return `${X(k * k * A[0] + 2 * u * k * Cq[0] + u * u * B[0] + 0.66 * g)},${(k * k * A[1] + 2 * u * k * Cq[1] + u * u * B[1] - 0.75 * g).toFixed(1)}`; };
+    const us = Array.from({length: 15}, (_, i) => 0.3 + (0.7 * i) / 14);
+    return {
+      clip: `M ${X(-900)} ${A[1]} L ${X(A[0])} ${A[1]} Q ${X(Cq[0])} ${Cq[1]} ${X(B[0])} ${B[1]} L ${X(900)} ${B[1]} L ${X(900)} 2000 L ${X(-900)} 2000 Z`,
+      band: [...us.map((u) => at(u, 0)), ...us.slice().reverse().map((u) => at(u, 7))].join(' '),
+    };
+  })() : null;
   const yFHink = !!yFH && yFH.on > 0.02 && (yCloth || ['short', 'nazarene', 'bob', 'long', 'womanLong', 'braid', 'bun'].includes((look.hairStyle ?? '') as string));
   const yNose = ({dot: 0.75, button: 0.85, long: 1.1, hook: 1.2} as Record<string, number>)[look.face?.nose ?? 'dot'] ?? 0.8;
   // how far the jaw is open (0..1), for the profile: Rhubarb mouth shapes, the generic talking mouth, or an open-mouthed face
@@ -3419,7 +3482,12 @@ export const Person: React.FC<PersonProps> = ({
           </>) : hairFront()}
           {yf && yf.a > 40 && <clipPath id={`${uid}ybd`}><polygon points={(() => { const c = (HR + 30) + (Math.abs(yf.faceTx) - 20 - (HR + 30)) * Math.min(1, (yf.a - 40) / 35); const P = (x: number, y: number) => `${(yf.s * x).toFixed(1)},${y}`; return [P(-900, -2400), P(c, -2400), P(c, HY + 56), P(900, HY + 56), P(900, 900), P(-900, 900)].join(' '); })()} /></clipPath>}
           {/* a turned beard never sticks out past the cheek: above the jaw, on the face side, it stays inside the head (and the profile) */}
-          {yf && yf.a > 10 && <clipPath id={`${uid}ybh`}><circle cx={0} cy={HY} r={HR + 1 + 34 * (1 - Math.min(1, Math.max(0, (yf.a - 10) / 20)))} />{yProf && <path d={yProf.fill} />}<polygon points={`${-900 * yf.s},${HY + 66} ${56 * yf.s},${HY + 66} ${136 * yf.s},${HY + 136} ${900 * yf.s},${HY + 136} ${900 * yf.s},2000 ${-900 * yf.s},2000`} /><rect x={yf.s > 0 ? -900 : -30} y={-2400} width={930} height={3000} /></clipPath>}
+          {yf && yf.a > 10 && <clipPath id={`${uid}ybh`}><circle cx={0} cy={HY} r={HR + 1 + 34 * (1 - Math.min(1, Math.max(0, (yf.a - 10) / 20)))} />{yProf && <path d={yProf.fill} />}{yBeardCut ? <path d={yBeardCut.clip} /> : <polygon points={`${-900 * yf.s},${HY + 66} ${56 * yf.s},${HY + 66} ${136 * yf.s},${HY + 136} ${900 * yf.s},${HY + 136} ${900 * yf.s},2000 ${-900 * yf.s},2000`} />}<rect x={yf.s > 0 ? -900 : -30} y={-2400} width={930} height={3000} /></clipPath>}
+          {yBeardCut && <>
+            <clipPath id={`${uid}ybb`}><polygon points={yBeardCut.band} /></clipPath>
+            <filter id={`${uid}ybf`} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.106  0 0 0 0 0.086  0 0 0 0 0.067  0 0 0 1 0" /></filter>
+            <g clipPath={`url(#${uid}ybb)`}><g filter={`url(#${uid}ybf)`}><g clipPath={yf && yf.a > 40 ? `url(#${uid}ybd)` : undefined}><g transform={yf && yf.a > 40 ? `translate(${yf.beardPivot.toFixed(1)} ${(yJaw * 7 * yf.p).toFixed(2)}) scale(${yf.beardK.toFixed(3)} 1) translate(${(-yf.beardPivot).toFixed(1)} 0)` : undefined}><g transform={look.face?.clean ? `rotate(${beardSway} 0 -452)` : tq ? `translate(${turn * 30} 0) translate(${turn * 30} ${HY}) scale(${1 - 0.14 * tqA} 1) translate(${-turn * 30} ${-HY}) rotate(${beardSway} 0 -452)` : `translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g></g></g></g></g>
+          </>}
           {(!yf || yf.beardOn) && <g clipPath={yf && yf.a > 10 ? `url(#${uid}ybh)` : undefined}><g clipPath={yf && yf.a > 40 ? `url(#${uid}ybd)` : undefined}><g transform={yf && yf.a > 40 ? `translate(${yf.beardPivot.toFixed(1)} ${(yJaw * 7 * yf.p).toFixed(2)}) scale(${yf.beardK.toFixed(3)} 1) translate(${(-yf.beardPivot).toFixed(1)} 0)` : undefined}><g transform={look.face?.clean ? `rotate(${beardSway} 0 -452)` : tq ? `translate(${turn * 30} 0) translate(${turn * 30} ${HY}) scale(${1 - 0.14 * tqA} 1) translate(${-turn * 30} ${-HY}) rotate(${beardSway} 0 -452)` : `translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g></g></g></g>}
           <g clipPath={yProf ? `url(#${uid}yfc)` : undefined}><g transform={faceTr}>
           {/* cheeks */}
@@ -3491,8 +3559,13 @@ export const Person: React.FC<PersonProps> = ({
             <clipPath id={`${uid}ycc`}><polygon points={hairCut(yf, yPhi, false, true)} /></clipPath>
             {/* the ink line along the cut: the same art once more, all ink, cut 5 units further toward the face */}
             <clipPath id={`${uid}ycg`}><polygon points={hairCut(yf, yPhi, false, false, 5)} /></clipPath>
+            {/* `yawStyle="clean"`: AN INKED COPY IS DRAWN ONLY IN THE BAND WHERE IT IS MEANT TO SHOW (between the cut and the cut
+                grown by 5 units). An ink filter turns every pixel of its layer into ink, and the last pixel row of that layer
+                can come out half covered: a one-pixel ink line under a hand, across a belt or beside a head, wherever the
+                clip lets it through (found with a search for one-pixel rows on the proof page; the first pass has it too). */}
+            {yClean && <clipPath id={`${uid}ycb`}><path clipRule="evenodd" d={`M ${hairCut(yf, yPhi, false, false, 5)} Z M ${hairCut(yf, yPhi)} Z`} /></clipPath>}
             <filter id={`${uid}yink`} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.106  0 0 0 0 0.086  0 0 0 0 0.067  0 0 0 1 0" /></filter>
-            {yf.a > 6 && <g clipPath={`url(#${uid}ycg)`}><g filter={`url(#${uid}yink)`}>{backHeadArt(false)}</g></g>}
+            {yf.a > 6 && <g clipPath={`url(#${uid}${yClean ? 'ycb' : 'ycg'})`}><g filter={`url(#${uid}yink)`}>{backHeadArt(false)}</g></g>}
             <g clipPath={`url(#${uid}yc)`}>{backHeadArt(false)}</g>
             {yEars && (<>
               {/* the near ear comes round from behind the head: at first only the part outside the head shows */}
@@ -3520,8 +3593,18 @@ export const Person: React.FC<PersonProps> = ({
             const ya = yf ? (sd === -1 ? yaL : yaR) : null;
             if (!ya || !ya.behind) return arm(A as {E: Pt; H: Pt}, S as Pt, sd as number);
             const cid = `${uid}yaw${sd === -1 ? 'l' : 'r'}`;
+            // `yawStyle="clean"`: the cut edge gets its ink line (the same arm in ink, cut 7 units further in, underneath),
+            // so the few degrees in which the far arm goes behind the body are a drawn edge too, never a slice
+            // (only the 8 units at the cut: the rest of this copy is under the front copy, and the last pixel row of an ink
+            // filter's layer would show as a hairline across the body and out into the background)
+            const ink = yClean ? (ya.keep[0] > -2999 ? [ya.keep[0] - 7, ya.keep[0] + 1] : [ya.keep[1] - 1, ya.keep[1] + 7]) : null;
             return (
               <g key={`yw${sd as number}`}>
+                {ink && <>
+                  <clipPath id={`${cid}i`}><rect x={ink[0]} y={-3000} width={ink[1] - ink[0]} height={6000} /></clipPath>
+                  <filter id={`${cid}f`} x="-20%" y="-20%" width="140%" height="140%" colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.106  0 0 0 0 0.086  0 0 0 0 0.067  0 0 0 1 0" /></filter>
+                  <g clipPath={`url(#${cid}i)`}><g filter={`url(#${cid}f)`}>{arm(A as {E: Pt; H: Pt}, S as Pt, sd as number)}</g></g>
+                </>}
                 <clipPath id={cid}><rect x={ya.keep[0]} y={-3000} width={ya.keep[1] - ya.keep[0]} height={6000} /></clipPath>
                 <g clipPath={`url(#${cid})`}>{arm(A as {E: Pt; H: Pt}, S as Pt, sd as number)}</g>
               </g>
@@ -3544,7 +3627,7 @@ export const Person: React.FC<PersonProps> = ({
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined && armL.H[1] > -330 ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
         {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), brear: look.beardRear ?? 'none', mirL: !!trueHand?.l?.mirror, mirR: !!trueHand?.r?.mirror, palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
-        {yOn && yf ? (yCloth && <>{yf.a < 160 && frontDrape(`${uid}yfh`)}{yf.a > 6 && <g filter={`url(#${uid}yink)`}>{backDrape(`${uid}ycg`)}</g>}{backDrape(`${uid}yc`)}</>) : (<>
+        {yOn && yf ? (yCloth && <>{yf.a < 160 && frontDrape(`${uid}yfh`)}{yf.a > 6 && (yClean ? backDrape(`${uid}ycb`, `${uid}yink`) : <g filter={`url(#${uid}yink)`}>{backDrape(`${uid}ycg`)}</g>)}{backDrape(`${uid}yc`)}</>) : (<>
         {hb && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!hb && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}
         </>)}

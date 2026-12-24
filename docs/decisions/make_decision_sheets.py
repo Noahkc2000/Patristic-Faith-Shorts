@@ -33,6 +33,7 @@ STEP = os.path.join(ROOT, 'out', 'toptier', 'people', 'step')
 CLIPF = os.path.join(ROOT, 'out', 'toptier', 'people', 'clipframes')
 
 PAPER, INK, GREY, GREEN, RED = (239, 227, 200), (27, 22, 17), (92, 84, 74), (31, 90, 50), (142, 42, 34)
+BLUE = (31, 58, 147)   # the second opinion is printed in blue, so the owner sees two voices
 W = 1640          # sheet width in pixels
 M = 28            # margin
 GAP = 18          # gap between panels
@@ -144,9 +145,11 @@ def build(sheet, loader=load):
             y += 40
         blocks.append((y, head, h, ws, ims))
         y += 40 + h + 22
-    say = []
-    for line in sheet.get('say', []):
-        say += wrap(tmp, line, f_say, W - 2 * M) + ['']
+    say = []      # [(text, colour)]
+    second = SECOND.get(sheet.get('file', ''))
+    for line in sheet.get('say', []) + ([SECOND_HEAD + second] if second else []):
+        col = BLUE if line.startswith(SECOND_HEAD) else INK
+        say += [(w, col) for w in wrap(tmp, line, f_say, W - 2 * M)] + [('', INK)]
     y += 6 + 40 * len(say) + M
     out = Image.new('RGB', (W, int(y)), PAPER)
     d = ImageDraw.Draw(out)
@@ -175,8 +178,8 @@ def build(sheet, loader=load):
             d.rectangle([x, by + 40, x + w - 1, by + 40 + h - 1], outline=INK, width=2)
             x += w + GAP
     yy = blocks[-1][0] + 40 + blocks[-1][2] + 28 if blocks else yy
-    for line in say:
-        d.text((M, yy), line, font=f_say, fill=INK)
+    for line, col in say:
+        d.text((M, yy), line, font=f_say, fill=col)
         yy += 40
     return out
 
@@ -185,6 +188,24 @@ def build(sheet, loader=load):
 # Crops are boxes (left, top, right, bottom) in the 1080 x 1920 still. 'before' = grey label, 'after' = green label.
 B, A = 'before', 'after'
 TODAY, WITH = 'TODAY (as published)', 'WITH THE SWITCH'
+# A SECOND OPINION under every look. The maker of a look is not a fair judge of it, so another Claude session looked at the
+# twelve pictures without the maker's notes (docs/research/TOPTIER_2026-12/merge/04_verify.md, section (d)). Its view is
+# printed in blue under the maker's advice; where a fault it found was repaired afterwards, the line says so.
+SECOND_HEAD = 'A SECOND OPINION: '
+SECOND = {
+    '01_step_T13.jpg': 'also B. It adds that the man seen from the side on the test page looks weak, with his head pushed forward. That is the side view of our figure, not the step.',
+    '02_prolook_T21.jpg': 'no. In the middle picture it still saw a fuzzy dark band and a pale plate.',
+    '03_turned_T05.jpg': 'NOT YET. In the first picture it saw the far arm and hand sliced by a straight line, beards that ended in sharp corners and a veil lying over a far eye. It called that the "puppet" fault. Those three are repaired in the picture above. It has not seen this new picture.',
+    '04_stance_T06.jpg': 'yes, as a held stance only. The same as mine.',
+    '05_age_T11.jpg': 'the same: yes to the lines, not yet to teeth.',
+    '06_cast_T08.jpg': 'yes, but WITHOUT the lashes: in the first picture they make the bride look cross. I agree they are heavy there, so the right-hand pictures now show the same faces without them. It has not seen those.',
+    '07_proportion_T07.jpg': 'the same: "grown", on one video first. It is your pick.',
+    '08_cloth_T12.jpg': 'wait until you have watched the clip. The same as mine.',
+    '09_gaze_P1.jpg': 'yes, with the head turned too. With the head held still the two sisters look a little startled.',
+    '10_rest_P2.jpg': 'yes, and it would turn this one on FIRST: the clearest gain of the four new looks. It also warns that a hand at the chest can be read as a gesture.',
+    '11_shoes_P3.jpg': 'optional. Under a long robe it sees two flat blocks, no clearer than the two ovals.',
+    '12_limbs_P4.jpg': 'optional. It read the crease on the raised arm as a stray tick. That crease was two lines. It is one short soft line now, and this picture is the new one.',
+}
 STEP_WIDE, STEP_PASS = 104, 112    # frames of the step test page: the widest moment of the stride, and the legs passing
 
 SHEETS = [
@@ -232,12 +253,16 @@ SHEETS = [
              'FIXED ON THE WAY: the pale plate that Pro Look drew under each figure is gone.']},
 
     {'file': '03_turned_T05.jpg', 'title': '3. Turned bodies: people who face each other',
-     'sub': 'The furnace, 28.5 s (the king and two officials) and Nicholas, 19.45 s (a father and his daughters). The people at the sides are turned 32 degrees toward the middle.',
-     'rows': [{'panels': [('C_before', (0, 540, 1080, 1560), TODAY, B), ('C_yawA', (0, 540, 1080, 1560), WITH, A)]},
-              {'panels': [('F_before', (0, 480, 1080, 1480), TODAY, B), ('F_yawA', (0, 480, 1080, 1480), WITH, A)]}],
-     'say': ['WHAT IT DOES: a person can stand turned toward the one they talk to, at any angle, instead of always facing the camera.',
-             'MY ADVICE: YES, for people who stand and talk. Of everything on this page it does the most to make a group read as people who are WITH each other, not a school photo.',
-             'THE RISK: a turned person cannot walk yet when turned nearly side-on. A headcloth, or hair that is bald at the sides, can draw badly when turned, so every turned person is looked at.']},
+     'sub': 'The furnace, 28.5 s (the king and two officials) and Nicholas, 19.45 s (a father and his daughters). The people at the sides are turned 32 degrees toward the middle. Repaired on 24 December: this is the second picture.',
+     'rows': [{'panels': [('C_before', (0, 540, 1080, 1560), TODAY, B), ('C_yawC', (0, 540, 1080, 1560), WITH, A)]},
+              {'panels': [('F_before', (0, 480, 1080, 1480), TODAY, B), ('F_yawC', (0, 480, 1080, 1480), WITH, A)]},
+              {'head': 'What was repaired, enlarged: the first picture, then the new one', 'max_h': 560,
+               'panels': [('C_yawA', (640, 700, 1080, 1300), 'FIRST PICTURE: a sliced arm, a cut beard', 'bad'), ('C_yawC', (640, 700, 1080, 1300), 'NOW', A),
+                          ('F_yawA', (560, 560, 1080, 1240), 'FIRST PICTURE: a veil over the far eye', 'bad'), ('F_yawC', (560, 560, 1080, 1240), 'NOW', A)]}],
+     'say': ['WHAT IT DOES: a person can stand turned toward the one they talk to, instead of always facing the camera.',
+             'MY ADVICE: YES, ON ONE NEW VIDEO FIRST, and only up to about 30 degrees. Of everything on this page it does the most to make a group read as people who are WITH each other, not a school photo. It is also the look with the most left to go wrong, so it is no longer one of my first three.',
+             'WHAT WAS WRONG, AND IS REPAIRED: in the first picture the far arm, cuff and hand were sliced by a straight line, a turned beard ended in a straight cut, and the far edge of a veil lay over the far eye.',
+             'THE RISK: long loose hair (Christ, a woman with her hair down) still draws badly past about 20 degrees. Past about 40 degrees everyone gets weaker. A turned person cannot walk yet when turned nearly side-on. It has only been watched on a test page. Watch it move: out/decisions/03_turned_T05_clip.mp4']},
 
     {'file': '04_stance_T06.jpg', 'title': '4. Bodies that bend: the weight on one leg',
      'sub': 'The furnace, 10.5 s and 28.5 s. In this preview everyone leans the same way; in a real shot left and right are mixed.',
@@ -256,12 +281,15 @@ SHEETS = [
              'THE RISK: on a small far face the lines can read as dirt. They are for close and medium shots.']},
 
     {'file': '06_cast_T08.jpg', 'title': '6. A full cast: women\'s hair, lashes, children drawn as children',
-     'sub': 'Nicholas, 19.45 s. With the switch the three daughters have lashes and the youngest is drawn as a girl of thirteen.',
+     'sub': 'Nicholas, 19.45 s. With the switch the three daughters have lashes and the youngest is drawn as a girl of thirteen. The right-hand pictures leave the lashes off.',
      'rows': [{'panels': [('F_before', (0, 480, 1080, 1480), TODAY, B), ('F_cast', (0, 480, 1080, 1480), WITH, A)]},
-              {'head': 'The two sisters, enlarged', 'max_h': 700, 'panels': [('F_before', (560, 560, 1080, 1340), TODAY, B), ('F_cast', (560, 560, 1080, 1340), WITH, A)]}],
+              {'head': 'The bride, enlarged: as published, with lashes, and with the lashes left off', 'max_h': 520,
+               'panels': [('F_before', (350, 590, 670, 910), TODAY, B), ('F_cast', (350, 590, 670, 910), WITH + ': lashes', A), ('F_castNoLash', (350, 590, 670, 910), WITH + ', NO LASHES', A)]},
+              {'head': 'The two sisters, enlarged, the same three ways', 'max_h': 700,
+               'panels': [('F_before', (560, 560, 1080, 1340), TODAY, B), ('F_cast', (560, 560, 1080, 1340), WITH + ': lashes', A), ('F_castNoLash', (560, 560, 1080, 1340), WITH + ', NO LASHES', A)]}],
      'say': ['WHAT IT DOES: women get their own hair and lashes, and a child is drawn as a child (a smaller body, a rounder face) instead of a small adult.',
              'MY ADVICE: YES. The cast helper behind it already chose the wedding guests in Cana. (These women wear head cloths, so the new hair is not in this picture; it is on the test sheet CastSheet.)',
-             'THE RISK: lashes are fine lines, so they are left off far faces.']},
+             'THE RISK: lashes are fine lines, so they are left off far faces. Close up they can make a calm face look stern. You can have the full cast without them: say "yes to 6, no lashes".']},
 
     {'file': '07_proportion_T07.jpg', 'title': '7. Proportions: how many heads tall',
      'sub': 'The furnace, 10.5 s. Everyone keeps the same standing height; the head gets smaller and the body longer. The face also gets smaller eyes and a longer shape.',
@@ -312,20 +340,19 @@ SHEETS = [
              'THE RISK: a hand resting at the chest can be taken for a gesture. And it never replaces giving a hand a real job.']},
 
     {'file': '11_shoes_P3.jpg', 'title': '11. NEW: a shoe with a sole',
-     'sub': 'The furnace, 22.6 s (a soldier from behind); Cana, 41.0 s (robed figures) and 13.4 s (a servant in sandals). Enlarged.',
-     'rows': [{'max_h': 620, 'panels': [('E_before', (700, 1240, 1080, 1700), TODAY, B), ('E_shoes', (700, 1240, 1080, 1700), WITH, A),
-                                        ('K_before', (400, 1360, 960, 1760), TODAY + ' (sandals)', B), ('K_shoes', (400, 1360, 960, 1760), WITH, A)]},
+     'sub': 'The furnace, 22.6 s (a soldier from behind) and Cana, 41.0 s (robed figures). Enlarged.',
+     'rows': [{'max_h': 620, 'panels': [('E_before', (760, 1380, 1040, 1660), TODAY + ': dark ovals', B), ('E_shoes', (760, 1380, 1040, 1660), WITH + ': a sole and a heel (seen from behind)', A)]},
               {'panels': [('N_before', (120, 1200, 1000, 1580), TODAY + ': dark ovals under the hem', B), ('N_shoes', (120, 1200, 1000, 1580), WITH + ': flat toes', A)]}],
-     'say': ['WHAT IT DOES: a foot becomes a small shoe with a flat sole and a heel instead of a dark oval. One family of shoe for everyone; each person keeps their own colour, and a sandal keeps its strap.',
-             'MY ADVICE: YES.',
-             'THE RISK: it is a very small change. On a phone you will hardly see it; it only stops feet from looking like blobs in the shots that show them.']},
+     'say': ['WHAT IT DOES: a foot becomes a small shoe with a flat sole and a heel instead of a dark oval. One family of shoe for everyone; each person keeps their own colour.',
+             'MY ADVICE: YES, but it is the smallest look on this page.',
+             'THE RISK: on a phone you will hardly see it. It only stops feet from looking like blobs in the shots that show them. The servants in sandals in Cana do not change at all (that video keeps its older legs), so the earlier picture of them is taken out.']},
 
     {'file': '12_limbs_P4.jpg', 'title': '12. NEW: an arm with an elbow',
      'sub': 'The furnace, 17.3 s (a man points up) and Cana, 13.4 s (a servant, one hand on a jar). Enlarged.',
      'rows': [{'panels': [('D_before', (430, 620, 1080, 1320), TODAY + ': two tubes and a round joint', B), ('D_limbs', (430, 620, 1080, 1320), WITH + ': one shape, a soft elbow', A)]},
               {'panels': [('K_before', (280, 1040, 1000, 1620), TODAY, B), ('K_limbs', (280, 1040, 1000, 1620), WITH, A)]}],
      'say': ['WHAT IT DOES: a bent arm is one smooth shape with a soft elbow and one small crease, instead of two tubes with a ball between them. Hands and held things stay exactly where they were.',
-             'MY ADVICE: YES.',
+             'MY ADVICE: YES, but it is small.',
              'THE RISK: it is a very small change, seen only in close shots. Legs are not changed (you asked for simple legs).']},
 
     {'file': '13_all_four_new.jpg', 'title': '13. The four new looks together (9 to 12): nothing breaks',
@@ -388,6 +415,11 @@ def self_test():
     im = build({'file': 'x.jpg', 'title': 'A test title that is long enough to wrap onto a second line of the sheet when it is drawn',
                 'rows': [{'panels': [('a', None, TODAY, B), ('b', (0, 0, 540, 960), WITH, A)]}], 'say': ['One plain sentence.']}, loader=fake)
     check('a sheet is %d wide and taller than its pictures' % W, im.size[0] == W and im.size[1] > 900)
+    check('every second opinion belongs to a sheet (%d of them)' % len(SECOND), set(SECOND) <= {s['file'] for s in SHEETS} and len(SECOND) == 12)
+    one = {'title': 'T', 'rows': [{'panels': [('a', None, TODAY, B)]}], 'say': ['One plain sentence.']}
+    plain, with2 = build({**one, 'file': 'x.jpg'}, loader=fake), build({**one, 'file': '10_rest_P2.jpg'}, loader=fake)
+    blue = sum(1 for px in with2.getdata() if px == BLUE)
+    check('a sheet with a second opinion is taller and prints it in blue', with2.size[1] >= plain.size[1] + 80 and blue > 200 and not any(px == BLUE for px in plain.getdata()))
     print('SELF-TEST ' + ('PASS' if ok else 'FAIL'))
     return 0 if ok else 1
 

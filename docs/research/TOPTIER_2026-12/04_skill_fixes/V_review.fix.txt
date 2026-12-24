@@ -1,0 +1,164 @@
+People skills: AFTER THE REVIEW (top-tier task 4, 2026-12-24, later). An independent check of the first round
+(docs/research/TOPTIER_2026-12/merge/04_verify.md) found that three of the four new rows of the rig audit said things that
+looking at the frames did not bear out. The check was changed (tools/qa_rig.mjs, self-test 54 of 54) and the first eight
+small changes make the skill text say the same. The same review found three faults in the DRAWING of looks that wait for
+the owner's yes (turned bodies, the elbow crease, the shoe); they were repaired the same day and the last four changes
+(V09 to V12) say what a session must know about them. Format: top of tools/apply_skill_fixes.py. Nothing is deleted.
+Check: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check
+
+What was wrong, in one line each:
+  BACK-VIEW hands  the text said "mirror both hands of every back view". A hand that HANGS must not be mirrored: its thumb
+                   then points away from the body. The owner on Nicholas v5: on a hand that hangs "his thumb should be
+                   facing his body". On Nicholas v5 at 31.0 s the row named the hand that was right and passed the wrong one.
+  BOARD-TILT       its one catch on a finished video (the furnace, 2.5 to 3.0 s) is a bound man dropped behind the flames:
+                   nobody sees him. A tipped body falling past is now said in a note, and the legs must be in the picture.
+  EMPTY-GRIP       the king's two closed hands on the arm rests of his throne (the furnace, 26.0 s) were called empty grips.
+                   Two closed hands low at both sides are now said in a note.
+  TURNED BODIES    the sample picture of `yaw` (two finished shots, the side people turned 32 degrees) sliced the far arm,
+                   cuff and hand with a straight line, ended a turned beard in a straight cut and laid the far edge of a
+                   veil over the far eye. A person who STANDS turned now takes `yawStyle="clean"` with `yaw`.
+  THE ELBOW CREASE on a raised sleeve the crease and its second fold line met at a point and read as a stray tick. One
+                   short soft line now.
+  THE SHOE         the picture claimed "a sandal keeps its strap" with a pair of stills that showed no change (Cana keeps
+                   its older legs). And a man seen from behind stood on two shoes turned straight out to the sides.
+
+============================== real-hands ==============================
+
+### replace | .claude/skills/real-hands/SKILL.md | V01 which hand of a back view is mirrored
+<<<<<<< OLD
+   the body (on the chest, at the belt) shows its back too: `{kind: 'rest', palm: [90, -74]}`. A figure drawn from BEHIND
+   takes `trueHand={{l: {mirror: true}, r: {mirror: true}}}`, or the thumbs are on the wrong side (Nicholas v3).
+======= NEW
+   the body (on the chest, at the belt) shows its back too: `{kind: 'rest', palm: [90, -74]}`.
+   A figure drawn from BEHIND (corrected 2026-12-24: this line used to say "mirror both hands"). The rig draws both hands as
+   seen from the front, and from behind the hand at the right of the picture is his real right hand. So a hand that
+   REACHES, HOLDS or is LAID on something takes `trueHand={{r: {mirror: true}}}`, that hand only, or its thumb is on the
+   wrong side (Nicholas v3). A hand that HANGS is the other case: its thumb is toward the body from the front and from
+   behind, so it keeps the front-view drawing. Mirrored, its thumb points away from the body (seen on Nicholas v5 at 31.0 s,
+   for a fifth of a second before that hand rose to catch). A hand on its way from one to the other: look at the thumb, and
+   put `mirror` on from the moment the hand leaves the side.
+>>>>>>> END
+
+============================== animation-physics ==============================
+
+### replace | .claude/skills/animation-physics/SKILL.md | V02 BOARD-TILT: what it counts now
+<<<<<<< OLD
+| BOARD-TILT | a body leans 14 to 75 degrees as ONE straight piece for 0.4 s or more | the furnace 2.4 to 3.3 s: a man thrown as one straight 23-degree piece |
+======= NEW
+| BOARD-TILT | a body leans 14 to 75 degrees as ONE straight piece for 0.4 s or more, with its legs in the picture down to the knees. A tipped body FALLING PAST (its feet go down the picture faster than 2.5 shoulder widths a second) is not counted: the check says it in a note, look at it | no row on a finished video since 2026-12-24 (later). Its one catch, the furnace 2.5 to 3.0 s, was a bound man dropped behind the flames, where nobody sees him. Two test pages give it |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/SKILL.md | V03 EMPTY-GRIP: what it counts now
+<<<<<<< OLD
+| EMPTY-GRIP | a hand is closed (`grip`, `hug`, `pinch`) with no `hold` for 0.5 s or more | five cases in the four newest videos, all things the scene draws beside the hand |
+======= NEW
+| EMPTY-GRIP | a hand is closed (`grip`, `hug`, `pinch`) with no `hold` for 0.5 s or more. TWO closed hands low at both sides that mirror each other (two fists; two hands on the arm rests of a throne) are not counted: the check says them in a note, look once. A fist that is meant takes the shape `fist`, which is never counted | four cases in the four newest videos, all things the scene draws beside the hand (the fifth, the furnace king at 26.0 s, was two hands closed on his throne's arm rests) |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/SKILL.md | V04 BACK-VIEW: which hand
+<<<<<<< OLD
+| BACK-VIEW | a bearded figure is seen from behind without `beardRear`, or a back-view hand is not mirrored | needs a probe made on or after 2026-12-24 |
+======= NEW
+| BACK-VIEW | a bearded figure is seen from behind without `beardRear`; a back-view hand that REACHES or holds is drawn as a front-view hand (it needs `mirror`); a back-view hand that HANGS is mirrored (it keeps the front-view drawing, thumb toward the body). A hand between the two is said in a note: look at the thumb | needs a probe made on or after 2026-12-24. The furnace: the soldiers' pushing hands, 2.3 to 3.0 s (true). Nicholas v5: no row on its hanging hands, which are right as drawn |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | V05 a man seen from behind: his hands
+<<<<<<< OLD
+| A man seen from behind | look field `beardRear: 'full'` (the beard leaves the ear and follows the jaw to the collar); `trueHand={{l: {mirror: true}, r: {mirror: true}}}`; a mantle is ONE cloth from the crown down the back | a round tuft under the head; front-view hands, thumbs on the wrong side |
+======= NEW
+| A man seen from behind | look field `beardRear: 'full'` (the beard leaves the ear and follows the jaw to the collar); `trueHand={{r: {mirror: true}}}` on a hand that reaches, holds or is laid on something, and NOT on a hand that hangs (it keeps the front-view drawing: thumb toward the body); a mantle is ONE cloth from the crown down the back | a round tuft under the head; a reaching hand with its thumb on the wrong side; a hanging hand mirrored, its thumb pointing away from the body |
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | V06 the checks, in one sentence
+<<<<<<< OLD
+straight piece), KNEEL-BOX (a kneel that is a box), EMPTY-GRIP (a closed hand with nothing in it) and BACK-VIEW (a back view
+without `beardRear` or mirrored hands). Each prints a boxed picture: look at it.
+======= NEW
+straight piece, its legs in the picture), KNEEL-BOX (a kneel that is a box), EMPTY-GRIP (a closed hand with nothing in it)
+and BACK-VIEW (a back view without `beardRear`; a reaching hand that is not mirrored; a hanging hand that is). Each prints
+a boxed picture: look at it. Three things the check cannot decide are printed as NOTES under the counts, not as rows: a
+tipped body falling past, two closed hands low at both sides, a back-view hand between hanging and reaching. Look at each.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md | V07 the pointer says which hand
+<<<<<<< OLD
+A bearded man from behind, mirrored back-view hands, and checking a second drawing against the front view: see
+======= NEW
+A bearded man from behind, which back-view hand is mirrored (the one that reaches, never the one that hangs), and checking
+a second drawing against the front view: see
+>>>>>>> END
+
+============================== tool-handling ==============================
+
+### replace | .claude/skills/tool-handling/SKILL.md | V08 a closed hand that is meant
+<<<<<<< OLD
+the scene draws beside a closed hand is reported too: pass it as `hold`, or say in one line that it is held by the scene.
+======= NEW
+the scene draws beside a closed hand is reported too: pass it as `hold`, or say in one line that it is held by the scene.
+A closed hand that is MEANT (a fist of anger; a hand closed on a thing of the set, such as the arm rest of a throne, where
+nothing can be passed as `hold`) takes the shape `fist`: the check never counts a `fist`. Two closed hands low at both
+sides that mirror each other are not counted either; the check says them in a note, because one thing carried low between
+two hands (a plank, the two poles of a litter) looks the same to it. Look once.
+>>>>>>> END
+
+============================== real-hands (the looks that wait) ==============================
+
+### replace | .claude/skills/real-hands/SKILL.md | V09 the elbow crease is one short soft line
+<<<<<<< OLD
+  a bare forearm swells a little below the elbow, and ONE short crease appears only on an arm that is really bent (it fades
+  in between about 40 and 70 degrees; none on an arm that hangs). Straight on the stretched side, curved on the folded side.
+======= NEW
+  a bare forearm swells a little below the elbow, and ONE short crease appears only on an arm that is really bent (it fades
+  in between about 40 and 70 degrees; none on an arm that hangs). The crease is under half the limb's width and soft, and it
+  is ONE line: a sleeve had a second, shorter fold line, the two met at the inner corner, and an independent eye read them
+  as a stray tick on a raised arm (2026-12-24). Straight on the stretched side, curved on the folded side.
+>>>>>>> END
+
+### replace | .claude/skills/real-hands/SKILL.md | V10 the shoe from behind, and where the shoe look does not reach
+<<<<<<< OLD
+  rounded toe and a heel, in the person's own `look.feet` colour; a sandal keeps its strap. Under a long robe only the
+  toes show, as a flat dark edge instead of two ovals. One family on everyone.
+======= NEW
+  rounded toe and a heel, in the person's own `look.feet` colour; a sandal keeps its strap. Under a long robe only the
+  toes show, as a flat dark edge instead of two ovals. One family on everyone. FROM BEHIND the shoe is drawn shorter (the
+  heel and a little of the outer side): at full length a soldier seen from behind stood with both feet turned straight out
+  to the sides. A video pinned to the classic hands (`<LampstandStyle hands="classic">`: Cana, Daniel, the furnace proof
+  clips) keeps its older bare legs and feet; the shoe look does not reach them, so never show such a video as its proof.
+>>>>>>> END
+
+============================== body-language ==============================
+
+### insert_after | .claude/skills/body-language/SKILL.md | V11 a body that STANDS turned
+<<<<<<< ANCHOR
+= the feet turn too (walking off, turning his back). Holy figures: 1.25× slower, no blink snap.
+======= TEXT
+
+**A body that STANDS turned (2026-12-24, still waiting for the owner's yes with `yaw`).** The first pass of the turnaround
+was built for a turn that passes THROUGH the angles. A person who stands and talks is HELD at 20 to 35 degrees, and there
+the first pass freezes a wipe half-way: the far arm, cuff and hand are sliced by a straight line, a turned beard ends in a
+straight cut, and the far edge of a veil or head cloth lies over the far eye. So `yaw` is always given WITH
+`yawStyle="clean"` (`<LampRig yaw={28} yawStyle="clean">`). What it does: a far arm that hangs comes out from BEHIND the
+body's own outline; a far arm whose hand is over the body (at the chest, at the belt, on a thing held in front) stays whole
+IN FRONT; the beard's cut is a drawn curve; the face opening of the cloth turns with the head.
+- A hand held forward of the far shoulder shows BEYOND the far edge of the chest (when the body is turned, forward is
+  toward the far side). Fingers that peek out past a turned chest are right.
+- Use it from 12 up to about 30 degrees. Under 12 a far arm that hangs is still half-way behind the body, cut by a
+  straight inked edge: a person who stands turned is given 12 degrees or more. Long loose hair (Christ, a woman with her
+  hair down) only up to about 20: at 32 the far lock is a loose flap. Past about 40 every head gets weaker (the far
+  cheek, the far end of a head cloth).
+- A person who TURNS while we watch passes two places where a part changes quickly: the far arm slides behind the body
+  between 2 and 12 degrees, and the back of a mantle or head cloth comes into view on the near side in one frame at 14
+  degrees (the first pass does the same). Start the turn on a cut or let it be quick (half a second for 30 degrees), and
+  watch it at full speed AND frame by frame. A slow turn that is held in a close shot shows both.
+- Look at every turned person at full size, and search the still for one-pixel lines (a row that differs from the row
+  above while the rows above and below are equal): an inked copy drawn through a filter can leave one under a hand or
+  across a belt. `clean` takes out the ones that were found. Proof page: comp `TurnedStandTest`.
+>>>>>>> END
+
+### replace | .claude/skills/body-language/SKILL.md | V12 the limit names the option
+<<<<<<< OLD
+- The chest cannot turn by itself; use the head turn and a small body shift, until `yaw` is approved.
+======= NEW
+- The chest cannot turn by itself; use the head turn and a small body shift, until `yaw` is approved. When it is: `yaw`
+  with `yawStyle="clean"`, from 12 up to about 30 degrees, long loose hair up to about 20 (section "Turning to look").
+>>>>>>> END

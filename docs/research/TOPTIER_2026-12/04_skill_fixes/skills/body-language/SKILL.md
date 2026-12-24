@@ -100,6 +100,27 @@ still and only about half as far (measured: chest 52 %, hips 42 % of the head's 
 (src/engine/motion/Turn.ts) returns `yaw`, `bodyYaw`, `lookX` and `blink` (pass it as `eyesClosed`) for the rig's true turnaround. `whole: true`
 = the feet turn too (walking off, turning his back). Holy figures: 1.25× slower, no blink snap.
 
+**A body that STANDS turned (2026-12-24, still waiting for the owner's yes with `yaw`).** The first pass of the turnaround
+was built for a turn that passes THROUGH the angles. A person who stands and talks is HELD at 20 to 35 degrees, and there
+the first pass freezes a wipe half-way: the far arm, cuff and hand are sliced by a straight line, a turned beard ends in a
+straight cut, and the far edge of a veil or head cloth lies over the far eye. So `yaw` is always given WITH
+`yawStyle="clean"` (`<LampRig yaw={28} yawStyle="clean">`). What it does: a far arm that hangs comes out from BEHIND the
+body's own outline; a far arm whose hand is over the body (at the chest, at the belt, on a thing held in front) stays whole
+IN FRONT; the beard's cut is a drawn curve; the face opening of the cloth turns with the head.
+- A hand held forward of the far shoulder shows BEYOND the far edge of the chest (when the body is turned, forward is
+  toward the far side). Fingers that peek out past a turned chest are right.
+- Use it from 12 up to about 30 degrees. Under 12 a far arm that hangs is still half-way behind the body, cut by a
+  straight inked edge: a person who stands turned is given 12 degrees or more. Long loose hair (Christ, a woman with her
+  hair down) only up to about 20: at 32 the far lock is a loose flap. Past about 40 every head gets weaker (the far
+  cheek, the far end of a head cloth).
+- A person who TURNS while we watch passes two places where a part changes quickly: the far arm slides behind the body
+  between 2 and 12 degrees, and the back of a mantle or head cloth comes into view on the near side in one frame at 14
+  degrees (the first pass does the same). Start the turn on a cut or let it be quick (half a second for 30 degrees), and
+  watch it at full speed AND frame by frame. A slow turn that is held in a close shot shows both.
+- Look at every turned person at full size, and search the still for one-pixel lines (a row that differs from the row
+  above while the rows above and below are equal): an inked copy drawn through a filter can leave one under a hand or
+  across a belt. `clean` takes out the ones that were found. Proof page: comp `TurnedStandTest`.
+
 ## Checks (every draft with people)
 - `ArmRealismTest` pages 0–2 and `MannerismTest` pages 0–3 (`node tools/stills_jobs.mjs …`) when you change any of this.
 - Full-size stills of every shot: shoulders lift on raised arms? hands at the sides at rest? no twins? no forearm X?
@@ -133,7 +154,8 @@ still and only about half as far (measured: chest 52 %, hips 42 % of the head's 
 
 ## HONEST LIMITS
 - Folded arms cannot be drawn: the forearm is too short for the chest. (references/ARMS_FROM_THE_VIEWER.md)
-- The chest cannot turn by itself; use the head turn and a small body shift, until `yaw` is approved.
+- The chest cannot turn by itself; use the head turn and a small body shift, until `yaw` is approved. When it is: `yaw`
+  with `yawStyle="clean"`, from 12 up to about 30 degrees, long loose hair up to about 20 (section "Turning to look").
 - In `embrace` the near arm crosses the chest; `point` has little body behind it.
 - An arm cannot point at the camera unless you give the elbow.
 - Correct hands look small from far away, because the head is big.

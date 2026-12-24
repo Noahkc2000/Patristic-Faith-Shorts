@@ -41,6 +41,8 @@ const WIND = makeWind({...WIND_PRESETS.desert, dir: 0, seed: 5});
 const xOf = (p: Rp) => (typeof p.x === 'number' ? p.x : 540);
 /** people left of the middle turn one way, people right of it the other (a = degrees; the sign is tried both ways) */
 const yawBy = (a: number) => (p: Rp): Rp => ({...p, yaw: xOf(p) < 470 ? a : xOf(p) > 610 ? -a : 0});
+/** the same, with the second pass for a body that STANDS turned (`yawStyle="clean"`: the far arm behind the body's own outline) */
+const yawClean = (a: number) => (p: Rp): Rp => ({...yawBy(a)(p), yawStyle: 'clean'});
 const withFace = (l: Look, add: Record<string, unknown>): Look => ({...l, face: {...l.face, ...add}} as Look);
 const grownUp = (p: Rp): Rp => (p.look ? {...p, look: adultFace(p.look)} : p);
 
@@ -75,7 +77,12 @@ const VARIANTS: Record<string, Variant> = {
   all4: {preview: {style: LAMPSTAND_PEOPLE2, rig: freeRest}},
   yawA: {preview: {rig: yawBy(32)}},
   yawB: {preview: {rig: yawBy(-32)}},
+  yawC: {preview: {rig: yawClean(32)}},
+  yawD: {preview: {rig: yawClean(22)}},
   cast: {preview: {rig: castMap}},
+  // the same cast with the lashes left off by the one switch (`<LampstandStyle lashes={false}>` sets this style field):
+  // an independent eye found that the lashes make the bride look cross, so the owner is shown both
+  castNoLash: {preview: {rig: castMap, style: {noLashes: true}}},
   age: {preview: {rig: ageMap}},
   pro: {pro: true},
   // Pro Look with the heavier outline left out, and as a crisp part of the line at two weights (ProInkOpts.crisp)

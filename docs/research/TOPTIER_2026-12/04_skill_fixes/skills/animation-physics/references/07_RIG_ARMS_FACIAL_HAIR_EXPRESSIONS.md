@@ -171,5 +171,6 @@ cos(θ ± 30°) of its width:
 ☐ every mouth at full size: closed = tapered line, nobody "talking" on narration · listeners attentive · period hair
 
 ## Back views (2026-12-24)
-A bearded man from behind, mirrored back-view hands, and checking a second drawing against the front view: see
+A bearded man from behind, which back-view hand is mirrored (the one that reaches, never the one that hangs), and checking
+a second drawing against the front view: see
 03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)". `tools/qa_rig.mjs` warns BACK-VIEW.

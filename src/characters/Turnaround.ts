@@ -15,6 +15,8 @@
               · the ears travel across the ball (the near ear is in the middle of the head in profile).
      body     narrows to its side width, the far arm goes behind it, and each arm is turned in 3D: the part of an arm that was
               foreshortened toward the camera in the front view swings out to the front in profile.
+     `yawStyle="clean"` on <Person> (opt-in, 2026-12-24) is the second pass at a body that STANDS turned: the far arm
+              (see `yawArm`), the cut of a turned beard and the face opening of a veil (both in Person.tsx).
 
    Everything here is a pure function of the angle. Nothing in this file is used unless `yaw` is passed. */
 
@@ -176,22 +178,49 @@ export const yawEars = (f: YawFrame): {near: {x: number; rx: number; k: number; 
 
 /** turn one solved arm with the body. The front view only knows x and y; the missing depth of each bone is what its drawn
  *  length is short of its real length, and that depth points toward the camera (a gesture is made in front of the body). */
-export const yawArm = (f: YawFrame, S: P2, A: {E: P2; H: P2}, l1: number, l2: number, swing = 0): {S: P2; E: P2; H: P2; z: number; behind: boolean; wipe: number; keep: [number, number]} => {
+/** `clean`: how far the far arm lies in FRONT of the shoulder line, in rig units (see `yawArm`) */
+export const FAR_OUT = 30;
+export const yawArm = (f: YawFrame, S: P2, A: {E: P2; H: P2}, l1: number, l2: number, swing = 0, clean = false): {S: P2; E: P2; H: P2; z: number; behind: boolean; wipe: number; keep: [number, number]} => {
   const d1 = Math.hypot(A.E[0] - S[0], A.E[1] - S[1]), d2 = Math.hypot(A.H[0] - A.E[0], A.H[1] - A.E[1]);
   // `swing` (Ultra T13): a walking arm swings along the body's own forward axis (+ = ahead). The elbow leads less than the
   // hand, and bends a little more on the forward swing.
   const z1 = Math.sqrt(Math.max(0, l1 * l1 - d1 * d1)) + swing * 0.46, z2 = z1 - swing * 0.46 + Math.sqrt(Math.max(0, l2 * l2 - d2 * d2)) + swing * (swing > 0 ? 1.12 : 0.92);
   const c = Math.cos(f.rad), s = Math.sin(f.rad);
   const R = (p: P2, z: number): P2 => [p[0] * c + z * s, p[1]];
-  const S2 = R(S, 0), E2 = R(A.E, z1), H2 = R(A.H, z2);
+  const far = -S[0] * s < -1e-6;
+  // `clean` (opt-in, 2026-12-24): THE FAR ARM OF A BODY THAT STANDS TURNED. The first pass (below) wipes the far arm away
+  // between 20° and 48°. That is right for a turn that passes through, and wrong for the main use of this look, a person
+  // who STANDS turned 25° to 40° toward someone: the wipe is frozen half-way, and the far sleeve, cuff and hand are sliced by
+  // a straight line with no outline, over the body and over a long beard (seen by an independent check of the first sample
+  // picture, 32°). In a drawing an arm is not cut by a line: it is in front of the body, or it comes out from BEHIND the
+  // body's own outline. So `clean` decides by where the far HAND is in the front view (`q`):
+  //   the hand hangs or reaches OUTSIDE the body (q = 0): the arm is behind the body from 12° on (it changes over 2° to
+  //     11.5°, where nobody stands turned: a person who stands turned is given 12° or more) and the body's own inked
+  //     outline is the edge that hides it. Drawn behind the flat body
+  //     at its own place it would be a sliver 6 units wide (the far shoulder comes in by the cosine, faster than the body
+  //     narrows), so it lies FAR_OUT units in front of the shoulder line, on the front half of the body's side, where an arm
+  //     hangs: about two thirds of it shows at 32°. The shift is FAR_OUT x sin(angle), so nothing jumps at 0°; it fades
+  //     out from 55° to 90° (side-on the arm is behind the body whatever it does);
+  //   the hand is OVER the body (q = 1: at the chest, at the belt, on a thing held in front): it is in front of the chest,
+  //     and it stays in front, whole, until 55°; it is wiped from 55° to 75°, where few people stand and talk.
+  // `q` changes over 8 units of hand travel at the body's edge, where half the hand is outside the body anyway.
+  // A back view is as the first pass, except that the far arm stays behind the body until 168° (first pass: 132°).
+  const q = clean && far ? sm((Math.abs(S[0]) - 4 - Math.abs(A.H[0])) / 8) : 0;
+  const zf = clean && far ? FAR_OUT * (1 - q) * (1 - sm((f.a - 55) / 35)) : 0;
+  const S2 = R(S, zf), E2 = R(A.E, z1 + zf), H2 = R(A.H, z2 + zf);
   // THE FAR ARM goes behind the body as the figure turns side-on. It must not pop from "in front" to "behind", so between
   // about 20° and 48° (and the same near the back view) it is drawn in BOTH places, and the copy in front is wiped away from
   // its inner edge outward: `keep` = the x range of the front copy that is still shown, `wipe` 0..1 = how far that has gone.
-  const far = -S[0] * s < -1e-6;
   const m = Math.min(f.a, 180 - f.a);
-  const wipe = far ? sm((m - 20) / 28) : 0;
+  // `clean`, the hand outside the body: the edge crosses the arm at an EVEN pace from 2° to 11.5°, over a span that is
+  // little more than the arm itself. The first version eased it over 3° to 9° across the first pass's wide span, so the
+  // edge spent two thirds of those six degrees outside the arm and the whole arm went behind the body between 5° and 7°:
+  // three frames of a slow turn, one frame of a quick one, seen as the arm blinking away (TurnedStandTest frames 240 to
+  // 359, a man with a hanging far arm: 6,389 changed pixels in one frame against 2,700 in the frames before it).
+  const even = Math.min(1, Math.max(0, (m - 2) / 9.5));
+  const wipe = far ? (clean ? mix(even, sm((m - 55) / 20), q) : sm((m - 20) / 28)) : 0;
   const sg = Math.sign(S2[0]) || 1;
   const xs = [S2[0] * sg, E2[0] * sg, H2[0] * sg];
-  const e = mix(Math.min(...xs) - 34, Math.max(...xs) + 46, wipe);
+  const e = mix(Math.min(...xs) - 34, Math.max(...xs) + (clean ? 34 : 46), wipe);
   return {S: S2, E: E2, H: H2, z: -S[0] * s, behind: wipe > 0, wipe, keep: sg > 0 ? [e, 3000] : [-3000, -e]};
 };
