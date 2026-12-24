@@ -1,7 +1,7 @@
 # 02 THUMBNAIL RESEARCH (task 2 of 5)
 
-VERSION 1, 2026-12-24. Part C is finished. Parts A and B are being researched again (the first try was cut off);
-what stands under them here comes from part C's sources only.
+VERSION 2, 2026-12-24. Parts A, B and C are finished. Each was researched by an agent under a time limit; what
+could not be found is listed under each part, and in full in the raw reports.
 
 Every claim has one confidence word: certain, strong, debated, weak, our guess.
 The raw reports hold every link and every tool: `02_raw_A_surfaces.md`, `02_raw_B_taps.md`, `02_raw_C_tools.md`.
@@ -12,8 +12,11 @@ The raw reports hold every link and every tool: `02_raw_A_surfaces.md`, `02_raw_
 2. YouTube's own thumbnail test and its new Dynamic Thumbnails both leave Shorts out. (certain)
 3. Every outside product that "watches your video" then makes a NEW AI picture, mostly wide (16:9). That would redraw our characters and the holy figures. None is worth an account today. (strong)
 4. In the Shorts swipe feed no thumbnail is shown: the video plays. The thumbnail is seen in search, on hashtag and sound pages, on the channel, on Home and in Subscriptions. (strong)
-5. So the first frame of the video stays the bigger lever, and no one can honestly say a thumbnail raises a Short's views. (our guess, from 4; the share of views is NOT YET sourced)
+5. A thumbnail can be SEEN on perhaps 10 to 30 % of a Short's views. (our guess, from one mixed data set) So the first frame of the video stays the bigger lever, and no one can honestly say a thumbnail raises a Short's views.
 6. What is worth using is free and is YouTube's own: upload our drawn 9:16 picture; look at Studio's three suggested frames as a second opinion.
+7. Almost every tile CUTS the picture to a centred 2:3 shape (7.8 % off the top and the bottom), and the phone search tile draws the title over the lower part. (certain, measured) So faces and words belong between 14 % and 67 % of the height.
+8. No published experiment shows which picture feature gets a video tapped. Our tool's score means "ready" (readable, clear, honest, inside the house rules), not a forecast of taps. (strong)
+9. Words must be big enough to read at a glance: a capital-letter height of 0.33 degrees at the eye (a standard for glance reading). Our white lead word is under that on the smallest tiles. (strong for the number)
 
 ## PART C: OUTSIDE GENERATORS AND ANALYSERS (pages read 2026-12-24)
 
@@ -62,12 +65,62 @@ One piece of advice from YouTube matters for our check: keep faces and words ins
 - The owner's three free moves are in the hand-over: upload the drawn picture, look at Studio's three frames, try one free previewer once.
 - No paid tool is recommended.
 
-## PART A: HOW A SHORT'S THUMBNAIL IS SHOWN (so far, from part C's sources; the full research is NOT YET in)
+## PART A: HOW A SHORT'S THUMBNAIL IS SHOWN, AND HOW BIG THE LEVER IS
 
-- Swipe feed: no thumbnail; the video plays. (strong)
-- Seen in: search, hashtag and sound pages, the channel, Home, Subscriptions. (strong; one press source of 2024)
-- Sizes, crops and what the interface draws over the picture on each surface: NOT YET.
-- The share of a Short's views that come from surfaces where a thumbnail is seen: NOT YET.
+The raw report is `02_raw_A_surfaces.md` (every link, every measurement, the full table). The measurements were made on 2026-12-24 on YouTube's WEBSITE, signed out, at a computer width and at a phone width. The phone numbers are the mobile website, NOT the app. The app and the TV cannot be measured from this PC.
+
+### A1. What is shown where
+
+- Swipe feed: no thumbnail. The video starts. (strong)
+- The thumbnail IS shown, measured: search (phone and computer), a channel's Shorts tab and Home tab, hashtag pages, and beside a long video on a computer. (certain, website)
+- The Home shelf on a phone: only outside figures. (weak)
+- Subscriptions, TV, notifications, Google Search and Discover: NOT FOUND.
+- Whether a tile plays a moving preview in the apps: NOT FOUND. (On the phone website's search page a muted upright video did play for about 5.5 s.)
+
+### A2. The crop, and what is drawn over the picture
+
+1. Almost every tile is a CENTRED crop shaped 2 wide by 3 high. It cuts 7.8 % off the top and 7.8 % off the bottom of a 9:16 picture. On 1080 x 1920 that leaves y 150 to 1770. (certain, measured)
+2. The worst crop is the big one-column search card on the phone website: 13.9 % off each end. (certain)
+3. Not cut at all: the row on a channel's Home tab (phone website), and the list row in search on a computer. (certain)
+4. On the phone search tile the interface draws ON the picture: the title across 72 to 88 % of the tile's height, the view count under it, a menu button at the top right, and a dark fade over the bottom 30 %. (certain)
+5. The channel's Shorts tab on the phone website shows the views and the menu, but no title. Computer tiles have nothing on the picture (a "New" badge in search; views on hashtag pages). (certain)
+6. "The middle 2:3": in YouTube's own video (2026-11-27) the area is centred and full width. The speaker says "2x3", but his drawing darkens 12.4 % at the top and 12.6 % at the bottom, a little more than a true 2:3 crop loses. (certain for what the video shows)
+
+Our safe area, worked out from these measurements (our guess): keep the face and the words between 14 % and 67 % of the picture's height, and keep the top right corner clear.
+
+Sizes (website): phone, two across, about 45 to 50 % of the screen width (168 to 187 px in a 375 px window). Computer: 208 to 215 px for the channel's Shorts tab and the search shelf, 128 to 132 px for the small tiles (window 1440 px).
+
+### A3. How it is set
+
+- Studio on a computer and the Studio phone app, also for a Short that is already published. (certain) Whether every creator has the phone upload yet: debated.
+- The file: 2160 x 3840 recommended, 9:16, at least 640 px high, JPG or PNG, up to 50 MB. (certain)
+- A link shared outside YouTube offers the custom picture uncropped (405 x 720). How each app then crops it: NOT FOUND.
+- Whether changing a thumbnail affects reach, and how fast a change shows: NOT FOUND.
+
+### A4. A designed frame inside the video
+
+What it costs in viewers was NOT FOUND. Since a picture can be uploaded, it is no longer needed (our guess). We do not do it: frame 0 belongs to the hook.
+
+### A5. How big the lever is
+
+1. YouTube's Analytics defines the source "Shorts feed" as arriving by SWIPING from the previous video. (certain) So a tap on a tile is counted under another source. (our guess)
+2. One published table (Metricool; it mixes long videos and Shorts, so it is weak for Shorts): Shorts feed 61.5 %, subscribers 11.3 %, search 8.8 %, related 5.8 %, playlists 5.1 %, channel page 3.1 %, hashtags 0.03 %.
+3. The share of a Short's views on which a thumbnail can be SEEN at all: a working range of 10 to 30 %; the outer range is 0.1 % to about 40 %. (our guess; never show it as a fact) That is NOT the share of views the picture causes.
+4. The often quoted "99.9 % from the feed" was said by a guest creator on YouTube's blog (2025-01-28), not by YouTube.
+5. Our own stats files hold no traffic-source numbers. The owner can settle it for his channel in one look: Studio, a Short, Analytics, "How viewers find your Shorts".
+
+### A6. The table the tool now holds
+
+| Surface | Width | Shape | Cut top and bottom | On the picture | Confidence |
+|---|---|---|---|---|---|
+| Phone: search and Home shelf, two across | 44.7 % of the screen | 2:3 | 7.8 % each | title, views, menu, bottom fade | certain (search, website); weak (Home shelf, app) |
+| Phone: channel Shorts tab, two across (website) | 49.9 % | 2:3 | 7.8 % each | views, menu | certain |
+| Phone: channel Shorts tab in the app, three across | about 33 % | 2:3 | 7.8 % each | views | our guess (not measurable here) |
+| Phone: row on a channel's Home tab | 39.5 % | 9:16 | none | title, views, menu | certain |
+| Phone: big one-column search card | 100 % | 0.78 to 1 | 13.9 % each | almost nothing | certain |
+| Computer: channel Shorts tab, search shelf | 208 px | 2:3 | 7.8 % each | nothing | certain |
+| Computer: small tiles | 130 px | 2:3 | 7.8 % each | nothing | certain |
+| TV, Subscriptions, notifications, Google | NOT KNOWN | | | | the tool does not draw them |
 
 ## PART B: WHAT MAKES A THUMBNAIL GET TAPPED (evidence against folklore)
 
@@ -149,4 +202,6 @@ One more useful fact: on a small tile only a smile or surprise is read reliably.
 - "At most 3 words" stays. Its reason is now size, not a proven number.
 - "Eyes on the viewer" stays as the owner's house rule. The evidence is debated; nobody should call it proven.
 - YouTube's help page advises a shocked face. Our rule says none. Ours stays.
-- More after part A.
+- `THUMBNAILS.md` section 4 checks the picture "at feed size 180 px". NEW (part A2): the width was about right, but the tile is CUT to 2:3 and the phone search tile draws the title over its lower part. The measured tiles in the tool win.
+- The newest thumbnail (Nicholas) starts its words at y 150, exactly on the edge of the 2:3 cut, and the big search card cuts them. NEW: start the words at about 14 % of the height (y 270) or lower, and keep the face above 67 %.
+- `THUMBNAILS.md` section 0 says the custom thumbnail is for Partner Program creators only. NEW (parts A3 and C1): reported open to every creator since 2026-11-23, in Studio on a computer and in the Studio phone app. The owner should look whether the button shows.

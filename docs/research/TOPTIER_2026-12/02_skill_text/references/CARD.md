@@ -22,6 +22,8 @@ The command is `python`, never `python3`. Prefix `PYTHONUTF8=1`.
 - The picture proves them. No bait. Never the answer.
 - A question mark when the claim is only likely.
 - White lead, big yellow key, black outline, at the top. Never on a face. Never yellow on gold.
+- Lead word font 140 px or more, or no lead word. Words start at about y 270 (14 % of the height).
+- Face and words between 14 % and 67 % of the height. Top right corner clear. Tiles cut the top and bottom.
 
 ## BY EYE (the tool cannot)
 

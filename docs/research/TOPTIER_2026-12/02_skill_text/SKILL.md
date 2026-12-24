@@ -56,8 +56,9 @@ being said, which beat it is, and the house rules.
 - In the Shorts swipe feed no thumbnail is shown. The video plays. Frame 0 is the "thumbnail" there. (strong)
 - A Short's thumbnail is seen on the channel page (Shorts tab), in search, on the Home shelf, in Subscriptions and on
   hashtag and sound pages. (strong)
-- Most views of a Short come from the swipe feed. So the thumbnail works on a small share of views. The share, with its
-  sources and confidence, is in `02_THUMBNAIL_RESEARCH.md` part A; read it before quoting a number.
+- Most views of a Short come from the swipe feed. A thumbnail can be SEEN on perhaps 10 to 30 % of a Short's views
+  (our guess, from one mixed data set: `02_THUMBNAIL_RESEARCH.md` part A5). That is not the share it CAUSES. Never quote
+  it as a fact. For this channel the true share is in Studio: a Short, Analytics, "How viewers find your Shorts".
 - Therefore: NEVER tell the owner a thumbnail will raise views. Say what it is for: the channel page looks like a big,
   cared-for channel; a searcher or a subscriber sees a clear promise. The opening (frame 0 to 2 s) stays the bigger lever.
 - Never weaken frame 0 for the thumbnail's sake (no designed still placed at the start of the video).
@@ -102,13 +103,20 @@ Each candidate moment gets 0 to 100 from rows. The live weights are `WEIGHTS` at
 
 Then six are chosen that DIFFER: at most 3 of one person, at most 2 from one shot, no near copies.
 
-What the score is: a way to find moments worth looking at. What it is not: a prediction of taps. Nobody has that.
+What the score is: how READY a moment is as a thumbnail (readable, clear, honest, inside the house rules), a way to find
+moments worth looking at. What it is not: a prediction of taps. Nobody has that: no published experiment shows which
+picture feature gets a video tapped (`02_THUMBNAIL_RESEARCH.md` part B).
+The rows for eyes on the viewer, the word count and a simple, dark ground follow the OWNER'S house rules. The published
+evidence for them is mixed or missing; darkness itself is not supported, light and contrast on the face are. Supported:
+a simple ground, a figure people already know, an honest picture, words big enough to read.
 
 ## 5. BY-EYE TESTS (the tool cannot do these; do them on every candidate and on the final)
 
 1. ONE SECOND: at phone size, would a stranger name the figure and say what is going on?
 2. EYES: are they really on the viewer, not only open?
-3. FEELING: does the face fit the story? No shock face. No grin, smirk or teeth on a holy figure.
+3. FEELING: does the face fit the story? No shock face. No grin, smirk or teeth on a holy figure. On a small tile
+   only a smile or surprise is read reliably; sorrow, fear and anger are not (a study on photographs). Do not count on
+   a sad face to carry a small tile: let the pose, the hands or the object carry it.
 4. BODY: both arms natural, no hand through a prop, nothing cutting through another thing, a held thing really held.
 5. FORBIDDEN: no arrow, no red circle, no three-bar cross, no ring, disc or round glow centred on a holy head.
 6. THE QUESTION: cover the words. Does the picture alone raise the video's question? Now cover the title: do the words
@@ -128,6 +136,9 @@ Rules (the tool checks the first four; the rest are by eye):
 - As strong as the evidence: a question mark when the claim is only likely.
 - White lead word, big yellow key word (`#FFD93B`), thick black outline, at the top. Never yellow over a yellow or gold
   wall. Never on a face. Never under the head.
+- SIZE: the key word's capital height is 130 px or more (of 1080). A lead word needs a font of about 140 px or more
+  (capital height about 100 px) to be read at a glance on the smallest tiles; when it will not fit, leave it out.
+  This reading size, not a proven number, is the real reason for "3 words at most".
 
 Where options come from: LAB (the hook lab's ideas, only where proven), SCREEN (a short label or key word on screen at
 that moment), SPOKEN (a short clause said near it). Every option is listed on the page with the rule it failed, if any.
@@ -142,10 +153,19 @@ To try your own: `python tools/thumb_lab.py --try-words "A B|C D E" --name <vide
 Fixed points:
 - YouTube's own size rule for a Short's thumbnail: 2160 x 3840 recommended, shape 9:16, at least 640 px high, JPG or PNG,
   up to 50 MB (help page, read 2026-12-24, certain). So the still is rendered at double size.
-- YouTube's advice: keep faces and words in the SAFE MIDDLE, because grids and rows trim the picture (strong). The check
-  has a row for it. On 1080 x 1920 our reading is y 150 to 1770.
-- The tool measures reading as a visual angle: the tile's real size in millimetres and the viewing distance give degrees
-  for the head and for the capital letters. Below the floor a word or a face "does not read".
+- THE CUT (measured on YouTube's website, 2026-12-24, certain): almost every tile shows a CENTRED crop shaped 2 wide by
+  3 high. It cuts 7.8 % off the top and 7.8 % off the bottom of a 9:16 picture (on 1080 x 1920: y 150 to 1770 is left).
+  The big one-column search card on the phone website cuts 13.9 % off each end. The check has a row for the 2:3 middle.
+- WHAT IS DRAWN OVER IT: on the phone search tile the title lies across 72 to 88 % of the tile's height, the views under
+  it, a menu button at the top right, a dark fade over the bottom 30 %. Computer tiles have nothing on the picture.
+- SO: keep the face and the words between 14 % and 67 % of the picture's height, and the top right corner clear
+  (our guess, worked out from the measurements). Start the words at about y 270, not at y 150.
+- The phone numbers are the mobile WEBSITE. The phone app and the TV could not be measured: the app's channel tab
+  (three across) is our guess and is marked so; the TV is not drawn at all.
+- The tool measures reading as a visual angle: the tile's real size in millimetres and the viewing distance (phone
+  33 cm, measured in four studies) give degrees for the head and for the capital letters. Words: under 0.27 degrees
+  cannot be read without stopping; under 0.33 not at a glance (a standard for glance reading); from 0.40 comfortable.
+  The face levels (head width 0.8 and 1.2 degrees) are our guess: the sources disagree.
 
 ## 8. BUILDING THE FINAL FROM THE BRIEF
 
