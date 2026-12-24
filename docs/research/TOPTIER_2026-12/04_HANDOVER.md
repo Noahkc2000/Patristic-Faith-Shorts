@@ -2,6 +2,15 @@
 
 Session `people`, 2026-12-24. Final version. Nothing was pushed: the coordinator pushes.
 
+**Timing, for the coordinator.** The message with the 03:00 PST deadline reached this session at 03:42 PST, when its long
+turn ended; the work was already committed. Decision, made without asking the owner: the last two rig edits stay in.
+Both are in `src/characters/Person.tsx`, both are opt-in and switched off, and both are proven: the golden check printed
+PASS at 03:08 PST for `a391301` and at 03:33 PST for `dd90783`, which is the final rig (0 type errors; no rig file was
+edited after that run began). They were proven after 03:00, not before it. Taking them out now would need one more
+golden run and would bring back a fault I saw in the eye look (a smiling eye that turns white). If you want the rig
+as it was last proven before 03:00 (`16c6e87`): `git revert dd90783 a391301`, then the golden check. The first revert
+also removes the sixth test page; nothing else depends on either commit.
+
 ---
 
 ## 1. FOR THE OWNER
