@@ -3,7 +3,7 @@
    Run: npx tsx tools/qa_cast.ts      Exit code 1 on any FAIL.     --say = also print how honestly each later period can be drawn */
 import {createHash} from 'crypto';
 import {readFileSync} from 'fs';
-import {castPerson, castCrowd, crowdReport, castRig, ERA_PEOPLE, CAST_PERIODS, PERIOD_PEOPLE, type CastPerson, type CastPeriod, type CastRole} from '../src/characters/Casting';
+import {castPerson, castCrowd, crowdReport, castRig, mourning, ERA_PEOPLE, CAST_PERIODS, PERIOD_PEOPLE, type CastPerson, type CastPeriod, type CastRole} from '../src/characters/Casting';
 import {childProportion, measure, PROPORTIONS, personProportion} from '../src/characters/Proportions';
 import {ERA_PRESETS, missingAssets, type EraKey} from '../src/lore/eraPresets';
 
@@ -62,6 +62,49 @@ const miss = missingAssets().map((x) => x.asset.toLowerCase());
 ok('missingAssets() no longer lists the child rig', !miss.some((x) => x.includes('child rig')));
 ok('missingAssets() no longer lists the women\'s pack', !miss.some((x) => x.includes('women')));
 ok('every era has a default people', ERAS.every((e) => !!ERA_PEOPLE[e]));
+
+/* ---------- MOURNERS (2026-12-24): the role 'mourner' and `mourning(look)`; the evidence is src/lore/01 section 3.7 ---------- */
+{
+  const J = 'herodianJudea' as const, seeds = Array.from({length: 60}, (_, i) => 700 + i * 13);
+  const lum3 = (c: string) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); return 0.3 * r + 0.59 * g + 0.11 * b; };
+  const mMen = seeds.map((s) => castPerson({era: J, sex: 'm', age: 22 + (s % 50), seed: s, role: 'mourner'}));
+  const mWomen = seeds.map((s) => castPerson({era: J, sex: 'f', age: 20 + (s % 50), seed: s, role: 'mourner'}));
+  const mKids = seeds.slice(0, 20).map((s) => castPerson({era: J, sex: s % 2 ? 'm' : 'f', age: 5 + (s % 8), seed: s, role: 'mourner'}));
+  ok('nobody mourns unless asked to (no torn neckline, bare feet or ashes on any other person)', all.every((p) => !p.look.tornNeck && !p.look.barefoot && !p.look.ashes), `${all.length} people`);
+  ok('a mourning man: the garment torn at the neck, bare feet', mMen.every((p) => p.look.tornNeck === true && p.look.barefoot === true), `${mMen.length} men`);
+  const cov = mMen.filter((p) => p.look.head === 'mantle' || p.look.head === 'headcloth').length, ash = mMen.filter((p) => p.look.ashes).length;
+  ok('mourning men: most cover the head, some do not; some have ashes, not all', cov >= mMen.length * 0.5 && cov < mMen.length && ash >= mMen.length * 0.2 && ash < mMen.length, `${cov} of ${mMen.length} covered, ${ash} with ashes`);
+  const hid = mMen.filter((p) => ['long', 'pointed', 'forked'].includes(p.look.beard ?? 'none'));
+  ok('a mourning man whose long beard hides the tear always has ashes, and his card says why', hid.length > 0 && hid.every((p) => p.look.ashes === true && p.card.some((l) => l.includes('hides the tear'))), `${hid.length} such men`);
+  ok('a mourning woman: head covered, bare feet, the tear shows her under-tunic and never skin', mWomen.every((p) => p.look.head === 'mantle' && p.look.barefoot === true && p.look.tornNeck === true && !!p.look.tornUnder && p.look.tornUnder !== p.look.skinShade && p.look.tornUnder !== p.look.skin), `${mWomen.length} women`);
+  ok('the under-tunic in a woman\'s tear reads against her robe', mWomen.every((p) => Math.abs(lum3(p.look.tornUnder!) - lum3(p.look.robe)) >= 28), `smallest step ${Math.min(...mWomen.map((p) => Math.abs(lum3(p.look.tornUnder!) - lum3(p.look.robe)))).toFixed(0)} of 255`);
+  ok('a man\'s tear shows skin (no under-tunic is set)', mMen.every((p) => !p.look.tornUnder));
+  ok('no mourner has a smile built into the mouth', [...mMen, ...mWomen, ...mKids].every((p) => p.look.face?.smile === 0));
+  const wAsh = mWomen.filter((p) => p.look.ashes).length;
+  ok('mourning women: ashes on some, not on all', wAsh >= mWomen.length * 0.2 && wAsh <= mWomen.length * 0.7, `${wAsh} of ${mWomen.length}`);
+  ok('a mourning child: bare feet, no torn neckline, no ashes', mKids.every((p) => p.look.barefoot === true && !p.look.tornNeck && !p.look.ashes), `${mKids.length} children`);
+  const lum = (c?: string) => (c ? Math.max(...[1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16))) : 255);
+  const dark = [...mMen, ...mWomen].filter((p) => lum(p.look.headColor) < 0x40 || lum(p.look.robe) < 0x40);
+  ok('mourners are never dressed in black', dark.length === 0, dark.length ? `${dark.length} too dark, e.g. ${dark[0].look.headColor} / ${dark[0].look.robe}` : 'darkest cloth is still a colour');
+  const strip = (p: CastPerson) => { const {tornNeck, tornUnder, barefoot, ashes, head, headColor, headShade, face, ...rest} = p.look; void tornNeck; void tornUnder; void barefoot; void ashes; void head; void headColor; void headShade;
+    const {smile, ...faceRest} = face ?? {}; void smile; return JSON.stringify([rest, faceRest, p.build, p.heightK, p.headW]); };
+  const same = seeds.filter((s, i) => strip(mMen[i]) === strip(castPerson({era: J, sex: 'm', age: 22 + (s % 50), seed: s})) && strip(mWomen[i]) === strip(castPerson({era: J, sex: 'f', age: 20 + (s % 50), seed: s})));
+  ok('a mourner is the same person as without the role: only the mourning signs, the head cloth and the built-in smile differ', same.length === seeds.length, `${same.length} of ${seeds.length} pairs`);
+  ok('the casting card of a mourner names its verses and says "not black"', mMen.every((p) => p.card.some((l) => l.includes('Gen 37:34')) && p.card.some((l) => l.includes('2 Sam 15:30')) && p.card.some((l) => l.includes('not black'))));
+  const base = castPerson({era: J, sex: 'm', age: 40, seed: 9}).look, veiled = castPerson({era: J, sex: 'f', age: 40, seed: 9}).look;
+  const m1 = mourning(base), m2 = mourning(base, {torn: false, barefoot: false, head: false}), m3 = mourning(veiled, {torn: 'right', ashes: true}), m4 = mourning(veiled, {under: true}), m5 = mourning(veiled, {under: '#123456'});
+  ok('mourning(look): torn neckline, bare feet and a covered head by default; ashes only when asked', m1.tornNeck === true && m1.barefoot === true && m1.head === 'mantle' && !m1.ashes && m1.robe === base.robe && !m1.tornUnder && m1.face?.smile === 0);
+  ok('mourning(look, {under}): a woman\'s tear shows an under-tunic (a colour of ours, or the one given)', !!m4.tornUnder && m5.tornUnder === '#123456' && !mourning(veiled, {torn: false, under: true}).tornUnder);
+  ok('mourning(look, {...: false}) leaves that sign off', !m2.tornNeck && !m2.barefoot && m2.head === base.head);
+  ok('mourning(look) keeps a head cloth the look already has', m3.head === veiled.head && m3.headColor === veiled.headColor && m3.tornNeck === 'right' && m3.ashes === true);
+  const lateM = castPerson({era: 'medieval_west', sex: 'm', age: 40, seed: 9, role: 'mourner'}), greekM = castPerson({era: 'apostolicGrecoRoman', people: 'greek', sex: 'm', age: 40, seed: 9, role: 'mourner'});
+  ok('a mourner outside Israel and Judea, or after the year 500, is dressed as an ordinary person and the card says so',
+    !lateM.look.tornNeck && !lateM.look.barefoot && lateM.card.some((l) => l.includes("no dress rule after the year 500")) && !greekM.look.tornNeck && greekM.card.some((l) => l.includes('not researched')));
+  const funeral = castCrowd(14, {era: J, roles: ['mourner'], children: 0.1}, 5);
+  ok('a crowd asked for as mourners: everyone mourns (men, women and children)', funeral.every((p) => p.spec.role === 'mourner' && p.look.barefoot === true) && funeral.filter((p) => p.spec.sex === 'm' && p.spec.age >= 16).every((p) => p.look.tornNeck === true),
+    `${funeral.length} people, ${funeral.filter((p) => p.look.tornNeck).length} torn necklines`);
+  ok('a crowd of mourners is still 14 different people', crowdReport(funeral).min >= 4, `closest pair differs in ${crowdReport(funeral).min} points`);
+}
 
 /* ------------------------------------------------------------------------------------------------------------------
    7. THE FIFTEEN OLDER ERAS ARE UNTOUCHED. A finished video (Cana) casts its guests with this helper, so a changed

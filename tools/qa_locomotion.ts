@@ -103,9 +103,18 @@ ok('a walk starts and ends at rest', routeAt(R.flat, R.flat.t0 + 0.02).v < 5 && 
     ['sad', 'humble', 'joyful', 'angry', 'hurried'].map((m) => `${m} ${Math.round(v(m))}`).join(', ') + `, normal ${Math.round(walkSpeed(R.flat))}`);
   const fr = (m: string) => routeAt(R[`mood:${m}`], mid(R[`mood:${m}`]));
   ok('sad: head down, arms nearly still, more side rock; proud and joyful: head up', fr('sad').headPitch > 0.3 && fr('proud').headPitch < 0 && fr('joyful').headPitch < 0 && MOOD_GAITS.sad.arm < 0.4 && MOOD_GAITS.sad.sway! > 1.4);
-  { const so = R['mood:solemn'], arms = Array.from({length: 60}, (_, i) => routeAt(so, so.t0 + ((so.tEnd - so.t0) * (i + 0.5)) / 60)).map((f) => Math.max(Math.abs(f.armL), Math.abs(f.armR)));
-    ok('solemn (a procession): the slowest walk, under half a metre a second, upright, the arms all but still', MOOD_GAITS.solemn.speed <= 0.5 && v('solemn') < v('sad') && Math.max(...arms) < 4 && fr('solemn').headPitch < 0.2 && Math.abs(fr('solemn').lean) < 2,
-      `speed ${Math.round(v('solemn'))} against sad ${Math.round(v('sad'))}; the largest arm swing ${Math.max(...arms).toFixed(1)} units (a calm walk: ${(43 * GAIT_STYLES.normal.arm).toFixed(0)})`); }
+  // A PROCESSION (a burial, mourners behind a bier) walks the plain style `procession`. Measured here so that nobody adds a
+  // slower one again: a mood `solemn` (66 steps a minute) was tried on 2026-12-24 and taken out, because in the picture the walk
+  // audit called it SLOW-MO and GLIDE. The audit must stay clean for `procession`, and the arms must not swing.
+  { const pr = planRoute({t0: 0, x0: 0, legs: [{to: 3000, style: 'procession'}]}), st = pr.runs[0].steps.slice(2, -2);
+    const L = st.reduce((s, x) => s + x.L, 0) / st.length, sps = st.reduce((s, x) => s + x.sps, 0) / st.length, a = auditWalk(L * sps, sps, {legU: pr.legU, robed: true});
+    const arms = Array.from({length: 60}, (_, i) => routeAt(pr, pr.t0 + ((pr.tEnd - pr.t0) * (i + 0.5)) / 60)).map((f) => Math.max(Math.abs(f.armL), Math.abs(f.armR)));
+    const pf = routeAt(pr, mid(pr));
+    ok('a procession: about half a metre a second on this figure, upright, the arms still, and the walk audit is clean (no SLOW-MO, no GLIDE)',
+      a.warnings.length === 0 && L * sps / 400 > 0.45 && L * sps / 400 < 0.6 && L * sps < v('sad') * 1.05 && Math.max(...arms) < 1 && pf.headPitch < 0.2 && Math.abs(pf.lean) < 2 && measureRouteSkate(pr).worst === 0,
+      `a step every ${(30 / sps).toFixed(1)} frames, ${(L * sps / 400).toFixed(2)} m a second, step ${(L / pr.legU).toFixed(2)} x leg; largest arm swing ${Math.max(...arms).toFixed(1)} units (a calm walk: ${(43 * GAIT_STYLES.normal.arm).toFixed(0)})${a.warnings.length ? '; ' + a.warnings.join('; ') : ''}`);
+    ok('no walking mood is slower than the audit allows (a slower one reads as slow motion)', Object.keys(MOOD_GAITS).every((m) => MOOD_GAITS[m as keyof typeof MOOD_GAITS].cadence >= 78) && !('solemn' in MOOD_GAITS),
+      `the slowest mood: ${Object.entries(MOOD_GAITS).sort((x, y) => x[1].cadence - y[1].cadence)[0][0]}, ${Math.min(...Object.values(MOOD_GAITS).map((g) => g.cadence))} steps a minute`); }
   ok('fearful: quick short steps, arms held in', MOOD_GAITS.fearful.cadence > 120 && MOOD_GAITS.fearful.arm < 0.3 && R['mood:fearful'].runs[0].gait.stepLen < R.flat.runs[0].gait.stepLen);
   const holy = planRoute({t0: 0, x0: 0, legs: [{to: 1200, style: 'sad', holy: true}]}), hf = routeAt(holy, mid(holy));
   ok('reverence guard: a holy figure in a sad walk stays upright (only pace and arms change)', Math.abs(hf.lean) <= 3.1 && hf.headPitch <= 0.11 && walkSpeed(holy) < walkSpeed(R.flat));

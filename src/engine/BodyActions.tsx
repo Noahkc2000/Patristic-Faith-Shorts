@@ -254,7 +254,7 @@ export const BodyActor: React.FC<BodyActorProps> = ({plan, view = 'auto', elder,
             {st.legs === 'kneel' && k > 0.4 && (
               // the soles of the feet showing behind the knees
               <g transform={`translate(${X} ${Y}) scale(${s * dir} ${s})`} opacity={clamp((k - 0.4) * 3) * (1 - frontK)}>
-                {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 74} cy={-4} rx={28} ry={12} fill={look.feet ?? '#5a3a22'} stroke={INK} strokeWidth={5} transform={`rotate(${sd * 8} ${sd * 74} -4)`} />)}
+                {[-1, 1].map((sd) => <ellipse key={sd} cx={sd * 74} cy={-4} rx={28} ry={12} fill={look.barefoot ? look.skin : look.feet ?? '#5a3a22'} stroke={INK} strokeWidth={5} transform={`rotate(${sd * 8} ${sd * 74} -4)`} />)}
               </g>
             )}
             {/* 2. the hip cap: fills behind the hips when the torso bends (the seat of a bow) */}

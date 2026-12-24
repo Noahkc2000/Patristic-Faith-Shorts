@@ -22,6 +22,7 @@ import {LampstandStyle, LampRig, lampLook, type LampRigProps} from '../../../eng
 import {StoryScene} from '../../../engine/acting/StoryStage';
 import {poseById} from '../../../engine/acting/StoryPoses';
 import {type KneelSoft} from '../../../engine/BodyActions';
+import {castPerson, castRig, mourning, type CastRole} from '../../../characters/Casting';
 
 const INK = '#1B1611', RED = '#8E2A22', GREEN = '#1F5A32', BG = '#EDE3CC';
 const FONT = 'Montserrat, Arial, sans-serif';
@@ -248,7 +249,46 @@ const PageKneelTwo: React.FC = () => (
   </g>
 );
 
-export const PEOPLE_UPGRADE_PAGES = 8;
+/* ---------------- page 8: mourners ---------------- */
+// MOURNING (opt-in look fields `tornNeck`, `tornUnder`, `barefoot`, `ashes`, and the mantle drawn over the head; `mourning()`
+// and the cast role 'mourner' in src/characters/Casting.ts; the evidence is src/lore/01 section 3.7 and Moed Katan 22b).
+// The same six people twice: as they are, and in mourning. Then two closer strips, because the torn neckline must read at
+// the size of a medium shot: in the next video a WHOLE neckline is the silent sign that the son's father has not died.
+// A man's tear shows skin; a woman's shows her under-tunic; a long beard hides the tear, so that man always has ashes.
+const MOURN_WHO: {sex: 'm' | 'f'; age: number; seed: number; role?: CastRole}[] = [
+  {sex: 'm', age: 24, seed: 412, role: 'farmer'}, {sex: 'm', age: 38, seed: 433}, {sex: 'm', age: 57, seed: 451},
+  {sex: 'm', age: 72, seed: 476}, {sex: 'f', age: 36, seed: 492}, {sex: 'f', age: 63, seed: 517}];
+const mournRig = (i: number, on: boolean) => {
+  const w = MOURN_WHO[i];
+  // a working man (a bearer of the bier): any look, cast or named, can be put in mourning with `mourning(look)`
+  if (w.role) { const r = castRig(castPerson({era: 'herodianJudea', sex: w.sex, age: w.age, seed: w.seed, role: w.role})); return on ? {...r, look: mourning(r.look, {ashes: true})} : r; }
+  return castRig(castPerson({era: 'herodianJudea', sex: w.sex, age: w.age, seed: w.seed, role: on ? 'mourner' : 'any'}));
+};
+const MournRow: React.FC<{y: number; scale: number; on: boolean; who: number[]; clip?: {top: number; h: number}; label: string; labelC: string}> = ({y, scale, on, who, clip, label, labelC}) => {
+  const dx = 1000 / who.length, id = `mo${Math.round(y)}${on ? 1 : 0}`;
+  return (
+    <g>
+      <T x={30} y={clip ? y - clip.top - 14 : y - 800 * scale - 16} a="start" s={21} c={labelC} w={800}>{label}</T>
+      {clip && <clipPath id={id}><rect x={0} y={y - clip.top} width={1080} height={clip.h} /></clipPath>}
+      <g clipPath={clip ? `url(#${id})` : undefined}>
+        <LampstandStyle close={scale > 0.8}>
+          {who.map((k, i) => <LampRig key={i} {...mournRig(k, on)} x={40 + dx * (i + 0.5)} y={y} scale={scale} t={4} seed={300 + k} life={{blink: 0}} />)}
+        </LampstandStyle>
+      </g>
+    </g>
+  );
+};
+const PageMourning: React.FC = () => (
+  <g>
+    <Title a="9 · MOURNERS" b="a torn neckline, bare feet, the mantle over the head, ashes  ·  never black" />
+    <MournRow y={570} scale={0.42} on={false} who={[0, 1, 2, 3, 4, 5]} label="AS THEY ARE: six people of first-century Judea" labelC="#8A6A1E" />
+    <MournRow y={1000} scale={0.42} on who={[0, 1, 2, 3, 4, 5]} label={"IN MOURNING: castPerson({role: 'mourner'}), or mourning(look) on any look"} labelC={GREEN} />
+    <MournRow y={1700} scale={0.8} on who={[0, 1, 2, 4]} clip={{top: 640, h: 460}} label="CLOSER: a short beard, a medium beard, a long beard (it hides the tear), a woman" labelC={GREEN} />
+    <MournRow y={1884} scale={0.8} on who={[0, 2, 4]} clip={{top: 150, h: 180}} label="FEET: bare, no strap" labelC={GREEN} />
+  </g>
+);
+
+export const PEOPLE_UPGRADE_PAGES = 9;
 export const PeopleUpgradeSheet: React.FC = () => {
   const page = Math.min(PEOPLE_UPGRADE_PAGES - 1, Math.floor(useCurrentFrame() / 100));
   return (
@@ -262,6 +302,7 @@ export const PeopleUpgradeSheet: React.FC = () => {
         {page === 5 && <PageLids />}
         {page === 6 && <PageKneel />}
         {page === 7 && <PageKneelTwo />}
+        {page === 8 && <PageMourning />}
       </svg>
     </AbsoluteFill>
   );

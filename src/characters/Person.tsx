@@ -137,6 +137,12 @@ export type Look = {
   prayerRope?: boolean;
   halo?: boolean;
   feet?: string;
+  // MOURNING (top-tier people, 2026-12-24; all three opt-in; the evidence is src/lore/01 section 3.7). Put them on a look with
+  // `mourning()` from src/characters/Casting.ts, which also draws the mantle over the head.
+  tornNeck?: boolean | 'right'; // the tunic or robe torn down from the neckline about a hand and a half (keriah: Gen 37:34; 2 Sam 1:11): a ragged opening with the chest's skin in it and one edge fallen open, on the wearer's LEFT, over the heart ('right' = the other side). The chin, the beard, the mantle and the arms cover it as they cover cloth
+  tornUnder?: string; // with tornNeck, for a WOMAN: the colour of her under-tunic. The tear then shows that cloth and never skin (a woman tears so that her chest is not bared: Babylonian Talmud, Moed Katan 22b)
+  ashes?: boolean; // dust or ashes on the head (2 Sam 1:2; Job 2:12): grey specks and faint smudges on the crown of the hair or of the head covering, thickest on top
+  barefoot?: boolean; // bare feet (2 Sam 15:30; Ezek 24:17): the foot in the skin's own colour, with no sandal strap and no sole line
 };
 
 export type PersonProps = {
@@ -1179,7 +1185,8 @@ export const Person: React.FC<PersonProps> = ({
     const fdy = (k: number) => (feetOn && yb && feetOv?.travel === undefined ? Math.cos(yb.rad) * fs(k).fwd * 0.2 : 0);            // a turned walker steps partly toward the camera (lower on screen)
     const fw = yb ? Math.max(0.24, Math.abs(Math.cos(yb.rad))) : 1 - 0.45 * Math.min(1, Math.abs(turn));   // feet closer together in a 3/4 view
     const fyx = yb ? yb.s * 18 * Math.abs(Math.sin(yb.rad)) * (0.7 + 0.3 * Math.cos(yb.rad)) : 0, frx = yb ? 12 * Math.abs(Math.sin(yb.rad)) : 0;   // side view: longer shoes, toes toward the face
-    const col = look.feet ?? '#5a3a22';
+    const bareFoot = !!look.barefoot;      // MOURNING (opt-in): the foot in the skin's colour, no strap, no sole line
+    const col = bareFoot ? look.skin : look.feet ?? '#5a3a22';
     // FORMED SHOE (opt-in `shoeLook: 'formed'`, top-tier people 2026-12-24). The foot was an ellipse: under a long robe only its
     // round bottom showed, so a person stood on two dark balls. A plain shoe instead: a FLAT sole on the ground (it drops 3
     // units toward the toe, which is nearer the camera), a rounded toe that points a little outward, a low instep that goes
@@ -1193,7 +1200,7 @@ export const Person: React.FC<PersonProps> = ({
       return (
         <g key={key} transform={rot}>
           <path d={d} fill={col} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-          <path d={`M ${X(-b + 2)} ${Y(8)} L ${X(a - 9)} ${Y(10.6)}`} stroke="#000" strokeOpacity={0.3} strokeWidth={3} strokeLinecap="round" fill="none" />
+          {!bareFoot && <path d={`M ${X(-b + 2)} ${Y(8)} L ${X(a - 9)} ${Y(10.6)}`} stroke="#000" strokeOpacity={0.3} strokeWidth={3} strokeLinecap="round" fill="none" />}
         </g>
       );
     };
@@ -1248,10 +1255,10 @@ export const Person: React.FC<PersonProps> = ({
                   {formedShoe ? shoe(sd * 52 * fwS + fdx(k), -4 - lift(k), sd) : <ellipse cx={sd * 52 * fwS + fdx(k)} cy={-4 - lift(k)} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />}
                   {/* a SANDAL, in the same family as the robed people's shoe (owner: "not exact same shoes but similar"): one thong
                       over the instep and one tie round the ankle, both thin and curved with the limb */}
-                  {formedShoe
+                  {bareFoot ? null : formedShoe
                     ? <path d={`M ${sd * 52 * fwS + fdx(k) - sd * 21} ${-8 - lift(k)} Q ${sd * 52 * fwS + fdx(k) + sd * 2} ${-15 - lift(k)} ${sd * 52 * fwS + fdx(k) + sd * 21} ${-3 - lift(k)}`} stroke={look.skinShade ?? '#A4744C'} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.95} />
                     : <path d={`M ${sd * 52 * fwS + fdx(k) - 24} ${-7 - lift(k)} Q ${sd * 52 * fwS + fdx(k)} ${-16 - lift(k)} ${sd * 52 * fwS + fdx(k) + 24} ${-7 - lift(k)}`} stroke={look.skinShade ?? '#A4744C'} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.95} />}
-                  <path d={`M ${P(0.84, -13.5)} Q ${(ax + dx * 0.9).toFixed(1)} ${(ay + dy * 0.9 + 5).toFixed(1)} ${P(0.84, 13.5)}`} stroke={col} strokeWidth={4} strokeLinecap="round" fill="none" />
+                  {!bareFoot && <path d={`M ${P(0.84, -13.5)} Q ${(ax + dx * 0.9).toFixed(1)} ${(ay + dy * 0.9 + 5).toFixed(1)} ${P(0.84, 13.5)}`} stroke={col} strokeWidth={4} strokeLinecap="round" fill="none" />}
                 </g>
               );
             })}
@@ -1266,7 +1273,7 @@ export const Person: React.FC<PersonProps> = ({
               <line x1={sd * 40 * fwS} y1={-130} x2={sd * 46 * fwS + fdx(k)} y2={-16 - lift(k)} stroke={INK} strokeWidth={44} strokeLinecap="round" />
               <line x1={sd * 40 * fwS} y1={-130} x2={sd * 46 * fwS + fdx(k)} y2={-16 - lift(k)} stroke={look.skin} strokeWidth={30} strokeLinecap="round" />
               <line x1={sd * 40 * fwS + sd * 8} y1={-128} x2={sd * 48 * fwS + sd * 6 + fdx(k)} y2={-24 - lift(k)} stroke={look.skinShade} strokeWidth={8} strokeLinecap="round" opacity={0.7} />
-              {[0, 1, 2].map((j) => <line key={j} x1={sd * 46 * fwS - 15 + fdx(k)} y1={-26 - j * 13 - lift(k)} x2={sd * 46 * fwS + 15 + fdx(k)} y2={-32 - j * 13 - lift(k)} stroke={col} strokeWidth={5} strokeLinecap="round" />)}
+              {!bareFoot && [0, 1, 2].map((j) => <line key={j} x1={sd * 46 * fwS - 15 + fdx(k)} y1={-26 - j * 13 - lift(k)} x2={sd * 46 * fwS + 15 + fdx(k)} y2={-32 - j * 13 - lift(k)} stroke={col} strokeWidth={5} strokeLinecap="round" />)}
               {look.greaves && (() => {
                 // bronze greave: a shaped plate over the front of the shin, knee to ankle, a highlight down its ridge
                 const ax = sd * 40 * fwS, ay = -126, bx = sd * 46 * fwS + fdx(k), by = -40 - lift(k);
@@ -3053,6 +3060,49 @@ export const Person: React.FC<PersonProps> = ({
     );
   };
 
+  // MOURNING (opt-in look fields, 2026-12-24). Both draw nothing unless the look asks for them.
+  // The torn garment (keriah): the cloth is torn DOWN from the neckline, so the opening starts at the collar line and breaks it,
+  // runs about a hand and a half down the chest and ends in a point with two loose threads. Ragged edges (a straight V reads
+  // as a collar). The outer edge has fallen open: a flap in the cloth's darker inside. The chest's skin shows in the opening,
+  // darker along the edge that shades it. It is drawn right after the collar and before the head and the arms, so the chin,
+  // the beard, the mantle and the arms cover it as they cover cloth.
+  const tornNeckArt = () => {
+    // beside a beard that reaches the chest the tear sits a little further out, or the beard would hide all of it
+    const sd = look.tornNeck === 'right' ? -1 : 1, off = look.beard && !['none', 'short', 'trimmed'].includes(look.beard) ? 12 : 0;
+    const X = (v: number) => (sd * (v + off)).toFixed(1);
+    // what shows in the opening: the chest's skin, or (a woman) her under-tunic
+    const within = look.tornUnder ?? look.skinShade;
+    const inside = mixHex(look.robe, '#000000', 0.36), deep = mixHex(within, '#3A1A0A', look.tornUnder ? 0.24 : 0.34);
+    return (
+      <g>
+        <path d={`M ${X(14)} -420 L ${X(23)} -400 L ${X(17)} -388 L ${X(27)} -368 L ${X(22)} -356 L ${X(31)} -338 L ${X(28)} -328 L ${X(37)} -312 L ${X(43)} -330 L ${X(51)} -340 L ${X(48)} -356 L ${X(56)} -368 L ${X(52)} -386 L ${X(59)} -398 L ${X(55)} -426 Z`}
+          fill={within} stroke={INK} strokeWidth={4.5} strokeLinejoin="round" />
+        <path d={`M ${X(16)} -418 L ${X(25)} -400 L ${X(19)} -388 L ${X(29)} -368 L ${X(24)} -356 L ${X(32)} -340 L ${X(37)} -352 L ${X(34)} -372 L ${X(39)} -388 L ${X(35)} -404 L ${X(39)} -422 Z`} fill={deep} opacity={0.75} />
+        <path d={`M ${X(55)} -426 L ${X(59)} -398 L ${X(52)} -386 L ${X(56)} -368 L ${X(69)} -384 L ${X(73)} -410 Z`} fill={inside} stroke={INK} strokeWidth={4} strokeLinejoin="round" />
+        <path d={`M ${X(37)} -312 L ${X(34)} -299 M ${X(39)} -316 L ${X(45)} -304`} fill="none" stroke={INK} strokeWidth={2.8} strokeLinecap="round" />
+      </g>
+    );
+  };
+  // Dust or ashes on the head: thrown there, so it lies thickest on the crown and thins out toward the brow. Three faint
+  // smudges and a scatter of specks in two greys (a dark one reads on pale cloth, a pale one on dark hair). Never one clean
+  // patch (the first try read as a glass cap) and never a ring. The places are fixed, so nothing shimmers between frames.
+  const ashesArt = () => {
+    const cov = look.head === 'mantle' || look.head === 'headcloth' ? 7 : 0;     // the cloth lies a little above the skull
+    const at = (th: number, r: number): Pt => [Math.sin(th) * r, HY - Math.cos(th) * r];
+    return (
+      <g>
+        {([[-0.46, 22, 28, 9], [0.06, 17, 34, 10], [0.5, 23, 26, 8]] as const).map(([th, d, rx, ry], i) => {
+          const [x, y] = at(th, HR + cov - d);
+          return <ellipse key={`s${i}`} cx={x} cy={y} rx={rx} ry={ry} transform={`rotate(${(th * 57.3).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`} fill="#8D897F" opacity={0.5} />;
+        })}
+        {/* the specks stay on the crown: within 46 degrees of the top and 30 units of the outline, or they land on the brow */}
+        {Array.from({length: 26}, (_, i) => {
+          const th = (rnd(i * 3 + 1) - 0.5) * 1.6, [x, y] = at(th, HR + cov - 7 - Math.pow(rnd(i * 3 + 2), 1.5) * 30);
+          return <circle key={i} cx={x} cy={y} r={2 + 3 * rnd(i * 3 + 3)} fill={i % 4 === 0 ? '#CFCBC1' : '#77736A'} opacity={0.9} />;
+        })}
+      </g>
+    );
+  };
   const prayerRope = (h: Pt) => {
     const beads = 16;
     return (
@@ -3270,6 +3320,11 @@ export const Person: React.FC<PersonProps> = ({
             <path d={`M -78 -432 Q 0 ${-392} 78 -432`} fill={look.bishop ? "#FBF8F0" : look.robe} stroke={INK} strokeWidth={7} />
           </g>
         )}
+        {/* the torn neckline (opt-in). It lies on the chest, so it is as wide as the body is drawn (`build`); on a body turned
+            more than 35 degrees, and from behind, it is not drawn */}
+        {look.tornNeck && !backProp && !look.kilt && !look.modern && !(yb && yb.a > 35) && (
+          <g transform={spF ? spF.chestMatrix : undefined}><g transform={`scale(${(build * (yb ? yb.bodyW : 1)).toFixed(3)} 1)`}>{tornNeckArt()}</g></g>
+        )}
         <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>
           {!hb && !tq && look.hairStyle === 'short' && (!look.head || look.head === 'none' || look.head === 'band') && [-1, 1].map((sd) => (
             <g key={`fear${sd}`}>
@@ -3462,6 +3517,9 @@ export const Person: React.FC<PersonProps> = ({
         {hb && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!hb && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}
         </>)}
+        {look.ashes && (
+          <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>{ashesArt()}</g>
+        )}
         {look.tefillin && !hb && !(yf && yf.a > 55) && (
           // head tefillin: a small black leather box above the hairline, held by a strap round the head
           <g transform={`rotate(${headTilt} 0 -430) ${lift} translate(0 ${-breath * 2}) ${headT} ${headShape}`} {...pt('head')}>

@@ -37,6 +37,8 @@ export type CastEra = EraKey | CastPeriod;
 export type CastPeople = 'israelite' | 'egyptian' | 'mesopotamian' | 'persian' | 'greek' | 'roman' | 'african' | 'european' | 'eastAsian' | 'southAsian';
 export type CastClass = 'poor' | 'common' | 'wealthy' | 'elite';
 export type CastRole = 'any' | 'shepherd' | 'farmer' | 'fisherman' | 'servant' | 'craftsman' | 'merchant' | 'traveller' | 'official' | 'scribe' | 'widow' | 'beggar'
+  // a mourner (2026-12-24): an ordinary person with the signs of mourning, see `mourning()` below; Israel and Judea, before the year 500
+  | 'mourner'
   // the later periods only (an older era dresses these as 'any'): church people and soldiers, as far as the period card has them
   | 'monk' | 'nun' | 'clergy' | 'bishop' | 'soldier';
 export type CastSpec = {
@@ -208,6 +210,26 @@ export function castPerson(spec: CastSpec): CastPerson {
   if (child) look = childFace(look, age, {girl: f});
   if (!period && (role === 'monk' || role === 'nun' || role === 'clergy' || role === 'bishop' || role === 'soldier')) card.push(`the role '${role}' has no dress rule before the year 500: dressed as an ordinary person (named looks: src/characters/cast.tsx, src/lore/loreCast.tsx)`);
   if (role === 'beggar' && !period) { look = {...look, robe: '#8A7A64', robeShade: '#6A5C4A', himation: undefined, tassels: undefined, hemBand: undefined, stripes: undefined}; card.push('worn, patched undyed cloth'); }
+  // MOURNERS (2026-12-24): the same person as role 'any', with the signs of mourning (src/lore/01 section 3.7)
+  if (role === 'mourner') {
+    if (period) card.push("the role 'mourner' has no dress rule after the year 500: dressed as an ordinary person");
+    else if (people !== 'israelite') card.push(`the mourning signs of ${people} people are not researched (src/lore/01 section 3.7 covers Israel and Judea): dressed as an ordinary person`);
+    else {
+      // every grown mourner has a torn neckline; a long beard hides a man's, so he always takes the ashes too
+      const man = !f && !child, hidden = man && ['long', 'pointed', 'forked'].includes(look.beard ?? 'none');
+      const ash = !child && (hidden || u(71) < 0.45), wrap = man ? u(72) < 0.7 : !child;
+      look = mourning(look, {torn: !child, under: f, head: wrap, ashes: ash});
+      if (man) card.push('the garment torn down from the neckline (keriah: Gen 37:34; 2 Sam 1:11) [A]; on his left, down to the heart (the later written rule for a parent: Babylonian Talmud, Moed Katan 22b) [B]');
+      else if (!child) card.push('her outer garment torn at the neckline; the under-tunic shows in the tear, never skin (a woman tears so that her chest is not bared: Moed Katan 22b; a woman tearing her robe: 2 Sam 13:19) [B]');
+      else card.push('a child: no torn garment is drawn [C: our choice]');
+      if (hidden) card.push('his long beard hides the tear, as it would in life: the ashes are the sign the camera sees [C: our choice]');
+      card.push('bare feet (2 Sam 15:30; Ezek 24:17) [A/B]');
+      if (wrap) card.push('the mantle drawn over the head (2 Sam 15:30) [A/B]');
+      if (ash) card.push('dust or ashes on the head (2 Sam 1:2; Job 2:12) [A/B]');
+      card.push('not black: black for mourning is later and Western [B]');
+      card.push('no smile is built into the mouth; the grief itself is acted in the scene');
+    }
+  }
 
   const sig: (string | number)[] = [look.head ?? 'none', look.hairStyle ?? 'none', look.beard ?? 'none', hueBucket(look.robe), look.modern ? hueBucket(look.modern.pants) : look.himation ? hueBucket(look.himation) : look.headColor ? hueBucket(look.headColor) : 'x',
     look.modern ? (look.modern.hood ? 'hoodie' : 'jumper') : look.short ? 'short' : 'long', face0.eyeShape ?? '', face0.nose ?? '', Math.round((face0.eyeGap ?? 46) / 3), Math.round(headW * 25), Math.round(build * 12), lumBucket(skin), lumBucket(hair),
@@ -362,6 +384,33 @@ export function castDistance(a: CastPerson, b: CastPerson): number {
   return d;
 }
 
+/** MOURNING (top-tier people, 2026-12-24; the evidence is src/lore/01 section 3.7 and, for how the garment is torn, the later
+ *  written rule in the Babylonian Talmud, Moed Katan 22b: "Both a man and a woman are required to rend their garments"; for a
+ *  parent "until he reveals his heart"; a woman so that her chest is not bared). The signs an Israelite or Judean mourner
+ *  shows, put on ANY look, a cast person's or a named one's (`castPerson({role: 'mourner'})` calls it for you):
+ *    torn      the garment torn down from the neckline (keriah: Gen 37:34; 2 Sam 1:11) [A]. Drawn on the wearer's left, down
+ *              to the heart [B: the later rule; that it was done so in the first century is an inference]. `'right'` = the other side
+ *    under     for a WOMAN: `true`, or a colour. The tear then shows her under-tunic, never skin [B: the same later rule]
+ *    barefoot  bare feet (2 Sam 15:30; Ezek 24:17) [A/B]
+ *    head      the mantle drawn over the head (2 Sam 15:30) [A/B]. A look that already covers the head keeps its own cloth
+ *    ashes     dust on the head, with the torn clothes (2 Sam 1:2; Job 2:12) [A/B]. Off unless asked for. Give it to a man
+ *              whose long beard hides the tear
+ *  It also takes the built-in smile off the mouth (`face.smile: 0`): a mourner never smiles. The grief itself is ACTED in the
+ *  scene (a face cue, the story poses `beatBreast`, `tearGarment`); the dress only says who these people are.
+ *  NEVER black clothes: black for mourning is later and Western [B]. Not for a holy figure drawn after an icon, and not for
+ *  the dead. The person who does NOT mourn keeps a whole neckline and his sandals: that contrast is what the viewer reads. */
+export function mourning(look: Look, o: {torn?: boolean | 'right'; under?: boolean | string; barefoot?: boolean; head?: boolean; ashes?: boolean} = {}): Look {
+  const covered = look.head === 'mantle' || look.head === 'headcloth';
+  const cloth = look.himation ?? look.robe;
+  const wrap = o.head !== false && !covered ? {head: 'mantle' as const, headColor: mixHex(cloth, '#2A2622', 0.3), headShade: mixHex(cloth, '#2A2622', 0.5)} : {};
+  // the under-tunic in the tear: pale undyed linen; under a robe that is itself pale, a clearly darker undyed cloth (it must
+  // read against the robe: at least 40 of 255 steps of brightness either way)
+  const [rr, rg, rb] = rgb(look.robe), robeLum = 0.3 * rr + 0.59 * rg + 0.11 * rb;
+  const under = o.under === true ? (robeLum >= 175 ? mixHex(look.robe, '#5A4A32', 0.42) : '#E4DAC4') : o.under || undefined;
+  return {...look, ...wrap, face: {...look.face, smile: 0}, ...(o.torn === false ? {} : {tornNeck: o.torn ?? true, ...(under ? {tornUnder: under} : {})}),
+    ...(o.barefoot === false ? {} : {barefoot: true}), ...(o.ashes ? {ashes: true} : {})};
+}
+
 /** What LampRig needs for this person: `<LampRig {...castRig(p)} … />`. Applies real hair and clean facial hair (the Lampstand
  *  look switches) itself, so do NOT wrap the look in lampLook() again. */
 export function castRig(p: CastPerson): {look: Look; build: number; age: number; heightK: number; headW: number} {
@@ -402,6 +451,7 @@ export function castCrowd(n: number, mix: CrowdMix, seed: number, o: {minDistanc
   const cw = {poor: 0.25, common: 0.55, wealthy: 0.17, elite: 0.03, ...(mix.classes ?? {})};
   const period = isCastPeriod(mix.era) ? mix.era : null;
   const roles: CastRole[] = mix.roles ?? (period ? LATE_ROLES[period] : ['any', 'any', 'any', 'farmer', 'shepherd', 'craftsman', 'merchant', 'servant', 'traveller']);
+  const allMourn = !!mix.roles && mix.roles.length > 0 && mix.roles.every((r) => r === 'mourner');      // a funeral: everyone mourns
   for (let i = 0; i < n; i++) {
     let best: CastPerson | null = null, bestD = -1;
     for (let k = 0; k < 14; k++) {
@@ -411,7 +461,7 @@ export function castCrowd(n: number, mix: CrowdMix, seed: number, o: {minDistanc
       const age = isChild ? 4 + Math.floor(u(3) * 11) : u(3) < 0.2 ? 17 + u(4) * 8 : u(3) < 0.68 ? 26 + u(4) * 22 : u(3) < 0.86 ? 50 + u(4) * 14 : 65 + u(4) * 15;
       let x = u(5) * (cw.poor + cw.common + cw.wealthy + cw.elite), cls: CastClass = 'common';
       for (const c of ['poor', 'common', 'wealthy', 'elite'] as CastClass[]) { if (x < cw[c]) { cls = c; break; } x -= cw[c]; }
-      const role = isChild || sex === 'f' ? (sex === 'f' && !isChild && age > 45 && u(6) < 0.2 ? 'widow' : 'any') : pick(roles, u(6));
+      const role = allMourn ? 'mourner' : isChild || sex === 'f' ? (sex === 'f' && !isChild && age > 45 && u(6) < 0.2 ? 'widow' : 'any') : pick(roles, u(6));
       const people = Array.isArray(mix.people) ? pick(mix.people as readonly CastPeople[], u(7)) : (mix.people as CastPeople | undefined);
       const p = castPerson({era: mix.era, people, sex, age, cls, role, seed: s, indoors: mix.indoors, ...(mix.year !== undefined ? {year: mix.year} : {})});
       const d = out.length + others.length ? Math.min(...[...others, ...out].map((q) => castDistance(p, q))) : 99;

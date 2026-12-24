@@ -138,10 +138,13 @@ export const MOOD_GAITS = {
   sad:      {speed: 0.78, cadence: 90, duty: 0.67, lift: 0.5, arm: 0.3, lean: 7, crouch: 5, headDown: 0.42, bob: 0.5, limp: 0, sway: 1.7},
   humble:   {speed: 0.9, cadence: 96, duty: 0.64, lift: 0.7, arm: 0.3, lean: 4, crouch: 0, headDown: 0.3, bob: 0.7, limp: 0, sway: 1},
   hurried:  {speed: 1.9, cadence: 132, duty: 0.57, lift: 1.1, arm: 1.5, lean: 7, crouch: 2, headDown: 0.02, bob: 1.1, limp: 0, sway: 0.9},
-  // a procession, a burial, mourners behind a bier (2026-12-24): under about half a metre a second people stop swinging the arms
-  // against the legs, and the chest no longer turns against the hips (gait review, J. Human Kinetics 76, 2021). Upright and
-  // measured, the feet down a long time, the arms all but still: hold a mantle or a thing in them, or let them hang.
-  solemn:   {speed: 0.48, cadence: 66, duty: 0.7, lift: 0.5, arm: 0.06, lean: 1, crouch: 0, headDown: 0.12, bob: 0.4, limp: 0, sway: 1.15},
+  // A PROCESSION, A BURIAL, MOURNERS BEHIND A BIER: there is no mood for it here, on purpose. Use the plain style `procession`
+  // (src/engine/motion/Gait.ts: 84 steps a minute, upright, the arms still; measured on this figure 2026-12-24: a step every
+  // 21 frames, 0.51 m a second, the walk audit clean). Under about half a metre a second people stop swinging the arms against
+  // the legs (gait review, J. Human Kinetics 76, 2021), and that is where `procession` walks. A slower mood, `solemn` (66 steps
+  // a minute, 0.32 m a second), stood in this table for a few hours on 2026-12-24 and was taken out: once it was seen in the
+  // picture the walk audit called it SLOW-MO and GLIDE, and under a long robe it read as a figure sliding. A bowed mourner
+  // walks `grief` or `sad`. A bearer adds `load: {kind: 'beam', mass: 0.3, side}` (0.43 m a second; one SLOW-MO note is right there).
   // children take about 3 steps to an adult's 2; their step is already adult-sized for THEIR leg (0.8 x leg), so the numbers
   // here are "adult equivalents" for a rig that is drawn smaller with `age`
   child4:   {speed: 1.75, cadence: 150, duty: 0.6, lift: 1.3, arm: 1.4, lean: 1, crouch: 0, headDown: -0.05, bob: 1.4, limp: 0, sway: 1.3},
