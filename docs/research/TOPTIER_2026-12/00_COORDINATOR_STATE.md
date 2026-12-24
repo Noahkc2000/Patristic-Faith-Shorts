@@ -134,3 +134,24 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   CLAUDE block page, short rules file, the twelve looks page docs/decisions/PENDING_SWITCHES.md with the reviewer's
   second opinion, the optional iPhone screenshot; follow-ups: Nicholas findings, three videos fail the phone check,
   21 GB of old bundles in Temp, Synagogue floors); wrap_up; closing message.
+
+## Update about 11:00 PST: owner's new asks
+- Owner picked up the BAPTISM video: session local_aa04ff6f-6a26-4e2b-b81b-d7c35883ecf6 writes the script; he records;
+  the build follows there. He was sent Goliath hook 7 and Furnace v4 to watch.
+- GOLIATH: owner's words: "can you make the stronger hook for the goliath video", then "wait until baptism video code is
+  finished rendering for the animation then go ahead and change the goliath video". So: NO Goliath render until the
+  baptism video's final render is delivered (watch that session's notes). Then, without asking:
+  1. Read HOOK_MASTER_SKILL.md in full, load owner-brief, print the [3-SECOND HOOK AUDIT] first.
+  2. File src/goliath/v3/GoliathHookV4.tsx (comp GoliathVideoV4). `QuestionHeadline` default top=172, sizes [82, 108],
+     lines QUESTION = ['HOW DID ONE STONE', 'BEAT GOLIATH?']. The end of STONE is under YouTube's two top icons for
+     2.4 s. Move the question to start at y 260 or lower, between x 90 and 990, clear of the helmet; keep it big.
+  3. Strengthen the opening's known weak spots (docs/goliath/hook_verdict.json "weakest"): 0.75 to 1.0 s is quiet (stone
+     stopped, count not started); the grey stone sits on a pale hill (darker sky behind it). Do not rebuild the event.
+  4. Six small phone spots (01_HANDOVER.md line 83): captions "AM I A DOG, THAT YOU" 28.2 s and "IS THE LORD'S" 48.6 s
+     end under the buttons; labels A WEAPON OF WAR 31.5 s, EXCEPT HERE 38.7 s end under the buttons; GOLIATH'S GEAR
+     6.9 s and 1 SAMUEL 17:40 25.2 s start off the left edge. Build to: left of x 870 from y 640 down, x 90 to 990.
+  5. Render only changed frame ranges (--gl=angle, render lock), splice into out/goliath/goliath_hook7_final.mp4 as
+     hook 8, re-master by name (-map 0:v:0 -map 1:a:0), then qa_opening (new strip + verdict, only VERY ENGAGING
+     passes), qa_phone, qa_motion --probe, qa_all --final; send him the phone copy; lead with the opening verdict.
+- Second-pass verifiers (Opus) running: reports land in merge/01_verify2.md, 02_verify2.md, 03_verify2.md (+
+  03_APPROVED2.fix.txt), 05_verify2.md (+ 05_APPROVED2.fix.txt). People session still on its second pass.
