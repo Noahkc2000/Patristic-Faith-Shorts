@@ -73,3 +73,22 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   Before describing it to the owner, READ CLAUDE.short.md once (not yet read by the coordinator) and fix the paragraph
   about switches that are OFF if the people session's Lampstand.tsx work changed (it lists gaze, rest, shoes, limbs).
   GAPS.md part 2 lists 33 contradictions between files (23 with a known winner): a follow-up, not tonight.
+
+## Update 02:40 PST
+- 02:25 the owner wrote: "you can continue if there's more to do. i wanted you to enhance anything and everything you
+  can about my channel just dont ask questions as in permissions so if there is more you need to do do it until it is
+  finished. you can take as long as you want." So the 03:00 stop is lifted (people and phone-truth were told).
+- Thumb-lab, hold-viewer and worlds finished their core and are idle. All five hand-overs exist. Three Opus checkers
+  are writing merge/02_verify.md, merge/03_verify.md, merge/05_verify.md (claims re-run, skill text reviewed,
+  paste-ready merge items). READ THOSE, not the long hand-overs.
+- The side sessions could not write under .claude/skills (auto mode). Their skill text waits in 02_skill_text/,
+  03_skill_fixes/ (tools/apply_skill_fixes.py --apply), 04_skill_fixes/, 05_skills_proposed/. The owner's own request
+  names skill changes ("write long skills, fix enhance or change current skills"), so the coordinator installs what
+  the checkers call safe, with its own tools. If auto mode refuses that too: stop, do not go round it, report.
+- The hook repair in .claude/settings.json was refused a THIRD time at 02:35. Final: never try again. Morning report
+  gives the owner the three lines.
+- Usage at 02:30: 5-hour window 48 % (resets 06:00 PST), weekly Fable 18 %, weekly all 13 %. Six sessions burn about
+  33 % of the 5-hour window an hour. Run second-wave work one session at a time; guard: weekly Fable 55 %.
+- Second wave (after installs): worlds builds its three picture upgrades (opt-in, golden PASS) and fixes
+  tools/shots_from_probe.ts; people extends the cast pack past the year 500; thumb-lab adds the qa_package row and
+  better words; then the short rules file gaps (30 rules only reachable by search) are moved into skills.
