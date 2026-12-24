@@ -6,8 +6,10 @@
      page 2  a formed shoe                       <LampstandStyle shoes="formed">
      page 3  a formed limb (an arm with an elbow) <LampstandStyle limbs="formed">
      page 4  all four together, holy figures included, at the sizes people have in a shot
+     page 5  the eye look under a SMILE (a raised lower lid): a warm smile still shows the look, an eye that a felt smile
+             narrows is left as it is (the look fades out as the eye closes, from either lid)
 
-   One page per 100 frames:  GL=angle node tools/stills.mjs PeopleUpgradeSheet out/toptier/people/sheet 0,100,200,300,400 1
+   One page per 100 frames:  GL=angle node tools/stills.mjs PeopleUpgradeSheet out/toptier/people/sheet 0,100,200,300,400,500 1
    The pictures of the same switches inside REAL finished shots are made by PeopleDecisionShots (same folder). */
 import React from 'react';
 import {AbsoluteFill, useCurrentFrame} from 'remotion';
@@ -21,7 +23,7 @@ const FONT = 'Montserrat, Arial, sans-serif';
 type P2 = [number, number];
 type StyleP = {gaze?: 'read'; shoes?: 'formed'; limbs?: 'formed'; rest?: 'natural'};
 type Fig = {look: Look; seed: number; holy?: boolean; turn?: number; aim?: P2; pose?: Pose; hands?: {l: P2; r: P2}; handShape?: {l?: HandKind; r?: HandKind};
-  note?: string; rest?: LampRigProps['rest']; pitch?: number};
+  note?: string; rest?: LampRigProps['rest']; pitch?: number; face?: string; perf?: string};
 
 const T = (p: {x: number; y: number; s?: number; c?: string; w?: number; a?: 'start' | 'middle' | 'end'; children: React.ReactNode}) => (
   <text x={p.x} y={p.y} textAnchor={p.a ?? 'middle'} fontFamily={FONT} fontWeight={p.w ?? 700} fontSize={p.s ?? 26} fill={p.c ?? INK}>{p.children}</text>
@@ -30,7 +32,8 @@ const T = (p: {x: number; y: number; s?: number; c?: string; w?: number; a?: 'st
 /** one figure, standing with its feet at (x, y) */
 const One: React.FC<{f: Fig; x: number; y: number; scale: number; t: number}> = ({f, x, y, scale, t}) => (
   <LampRig look={lampLook(f.look)} x={x} y={y} scale={scale} t={t} seed={f.seed} holy={f.holy} turn={f.turn ?? 0} aim={f.aim} pose={f.pose} hands={f.hands}
-    handShape={f.handShape} rest={f.rest} pitch={f.pitch} life={{blink: 0}} shadow />
+    handShape={f.handShape} rest={f.rest} pitch={f.pitch} life={{blink: 0}} shadow
+    acting={f.face ? [[-1, f.face]] as LampRigProps['acting'] : undefined} performance={f.perf ? [[-1, f.perf]] as LampRigProps['performance'] : undefined} />
 );
 
 /** a row of figures; `clip` shows only a window of each (heads, feet) */
@@ -66,8 +69,8 @@ const GAZE_B: Fig[] = [
   {look: GALILEAN_WOMAN, seed: 21, aim: [0, -0.9], note: 'eyes up'},
   {look: PETER_GOSPEL, seed: 22, aim: [0, 0.9], note: 'eyes down'},
   {look: SCRIBE, seed: 23, aim: [-0.8, -0.5], note: 'up and left'},
-  {look: JOHN_ELDER, seed: 24, turn: 0.4, aim: [0.8, 0], note: 'head and eyes right'},
-  {look: CHRIST, seed: 25, holy: true, aim: [0.7, 0], note: 'holy: the same calm eye'},
+  {look: JOHN_ELDER, seed: 24, turn: 0.4, aim: [0.8, 0], note: 'head + eyes right'},
+  {look: CHRIST, seed: 25, holy: true, aim: [0.7, 0], note: 'holy: a quiet look'},
 ];
 const GAZE_TWO: Fig[] = [
   {look: PETER_GOSPEL, seed: 31, turn: 0.35, aim: [0.8, 0]},
@@ -167,7 +170,28 @@ const PageAll: React.FC = () => (
   </g>
 );
 
-export const PEOPLE_UPGRADE_PAGES = 5;
+/* ---------------- page 5: the eye look under a smile ---------------- */
+// a raised LOWER lid (a warm or felt smile) with the eyes aimed aside or up: the one lid state the other pages do not show.
+// First render (2026-12-24): under 'gratitude' and 'warmJoy' the white took over the small arch that was left and the eye read
+// as rolled. The rig now fades the look out as the eye closes from EITHER lid, so the last three columns must match TODAY.
+const LIDS = (aim: P2): Fig[] => [
+  {look: PETER_GOSPEL, seed: 61, aim, note: 'calm'},
+  {look: GALILEAN_WOMAN, seed: 62, aim, face: 'warm', note: 'a warm smile'},
+  {look: THEOTOKOS, seed: 63, aim, holy: true, perf: 'tender', note: 'tender (holy)'},
+  {look: JOHN_ELDER, seed: 64, aim, perf: 'gratitude', note: 'thankful'},
+  {look: ANDREW, seed: 65, aim, perf: 'warmJoy', note: 'a felt smile'},
+];
+const PageLids: React.FC = () => (
+  <g>
+    <Title a="6 · THE EYE LOOK UNDER A SMILE" b="a warm smile still shows the look  ·  an eye that a smile narrows is left as it is" />
+    <Row figs={LIDS([0.8, 0])} y={690} scale={0.62} t={2} style={{}} close label="TODAY: all five look to the right" labelC={RED} clip={{top: 560, h: 300}} />
+    <Row figs={LIDS([0.8, 0])} y={1000} scale={0.62} t={2} style={{gaze: 'read'}} close label="WITH THE SWITCH" labelC={GREEN} clip={{top: 560, h: 300}} notes />
+    <Row figs={LIDS([-0.7, -0.7])} y={1370} scale={0.62} t={2} style={{}} close label="TODAY: all five look up and to the left" labelC={RED} clip={{top: 560, h: 300}} />
+    <Row figs={LIDS([-0.7, -0.7])} y={1680} scale={0.62} t={2} style={{gaze: 'read'}} close label="WITH THE SWITCH" labelC={GREEN} clip={{top: 560, h: 300}} notes />
+  </g>
+);
+
+export const PEOPLE_UPGRADE_PAGES = 6;
 export const PeopleUpgradeSheet: React.FC = () => {
   const page = Math.min(PEOPLE_UPGRADE_PAGES - 1, Math.floor(useCurrentFrame() / 100));
   return (
@@ -178,6 +202,7 @@ export const PeopleUpgradeSheet: React.FC = () => {
         {page === 2 && <PageShoes />}
         {page === 3 && <PageLimbs />}
         {page === 4 && <PageAll />}
+        {page === 5 && <PageLids />}
       </svg>
     </AbsoluteFill>
   );

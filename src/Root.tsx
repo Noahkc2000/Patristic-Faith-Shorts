@@ -345,7 +345,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="CastSheet" component={CastSheet} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="DesignBible" component={DesignBible} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{who: 'christ'}} />
       <Composition id="LocomotionTest" component={LocomotionTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
-      <Composition id="PeopleUpgradeSheet" component={PeopleUpgradeSheet} durationInFrames={500} fps={FPS} width={W} height={H} />
+      <Composition id="PeopleUpgradeSheet" component={PeopleUpgradeSheet} durationInFrames={600} fps={FPS} width={W} height={H} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="TouchTest" component={TouchTest} durationInFrames={280} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
     <Composition id="StoryPoseSheet" component={StoryPoseSheet} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{page: 0, holy: false, sil: false, at: 'play'}} />

@@ -1866,7 +1866,11 @@ export const Person: React.FC<PersonProps> = ({
         // of eye that is left shows dark at one end and white at the other, and that reads as a drowsy, rolled or sly eye. So
         // the slide and the white fade out between a fifth and two fifths of lid cover; under a heavier lid it is the eye of
         // today. A blink passes through the same fade, so nothing pops.
-        const gzLid0 = gzOn ? 1 - Math.max(0, Math.min(1, (cover - 0.2) / 0.2)) : 0, gzLid = gzLid0 * gzLid0 * (3 - 2 * gzLid0);
+        // THE SAME FROM BELOW (found on the test page "the eye look under a smile"): a felt smile lifts the LOWER lid, and in the
+        // small arch that is left the white takes over, so a thankful or joyful eye read as rolled and white. The fade therefore
+        // counts how much of the eye BOTH lids hide: the upper lid's cover plus the part of the 42-unit eye the lower lid covers.
+        const gzShut = cover + Math.max(0, (60 * lowerX - 1) / 42);
+        const gzLid0 = gzOn ? 1 - Math.max(0, Math.min(1, (gzShut - 0.2) / 0.2)) : 0, gzLid = gzLid0 * gzLid0 * (3 - 2 * gzLid0);
         const gsx = (gzS * 8 + (gzS !== 0 ? Math.max(-1, Math.min(1, (lookX - gazeSide) * 4)) * Math.abs(gzS) : 0)) * gzLid, gsy = (gzV < 0 ? gzV * 5 : 0) * gzLid;
         const gzShow = gzOn && (Math.abs(gsx) > 0.05 || gsy < -0.05);
         // the lid that follows a look DOWN fades the same way: a lid that is already half shut is left exactly as it was
