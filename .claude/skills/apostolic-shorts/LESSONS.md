@@ -1955,3 +1955,36 @@ script, cuts, cameras and sound unchanged. Notes: `docs/nicholas/v5_notes.md`.
   two differ.
 - **Left, with the reason:** the caption "NO" touches Nicholas's beard for one frame at 40.8 s (the framing is a match
   cut); the one flicker warning at 0:13 is his body dipping as he weighs the bag.
+
+## The top-tier upgrade: skills, tools and how the work was run (2026-12-24)
+
+The owner asked for every skill to be refined and for whatever was missing to be added, split into tasks. Five side
+sessions and a coordinator did it. What is new is listed in `docs/RULES_CURRENT.md` ("Added 2026-12-24"); the research
+and an independent check of each task are in `docs/research/TOPTIER_2026-12/`. The lessons:
+
+- **HIS NOTES ARE A LIST, NOT A PARAGRAPH.** A long note holds fixes, checks, "only if", questions, things to keep and
+  standing rules. Number every one first (`python tools/asks.py new`), look at the frames at each time he names, and
+  close each with a picture. Skill owner-brief.
+- **THE MAKER CANNOT SEE HIS OWN DRAFT.** Five reviewers who had seen nothing else found 12 of the 15 faults the owner
+  had named on Nicholas, and six more he only named in later rounds. Run them before he sees a draft (skill fresh-eyes).
+  They cannot judge motion, sound or whether a fact is true.
+- **READ WHAT A SCORE MATCHED.** The first recall score said 11 of 11. Three matches were wrong ("bear" matched
+  "beard"). The honest number was 9. A match on key words is a candidate, never proof.
+- **A CHECK THAT CANNOT RUN MUST SAY SO.** The cover-zone check had printed SKIP and exit 0 on this PC for weeks,
+  because its reader was not installed. Every draft "passed" unread. NOT RUN is never a pass, and it is shown as a
+  warning. The three hooks had the same fault: they call `python3`, which is a dead shortcut on this PC.
+- **THE OLD COVER ZONES WERE TOO KIND.** Tall iPhones cut about 50 px off each side, two icons sit in the top right
+  corner, and the button column starts higher and reaches further in. Build to the phone card; finished videos are
+  not rebuilt for it.
+- **A SESSION'S REPORT IS A CLAIM.** Each hand-over was re-run by an independent reviewer before anything was merged.
+  They found: a thumbnail brief that contradicted its own check; a check whose advice would undo the owner's own
+  correction (the thumb of a hanging hand); a lookup that missed AD 33 and AD 70; a whole working file about to be
+  replaced by a short table. All four were caught before install.
+- **SKILL TEXT: KEEP THE OLD WORDS, POINT TO THE WINNER.** About 410 changes went into 65 skill files. No rule was
+  deleted: a line that a newer rule beats keeps its words and gets a dated pointer in front.
+- **HOW MANY SESSIONS AT ONCE.** Six top-model sessions used the whole weekly allowance in 35 minutes, and later a
+  third of the 5-hour window each hour. Two or three at once; reading, searching, test runs and renders go to
+  Opus-high helpers; keep a state note so a stopped coordinator can pick up.
+- **WHAT A CHAT MAY NOT CHANGE WITHOUT HIS OWN WORD:** hook settings and `CLAUDE.md`. Side sessions may also not write
+  skill files. Prepare the text, check it, and put the exact change in front of him (`docs/proposals/`).
+- **NOT PROVEN:** nothing built today is shown to hold a viewer. Only an upload with its numbers can show that.
