@@ -7,6 +7,7 @@
      page 3  a formed limb (an arm with an elbow) <LampstandStyle limbs="formed">
      page 4  all four together, holy figures included, at the sizes people have in a shot
      page 6  kneeling in a long robe: the squashed robe, the plain drawn lap, the lap in the person's own cloth (kneelSoft="dressed")
+     page 7  the two kneels a new video can ask for, side by side: the rig's own pose="kneel" (a pool) and the drawn lap
      page 5  the eye look under a SMILE (a raised lower lid): a warm smile still shows the look, an eye that a felt smile
              narrows is left as it is (the look fades out as the eye closes, from either lid)
 
@@ -230,7 +231,24 @@ const PageKneel: React.FC = () => (
   </g>
 );
 
-export const PEOPLE_UPGRADE_PAGES = 7;
+/* ---------------- page 7: the rig's own kneel beside the drawn lap ---------------- */
+// `<LampRig pose="kneel">` is the kneel of the older videos (Daniel, Forgive, Christmas): the body sinks and the robe is a
+// drawn POOL that widens to the floor. The rig audit's KNEEL-BOX row does not look at it (it is another drawing than the
+// squashed robe). This page puts it beside the drawn lap, the same five people, so that the two can be judged by eye.
+const PageKneelTwo: React.FC = () => (
+  <g>
+    <Title a="8 · TWO WAYS TO KNEEL IN A LONG ROBE" b={'the rig\'s own pose="kneel" (a pool)  ·  the drawn lap in the person\'s own cloth'} />
+    <T x={30} y={300} a="start" s={23} c="#8A6A1E" w={800}>{'THE RIG\'S OWN KNEEL: <LampRig pose="kneel"> (Daniel, Forgive, Christmas)'}</T>
+    <LampstandStyle>
+      {KNEELERS.map((f, i) => (
+        <LampRig key={i} look={lampLook(f.look)} x={f.x} y={700} scale={0.44} t={4} seed={90 + i} holy={f.holy} pose="kneel" actionAt={0.3} />
+      ))}
+    </LampstandStyle>
+    <KRow y={1500} soft="dressed" label={'THE DRAWN LAP IN THE PERSON\'S OWN CLOTH: kneelSoft="dressed"'} labelC={GREEN} notes />
+  </g>
+);
+
+export const PEOPLE_UPGRADE_PAGES = 8;
 export const PeopleUpgradeSheet: React.FC = () => {
   const page = Math.min(PEOPLE_UPGRADE_PAGES - 1, Math.floor(useCurrentFrame() / 100));
   return (
@@ -243,6 +261,7 @@ export const PeopleUpgradeSheet: React.FC = () => {
         {page === 4 && <PageAll />}
         {page === 5 && <PageLids />}
         {page === 6 && <PageKneel />}
+        {page === 7 && <PageKneelTwo />}
       </svg>
     </AbsoluteFill>
   );
