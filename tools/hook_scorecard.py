@@ -40,7 +40,10 @@ PLAN FILE (docs/<name>/hook_plan.json) — every field honest, written BEFORE bu
   "paid": "Jesus",                 # S7: phrase where the promise is paid in full (the payoff)
   "question": "HOW DID ONE STONE BEAT GOLIATH?",   # G1: the words ON SCREEN from frame 0 when they are the video's question
   "gap_word": "never",             # G1: or the word of line 1 that opens the gap (never, nobody, missed, stolen ...), heard by 2 s
-  "device": "frozen-peak"          # the first-2-second device (swipe-stopper references/FIRST_2_DEVICES.md; rotated)
+  "device": "frozen-peak",         # the first-2-second device (swipe-stopper references/FIRST_2_DEVICES.md; rotated)
+  "hook_len": "standard"           # M6, optional: snap | standard | held | double, as tools/plan_variation.py chose it. The
+                                   #     first cut is then scored against THAT length's window (2026-12-24, second pass:
+                                   #     until then a snap or a held hook lost points for following its own plan)
 }
 
 G1, THE GAP GATE (2026-12-21, after Goliath: hook score 100, stayed to watch about 60 %, average viewed about 105 %).
@@ -55,6 +58,26 @@ import argparse, json, os, re, sys
 WPM = 157.0      # measured Marcus pace across 4 voiceovers (qa_script.py calibration)
 HEAD = 0.12      # first word start after trimming (our finals: 0.08-0.12 s)
 
+# M6: the window the first cut is scored in, by hook length. 'standard' is the window this row always had; the others are
+# the planning tool's own lengths (snap 1.2-1.8 s, held 3.5-5.0 s, double 2.3-2.7 s) with the same slack.
+CUT_WIN = {'snap': (1.0, 2.0), 'standard': (1.8, 3.2), 'held': (3.2, 5.4), 'double': (1.8, 3.2)}
+
+
+def cut_window(plan):
+    hl = str((plan or {}).get('hook_len') or 'standard').strip().lower()
+    return (hl if hl in CUT_WIN else 'standard'), CUT_WIN.get(hl, CUT_WIN['standard'])
+
+
+def cut_points(c1, plan):
+    """-> (share of the 5 points, note). Standard keeps its old scale exactly (full 1.8-3.2 s, half up to 4.0 s)."""
+    hl, (lo, hi) = cut_window(plan)
+    if not c1: return 0.0, ''
+    note = '' if hl == 'standard' else f' ({hl} hook: {lo:.1f}-{hi:.1f} s)'
+    if lo <= c1 <= hi: return 1.0, note
+    if hl == 'standard': return (0.5 if c1 <= 4.0 else 0.0), note
+    return (0.5 if lo - 0.8 <= c1 <= hi + 0.8 else 0.0), note
+
+
 ROWS = [  # id, points, label
     ('S1', 15, 'frame-0 subject = line-1 subject'),
     ('S2', 10, 'familiar figure shown on frame 0 + named by 1.5 s'),
@@ -67,7 +90,7 @@ ROWS = [  # id, points, label
     ('M3', 7, 'a visible event in the picture by 1.3 s'),
     ('M4', 5, 'picture alive in second 1 (no frozen frame)'),
     ('M5', 5, 'words on screen by 0.5 s'),
-    ('M6', 5, 'first cut at 1.8-3.2 s'),
+    ('M6', 5, 'first cut at 1.8-3.2 s'),            # or the window of the plan's hook_len (CUT_WIN)
     ('M7', 5, '>= 2 new shots/beats in 2-7 s'),
     ('M8', 5, 'frame-0 light floor (luma >= 55, range >= 120)'),
     ('M9', 5, 'key word heard by 2.0 s'),
@@ -195,15 +218,16 @@ def score(plan, words, pm=None):
         row('M4', 1.0 if pm['energy1'] >= 1.0 else 0.0, f"picture motion in second 1: {pm['energy1']:.2f}")
         row('M5', 1.0 if pm['text05'] >= 0.002 else 0.0, f"text pixels by 0.5 s: {pm['text05'] * 100:.2f} %")
         c1 = pm['cuts'][0] if pm['cuts'] else None
-        row('M6', 1.0 if c1 and 1.8 <= c1 <= 3.2 else 0.5 if c1 and c1 <= 4.0 else 0.0, f"first cut {c1:.2f} s" if c1 else 'no cut in 7 s')
+        m6, m6note = cut_points(c1, plan)
+        row('M6', m6, f"first cut {c1:.2f} s{m6note}" if c1 else 'no cut in 7 s')
         row('M7', 1.0 if pm['beats'] >= 2 else 0.5 if pm['beats'] == 1 else 0.0, f"{pm['beats']} new shots/beats in 2-7 s")
         row('M8', 1.0 if pm['luma'] >= 55 and pm['rng'] >= 120 else 0.0, f"luma {pm['luma']:.0f} · range {pm['rng']:.0f}")
     else:  # script stage: the picture rows are promises in the plan, scored when the draft exists
         for i, k in (('M2', 'sound_frame0'), ('M3', 'event_by_1_3s'), ('M4', 'alive_second1'), ('M5', 'text_by_0_5s'),
                      ('M6', 'cut1_at'), ('M7', 'beats_2_7s'), ('M8', 'lit_subject')):
             v = plan.get(k)
-            ok = bool(v) if not isinstance(v, (int, float)) or isinstance(v, bool) else (1.8 <= v <= 3.2 if i == 'M6' else v >= 2 if i == 'M7' else bool(v))
-            row(i, 1.0 if ok else 0.0, f'planned: {v}' if v is not None else 'not planned yet')
+            ok = bool(v) if not isinstance(v, (int, float)) or isinstance(v, bool) else (cut_points(v, plan)[0] == 1.0 if i == 'M6' else v >= 2 if i == 'M7' else bool(v))
+            row(i, 1.0 if ok else 0.0, (f'planned: {v}' + (cut_points(v, plan)[1] if i == 'M6' and isinstance(v, (int, float)) and not isinstance(v, bool) else '')) if v is not None else 'not planned yet')
     row('M9', 1.0 if tk is not None and tk <= 2.0 else 0.5 if tk is not None and tk <= 3.0 else 0.0,
         f"'{plan.get('key_word')}' at {tk:.2f} s" if tk is not None else 'key word not found')
     tp = find_phrase(words, plan.get('paid'), last=True)
@@ -263,6 +287,8 @@ def main():
     print(f"\nHOOK SCORECARD 0-7 s — {a.video or a.script}  ({'draft' if pm else 'script, times at 157 wpm'})")
     for i, got, mx, note in rows:
         lab = next(r[2] for r in ROWS if r[0] == i)
+        if i == 'M6' and cut_window(plan)[0] != 'standard':      # a snap or held hook is scored in its own window: say so
+            lab = 'first cut at %.1f-%.1f s (%s hook)' % (cut_window(plan)[1] + (cut_window(plan)[0],))
         st = 'PASS' if got >= mx else 'WARN' if got > 0 else 'FAIL'
         print(f"  {i:<3} {st:<4} {got:>4.1f}/{mx:<2}  {lab:<48} {note}")
     print(f"  G1  {'PASS' if gap_ok else 'FAIL'}   gate   {'a gap is open by 2.0 s':<48} {gap_note}"

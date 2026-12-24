@@ -11,11 +11,13 @@ about YouTube.
 |---|---|
 | 24 tools | **Fixed and committed.** Section 3 lists each change. Every self-test passes. |
 | `HOOK_MASTER_SKILL.md` | **Fixed and committed.** Section 4. The owner's own words are unchanged; a dated list at the top says which lines lost. |
-| 30 skill, reference and command files under `.claude/` | **Prepared, NOT applied: 285 exact changes.** The app's auto mode refused every change this session tried to make under `.claude/` (skills and commands are instructions for Claude, and this session was started by another session, not by the owner). So each fix was written as an exact replacement and checked against the file. Section 5 lists all of them. |
+| 30 skill, reference and command files under `.claude/` | **2026-12-24, second pass: 282 of the 285 were APPLIED by the coordinator session on the owner's request (commit `8948fc6`), after an independent check. Four were held back and three reworded (`03_skill_fixes/HELD_BACK.txt`, `merge/03_verify.md`). A second small file of 38 changes is prepared and NOT applied: `03_skill_fixes/README.md`.** As first written: Prepared, NOT applied: 285 exact changes. The app's auto mode refused every change this session tried to make under `.claude/` (skills and commands are instructions for Claude, and this session was started by another session, not by the owner). So each fix was written as an exact replacement and checked against the file. Section 5 lists all of them. |
 
-**To apply the prepared fixes** the owner asks for it in his own words, for example: "apply the task 3 skill fixes".
-Then: `python tools/apply_skill_fixes.py --check` (must print PASS) and `python tools/apply_skill_fixes.py --apply`.
-The tool can only touch the files of task 3. It writes nothing if a single change does not fit.
+**To apply a prepared fix file** the owner asks for skill changes in his own words. Then:
+`python tools/apply_skill_fixes.py --check` (reads only; it says which changes are to apply, which are already in place and
+which do not fit) and `python tools/apply_skill_fixes.py --apply <the fix file>`.
+The tool can only touch the files of task 3. It writes nothing if a single change does not fit, it never puts a change in
+twice, and a bare `--apply` is refused.
 
 ---
 
@@ -80,10 +82,12 @@ Each row names the losing wording, the winner, and the reason. "OURS" = our own 
 | `hook_scorecard.py`, `qa_first2s.py` | "Sound on frame 0" measured only the first 100 ms. A correct opening (the voice alone, starting at 0.2 s) could fail it. The score read as a forecast. | Sound by 0.3 s (the first 100 ms or the first 500 ms). A line under the score says it is a checklist. |
 | `qa_question.py` | Its template said the last line is "25 words or fewer". | Says 10 in the finished script; a draft at idea time may run to 25. |
 | nine tools | 23 help lines said `python3`. | `python`. |
-| **new** `predict_log.py` | Nothing logged a prediction before an upload, or scored one after. | The ledger: baseline, add, result, score, plan, effects. Self-test 19 checks. |
-| **new** `qa_firstcut.py` | Nothing checked WHO is on screen after the first cut. | Reads the finished picture's probe file. Self-test 16 checks. |
+| **new** `predict_log.py` | Nothing logged a prediction before an upload, or scored one after. | The ledger: baseline, add, result, score, plan, effects. Second pass: every row carries the `docs/<folder>/` of its video (`folders`, `has <video> --scored`). Self-test 26 checks. |
+| **new** `qa_firstcut.py` | Nothing checked WHO is on screen after the first cut. | Reads the finished picture's probe file. Second pass: it also reads the PLAN (an `animatic.json`, names only; a shot table `shots*.json`, every head through the shot's own camera), so a wrong first cut is found before anything is drawn. Self-test 42 checks. |
 | **new** `idea_score.py` | Every check began at the script. Nothing judged the idea. | Eight rows, 100 points, before any script. Self-test 18 checks. |
-| **new** `apply_skill_fixes.py` | (see the top of this page) | Checks and applies the prepared fixes. Self-test 12 checks. |
+| **new** `apply_skill_fixes.py` | (see the top of this page) | Checks and applies the prepared fixes. Second pass: it knows a change that is ALREADY IN PLACE. Self-test 20 checks. |
+| `plan_variation.py` (second pass) | Its timing map put the TURN at thirteen positions from 55 to 88 %, nine of them outside the 60 to 75 % every rule page gives. A bonus of 1.5 for "proven" elements (two videos) outweighed the rotation. | One band, 60 to 75 %, for every structure. The bonus is a tie-breaker (0.3) and no longer covers two structures. |
+| `hook_scorecard.py` (second pass) | Row M6 scored every first cut against 1.8 to 3.2 s, so a snap or a held hook lost points for following its own plan. | The window follows the plan's `hook_len` (snap 1.0 to 2.0 s, held 3.2 to 5.4 s). No field = standard, scored exactly as before. |
 
 ---
 
@@ -98,7 +102,7 @@ The `[3-SECOND HOOK AUDIT]` block keeps every named line and gains two: `IDEA` (
 
 ---
 
-## 5. Every prepared change, file by file (285)
+## 5. Every prepared change of the first pass, file by file (285 prepared; 282 applied, 4 held back, 3 reworded)
 
 "After the fix" shows the first words of the new text. The full text of each change is in the fix files:
 `03_skill_fixes/C_engage.fix.txt`, `E_engage.fix.txt`, `H_hooks.fix.txt`, `S_script.fix.txt`, `T_top_and_tail.fix.txt`.
@@ -567,7 +571,7 @@ The `[3-SECOND HOOK AUDIT]` block keeps every named line and gains two: `IDEA` (
 These were found while reading. The exact text to change is in `03_HANDOVER.md`, section "For the coordinator" (e).
 
 - `CLAUDE.md`: commands that say `python3`; "floor 70 %, strong 75 to 80 %"; "14 ROTATING opener families"; the T35 line on the 2027 Partner Program terms.
-- `.claude/skills/apostolic-shorts/SKILL.md`: three pointers to sections of `ENGAGEMENT_PLAYBOOK.md` that the prepared fix shortens away.
+- `.claude/skills/apostolic-shorts/SKILL.md`: three pointers to sections of `ENGAGEMENT_PLAYBOOK.md`. (Second pass: that file was kept whole, so the pointers still land. They should name the card first and the playbook second.)
 - `tools/qa_package.py` (thumbnail task): A1 fails a pack without the words "Altered or synthetic"; D1 wants `#Shorts` first; T2 warns over 50 characters.
 - `tools/make_score_plan.py`: its default acts put `answer` at 62 % and a turn after it.
 - `docs/CHANNEL_DIRECTION.md` section 8 (the owner's direction, never edited by a task): "Line 1 ≤ 15 words", a "second twist" after an answer at 60 to 75 %, "viewed vs swiped away", a 70 % target.

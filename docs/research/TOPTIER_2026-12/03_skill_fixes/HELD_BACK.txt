@@ -1,0 +1,138 @@
+HELD BACK: four changes of the first pass that were NOT applied (2026-12-24)
+
+The independent check (docs/research/TOPTIER_2026-12/merge/03_verify.md, part b) held these four back, and the coordinator
+applied the other 282 (commit 8948fc6). They are kept here as a record. This file is not a fix file: the tool does not read it.
+Three more were reworded before they were applied; the fix files beside this one now hold the wording that was applied.
+
+====================================================================================================
+FROM E_engage.fix.txt
+WHY HELD BACK: It replaced a whole working file with a short table. The rule is never to delete what works, and apostolic-shorts/SKILL.md lines 69, 97 and 106 still send people to its sections. The file stays whole; a dated pointer under its title says the card wins.
+
+### write | .claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md | SHORT
+<<<<<<< TEXT
+# ENGAGEMENT PLAYBOOK — Apostolic Faith Animated (owner request, 2026-12-03)
+
+Shortened on 2026-12-24. This was the channel's first process file (2026-12-03). The process now lives in the `/engage` command and on one page, `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. The full old text is in git history (`git log -- .claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md`).
+
+## Where each old section lives now
+
+"The card" = `docs/ideas/SCRIPT_AND_HOOK_CARD.md`. "Toolbox" = `ENGAGEMENT_TOOLBOX.md` in this folder. Row ids (W2 ...) = the
+audit of 2026-12-24, `docs/research/TOPTIER_2026-12/03_AUDIT.md`.
+
+| Old section | What it said | Where it lives now |
+|---|---|---|
+| 0 How Shorts are judged | swiped or stayed, average viewed, replays | the card, sections 2 and 3; "Stayed to watch" is the name now (W22) |
+| 1 The engaging brief | research, surprise core, promise, emotion, format | steps 2 to 4 are kept below; research: skill `scholar-script`; format: `channel-growth/references/SERIES_FORMATS.md` |
+| 2.1 The hook | first sentence, eight patterns, three options | the card, section 2 (retired: "≤ 12–15 words", W1); patterns: Toolbox 2A and `tools/pick_opener.py` |
+| 2.2 The body | open loop, but / so, turns, concrete, names | the card, section 2, and skill `christian-storytelling-master` (retired: answer at 70 to 90 %, W2; a turn every 8 to 12 s, W15); two lines kept below |
+| 2.3 Payoff and ending | one line of meaning, question, held image | retired: the answer is the last line, 10 words or fewer (W2, W3, W20) |
+| 2.4 Write for ElevenLabs | years as words, respellings, pauses, word count | `/engage` steps 5 and 5g, `tools/voice_sheet.py`, `voiceover/pronunciations.json` (retired: 133 to 150 words a minute, W17) |
+| 2.5 Script self-check | ten points, scored 0 to 2 | the card, section 1: `tools/qa_story.py`, `tools/qa_script.py`, `tools/script_gate.py` |
+| 2.6 Clarity pass | eight stranger questions; the fig tree lesson | `CLARITY_PASS.md`; the fig tree lesson is in `LESSONS.md` (fig v4) |
+| 3.1 Frame 1 | striking, moving, sound, fast cuts | the card, section 2, and skill `swipe-stopper` (retired: cuts every 0.8 to 1.5 s, W11; a sound hit, W5) |
+| 3.2 Say it, see it | every named noun appears on its word | kept below |
+| 3.3 Change every 1.5 to 3 s | a list of ways to change the picture | the number: the card, section 2; the list is kept below |
+| 3.4 Pacing curve | fast hook, steady, climax, breathe, held image | Toolbox 3B and the variation engine's `rhythm` (retired: the held final image, W20) |
+| 3.5 Speed tricks | slow motion, ramps, time-lapse, smash cut, freeze | Toolbox 3G |
+| 3.6 Detail, one focal point | depth layers, small living details, clear focus | Toolbox 3D and 3H; skills `scene-detail`, `living-world` |
+| 3.7 Camera by meaning | a table of moments and shots | Toolbox 3C and skill `shot-design` (retired: 12 to 20 shots in 60 s, W17) |
+| 3.8 Faces and acting | reactions, eyes lead, expression arcs | Toolbox 3E; skills `face-acting`, `body-language` (retired: eye contact as a rule, W7) |
+| 3.9 Make ideas visible | comparisons, split screen, maps, numbers, stamps | Toolbox 3I; skills `creative-visuals`, `illustrated-maps` |
+| 3.10 Colour, light, sound | colour script, motivated light, visible-action sounds | Toolbox 3J; skills `painted-light`, `sound-design` (retired: no music by default, W17; sound on frame 1, W5) |
+| 3.11 Captions | bold style, two to four emphasis words | Toolbox 3M and `docs/RULES_CURRENT.md` |
+| 3.12 The loop | last two seconds flow into frame 1 | Toolbox 3N and the variation engine's `loop` (not a reach lever, W22) |
+| 4 Retention audit | a table in 3-second windows | the beat sheet (`docs/<video>/beats.md`, `tools/qa_story.py`) and the animatic (`tools/make_animatic.ts`) |
+| 5 Title and thumbnail | a pair, signature format, hashtags | `THUMBNAILS.md` and `channel-growth/references/PACKAGING_CHECKLIST.md` (retired: gold three-bar cross, 3 to 5 hashtags, W17) |
+| 6 Channel formats | eight series ideas | `channel-growth/references/SERIES_FORMATS.md`; two formats not named there are kept below |
+| 7 Tools to build once | eight reusable components | kept below |
+| 8 Learn from every upload | ask for the numbers, log them | the card, section 3: `tools/predict_log.py`, `tools/yt_stats.py`, `tools/retention_sheet.py` |
+| 9 What to hand the owner | six items in one message | the card, section 1, step 9, and `/engage` step 8 |
+
+## STILL ONLY HERE (kept word for word)
+
+From old section 1, the brief:
+
+2. **Find the SURPRISE CORE** — the one true fact that breaks what a normal viewer expects. Ask:
+   - What's the twist? (the crusaders were Christians; one letter = heresy vs orthodoxy; Jonah's story points to the Resurrection)
+   - What's at stake for the viewer TODAY? (you say it every Sunday; it decides who Jesus is; it's about your conscience)
+   - Who chose something costly? (Athanasius exiled five times; a pope apologising after 800 years)
+   - What's the smallest detail with the biggest consequence? (one letter, one word, one night, one vote)
+3. **Write the one-sentence promise**: "By the end, the viewer will know ___ and feel ___." The video must deliver it.
+4. **Pick the emotional arc** (one): mystery → answer · tragedy → reconciliation · danger → rescue · confusion → clarity ·
+   challenge → invitation. Match it to the colour script (CLAUDE.md §8).
+
+From old section 2.2, the body:
+
+- **Concrete over abstract:** smashed altar, mules on marble, a cracked seal, a candle passed hand to hand — things the
+  animation can SHOW. If a sentence can't be drawn, rewrite it.
+- **Few names:** at most 3–4 proper names; give each a picture the first time ("Venice's blind old ruler").
+
+Old section 3.2, "Say it, see it":
+
+Every noun or action named in the voiceover appears on screen within ~0.3 s of the word — a person, an object, a place
+stamp, a diagram action. Make a beat map: word time → what appears. If nothing new appears for 3 s, add something.
+
+From old section 3.3, pattern interrupts:
+
+Use a different tool each time so it never feels repetitive:
+cut to a new framing · punch-in on a stressed word · camera drift direction change · a new element enters (character,
+prop, map arrow, label) · lighting shift (a candle catches, a cloud covers the sun) · reaction cut to a face · emphasis
+caption · speed change · weather/particles start · depth change (foreground object passes the lens).
+
+From old section 6, two formats that `SERIES_FORMATS.md` does not name:
+
+| Format | What it is | Example |
+|---|---|---|
+| One Word That Changed Everything | a word/letter/phrase and the fight behind it | homoousios, Theotokos, filioque, "Christ is risen" |
+| Icons Decoded | one icon explained detail by detail (camera moves across it) | the Anastasis, the Hospitality of Abraham |
+
+Old section 7, engagement tools to build ONCE and reuse (add to the library when a video first needs them):
+
+- `PlaceStamp` — outlined Cinzel place + year, pops in on scene changes (no box).
+- `CountUp` — big number counting up with a tick sound, for exiles/years/miles.
+- `SpeedRamp` helper — remaps scene time for slow-mo/ramps on a frame range.
+- `RackFocus` — swaps blur between two depth layers over 8–12 frames.
+- `ReactionCut` — standard 1–1.5 s face insert (MCU) with eye dart + expression change, for after big lines.
+- `MapJourney` — `RomanMap` + animated route line + city pops.
+- `SplitCompare` — two panels (SAME | SIMILAR, 1204 | 2004) sliding in from the sides.
+- `Easter egg` — the hidden recurring lamb (CLAUDE.md idea), placed once per video in a natural spot.
+Record each new tool in SKILL.md (Reusable pieces) when built.
+>>>>>>> END
+
+====================================================================================================
+FROM E_engage.fix.txt
+WHY HELD BACK: CLAUDE.md (2026-12-05), docs/channel/UPLOAD_CHECKLIST.md and tools/qa_package.py (D1) all say #Shorts first. It is harmless, so one rule everywhere is better: leave as is, or change all six places in one go.
+
+### replace | .claude/skills/variation-engine/references/YOUTUBE_RULES.md | W22
+<<<<<<< OLD
+one line of sources + 3 hashtags (#Shorts first); no keyword lists.
+======= NEW
+one line of sources + 3 hashtags; no keyword lists. No YouTube page asks for
+   #Shorts (harmless) [changed 2026-12-24: was "3 hashtags (#Shorts first)"; audit W22].
+>>>>>>> END
+
+====================================================================================================
+FROM E_engage.fix.txt
+WHY HELD BACK: the same #Shorts reason
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W22
+<<<<<<< OLD
+ONE sources line, 3 hashtags with #Shorts first
+(#Shorts #Bible #<topic>).
+======= NEW
+ONE sources line, 3 hashtags about the story. Three
+show by the title; no YouTube page asks for #Shorts (harmless) [changed 2026-12-24: was "3 hashtags with #Shorts first";
+audit W22].
+>>>>>>> END
+
+====================================================================================================
+FROM H_hooks.fix.txt
+WHY HELD BACK: the same #Shorts reason
+
+### replace | .claude/skills/swipe-stopper/references/AUDIENCE_FIT.md | W22
+<<<<<<< OLD
+specific hashtags (#Shorts #Bible #Jesus).
+======= NEW
+specific hashtags (3 at most: #Bible #Jesus; #Shorts is harmless but no YouTube page asks for it) [changed 2026-12-24: was "#Shorts #Bible #Jesus"; audit W22].
+>>>>>>> END
+

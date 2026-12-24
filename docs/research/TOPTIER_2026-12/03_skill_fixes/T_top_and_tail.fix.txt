@@ -193,7 +193,7 @@ may be long, but each starts with ten lines of what to do and ends with its limi
 4. Series: put the series name in the title of every part. That is a test, not a proven lever: log it.
 5. Titles: name the known thing early. 3 to 10 words is what strong channels do (observed). YouTube's limit is 100 characters.
 6. Never ask for a subscribe or a comment in the voice. One honest question goes in the pinned comment.
-7. The swipe feed shows frame 0, not the thumbnail. The custom thumbnail shows on the channel page, in search and in subscriptions.
+7. The swipe feed shows frame 0, not the thumbnail. The custom thumbnail shows on the channel page and in search (measured); subscriptions: not known.
 8. Tick "AI use" for the score. Audience is "not made for kids": a video YouTube judges child-directed loses comments and saves, and YouTube can override the setting.
 9. With every upload write down "Shown in feed", "Stayed to watch" and "Average viewed": `python tools/predict_log.py result <video> --stayed .. --shown ..`.
 10. Shorts ads will not pay a small channel: the first long video is planned in `docs/research/ULTRA_2026-12/35_CHANNEL_PLAN.md`. The script path on one page: `docs/ideas/SCRIPT_AND_HOOK_CARD.md`.

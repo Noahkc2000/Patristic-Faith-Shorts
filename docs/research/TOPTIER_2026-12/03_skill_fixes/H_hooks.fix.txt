@@ -873,12 +873,6 @@ only if it is soft and SEEN; no swell (Christian channel) [changed 2026-12-24: w
 
 ==================== AUDIENCE_FIT.md ====================
 
-### replace | .claude/skills/swipe-stopper/references/AUDIENCE_FIT.md | W22
-<<<<<<< OLD
-specific hashtags (#Shorts #Bible #Jesus).
-======= NEW
-specific hashtags (3 at most: #Bible #Jesus; #Shorts is harmless but no YouTube page asks for it) [changed 2026-12-24: was "#Shorts #Bible #Jesus"; audit W22].
->>>>>>> END
 
 ### replace | .claude/skills/swipe-stopper/references/AUDIENCE_FIT.md | PY
 <<<<<<< OLD

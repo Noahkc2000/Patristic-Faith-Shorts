@@ -168,20 +168,26 @@ REQUIRES = [
     (('structure', 'real-time'), ('rhythm', {'steady', 'pulse-hold', 'accelerate'})),
 ]
 
-# Timing map: where the answer lands per structure (fraction of the video).
-# 2026-12-24: this is where the TURN sits (a planning default; no data exists for any position). The ANSWER itself is the
-# LAST line in every structure: three of our measured videos lost viewers after an early answer.
-ANSWER_AT = {'mystery-box': (0.65, 0.75), 'myth-bust': (0.55, 0.65), 'thought-exp': (0.60, 0.72),
-             'refrain-pattern': (0.65, 0.78), 'clue-trail': (0.70, 0.80), 'both-witnesses': (0.70, 0.82),
-             'time-jump': (0.60, 0.72), 'real-time': (0.70, 0.85), 'ledger-count': (0.60, 0.72),
-             'zoom-out': (0.75, 0.88), 'parallel-cut': (0.70, 0.82), 'witness-voice': (0.65, 0.78),
-             'wrong-answer-ladder': (0.68, 0.80)}
+# Timing map: where the TURN sits (fraction of the video). The ANSWER itself is the LAST line in every structure: three of
+# our measured videos lost viewers after an early answer.
+# 2026-12-24, second pass: ONE band for every structure. Until today this was a table of thirteen ranges (0.55 to 0.88) that
+# had been written as ANSWER positions and then relabelled as the turn; nine of the thirteen fell outside the 60 to 75 %
+# that every rule page gives (the story skill, the card, qa_story.py R8). No data exists for any position, so the tool no
+# longer prints thirteen made-up ones. The old table, for the record: mystery-box 65-75, myth-bust 55-65, thought-exp 60-72,
+# refrain-pattern 65-78, clue-trail 70-80, both-witnesses 70-82, time-jump 60-72, real-time 70-85, ledger-count 60-72,
+# zoom-out 75-88, parallel-cut 70-82, witness-voice 65-78, wrong-answer-ladder 68-80.
+TURN_AT = (0.60, 0.75)
+ANSWER_AT = {}   # kept by name only: nothing reads a per-structure position any more
 HOOK_CUT = {'snap': (1.2, 1.8), 'standard': (2.0, 2.8), 'held': (3.5, 5.0), 'double': (2.3, 2.7)}
 SLOT = {'early': (0.35, 0.42), 'mid': (0.45, 0.52), 'late': (0.55, 0.60)}
-# Elements the best performers share (docs/assessment/2026-12-14_WINNERS_ANALYSIS.md): kept unless rotation forbids.
+# Elements our two better videos of 2026-12-14 used (docs/assessment/2026-12-14_WINNERS_ANALYSIS.md). A HABIT, not a finding.
+# 2026-12-24, second pass: the bonus is a tie-breaker now (HABIT_BONUS 0.3, was 1.5, which outweighed the rotation itself),
+# and the two structures left the set: 'thought-exp' was Forgive, whose opening holds our weakest "stayed to watch", and an
+# option is ranked by results only when three measured videos used it (the `perf` term in suggest()).
 PROVEN = {('through_line', 'object'), ('through_line', 'refrain'), ('payoff', 'last-word'), ('payoff', 'callback-flip'),
           ('loop', 'whip'), ('loop', 'sentence-run'), ('participation', 'try-it'), ('participation', 'predict'),
-          ('participation', 'count'), ('structure', 'refrain-pattern'), ('structure', 'thought-exp')}
+          ('participation', 'count')}
+HABIT_BONUS = 0.3
 # Options that cost much more to make — only when the story asks for them (a small penalty in --suggest).
 COSTLY = {('narration', 'dialogue'), ('narration', 'witness'), ('camera', 'oner'), ('hook_len', 'held')}
 COLS = ['date', 'video', 'type'] + list(D.keys()) + ['dur', 'stayed', 'avg_viewed', 'note']
@@ -293,7 +299,7 @@ def suggest(vtype, rows, seed, fixed):
             perf = (sum(measured) / len(measured) - 62.0) if len(measured) >= 3 else 0.0   # 2026-12-24: one or two videos cannot rank an option
             jitter = int(hashlib.md5(f'{seed}:{k}:{oid}'.encode()).hexdigest(), 16) % 100 / 100.0
             score = (min(since, 3) + perf * 0.4 + jitter * 0.8
-                     + (1.5 if (k, oid) in PROVEN else 0.0) - (1.2 if (k, oid) in COSTLY else 0.0))
+                     + (HABIT_BONUS if (k, oid) in PROVEN else 0.0) - (1.2 if (k, oid) in COSTLY else 0.0))
             scored.append((score, oid))
         if k in fixed:
             continue
@@ -307,7 +313,7 @@ def suggest(vtype, rows, seed, fixed):
 
 
 def timing(structure, dur, hook_len='standard', slot='mid'):
-    a0, a1 = ANSWER_AT.get(structure, (0.65, 0.75))
+    a0, a1 = TURN_AT          # the same band for every structure (see TURN_AT)
     h0, h1 = HOOK_CUT.get(hook_len, (2.0, 2.8))
     s0, s1 = SLOT.get(slot, (0.45, 0.52))
     fi0 = max(8.5, 0.22 * dur)
@@ -322,7 +328,7 @@ def timing(structure, dur, hook_len='standard', slot='mid'):
         f'  ≤ 8 s        never answer the hook here; tease it',
         f'  {fi0:4.1f}–{fi1:4.1f} s second instalment: one concrete new fact/picture (the "small second hook")',
         f'  {s0 * dur:4.1f}–{s1 * dur:4.1f} s re-hook (reframe: new number / witness / reversal / reveal)',
-        f'  {a0 * dur:4.1f}–{a1 * dur:4.1f} s THE TURN: the step that changes the story (the answer itself is the LAST line)',
+        f'  {a0 * dur:4.1f}–{a1 * dur:4.1f} s THE TURN (60 to 75 %, a planning default for every structure): the step that changes the story (the answer itself is the LAST line)',
         f'  {a1 * dur:4.1f}–{dur - 2:4.1f} s the last small answers and the last proof; then the ANSWER as the last line (10 words or fewer, what IS)',
         f'  {dur - 1.5:4.1f}–{dur:4.1f} s payoff = the LAST line; cut 0.3–0.6 s after it, camera still moving; loop into frame 0',
     ]

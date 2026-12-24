@@ -18,6 +18,7 @@ so the check runs on the PLAN, where a wrong first cut costs nothing to fix; on 
   python tools/qa_firstcut.py docs/<video>/shots.json
   python tools/qa_firstcut.py out/qa/<Comp>_probe.json [--plan docs/<video>/shots.json]
         for all three: [--words src/data/<name>_words.json] [--same santa=nick ...] [--subject-is-object] [--json out.json]
+        (--json docs/<video>/firstcut_plan.json leaves the verdict line in a file: "verdict": "FIRST CUT ON THE PLAN: PASS")
   python tools/qa_firstcut.py --self-test
 
 WHAT IT DOES
@@ -40,6 +41,7 @@ WHAT IT DOES
   5 numbers to LOG beside the retention numbers: how many cuts keep, return, or bring new people.
   6 --plan (with a probe): when the PICTURE cannot answer (a 2D opening, an older probe with no camera, no cut found),
         the first cut is read from this shot table instead, and the last line says it came from the plan.
+        When the plan cannot judge it either (its first cut goes to an insert), the last line says so: not a pass.
 
 TIMES ON A PLAN: a shot table carries its own times. The typed plan gets them from its `from` phrases and the word
 timings (src/data/<video>_words.json is found by itself). While the voice is not recorded (src/data/<video>_meta.json
@@ -422,7 +424,9 @@ def final(R):
     if v: return f"FIRST CUT{' ON THE PLAN' if plan else ''}: {v}", (1 if v == 'FAIL' else 0)
     pv = _c1(R['plan']) if R.get('plan') else None
     if pv: return f"FIRST CUT: {pv} ON THE PLAN. The picture's own first cut was not measured: check by eye that the draft follows the plan", (1 if pv == 'FAIL' else 0)
-    return ('FIRST CUT ON THE PLAN: NOT JUDGED (read the WARN lines)' if plan else 'FIRST CUT: NOT MEASURED (judge by eye)'), 0
+    if plan: return 'FIRST CUT ON THE PLAN: NOT JUDGED (read the WARN lines)', 0
+    if R.get('plan'): return 'FIRST CUT: NOT MEASURED in the picture, NOT JUDGED on the plan (read the WARN lines, then judge by eye)', 0
+    return 'FIRST CUT: NOT MEASURED (judge by eye)', 0
 
 
 def report(R, name):
@@ -580,6 +584,11 @@ def self_test():
     ok(_c1(R) is None and final(R)[1] == 0 and final(R)[0].startswith('FIRST CUT: PASS ON THE PLAN'), 'a 2D opening in the probe is answered from the plan, and the last line says it came from the plan')
     R = analyse_any(P2d, plan=T2, plan_file='shots.json')
     ok(final(R)[1] == 1 and final(R)[0].startswith('FIRST CUT: FAIL ON THE PLAN'), 'a 2D opening whose plan leaves the subject fails')
+    R = analyse_any(P2d, plan=T3, plan_file='shots.json')
+    ok(final(R) == ('FIRST CUT: NOT MEASURED in the picture, NOT JUDGED on the plan (read the WARN lines, then judge by eye)', 0),
+       'a 2D opening whose plan cuts to an insert: the last line says that NEITHER could answer, and it is not a pass')
+    R = analyse_any(P2d, plan=T3, same=[('goliath', 'coat')], plan_file='shots.json')
+    ok(final(R)[0].startswith('FIRST CUT: PASS ON THE PLAN') and final(R)[1] == 0, 'the same, once the insert is declared part of the figure: answered from the plan')
     R = analyse_any(fake_probe([(2.2, 0.0, [('joseph', 0.0, 300)]), (3.0, 5.0, [('joseph', 5.0, 520)])]), plan=T2)
     ok('plan' not in R and final(R) == ('FIRST CUT: PASS', 0), 'when the picture answers, the plan is not asked: the picture wins')
     for b in bad: print('FAIL  ' + b)
@@ -615,7 +624,9 @@ def main():
     name = (d.get('comp') if isinstance(d, dict) else None) or (f"{d.get('video')} {d.get('version', '')}".strip() if isinstance(d, dict) and d.get('video') else None) or a.file.replace('\\', '/')
     code = report(R, name)
     if wpath and (est or not a.words): print(f'  (word timings: {wpath.replace(os.sep, "/")}' + ('; ESTIMATED, no voice yet: scaled to 157 words a minute as the animatic tool does' if est else '') + ')')
-    if a.json: json.dump(R, open(a.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=lambda o: sorted(o) if isinstance(o, set) else str(o))
+    if a.json:                                             # the verdict line is in the file, so a checklist can find it
+        R = {'verdict': final(R)[0], 'file': a.file.replace('\\', '/'), 'plan_file': (a.plan or '').replace('\\', '/'), **{k: v for k, v in R.items() if k != 'plan_file'}}
+        json.dump(R, open(a.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1, default=lambda o: sorted(o) if isinstance(o, set) else str(o))
     sys.exit(code)
 
 

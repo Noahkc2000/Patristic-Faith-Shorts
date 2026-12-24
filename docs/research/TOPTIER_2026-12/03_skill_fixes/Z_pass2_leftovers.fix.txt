@@ -1,0 +1,341 @@
+SECOND PASS, 2026-12-24: leftovers found after the first 282 changes were applied (session hold-viewer, top-tier task 3).
+PREPARED, NOT APPLIED. This session changes nothing under .claude/. To apply, on the owner's own request for skill changes:
+  python tools/apply_skill_fixes.py --check docs/research/TOPTIER_2026-12/03_skill_fixes/Z_pass2_leftovers.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/TOPTIER_2026-12/03_skill_fixes/Z_pass2_leftovers.fix.txt
+What it does and why, in plain words: README.md beside this file. Built from the live text by a script, so every old text is exact.
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W2
+<<<<<<< OLD
+## 4. `structure`: the shape of the whole video (the position of its TURN in the third column)
+| id | Shape | Turn at | Best for | Must deliver |
+|---|---|---|---|---|
+| mystery-box | a strange fact → clues → answer | 65–75 % | mysteries | each clue narrows; no clue is filler |
+| myth-bust | claim → 3 pieces of evidence → the truth | 55–65 % | myths | the myth stated fairly, sources on screen |
+| thought-exp | "you" act it out → the principle appears (Forgive) | 60–72 % | hard questions | the viewer's hand/eyes in the picture |
+| refrain-pattern | the same beat 3× ("he gets up") → viewer predicts → confirmed (Joseph) | 65–78 % | stories | the 3rd repeat is varied or flipped |
+| clue-trail | 3 numbered clues ON SCREEN (1/3, 2/3, 3/3) | 70–80 % | mysteries, history | the numbers are a visible counter |
+| both-witnesses | best case for side A → best case for side B → what both missed | 70–82 % | debates | fair to both; the resolution has a cost |
+| time-jump | then ↔ now, or told backwards; the link revealed | 60–72 % | history | a clear time device (year counter, same place ageing) |
+| real-time | one moment told second by second (the thief's last minutes) | 70–85 % | stories | an on-screen clock or the light changing |
+| ledger-count | count something on screen: words, days, times, people | 60–72 % | mysteries, myths | the count is the picture; the final number lands as the turn |
+| zoom-out | a tiny detail grows into the huge picture (Manger's cave → galaxy) | 75–88 % | wonder topics | each step of scale is named |
+| parallel-cut | two stories intercut that meet at the answer (Jesus 3× ↔ Paul 3×) | 70–82 % | interpretation | the two are visually rhymed (same framing/colour) |
+| witness-voice | told through a first-hand source on screen (a letter, an Apostle) | 65–78 % | history | the source named and dated on screen |
+| wrong-answer-ladder | 3 common answers fail one by one, the 4th fits | 68–80 % | questions, myths | each wrong answer fails for a reason you SHOW |
+
+The answer itself is the LAST line in every structure. [changed 2026-12-24: was an "Answer at" position of 55 to 88 %; audit W2]
+The turn (the step that changes the story) sits at about 60 to 75 %: a planning default, not a measured law.
+======= NEW
+## 4. `structure`: the shape of the whole video
+| id | Shape | Best for | Must deliver |
+|---|---|---|---|
+| mystery-box | a strange fact → clues → answer | mysteries | each clue narrows; no clue is filler |
+| myth-bust | claim → 3 pieces of evidence → the truth | myths | the myth stated fairly, sources on screen |
+| thought-exp | "you" act it out → the principle appears (Forgive) | hard questions | the viewer's hand/eyes in the picture |
+| refrain-pattern | the same beat 3× ("he gets up") → viewer predicts → confirmed (Joseph) | stories | the 3rd repeat is varied or flipped |
+| clue-trail | 3 numbered clues ON SCREEN (1/3, 2/3, 3/3) | mysteries, history | the numbers are a visible counter |
+| both-witnesses | best case for side A → best case for side B → what both missed | debates | fair to both; the resolution has a cost |
+| time-jump | then ↔ now, or told backwards; the link revealed | history | a clear time device (year counter, same place ageing) |
+| real-time | one moment told second by second (the thief's last minutes) | stories | an on-screen clock or the light changing |
+| ledger-count | count something on screen: words, days, times, people | mysteries, myths | the count is the picture; the final number lands as the turn |
+| zoom-out | a tiny detail grows into the huge picture (Manger's cave → galaxy) | wonder topics | each step of scale is named |
+| parallel-cut | two stories intercut that meet at the answer (Jesus 3× ↔ Paul 3×) | interpretation | the two are visually rhymed (same framing/colour) |
+| witness-voice | told through a first-hand source on screen (a letter, an Apostle) | history | the source named and dated on screen |
+| wrong-answer-ladder | 3 common answers fail one by one, the 4th fits | questions, myths | each wrong answer fails for a reason you SHOW |
+
+The turn (the step that changes the story) sits at about 60 to 75 % in EVERY structure: a planning default, not a measured
+law. No data exists for any position, so this table no longer gives one per structure, and `python tools/plan_variation.py
+--timing` prints the same band for all thirteen. [changed 2026-12-24, second pass: the column "Turn at" held 55 to 88 %, nine of its
+thirteen rows outside the band; audit W2]
+The answer itself is the LAST line in every structure. [changed 2026-12-24: was an "Answer at" position of 55 to 88 %; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/DIMENSIONS.md | W19
+<<<<<<< OLD
+[O] Argument videos held worse at 54 s (War ~65 % of the video) than story videos at 52 s (Prayer ~81 %).
+======= NEW
+[O] Argument videos held worse at 54 s (War ~65 % of the video) than story videos at 52 s (Prayer ~81 %). One video each:
+not a finding [added 2026-12-24, second pass; audit W19].
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W2
+<<<<<<< OLD
+## 3. Moving the turn (structure → "Turn at")
+The TURN moves with the structure: about 60 to 75 % is the planning default, not a measured law. The later the turn, the
+more H2 and H3 must carry (two new facts, not one). See the table in DIMENSIONS.md §4.
+======= NEW
+## 3. Where the turn sits
+The TURN sits at about 60 to 75 % in every structure: a planning default, not a measured law (no data exists for any
+position; `python tools/plan_variation.py --timing` prints the band). The later the turn inside that band, the more H2 and
+H3 must carry (two new facts, not one). [changed 2026-12-24, second pass: was "The TURN moves with the structure", with a table of
+55 to 88 % in DIMENSIONS.md §4; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W15
+<<<<<<< OLD
+early (35–42 %) suits long videos with a slow middle; mid (45–52 %) is the classic sag fix;
+======= NEW
+All three slots are optional and untested [added 2026-12-24, second pass; audit W15]. Early (35–42 %) suits long videos with a slow middle; mid (45–52 %) is the usual place;
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/HOOK_TIMING.md | W19
+<<<<<<< OLD
+and only for stories (argument videos sag past ~45 s [O]).
+======= NEW
+and only for stories (one argument video sagged past ~45 s [O]: one video, not a rule).
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W5-J
+<<<<<<< OLD
+On the Christian channel the voice is alone under the hook sentence.
+======= NEW
+On the Christian channel the voice is alone under the hook sentence; every other channel keeps a real sound ON frame 0 (Jobs: the job's signature sound, skill master-director section 2).
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W5-J
+<<<<<<< OLD
+The Stickman / Jobs / Hard to Fathom (3D) channels are unchanged.
+======= NEW
+The Stickman / Jobs / Hard to Fathom (3D) channels are unchanged. Wherever this skill gives a sound rule for the Christian
+channel only, every other channel keeps a real sound ON frame 0 (Jobs: the job's signature sound, skill master-director section 2)
+[added 2026-12-24, second pass: the first pass left several sound lines Christian-only in a skill the Jobs channel also uses].
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W5-J
+<<<<<<< OLD
+[changed 2026-12-24: was "already moving, with a sound on it"; audit W5]. No fade, no black, no title card, no resting pose.
+======= NEW
+[changed 2026-12-24: was "already moving, with a sound on it"; audit W5]. Every other channel: already moving, with a real sound on it. No fade, no black, no title card, no resting pose.
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W5-J
+<<<<<<< OLD
+(Christian channel: under the voice alone, no pop and no thud) [changed 2026-12-24: was "a soft pop, never a thud"; audit W5]
+======= NEW
+(Christian channel: under the voice alone, no pop and no thud; other channels: a soft pop, never a thud) [changed 2026-12-24: was "a soft pop, never a thud" for every channel; audit W5]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/SKILL.md | W5-J
+<<<<<<< OLD
+[changed 2026-12-24: was "frame-0 hit + whoosh on the cut"; audit W5], `muted`
+======= NEW
+[changed 2026-12-24: was "frame-0 hit + whoosh on the cut"; audit W5] (other channels: their own kit, with a frame-0 sound and a whoosh on the cut as before), `muted`
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | CARD
+<<<<<<< OLD
+where they overlap, the stricter rule wins.
+======= NEW
+where they overlap on the Christian channel,
+`docs/ideas/SCRIPT_AND_HOOK_CARD.md` wins; on other channels the stricter rule wins. [changed 2026-12-24, second pass: "the stricter rule wins" could bring back numbers that had lost]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5-J
+<<<<<<< OLD
+the playbook wins. Other channels: unchanged.
+======= NEW
+the playbook wins. Other channels: unchanged, and wherever a line below gives the Christian sound rule
+they keep a real sound ON frame 0 (Jobs: the job's signature sound, skill master-director section 2).
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5-J
+<<<<<<< OLD
+Christian channel: the narrator's first word is the sound, no hit.
+======= NEW
+Christian channel: the narrator's first word is the sound, no hit. Other channels: a real sound lands on this frame.
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W10
+<<<<<<< OLD
+  ✘ "The man who raised Jesus never speaks." (key at 1.8 s) → ✔ "Joseph never says a word. Not one." (key at ~0.5 s)
+  ✘ "If Jesus is God, who's talking to Him…" (key at 2 s) → ✔ "A voice talks to Jesus from the sky. If He's God — who?"
+======= NEW
+  ✔ "The man who raised Jesus never speaks." (the gap word "never" at 1.8 s is inside 2.0 s. This is the real line 1 of
+    Joseph, our best video: 70.3 % stayed.)
+  ✔ "If Jesus is God, who's talking to Him…" (the gap at 2 s is just inside.)
+  [changed 2026-12-24, second pass: both lines were marked ✘ beside an "earlier key word" rewrite; an earlier key word did not go with
+  a better number on our videos; audit W10]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W2
+<<<<<<< OLD
+- Never answer the hook in the first 8 s (swipe-stopper §6).
+======= NEW
+- Christian channel: the answer to the opening question is the LAST line, with small answers paid on the way. Every channel:
+  never answer the hook in the first 8 s (swipe-stopper §6). [changed 2026-12-24, second pass; audit W2]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5-J
+<<<<<<< OLD
+- Ambience, music and effects start after the hook sentence. [changed 2026-12-24: was "a real, short sound ON frame 0" and
+  "a short RISE into the key word"; audit W5]
+======= NEW
+- Christian channel: ambience, music and effects start after the hook sentence. [changed 2026-12-24: was "a real, short sound ON frame 0" and
+  "a short RISE into the key word"; audit W5]
+- Other channels: a real, short sound ON frame 0 (Jobs: the job's signature sound plus ambience, skill master-director
+  section 2), with the first word by 0.2 s. [added 2026-12-24, second pass]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5-J
+<<<<<<< OLD
+the voice by 0.2 s; it IS the frame-0 sound [changed 2026-12-24: was "a hit on frame 0"; audit W5]
+======= NEW
+the voice by 0.2 s; on the Christian channel it IS the frame-0 sound, on other channels a real sound lands on frame 0 as well [changed 2026-12-24: was "a hit on frame 0"; audit W5]
+>>>>>>> END
+
+### insert_after | .claude/skills/swipe-stopper/references/FIRST_2_SECONDS.md | W5-J
+<<<<<<< ANCHOR
+☐ Christian channel: only the voice under the hook sentence
+======= TEXT
+☐ other channels: a real sound ON frame 0 (Jobs: the job's signature sound)
+>>>>>>> END
+
+### insert_after | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5-J
+<<<<<<< ANCHOR
+sentence there is nothing else, except at most one soft real recording of something SEEN. No thud, hit, riser, bell or whoosh.
+======= TEXT
+**Every other channel:** a real sound ON frame 0, as these cards said before 2026-12-24. Where a card's Sound line now names the
+Christian channel, the sound in its "was" note is the one for the other channels (Jobs: the job's signature sound, skill master-director section 2).
+[added 2026-12-24, second pass]
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/OPENER_FAMILIES.md | W5
+<<<<<<< OLD
+- **Sound:** the voice + one small sound per figure as it lands.
+======= NEW
+- **Sound:** the voice; at most ONE soft real sound of something SEEN (Christian channel) [changed 2026-12-24, second pass: was "the voice + one small sound per figure as it lands"; audit W5].
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W17
+<<<<<<< OLD
+Marcus at **150–165 wpm**;
+======= NEW
+Marcus at about **157 wpm** (measured: seconds x 2.6 = words; a taste, not a limit) [changed 2026-12-24, second pass: was "150–165 wpm"; audit W17];
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/PLAYBOOK_0_7S.md | W20
+<<<<<<< OLD
+not a spoken "subscribe" (banned in the hook).
+======= NEW
+not a spoken "subscribe" (never in the voice, anywhere in the video) [changed 2026-12-24, second pass: was "banned in the hook"; audit W20].
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/SCORECARD.md | W11
+<<<<<<< OLD
+| M6 | 5 | first cut 1.8–3.2 s (half ≤ 4 s); a cut = the layout changes, not just the light | video |
+======= NEW
+| M6 | 5 | first cut inside the window of the chosen hook length: standard 1.8–3.2 s (half ≤ 4 s), snap 1.0–2.0 s, held 3.2–5.4 s (plan field `hook_len`; no field = standard); a cut = the layout changes, not just the light [changed 2026-12-24, second pass: a snap or a held hook used to lose points for following its own plan; audit W11] | video |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/TESTING_PLAN.md | W21
+<<<<<<< OLD
+is the proof format this audience trusts most [A2] | ≥ 68 % |
+======= NEW
+is the proof format this audience trusts most [A2] | 57 to 70 % (the plain guess; log your own band: `python tools/predict_log.py add`) |
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/TESTING_PLAN.md | W19
+<<<<<<< OLD
+the best-performing faith-Shorts structure in the teardown [A8] | ≥ 70 % |
+======= NEW
+one strong video in the teardown (one hit of 45: the topic mattered more than the template) [A8] | 57 to 70 % (the plain guess) [changed 2026-12-24, second pass: the two cells said "≥ 68 %" and "≥ 70 %"; audit W19, W21] |
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W5
+<<<<<<< OLD
+Everything fixed in the other skills stays fixed: motion and sound on frame 0,
+======= NEW
+Everything fixed in the other skills stays fixed: motion on frame 0 with the narrator's first word as its sound [changed 2026-12-24, second pass: was "motion and sound on frame 0"; audit W5],
+>>>>>>> END
+
+### replace | .claude/skills/instant-question/SKILL.md | W5
+<<<<<<< OLD
+the question is on screen; motion and sound on frame 0 |
+======= NEW
+the question is on screen; motion on frame 0, the narrator's first word is its sound |
+>>>>>>> END
+
+### replace | .claude/skills/christian-storytelling-master/SKILL.md | W17
+<<<<<<< OLD
+Marcus stays at 150 to 165 words a minute.
+======= NEW
+Marcus stays at about 157 words a minute (measured; seconds x 2.6 = words) [changed 2026-12-24, second pass: was "150 to 165"; audit W17].
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/SIGNATURE_VOICE.md | CARD
+<<<<<<< OLD
+- Sentences ≤ 16 words; mix one long sentence among short ones;
+======= NEW
+- Sentences of 11 words or fewer (Scripture's own words to 16) [changed 2026-12-24, second pass: was "≤ 16 words"; the beat sheet's limit wins, `tools/qa_story.py`]; mix one longer sentence among short ones;
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/SPONSOR_READY.md | W14
+<<<<<<< OLD
+- Never in frame 0–3 s (the hook) and never in the last line
+======= NEW
+- Never in the first 7 seconds (the hook) [changed 2026-12-24, second pass: was "frame 0–3 s"; the opening is judged over 0 to 7 s] and never in the last line
+>>>>>>> END
+
+### replace | .claude/skills/retention-script/SKILL.md | CARD
+<<<<<<< OLD
+- Max ~20 words a sentence; never three sentences over 14 words in a row.
+======= NEW
+- Max ~20 words a sentence; never three sentences over 14 words in a row. Christian channel: 11 words or fewer a sentence,
+  Scripture's own words to 16 (the beat sheet, `tools/qa_story.py`) [added 2026-12-24, second pass].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SERIES_FORMATS.md | W7
+<<<<<<< OLD
+the familiar figure the question is about, eyes on the viewer, the question as the headline.
+======= NEW
+the familiar figure the question is about, eyes open (looking at the viewer is optional), the question as the headline [changed 2026-12-24, second pass: was "eyes on the viewer"; audit W7].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/SERIES_FORMATS.md | W5
+<<<<<<< OLD
+  arrives on the first cut with the verse tone.
+======= NEW
+  arrives on the first cut (the verse tone only after the hook sentence has ended) [changed 2026-12-24, second pass; audit W5].
+>>>>>>> END
+
+### replace | .claude/skills/channel-growth/references/PACKAGING_CHECKLIST.md | W22
+<<<<<<< OLD
+## 4. Custom thumbnail / cover (channel page, search, subscriptions, Shorts series)
+======= NEW
+## 4. Custom thumbnail / cover (channel page, search, Shorts series; subscriptions: not known)
+>>>>>>> END
+
+### replace | .claude/skills/variation-engine/references/ENGAGEMENT_SIGNALS.md | W13
+<<<<<<< OLD
+says one word in the whole Bible"). Put it on screen as text at the moment it is spoken. Myths, misquoted verses and
+"you've been reading this wrong" videos share best because sending them makes the sender look knowledgeable — always kind,
+never smug.
+======= NEW
+says one word in the whole Bible"). Its key words may go on screen as it is spoken: two or three words, never the whole
+sentence again (the same sentence seen and heard at once does not help). Myths, misquoted verses and "you've been reading
+this wrong" videos may be shared more, because sending them makes the sender look knowledgeable (our guess, no data): always
+kind, never smug. [changed 2026-12-24, second pass: was "share best", stated as a fact, and the whole line on screen; audit W13]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W20
+<<<<<<< OLD
+"Like and subscribe" anywhere in the first 10 s
+======= NEW
+"Like and subscribe" anywhere in the voice (not only in the first 10 s) [changed 2026-12-24, second pass; audit W20]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | W5
+<<<<<<< OLD
+  clank), and a punch-in by 0.7–1 s.
+======= NEW
+  clank), and a punch-in by 0.7–1 s.
+  [2026-12-24, second pass: on today's Christian videos the sound is the narrator's first word plus at most one soft real
+  recording of what is seen; looking at the viewer and the punch-in are optional; audit W5, W7, W8]
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md | SHORT
+<<<<<<< OLD
+Where this file differs from it (line 1 of 12 to 15 words, where the answer goes, the endings, hashtags), the card wins.
+======= NEW
+Where this file differs from it, the card wins. The lines below that have lost (listed 2026-12-24, second pass; the lines themselves are left as they were): line 1 of 12 to 15 words (8 the aim, 11 the limit) · an open question "by 5 s" (on screen from frame 0, or a gap word by 2.0 s) · an answer at 70 to 90 % (the answer is the LAST line) · "a turn every 8 to 12 s" and micro-hooks (a BUT or THEREFORE at most every 8 s; a line must bring NEW information) · a line of meaning, a question to the viewer or a held image at the end (cut 0.3 to 0.6 s after the last word; the one honest question goes in the pinned comment) · a sound on frame 1 (the narrator's first word is the frame-0 sound; the voice alone under the hook sentence) · a cut or punch-in every 0.8 to 1.5 s in the hook (the first cut keeps the person the video opened on, at the time the hook length says) · eye contact on the hook and the narrator monk (both optional; no narrator on screen by default) · 133 to 150 words a minute (157) · "no music by default" (each video has its own quiet score) · "Viewed vs. swiped away" (Studio says "Stayed to watch"; ask for "Shown in feed" too) · "a clean loop earns replays" (not a reach lever) · the three-bar cross on thumbnails (none) · a 60-character title and 3 to 5 hashtags (see the upload checklist) · "write 3 hook options" (five first frames in the hook lab).
+>>>>>>> END

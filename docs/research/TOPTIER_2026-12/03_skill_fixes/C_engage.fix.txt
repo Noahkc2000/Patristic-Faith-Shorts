@@ -18,8 +18,8 @@ argument-hint: <video idea, topic, or a script>
 ======= NEW
 1. Read `docs/ideas/SCRIPT_AND_HOOK_CARD.md` first (one page: the path and every number that wins).
    `.claude/skills/apostolic-shorts/references/ENGAGEMENT_TOOLBOX.md` is a menu of script and picture devices to dip into;
-   `.claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md` was shortened on 2026-12-24 (its process lives in this
-   command and on the card). [changed 2026-12-24: was "read the toolbox and the playbook first"; audit row 20]
+   `.claude/skills/apostolic-shorts/references/ENGAGEMENT_PLAYBOOK.md` is the older process (2026-12-03): where it differs
+   from this command or the card, they win. [changed 2026-12-24: was "read the toolbox and the playbook first"; audit row 20]
    Then read `.claude/skills/apostolic-shorts/LESSONS.md` and `docs/engagement_log.md`
 >>>>>>> END
 

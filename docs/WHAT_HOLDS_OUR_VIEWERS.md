@@ -74,3 +74,6 @@ about the same when the two are multiplied (63 and 62). Forgive (59.1 % and 77 %
 Every prediction, and how it scored: `docs/ideas/PREDICTIONS.md` (`python tools/predict_log.py`). What did NOT go with a
 better number on our six videos: the opener family, a headline on screen, a brighter frame, a larger first-second
 movement, an earlier key word, eye contact. The ranked list of what to work on: `docs/research/TOPTIER_2026-12/03_LEVERS.md`.
+
+The same in plain words, on one page, with what is only borrowed from studies and the ONE change to test on the next
+upload: `docs/ideas/WHAT_WE_KNOW.md`.

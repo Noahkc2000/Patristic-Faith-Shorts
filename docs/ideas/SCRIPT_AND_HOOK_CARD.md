@@ -5,6 +5,7 @@ For an ordinary video you need this card, the beat sheet format
 (`.claude/skills/christian-storytelling-master/references/BEAT_SHEET.md`) and the claim ledger. Open a long skill only when
 a row in section 4 sends you there. Where an older file disagrees with this card, the card wins (the record of every line
 that lost: `docs/research/TOPTIER_2026-12/03_AUDIT.md`).
+What is proven, what is only borrowed and the one thing to test next, in plain words: `docs/ideas/WHAT_WE_KNOW.md`.
 
 ## 1. The path (ten steps, in this order)
 
@@ -16,10 +17,10 @@ that lost: `docs/research/TOPTIER_2026-12/03_AUDIT.md`).
 | 4 | THE SHAPE: structure, hook length, opener family, first-2-second device | `python tools/plan_variation.py --type <t> --suggest --dur <s>` then `--check` · `python tools/pick_opener.py --type <t>` and `--devices` | no FAIL |
 | 5 | THE BEAT SHEET `docs/<video>/beats.md`: the spine, then 9 to 13 beats, the last beat written first | `python tools/qa_story.py --template <video>` then `<video>` | 85, no FAIL, then the eight tests by eye |
 | 6 | THE NARRATION comes out of the sheet; claims; clarity | `python tools/qa_story.py <video> --vo --out voiceover/scripts/<name>.txt` · `python tools/qa_script.py <script> --answer ".."` · `python tools/qa_claims.py <script> docs/<video>/claims.md --sources` · the clarity pass | 85 · 100 · a stranger gets it |
-| 7 | FIVE FIRST FRAMES, one pick; the hook plan | `python tools/hook_lab.py --template <video>` then `<video>` · `python tools/hook_scorecard.py --script .. --plan docs/<video>/hook_plan.json` | the pick has a reason · 85 |
+| 7 | FIVE FIRST FRAMES, one pick; the hook plan; THE FIRST CUT ON THE PLAN | `python tools/hook_lab.py --template <video>` then `<video>` · `python tools/hook_scorecard.py --script .. --plan docs/<video>/hook_plan.json` · as soon as the animatic exists: `python tools/qa_firstcut.py docs/<video>/animatic.json`, then `docs/<video>/shots.json` | the pick has a reason · 85 · FIRST CUT ON THE PLAN: PASS (a wrong first cut costs nothing to fix here) |
 | 8 | LOG THE PREDICTION and the ONE change this video tests | `python tools/predict_log.py add <video> --lo .. --hi .. --why ".." --change ".." --idea-score .. --hook-score .. --factor idea=.. --factor question=..` | logged BEFORE upload; never edited after |
 | 9 | ONE MESSAGE to the owner: the hook audit, THE STORY IN ONE BLOCK, the clarity and accuracy checks, the prediction, the plain script | `python tools/script_gate.py <video> --answer ".."` | every aim has its evidence |
-| 10 | AFTER RECORDING and ON THE DRAFT | `python tools/voice_sheet.py` · `python tools/take_picker.py` · `python tools/qa_opening.py <mp4> --name <video>` · `python tools/qa_firstcut.py out/qa/<Comp>_probe.json --words src/data/<name>_words.json` · `python tools/qa_retention.py` | VERY ENGAGING · no FAIL · 85 |
+| 10 | AFTER RECORDING and ON THE DRAFT | `python tools/voice_sheet.py` · `python tools/take_picker.py` · `python tools/qa_opening.py <mp4> --name <video>` · `python tools/qa_firstcut.py out/qa/<Comp>_probe.json --words src/data/<name>_words.json --plan docs/<video>/shots.json` · `python tools/qa_retention.py` | VERY ENGAGING · no FAIL · 85 |
 
 When the numbers come: `python tools/predict_log.py result <video> --stayed .. --avg-viewed .. --shown ..`, then `page`.
 
@@ -36,7 +37,7 @@ word · **YOUTUBE** = YouTube's own pages · **HOUSE** = the owner's rule · **G
 | The gap | By 2.0 s: the question on screen, or a gap word heard (never, only, missed, wrong). A CLAIM is as good as a question. Never a bare yes/no question | HOUSE, under test · OUTSIDE debated · OURS: no support yet |
 | Line 1 | 8 words or fewer is the aim, 11 is the limit. First word heard by 0.2 s (0.3 at most) | HOUSE |
 | Sound under the hook | The narrator's first word is the frame-0 sound. Nothing else under the hook sentence but one soft real recording of something seen. No thud, riser, bell or whoosh | HOUSE (owner 2026-12-12, 2026-12-14) |
-| The first cut | It KEEPS the person the video opened on (closer, or a new side). Its time comes from the hook length (snap, standard 2.0 to 2.8 s, held, double) | OURS 2 · OUTSIDE strong for memory (a change of place and people is where viewers lose the thread) |
+| The first cut | It KEEPS the person the video opened on (closer, or a new side). Its time comes from the hook length (snap, standard 2.0 to 2.8 s, held, double); write that length in the hook plan as `hook_len` and the hook score uses its window | OURS 2 · OUTSIDE strong for memory (a change of place and people is where viewers lose the thread) |
 | New place, new people | Never on a set-up line. Bring a new place in on a line that pays something | OURS 1 (two places in one video) |
 | First proof | On screen by 7 s | HOUSE. It helps clarity. It did not protect "stayed" (Goliath: proof at 3.0 s, 60 %) |
 | The chain | Every beat is CAUSED by the one before: BUT or THEREFORE at most every 8 s (12 fails). Judge the tie by eye | OUTSIDE strong for memory and understanding, untested for staying · GUESS for the clock |
