@@ -16,6 +16,9 @@ How to read this file
 1. **Upload master (tested; quote it exactly, notes in section 3):**
    `ffmpeg -i final.mp4 -vf "scale=out_color_matrix=bt709:out_range=tv:flags=bicubic+accurate_rnd+full_chroma_int+full_chroma_inp,format=yuv420p,setparams=colorspace=bt709:color_primaries=bt709:color_trc=bt709:range=tv" -c:v libx264 -preset slow -crf 14 -profile:v high -bf 2 -g 15 -x264-params colorprim=bt709:transfer=bt709:colormatrix=bt709:range=tv -movflags +faststart -c:a copy final_upload.mp4`
 2. **Check it** with ffprobe: yuv420p, tv, bt709, bt709, bt709, 1080, 1920, 30/1.
+   **The upload copy is about twice the size of the final**: Furnace v4 grew from 36 MB to 66 MB (video 5.7 to 10.7
+   Mbit/s), because it is a second encode at a finer setting (CRF 14 over a CRF 18 file). That is far inside
+   YouTube's limits and costs only upload time. It adds no detail: its job is the colour labels. [ours, measured]
 3. **Size and frame rate:** 1080x1920 at 30 fps. Never below 1080x1920.
 4. **Grain:** it does not reach the phone (section 4.1: measured on a stand-in, three scenes). Grain 0 on new Shorts is the candidate. Its only measured effect is on our own file: 1.7 to 2.1 times bigger.
 5. **Dark gradients:** no wide vignette over a dark, plain wall. Put texture or a pool of light there. Carry the story with light against dark, never with blue against brown.
@@ -202,7 +205,7 @@ Result, tested end to end on 3 s of a real final with ffmpeg 9.1 on this PC: yuv
 (a) On ffmpeg 9.1 the plain output options `-color_primaries` and `-color_trc` are NOT written when a filter chain runs; `setparams` and `-x264-params` are. [ours] **Certain.** (The raw notes' untested draft relied on the plain options. This replaces it.)
 (b) swscale's default fast path shifts colours by 2 to 4 levels; the three accuracy flags remove that. [ours] **Certain.**
 (c) `-c:a copy` because the final's sound is already AAC 48 kHz; encoding it again adds a generation and no quality. [ours] **Certain.**
-(d) `-crf 14` and `-g 15` are our choice, not YouTube's rule (YouTube asks for a closed GOP of half the frame rate and suggests 8 Mbit/s for 1080p30). The colour part is the tested part. **Our guess** for the two values.
+(d) `-crf 14` and `-g 15` are our choice, not YouTube's rule (YouTube asks for a closed GOP of half the frame rate and suggests 8 Mbit/s for 1080p30). The colour part is the tested part. **Our guess** for the two values. What CRF 14 costs, measured on Furnace v4: the upload copy is 1.83 times the final (65.6 MB against 35.8 MB; video 10.7 against 5.7 Mbit/s). A coarser setting would make a smaller file and lose a little more in the second encode; nobody has measured whether YouTube's own encode then looks different.
 (e) The older numbers (2026-11-30): frames render at JPEG quality 95 (`remotion.config.ts`); final encode at CRF 18. The 95 still stands. For the file you upload, the command above wins.
 
 Check command:

@@ -1,0 +1,178 @@
+Phone skill: POINTERS on the older lines that teach the old cover zones (top-tier task 1, phone truth, 2026-12-24).
+Format: the top of tools/apply_skill_fixes.py. Made by a script; every old line was read in its place before its pointer was written.
+Nothing is deleted or moved: a dated pointer is put in front of the old words. REPLACED = the named text wins for the part
+that is named (the bottom 22 % stays). SEE ALSO = the old line holds and the named text adds to it.
+No pointer carries a number: the numbers live in ONE place, the phone card, and `python tools/phone_view.py --card`
+checks that card against the table. The row id is the file and the line number as they were on 2026-12-24.
+Check: python docs/research/TOPTIER_2026-12/01_skill_fixes/check_phone_fixes.py --check
+
+### replace | .claude/skills/viral-polish/SKILL.md | P01 VP:69 the zone rule
+<<<<<<< OLD
+- Nothing important in the bottom 22 % (below y 1498) or the rightmost 15 % (right of x 918) — YouTube's buttons and title.
+======= NEW
+- REPLACED 2026-12-24 for the right side, the top and the sides (see phone-screen/PHONE_CARD.md "1. WHERE"; the bottom 22 % stays): Nothing important in the bottom 22 % (below y 1498) or the rightmost 15 % (right of x 918) — YouTube's buttons and title.
+>>>>>>> END
+
+### replace | .claude/skills/viral-polish/SKILL.md | P02 VP:71 the guide overlay
+<<<<<<< OLD
+- QA: render key stills with `<SafeZoneGuide/>` on top (green = action, yellow = captions, red = unsafe); every face, label
+======= NEW
+- SEE ALSO 2026-12-24 (phone-screen/SKILL.md "7. The tools": `python tools/phone_view.py <video> --sheet` and `--mock` draw the app's real shapes; `<SafeZoneGuide/>` still draws the old bottom 22 % and right 15 %): QA: render key stills with `<SafeZoneGuide/>` on top (green = action, yellow = captions, red = unsafe); every face, label
+>>>>>>> END
+
+### replace | .claude/skills/viral-polish/SKILL.md | P03 VP:68 caption letters
+<<<<<<< OLD
+`CAPTION_LOCK` (top 1190, size ~104). Max 3 words / 12 letters, spoken word highlighted, 3-frame pop, never on a face.
+======= NEW
+`CAPTION_LOCK` (top 1190, size ~104). SEE ALSO 2026-12-24 (phone-screen/PHONE_CARD.md "1. WHERE": the band stays; a caption line has a greatest width, so a new video allows fewer letters): Max 3 words / 12 letters, spoken word highlighted, 3-frame pop, never on a face.
+>>>>>>> END
+
+### replace | .claude/skills/shot-design/references/VERTICAL_COMPOSITION.md | P04 VC:8 the map of the frame
+<<<<<<< OLD
+## The map of the frame
+======= NEW
+## The map of the frame
+REPLACED 2026-12-24 for the three YouTube rows of this map (the top bar, the bottom UI and the right 15 %): the app's real
+shapes and the numbers to build to are on phone-screen/PHONE_CARD.md "1. WHERE". The action band, the caption band and the eye
+heights stand.
+>>>>>>> END
+
+### replace | .claude/skills/shot-design/references/CAMERA_DOCTRINE.md | P05 CD:67 never list
+<<<<<<< OLD
+caption band (y 62–72 %) or in the YouTube UI (bottom 22 %, right 15 %).
+======= NEW
+caption band (y 62–72 %) or in the YouTube UI (REPLACED 2026-12-24 for the right side and the top, see phone-screen/PHONE_CARD.md "1. WHERE": bottom 22 %, right 15 %).
+>>>>>>> END
+
+### replace | .claude/skills/shot-design/references/VISUAL_STORYTELLING.md | P06 VS:56 quiet zones
+<<<<<<< OLD
+and the YouTube UI (bottom 22 %,
+======= NEW
+and the YouTube UI (REPLACED 2026-12-24 for the right side and the top, see phone-screen/PHONE_CARD.md "1. WHERE": bottom 22 %,
+>>>>>>> END
+
+### replace | .claude/skills/creative-visuals/SKILL.md | P07 CV:107 safe zones
+<<<<<<< OLD
+labels off faces, nothing in the bottom 22 % / right 15 %.
+======= NEW
+labels off faces, REPLACED 2026-12-24 for the right side and the top (see phone-screen/PHONE_CARD.md "1. WHERE"): nothing in the bottom 22 % / right 15 %.
+>>>>>>> END
+
+### replace | .claude/skills/creative-visuals/references/CHECKLIST.md | P08 CVC:24 labels
+<<<<<<< OLD
+in the action zone; nothing in the bottom 22 % / right 15 %
+======= NEW
+in the action zone; REPLACED 2026-12-24 for the right side and the top (see phone-screen/PHONE_CARD.md "1. WHERE"): nothing in the bottom 22 % / right 15 %
+>>>>>>> END
+
+### replace | .claude/skills/frame-critic/references/OWNER_EYE_CHECKLIST.md | P09 OE:218 words on screen
+<<<<<<< OLD
+  - [ ] nothing in the bottom 22 % or right 15 %; labels out of the caption band;
+======= NEW
+  - [ ] REPLACED 2026-12-24 for the right side and the top (see phone-screen/PHONE_CARD.md "1. WHERE"; `python tools/qa_phone.py` measures it): nothing in the bottom 22 % or right 15 %; labels out of the caption band;
+>>>>>>> END
+
+### replace | .claude/skills/frame-critic/references/OWNER_EYE_CHECKLIST.md | P10 OE:288 faces under the buttons
+<<<<<<< OLD
+- [ ] No face in the right 15 % below mid-height (YouTube's buttons): read the 1-fps sheet with the cover zones drawn on.
+======= NEW
+- [ ] REPLACED 2026-12-24 (see phone-screen/PHONE_CARD.md "1. WHERE": the button column reaches further in; the sheet with the app's real shapes is `python tools/phone_view.py <video> --sheet`): No face in the right 15 % below mid-height (YouTube's buttons): read the 1-fps sheet with the cover zones drawn on.
+>>>>>>> END
+
+### replace | .claude/skills/swipe-stopper/references/FIRST_2_DEVICES.md | P11 F2D:134 frame-0 question 5
+<<<<<<< OLD
+5. Do the words sit outside the top 8 %, the bottom 22 % and the right 15 % below mid-height, and off the face?
+======= NEW
+5. REPLACED 2026-12-24 (see phone-screen/PHONE_CARD.md "1. WHERE": the app's top row reaches lower than the top 8 %, which put three opening questions under the search icon; the right side and the sides have new numbers too): Do the words sit outside the top 8 %, the bottom 22 % and the right 15 % below mid-height, and off the face?
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | P12 AS:274 caption safe zone
+<<<<<<< OLD
+face, safe zone (not bottom ~22%, right ~15%, top ~8%), exact to the VO; `scrim` on bright frames.
+======= NEW
+face, safe zone (REPLACED 2026-12-24 for the right side, the top and the sides, see phone-screen/PHONE_CARD.md "1. WHERE": not bottom ~22%, right ~15%, top ~8%), exact to the VO; `scrim` on bright frames.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/SKILL.md | P13 AS:271 caption letters
+<<<<<<< OLD
+spoken word yellow `#FFD93B`, max 3 words / 12
+======= NEW
+spoken word yellow `#FFD93B`, SEE ALSO 2026-12-24 (phone-screen/PHONE_CARD.md "1. WHERE": a caption line has a greatest width, so a new video allows fewer letters): max 3 words / 12
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/references/HOOKS.md | P14 HK:111 hook text place
+<<<<<<< OLD
+  the top third, never on a face, never in the bottom 22 %.
+======= NEW
+  (SEE ALSO 2026-12-24, phone-screen/PHONE_CARD.md "1. WHERE": the app's own top row covers the highest part of it) the top third, never on a face, never in the bottom 22 %.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | P15 LS:821 key props
+<<<<<<< OLD
+Key props, their writing and labels live at y 20–72 %, x < 85 %.
+======= NEW
+(2026-12-24: the right side has new numbers, phone-screen/PHONE_CARD.md "1. WHERE") Key props, their writing and labels live at y 20–72 %, x < 85 %.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | P16 LS:822 the UI-zone check
+<<<<<<< OLD
+flags any word in the bottom 22 % / right 15 %.
+======= NEW
+flags any word in (2026-12-24: the check now reads the app's real shapes, phone-screen/PHONE_CARD.md "1. WHERE") the bottom 22 % / right 15 %.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | P17 LS:1111 the sheet with zones
+<<<<<<< OLD
+- **Draw YouTube's cover zones on the 1-fps sheet** (top 8 %, bottom 22 %, right 15 % below mid-height) and read every frame.
+======= NEW
+- REPLACED 2026-12-24 (`python tools/phone_view.py <video> --sheet` draws the app's real shapes; the numbers are on phone-screen/PHONE_CARD.md "1. WHERE"): **Draw YouTube's cover zones on the 1-fps sheet** (top 8 %, bottom 22 %, right 15 % below mid-height) and read every frame.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | P18 LS:1136 key word width
+<<<<<<< OLD
+only one `x` clears both the 44 px side margin and the button column.
+======= NEW
+only one `x` clears both (2026-12-24: the sides and the column have new numbers, phone-screen/PHONE_CARD.md "1. WHERE") the 44 px side margin and the button column.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | P19 LS:1176 labels by the buttons
+<<<<<<< OLD
+  left of x 918 when they sit below mid-height (YouTube's buttons).
+======= NEW
+  (2026-12-24: the column reaches further in and can start higher, phone-screen/PHONE_CARD.md "1. WHERE") left of x 918 when they sit below mid-height (YouTube's buttons).
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | P20 LS:1520 faces by the buttons
+<<<<<<< OLD
+Three shots had a face in the right 15 % below mid-height.
+======= NEW
+Three shots had a face in (2026-12-24: the column reaches further in and can start higher, phone-screen/PHONE_CARD.md "1. WHERE") the right 15 % below mid-height.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | P21 LS:1693 verse card height
+<<<<<<< OLD
+- **A VERSE CARD NEEDS ITS HEIGHT PLANNED.** The card is about 500 px tall: centred at 298 its heading sat under the top bar.
+======= NEW
+- SEE ALSO 2026-12-24 (phone-screen/SKILL.md "2. What is drawn over the picture": where the app's top row really is, and where a card sits clear of it): **A VERSE CARD NEEDS ITS HEIGHT PLANNED.** The card is about 500 px tall: centred at 298 its heading sat under the top bar.
+>>>>>>> END
+
+### replace | .claude/skills/apostolic-shorts/LESSONS.md | P22 LS:1983 the lesson of 2026-12-24
+<<<<<<< OLD
+corner, and the button column starts higher and reaches further in.
+======= NEW
+corner, and (corrected later on 2026-12-24: on the iPhones as measured the column starts LOWER than the old rule said and reaches further in; only the worst case starts higher, phone-screen/PHONE_CARD.md "1. WHERE") the button column starts higher and reaches further in.
+>>>>>>> END
+
+### replace | .claude/skills/scholar-script/references/FACT_ILLUSTRATION.md | P23 FI:10 fact cards
+<<<<<<< OLD
+- In the action/caption safe bands (viral-polish); never over a face; never under YouTube's title (bottom 22 %).
+======= NEW
+- SEE ALSO 2026-12-24 (phone-screen/PHONE_CARD.md "1. WHERE": the app also covers a top row, a button column and both side edges): In the action/caption safe bands (viral-polish); never over a face; never under YouTube's title (bottom 22 %).
+>>>>>>> END
+
+### replace | HOOK_MASTER_SKILL.md | P24 HM:96 captions
+<<<<<<< OLD
+Nothing ever sits in the bottom 22 % or right 15 %.
+======= NEW
+REPLACED 2026-12-24 for the right side and the top (see .claude/skills/phone-screen/PHONE_CARD.md "1. WHERE"): Nothing ever sits in the bottom 22 % or right 15 %.
+>>>>>>> END

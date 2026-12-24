@@ -158,10 +158,11 @@ Capitals win when letters are near the limit and the text is one to three words;
 | Floor | Used for | 6.1 inch at 30 cm | 6.1 inch at 36 cm | iPhone SE at 30 cm |
 |---|---|---|---|---|
 | 16 arcmin | any text read with time (the ANSI/HFES minimum) | 21.0 px | 25.3 px | 25.8 px |
-| 20 arcmin | comfortable for labels and verse text | 26.3 px | 31.6 px | 32.3 px |
+| 20 arcmin | labels and verse text. OUR CHOICE: above the least (16), just under what the standard says characters should be (22 to 30) | 26.3 px | 31.6 px | 32.3 px |
 | 30 arcmin | anything read at a glance: captions, headlines, key words | 39.5 px | 47.4 px | 48.4 px |
 
 - The rule reads: the check FAILS under the 6.1 inch at 30 cm column; we BUILD to about the larger of the other two.
+- **Every pixel number in this table rests on an ASSUMED distance.** 30 and 36 cm come from studies of reading and typing on phones (section 2: means from 29 to 37 cm; 39 to 40 with presbyopia); no adult study measured the distance while watching video. At 40 cm each floor is a ninth higher than at 36. So "label 32" and "note 26" are as sure as that assumption and no surer: a 32 px label is 20 to 24 arcmin on a 6.1 inch iPhone held 36 to 30 cm away, the low end of the standard's preferred range.
 - The project's kit floors were caption 60, headline 54, key 60, verse 34, label 30, ref 26, note 22. Two change: label 30 to 32, note 22 to 26.
 - Limit: the coming 2026 draft counts in x-height, which is stricter for text in mixed case (verse cards). Our floors do not yet use it.
 

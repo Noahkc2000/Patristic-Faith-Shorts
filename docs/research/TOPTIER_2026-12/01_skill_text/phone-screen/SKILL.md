@@ -1,6 +1,6 @@
 ---
 name: phone-screen
-description: BOTH channels, every video, every thumbnail-free surface of the PLAYER. How a 1080 x 1920 Short really sits on an iPhone in the YouTube app, with numbers: what the app covers and what tall phones cut off, how many millimetres a pixel is, the smallest word, face, prop and ink line that can be seen at arm's length, what contrast survives a bright room, how fast words may move, what YouTube's re-encode takes away, and the right upload file. Load it before sizing or placing ANY word, face, key prop or caption, before choosing a text colour, when planning a dark scene, when a draft is checked, and before every upload. Triggers: phone, iPhone, on a phone, Shorts screen, safe zone, safe area, cut off, cropped, covered, under the buttons, behind the title, too small, hard to read, hard to see, readable, legible, contrast, text size, caption size, how big, millimetres, too dark, washed out, blurry, pixelated, compression, bitrate, upload settings, export settings, colour looks different, grain. Tools: tools/phone_view.py (sheet, mock, youtube, mm, table, diagram, upload, ruler, calibrate), tools/qa_phone.py (the check for every draft), tools/qa_ui_zone.py, tools/qa_text_size.py. Not for thumbnails and the feed tiles (tools/thumb_lab.py owns those).
+description: BOTH channels, every video, every thumbnail-free surface of the PLAYER. How a 1080 x 1920 Short really sits on an iPhone in the YouTube app, with numbers: what the app covers and what tall phones cut off, how many millimetres a pixel is, the smallest word, face, prop and ink line that can be seen at arm's length, what contrast survives a bright room, how fast words may move, what YouTube's re-encode takes away, and the right upload file. Load it before sizing or placing ANY word, face, key prop or caption, before choosing a text colour, when planning a dark scene, when a draft is checked, and before every upload. Triggers: phone, iPhone, on a phone, Shorts screen, safe zone, safe area, cut off, cropped, covered, under the buttons, behind the title, too small, hard to read, hard to see, readable, legible, contrast, text size, caption size, how big, millimetres, too dark, washed out, blurry, pixelated, compression, bitrate, upload settings, export settings, colour looks different, grain. Tools: tools/phone_view.py (sheet, mock, youtube, mm, table, card, diagram, upload, ruler, calibrate), tools/qa_phone.py (the check for every draft), tools/qa_ui_zone.py, tools/qa_text_size.py. Not for thumbnails and the feed tiles (tools/thumb_lab.py owns those).
 ---
 
 # PHONE SCREEN: how a Short really sits on an iPhone in the YouTube app
@@ -12,8 +12,8 @@ to see those things."
 ## What to do (ten lines)
 
 1. Open `PHONE_CARD.md` while you plan or build a scene. It is one page: where, how big, contrast, motion, dark, stream.
-2. Place words between x 90 and x 990, below y 170, above y 1492; left of x 870 from y 640 down; out of the app's top
-   row (nothing right of x 793 above y 253: a full-width opening question starts at y 255). Faces and key props too.
+2. Place words between x 90 and x 990, below y 170, above y 1490; left of x 870 from y 640 down; out of the app's top
+   row (every word at the top starts at y 260 or lower, on EITHER side). Faces and key props too.
 3. Size by the eye, not by the monitor: caption 48 px capitals or more, label 32, note 26; a face that must be read is a
    head 110 px wide or more; ink lines 4 px or more. `python tools/phone_view.py --mm <px>` gives millimetres.
 4. Letters stand out 4.5 : 1 or more from what touches them, and one of the two colours is light.
@@ -40,7 +40,8 @@ to FILL it.
 
 - Every iPhone since the iPhone X is taller than 9:16 even after the tab bar is taken off. The video fills the HEIGHT and
   **46 to 56 of our pixels are cut from each side** (70 on a tall Android).
-- An old 16:9 iPhone (SE 2 and 3, iPhone 8) is shorter. The video fills the WIDTH and about 70 px are cut top and bottom.
+- An old 16:9 iPhone (SE 2 and 3, iPhone 8) is shorter. The video fills the WIDTH and about 70 px are cut top and bottom
+  (worked out from the same rule: nobody has published a measurement of the app on one).
 
 So one frame pixel is not one size. On a 6.1 inch iPhone it is 0.066 mm, on an SE 0.054 mm, on a Pro Max 0.075 mm.
 The old line "a phone shows 1080 px as 65 mm" is true for one phone class only, and that phone shows 982 of the 1080.
@@ -56,30 +57,47 @@ the picture stops at the tab bar. Not yet seen on the owner's own iPhone, and Yo
 
 Seven things, top to bottom (table with every phone class: `references/GEOMETRY.md` section 3):
 
-| Cover | Where (every iPhone, bare shape) | Worst case |
+| Cover | Where (iPhones from 5.4 to 6.9 inch, bare shape) | Worst case |
 |---|---|---|
 | clock, notch or Dynamic Island | y < 158 | the same |
-| search icon and three dots | x > 805 and y < 241 | plus a cast icon (the row then starts at x 676) and a back arrow (x < 152) |
-| left and right edge of the glass | 56 px each side | 70 px |
-| button column: like, comments, save, share, Remix, sound tile | x > 894 from y 828 | x > 889 from y 649 |
-| channel name, Subscribe, title, sound row | below y 1504 | below y 1337 (two-line title and a label row on a 16:9 iPhone) |
+| search icon and three dots | x > 805 and y < 241 | plus a cast icon (the row then starts at x 676) and, at the LEFT, a back arrow (x < 152) |
+| left and right edge of the glass | 56 px each side | 70 px (a tall Android) |
+| button column: like, comments, save, share, Remix, sound tile | x > 894 from y 985 | x > 889 from y 649 (one more button; a 16:9 iPhone SE alone: y 828) |
+| channel name, Subscribe, the title and the rows under it | below y 1501 | below y 1337 (a 16:9 iPhone SE with one more line of title; the SE alone: y 1392) |
 | progress line | the last 8 px above the tab bar | the same |
 | two dark gradients | above about y 330 and below about y 1470 (y 1330 on a 16:9 iPhone), weak at their inner edge | the same |
 
-Build to the shapes plus a little air (12 px; 20 px at the glass edge): the numbers of "What to do" line 2.
+Build to the shapes plus a little air (12 px; 20 px at the glass edge), rounded to 10: the numbers of "What to do"
+line 2. `python tools/phone_view.py --card` prints them from the table and says whether the card still agrees.
 
 What is measured and what is worked out. Two people published readings of the real app on a 6.3 inch iPhone in October
-2026 (GEOMETRY.md section 9). They agree with each other and now with this table: the column holds SIX buttons (a Save
+2026 (GEOMETRY.md section 9). They agree with each other and with this table: the column holds SIX buttons (a Save
 button joined the five of YouTube's June 2026 pictures), starts at y 1061 to 1071 of our frame (this table: 1058) and
-at x 898 to 906 (899); the top icons end at y 232 to 245 (238); 53 to 54 px are cut off each side (52). Every other
-phone size is WORKED OUT from those: the column has the same height in points on every phone, so on a smaller screen
-it reaches higher up our frame (y 1024 on a 6.1 inch iPhone, 985 on a mini, 828 on a 16:9 iPhone SE). The SE sets the
-level the checks fail on, and nobody has measured an SE: a row that is lost only there says so.
+at x 898 to 906 (899); the top icons end at y 232 to 245 (238); 53 to 54 px are cut off each side (52).
+
+The text block at the bottom is the one place where the two readings differ, and the reason is known. Reading 1 is a
+Short seen by its OWNER: its stack starts at y 1534, and its own page says "The owner's own view adds rows that
+viewers do not see." Reading 2 is a viewer's view with a related-video pill: it keeps words above y 1554 and draws
+its stack from y 1642. A plain viewer's block has been measured by nobody. **This table takes the tallest: y 1534 on
+a 6.3 inch iPhone (159 points).** A mock and a check are then never kinder than the app, and it costs nothing: on the
+5.4 inch iPhone that gives y 1501, three pixels from the old "bottom 22 %" line.
+
+Every other notch or Dynamic Island iPhone is WORKED OUT from the 6.3 inch one. The app lays its furniture out in
+points, so on a smaller screen it reaches higher up our frame: buttons from y 1034 on a 6.1 inch iPhone and y 985 on
+a 5.4 inch; text block from y 1523 and y 1501. The 16:9 iPhone SE is worked out too, and there three things are
+unsure at once (whether the app fills or fits, its point sizes, its insets). So it counts in the worst case only.
+
+Two more things are each in ONE reading: a back arrow at the top left (reading 1; the app shows it when a Short is
+opened from a page such as Home, search or a channel, and not in the Shorts tab) and a cast icon left of search
+(reading 2's drawing). Both count in the worst case. The mock draws the back arrow in every view, and the build rule
+treats it as there: every word at the top starts at y 260 or lower.
 
 Three levels, used by every tool:
-- `modern`: tall iPhones since 2020 with a one-line title. What most viewers see.
-- `iphones`: every iPhone class with a one-line title. **Half a letter inside a bare shape of this level is a failed row.**
-- `worst`: every phone in the table with the busiest interface. A warning.
+- `modern`: the iPhones from 6.1 inch up, the layout as measured. Drawn red on the sheets.
+- `iphones`: every notch or Dynamic Island iPhone, 5.4 to 6.9 inch, the layout as measured. **Half a letter inside a
+  bare shape on at least one of these sizes is a failed row, and the row names the sizes.**
+- `worst`: every phone in the table (the 16:9 iPhone SE and a tall Android too) with the busiest view: one more line
+  of title, one more button, a cast icon, the back arrow. A warning that says which of these it is.
 
 What follows for building:
 - **The caption band stays** (62 to 72 % down). It is clear on every iPhone. Its right end is x 870. Our caption block
@@ -96,16 +114,20 @@ What follows for building:
   component's own estimate over all 44 voiceovers one caption in five is drawn a little smaller, 1 % get capitals
   under 60 px, the smallest is 46 px for one 14-letter word; today's smallest is 52).
   No letter count alone can promise a width: "KNOW WHO TO" is nine letters.
-- **A full-width headline starts at y 255 or lower**, or ends left of x 793. `HookHeadline`'s own default is
-  `top={500}`; the videos that failed passed `top={150}` or `{168}`.
-- **A verse card centred at y 372 has its top band in the app's top row** (the card spans about y 122 to 622): the
-  search icon and the dots are drawn ON the parchment, beside the reference line. In Nicholas, Cana and Daniel no
-  letter is lost, because the reference and the note stand at the left of the card (looked at with `--mock`), so the
-  check gives no row. It is a craft point: two white icons sit on the card. A reference of more than about 20
-  letters would run under them (worked out from the Daniel card: 28 px a letter). To keep the card clear of the
-  icons, centre it at y 505 or lower.
-- **One-line titles.** With a two-line title and a label row the title block climbs to y 1337 on a 16:9 iPhone and covers
-  the lower part of a two-line caption.
+- **Every word at the top starts at y 260 or lower**, on either side. The search icon and the three dots sit at the
+  right (measured: they end at y 232 to 245). A back arrow sits at the left when the Short was opened from a page,
+  so a corner label is NOT safer at the left. `HookHeadline`'s own default is `top={500}`; the videos that failed
+  passed `top={150}` or `{168}`.
+- **A verse card centred at y 372 has its top band in the app's top row** (the card spans about y 122 to 622; its
+  reference line stands at y 163 to 220): the search icon and the dots are drawn ON the parchment at the right, and
+  a back arrow at the left when the Short was opened from a page. In Nicholas, Cana and Daniel no letter is lost,
+  because the reference starts at x 200, right of the arrow, and is short (read from the probe files and looked at
+  with `--mock`), so the check gives no row. It is a craft point: the app's icons sit on the card. A reference of
+  more than about 20 letters would run under the search icon (worked out from the Daniel card: 28 px a letter).
+  For a NEW video centre the card at y 505 or lower: its first word then starts at about y 296, which is the rule
+  above, and its top edge clears the icons.
+- **One-line titles.** One more line of title lifts the block by 19 points: to y 1451 on a 5.4 inch iPhone and, worked
+  out, to y 1337 on a 16:9 iPhone SE, where it covers the lower part of a two-line caption.
 - A face may sit in the dimmed strip above the title block. It may not sit under the block or under the buttons.
 - The viewer can clear the screen (Clear Screen, June 2026). Never count on it.
 - Auto captions: on the web player they sit at the TOP. In the app their place is not known, and whether a viewer sees
@@ -116,8 +138,12 @@ What follows for building:
 The eye resolves angle, not pixels. Minutes of arc = `3438 x size in mm / distance in mm`. People hold a phone about 30
 to 36 cm away to read (measured means 29 to 37 cm; nobody has measured video watching).
 
-Floors for capital height (ANSI/HFES 100: 16 minutes of arc is the least for text that is read with time, 20 to 22 is
-comfortable; text read at a glance needs about 30):
+Floors for capital height. ANSI/HFES 100-2007 gives 16 minutes of arc as the least for text and says characters SHOULD
+be 22 to 30. Ours: 16 for a note (read by those who pause), 20 for a label or a verse (OUR CHOICE: above the least,
+just under the preferred range), 30 for words read at a glance while the picture moves (the top of that range).
+**Every pixel number below rests on an ASSUMED distance**: 30 cm held close, 36 cm held far. Measured means for
+phone use in general run from 29 to 37 cm; nobody has measured it for watching Shorts. At 40 cm every floor is a
+ninth higher than at 36.
 
 | Kind of text | Angle | 6.1 inch at 30 cm | 6.1 inch at 36 cm | SE at 30 cm | Failed row under | Build to |
 |---|---|---|---|---|---|---|
@@ -125,9 +151,13 @@ comfortable; text read at a glance needs about 30):
 | label, verse | 20 | 26.3 px | 31.6 px | 32.3 px | 26 | 32 px |
 | caption, headline, key word | 30 | 39.5 px | 47.4 px | 48.4 px | 40 | 48 px (the kit asks 54 to 60: keep the kit's) |
 
+In other words: a 32 px label is 20 to 24 minutes of arc on a 6.1 inch iPhone held 36 to 30 cm away, the low end of
+what the standard prefers; a 26 px note is 16.5 to 20.
+
 The kit's own floors (`src/engine/words/WordsStd.ts`: caption 60, headline 54, key 60, verse 34, label 30, ref 26, note
-22) hold except two: label 30 should be 32 and note 22 should be 26. Until the words standard changes, `qa_phone.py`
-gives a warning between the two numbers.
+22) hold except two: label 30 should be 32 and note 22 should be 26. Both proposals are as sure as the assumed
+distance and no surer: a small step in the safe direction, not a measured need. Until the words standard changes,
+`qa_phone.py` gives a warning between the two numbers.
 
 Faces (studies of photographed faces, applied to our big-headed figure whose face is about half its head width):
 
@@ -233,17 +263,18 @@ A 4K upload of a Short is NOT shown to help (debated): do not do it on a guess.
 
 | Command | Gives |
 |---|---|
-| `<video> --sheet` | one frame a second with the true cover shapes: red = every iPhone, orange dashes = worst case, hatched = cut off |
-| `<video or picture> --mock --at 12.5 [--device se,di61,di69 or all] [--ui typical, long or worst] [--true]` | the frame inside the phone with the app's furniture at true scale; `--true` at the phone's real pixel count |
+| `<video> --sheet` | one frame a second with the true cover shapes: red = the iPhones from 6.1 inch up as measured, orange dashes = worst case, hatched = cut off |
+| `<video or picture> --mock --at 12.5 [--device se,di61,di69 or all] [--ui typical, long or worst] [--true]` | the frame inside the phone with the app's furniture at true scale: the text block at its tallest measured size, the back arrow always drawn; `--true` at the phone's real pixel count |
 | `<video> --mock --clip --from 0 --dur 8` | the same as a moving clip |
 | `<video> --youtube [--at 3,12,20]` | the source beside the 1080, 720 and 608 stand-in streams, with what is lost |
 | `--mm 60 34 22` | millimetres and minutes of arc of a pixel height on every phone class |
-| `--table [--md]`, `--diagram`, `--svg <path>` | the phone table; the old rule beside the true shapes |
+| `--table [--md]`, `--diagram`, `--svg <path>` | the phone table with the two published readings beside it; the old rule beside the true shapes |
+| `--card` | the numbers a new video is built to, straight from the table, and whether `PHONE_CARD.md` still carries them |
 | `<video> --grain [--at ...]` | how strong the moving grain is and what is left of it after each stream |
 | `<final.mp4> --upload` | the file to upload, with its labels checked |
-| `--ruler`, `--calibrate <screenshot> --device <class> [--save]` | the test clip for the owner's iPhone, and the reader of its screenshot |
-| `--zones` | writes `tools/phone/cover_zones.json` (the six bare `iphones` boxes) and prints them |
-| `--self-test` | 43 checks |
+| `--ruler`, `--calibrate <screenshot> [--device <class>] [--save]` | the test clip for the owner's iPhone, and the reader of its screenshot (a screenshot that a chat or mail app shrank is read too: then `--device` is needed) |
+| `--zones` | writes `tools/phone/cover_zones.json` (the six bare `iphones` boxes and the build-to numbers) and prints them |
+| `--self-test` | 61 checks |
 
 `tools/qa_phone.py <video> [--probe out/qa/<Comp>_probe.json] [--name <video>] [--quick] [--no-youtube] [--from S] [--to S]`
 (`--from` / `--to` check only some seconds, for a range that was rendered again: the times in its rows then count from
@@ -256,7 +287,7 @@ checked. A probe file that does not match the picture is refused.
 
 | Row | A failed row when | A warning when |
 |---|---|---|
-| COVER | half a letter or more of a text is under a bare `iphones` shape, or off the screen, for 0.3 s | it touches a shape, is inside the air, or is covered in the worst case; a readable face is a quarter under a shape |
+| COVER | half a letter or more of a text is under a bare shape, or off the screen, on at least one iPhone size from 5.4 to 6.9 inch, for 0.3 s (the row names the sizes) | it touches a shape, is inside the air, or is covered in the worst case only (the row says which: a 16:9 iPhone SE, one more button or line of title, a cast icon, the back arrow, a tall Android); a readable face is a quarter under a shape |
 | SIZE | a kit text's capitals are under the floor of section 3 | between the floor and the build-to size |
 | CONTRAST | nothing in the text's box reaches 3 : 1 | the letters' estimate is under 4.5 : 1 (three or more texts of one kind make one row), or under 2 : 1 outdoors in shade |
 | SPEED | a text moves more than two stroke widths a frame for 0.3 s | more than one |
@@ -266,7 +297,14 @@ checked. A probe file that does not match the picture is refused.
 | FILE | never | the colour labels are not `tv, bt709, bt709, bt709`; the frame rate is neither 30 nor 60; the picture is not 1080 x 1920 |
 | NOT RUN | never | no probe and no reader, or no VP9 encoder: the part that did not run is named |
 
-A row that ends "only on the smallest iPhones" is clear on a 6.1 inch iPhone and larger: weigh it so.
+A failed COVER row ends with WHO loses the half letter, and what the other sizes lose: "lost on every iPhone size,
+5.4 to 6.9 inch"; or the sizes, "lost on the 5.4 and 6.1 inch iPhones, less than half a letter on the 6.3 inch, clear
+on the 6.5, 6.7 and 6.9 inch"; or "lost only on the 5.4 inch iPhone mini, where the layout is worked out and not
+measured". "Less than half a letter" = the cover touches the word there; "clear" = it does not. Sizes are screen
+sizes: two phone classes share 6.1 inch and two share 6.7 inch, and a size is named when either class loses the
+half letter. Weigh the row so: "every iPhone size" is a fault for every viewer on an iPhone, "only the 5.4 inch" is
+a small phone that few viewers hold and nobody measured. A level's shape is the widest of all its phones, so a word
+can be deep in the shape and deep on no single phone: that is a warning ("touches").
 Words the kit did not draw (an opening question drawn by `HookHeadline`, a sign, writing on a prop) are not in the probe
 file. The check reads them off the whole picture, twice a second in the first three seconds and once a second after,
 and a deep cover that stays 0.3 s is a failed row ("words in the picture that the words kit did not draw").
@@ -276,7 +314,7 @@ Words read off the picture only once (a word caught while it fades in) are place
 
 It prints `RESULT  PHONE CHECK: PASS` or the count to fix, and writes `qa_phone.json`, `phone_check.md`,
 `qa_phone_evidence.jpg` (each finding on its frame with the cover shapes) and `qa_phone_crops.jpg` (each finding at full
-size). Exit code 1 only for failed rows. `--self-test`: 53 checks. `--prove`: plants eight faults in a copy of the
+size). Exit code 1 only for failed rows. `--self-test`: 60 checks. `--prove`: plants eight faults in a copy of the
 video's first seconds and shows that each is caught. `--from S` / `--to S`: only those seconds are checked (a near
 lossless cut is made and the probe's reports are moved to it); use it after a range was rendered again. The times in
 its rows count from the start of the cut, and its report goes to its own folder under `out/phone/<video>/`.
@@ -289,22 +327,25 @@ find and a whole render to find later. A picture that is not 9:16 is refused.
 
 `tools/qa_ui_zone.py <video>`: the old words-under-buttons check. It RUNS now (it needed a program that is not on this
 PC and printed SKIP, which was shown as a pass on every draft); it uses the true shapes, reads three times a second
-and takes the same second look; with no reader it prints `WARN  NOT RUN`.
+and takes the same second look; with no reader it prints `WARN  NOT RUN`. `--self-test`: 9 checks.
 `tools/phone/cover_zones.json`: the bare `iphones` shapes as a small file (`python tools/phone_view.py --zones`
 writes it; `--calibrate --save` writes it again). `tools/review_pack.py` reads it by itself, so the pictures the
 independent reviewers get show the true shapes.
 `tools/qa_text_size.py <probe.json>`: unchanged checks and exit codes, plus `PHONE` warning rows for texts that the old
-zones pass and the true shapes cover, and sizes in millimetres per phone (`--say`). `PHONE_STRICT=1` turns those rows
-into failed rows (for when the words standard takes the new numbers).
+zones pass and the true shapes cover (each names the iPhone sizes), and sizes in millimetres per phone (`--say`).
+`PHONE_STRICT=1` turns those rows into failed rows (for when the words standard takes the new numbers).
+`--self-test`: 12 checks.
 
 ## 8. What to do about each row
 
 | Row says | Do |
 |---|---|
-| under the search and menu icons | move the label to the left corner, start the headline at y 255, lower the verse card, or shorten the line |
+| under the search and menu icons | start it at y 260 or lower (a headline, a label), lower the verse card, or shorten the line. The left corner is no refuge |
+| under the back arrow (a warning) | start it at y 260 or lower |
 | under the button column | end the line at x 870 (a caption: 760 px wide), or raise it above y 640 |
 | cut off by the edge of the screen | bring it inside x 90 to 990 |
-| under the channel name and title | lift it above y 1492; never put a key prop there |
+| under the channel name and title | lift it above y 1490; never put a key prop there |
+| in the worst case only (a warning) | read which case the row names. One more line of title: keep the Short's title to one line. A 16:9 iPhone SE or a tall Android: fix it in a NEW video when it costs nothing. Leave a finished video alone |
 | capitals N px, the least is M | set the size from section 3; if it no longer fits, cut words, do not shrink |
 | nothing in its box stands out by more than N : 1 | change the colour, or give it a light plate or a 4 px outline; look at the crop first |
 | moves N px a frame | let it land in 6 frames, then hold it still while it is read |
@@ -320,10 +361,10 @@ Then render only the changed frames, run the check again, and look at the new cr
 
 | Older rule | Where | Which wins |
 |---|---|---|
-| "bottom 22 % and right 15 % are covered", "top 8 %" | CLAUDE.md, viral-polish section 3, `TEXT_SAFE` in WordsStd.ts | bottom 22 % stays. Right: x 870 from y 640. Top: y 170, and the app's top row: right of x 793 above y 253, a full-width line from y 255. THIS skill, on evidence (GEOMETRY.md section 8) |
+| "bottom 22 % and right 15 % are covered", "top 8 %" | CLAUDE.md, viral-polish section 3, `TEXT_SAFE` in WordsStd.ts | bottom 22 % stays (y 1490). Right: x 870 from y 640. Top: y 170, and every word at the top from y 260. THIS skill, on evidence (GEOMETRY.md section 8) |
 | words 44 px from each side | `TEXT_SAFE.left` | 90 px: tall phones cut 46 to 70 px off |
 | "a phone shows 1080 px as 65 mm" | WORDS ON SCREEN block, `PHONE.mmPerPx` | a table per phone (0.054 to 0.075 mm); 0.066 when one number must do |
-| label 30 px, note 22 px | `MIN_CAP` | 32 and 26 (section 3); the other floors stand |
+| label 30 px, note 22 px | `MIN_CAP` | 32 and 26 (section 3): as sure as the assumed viewing distance; the other floors stand |
 | "safe zones: above y 1536 and left of x 940" | the older Format section of CLAUDE.md | the numbers above |
 | film grain 3.5 % on every scene | SceneWrapper, the cinematic rules | it does not reach the phone (measured on a stand-in): grain 0 is the candidate for new Shorts after one render test (PIPELINE.md 4.1). Never a fault in a finished video |
 | captions 62 to 72 % | viral-polish | stays; add the limit: a line ends at x 870 (760 px wide) |
@@ -332,6 +373,11 @@ Then render only the changed frames, run the check again, and look at the new cr
 The words standard and CLAUDE.md belong to the coordinator: the numbers above are proposals there until they are taken
 over. This skill's checks already use them, as warnings where the old standard still passes.
 
+The older skills that still teach the old zones (viral-polish, shot-design, creative-visuals, frame-critic,
+swipe-stopper, apostolic-shorts and others) each get a dated pointer to this skill, the old words kept. The pointers
+are a fix file, checked by its own tool: `docs/research/TOPTIER_2026-12/01_skill_fixes/`
+(`python docs/research/TOPTIER_2026-12/01_skill_fixes/check_phone_fixes.py --check`).
+
 ## 10. When the app changes
 
 The Shorts player is redesigned about once a year and small things change in between (a Save button joined the column
@@ -339,15 +385,17 @@ between June and October 2026). `tools/phone/geometry.py` holds the day its tabl
 After 240 days every phone tool prints `WARN  TABLE`. Then, or whenever the owner says something is hidden:
 
 1. The best fix is the owner's own screenshot: `python tools/phone_view.py --ruler`, upload it private, screenshot it
-   playing, `--calibrate <screenshot> --device <class> --save` (GEOMETRY.md section 6). That phone class is then
-   measured, and the zone file is written again by itself.
+   playing, `--calibrate <screenshot> --device <class> --save` (GEOMETRY.md section 6). The scale and place are then
+   measured for that phone class, and the measured sizes of the buttons, the icons and the text block are used for
+   EVERY notch or Dynamic Island iPhone (the app lays them out in points). The zone file is written again by itself.
+   Then `python tools/phone_view.py --card`: the numbers to build to, and whether the card still agrees.
 2. Without it, look for a dated measurement that says HOW it was made (search: YouTube Shorts safe zone measured
    screenshot iPhone). A page that only repeats numbers is folklore. Compare its numbers for its phone with
    `python tools/phone_view.py --table` (row `di63` is the 6.3 inch iPhone both 2026 readings used).
 3. Change `UI` in `tools/phone/geometry.py`, write the source and its date beside the number, set `TABLE_DATE`.
 4. `python tools/phone_view.py --self-test`, `python tools/qa_phone.py --self-test`, `python tools/phone_view.py
    --zones` (the review pack reads that file), `--svg <references/geometry.svg>`, and `--table --md` for the tables of
-   GEOMETRY.md. Change the numbers on the card.
+   GEOMETRY.md. Change the numbers on the card until `--card` says IN STEP, and set `TABLE_FINAL` to the time.
 5. Say in the hand-over which numbers moved and which finished videos would now get new rows. Never re-render a
    finished video for it.
 
@@ -355,16 +403,24 @@ After 240 days every phone tool prints `WARN  TABLE`. Then, or whenever the owne
 
 - The cover shapes rest on two published measurements of the app on ONE phone size (6.3 inch, October 2026), on
   YouTube's pictures of the June 2026 player, the App Store pictures, its web player measured in a browser, and Apple's
-  screen sizes. Every other phone size is worked out, not measured. The 16:9 iPhone SE, which sets the level the
-  checks fail on for the button column (y 828), is one of those. No screenshot of our own video on the owner's iPhone
-  has been read yet. The ruler test turns the table into fact for his phone in five minutes.
-- The table was wrong once already: it was built from YouTube's June 2026 pictures (five buttons) and the app had six
-  by October. A measurement beats a picture; a newer measurement beats this table (section 10).
-- One of the two measurements draws a third icon (cast) in the top row and the other has none. It is counted in the
-  worst case only. How many viewers see it is not known.
+  screen sizes. Every other phone size is worked out, not measured. The checks FAIL only on the notch and Dynamic
+  Island iPhones (5.4 to 6.9 inch), where the measured layout is carried over in points. The 16:9 iPhone SE, where
+  three things are unsure at once, only warns. No screenshot of our own video on the owner's iPhone has been read
+  yet. The ruler test turns the table into fact for his phone in five minutes.
+- The text block at the bottom is drawn and checked at the tallest size anybody has measured (159 points: a Short
+  seen by its owner). A viewer's block is shorter, and nobody has published one without a related-video pill. Going
+  by reading 2's drawing the bottom rule may be 45 to 80 points (about 100 to 210 px, by phone size) stricter than a plain viewer's
+  screen needs. It equals the old bottom 22 % line, so no picture is given up that the old rule kept.
+- The table was wrong twice already. First it was built from YouTube's June 2026 pictures (five buttons) and the app
+  had six by October. Then it drew the text block lower than both readings and failed videos on a 16:9 iPhone SE
+  that nobody has measured: an independent check found both. A measurement beats a picture; a newer measurement
+  beats this table (section 10).
+- A cast icon is in one reading's drawing and a back arrow in the other's text. Each is counted in the worst case
+  only. How many viewers see either is not known.
+- Every size floor assumes the phone is 30 to 36 cm from the eye. That comes from studies of reading and typing on
+  phones; nobody has measured it for watching Shorts.
 - The YouTube streams are a stand-in: the same sizes and measured rates with a public encoder. YouTube's own encoder and
   its per-video choices are not public.
-- Viewing distance comes from studies of READING on phones. Nobody has measured it for watching video.
 - The face thresholds come from studies of photographed faces, turned into our figure's head widths by us.
 - The contrast estimate for the letters is kind on purpose and can miss weak letters over a busy picture; only the
   "nothing in the box reaches 3 : 1" row is safe from false alarms.

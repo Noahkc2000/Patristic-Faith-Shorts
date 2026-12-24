@@ -1,6 +1,7 @@
 # Raw notes A: how a 9:16 Short is fitted in the YouTube app
 
-Desk research, 2026-12-24. Public pages only. No phone was tested by us. Source pixels = pixels of the 1080 x 1920
+Desk research, 2026-12-24. Public pages only. No phone was tested by us. (Later the same day: the table built from
+these notes was made final at 09:13 PST; where a line below was corrected it says so in its own place.) Source pixels = pixels of the 1080 x 1920
 video. Confidence words: certain, strong, debated, weak, our guess. Sources are paraphrased unless in quote marks.
 
 ## Question 1: is the picture cut at the sides in the app?
@@ -96,7 +97,10 @@ cut at each side in source px = (1080 - 1920 x W / V) / 2.
 
 ## Question 2: layout changes since July 2026
 - Nothing official dated October to December 2026 was found about the Shorts player itself.
-- The October 2026 iPhone readings (rows 1 and 2) still show: back, search and menu at the top; like, comment, save,
+- CORRECTED 2026-12-24 (checked again against both pages, see `01_PHONE_TRUTH_RESEARCH.md` A2): only reading 1 names a back
+  arrow, and it is a Short seen by its OWNER ("The owner's own view adds rows that viewers do not see"); reading 2's
+  drawing has a cast icon, search and the dots and NO back arrow. The line as first written:
+  The October 2026 iPhone readings (rows 1 and 2) still show: back, search and menu at the top; like, comment, save,
   share, remix and the sound picture on the right; channel row, title, then the progress bar. [strong]
 - https://miraflow.ai/blog/youtube-shorts-clear-screen-2x-speed-redesign-2026 (2026-08-31) lists the summer changes:
   clear screen, 2x speed, a heart for the like, no dislike button. Nothing on the fit or a moved search icon. [weak]

@@ -21,16 +21,19 @@ The raw notes with every quote are beside this file: `01_raw_A_app_fit.md`, `01_
    covered that corner, and in all three finished videos we checked the first line of the OPENING QUESTION ends under the
    search icon ("WHY DOES SANTA", "HOW DID ONE STONE", "WHAT DID THE"); Nicholas has eight more labels there. [strong
    for the icons: both measurements; certain for where our words are]
-3. **The button column reaches further in and starts higher than we said**: x 894 to 907 (not 918), and with SIX buttons
-   (a Save button joined between June and October 2026) it starts at y 1024 to 1139 on today's iPhones and, worked out,
-   at y 828 on a 16:9 iPhone SE (our rule began at y 864). A caption line wider than 760 px ends right of x 870: our
+3. **The button column reaches further in than we said**: x 894 to 907 (not 918). With SIX buttons (a Save button
+   joined between June and October 2026) it starts at y 985 to 1139 on the notch and Dynamic Island iPhones, which is
+   LOWER than our rule (y 864). Only the worst case starts higher: y 828 worked out for a 16:9 iPhone SE that nobody
+   has measured, y 649 with one more button. A caption line wider than 760 px ends right of x 870: our
    caption block is centred on x 490, not 540. Measured at rest on four finished videos, 203 caption lines: 41 are
    wider than 760 px, 12 end right of x 894, 2 lose half a letter under the column. [strong on a 6.3 inch iPhone;
    worked out for the other sizes; certain for our own lines]
 4. **The bottom 22 % rule was right**, and the caption band is clear on every iPhone. [strong]
 5. **One frame pixel is 0.054 to 0.075 mm, not one size.** The old "1080 px = 65 mm" holds for one phone class. [certain]
-6. **Our size floors mostly hold.** By the reading standard, captions need capitals of 48 px (we use 60). Two floors are
-   low: label 30 should be 32, note 22 should be 26. [strong for the standard; our guess for the viewing distance]
+6. **Our size floors mostly hold.** By the reading standard, captions need capitals of 48 px (we use 60). Two floors
+   are a little low: label 30 would be 32, note 22 would be 26. Both rest on an ASSUMED viewing distance of 30 to
+   36 cm, so they are a small step in the safe direction and not a measured need. [strong for the standard: least 16
+   minutes of arc, characters should be 22 to 30; our guess for the distance and for the two middle values we chose]
 7. **One of our checks never ran.** The check for words under YouTube's buttons needed a program that is not on this PC;
    it printed "skip" and was shown as a pass on every draft. [certain: `out/furnace/qa_all_final.log` line 8]
 8. **Our finished files carry the wrong colour labels**: full range, BT.601, two labels missing. YouTube asks for limited
@@ -92,8 +95,20 @@ exist; our guess for their height]
 **The two October 2026 measurements of the app** (6.3 inch iPhones), in our frame's pixels and in points:
 the column holds SIX buttons ("like, comment, save, share, remix, then the sound thumbnail"), one every 60 points, 49 to
 53 points wide; it starts at x 898, y 1061 (a) and x 906, y 1071 (b), which is 351 to 356 points above the tab bar. The
-search and menu icons end at y 245 (a) and y 232 (b); (b) draws a third icon, a cast icon, left of search. The title
-stack starts at y 1642 in (b)'s drawing (115 points); (a), an owner's view with extra rows, has y 1534. [strong]
+search and menu icons end at y 245 (a) and y 232 (b); (b) draws a third icon, a cast icon, left of search, and no
+back arrow; (a) names a back arrow at the top left. [strong]
+
+**The text block at the bottom: the two readings differ, and why.** (a) measured the stack from y 1534 (159 points
+above the tab bar). It is a Short seen by its OWNER, in its own words: "Channel row (with Subscribe, or Analytics for
+the owner), the title, "Public · N views" and a "Share your video" button for the owner", and "The owner's own view
+adds rows that viewers do not see." It lists as not measured: "A viewer's view (Subscribe instead of Analytics, no
+owner rows)". (b) is a viewer's view: it keeps words above y 1554 (151 points) and DRAWS a stack of 115 points from
+y 1642: channel picture, Subscribe, a one-line title and a related-video pill under it. Its safe line is 36 points
+above its own drawing; the page does not say why. A plain viewer's block (no pill, no owner rows; about 80 points by
+(b)'s drawing) has been measured by nobody. [strong for each reading; not known for the plain view]
+**The table takes the tallest measured block, 159 points.** A mock and a check are then never kinder than the app; it
+is the view the owner sees when he checks his own Short; and on a 5.4 inch iPhone it gives y 1501, three pixels from
+the old "bottom 22 %" line, so nothing is given up that the old rule kept. [our choice]
 So the first version of this table, built from YouTube's June 2026 pictures (five buttons, 312 points), put the top of
 the column 43 points too low. A measurement beats a picture: the table now follows the two measurements. The cast icon
 rests on one drawing and is counted in the worst case only. [weak]
@@ -102,32 +117,43 @@ The table built from these (`tools/phone/geometry.py`), in our frame's pixels:
 
 | Phone class | 1 frame px | Cut off each side | Clock strip to y | Top right icons | Buttons from (x, y) | Buttons, worst y | Title block from y | Title block, worst y |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `se` 4.7 in, 16:9 (iPhone SE 2 and 3, iPhone 8) | 0.0541 mm | 0 px | 128 | x > 829, y < 231 | 927, 828 | 649 | 1504 | 1337 |
-| `mini` 5.4 in (iPhone 12 mini, 13 mini) | 0.0584 mm | 46 px | 132 | x > 805, y < 226 | 894, 985 | 822 | 1604 | 1451 |
-| `n61` 6.1 in notch (iPhone 12, 13, 14, 16e) | 0.0657 mm | 48 px | 119 | x > 812, y < 209 | 898, 1024 | 868 | 1617 | 1471 |
-| `di61` 6.1 in Dynamic Island (iPhone 14 Pro, 15, 15 Pro, 16) | 0.0663 mm | 49 px | 147 | x > 813, y < 237 | 898, 1034 | 879 | 1620 | 1476 |
-| `di63` 6.3 in (iPhone 16 Pro, 17, 17 Pro, 18 Pro) | 0.0682 mm | 52 px | 150 | x > 817, y < 238 | 899, 1058 | 908 | 1629 | 1488 |
-| `air` 6.5 in (iPhone Air) | 0.0715 mm | 54 px | 158 | x > 825, y < 241 | 904, 1098 | 954 | 1642 | 1508 |
-| `n67` 6.7 in notch (iPhone 12 / 13 Pro Max, 14 Plus) | 0.0730 mm | 53 px | 107 | x > 829, y < 189 | 907, 1112 | 970 | 1647 | 1515 |
-| `di67` 6.7 in Dynamic Island (14 Pro Max, 15 Plus / Pro Max, 16 Plus) | 0.0732 mm | 54 px | 133 | x > 830, y < 215 | 906, 1117 | 977 | 1649 | 1518 |
-| `di69` 6.9 in (iPhone 16 Pro Max, 17 Pro Max, 18 Pro Max) | 0.0753 mm | 56 px | 136 | x > 832, y < 216 | 907, 1139 | 1003 | 1656 | 1528 |
-| `a20x9` Android 20:9, 6.2-6.7 in (Pixel 8 / 9 class) | 0.0682 mm | 70 px | 91 | x > 811, y < 173 | 889, 1110 | 969 | 1646 | 1514 |
+| `se` 4.7 in, 16:9 (iPhone SE 2 and 3, iPhone 8) | 0.0541 mm | 0 px | 128 | x > 829, y < 231 | 927, 828 | 649 | 1392 | 1337 |
+| `mini` 5.4 in (iPhone 12 mini, 13 mini) | 0.0584 mm | 46 px | 132 | x > 805, y < 226 | 894, 985 | 822 | 1501 | 1451 |
+| `n61` 6.1 in notch (iPhone 12, 13, 14, 16e) | 0.0657 mm | 48 px | 119 | x > 812, y < 209 | 898, 1024 | 868 | 1519 | 1471 |
+| `di61` 6.1 in Dynamic Island (iPhone 14 Pro, 15, 15 Pro, 16) | 0.0663 mm | 49 px | 147 | x > 813, y < 237 | 898, 1034 | 879 | 1523 | 1476 |
+| `di63` 6.3 in (iPhone 16 Pro, 17, 17 Pro, 18 Pro) | 0.0682 mm | 52 px | 150 | x > 817, y < 238 | 899, 1058 | 908 | 1534 | 1488 |
+| `air` 6.5 in (iPhone Air) | 0.0715 mm | 54 px | 158 | x > 825, y < 241 | 904, 1098 | 954 | 1552 | 1508 |
+| `n67` 6.7 in notch (iPhone 12 / 13 Pro Max, 14 Plus) | 0.0730 mm | 53 px | 107 | x > 829, y < 189 | 907, 1112 | 970 | 1558 | 1515 |
+| `di67` 6.7 in Dynamic Island (14 Pro Max, 15 Plus / Pro Max, 16 Plus) | 0.0732 mm | 54 px | 133 | x > 830, y < 215 | 906, 1117 | 977 | 1560 | 1518 |
+| `di69` 6.9 in (iPhone 16 Pro Max, 17 Pro Max, 18 Pro Max) | 0.0753 mm | 56 px | 136 | x > 832, y < 216 | 907, 1139 | 1003 | 1570 | 1528 |
+| `a20x9` Android 20:9, 6.2-6.7 in (Pixel 8 / 9 class) | 0.0682 mm | 70 px | 91 | x > 811, y < 173 | 889, 1110 | 969 | 1557 | 1514 |
 
 Screen sizes and pixel counts are Apple's own [certain]. Only the 6.3 inch row has been measured on a phone, by others:
 side cut 52 px (measured 54 and 53), buttons from x 899, y 1058 (898, 1061 and 906, 1071), icons to y 238 (245 and 232).
 Every other row is the same layout in points on another screen: [strong] for where a thing is, [our guess] for its
-last few pixels, and for the 16:9 SE [our guess] altogether.
+last few pixels, and for the 16:9 SE [our guess] altogether: there three things are unsure at once (whether the app
+fills or fits, its point sizes on a 375 x 667 point screen, its insets). "Title block" = the tallest measured text
+block (159 points); "worst" = one more button (62 points), one more line of title (19 points).
+
+**Which phones a failed row may rest on** (changed 2026-12-24 after an independent check). The first version of the
+check failed a video for words that only the worked-out SE covers (buttons from y 828, block from y 1504). Now a
+failed row needs half a letter lost on at least ONE notch or Dynamic Island iPhone, 5.4 to 6.9 inch, where only one
+thing is carried over from the measured phone (the furniture's size in points), and the row names the sizes. The SE
+and a tall Android only warn, and the warning says which.
 
 The worst-case union and the comparison with the rule we had:
 
-| | Old rule | Every iPhone, one-line title | Every phone, busiest interface |
-|---|---|---|---|
-| each side | 44 px | 56 px | 70 px |
-| top | y < 154 (8 %) | y < 158 | y < 158 |
-| top right corner | no rule | x > 805, y < 241 | x > 676 (a cast icon), plus a back arrow at the top left (x < 152) |
-| buttons | x > 918 from y 864 | x > 894 from y 828 (the SE; y 1024 on today's iPhones) | x > 889 from y 649 |
-| bottom | y > 1498 (22 %) | y > 1504 | y > 1337 |
-| caption band, y 1190 to 1382 | allowed | clear; a line ends at x 870 | its lowest 45 px are covered |
+| | Old rule | iPhones 5.4 to 6.9 inch, as measured (a failed row) | Every phone, busiest view (a warning) | Build to |
+|---|---|---|---|---|
+| each side | 44 px | 56 px | 70 px | x 90 to 990 |
+| top | y < 154 (8 %) | y < 158 | y < 158 | nothing to read above y 170 |
+| the app's top row | no rule | x > 805, y < 241 (measured: to y 245) | x > 676 (a cast icon), plus a back arrow at the top left (x < 152) | every word at the top from y 260, on either side |
+| buttons | x > 918 from y 864 | x > 894 from y 985 (the 5.4 inch; y 1024 to 1139 from 6.1 inch up) | x > 889 from y 649 | left of x 870 from y 640 down |
+| bottom | y > 1498 (22 %) | y > 1501 | y > 1337 | nothing important below y 1490 |
+| caption band, y 1190 to 1382 | allowed | clear; a line ends at x 870 | its lowest 45 px are covered | a line 760 px wide at most |
+
+The last column is printed by `python tools/phone_view.py --card` and is the key `build_to` in
+`tools/phone/cover_zones.json`.
 
 Google's one official safe-area picture is for vertical ADS: safe box x 48 to 888, y 288 to 1248, measured from its own
 PNG on 2026-12-24 (https://support.google.com/google-ads/answer/13547298). It is stricter because ads carry more
@@ -136,22 +162,23 @@ buttons. Nothing official exists for ordinary Shorts. [certain]
 ### A3. What only the owner's iPhone can settle, and exactly which screenshots
 
 Not settled by anything on the web: (1) the layout on the owner's own iPhone, and on any size but 6.3 inch: above
-all the 16:9 SE, whose worked-out button column sets the level the checks fail on; (2) how many viewers see a cast
-icon or a seventh button; (3) where auto captions sit in the app; (4) how dark the two gradients are; (5) what the app
+all the 16:9 SE, which therefore only warns; (1b) the height of a plain VIEWER'S text block; (2) how many viewers see
+a cast icon, a back arrow or a seventh button; (3) where auto captions sit in the app; (4) how dark the two gradients are; (5) what the app
 does to our colours; (6) whether the iPhone's silent switch mutes a Short (Apple's rule for video apps is that sound
 keeps playing [certain]; that YouTube follows it is [our guess]); (7) whether "Zoom to fill screen" or a pinch changes a
 Short [debated]; (8) the holding distance while WATCHING (general phone use: 32 to 37 cm) [weak].
 
-The test (optional, about five minutes). `python tools/phone_view.py --ruler` writes `out/phone/ruler.mp4`, a ten second
-test picture with a numbered grid. Upload it as a PRIVATE Short, open it in the YouTube app, and take:
-1. the Short playing, nothing touched;
-2. the same, paused;
-3. the same with captions switched on;
-4. the same with the comments open;
-5. any other Short with a long title and a "paid promotion" or "altered content" label.
+The test (optional, about five minutes). ONE screenshot is enough. `python tools/phone_view.py --ruler` writes
+`out/phone/ruler.mp4`, a ten second test picture with a numbered grid. Upload it as a PRIVATE Short. On the iPhone:
+the YouTube app, You, Your videos, Shorts, tap the ruler, and take one screenshot while it plays. That is the OWNER'S
+view opened from a page, so it shows the text block at its tallest, the back arrow, the six buttons and the side cut.
 `python tools/phone_view.py --calibrate <screenshot> --device <class> --save` reads the fit, the cut, each cover box and
-a colour verdict off the grid; every tool then uses the measured numbers. For the silent switch: play any Short with the
-switch on silent and note whether sound plays.
+a colour verdict off the grid; the scale holds for that phone class and the measured sizes of the buttons, icons and
+text block for every notch or Dynamic Island iPhone. A screenshot that a chat or mail app shrank is read too (in our
+tests to about 2 px of our frame, down to a third of the size). Then `python tools/phone_view.py --card`.
+Only if wanted: the same paused, with captions on, with the comments open; one screenshot of any OTHER channel's Short
+in the Shorts tab (the plain viewer's view that nobody has published; read by eye against the ruler screenshot); and
+for the silent switch, play any Short with the switch on silent and note whether sound plays.
 
 ### A4. Other screens
 
@@ -356,7 +383,8 @@ Five faults in the check itself were found by looking and measuring, not by its 
 | Label, verse | 32 px | 26 px |
 | Caption, headline, key word | 48 px | 39.5 px |
 
-- **What changes:** our label floor goes from 30 to 32 pixels and our note floor from 22 to 26. Captions (60), headlines (54), key words (60), verses (34) and references (26) already pass.
+- **Where the table's numbers come from.** Note: 16 arcmin, the standard's least. Label and verse: 20 arcmin, OUR CHOICE (above the least, under the standard's "should be 22 to 30"). Caption, headline, key word: 30 arcmin, OUR CHOICE for words read at a glance (the top of that range). Every pixel number then ASSUMES a distance: "the check fails under" is the angle at 30 cm on a 6.1 inch iPhone, "build to" is the angle at 36 cm on it and at 30 cm on a 4.7 inch iPhone. Phone use in general was measured at 29 to 37 cm; nobody has measured watching Shorts. At 40 cm every number would be a ninth higher. [our guess for the distance]
+- **What is proposed:** the label floor from 30 to 32 pixels and the note floor from 22 to 26. A small step in the safe direction, as sure as the assumed distance. Captions (60), headlines (54), key words (60), verses (34) and references (26) already pass.
 
 **C3. Capitals, plain letters, bold.**
 - Near the size limit capitals read better than small letters. At larger sizes the advantage is gone. [Arditi and Cho, 2007](https://pmc.ncbi.nlm.nih.gov/articles/PMC2016788) [strong]
@@ -475,14 +503,15 @@ Five faults in the check itself were found by looking and measuring, not by its 
 3. **Uploading the render as it is, full range and BT.601.** YouTube's page wins, because it asks for BT.709. [certain] The upload copy is now converted.
 4. **CRF 18 for the final.** CRF 14 for the upload copy, because YouTube encodes it a second time. The number is ours. [our guess]
 5. **Captions of a very few words at a time.** The one study with a video says single words make it harder to follow. [strong] Its viewers had no sound, so it is a direction, not a law, and our own measured videos decide. Nothing changes in the kit; prefer a phrase that belongs together over a single word when the line can hold it. [our guess]
-6. **Label floor 30 and note floor 22.** The reading standards win: 32 and 26.
+6. **Label floor 30 and note floor 22.** 32 and 26 are proposed: the standard's least is 16 minutes of arc and it says characters should be 22 to 30; at an ASSUMED 30 to 36 cm a 32 px label is 20 to 24 and a 26 px note 16.5 to 20. As sure as that distance, which nobody has measured for Shorts. [our guess for the distance]
 7. **"At most two fresh things besides the caption."** No disagreement with the evidence, but no proof either. Keep it as a craft choice. [our guess]
 8. **A pop of 3 to 6 frames.** It is over before the eye arrives. [our guess] Keep it as a signal, but the word must then stand still long enough to be read.
 9. **Red and yellow for key words.** Red on dark loses twice, in the video copy and for colour-blind viewers. Give red a light edge or a light card. [strong] Give yellow size as well as colour. [our guess]
-10. **Safe area.** Section A wins over the old three boxes: the bottom 22 % stays, the sides go from 44 to 90 px, the right column from x 918 below y 864 to x 870 below y 640, and the top right corner is new (nothing right of x 793 above y 253). An outside guide gives 22 % at the bottom and 12 % at the right for Shorts. [AdManage](https://admanage.ai/youtube-shorts-safe-zone) [weak] [summary] Nothing is official, so a real screenshot beats all of it: two published ones do (section A1).
+10. **Safe area.** Section A wins over the old three boxes: the bottom 22 % stays, the sides go from 44 to 90 px, the right column from x 918 below y 864 to x 870 below y 640, and the app's top row is new (every word at the top starts at y 260 or lower, on either side: search and menu icons at the right, a back arrow at the left); the bottom line is y 1490. An outside guide gives 22 % at the bottom and 12 % at the right for Shorts. [AdManage](https://admanage.ai/youtube-shorts-safe-zone) [weak] [summary] Nothing is official, so a real screenshot beats all of it: two published ones do (section A1).
 11. **The raw notes beside this file** assume in two places that a phone shows the whole width of a 9:16 video. Section A1 measured the opposite on YouTube's web player (the height is filled, the sides are cut). A1 wins; both raw files carry a pointer.
 12. **This report's own first table of the button column** (five buttons, starting 312 points above the tab bar, from YouTube's June 2026 pictures). Two measurements of the app in October 2026 win: six buttons, 351 to 356 points. A measurement beats a picture, and a newer measurement will beat this table: the tools print a warning when the table is 240 days old. [strong]
 13. **"A centred caption line 660 px wide at most"** (version 1 and 2 of this report and of the hand-over). Wrong by our own code: the caption block is centred on x 490, so the limit is 760 px. [certain]
+13b. **This report's second table** (the text block from y 1629 on a 6.3 inch iPhone; the 16:9 SE in the level that fails: buttons from y 828, block from y 1504; "a corner label goes left"). An independent check on 2026-12-24 found three faults: the block was drawn lower than both published readings; videos were failed for a phone nobody measured; and the left corner is where the back arrow sits. The final table (2026-12-24 09:13 PST) takes the tallest measured block, fails only on the notch and Dynamic Island iPhones and names the sizes, and starts every top word at y 260. [strong]
 14. **The text-size check judged a word once for the whole video**, at its commonest size, so one wide caption could hide behind the same word elsewhere. The picture wins: it now judges every time a word is on screen (`tools/qa_text_size.py`), and so does the phone check. [certain]
 
 **Where the sources disagree with each other**
