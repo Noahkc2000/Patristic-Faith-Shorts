@@ -328,6 +328,16 @@ def fold_word(w):
 def find_by_text(text, cards):
     """score every card: a keyword that is in the text is strong, a word of the stories or the name is weak.
     When any card is named by a keyword, cards that only share a loose word are left out."""
+    low = text.lower()
+    # a year in the words: said clearly (AD 33, 33 AD, year 33, 2000 BC), or four digits alone (1054; "Psalm 119" is not a year)
+    ex = re.search(r'\b(?:ad|a\.d\.|year)\s*(\d{1,4})\b(?!\s*(?:bc|b\.c\.))()', low) or re.search(r'(?<![\d-])(\d{1,4})\s*(bc\b|b\.c\.|ad\b|a\.d\.)', low)
+    m = ex or re.search(r'(?<![\d:-])(\d{4})(?![\d:])()', low)
+    by_year = []
+    if m:
+        y = int(m.group(1)); y = -y if (m.group(2) or '').startswith('b') else y
+        held, exact = find_by_year(y, cards)
+        if ex or exact: by_year = [(1, c, [year_text(y)]) for c in held]      # "the feeding of the 5000" is not a year
+    if ex: text = low[:ex.start()] + ' ' + low[ex.end():]       # "2000 BC" must not match the keyword "2000s"
     tw = [fold_word(w) for w in words_of(text)]
     t = ' ' + ' '.join(tw) + ' '
     out = []
@@ -344,12 +354,15 @@ def find_by_text(text, cards):
             if len(w) > 4 and w in pool and w not in ' '.join(why): score += 1; why.append(w)
         if score: out.append((score, c, why, strong))
     ym = re.search(r'(?<![\d-])(\d{3,4})\s*(bc|b\.c\.|ad|a\.d\.)?', text.lower())
-    if ym and not out:
+    if ym and not out and not by_year:
         y = int(ym.group(1)); y = -y if (ym.group(2) or '').startswith('b') else y
         return [(1, c, [f'year {y}']) for c in find_by_year(y, cards)[0]]
     if any(x[3] for x in out):
         out = [x for x in out if x[3]]
-    return sorted([x[:3] for x in out], key=lambda x: -x[0])
+    if ex and by_year and not any(x[3] for x in out): return by_year      # a clear date beats a loose word
+    named = sorted([x[:3] for x in out], key=lambda x: -x[0])
+    have = {x[1]['file'] for x in named}
+    return named + [x for x in by_year if x[1]['file'] not in have]
 
 
 # ------------------------------------------------------------------------------------------------ links
@@ -588,6 +601,10 @@ def self_test():
         check('words: a keyword finds the card', r and r[0][1]['id'] == 'testland')
         r = find_by_text('what happened in 450 AD', [a, b])
         check('words: a year in the text finds the card', r and r[0][1]['id'] == 'later')
+        real = load_cards()                                  # the real cards: the years this channel asks for most
+        for text, want in (('AD 33', {'apostles_world', 'roman_judea'}), ('AD 70', {'apostles_world', 'roman_judea'}),
+                           ('2000 BC', {'patriarchs'}), ('1054', {'byzantium', 'medieval_west'})):
+            check(f'a date alone finds its cards: {text}', {x[1]['id'] for x in find_by_text(text, real)} == want)
         ts = build_index([a, b])
         check('index: both cards, their traps and the lookups are written', "'testland'" in ts and "'later'" in ts and 'Never a stirrup (draw a cloth).' in ts and 'eraCardsForYear' in ts)
         tpl = card_from(TEMPLATE.format(name='X', id='x', today='2026-12-24', span=PHASE_SPAN), 'x.md')

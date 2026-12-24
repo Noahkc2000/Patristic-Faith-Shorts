@@ -308,9 +308,14 @@ def tall_report(path, every):
     n = len(rows)
     print(f'SUMMARY {n} frames, one every {every:g} s')
     print(f"  mean FLAT {np.mean([r['flat'] for _, r in rows]) * 100:.0f} %, mean RANGE gap {np.mean([r['gap'] for _, r in rows]):.0f}")
-    print('  WARN share: ' + ', '.join(f"{k} {sum(k in r['warn'] for _, r in rows) / n * 100:.0f} %" for k in TESTS)
+    # qa_all.py counts every line that STARTS with WARN: the summary must not, or the row warns on a perfect video too
+    share = {k: sum(k in r['warn'] for _, r in rows) / n for k in TESTS}
+    print('  share of frames marked: ' + ', '.join(f"{k} {s * 100:.0f} %" for k, s in share.items())
           + f"; any test {sum(bool(r['warn']) for _, r in rows) / n * 100:.0f} %")
     print('  worst: ' + '; '.join(f"{t:.1f} s ({', '.join(r['warn']) or 'no WARN'})" for t, r in worst(rows)))
+    often = [f"{k} in {s * 100:.0f} % of frames" for k, s in share.items() if s > 1 / 3]
+    if often:
+        print('WARN values: ' + ', '.join(often) + ' (more than a third: look at the worst frames above)')
     return rows
 
 

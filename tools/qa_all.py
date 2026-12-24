@@ -59,6 +59,8 @@ if not words and mode != 'quick':
         if os.path.exists(cand): words = cand; break
 
 checks = []   # (label, cmd, env)
+skips = []    # (label, 'SKIP', reason): a row whose tool or input file is missing says so, it never crashes and never fails
+NOTE_ONLY = ('values, tall frame', 'thumbnail')   # rows that are a reason to LOOK: a miss (or a crash) is a WARN, never a FAIL
 mo = ['python3', 'tools/qa_motion.py', v, '--plot', f'out/qa/{base}_motion.png']
 if a.shake: mo += ['--shake', a.shake]
 if a.freeze: mo += ['--freeze', a.freeze]
@@ -93,6 +95,11 @@ if mode in ('full', 'final'):
     # src/engine/light/ColourScript.ts scriptJson). Then the picture must follow it: strict, a miss is a FAIL.
     cs = next((c for c in [f'docs/{name}/colour_script.json', f'docs/{base}/colour_script.json'] if os.path.exists(c)), None)
     if cs and not stick: checks.append(('colour arc', ['python3', 'tools/qa_hue.py', v, '--script', cs, '--strict', '--barcode', f'out/qa/{base}_barcode.png'], None))
+    # VALUES, TALL FRAME (2026-12-24, worlds): even walls, value range, dark share, an empty bottom third. A note, never a FAIL: the
+    # limits were tuned on the same four videos they were tried on (docs/research/TOPTIER_2026-12/merge/05_verify.md).
+    if christian and os.path.exists('tools/qa_values.py'):
+        checks.append(('values, tall frame', ['python3', 'tools/qa_values.py', v, '--tall', '--every', '1.5'], None))
+    elif christian: skips.append(('values, tall frame', 'SKIP', 'tools/qa_values.py is missing'))
     if not stick: checks.append(('shots', ['python3', 'tools/qa_shots.py', v, '--sheet', f'out/qa/{base}_shots.png'], None))
     checks.append(('retention', ['python3', 'tools/qa_retention.py', v] + ([words] if words else []) + (['--plan', plan] if plan and words else []), {'CAP_BAND': cap_band}))
     for sc in [s for s in (a.scenes or '').split(',') if s]:
@@ -134,10 +141,17 @@ if mode == 'final' and has_audio:
         wj = f'src/data/{name}_words.json'
         checks.append(('phone mix', ['python3', 'tools/qa_phone_mix.py', v, pfx] + (['--words', wj] if os.path.exists(wj) else []), None))
     checks.append(('loudness', None, None))
+if mode == 'final' and christian:
+    # THUMBNAIL (2026-12-24, skill thumbnail-lab): the finished picture on YouTube's real tile sizes; also refreshes
+    # docs/<video>/thumb_check.json. WARN only: seven of nine older finished thumbnails fail its title-cover row (merge/02_verify.md).
+    th = f'docs/{name}/{name}_thumbnail.png'
+    if not os.path.exists('tools/thumb_lab.py'): skips.append(('thumbnail', 'SKIP', 'tools/thumb_lab.py is missing'))
+    elif not os.path.exists(th): skips.append(('thumbnail', 'SKIP', f'no {th} yet (skill thumbnail-lab: python tools/thumb_lab.py <final.mp4> --name {name})'))
+    else: checks.append(('thumbnail', ['python3', 'tools/thumb_lab.py', '--check', th, '--name', name], None))
 
 os.makedirs('out/qa', exist_ok=True)
 log_path = f'out/qa/{base}_{time.strftime("%H%M%S")}.txt'
-log = open(log_path, 'w')
+log = open(log_path, 'w', encoding='utf-8')
 rows, problems = [], []
 for label, cmd, env in checks:
     t0 = time.time()
@@ -154,7 +168,7 @@ for label, cmd, env in checks:
     try:
         if cmd and cmd[0] in ('python3', 'python'): cmd = [sys.executable] + cmd[1:]   # Windows: 'python3' is the Store alias
         elif cmd and os.name == 'nt': cmd = [__import__('shutil').which(cmd[0]) or cmd[0]] + cmd[1:]   # Windows: npx → npx.cmd
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=3000 if label == 'rig probe' else 900, env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1', **(env or {})})
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=3000 if label == 'rig probe' else 900, env={**os.environ, 'PYTHONIOENCODING': 'utf-8', 'PYTHONUTF8': '1', **(env or {})})
         out = (r.stdout or '') + (r.stderr or ''); code = r.returncode
     except subprocess.TimeoutExpired:
         out, code = 'timed out after 15 min', 2
@@ -176,6 +190,7 @@ for label, cmd, env in checks:
                  for k, ts in kinds.items()]
     crashed = code not in (0, 1) or 'Traceback' in out
     status = 'ERROR' if crashed else 'FAIL' if (code == 1 or bad) else 'WARN' if warn else 'PASS'
+    if label in NOTE_ONLY and status in ('ERROR', 'FAIL'): status = 'WARN'
     # the verdict line wins (a line starting "SCORE n/100" or "RETENTION SCORE n/100", printed last); else the first score
     _sc = re.findall(r'(?:^|\n)\s*(?:RETENTION )?SCORE[^\d]{0,12}(\d{1,3})\s*/\s*100', out)
     _any = re.search(r'(?:score|SCORE)[^\d]{0,12}(\d{1,3})\s*/\s*100', out)
@@ -184,6 +199,7 @@ for label, cmd, env in checks:
     if crashed: note = 'the check itself crashed — see the log: ' + (lines[-1] if lines else '')
     rows.append((label, status, note[:150]))
     for l in (bad + warn)[:6]: problems.append(f'[{label}] {l[:220]}')
+rows += skips
 if mode == 'final':   # pipeline gate (docs/VIDEO_PIPELINE.md): the logging steps that are easy to skip
     import datetime
     olog = 'docs/opener_log_stickman.md' if stick else 'docs/opener_log.md'
@@ -195,6 +211,14 @@ if mode == 'final':   # pipeline gate (docs/VIDEO_PIPELINE.md): the logging step
     rows.append(('pipeline logs', 'WARN' if miss else 'PASS', '; '.join(miss)[:150] or 'opener + engagement logs updated'))
     for m in miss: problems.append(f'[pipeline] WARN {m} — add it before delivering (VIDEO_PIPELINE.md C11/S8)')
 if mode == 'final' and christian:
+    # ERA OF THE VIDEO (2026-12-24, worlds): docs/<video>/cards.md names its period card (`ERA: <id>`), so the period was looked up
+    cf = f'docs/{name}/cards.md'
+    if os.path.exists(cf):
+        era = re.search(r'(?m)^[\s*\-]*ERA:[\s*`]*([a-z][a-z0-9_]{2,})', open(cf, encoding='utf-8', errors='replace').read())
+        rows.append(('era of the video', 'PASS' if era else 'WARN', era.group(1) if era else f'no `ERA:` line in {cf} (python tools/era_card.py find ...)'))
+        if not era: problems.append(f'[era of the video] WARN no `ERA:` line in {cf}: python tools/era_card.py find "<story or year>"')
+    else:
+        rows.append(('era of the video', 'SKIP', f'no {cf}'))
     # THE OWNER'S ASKS + FRESH EYES (2026-12-24). Two gates that read a sheet, not the picture.
     #  asks: when the owner's note on this video was turned into docs/<video>/asks_<v>.md (skill owner-brief), every ask must be
     #        closed with its proof before delivery: a FAIL here means something he asked for is still open.
