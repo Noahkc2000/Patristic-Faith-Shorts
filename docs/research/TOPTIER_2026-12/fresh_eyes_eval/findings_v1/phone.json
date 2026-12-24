@@ -1,0 +1,236 @@
+{
+ "lens": "phone",
+ "summary": "The captions are big and clear and the opening, the bags and the finger-to-lips shots read at once, but the middle and the turning point are weaker on a phone. In the reveal, the third bag, the catch and the fall at his feet, the one thing the line is about is covered, cut off or does not read as that action.",
+ "good": [
+  "The headline 'Why does Santa come at night?' with one big red Santa reads even at the smallest size.",
+  "Captions are large, high contrast and never inside a red box; '1 of 3 safe / 2 of 3 safe' and 'Night 1, 2, 3' make the count followable without sound.",
+  "Finger to the lips on Nicholas (s26) then Santa (s27) links the two men with no sound needed."
+ ],
+ "findings": [
+  {
+   "t": 32.2,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "middle, Nicholas's face against the back of the father's head",
+   "what": "This is the reveal of who the giver is, but the father's big head and ear cover Nicholas's second eye and the side of his face at 32.20 and 33.03 (still touching it at 33.87 and 34.70). The largest thing in the frame is the back of a grey head, not the man being revealed.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 30.62,
+   "shot": "s20",
+   "file": "shots/s20_a.jpg",
+   "where": "upper left, top of the raised leg, at 30.62 and again at 30.87",
+   "what": "The back leg ends in a flat square cut outside the hem of the robe, with blue wall showing around it. At phone size it looks like a loose, sawn-off leg.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 29.5,
+   "shot": "s18",
+   "file": "shots/s18_b.jpg",
+   "where": "centre, under the word LANDS, at the father's hem",
+   "what": "The third bag lands exactly behind the caption, so only its tied neck shows above the word LANDS. The one thing the line is about is hidden, and it is brown against a brown robe.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 36.5,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "middle, the father at 36.50 (also 37.30 in s24_b.jpg and 37.50 in s25_a.jpg)",
+   "what": "On 'falls at his feet in thanks' the father tips over sideways like a stiff cut-out with his head at Nicholas's waist, facing the viewer and nowhere near the feet. Without sound he looks as if he has fainted or is butting Nicholas in the stomach.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 31.8,
+   "shot": "s22",
+   "file": "shots/s22_a.jpg",
+   "where": "centre, the father's raised left hand",
+   "what": "On 'he catches him' the hand is an open palm beside the cloak at 31.60 (reads as a wave), then a small fist in front of his own shoulder at 31.80 and 32.00, holding nothing. With both people seen only from behind, the catch does not read; they look like two people standing side by side.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 7.8,
+   "shot": "s05",
+   "file": "shots/s05_a.jpg",
+   "where": "right of centre, the father in the small window",
+   "what": "The father is introduced here ('a father next door has lost everything') but his face is about a tenth of the frame wide, cut off below the moustache by the sill, and its right side and chin touch the app-button box. On a phone he is a small grey blob.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 43.22,
+   "shot": "s27",
+   "file": "shots/s27_a.jpg",
+   "where": "top third, the Bible card over Santa's hat",
+   "what": "The card cuts off the top of Santa's hat for the whole shot, and its top edge sits under the app's top bar.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 42.37,
+   "shot": "s26",
+   "file": "shots/s26_a.jpg",
+   "where": "top third card plus the caption, from about 41.5 to 43.9 s (s26 and s27)",
+   "what": "A ten-word verse has to be read in about two and a half seconds while different captions change under it (TELL NO ONE, SANTA COMES, AT NIGHT) and the picture cuts from Nicholas to Santa. Most viewers will finish one or the other, not both, right at the payoff.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 14.97,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "top centre, the flying bag; also the bag in the hand at 14.17",
+   "what": "The bag starts behind the end of the caption (14.17) and at the top of its flight is half inside the app's top bar, well above the window (14.97). The key action of the story spends its two main moments where it is hard to see.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 14.97,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "left of centre, the two-line note just under the window",
+   "what": "'From the oldest life of Saint Nicholas' appears during the throw, right under the window the bag is heading for. It is small, it pulls the eye off the bag, and together with the caption it is ten or more words in under two seconds.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 39.61,
+   "shot": "s25",
+   "file": "shots/s25_a.jpg",
+   "where": "left edge, Nicholas's head and arm (also 40.67 in s25_b.jpg)",
+   "what": "Nicholas is sliced by the left edge of the frame: the back of his head and his arm are gone at 39.61 and 40.67, and his hand is cut at 40.67. He is the one doing the action ('makes him promise'), and there is empty blue wall between the two men.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 10.77,
+   "shot": "s07",
+   "file": "shots/s07_a.jpg",
+   "where": "middle, the three sleeping girls",
+   "what": "The daughters are three tilted heads stuck onto short brown blocks with no bodies or feet. At this size it is not clear that they are girls lying asleep on a mat; they look like dolls in boxes or sacks.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 10.77,
+   "shot": "s07",
+   "file": "shots/s07_a.jpg",
+   "where": "right edge, from mid-height down, at 10.77 and 11.93",
+   "what": "A thin black and grey slice of the father is left standing at the right edge of the frame. It reads as an unexplained dark strip, not a person.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 19.8,
+   "shot": "s13",
+   "file": "shots/s13_a.jpg",
+   "where": "all four faces, under '1 OF 3 SAFE' (same in s15_a.jpg at 22.27)",
+   "what": "The words say SAFE but the brides have flat straight mouths, the youngest girl frowns and the father looks shocked or worried. Without sound, and with no hint that this is a wedding, it could be read as the daughter being taken away or sold.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 23.57,
+   "shot": "s17",
+   "file": "shots/s17_a.jpg",
+   "where": "centre, the bag and both hands",
+   "what": "The caption lies across the bag and the hands holding it in all three frames (KNOW WHO TO, then THANK). The bag is why he wants to say thank you, and only its top shows.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 13.05,
+   "shot": "s08",
+   "file": "shots/s08_a.jpg",
+   "where": "bottom quarter, the open chest",
+   "what": "The proof that Nicholas is rich is the chest, and nearly all of it is under the app's title area. What shows is plain brown sacks with one pale sparkle and no gold, so on mute they could be sacks of grain.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 22.27,
+   "shot": "s15",
+   "file": "shots/s15_a.jpg",
+   "where": "right edge, the father",
+   "what": "As the camera moves in, the father's hair, ear side and arm are pushed against and cut by the right edge, and his arm and hand are under the app buttons. The three people fill the frame edge to edge.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 33.03,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "upper third, the label 'NICHOLAS . NOT YET A BISHOP'",
+   "what": "The label repeats the caption word NICHOLAS at the same moment, and 'not yet a bishop' answers a question the video never raised. It is small and runs over dark shutters and stone lines, so it takes reading time from the reveal.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 22.92,
+   "shot": "s16",
+   "file": "shots/s16_a.jpg",
+   "where": "middle, the father at the window, bottom of beard and shoulders",
+   "what": "He is meant to be looking out of a window, but his hair is over the beam above it and his shoulders spread over the wall on both sides, then stop in a flat line. He reads as a cut-out stuck on the front of the wall.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 4.5,
+   "shot": "s02",
+   "file": "sheet_01.jpg",
+   "where": "top of the 4.5s frame, the yellow words",
+   "what": "As SAINT NICHOLAS pops in it is wider than the picture, so both ends are cut off ('AINT NICHOLA'). It is right again by 4.57, so it is only a flash.",
+   "severity": "nit",
+   "sure": "high"
+  },
+  {
+   "t": 27.23,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "lower left, the sleeping girl under the word AWAKE (and SO at 24.97)",
+   "what": "AWAKE sits right on top of the head of the girl who is asleep, so for a moment the word seems to be about her. At 24.97 the caption also touches her chin.",
+   "severity": "nit",
+   "sure": "medium"
+  },
+  {
+   "t": 2.17,
+   "shot": "s02",
+   "file": "shots/s02_a.jpg",
+   "where": "bottom right, the blue present",
+   "what": "The present, the brightest prop in the opening, hangs entirely in the title area the app covers for the whole shot (2.2 to 4.6 s).",
+   "severity": "nit",
+   "sure": "high"
+  },
+  {
+   "t": 35.7,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "lower half of the frame",
+   "what": "Everything below the caption, about a third of the picture, is empty murky blue-grey, while the two men are small in the upper half. The ground, step and wall are nearly the same blue, so it is hard to tell what they stand on.",
+   "severity": "nit",
+   "sure": "medium"
+  },
+  {
+   "t": 1.03,
+   "shot": "s01",
+   "file": "shots/s01_a.jpg",
+   "where": "top, the second headline line against Santa's hat",
+   "what": "From about 0.5 s the top of the hat pushes up behind 'COME AT NIGHT?'. It is still readable, but the words and the hat crowd each other.",
+   "severity": "nit",
+   "sure": "high"
+  },
+  {
+   "t": 45.79,
+   "shot": "s28",
+   "file": "shots/s28_a.jpg",
+   "where": "third frame, whole picture",
+   "what": "The last frame shown is completely blank dark grey, though the pack gives the video's length as 45.89 s. It may only be a missing picture in this pack; check that the video does not end on a blank frame.",
+   "severity": "nit",
+   "sure": "low"
+  }
+ ]
+}

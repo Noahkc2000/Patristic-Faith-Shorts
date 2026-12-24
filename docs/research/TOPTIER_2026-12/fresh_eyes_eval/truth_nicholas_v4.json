@@ -1,0 +1,6 @@
+[
+ {"t": 35.3, "window": 2.5, "keys": ["hand", "palm|thumb|wrong side|flip|orient|back of|turned out"], "need": 2, "note": "0:35 the father's hand is the wrong way, the thumb should face his body"},
+ {"t": 6.5, "window": 2.5, "keys": ["sill|window|frame", "over|front of|in front|behind|inside|outside|layer|cover|through|on top"], "need": 2, "note": "0:06 Nicholas is drawn over the window sill, not behind it"},
+ {"t": 31.3, "window": 3.0, "keys": ["beard", "behind|back|rear|tuft|strand|shape|hang"], "need": 2, "note": "the beard from behind is the wrong shape"},
+ {"t": 36, "window": 2.5, "keys": ["bald|beardless|no beard|different (man|person)|looks different|not the same|another man|bare jaw|jaw|where is (his|the) beard"], "need": 1, "note": "the father looks like a different man when he bows down"}
+]

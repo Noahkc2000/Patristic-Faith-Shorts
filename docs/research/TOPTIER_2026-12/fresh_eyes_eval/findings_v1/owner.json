@@ -1,0 +1,236 @@
+{
+ "lens": "owner",
+ "summary": "The story is easy to follow, but the big physical moments (the throw, the run, the catch, the bow and the lift) break the owner's most repeated rules on bodies, hands and things passing through each other. The father carries most of the faults: his kneeling body, the back of his head, his shoes and his cloak change or fall apart from shot to shot.",
+ "good": [
+  "Santa with a finger on his lips (s02), Nicholas making the same sign (s26) and Santa again (s27) link the two men without a word.",
+  "The hook question is on screen from frame 0 with a bright, familiar figure, and the last line answers it plainly.",
+  "The counting labels (1 OF 3 SAFE, NIGHT 1, 2, 3) make the passing of time clear."
+ ],
+ "findings": [
+  {
+   "t": 30.62,
+   "shot": "s20",
+   "file": "shots/s20_a.jpg",
+   "where": "whole frame, both legs and feet",
+   "what": "Group 2 'Mechanical or puppet limbs' and group 11 'Costume line': the legs end in square cut-off tops that show in the open air below the hem, and thick-outlined feet are stuck onto thin-outlined legs like doll parts. The father is also barefoot here, but wears shoes in the shot before (s19, 29.93 s).",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 36.5,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "centre and right, the father bowing (same at 37.30 s in s24_b and 37.50 s in s25_a)",
+   "what": "Group 6 'Does a fall, kneel or throw bend at the joints' and group 2 'A body in an unusual position': the upper body tips sideways as one stiff board on top of a robe lump, face turned to the viewer, no back bend. Two bare skin ovals at the hem stand in for knees or feet and the robe outline is broken at the back. It reads as a toppled doll, not a man falling at someone's feet.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 31.6,
+   "shot": "s22",
+   "file": "shots/s22_a.jpg",
+   "where": "centre, the father's left hand beside Nicholas's back (also 31.40 s in s21_a)",
+   "what": "Group 2 'Palm or back of the hand' and 'Is a hand that touches a person ON the right spot': on 'catches him' the open hand with fingers up reads as a wave, then it becomes a small fist beside the father's own shoulder (31.80 and 32.00 s). It never visibly takes hold of Nicholas, so the catch is not seen.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 22.47,
+   "shot": "s16",
+   "file": "shots/s16_a.jpg",
+   "where": "centre, the father at the window (all three frames)",
+   "what": "Group 3 'Does anything pass through anything' and 'What is in front of what': he should be inside the room, but his head is painted over the timber above the window and his shoulders lie over the shutter on the left and the wall on the right, then end in one straight cut. He reads as a cardboard bust stuck on the outside of the wall.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 10.77,
+   "shot": "s07",
+   "file": "shots/s07_a.jpg",
+   "where": "upper middle, the three sleeping daughters (also 11.93 s)",
+   "what": "Top 4 / group 9 'Look at every prop at phone size': each blanket is a short stiff box, so the girls read as three heads on sacks or cushions with no bodies or legs. They also look propped up and tilted rather than lying on the mat.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 32.2,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "centre, Nicholas's face against the father's head (also 33.03 s; tight at 33.87 s)",
+   "what": "Group 13b 'Over-the-shoulder shots: is the far person's face clear of the near head': at the moment he is revealed, the father's head and ear cover one of Nicholas's eyes and the side of his face.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 14.97,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "top centre, the bag; sheet_02.jpg at 15.5 s",
+   "what": "Group 6 'A throw or strike ... goes THROUGH its target': the bag flies far above the window, up at the roof edge under the phone's top bar, then at 15.5 s it is drawn in front of the timber above the opening. No sampled frame shows it going in; it looks as if it hits the wall over the window.",
+   "severity": "must",
+   "sure": "medium"
+  },
+  {
+   "t": 24.77,
+   "shot": "s17",
+   "file": "shots/s17_a.jpg",
+   "where": "lower half, the father kneeling with the bag (all three frames; same shape in s10, s14 and s18)",
+   "what": "Group 2 'A body in an unusual position': the kneeling body is a straight-cut torso set on a smooth bell with no knees, thighs or feet. It reads as a chess piece or a man standing in a bell.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 31.4,
+   "shot": "s21",
+   "file": "shots/s21_a.jpg",
+   "where": "right, the back of the father's head (also s22_a and s23_a)",
+   "what": "Group 5 'Any box hair, helmet hair, bowl cut' and 'Beards': from behind his hair is a smooth pointed cap over a bare neck, and the full beard from the front has become two thin strands hanging by the ears. He looks like a different man in a helmet or swimming cap.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 28.37,
+   "shot": "s18",
+   "file": "shots/s18_b.jpg",
+   "where": "centre right, the father's purple cloak, then the same man at 29.50 s",
+   "what": "Group 11 'Costume line': on night 3 he wears a big purple cloak; one second later in the same shot he stands with no cloak, and none is lying on the floor. The cloak itself reads as two stiff shells or a sleeping bag.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 42.57,
+   "shot": "s27",
+   "file": "shots/s27_a.jpg",
+   "where": "top, the verse card (all three frames)",
+   "what": "Group 9 'no caption, label or card on a face or head': the Matthew card cuts off the top of Santa's hat and head for the whole shot, and its top edge sits under the phone's top bar.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 15.97,
+   "shot": "s10",
+   "file": "shots/s10_a.jpg",
+   "where": "left centre, the bag on the floor (also s14_a; s09_a while it is in the air)",
+   "what": "Group 3 'Is anything FLOATING' / group 7 'cardboard surface': a thick pale outline runs all round the bag, so it reads as a sticker pasted on the picture, not a heavy purse on the floor. In s18 the bag has no such outline.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 14.17,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "centre, Nicholas's right side, bag under the caption",
+   "what": "Group 2 'Does the grip really hold' and group 10 'The lead-up to every hit': the bag hangs at his side with no hand visible on it and the caption covers the join. At 14.97 s the bag has already gone and the throwing hand is hidden behind his hood, so the hand letting go is never clear.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 9.05,
+   "shot": "s06",
+   "file": "shots/s06_a.jpg",
+   "where": "centre, the father's face and arms (all three frames)",
+   "what": "Group 1 'twin mirrored arms' and group 2 'Relaxed hands are not fists': two identical fists are pressed against his nose with both elbows stuck out in a mirrored V. It reads as holding his nose or playing a pipe more than weeping.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 17.87,
+   "shot": "s12",
+   "file": "shots/s12_a.jpg",
+   "where": "left, the father's right arm; right, his hand on the bag",
+   "what": "Group 1 'elbow flared out like a wing' and group 2 'Does the grip really hold': his right elbow sticks out in a sharp V with the hand laid flat on the table. The other hand only rests on the bag with one finger hanging down, while the coins fall from beside a neck that still looks tied.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 38.56,
+   "shot": "s25",
+   "file": "shots/s25_a.jpg",
+   "where": "centre, Nicholas's reaching arm and the father",
+   "what": "Group 9 'Does the picture show the thing the line names': the line is 'lifts him up', but the father is on the ground at 37.50 s and already upright at 38.56 s with his arms hanging. Nicholas's hand vanishes behind the father's sleeve, so no lifting grip is seen.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 38.56,
+   "shot": "s25",
+   "file": "shots/s25_a.jpg",
+   "where": "both men's jaws, the sides nearest each other (Nicholas also at 39.61 s)",
+   "what": "Group 5 'Beards ... joins the hair at the sideburns': the side of each beard stands away from the cheek as a sharp dark horn with wall showing behind it. The beards look like clip-on masks.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 19.8,
+   "shot": "s13",
+   "file": "shots/s13_a.jpg",
+   "where": "left, the father and the bride (bride also in s15_a, 21.20 to 22.27 s)",
+   "what": "Top 1 / group 4 'Does the face fit the moment' and 'No shocked O mouths': on 'one daughter is safe' the father has a round O mouth and the bride a flat straight line. In s15 the second bride is just as blank and the father looks worried at 22.27 s, so the good news does not show on anyone.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 8.7,
+   "shot": "s06",
+   "file": "shots/s06_a.jpg",
+   "where": "right end of the table, the lamp (also 9.60 s in s07_a)",
+   "what": "Top 4 / group 9 'what else could this be?': the small clay lamp is skin-coloured with a narrow spout, and reads as a cut-off hand with a pointing finger lying on the table.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 24.97,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "lower left, the sleeping daughter (also 27.23 s and s18_b)",
+   "what": "Group 2 'No mittens, no blobs' and group 11 'Costume line': her hand is a plain ball with no fingers. She is drawn as a round-faced swaddled baby, unlike the girl of about 13 seen in s13 and s15.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 1.03,
+   "shot": "s01",
+   "file": "shots/s01_a.jpg",
+   "where": "top centre, the headline on Santa's hat (also 1.97 s)",
+   "what": "Group 9 'no caption, label or card on a face or head': as Santa comes closer the headline's second line lies over the top of his hat. 'SAINT NICHOLAS' also touches the hat at 4.57 s in s02_a.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 7.8,
+   "shot": "s05",
+   "file": "shots/s05_a.jpg",
+   "where": "bottom third of the frame, and the poor house's wall (similar: s24_a and s16_a)",
+   "what": "Top 5 / group 7 'Is any wall, floor, sky or bank empty': the lower third is a flat dark blue band with no paving, plants or objects, and the two story faces are tiny. s24 and s16 also have large blank floor or wall areas.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 16.8,
+   "shot": "s11",
+   "file": "shots/s11_a.jpg",
+   "where": "upper left, the end of the lane",
+   "what": "Group 7 'Does terrain run well past the frame': the paving stops in a straight line and beyond it is a flat empty band up to the sky. The street seems to lead off the edge of the world.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 33.03,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "label at the top and caption (also 13.05 s in s08_a; 'SAFE' twice at 19.15 s in s13_a)",
+   "what": "Group 9 'no label that repeats the caption word; no name shown twice': NICHOLAS stands in the label and in the caption at the same time.",
+   "severity": "nit",
+   "sure": "high"
+  },
+  {
+   "t": 32.2,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "around Nicholas's hood and forehead",
+   "what": "Group 7 'Any hard-edged glow circle' / group 8 'Anything that could read as a halo': the purple-dark shade meant for the hood spills past its outline onto the wall behind, so a smoky ring sits round the saint's head for a moment.",
+   "severity": "should",
+   "sure": "medium"
+  }
+ ]
+}

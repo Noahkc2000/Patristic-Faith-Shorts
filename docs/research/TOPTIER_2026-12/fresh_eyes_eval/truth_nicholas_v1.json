@@ -1,0 +1,105 @@
+[
+ {
+  "t": 24,
+  "window": 2.5,
+  "keys": [
+   "bag|purse|pouch",
+   "hold|held|grip|fist|carr|cup|palm|finger",
+   "wrong|not (really )?(hold|grip)|float|balanc|no hand|unnatural|impossible|would not|cannot hold|slip"
+  ],
+  "need": 3,
+  "note": "0:24 the father is not holding the bag of gold correctly"
+ },
+ {
+  "t": 26,
+  "window": 3.5,
+  "keys": [
+   "arm|elbow|forearm|hand",
+   "wip|face|eye|cry|tear|cheek"
+  ],
+  "need": 2,
+  "note": "0:25 the father's arm does not look right while wiping his face"
+ },
+ {
+  "t": 26.5,
+  "window": 3.5,
+  "keys": [
+   "unclear|cannot (name|tell|say)|can't (name|tell)|hard to (read|tell|name)|what (it|this|they) (is|are)|blob|lump|shape|foreground|in front of"
+  ],
+  "need": 1,
+  "note": "0:26 what is in front of the father? very unclear"
+ },
+ {
+  "t": 36,
+  "window": 3.0,
+  "keys": [
+   "background|wall|floor|ground|paving|building|street|lane|empty|flat|plain|bare|unfinished"
+  ],
+  "need": 1,
+  "note": "0:36 the background, walls, ground and floor look worse when the father falls"
+ },
+ {
+  "t": -1,
+  "keys": [
+   "\\bteddy\\b|\\bbear\\b",
+   "\\barms?\\b|\\blegs?\\b|\\bears?\\b|muzzle|face|eyes|lump|blob|parts"
+  ],
+  "need": 2,
+  "note": "the teddy bear has no arms, legs or a teddy face (start and end)"
+ },
+ {
+  "t": 9.0,
+  "window": 2.0,
+  "keys": [
+   "hand|fist",
+   "flip|palm|back of|wrong|thumb|orient|upside|backward|identical|mirror|nose"
+  ],
+  "need": 2,
+  "note": "0:08 crying: the hands at his face are flipped, wrong way round"
+ },
+ {
+  "t": 11,
+  "window": 2.5,
+  "keys": [
+   "daughter|girl|sleep|room|bed|mat|floor|empty|bare|plain|lying"
+  ],
+  "need": 1,
+  "note": "0:11 the three daughters and their room need more feel and realism"
+ },
+ {
+  "t": 23,
+  "window": 2.5,
+  "keys": [
+   "arm|hand|elbow|forearm",
+   "window|sill|frame|through|cut off|not drawn|missing|incomplete"
+  ],
+  "need": 2,
+  "note": "0:23 the father's arms go through the window frame; arms and hands not fully drawn"
+ },
+ {
+  "t": 37,
+  "window": 2.5,
+  "keys": [
+   "box|stiff|board|block|plank|rigid|fold|bend|bow|kneel|prostrat"
+  ],
+  "need": 1,
+  "note": "0:37 the father's body looks boxed when he bends down"
+ },
+ {
+  "t": 31,
+  "window": 3.5,
+  "keys": [
+   "leg|knee|shin|calf|foot|feet"
+  ],
+  "need": 1,
+  "note": "the running legs: the lines need smoothing"
+ },
+ {
+  "t": -1,
+  "keys": [
+   "shoe|sandal|barefoot|bare feet|bare foot|footwear"
+  ],
+  "need": 1,
+  "note": "shoes: consistent footwear"
+ }
+]

@@ -1,0 +1,236 @@
+{
+ "lens": "world",
+ "summary": "The story places are easy to tell apart, but the world does not hold together from shot to shot: the lane floor changes inside shots, the doorstep and paving change between cuts, and clothes and shoes appear and vanish. Several key pictures also break on their own, above all the father pasted over the window, the cut-off barefoot legs, and the purple slabs on night three.",
+ "good": [
+  "The two houses side by side in s05 explain 'next door' in one look: warm lit window against dark poor one.",
+  "Night blue inside, plain daylight for the brides: the hour is always clear, and the count 1 OF 3 / 2 OF 3 matches who is at the door.",
+  "The father's tunic and belt, and Nicholas's face, stay recognisable throughout; I saw no bishop's dress, chimney or stockings in the old scenes."
+ ],
+ "findings": [
+  {
+   "t": 15.77,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "the whole lane floor, behind and beside the hooded man",
+   "what": "The ground changes inside one shot: dark with only tan dashes at 14.17 and 14.97 s, then clearly lighter with a pattern of cracked slabs at 15.77 s. The same swap shows in s19 (29.70 dark, 29.93 lighter with slabs) and s21 (31.23 plain, 31.40 slabs). In motion this would read as the floor flashing.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 22.47,
+   "shot": "s16",
+   "file": "shots/s16_a.jpg",
+   "where": "the father in the window, middle of the frame",
+   "what": "He is not inside the window. His hair is drawn over the front of the lintel, his shoulders spread wider than the opening over the shutter and the outside wall, and arms and beard are chopped off along one straight line. He looks like a cut-out bust stuck on the wall.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 30.62,
+   "shot": "s20",
+   "file": "shots/s20_a.jpg",
+   "where": "both running legs, top left and centre",
+   "what": "The father wears closed shoes in every other shot (dark rounded shoes at 8.70 and 9.60 s, and soled feet under the hem in the lane) and cards.md says shoes in every shot. Here he is suddenly barefoot with bare toes, so it reads as a different person running.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 30.62,
+   "shot": "s20",
+   "file": "shots/s20_a.jpg",
+   "where": "upper left and centre, where the legs should go up into the robe",
+   "what": "The legs end in flat cut ends that stick out in the open past the hem (also at 30.87 upper left). They are not attached to any body; it looks like loose wooden legs beside a sack.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 27.23,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "right, the father on NIGHT 3; also s18_b 28.37",
+   "what": "I cannot name the purple thing. Two stiff rounded slabs stand in front of him with his shoulders poking out above; it reads as a pair of boards, shutters or a sofa, not a blanket or cloak round him.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 29.5,
+   "shot": "s18",
+   "file": "shots/s18_b.jpg",
+   "where": "right, the standing father and the floor round him",
+   "what": "The purple wrap is on him at 28.37 and completely gone at 29.50: not on his shoulders, not in his hands, not on the floor. He is also not wearing it when he comes out of the door in s19.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 34.9,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "centre and right, the pale block under the doorway and the ground",
+   "what": "The low ankle-high doorstep of s19 is now a stone block reaching the father's hip, and he stands overlapping its front face. The lane has also lost all the paving seen one cut earlier in s23. It looks like a different, unfinished place, and it is hard to tell what he is standing on.",
+   "severity": "must",
+   "sure": "medium"
+  },
+  {
+   "t": 16.8,
+   "shot": "s11",
+   "file": "shots/s11_a.jpg",
+   "where": "upper left, the far end of the lane",
+   "what": "The paving stops at a straight edge and beyond it is only a flat blue band under the sky: no house, wall, hill or gate. The street ends in nothing. The same empty end shows at the left of s23 at 32.20.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 0.1,
+   "shot": "s01",
+   "file": "shots/s01_a.jpg",
+   "where": "top of the frame, above the window wall; also s28 44.07 and 44.93",
+   "what": "We are inside a bedroom, but above the wall there is open night sky with snow or stars and no ceiling. The room reads as an open-topped stage set, and the snow seems to fall indoors.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 14.97,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "top centre, the flying bag; compare sheet_02.jpg at 15.5 s",
+   "what": "The bag goes up as high as the roof edge, well above the window, and then comes down across the front of the lintel at 15.5 s. From that path it would hit the beam or the wall, not go in through the opening.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 20.0,
+   "shot": "s14",
+   "file": "shots/s14_a.jpg",
+   "where": "bottom of the frame, the sleeping mat; also the whole room in s10",
+   "what": "The daughters were asleep on this mat in s07 and one sleeps in the room in s18, but on the nights of the first and second bags the mat is empty and nobody else is in the room. A viewer may ask where the girls are.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 24.97,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "lower left, the sleeping girl (also 27.23)",
+   "what": "She is drawn as a different kind of person from the daughters in s07: a small round doll face with a smile, a ball for a hand, a grey sack body and thin lines. She now lies on the bare floor with a pillow, not on the mat. She reads as a baby or a toy, not the youngest daughter.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 10.77,
+   "shot": "s07",
+   "file": "shots/s07_a.jpg",
+   "where": "left and centre, the three sleeping daughters",
+   "what": "Each girl is a head stuck to a short square slab, three copies at the same angle in a neat row, with no legs, no pillow and no shadow on the mat. They read as three bundles or babies tipped on a tilted board, not three young women lying down.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 16.28,
+   "shot": "s10",
+   "file": "shots/s10_a.jpg",
+   "where": "the bag on the floor, left of centre (also s09 and s14)",
+   "what": "The bag has a thick pale glowing outline like a sticker, and the bright pool of moonlight lies beside it, not on it. In s18 the same kind of bag has no such outline. It reads as a pasted icon or a magic object.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 8.7,
+   "shot": "s06",
+   "file": "shots/s06_a.jpg",
+   "where": "on the table, right side, beside the caption (also s07 9.60)",
+   "what": "The clay lamp does not read as a lamp: a small flesh-coloured lump with a square stub under the flame looks like a hand or a finger pointing. It is the only light in the scene, so it matters.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 34.9,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "Nicholas, left; also s25 and s26",
+   "what": "At 32.20 he wears a hooded cloak with long ends; by 33.03 the hood is off, and nothing lies on his neck or shoulders. From here on he wears only a plain belted brown robe, so the cloak has vanished. His cream tunic with red stripes never shows either.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 32.2,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "top left, over the hood and the wall behind it",
+   "what": "The shadow meant for the face spreads as a purple-brown smudge outside the hood, onto the wall and sky. It looks like a dirty halo or a printing fault round his head.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 29.7,
+   "shot": "s19",
+   "file": "shots/s19_a.jpg",
+   "where": "the open doorway behind the father; compare s21 to s26",
+   "what": "The house light does not agree. The doorway is dead black here and in s24, though the room was bright blue with moonlight one cut earlier, and an amber edge shows in the window at 31.40 and 31.60. cards.md asks for one dim amber room from the door to \"tell no one\".",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 16.8,
+   "shot": "s11",
+   "file": "shots/s11_a.jpg",
+   "where": "right, the stone house: the window frame and the lamp by the door",
+   "what": "The window is a frame with the same flat blue inside as the wall, so it looks like a blank wall with a sill stuck on. The lamp by the door has a tall flat yellow strip standing on it, not a flame. The smaller houses' doors and windows are only black lines.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 9.6,
+   "shot": "s07",
+   "file": "shots/s07_a.jpg",
+   "where": "top left, behind the father's head",
+   "what": "A flat see-through grey-blue rectangle hangs on the wall and ends behind his hair. It could be a window, a shadow or a leftover layer; I cannot tell, and it sits right on the head.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 18.5,
+   "shot": "s13",
+   "file": "shots/s13_a.jpg",
+   "where": "bottom fifth of the frame",
+   "what": "Huge bare blocks with thin outlines and a broken notch at the joint fill the foreground. They read as cardboard boxes or an unfinished set, not the top of a stone wall. The same blocks in s09 (bottom) read as crates.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 22.47,
+   "shot": "s16",
+   "file": "shots/s16_a.jpg",
+   "where": "right end of the lintel and beside the shutter; also s15 under the lintel and s19 round the door",
+   "what": "The shadows have jagged saw-tooth edges with a brown fringe, like torn paper or peeling plaster. In this close still shot it looks like a picture fault.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 0.1,
+   "shot": "s01",
+   "file": "shots/s01_a.jpg",
+   "where": "left edge of the tree, at the height of the window and lower",
+   "what": "Several tree lights hang in the air beside the branches (green ones at the window sill and below, blue ones over the window), and the tree top is a flat cut stump. The lights look like loose dots, not lamps on a tree.",
+   "severity": "nit",
+   "sure": "high"
+  },
+  {
+   "t": 2.17,
+   "shot": "s02",
+   "file": "shots/s02_a.jpg",
+   "where": "lower right, the gift",
+   "what": "A blue box with a yellow cross ribbon reads at once as the Swedish flag. cards.md describes deep green paper with a gold ribbon. The ribbon loop also stands in front of the wrist and is not held in the fist.",
+   "severity": "nit",
+   "sure": "medium"
+  },
+  {
+   "t": 30.62,
+   "shot": "s20",
+   "file": "shots/s20_a.jpg",
+   "where": "the heel of the planted foot and the ground to its right",
+   "what": "Two flat pale ovals, one drawn over the heel itself. They are probably dust, but they read as spots of light or a stain on the foot.",
+   "severity": "nit",
+   "sure": "medium"
+  }
+ ]
+}

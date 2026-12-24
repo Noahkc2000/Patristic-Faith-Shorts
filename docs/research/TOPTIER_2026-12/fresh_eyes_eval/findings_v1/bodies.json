@@ -1,0 +1,236 @@
+{
+ "lens": "bodies",
+ "summary": "The front, standing half-body shots hold together, but the bodies break whenever someone kneels, falls, runs, lies down or is seen from behind. The two moments the story turns on, the catch and the fall at his feet, are the weakest: the hand grips nothing and the father topples like a stiff doll.",
+ "good": [
+  "Most open and resting hands are well drawn: four countable fingers, a clear thumb and natural curl (s07 9.60s, s12 left of picture, s25_b hand on chest).",
+  "The father's crying face in s06 and s07 fits the moment, with brows, lids and tears working together.",
+  "Nicholas keeps the same face, hair and beard in every front view, and his mouth stays calm and closed."
+ ],
+ "findings": [
+  {
+   "t": 36.5,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "centre and right, the father falling (also s24_b 37.30s, s25_a 37.50s)",
+   "what": "The body does not fold. The standing torso and head are tipped sideways as one stiff piece on top of a bell-shaped skirt, so the belt line becomes a hard box corner sticking out, the outline has an open gap at the rump, and his face stays turned to the viewer. It reads as a doll that has toppled over, not a man bowing in thanks.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 36.5,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "centre, the father's head against Nicholas (also s24_b 37.30s, s25_a 37.50s)",
+   "what": "The voice says he falls at his feet, but his head stops at Nicholas's waist and thigh, held in mid-air and painted over Nicholas's hand and robe. Nothing carries its weight, so it looks as if he is leaning on or butting into Nicholas.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 30.62,
+   "shot": "s20",
+   "file": "shots/s20_a.jpg",
+   "where": "top left and centre, the running legs (also 30.87s, top left and under the hem)",
+   "what": "The tops of both legs end in square, outlined cuts that show outside the robe, with wall visible around them. The legs are not attached to a body; they look like loose planks hung behind the cloth.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 30.62,
+   "shot": "s20",
+   "file": "shots/s20_a.jpg",
+   "where": "centre, the raised foot and both ankles",
+   "what": "The raised foot is bent up until the toes nearly lie along the shin, which an ankle cannot do. Every foot also has its own thick black outline and a flat cut top stuck on a thin-lined leg, so it reads as a rubber boot or a dummy's foot.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 31.8,
+   "shot": "s22",
+   "file": "shots/s22_a.jpg",
+   "where": "centre, the father's raised hand (also 32.00s)",
+   "what": "On the word 'him' the hand closes into a small fist beside the father's own shoulder, with the forearm shrunk to a stub. It holds no cloth, arm or shoulder of Nicholas, so the catch, the turning point of the story, is not seen.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 22.47,
+   "shot": "s16",
+   "file": "shots/s16_a.jpg",
+   "where": "middle, the father at the window (all three frames)",
+   "what": "His sleeves spread past both sides of the small opening, over the shutter side and the outer wall, and are cut off in one straight line with no hands. His head is also wider than the space he has and is painted over the lintel. He looks like a paper cut-out laid on the wall, not a man inside a room.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 33.03,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "centre, Nicholas's face (also 32.20s; still touching at 33.87s and in s23_b)",
+   "what": "At the reveal of who the giver is, the father's head and ear cover one side of Nicholas's face and most of one eye. The most important face in the video is half hidden, and the ear seems to grow out of Nicholas's cheek.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 31.07,
+   "shot": "s21",
+   "file": "shots/s21_a.jpg",
+   "where": "right, the back of the father's head (also s22_a, and very large in s23_a and s23_b)",
+   "what": "From behind he is a different man: a smooth grey cap ending in a point, a wide bare band of skin below it, and two thin loose strands instead of the full beard. From the front he has shaggy hair and a wide grey beard. It reads as a bald man in a helmet or swimming cap.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 24.17,
+   "shot": "s17",
+   "file": "shots/s17_a.jpg",
+   "where": "lower half, the father kneeling with the bag (also s10_a, s14_a, s18_a)",
+   "what": "The kneeling body is an upright torso box set on a separate bell shape. The belt is wider than the lap and its square corners stick out over empty space, and there are no knees, thighs or feet. He reads as a chess piece or a bust on a stand.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 26.1,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "middle, the father's hand at his nose",
+   "what": "The arm that rubs his face is a short sausage lying across the beard. Its elbow floats at the edge of the beard with no upper arm leading to the shoulder, the cuff is a small patch in the middle of the sleeve, and the fist pokes out of the wrong place. It looks like someone else's arm stuck on his face.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 10.77,
+   "shot": "s07",
+   "file": "shots/s07_a.jpg",
+   "where": "middle, the three sleeping daughters (also 11.93s)",
+   "what": "Each girl is a big head on a short rounded block, about one head long, with no legs or feet and no body under the cloth. The blocks also slope the opposite way to the mat, so they seem to stand on it. They read as three heads tucked into sacks or cushions, not girls lying asleep.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 31.4,
+   "shot": "s21",
+   "file": "shots/s21_a.jpg",
+   "where": "centre, the father's raised left hand (also s22_a 31.60s)",
+   "what": "We are behind him, so on this left hand held up with the back to us the thumb should be on the inner side, toward his head. It is on the outer side, so it reads as a right hand put on the left arm, or as an open palm waving at us instead of reaching for Nicholas.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 1.03,
+   "shot": "s01",
+   "file": "shots/s01_a.jpg",
+   "where": "right of Santa's body, the hand with the gift (also 1.97s, s02_a, s27_a, s28_a)",
+   "what": "The gift is not in his hand. The closed fist sits beyond the gold loop and the loop stands up in front of his wrist, so nothing holds the box and it hangs in the air next to him. This is in the first and last shots.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 13.97,
+   "shot": "s08",
+   "file": "shots/s08_a.jpg",
+   "where": "right, Nicholas's hand under the bag of gold (compare 13.05s)",
+   "what": "The hand has disappeared: only a sliver of skin shows at the cuff, and the bag balances on the end of the sleeve. At 13.05s it also rests on the wrist rather than in the palm. It reads as a bag floating at the end of a stump.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 17.87,
+   "shot": "s12",
+   "file": "shots/s12_a.jpg",
+   "where": "right of the beard, the hand tipping the bag (all three frames)",
+   "what": "A hand lies on the bag, but no cuff or forearm joins it to the arm; the sleeve ends in a rounded stump below. The bag's neck is still tied shut and the coins fall beside it, not out of it. It looks like a loose hand stuck on the bag.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 38.56,
+   "shot": "s25",
+   "file": "shots/s25_a.jpg",
+   "where": "middle and right, both men (also 39.61s)",
+   "what": "On 'lifts him up' the father already stands with both arms hanging, his robe slanting like a tilted board, and Nicholas's one hand vanishes behind the father's sleeve. No grip and no lifting can be seen; it looks like a poke in the side.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 38.56,
+   "shot": "s25",
+   "file": "shots/s25_a.jpg",
+   "where": "the beards: father's left cheek edge, Nicholas's right cheek edge (also 39.61s, s25_b)",
+   "what": "With the heads turned, a sharp corner of each beard sticks up past the jaw with wall showing between it and the cheek. The beards look like strapped-on bibs that have slipped sideways.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 35.7,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "bottom hem of the kneeling father (also 36.50s, s24_b)",
+   "what": "Two small skin-coloured ovals sit on the front of the hem. They could be bare toes or knees poking through the cloth, but they belong to nothing. In s20 his legs and feet are bare, while in s06 and s07 he wears brown shoes, so his feet change from shot to shot.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 27.23,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "right, the blanket round the father (also s18_b 28.37s)",
+   "what": "The blanket is two stiff purple slabs standing in front of him from shoulder to floor, with his arms gone and only fingertips at the top. It reads as the arms of a chair, or a purple armchair, rather than cloth round a cold man.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 27.23,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "lower left, the sleeping daughter (also 24.97s, s18_b)",
+   "what": "She is drawn in another style: thin lines, a perfectly round small head, a fingerless knob for a hand and a flat grey body. She does not match the daughters in s07, s13 and s15 and reads as a baby or a doll. The caption also touches her head at 24.97s.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 19.15,
+   "shot": "s13",
+   "file": "shots/s13_a.jpg",
+   "where": "centre, the bride's face (also 18.50s, 19.80s; second bride in s15_a)",
+   "what": "On 'one daughter is safe' the bride has a flat straight mouth and heavy lids with no eyebrows showing under the wreath, so she looks cross or numb. The second bride is just as blank. The happy news does not reach any face.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 14.97,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "right side of the hooded figure, the throwing arm (also 14.17s)",
+   "what": "While the bag is already high above the roof line, the throwing arm is folded with the hand tucked behind the hood, like a man scratching his ear, and the body has not moved. At 14.17s the bag hangs beside the robe with no hand visible on it.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 1.03,
+   "shot": "s01",
+   "file": "shots/s01_a.jpg",
+   "where": "Santa's face, forehead and eyes (also 1.97s, s02_a, s27_a, s28_a)",
+   "what": "He seems to have two pairs of eyebrows: grey bars half hidden under the hat trim and thick brown arcs right above the eyes. The grey pair is so high that the brown pair is read as the brows, and at 1.97s the narrowed eyes make him look sly. Nicholas has the same double set in s03 and s08.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 29.93,
+   "shot": "s19",
+   "file": "shots/s19_a.jpg",
+   "where": "centre, the father coming out of the door (also 29.70s, 30.17s)",
+   "what": "On 'the father runs' the robe hangs straight as a tube with both feet flat together and the body upright. On the left arm of the picture the cuff sits in the middle of the sleeve and the fist sticks out sideways behind it, unjoined. He looks like a figure being slid forward.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 17.87,
+   "shot": "s12",
+   "file": "shots/s12_a.jpg",
+   "where": "lower left, at the near corner of the table (all three frames)",
+   "what": "A pale strip of the father's robe hem is painted over the top of the near table leg, though he stands behind the table. It reads as a grey board stuck under the table corner.",
+   "severity": "should",
+   "sure": "medium"
+  }
+ ]
+}

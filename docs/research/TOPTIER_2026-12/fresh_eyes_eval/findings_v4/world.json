@@ -1,0 +1,236 @@
+{
+ "lens": "world",
+ "summary": "The story places are clear and the night lane, the poor room and Santa's bedroom are easy to tell apart. The world breaks in small but visible ways: a bust cut off on the sill, a cloak that vanishes, a table with a hole in it, and a window, a floor and a beard that change between shots.",
+ "good": [
+  "The teddy bear, the gift box, the money chest and the wax tablet are each drawn as their kind and read at once.",
+  "The father's robe, belt and brown shoes stay the same from shot to shot, and the bridal veil on the peg pays off on both brides.",
+  "Santa's room is the same at the start and the end, so the loop closes cleanly."
+ ],
+ "findings": [
+  {
+   "t": 5.18,
+   "shot": "s03",
+   "file": "shots/s03_a.jpg",
+   "where": "lower middle, the bottom of Nicholas's tunic and arms on the window sill",
+   "what": "His body is painted over the front of the window: the tunic and both arms run down over the inner frame and the sill and then stop in a dead straight cut with no hands. He reads as a cardboard bust stood on the outside ledge, not a man inside the room. Same in s04 (5.80 to 6.90 s) and small in s05 (7.10 to 8.50 s).",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 33.03,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "middle, Nicholas's head, neck and shoulders",
+   "what": "At 32.20 s he wears a hood with two long hanging ends; by 33.03 s hood and ends are gone, with nothing lying on his shoulders or back. From behind in s21 and s22 he had a hood and cape down to the hips; from behind in s25 (37.50 s) he has a bare neck and a plain belted robe. The cloak vanishes.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 18.08,
+   "shot": "s12",
+   "file": "shots/s12_a.jpg",
+   "where": "below the front left corner of the table",
+   "what": "A flat pale grey slab with a sharp corner hangs under the table edge where the father's robe shows through a gap. It is cut in a straight wedge and looks like a broken drawer or a hole in the drawing. It is there in all three frames.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 18.3,
+   "shot": "s12",
+   "file": "shots/s12_a.jpg",
+   "where": "right of centre, the purse in his hand and the coins",
+   "what": "The upside-down purse is still tied tight at the neck, yet coins are falling. They also start beside the mouth, to its left, and not out of it. The gold seems to come from the air next to the bag.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 1.03,
+   "shot": "s01",
+   "file": "shots/s01_a.jpg",
+   "where": "top of the frame, above the wooden wall",
+   "what": "Above the top beam of Santa's room there is a starry night sky: the bedroom has no ceiling or roof. It looks like a stage set or an open porch. Same in s27 and s28 (44.07 to 45.79 s), while s02 shows only dark wood there.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 1.03,
+   "shot": "s01",
+   "file": "shots/s01_a.jpg",
+   "where": "right side, the Christmas tree",
+   "what": "The tree is four smooth green cones with a flat cut-off top, no needles, no star. The lights are flat see-through discs; some hang in the air outside the tree's edge (green at the left edge against the wall, blue against the window), and one is sliced by the tree into stripes. It reads as a stack of green lampshades with dots floating near it. Also s02, s27, s28.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 8.5,
+   "shot": "s05",
+   "file": "shots/s05_a.jpg",
+   "where": "right, the father in his window",
+   "what": "His head alone fills the whole opening and the sill cuts him off at the moustache, so he looks like a head jammed in a box. In s16 (22.47 to 23.37 s) the same window is more than twice as wide as his head and shows chest and arms. The window changes size against the man.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 16.28,
+   "shot": "s10",
+   "file": "shots/s10_a.jpg",
+   "where": "upper left, the window from inside",
+   "what": "The night window is a bare hole with no frame or sill and a black blank outside, no stars. In s18 (24.97 s) the same window from inside has a wide sill, a frame and a starry sky. s14 (20.00 to 21.00 s) has the bare black version too, so the room seems to change between bags.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 16.28,
+   "shot": "s10",
+   "file": "shots/s10_a.jpg",
+   "where": "floor, centre right, just above the caption",
+   "what": "A bright white-blue oval glows on the floor with no beam and a black window, so nothing explains it. It looks like a torch spot or a puddle of light. Again in s14 (left) and in s18 at 24.97 s, where it sits away from the end of the light beam on the wall.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 14.97,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "top of the frame, the flying bag",
+   "what": "The bag is up at the roof beams, well above the window, then has to drop almost straight down and turn in through the opening. A real throw from there would hit the wall or the roof. It is also up under the phone's top bar at its key moment.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 15.97,
+   "shot": "s10",
+   "file": "shots/s10_a.jpg",
+   "where": "left of centre, the bag on the floor",
+   "what": "The bag has a thick pale outline all round it, like a sticker or a selected icon in a game. It is there in s09 and s14 too, but not on the third bag in s18 (28.37 s) or the bags in s08.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 21.73,
+   "shot": "s15",
+   "file": "shots/s15_a.jpg",
+   "where": "the ground in front of the door",
+   "what": "The lane outside the same door is plain bare ground with two long black lines. In s13 (18.50 to 19.80 s) that spot has irregular stone paving, and at night (s24, 35.70 s) it has regular rows of rectangular slabs. Three different floors at one doorstep.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 20.5,
+   "shot": "s14",
+   "file": "shots/s14_a.jpg",
+   "where": "the whole figure of the father",
+   "what": "The room is deep night blue, but his robe, face and beard are in full warm daytime colour with no blue on him, so he looks pasted onto the room. Same in s10; the bag has the same problem.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 35.7,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "right of centre, the father bowing",
+   "what": "From the side his beard is a short pointed goatee and his cheek and jaw are bare skin. One cut earlier (34.90 s) and one cut later (s25, 37.50 s) he has a huge beard from ear to belly. He looks like a different man in the bow.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 9.05,
+   "shot": "s06",
+   "file": "shots/s06_a.jpg",
+   "where": "right end of the table, the lamp",
+   "what": "The oil lamp is a pale skin-coloured lump with a pinched end and part of its outline missing. At phone size it looks like a potato, a bun or a small fist with a flame beside it. In s07 (9.60 s) it looks like a pebble.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 10.77,
+   "shot": "s07",
+   "file": "shots/s07_a.jpg",
+   "where": "left and centre, the daughters' blankets",
+   "what": "The girls' hands are not joined to anything: one is a lone skin-coloured oval in a slit in the brown blanket, one is four little beads on the edge of the green one. They read as a hole and a row of buttons. The pillow ends beside the heads look like ears.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 17.23,
+   "shot": "s11",
+   "file": "shots/s11_a.jpg",
+   "where": "the ground beyond Nicholas, and the wall right of the door",
+   "what": "The paving lines stop in a straight row half way up the lane and beyond that the ground is one smooth blank sheet, so the street looks unfinished. The lamp by the door is a thin yellow streak standing on a tiny shelf with no lamp or flame shape I could name.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 17.23,
+   "shot": "s11",
+   "file": "shots/s11_a.jpg",
+   "where": "right side, Nicholas's window",
+   "what": "The window opening is filled with the same blue as the wall, so it looks bricked up. In s21 (31.07 s) both his window and the father's look the same way, although the father's was a dark opening in s09 (14.17 s).",
+   "severity": "nit",
+   "sure": "medium"
+  },
+  {
+   "t": 18.5,
+   "shot": "s13",
+   "file": "shots/s13_a.jpg",
+   "where": "the whole frame",
+   "what": "The wedding morning is dull grey-brown with dark corners, no sky, no sun and no cast shadow on the wall. It looks like evening or an indoor scene, so the jump from night to a happy day does not land. s15 is the same.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 27.23,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "wall and floor left of the father",
+   "what": "Small white dots like the stars in the window also sit on the wall and the floor, so it looks as if the sky shows through the wall.",
+   "severity": "nit",
+   "sure": "medium"
+  },
+  {
+   "t": 30.62,
+   "shot": "s20",
+   "file": "shots/s20_a.jpg",
+   "where": "the ground under the running feet",
+   "what": "The paving joints are wide, pale, perfectly straight bands with round ends across the whole frame. They read as painted lanes on a running track or a modern road, not as stone slabs. The loose round line ends also show in s19 (29.70 s).",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 29.93,
+   "shot": "s19",
+   "file": "shots/s19_a.jpg",
+   "where": "ground round the father's shoes",
+   "what": "A pale oval disc lies under his feet where a dark shadow should be, as if he stands on a glass plate. Also in s18 (29.50 s), s22 and s25.",
+   "severity": "nit",
+   "sure": "medium"
+  },
+  {
+   "t": 10.77,
+   "shot": "s07",
+   "file": "shots/s07_a.jpg",
+   "where": "the floor by the mat, three pairs of shoes",
+   "what": "The sandals have the exact shape of modern rubber flip-flops and stand in a neat row of three pairs. Toe-strap sandals did exist then, so it is the shape that looks modern, not the idea.",
+   "severity": "nit",
+   "sure": "low"
+  },
+  {
+   "t": 44.07,
+   "shot": "s28",
+   "file": "shots/s28_a.jpg",
+   "where": "Santa's red robe, bottom of the frame",
+   "what": "The white fur hem covers only the left three quarters and then stops dead: the shaded right part of the hem is plain red, and red fold lines run down over the white. It looks half coloured in.",
+   "severity": "nit",
+   "sure": "high"
+  },
+  {
+   "t": 5.18,
+   "shot": "s03",
+   "file": "shots/s03_a.jpg",
+   "where": "upper right, the shelf behind Nicholas",
+   "what": "The things on the shelf are plain pale rectangles with no outline or detail. They could be books, boxes or sheets of paper; books standing upright would also be wrong for about AD 300.",
+   "severity": "nit",
+   "sure": "medium"
+  }
+ ]
+}

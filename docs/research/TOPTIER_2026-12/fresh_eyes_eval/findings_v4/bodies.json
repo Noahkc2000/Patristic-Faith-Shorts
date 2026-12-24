@@ -1,0 +1,236 @@
+{
+ "lens": "bodies",
+ "summary": "The front views of standing people are clean, but the body breaks at the story's key moments: the window portrait lies over its sill, the catch does not grip, and the father becomes a different man from the side and from behind. Raised or bent arms are the repeated weak point: many turn into capsules with a hand stuck on.",
+ "good": [
+  "The bag resting in two cupped palms in s17 is a clear, believable hold.",
+  "The running legs and shoes in s20 are whole, attached, taper well and land with weight.",
+  "Hanging hands are consistent (thumb toward the body, fingers countable), and the clasped hands at 27.20 s read as real hands."
+ ],
+ "findings": [
+  {
+   "t": 5.18,
+   "shot": "s03",
+   "file": "shots/s03_a.jpg",
+   "where": "bottom of the window, both sleeves and the chest",
+   "what": "Nicholas's body is painted over the window sill: his tunic hangs down across the sill's top and front face and then stops in a dead straight cut, with the bare sill showing below it. He reads as a paper bust stuck on the outside of the wall, not a man standing inside. The same cut shows through s04 (5.80 to 6.90 s) and small in s05.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 35.7,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "right half, the father seen from the side",
+   "what": "From the side he looks like a different man. From the front his beard is long and wide and starts at the ears; here the cheek and jaw are bare skin, the beard is a small pointed tuft under the chin, and he has a big round nose he does not have in any other shot.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 36.5,
+   "shot": "s24",
+   "file": "shots/s24_a.jpg",
+   "where": "lower right, the father bowed to the ground (also shots/s24_b.jpg, 37.30 s)",
+   "what": "In the full bow the beard is almost gone (a grey scrap behind the arm), and the biggest shape is a bare skin-coloured jaw and neck above the ear. It reads as a bald, clean-shaven head turned upside down like a ball, so the emotional peak looks odd.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 31.8,
+   "shot": "s22",
+   "file": "shots/s22_a.jpg",
+   "where": "centre, the father's raised left hand",
+   "what": "On the word HIM the hand does not hold Nicholas. It is a small half-curled hand standing up beside the father's own beard and shoulder, with the fingers closing on nothing; it reads as a wave or a shrug, so the catch never visibly happens. The arm is also squashed to a short stump with almost no forearm.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 31.07,
+   "shot": "s21",
+   "file": "shots/s21_a.jpg",
+   "where": "the father's head from behind, both sides of the neck (also s22 and the right edge of s23)",
+   "what": "From behind, the beard is two separate rounded grey lobes hanging under the ears with bare neck between them. A viewer takes them for pigtails or ear muffs, not for the one long beard he has from the front.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 26.1,
+   "shot": "s18",
+   "file": "shots/s18_a.jpg",
+   "where": "NIGHT 2 panel, the arm rubbing the eye",
+   "what": "The raised arm is not joined to a shoulder. It starts as a rounded sausage end lying on top of the beard and goes up to the eye; no upper arm or shoulder is drawn on that side. It looks like a loose limb laid over him, and this is the largest figure of the three nights.",
+   "severity": "must",
+   "sure": "high"
+  },
+  {
+   "t": 22.92,
+   "shot": "s16",
+   "file": "shots/s16_a.jpg",
+   "where": "both arms at the window sill",
+   "what": "Both arms are short stubs with round ball ends set on top of the beard, no elbow, and limp hands dropping straight out of the cuffs over the sill. The two sides are near mirror copies. He looks like a glove puppet hung over the window, not a man leaning on it.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 29.93,
+   "shot": "s19",
+   "file": "shots/s19_a.jpg",
+   "where": "left side, the father's right arm as he comes out of the door",
+   "what": "The forearm is missing. The sleeve is one rounded capsule with the cuff drawn flat on its side, and a fist sticks out from behind it at waist height. It reads as a stump with a hand glued on the back.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 18.08,
+   "shot": "s12",
+   "file": "shots/s12_a.jpg",
+   "where": "right of the beard, the hand with the purse",
+   "what": "The coins do not come out of the bag. Its neck is still tied shut and pointing down, while the coins appear in the air to the left of it, in front of the beard. The hand is a fist pressed on the bag's round bottom with one finger hanging down, not a grip that would tip a bag, and no forearm can be seen joining it.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 18.08,
+   "shot": "s12",
+   "file": "shots/s12_a.jpg",
+   "where": "under the near left corner of the table",
+   "what": "The father stands behind the table, but the bottom of his robe shows as a pale grey strip with a square black corner directly under the table's front edge, over the top of the front table leg. It reads as a loose board or a drawing error.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 38.56,
+   "shot": "s25",
+   "file": "shots/s25_a.jpg",
+   "where": "centre, Nicholas's hand on the father's arm",
+   "what": "For LIFTS HIM UP the hand is a half-closed claw lying on the front of the father's upper arm: the fingers curl on themselves and wrap round nothing, and nothing supports him from below. The father's own arms hang loose, so he seems to rise by himself.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 37.5,
+   "shot": "s25",
+   "file": "shots/s25_a.jpg",
+   "where": "the father, start of the shot",
+   "what": "The previous picture ends with his forehead on the ground (37.30 s) and this one begins with him upright on his knees, facing the lens with his arms hanging. The body never comes up from the bow, and Nicholas's hand that was on his head is now hanging behind the caption.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 40.67,
+   "shot": "s25",
+   "file": "shots/s25_b.jpg",
+   "where": "centre, Nicholas's hand and the father's hand",
+   "what": "Nicholas's flat open hand lies on the edge of the father's beard and touches no shoulder, so it reads as pushing or patting his beard. The father's own hand on his chest has almost the same flat shape beside it, two paddles side by side.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 21.0,
+   "shot": "s14",
+   "file": "shots/s14_a.jpg",
+   "where": "third panel, both arms",
+   "what": "Both forearms disappear: two upper-arm capsules with the cuffs drawn on their sides, and two identical flat hands sticking out from behind them in front of the stomach. A mirror-image puppet pose for the reaction to the second bag.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 3.4,
+   "shot": "s02",
+   "file": "crops/hands_01.jpg",
+   "where": "centre, Santa's hand at his lips (same drawing on Nicholas in s26)",
+   "what": "The raised finger is as short and thick as a thumb and sits at the edge of a round fist, so the hush sign can be read as a thumbs-up held to the mouth. A piece of the mouth line also pokes out beside the finger like a splinter.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 3.4,
+   "shot": "s02",
+   "file": "crops/hands_01.jpg",
+   "where": "lower left picture, the hand with the present (all Santa shots)",
+   "what": "The fist does not hold the ribbon. The gold loop stands up in front of the wrist, beside the closed fingers, and no finger passes through or over it, so the box hangs from nothing. In s28 (44.93 s) the caption covers the hold completely.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 13.97,
+   "shot": "s08",
+   "file": "shots/s08_a.jpg",
+   "where": "right, the raised bag",
+   "what": "In the last panel no hand is visible under the bag: it sits straight on the end of the sleeve, as if the arm ends in a purse. At 13.05 s the open palm was clearly there, so the hand seems to vanish as he turns.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 24.17,
+   "shot": "s17",
+   "file": "shots/s17_a.jpg",
+   "where": "the father's waist and lap (same body in s10, s14, s18, and s25 at 37.50 s)",
+   "what": "Kneeling, the body does not fold. The upper body is a box with square belt corners sticking out past the narrower top of a smooth bell-shaped lump; there are no knees, thighs or feet. He looks like a chess piece or a bust on a stand.",
+   "severity": "should",
+   "sure": "high"
+  },
+  {
+   "t": 9.05,
+   "shot": "s06",
+   "file": "shots/s06_a.jpg",
+   "where": "the father's face and hands",
+   "what": "The weeping hands are two exact mirror copies placed on the cheeks below the eyes, so they cover nothing; one eye is hidden by fingertips and a white scrap of the other pokes out beside a finger. It reads as calling out or holding his cheeks more than hiding his tears.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 21.73,
+   "shot": "s15",
+   "file": "shots/s15_a.jpg",
+   "where": "centre, the father's hand at the youngest girl's shoulder",
+   "what": "The hand is a closed fist hanging from a level wrist against her veil and does not rest on the shoulder. It reads as gripping her veil or knocking on her, the wrong feeling for a protective touch. The same fist is on the bride's veil in s13 (19.80 s).",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 19.8,
+   "shot": "s13",
+   "file": "shots/s13_a.jpg",
+   "where": "the bride and her father",
+   "what": "On IS SAFE nobody looks relieved. The bride has a flat straight-line mouth, the sisters look worried, and the father's mouth is a round dark O as if alarmed. The faces contradict the words; the second bride in s15 has the same blank line mouth.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 1.03,
+   "shot": "s01",
+   "file": "crops/hands_01.jpg",
+   "where": "first picture, Santa's free hand (also s27 43.87 s and s28)",
+   "what": "The hand sticks out sideways flat and stiff, back of the hand to us and thumb pointing down, on a very short forearm. A relaxed or careful hand would not turn that way; it reads as a paddle.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 14.97,
+   "shot": "s09",
+   "file": "shots/s09_a.jpg",
+   "where": "right of the hood, the throwing arm",
+   "what": "Just after the throw the arm is folded tight, with the hand hidden behind his own hood at his cheek, while the bag is already high above him to the left of that arm. He seems to scratch his face; the arm does not follow the bag. The caption also covers the bag hand at 14.17 s.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 32.2,
+   "shot": "s23",
+   "file": "shots/s23_a.jpg",
+   "where": "between Nicholas's hood and the father's beard",
+   "what": "At the reveal a hand on a dark sleeve sticks up between the two men, half hidden by the father's beard, so it is not clear whose it is or what it does. The father's own arm, which was reaching for Nicholas one cut earlier, is already hanging at his side.",
+   "severity": "should",
+   "sure": "medium"
+  },
+  {
+   "t": 10.77,
+   "shot": "s07",
+   "file": "crops/hands_02.jpg",
+   "where": "the eldest sleeper's hand on her blanket; the youngest's in crops/hands_03.jpg",
+   "what": "The hand on the brown blanket is one pointed oval with a few lines, no fingers and no wrist, and looks like a bean or a slit in the cloth. The youngest girl's fingers are four separate round beads on the hem.",
+   "severity": "nit",
+   "sure": "high"
+  }
+ ]
+}
