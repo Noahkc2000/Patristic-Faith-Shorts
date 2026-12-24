@@ -1,0 +1,63 @@
+--- a/src/engine/words/WordsStd.ts
++++ b/src/engine/words/WordsStd.ts
+@@ -35,6 +35,27 @@
+   if (b.x + b.w > right + 1) return {ok: false, why: b.y + b.h > TEXT_SAFE.buttonsFrom ? 'under the buttons (right 15 %)' : 'too close to the right edge'};
+   return {ok: true};
+ };
++/* PHONE TRUTH (2026-12-24, skill phone-screen). ADDITIONS ONLY: nothing above changes, so finished videos lay out and
++   check as they did. The true cover shapes of the YouTube Shorts player, for NEW layouts and for a kit "phone mode".
++   The numbers are worked out in tools/phone/geometry.py; `npx tsx tools/qa_words.ts` checks that the two agree. */
++/** One frame pixel on the commonest iPhone (6.1 inch: 982 of our 1080 px are on the glass), and a middle viewing distance. */
++export const PHONE_2026 = {mmPerPx: 0.0663, viewCm: 33, tableDate: '2026-12-24'} as const;
++/** Where a word may sit on every phone in the table: 90 px from each side (tall phones cut the sides off), below the
++    clock strip, out of the top right icons, left of the button column from y 640 down, above the title block. */
++export const PHONE_SAFE = {left: 90, rightAbove: 990, top: 170, cornerX: 793, cornerY: 253, right: 870, buttonsFrom: 640, bottom: 1492} as const;
++export const inPhoneSafe = (b: Box): {ok: boolean; why?: string} => {
++  const S = PHONE_SAFE;
++  if (b.x < 0 || b.y < 0 || b.x + b.w > 1080 || b.y + b.h > 1920) return {ok: false, why: 'cut off by the edge of the frame'};
++  if (b.x < S.left - 1) return {ok: false, why: 'cut off at the left on tall phones (keep 90 px)'};
++  if (b.x + b.w > S.rightAbove + 1) return {ok: false, why: 'cut off at the right on tall phones (keep 90 px)'};
++  if (b.y < S.top - 1) return {ok: false, why: 'under the clock strip (above y 170)'};
++  if (b.y < S.cornerY - 1 && b.x + b.w > S.cornerX + 1) return {ok: false, why: 'under the search and menu icons (right of x 793 above y 253)'};
++  if (b.y + b.h > S.buttonsFrom + 1 && b.x + b.w > S.right + 1) return {ok: false, why: "under YouTube's button column (right of x 870 from y 640 down)"};
++  if (b.y + b.h > S.bottom + 1) return {ok: false, why: 'under the channel name and title (below y 1492)'};
++  return {ok: true};
++};
++/** The smallest capital heights by the eye at 30 to 36 cm (skill phone-screen, EYE.md): only label and note differ from MIN_CAP. */
++export const MIN_CAP_PHONE: Record<TextRole, number> = {...MIN_CAP, label: 32, note: 26};
+ export const overlap = (a: Box, b: Box) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+ 
+ /* ------------------------------------------------------------------ 3. how long words need ------------------------------------------------------------------ */
+--- a/tools/qa_words.ts
++++ b/tools/qa_words.ts
+@@ -6,7 +6,7 @@
+ import path from 'path';
+ import {buildChunks} from '../src/components/Captions';
+ import {Timeline, Word} from '../src/lib/timing';
+-import {CAP_RATIO, LIVE_MAX, MIN_CAP, PHONE, TEXT_SAFE, VERSE, autoKeep, capOf, capOnPhone, fontFor, inTextSafe, itemStrength, liveItems, readTime, splitNames, verseExcerpt, verseLighting, verseSize, wordTimes} from '../src/engine/words/WordsStd';
++import {CAP_RATIO, LIVE_MAX, MIN_CAP, MIN_CAP_PHONE, PHONE, PHONE_2026, PHONE_SAFE, TEXT_SAFE, inPhoneSafe, VERSE, autoKeep, capOf, capOnPhone, fontFor, inTextSafe, itemStrength, liveItems, readTime, splitNames, verseExcerpt, verseLighting, verseSize, wordTimes} from '../src/engine/words/WordsStd';
+ 
+ const say = process.argv.includes('--say');
+ let pass = 0, fail = 0; const fails: string[] = [], warns: string[] = [];
+@@ -107,6 +107,21 @@
+   ok(wordTimes(tl, 'first', 9).length === 0, 'a time that does not exist gives nothing, not a wrong one'); }
+ 
+ /* 8. the checker (python) holds the same numbers */
++// PHONE TRUTH additions (2026-12-24): the new numbers agree with tools/phone/geometry.py, and the old ones did not move
++{ const Z = JSON.parse(fs.readFileSync('tools/phone/cover_zones.json', 'utf8')) as {keepout_px: {name: string; rect: number[]}[]; worst_px: {name: string; rect: number[]}[]};
++  const k = (L: {name: string; rect: number[]}[], n: string) => L.find((q) => q.name.includes(n))!.rect;
++  ok(PHONE_SAFE.left === Math.round(k(Z.worst_px, 'left edge')[2]) && PHONE_SAFE.rightAbove === Math.round(k(Z.worst_px, 'right edge')[0]), `phone safe: the sides are the table's (${k(Z.worst_px, 'left edge')[2]} / ${k(Z.worst_px, 'right edge')[0]})`);
++  ok(PHONE_SAFE.top === Math.round(k(Z.keepout_px, 'clock')[3]), `phone safe: the clock strip is the table's (${k(Z.keepout_px, 'clock')[3]})`);
++  ok(Math.abs(PHONE_SAFE.cornerX - k(Z.keepout_px, 'search')[0]) <= 1 && Math.abs(PHONE_SAFE.cornerY - k(Z.keepout_px, 'search')[3]) <= 1, `phone safe: the top right corner is the table's (${k(Z.keepout_px, 'search')[0]}, ${k(Z.keepout_px, 'search')[3]})`);
++  ok(PHONE_SAFE.right <= k(Z.worst_px, 'button')[0] && PHONE_SAFE.right >= k(Z.worst_px, 'button')[0] - 12, `phone safe: words end left of the button column on every phone (${k(Z.worst_px, 'button')[0]})`);
++  ok(Math.abs(PHONE_SAFE.buttonsFrom - k(Z.worst_px, 'button')[1]) <= 6, `phone safe: the button column's top is the table's (${k(Z.worst_px, 'button')[1]})`);
++  ok(Math.abs(PHONE_SAFE.bottom - k(Z.keepout_px, 'title')[1]) <= 1, `phone safe: the title block is the table's (${k(Z.keepout_px, 'title')[1]})`);
++  ok(inPhoneSafe({x: 90, y: 1190, w: 780, h: 96}).ok, 'phone safe: the caption band, 780 px wide from x 90, is clear');
++  ok(!inPhoneSafe({x: 44, y: 900, w: 300, h: 60}).ok && inTextSafe({x: 44, y: 900, w: 300, h: 60}).ok, 'phone safe: a word 44 px from the left edge is cut off on tall phones (the old box passes it)');
++  ok(!inPhoneSafe({x: 700, y: 180, w: 250, h: 60}).ok && inTextSafe({x: 700, y: 180, w: 250, h: 60}).ok, 'phone safe: a label in the top right corner is under the icons (the old box passes it)');
++  ok(!inPhoneSafe({x: 560, y: 700, w: 340, h: 80}).ok && inTextSafe({x: 560, y: 700, w: 340, h: 80}).ok, 'phone safe: a word that ends at x 900 at y 700 to 780 is inside the button column of the worst case (the old box passes it)');
++  ok(MIN_CAP_PHONE.label === 32 && MIN_CAP_PHONE.note === 26 && (Object.keys(MIN_CAP) as (keyof typeof MIN_CAP)[]).every((r) => MIN_CAP_PHONE[r] >= MIN_CAP[r]), 'phone sizes: label 32, note 26, nothing smaller than the standard');
++  ok(Math.abs(PHONE_2026.mmPerPx * 982 - 65.1) < 0.2, 'a 6.1 inch iPhone shows 982 of our 1080 px on 65 mm of glass'); }
+ { const py = fs.readFileSync('tools/qa_text_size.py', 'utf8'), m = /MIN_CAP = \{([^}]+)\}/.exec(py);
+   const got: Record<string, number> = {}; (m?.[1] ?? '').split(',').forEach((kv) => { const [k, v] = kv.split(':'); got[k.replace(/['\s]/g, '')] = Number(v); });
+   for (const role of Object.keys(MIN_CAP) as (keyof typeof MIN_CAP)[]) ok(got[role] === MIN_CAP[role], `the checker's smallest ${role} size matches the standard (${got[role]} / ${MIN_CAP[role]})`); }

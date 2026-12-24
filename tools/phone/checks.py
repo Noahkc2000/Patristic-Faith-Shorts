@@ -19,7 +19,7 @@ What is checked, and against what:
 
 Sources for every threshold: docs/research/TOPTIER_2026-12/01_PHONE_TRUTH_RESEARCH.md. Skill: .claude/skills/phone-screen/.
 """
-import json, math, os
+import json, math, os, subprocess
 from collections import defaultdict
 import numpy as np
 import cv2
@@ -35,7 +35,7 @@ GLARE_ROOM = eye.PLACES['indoors'][0] * eye.REFLECT / math.pi / eye.PLACES['indo
 ROLE_ORDER = ['headline', 'key', 'caption', 'verse', 'label', 'ref', 'note']
 LINE_ROLES = ('ref', 'note')     # the words kit reports the box of the whole LINE for these two
 BUSY = 6.0                       # mean change of a region over two frames, in levels of 255: above this the moment is a cut, a swap or fast movement
-SMALL_ONLY = ' (only on the smallest iPhones, the SE and mini classes: clear on a 6.1 inch iPhone and larger)'
+SMALL_ONLY = ' (only on the smallest iPhones, the SE and mini classes, where the layout is worked out and not measured: clear on a 6.1 inch iPhone and larger)'
 WORST_WHO = 'an iPhone SE with a two-line title and a label row, or a tall Android phone'
 _K1 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (3, 3)); _K2 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)); _K5 = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11))
 
@@ -146,21 +146,59 @@ def load_probe(path):
 def _rest(a):
     """The size at REST: a word that slams in is bigger for a few frames."""
     caps = sorted(s['cap'] for s in a['samples']); c0 = caps[len(caps) // 2]
-    a['cap'] = c0; a['rest'] = [s for s in a['samples'] if abs(s['cap'] - c0) <= 0.03 * c0 + 0.5] or a['samples']
+    a['cap'] = c0
+    if a.get('src') == 'ocr':
+        # The reader's box and size are ESTIMATES that move from frame to frame (measured on one still label: x 42 to 46,
+        # capitals 30 to 35 px). So every sighting counts, and a text that stands still is judged on its MIDDLE box: its
+        # verdict then does not hang on one frame's jitter (the same label was a failed row in the run of the whole video
+        # and a warning in a run of some of its seconds, 2026-12-24).
+        S = a['samples']; a['rest'] = S; raw = [s.get('raw', s['box']) for s in S]
+        med = [sorted(b[i] for b in raw)[len(raw) // 2] for i in (0, 1)] + [sorted(b[0] + b[2] for b in raw)[len(raw) // 2], sorted(b[1] + b[3] for b in raw)[len(raw) // 2]]
+        if len(S) > 1 and all(abs(b[0] - med[0]) <= 6 and abs(b[1] - med[1]) <= 6 and abs(b[0] + b[2] - med[2]) <= 8 and abs(b[1] + b[3] - med[3]) <= 8 for b in raw):
+            for s, b in zip(S, raw): s['raw'] = b; s['box'] = [med[0], med[1], med[2] - med[0], med[3] - med[1]]
+        return
+    a['rest'] = [s for s in a['samples'] if abs(s['cap'] - c0) <= 0.03 * c0 + 0.5] or a['samples']
+
+
+def _plateaus(a):
+    """A text that is drawn at one size and then, somewhere else, at another is TWO appearances (a label that comes back
+    bigger after a cut; the same word in two captions in a row): split where the size settles on a new value AND the text
+    jumps to a new place. Unsplit, the size "at rest" was the commoner of the two and the other stretch was thrown away as
+    if it were a slam-in: a caption word 31 px under the button column for half a second was missed that way (Nicholas,
+    "KNOW WHO TO" straight after "FATHER HAS TO"). A pop or a slam stays with the stretch it leads into."""
+    S = a['samples']
+    if len(S) < 6: return [a]
+    runs, i = [], 0
+    while i < len(S):
+        j = i + 1
+        while j < len(S) and abs(S[j]['cap'] - S[i]['cap']) <= 0.03 * S[i]['cap'] + 0.5: j += 1
+        runs.append((i, j)); i = j
+    long_ = [r for r in runs if r[1] - r[0] >= 3]
+    cuts = []
+    for (i0, j0), (i1, j1) in zip(long_, long_[1:]):
+        p, q = S[j0 - 1]['box'], S[i1]['box']; far = 0.25 * max(8.0, S[j0 - 1]['cap'])
+        if abs((p[0] + p[2] / 2) - (q[0] + q[2] / 2)) > far or abs((p[1] + p[3] / 2) - (q[1] + q[3] / 2)) > far: cuts.append(j0)
+    if not cuts: return [a]
+    out, s0 = [], 0
+    for c in cuts + [len(S)]:
+        out.append(dict(a, samples=S[s0:c])); s0 = c
+    return out
 
 
 def appearances(texts, every, fps, dur):
-    """One record for every time a text is on screen: [dict(role, text, g, src, samples=[dict(f, t, box, cap, live, op)])]."""
+    """One record for every time a text is on screen: [dict(role, text, g, src, samples=[dict(f, t, box, cap, live, op)])].
+    A caption word belongs to its CAPTION: the same word in the next caption is another appearance."""
     apps, open_ = [], {}
     for f in sorted(texts):
         if f / fps > dur + 0.05: break
-        seen = defaultdict(int)
+        seen = defaultdict(int); chunk = ' '.join(it['text'] for it in texts[f] if it['role'] == 'caption')
         for it in texts[f]:
-            k0 = (it['role'], it['g'], it['text']); key = k0 + (seen[k0],); seen[k0] += 1
+            k0 = (it['role'], it['g'], it['text']) + ((chunk,) if it['role'] == 'caption' else ()); key = k0 + (seen[k0],); seen[k0] += 1
             a = open_.get(key)
             if a is None or f - a['samples'][-1]['f'] > every * 2 + 0.5:
                 a = dict(role=it['role'], text=it['text'], g=it['g'], src='probe', samples=[]); open_[key] = a; apps.append(a)
             a['samples'].append(dict(f=f, t=f / fps, box=it['box'], cap=it['cap'], live=it['live'], op=it['op']))
+    apps = [b for a in apps for b in _plateaus(a)]
     for a in apps: _rest(a)
     return apps
 
@@ -197,6 +235,55 @@ def group_ocr(by_f, step_f, fps):
         open_ = nxt + [a for a in open_ if all(a is not b for b in nxt) and f - a['samples'][-1]['f'] <= step_f * 1.5]
     for a in apps: _rest(a)
     return apps
+
+
+# ------------------------------------------------------------------ a second look ------------------------------------------------------------------
+LOOK_STEP, LOOK_MAX = 0.1, 16      # seconds between the frames of a second look; second looks in one run (each reads four frames)
+
+def _held(ts):
+    """Words read off the picture: is this list of sighting times a stay of 0.3 s or more? Two sightings 0.29 s or more
+    apart, or three or more inside one second look (0.1 s apart: the probe path's own rule of three reports in a row)."""
+    ts = sorted(ts); return len(ts) >= 2 and (ts[-1] - ts[0] >= 0.29 or (len(ts) >= 3 and ts[-1] - ts[0] >= 0.19))
+
+def _regular(a):
+    """How many of a text's samples come from the regular pass (a second look adds extra ones)."""
+    return sum(1 for s in a['samples'] if not s.get('extra'))
+
+def _sightings(video, size, fps, dur, t, find, memo):
+    """Read the frames 0.1 and 0.2 s before and after t. find(items) -> the item that is the same text, or None.
+    Returns [(time, frame number, item)] for the frames in which it is there."""
+    out = []
+    for k in (-2, -1, 1, 2):
+        tt = t + k * LOOK_STEP
+        if tt < 0 or tt > dur - 1.5 / fps: continue
+        f = int(round(tt * fps))
+        if f not in memo:
+            try: memo[f] = ocr_items(media.grab(video, max(0.0, f / fps - 0.012), size), 0.5, 0.6) or []
+            except Exception: memo[f] = []
+        it = find(memo[f])
+        if it is not None: out.append((f / fps, f, it))
+    return out
+
+def _same(text, box):
+    return lambda items: next((it for it in items if iou(it['box'], box) > 0.3 and ocr.same_words(text, it['text']) > 0.6), None)
+
+def second_looks(apps, video, size, fps, dur, memo=None, budget=None):
+    """A text the reader saw under a cover in ONE sample is looked at again, 0.1 and 0.2 s either side, so that its
+    verdict does not hang on where the samples happened to fall (found 2026-12-24: the same label was a failed row in a
+    run that started at 8.8 s and only a warning in the run of the whole video). Three sightings in a row = on screen
+    for 0.3 s. Marks the text: a['looked'] = sightings found, or -1 when the limit of second looks was reached."""
+    memo = {} if memo is None else memo; budget = [LOOK_MAX] if budget is None else budget
+    for a in apps:
+        if a['src'] != 'ocr' or a.get('looked') is not None: continue
+        lose = lose_px(a['cap']); deep = [s for s in a['samples'] if any(d >= lose for _, d, _ in zone_hits(s['box'], 'iphones'))]
+        if len(deep) != 1: continue
+        if budget[0] <= 0: a['looked'] = -1; continue
+        budget[0] -= 1; s0 = deep[0]; have = {s['f'] for s in a['samples']}
+        got = _sightings(video, size, fps, dur, s0['t'], _same(a['text'], s0['box']), memo)
+        for t, f, it in got:
+            if f not in have: a['samples'].append(dict(f=f, t=t, box=it['box'], cap=it['cap'], live=1, op=1.0, extra=True))
+        a['samples'].sort(key=lambda s: s['f']); a['looked'] = len(got); _rest(a)
+    return memo
 
 
 def zone_words(frame, kit, scale=0.5):
@@ -345,14 +432,20 @@ def cover_eval(apps, rep, step_t, frame_at=None):
             for nm, d, _ in zone_hits(b, 'worst'):
                 if d >= lose: wdeep[nm].append((s, d, b))
         need = 2 if a['src'] == 'ocr' else max(1, int(math.ceil(0.3 / step_t - 1e-6)))
-        long_enough = lambda lst: len(lst) >= need or (a['src'] == 'probe' and len(lst) == len(rest))
+        if a['src'] == 'ocr': long_enough = lambda lst: _held([q[0]['t'] for q in lst])
+        else: long_enough = lambda lst: len(lst) >= need or len(lst) == len(rest)
         hit = False
         for nm, lst in deep.items():
             s, d, b = max(lst, key=lambda q: q[1]); secs = len(lst) * step_t; so = SMALL_ONLY if _small_only(b, nm) else ''
+            if a['src'] == 'ocr':
+                ts = sorted(q[0]['t'] for q in lst); gaps = [v - u for u, v in zip(ts, ts[1:])]; secs = ts[-1] - ts[0] + (min(gaps) if gaps else 0.0)
             if long_enough(lst):
                 rep.fail('COVER', f'{_name(a)} at {lst[0][0]["t"]:.1f} s is {_where(nm)} for {secs:.1f} s ({d:.0f} px of it; half a letter is {lose:.0f} px){so}', t=s['t'], box=b); hit = True
             elif a['src'] == 'ocr':
-                rep.warn('COVER', f'{_name(a)} at {lst[0][0]["t"]:.1f} s is {_where(nm)} (seen once, {d:.0f} px of it){so}', t=s['t'], box=b); hit = True
+                lk = a.get('looked')
+                how = ('seen once' if lk is None else 'seen once, and not looked at again: the limit of second looks was reached' if lk < 0
+                       else f'on screen for about {LOOK_STEP * len(lst):.1f} s: seen in {len(lst)} of 5 looks {LOOK_STEP} s apart')
+                rep.warn('COVER', f'{_name(a)} at {lst[0][0]["t"]:.1f} s is {_where(nm)} ({how}; {d:.0f} px of it){so}', t=s['t'], box=b); hit = True
         if hit: continue
         for nm, lst in touch.items():
             if not long_enough(lst): continue
@@ -386,7 +479,7 @@ def cover_eval(apps, rep, step_t, frame_at=None):
 def size_eval(apps, rep):
     by = defaultdict(list); table = []
     for a in apps:
-        if a['src'] == 'ocr' and len(a['samples']) < 2: continue          # read off the picture once: not sized
+        if a['src'] == 'ocr' and _regular(a) < 2: continue                # read off the picture once: not sized
         by[a['role']].append(a)
     for role in ROLE_ORDER + sorted(set(by) - set(ROLE_ORDER)):
         lst = by.get(role)
@@ -416,7 +509,7 @@ def contrast_eval(apps, rep):
     for a in apps:
         tried = [s for s in a['samples'] if s.get('tried') and s.get('con')]
         if not tried: continue
-        if a['src'] == 'ocr' and len(a['samples']) < 2: continue      # read off the picture once: a word caught while it fades in, or a misreading
+        if a['src'] == 'ocr' and _regular(a) < 2: continue            # read off the picture once: a word caught while it fades in, or a misreading
         mods = sorted(s['con']['mod'] for s in tried); mod = mods[(len(mods) - 1) // 2]
         mws = sorted(s['con'].get('modw', s['con']['mod']) for s in tried); modw = mws[(len(mws) - 1) // 2]
         good = sorted([s for s in tried if s['con'].get('found')], key=lambda s: s['con']['worst'])
@@ -786,13 +879,34 @@ def write_md(path, video, rep):
 
 
 # ------------------------------------------------------------------ the whole check ------------------------------------------------------------------
-def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet=True, out=None, md=None):
-    """Run every phone check on a finished video. Returns the Report (rep.fails, rep.warns, rep.rows, rep.data)."""
+def still_clip(picture, out):
+    """ONE picture (a still of frame 0, a rough first frame) as a 1.5 s clip the checks can read. Refuses a picture that is not 9:16."""
+    from PIL import Image
+    with Image.open(picture) as im: w, h = im.size
+    if abs(w / h - W / H) > 0.012: raise ValueError(f'the picture is {w} x {h}: the phone check needs a 9:16 picture, such as 1080 x 1920')
+    os.makedirs(out, exist_ok=True); clip = os.path.join(out, 'still.mp4')
+    subprocess.run([media.FFMPEG, '-v', 'error', '-y', '-loop', '1', '-t', '1.5', '-i', picture, '-vf', f'scale={W}:{H}:flags=lanczos', '-r', '30', '-pix_fmt', 'yuvj420p',
+                    '-colorspace', 'bt470bg', '-c:v', 'libx264', '-crf', '10', '-preset', 'veryfast', clip], check=True)
+    return clip
+
+
+def run_still(picture, say=_say, out=None, scan=True, sheet=True, probe_path=None, md=None):
+    """The phone check on ONE picture: the covers, the sizes, the contrast and how dark it is. Nothing about the file,
+    about movement or about what YouTube's streams keep."""
+    base = os.path.splitext(os.path.basename(picture))[0]; out = out or media.out_dir(base + '_still')
+    return run(still_clip(picture, out), probe_path, yt=False, scan=scan, say=say, sheet=sheet, out=out, md=md, still=picture)
+
+
+def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet=True, out=None, md=None, still=None):
+    """Run every phone check on a finished video. Returns the Report (rep.fails, rep.warns, rep.rows, rep.data).
+    still = the path of the ONE picture this clip was made from (see run_still): no file rows, no YouTube stand-in."""
     P = media.probe(video); fps = P['fps'] or 30.0; dur = P['dur']; rep = Report(say)
     base = os.path.splitext(os.path.basename(video))[0]; out = out or media.out_dir(base); os.makedirs(out, exist_ok=True)
     size = None if (P['w'], P['h']) == (W, H) else (W, H)
-    say(f'PHONE CHECK  {os.path.basename(video)}  ({dur:.1f} s, {P["w"]} x {P["h"]}, {fps:.0f} frames a second)')
-    file_eval(P, rep, size)
+    if still: say(f'PHONE CHECK of ONE PICTURE  {os.path.basename(still)}  (covers, sizes, contrast and darkness; nothing about movement, the file or YouTube\'s streams)'); yt = False
+    else:
+        say(f'PHONE CHECK  {os.path.basename(video)}  ({dur:.1f} s, {P["w"]} x {P["h"]}, {fps:.0f} frames a second)')
+        file_eval(P, rep, size)
 
     # ---- where do the words come from?
     pr, src_kind, reader = None, None, ocr.engine_name()
@@ -813,13 +927,13 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
     if src_kind is None:
         if reader:
             src_kind = 'ocr'
-            rep.info('READER', f'words read off the picture by {reader}, twice a second' + (' (the probe file holds no text reports)' if pr else '')
+            rep.info('READER', f'words read off the picture by {reader}, {"once" if quick else "three times"} a second' + (' (the probe file holds no text reports)' if pr else '')
                                + ': sizes are estimates, and words the reader cannot read are not checked at all')
         else:
             rep.warn('NOT RUN', 'the WORDS in this video were not checked: no probe file with text reports was given and no reader is installed. ' + ocr.HOW_TO)
     every = pr['every'] if pr else 3
     if src_kind == 'probe': step_f = every * (2 if quick else 1)
-    else: step_f = max(every, int(round(fps / (1.0 if quick else 2.0) / every)) * every)
+    else: step_f = max(every, int(round(fps / (1.0 if quick else 3.0) / every)) * every)     # 0.3 s: a text on screen for a third of a second is always seen at least once
     sfps = fps / step_f; step_t = step_f / fps
 
     apps, sched = [], defaultdict(list)
@@ -860,7 +974,9 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
                 if reg.size < 600: continue
                 yy = media.lin_lum(reg[::2, ::2])   # lo = the ink of the features (darkest 3 %), hi = the skin
                 faces[hd['rid']].append(dict(f=f, t=t, w=hd['w'], face=hd['face'], lo=float(np.percentile(yy, 3)), p50=float(np.percentile(yy, 50)), hi=float(np.percentile(yy, 80))))
-    if src_kind == 'ocr': apps = group_ocr(ocr_by_f, step_f, fps)
+    look_memo, look_left = {}, [LOOK_MAX]
+    if src_kind == 'ocr':
+        apps = group_ocr(ocr_by_f, step_f, fps); second_looks(apps, video, size, fps, dur, look_memo, look_left)
 
     # ---- the verdicts
     if apps:
@@ -886,9 +1002,15 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
             tail = (tr['hits'][-1][0] - tr['hits'][-2][0]) / fps if n >= 2 else 0.0
             msg = (f'words in the picture that the words kit did not draw, "{_short(tr["text"])}", are {_where(nm)} at {f0 / fps:.1f} s '
                    f'({d:.0f} px of them; half a letter is {lose_px(tr["cap"]):.0f} px)')
-            if n >= 2 and tr['conf'] >= 0.7: rep.fail('COVER', msg + f' and stay for {(tr["hits"][-1][0] - f0) / fps + tail:.1f} s', t=f0 / fps, box=b0)
-            elif n >= 2: rep.warn('COVER', msg + f' and stay for {(tr["hits"][-1][0] - f0) / fps + tail:.1f} s (the reader was not sure of the words: look at the crop)', t=f0 / fps, box=b0)
-            else: rep.warn('COVER', msg + ' (seen in one sample)', t=f0 / fps, box=b0)
+            held, stay, once = n >= 2, (tr['hits'][-1][0] - f0) / fps + tail, ' (seen in one sample)'
+            if n == 1 and look_left[0] > 0:                 # seen in ONE sample of the scan: look again 0.1 and 0.2 s either side
+                look_left[0] -= 1; got = _sightings(video, size, fps, dur, f0 / fps, _same(tr['text'], b0), look_memo)
+                ts = sorted([f0 / fps] + [g[0] for g in got]); tr['conf'] = max([tr['conf']] + [g[2].get('conf', 0.0) for g in got])
+                held = _held(ts); stay = ts[-1] - ts[0] + LOOK_STEP; once = f' (on screen for about {LOOK_STEP * len(ts):.1f} s: seen in {len(ts)} of 5 looks {LOOK_STEP} s apart)'
+            more = '' if n >= 2 else ' or more'
+            if held and tr['conf'] >= 0.7: rep.fail('COVER', msg + f' and stay for {stay:.1f} s{more}', t=f0 / fps, box=b0)
+            elif held: rep.warn('COVER', msg + f' and stay for {stay:.1f} s{more} (the reader was not sure of the words: look at the crop)', t=f0 / fps, box=b0)
+            else: rep.warn('COVER', msg + once, t=f0 / fps, box=b0)
     if apps:
         rep.data['size'] = size_eval(apps, rep)
         rep.data['contrast'] = contrast_eval(apps, rep)
@@ -906,12 +1028,12 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
               open(js, 'w', encoding='utf-8'), indent=1, default=float)
     write_md(md or os.path.join(out, 'phone_check.md'), video, rep)
     rep.result, rep.json, rep.evidence, rep.crops, rep.words_from, rep.apps = res, js, ev, cr, src_kind, apps
-    say(f'RESULT  PHONE CHECK: {res}  ({len(rep.fails)} to fix, {len(rep.warns)} to look at' + ('; the words were NOT checked' if src_kind is None else '') + ')'
+    say(f'RESULT  PHONE CHECK{" of one picture" if still else ""}: {res}  ({len(rep.fails)} to fix, {len(rep.warns)} to look at' + ('; the words were NOT checked' if src_kind is None else '') + ')'
         + (f'   pictures: {ev}' if ev else '') + (f'   crops: {cr}' if cr else '') + f'   numbers: {js}')
     return rep
 
 
-def ui_zone_scan(video, every=0.5, min_conf=0.6, say=_say):
+def ui_zone_scan(video, every=0.3, min_conf=0.6, say=_say):
     """The UI-zone check alone (tools/qa_ui_zone.py): read the words in the picture and name those under the app's furniture."""
     P = media.probe(video); fps = P['fps'] or 30.0; rep = Report(say)
     size = None if (P['w'], P['h']) == (W, H) else (W, H)
@@ -921,9 +1043,10 @@ def ui_zone_scan(video, every=0.5, min_conf=0.6, say=_say):
         say('RESULT  UI-ZONE CHECK: NOT RUN'); return rep
     step_f = max(1, int(round(fps * every))); by_f = {}
     for i, (t, fr) in enumerate(media.stream(video, fps=fps / step_f, size=size)): by_f[i * step_f] = ocr_items(fr, 0.5, min_conf) or []
-    apps = group_ocr(by_f, step_f, fps)
+    apps = group_ocr(by_f, step_f, fps); memo = second_looks(apps, video, size, fps, P['dur'])
     n_cap = cover_eval(apps, rep, step_f / fps)
-    rep.info('COVER', f'{len(apps)} lines of words read by {ocr.engine_name()} in {len(by_f)} samples, one every {every} s')
+    rep.info('COVER', f'{len(apps)} lines of words read by {ocr.engine_name()} in {len(by_f)} samples, one every {every} s'
+                      + (f'; {len(memo)} more frames read for a second look at words seen once under a cover' if memo else ''))
     if n_cap: rep.info('COVER', f'{n_cap} caption line(s) reach under the title block of the worst case ({WORST_WHO})')
     rep.result = 'FAIL' if rep.fails else 'PASS'; rep.apps = apps
     say(f'RESULT  UI-ZONE CHECK: {rep.result}  ({len(rep.fails)} to fix, {len(rep.warns)} to look at)')

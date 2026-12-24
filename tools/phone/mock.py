@@ -29,6 +29,14 @@ def _icon(d, kind, cx, cy, r, col=(255, 255, 255, 255)):
     elif kind == 'remix':
         d.polygon([(cx + r * 0.25, cy - r), (cx - r * 0.75, cy + r * 0.15), (cx - r * 0.05, cy + r * 0.15), (cx - r * 0.3, cy + r),
                    (cx + r * 0.75, cy - r * 0.2), (cx + r * 0.05, cy - r * 0.2)], fill=col)
+    elif kind == 'save':
+        d.polygon([(cx - r * 0.62, cy - r), (cx + r * 0.62, cy - r), (cx + r * 0.62, cy + r), (cx, cy + r * 0.42), (cx - r * 0.62, cy + r)], fill=col)
+    elif kind == 'bag':
+        d.rounded_rectangle([cx - r * 0.85, cy - r * 0.45, cx + r * 0.85, cy + r], radius=r * 0.2, fill=col)
+        d.arc([cx - r * 0.45, cy - r, cx + r * 0.45, cy + r * 0.1], 180, 360, fill=col, width=w + 1)
+    elif kind == 'cast':
+        d.rounded_rectangle([cx - r, cy - r * 0.75, cx + r, cy + r * 0.75], radius=r * 0.18, outline=col, width=w)
+        d.rectangle([cx - r * 1.05, cy + r * 0.15, cx - r * 0.35, cy + r * 0.85], fill=col)
     elif kind == 'search':
         d.ellipse([cx - r * 0.85, cy - r * 0.85, cx + r * 0.45, cy + r * 0.45], outline=col, width=w)
         d.line([(cx + r * 0.28, cy + r * 0.28), (cx + r * 0.9, cy + r * 0.9)], fill=col, width=w + 1)
@@ -87,11 +95,11 @@ def ui_layer(dev, ui='typical', SS=2, title=None, clear=False, paused=False):
     if not clear:
         iy = P(top + U['top_icon_cy']); ih = U['top_icon'] / 2
         _icon(d, 'search', P(W - U['top_icons_w'] + ih), iy, P(11)); _icon(d, 'dots', P(W - U['top_icons_r'] - ih), iy, P(12))
-        if ui == 'worst': _icon(d, 'back', P(U['back_w'] - ih), iy, P(11))
+        if ui == 'worst': _icon(d, 'back', P(U['back_w'] - ih), iy, P(11)); _icon(d, 'cast', P(W - U['top_cast_w'] + ih), iy, P(10))
     # 4. the button column
     if not clear:
-        rx = P(W - U['rail_w'] / 2 - 4); items = [('heart', '12K'), ('comment', '345'), ('share', 'Share'), ('remix', 'Remix')]
-        if ui == 'worst': items = [('heart', '12K'), ('dots', 'Dislike')] + items[1:]
+        rx = P(W - U['rail_w'] / 2 - 4); items = [('heart', '12K'), ('comment', '345'), ('save', 'Save'), ('share', 'Share'), ('remix', 'Remix')]     # the six of October 2026: these five and the sound tile
+        if ui == 'worst': items = items[:3] + [('bag', 'Shop')] + items[3:]
         y0 = area_h - (U['rail_worst'] if ui == 'worst' else U['rail_typ'])
         pitch = (area_h - U['rail_gap'] - 40 - 8 - y0) / len(items)
         for i, (kind, lab) in enumerate(items):
@@ -251,11 +259,19 @@ def diagram(frame_rgb=None, h=1280):
         for j, t in enumerate(r): d.text((cx[j], y + i * fnt.size * 1.9), t, font=media.font(fnt.size, i == 0), fill=cols[j] if i == 0 or j == 0 else INK)
     y += int(len(rows) * fnt.size * 1.9 + fnt.size)
     notes = ['Red (new iPhones) = hidden on every tall iPhone since 2020 with a one-line title.', 'Every iPhone = the same plus the small 16:9 iPhone SE and the mini: the line the checks FAIL on.',
-             'Orange dashes (worst case) = a two-line title with a label row, one more button, tall Android phones.', 'Hatched = off the edge of the glass: tall phones fill the height and lose the sides.', '',
-             'What it means:', '1. Words must stay 90 px from each side (the old 44 px is cut off on tall phones).', '2. The button column reaches x 882 to 900, about 30 px further in than the old rule said.',
+             'Orange dashes (worst case) = a two-line title with a label row, one more button, a cast icon, tall Android phones.', 'Hatched = off the edge of the glass: tall phones fill the height and lose the sides.', '',
+             'What it means:', '1. Words must stay 90 px from each side (the old 44 px is cut off on tall phones).', f'2. The button column reaches in to x {zw["rail_x"]:.0f} to {zm["rail_x"]:.0f} and starts at y {zi["rail_y"]:.0f} on the smallest iPhone ({zm["rail_y"]:.0f} on the tall ones).',
              '3. The top right corner has two icons: no rule covered it.', '4. The bottom 22 % rule was right. The caption band (62 to 72 % down) is clear on every phone.', '',
-             'Source: tools/phone/geometry.py. It is a MODEL built from YouTube\'s own pictures of the player,', 'its web player and Apple\'s screen sizes. A screenshot from a real iPhone will make it exact.']
-    for i, t in enumerate(notes): d.text((x, y + i * fnt.size * 1.5), t, font=media.font(fnt.size, t.endswith(':')), fill=(70, 60, 50))
+             'Source: tools/phone/geometry.py. Set from two published measurements of the app on a 6.3 inch iPhone (October 2026) and Apple\'s screen sizes; other phone sizes are worked out. A screenshot from the owner\'s own iPhone will make it exact.']
+    def wrap(t, wmax):                                   # a note never runs off the picture's right edge
+        cur, got = '', []
+        for word in t.split(' '):
+            trial = (cur + ' ' + word).strip()
+            if not cur or d.textlength(trial, font=fnt) <= wmax: cur = trial
+            else: got.append(cur); cur = word
+        return got + [cur]
+    lines = [(seg, t.endswith(':')) for t in notes for seg in wrap(t, out.width - x - pad)]
+    for i, (t, bold) in enumerate(lines): d.text((x, y + i * fnt.size * 1.5), t, font=media.font(fnt.size, bold), fill=(70, 60, 50))
     return out
 
 # ---------------------------------------------------------------- the ruler: a test picture for the owner's phone ----------------------------------------------------------------

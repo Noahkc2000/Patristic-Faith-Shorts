@@ -2,12 +2,16 @@
 """PHONE CHECK: will this Short be SEEN and READ on an iPhone in the YouTube app? Numbers for every draft.
 
   python tools/qa_phone.py <video.mp4> [--probe out/qa/<Comp>_probe.json] [--name <video>] [--quick] [--no-youtube] [--no-scan]
+  python tools/qa_phone.py <picture.png>                           ONE picture: a still of frame 0 or a rough first frame, before the render
+  python tools/qa_phone.py <video.mp4> [--probe ...] --from 0 --to 3   only those seconds (times in the rows count from the start of the cut)
   python tools/qa_phone.py <video.mp4> [--probe ...] --prove      plant known faults in a copy and show that each one is caught
   python tools/qa_phone.py --self-test
 
 With the probe file (GL=angle node tools/probe_scene.mjs <Comp> --every 3) the check is exact: every kit text reports its
 job, its box and its capital height, and every rig reports its head. Without it the words are read off the picture by a
-machine reader: places are true, sizes are estimates, words the reader cannot read are not checked, faces are not checked.
+machine reader three times a second: places are true, sizes are estimates, words the reader cannot read are not checked,
+faces are not checked. A word the reader sees under a cover in ONE sample is looked at again 0.1 and 0.2 s either side,
+so the verdict does not hang on where the samples fell.
 
 What it checks (every row prints its numbers):
   COVER     words and readable faces under the TRUE cover shapes of the Shorts player, or cut off by the screen edge
@@ -83,8 +87,9 @@ EXPECT = [('COVER', ['UNDER BUTTONS', 'the button column'], ['the button column'
 
 
 # ------------------------------------------------------------------ made-up clips for the self-test ------------------------------------------------------------------
-def synth(path, kind):
-    """A short 1080 x 1920 clip and its probe: 'good' (nothing wrong), 'bad' (seven planted faults), 'dark' (a dim scene, then a nearly black one)."""
+def synth(path, kind, flash=None):
+    """A short 1080 x 1920 clip and its probe: 'good' (nothing wrong), 'bad' (seven planted faults), 'dark' (a dim scene, then a nearly black one).
+    flash = (first frame, frame after the last): a label under the button column in those frames only, NOT in the probe file."""
     n = {'good': 75, 'bad': 72, 'dark': 72}[kind]; rng = np.random.default_rng(3)
     yy = np.linspace(0, 1, H)[:, None, None]; bgf = np.array([70, 110, 190.0]) * (1 - yy) + np.array([205, 175, 125.0]) * yy
     base = Image.fromarray(np.clip(bgf + rng.normal(0, 2.0, (H, W, 1)), 0, 255).astype(np.uint8)); d = ImageDraw.Draw(base)
@@ -101,6 +106,8 @@ def synth(path, kind):
         its = [dict(i) for i in items]; arr = arr0
         if kind == 'bad' and 30 <= fr < 66:
             im = base.copy(); its.append(_txt(ImageDraw.Draw(im), 60 + 20 * (fr - 30), 340, 'MOVING WORD', 34, WHITE, 4)); arr = np.asarray(im)
+        if flash and flash[0] <= fr < flash[1]:
+            im = base.copy(); _txt(ImageDraw.Draw(im), 720, 1100, 'SALE NOW', 44, WHITE, 5); arr = np.asarray(im)
         if kind == 'dark': arr = (arr * (0.2 if fr < 36 else 0.07)).astype(np.uint8)
         if fr % 3 == 0: texts[str(fr)] = dict(vw=W, items=its); frames[str(fr)] = heads
         proc.stdin.write(arr.tobytes())
@@ -135,6 +142,41 @@ def self_test():
     chk('contrast: dark ink on parchment measures 7:1 or more (thin strokes lose some of their darkness to the softening)', c and c.get('found') and c['worst'] >= 7, c)
     fr, it = card((20, 22, 30), (158, 43, 34), 0, 44, 'RED WORD'); c = checks.text_contrast(fr, checks.tight(it['box']), it['cap'])
     chk('contrast: dark red words on a night picture fail the 3:1 least and fall under 2:1 outdoors in shade', c and c.get('found') and c['worst'] < 3 and c['shade'] < 2, c)
+
+    # ---- one word, two captions in a row: each is its own appearance (found on Nicholas v5, 2026-12-24)
+    def cap_frames(spec):
+        tx = {}
+        for f0, f1, words in spec:
+            for fr in range(f0, f1, 3): tx[fr] = [dict(role='caption', text=t, g='caption:' + t, box=[x0, 1190.0, x1 - x0, 104.0], cap=c, live=1, op=1.0) for t, x0, x1, c in words]
+        return tx
+    tx = cap_frames([(0, 21, [('FATHER', 110, 491, 62.3), ('HAS', 513, 715, 62.3), ('TO', 737, 870, 62.3)]),
+                     (21, 24, [('KNOW', 71, 432, 70.2), ('WHO', 453, 739, 70.2), ('TO', 760, 909, 70.2)]),
+                     (24, 39, [('KNOW', 55, 430, 72.8), ('WHO', 452, 748, 72.8), ('TO', 770, 925, 72.8)])])
+    ap = checks.appearances(tx, 3, 30, 2.0); tos = [a for a in ap if a['text'] == 'TO']
+    chk('probe: the same word in two captions in a row is two appearances', len(tos) == 2 and sorted(round(a['cap']) for a in tos) == [62, 73], [(a['text'], round(a['cap'], 1), len(a['samples'])) for a in ap])
+    rp = checks.Report(quiet); checks.cover_eval(ap, rp, 0.1)
+    chk('probe: the wider of the two, 31 px under the button column for half a second, is a failed row (it was missed before)',
+        rp.has('COVER', '"TO"', 'the button column', level='FAIL') and not rp.has('COVER', '"FATHER"'), [x['level'] + ' ' + x['msg'][:120] for x in rp.fails + rp.warns])
+    tx = cap_frames([(0, 21, [('NIGHT', 300, 520, 40.0)]), (21, 45, [('NIGHT', 700, 1000, 54.0)])])
+    for v in tx.values():
+        for it in v: it['role'] = 'label'; it['g'] = 'label:NIGHT'; it['box'][1] = 900.0; it['box'][3] = 60.0
+    ap = checks.appearances(tx, 3, 30, 2.0); rp = checks.Report(quiet); checks.cover_eval(ap, rp, 0.1)
+    chk('probe: a label that comes back bigger in another place is two appearances, and the one under the buttons is a failed row',
+        len(ap) == 2 and rp.has('COVER', 'NIGHT', 'the button column', level='FAIL'), [(a['text'], round(a['cap']), len(a['samples'])) for a in ap] + [x['msg'][:100] for x in rp.fails + rp.warns])
+    tx = cap_frames([(0, 3, [('SLAM', 380, 700, 120.0)]), (3, 6, [('SLAM', 400, 680, 100.0)]), (6, 45, [('SLAM', 420, 660, 90.0)])])
+    for v in tx.values():
+        for it in v: it['role'] = 'key'; it['g'] = 'key:SLAM'; it['box'][1] = 700.0
+    ap = checks.appearances(tx, 3, 30, 2.0)
+    chk('probe: a word that slams in (bigger for two samples, in place) stays ONE appearance at its size at rest', len(ap) == 1 and abs(ap[0]['cap'] - 90) < 1, [(a['text'], round(a['cap']), len(a['samples'])) for a in ap])
+
+    # ---- the reader's boxes jitter: a still label gets the same verdict whichever frames were read (found on Goliath, 2026-12-24)
+    seen = [(756, 44, 346, 40, 31.6), (759, 42, 350, 44, 34.8), (762, 40, 350, 44, 34.8), (765, 40, 350, 44, 34.8), (768, 42, 346, 38, 30.0), (771, 40, 348, 44, 34.8), (774, 40, 350, 44, 34.8)]
+    def verdict(pick):
+        a = dict(role='label', text='1SAMUEL17:40', g='ocr:1SAMUEL1740', src='ocr', samples=[dict(f=f, t=f / 30, box=[x, 606.0, w, h], cap=c, live=1, op=1.0) for f, x, w, h, c in pick])
+        checks._rest(a); rp = checks.Report(quiet); checks.cover_eval([a], rp, 0.3)
+        return 'FAIL' if rp.has('COVER', 'the left edge', level='FAIL') else 'WARN' if rp.has('COVER', 'the left edge', level='WARN') else 'none'
+    vs = [verdict(seen[0::3]), verdict(seen[1::3]), verdict(seen[2::3]), verdict(seen)]
+    chk('reader: a still label read at x 40 to 44 with capitals 30 to 35 px gets ONE verdict whichever frames were read', len(set(vs)) == 1 and vs[0] == 'FAIL', vs)
 
     # ---- made-up clips
     good, gp = synth(os.path.join(d, 'good.mp4'), 'good'); bad, bp = synth(os.path.join(d, 'bad.mp4'), 'bad'); dark, dp = synth(os.path.join(d, 'dark.mp4'), 'dark')
@@ -179,8 +221,32 @@ def self_test():
         chk('a probe file from another video is refused, and the words are read off the picture instead', r.has('READER', 'does not describe this video', level='WARN') and r.words_from == 'ocr', [x['msg'][:90] for x in r.warns])
         r = checks.ui_zone_scan(bad, say=quiet)
         chk('tools/qa_ui_zone.py engine: the same words under the title are a failed row', r.has('COVER', 'the channel name and title', level='FAIL'))
+        # a second look: the verdict must not hang on where the samples fall
+        fl6, _ = synth(os.path.join(d, 'flash6.mp4'), 'good', flash=(10, 27)); fl2, _ = synth(os.path.join(d, 'flash2.mp4'), 'good', flash=(16, 22))
+        r = checks.run(fl6, None, say=quiet, out=os.path.join(d, 'flash6'), yt=False, sheet=False)
+        chk('no probe: a label under the buttons for 0.57 s that ONE regular sample sees is looked at again and becomes a failed row',
+            r.has('COVER', 'SALE', 'the button column', level='FAIL'), [x['level'] + ' ' + x['msg'][:110] for x in r.fails + r.warns if x['kind'] == 'COVER'])
+        r = checks.run(fl2, None, say=quiet, out=os.path.join(d, 'flash2'), yt=False, sheet=False)
+        chk('no probe: the same label on screen for 0.2 s stays a warning that says how long it was there',
+            r.has('COVER', 'SALE', 'on screen for about', level='WARN') and not r.has('COVER', 'SALE', level='FAIL'), [x['level'] + ' ' + x['msg'][:110] for x in r.fails + r.warns if x['kind'] == 'COVER'])
+        r = checks.ui_zone_scan(fl6, say=quiet)
+        chk('tools/qa_ui_zone.py engine: the 0.57 s label is a failed row there too', r.has('COVER', 'SALE', 'the button column', level='FAIL'), [x['level'] + ' ' + x['msg'][:110] for x in r.fails + r.warns])
+        r = checks.run(fl6, gp, say=quiet, out=os.path.join(d, 'flash6_probe'), yt=False, sheet=False)
+        chk('with a probe: words the kit did not draw, seen in ONE sample of the scan, are looked at again and become a failed row',
+            r.has('COVER', 'did not draw', 'SALE', level='FAIL'), [x['level'] + ' ' + x['msg'][:110] for x in r.fails + r.warns if x['kind'] == 'COVER'])
+        # ONE picture
+        fr0 = media.grab(good, 0.5); p_ok = os.path.join(d, 'still_ok.png'); Image.fromarray(fr0).save(p_ok)
+        im = Image.fromarray(fr0); _txt(ImageDraw.Draw(im), 800, 235, 'TOP CORNER', 34, WHITE, 4); p_bad = os.path.join(d, 'still_bad.png'); im.save(p_bad)
+        r = checks.run_still(p_ok, say=quiet, out=os.path.join(d, 'still_ok'), sheet=False)
+        chk('one picture: a clean still has nothing to fix and no row about the file', not r.fails and not any(x['kind'] == 'FILE' for x in r.warns), [x['kind'] + ' ' + x['msg'][:90] for x in r.fails + r.warns])
+        r = checks.run_still(p_bad, say=quiet, out=os.path.join(d, 'still_bad'), sheet=False)
+        chk('one picture: a word under the two top right icons is a failed row', r.has('COVER', 'the search and menu icons', level='FAIL'), [x['level'] + ' ' + x['msg'][:110] for x in r.fails + r.warns if x['kind'] == 'COVER'])
+        p_43 = os.path.join(d, 'still_4x3.png'); Image.new('RGB', (1200, 900), (90, 90, 90)).save(p_43)
+        try: checks.run_still(p_43, say=quiet, out=os.path.join(d, 'still_4x3'), sheet=False); refused = False
+        except ValueError: refused = True
+        chk('one picture: a picture that is not 9:16 is refused', refused)
     else:
-        print('WARN  NOT RUN  four self-checks of the machine reader: none is installed. ' + ocr.HOW_TO, flush=True)
+        print('WARN  NOT RUN  eleven self-checks of the machine reader: none is installed. ' + ocr.HOW_TO, flush=True)
     real = ocr.engine_name; ocr.engine_name = lambda: None
     try:
         r = checks.run(good, None, say=quiet, out=os.path.join(d, 'good_noreader'), yt=False)
@@ -290,10 +356,16 @@ def main():
     if a.self_test: sys.exit(self_test())
     if not a.video: ap.print_help(); sys.exit(2)
     if not os.path.exists(a.video): print(f'FAIL  the video {a.video} does not exist'); sys.exit(1)
-    if a.prove: sys.exit(prove(a.video, a.probe))
     md = os.path.join(ROOT, 'docs', a.name, 'phone_check.md') if a.name else None
+    if media.is_image(a.video):
+        try: rep = checks.run_still(a.video, scan=not a.no_scan, sheet=not a.no_sheet, probe_path=a.probe, md=md)
+        except ValueError as e: print(f'FAIL  {e}'); sys.exit(1)
+        if G.stale_line(): print(G.stale_line())
+        sys.exit(1 if rep.fails else 0)
+    if a.prove: sys.exit(prove(a.video, a.probe))
     if a.t_from is not None or a.t_to is not None: rep = window(a.video, a.probe, a.t_from, a.t_to, quick=a.quick, yt=not a.no_youtube, scan=not a.no_scan, sheet=not a.no_sheet)
     else: rep = checks.run(a.video, a.probe, quick=a.quick, yt=not a.no_youtube, scan=not a.no_scan, sheet=not a.no_sheet, md=md)
+    if G.stale_line(): print(G.stale_line())
     sys.exit(1 if rep.fails else 0)
 
 

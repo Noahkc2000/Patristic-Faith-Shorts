@@ -12,6 +12,7 @@
   python tools/phone_view.py <video> --grain              how strong the film grain is and what survives YouTube
   python tools/phone_view.py <final.mp4> --upload         write <final>_upload.mp4: the same picture with the colour labels YouTube asks for
   python tools/phone_view.py --svg <path.svg>             the cover shapes as a text picture (the skill keeps one)
+  python tools/phone_view.py --zones                      write tools/phone/cover_zones.json (the shapes as numbers, for tools/review_pack.py)
   python tools/phone_view.py --ruler                      make the test clip for the owner's phone (out/phone/ruler.mp4)
   python tools/phone_view.py --calibrate shot.png [--device di61] [--save]
                                                           read a screenshot of the ruler on a real phone: the true numbers
@@ -321,20 +322,24 @@ def do_calibrate(path, dev=None, save=False):
         cal = G.load_calibration(); cal[dev] = dict(s=m['s'], x0=m['x0'], y0=m['y0'], area_h=m['area_h'], fit=m['fit'], ui=m['ui'], source=os.path.basename(path), date=time.strftime('%Y-%m-%d'))
         with open(G.CALIBRATION, 'w', encoding='utf-8', newline='\n') as f: json.dump(cal, f, indent=1)
         say(f'\nsaved to {G.CALIBRATION}: every phone tool now uses these numbers for {dev}.')
+        say(f'the zone file was written again from the measured numbers: {G.write_zones()}')
     else: say('\n(not saved: add --save to make every phone tool use these numbers)')
     return 0
 
 # ---------------------------------------------------------------- --self-test ----------------------------------------------------------------
 def self_test():
     T = []; ok = lambda name, cond, got='': (T.append(bool(cond)), say(('PASS  ' if cond else 'FAIL  ') + name + (f'   [{got}]' if got != '' else '')))
-    cal_backup = None
+    cal_backup = None; zones_now = G.review_zones()      # with the saved measurements, as the zone file on disk was written
     if os.path.exists(G.CALIBRATION): cal_backup = open(G.CALIBRATION, encoding='utf-8').read(); os.remove(G.CALIBRATION)     # test the MODEL, not saved measurements
     try:
         c = {x['name']: x['rect'] for x in G.covers('di61')}
         ok('iPhone 15 (393 x 852 points, 83-point bottom bar) cuts 49.4 px off each side', abs(c['crop left'][2] - 49.4) < 0.2, c['crop left'][2])
         c = {x['name']: x['rect'] for x in G.covers('se')}
         ok('a 16:9 iPhone SE cuts nothing off the sides and 70 px off top and bottom', 'crop left' not in c and abs(c['crop top'][3] - 70.1) < 0.4, c.get('crop top'))
-        ok('on the SE the buttons start at x 919 and the title block at y 1504: the old 15 % / 22 % rule', abs(c['buttons'][0] - 918.7) < 1 and abs(c['channel and title'][1] - 1504.3) < 1, (c['buttons'][0], c['channel and title'][1]))
+        ok('on the SE the six buttons start at x 927, y 828 and the title block at y 1504', abs(c['buttons'][0] - 927.4) < 1 and abs(c['buttons'][1] - 827.5) < 1 and abs(c['channel and title'][1] - 1504.3) < 1, (c['buttons'][0], c['buttons'][1], c['channel and title'][1]))
+        c = {x['name']: x['rect'] for x in G.covers('di63')}
+        ok('on a 6.3 inch iPhone the table gives what two people measured in October 2026: 52 to 54 px off each side, buttons from x 898 to 906 and y 1061 to 1071, top icons down to y 232 to 245',
+           51 < c['crop left'][2] < 55 and 896 < c['buttons'][0] < 908 and 1055 < c['buttons'][1] < 1073 and 231 < c['search and menu'][3] < 246, (c['crop left'][2], c['buttons'][:2], c['search and menu'][3]))
         a, b = {x['name']: x['rect'] for x in G.covers('di61', fit='fill')}, {x['name']: x['rect'] for x in G.covers('di61', fit='fit')}
         ok('if the app showed the whole picture instead (fit), every cover is smaller: the model is the safe case', 'crop left' not in b and b['buttons'][0] > a['buttons'][0] and b['channel and title'][1] > a['channel and title'][1], (a['buttons'][0], b['buttons'][0]))
         x, y = G.to_frame('di61', 393 / 2, 0); ok('the top middle of the screen is the top middle of the frame', abs(x - 540) < 0.01 and abs(y) < 0.01, (x, y))
@@ -345,6 +350,13 @@ def self_test():
         ok('a word at x 900 to 1000, y 1200 sits under the buttons', any('button' in n for n, _ in G.hit((900, 1200, 100, 60), 'iphones')))
         ok('60 px on a 6.1 inch iPhone is 3.98 mm', abs(60 * G.mm_per_px('di61') - 3.98) < 0.03, 60 * G.mm_per_px('di61'))
         ok('the eye maths passes its own test', all(g for _, g, _ in eye.self_test()))
+        zf = json.load(open(G.ZONES_FILE, encoding='utf-8')) if os.path.exists(G.ZONES_FILE) else {}
+        ok('tools/phone/cover_zones.json holds exactly the table\'s shapes (tools/review_pack.py draws them; write it again with --zones)', zf.get('zones') == zones_now, len(zf.get('zones') or []))
+        zz = G.review_zones(); zn = {q['name']: q for q in zz}
+        ok('the zone file has the form the review pack reads: named boxes as fractions of the frame', len(zz) == 6 and all(set(q) == {'name', 'x0', 'y0', 'x1', 'y1'} and 0 <= q['x0'] < q['x1'] <= 1 and 0 <= q['y0'] < q['y1'] <= 1 for q in zz), len(zz))
+        ok('in it the buttons start at x 894, y 828 and the title block at y 1504 (every iPhone, one-line title)', abs(zn['buttons']['x0'] * 1080 - 894) < 1.5 and abs(zn['buttons']['y0'] * 1920 - 828) < 2 and abs(zn['channel name and title']['y0'] * 1920 - 1504) < 2, (round(zn['buttons']['x0'] * 1080), round(zn['buttons']['y0'] * 1920)))
+        import datetime
+        ok('an old table says so: no line on the day it was read, a WARN line 300 days later', G.stale_line(datetime.date.fromisoformat(G.TABLE_DATE)) == '' and G.stale_line(datetime.date.fromisoformat(G.TABLE_DATE) + datetime.timedelta(days=300)).startswith('WARN  TABLE'))
         # a frame with a green stripe at its far left edge and a blue block where the buttons are
         fr = np.full((1920, 1080, 3), 120, np.uint8); fr[:, :30] = (0, 255, 0); fr[900:1000, 540:640] = (255, 0, 255)
         s1 = np.asarray(mock.screen(fr, 'di61', with_ui=False)); s2 = np.asarray(mock.screen(fr, 'se', with_ui=False)); s3 = np.asarray(mock.screen(fr, 'di61', fit='fit', with_ui=False))
@@ -396,7 +408,7 @@ def main():
     ap.add_argument('src', nargs='?'); ap.add_argument('--sheet', action='store_true'); ap.add_argument('--mock', action='store_true'); ap.add_argument('--youtube', action='store_true')
     ap.add_argument('--mm', nargs='*', type=float); ap.add_argument('--table', action='store_true'); ap.add_argument('--md', action='store_true'); ap.add_argument('--diagram', action='store_true')
     ap.add_argument('--grain', action='store_true'); ap.add_argument('--ruler', action='store_true'); ap.add_argument('--fixed', action='store_true'); ap.add_argument('--calibrate'); ap.add_argument('--save', action='store_true')
-    ap.add_argument('--upload', action='store_true'); ap.add_argument('--svg')
+    ap.add_argument('--upload', action='store_true'); ap.add_argument('--svg'); ap.add_argument('--zones', action='store_true')
     ap.add_argument('--self-test', action='store_true'); ap.add_argument('--at'); ap.add_argument('--device'); ap.add_argument('--ui', default='typical', choices=['typical', 'long', 'worst'])
     ap.add_argument('--fit', default='fill', choices=['fill', 'fit', 'both']); ap.add_argument('--clear', action='store_true'); ap.add_argument('--clip', action='store_true'); ap.add_argument('--true', action='store_true')
     ap.add_argument('--from', dest='start', type=float, default=0.0); ap.add_argument('--dur', type=float, default=8.0); ap.add_argument('--presets'); ap.add_argument('--fps', type=float, default=1.0)
@@ -409,6 +421,9 @@ def main():
     if a.table: do_table(a.md); did = True
     if a.ruler: do_ruler(a.fixed, a.out); did = True
     if a.svg: say('svg: ' + mock.svg(a.svg)); did = True
+    if a.zones:
+        say('zones: ' + G.write_zones()); did = True
+        for q in G.review_zones(): say(f"  {q['name']:38s} x {q['x0'] * 1080:6.0f} to {q['x1'] * 1080:6.0f}   y {q['y0'] * 1920:6.0f} to {q['y1'] * 1920:6.0f}")
     if a.upload:
         if not a.src or not os.path.exists(a.src): raise SystemExit('give the finished video to make the upload file from')
         return do_upload(a.src, a.out)
@@ -423,6 +438,7 @@ def main():
     if a.youtube: do_youtube(a.src, ats, a.presets.split(',') if a.presets else None, a.out, quick=not a.slow); did = True
     if a.grain: do_grain(a.src, ats); did = True
     if not did: ap.print_help()
+    if G.stale_line(): say(G.stale_line())
     return 0
 
 if __name__ == '__main__':

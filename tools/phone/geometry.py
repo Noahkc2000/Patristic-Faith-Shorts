@@ -8,14 +8,20 @@ Every number has a source and a confidence word in docs/research/TOPTIER_2026-12
   SCREENS     Apple's own tech specs (pixels, ppi); logical points = pixels / scale.                       certain
   BARS        iOS safe-area insets (status bar / Dynamic Island, home indicator 34 pt), tab bar 49 pt:
               developer tables, not an Apple page.                                                         strong
-  FIT         YouTube's own mobile WEB player draws a 9:16 video with object-fit: cover over the whole
-              player area (measured in a browser at 7 phone sizes). YouTube's June 2026 blog pictures and
-              its App Store pictures show the video edge to edge from the top of the screen to the tab
-              bar. So the model is FILL: the picture is scaled until the area above the tab bar is full,
-              and what does not fit is cropped (the SIDES on tall phones, top and bottom on a 16:9 phone).
-              For the iOS APP this is not yet proven by a real screenshot.                              our guess
-  UI SIZES    in points, from YouTube's June 2026 blog pictures, the App Store picture, the mobile web
-              player's own element boxes, and one creator's iOS measurement (Aug 2026).                    weak
+  FIT         FILL: the picture is scaled until the area above the tab bar is full, and what does not fit
+              is cropped (the SIDES on tall phones, top and bottom on a 16:9 phone). Measured by others in
+              the iOS APP: (1) a screenshot of an iPhone 16 Pro matched to its source frame on 2026-10-21:
+              scale 1.238, 54 px cut off each side (this model: 52), a bottom bar of 81.7 points (this
+              model: 83); (2) an iPhone 17 Pro, October 2026: 53 px a side, a bottom bar of 81 points;
+              (3) a test picture on an iPhone 14, August 2025: both side bands gone, top and bottom kept.
+              YouTube's own mobile WEB player does the same with object-fit: cover (measured by us at 7
+              phone sizes). Not yet measured on the owner's own phone; YouTube itself says nothing.        strong
+  UI SIZES    in points. Two readings of the real app on a 6.3 inch iPhone, October 2026 (sources 1 and 2):
+              the button column holds SIX buttons (like, comments, save, share, remix, sound), is 49 to 53
+              points wide and reaches 351 to 356 points up from the bottom of the picture; the top icons end
+              96 to 101 points down the screen. One of the two draws a third top icon (cast) left of search.
+              The text block, and every other phone size, is worked out from those and from YouTube's June
+              2026 blog pictures, the App Store picture and the mobile web player's own boxes.     strong / weak
   AD ZONE     Google's own vertical ad template: safe x 48-888, y 288-1248 (read from its PNG).           certain
 
 The owner's own screenshots settle FIT and UI SIZES exactly: `python tools/phone_view.py --ruler` makes a test clip,
@@ -52,31 +58,44 @@ DEFAULT_DEVICE = 'di61'
 UI = dict(
     tab=49,              # the app's bottom bar (Home, Shorts, +, Subscriptions, You); the home indicator inset is added below it
     progress=3,          # the red progress line sits on top of the tab bar
-    rail_w=56,           # the button column: icons 32 wide centred 32 pt from the screen edge, labels up to about 44 wide
-    rail_gap=10,         # from the bottom of the sound disc to the tab bar
-    rail_typ=312,        # top of the heart icon: heart, comments, share, remix, sound disc (June 2026 player, no dislike button)
-    rail_worst=376,      # one button more (dislike where it is still shown, a shop or a save button)
+    rail_w=53,           # the button column with its labels. MEASURED Oct 2026 on a 6.3 inch iPhone: 53.4 pt (reading 1: rail from x 898 of the frame) and 49 pt (reading 2)
+    rail_gap=10,         # from the bottom of the sound tile to the tab bar (reading 2 draws 20)
+    rail_typ=355,        # the top of the first button. MEASURED 355.8 pt (reading 1: y 1061) and 350.8 pt (reading 2): like, comments, SAVE, share, remix, sound, one every 60 pt.
+                         # YouTube's June 2026 pictures had five buttons and no Save (312 pt): the column grew by one button in 2026
+    rail_worst=417,      # room for one more button than that (a shop button, a dislike where it is shown): our guess, one 62-point step
     meta_left=12,        # left gutter of the channel row and the title
     meta_right=64,       # the text column stops this far from the right edge (the rail starts there)
-    meta_typ=120,        # channel row + a one-line title + the sound / related row
-    meta_long=142,       # the same with a two-line title
-    meta_worst=178,      # the same plus one more row: a search chip, a product, "Includes paid promotion", an AI label
+    meta_typ=120,        # channel row + a one-line title + the sound / related row (reading 2 draws exactly this stack: 115 pt)
+    meta_long=142,       # the same with a two-line title (reading 2 keeps text out of the lowest 151 pt)
+    meta_worst=178,      # the same plus one more row: a search chip, a product, "Includes paid promotion", an AI label (the OWNER's own view of his Short: 159 pt, reading 1)
     top_row=48,          # the search and menu icons live in a row this tall, right under the status bar (the dark gradient behind them follows it)
-    top_icons_w=85,      # from the right edge of the screen to the LEFT end of the search glyph
-    top_icons_r=13,      # ... and to the RIGHT end of the three-dot glyph
-    top_icon_cy=22,      # the middle of both glyphs, below the status strip
-    top_icon=24,         # the size of one glyph (the row around it is empty and only takes touches)
+    top_icons_w=87,      # from the right edge of the screen to the LEFT end of the search glyph (reading 2: 87 pt)
+    top_icons_r=11,      # ... and to the RIGHT end of the three-dot glyph
+    top_cast_w=136,      # ... and to the LEFT end of a third icon (cast) that reading 2 draws left of search. Reading 1 has no such icon: it is counted in the worst case only
+    top_icon_cy=23,      # the middle of the glyphs, below the status strip
+    top_icon=26,         # the height of the glyph row: it ends 98 pt down a 6.3 inch screen. MEASURED 96 pt (reading 2) and 101 pt (reading 1: y 177 to 245 of the frame)
     back_w=36,           # the right end of the back arrow's glyph (only when the Short was opened from a page)
     scrim_bottom=1.5,    # the dark gradient behind the text reaches about 1.5 x the text block
     scrim_top=1.3,
 )
 
+_CAL = {}
+def _cal_stamp():
+    try: return os.path.getmtime(CALIBRATION)
+    except OSError: return 0.0
+
 def load_calibration():
-    """Numbers measured from the owner's own screenshots win over the model. See phone_view.py --calibrate."""
-    if not os.path.exists(CALIBRATION): return {}
-    try:
-        with open(CALIBRATION, encoding='utf-8') as f: return json.load(f)
-    except Exception: return {}
+    """Numbers measured from the owner's own screenshots win over the model. See phone_view.py --calibrate.
+    Read once and kept until the file changes: the checks ask for it many thousand times."""
+    k = _cal_stamp()
+    if k not in _CAL:
+        _CAL.clear(); d = {}
+        if k:
+            try:
+                with open(CALIBRATION, encoding='utf-8') as f: d = json.load(f)
+            except Exception: d = {}
+        _CAL[k] = d
+    return _CAL[k]
 
 # ---------------------------------------------------------------- 3. where the video sits ----------------------------------------------------------------
 def placement(dev, fit='fill'):
@@ -111,7 +130,8 @@ def _clip(r):
 def covers(dev=DEFAULT_DEVICE, ui='typical', fit='fill'):
     """Everything that hides or dims the picture on one phone, as rectangles in FRAME pixels (x0, y0, x1, y1).
     kind: 'crop' = not on the screen at all; 'solid' = buttons or text drawn over it; 'dim' = a dark gradient over it.
-    ui: 'typical' (short title, the June 2026 buttons), 'long' (a two-line title), 'worst' (one more row and one more button)."""
+    ui: 'typical' (a one-line title, the six buttons measured in October 2026), 'long' (a two-line title),
+        'worst' (one more row of text, one more button, a cast icon and the back arrow in the top row)."""
     d = DEVICES[dev]; W, H = d['pt']; p = placement(dev, fit); s, x0, y0 = p['s'], p['x0'], p['y0']
     area_h = p['area'][3]; cal = load_calibration().get(dev, {}); U = {**UI, **cal.get('ui', {})}
     F = lambda xa, ya, xb, yb: _clip(((xa - x0) / s, (ya - y0) / s, (xb - x0) / s, (yb - y0) / s))   # a box in points -> frame pixels
@@ -126,11 +146,12 @@ def covers(dev=DEFAULT_DEVICE, ui='typical', fit='fill'):
     # (b) the top strip: clock, Dynamic Island or notch, battery; then the app's own icons
     add('status bar', 'solid', F(0, 0, W, d['top']), 'clock, notch or Dynamic Island, battery')
     iy0, iy1 = d['top'] + U['top_icon_cy'] - U['top_icon'] / 2, d['top'] + U['top_icon_cy'] + U['top_icon'] / 2
-    add('search and menu', 'solid', F(W - U['top_icons_w'], iy0, W - U['top_icons_r'], iy1), 'the search glyph and the three-dot glyph themselves')
+    add('search and menu', 'solid', F(W - (U['top_cast_w'] if ui == 'worst' else U['top_icons_w']), iy0, W - U['top_icons_r'], iy1),
+        'the search glyph and the three-dot glyph themselves' + (', and a cast icon left of them' if ui == 'worst' else ''))
     if ui == 'worst': add('back arrow', 'solid', F(U['back_w'] - U['top_icon'], iy0, U['back_w'], iy1), 'back arrow when opened from a page')
     # (c) the button column
     rail_top = U['rail_worst'] if ui == 'worst' else U['rail_typ']
-    add('buttons', 'solid', F(W - U['rail_w'], area_h - rail_top, W, area_h - U['rail_gap'] + 4), 'heart, comments, share, remix, sound')
+    add('buttons', 'solid', F(W - U['rail_w'], area_h - rail_top, W, area_h - U['rail_gap'] + 4), 'like, comments, save, share, remix, sound')
     # (d) the text block: channel, subscribe, title, sound row
     meta = dict(typical=U['meta_typ'], long=U['meta_long'], worst=U['meta_worst'])[ui]
     add('channel and title', 'solid', F(0, area_h - meta, W - U['meta_right'], area_h), 'channel name, Subscribe, title, sound row')
@@ -152,13 +173,20 @@ def union(devs=None, ui='typical', fit='fill'):
     return list(acc.values())
 
 # ---------------------------------------------------------------- 5. the zones we build to ----------------------------------------------------------------
+_ZONES = {}
 def zones():
+    """The zones of _zones_now(), kept until the table, the phone lists or the calibration file change."""
+    k = (_cal_stamp(), tuple(sorted(UI.items())), tuple(IPHONES), tuple(MODERN), tuple(DEVICES))
+    if k not in _ZONES: _ZONES.clear(); _ZONES[k] = _zones_now()
+    return _ZONES[k]
+
+def _zones_now():
     """THE NUMBERS TO BUILD TO, worked out from the table (never typed by hand). Three levels:
       modern  = every 19.5:9 iPhone since 2020, a normal one-line title   -> what most viewers see (drawn red)
       iphones = EVERY iPhone class incl. the 16:9 SE and the mini, a one-line title -> a word here is LOST for some
                 iPhone viewers: the FAIL level of the checks
       worst   = every phone in the table incl. the tall Android, the busiest UI (two-line title + a label row, one more
-                button, the back arrow) -> the WARN level
+                button, a cast icon and the back arrow in the top row) -> the WARN level
     Each gives: side (px lost at each edge), top (status strip), corner (the top right icons), rail_x / rail_y, meta_y."""
     def pack(devs, ui):
         u = {c['name']: c['rect'] for c in union(devs, ui)}
@@ -197,6 +225,48 @@ def hit(box, level='iphones'):
         ov = max(0.0, min(x + w, x1) - max(x, x0)) * max(0.0, min(y + h, y1) - max(y, y0))
         if ov > 0: out.append((name, ov / a))
     return sorted(out, key=lambda t: -t[1])
+
+# ---------------------------------------------------------------- 5b. the zones as a small file for tools that only draw boxes ----------------------------------------------------------------
+TABLE_DATE = '2026-12-24'     # the day the app's layout in UI was last checked against published measurements (the newest: October 2026). Platform facts go stale: see table_age_days()
+ZONES_FILE = os.path.join(HERE, 'cover_zones.json')
+
+def review_zones(level='iphones'):
+    """The BARE covers of a level as fractions of the frame: [{name, x0, y0, x1, y1}]. tools/review_pack.py reads
+    cover_zones.json by itself and draws these boxes on the pictures a reviewer looks at."""
+    z = zones()[level]; Wf, Hf = float(FRAME_W), float(FRAME_H); s = z['side']
+    r = [('cut off at the left on tall phones', 0, 0, s, Hf), ('cut off at the right on tall phones', Wf - s, 0, Wf, Hf),
+         ('clock strip', s, 0, Wf - s, z['top']),
+         ('search and menu icons', z['corner_x'], z['top'], Wf - s, z['corner_y']),
+         ('buttons', z['rail_x'], z['rail_y'], Wf - s, z['meta_y']),
+         ('channel name and title', s, z['meta_y'], Wf - s, Hf)]
+    return [dict(name=n, x0=round(a / Wf, 4), y0=round(b / Hf, 4), x1=round(c / Wf, 4), y1=round(d / Hf, 4)) for n, a, b, c, d in r if c - a > 0.5 and d - b > 0.5]
+
+def zones_doc():
+    return dict(what='Where the YouTube app covers or cuts a 1080 x 1920 Short on an iPhone. Written by `python tools/phone_view.py --zones` '
+                     'from tools/phone/geometry.py: never edit by hand.',
+                level='iphones: every iPhone class, a one-line title. A word inside one of these boxes is lost for some iPhone viewers.',
+                read=TABLE_DATE, measured_on=sorted(load_calibration()), frame=[FRAME_W, FRAME_H], zones=review_zones('iphones'),
+                keepout_px=[dict(name=n, rect=[round(v, 1) for v in r]) for n, r in keepout('iphones')],
+                worst_px=[dict(name=n, rect=[round(v, 1) for v in r]) for n, r in keepout('worst')])
+
+def write_zones(path=ZONES_FILE):
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(zones_doc(), f, indent=1); f.write('\n')
+    return path
+
+def table_age_days(today=None):
+    """Days since the app's layout was last read (or last measured on a real phone). The Shorts player was redesigned in
+    June 2026; expect a change about once a year."""
+    import datetime
+    dates = [TABLE_DATE] + [v['date'] for v in load_calibration().values() if isinstance(v, dict) and v.get('date')]
+    return ((today or datetime.date.today()) - max(datetime.date.fromisoformat(d) for d in dates)).days
+
+STALE_DAYS = 240
+def stale_line(today=None):
+    """A line to print when the table is old, or ''."""
+    n = table_age_days(today)
+    return (f'WARN  TABLE the YouTube app\'s layout in tools/phone/geometry.py was last read {n} days ago: check it against a current screenshot of the '
+            f'Shorts player (skill phone-screen, section "when the app changes") and set TABLE_DATE') if n > STALE_DAYS else ''
 
 # ---------------------------------------------------------------- 6. the eye ----------------------------------------------------------------
 VIEW_CM = 30.0     # a phone held to watch video; measured means run 29 to 36 cm (see EYE.md)

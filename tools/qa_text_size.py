@@ -82,6 +82,15 @@ def run_probe(path, say):
             if role not in ('caption', 'note') and it.get('live', 1) and it.get('op', 1) > 0.3: busy[int(f)].add(g)
     fails, warns, n_items = [], [], 0; soft = defaultdict(list)
     def t_of(f): return f'{int(f) / fps:.2f} s'
+    chunk_at = {int(f): ' '.join(it['text'] for it in rep['items'] if it['role'] == 'caption') for f, rep in texts.items()}
+    def stretches(role, seen):
+        """Each time a text is on screen: sightings that follow one another. A caption word belongs to its caption."""
+        out, cur = [], []
+        for x in seen:
+            if cur and (x[0] - cur[-1][0] > 2 * every + 0.5 or (role == 'caption' and chunk_at.get(x[0]) != chunk_at.get(cur[-1][0]))): out.append(cur); cur = []
+            cur.append(x)
+        if cur: out.append(cur)
+        return out
     # A GROUP whose text changes in place (a counter that rolls x1 ... x6, a 1-2-3 count: several texts that share one `g`) is
     # ONE thing to read: the eye follows the count, it does not read each number afresh. Its time on screen is the whole
     # group's, judged once (2026-12-21; before, every step of a counter was called too short to read).
@@ -91,25 +100,31 @@ def run_probe(path, say):
         gspan[(role, g)] = (min(fs_ + ([a[0]] if a else [])), max(fs_ + ([a[1]] if a else [])), (a[2] if a else 0) + 1, max(len(text.split()), a[3] if a else 0))
     for (role, g, text), seen in sorted(life.items(), key=lambda kv: kv[1][0][0]):
         n_items += 1
-        seen.sort(); caps = sorted(x[2] for x in seen); cap = caps[len(caps) // 2]      # the size at REST: a word that slams in is bigger for a few frames
-        rest = [x for x in seen if abs(x[2] - cap) <= 0.03 * cap] or seen
+        seen.sort(); caps = sorted(x[2] for x in seen); cap = caps[len(caps) // 2]      # the commonest size of this text in the whole video (for the lists below)
         name = f'{role} "{text}" at {t_of(seen[0][0])}'
-        if cap < MIN_CAP.get(role, 30) - 0.5: fails.append(f'SIZE  {name}: cap height {cap:.0f} px, the smallest for a {role} is {MIN_CAP.get(role, 30)}')
-        bad = defaultdict(int)
-        for f, box, _, _ in rest:
-            why = safe(tight(box) if role != 'caption' else box)
-            if why: bad[why] += 1
-        old_bad = False
-        for why, n in bad.items():
-            if n * step >= 0.1 or n == len(rest): fails.append(f'SAFE  {name}: {why} ({n} of {len(rest)} frames looked at)'); old_bad = True
-        if PC and not old_bad and role not in ('ref', 'note'):   # the true phone shapes: only what the old zones let through (the kit reports the box of the whole LINE for a reference or a note, so those two are judged on the picture by tools/qa_phone.py)
-            deep, dmax = defaultdict(int), {}
+        # SIZE, SAFE and PHONE are judged for EVERY time the text is on screen (2026-12-24). Before, a word was judged once
+        # for the whole video at its commonest size, so the one caption in which "TO" ran past the buttons was thrown away
+        # with the pop frames (Nicholas v5, 23.6 s: "KNOW WHO TO", right end x 925).
+        for part in stretches(role, seen):
+            pc = sorted(x[2] for x in part); pcap = pc[-1] if role == 'caption' else pc[len(pc) // 2]     # at REST: a caption pops in from 0.9, a key word slams in bigger
+            rest = [x for x in part if abs(x[2] - pcap) <= 0.03 * pcap] or part
+            pname = f'{role} "{text}" at {t_of(part[0][0])}'
+            if pcap < MIN_CAP.get(role, 30) - 0.5: fails.append(f'SIZE  {pname}: cap height {pcap:.0f} px, the smallest for a {role} is {MIN_CAP.get(role, 30)}')
+            bad = defaultdict(int)
             for f, box, _, _ in rest:
-                for nm, d, _sh in PC.zone_hits(tight(box) if role != 'caption' else box, 'iphones'):
-                    if d >= PC.lose_px(cap): deep[nm] += 1; dmax[nm] = max(dmax.get(nm, 0), d)
-            for nm, n in deep.items():
-                if n * step >= 0.3 or n == len(rest):
-                    (fails if PHONE_STRICT else warns).append(f'PHONE {name}: {"cut off by " if "edge of the screen" in nm else "under "}{nm} on an iPhone for {n * step:.1f} s ({dmax[nm]:.0f} px inside); the old zones do not cover this (python tools/phone_view.py --diagram)')
+                why = safe(tight(box) if role != 'caption' else box)
+                if why: bad[why] += 1
+            old_bad = False
+            for why, n in bad.items():
+                if n * step >= 0.1 or n == len(rest): fails.append(f'SAFE  {pname}: {why} ({n} of {len(rest)} frames looked at)'); old_bad = True
+            if PC and not old_bad and role not in ('ref', 'note'):   # the true phone shapes: only what the old zones let through (the kit reports the box of the whole LINE for a reference or a note, so those two are judged on the picture by tools/qa_phone.py)
+                deep, dmax = defaultdict(int), {}
+                for f, box, _, _ in rest:
+                    for nm, d, _sh in PC.zone_hits(tight(box) if role != 'caption' else box, 'iphones'):
+                        if d >= PC.lose_px(pcap): deep[nm] += 1; dmax[nm] = max(dmax.get(nm, 0), d)
+                for nm, n in deep.items():
+                    if n * step >= 0.3 or n == len(rest):
+                        (fails if PHONE_STRICT else warns).append(f'PHONE {pname}: {"cut off by " if "edge of the screen" in nm else "under "}{nm} on an iPhone for {n * step:.1f} s ({dmax[nm]:.0f} px inside); the old zones do not cover this (python tools/phone_view.py --diagram)')
         if PC and MIN_CAP.get(role, 30) - 0.5 <= cap < PC.cap_floor(role)[1] - 0.5: soft[role].append((cap, text, seen[0][0]))
         onface = 0
         for f, box, _, _ in seen:

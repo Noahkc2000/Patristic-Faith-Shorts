@@ -1,0 +1,175 @@
+{
+ "what": "Where the YouTube app covers or cuts a 1080 x 1920 Short on an iPhone. Written by `python tools/phone_view.py --zones` from tools/phone/geometry.py: never edit by hand.",
+ "level": "iphones: every iPhone class, a one-line title. A word inside one of these boxes is lost for some iPhone viewers.",
+ "read": "2026-12-24",
+ "measured_on": [],
+ "frame": [
+  1080,
+  1920
+ ],
+ "zones": [
+  {
+   "name": "cut off at the left on tall phones",
+   "x0": 0.0,
+   "y0": 0.0,
+   "x1": 0.052,
+   "y1": 1.0
+  },
+  {
+   "name": "cut off at the right on tall phones",
+   "x0": 0.948,
+   "y0": 0.0,
+   "x1": 1.0,
+   "y1": 1.0
+  },
+  {
+   "name": "clock strip",
+   "x0": 0.052,
+   "y0": 0.0,
+   "x1": 0.948,
+   "y1": 0.082
+  },
+  {
+   "name": "search and menu icons",
+   "x0": 0.7451,
+   "y0": 0.082,
+   "x1": 0.948,
+   "y1": 0.1255
+  },
+  {
+   "name": "buttons",
+   "x0": 0.828,
+   "y0": 0.431,
+   "x1": 0.948,
+   "y1": 0.7835
+  },
+  {
+   "name": "channel name and title",
+   "x0": 0.052,
+   "y0": 0.7835,
+   "x1": 0.948,
+   "y1": 1.0
+  }
+ ],
+ "keepout_px": [
+  {
+   "name": "the left edge of the screen",
+   "rect": [
+    0,
+    0,
+    76.2,
+    1920
+   ]
+  },
+  {
+   "name": "the right edge of the screen",
+   "rect": [
+    1003.8,
+    0,
+    1080,
+    1920
+   ]
+  },
+  {
+   "name": "the clock and the Dynamic Island",
+   "rect": [
+    0,
+    0,
+    1080,
+    169.5
+   ]
+  },
+  {
+   "name": "the search and menu icons",
+   "rect": [
+    792.7,
+    0,
+    1080,
+    252.9
+   ]
+  },
+  {
+   "name": "the button column",
+   "rect": [
+    882.2,
+    815.5,
+    1080,
+    1920
+   ]
+  },
+  {
+   "name": "the channel name and title",
+   "rect": [
+    0,
+    1492.3,
+    1080,
+    1920
+   ]
+  }
+ ],
+ "worst_px": [
+  {
+   "name": "the left edge of the screen",
+   "rect": [
+    0,
+    0,
+    90.3,
+    1920
+   ]
+  },
+  {
+   "name": "the right edge of the screen",
+   "rect": [
+    989.7,
+    0,
+    1080,
+    1920
+   ]
+  },
+  {
+   "name": "the clock and the Dynamic Island",
+   "rect": [
+    0,
+    0,
+    1080,
+    169.5
+   ]
+  },
+  {
+   "name": "the search and menu icons",
+   "rect": [
+    663.6,
+    0,
+    1080,
+    252.9
+   ]
+  },
+  {
+   "name": "the button column",
+   "rect": [
+    876.9,
+    637.0,
+    1080,
+    1920
+   ]
+  },
+  {
+   "name": "the channel name and title",
+   "rect": [
+    0,
+    1325.3,
+    1080,
+    1920
+   ]
+  },
+  {
+   "name": "the back arrow",
+   "rect": [
+    0,
+    0,
+    164.4,
+    252.9
+   ]
+  }
+ ]
+}

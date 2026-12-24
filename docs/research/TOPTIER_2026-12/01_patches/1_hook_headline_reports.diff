@@ -1,0 +1,46 @@
+--- a/src/engine/HookHeadline.tsx
++++ b/src/engine/HookHeadline.tsx
+@@ -9,10 +9,18 @@
+ //
+ // Words are matched IN ORDER to the voiceover words (from `from` seconds). A headline word that the voice doesn't say
+ // (a tightened wording) lights together with the word before it. Opt-in: nothing else changes.
++//
++// PHONE (2026-12-24, skill phone-screen): the YouTube app's search and menu icons cover the top right corner of the
++// picture down to y 241 (right of x 805), and the clock strip covers everything above y 157. A first line that runs
++// the full width therefore starts at `top={255}` or lower, or ends left of x 793. `top={150}` and `{168}` put the
++// first line of three finished openings under the search icon. The words now report to the probe like kit text
++// (job "headline", one thing to read), so tools/qa_text_size.py and tools/qa_phone.py measure them exactly.
+ import React from 'react';
+ import {Easing, interpolate, useCurrentFrame, useVideoConfig} from 'remotion';
+ import {FONT} from '../theme';
+ import {norm, Timeline} from '../lib/timing';
++import {TextScan} from './words/WordsKit';
++import {CAP_RATIO} from './words/WordsStd';
+ 
+ export type HookHeadlineProps = {
+   tl: Timeline;
+@@ -24,7 +32,7 @@
+   until: number;
+   /** Seconds to start matching voice words from (default 0). */
+   from?: number;
+-  /** Top of the block in px (default 500 ≈ 26 %; keep 26–45 % and off the eyes). */
++  /** Top of the block in px (default 500 ≈ 26 %; keep 26–45 % and off the eyes; never under 255 for a full-width line: see PHONE above). */
+   top?: number;
+   /** Base font size (default 104; auto-shrinks per line so nothing is cut off). */
+   size?: number;
+@@ -79,6 +87,7 @@
+         transform: `scale(${settle})`, transformOrigin: '50% 0%', pointerEvents: 'none',
+       }}
+     >
++      <TextScan />
+       {timed.map((line, li) => {
+         const est = (sz: number) => line.reduce((n, w) => n + w.word.length * (w.key ? 1.22 : 1), 0) * sz * 0.78 + (line.length - 1) * 24;
+         const fit = Math.min(1, avail / Math.max(1, est(size)));
+@@ -91,6 +100,7 @@
+               return (
+                 <span
+                   key={wi}
++                  data-txt="headline" data-cap={String(CAP_RATIO.montserrat)} data-g="hook" data-live="1"
+                   style={{
+                     fontFamily: FONT.caption, fontWeight: 900, fontSize: sz, lineHeight: 1.05, letterSpacing: 1,
+                     color: lit || w.key ? highlight : base,

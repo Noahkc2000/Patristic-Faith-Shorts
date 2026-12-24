@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2140 1920" font-family="Arial, Helvetica, sans-serif">
+<!-- Made by tools/phone_view.py (its svg option). Every number comes from tools/phone/geometry.py. Do not edit by hand. -->
+<rect width="2140" height="1920" fill="#f4efe4"/>
+<rect width="1080" height="1920" fill="#46505f"/>
+<rect x="90" y="1190" width="787" height="192" fill="#3fae5a" fill-opacity="0.5" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="70" height="1920" fill="#ff9b2f" fill-opacity="0.16" stroke="#ff9b2f" stroke-width="5" stroke-dasharray="18 12"/>
+<rect x="1010" y="0" width="70" height="1920" fill="#ff9b2f" fill-opacity="0.16" stroke="#ff9b2f" stroke-width="5" stroke-dasharray="18 12"/>
+<rect x="889" y="649" width="191" height="1271" fill="#ff9b2f" fill-opacity="0.16" stroke="#ff9b2f" stroke-width="5" stroke-dasharray="18 12"/>
+<rect x="0" y="1337" width="1080" height="583" fill="#ff9b2f" fill-opacity="0.16" stroke="#ff9b2f" stroke-width="5" stroke-dasharray="18 12"/>
+<rect x="0" y="0" width="56" height="1920" fill="#e23a2e" fill-opacity="0.5" stroke="none" stroke-width="0"/>
+<rect x="1024" y="0" width="56" height="1920" fill="#e23a2e" fill-opacity="0.5" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1080" height="158" fill="#e23a2e" fill-opacity="0.5" stroke="none" stroke-width="0"/>
+<rect x="805" y="0" width="275" height="241" fill="#e23a2e" fill-opacity="0.5" stroke="none" stroke-width="0"/>
+<rect x="894" y="828" width="186" height="1092" fill="#e23a2e" fill-opacity="0.5" stroke="none" stroke-width="0"/>
+<rect x="0" y="1504" width="1080" height="416" fill="#e23a2e" fill-opacity="0.5" stroke="none" stroke-width="0"/>
+<rect x="0" y="0" width="1080" height="154" fill="none" fill-opacity="0" stroke="#2f6fe2" stroke-width="5"/>
+<rect x="918" y="864" width="162" height="1056" fill="none" fill-opacity="0" stroke="#2f6fe2" stroke-width="5"/>
+<rect x="0" y="1498" width="1080" height="422" fill="none" fill-opacity="0" stroke="#2f6fe2" stroke-width="5"/>
+<rect x="0" y="0" width="44" height="1920" fill="none" fill-opacity="0" stroke="#2f6fe2" stroke-width="5"/>
+<rect x="1036" y="0" width="44" height="1920" fill="none" fill-opacity="0" stroke="#2f6fe2" stroke-width="5"/>
+<text x="540" y="91" font-size="34" fill="#ffffff" text-anchor="middle" font-weight="bold">clock, Dynamic Island</text>
+<text x="942" y="213" font-size="32" fill="#ffffff" text-anchor="middle" font-weight="bold">icons</text>
+<text x="987" y="1128" font-size="30" fill="#ffffff" text-anchor="middle" font-weight="bold">buttons</text>
+<text x="480" y="1724" font-size="40" fill="#ffffff" text-anchor="middle" font-weight="bold">channel name, title, sound</text>
+<text x="480" y="1300" font-size="40" fill="#ffffff" text-anchor="middle" font-weight="bold">caption band, 62 to 72 %</text>
+<text x="480" y="1397" font-size="26" fill="#ffd9a8" text-anchor="middle">worst case: a two-line title and a label row on an old 16:9 iPhone</text>
+<text x="1124" y="90" font-size="46" fill="#1b1611" text-anchor="start" font-weight="bold">What an iPhone covers in a 1080 x 1920 Short</text>
+<text x="1124" y="180" font-size="34" fill="#b3261e" text-anchor="start" font-weight="bold">RED: covered, or cut off, on an iPhone of some size</text>
+<text x="1124" y="231" font-size="28" fill="#1b1611" text-anchor="start">(half a letter in here and the phone check fails)</text>
+<text x="1124" y="289" font-size="32" fill="#1b1611" text-anchor="start">each side: 56 px (tall phones fill the height and cut the sides)</text>
+<text x="1124" y="337" font-size="32" fill="#1b1611" text-anchor="start">clock strip: above y 158</text>
+<text x="1124" y="385" font-size="32" fill="#1b1611" text-anchor="start">search and menu icons: x over 805, y under 241</text>
+<text x="1124" y="433" font-size="32" fill="#1b1611" text-anchor="start">button column: x over 894, from y 828 down</text>
+<text x="1124" y="481" font-size="32" fill="#1b1611" text-anchor="start">channel name and title: below y 1504</text>
+<text x="1124" y="565" font-size="34" fill="#b96a12" text-anchor="start" font-weight="bold">ORANGE DASHES: the worst case (a warning)</text>
+<text x="1124" y="616" font-size="28" fill="#1b1611" text-anchor="start">(old 16:9 iPhone with a two-line title and a label row;</text>
+<text x="1124" y="656" font-size="28" fill="#1b1611" text-anchor="start">one more button; a tall Android phone)</text>
+<text x="1124" y="714" font-size="32" fill="#1b1611" text-anchor="start">each side: 70 px</text>
+<text x="1124" y="762" font-size="32" fill="#1b1611" text-anchor="start">button column: x over 889, from y 649 down</text>
+<text x="1124" y="810" font-size="32" fill="#1b1611" text-anchor="start">title block: below y 1337</text>
+<text x="1124" y="894" font-size="34" fill="#2f6fe2" text-anchor="start" font-weight="bold">BLUE LINES: the old rule</text>
+<text x="1124" y="945" font-size="28" fill="#1b1611" text-anchor="start">top 8 %, bottom 22 %, right 15 % below 45 %, 44 px sides</text>
+<text x="1124" y="1029" font-size="34" fill="#2c8a45" text-anchor="start" font-weight="bold">GREEN: the caption band. Clear on every iPhone.</text>
+<text x="1124" y="1113" font-size="34" fill="#1b1611" text-anchor="start" font-weight="bold">BUILD TO (the covers plus a little air)</text>
+<text x="1124" y="1164" font-size="32" fill="#1b1611" text-anchor="start">words between x 90 and x 990</text>
+<text x="1124" y="1212" font-size="32" fill="#1b1611" text-anchor="start">left of x 877 from y 637 down</text>
+<text x="1124" y="1260" font-size="32" fill="#1b1611" text-anchor="start">nothing to read above y 170</text>
+<text x="1124" y="1308" font-size="32" fill="#1b1611" text-anchor="start">top right corner: nothing right of x 793 above y 253</text>
+<text x="1124" y="1356" font-size="32" fill="#1b1611" text-anchor="start">nothing important below y 1492 (the old 22 % line: it was right)</text>
+<text x="1124" y="1440" font-size="28" fill="#7a2a22" text-anchor="start">This is a MODEL of the YouTube app (June 2026 layout),</text>
+<text x="1124" y="1480" font-size="28" fill="#7a2a22" text-anchor="start">not a screenshot. Table: references/GEOMETRY.md</text>
+</svg>
