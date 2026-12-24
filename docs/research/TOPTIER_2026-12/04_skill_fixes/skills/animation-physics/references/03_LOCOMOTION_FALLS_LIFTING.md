@@ -160,6 +160,13 @@ correction step), brush off the dust (two quick sweeps of the hand on the clothe
 
 ## REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)
 
+**A procession, a burial, mourners behind a bier (2026-12-24): `style: 'solemn'`.** Under about half a metre a second people
+stop swinging the arms against the legs, and the chest no longer turns against the hips (a review of walking studies,
+J. Human Kinetics 76, 2021; strong). So the solemn walk is the slowest one (0.48 m/s, 66 steps a minute), upright, the feet
+down a long time, the arms all but still: let them hang, or give them a mantle or a thing to hold. A slow walk with clear
+arm swing is a strut. `sad` (0.78 m/s, head down, more side rock) is for one grieving person; `solemn` is for people who walk
+slowly ON PURPOSE. Holy figures: add `holy: true` on the leg as always. Check: `npx tsx tools/qa_locomotion.ts`.
+
 Measured on real people (sources in `docs/research/ULTRA_2026-12/13_LOCOMOTION_RESEARCH.md`):
 
 | What | Number |
@@ -183,6 +190,20 @@ Code: `planRoute` / `routeAt` / `locoRig` in `src/engine/motion/Locomotion.ts`, 
 `src/engine/motion/Transitions.tsx`. How to use them and their limits: `docs/research/ULTRA_2026-12/13b_LOCOMOTION_BUILD.md`.
 Checks: `npx tsx tools/qa_locomotion.ts` (the engine) and `npx tsx tools/qa_walk.ts <probe.json>` (the finished picture).
 
+**Reading the walk check (2026-12-24).** It prints one line for each time a person is on screen, with the frames. It follows
+the PERSON (seed and robe), not the rig id, and on a 3D set it takes the recorded camera out exactly: a push-in on a man
+who stands still is not a slide, and a walker who skates under a travelling camera is found. Three things it can say:
+- `CARRIED`: the planted foot travels with the body. This rig cannot plant a foot in depth, so a walk toward or away from
+  the lens, and a front-view walker who is moved across the floor, carry their feet. With the legs in view (a short tunic,
+  trousers) that is a FAIL: frame the walk from the knees up, or stage it side-on with the planned walk. Under a long robe
+  it is a WARN: look at the hem and the shoe tips against the floor at the frame it names. A robed figure that is moved
+  while it does not walk at all is a FAIL (it glides), and so is a walker drawn side-on whose feet are dragged along.
+- `RUN`: the body moves faster than anyone can walk (about 2.4 m/s on this figure's legs). The feet are not judged there.
+  A run needs its own drawing, or the feet out of the picture.
+- A slide with neither word is the plain skate: the step cycle runs at another speed than the body, mostly where a move
+  eases in or out. Use the planned walk (`planRoute`), which lays the footprints first.
+`--steps` lists every step that slid; `--by-id` is the check as it was before that day; `--self-test` runs its planted cases.
+
 ## FOLDED BODIES AND BACK VIEWS (2026-12-24)
 The rule: **a rig that is tipped over or squashed is never a new view.** A body that folds, or is seen from a side the
 drawing does not have, is its OWN drawing, with the SAME head code so the person stays the person and the face still acts.
@@ -196,7 +217,7 @@ upper back.
 
 | Position | Use | Never |
 |---|---|---|
-| A robed figure kneels | `kneelSoft` on `<BodyActor>` (a drawn rounded lap that grows out of the standing robe) | the robe squashed to a box with a round cap on top |
+| A robed figure kneels | `kneelSoft="dressed"` (2026-12-24): a drawn rounded lap in the person's OWN cloth (the outer robe's colour, the stripes, the border at the hem, the pattern). It works on `<BodyActor>` and, since the same day, on `<StoryScene>`, `<FloorActor>`, `<TouchScene>` and `<TouchActor>`, so a story pose, a floor action and a touch no longer kneel as a box. Plain `kneelSoft` (the first build: the inner robe's colour, no trim) stays for the videos made with it. The rig's own `<LampRig pose="kneel">` (the older videos: the robe spreads on the floor as a pool) also reads as a kneel from the front and is not a box, but below the hips its cloth is plain (stripes, a pattern and a hem border stop at the belt) and both arms hang as a mirror pair: keep it for a far, plain-robed figure seen from the front. Proof pages: comp `PeopleUpgradeSheet`, frames 600 and 700 | the robe squashed to a box with a round cap on top; a lap in another colour than the robe above it (plain `kneelSoft` on someone who wears an outer robe) |
 | A short tunic kneels | `kneelLegs` (+ `kneelTip` to fall from the knees) | the long-robe pool |
 | A deep bow, a prostration, a crawl | a SIDE-VIEW drawing: a back that rounds, hands that reach the ground first, one smooth leg from hip to ankle, a foot that turns about its toes (models `src/nicholas/NicholasBow.tsx`, `NicholasRun.tsx`); check it on a pose sheet first | the front rig rotated about the hips |
 | A body lying from its knees | the shot draws the lower legs and feet (`kneelCaps={false}`) | a body that ends at the knees |

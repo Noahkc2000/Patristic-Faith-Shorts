@@ -24,7 +24,7 @@ cannot find one in its skill, those changes are not applied yet, and this card i
 | `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8` | no FAIL. Look at every WARN picture: the elbow rows, BOARD-TILT (a body tipped 14 degrees or more as one straight piece), KNEEL-BOX (a kneel that is a box on a bell), EMPTY-GRIP (a closed hand with nothing in it), BACK-VIEW (a back view without `beardRear` or mirrored hands) |
 | `python tools/qa_acting.py out/qa/<Comp>_probe.json` | idle hands 40 % of screen time at most; clasped at the waist in ONE shot at most; twin arms (A5) 50 % at most; eyes on the lens (A6) 60 % at most |
 | `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>` | no covered hand, no mitten, no hand off its object |
-| `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (probe `--every 1` over the walk) | planted feet do not slide |
+| `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (probe `--every 1` over the walk) | planted feet do not slide; a line that says CARRIED or RUN names a frame to look at |
 | `npx tsx tools/qa_contact.ts <probe of the touch>` | a touching hand stays on its thing |
 | `npx tsx tools/qa_arm_targets.ts` | every typed hand target can be reached; no elbow in the torso |
 

@@ -55,6 +55,7 @@ def make_card():
 
 
 STAGE = os.path.join(HERE, 'skills')
+LEFT_TO_APPLY = None
 
 
 def load_tool():
@@ -66,11 +67,37 @@ def load_tool():
     return tool
 
 
+def unclosed(files):
+    """A change block that is not closed with its END line swallows the next block: the next change is then not made, and
+    its own header and markers would be written INTO a skill as text. The shared tool does not see that (found 2026-12-24:
+    a block of mine had no END line, the count was one short and nothing else said so). -> a list of problems."""
+    import io, re
+    head = re.compile(r'^### (replace|insert_after|insert_before|append|prepend|delete)\b.*\|')
+    out = []
+    for f in files:
+        opened = None
+        for n, line in enumerate(io.open(f, encoding='utf-8').read().split('\n'), 1):
+            if head.match(line):
+                if opened:
+                    out.append('%s line %d: the change that starts there has no ">>>>>>> END" before the next change (line %d)' % (os.path.basename(f), opened, n))
+                opened = n
+            elif line.strip() == '>>>>>>> END':
+                opened = None
+        if opened:
+            out.append('%s line %d: the last change has no ">>>>>>> END"' % (os.path.basename(f), opened))
+    return out
+
+
 def patched(tool):
     """-> (problems, {path below .claude/skills/: the whole file as it would be after the changes}). Writes nothing."""
     import glob
-    ops, problems = tool.load(sorted(glob.glob(os.path.join(HERE, '*.fix.txt'))))
-    pr, mem = tool.run(ops, ROOT, apply=False)
+    files = sorted(glob.glob(os.path.join(HERE, '*.fix.txt')))
+    ops, problems = tool.load(files)
+    problems = unclosed(files) + problems
+    res = tool.run(ops, ROOT, apply=False)          # (problems, files) or, since 2026-12-24, (problems, files, states)
+    pr, mem = res[0], res[1]
+    global LEFT_TO_APPLY                            # how many changes are still to do (None = an older tool that does not say)
+    LEFT_TO_APPLY = sum(1 for x in res[2] if x == 'apply') if len(res) > 2 else None
     base = os.path.join(ROOT, '.claude', 'skills')
     return problems + pr, {os.path.relpath(p, base).replace('\\', '/'): s for p, s in mem.items()}
 
@@ -129,9 +156,20 @@ def main():
         code = e.code if isinstance(e.code, int) else (1 if e.code else 0)
     if '--check' in sys.argv:
         problems, want = patched(tool)
+        for x in problems:
+            if '>>>>>>> END' in x:
+                print('FAIL  ' + x)
         diff = ['(the fixes do not fit, so there is nothing to compare with)'] if problems else stage_state(want)
-        print('STAGED TREE skills/: ' + ('IN STEP, %d files (each is the live skill file with its changes made)' % len(want) if not diff else
-                                         'OUT OF STEP, do not copy it; make it again with --stage. ' + '; '.join(diff[:6])))
+        if not problems and LEFT_TO_APPLY == 0:
+            # INSTALLED (the coordinator did it in commit d2b5519, 2026-12-24): the live skills now hold every change, so the
+            # staged tree has done its job. It may differ from the live files where the installer reworded a line or a skill was
+            # edited afterwards; that is not a fault, and the tree must NOT be copied over the live skills any more.
+            print('STAGED TREE skills/: NOT NEEDED ANY MORE. Every change is in the live skills. Do not copy the tree over them'
+                  + ('' if not diff else ' (it is older than the live files in %d place(s))' % len(diff)) + '.')
+            diff = []
+        else:
+            print('STAGED TREE skills/: ' + ('IN STEP, %d files (each is the live skill file with its changes made)' % len(want) if not diff else
+                                             'OUT OF STEP, do not copy it; make it again with --stage. ' + '; '.join(diff[:6])))
         code = code or (1 if diff else 0)
         # the shared tool names its OWN folder's command in its last line: say which command belongs to this folder
         print('For THIS folder (the people skills) the command is: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --apply'

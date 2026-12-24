@@ -1,0 +1,92 @@
+People skills: ROUND TWO (top-tier task 4, 2026-12-24, after the first 128 changes were installed in commit d2b5519).
+Format: top of tools/apply_skill_fixes.py. Eight small changes for what was built after that install: the kneeling lap in
+the person's own cloth, the slow solemn walk, how to read the walk check, and what was measured about Pro Look. Nothing is
+deleted.
+Check: python docs/research/TOPTIER_2026-12/04_skill_fixes/check_people_fixes.py --check
+(The one-page people card changes by one line too; that change rides in C_card.fix.txt, made by --make-card.)
+
+============================== animation-physics ==============================
+
+### replace | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | R01 the kneeling lap in the person's own cloth
+<<<<<<< OLD
+| A robed figure kneels | `kneelSoft` on `<BodyActor>` (a drawn rounded lap that grows out of the standing robe) | the robe squashed to a box with a round cap on top |
+======= NEW
+| A robed figure kneels | `kneelSoft="dressed"` (2026-12-24): a drawn rounded lap in the person's OWN cloth (the outer robe's colour, the stripes, the border at the hem, the pattern). It works on `<BodyActor>` and, since the same day, on `<StoryScene>`, `<FloorActor>`, `<TouchScene>` and `<TouchActor>`, so a story pose, a floor action and a touch no longer kneel as a box. Plain `kneelSoft` (the first build: the inner robe's colour, no trim) stays for the videos made with it. The rig's own `<LampRig pose="kneel">` (the older videos: the robe spreads on the floor as a pool) also reads as a kneel from the front and is not a box, but below the hips its cloth is plain (stripes, a pattern and a hem border stop at the belt) and both arms hang as a mirror pair: keep it for a far, plain-robed figure seen from the front. Proof pages: comp `PeopleUpgradeSheet`, frames 600 and 700 | the robe squashed to a box with a round cap on top; a lap in another colour than the robe above it (plain `kneelSoft` on someone who wears an outer robe) |
+>>>>>>> END
+
+### insert_after | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | R02 the solemn walk
+<<<<<<< ANCHOR
+## REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)
+======= TEXT
+
+**A procession, a burial, mourners behind a bier (2026-12-24): `style: 'solemn'`.** Under about half a metre a second people
+stop swinging the arms against the legs, and the chest no longer turns against the hips (a review of walking studies,
+J. Human Kinetics 76, 2021; strong). So the solemn walk is the slowest one (0.48 m/s, 66 steps a minute), upright, the feet
+down a long time, the arms all but still: let them hang, or give them a mantle or a thing to hold. A slow walk with clear
+arm swing is a strut. `sad` (0.78 m/s, head down, more side rock) is for one grieving person; `solemn` is for people who walk
+slowly ON PURPOSE. Holy figures: add `holy: true` on the leg as always. Check: `npx tsx tools/qa_locomotion.ts`.
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/SKILL.md | R03 the solemn walk, named where the planned walk is named
+<<<<<<< OLD
+moods and ages `MOOD_GAITS`;
+======= NEW
+moods and ages `MOOD_GAITS` (since 2026-12-24 also `solemn`, for a procession or a burial: under half a metre a second the arms hang still);
+>>>>>>> END
+
+### insert_after | .claude/skills/animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md | R06 how to read the walk check
+<<<<<<< ANCHOR
+Checks: `npx tsx tools/qa_locomotion.ts` (the engine) and `npx tsx tools/qa_walk.ts <probe.json>` (the finished picture).
+======= TEXT
+
+**Reading the walk check (2026-12-24).** It prints one line for each time a person is on screen, with the frames. It follows
+the PERSON (seed and robe), not the rig id, and on a 3D set it takes the recorded camera out exactly: a push-in on a man
+who stands still is not a slide, and a walker who skates under a travelling camera is found. Three things it can say:
+- `CARRIED`: the planted foot travels with the body. This rig cannot plant a foot in depth, so a walk toward or away from
+  the lens, and a front-view walker who is moved across the floor, carry their feet. With the legs in view (a short tunic,
+  trousers) that is a FAIL: frame the walk from the knees up, or stage it side-on with the planned walk. Under a long robe
+  it is a WARN: look at the hem and the shoe tips against the floor at the frame it names. A robed figure that is moved
+  while it does not walk at all is a FAIL (it glides), and so is a walker drawn side-on whose feet are dragged along.
+- `RUN`: the body moves faster than anyone can walk (about 2.4 m/s on this figure's legs). The feet are not judged there.
+  A run needs its own drawing, or the feet out of the picture.
+- A slide with neither word is the plain skate: the step cycle runs at another speed than the body, mostly where a move
+  eases in or out. Use the planned walk (`planRoute`), which lays the footprints first.
+`--steps` lists every step that slid; `--by-id` is the check as it was before that day; `--self-test` runs its planted cases.
+>>>>>>> END
+
+============================== motion-lab ==============================
+
+### replace | .claude/skills/motion-lab/SKILL.md | R07 the walk check and a moving camera
+<<<<<<< OLD
+not a foot slide: `tools/qa_walk.ts` now takes the ground's own movement out when the camera travels with the walker.
+======= NEW
+not a foot slide: `tools/qa_walk.ts` takes the camera out. On a 3D set it does so exactly, from the camera the probe
+recorded (since 2026-12-24: a push-in, a pan or a crane is no slide, and a skate under a travelling camera is found); in a
+shot drawn in 2D it still takes out the ground's own middle movement, so a walker who skates on EVERY step at one steady
+speed reads there as a travelling camera. Look at such a walk yourself.
+>>>>>>> END
+
+============================== pro-look ==============================
+
+### insert_after | .claude/skills/pro-look/SKILL.md | R04 what is still on offer
+<<<<<<< ANCHOR
+4. To show the owner the look: comp `ProLookCompare`, and decision sheet 02 in `docs/decisions/PENDING_SWITCHES.md`.
+======= TEXT
+   Since 2026-12-24 the only form on offer is the OUTER LINE ALONE, `<ProLook {...PRO_LOOK_CRISP}>`, and the advice to the
+   owner is no. The shading passes are not offered any more: they shade a second time over the light plan (section 4b).
+>>>>>>> END
+
+### insert_after | .claude/skills/pro-look/SKILL.md | R05 what was measured
+<<<<<<< ANCHOR
+## 4b. What a real shot and newer evidence say (2026-12-24)
+======= TEXT
+- **Measured on six finished shots, later the same day:** every new video lights its figures with the light plan, so Pro
+  Look's own shading shades them a SECOND time. With it on, about a third of the picture gets about 8 % darker, a close
+  face gets soft patches and a sleeve a second, ragged shadow band. A lighter shading (`cel: 0`) still darkened 7 to 33 %
+  of the frame and dulled the faces in a close two-shot. The line alone, hard-edged (`ink.crisp`, weight 4), changes about
+  1 % of the picture and leaves faces and cloth as published: weight 2.5 cannot be seen on a phone, 6 is heavy round a
+  close head. That is `PRO_LOOK_CRISP` (src/engine/ProLook.tsx). It is small; it costs render time; my advice is no.
+- **Fixed on the way:** the filter used to lay a pale plate under a figure that stands on a dark floor (the soft floor
+  shadow was taken for part of the body). The mask now ignores faint parts of the figure. Nothing uses Pro Look in a
+  finished video, so no published picture changed.
+>>>>>>> END

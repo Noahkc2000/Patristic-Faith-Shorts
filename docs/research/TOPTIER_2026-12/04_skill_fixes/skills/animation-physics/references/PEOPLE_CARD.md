@@ -24,7 +24,7 @@ cannot find one in its skill, those changes are not applied yet, and this card i
 | `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8` | no FAIL. Look at every WARN picture: the elbow rows, BOARD-TILT (a body tipped 14 degrees or more as one straight piece), KNEEL-BOX (a kneel that is a box on a bell), EMPTY-GRIP (a closed hand with nothing in it), BACK-VIEW (a back view without `beardRear` or mirrored hands) |
 | `python tools/qa_acting.py out/qa/<Comp>_probe.json` | idle hands 40 % of screen time at most; clasped at the waist in ONE shot at most; twin arms (A5) 50 % at most; eyes on the lens (A6) 60 % at most |
 | `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>` | no covered hand, no mitten, no hand off its object |
-| `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (probe `--every 1` over the walk) | planted feet do not slide |
+| `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json` (probe `--every 1` over the walk) | planted feet do not slide; a line that says CARRIED or RUN names a frame to look at |
 | `npx tsx tools/qa_contact.ts <probe of the touch>` | a touching hand stays on its thing |
 | `npx tsx tools/qa_arm_targets.ts` | every typed hand target can be reached; no elbow in the torso |
 
@@ -40,7 +40,7 @@ A WARN is looked at, never only listed: fix the video, or say in one line why it
 | Arms | An elbow is a bend in ONE limb, down and at the side. No chicken wing. No arm through the thing it holds. |
 | Hands | Four fingers and a thumb. Palm or back chosen on purpose. A hanging hand shows its back or thumb edge. A grip is ON something. |
 | Trunk | It leans as hips, back and neck together; past about 25 degrees it is a new drawing. |
-| Legs, feet | A kneel shows knees and feet (`kneelSoft`, `kneelLegs`). Feet on the floor. Shoes of one family, one colour per person. |
+| Legs, feet | A kneel shows knees and feet (`kneelSoft="dressed"` for a robe, `kneelLegs` for a short tunic). Feet on the floor. Shoes of one family, one colour per person. |
 | Cloth | It follows the body late and never leads it. Nothing rises above a holy head. |
 | Layers | A beard lies over a resting arm. A person behind a sill is clipped to BOTH faces of the wall. |
 | The group | People who talk are turned toward each other. No row. No two people in one pose or in step. |
