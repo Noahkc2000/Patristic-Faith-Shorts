@@ -30,10 +30,10 @@ import {pickPlan, type LightPlan} from '../../../engine/light/LightPlan';
 import {Lit} from '../../../engine/light/LightKit';
 import {lampRoom3, lampFall, LAMP_I, type RoomLamp} from '../../../engine/light/LampRoom3';
 import {RoomShade, checkRoomShade, levelAt, type RoomBox} from '../../../engine/light/RoomShade';
-import {heroSet, HeroSetShot, setLampPlans, roomShadeAmount, angleOf, angleCam, hourFor} from '../../../engine/sets';
+import {heroSet, HeroSetShot, setLampPlans, roomShadeAmount, angleOf, angleCam, hourFor, SeenThrough, checkSeenThrough} from '../../../engine/sets';
 import type {PaintedPresetName} from '../../../engine/PaintedLight';
 
-export const WORLDS_LAMP_PAGES = 18;
+export const WORLDS_LAMP_PAGES = 20;
 const T = 2;
 const CAM: Cam3 = {pos: [0.65, 2.4, 6.4], target: [0.15, 0.9, -2.0], fov: 40};
 const FLAME: V3 = [-1.2, 1.22, -2.2], FLAME2: V3 = [2.25, 1.22, -2.2];
@@ -105,17 +105,22 @@ const Page: React.FC<{mode: 'today' | 'lamp' | 'shade'; painted?: boolean; power
 };
 
 /* ---------------------------------------------------------------------------------------- the ready places, lamp-lit */
-type Stand = {pos: V3; look: Look; flip?: boolean};
-const HeroPage: React.FC<{id: string; angle: string; hour: PaintedPresetName; shade?: boolean; who: Stand[]; name: string}> = ({id, angle, hour, shade, who, name}) => {
+type Stand = {pos: V3; look: Look; flip?: boolean; /** stands BEYOND the wall, seen through the place's first opening */ beyond?: boolean};
+/** `through`: undefined = an ordinary page; false = a person beyond the wall is painted as today (over the wall); true = he is wrapped in <SeenThrough> */
+const HeroPage: React.FC<{id: string; angle: string; hour: PaintedPresetName; shade?: boolean; who: Stand[]; name: string; through?: boolean}> = ({id, angle, hour, shade, who, name, through}) => {
   const def = heroSet(id), a = angleOf(def, angle), h = hourFor(def, a, hour), cam0 = angleCam(a, T), fl = def.lamps?.(h, a.id) ?? [];
+  const hole = def.room?.open?.[0], far = who.filter((w) => w.beyond);
   const amt = roomShadeAmount(def, true), ck = def.room ? checkRoomShade({cam: cam0, flames: fl, box: def.room.box, open: def.room.open, amount: def.room.amount, floor: def.room.floor}) : null;
   return (
     <AbsoluteFill style={{background: '#000'}}>
       <HeroSetShot def={def} angle={angle} hour={hour} t={T} roomShade={shade}
         characters={(cam) => { const plans = setLampPlans(def, angle, hour, cam, T); return who.map((w, i): Char3 => { const plan = pickPlan(plans, at3(cam, w.pos)); return {id: `p${i}`, pos: w.pos, keyDir: charKey3(plan, w.pos, cam),
-          render: (p) => <LampstandStyle><Lit plan={plan} at={at3(cam, w.pos)} shadow={false} dim={shade ? undefined : 0.45}><LampRig look={lampLook(w.look)} x={p.x} y={p.y} scale={p.scale} t={T} seed={60 + i} flip={w.flip} pose="idle" shadow={false} darts={false} blinks={false} life={{blink: 0}} /></Lit></LampstandStyle>}; }); }} />
-      <Label title={shade ? `ROOM SHADE: ${name}` : `TODAY: ${name}`}
-        lines={shade ? [`the walls and the floor fall off from the ${fl.length} lamp${fl.length === 1 ? '' : 's'} by the people's own rule, ${Math.round(amt * 100)} % of the way; the people are dimmed the same ${Math.round(amt * 100)} %`,
+          render: (p) => { const body = <LampstandStyle><Lit plan={plan} at={at3(cam, w.pos)} shadow={false} dim={shade ? undefined : 0.45}><LampRig look={lampLook(w.look)} x={p.x} y={p.y} scale={p.scale} t={T} seed={60 + i} flip={w.flip} pose="idle" shadow={false} darts={false} blinks={false} life={{blink: 0}} /></Lit></LampstandStyle>;
+            return through && w.beyond && hole ? <SeenThrough id={`st${i}`} cam={cam} hole={hole}>{body}</SeenThrough> : body; }}; }); }} />
+      <Label title={through != null ? (through ? `SEEN THROUGH: ${name}` : `TODAY: ${name}`) : shade ? `ROOM SHADE: ${name}` : `TODAY: ${name}`}
+        lines={through != null ? (through ? ['the man outside is cut by BOTH ends of the doorway (the hole is as deep as the wall is thick): he stands behind the wall',
+            ...(hole ? checkSeenThrough(cam0, hole, far.map((w) => ({name: 'the man on the landing', at: w.pos}))).map((x) => x.what) : [])]
+          : ['a man stands OUTSIDE on the stair landing: people are painted over the set, so he is painted over the wall and the door frame']) : shade ? [`the walls and the floor fall off from the ${fl.length} lamp${fl.length === 1 ? '' : 's'} by the people's own rule, ${Math.round(amt * 100)} % of the way; the people are dimmed the same ${Math.round(amt * 100)} %`,
           ck ? `this picture keeps ${Math.round(ck.min * 100)} % at its darkest, ${Math.round(ck.mean * 100)} % on average${ck.warns.length ? '; ' + ck.warns[0] : ''}` : ''] : ['the ready place as it is lit today: the walls evenly, warm pools painted near the lamps; people dimmed 45 % of the way (today\'s advice)']} />
     </AbsoluteFill>
   );
@@ -126,6 +131,8 @@ const NAZ_WHO: Stand[] = [{pos: [-0.5, 0, -0.6], look: GALILEAN_WOMAN}, {pos: [1
 const CAVE_WHO: Stand[] = [{pos: [-0.7, 0, -0.3], look: GALILEAN_WOMAN}, {pos: [0.9, 0, -1.3], look: FISHERMAN, flip: true}, {pos: [1.6, 0, 1.6], look: SCRIBE, flip: true}];
 // beside the door, whole in the frame, clear of the doorway
 const DOOR_WHO: Stand[] = [{pos: [2.52, 0, 1.57], look: FISHERMAN}];
+// the same, and a second man OUTSIDE on the stair landing, a step beyond the wall ("and it was night", John 13:30)
+const DOOR_OUT: Stand[] = [...DOOR_WHO, {pos: [4.05, 0, 2.75], look: SCRIBE, flip: true, beyond: true}];
 
 export const WorldsLampSheet: React.FC<{page?: number}> = ({page}) => {
   const frame = useCurrentFrame(), n = Math.max(0, Math.min(WORLDS_LAMP_PAGES - 1, page ?? frame));
@@ -142,5 +149,6 @@ export const WorldsLampSheet: React.FC<{page?: number}> = ({page}) => {
   if (n === 10 || n === 11) return <HeroPage id="upperRoom" angle="along" hour="lamp" shade={n === 11} who={UPPER_WHO} name="the Upper Room, lamp hour" />;
   if (n === 12 || n === 13) return <HeroPage id="nazarethHouse" angle="room" hour="lamp" shade={n === 13} who={NAZ_WHO} name="the room at Nazareth, one lamp" />;
   if (n === 14 || n === 15) return <HeroPage id="bethlehemCave" angle="back" hour="night" shade={n === 15} who={CAVE_WHO} name="the cave at Bethlehem, night" />;
-  return <HeroPage id="upperRoom" angle="door" hour="lamp" shade={n === 17} who={DOOR_WHO} name="the Upper Room, the door on the night" />;
+  if (n === 16 || n === 17) return <HeroPage id="upperRoom" angle="door" hour="lamp" shade={n === 17} who={DOOR_WHO} name="the Upper Room, the door on the night" />;
+  return <HeroPage id="upperRoom" angle="door" hour="lamp" shade who={DOOR_OUT} through={n === 19} name="a man outside the door" />;
 };

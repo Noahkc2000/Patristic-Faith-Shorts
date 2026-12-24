@@ -19,8 +19,7 @@
 
    Everything is a pure function of (plan, time, camera): the same seed gives the same crowd on every render. */
 import {planDensity, type DensityPlan, type ExtraRole, type Hour, type Mood, type PlaceKind, type ShotPurpose, type ShotSize} from './Density';
-import {castPerson, castDistance, type CastPerson, type CastRole, type CastClass} from '../../characters/Casting';
-import type {EraKey} from '../../lore/eraPresets';
+import {castPerson, castDistance, isCastPeriod, CAST_PERIODS, type CastPerson, type CastRole, type CastClass, type CastEra} from '../../characters/Casting';
 import {planRoute, routeAt, followRoute, type Route, type Load, type LocoFrame, type MoodName, type RouteLeg} from '../motion/Locomotion';
 import type {GaitName} from '../motion/Gait';
 import {figureFit} from '../../characters/Proportions';
@@ -86,7 +85,10 @@ export type CrowdSpec = {
   weather?: 'clear' | 'wind' | 'rain' | 'storm' | 'heat';
   floor: CrowdFloor; cam: CrowdCam; seed: number;
   /** seconds the shot lasts (default 12) */ dur?: number;
-  era?: EraKey; /** leave children out (their smaller bodies are an Ultra T08 look that waits for the owner's yes) */ children?: boolean;
+  /** the people's period: one of the fifteen older eras, or (top-tier worlds, 2026-12-24) one of the six later period cards ('byzantium', 'medieval_west', 'reformation', 'c18_c19', 'c20', 'today').
+      A later period dresses everyone from its card and leaves out the Judean lore figures; read `plan.notes` */
+  era?: CastEra; /** a later period only: the year, which picks the card's phase (none = the period's best-known phase) */ year?: number;
+  /** leave children out (their smaller bodies are an Ultra T08 look that waits for the owner's yes) */ children?: boolean;
   stories?: StorySpec[];
   /** the story's own cast: nobody in the crowd may look like them */ avoid?: CastPerson[];
   /** say how many people instead of asking the planner (the planner still decides QUIET) */ count?: number;
@@ -205,14 +207,16 @@ const ROLE_CAST: Record<ExtraRole, RoleCast> = {
   pilgrim: {fShare: 0.4, age: [18, 60], role: 'traveller'}, mourner: {fShare: 0.6, age: [20, 65]}, watchman: {sex: 'm', age: [20, 50]}, farmer: {sex: 'm', age: [18, 55], role: 'farmer'},
 };
 const LORE_H = 1.66;
-function bodyFor(role: ExtraRole, seed: number, era: EraKey, have: CastPerson[], lores: Set<LoreKind>): CrowdBody {
+function bodyFor(role: ExtraRole, seed: number, era: CastEra, have: CastPerson[], lores: Set<LoreKind>, year?: number): CrowdBody {
   const R = ROLE_CAST[role], u = (i: number) => h01(seed, 60 + i);
   const sex: 'm' | 'f' = R.sex ?? (u(1) < (R.fShare ?? 0.4) ? 'f' : 'm'), age = Math.round(lerp(R.age[0], R.age[1], u(2)));
-  if (R.lore && !lores.has(R.lore)) { lores.add(R.lore); return {sex: 'm', age, child: false, heightM: LORE_H, lore: R.lore}; }
+  // the lore figures (Pharisee, scribe, priest, Levite) are people of Roman Judea: in a later period that role is an ordinary person of the period
+  const late = isCastPeriod(era);
+  if (R.lore && !late && !lores.has(R.lore)) { lores.add(R.lore); return {sex: 'm', age, child: false, heightM: LORE_H, lore: R.lore}; }
   // best of several tries: the one least like anyone already cast
   let best: CastPerson | null = null, bestD = -1;
   for (let k = 0; k < 10; k++) {
-    const c = castPerson({era, sex, age, role: R.lore ? 'traveller' : R.role, cls: R.cls, seed: seed * 13 + k * 101});
+    const c = castPerson({era, ...(late && year != null ? {year} : {}), sex, age, role: R.lore ? 'traveller' : late && role === 'soldier' ? 'soldier' : R.role, cls: R.cls, seed: seed * 13 + k * 101});
     let d = 99; for (const o of have) d = Math.min(d, castDistance(c, o));
     if (d > bestD) { best = c; bestD = d; }
     if (d >= 6) break;
@@ -227,6 +231,13 @@ const carryFor = (role: ExtraRole, b: CrowdBody, u: number): Carry =>
   role === 'waterCarrier' ? 'headJar' : role === 'porter' ? 'sack' : role === 'fisherman' ? (u < 0.6 ? 'fishBasket' : 'none')
   : role === 'elder' ? (u < 0.6 ? 'staff' : 'none') : role === 'vendor' ? 'basket' : role === 'buyer' ? (u < 0.55 ? 'basket' : u < 0.7 ? 'jug' : 'none')
   : role === 'woman' ? (u < 0.3 ? 'basket' : u < 0.42 ? 'jug' : 'none') : role === 'traveller' || role === 'pilgrim' || role === 'shepherd' ? (u < 0.5 ? 'staff' : 'none') : b.child ? 'none' : 'none';
+/** What a person of a LATER period carries. The planner's business is that of the ancient world, so the thing is made safe: nobody carries a jar on the head
+    (a jug in the hand; from 1700 on a basket), and in the last hundred years nobody carries a clay jug or a traveller's staff (an old person keeps a stick). */
+const carryIn = (c: Carry, era: CastEra, role: ExtraRole): Carry => {
+  if (!isCastPeriod(era)) return c;
+  const modern = era === 'c20' || era === 'today';
+  return c === 'headJar' ? (modern || era === 'c18_c19' ? 'basket' : 'jug') : modern && c === 'jug' ? 'basket' : modern && c === 'staff' && role !== 'elder' ? 'none' : c;
+};
 const loadFor = (c: Carry): Load | undefined =>
   c === 'headJar' ? {kind: 'head', mass: 0.22} : c === 'sack' ? {kind: 'shoulder', mass: 0.3, side: 'r'} : c === 'basket' || c === 'fishBasket' || c === 'jug' ? {kind: 'oneHand', mass: 0.08, side: 'r'}
   : c === 'staff' ? {kind: 'staff', side: 'r'} : undefined;
@@ -263,6 +274,8 @@ export function planCrowd(spec: CrowdSpec): CrowdPlan {
   const base: CrowdPlan = {spec, density, quiet: density.quiet, why: [...density.why], notes: [...density.notes], people: [], stories: [], dur, seed};
   if (density.quiet) { base.notes.push('QUIET: no extras and no stories were planned. Keep only slow ambient motion (light, leaves, water).'); return base; }
   const notes = base.notes, have: CastPerson[] = [...(spec.avoid ?? [])], lores = new Set<LoreKind>();
+  if (isCastPeriod(era)) notes.push(`PERIOD: everyone is dressed from the period card "${CAST_PERIODS[era].card}" (year ${spec.year ?? CAST_PERIODS[era].year}). The planner's places, business and small stories are those of the ancient world: `
+    + `the Judean lore figures are left out, a jar on the head became a ${era === 'c20' || era === 'today' || era === 'c18_c19' ? 'basket' : 'jug in the hand'}, and each role and each story must be checked against the card before the shot is built.`);
   const u = (i: number) => h01(seed, i);
   const N = Math.max(0, Math.round(spec.count ?? density.extras.near + density.extras.mid + density.extras.far));
 
@@ -277,9 +290,9 @@ export function planCrowd(spec: CrowdSpec): CrowdPlan {
     const line: [P2, P2] | null = s.kind === 'childChasesGoat' ? [s.path[0], s.path[s.path.length - 1]] : s.kind === 'ledAnimal' ? [s.from, s.to] : null;
     if (line && Math.abs(gazeFor(cam, line[0], line[1], 1).across) < 0.55) { notes.push(`Story "${s.kind}" left out: its way runs toward or away from the camera, and the animals have no front view.`); return; }
     const sd = seed * 7 + i * 31 + 5, bodies: CrowdBody[] = [];
-    if (s.kind === 'childChasesGoat') bodies.push(bodyFor('child', sd, era, have, lores));
-    if (s.kind === 'drawsWater') bodies.push(bodyFor('waterCarrier', sd, era, have, lores));
-    if (s.kind === 'ledAnimal') bodies.push(bodyFor(s.animal === 'donkey' ? 'porter' : 'pilgrim', sd, era, have, lores));
+    if (s.kind === 'childChasesGoat') bodies.push(bodyFor('child', sd, era, have, lores, spec.year));
+    if (s.kind === 'drawsWater') bodies.push(bodyFor('waterCarrier', sd, era, have, lores, spec.year));
+    if (s.kind === 'ledAnimal') bodies.push(bodyFor(s.animal === 'donkey' ? 'porter' : 'pilgrim', sd, era, have, lores, spec.year));
     stories.push({id: `story${i}_${s.kind}`, seed: sd, spec: s, movers, bodies});
     storyMovers += movers; storyPeople += bodies.length;
   });
@@ -347,7 +360,7 @@ export function planCrowd(spec: CrowdSpec): CrowdPlan {
   }
   let pid = 0;
   const add = (role: ExtraRole, at: P2, business: (id: string, sd: number, b: CrowdBody) => Business): CrowdPerson => {
-    const sd = seed * 97 + pid * 13 + 3, id = `c${pid++}`, body = bodyFor(role, sd, era, have, lores);
+    const sd = seed * 97 + pid * 13 + 3, id = `c${pid++}`, body = bodyFor(role, sd, era, have, lores, spec.year);
     const p: CrowdPerson = {id, seed: sd, role, body, at, business: business(id, sd, body)};
     people.push(p); placed.push(at); boxes.push(boxOf(at, curG)); return p;
   };
@@ -424,7 +437,7 @@ export function planCrowd(spec: CrowdSpec): CrowdPlan {
     const r = take(s.role ? [s.role] : ['beggar', 'elder', 'man', 'woman', 'pilgrim', 'traveller', 'buyer', 'vendor', 'fisherman', 'farmer'], true) ?? (waited < mustStand ? take([], false) : null);
     if (!r) break;
     const lane = laneNear(s.at), other: P2 = [s.at[0] * 2 - lane[0] + (h01(seed, 360 + pid) - 0.5) * 6, lane[1] + (h01(seed, 361 + pid) - 0.5) * 8];
-    add(r, s.at, (_id, sd, b) => ({kind: 'wait', spot: s.id, watches: [s.face ?? lane, other], carry: carryFor(r, b, h01(sd, 5)) === 'headJar' ? 'jug' : carryFor(r, b, h01(sd, 5))}));
+    add(r, s.at, (_id, sd, b) => ({kind: 'wait', spot: s.id, watches: [s.face ?? lane, other], carry: carryIn(carryFor(r, b, h01(sd, 5)) === 'headJar' ? 'jug' : carryFor(r, b, h01(sd, 5)), era, r)}));
     standBudget--; waited++; usedSpots.add(s.id);
   }
 
@@ -486,7 +499,7 @@ export function planCrowd(spec: CrowdSpec): CrowdPlan {
       const first = un.roles[0], uId = `u${li}_${k}`, ids: string[] = [];
       const mk = (role: ExtraRole, idx: number): CrowdPerson => add(role, laneLine(lane, dir, dir * o)[0], (id, psd, body) => {
         ids.push(id);
-        const carry = idx === 0 || !body.child ? carryFor(role, body, h01(psd, 5)) : 'none', style = styleFor(body, carry, mood, h01(psd, 6));
+        const carry = idx === 0 || !body.child ? carryIn(carryFor(role, body, h01(psd, 5)), era, role) : 'none', style = styleFor(body, carry, mood, h01(psd, 6));
         const fit = figureFit({age: body.age, heightK: body.cast?.heightK ?? 1}), legU = 236 * fit, maxStep = 150 * fit;
         // people who share an offset share a speed, so nobody walks through the person ahead
         const same = used.find((x) => Math.abs(x.o - o) < 0.3 && x.dir === dir);

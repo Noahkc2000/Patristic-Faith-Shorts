@@ -13,3 +13,4 @@ export const HERO_SETS = {nazarethHouse: NAZARETH_HOUSE, bethlehemCave: BETHLEHE
 export type HeroSetId = keyof typeof HERO_SETS;
 export const heroSet = (id: string): HeroSetDef => { const d = (HERO_SETS as Record<string, HeroSetDef>)[id]; if (!d) throw new Error(`no hero set "${id}" (there are: ${Object.keys(HERO_SETS).join(', ')})`); return d; };
 export * from './HeroSet';
+export * from './SeenThrough';

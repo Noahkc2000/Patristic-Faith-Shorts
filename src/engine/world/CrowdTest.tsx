@@ -28,15 +28,16 @@ const DUR = 10;
 /** a slow push-in, as every real shot has (the clip is the middle of a longer move, so it never starts or ends still) */
 const drift = (c: Cam3, t: number): Cam3 => { const k = 0.03 * (0.5 - 0.5 * Math.cos((Math.PI * (t + 3)) / (DUR + 6))); return {...c, pos: [c.pos[0] + (c.target[0] - c.pos[0]) * k, c.pos[1] + (c.target[1] - c.pos[1]) * k * 0.3, c.pos[2] + (c.target[2] - c.pos[2]) * k]}; };
 const plans = new Map<string, CrowdPlan>();
-export const crowdTestPlan = (page: number, seed = 7): CrowdPlan => {
-  const k = `${page}_${seed}`;
-  if (!plans.has(k)) plans.set(k, planCrowd({...CROWD_PAGES[page].spec, seed, dur: DUR}));
+export const crowdTestPlan = (page: number, seed = 7, era?: CrowdSpec['era'], year?: number): CrowdPlan => {
+  const k = era ? `${page}_${seed}_${era}_${year ?? ''}` : `${page}_${seed}`;
+  if (!plans.has(k)) plans.set(k, planCrowd({...CROWD_PAGES[page].spec, ...(era ? {era, year} : {}), seed, dur: DUR}));
   return plans.get(k)!;
 };
 
-export const CrowdTest: React.FC<{page?: number; crowd?: boolean; debug?: boolean; label?: boolean; seed?: number; /** trial only: look at the set from another camera */ camTry?: Cam3; grid?: boolean}> = ({page = 0, crowd = true, debug = false, label = true, seed = 7, camTry, grid}) => {
+export const CrowdTest: React.FC<{page?: number; crowd?: boolean; debug?: boolean; label?: boolean; seed?: number; /** trial only: look at the set from another camera */ camTry?: Cam3; grid?: boolean;
+  /** a look at the people of a LATER period (the set stays the ancient one: only the casting is tested): 'byzantium' | 'medieval_west' | 'reformation' | 'c18_c19' | 'c20' | 'today' */ era?: CrowdSpec['era']; year?: number}> = ({page = 0, crowd = true, debug = false, label = true, seed = 7, camTry, grid, era, year}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps;
-  const P0 = CROWD_PAGES[page], P1 = camTry ? {...P0, cam: camTry} : P0, P = P1.cam ? {...P1, cam: drift(P1.cam, t)} : P1, plan = crowdTestPlan(page, seed), def = heroSet(P.set as never);
+  const P0 = CROWD_PAGES[page], P1 = camTry ? {...P0, cam: camTry} : P0, P = P1.cam ? {...P1, cam: drift(P1.cam, t)} : P1, plan = crowdTestPlan(page, seed, era, year), def = heroSet(P.set as never);
   const subject = P.spec.floor.keep[0];
   const chars = (cam: Cam3): Char3[] => {
     const out: Char3[] = [];

@@ -181,6 +181,27 @@ for (const sh of SHOTS) {
   ok(bare.people.length === 0 && bare.notes.length > 0, 'an empty floor must give no people and a note saying why');
 }
 
+/* ---------------- later periods: the people of the six period cards after the year 500 (top-tier worlds, 2026-12-24) ---------------- */
+{
+  const carryOf = (p: CrowdPlan['people'][number]) => ('carry' in p.business ? p.business.carry : 'none');
+  for (const [era, year] of [['byzantium', 600], ['medieval_west', 1350], ['reformation', 1630], ['c18_c19', 1816], ['c20', 1990], ['today', 2026]] as const) for (const sh of SHOTS) {
+    const plan = planCrowd({...sh.spec, era, year, seed: 7, dur: DUR} as CrowdSpec), modern = era === 'c20' || era === 'today', who = `${era} ${sh.name}`;
+    ok(plan.people.length > 0, `${who}: a later period must still give a crowd`);
+    ok(plan.people.every((q) => !q.body.lore && q.body.cast?.spec.era === era), `${who}: everyone must be cast from the period's own card, with no Judean lore figure (found ${plan.people.filter((q) => q.body.lore).map((q) => q.body.lore).join(', ') || 'a wrong era'})`);
+    ok(plan.people.every((q) => q.body.cast?.spec.year === year), `${who}: the year must reach the cast pack`);
+    ok(plan.people.every((q) => carryOf(q) !== 'headJar'), `${who}: nobody may carry a jar on the head in a later period`);
+    if (modern) ok(plan.people.every((q) => carryOf(q) !== 'jug' && (carryOf(q) !== 'staff' || q.role === 'elder')), `${who}: nobody may carry a clay jug or a traveller's staff in the last hundred years`);
+    ok(plan.notes.some((n) => n.startsWith('PERIOD:')), `${who}: the notes must say that the business is that of the ancient world`);
+    const bad = checkCrowd(plan).issues.filter((i) => i.level === 'FAIL'); ok(bad.length === 0, `${who}: the crowd must still pass its own check (${bad.slice(0, 2).map((i) => i.what).join(' | ')})`);
+    ok(JSON.stringify(planCrowd({...sh.spec, era, year, seed: 7, dur: DUR} as CrowdSpec).people) === JSON.stringify(plan.people), `${who}: the same seed must give the same crowd`);
+  }
+  // an older era is cast exactly as before: its lore figures are still there where the place has them
+  const old = planCrowd({...SHOTS[2].spec, seed: 7, dur: DUR} as CrowdSpec);
+  ok(old.people.some((q) => !!q.body.lore) && !old.notes.some((n) => n.startsWith('PERIOD:')), 'the Temple court of Roman Judea must keep its lore figures and get no period note');
+  const noYear = planCrowd({...SHOTS[0].spec, era: 'medieval_west', seed: 7, dur: DUR} as CrowdSpec);
+  ok(noYear.people.length > 0 && noYear.people.every((q) => q.body.cast?.spec.era === 'medieval_west'), 'a later period with no year must still cast (the card\'s best-known phase)');
+}
+
 /* ---------------- report ---------------- */
 if (SAY) for (const [name, plan] of Object.entries(firstPlans)) { console.log(`\n== ${name}`); console.log(describeCrowd(plan).join('\n')); console.log(JSON.stringify(checkCrowd(plan).stats)); }
 console.log('');
