@@ -65,3 +65,11 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   Check its verify output and the short file, commit the package, and describe it in the report as ready for one word.
 - Morning report order: what is new and proven, what each session delivered (verified), usage spent, what waits on
   him (hooks, short rules file, pending rig switches page), follow-ups (seven Nicholas findings, 21 GB of old bundles).
+
+## Update 01:20 PST (2)
+- The short rules package is built, checked by me (verify_split.py prints SPLIT OK; short file 19,350 letters) and
+  committed in docs/proposals/short_claude/. Of 85 rules the audits found only in CLAUDE.md: the short file states 22,
+  points to 33 more, 30 are reachable only by search in rules/ files. Nobody has tried the short file in a real chat.
+  Before describing it to the owner, READ CLAUDE.short.md once (not yet read by the coordinator) and fix the paragraph
+  about switches that are OFF if the people session's Lampstand.tsx work changed (it lists gaze, rest, shoes, limbs).
+  GAPS.md part 2 lists 33 contradictions between files (23 with a known winner): a follow-up, not tonight.
