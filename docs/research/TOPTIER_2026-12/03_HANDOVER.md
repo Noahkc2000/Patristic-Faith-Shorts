@@ -1,7 +1,7 @@
 # 03 HAND-OVER: HOLD THE VIEWER (task 3 of 5)
 
-Session `hold-viewer`. **STATUS: FINAL, 2026-12-24.** Commits: `787cca7`, `f2aa18c`, `4654333`, and one small last commit
-(wording only; named at the top of the session's final message).
+Session `hold-viewer`. **STATUS: FINAL, 2026-12-24.** Commits: `787cca7`, `f2aa18c`, `4654333`, `841cbe3`, `9a4d826`,
+and the small commit that carries this line (named at the top of the session's final message).
 
 ---
 
