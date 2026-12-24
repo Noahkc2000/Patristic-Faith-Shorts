@@ -35,10 +35,12 @@ export const DECISION_SHOTS: DecisionShot[] = [
   // J  Nicholas, 33.5 s and M 38.5 s: Nicholas and the father
   S('J_before', 'nicholas', 33.5, 'before'), S('J_gaze', 'nicholas', 33.5, 'gaze'), S('J_all4', 'nicholas', 33.5, 'all4'),
   S('M_before', 'nicholas', 38.5, 'before'), S('M_all4', 'nicholas', 38.5, 'all4'),
-  // K  Cana, 13.4 s: the servant holds the empty wineskin (two bent bare arms, close)
+  // K  Cana, 13.4 s: a servant with one hand on a stone jar (a bent bare arm, bare legs, sandals)
   S('K_before', 'cana', 13.4, 'before'), S('K_limbs', 'cana', 13.4, 'limbs'),
   // N  Cana, 41.0 s: Jesus and two disciples (the reverence check: a holy figure with every new switch on)
   S('N_before', 'cana', 41.0, 'before'), S('N_all4', 'cana', 41.0, 'all4'),
   // L  the step-length test page (no finished shot has a person walking ACROSS the picture, which is where the step shows)
   S('L_step', 'loco', 3.0, 'before'),
+  // added later, at the END so the frame numbers above do not move: ONE switch alone where the first list only had all four
+  S('C_rest', 'furnace', 28.5, 'rest'), S('N_shoes', 'cana', 41.0, 'shoes'), S('K_shoes', 'cana', 13.4, 'shoes'),
 ];
