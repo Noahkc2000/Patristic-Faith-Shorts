@@ -1,7 +1,7 @@
 // RIG AUDIT (Ultra T09-2 / T09-3 / T32-7, 2026-12-18): read a probe file (tools/probe_scene.mjs) and report mistakes that are
 // only visible in the SOLVED rig: where the elbow really ended up, what is really painted over a face.
 //
-//   node tools/qa_rig.mjs out/qa/<Comp>_probe.json [--evidence 12] [--json out/qa/<Comp>_rig.json] [--min-px 14] [--quiet-warn]
+//   node tools/qa_rig.mjs out/qa/<Comp>_probe.json [--evidence 12] [--json out/qa/<Comp>_rig.json] [--min-px 14] [--quiet-warn] [--by-id]
 //   node tools/qa_rig.mjs --self-test        (made-up figures: every 2026-12-24 detector proved both ways)
 //
 // Detectors (rig units: 400 = 1 m; shoulder at y -405, feet at y 0; +x = the figure's own left as drawn, before flip):
@@ -33,6 +33,7 @@ const file = SELF ? null : args[0];
 if (!file && !SELF) { console.log('usage: node tools/qa_rig.mjs <probe.json> [--evidence N] [--json out.json]'); process.exit(2); }
 const val = (f, d) => (args.includes(f) ? args[args.indexOf(f) + 1] : d);
 const MINPX = Number(val('--min-px', '14'));
+const BY_ID = args.includes('--by-id');   // follow the rig id, as before 2026-12-24 (later): only to compare with the person key
 const ONLY_NAT = args.includes('--only-natural');   // QA sheets that pair an old-solver figure with a natural one
 const FEATPX = Number(val('--featured-px', '100'));   // a face on a figure at least this wide across the shoulders is one the viewer reads
 const SMALLPX = Number(val('--small-px', '40'));   // a figure narrower than this across the shoulders is a background extra: FAIL becomes WARN
@@ -79,6 +80,7 @@ let recBeard = false, recMirror = false;   // does this probe carry the back-vie
 const headAt = {};   // frame -> rig id -> where that rig's head is on screen (to tell a person PASSING in front of a face from one standing there)
 for (const f of framesSorted) {
   const reps = D.frames[f];
+  const frameStart = hits.length;   // the rows this frame adds (their keys are turned into PERSON keys further down)
   const rigs = reps.filter((r) => r.part === 'rig'), heads = Object.fromEntries(reps.filter((r) => r.part === 'head').map((r) => [r.rid, r]));
   headAt[f] = Object.fromEntries(Object.entries(heads).filter(([, h]) => h.scr?.c).map(([id, h]) => [id, h.scr.c]));
   // a figure drawn in two layers (body, then furniture, then arms) is two <Person>s: same seed, same place
@@ -129,7 +131,7 @@ for (const f of framesSorted) {
     const box = [Math.round(Math.min(S.SL[0], S.SR[0], S.HL?.[0] ?? cx, S.HR?.[0] ?? cx) - shPx * 0.3), Math.round((head?.scr.t?.[1] ?? cy - shPx * 1.4)),
       Math.round(Math.max(S.SL[0], S.SR[0], S.HL?.[0] ?? cx, S.HR?.[0] ?? cx) + shPx * 0.3), Math.round(Math.max(S.HL?.[1] ?? cy, S.HR?.[1] ?? cy, cy + shPx * 1.2))];
     fig.who = who; fig.box = box;
-    const add = (det, lvl, side, v, msg) => hits.push({det, lvl: lvl === 'FAIL' && shPx < SMALLPX ? 'WARN' : lvl, key: `${det}|${r.rid}|${side}`, f, val: v, who, what: msg, tmpl: msg.replace(/-?\d+(\.\d+)?/g, '#'), px: shPx, box});
+    const add = (det, lvl, side, v, msg) => hits.push({det, lvl: lvl === 'FAIL' && shPx < SMALLPX ? 'WARN' : lvl, key: `${det}|${r.rid}|${side}`, rid: r.rid, f, val: v, who, what: msg, tmpl: msg.replace(/-?\d+(\.\d+)?/g, '#'), px: shPx, box});
     // a TURNED figure (`yaw`, true turnaround): its arms were solved in the front view and then turned with the body, so the
     // front-view arm rules (elbow against the torso edge, chicken wing) do not describe what is on screen. Not judged yet.
     const turned = Math.abs(I.byaw ?? I.yaw ?? 0) > 25;
@@ -177,7 +179,7 @@ for (const f of framesSorted) {
       const ownAlias = (c.by ?? []).filter((s) => { const m = /rig (\w+) /.exec(s); return m && alias[m[1]] === r.rid; }).reduce((a, s) => a + Number(/x(\d+)$/.exec(s)?.[1] ?? 0), 0);
       const foreign = (c.ownProp + c.other + c.scenery - ownAlias) / c.n, own = (c.ownArm + ownAlias) / c.n, text = c.text / c.n;
       const hbox = [Math.round(head.scr.c[0] - shPx * 0.9), Math.round(head.scr.t[1] - 8), Math.round(head.scr.c[0] + shPx * 0.9), Math.round(head.scr.b[1] + 8)];
-      const addH = (det, lvl, v, msg) => hits.push({det, lvl: lvl === 'FAIL' && shPx < SMALLPX ? 'WARN' : lvl, key: `${det}|${r.rid}|`, f, val: v, who, what: msg, tmpl: det, px: shPx, box: hbox});
+      const addH = (det, lvl, v, msg) => hits.push({det, lvl: lvl === 'FAIL' && shPx < SMALLPX ? 'WARN' : lvl, key: `${det}|${r.rid}|`, rid: r.rid, f, val: v, who, what: msg, tmpl: det, px: shPx, box: hbox});
       // WHO covers it decides how bad it is: a prop (the figure's own, or someone else's) or a scene piece across a face is a
       // mistake; another PERSON standing in front is staging (ranks of a crowd are skipped, a featured face is reported)
       const cnt = (re) => (c.by ?? []).filter((s) => re.test(s) && !(alias[/rig (\w+) /.exec(s)?.[1]] === r.rid)).reduce((a, s) => a + Number(/x(\d+)$/.exec(s)?.[1] ?? 0), 0);
@@ -186,12 +188,12 @@ for (const f of framesSorted) {
       const names = by.filter((s) => !s.startsWith('text') && !/^own arm/.test(s)).join(', ') || 'something';
       const pc = (v) => (v * 100).toFixed(0);
       const featured = shPx >= FEATPX;
-      if (prop >= 0.09 && prop >= otherBody && prop >= scen) hits.push({det: 'FACE-CROSS', lvl: featured ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|prop`, f, val: prop, who, what: `a held prop crosses the face (${pc(prop)} % covered by ${names})`, tmpl: 'FACE-CROSS prop', px: shPx, box: hbox});
-      else if (scen >= 0.14 && scen >= otherBody) hits.push({det: 'FACE-CROSS', lvl: featured && scen >= 0.25 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|scen`, f, val: scen, who, what: `${pc(scen)} % of the face is covered by a scene piece or loose prop (${names})`, tmpl: 'FACE-CROSS scenery', px: shPx, box: hbox});
+      if (prop >= 0.09 && prop >= otherBody && prop >= scen) hits.push({det: 'FACE-CROSS', lvl: featured ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|prop`, rid: r.rid, f, val: prop, who, what: `a held prop crosses the face (${pc(prop)} % covered by ${names})`, tmpl: 'FACE-CROSS prop', px: shPx, box: hbox});
+      else if (scen >= 0.14 && scen >= otherBody) hits.push({det: 'FACE-CROSS', lvl: featured && scen >= 0.25 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|scen`, rid: r.rid, f, val: scen, who, what: `${pc(scen)} % of the face is covered by a scene piece or loose prop (${names})`, tmpl: 'FACE-CROSS scenery', px: shPx, box: hbox});
       else if (otherBody >= 0.25 && otherBody < 0.9 && featured) {
         // who it is that stands in front (the rig with the most samples over this face): its head is followed in flush()
         const front = (c.by ?? []).map((s) => [/^rig (\w+) (?!hold)/.exec(s)?.[1], Number(/x(\d+)$/.exec(s)?.[1] ?? 0)]).filter(([id]) => id && alias[id] !== r.rid && (alias[id] ?? id) !== r.rid).sort((a, b) => b[1] - a[1])[0]?.[0];
-        hits.push({det: 'FACE-CROSS', lvl: otherBody >= 0.5 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|person`, f, val: otherBody, who, what: `another person stands in front of ${pc(otherBody)} % of this face (${names})`, tmpl: 'FACE-CROSS person', px: shPx, box: hbox, front: front ? (alias[front] ?? front) : null});
+        hits.push({det: 'FACE-CROSS', lvl: otherBody >= 0.5 ? 'FAIL' : 'WARN', key: `FACE-CROSS|${r.rid}|person`, rid: r.rid, f, val: otherBody, who, what: `another person stands in front of ${pc(otherBody)} % of this face (${names})`, tmpl: 'FACE-CROSS person', px: shPx, box: hbox, front: front ? (alias[front] ?? front) : null});
       }
       if (text >= 0.1) addH('TEXT-ON-FACE', 'WARN', text, `${(text * 100).toFixed(0)} % of the face is under ${by.filter((s) => s.startsWith('text')).join(', ')}`);
       if (own >= 0.2 && !FACE_OK.has(I.pose) && !I.elb) addH('OWN-ARM-ON-FACE', 'WARN', own, `${(own * 100).toFixed(0)} % of the face is covered by the figure's own arm or hand (pose ${I.pose}${I.hands ? ', explicit hands' : ''})`);
@@ -206,6 +208,17 @@ for (const f of framesSorted) {
   // the browser tabs of one probe run can give the same person different rig ids from frame to frame, which would cut a
   // held fault into pieces too short to report: follow the PERSON (seed + robe) wherever that names one figure in the frame
   const person = (g) => { const k = `${g.I.seed}/${g.I.robe}`; return figs.filter((q) => !own[q.rid] && `${q.I.seed}/${q.I.robe}` === k).length === 1 ? k : g.rid; };
+  // ... and the ARM and FACE rows follow the person too (2026-12-24, later). Until now they followed the rig id: measured on
+  // the furnace, the ids of 680 of 1,155 neighbouring frame pairs differ, so a fault held for seconds could fall under its
+  // minimum time in pieces and never be reported. `--by-id` gives the old behaviour (to compare).
+  const pkOf = (rid) => { if (BY_ID) return rid; const g = figs.find((q) => q.rid === rid); return g ? person(g) : rid; };
+  for (let i = frameStart; i < hits.length; i++) {
+    const h = hits[i];
+    if (h.rid === undefined) continue;
+    h.key = h.key.replace(`|${h.rid}|`, `|${pkOf(h.rid)}|`);
+    if (h.front) h.front = pkOf(h.front);
+  }
+  for (const g of figs) if (g.head?.scr?.c) headAt[f][pkOf(g.rid)] = g.head.scr.c;
   const warn = (det, g, side, v, msg) => ({det, lvl: 'WARN', key: `${det}|${person(g)}|${side}`, f, val: v, who: g.who, what: msg, tmpl: msg.replace(/-?\d+(\.\d+)?/g, '#'), px: g.shPx, box: g.box});
   // the points of every person on screen, and the points a planned touch recorded (a hand ON a jar or a rope is not empty)
   const people = reps.filter((q) => (q.part === 'rig' || q.part === 'head') && (q.op ?? 1) >= 0.3)
@@ -272,7 +285,7 @@ for (const f of framesSorted) {
     const mean = gaps.reduce((a, b) => a + b, 0) / gaps.length, sd = Math.sqrt(gaps.reduce((a, b) => a + (b - mean) ** 2, 0) / gaps.length);
     if (mean > 0 && sd / mean < 0.35 && mean < grp[0].shPx * 4.5) {
       const xs = grp.map((g) => g.cx), ys = grp.map((g) => g.cy);
-      hits.push({det: 'ROW', lvl: 'WARN', key: `ROW|${grp.map((g) => g.rid).join('+')}|`, f, val: grp.length, who: 'group', what: `${grp.length} people stand in an evenly spaced row, all facing the lens`, tmpl: 'ROW', px: grp[0].shPx,
+      hits.push({det: 'ROW', lvl: 'WARN', key: `ROW|${grp.map((g) => pkOf(g.rid)).join('+')}|`, f, val: grp.length, who: 'group', what: `${grp.length} people stand in an evenly spaced row, all facing the lens`, tmpl: 'ROW', px: grp[0].shPx,
         box: [Math.round(Math.min(...xs) - grp[0].shPx), Math.round(Math.min(...ys) - grp[0].shPx * 1.5), Math.round(Math.max(...xs) + grp[0].shPx), Math.round(Math.max(...ys) + grp[0].shPx * 2)]});
       break;
     }
@@ -309,12 +322,16 @@ if (args.includes('--jumps')) {
   const prev = {};
   let worst = [];
   for (const f of framesSorted) {
-    for (const r of D.frames[f]) {
-      if (r.part !== 'rig') continue;
+    // the same person, piece by piece (seed, robe and layer), wherever that names ONE piece in the frame: a step drawn by
+    // another browser tab has another rig id, and was skipped without a word until 2026-12-24
+    const pieces = D.frames[f].filter((r) => r.part === 'rig'), pk = (r) => `${r.info.seed}/${r.info.robe}/${r.info.layer}`, seenN = {};
+    for (const r of pieces) seenN[pk(r)] = (seenN[pk(r)] ?? 0) + 1;
+    for (const r of pieces) {
+      const whoK = !BY_ID && seenN[pk(r)] === 1 ? pk(r) : r.rid;
       for (const sd of ['L', 'R']) {
         const E = r.local['E' + sd], H = r.local['H' + sd], T = r.local['T' + sd];
         if (!E || !H || !T) continue;
-        const k = `${r.rid}|${sd}`, p = prev[k];
+        const k = `${whoK}|${sd}`, p = prev[k];
         if (p && f - p.f === every) {
           const dT = len(sub(T, p.T)), dE = len(sub(E, p.E)), dH = len(sub(H, p.H));
           const excess = Math.max(dE - (2.2 * dT + 6 * every), dH - (1.5 * dT + 6 * every));
@@ -475,6 +492,7 @@ function selfTest() {
   const probe = (n, at) => ({comp: 'SelfTest', fps: 30, every: 3, width: 1080, height: 1920, viewport: [1080, 1920], frames: Object.fromEntries(Array.from({length: n}, (_, i) => [i * 3, at(i)]))});
   const kneel = (sy, info = {}, k = 1.4) => () => [...rig({rid: 'lo', k, sy, info: {layer: 'body', hideBelow: true, ...info}}), ...rig({rid: 'up', k}), ...rig({rid: 'ar', k, info: {layer: 'arms'}})];
   const grip = {info: {hsR: 'grip'}, local: {HR: [150, -330]}};
+  const fold = {local: {EL: [-40, -310], HL: [-60, -200]}};   // the screen-left elbow 60 units inside the body line
   const crowd = (n) => probe(12 * n, (i) => (i % 12 > 8 ? [] : rig({...grip, info: {hsR: 'grip', robe: `#0000${10 + Math.floor(i / 12)}`}})));   // n different men, one after the other
   const old = {brear: undefined, mirL: undefined, mirR: undefined}, back = {back: true};
   const NEW = ['BOARD-TILT', 'KNEEL-BOX', 'EMPTY-GRIP', 'BACK-VIEW'];
@@ -515,15 +533,21 @@ function selfTest() {
     ['... both of them hidden behind the body', probe(20, () => rig({info: {...back, mirL: false, mirR: false, behindL: true, behindR: true}})), []],
     ['... over a shoulder: the jaw and both hands are below the frame', probe(20, () => rig({y: 2700, info: {...back, brear: 'none', mirL: false, mirR: false}})), []],
     ['a back view in an older probe (fields not recorded)', probe(20, () => rig({info: {...back, ...old}})), [], {note: 'back-view checks: not recorded in this probe'}],
+    // the OLD rows follow the person too (`all` = every row the case must give, of any level)
+    ['an elbow folded into the chest, held (an old row)', probe(20, () => rig(fold)), [], {all: ['ELBOW-IN-TORSO']}],
+    ['... with a new rig id on every frame (parallel tabs)', probe(20, (i) => rig({...fold, rid: `t${i}`})), [], {all: ['ELBOW-IN-TORSO']}],
+    ['... two men in turn under ONE rig id, 0.2 s each: not glued', probe(20, (i) => rig({...fold, info: i % 4 < 2 ? {} : {seed: 2, robe: '#333333'}})), [], {clean: true}],
+    ['... two men with the SAME seed and robe, ids new each frame (not followed: the known limit)', probe(20, (i) => [...rig({...fold, rid: `a${i}`, x: 300}), ...rig({...fold, rid: `b${i}`, x: 780})]), [], {all: ['TWIN-POSE']}],
   ];
   let bad = 0;
   for (const [name, P, want, o = {}] of cases) {
     const {findings, notes} = analyse(P);
     const mine = findings.filter((x) => NEW.includes(x.det)), got = [...new Set(mine.map((x) => x.det))];
     const ok = got.sort().join() === [...want].sort().join() && mine.every((x) => x.lvl === 'WARN') && (!o.clean || findings.length === 0) && (!o.count || mine.length === o.count)
-      && (!o.note || notes.filter((n) => n.includes(o.note)).length === 1) && (!o.noNote || !notes.some((n) => n.includes(o.noNote))) && (!o.says || (mine.length === 1 && mine[0].what.includes(o.says)));
+      && (!o.note || notes.filter((n) => n.includes(o.note)).length === 1) && (!o.noNote || !notes.some((n) => n.includes(o.noNote))) && (!o.says || (mine.length === 1 && mine[0].what.includes(o.says)))
+      && (!o.all || [...new Set(findings.map((x) => x.det))].sort().join() === [...o.all].sort().join());
     if (!ok) bad++;
-    console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name.padEnd(62)} ${got.join(', ') || '-'}${ok ? '' : `   (wanted ${want.join(', ') || 'nothing'}; notes: ${notes.join(' | ') || 'none'}; all: ${findings.map((x) => x.det).join(', ')})`}`);
+    console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name.padEnd(62)} ${(o.all ? [...new Set(findings.map((x) => x.det))] : got).join(', ') || '-'}${ok ? '' : `   (wanted ${want.join(', ') || 'nothing'}; notes: ${notes.join(' | ') || 'none'}; all: ${findings.map((x) => x.det).join(', ')})`}`);
   }
   console.log(`\nSELF-TEST: ${bad ? 'FAIL' : 'PASS'}, ${cases.length - bad} of ${cases.length} cases`);
   return bad ? 1 : 0;
