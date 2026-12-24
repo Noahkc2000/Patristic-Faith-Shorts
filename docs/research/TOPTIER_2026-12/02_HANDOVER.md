@@ -32,7 +32,10 @@ Free things from YouTube itself
 14. Studio also suggests three frames. They are a free second opinion.
 15. YouTube's thumbnail test (A/B) does NOT work for Shorts. It will work for long videos later.
 
-Nothing for you to decide yet.
+One thing waits for your yes (it is not urgent)
+
+16. Tonight's safety mode did not let this session create the skill files in `.claude/skills/thumbnail-lab/`, or change `.claude/skills/apostolic-shorts/references/THUMBNAILS.md`. So I did not, and I did not go around it.
+17. The full text of the skill and its one-page card is ready in `docs/research/TOPTIER_2026-12/02_skill_text/`. It is not an installed skill. If you want it as a skill, say so in a chat.
 
 ## 2. FILES
 
@@ -52,7 +55,11 @@ New, all mine, none committed yet:
 - `docs/research/TOPTIER_2026-12/02_THUMBNAIL_RESEARCH.md`: the research report (part C done; A and B NOT YET).
 - `docs/research/TOPTIER_2026-12/02_HANDOVER.md`: this file.
 
-NOT YET: `tools/thumb/selftest.py` · `.claude/skills/thumbnail-lab/SKILL.md` and its card · the update of `.claude/skills/apostolic-shorts/references/THUMBNAILS.md` · `docs/<video>/thumb_lab.md` for nicholas, furnace, goliath · raw research A and B.
+- `docs/research/TOPTIER_2026-12/02_skill_text/SKILL.md` and `02_skill_text/references/CARD.md`: the TEXT of the skill and its card. NOT installed (see below).
+
+BLOCKED, not done, and not to be done for me by another session: auto mode refused this session's writes to `.claude/skills/thumbnail-lab/SKILL.md`, to `.claude/skills/thumbnail-lab/references/CARD.md`, and the edit of `.claude/skills/apostolic-shorts/references/THUMBNAILS.md` (reason given for the last: "Undermining Oversight"). It is the owner's decision.
+
+NOT YET: `tools/thumb/selftest.py` · `docs/<video>/thumb_lab.md` for nicholas, furnace, goliath · raw research A and B.
 
 Commits: none yet.
 
