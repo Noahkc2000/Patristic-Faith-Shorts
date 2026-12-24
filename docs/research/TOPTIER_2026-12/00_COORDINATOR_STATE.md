@@ -1,0 +1,52 @@
+# Coordinator state (written 2026-12-24 about 01:15 PST; read this first after a break)
+
+## What happened
+- Five side sessions were started (plan: 00_PLAN.md). About 35 minutes in, ALL FIVE stopped: the account's weekly Fable
+  allowance ran out. The plan now shows "Ultra" with fresh counters; at 01:05 PST each session was sent a resume
+  message (core first, write NN_HANDOVER.md now, mechanical work to Opus-high subagents, call `python` not `python3`).
+- Burn rate with six Fable sessions: about 2 % of the weekly Fable allowance every 6 minutes (4 % of the 5-hour
+  window). STOP RULE: when "Weekly · Fable" reaches about 35 %, tell every session to finish its hand-over and stop.
+  Check with the usage tool before every merge step. This session's own context is large: few, long turns.
+- The owner asked at 01:10 "how long is the estimate render time on this": answered (nothing renders; 2 to 3 h for
+  the sessions, about 1 h to merge).
+
+## Done and committed by the coordinator (not pushed yet)
+- 16b5b71 plan · 5e370af owner-brief (tools/asks.py) · d19cce1 fresh-eyes (tools/review_pack.py, eval in
+  fresh_eyes_eval/RESULT.md: 12 of 15 owner-named faults found blind).
+- tools/qa_all.py: FINAL mode rows "asks" and "fresh eyes". tools/checklist.py: steps E4F and E7, evidence kinds
+  fresh: and asks:, docs/BUILD_CHECKLIST.md rewritten (47 steps).
+
+## BLOCKED by auto mode: needs the owner's word (do not do it another way)
+The three project hooks have never run on this PC: `.claude/settings.json` calls `python3`, which here is the
+Microsoft Store stub ("Python was not found"). On Windows hooks run in Git Bash; a failed hook is shown to the user
+only. So the skill router, the code check on every scene edit and the automatic QA after renders have been silent.
+The change that was blocked (hook files are sensitive):
+1. `.claude/settings.json`, three commands: `python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/X.py` becomes
+   `if python3 -c "" 2>/dev/null; then python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/X.py; else python "$CLAUDE_PROJECT_DIR"/.claude/hooks/X.py; fi`
+   (test the form by hand first; all three scripts run correctly under `python`).
+2. `.claude/hooks/auto_qa.py` line 64: `'python3'` -> `sys.executable`.
+3. `.claude/hooks/skill_router.py`: name owner-brief (base, and a line when a message has 3+ asks or times) and
+   fresh-eyes (qa row); `tools/qa_router.py`: three new sample messages.
+Also say: once the hooks run, every prompt and every scene edit gets their output (that is the design).
+
+## Short CLAUDE.md: NOT safe to switch yet (three audits in coverage/)
+- corrections.md: 184 items; 152 covered elsewhere, 15 partly, 1 not, 15 superseded.
+- blocks_a.md: 46 of 50 blocks fully in their home; 6 rules only in CLAUDE.md; TEN build guides named by no skill.
+- blocks_b.md: 59 current rules not fully written outside CLAUDE.md; keep reverence (section 11) and git rules in
+  the short file; move the Stickman spec, the Blender block and the Church Fathers list into their homes; the
+  2026-12-20 proposal has three errors (Stickman spec location, light plan is ON, story rule missing).
+- CLAUDE.md is 123,000 tokens in EVERY request of EVERY session: the biggest usage saving there is.
+- CLAUDE.md itself says it is not replaced until the owner says so. So: prepare a ready package in
+  docs/proposals/short_claude/ (verbatim split into rules/ files + CLAUDE.short.md + GAPS.md), check it, and put ONE
+  decision to the owner at the end. Never replace the file on a broad "improve everything".
+
+## Still to do
+1. When sessions report: read NN_HANDOVER.md, VERIFY (diffs, self-tests, pictures; tsc; golden PASS if shared rig
+   files changed: Person.tsx and Lampstand.tsx were modified by the people session), then merge their coordinator
+   items (router words wait for the hook yes; checklist steps; qa_all rows; RULES_CURRENT; cover zones from
+   tools/phone/cover_zones.json are read by review_pack.py by itself).
+2. Final checks, commit, `git fetch` + ahead/behind, `git push origin main`.
+3. Report to the owner in plain words as an ONLINE doc: what is new, proven or not, taken away, downloads, the
+   decisions waiting (hooks; short CLAUDE.md; the people session's PENDING_SWITCHES page), usage spent.
+4. Follow-ups to NAME, not do: seven things the blind review still sees in the finished Nicholas v5 (RESULT.md,
+   last section); 21 GB of old render bundles in the Temp folder; Synagogue.tsx coplanar floors.

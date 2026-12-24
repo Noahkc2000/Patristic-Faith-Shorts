@@ -194,6 +194,33 @@ if mode == 'final':   # pipeline gate (docs/VIDEO_PIPELINE.md): the logging step
         miss.append(f'no docs/engagement_log.md row dated {today}')
     rows.append(('pipeline logs', 'WARN' if miss else 'PASS', '; '.join(miss)[:150] or 'opener + engagement logs updated'))
     for m in miss: problems.append(f'[pipeline] WARN {m} — add it before delivering (VIDEO_PIPELINE.md C11/S8)')
+if mode == 'final' and christian:
+    # THE OWNER'S ASKS + FRESH EYES (2026-12-24). Two gates that read a sheet, not the picture.
+    #  asks: when the owner's note on this video was turned into docs/<video>/asks_<v>.md (skill owner-brief), every ask must be
+    #        closed with its proof before delivery: a FAIL here means something he asked for is still open.
+    #  fresh eyes: five blind reviewers looked at the draft (skill fresh-eyes); every shared or "must" finding needs a verdict.
+    #        No review at all is a WARN (older videos were made before this), an open finding is a FAIL.
+    def _newest(pat):
+        got = sorted(glob.glob(pat), key=os.path.getmtime)
+        return got[-1] if got else None
+
+    def _gate(label, cmd, sheet, open_msg):
+        r = subprocess.run([sys.executable] + cmd, capture_output=True, text=True, encoding='utf-8', errors='replace', env={**os.environ, 'PYTHONUTF8': '1'})
+        last = ([l for l in (r.stdout or '').splitlines() if l.strip()] or [''])[-1]
+        rows.append((label, 'PASS' if r.returncode == 0 else 'FAIL', f'{os.path.basename(sheet)}: {last}'[:150]))
+        if r.returncode != 0: problems.append(f'[{label}] {open_msg} ({sheet})')
+    am = _newest(f'docs/{name}/asks_*.md')
+    if am:
+        ver = re.sub(r'^asks_|\.md$', '', os.path.basename(am))
+        _gate('asks', ['tools/asks.py', 'check', name, '--version', ver], am, 'an ask of the owner is not closed with its proof')
+    fm = _newest(f'docs/{name}/fresh_eyes*.md')
+    if fm:
+        tag = re.sub(r'^fresh_eyes_?|\.md$', '', os.path.basename(fm))
+        _gate('fresh eyes', ['tools/review_pack.py', 'check', name] + (['--tag', tag] if tag else []), fm,
+              'a shared or "must" finding has no verdict: look at its picture, then write one')
+    else:
+        rows.append(('fresh eyes', 'WARN', 'no blind review of this draft (skill fresh-eyes: python tools/review_pack.py build ...)'))
+        problems.append('[fresh eyes] WARN no independent review of this draft: /fresh-eyes before the owner sees it')
 log.close()
 
 print(f'QA {mode.upper()} · {v} · {dur:.1f} s{" · STICKMAN" if stick else ""}{" · words " + words if words else ""}')

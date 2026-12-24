@@ -94,9 +94,13 @@ STEPS = [
     ('qa', 'E3S', 'The six proofs in one block', 'apostolic-shorts (SIX_PROOFS)', 'python tools/qa_six.py out/{v}_v1.mp4 --name {v} --comp {c}', ['look'], True,
      'opening an event, hands have a job, not a school photo, colour changes, few words, people belong; paste the block in the delivery message and say which were not met and why'),
     ('qa', 'E4', 'The owner\'s eye', 'frame-critic (OWNER_EYE_CHECKLIST), channel-vision (immersion pass)', 'a 1-fps sheet of the WHOLE video and full-size frames of every weak second', ['look'], True, 'every correction the owner has ever given'),
+    ('qa', 'E4F', 'Fresh eyes: five blind reviewers, every finding closed', 'fresh-eyes', 'python tools/review_pack.py build out/{v}_v1.mp4 --name {v} --tag v1 --probe out/qa/{c}_probe.json; five reviewers in one message; merge; verdicts; check',
+     ['fresh:{v}'], True, 'the reviewers see only the pack; look at the picture before every verdict; on Nicholas they found 12 of the 15 faults the owner had to name himself'),
     ('qa', 'E5', 'Master and the final gate', 'viral-polish, sound-design', 'sound_premix.py --stems, sound_mix_master.py; python tools/qa_all.py final.mp4 --final --comp {c}', ['any:out/{v}*final*.mp4', 'file:out/{v}_stem_vo.wav'], True,
      '-14 LUFS, true peak -1 or lower; the phone speaker row runs when the stems exist'),
     ('qa', 'E6', 'After a change to a shared rig file', 'frame-critic', 'GL=angle node tools/qa_golden.mjs', ['look'], False, 'must print PASS: finished videos never change'),
+    ('qa', 'E7', 'The owner sends notes: one numbered sheet, every ask closed with proof', 'owner-brief FIRST', 'python tools/asks.py new {v} --note <file> --final <the mp4 he watched>; fill it; python tools/asks.py check {v} --version <vN>; python tools/asks.py say {v} --version <vN>',
+     ['asks:{v}'], False, 'only when he has sent notes: look at each strip, measure before choosing a cause, look for the same fault elsewhere, do not do more than he asked'),
     # ---------------- F
     ('package', 'F1', 'Thumbnail (3 words at most)', 'apostolic-shorts (THUMBNAILS), channel-growth', 'src/components/ThumbKit.tsx; the hook lab already ranked three', ['any:src/{v}/*Thumb*.tsx'], True, 'no Orthodox cross; check arms and props at full size'),
     ('package', 'F2', 'Title, description, pinned comment, captions file', 'channel-growth (PACKAGING_CHECKLIST), scholar-script (sources)', 'python tools/make_srt.py ...; python tools/qa_package.py docs/{v}/youtube.md', ['file:docs/{v}/youtube.md'], True,
@@ -148,6 +152,18 @@ def check(ev, v, c):
             return bool(j.get('pass')), f'python tools/qa_story.py {rest}: {j.get("score")}/100, {j.get("fail")} FAIL (85 or more and no FAIL)'
         except Exception as e:                                # the check could not run: say so, never call it done
             return False, f'python tools/qa_story.py {rest} did not run ({type(e).__name__})'
+    if kind in ('fresh', 'asks'):     # a sheet that must PASS its own gate: a file alone is not enough
+        got = sorted(find(f'docs/{rest}/fresh_eyes*.md' if kind == 'fresh' else f'docs/{rest}/asks_*.md'), key=os.path.getmtime)
+        if not got:
+            return False, ('a blind review: python tools/review_pack.py build ...' if kind == 'fresh' else 'python tools/asks.py new ...')
+        tag = re.sub(r'^(fresh_eyes_?|asks_)|\.md$', '', os.path.basename(got[-1]))
+        cmd = ['review_pack.py', 'check', rest] + (['--tag', tag] if tag else []) if kind == 'fresh' else ['asks.py', 'check', rest, '--version', tag]
+        try:
+            r = subprocess.run([sys.executable, os.path.join(ROOT, 'tools', cmd[0])] + cmd[1:], capture_output=True, text=True, encoding='utf-8',
+                               errors='replace', timeout=120, env={**os.environ, 'PYTHONUTF8': '1'})
+            return r.returncode == 0, os.path.relpath(got[-1], ROOT).replace(os.sep, '/') + (' passes its gate' if r.returncode == 0 else ' has open items')
+        except Exception as e:
+            return False, f'the gate did not run ({type(e).__name__})'
     if kind == 'row':
         f, _, rx = rest.partition('::')
         p = os.path.join(ROOT, f)
@@ -169,7 +185,7 @@ def write_md():
         for (st, n, name, skill, tool, evs, req, note) in STEPS:
             if st != sid:
                 continue
-            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
+            ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
             L.append(f"| {n} | {name}{'' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
         L.append('')
     L += ['## Three rules for the whole list', '',
