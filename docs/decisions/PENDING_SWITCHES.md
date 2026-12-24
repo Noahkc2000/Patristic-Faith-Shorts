@@ -10,7 +10,7 @@ The pictures are in the folder `out/decisions/`. Two of the looks only show when
 | # | The look | My advice | How big is the change |
 |---|---|---|---|
 | 1 | A longer step, and a robe that opens over it | PICK B | you see it in every walk |
-| 2 | Pro Look: softer shading, a varied outline | NOT YET | small, and it softens your line |
+| 2 | Pro Look: now only a heavier outer line | NO | very small |
 | 3 | Turned bodies: people who face each other | **YES** | large |
 | 4 | Bodies that bend: the weight on one leg | YES | small |
 | 5 | Age lines (and teeth) | YES to lines, NOT YET to teeth | small |
@@ -41,18 +41,23 @@ finished shot has a person walking across the picture).
   of it.
 - **The risk.** A walker covers more ground, so he arrives sooner. It only changes new walks.
 
-## 2. Pro Look: softer shading and a varied outline
+## 2. Pro Look: its own shading, and a heavier outer line
 
 ![pro look](../../out/decisions/02_prolook_T21.jpg)
 
-Picture: `out/decisions/02_prolook_T21.jpg`.
+Picture: `out/decisions/02_prolook_T21.jpg`. Left as published, middle all of Pro Look, right only its outer line.
 
-- **What it does.** Softer shading on skin and cloth, and an outline that gets thicker on the shadow side.
-- **My advice: not yet.** The softer face shading is pleasant. But the thicker outline is a soft dark band OUTSIDE the line,
-  and in a close shot the crisp line of your look reads a little out of focus. Under each figure the soft floor shadow turns
-  into a pale plate. It also makes every render 10 to 25 % slower.
-- **The risk if you say yes.** The crisp line gets softer in every close shot. I would first build a version without the
-  outer band and show you the two side by side.
+- **What it does.** Two things. It adds its own shading to skin and cloth. And it makes the line round the outside of each
+  figure heavier.
+- **What I found.** Since your yes to the light plan, every figure already takes its light side and its shadow side from the
+  place it stands in. Pro Look then shades the figure a second time. Measured on two frames of the furnace, it darkens about
+  a third of the picture by about 8 %, and a close face gets soft patches. So I do not offer the shading any more.
+- **What is left.** The outer line alone. I rebuilt it as a clean line, because the first version was a soft dark band that
+  made your crisp line look out of focus. It changes about 1 % of the picture.
+- **My advice: no. Leave it off.** On a phone you can hardly see it. It also adds a filter to every figure, so every render
+  gets slower (10 to 25 % with all of Pro Look; I have not timed the line alone).
+- **If you like the right-hand pictures better,** say yes to 2 and new videos get the heavier outer line, nothing else.
+- **Fixed on the way.** The pale plate that Pro Look drew under each figure is gone.
 
 ## 3. Turned bodies: people who face each other
 
@@ -99,6 +104,9 @@ Picture: `out/decisions/06_cast_T08.jpg`.
 - **What it does.** Women get their own hair and lashes, and a child is drawn as a child (a smaller body, a rounder face)
   instead of a small adult.
 - **My advice: yes.** The cast helper behind it already chose the wedding guests in Cana.
+- **New on 24 December.** The same helper now also makes people after the year 500: Byzantium, the Middle Ages, later
+  times and today. People of today and of Byzantium are ready. For the times between, our figures cannot yet draw a coat,
+  a collar or a hat, and each such person's card says so. A yes or no here covers them too.
 - **The risk.** Lashes are fine lines, so they are left off far faces. The women in this picture wear head cloths, so the
   new hair is not in it; it is on the test sheet `CastSheet`.
 
@@ -213,7 +221,7 @@ through the one switch to its old look, and run `GL=angle node tools/qa_golden.m
 | # | Switch | In code today (opt-in) |
 |---|---|---|
 | 1 | T13 | per walk: `planRoute({legs: [{to, maxStep: 172}]})` with `life={{robeStride: true}}`; pick B = 172, C = 186 |
-| 2 | T21 | `<ProLook ink shade finish={false}>` around the video |
+| 2 | T21 | the outer line alone: `<ProLook {...PRO_LOOK_CRISP}>` around the video (src/engine/ProLook.tsx). The shading passes are no longer offered: they double the light plan |
 | 3 | T05 | `yaw` (degrees) and `bodyYaw` on `<LampRig>`; acted turns from `turnAt()` |
 | 4 | T06 | `<LampRig stance={[{at: 0, side: 'l'}]}>` (held) or `stance="idle"` |
 | 5 | T11 | `look.face.age` (lines); `look.face.teeth` stays off |

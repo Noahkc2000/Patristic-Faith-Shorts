@@ -43,4 +43,13 @@ export const DECISION_SHOTS: DecisionShot[] = [
   S('L_step', 'loco', 3.0, 'before'),
   // added later, at the END so the frame numbers above do not move: ONE switch alone where the first list only had all four
   S('C_rest', 'furnace', 28.5, 'rest'), S('N_shoes', 'cana', 41.0, 'shoes'), S('K_shoes', 'cana', 13.4, 'shoes'),
+  // 50 to 59, Pro Look again (2026-12-24, later): no heavier outline, and the crisp outline at two weights; then the crisp
+  // one on a holy figure (the reverence check), in a night room and on a kneeling man
+  S('A_proC0', 'furnace', 10.5, 'proC0'), S('A_proC25', 'furnace', 10.5, 'proC25'), S('A_proC4', 'furnace', 10.5, 'proC4'),
+  S('B_proC0', 'furnace', 19.0, 'proC0'), S('B_proC25', 'furnace', 19.0, 'proC25'), S('B_proC4', 'furnace', 19.0, 'proC4'),
+  S('N_proC25', 'cana', 41.0, 'proC25'), S('F_proC25', 'nicholas', 19.45, 'proC25'), S('M_proC25', 'nicholas', 38.5, 'proC25'), S('G_proC25', 'cana', 28.0, 'proC25'),
+  // 60 to 69: the line alone, the line with the light shading, the crisp line at weight 6; then the light one on the other four shots
+  S('A_proI4', 'furnace', 10.5, 'proI4'), S('A_proL4', 'furnace', 10.5, 'proL4'), S('A_proC6', 'furnace', 10.5, 'proC6'),
+  S('B_proI4', 'furnace', 19.0, 'proI4'), S('B_proL4', 'furnace', 19.0, 'proL4'), S('B_proC6', 'furnace', 19.0, 'proC6'),
+  S('N_proL4', 'cana', 41.0, 'proL4'), S('F_proL4', 'nicholas', 19.45, 'proL4'), S('M_proL4', 'nicholas', 38.5, 'proL4'), S('G_proL4', 'cana', 28.0, 'proL4'),
 ];

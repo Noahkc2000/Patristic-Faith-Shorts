@@ -26,7 +26,16 @@
      <ProLook grade="night" focus={[0.5, 0.38]}>…</ProLook>                        // force a grade, move the focal point
      <ProLook ink shade finish={false}>…</ProLook>                                 // characters only
      <ProLook gradeMap={{trial: 'hellfire'}}>…</ProLook>                           // per-video mapping of old grade names
-   QA: composition `ProLookCompare` (BEFORE | AFTER of real scenes). */
+   QA: composition `ProLookCompare` (BEFORE | AFTER of real scenes).
+
+   2026-12-24 (top-tier people upgrade), two corrections after the look was seen inside finished shots:
+   - SEE-THROUGH PIXELS ARE LEFT ALONE. The rig draws a faint ground ellipse (18 % solid) inside the figure. The filter read
+     it as ink and as a body part: its two "multiply" steps used a blend that LIGHTENS a see-through pixel, so the ellipse
+     came out as a pale plate, and the outline step drew a dark rim round it. Now a pixel counts as body only when it is
+     at least a fifth solid, and the two multiply steps are exact (colour times map, the pixel's own transparency kept).
+     A fully solid pixel gets the same value as before.
+   - `ink.crisp` + `PRO_LOOK_CRISP`: the heavier outline without the soft band (see ProInkOpts.crisp), and without the shading,
+     which doubles the light plan's own shading (numbers at PRO_LOOK_CRISP). */
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
 import type {GradeName, SceneLight} from './SceneWrapper';
@@ -41,6 +50,11 @@ export type ProInkOpts = {
   /** colour holds: interior lines tinted toward the colour under them (0 = pure ink … 1 = fully tinted). Default 0 */
   tint?: number;
   color?: string;
+  /** CRISP (2026-12-24, opt-in): the extra weight is a hard-edged part of the line, not a soft band: its edge keeps the
+   *  drawing's own sharpness at every size instead of a blur that grows with the figure. Use it with a small `silhouette`
+   *  (about 4; see PRO_LOOK_CRISP). Why: on a close head the first version (6 units, blurred) read as a dark glow OUTSIDE the line, and the
+   *  crisp line of the channel's look seemed out of focus. Default false = the band as first built. */
+  crisp?: boolean;
 };
 export type ProShadeOpts = {
   /** occlusion shadow strength (0–0.4). Default 0.22 */
@@ -92,6 +106,14 @@ export type ProLookProps = {
   /** false = render children exactly as without <ProLook> (handy for BEFORE/AFTER switches) */
   enabled?: boolean;
 };
+/** PRO LOOK, THE OUTER LINE ALONE (2026-12-24; waits for the owner's yes like Pro Look itself): a heavier line round the outside
+ *  of each figure, hard-edged, and NOTHING else: no shading passes, no whole-frame finish. `<ProLook {...PRO_LOOK_CRISP}>…</ProLook>`
+ *  WHY NO SHADING: every new video lights its figures with the light plan (`<Lit>`, approved 2026-12-20). Pro Look's own cel shadow,
+ *  occlusion and falloff then shade the figure a SECOND time. Measured inside two finished shots of the furnace: the full shading
+ *  darkens 31 % and 44 % of the frame by a median of 8 % and leaves soft patches on a close face; a light setting (cel 0, falloff
+ *  0.06, occlusion 0.22) still dulls close robes and beards by about 5 %. The line alone changes about 1 % of the frame.
+ *  Weight 4: 2.5 cannot be seen at phone size, 6 reads heavy round a close head. */
+export const PRO_LOOK_CRISP: {ink: ProInkOpts; shade: false; finish: false} = {ink: {silhouette: 4, crisp: true}, shade: false, finish: false};
 const pick = <T extends object>(v: boolean | T | undefined, dflt: boolean): T | null => (v === undefined ? (dflt ? ({} as T) : null) : v === false ? null : v === true ? ({} as T) : v);
 
 export const ProLook: React.FC<ProLookProps> = ({children, ink, shade, finish, grade, focus, gradeMap = {}, enabled = true}) => {
@@ -163,9 +185,11 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
     <g>
       <defs>
         <filter id={id} x="-12%" y="-10%" width="124%" height="120%" colorInterpolationFilters="sRGB">
+          {/* --- what counts as BODY: a pixel at least a fifth solid (the faint ground ellipse and other see-through marks do not) --- */}
+          <feComponentTransfer in="SourceAlpha" result="bodyA"><feFuncA type="table" tableValues="0 0 0.25 0.5 0.75 1" /></feComponentTransfer>
           {/* --- ink mask: the rig's own outlines (alpha-weighted) --- */}
           <feColorMatrix in="SourceGraphic" type="matrix" values={inkMatrix} result="ink0" />
-          <feComposite in="ink0" in2="SourceAlpha" operator="in" result="inkM" />
+          <feComposite in="ink0" in2="bodyA" operator="in" result="inkM" />
           <feMorphology in="inkM" operator="erode" radius={band} result="inkCore" />
           <feComposite in="inkM" in2="inkCore" operator="out" result="inkBand" />
           {/* thick lines only (the outlines between parts, ≥ ~5 px at scale 1): an "opening" drops thin face/fold lines */}
@@ -207,7 +231,7 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
                 from the key direction, and stepped into light / shadow (brightness only — skin hue never moves) --- */}
           {sh && cel > 0 ? (
             <>
-              <feComposite in="SourceAlpha" in2="inkThick" operator="out" result="parts" />
+              <feComposite in="bodyA" in2="inkThick" operator="out" result="parts" />
               <feGaussianBlur in="parts" stdDeviation={Math.max(1.5, 7 * s)} result="partsB" />
               <feDiffuseLighting in="partsB" surfaceScale={Math.max(2, 14 * s)} diffuseConstant={1} lightingColor="#ffffff" result="pl">
                 <feDistantLight azimuth={-light.angle} elevation={40} />
@@ -216,8 +240,7 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
                 <feFuncR type="table" tableValues={celTab} /><feFuncG type="table" tableValues={celTab} /><feFuncB type="table" tableValues={celTab} />
               </feComponentTransfer>
               <feComposite in="celMap" in2="zone" operator="arithmetic" k1={-1} k2={1} k3={1} k4={0} result="celMapZ" />
-              <feBlend in="body0" in2="celMapZ" mode="multiply" result="bodyC0" />
-              <feComposite in="bodyC0" in2="SourceAlpha" operator="in" result="bodyC" />
+              <feComposite in="body0" in2="celMapZ" operator="arithmetic" k1={1} k2={0} k3={0} k4={0} result="bodyC" />
             </>
           ) : <feMerge result="bodyC"><feMergeNode in="body0" /></feMerge>}
 
@@ -230,7 +253,7 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
               <feFlood floodColor="#000000" floodOpacity={occ} />
               <feComposite in2="occC" operator="in" result="occD" />
               <feComposite in="occD" in2="keepA" operator="in" result="occK" />
-              <feComposite in="occK" in2="SourceAlpha" operator="in" result="occIn" />
+              <feComposite in="occK" in2="bodyA" operator="in" result="occIn" />
               <feMerge result="body1"><feMergeNode in="bodyC" /><feMergeNode in="occIn" /></feMerge>
             </>
           ) : <feMerge result="body1"><feMergeNode in="bodyC" /></feMerge>}
@@ -244,27 +267,26 @@ export const ProBody: React.FC<ProBodyProps> = ({pro, uid, scale, x, y, light, c
               <feComponentTransfer in="tl" result="tlMap">
                 <feFuncR type="linear" slope={slope} intercept={icpt} /><feFuncG type="linear" slope={slope} intercept={icpt} /><feFuncB type="linear" slope={slope} intercept={icpt} />
               </feComponentTransfer>
-              <feBlend in="body1" in2="tlMap" mode="multiply" result="body2a" />
-              <feComposite in="body2a" in2="SourceAlpha" operator="in" result="body2" />
+              <feComposite in="body1" in2="tlMap" operator="arithmetic" k1={1} k2={0} k3={0} k4={0} result="body2" />
             </>
           ) : <feMerge result="body2"><feMergeNode in="body1" /></feMerge>}
 
           {/* --- silhouette weight: heavier outer contour, heaviest on the shadow side --- */}
           {ink && sil > 0 ? (
             <>
-              <feComponentTransfer in="SourceAlpha" result="solid"><feFuncA type="table" tableValues="0 0.6 1 1 1 1 1 1" /></feComponentTransfer>
+              <feComponentTransfer in="bodyA" result="solid"><feFuncA type="table" tableValues={ink.crisp ? '0 1' : '0 0.6 1 1 1 1 1 1'} /></feComponentTransfer>
               {/* a crescent: the solid silhouette pushed AWAY from the light by `sil` and laid under the body → the extra
                   weight is full on the shadow side and tapers to nothing at the sides; the lit side keeps its rim */}
               <feOffset in="solid" dx={away[0] * sil} dy={away[1] * sil} result="dilO" />
               {bias < 1 ? <feMorphology in="solid" operator="dilate" radius={sil * (1 - bias) * 0.5} result="dil" /> : <feMerge result="dil"><feMergeNode in="solid" /></feMerge>}
               <feMerge result="dilAll"><feMergeNode in="dil" /><feMergeNode in="dilO" /></feMerge>
-              <feGaussianBlur in="dilAll" stdDeviation={Math.max(0.35, 0.5 * s)} result="dilS" />
+              <feGaussianBlur in="dilAll" stdDeviation={ink.crisp ? 0.3 : Math.max(0.35, 0.5 * s)} result="dilS" />
               <feFlood floodColor={inkCol} />
               <feComposite in2="dilS" operator="in" result="contour" />
               {/* drawn ON TOP of the body, minus a copy of the body shifted TOWARD the light: the result is the outside
                   crescent PLUS the outer edge of the body on the shadow side, so the new weight and the rig's own outline
                   read as ONE line (no light gap from anti-aliasing, rim or light-wrap rings); the lit side is untouched */}
-              <feComponentTransfer in="SourceAlpha" result="solidHard"><feFuncA type="table" tableValues="0 1 1 1 1 1 1 1" /></feComponentTransfer>
+              <feComponentTransfer in="bodyA" result="solidHard"><feFuncA type="table" tableValues="0 1 1 1 1 1 1 1" /></feComponentTransfer>
               <feOffset in="solidHard" dx={-away[0] * Math.max(0.8, 2.6 * s)} dy={-away[1] * Math.max(0.8, 2.6 * s)} result="towardL" />
               <feComposite in="contour" in2="towardL" operator="out" result="contourTop" />
               <feMerge><feMergeNode in="body2" /><feMergeNode in="contourTop" /></feMerge>

@@ -18,7 +18,7 @@ import {AbsoluteFill, Freeze, useCurrentFrame} from 'remotion';
 import {type Look} from '../../../characters/Person';
 import {adultFace, childFace} from '../../../characters/Proportions';
 import {LampstandPreviewContext, LAMPSTAND_PEOPLE2, type LampPreview, type LampRigProps} from '../../../engine/Lampstand';
-import {ProLook} from '../../../engine/ProLook';
+import {ProLook, type ProLookProps} from '../../../engine/ProLook';
 import {makeWind, WIND_PRESETS} from '../../../engine/secondary/WindField';
 import {LocomotionTest} from '../../../engine/motion/LocomotionTest';
 import {FurnaceVideo} from '../../../furnace/FurnaceVideo';
@@ -59,7 +59,7 @@ const ageMap = (p: Rp): Rp => {
   return yrs ? {...p, look: withFace(l, {age: yrs, teeth: {shade: '#EDE4D0'}})} : p;
 };
 
-type Variant = {preview?: LampPreview; pro?: boolean};
+type Variant = {preview?: LampPreview; /** true = Pro Look as first built; an object = its settings (the crisp versions) */ pro?: boolean | Partial<ProLookProps>};
 const VARIANTS: Record<string, Variant> = {
   before: {},
   stance: {preview: {rig: (p) => ({...p, stance: 'idle'})}},
@@ -78,6 +78,15 @@ const VARIANTS: Record<string, Variant> = {
   cast: {preview: {rig: castMap}},
   age: {preview: {rig: ageMap}},
   pro: {pro: true},
+  // Pro Look with the heavier outline left out, and as a crisp part of the line at two weights (ProInkOpts.crisp)
+  proC0: {pro: {ink: false}},
+  proC25: {pro: {ink: {silhouette: 2.5, crisp: true}}},
+  proC4: {pro: {ink: {silhouette: 4, crisp: true}}},
+  // the line ALONE; the line with a LIGHT shading for a figure the light plan already shades (no second shadow side, half the
+  // darkening toward the feet, the soft shadow where one part lies on another kept); the crisp line at the first-built weight
+  proI4: {pro: {ink: {silhouette: 4, crisp: true}, shade: false}},
+  proL4: {pro: {ink: {silhouette: 4, crisp: true}, shade: {cel: 0, falloff: 0.06, occlusion: 0.22}}},
+  proC6: {pro: {ink: {silhouette: 6, crisp: true}}},
 };
 
 const Vid: React.FC<{video: string; f: number}> = ({video, f}) => (
@@ -100,7 +109,7 @@ export const PeopleDecisionShots: React.FC = () => {
   const s = DECISION_SHOTS[Math.max(0, Math.min(DECISION_SHOTS.length - 1, frame))];
   const v = VARIANTS[s.v] ?? {};
   let body: React.ReactNode = <Vid video={s.video} f={Math.round(s.t * FPS)} />;
-  if (v.pro) body = <ProLook ink shade finish={false}>{body}</ProLook>;
+  if (v.pro) body = <ProLook ink shade finish={false} {...(typeof v.pro === 'object' ? v.pro : {})}>{body}</ProLook>;
   if (v.preview) body = <LampstandPreviewContext.Provider value={v.preview}>{body}</LampstandPreviewContext.Provider>;
   return <AbsoluteFill style={{background: '#000'}}>{body}</AbsoluteFill>;
 };
