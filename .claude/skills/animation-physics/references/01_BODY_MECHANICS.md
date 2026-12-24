@@ -48,7 +48,7 @@ ruler (shoulder width ≈ 2 heads for a man, 1.7 for a woman; arm from shoulder 
 ### Timing table (30 fps)
 | Action | Frames |
 |---|---|
-| Blink (close 2, closed 1–2, open 3) | 6–8 |
+| REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Blinks"): Blink (close 2, closed 1–2, open 3) | 6–8 |
 | Eye dart (saccade) | 1–2 |
 | Head turn 45° calm / quick | 10–14 / 5–7 |
 | Nod (one) | 8–10 |
@@ -57,18 +57,18 @@ ruler (shoulder width ≈ 2 heads for a man, 1.7 for a woman; arm from shoulder 
 | Grab something fast | 5–8 |
 | Point (from rest) | 6–10 (+3–4 overshoot) |
 | Wave (one side-to-side) | 8–10 |
-| Stand up from a chair | 30–45 |
-| Sit down onto a chair | 30–40 |
-| Walking step (normal) | 15–16 (two steps ≈ 1 s) |
+| REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): Stand up from a chair | 30–45 |
+| REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): Sit down onto a chair | 30–40 |
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"): Walking step (normal) | 15–16 (two steps ≈ 1 s) |
 | Brisk walk step | 12–13 |
-| Slow/old walk step | 20–24 |
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; keep the rhythm, SHORTEN the step): Slow/old walk step | 20–24 |
 | Jog step | 9–10 |
 | Run step | 7–8 |
 | Sprint step | 5–6 |
 | Jump: crouch / launch / air (30 cm) / land absorb | 6–10 / 3–4 / 15 / 6–10 |
 | Free fall 1 m / 2 m / 5 m | 14 / 19 / 30 |
 | Trip to ground | 15–25 |
-| Getting up from lying | 45–90 |
+| REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): Getting up from lying | 45–90 |
 | Breath at rest / after running | 90–150 / 30–45 |
 
 ### Joint limits (never exceed; aim for 70 % of the limit in normal acting)
@@ -99,9 +99,9 @@ ruler (shoulder width ≈ 2 heads for a man, 1.7 for a woman; arm from shoulder 
 ## Part B — Head, eyes and neck
 
 - **Order of a turn ("eyes lead"):** the eyes move first (1–2 f saccade), the head starts 2–4 f later and takes 8–14 f,
-  the chest follows another 2–4 f later if the turn is more than ~60°, then the hips/feet if more than ~100°. The eyes
+  REPLACED 2026-12-24 (see body-language/SKILL.md "Turning to look (Ultra T05, 2026-12-18 — opt-in until the owner says yes)"): the chest follows another 2–4 f later if the turn is more than ~60°, then the hips/feet if more than ~100°. The eyes
   arrive early and then counter-roll slightly to stay on the target while the head finishes (VOR).
-- **Blink on big turns.** Humans almost always blink during a head turn of more than ~30°: the blink starts with the turn.
+- REPLACED 2026-12-24 (see biomechanical-acting/SKILL.md "1. Facial Muscle Physics & Micro-Expressions (FACS Timing Rules)"; the owner's own number: a blink on a HEAD turn over 20°; 33° is the figure for a jump of the GAZE): **Blink on big turns.** Humans almost always blink during a head turn of more than ~30°: the blink starts with the turn.
 - **The dip.** A head turning from one side to the other travels on a slight DOWNWARD arc (2–5° of nod at the middle of
   the turn), not a flat line. A turn upward to look at the sky is the exception (arc up).
 - **Head weight.** The head is 4.5–5 kg on top of a flexible neck: when the body stops suddenly it nods forward 1–3 f
@@ -143,9 +143,9 @@ ruler (shoulder width ≈ 2 heads for a man, 1.7 for a woman; arm from shoulder 
 - **Elbows point DOWN and back** at rest and in almost every gesture (pole vector below and behind). The elbow only points
   outward when the hand is at the chest or face with the forearm across the body (eating, drinking, hand on heart, holding
   a phone to the ear) — and even then it is out to the SIDE and DOWN, not up.
-- **Rest pose:** upper arms hang 5–15° from the body, elbows bent 10–25°, palms facing the thighs (thumbs forward), fingers
+- SEE ALSO 2026-12-24 (real-hands/SKILL.md "3. Rules for building a shot with a hand in it"; what the viewer SEES of a hanging hand is its back or its thumb edge, thumb toward the body, never an open palm (owner 2026-12-23)): **Rest pose:** upper arms hang 5–15° from the body, elbows bent 10–25°, palms facing the thighs (thumbs forward), fingers
   softly curled (never straight, never a fist).
-- **Arm swing in a walk:** 20–30° forward, 10–15° back from the shoulder, the forearm a few degrees more (it lags), the arm
+- REPLACED 2026-12-24 (owner 2026-12-18, Goliath v2: about 25° of arm swing in all, fed by `personWalk(rigGait())`, src/engine/motion/Gait.ts): **Arm swing in a walk:** 20–30° forward, 10–15° back from the shoulder, the forearm a few degrees more (it lags), the arm
   opposite the leg. The hand passes the hip at the passing position.
 - **Reaching:** the eyes find the target, the head turns, the body leans if the target is more than ~70 % of arm's length
   away, then the arm extends on an arc (shoulder first, then elbow opens, the hand opens 4–6 f before contact, shaping to
@@ -167,19 +167,19 @@ ruler (shoulder width ≈ 2 heads for a man, 1.7 for a woman; arm from shoulder 
   object. A hand where the thumb is lost behind the fingers or parallel to them is not holding anything.
 - **The wrist leads and trails.** In a wave or a throw the wrist lags then snaps. When the hand comes to rest the wrist
   settles 2–3 f after the forearm.
-- **Hand size:** palm length ≈ fingers length; whole hand ≈ face height chin→hairline (≈ 0.75–0.8 of the head height);
+- REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with a hand in it"): **Hand size:** palm length ≈ fingers length; whole hand ≈ face height chin→hairline (≈ 0.75–0.8 of the head height);
   hand width ≈ half its length. Children's hands are smaller and chubbier; babies' hands are about 0.45 head height.
 - **Hands in emotion:** fear = hands up near the chest, fingers spread or curled; anger = fists or stiff pointing;
-  nervousness = fidgeting (rubbing fingers, touching the face/neck, adjusting clothes, about every 2–4 s);
+  REPLACED 2026-12-24 (see body-language/references/MANNERISM_LIBRARY.md "Mannerism library (src/engine/motion/Mannerisms.ts)"): nervousness = fidgeting (rubbing fingers, touching the face/neck, adjusting clothes, about every 2–4 s);
   confidence = open, slow, wide gestures, hands below the chest; sadness = hands still, hanging, or holding each other.
-- **Talking hands:** beat gestures peak on the stressed syllable, about one every 1.5–3 s, inside a box from the waist to
+- REPLACED 2026-12-24 (see body-language/references/GESTURE_TIMING.md "Gesture timing (src/engine/motion/Gesture.ts)"; the gesture box is between the eyes and the chest): **Talking hands:** beat gestures peak on the stressed syllable, about one every 1.5–3 s, inside a box from the waist to
   the shoulders; palm up = offering/asking, palm down = calming/stating, chopping edge = cutting a point, fist = force,
   precision pinch = a fine point. Recover toward rest between gestures.
 
 ## Part F — Hips, legs and feet
 
 - **Contrapposto (standing at ease):** weight on one leg; that hip pushes UP and out, the shoulders tilt the OTHER way,
-  the free knee bends and points a little inward, its heel may lift. Shift the weight every 4–10 s (a 20–30 f shift).
+  the free knee bends and points a little inward, its heel may lift. REPLACED 2026-12-24 (see biomechanical-acting/SKILL.md "How this fits this repo", the owner's own number: a weight shift every 4–6 s): Shift the weight every 4–10 s (a 20–30 f shift).
 - **Feet in a stance:** about hip-width apart (heels 15–25 cm), toes turned out 10–15°. Wider = strength/readiness/fear of
   falling; narrow = timid or elegant. Feet never cross through each other.
 - **Knees follow the toes:** the knee points the same way as the foot. When squatting or landing the knees go out over the
@@ -195,7 +195,7 @@ ruler (shoulder width ≈ 2 heads for a man, 1.7 for a woman; arm from shoulder 
 - **Base of support** must hold the COM. Standing on one leg: the hip shifts fully over that foot first (the pelvis moves
   sideways ~5–8 cm) BEFORE the other foot lifts.
 - **Natural sway:** even still people sway 0.5–1 cm (0.5–1 % of height) at ~0.2–0.5 Hz. Plus breathing. Plus blinks.
-- **Idle list for anyone on screen (always on):** breathing · blinks every 2–6 s (calm slower, anxious faster, some
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Blinks"): **Idle list for anyone on screen (always on):** breathing · blinks every 2–6 s (calm slower, anxious faster, some
   double blinks) · micro weight shifts · eye darts · small finger moves · hair/cloth settling. Background characters too.
 - **Fidgets by character:** the nervous adjust clothes, touch the neck, shift feet; the bored lean, sigh, look around;
   the confident stand still with slow breathing — stillness IS confidence, but never frozen.

@@ -18,13 +18,13 @@ options of `plantedStride` — both return the old output when unset).
 - `plan` = steps `{at, do, dur?, style?, amount?, target?, rate?}`; `at` comes from WORD TIMES. Each step starts from wherever
   the previous one had got to (a step can interrupt), and holds its last pose until the next step.
 - `target` is in the actor's own rig units (feet = [0, 0], +x = the side he faces, 400 u ≈ 1 m; head top ≈ −700).
-- `view`: `'side'` (3/4: a bow ROTATES the torso about the hips), `'front'` (a bow LOWERS + pitches the torso), `'auto'` (from
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)"; a deep bow, a prostration or a crawl is its own SIDE-VIEW drawing, never this rig tipped over (owner 2026-12-22, Nicholas v2)): `view`: `'side'` (3/4: a bow ROTATES the torso about the hips), `'front'` (a bow LOWERS + pitches the torso), `'auto'` (from
   `turn`: |turn| ≥ 0.6 → side). Bows read best at `turn` 0.6–0.8 with `turnMode="threeQuarter"`.
 - `holy` = reverence guard: half anticipation, no overshoot, no squash, and `stumble → falter`, `despairCollapse → kneelDown`,
   `joyJump → raiseArms`, `fearRecoil → aweStepBack`, `run → walk` (`HOLY_SAFE`).
 - `elder` = slower get-downs/get-ups and the elder walk. `propAt={(pt, st) => …}` draws a carried / handed object where the
   action says it is (`st.tag` = holding / released / placed / broken).
-- When the body bends (kneel, sit, bow, crouch) BodyActor draws the rig in three passes: lower robe squashed to the ground
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)"; a robed kneel takes `kneelSoft` (a drawn lap), a short tunic `kneelLegs`; without them the kneeling body is a box on a bell): When the body bends (kneel, sit, bow, crouch) BodyActor draws the rig in three passes: lower robe squashed to the ground
   (kneel ×0.56, sit ×0.64), a round hip cap, then the upper body + arms rotated/lowered about the hips. Standing = one
   ordinary `CharacterRig` (all faces, acting, blinks, rim light unchanged). `elbowsAtSides` is ON by default.
 
@@ -32,16 +32,16 @@ options of `plantedStride` — both return the old output when unset).
 
 | Action | dur | Key poses and timing | Basis |
 |---|---|---|---|
-| `walk` + styles | ∞ | planted stride; root speed = foot speed (no skate). normal 110 u/s 1.8 steps/s · brisk 170/2.3 · stroll 80/1.5 · elder 62/1.75, short steps, lean 5°, crouch · weary · grief (head 0.42 down, no arm swing) · procession (55/1.3, arms still) · cautious (lift 18, crouch) · limp (`limp` warps the phase: short stance on the bad leg + a dip) · burdened · crossBearer (lean 9°, uneven) | 60/40 stance/swing; elders 103–112 steps/min, shorter steps; antalgic gait shortens stance on the painful side |
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; more than two steps: plan the walk with `planRoute`): `walk` + styles | ∞ | planted stride; root speed = foot speed (no skate). normal 110 u/s 1.8 steps/s · brisk 170/2.3 · stroll 80/1.5 · elder 62/1.75, short steps, lean 5°, crouch · weary · grief (head 0.42 down, no arm swing) · procession (55/1.3, arms still) · cautious (lift 18, crouch) · limp (`limp` warps the phase: short stance on the bad leg + a dip) · burdened · crossBearer (lean 9°, uneven) | 60/40 stance/swing; elders 103–112 steps/min, shorter steps; antalgic gait shortens stance on the painful side |
 | `run` | ∞ | duty 0.36 = a flight phase; hips HIGHEST in the air (bob inverted), lean 9°, arms ×2 | run vs walk = flight phase |
 | `stop` | 0.4 | stride amplitude ramps to 0 over 12 f, body glides the last half-step and pitches back a touch | never cut `walking` in one frame (feet snap) |
-| `kneelDown` | 1.1 (elder ×1.4) | eyes down → lunge, back knee to the floor → other knee → hips settle on the heels; drop 104 u | fall-recovery literature: lunge → one knee → both |
+| REPLACED 2026-12-24 (see animation-physics/references/08_MOTION_LIBRARY.md "New actions (Ultra T13, 2026-12-19)"): `kneelDown` | 1.1 (elder ×1.4) | eyes down → lunge, back knee to the floor → other knee → hips settle on the heels; drop 104 u | fall-recovery literature: lunge → one knee → both |
 | `standFromKneel` | 1.2 | lean forward (momentum) → one foot forward → push up through the front leg → extend | sit-to-stand phases |
-| `sitDown` / `standFromSit` | 1.0 / 1.1 | sit: look back, hips back, lower under control (eases IN — no plop). stand: 4 phases — flexion-momentum (lean 25°), momentum transfer (seat-off), extension, stabilisation | Schenkman 4-phase sit-to-stand (healthy ≈ 1.5–3 s; elder slower) |
+| REPLACED 2026-12-24 (see animation-physics/references/08_MOTION_LIBRARY.md "New actions (Ultra T13, 2026-12-19)"): `sitDown` / `standFromSit` | 1.0 / 1.1 | sit: look back, hips back, lower under control (eases IN — no plop). stand: 4 phases — flexion-momentum (lean 25°), momentum transfer (seat-off), extension, stabilisation | Schenkman 4-phase sit-to-stand (healthy ≈ 1.5–3 s; elder slower) |
 | `crouch` / `rise` | 0.6 | knees + hips 42 u, chest forward | — |
 | `bowHead` / `bowWaist` | 1.2 / 1.6 | bowWaist: hinge 35° (amount), hands slide down the thighs, head follows 3 f late, hold, rise slower than the descent | reverence: slow, no overshoot |
 | `prostrate` / `riseFromProstrate` | 2.2 / 2.0 | kneel → hands to the floor → fold 52° (3/4) with the head down; wrists 34 u above the floor so the palm rests on it | > 55° our front-drawn torso's far shoulder lifts off the floor |
-| `turnAround` / `turnToBack` / `turnToFront` / `lookBack` | 0.6 | eyes 0 f → head +3 f → body +5 f; width ×0.88 at the narrowest frame where the mirror/back view swaps; blink on frame 2; hem swings out and back | Williams: eyes lead the turn |
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; a full turn on the spot is three or four small steps, 1.7 to 3.1 s): `turnAround` / `turnToBack` / `turnToFront` / `lookBack` | 0.6 | eyes 0 f → head +3 f → body +5 f; width ×0.88 at the narrowest frame where the mirror/back view swaps; blink on frame 2; hem swings out and back | Williams: eyes lead the turn |
 | `stumble` (→ `falter`) | 1.1 | 3 f reflex delay → pitch 16° forward, arms fly out → a quick recovery step → overshoot back → settle | trip recovery, lowering strategy; reflex 60–140 ms |
 | `falter` | 1.4 | dignified: sinks to one knee, one hand to the ground, steady face | Christ under the cross |
 | `despairCollapse` | 1.2 | knees give with CONSTANT ACCELERATION (½gt², 10 f, no anticipation), soft knee bounce, slump 28°, hands up the chest to the face | gravity |
@@ -84,9 +84,9 @@ beard driven by the body's own motion — BodyActor applies it).
 - Rows of people all frontal and upright with fists at their sides (hell "saved/burning", the magi): give each a different
   action/idle and stage in depth (`crowdVariation`, `rippleAt`).
 - A hand target lerped straight from REST to above the head → elbow flips / hand pops (rule 2).
-- Kneel drawn by moving a standing figure down (legs vanish into the floor) → `kneelDown` squashes the robe and shows the soles
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)"; a robed kneel takes `kneelSoft` (a drawn lap), a short tunic `kneelLegs`; without them the kneeling body is a box on a bell): Kneel drawn by moving a standing figure down (legs vanish into the floor) → `kneelDown` squashes the robe and shows the soles
   in 3/4 view only.
-- Prostrating past ~55° in 3/4 → the far shoulder floats; keep 45–52°.
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)"; a deep bow, a prostration or a crawl is its own SIDE-VIEW drawing, never this rig tipped over (owner 2026-12-22, Nicholas v2)): Prostrating past ~55° in 3/4 → the far shoulder floats; keep 45–52°.
 - Known limit: in a deep 3/4 bow the seat seam can show a small step at the back of the robe — keep `turn` 0.6–0.8 and check
   the full-size still.
 

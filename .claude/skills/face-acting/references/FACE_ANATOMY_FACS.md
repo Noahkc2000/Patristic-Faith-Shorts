@@ -36,7 +36,7 @@ Every recipe name the project already uses (PERF presets, Bible emotions, rig ex
 
 ## 3. Order and speed (what makes it look alive, not switched)
 - Brows lead (0 f), lids +1 f, mouth and jaw +2 f, the cheeks of a felt smile +4 f.
-- A felt expression takes ~0.5–0.75 s to arrive and fades SLOWER than it came. A posed / social one is faster and even
+- REPLACED 2026-12-24 (see face-acting/references/TIMING.md "Tempo (how a preset arrives)"): A felt expression takes ~0.5–0.75 s to arrive and fades SLOWER than it came. A posed / social one is faster and even
   on both sides (`posed: true`). A leak of a hidden feeling is a micro-expression (`micro: 0.25`).
 - Hold an expression with life (blinks, darts, breath); don't change the feeling more than about once per 1.5 s.
 - Only brows and jaw may overshoot a little; never wobble.
@@ -46,7 +46,7 @@ Every recipe name the project already uses (PERF presets, Bible emotions, rig ex
 ## 4. Reverence (holy figures, `holy`)
 The AU guard: brows a matching pair, inner brows never below level (except zeal), grief brow kink ≤ 0.35, forehead
 lines ≤ 0.25 / 0.4, no nose wrinkle, no upper-lip raise, no smirk, no open laugh, teeth ≤ 0.35. Sorrow on Christ is
-earnest and dignified, never helpless; zeal = brows down and level + lips pressed (`holyZeal`).
+earnest and dignified, never helpless; zeal = brows down and level + lips pressed (`holyZeal`) (SEE ALSO 2026-12-24: face-acting/references/EXPRESSION_CATALOGUE.md, row `holyZeal`; the one exception to level brows: at the Temple (Mark 3:5, John 2:17) the preset `holyZeal` knits the brows and He is clearly angry, never a snarl or an open mouth; every other holy face keeps its inner brows at or above level).
 
 ## 5. Check at full size AND phone size
 `FaceMasterySheet` (old vs new, 12 feelings) is the reference. Every face MCU or closer: does each muscle sign belong

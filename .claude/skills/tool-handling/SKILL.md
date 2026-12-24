@@ -5,6 +5,21 @@ description: Make every hand that USES something look physically right on BOTH c
 
 # Tool handling — "the hands follow the tool"
 
+## WHAT TO DO (ten lines)
+1. Find the object's card in references/TOOL_CARDS.md and read all of it.
+2. Put the object in the world first, at the size of the hands. (section 2)
+3. Lower the work surface so the forearms slope down (k about 0.66). (section 2)
+4. Get both hands from a plan (`shaftHold`, `jarHold` ...) and read `plan.notes`. (section 4b)
+5. A person working a thing over time: a touch from `src/engine/contact/Touch.ts`. (section 4c)
+6. Give each hand its own job. (section 3)
+7. Draw what connects them: rope, strap, chain. (section 4)
+8. Layer: body, surface, object, arms. Pass the object as `hold` so the checks can see it. (section 2)
+9. Let the body move with the stroke. (section 2)
+10. Run `tools/qa_fingers.mjs`, `tools/qa_contact.ts` and the rig audit; crop the hands at the start, middle and end. (section 5)
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+
 Owner, 2026-12-10 (Joseph v1): *"make joseph doing that action way more accurately … it's hard to tell how the hands are
 holding his tool and they look all jumbled … get it fully correct and realistically carried out physically"*, *"fix Mary's
 hands, I can't tell what's happening there"*, *"make sure Mary is realistically holding Jesus in her arms"*.
@@ -13,9 +28,9 @@ on our rig, plus a card per object (`references/TOOL_CARDS.md`).
 
 ## 1. Why our rig makes this hard (know the numbers)
 - 400 rig units = 1 m; rig height 700. Shoulders at (±80·build, −405) → the shoulder sits at about **1.0 m**, not 1.4 m,
-  because the head is oversized. Upper arm 98, forearm 92 → **reach ≈ 190 units (0.47 m)**.
+  because the head is oversized. Upper arm 98, forearm 92 → REPLACED 2026-12-24 (see animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; about 186 measured on the drawn arm): **reach ≈ 190 units (0.47 m)**.
 - `ikLimited`: the upper arm may swing ≤ 60° from vertical (except BIG_POSES) and the elbow stays below the shoulder.
-- Hands are cartoon-big (a fist ≈ 55 units ≈ 14 cm). A true-size tool disappears under two fists.
+- REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "2. Size — hands are sized to the FOREARM, never to the big head"): Hands are cartoon-big (a fist ≈ 55 units ≈ 14 cm). A true-size tool disappears under two fists.
 So: a real 0.85 m bench puts the work at shoulder height → the forearms go flat, elbows pop up, the arms make "L"s and the
 fists stack. Real-size props vanish. Both happened in Joseph v1.
 
@@ -78,6 +93,21 @@ run `npx tsx tools/qa_contact.ts <that file>` (gap and slip of every held hand i
 ## 5. QA (full-size crops of the hands at the start, middle and end of the action)
 ☐ can a stranger say what the tool is and how it is held in 1 s? · ☐ each hand's job is different and readable
 ☐ handles/edges visible above or between the fingers · ☐ no crossed arms, no stacked fists, no L-arms (elbow above the hand
-with a flat forearm at shoulder height) · ☐ every explicit target passes ikLimited (≤ 60°, elbow below shoulder, reach ≤ 190)
+with a flat forearm at shoulder height) · ☐ every explicit target passes ikLimited (≤ 60°, elbow below shoulder, REPLACED 2026-12-24 (see animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; about 186 measured on the drawn arm): reach ≤ 190)
 ☐ the object rests ON something or is held — never floats · ☐ connections drawn (rope, strap) · ☐ the stroke has
 anticipation, a push driven by the hips, follow-through, and a reset (lift on the return for a plane)
+
+## 6. A hand that closes on nothing (2026-12-24)
+`node tools/qa_rig.mjs out/qa/<Comp>_probe.json` now warns EMPTY-GRIP: a hand in a closed shape (`grip`, `hug`, `pinch`)
+with no `hold` for half a second or more. A catching hand that closes on air was one of the faults five fresh reviewers
+agreed on. Every thing a hand holds is passed through `hold={{l, r}}` or a hand plan, so the check can see it. A thing that
+the scene draws beside a closed hand is reported too: pass it as `hold`, or say in one line that it is held by the scene.
+Taking hold of a PERSON: the hand library's `hug` shape, placed by its PALM (closed on an arm
+`{...HAND_SHAPES.hug, grip: 0.6, flex: 12}`, laid on a shoulder `grip: 1.5`), never a fist placed by its wrist.
+
+## HONEST LIMITS
+- The big head puts the shoulder at about 1.0 m, and an arm reaches only about 0.47 m. (section 1)
+- A real-size bench sits at shoulder height on this rig, so benches are drawn lower than life.
+- When a plan warns in `plan.notes`, the arm cannot reach: move the feet, not the arm.
+- Hands cannot go above the head: no overhead swing, no hand on a helmet's crown.
+- The numbers can pass while the picture is wrong (a palm on the man's own chest). Look at it.

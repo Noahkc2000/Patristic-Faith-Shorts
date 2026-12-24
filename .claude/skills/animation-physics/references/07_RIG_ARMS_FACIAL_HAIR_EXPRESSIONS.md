@@ -41,7 +41,7 @@ y −405). In a front view a real forearm often points FORWARD, toward the camer
 **Approved targets (with `elbowsAtSides`):**
 | Gesture | hands | handShape |
 |---|---|---|
-| Rest | l [−104, −218] r [104, −218] | relaxed |
+| REPLACED 2026-12-24 (see body-language/references/ARMS_FROM_THE_VIEWER.md "Arms seen from the front (our 2D rig)"; never type the two rest hands as an exact mirror: leave `hands` out so the rig gives its own uneven rest, or move one hand 6 to 10 units): Rest | l [−104, −218] r [104, −218] | relaxed |
 | Plea / "my hands are empty" | l [−124, −260] r [124, −260] | palmUp |
 | Wider empty hands / "what can I do" | l [−152, −266] r [152, −266] | palmUp |
 | One hand offered / giving (the other rests) | r [168, −262], l = rest | palmUp |
@@ -90,7 +90,7 @@ of the shoulder / upper arm, ~60 units below the shoulder line (y ≈ −330), n
 - WHY the old hands read as mitts: every finger capsule's ink outline was drawn first and all the fills on top, so the lines
   BETWEEN fingers were painted over — the fingers merged into one block with bumps; and the `grip` drew its four fingers
   running ALONG the held shaft (like a mitten's seams).
-- THE RULE: every new Christian-channel video sets `hands: 'defined'` in its `CharacterStyleContext` (with `eyeTurn:
+- REPLACED 2026-12-24 (see real-hands/SKILL.md "2. How to switch it on"; the flesh look from the one switch replaces the ink lines between the fingers): THE RULE: every new Christian-channel video sets `hands: 'defined'` in its `CharacterStyleContext` (with `eyeTurn:
   'physical'`) — a thin ink line between neighbouring fingers, the thumb drawn as its own outlined digit over the palm, faint
   knuckle creases; a grip shows four fingers CROSSING OVER the shaft, stacked index → little finger down it, each curling round
   its far side. Off = the original hands (old videos pixel-identical). QA sheet: composition `HandDefinitionTest`.
@@ -150,7 +150,7 @@ cos(θ ± 30°) of its width:
 - 1st-century Jewish men: short to medium hair (the one surviving male hair sample from a 1st-century Jerusalem tomb is about
   3–4 in.), beards common; long hair on men was unusual outside a vow (e.g. the Nazirite vow). Roman men of the 1st century were
   usually clean-shaven.
-- Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
+- STILL TRUE, one detail changed 2026-12-24 (see object-truth/SKILL.md "4b. Character truth — the person AT THE TIME of the scene (owner, Forgive v5, 2026-12-11)"; Peter in the Gospels is a man in his prime with dark hair: `PETER_GOSPEL`): Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
   white beard), Paul (bald crown, long dark pointed beard), John the Apostle young and beardless.
 - Women: head covered in public (mantle/veil), as in the lore files.
 
@@ -168,3 +168,7 @@ cos(θ ± 30°) of its width:
 ☐ `withCleanBeard` on every bearded man · `FaceHairTest`-style crops of each face at its expression changes and turns
 ☐ `eyeTurn: 'physical'` on the video's style provider; turned faces: far eye narrow on the nose side
 ☐ every mouth at full size: closed = tapered line, nobody "talking" on narration · listeners attentive · period hair
+
+## Back views (2026-12-24)
+A bearded man from behind, mirrored back-view hands, and checking a second drawing against the front view: see
+03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)". `tools/qa_rig.mjs` warns BACK-VIEW.

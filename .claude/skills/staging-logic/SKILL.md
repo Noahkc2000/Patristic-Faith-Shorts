@@ -3,6 +3,20 @@ name: staging-logic
 description: The common-sense staging check for EVERY shot on BOTH channels — where people are, which way they face and move, where they would really sleep, eat or work, who is shown when Scripture names a messenger, whether buildings stand on bases and floors, whether the background is filled with what belongs, whether lights and objects are carried by someone, and whether a reused component brought something wrong from another video. Load it when planning or building any shot, and in pre-render QA; and whenever the owner says "walking backwards", "that's obviously not right", "unrealistic", "empty", "floating", "where would he really be", or "I can't tell what's happening".
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Write a costume line and a place line for every shot: who is there, what they wear and hold, which door, step, floor and lamp (section 7).
+2. Put each person where they would really be at that hour (section 2). Show the speaker the text names (section 3).
+3. Make every walker face the way they travel, with planted feet (section 1). New walks: `planRoute` in `src/engine/motion/Locomotion.ts`.
+4. People are drawn OVER the 3D set. Whatever a person stands behind goes in the set's `Front` piece (section 4d).
+5. A person seen through a window or a door is clipped to BOTH faces of the opening (section 4d).
+6. Filter background people against the solid things: `keepVisible(people, cams, occluders)` (section 4c).
+7. Keep the same door, step, floor and lamp in every shot of a place. A house door opens INWARD and the same way every time.
+8. Stand everything on something real, and keep lines and round shapes off heads (sections 4 and 4b).
+9. Lay the stills of one place side by side and compare them. Then follow each person through a sheet of one frame a second.
+10. Answer every line of the checklist in section 8 for the first, middle and last frame of each shot.
+
 # Staging logic — "would a stranger believe it at a glance?"
 
 Owner, Joseph v1 review (2026-12-10): *"why are they walking backwards … that is obviously not right"*, *"have Joseph
@@ -75,6 +89,14 @@ looks as if he grew out of it. An army or crowd that is scattered by a rule (row
   man on a roof: on every draft, read each wide and each camp/street/court shot for heads above roof lines and bodies cut
   by a wall.
 
+## 4d. Behind a sill, a table, a counter (owner, Nicholas v5, 2026-12-23) and the ready sets: `docs/research/ULTRA_2026-12/18b_HERO_SETS_BUILD.md`
+- **A person seen through a window or a door is clipped to BOTH ends of the opening**, the wall's outer face AND its inner face: two nested `ClipQuad`s at z 0 and z minus the wall's thickness (`ClipQuad` in `src/nicholas/NicholasArt.tsx`; wall numbers in `NicholasWorld.tsx`). Clipped to the outer edge alone, the body is painted over the sill. When the true cut hides too much of the person, move the OPENING, never the camera the owner approved.
+- **Anything a person stands BEHIND goes in the set's `Front` piece** (a table, a counter, a column, a boat's edge) and the angle is marked `fg: true`, or the person stands on top of it.
+- **The frame is narrow:** the main person within about 14 degrees of the middle of the view.
+- **A low camera that looks up cuts people at the knees.** Stand them on the steps, or farther away.
+- **Each angle names its own spot for the second person.** A spot that works in one view hides them behind the first in another.
+- **A high view shows what the camera stands on.** Stand at the roof's inner edge.
+
 ## 5. Fill the frame with what belongs
 - No large empty areas behind the action. Build the PLACE: e.g. the Temple court = the sanctuary façade, the inner wall
   and gate, porticoes with columns, paving in perspective, altar smoke, pilgrims, a scribe, doves. A house = mats, jars,
@@ -121,6 +143,9 @@ looks as if he grew out of it. An army or crowd that is scattered by a rule (row
   touches or checks it is a person the video has already shown, in the same clothes (sleeve colour is enough to know
   him), seen arriving before he acts. Three checks in a row use three different people and three different actions
   (lift a lock, lift a hem with both hands, lean in and sniff). Never a new unnamed hand from off-frame.
+- **THE SAME PLACE KEEPS THE SAME DOOR, STEP, FLOOR AND LAMP IN EVERY SHOT** (owner, Nicholas v2, 2026-12-22). A house door
+  opens INWARD and the same way in every shot, and the light in a doorway is the light of the room we just saw (one constant
+  for the night). Lay the stills of one place side by side and compare them.
 - **A HELPER NEVER STANDS EXACTLY BEHIND THE PERSON HE HANDLES** (same pass). Two soldiers stood straight behind the men
   they push: their helmets sat on the men's heads like second hats and their faces were gone. Half a body to the outside,
   reaching in, face in view. In a narrow frame count the heads at one depth first: five heads do not fit side by side.
@@ -135,3 +160,13 @@ looks as if he grew out of it. An army or crowd that is scattered by a rule (row
 ☐ reused components checked for leftovers from other videos
 ☐ the picture matches the narration's time, place and who-does-what
 ☐ no seam/jamb/pole/edge touches a head; no round shape centred behind a head; every person in a group fully visible
+☐ nobody is painted over a sill, table, counter or tent they stand behind; window and door people clipped to both faces
+☐ the same door, step, floor and lamp as in every other shot of this place; the door opens the same way
+
+## HONEST LIMITS
+- No tool reads a picture for staging sense. Most lines here are judged by eye on full-size stills.
+- `keepVisible` only knows the solid things you declare. It cannot see a set piece nobody listed.
+- The code check warns when a crowd is drawn over a 3D set with no occluder test. Only a still shows a man on a roof.
+- The self-test of the ready sets cannot see one person hiding another. Look at the picture.
+- The 2D people face the camera or turn their backs. Lying round a table at a meal is not built, and turned bodies wait for the owner's yes.
+- The ready sets are empty stages with plain colour outside their doors and windows.

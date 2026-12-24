@@ -5,6 +5,21 @@ description: Christian channel only — professional FACIAL ACTING for every cha
 
 # Face acting — "the face thinks before it moves"
 
+## WHAT TO DO (ten lines)
+1. Two people talking: open references/STORY_BEATS_AND_CONVERSATION.md and use `conversation()`.
+2. Mark each person's beats on the words; at most one change per 1.5 s. (section 4)
+3. Decide: a feeling he BRINGS lands on the word; a REACTION lands about 0.2 s after the END of the word that causes it.
+4. Pick the preset from references/EXPRESSION_CATALOGUE.md. (section 4)
+5. Write the cues and a look track for the speaker and every listener. A look that matters turns the HEAD. (section 4)
+6. Pass `holy` on holy figures. (section 1)
+7. Speech: `makeFaceLife` with mouth `{mode: 'continuous'}`; never also `viseme`. (the 2026-12-17 section)
+8. Render 3 to 5 stills at the beats and one at phone size; run references/CHECKLIST.md. (section 4)
+9. Run `npx tsx src/engine/face/qa_face.ts`.
+10. Log the owner's notes in `.claude/skills/apostolic-shorts/LESSONS.md`. (section 4)
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+
 The rig already had good eyes and a clean beard. What it could NOT do was the half of acting that lives in
 **asymmetry and the lower face**: a smile on one side only, lips pressed to hold a feeling back, a chin pushed up
 against tears, a one-eye squint of doubt, a fear mouth pulled wide. Without those, "smug", "skeptical", "guarded
@@ -33,7 +48,7 @@ EyeTurnTest, FaceHairTest clean, XmVideo frames 20/75/400/1100).
 - Object form adds an **eye track** and the lead time:
   `performance={{cues, look: [[1.2, [0.4, 0]], [2.0, [0, 0.1], 0.6]], lead: 5}}` — look cue = `[sec, [x, y],
   headFollow?]` (eyes move in 3 frames, the head follows ~10 frames later, a blink on big jumps).
-  `lead` = frames the face changes BEFORE the cue (default 5; 2 for `snap` tempo) — the face reacts before the
+  SEE ALSO 2026-12-24 (face-acting/references/STORY_BEATS_AND_CONVERSATION.md "4. Where the beat lands"; a REACTION to something lands about 0.2 s after the END of the word that causes it): `lead` = frames the face changes BEFORE the cue (default 5; 2 for `snap` tempo) — the face reacts before the
   line, never after it.
 - `holy` on Christ, the Theotokos, saints, angels: every preset is mapped to its holy version (`holy` column of the
   catalogue) and then `guardHoly()` enforces the reverence guard (inner brows never below level except the
@@ -71,7 +86,7 @@ sequences moving).
 9. **Blinks mean something.** A blink on a cut of thought, a double blink on disbelief, NO blinks in terror or
    locked focus (`noBlink` idle), a slow blink for peace.
 10. **Holy figures**: Christ barely smiles (warm eyes and cheeks, mouth almost level); sorrow is earnest, not
-    helpless; zeal = level hard brows + firm mouth. The guard wins over any preset.
+    helpless; zeal = level hard brows + firm mouth (SEE ALSO 2026-12-24: face-acting/references/EXPRESSION_CATALOGUE.md, row `holyZeal`; the one exception to level brows: at the Temple (Mark 3:5, John 2:17) the preset `holyZeal` knits the brows and He is clearly angry, never a snarl or an open mouth; every other holy face keeps its inner brows at or above level). The guard wins over any preset.
 
 ## 3. Phone readability (see references/PHONE_READABILITY.md)
 
@@ -106,3 +121,40 @@ mouth, eyebrow flash + nod on stressed words, listeners) before any face MCU or 
 (no `viseme` prop), or for an old FacePerformance face just the new drawing: `facePost={(f) => masteryRender(f)}`.
 Code `src/engine/face/AUFace.ts`; QA comps `FaceMasterySheet` (old vs new, 12 feelings) and `FaceMasteryTest`
 (talking + listening); research `docs/research/MASTERY_2026-12/03_FACES.md`.
+
+## Where a person looks (2026-12-24)
+**The head carries the look.** A viewer reads another person's EYE direction only on the face he is watching (within about
+4 degrees of where he looks); HEAD direction is read everywhere in the picture (Loomis and others, Perception 37, 2008;
+strong). Our own lessons already said it ("pupils alone are invisible", Nicholas build). So: a look that matters is shown
+with `turn`, `pitch` or `tilt`; listeners and background people look with the head; an eye-only glance is for the face
+that the shot is about. Eyes on the lens only when the person speaks to the viewer: `python tools/qa_acting.py` prints the
+share as A6 EYES ON THE LENS (WARN over 60 %).
+
+**Eyes that show where they look** (`<LampstandStyle gaze="read">`, `gazeLook: 'read'`; OFF until the owner's yes). People
+read a look from the DARK part of the eye against the light part (Ricciardelli and others, Cognition 77, 2000; strong), and
+our eye is one dark oval with nothing light beside it. With the switch, a clear look aside or up (the scene's `aim` or
+`lookX` / `lookY` of 0.2 or more) slides the dark eye inside its outline and opens a sliver of white on the other side;
+a look down brings the upper lid down a little instead. Straight ahead nothing changes. Never on blind eyes, and no white
+in an eye that is two fifths shut or more, from either lid (a grieving or half-shut eye, and an eye that a felt smile
+narrows, stay as they are; a warm smile still shows the look). Sheet: comp `PeopleUpgradeSheet` pages 0 and 5. LIMITS: with the
+head still, a side look with white can read as a sly side-eye, so turn the head too when the look matters; the white
+changes the eye the owner chose on 2026-11-30, but only while a person looks aside; nobody has watched it in motion.
+
+**Listeners.** A listener repeats the slow part of the speaker's head movement, smaller, about 18 frames later, and nods
+small and quick about a fifth of the listening time (a speaker: a tenth). What builds contact is that each nod is tied to
+what the speaker is doing at that moment: never loop a nod (Hale and others 2020; Gratch and others 2007; strong).
+`conversation()` does not do this by itself yet: key the nods to the speaker's stressed words by hand.
+
+**The talking mouth, finer than our old rule.** Inside a sentence the mouth leads the sound by 1 to 2 frames; after a
+silence by 4 to 6. No mouth shape lasts under 3 frames at 30 fps. At the end of a phrase the mouth stays open 2 to 3 frames
+into the silence, unless the phrase ends in M, P or B (Schwartz and Savariaux 2014; Aneja and Li 2019; strong). The
+lip-sync data is not filtered this way yet.
+
+## HONEST LIMITS
+- A bearded man's mouth is almost invisible on a phone; act with brows, lids and head. (references/PHONE_READABILITY.md)
+- Veils and fringes hide raised brows and forehead lines.
+- Small signs (corner lifts, cheek folds, a lip press) do not carry in a medium shot or wider.
+- A face under about 60 px carries only the big expressions.
+- A correct one-frame eye jump may be flagged by `qa_motion.py` as M4. (references/EYES_AND_SPEECH.md)
+- Beats of human weakness play at 60 % on a holy figure. (references/STORY_BEATS_AND_CONVERSATION.md)
+- No study we could find tests a solid dark cartoon eye. The gaze findings are carried over from real eyes by reasoning.

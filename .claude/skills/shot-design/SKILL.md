@@ -3,6 +3,20 @@ name: shot-design
 description: The "director's eye" for the Christian channel — load it before planning, building or re-cutting ANY shot, and whenever the owner says camera, angles, zoom, pans, cinematography, staging, "boring", "flat", "engagement" or "versatility". Covers coverage planning (which shots each beat needs — two-shot, over-the-shoulder, POV, insert, reveal), staging people in DEPTH instead of a line, the angle + lens table for our 3D camera (frameOn / overShoulder / camPath), the camera-move library with a reason for every move, composition around the caption band, the hook frame, a per-video coverage budget, the automated check tools/qa_shots.py, and copy-paste professional prompts (references/PRO_PROMPTS.md).
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Write what each beat means and pick its shot from the coverage menu (section 1). Show the cause before every hit (section 1b).
+2. Block the people in depth, on a diagonal, never in a row (section 2).
+3. Take every camera number from `src/engine/camera/CameraStd.ts` (section 3b). Older numbers in this file lose to it.
+4. An over-the-shoulder camera stands 3 m or more back with a long lens. The far face is clear on the first and last frame.
+5. Give every move a reason that lands on its word (section 4). No reason means a slow drift only.
+6. Fill the camera language card and run `npx tsx tools/plan_camera.ts docs/<video>/camera_card.json` (no FAIL).
+7. Make the animatic BEFORE any scene code: `npx tsx tools/make_animatic.ts docs/<video>/animatic.json --render`. Look at it, change it, write it up.
+8. Check the plan: `python tools/qa_camera_plan.py --name <video>`.
+9. Read the first and last frame of every move: thirds, caption band, nothing cut, nothing behind a head (section 5).
+10. On the draft: `python tools/qa_shots.py draft.mp4 --sheet out/<name>_shots.png` and `python tools/qa_eyetrace.py draft.mp4 --plan docs/<video>/shots.json`. Fix what they find.
+
 # Shot design — film it like a director, not a school photographer (owner, 2026-12-10)
 
 Written from the moment_v3_1 review (`docs/assessment/2026-12-10_moment_v3_1_REVIEW.md`). There, almost every shot was eye
@@ -21,7 +35,7 @@ Use this there only if the owner says so. It works WITH: swipe-stopper + HOOK_MA
 3. **Blocking plan**: a top-down sketch in the shot list (positions in metres), so people stand in depth (§2).
 4. **Camera per shot**: size, angle, lens, move, start/end word (§3, §4), written as `frameOn` / `overShoulder` / `camPath` keys (NEW scenes, 2026-12-20: `frameExact`, `camSpring`, `springMove` and the rest of `src/engine/camera/CameraStd.ts`; `frameOn` is only exact for a level camera).
 5. **Composition check** at the first and last frame of every move (§5), captions included.
-6. **Render a stills sheet → run `python3 tools/qa_shots.py draft.mp4 --sheet out/<name>_shots.png`** → fix every WARN you can.
+6. **Render a stills sheet → run `python tools/qa_shots.py draft.mp4 --sheet out/<name>_shots.png`** → fix every WARN you can.
 
 ## 1. The coverage menu (what each kind of beat needs)
 | Beat | First choice | Then | Never |
@@ -112,7 +126,8 @@ picture height), `overShoulder(t, listenerHead, speakerHead, side, back, up, fov
 | ECU / insert | 0.25–0.4 | 20–28 | | as needed | a detail, the eyes, a hand |
 | LOW (power/hope) | any | 28–34 | **−10…−20** | 20–40 | Christ teaching/promising, a rising figure |
 | HIGH (small/alone) | any | 34–44 | **+25…+50** | any | death, loss, a crowd seen from above |
-| OTS | `overShoulder` back 0.6–0.9 m, side ±0.32 m | 28–32 | slight | – | conversations |
+| (REPLACED 2026-12-20: see section 3b and `docs/research/ULTRA_2026-12/23b_CAMERA_R2_BUILD.md` section 5, rule 2) OTS | `overShoulder` back 0.6–0.9 m, side ±0.32 m | 28–32 | slight | – | conversations |
+| **OTS (new number)** | camera **3 m or more** behind the near person: `otsShot(t, listener, speaker, lineSide, {back: 3.2, out: 0.9, mm})`, H about 2.3 | a long lens: about 30 when the two stand 1.2 m apart, narrower when farther | slight | – | conversations; the near person in the outer third |
 | POV | camera AT the viewer's eye point | 40–50 | the real look direction | – | immersion; add handheld |
 
 - Long lens (low fov) = flatter, calmer, pulls the background in (CUs, power). Wide lens (high fov) up close = energy and
@@ -120,6 +135,24 @@ picture height), `overShoulder(t, listenerHead, speakerHead, side, back, up, fov
 - **Yaw is not optional:** a frontal shot (|yaw| < 10°) is reserved for direct address and icon-like symmetry. Most shots
   sit at 20–45°.
 - At least **2 different elevations per scene** and at least **3 angle types per video** (eye, low, high, OTS, POV).
+
+## 3b. The camera standard, the animatic and the proof (2026-12-20): newer than sections 0 to 5, and they win
+**Camera: `docs/research/ULTRA_2026-12/23b_CAMERA_R2_BUILD.md`** (numbers from `src/engine/camera/CameraStd.ts`)
+- A close shot in the tall frame is about 1.3 m wide. An over-the-shoulder camera stands 3 m or more behind the near person.
+- This figure's eyes are about 1.5 m up and its hair ends near 2.1 m. Frame on the eyes with `frameExact`.
+- Two people more than about 25 degrees apart cannot share the frame. Stand in line with them, or give the shot to one.
+- People are drawn OVER the 3D set: no camera looks at a person through a set piece; reveal a person by the frame edge.
+- A zoom or a pan alone shows no depth. Depth comes from travel (`checkParallax`).
+- A push on a holy figure is short (about 1.2 m) and slow (1.1 s or more), or it is a punch-in (`checkSpeed`).
+**Animatic: `docs/research/ULTRA_2026-12/24_ANIMATIC_BUILD.md`** (before any scene code)
+- Type the script's shot table in exactly as written first. Version 1 is the honest test of the script.
+- Never put the camera on the line between two people: the front shot of one has the other's head in the way.
+- For this big-headed figure a close-up is 1.9 m of picture height (MCU 2.3, MS 3.0, FS 3.8). Closer cuts the head.
+- Look at the rendered animatic, not only at the review. Words on screen must add something to the caption.
+**Proof: `docs/research/ULTRA_2026-12/34_PROOF.md`** (section 7)
+- A wall can be the reveal: the person close in front of the big thing, then pull back. Film something huge from LOW down.
+- A walk toward the lens is framed from the knees up.
+- One person drawn by two rigs in a shot: the same face plan and head turn, handed over on the first frame of a big movement.
 
 ## 4. Camera moves — every move needs a reason (no reason = slow drift only)
 | Move | Meaning | Recipe (30 fps) |
@@ -213,10 +246,11 @@ Before any camera work read `references/CAMERA_DOCTRINE.md` (12 laws + the appro
    EYE_JUMP). After building: `--audit docs/<video>/shots.json`. Worked example: `docs/goliath/camera_card_v3.json`.
 2. Lens, camera height, angle and move meanings: `references/LENS_AND_MOVE_MEANING.md`. 9:16 framing: `references/VERTICAL_COMPOSITION.md`
    (our cartoon heads are big — use `RIG_H` sizes and `otsShot(…, {back: 1.45, out: 1.0})`).
+   (REPLACED 2026-12-20, only the 1.45 above: the camera stands 3 m or more back, see section 3b.)
 3. 3D rigs (`src/engine/camera/Rigs.ts`): `jibArc`, `craneReveal` (returns `clearsAt` — land the word there), `wipeWalker` /
    `wipeCoverage` / `wipeTime` (hide a cut in a foreground body), `rackFocus` + `stageFocus` → `World3DStage focus={…}`
    (opt-in depth of field), the scale kit `scaleFrame` / `scaleReads` / `giantTime` / `giantRenderScale`.
-4. On every draft: `python3 tools/qa_eyetrace.py draft.mp4 --plan docs/<video>/shots.json --sheet out/<video>_eyetrace.png`
+4. On every draft: `python tools/qa_eyetrace.py draft.mp4 --plan docs/<video>/shots.json --sheet out/<video>_eyetrace.png`
    (focal point before vs after each cut; WARN > 0.33 frame widths). QA comp `CinematographyTest` (dolly-zoom, crane reveal,
    foreground wipe, rack focus, OTS pair both ways, scale wrong vs right). Research + Goliath v2 audit:
    `docs/research/MASTERY_2026-12/06_CINEMATOGRAPHY.md`; the Goliath v3 plan: `docs/goliath/camera_plan_v3.md`.
@@ -227,3 +261,13 @@ One action per video gets film-level care. Camera rules for it (`src/engine/acti
 the extreme, then only breathe; no cut for 20 frames after. Stage the hero nearest the subject with clear floor in front,
 the thing offered or touched in clear space, heads at different heights. Worked example: comp `HeroMomentTest`. Guide:
 `docs/research/ULTRA_2026-12/14b_ACTING_BUILD.md` section 5.
+
+## HONEST LIMITS
+- The shot table made from a probe knows the camera and where people stand, not where they look. Eyelines need a table by hand.
+- Videos drawn only in 2D have no camera to record. They need a table by hand.
+- The animatic's block figures do not act. A shot that depends on a face or a gesture can pass there and fail in the build.
+- The cut score finds bad cuts. It does not rank good ones, and it takes the emotion of a shot on the author's word.
+- The motion check reads strong depth, a big close figure or a slamming word as camera trouble. Read the recorded camera path before changing the shot.
+- Lens blur is one blur for the whole set. A far flat layer always faces the camera.
+- Turned bodies are not approved yet, so a walker is filmed only from in front or from behind.
+- None of this is proven to hold more viewers. It is craft.

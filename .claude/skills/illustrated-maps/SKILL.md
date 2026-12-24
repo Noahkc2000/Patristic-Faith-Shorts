@@ -3,6 +3,18 @@ name: illustrated-maps
 description: Make every map insert on BOTH channels look like a real illustrated map people want to look at — true coastlines and places from latitude/longitude, relief, rivers, deserts and fields, city pictures, ships, a compass and a title cartouche, and a route that draws on with a traveller riding its head — while staying honest (no invented roads, towns or distances). Load it whenever a script mentions a journey, a place far away, "fled to", "went to", a map, a route, a region, or when the owner says a map looks empty, plain or "not like a real map".
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Decide what the map must say in one line, and which spoken word the destination lands on.
+2. Look up the real coordinates and draw every coast and river with `projector` and `smoothD` (section 1).
+3. Label only what is true, needed and of the period. No modern borders or cities.
+4. Build the layers from back to front with `src/engine/IllustratedMap.tsx` (section 2). Copy Joseph `S9` as the model.
+5. Draw the route over the spoken line. The traveller is on the road on frame 1 (section 4).
+6. In a NEW video draw labels at the words standard: 30 px capitals or more in the finished picture, or `MapCallout` (`creative-visuals` section 6b).
+7. Keep labels off the route, the badge and each other, and keep the caption band calm (section 3).
+8. Look at the first, middle and last frame at full size and answer the checklist (section 5).
+
 # Illustrated maps — "a real map, honestly drawn"
 
 Owner, 2026-12-10 (Joseph v1, the flight to Egypt): *"make the areas of the maps more illustrative and detailed like a real
@@ -67,3 +79,10 @@ Levant–Delta coastline, the Nile branches, both Red Sea gulfs, the Jordan, Kin
 ☐ ≥ 8 kinds of detail (relief, rivers, fields, palms, cities, ships, compass, cartouche, stipple, waves)
 ☐ no label hidden by the route, badge or another label · ☐ destination word on its spoken word
 ☐ traveller visible on frame 1 and riding the line · ☐ camera eased, map never cut off at the end · ☐ caption band clear of key labels
+
+## HONEST LIMITS
+- No tool checks a map for truth or for labels that overlap. Both are done by eye on three full-size stills.
+- The coordinates in section 1 are approximate. A place that is not listed must be looked up.
+- The only full coastline ready to copy is the Levant and the Nile Delta (Joseph `S9`). Another region is drawn from new points.
+- A likely route may be drawn but never captioned as fact. The map cannot show how sure we are unless a label says so.
+- The label sizes in section 3 (18 and 22 px) are older than the words standard of 2026-12-20 and smaller than it.

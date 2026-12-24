@@ -5,6 +5,22 @@ description: The master class on how real bodies move — load it before animati
 
 # Animation physics — the master class (owner, 2026-12-08)
 
+## WHAT TO DO (ten lines)
+1. List the actions in the beat: who moves, what they touch, what they feel.
+2. Open the file that covers each one; ALWAYS 04 when a hand touches anything. ("The files")
+3. A walk of more than two steps: `planRoute`, `routeAt`, `locoRig`. Other whole-body actions: references/08_MOTION_LIBRARY.md.
+4. A body that folds or is seen from a new side (a deep bow, a prostration, a crawl, a robed kneel, a back view) is its own
+   drawing with the same head: references/03 "FOLDED BODIES AND BACK VIEWS (2026-12-24)".
+5. Block the key poses as stills first: weight over the feet, hands ON the object.
+6. Held things: a plan from `src/engine/hands/TwoHands.ts`. (references/09 section 7)
+7. Arms: the natural solver (on in `LampRig`); check typed targets with `tools/qa_arm_targets.ts`. (references/07 sections 1, 1a)
+8. Take the times from the newest table and land the key pose on the stressed word. (references/03, last numbered section)
+9. Add what hangs and trails, 2 to 6 frames late, then go through references/06_CHECKLIST.md on full-size stills.
+10. Run `python tools/qa_motion.py draft.mp4`, the rig audit (`tools/qa_rig.mjs`), and `tools/qa_walk.ts` when someone walks.
+
+On every draft with a person, walk the one-page people card: `references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: see "Who owns which rule (2026-12-24)" below.
+
 The owner: "I need a master class prompt so all of these physics are engrained into its animations skill … I put tons of
 emphasis on holding and carrying things — Claude gets this wrong so often." This skill is SHARED by every channel. It holds
 the physics of movement only. Each channel's own skill still decides the LOOK and the RULES (reverence and holy figures on the
@@ -39,7 +55,7 @@ Explain to the owner in plain words — he is a beginner.
 - **Motion Lab (2026-12-10, `.claude/skills/motion-lab/`)** — the machinery that makes this file real: video reference from
   the owner's phone (`tools/ref_motion.py` → `refAt()` in `src/engine/RefMotion.ts`), simulated hanging/trailing things
   (`chainAt` in `src/engine/VerletChain.ts`, `<HangingCenser>`/`<HangingLamp>`/`<PrayerRopeHang>` in `src/engine/MotionLab.tsx`),
-  `<SubframeBlur>` for fast moves, and `python3 tools/qa_motion.py draft.mp4` to MEASURE the motion of every render.
+  `<SubframeBlur>` for fast moves, and `python tools/qa_motion.py draft.mp4` to MEASURE the motion of every render.
 - Christian rig: `Person`/`ActingPerson` (`hold`, `handShape`, `layer`, `ikLimited`). Stickman: `src/stickman/Stick.tsx`
   (`hold`, `holdGrip`, `handOff`) + `src/stickman/engine/` (`physics.ts`, `Speed.tsx` `leanDeg`/`KickUp`, `Shadows.tsx`).
 
@@ -76,3 +92,52 @@ Map: `docs/research/2026-12-18_UPGRADE/00_MASTER_GUIDE.md`. Code: `src/engine/mo
 - PLANNED JOURNEYS (Ultra T13, 2026-12-19, opt-in): anyone who starts, stops, turns round, backs away, climbs stairs or a hill, carries a load, leads someone or walks in a street uses `planRoute` → `routeAt` → `locoRig` (`src/engine/motion/Locomotion.ts`; footprints first, so feet never slide); moods and ages `MOOD_GAITS`; `followRoute`, `crowdFlow`; lie down / get up / mount / dismount and real times by age in `src/engine/motion/Transitions.tsx`. Check the PICTURE: probe `--every 1`, then `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json`. Guide: `docs/research/ULTRA_2026-12/13b_LOCOMOTION_BUILD.md`; real numbers: `13_LOCOMOTION_RESEARCH.md`.
 - Real walk length (2026-12-18, opt-in): steady walk = `walking walkSpeed={g.speed} life={{stepsPerSec: g.sps, stride: {k: 1, duty: g.duty, liftH: g.liftH}, robeStride: true}}` with `g = rigGait('normal', {match: 'look'})` (150-unit step, 110 steps/min; the old 110 u/s walk is a 0.27 × leg shuffle). Start / stop / turn = `wf = walkAt(planWalk(...), t)` → `life={{robeStride: true, feet: {l: wf.l, r: wf.r, armL: wf.armL, armR: wf.armR, hipBob: wf.hipBob}}}`, x = wf.x × scale, `walking={false}`. Comp `WalkStrideTest` (before/after + measured slide).
 - QA comps `MotionUpgradeTest`, `SecondaryPhysicsTest`, `WalkStrideTest`.
+
+## Bodies in unusual positions and back views: checked by tool (2026-12-24)
+Five fresh reviewers of the Nicholas video agreed most on these faults: a kneeling body that is a box on a bell, a bow that
+tips like a board, the same man unrecognisable from behind, a catching hand that closes on nothing. The fixes were known
+but written only in CLAUDE.md. They now live in references/03 "FOLDED BODIES AND BACK VIEWS (2026-12-24)", and
+`node tools/qa_rig.mjs out/qa/<Comp>_probe.json` warns on each (WARN rows; they change no result that passed before):
+
+| Row | It fires when | Measured on our videos |
+|---|---|---|
+| BOARD-TILT | a body leans 14 to 75 degrees as ONE straight piece for 0.4 s or more | the furnace 2.4 to 3.3 s: a man thrown as one straight 23-degree piece |
+| KNEEL-BOX | a kneeling figure is drawn as a body with its lower part hidden and is wider than it is tall | the Forgive king rebuild and the hero-moment test (ratio 0.48 to 0.51; a standing figure is 0.94 to 1.00) |
+| EMPTY-GRIP | a hand is closed (`grip`, `hug`, `pinch`) with no `hold` for 0.5 s or more | five cases in the four newest videos, all things the scene draws beside the hand |
+| BACK-VIEW | a bearded figure is seen from behind without `beardRear`, or a back-view hand is not mirrored | needs a probe made on or after 2026-12-24 |
+
+LIMITS: a long robe that kneels through `CharacterRig` records no kneel and is not caught; a thing drawn by the scene next
+to a closed hand is reported until it is passed as `hold`; the rows read the rig's numbers, not the pixels.
+
+## Who owns which rule (2026-12-24)
+Seventeen rules about people are written out in more than one skill. ONE text owns each; the other copies are short
+reminders. When two copies differ, the owner below wins; when you change a rule, change it THERE.
+
+| Rule | Owner |
+|---|---|
+| Blinks: shape, rate, triggers | face-acting/references/EYES_AND_SPEECH.md "Blinks" |
+| Eyes, then head, then body | body-language/SKILL.md "Turning to look" |
+| Joints start late one after another | biomechanical-acting/SKILL.md section 2 (the owner's numbers) |
+| Elbow and shoulder limits | animation-physics/references/07, sections 0 to 1a |
+| Contact, wrap, layers of a held thing | animation-physics/references/04, Parts A and C |
+| Use a hand plan | animation-physics/references/09, section 7 |
+| Hand switches and hand size | real-hands/SKILL.md section 2 |
+| The full-size finger check | real-hands/SKILL.md section 5 |
+| The reverence guard for faces | face-acting/references/FACE_ANATOMY_FACS.md section 4 |
+| Walk numbers and walk code | animation-physics/references/03, "REAL NUMBERS AND THE PLANNED WALK" |
+| Listeners are never statues | body-language/SKILL.md rule 4 (the body); face-acting STORY_BEATS section 2 (the face) |
+| Hanging and trailing things | motion-lab/SKILL.md section 2 |
+| How to use `qa_motion.py` | motion-lab/SKILL.md section 4 |
+| Speed of a face change | face-acting/references/TIMING.md |
+| Weight on one leg, how people stand | body-language/SKILL.md "Weight on one leg" and "How people really stand" |
+| The talking mouth | face-acting/references/EYES_AND_SPEECH.md "Mouth while talking" |
+| Palm or back of the hand | animation-physics/references/07, section 1b |
+
+## HONEST LIMITS
+- A hand cannot get above the head or onto the crown. (references/07 section 0)
+- The arm solver does not choose the hand's target for you.
+- There is no true profile head in the 3/4 mode; a profile needs its own drawing.
+- Bowing past about 55 degrees in the library makes the far shoulder float: a deep bow is its own side-view drawing.
+- The library's sitting and kneeling times are quicker than real people. (references/08)
+- `tools/qa_pose.ts` checks only named poses; the rig audit reads the solved rig.
+- References 01 to 06 carry no date of their own (2026-12-08). Where they differ from a dated section, the dated one wins.

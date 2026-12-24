@@ -37,8 +37,10 @@ Draw a top-down sketch per scene (ASCII is fine) with the camera position and th
 Implement the cameras from the director's table with src/engine/Stylized3DEnvironment.tsx helpers:
 - frameOn(t, subjectPoint, H, faceY, yaw, elev, fov) for every framed shot (CU faceY 560–730 so the eyes sit at y 30–38 %
   and the mouth/beard end above 60 %);
-- overShoulder(t, listenerHead, speakerHead, side, 0.75, 0.12, 30) for OTS, with the listener's shoulder/back as a blurred
+- (REPLACED 2026-12-20: see docs/research/ULTRA_2026-12/23b_CAMERA_R2_BUILD.md section 5, rule 2) overShoulder(t, listenerHead, speakerHead, side, 0.75, 0.12, 30) for OTS, with the listener's shoulder/back as a blurred
   foreground plane (20–30 % of the frame edge);
+- OTS now: otsShot(t, listener, speaker, lineSide, {back: 3.2, out: 0.9, mm}) from src/engine/camera: 3 m or more back, a long
+  lens, the near person in the outer third, the far face clear on the first and last frame;
 - camPath(t, keys) for any move with 3+ keys (one continuous move; camAt only for 2 keys);
 - orbit() for arcs of 15–40°; SceneWrapper focus=[[t0,0],[t1,2]] for racks; <WhipCut> for time/place jumps.
 Every move starts 4–10 frames before its line and lands on the key word. Shots > 3 s change inside (move/reveal/rack/actor
@@ -63,12 +65,12 @@ Report a table: object | card | level reached | sizes checked (m and rig units) 
 ```
 Load painted-light. Per scene write the colour-key line, then:
 - one motivated key (drama = 3/4 back + rim; teaching = soft 3/4 front), cool coloured shadows on the set, skin hue safe;
-- the focal face/object holds the darkest dark and the brightest light (squint test: python3 tools/qa_values.py on stills);
+- the focal face/object holds the darkest dark and the brightest light (squint test: python tools/qa_values.py on stills);
 - characters lit INTO the set: rim colour = key colour, bounce from the ground, contact shadow under the visible feet only;
 - darkness in the story = a light event (backlit storm, a failing sun), never a grey filter;
 - lamp/torch light comes from the flame's real position as a soft gradient that fades to 0 inside its box; no disc behind
   any head; bloom only on the top 5 % and BEHIND figures; no ghost fades.
-Run python3 tools/qa_frames.py on the draft: 0 DULL in the hook, 0 WASHOUT on reveals.
+Run python tools/qa_frames.py on the draft: 0 DULL in the hook, 0 WASHOUT on reveals.
 ```
 
 ## P6 — Physics and acting pass
@@ -99,7 +101,7 @@ Check each set from EVERY camera that films it, not just one.
 
 ## P8 — Hook frame (frame 0 → 3 s)
 ```
-Load swipe-stopper + HOOK_MASTER. Pick the opener family with python3 tools/pick_opener.py --type <type>.
+Load swipe-stopper + HOOK_MASTER. Pick the opener family with python tools/pick_opener.py --type <type>.
 Frame 0 must be a poster: one graphic idea readable at 180 px, a meaningful angle (low 3/4, extreme high, or ECU — never a
 frontal eye-level head), the focal point holding the darkest dark + the brightest light, motion and sound on frame 0, a
 visible change at 1.0 s, and the first cut at 2.0–2.8 s. Hook caption at y 38–45 % with the face clear of it.
@@ -109,10 +111,10 @@ Verify: qa_frames (no DULL at 0.0/0.5 s) and qa_shots HOOK line (value range ≥
 ## P9 — Director QA and fix loop (every draft)
 ```
 Run on the draft:
-  python3 tools/qa_shots.py out/<name>_draft.mp4 --sheet out/<name>_shots.png
-  python3 tools/qa_frames.py out/<name>_draft.mp4
-  python3 tools/qa_video.py out/<name>_draft.mp4
-  python3 tools/qa_retention.py out/<name>_draft.mp4 src/data/<name>_words.json
+  python tools/qa_shots.py out/<name>_draft.mp4 --sheet out/<name>_shots.png
+  python tools/qa_frames.py out/<name>_draft.mp4
+  python tools/qa_video.py out/<name>_draft.mp4
+  python tools/qa_retention.py out/<name>_draft.mp4 src/data/<name>_words.json
 Then review every shot full-size with the frame-critic 12-point rubric, the object-truth common-sense pass (§6) and the
 coverage budget (shot-design §8). Write the report as | time | shot | problem | why it reads wrong | fix |, fix everything,
 re-render only the changed ranges, and re-run until: 0 FAIL, no REPEAT, no CAPFACE, no DEADCAM, no DULL in the hook.

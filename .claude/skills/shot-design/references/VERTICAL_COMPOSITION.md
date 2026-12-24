@@ -35,13 +35,14 @@ research on moving pictures, and from our own measured videos.
 7. **Our cartoon heads are big.** The storybook rig's head is ~3× a real head's share of the body, so the real-world shot-size
    table frames our people too tight. Use `RIG_H` (Rigs.ts): CU 1.4 · MCU 2.0 · MS 2.6 · FS 2.9 m of picture height. OTS needs
    `otsShot(…, {back: 1.45, out: 1.0})` so the near head takes ≤ 30 % of the width.
+   (REPLACED 2026-12-20, only the 1.45: the camera stands 3 m or more back with a long lens, see `docs/research/ULTRA_2026-12/23b_CAMERA_R2_BUILD.md` section 5, rule 2.)
 8. **Inserts fill the frame.** A held object at ~0.4 m picture height, squared to camera if it has writing, the hand in shot.
 9. **Captions are part of the composition.** Plan what sits behind them (calm ground, a robe, sky) — never a face, never the
    key object.
 10. **Frame 0 is the thumbnail.** One bright subject, eyes open, the hook's figure, words on screen by 0.5 s (RETENTION MAX).
 
 ## Checks
-`python3 tools/qa_shots.py draft.mp4` (CAPFACE, REPEAT, long shots) · `python3 tools/qa_ui_zone.py draft.mp4` · `python3
+`python tools/qa_shots.py draft.mp4` (CAPFACE, REPEAT, long shots) · `python tools/qa_ui_zone.py draft.mp4` · `python
 tools/qa_eyetrace.py draft.mp4 --plan docs/<video>/shots.json --sheet out/<video>_eyetrace.png` · `npx tsx
 tools/qa_continuity.ts docs/<video>/shots.json` (CAPFACE / HEADROOM / ROW / FRONTAL).
 

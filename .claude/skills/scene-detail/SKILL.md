@@ -3,6 +3,20 @@ name: scene-detail
 description: The "Clean Detail" standard for every background, set, landscape, sky, tree, rock, mountain, building and prop on BOTH channels — how to make scenes look clean, somewhat realistic, aesthetically pleasing and historically ACCURATE without photorealism. Load it before building or fixing any scene, whenever the owner says the background / attention to detail / trees / mountains / sky / tomb / city "needs work", and in the pre-render picture QA. Covers research-first accuracy, shape language for natural forms (mountains never pyramids, trees never broccoli, rocks never boxes, clouds with form), which trees fit which place, the big–medium–small rule, filling empty space only with things that belong, skies that match the documented time of day, rope/bindings and other "replacement" depictions, and a checklist. Works with painted-light (light) and frame-critic (proportions).
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Write the WHEN / WHERE / WHO block in `docs/<video>/cards.md`, each line with its verse or source (section 2).
+2. Is it one of the nine ready places? Start from `heroSet('<id>')` and read its card (section 0b).
+3. Outdoors with a wide view? `<LandscapeShot spec>` (section 0c). Any other place is built from `src/engine/sets/Kit.tsx`.
+4. Big shapes first, then medium, then small (section 0). Check the frame at phone size after each.
+5. Give every street, wall and floor an END. A street has an END at both ends: decide what it leads to (a house across the lane with an arched passage, a garden wall with a gate), say it is our choice when the source names no place, then look at every shot that sees it.
+6. No two floors at one height: a ground under a paving goes 2 cm lower (`<Ground y={-0.02}>`), or the floor flashes.
+7. Fill only with what belongs, and only if needed (section 6). Plan the life with `living-world`.
+8. Check the kits: `npx tsx tools/qa_sets.ts`, `npx tsx tools/qa_nature.ts`.
+9. On the draft: `python tools/qa_flicker.py <video.mp4> --sheet out.jpg` and `python tools/qa_values.py` on the key stills.
+10. Walk the checklist in section 8 on a still of EVERY shot that uses the set.
+
 # Scene Detail — "clean, accurate, with some texture" (owner, 2026-12-10)
 
 The owner's words: *"viewers like when things look clean, somewhat realistic and aesthetically pleasing, and sometimes filling in the
@@ -21,6 +35,22 @@ PROPORTION; this one decides WHAT IS IN THE SCENE AND WHAT SHAPE IT HAS. Default
 4. **Odd counts, uneven sizes, clusters with open space between them.** 3, 5 or 7 trees in a group, not 4 in a row; flowers in
    colour clumps, not a uniform spray; rocks as one big + two small.
 5. **Then the picture check (§8).**
+
+## 0b. Nine places are ready to film in (Ultra T18, 2026-12-19): `docs/research/ULTRA_2026-12/18b_HERO_SETS_BUILD.md`
+nazarethHouse, bethlehemCave, upperRoom, galileeShore, synagogue, cityStreet, templeCourts, golgotha, gardenTomb: start from `heroSet('<id>')`, never from an empty file.
+- Read the accuracy card first: `npx tsx tools/qa_sets.ts --card <id>` (facts A, B, C, the traps, our choices).
+- One hour per shot. In a street the sun shines DOWN the street, not across it, or the whole floor is one grey slab.
+- Far hills must span the whole width: their ends are cut square and show inside the view.
+- Indoor walls, ceilings and beams cast no shadow. Lamp light is painted on as `LightPool`s.
+- Step back from a low door: a person 1.5 m from the lens hides it.
+- Its section 3 example still lights people with `paintedCharLight`. That part is replaced: painted-light section 3a.
+
+## 0c. Landscapes from where, when and which way (Ultra T20, 2026-12-19): `docs/research/ULTRA_2026-12/20b_NATURE_BUILD.md`
+- New outdoor view: `<LandscapeShot t spec={{land, season, month, sunHour, heading, air, wind}} />`. Change the hour or the heading, never the colours by eye.
+- The land is smooth shaded forms; the detail is THINGS placed on it at their true distance, sized in metres.
+- Plants stand in groups with gaps and follow the month (the fig is bare from December to March). Never in water or on the acting floor (`keep`).
+- Clouds have a flat base and rounded tops. Judean hilltops stand near one level; only Sinai is jagged.
+- A village or a far hillside needs a long lens (`f: 2700` to `3300`), or it is a row of specks.
 
 ## 1. "Clean" means
 - One readable focal point; the background quieter (muted ≤ 40 % saturation, lower contrast) — viral-polish hierarchy.
@@ -116,8 +146,18 @@ Acting: `plea` preset (src/engine/FacialActingController.tsx). Ropes: `Lashing` 
 7. Artifacts: z-fighting, flicker, black leaf backs, mesh edges, floating objects, stray strokes.
 8. Full-size crops of every hand/rope/prop contact (one rope per wrist, wrapped AROUND the arm and beam).
 9. Stills of EVERY shot that uses a changed set (a set change can break another shot's framing).
+10. Every street, wall and floor in view ends in something real at both ends, in every shot that sees it.
 
 Sources: 80.lv stylized-environment breakdowns (shape language; big/medium shapes over micro-detail; Genshin small foliage clusters;
 large/medium/small plant kits) · Penumbra Zone & Fiveable on mountain silhouettes and atmospheric perspective · 80.lv on Arcane's
 3D set + projected matte painting · Biblical Archaeology Society (Kloner) on rolling-stone tombs · BAS / Zias & Sekeles / Wikipedia
 "Jehohanan" on ropes vs nails · Luke 23:43–45, Mark 15:25, John 19:17–20, 41; 20:5 · Josephus, War 5.4.3 (Herod's towers).
+
+## HONEST LIMITS
+- The nine ready places are a start. The Ark, Solomon's Temple, a grain ship, a prison and a governor's hall are not built.
+- There is no model of the city of Jerusalem. Through a door or window of a ready place you see plain colour, not a street.
+- The ready places are empty stages. A wide view with nobody in it reads as a frozen picture.
+- `<LandscapeShot>` has one fixed camera and smooth ground. Its houses are simple boxes for the middle distance, and its night is dark and flat.
+- A landscape still can take about 40 s to draw. A long shot of one is slow to render.
+- The checks compare the code with research numbers. No tool can say whether a place looks right: look at the stills.
+- Decided 2026-12-24, the owner can overrule: Christ's tomb keeps its round rolling stone (most tombs of the time had a square plug); the Last Supper is on mats and cushions round a low table.

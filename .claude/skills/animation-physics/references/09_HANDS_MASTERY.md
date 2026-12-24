@@ -9,6 +9,7 @@ Code: `src/characters/HandModel.tsx` (opt-in). QA comps: `HandMasteryTest` (page
 > size, shape and finger timing.
 
 ## 1. Turn it on (every NEW Christian-channel video)
+REPLACED 2026-12-24 (see real-hands/SKILL.md "2. How to switch it on"): the sample below switches on the true hand WITHOUT the flesh look; a new video draws its people through `<LampstandStyle>`, which sets both.
 
 ```tsx
 <CharacterStyleContext.Provider value={{faceStyle: 'storybook', headScale: 1.12, headStretch: [0.9, 1.1],
@@ -21,17 +22,17 @@ Old videos stay as they are (off = pixel-identical, checked on GoliathVideo f400
 | setting | value | meaning |
 |---|---|---|
 | default length | 72 units (`handSize: 1`) | ≈ 0.95 × the forearm; a quarter smaller than the old hand |
-| `handStock` | 1.3 (default) | broader palm + thicker fingers to match our tube arms; 1 = anatomical |
+| REPLACED 2026-12-24 (see real-hands/SKILL.md "2. How to switch it on"; the flesh look uses `handStock: 1.16`): `handStock` | 1.3 (default) | broader palm + thicker fingers to match our tube arms; 1 = anatomical |
 | women, youths | `trueHand={{r: {slender: true, size: 0.93}}}` | narrower, a little shorter |
 | children | `size: 0.75` | |
 | Goliath / big men | `size: 1.1` | never bigger than his forearm |
-Never scale a hand up "so it reads" — frame closer instead.
+REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with a hand in it"; `handSize: 1.15` for a full body is in the one switch): Never scale a hand up "so it reads" — frame closer instead.
 
 ## 3. Which shape for which action
 
 | action | kind | notes |
 |---|---|---|
-| arms hanging, listening | `relaxed` (auto from `idle`) | thumb edge toward the viewer, cascade curl |
+| SEE ALSO 2026-12-24 (real-hands/SKILL.md "3. Rules for building a shot with a hand in it"; what the viewer SEES of a hanging hand is its back or its thumb edge, thumb toward the body, never an open palm (owner 2026-12-23)): arms hanging, listening | `relaxed` (auto from `idle`) | thumb edge toward the viewer, cascade curl |
 | pointing | `point` | index straight, others curled, thumb over the middle finger |
 | offering, teaching, receiving | `palmUp` | palm cheated toward the camera |
 | stop, blessing a crowd, cheering, warming hands | `palmOut` on the Person (→ palm to camera) | |
@@ -40,7 +41,7 @@ Never scale a hand up "so it reads" — frame closer instead.
 | bucket, lamp ring, bag strap | `hook` + `gripD` | fingers bent at PIP/DIP, thumb free |
 | pen / reed pen / brush | `tripod` | thumb + index pads, resting on the middle finger |
 | small object (coin, seed, bread crumb) | `pinch` | |
-| Christ / bishop blessing | `bless` (old `iconBlessing` pose maps to it) | index straight, middle curved, thumb on the ring finger, little curved |
+| Christ / bishop blessing | `bless` (REPLACED 2026-12-24 (see body-language/references/ARMS_FROM_THE_VIEWER.md "Arms seen from the front (our 2D rig)"; the named pose is not used in new scenes: use the `bless` hand with explicit `elbows`): old `iconBlessing` pose maps to it) | index straight, middle curved, thumb on the ring finger, little curved |
 | praying (hands together) | `pray` | fingers up, little-finger edge toward the viewer |
 | water, grain, alms | `cup` | |
 | hand laid on a shoulder, table, wall | `rest` | fingers long, softly curved, wrist bent a little |

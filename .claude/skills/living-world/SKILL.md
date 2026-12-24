@@ -3,6 +3,20 @@ name: living-world
 description: Christian channel — make every place feel LIVED IN so viewers feel they "stepped into the video" (owner 2026-12-18) — the right amount of background life for the place, hour, mood and shot (extras walking by, standing groups, animals, birds, boats, carts, smoke, laundry, awnings, lamp light), period-correct extras and buildings that stay correctly fashioned at every distance, and premium stylized water. Load it whenever you build or fix a city, market, street, village, harbour, shore, lake, road, field, courtyard, Temple court, garden or tomb scene; whenever a background looks empty, dead, static or "stuck on"; whenever the owner says immersive, alive, people in the background, extras, crowd, bystanders, things happening, boats, water, texture, detail in the background; and in the pre-render picture QA. Works with scene-detail (what belongs), staging-logic (where people really are), painted-light (light), body-language (how extras move), shot-design (the shot).
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Ask how much life belongs here: `planDensity({place, hour, mood, shot, purpose})`. If it says QUIET, add nobody (section 1).
+2. In a 3D set, describe the floor and plan the crowd: `planCrowd`, then `crowdChars3` (section 8). Read `plan.notes`.
+3. In a 2D scene, use `extraFor`, `planCrossers` and `planGroup` through one `ground2D` camera (sections 0 and 6).
+4. Film a crowd from 2.5 m up or more. Keep the main person's space and the area behind their head clear.
+5. Give everyone something to do: sell, talk in turns, wait, pray, work, walk. Nobody looks at the lens. No rows.
+6. Leave out anyone inside, behind or half behind a solid thing: `keepVisible` (`staging-logic` section 4c).
+7. One wind for the whole shot. Boats sit IN the water (section 4).
+8. Check the plan: `checkCrowd(plan)` with no FAIL. Self-test: `npx tsx tools/qa_crowd.ts`.
+9. On the draft: `python tools/qa_motion.py <draft.mp4>`. Read every wide still for heads above roof lines.
+10. Walk the checklist in section 5 at full size and at phone size.
+
 # Living World — "people should feel they stepped into my video" (owner, 2026-12-18)
 
 The owner's words: *"cities with people walking by and things happening, but an appropriate amount for the setting …
@@ -99,3 +113,23 @@ Model scenes: `src/engine/world/LivingWorldTest.tsx`.
   by raising the horizon and opening a gap between speakers, never by enlarging the hills.
 - **Headcloth cord**: give extras `headBandFit: 'crown'` so the cord sits on the cloth around the crown, never across the brows.
 - Known bug in Stylized3DEnvironment (not fixed, defaults): a `height` other than 1.75 m is applied twice — pass 1.75 and scale inside.
+
+## 8. Crowds in a 3D set are PLANNED (Ultra T22, 2026-12-20): `docs/research/ULTRA_2026-12/22b_LIVING_WORLD_R2_BUILD.md`
+For new 3D scenes this comes before section 7: `planCrowd({place, hour, shot, purpose, floor, cam, stories, seed, dur})` then
+`characters={[hero, ...crowdChars3(plan, t, cam)]}`. `checkCrowd(plan)` must have no FAIL. Three ready floors: `CrowdFloors.ts`. QA comp `CrowdTest`.
+- Film a crowd from above eye level (2.5 m or more). A camera at 1.5 m puts every head on one line.
+- Lay the floor out from the PICTURE (`crowdUnproject`, comp prop `debug`), not from a map.
+- Lanes end out of sight or turn back. A walker who leaves past the camera grows bigger than the main person.
+- Keep people clear of nearer 3D things: people are always drawn over the set.
+- A body keeps its facing; only the head looks round, over half a second. Walkers pass a body's width from standing people.
+- Check the whole shot, not one frame: two people crossed through each other at 7 s while the still at 3 s looked fine.
+
+## HONEST LIMITS
+- A crowd plan is made for ONE camera. A cut to another angle needs its own `checkCrowd` with that camera.
+- Crowd people are front and back views only. Far people are simple figures with no faces or hands.
+- Crowd people do not read the shot's light plan. Wrap them in `<Lit>` by hand when the shot uses one.
+- Work is thin: seated menders sit but do not pull twine. There is no hammering, kneading or paying with coins.
+- Animals only cross the picture; they have no front view. The small stories are five.
+- The crowd planner has no 2D version, and the crowd makes no sound by itself.
+- Twenty full figures in a 3D set are slow and can run out of memory. Render with `--concurrency=2`.
+- Known bug in Stylized3DEnvironment, not fixed: a `height` other than 1.75 m is applied twice (section 7).

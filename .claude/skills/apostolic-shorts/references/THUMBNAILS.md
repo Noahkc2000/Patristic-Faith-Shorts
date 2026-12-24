@@ -45,3 +45,18 @@ built with the shared kit `src/components/ThumbKit.tsx` (`ThumbFrame`, `ThumbTex
 6. Save as `<topic>_thumbnail.png` in the project root, send with SendUserFile, commit the code.
 - WHO IS IT? (owner, manger v3): a holy figure must be recognisable at feed size — show the identifying context (the Christ
   Child IN the manger with the ox and donkey, not a close-up of a baby). Zoom out enough to include it, keep the face readable.
+
+## 5. ADDED 2026-12-24: THE THUMBNAIL LAB (nothing above is removed; where a number differs, this section is newer)
+Skill `thumbnail-lab`; research docs/research/TOPTIER_2026-12/02_THUMBNAIL_RESEARCH.md.
+- FIRST let the tool watch the finished video: `python tools/thumb_lab.py <final.mp4> --name <video> --probe out/qa/<Comp>_probe.json`.
+  Six rough candidates with words, on `out/thumb/<video>/contact.jpg`. Judge them BY EYE: the best one is often not number 1.
+- To section 0: a custom Shorts thumbnail is reported open to every creator since 2026-11-23, in Studio on a computer and in the Studio
+  phone app (press report: look whether the button shows). File: 2160 x 3840, 9:16, at least 640 px high, up to 50 MB.
+- To section 1: most tiles CUT the picture to a centred 2:3 (y 150 to 1770 is left) and the phone search tile writes the title over its
+  lower part. Keep the face and the words between 14 % and 67 % of the height and the top right corner clear.
+- To section 2: lead word about 140 px when it fits. Start the words at y 260 to 270, with a head about 35 to 40 % of the width; a
+  bigger head then lies under the search tile's title.
+- To section 4: render with `--scale=2 --gl=angle`, saved as docs/<video>/<video>_thumbnail.png. After the 180 px look, also run
+  `python tools/thumb_lab.py --check docs/<video>/<video>_thumbnail.png --name <video>`: it must print PASS.
+- Older thumbnails (the manger ones) fail the new title-cover row. They are not remade unless the owner asks.
+- The swipe feed shows no thumbnail. Never say one raises views.

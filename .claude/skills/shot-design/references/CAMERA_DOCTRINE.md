@@ -3,7 +3,7 @@
 Read this before planning the camera of ANY Christian-channel video. It is the short version of
 `docs/research/MASTERY_2026-12/06_CINEMATOGRAPHY.md` (sources, research and the Goliath v2 audit live there).
 The tools: `src/engine/camera/CameraLanguage.ts` (+ `npx tsx tools/plan_camera.ts`), `src/engine/camera/Rigs.ts`,
-`python3 tools/qa_eyetrace.py`, QA comp `CinematographyTest`.
+`python tools/qa_eyetrace.py`, QA comp `CinematographyTest`.
 
 ## The one idea
 **The camera is a storyteller with a personality that is decided BEFORE the shots.** Every great film we studied does this:
@@ -56,8 +56,8 @@ push-in meant nothing, and every person faced the lens at eye level ("a school p
    run `npx tsx tools/qa_continuity.ts docs/<video>/shots.json`.
 5. **Check that the PICTURE does what the plan says.** (Goliath v2's plan had low angles and an OTS; the flat 2D picture showed
    none of them.) Look at the cut pairs at full size.
-6. Draft → `python3 tools/qa_shots.py draft.mp4`, `python3 tools/qa_eyetrace.py draft.mp4 --plan shots.json --sheet …`,
-   `python3 tools/qa_motion.py draft.mp4`. Read the sheet, fix, re-render only the changed frames.
+6. Draft → `python tools/qa_shots.py draft.mp4`, `python tools/qa_eyetrace.py draft.mp4 --plan shots.json --sheet …`,
+   `python tools/qa_motion.py draft.mp4`. Read the sheet, fix, re-render only the changed frames.
 7. `npx tsx tools/plan_camera.ts card.json --audit shots.json` on the final shot list — it must still pass.
 
 ## Never

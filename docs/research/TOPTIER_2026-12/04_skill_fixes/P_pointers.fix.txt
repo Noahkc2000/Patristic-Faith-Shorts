@@ -120,7 +120,7 @@ REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with 
 <<<<<<< OLD
   - **Stumble/Fall:** Hips drop first (`gravity acceleration: frame^2`), arms windmill upward for balance, and body impacts with a `3-frame` squash compression + camera micro-shake.
 ======= NEW
-  - REPLACED 2026-12-24 (see animation-physics/references/01_BODY_MECHANICS.md "Part A — The 15 laws of believable motion"; at most 5 %, none on holy figures): **Stumble/Fall:** Hips drop first (`gravity acceleration: frame^2`), arms windmill upward for balance, and body impacts with a `3-frame` squash compression + camera micro-shake.
+  - STILL TRUE, one detail changed 2026-12-24 (see animation-physics/references/01_BODY_MECHANICS.md "Part A — The 15 laws of believable motion"; at most 5 %, none on holy figures): **Stumble/Fall:** Hips drop first (`gravity acceleration: frame^2`), arms windmill upward for balance, and body impacts with a `3-frame` squash compression + camera micro-shake.
 >>>>>>> END
 
 ### replace | .claude/skills/animation-physics/references/06_CHECKLIST.md | P18 AP06:31
@@ -400,7 +400,7 @@ REPLACED 2026-12-24 (see tool-handling/SKILL.md "2. The pattern (do all six)"): 
 <<<<<<< OLD
 - Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
 ======= NEW
-- REPLACED 2026-12-24 (see object-truth/SKILL.md "4b. Character truth — the person AT THE TIME of the scene (owner, Forgive v5, 2026-12-11)"; Peter in the Gospels is a man in his prime with dark hair: `PETER_GOSPEL`): Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
+- STILL TRUE, one detail changed 2026-12-24 (see object-truth/SKILL.md "4b. Character truth — the person AT THE TIME of the scene (owner, Forgive v5, 2026-12-11)"; Peter in the Gospels is a man in his prime with dark hair: `PETER_GOSPEL`): Holy figures keep their icon looks (owner's choice): Christ (centre-parted icon hair, full beard), Peter (short white curls,
 >>>>>>> END
 
 ### replace | .claude/skills/animation-physics/references/04_HOLDING_AND_CARRYING.md | P58 AP04:378

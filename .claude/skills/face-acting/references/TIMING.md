@@ -35,5 +35,5 @@ thinkBeat 36 · doubleTake 24 · lipPress 14 · wince 16 · startle 16.
 - Hold an expression 25–60 f after it lands (blinks, darts, breath keep it alive).
 - A speaker changes state at most every ~1.5 s; a listener every ~3 s.
 - Blinks: shut 2–3 f / open 4–6 f; one on every head turn > 20°; none in terror.
-- Saccades: snaps of 1–2 f, then holds of 25–60 f.
-- Eye tracks: eyes 3 f, head follows ~10 f later with ~35 % of the turn.
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Eyes"): Saccades: snaps of 1–2 f, then holds of 25–60 f.
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Eyes"; the eyes lead the head by 2 to 4 frames): Eye tracks: eyes 3 f, head follows ~10 f later with ~35 % of the turn.

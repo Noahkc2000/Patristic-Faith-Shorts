@@ -5,6 +5,15 @@ description: The "top-channel look" standard for the Christian channel's ART STY
 
 # Pro Look — make the same characters and sets read like a several-hundred-thousand-subscriber channel
 
+## WHAT TO DO (five lines)
+1. STOP: the shading and the line treatment wait for the owner's yes. Do not wrap a video in `<ProLook>`. (docs/RULES_CURRENT.md, "switches that are still OFF")
+2. Light figures with the one light plan instead (`<Lit plan at>`): that one is approved.
+3. Use section 4 today: fill empty dark areas, break brown on brown, no cards in boxes, no flat far planes, no seams.
+4. To show the owner the look: comp `ProLookCompare`, and decision sheet 02 in `docs/decisions/PENDING_SWITCHES.md`.
+5. After his yes: section 1 to switch it on, then the rules in section 3.
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+
 Owner goal (2026-12-16): *"visual enhancements … professional feel … anything I'm missing"* — **enhance, don't rework**. The
 channel's identity stays: storybook faces, the shared `Person` rig, stylized painted/toon sets, bold captions, no halos,
 holy figures in their icon looks. This skill adds the craft layer that separates a top 2D channel from an amateur one.
@@ -17,6 +26,8 @@ Hertzmann: silhouette strokes heavier than interior strokes). Our characters had
 shadow tone; our frames were brown-on-brown with the background as colourful as the subject. Pro Look fixes those three.
 
 ## 1. Turn it on (one line)
+WAITING (2026-12-24): this section is for AFTER the owner's yes. Until then no video is wrapped in `<ProLook>`
+(docs/RULES_CURRENT.md "Added 2026-12-20 (Ultra Upgrade): newer rules that win, and switches that are still OFF").
 
 ```tsx
 import {ProLook} from '../engine/ProLook';
@@ -52,12 +63,12 @@ pool + centre boost are checked by `python tools/qa_skin_grade.py` (every preset
 ## 3. Rules (do / don't)
 
 DO
-- Wrap every NEW Christian-channel video in `<ProLook>` (auto grades) and pick a grade per scene from its colour key line
+- REPLACED 2026-12-24 (see docs/RULES_CURRENT.md "Added 2026-12-20 (Ultra Upgrade): newer rules that win, and switches that are still OFF"; Pro Look's shading and ink wait for the owner's yes: docs/decisions/PENDING_SWITCHES.md): Wrap every NEW Christian-channel video in `<ProLook>` (auto grades) and pick a grade per scene from its colour key line
   (painted-light §3 step 0). One grade per scene, the same across its shots.
 - Put the focal point where the face is (`focus`) when the subject is not near frame centre — the hierarchy and pool follow it.
 - Dress the focal character in the most saturated colour of the frame (viral-polish hierarchy). Grades can only nudge;
   a grey hoodie in front of an orange wall stays the weaker colour. Mute the set instead (SurfaceMat ≤ 40 %).
-- Keep the key light angle honest (`light.angle` on SceneWrapper/CharacterRig = where the light comes FROM): the heavy line,
+- REPLACED 2026-12-24 (see docs/RULES_CURRENT.md "Added 2026-12-20 (Ultra Upgrade): newer rules that win, and switches that are still OFF"; the one light plan per shot (`<Lit plan at>`) gives the light side; never set it by hand as well): Keep the key light angle honest (`light.angle` on SceneWrapper/CharacterRig = where the light comes FROM): the heavy line,
   cel shadow and occlusion all fall on the far side from it. A wrong angle puts shadows on the lit side.
 - Check at FULL SIZE (a face crop of every speaking character) and at PHONE size (216 × 384 sheet) before delivery:
   `node tools/stills.mjs ProLookCompare out/<dir> <frames> 1 '{"video":"xm","mode":"split"}'`.
@@ -79,6 +90,18 @@ outside, a green plant, the character's coloured clothing); (3) **cards in dark 
 the no-boxes rule (2026-12-03): outlined lettering with soft shadow; (4) **flat far planes** (Golgotha hill as tiled disc,
 pyramid mountains) → NatureKit / MountainRange / LimestoneCliff; (5) **visible panel seams** (Hell frame 0: a vertical seam
 in the sky at x ≈ 210) — check every shot edge.
+
+## 4b. What a real shot and newer evidence say (2026-12-24)
+- **Seen on a finished close shot** (the furnace, 19.0 s, decision sheet 02): the face shading gets softer, which is
+  pleasant; but the line treatment lays a soft dark band OUTSIDE the outline on the shadow side, so the crisp line of the
+  channel's look reads slightly out of focus, and two tiny white specks appeared at the end of a headband. Recommended to
+  the owner: keep it off until a version without the outer band has been seen beside it.
+- **How artists really vary a line** (Goodwin, Vollick, Hertzmann, NPAR 2007; strong): thicker for bigger and nearer forms
+  (torso over legs over arms over fingers), thinner toward the light, thicker under a form; INSIDE lines taper at their
+  ends, the OUTER contour mostly does not. That disagrees with thickening and softening the outer line. Not built.
+- **Where one shadow tone goes** (Gurney 2010; certain): its edge sits on the turning line of each part, at right angles
+  to the light, not at an even distance from the outline; with a second tone to spend, spend it on CONTACTS (under the
+  chin and beard, a sleeve round the wrist, an arm on the body, the hem over the feet). Not built.
 
 ## 5. Cost
 The character filter adds several blur/morphology passes per character per frame: ~+10–25 % render time on character-heavy

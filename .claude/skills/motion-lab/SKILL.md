@@ -5,6 +5,20 @@ description: The MEASURE → REFERENCE → SIMULATE → VERIFY loop for motion o
 
 # Motion Lab — measure it, film it, simulate it, check it (2026-12-10)
 
+## WHAT TO DO (nine lines)
+1. Pick the 1 to 3 actions the video's meaning rests on. (section 1)
+2. Ask for a phone clip if one would help (references/FILMING_REFERENCE.md). (section 1)
+3. Run `python tools/ref_motion.py clip.mp4 --name <beat> --sheet out/ref_<beat>.png`; look at the sheet. (section 1)
+4. Drive the rig with `refAt()`, or key by the times it prints. (section 1)
+5. Things that hang: `chainAt`, never a sine. (section 2)
+6. Things that hit each other: bake them, `npx tsx tools/bake_physics.ts`. (the 2026-12-19 section)
+7. A fast limb: `<SubframeBlur>`, only on the moving part. (section 3)
+8. Measure: `python tools/qa_motion.py draft.mp4 --plot out/motion.png`, with `--shake`, `--freeze` and `--probe`. (section 4)
+9. Look at every frame it names. Fix the video or fix the check. (section 4)
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+
 The owner asked for "almost secret, game-changing" physics. Honest answer: top studios don't have secret formulas — they
 have four HABITS our pipeline was missing. animation-physics + biomechanical-acting already say WHAT real bodies do; this
 skill is the machinery that makes it actually happen and proves it on the render. Plain words for the owner: **we stop
@@ -16,14 +30,14 @@ guessing motion and start copying it from life, simulating what hangs, and measu
 | **1. Video reference for every key action** (Pixar/Disney animators film themselves) | real timing, real arcs, which body part leads — the #1 cure for "stiff" and "robotic" | `tools/ref_motion.py` → `src/data/ref_<name>.json` → `refAt()` in `src/engine/RefMotion.ts` |
 | **2. Simulate what hangs and trails** (cloth/rope sims, never hand-keyed wobble) | a censer, lamp or tassel that LAGS, overshoots and settles is what makes the person holding it feel heavy and real | `chainAt()` in `src/engine/VerletChain.ts` + `<HangingCenser>`, `<HangingLamp>`, `<PrayerRopeHang>`, `<VerletRope>` in `src/engine/MotionLab.tsx` |
 | **3. Motion blur on fast moves** (every film camera has a shutter) | a 4-frame arm swing without blur strobes; with blur it reads as speed | `<SubframeBlur>` (MotionLab.tsx), only while the move is fast; whip-pans keep `<WhipCut>` |
-| **4. Read the motion curves** (the animator's graph editor / spacing chart) | pops, linear moves and dead holds are invisible on a still frame and obvious in playback | `python3 tools/qa_motion.py draft.mp4 --plot out/motion.png` on EVERY draft |
+| **4. Read the motion curves** (the animator's graph editor / spacing chart) | pops, linear moves and dead holds are invisible on a still frame and obvious in playback | `python tools/qa_motion.py draft.mp4 --plot out/motion.png` on EVERY draft |
 
 ## 1. Act it out → animation (video reference)
 - Which beats get reference: the 1–3 actions the video's meaning rests on (Christ lifting the man at the gate, a kneel, a
-  reach, an embrace, a fall, a throw, a head turn toward someone). Not idles, not walks (PhysicsEngine has those).
+  reach, an embrace, a fall, a throw, a head turn toward someone). Not idles, not walks (REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; walks are planned with `planRoute`): PhysicsEngine has those).
 - The owner films (`references/FILMING_REFERENCE.md`: phone at chest height, 3–4 m, whole body, plain wall, the VO line
   playing out loud, 3–5 takes) and uploads the clip. Then:
-  `python3 tools/ref_motion.py clip.mp4 --name <beat> --start 1.2 --end 4.8 --sheet out/ref_<beat>.png` → look at the sheet
+  `python tools/ref_motion.py clip.mp4 --name <beat> --start 1.2 --end 4.8 --sheet out/ref_<beat>.png` → look at the sheet
   (the tracked skeleton must sit on the body; the rig stick-figure must match the pose).
 - In the scene: `const r = refAt(ref, t - T.word, {mix, holy, exaggerate: 0.15})` → `hands={r.hands}`, `tilt`, `turn`,
   `pitch`; `r.lean` / `r.hip` on the character's wrapper `<g>`. Every target passes `ikLimited` (rig limits win over the actor).
@@ -41,7 +55,7 @@ guessing motion and start copying it from life, simulating what hangs, and measu
 - Material table (`references/SECONDARY_MOTION.md`): metal chain + censer `tipMass 7 damping 0.5`, lamp `9 / 0.45`,
   wool rope `2 / 2.2 stiffness 0.15`, leather strap `1 / 1.5 stiffness 0.6`, cloth tassel `1.5 / 3 stiffness 0.2`.
 - Real lengths (`pxPerM` = 400 × scale for the rig): censer chain 0.6–0.7 m, lamp chain 0.3–1 m, prayer rope ~0.3 m.
-  The hanging OBJECT is sized to our oversized HANDS (frame-critic), so `HangingCenser size` defaults to 1.45.
+  REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "2. Size — hands are sized to the FOREARM, never to the big head"): The hanging OBJECT is sized to our oversized HANDS (frame-critic), so `HangingCenser size` defaults to 1.45.
 - Hot gas rises: a tilting lamp's flame stays upright (built in). Smoke trails the swing (built into the censer).
 - Deterministic (seeded, re-simulated from `t0`, cached per `key`) — use a unique key per object per scene.
 
@@ -53,7 +67,7 @@ guessing motion and start copying it from life, simulating what hangs, and measu
 
 ## 4. Measure every draft — `tools/qa_motion.py`
 It runs BY ITSELF after every render (AUTO-QA hook → `tools/qa_all.py`, 2026-12-10); fix what it flags without being asked.
-`python3 tools/qa_motion.py draft.mp4 --plot out/motion.png [--shake 3.2,7.5] [--freeze 12.0-12.4]`
+`python tools/qa_motion.py draft.mp4 --plot out/motion.png [--shake 3.2,7.5] [--freeze 12.0-12.4]`
 | Check | Means | Usual fix |
 |---|---|---|
 | M1 camera POP (FAIL) | the frame jumps in ONE frame with stillness on both sides | a camera key without easing, a clamp hitting the edge, a hold that snaps; ease it or make it a real cut |
@@ -97,7 +111,7 @@ Calibrated on moment_v3_1: it found a real one-frame 17 px camera jump at 14.23 
 11. **Whole-body actions come from the Motion Library** (animation-physics 08): kneel, sit, bow, prostrate, turn, walk styles,
     stop, carry, embrace, give — `<BodyActor plan=…>` keyed to word times, never a standing figure slid down or a head-pitch
     "bow". After changing an action or writing a new one: `npx tsx tools/qa_motion_library.ts` (0 FAIL: no unreachable hand,
-    no hand > 40 u/frame, no elbow above the shoulder) and look at `MotionLibrarySheet` at full size. A walk that starts or
+    no hand > 40 u/frame, no elbow above the shoulder) and look at `MotionLibrarySheet` at full size. REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; a walk of more than two steps is planned with `planRoute`): A walk that starts or
     stops uses `walk` → `stop` (root speed = foot speed, stride ramps out) — never `walking={u < 0.98}`.
 
 ## Files
@@ -105,7 +119,7 @@ Calibrated on moment_v3_1: it found a real one-frame 17 px camera jump at 14.23 
 - `references/SECONDARY_MOTION.md` — what hangs/trails on our characters and props, material numbers, recipes.
 - Commands: `/act-it-out <beat>` (reference → animation), `/physics-audit <draft.mp4> [Comp] [scenes.tsx]` (all motion checks).
 - QA comp: `MotionLabTest` (censer, lamp jolt, prayer rope, blur on/off).
-- Setup (new container): `pip install --break-system-packages mediapipe` and `apt-get install -y libegl1 libgles2`; the pose model
+- SEE ALSO 2026-12-24 (HONEST LIMITS below: this line is for the Linux cloud; on the owner's Windows PC mediapipe is not installed, so `tools/ref_motion.py` cannot run there yet): Setup (new container): `pip install --break-system-packages mediapipe` and `apt-get install -y libegl1 libgles2`; the pose model
   (9 MB) downloads itself to `tools/models/` (git-ignored).
 
 ## Not used (owner confirmed 2026-12-10)
@@ -140,3 +154,13 @@ swapped for its pieces on the contact frame (cracks are never animated) and each
 a force that ends; a body that heaves needs follow-through; thin dust never hides the object.
 
 QA comp `PhysicsTest` (pages 0-5). Guide + limits: `docs/research/ULTRA_2026-12/16b_PHYSICS_BUILD.md`.
+
+## HONEST LIMITS
+- Filmed reference gives no fingers and no faces. (references/FILMING_REFERENCE.md)
+- Two people touching must be filmed one at a time.
+- Very fast spins are not tracked. It is reference, not motion capture.
+- On the owner's Windows PC mediapipe is not installed (checked 2026-12-24): the reference tool needs
+  `python -m pip install mediapipe` first. Not done: nobody has sent a clip yet.
+- Blur multiplies the render time and does not work on the 3D canvas.
+- Without `--probe` the camera is guessed from pixels, and a key word or a big figure can be called a jump. (section 4)
+- Cloth on the characters is opt-in and waits for the owner's yes.

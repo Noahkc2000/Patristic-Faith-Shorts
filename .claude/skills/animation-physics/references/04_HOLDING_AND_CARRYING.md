@@ -116,7 +116,7 @@ Every one of them breaks a law below.
 7. **Check at full size** that:
    - there are no gaps or overlaps;
    - the thumb is opposite the fingers;
-   - the hand is about 0.75–0.8 of the head height;
+   - REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with a hand in it"): the hand is about 0.75–0.8 of the head height;
    - the object is at real size;
    - draw order is right everywhere;
    - the free hand has a job.
@@ -134,7 +134,7 @@ Sizes are for an adult of ~1.75 m. "Hand" = the grip in Part B.
 | **Scroll, rolled** (30–40 cm × 6 cm) | power grip in the middle, or clamped under the arm | at the side or under the arm | — |
 | **Scroll, open** | both hands each holding one roller (power grip, vertical rollers), the hands a scroll-width apart (30–50 cm), the open sheet between them | chest height, elbows DOWN at the sides, the scroll tilted toward the eyes | NEVER two fists touching; never held across the face like a phone |
 | **Single sheet / letter** | pinch at the top corners (two hands), or one hand pinching one edge with the sheet hanging or curving | chest/face height | the paper bends under its own weight; it flutters in wind |
-| **Pen / quill** | tripod grip, the shaft resting in the thumb web pointing back over the knuckle | on the paper; the forearm rests on the desk, the other hand flat holding the paper | the wrist and fingers write, the elbow barely moves |
+| REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "3. Which shape for which action"; a reed pen, never a quill): **Pen / quill** | tripod grip, the shaft resting in the thumb web pointing back over the knuckle | on the paper; the forearm rests on the desk, the other hand flat holding the paper | the wrist and fingers write, the elbow barely moves |
 | **Cup / mug** (8 cm × 10 cm, 0.3–0.5 kg full) | mug: index, middle (± ring) fingers through or around the handle, the thumb on top of the handle; cup without a handle: spherical/cylinder grip around the body with the thumb opposite | in front of the chest when held, at the lips when drinking | a hot drink is held by the handle; a full cup is carried level and slowly |
 | **Bowl** | both hands under it (cupped) or one hand under with the thumb over the rim | chest | carried level, the eyes on the contents if full |
 | **Plate** | flat palm under it with the thumb on top of the rim, or the rim pinched between the thumb (on top) and the fingers (under) | chest/waist | level |
@@ -149,7 +149,7 @@ Sizes are for an adult of ~1.75 m. "Hand" = the grip in Part B.
 | **Basket** | by the handle (hook grip) over the forearm (the handle in the crook of the elbow, the hand forward), on the hip, or on the head | elbow crook/hip/head | — |
 | **Lantern / oil lamp** (clay lamp 10 cm; hanging lantern 25 cm) | clay lamp: on the flat palm or held by its handle/nozzle with a pinch-power grip, the flame UP and level; lantern: hook grip on the bail ring, hanging plumb, swinging | chest (to light the face) or at the side (walking) | the flame always points up (it tilts against motion when moving); light falls on the face/hand; it's never floating near the hand |
 | **Candle** | power grip around the candle or its holder, the flame up, the other hand cupping round the flame to shield it | chest | slow walking; the flame leans back when moving |
-| **Torch** (60–80 cm) | power grip at the lower third, raised forward or overhead | head height | the flame and smoke trail behind as it moves |
+| SEE ALSO 2026-12-24 (animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; on OUR rig a hand tops out near the hair line (about y -590): plan the action below that, or draw the arm in the shot): **Torch** (60–80 cm) | power grip at the lower third, raised forward or overhead | head height | the flame and smoke trail behind as it moves |
 | **Staff / walking stick** (1.6–1.9 m) | power grip at chest–shoulder height; walking: it plants on the ground with the opposite foot (staff and foot together), the hand slides/carries it forward | side | taking weight on the staff tilts the body toward it |
 | **Spear / pole** | file 05 weapons | — | — |
 | **Sword** | file 05 weapons | — | — |
@@ -236,7 +236,7 @@ Size the lean to the load: a 10 kg bucket tilts an adult about 5–8°.
    OPENS during the reach and pre-shapes to the object (a wider aperture than the object, ~1.3×), reaching its widest
    about 2/3 of the way.
 4. f18–21 — the **contact**: the hand slows down in the last 20 % (precision), and the fingers close around the object
-   (the index first for a pinch; for a power grip the little finger closes 1–2 f later).
+   REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "4. Finger timing (built in — do not fight it)"): (the index first for a pinch; for a power grip the little finger closes 1–2 f later).
 5. f21–24 — the **secure**: a tiny squeeze (fingertips flatten), and the object's weight registers. For light things that
    is a 1 f dip; heavy things dip 3–6 f before rising.
 6. f24–30+ — the **lift**: the object moves WITH the hand now (parented), along an arc back toward the body, and the eyes
@@ -362,7 +362,7 @@ Size the lean to the load: a 10 kg bucket tilts an adult about 5–8°.
 | Shield from the front with fingers showing | The grip is behind the shield: no hand visible from the front. |
 | A tool strike not landing on its target | Work out the contact pose first, with the head of the tool ON the object inside arm reach, then animate to it. |
 | The free hand dangling lifelessly or hovering | Give it a job: steady, balance, rest on something real, gesture. |
-| Object scale wrong (a giant cup, a tiny jar) | Use the size table (file 06); compare with the head and hand. |
+| REPLACED 2026-12-24 (see tool-handling/SKILL.md "2. The pattern (do all six)"): Object scale wrong (a giant cup, a tiny jar) | Use the size table (file 06); compare with the head and hand. |
 | Picking something up without looking at it | The eyes lead every grab and set-down. |
 | A handover where the object teleports between hands | Shared-contact frames (4–8 f) with both hands on it. |
 | A holy figure flipping a table or lifting something with hands off it | Both hands stay on it until its balance point passes, then the shove (LESSONS fig tree). |
@@ -375,7 +375,7 @@ Size the lean to the load: a 10 kg bucket tilts an adult about 5–8°.
 **Christian channel (`src/characters/Person.tsx`, `ActingPerson`):**
 - `hold={{l: <Prop/>, r: <Prop/>}}`: the prop is parented to the hand and drawn between the palm and the wrapping fingers.
   Draw each prop with its grip point at the hand origin. `extra` is legacy, so don't use it.
-- `handShape={{l: 'grip', r: 'pinch'}}` overrides the pose's hands (`relaxed · open · point · fist · grip · pinch · bless ·
+- REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "3. Which shape for which action"; the list of hand shapes is longer now): `handShape={{l: 'grip', r: 'pinch'}}` overrides the pose's hands (`relaxed · open · point · fist · grip · pinch · bless ·
   pray · cup`).
 - Explicit `hands` targets: check EVERY target with `ikLimited(S, T, side, big)` (shoulder ≤ 60° unless `BIG_POSES`, elbow
   0–145°, elbow below the shoulder). `qa_pose.ts` only checks named poses.
@@ -412,3 +412,8 @@ Size the lean to the load: a 10 kg bucket tilts an adult about 5–8°.
 
 A prop under one arm goes between the body and that arm. A strap goes over the clothes. A bag hanging at the side goes
 in front of the leg on that side when seen from the front, or behind it when that leg is the far leg.
+
+**A person seen through an opening (a window, a door, an arch), 2026-12-23:** he is clipped to BOTH ends of the opening,
+the wall's outer face AND its inner face (two nested clips at the wall's two depths). Clipped to the outer edge alone, the
+body is painted over the sill's top and front. When the true cut hides more of the person than you want, move the
+OPENING (a sill 10 cm lower), never the camera. Look for it in every shot that sees that wall (Nicholas v5).

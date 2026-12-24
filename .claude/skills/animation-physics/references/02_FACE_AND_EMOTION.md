@@ -12,27 +12,27 @@ reverence rules always win for holy figures (no snarl, smirk, laugh, terror; inn
 
 ## Part A — How faces move in time
 
-- **Onset → apex → hold → offset.** Genuine emotions: onset 0.3–0.5 s (9–15 f), hold 0.5–4 s, offset slower (0.5–1.5 s).
+- REPLACED 2026-12-24 (see face-acting/references/TIMING.md "Tempo (how a preset arrives)"): **Onset → apex → hold → offset.** Genuine emotions: onset 0.3–0.5 s (9–15 f), hold 0.5–4 s, offset slower (0.5–1.5 s).
   Surprise and startle: onset 2–5 f. Sadness: onset 20–30 f, offset very slow. Fake/social smiles: sudden onset, held too
   long, sudden offset — use that timing ONLY when a character is faking.
-- **Micro-expressions** (a true feeling leaking through a mask): 5–15 f (0.17–0.5 s), then the mask returns. Great for a
+- REPLACED 2026-12-24 (see face-acting/references/TIMING.md "Flashes (micro-expressions)"): **Micro-expressions** (a true feeling leaking through a mask): 5–15 f (0.17–0.5 s), then the mask returns. Great for a
   liar or someone hiding fear. Use one, not many.
 - **Order inside the face:** the eyes and brows change first (2–4 f), the mouth follows, then the head, then the body.
   Exception: disgust starts at the nose and upper lip.
 - **Blends.** Real faces mix emotions: the top half shows one (worried brows) while the bottom shows another (a brave
   smile). Transitions pass through an in-between (shock → realisation → grief), never a snap between opposites.
-- **Asymmetry** only for contempt, smugness, doubt, a crooked/wry smile, confusion (one brow up). Everything else is
+- REPLACED 2026-12-24 (see face-acting/references/FACE_ANATOMY_FACS.md "3. Order and speed"): **Asymmetry** only for contempt, smugness, doubt, a crooked/wry smile, confusion (one brow up). Everything else is
   near-symmetric (2–5 % difference so it's not robotic).
 - **Lips are soft.** The mouth corners lead, the lip centre follows 1–2 f later; a mouth opening drops the jaw on an arc
   (jaw rotates down and slightly back, the chin moves back as it opens).
 
 ## Part B — Blinks and eyes
 
-- Rate: calm 8–12 per minute (every 5–7 s); talking 20–25 per minute; anxious/lying 30–50; concentrating/reading 3–8;
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Blinks"): Rate: calm 8–12 per minute (every 5–7 s); talking 20–25 per minute; anxious/lying 30–50; concentrating/reading 3–8;
   awe/fixation 0–4 (wide eyes that don't blink).
-- Shape: close in 2 f (upper lid drops fast, lower lid rises a hair), closed 1–2 f, open in 3–4 f (slower). Long blinks
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Blinks"): Shape: close in 2 f (upper lid drops fast, lower lid rises a hair), closed 1–2 f, open in 3–4 f (slower). Long blinks
   (8–15 f) = tiredness, contempt, sadness, choosing words.
-- Blink on head turns > 30°, at the start of a thought, on shocks (a startle blink at the moment of the stimulus), at
+- REPLACED 2026-12-24 (see biomechanical-acting/SKILL.md "1. Facial Muscle Physics & Micro-Expressions (FACS Timing Rules)"; the owner's own number: a blink on a HEAD turn over 20°; 33° is the figure for a jump of the GAZE): Blink on head turns > 30°, at the start of a thought, on shocks (a startle blink at the moment of the stimulus), at
   sentence ends.
 - Pupils: dilate (bigger) in the dark, with fear, excitement, love and interest; contract (smaller) in bright light and
   disgust. Highlights stay on the same side (the light side) in both eyes.
@@ -54,7 +54,7 @@ eyes on the speaker/task, blinks 8–12/min, breathing visible, small weight shi
 - Breath: faster, laughter is rhythmic exhale bursts (4–6 per second) with the shoulders and belly shaking.
 - Skin: slight flush.
 - Timing: onset 8–12 f, the eyes crinkle 2–3 f AFTER the mouth starts. A smile with no eye crinkle = fake/polite.
-- Holy figures: `warm`/gentle (closed or barely open smile, soft eyes), never a laugh.
+- REPLACED 2026-12-24 (see face-acting/SKILL.md "2. The acting rules"; Christ barely smiles: warm eyes and cheeks, the mouth almost level): Holy figures: `warm`/gentle (closed or barely open smile, soft eyes), never a laugh.
 
 ### Sadness / grief
 - Face: inner brow ends rise and pull together (AU1+4) making an "upside-down V" and horizontal lines in the middle of the
@@ -99,7 +99,7 @@ eyes on the speaker/task, blinks 8–12/min, breathing visible, small weight shi
   stomping, slamming.
 - Breath: fast, through the nose (nostrils flaring with each breath), big exhales.
 - Skin: red flush in the face and neck, swollen neck veins at the peak.
-- Holy figures: righteous anger = level, lowered brows (holy zeal), firm closed mouth, strong decisive body, still
+- SEE ALSO 2026-12-24 (face-acting/references/EXPRESSION_CATALOGUE.md, row `holyZeal`; the one exception to level brows: at the Temple (Mark 3:5, John 2:17) the preset `holyZeal` knits the brows and He is clearly angry, never a snarl or an open mouth; every other holy face keeps its inner brows at or above level): Holy figures: righteous anger = level, lowered brows (holy zeal), firm closed mouth, strong decisive body, still
   visibly angry (owner, fig tree review) — never a snarl or bared teeth.
 
 ### Disgust
@@ -175,7 +175,7 @@ eyes on the speaker/task, blinks 8–12/min, breathing visible, small weight shi
 
 ### Nervousness / anxiety
 - Face: brows slightly up in the middle, lips pressed or bitten, quick glances, swallowing (the throat bobs).
-- Body: fidgeting every 1–3 s (hands rubbing, touching the face/hair/neck, tapping a foot, adjusting clothing),
+- REPLACED 2026-12-24 (see body-language/references/MANNERISM_LIBRARY.md "Mannerism library (src/engine/motion/Mannerisms.ts)"): Body: fidgeting every 1–3 s (hands rubbing, touching the face/hair/neck, tapping a foot, adjusting clothing),
   weight shifting often, arms protecting the body.
 - Breath: shallow, quick, occasional big swallow or sigh. Blinks up to 30–50/min.
 
@@ -190,7 +190,7 @@ eyes on the speaker/task, blinks 8–12/min, breathing visible, small weight shi
 - Body: still, breathing slow and deep, hands at the chest/on a surface/raised in orans (file 05).
 
 ## Part D — Speech and the mouth
-- Mouths move ONLY on that character's own words (Rhubarb visemes A–H, X; channel rules decide who speaks).
+- REPLACED 2026-12-24 (see face-acting/references/EYES_AND_SPEECH.md "Mouth while talking"; still true: only on the character's own words; what changed is HOW: the continuous mouth, never `viseme` as well): Mouths move ONLY on that character's own words (Rhubarb visemes A–H, X; channel rules decide who speaks).
 - The jaw leads: open vowels (A, E) drop the jaw; O/U round and push the lips forward; M/B/P close the lips completely
   (and they must close — a missing "M" closure is the most visible lip-sync error); F/V put the lower lip under the top
   teeth; L/TH show the tongue tip behind the teeth.

@@ -10,7 +10,7 @@ on the Stickman channel together with RETENTION_SPEC and RIG_ENGINE_SPEC checks.
 ☐ Fingers wrap around it; the thumb is on the opposite side; the right parts are in front (palm → object → fingers)
 ☐ The grip type fits the object (file 04 Part B) — no generic fist on a mug, no pinch on a heavy box
 ☐ Two-handed objects: the hands are the object's width apart, on its sides/under it; no touching fists
-☐ The object is the right size next to the head and hand (size table below)
+REPLACED 2026-12-24 (see tool-handling/SKILL.md "2. The pattern (do all six)"): ☐ The object is the right size next to the head and hand (size table below)
 ☐ The weight shows: heavy = straight arm / dropped shoulder / counter-lean / short steps / effort face; light = none of that
 ☐ Hanging things hang plumb and swing with a lag; flames point up; liquids stay level
 ☐ The object moves exactly with the hand while held; never slides inside the grip; stays put after being set down (+ contact shadow)
@@ -28,12 +28,12 @@ on the Stickman channel together with RETENTION_SPEC and RIG_ENGINE_SPEC checks.
 
 ## 3. Joints and proportions
 ☐ No elbow or knee bends backward; every joint inside the file 01 limits (shoulder ≤ 60° on the Person rig unless BIG_POSES)
-☐ Elbows point down/back; no chicken wings, no T-poses, no arms glued straight
-☐ Arms are not stretched to reach; hands are ~0.75–0.8 head height; limbs sized to the person (children, babies)
+SEE ALSO 2026-12-24 (animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "1a. The natural arm solver (2026-12-18, Ultra T09) — on in `LampRig`"; from the front the elbows sit at the body's SIDES; the solver does it, the check is still done by eye): ☐ Elbows point down/back; no chicken wings, no T-poses, no arms glued straight
+REPLACED 2026-12-24 (see real-hands/SKILL.md "3. Rules for building a shot with a hand in it"): ☐ Arms are not stretched to reach; hands are ~0.75–0.8 head height; limbs sized to the person (children, babies)
 ☐ Knees follow the toes; feet are not crossed through each other
 
 ## 4. Motion quality (from the contact sheet and playback)
-- [ ] `python3 tools/qa_motion.py draft.mp4 --plot out/motion.png` passes (no camera pop, no all-stop; every M4 snap looked at) — motion-lab skill
+- [ ] `python tools/qa_motion.py draft.mp4 --plot out/motion.png` passes (no camera pop, no all-stop; every M4 snap looked at) — motion-lab skill
 ☐ No linear motion on any body part or physical object; eased or spring-driven
 ☐ Anticipation before big actions; follow-through and overlap after (parts stop 1–6 f apart; hair/cloth 3–15 f)
 ☐ Arcs on every limb path and head turn (with the dip)
@@ -48,7 +48,7 @@ on the Stickman channel together with RETENTION_SPEC and RIG_ENGINE_SPEC checks.
 ☐ The reaction starts 4–8 f after its cause (startle 3 f); anticipation micro-pose ends on the trigger word
 ☐ Transitions go through an in-between; no snap between opposites; genuine smiles crinkle the eyes
 ☐ Only the speaker's mouth moves, only on their own words; M/B/P close the lips
-☐ Channel rules: holy figures pass the reverence guard (no snarl, smirk, laugh, terror; inner brows never below level)
+SEE ALSO 2026-12-24 (face-acting/references/EXPRESSION_CATALOGUE.md, row `holyZeal`; the one exception to level brows: at the Temple (Mark 3:5, John 2:17) the preset `holyZeal` knits the brows and He is clearly angry, never a snarl or an open mouth; every other holy face keeps its inner brows at or above level): ☐ Channel rules: holy figures pass the reverence guard (no snarl, smirk, laugh, terror; inner brows never below level)
 
 ## 6. Secondary motion
 - [ ] Anything hanging from a MOVING hand/body (censer, lamp, rope, tassel, strap, reins) is simulated (`chainAt`), at rest on the shot's first frame, never a sine wobble

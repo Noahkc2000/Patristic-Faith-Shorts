@@ -3,6 +3,20 @@ name: painted-light
 description: The "Painted Light" standard for BACKGROUNDS — how top stylized studios (Arcane/Fortiche, Klaus, Spider-Verse, Puss in Boots, Ghibli, Makoto Shinkai) and stylized games (Guilty Gear Xrd, Genshin, Hi-Fi Rush, Sable, Firewatch, Breath of the Wild) light and texture their worlds so they look rich and professional WITHOUT photorealism. Load it before building or fixing ANY background, 3D set, sky, landscape, interior or lighting setup on either channel, and in the background QA pass. Covers value structure, designed key/shadow/bounce/rim light, warm-light/cool-shadow colour, toon ramps with a warm terminator, gradient (colour-by-distance) fog, brush-like textures that live in the light, edge control, light as storytelling, putting 2D characters INTO the set's light, living light, grading, scene recipes and a squint-test checklist, all mapped to this repo's code.
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Write the colour key line for each scene: preset, where the light comes from, the emotion, the focal point (section 3, step 0).
+2. Write the video's colour script at script time: 3 to 5 acts, `checkColourScript`, saved as `docs/<video>/colour_script.json`.
+3. Name the ONE light source of the shot and where it is. Every window, sky and shadow agrees with that hour.
+4. Plan 3 to 4 big value masses, with the focal person at the strongest contrast (section 1, point 1).
+5. Light the SET with `paintedRig` and `<PaintedWorld>` (section 3). Outdoors with a wide view, use `<LandscapeShot>` (section 3b).
+6. Light the PEOPLE with one light plan and `<Lit plan at>` (section 3a). Never by hand in a new video.
+7. Build the layers in order, L0 to L6 (section 2), with one living light element in every shot.
+8. Squint test the key stills: `python tools/qa_values.py <stills>/*.png --save <stills>/qa`. Fix every FAIL.
+9. Check the light and the colour: `npx tsx tools/qa_light.ts`, then `python tools/qa_hue.py draft.mp4 --script docs/<video>/colour_script.json --strict`.
+10. Walk the checklist in section 6 at full size. Nothing round or bright directly behind a holy head.
+
 # Painted Light — stylized worlds with "more to them"
 
 The owner's goal (2026-12-09): *"I don't want hyper realism but I want there to be more to them like top 2D-person and 3D-background
@@ -56,7 +70,7 @@ rim**. Use the same checklist on every set and character:
 | **Bounce** | Warm or coloured light thrown up from the floor and walls onto the undersides | hemisphere `ground` colour = the floor's colour (sand → warm ochre, grass → olive, stone → grey-beige); a soft floor-coloured gradient on the lower 30 % of characters |
 | **Ambient** | The sky's fill in the shadows | hemisphere `sky` colour = the sky colour, tinted toward blue or violet outdoors |
 | **Occlusion** | Darkening where things meet (corners, under eaves, where feet touch the floor) | vertex-colour AO on 3D meshes (darken creases and bases 15–30 %) · `ContactShadow` · `CharacterShadow` |
-| **Rim** | A thin bright edge on the side facing the light, separating the subject from the background | `CharacterRig` rim (key colour, 1–3 px) · back-lit set silhouettes get a warm edge line |
+| **Rim** | A thin bright edge on the side facing the light, separating the subject from the background | (REPLACED 2026-12-20 for people in NEW videos: see section 3a) `CharacterRig` rim (key colour, 1–3 px) · back-lit set silhouettes get a warm edge line |
 
 If a pass is missing, the frame looks cheap. Missing **occlusion** = things float. Missing **bounce** = shadows look dead.
 Missing **rim** = characters merge into the background.
@@ -138,12 +152,12 @@ Makoto Shinkai's films make the colour and tone of the light the focus of the fr
 ### 9. Characters belong IN the light (the Klaus lesson for 2D-in-3D)
 The giveaway of an amateur 2D-in-3D video is flat characters pasted onto a lit set. Klaus's KLaS tool tracked light and shadow
 onto the drawn characters so they looked volumetric. Our version, on every character in every set:
-- **Rim** in the set's key colour on the side facing the key (CharacterRig does this; set `SceneWrapper light.angle` to MATCH
+- (REPLACED 2026-12-20 for people in NEW videos: see section 3a) **Rim** in the set's key colour on the side facing the key (CharacterRig does this; set `SceneWrapper light.angle` to MATCH
   the 3D `keyDir`).
-- **Shadow side:** a soft darkening on the side away from the key (brightness only, skin-hue safe).
-- **Bounce:** the lower body gets a faint floor-coloured lift (warm sand bounce in a desert, cool stone in a temple).
+- (REPLACED 2026-12-20 for people in NEW videos: see section 3a) **Shadow side:** a soft darkening on the side away from the key (brightness only, skin-hue safe).
+- (REPLACED 2026-12-20 for people in NEW videos: see section 3a) **Bounce:** the lower body gets a faint floor-coloured lift (warm sand bounce in a desert, cool stone in a temple).
 - **Occlusion:** contact shadow at the feet + cast shadow in the key direction (`CharacterShadow`, `Grounded`).
-- **Light wrap (compositing trick):** when a character stands in front of a bright sky or window, 4–8 px of that bright
+- (REPLACED 2026-12-20 for people in NEW videos: see section 3a) **Light wrap (compositing trick):** when a character stands in front of a bright sky or window, 4–8 px of that bright
   background colour bleeds over their silhouette edge at 15–30 %. That one trick makes a figure sit IN the scene (`CharacterRig lightWrap`, §3).
 - **Same brightness as the set:** a character in a dark room is darkened (hue-neutral) to match. A fully lit character in a
   dim room looks pasted on.
@@ -163,7 +177,8 @@ beam, heat shimmer, water glints.
 L0  SKY        3-stop gradient (zenith → mid → horizon) + sun/moon glow      TimeSky, SKY palettes (src/fx/Sky.tsx)
 L1  FAR        2 values, haze-coloured, thinnest ink or none                 Ridges / Hills tinted with atmos()
 L2  MID SET    3-band coloured ramp, warm terminator, AO, texture in light   kind="painted" + tex, GLTFProp, ContactAO
-L3  CHARACTERS key + rim + shadow side + bounce + contact/cast shadow        CharacterRig light/formLight/bounce/lightWrap
+L3  CHARACTERS key + rim + shadow side + bounce + contact/cast shadow        <Lit plan at> (new videos, section 3a)
+    (REPLACED 2026-12-20 for people in NEW videos: see section 3a)  CharacterRig light/formLight/bounce/lightWrap
 L4  ATMOSPHERE colour-by-distance fog, shafts, dust, smoke, particles        PaintedWorld gradient fog, GodRays, Fog, DustMotes
 L5  FOREGROUND dark framing piece, softer focus, passes the lens             foreground canvas / FocusG / blurred layer
 L6  FINISH     selective bloom → grade → focus vignette → 3–4 % grain        Bloom, SceneWrapper grade, FocusVignette, FilmGrain
@@ -192,7 +207,7 @@ const PL = paintedRig('golden');                       // presets: dawn noon gol
         <ContactAO pos={[2.1, 0, -4.4]} size={[0.42, 0.42]} />
       </PaintedWorld>}
   characters={[{id: 'peter', pos: [0.3, 0, -1.4], render: (p) =>
-    <CharacterRig {...p} light={paintedCharLight('golden', cam)} formLight bounce="#E8C890" ... />}]} />
+    /* (REPLACED 2026-12-20 for people in NEW videos: see section 3a) */ <CharacterRig {...p} light={paintedCharLight('golden', cam)} formLight bounce="#E8C890" ... />}]} />
 ```
 - `kind="painted"` on InkBox / InkCylinder / Column / Arch / Steps / Hills (or `<PaintedMat>` on your own mesh) = the painted
   material: Klaus's 5 passes in the shader (key tint, sky ambient on up-faces, floor bounce on down-faces, ground AO at wall
@@ -206,7 +221,7 @@ const PL = paintedRig('golden');                       // presets: dawn noon gol
   and re-times with the code).
 - Over-ride any preset value: `paintedRig('noon', {clouds: 0, fogNear: 14})` and `<PaintedWorld over={...}>`.
 
-**2D characters in the light:** `CharacterRig` props `light={{color, angle, strength}}` (get it from `paintedCharLight(preset,
+(REPLACED 2026-12-20 for people in NEW videos: see section 3a) **2D characters in the light:** `CharacterRig` props `light={{color, angle, strength}}` (get it from `paintedCharLight(preset,
 cam)` so the 2D light matches the 3D key exactly), `formLight` (true/'soft' or 'cel'): a soft light side and shadow side that
 follow the drawing's own shape, brightness only so skin hue is safe; `bounce="#floor colour"`: a faint lift from below;
 `lightWrap="#bright background colour"`: the bright sky bleeding over the silhouette edge (use in front of skies/windows).
@@ -220,12 +235,12 @@ small_wooden_table_01, wooden_stool_01, wicker_basket_01, ceramic_pot, antique_c
 wooden_bowl_01, rock_07 (pass a `color`), rock_09, stone_01, dead_tree_trunk.
 ```
 pip install --break-system-packages bpy==5.2.5        # once per container
-python3 tools/blender_bake.py --all                   # or: python3 tools/blender_bake.py in.blend public/props/x.glb
+python tools/blender_bake.py --all                   # or: python tools/blender_bake.py in.blend public/props/x.glb
 ```
 Add a new prop: put the Poly Haven model in `assets/models/`, add a line to `PROPS` in the script, run it, log the licence in
 LICENSES.md. Keep each prop ≤ 6,000 triangles.
 
-**Squint test:** `python3 tools/qa_values.py out/<stills>/*.png [--focus x,y,w,h] [--save out/<stills>/qa]` — value range and
+**Squint test:** `python tools/qa_values.py out/<stills>/*.png [--focus x,y,w,h] [--save out/<stills>/qa]` — value range and
 masses, muddiness, shadow share, focal contrast ≥ 35, quiet darks (texture lives in the light), colour hierarchy (focus more
 saturated than the background). `--save` writes a blurred squint image and a 3-value map so you can SEE the masses. FAIL =
 fix before rendering; WARN = look and decide.
@@ -244,8 +259,23 @@ ink that thins with distance automatically (set `edge={2}` by hand on far pieces
 
 **Added 2026-12-10 — DARKNESS AT NOON** (`src/engine/DarkNoon.tsx`, opt-in): `darkNoonPreset(cam3)` (a PaintedPreset: dim warm key
 from BEHIND the subject for the given camera via `backlitKeyDir`, rim 0.7, deep cool shadows, murky brown fog, storm sky),
-`darkNoonCharLight(P, cam3)` for CharacterRig, and `DarkeningSky` (moved here from src/moment; same output) with the new
+(REPLACED 2026-12-20 for people in NEW videos: see section 3a) `darkNoonCharLight(P, cam3)` for CharacterRig, and `DarkeningSky` (moved here from src/moment; same output) with the new
 `breakAt={{x, y, w}}` cloud break. Recipe: Golgotha 12–3 pm (Luke 23:44–45), any midday storm or grief beat.
+
+## 3a. People: ONE light plan per shot (owner's yes, 2026-12-20): `docs/research/ULTRA_2026-12/21b_LIGHT_COLOUR_BUILD.md`
+Every NEW video. Finished videos keep their old light. Section 3 above still lights the SET.
+- 2D shot: `lightPlan({view, when | from | near})`. 3D set: `lightPlan3({cam, key: preset.keyDir})` or `lampPlans3({cam, lamps})`. Then `<Lit plan={plan} at={at}><LampRig … /></Lit>` (`src/engine/light`).
+- Never also give a person `light`, `rim`, `formLight`, `bounce` or `lightWrap` by hand. A hand value wins over the plan.
+- A rim is rare, and the PLAN draws it, never you: only when the light is beside or behind the person. Never under overcast or dusk.
+- A person's brightness must agree with the wall behind them. In the evenly bright 3D sets use `dim={0.4}` to `0.5`, or the skin reads as darker, not farther.
+- A room has several lamps (`lampPlans3`). The plan cannot see walls: a person under an awning is in shade only if you say `shade`.
+- A grade cannot make a colour arc. Change the hour, place, weather, light or costume, and save `docs/<video>/colour_script.json`.
+
+## 3b. Outdoors: one sun, one air, one wind (Ultra T20, 2026-12-19): `docs/research/ULTRA_2026-12/20b_NATURE_BUILD.md`
+- Say where, when and which way first (`<LandscapeShot spec>`). If it looks wrong, change the hour or the heading, never the colours by eye.
+- Fine texture painted on far land flickers into bars and blocks. Keep the land smooth and place THINGS on it.
+- Far water mirrors the sky; near water shows its own colour. Under about 3.7 m/s of wind there is no white at all.
+- Rain needs a covered sky. Mist needs still air near sunrise.
 
 ## 4. Scene recipes (key → shadow → fog → living element)
 
@@ -283,6 +313,7 @@ Squint test on each key still (greyscale, blurred) and full-size crops:
 1. 3–4 clear value masses; the focal character sits at the strongest contrast (step ≥ 35).
 2. One key direction, matching the 3D `keyDir`, the 2D `SceneWrapper light.angle` and every cast shadow.
 3. All 5 passes present: key, bounce, ambient, occlusion (contact shadows, AO in corners), rim on characters.
+   (REPLACED 2026-12-20, only "rim on characters": a person gets a rim only when the light is beside or behind, section 3a.)
 4. Shadows are coloured (hue shifted toward the ambient) on sets, cover 20–35 % (unless night), and characters stay
    skin-hue safe.
 5. The warm terminator shows on rounded set pieces; toon bands are big clean shapes, not speckles.
@@ -292,7 +323,7 @@ Squint test on each key still (greyscale, blurred) and full-size crops:
 9. At least one living light element per shot.
 10. Bloom only on the brightest highlights; saturation hierarchy holds (set ≤ 40 %, focal 80–100 %); safe zones clear.
 11. Reverence: divine light from behind the whole figure, nothing ring-like or bright directly behind a holy head.
-Run `python3 tools/qa_values.py <stills>/*.png --save <stills>/qa` and fix every FAIL (look at every WARN).
+Run `python tools/qa_values.py <stills>/*.png --save <stills>/qa` and fix every FAIL (look at every WARN).
 
 ## Nature kit v2 — vegetation and rock that read correctly (assessment 2026-12-09)
 `src/engine/NatureKit.tsx` (opt-in; old pieces unchanged; QA comp `NatureKitTest` shows old vs new side by side):
@@ -310,3 +341,12 @@ Run `python3 tools/qa_values.py <stills>/*.png --save <stills>/qa` and fix every
   Never cones or pyramids.
 Sheets are made two-sided with the SAME normals (`twoSided`) and a FrontSide material. DoubleSide flips the back face's normal and
 renders petals and leaves dark.
+
+## HONEST LIMITS
+- The 3D sets do not go dark away from a lamp. Their walls are painted evenly bright, so a lamp-lit room still looks well lit.
+- The lamp's light side to shadow side step stops at 45 %. Deeper than that the storybook faces turn muddy.
+- Floor shadows in 2D are a simple standing shape. A raised arm or a staff casts nothing, and people cast no shadow on each other.
+- The colour check reads hue families, not meaning. It looks at one frame a second.
+- `<LandscapeShot>` is a flat drawing from one fixed camera. It cannot travel through the land, and it is heavy to render.
+- Still not built: a real 3D light-shaft mesh, and ink that thins with distance by itself (set `edge={2}` by hand on far pieces).
+- Nobody has laid the landscape pictures beside photographs of the real places.

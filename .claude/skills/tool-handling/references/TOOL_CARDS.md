@@ -40,7 +40,7 @@ Each card: what it is · how it is held · the motion · rig recipe · the tells
 
 ## AXE (felling/splitting)
 - Two hands: one at the end of the handle, the other slides from near the head to the end during the downswing.
-- Splitting on a block: raise overhead (anticipation 10 f), swing down in an arc, the head lands IN the log top
+- SEE ALSO 2026-12-24 (animation-physics/references/07_RIG_ARMS_FACIAL_HAIR_EXPRESSIONS.md "0. The rig's reach (measured 2026-12-17, Goliath)"; on OUR rig a hand tops out near the hair line (about y -590): plan the action below that, or draw the arm in the shot): Splitting on a block: raise overhead (anticipation 10 f), swing down in an arc, the head lands IN the log top
   (impact flash + chips + 4–6 px shake), the halves fall apart in steps (crack → split → fall). See sack1204 rule (5).
 
 ## BOW DRILL
@@ -72,7 +72,7 @@ Each card: what it is · how it is held · the motion · rig recipe · the tells
 - A torch always has a PERSON holding it (owner: "show people with torches … better than floating torches").
 
 ## STAFF / SHEPHERD'S CROOK
-- Gripped at chest height with the forearm level and the shaft through the fist; the foot of the staff planted ahead in
+- Gripped at chest height with the forearm level and the shaft through the fist; REPLACED 2026-12-24 (see animation-physics/references/04_HOLDING_AND_CARRYING.md "Part D — Object-by-object table"; a staff plants with the OPPOSITE foot (owner 2026-12-18); the grip comes from the `shaftHold` plan): the foot of the staff planted ahead in
   the walk on the same side as the stepping foot. The elbow points down (r [172, −308] for an upright staff).
 - **NEVER `pose="staff"` or `pose="spear"`** (owner, Goliath re-cut 2, 2026-12-21: David's arm folded across his chest to the
   staff). Both named poses fold the elbow inward. Give explicit hands instead and keep the elbow at the side:
@@ -121,7 +121,7 @@ Each card: what it is · how it is held · the motion · rig recipe · the tells
   one short swish; the hit keeps its own crack.
 
 ## HELMET (putting on / taking off) — built: Goliath S7, S7b (`Look.headLift` on `helm: 'bronze'`, `HelmetProp`)
-- A helmet is put on and taken off with BOTH hands on the brim at the sides of the head, elbows out and up, the head
+- REPLACED 2026-12-24 (see tool-handling/references/TOOL_CARDS.md "HELMET (putting on / taking off)", its last point; the elbows stay DOWN beside it; never raise it to the chest: it is carried low, in front of the belt): A helmet is put on and taken off with BOTH hands on the brim at the sides of the head, elbows out and up, the head
   ducking slightly into it; off: lift straight up a little, then forward and down, held at the chest by the brim, bowl
   down or tucked under one arm against the ribs (clamp grip, 04 Part B).
 - Someone else putting it on (Saul on David): he stands BEHIND/above (taller), both hands on the brim, lowers it onto the

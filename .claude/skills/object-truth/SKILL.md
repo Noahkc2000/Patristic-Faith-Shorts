@@ -3,6 +3,20 @@ name: object-truth
 description: Know it before you draw it — the common-sense and structural-accuracy check for EVERY object, building, garment, plant, animal and body posture on the Christian channel. Load it before modelling or drawing anything that is on screen for 1 s or more or is the focal point, whenever the owner says accurate, structure, how it really looks, common sense, on the person, and in pre-render QA. Gives the OBJECT CARD protocol (silhouette, parts and structure, real sizes, materials and wear, how it is used/held/worn, physics, period traps, the obvious tells), the fidelity ladder (nothing ships as a blocking primitive), the structural rules (thickness, support, joints, variation, gravity) and a card library for the objects this channel keeps drawing (references/OBJECT_CARDS.md).
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Do section 0 first, the ERA CARD and the REFERENCE BOARD: `python tools/era_card.py find "<story or year>"`, `show <id>`, `traps <id>`, then `python tools/ref_board.py "<thing>" --era <id>` for every object on screen for a second or more.
+2. LOOK at `out/refs/<slug>/sheet.jpg` and leave out the tiles that are not the thing or not the period.
+3. Look on the shelf: `npx tsx tools/qa_props.ts --list`. If the object is there, use it (section 0b).
+4. If it is not, write the OBJECT CARD from the board (section 1), with its size and its RESTS ON lines.
+5. Build it to L2 or better, and to L3 when it is the focal object (section 2). Give it thickness, support and joints (section 3).
+6. Size it to the hand and the body, never to the head: 400 rig units are 1 m.
+7. Cast every person at their age AT THE SCENE (section 4b), vague and implied people too (`references/CASTING_PROTOCOL.md`).
+8. Draw a thing as its kind: a toy bear has ears, arms, legs and a muzzle; a bed must not read as a brick wall, nor a lamp as a hand.
+9. One-second test at phone size, on mute: can a stranger name it? A shape the owner cannot name comes out.
+10. Run the common sense pass on every draft (section 6). Log each miss in `references/OBJECT_CARDS.md`.
+
 # Object truth — know it before you draw it (owner, 2026-12-10)
 
 Owner: "I want my videos to see something obvious and have the common sense and knowledge to know exactly how that object
@@ -22,6 +36,22 @@ Each is a "common sense" miss a viewer feels without knowing why.
 Channel: the Christian channel (the Stickman channel only if the owner says so). Works with scene-detail (landscapes,
 skies, trees, places), src/lore/ (period people, architecture, plants, staging), animation-physics 04 (holding and
 carrying), frame-critic §4 (rig proportions: 400 rig units = 1 m; size props to the HANDS, never the head).
+
+## 0. Before any object card: the ERA CARD and the REFERENCE BOARD (2026-12-24)
+1. Find the period: `python tools/era_card.py find "<story or year>"`, then `python tools/era_card.py show <id>` and `python tools/era_card.py traps <id>`. The cards are in `src/lore/eras/` (the format is in its README). A period with no card gets one first: `python tools/era_card.py template --id <id> --name "<name>"`, fill it, and `python tools/era_card.py check <id>` must PASS.
+2. For every object on screen for a second or more: `python tools/ref_board.py "<thing>" --era <id>` (or `--from <year> --to <year>`). It gathers pictures of REAL objects from four open museums (public domain only) with date, museum, link and real size in cm, and makes `out/refs/<slug>/sheet.jpg`.
+3. LOOK at the sheet. Name the tiles that are not the thing or not the period, and leave them out.
+4. Write the object card from the board. SILHOUETTE and PARTS come from what the real objects show. SIZE is the board's real size (1 cm = 4 rig units). The sources are the board's RESTS ON lines.
+5. Never size or shape an object from memory when a board can be made. Films, stock art, AI pictures and later paintings of an earlier time are never evidence.
+
+## 0b. The shelf of period objects (Ultra T19, 2026-12-19): `docs/research/ULTRA_2026-12/19b_PROPS_BUILD.md`
+71 first-century objects are already drawn at true size. Look there before you draw: `npx tsx tools/qa_props.ts --list`, `--card <id>`.
+- Card first, then draw: three first drafts made "from memory" were the wrong size by a third or more.
+- `k` is the same scale as the people in the shot. Never size an object by eye.
+- A small held thing is held 150 rig units or more from the centre line, or it disappears behind a mantle or a beard.
+- A long thing held upright ends AT the ground, not under it. Things that are put down, lie down.
+- The contact shadow follows what touches the ground, not the widest part of the drawing.
+- A room is filled by `scatterRoom`: groups by job, against the walls, no neat rows. It may give a sparse room.
 
 ## 1. The OBJECT CARD — write one before building (in the shot list or a code comment)
 Required for anything on screen ≥ 1 s or at a focal point, and for every NEW prop or set piece. Copy the card if it is
@@ -127,6 +157,7 @@ and the person? ☐ Right for the period and place? ☐ Is light coming from whe
 sag or sit the way gravity says? ☐ Is it held or worn the way a real person would?
 ☐ Is each real person the right AGE, hair colour and dress for THIS scene (not his icon of old age)? ☐ Does every key prop read
 its meaning on mute, in English, at phone size?
+☐ Is each thing drawn as its KIND, so a stranger can name it in one second at phone size? A shape nobody can name comes out.
 Log every miss as a new card or a TRAPS line in `references/OBJECT_CARDS.md`.
 
 ## People are objects too: the casting protocol (owner 2026-12-15)
@@ -134,3 +165,12 @@ Every person on screen, including people named only by a vague word ("a scribe",
 "the crowd", "the Jews", "soldiers", "mourners") and people a line only implies, gets a casting card BEFORE any character
 code: who they really were (Greek term + context), place and year, class, their state at that moment (mourning, working,
 travelling), and the look from src/lore/01 + loreCast.tsx. Protocol and the vague-term table: `references/CASTING_PROTOCOL.md`.
+
+## HONEST LIMITS
+- No tool can say whether a drawing looks like its thing. A person must look at the sheet and at the still.
+- A reference board is only as good as the museums' own words. The tool cannot tell a print of a thing from the thing.
+- The shelf holds everyday objects of first-century Judea and Galilee. Another period needs its own era card and boards.
+- Every shelf object is a flat drawing that faces the camera. Keep the camera tilt under about 25 degrees when one is in view.
+- Sizes marked C on the shelf cards are estimates (43 of the 71). They are sensible, not measured.
+- One drawing per object: no open chest, no jar on its side. Big built things (ovens, boats, doors) are in the set kit.
+- In-hand versions are for figures that face the camera.

@@ -5,6 +5,21 @@ description: Christian channel (and any channel using the Person rig) — REAL H
 
 # Real hands — no more wooden puppet hands
 
+## WHAT TO DO (ten lines)
+1. Draw everyone through `<LampstandStyle>` and `<LampRig>`; the flesh look is then on by itself. (section 2)
+2. Place the THING first; take the hand from a plan: `shaftHold`, `jarHold`, `oneHand` (TwoHands.ts), or Touch.ts for work. (section 3)
+3. Draw in this order: body, arms, the thing, then thumbs and finger ends over its edge. (section 3)
+4. Size: `handSize` 1.15 for a full body, 1.0 close; never by the head. (section 3)
+5. Say which side shows: palm up to offer, palm out to refuse, the BACK when it hangs or lies on the body. (section 3)
+6. A hand with no job is `relaxed`, never `open`. (section 4)
+7. Pointing: `trueHand {kind: 'point', point: -88, palm: [180, -85]}`. (section 3)
+8. A grip closes over 3 to 5 frames as it arrives. (section 4)
+9. Do the body walk out loud, head to both feet. (section 6)
+10. Run `GL=angle node tools/qa_fingers.mjs <name> --every 45 <Comp>`, then look at every hand over 40 px at full size. (section 5)
+
+On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
+A rule written in several skills has ONE owner: `animation-physics/SKILL.md` "Who owns which rule (2026-12-24)".
+
 Owner, 2026-12-21, on the Goliath re-cut: *"fix all looks and realism of hands including David's. they look like wooden puppet
 hands ... this seems to be a recurring skill that we really need to work on and perfect ... make this a skill and new
 implementation for all people no more unrealistic hands."*
@@ -68,6 +83,11 @@ Before and after, six hand jobs: comps `FleshHandTest` (resting, pointing, offer
 3. **Something held up for us to see is held by its SIDES or from BEHIND**, never with a forearm across its face.
 4. **Size the hand to the forearm** (about 0.95 of it; `handSize` 1.15 full body, 1.0 close), never to the big head.
 5. **Say which side of the hand we see**: palm up to offer, palm out to stop or refuse, back of the hand when it hangs.
+   A hand that HANGS, or is half out from the body, shows its BACK or its thumb edge, the thumb toward the body
+   (`trueHand {kind: 'relaxed', roll: 30}`). An open palm turned to the viewer on a hanging arm reads as a stiff, turned-out
+   arm: a palm toward the viewer is a gesture and needs a raised forearm (owner, Nicholas v5, 2026-12-23). A hand LAID on
+   the body (on the chest, at the belt) shows its back too: `{kind: 'rest', palm: [90, -74]}`. A figure drawn from BEHIND
+   takes `trueHand={{l: {mirror: true}, r: {mirror: true}}}`, or the thumbs are on the wrong side (Nicholas v3).
 6. **A hand over 150 px tall is a close-up**: look at it at full size. Count four fingers and a thumb. Find the wrist: is
    there a line across it? Is there shading? Could you tell the palm from the back?
 7. **A close-up arm seen from its owner's side** (hands at a brook, on a book, on a table): about a hand and a half of
@@ -151,12 +171,30 @@ The body walk (do it on every shot with a body in an unusual position, and say i
 both arms, both hands, trunk, hips, both thighs, both knees, both shins, both feet. For each: drawn? attached? shaped like
 flesh? resting on what? what does it do when the body moves or lands?
 
+## 6b. Waiting for the owner's yes (2026-12-24): a formed limb and a formed shoe
+
+Two opt-in looks answer two lines of section 7. Both are OFF: no video uses them until the owner says yes on
+`docs/decisions/PENDING_SWITCHES.md`. Sheet to look at: comp `PeopleUpgradeSheet`, pages 2 (shoes) and 3 (limbs).
+
+- **The formed limb**, `<LampstandStyle limbs="formed">` (`limbLook: 'formed'`). The arm is ONE outline: the outer line of
+  the upper arm runs into the outer line of the forearm through a soft point (the elbow), the inner lines meet in a corner,
+  a bare forearm swells a little below the elbow, and ONE short crease appears only on an arm that is really bent (it fades
+  in between about 40 and 70 degrees; none on an arm that hangs). Straight on the stretched side, curved on the folded side.
+  Same joints and the same widths at shoulder, elbow and wrist, so solvers, hands and held things do not move.
+- **The formed shoe**, `<LampstandStyle shoes="formed">` (`shoeLook: 'formed'`). The foot is a low wedge with a flat sole, a
+  rounded toe and a heel, in the person's own `look.feet` colour; a sandal keeps its strap. Under a long robe only the
+  toes show, as a flat dark edge instead of two ovals. One family on everyone.
+- LIMITS: on a sleeved arm in a wide shot the change is small (measured on five real shots: you see it in a close crop,
+  hardly on a phone). A very short, foreshortened bone falls back to the old arm. Legs are not changed (the owner asked
+  for simple legs). A shoe on the far foot flips its direction in one frame when a turning body passes the half-way
+  angle. Nobody has watched either in a moving shot.
+
 ## 7. What this does NOT do yet (say so, do not hide it)
 
-- The ARM is a tapered tube with a shadow side. It has no elbow form or muscle yet; the upper arm and forearm still meet in
+- SEE ALSO 2026-12-24 (section 6b: an elbow form is built as the opt-in `limbs="formed"` and waits for the owner's yes): The ARM is a tapered tube with a shadow side. It has no elbow form or muscle yet; the upper arm and forearm still meet in
   a plain bend. This is the next thing to build.
-- The kneeling rig's thighs (front view) are still two plain blocks of skin.
-- Robed figures show only their feet, and those are still dark ovals under the hem.
+- SEE ALSO 2026-12-24 (animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "FOLDED BODIES AND BACK VIEWS (2026-12-24)": a robed kneel takes `kneelSoft`, and `tools/qa_rig.mjs` warns KNEEL-BOX): The kneeling rig's thighs (front view) are still two plain blocks of skin.
+- SEE ALSO 2026-12-24 (section 6b: a shoe with a flat sole is built as the opt-in `shoes="formed"` and waits for the owner's yes): Robed figures show only their feet, and those are still dark ovals under the hem.
 - Legs in the `kilt` and hanging (crucifixion) branches are not changed.
 - Sleeved arms: the hand gets the flesh look, but the cuff still ends in a line (that line is real: it is the cuff).
 - The finger counter was written for ink lines. It may print MITTEN on flesh hands (see section 5).

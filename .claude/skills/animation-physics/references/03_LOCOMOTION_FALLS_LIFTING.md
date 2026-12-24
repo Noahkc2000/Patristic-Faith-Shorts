@@ -1,13 +1,13 @@
 # 03 — Walking, running, jumping, sitting, kneeling, picking up, falling, getting up
 
-All at 30 fps. Use `walkCycle` / `plantedStride` / `walkTravel` (src/engine/PhysicsEngine.ts) for Christian-channel walks;
+All at 30 fps. REPLACED 2026-12-24 (see the last section of this file, "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)": a walk of more than two steps is planned with `planRoute`): Use `walkCycle` / `plantedStride` / `walkTravel` (src/engine/PhysicsEngine.ts) for Christian-channel walks;
 the Stickman biomechanical locomotion module for Stickman. Ground speed must match the foot (no moonwalking): the planted
 foot's world position stays fixed while the body travels over it.
 
 ---
 
 ## Part A — The walk
-**Key poses per step (one step = 15–16 f at a normal 1.4 m/s; a stride = two steps):**
+REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"): **Key poses per step (one step = 15–16 f at a normal 1.4 m/s; a stride = two steps):**
 1. **Contact** (f 0): front heel touches, leg straight-ish, back toes still on the ground, legs at their widest. Arms at
    their widest swing (opposite arm forward). Body at medium height.
 2. **Down / recoil** (f 3–4): the front foot goes flat, the knee bends to absorb weight — the LOWEST point of the hips.
@@ -22,7 +22,7 @@ foot's world position stays fixed while the body travels over it.
 - **Hips** bob up and down TWICE per stride (5–8 % of leg length, ≈ 4–5 cm for an adult), tilt down on the side of the
   swinging leg (4–6°), and rotate forward with the swinging leg (5–8°). Move sideways over the standing foot (2–4 cm).
 - **Shoulders** counter-rotate against the hips (opposition) and tilt opposite to the hips.
-- **Arms** swing opposite to the legs, 20–30° forward / 10–15° back; forearm lags 2–3 f; elbows slightly bent.
+- REPLACED 2026-12-24 (owner 2026-12-18, Goliath v2: about 25° of arm swing in all, fed by `personWalk(rigGait())`, src/engine/motion/Gait.ts): **Arms** swing opposite to the legs, 20–30° forward / 10–15° back; forearm lags 2–3 f; elbows slightly bent.
 - **Head** bobs less than the hips, stays level, lags 1–2 f behind the hips' bob.
 - **Feet** roll heel → flat → ball → toes; toes bend at push-off; the feet land almost on one line (not two wide tracks).
 - **Lean** slightly forward in proportion to speed (2–5° normal walk).
@@ -31,9 +31,9 @@ foot's world position stays fixed while the body travels over it.
 **Walk variations:**
 | Walk | Step | Character |
 |---|---|---|
-| Normal | 15–16 f | as above |
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"): Normal | 15–16 f | as above |
 | Brisk / purposeful | 12–13 f | longer stride, more arm swing, forward lean 5–8° |
-| Slow / tired / old | 20–28 f | short steps, feet barely lift (shuffle), head down, knees bent, maybe a staff (3-point gait: staff then weak leg then strong leg) |
+| REPLACED 2026-12-24 (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; keep the rhythm, SHORTEN the step): Slow / tired / old | 20–28 f | short steps, feet barely lift (shuffle), head down, knees bent, maybe a staff (3-point gait: staff then weak leg then strong leg) |
 | Sad | 18–24 f | slumped, arms barely swing, head down, feet drag |
 | Happy / bouncy | 12–14 f | bigger up-and-down, up on the toes, arms swing high |
 | Proud / swagger | 16–18 f | chest out, shoulders rotate a lot, slow wide arm swing |
@@ -77,12 +77,12 @@ cloth and hair swing forward and settle (6–12 f).
 - Long jump: a forward lean, the arms reach forward, landing with the feet ahead and falling forward.
 
 ## Part D — Sitting down and standing up
-**Sit down (30–40 f):** look back at the seat (or feel it with the back of the legs) → feet placed close to the seat →
+REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): **Sit down (30–40 f):** look back at the seat (or feel it with the back of the legs) → feet placed close to the seat →
 the body leans forward from the hips (the head goes forward over the knees to keep the COM over the feet) → hips go back
 and down, knees bend → hands may touch the thighs or the armrests → contact (hips land, 1–2 f settle, the body and cloth
 compress) → the back straightens and leans back into the chair. Old/tired: hands on the armrests take the weight, a
 final "drop" of the last 5 cm.
-**Stand up (30–45 f):** feet pulled back under the knees → lean the chest forward until the nose is over the toes
+REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): **Stand up (30–45 f):** feet pulled back under the knees → lean the chest forward until the nose is over the toes
 (this is ESSENTIAL: nobody stands straight up from a chair without leaning forward) → push (hands on thighs/armrests if
 tired) → hips lift → the body straightens, the head rises last → a small settle and a weight shift.
 **Sitting idle:** weight on the sitting bones, the back slumps a bit over time, legs crossed/uncrossed every 20–60 s,
@@ -101,7 +101,7 @@ getting down goes through a kneel or a hand on the ground.
   rounded forward, arms forward for balance or resting on the knees.
 - **Lying down:** sit → lean back on one elbow → lower the back → the head last. Lying still: the body sinks into soft
   surfaces, the arms and legs fall to the sides with gravity, hair spreads, breathing visible in the belly.
-- **Getting up from lying (45–90 f):** roll to the side → push up on the arm → sit → hands and knees or a kneel → stand.
+- REPLACED 2026-12-24 for the WHOLE action (see animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md "REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)"; measured: sitting down takes 2 to 2.8 s, lying to standing 4.2 s for a young adult; kneel and floor times by age are in src/engine/motion/Transitions.tsx): **Getting up from lying (45–90 f):** roll to the side → push up on the arm → sit → hands and knees or a kneel → stand.
   Fast (startled) version 20–30 f, but still through those stages.
 
 ## Part F — Bending to pick something up (detail in file 04)
@@ -182,3 +182,35 @@ Measured on real people (sources in `docs/research/ULTRA_2026-12/13_LOCOMOTION_R
 Code: `planRoute` / `routeAt` / `locoRig` in `src/engine/motion/Locomotion.ts`, floor actions and the donkey ride in
 `src/engine/motion/Transitions.tsx`. How to use them and their limits: `docs/research/ULTRA_2026-12/13b_LOCOMOTION_BUILD.md`.
 Checks: `npx tsx tools/qa_locomotion.ts` (the engine) and `npx tsx tools/qa_walk.ts <probe.json>` (the finished picture).
+
+## FOLDED BODIES AND BACK VIEWS (2026-12-24)
+The rule: **a rig that is tipped over or squashed is never a new view.** A body that folds, or is seen from a side the
+drawing does not have, is its OWN drawing, with the SAME head code so the person stays the person and the face still acts.
+Studios that work with cut-out rigs do the same (Archer puts one head rig on every drawn body; a feature crew calls
+knowing when to redraw the core skill: docs/research/TOPTIER_2026-12/04_PEOPLE_RESEARCH.md, finding 10; strong).
+
+**Draw it new when any ONE is true** (our working test, our guess): the torso leans more than about 25 degrees; a thigh
+lifts toward level; the outline gets a new part in front (knees, the back, the soles); the camera sees a side the current
+drawing does not have. Otherwise use the rig. Only the first 3 degrees of a lean tip the whole body; the rest is head and
+upper back.
+
+| Position | Use | Never |
+|---|---|---|
+| A robed figure kneels | `kneelSoft` on `<BodyActor>` (a drawn rounded lap that grows out of the standing robe) | the robe squashed to a box with a round cap on top |
+| A short tunic kneels | `kneelLegs` (+ `kneelTip` to fall from the knees) | the long-robe pool |
+| A deep bow, a prostration, a crawl | a SIDE-VIEW drawing: a back that rounds, hands that reach the ground first, one smooth leg from hip to ankle, a foot that turns about its toes (models `src/nicholas/NicholasBow.tsx`, `NicholasRun.tsx`); check it on a pose sheet first | the front rig rotated about the hips |
+| A body lying from its knees | the shot draws the lower legs and feet (`kneelCaps={false}`) | a body that ends at the knees |
+| A man seen from behind | look field `beardRear: 'full'` (the beard leaves the ear and follows the jaw to the collar); `trueHand={{l: {mirror: true}, r: {mirror: true}}}`; a mantle is ONE cloth from the crown down the back | a round tuft under the head; front-view hands, thumbs on the wrong side |
+| A hood that comes off | it falls back and DOWN behind the head, drawn before the figure | anything that rises above a holy head |
+| A person seen through a window or a door | clipped to BOTH faces of the wall (the outer face AND the inner face, two nested clips) | clipped to the outer edge only: the body is painted over the sill |
+
+**A second drawing of a person is checked against his FRONT view, feature by feature, before it is used:** where the hair
+ends, where the beard STARTS (at the ears) and how wide it is, the moustache's tone, the ears, the clothes, the shoes; and
+again in the pose's extreme (a head turned down shows the jaw as its biggest shape).
+
+**The checks.** `node tools/qa_rig.mjs out/qa/<Comp>_probe.json` warns BOARD-TILT (a body tipped 14 degrees or more as one
+straight piece), KNEEL-BOX (a kneel that is a box), EMPTY-GRIP (a closed hand with nothing in it) and BACK-VIEW (a back view
+without `beardRear` or mirrored hands). Each prints a boxed picture: look at it.
+
+LIMITS: the checks read the rig's numbers, so a folded body drawn by the shot itself is not judged; a long robe kneeling
+through `CharacterRig` is not caught; the 25-degree line is our guess.

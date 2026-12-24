@@ -266,7 +266,7 @@ from BEHIND the subject for the given camera via `backlitKeyDir`, rim 0.7, deep 
 Every NEW video. Finished videos keep their old light. Section 3 above still lights the SET.
 - 2D shot: `lightPlan({view, when | from | near})`. 3D set: `lightPlan3({cam, key: preset.keyDir})` or `lampPlans3({cam, lamps})`. Then `<Lit plan={plan} at={at}><LampRig … /></Lit>` (`src/engine/light`).
 - Never also give a person `light`, `rim`, `formLight`, `bounce` or `lightWrap` by hand. A hand value wins over the plan.
-- A rim is the exception: only when the light is beside or behind the person. Never under overcast or dusk.
+- A rim is rare, and the PLAN draws it, never you: only when the light is beside or behind the person. Never under overcast or dusk.
 - A person's brightness must agree with the wall behind them. In the evenly bright 3D sets use `dim={0.4}` to `0.5`, or the skin reads as darker, not farther.
 - A room has several lamps (`lampPlans3`). The plan cannot see walls: a person under an awning is in shade only if you say `shade`.
 - A grade cannot make a colour arc. Change the hour, place, weather, light or costume, and save `docs/<video>/colour_script.json`.

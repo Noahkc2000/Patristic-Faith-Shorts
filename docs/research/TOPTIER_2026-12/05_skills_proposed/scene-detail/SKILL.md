@@ -160,4 +160,4 @@ large/medium/small plant kits) · Penumbra Zone & Fiveable on mountain silhouett
 - `<LandscapeShot>` has one fixed camera and smooth ground. Its houses are simple boxes for the middle distance, and its night is dark and flat.
 - A landscape still can take about 40 s to draw. A long shot of one is slow to render.
 - The checks compare the code with research numbers. No tool can say whether a place looks right: look at the stills.
-- The tomb stone (disc or plug) and the Last Supper seating (mats or couches) are still the owner's choice.
+- Decided 2026-12-24, the owner can overrule: Christ's tomb keeps its round rolling stone (most tombs of the time had a square plug); the Last Supper is on mats and cushions round a low table.

@@ -3,6 +3,19 @@ name: pro-vfx
 description: Christian channel — the professional SPECIAL-EFFECTS + FINISHING layer (owner brief 2026-12-16). Load it before adding or fixing any light effect (god rays, glow, bloom, halation, light wrap, lamp/fire light), any particles (dust, embers, sparks, smoke, incense, snow, holy light motes), compositing depth (haze, heat haze, foreground occluders, bokeh), transitions (ink wipe, light-leak cut, match cut — never crossfades), impact moments (trauma shake, shockwave, smear echo, flash, speed lines, chromatic pulse), the colour grade / colour script, and Scripture-card text effects (scroll unroll, sheen, kinetic slam). Holds the research (what top studios do and why), a usage table with how-often limits, the reverence rules for divine light (never a halo), scene recipes and the audit of recent videos. Code: src/fx/pro/ (all opt-in; old videos render unchanged). QA composition ProVfxTest.
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Name the cause of the effect before you choose it (section 0). No cause on screen means no effect.
+2. Plan the ONE spectacle of the video at SCRIPT time and pass `checkSpectacle` (section 3b).
+3. Add an FX column to the shot list: cause, effect, component, or "none" (section 4).
+4. Stay inside the budget (section 3): one particle system a shot, two special transitions, two real impacts.
+5. Read the reverence rules (section 1): never a ring, disc or round glow at a holy head; no shake with a holy figure.
+6. Build from the kit in section 2, or from `src/fx/spectacle` for the spectacle. Pass time in, keep the seed fixed.
+7. Self-test the spectacle: `npx tsx tools/qa_spectacle.ts`.
+8. Look at the peak still at full size: does the light land on people, and can a viewer NAME the effect? Then it is too strong.
+9. Run `python tools/qa_all.py` on the draft. No effect covers a face or the captions.
+
 # Pro VFX — effects and finishing that look made by a studio
 
 The owner's brief (2026-12-16): research what top channels and studios use for special effects and finishing, audit our
@@ -105,7 +118,14 @@ effect in the 2 s before.
 `camera={scaleRevealCam(t, {t0: T.turn0, t1: T.peak, detail, wide, keep})}`. Sound: `spectacleSound(plan)` (thin, swell,
 peak; never a deep hit). Camera: `spectacleCamera(plan)` (arrive 2 to 4 frames before the peak, hold 20).
 Self-test: `npx tsx tools/qa_spectacle.ts` (`--say` lists the recipes). QA comp `SpectacleTest` (pages 0-2; `plain: true`
-= the same shot without it). Results and limits: docs/research/ULTRA_2026-12/26_SPECTACLE_BUILD.md.
+= the same shot without it).
+
+**What goes wrong** (from the guide `docs/research/ULTRA_2026-12/26_SPECTACLE_BUILD.md`, section 6):
+- Light must come from a real OPENING. The first render put it on the closed stone: light through solid rock.
+- Never lift the whole frame evenly: a flat warm lift turned the night sky to grey fog. A lit doorway drawn evenly reads as paper.
+- A transformation needs the identical camera in both pictures and a direction that means something.
+- A held result is not a frozen frame: the effect ends, the camera keeps a slow move.
+- Show a witness whose face changes 0.2 s before the peak. At most one label, on the small thing.
 
 ## 4. Workflow
 1. In the shot list add an **FX column**: for each shot, the cause → the effect → the component (or "none").
@@ -115,12 +135,15 @@ Self-test: `npx tsx tools/qa_spectacle.ts` (`--say` lists the recipes). QA comp 
 4. Run the normal QA (`tools/qa_all.py`). Effects must not push captions out of their band or cover faces.
 5. Re-check `skinCheck` for any custom `Look` you write: `npx tsx -e "import {skinCheck} from './src/fx/pro/Grade'; …"`.
 
-## 5. Known limits (honest)
+QA: composition `ProVfxTest` (15 sections × 2 s, test frame `i·60+40`). Stills from 2026-12-16 checked at full size.
+
+## HONEST LIMITS
 - SVG/CSS filters render in Chrome headless: Halation, HeatHaze, Shockwave and LightWrap each cost a full-area blur —
   use them where they matter (render time goes up ~10–30 % per filter on a full frame).
 - `Halation` and `Grade` work on HTML/whole pictures; `LightWrapG` works on SVG groups (rig characters).
 - `LightLeakCut` over a very cold blue shot passes through a warm beige for 1–2 frames before the gold peak (by design the
   picture is sepia-warmed; acceptable, but prefer it on warm or mid shots).
 - Remotion's own WebGL `@remotion/light-leaks` exists (needs `--gl=angle`); our SVG version needs no WebGL.
-
-QA: composition `ProVfxTest` (15 sections × 2 s, test frame `i·60+40`). Stills from 2026-12-16 checked at full size.
+- The spectacle check reads the plan, not the picture. Look at the peak frame by eye.
+- Only the light reveal, the transformation and the scale reveal were filmed. The morph and the zoom-through have no new real shot.
+- The light of a reveal lies over the picture: a person near the opening gets brighter on every side, not only the lit side.

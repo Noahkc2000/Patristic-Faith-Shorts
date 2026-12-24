@@ -24,4 +24,4 @@ Rule: if it hangs from something that MOVES, simulate it (`chainAt`). If it only
 - **Impacts**: move the anchor/hook with a damped jolt (`34·e^(−5u)·sin(22u)` px) — the chain does the rest.
 - **The held object rotates with the last segment** (`tipAngle`) — a bowl/lamp never stays upright while its chain swings.
 - **Draw order**: chain behind the hand's fingers if gripped (draw the hand layer after), in front of the robe.
-- **Scale check**: the hanging object sized to the HAND (rig hands are oversized), the chain to real metres.
+- REPLACED 2026-12-24 (see animation-physics/references/09_HANDS_MASTERY.md "2. Size — hands are sized to the FOREARM, never to the big head"): **Scale check**: the hanging object sized to the HAND (rig hands are oversized), the chain to real metres.

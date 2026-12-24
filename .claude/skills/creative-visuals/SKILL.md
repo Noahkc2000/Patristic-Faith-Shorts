@@ -3,6 +3,19 @@ name: creative-visuals
 description: CHRISTIAN CHANNEL — choose a CREATIVE but instantly clear picture for every line of a script instead of always drawing the literal noun (visual metaphors, examples, comparisons, scale tricks, zoom-throughs, match cuts, morphs, animated diagrams and timelines, kinetic type, running motifs, callbacks, POV, playful-but-reverent inventions). Load it when writing a script's shot table (retention-script §3.6, /engage step 5), before building any scene, whenever the owner says creative, illustrate, metaphor, example, "more interesting", "fun", "not so literal", "boring picture", and in QA of a draft. Gives a 6-step method per line, the ONE-SECOND clarity test, a 60+ technique catalogue, a Scripture-first metaphor bank for Christian topics with reverence notes, a creativity budget per video, a checklist, research with sources, an audit of past videos, and the opt-in Remotion kit in src/creative/ (KineticWords, SplitCompare, TimelineRibbon, ScaleCompare + UnitGrid, ZoomThrough, MorphShape + MorphSwap, Stamp + LayerTag + Callout; QA comp CreativeKitTest).
 ---
 
+Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
+
+## WHAT TO DO (ten lines)
+1. Say the point of the line in five words: the meaning, not the noun (section 2).
+2. Write the literal picture. It is the fallback, and often the right answer.
+3. Invent three other pictures with the question list (section 3). Look in `references/METAPHOR_BANK.md` first: Scripture's own pictures win.
+4. Run the one-second test on each (section 4). Drop every one that fails.
+5. Pick by the budget in `references/CREATIVITY_BUDGET.md` and read the guard-rails (section 5).
+6. Check the board: `python tools/picture_board.py check docs/<video>/animatic.json`.
+7. Build the device from the kit (section 6), or as the one planned spectacle (`pro-vfx` section 3b).
+8. Take every word on screen from the words kit (section 6b).
+9. On the draft: `python tools/qa_text_size.py out/qa/<Comp>_probe.json`, then `references/CHECKLIST.md` by eye on mute.
+
 # Creative visuals — picture the MEANING, in the most interesting way that is still understood at once
 
 > Owner (2026-12-16): *"creative use of illustrations and not always resorting to illustrating EXACTLY what is being said in
@@ -108,6 +121,15 @@ If a metaphor needs a caption to explain it, it failed — go down a rung (VISUA
 Every component takes cue times in SECONDS (`at={T.word}` from `tl.at("word")`), accepts `t`, is a pure function of time,
 eased (no linear), seeded (no Math.random). Defaults of every older component are untouched.
 
+## 6b. Words in the picture (Ultra T25, 2026-12-20): `docs/research/ULTRA_2026-12/25_WORDS_BUILD.md`
+In a NEW video every word drawn in the picture comes from `src/engine/words/WordsKit.tsx`: `VerseCard`, `KeyWord`, `Label`, `Ledger`, `FamilyTree`, `Compare`, `TimeLine`, `MapCallout`. It wins over the type and label pieces in section 6.
+- Measure the height of the capitals in the finished picture, never the font size in the code: caption 60 px, key word 60, headline 54, verse 34, label 30, reference 26, note 22.
+- A key word and the caption never say the same word at the same time: rest the caption (`quiet`).
+- Never more than two fresh things to read besides the caption. A verse card or a ledger row counts as one.
+- Give `tl.at(phrase, after)` its `after`: the same words earlier in the script are found first.
+- Labels that only just pass the floor look weak. The kit draws them at 39 px.
+- Check the draft: `python tools/qa_text_size.py out/qa/<Comp>_probe.json`.
+
 ## 7. References
 - `references/TECHNIQUES.md` — 64 techniques: one-line example each, when to use, the one-second risk, kit component.
 - `references/METAPHOR_BANK.md` — sin, grace, forgiveness, covenant, time, prophecy, the Trinity, the Incarnation, the
@@ -119,3 +141,12 @@ eased (no linear), seeded (no Math.random). Defaults of every older component ar
 - `references/AUDIT_PAST_VIDEOS.md` — Christmas, Wise men, Hell, Forgive, Unforgivable, Bury, Moment, Joseph: 5–10 lines each
   where a more creative picture would be as clear, with sketches and the kit component to use.
 - Owner summary: `docs/research/CREATIVE_VISUALS.md`.
+
+## HONEST LIMITS
+- No tool can say whether a picture is understood. The one-second test is done by a person, on mute, at phone size.
+- The research is about learning from words and pictures in general. It was not done on Shorts.
+- The text checker sees only words drawn with the kit. `KineticWords`, `HookHeadline` and words painted in a set are invisible to it.
+- "Readable" in that check means size and place. Contrast against the background is not measured.
+- The size floors come from practice, not from a test with viewers.
+- The diagrams are flat graphics over the picture. They do not move with the camera.
+- `Ledger` rows fit about 24 letters. Longer rows collide and nothing warns.
