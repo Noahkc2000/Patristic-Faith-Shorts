@@ -1,6 +1,6 @@
 # The prepared changes to the eight people skills (top-tier task 4, 2026-12-24)
 
-**Where it stands (09:30 PST).** The first 128 changes are INSTALLED in `.claude/skills/` (the coordinator, commit
+**Where it stands (11:15 PST).** The first 128 changes are INSTALLED in `.claude/skills/` (the coordinator, commit
 `d2b5519`; two labels were reworded there as the reviewers asked). ROUND TWO waits here: seven small changes in
 `R_round2.fix.txt` and two changed lines of the people card in `C_card.fix.txt`. This session did not write under
 `.claude/`: the app's auto mode refused that earlier, and the rule is not to try again.
@@ -8,8 +8,8 @@
 | Round two | File it changes | What it says |
 |---|---|---|
 | R01 | `animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md` | a kneeling robe is `kneelSoft="dressed"` (the lap in the person's own cloth), also on `StoryScene`, `FloorActor`, `TouchScene`, `TouchActor`; when the rig's own `pose="kneel"` (the pool) is still right; proof pages `PeopleUpgradeSheet` frames 600 and 700 |
-| R02 | the same file | the solemn walk (`style: 'solemn'`): under half a metre a second the arms do not swing; what to do with the hands |
-| R03 | `animation-physics/SKILL.md` | the solemn walk named where the planned walk is named |
+| R02 | the same file | a procession or a burial walks the plain style `procession` (measured on this figure: a step every 21 frames, 0.51 m a second, the arms still; why the arms are still; a bearer's load; DO NOT GO SLOWER: a mood `solemn` was built, seen, called slow motion by the walk check and taken out the same day), and WHO walks in it: mourners (`castPerson({role: 'mourner'})`, `mourning(look)`: the torn neckline, bare feet, the covered head, dust, never black), with the sources |
+| R03 | `animation-physics/SKILL.md` | the procession walk named where the planned walk is named |
 | R04 | `pro-look/SKILL.md` | only the outer line (`PRO_LOOK_CRISP`) is still on offer; the advice to the owner is no |
 | R05 | `pro-look/SKILL.md` | what was measured on six finished shots; the pale plate under a figure is fixed |
 | R06 | `animation-physics/references/03_LOCOMOTION_FALLS_LIFTING.md` | how to read the walk check: one line each time a person is on screen, the recorded camera taken out, and what CARRIED, RUN and a plain slide mean |

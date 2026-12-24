@@ -160,12 +160,33 @@ correction step), brush off the dust (two quick sweeps of the hand on the clothe
 
 ## REAL NUMBERS AND THE PLANNED WALK (Ultra T13, 2026-12-19)
 
-**A procession, a burial, mourners behind a bier (2026-12-24): `style: 'solemn'`.** Under about half a metre a second people
-stop swinging the arms against the legs, and the chest no longer turns against the hips (a review of walking studies,
-J. Human Kinetics 76, 2021; strong). So the solemn walk is the slowest one (0.48 m/s, 66 steps a minute), upright, the feet
-down a long time, the arms all but still: let them hang, or give them a mantle or a thing to hold. A slow walk with clear
-arm swing is a strut. `sad` (0.78 m/s, head down, more side rock) is for one grieving person; `solemn` is for people who walk
-slowly ON PURPOSE. Holy figures: add `holy: true` on the leg as always. Check: `npx tsx tools/qa_locomotion.ts`.
+**A procession, a burial, mourners behind a bier (2026-12-24): `style: 'procession'`.** It is the plain gait of that name
+(src/engine/motion/Gait.ts): upright, 84 steps a minute, the arms still. Measured on this figure, whose legs are about two
+thirds of a real person's: a step every 21 frames, 0.37 m a step, 0.51 m a second, so three metres take about six seconds
+(a calm walk: a step every 16 frames, 0.71 m a second). Why the arms are still: under about half a metre a second people stop
+swinging the arms against the legs, and the chest no longer turns against the hips (a review of walking studies, J. Human
+Kinetics 76, 2021; strong). So let the hands hang, or give them a mantle or a thing to hold; a slow walk with clear arm
+swing is a strut. A bowed mourner walks `grief` or `sad` (head down) at the same speed in the same line (`followRoute`: each
+starts on the other foot, a little later, so no two are in step). A bearer of a bier or a litter adds
+`load: {kind: 'beam', mass: 0.3, side}`: 0.43 m a second, the carrying arm still, the body leaning under it (the walk check
+prints one SLOW-MO note there, and it is right for a man under a load). Holy figures: `holy: true` on the leg as always.
+DO NOT GO SLOWER. A mood `solemn` (66 steps a minute, 0.32 m a second) was built and taken out on the same day: once it was
+seen, the walk check called every such walker SLOW-MO and GLIDE, and under a long robe he read as a figure sliding. Never
+slow a walk down or speed it up to fit a line: change the distance, or cut into and out of the walk.
+Proof page: comp `ProcessionWalkTest` (ten seconds: calm, procession, a funeral line of three, the side view).
+Checks: `npx tsx tools/qa_locomotion.ts`; on the draft `npx tsx tools/qa_walk.ts out/qa/<Comp>_probe.json`.
+
+**Who walks in it: mourners (2026-12-24).** `castPerson({era, role: 'mourner'})`, or `mourning(look)` on any look, a named
+one too (src/characters/Casting.ts). What it puts on a person of Israel or Judea: the garment TORN down from the neckline, on
+the wearer's left, down to the heart (keriah: Gen 37:34; 2 Sam 1:11; the later written rule, Babylonian Talmud, Moed Katan
+22b: both a man and a woman tear, for a parent "until he reveals his heart"; strong for the act, likely for the manner in
+the first century); a woman's tear shows her under-tunic, never skin (`under: true`; the same rule); bare feet (2 Sam 15:30;
+Ezek 24:17); the mantle over the head on most; dust on the head on some (2 Sam 1:2; Job 2:12); no smile built into the
+mouth. NEVER black (later and Western). The dress only says who these people are: the grief is ACTED (a face cue; the story
+poses `beatBreast`, `tearGarment`). A long beard hides the tear, as it would in life, so such a man always has the dust.
+The tear reads beside a short or medium beard from a medium shot inward: put such a man where the camera looks. The one who
+does NOT mourn keeps a whole neckline and his sandals: that contrast is what the viewer reads. Not for a holy figure drawn
+after an icon, and not for the dead. Proof page: comp `PeopleUpgradeSheet`, frame 800. Check: `npx tsx tools/qa_cast.ts`.
 
 Measured on real people (sources in `docs/research/ULTRA_2026-12/13_LOCOMOTION_RESEARCH.md`):
 
