@@ -92,3 +92,23 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - Second wave (after installs): worlds builds its three picture upgrades (opt-in, golden PASS) and fixes
   tools/shots_from_probe.ts; people extends the cast pack past the year 500; thumb-lab adds the qa_package row and
   better words; then the short rules file gaps (30 rules only reachable by search) are moved into skills.
+
+## Update 07:45 PST (the clock: everything stalled from about 04:00 to 07:00, the 5-hour allowance had run out)
+- INSTALLED and committed by the coordinator (each set checked first by an independent Opus reviewer, notes in merge/):
+  thumbnail-lab skill (new) + THUMBNAILS.md block; nine world skills + WORLD_CARD.md; 128 people changes + PEOPLE_CARD.md
+  (d2b5519); 282 of 285 script/hook/retention changes (8948fc6; held back: the playbook rewrite, three #Shorts lines).
+  Skill writes are NOT refused in the coordinator session (the owner's request names them). Hook settings are (final).
+- Running now: golden check with the render lock (log out/qa/golden_2026-12-24.log; push only after PASS); Opus
+  reviewer of the phone hand-over (merge/01_verify.md); Opus merge helper (checklist steps, qa_all rows, RULES_CURRENT
+  rows, era_card lookups; writes merge/CLAUDE_BLOCKS.md and merge/ROUTER_WORDS.md); Opus helper preparing
+  docs/proposals/short_claude/gap_fixes/ (rules that live only in CLAUDE.md moved into skills as fix files; the
+  coordinator applies after a skim: python tools/apply_skill_fixes.py --check, then --apply, with file names).
+- Second pass started in all five side sessions (messages sent 07:15 to 07:45): thumb-lab (brief vs check, better
+  words), worlds (shaped shadows, deeper air, then the lamp; shots_from_probe; A marks), people (cast after 500;
+  BACK-VIEW advice; turned-body sample; second opinion on the decision page), hold-viewer (first cut on the plan),
+  phone-truth (its own not-done list). Each keeps NN_HANDOVER.md current with a section "Second pass".
+- Usage 07:13: 5-hour 7 % (resets 12:00 PST), weekly Fable 26 %, weekly all 18 %. Guard: weekly Fable 55 %.
+- A reviewer subagent deleted the folder `c` in this session's scratchpad without looking (scratch only, repo untouched).
+- Still to do by the coordinator: read the merge helper's diff and commit; one try at a CLAUDE.md block (24 lines at
+  most, from merge/CLAUDE_BLOCKS.md; if refused, leave it in the short-file package); LESSONS.md entry; push; the
+  owner's report as an ONLINE doc with the decision page (docs/decisions/PENDING_SWITCHES.md) and HOOKS_FIX.md.
