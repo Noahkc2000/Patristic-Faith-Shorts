@@ -1,3 +1,5 @@
+**NO LONGER WAITING (2026-12-24).** The owner switched on the short `CLAUDE.md`, whose section E says all seven points, and the correction lines below are at the end of `docs/rules/CORRECTIONS_LOG.md`. Nothing on this page is to be added anywhere. Kept as the record.
+
 # The block for CLAUDE.md that waits for the owner's "yes, add it" (2026-12-24)
 
 Auto mode does not let a chat edit `CLAUDE.md` unless the owner asks for that edit himself. One try was made and refused.

@@ -180,3 +180,9 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - Baptism script is written (docs/baptism/, session local_aa04ff6f...); waits for the owner's three takes.
 - OPEN: Goliath after the baptism render (plan above); docs/what_holds_rules.md rows 1 and 7; Lampstand.tsx two
   PENDING texts (T05, T21: see merge/04_verify2.md); Nicholas v5 hand moments (found, not fixed).
+
+## Update 2026-12-24 evening: the owner's two yeses
+- He wrote: "yes the automatic helpers can help im giving you mt permission. if the rules file is good and is an enhancement in your opinion and will help then yes go ahead you have my permission to switch on the shorter rules file."
+- HOOKS: `.claude/settings.json` (three commands fall back to `python`), `.claude/hooks/auto_qa.py` (sys.executable, UTF-8), `.claude/hooks/skill_router.py` (owner-brief, fresh-eyes, phone-screen, thumbnail-lab, a PC line), `tools/qa_router.py` (28 messages PASS). Tested by hand as the settings file runs them. They start in NEW chats only.
+- SHORT RULES FILE: switched on. `CLAUDE.md` = 21,000 letters; `docs/rules/` holds the eight rule files and `CLAUDE_FULL_2026-12-24.md` (undo: copy it back). SPLIT OK before and after. Seven 2026-12-24 lines appended to `docs/rules/CORRECTIONS_LOG.md`. Nobody has yet worked a whole video under the short file: watch the first one for a missed rule.
+- Goliath hook 8 is finished, saved and sent (commit 7e8e2dd). The baptism build runs in its own session.

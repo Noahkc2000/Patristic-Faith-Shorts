@@ -1,4 +1,6 @@
-# The automatic checks do not run on this PC: the fix (found 2026-12-24)
+# The automatic checks did not run on this PC: the fix (found 2026-12-24)
+
+**DONE on 2026-12-24, on the owner's yes.** The three commands in `.claude/settings.json` fall back to `python`, `auto_qa.py` uses the running Python, and the router names owner-brief, fresh-eyes, phone-screen and thumbnail-lab. Each was run by hand exactly as the settings file runs it; `python tools/qa_router.py` passes 28 sample messages. They start in every NEW chat (a chat that is already open keeps the hooks it started with). The rest of this page is the record.
 
 ## What is wrong
 Three helpers are meant to run by themselves in every chat:

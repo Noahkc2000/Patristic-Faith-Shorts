@@ -3,7 +3,7 @@
 the skills are being used when needed in all my videos." On every owner message it works out (1) is this video work,
 (2) which channel, (3) which stage(s), and hands Claude the exact skills / commands / tools to load for those stages from
 docs/VIDEO_PIPELINE.md, so nothing gets skipped. Silent for messages that are not about making or fixing a video.
-Test by hand: echo '{"prompt":"make the video for idea 51"}' | python3 .claude/hooks/skill_router.py"""
+Test by hand: echo '{"prompt":"make the video for idea 51"}' | python .claude/hooks/skill_router.py"""
 import json, re, sys
 
 try:
@@ -129,6 +129,14 @@ C['idea'] = (C['idea'].replace(') · skill retention-script', ') · ' + _ST + ' 
              if ') · skill retention-script' in C['idea'] else _ST + ' · ' + C['idea'])
 C['build'] += (' · THE STORY LAYER: build each beat of docs/<video>/beats.md as written (its acting, its contrast, its sounds, its silence); when the voice is '
                'recorded put the real times in and run `python tools/qa_story.py <video>` again')
+# owner 2026-12-24 ("yes the automatic helpers can help im giving you my permission"): the skills built in the top-tier upgrade.
+C['base'] = ('skill owner-brief FIRST (every ask in the message listed and closed: `python tools/asks.py new|check|say`) · ' + C['base'])
+C['build'] += (' · PHONE (skill phone-screen, .claude/skills/phone-screen/PHONE_CARD.md): words between x 90 and x 990, top words start at y 260 or lower, '
+               'left of x 870 from y 640 down, nothing important below y 1490, caption capitals 60 px or more')
+C['qa'] += (' · PHONE: `python tools/qa_phone.py <mp4> --name <video>` on every draft and `python tools/phone_view.py <final.mp4> --upload` for the upload file '
+            '(skill phone-screen) · FRESH EYES (skill fresh-eyes): a blind review of the draft by a reader who has not seen the plan, `python tools/review_pack.py`')
+C['thumb'] = ('skill thumbnail-lab FIRST (`python tools/thumb_lab.py <final.mp4> --name <video>` watches the video and proposes; `--check <png>` must PASS; '
+              'for a Short the cover is usually a picked frame) · ' + C['thumb'])
 S = {
  'base': 'HOOK_MASTER_SKILL.md (print the [3-SECOND HOOK AUDIT] first) · skill stickman-videos (+ LESSONS.md, references/PRE_RENDER_CHECKLIST.md)',
  'idea': 'skill retention-script (`python3 tools/qa_script.py <script.txt> --stickman` ≥ 85) · skill original-shorts-storyteller (claim ledger, 2 sources per claim, the Fork) · skill swipe-stopper + `python3 tools/pick_opener.py --type story --log docs/opener_log_stickman.md`',
@@ -183,5 +191,6 @@ if not (x3d or jobs or stick) and 'idea' not in stages and re.search(r"\b(story 
     lines.append('• story: skill christian-storytelling-master (the beat sheet docs/<video>/beats.md and `python tools/qa_story.py <video>`: the hook, BUT / THEREFORE links, a want and a stake, four fields a beat, rhythm and payoffs, the answer as the last line)')
 if ambiguous_new:
     lines.append('NOTE: "new channel" can mean the JOBS channel (2026-12-12) or the 3D EXPLAINER channel (2026-12-14, skill zack-style-3d) — decide from the conversation.')
+lines.append('On this PC run Python as `python` with PYTHONUTF8=1 (where a row says `python3`, read `python`).')
 lines.append('Only what the moment needs — but never skip a row that applies. Fix rule-following mistakes without asking the owner.')
 print(json.dumps({'hookSpecificOutput': {'hookEventName': 'UserPromptSubmit', 'additionalContext': '\n'.join(lines)}}))

@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/auto_qa.py",
+            "command": "if python3 -c \"\" 2>/dev/null; then python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/auto_qa.py; else python \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/auto_qa.py; fi",
             "timeout": 900
           }
         ]
@@ -16,7 +16,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/code_check.py",
+            "command": "if python3 -c \"\" 2>/dev/null; then python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/code_check.py; else python \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/code_check.py; fi",
             "timeout": 60
           }
         ]
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/skill_router.py",
+            "command": "if python3 -c \"\" 2>/dev/null; then python3 \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/skill_router.py; else python \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/skill_router.py; fi",
             "timeout": 15
           }
         ]

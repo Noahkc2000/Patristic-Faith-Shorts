@@ -40,6 +40,9 @@ CASES = [
     ('the retention curve for the forgive video dropped at 16 seconds', 'christian', ['numbers'], ['build'], ['yt_stats']),
     ("let's plan the next video about Peter walking on water", 'christian', ['idea'], [], ['voice_sheet']),
     ('make the joseph map more detailed', 'christian', ['build'], [], []),
+    ("at 0:35 fix the father's hand and make sure the window looks right in the nicholas video", 'christian', ['build'], [], ['owner-brief', 'asks.py', 'phone-screen']),
+    ('render the draft of the baptism video and check it', 'christian', ['qa'], [], ['qa_phone', 'fresh-eyes', 'review_pack']),
+    ('whats the best engaging thumbnail for the furnace video', 'christian', ['thumb'], [], ['thumbnail-lab', 'thumb_lab.py']),
     ('give me a new video idea that opens with a question for the christian channel', 'christian', ['idea'], [], ['instant-question', 'qa_question']),
 ]
 passed, fails = 0, []

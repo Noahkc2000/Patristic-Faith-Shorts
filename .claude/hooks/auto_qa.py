@@ -36,7 +36,7 @@ def say(text):
 
 if ti.get('run_in_background'):
     say('AUTO-QA: this render runs in the background, so nothing has checked it yet. When it finishes, run '
-        '`python3 tools/qa_all.py <out.mp4>` (add --quick for a segment, --final after mastering) and FIX every FAIL before '
+        '`python tools/qa_all.py <out.mp4>` (add --quick for a segment, --final after mastering) and FIX every FAIL before '
         'going on. Next time start background renders with `bash tools/render_qa.sh <Comp> <out.mp4> [remotion args]` so the '
         'check runs by itself and its result arrives with the completion notice.')
 
@@ -61,13 +61,14 @@ path = target if os.path.isabs(target) else os.path.join(root, target)
 if not os.path.exists(path) or time.time() - os.path.getmtime(path) > 1800:
     sys.exit(0)  # the command failed or wrote somewhere else — the command's own output says so
 
-args = ['python3', os.path.join(root, 'tools/qa_all.py'), path]
+args = [sys.executable, os.path.join(root, 'tools/qa_all.py'), path]
 if is_master:
     args.append('--final')
 elif '--frames' in cmd:
     args.append('--quick')
 try:
-    r = subprocess.run(args, capture_output=True, text=True, timeout=840, cwd=root)
+    r = subprocess.run(args, capture_output=True, text=True, timeout=840, cwd=root, encoding='utf-8', errors='replace',
+                       env=dict(os.environ, PYTHONUTF8='1'))
     out = (r.stdout or '') + (r.stderr or '')
 except subprocess.TimeoutExpired:
     say(f'AUTO-QA: qa_all.py timed out on {target}; run it by hand.')

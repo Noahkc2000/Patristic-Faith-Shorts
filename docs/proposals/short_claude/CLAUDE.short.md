@@ -7,7 +7,8 @@ Whenever I ask you to write, rewrite, plan or re-cut ANY Christian-channel scrip
 # Lampstand (Patristic / Apostolic Faith Animated): YouTube Shorts in Remotion
 
 The owner is a beginner. Explain what you do in plain, short sentences.
-This is the short file. The full text of every older rule is in `docs/rules/`, word for word (tables in H and I).
+This is the short file (in use since 2026-12-24, the owner's yes). The full text of every older rule is in `docs/rules/`, word
+for word (tables in H and I). The whole old file is `docs/rules/CLAUDE_FULL_2026-12-24.md`: the undo, never a thing to load.
 
 ## A. Where the rules are, in this order
 
@@ -21,8 +22,9 @@ This is the short file. The full text of every older rule is in `docs/rules/`, w
    (video lessons: `.claude/skills/apostolic-shorts/LESSONS.md`). Not in this file. If it beats a row in
    RULES_CURRENT, change that row too.
 
-On this PC type `python`, never `python3` (a dead stub here; older text says `python3`). The hooks call `python3` too. If no
-skill list appears on a video message, they are silent: choose the skills, check the scene code and run the checks yourself.
+On this PC type `python`, never `python3` (a dead stub here; older text says `python3`). The three hooks (skill list on every
+message, code check on every scene edit, checks after every render) run with `python` here since 2026-12-24. If no skill list
+appears on a video message, they are silent: choose the skills, check the scene code and run the checks yourself.
 
 ## B. The channels: never mix their rules
 
