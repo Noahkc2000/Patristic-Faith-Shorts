@@ -263,3 +263,20 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   commit its file list by exact path; push; send the owner the sheets with one sentence each; then start STAGE 2 the same
   way (how alive they are), and so on to stage 6. The look-related rig work orders and the two Lampstand PENDING texts are
   inside stage 1; the Synagogue floor fix belongs to stage 6.
+
+## Update 2026-12-25 morning: STAGE 1 installed, STAGE 2 running
+- STAGE 1 (how the people look) is DONE: built by a lead, checked and repaired by an independent Opus reviewer
+  (docs/research/CHARACTERS_2026-12/01_verify.md: INSTALL WITH THESE CHANGES, golden PASS three times, 0 changed), skill text
+  installed (five blocks), people card section 5 rewritten, committed and pushed. One word on a NEW video,
+  `<LampstandStyle people="2027">`, turns the new look on; finished videos unchanged. The owner was sent four sheets
+  (p0 nine people, p4 Christ, p5 cast together, p8 crowd of eight) and asked, as a pick between finished looks, whether the
+  next video uses the new look. Until he answers the installed rule stands (new videos say the word).
+- NOT edited on purpose: CLAUDE.md section F still lists the looks as off. RULES_CURRENT.md wins and has the new rows.
+  When the owner says yes to the new look, change that paragraph of CLAUDE.md (his rules file, his pick).
+- Usage at the start of stage 2: weekly Fable 6 %, all models 14 %, 5-hour 12 %.
+- STAGE 2 (how alive they are) lead started. Files: docs/research/CHARACTERS_2026-12/02_LIFE_*.md,
+  02_skill_fixes/life.fix.txt, pictures and clips out/characters/stage2/. It does not commit. WHEN IT REPORTS: read
+  02_LIFE_REPORT.md, WATCH its strips myself, independent Opus-high reviewer (same brief shape as stage 1: the promise that
+  finished videos do not change, re-run golden / tsc / self-tests, hunt drawing and motion faults, approved skill file),
+  install with the scratch installer (apply_approved.py handles append blocks), commit by exact path, push, send him the
+  best clips, then stage 3 (mouths on the exact sound; physics of objects).
