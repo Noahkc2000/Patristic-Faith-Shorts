@@ -1,0 +1,934 @@
+{
+ "video": "baptism",
+ "version": "v1",
+ "tail": 0.48,
+ "captions": {
+  "maxWords": 3,
+  "maxChars": 12,
+  "emphasis": [
+   "BELOVED",
+   "STAND"
+  ]
+ },
+ "cast": {
+  "john": {
+   "name": "John",
+   "holy": true,
+   "colour": "#6B4A2E",
+   "aliases": [
+    "John"
+   ]
+  },
+  "jesus": {
+   "name": "Jesus",
+   "holy": true,
+   "colour": "#8E2323",
+   "aliases": [
+    "Jesus"
+   ]
+  },
+  "bowed": {
+   "name": "bowed man",
+   "colour": "#B9A98A"
+  },
+  "taxc": {
+   "name": "tax collector",
+   "colour": "#6A5A7A",
+   "aliases": [
+    "tax collector"
+   ]
+  },
+  "soldier": {
+   "name": "soldier",
+   "colour": "#7A6A4A"
+  },
+  "woman": {
+   "name": "woman",
+   "colour": "#7A4E4E"
+  },
+  "child": {
+   "name": "child",
+   "colour": "#8A7A5A",
+   "child": true
+  },
+  "farmer": {
+   "name": "farmer",
+   "colour": "#6E6A52"
+  }
+ },
+ "places": {
+  "river": {
+   "label": "the Jordan, a grey winter morning (floor = the river bed, water at 0.8 m)",
+   "ground": "#6F6E4A",
+   "sky": "#AEB6B8",
+   "props": [
+    {
+     "id": "bare hills",
+     "at": [
+      0,
+      -34
+     ],
+     "w": 60,
+     "h": 6.5,
+     "colour": "#C9BB9C"
+    },
+    {
+     "id": "far bank, reeds",
+     "at": [
+      0,
+      22
+     ],
+     "w": 60,
+     "h": 3.2,
+     "colour": "#8A8A5E"
+    },
+    {
+     "id": "clay bank",
+     "at": [
+      0,
+      -5.2
+     ],
+     "w": 16,
+     "h": 1.3,
+     "colour": "#C2B08C"
+    },
+    {
+     "id": "reeds",
+     "at": [
+      -3.6,
+      -2.6
+     ],
+     "w": 1.8,
+     "h": 2.9,
+     "colour": "#A89A62"
+    },
+    {
+     "id": "tamarisk",
+     "at": [
+      2.9,
+      -2.2
+     ],
+     "w": 1.5,
+     "h": 2.7,
+     "colour": "#7C8A6A"
+    }
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "john stops pouring",
+   "place": "river",
+   "at": [
+    0.12,
+    1.5,
+    0
+   ],
+   "subject": "john",
+   "size": "FS",
+   "angle": 2,
+   "yaw": 0,
+   "eyeY": 0.46,
+   "move": "truck",
+   "to": {
+    "yaw": 8
+   },
+   "actors": {
+    "john": [
+     -0.6,
+     0,
+     75
+    ],
+    "bowed": [
+     0.42,
+     0.1,
+     270,
+     -0.3
+    ],
+    "jesus": [
+     0.95,
+     -2.0,
+     340,
+     0.55
+    ],
+    "taxc": [
+     1.75,
+     -2.7,
+     0,
+     0.65
+    ],
+    "soldier": [
+     -0.25,
+     -3.3,
+     10,
+     0.7
+    ],
+    "woman": [
+     2.5,
+     -3.9,
+     350,
+     0.8
+    ],
+    "child": [
+     1.9,
+     -4.3,
+     350,
+     0.85
+    ],
+    "farmer": [
+     0.7,
+     -4.7,
+     0,
+     0.9
+    ]
+   },
+   "shows": "Side-on at the water line: John, waist-deep in the brown river, pours water over a bowed man; on the bank the line comes down, and the next one in it is Jesus, the only strong colour",
+   "why": "line 1 as a picture, with the question already standing in it: who is next",
+   "feel": "wait, who is that in the line?",
+   "text": [
+    "WHY WAS JESUS BAPTIZED?"
+   ],
+   "beats": [
+    {
+     "at": 0.9,
+     "what": "John's eyes lift, his hands stop, dripping"
+    },
+    {
+     "at": 1.5,
+     "what": "small line: TO BE FORGIVEN?"
+    }
+   ],
+   "tags": [],
+   "intensity": 7,
+   "device": "literal"
+  },
+  {
+   "id": "jesus gets in line",
+   "from": 2.2,
+   "place": "river",
+   "subject": "jesus",
+   "size": "MS",
+   "angle": 0,
+   "yaw": -14,
+   "eyeY": 0.46,
+   "move": "pushIn",
+   "actors": {
+    "john": [
+     -0.6,
+     0,
+     150
+    ],
+    "jesus": [
+     0.95,
+     -1.75,
+     340,
+     0.55
+    ],
+    "taxc": [
+     1.75,
+     -2.7,
+     0,
+     0.65
+    ],
+    "soldier": [
+     -0.25,
+     -3.3,
+     10,
+     0.7
+    ],
+    "woman": [
+     2.5,
+     -3.9,
+     350,
+     0.8
+    ],
+    "child": [
+     1.9,
+     -4.3,
+     350,
+     0.85
+    ],
+    "farmer": [
+     0.7,
+     -4.7,
+     0,
+     0.9
+    ]
+   },
+   "shows": "Closer, from the river: Jesus takes the last step down to the water's edge between a tax collector and a soldier who look at the ground; John's wet shoulder at the left edge",
+   "why": "closer on the one figure who does not belong in that line; both men of the first picture stay",
+   "feel": "He does not belong here, and He is calm",
+   "text": [
+    "TO BE FORGIVEN?"
+   ],
+   "beats": [
+    {
+     "at": "Jesus",
+     "what": "His last step to the water's edge"
+    }
+   ],
+   "tags": [
+    "hook"
+   ],
+   "intensity": 7,
+   "device": "comparison"
+  },
+  {
+   "id": "what they carry",
+   "from": 4.2,
+   "place": "river",
+   "kind": "insert",
+   "at": [
+    1.75,
+    1.5,
+    -2.7
+   ],
+   "size": "INSERT",
+   "move": "truck",
+   "shows": "Shut hands in the line: the tax collector's fist tight on his coin bag, the soldier's thumb on his sword belt",
+   "why": "what the others came to confess, seen in their hands",
+   "feel": "everyone here has something to hide",
+   "text": [
+    "TO BE FORGIVEN? (stays)"
+   ],
+   "intensity": 6,
+   "device": "symbol"
+  },
+  {
+   "id": "empty hands",
+   "from": "no sins",
+   "place": "river",
+   "subject": "jesus",
+   "size": "FS",
+   "angle": 0,
+   "yaw": 12,
+   "eyeY": 0.46,
+   "move": "drift",
+   "actors": {
+    "jesus": [
+     0.95,
+     -1.75,
+     350,
+     0.55
+    ],
+    "taxc": [
+     1.75,
+     -2.7,
+     0,
+     0.65
+    ],
+    "soldier": [
+     -0.25,
+     -3.3,
+     10,
+     0.7
+    ],
+    "woman": [
+     2.5,
+     -3.9,
+     350,
+     0.8
+    ],
+    "child": [
+     1.9,
+     -4.3,
+     350,
+     0.85
+    ],
+    "farmer": [
+     0.7,
+     -4.7,
+     0,
+     0.9
+    ]
+   },
+   "shows": "Jesus among them, His hands open and empty at His sides, eyes on the water; the guess is struck through and WITHOUT SIN takes its place",
+   "why": "full, shut hands against open, empty ones; the verse is the proof",
+   "feel": "then why is He here?",
+   "text": [
+    "WITHOUT SIN · HEBREWS 4:15"
+   ],
+   "beats": [
+    {
+     "at": "no sins",
+     "what": "TO BE FORGIVEN? is struck through"
+    },
+    {
+     "at": "sins",
+     "what": "WITHOUT SIN, HEBREWS 4:15 lands"
+    }
+   ],
+   "tags": [
+    "proof"
+   ],
+   "intensity": 6,
+   "device": "evidence"
+  },
+  {
+   "id": "john bars the way",
+   "from": 6.95,
+   "place": "river",
+   "ots": "john",
+   "subject": "jesus",
+   "size": "FS",
+   "yaw": -1,
+   "eyeY": 0.52,
+   "move": "pushIn",
+   "actors": {
+    "john": [
+     -0.15,
+     -0.6,
+     140,
+     0.2
+    ],
+    "jesus": [
+     0.85,
+     -1.75,
+     320,
+     0.55
+    ]
+   },
+   "shows": "Over John's wet shoulder onto Jesus: John's dripping palm comes up between them and bars the way, then turns back to his own chest, then opens toward Jesus",
+   "why": "John's hand carries John's words; Jesus only listens",
+   "feel": "he is right, it is the wrong way round",
+   "text": [
+    "MATTHEW 3:14: But John would have hindered him, saying, “I need to be baptized by you, and you come to me?”"
+   ],
+   "beats": [
+    {
+     "at": "stop him",
+     "what": "the palm is up between them"
+    },
+    {
+     "at": "I need",
+     "what": "the hand turns to his own chest"
+    },
+    {
+     "at": "you come to me",
+     "what": "the hand opens toward Jesus"
+    }
+   ],
+   "tags": [
+    "proof",
+    "dialogue"
+   ],
+   "intensity": 6,
+   "device": "evidence"
+  },
+  {
+   "id": "allow it now",
+   "from": "But Jesus says",
+   "place": "river",
+   "ots": "jesus",
+   "subject": "john",
+   "size": "MS",
+   "eyeY": 0.52,
+   "move": "drift",
+   "actors": {
+    "john": [
+     -0.15,
+     -0.6,
+     140,
+     0.2
+    ],
+    "jesus": [
+     0.85,
+     -1.75,
+     320,
+     0.55
+    ]
+   },
+   "shows": "The reverse, over Jesus's shoulder onto John's face: Jesus's hand closes lightly round John's raised wrist and lowers it",
+   "why": "the answer is a hand that lowers a hand",
+   "feel": "gentle, and sure",
+   "text": [
+    "MATTHEW 3:15: But Jesus, answering, said to him, “Allow it now, for this is the fitting way for us to fulfill all righteousness.” Then he allowed him."
+   ],
+   "beats": [
+    {
+     "at": "Allow it now",
+     "what": "His hand lowers John's wrist"
+    }
+   ],
+   "tags": [
+    "dialogue"
+   ],
+   "intensity": 6,
+   "device": "literal"
+  },
+  {
+   "id": "john gives way",
+   "from": "So John allows",
+   "place": "river",
+   "at": [
+    0.2,
+    1.6,
+    -1.15
+   ],
+   "subject": "john",
+   "size": "FS",
+   "angle": 0,
+   "yaw": 6,
+   "eyeY": 0.5,
+   "move": "drift",
+   "actors": {
+    "john": [
+     -0.42,
+     -0.45,
+     140,
+     0.1
+    ],
+    "jesus": [
+     0.85,
+     -1.75,
+     320,
+     0.55
+    ]
+   },
+   "shows": "Both in one frame from the river: John bows his head, steps half a pace back in the water, and his arm opens the way for Jesus",
+   "why": "the way is open: seen from the side so the gap between them is the picture",
+   "feel": "he obeys, and it costs him",
+   "text": [
+    "MATTHEW 3:15 (stays): Then he allowed him."
+   ],
+   "beats": [
+    {
+     "at": "allows",
+     "what": "John steps back, his arm opens the way"
+    }
+   ],
+   "tags": [
+    "dialogue"
+   ],
+   "intensity": 5,
+   "device": "literal"
+  },
+  {
+   "id": "the cloak",
+   "from": 16.6,
+   "place": "river",
+   "subject": "jesus",
+   "size": "FS",
+   "angle": 0,
+   "yaw": -20,
+   "eyeY": 0.4,
+   "move": "drift",
+   "actors": {
+    "jesus": [
+     1.5,
+     -1.9,
+     330,
+     0.55
+    ],
+    "taxc": [
+     2.6,
+     -3.0,
+     330,
+     0.7
+    ],
+    "soldier": [
+     0.4,
+     -3.5,
+     20,
+     0.75
+    ]
+   },
+   "shows": "Jesus lays the folded blue cloak over a tamarisk branch and steps out of His sandals, in His red tunic now",
+   "why": "He makes Himself like everyone who went in before Him",
+   "feel": "He means it",
+   "beats": [
+    {
+     "at": "steps",
+     "what": "one bare foot on the mud"
+    }
+   ],
+   "tags": [
+    "hero"
+   ],
+   "intensity": 6,
+   "device": "literal"
+  },
+  {
+   "id": "into the water",
+   "from": "into the water",
+   "place": "river",
+   "subject": "jesus",
+   "size": "WS",
+   "angle": 2,
+   "yaw": 8,
+   "eyeY": 0.42,
+   "move": "truck",
+   "actors": {
+    "john": [
+     -0.7,
+     0,
+     120
+    ],
+    "jesus": [
+     0.75,
+     -0.7,
+     320,
+     0.2
+    ],
+    "taxc": [
+     1.75,
+     -2.7,
+     0,
+     0.65
+    ],
+    "soldier": [
+     -0.25,
+     -3.3,
+     10,
+     0.7
+    ],
+    "woman": [
+     2.5,
+     -3.9,
+     350,
+     0.8
+    ],
+    "child": [
+     1.9,
+     -4.3,
+     350,
+     0.85
+    ],
+    "farmer": [
+     0.7,
+     -4.7,
+     0,
+     0.9
+    ]
+   },
+   "shows": "Wide, side-on at the water line, reeds crossing the lens: Jesus wades down into the muddy brown water toward John, the whole line looking on",
+   "why": "the same water where the others confessed: the whole line is in the picture",
+   "feel": "clean into muddy",
+   "text": [
+    "MATTHEW 3:6"
+   ],
+   "beats": [
+    {
+     "at": "confessed",
+     "what": "the tax collector looks up for the first time"
+    }
+   ],
+   "tags": [
+    "hero",
+    "rehook"
+   ],
+   "intensity": 7,
+   "device": "literal"
+  },
+  {
+   "id": "under",
+   "from": 19.95,
+   "place": "river",
+   "subject": "jesus",
+   "size": "MCU",
+   "angle": 2,
+   "yaw": 0,
+   "eyeY": 0.42,
+   "move": "craneDown",
+   "to": {
+    "angle": 2,
+    "at": [
+     0.42,
+     0.75,
+     0.1
+    ]
+   },
+   "actors": {
+    "john": [
+     -0.55,
+     -0.25,
+     90
+    ],
+    "jesus": [
+     0.42,
+     0.1,
+     0
+    ]
+   },
+   "shows": "At the water line: John's hand on His shoulder; Jesus goes straight down and the brown water closes over Him; the camera sinks slowly with Him and waits in the dim, silty water",
+   "why": "He goes under like every one of them; no words",
+   "feel": "hush",
+   "beats": [
+    {
+     "at": 20.9,
+     "what": "the water closes over Him; only silt and light move"
+    }
+   ],
+   "tags": [
+    "hero"
+   ],
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "the sky opens",
+   "from": 22.2,
+   "place": "river",
+   "subject": "jesus",
+   "size": "MS",
+   "angle": -6,
+   "yaw": -14,
+   "eyeY": 0.47,
+   "move": "drift",
+   "actors": {
+    "john": [
+     -0.6,
+     -0.7,
+     100
+    ],
+    "jesus": [
+     0.42,
+     0.1,
+     0
+    ]
+   },
+   "shows": "Low, from the water line, looking up past Jesus as He comes up streaming: the grey cloud tears open and a broad shaft of gold light drops onto the river; John, a pace behind, looks up",
+   "why": "the turn: He went down among sinners, and heaven answers",
+   "feel": "wonder",
+   "beats": [
+    {
+     "at": 22.96,
+     "what": "John's face changes, 0.2 s before the light"
+    },
+    {
+     "at": "opens",
+     "what": "the cloud tears, the light drops"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 10,
+   "device": "literal"
+  },
+  {
+   "id": "the dove",
+   "from": "A voice",
+   "place": "river",
+   "kind": "insert",
+   "at": [
+    0.42,
+    4,
+    0.1
+   ],
+   "size": "INSERT",
+   "move": "tilt",
+   "shows": "Up in the shaft of light, against the torn grey cloud: a white rock dove comes down, wings beating",
+   "why": "Matthew 3:16; a breath between the two sides of the river",
+   "feel": "gentle",
+   "intensity": 8,
+   "device": "literal"
+  },
+  {
+   "id": "my beloved son",
+   "from": "This is my",
+   "place": "river",
+   "subject": "jesus",
+   "size": "WS",
+   "angle": 0,
+   "yaw": 180,
+   "eyeY": 0.5,
+   "move": "pushIn",
+   "actors": {
+    "john": [
+     -1.0,
+     0.7,
+     150
+    ],
+    "jesus": [
+     0.42,
+     0.3,
+     180
+    ],
+    "taxc": [
+     2.0,
+     -3.0,
+     340,
+     0.65
+    ],
+    "soldier": [
+     -1.5,
+     -3.4,
+     10,
+     0.7
+    ],
+    "woman": [
+     2.6,
+     -4.2,
+     340,
+     0.85
+    ],
+    "child": [
+     -2.3,
+     -4.4,
+     20,
+     0.85
+    ]
+   },
+   "shows": "Wide, from the bank, past the small backs of the line: the river, Jesus in the shaft of light with His palms open, the torn cloud above Him; the light swells with each phrase",
+   "why": "the river, the line and the opening in one picture; nobody in the crowd is shown hearing",
+   "feel": "loved, in front of them all",
+   "text": [
+    "MATTHEW 3:17"
+   ],
+   "beats": [
+    {
+     "at": "beloved",
+     "what": "the light swells"
+    },
+    {
+     "at": "with whom",
+     "what": "the dove settles toward His shoulder"
+    }
+   ],
+   "tags": [
+    "turn"
+   ],
+   "intensity": 9,
+   "device": "literal"
+  },
+  {
+   "id": "light on the line",
+   "from": 29.35,
+   "place": "river",
+   "ots": "jesus",
+   "subject": "taxc",
+   "size": "FS",
+   "yaw": 1,
+   "eyeY": 0.4,
+   "move": "pushIn",
+   "actors": {
+    "jesus": [
+     0.55,
+     0.1,
+     160,
+     0.0
+    ],
+    "taxc": [
+     1.3,
+     -2.6,
+     340,
+     0.6
+    ],
+    "soldier": [
+     0.2,
+     -3.6,
+     10,
+     0.7
+    ],
+    "woman": [
+     2.2,
+     -3.7,
+     340,
+     0.8
+    ],
+    "child": [
+     1.7,
+     -4.4,
+     340,
+     0.85
+    ]
+   },
+   "shows": "Over Jesus's shoulder from the river: the gold light now lies on the whole line; He starts to wade back toward them, and the tax collector lifts his eyes",
+   "why": "the light that was on one is on all: the reading, as a picture",
+   "feel": "it is for us",
+   "text": [
+    "AN OLD READING"
+   ],
+   "beats": [
+    {
+     "at": "read it",
+     "what": "He starts to wade toward the line"
+    }
+   ],
+   "tags": [],
+   "intensity": 6,
+   "device": "metaphor"
+  },
+  {
+   "id": "where we stand",
+   "from": "He went@-0.3",
+   "place": "river",
+   "at": [
+    0.12,
+    1.5,
+    0
+   ],
+   "subject": "jesus",
+   "size": "FS",
+   "angle": 2,
+   "yaw": -8,
+   "eyeY": 0.46,
+   "move": "truck",
+   "to": {
+    "yaw": 0
+   },
+   "actors": {
+    "john": [
+     -0.6,
+     0,
+     75
+    ],
+    "jesus": [
+     0.42,
+     0.1,
+     60
+    ],
+    "taxc": [
+     1.05,
+     -0.75,
+     250,
+     0.25
+    ],
+    "soldier": [
+     -0.25,
+     -3.3,
+     10,
+     0.7
+    ],
+    "woman": [
+     2.5,
+     -3.9,
+     350,
+     0.8
+    ],
+    "child": [
+     1.9,
+     -4.3,
+     350,
+     0.85
+    ],
+    "farmer": [
+     0.7,
+     -4.7,
+     0,
+     0.9
+    ]
+   },
+   "shows": "The frame-0 picture again, in warm light: Jesus stands where the bowed man was, and the tax collector steps down into the water beside Him",
+   "why": "the answer seen: the same water, side by side; the cut back to frame 0 is a match",
+   "feel": "He came in for me",
+   "beats": [
+    {
+     "at": "stand",
+     "what": "He turns to the man stepping in, palm open"
+    },
+    {
+     "at": "where we stand",
+     "what": "the tax collector stands beside Him"
+    }
+   ],
+   "tags": [
+    "answer",
+    "payoff"
+   ],
+   "intensity": 8,
+   "device": "comparison"
+  }
+ ]
+}

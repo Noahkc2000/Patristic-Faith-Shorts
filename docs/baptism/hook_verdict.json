@@ -1,0 +1,43 @@
+{
+ "_how": "Look at out/qa/baptism_opening_strip.jpg (top row 0 to 0.73 s, every 2nd frame; bottom row 0.8 to 1.9 s; each frame is 216 px wide: multiply by 5 for picture pixels). Answer as a stranger with a thumb on the screen. Only VERY ENGAGING passes.",
+ "frames": [
+  "7fffffac0c000000",
+  "ffffffec88000000",
+  "ffffff6808000000",
+  "ffffff6818000000"
+ ],
+ "happens": "John the Baptist is pouring river water from his cupped hands over a bowed man when he sees Jesus on the bank: at 0.7 s he dips, then straightens and draws back, his head turns to Jesus with his eyes wide, and the water breaks off in his hands.",
+ "mover": "John's face and head (the event is a face that changes because of someone): eyes lowered on the man he is baptizing, then head turned to Jesus, brows up, eyes open; the head also travels about 80 px left and 35 px up, and the stream of water under his hands stops",
+ "mover_from": [
+  100,
+  680,
+  620,
+  1160
+ ],
+ "mover_to": [
+  100,
+  680,
+  620,
+  1160
+ ],
+ "alive": "the last drops fall from his still-cupped hands (1.0 to 1.6 s), the bowed man lifts his streaming head and turns it toward the bank (1.4 to 2.0 s), the tax collector behind Jesus lowers his eyes, and from 1.24 s Jesus starts His first step toward the water, so the cut at 2.2 s lands inside His movement",
+ "face_change": "John: absorbed, eyes down on the man in the water (0 to 0.7 s), then startled recognition within about ten frames (0.75 to 1.1 s): head turned to Jesus, brows up, eyes wide, mouth shut",
+ "unfinished": "at 1 s John is frozen mid-baptism staring at the one man in the line every viewer knows, with the water still dripping from his hands: what will he do when Jesus reaches him? And the question over their heads (why was Jesus baptized?) has no answer yet",
+ "clear": "yes: John's head and hands are whole, between x 60 and x 660, in clear air against the grey sky and the reeds; nothing stands between his eyes and Jesus (the tax collector is behind and beside Him); the bowed man is below the hands; all of it is above y 1500 and left of YouTube's buttons. The question sits above the heads from y 268. The lower quarter is plain river, which is where YouTube's title lies",
+ "beats_best": "Joseph's opening (70.3 % stayed) is one close face whose eyes open. This one has the same kind of event, a face that changes, but with its cause in the same frame: a figure every Christian knows standing in a line of sinners, and the baptizer stopping in the middle of a baptism because he has seen Him. The question is on screen from frame 0 and the picture already shows it (the sinless one in the sinners' line). I judge it at least as strong as Joseph's. Honest limit: on our measured videos neither a bigger first-second movement nor a question on screen went with more viewers staying, so this is a craft judgement, not a prediction.",
+ "weakest": "the first 0.7 s is only water pouring before anything changes, and the event is a reaction, not an action: nothing flies, falls or enters. Jesus Himself stands still and small until His step at 1.24 s. A viewer who decides in the first half second sees a calm baptism under a question, and it is the question and the two known figures that must hold him until John's head turns",
+ "verdict": "VERY ENGAGING",
+ "_fields": {
+  "happens": "ONE sentence with a verb: what HAPPENS in the first second (cover the words; a zoom, a label, a thing hanging or a man standing is not an event)",
+  "mover": "what moves, e.g. \"the sling stone\"",
+  "mover_from": "its box on FRAME 0 in the finished 1080x1920 picture: [left, top, right, bottom]. If the event is a face changing: the face",
+  "mover_to": "its box at 1.0 s: [left, top, right, bottom] (the same box for a face)",
+  "alive": "what still moves between 1 s and 2 s besides the camera (a creep, a count, a second change). \"nothing\" is a fail",
+  "face_change": "whose face changes because of it and when (\"scorn to alarm at 0.4 s\"), or \"\" if none",
+  "unfinished": "what is NOT finished at 1 s: what the viewer waits to see",
+  "clear": "is the moving thing whole in frame, in clear air (nothing between it and what it acts on), outside YouTube's cover zones? Say what is behind it",
+  "beats_best": "beside the strip of the best opening so far (Joseph, 70.3 % stayed): would this one stop a thumb at least as well, and why",
+  "weakest": "the weakest thing still in it (there always is one; an empty answer is not honest)",
+  "verdict": "VERY ENGAGING | GOOD | NOT YET"
+ }
+}

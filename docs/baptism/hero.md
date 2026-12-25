@@ -1,18 +1,18 @@
 # baptism: the ONE hero moment, the ONE spectacle, the ONE hold-then-snap
 
-Planned at script time (2026-12-24). The times are the beat sheet's estimates (`docs/baptism/beats.md`); they are set to
-the real word times once the voice is recorded. Nothing here is built yet.
+Planned at script time (2026-12-24). The times are the real word times of the recorded voice (set 2026-12-24, stage 2).
+Nothing here is built yet.
 
-## The hero moment: He goes down under the sinners' water (beats 5 and 6, about 17.1 to 23.4 s)
-Lines: "Jesus steps into the water where they confessed their sins." Then about 2.4 s with no words.
+## The hero moment: He goes down under the sinners' water (beats 5 and 6, 16.60 to 22.20 s)
+Lines: "Jesus steps into the water where they confessed their sins." Then 2.3 s with no words (19.95 to 22.20 s).
 - **Why this one:** it is the action the story turns on. Everything before it is John trying to prevent it; everything
   after it is heaven's answer to it.
-- **Set-up (17.1 to 21.0 s, about 35 % of the moment):** the wide side view. He lays the blue cloak on the tamarisk,
+- **Set-up (16.6 to 19.95 s):** the wide side view. He lays the blue cloak on the tamarisk,
   steps out of His sandals, walks down the mud ramp and wades in to the waist beside John. Unhurried: a calm walk,
   16 to 19 frames a step, planned with the walk planner so the feet never slide.
-- **Action (21.0 to 22.0 s):** at the water line. John's hand rests on His shoulder; He bends His knees and goes straight
+- **Action (19.95 to 20.9 s):** at the water line. John's hand rests on His shoulder; He bends His knees and goes straight
   down; the water closes over His head. His eyes close as the water reaches His face. Eyes lead, then the head.
-- **Held result (22.0 to 23.4 s, 40 frames; the check asks for 24):** under the water. Dim green-brown, silt drifting,
+- **Held result (20.9 to 22.2 s, 39 frames; the check asks for 24):** under the water. Dim green-brown, silt drifting,
   His shape still, the grey light wavering above. The camera keeps a slow sink so the frame is never frozen.
 - **Second person:** John reacts 6 or more frames later and a different way: he does not look down at the water; his own
   eyes close and his lips press shut.
@@ -26,7 +26,7 @@ Lines: "Jesus steps into the water where they confessed their sins." Then about 
 - **Order follows the text:** He is baptized, THEN He comes up, THEN the heavens open (Matthew 3:16). Going right under
   the water is our staging; the text says only that He "went up from the water".
 
-## The spectacle: the heavens open (beat 7, ON the word "opens", about 24.0 s)
+## The spectacle: the heavens open (beat 7, ON the word "opens", 23.16 s)
 Recipe `lightReveal` from `src/fx/spectacle` (the only spectacle in the video).
 - **Plan:** `{kind: 'lightReveal', at: tl.at('opens'), why: 'the heavens were opened to him (Matthew 3:16)', holy: true}`.
 - **Why it earns the one slot:** the text itself names it; it is the turn of the story (He went down among sinners, and
@@ -48,8 +48,8 @@ Recipe `lightReveal` from `src/fx/spectacle` (the only spectacle in the video).
 - **Colour:** this is where the colour script turns from cold grey-green to gold (`docs/baptism/colour_script.json`).
 - **Check when built:** `checkSpectacle([plan], {dur, hero, busy})`; `npx tsx tools/qa_spectacle.ts`.
 
-## The hold-then-snap (beat 6 into beat 7, about 22.0 to 24.0 s)
-- **Hold, 22.0 to 23.4 s:** under the water; only silt and wavering light move; the sound is a muffled hush that thins
+## The hold-then-snap (beat 6 into beat 7, 20.9 to 23.16 s)
+- **Hold, 20.9 to 22.2 s:** under the water; only silt and wavering light move; the sound is a muffled hush that thins
   almost to nothing for the last 0.6 s (the room tone of the water stays).
 - **Snap, on "opens":** the fast thing is the LIGHT, never Him: the cloud tears and the shaft drops down the frame in
   about 5 frames, landing on the word. He rises calmly in the 0.8 s before it.

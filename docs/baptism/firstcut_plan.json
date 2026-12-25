@@ -1,0 +1,287 @@
+{
+ "verdict": "FIRST CUT ON THE PLAN: PASS",
+ "file": "docs/baptism/shots.json",
+ "plan_file": "",
+ "findings": [
+  [
+   "PASS",
+   "C1",
+   "the first cut (2.20 s, \"02 jesus gets in line\") keeps john: the shot goes CLOSER (the head is drawn 1.72 times as big)"
+  ],
+  [
+   "INFO",
+   "C4",
+   "of 12 planned cuts between shots with named people: 11 keep someone on screen (92 %), 1 return to people seen before, 0 bring only NEW people. LOG these beside the video's retention"
+  ]
+ ],
+ "cuts": [
+  {
+   "t": 2.2,
+   "shot": "02 jesus gets in line",
+   "kind": "keeps",
+   "keeps": [
+    "farmer",
+    "jesus",
+    "john",
+    "soldier",
+    "taxc"
+   ],
+   "before": [
+    "bowed",
+    "farmer",
+    "jesus",
+    "john",
+    "soldier",
+    "taxc"
+   ],
+   "after": [
+    "child",
+    "farmer",
+    "jesus",
+    "john",
+    "soldier",
+    "taxc",
+    "woman"
+   ],
+   "said": "Then Jesus gets in line, but Jesus has no sins to wash away.",
+   "off_before": [
+    "woman"
+   ]
+  },
+  {
+   "t": 4.2,
+   "shot": "03 empty hands",
+   "kind": "keeps",
+   "keeps": [
+    "jesus",
+    "soldier",
+    "taxc"
+   ],
+   "before": [
+    "child",
+    "farmer",
+    "jesus",
+    "soldier",
+    "taxc",
+    "woman"
+   ],
+   "after": [
+    "jesus",
+    "soldier",
+    "taxc"
+   ],
+   "said": "Then Jesus gets in line, but Jesus has no sins to wash away.",
+   "off_before": []
+  },
+  {
+   "t": 6.97,
+   "shot": "04 john bars the way",
+   "kind": "keeps",
+   "keeps": [
+    "jesus"
+   ],
+   "before": [
+    "jesus",
+    "soldier",
+    "taxc"
+   ],
+   "after": [
+    "jesus",
+    "john"
+   ],
+   "said": "Then Jesus gets in line, but Jesus has no sins to wash away.",
+   "off_before": []
+  },
+  {
+   "t": 12.47,
+   "shot": "05 allow it now",
+   "kind": "keeps",
+   "keeps": [
+    "jesus"
+   ],
+   "before": [
+    "jesus"
+   ],
+   "after": [
+    "jesus",
+    "john"
+   ],
+   "said": "But Jesus says, \"Allow it now.\"",
+   "off_before": []
+  },
+  {
+   "t": 15.07,
+   "shot": "06 john gives way",
+   "kind": "keeps",
+   "keeps": [
+    "jesus",
+    "john"
+   ],
+   "before": [
+    "jesus",
+    "john"
+   ],
+   "after": [
+    "jesus",
+    "john"
+   ],
+   "said": "So John allows it.",
+   "off_before": []
+  },
+  {
+   "t": 16.6,
+   "shot": "07 the cloak",
+   "kind": "keeps",
+   "keeps": [
+    "jesus"
+   ],
+   "before": [
+    "jesus",
+    "john"
+   ],
+   "after": [
+    "jesus"
+   ],
+   "said": "So John allows it.",
+   "off_before": []
+  },
+  {
+   "t": 17.57,
+   "shot": "08 into the water",
+   "kind": "keeps",
+   "keeps": [
+    "jesus"
+   ],
+   "before": [
+    "jesus"
+   ],
+   "after": [
+    "child",
+    "farmer",
+    "jesus",
+    "john",
+    "soldier",
+    "taxc",
+    "woman"
+   ],
+   "said": "Jesus steps into the water where they confessed their sins, but the sky opens.",
+   "off_before": []
+  },
+  {
+   "t": 19.97,
+   "shot": "09 goes down",
+   "kind": "keeps",
+   "keeps": [
+    "jesus",
+    "john"
+   ],
+   "before": [
+    "child",
+    "farmer",
+    "jesus",
+    "john",
+    "soldier",
+    "taxc",
+    "woman"
+   ],
+   "after": [
+    "jesus",
+    "john"
+   ],
+   "said": "Jesus steps into the water where they confessed their sins, but the sky opens.",
+   "off_before": []
+  },
+  {
+   "t": 20.9,
+   "shot": "10 under the water",
+   "kind": "keeps",
+   "keeps": [
+    "jesus"
+   ],
+   "before": [
+    "jesus",
+    "john"
+   ],
+   "after": [
+    "jesus"
+   ],
+   "said": "Jesus steps into the water where they confessed their sins, but the sky opens.",
+   "off_before": []
+  },
+  {
+   "t": 22.2,
+   "shot": "11 the sky opens",
+   "kind": "keeps",
+   "keeps": [
+    "jesus"
+   ],
+   "before": [
+    "jesus"
+   ],
+   "after": [
+    "jesus",
+    "john"
+   ],
+   "said": "Jesus steps into the water where they confessed their sins, but the sky opens.",
+   "off_before": []
+  },
+  {
+   "t": 24.03,
+   "shot": "12 the dove",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 25.23,
+   "shot": "13 my beloved son",
+   "kind": "to or from a shot with no named person"
+  },
+  {
+   "t": 29.37,
+   "shot": "14 light on the line",
+   "kind": "returns",
+   "keeps": [],
+   "before": [
+    "jesus",
+    "john"
+   ],
+   "after": [
+    "soldier",
+    "taxc",
+    "woman"
+   ],
+   "said": "Christians have long read it this way.",
+   "off_before": []
+  },
+  {
+   "t": 31.8,
+   "shot": "15 where we stand",
+   "kind": "keeps",
+   "keeps": [
+    "soldier",
+    "taxc",
+    "woman"
+   ],
+   "before": [
+    "soldier",
+    "taxc",
+    "woman"
+   ],
+   "after": [
+    "child",
+    "farmer",
+    "jesus",
+    "john",
+    "soldier",
+    "taxc",
+    "woman"
+   ],
+   "said": "Christians have long read it this way.",
+   "off_before": []
+  }
+ ],
+ "shots": 15,
+ "source": "table",
+ "new": [],
+ "keep_share": 91.7,
+ "measured_share": 100.0
+}

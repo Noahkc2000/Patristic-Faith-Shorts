@@ -83,6 +83,8 @@ import {FurnaceVideo, FurnaceOpenAlt, furnaceDuration} from './furnace/FurnaceVi
 import {NicholasVideo, nicholasDuration} from './nicholas/NicholasVideo';
 import {NicholasSetTest} from './nicholas/NicholasSetTest';
 import {NicholasThumb} from './nicholas/NicholasThumb';
+import {BaptismVideo, baptismDuration} from './baptism/BaptismVideo';
+import {BaptismSetTest} from './baptism/BaptismSetTest';
 import {CanaVideo, canaDuration} from './cana/CanaVideo';
 import {GoliathThumbV3} from './goliath/v3/GoliathThumbV3';
 import {GoliathVideoV4, goliathV4Duration, GoliathHookLab, GoliathV4Zones} from './goliath/v3/GoliathHookV4';
@@ -311,6 +313,8 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="NicholasSetTest" component={NicholasSetTest} durationInFrames={6} fps={FPS} width={W} height={H} />
     <Composition id="NicholasThumb" component={NicholasThumb} durationInFrames={3} fps={FPS} width={W} height={H} />
     <Composition id="NicholasVideo" component={NicholasVideo} durationInFrames={nicholasDuration} fps={FPS} width={W} height={H} defaultProps={{captions: true, sound: true, open: 'tiptoe' as const}} />
+    <Composition id="BaptismSetTest" component={BaptismSetTest} durationInFrames={9} fps={FPS} width={W} height={H} />
+    <Composition id="BaptismVideo" component={BaptismVideo} durationInFrames={baptismDuration} fps={FPS} width={W} height={H} defaultProps={{captions: true, sound: true, version: 1 as const}} />
     <Composition id="FurnaceOpenAlt" component={FurnaceOpenAlt} durationInFrames={75} fps={FPS} width={W} height={H} defaultProps={{v: 'rope' as const}} />
     <Composition id="CanaVideo" component={CanaVideo} durationInFrames={canaDuration} fps={FPS} width={W} height={H} />
     <Composition id="BrookHandTest" component={BrookHandTest} durationInFrames={1} fps={FPS} width={W} height={H} />

@@ -1,0 +1,665 @@
+{
+ "dur": 35,
+ "hookEnd": 1.8,
+ "cues": [
+  {
+   "id": "pour",
+   "at": 0,
+   "t": 0,
+   "slot": "pour",
+   "db": 8,
+   "dur": 1.5,
+   "fi": 0.012,
+   "fo": 0.08,
+   "env": [
+    [
+     0,
+     0.86
+    ],
+    [
+     0.05,
+     0.86
+    ],
+    [
+     0.1,
+     0.86
+    ],
+    [
+     0.15,
+     0.86
+    ],
+    [
+     0.2,
+     0.897
+    ],
+    [
+     0.25,
+     0.952
+    ],
+    [
+     0.3,
+     0.989
+    ],
+    [
+     0.35,
+     1
+    ],
+    [
+     0.4,
+     0.983
+    ],
+    [
+     0.45,
+     0.942
+    ],
+    [
+     0.5,
+     0.884
+    ],
+    [
+     0.55,
+     0.822
+    ],
+    [
+     0.6,
+     0.767
+    ],
+    [
+     0.65,
+     0.731
+    ],
+    [
+     0.7,
+     0.72
+    ],
+    [
+     0.75,
+     0.738
+    ],
+    [
+     0.8,
+     0.779
+    ],
+    [
+     0.85,
+     0.837
+    ],
+    [
+     0.9,
+     0.9
+    ],
+    [
+     0.95,
+     0.859
+    ],
+    [
+     1,
+     0.833
+    ],
+    [
+     1.05,
+     0.749
+    ],
+    [
+     1.1,
+     0.607
+    ],
+    [
+     1.15,
+     0.43
+    ],
+    [
+     1.2,
+     0.253
+    ],
+    [
+     1.25,
+     0.111
+    ],
+    [
+     1.3,
+     0.05
+    ],
+    [
+     1.35,
+     0.05
+    ],
+    [
+     1.4,
+     0.05
+    ],
+    [
+     1.45,
+     0.05
+    ],
+    [
+     1.5,
+     0.05
+    ]
+   ],
+   "seen": "river water falls from John's cupped hands on the bowed man; the hands stop at 0.76 to 1.2 s and the stream dies with them"
+  },
+  {
+   "id": "drips",
+   "at": 1,
+   "t": 1.85,
+   "slot": "drips",
+   "db": 17,
+   "dur": 0.85,
+   "fo": 0.2,
+   "seen": "the last drops leave John's hands and the bowed man's hair (held back until the hook sentence is over)"
+  },
+  {
+   "id": "edge1",
+   "at": 1.957,
+   "t": 1.957,
+   "slot": "mud",
+   "n": 1,
+   "db": 13,
+   "dur": 0.4,
+   "fo": 0.12,
+   "seen": "Jesus's step down the mud to the water's edge (planned footfall)"
+  },
+  {
+   "id": "edge2",
+   "at": 2.523,
+   "t": 2.523,
+   "slot": "mud",
+   "n": 2,
+   "db": 13,
+   "dur": 0.4,
+   "fo": 0.12,
+   "seen": "Jesus's step down the mud to the water's edge (planned footfall)"
+  },
+  {
+   "id": "edge3",
+   "at": 3.24,
+   "t": 3.24,
+   "slot": "mud",
+   "n": 1,
+   "db": 13,
+   "dur": 0.4,
+   "fo": 0.12,
+   "seen": "Jesus's step down the mud to the water's edge (planned footfall)"
+  },
+  {
+   "id": "handUp",
+   "at": 7.405,
+   "t": 7.445,
+   "slot": "runoff",
+   "db": 7,
+   "dur": 1.5,
+   "fo": 0.4,
+   "seen": "John's dripping hand comes up between them: water runs off the forearm"
+  },
+  {
+   "id": "armDown",
+   "at": 13.995,
+   "t": 14.055,
+   "slot": "cloth",
+   "n": 1,
+   "db": 10,
+   "dur": 0.75,
+   "fo": 0.25,
+   "seen": "Jesus lowers John's wrist: wet hair cloth and wool as the arm comes down"
+  },
+  {
+   "id": "cloak",
+   "at": 16.599999999999998,
+   "t": 16.619999999999997,
+   "slot": "cloak",
+   "db": 8.5,
+   "dur": 0.75,
+   "fo": 0.3,
+   "seen": "the blue cloak is laid over the tamarisk limb and settles"
+  },
+  {
+   "id": "wade1",
+   "at": 17.783,
+   "t": 17.783,
+   "slot": "wade",
+   "n": 1,
+   "db": 9,
+   "dur": 0.95,
+   "fo": 0.4,
+   "seen": "Jesus wades in: each planned footfall pushes the water"
+  },
+  {
+   "id": "wade2",
+   "at": 18.333,
+   "t": 18.333,
+   "slot": "wade",
+   "n": 2,
+   "db": 9,
+   "dur": 0.95,
+   "fo": 0.4,
+   "seen": "Jesus wades in: each planned footfall pushes the water"
+  },
+  {
+   "id": "wade3",
+   "at": 18.85,
+   "t": 18.85,
+   "slot": "wade",
+   "n": 3,
+   "db": 9,
+   "dur": 0.95,
+   "fo": 0.4,
+   "seen": "Jesus wades in: each planned footfall pushes the water"
+  },
+  {
+   "id": "wade4",
+   "at": 19.417,
+   "t": 19.417,
+   "slot": "wade",
+   "n": 4,
+   "db": 18,
+   "dur": 0.55,
+   "fo": 0.4,
+   "seen": "Jesus wades in: each planned footfall pushes the water"
+  },
+  {
+   "id": "under",
+   "at": 19.97,
+   "t": 19.98,
+   "slot": "body",
+   "db": 10,
+   "dur": 0.9900000000000024,
+   "fi": 0.12,
+   "fo": 0.1,
+   "seen": "He goes down under John's hand: a body lowered into water, no splash"
+  },
+  {
+   "id": "closes",
+   "at": 20.758333333333287,
+   "t": 20.76833333333329,
+   "slot": "swallow",
+   "db": 10,
+   "dur": 0.7,
+   "fi": 0.02,
+   "fo": 0.35,
+   "seen": "the water closes over His head"
+  },
+  {
+   "id": "bubble",
+   "at": 21.37,
+   "t": 21.380000000000003,
+   "slot": "bubble",
+   "db": 16,
+   "dur": 0.4,
+   "fo": 0.2,
+   "lp": 1200,
+   "seen": "the last small bubbles rise"
+  },
+  {
+   "id": "rise",
+   "at": 22.2,
+   "t": 22.22,
+   "slot": "surface",
+   "db": 9,
+   "dur": 0.6,
+   "fi": 0.03,
+   "fo": 0.3,
+   "seen": "He comes up through the surface"
+  },
+  {
+   "id": "streams",
+   "at": 22.3,
+   "t": 22.439999999999998,
+   "slot": "stream",
+   "db": 15,
+   "dur": 1.75,
+   "fi": 0.1,
+   "fo": 0.8,
+   "seen": "water streams from His hair and shoulders, then thins"
+  },
+  {
+   "id": "wing1",
+   "at": 24.253,
+   "t": 24.263,
+   "slot": "wing",
+   "n": 1,
+   "db": 7,
+   "dur": 0.2,
+   "fi": 0.02,
+   "fo": 0.09,
+   "pan": 0.2,
+   "seen": "a downstroke of the dove's wings"
+  },
+  {
+   "id": "wing2",
+   "at": 24.67,
+   "t": 24.680000000000003,
+   "slot": "wing",
+   "n": 2,
+   "db": 7,
+   "dur": 0.2,
+   "fi": 0.02,
+   "fo": 0.09,
+   "pan": 0.2,
+   "seen": "a downstroke of the dove's wings"
+  },
+  {
+   "id": "wing3",
+   "at": 25.012,
+   "t": 25.022000000000002,
+   "slot": "wing",
+   "n": 1,
+   "db": 11,
+   "dur": 0.2,
+   "fi": 0.02,
+   "fo": 0.09,
+   "pan": 0.2,
+   "seen": "a downstroke of the dove's wings"
+  },
+  {
+   "id": "bank1",
+   "at": 32.3,
+   "t": 32.3,
+   "slot": "mud",
+   "n": 1,
+   "db": 12,
+   "dur": 0.35,
+   "fo": 0.12,
+   "pan": 0.2,
+   "seen": "the tax collector comes down the bank (planned footfall)"
+  },
+  {
+   "id": "bank2",
+   "at": 32.917,
+   "t": 32.917,
+   "slot": "mud",
+   "n": 2,
+   "db": 12,
+   "dur": 0.35,
+   "fo": 0.12,
+   "pan": 0.2,
+   "seen": "the tax collector comes down the bank (planned footfall)"
+  },
+  {
+   "id": "bank3",
+   "at": 33.533,
+   "t": 33.533,
+   "slot": "mud",
+   "n": 1,
+   "db": 12,
+   "dur": 0.35,
+   "fo": 0.12,
+   "pan": 0.2,
+   "seen": "the tax collector comes down the bank (planned footfall)"
+  },
+  {
+   "id": "foot1",
+   "at": 34.133,
+   "t": 34.133,
+   "slot": "wade",
+   "n": 2,
+   "db": 16,
+   "dur": 0.9,
+   "fo": 0.35,
+   "pan": 0.2,
+   "seen": "the tax collector steps down into the water beside Jesus"
+  },
+  {
+   "id": "foot2",
+   "at": 34.8,
+   "t": 34.8,
+   "slot": "wade",
+   "n": 3,
+   "db": 16,
+   "dur": 0.9,
+   "fo": 0.35,
+   "pan": 0.2,
+   "seen": "the tax collector steps down into the water beside Jesus"
+  }
+ ],
+ "beds": [
+  {
+   "slot": "bed.ripples",
+   "from": 1.82,
+   "to": 20.92,
+   "db": 20,
+   "xf": 0.4,
+   "what": "the slow river: small ripples at the bank"
+  },
+  {
+   "slot": "bed.river",
+   "from": 1.82,
+   "to": 20.92,
+   "db": 25,
+   "xf": 0.4,
+   "what": "the moving river, farther out"
+  },
+  {
+   "slot": "bed.reeds",
+   "from": 1.82,
+   "to": 20.92,
+   "db": 26,
+   "xf": 0.6,
+   "what": "a light cold wind in reeds and grass"
+  },
+  {
+   "slot": "bed.voices",
+   "from": 4.2,
+   "to": 17.5,
+   "db": 30,
+   "xf": 0.7,
+   "lp": 1700,
+   "pan": 0.25,
+   "what": "a few low voices far back on the bank (before the turn only)"
+  },
+  {
+   "slot": "bed.under",
+   "from": 20.92,
+   "to": 22.2,
+   "db": 18,
+   "xf": 0.09,
+   "lp": 900,
+   "what": "under the water: the same river, muffled"
+  },
+  {
+   "slot": "bed.ripples",
+   "from": 22.2,
+   "to": 35,
+   "db": 20,
+   "xf": 0.12,
+   "what": "the river comes back, clear and near"
+  },
+  {
+   "slot": "bed.river",
+   "from": 22.2,
+   "to": 35,
+   "db": 25,
+   "xf": 0.12,
+   "what": "the moving river"
+  },
+  {
+   "slot": "bed.reeds",
+   "from": 22.2,
+   "to": 23.16,
+   "db": 27,
+   "xf": 0.35,
+   "what": "the wind; it eases as the sky opens"
+  },
+  {
+   "slot": "bed.reeds",
+   "from": 29.35,
+   "to": 35,
+   "db": 31,
+   "xf": 0.8,
+   "what": "a breath of wind in the reeds in the new light"
+  }
+ ],
+ "bedShape": [
+  [
+   0,
+   0
+  ],
+  [
+   21.5,
+   0
+  ],
+  [
+   21.75,
+   -7
+  ],
+  [
+   22.169999999999998,
+   -9
+  ],
+  [
+   22.3,
+   -3
+  ],
+  [
+   23.16,
+   0
+  ],
+  [
+   27.755,
+   0
+  ],
+  [
+   27.925,
+   -4
+  ],
+  [
+   28.154999999999998,
+   -4
+  ],
+  [
+   28.355,
+   0
+  ],
+  [
+   31.45,
+   0
+  ],
+  [
+   31.700000000000003,
+   -5
+  ],
+  [
+   32.1,
+   -5
+  ],
+  [
+   32.26,
+   -3
+  ],
+  [
+   33.9,
+   -3
+  ],
+  [
+   34.14,
+   -7
+  ],
+  [
+   34.5,
+   -7
+  ],
+  [
+   35,
+   -3
+  ]
+ ],
+ "score": {
+  "file": "public/sfx_lib/scores/baptism_score_v2.mp3",
+  "onset": 26.6,
+  "lands": 23.2,
+  "shape": [
+   [
+    0,
+    -34
+   ],
+   [
+    1.8,
+    -34
+   ],
+   [
+    2.6999999999999997,
+    -8
+   ],
+   [
+    4.2,
+    -3
+   ],
+   [
+    6.949999999999999,
+    0
+   ],
+   [
+    17.5,
+    0
+   ],
+   [
+    19.95,
+    -2
+   ],
+   [
+    20.92,
+    -14
+   ],
+   [
+    23.06,
+    -14
+   ],
+   [
+    23.41,
+    0
+   ],
+   [
+    27.345,
+    0
+   ],
+   [
+    27.884999999999998,
+    -11
+   ],
+   [
+    28.125,
+    -11
+   ],
+   [
+    28.425,
+    -4
+   ],
+   [
+    29.125,
+    0
+   ],
+   [
+    29.35,
+    0
+   ],
+   [
+    31.25,
+    -1
+   ],
+   [
+    32,
+    -8
+   ],
+   [
+    33.2,
+    -6
+   ],
+   [
+    33.9,
+    -6
+   ],
+   [
+    34.14,
+    -9
+   ],
+   [
+    34.54,
+    -9
+   ],
+   [
+    35,
+    -6
+   ]
+  ]
+ }
+}

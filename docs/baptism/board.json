@@ -4,7 +4,7 @@
  "rows": [
   {
    "i": 1,
-   "t": 0.1,
+   "t": 0.16,
    "line": "John baptizes sinners.",
    "rung": "literal",
    "picture": "John, waist-deep in the brown Jordan, pours water over a bowed man",
@@ -13,7 +13,7 @@
   },
   {
    "i": 2,
-   "t": 1.3,
+   "t": 2.28,
    "line": "Then Jesus gets in line.",
    "rung": "comparison",
    "picture": "Jesus, upright and in colour, among bowed earth-coloured people at the water",
@@ -22,7 +22,7 @@
   },
   {
    "i": 3,
-   "t": 3.2,
+   "t": 4.33,
    "line": "But Jesus has no sins to wash away.",
    "rung": "evidence",
    "picture": "Jesus's open empty hands; the guess struck through; WITHOUT SIN, Hebrews 4:15",
@@ -31,7 +31,7 @@
   },
   {
    "i": 4,
-   "t": 6.3,
+   "t": 7.23,
    "line": "John tries to stop him.",
    "rung": "literal",
    "picture": "John's dripping palm rises between them and bars the way",
@@ -40,7 +40,7 @@
   },
   {
    "i": 5,
-   "t": 8.2,
+   "t": 8.79,
    "line": "\"I need to be baptized by you, and you come to me?\"",
    "rung": "evidence",
    "picture": "the verse card Matthew 3:14 lighting; John's hand turns to his chest",
@@ -49,7 +49,7 @@
   },
   {
    "i": 6,
-   "t": 12.8,
+   "t": 12.47,
    "line": "But Jesus says, \"Allow it now.\"",
    "rung": "literal",
    "picture": "Jesus's hand closes lightly on John's raised wrist and lowers it",
@@ -68,7 +68,7 @@
   },
   {
    "i": 8,
-   "t": 16.6,
+   "t": 16.77,
    "line": "Jesus steps into the water where they confessed their sins.",
    "rung": "metaphor",
    "picture": "Jesus wades into water still clouded with the mud the others stirred up",
@@ -77,7 +77,7 @@
   },
   {
    "i": 9,
-   "t": 20.4,
+   "t": 22.24,
    "line": "But the sky opens.",
    "rung": "literal",
    "picture": "the grey cloud tears open; gold light falls on the river",
@@ -86,7 +86,7 @@
   },
   {
    "i": 10,
-   "t": 21.9,
+   "t": 24.05,
    "line": "A voice says, \"This is my beloved Son, with whom I am well pleased.\"",
    "rung": "literal",
    "picture": "a white dove comes down the light toward Jesus's shoulder; the light swells",
@@ -96,7 +96,7 @@
   },
   {
    "i": 11,
-   "t": 27.3,
+   "t": 29.51,
    "line": "Christians have long read it this way.",
    "rung": "comparison",
    "picture": "the first picture again: Jesus now stands where the bowed man knelt",
@@ -105,7 +105,7 @@
   },
   {
    "i": 12,
-   "t": 30.0,
+   "t": 32.1,
    "line": "He went in to stand where we stand.",
    "rung": "example",
    "picture": "a tax collector steps into the water beside Jesus: two men side by side",

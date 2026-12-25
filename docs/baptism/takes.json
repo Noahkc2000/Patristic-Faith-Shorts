@@ -1,0 +1,84 @@
+{
+ "base": "baptism_a",
+ "pick": [
+  "baptism_a",
+  "baptism_a",
+  "baptism_a",
+  "baptism_a",
+  "baptism_a",
+  "baptism_a",
+  "baptism_a",
+  "baptism_a"
+ ],
+ "unclean": [],
+ "takes": [
+  {
+   "name": "baptism_a",
+   "total": 88.8,
+   "lines": [
+    {
+     "score": 85.6,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 0.16,
+     "end": 4.18
+    },
+    {
+     "score": 90.8,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 4.84,
+     "end": 7.32
+    },
+    {
+     "score": 90.3,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 8.0,
+     "end": 13.02
+    },
+    {
+     "score": 86.4,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 13.62,
+     "end": 17.74
+    },
+    {
+     "score": 86.0,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 18.38,
+     "end": 21.52
+    },
+    {
+     "score": 96.7,
+     "flags": [],
+     "start": 22.1,
+     "end": 29.06
+    },
+    {
+     "score": 85.4,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 29.8,
+     "end": 31.76
+    },
+    {
+     "score": 89.1,
+     "flags": [
+      "DEAD AIR"
+     ],
+     "start": 33.24,
+     "end": 35.66
+    }
+   ]
+  }
+ ]
+}

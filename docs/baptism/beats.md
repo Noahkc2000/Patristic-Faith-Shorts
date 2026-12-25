@@ -4,8 +4,8 @@ Format and every allowed word: .claude/skills/christian-storytelling-master/refe
 Check: python tools/qa_story.py baptism
 
 Idea 2 of docs/VIDEO_IDEAS_TOP50_2027.md. For the feast of the baptism (6 January in the East, 10 January 2027 in the
-West): up by about Tuesday 5 January 2027. The times below are estimates at 157 words a minute (the voice is not
-recorded yet). Spelling: "baptized" with a z everywhere (most viewers are American, and the public-domain Bible we quote,
+West): up by about Tuesday 5 January 2027. The times below are the recorded voice's times
+(src/data/baptism_words.json, voice public/audio/baptism.mp3, 2026-12-24). Spelling: "baptized" with a z everywhere (most viewers are American, and the public-domain Bible we quote,
 the World English Bible, spells it so).
 
 THE ONE CHANGE THIS UPLOAD TESTS: the answer is the last line, then the video stops. No wrap-up, no second question.
@@ -26,7 +26,7 @@ What is Scripture and what is ours, in one place:
 ## THE SPINE
 - video: baptism
 - title: Jesus Had No Sins. So Why Was He Baptized?
-- length: 36.8
+- length: 35.0
 - message: Jesus had no sins of his own, and he still chose to be baptized among sinners: he took his place with us.
 - question: WHY WAS JESUS BAPTIZED?
 - tension: gap
@@ -44,7 +44,7 @@ What is Scripture and what is ours, in one place:
 ## THE BEATS
 
 ### B01 · THE HOOK
-[TIME / BEAT] 0.00-3.20
+[TIME / BEAT] 0.00-4.20
 - link: HOOK
 - opens: what is HE doing in that line?
 [VOICEOVER]
@@ -53,11 +53,11 @@ John baptizes sinners. Then Jesus gets in line.
 - read: quick and plain; a small stop after "sinners"
 [2D VISUAL & CHARACTER ACTING]
 - frame0: John the Baptist, waist-deep in the brown-green Jordan, pouring river water from his cupped hands over a bowed man's head: John and the falling water are the light, sharp things in the frame, against dark wet reeds and a grey bank; on the bank behind them a line of plain, earth-coloured people comes down to the water, and the next one in line is Jesus, the only strong colour in the picture (dark red and blue). The water is already falling.
-- shot: MS two-shot, side-on and low at the water line, a slow truck with reed stems passing the lens (picture A). At 1.45 s, ON "Then", a cut to picture B: closer on Jesus at the water's edge from the river side, eyes at about 36 % of the height, John's wet shoulder soft at the left edge. The cut keeps both men the video opened on.
+- shot: MS two-shot, side-on and low at the water line, a slow truck with reed stems passing the lens (picture A). At 2.20 s, just before "Then", a cut to picture B (the first cut): closer on Jesus at the water's edge from the river side, eyes at about 36 % of the height, John's wet shoulder soft at the left edge. The cut keeps both men the video opened on.
 - seen: the water runs off the bowed man's hair; John lifts his eyes over the man to the line and his hands stop in the air, still dripping; in picture B Jesus takes the last step down to the water's edge between a tax collector and a soldier, who look at the ground.
 - acting: John: solemn at his work, then his eyes lift, his head follows a moment later, his brows rise a little and his pouring hands stop half open (he knows who this is). Jesus: peaceful and strong, head level, eyes on the river; His right hand already at the fold of the blue cloak on His shoulder. The bowed man: both hands pressed to his chest. The tax collector: head down, one hand shut round the strings of his coin bag. The soldier: helmet under his arm, eyes down.
 - contrast: one figure in colour / a line of earth colours; every head bowed / one head level
-- text: the headline WHY WAS JESUS BAPTIZED? from frame 0, in two lines, starting at y 260, between x 90 and x 990 (the question; it is not line 1 again). From 1.5 s the small line TO BE FORGIVEN? under it. Word captions wait until 3.2 s.
+- text: the headline WHY WAS JESUS BAPTIZED? from frame 0, in two lines, starting at y 260, between x 90 and x 990 (the question; it is not line 1 again). From 1.5 s the small line TO BE FORGIVEN? under it. Word captions wait until 4.20 s.
 - holy: Jesus, John
 [SFX & PACING]
 - pace: FAST
@@ -65,10 +65,10 @@ John baptizes sinners. Then Jesus gets in line.
 - silence: none
 
 ### B02 · NO SINS
-[TIME / BEAT] 3.20-6.40
+[TIME / BEAT] 4.20-6.95
 - link: BUT (everyone in that line came to confess sins, and he has none)
 - plants: STAKE
-- pays: PROOF (the guess TO BE FORGIVEN? is struck through; WITHOUT SIN, Hebrews 4:15, is on screen by about 4.6 s)
+- pays: PROOF (the guess TO BE FORGIVEN? is struck through; WITHOUT SIN, Hebrews 4:15, is on screen by about 5.7 s)
 - opens: then why is he there?
 [VOICEOVER]
 But Jesus has no sins to wash away.
@@ -79,7 +79,7 @@ But Jesus has no sins to wash away.
 - seen: along the line each person carries what they came to confess: the tax collector's coin bag, the soldier's sword belt hanging open in his fist, a woman who cannot lift her eyes; then Jesus, with empty hands, looking at the water
 - acting: Jesus: peaceful, head level, His hands open and empty at His sides. The tax collector: his fist tightens on the bag. The soldier: his thumb rubs the sword belt. The woman: one hand over her mouth.
 - contrast: full, shut hands / His open, empty hands
-- text: the line TO BE FORGIVEN? is struck through ON "no sins"; then the label WITHOUT SIN · HEBREWS 4:15 in its place (32 px capitals, left of x 870)
+- text: the line TO BE FORGIVEN? is struck through ON "no sins" (about 5.4 s); then the label WITHOUT SIN · HEBREWS 4:15 in its place (32 px capitals, left of x 870)
 - holy: Jesus
 [SFX & PACING]
 - pace: FAST
@@ -87,10 +87,10 @@ But Jesus has no sins to wash away.
 - silence: none
 
 ### B03 · JOHN SAYS NO
-[TIME / BEAT] 6.40-13.00
+[TIME / BEAT] 6.95-12.35
 - link: THEREFORE (John knows who he is, so John will not do it)
 - plants: WANT
-- pays: INSIGHT (John himself tried to refuse: Matthew 3:14, on the verse card from 6.4 s)
+- pays: INSIGHT (John himself tried to refuse: Matthew 3:14, on the verse card from 6.95 s)
 - opens: will John refuse him?
 [VOICEOVER]
 John tries to stop him.
@@ -109,7 +109,7 @@ John tries to stop him.
 - silence: none
 
 ### B04 · ALLOW IT
-[TIME / BEAT] 13.00-17.10
+[TIME / BEAT] 12.35-16.60
 - link: BUT (Jesus does not argue about who is greater; he asks to be let in)
 - pays: STEP (will John refuse him? No: John allows it, Matthew 3:15)
 - opens: what will he do in that water?
@@ -131,7 +131,7 @@ So John allows it.
 - silence: none
 
 ### B05 · THE SAME WATER
-[TIME / BEAT] 17.10-21.00
+[TIME / BEAT] 16.60-19.95
 - link: THEREFORE (the way is open, so he goes where all the others went)
 - pays: INSIGHT (this is the water where the others confessed their sins: Matthew 3:6)
 - holds: why was Jesus baptized?
@@ -152,7 +152,7 @@ Jesus steps into the water where they confessed their sins.
 - silence: none
 
 ### B06 · UNDER
-[TIME / BEAT] 21.00-23.40
+[TIME / BEAT] 19.95-22.20
 - link: THEREFORE (he asked for their baptism, so he goes under like every one of them)
 [VOICEOVER]
 - adds: SILENT (the picture and the river carry it)
@@ -164,12 +164,12 @@ Jesus steps into the water where they confessed their sins.
 - text: none
 - holy: Jesus, John
 [SFX & PACING]
-- pace: HOLD (about 1.4 s under the water where only silt and light move; it sets up the sky opening)
+- pace: HOLD (about 1.3 s under the water where only silt and light move; it sets up the sky opening)
 - sound: the water closes over the sound of the bank: the river and the voices become one low, muffled hush; the score stops
 - silence: 0.6 s before "But the sky opens" (the hush thins almost to nothing; the room tone of the water stays)
 
 ### B07 · THE SKY OPENS
-[TIME / BEAT] 23.40-30.30
+[TIME / BEAT] 22.20-29.35
 - link: BUT (he went down among sinners, and heaven names him the Son)
 - turn: yes
 - pays: REVEAL (the sky opens over the sinners' river; a voice calls Him the beloved Son: Matthew 3:16 to 17)
@@ -192,7 +192,7 @@ A voice says, "This is my beloved Son, with whom I am well pleased."
 - silence: none
 
 ### B08 · THE ANSWER
-[TIME / BEAT] 30.30-36.80
+[TIME / BEAT] 29.35-35.00
 - link: THEREFORE (no sin of his own took him into that water, so he went in for the people in it)
 - pays: MAIN (to stand where we stand)
 [VOICEOVER]
