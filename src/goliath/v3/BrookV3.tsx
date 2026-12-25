@@ -10,7 +10,7 @@
    carries it dripping to the bag and lets it drop in. Five times, counted. Pure function of time; seeded; no Math.random. */
 import React from 'react';
 import {AbsoluteFill} from 'remotion';
-import {Label, Stamp, Wrap, clamp, lerp, smooth} from '../../joseph/JosephScenes';
+import {GOLD_L, Label, Wrap, clamp, lerp, smooth} from '../../joseph/JosephScenes';
 import {TRUE_HANDS, blendPose, drawTrueHand, prep, type HandPose3, type TrueHandKind} from '../../characters/HandModel';
 import {ShotProps, T} from '../goliathTimes';
 import {RecutLook} from './GoliathKitV3';
@@ -703,7 +703,8 @@ export const B10V3: React.FC<ShotProps & {thumb?: {reflect?: React.ReactNode}}> 
           </g>
           {!thumb && <Label x={540} y={430} text={`${Math.max(1, count)}`} size={190} color="#FFD93B" t={t} at={DROP[0]} />}
           {!thumb && <Label x={540} y={560} text="SMOOTH STONES" size={54} color="#FFFFFF" t={t} at={T.five} />}
-          {!thumb && <Stamp text="1 SAMUEL 17:40" t={t} at={T.stones - 0.2} y={650} />}
+          {/* hook 8: the re-cut's reference starts right of x 90, the left edge of the glass on the widest phones */}
+          {!thumb && <Label x={recut ? 122 : 70} y={650} text="1 SAMUEL 17:40" size={40} color={GOLD_L} t={t} at={T.stones - 0.2} anchor="start" />}
         </svg>
       </AbsoluteFill>
     </Wrap>

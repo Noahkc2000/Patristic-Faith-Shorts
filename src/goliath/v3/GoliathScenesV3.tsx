@@ -18,7 +18,7 @@ import {Look} from '../../characters/Person';
 import {jarHold, rigProps} from '../../engine/hands/TwoHands';
 import {BreadBundle, GiantSpear, HangingSling, HelmetProp, Ledger, RoundShield, Sling, Staff, Stone} from '../GoliathSets';
 import {BEARER, DAVID, DAVID_ARMED, GOLIATH, SAUL, SOLDIERS} from '../GoliathCast';
-import {FONT, Label, SERIF, Stamp} from '../../joseph/JosephScenes';
+import {FONT, GOLD_L, Label, SERIF, Stamp} from '../../joseph/JosephScenes';
 import {PovHand} from '../../war/WarScenes';
 import {BEARER_AT, DAV, DAV_LIFE, Frame3D, GOL, GOL_LIFE, H_BEARER, H_DAV, H_GOL, H_SAUL, H_SOLDIER, P2, Rig3, SAUL_LIFE, SAUL_LIFE_R, DAV_LIFE_R, SOLD_LIFE, SUN, T, WIND,
   armyChars, placedMen, at3, bodyAt, clamp, distFor, easeIn, easeOut, eyeM, filmEase, frameFig, hero, lerp, lookCam, mannFor, on, sineEase, smooth, golLook, GOL_TRUE} from './GoliathKitV3';
@@ -223,7 +223,8 @@ export const B4: React.FC<ShotProps> = ({t}) => {
       return k > 0.01 ? <ellipse cx={x - 10 * s} cy={y - 655 * s} rx={150 * s} ry={70 * s} fill="none" stroke="#FFD93B" strokeWidth={10} opacity={k} /> : null;
     }}), bearerChar(cam, t, B1_BEARER, {turn: 0.4}), ...armyChars(cam, t, {israel: false})]} seed="v3b4">
       <Svg>
-        <Ledger t={t} x={36} y={690} w={520} title="GOLIATH'S GEAR" at={T.helmet - 0.12} source="1 Samuel 17:5–7" solid={1}
+        {/* the re-cut (hook 8): every word starts right of x 90, the left edge of the glass on tall phones */}
+        <Ledger t={t} {...(GOL_TRUE.gear ? {x: 80, w: 476, titleSize: 43, pad: 24} : {x: 36, w: 520})} y={690} title="GOLIATH'S GEAR" at={T.helmet - 0.12} source="1 Samuel 17:5–7" solid={1}
           rows={[{label: 'COAT', value: '125 LB', at: T.helmet - 0.05, hot: true}, {label: 'HELMET', value: 'BRONZE', at: T.helmetW}, {label: 'SPEAR TIP', value: '15 LB', at: T.fifteen, hot: true}]} />
       </Svg>
     </Frame3D>
@@ -533,7 +534,7 @@ export const B12: React.FC<ShotProps> = ({t}) => {
     <Frame3D cam={cam} t={t} seed="v3b12" grade="trial" chars={[goliathChar(cam, t, GOL_C, {hands: {l: REST_SPEAR.l, r: hand}, turn: 0.35}), ...armyChars(cam, t, {israel: false})]}
       focus={{back: 2.2, chars: (_d, id) => (id === 'goliath' ? 0 : 2.2)}}>
       {q > 0.01 && (
-        <div style={{position: 'absolute', left: 80, top: 1130, width: 920, opacity: q, transform: `translateY(${(1 - q) * 30}px)`, textAlign: 'center'}}>
+        <div style={{position: 'absolute', ...(GOL_TRUE.gear ? {left: 90, width: 780} : {left: 80, width: 920}) /* hook 8: ends at x 870, clear of the button column */, top: 1130, opacity: q, transform: `translateY(${(1 - q) * 30}px)`, textAlign: 'center'}}>
           <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: '84px', color: '#FFFFFF', textShadow: '0 5px 0 #16110C, 4px 0 0 #16110C, -4px 0 0 #16110C, 0 -4px 0 #16110C, 0 8px 14px rgba(0,0,0,0.5)'}}>
             “AM I A <span style={{color: '#FFD93B'}}>DOG</span>, THAT YOU COME AT ME WITH <span style={{color: '#FFD93B'}}>STICKS</span>?”</div>
           <div style={{marginTop: 12, fontFamily: SERIF, fontStyle: 'italic', fontSize: 40, color: '#FFE9B0', textShadow: '0 3px 6px #000'}}>Goliath · 1 Samuel 17:43</div>
@@ -606,7 +607,12 @@ export const B13b: React.FC<ShotProps> = ({t}) => {
   const dav = hero('david', DAV.X, DAV.Z, H_DAV, (x, y, s) => <DavidSlinger x={x} y={y} s={s} t={t} w0={W0} />, {cam});
   return (
     <Frame3D cam={cam} t={t} seed="v3b13b" grade="revelation" chars={[dav, ...armyChars(cam, t)]} focus={{back: 2, chars: (_d, id) => (id === 'david' ? 0 : 2)}}>
-      <Svg><Label x={540} y={1060} text="A WEAPON OF WAR" size={86} color="#FFD93B" t={t} at={T.nostick - 0.05} /></Svg>
+      <Svg>
+        {/* hook 8: two lines on his tunic at the same size, clear of the sling and of YouTube's button column */}
+        {GOL_TRUE.gear
+          ? <><Label x={454} y={985} text="A WEAPON" size={86} color="#FFD93B" t={t} at={T.nostick - 0.05} /><Label x={454} y={1080} text="OF WAR" size={86} color="#FFD93B" t={t} at={T.nostick + 0.12} /></>
+          : <Label x={540} y={1060} text="A WEAPON OF WAR" size={86} color="#FFD93B" t={t} at={T.nostick - 0.05} />}
+      </Svg>
     </Frame3D>
   );
 };
@@ -769,7 +775,7 @@ export const B16b: React.FC<ShotProps> = ({t}) => {
           </g>
         )}
         {ring > 0.01 && <ellipse cx={fh[0]} cy={fh[1]} rx={rx * (1.5 + 0.3 * (1 - ring))} ry={ry * (1.7 + 0.3 * (1 - ring))} fill="none" stroke="#FF4D4D" strokeWidth={9} opacity={ring} />}
-        <Label x={540} y={1080} text="EXCEPT HERE" size={104} color="#FFD93B" t={t} at={T.bare} />
+        <Label x={GOL_TRUE.gear ? 480 : 540} y={1080} text="EXCEPT HERE" size={GOL_TRUE.gear ? 98 : 104} color="#FFD93B" t={t} at={T.bare} />
       </Svg>
     </Frame3D>
   );
@@ -1067,9 +1073,10 @@ export const B21: React.FC<ShotProps> = ({t}) => {
   return (
     <Frame3D cam={cam} t={t} seed="v3b21" grade="revelation" close light={WARM} chars={[dav, ...armyChars(cam, t)]} focus={{back: 3, chars: (_d, id) => (id === 'david' ? 0 : 3)}}>
       <Svg>
-        <Label x={540} y={1230} text="THE BATTLE" size={104} color="#FFFFFF" t={t} at={T.battle + 0.03} />
-        <Label x={540} y={1345} text="IS THE LORD'S" size={104} color="#FFD93B" t={t} at={T.lords - 0.25} />
-        <Stamp text="1 SAMUEL 17:47" t={t} at={T.lords} y={1435} />
+        {/* hook 8: both lines end left of x 870 (YouTube's button column), the reference starts right of x 90 */}
+        <Label x={GOL_TRUE.gear ? 480 : 540} y={1230} text="THE BATTLE" size={GOL_TRUE.gear ? 98 : 104} color="#FFFFFF" t={t} at={T.battle + 0.03} />
+        <Label x={GOL_TRUE.gear ? 480 : 540} y={1345} text="IS THE LORD'S" size={GOL_TRUE.gear ? 98 : 104} color="#FFD93B" t={t} at={T.lords - 0.25} />
+        <Label x={GOL_TRUE.gear ? 106 : 70} y={1435} text="1 SAMUEL 17:47" size={40} color={GOLD_L} t={t} at={T.lords} anchor="start" />
       </Svg>
     </Frame3D>
   );

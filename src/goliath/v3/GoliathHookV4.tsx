@@ -14,6 +14,7 @@
    Goliath is not a holy figure, so the freeze, the alarm face and the eye-snap are allowed; David is not in these shots.
    Nothing here changes GoliathScenesV3.tsx, so every frame from 6.65 s on is the published picture. */
 import React from 'react';
+import * as THREE from 'three';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {FPS, FONT as THEME_FONT} from '../../theme';
 import {Captions} from '../../components/Captions';
@@ -23,7 +24,7 @@ import {type Cam3, projectPoint} from '../../engine/camera/Lens';
 import {Look} from '../../characters/Person';
 import {Stone} from '../GoliathSets';
 import {GOLIATH} from '../GoliathCast';
-import {Label, Stamp} from '../../joseph/JosephScenes';
+import {GOLD_L, Label} from '../../joseph/JosephScenes';
 import {ARMY_FIX, RecutLook, GOL_TRUE, DAV, Frame3D, GOL, H_GOL, P2, Rig3, T, armyChars, at3, clamp, easeIn, frameFig, lerp, lookCam, on, sineEase, smooth} from './GoliathKitV3';
 import * as S from './GoliathScenesV3';
 import {SHOTS_GOLIATH_V3} from './GoliathVideoV3';
@@ -44,7 +45,7 @@ const Svg: React.FC<{children: React.ReactNode}> = ({children}) => (
 const scr = (cam: Cam3, p: V3) => { const a = projectPoint(cam, p), b = projectPoint(cam, [p[0], p[1] + 1, p[2]]); return {x: a.x, y: a.y, ppm: Math.max(0.01, a.y - b.y), depth: a.depth}; };
 
 /* ---------------- the question on screen from frame 0 (white, the two key words yellow, ink outline; no box) ---------------- */
-export const QuestionHeadline: React.FC<{lines?: string[]; keys?: string[]; top?: number; sizes?: number[]}> = ({lines = QUESTION, keys = ['ONE', 'STONE'], top = 172, sizes = [82, 108]}) => {
+export const QuestionHeadline: React.FC<{lines?: string[]; keys?: string[]; top?: number; sizes?: number[]; /** space between words, as a share of the letter size */ gap?: number}> = ({lines = QUESTION, keys = ['ONE', 'STONE'], top = 172, sizes = [82, 108], gap = 0.26}) => {
   const frame = useCurrentFrame();
   const settle = lerp(0.965, 1, clamp(frame / 3));
   return (
@@ -56,7 +57,7 @@ export const QuestionHeadline: React.FC<{lines?: string[]; keys?: string[]; top?
           <div key={i} style={{fontSize: sz, letterSpacing: 1, whiteSpace: 'nowrap'}}>
             {line.split(' ').map((w, k) => (
               <span key={k} style={{color: keys.includes(w.replace(/[^A-Z0-9]/g, '')) ? '#FFD93B' : '#FFFFFF', WebkitTextStroke: `${Math.round(sz * 0.17)}px #141110`, paintOrder: 'stroke fill',
-                textShadow: `0 ${Math.round(sz * 0.08)}px 0 rgba(20,17,16,0.8), 0 12px 30px rgba(0,0,0,0.5)`, marginRight: k < line.split(' ').length - 1 ? sz * 0.26 : 0, display: 'inline-block'}}>{w}</span>
+                textShadow: `0 ${Math.round(sz * 0.08)}px 0 rgba(20,17,16,0.8), 0 12px 30px rgba(0,0,0,0.5)`, marginRight: k < line.split(' ').length - 1 ? sz * gap : 0, display: 'inline-block'}}>{w}</span>
             ))}
           </div>
         );
@@ -101,7 +102,7 @@ const hangAt = (h: Head, t: number) => {
   const w = 0.1 * h.F;
   return {x: h.cx + 0.136 * h.F + 0.066 * h.F * gapLeft(t) + w / 2, y: h.C + 0.118 * h.F, s: w / 32};
 };
-/** THE STONE beside his brow in clear sky (whole, sharp, a soft light behind it so grey reads against blue) */
+/** THE STONE beside his brow in clear sky (whole, sharp; `glow` = a soft light behind it, off since hook 8: the shaded hill does that job) */
 const HeadStone: React.FC<{h: Head; t: number; glow?: number}> = ({h, t, glow = 1}) => {
   const p = hangAt(h, t);
   return (
@@ -140,6 +141,21 @@ const FreezeVeil: React.FC<{k: number}> = ({k}) => (k > 0.01 ? <AbsoluteFill sty
 const slow = (t: number) => Math.min(t, FREEZE) + Math.max(0, t - FREEZE) * 0.12;
 const stoneRot = (t: number) => -8 + Math.max(0, t - FREEZE) * 30;
 
+/** A CLOUD'S SHADOW ON THE FAR HILLSIDE (hook 8): the grey stone hung in front of a pale hill and pale tents, so its edge was
+ *  weak. Everything on the camp shelf and the hill behind it now lies in shade; the valley side in front of it and the giant
+ *  stay in the sun. A flat dark sheet stands in the 3D set along the edge of the shelf (X = SHADE_X): the ground in front hides
+ *  its foot, and it is mixed ONLY into what is already drawn there (the set's own alpha), so the open sky keeps its blue. */
+const SHADE_X = 24, SHADE_K = 0.6;
+const HillShade: React.FC = () => {
+  const mat = React.useMemo(() => {
+    const c = new THREE.Color('#22303C').multiplyScalar(SHADE_K);
+    return new THREE.MeshBasicMaterial({color: c, opacity: SHADE_K, transparent: true, depthWrite: false, side: THREE.DoubleSide, fog: false, toneMapped: false,
+      blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.DstAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor,
+      blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor});
+  }, []);
+  return <mesh position={[SHADE_X, 40, -80]} rotation={[0, Math.PI / 2, 0]} material={mat} renderOrder={5}><planeGeometry args={[260, 120]} /></mesh>;
+};
+
 /* ============================== H1 (0 → 2.32): the stone flies at his head and stops a hand from his brow ============================== */
 /** a slow push the whole time, and a short push of 5 % that lands with the stop (Goliath is not a holy figure) */
 const h1 = (t: number) => {
@@ -150,6 +166,8 @@ export const h1Cam = (t: number): Cam3 => { const f = h1(t); return frameFig(GOL
 const H1_VIEWS = [0, FREEZE, 1.3, CUT_Q].map((t) => { const f = h1(t); return {cam: h1Cam(t), h: head(f.X, f.C, f.F), t}; });
 /** the flight (0 → FREEZE): from near the lens, low in the frame, into the picture at his brow. `a` = how much is left (1 → 0) */
 const flight = (t: number) => Math.pow(1 - clamp(t / FREEZE), 1.35);
+/** hook 8: the count starts 0.28 s earlier, in the quiet gap after the stone stops; it still ends on 125 at 1.9 s */
+const COUNT_AT = 0.72;
 export const H1: React.FC<ShotProps> = ({t}) => {
   const f = h1(t), cam = h1Cam(t), h = head(f.X, f.C, f.F);
   const a = flight(t), p = hangAt(h, t);
@@ -157,11 +175,11 @@ export const H1: React.FC<ShotProps> = ({t}) => {
   const flinch = smooth((t - (FREEZE - 0.1)) / 0.2);                          // he pulls his head back from it
   const ring = clamp((t - FREEZE) / 0.3);                                      // the air it stopped in
   const helm = clamp((t - 0.7) / 0.5), coat = clamp((t - 0.98) / 0.85);   // the light on the helmet fills the quiet quarter second before the count
-  const cnt = clamp((t - 1.0) / 0.9);
+  const cnt = clamp((t - COUNT_AT) / (1.9 - COUNT_AT));
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h1" particles={null} focus={{back: 2.2, chars: (_d, id) => (id === 'goliath' ? 0 : 3)}}
-      chars={[alarmed(cam, t, {lean: flinch * (1 + drawBack(t)), extra: (x, y, s) => <g><Sheen id="v4h1a" x={x} y={y} s={s} k={helm} top={-800} bot={-655} /><Sheen id="v4h1b" x={x} y={y} s={s} k={coat} top={-440} bot={-250} half={210} w={3} /></g>}),
-        ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H1_VIEWS)]} standards={false}>
+      chars={[alarmed(cam, t, {lean: flinch * (1 + drawBack(t)), extra: (x, y, s) => <g><Sheen id="v4h1a" x={x} y={y} s={s} k={helm} top={-728} bot={-672} /><Sheen id="v4h1b" x={x} y={y} s={s} k={coat} top={-440} bot={-250} half={210} w={3} /></g>}),
+        ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H1_VIEWS)]} standards={false} extraSet={<HillShade />}>
       <FreezeVeil k={smooth((t - FREEZE) / 0.13)} />
       <Svg>
         {a > 0.004 ? (
@@ -171,11 +189,11 @@ export const H1: React.FC<ShotProps> = ({t}) => {
             <path d={`M ${sx + 1 * a} ${sy + 14 * a} L ${sx + 13 * a} ${sy + 200 * a}`} stroke="#FFFFFF" strokeWidth={ss * 9} strokeLinecap="round" opacity={0.85} />
             <Stone x={sx} y={sy} s={ss} rot={stoneRot(t) + 520 * a} />
           </g>
-        ) : <HeadStone h={h} t={t} glow={smooth((t - FREEZE) / 0.25)} />}
+        ) : <HeadStone h={h} t={t} glow={0} />}
         {ring > 0 && ring < 1 && <circle cx={p.x} cy={p.y} r={p.s * (20 + 74 * Math.sqrt(ring))} fill="none" stroke="#FFFFFF" strokeWidth={lerp(9, 2, ring)} opacity={0.85 * (1 - ring)} />}
         {/* the other side of the clash, counted up on his coat while the narrator says it: one stone against this much bronze */}
-        <Label x={h.cx + 0.03 * f.F} y={f.C + 0.43 * f.F} text={`${Math.round(25 + 100 * cnt)} LB`} size={112} color="#FFD93B" t={t} at={1.0} />
-        <Label x={h.cx + 0.03 * f.F} y={f.C + 0.43 * f.F + 78} text="OF BRONZE" size={52} color="#FFFFFF" t={t} at={1.66} />
+        <Label x={h.cx + 0.03 * f.F} y={f.C + 0.438 * f.F} text={`${Math.round(25 + 100 * cnt)} LB`} size={112} color="#FFD93B" t={t} at={COUNT_AT} />
+        <Label x={h.cx + 0.03 * f.F} y={f.C + 0.438 * f.F + 78} text="OF BRONZE" size={52} color="#FFFFFF" t={t} at={1.66} />
       </Svg>
     </Frame3D>
   );
@@ -193,14 +211,14 @@ export const H2: React.FC<ShotProps> = ({t}) => {
   const coat = clamp((t - (CUT_Q + 0.12)) / 0.95);
   return (
     <Frame3D cam={cam} t={slow(t)} seed="v4h2" particles={null} focus={{back: 2.6, chars: (_d, id) => (id === 'goliath' ? 0 : 2.5)}}
-      chars={[alarmed(cam, t, {lean: 1 + drawBack(t), extra: (x, y, s) => <Sheen id="v4h2s" x={x} y={y} s={s} k={coat} top={-455} bot={-170} half={215} />}), ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H2_VIEWS)]} standards={false}>
+      chars={[alarmed(cam, t, {lean: 1 + drawBack(t), extra: (x, y, s) => <Sheen id="v4h2s" x={x} y={y} s={s} k={coat} top={-455} bot={-170} half={215} />}), ...clearOfStone(armyChars(cam, slow(t), {israel: false}), H2_VIEWS)]} standards={false} extraSet={<HillShade />}>
       <FreezeVeil k={1} />
       <Svg>
-        <HeadStone h={head(X, C, F)} t={t} />
+        <HeadStone h={head(X, C, F)} t={t} glow={0} />
         {/* on his coat, ending left of x 918: the right 15 % below mid-height is under YouTube's buttons */}
         <Label x={470} y={1000} text="5,000 SHEKELS" size={90} color="#FFD93B" t={t} at={T.bronze1 - 0.05} />
         <Label x={470} y={1100} text="≈ 125 LB" size={76} color="#FFFFFF" t={t} at={T.bronze1 + 0.2} />
-        <Stamp text="1 SAMUEL 17:5" t={t} at={T.armor1} y={300} />
+        <Label x={106} y={300} text="1 SAMUEL 17:5" size={40} color={GOLD_L} t={t} at={T.armor1} anchor="start" />
       </Svg>
     </Frame3D>
   );
@@ -212,12 +230,10 @@ export const H3: React.FC<ShotProps> = ({t}) => {
   const cam = frameFig(GOL, H_GOL, lerp(-40, -34, k), 1.9, 100, lerp(2500, 2650, k), lerp(250, 232, k), lerp(0.025, 0.045, k));   // his chin ends at 58 %: above the caption band
   const sx = lerp(715, 685, k), sy = lerp(690, 672, k);   // clear hill and sky all round it
   return (
-    <Frame3D cam={cam} t={slow(t)} seed="v4h3" particles={null} focus={{back: 5, chars: () => 4}} chars={[alarmed(cam, t, {lean: 1 + drawBack(t)})]} standards={false}>
+    <Frame3D cam={cam} t={slow(t)} seed="v4h3" particles={null} focus={{back: 5, chars: () => 4}} chars={[alarmed(cam, t, {lean: 1 + drawBack(t)})]} standards={false} extraSet={<HillShade />}>
       <FreezeVeil k={1} />
       <Svg>
-        <defs><radialGradient id="v4h3g"><stop offset="0" stopColor="#FFF3C8" stopOpacity={0.5} /><stop offset="1" stopColor="#FFF3C8" stopOpacity={0} /></radialGradient></defs>
-        {/* the stone is the subject: whole, big, at 36 % of the height, level with his eyes; a soft light behind it (kept off his face) parts it from the hill */}
-        <circle cx={sx} cy={sy} r={235} fill="url(#v4h3g)" />
+        {/* the stone is the subject: whole, big, at 36 % of the height, level with his eyes; the shaded hill behind it parts it from the background (hook 8: no glow) */}
         <Stone x={sx} y={sy} s={lerp(8.2, 9.2, k)} rot={stoneRot(t) + (t - CUT_H3) * 8} />
       </Svg>
     </Frame3D>
@@ -300,7 +316,7 @@ export const GoliathVideoV4: React.FC<{hideCaptions?: boolean; noVoice?: boolean
     <AbsoluteFill style={{background: '#000'}}>
       <RecutLook.Provider value><Body /></RecutLook.Provider>
       {!hideCaptions && (t < CUT_Q
-        ? <QuestionHeadline />
+        ? <QuestionHeadline top={254} sizes={[78, 102]} gap={0.17} />   /* hook 8: under the app's top icons (y 260 or lower), x 90 to 990 */
         : <Captions tl={tlR} options={CAPTIONS} top={CAPTION_LOCK.top} size={CAPTION_LOCK.size} highlight="#FFD93B" base="#FFFFFF" scrim={() => 0} />)}
       {!noVoice && <Audio src={staticFile('goliath/voice_recut.mp3')} />}
     </AbsoluteFill>
