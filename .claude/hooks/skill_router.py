@@ -12,6 +12,10 @@ try:
     SESSION = str(_inp.get('session_id') or '')
 except Exception:
     sys.exit(0)
+# 2026-12-24: a note from another session or from a background job is not the owner's message. Stay silent on it
+# (the first live run answered a side session's report with 11,000 letters of skill list).
+if re.search(r'<side-sessions-event>|<task-notification>|\[SYSTEM NOTIFICATION|finished a turn\. Its Claude Code session|<ci-monitor-event>', prompt):
+    sys.exit(0)
 p = prompt.lower()
 # file paths (the repo folder is called Patristic-Faith-Shorts) never decide the channel
 p = re.sub(r'\S*patristic-faith-shorts\S*', ' ', p)
