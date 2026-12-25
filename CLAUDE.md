@@ -149,7 +149,7 @@ The guide is the file in `docs/research/ULTRA_2026-12/` that starts with the num
 
 | For | Use | Guide |
 |---|---|---|
-| Every person | `LampstandStyle` + `LampRig` + `lampLook` (`src/engine/Lampstand.tsx`) | 04 |
+| Every person | `LampstandStyle` (new videos: `people="2027"`) + `LampRig` + `lampLook` (`src/engine/Lampstand.tsx`) | 04 |
 | Anyone who is not a named figure | `castPerson`, `castCrowd` (named: `src/lore/loreCast.tsx`) | 12 |
 | A hand that holds or touches | a plan from `src/engine/hands/TwoHands.ts` | 09 |
 | Touching a person, working a thing | `TouchScene` | 15b |
@@ -168,12 +168,17 @@ The guide is the file in `docs/research/ULTRA_2026-12/` that starts with the num
 | The one spectacle | `src/fx/spectacle` | 26 |
 | Action sounds | `Foley.ts` into `planSound` (`src/engine/sound`) | 30 |
 
-**Built but OFF until the owner says yes or picks** (`LAMPSTAND_PENDING` in `Lampstand.tsx` is the true list):
-the longer step · Pro Look shading · turned views (`yaw`) · bodies that bend (`stance`, `spine`) · age lines and teeth ·
-child bodies, women's and girls' long hair, lashes, shawl and patterned cloth · `grown` / `adult` / `tall` proportions and
-the adult face · cloth simulation (`cloth`) · eyes that show where they look (`gaze`) · rest attitudes (`rest`) · the formed
-shoe (`shoes`) · the formed limb (`limbs`). Also OFF, in RULES_CURRENT: bodies on twos. A change of LOOK needs a sample
-sheet and his yes.
+**The people of 2027 (the owner's yes, 2026-12-25).** Every NEW Christian video draws its people inside
+`<LampstandStyle people="2027">`: the grown body (2.8 heads) and grown face, the contact shade, joined shoulders, arms that
+hang like a person's, eyes that show where they look, the formed limb and shoe, the full cast with children and women's
+hair, age lines from 58. Unnamed people are drawn with `castRig2027`. Finished videos never say the word. The full rule:
+skill apostolic-shorts, "The people of 2027"; the sheets he saw: `out/characters/stage1/sheets/`.
+
+**Built but still OFF until the owner says yes or picks** (`LAMPSTAND_PENDING` in `Lampstand.tsx` is the true list):
+the longer step and cloth simulation (`cloth`), both waiting for the movement stage · Pro Look shading · turned views
+(`yaw`) · the swaying stance, any stance on bare legs, `spine` by hand (a HELD `stance` on a robed main person is allowed
+shot by shot) · teeth · lashes · the `adult` / `tall` proportions. Also OFF, in RULES_CURRENT: bodies on twos. A change of
+LOOK needs a sample sheet and his yes.
 
 ## G. Working with the owner
 
