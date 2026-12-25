@@ -286,3 +286,10 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - 2026-12-25, later: the owner said "Yes, update CLAUDE.md". DONE with the Edit tool (commit 8a2254c, pushed): section F
   now has the paragraph "The people of 2027" and the shortened still-off list; the kit row "Every person" names the word.
   Nothing about this is open any more.
+- 2026-12-25, later still: the owner's words: "can you continue each stage without my approval". So stages 2 to 6 run
+  one after another WITHOUT stopping for a pick or a yes. After each stage: review, install, commit, push, send him the
+  before and after with one sentence each, and START THE NEXT STAGE in the same turn. Where the independent reviewer and
+  my own eye both say a new thing is better, it goes on for NEW videos (opt-in word, finished videos unchanged) and he
+  is told how to take it back; where it is doubtful, it stays off and is listed. Still his alone, and never a reason to
+  stop a stage: money, deleting for good, uploading or posting, accounts and passwords, and anything auto mode blocks
+  (never done another way).
