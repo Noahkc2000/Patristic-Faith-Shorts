@@ -9,7 +9,7 @@
 
 With the probe file (GL=angle node tools/probe_scene.mjs <Comp> --every 3) the check is exact: every kit text reports its
 job, its box and its capital height, and every rig reports its head. Without it the words are read off the picture by a
-machine reader three times a second: places are true, sizes are estimates, words the reader cannot read are not checked,
+machine reader three times a second: places are true, sizes are measured on the letters, words the reader cannot read are not checked,
 faces are not checked. A word the reader sees under a cover in ONE sample is looked at again 0.1 and 0.2 s either side,
 so the verdict does not hang on where the samples fell.
 
@@ -287,6 +287,19 @@ def self_test():
         not r.fails and r.window[2] < 2.5 and r.words_from == 'probe' and not r.has('READER', 'does not describe', level='WARN'), ([x['msg'][:80] for x in r.fails + r.warns], r.window))
     r = window(bad, bp, 0.6, 2.2, say=quiet, out=os.path.join(d, 'bad_window'), yt=False, sheet=False)
     chk('--from / --to: the same stretch of the clip with planted faults still fails (a label under the button column is named)', r.has('COVER', 'UNDER BUTTONS', level='FAIL'), [x['msg'][:80] for x in r.fails][:4])
+    chk('--from / --to: a finding also gives its time in the whole video (the cut starts at 0.6 s)',
+        any(x['t'] is not None for x in r.fails) and all(f'[= {x["t"] + r.window[0]:.1f} s of the whole video]' in x['msg'] for x in r.fails + r.warns if x['t'] is not None), [x['msg'][-60:] for x in r.fails][:2])
+    r = checks.run(good, gp, say=quiet, out=os.path.join(d, 'good_whole'), yt=False, sheet=False)
+    chk('a run of the whole video adds no second time', not any('of the whole video]' in x['msg'] for x in r.fails + r.warns))
+    # ---- how high the capitals are, measured on the letters (the size of words the probe did not report)
+    got = []
+    for text, px in (('NOBODY WENT', 90), ('1 SAMUEL 17:11', 44), ('GOLIATH', 130), ('Blessed be the God of', 64), ('Israel had the best slingers', 40)):
+        for fill, edge, ew in ((WHITE, INK, 6), (INK, INK, 0), ((255, 217, 59), INK, 6)):
+            im = Image.fromarray(media.grab(good, 0.5)); it = _txt(ImageDraw.Draw(im), 130, 700, text, px, fill, ew, edge) if ew else _txt(ImageDraw.Draw(im), 130, 700, text, px, fill)
+            for grow in (0.0, 0.22):                     # the reader's box is a loose frame: give it exact, then a fifth too high
+                x, y, w, h = it['box']; c = checks.letter_cap(np.asarray(im), (x - grow * h, y - grow * h / 2, w + 2 * grow * h, h * (1 + grow)), text); got.append((text[:8], px, c and round(c / it['cap'], 2)))
+    chk('letter size: capitals from 28 to 90 px, capitals only or a whole sentence, three colourings, a tight and a loose box: all within 8 % of the true size', all(c and abs(c - 1) <= 0.08 for _, _, c in got), [g for g in got if not g[2] or abs(g[2] - 1) > 0.08][:6])
+    chk('letter size: a box with no letters in it gives no size, not a made-up one', checks.letter_cap(np.full((H, W, 3), 120, np.uint8), (200, 700, 300, 60), 'NOTHING') is None)
     print(f'RESULT {sum(ok)} of {len(ok)} checks pass   ({time.time() - t_start:.0f} s)', flush=True)
     return 0 if all(ok) else 1
 
@@ -327,7 +340,7 @@ def plant(video, probe_path, out, t0=3.0):
 
 def window(video, probe_path, a, b, say=None, out=None, **kw):
     """Check only the seconds a to b of a video: a near lossless cut of those seconds and, when there is a probe file, its
-    reports moved to the cut's own frame numbers. The times in the rows count from the start of the cut."""
+    reports moved to the cut's own frame numbers. A finding gives the time in the cut and, after it, the time in the whole video."""
     P = media.probe(video); fps = P['fps'] or 30.0; base = os.path.splitext(os.path.basename(video))[0]; d = None
     if probe_path and os.path.exists(probe_path): d = json.load(open(probe_path, encoding='utf-8'))
     every = int((d or {}).get('every', 1) or 1); a = max(0.0, a or 0.0); b = min(P['dur'], b if b else P['dur'])
@@ -343,9 +356,9 @@ def window(video, probe_path, a, b, say=None, out=None, **kw):
         q = {k: v for k, v in d.items() if k not in ('frames', 'texts', 'cams')}
         for key in ('frames', 'texts'): q[key] = {str(int(f) - f0): v for f, v in (d.get(key) or {}).items() if 0 <= int(f) - f0 < n}
         q['from'], q['to'] = 0, n - 1; pp = os.path.join(out, 'cut_probe.json'); json.dump(q, open(pp, 'w', encoding='utf-8'))
-    (say or print)(f'  WINDOW   only seconds {a:.1f} to {a + n / fps:.1f} of {os.path.basename(video)} are checked (a near lossless cut). Times in the rows below count from {a:.1f} s.'
+    (say or print)(f'  WINDOW   only seconds {a:.1f} to {a + n / fps:.1f} of {os.path.basename(video)} are checked (a near lossless cut). Times count from {a:.1f} s; each finding also gives its time in the whole video.'
                    + ('' if same < 2.5 else f'\nWARN  WINDOW   the first frame of the cut differs from the video at {a:.1f} s by {same:.1f} levels of 255: the cut may be a frame off'))
-    rep = checks.run(cut, pp, out=out, **({'say': say} if say else {}), **kw); rep.window = (a, a + n / fps, same); return rep
+    rep = checks.run(cut, pp, out=out, t0=a, **({'say': say} if say else {}), **kw); rep.window = (a, a + n / fps, same); return rep
 
 
 def prove(video, probe_path=None):

@@ -1,0 +1,60 @@
+Phone skill, round 3, second list (2026-12-24, night): the wording after the repairs of the upload check and the code check.
+STAGED, not applied. The installed text is careful but out of date (it says to move the old upload file away by hand).
+Apply through 01_skill_fixes/check_phone_fixes.py: copy this file there under a name that starts with `round`, then copy the
+installed skill over the staged folder again.
+
+### replace | .claude/skills/phone-screen/SKILL.md | R13 the upload check compares every frame now
+<<<<<<< OLD
+   After EVERY new final: move the old `_upload.mp4` away, then run `--upload` again. A re-cut that keeps the length and
+   the sound can look "ready" to `--upload-check`, although the picture is the old one. `--upload-pages <video>` checks the
+   file the upload page tells the owner to upload (2026-12-24).
+======= NEW
+   After EVERY new final run `--upload` again: it compares every frame with the final and makes a stale file again.
+   `--upload-check` says missing, stale, wrong or ready. `--upload-pages <video>` checks the file the upload page tells the
+   owner to upload; a missing file fails (2026-12-24).
+>>>>>>> END
+
+### replace | .claude/skills/phone-screen/SKILL.md | R14 the upload command
+<<<<<<< OLD
+nothing is written when it takes the one that is there for the same video, so move the old one away after a re-cut |
+======= NEW
+nothing is written when the one that is there is right, and a stale one is made again |
+>>>>>>> END
+
+### replace | .claude/skills/phone-screen/SKILL.md | R15 what the upload check looks at
+<<<<<<< OLD
+has it this final's length and sound? The picture is compared at six moments only: a small re-cut is not seen there |
+======= NEW
+has it this final's length, sound and picture (every frame, about 8 s)? Ends with an error code when not |
+>>>>>>> END
+
+### replace | .claude/skills/phone-screen/SKILL.md | R16 the upload pages
+<<<<<<< OLD
+are its labels right? A WARN means the named file is not there: that is not a pass |
+======= NEW
+is it there, are its labels right, was it made from the final beside it? A missing file FAILS |
+>>>>>>> END
+
+### replace | .claude/skills/phone-screen/SKILL.md | R17 number of self-checks
+<<<<<<< OLD
+(69 checks on 2026-12-24)
+======= NEW
+(79 checks on 2026-12-24)
+>>>>>>> END
+
+### replace | .claude/skills/phone-screen/SKILL.md | R18 cards and diagrams are named
+<<<<<<< OLD
+Verse
+cards, ledgers and the other diagrams are not looked at and not counted, and it cannot
+======= NEW
+Verse
+cards, ledgers and the other diagrams are named in a NOT CHECKED line, and it cannot
+>>>>>>> END
+
+### replace | .claude/skills/phone-screen/SKILL.md | R19 number of self-checks of the code check
+<<<<<<< OLD
+`--self-test`: 24 checks.
+======= NEW
+`--self-test`: 28 checks.
+>>>>>>> END
+

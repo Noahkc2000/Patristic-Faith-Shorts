@@ -1,6 +1,7 @@
 # Upload pack — cana ("How much wine did Jesus make?")
 
 File to upload: `out/cana/cana_v5.mp4` (1080×1920, 30 fps, 48.7 s, −14.1 LUFS, true peak −1.5 dB).
+**Not this file itself: its colour labels are wrong for YouTube. The upload copy must be made first with `python tools/phone_view.py out/cana/cana_v5.mp4 --upload`; it writes `out/cana/cana_v5_upload.mp4`, and that is the file to upload.**
 
 ## Title
 Jesus Turned Water Into Wine. But How Much?

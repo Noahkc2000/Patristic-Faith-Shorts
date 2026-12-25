@@ -26,7 +26,7 @@ It prints four things:
 | `STAGED SKILL, its card against the table: IN STEP` | the staged phone card carries the numbers of the table. If it says OUT OF STEP the check fails: do not install |
 | `INSTALLED SKILL ...: TO DO, 6 of 6 files are older` | not a failure. It is the work that is left, and it becomes `IN STEP` after the copy |
 
-`--list` prints one line per pointer. `--self-test` runs 30 checks, among them: the real pointers are applied to a
+`--list` prints one line per change. `--self-test` runs 34 checks, among them: the real pointers are applied to a
 COPY of the live files in a temp folder, twice, and nothing is put in twice and no old line is lost.
 
 ## Install (the coordinator, or the owner asks for it)

@@ -85,7 +85,9 @@ Before and after, six hand jobs: comps `FleshHandTest` (resting, pointing, offer
 5. **Say which side of the hand we see**: palm up to offer, palm out to stop or refuse, back of the hand when it hangs.
    A hand that HANGS, or is half out from the body, shows its BACK or its thumb edge, the thumb toward the body
    (`trueHand {kind: 'relaxed', roll: 30}`). An open palm turned to the viewer on a hanging arm reads as a stiff, turned-out
-   arm: a palm toward the viewer is a gesture and needs a raised forearm (owner, Nicholas v5, 2026-12-23). A hand LAID on
+   arm: a palm toward the viewer is a gesture and needs a raised forearm (owner, Nicholas v5, 2026-12-23). So an arm that is
+   on its way up keeps the relaxed shape until the forearm has really left the side, and only then changes to `palmUp` or
+   `open`; `tools/qa_rig.mjs` names the hand that changed too early (row THUMB-OUT, 2026-12-24). A hand LAID on
    the body (on the chest, at the belt) shows its back too: `{kind: 'rest', palm: [90, -74]}`.
    A figure drawn from BEHIND (corrected 2026-12-24: this line used to say "mirror both hands"). The rig draws both hands as
    seen from the front, and from behind the hand at the right of the picture is his real right hand. So a hand that

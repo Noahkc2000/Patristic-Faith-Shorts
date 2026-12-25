@@ -11,6 +11,8 @@
   python tools/phone_view.py [<video>] --diagram          the old rule beside what the phone really covers (one picture)
   python tools/phone_view.py <video> --grain              how strong the film grain is and what survives YouTube
   python tools/phone_view.py <final.mp4> --upload         write <final>_upload.mp4: the same picture with the colour labels YouTube asks for
+  python tools/phone_view.py <final.mp4> --upload-check   is there an upload file, are its labels right, and was it made from THIS final?
+  python tools/phone_view.py --upload-pages [video ...]   the file each docs/<video>/youtube.md tells the owner to upload: is it there, right labels, made from its final?
   python tools/phone_view.py --svg <path.svg>             the cover shapes as a text picture (the skill keeps one)
   python tools/phone_view.py --zones                      write tools/phone/cover_zones.json (the shapes as numbers, for tools/review_pack.py)
   python tools/phone_view.py --card                       the numbers a new video is built to, and whether the phone card carries them
@@ -25,11 +27,11 @@ own pictures of the player, its web player and Apple's screen sizes. They are no
 has not been measured: `--ruler`, then `--calibrate`, does that.
 Skill: .claude/skills/phone-screen/. Research: docs/research/TOPTIER_2026-12/01_PHONE_TRUTH_RESEARCH.md.
 """
-import argparse, json, math, os, subprocess, sys, time
+import argparse, json, math, os, shutil, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 from PIL import Image, ImageDraw
-from phone import geometry as G, media, mock, ytsim, eye
+from phone import geometry as G, media, mock, ytsim, eye, upload
 
 def name_of(path): return os.path.splitext(os.path.basename(path))[0]
 def say(*a): print(*a, flush=True)
@@ -211,7 +213,14 @@ def do_upload(src, out=None, crf=14):
     P = media.probe(src); out = out or os.path.splitext(src)[0] + '_upload.mp4'
     tags = (P['range'], P['matrix'], P['transfer'], P['primaries'])
     if tags == ('tv', 'bt709', 'bt709', 'bt709') and P['pix_fmt'] == 'yuv420p':
-        say(f'upload: {src} already carries the right labels (limited range, BT.709 three times). Upload it as it is.'); return 0
+        say(f'upload: {src} already carries the right labels (limited range, BT.709 three times). Upload it as it is.')
+        say('RESULT  upload file: PASS'); return 0
+    if out == os.path.splitext(src)[0] + '_upload.mp4' and os.path.exists(out):
+        why = upload.compare(src, out) if upload.labels_ok(media.probe(out)) else 'its labels are not right'
+        if not why:
+            say(f'upload: {out} is there already: right labels, and the same length, sound and picture as {os.path.basename(src)}. Nothing was written.')
+            say('RESULT  upload file: PASS'); return 0
+        say(f'upload: the old {os.path.basename(out)} is made again, because {why}')
     cmd = ([media.FFMPEG, '-v', 'error', '-y', '-i', src, '-map', '0:v:0', '-map', '0:a?', '-vf', media.TO_709, '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf), '-profile:v', 'high',
             '-bf', '2', '-g', str(max(1, int(round((P['fps'] or 30) / 2))))] + media.X264_709 + ['-movflags', '+faststart', '-c:a', 'copy', out])
     r = subprocess.run(cmd, capture_output=True, text=True)
@@ -229,6 +238,20 @@ def do_upload(src, out=None, crf=14):
     res = good and shift < 1.5 and abs(Q['dur'] - P['dur']) < 0.1
     say('RESULT  upload file: ' + ('PASS' if res else 'NOT RIGHT (labels, colour or length differ: do not upload it)'))
     return 0 if res else 1
+
+def do_upload_check(src):
+    s = upload.state(src); f = s['file']; good = s['state'] in ('itself', 'ready')
+    if good: say(f'upload file: {f}  ({s["why"]})')
+    elif s['state'] == 'missing': say(f'FAIL  no upload file for {src}: python tools/phone_view.py {src} --upload')
+    elif s['state'] == 'stale': say(f'FAIL  {f} was made from another version of the final: {s["why"]}. Do not upload it. Make it again: python tools/phone_view.py {src} --upload')
+    else: say(f'FAIL  {f} is not right: {s["why"]}. Make it again: python tools/phone_view.py {src} --upload')
+    say(f'RESULT  upload check: {"PASS, upload " + f if good else "NOT READY"}'); return 0 if good else 1
+
+def do_upload_pages(names):
+    rows = upload.page_rows(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), names); bad = 0
+    for v, level, msg in rows: bad += level == 'FAIL'; say(f'{level}  {v}: {msg}')
+    if not rows: say('WARN  no upload page found')
+    say(f'RESULT  upload pages: {bad} of {len(rows)} are not right (the file is missing, has the wrong colour labels or was made from another final)'); return 1 if bad else 0
 
 def do_ruler(fixed=False, out=None, dur=10):
     folder = media.out_dir(); png = os.path.join(folder, 'ruler.png'); mock.ruler_frame().save(png)
@@ -514,6 +537,42 @@ def self_test():
                 ok('re-encode: the 720 stream is 720 x 1280, limited range, BT.709 on all three labels', (pe['w'], pe['h'], pe['range'], pe['matrix'], pe['transfer'], pe['primaries']) == (720, 1280, 'tv', 'bt709', 'bt709', 'bt709'), pe)
                 ok('re-encode: brightness is unchanged (under 1.5 levels) and detail is lost, not gained', abs(c['dy']) < 1.5 and c['kept'] is not None and 0.2 < c['kept'] < 1.0, c)
             else: say('WARN  this ffmpeg has no VP9 encoder: the --youtube view cannot run here')
+            # the upload file: missing, made, up to date, stale after a new final, wrong labels, and what the owner's page names
+            fin = os.path.join(tmp, 'up_final.mp4'); upf = os.path.join(tmp, 'up_final_upload.mp4')
+            for q in (fin, upf): os.path.exists(q) and os.remove(q)
+            def final(seed):
+                return subprocess.run([media.FFMPEG, '-v', 'error', '-y', '-i', clip, '-f', 'lavfi', '-i', f'sine=f={seed}:d=3', '-map', '0:v:0', '-map', '1:a:0', '-c:v', 'copy', '-c:a', 'aac', '-shortest', fin], capture_output=True).returncode == 0
+            ok('upload check: a final with no upload file is NOT READY', final(440) and upload.state(fin)['state'] == 'missing' and do_upload_check(fin) == 1)
+            ok('upload: the file is written, its labels are right and its sound is the final\'s own', do_upload(fin) == 0 and upload.state(fin)['state'] == 'ready' and do_upload_check(fin) == 0, upload.state(fin))
+            t0 = os.path.getmtime(upf); ok('upload: run again on the same final, nothing is written', do_upload(fin) == 0 and os.path.getmtime(upf) == t0)
+            ok('upload check: a NEW final under the same name makes the old upload file stale (its sound differs)', final(660) and upload.state(fin)['state'] == 'stale' and do_upload_check(fin) == 1, upload.state(fin))
+            ok('upload: run on the new final, the stale file is made again', do_upload(fin) == 0 and upload.state(fin)['state'] == 'ready', upload.state(fin))
+            subprocess.run([media.FFMPEG, '-v', 'error', '-y', '-i', fin, '-vf', 'hflip', '-pix_fmt', 'yuvj420p', '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'copy', fin + '.mp4'], capture_output=True); os.replace(fin + '.mp4', fin)
+            ok('upload check: a new PICTURE with the same sound and length is seen too', upload.state(fin)['state'] == 'stale' and 'picture' in upload.state(fin)['why'], upload.state(fin))
+            # a normal re-cut (2026-12-24, night): the same length and sound, one small thing changed for four frames, between the moments looked at before
+            do_upload(fin); t0 = os.path.getmtime(upf)
+            subprocess.run([media.FFMPEG, '-v', 'error', '-y', '-i', fin, '-vf', "drawbox=x=500:y=900:w=60:h=70:color=white:t=fill:enable='between(n,45,48)'", '-pix_fmt', 'yuvj420p', '-c:v', 'libx264', '-preset', 'ultrafast', '-crf', '14', '-c:a', 'copy', fin + '.mp4'], capture_output=True); os.replace(fin + '.mp4', fin)
+            os.utime(upf)                                    # the old upload file even carries the newer date
+            ok('upload check: a re-cut that changes one hand-sized thing for four frames makes the old upload file stale, whatever its date', upload.state(fin)['state'] == 'stale' and '1.5 s' in upload.state(fin)['why'] and do_upload_check(fin) == 1, upload.state(fin))
+            ok('upload: that stale file is made again, not called ready', do_upload(fin) == 0 and upload.state(fin)['state'] == 'ready', upload.state(fin))
+            o_ = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'out'); real = lambda n: os.path.join(o_, *n.split('/'))
+            for old, new in (('nicholas/nicholas_v4_final.mp4', 'nicholas/nicholas_v5_final'), ('furnace/furnace_v3_final.mp4', 'furnace/furnace_v4_final'), (None, 'goliath/goliath_hook8_final')):
+                f_, u_ = real(new + '.mp4'), real(new + '_upload.mp4')
+                if not (os.path.exists(f_) and os.path.exists(u_)): say(f'NOT RUN  real file {new}: not on this machine'); continue
+                ok(f'real file: the upload file of {new} is ready', upload.state(f_)['state'] == 'ready', upload.state(f_))
+                if old and os.path.exists(real(old)): ok(f'real file: {old} is not taken for {new}', 'picture' in upload.compare(f_, real(old)) and 'picture' in upload.compare(real(old), u_), upload.compare(f_, real(old)))
+            shutil.copyfile(clip, upf); ok('upload check: an upload file with the renderer\'s own labels is refused', upload.state(fin)['state'] == 'wrong', upload.state(fin))
+            pg = os.path.join(tmp, 'pages'); os.makedirs(os.path.join(pg, 'docs', 'one'), exist_ok=True); os.makedirs(os.path.join(pg, 'docs', 'two'), exist_ok=True); os.makedirs(os.path.join(pg, 'out'), exist_ok=True)
+            shutil.copyfile(clip, os.path.join(pg, 'out', 'one_final.mp4')); do_upload(clip, os.path.join(pg, 'out', 'two_upload.mp4'))
+            open(os.path.join(pg, 'docs', 'one', 'youtube.md'), 'w', encoding='utf-8').write('# pack\n\nFile to upload: `out/one_final.mp4` (1080 x 1920)\n')
+            open(os.path.join(pg, 'docs', 'two', 'youtube.md'), 'w', encoding='utf-8').write('# pack\n\n**THE FILE TO UPLOAD is now `out/two_upload.mp4`** and before that\nthe file to upload was `out/one_final.mp4`\n')
+            got = {v: lv for v, lv, _ in upload.page_rows(pg)}
+            ok('upload pages: a page that names the renderer\'s own file is a failed row, a page that names the upload file passes, and the first mention on a page counts', got == {'one': 'FAIL', 'two': 'PASS'}, got)
+            page = lambda f: open(os.path.join(pg, 'docs', 'two', 'youtube.md'), 'w', encoding='utf-8').write(f'File to upload: `{f}`\n'); two = lambda: upload.page_rows(pg, ['two'])[0]
+            page('out/gone_upload.mp4'); ok('upload pages: a page that names a missing file FAILS', two()[1] == 'FAIL' and 'does not exist' in two()[2], two())
+            page('out/one_upload.mp4'); ok('upload pages: a missing file whose final is there FAILS and gives the command', two()[1] == 'FAIL' and 'out/one_final.mp4 --upload --out out/one_upload.mp4' in two()[2], two())
+            shutil.copyfile(upf.replace('_upload', ''), os.path.join(pg, 'out', 'one_final.mp4')); do_upload(clip, os.path.join(pg, 'out', 'one_upload.mp4'))
+            ok('upload pages: an upload file that was not made from the final beside it FAILS', two()[1] == 'FAIL' and 'not made from' in two()[2], two())
             a = media.grab(clip, 1.0); ok('frames are read exactly: the same frame twice is identical', np.array_equal(a, media.grab(clip, 1.0)))
             late = [float(np.abs(fr.astype(np.float32) - media.grab(clip, max(0.0, t - 0.012)).astype(np.float32)).mean()) for t, fr in media.stream(clip, fps=2.0)]
             wrong = float(np.abs(media.grab(clip, 1.0 - 0.012).astype(np.float32) - media.grab(clip, 1.2167 - 0.012).astype(np.float32)).mean())   # what the old reading would have differed by
@@ -527,7 +586,7 @@ def main():
     ap.add_argument('src', nargs='?'); ap.add_argument('--sheet', action='store_true'); ap.add_argument('--mock', action='store_true'); ap.add_argument('--youtube', action='store_true')
     ap.add_argument('--mm', nargs='*', type=float); ap.add_argument('--table', action='store_true'); ap.add_argument('--md', action='store_true'); ap.add_argument('--diagram', action='store_true')
     ap.add_argument('--grain', action='store_true'); ap.add_argument('--ruler', action='store_true'); ap.add_argument('--fixed', action='store_true'); ap.add_argument('--calibrate'); ap.add_argument('--save', action='store_true')
-    ap.add_argument('--upload', action='store_true'); ap.add_argument('--svg'); ap.add_argument('--zones', action='store_true'); ap.add_argument('--card', action='store_true')
+    ap.add_argument('--upload', action='store_true'); ap.add_argument('--upload-check', action='store_true'); ap.add_argument('--upload-pages', nargs='*'); ap.add_argument('--svg'); ap.add_argument('--zones', action='store_true'); ap.add_argument('--card', action='store_true')
     ap.add_argument('--self-test', action='store_true'); ap.add_argument('--at'); ap.add_argument('--device'); ap.add_argument('--ui', default='typical', choices=['typical', 'long', 'worst'])
     ap.add_argument('--fit', default='fill', choices=['fill', 'fit', 'both']); ap.add_argument('--clear', action='store_true'); ap.add_argument('--clip', action='store_true'); ap.add_argument('--true', action='store_true')
     ap.add_argument('--from', dest='start', type=float, default=0.0); ap.add_argument('--dur', type=float, default=8.0); ap.add_argument('--presets'); ap.add_argument('--fps', type=float, default=1.0)
@@ -547,6 +606,10 @@ def main():
     if a.upload:
         if not a.src or not os.path.exists(a.src): raise SystemExit('give the finished video to make the upload file from')
         return do_upload(a.src, a.out)
+    if a.upload_check:
+        if not a.src or not os.path.exists(a.src): raise SystemExit('give the finished video whose upload file is to be checked')
+        return do_upload_check(a.src)
+    if a.upload_pages is not None: return do_upload_pages(a.upload_pages)
     if a.calibrate: return do_calibrate(a.calibrate, a.device, a.save)
     if a.diagram: do_diagram(a.src, ats[0] if ats else None, a.out); did = True
     need = a.sheet or a.mock or a.youtube or a.grain or a.clip

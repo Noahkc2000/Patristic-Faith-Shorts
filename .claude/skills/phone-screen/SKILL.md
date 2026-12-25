@@ -18,12 +18,17 @@ to see those things."
    head 110 px wide or more; ink lines 4 px or more. `python tools/phone_view.py --mm <px>` gives millimetres.
 4. Letters stand out 4.5 : 1 or more from what touches them, and one of the two colours is light.
 5. Words are read at rest. Dark scenes keep their brightest parts over sRGB 56.
-6. Before the render, on the opening still: `python tools/qa_phone.py <frame0.png>`. On every draft:
+6. Before ANY render (2026-12-24): `python tools/qa_phone_code.py src/<video>` reads the code: the headline's place, the
+   caption width, every kit label with a fixed place, and words the probe will not be able to report. Then,
+   on the opening still: `python tools/qa_phone.py <frame0.png>`. On every draft:
    `python tools/qa_phone.py <mp4> --probe out/qa/<Comp>_probe.json`. Fix every failed row. Then LOOK at
    `qa_phone_crops.jpg` (the tool prints its path): a row is real only when you have seen it.
 7. On every draft: `python tools/phone_view.py <mp4> --sheet` and `--mock --at <hook second>`: the true cover shapes
    over one frame a second, and the frame inside three phones.
 8. Before upload: `python tools/phone_view.py <final.mp4> --upload` writes the file with the colour labels YouTube asks for.
+   After EVERY new final: move the old `_upload.mp4` away, then run `--upload` again. A re-cut that keeps the length and
+   the sound can look "ready" to `--upload-check`, although the picture is the old one. `--upload-pages <video>` checks the
+   file the upload page tells the owner to upload (2026-12-24).
 9. A check that could not run prints `WARN  NOT RUN`. That is never a pass: install the reader or make the probe file.
 10. Say what is measured and what is craft. Nothing in this skill is shown to raise views.
 
@@ -108,11 +113,10 @@ What follows for building:
   (870 px, x 925). So the band is right and one line in a hundred is too wide: a small fault, and now a failed row.
   WHY it happens: the component fits a line to 860 px by an ESTIMATE (0.8 of the font size a letter). Real lines are
   0.87 of the estimate on average, but lines of wide letters (W, K, M, O, H) are up to 1.05 of it.
-  For a NEW video, until the caption component has a fit width: `maxChars={8}` (a caption of two or three words then
-  ends by x 882; only single words of nine letters or more and kept names can still run wide: about 6 % of captions).
-  With patch 2 of the hand-over's patch pack: `maxChars={9} fitWidth={760}` (every line ends by x 889; by the
-  component's own estimate over all 44 voiceovers one caption in five is drawn a little smaller, 1 % get capitals
-  under 60 px, the smallest is 46 px for one 14-letter word; today's smallest is 52).
+  For a NEW video: `<LampCaptions maxChars={9} fitWidth={760} ... />` (the fit width is in the component since
+  2026-12-24; every line ends by x 889; by the component's own estimate over all 44 voiceovers one caption in five is
+  drawn a little smaller, 1 % get capitals under 60 px, the smallest is 46 px for one 14-letter word). Neither is the
+  default, so that finished videos render as they did: `tools/qa_phone_code.py` warns when a video forgets them.
   No letter count alone can promise a width: "KNOW WHO TO" is nine letters.
 - **Every word at the top starts at y 260 or lower**, on either side. The search icon and the three dots sit at the
   right (measured: they end at y 232 to 245). A back arrow sits at the left when the Short was opened from a page,
@@ -272,19 +276,22 @@ A 4K upload of a Short is NOT shown to help (debated): do not do it on a guess.
 | `--table [--md]`, `--diagram`, `--svg <path>` | the phone table with the two published readings beside it; the old rule beside the true shapes |
 | `--card` | the numbers a new video is built to, straight from the table, and whether `PHONE_CARD.md` still carries them |
 | `<video> --grain [--at ...]` | how strong the moving grain is and what is left of it after each stream |
-| `<final.mp4> --upload` | the file to upload, with its labels checked |
+| `<final.mp4> --upload` | the file to upload, with its labels checked; nothing is written when it takes the one that is there for the same video, so move the old one away after a re-cut |
+| `<final.mp4> --upload-check` | is there an upload file, are its labels right, has it this final's length and sound? The picture is compared at six moments only: a small re-cut is not seen there |
+| `--upload-pages [video ...]` | the file each `docs/<video>/youtube.md` tells the owner to upload: are its labels right? A WARN means the named file is not there: that is not a pass |
 | `--ruler`, `--calibrate <screenshot> [--device <class>] [--save]` | the test clip for the owner's iPhone, and the reader of its screenshot (a screenshot that a chat or mail app shrank is read too: then `--device` is needed) |
 | `--zones` | writes `tools/phone/cover_zones.json` (the six bare `iphones` boxes and the build-to numbers) and prints them |
-| `--self-test` | 61 checks |
+| `--self-test` | every part, with planted faults (69 checks on 2026-12-24) |
 
 `tools/qa_phone.py <video> [--probe out/qa/<Comp>_probe.json] [--name <video>] [--quick] [--no-youtube] [--from S] [--to S]`
-(`--from` / `--to` check only some seconds, for a range that was rendered again: the times in its rows then count from
-the start of that range.)
+(`--from` / `--to` check only some seconds, for a range that was rendered again: each finding gives the time in that range
+and, after it, the time in the whole video.)
 
 With the probe file (made by `GL=angle node tools/probe_scene.mjs <Comp> --every 3`) the check is exact: every kit text
 gives its job, box and capital height, every rig its head. Without it the words are read off the picture by a machine
-reader (RapidOCR): places are true, sizes are estimates, words the reader cannot read are not checked, and faces are not
-checked. A probe file that does not match the picture is refused.
+reader (RapidOCR): places are true, sizes are measured on the letters (2026-12-24: about 95 % of the lines
+come within 5 % of the true size, the worst within about 10 %; where the letters cannot be told apart the older, rougher estimate is used), words the
+reader cannot read are not checked, and faces are not checked. A probe file that does not match the picture is refused.
 
 | Row | A failed row when | A warning when |
 |---|---|---|
@@ -295,7 +302,7 @@ checked. A probe file that does not match the picture is refused.
 | FACE | never | people are on screen for 4 s or more and no head is 110 px wide; a face a quarter under a cover for 0.5 s (a figure our own frame already cuts is left out) |
 | DARK | the brightest parts are under 0.012 of white for 1 s | under 0.041 for 1 s; a face whose features do not stand out from its skin beside a window |
 | YOUTUBE | never | a text or a face keeps under 60 % in the 608 rung, on a calm frame, at its own scale (section 6) |
-| FILE | never | the colour labels are not `tv, bt709, bt709, bt709`; the frame rate is neither 30 nor 60; the picture is not 1080 x 1920 |
+| FILE | never | the colour labels are not `tv, bt709, bt709, bt709` and there is no right upload file beside the video (the row gives the command); the frame rate is neither 30 nor 60; the picture is not 1080 x 1920 |
 | NOT RUN | never | no probe and no reader, or no VP9 encoder: the part that did not run is named |
 
 A failed COVER row ends with WHO loses the half letter, and what the other sizes lose: "lost on every iPhone size,
@@ -336,6 +343,18 @@ independent reviewers get show the true shapes.
 zones pass and the true shapes cover (each names the iPhone sizes), and sizes in millimetres per phone (`--say`).
 `PHONE_STRICT=1` turns those rows into failed rows (for when the words standard takes the new numbers).
 `--self-test`: 12 checks.
+
+`tools/qa_phone_code.py src/<video> [--say] [--probe <probe.json>]` (2026-12-24) needs no render: it reads the code. A
+failed row: a `<HookHeadline>` line, a kit `<Label>` or a `<KeyWord>` whose place is under a cover on an iPhone, or whose
+capitals are under the floor. A warning: captions without `maxChars={9} fitWidth={760}`, and words drawn OUTSIDE the
+words kit. Labels and key words whose place is worked out while it runs are counted as NOT READ, never as a pass. Verse
+cards, ledgers and the other diagrams are not looked at and not counted, and it cannot see the picture: the check on the
+draft still decides. On Nicholas v5 it names, from the code alone, all six texts with a fixed
+place that the check of the finished video fails. `--self-test`: 24 checks.
+**Words drawn outside the kit tell the probe nothing.** Goliath draws its captions with the older `<Captions>` and its
+labels with a `<Label>` of its own, so its words had to be read off the picture. In a new video: `LampCaptions`, `Label`,
+`KeyWord`, `VerseCard`, `HookHeadline`; a text drawn by hand takes `data-txt="label" data-cap="0.7"` with a `<TextScan />`
+beside it.
 
 ## 8. What to do about each row
 

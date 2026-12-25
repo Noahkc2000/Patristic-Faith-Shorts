@@ -25,6 +25,10 @@
 //                        closed hands low at both sides (fists; hands on arm rests) are not counted, they are said in a note
 //   WARN BACK-VIEW       a bearded man from behind without the beard's rear shape; a hand that REACHES or holds drawn as a front-view
 //                        hand; a hand that HANGS drawn mirrored (it keeps the front-view drawing: thumb toward the body)
+//   WARN THUMB-OUT       a hanging hand whose thumb points away from the body, MEASURED from the drawn thumb (front and back views;
+//                        needs true hands): a palm hanging toward the viewer, or a hanging hand left on `mirror`
+//   WARN POINT-FINGER    a pointing hand with folded fingers on BOTH sides of the raised one: it reads as the middle finger
+//   LOOK (no level, never counted) CUTS where the same person wears or holds something else than in the shot before
 // A finding must last a minimum time (per detector) before it is reported, and gives its peak frame.
 import fs from 'fs';
 import path from 'path';
@@ -56,6 +60,13 @@ const HANG_DOWN = 0.72, HANG_SIDE = 0.4, OUT_DOWN = 0.55, OUT_SIDE = 0.6;   // a
 const PAIR_TOL = 0.08;  // two closed hands low at both sides that mirror each other this closely (the king on his throne: 0.00; a
 //                         shovel held low across the body: 0.11)
 
+// 2026-12-24 (round 3): the thumb is read from the PICTURE's own marks (handl / handr), not guessed from `mirror`
+const THUMB_OUT = 0.12, HAND_PX = 24;   // hand lengths off the hand's own middle line, + = away from the body (measured on seven videos: hanging
+//                         hands right as drawn -0.17 to -0.34; the wrong ones +0.23 to +0.58; nothing in between); shortest hand judged, px
+const BOTH_SIDES = 0.06;   // POINT-FINGER: a folded finger this far off the index's line, on each side (swept with the hand model: the
+//                         palm-side views, roll -120 to -165, have both; the back of the hand and the edge views have one side only)
+const CUT_KEEP = 6;     // cut notes listed
+
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
 const len = (v) => Math.hypot(v[0], v[1]);
 const deg = (r) => (r * 180) / Math.PI;
@@ -79,6 +90,21 @@ const handRel = (r, sd, w) => {
   if (v[0] * dn[0] + v[1] * dn[1] < 0) v = [-v[0], -v[1]];   // ... on the side where the feet are: down the body
   const d = sub(H, A), W = Math.max(w, d0);
   return [(d[0] * u[0] + d[1] * u[1]) / W, (d[0] * v[0] + d[1] * v[1]) / W];
+};
+// which side of the hand's own middle line the DRAWN thumb is on, in hand lengths: + = away from the body, - = toward it.
+// `hand` = the probe's mark of that hand (wrist w, finger direction x, thumb a4). null = no mark, thumb not seen, or a hand that lies
+// along the shoulder line (then "toward the body" has no meaning: up or down is judged by eye)
+const thumbSide = (r, hand, sd) => {
+  const s = hand?.scr, A = r.scr['S' + sd], B = r.scr[sd === 'L' ? 'SR' : 'SL'];
+  if (!s?.w || !s.x || !s.a4 || !A || !B) return null;
+  const L = len(sub(s.x, s.w)), d0 = len(sub(A, B));
+  if (!(L >= HAND_PX) || !(d0 > 0)) return null;
+  const u = [(s.x[0] - s.w[0]) / L, (s.x[1] - s.w[1]) / L], o = [(A[0] - B[0]) / d0, (A[1] - B[1]) / d0];
+  let n = [-u[1], u[0]], c = n[0] * o[0] + n[1] * o[1];
+  if (Math.abs(c) < 0.7) return null;
+  if (c < 0) n = [-n[0], -n[1]];
+  const t = sub(s.a4, s.w);
+  return (t[0] * n[0] + t[1] * n[1]) / L;
 };
 // how squashed a rig is drawn: its hip-to-foot scale on screen over its hip-to-hip scale (1 = not squashed)
 const squash = (r) => {
@@ -104,6 +130,7 @@ const leans = {};   // person -> [{f, a: signed lean, hit}] (BOARD-TILT is decid
 let recBeard = false, recMirror = false;   // does this probe carry the back-view fields at all?
 // what the rules cannot decide is COUNTED and said in a note (person -> frames), never reported as a row and never dropped in silence
 const flown = new Set(), pairs = {}, unsure = {};
+const worn = {}, carried = {};   // person -> [{f, ...}] for the notes on cuts (what they wear / whether a hand holds something)
 const headAt = {};   // frame -> rig id -> where that rig's head is on screen (to tell a person PASSING in front of a face from one standing there)
 for (const f of framesSorted) {
   const reps = D.frames[f];
@@ -297,6 +324,35 @@ for (const f of framesSorted) {
         pairs[person(g)] = (pairs[person(g)] ?? 0) + 1;
       else hits.push(...cand);
     }
+    // (e) THE DRAWN HAND ITSELF (2026-12-24, round 3): the probe's own marks of the wrist and the fingers, where true hands are on
+    const marks = Object.fromEntries(['L', 'R'].map((sd) => [sd, src.info['behind' + sd] ? null : reps.find((q) => q.rid === src.rid && q.part === (sd === 'L' ? 'handl' : 'handr') && (q.op ?? 1) >= 0.3)]));
+    const inFrame = (P) => !!P && P[0] > 0 && P[0] < VW && P[1] > 0 && P[1] < VH;
+    const thumb = Object.fromEntries(['L', 'R'].map((sd) => [sd, marks[sd] ? thumbSide(src, marks[sd], sd) : null]));
+    if (g.shPx >= SMALLPX && src.info.layer !== 'body' && !(Math.abs(I.byaw ?? I.yaw ?? 0) > 25)) for (const sd of ['L', 'R']) {
+      const m = marks[sd];
+      if (!m || !inFrame(m.scr.w) || !inFrame(m.scr.x)) continue;
+      const nm = `${src.scr['S' + sd][0] < g.cx ? 'screen-left' : 'screen-right'} hand (\`${sd.toLowerCase()}\`)`, k = m.info;
+      // THUMB-OUT. An arm that hangs, with a hand that hangs with it (not one lifted from the wrist), nothing in it, on nothing
+      const p = handRel(src, sd, g.shPx), dn = S.foot ? sub(S.foot, mid(S.SL, S.SR)) : [0, 1], hv = sub(m.scr.x, m.scr.w);
+      const downward = (hv[0] * dn[0] + hv[1] * dn[1]) / (len(hv) * len(dn) || 1);
+      if (p && p[1] >= HANG_DOWN && Math.abs(p[0]) <= HANG_SIDE && downward > 0.75 && thumb[sd] !== null && thumb[sd] >= THUMB_OUT && !parts.some((q) => q.info['hold' + sd])
+        && !contacts.some((c) => len(sub(src.scr['H' + sd], c)) <= GRIP_OWN * g.shPx)) {
+        const palm = (k.palm ?? 0) < -0.3, mir = src.info['mir' + sd] === true;
+        hits.push(warn('THUMB-OUT', g, sd, thumb[sd], `${nm}: a hand that HANGS has its thumb pointing away from the body (${palm ? `its PALM is turned to the viewer, shape ${k.kind}: on a hanging arm that reads as a stiff, turned-out arm` : mir || I.back ? 'it is drawn as the other hand, `mirror`' : `shape ${k.kind}, turned the wrong way`}). While the arm hangs give it \`{kind: 'relaxed', roll: 30}\`${mir || I.back ? ' without `mirror`' : ''}, and change the shape only once the hand has left the side`));
+      }
+      // POINT-FINGER. The other fingers and the thumb must lie on ONE side of the raised finger
+      if (String(k.kind).startsWith('point') && m.scr.b0 && len(hv) >= HAND_PX) {
+        const w = m.scr.w, L = len(hv), a = sub(m.scr.b0, w), n = len(a) || 1;
+        const off = Object.entries(m.scr).filter(([q]) => /^[ab][1-4]$/.test(q)).map(([, q]) => (a[0] * (q[1] - w[1]) - a[1] * (q[0] - w[0])) / n / L);
+        if (off.some((v) => v >= BOTH_SIDES) && off.some((v) => v <= -BOTH_SIDES)) hits.push(warn('POINT-FINGER', g, sd, 1, `${nm}: folded fingers show on BOTH sides of the raised finger, so it can be taken for the middle finger. Show the BACK of the hand with the index at its outer edge: \`trueHand {kind: 'point', point: -88, palm: [180, -85]}\``));
+      }
+    }
+    // what this person wears and holds, for the notes on cuts (only a person who is alone with these marks in the frame)
+    if (g.shPx >= SMALLPX && g.cx > 0 && g.cx < VW && g.cy > 0 && g.cy < VH) {
+      if (figs.filter((q) => !own[q.rid] && q.I.seed === I.seed && q.I.skin === I.skin).length === 1) (worn[`${I.seed}/${I.skin}`] ??= []).push({f, robe: I.robe ?? 'none', 'head covering': I.head ?? 'none', beard: I.beard ?? 'none', who: g.who});
+      const pk = person(g);
+      if (pk !== g.rid) (carried[pk] ??= []).push({f, h: parts.some((q) => q.info.holdL || q.info.holdR), x: g.cx, y: g.cy, w: g.shPx, who: g.who});
+    }
     // (d) BACK-VIEW, only where the probe records the fields (probes made from 2026-12-24 on)
     if (I.back && g.shPx >= SMALLPX) {
       // a hood, a headcloth or a veiled hat hides the jaw from behind, and a short or trimmed beard does not reach past it:
@@ -322,11 +378,11 @@ for (const f of framesSorted) {
       if (src.info.layer !== 'body') {
         const both = ['L', 'R'].filter(shown);
         const reach = both.filter((sd) => src.info['mir' + sd] === false && state(sd) === 'out');
-        const hung = both.filter((sd) => src.info['mir' + sd] === true && state(sd) === 'hang' && !holds(sd));
+        const hung = both.filter((sd) => src.info['mir' + sd] === true && state(sd) === 'hang' && !holds(sd) && thumb[sd] === null);   // (round 3) where the thumb can be measured, THUMB-OUT says it
         if (reach.length) hits.push(warn('BACK-VIEW', g, 'reach', 1, `back view, ${reach.map(name).join(' and ')}: a hand that reaches or holds is drawn as a front-view hand. From behind it is his other hand, so the thumb is on the wrong side: \`trueHand={{${reach.map((sd) => `${sd.toLowerCase()}: {mirror: true}`).join(', ')}}}\`. Only that hand: a hand that hangs keeps the front-view drawing`));
         if (hung.length) hits.push(warn('BACK-VIEW', g, 'hang', 1, `back view, ${hung.map(name).join(' and ')}: a hand that HANGS is mirrored, so its thumb points away from the body. A hanging hand keeps the front-view drawing (thumb toward the body): take \`mirror\` off while it hangs, and put it on from the moment the hand leaves the side`));
         // between hanging and reaching, or hanging with a thing in it: the rule cannot decide which drawing is right
-        if (both.some((sd) => state(sd) === 'between' || (state(sd) === 'hang' && holds(sd)))) unsure[person(g)] = (unsure[person(g)] ?? 0) + 1;
+        if (both.some((sd) => state(sd) === 'between' || (state(sd) === 'hang' && holds(sd))) && both.some((sd) => (state(sd) === 'between' || (state(sd) === 'hang' && holds(sd))) && !(thumb[sd] !== null && thumb[sd] < 0))) unsure[person(g)] = (unsure[person(g)] ?? 0) + 1;
       }
     }
   }
@@ -416,7 +472,7 @@ if (args.includes('--jumps')) {
 /* ---------- 2. join frames into findings that last ---------- */
 const MIN_S = {'ELBOW-IN-TORSO': 0.3, 'CHICKEN-WING': 0.3, 'FOREARM-CROSS': 0.2, 'FACE-CROSS': 0.15, 'TEXT-ON-FACE': 0.3, 'OWN-ARM-ON-FACE': 0.3,
   'FREE-ARM': 0.5, 'TWIN-ARMS': 0.8, 'OVER-REACH': 0.3, 'ELBOW-UP': 0.3, ROW: 1.0, 'TWIN-POSE': 1.0,
-  'BOARD-TILT': 0.4, 'KNEEL-BOX': 0.4, 'EMPTY-GRIP': 0.5, 'BACK-VIEW': 0.5};
+  'BOARD-TILT': 0.4, 'KNEEL-BOX': 0.4, 'EMPTY-GRIP': 0.5, 'BACK-VIEW': 0.5, 'THUMB-OUT': 0.15, 'POINT-FINGER': 0.3};
 const byKey = {};
 for (const h of hits) (byKey[h.key] ??= []).push(h);
 const findings = [];
@@ -489,10 +545,23 @@ if (held(pairs, MIN_S['EMPTY-GRIP'])) notes.push(`EMPTY-GRIP: ${held(pairs, MIN_
 if (held(unsure, MIN_S['BACK-VIEW'])) notes.push(`BACK-VIEW hands: ${held(unsure, MIN_S['BACK-VIEW'])} figure(s) with a hand between hanging and reaching, or hanging with a thing in it. The rule cannot decide: look at the thumb (toward the body on a hand that hangs; \`mirror\` once it reaches or holds)`);
 const missing = [!recBeard && 'beard', !recMirror && 'hands'].filter(Boolean);
 if (missing.length) notes.push(`back-view checks${missing.length === 1 ? ` (${missing[0]})` : ''}: not recorded in this probe (made before 2026-12-24)`);
+// CUTS (round 3): the same person (seed and skin) in another robe, head covering or beard than when we last saw them; the same person
+// (seed and robe) who held something in the last picture of one shot and nothing in the first of the next. Never a row: a change can
+// be the story (years pass, he put the bag down). The owner's rule is that it is SEEN or SAID, and only a person can judge that.
+const cuts = [];
+for (const list of Object.values(worn)) for (let i = 1; i < list.length; i++) {
+  const a = list[i - 1], b = list[i], ch = ['robe', 'head covering', 'beard'].filter((k) => a[k] !== b[k]);
+  if (ch.length) cuts.push({f: b.f, kind: 'WEARS', what: `${b.who}: ${ch.map((k) => `${k} ${a[k]} -> ${b[k]}`).join(', ')} (last seen ${tcAt(a.f, fps)}). Was the change seen or said?`});
+}
+for (const list of Object.values(carried)) for (let i = 1; i < list.length; i++) {
+  const a = list[i - 1], b = list[i], cut = b.f - a.f > every * 2 || Math.abs(Math.log(b.w / a.w)) > 0.18 || Math.hypot(b.x - a.x, b.y - a.y) > 1.2 * a.w;
+  if (cut && a.h && !b.h) cuts.push({f: b.f, kind: 'HELD', what: `${b.who}: held something at ${tcAt(a.f, fps)}, empty hands in the next shot. Is the thing worn, put down in sight, or given away?`});
+}
+cuts.sort((a, b) => a.f - b.f);
 findings.forEach((x) => { x.msg = `${x.who === 'group' ? '' : x.who + ' — '}${x.what}${x.n > 1 ? ` (${x.n} figure-shots like this)` : ''}`; });
 findings.sort((a, b) => (a.lvl !== b.lvl ? (a.lvl === 'FAIL' ? -1 : 1) : a.from - b.from));
 
-return {findings, notes, framesSorted, figureCount};
+return {findings, notes, cuts, framesSorted, figureCount};
 }
 
 if (SELF) process.exit(selfTest());
@@ -501,13 +570,15 @@ if (SELF) process.exit(selfTest());
 const D = JSON.parse(fs.readFileSync(file, 'utf8'));
 const fps = D.fps, every = D.every, [VW, VH] = D.viewport ?? [D.width, D.height];
 const tc = (f) => tcAt(f, fps);
-const {findings, notes, framesSorted, figureCount} = analyse(D);
+const {findings, notes, cuts, framesSorted, figureCount} = analyse(D);
 const nFail = findings.filter((x) => x.lvl === 'FAIL').length, nWarn = findings.length - nFail;
 console.log(`RIG AUDIT ${D.comp}: ${framesSorted.length} frames with people (every ${every}), ${figureCount} figure-frames`);
 const counts = {};
 findings.forEach((x) => { counts[`${x.lvl} ${x.det}`] = (counts[`${x.lvl} ${x.det}`] ?? 0) + 1; });
 Object.entries(counts).sort().forEach(([k, v]) => console.log(`  ${String(v).padStart(3)}  ${k}`));
 notes.forEach((n) => console.log(`  ${n}`));
+cuts.slice(0, CUT_KEEP).forEach((c) => console.log(`  LOOK ${c.kind.padEnd(5)} ${tc(c.f)} ${c.what}`));
+if (cuts.length > CUT_KEEP) console.log(`  LOOK: ${cuts.length - CUT_KEEP} more changes at cuts, not listed`);
 console.log('');
 for (const x of findings) {
   if (x.lvl === 'WARN' && args.includes('--quiet-warn')) continue;
@@ -516,7 +587,7 @@ for (const x of findings) {
 }
 console.log(`\nRESULT: ${nFail ? 'FAIL' : nWarn ? 'PASS with warnings' : 'PASS'} — ${nFail} FAIL, ${nWarn} WARN`);
 const jsonOut = val('--json', file.replace(/_probe\.json$/, '_rig.json'));
-fs.writeFileSync(jsonOut, JSON.stringify({comp: D.comp, findings}, null, 1));
+fs.writeFileSync(jsonOut, JSON.stringify({comp: D.comp, findings, cuts}, null, 1));
 
 /* ---------- 4. evidence pictures: the peak frame with the place boxed ---------- */
 if (evidenceN > 0 && findings.length) {
@@ -565,7 +636,16 @@ function selfTest() {
   const fold = {local: {EL: [-40, -310], HL: [-60, -200]}};   // the screen-left elbow 60 units inside the body line
   const crowd = (n) => probe(12 * n, (i) => (i % 12 > 8 ? [] : rig({...grip, info: {hsR: 'grip', robe: `#0000${10 + Math.floor(i / 12)}`}})));   // n different men, one after the other
   const old = {brear: undefined, mirL: undefined, mirR: undefined}, back = {back: true};
-  const NEW = ['BOARD-TILT', 'KNEEL-BOX', 'EMPTY-GRIP', 'BACK-VIEW'];
+  const NEW = ['BOARD-TILT', 'KNEEL-BOX', 'EMPTY-GRIP', 'BACK-VIEW', 'THUMB-OUT', 'POINT-FINGER'];
+  // a figure with the probe's marks of its hand: `th` = the thumb's side in hand lengths (+ = away from the body), `u` = where the
+  // fingers point (in the picture), `o` = as for rig(); more marks (`pts`, in hand lengths along / across the finger direction)
+  const withHand = (sd, th, o = {}, h = {}) => {
+    const r = rig(o), b = r[0], {u = [0, 1], L = 90, kind = 'relaxed', palm = 0.61, pts = {}, op = 1} = h, w = b.scr['H' + sd], out = b.scr['S' + sd][0] > b.scr[sd === 'L' ? 'SR' : 'SL'][0] ? 1 : -1;
+    let n = [-u[1], u[0]]; if (n[0] * out < 0) n = [-n[0], -n[1]];
+    const at = ([along, across]) => [w[0] + (u[0] * along + n[0] * across) * L, w[1] + (u[1] * along + n[1] * across) * L];
+    return [...r, {rid: b.rid, part: sd === 'L' ? 'handl' : 'handr', op, info: {kind, palm, roll: 0, L: 60}, local: {}, scr: {w, x: at([1, 0]), a4: at([0.5, th]), ...Object.fromEntries(Object.entries(pts).map(([k, p]) => [k, at(p)]))}}];
+  };
+  const upHand = {local: {HR: [150, -420]}}, upU = {u: [0, -1]}, point = (pts, o = {}) => withHand('R', 0.2, upHand, {...upU, kind: 'point', pts: {a0: [1, 0], b0: [1.4, 0], ...pts}, ...o});
   const cases = [   // name, probe, the new rows it must give (no more, no less), a note it must or must not print
     ['a clean standing figure (no row of any kind)', probe(20, () => rig()), [], {clean: true}],
     ['the whole figure tipped 25 degrees', probe(20, () => rig({lean: 25})), ['BOARD-TILT']],
@@ -624,13 +704,44 @@ function selfTest() {
     // a kneel with the drawn lap: the whole figure, then its arms a second time over the lap. One person, not two
     ['a kneeling man with the drawn lap: his arms drawn again are not a second person', probe(20, () => [...rig({rid: 'up'}), ...rig({rid: 'ar', info: {layer: 'arms'}})]), [], {clean: true}],
   ];
+  // round 3 (2026-12-24): the thumb and the pointing finger read from the drawn hand; what changes at a cut
+  const later = (n, a, b, gap = 0) => probe(n * 2 + gap, (i) => (i < n ? a() : i < n + gap ? [] : b()));
+  cases.push(
+    ['a hanging hand, thumb toward the body, front view', probe(20, () => withHand('R', -0.29)), [], {clean: true}],
+    ['... thumb away from the body: the palm hangs to the viewer', probe(20, () => withHand('R', 0.23, {}, {kind: 'palmUp', palm: -0.7})), ['THUMB-OUT'], {says: 'PALM'}],
+    ['... the same on the other arm', probe(20, () => withHand('L', 0.23, {}, {kind: 'palmUp', palm: -0.7})), ['THUMB-OUT'], {says: 'screen-left'}],
+    ['... for one frame only (0.1 s)', probe(20, (i) => withHand('R', i === 8 ? 0.23 : -0.29)), []],
+    ['... for 0.2 s (Nicholas v5, 31.0 s)', probe(20, (i) => withHand('L', i === 8 || i === 9 ? 0.29 : -0.29, {info: back})), ['THUMB-OUT'], {says: 'mirror'}],
+    ['... the arm raised to the side', probe(20, () => withHand('R', 0.4, {local: {HR: [190, -330]}}, {u: [0.9, 0.44]})), []],
+    ['... the arm hangs but the hand is lifted from the wrist', probe(20, () => withHand('R', 0.4, {}, {u: [1, 0.1]})), []],
+    ['... with a thing in it', probe(20, () => withHand('R', 0.4, {info: {holdR: true}})), []],
+    ['... on a planned touch', probe(20, () => { const r = withHand('R', 0.4); return [...r, {rid: 't', part: 'contact', info: {}, scr: {c: r[0].scr.HR}, local: {c: [0, 0]}}]; }), []],
+    ['... a hand hidden behind the body', probe(20, () => withHand('R', 0.4, {info: {behindR: true}})), []],
+    ['... a hand too small to read', probe(20, () => withHand('R', 0.4, {}, {L: 15})), []],
+    ['... a hand below the frame', probe(20, () => withHand('R', 0.4, {y: 2320})), []],
+    ['from behind: a mirrored hanging hand, measured (one row, not two)', probe(20, () => withHand('R', 0.48, {info: {...back, mirR: true}})), ['THUMB-OUT'], {count: 1, says: 'mirror'}],
+    ['... a mirrored hanging palm whose thumb is toward the body', probe(20, () => withHand('R', -0.23, {info: {...back, mirR: true}}, {palm: -0.7})), [], {noNote: 'BACK-VIEW'}],
+    ['... a raised front-view hand, its thumb drawn on the outer side', probe(20, () => withHand('R', 0.47, {info: back, ...upHand}, upU)), ['BACK-VIEW'], {says: 'r: {mirror: true}'}],
+    ['... a raised palm to us: still named (the thumb side alone cannot clear it)', probe(20, () => withHand('R', -0.4, {info: back, ...upHand}, {...upU, palm: -0.9})), ['BACK-VIEW']],
+    ['... a hanging hand with a thing in it, thumb toward the body', probe(20, () => withHand('L', -0.29, {info: {...back, holdL: true}})), [], {noNote: 'look at the thumb'}],
+    ['a pointing hand, the back of the hand: fingers on one side', probe(20, () => point({a1: [0.8, 0.07], a2: [0.75, 0.18], a3: [0.7, 0.29]})), []],
+    ['... folded fingers on both sides of the raised one', probe(20, () => point({a2: [0.8, -0.11], a3: [0.7, -0.23], a4: [0.5, 0.12]})), ['POINT-FINGER']],
+    ['... the same marks on an open hand', probe(20, () => point({a2: [0.8, -0.11], a3: [0.7, -0.23], a4: [0.5, 0.12]}, {kind: 'open'})), []],
+    ['the same man in another robe after a cut', later(10, () => rig(), () => rig({info: {robe: '#112233'}})), [], {cut: 'robe #5A4030 -> #112233'}],
+    ['... another man (other skin) with the same seed', later(10, () => rig(), () => rig({info: {robe: '#112233', skin: '#E0B088'}})), [], {cuts: 0}],
+    ['... the same clothes in a new place', later(10, () => rig(), () => rig({x: 300, k: 2})), [], {cuts: 0}],
+    ['a staff in his hand, then a cut and empty hands (Goliath, 19.1 s)', later(10, () => rig({info: {holdR: true}}), () => rig({k: 2})), [], {cut: 'empty hands'}],
+    ['... he lets go of it inside one shot', later(10, () => rig({info: {holdR: true}}), () => rig()), [], {cuts: 0}],
+    ['... still holding it after the cut', later(10, () => rig({info: {holdR: true}}), () => rig({k: 2, info: {holdR: true}})), [], {cuts: 0}],
+  );
   let bad = 0;
   for (const [name, P, want, o = {}] of cases) {
-    const {findings, notes} = analyse(P);
+    const {findings, notes, cuts} = analyse(P);
     const mine = findings.filter((x) => NEW.includes(x.det)), got = [...new Set(mine.map((x) => x.det))];
-    const ok = got.sort().join() === [...want].sort().join() && mine.every((x) => x.lvl === 'WARN') && (!o.clean || findings.length === 0) && (!o.count || mine.length === o.count)
+    let ok = got.sort().join() === [...want].sort().join() && mine.every((x) => x.lvl === 'WARN') && (!o.clean || findings.length === 0) && (!o.count || mine.length === o.count)
       && (!o.note || notes.filter((n) => n.includes(o.note)).length === 1) && (!o.noNote || !notes.some((n) => n.includes(o.noNote))) && (!o.says || (mine.length === 1 && mine[0].what.includes(o.says)))
       && (!o.all || [...new Set(findings.map((x) => x.det))].sort().join() === [...o.all].sort().join());
+    ok = ok && (o.cuts === undefined || cuts.length === o.cuts) && (!o.cut || (cuts.length === 1 && cuts[0].what.includes(o.cut)));
     if (!ok) bad++;
     console.log(`  ${ok ? 'PASS' : 'FAIL'}  ${name.padEnd(62)} ${(o.all ? [...new Set(findings.map((x) => x.det))] : got).join(', ') || '-'}${ok ? '' : `   (wanted ${want.join(', ') || 'nothing'}; notes: ${notes.join(' | ') || 'none'}; all: ${findings.map((x) => x.det).join(', ')})`}`);
   }

@@ -1,7 +1,7 @@
 # Upload pack — furnace ("The fire burned one thing")
 
-File to upload: `out/furnace/furnace_v1_final.mp4` (1080×1920, 30 fps, 47.8 s, −14 LUFS). Phone copy for a quick look:
-`out/furnace/furnace_v1_phone.mp4`. Upload it at least one video apart from the Daniel video (same Bible book).
+File to upload: `out/furnace/furnace_v4_final_upload.mp4` (version 4, the newest, with the colour labels YouTube asks for; 1080×1920, 30 fps, 47.8 s, −14 LUFS). Phone copy for a quick look:
+`out/furnace/furnace_v4_phone.mp4`. Upload it at least one video apart from the Daniel video (same Bible book).
 
 ## Title (use the first one)
 1. **The Fiery Furnace Burned Exactly One Thing** (42 letters) — use this

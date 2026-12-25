@@ -26,7 +26,7 @@ import json, math, os, subprocess
 from collections import defaultdict
 import numpy as np
 import cv2
-from . import geometry as G, eye, media, ocr, ytsim
+from . import geometry as G, eye, media, ocr, upload, ytsim
 
 W, H = G.FRAME_W, G.FRAME_H
 NEAR, FAR = 30.0, 36.0                                  # cm: the close and the far end of how a phone is held (studies: 29 to 37 cm)
@@ -48,6 +48,7 @@ def _say(*a): print(*a, flush=True)
 def _short(s, n=36):
     s = ' '.join(str(s).split()); return s if len(s) <= n else s[:n - 1] + '…'
 def _name(a): return f'{a["role"]} "{_short(a["text"])}"' + (' (read off the picture)' if a['src'] == 'ocr' else '')
+def _path(p): return p.replace(os.sep, '/')
 def _where(nm): return ('cut off by ' if 'edge of the screen' in nm else 'under ') + nm
 def inter(a, b): return max(0.0, min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])) * max(0.0, min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1]))
 def iou(a, b):
@@ -60,9 +61,11 @@ def tight(b):
 class Report:
     """Findings print as they are found. A line that starts with FAIL or WARN is a finding; every other line is a number."""
     CAP = 10
-    def __init__(self, say=_say):
+    def __init__(self, say=_say, t0=0.0):
+        self.t0 = t0                                     # a run of only some seconds: where they start in the whole video
         self.say, self.fails, self.warns, self.rows, self.data, self._n = say, [], [], [], {}, defaultdict(int)
     def _add(self, level, kind, msg, t, box):
+        if self.t0 and t is not None: msg += f' [= {float(t) + self.t0:.1f} s of the whole video]'
         rec = dict(level=level, kind=kind, msg=msg, t=None if t is None else float(t), box=None if box is None else [float(v) for v in box])
         (self.fails if level == 'FAIL' else self.warns).append(rec); self._n[(level, kind)] += 1; n = self._n[(level, kind)]
         if n <= self.CAP: self.say(f'{level}  {kind:<9}{msg}')
@@ -151,7 +154,7 @@ def load_probe(path):
 
 def _rest(a):
     """The size at REST: a word that slams in is bigger for a few frames."""
-    caps = sorted(s['cap'] for s in a['samples']); c0 = caps[len(caps) // 2]
+    caps = sorted(s['cap'] for s in a['samples'] if s.get('sized')) or sorted(s['cap'] for s in a['samples']); c0 = caps[len(caps) // 2]
     a['cap'] = c0
     if a.get('src') == 'ocr':
         # The reader's box and size are ESTIMATES that move from frame to frame (measured on one still label: x 42 to 46,
@@ -210,8 +213,56 @@ def appearances(texts, every, fps, dur):
 
 
 # ------------------------------------------------------------------ words read off the picture ------------------------------------------------------------------
+LOW = set('acemnorsuvwxz'); TALL = set('bdfhkl')      # letters as high as an x; letters as high as (or a hair over) a capital
+
+def letter_cap(frame, box, text):
+    """The height of the CAPITALS of a line the reader found, measured on the letters themselves; None when no letters can
+    be told apart. The reader's own box is a loose frame round the line, so a size worked out from its height was up to a
+    quarter wrong either way. Here the colours in the box are sorted into families, and the family that breaks up into the
+    most letter-like pieces of ONE height is the fill of the letters: that height is the size. In a line with small letters
+    the pieces clearly higher than an x are the capitals and the b, d, f, h, k, l (these stand about a twentieth over a
+    capital, which is taken off). Measured against the sizes the words kit reports (2026-12-24, Furnace v4 and Nicholas
+    v5): see docs/research/TOPTIER_2026-12/01_ROUND3.md."""
+    x, y, w, h = box; X0, Y0 = max(0, int(x) - 30), max(0, int(y) - 30); X1, Y1 = min(W, int(x + w) + 30), min(H, int(y + h) + 30)
+    if h < 8 or X1 - X0 < 12 or Y1 - Y0 < 12: return None
+    lab = cv2.cvtColor(cv2.GaussianBlur(np.ascontiguousarray(frame[Y0:Y1, X0:X1]), (0, 0), 0.6).astype(np.float32) / 255.0, cv2.COLOR_RGB2LAB)
+    P = lab.reshape(-1, 3); sub = P if len(P) <= 9000 else P[np.random.default_rng(7).choice(len(P), 9000, replace=False)]
+    if len(sub) < 60: return None
+    cv2.setRNGSeed(7)
+    _, _, cen = cv2.kmeans(np.ascontiguousarray(sub), 5, None, (cv2.TERM_CRITERIA_EPS + cv2.TERM_CRITERIA_MAX_ITER, 14, 0.3), 2, cv2.KMEANS_PP_CENTERS)
+    grp = list(range(len(cen)))
+    for i in range(len(cen)):
+        for j in range(i):
+            if float(np.linalg.norm(cen[i] - cen[j])) < 8.0: grp[i] = grp[j]; break
+    lbl = np.array(grp)[((P[:, None, :] - cen[None, :, :]) ** 2).sum(2).argmin(1)].reshape(lab.shape[:2])
+    L = [ch for ch in text if ch.isalnum()]; mixed = sum(ch in LOW for ch in L) >= 0.25 * max(1, len(L))
+    if mixed and sum(ch.isupper() or ch.isdigit() or ch in TALL for ch in L) < 2: return None      # nothing in it is as high as a capital
+    y0, best = y - Y0, None
+    for g in set(grp):
+        n, _, st, _ = cv2.connectedComponentsWithStats((lbl == g).astype(np.uint8), connectivity=4); hs = []
+        for cx, cy, cw, ch, area in st[1:]:
+            mid = cy + ch / 2.0
+            if cx <= 0 or cy <= 0 or cx + cw >= lbl.shape[1] or cy + ch >= lbl.shape[0] or not (y0 - 0.15 * h <= mid <= y0 + 1.15 * h): continue
+            if ch < 0.35 * h or ch > 1.15 * h or cw > 1.6 * ch or area < 0.12 * cw * ch or (area > 0.9 * cw * ch and cw > 0.45 * ch): continue
+            hs.append((float(ch), float(cw), float(cy + ch)))
+        if len(hs) < 2: continue
+        if mixed:
+            base = float(np.median([q[2] for q in hs])); hs = [q for q in hs if abs(q[2] - base) <= 0.12 * h]      # letters that stand on the line: no g, p, q, y
+            if len(hs) < 4: continue
+            xh = float(np.percentile([q[0] for q in hs], 15)); hi = [q[0] for q in hs if q[0] >= 1.22 * xh]
+            if len(hi) < 2: continue
+            cap, score = 0.95 * float(np.median(hi)), sum(q[1] for q in hs)
+        else:
+            med = float(np.median([q[0] for q in hs])); one = [q for q in hs if abs(q[0] - med) <= max(2.0, 0.09 * med)]
+            if len(one) < max(2, 0.5 * len(hs)): continue
+            cap, score = float(np.median([q[0] for q in one])), sum(q[1] for q in one)
+        if best is None or score > best[0]: best = (score, cap)
+    return None if best is None else best[1]
+
+
 def ocr_items(frame, scale=0.5, min_conf=0.6):
-    """Every line of words the machine reader finds in a frame, as kit-like items (sizes are estimates). None = no reader."""
+    """Every line of words the machine reader finds in a frame, as kit-like items. The size is measured on the letters
+    (letter_cap); where they cannot be told apart it is an estimate from the reader's box (sized=False). None = no reader."""
     res = ocr.read(cv2.resize(frame, None, fx=scale, fy=scale, interpolation=cv2.INTER_AREA), min_conf)
     if res is None: return None
     out = []
@@ -220,9 +271,9 @@ def ocr_items(frame, scale=0.5, min_conf=0.6):
         if len(ocr.squash(text)) < 3 or len(letters) < 2: continue
         x, y, w, h = x / scale, y / scale, w / scale, h / scale
         upper = sum(ch.isupper() for ch in letters) >= 0.8 * len(letters)
-        cap = h * (0.79 if upper else 0.6); cy = y + h / 2
+        got = letter_cap(frame, (x, y, w, h), text); cap = got if got else h * (0.79 if upper else 0.6); cy = y + h / 2
         role = 'caption' if (1130 <= cy <= 1430 and cap >= 44) else 'key' if cap >= 90 else 'label'
-        out.append(dict(role=role, text=text, g='ocr:' + ocr.squash(text), box=[x, y, w, h], cap=cap, live=1, op=1.0, conf=conf))
+        out.append(dict(role=role, text=text, g='ocr:' + ocr.squash(text), box=[x, y, w, h], cap=cap, live=1, op=1.0, conf=conf, sized=bool(got)))
     return out
 
 
@@ -237,7 +288,7 @@ def group_ocr(by_f, step_f, fps):
                 s = a['samples'][-1]
                 if s['f'] < f and f - s['f'] <= step_f * 1.5 and iou(s['box'], it['box']) > 0.3 and ocr.same_words(a['text'], it['text']) > 0.6: best = a; break
             if best is None: best = dict(role=it['role'], text=it['text'], g=it['g'], src='ocr', samples=[]); apps.append(best)
-            best['samples'].append(dict(f=f, t=f / fps, box=it['box'], cap=it['cap'], live=1, op=1.0, con=it.get('con'), tried=True)); nxt.append(best)
+            best['samples'].append(dict(f=f, t=f / fps, box=it['box'], cap=it['cap'], live=1, op=1.0, con=it.get('con'), tried=True, sized=it.get('sized'))); nxt.append(best)
         open_ = nxt + [a for a in open_ if all(a is not b for b in nxt) and f - a['samples'][-1]['f'] <= step_f * 1.5]
     for a in apps: _rest(a)
     return apps
@@ -287,7 +338,7 @@ def second_looks(apps, video, size, fps, dur, memo=None, budget=None):
         budget[0] -= 1; s0 = deep[0]; have = {s['f'] for s in a['samples']}
         got = _sightings(video, size, fps, dur, s0['t'], _same(a['text'], s0['box']), memo)
         for t, f, it in got:
-            if f not in have: a['samples'].append(dict(f=f, t=t, box=it['box'], cap=it['cap'], live=1, op=1.0, extra=True))
+            if f not in have: a['samples'].append(dict(f=f, t=t, box=it['box'], cap=it['cap'], live=1, op=1.0, extra=True, sized=it.get('sized')))
         a['samples'].sort(key=lambda s: s['f']); a['looked'] = len(got); _rest(a)
     return memo
 
@@ -838,12 +889,18 @@ def youtube_eval(video, rep, apps, pr, faces, lum, fps, dur, every, size, quick,
     return dict(rows=rows, summary=summ, picks=[dict(t=t, why=w) for t, w in picks])
 
 
-def file_eval(P, rep, size):
+def file_eval(P, rep, size, video=None):
     if size: rep.warn('FILE', f'the picture is {P["w"]} x {P["h"]}, not 1080 x 1920: every number below is for the picture scaled to 1080 x 1920')
     tags = (P['range'], P['matrix'], P['transfer'], P['primaries'])
     if tags != ('tv', 'bt709', 'bt709', 'bt709'):
-        rep.warn('FILE', f'colour labels are {", ".join(str(t) for t in tags)}: YouTube asks for limited range BT.709 with all four labels (tv, bt709, bt709, bt709) and has to guess the rest. '
-                         f'Master the upload with the colour chain in the phone-screen skill (references/PIPELINE.md)')
+        up = None
+        if video and any(os.path.exists(q) for q in upload.names_for(video)):
+            try: up = upload.state(video)
+            except Exception: up = None
+        lab = f'colour labels are {", ".join(str(t) for t in tags)}, not what YouTube asks for (tv, bt709, bt709, bt709)'
+        if up and up['state'] == 'ready': rep.info('FILE', f'{lab}; its upload file is ready and is the same video: upload {os.path.basename(up["file"])}, never this file')
+        elif up: rep.warn('FILE', f'{lab}, and {os.path.basename(up["file"])} beside it must NOT be uploaded: {up["why"]}. Make it again: python tools/phone_view.py {_path(video)} --upload')
+        else: rep.warn('FILE', f'{lab}: when this is the final, make the file to upload: python tools/phone_view.py {_path(video) if video else "<final.mp4>"} --upload')
     else: rep.info('FILE', 'colour labels: limited range BT.709, all four present')
     if abs(P['fps'] - 30) > 0.5 and abs(P['fps'] - 60) > 0.5: rep.warn('FILE', f'{P["fps"]:.2f} frames a second: our standard is 30')
     rep.info('FILE', f'{P["codec"]} {P["profile"] or ""}, {P["kbps"] / 1000:.1f} Mbit/s, {P["pix_fmt"]} (YouTube suggests 8 Mbit/s for 1080p at 30 frames a second; ours is set by quality, not by rate)')
@@ -946,16 +1003,16 @@ def run_still(picture, say=_say, out=None, scan=True, sheet=True, probe_path=Non
     return run(still_clip(picture, out), probe_path, yt=False, scan=scan, say=say, sheet=sheet, out=out, md=md, still=picture)
 
 
-def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet=True, out=None, md=None, still=None):
+def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet=True, out=None, md=None, still=None, t0=0.0):
     """Run every phone check on a finished video. Returns the Report (rep.fails, rep.warns, rep.rows, rep.data).
     still = the path of the ONE picture this clip was made from (see run_still): no file rows, no YouTube stand-in."""
-    P = media.probe(video); fps = P['fps'] or 30.0; dur = P['dur']; rep = Report(say)
+    P = media.probe(video); fps = P['fps'] or 30.0; dur = P['dur']; rep = Report(say, t0)
     base = os.path.splitext(os.path.basename(video))[0]; out = out or media.out_dir(base); os.makedirs(out, exist_ok=True)
     size = None if (P['w'], P['h']) == (W, H) else (W, H)
     if still: say(f'PHONE CHECK of ONE PICTURE  {os.path.basename(still)}  (covers, sizes, contrast and darkness; nothing about movement, the file or YouTube\'s streams)'); yt = False
     else:
         say(f'PHONE CHECK  {os.path.basename(video)}  ({dur:.1f} s, {P["w"]} x {P["h"]}, {fps:.0f} frames a second)')
-        file_eval(P, rep, size)
+        file_eval(P, rep, size, video)
 
     # ---- where do the words come from?
     pr, src_kind, reader = None, None, ocr.engine_name()
@@ -977,7 +1034,7 @@ def run(video, probe_path=None, quick=False, yt=True, scan=True, say=_say, sheet
         if reader:
             src_kind = 'ocr'
             rep.info('READER', f'words read off the picture by {reader}, {"once" if quick else "three times"} a second' + (' (the probe file holds no text reports)' if pr else '')
-                               + ': sizes are estimates, and words the reader cannot read are not checked at all')
+                               + ': sizes are measured on the letters where they can be told apart, and words the reader cannot read are not checked at all')
         else:
             rep.warn('NOT RUN', 'the WORDS in this video were not checked: no probe file with text reports was given and no reader is installed. ' + ocr.HOW_TO)
     every = pr['every'] if pr else 3

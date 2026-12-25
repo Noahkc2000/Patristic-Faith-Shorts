@@ -1,0 +1,39 @@
+People skills, round 3: the APPROVED blocks (independent review, 2026-12-24, night). STAGED, not applied.
+SAFE as written: W01 W03 W04. REWORDED by the review (one sentence added): W02. HELD: none.
+Reasons: merge/04_verify3.md. Format: the top of tools/apply_skill_fixes.py. Use this file INSTEAD of round3.fix.txt.
+
+### replace | .claude/skills/animation-physics/references/PEOPLE_CARD.md | W01 the card names the two new rows and the cut notes
+<<<<<<< OLD
+a hanging hand that is). Read the NOTES under the counts too:
+======= NEW
+a hanging hand that is), THUMB-OUT (a hand that hangs with its thumb away from the body, front or back view), POINT-FINGER (folded fingers on both sides of the raised one). Then answer every LOOK line: the same person in other clothes, or with empty hands, after a cut. Read the NOTES under the counts too:
+>>>>>>> END
+
+### replace | .claude/skills/animation-physics/SKILL.md | W02 the table of rows gains THUMB-OUT and POINT-FINGER
+<<<<<<< OLD
+a mirrored hand that hangs for half a second, thumb outward, before it reaches |
+======= NEW
+a mirrored hand that hangs for half a second, thumb outward, before it reaches |
+| THUMB-OUT | a hand that HANGS, with nothing in it, has its thumb pointing away from the body for 0.15 s or more, front view or back view. It is measured from the drawn thumb, so it needs the true hands, and it also reads probes made before 2026-12-24. The usual causes: `palmUp` or `open` kept on while the arm still hangs; `mirror` put on before the hand has left the side | Nicholas v5: exactly two rows, 31.0 s and 37.5 s, both seen by eye. Goliath, Cana, Daniel and Moment: none |
+| POINT-FINGER | a pointing hand shows folded fingers on BOTH sides of the raised finger, so it can be taken for the middle finger | no row on any saved probe; proved on planted cases only |
+
+Under the counts come up to six LOOK lines about CUTS (2026-12-24): the same person in another robe, head covering or beard than before, or
+with empty hands after a cut when he held something. They are questions, never faults: was the change seen or said? (A back view drawn without its beard gives
+a false question.)
+>>>>>>> END
+
+### replace | .claude/skills/real-hands/SKILL.md | W03 rule 5: change the shape only when the arm has left the side
+<<<<<<< OLD
+arm: a palm toward the viewer is a gesture and needs a raised forearm (owner, Nicholas v5, 2026-12-23). A hand LAID on
+======= NEW
+arm: a palm toward the viewer is a gesture and needs a raised forearm (owner, Nicholas v5, 2026-12-23). So an arm that is
+   on its way up keeps the relaxed shape until the forearm has really left the side, and only then changes to `palmUp` or
+   `open`; `tools/qa_rig.mjs` names the hand that changed too early (row THUMB-OUT, 2026-12-24). A hand LAID on
+>>>>>>> END
+
+### replace | .claude/skills/body-language/SKILL.md | W04 the check list names the new rows
+<<<<<<< OLD
+KNEEL-BOX, EMPTY-GRIP and BACK-VIEW (2026-12-24). Look at
+======= NEW
+KNEEL-BOX, EMPTY-GRIP, BACK-VIEW, THUMB-OUT and POINT-FINGER (2026-12-24). Look at
+>>>>>>> END

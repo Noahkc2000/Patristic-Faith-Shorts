@@ -107,7 +107,7 @@ still and only about half as far (measured: chest 52 %, hips 42 % of the head's 
 - `python tools/qa_motion.py draft.mp4` — no pops when a mannerism starts or ends.
 - `python tools/qa_acting.py out/qa/<Comp>_probe.json`: idle hands, clasped hands, TWIN ARMS (A5), EYES ON THE LENS (A6).
 - `node tools/qa_rig.mjs out/qa/<Comp>_probe.json --evidence 8`: besides the elbow rows it now warns BOARD-TILT (a body
-  tipped 14 degrees or more as one straight piece for 0.4 s), KNEEL-BOX, EMPTY-GRIP and BACK-VIEW (2026-12-24). Look at
+  tipped 14 degrees or more as one straight piece for 0.4 s), KNEEL-BOX, EMPTY-GRIP, BACK-VIEW, THUMB-OUT and POINT-FINGER (2026-12-24). Look at
   each picture; a WARN can be right for the story.
 - New motion idea? Measure it first: `python tools/mocap_curves.py report` / `reach` / `compare` (CMU data in
   `assets/mocap/cmu/`, git-ignored).

@@ -17,7 +17,7 @@ One frame pixel is 0.054 mm (old 16:9 iPhone) to 0.075 mm (Pro Max). Ask: `pytho
 `python tools/phone_view.py --card` prints these numbers from the table and says if this card still agrees.
 The opening question of three finished videos ended under the search icon (`HookHeadline top={150}` and `{168}`).
 A corner label is not safer at the left: start it at y 260 too. Faces and key props obey the same shapes.
-Captions for a NEW video: `maxChars={8}` (a caption of two or three words then ends by x 882). Measured at rest on
+Captions for a NEW video: `maxChars={9} fitWidth={760}` on `LampCaptions` (neither is the default). Measured at rest on
 four videos with `maxChars={11}`: one line in five is wider than 760 px and two of 203 lose half a letter under the
 buttons (the widest: 881 px, right end at x 930). Give the Short a one-line title.
 A failed row of the check names the iPhone sizes that lose half a letter (5.4 to 6.9 inch). A warning that says
@@ -77,11 +77,13 @@ Size things to this table, then to the body they belong to. Never judge size on 
 ## 7. CHECK (every draft)
 
 ```
+python tools/qa_phone_code.py src/<video>                                             # reads the CODE, before any render
 python tools/qa_phone.py out/<video>/frame0.png                                       # ONE picture, before the render: the opening still
 python tools/qa_phone.py out/<video>/<draft>.mp4 --probe out/qa/<Comp>_probe.json     # rows with numbers; look at qa_phone_crops.jpg
 python tools/phone_view.py out/<video>/<draft>.mp4 --sheet                            # 1 fps with the true cover shapes
 python tools/phone_view.py out/<video>/<draft>.mp4 --mock --at <hook second>          # the frame inside three phones
 python tools/phone_view.py out/<video>/<final>.mp4 --upload                           # the file to upload (right colour labels)
+python tools/phone_view.py --upload-pages <video>                                     # does the upload page name that file?
 ```
 
 The cover shapes are set from two published measurements of the app on a 6.3 inch iPhone (October 2026); other

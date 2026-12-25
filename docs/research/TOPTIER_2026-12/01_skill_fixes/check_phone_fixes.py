@@ -23,8 +23,11 @@ WHAT --check LOOKS AT
 3. THE INSTALLED SKILL (.claude/skills/phone-screen/). File by file: the same as the staged text, or not. A difference
    is not a failure. It is the work that is left: copy the staged files over the installed ones (00_README.md).
 
-Only the skills named in ALLOWED_SKILLS and HOOK_MASTER_SKILL.md can be named in a fix file: any other path is refused, so
-this cannot touch hooks, settings, CLAUDE.md or the phone skill itself.
+4. THE PHONE SKILL'S OWN CHANGES (round3.fix.txt and later round files, added 2026-12-24). These are plain replacements in
+   .claude/skills/phone-screen/ and nowhere else; each fits exactly once, and the staged skill already carries the same text.
+
+Only the skills named in ALLOWED_SKILLS and HOOK_MASTER_SKILL.md can be named in a pointer file, and only the phone skill
+in a round file: any other path is refused, so this cannot touch hooks, settings or CLAUDE.md.
 """
 import importlib.util
 import io
@@ -50,12 +53,25 @@ NUMBER = re.compile(r'\b[xy] ?\d{2,4}\b|\b\d{2,4} ?px\b')
 DATE = re.compile(r'\b20\d\d-\d\d-\d\d\b')
 
 
+OWN = '.claude/skills/' + SKILL + '/'
+
+
+def is_round(o):
+    return os.path.basename(o.get('_src', '')).startswith('round')
+
+
+def misplaced(ops):
+    """-> problems: a pointer file never names the phone skill, a round file names nothing else."""
+    return ['%s [%s]: %s' % (o.get('_src', ''), o.get('row', ''), 'a round file may change the phone skill only' if is_round(o) else 'a pointer file may not change the phone skill itself')
+            for o in ops if o['file'].startswith(OWN) != is_round(o)]
+
+
 def load_tool():
     spec = importlib.util.spec_from_file_location('apply_skill_fixes', os.path.join(ROOT, 'tools', 'apply_skill_fixes.py'))
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)
     tool.FOLDER = HERE
-    tool.ALLOWED = ALLOWED
+    tool.ALLOWED = ALLOWED + (OWN,)
     return tool
 
 
@@ -149,7 +165,15 @@ def check_more(tool):
     for f in files:
         bad += unclosed(io.open(f, encoding='utf-8').read(), os.path.basename(f))
     ops, problems = tool.load(files)
+    own = [o for o in ops if is_round(o)]
+    bad += misplaced(ops)
+    ops = [o for o in ops if not is_round(o)]
     bad += pointer_faults(ops)
+    if own:
+        staged = {f: t for f, t in read_tree(STAGED).items()}
+        late = [o['row'] for o in own if o['op'] == 'replace' and o['b'].strip('\n') not in staged.get(o['file'][len(OWN):], '')]
+        bad += ['the staged skill does not carry the round change %s' % r for r in late]
+        print('ROUND CHANGES to the phone skill: %d in %d files; the staged skill carries %d of them' % (len(own), len({o['file'] for o in own}), len(own) - len(late)))
     for x in bad:
         print('FAIL  ' + x)
     print('POINTERS: %s  %d pointers in %d files; each is the old line with one insertion, dated, with no number in it%s' % (
@@ -170,7 +194,7 @@ def check_more(tool):
               + ('' if card_ok else '  BUT NOT NOW: the staged card is out of step with the table'))
     if extra:
         print('  Only in the installed skill (left alone): ' + ', '.join(extra))
-    print('For THIS folder the command is: python docs/research/TOPTIER_2026-12/01_skill_fixes/check_phone_fixes.py --apply P_pointers.fix.txt'
+    print('For THIS folder the command is: python docs/research/TOPTIER_2026-12/01_skill_fixes/check_phone_fixes.py --apply <P_pointers.fix.txt or round3.fix.txt>'
           '  (only on the owner\'s own request; the shared tool\'s line above names the command of another folder)')
     return 1 if (bad or not card_ok) else 0
 
@@ -222,8 +246,23 @@ def self_test():
         ok(all(s == 'not installed' for _, s in tree_state(a, os.path.join(d, 'nowhere'))), 'no installed skill at all: every staged file is to install')
         # the real pointers on a COPY of the live files: they fit, they apply, and a second run changes nothing
         ops, problems = tool.load(fix_files())
+        ok(not misplaced(ops), 'pointer files leave the phone skill alone and round files change nothing else: ' + '; '.join(misplaced(ops)[:2]))
+        ok(len(misplaced([dict(file=OWN + 'SKILL.md', _src='P_x.fix.txt', row='a'), dict(file='.claude/skills/viral-polish/SKILL.md', _src='round3.fix.txt', row='b')])) == 2,
+           'a pointer aimed at the phone skill and a round change aimed at another skill are both refused')
+        own = [o for o in ops if is_round(o)]
+        ops = [o for o in ops if not is_round(o)]
+        o_root = os.path.join(d, 'own')
+        for f in {o['file'] for o in own}:
+            os.makedirs(os.path.dirname(os.path.join(o_root, f)), exist_ok=True)
+            io.open(os.path.join(o_root, f), 'w', encoding='utf-8', newline='\n').write(io.open(os.path.join(ROOT, f), encoding='utf-8', newline='').read().replace('\r\n', '\n'))
+        pr0, _, st0 = tool.run(own, o_root, apply=False)
+        ok(not pr0 and all(x in ('apply', 'done') for x in st0), 'every round change fits a copy of the installed phone skill: ' + '; '.join(pr0[:2]))
+        tool.run(own, o_root, apply=True)
+        ok(all(io.open(os.path.join(o_root, f), encoding='utf-8').read() == read_tree(STAGED)[f[len(OWN):]] for f in {o['file'] for o in own}),
+           'the installed skill with the round changes applied is the staged skill, word for word')
         ok(len(ops) >= 20 and not problems, 'the pointer file is read: %d pointers, %d problems' % (len(ops), len(problems)))
         ok(not pointer_faults(ops), 'every real pointer is the old line with one insertion, dated, named, with no number: ' + '; '.join(pointer_faults(ops)[:3]))
+        tool.ALLOWED = ALLOWED
         ok(all(o['file'].startswith(ALLOWED) for o in ops), 'every pointer names a file of the allowed skills')
         ok(not any(o['file'].startswith('.claude/skills/' + SKILL + '/') for o in ops), 'no pointer touches the phone skill itself')
         root = os.path.join(d, 'root')
@@ -269,6 +308,11 @@ def main():
         sys.argv = [a if not (a.endswith('.fix.txt') and not os.path.exists(a)) else os.path.join(HERE, a) for a in sys.argv]
     if not any(a in sys.argv for a in ('--check', '--apply', '--list')):
         sys.argv.append('--check')
+    if '--apply' in sys.argv:
+        wrong = misplaced(tool.load([x for x in sys.argv if x.endswith('.fix.txt')] or fix_files())[0])
+        if wrong:
+            print('\n'.join('FAIL  ' + w for w in wrong) + '\nNothing was applied.')
+            sys.exit(1)
     code = 0
     try:
         tool.main()

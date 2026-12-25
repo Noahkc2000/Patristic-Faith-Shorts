@@ -14,7 +14,8 @@ Mode (auto): a clip under 12 s = QUICK (segment), otherwise FULL; --final adds a
   FINAL  + qa_audio (when the mix stems exist) + loudness (−14 LUFS ±1, TP ≤ −1)
   --comp <CompId> (FULL/FINAL)  + RIG AUDIT: probe_scene.mjs + qa_rig.mjs (elbows in the torso, chicken wings, crossed forearms,
          props / people / captions painted over a face, rows, twin poses) with evidence pictures in out/qa/<Comp>_rig/
-The full log goes to out/qa/<video>_<time>.txt. Exit 1 if any check FAILS. It never edits anything: Claude reads the
+The full log goes to out/qa/<video>_<time>.txt. Exit 1 if any check FAILS. It edits no code and no video (--final writes one
+new file, <final>_upload.mp4, the copy to upload): Claude reads the
 result, fixes, re-renders only the changed frames, and runs it again.
 """
 import argparse, glob, json, os, re, subprocess, sys, time
@@ -134,6 +135,11 @@ if a.comp and mode in ('full', 'final') and not stick:
 elif mode in ('full', 'final') and not stick and __import__('glob').glob(f'docs/{name}/shots*.json'):
     # no --comp given, but the video keeps a shot table by hand: the camera checks still run on it
     checks.append(('camera plan', ['python3', 'tools/qa_camera_plan.py', v, '--name', name], None))
+# UPLOAD FILE (2026-12-24): the renderer's colour labels are never the ones YouTube asks for. This makes <final>_upload.mp4, or makes it
+# again when it is not this final (every frame is compared); it writes nothing when a right one is there. It stands before the phone row,
+# which looks for that file.
+if mode == 'final' and not stick and os.path.exists('tools/phone_view.py'):
+    checks.append(('upload file', ['python3', 'tools/phone_view.py', v, '--upload'], None))
 # PHONE (2026-12-24, skill phone-screen): what an iPhone covers, cuts off or makes too small (tools/phone/geometry.py, a model of the
 # YouTube app checked against two published iPhone readings). FAIL: half a letter covered or cut, a word under its size floor, contrast
 # under 3:1, a word moving too fast to read, a second of near black. No reader on the machine prints NOT RUN, which is shown as a WARN.
@@ -142,6 +148,10 @@ if mode in ('full', 'final') and not stick:
         pb = f'out/qa/{a.comp}_probe.json' if a.comp else ''
         checks.append(('phone', ['python3', 'tools/qa_phone.py', v, '--quick'] + (['--probe', pb] if pb else []), None))
     else: skips.append(('phone', 'SKIP', 'tools/qa_phone.py is missing'))
+# PHONE CODE (2026-12-24): the same cover shapes read from the video's CODE (headline place, caption width, kit labels, words the probe
+# cannot report). Under a second, no render. A place the code works out while it runs is NOT READ, a verse card NOT CHECKED, never a pass.
+if christian and os.path.isdir(f'src/{name}') and os.path.exists('tools/qa_phone_code.py'):
+    checks.append(('phone code', ['python3', 'tools/qa_phone_code.py', f'src/{name}'], None))
 if mode == 'final' and has_audio:
     pfx = a.audio_prefix or name
     if os.path.exists(f'out/{pfx}_stem_vo.wav') and os.path.exists(f'out/{pfx}_fx_list.json'):
@@ -213,7 +223,7 @@ for label, cmd, env in checks:
     if crashed: note = 'the check itself crashed — see the log: ' + (lines[-1] if lines else '')
     rows.append((label, status, note[:150]))
     for l in (bad + warn)[:6]: problems.append(f'[{label}] {l[:220]}')
-    if label == 'rig audit': problems += [f'[rig audit, look] {l[:220]}' for l in lines if re.match(r'^(BOARD-TILT|EMPTY-GRIP|BACK-VIEW hands):', l)]
+    if label == 'rig audit': problems += [f'[rig audit, look] {l[:220]}' for l in lines if re.match(r'^(BOARD-TILT|EMPTY-GRIP|BACK-VIEW hands):|^LOOK (WEARS|HELD)', l)]
 rows += skips
 if mode == 'final':   # pipeline gate (docs/VIDEO_PIPELINE.md): the logging steps that are easy to skip
     import datetime

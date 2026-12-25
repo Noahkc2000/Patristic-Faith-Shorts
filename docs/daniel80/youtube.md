@@ -1,6 +1,7 @@
 # Upload pack — daniel80 ("Daniel was about eighty")
 
 File to upload: `out/daniel80/daniel80_v8.mp4` (1080×1920, 30 fps, 45.8 s, −14 LUFS).
+**Not this file itself: its colour labels are wrong for YouTube. The upload copy must be made first with `python tools/phone_view.py out/daniel80/daniel80_v8.mp4 --upload`; it writes `out/daniel80/daniel80_v8_upload.mp4`, and that is the file to upload.**
 
 ## Title
 How Old Was Daniel in the Lions' Den?
