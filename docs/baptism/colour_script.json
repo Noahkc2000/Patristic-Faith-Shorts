@@ -1,0 +1,51 @@
+{
+ "video": "baptism",
+ "dur": 36.8,
+ "acts": [
+  {
+   "id": "the grey river: a covered winter sky, pale clay bank, dry reeds, people in browns; one figure in dark red and blue",
+   "from": 0,
+   "to": 17.1,
+   "light": "overcast",
+   "dominant": "neutral",
+   "second": "cyan-blue",
+   "warm": 22,
+   "value": 52,
+   "change": "first"
+  },
+  {
+   "id": "into the water and under it: the brown-green river fills the frame, then the dim water below the surface",
+   "from": 17.1,
+   "to": 23.4,
+   "light": "overcast",
+   "dominant": "green",
+   "second": "neutral",
+   "warm": 24,
+   "value": 36,
+   "change": "place"
+  },
+  {
+   "id": "the sky opens: the cloud tears and a broad shaft of pale gold light falls on the river",
+   "from": 23.4,
+   "to": 30.3,
+   "light": "sun",
+   "dominant": "yellow-olive",
+   "second": "neutral",
+   "warm": 60,
+   "value": 82,
+   "change": "weather"
+  },
+  {
+   "id": "the broken cloud lets low sun lie across the whole bank: warm light on the line and the water alike",
+   "from": 30.3,
+   "to": 36.8,
+   "light": "lowSun",
+   "dominant": "orange-brown",
+   "second": "yellow-olive",
+   "warm": 76,
+   "value": 60,
+   "change": "light"
+  }
+ ],
+ "_plan": "written 2026-12-24 at script time, before any scene code; passed checkColourScript; to be measured on the draft with tools/qa_hue.py --script --strict. Every change is a real one: the camera goes to and under the water (place), the cloud breaks (weather), the sun comes through (light). No act is a grade alone."
+}

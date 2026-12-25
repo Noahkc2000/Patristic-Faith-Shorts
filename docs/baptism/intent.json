@@ -1,0 +1,208 @@
+{
+ "_how": "Fill this in BEFORE the cold read. Each idea is a list of words that would show the idea is there; any one counts.",
+ "script": "voiceover/scripts/baptism.txt",
+ "message": "Jesus had no sins of his own, and he still chose to be baptized among sinners: he took his place with us.",
+ "message_ideas": [
+  [
+   "no sin",
+   "no sins",
+   "sinless",
+   "without sin",
+   "did not need"
+  ],
+  [
+   "sinners",
+   "with us",
+   "our place",
+   "where we stand",
+   "alongside",
+   "one of us",
+   "identif"
+  ],
+  [
+   "chose",
+   "on purpose",
+   "insisted",
+   "anyway",
+   "allow"
+  ]
+ ],
+ "hook_question": "Why was Jesus baptized, if he had no sins?",
+ "hook_answer_ideas": [
+  [
+   "stand where we stand",
+   "with sinners",
+   "with us",
+   "in our place",
+   "alongside us",
+   "take his place",
+   "identif",
+   "one of us"
+  ]
+ ],
+ "steps": [
+  {
+   "id": "s1",
+   "says": "John baptizes sinners.",
+   "why_ideas": [
+    [
+     "sins",
+     "sinners",
+     "confess",
+     "repent"
+    ]
+   ]
+  },
+  {
+   "id": "s2",
+   "says": "Then Jesus gets in line.",
+   "why_ideas": [
+    [
+     "line",
+     "came to be baptized",
+     "with the others",
+     "like everyone"
+    ]
+   ]
+  },
+  {
+   "id": "s3",
+   "says": "But Jesus has no sins to wash away.",
+   "why_ideas": [
+    [
+     "no sin",
+     "sinless",
+     "nothing to wash",
+     "did not need"
+    ]
+   ]
+  },
+  {
+   "id": "s4",
+   "says": "John tries to stop him.",
+   "why_ideas": [
+    [
+     "stop",
+     "refuse",
+     "not worthy",
+     "wrong way round",
+     "should be the other way"
+    ]
+   ]
+  },
+  {
+   "id": "s5",
+   "says": "\"I need to be baptized by you, and you come to me?\"",
+   "why_ideas": [
+    [
+     "John needs",
+     "needs Jesus",
+     "other way round",
+     "unworthy",
+     "greater"
+    ]
+   ]
+  },
+  {
+   "id": "s6",
+   "says": "But Jesus says, \"Allow it now.\"",
+   "why_ideas": [
+    [
+     "allow",
+     "let it",
+     "insist",
+     "wants it",
+     "chose"
+    ]
+   ]
+  },
+  {
+   "id": "s7",
+   "says": "So John allows it.",
+   "why_ideas": [
+    [
+     "allow",
+     "gives way",
+     "obeys",
+     "does it"
+    ]
+   ]
+  },
+  {
+   "id": "s8",
+   "says": "Jesus steps into the water where they confessed their sins.",
+   "why_ideas": [
+    [
+     "same water",
+     "where sinners",
+     "confessed",
+     "with them",
+     "like them"
+    ]
+   ]
+  },
+  {
+   "id": "s9",
+   "says": "But the sky opens.",
+   "why_ideas": [
+    [
+     "sky",
+     "heaven",
+     "opens",
+     "God answers",
+     "approves"
+    ]
+   ]
+  },
+  {
+   "id": "s10",
+   "says": "A voice says, \"This is my beloved Son, with whom I am well pleased.\"",
+   "why_ideas": [
+    [
+     "Son",
+     "beloved",
+     "pleased",
+     "God",
+     "Father",
+     "not a sinner"
+    ]
+   ]
+  },
+  {
+   "id": "s11",
+   "says": "Christians have long read it this way.",
+   "why_ideas": [
+    [
+     "reading",
+     "interpret",
+     "understood",
+     "Christians",
+     "not the only",
+     "tradition"
+    ]
+   ]
+  },
+  {
+   "id": "s12",
+   "says": "He went in to stand where we stand.",
+   "why_ideas": [
+    [
+     "with us",
+     "sinners",
+     "our place",
+     "where we stand",
+     "alongside",
+     "identif"
+    ]
+   ]
+  }
+ ],
+ "open_questions": [
+  [
+   "the comment question, as words"
+  ]
+ ],
+ "known_terms": [],
+ "_steps_how": "Keep only the steps where something HAPPENS or is CLAIMED and a viewer could ask \"why?\". Delete the rest. An empty why_ideas means: no why needed.",
+ "_note": "written 2026-12-24 BEFORE any cold read. No cold read has been run for this script: the owner stopped the listening rounds to save usage. This file is the answer key for the day one is wanted."
+}

@@ -1,0 +1,163 @@
+{
+ "script": "voiceover/scripts/baptism.txt",
+ "label": "Baptism (why was Jesus baptized?)",
+ "family": "shocking-claim",
+ "change": "the answer is the last line, then the video stops: no wrap-up and no second question after it",
+ "base_plan": {
+  "line1_subject": "John the Baptist baptizing sinners, and Jesus in the line",
+  "familiar_named": "John",
+  "hook_kind": "concrete",
+  "hook_len": "double",
+  "first_instalment": "Jesus has no sins to wash away",
+  "key_word": "sinners",
+  "answer": "to stand where we stand",
+  "promise": "the one man with no sins is in the sinners' line, and the video will say why: the crack by 7 s (the guess TO BE FORGIVEN? struck through with WITHOUT SIN, Hebrews 4:15, at about 4.6 s; then Matthew 3:14 on the verse card at 6.4 s: John himself tries to stop Him), the staircase (will John refuse? he allows it at about 16 s; what is that water? the water where they confessed their sins at about 19 s; He goes under it and the sky opens at about 24 s), the answer as the last line",
+  "paid": "to stand where we stand",
+  "question": "WHY WAS JESUS BAPTIZED?",
+  "gap_word": "",
+  "sound_frame0": "the narrator's first word at about 0.1 s; under it one soft real sound of the thing seen: river water poured from two cupped hands, thinning to drips when the hands stop; nothing else under the hook sentence",
+  "event_by_1_3s": "the water is already falling from John's hands on frame 0; at about 0.9 s his eyes lift over the bowed man to the line, his head follows, and his pouring hands stop half open in the air, still dripping: he has seen who is next (unfinished: the baptism he was doing hangs there, and so does the question of what he will do)",
+  "alive_second1": "the hard cut at 1.45 s, ON 'Then', to picture B: Jesus takes the last step down to the water's edge between a tax collector and a soldier who look at the ground, John's wet shoulder soft at the frame edge; the small line TO BE FORGIVEN? arrives under the headline; drips still fall from John's hands; a slow creep toward Jesus goes on to 3.2 s",
+  "text_by_0_5s": "WHY WAS JESUS BAPTIZED? on screen from frame 0, in two lines starting at y 260, between x 90 and x 990 (4 words; not line 1 again); from 1.5 s the small line TO BE FORGIVEN? under it; word captions from 3.2 s",
+  "cut1_at": 3.2,
+  "beats_2_7s": 3,
+  "lit_subject": "John and the falling water are the light, sharp things (wet skin, pale water against dark wet reeds and a grey clay bank); Jesus is the one saturated colour (dark red and blue) in a line of browns; a covered winter sky, so no sun disc near any head; luma and range to be measured on the draft (floor: mean 55, range 120)"
+ },
+ "candidates": [
+  {
+   "id": "A",
+   "family": "shocking-claim",
+   "device": "hand-enters",
+   "name": "The pour stops (ON PAPER)",
+   "frame0": "side-on and low at the water line: John the Baptist, waist-deep in the brown Jordan, pours river water from his cupped hands over a bowed man; on the bank right behind them the line of plain people, and next in it Jesus in dark red and blue. At 0.9 s John's eyes lift to the line and his hands stop in the air, dripping. At 1.45 s, ON 'Then', a cut closer on Jesus at the water's edge.",
+   "headline": "WHY WAS JESUS BAPTIZED?",
+   "why": "Both people line 1 names are in the first picture, doing what line 1 says, and the contradiction is visible with the sound off: everyone in that line is bowed and earth-coloured, and one figure in colour stands straight. The event is a face that changes BECAUSE of something (John sees who is next) and it is left unfinished: his hands hang there. The double hook lets picture A carry 'John baptizes sinners' and picture B carry 'Then Jesus gets in line', and the cut keeps both men.",
+   "plan": {
+    "frame0_subject": "John the Baptist, waist-deep in the brown-green Jordan, his cupped hands coming into frame and pouring river water over a bowed man's head; right behind them on the mud bank, next in a line of plain earth-coloured people, Jesus in dark red and blue, the one strong colour in the picture",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "device": "hand-enters"
+   },
+   "by_eye": []
+  },
+  {
+   "id": "B",
+   "family": "wrong-answer",
+   "device": "cross-out",
+   "name": "Jesus close, the guess struck out",
+   "frame0": "Jesus close in the line (head and shoulders, eyes at 36 % of the height), bowed heads either side of Him, John only a wet hand and forearm at the left edge. The small line TO BE FORGIVEN? is stamped under the headline in the first second and struck through by 2 s.",
+   "headline": "WHY WAS JESUS BAPTIZED?",
+   "why": "The most familiar face on the channel is big from frame 0, and the picker's own device for this kind of opening (a wrong answer struck out) happens inside the first two seconds.",
+   "plan": {
+    "frame0_subject": "Jesus, close, standing in a line of bowed people at the river",
+    "subject_match": false,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "device": "cross-out"
+   },
+   "by_eye": [
+    "the first sentence, 'John baptizes sinners', is heard over a picture with no John and no baptizing in it",
+    "a close head and a two-line headline want the same part of the frame: the headline would have to sit above the hair",
+    "striking TO BE FORGIVEN? before 'no sins' is heard gives the viewer the strike before its reason"
+   ]
+  },
+  {
+   "id": "C",
+   "family": "split-contradiction",
+   "device": "split-wipe",
+   "name": "Two halves: the line, and Him in it",
+   "frame0": "the frame cut in two down the middle: on the left the bowed people confessing at the water, on the right Jesus, upright, in the same line; the dividing line slides left as 'Then Jesus gets in line' is said, until He is standing among them.",
+   "headline": "WHY WAS JESUS BAPTIZED?",
+   "why": "It shows the contradiction as a contradiction: two pictures that should not belong together become one.",
+   "plan": {
+    "frame0_subject": "a split frame: bowed sinners at the river on the left, Jesus upright on the right",
+    "subject_match": true,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "device": "split-wipe"
+   },
+   "by_eye": [
+    "each half is only 540 px wide: the heads would be under 110 px, too small to read a face on a phone",
+    "a graphic split is not something happening in the world: it reads as a slide, and John is lost in the left half",
+    "nothing is left unfinished at 1 s"
+   ]
+  },
+  {
+   "id": "D",
+   "family": "overheard-line",
+   "device": "whisper-quote",
+   "name": "John's own words first",
+   "frame0": "John's face close, three-quarter view, river water running off his beard, his wet palm raised; Jesus listening at the right of the same frame. John's words are on screen as a quotation as he says them.",
+   "headline": "WHY DID JOHN TRY TO STOP JESUS?",
+   "why": "The strangest fact in the passage comes first, in a real person's own words, with the listener's face in the same frame.",
+   "script": "docs/baptism/alt_line1_D.txt",
+   "plan": {
+    "frame0_subject": "John the Baptist, close, his palm raised to Jesus, who listens",
+    "line1_subject": "John the Baptist speaking to Jesus",
+    "subject_match": true,
+    "familiar_shown": true,
+    "familiar_named": "John",
+    "cut1_keeps_subject": true,
+    "device": "whisper-quote",
+    "question": "WHY DID JOHN TRY TO STOP JESUS?",
+    "key_word": "baptized",
+    "first_instalment": "John says that to Jesus"
+   },
+   "by_eye": [
+    "a viewer who does not yet know there is a line of sinners cannot tell why these words are strange: the quote needs its set-up",
+    "it changes the question on screen, and the last line would no longer answer it in its own words"
+   ]
+  },
+  {
+   "id": "E",
+   "family": "pov",
+   "device": "hand-enters",
+   "name": "Through John's eyes",
+   "frame0": "from John's own eyes, standing in the river: our two wet cupped hands at the bottom of the frame, a dripping man wading away to the left, and straight ahead on the bank the next person in line: Jesus, looking at us.",
+   "headline": "WHY WAS JESUS BAPTIZED?",
+   "why": "The viewer stands where John stands and feels his problem: the next one in line is Him. Jesus is big, bright and centred.",
+   "plan": {
+    "frame0_subject": "Jesus next in the line, seen through John's eyes, John's cupped hands at the bottom of the frame",
+    "subject_match": false,
+    "familiar_shown": true,
+    "cut1_keeps_subject": true,
+    "device": "hand-enters"
+   },
+   "by_eye": [
+    "John, the first person line 1 names, is never seen: only two hands (the Bury lab's lesson: a point-of-view opening hides the person line 1 is about)",
+    "hands at the bottom of the frame sit in the strip YouTube covers below y 1490",
+    "Jesus looking straight into the lens from frame 0 is a stare; the story wants Him looking at the water"
+   ]
+  }
+ ],
+ "thumbs": [
+  {
+   "words": "JOHN SAID NO.",
+   "picture": "the muddy river's edge: John the Baptist, waist-deep, his dripping palm raised flat toward Jesus, who stands calm on the bank in red and blue; grey reeds behind",
+   "proves": "the raised palm between them is Matthew 3:14 in one picture: John 'would have hindered him' (he gave way a moment later, and the video shows that too)"
+  },
+  {
+   "words": "THE SINNERS' LINE",
+   "picture": "a line of bowed, earth-coloured people going down a mud bank to the water, and in the middle of it one upright figure in dark red and blue, lit from above",
+   "proves": "every head in the line is bowed except His: the picture shows He is in their line and is not like them"
+  },
+  {
+   "words": "NOTHING TO CONFESS",
+   "picture": "Jesus waist-deep in brown water with open empty hands, John's hand on His shoulder; on the bank a tax collector grips a coin bag and a soldier his sword belt",
+   "proves": "the others hold what they came to confess and His hands are empty and open"
+  }
+ ],
+ "titles": [
+  "Jesus Had No Sins. So Why Was He Baptized?",
+  "Why Was Jesus Baptized If He Never Sinned?",
+  "Why Did Jesus Get Baptized? John Tried to Stop Him",
+  "Why Was Jesus Baptized? Look at Who Else Was in Line"
+ ],
+ "search": [
+  "why was jesus baptized",
+  "why did jesus get baptized",
+  "why was jesus baptized if he had no sin",
+  "baptism of jesus explained"
+ ]
+}

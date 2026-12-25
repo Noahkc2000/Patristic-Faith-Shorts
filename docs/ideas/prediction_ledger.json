@@ -294,6 +294,36 @@
     "sd": 3.98
    },
    "result": null
+  },
+  {
+   "id": "baptism",
+   "folder": "baptism",
+   "title": "Jesus Had No Sins. So Why Was He Baptized?",
+   "predicted_on": "2026-12-24",
+   "lo": 57.0,
+   "hi": 70.0,
+   "mid": 63.5,
+   "method": "the plain guess (the middle band of our six measured videos); no method of ours has beaten it yet",
+   "why": "A known story with one concrete surprise (John tried to refuse), a question on screen that cannot be answered yes or no, both people of line 1 in the first picture, proof by 7 s, and the answer held to the last line. Against it: a question of meaning, closer to Forgive (59 %) than to Joseph (70 %); the answer is a reading, not a fact a viewer can check; the first second is a face that changes, not a big movement. The hook lab's own line says 65 to 73; it has missed the only time it was scored, so the plain guess is logged.",
+   "change": "the answer is the last line, then the video stops",
+   "factors": {
+    "idea": "hard-question",
+    "question": "on",
+    "form": "claim",
+    "answer": "last-line"
+   },
+   "idea_score": 77.0,
+   "hook_score": 100.0,
+   "source": "docs/baptism/hook_lab.md",
+   "stats": null,
+   "baseline": {
+    "lo": 57.2,
+    "hi": 69.9,
+    "mid": 63.5,
+    "n": 6,
+    "sd": 3.98
+   },
+   "result": null
   }
  ]
 }

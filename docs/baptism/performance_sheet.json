@@ -1,0 +1,179 @@
+{
+ "name": "baptism",
+ "script": "voiceover/scripts/baptism.txt",
+ "base_lps": 11.6,
+ "total_s": 31.4,
+ "planned_pause_before": 8,
+ "pause_range": [
+  0.4,
+  0.9
+ ],
+ "gap_cap": 0.48,
+ "lines": [
+  {
+   "k": 1,
+   "line": "John baptizes sinners. Then Jesus gets in line.",
+   "role": "hook",
+   "lps": 12.5,
+   "pace": "quick",
+   "wpm": 158,
+   "words": 8,
+   "letters": 38,
+   "dur": 3.04,
+   "start": 0.0,
+   "stress": [
+    "line"
+   ],
+   "gap_before": 0.0,
+   "planned_pause": false,
+   "note": "Quick and sure. No pause inside it. The key word lands by 1.2 s.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 2,
+   "line": "But Jesus has no sins to wash away.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 201,
+   "words": 8,
+   "letters": 27,
+   "dur": 2.39,
+   "start": 3.32,
+   "stress": [
+    "no",
+    "sins"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 3,
+   "line": "John tries to stop him. \"I need to be baptized by you, and you come to me?\"",
+   "role": "quote",
+   "lps": 10.9,
+   "pace": "a touch slow",
+   "wpm": 202,
+   "words": 17,
+   "letters": 54,
+   "dur": 5.05,
+   "start": 5.99,
+   "stress": [
+    "need"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A touch slower and lower than the narration around it. One voice, not a character voice.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 4,
+   "line": "But Jesus says, \"Allow it now.\" So John allows it.",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 183,
+   "words": 10,
+   "letters": 36,
+   "dur": 3.29,
+   "start": 11.32,
+   "stress": [
+    "now"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 5,
+   "line": "Jesus steps into the water where they confessed their sins.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 142,
+   "words": 10,
+   "letters": 49,
+   "dur": 4.22,
+   "start": 14.89,
+   "stress": [
+    "sins"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 6,
+   "line": "But the sky opens. A voice says, \"This is my beloved Son, with whom I am well pleased.\"",
+   "role": "turn",
+   "lps": 11.3,
+   "pace": "a touch slow",
+   "wpm": 184,
+   "words": 18,
+   "letters": 64,
+   "dur": 5.86,
+   "start": 19.39,
+   "stress": [
+    "opens",
+    "beloved"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "A small lift on the first word, then slower: this line changes the direction.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 7,
+   "line": "Christians have long read it this way.",
+   "role": "set-up",
+   "lps": 11.6,
+   "pace": "even",
+   "wpm": 157,
+   "words": 7,
+   "letters": 31,
+   "dur": 2.67,
+   "start": 25.54,
+   "stress": [
+    "way"
+   ],
+   "gap_before": 0.28,
+   "planned_pause": false,
+   "note": "Plain and even. Do not act it; save the colour for the turn.",
+   "watch": [],
+   "respell": []
+  },
+  {
+   "k": 8,
+   "line": "He went in to stand where we stand.",
+   "role": "payoff",
+   "lps": 10.2,
+   "pace": "slow",
+   "wpm": 181,
+   "words": 8,
+   "letters": 27,
+   "dur": 2.65,
+   "start": 28.76,
+   "stress": [
+    "stand",
+    "stand"
+   ],
+   "gap_before": 0.55,
+   "planned_pause": true,
+   "note": "The slowest line. Level, not loud. Stop cleanly on the last word (no trailing breath).",
+   "watch": [],
+   "respell": []
+  }
+ ],
+ "send_text": "John baptizes sinners. Then Jesus gets in line.\nBut Jesus has no sins to wash away.\nJohn tries to stop him. \"I need to be baptized by you, and you come to me?\"\nBut Jesus says, \"Allow it now.\" So John allows it.\nJesus steps into the water where they confessed their sins.\nBut the sky opens. A voice says, \"This is my beloved Son, with whom I am well pleased.\"\nChristians have long read it this way...\nHe went in to stand where we stand.",
+ "faults": []
+}

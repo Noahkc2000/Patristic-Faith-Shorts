@@ -1,0 +1,117 @@
+{
+ "_how": "rung = one of literal, evidence, example, comparison, time, metaphor, symbol. picture = what the viewer SEES, in 14 words or fewer. on_screen = who and what. why_this = one short reason (needed when the picture is not literal). Lines said over ONE picture may share it: give the later row \"same_as\": <row number>.",
+ "script": "voiceover/scripts/baptism.txt",
+ "rows": [
+  {
+   "i": 1,
+   "t": 0.1,
+   "line": "John baptizes sinners.",
+   "rung": "literal",
+   "picture": "John, waist-deep in the brown Jordan, pours water over a bowed man",
+   "on_screen": "John the Baptist, the bowed man, the line on the bank with Jesus next in it; headline WHY WAS JESUS BAPTIZED?",
+   "why_this": ""
+  },
+  {
+   "i": 2,
+   "t": 1.3,
+   "line": "Then Jesus gets in line.",
+   "rung": "comparison",
+   "picture": "Jesus, upright and in colour, among bowed earth-coloured people at the water",
+   "on_screen": "Jesus between a tax collector and a soldier; the small line TO BE FORGIVEN?",
+   "why_this": "one figure against many shows the contradiction with the sound off"
+  },
+  {
+   "i": 3,
+   "t": 3.2,
+   "line": "But Jesus has no sins to wash away.",
+   "rung": "evidence",
+   "picture": "Jesus's open empty hands; the guess struck through; WITHOUT SIN, Hebrews 4:15",
+   "on_screen": "Jesus; shut fists on a coin bag and a sword belt either side; the label",
+   "why_this": "no picture can show 'no sins', so the verse is the proof and the empty hands are its picture"
+  },
+  {
+   "i": 4,
+   "t": 6.3,
+   "line": "John tries to stop him.",
+   "rung": "literal",
+   "picture": "John's dripping palm rises between them and bars the way",
+   "on_screen": "John from behind, Jesus facing us, the verse card MATTHEW 3:14",
+   "why_this": ""
+  },
+  {
+   "i": 5,
+   "t": 8.2,
+   "line": "\"I need to be baptized by you, and you come to me?\"",
+   "rung": "evidence",
+   "picture": "the verse card Matthew 3:14 lighting; John's hand turns to his chest",
+   "on_screen": "John's shoulder and hand, Jesus listening, the card",
+   "why_this": "John's own words are Scripture: the card shows them as they are said"
+  },
+  {
+   "i": 6,
+   "t": 12.8,
+   "line": "But Jesus says, \"Allow it now.\"",
+   "rung": "literal",
+   "picture": "Jesus's hand closes lightly on John's raised wrist and lowers it",
+   "on_screen": "John's face, Jesus's shoulder and hand, the verse card MATTHEW 3:15",
+   "why_this": "",
+   "noun_ok": "'Allow' is a word He says, not a thing: His hand lowering John's hand is its picture, and the verse card shows the words"
+  },
+  {
+   "i": 7,
+   "t": 15.1,
+   "line": "So John allows it.",
+   "rung": "literal",
+   "picture": "John bows his head and steps back, opening the way to the water",
+   "on_screen": "John, Jesus's shoulder, the card",
+   "why_this": ""
+  },
+  {
+   "i": 8,
+   "t": 16.6,
+   "line": "Jesus steps into the water where they confessed their sins.",
+   "rung": "metaphor",
+   "picture": "Jesus wades into water still clouded with the mud the others stirred up",
+   "on_screen": "Jesus, John, the whole line on the bank, the blue cloak on the tamarisk; MATTHEW 3:6",
+   "why_this": "the clouded water is a picture of what the line left there; the voice says so in the same second, and it never stands in for a person"
+  },
+  {
+   "i": 9,
+   "t": 20.4,
+   "line": "But the sky opens.",
+   "rung": "literal",
+   "picture": "the grey cloud tears open; gold light falls on the river",
+   "on_screen": "Jesus risen from the water, John behind Him, the opening in the cloud",
+   "why_this": ""
+  },
+  {
+   "i": 10,
+   "t": 21.9,
+   "line": "A voice says, \"This is my beloved Son, with whom I am well pleased.\"",
+   "rung": "literal",
+   "picture": "a white dove comes down the light toward Jesus's shoulder; the light swells",
+   "on_screen": "Jesus, John, the dove, the reference MATTHEW 3:17; no figure in the sky",
+   "why_this": "a voice has no body: the light swells with each phrase and the caption carries the words",
+   "noun_ok": "the Son is in the picture: He is Jesus, under the dove"
+  },
+  {
+   "i": 11,
+   "t": 27.3,
+   "line": "Christians have long read it this way.",
+   "rung": "comparison",
+   "picture": "the first picture again: Jesus now stands where the bowed man knelt",
+   "on_screen": "Jesus in the river, John, the line; the tag AN OLD READING",
+   "why_this": "the same framing as frame 0 lets the viewer see the swap for themselves"
+  },
+  {
+   "i": 12,
+   "t": 30.0,
+   "line": "He went in to stand where we stand.",
+   "rung": "example",
+   "picture": "a tax collector steps into the water beside Jesus: two men side by side",
+   "on_screen": "Jesus, the tax collector, John, the line in warm light",
+   "why_this": "one concrete man stands for 'we'"
+  }
+ ],
+ "_note": "written 2026-12-24 at script time from docs/baptism/beats.md. The animatic will replace this board when it is made."
+}
