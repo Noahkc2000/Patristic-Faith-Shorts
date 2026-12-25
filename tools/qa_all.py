@@ -213,6 +213,7 @@ for label, cmd, env in checks:
     if crashed: note = 'the check itself crashed — see the log: ' + (lines[-1] if lines else '')
     rows.append((label, status, note[:150]))
     for l in (bad + warn)[:6]: problems.append(f'[{label}] {l[:220]}')
+    if label == 'rig audit': problems += [f'[rig audit, look] {l[:220]}' for l in lines if re.match(r'^(BOARD-TILT|EMPTY-GRIP|BACK-VIEW hands):', l)]
 rows += skips
 if mode == 'final':   # pipeline gate (docs/VIDEO_PIPELINE.md): the logging steps that are easy to skip
     import datetime

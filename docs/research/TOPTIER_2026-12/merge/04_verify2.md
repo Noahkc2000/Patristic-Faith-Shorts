@@ -149,7 +149,7 @@ New, two lines:
     for l in (bad + warn)[:6]: problems.append(f'[{label}] {l[:220]}')
     if label == 'rig audit': problems += [f'[rig audit, look] {l[:220]}' for l in lines if re.match(r'^(BOARD-TILT|EMPTY-GRIP|BACK-VIEW hands):', l)]
 ```
-The pattern was tried on the furnace audit and finds its three notes. The changed tool itself was not run.
+The pattern was tried on the furnace audit and finds its three notes. APPLIED later the same day (items 1 to 6; item 7 not).
 
 **4. `docs/RULES_CURRENT.md`, the list of switches.**
 Old: `- T21, Pro Look: softer shading on the people.`
@@ -179,3 +179,16 @@ New: `and from behind only a hand that reaches or holds is mirrored, never one t
 - BOARD-TILT has caught no true fault on a finished video.
 - Nobody has watched the new looks move. I saw stills and eight frames of one clip.
 - NOT VERIFIED: the walking review quoted in R02, the sources behind the mourning customs, and the pixel counts of the turn clip.
+
+## 9. Nicholas v5: found, not fixed
+
+A finished video, so it was left as it is. Both are the same fault: `mirror` (`const BEHIND`, `src/nicholas/NicholasShotsB.tsx`
+line 52) is on for the whole shot, so the hand is already mirrored while it still hangs, and its thumb points away from the body.
+
+| Time | Who | Set by | How visible |
+|---|---|---|---|
+| 31.0 s, about a fifth of a second (shot S20, "He catches") | the father from behind, his left hand, before it rises to catch | `NicholasShotsB.tsx` line 357, `trueHand={never({l: BEHIND})}` | the caption lies over part of the hand |
+| 37.5 to 38.0 s (shot S24, "but Nicholas lifts him up") | Nicholas from behind, his right hand, before he reaches | `NicholasShotsB.tsx` line 576, `trueHand={never({r: {...BEHIND, plan: [...]}})}` | the caption covers the fingers; the thumb shows (frame 1125) |
+
+If that video is ever opened again: put `mirror` on only once the hand has left the side (line 357: tie it to `reach`; line 576: to
+`take`), and look at the frame where it switches, because the shape changes in one frame there. Not tried.

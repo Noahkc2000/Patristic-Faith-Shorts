@@ -16,7 +16,7 @@ tasks went in with commit d2b5519, so the older words "the skill changes wait fo
 # ★★ PEOPLE, ROUND THREE (owner 2026-12-24, Christian channel): on EVERY draft with people walk the ONE-PAGE PEOPLE CARD, skill
 #   animation-physics `references/PEOPLE_CARD.md` (checklist step E2P). `tools/qa_rig.mjs` also warns BOARD-TILT, KNEEL-BOX, EMPTY-GRIP and
 #   BACK-VIEW; `tools/qa_acting.py` prints A5 mirror arms (WARN over 50 %; the furnace 73 %) and A6 eyes on the lens. Look at the picture
-#   before fixing: some are false alarms, and a hand that HANGS keeps its thumb toward the body whatever BACK-VIEW says. TWELVE looks are
+#   before fixing: some are false alarms, and from behind only a hand that reaches or holds is mirrored, never one that hangs. TWELVE looks are
 #   built and OFF until the owner's yes, one picture of each in `docs/decisions/PENDING_SWITCHES.md`; the new ones are `gaze="read"`,
 #   `rest="natural"`, `shoes="formed"`, `limbs="formed"`. After a yes change ONE place (src/engine/Lampstand.tsx), pin the finished videos,
 #   run the golden check. HONEST LIMITS: nobody has watched the new looks move in a finished video; turned bodies still cut the far arm.

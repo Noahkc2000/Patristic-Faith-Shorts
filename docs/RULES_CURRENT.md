@@ -113,7 +113,7 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | Standing | weight shifts every 4 to 6 s | **The small sway stays.** A change of the supporting LEG comes about every 30 s, so not inside one 3 to 5 s shot unless the story asks |
 | Folded bodies | the standing figure tipped or squashed | **Their own drawing with the same head**: a deep bow, a crawl, a kneel in a robe, a back view |
 | A look that matters | the eyes move | **The HEAD turns.** Eyes alone are read only on the face the viewer is already watching |
-| Hands of a figure seen from behind | `mirror` on every hand | **`mirror` only on a hand that reaches or holds.** A hand that HANGS keeps its thumb toward the body (owner, Nicholas v5). Look at it at full size |
+| Hands of a figure seen from behind | `mirror` on every hand | **`mirror` only on a hand that reaches, holds or is laid on something.** A hand that HANGS is not mirrored: its thumb is toward the body as drawn (owner, Nicholas v5). Look at it at full size |
 | Period facts | `src/lore` 01 to 09, `eraPresets.ts`, memory | **The era card first** (`python tools/era_card.py find "<story or year>"`). In NEW videos a line marked A wins over an older note. An A line that rests only on an encyclopedia page is checked at a real source before it decides a drawing |
 | Bishops before the year 400 | the band with crosses on every bishop | **Named saints keep the look people know. Unnamed bishops wear a plain long tunic and a plain cloak**, no band with crosses |
 | Christ's tomb | disc or plug: open | **The round rolling stone stays.** Most tombs of the time had a square plug, so the script never says every tomb had a round one |
@@ -143,11 +143,11 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 `docs/decisions/PENDING_SWITCHES.md`. Do not use them in a video.
 
 - T13, the longer step: longer strides, and the robe opens over them.
-- T21, Pro Look: softer shading on the people.
-- T05, turned bodies (`yaw`): head and body turn from front to side to back.
+- T21, Pro Look: only a heavier outer line is still offered, and the advice is no. Its shading is no longer offered (it doubles the light plan).
+- T05, turned bodies (`yaw`, only ever with `yawStyle="clean"`): head and body turn from front to side to back. Not for long loose hair.
 - T06, bodies that bend (`stance`, `spine`): weight on one leg, a side bend, a chest turn.
 - T11, age lines and teeth: fine lines by age, and teeth that differ from person to person.
-- T08, the full cast: children by age, women's and girls' hair, lashes, shawls, patterned cloth.
+- T08, the full cast: children by age, women's and girls' hair, lashes, shawls, patterned cloth. He can say yes without the lashes (`lashes={false}`).
 - T07, proportions (`grown`, `adult`, `tall`) and the adult face: a smaller head on a longer body.
 - T12, cloth that behaves (`cloth`): robe, beard and sleeves arrive late and settle.
 - P1, eyes that show where they look (`gaze="read"`): a sliver of eye-white on the far side of a look.

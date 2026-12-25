@@ -50,3 +50,12 @@ The four lines are in `docs/research/TOPTIER_2026-12/merge/CLAUDE_BLOCKS.md` (th
 ```
 * [2026-12-24] HIS NOTES + FRESH EYES (owner: "refine all my skills ... in the way you gather and generate all things i request"): asks in a long note were lost or done twice, and every draft was only ever looked at by its maker, who knows what it is meant to show. Each ask now gets a number, a strip of frames and a proof (skill owner-brief, tools/asks.py), and five reviewers who have seen nothing else look at every draft (skill fresh-eyes, tools/review_pack.py; 12 of the 15 faults the owner named on Nicholas were found blind, and six more that he only named in later rounds). Learned: a score that matches key words must be read by hand (it claimed 11 of 11; the truth was 9); reviewers cannot judge motion, sound or truth; six top-model sessions at once used the whole allowance in 35 minutes; on this PC `python3` is a dead shortcut, so the three hooks had never run.
 ```
+
+## Also, a correction to an older line
+
+It corrects line 1528 of `CLAUDE.md` (corrections log, "[2026-12-23] NICHOLAS v3", rule (1)), which says to mirror "every hand in view" of a
+figure drawn from behind. The old line stays; this one goes at the end of the corrections log:
+
+```
+* [2026-12-24] WHICH HAND OF A BACK VIEW IS MIRRORED (corrects rule (1) of NICHOLAS v3, 2026-12-23): `trueHand {mirror: true}` goes only on a hand that REACHES, HOLDS or is LAID on something. A hand that HANGS is never mirrored: its thumb is toward the body as drawn, from the front and from behind (owner, Nicholas v5). Look at both thumbs at full size on every back view.
+```

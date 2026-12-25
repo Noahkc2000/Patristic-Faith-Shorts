@@ -99,9 +99,9 @@ STEPS = [
     # ---------------- E
     ('qa', 'E1', 'Draft render with the checks riding along', 'frame-critic', 'bash tools/render_qa.sh {c} out/{v}_v1.mp4', ['any:out/{v}*.mp4'], True, 'never two renders at once'),
     ('qa', 'E2', 'The audit of the solved rig', 'frame-critic (RIG_AUDIT)', 'GL=angle node tools/probe_scene.mjs {c} --every 3; node tools/qa_rig.mjs out/qa/{c}_probe.json --evidence 8', ['file:out/qa/{c}_probe.json'], True,
-     'look at every evidence picture; with walkers also qa_walk, with touch qa_contact, always qa_fingers'),
+     'look at every evidence picture; with walkers also qa_walk (probe --every 1 over the walk), with touch qa_contact, always qa_fingers'),
     ('qa', 'E2P', 'The people card, head to feet', 'animation-physics (PEOPLE_CARD), real-hands', 'python tools/qa_acting.py out/qa/{c}_probe.json; then part 3 of .claude/skills/animation-physics/references/PEOPLE_CARD.md on a full-size crop of every person at every change of pose', ['look'], True,
-     'every WARN of qa_rig (BOARD-TILT, KNEEL-BOX, EMPTY-GRIP, BACK-VIEW) and qa_acting (A1, A2, A3, A5, A6) is LOOKED AT as a picture, then fixed or answered in one line; some are false alarms; a hand that HANGS keeps its thumb toward the body whatever BACK-VIEW says'),
+     'every WARN of qa_rig (BOARD-TILT, KNEEL-BOX, EMPTY-GRIP, BACK-VIEW) and qa_acting (A1, A2, A3, A5, A6) is LOOKED AT as a picture, then fixed or answered in one line; some are false alarms; read the NOTES under the counts too; from behind, mirror only a hand that reaches or holds, never one that hangs'),
     ('qa', 'E3', 'All checks in one', 'frame-critic', 'python tools/qa_all.py out/{v}_v1.mp4 --comp {c} --scenes src/{v}/<Scenes>.tsx', ['any:out/qa/{v}*_*.txt'], True, 'fix every FAIL and every real WARN; re-render only the changed frames'),
     ('qa', 'E3C', 'The first cut keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py out/qa/{c}_probe.json --words src/data/{v}_words.json --plan docs/{v}/shots.json', ['look'], True,
      'FAIL = the cut leaves the frame-0 person: fix it. NOT MEASURED (a 2D opening, or no cut in the probe) is not a pass: judge the cut by eye. One person = one stage name in every shot'),
