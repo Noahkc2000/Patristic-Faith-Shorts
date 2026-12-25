@@ -293,3 +293,12 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   is told how to take it back; where it is doubtful, it stays off and is listed. Still his alone, and never a reason to
   stop a stage: money, deleting for good, uploading or posting, accounts and passwords, and anything auto mode blocks
   (never done another way).
+- 2026-12-25 about 09:30: STAGE 2 LEAD REPORTED (nothing committed). Report: docs/research/CHARACTERS_2026-12/
+  02_LIFE_REPORT.md (section 10 = every file). I looked at four strips myself (servant waits, Christ's face, the walk
+  with knees, the group): the gain is real but modest, nothing irreverent seen at small size. The INDEPENDENT REVIEWER
+  (Opus high, background) is running: it re-runs golden and every self-test, hunts faults at full size, may repair,
+  and writes 02_verify.md + 02_skill_fixes/life.APPROVED.fix.txt. WHEN IT REPORTS: read 02_verify.md, look at the
+  pictures it names, install with the scratch installer (dry run first), fix any skill card that became untrue, commit
+  by exact path (report section 10 + the reviewer's files), push, send the owner the three clips it names with one
+  sentence each, then START STAGE 3 in the same turn (one lead helper, Fable, background; hand-over = report section 11).
+  For the owner, not to do without his word: Baptism has its blinks switched off by hand in 39 places (a finished video).
