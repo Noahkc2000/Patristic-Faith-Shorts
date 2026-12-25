@@ -158,3 +158,17 @@ lip-sync data is not filtered this way yet.
 - A correct one-frame eye jump may be flagged by `qa_motion.py` as M4. (references/EYES_AND_SPEECH.md)
 - Beats of human weakness play at 60 % on a holy figure. (references/STORY_BEATS_AND_CONVERSATION.md)
 - No study we could find tests a solid dark cartoon eye. The gaze findings are carried over from real eyes by reasoning.
+
+## Between two face cues the face must not die (life stage, 2026-12-25)
+A typed face cue is a moment. Measured: between two cues our faces stood completely still for 43 % to 79 % of a video
+(in one video a face did not change for 124 frames). The life plan (`shotLife` -> `alive=`, skill apostolic-shorts,
+"People who are alive") fills the time between cues: lids, small brow moves, a look away and back, the answer to what
+is said. Your typed cue still wins at its moment. Rules that came out of the blind checks:
+- Resting eyes are OPEN. Under a life plan nothing narrows the eyes of an ordinary person except a blink (a named
+  prayer or grief may lower the lids). A thought is shown by the brow, a glance and the head. An old person gets age
+  lines, not narrow eyes. Half-shut lids were the fault that made a blind reviewer prefer the
+  old Christ; it took three rounds to repair.
+- A holy face: whole soft blinks only, no half blink, no blink on His own words, no forehead lines, no teeth.
+  Type `serene`, `warm` or `compassion`; never `joy`, `smirk` or `contempt`.
+  Never take a still or a thumbnail from a blink frame: a face caught mid-blink reads as sleepy or sneering.
+- A listener's mouth stays shut. No feeling you add to a listener may part the lips.

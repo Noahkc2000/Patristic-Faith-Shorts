@@ -35,7 +35,8 @@ export const crowdTestPlan = (page: number, seed = 7, era?: CrowdSpec['era'], ye
 };
 
 export const CrowdTest: React.FC<{page?: number; crowd?: boolean; debug?: boolean; label?: boolean; seed?: number; /** trial only: look at the set from another camera */ camTry?: Cam3; grid?: boolean;
-  /** a look at the people of a LATER period (the set stays the ancient one: only the casting is tested): 'byzantium' | 'medieval_west' | 'reformation' | 'c18_c19' | 'c20' | 'today' */ era?: CrowdSpec['era']; year?: number}> = ({page = 0, crowd = true, debug = false, label = true, seed = 7, camTry, grid, era, year}) => {
+  /** a look at the people of a LATER period (the set stays the ancient one: only the casting is tested): 'byzantium' | 'medieval_west' | 'reformation' | 'c18_c19' | 'c20' | 'today' */ era?: CrowdSpec['era']; year?: number;
+  /** the shot says the word of the new videos: `<LampstandStyle people="2027">` round everything (left out = as before) */ people?: '2027'}> = ({page = 0, crowd = true, debug = false, label = true, seed = 7, camTry, grid, era, year, people}) => {
   const frame = useCurrentFrame(), {fps} = useVideoConfig(), t = frame / fps;
   const P0 = CROWD_PAGES[page], P1 = camTry ? {...P0, cam: camTry} : P0, P = P1.cam ? {...P1, cam: drift(P1.cam, t)} : P1, plan = crowdTestPlan(page, seed, era, year), def = heroSet(P.set as never);
   const subject = P.spec.floor.keep[0];
@@ -47,7 +48,7 @@ export const CrowdTest: React.FC<{page?: number; crowd?: boolean; debug?: boolea
     return out;
   };
   const lines = describeCrowd(plan);
-  return (
+  const page0 = (
     <AbsoluteFill style={{background: '#111'}}>
       <HeroSetShot def={def} angle={P.angle} hour={(P.hour || undefined) as never} t={t} camera={P.cam} characters={P.cam ? chars(P.cam) : (cam) => chars(cam)} />
       {debug && P.cam && <CrowdDebug plan={plan} cam={P.cam} />}
@@ -64,4 +65,5 @@ export const CrowdTest: React.FC<{page?: number; crowd?: boolean; debug?: boolea
       )}
     </AbsoluteFill>
   );
+  return people ? <LampstandStyle people={people}>{page0}</LampstandStyle> : page0;
 };

@@ -26,7 +26,10 @@ import {makeBlinkTrack, modesFromCues} from './face/BlinkModel';
 import {mannerismAt, mannerismPlan, type MannerismPlan, type MannerismOpts} from './motion/Mannerisms';
 import {restAt, type RestSpec} from './motion/RestAttitudes';
 import {type Wind} from './secondary/WindField';
-import {idleStance, stanceAt, type StanceKey} from './motion/Spine';
+import {idleStance, sideBend, spineAdd, stanceAt, type StanceKey} from './motion/Spine';
+import {gestureAt, type GestureFrame} from './motion/Gesture';
+import type {PersonLife} from './life/ShotLife';
+import {ownLife} from './life/OwnLife';
 import {useVideoConfig} from 'remotion';
 import {wetColour, type ClothDrive, type ClothPose, type GarmentFabric} from './secondary/Garments';
 import {useBodyBalance} from '../hooks/useBiomechanics';
@@ -79,7 +82,18 @@ export const LAMPSTAND_PEOPLE_2027 = {
   limbs: 'formed' as const,       // P4: an arm with an elbow point and a forearm that tapers
   shoes: 'legs' as const,         // P3 where the legs show: a shoe with a flat sole. Under a long robe the soft toe of today stays
   lashes: false as const,         // T08 without the lashes (women read as women, never as dolls)
+  // --- life stage 2 (2026-12-25): how alive the people are ---
+  legs: 'jointed' as const,       // a bare leg that WALKS has a thigh, a knee and a shin, and the shoe rolls from heel to toe. A leg
+                                  // that stands, kneels or sits is the leg of before (0 pixels differ). Only under a short tunic
+  life: 'own' as const,           // nobody is a statue: a person the scene gave no `alive` breathes at their own tempo, blinks from
+                                  // their own card, rests the weight on one leg and shifts it now and then. The quiet layer only: no
+                                  // hand habit, no nod, no look. For the dead: alive={false} or breathe={false}. For someone who lies,
+                                  // sits or is carried in a turned <g>: alive="breath". Only a LampRig has it (not a BodyActor)
 };
+/** THE STEP OF 2027 (life stage 2, 2026-12-25): the longest step of a planned walk on the grown body, in rig units (0.43 m). Pass it
+ *  to the walk planner on every new video: planRoute(..., {maxStep: LAMP_STEP_2027}). Picked on clips: 150 is a shuffle on the longer
+ *  leg, 186 over-reaches on bare legs. */
+export const LAMP_STEP_2027 = 172;
 
 /** PREVIEW (decision sheets only; never in a video). A sheet that wraps a FINISHED shot in this provider sees that shot with a
  *  waiting switch turned on, without one character of the finished video being edited: `style` is merged into the style
@@ -97,8 +111,14 @@ export const LampstandPreviewContext = React.createContext<LampPreview | null>(n
  *  stood beside the grown main people as toddlers (review of look stage 1, 2026-12-25). Null in every video that does not say
  *  the word, so nothing changes there. */
 type PeopleSet = {proportion?: ProportionName | Proportion; gaze?: 'read' | false; shoes?: 'formed' | 'legs' | false; limbs?: 'formed' | false; rest?: 'natural' | 'calm' | false;
-  lashes?: boolean; shade?: 'contact' | false; face?: 'grown' | false; shoulders?: 'joined' | false};
+  lashes?: boolean; shade?: 'contact' | false; face?: 'grown' | false; shoulders?: 'joined' | false; legs?: 'jointed' | false; life?: 'own' | false};
 const LampstandPeopleContext = React.createContext<PeopleSet | null>(null);
+/** Does this shot draw the grown people (`people="2027"`)? Asks what was HANDED DOWN first: a 3D set (Stylized3DEnvironment) puts a
+ *  short style of its own round its characters, and `faceLook` is lost there, so the style alone answers no (2026-12-25). */
+export const useGrownPeople = (): boolean => {
+  const handed = React.useContext(LampstandPeopleContext), own = React.useContext(CharacterStyleContext).faceLook;
+  return (handed ? handed.face : own) === 'grown';
+};
 
 /** `proportion` (Ultra T07, opt-in, waiting for the owner's pick): 'grown' | 'adult' | 'tall' or your own bundle. It changes how
  *  grown-up every figure inside reads (head against body, neck, shoulders, arms, hands, feet); LampRig keeps the figure's height.
@@ -115,26 +135,34 @@ const LampstandPeopleContext = React.createContext<PeopleSet | null>(null);
  *  `shade="contact"` and `face="grown"` are the two looks that stage built (see Person.tsx CharacterStyleContext). */
 export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; proportion?: ProportionName | Proportion; hands?: 'flesh' | 'classic';
   people?: '2027'; gaze?: 'read' | false; shoes?: 'formed' | 'legs' | false; limbs?: 'formed' | false; rest?: 'natural' | 'calm' | false; lashes?: boolean;
-  shade?: 'contact' | false; face?: 'grown' | false; shoulders?: 'joined' | false; children: React.ReactNode}> = ({close, figurePx, proportion: proportion0, hands = 'flesh', people, gaze: gaze0, shoes: shoes0, limbs: limbs0, rest: rest0, lashes: lashes0, shade: shade0, face: face0, shoulders: shoulders0, children}) => {
+  shade?: 'contact' | false; face?: 'grown' | false; shoulders?: 'joined' | false;
+  /** stage 2 (2026-12-25; part of the word 2027, `legs={false}` takes it out): a bare leg with a real knee while it walks
+   *  (thigh, knee, shin, a shoe that rolls from heel to toe). Only legs that show under a short tunic. Person.tsx `legLook`. */
+  legs?: 'jointed' | false;
+  /** stage 2 (2026-12-25; part of the word 2027, `life={false}` takes it out): nobody is a statue when the author forgets. A
+   *  <LampRig> inside that gets no `alive` still has a quiet life of its own: breath, blinks, resting eyes, a slow head, the weight on
+   *  the other leg now and then (src/engine/life/OwnLife.ts). No hand, no nod, no look, no face. It is ADDED to a typed head and eyes; it
+   *  replaces `darts={false}` and `weight={false}` (a habit of our newest scenes); `breathe={false}` = dead, it stands down. Handed down. */
+  life?: 'own' | false; children: React.ReactNode}> = ({close, figurePx, proportion: proportion0, hands = 'flesh', people, gaze: gaze0, shoes: shoes0, limbs: limbs0, rest: rest0, lashes: lashes0, shade: shade0, face: face0, shoulders: shoulders0, legs: legs0, life: life0, children}) => {
   const pv = React.useContext(LampstandPreviewContext);
   const base = figurePx !== undefined ? lampStyleFor(figurePx) : close ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE;
   // the bundle fills in only what the video did not say itself
   const handed = React.useContext(LampstandPeopleContext);
   const B: PeopleSet | null = people === '2027' ? LAMPSTAND_PEOPLE_2027 : handed;
   const proportion = proportion0 ?? B?.proportion, gaze = gaze0 ?? B?.gaze, shoes = shoes0 ?? B?.shoes, limbs = limbs0 ?? B?.limbs, rest = rest0 ?? B?.rest;
-  const lashes = lashes0 ?? B?.lashes, shade = shade0 ?? B?.shade, face = face0 ?? B?.face, shoulders = shoulders0 ?? B?.shoulders;
+  const lashes = lashes0 ?? B?.lashes, shade = shade0 ?? B?.shade, face = face0 ?? B?.face, shoulders = shoulders0 ?? B?.shoulders, legs = legs0 ?? B?.legs, life = life0 ?? B?.life;
   const pp = proportionOf(pv?.proportion ?? proportion);
   const pvStyle = pv?.style;
   const value = React.useMemo(() => {
     const v = pp && pp.name !== 'storybook' ? {...base, proportion: pp} : base;
     const w = hands === 'flesh' ? {...v, ...LAMPSTAND_FLESH} : v;
-    if (!gaze && !shoes && !limbs && !rest && lashes !== false && !shade && !face && !shoulders && !pvStyle) return w;
+    if (!gaze && !shoes && !limbs && !rest && lashes !== false && !shade && !face && !shoulders && !legs && !life && !pvStyle) return w;
     return {...w, ...(gaze ? {gazeLook: gaze} : {}), ...(shoes ? {shoeLook: shoes} : {}), ...(limbs ? {limbLook: limbs} : {}), ...(rest ? {restLook: rest} : {}), ...(lashes === false ? {noLashes: true} : {}),
-      ...(shade ? {shadeLook: shade} : {}), ...(face ? {faceLook: face} : {}), ...(shoulders ? {shoulderLook: shoulders} : {}), ...(pvStyle ?? {})};
-  }, [base, pp, hands, gaze, shoes, limbs, rest, lashes, shade, face, shoulders, pvStyle]);
+      ...(shade ? {shadeLook: shade} : {}), ...(face ? {faceLook: face} : {}), ...(shoulders ? {shoulderLook: shoulders} : {}), ...(legs ? {legLook: legs} : {}), ...(life ? {lifeLook: life} : {}), ...(pvStyle ?? {})};
+  }, [base, pp, hands, gaze, shoes, limbs, rest, lashes, shade, face, shoulders, legs, life, pvStyle]);
   const styled = <CharacterStyleContext.Provider value={value}>{children}</CharacterStyleContext.Provider>;
-  if (!B) return styled;
-  return <LampstandPeopleContext.Provider value={{proportion, gaze, shoes, limbs, rest, lashes, shade, face, shoulders}}>{styled}</LampstandPeopleContext.Provider>;
+  if (!B && !life) return styled;
+  return <LampstandPeopleContext.Provider value={{proportion, gaze, shoes, limbs, rest, lashes, shade, face, shoulders, legs, life}}>{styled}</LampstandPeopleContext.Provider>;
 };
 
 /* ---------------- 2. the look ---------------- */
@@ -186,8 +214,17 @@ export type LampRigProps = Omit<RigP, 'cloth'> & {
    *  the scene has given the arms nothing to do, they rest like a person's and never as mirror twins (one hand in front of
    *  the thigh, a hand holding the robe, a hand in the fold of the mantle; by `seed`). Or fix one:
    *  `rest={{attitude: 'sling', side: 'l'}}`. `false` switches it off for this figure when the style turned it on.
-   *  It never touches a figure with `hands`, `hold`, a named pose, a walk or a back view. motion/RestAttitudes.ts. */
+   *  It never touches a figure with `hands`, `hold`, a named pose or a walk; a back view only with the style's rest look on
+   *  (`people="2027"`): then one hand hangs half hidden by the body, the other at the side. motion/RestAttitudes.ts. */
   rest?: RestSpec | false;
+  /** ALIVE (stage 2, 2026-12-25, OFF unless you give it): this person's bundle from `shotLife({...})` (src/engine/life): the
+   *  face, the looks, the breath and blinks at their own tempo, the held stance, the small habits and the talking hands, all
+   *  from one personality card. Anything the scene passes itself (`fl`, `mann`, `stance`, `hands`, `spine`, `weight`) wins.
+   *  Give the body a small base `turn` only (0 to 0.3): the look turns the head. Works with `flip` or with a plain turn.
+   *  `alive={false}`: it stands still, for a statue, a painted figure or the dead: no own life, and no automatic breath, blink, eye
+   *  dart, sway or weight shift either. `alive="breath"`: breath, blinks and eyes only, for someone who lies, sleeps, sits,
+   *  or is carried inside a turned <g>: the rig cannot know that by itself. */
+  alive?: PersonLife | 'breath' | false;
 };
 export type LampCloth = boolean | GarmentFabric | {
   fabric?: GarmentFabric;
@@ -246,23 +283,29 @@ export const LampRig: React.FC<LampRigProps> = (propsIn) => {
   const childStory = age !== undefined && age < ADULT_AGE && styleNow.faceLook === 'grown';
   const own = React.useMemo(() => personProportion(childStory ? undefined : styleNow.proportion, {age, heightK, headW}), [styleNow.proportion, childStory, age, heightK, headW]);
   const value = React.useMemo(() => ({...styleNow, proportion: own}), [styleNow, own]);
-  if (own === styleNow.proportion) return <LampRigInner {...rest} />;
-  return <CharacterStyleContext.Provider value={value}><LampRigInner {...rest} /></CharacterStyleContext.Provider>;
+  if (own === styleNow.proportion) return <LampRigInner {...rest} ownAge={age} />;
+  return <CharacterStyleContext.Provider value={value}><LampRigInner {...rest} ownAge={age} /></CharacterStyleContext.Provider>;
 };
+/** the hand on the side a person faces does the talking: a gesture plan is written for someone who faces the rig's own right, so
+ *  it is mirrored for a person who faces the other way without `flip` (used by `alive` only) */
+const facedHand = (g: GestureFrame, own: number): GestureFrame => (own > 0 ? g : {...g, hands: {l: [-g.hands.r[0], g.hands.r[1]], r: [-g.hands.l[0], g.hands.l[1]]},
+  handShape: {l: g.handShape.r, r: g.handShape.l}, palmOut: {l: g.palmOut.r, r: g.palmOut.l}});
 /** does this person wear a draped outer garment a hand can rest in? (allows the `sling` rest attitude) */
 const wearsMantle = (look: Look): boolean => !!look.himation || look.head === 'mantle' || !!look.phelonion || !!look.melote;
-const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = ({fl: flIn, face, mann: mannIn, wind, windAt, hemGain = -1.3, stance, cloth: clothIn, rest: restIn, ...p0}) => {
+const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'> & {ownAge?: number}> = ({fl: flIn, face, mann: mannP, wind, windAt, hemGain = -1.3, stance: stanceP, cloth: clothIn, rest: restIn, alive: aliveIn, ownAge, ...p0}) => {
+  const alive = aliveIn && aliveIn !== 'breath' ? aliveIn : undefined;
+  const mannIn = mannP ?? alive?.mann, stance = stanceP ?? alive?.stance;
   const {fps} = useVideoConfig();
   const styleNow = React.useContext(CharacterStyleContext);
   // REST ATTITUDES (opt-in): only when the scene has given the arms nothing to do
-  const restSpec: RestSpec | undefined = restIn === false ? undefined : restIn ?? (styleNow.restLook === 'natural' ? 'natural' : styleNow.restLook === 'calm' ? {attitude: 'hang'} : undefined);
+  const restSpec: RestSpec | undefined = restIn === false ? undefined : restIn ?? (styleNow.restLook === 'natural' ? 'natural' : styleNow.restLook === 'calm' || alive ? {attitude: 'hang'} : undefined);
   const restFree = !!restSpec && !p0.hands && !p0.hold && !p0.elbows && !p0.trueHand && !p0.poses && (p0.pose === undefined || p0.pose === 'idle') && !p0.walking && !p0.life?.feet
-    && !((p0.hang ?? 0) > 0) && (p0.layer === undefined || p0.layer === 'all') && !p0.back && !p0.armsBehind;
-  const restO = restFree ? {seed: p0.seed ?? 0, holy: !!p0.holy, mantle: wearsMantle(p0.look), build: (p0.build ?? 1) * (styleNow.proportion?.build ?? 1), ...(typeof restSpec === 'object' ? restSpec : {})} : null;
+    && !((p0.hang ?? 0) > 0) && (p0.layer === undefined || p0.layer === 'all') && (!p0.back || !!styleNow.restLook) && !p0.armsBehind;
+  const restO = restFree ? {seed: p0.seed ?? 0, holy: !!p0.holy, mantle: wearsMantle(p0.look), build: (p0.build ?? 1) * (styleNow.proportion?.build ?? 1), ...(typeof restSpec === 'object' ? restSpec : {}), ...(p0.back ? {back: true} : {})} : null;
   // a mannerism starts from the attitude and returns to it
   const mann = mannIn && restO ? {...mannIn, rest: (tt: number) => restAt(tt, restO).hands} : mannIn;
   const viewZoom = styleNow.viewZoom ?? 1, fitK = styleNow.proportion?.fit ?? 1;
-  const fl = flIn ?? (face ? flOf(face) : undefined);
+  const fl = flIn ?? (face ? flOf(face) : alive?.fl);
   const co: Exclude<LampCloth, boolean | string> | null = clothIn ? (clothIn === true ? {} : typeof clothIn === 'string' ? {fabric: clothIn} : clothIn) : null;
   // planned feet (life.feet) are given in the units of the `scale` the scene passes; a figure with its own size (a child,
   // a tall man, a proportion bundle) is drawn fitK times that, so its feet are converted here or a planted foot would slide
@@ -295,15 +338,69 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = 
     clothDrive = {key: sig, track, wind, fabric: co.fabric, wet: co.wet, t0: co.t0, fps, holy: !!p.holy, flip: !!p.flip,
       detail: co.detail ?? (tall < 300 ? 'far' : 'full'), bands: co.bands, gain: co.gain};
   }
+  // OWN LIFE (opt-in `life="own"`): only where the scene gave no `alive` and no face engines. Someone who walks, kneels, hangs, holds
+  // something or has any typed pose gets breath and blinks only: the rest of the body belongs to what they do. A person who lies or sits
+  // because the SCENE turned them (a rotated <g>) looks like a standing one from here: the scene says alive="breath".
+  // `breathe={false}` is how our scenes say "dead" (Goliath): own life stands down altogether.
+  const ownL = styleNow.lifeLook === 'own' && (aliveIn === undefined || aliveIn === 'breath') && p0.breathe !== false && !fl ? ownLife({seed: p0.seed ?? 0, age: ownAge, holy: !!p0.holy}, p0.t ?? 0) : null;
+  const stands = !!ownL && aliveIn !== 'breath' && !p0.walking && !p0.life?.feet && !p0.motion && !p0.hold && !p0.poses && (p0.pose === undefined || p0.pose === 'idle') && !((p0.hang ?? 0) > 0) && !p0.hideBelow && (p0.layer === undefined || p0.layer === 'all');
+  // eyes that close (sleep, prayer) quiet the head and the weight with them, softly: a sleeper only breathes
+  const awake = 1 - Math.max(0, Math.min(1, p0.eyesClosed ?? 0));
+  const ownT = p0.t ?? 0, ownH0 = ownL && stands ? ownL.head(ownT) : null;
+  const ownH = ownH0 ? {turn: ownH0.turn * awake, pitch: ownH0.pitch * awake, tilt: ownH0.tilt * awake} : null;
+  // a typed turn that is already at its end (1) hides anything added past it: the drift is folded back, so that head lives too
+  const ownTurn = (d: number) => { const a = p0.turn ?? 0, v = a + d; return Math.abs(a) > 1 ? v : v > 1 ? 2 - v : v < -1 ? -2 - v : v; };
+  // the weight: not under typed hands (a hand on a jar must stay there), bare legs (it looked like tipping over) or a turned view (the arms slide)
+  const ownW = ownL && stands && !stance && !p0.spine && !p0.hands && !p0.look.short && p0.yaw === undefined && !p0.weight ? stanceAt(awake < 1 ? ownL.stance.map((q) => ({...q, k: (q.k ?? 1) * awake})) : ownL.stance, ownT, {holy: !!p0.holy, dur: ownL.dur, fps}) : null;
+  const ownBody = ownL ? ownL.body(ownT) : null;
+  // a `performance` face has blinks that fit its feeling, and `blinks={false}` says the scene does them itself: then none from here
+  const ownBlink = !!ownBody && !p0.performance && p0.blinks !== false;
+  const ownLife0 = ownBody ? {breathValue: ownBody.breathValue, ...(ownBlink ? {blink: ownBody.blink} : {}), ...(ownL && stands && !p0.performance ? {dart: ownL.eyes(ownT)} : {})} : {};
   const f = fl?.at(p.t);
   const m = mann ? mannerismAt(p.t, mann) : null;
   const hemLag = wind && !co ? hemGain * wind.speed(p.t, windAt ?? (typeof p.x === 'number' ? p.x : 0)) : undefined;
-  const life = {poseBlend: 'inertial' as const, ...(hemLag !== undefined ? {hemLag} : {}), ...(f?.life ?? {}), ...(p.life ?? {})};
+  // THE DEAD, A STATUE: `alive={false}`, or `breathe={false}` inside life="own". `breathe={false}` alone still leaves the rig's small
+  // built-in breath and its idle sway, so chest, lids, eyes and sway are held here (`life.still`). Someone who only breathes does not sway.
+  const still = aliveIn === false || (styleNow.lifeLook === 'own' && aliveIn === undefined && !fl && p0.breathe === false);
+  const stillLife = still ? {...(p0.breathe === true ? {} : {breathValue: 0}), blink: 0, dart: [0, 0] as [number, number], still: true} : aliveIn === 'breath' ? {still: true} : {};
+  const life = {poseBlend: 'inertial' as const, ...(hemLag !== undefined ? {hemLag} : {}), ...stillLife, ...ownLife0, ...(f?.life ?? {}), ...(p.life ?? {})};
   // a mannerism only takes the hands when the scene has not placed them; a rest attitude holds them the rest of the time
   const rf = restO ? restAt(p.t ?? 0, restO) : null;
-  const mp = m && !p.hands && m.hands ? {hands: m.hands, handShape: rf ? {l: m.handShape?.l ?? rf.handShape.l, r: m.handShape?.r ?? rf.handShape.r} : m.handShape, palmOut: m.palmOut}
+  // (from behind the calm hang holds: an arm that goes to the face or the chest is on the far side of the body)
+  const mp: Partial<RigP> = m && !p.hands && m.hands && !(rf && p.back) ? {hands: m.hands, handShape: rf ? {l: m.handShape?.l ?? rf.handShape.l, r: m.handShape?.r ?? rf.handShape.r} : m.handShape, palmOut: m.palmOut,
+      ...(m.handPlan ? {trueHand: {...(rf?.trueHand ?? {}), ...(m.handPlan.l ? {l: {plan: m.handPlan.l}} : {}), ...(m.handPlan.r ? {r: {plan: m.handPlan.r}} : {})}} : {})}
     : rf ? {hands: rf.hands, handShape: rf.handShape, ...(rf.trueHand ? {trueHand: rf.trueHand} : {})} : {};
+  // from behind the hand in front of the thigh is on the far side: the body is drawn over its inner half,
+  // the arm down to the elbow stays in front (a person with talking hands keeps both arms in front: they may lift at any moment)
+  if (rf && p.back && !alive?.gestures) Object.assign(mp, {armsBehind: {[rf.acts]: 'fore'}, elbows: {[rf.acts]: rf.elbow}});
+  // ALIVE: the bundle also brings talking hands, a lean, and the parts of a mannerism that were dropped before
+  const own = alive ? alive.facing * (p.flip ? -1 : 1) : 1;                    // the faced side, in the rig's own frame
+  const gp = alive?.gestures, tn = p.t ?? 0;
+  const g = gp && !p.hands && gp.cues.some((c) => tn > c.at - 1.4 && tn < c.end + 1.4) ? facedHand(gestureAt(gp, tn), own) : null;
+  if (g && gp) {
+    // the plan's hands rest at one fixed place and the person's own drift a little: add only what the gesture moves
+    const g0 = facedHand(gestureAt(gp, -1e3), own).hands, add = (k: 'l' | 'r'): [number, number] => { const h = rf?.hands[k] ?? g0[k]; return [h[0] + g.hands[k][0] - g0[k][0], h[1] + g.hands[k][1] - g0[k][1]]; };
+    const away = (['l', 'r'] as const).some((k) => Math.hypot(g.hands[k][0] - g0[k][0], g.hands[k][1] - g0[k][1]) > 0.5);
+    if (away) { for (const k of Object.keys(mp)) delete (mp as Record<string, unknown>)[k]; 
+      // a hand keeps its hanging shape (thumb toward the body) until it has left the side
+      const up = (k: 'l' | 'r') => Math.hypot(g.hands[k][0] - g0[k][0], g.hands[k][1] - g0[k][1]) > 34, hangTH = (k: 'l' | 'r') => (up(k) ? undefined : (rf?.trueHand as {l?: object; r?: object} | undefined)?.[k] ?? {kind: 'relaxed', roll: 30});
+      Object.assign(mp, {hands: {l: add('l'), r: add('r')}, handShape: {l: up('l') ? g.handShape.l : 'relaxed', r: up('r') ? g.handShape.r : 'relaxed'}, palmOut: {l: up('l') && g.palmOut.l, r: up('r') && g.palmOut.r},
+        trueHand: {...(up('l') ? {} : {l: hangTH('l')}), ...(up('r') ? {} : {r: hangTH('r')})}}); }
+  }
+  // the elbow LEADS a small habit of the hands by three frames: it is solved for where the hand will be (Person.tsx `armLead`)
+  const handsNow = (mp as {hands?: unknown}).hands;
+  if (alive && mann && restO && !p.hands && !p.back && handsNow && (handsNow === m?.hands || handsNow === rf?.hands))
+    Object.assign(mp as object, {armLead: mannerismAt(tn + 0.1, mann).hands ?? restAt(tn + 0.1, restO).hands});
+  let leanDeg = alive ? (m?.lean ?? 0) + (g?.lean ?? 0) * own : 0;
+  if (alive?.lean) for (const [at, deg] of alive.lean) { const u = Math.max(0, Math.min(1, ((tn - at) * alive.card.tempo) / 1.1)); leanDeg += deg * own * u * u * u * (u * (6 * u - 15) + 10); }
+  const aliveSpine = alive && !p.spine && !p.walking && (stance || leanDeg || m?.dx) ? spineAdd(
+    stance ? (stance === 'idle' ? idleStance(tn, p.seed ?? 0, {holy: !!p.holy}) : stanceAt(stance, tn, {holy: !!p.holy, dur: stanceP ? undefined : alive.stanceDur, fps})) : null, leanDeg ? sideBend(leanDeg) : null, m?.dx ? {shift: m.dx} : null) : undefined;
+  // `hipDx` is for the measuring tool only: the probe's hip points do not know that the spine moved the hips
+  const aliveBody = alive && !p.spine && !p.walking ? {weight: false, ...(aliveSpine ? {spine: aliveSpine, probeInfo: {hipDx: aliveSpine.shift ?? 0}} : {})} : {};
+  if (alive && m?.armsBehind && (mp as {hands?: unknown}).hands === m.hands) Object.assign(mp, {armsBehind: m.armsBehind});
   const base = {
+    // (a typed prop still wins)
+    ...(still ? {breathe: false, blinks: false, darts: false, weight: false} : aliveIn === 'breath' ? {weight: false} : {}),
     roundShoulders: true,
     turnMode: 'threeQuarter' as const,
     armSolve: 'natural' as const,
@@ -314,12 +411,24 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = 
     ...(stance && !p.spine ? {spine: stance === 'idle' ? idleStance(p.t, p.seed ?? 0, {holy: !!p.holy}) : stanceAt(stance, p.t, {holy: !!p.holy})} : {}),
     ...(stance || p.spine ? {weight: false} : {}),
     ...(clothDrive ? {cloth: clothDrive} : {}),
+    ...aliveBody,
+    ...(ownW ? {spine: ownW, weight: false, probeInfo: {hipDx: ownW.shift ?? 0}} : {}),
   };
   const pitch = (p.pitch ?? 0) + (m?.pitch ?? 0), tilt = (p.tilt ?? 0) + (m?.tilt ?? 0);
   if (!f || !fl) {
     // performance-driven blinks (only when the scene has not set blinks itself)
     const pb = p.performance && p.blinks === undefined && p.life?.blink === undefined ? perfBlinks(p.performance, p.seed ?? 0, !!p.holy).at(p.t ?? 0) : undefined;
+    if (ownL) return <CharacterRig {...base} {...p} {...mp} pitch={pitch + (ownH?.pitch ?? 0)} tilt={tilt + (ownH?.tilt ?? 0)} {...(ownH && p.yaw === undefined ? {turn: ownTurn(ownH.turn)} : {})}
+      breathe={false} {...(stands && !p.performance ? {darts: false} : {})} {...(ownBlink ? {blinks: false} : {})} {...(ownW ? {weight: false} : {})} {...(pb ? {blinks: false, life: {...life, blink: pb.closure}} : {life})} />;
     return <CharacterRig {...base} {...p} {...mp} pitch={pitch} tilt={tilt} {...(pb ? {blinks: false, life: {...life, blink: pb.closure}} : {life})} />;
+  }
+  if (alive && fl === alive.fl) {
+    return (
+      <CharacterRig {...base} facing={alive.facing} {...p} {...mp} {...fl.rigFlags} acting={[[-1, 'neutral', 0.3]] as RigP['acting']}
+        aim={m ? [f.aim[0] + m.lookX * own, f.aim[1] + m.lookY] : f.aim} turn={(p.turn ?? 0) + f.turn * own} pitch={pitch + f.pitch} tilt={tilt + f.tilt}
+        headAdd={g ? [f.headAdd[0], f.headAdd[1] + g.headOffset[1]] : f.headAdd} facePost={f.facePost} life={life}
+        {...(f.fx ? {fxAdd: f.fx} : {})} {...(f.lookSplit ? {lookSplit: f.lookSplit} : {})} />
+    );
   }
   return (
     <CharacterRig {...base} {...p} {...mp} {...fl.rigFlags} acting={[[-1, 'neutral', 0.3]] as RigP['acting']} aim={f.aim}
@@ -368,6 +477,11 @@ export const LAMPSTAND_2027: {what: string; where: string; since: string}[] = [
   {what: 'T08 the full cast WITHOUT lashes: castPerson / castCrowd drawn with castRig2027(p) (each man his own hairline, beard outline, width and height), children by age (a child keeps the big round head), women\'s hair', where: 'castRig2027 in src/characters/Casting.ts + LampstandStyle people="2027" (lashes off)', since: '2026-12-25'},
   {what: 'T11 age lines (look.face.age) from about 58 years, lighter at the eye corners. Teeth stay off', where: 'look.face.age; castRig2027 sets it', since: '2026-12-25'},
   {what: 'a hairline (look.hairLine: high | receding | part; part only for later periods and today) and a beard outline (look.beardCut: square | round | wisp) on each named man of a new video; holy figures keep their icon hair and beard', where: 'the Look', since: '2026-12-25'},
+  // life stage 2 (2026-12-25): how alive the people are
+  {what: 'own life: a person the scene gave no `alive` is never a statue: own breath tempo, own blinks, weight on one leg and a shift now and then. Quiet layer only. LampRig people only, not a BodyActor', where: 'LampstandStyle people="2027" (life: own) -> src/engine/life/OwnLife.ts; alive={false} or breathe={false} = the dead or a statue; alive="breath" = someone who lies, sits or is carried', since: '2026-12-25'},
+  {what: 'a walking bare leg with a knee (thigh, knee, shin) and a shoe that rolls from heel to toe; standing, kneeling and sitting legs are unchanged', where: 'LampstandStyle people="2027" (legs: jointed) -> Person.tsx legLook, src/engine/motion/FootRoll.ts', since: '2026-12-25'},
+  {what: 'from behind, free arms do not hang as twins: one elbow bent with its hand half hidden by the body, the other hand at the side, thumbs toward the body', where: 'comes with rest: calm (RestAttitudes.ts back view); rest={false} turns it off', since: '2026-12-25'},
+  {what: 'the crowd kit draws its people with the look of 2027 (own hairlines and beards) at the heights the crowd plan already uses', where: 'automatic inside people="2027": src/engine/world/Crowd3D.tsx (useGrownPeople)', since: '2026-12-25'},
 ];
 /** APPROVED, but used PER SHOT, not inside the switch: it needs the shot's own camera and light, which a single figure
  *  does not know. Every NEW video wraps each figure in it. (Kept apart from LAMPSTAND_APPROVED, which lists rig switches.) */
@@ -376,12 +490,20 @@ export const LAMPSTAND_PER_SHOT: {what: string; where: string; since: string}[] 
     where: 'const plan = lightPlan({...}) | lightPlan3 / lampPlans3 -> <Lit plan at><LampRig ... /></Lit> (src/engine/light)', since: '2026-12-20'},
   {what: 'T06, the HELD part only: the weight on one leg for a ROBED main person who stands still (never on bare legs: a soldier looked as if he was tipping over; never the swaying "idle")',
     where: '<LampRig stance={[{at: 0, side: \'l\'}]}>', since: '2026-12-25'},
+  // life stage 2 (2026-12-25): how alive the people are
+  {what: 'THE LIFE PLAN, one a shot, for every shot with people: who speaks, who listens, where each looks, what happens. It gives every person a personality card, a face that changes, eyes that look away and come back, listeners who answer a few frames later one after another, talking hands on the stressed word, weight shifts. Christ and the saints are clamped to calm. Check: python tools/qa_life.py on the draft\'s probe',
+    where: 'const L = shotLife({until, people: {a: {seed, card, at}, ...}, turns, narration, focus, events}) -> <LampRig ... alive={L.a} /> (src/engine/life). One person alone: soloLife', since: '2026-12-25'},
+  {what: 'the longer step on the grown body: a planned walk with maxStep 172 (0.43 m; 150 shuffles on the longer leg, 186 over-reaches), feet from the plan and the robe opening over the stride',
+    where: 'planRoute(..., {maxStep: LAMP_STEP_2027}) + routeAt + locoRig (life.feet, life.robeStride)', since: '2026-12-25'},
+  {what: 'cloth that behaves, ONLY in a shot where the cloth is the subject (wind, a run, a fall). In a calm walk nobody can see it on a phone. Never give the cloth track `feet`: the skirt buckles',
+    where: '<LampRig cloth={...}> (sheet ClothTest)', since: '2026-12-25'},
 ];
 /** built, but NOT in the switch until the owner has seen a sample sheet and said yes */
 export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
   // What is still OFF after look stage 1 (2026-12-25), each with its reason. The page for the owner: docs/decisions/PENDING_SWITCHES.md
-  {what: 'PASSED TO THE MOTION STAGE: real step length (maxStep 172 or 186 instead of 150) + robe opening over the stride (life.feet, life.robeStride). It must be picked again on the grown body, whose legs are longer. Sheet LocomotionTest page 9', task: 'T13'},
-  {what: 'PASSED TO THE MOTION STAGE: cloth that behaves (LampRig cloth=). It is a look of movement and has to be judged on a clip. Sheet ClothTest', task: 'T12'},
+  // Life stage 2 (2026-12-25) decided the two looks stage 1 passed on: the longer step (172) and cloth are in LAMPSTAND_PER_SHOT.
+  {what: 'OFF: three hand habits that draw wrongly (touchChin and smoothRobe flip the elbow, handsBehindBack ends in stumps). The life plan never picks them. To be redrawn', task: 'life stage 2'},
+  {what: 'OFF: a head that turns on a person seen from behind (yaw from -179.5): an ear floats in the hair and the far ear vanishes in one frame. From behind a person shows life by breath, a tilt, weight and arms', task: 'life stage 2'},
   {what: 'OFF: Pro Look. Only its heavier outer line is still offered, and our line is already heavy; its own shading was replaced by the light plan', task: 'T21'},
   {what: 'OFF, try on ONE new video first: turned bodies (yaw= / bodyYaw= on LampRig), ALWAYS with yawStyle="clean" and only 12 to 30 degrees. It still has drawing faults, and the looks of 2027 are not tested on turned bodies. Sheet TurnaroundTest', task: 'T05'},
   {what: 'OFF: the swaying "idle" stance, any stance on bare legs, and spine= by hand. (The HELD stance for a robed person is in LAMPSTAND_PER_SHOT.) Sheet SpineBendTest', task: 'T06'},

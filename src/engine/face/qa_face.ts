@@ -302,6 +302,24 @@ ok('holy guard on all Bible emotions (inner brows ≥ level except zeal, no smir
     const P = conversation([{id: 'he', facing: 1}, {id: 'lord', facing: -1}], [{who: 'he', words: W.filter((w) => w.start < 30), cues: M, stress: ['never']}], {until: 30});
     const nn = (c: typeof H) => (c.$plans.lord.head ?? []).filter((h) => h[1] === 'nod' || h[1] === 'nods').length;
     ok('a holy listener nods less than an ordinary one and never startles', nn(H) < nn(P) && !(H.$plans.lord.au?.cues ?? []).some((c) => typeof c[1] !== 'string' && (c[1] as Record<string, number>)['5'] !== undefined), `${nn(H)} vs ${nn(P)} nods in 30 s`);
+    // work order 7 (2026-12-25): the listener's head follows the speaker's head
+    {
+      const his: HeadCue[] = [[1.2, 'tilt', 1, 1], [2.4, 'level'], [3, 'nod', 1], [3.8, 'nod', 0.2], [herStart - 0.4, 'nod', 1]];
+      const run = (o: {mirror?: boolean; holy?: boolean; same?: boolean}) => conversation(
+        [{id: 'he', facing: 1, head: his}, {id: 'she', facing: o.same ? 1 : -1, holy: o.holy, ...(o.mirror ? {mirrorHead: true} : {})}],
+        [{who: 'he', words: HIS, cues: M}, {who: 'she', words: HERS, cues: M}], {until: 10});
+      const key = (h: HeadCue) => h.slice(0, 3).join();
+      const extra = (c: ReturnType<typeof run>, b: ReturnType<typeof run>) => { const had = new Set((b.$plans.she.head ?? []).map(key)); return (c.$plans.she.head ?? []).filter((h) => !had.has(key(h))); };
+      const off = run({}), on = extra(run({mirror: true}), off);
+      ok('mirrorHead: off by default (the plan is the same without it)', JSON.stringify(off.$plans.she.head) === JSON.stringify(run({}).$plans.she.head) && on.length > 0, `${on.length} moves added when on`);
+      const big = on.filter((h) => h[1] !== 'level');
+      ok('mirrorHead: 0.6 s later and weaker (0.35), the small nod is not copied', big.length >= 2 && big.every((h) => his.some((q) => q[1] === h[1] && Math.abs(h[0] - q[0] - 0.6) < 1e-6 && Math.abs((h[2] ?? 1) - 0.35 * (q[2] ?? 1)) < 1e-6 && (q[2] ?? 1) >= 0.5)), big.map((h) => `${h[1]}@${h[0].toFixed(2)}`).join(' '));
+      ok('mirrorHead: never while she speaks herself', on.every((h) => h[0] < herStart - 0.29 || h[0] > herEnd), `she speaks ${herStart.toFixed(2)} to ${herEnd.toFixed(2)}`);
+      const side = (l: HeadCue[]) => l.find((h) => h[1] === 'tilt')?.[3];
+      ok('mirrorHead: left and right swap when they face each other, and not when they look the same way', side(on) === -1 && side(extra(run({mirror: true, same: true}), run({same: true}))) === 1);
+      const hol = extra(run({mirror: true, holy: true}), run({holy: true}));
+      ok('mirrorHead: a holy listener only nods, at half of that', hol.length > 0 && hol.every((h) => h[1] === 'nod' && Math.abs((h[2] ?? 1) - 0.175) < 1e-6), hol.map((h) => `${h[1]} ${h[2]}`).join(' '));
+    }
   }
 }
 if (process.argv.includes('--table')) console.log('\n' + bibleEmotionTable());

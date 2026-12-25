@@ -79,6 +79,14 @@ export type BlinkPlan = {
   /** Ultra T11 (opt-in): no flutter - after any blink, the next one that is not hand-placed waits at least this long
    *  (seconds). Conversation.ts uses 0.9: several causes (a pause, a look away, a turn starting) often fall together. */
   calm?: number;
+  /** opt-in (life engine 2026-12-25, a holy person): every blink closes fully and opens softly, 7 or 8 frames in all; no half and no
+   *  double blinks. Half shut over an open mouth reads as a sneer in a still. */
+  whole?: boolean;
+  /** opt-in (life engine 2026-12-25, an ordinary person): a blink is quick and whole, 1 frame down, 2 shut, 3 or 4 up. No half blinks, and
+   *  a calm person blinks as quickly as anyone: slow and half lids were read as sleepy. Tired, grieving and praying lids stay slow. */
+  crisp?: boolean;
+  /** opt-in: stretches (own words, the mouth open) in which no blink may lie, also not a hand-placed one: it waits for the end */
+  notDuring?: [number, number][];
 };
 
 const modeAt = (modes: [number, BlinkMode][] | undefined, t: number): BlinkMode => {
@@ -100,6 +108,8 @@ export function blinkEvents(plan: BlinkPlan): BlinkEvent[] {
   const ev: BlinkEvent[] = [];
   const mk = (t: number, kind: 'normal' | 'slow' | 'long', amp: number, why: string, key: string): BlinkEvent => {
     const [c, h, o] = SHAPE[kind];
+    if (plan.whole) return {t, close: 2, hold: 1, open: 4 + Math.floor(rand01(seed, key, 'op') * 2), amp: 1, why};
+    if (plan.crisp && kind === 'normal') return {t, close: 1, hold: 2, open: 3 + Math.floor(rand01(seed, key, 'op') * 2), amp: 1, why};
     const jit = rand01(seed, key, 'shape');            // close 2 or 3, open 4–6 for a normal blink
     return kind === 'normal'
       ? {t, close: jit < 0.6 ? 2 : 3, hold: jit > 0.85 ? 1 : 0, open: 4 + Math.floor(rand01(seed, key, 'op') * 3), amp, why}
@@ -123,10 +133,10 @@ export function blinkEvents(plan: BlinkPlan): BlinkEvent[] {
     if (change !== undefined) { t = change; i++; fresh = true; continue; }
     t += gap; i++;
     if (t < 0 || t >= until) continue;
-    const half = rand01(seed, 'half', i) < P.half;
+    const half = !plan.crisp && rand01(seed, 'half', i) < P.half;
     const amp = half ? 0.45 + 0.25 * rand01(seed, 'ha', i) : 1;
-    ev.push(mk(t, P.kind, amp, half ? `spontaneous half (${m})` : `spontaneous (${m})`, `s${i}`));
-    if (rand01(seed, 'dbl', i) < P.dbl) ev.push(mk(t + (6 + Math.floor(rand01(seed, 'dg', i) * 3)) / fps, 'normal', 0.85, 'double', `d${i}`));
+    ev.push(mk(t, plan.crisp && (m === 'peace' || m === 'awe') ? 'normal' : P.kind, amp, half ? `spontaneous half (${m})` : `spontaneous (${m})`, `s${i}`));
+    if (!plan.whole && rand01(seed, 'dbl', i) < P.dbl) ev.push(mk(t + (6 + Math.floor(rand01(seed, 'dg', i) * 3)) / fps, 'normal', 0.85, 'double', `d${i}`));
   }
   const scheduled = new Set(ev);
 
@@ -159,6 +169,11 @@ export function blinkEvents(plan: BlinkPlan): BlinkEvent[] {
   }
   // also no blinks inside a terror stretch, except manual ones
   const kept = out.filter((e) => e.why.startsWith('manual') || modeAt(plan.modes, e.t) !== 'terror');
+  // 3b. not over one's own open mouth: the blink waits for the gap after the words
+  if (plan.notDuring) kept.forEach((e, k) => {
+    const len = (e.close + e.hold + e.open) / fps;
+    for (let n = 0; n < 9; n++) { const w = plan.notDuring!.find(([a, b]) => e.t + len > a && e.t < b); if (!w) return; e.t = w[1] + 0.03 + 0.12 * rand01(seed, 'nd', k); }
+  });
   // 4. refractory: two blinks closer than 0.3 s merge (keep the earlier) — except a deliberate double (6–9 f apart)
   kept.sort((a, b) => a.t - b.t);
   const res: BlinkEvent[] = [];

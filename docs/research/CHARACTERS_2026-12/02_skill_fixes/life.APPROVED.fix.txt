@@ -1,0 +1,169 @@
+LIFE STAGE (stage 2 of the character upgrade), 2026-12-25: skill text for how alive the people are.
+REVIEWED AND CORRECTED 2026-12-25 (what changed and why: docs/research/CHARACTERS_2026-12/02_verify.md).
+PREPARED, NOT APPLIED. The stage does not write under .claude/. The coordinator installs these:
+  python tools/apply_skill_fixes.py --check docs/research/CHARACTERS_2026-12/02_skill_fixes/life.APPROVED.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/CHARACTERS_2026-12/02_skill_fixes/life.APPROVED.fix.txt
+Five blocks, all `append` (nothing existing is replaced, so nothing can fail to fit).
+KNOWN from stage 1: the tool's ALLOWED list may refuse these paths. Then add the files to ALLOWED in
+tools/apply_skill_fixes.py, or paste each block by hand at the end of its file:
+  .claude/skills/apostolic-shorts/SKILL.md
+  .claude/skills/apostolic-shorts/LESSONS.md
+  .claude/skills/animation-physics/references/PEOPLE_CARD.md
+  .claude/skills/face-acting/SKILL.md
+  .claude/skills/channel-vision/SKILL.md
+Proof clips: comp `LifeStage2Clip` (shots 1 to 7), files in out/characters/stage2/clips/. Report:
+docs/research/CHARACTERS_2026-12/02_LIFE_REPORT.md. Research: 02_LIFE_RESEARCH.md. Diagnosis: 02_LIFE_DIAGNOSIS.md.
+
+
+### append | .claude/skills/apostolic-shorts/SKILL.md | LIFE-1 the life plan
+<<<<<<< TEXT
+
+## People who are alive (life stage, 2026-12-25): ONE life plan a shot
+Measured on nine finished videos: a person on screen did not move at all for 25 % to 72 % of the time, and every video
+had a person frozen for 1.3 to 4 seconds. Faces held one look between two typed cues, nobody listened, everybody moved
+at one tempo, hands hardly talked. The best one, Nicholas (25 %, animated by hand), is the level to reach. Every NEW
+Christian video works on that gap in two layers. No finished video has been built this way yet.
+
+LAYER 1, automatic, comes with `<LampstandStyle people="2027">`:
+- OWN LIFE (`life: 'own'`, src/engine/life/OwnLife.ts): a `<LampRig>` the scene gave no `alive` is not a statue: their own
+  breath tempo, their own blinks, eyes that rest and shift a little, the weight on one leg and a shift now and then.
+  The quiet layer only: no hand, no nod, no look at a place. It is a floor for people who wait, not a replacement for
+  the life plan. `life={false}` on the style turns it off for the whole shot.
+- TELL THE RIG WHO MUST NOT MOVE. It cannot see that a scene turned a person on their back:
+  the DEAD, a statue, a painted figure: `alive={false}` (or `breathe={false}`), for the whole shot, not from the middle;
+  someone who LIES, SLEEPS, SITS or is CARRIED in a turned group: `alive="breath"` (breath, blinks and eyes only).
+  A walk, a kneeling or other typed pose and a held thing get breath, blinks and eyes by themselves. Typed hands stop
+  the weight shift, so praying hands and a hand on a jar stay where they are. `darts={false}` and `weight={false}` do NOT stop own life.
+- Give every person their own `seed`. Two people without a seed move exactly alike.
+- `<BodyActor>` (some kneeling, bowing and sitting plans) has NO own life: type its breath and blinks, and look.
+- A WALKING BARE LEG HAS A KNEE (`legs: 'jointed'`): thigh, knee, shin, and the shoe rolls from heel to toe. Standing,
+  kneeling and sitting legs are the legs of before. Only under a short tunic; a kilt keeps its own legs.
+- From behind, free arms do not hang as twins (comes with `rest: 'calm'`). The crowd kit draws the people of 2027.
+- Never switch blinks or the weight off by hand to make room for typed acting (`life={{blink: 0}}`): in Baptism that left
+  nobody blinking. Type the acting; the plan and the own life are added round it.
+
+LAYER 2, ONE LIFE PLAN A SHOT, for every shot with people (src/engine/life, `shotLife`):
+```ts
+import {shotLife, soloLife, lifeCard, cardFor} from '../engine/life';
+const L = shotLife({from: tl.at('phrase'), until: tl.at('next phrase'),
+  people: {a: {seed: 7, card: 'youth', facing: 1, at: [faceX, faceY]},        // `at` = where the FACE is on screen
+           b: {seed: 12, card: 'elder', facing: -1, at: [x, y], nod: [5.9]},
+           c: {seed: 3, card: 'mother', at: [x, y], look: [[4.6, 'b']]}},
+  turns: [{who: 'a', words, cues, stress: ['Lord']}],                         // the person whose OWN words are heard
+  narration: {words}, focus: [[0, 'a']], events: [{t: 2.6, at: [x, y], big: true}], quiet: [[t0, t1]]});
+<LampRig {...MAN} t={t} seed={7} x y scale turn={0.15} alive={L.a} />           // a base turn of 0 to 0.3 with `alive`
+```
+- Each person gets a PERSONALITY CARD: 'plain' | 'elder' | 'youth' | 'child' | 'king' | 'servant' | 'soldier' | 'mother'
+  | 'scholar' | 'labourer', or `cardFor({seed, age, sex})`, or `lifeCard('elder', {tempo: 0.8})`. The card sets tempo,
+  size of movement, how often the hands talk, how directly they look, blinks, how fast they react, restlessness, how
+  they listen. Two people in one shot never get the same card AND the same seed family: `L.$check` warns ALIKE.
+- The plan gives: a face that changes a little between cues, eyes that look away and come back, listeners who answer
+  the speaker a few frames later ONE AFTER ANOTHER (never all on one frame), a nod after the thought lands, a talking
+  hand on the stressed word, a weight shift at a new thought. Print `L.$report()` once and read it: does the timetable
+  tell a small human story? Tune the SPEC (cards, looks, focus, events, nod, quiet), never the engine.
+- `seenAt`: someone NEARER THE CAMERA is lower on the screen but not lower in the world. Give that person
+  `seenAt: [x, y]` at the looker's eye height, or the looker stares down at them under heavy lids.
+- `back: true` for a person seen from behind (no hand habit is drawn; breath, tilt, weight and arms carry them).
+- `nod: [seconds]` asks for a nod (it waits until the eyes are back from a look down). `does: [[second, 'handOnChest']]`
+  asks for ONE small thing of the hands at that moment. A sentence under 3.5 s gets one held gesture, never a pumping hand.
+- Leave room: a talking hand must not cross the person beside the speaker, and nobody may cover a holy figure's hand.
+- CHRIST AND THE SAINTS: `holy: true`. The engine clamps them to calm after every card: eyes open and near the middle,
+  the head carries the look slowly, whole soft blinks (8 to 12 a minute), no startle, no fidget, no nod on every
+  phrase, no teeth, a gentle smile at most, ONE slow gesture a sentence that is held. A named prayer, grief or awe may
+  lower the lids. The guard covers the PLAN only: a `turn`, `viseme` or `performance` typed on the figure is not guarded.
+  Look at every holy face at full size.
+- THE MOUTH RULE is guarded in the plan: nothing it adds opens the mouth of a person without a `turn`. A `viseme` the
+  scene types on a listener is not stopped: never type one.
+- A WALK on the grown body: `maxStep: LAMP_STEP_2027` on each leg of `planRoute({legs: [{to, style, maxStep}]})`
+  (172 = 0.43 m; 150 shuffles, 186 over-reaches). Per walk, not a default: a child, an old person or a heavy load steps shorter.
+  In a short tunic the thigh can show beside the hem for a few frames: look at the walk at full size.
+- CLOTH (`cloth=`) only where the cloth is the subject (wind, a run, a fall). In a calm walk nobody sees it on a phone.
+  Never give the cloth track `feet`: the skirt buckles.
+- THE CHECK (checklist step E2L): probe the draft at every frame, then `python tools/qa_life.py <probe> --name <video>
+  --words src/data/<video>_words.json --json out/qa/life/<video>_life.json`. Read the DEAD, LOW and TOO BUSY rows, open
+  the worst hold it names and LOOK. The opposite fault is as bad: nothing twitchy, nothing busy, a few clear moves with
+  rests between. The score is a warning. The picture decides. DONE in the checklist only means the check was run.
+Still OFF and why: docs/decisions/PENDING_SWITCHES.md (top) and docs/RULES_CURRENT.md ("Added 2026-12-25 (life stage 2)").
+>>>>>>> END
+
+### append | .claude/skills/animation-physics/references/PEOPLE_CARD.md | LIFE-2 the life walk
+<<<<<<< TEXT
+
+## 6. Is this person ALIVE? (life stage, 2026-12-25)
+After the walk from head to feet, watch each person for three seconds and ask, in this order:
+1. Does anything on them visibly move (breath, lids, eyes, a small drift)? Short rests are right. More than about 1.5 s
+   with nothing moving reads as a paused picture (Christ and the saints: about 2 s). The dead and statues do not move at
+   all; a sleeper only breathes.
+2. Are the eyes OPEN at rest? A lid that hangs over the eye in two samples in a row reads as sleepy, bored or sly.
+   A look down is shown by where the dark of the eye sits and by the head's pitch, never by a held half-shut lid.
+   One sample can catch a blink (4 to 8 frames): look at the frames beside it before you call it a fault.
+3. Does the LISTENER answer the speaker: the eyes first, then the head, then the face, a few frames later, and not on the
+   same frame as the person beside them?
+4. Are two people in the shot two different people: another tempo, another size of movement, another way to stand?
+5. Does a move get ready and settle (a small wind-up, a small pass and rest), and does the elbow start before the hand?
+6. Does any hand cross another person's body, or change its shape in one frame while it rests?
+7. A bare leg that walks: is there a knee, does the heel land first and peel off last?
+8. From behind: do the two arms differ, are both thumbs toward the body?
+9. Too much is a fault too: a nod on every phrase, a gesture on every word, a new pose every second.
+The tool for 1, 3, 4, 5 and 9: `python tools/qa_life.py`. It warns; you look.
+>>>>>>> END
+
+### append | .claude/skills/face-acting/SKILL.md | LIFE-3 faces between the cues
+<<<<<<< TEXT
+
+## Between two face cues the face must not die (life stage, 2026-12-25)
+A typed face cue is a moment. Measured: between two cues our faces stood completely still for 43 % to 79 % of a video
+(in one video a face did not change for 124 frames). The life plan (`shotLife` -> `alive=`, skill apostolic-shorts,
+"People who are alive") fills the time between cues: lids, small brow moves, a look away and back, the answer to what
+is said. Your typed cue still wins at its moment. Rules that came out of the blind checks:
+- Resting eyes are OPEN. Under a life plan nothing narrows the eyes of an ordinary person except a blink (a named
+  prayer or grief may lower the lids). A thought is shown by the brow, a glance and the head. An old person gets age
+  lines, not narrow eyes. Half-shut lids were the fault that made a blind reviewer prefer the
+  old Christ; it took three rounds to repair.
+- A holy face: whole soft blinks only, no half blink, no blink on His own words, no forehead lines, no teeth.
+  Type `serene`, `warm` or `compassion`; never `joy`, `smirk` or `contempt`.
+  Never take a still or a thumbnail from a blink frame: a face caught mid-blink reads as sleepy or sneering.
+- A listener's mouth stays shut. No feeling you add to a listener may part the lips.
+>>>>>>> END
+
+### append | .claude/skills/channel-vision/SKILL.md | LIFE-4 the immersion pass
+<<<<<<< TEXT
+
+## Immersion pass, added 2026-12-25: nobody on screen is a drawing
+Before a shot is called done: every person in it has a life plan (`shotLife` -> `alive=`) or, at the least, the own
+life that comes with `people="2027"` (the dead and people who lie down are told so). A person who stops like a paused
+picture breaks the feeling of being there: that is our judgement, not a measured fact.
+Details: skill apostolic-shorts, "People who are alive"; the by-eye rows: animation-physics PEOPLE_CARD section 6.
+>>>>>>> END
+
+### append | .claude/skills/apostolic-shorts/LESSONS.md | LIFE-5 lessons
+<<<<<<< TEXT
+
+## Life stage 2 (2026-12-25): what we learned making people alive
+- MEASURE FIRST. We believed the newest videos were the liveliest. The numbers said the opposite for two of them:
+  Baptism had no blinks at all (switched off by hand in 39 places) and Goliath stood still 72 % of the time. Run
+  `python tools/qa_life.py` on every draft's probe.
+- SWITCHING THE AUTOMATIC LIFE OFF to make room for typed acting is the trap. The plan and the own life are added
+  round typed acting; leave them on for the living.
+- OWN LIFE MOVED THE DEAD. The first version made a dead man breathe and shift, and a sleeper turn the head. A reviewer
+  found it by reading. Test every automatic thing on the dead, the sleeping, the kneeling and the holy
+  (src/sheets/stage2/OwnLifeBreakTest.tsx) before it goes into the one word.
+- A GUARD COVERS ONLY WHAT IT READS. The holy card was clamped, but a typed `joy` still gave Christ a toothy smile.
+- SCREEN IS NOT WORLD. A listener nearer the camera sits lower on the screen. The engine made Christ look DOWN at two
+  adults and the lids followed: He read as sleepy and sly. Give the near person `seenAt` at the looker's eye height.
+- HALF-SHUT LIDS READ AS TIRED OR GRUMPY, on anyone. A blind reviewer called three NEW shots worse for that alone.
+  Resting eyes are open; a held squint is never a resting face.
+- A SCORE CAN BE GAMED. The automatic life scored below "today" at first and was tuned against the score. So every
+  number in this stage was checked by eye on a strip, and by a reviewer who did not know which side was new.
+- STILLS LIE ABOUT BLINKS. Two of twelve sample frames caught Christ mid-blink and the reviewer judged the whole shot
+  by them. Sample strips for a review must skip blink frames, and so must every thumbnail.
+- COMPARE WITH YOUR BEST, not with your average. The "old" side of the test clips was plainer than Nicholas, which was
+  already near the target.
+- THE SIZE OF THE GAIN, said honestly: obvious in a person who waits and in a walk, modest in a talk. What still reads
+  stiff after this stage is drawing, not timing: a chest that does not turn with the head, robes that do not swing,
+  hands that hold one shape, faces with a small range.
+- Three hand habits draw wrongly and are out of the pool until redrawn: touchChin, smoothRobe (the elbow flips),
+  handsBehindBack (the arms end in stumps). A head turn on a person seen from behind does not draw cleanly (`yaw`).
+- A talking hand must not cross the person beside the speaker: leave room, or let the free, camera-side hand talk.
+- In a clip under 10 s one weight shift is normal. Do not read "8.6 a minute" as busy.
+>>>>>>> END

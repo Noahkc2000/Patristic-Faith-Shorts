@@ -220,8 +220,36 @@ pictures in `out/characters/stage1/sheets/`. Report: `docs/research/CHARACTERS_2
 | T06 stance | off | **Per shot only:** a HELD stance (`stance={[{at: 0, side}]}`) for a ROBED main person who stands still. Never on bare legs, never the swaying "idle" |
 | T05 turned bodies | off | **Still OFF.** Try on one new video first, always `yawStyle="clean"`, 12 to 30 degrees |
 | T21 Pro Look | off | **Still OFF** (declined: our line is already heavy) |
-| T13 the longer step, T12 cloth | off | **Still OFF.** Passed to the motion stage: both must be judged on the grown body, in movement |
+| T13 the longer step, T12 cloth | off | **DECIDED by life stage 2 (next section):** the step is 172 on the grown body, per walk; cloth only in a shot where the cloth is the subject |
 
 Framing: the grown figure stands as tall as before, but its head is about 13 % smaller and the body under it about 9 %
 longer (the eyes sit a little higher, the shoulders are now wider than the head). Frame every shot of a new video for it;
 a camera copied from a finished video will sit differently.
+
+## Added 2026-12-25 (life stage 2): how alive the people are
+
+The owner asked how lively his people are and how much better they should be, and said: "do whatever else you need
+without my permission". Measured first (`tools/qa_life.py`, nine finished videos): a person on screen did not move at
+all for 25 % to 72 % of the time; every video had a person frozen for 1.3 to 4 s. This section wins over older lines.
+Reasons and undo: `docs/decisions/PENDING_SWITCHES.md` (top). Proof clips: comp `LifeStage2Clip`, files in
+`out/characters/stage2/clips/`. Report: `docs/research/CHARACTERS_2026-12/02_LIFE_REPORT.md`.
+
+| Topic | Before | **Now (wins)** |
+|---|---|---|
+| A person the scene gave no life | the old floor: one breath tempo and one blink timer for all; the newest videos switched even that off by hand | **Own life, ON through the word** (`people="2027"` -> `life: 'own'`): own breath, own blinks, weight on one leg and a shift now and then. Quiet layer only. The dead or a statue: `alive={false}`. Someone who lies, sleeps, sits or is carried in a turned group: `alive="breath"`. Every person needs a `seed`. A `BodyActor` has no own life |
+| Switching blinks, darts or weight off by hand (`life={{blink: 0}}`) to make room for typed acting | done in the three newest videos | **Not on a new video.** Type the acting; the life fits round it |
+| How the people of a shot are brought to life | typed cue by cue; between cues nothing | **ONE life plan a shot** for every shot with people: `shotLife({...})` -> `<LampRig alive={L.id}>` (`src/engine/life`). Personality card for each person, listeners who answer one after another, talking hands, looks, nods. One person alone: `soloLife` |
+| Christ and the saints in a life plan | - | `holy: true`. The plan's guard comes last: open eyes near the middle (a named prayer, grief or awe may lower the lids), the head carries the look slowly, whole soft blinks, no startle, no fidget, no teeth, one slow held gesture a sentence. What the scene types straight on the figure is not guarded: check it by eye |
+| A person nearer the camera | - | Give them `seenAt` at the looker's eye height. Lower on the screen is not lower in the world |
+| The mouth rule | scene's duty | Also guarded in the plan: nothing it adds opens the mouth of a person without a `turn` |
+| A walking bare leg | one straight piece from a fixed point under the hem | **A knee, ON through the word** (`legs: 'jointed'`): thigh, knee, shin, a shoe that rolls. Standing, kneeling, sitting unchanged. Not on a kilt |
+| T13 the longer step | off | **172 rig units (0.43 m) on the grown body**, per walk: `planRoute(..., {maxStep: LAMP_STEP_2027})`. 150 shuffles on the longer leg; 186 over-reaches on bare legs |
+| T12 cloth | off | **Per shot, only where the cloth is the subject** (wind, a run, a fall). Not through the word: in a calm walk nobody sees it on a phone. Never `feet` in the cloth track (the skirt buckles; open fault) |
+| From behind | both arms hang as twins | One elbow bent, one hand at the side, thumbs toward the body: comes with `rest: 'calm'`. A head turn from behind (`yaw`) stays OFF: it does not draw cleanly |
+| The crowd kit | `castRig`, one shared fringe | Draws the people of 2027 when the word stands round the shot (planned heights kept) |
+| Hand habits | all in the pool | `touchChin`, `smoothRobe`, `handsBehindBack` are OUT until redrawn (elbow flips, stumps) |
+| Checking a draft | - | **Checklist step E2L:** probe at every frame, then `python tools/qa_life.py`. It warns (DEAD, LOW, TOO BUSY); the picture decides. DONE in the checklist = it was run, not that it was good. Too busy is a fault too |
+| Bodies "on twos" (T14) | off | Still OFF |
+
+What this stage did NOT solve, so nobody claims it: the chest does not turn with the head, the back does not bend,
+robes do not swing, hands hold one shape, the face has a small range. Those are drawing work on the rig.

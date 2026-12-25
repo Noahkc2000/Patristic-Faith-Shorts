@@ -19,6 +19,16 @@ export const smoothstep = (u: number) => { const k = clamp(u); return k * k * (3
  *  they brake. Skewed smoothstep: fast start, soft landing. */
 export const saccadeProfile = (u: number) => { const k = clamp(u); return 1 - Math.pow(1 - smoothstep(k), 1.6); };
 
+/** One whole move, 0 → 1 over u 0..1, with a small wind-up the other way first (`antic`, a share of the move) and a small
+ *  carry past the end that settles back (`over`). Minimum-jerk in the middle, speed 0 at both ends. antic 0 and over 0 = a
+ *  plain minimum-jerk move. (Life engine 2026-12-25; used only when a plan gives a `headStyle` or a `flow`.) */
+export const flowCurve = (u0: number, antic = 0, over = 0) => {
+  const u = clamp(u0), a = antic > 0 ? 0.09 : 0, b = over > 0 ? 0.78 : 1;
+  const x = clamp((u - a) / (b - a)), main = x * x * x * (x * (6 * x - 15) + 10);
+  const bump = (v: number) => (v <= 0 || v >= 1 ? 0 : Math.sin(Math.PI * v) ** 2);
+  return main - antic * bump(u / 0.28) + over * bump((u - 0.62) / 0.38);
+};
+
 /* ---------------- seeded randomness (deterministic) ---------------- */
 /** string/number → 32-bit hash (FNV-1a) */
 const hash32 = (s: string) => {

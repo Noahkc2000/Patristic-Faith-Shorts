@@ -19,8 +19,11 @@
    an attitude does not change; the first version changed every 7 to 11 s, which was busier than people are.) Which attitude, which hand and when all come from the person's `seed`, so three people in a row
    stand three ways and the same person stands the same way in every render.
 
+   FROM BEHIND (`back`, stage 2, 2026-12-25): only `hang`. The hand that rests in front of the thigh is on the far side of the
+   body, so the robe's edge hides part of it and its bent elbow stands a little out; the other hand hangs at the side.
+
    WHEN IT STAYS OUT OF THE WAY. Only when the scene has not given the arms anything to do: no `hands`, no `hold`, no named
-   pose, no walk, not seen from behind. A mannerism (hand to the chin, a rub of the hands) starts from the attitude and
+   pose, no walk; from behind only when the style asks for it (`people="2027"`). A mannerism (hand to the chin, a rub of the hands) starts from the attitude and
    returns to it (the plan's `rest` hook), so nothing pops.
 
    LIMITS. Hands rest ON the body (back of the hand to the viewer), they do not grip cloth: no fold is drawn under the hand. The attitude does not know what the
@@ -43,22 +46,26 @@ export type RestOpts = {
   /** fix the attitude and / or the acting hand ('l' = the rig's screen-left hand) instead of the seeded schedule */
   attitude?: RestAttitude;
   side?: 'l' | 'r';
+  /** the figure is seen from behind: always `hang`, the acting hand partly hidden by the body */
+  back?: boolean;
 };
 /** how the true-hand model draws a resting hand: `rest` = laid on the body, palm toward the body, so its BACK shows */
 export type RestHand = {kind: 'rest' | 'relaxed'; palm?: [number, number]};
 export type RestFrame = {hands: {l: Vec2; r: Vec2}; handShape: {l: HandKind; r: HandKind}; trueHand?: {l: RestHand; r: RestHand}; attitude: RestAttitude; from: RestAttitude;
-  w: number};
+  w: number; /** the hand that acts in this attitude */ acts: 'l' | 'r'; /** from behind: where the acting arm's elbow stands, just outside the robe */ elbow: Vec2};
 
 const h01 = (a: number, b: number) => { const x = Math.sin(a * 127.1 + b * 311.7 + 74.7) * 43758.5453; return x - Math.floor(x); };
 const mj = (u: number) => { const x = Math.max(0, Math.min(1, u)); return x * x * x * (x * (6 * x - 15) + 10); };
 
 /** one attitude as two hand places (no drift). `d` = +1 when the acting hand is the rig's `r`, -1 when it is `l`. */
-export function restPose(a: RestAttitude, d: number, seed: number, o: {holy?: boolean; build?: number} = {}): {l: Vec2; r: Vec2; shape: {l: HandKind; r: HandKind};
+export function restPose(a: RestAttitude, d: number, seed: number, o: {holy?: boolean; build?: number; back?: boolean} = {}): {l: Vec2; r: Vec2; shape: {l: HandKind; r: HandKind};
   th?: {l: RestHand; r: RestHand}} {
   const b = o.build ?? 1, X0 = 94 * b, q = h01(seed, 11), q2 = h01(seed, 12);
   // the two ways a hand hangs: in FRONT of the thigh (elbow a little bent, so the hand is higher and further in) and at the SIDE
   const front: Vec2 = o.holy ? [X0 + 12, -225 - 3 * q] : [X0 + 1 + 7 * q, -231 - 7 * q2];
   const side: Vec2 = [X0 + 25, -216 - 2 * q];
+  // seen from behind: the acting hand sits on the robe's edge (the body is drawn over its inner half), a little higher
+  if (o.back) { const A: Vec2 = [d * (126 * b + 3 - 3 * q), -232 - (o.holy ? 0 : 7 * q2)], O: Vec2 = [-d * side[0], side[1]], sh: {l: HandKind; r: HandKind} = {l: 'relaxed', r: 'relaxed'}; return d > 0 ? {l: O, r: A, shape: sh} : {l: A, r: O, shape: sh}; }
   const act: Vec2 = a === 'gather' ? [X0 - 30 - 6 * q, -263 - 6 * q2] : a === 'sling' ? [30 * b + 8 * q, -336 - 8 * q2] : front;
   const other: Vec2 = a === 'hang' ? side : a === 'sling' ? [front[0] + 4, front[1] + 4] : side;
   const A: Vec2 = [d * act[0], act[1]], O: Vec2 = [-d * other[0], other[1]];
@@ -75,6 +82,7 @@ export function restPose(a: RestAttitude, d: number, seed: number, o: {holy?: bo
 function pick(n: number, o: RestOpts): {a: RestAttitude; d: number} {
   const dom = h01(o.seed, 7) < 0.72 ? -1 : 1;                    // most people: the figure's own right hand (the rig's `l` on a front view)
   const d = o.side ? (o.side === 'r' ? 1 : -1) : h01(o.seed, 300 + n) < 0.8 ? dom : -dom;
+  if (o.back) return {a: 'hang', d};
   if (o.attitude) return {a: o.attitude, d};                    // the scene chose: it knows what the person wears
   if (o.holy) return {a: 'hang', d};
   const raw = (k: number): RestAttitude => {
@@ -88,7 +96,7 @@ function pick(n: number, o: RestOpts): {a: RestAttitude; d: number} {
 /** The rest at time t (seconds): hand places, hand shapes, and which attitude it is. A pure function of (t, options). */
 export function restAt(t: number, o: RestOpts): RestFrame {
   const P = 12 + 8 * h01(o.seed, 3), off = P * h01(o.seed, 5);
-  const fixed = !!o.attitude;
+  const fixed = !!o.attitude || !!o.back;
   const n = fixed ? 0 : Math.floor((t + off) / P), s = fixed ? 99 : t + off - n * P;
   const cur = pick(n, o), prev = fixed ? cur : pick(n - 1, o);
   const B = restPose(cur.a, cur.d, o.seed, o), A = restPose(prev.a, prev.d, o.seed, o);
@@ -104,7 +112,7 @@ export function restAt(t: number, o: RestOpts): RestFrame {
   // the same slow breathing drift the rig's own rest has, so a resting hand is never frozen
   const dl = 2 * Math.sin(t * 1.3 + o.seed * 2), dr = 2 * Math.sin(t * 2.1 + o.seed);
   const L = mix('l'), R = mix('r');
-  return {hands: {l: [L[0], L[1] + dl], r: [R[0], R[1] + dr]}, handShape: u > 0.5 ? B.shape : A.shape, trueHand: u > 0.5 ? B.th : A.th, attitude: cur.a, from: prev.a, w: u};
+  return {hands: {l: [L[0], L[1] + dl], r: [R[0], R[1] + dr]}, handShape: u > 0.5 ? B.shape : A.shape, trueHand: u > 0.5 ? B.th : A.th, attitude: cur.a, from: prev.a, w: u, acts: lead, elbow: [cur.d * (122 * (o.build ?? 1) + 26), -314]};
 }
 
 /** the rest as a function of time, for a mannerism plan's `rest` hook */

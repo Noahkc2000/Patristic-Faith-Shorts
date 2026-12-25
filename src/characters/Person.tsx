@@ -80,6 +80,16 @@ export const CharacterStyleContext = React.createContext<{proportion?: Proportio
    *  shoulder cap was an outlined circle at the joint; with this the part of that outline that lies against the chest is not
    *  drawn while the arm hangs (it returns as the arm rises), and only where sleeve and chest are the same cloth. */
   shoulderLook?: 'joined';
+  /** `legLook: 'jointed'` (stage 2, 2026-12-25, opt-in): a BARE leg that walks has a real knee. Today each leg is one straight
+   *  piece that swings from a fixed point under the hem, so a man in a short tunic walks on a pair of scissors. With this the
+   *  leg is a thigh and a shin of the same length: the hip rides with the body (under the tunic), the foot stays exactly on
+   *  its planned spot, the knee follows from the two and bends the way the person walks; the shoe rolls from heel to toe.
+   *  Toward or away from the camera the bend fades out. Only `short` looks with the flesh hands, and only while the feet
+   *  walk (`walking` or `life.feet`): a person who just stands is drawn as before. `<LampstandStyle legs="jointed">`. */
+  legLook?: 'jointed';
+  /** read by LampRig only (stage 2, 2026-12-25, opt-in): 'own' = a person whose scene gave no `alive` still gets a quiet life of
+   *  their own (breath, blinks, resting eyes, a slow head, the weight). `<LampstandStyle life="own">`, src/engine/life/OwnLife.ts */
+  lifeLook?: 'own';
   /** read by LampRig only (src/engine/Lampstand.tsx): 'natural' = free arms take a rest attitude, never mirror twins */
   restLook?: 'natural' | 'calm'}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
@@ -224,7 +234,11 @@ export type PersonProps = {
   armsReal?: boolean;
   /** opt-in (mastery 2026-12-17): draw this arm BEHIND the body (hands clasped behind the back, a hand on the far hip in a
    *  3/4 view, an arm round someone's back). Give the hand a target behind the hips, e.g. l [−46, −262] / r [46, −258]. */
-  armsBehind?: {l?: boolean; r?: boolean};
+  /** `'fore'` (stage 2, 2026-12-25; the rest from behind, motion/RestAttitudes.ts): the arm goes behind the body only from the elbow
+   *  down: its upper half is drawn in front as always, the forearm and hand come out from behind the robe's edge. */
+  armsBehind?: {l?: boolean | 'fore'; r?: boolean | 'fore'};
+  /** QA only (2026-12-25): extra facts for the rig probe's `rig` mark (e.g. `holy`, set by ActingPerson). Read only while the probe is on. */
+  probeInfo?: Record<string, unknown>;
   viseme?: string; // Rhubarb mouth shape (A–H, X) — only for the character who is speaking
   faceParams?: FaceParams; // continuous face from src/engine/FacialActingController (overrides expression/expressions)
   faceExtras?: React.ReactNode; // drawn on the face in head coordinates (tears, sweat, flush, brow furrows) — from the controller
@@ -257,6 +271,10 @@ export type PersonProps = {
    *  the body line, the upper arm never shorter than 0.55 of its length); (2) FACE GUARD: a forearm never crosses the face —
    *  the hand stops at the edge of the face on the elbow's side. Explicit `elbows` win over all of it. Default: off. */
   armSolve?: 'natural';
+  /** opt-in (life engine, stage 2, 2026-12-25; with `armSolve="natural"` and explicit `hands`): where each hand will be a few frames
+   *  from NOW. The elbow is solved for that place and the hand for its own, so the elbow leads and the hand follows, as in a real
+   *  arm. The forearm keeps its length. Absent = as before. */
+  armLead?: {l?: [number, number]; r?: [number, number]};
   /** Opt-in (Ultra T06): a body that bends — weight on one leg (hips slide and tilt, shoulders tilt the other way, head stays
    *  level), side bends, a turned chest. See SpineWarp.tsx and `contrapposto()` in src/engine/motion/Spine.ts. Absent = the
    *  old stiff body, pixel-identical. */
@@ -308,6 +326,7 @@ export type RigLife = {
   breathDepth?: number;           // torso breathing multiplier (1 = built-in ±0.8 %; 1.875 = ±1.5 %)
   breathValue?: number;           // Ultra T11 (opt-in): −1..1 chest position from a breath track (face/Breath.ts) that REPLACES the built-in sine
   breathPeriod?: number;          // seconds per breath (built-in 3.6)
+  still?: boolean;                // life stage 2 (opt-in): the built-in idle sway of body, head, hem and beard stands still (the dead, a statue, someone who lies)
   hemLag?: number;                // extra robe-hem skew in degrees (spring follow-through)
   beardLag?: number;              // extra beard swing in degrees (spring follow-through)
   groundShadow?: boolean;         // false = skip the rig's own faint ground ellipse (CharacterRig draws a real contact shadow)
@@ -330,7 +349,10 @@ export type RigLife = {
    *  src/engine/motion/Gait.ts) instead of the built-in clock stride, so a walk can start, slow down and stop with the planted
    *  foot locked to the ground. fwd/lift in rig units (+ = ahead / up), pitch in degrees. armL/armR = hand travel along the walk
    *  (walkAt's armL/armR), hipBob = hips down (+) — both optional. Works with or without `walking`. */
-  feet?: {l: {fwd: number; lift: number; pitch: number; planted?: boolean; dy?: number}; r: {fwd: number; lift: number; pitch: number; planted?: boolean; dy?: number}; armL?: number; armR?: number; hipBob?: number;
+  feet?: {l: {fwd: number; lift: number; pitch: number; planted?: boolean; dy?: number; tilt?: number; give?: number}; r: {fwd: number; lift: number; pitch: number; planted?: boolean; dy?: number; tilt?: number; give?: number};
+    /** stage 2 (2026-12-25), read only by `legLook: 'jointed'` (locoRig fills them in): how much of the walk is seen from the
+     *  side, -1..1 (+ = toward screen right; 0 = at the lens or away). `tilt` / `give` on a foot: motion/FootRoll.ts */
+    side?: number; armL?: number; armR?: number; hipBob?: number;
     /** top-tier people (2026-12-24, opt-in; `locoRig`'s `place` fills them in): a walk seen in DEPTH. `dy` on a foot = how far
      *  that foot stands below the body's own ground point in the picture (rig units, + = lower = nearer the camera), so a
      *  foot planted on a floor that runs toward the lens stays on its floor point while the body comes on. `swing` = each
@@ -402,6 +424,12 @@ export type FaceX = {
   /** upperLipSide −1..1: which side the upper lip lifts more (one-sided AU10 sneer) · lidRaise 0..1 (AU5): the upper lid
    *  pulls up past the iris, a sliver of eye-white shows above it — wide-eyed surprise / fear */
   upperLipSide?: number; lidRaise?: number;
+  /* the life engine (stage 2, 2026-12-25), read only when present:
+   *  lidMax   the upper lid never covers more than this share of the eye, a blink apart (a holy person's eyes stay open)
+   *  raiseIn  1 = the raised lid of `lidRaise` is drawn as part of the eye (a taller opening), not as a white arc floating over it
+   *           (with the readable gaze that arc came loose from the eye: "big" events, the startle) */
+  /*  lowMax   the drawn lower lid never rises past this (0 = it stays down: no held squint) */
+  lidMax?: number; raiseIn?: number; lowMax?: number;
 };
 type Face = FaceParams;
 const FACES: Record<Expression, Face> = {
@@ -805,6 +833,7 @@ export const Person: React.FC<PersonProps> = ({
   elbowsAtSides = false,
   elbows: elbowsProp,
   armSolve,
+  armLead,
   spine,
   cloth: clothProp,
   yaw: yawProp,
@@ -833,6 +862,7 @@ export const Person: React.FC<PersonProps> = ({
   faceExtras,
   headOffset,
   life,
+  probeInfo,
 }) => {
   // TRUE TURNAROUND (opt-in `yaw`, Turnaround.ts): one angle turns head and body from the front view round to the back view
   const yf = yawProp !== undefined && !(hang > 0) && layer === 'all' ? yawFrame(yawProp) : null;
@@ -893,13 +923,16 @@ export const Person: React.FC<PersonProps> = ({
   const feetOv = life?.feet;            // opt-in distance-matched feet (walk upgrade P2)
   const feetOn = walking || !!feetOv;
   const robeStride = !!life?.robeStride && !look.short && !look.kilt && !look.modern;
-  const idleSway = hang > 0 ? 0 : Math.sin(t * 0.35 + seed * 1.7) * 0.7;
+  // a bare leg with a knee (opt-in `legLook`): then the feet stand on the GROUND, not on the body's bob and lean
+  const jointed = styleCtx.legLook === 'jointed' && styleCtx.handLook === 'flesh' && feetOn && !!look.short && !look.kilt && !look.modern && !(hang > 0);
+  const tIdle = life?.still ? 0 : t;                                  // the clock of the built-in idle sway (opt-in `life.still` stops it)
+  const idleSway = hang > 0 ? 0 : Math.sin(tIdle * 0.35 + seed * 1.7) * 0.7;
   const bob = feetOv && feetOv.hipBob !== undefined ? breath * 2.5 * (walking ? 0 : 1) + feetOv.hipBob : walking ? (sOpt ? breath * 2.5 * (1 - sK) + stride.hipBob * sK : stride.hipBob) : breath * 2.5;
   const feetTravel = feetOv?.travel ?? (yb ? Math.sin(yb.rad) : wDir);
   const feetLean = feetOv?.lean !== undefined ? (yb ? Math.sin(yb.rad) : wDir) * feetOv.lean - (yb ? Math.cos(yb.rad) : 1 - 0.45 * Math.min(1, Math.abs(turn))) * (feetOv.roll ?? 0) : null;   // Ultra T13: a planned walk leans the body itself
   const sway = feetLean !== null ? feetLean : walking ? (sOpt ? idleSway * (1 - sK) + wDir * stride.lean : wDir * stride.lean) : idleSway; // walking: steady lean, never a rock
-  const headTilt = Math.sin(t * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt + (hang > 0 && hangStyle === 'icon' ? -14 * Math.min(1, hang) : 0); // small natural head tilt, different for everyone
-  const hemSway0 = feetOv ? (life?.hemLag ?? 0) + wDir * (feetOv.l.fwd - feetOv.r.fwd) / 150 + Math.sin(t * 0.6 + seed) * 0.3 : (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 + (sOpt ? Math.sin(t * 0.6 + seed) * (1 - sK) : 0) : Math.sin(t * 0.6 + seed) * 1.0); // robe hem trails the body
+  const headTilt = Math.sin(tIdle * 0.27 + seed * 2.3) * 1.6 * (1 - eyesClosed) + turn * 3 + tilt + (hang > 0 && hangStyle === 'icon' ? -14 * Math.min(1, hang) : 0); // small natural head tilt, different for everyone
+  const hemSway0 = feetOv ? (life?.hemLag ?? 0) + wDir * (feetOv.l.fwd - feetOv.r.fwd) / 150 + Math.sin(tIdle * 0.6 + seed) * 0.3 : (life?.hemLag ?? 0) + (walking ? wDir * (stride.footL.fwd - stride.footR.fwd) / Math.max(1, stride.stepLen) * 1.2 + (sOpt ? Math.sin(tIdle * 0.6 + seed) * (1 - sK) : 0) : Math.sin(tIdle * 0.6 + seed) * 1.0); // robe hem trails the body
 
   // HANGING (opt-in `hang`): the body sags below hands fixed on the beam; a living man heaves up to breathe
   const hangK = Math.max(0, Math.min(1, hang));
@@ -931,8 +964,8 @@ export const Person: React.FC<PersonProps> = ({
   const hemSway = clothSkirt ? (clothBands ? 0 : clothSkirt.skew + stepSkew) : hemSway0;
   const beardLen = look.beard && look.beard !== 'none' ? -452 - ({trimmed: -452, short: -400, medium: -335, long: -262, pointed: -240, forked: -290, full: -392}[look.beard] ?? -452) : 0;
   const clothBeard = beardLen >= 48 ? clothStrand({id: 'beard', parent: 'head', root: [0, -452], len: beardLen, om: 16, damp: 5.5, drag: 0.45, cap: 9}) : null;
-  const beardSway = clothBeard ? -clothBeard.swing + Math.sin(t * 1.1 + seed) * 0.5
-    : (life?.beardLag ?? 0) + Math.sin(t * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 * sK : 0);
+  const beardSway = clothBeard ? -clothBeard.swing + Math.sin(tIdle * 1.1 + seed) * 0.5
+    : (life?.beardLag ?? 0) + Math.sin(tIdle * 1.1 + seed) * 1.4 + (walking ? Math.sin(walkPh - 0.8) * 1.2 * sK : 0);
   const period = 3.1 + (seed % 5) * 0.37;
   const ph = ((t + seed * 1.13) % period) / period;
   const blinkT = ph * period; // seconds into cycle
@@ -1110,6 +1143,14 @@ export const Person: React.FC<PersonProps> = ({
       const EB: Pt = [side * (edge0 + 30 * build), S[1] + 94];
       return {E: [A.E[0] + (EB[0] - A.E[0]) * wB, A.E[1] + (EB[1] - A.E[1]) * wB], H: [T[0], T[1]]};
     }
+    const Ld = armSolve === 'natural' && handsProp && !BIG_POSES.includes(pose) && hangK <= 0 ? (side < 0 ? armLead?.l : armLead?.r) : undefined;
+    if (Ld) {
+      const now = naturalArm(S, T, ikSmooth(S, T, side), side), next = naturalArm(S, [Ld[0], Ld[1]], ikSmooth(S, [Ld[0], Ld[1]], side), side);
+      const dx = next.E[0] - now.H[0], dy = next.E[1] - now.H[1], d = Math.hypot(dx, dy) || 1, dNow = Math.hypot(now.E[0] - now.H[0], now.E[1] - now.H[1]);
+      // the forearm is never longer than it is without the lead (4 units of give, so that nothing snaps)
+      const k = Math.min(1, (Math.max(dNow, L2) + 4) / d);
+      return {E: [now.H[0] + dx * k, now.H[1] + dy * k], H: now.H};
+    }
     if (armSolve === 'natural' && !BIG_POSES.includes(pose) && hangK <= 0) return naturalArm(S, T, handsProp ? ikSmooth(S, T, side) : A, side);
     if (!elbowsAtSides || !handsProp) return A;
     const edge = (roundShoulders ? 100 : 90) * build;          // torso edge at elbow height
@@ -1234,7 +1275,7 @@ export const Person: React.FC<PersonProps> = ({
   // hips go down and up. Bare legs, trousers and kilts were never counter-moved: the whole leg, foot and all, rode the
   // hips (about 10 units up and down in a calm walk; measured on the first depth-walk page: a "planted" bare foot moved
   // 3.3 px a frame). With `dy` the foot keeps the ground and the leg takes up the difference, as a knee does. 0 otherwise.
-  const feetBobFix = feetOv && !robeStride && hangK <= 0 && (feetOv.l.dy !== undefined || feetOv.r.dy !== undefined) ? bob : 0;
+  const feetBobFix = feetOv && !jointed && !robeStride && hangK <= 0 && (feetOv.l.dy !== undefined || feetOv.r.dy !== undefined) ? bob : 0;
   const feetProbe = () => {
     if (!probe || !feetOn || hideBelow) return null;
     const fo = (k: number) => (feetOv ? (k === 0 ? feetOv.l : feetOv.r) : (k === 0 ? stride.footL : stride.footR)) as {fwd: number; lift: number; planted?: boolean; dy?: number};
@@ -1250,7 +1291,7 @@ export const Person: React.FC<PersonProps> = ({
     const fs = (k: number) => (feetOv ? (k === 0 ? feetOv.l : feetOv.r) : (k === 0 ? stride.footL : stride.footR));
     // the whole foot group is drawn scaled by the proportion's foot size: dividing here keeps each foot on its true spot
     // (no change at the default size 1; without it a child's planted foot slid by the missing share of the stride)
-    const kfS = feetOv ? PP?.foot ?? 1 : 1;
+    const kfS = feetOv || jointed ? PP?.foot ?? 1 : 1;
     // `dy` (a walk seen in depth, 2026-12-24): a foot nearer the camera than the body is drawn lower, a farther one higher;
     // the legs end at the feet, so a bare leg is foreshortened with it. Without `dy` the number is the same as before.
     const lift = (k: number) => (feetOn ? (fs(k).lift - ((fs(k) as {dy?: number}).dy ?? 0) + feetBobFix) / kfS : 0);
@@ -1290,6 +1331,104 @@ export const Person: React.FC<PersonProps> = ({
         </g>
       );
     };
+    // A LEG WITH A KNEE (opt-in `legLook: 'jointed'`, 2026-12-25). Everything here is in the GROUND's frame (the caller takes the
+    // body's bob and lean out), so a planted foot stands still; the hip is carried into that frame from the body.
+    const jointedLegs = () => {
+      const kF = PP?.foot ?? 1, fwS = yb ? fw : 1, tx = yb ? yb.s * 12 * Math.abs(Math.sin(yb.rad)) : 0;
+      const raw = (k: number) => fs(k) as {fwd: number; lift: number; pitch: number; tilt?: number; give?: number};
+      // from the side (+-1) or toward / away from the camera (0). The built-in clock walk has no such number: its own travel
+      const side = Math.max(-1, Math.min(1, feetOv?.side ?? feetTravel)), aS = Math.abs(side), toward = side < 0 ? -1 : 1;
+      const hipDown = feetOv ? feetOv.hipBob ?? 0 : sOpt ? stride.hipBob * sK : stride.hipBob;
+      const cr = Math.cos((sway * Math.PI) / 180), sr = Math.sin((sway * Math.PI) / 180);
+      const hipOf = (sd: number): Pt => { const hx = tx + kF * sd * 34 * fwS, hy = -250 * kF; return [(hx * cr - hy * sr - tx) / kF, (hx * sr + hy * cr + hipDown) / kF]; };
+      const BONE = 118;                                   // thigh = shin; standing, the knee is where the old leg began (y -132)
+      const far = aS > 0.5 ? toward : 0;                  // walking to the right the rig's `r` leg is the far one: drawn first
+      const legs = dyOf(0) !== undefined || !far ? LEGS : far > 0 ? [[1, 1], [-1, 0]] as [number, number][] : [[-1, 0], [1, 1]] as [number, number][];
+      // THE TUNIC COVERS THE THIGH (2026-12-25). From the side the tunic is drawn narrow, and a knee that swings forward stood out in
+      // front of it, above the hem (seen on the soldier). So the leg is drawn only from the hem down, and at the hem it stays between
+      // the tunic's two corners. HEM = those corners [left, right], brought from the body's frame into the ground's frame.
+      const hemOf = (sd: number): Pt => {
+        const by = -122 * breathScale, bx = sd * 132 * build * (yb ? yb.bodyW : 1) + Math.tan((hemSway * Math.PI) / 180) * (by + 430);
+        return [(bx * cr - by * sr - tx) / kF, (bx * sr + by * cr + bob) / kF];
+      };
+      const HEM = clothBands ? null : [hemOf(-1), hemOf(1)] as const;      // simulated cloth moves the hem by itself: then as before
+      const hemSl = HEM ? (HEM[1][1] - HEM[0][1]) / (HEM[1][0] - HEM[0][0]) : 0, hemAt = (x: number) => (HEM ? HEM[0][1] + (x - HEM[0][0]) * hemSl : 0);
+      const hemClip = `${uid}lghem`;
+      return (
+        <g clipPath={HEM ? `url(#${hemClip})` : undefined}>
+          {HEM && <clipPath id={hemClip}><path d={`M -900 ${hemAt(-900).toFixed(1)} L 900 ${hemAt(900).toFixed(1)} L 900 900 L -900 900 Z`} /></clipPath>}
+          {legs.map(([sd, k]) => {
+            const q = raw(k), kk = feetOv ? 1 : sK, cx = sd * 52 * fwS + fdx(k), cy = -4 - lift(k), dir = aS > 0.3 ? toward : sd;
+            const deg = q.tilt !== undefined ? q.tilt * kk * toward : q.pitch * feetTravel;
+            // the shoe rolls about the part of its sole that is on the ground: the ball of the foot, or the heel
+            const up = deg * dir > 0, px = cx + dir * (up ? 20 : -22), py = cy + 13;
+            const ca = Math.cos((deg * Math.PI) / 180), sa = Math.sin((deg * Math.PI) / 180);
+            const turnP = (p: Pt): Pt => [px + (p[0] - px) * ca - (p[1] - py) * sa, py + (p[0] - px) * sa + (p[1] - py) * ca];
+            // seen from the side the ankle stands over the back half of the shoe; seen from the front as before
+            const A = turnP([cx - sd * 6 * fwS * (1 - aS) - side * 10, cy - 10]);
+            const H0 = hipOf(sd), ex = A[0] - H0[0], ey = A[1] - H0[1], D = Math.hypot(ex, ey) || 1, ux = ex / D, uy = ey / D;
+            // how much shorter than straight the leg is. A leg that is asked to reach farther than it is long is not stretched:
+            // the hip, which nobody sees under the tunic, comes along (a real pelvis drops and turns there too)
+            const slack = Math.max(0, 2 * BONE - D), def = Math.min(70, (slack * slack) / (slack + 5) + Math.max(0, q.give ?? 0) * kk);
+            const half = BONE - def / 2, bend = Math.sqrt(Math.max(0, BONE * BONE - half * half)) * side;
+            // the knee goes the way the person walks: at a right angle to the hip-ankle line, on the leading side
+            const K0: Pt = [A[0] - ux * half + uy * bend, A[1] - uy * half - ux * bend], H00: Pt = [A[0] - ux * 2 * half, A[1] - uy * 2 * half];
+            // one limb: a smooth middle line round the knee, then its two edges
+            const R = 0.2, Lp = (a: Pt, b: Pt, u: number): Pt => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+            const flex = Math.min(1, Math.abs(bend) / 60), front = side < 0 ? -1 : 1;
+            type S = {p: Pt; n: Pt; w: number; f: number};
+            const unit = (a: Pt, b: Pt): Pt => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dy / l, -dx / l]; };   // n = toward the viewer's RIGHT of the leg
+            const shinW = (u: number) => 19 * (1 - u) * (1 - u) + 38 * u * (1 - u) + 13 * u * u;
+            const limb = (K: Pt, H: Pt): S[] => {
+              const mid: S[] = [], K1 = Lp(K, H, R), K2 = Lp(K, A, R), nT = unit(H, K), nS = unit(K, A);
+              for (let i = 0; i <= 4; i++) { const u = i / 4; mid.push({p: Lp(H, K1, u), n: nT, w: 24 - 4 * u, f: 0}); }
+              for (let i = 1; i <= 8; i++) { const u = i / 8, a = Lp(K1, K, u), b = Lp(K, K2, u); mid.push({p: Lp(a, b, u), n: unit(a, b), w: u < 0.5 ? 20 - 2 * u : 19, f: Math.sin(Math.PI * u) * flex}); }
+              for (let i = 1; i <= 8; i++) { const u = R + (1 - R) * (i / 8); mid.push({p: Lp(K, A, u), n: nS, w: shinW((u - R) / (1 - R)), f: 0}); }
+              return mid;
+            };
+            const at = (m: S, w: number) => `${(m.p[0] + m.n[0] * w).toFixed(1)} ${(m.p[1] + m.n[1] * w).toFixed(1)}`;
+            const edge = (m: S, s: 1 | -1) => s * (m.w + (s === front ? 5 * m.f : 0));      // a bent knee is a little fuller in front
+            // how far the leg's edge stands past the tunic's corner at the hem (soft: it begins a little before the corner, so nothing snaps)
+            const past = (mid: S[], s: 1 | -1) => {
+              if (!HEM) return 0;
+              const c = HEM[s > 0 ? 1 : 0], e = mid.map((m): Pt => [m.p[0] + m.n[0] * edge(m, s), m.p[1] + m.n[1] * edge(m, s)]);
+              let o = -1e3;
+              for (let i = 1; i < e.length; i++) { const a = e[i - 1], b = e[i]; if ((a[1] - c[1]) * (b[1] - c[1]) <= 0 && a[1] !== b[1]) o = Math.max(o, s * (a[0] + ((b[0] - a[0]) * (c[1] - a[1])) / (b[1] - a[1]) - c[0])); }
+              o += 3;                                          // the leg's own outline ends inside the tunic's outline
+              return o <= -6 ? 0 : o >= 6 ? o : ((o + 6) * (o + 6)) / 24;
+            };
+            const mid0 = limb(K0, H00), over = past(mid0, 1) - past(mid0, -1);
+            // the shin turns back about the ankle (it keeps its length), and the thigh, which nobody sees, comes along
+            const vx = K0[0] - A[0] - (HEM ? over * Math.max(0.5, Math.min(1.5, (A[1] - K0[1]) / Math.max(20, A[1] - HEM[0][1]))) : 0), vl = Math.hypot(K0[0] - A[0], K0[1] - A[1]);
+            const K: Pt = over ? [A[0] + vx, A[1] - Math.sqrt(Math.max(0, vl * vl - vx * vx))] : K0, H: Pt = over ? [H00[0] + K[0] - K0[0], H00[1] + K[1] - K0[1]] : H00;
+            const mid = over ? limb(K, H) : mid0, nS = unit(K, A);
+            const leg = `M ${mid.map((m) => at(m, edge(m, 1))).join(' L ')} L ${[...mid].reverse().map((m) => at(m, edge(m, -1))).join(' L ')} Z`;
+            const shade = `M ${mid.map((m, i) => at(m, 6 - (2 * i) / (mid.length - 1))).join(' L ')} L ${[...mid].reverse().map((m) => at(m, 44)).join(' L ')} Z`;
+            const cid = `${uid}lg${k}`;
+            const Sh = (u: number, w: number) => { const p = Lp(K, A, u); return `${(p[0] + nS[0] * w).toFixed(1)} ${(p[1] + nS[1] * w).toFixed(1)}`; };
+            return (
+              <g key={sd}>
+                <defs><clipPath id={cid}><path d={leg} /></clipPath></defs>
+                <path d={leg} fill={look.skin} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+                <g clipPath={`url(#${cid})`}><path d={shade} fill="#3A1A0A" opacity={0.2} />{sd === far && <path d={leg} fill="#3A1A0A" opacity={0.13} />}</g>
+                {look.greaves && (
+                  <g>
+                    <path d={`M ${Sh(0.05, 19)} L ${Sh(0.05, -19)} L ${Sh(0.78, -15)} Q ${Sh(0.85, 0)} ${Sh(0.78, 15)} Z`} fill={look.greaves} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+                    <path d={`M ${Sh(0.12, aS > 0.5 ? front * 6 : sd * 4)} L ${Sh(0.73, aS > 0.5 ? front * 5 : sd * 4)}`} stroke={BRONZE_L} strokeWidth={4} strokeLinecap="round" opacity={0.85} />
+                    <path d={`M ${Sh(0.1, aS > 0.5 ? -front * 10 : 10)} L ${Sh(0.75, aS > 0.5 ? -front * 9 : 9)}`} stroke={BRONZE_D} strokeWidth={5} strokeLinecap="round" opacity={0.6} />
+                  </g>
+                )}
+                <g transform={`rotate(${deg.toFixed(2)} ${px.toFixed(2)} ${py.toFixed(2)})`}>
+                  {formedShoe ? shoe(cx, cy, dir, aS > 0.5 ? 36 : shoeLen) : <ellipse cx={cx} cy={cy} rx={36} ry={15} fill={col} stroke={INK} strokeWidth={6} />}
+                  {!bareFoot && <path d={`M ${cx - dir * 21} ${cy - 4} Q ${cx + dir * 2} ${cy - 11} ${cx + dir * 21} ${cy + 1}`} stroke={look.skinShade ?? '#A4744C'} strokeWidth={4} strokeLinecap="round" fill="none" opacity={0.95} />}
+                </g>
+                {!bareFoot && <path d={`M ${Sh(0.84, -13.5)} Q ${Sh(0.92, 0)} ${Sh(0.84, 13.5)}`} stroke={col} strokeWidth={4} strokeLinecap="round" fill="none" />}
+              </g>
+            );
+          })}
+        </g>
+      );
+    };
     if (look.modern) {
       const pc = look.modern.pants, sc = look.modern.shoes ?? '#2A2A30';
       return (
@@ -1306,6 +1445,7 @@ export const Person: React.FC<PersonProps> = ({
       );
     }
     if (look.short && !look.kilt) {
+      if (jointed) return jointedLegs();
       const fwS = yb && feetOv ? fw : 1;       // a turned walker with PLANNED feet: legs closer together on screen (Ultra T13)
       if (styleCtx.handLook === 'flesh') {
         // NATURAL LEGS (owner 2026-12-21: "never make body parts look mechanical or like they are dummy or puppet legs and arms";
@@ -1896,6 +2036,8 @@ export const Person: React.FC<PersonProps> = ({
   };
 
   const lookXAll = lookX;
+  /** for the probe only: [upper lid, lower lid] share of each eye, a blink apart */
+  const eyeSeen: [number, number][] = [];
   const eye = (cx: number, side: number) => {
     // Ultra T11 (opt-in `lookSplit`): each eye gets its own small look offset (the eyes turn in a little on a near face)
     const lookX = lookXAll + (lookSplit ? lookSplit[side < 0 ? 0 : 1] : 0);
@@ -1980,12 +2122,13 @@ export const Person: React.FC<PersonProps> = ({
         const cover0 = Math.min(1, Math.max(0, (F.lid[0] + lidX - 0.16) / 0.72));
         // MASTERY (opt-in): the upper lid rides with the eye (lid saccades, Becker & Fuchs 1988) and blinks are a lid wipe
         const gz = FX?.gazeLid ?? 0, lw = FX?.lidWipe ?? 0;
-        const coverG = gz > 0 ? Math.min(0.8, Math.max(0, cover0 + gz * (0.34 * Math.max(0, lookY) - 0.12 * Math.max(0, -lookY)))) : cover0;
+        const coverG0 = gz > 0 ? Math.min(0.8, Math.max(0, cover0 + gz * (0.34 * Math.max(0, lookY) - 0.12 * Math.max(0, -lookY)))) : cover0;
+        const coverG = FX?.lidMax !== undefined ? Math.min(FX.lidMax, coverG0) : coverG0;
         const cover = lw > 0 ? coverG + (Math.max(coverG, 0.9) - coverG) * blink * lw : coverG;
         const bsE = lw > 0 ? 1 - blink * (0.92 * (1 - lw) + 0.3 * lw) : bs;
         const lower = Math.max(0, F.lid[2] - 0.05);
         const mst = (FX?.gazeLid ?? 0) > 0;                                            // MASTERY drawing: a felt smile's cheek narrows the eye clearly
-        const lowerX = FX ? Math.min(mst ? 0.7 : 0.62, lower + 0.3 * sq + (mst ? 0.62 : 0.3) * chk) : lower;   // the drawn lower lid (cheek/squint push it up)
+        const lowerX = FX ? Math.min(FX.lowMax ?? 1, mst ? 0.7 : 0.62, lower + 0.3 * sq + (mst ? 0.62 : 0.3) * chk) : lower;   // the drawn lower lid (cheek/squint push it up)
         const lowRy = 22 + 9 * sq;                                                     // a tightened lower lid is flatter (tense)
         const lidAng = -side * F.lid[1] * 0.9;
         const sy = k * es * (almond ? 0.72 : deep ? 0.85 : 1);
@@ -2011,9 +2154,14 @@ export const Person: React.FC<PersonProps> = ({
         const gzShut = cover + Math.max(0, (60 * lowerX - 1) / 42);
         const gzLid0 = gzOn ? 1 - Math.max(0, Math.min(1, (gzShut - 0.2) / 0.2)) : 0, gzLid = gzLid0 * gzLid0 * (3 - 2 * gzLid0);
         const gsx = (gzS * 8 + (gzS !== 0 ? Math.max(-1, Math.min(1, (lookX - gazeSide) * 4)) * Math.abs(gzS) : 0)) * gzLid, gsy = (gzV < 0 ? gzV * 5 : 0) * gzLid;
-        const gzShow = gzOn && (Math.abs(gsx) > 0.05 || gsy < -0.05);
+        // the raised lid inside the eye (opt-in `raiseIn`): the opening grows upward and a little white shows over the dark eye
+        const upIn = FX?.raiseIn ? Math.min(1, (FX.lidRaise ?? 0) * 1.3) * Math.max(0, 1 - cover / 0.14) : 0;
+        const gzShow = (gzOn && (Math.abs(gsx) > 0.05 || gsy < -0.05)) || (upIn > 0.02 && !fc.blind);
         // the lid that follows a look DOWN fades the same way: a lid that is already half shut is left exactly as it was
-        const coverR = gzV > 0 && gz <= 0 ? Math.min(0.8, cover + 0.17 * gzV * gzLid) : cover;
+        // (with `life="own"` that lid stops at 0.06 of the eye: a look down is the eye and the head going down, not a sleepy lid. A lid the scene typed stays)
+        const coverR = gzV > 0 && gz <= 0 ? (styleCtx.lifeLook === 'own' ? Math.max(cover, Math.min(0.06, cover + 0.17 * gzV * gzLid)) : Math.min(0.8, cover + 0.17 * gzV * gzLid)) : cover;
+        const lidBow = 15 * Math.max(0, 1 - coverR / 0.6);
+        if (probe) eyeSeen[side < 0 ? 0 : 1] = [Math.round(coverG * 1000) / 1000, Math.round(lowerX * 1000) / 1000];
         return (
           <g key={side}>
             {deep && <path d={`M ${ex - 26} ${cy2 - 14} Q ${ex} ${cy2 - 34} ${ex + 26} ${cy2 - 14}`} fill="none" stroke={look.skinShade} strokeWidth={9} strokeLinecap="round" />}
@@ -2026,8 +2174,8 @@ export const Person: React.FC<PersonProps> = ({
               <clipPath id={`${uid}sbl${side}`}><ellipse cx={0} cy={0} rx={19.5} ry={23.5} /></clipPath>
               {gzShow ? (
                 <>
-                  <clipPath id={`${uid}sbg${side}`}><ellipse cx={0} cy={0} rx={16.1} ry={20.1} /></clipPath>
-                  <ellipse cx={0} cy={0} rx={16} ry={20} fill="#FBF6EC" stroke="#2A1A12" strokeWidth={2} />
+                  <clipPath id={`${uid}sbg${side}`}><ellipse cx={0} cy={0 - 3 * upIn} rx={16.1} ry={20.1 + 3.4 * upIn} /></clipPath>
+                  <ellipse cx={0} cy={0 - 3 * upIn} rx={16} ry={20 + 3.4 * upIn} fill="#FBF6EC" stroke="#2A1A12" strokeWidth={2 + 1.6 * upIn} />
                   <g clipPath={`url(#${uid}sbg${side})`}>
                     <ellipse cx={gsx} cy={gsy} rx={17} ry={21} fill="#2A1A12" />
                     <circle cx={5 + gsx * 0.55} cy={-7 + gsy * 0.55} r={6.5 * (0.45 + 0.55 * (fc.shine ?? 1)) * (1 + 0.32 * wet)} fill="#fff" opacity={0.55 + 0.45 * (fc.shine ?? 1)} />
@@ -2047,14 +2195,18 @@ export const Person: React.FC<PersonProps> = ({
               {(fc.lashes ?? 0) > 0 && !styleCtx.noLashes && coverR < 0.5 && <path d={`M ${side * 13} -15 L ${side * 23} -22 M ${side * 16.5} -8 L ${side * 26} -12`} fill="none" stroke={INK} strokeWidth={3.6 / Math.max(0.5, sy)} strokeLinecap="round" opacity={fc.lashes} />}
               {(coverR > 0.02 || lowerX > 0.02) && (
                 <g clipPath={`url(#${uid}sbl${side})`}>
-                  {coverR > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + coverR * 42} fill={look.skin} />
+                  {coverR > 0.02 && FX?.lidMax !== undefined ? <g transform={`rotate(${lidAng})`}>
+                    {/* the life engine: a resting lid is ROUND like the eye under it (a straight edge cut the eye into a square); it flattens as it closes */}
+                    <path d={`M -30 -60 H 30 V ${-21 + coverR * 42 + lidBow} Q 0 ${-21 + coverR * 42 - lidBow} -30 ${-21 + coverR * 42 + lidBow} Z`} fill={look.skin} />
+                    <path d={`M -30 ${-21 + coverR * 42 + lidBow} Q 0 ${-21 + coverR * 42 - lidBow} 30 ${-21 + coverR * 42 + lidBow}`} fill="none" stroke={INK} strokeWidth={5 / Math.max(0.5, sy)} /></g>
+                  : coverR > 0.02 && <g transform={`rotate(${lidAng})`}><rect x={-30} y={-60} width={60} height={60 - 21 + coverR * 42} fill={look.skin} />
                     <line x1={-24} x2={24} y1={-21 + coverR * 42} y2={-21 + coverR * 42} stroke={INK} strokeWidth={5 / Math.max(0.5, sy)} /></g>}
                   {lowerX > 0.02 && <ellipse cx={0} cy={21 + lowRy - lowerX * 60} rx={26} ry={lowRy} fill={look.skin} stroke={INK} strokeWidth={4} />}
                 </g>
               )}
             </g>
             )}
-            {(FX?.lidRaise ?? 0) > 0.02 && !closedArc && !happyArc && bsE > 0.5 && (() => {
+            {(FX?.lidRaise ?? 0) > 0.02 && !FX?.raiseIn && !closedArc && !happyArc && bsE > 0.5 && (() => {
               // AU5 (MASTERY): the upper lid pulls up past the iris — a sliver of eye-white above the dark eye, lid line above it
               const lr = FX!.lidRaise!, ey = py2 - 20 * k * es * bsE, ew = 16 * k * es, op = Math.min(1, lr * 1.6);
               return <g>
@@ -3361,6 +3513,22 @@ export const Person: React.FC<PersonProps> = ({
   const faceTr = yf ? `translate(${yf.faceTx.toFixed(2)} ${pitch * 24}) scale(${yf.faceGx.toFixed(3)} 1)` : tq ? `translate(${turn * 68} ${pitch * 24}) scale(${1 - 0.3 * tqA} 1)` : `translate(${turn * 42} ${pitch * 24}) scale(${1 - 0.18 * Math.abs(turn)} 1)`;
   const tqProfile = physEyes ? 0 : smooth((tqA - 0.62) / 0.38);
 
+  // THE FAR BLUSH AND BROW ON A WIDE TURN (stage 2, 2026-12-25). On a turned head the far cheek and brow slid past the edge of the
+  // face and lay on the hair as a dark patch (a girl who looks far to the side). With the grown face (`faceLook: 'grown'`, the
+  // people of 2027) they are painted on the skin UNDER the hair and stay inside the skull, so the hair covers what is out of view.
+  const browsUnder = styleCtx.faceLook === 'grown' && !yf && !hb && faceStyle !== 'classic';
+  const cheeksArt = () => <>
+    <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
+    <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
+  </>;
+  const browsArt = () => (physEyes ? (<>
+    {eyeVis(-1) && <g transform={physBrowT(-1)}>{brow(-1, F.bl)}</g>}
+    {eyeVis(1) && <g transform={physBrowT(1)}>{brow(1, F.br)}</g>}
+  </>) : (<>
+    {brow(-1, F.bl)}
+    {brow(1, F.br)}
+  </>));
+
   // the BACK-VIEW art of the head (hair by style, klobuk, beard tufts). `ears` = the two ears at the edges of a plain back view.
   const backHeadArt = (ears: boolean) => (<>
           {look.head === 'klobuk' && (
@@ -3496,7 +3664,7 @@ export const Person: React.FC<PersonProps> = ({
   if (layer === 'arms') {
     return (
       <g transform={`translate(${x} ${y}) scale(${(flip ? -1 : 1) * scale} ${scale})`} opacity={opacity}>
-        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{spNaz()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), brear: look.beardRear ?? 'none', mirL: !!trueHand?.l?.mirror, mirR: !!trueHand?.r?.mirror, palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
+        <g transform={`translate(0 ${bob + (hangK > 0 ? hangDrop : 0)}) rotate(${sway})`} {...pt('body')}>{!armsBehind?.l && arm(armL, SL, -1)}{!armsBehind?.r && arm(armR, SR, 1)}{spNaz()}{probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), brear: look.beardRear ?? 'none', mirL: !!trueHand?.l?.mirror, mirR: !!trueHand?.r?.mirror, palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid, bl: F.bl, br: F.br, mo: mouthOpen, vis: viseme ?? null, bth: breath, sw: sway, bob, holy: null, ...probeInfo}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}</g>
       </g>
     );
   }
@@ -3513,7 +3681,7 @@ export const Person: React.FC<PersonProps> = ({
           {!back && (yOn && yf ? <><clipPath id={`${uid}yvf`}><polygon points={hairCut(yf, yPhi, true)} /></clipPath><g clipPath={`url(#${uid}yvf)`}><g transform={`scale(${(yb ?? yf).bodyW.toFixed(3)} 1)`}>{veilBack()}</g></g></> : veilBack())}
         </g>
         {clothTails()}
-        {spW('feet', hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : strideHem || (robeStride && feetOv) ? <g transform={`rotate(${-sway}) translate(0 ${-bob})`}>{feet()}</g> : yb && (look.short || look.modern || look.kilt) ? <g transform={`translate(${(yb.s * 12 * Math.abs(Math.sin(yb.rad))).toFixed(1)} 0) scale(${(feetOv ? 1 : Math.max(0.5, Math.abs(Math.cos(yb.rad)))).toFixed(3)} 1)`}>{feet()}</g> : feet())}
+        {spW('feet', jointed ? <g transform={`rotate(${-sway}) translate(${(yb ? yb.s * 12 * Math.abs(Math.sin(yb.rad)) : 0).toFixed(1)} ${-bob})`}>{feet()}</g> : hangK > 0 ? <g transform={`translate(0 ${-hangLift})`}>{feet()}</g> : strideHem || (robeStride && feetOv) ? <g transform={`rotate(${-sway}) translate(0 ${-bob})`}>{feet()}</g> : yb && (look.short || look.modern || look.kilt) ? <g transform={`translate(${(yb.s * 12 * Math.abs(Math.sin(yb.rad))).toFixed(1)} 0) scale(${(feetOv ? 1 : Math.max(0.5, Math.abs(Math.cos(yb.rad)))).toFixed(3)} 1)`}>{feet()}</g> : feet())}
         {armsBehind?.l && arm(armL, SL, -1)}
         {armsBehind?.r && arm(armR, SR, 1)}
         {yawBehindL && arm(armL, SL, -1)}
@@ -3521,8 +3689,8 @@ export const Person: React.FC<PersonProps> = ({
         {clothBands && clothSkirt
           ? <g transform={`scale(${build * (yb ? yb.bodyW : 1)} ${breathScale})`}><SkirtWarp sk={clothRows ?? clothSkirt} id={`${uid}cw`}>{body()}</SkirtWarp></g>
           : spW('body', <g transform={`translate(0 -430) skewX(${hemSway}) translate(0 430) scale(${build * (yb ? yb.bodyW : 1)} ${breathScale})`}>{body()}</g>)}
-        {armsBehind?.l && arm(armL, SL, -1, 'upper')}
-        {armsBehind?.r && arm(armR, SR, 1, 'upper')}
+        {armsBehind?.l && armsBehind.l !== 'fore' && arm(armL, SL, -1, 'upper')}
+        {armsBehind?.r && armsBehind.r !== 'fore' && arm(armR, SR, 1, 'upper')}
         {(hb || yOn) && !(look.head === 'headcloth' || look.head === 'mantle') && <g transform={`rotate(${headTilt} 0 -430) ${lift} ${headT}`}>{yOn && yf ? <g clipPath={`url(#${uid}yc)`}><g transform={`scale(${(yb ?? yf).bodyW.toFixed(3)} 1)`}>{veilBack()}</g></g> : veilBack()}</g>}
         {neckLen > 0 && !look.kilt && (
           <g transform={spF ? spF.chestMatrix : undefined}>
@@ -3585,6 +3753,7 @@ export const Person: React.FC<PersonProps> = ({
           {yProf && <clipPath id={`${uid}yfc`}><circle cx={0} cy={HY} r={HR - 3} /><path d={yProf.fill} /></clipPath>}
           {!hb && (<>
           {F.x && (F.x.foreheadH || F.x.foreheadC) ? <g clipPath={yProf ? `url(#${uid}yfc)` : undefined}><g transform={faceTr}>{skinLines(F.x, 'forehead')}</g></g> : null}
+          {browsUnder && <g clipPath={`url(#${uid}head)`}><g transform={faceTr}>{cheeksArt()}{F.x && (F.x.glabella || F.x.noseWrinkle) ? skinLines(F.x, 'mid') : null}{browsArt()}</g></g>}
           {tq && tqA > 0.3 && !physEyes && (look.hairStyle === 'short' || look.hairStyle === 'baldSides') ? (
             // 3/4: the temple hair on the FACE side turns out of view (it would collide with the nose and cheek)
             <>
@@ -3607,10 +3776,9 @@ export const Person: React.FC<PersonProps> = ({
           {(!yf || yf.beardOn) && <g clipPath={yf && yf.a > 10 ? `url(#${uid}ybh)` : undefined}><g clipPath={yf && yf.a > 40 ? `url(#${uid}ybd)` : undefined}><g transform={yf && yf.a > 40 ? `translate(${yf.beardPivot.toFixed(1)} ${(yJaw * 7 * yf.p).toFixed(2)}) scale(${yf.beardK.toFixed(3)} 1) translate(${(-yf.beardPivot).toFixed(1)} 0)` : undefined}><g transform={look.face?.clean ? `rotate(${beardSway} 0 -452)` : tq ? `translate(${turn * 30} 0) translate(${turn * 30} ${HY}) scale(${1 - 0.14 * tqA} 1) translate(${-turn * 30} ${-HY}) rotate(${beardSway} 0 -452)` : `translate(${turn * 16} 0) rotate(${beardSway} 0 -452)`}>{beard()}</g></g></g></g>}
           <g clipPath={yProf ? `url(#${uid}yfc)` : undefined}><g transform={faceTr}>
           {/* cheeks */}
-          <ellipse cx={-72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
-          <ellipse cx={72} cy={HY + (faceStyle === 'classic' ? 40 : 36)} rx={faceStyle === 'classic' ? 18 : 24} ry={faceStyle === 'classic' ? 10 : 14} fill="#EE8E7C" opacity={(faceStyle === 'classic' ? 0.35 : look.beard && look.beard !== 'none' ? 0.24 : 0.5) * (look.face?.blush ?? 1)} />
+          {!browsUnder && cheeksArt()}
           {F.x && faceFolds(F.x)}
-          {F.x && (F.x.glabella || F.x.noseWrinkle) ? skinLines(F.x, 'mid') : null}
+          {!browsUnder && F.x && (F.x.glabella || F.x.noseWrinkle) ? skinLines(F.x, 'mid') : null}
           {look.face?.clean ? (<>{cleanLip()}{cleanStache()}{mouth()}</>) : (<>{mouth()}{mustache()}</>)}
           {physEyes ? (<>
             {eyeVis(-1) && <g transform={physEyeT(-1)}>{eye(-46, -1)}</g>}
@@ -3657,13 +3825,7 @@ export const Person: React.FC<PersonProps> = ({
           })()}
           {look.face?.hollow && !look.face?.hollowSoft && [-1, 1].map((sd) => <path key={`hc${sd}`} d={`M ${sd * 84} ${HY + 14} Q ${sd * 70} ${HY + 44} ${sd * 80} ${HY + 72}`} fill="none" stroke={look.skinShade} strokeWidth={7} strokeLinecap="round" />)}
           {look.face?.hollow && look.face?.hollowSoft && [-1, 1].map((sd) => <ellipse key={`hs${sd}`} cx={sd * 74} cy={HY + 44} rx={16} ry={30} fill={look.skinShade} opacity={0.38} style={{filter: 'blur(7px)'}} />)}
-          {physEyes ? (<>
-            {eyeVis(-1) && <g transform={physBrowT(-1)}>{brow(-1, F.bl)}</g>}
-            {eyeVis(1) && <g transform={physBrowT(1)}>{brow(1, F.br)}</g>}
-          </>) : (<>
-          {brow(-1, F.bl)}
-          {brow(1, F.br)}
-          </>)}
+          {!browsUnder && browsArt()}
           {knit > 0.02 && <path d={`M -7 ${HY - 64} Q -9 ${HY - 56} -7 ${HY - 48} M 7 ${HY - 64} Q 9 ${HY - 56} 7 ${HY - 48}`} fill="none" stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" opacity={knit * 0.55} />}
           {/* turned past the far eye: tears, flush and sweat on the hidden side of the face are not drawn (Ultra T11) */}
           {yf && yf.a > 48 && yf.a < 132 ? <><clipPath id={`${uid}yfx`}><rect x={yf.s < 0 ? -20 : -400} y={HY - 300} width={420} height={600} /></clipPath><g clipPath={`url(#${uid}yfx)`}>{faceExtras}</g></> : faceExtras}
@@ -3693,19 +3855,26 @@ export const Person: React.FC<PersonProps> = ({
             {hb && backHeadArt(true)}
             {!(hb && (look.head === 'headcloth' || look.head === 'mantle')) && headwear()}
           </>)}
-          {probe && <RigProbeMarks rid={uid} part="head" info={{back, lx: gazeSide, ly: gazeUpDown, gaze: styleCtx.gazeLook}} pts={{c: [0, HY], r: [HR, HY], t: [0, HY - HR], b: [0, HY + HR]}} />}
+          {probe && <RigProbeMarks rid={uid} part="head" info={{back, lx: gazeSide, ly: gazeUpDown, gaze: styleCtx.gazeLook, bk: blink, ex: gazeSide + sacX, ey: gazeUpDown + sacY, dt: [sacX, sacY], lids: eyeSeen}} pts={{c: [0, HY], r: [HR, HY], t: [0, HY - HR], b: [0, HY + HR]}} />}
         </g>
         {(() => {
           // AUTO beard layering (owner 2026-12-03): long beards fall in front of resting arms; raised hands in front of the chest stay on top.
           if (layer === 'body') return null;
           const hasBeard = !hb && !(yf && yf.a > 25) && !!look.beard && look.beard !== 'none' && beardOverArms !== false;
           const inFront = (A: {H: Pt}) => beardOverArms !== true && A.H[1] < -290 && Math.abs(A.H[0]) < 200;
-          const front0 = armsBehind ? [[armL, SL, -1], [armR, SR, 1]].filter(([, , sd]) => !(sd === -1 ? armsBehind.l : armsBehind.r)) : [[armL, SL, -1], [armR, SR, 1]];
+          const front0 = armsBehind ? [[armL, SL, -1], [armR, SR, 1]].filter(([, , sd]) => { const bh = sd === -1 ? armsBehind.l : armsBehind.r; return !bh || bh === 'fore'; }) : [[armL, SL, -1], [armR, SR, 1]];
           // a far arm that is going behind the body stays in this list while its front copy is still being wiped away
           const front = yf ? front0.filter(([, , sd]) => { const ya = sd === -1 ? yaL : yaR; return !ya || !ya.behind || ya.wipe < 0.995; }) : front0;
           const under = hasBeard ? front.filter(([A]) => !inFront(A as {H: Pt})) : [];
           const over = hasBeard ? front.filter(([A]) => inFront(A as {H: Pt})) : front;
           const draw = (list: unknown[][]) => list.map(([A, S, sd]) => {
+            if ((sd === -1 ? armsBehind?.l : armsBehind?.r) === 'fore') {
+              const id = `${uid}fo${sd === -1 ? 'l' : 'r'}`;
+              // the front copy ends at the elbow, along the robe's own edge, so its inner line runs into the robe's side line (a mask,
+              // not a clip: a clip cuts ink and colour one by one and leaves a hairline)
+              const ey = (A as {E: Pt}).E[1], s1 = sd as number, ed = s1 * (122 * build - 4), far = s1 * 900;
+              return <g key={`fo${sd}`}><mask id={id} maskUnits="userSpaceOnUse" x={-900} y={-1400} width={1800} height={2000}><path d={`M ${-far} -1400 L ${far} -1400 L ${far} ${ey + 6} L ${ed} ${ey + 6} L ${ed} ${ey + 3} L ${-far} ${ey + 3} Z`} fill="#fff" /></mask><g mask={`url(#${id})`}>{arm(A as {E: Pt; H: Pt}, S as Pt, sd as number)}</g></g>;
+            }
             const ya = yf ? (sd === -1 ? yaL : yaR) : null;
             if (!ya || !ya.behind) return arm(A as {E: Pt; H: Pt}, S as Pt, sd as number);
             const cid = `${uid}yaw${sd === -1 ? 'l' : 'r'}`;
@@ -3742,7 +3911,7 @@ export const Person: React.FC<PersonProps> = ({
         })()}
         {look.prayerRope && (pose === 'praying' ? prayerRope([0, -345]) : hold?.l === undefined && armL.H[1] > -330 ? prayerRope(armL.H) : null)}
         {extra && extra({l: armL.H, r: armR.H})}
-        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), brear: look.beardRear ?? 'none', mirL: !!trueHand?.l?.mirror, mirR: !!trueHand?.r?.mirror, palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
+        {probe && <RigProbeMarks rid={uid} part="rig" info={{seed, x, y, scale, flip, back, turn, pitch, tilt, pose, layer, hands: !!handsProp, big, holdL: hold?.l !== undefined, holdR: hold?.r !== undefined, hsL: handKind(-1), hsR: handKind(1), brear: look.beardRear ?? 'none', mirL: !!trueHand?.l?.mirror, mirR: !!trueHand?.r?.mirror, palmL: !!palmOut?.l, palmR: !!palmOut?.r, build, real: armsReal, round: !!roundShoulders, eas: !!elbowsAtSides, nat: armSolve === 'natural', yaw: yf ? yf.deg : undefined, byaw: yb ? yb.deg : undefined, sp: spF ? {b: spF.bDeg, SL: SL0, SR: SR0} : undefined, behindL: !!armsBehind?.l, behindR: !!armsBehind?.r, elb: !!elbowsProp, hang, walking, hideBelow, robe: look.robe, skin: look.skin, beard: look.beard, head: look.head, m: F.m, lid: F.lid, bl: F.bl, br: F.br, mo: mouthOpen, vis: viseme ?? null, bth: breath, sw: sway, bob, holy: null, ...probeInfo}} pts={{SL, SR, EL: armL.E, HL: armL.H, ER: armR.E, HR: armR.H, TL: hands.l, TR: hands.r, foot: [0, 0], hipL: [-(roundShoulders ? 100 : 90) * build, -300], hipR: [(roundShoulders ? 100 : 90) * build, -300], neck: [0, -430]}} />}
         {yOn && yf ? (yCloth && <>{yf.a < 160 && frontDrape(`${uid}yfh`)}{yf.a > 6 && (yClean ? backDrape(`${uid}ycb`, `${uid}yink`) : <g filter={`url(#${uid}yink)`}>{backDrape(`${uid}ycg`)}</g>)}{backDrape(`${uid}yc`)}</>) : (<>
         {hb && (look.head === 'headcloth' || look.head === 'mantle') && backDrape()}
         {!hb && (look.head === 'headcloth' || look.head === 'mantle') && frontDrape()}

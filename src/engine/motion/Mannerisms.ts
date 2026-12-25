@@ -29,8 +29,10 @@
    weight shift), slower (×1.25) and smaller. */
 
 import type {HandKind} from '../../characters/Person';
+import {TRUE_HANDS, type HandPose3} from '../../characters/HandModel';
 import {realRestHands} from '../../characters/Person';
 import {hash01} from './Crowd';
+import {flowCurve} from '../face/faceMath';
 
 export type Vec2 = [number, number];
 export type Side = 'l' | 'r';
@@ -132,7 +134,22 @@ export const MANNERISMS: Record<MannerismName, Def> = {
 
 export type MannerismEvent = {name: MannerismName; at: number; inS: number; hold: number; outS: number; side: Side};
 export type MannerismPlan = {events: MannerismEvent[]; seed: number; holy: boolean; armsReal: boolean; build: number; roundShoulders: boolean;
-  rest?: (t: number) => {l: Vec2; r: Vec2}};
+  rest?: (t: number) => {l: Vec2; r: Vec2};
+  /** opt-in (life engine 2026-12-25): wind-up and overshoot of every hand move, as a share of the move. Absent = as before. */
+  flow?: {antic: number; over: number}};
+/* THE HAND SHAPE ON THE WAY (life engine, stage 2, 2026-12-25; only with `flow`). The shape used to be swapped in one frame (a fist became an
+   open hand between two pictures). With `flow` the fingers change one after another while the arm is at its fastest, so the eye reads one move.
+   Two hands that lie together in front are drawn as hands LAID on each other (their backs to us), not as a fist beside an open palm. */
+const HANG_HAND: HandPose3 = TRUE_HANDS.relaxed;
+const LAID_HAND: HandPose3 = {...TRUE_HANDS.rest, roll: 10};
+const FLOW_HAND: Partial<Record<MannerismName, {d?: HandPose3; o?: HandPose3}>> = {claspFront: {d: LAID_HAND, o: LAID_HAND}, holdWrist: {d: LAID_HAND, o: LAID_HAND}, wringHands: {d: TRUE_HANDS.fist, o: LAID_HAND}};
+const flowHand = (n: MannerismName, k: 'd' | 'o', shape: HandKind | undefined): HandPose3 => FLOW_HAND[n]?.[k] ?? (shape && shape !== 'grip' && shape in TRUE_HANDS ? TRUE_HANDS[shape as keyof typeof TRUE_HANDS] : HANG_HAND);
+/** half the time the fingers need for a change (HandModel FINGER_TIMING: about 9 frames in all) */
+const HALF_CHANGE = 0.15;
+/** with `flow`, a hand takes this much longer to arrive and to leave, and never under FLOW_MIN seconds at tempo 1: the part one can see is then
+ *  15 frames or more (it was 7) */
+export const FLOW_SLOW = 1.6, FLOW_MIN = 0.9;
+export const flowTime = (sec: number, tempo: number) => Math.max(FLOW_MIN, sec * FLOW_SLOW) / Math.min(1.15, tempo);
 
 export type MannerismOpts = {
   seed: number;                     // use the SAME seed as the <Person> (the rest drift matches)
@@ -151,6 +168,9 @@ export type MannerismOpts = {
   rest?: (t: number) => {l: Vec2; r: Vec2};   // a custom rest (e.g. a gesture plan's rest)
   /** other people's events: never do the SAME mannerism while someone near is doing it, or within 1.5 s (no chorus) */
   avoid?: MannerismEvent[];
+  /** opt-in (life engine 2026-12-25): this person's own tempo (divides the moves and the holds) and flow */
+  tempo?: number;
+  flow?: {antic: number; over: number};
 };
 
 const RATE: Record<Situation, number> = {listening: 4, waiting: 5, speaking: 1.5, walking: 1, praying: 2};
@@ -158,7 +178,7 @@ const PHI = 0.6180339887;
 
 /** Plan the mannerisms of ONE person over [from, to]. Deterministic; neighbours (different seeds) never sync. */
 export function mannerismPlan(o: MannerismOpts): MannerismPlan {
-  const holy = !!o.holy, slow = holy ? 1.25 : 1;
+  const holy = !!o.holy, slow = (holy ? 1.25 : 1) / (o.tempo ?? 1);
   const sit = o.situation ?? 'listening';
   const rate = (o.rate ?? RATE[sit]) * (holy ? 0.6 : 1);
   const persona = o.persona ?? [];
@@ -196,7 +216,8 @@ export function mannerismPlan(o: MannerismOpts): MannerismPlan {
     while (k < pool.length - 1 && pick > ws[k]) { pick -= ws[k]; k++; }
     const name = pool[k] ?? names[0];
     const d = MANNERISMS[name];
-    const inS = d.inS * slow, outS = d.outS * slow;
+    const long = !!o.flow && d.kind !== 'head';
+    const inS = long ? flowTime(d.inS, 1 / slow) : d.inS * slow, outS = long ? flowTime(d.outS, 1 / slow) : d.outS * slow;
     const hold = lerp(d.hold[0], d.hold[1], hash01(o.seed, 200 + i)) * slow;
     let at = t;
     // never during a busy window (move it to just after)
@@ -208,13 +229,15 @@ export function mannerismPlan(o: MannerismOpts): MannerismPlan {
     const gap = Math.min(22, Math.max(1.4, -Math.log(1 - 0.92 * hash01(o.seed, 400 + i)) * (60 / Math.max(0.2, rate)) * 0.55));
     t = at + inS + hold + outS + gap;
   }
-  return {events, seed: o.seed, holy, armsReal: !!o.armsReal, build: o.build ?? 1, roundShoulders: !!o.roundShoulders, rest: o.rest};
+  return {events, seed: o.seed, holy, armsReal: !!o.armsReal, build: o.build ?? 1, roundShoulders: !!o.roundShoulders, rest: o.rest, ...(o.flow ? {flow: o.flow} : {})};
 }
 
 export type MannerismFrame = {
   /** undefined when no hand mannerism is running — let the rig draw its own rest */
   hands?: {l: Vec2; r: Vec2};
   handShape?: {l?: HandKind; r?: HandKind};
+  /** only with `plan.flow`: the timed finger changes, for `trueHand` (they win over handShape) */
+  handPlan?: {l?: [number, HandPose3][]; r?: [number, HandPose3][]};
   palmOut?: {l: boolean; r: boolean};
   armsBehind?: {l?: boolean; r?: boolean};
   pitch: number; tilt: number; lookX: number; lookY: number; lean: number; dx: number;
@@ -235,7 +258,8 @@ export function mannerismAt(t: number, plan: MannerismPlan): MannerismFrame {
   const d = MANNERISMS[e.name];
   const s = t - e.at;
   const phase = s < e.inS ? 'in' : s < e.inS + e.hold ? 'hold' : 'out';
-  const u = phase === 'in' ? minJerk(s / e.inS) : phase === 'hold' ? 1 : 1 - minJerk((s - e.inS - e.hold) / e.outS);
+  const go = plan.flow ? (x: number) => flowCurve(x, plan.flow!.antic, plan.flow!.over) : minJerk;
+  const u = phase === 'in' ? go(s / e.inS) : phase === 'hold' ? 1 : 1 - go((s - e.inS - e.hold) / e.outS);
   const h = phase === 'in' ? 0 : phase === 'hold' ? s - e.inS : e.hold;
   const P = d.pose(h, e.hold);
   const k = plan.holy ? 0.85 : 1;
@@ -251,7 +275,7 @@ export function mannerismAt(t: number, plan: MannerismPlan): MannerismFrame {
   const hands = {l: rest.l, r: rest.r} as {l: Vec2; r: Vec2};
   const viaD = m(d.via?.d), viaO = m(d.via?.o);
   // the other hand starts 3 frames later and finishes 3 frames later (staggered — never two hands on the same frame)
-  const lagU = (lagS: number) => phase === 'in' ? minJerk((s - lagS) / e.inS) : phase === 'hold' ? 1 : 1 - minJerk((s - e.inS - e.hold - lagS) / e.outS);
+  const lagU = (lagS: number) => phase === 'in' ? go((s - lagS) / e.inS) : phase === 'hold' ? 1 : 1 - go((s - e.inS - e.hold - lagS) / e.outS);
   const uO = lagU(0.1);
   if (dT) hands[dSide] = viaP(rest[dSide], viaD, dT, u);
   if (oT) hands[oSide] = viaP(rest[oSide], viaO, oT, uO);
@@ -259,6 +283,12 @@ export function mannerismAt(t: number, plan: MannerismPlan): MannerismFrame {
   if (dT && u > 0.45) shape[dSide] = P.dShape;
   if (oT && uO > 0.45) shape[oSide] = P.oShape;
   const behind = d.via && P.behind ? {[dSide]: u > 0.55, [oSide]: !!oT && uO > 0.55} as {l?: boolean; r?: boolean} : undefined;
+  if (plan.flow && !behind) {
+    // the change of shape sits in the middle of the way in and of the way out, where the hand is fastest
+    const way = (k: 'd' | 'o', sh: HandKind | undefined, lag: number): [number, HandPose3][] => { const P1 = flowHand(e.name, k, sh);
+      return [[-1e3, HANG_HAND], [e.at + lag + e.inS * 0.5 - HALF_CHANGE, P1], [e.at + lag + e.inS + e.hold + e.outS * 0.5 - HALF_CHANGE, HANG_HAND]]; };
+    return {...head, hands, handShape: {}, handPlan: {...(dT ? {[dSide]: way('d', P.dShape, 0)} : {}), ...(oT ? {[oSide]: way('o', P.oShape, 0.1)} : {})}, palmOut: {l: false, r: false}, armsBehind: undefined, active: e.name, w: u};
+  }
   return {...head, hands, handShape: shape, palmOut: {l: false, r: false}, armsBehind: behind, active: e.name, w: u};
 }
 

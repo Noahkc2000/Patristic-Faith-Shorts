@@ -377,7 +377,7 @@ export const ActingPerson: React.FC<ActingPersonProps> = ({acting, holy, facing,
   })() : undefined;
   return (
     <g transform={`translate(${x} ${y + o.bodyDy * (p.scale ?? 1)}) rotate(${o.bodyRot}) scale(${o.bodySx} ${o.bodySy}) translate(${-x} ${-y})`}>
-      <Person {...p} {...pinned} t={t}
+      <Person {...p} {...pinned} t={t} probeInfo={{holy: !!holy, ...p.probeInfo}}
         faceParams={facePost ? facePost(face0) : face0}
         faceExtras={<FaceFx fx={fxAdd ? {...A.fx, tears: Math.max(A.fx.tears, fxAdd.tears ?? 0), glisten: Math.max(A.fx.glisten, fxAdd.glisten ?? 0), sweat: holy ? 0 : Math.max(A.fx.sweat, fxAdd.sweat ?? 0), flush: holy ? 0 : Math.max(A.fx.flush, fxAdd.flush ?? 0)} : A.fx} t={t} skinShade={p.look.skinShade} seed={p.seed ?? 0} />}
         headOffset={[(o.headOffset[0] + (headAdd?.[0] ?? 0)) * (p.flip ? -1 : 1), o.headOffset[1] + (headAdd?.[1] ?? 0)]}

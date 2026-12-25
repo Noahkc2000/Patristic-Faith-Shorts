@@ -19,7 +19,8 @@ const SCALE = 0.5;
 const DIR = 'out/qa/golden', NEW = 'out/qa/golden_new', MANIFEST = 'qa/golden/manifest.json';
 // finished Christian-channel videos: three frames each, as fractions of the length (a hook frame, a middle frame, a late frame)
 const VIDEOS = ['ArkCode', 'JonahCode', 'FigVideo', 'PrayerVideo', 'WarVideo', 'TrinityVideo', 'MomentVideo', 'JosephVideoV3', 'ForgiveVideo',
-  'UnforgivableVideo', 'HellVideo', 'WmVideo', 'XmVideo', 'SantaVideo', 'GoliathVideo', 'GoliathVideoV3'];
+  'UnforgivableVideo', 'HellVideo', 'WmVideo', 'XmVideo', 'SantaVideo', 'GoliathVideo', 'GoliathVideoV3',
+  'GoliathVideoV4', 'DanielVideo', 'FurnaceVideo', 'NicholasVideo', 'CanaVideo', 'BaptismVideo'];   // the six newest, added 2026-12-25 (work order 1)
 const FRACS = [0.12, 0.45, 0.8];
 // rig sheets: cheap to render and they exercise many rig options at once
 const SHEETS = [['PoseSheet', 0], ['CharacterSheet', 0], ['FathersSheet', 0], ['BeardLayerTest', 0], ['EyeTurnTest', 30], ['RigUpgradeTest', 30],

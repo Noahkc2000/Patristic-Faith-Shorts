@@ -499,3 +499,70 @@ With it, in the same video:
 To take one look back on one video: `proportion="storybook"`, `face={false}`, `shade={false}`, `shoulders={false}`,
 `rest={false}`, `gaze={false}`, `limbs={false}`, `shoes={false}`, `lashes`. Still OFF and why:
 docs/decisions/PENDING_SWITCHES.md (top) and docs/RULES_CURRENT.md ("Added 2026-12-25").
+
+## People who are alive (life stage, 2026-12-25): ONE life plan a shot
+Measured on nine finished videos: a person on screen did not move at all for 25 % to 72 % of the time, and every video
+had a person frozen for 1.3 to 4 seconds. Faces held one look between two typed cues, nobody listened, everybody moved
+at one tempo, hands hardly talked. The best one, Nicholas (25 %, animated by hand), is the level to reach. Every NEW
+Christian video works on that gap in two layers. No finished video has been built this way yet.
+
+LAYER 1, automatic, comes with `<LampstandStyle people="2027">`:
+- OWN LIFE (`life: 'own'`, src/engine/life/OwnLife.ts): a `<LampRig>` the scene gave no `alive` is not a statue: their own
+  breath tempo, their own blinks, eyes that rest and shift a little, the weight on one leg and a shift now and then.
+  The quiet layer only: no hand, no nod, no look at a place. It is a floor for people who wait, not a replacement for
+  the life plan. `life={false}` on the style turns it off for the whole shot.
+- TELL THE RIG WHO MUST NOT MOVE. It cannot see that a scene turned a person on their back:
+  the DEAD, a statue, a painted figure: `alive={false}` (or `breathe={false}`), for the whole shot, not from the middle;
+  someone who LIES, SLEEPS, SITS or is CARRIED in a turned group: `alive="breath"` (breath, blinks and eyes only).
+  A walk, a kneeling or other typed pose and a held thing get breath, blinks and eyes by themselves. Typed hands stop
+  the weight shift, so praying hands and a hand on a jar stay where they are. `darts={false}` and `weight={false}` do NOT stop own life.
+- Give every person their own `seed`. Two people without a seed move exactly alike.
+- `<BodyActor>` (some kneeling, bowing and sitting plans) has NO own life: type its breath and blinks, and look.
+- A WALKING BARE LEG HAS A KNEE (`legs: 'jointed'`): thigh, knee, shin, and the shoe rolls from heel to toe. Standing,
+  kneeling and sitting legs are the legs of before. Only under a short tunic; a kilt keeps its own legs.
+- From behind, free arms do not hang as twins (comes with `rest: 'calm'`). The crowd kit draws the people of 2027.
+- Never switch blinks or the weight off by hand to make room for typed acting (`life={{blink: 0}}`): in Baptism that left
+  nobody blinking. Type the acting; the plan and the own life are added round it.
+
+LAYER 2, ONE LIFE PLAN A SHOT, for every shot with people (src/engine/life, `shotLife`):
+```ts
+import {shotLife, soloLife, lifeCard, cardFor} from '../engine/life';
+const L = shotLife({from: tl.at('phrase'), until: tl.at('next phrase'),
+  people: {a: {seed: 7, card: 'youth', facing: 1, at: [faceX, faceY]},        // `at` = where the FACE is on screen
+           b: {seed: 12, card: 'elder', facing: -1, at: [x, y], nod: [5.9]},
+           c: {seed: 3, card: 'mother', at: [x, y], look: [[4.6, 'b']]}},
+  turns: [{who: 'a', words, cues, stress: ['Lord']}],                         // the person whose OWN words are heard
+  narration: {words}, focus: [[0, 'a']], events: [{t: 2.6, at: [x, y], big: true}], quiet: [[t0, t1]]});
+<LampRig {...MAN} t={t} seed={7} x y scale turn={0.15} alive={L.a} />           // a base turn of 0 to 0.3 with `alive`
+```
+- Each person gets a PERSONALITY CARD: 'plain' | 'elder' | 'youth' | 'child' | 'king' | 'servant' | 'soldier' | 'mother'
+  | 'scholar' | 'labourer', or `cardFor({seed, age, sex})`, or `lifeCard('elder', {tempo: 0.8})`. The card sets tempo,
+  size of movement, how often the hands talk, how directly they look, blinks, how fast they react, restlessness, how
+  they listen. Two people in one shot never get the same card AND the same seed family: `L.$check` warns ALIKE.
+- The plan gives: a face that changes a little between cues, eyes that look away and come back, listeners who answer
+  the speaker a few frames later ONE AFTER ANOTHER (never all on one frame), a nod after the thought lands, a talking
+  hand on the stressed word, a weight shift at a new thought. Print `L.$report()` once and read it: does the timetable
+  tell a small human story? Tune the SPEC (cards, looks, focus, events, nod, quiet), never the engine.
+- `seenAt`: someone NEARER THE CAMERA is lower on the screen but not lower in the world. Give that person
+  `seenAt: [x, y]` at the looker's eye height, or the looker stares down at them under heavy lids.
+- `back: true` for a person seen from behind (no hand habit is drawn; breath, tilt, weight and arms carry them).
+- `nod: [seconds]` asks for a nod (it waits until the eyes are back from a look down). `does: [[second, 'handOnChest']]`
+  asks for ONE small thing of the hands at that moment. A sentence under 3.5 s gets one held gesture, never a pumping hand.
+- Leave room: a talking hand must not cross the person beside the speaker, and nobody may cover a holy figure's hand.
+- CHRIST AND THE SAINTS: `holy: true`. The engine clamps them to calm after every card: eyes open and near the middle,
+  the head carries the look slowly, whole soft blinks (8 to 12 a minute), no startle, no fidget, no nod on every
+  phrase, no teeth, a gentle smile at most, ONE slow gesture a sentence that is held. A named prayer, grief or awe may
+  lower the lids. The guard covers the PLAN only: a `turn`, `viseme` or `performance` typed on the figure is not guarded.
+  Look at every holy face at full size.
+- THE MOUTH RULE is guarded in the plan: nothing it adds opens the mouth of a person without a `turn`. A `viseme` the
+  scene types on a listener is not stopped: never type one.
+- A WALK on the grown body: `maxStep: LAMP_STEP_2027` on each leg of `planRoute({legs: [{to, style, maxStep}]})`
+  (172 = 0.43 m; 150 shuffles, 186 over-reaches). Per walk, not a default: a child, an old person or a heavy load steps shorter.
+  In a short tunic the thigh can show beside the hem for a few frames: look at the walk at full size.
+- CLOTH (`cloth=`) only where the cloth is the subject (wind, a run, a fall). In a calm walk nobody sees it on a phone.
+  Never give the cloth track `feet`: the skirt buckles.
+- THE CHECK (checklist step E2L): probe the draft at every frame, then `python tools/qa_life.py <probe> --name <video>
+  --words src/data/<video>_words.json --json out/qa/life/<video>_life.json`. Read the DEAD, LOW and TOO BUSY rows, open
+  the worst hold it names and LOOK. The opposite fault is as bad: nothing twitchy, nothing busy, a few clear moves with
+  rests between. The score is a warning. The picture decides. DONE in the checklist only means the check was run.
+Still OFF and why: docs/decisions/PENDING_SWITCHES.md (top) and docs/RULES_CURRENT.md ("Added 2026-12-25 (life stage 2)").

@@ -50,6 +50,10 @@ export type BreathPlan = {
   holds?: [number, number][];
   /** multiply chest amplitude (holy figures 0.8: dignified) */
   amount?: number;
+  /** opt-in (life engine 2026-12-25): multiply the quiet-breathing RATE (this person's own tempo; default 1) */
+  rateScale?: number;
+  /** opt-in (life engine 2026-12-25): multiply how deep the breath is, chest drawing included (an elder 0.75; default 1) */
+  depth?: number;
   until?: number;
 };
 export type BreathFrame = {fill: number; chest: number; head: number; mouth: number; nostril: number; phase: 'in' | 'out' | 'hold' | 'speech'};
@@ -57,20 +61,20 @@ export type BreathFrame = {fill: number; chest: number; head: number; mouth: num
 const modeAt = (m: [number, BreathMode][] | undefined, t: number): BreathMode => { let r: BreathMode = 'calm'; for (const [s, k] of m ?? []) if (s <= t) r = k; return r; };
 
 export function makeBreathTrack(plan: BreathPlan) {
-  const seed = String(plan.seed), until = plan.until ?? 180, amount = plan.amount ?? 1;
+  const seed = String(plan.seed), until = plan.until ?? 180, amount = plan.amount ?? 1, rateK = plan.rateScale ?? 1, depthK = plan.depth ?? 1;
   // 1. quiet-breathing cycle starts (irregular: each cycle ±12 %)
   const cyc: {t: number; len: number; mode: BreathMode}[] = [];
   let t0 = -rand01(seed, 'ph') * 4, i = 0;
   while (t0 < until && i < 4000) {
     const m = modeAt(plan.modes, Math.max(0, t0)), P = BREATH_PROFILE[m];
-    const len = randLogNormal(60 / P.bpm, 0.12, seed, 'cy', i++);
+    const len = randLogNormal(60 / (P.bpm * rateK), 0.12, seed, 'cy', i++);
     cyc.push({t: t0, len, mode: m}); t0 += len;
   }
   // 2. speech inhales: [inhale start, phrase start, phrase end, depth]
   const sp = (plan.phrases ?? []).map((p, k) => {
     const L = p.end - p.start;
     const dIn = clamp(0.28 + 0.05 * L, 0.3, 0.6) * (0.9 + 0.2 * rand01(seed, 'si', k));
-    return {a: p.start - 0.05 - dIn, b: p.start - 0.05, c: p.start, e: p.end, depth: clamp(0.55 + 0.12 * L, 0.55, 1)};
+    return {a: p.start - 0.05 - dIn, b: p.start - 0.05, c: p.start, e: p.end, depth: clamp(0.55 + 0.12 * L, 0.55, 1) * depthK};
   });
   const quiet = (t: number) => {
     let c = cyc[0];
@@ -79,7 +83,7 @@ export function makeBreathTrack(plan: BreathPlan) {
     const u = (t - c.t) / c.len;
     let f = u < P.inShare ? easeInOutSine(u / P.inShare) : 1 - easeOutCubic((u - P.inShare) / (1 - P.inShare));
     if (P.catch > 0 && u < P.inShare) f -= P.catch * 0.12 * Math.max(0, Math.sin((u / P.inShare) * Math.PI * 3)) * (u / P.inShare);   // sob hitches
-    return {f: f * P.depth, inhaling: u < P.inShare};
+    return {f: f * P.depth * depthK, inhaling: u < P.inShare};
   };
   const at = (t: number): BreathFrame => {
     let fill: number, phase: BreathFrame['phase'], mouth = 0;

@@ -127,6 +127,9 @@ import {DesignBible} from './characters/DesignBible';
 import {LocomotionTest} from './engine/motion/LocomotionTest';
 import {PeopleUpgradeSheet, PEOPLE_UPGRADE_PAGES} from './sheets/toptier/people/PeopleUpgradeSheet';
 import {LookStage1Sheet} from './sheets/stage1/LookStage1Sheet';
+import {LifeStage2Clip} from './sheets/stage2/LifeStage2Clip';
+import {LifeStage2Walk, LifeStage2Back} from './sheets/stage2/LifeStage2Walk';
+import {LifeEngineTest} from './engine/life/LifeEngineTest';
 import {PeopleDecisionShots, PEOPLE_DECISION_DURATION} from './sheets/toptier/people/PeopleDecisionShots';
 import {ProcessionWalkTest, PROCESSION_WALK_FRAMES} from './sheets/toptier/people/ProcessionWalkTest';
 import {DepthWalkTest, DEPTH_WALK_FRAMES} from './sheets/toptier/people/DepthWalkTest';
@@ -361,6 +364,10 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="LocomotionTest" component={LocomotionTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="PeopleUpgradeSheet" component={PeopleUpgradeSheet} durationInFrames={PEOPLE_UPGRADE_PAGES * 100} fps={FPS} width={W} height={H} />
       <Composition id="LookStage1Sheet" component={LookStage1Sheet} durationInFrames={30} fps={FPS} width={W} height={H} defaultProps={{page: 0, sil: false, blind: false, swap: 0}} />
+      <Composition id="LifeEngineTest" component={LifeEngineTest} durationInFrames={240} fps={FPS} width={W} height={H} defaultProps={{page: 0 as const, plain: false}} />
+      <Composition id="LifeStage2Walk" component={LifeStage2Walk} durationInFrames={150} fps={FPS} width={W} height={H} defaultProps={{view: 'side' as const, who: 'man' as const, label: true}} />
+      <Composition id="LifeStage2Back" component={LifeStage2Back} durationInFrames={60} fps={FPS} width={W} height={H} defaultProps={{now: true}} />
+      <Composition id="LifeStage2Clip" component={LifeStage2Clip} durationInFrames={210} fps={FPS} width={W} height={H} defaultProps={{shot: 1, side: 'both', label: true}} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="ProcessionWalkTest" component={ProcessionWalkTest} durationInFrames={PROCESSION_WALK_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="DepthWalkTest" component={DepthWalkTest} durationInFrames={DEPTH_WALK_FRAMES} fps={FPS} width={W} height={H} />

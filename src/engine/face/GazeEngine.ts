@@ -38,7 +38,7 @@
        facePost={(f) => ({...f, lid: [Math.min(0.95, f.lid[0] + g.lidAdd), f.lid[1], f.lid[2]]})} />
      Feed G.shifts into BlinkModel (`gazeShifts`) so big looks carry their blink.
    ===================================================================================================================== */
-import {clamp, easeInOutSine, lerp, noise1, rand01, randLogNormal, saccadeProfile} from './faceMath';
+import {clamp, easeInOutSine, flowCurve, lerp, noise1, rand01, randLogNormal, saccadeProfile} from './faceMath';
 
 export type XY = [number, number];
 /** a gaze target: look units (facing-relative, y + = down), optionally with a distance in metres (vergence) */
@@ -53,7 +53,18 @@ export type GazeMode =
   | 'stare'    // locked on the target: no micro-saccades (terror, stunned, the miracle)
   | 'down'     // reading / looking at the hands or an object below: small reading saccades
   | 'lowered'; // eyes cast DOWN and held (shame, a bowed head, grief): almost still, a slow drift, a little to one side (Ultra T11)
-export type GazeSegment = [number, GazeMode, {target?: GazeTarget | string; side?: -1 | 1; amp?: number}?];
+export type GazeSegment = [number, GazeMode, {target?: GazeTarget | string; side?: -1 | 1; amp?: number;
+  /** opt-in (life engine 2026-12-25): where the HEAD goes with this look, in look units (absolute, not a share) */
+  headTo?: XY}?];
+/** opt-in (life engine 2026-12-25): this person's own way of moving the head */
+export type HeadStyle = {
+  /** divides the length of every head move (0.7 slow … 1.4 quick) */
+  tempo: number;
+  /** wind-up and overshoot as a share of the move (holy: 0 and at most 0.03) */
+  antic: number; over: number;
+  /** frames the head starts after the eyes (default 2) */
+  lag?: number;
+};
 
 export type GazePlan = {
   seed: string | number;
@@ -69,13 +80,18 @@ export type GazePlan = {
   holy?: boolean;
   /** 1 = normal head share; 0 = eyes only (a still icon-like figure); 1.5 = a head-led, animated person */
   headShare?: number;
+  /** opt-in (life engine 2026-12-25): the head moves in this person's own tempo and flow; moves add up, so a look that comes
+   *  in the middle of a head turn never stops it. Absent = as before. */
+  headStyle?: HeadStyle;
+  /** opt-in (life engine 2026-12-25): looks over 4° take this many times longer (holy eyes glide, they never dart). Default 1. */
+  eyeSlow?: number;
   degPerLook?: number;
   degPerTurn?: number;
   degPerPitch?: number;
   until?: number;
 };
 
-type Fix = {t: number; g: XY; dist: number; micro: boolean; mode: GazeMode; head?: number};
+type Fix = {t: number; g: XY; dist: number; micro: boolean; mode: GazeMode; head?: number; headTo?: XY};
 export type GazeShift = {t: number; deg: number; head: boolean};
 
 const tgt = (plan: GazePlan, v: GazeTarget | string | undefined, fallback: XY = [0, 0]): {g: XY; dist: number} => {
@@ -108,12 +124,13 @@ function buildFixations(plan: GazePlan): Fix[] {
     const T = tgt(plan, o.target);
     const sd = o.side ?? side, amp = (o.amp ?? 1) * small;
     let k = 0;
+    const firstFix = fx.length;
     const face = (j: number): XY => {
       // a person's face: two eyes and the mouth (≈ 2–4° apart at conversation distance)
       const r = rand01(seed, 'fp', b, j);
       return r < 0.38 ? [T.g[0] - 0.035, T.g[1] - 0.02] : r < 0.76 ? [T.g[0] + 0.035, T.g[1] - 0.02] : [T.g[0], T.g[1] + 0.05];
     };
-    const push = (tt: number, g: XY, m: GazeMode, micro = true, dist = T.dist) => { if (tt < tEnd) fx.push({t: tt, g, dist, micro, mode: m}); };
+    const push = (tt: number, g: XY, m: GazeMode, micro = true, dist = T.dist) => { if (tt < tEnd) fx.push({t: tt, g, dist, micro, mode: m, ...(o.headTo && fx.length === firstFix ? {headTo: o.headTo} : {})}); };
     if (mode === 'stare') { push(t, T.g, mode, false); continue; }
     if (mode === 'speak') {
       const ph = (plan.phrases ?? []).filter((p) => p.end > t && p.start < tEnd);
@@ -218,23 +235,31 @@ export function makeGazeTrack(plan: GazePlan) {
   const shifts: GazeShift[] = [];
   let cur: XY = raw.length ? raw[0].g : [0, 0];
   let headCur: XY = [0, 0];
+  const HS = plan.headStyle, eyeSlow = plan.eyeSlow ?? 1;
+  const hms: {t: number; d: XY; dur: number}[] = [];
   raw.forEach((f, i) => {
     const dx = (f.g[0] - cur[0]) * dL, dy = (f.g[1] - cur[1]) * dL;
     const deg = Math.hypot(dx, dy);
     if (i > 0 && deg < 0.3) return;
     const share = clamp((f.head ?? headShareFor(deg)) * hs, 0, 0.95);
     // head aims at a fraction of the NEW gaze position (it keeps part of what it already had for small shifts)
-    const headTo: XY = deg < 15 && f.head === undefined ? headCur : [headCur[0] + (f.g[0] - headCur[0]) * share * 1.0, headCur[1] + (f.g[1] - headCur[1]) * share * 0.7];
+    const headTo: XY = f.headTo ? f.headTo : deg < 15 && f.head === undefined ? headCur : [headCur[0] + (f.g[0] - headCur[0]) * share * 1.0, headCur[1] + (f.g[1] - headCur[1]) * share * 0.7];
     const headDeg = Math.hypot((headTo[0] - headCur[0]) * dL, (headTo[1] - headCur[1]) * dL);
     const headDur = (200 + 4 * headDeg) / 1000 * (plan.holy ? 1.3 : 1);
-    if (deg > 20 && i > 0) {
+    if (HS && headDeg > 0.05) {
+      // a turn of 30° takes about 19 frames at tempo 1 (14 to 23 in life); a holy one 45 frames at most and never over ~1° a frame
+      const sec = plan.holy ? Math.max(0.8, (1.5 * headDeg) / fps) : (0.44 + 0.0075 * headDeg) / HS.tempo;
+      hms.push({t: i === 0 ? -1e6 : f.t + (HS.lag ?? 2) / fps, d: [headTo[0] - headCur[0], headTo[1] - headCur[1]], dur: sec});
+    }
+    const slow = deg > 4 ? eyeSlow : 1;
+    if (deg > 20 && i > 0 && slow === 1) {
       const u = 0.92;
       const mid: XY = [lerp(cur[0], f.g[0], u), lerp(cur[1], f.g[1], u)];
       mv.push({t: f.t, from: cur, to: mid, dur: saccadeDuration(deg * u), headTo, headDur, dist: f.dist, micro: f.micro, mode: f.mode});
       const tc = f.t + 0.12 + rand01(seed, 'corr', i) * 0.06;
       mv.push({t: tc, from: mid, to: f.g, dur: saccadeDuration(deg * (1 - u)), headTo, headDur: 0, dist: f.dist, micro: f.micro, mode: f.mode});
     } else {
-      mv.push({t: f.t, from: cur, to: f.g, dur: Math.max(1 / fps, saccadeDuration(deg)), headTo, headDur, dist: f.dist, micro: f.micro, mode: f.mode});
+      mv.push({t: f.t, from: cur, to: f.g, dur: Math.max(1 / fps, saccadeDuration(deg) * slow), headTo, headDur, dist: f.dist, micro: f.micro, mode: f.mode});
     }
     if (i > 0) shifts.push({t: f.t, deg, head: headDeg > 8});
     cur = f.g; headCur = headTo;
@@ -256,7 +281,13 @@ export function makeGazeTrack(plan: GazePlan) {
     }
     // head: eased toward its target, starting ~1 frame after the eye; walk back to the last head move
     let head: XY = [0, 0];
-    {
+    if (HS) {
+      for (const h of hms) {
+        if (h.t > t) break;
+        const u = (t - h.t) / h.dur, k = u >= 1 ? 1 : plan.holy ? easeInOutSine(u) : flowCurve(u, HS.antic, HS.over);
+        head = [head[0] + h.d[0] * k, head[1] + h.d[1] * k];
+      }
+    } else {
       let hPrev: XY = [0, 0];
       for (let j = 0; j <= i; j++) {
         const h = mv[j];

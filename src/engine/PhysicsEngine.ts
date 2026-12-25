@@ -20,6 +20,7 @@
    6 fire/smoke/dust: buoyant thermal particles with curl, flame flicker
    7 camera micro-shake for impacts (3–6 px, damped over 5 frames)
    ===================================================================================================================== */
+import {footRoll} from './motion/FootRoll';
 import {random, useCurrentFrame, useVideoConfig} from 'remotion';
 
 /* ------------------------------------------------ basics ------------------------------------------------ */
@@ -448,11 +449,11 @@ export function plantedStride(t: number, o: {speed?: number; stepsPerSec?: numbe
     const p = (((ph + off) % 1) + 1) % 1;
     if (p < duty) {                                                   // stance: from +H (heel strike) back to −H (toe off) at exactly −speed
       const q = p / duty;
-      return {fwd: H * (1 - 2 * q), lift: 0, pitch: q < 0.12 ? -12 * (1 - q / 0.12) : q > 0.8 ? 18 * ((q - 0.8) / 0.2) : 0, planted: true};
+      return {fwd: H * (1 - 2 * q), lift: 0, pitch: q < 0.12 ? -12 * (1 - q / 0.12) : q > 0.8 ? 18 * ((q - 0.8) / 0.2) : 0, planted: true, ...footRoll(q, false)};
     }
     const q = (p - duty) / (1 - duty);                                 // swing: eased forward, lifted in an arc
     const e = 0.5 - 0.5 * Math.cos(Math.PI * q);
-    return {fwd: H * (-1 + 2 * e), lift: Math.sin(Math.PI * q) * (o.liftH ?? 12), pitch: 10 * Math.sin(Math.PI * q), planted: false};
+    return {fwd: H * (-1 + 2 * e), lift: Math.sin(Math.PI * q) * (o.liftH ?? 12), pitch: 10 * Math.sin(Math.PI * q), planted: false, ...footRoll(q, true)};
   };
   const a = ph * 2 * Math.PI;
   const run = duty < 0.5;

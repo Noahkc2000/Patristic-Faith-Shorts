@@ -66,3 +66,9 @@ owner's word — the planner's QUIET answer is as important as its BUSY answer.
 ## 6. Proof
 The first full video built with every layer: **David vs Goliath v3** (docs/goliath/, 2026-12-18). Use its scenes as the
 worked example once delivered.
+
+## Immersion pass, added 2026-12-25: nobody on screen is a drawing
+Before a shot is called done: every person in it has a life plan (`shotLife` -> `alive=`) or, at the least, the own
+life that comes with `people="2027"` (the dead and people who lie down are told so). A person who stops like a paused
+picture breaks the feeling of being there: that is our judgement, not a measured fact.
+Details: skill apostolic-shorts, "People who are alive"; the by-eye rows: animation-physics PEOPLE_CARD section 6.

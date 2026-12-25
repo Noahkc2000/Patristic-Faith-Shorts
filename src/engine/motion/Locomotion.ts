@@ -19,6 +19,7 @@
    Numbers and sources: docs/research/ULTRA_2026-12/13_LOCOMOTION_RESEARCH.md and 13b_LOCOMOTION_BUILD.md.
    ===================================================================================================================== */
 import {GAIT_STYLES, rigGait, type GaitName, type GaitStyle, type RigGait} from './Gait';
+import {footRoll} from './FootRoll';
 
 const clamp = (x: number, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a: number, b: number, u: number) => a + (b - a) * u;
@@ -312,6 +313,9 @@ export type LocoFoot = {
   /** foot above the ground under the body (rig units, + = up; negative on a lower stair) */ lift: number;
   /** degrees, the rig's own sign: − = toes up (heel strike), + = heel up (push-off) */ pitch: number;
   planted: boolean;
+  /** stage 2 (2026-12-25), read only by the jointed bare leg: a smooth roll of the shoe (degrees, same sign as `pitch`, no jump at
+   *  lift-off or landing) and how much the knee gives (rig units). See FootRoll.ts */
+  tilt?: number; give?: number;
   /** world x of the foot and the ground height there */ world: number; groundH: number;
 };
 export type LocoFrame = {
@@ -345,7 +349,10 @@ function footAt(run: Run, f: 0 | 1, d: number, bodyX: number, bodyH: number, kWa
     const strike = p.dLand < -1e8 || p.dLift > 1e8 && q > 0.5 ? 0 : -12 * (1 - clamp(q / 0.14));
     const rise = p.dLift > 1e8 ? 0 : 20 * clamp((q - 0.78) / 0.22);
     const walkPitch = (run.backward ? -(strike + rise) * 0.5 : strike + rise) * (st.run ? 1.4 : 1) * kWalk;
-    return {fwd: rel(wx(p)), lift: p.h - bodyH, pitch: walkPitch + p.pitch * run.dir * run.facing * 0 + (p.pitch ? p.pitch * run.dir * run.facing : 0), planted: true, world: wx(p), groundH: p.h};
+    // the smooth roll: the first print of a journey starts flat (half-way through its stand), the last one stays flat
+    const len = 2 * st.duty * st.L, q2 = p.dLand < -1e8 ? 0.5 + 0.5 * clamp(p.dLift > 1 ? d / p.dLift : 0) : p.dLift > 1e8 ? Math.min(0.5, (d - p.dLand) / Math.max(1, len)) : q;
+    const roll = footRoll(q2, false), slopeP = p.pitch ? p.pitch * run.dir * run.facing : 0;
+    return {tilt: roll.tilt * (run.backward ? -0.5 : 1) * kWalk + slopeP, give: roll.give * kWalk, fwd: rel(wx(p)), lift: p.h - bodyH, pitch: walkPitch + p.pitch * run.dir * run.facing * 0 + (p.pitch ? p.pitch * run.dir * run.facing : 0), planted: true, world: wx(p), groundH: p.h};
   }
   const n = P[j + 1];
   const q = clamp((d - p.dLift) / Math.max(1e-3, n.dLand - p.dLift));
@@ -356,7 +363,8 @@ function footAt(run: Run, f: 0 | 1, d: number, bodyX: number, bodyH: number, kWa
   const eh = up > 8 ? smooth(q / 0.62) : up < -8 ? smooth((q - 0.4) / 0.6) : ex;
   const arc = Math.sin(Math.PI * q) * st.liftH * (0.35 + 0.65 * kWalk) * (Math.abs(n.x - p.x) < 4 ? 0.6 : 1) + (Math.abs(up) > 8 ? Math.sin(Math.PI * q) * 10 : 0);
   const world = run.x0 + run.dir * lerp(p.x, n.x, ex), gh = lerp(p.h, n.h, eh);
-  return {fwd: rel(world), lift: gh + arc - bodyH, pitch: (run.backward ? -8 : 10) * Math.sin(Math.PI * q) * kWalk * (up > 8 ? 0.3 : 1), planted: false, world, groundH: gh};
+  const roll = footRoll(q, true), rollT = up > 8 && roll.tilt > 0 ? 32 * (1 - smooth(q / 0.4)) : up > 8 ? 0 : roll.tilt;       // up a stair the foot is level before it is put down
+  return {tilt: rollT * (run.backward ? -0.5 : 1) * kWalk + lerp(p.pitch, n.pitch, smooth(q)) * run.dir * run.facing, give: roll.give * kWalk, fwd: rel(world), lift: gh + arc - bodyH, pitch: (run.backward ? -8 : 10) * Math.sin(Math.PI * q) * kWalk * (up > 8 ? 0.3 : 1), planted: false, world, groundH: gh};
 }
 
 function runFrame(route: Route, run: Run, t: number, sideYaw: number): LocoFrame {
@@ -486,7 +494,7 @@ export function locoRig(f: LocoFrame, o: {scale?: number; groundY?: number; orig
     // planted farther off or nearer is seen at its own size: without the last term it crept sideways as the body came on
     // (0.13 px a frame on the first page).
     const half = 52 * (1 - 0.45 * Math.min(1, Math.abs(turn)));
-    const foot = (q: LocoFoot, side: -1 | 1) => { const g = P(q.world); return {fwd: (g.x - b.x) / sb + side * half * (g.scale / sb - 1), dy: (g.y - b.y) / sb, lift: q.lift, pitch: q.pitch * lat, planted: q.planted && f.phase !== 'turn'}; };
+    const foot = (q: LocoFoot, side: -1 | 1) => { const g = P(q.world); return {fwd: (g.x - b.x) / sb + side * half * (g.scale / sb - 1), dy: (g.y - b.y) / sb, lift: q.lift, pitch: q.pitch * lat, planted: q.planted && f.phase !== 'turn', tilt: (q.tilt ?? 0) * Math.abs(lat), give: q.give}; };
     // a free hand hangs about 218 units above the floor: its swing is the picture's own image of a point moved along the
     // route at that height, plus the small rise of a pendulum at both ends
     const hb = P(f.x, 218);
@@ -500,15 +508,15 @@ export function locoRig(f: LocoFrame, o: {scale?: number; groundY?: number; orig
       return [side * dx < 0 ? dx * A : dx, dy < 0 ? dy * (A + (1 - A) * 0.5) : dy];
     };
     const feet = {l: foot(f.l, -1), r: foot(f.r, 1), armL: f.armL * armK, armR: f.armR * armK, swing: {l: swing(f.armL, -1), r: swing(f.armR, 1)},
-      hipBob: f.hipBob, lean: bodyLean * Math.abs(lat), roll: f.sideLean, travel: 1};
+      hipBob: f.hipBob, lean: bodyLean * Math.abs(lat), roll: f.sideLean, travel: 1, side: lat * (1 - f.turning)};
     return {x: b.x, y: b.y - f.h * sb, scale: sb, pitch: f.headPitch + Math.max(0, extra) * 0.012,
       headAdd: [lat * extra * 3.4 * 0.5, Math.abs(extra) * 1.1] as [number, number],
       life: {feet, robeStride: o.robeStride ?? true},
       turn};
   }
   const feet = {
-    l: {fwd: f.l.fwd, lift: f.l.lift, pitch: f.l.pitch, planted: f.l.planted && f.phase !== 'turn'}, r: {fwd: f.r.fwd, lift: f.r.lift, pitch: f.r.pitch, planted: f.r.planted && f.phase !== 'turn'},
-    armL: f.armL * armK, armR: f.armR * armK, hipBob: f.hipBob, lean: bodyLean, roll: f.sideLean, travel: f.facing,
+    l: {fwd: f.l.fwd, lift: f.l.lift, pitch: f.l.pitch, planted: f.l.planted && f.phase !== 'turn', tilt: f.l.tilt, give: f.l.give}, r: {fwd: f.r.fwd, lift: f.r.lift, pitch: f.r.pitch, planted: f.r.planted && f.phase !== 'turn', tilt: f.r.tilt, give: f.r.give},
+    armL: f.armL * armK, armR: f.armR * armK, hipBob: f.hipBob, lean: bodyLean, roll: f.sideLean, travel: f.facing, side: f.facing * (1 - f.turning),
   };
   const base = {x: (o.originX ?? 0) + f.x * s, y: (o.groundY ?? 0) - f.h * s, scale: s, pitch: f.headPitch + Math.max(0, extra) * 0.012,
     headAdd: [f.facing * extra * 3.4 * (o.front ? 0.5 : 1), Math.abs(extra) * 1.1] as [number, number],

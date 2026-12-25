@@ -302,3 +302,23 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   by exact path (report section 10 + the reviewer's files), push, send the owner the three clips it names with one
   sentence each, then START STAGE 3 in the same turn (one lead helper, Fable, background; hand-over = report section 11).
   For the owner, not to do without his word: Baptism has its blinks switched off by hand in 39 places (a finished video).
+- 2026-12-25 about 12:55: STAGE 2 REVIEWED, INSTALLED, COMMITTED. Reviewer verdict INSTALL WITH THESE CHANGES
+  (docs/research/CHARACTERS_2026-12/02_verify.md). Its repairs: own life moved the dead and the sleeping (now
+  alive={false} / breathe={false} = still, new alive="breath" for lying, sleeping, sitting, carried); a typed `joy` gave
+  Christ teeth under a life plan (now no teeth, a gentle smile at most); overclaims reworded; checklist E2L "done" means
+  "was run". Golden after its last edit: PASS, 103 identical, 0 changed, 2 skipped. My own re-run: tsc 0, qa_rig 80/80,
+  qa_cast 110, qa_shotlife 50, qa_face PASS, qa_life 26/26. Skill text installed (5 blocks: apostolic-shorts SKILL and
+  LESSONS, PEOPLE_CARD section 6, face-acting, channel-vision); PEOPLE_CARD section 5 rewritten to stay true.
+  ON by the word now: own life, the walking knee, back-view arms, crowd in the new look. PER SHOT: the life plan
+  (shotLife -> alive=), step 172 per walk (LAMP_STEP_2027), cloth only where it is the subject. Checklist step E2L.
+  HONEST SIZE: not a very great improvement; clear in a person who waits and a side-view walk, modest in a talk.
+  STILL WRONG (for a later drawing stage): thigh shows past a short tunic for some frames; far crowd man pops in size;
+  people the scene lays down must be marked; BodyActor people have no own life; people without a seed move alike; knee
+  hardly shows from the front; chest, back, robes and faces stiff; three hand habits off until redrawn.
+  BLOCKED by auto mode, NOT done another way, waits for the owner by name: a second small edit to CLAUDE.md section F
+  (take "the longer step and cloth ... waiting for the movement stage" out of the still-off list and add a short
+  paragraph "People who are alive"). RULES_CURRENT, the skills and LAMPSTAND_PER_SHOT already say it, so it is in force.
+- STAGE 3 (mouths on the exact sound; physics of bodies and of every object) STARTED right after, one lead helper,
+  Fable, background. Hand-over: 02_LIFE_REPORT.md section 11. WHEN IT REPORTS: same path as stage 2 (look myself,
+  independent Opus-high reviewer, install, commit by exact path, push, send the owner the best before and after),
+  then START STAGE 4 (the bank of picture ideas) in the same turn.

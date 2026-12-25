@@ -21,6 +21,9 @@ STAGES = [('script', 'A. IDEA AND SCRIPT'), ('plan', 'B. PLAN THE PICTURE (no sc
 
 # evidence kinds:  file:<glob>   grep:<glob>::<regex>   row:<file>::<regex with {v}>   look (a person judges)   any:[...]
 #                  story:<video> (the beat sheet PASSES tools/qa_story.py: a file alone is not enough)
+# required:        True | False (only if the video has that thing) | 'grep:...' (required only where that is found: a step that is newer than
+#                  the finished videos is asked of the new ones and stays "not used" on the old ones)
+PEOPLE_2027 = 'grep:src/{v}/**/*.tsx::people="2027"'
 STEPS = [
     # ---------------- A
     ('script', 'A1', 'Pick the idea', 'apostolic-shorts (High-Intrigue standards), memory: broad growth ideas', 'docs/VIDEO_IDEAS_GROWTH_2026-12.md; /engage <idea>', ['file:docs/{v}/research.md', 'file:docs/{v}/script.md'], True,
@@ -107,6 +110,10 @@ STEPS = [
      'look at every evidence picture; with walkers also qa_walk (probe --every 1 over the walk), with touch qa_contact, always qa_fingers'),
     ('qa', 'E2P', 'The people card, head to feet', 'animation-physics (PEOPLE_CARD), real-hands', 'python tools/qa_acting.py out/qa/{c}_probe.json; then part 3 of .claude/skills/animation-physics/references/PEOPLE_CARD.md on a full-size crop of every person at every change of pose', ['look'], True,
      'every WARN of qa_rig (BOARD-TILT, KNEEL-BOX, EMPTY-GRIP, BACK-VIEW, THUMB-OUT, POINT-FINGER), every LOOK line about a cut, and qa_acting (A1, A2, A3, A5, A6) is LOOKED AT as a picture, then fixed or answered in one line; some are false alarms; read the NOTES under the counts too; from behind, mirror only a hand that reaches or holds, never one that hangs'),
+    ('qa', 'E2L', 'Life check: are the people alive?', 'animation-physics (PEOPLE_CARD), body-language',
+     'GL=angle node tools/probe_scene.mjs {c} --every 1 --out out/qa/life/{c}_probe.json; python tools/qa_life.py out/qa/life/{c}_probe.json --name {v} --words src/data/{v}_words.json --json out/qa/life/{v}_life.json',
+     ['file:out/qa/life/{v}_life.json'], PEOPLE_2027,
+     'every shot with people has ONE life plan (shotLife -> alive=); read the rows marked DEAD, LOW and TOO BUSY; open the worst hold the tool names and look at it; DONE here means the check was run, not that the people are alive; it is a warning tool: the picture decides; Christ and the saints stay calm; asked of videos with the people of 2027 (step D1L), an older finished video is not rebuilt for this'),
     ('qa', 'E3', 'All checks in one', 'frame-critic', 'python tools/qa_all.py out/{v}_v1.mp4 --comp {c} --scenes src/{v}/<Scenes>.tsx', ['any:out/qa/{v}*_*.txt'], True, 'fix every FAIL and every real WARN; re-render only the changed frames'),
     ('qa', 'E3C', 'The first cut keeps the person we opened on', 'swipe-stopper', 'python tools/qa_firstcut.py out/qa/{c}_probe.json --words src/data/{v}_words.json --plan docs/{v}/shots.json', ['look'], True,
      'FAIL = the cut leaves the frame-0 person: fix it. NOT MEASURED (a 2D opening, or no cut in the probe) is not a pass: judge the cut by eye. One person = one stage name in every shot'),
@@ -207,14 +214,14 @@ def write_md():
     L = ['# The build checklist: a video from idea to upload', '',
          'Christian channel. Written by `python tools/checklist.py --write-md` from the list inside that tool: change the tool, not this page.',
          'For one video: `python tools/checklist.py <video> --comp <Comp>` prints which steps are DONE, which are MISSING and what comes NEXT.',
-         'A step marked *(if needed)* applies only when the video has that thing. LOOK = only a person can judge it.', '']
+         'A step marked *(if needed)* applies only when the video has that thing. *(new people only)* = needed in every video that says `people="2027"`. LOOK = only a person can judge it.', '']
     for sid, title in STAGES:
         L += [f'## {title}', '', '| # | Step | Load | Run | Leaves behind | Remember |', '|---|---|---|---|---|---|']
         for (st, n, name, skill, tool, evs, req, note) in STEPS:
             if st != sid:
                 continue
             ev = '; '.join('LOOK' if e == 'look' else 'the story check passes' if e.startswith('story:') else 'the review gate passes' if e.startswith('fresh:') else 'every ask closed with proof' if e.startswith('asks:') else '`' + e.split(':', 1)[1].split('::')[0].replace('|', '` or `') + '`' for e in evs)
-            L.append(f"| {n} | {name}{'' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
+            L.append(f"| {n} | {name}{'' if req is True else ' *(new people only)*' if req else ' *(if needed)*'} | {skill} | `{tool}` | {ev} | {note} |")
         L.append('')
     L += ['## Three rules for the whole list', '',
           '1. No scene code before stage B is done. The animatic costs a minute; a wrong shot costs an hour.',
@@ -249,6 +256,8 @@ def main():
             if st != sid:
                 continue
             res = [check(e, a.video, a.comp) for e in evs]
+            if isinstance(req, str):
+                req = bool(check(req, a.video, a.comp)[0])
             if all(r[0] is None for r in res):
                 state = 'LOOK'; look += 1
             elif all(r[0] for r in res if r[0] is not None):

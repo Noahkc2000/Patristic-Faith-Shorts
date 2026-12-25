@@ -143,10 +143,17 @@ function k90(zeta: number): number {
 /** cue: [time s, emotion name or an explicit AU recipe, intensity 0..1 (default 1), options] */
 /** `micro` (s) = a flicker: on, then back to what was. `add` (Ultra T11) = the flicker rides ON TOP of the current face
  *  (a listener's brow flash keeps his smile) instead of replacing it. */
-export type AUCue = [number, string | AURecipe, number?, {posed?: boolean; micro?: number; add?: boolean}?];
+export type AUCue = [number, string | AURecipe, number?, {posed?: boolean; micro?: number; add?: boolean;
+  /** opt-in (life engine 2026-12-25), with `micro`: it comes and goes at the normal speed of a felt face, not as a quick flicker */
+  slow?: boolean}?];
 
 export type AUPlan = {
   fps?: number; seed?: string | number; holy?: boolean; zeal?: boolean; until?: number;
+  /** opt-in (life engine 2026-12-25): the track starts at this second, already settled in its first face (saves work in a late shot) */
+  from?: number;
+  /** opt-in (life engine 2026-12-25): the only stretches in which this face may open the mouth (their own words). Outside them the
+   *  jaw and the lips (AU 10, 25, 26, 27) stay shut, whatever a feeling asks. `[]` = never: a listener. */
+  mouthOnly?: [number, number][];
   /** deliberate (posed) faces move faster and symmetric — use for a performed / social face, not a felt one */
   posed?: boolean;
   /** spontaneous left/right difference, fraction of amplitude (default 0.06; holy ×0.3; posed 0) */
@@ -156,6 +163,8 @@ export type AUPlan = {
   emphasis?: {words: Word[]; stress?: string[]; minGap?: number; amount?: number; nod?: number};
 };
 
+/** the muscles that part the lips or drop the jaw */
+const OPENS = new Set(['10', '25', '26', '27']);
 const STOP = new Set('a an and are as at be but by for from had has have he her his i if in into is it its me my no not of on or our she so that the their them then there they this to was we were what when which who will with you your'.split(' '));
 
 /** pick the stressed words: the listed ones, else the longest content word of each phrase; never closer than minGap s.
@@ -189,7 +198,8 @@ export function stressEvents(words: Word[], o: {stress?: string[]; minGap?: numb
 export function makeAUTrack(cues: AUCue[], plan: AUPlan = {}) {
   const fps = plan.fps ?? 30, seed = String(plan.seed ?? 'au'), holy = !!plan.holy;
   const until = plan.until ?? Math.max(10, ...cues.map((c) => c[0] + 4));
-  const N = Math.ceil(until * fps) + 2;
+  const F0 = plan.from !== undefined ? Math.floor(plan.from * fps) : 0;
+  const N = Math.max(2, Math.ceil(until * fps) + 2 - F0);
   const sorted = [...cues].sort((a, b) => a[0] - b[0]);
   const asymAmt = (plan.posed ? 0 : plan.asym ?? 0.06) * (holy ? 0.3 : 1);
 
@@ -214,6 +224,7 @@ export function makeAUTrack(cues: AUCue[], plan: AUPlan = {}) {
   const targetAt = (ch: string, f: number): number => {
     const t = f / fps;
     let v = 0;
+    if (plan.mouthOnly && OPENS.has(auOf(ch)) && !plan.mouthOnly.some(([a, b]) => t >= a && t <= b)) return 0;
     for (let i = 0; i < sorted.length; i++) {
       const c = sorted[i];
       if (c[0] > t) break;
@@ -226,15 +237,16 @@ export function makeAUTrack(cues: AUCue[], plan: AUPlan = {}) {
   const posedK = plan.posed ? 0.6 : 1;
   // which side lags (0–2 frames) — a living face's halves don't start on the same frame
   const lagSide = rand01(seed, 'lagside') < 0.5 ? 'L' : 'R', lagF = holy || plan.posed ? 0 : Math.floor(rand01(seed, 'lag') * 3);
-  const microAt = (f: number) => sorted.some((c) => c[3]?.micro !== undefined && f / fps >= c[0] - 0.05 && f / fps < c[0] + (c[3]!.micro ?? 0) + 0.2);
+  const microAt = (f: number) => sorted.some((c) => c[3]?.micro !== undefined && !c[3]?.slow && f / fps >= c[0] - 0.05 && f / fps < c[0] + (c[3]!.micro ?? 0) + 0.2);
   const data: Record<string, Float32Array> = {};
   CHANNELS.forEach((ch) => {
     const R = REGION[REGION_OF[auOf(ch)]];
     const delay = R.delay + (ch.endsWith(lagSide) && SIDED.includes(auOf(ch) as Sided) ? lagF : 0);
     const arr = new Float32Array(N);
-    let y = targetAt(ch, -1e6), v = 0;
+    let y = targetAt(ch, plan.from !== undefined ? F0 - 1 : -1e6), v = 0;
     const sub = 4, dt = 1 / fps / sub, K = k90(R.zeta);
-    for (let f = 0; f < N; f++) {
+    for (let i = 0; i < N; i++) {
+      const f = i + F0;
       const x = targetAt(ch, f - delay);
       const fast = microAt(f) ? 0.25 : 1;           // micro-expressions: onset ≈ 1/10 s (Yan et al. 2013: < 0.26 s)
       for (let s = 0; s < sub; s++) {
@@ -243,7 +255,7 @@ export function makeAUTrack(cues: AUCue[], plan: AUPlan = {}) {
         const a = w * w * (x - y) - 2 * R.zeta * w * v;
         v += a * dt; y += v * dt;
       }
-      arr[f] = clamp(y, -0.05, 1.08);
+      arr[i] = clamp(y, -0.05, 1.08);
     }
     data[ch] = arr;
   });
@@ -263,7 +275,7 @@ export function makeAUTrack(cues: AUCue[], plan: AUPlan = {}) {
   }, 0);
 
   const sample = (arr: Float32Array, t: number) => {
-    const x = clamp(t * fps, 0, N - 1), i = Math.floor(x), k = x - i;
+    const x = clamp(t * fps - F0, 0, N - 1), i = Math.floor(x), k = x - i;
     return i >= N - 1 ? arr[N - 1] : arr[i] * (1 - k) + arr[i + 1] * k;
   };
   const at = (t: number): AUState => {

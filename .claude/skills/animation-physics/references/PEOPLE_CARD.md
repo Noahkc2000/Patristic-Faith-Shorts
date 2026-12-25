@@ -60,6 +60,30 @@ ON for a NEW video with ONE word, `<LampstandStyle people="2027">` (src/engine/L
 where they look (`gaze`), the formed limb (`limbs`), the formed shoe where legs show (`shoes`), the full cast with children and
 women's hair but NO lashes, age lines from 58. Unnamed people are drawn with `castRig2027`. Finished videos never say the word.
 Shot by shot, not by the word: a held `stance` on a ROBED main person who stands still (never on bare legs, never the sway).
-Still OFF, do NOT switch on: the longer step and robe opening, and cloth (both go to the movement stage and are judged on a clip) ·
-turned bodies (`yaw`) · Pro Look shading · teeth · lashes · `proportion="adult"` / `"tall"`.
+Since life stage 2 (2026-12-25) the word also gives OWN LIFE (own breath, blinks, a weight shift), a knee on a walking bare leg,
+arms that differ from behind, and the crowd kit in the new look. Tell the rig who must not move: the dead and statues
+`alive={false}`; someone who lies, sleeps, sits or is carried `alive="breath"`. Section 6 below is the by-eye check.
+Per walk or per shot, never by the word: the longer step (`maxStep: LAMP_STEP_2027` = 172 on a leg of `planRoute`; a child, an old
+person or a heavy load steps shorter) · cloth (`cloth`, only where the cloth is the subject: wind, a run, a fall; never `feet` in
+its track) · ONE life plan a shot (`shotLife` -> `alive=`, skill apostolic-shorts, "People who are alive").
+Still OFF, do NOT switch on: turned bodies (`yaw`) · Pro Look shading · teeth · lashes · `proportion="adult"` / `"tall"` ·
+three hand habits until redrawn (touchChin, smoothRobe, handsBehindBack).
 One picture, one sentence and the reason for each: `docs/decisions/PENDING_SWITCHES.md`. Sheets: `out/characters/stage1/sheets/`.
+
+## 6. Is this person ALIVE? (life stage, 2026-12-25)
+After the walk from head to feet, watch each person for three seconds and ask, in this order:
+1. Does anything on them visibly move (breath, lids, eyes, a small drift)? Short rests are right. More than about 1.5 s
+   with nothing moving reads as a paused picture (Christ and the saints: about 2 s). The dead and statues do not move at
+   all; a sleeper only breathes.
+2. Are the eyes OPEN at rest? A lid that hangs over the eye in two samples in a row reads as sleepy, bored or sly.
+   A look down is shown by where the dark of the eye sits and by the head's pitch, never by a held half-shut lid.
+   One sample can catch a blink (4 to 8 frames): look at the frames beside it before you call it a fault.
+3. Does the LISTENER answer the speaker: the eyes first, then the head, then the face, a few frames later, and not on the
+   same frame as the person beside them?
+4. Are two people in the shot two different people: another tempo, another size of movement, another way to stand?
+5. Does a move get ready and settle (a small wind-up, a small pass and rest), and does the elbow start before the hand?
+6. Does any hand cross another person's body, or change its shape in one frame while it rests?
+7. A bare leg that walks: is there a knee, does the heel land first and peel off last?
+8. From behind: do the two arms differ, are both thumbs toward the body?
+9. Too much is a fault too: a nod on every phrase, a gesture on every word, a new pose every second.
+The tool for 1, 3, 4, 5 and 9: `python tools/qa_life.py`. It warns; you look.

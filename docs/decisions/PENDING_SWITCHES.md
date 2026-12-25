@@ -1,6 +1,6 @@
 # The looks of your people: what is ON, what is OFF, what waits
 
-**Updated 25 December 2026** by stage 1 of the character upgrade (how the people look).
+**Updated 25 December 2026** by stage 1 of the character upgrade (how the people look) and by stage 2 (how alive they are: see "Added by stage 2" below).
 
 You said: "do whatever else you need without my permission i trust you are making the right enhancements and decisions".
 So I decided each look below. This part of the page says what I chose and why. You can undo any of them with one line.
@@ -29,8 +29,8 @@ So I decided each look below. This part of the page says what I chose and why. Y
 | 4 | The swaying stance, and any stance on bare legs | OFF | On bare legs a soldier looked as if he was tipping over. |
 | 3 | Turned bodies | OFF. Try it on ONE new video. | It still has drawing faults, and the new looks are not tested on a turned body. |
 | 2 | Pro Look (its heavier outer line) | OFF | Our line is already heavy. |
-| 1 | A longer step | Passed to the next stage (how people move) | The grown body has longer legs, so the step must be picked again on it. |
-| 8 | Cloth that behaves | Passed to the next stage (how people move) | It is a look of movement. It has to be judged on a clip, not on a still. |
+| 1 | A longer step | **ON, walk by walk: the middle step (172)** | Decided by stage 2 on clips of the grown body. The short step shuffles on the longer leg. The longest over-reaches on bare legs. |
+| 8 | Cloth that behaves | **Shot by shot only** | Decided by stage 2 on a clip. In a calm walk you cannot see it on a phone. It is for a shot where the cloth is the subject: wind, a run, a fall. |
 
 ## Four new looks, built in this stage
 
@@ -40,6 +40,24 @@ So I decided each look below. This part of the page says what I chose and why. Y
 | The contact shade | **ON** | The head throws a soft shadow on the chest, the belt on the robe, and the hem darkens toward the ground. The head now sits ON the body. The red fold lines on Jesus's blue mantle are gone. |
 | Joined shoulders | **ON** | The shoulder was an outlined ball stuck on the body. Now it joins the chest while the arm hangs, and the arm's inner line fades out toward it. Not from behind, and not on a soldier's bare arm: there it is as before. |
 | Hairlines and beard outlines | **ON** | Three more hairlines and three more beard outlines, so men stop sharing one head. Crowd men get them when they are drawn with `castRig2027`. The ready-made street crowd does not have them yet. The side parting is kept for later periods and today: it looks modern. |
+
+## Added by stage 2: how ALIVE the people are (25 December 2026)
+
+Stage 2 measured how lively your people are and built what was missing. The full report:
+`docs/research/CHARACTERS_2026-12/02_LIFE_REPORT.md`. The proof clips: `out/characters/stage2/clips/`.
+
+| What | Now | Why, in one line | How to undo |
+|---|---|---|---|
+| Own life: nobody is a statue | **ON** with the one word | In your finished videos nothing on a person visibly moved for 25 % to 72 % of the time. Now each person breathes at their own tempo, blinks their own way and shifts their weight. It helps a person who waits; it is no replacement for the life plan. The dead and people who lie down are told so by the scene. | Delete the line `life: 'own'` in `LAMPSTAND_PEOPLE_2027`. |
+| A walking bare leg with a knee | **ON** with the one word | Bare legs walked as two sticks that crossed like scissors. Now there is a thigh, a knee and a shin, and the shoe rolls. A leg that stands is unchanged. | Delete the line `legs: 'jointed'`. |
+| From behind, arms that differ | **ON** with the one word | Both arms hung as twins. Now one elbow is bent and one hand hangs at the side. | It comes with `rest: 'calm'`. |
+| The street crowd with the new look | **ON** with the one word | Crowd men shared one fringe beside main people with their own hair. | It follows the word. |
+| The life plan: one for each shot | **ON, shot by shot.** It is the rule for every new video. | It makes listeners answer the speaker, gives each person a character, lets hands talk, and keeps what it adds to Christ calm. It needs to know who speaks and who looks where, so one word cannot do it. | Leave `alive` off a person. |
+| The longer step (look 1) | **ON, walk by walk** | 172 units, about 0.43 m. | Leave `maxStep` out. |
+| Cloth that behaves (look 8) | **Shot by shot only** | You cannot see it in a calm walk on a phone. | It is off unless a shot asks. |
+| Three hand habits (chin, robe, hands behind the back) | OFF | They draw wrongly: an elbow flips, arms end in stumps. They wait to be redrawn. | - |
+| A head that turns on a person seen from behind | OFF | An ear floats in the hair and the far ear vanishes. | - |
+| A chest that turns with the head, a back that bends | Not built | This is drawing work on the body. It is the largest thing still missing. | - |
 
 ## What I am not sure of
 

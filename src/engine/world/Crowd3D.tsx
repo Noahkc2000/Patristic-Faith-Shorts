@@ -15,9 +15,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from 'react';
 import type {Char3, V3} from '../Stylized3DEnvironment';
-import {LampRig, LampstandStyle, lampLook, lampMannerisms} from '../Lampstand';
-import type {Look, Pose} from '../../characters/Person';
-import {castRig} from '../../characters/Casting';
+import {LampRig, LampstandStyle, lampLook, lampMannerisms, useGrownPeople} from '../Lampstand';
+import {type Look, type Pose} from '../../characters/Person';
+import {castRig, castRig2027} from '../../characters/Casting';
 import {figureFit} from '../../characters/Proportions';
 import {PHARISEE, SCRIBE, TEMPLE_PRIEST, LEVITE} from '../../lore/loreCast';
 import {locoRig, planRoute, routeAt, type Route, type RouteLeg} from '../motion/Locomotion';
@@ -45,16 +45,23 @@ const REST = {l: [-104, -218] as [number, number], r: [104, -218] as [number, nu
 
 /* ------------------------------------------------ what a person looks like (made once per person) ------------------------------------------------ */
 type RigOf = {look: Look; build: number; age: number; heightK: number; headW: number; fit: number};
-const rigCache = new WeakMap<CrowdPerson['body'], RigOf>();
-function rigOf(body: CrowdPerson['body']): RigOf {
-  let r = rigCache.get(body);
+const rigCache = new WeakMap<CrowdPerson['body'], RigOf>(), rigCache2027 = new WeakMap<CrowdPerson['body'], RigOf>();
+/** `grown` (the people of 2027, 2026-12-25): each man his own hairline, beard outline and width (`castRig2027`). His HEIGHT stays the
+ *  one the crowd was planned with: the walks and the feet are laid out for it. */
+function rigOf(body: CrowdPerson['body'], grown = false): RigOf {
+  const cache = grown ? rigCache2027 : rigCache;
+  let r = cache.get(body);
   if (!r) {
-    const b = body.cast ? castRig(body.cast) : {look: lampLook(LORE[body.lore as LoreKind]), build: 1, age: body.age, heightK: 1, headW: 1};
+    const b = body.cast ? grown ? {...castRig2027(body.cast), heightK: castRig(body.cast).heightK} : castRig(body.cast) : {look: lampLook(LORE[body.lore as LoreKind]), build: 1, age: body.age, heightK: 1, headW: 1};
     r = {...b, fit: figureFit({age: b.age, heightK: b.heightK})};
-    rigCache.set(body, r);
+    cache.set(body, r);
   }
   return r;
 }
+/** does the shot say `people="2027"`? (asked of what the outer style handed down: it reaches people inside a 3D set too) */
+const useGrown = useGrownPeople;
+/** a story person's rig, chosen by the shot's own word */
+const WithRig: React.FC<{body: CrowdPerson['body']; children: (rg: RigOf) => React.ReactElement}> = ({body, children}) => children(rigOf(body, useGrown()));
 /** the far figure's few colours, read from the same look */
 const farSpec = (body: CrowdPerson['body'], look: Look) => ({
   heightM: body.heightM, female: body.sex === 'f', child: body.child, build: 1, carry: 'none', look,
@@ -90,10 +97,10 @@ function carryProps(carry: Carry, t: number, seed: number, fit: number, back = f
 }
 
 /* ------------------------------------------------ one person ------------------------------------------------ */
-const mannCache = new WeakMap<CrowdPerson, ReturnType<typeof lampMannerisms>>();
+const mannCache = new WeakMap<CrowdPerson, ReturnType<typeof lampMannerisms>>(), mannCache2027 = new WeakMap<CrowdPerson, ReturnType<typeof lampMannerisms>>();
 const poseCache = new WeakMap<CrowdPerson, [number, Pose][]>();
 const Figure: React.FC<{p: CrowdPerson; n: PersonNow; x: number; y: number; scale: number; t: number; plan: CrowdPlan; o: DrawOpts}> = ({p, n, x, y, scale, t, plan, o}) => {
-  const R = rigOf(p.body), Hpx = scale * 700 * (p.body.heightM / 1.7), m = mute(n.depth, o), b = p.business;
+  const grown = useGrown(), R = rigOf(p.body, grown), Hpx = scale * 700 * (p.body.heightM / 1.7), m = mute(n.depth, o), b = p.business;
   if (Hpx < (o.lodPx ?? 84)) {
     const phase = n.loco && n.moving ? ((n.loco.d / 300) % 1 + 1) % 1 : 0;
     const face: 1 | -1 | 0 | 'away' = n.view === 'back' ? 'away' : Math.abs(n.across) > 0.45 ? (Math.sign(n.across) as 1 | -1) : 0;
@@ -110,12 +117,12 @@ const Figure: React.FC<{p: CrowdPerson; n: PersonNow; x: number; y: number; scal
     const ft = lr.life.feet, feet = {...ft, l: {...ft.l, fwd: ft.l.fwd * kf}, r: {...ft.r, fwd: ft.r.fwd * kf}, armL: ft.armL * Math.max(kf, 0.4), armR: ft.armR * Math.max(kf, 0.4), travel: S};
     extra = {...carryProps(b.carry, t, p.seed, R.fit, n.view === 'back'), pose: 'idle', weight: false, headAdd: [lr.headAdd[0] * S * kf, lr.headAdd[1]], pitch: Math.max(n.pitch, lr.pitch), life: {...lr.life, feet}};
   } else {
-    let mann = mannCache.get(p);
+    const mCache = grown ? mannCache2027 : mannCache; let mann = mCache.get(p);
     if (!mann) {
       const says = b.kind === 'talk' || b.kind === 'trade' ? b.says : [];
       mann = lampMannerisms(p.seed % 997, -1, o.planTo ?? plan.dur + 4, {situation: b.kind === 'wait' ? 'waiting' : b.kind === 'pray' ? 'praying' : 'listening', busy: says.map(([a, c]) => [a - 0.3, c + 0.3] as [number, number]),
         beard: !!R.look.beard && R.look.beard !== 'none', build: R.build});
-      mannCache.set(p, mann);
+      mCache.set(p, mann);
     }
     if (b.kind === 'talk' || b.kind === 'trade') {
       let poses = poseCache.get(p);
@@ -206,7 +213,7 @@ function storyChars(plan: CrowdPlan, st: Story, t: number, cam: CrowdCam, o: Dra
     out.push({id: st.id, pos: [p[0], 0, p[1]], noShadow: true, render: (q) => <GalileeBoat x={q.x} y={q.y} ppm={q.scale * U} t={t} X={p[0]} Z={pr.depth} camH={cam.pos[1]} speed={sp} flip={g.across < 0}
       sail={s.oars ? 'furled' : 'set'} oars={!!s.oars} crew={crew} seed={st.seed % 17} haze={m.haze} hazeColor={o.hazeColor ?? '#D8CDB8'} motion={{heave: fm.heave, pitch: fm.pitch}} />});
   } else if (s.kind === 'childChasesGoat') {
-    const R = storyRun(st, cam), body = st.bodies[0], rg = rigOf(body), g = gazeFor(cam, s.path[0], s.path[s.path.length - 1], 1), ac = Math.abs(g.across);
+    const R = storyRun(st, cam), body = st.bodies[0], g = gazeFor(cam, s.path[0], s.path[s.path.length - 1], 1), ac = Math.abs(g.across);
     const yaw = (Math.acos(clamp(ac)) * 180) / Math.PI * (g.away * R.sign >= 0 ? 1 : -1);
     const world = (x: number): P2 => [R.origin[0] + R.dir[0] * ((R.sign * x) / U), R.origin[1] + R.dir[1] * ((R.sign * x) / U)];
     const gf = quadAt(R.goat!, t), gp = world(gf.x), cf = routeAt(R.child!, t), cp = world(cf.x);
@@ -218,11 +225,11 @@ function storyChars(plan: CrowdPlan, st: Story, t: number, cam: CrowdCam, o: Dra
       const lr = locoRig(cf, {scale: q.scale, groundY: q.y, originX: 0, front: true}), ft = lr.life.feet;
       const feet = {...ft, l: {...ft.l, fwd: ft.l.fwd * ac}, r: {...ft.r, fwd: ft.r.fwd * ac}};
       return <g style={{filter: mute(crowdProject(cam, at3(cp)).depth, o).filter}}><LampstandStyle figurePx={q.scale * 500}>
-        <LampRig look={{...rg.look, short: true}} build={rg.build} age={rg.age} heightK={rg.heightK} headW={rg.headW} t={t} seed={st.seed % 997} shadow={false} pose="idle" autoPose={false} weight={false}
-          {...(lr as any)} x={q.x} y={q.y} turn={0.55 * cf.facing} life={{...lr.life, feet} as any} /></LampstandStyle></g>;
+        <WithRig body={body}>{(rg) => <LampRig look={{...rg.look, short: true}} build={rg.build} age={rg.age} heightK={rg.heightK} headW={rg.headW} t={t} seed={st.seed % 997} shadow={false} pose="idle" autoPose={false} weight={false}
+          {...(lr as any)} x={q.x} y={q.y} turn={0.55 * cf.facing} life={{...lr.life, feet} as any} />}</WithRig></LampstandStyle></g>;
     }});
   } else if (s.kind === 'ledAnimal') {
-    const R = storyRun(st, cam), body = st.bodies[0], rg = rigOf(body), g = gazeFor(cam, s.from, s.to, 1), ac = Math.abs(g.across);
+    const R = storyRun(st, cam), body = st.bodies[0], g = gazeFor(cam, s.from, s.to, 1), ac = Math.abs(g.across);
     const yaw = (Math.acos(clamp(ac)) * 180) / Math.PI * (g.away * R.sign >= 0 ? 1 : -1);
     const world = (x: number): P2 => [R.origin[0] + R.dir[0] * ((R.sign * x) / U), R.origin[1] + R.dir[1] * ((R.sign * x) / U)];
     const mf = routeAt(R.man!, t), mp = world(mf.x), qf = quadAt(R.led!, t), qp = world(qf.x), mS = crowdProject(cam, at3(mp, R.dir));
@@ -240,11 +247,11 @@ function storyChars(plan: CrowdPlan, st: Story, t: number, cam: CrowdCam, o: Dra
       const feet = {...ft, l: {...ft.l, fwd: ft.l.fwd * ac}, r: {...ft.r, fwd: ft.r.fwd * ac}};
       const hands = mf.facing > 0 ? {l: [hx, -222] as [number, number], r: REST.r} : {l: REST.l, r: [hx, -222] as [number, number]};
       return <g style={{filter: mute(mS.depth, o).filter}}><LampstandStyle figurePx={q.scale * 700}>
-        <LampRig look={rg.look} build={rg.build} age={rg.age} heightK={rg.heightK} headW={rg.headW} t={t} seed={st.seed % 997} shadow={false} pose="idle" autoPose={false} weight={false}
-          {...(lr as any)} x={q.x} y={q.y} turn={0.55 * mf.facing} hands={hands} handShape={mf.facing > 0 ? {l: 'grip'} : {r: 'grip'}} life={{...lr.life, feet} as any} /></LampstandStyle></g>;
+        <WithRig body={body}>{(rg) => <LampRig look={rg.look} build={rg.build} age={rg.age} heightK={rg.heightK} headW={rg.headW} t={t} seed={st.seed % 997} shadow={false} pose="idle" autoPose={false} weight={false}
+          {...(lr as any)} x={q.x} y={q.y} turn={0.55 * mf.facing} hands={hands} handShape={mf.facing > 0 ? {l: 'grip'} : {r: 'grip'}} life={{...lr.life, feet} as any} />}</WithRig></LampstandStyle></g>;
     }});
   } else if (s.kind === 'drawsWater') {
-    const body = st.bodies[0], rg = rigOf(body), ws = wellStand(s, cam), stand = ws.at, sd = ws.side;
+    const body = st.bodies[0], ws = wellStand(s, cam), stand = ws.at, sd = ws.side;
     const kS = crowdProject(cam, at3(s.at)), wS = crowdProject(cam, at3(stand)), tilt = clamp((cam.pos[1] - floorY(fl, s.at[0], s.at[1])) / Math.max(1, kS.depth), 0.12, 0.6);
     // hand over hand: each hand pulls down while the other goes up for the next hold (about 1.5 s a pair of pulls)
     const cyc = 1.5, c = (t / cyc) % 1, up = clamp((t * 0.16 - 0.75), -3, 0.42), done = up >= 0.42;
@@ -257,8 +264,8 @@ function storyChars(plan: CrowdPlan, st: Story, t: number, cam: CrowdCam, o: Dra
       return <g style={{filter: mute(kS.depth, o).filter}}>
         <g transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`}><Kerb ppm={q.scale * U} tilt={tilt} layer="back" /></g>
         <g transform={`translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`}><Kerb ppm={q.scale * U} tilt={tilt} layer="front" bucketUp={Math.max(0, up)} /></g>
-        <LampstandStyle figurePx={sc * 700}><LampRig look={rg.look} build={rg.build} age={rg.age} heightK={rg.heightK} headW={rg.headW} x={wx} y={wy} scale={sc} t={t} seed={st.seed % 997} shadow={false} autoPose={false}
-          turn={-sd * 0.56} pitch={0.26 + dip * 0.04} lookX={-sd * 0.5} lookY={0.5} hands={hands} handShape={{l: 'grip', r: 'grip'}} /></LampstandStyle>
+        <LampstandStyle figurePx={sc * 700}><WithRig body={body}>{(rg) => <LampRig look={rg.look} build={rg.build} age={rg.age} heightK={rg.heightK} headW={rg.headW} x={wx} y={wy} scale={sc} t={t} seed={st.seed % 997} shadow={false} autoPose={false}
+          turn={-sd * 0.56} pitch={0.26 + dip * 0.04} lookX={-sd * 0.5} lookY={0.5} hands={hands} handShape={{l: 'grip', r: 'grip'}} />}</WithRig></LampstandStyle>
         <line x1={wx + hx * sc} y1={wy + hy * sc - 18 * sc} x2={q.x} y2={q.y - 0.5 * q.scale * U} stroke="#6A4E32" strokeWidth={Math.max(1.6, 5 * sc)} strokeLinecap="round" />
       </g>;
     }});

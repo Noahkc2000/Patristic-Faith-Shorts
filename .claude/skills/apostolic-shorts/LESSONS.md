@@ -2032,3 +2032,31 @@ What the independent review found after that:
   white beard. Test a new look on the story poses (comp `StoryPoseSheet`), not only on people who stand.
 The honest result of the black-shape test: the grown body makes each shape a person, but two robed men standing still
 are still alike. Outline needs a pose, a prop and a height, which the look alone cannot give.
+
+## Life stage 2 (2026-12-25): what we learned making people alive
+- MEASURE FIRST. We believed the newest videos were the liveliest. The numbers said the opposite for two of them:
+  Baptism had no blinks at all (switched off by hand in 39 places) and Goliath stood still 72 % of the time. Run
+  `python tools/qa_life.py` on every draft's probe.
+- SWITCHING THE AUTOMATIC LIFE OFF to make room for typed acting is the trap. The plan and the own life are added
+  round typed acting; leave them on for the living.
+- OWN LIFE MOVED THE DEAD. The first version made a dead man breathe and shift, and a sleeper turn the head. A reviewer
+  found it by reading. Test every automatic thing on the dead, the sleeping, the kneeling and the holy
+  (src/sheets/stage2/OwnLifeBreakTest.tsx) before it goes into the one word.
+- A GUARD COVERS ONLY WHAT IT READS. The holy card was clamped, but a typed `joy` still gave Christ a toothy smile.
+- SCREEN IS NOT WORLD. A listener nearer the camera sits lower on the screen. The engine made Christ look DOWN at two
+  adults and the lids followed: He read as sleepy and sly. Give the near person `seenAt` at the looker's eye height.
+- HALF-SHUT LIDS READ AS TIRED OR GRUMPY, on anyone. A blind reviewer called three NEW shots worse for that alone.
+  Resting eyes are open; a held squint is never a resting face.
+- A SCORE CAN BE GAMED. The automatic life scored below "today" at first and was tuned against the score. So every
+  number in this stage was checked by eye on a strip, and by a reviewer who did not know which side was new.
+- STILLS LIE ABOUT BLINKS. Two of twelve sample frames caught Christ mid-blink and the reviewer judged the whole shot
+  by them. Sample strips for a review must skip blink frames, and so must every thumbnail.
+- COMPARE WITH YOUR BEST, not with your average. The "old" side of the test clips was plainer than Nicholas, which was
+  already near the target.
+- THE SIZE OF THE GAIN, said honestly: obvious in a person who waits and in a walk, modest in a talk. What still reads
+  stiff after this stage is drawing, not timing: a chest that does not turn with the head, robes that do not swing,
+  hands that hold one shape, faces with a small range.
+- Three hand habits draw wrongly and are out of the pool until redrawn: touchChin, smoothRobe (the elbow flips),
+  handsBehindBack (the arms end in stumps). A head turn on a person seen from behind does not draw cleanly (`yaw`).
+- A talking hand must not cross the person beside the speaker: leave room, or let the free, camera-side hand talk.
+- In a clip under 10 s one weight shift is normal. Do not read "8.6 a minute" as busy.
