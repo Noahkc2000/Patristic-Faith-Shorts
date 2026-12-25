@@ -280,3 +280,6 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   finished videos do not change, re-run golden / tsc / self-tests, hunt drawing and motion faults, approved skill file),
   install with the scratch installer (apply_approved.py handles append blocks), commit by exact path, push, send him the
   best clips, then stage 3 (mouths on the exact sound; physics of objects).
+- 2026-12-25: the owner answered the pick: "Use the new look". The corrections log says so. The matching edit to CLAUDE.md
+  section F (the paragraph "Built but OFF ...") was BLOCKED by auto mode: do not do it another way; it waits for the owner
+  to ask for it by name. RULES_CURRENT.md wins over that paragraph, so the rule is in force.
