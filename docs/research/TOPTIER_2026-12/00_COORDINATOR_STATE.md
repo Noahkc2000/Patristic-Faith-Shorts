@@ -186,3 +186,15 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - HOOKS: `.claude/settings.json` (three commands fall back to `python`), `.claude/hooks/auto_qa.py` (sys.executable, UTF-8), `.claude/hooks/skill_router.py` (owner-brief, fresh-eyes, phone-screen, thumbnail-lab, a PC line), `tools/qa_router.py` (28 messages PASS). Tested by hand as the settings file runs them. They start in NEW chats only.
 - SHORT RULES FILE: switched on. `CLAUDE.md` = 21,000 letters; `docs/rules/` holds the eight rule files and `CLAUDE_FULL_2026-12-24.md` (undo: copy it back). SPLIT OK before and after. Seven 2026-12-24 lines appended to `docs/rules/CORRECTIONS_LOG.md`. Nobody has yet worked a whole video under the short file: watch the first one for a missed rule.
 - Goliath hook 8 is finished, saved and sent (commit 7e8e2dd). The baptism build runs in its own session.
+
+## Update 2026-12-24 night: ROUND 3 on Opus (the owner: "do whatever else you need without my permission ... the enhancements from that long prompt the other day that was unfinished because of the high fable usage")
+- Usage when started: weekly Fable 84 %, all models 51 %, reset 2026-12-28 05:00Z. So NO Fable side sessions: five Opus-high
+  subagents, one per area, each working its own "what I would do next" and the reviewer's "STILL WEAK" list.
+- Their limits: no edits under .claude/, src/characters, src/engine, any video folder, baptism files, qa_all.py,
+  checklist.py, RULES_CURRENT.md; no renders (the baptism session is rendering); no commits. Each writes
+  docs/research/TOPTIER_2026-12/0N_ROUND3.md with its file list, staged skill blocks and merge items.
+- WHEN THEY REPORT: read each 0N_ROUND3.md (not the transcript); one Opus reviewer re-runs the claims and reviews the staged
+  skill text; then the coordinator installs skill text, applies merge items, commits by exact path, pushes.
+- The skill router also stays silent on side-session notes and ignores the app's own notes inside a message (30 samples PASS).
+- Still waiting, on purpose: the sixteen looks that are OFF (they change how his people and places look: his pick);
+  Lampstand.tsx PENDING texts T05/T21 and every rig work order (after the baptism build, with golden); Nicholas v5 hand moments.
