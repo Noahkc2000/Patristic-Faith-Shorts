@@ -250,3 +250,16 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - How to run a stage: read get_usage first; Opus-high helpers for building, renders and reviews; Fable for the judgement by
   eye (the look of a face, whether a sheet is better). Helpers never write under .claude/; the coordinator installs.
   Renders only with the render lock. Tell him at the start and end of each stage, in plain words, with pictures.
+
+## Update 2026-12-25 about 04:30 PST: videos done, STAGE 1 running
+- Baptism video finished by its session: commit aa8d924 on main, `out/baptism/baptism_v1_final_upload.mp4`, opening gate and
+  final gate pass, verdict VERY ENGAGING (its own eye). Round 3 is fully installed (thumbnails too: self-test 370 of 370).
+- The app refused to start a side session for stage 1 from a turn that an event began. So each stage runs HERE as ONE lead
+  helper in the background (Agent tool, model fable, one at a time), which may use Opus-high helpers itself.
+- STAGE 1 (how the people look) lead started about 04:30 PST. Its files: docs/research/CHARACTERS_2026-12/ (01_LOOK_STATE.md,
+  01_LOOK_RESEARCH.md, 01_LOOK_DIAGNOSIS.md, 01_LOOK_REPORT.md, 01_skill_fixes/look.fix.txt), pictures out/characters/stage1/.
+  It does not commit. WHEN IT REPORTS: read 01_LOOK_REPORT.md; LOOK at its four best sheets at full size (my own judgement);
+  an Opus-high reviewer re-runs golden claims, tsc, self-tests and reviews the staged skill text; install the skill text;
+  commit its file list by exact path; push; send the owner the sheets with one sentence each; then start STAGE 2 the same
+  way (how alive they are), and so on to stage 6. The look-related rig work orders and the two Lampstand PENDING texts are
+  inside stage 1; the Synagogue floor fix belongs to stage 6.
