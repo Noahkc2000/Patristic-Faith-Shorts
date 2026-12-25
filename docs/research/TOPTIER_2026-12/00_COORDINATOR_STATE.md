@@ -198,3 +198,55 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - The skill router also stays silent on side-session notes and ignores the app's own notes inside a message (30 samples PASS).
 - Still waiting, on purpose: the sixteen looks that are OFF (they change how his people and places look: his pick);
   Lampstand.tsx PENDING texts T05/T21 and every rig work order (after the baptism build, with golden); Nicholas v5 hand moments.
+
+## Update 2026-12-25 early morning: ROUND 3 results, and THE NEXT BIG REQUEST (queued, not started)
+- Round 3 on Opus: areas 01 phone, 03 hold the viewer, 04 people, 05 worlds are built, checked by independent Opus reviewers
+  (merge/0N_verify3.md), installed, committed and pushed. Area 02 thumbnails: built (02_ROUND3.md), its reviewer is still
+  running; when it reports, read merge/02_verify3.md, copy merge/02_APPROVED3/ over .claude/skills/thumbnail-lab/, commit its
+  file list, push. Nine rig work orders (04_RIG_WORK_ORDERS.md), the Synagogue floor fix and Lampstand PENDING texts T05/T21
+  wait for the baptism build to finish (shared rig and engine files, golden needed).
+- Usage read at about 03:55 PST on 25 Dec: weekly Fable 0 %, all models 10 % (the counters were 84 % and 51 % a few hours
+  before; they seem to have been reset). Still read usage before every stage.
+- THE OWNER'S NEW REQUEST, his words in full (typed 25 Dec, early morning):
+  "now i want you to analyze my characters, my overall looks of characters, the shapes, how appealing they look to the viewer
+  and what improvements and changes could be made to the characters overall that would make them look better. it could be
+  clothes, hair, weight, shape, look of face, style of hair and beard, proportions, a rework on certain parts of certain
+  characters or people going forward in general. what is the most appealing improvements you can make or suggest based on
+  your deep analysis. I now want you after that to really see how lively and animated they are and how much personality and
+  realism is currently being presented by my characters compared to how much better that aspect could and should be. research
+  and compare and see how much more in that area do my characters need to be and would it be an insanely great improvement to
+  the realism of my characters. Do all that you can in these areas but use your best judgment and do what's best Research hard
+  to understand these things in and out first if that's what it takes to have full knowledge to improve all of this to its
+  highest ability. also improve all physics and anything else in my videos that need improvements and include the mouth
+  movements matching the audio exactly for when this happens in a video. Can you also research and come up with tons of unique
+  and creative ways to represent what someone is doing, what something means or just a unique angle or different or even
+  occasionally funny ways to illustrate something when appropriate so in each shot of the video you have the ability to have a
+  vast range of options for what you choose to illustrate and also great camera work in all aspects to be able to for example
+  follow someone through the hallway while walking, pan out on something, and all other camera angles and all best uses and
+  technical skill knowledge on exactly when to implement certain camera angles at all the right times. one last thing is
+  overall physics of all objects as well as the accuracy and detail of everything in the background and doing a check on what
+  we can improve in every aspect of this as well so no shot looks crappy, unrealistic or unable to be made out or understood."
+  Then, a minute later: "do this after everything with the videos is done and make sure to split all of this up so your
+  working hard on less things at once rather than all at once"
+- SO: nothing of it starts until the baptism video is finished (final file made, checked, committed, sent to him) and the
+  thumbnail review is installed. Then SIX STAGES, ONE AT A TIME (two only when they share no files), each stage = read what
+  we already have (do not redo old research) -> research -> measure OUR finished videos with pictures and numbers -> build
+  (every new look or motion opt-in, golden PASS) -> an independent reviewer -> install -> show him a before and after.
+  1. HOW THE PEOPLE LOOK: shapes, proportions, weight, faces, hair, beards, clothes; what is appealing and what is not;
+     the ranked changes; decide the twelve looks that are built and OFF (he said "use your best judgment and do what's
+     best": decide, show sample sheets, keep finished videos unchanged). Pictures we have: out/decisions/*.jpg, the golden
+     frames, frames of the finished videos, comps DesignBible, CastSheet, ProportionTest.
+  2. HOW ALIVE THEY ARE: liveliness, personality, acting; a measured "life" number from the 50 probe files in out/qa set
+     beside what research says real people and good animation do; then build what is missing.
+  3. MOUTHS AND PHYSICS: mouth shapes on the exact sound (we have ElevenLabs alignment files in voiceover/output/ and
+     Rhubarb; measure the present error in frames first), then the physics of bodies and of every object.
+  4. PICTURE IDEAS: a large bank of ways to show an action or a meaning, unusual angles, and humour only where it fits
+     (never on holy figures), with a picker so each shot has many options (skill creative-visuals, shot-design
+     VISUAL_STORYTELLING.md are the base).
+  5. CAMERA: following a walker down a hallway, pulling out, every angle, and exactly when each one is right; recipes on
+     src/engine/camera/CameraStd.ts; the tall frame's limits.
+  6. BACKGROUNDS AND OBJECTS: accuracy and detail of every background, object physics, and a pass over EVERY shot of every
+     finished video so none looks cheap, wrong or unreadable; the faults become checks.
+- How to run a stage: read get_usage first; Opus-high helpers for building, renders and reviews; Fable for the judgement by
+  eye (the look of a face, whether a sheet is better). Helpers never write under .claude/; the coordinator installs.
+  Renders only with the render lock. Tell him at the start and end of each stage, in plain words, with pictures.
