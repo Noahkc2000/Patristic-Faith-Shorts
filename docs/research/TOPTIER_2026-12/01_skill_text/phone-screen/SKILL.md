@@ -26,9 +26,9 @@ to see those things."
 7. On every draft: `python tools/phone_view.py <mp4> --sheet` and `--mock --at <hook second>`: the true cover shapes
    over one frame a second, and the frame inside three phones.
 8. Before upload: `python tools/phone_view.py <final.mp4> --upload` writes the file with the colour labels YouTube asks for.
-   After EVERY new final: move the old `_upload.mp4` away, then run `--upload` again. A re-cut that keeps the length and
-   the sound can look "ready" to `--upload-check`, although the picture is the old one. `--upload-pages <video>` checks the
-   file the upload page tells the owner to upload (2026-12-24).
+   After EVERY new final run `--upload` again: it compares every frame with the final and makes a stale file again.
+   `--upload-check` says missing, stale, wrong or ready. `--upload-pages <video>` checks the file the upload page tells the
+   owner to upload; a missing file fails (2026-12-24).
 9. A check that could not run prints `WARN  NOT RUN`. That is never a pass: install the reader or make the probe file.
 10. Say what is measured and what is craft. Nothing in this skill is shown to raise views.
 
@@ -276,12 +276,12 @@ A 4K upload of a Short is NOT shown to help (debated): do not do it on a guess.
 | `--table [--md]`, `--diagram`, `--svg <path>` | the phone table with the two published readings beside it; the old rule beside the true shapes |
 | `--card` | the numbers a new video is built to, straight from the table, and whether `PHONE_CARD.md` still carries them |
 | `<video> --grain [--at ...]` | how strong the moving grain is and what is left of it after each stream |
-| `<final.mp4> --upload` | the file to upload, with its labels checked; nothing is written when it takes the one that is there for the same video, so move the old one away after a re-cut |
-| `<final.mp4> --upload-check` | is there an upload file, are its labels right, has it this final's length and sound? The picture is compared at six moments only: a small re-cut is not seen there |
-| `--upload-pages [video ...]` | the file each `docs/<video>/youtube.md` tells the owner to upload: are its labels right? A WARN means the named file is not there: that is not a pass |
+| `<final.mp4> --upload` | the file to upload, with its labels checked; nothing is written when the one that is there is right, and a stale one is made again |
+| `<final.mp4> --upload-check` | is there an upload file, are its labels right, has it this final's length, sound and picture (every frame, about 8 s)? Ends with an error code when not |
+| `--upload-pages [video ...]` | the file each `docs/<video>/youtube.md` tells the owner to upload: is it there, are its labels right, was it made from the final beside it? A missing file FAILS |
 | `--ruler`, `--calibrate <screenshot> [--device <class>] [--save]` | the test clip for the owner's iPhone, and the reader of its screenshot (a screenshot that a chat or mail app shrank is read too: then `--device` is needed) |
 | `--zones` | writes `tools/phone/cover_zones.json` (the six bare `iphones` boxes and the build-to numbers) and prints them |
-| `--self-test` | every part, with planted faults (69 checks on 2026-12-24) |
+| `--self-test` | every part, with planted faults (79 checks on 2026-12-24) |
 
 `tools/qa_phone.py <video> [--probe out/qa/<Comp>_probe.json] [--name <video>] [--quick] [--no-youtube] [--from S] [--to S]`
 (`--from` / `--to` check only some seconds, for a range that was rendered again: each finding gives the time in that range
@@ -348,9 +348,9 @@ zones pass and the true shapes cover (each names the iPhone sizes), and sizes in
 failed row: a `<HookHeadline>` line, a kit `<Label>` or a `<KeyWord>` whose place is under a cover on an iPhone, or whose
 capitals are under the floor. A warning: captions without `maxChars={9} fitWidth={760}`, and words drawn OUTSIDE the
 words kit. Labels and key words whose place is worked out while it runs are counted as NOT READ, never as a pass. Verse
-cards, ledgers and the other diagrams are not looked at and not counted, and it cannot see the picture: the check on the
+cards, ledgers and the other diagrams are named in a NOT CHECKED line, and it cannot see the picture: the check on the
 draft still decides. On Nicholas v5 it names, from the code alone, all six texts with a fixed
-place that the check of the finished video fails. `--self-test`: 24 checks.
+place that the check of the finished video fails. `--self-test`: 28 checks.
 **Words drawn outside the kit tell the probe nothing.** Goliath draws its captions with the older `<Captions>` and its
 labels with a `<Label>` of its own, so its words had to be read off the picture. In a new video: `LampCaptions`, `Label`,
 `KeyWord`, `VerseCard`, `HookHeadline`; a text drawn by hand takes `data-txt="label" data-cap="0.7"` with a `<TextScan />`

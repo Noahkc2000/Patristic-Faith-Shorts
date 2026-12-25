@@ -562,7 +562,8 @@ def self_test():
                 ok(f'real file: the upload file of {new} is ready', upload.state(f_)['state'] == 'ready', upload.state(f_))
                 if old and os.path.exists(real(old)): ok(f'real file: {old} is not taken for {new}', 'picture' in upload.compare(f_, real(old)) and 'picture' in upload.compare(real(old), u_), upload.compare(f_, real(old)))
             shutil.copyfile(clip, upf); ok('upload check: an upload file with the renderer\'s own labels is refused', upload.state(fin)['state'] == 'wrong', upload.state(fin))
-            pg = os.path.join(tmp, 'pages'); os.makedirs(os.path.join(pg, 'docs', 'one'), exist_ok=True); os.makedirs(os.path.join(pg, 'docs', 'two'), exist_ok=True); os.makedirs(os.path.join(pg, 'out'), exist_ok=True)
+            pg = os.path.join(tmp, 'pages'); shutil.rmtree(pg, ignore_errors=True)  # a second run must not find the first run's files
+            os.makedirs(os.path.join(pg, 'docs', 'one'), exist_ok=True); os.makedirs(os.path.join(pg, 'docs', 'two'), exist_ok=True); os.makedirs(os.path.join(pg, 'out'), exist_ok=True)
             shutil.copyfile(clip, os.path.join(pg, 'out', 'one_final.mp4')); do_upload(clip, os.path.join(pg, 'out', 'two_upload.mp4'))
             open(os.path.join(pg, 'docs', 'one', 'youtube.md'), 'w', encoding='utf-8').write('# pack\n\nFile to upload: `out/one_final.mp4` (1080 x 1920)\n')
             open(os.path.join(pg, 'docs', 'two', 'youtube.md'), 'w', encoding='utf-8').write('# pack\n\n**THE FILE TO UPLOAD is now `out/two_upload.mp4`** and before that\nthe file to upload was `out/one_final.mp4`\n')

@@ -1,120 +1,60 @@
-Phone skill, round 3: the APPROVED blocks (independent review, 2026-12-24, night). STAGED, not applied.
-SAFE as written: R01 R03 R06 R08 R10 R11 R12. REWORDED by the review: R02 R04 R05 R07 R09. HELD: none.
-Reasons: merge/01_verify3.md. Format: the top of tools/apply_skill_fixes.py. Use this file INSTEAD of round3.fix.txt.
+Phone skill, round 3, second list (2026-12-24, night): the wording after the repairs of the upload check and the code check.
+STAGED, not applied. The installed text is careful but out of date (it says to move the old upload file away by hand).
+Apply through 01_skill_fixes/check_phone_fixes.py: copy this file there under a name that starts with `round`, then copy the
+installed skill over the staged folder again.
 
-### replace | .claude/skills/phone-screen/SKILL.md | R01 the check before anything is rendered
+### replace | .claude/skills/phone-screen/SKILL.md | R13 the upload check compares every frame now
 <<<<<<< OLD
-6. Before the render, on the opening still:
-======= NEW
-6. Before ANY render (2026-12-24): `python tools/qa_phone_code.py src/<video>` reads the code: the headline's place, the
-   caption width, every kit label with a fixed place, and words the probe will not be able to report. Then,
-   on the opening still:
->>>>>>> END
-
-### replace | .claude/skills/phone-screen/SKILL.md | R02 the upload file is made, checked and named on the page
-<<<<<<< OLD
-8. Before upload: `python tools/phone_view.py <final.mp4> --upload` writes the file with the colour labels YouTube asks for.
-======= NEW
-8. Before upload: `python tools/phone_view.py <final.mp4> --upload` writes the file with the colour labels YouTube asks for.
    After EVERY new final: move the old `_upload.mp4` away, then run `--upload` again. A re-cut that keeps the length and
    the sound can look "ready" to `--upload-check`, although the picture is the old one. `--upload-pages <video>` checks the
    file the upload page tells the owner to upload (2026-12-24).
->>>>>>> END
-
-### replace | .claude/skills/phone-screen/SKILL.md | R03 the caption setting for a new video (the fit width exists now)
-<<<<<<< OLD
-  For a NEW video, until the caption component has a fit width: `maxChars={8}` (a caption of two or three words then
-  ends by x 882; only single words of nine letters or more and kept names can still run wide: about 6 % of captions).
-  With patch 2 of the hand-over's patch pack: `maxChars={9} fitWidth={760}` (every line ends by x 889; by the
-  component's own estimate over all 44 voiceovers one caption in five is drawn a little smaller, 1 % get capitals
-  under 60 px, the smallest is 46 px for one 14-letter word; today's smallest is 52).
 ======= NEW
-  For a NEW video: `<LampCaptions maxChars={9} fitWidth={760} ... />` (the fit width is in the component since
-  2026-12-24; every line ends by x 889; by the component's own estimate over all 44 voiceovers one caption in five is
-  drawn a little smaller, 1 % get capitals under 60 px, the smallest is 46 px for one 14-letter word). Neither is the
-  default, so that finished videos render as they did: `tools/qa_phone_code.py` warns when a video forgets them.
+   After EVERY new final run `--upload` again: it compares every frame with the final and makes a stale file again.
+   `--upload-check` says missing, stale, wrong or ready. `--upload-pages <video>` checks the file the upload page tells the
+   owner to upload; a missing file fails (2026-12-24).
 >>>>>>> END
 
-### replace | .claude/skills/phone-screen/SKILL.md | R04 the upload commands
+### replace | .claude/skills/phone-screen/SKILL.md | R14 the upload command
 <<<<<<< OLD
-| `<final.mp4> --upload` | the file to upload, with its labels checked |
+nothing is written when it takes the one that is there for the same video, so move the old one away after a re-cut |
 ======= NEW
-| `<final.mp4> --upload` | the file to upload, with its labels checked; nothing is written when it takes the one that is there for the same video, so move the old one away after a re-cut |
-| `<final.mp4> --upload-check` | is there an upload file, are its labels right, has it this final's length and sound? The picture is compared at six moments only: a small re-cut is not seen there |
-| `--upload-pages [video ...]` | the file each `docs/<video>/youtube.md` tells the owner to upload: are its labels right? A WARN means the named file is not there: that is not a pass |
+nothing is written when the one that is there is right, and a stale one is made again |
 >>>>>>> END
 
-### replace | .claude/skills/phone-screen/SKILL.md | R05 number of self-checks
+### replace | .claude/skills/phone-screen/SKILL.md | R15 what the upload check looks at
 <<<<<<< OLD
-| `--self-test` | 61 checks |
+has it this final's length and sound? The picture is compared at six moments only: a small re-cut is not seen there |
 ======= NEW
-| `--self-test` | every part, with planted faults (69 checks on 2026-12-24) |
+has it this final's length, sound and picture (every frame, about 8 s)? Ends with an error code when not |
 >>>>>>> END
 
-### replace | .claude/skills/phone-screen/SKILL.md | R06 times of a checked range
+### replace | .claude/skills/phone-screen/SKILL.md | R16 the upload pages
 <<<<<<< OLD
-(`--from` / `--to` check only some seconds, for a range that was rendered again: the times in its rows then count from
-the start of that range.)
+are its labels right? A WARN means the named file is not there: that is not a pass |
 ======= NEW
-(`--from` / `--to` check only some seconds, for a range that was rendered again: each finding gives the time in that range
-and, after it, the time in the whole video.)
+is it there, are its labels right, was it made from the final beside it? A missing file FAILS |
 >>>>>>> END
 
-### replace | .claude/skills/phone-screen/SKILL.md | R07 sizes read off the picture
+### replace | .claude/skills/phone-screen/SKILL.md | R17 number of self-checks
 <<<<<<< OLD
-reader (RapidOCR): places are true, sizes are estimates, words the reader cannot read are not checked, and faces are not
-checked.
+(69 checks on 2026-12-24)
 ======= NEW
-reader (RapidOCR): places are true, sizes are measured on the letters (2026-12-24: about 95 % of the lines
-come within 5 % of the true size, the worst within about 10 %; where the letters cannot be told apart the older, rougher estimate is used), words the
-reader cannot read are not checked, and faces are not checked.
+(79 checks on 2026-12-24)
 >>>>>>> END
 
-### replace | .claude/skills/phone-screen/SKILL.md | R08 the FILE row
+### replace | .claude/skills/phone-screen/SKILL.md | R18 cards and diagrams are named
 <<<<<<< OLD
-| FILE | never | the colour labels are not `tv, bt709, bt709, bt709`;
+Verse
+cards, ledgers and the other diagrams are not looked at and not counted, and it cannot
 ======= NEW
-| FILE | never | the colour labels are not `tv, bt709, bt709, bt709` and there is no right upload file beside the video (the row gives the command);
+Verse
+cards, ledgers and the other diagrams are named in a NOT CHECKED line, and it cannot
 >>>>>>> END
 
-### replace | .claude/skills/phone-screen/SKILL.md | R09 the code check, and words the probe cannot report
+### replace | .claude/skills/phone-screen/SKILL.md | R19 number of self-checks of the code check
 <<<<<<< OLD
-## 8. What to do about each row
+`--self-test`: 24 checks.
 ======= NEW
-`tools/qa_phone_code.py src/<video> [--say] [--probe <probe.json>]` (2026-12-24) needs no render: it reads the code. A
-failed row: a `<HookHeadline>` line, a kit `<Label>` or a `<KeyWord>` whose place is under a cover on an iPhone, or whose
-capitals are under the floor. A warning: captions without `maxChars={9} fitWidth={760}`, and words drawn OUTSIDE the
-words kit. Labels and key words whose place is worked out while it runs are counted as NOT READ, never as a pass. Verse
-cards, ledgers and the other diagrams are not looked at and not counted, and it cannot see the picture: the check on the
-draft still decides. On Nicholas v5 it names, from the code alone, all six texts with a fixed
-place that the check of the finished video fails. `--self-test`: 24 checks.
-**Words drawn outside the kit tell the probe nothing.** Goliath draws its captions with the older `<Captions>` and its
-labels with a `<Label>` of its own, so its words had to be read off the picture. In a new video: `LampCaptions`, `Label`,
-`KeyWord`, `VerseCard`, `HookHeadline`; a text drawn by hand takes `data-txt="label" data-cap="0.7"` with a `<TextScan />`
-beside it.
-
-## 8. What to do about each row
+`--self-test`: 28 checks.
 >>>>>>> END
 
-### replace | .claude/skills/phone-screen/PHONE_CARD.md | R10 the caption setting
-<<<<<<< OLD
-Captions for a NEW video: `maxChars={8}` (a caption of two or three words then ends by x 882).
-======= NEW
-Captions for a NEW video: `maxChars={9} fitWidth={760}` on `LampCaptions` (neither is the default).
->>>>>>> END
-
-### replace | .claude/skills/phone-screen/PHONE_CARD.md | R11 the check before anything is rendered
-<<<<<<< OLD
-python tools/qa_phone.py out/<video>/frame0.png                                       # ONE picture, before the render: the opening still
-======= NEW
-python tools/qa_phone_code.py src/<video>                                             # reads the CODE, before any render
-python tools/qa_phone.py out/<video>/frame0.png                                       # ONE picture, before the render: the opening still
->>>>>>> END
-
-### replace | .claude/skills/phone-screen/PHONE_CARD.md | R12 the upload file
-<<<<<<< OLD
-python tools/phone_view.py out/<video>/<final>.mp4 --upload                           # the file to upload (right colour labels)
-======= NEW
-python tools/phone_view.py out/<video>/<final>.mp4 --upload                           # the file to upload (right colour labels)
-python tools/phone_view.py --upload-pages <video>                                     # does the upload page name that file?
->>>>>>> END
