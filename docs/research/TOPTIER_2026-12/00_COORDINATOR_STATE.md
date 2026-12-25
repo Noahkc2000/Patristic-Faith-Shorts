@@ -283,3 +283,6 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
 - 2026-12-25: the owner answered the pick: "Use the new look". The corrections log says so. The matching edit to CLAUDE.md
   section F (the paragraph "Built but OFF ...") was BLOCKED by auto mode: do not do it another way; it waits for the owner
   to ask for it by name. RULES_CURRENT.md wins over that paragraph, so the rule is in force.
+- 2026-12-25, later: the owner said "Yes, update CLAUDE.md". DONE with the Edit tool (commit 8a2254c, pushed): section F
+  now has the paragraph "The people of 2027" and the shortened still-off list; the kit row "Every person" names the word.
+  Nothing about this is open any more.
