@@ -5,6 +5,13 @@
 **Why:** the first upload held about 60 % ("stayed to watch") with about 105 % average viewed: people who stay love it, and
 4 in 10 leave in the first seconds. The opening (0 to 6.65 s) is new; the voice is the same recording, not moved.
 
+**Eighth pass, the phone (2026-12-24): THE FILE TO UPLOAD is now `out/goliath/goliath_hook8_final_upload.mp4`** (phone copy
+`goliath_hook8_phone.mp4`). The opening question sits below YouTube's two top icons, the armor count starts at 0.72 s, the hill
+behind the stone is in shade, eight later texts are clear of the buttons and the edge. Same voice and sound. Opening gate PASS,
+phone check PASS. Title: How Did One Stone Beat Goliath? Description: "Goliath wore about 125 pounds of bronze. One stone from a
+shepherd's sling found the one place it didn't cover. And David said who really won before he threw it." Then the sources line
+and hashtags below; in the pinned comment use "Saul's armor offered to David, who would not wear it: 1 Samuel 17:38-39".
+
 **Second pass (owner review, same day):** four fixes after the opening, all in the picture, none in the voice:
 (1) the camp at 0:16 to 0:19: no soldiers on or inside the tents, two men of the camp watching from open ground, grass and
 stones on the ground, David's bundle hanging from a straight arm and his staff held with the elbow at his side;
