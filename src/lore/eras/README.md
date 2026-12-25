@@ -5,7 +5,9 @@ Started 2026-12-24 (TOPTIER task 5, "Worlds"). Owner: "accuracy of objects of pe
 ## What to do (ten lines)
 
 1. A video is set in a time and a place. Find its card FIRST: `python tools/era_card.py find "<title or line>"` or
-   `python tools/era_card.py find --year 1520` (BC is negative).
+   `python tools/era_card.py find --year 1520` (BC is negative). A verse works too (`find "Judges 7"`), and so does the
+   folder name or the exact title of a planned video (`find arksize`): those cards were chosen by hand in
+   `planned_videos.json`. When a new idea list is written, add a row for each idea and run `python tools/era_card.py videos --check`.
 2. Print the traps and keep them open while you plan: `python tools/era_card.py traps <id>`.
 3. Read the parts the video needs: `python tools/era_card.py show <id> --section dress` (parts: phases, dress, hair,
    footwear, buildings, furniture, light, writing, weapons, transport, food, money, nature, worship, never, debated, rests).
@@ -68,7 +70,11 @@ half or more of the lines name what they rest on (70 % is the aim); no [A] line 
 
 ## The cards
 
-Run `python tools/era_card.py list`. The typed index for code is `src/lore/eraCards.ts` (generated; never edit it by hand).
+Run `python tools/era_card.py list` (20 cards on 2026-12-24, from Genesis 1 to today). Two were added last and need care:
+`before_abraham` (Genesis 1 to 11: the look is OUR CHOICE, no museum object belongs to Eden or the flood) and
+`egypt_middle_kingdom` (Joseph's Egypt, which is older than Moses' Egypt). Not covered yet: Christians outside the empire
+(Armenia, Ethiopia, the Copts after 640, Syria and Persia), and everywhere far from the Bible lands and Europe before 1700.
+The typed index for code is `src/lore/eraCards.ts` (generated; never edit it by hand).
 
 ## Honest limits
 

@@ -24,7 +24,7 @@ narrate a single exact year unless the video is about the dating question (schol
 |---|---|---|---|---|
 | 0 | `primeval` | (no archaeology; symbolic-historical narrative) | — | Creation, Eden, Cain and Abel, the Flood, Babel |
 | 1 | `patriarchs` | Middle Bronze Age (MB II) | c. 2000–1550 BC | Abraham, Isaac, Jacob, Joseph's brothers in Canaan |
-| 2 | `egyptNewKingdom` | Egyptian Middle/New Kingdom | c. 1900–1070 BC (look: New Kingdom) | Joseph in Egypt, Moses, plagues, the Exodus, Red Sea |
+| 2 | `egyptNewKingdom` | Egyptian Middle/New Kingdom | c. 1900–1070 BC (look: New Kingdom) | Moses, plagues, the Exodus, Red Sea (Joseph in Egypt: card `egypt_middle_kingdom`) |
 | 3 | `wilderness` | Late Bronze Age | (text-led) | Sinai, the Tabernacle, the golden calf, 40 years, Balaam |
 | 4 | `conquestJudges` | Late Bronze → Iron Age I | c. 1400/1200–1000 BC | Jericho, Joshua, Deborah, Gideon, Samson, Ruth, Samuel's youth |
 | 5 | `unitedMonarchy` | Iron Age IIA | c. 1020–930 BC | Saul, David and Goliath, David's kingdom, Solomon, the First Temple |
@@ -38,6 +38,11 @@ narrate a single exact year unless the video is about the dating question (schol
 ---
 
 ## 1. `primeval` — Creation, Eden, the Flood, Babel (Genesis 1–11)
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - The full card for these chapters is `before_abraham`. It says which old pictures we borrow, and that this is our choice of look.
+> - Give the tower of Babel no number of stages: only the lower part of the tower at Ur still stands. Draw a square stepped brick tower.
 
 There is no archaeology of Eden or the Ark. These chapters are told in the language and world of the ancient Near East
 (Mesopotamia: four rivers incl. Tigris and Euphrates, Gen 2:14; Babel = Babylon, baked brick and bitumen, Gen 11:3).
@@ -67,6 +72,14 @@ There is no archaeology of Eden or the Ark. These chapters are told in the langu
 ---
 
 ## 2. `patriarchs` — Abraham, Isaac, Jacob (Middle Bronze Age II, c. 2000–1550 BC) [mixed A/B/C]
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - The painting says 37 people but only 15 are drawn: 8 men, 4 women, 3 children (card `patriarchs`).
+> - The men's one-shoulder robes reach about the KNEE; only the women's dresses reach the ankle.
+> - The two small children sit on top of the rolled bundles on the donkey, not in side baskets.
+> - The dated early lamp (about 1900 BC) has FOUR pinched corners. Use four for Abraham's time and one for the time of Jacob's sons; both are our guess for a given story.
+> - Three pairs of piers in a city gate: not confirmed. The gate at Dan is mud brick with three arches.
 
 **The key picture:** the **Beni Hasan "Procession of the Aamu"**, tomb of Khnumhotep II (c. 1897–1878 BC) — a group of 37
 Semitic "Asiatics" (Aamu of Shu) arriving in Egypt with goods and donkeys [A]. It is not Abraham's family, but it is the best
@@ -109,6 +122,12 @@ BAS <https://biblearchaeology.org/?p=70967>.
 ---
 
 ## 3. `egyptNewKingdom` — Joseph in Egypt, Moses, the Exodus [A for Egypt; the Israelites [B/C]]
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - Joseph's Egypt has its own card now, `egypt_middle_kingdom`: a plain wrapped robe or a white kilt, scribes at a walled granary, river boats and donkeys. Do not give him pleated robes or ranks of war chariots.
+> - Egyptian men are MOSTLY clean-shaven; a short chin beard is right on some men of rank (card `egypt_new_kingdom`).
+> - Wheels: four spokes in the early chariots, then six. Keep six as the rule; one royal chariot had eight, so "never eight" is too strong.
 
 - **Egyptians [A]:** men in **white linen kilts** (*shendyt*), from the 18th Dynasty also **long, sheer, pleated linen robes**
   over kilts for the elite; **broad beaded collars** (*wesekh*: blue faience, carnelian, gold), armlets; elite men and women
@@ -182,6 +201,12 @@ BAS <https://biblearchaeology.org/?p=70967>.
 ---
 
 ## 5. `conquestJudges` — Jericho to Samuel (Late Bronze → Iron Age I)
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - A four-room house often has stone pillars, but not always.
+> - The Penn Museum link below no longer opens (404).
+> - Philistines: a breastplate, a short kilt, a round shield and the upright headdress are supported; the banded corslet and the central grip rest on the Egyptian carvings, which we have not opened ourselves [B] (card `judges_early_kings`).
 
 - **Canaanite cities (LB) [A/B]:** walled tells on hills with **mud-brick walls on stone foundations**, ramparts, towers, a
   **city gate** chamber (court and market at the gate, Ruth 4:1), palaces with courtyards, **temples of "migdal" type**
@@ -278,6 +303,12 @@ BAS <https://biblearchaeology.org/?p=70967>.
 
 ## 7. `dividedKingdoms` — Israel and Judah, Assyria (Iron Age IIB–C, c. 930–586 BC)
 
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - The Black Obelisk was set up in 825 BC. It SHOWS the tribute of Jehu, which was paid in 841 BC (card `assyria`).
+> - Assyrian helmets are bronze in the 800s BC; iron spreads from the late 700s.
+> - "Hezekiah's tunnel" is [B], not [A]: its date is argued. In a script say "the tunnel linked with Hezekiah".
+
 - **Israelites in Assyrian art [A]:** the **Black Obelisk** (Shalmaneser III, 841 BC): Jehu (or his envoy) prostrate, in a **long
   fringed robe**, a **fringed mantle/cloak**, a **soft pointed cap** (like a stocking cap flopping back), a **short rounded
   beard**; attendants the same (<https://oracc.museum.upenn.edu/nimrud/livesofobjects/blackobelisk/>; note: an Assyrian artist's
@@ -322,6 +353,11 @@ BAS <https://biblearchaeology.org/?p=70967>.
 
 ## 8. `babylonExile` — Daniel and Ezekiel in Babylon (605–539 BC)
 
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - The king of Babylon wears a tall POINTED cap and holds a long staff, as on the stone of Nabonidus (card `babylon`).
+> - Give the great tower no number of stages: the one stone that shows it has six terraces and a temple, and some doubt the stone. Say "a stepped tower".
+
 - **Babylon [A]:** a vast **mud-brick** city on the Euphrates, double walls, moats; the **Ishtar Gate** and the **Processional
   Way**: walls of **glazed bricks in deep blue** with yellow-white and brown **bulls (aurochs) and *mušḫuššu* dragons** on the
   gate and **striding lions** (≈ 120) along the Processional Way, rosette bands (Pergamon Museum reconstruction; ISAW
@@ -348,6 +384,11 @@ BAS <https://biblearchaeology.org/?p=70967>.
 ---
 
 ## 9. `persian` — Darius, Esther, Ezra, Nehemiah (539–332 BC)
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - Lamps with a high disc foot belong to Judah in the 600s BC. Until a second source is found, draw a plain open lamp with a low base (card `persia`).
+> - The small silver Yehud coins do not only show the owl: there is a type with a lily and a falcon.
 
 - **Persians [A]:** two court costumes on the **Persepolis Apadana** reliefs: (1) **Persian court robe** — a long, wide robe
   with deep **pleated folds falling from the arms** (like a wide-sleeved gown), belted, worn with a **fluted cylindrical cap /
@@ -377,6 +418,12 @@ BAS <https://biblearchaeology.org/?p=70967>.
 ---
 
 ## 10. `hellenistic` — Ptolemies, Seleucids, Maccabees (332–63 BC)
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - Judeans in the days of the Maccabees went back to simple FOLDED open lamps; closed moulded lamps are for Greek homes (card `greek_maccabees`).
+> - The kausia is a round cap with a thick band, not a flat hat; the "Greek hat" of 2 Maccabees 4:12 is a wide-brimmed one.
+> - Stone cups and jars: mostly from Herod's time to AD 70, and only a few earlier.
 
 - **Greeks / Macedonians [A]:** **chiton** (tunic) and **himation** (wrapped mantle) for civilians; **chlamys** (short cloak pinned at
   the right shoulder) and the **kausia** (flat felt hat) or **petasos** (wide-brimmed sun hat) for travellers/soldiers; men

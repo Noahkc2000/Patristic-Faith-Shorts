@@ -6,7 +6,7 @@ description: Know it before you draw it — the common-sense and structural-accu
 Start with the one-page World Card: .claude/skills/scene-detail/references/WORLD_CARD.md (place, hour, light, camera, things: what to decide, in what order, with which tool).
 
 ## WHAT TO DO (ten lines)
-1. Do section 0 first, the ERA CARD and the REFERENCE BOARD: `python tools/era_card.py find "<story or year>"`, `show <id>`, `traps <id>`, then `python tools/ref_board.py "<thing>" --era <id>` for every object on screen for a second or more.
+1. Do section 0 first, the ERA CARD and the REFERENCE BOARD: `python tools/era_card.py find "<story, verse, year or planned video>"`, `show <id>`, `traps <id>`, then `python tools/ref_board.py "<thing>" --era <id>` for every object on screen for a second or more.
 2. LOOK at `out/refs/<slug>/sheet.jpg` and leave out the tiles that are not the thing or not the period.
 3. Look on the shelf: `npx tsx tools/qa_props.ts --list`. If the object is there, use it (section 0b).
 4. If it is not, write the OBJECT CARD from the board (section 1), with its size and its RESTS ON lines.
@@ -38,7 +38,7 @@ skies, trees, places), src/lore/ (period people, architecture, plants, staging),
 carrying), frame-critic §4 (rig proportions: 400 rig units = 1 m; size props to the HANDS, never the head).
 
 ## 0. Before any object card: the ERA CARD and the REFERENCE BOARD (2026-12-24)
-1. Find the period: `python tools/era_card.py find "<story or year>"`, then `python tools/era_card.py show <id>` and `python tools/era_card.py traps <id>`. The cards are in `src/lore/eras/` (the format is in its README). A period with no card gets one first: `python tools/era_card.py template --id <id> --name "<name>"`, fill it, and `python tools/era_card.py check <id>` must PASS.
+1. Find the period: `python tools/era_card.py find "<story or year>"`, then `python tools/era_card.py show <id>` and `python tools/era_card.py traps <id>`. A verse works (`find "Judges 7"`), and so does a planned video's folder name or exact title. Read the reason in brackets: "planned video" with two cards means two times on screen, so read both; a card found by one loose word is only a guess ("Joseph the carpenter" finds Egypt), so search the verse instead. Joseph's Egypt (`egypt_middle_kingdom`) is older than Moses' Egypt (`egypt_new_kingdom`): never mix them. For Genesis 1 to 11 (`before_abraham`) the look is our choice: no script says "this is how Noah dressed". The cards are in `src/lore/eras/` (the format is in its README). A period with no card gets one first: `python tools/era_card.py template --id <id> --name "<name>"`, fill it, and `python tools/era_card.py check <id>` must PASS.
    On a card the letter A needs something dated FROM the period: an object in a museum, a dig report, a dated picture or manuscript, a standing building, or a text of the time (Scripture included). An encyclopedia page alone is B, however good the page is. A line that mixes a fact the object shows with a reading scholars add is split: the fact A, the reading B. `check <id>` fails a card that breaks this.
 2. For every object on screen for a second or more: `python tools/ref_board.py "<thing>" --era <id>` (or `--from <year> --to <year>`). It gathers pictures of REAL objects from four open museums (public domain only) with date, museum, link and real size in cm, and makes `out/refs/<slug>/sheet.jpg`.
 3. LOOK at the sheet. Name the tiles that are not the thing or not the period, and leave them out.

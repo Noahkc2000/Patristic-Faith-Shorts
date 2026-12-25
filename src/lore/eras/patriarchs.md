@@ -4,7 +4,7 @@
 - years: -2000 to -1550
 - where: Canaan (the hill country, the Negev, the coast), with visits to Haran in the north and to Egypt
 - stories: Abraham leaves Haran; the three visitors at Mamre; Hagar in the desert; the binding of Isaac; Abraham buys the cave of Machpelah; Rebekah at the well; Jacob and Esau; Jacob's dream at Bethel; Jacob wrestles; Jacob meets Esau; Joseph and his coat; Joseph is sold; the brothers go down to Egypt
-- keywords: abraham, sarah, isaac, rebekah, jacob, esau, rachel, leah, laban, hagar, ishmael, lot, melchizedek, joseph's brothers, judah, canaan, canaanite, mamre, hebron, shechem, bethel, beersheba, haran, middle bronze age, patriarch, patriarchs, genesis, abram, sarai, sodom, gomorrah, coat of many colours, coat of many colors, jacob's ladder, mount moriah, twelve sons
+- keywords: abraham, sarah, isaac, rebekah, jacob, esau, rachel, leah, laban, hagar, ishmael, melchizedek, joseph's brothers, judah, canaan, canaanite, mamre, hebron, shechem, bethel, beersheba, haran, middle bronze age, patriarch, patriarchs, genesis, abram, sarai, sodom, gomorrah, coat of many colours, coat of many colors, jacob's ladder, mount moriah, twelve sons, lot's wife, abraham and lot, book of job, job, job's friends, uz, binding of isaac
 - lore: src/lore/05_old_testament_eras.md section 2; src/lore/01_biblical_figures_and_attire.md section 3.4; src/lore/04_iconic_bible_scenes_staging.md scene 4; src/lore/06_everyday_life_customs.md; src/lore/09_casting_appearance.md
 - preset: patriarchs
 - confidence: B

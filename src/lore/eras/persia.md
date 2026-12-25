@@ -4,7 +4,7 @@
 - years: -539 to -332
 - where: Persepolis and Susa in Iran, Babylon under Persian rule, the small province of Judah (Yehud), and the Nile island of Elephantine
 - stories: Cyrus sends the exiles home; Daniel and the lions; the second Temple is built; Esther before the king; Haman and Mordecai; Ezra reads the Law; Nehemiah rebuilds the walls
-- keywords: persia, persian, cyrus, darius, xerxes, artaxerxes, esther, mordecai, haman, vashti, susa, shushan, persepolis, ezra, nehemiah, zerubbabel, lions den, yehud, elephantine, median, return from exile, rebuilding the temple, rebuild the walls, haggai, zechariah, malachi, queen esther, purim, cyrus cylinder
+- keywords: persia, persian, cyrus, darius, xerxes, artaxerxes, esther, mordecai, haman, vashti, susa, shushan, persepolis, ezra, nehemiah, zerubbabel, lions den, yehud, elephantine, median, return from exile, rebuilding the temple, rebuild the walls, haggai, zechariah, malachi, queen esther, purim, cyrus cylinder, daniel in the lions den
 - lore: src/lore/05_old_testament_eras.md section 9
 - preset: persian
 - confidence: B
@@ -130,7 +130,7 @@
 
 - -> src/lore/06_everyday_life_customs.md section 8 (darics and the coins of Yehud)
 - [A] The silver siglos is a thick little oval lump of about 5.5 g: on one side the crowned king runs with a bow and spear, on the other is only an oblong punch mark. (R34)
-- [B] The gold daric has the same running king and weighs about 8.4 g. Neither coin is right before Darius the First, so not for Cyrus or Daniel.
+- [B] The gold daric, first struck under Darius the First, shows a king with a bow and weighs about 8.4 g. Neither coin is right before Darius the First, so not for Cyrus or Daniel.
 - [A] Coins of Judah are tiny silver bits, about 7 mm and a third of a gram. One kind has a lily and a falcon with open wings and the letters YHD. (R35, R36)
 - [A] Another kind copies the owl of Athens with the letters YHD. (R36)
 - [B] Ordinary people still pay with weighed silver and with goods.

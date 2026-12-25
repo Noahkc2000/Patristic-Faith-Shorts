@@ -1,0 +1,26 @@
+APPROVED3, 2026-12-24: worlds, third round, the skill blocks that may be installed (merge/05_verify3.md). 3 blocks: 2 as prepared,
+1 reworded (R3-2), 0 held. None names a look that is switched off. PREPARED, NOT APPLIED.
+Format: the header of tools/apply_skill_fixes.py. That tool's ALLOWED list does not hold object-truth or scene-detail, so its
+--check refuses these three. Each OLD text was found exactly once in its file. Use INSTEAD of 05_skills_proposed/round3/round3.fix.txt.
+
+
+### replace | .claude/skills/object-truth/SKILL.md | R3-1
+<<<<<<< OLD
+1. Do section 0 first, the ERA CARD and the REFERENCE BOARD: `python tools/era_card.py find "<story or year>"`, `show <id>`, `traps <id>`, then
+======= NEW
+1. Do section 0 first, the ERA CARD and the REFERENCE BOARD: `python tools/era_card.py find "<story, verse, year or planned video>"`, `show <id>`, `traps <id>`, then
+>>>>>>> END
+
+### replace | .claude/skills/object-truth/SKILL.md | R3-2
+<<<<<<< OLD
+1. Find the period: `python tools/era_card.py find "<story or year>"`, then `python tools/era_card.py show <id>` and `python tools/era_card.py traps <id>`.
+======= NEW
+1. Find the period: `python tools/era_card.py find "<story or year>"`, then `python tools/era_card.py show <id>` and `python tools/era_card.py traps <id>`. A verse works (`find "Judges 7"`), and so does a planned video's folder name or exact title. Read the reason in brackets: "planned video" with two cards means two times on screen, so read both; a card found by one loose word is only a guess ("Joseph the carpenter" finds Egypt), so search the verse instead. Joseph's Egypt (`egypt_middle_kingdom`) is older than Moses' Egypt (`egypt_new_kingdom`): never mix them. For Genesis 1 to 11 (`before_abraham`) the look is our choice: no script says "this is how Noah dressed".
+>>>>>>> END
+
+### replace | .claude/skills/scene-detail/references/WORLD_CARD.md | R3-3
+<<<<<<< OLD
+- `python tools/era_card.py find "<story or year>"`, then `show <id>` and `traps <id>`.
+======= NEW
+- `python tools/era_card.py find "<story, verse, year or planned video>"`, then `show <id>` and `traps <id>`.
+>>>>>>> END

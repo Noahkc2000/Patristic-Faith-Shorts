@@ -4,7 +4,7 @@
 - years: -1550 to -1070
 - where: Egypt: the eastern Nile Delta, Memphis, Thebes and the desert roads to Sinai
 - stories: the Israelites make bricks; baby Moses in the basket; Moses in Pharaoh's house; Moses kills the Egyptian and flees; Moses before Pharaoh; the ten plagues; the first Passover; the Exodus; the crossing of the sea; Pharaoh's chariots
-- keywords: moses, pharaoh, aaron, miriam, egypt, egyptian, exodus, passover, plagues, red sea, nile, goshen, rameses, pithom, brick, bricks, chariot, taskmaster, new kingdom, ramesses, rekhmire, burning bush court, magicians, ten plagues, firstborn, pharaoh's daughter, baby moses, basket in the nile, midwives, potiphar, joseph in egypt, pyramid, slavery in egypt
+- keywords: moses, pharaoh, aaron, miriam, egypt, egyptian, exodus, passover, plagues, red sea, nile, goshen, rameses, pithom, brick, bricks, chariot, taskmaster, new kingdom, ramesses, rekhmire, burning bush court, magicians, ten plagues, firstborn, pharaoh's daughter, baby moses, basket in the nile, midwives, pyramid, slavery in egypt
 - lore: src/lore/05_old_testament_eras.md section 3; src/lore/01_biblical_figures_and_attire.md section 3.4; src/lore/04_iconic_bible_scenes_staging.md scene 5; src/lore/06_everyday_life_customs.md; src/lore/08_flora_fauna_seasons.md section 2; src/lore/09_casting_appearance.md
 - preset: egyptNewKingdom
 - confidence: A

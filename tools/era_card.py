@@ -9,7 +9,10 @@ The cards live in src/lore/eras/<id>.md. Format: src/lore/eras/README.md (or: py
 
   python tools/era_card.py list                         every card: years, name, confidence, size
   python tools/era_card.py find "Luther nails theses"   which card? by words
+  python tools/era_card.py find "Judges 7:1-22"         which card? by a Bible reference (book and chapter)
+  python tools/era_card.py find gideon                  a planned video's folder name or title finds its own card
   python tools/era_card.py find --year 1520             which card? by year (BC is negative: --year -586)
+  python tools/era_card.py videos                       every planned video (both idea lists) and its card; --check = short
   python tools/era_card.py show reformation             the whole card;  --section light   one part
   python tools/era_card.py traps reformation            the NEVER DRAW list (run it before any scene code)
   python tools/era_card.py rests reformation            the real objects the card rests on
@@ -28,6 +31,8 @@ import argparse, json, os, re, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CARD_DIR = os.path.join(ROOT, 'src', 'lore', 'eras')
+PLANNED = os.path.join(CARD_DIR, 'planned_videos.json')          # planned video -> its card, chosen by reading the idea
+IDEA_DATA = ('top50_data', 'question50_data')                    # docs/ideas/*.py, read only
 INDEX_TS = os.path.join(ROOT, 'src', 'lore', 'eraCards.ts')
 
 # number, key (for --section), heading words, least fact lines (deep card, card that points at src/lore)
@@ -327,12 +332,95 @@ def find_by_year(year, cards):
 
 
 def words_of(text):
-    return re.findall(r"[a-z0-9']+", (text or '').lower())
+    """lower-case words; a possessive falls away, so "Lions' Den" and "Gideon's army" find lions den and gideon"""
+    ws = re.findall(r"[a-z0-9']+", (text or '').lower().replace('\u2019', "'"))
+    return [w for w in (re.sub(r"'s$", '', w).strip("'") for w in ws) if w]
 
 
 def fold_word(w):
     """crusades -> crusade, monks -> monk: a plural in a title still finds the card. Short words are left alone."""
     return w[:-1] if len(w) > 4 and w.endswith('s') and not w.endswith('ss') else w
+
+
+# words that stand in a card's list of stories but say nothing about WHEN: never a reason to name a card
+EMPTY_WORDS = set("""about after again allow asked become before being bible bring call called carry christ christian church cloud could does
+down every everyone everybody father fathers first found friend from give given gives great greek have hears heaven house into
+jesus king kings leave leaves letter light little made make makes many meets more most mother move name named never other over people
+person place priest prison read ready reads room saint saints save scripture send sends sent should sinai small some still stop story
+take teacher tells testament than that their there they thing think three time today under until wait wall walls want wants week were what
+when where which white wife will with without woman women word words world would write writes wrote year years young your
+""".split())
+
+# Which card holds a book of the Bible: the time the STORY is set in, not the time the book was written.
+# (book words, [(first chapter, last chapter, card), ...]); 999 = to the end
+BIBLE = [
+    ('genesis|gen', [(1, 11, 'before_abraham'), (12, 38, 'patriarchs'), (39, 999, 'egypt_middle_kingdom')]),
+    ('exodus|exod|exo|ex', [(1, 15, 'egypt_new_kingdom'), (16, 999, 'wilderness')]),
+    ('leviticus|lev|numbers|num|deuteronomy|deut', [(1, 999, 'wilderness')]),
+    ('joshua|josh|judges|judg|ruth|1 samuel|1 sam|2 samuel|2 sam', [(1, 999, 'judges_early_kings')]),
+    ('1 kings', [(1, 11, 'judges_early_kings'), (12, 999, 'assyria')]),
+    ('2 kings', [(1, 23, 'assyria'), (24, 999, 'babylon')]),
+    ('1 chronicles|1 chron|1 chr', [(1, 999, 'judges_early_kings')]),
+    ('2 chronicles|2 chron|2 chr', [(1, 9, 'judges_early_kings'), (10, 35, 'assyria'), (36, 999, 'babylon')]),
+    ('ezra|nehemiah|neh|esther|esth|haggai|hag|zechariah|zech|malachi|mal', [(1, 999, 'persia')]),
+    ('job', [(1, 999, 'patriarchs')]),
+    ('psalm|psalms|ps', [(1, 136, 'judges_early_kings'), (137, 137, 'babylon'), (138, 999, 'judges_early_kings')]),   # 137: by the rivers of Babylon
+    ('proverbs|prov|ecclesiastes|eccl|song of songs|song of solomon', [(1, 999, 'judges_early_kings')]),
+    ('isaiah|isa', [(1, 39, 'assyria'), (40, 999, 'babylon')]),
+    ('jeremiah|jer|lamentations|lam|ezekiel|ezek|obadiah|obad|habakkuk|hab|baruch', [(1, 999, 'babylon')]),
+    ('daniel|dan', [(1, 5, 'babylon'), (6, 6, 'persia'), (7, 8, 'babylon'), (9, 999, 'persia')]),
+    ('hosea|hos|joel|amos|jonah|micah|mic|nahum|nah|zephaniah|zeph|tobit', [(1, 999, 'assyria')]),
+    ('1 maccabees|1 macc|2 maccabees|2 macc|sirach|wisdom of solomon', [(1, 999, 'greek_maccabees')]),
+    ('matthew|matt|mark|luke|john', [(1, 999, 'roman_judea')]),
+    ('acts', [(1, 8, 'roman_judea'), (9, 9, 'apostles_world'), (10, 12, 'roman_judea'), (13, 999, 'apostles_world')]),
+    ('romans|rom|1 corinthians|1 cor|2 corinthians|2 cor|galatians|gal|ephesians|eph|philippians|phil|colossians|col|'
+     '1 thessalonians|1 thess|2 thessalonians|2 thess|1 timothy|1 tim|2 timothy|2 tim|titus|philemon|philem|hebrews|heb|'
+     'james|jas|1 peter|1 pet|2 peter|2 pet|1 john|2 john|3 john|jude|revelation|rev', [(1, 999, 'apostles_world')]),
+]
+BOOK = {name: spans for names, spans in BIBLE for name in names.split('|')}
+BOOK_RE = re.compile(r'(?<![a-z0-9])(' + '|'.join(sorted((re.escape(b) for b in BOOK), key=len, reverse=True)) + r')\.?\s+(\d{1,3})(?![\d,])', re.I)
+
+
+def bible_cards(text):
+    """[(card id, 'Judges 7'), ...] for every "book chapter" in the text, in order, each card once"""
+    out = []
+    for m in BOOK_RE.finditer(text or ''):
+        ch = int(m.group(2))
+        for lo, hi, card in BOOK[m.group(1).lower()]:
+            if lo <= ch <= hi and card not in [c for c, _ in out]: out.append((card, f'{m.group(1)} {ch}'))
+    return out
+
+
+def load_planned():
+    return json.load(open(PLANNED, encoding='utf-8')) if os.path.exists(PLANNED) else {}
+
+
+def idea_rows():
+    """(key, title) of every idea in the two lists; an idea list that is not there is skipped"""
+    import importlib
+    folder = os.path.join(ROOT, 'docs', 'ideas'); rows = []
+    sys.path.insert(0, folder)
+    try:
+        for name in IDEA_DATA:
+            if os.path.exists(os.path.join(folder, name + '.py')):
+                rows += [(i['key'], i['title']) for i in importlib.import_module(name).IDEAS]
+    finally:
+        sys.path.remove(folder)
+    return rows
+
+
+def find_planned(text, cards, planned=None, rows=None):
+    """a planned video by its folder name or its exact title: the card chosen by a person, or []"""
+    planned = load_planned() if planned is None else planned
+    want = ' '.join(words_of(text))
+    if not want: return []
+    keys = [k for k in planned if ' '.join(words_of(k)) == want] or \
+           [k for k, t in (idea_rows() if rows is None else rows) if ' '.join(words_of(t)) == want]
+    for k in keys:
+        if k in planned:
+            why = f"planned video '{k}'" + (f": {planned[k]['note']}" if planned[k].get('note') else '')
+            return [(9, c, [why]) for c in (find_card(i, cards) for i in planned[k]['cards']) if c]
+    return []
 
 
 def find_by_text(text, cards):
@@ -348,11 +436,13 @@ def find_by_text(text, cards):
         held, exact = find_by_year(y, cards)
         if ex or exact: by_year = [(1, c, [year_text(y)]) for c in held]      # "the feeding of the 5000" is not a year
     if ex: text = low[:ex.start()] + ' ' + low[ex.end():]       # "2000 BC" must not match the keyword "2000s"
-    tw = [fold_word(w) for w in words_of(text)]
+    verses = dict(bible_cards(text)[:4])                        # "Judges 7" names its card, whatever the other words say
+    tw = [fold_word(w) for w in words_of(BOOK_RE.sub(' ', text))]
     t = ' ' + ' '.join(tw) + ' '
     out = []
     for c in cards:
         score = 0; why = []; strong = False; seen = set()
+        if c['id'] in verses: score += 6; why.append(verses[c['id']]); strong = True
         for kw in [k.strip().lower() for k in c['head'].get('keywords', '').split(',') if k.strip()]:
             fk = ' '.join(fold_word(w) for w in words_of(kw))
             if fk in seen: continue                      # "monk" and "monks" are one keyword, counted once
@@ -361,7 +451,7 @@ def find_by_text(text, cards):
                 score += 3 + len(kw.split()); why.append(kw); strong = True
         pool = set(fold_word(w) for w in words_of(c['name'] + ' ' + c['head'].get('stories', '')))
         for w in set(tw):
-            if len(w) > 4 and w in pool and w not in ' '.join(why): score += 1; why.append(w)
+            if len(w) > 4 and w in pool and w not in EMPTY_WORDS and w not in ' '.join(why): score += 1; why.append(w)
         if score: out.append((score, c, why, strong))
     ym = re.search(r'(?<![\d-])(\d{3,4})\s*(bc|b\.c\.|ad|a\.d\.)?', text.lower())
     if ym and not out and not by_year:
@@ -438,7 +528,8 @@ def build_index(cards):
             '    .sort((a, b) => a.to - a.from - (b.to - b.from));', '',
             "const foldWord = (w: string): string => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);",
             "const foldText = (s: string): string =>",
-            "  s.toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim().split(' ').map(foldWord).join(' ');", '',
+            "  s.toLowerCase().replace(/\u2019/g, \"'\").replace(/[^a-z0-9']+/g, ' ').trim().split(' ')",
+            "    .map((w) => foldWord(w.replace(/'s$/, '').replace(/^'+|'+$/g, ''))).filter(Boolean).join(' ');", '',
             '/** The card a title or a script line belongs to, by its keywords; undefined when none is named.',
             '    Plurals fold (crusades finds crusade), the same way as `python tools/era_card.py find`. */',
             'export const eraCardForText = (text: string): EraCardIndex | undefined => {',
@@ -613,7 +704,7 @@ def self_test():
         check('words: a year in the text finds the card', r and r[0][1]['id'] == 'later')
         real = load_cards()                                  # the real cards: the years this channel asks for most
         for text, want in (('AD 33', {'apostles_world', 'roman_judea'}), ('AD 70', {'apostles_world', 'roman_judea'}),
-                           ('2000 BC', {'patriarchs'}), ('1054', {'byzantium', 'medieval_west'})):
+                           ('2000 BC', {'before_abraham', 'egypt_middle_kingdom', 'patriarchs'}), ('1800 BC', {'egypt_middle_kingdom', 'patriarchs'}), ('1054', {'byzantium', 'medieval_west'})):
             check(f'a date alone finds its cards: {text}', {x[1]['id'] for x in find_by_text(text, real)} == want)
         enc = GOOD_CARD.replace('https://example.org/11', 'https://en.wikipedia.org/wiki/Oil_lamp')
         F, _, _ = check_card(card_from(enc))
@@ -622,6 +713,36 @@ def self_test():
         check('an A line with an encyclopedia page AND a real object passes', not check_card(card_from(enc.replace('(R11)', '(R11, R9)')))[0])
         ts = build_index([a, b])
         check('index: both cards, their traps and the lookups are written', "'testland'" in ts and "'later'" in ts and 'Never a stirrup (draw a cloth).' in ts and 'eraCardsForYear' in ts)
+        check('words: a possessive falls away, plain and curly', words_of("Gideon's Lions' \u2018den\u2019") == ['gideon', 'lions', 'den'])
+        ids = lambda text: [c for c, _ in bible_cards(text)]
+        for text, want in (('Genesis 6', ['before_abraham']), ('Genesis 22:8', ['patriarchs']), ('Gen 41', ['egypt_middle_kingdom']),
+                           ('Exodus 14', ['egypt_new_kingdom']), ('Exodus 32', ['wilderness']), ('1 Kings 3', ['judges_early_kings']),
+                           ('1 Kings 18', ['assyria']), ('Daniel 3', ['babylon']), ('Daniel 6', ['persia']), ('Acts 12', ['roman_judea']),
+                           ('Acts 27', ['apostles_world']), ('1 John 4', ['apostles_world']), ('John 4', ['roman_judea'])):
+            check(f'a verse names its card: {text}', ids(text) == want)
+        check('two verses name two cards, in order', ids('Genesis 11 and Acts 2') == ['before_abraham', 'roman_judea'])
+        check('a word that only looks like a book names nothing', not ids('the job took 40 men; a market 1 mile off; mark 1,000 of them'))
+        names = {c['id'] for c in real}
+        check('every card a verse can name exists', {card for spans in BOOK.values() for _, _, card in spans} <= names)
+        check('a verse beats a loose keyword', find_by_text('Saul on the road, Acts 9', real)[0][1]['id'] == 'apostles_world')
+        r = find_by_text('a letter from prison under a cloud', real)
+        check('empty words (letter, prison, cloud) name no card', not r)
+        for text, want in (("Daniel in the Lions' Den Was About Eighty", 'persia'), ("Gideon's Army Was Too Big", 'judges_early_kings'),
+                           ("Potiphar's wife", 'egypt_middle_kingdom'), ("How Big Was Noah's Ark Really?", 'before_abraham')):
+            check(f'a real title finds its card by its words: {text}', find_by_text(text, real)[0][1]['id'] == want)
+        # hard cases an independent reader found on 2026-12-24: the first card must be the right one
+        for text, want in (('Joseph the carpenter', 'roman_judea'), ('Joseph of Arimathea', 'roman_judea'), ('Joseph in prison', 'egypt_middle_kingdom'),
+                           ('dream of Pharaoh', 'egypt_middle_kingdom'), ('Pharaoh and the plagues', 'egypt_new_kingdom'), ('Psalm 137', 'babylon'),
+                           ('Psalm 22', 'judges_early_kings'), ('Wisdom of Solomon 2', 'greek_maccabees'), ('the woman caught in adultery', 'roman_judea')):
+            got = find_by_text(text, real); check(f'a hard case finds its card first: {text}', bool(got) and got[0][1]['id'] == want)
+        planned = load_planned(); rows = idea_rows()
+        check('planned videos: every row names cards that exist', planned and all(v['cards'] and set(v['cards']) <= names for v in planned.values()))
+        check(f'planned videos: all {len(rows)} ideas in the two lists have a card', rows and all(find_planned(k, real, planned, rows) for k, _ in rows))
+        toy = {'fire': {'cards': ['testland']}, 'the boy at the window': {'cards': ['later']}}; toy_rows = [('fire', 'The Fire Burned One Thing')]
+        got = lambda text: [c['id'] for _, c, _ in find_planned(text, [a, b], toy, toy_rows)]
+        check('planned: found by folder name, by title, and by a title written as the row itself',
+              got('fire') == ['testland'] and got('the fire burned ONE thing') == ['testland'] and got('The Boy at the Window') == ['later'])
+        check('planned: another title is left to the words', got('A fire at night') == [])
         tpl = card_from(TEMPLATE.format(name='X', id='x', today='2026-12-24', span=PHASE_SPAN), 'x.md')
         check('the empty template fails until it is filled', bool(check_card(tpl)[0]))
     print(f'\n{sum(ok)} of {len(ok)} checks passed')
@@ -639,6 +760,7 @@ def main():
     sub = ap.add_subparsers(dest='cmd')
     sub.add_parser('list')
     p = sub.add_parser('find'); p.add_argument('text', nargs='?', default=''); p.add_argument('--year', type=int)
+    p = sub.add_parser('videos'); p.add_argument('--check', action='store_true')
     p = sub.add_parser('show'); p.add_argument('id'); p.add_argument('--section')
     p = sub.add_parser('traps'); p.add_argument('id')
     p = sub.add_parser('rests'); p.add_argument('id')
@@ -664,11 +786,21 @@ def main():
             print(('' if exact else f'NO CARD HOLDS {year_text(a.year)}. The nearest:\n') + '\n'.join(
                 f"{c['id']:22s} {year_text(c['from'])} to {year_text(c['to'])}   {c['name']}" for c in hit))
             return 0
-        res = find_by_text(a.text, cards)
-        if not res: print('NO CARD FOUND for these words. Try: python tools/era_card.py find --year <year>, or: list. Stories before Abraham (Eden, Noah, Babel) have no card, because no dated object exists: read src/lore/05_old_testament_eras.md section 1'); return 1
+        res = find_planned(a.text, cards) or find_by_text(a.text, cards)
+        if not res:
+            print('NO CARD FOUND for these words. Add the verse or a year to them (find "Judges 7", find "AD 250"), or see: list.\n'
+                  'A planned video that needs a card chosen by hand gets a row in src/lore/eras/planned_videos.json.'); return 1
         for score, c, why in res[:4]:
             print(f"{c['id']:22s} {year_text(c['from'])} to {year_text(c['to'])}   {c['name']}   (because: {', '.join(why[:5])})")
         return 0
+    if a.cmd == 'videos':
+        planned = load_planned(); bad = 0; rows = idea_rows()
+        for k, t in rows:
+            got = find_planned(k, cards, planned, rows)
+            if not got: bad += 1
+            if not got or not a.check:
+                print(f"{'ok  ' if got else 'NONE'} {k:15s} {', '.join(c['id'] for _, c, _ in got) or '-':42s} {t}")
+        print(f'{len(rows)} planned videos, {bad} with no card' + ('' if bad else ': PASS')); return 1 if bad else 0
     if a.cmd == 'check':
         todo = cards if (a.all or not a.ids) else [find_card(i, cards) or i for i in a.ids]
         good = True

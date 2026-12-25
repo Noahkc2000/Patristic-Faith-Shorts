@@ -4,7 +4,7 @@
 - years: -332 to -63
 - where: Judea and Jerusalem, Idumea, the coast cities, Galilee, Alexandria and Egypt, Syria, Macedonia
 - stories: Alexander comes east; the Scriptures put into Greek at Alexandria; Jason builds a gymnasium in Jerusalem; Antiochus IV robs the Temple; Mattathias at Modein; Judas Maccabeus cleans the Temple; Eleazar and the war elephant; the Hasmonean priest-kings; the first scrolls at Qumran
-- keywords: maccabees, maccabee, hanukkah, hellenistic, greek, alexander, ptolemy, seleucid, antiochus, hasmonean, judas maccabeus, mattathias, modein, septuagint, qumran, elephant, phalanx, alexandria, gymnasium, alexander the great, antiochus epiphanes, abomination of desolation, silent years, between the testaments, intertestamental, apocrypha, ptolemies, seleucids, rededication
+- keywords: maccabees, maccabee, hanukkah, hellenistic, greek, alexander, ptolemy, seleucid, antiochus, hasmonean, judas maccabeus, mattathias, modein, septuagint, qumran, elephant, phalanx, alexandria, gymnasium, alexander the great, antiochus epiphanes, abomination of desolation, silent years, between the testaments, intertestamental, apocrypha, ptolemies, seleucids, rededication, dead sea scrolls
 - lore: src/lore/05_old_testament_eras.md section 10; src/lore/03_levantine_landscapes_and_flora.md; src/lore/06_everyday_life_customs.md
 - preset: hellenistic
 - confidence: B: Greek dress, coins, lamps and houses rest on real finds; Judean dress and the Temple of these years rest mostly on texts

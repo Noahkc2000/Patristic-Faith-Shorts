@@ -4,7 +4,7 @@
 - years: -1200 to -930
 - where: the hill country, the Jordan valley and the coast of Canaan and Israel; the Philistine cities Gaza, Ashkelon, Ashdod, Ekron and Gath
 - stories: Joshua; Rahab; Deborah; Gideon and the 300; Samson; Ruth and Boaz; Hannah and Samuel; Saul; David and Goliath; David and Jonathan; Solomon and the first Temple; the Queen of Sheba
-- keywords: judges, joshua, jericho, rahab, deborah, gideon, samson, delilah, ruth, boaz, naomi, hannah, samuel, eli, shiloh, saul, jonathan, david, goliath, philistine, philistines, bathsheba, absalom, solomon, queen of sheba, first temple, solomon's temple, sling, valley of elah, ark of the covenant, walls of jericho, king david, king saul, king solomon, shepherd boy, five smooth stones, dagon, nathan, temple of solomon
+- keywords: judges, joshua, jericho, rahab, deborah, gideon, samson, delilah, ruth, boaz, naomi, hannah, samuel, eli, shiloh, saul, jonathan, david, goliath, philistine, philistines, bathsheba, absalom, solomon, queen of sheba, first temple, solomon's temple, sling, valley of elah, ark of the covenant, walls of jericho, king david, king saul, king solomon, shepherd boy, five smooth stones, dagon, nathan, temple of solomon, samson's hair, witch of endor, endor, two mothers, judgment of solomon
 - lore: src/lore/05_old_testament_eras.md sections 5, 6 and 11; src/lore/01_biblical_figures_and_attire.md section 3.4; src/lore/04_iconic_bible_scenes_staging.md scenes 7 and 8; src/lore/06_everyday_life_customs.md sections 1, 7, 8 and 9
 - preset: conquestJudges, unitedMonarchy
 - confidence: B

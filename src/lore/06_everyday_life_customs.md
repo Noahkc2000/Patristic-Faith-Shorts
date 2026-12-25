@@ -135,6 +135,11 @@ table, folded hands under the chin, a coin in Abraham's hand. Customs are also t
 
 ## 8. Markets, money, weights
 
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - Gold darics begin under Darius the First (about 500 BC), not in the 300s BC (card `persia`).
+> - The small silver Yehud coins have more than one picture: an owl, and also a lily with a falcon.
+
 - **Where:** at the **city gate** (OT: 2 Kgs 7:1 barley sold at the gate of Samaria; also the court and the elders' seat); in the
   1st c. also streets of trades, the Temple's Court of the Gentiles for sacrificial animals and money-changing (Mark 11:15),
   Roman **agora/forum** with shops (*tabernae*) [A].

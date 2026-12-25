@@ -4,7 +4,7 @@
 - years: -626 to -539
 - where: Babylon on the Euphrates, the plain and canals of southern Iraq, and the villages where the people of Judah were settled
 - stories: Daniel and his friends at court; the golden image and the furnace; Nebuchadnezzar's dream; the writing on the wall; Ezekiel by the canal; the exiles by the rivers of Babylon (Psalm 137); King Jehoiachin in Babylon
-- keywords: babylon, babylonian, nebuchadnezzar, daniel, shadrach, meshach, abednego, furnace, belshazzar, nabonidus, ezekiel, exile, exiles, ishtar gate, ziggurat, chebar, jehoiachin, jeremiah, zedekiah, fall of jerusalem, lamentations, rivers of babylon, hanging gardens, writing on the wall, handwriting on the wall, fiery furnace, golden statue, statue of gold
+- keywords: babylon, babylonian, nebuchadnezzar, daniel, shadrach, meshach, abednego, furnace, belshazzar, nabonidus, ezekiel, exile, exiles, ishtar gate, ziggurat, chebar, jehoiachin, jeremiah, zedekiah, fall of jerusalem, lamentations, rivers of babylon, hanging gardens, writing on the wall, handwriting on the wall, fiery furnace, golden statue, statue of gold, seventy years, letter to the exiles, daniel in babylon, tower of marduk
 - lore: src/lore/05_old_testament_eras.md section 8
 - preset: babylonExile
 - confidence: B

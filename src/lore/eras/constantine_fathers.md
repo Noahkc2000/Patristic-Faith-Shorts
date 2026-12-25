@@ -4,7 +4,7 @@
 - years: 312 to 500
 - where: the Roman Empire from Britain to Syria and Egypt; above all Rome, Milan, Constantinople, Nicaea, Caesarea in Cappadocia, Antioch, Jerusalem, Hippo, the Egyptian desert; Ireland for Patrick
 - stories: Constantine and the sign; the council of Nicaea; Athanasius in exile; Basil and the poor; the two Gregories; Chrysostom and the empress; Ambrose and Theodosius; Jerome and the Bible; Augustine in the garden; Antony and the desert monks; Nicholas; Patrick
-- keywords: constantine, nicaea, athanasius, basil, gregory, chrysostom, ambrose, jerome, augustine, monica, antony, desert, monk, monks, patrick, nicholas, theodosius, julian, arius, basilica, council, bishop, emperor, fourth century, fifth century, late roman, constantinople, hippo, milan, saint nicholas, st nicholas, santa claus, nicene creed, edict of milan, milvian bridge, helena, true cross, desert fathers, anthony, pachomius, cyril, ephrem, vulgate, simeon stylites, chalcedon
+- keywords: constantine, nicaea, athanasius, basil, gregory, chrysostom, ambrose, jerome, augustine, monica, antony, desert, monk, monks, patrick, nicholas, theodosius, julian, arius, basilica, council, bishop, emperor, fourth century, fifth century, late roman, constantinople, hippo, milan, saint nicholas, st nicholas, santa claus, nicene creed, edict of milan, milvian bridge, helena, true cross, desert fathers, anthony, pachomius, cyril, ephrem, vulgate, simeon stylites, chalcedon, telemachus, last gladiator, forty martyrs, sebaste, macrina, cappadocia
 - lore: src/lore/02_architecture_and_cities.md sections 4.4, 4.5; src/lore/07_new_testament_world_and_acts.md section 8; src/lore/06_everyday_life_customs.md sections 1, 2, 6, 8, 9; src/lore/09_casting_appearance.md sections 2, 4
 - preset: imperialChurch
 - confidence: B
@@ -32,7 +32,8 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - [A] In the year 303 one African church owned 82 women's garments and 38 veils, so tunic and veil are the normal pair for women of plain means. (R22)
 - [B] A rich Christian bride on a silver box of the later 300s wears a long-sleeved tunic, a short-sleeved one over it and a large necklace; her husband wears a long-sleeved tunic and pinned cloak. (R41)
 ### Children and the old
-- [C] Children wear a smaller copy of the grown-up's belted tunic, and we draw the old in the same clothes with a heavier cloak.
+- [A] A young child's tunic from Egypt, made between 450 and 650, is a small copy of the grown-up's: one piece of wool, 62 cm high, with coloured bands from the shoulders and a sewn tuck at the waist. (R59)
+- [C] We draw the old in the same clothes as other adults, with a heavier cloak.
 ### The rich and the rulers
 - [A] An emperor wears a band round the head, tied behind: a plain one on coins from 325 on, and with pearls from 326 on. (R7, R50)
 - [A] His cloak is held on the shoulder by a round jewelled brooch with hanging strings. (R5, R7)
@@ -100,6 +101,7 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - [A] A glass lamp is a small open greenish cup about 9 cm high with three little loops for hanging, filled with oil and a wick. (R21)
 - [A] A rich house has a silver lamp on a silver stand about 43 cm high. (R23)
 - [A] A good bronze table lamp of the time is about 23 cm long, with the flame at the spout and a griffin's head for a handle. (R44)
+- [A] In the churches of the East, candles are lit when the Gospel is read, even in daylight, as a sign of joy (Jerome, about 406). (R61)
 - [A] Jerusalem's churches in the 380s had many large hanging glass lamps and many candles, lit each evening from a lamp that never went out. (R17)
 - -> src/lore/06_everyday_life_customs.md section 9 (lamps, sleep and water at home)
 
@@ -140,7 +142,7 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - [A] On coins of the later 300s the emperor wears a pearl band and a pinned cloak, and an empire figure sits or stands on the back. (R7)
 - [A] The same pattern goes on under Arkadios after 395, so one gold coin drawing serves the whole later 300s and early 400s. (R47)
 - [B] The sign made of X and P appears on some coins of Constantine's time, but most of his coins do not show it. (R30)
-- [C] Everyday buying is done in small dark bronze coins, not in gold.
+- [B] Everyday buying is done in coins of bronze or copper of low value (the nummus), not in gold. (R60)
 
 ## 12. PLANTS AND ANIMALS
 - [A] Antony kept a small plot with a few vegetables, and wild animals came to drink at his spring and spoiled it. (R19)
@@ -239,6 +241,9 @@ Every fact is one plain sentence. [A] = we have the object, the picture or the t
 - R56 | gilded ridge helmet from the river Wertach, photograph | 300s | Germanisches Nationalmuseum, Nuremberg | https://commons.wikimedia.org/wiki/File:Spaetroemischer_Kammhelm.JPG
 - R57 | silver dish of Theodosius, old photograph of the whole dish | 388 | Real Academia de la Historia, Madrid; slide of the University of Louvain | https://commons.wikimedia.org/wiki/File:Missorium_van_Theodosius_I,_GD000328.jpg
 - R58 | apse mosaic of Santa Pudenziana, described with photographs | about 402 to 417 | church, Rome | https://understandingrome.wordpress.com/2013/01/14/roman-christian-ness-or-christian-roman-ness-the-apse-mosaics-of-santa-pudenziana/
+- R59 | Child's wool tunic with tapestry bands, 62 cm high, 104.5 cm from cuff to cuff | 450 to 650 | Victoria and Albert Museum T.7-1947 (Egypt) | https://collections.vam.ac.uk/item/O119606/tunic-unknown/
+- R60 | The nummus, the low-value copper coin of the later empire (overview) | about 294 to the 600s | general article | https://en.wikipedia.org/wiki/Nummus
+- R61 | Jerome, Against Vigilantius, section 7 (candles at the Gospel) | about 406 | period text in English | https://www.newadvent.org/fathers/3010.htm
 
 ## 17. HOW TO DRAW IT WITH OUR RIG
 - Unnamed bishops use the plain look `BISHOP_HIST`; `BISHOP_ICON` is for icon-style pictures only.

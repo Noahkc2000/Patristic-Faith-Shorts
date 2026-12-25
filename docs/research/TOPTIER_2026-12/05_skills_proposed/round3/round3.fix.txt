@@ -1,0 +1,27 @@
+ROUND 3 of area 05 "worlds", 2026-12-24. Three blocks. PREPARED, NOT APPLIED.
+Why: the card finder now also understands a verse and a planned video's folder name or title, and there are two new cards.
+HOW TO APPLY: tools/apply_skill_fixes.py refuses these two files (its ALLOWED list holds only the hook and script skills), and that
+guard was left alone. Make the three replacements by hand, or let the coordinator decide to widen the list. Each OLD text was found
+exactly once in its file on 2026-12-24.
+
+
+### replace | .claude/skills/object-truth/SKILL.md | R3-1
+<<<<<<< OLD
+1. Do section 0 first, the ERA CARD and the REFERENCE BOARD: `python tools/era_card.py find "<story or year>"`, `show <id>`, `traps <id>`, then
+======= NEW
+1. Do section 0 first, the ERA CARD and the REFERENCE BOARD: `python tools/era_card.py find "<story, verse, year or planned video>"`, `show <id>`, `traps <id>`, then
+>>>>>>> END
+
+### replace | .claude/skills/object-truth/SKILL.md | R3-2
+<<<<<<< OLD
+1. Find the period: `python tools/era_card.py find "<story or year>"`, then `python tools/era_card.py show <id>` and `python tools/era_card.py traps <id>`.
+======= NEW
+1. Find the period: `python tools/era_card.py find "<story or year>"`, then `python tools/era_card.py show <id>` and `python tools/era_card.py traps <id>`. A verse works (`find "Judges 7"`), and so does a planned video's folder name or exact title. Two cards named = two times on screen: read both. Joseph's Egypt (`egypt_middle_kingdom`) is older than Moses' Egypt (`egypt_new_kingdom`): never mix them. For Genesis 1 to 11 (`before_abraham`) the look is our choice: no script says "this is how Noah dressed".
+>>>>>>> END
+
+### replace | .claude/skills/scene-detail/references/WORLD_CARD.md | R3-3
+<<<<<<< OLD
+- `python tools/era_card.py find "<story or year>"`, then `show <id>` and `traps <id>`.
+======= NEW
+- `python tools/era_card.py find "<story, verse, year or planned video>"`, then `show <id>` and `traps <id>`.
+>>>>>>> END

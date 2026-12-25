@@ -164,6 +164,10 @@ people (CLAUDE.md §11) — show workers generically, without chains, collars or
   (Blender: `upper room` set exists in the library.)
 
 ### 4.2 The Dura-Europos house church (Syria, converted c. 232–241 AD; buried 256 AD) [A]
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - After the rebuilding (about 234 in a new study; older books say up to 241) it was no longer lived in [B, one new study: https://news.yale.edu/2024/08/12/house-call-new-study-rethinks-early-christian-landmark]. Call it "a house rebuilt as a church" and draw no beds, ovens or household things in it (card `early_church`).
 The oldest identified church building: an ordinary courtyard house with rooms adapted — an **assembly hall** made by knocking two
 rooms together (≈ 5 × 13 m, a raised platform at one end, room for ~60–70), and a **baptistery room** with a **canopied font**
 (an arch on columns over a tank) painted with the **Good Shepherd** carrying a ram, **Adam and Eve**, the **women approaching the
@@ -187,6 +191,11 @@ biblical frescoes — useful for 3rd-c. Jewish dress.
   plain cross becomes common only in the later 4th–5th c.; crucifixion images are rare before the 5th c. [A].
 
 ### 4.4 Constantinian basilicas (from 313 AD) [A]
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - In the 300s the barrier round the altar can be WOOD: the church at Tyre, about 315, had a carved wooden lattice. Low marble panels are the later standard (card `constantine_fathers`).
+> - The front court, both readings: Tyre, about 315, certainly had one, with pillars on all four sides and fountains in the middle (Eusebius, Church History 10.4.39 to 40, https://www.newadvent.org/fathers/250110.htm). It is not certain for every early church: one account puts the one at Old St Peter's in the 500s (`05_HANDOVER.md`, RULES THAT LOSE, row 5). So draw one where the place is known to have had it, and leave it out where we do not know.
 - **Plan:** the Roman civic basilica made sacred — a long rectangular **nave** with **two or four aisles** separated by colonnades
   (often re-used *spolia* columns of different marbles), a **clerestory** of round-arched windows above, a **timber-trussed
   roof** (open trusses or a flat coffered ceiling), an **apse** at the end with a **semi-dome**, the bishop's **cathedra** and the

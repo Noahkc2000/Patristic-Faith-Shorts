@@ -4,7 +4,7 @@
 - years: 100 to 312
 - where: the Roman Empire: Rome, Smyrna, Antioch, Lyons, Carthage, Alexandria, Caesarea, Dura-Europos on the Euphrates
 - stories: Ignatius on the road to Rome; Polycarp before the governor; Justin and his school in Rome; Perpetua in Carthage; Irenaeus in Lyons; Origen the teacher; Cyprian; the sealed house at Dura; the catacombs; the great persecution of 303
-- keywords: ignatius, polycarp, justin, perpetua, felicity, irenaeus, origen, cyprian, tertullian, clement, catacomb, catacombs, martyr, martyrs, persecution, diocletian, decius, dura, house church, governor, arena, amphitheatre, smyrna, carthage, lyons, second century, third century, early christians, fish, anchor, shepherd, justin martyr, blandina, lawrence, agnes, apologist, didache, martyrdom, colosseum
+- keywords: ignatius, polycarp, justin, perpetua, felicity, irenaeus, origen, cyprian, tertullian, clement, catacomb, catacombs, martyr, martyrs, persecution, diocletian, decius, dura, house church, governor, arena, amphitheatre, smyrna, carthage, lyons, second century, third century, early christians, anchor, justin martyr, blandina, lawrence, agnes, apologist, didache, martyrdom, colosseum, good shepherd painting, fish symbol, ichthys, valentine, pliny, tacitus, marcion, gospel of thomas, lost gospels
 - lore: src/lore/02_architecture_and_cities.md sections 3.1, 4.1, 4.2, 4.3; src/lore/07_new_testament_world_and_acts.md sections 2, 3, 8; src/lore/06_everyday_life_customs.md sections 1, 2, 4, 6, 8, 9; src/lore/09_casting_appearance.md section 2
 - preset: earlyChurch
 - confidence: B

@@ -4,7 +4,7 @@
 - years: 2000 to 2026
 - where: America, Britain and Europe first; refugee camps in Jordan and Kenya; a rural clinic in Kenya
 - stories: a person praying today; a church service now; a house group; a hospital visit; a prison visit; a mission clinic; a refugee family; the closed churches of 2020
-- keywords: today, modern, present day, now, 2000s, 2010s, 2020s, 21st century, phone, smartphone, pandemic, covid, masks, refugee camp, prison, hospital, house group, parish, megachurch
+- keywords: today, modern, present day, 2000s, 2010s, 2020s, 21st century, phone, smartphone, pandemic, covid, masks, refugee camp, hospital, house group, parish, megachurch, prison visit, calendar, pets
 - lore: none
 - preset: none
 - confidence: B

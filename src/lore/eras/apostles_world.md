@@ -4,7 +4,7 @@
 - years: 30 to 100
 - where: Antioch, Cyprus, Asia Minor (Ephesus, Troas), Macedonia (Philippi, Thessalonica), Athens, Corinth, Malta, Italy and Rome
 - stories: Paul's journeys; Lydia at the river; the jail at Philippi; Paul in Athens; the leather shop at Corinth; the riot at Ephesus; Eutychus at the window; the storm and the shipwreck at Malta; Paul under guard in Rome; the letters to the churches; Peter in Rome; John and the seven churches
-- keywords: paul, apostle, apostles, acts, silas, barnabas, timothy, luke, lydia, priscilla, aquila, phoebe, antioch, ephesus, philippi, corinth, athens, thessalonica, malta, rome, nero, claudius, house church, epistle, shipwreck, tentmaker, seven churches, road to damascus, damascus road, saul of tarsus, tarsus, patmos, revelation, mars hill, areopagus, philemon, onesimus, galatia, colossae, laodicea, epistles, missionary journey
+- keywords: paul, apostle, apostles, acts, silas, barnabas, timothy, luke, lydia, priscilla, aquila, phoebe, antioch, ephesus, philippi, corinth, athens, thessalonica, malta, rome, nero, claudius, house church, epistle, shipwreck, tentmaker, seven churches, road to damascus, damascus road, saul of tarsus, tarsus, patmos, revelation, mars hill, areopagus, philemon, onesimus, galatia, colossae, laodicea, epistles, missionary journey, 666, mark of the beast, new jerusalem, luke wrote acts
 - lore: src/lore/07_new_testament_world_and_acts.md; src/lore/02_architecture_and_cities.md; src/lore/06_everyday_life_customs.md; src/lore/01_biblical_figures_and_attire.md section 3.5
 - preset: apostolicGrecoRoman
 - confidence: A: painted and carved people, shops, bread, lamps, inkwells and letters survive from these years; the first house meetings are known from texts only
@@ -48,7 +48,8 @@
 
 ## 3. FOOTWEAR
 - [A] A Roman fort has given over 7,000 shoes: boots, sandals, indoor shoes and bath clogs, in sizes for men, women and children; many date from about AD 200. (R13)
-- [C] Soldiers and travellers wear soles with iron nails, so a road scene has small round nail marks and a clicking step.
+- [A] Every Roman soldier at Jerusalem in AD 70 wore shoes thick with sharp nails; Josephus tells how a centurion slipped on the smooth temple pavement because of them. (R50)
+- [C] So give a soldier on stone a clicking step, and small round nail marks in dust; plain travellers can have plain soles.
 - [B] A citizen in a toga wears soft closed shoes and not sandals. (R1)
 - [A] Shoes are sold ready-made by a seller in the open square. (R5)
 
@@ -220,6 +221,7 @@
 - R47 | Blue glass bottle with two handles | 1st century AD | Art Institute of Chicago 1947.931 | https://www.artic.edu/artworks/62014
 - R48 | Small purple glass jar with two handles | AD 50 to 100 | Cleveland Museum of Art 1919.12 | https://clevelandart.org/art/1919.12
 - R49 | Silver coin of Claudius with Artemis of Ephesus in her temple | AD 41 to 54 | Roman Provincial Coinage I 2222 | https://rpc.ashmus.ox.ac.uk/type/65000
+- R50 | Josephus, The Jewish War, book 6, chapter 1, section 8 (the centurion Julian) | written about AD 75, about AD 70 | period text, Whiston translation, Project Gutenberg 2850 | https://www.gutenberg.org/files/2850/2850-h/2850-h.htm
 
 ## 17. HOW TO DRAW IT WITH OUR RIG
 - Use the preset `apostolicGrecoRoman`; citizens in togas come from the casting helper with the class set high, workers with the class set low.

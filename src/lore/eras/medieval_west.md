@@ -4,7 +4,7 @@
 - years: 500 to 1500
 - where: Latin-Christian western and northern Europe: England, France, the Low Countries, Germany, Italy, Spain, Scandinavia, Ireland
 - stories: Benedict writes his Rule; Gregory sends Augustine to the English; Aidan and Cuthbert in Northumbria; Bede at Jarrow; Charlemagne; the Vikings and the monks; 1066; Bernard and the Cistercians; Francis of Assisi; Dominic; Becket and the Canterbury pilgrims; the Black Death; Joan of Arc; Gutenberg prints the Bible
-- keywords: medieval, middle ages, monk, monks, nun, friar, abbey, monastery, cathedral, knight, castle, peasant, viking, pilgrim, crusade, benedict, francis of assisi, joan of arc, charlemagne, bede, aquinas, bernard, dominic, gutenberg, black death, tonsure, scribe, crusader, thomas aquinas, anselm, wycliffe, jan hus, hildegard, columba, boniface, magna carta, plague, cloister, illuminated manuscript, relic, reliquary, gothic, romanesque, templar, thomas becket, canterbury, clare of assisi, dante
+- keywords: medieval, middle ages, monk, monks, nun, friar, abbey, monastery, cathedral, knight, castle, peasant, viking, pilgrim, crusade, benedict, francis of assisi, joan of arc, charlemagne, bede, aquinas, bernard, dominic, gutenberg, black death, tonsure, crusader, thomas aquinas, anselm, wycliffe, jan hus, hildegard, columba, boniface, magna carta, cloister, illuminated manuscript, relic, reliquary, gothic, romanesque, templar, thomas becket, canterbury, clare of assisi, dante, scriptorium, halloween, all hallows
 - lore: none (our notes in src/lore stop at about AD 500)
 - preset: none
 - confidence: B (many facts rest on objects and texts; the look of poor homes and of the years 500 to 900 is thinner)
@@ -174,7 +174,7 @@ A thousand years is far too long for one look. Pick the phase first, then the co
 - [A] Village bones and pots are of sheep, cattle and pigs, with few wild animals. (R70)
 - [B] Straw lay on the floor and chickens walked about in village houses, according to records of the 1200s and 1300s. (R33)
 - [A] The Bayeux embroidery of the 1000s shows 202 horses, so the horse is the mark of the fighting rich. (R41)
-- [C] Potatoes, tomatoes, maize, turkeys, pumpkins and sunflowers come from America, so none belongs in a scene before 1492. 
+- [B] Potatoes, tomatoes, maize, turkeys, pumpkins, sunflowers, hot peppers, tobacco and cocoa come from America, so none belongs in a scene before 1492. (R96)
 
 ## 13. WORSHIP AND THE CHURCH
 - [A] Benedict's monks had a tunic, a cowl, which is a hooded robe, thick in winter and thin in summer, a scapular for work, a belt, stockings and shoes. (R29)
@@ -184,7 +184,8 @@ A thousand years is far too long for one look. Pick the phase first, then the co
 - [A] A painting of 1390 to 1400 shows Francis in brown and his brothers in grey, all tonsured, so early friars were not all chestnut brown. (R77)
 - [B] Dominicans wore a white tunic, scapular and hood with a black cloak over them, so they were called Black Friars. (R78, R79)
 - [A] Carthusians lived alone, each in his own small house with a garden round a cloister, and met in church. (R80, R81)
-- [C] Carthusian dress is all white with a broad scapular joined by side bands; we have not opened a period source for this, so check a picture first.
+- [A] A Carthusian painted in 1446 wears a thick off-white habit with a wide hood lying on the shoulders; he has a long beard and hair cut in a short straight fringe. (R97)
+- [C] The bands that join the front and back of the Carthusian scapular at the sides are not in that picture; find one that shows them before drawing the full figure.
 - [A] The council of 1215 told clergy to wear closed clothes neither too short nor too long, with no red or green and no pointed shoes. (R26)
 - [B] The bishop's hat began as a soft pointed cap in the 1000s; about 1125 it had two horns at the sides. (R82)
 - [B] From about 1150 the points stood front and back with two ribbons behind; it stayed low until the 1200s and then slowly grew. (R82)
@@ -328,6 +329,8 @@ A thousand years is far too long for one look. Pick the phase first, then the co
 - R93 | Hooded mourner with prayer beads, alabaster | 1404 to 1410 | Cleveland Museum of Art, 1940.128 | https://clevelandart.org/art/1940.128
 - R94 | The drawing of Joan in the margin of a Paris court register | 10 May 1429 | Paris, register of the Parlement | https://www.jeanne-darc.info/art-image/
 - R95 | Dating of the tunics said to be Francis's | tunic of 1155 to 1225 | Cortona and Florence, report in Science Daily | https://www.sciencedaily.com/releases/2007/09/070909092349.htm
+- R96 | List of plants and animals that crossed the ocean after 1492 (overview) | after 1492 | general article | https://en.wikipedia.org/wiki/Columbian_exchange
+- R97 | Portrait of a Carthusian by Petrus Christus, oil on oak, 29.2 x 21.6 cm | 1446 | The Met 49.7.19 | https://www.metmuseum.org/art/collection/search/435896
 
 ## 17. HOW TO DRAW IT WITH OUR RIG
 - We have nothing made for this period yet: no preset, no hero set and no cast entry after about AD 500.

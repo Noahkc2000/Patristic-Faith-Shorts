@@ -9,7 +9,7 @@ camera stands. Only then do you know which things are seen.
 
 ## 0. PERIOD (before the five)
 
-- `python tools/era_card.py find "<story or year>"`, then `show <id>` and `traps <id>`.
+- `python tools/era_card.py find "<story, verse, year or planned video>"`, then `show <id>` and `traps <id>`.
 - No card fits? `python tools/era_card.py template --id <id> --name "<name>"`, fill it, `check <id>` must PASS.
 - It leaves: `ERA: <id>` and the traps that matter for this video.
 

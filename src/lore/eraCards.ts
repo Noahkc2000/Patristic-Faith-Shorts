@@ -3,6 +3,8 @@
    The cards are the source; this file only lets code find the right card and its traps. */
 
 export type EraCardId =
+  | 'before_abraham'
+  | 'egypt_middle_kingdom'
   | 'patriarchs'
   | 'egypt_new_kingdom'
   | 'wilderness'
@@ -42,6 +44,61 @@ export type EraCardIndex = {
 };
 
 export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
+  before_abraham: {
+    id: 'before_abraham',
+    name: 'Before Abraham (Genesis 1 to 11)',
+    from: -3500,
+    to: -2000,
+    where: 'the land of the two rivers (Tigris and Euphrates), Shinar, Ararat; our choice of look, not a dated place',
+    stories: ['Creation', 'Adam and Eve in Eden', 'the serpent and the tree', 'Cain and Abel', 'Enoch walks with God', 'Methuselah and the long lives', 'the Nephilim', 'Noah builds the ark', 'the animals and the flood', 'the raven and the dove', 'Noah\'s vineyard', 'the tower of Babel'],
+    keywords: ['adam', 'eve', 'eden', 'garden of eden', 'cain', 'abel', 'seth', 'enoch', 'methuselah', 'noah', 'ark size', 'noah\'s ark', 'flood', 'nephilim', 'giants of genesis', 'babel', 'tower of babel', 'shinar', 'serpent', 'forbidden fruit', 'tree of life', 'cherubim', 'flaming sword', 'jubal', 'tubal-cain', 'dinosaurs', 'sumer', 'sumerian', 'uruk', 'ziggurat', 'gudea', 'mesopotamia', 'before abraham', 'first murder', 'rainbow', 'seven days of creation', 'first man'],
+    preset: 'primeval',
+    confidence: 'C',
+    file: 'src/lore/eras/before_abraham.md',
+    traps: [
+      'Never an apple on the tree (draw a fruit that nobody can name, or keep it in leaf shadow).',
+      'Never cave men in torn furs with clubs (draw farmers and shepherds with neat hide wraps and wool).',
+      'Never a bathtub boat with a little house and giraffe necks out of the roof (draw a very long closed wooden box, black with pitch, with one door in the side).',
+      'Never a ship\'s bow, a mast, a wheel or a rudder on the ark (draw flat ends).',
+      'Never the round spiral tower of the famous painting (draw a square stepped brick tower with straight stairs in front).',
+      'Never stone blocks at Babel (draw red-brown burnt bricks and black tar between them).',
+      'Never baby angels at the gate of Eden (draw tall winged shapes of light and a turning blade of fire).',
+      'Never a red or horned devil in the tree (draw a serpent, half in shadow).',
+      'Never dinosaurs on the ark or beside Adam as a fact (when the video asks about them, show bones in rock and say what the text does and does not name).',
+      'Never "two of every animal" as the whole story (show seven pairs of the clean ones too).',
+      'Never wheels with spokes, horses with riders or iron swords (draw solid plank wheels, donkeys and copper tools).',
+      'Never the skyline of Babylon with blue gates behind the tower: that is Nebuchadnezzar\'s city, about 1500 years later or more (draw plain brick, scaffolds of poles, brick ovens with smoke).',
+      'Never a museum object on screen as Noah\'s or Adam\'s own (say "from the same lands, long ago" or leave it out).',
+      'Never God as an old man with a beard in the clouds (draw light).',
+    ],
+  },
+  egypt_middle_kingdom: {
+    id: 'egypt_middle_kingdom',
+    name: 'Joseph\'s Egypt (Middle Kingdom and the years after it)',
+    from: -2000,
+    to: -1550,
+    where: 'Egypt along the Nile, from the Delta (Goshen, Avaris) to Thebes',
+    stories: ['Joseph is sold into Egypt', 'Joseph and Potiphar\'s wife', 'Joseph in prison', 'the cupbearer and the baker', 'Pharaoh\'s dreams of the cows and the grain', 'Joseph is raised over Egypt', 'the seven years of plenty and famine', 'the brothers bow down', 'the silver cup in Benjamin\'s sack', 'Joseph weeps and tells his brothers who he is', 'Jacob comes to Egypt', 'Jacob is embalmed'],
+    keywords: ['joseph in egypt', 'potiphar', 'potiphar\'s wife', 'cupbearer', 'baker', 'pharaoh\'s dream', 'pharaoh\'s dreams', 'seven cows', 'lean cows', 'famine', 'granary', 'granaries', 'storehouses', 'silver cup', 'benjamin', 'joseph\'s brothers in egypt', 'vizier', 'middle kingdom', 'hyksos', 'avaris', 'heqanakht', 'meketre', 'lahun', 'twelfth dynasty', 'joseph in prison', 'joseph and pharaoh', 'joseph and his brothers', 'joseph forgives', 'seven years of famine', 'dream of pharaoh', 'dreams of pharaoh'],
+    preset: null,
+    confidence: 'B',
+    file: 'src/lore/eras/egypt_middle_kingdom.md',
+    traps: [
+      'Never Joseph in the striped royal headcloth with a cobra: only the king wears it (draw a shaved head or a plain dark wig, white linen, a collar and a ring).',
+      'Never pleated, see-through robes with wide sleeves (that is the age of Ramesses; draw plain smooth linen, narrow and wrapped).',
+      'Never the brothers and the Egyptians in the same clothes (draw patterned wool, beards and full hair against white linen and shaved chins).',
+      'Never ranks of war chariots and horsemen (draw river boats, donkeys and men on foot).',
+      'Never a camel train going down to buy grain (the text says donkeys; the traders who bought Joseph did have camels, Genesis 37:25).',
+      'Never pyramids being built by slaves behind Joseph (draw brick walls, palms and the river; old pyramids may stand far off).',
+      'Never a farm silo or a barn with a pointed wooden roof (draw a walled brick yard with open bins and a stair).',
+      'Never coins in the sacks (draw small tied bundles of silver pieces).',
+      'Never a gold human-shaped coffin for Jacob (draw a long painted box with two eyes on its side).',
+      'Never a stone dungeon with iron bars and chains on the wall (draw a mud-brick walled yard with a guarded wooden door).',
+      'Never one long table with chairs for the brothers\' meal (draw small stands, stools or mats, in three separate groups).',
+      'Never a Pharaoh\'s name, a year or the word Hyksos on screen as a fact (write only "Pharaoh").',
+      'Never the coat of many colours on Joseph in Egypt (his brothers took it from him in Canaan, Genesis 37:23).',
+    ],
+  },
   patriarchs: {
     id: 'patriarchs',
     name: 'The patriarchs (Middle Bronze Age Canaan)',
@@ -49,7 +106,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: -1550,
     where: 'Canaan (the hill country, the Negev, the coast), with visits to Haran in the north and to Egypt',
     stories: ['Abraham leaves Haran', 'the three visitors at Mamre', 'Hagar in the desert', 'the binding of Isaac', 'Abraham buys the cave of Machpelah', 'Rebekah at the well', 'Jacob and Esau', 'Jacob\'s dream at Bethel', 'Jacob wrestles', 'Jacob meets Esau', 'Joseph and his coat', 'Joseph is sold', 'the brothers go down to Egypt'],
-    keywords: ['abraham', 'sarah', 'isaac', 'rebekah', 'jacob', 'esau', 'rachel', 'leah', 'laban', 'hagar', 'ishmael', 'lot', 'melchizedek', 'joseph\'s brothers', 'judah', 'canaan', 'canaanite', 'mamre', 'hebron', 'shechem', 'bethel', 'beersheba', 'haran', 'middle bronze age', 'patriarch', 'patriarchs', 'genesis', 'abram', 'sarai', 'sodom', 'gomorrah', 'coat of many colours', 'coat of many colors', 'jacob\'s ladder', 'mount moriah', 'twelve sons'],
+    keywords: ['abraham', 'sarah', 'isaac', 'rebekah', 'jacob', 'esau', 'rachel', 'leah', 'laban', 'hagar', 'ishmael', 'melchizedek', 'joseph\'s brothers', 'judah', 'canaan', 'canaanite', 'mamre', 'hebron', 'shechem', 'bethel', 'beersheba', 'haran', 'middle bronze age', 'patriarch', 'patriarchs', 'genesis', 'abram', 'sarai', 'sodom', 'gomorrah', 'coat of many colours', 'coat of many colors', 'jacob\'s ladder', 'mount moriah', 'twelve sons', 'lot\'s wife', 'abraham and lot', 'book of job', 'job', 'job\'s friends', 'uz', 'binding of isaac'],
     preset: 'patriarchs',
     confidence: 'B',
     file: 'src/lore/eras/patriarchs.md',
@@ -75,7 +132,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: -1070,
     where: 'Egypt: the eastern Nile Delta, Memphis, Thebes and the desert roads to Sinai',
     stories: ['the Israelites make bricks', 'baby Moses in the basket', 'Moses in Pharaoh\'s house', 'Moses kills the Egyptian and flees', 'Moses before Pharaoh', 'the ten plagues', 'the first Passover', 'the Exodus', 'the crossing of the sea', 'Pharaoh\'s chariots'],
-    keywords: ['moses', 'pharaoh', 'aaron', 'miriam', 'egypt', 'egyptian', 'exodus', 'passover', 'plagues', 'red sea', 'nile', 'goshen', 'rameses', 'pithom', 'brick', 'bricks', 'chariot', 'taskmaster', 'new kingdom', 'ramesses', 'rekhmire', 'burning bush court', 'magicians', 'ten plagues', 'firstborn', 'pharaoh\'s daughter', 'baby moses', 'basket in the nile', 'midwives', 'potiphar', 'joseph in egypt', 'pyramid', 'slavery in egypt'],
+    keywords: ['moses', 'pharaoh', 'aaron', 'miriam', 'egypt', 'egyptian', 'exodus', 'passover', 'plagues', 'red sea', 'nile', 'goshen', 'rameses', 'pithom', 'brick', 'bricks', 'chariot', 'taskmaster', 'new kingdom', 'ramesses', 'rekhmire', 'burning bush court', 'magicians', 'ten plagues', 'firstborn', 'pharaoh\'s daughter', 'baby moses', 'basket in the nile', 'midwives', 'pyramid', 'slavery in egypt'],
     preset: 'egyptNewKingdom',
     confidence: 'A',
     file: 'src/lore/eras/egypt_new_kingdom.md',
@@ -127,7 +184,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: -930,
     where: 'the hill country, the Jordan valley and the coast of Canaan and Israel; the Philistine cities Gaza, Ashkelon, Ashdod, Ekron and Gath',
     stories: ['Joshua', 'Rahab', 'Deborah', 'Gideon and the 300', 'Samson', 'Ruth and Boaz', 'Hannah and Samuel', 'Saul', 'David and Goliath', 'David and Jonathan', 'Solomon and the first Temple', 'the Queen of Sheba'],
-    keywords: ['judges', 'joshua', 'jericho', 'rahab', 'deborah', 'gideon', 'samson', 'delilah', 'ruth', 'boaz', 'naomi', 'hannah', 'samuel', 'eli', 'shiloh', 'saul', 'jonathan', 'david', 'goliath', 'philistine', 'philistines', 'bathsheba', 'absalom', 'solomon', 'queen of sheba', 'first temple', 'solomon\'s temple', 'sling', 'valley of elah', 'ark of the covenant', 'walls of jericho', 'king david', 'king saul', 'king solomon', 'shepherd boy', 'five smooth stones', 'dagon', 'nathan', 'temple of solomon'],
+    keywords: ['judges', 'joshua', 'jericho', 'rahab', 'deborah', 'gideon', 'samson', 'delilah', 'ruth', 'boaz', 'naomi', 'hannah', 'samuel', 'eli', 'shiloh', 'saul', 'jonathan', 'david', 'goliath', 'philistine', 'philistines', 'bathsheba', 'absalom', 'solomon', 'queen of sheba', 'first temple', 'solomon\'s temple', 'sling', 'valley of elah', 'ark of the covenant', 'walls of jericho', 'king david', 'king saul', 'king solomon', 'shepherd boy', 'five smooth stones', 'dagon', 'nathan', 'temple of solomon', 'samson\'s hair', 'witch of endor', 'endor', 'two mothers', 'judgment of solomon'],
     preset: 'conquestJudges, unitedMonarchy',
     confidence: 'B',
     file: 'src/lore/eras/judges_early_kings.md',
@@ -179,7 +236,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: -539,
     where: 'Babylon on the Euphrates, the plain and canals of southern Iraq, and the villages where the people of Judah were settled',
     stories: ['Daniel and his friends at court', 'the golden image and the furnace', 'Nebuchadnezzar\'s dream', 'the writing on the wall', 'Ezekiel by the canal', 'the exiles by the rivers of Babylon (Psalm 137)', 'King Jehoiachin in Babylon'],
-    keywords: ['babylon', 'babylonian', 'nebuchadnezzar', 'daniel', 'shadrach', 'meshach', 'abednego', 'furnace', 'belshazzar', 'nabonidus', 'ezekiel', 'exile', 'exiles', 'ishtar gate', 'ziggurat', 'chebar', 'jehoiachin', 'jeremiah', 'zedekiah', 'fall of jerusalem', 'lamentations', 'rivers of babylon', 'hanging gardens', 'writing on the wall', 'handwriting on the wall', 'fiery furnace', 'golden statue', 'statue of gold'],
+    keywords: ['babylon', 'babylonian', 'nebuchadnezzar', 'daniel', 'shadrach', 'meshach', 'abednego', 'furnace', 'belshazzar', 'nabonidus', 'ezekiel', 'exile', 'exiles', 'ishtar gate', 'ziggurat', 'chebar', 'jehoiachin', 'jeremiah', 'zedekiah', 'fall of jerusalem', 'lamentations', 'rivers of babylon', 'hanging gardens', 'writing on the wall', 'handwriting on the wall', 'fiery furnace', 'golden statue', 'statue of gold', 'seventy years', 'letter to the exiles', 'daniel in babylon', 'tower of marduk'],
     preset: 'babylonExile',
     confidence: 'B',
     file: 'src/lore/eras/babylon.md',
@@ -206,7 +263,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: -332,
     where: 'Persepolis and Susa in Iran, Babylon under Persian rule, the small province of Judah (Yehud), and the Nile island of Elephantine',
     stories: ['Cyrus sends the exiles home', 'Daniel and the lions', 'the second Temple is built', 'Esther before the king', 'Haman and Mordecai', 'Ezra reads the Law', 'Nehemiah rebuilds the walls'],
-    keywords: ['persia', 'persian', 'cyrus', 'darius', 'xerxes', 'artaxerxes', 'esther', 'mordecai', 'haman', 'vashti', 'susa', 'shushan', 'persepolis', 'ezra', 'nehemiah', 'zerubbabel', 'lions den', 'yehud', 'elephantine', 'median', 'return from exile', 'rebuilding the temple', 'rebuild the walls', 'haggai', 'zechariah', 'malachi', 'queen esther', 'purim', 'cyrus cylinder'],
+    keywords: ['persia', 'persian', 'cyrus', 'darius', 'xerxes', 'artaxerxes', 'esther', 'mordecai', 'haman', 'vashti', 'susa', 'shushan', 'persepolis', 'ezra', 'nehemiah', 'zerubbabel', 'lions den', 'yehud', 'elephantine', 'median', 'return from exile', 'rebuilding the temple', 'rebuild the walls', 'haggai', 'zechariah', 'malachi', 'queen esther', 'purim', 'cyrus cylinder', 'daniel in the lions den'],
     preset: 'persian',
     confidence: 'B',
     file: 'src/lore/eras/persia.md',
@@ -233,7 +290,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: -63,
     where: 'Judea and Jerusalem, Idumea, the coast cities, Galilee, Alexandria and Egypt, Syria, Macedonia',
     stories: ['Alexander comes east', 'the Scriptures put into Greek at Alexandria', 'Jason builds a gymnasium in Jerusalem', 'Antiochus IV robs the Temple', 'Mattathias at Modein', 'Judas Maccabeus cleans the Temple', 'Eleazar and the war elephant', 'the Hasmonean priest-kings', 'the first scrolls at Qumran'],
-    keywords: ['maccabees', 'maccabee', 'hanukkah', 'hellenistic', 'greek', 'alexander', 'ptolemy', 'seleucid', 'antiochus', 'hasmonean', 'judas maccabeus', 'mattathias', 'modein', 'septuagint', 'qumran', 'elephant', 'phalanx', 'alexandria', 'gymnasium', 'alexander the great', 'antiochus epiphanes', 'abomination of desolation', 'silent years', 'between the testaments', 'intertestamental', 'apocrypha', 'ptolemies', 'seleucids', 'rededication'],
+    keywords: ['maccabees', 'maccabee', 'hanukkah', 'hellenistic', 'greek', 'alexander', 'ptolemy', 'seleucid', 'antiochus', 'hasmonean', 'judas maccabeus', 'mattathias', 'modein', 'septuagint', 'qumran', 'elephant', 'phalanx', 'alexandria', 'gymnasium', 'alexander the great', 'antiochus epiphanes', 'abomination of desolation', 'silent years', 'between the testaments', 'intertestamental', 'apocrypha', 'ptolemies', 'seleucids', 'rededication', 'dead sea scrolls'],
     preset: 'hellenistic',
     confidence: 'B',
     file: 'src/lore/eras/greek_maccabees.md',
@@ -260,7 +317,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: 135,
     where: 'Judea, Jerusalem, Galilee, Samaria, the Jordan valley and the Dead Sea shore',
     stories: ['Herod builds', 'the birth of Christ', 'the Gospels', 'Pentecost in Jerusalem', 'the war of 66 to 70 and the fall of the Temple', 'Masada', 'the revolt of 132 to 135 and the caves of the Judean desert'],
-    keywords: ['roman judea', 'judea', 'galilee', 'jerusalem', 'herod', 'herodian', 'gospel', 'gospels', 'nativity', 'pharisee', 'temple', 'pilate', 'masada', 'jewish war', 'zealot', 'bar kokhba', 'babatha', 'cave of letters', 'qumran', 'capernaum', 'jesus', 'christ', 'messiah', 'bethlehem', 'nazareth', 'wise men', 'magi', 'shepherds', 'john the baptist', 'disciples', 'peter', 'cana', 'wedding at cana', 'sermon on the mount', 'good samaritan', 'prodigal son', 'lazarus', 'bethany', 'zacchaeus', 'synagogue', 'sanhedrin', 'caiaphas', 'centurion', 'tax collector', 'last supper', 'gethsemane', 'crucifixion', 'golgotha', 'empty tomb', 'resurrection', 'emmaus', 'sea of galilee', 'fisherman', 'parable', 'pentecost', 'stephen'],
+    keywords: ['roman judea', 'judea', 'galilee', 'jerusalem', 'herod', 'herodian', 'gospel', 'gospels', 'nativity', 'pharisee', 'temple', 'pilate', 'masada', 'jewish war', 'zealot', 'bar kokhba', 'babatha', 'cave of letters', 'qumran', 'capernaum', 'jesus', 'christ', 'messiah', 'bethlehem', 'nazareth', 'wise men', 'magi', 'shepherds', 'john the baptist', 'disciples', 'peter', 'cana', 'wedding at cana', 'sermon on the mount', 'good samaritan', 'prodigal son', 'lazarus', 'bethany', 'zacchaeus', 'synagogue', 'sanhedrin', 'caiaphas', 'centurion', 'tax collector', 'last supper', 'gethsemane', 'crucifixion', 'golgotha', 'empty tomb', 'resurrection', 'emmaus', 'sea of galilee', 'fisherman', 'parable', 'pentecost', 'stephen', 'rhoda', 'thomas', 'doubting thomas', 'mary magdalene', 'magdalene', 'gardener', 'judas', 'judas iscariot', 'barabbas', 'simeon and anna', 'denarius', 'caesar\'s coin', 'feeding of the 5000', 'five thousand', 'loaves and fishes', 'walking on water', 'jesus baptised', 'jesus baptized', 'triumphal entry', 'palm sunday', 'temple curtain', 'temple veil', 'lepers', 'leper', 'woman at the well', 'samaritan', 'caesarea', 'mary and joseph', 'flight to egypt', 'nicodemus', 'transfiguration', 'joseph the carpenter', 'the carpenter', 'joseph of nazareth', 'joseph of arimathea', 'woman caught in adultery', 'five loaves'],
     preset: 'herodianJudea',
     confidence: 'A',
     file: 'src/lore/eras/roman_judea.md',
@@ -287,7 +344,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: 100,
     where: 'Antioch, Cyprus, Asia Minor (Ephesus, Troas), Macedonia (Philippi, Thessalonica), Athens, Corinth, Malta, Italy and Rome',
     stories: ['Paul\'s journeys', 'Lydia at the river', 'the jail at Philippi', 'Paul in Athens', 'the leather shop at Corinth', 'the riot at Ephesus', 'Eutychus at the window', 'the storm and the shipwreck at Malta', 'Paul under guard in Rome', 'the letters to the churches', 'Peter in Rome', 'John and the seven churches'],
-    keywords: ['paul', 'apostle', 'apostles', 'acts', 'silas', 'barnabas', 'timothy', 'luke', 'lydia', 'priscilla', 'aquila', 'phoebe', 'antioch', 'ephesus', 'philippi', 'corinth', 'athens', 'thessalonica', 'malta', 'rome', 'nero', 'claudius', 'house church', 'epistle', 'shipwreck', 'tentmaker', 'seven churches', 'road to damascus', 'damascus road', 'saul of tarsus', 'tarsus', 'patmos', 'revelation', 'mars hill', 'areopagus', 'philemon', 'onesimus', 'galatia', 'colossae', 'laodicea', 'epistles', 'missionary journey'],
+    keywords: ['paul', 'apostle', 'apostles', 'acts', 'silas', 'barnabas', 'timothy', 'luke', 'lydia', 'priscilla', 'aquila', 'phoebe', 'antioch', 'ephesus', 'philippi', 'corinth', 'athens', 'thessalonica', 'malta', 'rome', 'nero', 'claudius', 'house church', 'epistle', 'shipwreck', 'tentmaker', 'seven churches', 'road to damascus', 'damascus road', 'saul of tarsus', 'tarsus', 'patmos', 'revelation', 'mars hill', 'areopagus', 'philemon', 'onesimus', 'galatia', 'colossae', 'laodicea', 'epistles', 'missionary journey', '666', 'mark of the beast', 'new jerusalem', 'luke wrote acts'],
     preset: 'apostolicGrecoRoman',
     confidence: 'A',
     file: 'src/lore/eras/apostles_world.md',
@@ -313,7 +370,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: 312,
     where: 'the Roman Empire: Rome, Smyrna, Antioch, Lyons, Carthage, Alexandria, Caesarea, Dura-Europos on the Euphrates',
     stories: ['Ignatius on the road to Rome', 'Polycarp before the governor', 'Justin and his school in Rome', 'Perpetua in Carthage', 'Irenaeus in Lyons', 'Origen the teacher', 'Cyprian', 'the sealed house at Dura', 'the catacombs', 'the great persecution of 303'],
-    keywords: ['ignatius', 'polycarp', 'justin', 'perpetua', 'felicity', 'irenaeus', 'origen', 'cyprian', 'tertullian', 'clement', 'catacomb', 'catacombs', 'martyr', 'martyrs', 'persecution', 'diocletian', 'decius', 'dura', 'house church', 'governor', 'arena', 'amphitheatre', 'smyrna', 'carthage', 'lyons', 'second century', 'third century', 'early christians', 'fish', 'anchor', 'shepherd', 'justin martyr', 'blandina', 'lawrence', 'agnes', 'apologist', 'didache', 'martyrdom', 'colosseum'],
+    keywords: ['ignatius', 'polycarp', 'justin', 'perpetua', 'felicity', 'irenaeus', 'origen', 'cyprian', 'tertullian', 'clement', 'catacomb', 'catacombs', 'martyr', 'martyrs', 'persecution', 'diocletian', 'decius', 'dura', 'house church', 'governor', 'arena', 'amphitheatre', 'smyrna', 'carthage', 'lyons', 'second century', 'third century', 'early christians', 'anchor', 'justin martyr', 'blandina', 'lawrence', 'agnes', 'apologist', 'didache', 'martyrdom', 'colosseum', 'good shepherd painting', 'fish symbol', 'ichthys', 'valentine', 'pliny', 'tacitus', 'marcion', 'gospel of thomas', 'lost gospels'],
     preset: 'earlyChurch',
     confidence: 'B',
     file: 'src/lore/eras/early_church.md',
@@ -340,7 +397,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: 500,
     where: 'the Roman Empire from Britain to Syria and Egypt; above all Rome, Milan, Constantinople, Nicaea, Caesarea in Cappadocia, Antioch, Jerusalem, Hippo, the Egyptian desert; Ireland for Patrick',
     stories: ['Constantine and the sign', 'the council of Nicaea', 'Athanasius in exile', 'Basil and the poor', 'the two Gregories', 'Chrysostom and the empress', 'Ambrose and Theodosius', 'Jerome and the Bible', 'Augustine in the garden', 'Antony and the desert monks', 'Nicholas', 'Patrick'],
-    keywords: ['constantine', 'nicaea', 'athanasius', 'basil', 'gregory', 'chrysostom', 'ambrose', 'jerome', 'augustine', 'monica', 'antony', 'desert', 'monk', 'monks', 'patrick', 'nicholas', 'theodosius', 'julian', 'arius', 'basilica', 'council', 'bishop', 'emperor', 'fourth century', 'fifth century', 'late roman', 'constantinople', 'hippo', 'milan', 'saint nicholas', 'st nicholas', 'santa claus', 'nicene creed', 'edict of milan', 'milvian bridge', 'helena', 'true cross', 'desert fathers', 'anthony', 'pachomius', 'cyril', 'ephrem', 'vulgate', 'simeon stylites', 'chalcedon'],
+    keywords: ['constantine', 'nicaea', 'athanasius', 'basil', 'gregory', 'chrysostom', 'ambrose', 'jerome', 'augustine', 'monica', 'antony', 'desert', 'monk', 'monks', 'patrick', 'nicholas', 'theodosius', 'julian', 'arius', 'basilica', 'council', 'bishop', 'emperor', 'fourth century', 'fifth century', 'late roman', 'constantinople', 'hippo', 'milan', 'saint nicholas', 'st nicholas', 'santa claus', 'nicene creed', 'edict of milan', 'milvian bridge', 'helena', 'true cross', 'desert fathers', 'anthony', 'pachomius', 'cyril', 'ephrem', 'vulgate', 'simeon stylites', 'chalcedon', 'telemachus', 'last gladiator', 'forty martyrs', 'sebaste', 'macrina', 'cappadocia'],
     preset: 'imperialChurch',
     confidence: 'B',
     file: 'src/lore/eras/constantine_fathers.md',
@@ -398,7 +455,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: 1500,
     where: 'Latin-Christian western and northern Europe: England, France, the Low Countries, Germany, Italy, Spain, Scandinavia, Ireland',
     stories: ['Benedict writes his Rule', 'Gregory sends Augustine to the English', 'Aidan and Cuthbert in Northumbria', 'Bede at Jarrow', 'Charlemagne', 'the Vikings and the monks', '1066', 'Bernard and the Cistercians', 'Francis of Assisi', 'Dominic', 'Becket and the Canterbury pilgrims', 'the Black Death', 'Joan of Arc', 'Gutenberg prints the Bible'],
-    keywords: ['medieval', 'middle ages', 'monk', 'monks', 'nun', 'friar', 'abbey', 'monastery', 'cathedral', 'knight', 'castle', 'peasant', 'viking', 'pilgrim', 'crusade', 'benedict', 'francis of assisi', 'joan of arc', 'charlemagne', 'bede', 'aquinas', 'bernard', 'dominic', 'gutenberg', 'black death', 'tonsure', 'scribe', 'crusader', 'thomas aquinas', 'anselm', 'wycliffe', 'jan hus', 'hildegard', 'columba', 'boniface', 'magna carta', 'plague', 'cloister', 'illuminated manuscript', 'relic', 'reliquary', 'gothic', 'romanesque', 'templar', 'thomas becket', 'canterbury', 'clare of assisi', 'dante'],
+    keywords: ['medieval', 'middle ages', 'monk', 'monks', 'nun', 'friar', 'abbey', 'monastery', 'cathedral', 'knight', 'castle', 'peasant', 'viking', 'pilgrim', 'crusade', 'benedict', 'francis of assisi', 'joan of arc', 'charlemagne', 'bede', 'aquinas', 'bernard', 'dominic', 'gutenberg', 'black death', 'tonsure', 'crusader', 'thomas aquinas', 'anselm', 'wycliffe', 'jan hus', 'hildegard', 'columba', 'boniface', 'magna carta', 'cloister', 'illuminated manuscript', 'relic', 'reliquary', 'gothic', 'romanesque', 'templar', 'thomas becket', 'canterbury', 'clare of assisi', 'dante', 'scriptorium', 'halloween', 'all hallows'],
     preset: null,
     confidence: 'B',
     file: 'src/lore/eras/medieval_west.md',
@@ -517,7 +574,7 @@ export const ERA_CARDS: Record<EraCardId, EraCardIndex> = {
     to: 2026,
     where: 'America, Britain and Europe first; refugee camps in Jordan and Kenya; a rural clinic in Kenya',
     stories: ['a person praying today', 'a church service now', 'a house group', 'a hospital visit', 'a prison visit', 'a mission clinic', 'a refugee family', 'the closed churches of 2020'],
-    keywords: ['today', 'modern', 'present day', 'now', '2000s', '2010s', '2020s', '21st century', 'phone', 'smartphone', 'pandemic', 'covid', 'masks', 'refugee camp', 'prison', 'hospital', 'house group', 'parish', 'megachurch'],
+    keywords: ['today', 'modern', 'present day', '2000s', '2010s', '2020s', '21st century', 'phone', 'smartphone', 'pandemic', 'covid', 'masks', 'refugee camp', 'hospital', 'house group', 'parish', 'megachurch', 'prison visit', 'calendar', 'pets'],
     preset: null,
     confidence: 'B',
     file: 'src/lore/eras/today.md',
@@ -546,7 +603,8 @@ export const eraCardsForYear = (year: number): EraCardIndex[] =>
 
 const foldWord = (w: string): string => (w.length > 4 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
 const foldText = (s: string): string =>
-  s.toLowerCase().replace(/[^a-z0-9']+/g, ' ').trim().split(' ').map(foldWord).join(' ');
+  s.toLowerCase().replace(/’/g, "'").replace(/[^a-z0-9']+/g, ' ').trim().split(' ')
+    .map((w) => foldWord(w.replace(/'s$/, '').replace(/^'+|'+$/g, ''))).filter(Boolean).join(' ');
 
 /** The card a title or a script line belongs to, by its keywords; undefined when none is named.
     Plurals fold (crusades finds crusade), the same way as `python tools/era_card.py find`. */

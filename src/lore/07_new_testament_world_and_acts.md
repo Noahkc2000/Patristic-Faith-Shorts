@@ -75,6 +75,11 @@ eastern-Mediterranean people of the period: olive skin, dark eyes, dark hair —
 
 ## 5. Paul's cities — what each looked like in his day (and the classic anachronisms)
 
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - The Erastus paving at Corinth is real, but its date, and whether he is the Erastus of Romans 16:23, are argued: mark it [B] and say "an Erastus" (card `apostles_world`).
+> - The theatre at Ephesus: sources run from about 17,000 to 25,000 seats, and its stage was still being rebuilt until about AD 66. Show scaffolding on the stage in Paul's day.
+
 | City (Acts) | What to show | Anachronism traps |
 |---|---|---|
 | **Damascus** (9) | an oasis city of the Barada river, orchards; a long colonnaded **"Straight Street"** (Via Recta) with gates; Paul let down **in a basket through an opening in the wall** (9:25; 2 Cor 11:33) [A] | the Umayyad Mosque (8th c.) |
@@ -124,6 +129,12 @@ Xenophontos, 16th c.; Western Apocalypse manuscripts like the Beatus codices, 10
    beautiful, clear, gold-and-crystal city; never a medieval castle or a modern skyline.
 
 ## 8. The early Church after the apostles (2nd–5th c.)
+
+> **CORRECTED 2026-12-24. Where this section differs from these lines, these lines win (new videos only; the era cards
+> in `src/lore/eras/` hold the sources).**
+> - Dura is "a house rebuilt as a church": after the rebuilding nobody lived in it [B, one new study] (card `early_church`).
+> - Unnamed bishops of the 300s wear plain good clothes, with no white band: the band is first explained in a text of about 400. Named saints keep their icon looks (card `constantine_fathers`).
+> - Monks of Egypt: a linen tunic with sleeves to about the elbow, a belt, a small hood, a goatskin or a sheepskin, and usually bare feet.
 
 - **2nd c.:** house churches; bishops/elders in ordinary good clothes (no vestments yet); Polycarp of Smyrna (martyred c. 155,
   aged **86**: "eighty-six years I have served Him", *Martyrdom of Polycarp* 9) — old, white-haired, standing in the stadium, the
