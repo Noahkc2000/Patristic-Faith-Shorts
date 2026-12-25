@@ -33,7 +33,9 @@ In a small room (deepest wall under about 6 m) leave it off: `depthAir(...).note
 A LAMP-LIT ROOM: two tools, chosen by the WALLS.
 - PLAIN walls (matte or toon; a set built for one video): `const room = lampRoom3({cam, t, lamps: [{at: [x, y, z]}]})`,
   then `light={{...base, ...room.light}} lights={room.lights}`; people from `room.planAt(pos)` and `room.keyAt(pos)`
-  with `<Lit dim={0.75}>`. With `shapeShadows` the first flame throws each person's own shape (soft, 55 % dark).
+  with `<Lit dim={0.75}>` (never all the way: at the full amount a face 2.5 m from the flame is 37 % bright and reads
+  muddy; at three quarters it is 47 %). With `shapeShadows` the first flame throws the people's shadows (soft, 55 %
+  dark): on the floor, and people who stand in a row beside the lamp throw ONE joined band, so stage them apart.
   NEVER on painted walls: the painted material draws light in three flat steps, so a flame becomes rings
   (seen: comp `WorldsLampSheet`, page 5).
 - PAINTED walls (every hero set) (look W4): `roomShade` on `<HeroSetShot>`, or `<WorldSwitches roomShade>`: the set

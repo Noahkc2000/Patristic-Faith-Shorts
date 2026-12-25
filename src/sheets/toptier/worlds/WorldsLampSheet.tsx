@@ -2,10 +2,10 @@
    Does a lamp that lights the ROOM (engine/light/LampRoom3.tsx) work? Plain walls first, then the painted walls of the hero sets.
 
      0   a plain room at night as a scene is lit today: one big light on the whole set, the people lit by the lamp plan
-     1   the same room: the flame lights the walls and the floor (as tuned)
-     2,3 the same with a weaker and a stronger flame (to choose the strength)
+     1   the same room: the flame lights the walls and the floor (as tuned); people dimmed 75 % of the way (see LAMP_DIM below)
+     2,3 the same with a weaker and a stronger flame (to choose the strength); people at the full dimming, as first rendered
      4   a PAINTED room (the material every hero set uses) as it is lit today, at the lamp hour
-     5   the painted room with the flame's light: does it draw rings?
+     5   the painted room with the flame's light: does it draw rings? (people dimmed 75 % of the way, as on page 1)
      6   the plain room with two flames
      7   the plain room, one flame, and the people throw their own shadows from it (`shapeShadows` in a lamp room); people dimmed 75 % of the way
      8   the same with a lighter, softer shadow (to choose)
@@ -42,6 +42,12 @@ type Who = {id: string; pos: V3; look: Look; flip?: boolean};
 // in a row along the back wall on purpose: each one farther from the flame (a light test, not a staged shot)
 const PEOPLE: Who[] = [{id: 'near', pos: [-0.5, 0, -2.0], look: SCRIBE}, {id: 'mid', pos: [0.4, 0, -1.6], look: GALILEAN_WOMAN, flip: true}, {id: 'far', pos: [1.3, 0, -1.9], look: FISHERMAN}];
 const dist = (a: V3, b: V3) => Math.hypot(a[0] - b[0], a[2] - b[2]);
+/** How far the people of a lamp room are dimmed in the picture the owner sees (1 = all the way, by the same rule as the walls).
+    At the full amount the far man's face went muddy on a phone: measured on these stills, the same skin patch is 59 % bright today
+    (page 0), 37 % at the full amount and 47 % at three quarters (the independent check of 2026-12-24 found it; my own build notes
+    already said three quarters). Pages 1 and 5 are in the owner's picture and use it, as pages 7 and 8 always did. Pages 2, 3
+    and 6 keep the full amount, as first rendered: they compare flames, not faces. */
+const LAMP_DIM = 0.75;
 
 const Room: React.FC<{painted?: boolean; flames: V3[]}> = ({painted, flames}) => {
   const k = painted ? {kind: 'painted' as const, tex: 'plaster' as const} : {};
@@ -99,7 +105,8 @@ const Page: React.FC<{mode: 'today' | 'lamp' | 'shade'; painted?: boolean; power
           `this picture keeps ${Math.round(ck.min * 100)} % at its darkest, ${Math.round(ck.mean * 100)} % on average; people drawn at their full dimming`] : [
           `one oil lamp, strength ${power}${two ? ', two of them' : ''}: the light left at 1 m ${Math.round(lampFall(1) * 100)} %, 2 m ${Math.round(lampFall(2) * 100)} %, 3 m ${Math.round(lampFall(3) * 100)} %, 4 m ${Math.round(lampFall(4) * 100)} %`,
           PEOPLE.map((w) => `${w.id}: ${near(w).toFixed(1)} m from the flame`).join('   '),
-          ...(shapes ? [`the flame throws each person's own shape${dim != null ? `; people dimmed ${Math.round(dim * 100)} % of the way` : ''}${shade != null ? `; shadow ${Math.round(shade * 100)} % dark` : ''}${shadowMap ? `; map ${shadowMap}` : ''}`] : [])]} />
+          ...(shapes ? [`the flame throws each person's own shape${dim != null ? `; people dimmed ${Math.round(dim * 100)} % of the way` : ''}${shade != null ? `; shadow ${Math.round(shade * 100)} % dark` : ''}${shadowMap ? `; map ${shadowMap}` : ''}`]
+            : dim != null ? [`people dimmed ${Math.round(dim * 100)} % of the way (at the full amount the far face goes muddy on a phone)`] : [])]} />
     </AbsoluteFill>
   );
 };
@@ -137,14 +144,14 @@ const DOOR_OUT: Stand[] = [...DOOR_WHO, {pos: [4.05, 0, 2.75], look: SCRIBE, fli
 export const WorldsLampSheet: React.FC<{page?: number}> = ({page}) => {
   const frame = useCurrentFrame(), n = Math.max(0, Math.min(WORLDS_LAMP_PAGES - 1, page ?? frame));
   if (n === 0) return <Page mode="today" />;
-  if (n === 1) return <Page mode="lamp" />;
+  if (n === 1) return <Page mode="lamp" dim={LAMP_DIM} />;
   if (n === 2) return <Page mode="lamp" power={LAMP_I * 0.55} />;
   if (n === 3) return <Page mode="lamp" power={LAMP_I * 1.6} />;
   if (n === 4) return <Page mode="today" painted />;
-  if (n === 5) return <Page mode="lamp" painted />;
+  if (n === 5) return <Page mode="lamp" painted dim={LAMP_DIM} />;
   if (n === 6) return <Page mode="lamp" two />;
-  if (n === 7) return <Page mode="lamp" shapes dim={0.75} />;
-  if (n === 8) return <Page mode="lamp" shapes dim={0.75} shade={0.4} shadowMap={256} />;
+  if (n === 7) return <Page mode="lamp" shapes dim={LAMP_DIM} />;
+  if (n === 8) return <Page mode="lamp" shapes dim={LAMP_DIM} shade={0.4} shadowMap={256} />;
   if (n === 9) return <Page mode="shade" painted />;
   if (n === 10 || n === 11) return <HeroPage id="upperRoom" angle="along" hour="lamp" shade={n === 11} who={UPPER_WHO} name="the Upper Room, lamp hour" />;
   if (n === 12 || n === 13) return <HeroPage id="nazarethHouse" angle="room" hour="lamp" shade={n === 13} who={NAZ_WHO} name="the room at Nazareth, one lamp" />;

@@ -78,7 +78,10 @@ deepest wall keeps its fog exactly (the Temple's porch, the Jerusalem street): t
 
 **What it is.** `lampRoom3({cam, t, lamps})` switches the set's big light off and gives one real light per flame, with
 a gentle fall (the light left at 2 m is 44 %, at 3 m 27 %, at 4 m 19 %), a 3 % flicker, and the people's light plans
-from the same list of flames. With `shapeShadows` the first flame throws each person's own shape, soft and 55 % dark.
+from the same list of flames. With `shapeShadows` the first flame throws shadows from the people, soft and 55 % dark.
+In the one test picture of it (page 7) those shadows fall on the FLOOR only (no wall pixel darkens), and the three
+people, who stand in a row beside the lamp, throw one joined band, not three shapes. No picture of mine shows a flame
+shadow on a wall. (The owner's page first said "on the wall"; the independent check caught it.)
 
 ```tsx
 const room = lampRoom3({cam, t, lamps: [{at: [-1.2, 1.22, -2.2]}]});
@@ -88,7 +91,12 @@ const room = lampRoom3({cam, t, lamps: [{at: [-1.2, 1.22, -2.2]}]});
 
 **Seen in pictures** (`WorldsLampSheet`): on plain walls the wall and the floor glow beside the flame and fall away
 smoothly, with no steps (page 1). Strength 9 was chosen by eye: 4.95 leaves the bottom of the frame dark (page 2),
-14.4 washes the wall out (page 3). Two flames work (page 6). People look best dimmed three quarters of the way.
+14.4 washes the wall out (page 3). Two flames work (page 6). People look best dimmed three quarters of the way
+(`dim={0.75}`), NOT all the way. Measured on the same skin patch of the far man (2.5 m from the flame): 59 % bright as
+a room is lit today (page 0, people at `dim` 0.45), 47 % at three quarters, 37 % at the full amount, where the face
+reads muddy. The hue moves 0.7 of a degree at most. Pages 1 and 5 (the two in the owner's picture) and pages 7 and 8
+use three quarters (`LAMP_DIM` in the sheet); pages 2, 3 and 6 keep the full amount, as first rendered: they compare
+flames, not faces. The first stills of pages 1 and 5 were at the full amount, and so was the owner's first W3 picture.
 
 **It does NOT work on painted walls.** The painted material (the one every hero set uses) draws light in three flat
 steps and measures every light against the set's key light. A flame becomes two rings and an orange band (page 5).
@@ -96,7 +104,9 @@ Changing that needs `src/engine/PaintedLight.tsx`, which is not a file of this t
 hero sets. U4 is the answer for them.
 
 **Limits.** People do not receive each other's shadows (they are flat drawings over the set). A person standing right
-beside the flame throws a very large shadow. The strength was tuned on one room. No flame behind a head.
+beside the flame throws a very large shadow. People who stand near each other, in line with the flame, throw one
+joined shadow. The strength was tuned on one room. No flame behind a head. People at `dim` 0.75 are a little brighter
+than the wall behind them (at 3 m: the wall keeps 44 %, the person 58 %): that is on purpose, for faces on a phone.
 
 ## U4. The room shade (painted walls)
 

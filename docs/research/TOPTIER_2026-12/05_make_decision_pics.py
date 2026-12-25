@@ -17,6 +17,12 @@ then (no render, no lock):
     python docs/research/TOPTIER_2026-12/05_make_decision_pics.py --self-test          # the layout, with made-up pictures
 
 Pictures under out/ are never committed: this script and the page 05_DECISIONS_WORLDS.md are.
+
+W3 AND W4 ARE NOT "NOTHING BUT THE SWITCH" (the independent check of 2026-12-24): in their right-hand pictures the people
+are dimmed more as well, and each sheet says so. The main still of W3 is lamp page 1 with the people dimmed three quarters
+of the way. This script READS the far man's face in that still, so the words on the sheet always fit the still that is on
+disk: the first still (people dimmed all the way, the far face muddy) gets words that say so and ask for it to be made
+again; a still that is neither is refused.
 """
 import os
 import sys
@@ -92,6 +98,24 @@ def title_font(draw, text):
     return f
 
 
+# W3: which still of lamp page 1 is on disk? The far man's face (11 x 11 pixels round this point of the 1080 x 1920 still) is
+# 59 % bright today (page 0), 47 % with the people dimmed three quarters of the way and 37 % with them dimmed all the way.
+W3_FACE, W3_WANT, W3_ALL_THE_WAY, W3_TOL = (903, 763), 47.1, 37.3, 3.0
+
+
+def face_bright(im, at=W3_FACE):
+    """brightness of a skin patch, 0 to 100 (the brightest of its three mean colour values)"""
+    x, y = at
+    px = [im.getpixel((i, j)) for i in range(x - 5, x + 6) for j in range(y - 5, y + 6)]
+    return max(sum(q[k] for q in px) / len(px) for k in range(3)) / 255 * 100
+
+
+def w3_people(im):
+    """'three quarters' (the still the page asks for), 'all' (the first still: the far face is muddy) or None (a still this script does not know)"""
+    v = face_bright(im)
+    return 'three quarters' if abs(v - W3_WANT) <= W3_TOL else 'all' if abs(v - W3_ALL_THE_WAY) <= W3_TOL else None
+
+
 def build(spec, loader=None):
     """spec: {title, sub, rows: [{head?, items: [(ref, label, 'today' | 'with', crop?)], width?}], what, advice, risk}"""
     parts = []
@@ -157,20 +181,24 @@ SHEETS = {
                advice='YES. It is a small change that makes a street read as deep, and it never touches the person the shot is about.',
                risk='Small. A far person the story is about would fade too, so the shot marks that person to keep full colour. The fade stops at 35 %.'),
     'W3': dict(file='W3_lamp.jpg', title='W3. NEW: a lamp that lights the room (rooms with plain walls)',
-               sub='A test page: a plain room at night with one oil lamp. Nothing but the switch is changed.',
+               sub='A test page: a plain room at night with one oil lamp. On the right the switch is on, and the people are dimmed more as well '
+                   '(45 % of the way today, 75 % in the lamp room).',
                rows=[dict(items=[(('lamp', 0), 'TODAY: the whole room is evenly lit', 'today'), (('lamp', 1), 'WITH THE SWITCH: the light comes from the flame', 'with')], width=560),
-                     dict(head='With the shadow switch as well, the flame throws the people on the wall',
+                     dict(head='With the shadow switch as well: the shadows fall on the floor only, and run together into one band',
                           items=[(('lamp', 1), 'the lamp alone', 'with', (0, 300, 1080, 1400)), (('lamp', 7), 'the lamp and shaped shadows', 'with', (0, 300, 1080, 1400))]),
                      dict(head='NOT for our nine ready-made places: their painted walls show a real flame in flat steps (they get look W4)',
                           items=[(('lamp', 4), 'a painted room today', 'today', (0, 300, 1080, 1400)), (('lamp', 5), 'the same with a real flame: rings', 'with', (0, 300, 1080, 1400))])],
                what='Today a room at night is lit evenly, and only the people know where the lamp is. With the switch the wall and the floor are '
-                    'bright beside the flame and fall away into the corners, and the people are lit by the same flame.',
+                    'bright beside the flame and fall away into the corners, and the people are lit by the same flame. The people are dimmed '
+                    'three quarters of the way, so faces are darker than today: the far man goes from 59 to 47 % brightness. His skin keeps its colour.',
                advice='YES for rooms built from plain walls (as in Nicholas and the furnace). The nine ready-made places have painted walls: '
                       'for them see W4.',
-               risk='A dark room is harder to read on a phone, so the corners keep a low glow. A person who stands right beside the flame '
-                    'throws a very big shadow. On painted walls a real flame draws rings, so it is not used there.'),
+               risk='A dark room is harder to read on a phone, so the corners keep a low glow and the people are not dimmed all the way (at the '
+                    'full amount the far face fell to 37 % and looked muddy). People who stand close together throw one joined shadow, and a '
+                    'person right beside the flame a very big one. On painted walls a real flame draws rings, so it is not used there.'),
     'W4': dict(file='W4_room_shade.jpg', title='W4. NEW: a lamp-lit room goes dark away from its lamps (the ready-made places)',
-               sub='The Upper Room at lamp hour, one of our nine ready-made places. Nothing but the switch is changed.',
+               sub='The Upper Room at lamp hour, one of our nine ready-made places. On the right the switch is on, and the people are dimmed more '
+                   'as well: by the same amount as the room (here all the way; today 45 % of the way).',
                rows=[dict(items=[(('lamp', 10), 'TODAY: every wall evenly bright', 'today'), (('lamp', 11), 'WITH THE SWITCH: bright by the lamps, dark away from them', 'with')], width=560),
                      dict(head='The room at Nazareth with its one lamp', items=[(('lamp', 12), 'TODAY', 'today', (0, 300, 1080, 1560)), (('lamp', 13), 'WITH', 'with', (0, 300, 1080, 1560))]),
                      dict(head='The door on the night: the room goes dark, the night outside is left as it is',
@@ -179,12 +207,33 @@ SHEETS = {
                           items=[(('lamp', 14), 'TODAY', 'today', (0, 520, 1080, 1560)), (('lamp', 15), 'WITH', 'with', (0, 520, 1080, 1560))])],
                what='Today a ready-made room at night is drawn evenly bright with a small warm pool painted near each lamp, and the people '
                     'are dimmed by hand. With the switch the walls and the floor are bright beside each lamp and fall away into a warm '
-                    'darkness, by the very rule that already dims the people. A wall and the person in front of it always agree.',
+                    'darkness, by the very rule that already dims the people. A wall and the person in front of it always agree: the people '
+                    'take the room\'s own amount by themselves (all the way in the Upper Room, 60 % at Nazareth, 50 % in the cave).',
                advice='YES for the Upper Room and the room at Nazareth: they read as night at once. In the cave it is gentle on purpose.',
-               risk='A dark room is harder to read on a phone, so each place keeps a floor of brightness and a shot can ask for less. It is '
+               risk='A dark room is harder to read on a phone, so each place keeps a floor of brightness and a shot can ask for less. Faces '
+                    'get darker with the room (the man in the Upper Room goes from 65 to 50 % brightness); the skin keeps its colour. It is '
                     'a darkness laid over the picture, not real light: a table takes the shade of the wall behind it and nothing throws a '
                     'shadow. Only lamp-lit rooms. Only new videos.'),
 }
+
+# the words for W3 when the still on disk is the FIRST one (people dimmed all the way): true of that still, and they ask for the new one
+W3_FIRST_STILL = dict(
+    sub='A test page: a plain room at night with one oil lamp. On the right the switch is on, and the people are dimmed more as well '
+        '(45 % of the way today, ALL the way here). THIS PICTURE IS TO BE MADE AGAIN with the people at 75 %.',
+    what='Today a room at night is lit evenly, and only the people know where the lamp is. With the switch the wall and the floor are '
+         'bright beside the flame and fall away into the corners, and the people are lit by the same flame. In THIS picture the people '
+         'are dimmed all the way, which is too much: the far man goes from 59 to 37 % brightness and looks muddy. At three quarters '
+         '(the right picture of the second row) he is at 47 %.')
+
+
+def sheet_spec(key, loader=None):
+    """the words of one sheet, fitted to the stills that are on disk; (None, why) when a still cannot be told"""
+    spec = SHEETS[key]
+    if key != 'W3': return spec, None
+    state = w3_people(still(('lamp', 1), loader))
+    if state == 'three quarters': return spec, None
+    if state == 'all': return {**spec, **W3_FIRST_STILL}, 'the still of lamp page 1 is the FIRST one (people dimmed all the way): the sheet says so. Render lamp page 1 again, then run this once more'
+    return None, 'the far face in lamp page 1 is %.0f %% bright: neither the first still (37 %%) nor the wanted one (47 %%). Look at the still, then correct W3_WANT or the words' % face_bright(still(('lamp', 1), loader))
 
 
 def self_test():
@@ -201,6 +250,19 @@ def self_test():
         dd = ImageDraw.Draw(Image.new('RGB', (10, 10)))
         check(f'{key}: the whole title fits the sheet', dd.textlength(spec['title'], font=title_font(dd, spec['title'])) <= W - 2 * M)
         check(f'{key}: every row head fits the sheet', all(dd.textlength(r['head'], font=font(28)) <= W - 2 * M for r in spec['rows'] if r.get('head')))
+    first = {**SHEETS['W3'], **W3_FIRST_STILL}
+    check('W3, first still: the sheet builds and its texts are short', build(first, fake).width == W and all(20 < len(first[k]) < 520 for k in ('what', 'advice', 'risk')))
+    flat = lambda v: Image.new('RGB', (1080, 1920), (round(v * 2.55), 90, 60))
+    check('W3 reader: a far face at 47 % is the wanted still', w3_people(flat(47.1)) == 'three quarters')
+    check('W3 reader: a far face at 37 % is the first still', w3_people(flat(37.3)) == 'all')
+    check('W3 reader: a far face at 59 % (the page as it is today) is neither', w3_people(flat(59.2)) is None)
+    check('W3 words follow the still: wanted still, the words of SHEETS', sheet_spec('W3', lambda k, n: flat(47.1))[0] is SHEETS['W3'])
+    got, why = sheet_spec('W3', lambda k, n: flat(37.3))
+    check('W3 words follow the still: first still, the sheet says the picture is to be made again', 'MADE AGAIN' in got['sub'] and 'FIRST' in why)
+    got, why = sheet_spec('W3', lambda k, n: flat(59.2))
+    check('W3 words follow the still: an unknown still is refused, with the reason', got is None and 'neither' in why)
+    check('no sheet says "nothing but the switch" where the people are dimmed more as well', all('Nothing but the switch' not in SHEETS[k]['sub'] for k in ('W3', 'W4')) and all('dimmed more' in SHEETS[k]['sub'] for k in ('W3', 'W4')))
+    check('W1 and W2 still say that nothing but the switch is changed', all('Nothing but the switch is changed' in SHEETS[k]['sub'] for k in ('W1', 'W2')))
     d = ImageDraw.Draw(Image.new('RGB', (10, 10)))
     check('a long line is wrapped to the width', all(d.textlength(l, font=font(29, False)) <= 600 for l in wrap(d, 'word ' * 60, font(29, False), 600)))
     p = panel(Image.new('RGB', (1080, 1920), (9, 9, 9)), 'x', 500, GREY, (0, 0, 540, 960))
@@ -222,6 +284,9 @@ def main():
     for key, spec in SHEETS.items():
         if only and key != only: continue
         try:
+            spec, note = sheet_spec(key)
+            if note: print(f'{key}: NOTE: {note}')
+            if spec is None: continue
             im = build(spec)
         except FileNotFoundError as e:
             print(f'{key}: a still is missing ({os.path.relpath(e.filename, ROOT)}): render it first'); continue

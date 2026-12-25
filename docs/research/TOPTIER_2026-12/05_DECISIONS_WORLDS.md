@@ -1,8 +1,11 @@
 # Four looks for PLACES that wait for your yes (W1 to W4)
 
-Made 2026-12-24 by the worlds session. Every look on this page is already built and is switched OFF.
+Made 2026-12-24 by the worlds session, corrected the same day after an independent check (the parts W3 and W4).
+Every look on this page is already built and is switched OFF.
 No finished video uses any of them. A check of 85 frames of your finished videos shows no change.
 For each look there is ONE picture: the frame as it is today, and the same frame with the look on.
+In W1 and W2 nothing but the switch differs between the two. In W3 and W4 the people are dimmed more as well:
+each of those two parts says by how much.
 
 **How to answer.** Tell me the letters you say yes to, for example "yes to W1 and W2". A yes only changes NEW videos.
 
@@ -58,10 +61,21 @@ Picture: `out/decisions/W3_lamp.jpg`. A test page: a plain room at night with on
 
 - **What it does.** Today a room at night is lit evenly, and only the people know where the lamp is. With the switch
   the wall and the floor are bright beside the flame and fall away into the corners. The people are lit by the same
-  flame. With W1 on as well, the flame throws each person's own shape on the wall.
+  flame.
+- **What else differs in the picture: the people are dimmed more.** On the left they are dimmed 45 % of the way,
+  which is today's advice for a room that is evenly bright. On the right they are dimmed 75 % of the way, which is
+  my advice for a lamp room. So the faces are darker on the right. The far man's face goes from 59 % brightness to
+  47 %. His skin keeps its colour (measured). I do NOT advise dimming people all the way in a lamp room: his face
+  then fell to 37 % and looked muddy.
+  (The first version of this picture had the people dimmed all the way. It was made again on 24 December with the
+  people at 75 %, in the first row and in the last. The first version is kept in `out/decisions/first_version/`.)
+- **With W1 on as well** (the second row of the picture). The people throw shadows from the flame. In this picture
+  the shadows fall on the floor only. No shadow reaches a wall. The three shadows run together into one dark band,
+  because the three people stand in a row beside the lamp. I have no picture of a flame shadow on a wall.
 - **My advice: yes,** for rooms that are built for one video from plain walls (as in Nicholas and the furnace).
-- **The risk.** A dark room is harder to read on a phone, so the corners keep a low glow. A person who stands right
-  beside the flame throws a very big shadow. No flame may stand behind a head: it reads as a halo.
+- **The risk.** A dark room is harder to read on a phone, so the corners keep a low glow and the people are not
+  dimmed all the way. People who stand close together throw one joined shadow, not one each. A person who stands
+  right beside the flame throws a very big shadow. No flame may stand behind a head: it reads as a halo.
 - **Where it does not work.** Our nine ready-made places have PAINTED walls. On those a real flame draws rings (the
   bottom row of the picture shows it). I stopped there, as I was told to. For those places see W4.
 
@@ -76,6 +90,12 @@ Nazareth with its one lamp, the Upper Room's door on the night, and the cave at 
   lamp, and the people are dimmed by hand. With the switch the walls and the floor are bright beside each lamp and fall
   away into a warm darkness. It uses the very rule that already dims the people, so a wall and the person in front of
   it always agree. An open door keeps its night sky; the door's own frame goes dark with the room.
+- **What else differs in the picture: the people are dimmed more.** On the left they are dimmed 45 % of the way by
+  hand, which is today's advice. On the right they take the room's own amount by themselves: all the way in the
+  Upper Room, 60 % of the way in the room at Nazareth, 50 % in the cave. So the faces are darker on the right, most
+  of all in the Upper Room: the man's forehead goes from 65 % brightness to 50 %, the woman's from 72 % to 56 %.
+  In the cave almost nothing changes (70 % to 68 %). The skin keeps its colour: its hue moves by half a degree at
+  most (measured on nine patches by the independent check, and on two of them again by me).
 - **My advice: yes.** The Upper Room and the room at Nazareth read as night at once. In the cave it is gentle on
   purpose: one small lamp cannot light a nine-metre cave, and at full strength the picture was too dark for a phone.
 - **The risk.** It is a darkness laid over the picture, not real light. A table or a pillar takes the shade of the wall
@@ -91,7 +111,8 @@ Nazareth with its one lamp, the Upper Room's door on the night, and the cave at 
 ## What a yes sets off
 
 Nothing changes in a finished video. For a NEW video one line switches a look on for the whole video
-(`<WorldSwitches shapeShadows air={...} roomShade>`), and the lamp of W3 is set per room. The lines for the skills are
+(`<WorldSwitches shapeShadows air={...} roomShade>`), and the lamp of W3 is set per room, with the people of that room
+at `<Lit dim={0.75}>`. The lines for the skills are
 ready in `05_skills_proposed/SECOND_PASS_LINES.md`. How each look is built, measured and limited:
 `05_upgrades_build.md`. To make the four pictures again: `python docs/research/TOPTIER_2026-12/05_make_decision_pics.py`.
 

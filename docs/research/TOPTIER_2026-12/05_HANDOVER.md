@@ -3,6 +3,75 @@
 Written 24 December 2026, finished before the 03:00 deadline, by session `worlds`.
 The research is in `05_WORLDS_RESEARCH.md`. Nothing was pushed. No finished video was rendered or changed.
 
+## AFTER THE SECOND CHECK (24 December 2026, 15:45 to about 16:15 PST)
+
+An independent check of the second pass (`merge/05_verify2.md`) accepted the work. It found two sentences on the owner's
+page that were not true of their pictures, and one picture that showed a look at its worst. The coordinator sent these as
+three corrections. I tested each on my own stills first. Each is right, and all three are made. This section is the
+newest. The second pass stands below as it was written; the lines of it that this section changes are marked there.
+
+### FOR THE OWNER (after the second check)
+
+1. Your page for the four looks for places said two things that its pictures do not show. Both are corrected, on the page and inside the pictures.
+2. W3 said the lamp throws each person's shape "on the wall". It does not. In the picture the shadows fall on the floor only, and the three shadows run together into one dark band. I have no picture of a lamp shadow on a wall.
+3. The pictures of W3 and W4 said "nothing but the switch is changed". That was not true. In the right-hand pictures the people are dimmed more as well. The page and both pictures now say by how much.
+4. The W3 picture is made again. Before, the people in it were dimmed all the way, and the far man's face looked muddy. Now they are dimmed three quarters of the way, which is what I advise. His face is 59 % bright today, was 37 % in the first picture, and is 47 % now.
+5. Your four looks for places are now also listed on the one page of looks that wait for your yes (`docs/decisions/PENDING_SWITCHES.md`).
+6. Nothing else changed. No engine file was touched, so no finished video can have changed. The first versions of the two pictures are kept in `out/decisions/first_version/`.
+
+### FILES (after the second check)
+
+Commits (not pushed): `f5373ad` (the page of pending looks), and one more with everything else in this list.
+- `05_DECISIONS_WORLDS.md`: W3 says what the shadow picture shows; W3 and W4 each have a new part "What else differs in the picture: the people are dimmed more"; the head of the page says which two pictures differ by more than the switch.
+- `05_make_decision_pics.py`: the words printed inside the W3 and W4 pictures are corrected (the line under the title, the head of W3's second row, the two risk texts). New: the script READS the far man's face in the W3 still, so the words on the sheet always fit the still that is on disk (the first still gets words that say the picture is to be made again; a still it does not know is refused). Self-test 35 of 35 (26 before).
+- `src/sheets/toptier/worlds/WorldsLampSheet.tsx`: pages 1 and 5 (the two in the owner's picture) draw the people at `LAMP_DIM` = 0.75, as pages 7 and 8 always did; their labels say so. Pages 2, 3 and 6 keep the full dimming, as first rendered.
+- `05_upgrades_build.md` (U3) and `05_skills_proposed/SECOND_PASS_LINES.md` (block 1, which waits for the owner's yes): the same two facts, with the numbers.
+- `docs/decisions/PENDING_SWITCHES.md`: the part "Four more looks, for PLACES".
+
+Not in git, on this PC only: the new `out/decisions/W3_lamp.jpg` and `W4_room_shade.jpg`; `out/decisions/first_version/` (their first versions);
+the new stills `out/toptier/worlds/lamp/WorldsLampSheet-0001.png` and `-0005.png`; `out/toptier/worlds/lamp_first/` (the first two).
+
+### FOR THE COORDINATOR (after the second check)
+
+- **Two stills were remade, not one.** You asked for the main W3 still (lamp page 1). The last row of the same picture
+  (lamp page 5, the painted room with rings) had the same over-dimmed far face, 37 %. I remade it too, so that every
+  right-hand panel of the owner's picture shows the dimming the picture's own words name. The render lock was held twice,
+  for 45 and 43 seconds (from 15:59:14 and from 16:02:22 PST). My first try, at about 15:50, found the lock held by another
+  session's pixel run and did not wait in the queue; I tried again when the lock was free and no render was running.
+- **One cell of your text for the pending page is changed.** Section 8 B of the check wrote for W3 "YES, with the people
+  dimmed less than in the picture". The picture is now made at that dimming, so the cell reads "YES, with the people
+  dimmed three quarters of the way". The rest is your text, word for word.
+- **Block 1 of the proposed skill lines changed after the check read it** (it waits for the owner's yes): the lamp-room
+  line now says never to dim people all the way, and that the flame's shadows fall on the floor and join when people
+  stand in a row. Whoever installs blocks 1 to 4 and 7 after a yes should take the file as it is now.
+- **If the owner says yes to W3:** people in a lamp room take `<Lit dim={0.75}>`. It is in block 1.
+- **The Cana cut:** agreed, 65. The two lines of the second pass that said 64 are marked.
+- **From the check's list "STILL WEAK", still open:** (1) no look has been seen in motion; (3) the joined shadow is now
+  SAID everywhere, but it is not cured: that needs people staged apart, or a test page that shows three separate shadows;
+  (4) the see-through helper still has no convincing picture (a man half behind the door frame: one new sheet page and
+  one still would do it; not asked for, so not made); (5) to (8) as the check wrote them. Item (2) is done.
+
+### PROOF (after the second check)
+
+| Check | Result |
+|---|---|
+| The check's numbers for W3, measured again by me on the same skin patch of the far man (11 by 11 pixels) | today 59.2 % bright; the first still (all the way) 37.3 %; three quarters 47.1 %. The check said 59, 37 and 47 |
+| The other two faces in the W3 still | the woman 68.6 % today, 58.0 % now (49.0 % in the first still); the near man 80.8 %, 77.3 % (74.1 %) |
+| Skin colour in W3 | the hue moves by 0.7 of a degree at most, the saturation by 0.6 of a point |
+| The check's numbers for W4, two of nine measured again by me (Upper Room) | the man's forehead 65.1 % to 50.2 %, the woman's 71.8 % to 56.5 %; hue within 0.4 of a degree. The check said 65 to 50 and 72 to 56 |
+| "0 pixels of the wall darken" with the shadow switch | agreed by eye on the still at full size: one band on the floor, from the first man's feet to the right edge; nothing on the back wall |
+| The new still of page 1 against the first one | they differ only in the rows of the people and in the label: 0 pixels differ in the wall above the heads, 143 below the feet (at the shoes' edges). Page 5: 0 and 145 |
+| `npx tsc --noEmit -p .` | exit 0 after each of the two edits to the sheet |
+| `python docs/research/TOPTIER_2026-12/05_make_decision_pics.py --self-test` | 35 of 35 |
+| Pixel check of the finished videos | not run by me: no engine file changed (only my test sheet, the reports and the picture maker). Another session's run finished at 15:59 PST with PASS (`out/qa/golden_2026-12-24_pm.log`: 85 identical, 0 changed, 2 skipped) |
+| Looked at, full size | the first stills of pages 0, 1 and 7; both new stills; every part of the new W3 picture; the words of the new W4 picture |
+
+What I got wrong, so nobody trusts it more than it deserves:
+- "On the wall": I wrote what the code does (every person is a shadow caster for the flame), not what the picture shows. A sentence about a picture is written with the picture open.
+- The main W3 still was rendered with the people dimmed all the way, although my own build notes already said three quarters looks best. Nobody compared the still with the note.
+- "Nothing but the switch is changed" was written once and copied onto all four pictures. It was true of two.
+- My first edit to the test sheet was saved at 15:50:28, while another session's pixel run was bundling (it began at 15:49:14). I had found the lock free at 15:46 and did not look again. That run printed PASS, the sheet is not one of its frames, and the file compiles before and after the edit, so nothing came of it. I now look at the lock right before saving a file under `src/`.
+
 ## SECOND PASS (24 December 2026, 07:40 to about 11:10 PST)
 
 The owner lifted the time limit ("you can continue if there's more to do ... do it until it is finished"), and the
@@ -91,6 +160,8 @@ stills under `out/toptier/worlds/` (`sheet/`, `shots/`, `lamp/`, `lamp_h/`, `cro
 
 **(b) Rows for `docs/decisions/PENDING_SWITCHES.md`** (that page is the people session's; mine is separate so that the
 two never collide). Paste-ready, with W1 to W4 as the next numbers if you want one list:
+(DONE on 24 December, 15:57 PST, commit `f5373ad`: on the coordinator's word the four looks stand on that page as a
+part of their own, "Four more looks, for PLACES". See the section AFTER THE SECOND CHECK at the top.)
 
 ```
 | W1 | NEW: a shadow in the shape of the person | **YES** | clear, wherever the sun or the moon is low |
@@ -117,10 +188,11 @@ wait for no yes.
 |---|---|---|---|
 | Nicholas | 28 | 29 | frame 945: found |
 | Furnace | 20 | 21 | frame 964: found (at the probed frame 966) |
-| Cana | 11 | 11, or 12 with `--cuts 64` | frame 64: the camera does not change at all, so it must be given by hand |
+| Cana | 11 | 11, or 12 with `--cuts 65` | the camera does not change at all, so it must be given by hand. CORRECTED by the second check: the first frame of the close picture is 65, not 64 as I wrote |
 
 `python tools/qa_camera_plan.py --name <video>` reads `docs/<video>/cuts.txt` by itself (one frame number a line).
-For Cana that file should hold `64`. I did not write it: `docs/cana/` is a finished video's folder.
+For Cana that file should hold `65` (I first wrote 64: one frame early). I did not write it: `docs/cana/` is a finished
+video's folder. The coordinator has written it with 65 (commit `cf77624`).
 Not done from the reviewer's list: flat insert shots still print as gaps and not as rows; Goliath still has no table.
 
 **(f) For the people session** (it extends the cast pack from the cards). Two dress lines changed their letter from A
@@ -192,7 +264,7 @@ What I got wrong on the way and fixed, so nobody trusts it more than it deserves
 
 - W1: only inside the set's shadow area (14 m each way unless the light says more); a kneeling, sitting or lying person must be marked; from a high camera the shadow leans a little away from the feet, because the hidden body is 3D and the drawn person is flat; a seat, a staff or a raised arm throws nothing; render time was not measured.
 - W2: one haze colour per shot; the ink lines of far walls stay dark; of no use in a small room.
-- W3: plain walls only; its strength was tuned by eye on one room; people do not receive each other's shadows; a person beside the flame throws a very large shadow.
+- W3: plain walls only; its strength was tuned by eye on one room; people do not receive each other's shadows; a person beside the flame throws a very large shadow; people who stand near each other throw one joined shadow, and the only picture of these shadows shows them on a floor, none on a wall; people are to be dimmed three quarters of the way, never all the way (the far face goes muddy).
 - W4: the room is taken as a box, so furniture takes the shade of the wall behind it; nothing throws a shadow from the flame; a thing inside the room seen in front of an open door stays as bright as the doorway; it only darkens; steady, no flicker; three places only; tuned by eye on one angle of each.
 - The see-through helper: a straight box only (an arch is cut as its box); one opening per wrap; it cuts and does not shade; nothing calls it by itself and no check reads the picture for it yet, so a shot that forgets it has the old fault.
 - Later-period crowds: the casting only. The planner's places, roles, business and small stories are the ancient world's (in 2026 a woman still draws water at the well unless the shot leaves that story out). The three ready floors are ancient places. Looked at on one floor, two periods, one frame each.
