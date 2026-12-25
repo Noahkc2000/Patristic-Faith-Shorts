@@ -170,3 +170,13 @@ Also say: once the hooks run, every prompt and every scene edit gets their outpu
   unusual"): correct, then rebuild docs/WHAT_HOLDS_OUR_VIEWERS.md with tools/retention_sheet.py. (5) RULES_CURRENT
   line about older thumbnails: new text in 02_verify2.md merge item 3. (6) The owner's final report as an online doc.
   (7) GOLIATH after the baptism render (plan above). (8) Baptism script session running.
+
+## Update about 16:20 PST: UPGRADE FINISHED
+- All five second passes checked by Opus reviewers, installed, merged and PUSHED (origin = HEAD). Reviews:
+  merge/01..05_verify2.md. Golden PASS (out/qa/golden_2026-12-24_pm.log).
+- Owner's report is an ONLINE doc: https://claude.ai/artifact/F43V7zuyn3RpKFAJ44o2bX
+- USAGE: weekly Fable 81 % (stop mark was 55 %), all models 48 %, reset 2026-12-28 05:00Z. Use Opus high for code and
+  renders until then; Fable only for judgement.
+- Baptism script is written (docs/baptism/, session local_aa04ff6f...); waits for the owner's three takes.
+- OPEN: Goliath after the baptism render (plan above); docs/what_holds_rules.md rows 1 and 7; Lampstand.tsx two
+  PENDING texts (T05, T21: see merge/04_verify2.md); Nicholas v5 hand moments (found, not fixed).
