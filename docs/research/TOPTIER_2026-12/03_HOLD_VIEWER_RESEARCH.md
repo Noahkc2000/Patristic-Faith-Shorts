@@ -311,7 +311,7 @@ Average 63.5 %, spread about 4 points. The plain guess for the next video is 57 
 
 What did NOT go with a better number on these six: the opener family, a headline on screen, a brighter frame, a larger first-second movement, an earlier key word, eye contact, a question on screen.
 
-What the curves inside the videos did show: viewers left right after an early answer (three videos); viewers left at a cut to a new place with new people on a set-up line (Forgive); a line that only announces a story lost more than its neighbours (two curves). A curve inside one video is better evidence than a comparison between two videos.
+What the curves inside the videos did show: viewers left right after an early answer (two videos, Canon and Forgive; Prayer was counted here before, but its loss is in the final second, corrected 2026-12-24); viewers left at a cut to a new place with new people on a set-up line (Forgive); a line that only announces a story lost more than its neighbours (one curve, Forgive). A curve inside one video is better evidence than a comparison between two videos.
 
 Our one scored prediction missed: Goliath v3 was predicted at 70 to 76 % from its hook score and held 60 %. The plain guess would have been right. Every prediction is now logged before the upload: `python tools/predict_log.py`.
 

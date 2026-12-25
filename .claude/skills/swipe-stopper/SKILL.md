@@ -62,7 +62,7 @@ So for the Christian channel these five rules join the contract (§1) and carry 
 |---|---|---|
 | 14 | **Frame-0 subject = line-1 subject** (what the eye lands on is who/what line 1 is about) | [O] Forgive v7 → v10: stranger → Jesus = +9 points |
 | 15 | **A figure or object Christians already know** on frame 0, named by ~1.5 s | [O] + teardown [D] |
-| 16 | **The first cut keeps or escalates that subject** (never a new stranger, place or role-play) | [O] Forgive v10 −16 at 4–6 s |
+| 16 | **The first cut keeps or escalates that subject** (never a new stranger, place or role-play) | craft rule; our four curves do not settle it |
 | 17 | **A concrete, checkable hook inside a known story**, not an abstract doctrine question | [O] + teardown [D] |
 | 18 | **The first PROOF on screen by ~5 s (≤ 7 s)** — a ledger, a verse card, a crossed-out date; never set-up | [O] Joseph 2.9 s vs Forgive 12.5 s |
 
@@ -196,8 +196,8 @@ Run `python tools/retention_from_recording.py <recording.mp4> src/data/<name>_wo
   question open → far gentler (101 % at 8 s). Line 2 escalates or deepens the question; it never settles it.
 - **4–20 s is the danger zone.** No calm establishing wides, document close-ups or maps there — a person doing something, a
   new visible fact every ~2 s.
-- **Payoff right after the peak.** Prayer lost 23 points in its last 4 s: "It didn't." felt like the end, so people left before
-  "And that no is the reason you can be saved." The peak line and the payoff are ONE beat (or the payoff comes first).
+- **Payoff right after the peak** (craft rule). [corrected 2026-12-24: Prayer did not lose its viewers on "It didn't."; its curve is
+  level there and 21.5 points go in the final second.] The peak line and the payoff are ONE beat (or the payoff comes first).
 - **Nothing after the payoff that looks like an ending.** The cut comes 0.3–0.6 s after the last word, camera still moving.
 - **A start above 100 % means some people replayed the opening.** That adds watch time; YouTube has not said it lifts reach, and no number is a target. Keep the whip-pan loop. [changed 2026-12-24: was "a start near 150 % is good"; no primary source; audit W13]
 

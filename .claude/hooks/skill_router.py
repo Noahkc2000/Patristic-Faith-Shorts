@@ -14,7 +14,7 @@ except Exception:
     sys.exit(0)
 # 2026-12-24: a note from another session or from a background job is not the owner's message. Stay silent on it
 # (the first live run answered a side session's report with 11,000 letters of skill list).
-if re.search(r'<side-sessions-event>|<task-notification>|\[SYSTEM NOTIFICATION|finished a turn\. Its Claude Code session|<ci-monitor-event>', prompt):
+if re.search(r'<side-sessions-event>|<task-notification>|\[SYSTEM NOTIFICATION|finished a turn\. Its Claude Code session|<ci-monitor-event>|<agent-message from=|\[Subagent hand-back\]|Another Claude session sent a message|<cross-session-message', prompt):
     sys.exit(0)
 # the app adds its own notes to a message (linked sessions, reminders): they are not the owner's words
 prompt = re.sub(r'<system-reminder>.*?</system-reminder>', ' ', prompt, flags=re.S)

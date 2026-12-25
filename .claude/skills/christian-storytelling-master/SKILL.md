@@ -360,16 +360,16 @@ that the links are spaced, that the words are short. It cannot know whether a li
 
 ## 9. How sure we are (say this to the owner; never overstate it)
 
-Six videos have numbers. Two have a curve. A rule needs three videos that agree (`docs/WHAT_HOLDS_OUR_VIEWERS.md`).
+Six videos have numbers. Four have a curve. A rule needs three videos that agree (`docs/WHAT_HOLDS_OUR_VIEWERS.md`).
 
 | Pillar | What OUR numbers say | Standing |
 |---|---|---|
-| 1 hook | The kind of opener changed and "stayed to watch" did not (63.3, 64.0, 64.5 %). A bigger first-second movement and a question on screen did not go with more viewers staying. Two videos agree on one thing: keep the first person on screen through the first cut. | a craft bar, not a law |
-| 2 links | A turn that brought NEW information held (Forgive, half the expected loss). A restart over a new place with new people cost 9 points in 4 s (Forgive). No study, ours or anyone's, measures a turn every 5 to 8 s on Shorts. | 1 video each; the spacing is the owner's standard, untested |
+| 1 hook | The kind of opener changed and "stayed to watch" did not (63.3, 64.0, 64.5 %). A bigger first-second movement and a question on screen did not go with more viewers staying. Keeping the first person on screen through the first cut is a craft rule: our four curves do not separate on it (2026-12-24). | a craft bar, not a law |
+| 2 links | A turn that brought NEW information held in Forgive (half the expected loss) and did not in Prayer (24 to 31 s, 1.2 times the expected loss). A restart over a new place with new people cost 8.6 points in 4 s where 4.7 were expected (Forgive); Prayer held through one; Canon's is unclear (1.1 or 1.7 times, depending on which trend is used). No study, ours or anyone's, measures a turn every 5 to 8 s on Shorts. | 1 video each; the spacing is the owner's standard, untested |
 | 3 stakes | Nothing measured. Forgive had higher stakes and more likes and shares for each view; Joseph held viewers better. | craft agreement (story research), untested here |
-| 4 voice and picture | Sentence length explains nothing in the 24 sentences we can measure. Short sentences are a rule for breath and for the ear. Whether an echo line costs viewers is unmeasured. | craft |
-| 5 rhythm, payoffs | Joseph's refrain kept its last 40 % almost flat. Forgive bled through four citations. The 10 to 15 s spacing is untested on Shorts. | 1 video each |
-| 6 ending | Three videos each show one form of the same fault, the question closed early: Forgive answered at 45 s and its last line then lost twice what the trend expects; Prayer lost 23 points after a line that sounded final; Canon answered at 3.9 s and fell steeply. A loop is about people watching again (average viewed). We have no sign that it changes "stayed to watch". | each is still a one-video finding on the page; together they are our strongest signal |
+| 4 voice and picture | Sentence length explains nothing in the 45 sentences we can measure. Short sentences are a rule for breath and for the ear. Whether an echo line costs viewers is unmeasured. | craft |
+| 5 rhythm, payoffs | Joseph fell slowly over its last 40 % (77 to 69 %, about what its own trend expects); nobody can say the refrain did it. Forgive bled through four citations. The 10 to 15 s spacing is untested on Shorts. | 1 video each |
+| 6 ending | Two videos lost more than usual right after they answered: Canon at 3.7 s (25.8 % of those watching gone from 4 to 8 s; 15 to 18 % in our other curves; it also cut to a new hall in those seconds, so the cause is not clear) and Forgive at 45 s (its last line lost twice what the trend expects). CORRECTED 2026-12-24: Prayer did not lose 23 points after a line that sounded final; its curve is level there and the loss is in the final second. A loop is about people watching again (average viewed). We have no sign that it changes "stayed to watch". | two videos, in two different places; still our strongest signal |
 
 **One change per video.** Log a prediction before the upload. When a curve comes in, read it with
 `tools/retention_sheet.py` and write here which pillar it speaks to.

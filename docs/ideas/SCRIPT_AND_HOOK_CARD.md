@@ -37,15 +37,15 @@ word · **YOUTUBE** = YouTube's own pages · **HOUSE** = the owner's rule · **G
 | The gap | By 2.0 s: the question on screen, or a gap word heard (never, only, missed, wrong). A CLAIM is as good as a question. Never a bare yes/no question | HOUSE, under test · OUTSIDE debated · OURS: no support yet |
 | Line 1 | 8 words or fewer is the aim, 11 is the limit. First word heard by 0.2 s (0.3 at most) | HOUSE |
 | Sound under the hook | The narrator's first word is the frame-0 sound. Nothing else under the hook sentence but one soft real recording of something seen. No thud, riser, bell or whoosh | HOUSE (owner 2026-12-12, 2026-12-14) |
-| The first cut | It KEEPS the person the video opened on (closer, or a new side). Its time comes from the hook length (snap, standard 2.0 to 2.8 s, held, double); write that length in the hook plan as `hook_len` and the hook score uses its window | OURS 2 · OUTSIDE strong for memory (a change of place and people is where viewers lose the thread) |
-| New place, new people | Never on a set-up line. Bring a new place in on a line that pays something | OURS 1 (two places in one video) |
+| The first cut | It KEEPS the person the video opened on (closer, or a new side). Its time comes from the hook length (snap, standard 2.0 to 2.8 s, held, double); write that length in the hook plan as `hook_len` and the hook score uses its window | HOUSE · OUTSIDE strong for memory (a change of place and people is where viewers lose the thread) · OURS: four curves do not separate on it |
+| New place, new people | Never on a set-up line. Bring a new place in on a line that pays something | OURS mixed: Forgive lost viewers on such a jump, Canon is unclear, Prayer held |
 | First proof | On screen by 7 s | HOUSE. It helps clarity. It did not protect "stayed" (Goliath: proof at 3.0 s, 60 %) |
 | The chain | Every beat is CAUSED by the one before: BUT or THEREFORE at most every 8 s (12 fails). Judge the tie by eye | OUTSIDE strong for memory and understanding, untested for staying · GUESS for the clock |
 | Want and stake | Known by 8 s, in the picture if not in the voice | GUESS for the clock |
-| Small answers | A small question answered at most every 15 s (20 fails). Each turn brings NEW information; no line only announces | OUTSIDE weak (long waits turn curiosity into annoyance) · OURS 2 curves |
+| Small answers | A small question answered at most every 15 s (20 fails). Each turn brings NEW information; no line only announces | OUTSIDE weak (long waits turn curiosity into annoyance) · OURS mixed for "new information holds": it held in Forgive, not in Prayer |
 | The turn | At about 60 to 75 %, in every structure | GUESS (no data for any position) |
-| The answer | It is the LAST line. Nothing answers the opening question before it, and nothing ending-shaped comes before it | OURS 3 (Canon, Prayer, Forgive each lost viewers after an early answer) |
-| The last line | 10 words or fewer; what IS, never what you SHOULD; cut 0.3 to 0.6 s after it; loop into frame 0; no question or "subscribe" in the voice | OURS 3 · OUTSIDE strong (what people remember of an experience is its strongest and its last moment) |
+| The answer | It is the LAST line. Nothing answers the opening question before it, and nothing ending-shaped comes before it | OURS 2 (Canon answered at 3.7 s, Forgive 4 s before its end: each then lost more than usual) · for "ending-shaped": HOUSE |
+| The last line | 10 words or fewer; what IS, never what you SHOULD; cut 0.3 to 0.6 s after it; loop into frame 0; no question or "subscribe" in the voice | OURS 1 (Forgive) · OUTSIDE strong (what people remember of an experience is its strongest and its last moment) |
 | Sentences | 11 words or fewer (Scripture's own words to 16); plain words | HOUSE · OUTSIDE weak |
 | Pace | 157 words a minute is our narrator's measured pace (seconds x 2.6 = words). Never time-stretch. ONE planned pause, before the last line | HOUSE · a taste, not a limit |
 | Length | 30 to 55 s: the shortest that lands the answer | HOUSE · YOUTUBE: "There's no universal 'ideal' length" |

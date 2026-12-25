@@ -9,11 +9,11 @@ we trust our own curves first.
 | # | Hook | When | Job | What failed before [O] |
 |---|---|---|---|---|
 | H0 | Frame-0 hook | 0–1.2 s | stop the swipe: the familiar subject + the tension, on screen and heard | Forgive v7: a stranger in a dim room → 50 % stayed |
-| H1 | Line-2 widen | first cut (1.2–5 s by hook length) | make the gap bigger, never smaller; KEEP THE HOOK'S SUBJECT on screen (watch rule 2026-12-14) | canon answered at 3.9 s → −30 points 4–8 s; Forgive v10 cut from Jesus to a stranger at 2 s → −16 points 4–6 s |
+| H1 | Line-2 widen | first cut (1.2–5 s by hook length) | make the gap bigger, never smaller; KEEP THE HOOK'S SUBJECT on screen (watch rule 2026-12-14) | canon answered at 3.7 s and lost 25.8 % of those watching from 4 to 8 s (15 to 18 % in our other three curves); keeping the subject is a craft rule, our curves do not settle it |
 | H1b | First PROOF (2026-12-16) | ~3–5 s (≤ 7 s) | a checkable fact ON SCREEN (ledger, verse card, crossed-out date) — the promise starts paying | Joseph's WHO SPEAKS? ledger at 2.9 s → 70.3 %; Forgive's first insight at 12.5 s → 50–59 % |
 | H2 | Second instalment | ~9–18 s (by length) | pay a second concrete new fact so the promise feels real | canon's calm context 8–20 s kept sliding; Forgive v10 −9 at 16–20 s |
 | H3 | Re-hook (optional: no fixed percent is proven; audit W15) | 35–60 % | reframe: the video is bigger than you thought | prayer's 26–34 s dip at the end of a section |
-| H4 | The turn | about 60 to 75 % (a planning default) | the step that changes the story and leads to the last line, which is the answer [changed 2026-12-24: was "Second turn, right after the answer, why it matters to YOU"; audit W2] | prayer −23 pts after "It didn't." (false ending) |
+| H4 | The turn | about 60 to 75 % (a planning default) | the step that changes the story and leads to the last line, which is the answer [changed 2026-12-24: was "Second turn, right after the answer, why it matters to YOU"; audit W2] | craft rule (corrected 2026-12-24: prayer's loss was in the final second, not after "It didn't.") |
 Then the payoff = the last line, and the loop. The last line IS the answer to the opening question; nothing comes after it.
 
 ## 2. Hook length options (frame 0 → first cut)

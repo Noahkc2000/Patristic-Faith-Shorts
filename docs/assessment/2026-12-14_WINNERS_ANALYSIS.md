@@ -4,6 +4,8 @@ Part 1 of 4 of the owner's request ("look and see why these did well … my best
 Method: both videos watched second by second (1-fps sheets of the delivered renders), both scripts and shot tables
 re-read, and both compared with the seven weaker Christian Shorts (canon, prayer, war, fig tree, trinity, moment, manger).
 Only one hard number existed when this was written: **Forgive v7 = 50 % stayed, ~36 of 48 s watched (≈ 75 %)**.
+**CORRECTION 2026-12-24: "Joseph: 9" between 4 and 6 s is wrong. Joseph fell 14.8 points there (11.4 % of those watching) and Forgive
+15.9 (13.7 %), so the first cut does not explain the difference between the two. All four curves: docs/WHAT_HOLDS_OUR_VIEWERS.md, 1c.**
 **UPDATE 2026-12-14: the real numbers for both arrived — see §6 (Joseph 70.3 % stayed, Forgive v10 59.1 %).**
 Joseph had no logged numbers yet. Every "why" below is a reading of the videos, to be confirmed against the owner's
 Studio numbers (list at the end) — a rule changes only after 3 videos agree (FIRST_2_SECONDS_RESEARCH G6).

@@ -11,18 +11,19 @@ how many seconds that covers. "Average viewed" is how much of the video the peop
 
 Six videos have numbers. The six held between 59 and 70 %. An earlier version of Forgive held 50 %.
 Joseph 70.3 · War 64.5 · Canon 64.0 · Prayer 63.3 · Goliath 60.0 · Forgive 59.1.
-Only two of them have a full graph on file (Joseph and Forgive). For Canon and Prayer the loss was written down at
-the time, but the graph was not kept. So nothing below is proven.
+Four of them now have a full graph on file: Canon, Prayer, Joseph and Forgive. (The Canon and Prayer graphs were read again
+on 24 December from your own screen recordings. That corrected two things this page used to say.) Nothing below is proven.
 A belief becomes a rule when three videos agree. Until then it is a direction.
 
 | What we saw | In how many videos |
 |---|---|
-| Three videos each lost viewers after closing something too soon, in three different ways. Canon answered at 4 seconds. Prayer sounded finished early. Forgive answered four seconds before its end. Only Forgive tests "the answer is the last line". | 1 |
-| Forgive's first cut went to a stranger and it lost 16 points between 4 and 6 s. Joseph kept Joseph, but fell about 15 points in the same two seconds. So this is a direction from one video, and a weak one. | 1 |
+| Two videos lost more viewers than usual right after they gave their answer. Canon answered at 4 seconds: a quarter of the people watching left in the next four seconds (15 to 18 % in the other three videos). Forgive answered four seconds before its end and its last line lost twice the usual share. Only Forgive tests "the answer is the last line". | 2, in two different places |
+| CORRECTED: we used to say Prayer lost 23 points after "It didn't." It did not. Its graph is level there. Nearly all of that loss is in the very last second of the video, and nobody can tell a swipe there from a clean finish. | 0 |
+| Keeping the first person through the first cut: our graphs do not show that it matters. From 2 to 7 s the two videos that kept the person lost 19 and 22 % of the people watching. The two that cut away lost 21 and 24 %. It stays a rule of good craft, not a finding. | not shown |
 | The same video held more with a known person on the first frame than with a stranger (Forgive: 50 %, then 59.1 %). | 1 pair |
-| A jump to a new place with new people, on a line that only sets up, lost viewers. | 1 (twice in Forgive) |
-| A turn that told the viewer something new held. A line that only announced a story did not. | 1 graph (Forgive) |
-| A line the viewer can predict ("He got up"): Joseph falls slowly at the end, 77 to 69 % over the last 40 %. Whether the refrain did that, nobody can say. | 1 |
+| A jump to a new place with new people, on a line that only sets up. Forgive lost viewers there. Canon is unclear: two ways of reading its graph disagree. Prayer did the same thing (from Jesus to Paul) and held them. | mixed: 1 lost, 1 unclear, 1 held |
+| A turn that told the viewer something new held in Forgive, but not in Prayer. A line that only announced a story lost viewers (Forgive). | mixed: 1 for, 1 against |
+| A line the viewer can predict ("He got up"): Joseph falls slowly at the end, 77 to 69 % over the last 40 %. That is what its own graph would lead us to expect. Whether the refrain helped, nobody can say. | 1 |
 
 **What our numbers did NOT show,** though we worked hard on each one:
 a bigger movement in the first second · a brighter first frame · a headline on screen · the key word said earlier ·
@@ -70,7 +71,10 @@ It advises quality before posting more often.
   37 seconds and a second question follows. Its ending is the open decision that is already on your list.
 - **One upload gives one observation.** We do not compare the new video with the old ones. They differ in a dozen ways.
   We look inside its own graph. Do the last 12 seconds lose more viewers than the rest of the video leads us to expect?
-  Forgive lost about one and a half times the expected share over its last 12 seconds, and twice in its last 4. If the next video does not, the rule has held once. Three times makes it a rule.
+  In the last 12 seconds Forgive lost 19 % of the people still watching, Canon 11 % and Joseph 7 %. Forgive's loss was one and a half times what its own graph led us to expect.
+  (Canon's was more than twice, 6.5 points where 2.6 were expected, because its graph was almost flat by then. So read both numbers: the share and the comparison.)
+  If the next video does not lose more than expected, the rule has held once. Three times makes it a rule.
+  The very last second is read on its own, because of what Prayer showed. `python tools/retention_sheet.py <video>` prints both numbers.
 - **What it needs with the numbers.** The retention GRAPH (a screenshot is enough) and "Shown in feed".
   Without the graph this test cannot be read. Without "Shown in feed" nobody can tell luck from a real change.
   When 1,000 people are shown a video, luck alone moves "stayed to watch" by about 3 points either way.

@@ -1,7 +1,7 @@
 {
  "title": "Joseph (the man who never speaks)",
  "name": "joseph",
- "version": "v3",
+ "version": "v2 (out/joseph_v2.mp4)",
  "uploaded": "2026-12-10",
  "measured": "2026-12-14",
  "script_md": "docs/joseph/script.md",
@@ -18,18 +18,204 @@
   ],
   "costly_seconds": [],
   "step": 0.7,
-  "costly_lines": [
-   "He gets up that same night."
+  "windows": [
+   {
+    "name": "first 2 s",
+    "from": 0,
+    "to": 2,
+    "v0": 167.1,
+    "v1": 142.8,
+    "lost": 24.3,
+    "share": 14.5,
+    "exp": null
+   },
+   {
+    "name": "2 to 7 s",
+    "from": 2,
+    "to": 7,
+    "v0": 142.8,
+    "v1": 112.1,
+    "lost": 30.7,
+    "share": 21.5,
+    "exp": null
+   },
+   {
+    "name": "4 to 8 s",
+    "from": 4,
+    "to": 8,
+    "v0": 130.3,
+    "v1": 106.6,
+    "lost": 23.7,
+    "share": 18.2,
+    "exp": null
+   },
+   {
+    "name": "7 s to the end",
+    "from": 7,
+    "to": 42.0,
+    "v0": 112.1,
+    "v1": 68.6,
+    "lost": 43.5,
+    "share": 38.8,
+    "exp": 41.3
+   },
+   {
+    "name": "last 40 %",
+    "from": 25.2,
+    "to": 42.0,
+    "v0": 76.6,
+    "v1": 68.6,
+    "lost": 8.0,
+    "share": 10.5,
+    "exp": 7.2
+   },
+   {
+    "name": "last 12 s",
+    "from": 30.0,
+    "to": 42.0,
+    "v0": 73.4,
+    "v1": 68.6,
+    "lost": 4.8,
+    "share": 6.5,
+    "exp": 4.1
+   },
+   {
+    "name": "last 4 s",
+    "from": 38.0,
+    "to": 42.0,
+    "v0": 69.3,
+    "v1": 68.6,
+    "lost": 0.7,
+    "share": 1.0,
+    "exp": 0.9
+   },
+   {
+    "name": "last 4 s without the final second",
+    "from": 38.0,
+    "to": 41.0,
+    "v0": 69.3,
+    "v1": 69.3,
+    "lost": 0.0,
+    "share": 0.0,
+    "exp": 0.7
+   },
+   {
+    "name": "final second",
+    "from": 41.0,
+    "to": 42.0,
+    "v0": 69.3,
+    "v1": 68.6,
+    "lost": 0.7,
+    "share": 1.0,
+    "exp": 0.2
+   }
   ],
+  "costly_lines": [],
   "holding_lines": []
  },
- "next_change": "Nothing in Joseph's curve stands out beyond the way the graph was read (steps of 0.7 points). Keep what it did: the first person stays on screen, a refrain the viewer can predict, and a last line that tells them something new. No change is taken from this video.",
+ "next_change": "Nothing in Joseph's curve stands out beyond the way the graph was read (steps of 0.7 points), so no change is taken from this video. It lost only 6.5 % of the people still watching in its last 12 s, the least of our four curves; the curve cannot say why.",
  "opening": {
   "device": "eyes-snap",
-  "on_screen": "a close face; in today's code the headline THE MAN WHO RAISED JESUS NEVER SPEAKS.",
+  "on_screen": "a close face in the dark, eyes closed and then opening; word captions only, no headline",
   "gap_word": "\"never\" 1.8 s",
-  "e1": 1.6,
-  "e2": 12.0,
-  "measured_on": "JosephVideoV3 as the code stands 2026-12-21 (the older file out/joseph_v2.mp4, dark and with no headline, measures 8.6 and 10.7; it is not certain which one was uploaded)"
- }
+  "e1": 8.6,
+  "e2": 10.7,
+  "measured_on": "out/joseph_v2.mp4, the file that was uploaded (the later V3 opening with the headline was never uploaded; it measures 1.6 and 12.0)"
+ },
+ "notes": "Which file is live, settled 2026-12-24: the owner's own screen recording (2026-12-13) plays the v2 opening, eyes closed in the dark with word captions and no headline, so v2 was uploaded, not v3.",
+ "strip_image": "docs/joseph/retention_strip.jpg",
+ "shots": [
+  {
+   "t": 0,
+   "picture": "Joseph's face close in the dark; his eyes open at about 1 s",
+   "text": "word captions only"
+  },
+  {
+   "t": 2.17,
+   "picture": "Joseph standing with the donkey at night (the first cut keeps him)"
+  },
+  {
+   "t": 3.57,
+   "picture": "the WHO SPEAKS? list, no person on screen",
+   "text": "Mary, Zechariah, Elizabeth, the shepherds ticked; JOSEPH 0 WORDS"
+  },
+  {
+   "t": 5.87,
+   "picture": "Mary, over Joseph's shoulder",
+   "text": "MATTHEW 1:18"
+  },
+  {
+   "t": 8.17,
+   "picture": "Joseph's face close, workshop"
+  },
+  {
+   "t": 9.27,
+   "picture": "Joseph sitting up in bed at night"
+  },
+  {
+   "t": 11.47,
+   "picture": "Joseph asleep, the angel beside him",
+   "text": "AN ANGEL · MATTHEW 1:20"
+  },
+  {
+   "t": 14.6,
+   "picture": "Joseph's face close, awake"
+  },
+  {
+   "t": 15.6,
+   "picture": "Joseph and Mary from behind, going into the house"
+  },
+  {
+   "t": 16.5,
+   "picture": "a night hill and a line of torches",
+   "text": "HEROD THE GREAT · MATTHEW 2:13"
+  },
+  {
+   "t": 18.07,
+   "picture": "the map, the road to Egypt",
+   "text": "MATTHEW 2:13"
+  },
+  {
+   "t": 19.77,
+   "picture": "the yard at night: Mary with the child, Joseph, the donkey",
+   "text": "MATTHEW 2:14"
+  },
+  {
+   "t": 21.63,
+   "picture": "Herod's crown on a dark floor"
+  },
+  {
+   "t": 22.4,
+   "picture": "Egypt at night: Joseph asleep, the angel; then he gets up",
+   "text": "EGYPT · AN ANGEL · MATTHEW 2:19–21"
+  },
+  {
+   "t": 24.73,
+   "picture": "the page MATTHEW, no person on screen",
+   "text": "HE GOT UP, three times"
+  },
+  {
+   "t": 28.93,
+   "picture": "the Temple court in daylight: Mary speaks, Joseph silent beside her",
+   "text": "LUKE 2:48 · \"Son, why have you treated us so?\""
+  },
+  {
+   "t": 32.9,
+   "picture": "Joseph planing a beam at the bench"
+  },
+  {
+   "t": 34.7,
+   "picture": "Joseph gets up from his bed"
+  },
+  {
+   "t": 36.23,
+   "picture": "the stable: Mary, Joseph, the child in the manger",
+   "text": "MATTHEW 1:25"
+  },
+  {
+   "t": 38.67,
+   "picture": "Joseph close by the manger; his lips move once",
+   "text": "JESUS = \"THE LORD SAVES\""
+  }
+ ]
 }

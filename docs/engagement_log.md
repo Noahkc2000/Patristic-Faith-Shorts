@@ -40,6 +40,10 @@ pink line frame by frame and lines it up with the spoken words).
 - Big END DROP: −23 points in the last 4 s, after "It didn't." (47.5 s). People felt the story was over and left before the
   payoff line "And that no is the reason you can be saved." → the payoff came one sentence too late.
 
+**CORRECTION 2026-12-24 (both curves read again from the same recordings and kept: docs/canon/, docs/prayer/).** Prayer did NOT lose
+23 points after "It didn't.": the curve is level from 48 to 51 s, and 21.5 of the points fall in the final second. So rule 3 below is a
+craft rule, not a finding. Canon lost 31.6 points from 4 to 8 s (25.8 % of those watching; 15.0 to 18.2 % in our other three curves).
+
 **Rules taken from this (now in the swipe-stopper skill §6):**
 1. Never answer the hook's question before ~8 s; tease it, don't settle it ("He didn't." at 3.9 s cost canon ~30 points).
 2. No calm context/establishing shots between 4 and 20 s — that is where viewers decide; keep story moving and visible.

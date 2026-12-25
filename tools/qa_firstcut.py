@@ -2,8 +2,9 @@
 """FIRST CUT CHECK (top-tier upgrade, task 3, 2026-12-24): does the person the video opens on stay on screen through the
 first cut, and how often does a cut throw away everyone the viewer was looking at?
 
-WHY: it is the best supported opening finding in our own numbers. Forgive v10 cut at 3 s from Jesus on the cross to a
-stranger and lost 16 points in two seconds; Joseph kept Joseph and lost nothing unusual (2 videos: a direction, not a law).
+WHY: a craft rule, not a finding. A viewer who has just met a face should not have to start again with a stranger at 2 s.
+Our four curves do NOT separate on it (2026-12-24): of the people watching at 2 s, gone by 7 s: Prayer 18.6 % and Joseph
+21.5 % (first cut kept the person), Forgive 20.6 % and Canon 24.0 % (first cut left them). Numbers: docs/what_holds_rules.md.
 Until now the rule was only a box ticked by hand in the hook plan (`cut1_keeps_subject`).
 
 IT READS THREE KINDS OF FILE and says which one it was given (the first two were added in the second pass, 2026-12-24,
@@ -34,10 +35,14 @@ WHAT IT DOES
                     say whose it is with --same, or judge it by eye. Never counted as a pass.
         --same a=b says two names are one figure to the viewer (Santa and Nicholas in a match cut; Goliath and his coat).
         The tool then passes it and prints the claim, so a reviewer checks it by eye.
+        So that it need not be typed every time, write it once: "same": ["santa=nick"] in docs/<video>/hook_plan.json, or in the
+        plan file itself. It is read by itself (for a probe: from the folder of the --plan file).
+        NOT SURE    (shot table) the shot after the cut SAYS it is about the opening's person, but the person's eye point is not
+                    inside that shot's own camera, and the shot is not tagged as an insert. Never counted as a pass.
   4 EVERY CUT is sorted into three kinds: it KEEPS someone on screen; it RETURNS to people the viewer has met; or it
         brings only NEW people. New people are listed with the sentence being spoken (--words). WARN for new people
         inside the first 7 s, and for new people twice within 3 s (Forgive 16 to 20 s: a new street with three new
-        people, then a new hall one second later, on a line that only set up a story: 9 points lost; 1 video).
+        people, then a new hall one second later, on a line that only set up a story: 8.6 points lost, 4.7 expected; 1 video).
   5 numbers to LOG beside the retention numbers: how many cuts keep, return, or bring new people.
   6 --plan (with a probe): when the PICTURE cannot answer (a 2D opening, an older probe with no camera, no cut found),
         the first cut is read from this shot table instead, and the last line says it came from the plan.
@@ -55,7 +60,7 @@ The typed plan knows names, not frames: when the opening's person is only LISTED
 The tool cannot tell whether two different drawings are one person to a viewer, or whether an OBJECT is the subject (a
 stone, a jar): then give --subject-is-object and it reports the cuts only. A person who is given ANOTHER stage name in a
 later shot (Nicholas: the father is `father`, `a5f`, `a6f`, `a11f`) looks like a new person: pass --same father=a5f, or
-better, give one person one stage name in every shot. The rule it checks rests on two videos. Exit 1 on FAIL."""
+better, give one person one stage name in every shot. The rule it checks is a craft rule (see WHY). Exit 1 on FAIL."""
 import argparse, json, math, os, re, sys
 
 try: sys.stdout.reconfigure(encoding='utf-8')
@@ -315,10 +320,14 @@ def _judge(rows, words=(), same=(), subject_is_object=False, src='probe'):
             how = f"over {kept[0]}'s shoulder" if second.get('ots') in kept else f"{', '.join(kept)} is only listed in the scene"
             add('WARN', 'C1', f"NOT SURE: after the first cut ({w1}{nm}) the shot is ABOUT {about2} ({how}). Names cannot tell whether the face we opened on is still inside the frame. "
                               'Make the animatic, then run this check on its shot table (docs/<video>/shots.json)')
+        elif kept and src == 'table' and not any(second['head'].get(i) for i in kept) and not second.get('insert'):
+            add('WARN', 'C1', f"NOT SURE: after the first cut ({w1}{nm}) the plan SAYS the shot is about {', '.join(kept)}, but its own camera does not show their eyes. If a face was meant, the camera misses it: "
+                              'aim it again. If the shot is a hand, a back or a thing held, tag it "insert" and this check takes the plan at its word')
         elif kept:
             k = kept[0]; h0, h1 = first['head'].get(k), second['head'].get(k); ratio = (h1 / h0) if h0 and h1 else None
             way = 'CLOSER' if ratio and ratio > 1.15 else 'WIDER' if ratio and ratio < 0.87 else 'to the same size'
             if not plan: add('PASS', 'C1', f"the first cut ({w1}) keeps {', '.join(kept)}: the shot goes {way} (head {h0:.0f} px, then {h1:.0f} px)")
+            elif ratio is None and second.get('insert'): add('PASS', 'C1', f"the first cut ({w1}{nm}) goes to an insert the plan says is PART of {', '.join(kept)}. Check by eye that a first-time viewer sees whose it is")
             elif ratio is None: add('PASS', 'C1', f"the first cut ({w1}{nm}) keeps {', '.join(kept)} (the two sizes could not be compared: say closer or wider by eye)")
             elif src == 'names': add('PASS', 'C1', f"the first cut ({w1}{nm}) keeps {', '.join(kept)} as the subject: the shot goes {way} ({first['size'][1] or '?'}, then {second['size'][0] or '?'}). Names only: the cameras are not checked yet")
             else: add('PASS', 'C1', f"the first cut ({w1}{nm}) keeps {', '.join(kept)}: the shot goes {way} (the head is drawn {ratio:.2f} times as big)")
@@ -362,7 +371,7 @@ def _judge(rows, words=(), same=(), subject_is_object=False, src='probe'):
     for a, b in zip(new, new[1:]):
         if a['t'] is not None and b['t'] is not None and b['t'] - a['t'] <= 3.0:
             add('WARN', 'C3', f"new people twice within 3 s ({a['t']:.1f} s and {b['t']:.1f} s): the viewer is given two sets of strangers on one line" + (f". Said: \"{a['said'][:70]}\"" if a['said'] else '')
-                + ' (Forgive 16 to 20 s lost 9 points this way; 1 video)')
+                + ' (Forgive 16 to 20 s lost 8.6 points this way where 4.7 were expected; 1 video, and Prayer held through one such jump)')
     if R['keep_share'] is not None:
         where = {'probe': 'cuts between shots with named people', 'table': 'planned cuts between shots with named people', 'names': 'planned cuts between shots with names (names only: "keep" means the two shots share a listed name)'}[src]
         ins = sum(c['kind'] == 'insert' for c in R['cuts'])
@@ -591,9 +600,43 @@ def self_test():
     ok(final(R)[0].startswith('FIRST CUT: PASS ON THE PLAN') and final(R)[1] == 0, 'the same, once the insert is declared part of the figure: answered from the plan')
     R = analyse_any(fake_probe([(2.2, 0.0, [('joseph', 0.0, 300)]), (3.0, 5.0, [('joseph', 5.0, 520)])]), plan=T2)
     ok('plan' not in R and final(R) == ('FIRST CUT: PASS', 0), 'when the picture answers, the plan is not asked: the picture wins')
+    # 2026-12-24, round 3
+    R = analyse_table(fake_table([(0, 2, 0, 4, [('joseph', 0)], 'joseph', []), (2, 4, 30, 1.0, [('joseph', 0)], 'joseph', ['insert'])]))
+    ok(lv(R, 'C1') == ['PASS'] and 'PART of joseph' in msg(R, 'C1'), 'shot table: an insert the plan says is his (tag insert, subject joseph) needs no --same')
+    R = analyse_table(fake_table([(0, 2, 0, 4, [('joseph', 0)], 'joseph', []), (2, 4, 30, 4, [('joseph', 0), ('mary', 30)], 'joseph', [])]))
+    ok(lv(R, 'C1') == ['WARN'] and 'NOT SURE' in msg(R, 'C1'), 'shot table: the plan names joseph but only mary is in frame: not a pass')
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        json.dump({'same': ['goliath=coat', 'goliath=coat']}, open(os.path.join(td, 'hook_plan.json'), 'w'))
+        ds = declared_same(td, {'same': ['a=b']}, None)
+        ok(ds == [('a', 'b'), ('goliath', 'coat')], 'pairs written in the plan and in hook_plan.json beside it are read, once each')
+        ok(final(analyse_table(T3, same=declared_same(td)))[0] == 'FIRST CUT ON THE PLAN: PASS', 'and they answer the insert question without --same')
+        ok(declared_same(os.path.join(td, 'none')) == [] and declared_same('') == [], 'no file: no pairs')
+    try: _pairs(['santa']); ok(False, 'a pair without = is refused')
+    except SystemExit: ok(True, 'a pair without = is refused')
     for b in bad: print('FAIL  ' + b)
     print(f'FIRST CUT CHECK: {"FAIL" if bad else "PASS"}  {n_ok + len(bad)} checks, {len(bad)} failed'); sys.exit(1 if bad else 0)
 
+
+def _pairs(items):
+    out = []
+    for s in items or ():
+        a, eq, b = str(s).partition('=')
+        if not eq or not a.strip() or not b.strip(): raise SystemExit(f'"same" must look like santa=nick, not: {s}')
+        out.append((a.strip(), b.strip()))
+    return out
+
+def declared_same(folder, *docs):
+    """the pairs written down once: "same": ["santa=nick"] in the plan itself, or in hook_plan.json beside it"""
+    got = []
+    for d in docs:
+        if isinstance(d, dict) and isinstance(d.get('same'), list): got += _pairs(d['same'])
+    hp = os.path.join(folder, 'hook_plan.json') if folder else ''
+    if hp and os.path.exists(hp):
+        try: h = json.load(open(hp, encoding='utf-8'))
+        except Exception: h = {}
+        if isinstance(h, dict) and isinstance(h.get('same'), list): got += _pairs(h['same'])
+    return list(dict.fromkeys(got))
 
 def _auto_words(path, d):
     """the word timings that belong to a plan file, when they exist: src/data/<video>_words.json"""
@@ -620,7 +663,8 @@ def main():
             try: src_plan = json.load(open(sib, encoding='utf-8'))
             except Exception: src_plan = {}
         words, est = plan_times(src_plan, words, True), True
-    R = analyse_any(d, words, [tuple(s.split('=', 1)) for s in a.same], a.subject_is_object, plan, a.plan or '')
+    folder = os.path.dirname(os.path.abspath(a.file)) if k in ('table', 'names') else os.path.dirname(os.path.abspath(a.plan)) if a.plan else ''
+    R = analyse_any(d, words, list(dict.fromkeys(_pairs(a.same) + declared_same(folder, d, plan))), a.subject_is_object, plan, a.plan or '')
     name = (d.get('comp') if isinstance(d, dict) else None) or (f"{d.get('video')} {d.get('version', '')}".strip() if isinstance(d, dict) and d.get('video') else None) or a.file.replace('\\', '/')
     code = report(R, name)
     if wpath and (est or not a.words): print(f'  (word timings: {wpath.replace(os.sep, "/")}' + ('; ESTIMATED, no voice yet: scaled to 157 words a minute as the animatic tool does' if est else '') + ')')

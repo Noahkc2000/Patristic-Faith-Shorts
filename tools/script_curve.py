@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SCRIPT AGAINST THE REAL CURVE (Ultra T27 / T29): which SENTENCES lost viewers?
 
-  python tools/script_curve.py <words.json> <curve.csv> [--name joseph] [--hook 7] [--json out.json] [--md out.md]
+  python tools/script_curve.py <words.json> <curve.csv> [--name joseph] [--hook 7] [--step 0.3] [--json out.json] [--md out.md]
   python tools/script_curve.py --pool <a.json> <b.json> ...      (several --json results: what do the losing lines share?)
 
 words.json  the word timings of the voice that was uploaded (src/data/<name>_words.json)
@@ -16,6 +16,8 @@ Viewers leave fastest at the start and ever more slowly after it, whatever is sa
 who like it). So a sentence is not judged against one flat rate: a smooth falling TREND is fitted to the video's own
 curve after the hook, and a sentence is "costly" when it loses 1.4 times what the trend expects at that moment or more,
 and "holds" at 0.6 times or less.
+The difference must also be two steps of the curve or more (--step = the real size of one step when the file holds finer
+numbers than the graph could show; without it the smallest change in the file is used). Anything less gets a ?.
 
 It is a magnifying glass, not a judge: a curve has one number a second, a viewer who leaves at 14.2 s decided a second
 or two earlier, and two videos are not a law. Read the costly lines, look at what was on screen, and change ONE thing."""
@@ -65,6 +67,12 @@ def trend(curve, hook, end_t):
     _, tau, A, C = best
     return lambda t: C + A * math.exp(-(max(t, hook) - hook) / tau)
 
+def fit_end(curve, end_t):
+    """where the trend fit stops. A cliff in the final second (Prayer: 21 points in one second, on the last two words) is not part of the
+    video's own falling trend, and one such point bends the whole fit: then the last two seconds are left out. Without a cliff: end_t."""
+    last = at(curve, end_t - 1) - at(curve, end_t); before = (at(curve, end_t - 4) - at(curve, end_t - 1)) / 3
+    return end_t - 2 if last >= 5 and last > 4 * max(before, 0.1) else end_t
+
 def sentences(words):
     out, cur = [], []
     for w in words:
@@ -83,16 +91,17 @@ def checker_rows(text, extra):
         try: return json.load(open(jp, encoding='utf-8'))
         except Exception: return {'rows': [], 'score': None, 'findings': []}
 
-def run(words_p, curve_p, name, hook, extra):
+def run(words_p, curve_p, name, hook, extra, read_step=None):
     words, curve = load_words(words_p), load_curve(curve_p)
     S = sentences(words); text = ' '.join(w['word'] for w in words)
     Q = checker_rows(text, extra); qr = Q.get('rows', [])
     dur = words[-1]['end']; end_t = min(dur, curve[-1][0])
     base = (1 - at(curve, end_t) / at(curve, hook)) * 100 / max(0.1, end_t - hook)      # the video's own rate after the hook, % a second
-    rows = []; T = trend(curve, hook, end_t)
+    rows = []; T = trend(curve, hook, fit_end(curve, end_t))
     # THE CURVE'S READING ERROR: a curve read off a graph moves in steps (Joseph's: 0.7 points). A loss smaller than about
-    # one and a half steps away from what was expected cannot be told from the way the graph was read.
-    ds = sorted(set(round(abs(b[1] - a[1]), 2) for a, b in zip(curve, curve[1:]) if abs(b[1] - a[1]) > 0.05)); step = ds[0] if ds else 0.0
+    # two steps away from what was expected cannot be told from the way the graph was read (2026-12-24: was one and a half,
+    # which called a Joseph line costly while the second-by-second sheet, at two steps, said nothing stood out).
+    ds = sorted(set(round(abs(b[1] - a[1]), 2) for a, b in zip(curve, curve[1:]) if abs(b[1] - a[1]) > 0.05)); step = read_step or (ds[0] if ds else 0.0)
     for i, s in enumerate(S):
         t0, t1 = s[0]['start'], s[-1]['end']
         # a viewer who leaves decided a little earlier: count the loss from this sentence's first word to the NEXT sentence's first word
@@ -102,7 +111,7 @@ def run(words_p, curve_p, name, hook, extra):
         q = qr[i] if i < len(qr) and len(qr) == len(S) else {}
         exp = T((t0 + t1n) / 2)
         err = step / r0 * 100; lost = (1 - r1 / r0) * 100; x = rate / exp if exp > 0 else 0
-        sure = abs(lost - exp * span) >= 1.5 * err
+        sure = abs(lost - exp * span) >= 2 * err
         rows.append({'i': i + 1, 't0': round(t0, 2), 't1': round(t1, 2), 'lost_pct': round(lost, 2), 'rate': round(rate, 2), 'exp': round(exp, 2), 'x': round(x, 2), 'err': round(err, 2), 'sure': bool(sure),
                      'mark': 'hook' if t0 < hook else ('COSTLY' if x >= 1.4 and sure else 'costly?' if x >= 1.4 else 'holds' if x <= 0.6 and sure else 'holds?' if x <= 0.6 else ''),
                      'hook': t0 < hook, 'n': len(s), 'pic': q.get('pic'), 'abs': q.get('abs'), 'pos': round(t0 / dur, 2), 's': ' '.join(w['word'] for w in s)})
@@ -163,7 +172,7 @@ if __name__ == '__main__':
     if a and a[0] == '--pool': pool(a[1:]); sys.exit(0)
     if len(a) < 2: print(__doc__); sys.exit(2)
     opt = lambda k, d=None: a[a.index(k) + 1] if k in a else d
-    R = run(a[0], a[1], opt('--name', os.path.basename(a[0]).split('_words')[0]), float(opt('--hook', 7)), ['--christian'] if '--christian' in a or '--stickman' not in a else ['--stickman'])
+    R = run(a[0], a[1], opt('--name', os.path.basename(a[0]).split('_words')[0]), float(opt('--hook', 7)), ['--christian'] if '--christian' in a or '--stickman' not in a else ['--stickman'], float(opt('--step')) if opt('--step') else None)
     show(R)
     if opt('--json'): json.dump(R, open(opt('--json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     if opt('--md'): open(opt('--md'), 'w', encoding='utf-8').write(md(R))

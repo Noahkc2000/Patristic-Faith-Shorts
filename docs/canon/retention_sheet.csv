@@ -1,0 +1,51 @@
+second,watching_pct,change,trend_expects,said,shot,on_screen,mark
+0,150.2,-10.5,,You've probably heard,1,"Constantine at a table of scrolls, putting books into a BIBLE box",hook
+1,139.7,-10.7,,Constantine,1,"Constantine at a table of scrolls, putting books into a BIBLE box",hook
+2,129.0,-4.2,,picked the books of the,1,"Constantine at a table of scrolls, putting books into a BIBLE box",hook
+3,124.8,-2.4,,Bible. He didn't.,1,"Constantine at a table of scrolls, putting books into a BIBLE box",hook
+4,122.4,-9.0,,The story,2,"the same picture goes dark, the question is crossed out",hook
+5,113.4,-9.3,,says bishops,3,"a hall of bishops voting, about ten small people; Constantine at the side (the first cut to a new place)",hook
+6,104.1,-6.0,,voted on them at,3,"a hall of bishops voting, about ten small people; Constantine at the side (the first cut to a new place)",hook
+7,98.1,-7.3,-2.8,Nicaea in,3,"a hall of bishops voting, about ten small people; Constantine at the side (the first cut to a new place)",COSTLY (2.2x)
+8,90.8,-4.5,-2.61,"325,",4,"the town of Nicaea from far away, nobody on screen",COSTLY (1.9x)
+9,86.3,-3.1,-2.43,but Nicaea,4,"the town of Nicaea from far away, nobody on screen",
+10,83.2,-1.7,-2.26,wrote a creed and,5,"the hall again, one bishop in front",
+11,81.5,-2.1,-2.11,"20 rules,",6,"a list of 20 rules, no person on screen",
+12,79.4,-0.7,-1.96,not one,6,"a list of 20 rules, no person on screen",
+13,78.7,-1.9,-1.83,word about the books.,6,"a list of 20 rules, no person on screen",
+14,76.8,-1.9,-1.7,So,6,"a list of 20 rules, no person on screen",
+15,74.9,-0.9,-1.58,who chose them?,7,a map with a question mark,
+16,74.0,-1.7,-1.47,"Around the year 155,",7,a map with a question mark,
+17,72.3,-2.8,-1.37,,8,"the map again, Rome lit",
+18,69.5,-0.2,-1.28,a Christian named,8,"the map again, Rome lit",
+19,69.3,-1.9,-1.19,Justin described,9,Justin writing at a desk,
+20,67.4,-0.4,-1.11,Sunday worship.,9,Justin writing at a desk,
+21,67.0,-0.8,-1.03,They read the,10,"a house church, a man reading aloud",
+22,66.2,-1.1,-0.96,"memoirs of the apostles,",10,"a house church, a man reading aloud",
+23,65.1,-1.4,-0.89,"the Gospels,",10,"a house church, a man reading aloud",
+24,63.7,-0.5,-0.83,right beside,10,"a house church, a man reading aloud",
+25,63.2,-0.8,-0.78,the prophets.,11,"two pages side by side, no person on screen",
+26,62.4,0.0,-0.72,Peter had already,11,"two pages side by side, no person on screen",
+27,62.4,-1.0,-0.67,called Paul's,12,Peter writing,
+28,61.4,0.0,-0.63,letters scripture.,13,"Paul's letters as scrolls, no person on screen",
+29,61.4,-1.0,-0.58,A few books,13,"Paul's letters as scrolls, no person on screen",
+30,60.4,0.0,-0.54,were debated for a,14,"shelves of books, some with question marks",
+31,60.4,-0.9,-0.5,while. Most,14,"shelves of books, some with question marks",
+32,59.5,0.0,-0.47,never needed a vote.,14,"shelves of books, some with question marks",
+33,59.5,0.0,-0.44,Then,14,"shelves of books, some with question marks",
+34,59.5,-0.8,-0.41,"in 367,",15,"the map, a line from Rome to Alexandria",
+35,58.7,0.0,-0.38,a bishop,15,"the map, a line from Rome to Alexandria",
+36,58.7,-1.2,-0.35,in Egypt named,16,Athanasius writing at night,
+37,57.5,0.1,-0.33,Athanasius,16,Athanasius writing at night,
+38,57.6,0.0,-0.31,listed the 27,16,Athanasius writing at night,
+39,57.6,-0.8,-0.29,books of the New,17,"the list of 27 books filling up, then a Bible of today",
+40,56.8,0.0,-0.27,"Testament, the",17,"the list of 27 books filling up, then a Bible of today",
+41,56.8,-0.1,-0.25,same 27,17,"the list of 27 books filling up, then a Bible of today",
+42,56.7,-1.0,-0.23,you have today.,17,"the list of 27 books filling up, then a Bible of today",COSTLY (2.9x)
+43,55.7,-0.9,-0.21,He didn't,17,"the list of 27 books filling up, then a Bible of today",COSTLY (3.0x)
+44,54.8,0.0,-0.2,vote the books in.,18,"Athanasius close, writing",
+45,54.8,0.0,-0.19,He wrote,18,"Athanasius close, writing",
+46,54.8,-0.3,-0.17,down what the churches,18,"Athanasius close, writing",
+47,54.5,-0.2,-0.16,had already been reading,19,"the map, lights for the churches",COSTLY (3.9x)
+48,54.3,-1.4,-0.15,for 200,19,"the map, lights for the churches",COSTLY (7.5x)
+49,52.9,-1.8,-0.14,years.,19,"the map, lights for the churches",COSTLY (11.1x)

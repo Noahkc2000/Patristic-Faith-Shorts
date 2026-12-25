@@ -228,7 +228,7 @@ the **storyteller** (real time, cold open), the **friend at the table** (second 
 | A conversational voice beats a formal one | Mayer; Ginns 2013 | strong, for learning |
 | Awe is what gets shared | Berger & Milkman 2012 | strong, for news articles |
 | Spoken abstract questions were our weakest opener | our own five videos | small sample |
-| Do not close the opening question before the last line | our own curves (Forgive) | a direction, two videos |
+| Do not close the opening question before the last line | our own curves (Canon at 3.7 s, Forgive at 45 s) | a direction, two videos, in two different places |
 
 **Not supported by anything found:** any target for "stayed to watch"; "questions always beat statements"; yes/no against
 why/how (that rule is reasoning from the rows above); exact timings for pattern interrupts. Full notes and links:

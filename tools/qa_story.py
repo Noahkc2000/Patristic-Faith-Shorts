@@ -875,7 +875,7 @@ def check(spine, beats, opts=None):
         R.add(5, 'PASS', 'R5', 'every payoff before the last leaves a question open')
     early_main = [b for b in paying if b is not last and 'MAIN' in pay_types[b['id']]]
     if early_main:
-        R.add(5, 'FAIL', 'R6', f'the main answer is paid before the last beat ({ids(early_main)}): Forgive, Canon and Prayer each lost viewers this way')
+        R.add(5, 'FAIL', 'R6', f'the main answer is paid before the last beat ({ids(early_main)}): Forgive and Canon each lost viewers this way')
     if not notime and length:
         late = [b for b in beats if b['k']('opens') and (b['t0'] >= length - 12.0 or b is last)]
         if late:

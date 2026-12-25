@@ -96,6 +96,9 @@ if os.path.exists(jp2):
     R2 = json.load(open(jp2, encoding='utf-8')); ok(R2['step'] >= 0.9, f"the curve's step is found ({R2['step']})")
     ok(not any(r_['mark'] == 'COSTLY' for r_ in R2['rows']), 'a difference smaller than the steps the graph was read in is never called COSTLY')
     ok('reading error' in out, 'the report says what the question mark means')
+    # 2026-12-24: the real size of one step can be given when the file holds finer numbers than the graph could show
+    jp3 = os.path.join(T, 'o3.json'); run(['tools/script_curve.py', wp, cp, '--name', 'step', '--step', '3', '--json', jp3]); R3 = json.load(open(jp3, encoding='utf-8'))
+    ok(R3['step'] == 3 and R3['rows'][4]['mark'] == 'costly?' and rows[4]['mark'] == 'COSTLY', f"a planted loss is COSTLY on a fine curve and only costly? when one step is said to be 3 points ({rows[4]['mark']}, {R3['rows'][4]['mark']})")
 
 # ---- 4. the two curve-backed rules of the script checker ------------------------------------------------------------
 def score(text, extra=()):

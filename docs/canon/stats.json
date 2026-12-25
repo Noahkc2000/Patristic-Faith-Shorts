@@ -1,10 +1,10 @@
 {
  "title": "Canon",
  "uploaded": "2026-12-05",
- "measured": "2026-12-10",
- "notes": "Stayed to watch only; no curve on file. The skill's lesson table records a steep loss at 4 to 8 s after the answer was given at 3.9 s.",
+ "measured": "2026-12-09",
+ "notes": "The curve was read again from the owner's screen recording and kept as a file on 2026-12-24 (before that only a few numbers were written down). Average viewed is 0:36 of 0:50, so 72 % to the nearest second.",
  "stayed": 64.0,
- "source": "typed in from YouTube Studio",
+ "source": "read 2026-12-24 from the owner's own screen recording of 2026-12-08 with tools/retention_from_recording.py",
  "opening": {
   "device": "",
   "on_screen": "Constantine at a table of scrolls; CONSTANTINE CHOSE THE BIBLE?",
@@ -12,5 +12,227 @@
   "e1": 0.2,
   "e2": 12.7,
   "measured_on": "Canon as the code stands 2026-12-21"
+ },
+ "name": "canon",
+ "version": "v3",
+ "avg_viewed": 72.0,
+ "curve": "docs/canon/retention_curve_2026-12-09.csv",
+ "read_step": 0.3,
+ "answer_at": 3.9,
+ "strip_image": "docs/canon/retention_strip.jpg",
+ "shots": [
+  {
+   "t": 0,
+   "picture": "Constantine at a table of scrolls, putting books into a BIBLE box",
+   "text": "CONSTANTINE CHOSE THE BIBLE?"
+  },
+  {
+   "t": 3.77,
+   "picture": "the same picture goes dark, the question is crossed out",
+   "text": "MYTH"
+  },
+  {
+   "t": 4.67,
+   "picture": "a hall of bishops voting, about ten small people; Constantine at the side (the first cut to a new place)",
+   "text": "A VOTE ON THE BOOKS?"
+  },
+  {
+   "t": 7.07,
+   "picture": "the town of Nicaea from far away, nobody on screen",
+   "text": "NICAEA · AD 325"
+  },
+  {
+   "t": 9.4,
+   "picture": "the hall again, one bishop in front"
+  },
+  {
+   "t": 10.37,
+   "picture": "a list of 20 rules, no person on screen",
+   "text": "BOOKS OF THE BIBLE: 0 MENTIONS"
+  },
+  {
+   "t": 14.67,
+   "picture": "a map with a question mark",
+   "text": "ROME · NICAEA"
+  },
+  {
+   "t": 16.2,
+   "picture": "the map again, Rome lit",
+   "text": "AD 155 · 170 YEARS BEFORE NICAEA"
+  },
+  {
+   "t": 18.17,
+   "picture": "Justin writing at a desk",
+   "text": "ROME · AD 155"
+  },
+  {
+   "t": 20.37,
+   "picture": "a house church, a man reading aloud",
+   "text": "\"MEMOIRS OF THE APOSTLES\" = THE GOSPELS"
+  },
+  {
+   "t": 24.67,
+   "picture": "two pages side by side, no person on screen",
+   "text": "SIDE BY SIDE"
+  },
+  {
+   "t": 26.27,
+   "picture": "Peter writing"
+  },
+  {
+   "t": 27.8,
+   "picture": "Paul's letters as scrolls, no person on screen",
+   "text": "SCRIPTURE · 2 PETER 3:16"
+  },
+  {
+   "t": 29.6,
+   "picture": "shelves of books, some with question marks",
+   "text": "NO VOTE NEEDED"
+  },
+  {
+   "t": 33.57,
+   "picture": "the map, a line from Rome to Alexandria",
+   "text": "AD 367"
+  },
+  {
+   "t": 35.57,
+   "picture": "Athanasius writing at night",
+   "text": "ALEXANDRIA · AD 367"
+  },
+  {
+   "t": 38.57,
+   "picture": "the list of 27 books filling up, then a Bible of today",
+   "text": "27"
+  },
+  {
+   "t": 43.7,
+   "picture": "Athanasius close, writing"
+  },
+  {
+   "t": 46.3,
+   "picture": "the map, lights for the churches",
+   "text": "155 to 367"
+  }
+ ],
+ "next_change": "The answer to the question on screen was given at 3.9 s. Between 4 and 8 s a quarter of the people still watching left (25.8 %; 15.0 to 18.2 % in our other three curves), while the voice went on to explain and the picture cut to a new hall and then to an empty town. Hold the answer back.",
+ "_sheet": {
+  "dur": 50.0,
+  "hold": 0.525,
+  "verdicts": [
+   "HOOK (frame 0) is the constraint",
+   "PROMISE PAID TOO EARLY",
+   "EARLY BUMP (after the hook)",
+   "LOOP / REWATCH"
+  ],
+  "costly_seconds": [
+   7,
+   8,
+   42,
+   43,
+   47,
+   48,
+   49
+  ],
+  "step": 0.3,
+  "windows": [
+   {
+    "name": "first 2 s",
+    "from": 0,
+    "to": 2,
+    "v0": 150.2,
+    "v1": 129.0,
+    "lost": 21.2,
+    "share": 14.1,
+    "exp": null
+   },
+   {
+    "name": "2 to 7 s",
+    "from": 2,
+    "to": 7,
+    "v0": 129.0,
+    "v1": 98.1,
+    "lost": 30.9,
+    "share": 24.0,
+    "exp": null
+   },
+   {
+    "name": "4 to 8 s",
+    "from": 4,
+    "to": 8,
+    "v0": 122.4,
+    "v1": 90.8,
+    "lost": 31.6,
+    "share": 25.8,
+    "exp": null
+   },
+   {
+    "name": "7 s to the end",
+    "from": 7,
+    "to": 50.0,
+    "v0": 98.1,
+    "v1": 51.1,
+    "lost": 47.0,
+    "share": 47.9,
+    "exp": 38.8
+   },
+   {
+    "name": "last 40 %",
+    "from": 30.0,
+    "to": 50.0,
+    "v0": 60.4,
+    "v1": 51.1,
+    "lost": 9.3,
+    "share": 15.4,
+    "exp": 6.0
+   },
+   {
+    "name": "last 12 s",
+    "from": 38.0,
+    "to": 50.0,
+    "v0": 57.6,
+    "v1": 51.1,
+    "lost": 6.5,
+    "share": 11.3,
+    "exp": 2.6
+   },
+   {
+    "name": "last 4 s",
+    "from": 46.0,
+    "to": 50.0,
+    "v0": 54.8,
+    "v1": 51.1,
+    "lost": 3.7,
+    "share": 6.8,
+    "exp": 0.6
+   },
+   {
+    "name": "last 4 s without the final second",
+    "from": 46.0,
+    "to": 49.0,
+    "v0": 54.8,
+    "v1": 52.9,
+    "lost": 1.9,
+    "share": 3.5,
+    "exp": 0.5
+   },
+   {
+    "name": "final second",
+    "from": 49.0,
+    "to": 50.0,
+    "v0": 52.9,
+    "v1": 51.1,
+    "lost": 1.8,
+    "share": 3.4,
+    "exp": 0.1
+   }
+  ],
+  "costly_lines": [
+   "Around the year 155, a Christian named Justin described Sunday worship.",
+   "He wrote down what the churches had already been reading for 200 years."
+  ],
+  "holding_lines": [
+   "Most never needed a vote.",
+   "He didn't vote the books in."
+  ]
  }
 }

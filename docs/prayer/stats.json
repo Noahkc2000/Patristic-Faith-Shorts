@@ -1,10 +1,10 @@
 {
  "title": "Prayer",
  "uploaded": "2026-12-06",
- "measured": "2026-12-10",
- "notes": "Stayed to watch only; no curve on file. The lesson table records 23 points lost in the last 4 s, after a line that sounded like the end.",
+ "measured": "2026-12-09",
+ "notes": "The curve was read again from the owner's screen recording and kept as a file on 2026-12-24. CORRECTION: the older note said 23 points were lost after \"It didn't.\" (47.5 s). The curve is level from 48 to 51 s (57.6 to 56.4); 21.5 of the 22.7 points fall in the FINAL SECOND, from about 51.3 s, on the last two words. Average viewed is 0:42 of 0:52, so 81 % to the nearest second.",
  "stayed": 63.3,
- "source": "typed in from YouTube Studio",
+ "source": "read 2026-12-24 from the owner's own screen recording of 2026-12-08 with tools/retention_from_recording.py",
  "opening": {
   "device": "",
   "on_screen": "Jesus kneeling at a rock under the moon; word captions only",
@@ -12,5 +12,229 @@
   "e1": 8.1,
   "e2": 35.8,
   "measured_on": "PrayerVideo as the code stands 2026-12-21"
+ },
+ "name": "prayer",
+ "version": "v3",
+ "avg_viewed": 81.0,
+ "curve": "docs/prayer/retention_curve_2026-12-09.csv",
+ "read_step": 0.3,
+ "strip_image": "docs/prayer/retention_strip.jpg",
+ "shots": [
+  {
+   "t": 0,
+   "picture": "Jesus kneeling at a rock under the moon",
+   "text": "word captions only"
+  },
+  {
+   "t": 2.3,
+   "picture": "the garden from far away, Jesus small (the first cut keeps him)",
+   "text": "GETHSEMANE"
+  },
+  {
+   "t": 4.87,
+   "picture": "Jesus at the rock, closer; head goes down"
+  },
+  {
+   "t": 7.2,
+   "picture": "his face close",
+   "text": "MATTHEW 26:39"
+  },
+  {
+   "t": 9.9,
+   "picture": "his face, the cup in the sky",
+   "text": "MATTHEW 26:39"
+  },
+  {
+   "t": 11.17,
+   "picture": "Jesus at the rock, the cup fades",
+   "text": "MATTHEW 26:39"
+  },
+  {
+   "t": 13.43,
+   "picture": "his face close"
+  },
+  {
+   "t": 14.7,
+   "picture": "the garden from far away",
+   "text": "1x, 2x, 3x · MATTHEW 26:44"
+  },
+  {
+   "t": 16.57,
+   "picture": "Paul praying in a stone room (a new place, a new person)",
+   "text": "2 CORINTHIANS 12:8"
+  },
+  {
+   "t": 18.53,
+   "picture": "Paul closer",
+   "text": "1x, 2x, 3x"
+  },
+  {
+   "t": 22.03,
+   "picture": "Jesus and Paul side by side",
+   "text": "3x · 3x"
+  },
+  {
+   "t": 23.9,
+   "picture": "Paul in his room, light comes in",
+   "text": "2 CORINTHIANS 12:9"
+  },
+  {
+   "t": 30.9,
+   "picture": "the garden from far away, Jesus small"
+  },
+  {
+   "t": 32.83,
+   "picture": "his face very close",
+   "text": "HEBREWS 5:7"
+  },
+  {
+   "t": 36.6,
+   "picture": "Jesus at the rock, a beam of light",
+   "text": "HEBREWS 5:7"
+  },
+  {
+   "t": 39.47,
+   "picture": "Jesus on the cross in rain"
+  },
+  {
+   "t": 41.37,
+   "picture": "the tomb, the stone rolls away; dawn"
+  },
+  {
+   "t": 45.23,
+   "picture": "Jesus at the rock, the cup again"
+  },
+  {
+   "t": 47.57,
+   "picture": "Jesus stands up; the cup"
+  },
+  {
+   "t": 48.5,
+   "picture": "the risen Christ on the broken gates, with Adam and Eve"
+  }
+ ],
+ "next_change": "The last 12 s, read in two parts. On \"Let this cup pass from me.\" (45 to 47 s), the opening prayer said again before the payoff, about 4 points left, more than twice the trend. Then the curve is level through \"It didn't.\" and most of the last line, and 38 % of the people still watching go in the final second, on \"be saved.\", over a wide, still, finished-looking picture. We cannot tell a swipe there from a clean finish, so on the next video read the final second by itself.",
+ "_sheet": {
+  "dur": 52.0,
+  "hold": 0.421,
+  "verdicts": [
+   "HOOK (frame 0) is the constraint",
+   "SLOW BLEED",
+   "END DROP",
+   "LOOP / REWATCH"
+  ],
+  "costly_seconds": [
+   12,
+   27,
+   28,
+   29,
+   45,
+   46,
+   47,
+   50,
+   51
+  ],
+  "step": 0.3,
+  "windows": [
+   {
+    "name": "first 2 s",
+    "from": 0,
+    "to": 2,
+    "v0": 149.4,
+    "v1": 127.1,
+    "lost": 22.3,
+    "share": 14.9,
+    "exp": null
+   },
+   {
+    "name": "2 to 7 s",
+    "from": 2,
+    "to": 7,
+    "v0": 127.1,
+    "v1": 103.4,
+    "lost": 23.7,
+    "share": 18.6,
+    "exp": null
+   },
+   {
+    "name": "4 to 8 s",
+    "from": 4,
+    "to": 8,
+    "v0": 118.7,
+    "v1": 100.9,
+    "lost": 17.8,
+    "share": 15.0,
+    "exp": null
+   },
+   {
+    "name": "7 s to the end",
+    "from": 7,
+    "to": 52.0,
+    "v0": 103.4,
+    "v1": 34.9,
+    "lost": 68.5,
+    "share": 66.2,
+    "exp": 43.5
+   },
+   {
+    "name": "last 40 %",
+    "from": 31.2,
+    "to": 52.0,
+    "v0": 70.7,
+    "v1": 34.9,
+    "lost": 35.8,
+    "share": 50.6,
+    "exp": 13.3
+   },
+   {
+    "name": "last 12 s",
+    "from": 40.0,
+    "to": 52.0,
+    "v0": 65.1,
+    "v1": 34.9,
+    "lost": 30.2,
+    "share": 46.4,
+    "exp": 6.7
+   },
+   {
+    "name": "last 4 s",
+    "from": 48.0,
+    "to": 52.0,
+    "v0": 57.6,
+    "v1": 34.9,
+    "lost": 22.7,
+    "share": 39.4,
+    "exp": 2.0
+   },
+   {
+    "name": "last 4 s without the final second",
+    "from": 48.0,
+    "to": 51.0,
+    "v0": 57.6,
+    "v1": 56.4,
+    "lost": 1.2,
+    "share": 2.1,
+    "exp": 1.5
+   },
+   {
+    "name": "final second",
+    "from": 51.0,
+    "to": 52.0,
+    "v0": 56.4,
+    "v1": 34.9,
+    "lost": 21.5,
+    "share": 38.1,
+    "exp": 0.5
+   }
+  ],
+  "costly_lines": [
+   "Nevertheless, not as I will, but as you will.\"",
+   "\"Let this cup pass from me.\"",
+   "And that no is the reason you can be saved."
+  ],
+  "holding_lines": [
+   "Years later, Paul begged God three times to take away his thorn in the flesh.",
+   "Yet hours later, they nailed him to a cross."
+  ]
  }
 }

@@ -39,6 +39,98 @@
    48
   ],
   "step": 0.3,
+  "windows": [
+   {
+    "name": "first 2 s",
+    "from": 0,
+    "to": 2,
+    "v0": 145.1,
+    "v1": 122.9,
+    "lost": 22.2,
+    "share": 15.3,
+    "exp": null
+   },
+   {
+    "name": "2 to 7 s",
+    "from": 2,
+    "to": 7,
+    "v0": 122.9,
+    "v1": 97.6,
+    "lost": 25.3,
+    "share": 20.6,
+    "exp": null
+   },
+   {
+    "name": "4 to 8 s",
+    "from": 4,
+    "to": 8,
+    "v0": 115.9,
+    "v1": 94.8,
+    "lost": 21.1,
+    "share": 18.2,
+    "exp": null
+   },
+   {
+    "name": "7 s to the end",
+    "from": 7,
+    "to": 49.0,
+    "v0": 97.6,
+    "v1": 52.4,
+    "lost": 45.2,
+    "share": 46.3,
+    "exp": 40.8
+   },
+   {
+    "name": "last 40 %",
+    "from": 29.4,
+    "to": 49.0,
+    "v0": 70.8,
+    "v1": 52.4,
+    "lost": 18.4,
+    "share": 25.9,
+    "exp": 14.3
+   },
+   {
+    "name": "last 12 s",
+    "from": 37.0,
+    "to": 49.0,
+    "v0": 64.9,
+    "v1": 52.4,
+    "lost": 12.5,
+    "share": 19.3,
+    "exp": 8.0
+   },
+   {
+    "name": "last 4 s",
+    "from": 45.0,
+    "to": 49.0,
+    "v0": 57.6,
+    "v1": 52.4,
+    "lost": 5.2,
+    "share": 9.0,
+    "exp": 2.4
+   },
+   {
+    "name": "last 4 s without the final second",
+    "from": 45.0,
+    "to": 48.0,
+    "v0": 57.6,
+    "v1": 54.3,
+    "lost": 3.3,
+    "share": 5.7,
+    "exp": 1.8
+   },
+   {
+    "name": "final second",
+    "from": 48.0,
+    "to": 49.0,
+    "v0": 54.3,
+    "v1": 52.4,
+    "lost": 1.9,
+    "share": 3.5,
+    "exp": 0.6
+   }
+  ],
   "costly_lines": [
    "Jesus told this story.",
    "The cross is what it costs to forgive."

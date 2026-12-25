@@ -17,6 +17,22 @@ Average viewed is about 77 % (read from Studio, rounded). Version 7 of the same 
 - EARLY BUMP (after the hook)
 - LOOP / REWATCH
 
+### The same stretches as in every other video
+
+Lost = points. Share = the part of the people still watching at the start of the stretch who are gone at its end (this is the number to compare between videos). Trend = what this video's own falling trend, fitted to its curve after 7 s (a sudden fall in the final second is left out of the fit), would lose there.
+
+| Stretch | Watching | Lost | Share | Trend |
+|---|---|---|---|---|
+| first 2 s (0 to 2 s) | 145 % to 123 % | 22.2 | 15.3 % |  |
+| 2 to 7 s (2 to 7 s) | 123 % to 98 % | 25.3 | 20.6 % |  |
+| 4 to 8 s (4 to 8 s) | 116 % to 95 % | 21.1 | 18.2 % |  |
+| 7 s to the end (7 to 49 s) | 98 % to 52 % | 45.2 | 46.3 % | 40.8 |
+| last 40 % (29.4 to 49 s) | 71 % to 52 % | 18.4 | 25.9 % | 14.3 |
+| last 12 s (37 to 49 s) | 65 % to 52 % | 12.5 | 19.3 % | 8.0 |
+| last 4 s (45 to 49 s) | 58 % to 52 % | 5.2 | 9.0 % | 2.4 |
+| last 4 s without the final second (45 to 48 s) | 58 % to 54 % | 3.3 | 5.7 % | 1.8 |
+| final second (48 to 49 s) | 54 % to 52 % | 1.9 | 3.5 % | 0.6 |
+
 ## 2. Sentence by sentence (tools/script_curve.py)
 
 Loss against what the video's own falling trend expects at that moment: 1.0 = as expected, 1.4 or more = COSTLY, 0.6 or less = holds.

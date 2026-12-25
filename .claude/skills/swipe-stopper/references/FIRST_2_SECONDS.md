@@ -113,7 +113,7 @@ they keep a real sound ON frame 0 (Jobs: the job's signature sound, skill master
 | Eye-level, frontal, centred "portrait" composition | most | an angle by meaning, a 3/4 turn, rule-of-thirds |
 | A camera move standing in for an event | none | an EVENT in the world; the camera move is craft, in or out, with a reason [changed 2026-12-24: was "push IN (looming) from frame 0"; audit W8] |
 | Fade-in, black, title card, logo, greeting | – | start inside the moment (eye-tracking: ads whose first look landed on a logo were watched 1.1–1.6 s, the shortest — research G3) |
-| Soft lead-in words; no gap word by 2.0 s and no question on screen [changed 2026-12-24: was "key word after 1.5 s"; audit W10] | Canon, Joseph, Trinity | front-load (§4) |
+| Soft lead-in words; no gap word by 2.0 s and no question on screen [changed 2026-12-24: was "key word after 1.5 s"; audit W10] | Goliath v3 (first gap word at 6.1 s, a label on screen) | front-load (§4) |
 | Silence or music fade-up on frame 0 | – | the voice by 0.2 s; on the Christian channel it IS the frame-0 sound, on other channels a real sound lands on frame 0 as well [changed 2026-12-24: was "a hit on frame 0"; audit W5] |
 | The same frame-0 look as the last video (night + CU + blue) | Prayer→War→Moment | rotate framing/colour/sound skins |
 | The key prop/its writing in the bottom 22 % (under the title) | Forgive v5 | prop + writing at y 20–72 %; `tools/qa_ui_zone.py` |
@@ -122,7 +122,8 @@ they keep a real sound ON frame 0 (Jobs: the job's signature sound, skill master
 | Frame 0 on a decaying punch (a pull-OUT left over from an effect) | Forgive v5 | a settled camera or one planned move with a reason [changed 2026-12-24: was "push IN from frame 0"; audit W8] |
 
 - **Leaving the hook's subject at the first cut** (watch rule, 2026-12-14). Forgive v10: frame 0 = Jesus on the cross,
-  2 s later a stranger in a room who owes you money → −16 points between 4 and 6 s (Joseph, which stays on Joseph: −9).
+  2 s later a stranger in a room who owes you money → −16 points between 4 and 6 s. (Joseph kept Joseph and lost 15 in the same seconds, so this is a craft
+  rule, not a finding.)
   The first cut must widen the SAME subject (the cross + the debt tablet together), or show the new person inside the
   hook's picture first. `diagnose_retention.py` now reports this as EARLY BUMP.
 

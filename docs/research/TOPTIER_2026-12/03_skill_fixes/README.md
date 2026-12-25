@@ -9,7 +9,8 @@ request for skill changes allows it. So every fix is PREPARED here as an exact r
 |---|---|---|
 | `C_engage`, `E_engage`, `H_hooks`, `S_script`, `T_top_and_tail` `.fix.txt` | The first pass: 282 changes in 30 files | APPLIED by the coordinator session on the owner's request (commit `8948fc6`). A record now. The files hold the wording that was applied. |
 | `HELD_BACK.txt` | Four first-pass changes that were NOT applied, each with its reason | A record. The tool does not read it. |
-| `Z_pass2_leftovers.fix.txt` | The second pass: 38 changes in 18 files | PREPARED, NOT APPLIED |
+| `Z_pass2_leftovers.fix.txt` | The second pass: 38 changes in 18 files | APPLIED (checked 2026-12-24: 38 already in place, 0 to apply) |
+| `round3.fix.txt` | The third round: over-claims about our own curves | PREPARED, NOT APPLIED |
 | `00_BRIEF.md` | The winners table (W1 to W24) that every fix was written from | reference |
 
 ## Check and apply

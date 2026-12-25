@@ -14,6 +14,7 @@ Usage:
   python tools/plan_variation.py --timing --structure mystery-box --dur 45 [--hook-len snap] [--rehook-slot mid]
   python tools/plan_variation.py --add "date=2026-12-20,video=Name,type=story,opener=..." # append a row to the log
   python tools/plan_variation.py --show                            # print the log as the tool reads it
+  python tools/plan_variation.py --self-test                       # checks this tool
   python tools/plan_variation.py --list                            # every option of every dimension
 
 Options per dimension and what each one must still deliver: .claude/skills/variation-engine/references/DIMENSIONS.md
@@ -313,6 +314,9 @@ def suggest(vtype, rows, seed, fixed):
 
 
 def timing(structure, dur, hook_len='standard', slot='mid'):
+    for what, v, known in (('hook length', hook_len, HOOK_CUT), ('re-hook slot', slot, SLOT), ('structure', structure, D['structure'][2])):
+        if v not in known:    # 2026-12-24: a misspelt one used to get the standard times without a word
+            sys.exit(f'"{v}" is not a {what}. Use one of: ' + ', '.join(known))
     a0, a1 = TURN_AT          # the same band for every structure (see TURN_AT)
     h0, h1 = HOOK_CUT.get(hook_len, (2.0, 2.8))
     s0, s1 = SLOT.get(slot, (0.45, 0.52))
@@ -336,7 +340,36 @@ def timing(structure, dur, hook_len='standard', slot='mid'):
     return '\n'.join(lines)
 
 
+def self_test():
+    n = [0, 0]
+
+    def ok(c, what):
+        n[0 if c else 1] += 1
+        print(('  ok    ' if c else '  WRONG ') + what)
+
+    def refused(*args, **kw):
+        try:
+            timing(*args, **kw)
+        except SystemExit as e:
+            return 'is not a' in str(e)
+        return False
+    st = next(iter(D['structure'][2]))
+    ok(all(f'{HOOK_CUT[h][0]:.1f}–{HOOK_CUT[h][1]:.1f} s    first cut' in timing(st, 45, h) for h in HOOK_CUT), 'each hook length prints its own first-cut times')
+    ok(refused(st, 45, 'snapp'), 'a misspelt hook length is refused, not timed as standard')
+    ok(refused(st, 45, 'snap', 'midd'), 'a misspelt re-hook slot is refused')
+    ok(refused('mystery-boxx', 45), 'a misspelt structure is refused')
+    ok(set(D['hook_len'][2]) == set(HOOK_CUT) and set(D['rehook_slot'][2]) == set(SLOT), 'every length and slot that can be chosen has times')
+    ok(any(l == 'FAIL' and 'not a known option' in m for l, m in check({'hook_len': 'snapp'}, [])), '--check fails an unknown option')
+    r = {'opener': 'cold-open', 'structure': st}
+    ok(any(l == 'FAIL' and 'pair' in m for l, m in check(dict(r), [dict(r)])), '--check fails the same opener and structure pair twice')
+    ok(f'"hook_len": "held"' in timing(st, 45, 'held'), 'the timing map tells the maker to write the length into the hook plan')
+    print(f"VARIATION PLAN SELF-TEST: {'PASS' if not n[1] else 'FAIL'}  {n[0]} checks passed, {n[1]} failed")
+    return 1 if n[1] else 0
+
+
 def main():
+    if '--self-test' in sys.argv:
+        sys.exit(self_test())
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--type', choices=TYPES)
     ap.add_argument('--suggest', action='store_true')

@@ -43,7 +43,7 @@ is only the STRUCTURE both share. Reverence and truth beat every retention rule.
    [2026-12-24: our own two curves (24 sentences) did not show this]
 6. **Let them work it out** (the owner's first aim). Use a refrain or pattern the viewer can PREDICT ("He gets up." ×3), then
    confirm it with evidence ("Matthew writes the same words three times"). Discovery holds better than being told.
-7. **Nothing ending-shaped before the end** [O: prayer −23 points]. No line before the payoff that sounds final ("It didn't.",
+7. **Nothing ending-shaped before the end** [craft rule; our curves do not show it: Prayer stayed level through "It didn't."]. No line before the payoff that sounds final ("It didn't.",
    "And so…", "In the end…"). The payoff is the last line, short, and the cut comes 0.3–0.6 s after it.
 
 ## 2. The retention map (second by second, from the owner's own curves)
@@ -106,16 +106,16 @@ half-known answer. Evidence: `docs/research/RETENTION_MAX_RESEARCH.md`.
 | Video | Stayed % | What the curve showed | Rule it created |
 |---|---|---|---|
 | Canon | 64.0 | steep loss 4–8 s after "He didn't." at 3.9 s | never answer the hook before ~8 s (qa_script S9) |
-| Prayer | 63.3 | −23 points after "It didn't." at 47.5 s, before the payoff | nothing ending-shaped before the payoff (S12) |
+| Prayer | 63.3 | level from 48 to 51 s, through "It didn't."; 21.5 points gone in the FINAL SECOND, on the last two words; about 4 points on "Let this cup pass from me." at 45 s [corrected 2026-12-24: was "−23 points after It didn't."] | read the final second by itself; nothing ending-shaped before the payoff stays a craft rule (S12) |
 | War | 64.5 | middle held (65–81 % viewed) | the main loss is at the opening (YouTube does not publish which seconds) → swipe-stopper [changed 2026-12-24: was "first-second swipes are the main loss"; audit W13] |
-| Joseph | 70.3 | 167 % start (replays), 95 % at 12 s, last 40 % almost flat (−0.43 points/s), end 69 %; the predicted dip at the Luke line never came | a refrain the viewer predicts + a late promised reveal ("one word") holds the end; a late answer is fine when small pieces are paid all the way (watch rule, 1 video) |
+| Joseph | 70.3 | 167 % start (replays), 95 % at 12 s, last 40 % a slow fall (77 to 69 %, 0.48 points/s, about what its own trend expects), end 69 %; the predicted dip at the Luke line never came | a refrain the viewer predicts + a late promised reveal ("one word") may help the end (the curve cannot say); a late answer is fine when small pieces are paid all the way (watch rule, 1 video) |
 | Forgive (v10) | 59.1 | −16 at 4–6 s when the first cut left Jesus for a stranger; knee 16–20 s when a second parable restarted with a number dump; −0.95 points/s over the last 40 % (four citations in 18 s); −5 in the last 4 s | keep the hook's SUBJECT on screen through the first cut; never restart the story after its point has landed; late lines must be new events or turns, not citations (watch rules, 1 video) |
 
 **Watch rules from the 2026-12-14 numbers** (1 video each → warnings, hard rules once 3 videos agree):
-- Keep the hook's subject on screen through the first cut (Forgive −16 at 4–6 s).
+- Keep the hook's subject on screen through the first cut (craft rule: from 2 to 7 s Prayer and Joseph kept the person and lost 18.6 and 21.5 % of those watching; Forgive and Canon left them and lost 20.6 and 24.0 %).
 - Never restart the story after its point has landed; the bigger version is the next step of the SAME story (Forgive knee 16–20 s).
 - After ~55 %, lines are new events or turns; at most one witness per point, the rest in the pinned comment (`qa_script.py` S17).
-- A refrain the viewer predicts + a promised final reveal held Joseph's last 40 % almost flat (−0.43 points/s).
+- A refrain the viewer predicts + a promised final reveal: Joseph fell only 0.48 points/s over its last 40 % (Forgive 0.94). That is about what Joseph's own trend expects, so it is a direction, not a finding.
 
 ## 7. Worked example — Joseph (2026-12-10, qa_script 100/100)
 Angle: everyone knows Joseph from Christmas; nobody notices he never speaks. Last line first: "The name he gave the boy... Jesus."
@@ -199,8 +199,8 @@ Silence Rule in the sound.
 
 - "But / therefore" is well supported for memory and understanding: events tied by cause are recalled better (r = 0.29), and a scrambled order costs about d = 0.44. It has never been tested on whether viewers stay.
 - No data exists for any position or clock: the turn at 60 to 75 %, a re-hook every 10 to 15 s, a want and a stake by 8 s. They are planning defaults.
-- The ending rule rests on three of our own videos (each lost viewers after an early answer) and on the peak-end finding: people judge an experience by its peak and its end (r = 0.58 across 174 effects), and hardly by its length.
-- On our two curves (24 sentences) sentence length and the number of picture words explained none of the losses. What cost viewers was an early answer, and a line that only announces a story over a new place.
+- The ending rule rests on two of our own videos (Canon and Forgive lost viewers after an early answer) and on the peak-end finding: people judge an experience by its peak and its end (r = 0.58 across 174 effects), and hardly by its length.
+- On our four curves (45 sentences) sentence length and the number of picture words explained none of the losses. Viewers were lost after an early answer (Canon, Forgive) and on a line that only announces a story over a new place (Forgive).
 - The Zeigarnik effect (unfinished things are remembered better) did not hold up in a 2025 meta-analysis. The reason to keep a question open is curiosity about a half-known thing.
 - Easier wording went with more finished articles in one large study (weak: articles, not video).
 - Speech rate is taste: understanding holds up to about twice normal speed. We keep 157 words a minute because it is our narrator's measured pace, and we never time-stretch.

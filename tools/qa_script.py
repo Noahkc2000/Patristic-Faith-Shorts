@@ -151,7 +151,7 @@ if dz: add('FAIL' if len(dz) >= 2 else 'WARN', 'S8', 'danger zone 4–20 s holds
 # S9 early answer
 if a.answer:
     hit = next((r for r in rows if a.answer.lower() in r['s'].lower()), None)
-    if hit and hit['t0'] < 8: add('FAIL', 'S9', f'the hook is answered at {hit["t0"]:.1f} s (Canon answered at 3.9 s and lost about 30 points between 4 and 8 s) — hold it past ~8 s')
+    if hit and hit['t0'] < 8: add('FAIL', 'S9', f'the hook is answered at {hit["t0"]:.1f} s (Canon answered at 3.7 s and lost 25.8 % of the people watching between 4 and 8 s; our other three curves 15 to 18 %) — hold it past ~8 s')
     elif not hit: add('WARN', 'S9', f'--answer phrase not found: "{a.answer}"')
 else:
     early = [i for i, r in enumerate(rows) if r['t0'] < 8 and i > 0 and re.search(ANSWER_SHAPE, r['s'].lower())]
@@ -164,7 +164,7 @@ if not turn_in(0.62, 0.90): add('WARN', 'S11', 'no turn between 62 and 90 %: the
 # S12 ending-shaped lines before the last
 for i, r in enumerate(rows[:-1]):
     if r['t0'] > total - 12 and (re.search(ENDING_SHAPE, r['s'].lower()) or re.search(WRAP, r['s'].lower())):
-        add('FAIL', 'S12', f'#{i+1} sounds like an ending before the payoff: "{r["s"]}" (prayer lost 23 points this way)')
+        add('FAIL', 'S12', f'#{i+1} sounds like an ending before the payoff: "{r["s"]}" (a craft rule; our curves do not show it)')
 # S13 payoff
 if rows:
     last = rows[-1]
@@ -195,7 +195,7 @@ per10 = len(names) / max(total / 10, 1)
 if per10 > 3: add('WARN', 'S16', f'{len(names)} different names in {total:.0f} s ({per10:.1f} per 10 s) — fewer voices, tag each on screen')
 
 # S17 late citations (2026-12-14, Forgive v10: four authorities in the last 18 s → −0.95 points/s; Joseph's last 40 % = new
-# events → almost flat). Late lines should be events or turns; extra witnesses go in the pinned comment.
+# events → a slow fall, 0.48 points/s). Late lines should be events or turns; extra witnesses go in the pinned comment.
 CITE = r"\b(?:[a-z]+)\s+(?:says|said|writes|wrote|tells us|taught|explains)\b"
 late_cites = [i for i, r in enumerate(rows) for _ in re.findall(CITE, r['s'].lower()) if r['t0'] >= 0.55 * total]
 if len(late_cites) >= 2:

@@ -68,6 +68,14 @@ def cut_window(plan):
     return (hl if hl in CUT_WIN else 'standard'), CUT_WIN.get(hl, CUT_WIN['standard'])
 
 
+def hook_len_note(plan):
+    """a hook length that is missing or misspelt used to be scored as 'standard' without a word (2026-12-24)"""
+    v = (plan or {}).get('hook_len')
+    if v is None or not str(v).strip(): return 'no hook_len in the plan: the first cut is scored as a STANDARD hook (1.8-3.2 s). Write the length you chose: ' + ' | '.join(CUT_WIN)
+    if str(v).strip().lower() not in CUT_WIN: return f'hook_len "{v}" IS NOT A LENGTH, so the first cut was scored as standard. Correct it to one of: ' + ' | '.join(CUT_WIN)
+    return ''
+
+
 def cut_points(c1, plan):
     """-> (share of the 5 points, note). Standard keeps its old scale exactly (full 1.8-3.2 s, half up to 4.0 s)."""
     hl, (lo, hi) = cut_window(plan)
@@ -200,7 +208,7 @@ def score(plan, words, pm=None):
         f"shown on frame 0: {'yes' if shown else 'NO'} · named: "
         + (f"'{plan.get('familiar_named')}' at {tn:.2f} s" if tn is not None else 'NO'))
     row('S3', 1.0 if plan.get('cut1_keeps_subject') else 0.0,
-        'first cut keeps the subject' if plan.get('cut1_keeps_subject') else 'first cut leaves the hook subject (Forgive v10: −16 points at 4–6 s)')
+        'first cut keeps the subject' if plan.get('cut1_keeps_subject') else 'first cut leaves the hook subject (a craft rule: our four curves do not settle it, docs/what_holds_rules.md)')
     row('S4', 1.0 if plan.get('hook_kind') == 'concrete' else 0.0, f"hook kind: {plan.get('hook_kind', '?')}")
     ti = find_phrase(words, plan.get('first_instalment'))
     row('S5', 0.0 if ti is None else 1.0 if ti <= 7.0 else 0.5 if ti <= 9.0 else 0.0,
@@ -262,7 +270,33 @@ def gap_gate(plan, words, limit=2.0):
                    'screen (plan field "question", 7 words or fewer, ends with ?) or name the "gap_word" heard by 2 s')
 
 
+def self_test():
+    n = [0, 0]
+    def ok(c, what):
+        n[0 if c else 1] += 1; print(('  ok    ' if c else '  WRONG ') + what)
+    P = lambda **k: k
+    ok(cut_points(2.4, {})[0] == 1.0 and cut_points(3.6, {})[0] == 0.5 and cut_points(4.5, {})[0] == 0.0, 'standard: full at 2.4 s, half at 3.6 s, nothing at 4.5 s')
+    ok(cut_points(1.5, P(hook_len='snap'))[0] == 1.0 and cut_points(1.5, {})[0] == 0.5, 'a cut at 1.5 s is full marks for a snap hook only')
+    ok(cut_points(4.5, P(hook_len='held'))[0] == 1.0, 'a cut at 4.5 s is full marks for a held hook')
+    ok(cut_points(None, {})[0] == 0.0, 'no cut: no points')
+    ok('IS NOT A LENGTH' in hook_len_note(P(hook_len='snapp')) and cut_window(P(hook_len='snapp'))[0] == 'standard', 'a misspelt length is said out loud')
+    ok('no hook_len' in hook_len_note({}) and 'no hook_len' in hook_len_note(P(hook_len='')), 'a missing length is said out loud')
+    ok(all(hook_len_note(P(hook_len=x)) == '' for x in (*CUT_WIN, ' Snap ')), 'the four real lengths say nothing')
+    from plan_variation import D, HOOK_CUT
+    ok(set(D['hook_len'][2]) == set(HOOK_CUT) == set(CUT_WIN), 'the planning tool and this one know the same lengths')
+    ok(all(CUT_WIN[k][0] <= a and b <= CUT_WIN[k][1] for k, (a, b) in HOOK_CUT.items()), "every time the planning tool advises gets full marks here")
+    W = [('The', .1, .3), ('man', .3, .6), ('never', .9, 1.3), ('speaks.', 1.3, 2.0)]
+    ok(gap_gate(P(gap_word='never'), W)[0] and not gap_gate(P(gap_word='speaks'), [(w, a + 2, b + 2) for w, a, b in W])[0], 'the gap gate: a gap word by 2 s passes, a late one does not')
+    ok(gap_gate(P(question='WHO NEVER SPEAKS?'), W)[0] and not gap_gate(P(question='WHO IS THE ONE MAN WHO NEVER EVER SPEAKS?'), W)[0], 'the gap gate: a question of 7 words or fewer passes, a longer one does not')
+    ok(not gap_gate({}, W)[0], 'no question and no gap word: a label')
+    ok(sum(PTS.values()) == 100, 'the rows add up to 100')
+    print(f"HOOK SCORECARD SELF-TEST: {'PASS' if not n[1] else 'FAIL'}  {n[0]} checks passed, {n[1]} failed")
+    return 1 if n[1] else 0
+
+
 def main():
+    if '--self-test' in sys.argv:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.exit(self_test())
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--plan', required=True)
     ap.add_argument('--script')
@@ -293,6 +327,8 @@ def main():
         print(f"  {i:<3} {st:<4} {got:>4.1f}/{mx:<2}  {lab:<48} {note}")
     print(f"  G1  {'PASS' if gap_ok else 'FAIL'}   gate   {'a gap is open by 2.0 s':<48} {gap_note}"
           + ('' if gap_ok else f'  -> score capped at {GAP_CAP} (the rows add up to {raw:.0f})'))
+    hn = hook_len_note(plan)
+    if hn: print('  M6  note   ' + hn)
     dev = plan.get('device')
     if dev:
         print(f"  device: {dev}  (rotation: python tools/pick_opener.py --type <type> --devices)")
