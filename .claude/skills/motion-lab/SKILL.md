@@ -81,7 +81,10 @@ It runs BY ITSELF after every render (AUTO-QA hook → `tools/qa_all.py`, 2026-1
 freeze: `--shake 40.78,42.52 --freeze 0.4-6.3` (`qa_all.py` passes both through). Then LOOK at each frame it still names:
 on Goliath the leftovers were a counting label that swapped numbers in one frame (roll it over three), a blink that landed
 under a moving light (switch the blink off for that shot) and a five-frame reach (real, and kept). A travelling camera is
-not a foot slide: `tools/qa_walk.ts` now takes the ground's own movement out when the camera travels with the walker.
+not a foot slide: `tools/qa_walk.ts` takes the camera out. On a 3D set it does so exactly, from the camera the probe
+recorded (since 2026-12-24: a push-in, a pan or a crane is no slide, and a skate under a travelling camera is found); in a
+shot drawn in 2D it still takes out the ground's own middle movement, so a walker who skates on EVERY step at one steady
+speed reads there as a travelling camera. Look at such a walk yourself.
 
 **Give it the recorded camera when there is one (2026-12-21, the furnace).** The camera numbers are guessed from pixels. A
 fire that fills the frame, a big close figure or a key word slamming in moves many pixels and was called a camera pop or a

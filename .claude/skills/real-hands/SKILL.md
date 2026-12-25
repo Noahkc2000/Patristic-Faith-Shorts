@@ -86,8 +86,17 @@ Before and after, six hand jobs: comps `FleshHandTest` (resting, pointing, offer
    A hand that HANGS, or is half out from the body, shows its BACK or its thumb edge, the thumb toward the body
    (`trueHand {kind: 'relaxed', roll: 30}`). An open palm turned to the viewer on a hanging arm reads as a stiff, turned-out
    arm: a palm toward the viewer is a gesture and needs a raised forearm (owner, Nicholas v5, 2026-12-23). A hand LAID on
-   the body (on the chest, at the belt) shows its back too: `{kind: 'rest', palm: [90, -74]}`. A figure drawn from BEHIND
-   takes `trueHand={{l: {mirror: true}, r: {mirror: true}}}`, or the thumbs are on the wrong side (Nicholas v3).
+   the body (on the chest, at the belt) shows its back too: `{kind: 'rest', palm: [90, -74]}`.
+   A figure drawn from BEHIND (corrected 2026-12-24: this line used to say "mirror both hands"). The rig draws both hands as
+   seen from the front, and from behind the hand at the right of the picture is his real right hand. So a hand that
+   REACHES, HOLDS or is LAID on something takes `mirror`, on that hand only (`trueHand={{r: {mirror: true}}}` for the arm at
+   the right of the picture, `{{l: {mirror: true}}}` for the one at the left), or its thumb is on the wrong side (Nicholas v3). A hand that HANGS is the other case: its thumb is toward the body from the front and from
+   behind, so it keeps the front-view drawing. Mirrored, its thumb points away from the body (seen on Nicholas v5 at 31.0 s,
+   for a fifth of a second before that hand rose to catch). A hand on its way from one to the other: look at the thumb, and
+   put `mirror` on from the moment the hand leaves the side. THE TEST, whatever the code says: look at a
+   full-size crop and hold your own hand in that pose with the viewer BEHIND you. Hanging: the thumb is toward the body.
+   Reaching forward or up with the back of the hand to the viewer: the thumb is toward the body's middle. Reaching out to
+   the side the same way: the thumb is on TOP. Only a palm turned up or toward the viewer has its thumb on the outer side.
 6. **A hand over 150 px tall is a close-up**: look at it at full size. Count four fingers and a thumb. Find the wrist: is
    there a line across it? Is there shading? Could you tell the palm from the back?
 7. **A close-up arm seen from its owner's side** (hands at a brook, on a book, on a table): about a hand and a half of
@@ -179,11 +188,16 @@ Two opt-in looks answer two lines of section 7. Both are OFF: no video uses them
 - **The formed limb**, `<LampstandStyle limbs="formed">` (`limbLook: 'formed'`). The arm is ONE outline: the outer line of
   the upper arm runs into the outer line of the forearm through a soft point (the elbow), the inner lines meet in a corner,
   a bare forearm swells a little below the elbow, and ONE short crease appears only on an arm that is really bent (it fades
-  in between about 40 and 70 degrees; none on an arm that hangs). Straight on the stretched side, curved on the folded side.
+  in between about 40 and 70 degrees; none on an arm that hangs). The crease is under half the limb's width and soft, and it
+  is ONE line: a sleeve had a second, shorter fold line, the two met at the inner corner, and an independent eye read them
+  as a stray tick on a raised arm (2026-12-24). Straight on the stretched side, curved on the folded side.
   Same joints and the same widths at shoulder, elbow and wrist, so solvers, hands and held things do not move.
 - **The formed shoe**, `<LampstandStyle shoes="formed">` (`shoeLook: 'formed'`). The foot is a low wedge with a flat sole, a
   rounded toe and a heel, in the person's own `look.feet` colour; a sandal keeps its strap. Under a long robe only the
-  toes show, as a flat dark edge instead of two ovals. One family on everyone.
+  toes show, as a flat dark edge instead of two ovals. One family on everyone. FROM BEHIND the shoe is drawn shorter (the
+  heel and a little of the outer side): at full length a soldier seen from behind stood with both feet turned straight out
+  to the sides. A video pinned to the classic hands (`<LampstandStyle hands="classic">`: Cana, Daniel, the furnace proof
+  clips) keeps its older bare legs and feet; the shoe look does not reach them, so never show such a video as its proof.
 - LIMITS: on a sleeved arm in a wide shot the change is small (measured on five real shots: you see it in a close crop,
   hardly on a phone). A very short, foreshortened bone falls back to the old arm. Legs are not changed (the owner asked
   for simple legs). A shoe on the far foot flips its direction in one frame when a turning body passes the half-way

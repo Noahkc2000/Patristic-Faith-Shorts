@@ -1851,9 +1851,12 @@ lifting hand "more of a better grab". The voice, the cuts and every camera staye
 
 - **A FIGURE SEEN FROM BEHIND HAS ITS HANDS THE OTHER WAY ROUND.** The rig draws both hands as seen from the FRONT, and a
   `back` figure kept those shapes: the hand on the right of the picture (his real right hand) had its thumb on the outside.
-  Opt-in `trueHand={{r: {mirror: true}}}` (Person.tsx; default unchanged, golden frames PASS). On EVERY back view, check the
-  thumb side of both hands at full size: the thumb of a hanging or reaching hand is on the side nearer the body's middle
-  when the palm faces away from us. The same fault was on the father's reaching and catching hand; a fault found on one
+  Opt-in `trueHand={{r: {mirror: true}}}` (Person.tsx; default unchanged, golden frames PASS), on the hand that REACHES, HOLDS or
+  is LAID on something, that hand only. CORRECTED 2026-12-24: a hand that HANGS is not mirrored. As drawn it already has its
+  thumb toward the body, which is what the owner asked for on Nicholas v5; mirrored, the thumb points away. On EVERY back
+  view, check the thumb side of both hands at full size: the thumb of a hanging hand, and of a hand that reaches
+  forward or up with its palm away from us, is on the side nearer the body's middle; reaching out to the side it is on
+  top. The same fault was on the father's reaching and catching hand; a fault found on one
   figure is looked for on every figure drawn the same way.
 - **A HAND THAT TAKES HOLD OF A PERSON USES THE `hug` SHAPE, PLACED BY ITS PALM.** A fist or a curled hand placed by its
   wrist sits BESIDE the arm it is meant to hold. The hand library's `hug` (anchor: the palm; `grip` = the size of the thing

@@ -133,7 +133,8 @@ still and only about half as far (measured: chest 52 %, hips 42 % of the head's 
 
 ## HONEST LIMITS
 - Folded arms cannot be drawn: the forearm is too short for the chest. (references/ARMS_FROM_THE_VIEWER.md)
-- The chest cannot turn by itself; use the head turn and a small body shift, until `yaw` is approved.
+- The chest cannot turn by itself; use the head turn and a small body shift. The turned body (`yaw`) is OFF until the owner's
+  yes: do not use it in a video. Its picture and its limits: `docs/decisions/PENDING_SWITCHES.md`, look 3.
 - In `embrace` the near arm crosses the chest; `point` has little body behind it.
 - An arm cannot point at the camera unless you give the elbow.
 - Correct hands look small from far away, because the head is big.

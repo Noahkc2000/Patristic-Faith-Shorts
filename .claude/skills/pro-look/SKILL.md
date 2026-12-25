@@ -10,6 +10,8 @@ description: The "top-channel look" standard for the Christian channel's ART STY
 2. Light figures with the one light plan instead (`<Lit plan at>`): that one is approved.
 3. Use section 4 today: fill empty dark areas, break brown on brown, no cards in boxes, no flat far planes, no seams.
 4. To show the owner the look: comp `ProLookCompare`, and decision sheet 02 in `docs/decisions/PENDING_SWITCHES.md`.
+   Still OFF. Since 2026-12-24 the only form on offer is the OUTER LINE ALONE, `<ProLook {...PRO_LOOK_CRISP}>`, and the advice to the
+   owner is no. The shading passes are not offered any more: they shade a second time over the light plan (section 4b).
 5. After his yes: section 1 to switch it on, then the rules in section 3.
 
 On every draft with a person, walk the one-page people card: `.claude/skills/animation-physics/references/PEOPLE_CARD.md`.
@@ -92,6 +94,15 @@ pyramid mountains) → NatureKit / MountainRange / LimestoneCliff; (5) **visible
 in the sky at x ≈ 210) — check every shot edge.
 
 ## 4b. What a real shot and newer evidence say (2026-12-24)
+- **Measured on six finished shots, later the same day:** every new video lights its figures with the light plan, so Pro
+  Look's own shading shades them a SECOND time. With it on, about a third of the picture gets about 8 % darker, a close
+  face gets soft patches and a sleeve a second, ragged shadow band. A lighter shading (`cel: 0`) still darkened 7 to 33 %
+  of the frame and dulled the faces in a close two-shot. The line alone, hard-edged (`ink.crisp`, weight 4), changes about
+  1 % of the picture and leaves faces and cloth as published: weight 2.5 cannot be seen on a phone, 6 is heavy round a
+  close head. That is `PRO_LOOK_CRISP` (src/engine/ProLook.tsx). It is small; it costs render time; my advice is no.
+- **Fixed on the way:** the filter used to lay a pale plate under a figure that stands on a dark floor (the soft floor
+  shadow was taken for part of the body). The mask now ignores faint parts of the figure. Nothing uses Pro Look in a
+  finished video, so no published picture changed.
 - **Seen on a finished close shot** (the furnace, 19.0 s, decision sheet 02): the face shading gets softer, which is
   pleasant; but the line treatment lays a soft dark band OUTSIDE the outline on the shadow side, so the crisp line of the
   channel's look reads slightly out of focus, and two tiny white specks appeared at the end of a headband. Recommended to
