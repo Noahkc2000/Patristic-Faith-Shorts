@@ -16,6 +16,8 @@ except Exception:
 # (the first live run answered a side session's report with 11,000 letters of skill list).
 if re.search(r'<side-sessions-event>|<task-notification>|\[SYSTEM NOTIFICATION|finished a turn\. Its Claude Code session|<ci-monitor-event>', prompt):
     sys.exit(0)
+# the app adds its own notes to a message (linked sessions, reminders): they are not the owner's words
+prompt = re.sub(r'<system-reminder>.*?</system-reminder>', ' ', prompt, flags=re.S)
 p = prompt.lower()
 # file paths (the repo folder is called Patristic-Faith-Shorts) never decide the channel
 p = re.sub(r'\S*patristic-faith-shorts\S*', ' ', p)

@@ -44,6 +44,7 @@ CASES = [
     ('render the draft of the baptism video and check it', 'christian', ['qa'], [], ['qa_phone', 'fresh-eyes', 'review_pack']),
     ('whats the best engaging thumbnail for the furnace video', 'christian', ['thumb'], [], ['thumbnail-lab', 'thumb_lab.py']),
     ('The session "Baptism video" you started (local_x) finished a turn. Its Claude Code session is y. It reported: the video draft is rendered, fix the hand at 0:12 <side-sessions-event>none working</side-sessions-event>', None, [], [], []),
+    ('<system-reminder>\nLinked sessions now: baptism-video-script-for = local_x (idle); thumb-lab = local_y\n</system-reminder>\n\ndo whatever else you need without my permission i trust you', None, [], [], []),
     ('give me a new video idea that opens with a question for the christian channel', 'christian', ['idea'], [], ['instant-question', 'qa_question']),
 ]
 passed, fails = 0, []
