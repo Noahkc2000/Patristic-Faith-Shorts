@@ -1,4 +1,60 @@
-# Twelve looks that wait for your yes
+# The looks of your people: what is ON, what is OFF, what waits
+
+**Updated 25 December 2026** by stage 1 of the character upgrade (how the people look).
+
+You said: "do whatever else you need without my permission i trust you are making the right enhancements and decisions".
+So I decided each look below. This part of the page says what I chose and why. You can undo any of them with one line.
+
+- A look that is ON changes NEW videos only. No finished video changes.
+- A new video gets all of them with ONE word: `<LampstandStyle people="2027">`.
+- To take one look back: delete its one line in `LAMPSTAND_PEOPLE_2027` in the file `src/engine/Lampstand.tsx`.
+- The proof pictures are in `out/characters/stage1/sheets/`. Start with `p0_nine_people.png`.
+- The full report: `docs/research/CHARACTERS_2026-12/01_LOOK_REPORT.md`.
+
+## The twelve looks that waited
+
+| # | The look | Now | Why, in one line |
+|---|---|---|---|
+| 7 | Proportions: the "grown" body (2.8 heads) | **ON** | The biggest gain. A man reads as a man. A reviewer who did not know which side was new picked it for every adult. |
+| 7 | The "adult" and "tall" bodies, and the older "adult face" | OFF | They look like another channel's people. The new grown face (below) takes the place of the older adult face. |
+| 10 | Arms that rest like a person's | **ON, in a calm form** | Arms hang like a person's and stop being mirror twins. The hand at the belt and the hand in the mantle are only used when a shot asks for them. Two reviewers read a hand at the belt as stomach ache when people simply stand. |
+| 9 | Eyes that show where they look | **ON** | You can see whom a person looks at. Straight ahead it is the eye of today. |
+| 6 | The full cast: women's hair, real children, the casting helper | **ON** | Crowd people stop sharing faces. A child keeps the big round head, so a child still reads as a child. |
+| 6 | Lashes | OFF | A woman with lashes read as a doll, and the lashes as scratches. |
+| 5 | Age lines | **ON**, from about 58 years | An old person reads old. On a man of 45 to 55 at full-figure size they read as scratches, so they start later and are lighter at the eye corners. |
+| 5 | Teeth | OFF | Our people are never toothy. |
+| 12 | An arm with an elbow | **ON** | Small and safe. |
+| 11 | A shoe with a sole | **ON where the legs show** | Good on a soldier or a short tunic. Under a long robe it read as a flat bar, so there the soft toe of today stays. |
+| 4 | The weight on one leg, HELD | **ON, shot by shot** | For a robed main person who stands still. It is asked for in the shot, not by the one word. |
+| 4 | The swaying stance, and any stance on bare legs | OFF | On bare legs a soldier looked as if he was tipping over. |
+| 3 | Turned bodies | OFF. Try it on ONE new video. | It still has drawing faults, and the new looks are not tested on a turned body. |
+| 2 | Pro Look (its heavier outer line) | OFF | Our line is already heavy. |
+| 1 | A longer step | Passed to the next stage (how people move) | The grown body has longer legs, so the step must be picked again on it. |
+| 8 | Cloth that behaves | Passed to the next stage (how people move) | It is a look of movement. It has to be judged on a clip, not on a still. |
+
+## Four new looks, built in this stage
+
+| The look | Now | Why, in one line |
+|---|---|---|
+| The grown face | **ON** | Brows nearer the eye, a slightly smaller eye, a drawn nose, a jaw, less blush. The brows stay level, never angry. Clear on men with no beard, small on bearded men. A woman keeps her smile and some colour. |
+| The contact shade | **ON** | The head throws a soft shadow on the chest, the belt on the robe, and the hem darkens toward the ground. The head now sits ON the body. The red fold lines on Jesus's blue mantle are gone. |
+| Joined shoulders | **ON** | The shoulder was an outlined ball stuck on the body. Now it joins the chest while the arm hangs, and the arm's inner line fades out toward it. Not from behind, and not on a soldier's bare arm: there it is as before. |
+| Hairlines and beard outlines | **ON** | Three more hairlines and three more beard outlines, so men stop sharing one head. Crowd men get them when they are drawn with `castRig2027`. The ready-made street crowd does not have them yet. The side parting is kept for later periods and today: it looks modern. |
+
+## What I am not sure of
+
+- Nothing here is proven to hold viewers. It is craft judgement, checked twice by a reviewer who did not know which side was new. Both picked the new look for every adult. The last small repairs were made after the second check, so no reviewer has seen them.
+- No real video has been built with the new look yet. The first one will show what the sheets cannot.
+- The new figure has a smaller head and a longer body. Every shot of a new video must be framed for it.
+
+---
+
+# The page as it was on 24 December 2026 (kept as the record)
+
+Everything below was written before the decisions above. The pictures and the second opinions are still true.
+Where it says a look "waits for your yes", read the table above instead.
+
+## Twelve looks that waited for your yes
 
 Made 2026-12-24. Every look on this page is already built and is switched OFF. No finished video uses any of them.
 For each one there is ONE picture: a frame of one of your own finished videos as published, and the same frame with the look on.

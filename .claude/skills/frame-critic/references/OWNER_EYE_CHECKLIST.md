@@ -299,3 +299,15 @@ TOP REPEAT OFFENDERS — check these first, on every shot
 - [ ] Is there ONE held beat that ends in a fast move, or does every shot drift at the same gentle speed?
 - [ ] All six in one block: `python tools/qa_six.py <mp4> --name <video> --comp <Comp>` (apostolic-shorts references/SIX_PROOFS.md)
 
+## 15. Do the people look grown, and can I tell them apart? (look stage, 2026-12-25)
+- [ ] Are ALL the video's people inside `<LampstandStyle people="2027">`, the crowd too? (outside it: big heads, small bodies)
+- [ ] Does any ADULT read as a child at phone size? Look at the men with no beard first.
+- [ ] Does any CHILD read as a small adult? (a child is drawn with `age` and keeps the big round head)
+- [ ] Do two men in one shot share the same hairline AND the same beard outline, or the same outfit?
+- [ ] Is any good person's brow tilted down toward the nose? Level brows only; lowered and level is grown, tilted is angry.
+- [ ] Does any woman have lashes, or read as a doll? Has any woman lost her warmth (no smile, no colour)?
+- [ ] Cover the faces: can the main people still be told apart by outline (head covering, hair, beard, width, height, a prop)?
+- [ ] Is a hand lying on a belly with no reason? (it reads as stomach ache; arms hang unless the shot asks)
+- [ ] Is there a fold line of the robe on top of a mantle or of armour? (red lines on a blue mantle)
+- [ ] Does a shadow on a pale robe read as dirt, or a shadow under a chin as a bib?
+- [ ] Three or more bright robes side by side? Earth cloth for plain people, one strong colour for the main person.

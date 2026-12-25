@@ -1,5 +1,6 @@
 import React, {useId} from 'react';
 import {RealShortFront, RealBobFront, RealBobBehind, RealNazareneFront, RealNazEvenLock} from './RealHair';
+import {grownFace} from './Proportions';
 import {C} from '../theme';
 import {plantedStride} from '../engine/PhysicsEngine';
 import {drawTrueHand, poseAt, trueKind, viewAxis, fingersAcross, palmFacing, HandOpts, AnyHandKind} from './HandModel';
@@ -42,6 +43,13 @@ export type Expression = 'neutral' | 'smile' | 'surprised' | 'serious' | 'thinki
  *  thickness (`limb`), `hand` and `foot` size. `fit` (used by LampRig) rescales the whole figure so it stands as tall as the
  *  storybook figure did, so scenes need no new layout. Presets + measurements: src/characters/Proportions.ts. */
 export type Proportion = {name?: string; headScale?: number; headStretch?: [number, number]; neck?: number; build?: number; limb?: number; hand?: number; foot?: number; fit?: number};
+/** CONTACT SHADE tone (look stage 1): black on a PALE cloth reads as dirt (an independent eye, 2026-12-25), so a pale cloth is
+ *  shaded with a warm umber, a little stronger; every other cloth keeps black. */
+const contactTone = (hex: string): {col: string; k: number} => {
+  const h = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : '#808080';
+  const lum = (parseInt(h.slice(1, 3), 16) * 0.299 + parseInt(h.slice(3, 5), 16) * 0.587 + parseInt(h.slice(5, 7), 16) * 0.114) / 255;
+  return lum > 0.62 ? {col: '#6B5027', k: 1.05} : {col: '#000', k: 1};
+};
 export const CharacterStyleContext = React.createContext<{proportion?: Proportion; faceStyle?: FaceStyle; headScale?: number; headStretch?: [number, number]; eyeTurn?: 'physical'; hands?: 'defined'; handModel?: 'true'; handLook?: 'flesh'; handSize?: number; handStock?: number; arms?: 'real';
   /** Ultra T10 (opt-in): how much of a true hand to draw. 'auto' picks by the hand's size on screen (rig scale x viewZoom):
    *  under 30 px 'far' (index + a three-finger mass + thumb, no inner detail), under 62 px 'mid' (no nails or creases), else 'full';
@@ -54,14 +62,26 @@ export const CharacterStyleContext = React.createContext<{proportion?: Proportio
    *  (robed people and the flesh-look bare leg; same place, same size, same colour). `limbLook: 'formed'` = the arm is ONE
    *  limb with an elbow: a soft point on the outside of the bend, a crease on the inside, a forearm that swells and tapers,
    *  a sleeve whose underside hangs. Guide: docs/research/TOPTIER_2026-12/04_PEOPLE_RESEARCH.md. */
-  gazeLook?: 'read'; shoeLook?: 'formed'; limbLook?: 'formed';
+  gazeLook?: 'read'; shoeLook?: 'formed' | 'legs'; limbLook?: 'formed';
   /** opt-in (2026-12-24): draw NO lashes, even where a look asks for them. `face.lashes` comes from three places of the cast
    *  pack (women, one people's rule, a girl's face in Proportions.ts), so this is the ONE place to leave them off:
    *  `<LampstandStyle lashes={false}>`. Built for the owner's possible "yes to the full cast, no lashes": an independent
    *  eye found that lashes can make a calm face look cross (docs/decisions/PENDING_SWITCHES.md, look 6). */
   noLashes?: boolean;
+  /** THE LOOK OF THE PEOPLE (stage 1, 2026-12-25; both opt-in, nothing changes without them; switched on for new videos by
+   *  `<LampstandStyle people="2027">`). `shadeLook: 'contact'` = the body gets the shadows that things throw on it: the head
+   *  and beard on the chest and shoulders, the belt on the cloth under it, and the skirt a little darker toward the ground.
+   *  They are flat and do not follow the light's side (they are there in any light), so the head stops being a ball stuck on
+   *  a box. `faceLook: 'grown'` = every ADULT's face is read as a grown man's or woman's (`grownFace` in Proportions.ts:
+   *  smaller eyes, brows nearer the eyes, a longer face, a drawn nose and a jaw on men, less blush); a child's proportion
+   *  bundle is left alone, and a look can say how much with `face.mature` (0 = none). Sheet: comp `LookStage1Sheet`. */
+  shadeLook?: 'contact'; faceLook?: 'grown';
+  /** `shoulderLook: 'joined'` (look stage 1, opt-in): the shoulder is part of the body, not a ball stuck on it. The round
+   *  shoulder cap was an outlined circle at the joint; with this the part of that outline that lies against the chest is not
+   *  drawn while the arm hangs (it returns as the arm rises), and only where sleeve and chest are the same cloth. */
+  shoulderLook?: 'joined';
   /** read by LampRig only (src/engine/Lampstand.tsx): 'natural' = free arms take a rest attitude, never mirror twins */
-  restLook?: 'natural'}>({});
+  restLook?: 'natural' | 'calm'}>({});
 export type FaceStyle = 'classic' | 'dots' | 'storybook' | 'almond' | 'iris' | 'lidded' | 'soft';
 export const DEFAULT_FACE_STYLE: FaceStyle = 'classic';
 export type Pose =
@@ -73,7 +93,7 @@ export type Pose =
 /** Opt-in CLEAN facial hair (owner 2026-12-11): moustache above the lip, lips + chin window visible, mouth on top. */
 export const withCleanBeard = <L extends {face?: FaceShape}>(l: L): L => ({...l, face: {...(l.face ?? {}), clean: true}});
 /** Per-character face features (eyes, brows, nose, mustache, age), so every man looks distinct. */
-export type FaceShape = {lashes?: number /* Ultra T08 opt-in, 0..1: two short lashes at the outer corner of each eye (women and girls of the cast pack) */; jaw?: number /* Ultra T07 opt-in, 0..1: a soft shade under the cheekbones that narrows the round face to a jaw and chin (adult) */; age?: number /* Ultra T11 opt-in: years - ageing lines come in gradually (forehead ~45, nose fold ~42, under-eye ~50, between the brows ~58) */; teeth?: {shade?: string; gaps?: number[]} /* Ultra T11 opt-in: this person's teeth - shade (default #F4EEE4; an old labourer #E3D5B4) and missing teeth as gaps at -1..1 across the mouth */; eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
+export type FaceShape = {browY?: number /* look stage 1 opt-in: rig units the brows sit LOWER (nearer the eyes: a grown face; a wide gap between eye and brow reads young). Set by grownFace */; mature?: number /* look stage 1 opt-in, 0..1: how much of the grown face this person takes when the style asks for it (`faceLook: 'grown'`); default 1, 0 = keep the face as drawn */; lashes?: number /* Ultra T08 opt-in, 0..1: two short lashes at the outer corner of each eye (women and girls of the cast pack) */; jaw?: number /* Ultra T07 opt-in, 0..1: a soft shade under the cheekbones that narrows the round face to a jaw and chin (adult) */; age?: number /* Ultra T11 opt-in: years - ageing lines come in gradually (forehead ~45, nose fold ~42, under-eye ~50, between the brows ~58) */; teeth?: {shade?: string; gaps?: number[]} /* Ultra T11 opt-in: this person's teeth - shade (default #F4EEE4; an old labourer #E3D5B4) and missing teeth as gaps at -1..1 across the mouth */; eyeGap?: number; eyeScale?: number; eyeShape?: 'round' | 'almond' | 'deep'; brow?: number; nose?: 'dot' | 'long' | 'hook' | 'button'; stache?: 'full' | 'droop' | 'thin'; lines?: boolean; hollow?: boolean; hollowSoft?: boolean /* opt-in (assessment 2026-12-09): hollow cheeks as a soft blurred shade, not a hard line that reads as a scar */; shine?: number /* eye highlight strength 0..1 (Christ: softer, owner 2026-12-02) */; blind?: boolean /* milky, unseeing eyes (Enrico Dandolo) */; smile?: number /* 0..1 scales any upturn of the mouth (Christ 0.25: barely smiling, owner 2026-12-03) */; lids?: number /* extra upper-lid weight 0..0.3 */; long?: number /* face lengthening, e.g. 1.06 */; blush?: number /* cheek blush strength (1 = default; Christ 0 = adult, owner 2026-12-06) */; clean?: boolean /* opt-in (owner 2026-12-11, forgive v1): CLEAN facial hair — the moustache sits ABOVE the upper lip (soft beard-tone edge, no ink), the lips and a chin window show through the beard, the mouth is drawn on top, and the beard's chin follows a turned face */};
 export type HandKind = 'relaxed' | 'open' | 'point' | 'fist' | 'grip' | 'pinch' | 'bless' | 'pray' | 'cup' | 'palmUp';
 
 export type Look = {
@@ -91,6 +111,16 @@ export type Look = {
   robePattern?: {kind: 'zigzag' | 'bands'; colors: string[]}; // Ultra T08 opt-in: patterned wool (Middle Bronze 'Asiatic' dress in the Beni Hasan painting: zigzag and banded cloth in red, blue and white)
   mantleLen?: number; // head 'mantle': how far the two front ends hang, 1 = today (chest); 2.2 = a long shawl to the hips (Iron Age Judean women, Lachish reliefs)
   hairReal?: boolean; // opt-in (owner 2026-12-14): clumped, tapered-lock hair with strands instead of helmet/box shapes (src/characters/RealHair.tsx)
+  /** look stage 1 (2026-12-25, opt-in, only with hairStyle 'short' + hairReal): WHERE THE HAIR STARTS. Without it every short-haired
+   *  man has the same fringe down to his brows (it reads as a boy's cut). 'high' = a higher, even hairline that shows the forehead
+   *  (a grown man); 'receding' = gone back at both temples, a tuft left in the middle (a man past forty, an elder);
+   *  'part' = swept across from a side parting. */
+  hairLine?: 'high' | 'receding' | 'part';
+  /** look stage 1 (2026-12-25, opt-in): THE BEARD'S OUTLINE at the same length (`beard` still says how long). Without it every beard
+   *  narrows to a point the same way. 'square' = broad and cut straight across (a strong, solid man); 'round' = full and
+   *  rounded (a warm, heavy-set man); 'wisp' = thin and narrow (a young man's first beard, or a frail old man's). Not for
+   *  'trimmed' or 'forked'. */
+  beardCut?: 'square' | 'round' | 'wisp';
   hairVariant?: NazVariant; // nazarene only: 'icon' (one lock over His left shoulder) | 'behind' | 'both' // nazarene = long centre-parted hair falling behind the shoulders (Christ, owner 2026-12-06)
   beard?: 'none' | 'trimmed' | 'short' | 'medium' | 'long' | 'pointed' | 'forked' | 'full'; // full = moderate beard with a soft cleft (Christ in icons)
   beardColor?: string;
@@ -745,7 +775,7 @@ function speech(t: number, seed: number) {
 const NoseLift: React.FC<{dy: number; children?: React.ReactNode}> = ({dy, children}) => dy ? <g transform={`translate(0 ${dy})`}>{children}</g> : <>{children}</>;
 
 export const Person: React.FC<PersonProps> = ({
-  look,
+  look: lookIn,
   x = 0,
   y = 0,
   scale = 1,
@@ -813,6 +843,9 @@ export const Person: React.FC<PersonProps> = ({
   const turnMode: 'slide' | 'threeQuarter' = yf ? 'threeQuarter' : turnModeProp;
   const styleCtx = React.useContext(CharacterStyleContext);
   const PP = styleCtx.proportion;
+  // GROWN FACE (opt-in `faceLook: 'grown'`, look stage 1, 2026-12-25): an adult's face is read as a grown man's or woman's.
+  // A child's bundle is left alone. Without the style flag `look` is the very object the scene passed.
+  const look = React.useMemo(() => (styleCtx.faceLook === 'grown' && !PP?.name?.startsWith('child') ? grownFace(lookIn) : lookIn), [lookIn, styleCtx.faceLook, PP?.name]);
   const build = buildProp * (PP?.build ?? 1);
   const faceStyle: FaceStyle = faceStyleProp ?? styleCtx.faceStyle ?? DEFAULT_FACE_STYLE;
   const headScale = headScaleProp ?? PP?.headScale ?? styleCtx.headScale ?? HEAD_SCALE;
@@ -1240,7 +1273,9 @@ export const Person: React.FC<PersonProps> = ({
     // up under the hem or into the ankle, one darker sole line. Same place, same length, same colour (`look.feet`) and the
     // same pivot when a walking foot rolls, so planted feet stay exactly where the walk planner put them. One shape for
     // everyone (owner 2026-12-21: shoes "consistent with all people", "simple").
-    const formedShoe = styleCtx.shoeLook === 'formed';
+    // `shoeLook: 'legs'` (look stage 1, 2026-12-25): the formed shoe only where the LEGS show. Under a long robe only its flat
+    // sole shows, and an independent eye read two flat bars; there the soft toe of today is kept.
+    const formedShoe = styleCtx.shoeLook === 'formed' || styleCtx.shoeLook === 'legs', formedRobe = styleCtx.shoeLook === 'formed';
     // FROM BEHIND the long toe is on the far side of the foot: what shows is the heel and a little of the outer side, so
     // the shoe is shorter (27, not 36). Drawn at full length, a soldier seen from behind stood with both feet turned
     // straight out to the sides (seen on the decision picture of this look, 2026-12-24).
@@ -1387,7 +1422,7 @@ export const Person: React.FC<PersonProps> = ({
     const order = farSd === -1 ? [[-1, 0], [1, 1]] : farSd === 1 ? [[1, 1], [-1, 0]] : LEGS;
     return (
       <g>
-        {order.map(([sd, k]) => formedShoe
+        {order.map(([sd, k]) => formedRobe
           ? shoe(sd * 52 * fw + fdx(k) + fyx, -4 - lift(k) + fdy(k) - (sd === farSd ? depth : 0), yb && Math.abs(Math.sin(yb.rad)) > 0.5 ? yb.s : sd, shoeLen + frx, sd,
             feetOn ? `rotate(${feetTravel * fs(k).pitch} ${sd * 52 * fw + fdx(k)} ${-4 - lift(k) + fdy(k)})` : undefined)
           : (
@@ -1691,12 +1726,51 @@ export const Person: React.FC<PersonProps> = ({
               )}
             </g>
           )}
-          {/* soft folds */}
-          <path d="M -52 -250 Q -62 -130 -74 -12" fill="none" stroke={look.robeShade} strokeWidth={6} strokeLinecap="round" opacity={0.75} />
-          <path d="M -12 -210 Q -16 -110 -22 -10" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.55} />
-          <path d="M 24 -240 Q 30 -120 36 -12" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.5} />
-          <path d="M -120 -40 Q -60 -22 0 -26 Q 60 -22 120 -40" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.45} />
+          {/* soft folds. With the contact shade (opt-in) a fold is a wedge that starts thin at the belt, where the cloth is pulled, and
+              widens to the hem, never a line of one width (those read as pinstripes); and the robe's folds are not drawn over a
+              mantle or over armour (they showed as red lines on Christ's blue himation and on a soldier's mail). */}
+          {styleCtx.shadeLook === 'contact' ? (!look.himation && !look.armor && (() => {
+            const y1 = hemY - 8, wedge = (x0: number, y0: number, x1: number, w: number, bend: number) => {
+              const ym = (y0 + y1) / 2;
+              return `M ${x0} ${y0} Q ${x0 + bend} ${ym} ${x1} ${y1} L ${x1 + w} ${y1} Q ${x0 + bend + w * 0.7} ${ym} ${x0} ${y0} Z`;
+            };
+            return (
+              <g fill={look.robeShade}>
+                <path d={wedge(-50, -238, -82, 17, -5)} opacity={0.7} />
+                <path d={wedge(-6, -214, -20, 12, -2)} opacity={0.5} />
+                <path d={wedge(32, -234, 42, 14, 4)} opacity={0.5} />
+              </g>
+            );
+          })()) : (
+            <>
+              <path d="M -52 -250 Q -62 -130 -74 -12" fill="none" stroke={look.robeShade} strokeWidth={6} strokeLinecap="round" opacity={0.75} />
+              <path d="M -12 -210 Q -16 -110 -22 -10" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.55} />
+              <path d="M 24 -240 Q 30 -120 36 -12" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.5} />
+              <path d="M -120 -40 Q -60 -22 0 -26 Q 60 -22 120 -40" fill="none" stroke={look.robeShade} strokeWidth={5} strokeLinecap="round" opacity={0.45} />
+            </>
+          )}
+          {styleCtx.shadeLook === 'contact' && (() => {
+            // CONTACT SHADE (opt-in `shadeLook: 'contact'`, look stage 1, 2026-12-25). Flat shadows that things throw on the body,
+            // the same in any light: the head and beard on the chest and shoulders (the head stops being a ball on a box), and the
+            // skirt darker toward the ground (the figure stands). One dark tone at a low strength, so it works on any cloth
+            // (robe, mantle, mail). Drawn inside the robe's own outline; the belt's own shadow comes after the belt.
+            // (the first version was a hard half-disc down to the breast: an independent eye read it as a bib or a stain)
+            const hk = Math.max(0.74, Math.min(1, headScale / 1.12)), cw = 98 * hk / Math.max(0.8, build), cd = -386 + 22 * (1 - hk);
+            const cs = contactTone(look.himation ?? look.robe);
+            return (
+              <g>
+                <defs>
+                  <linearGradient id={`${uid}hemg`} x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor={cs.col} stopOpacity={0} /><stop offset="1" stopColor={cs.col} stopOpacity={0.24 * cs.k} />
+                  </linearGradient>
+                </defs>
+                <path d={`M ${-cw - 8} -456 L ${cw + 8} -456 L ${cw} -428 Q ${cw * 0.56} ${cd + 6} 0 ${cd} Q ${-cw * 0.56} ${cd + 6} ${-cw} -428 Z`} fill={cs.col} opacity={0.17 * cs.k} style={{filter: 'blur(2.5px)'}} />
+                <rect x={-230} y={hemY - 170} width={460} height={200 + hemDrop} fill={`url(#${uid}hemg)`} />
+              </g>
+            );
+          })()}
           {look.belt && <rect x={-200} y={-262} width={400} height={22} fill={look.belt} stroke={INK} strokeWidth={5} />}
+          {styleCtx.shadeLook === 'contact' && look.belt && <path d="M -200 -238 L 200 -238 L 200 -228 Q 0 -222 -200 -228 Z" fill={contactTone(look.himation ?? look.robe).col} opacity={0.16 * contactTone(look.himation ?? look.robe).k} />}
         </g>
         {look.bishop && bishopVestments()}
         {back && look.backJavelin && slungJavelin()}
@@ -1990,7 +2064,7 @@ export const Person: React.FC<PersonProps> = ({
             })()}
             {almond && bs > 0.3 && <path d={`M ${ex - 20} ${cy2 - 10} Q ${ex} ${cy2 - 20} ${ex + 20} ${cy2 - 10}`} fill="none" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
             {fc.lines && <path d={`M ${ex + side * 26} ${cy2 - 4} l ${side * 12} -6 M ${ex + side * 27} ${cy2 + 4} l ${side * 13} 4`} stroke={look.skinShade} strokeWidth={4} strokeLinecap="round" />}
-            {!fc.lines && fc.age !== undefined && fc.age > 38 && <path d={`M ${ex + side * 26} ${cy2 - 4} l ${side * 11} -5 M ${ex + side * 27} ${cy2 + 4} l ${side * 12} 4`} stroke={look.skinShade} strokeWidth={3} strokeLinecap="round" opacity={0.6 * Math.min(1, (fc.age - 38) / 24)} />}
+            {!fc.lines && fc.age !== undefined && fc.age > 38 && <path d={`M ${ex + side * 26} ${cy2 - 4} l ${side * 11} -5 M ${ex + side * 27} ${cy2 + 4} l ${side * 12} 4`} stroke={look.skinShade} strokeWidth={3} strokeLinecap="round" opacity={(styleCtx.faceLook === 'grown' ? 0.36 * Math.min(1, Math.max(0, (fc.age - 50) / 20)) : 0.6 * Math.min(1, (fc.age - 38) / 24))} />}
           </g>
         );
       }
@@ -2056,7 +2130,7 @@ export const Person: React.FC<PersonProps> = ({
 
   const brow = (side: number, b: number[]) => {
     const soft = faceStyle !== 'classic';
-    const by = soft ? HY - 52 : HY - 66;
+    const by = (soft ? HY - 52 : HY - 66) + (look.face?.browY ?? 0);   // browY (opt-in): a grown face carries its brows nearer the eyes
     const ix = (soft ? side * 22 : side * 16) - side * 8 * (F.x?.knit ?? 0);   // FaceX knit: inner ends pulled together (AU4)
     const ox = soft ? side * 76 : side * 80;
     const sc = soft ? 0.75 : 1;
@@ -2352,17 +2426,30 @@ export const Person: React.FC<PersonProps> = ({
     const st = look.beard;
     // jaw-hugging shapes that start at the sideburns, leave the mouth clear, and end in a natural taper
     const bottom0 = {trimmed: -452, short: -400, medium: -335, long: -262, pointed: -240, forked: -290, full: -392}[st];
-    const tipW0 = {trimmed: 90, short: 62, medium: 34, long: 34, pointed: 6, forked: 20, full: 24}[st];
+    const w0 = {trimmed: 118, short: 114, medium: 100, long: 90, pointed: 86, forked: 90, full: 108}[st];
+    // BEARD CUT (opt-in `look.beardCut`, look stage 1): the same length with another outline. square = broad, cut straight
+    // across; round = full and rounded; wisp = thin and narrow. Without it every number below is the old one.
+    const cut = st === 'trimmed' || st === 'forked' ? undefined : look.beardCut;
+    // w = widest point at the cheeks; tip = the end's half width (as a share of w; -1 = the style's own); mk, lk = how wide the
+    // side stays half way down and near the end; ly, tx, ty = where the side turns in to the end
+    const CUT = cut === 'square' ? {w: Math.min(122, w0 * 1.08), tip: 0.66, mk: 0.9, lk: 0.84, ly: -34, tx: 8, ty: -2}
+      : cut === 'round' ? {w: Math.min(126, w0 * 1.14), tip: 0.4, mk: 0.95, lk: 0.86, ly: -14, tx: 22, ty: 6}
+        : cut === 'wisp' ? {w: w0 * 0.84, tip: 0, mk: 0.64, lk: 0.4, ly: -30, tx: 8, ty: 6}
+          : {w: w0, tip: -1, mk: 0.82, lk: 0.62, ly: -24, tx: 10, ty: 8};
+    const w = CUT.w;
+    const tipCut = (tw: number) => (CUT.tip < 0 ? tw : CUT.tip === 0 ? Math.min(tw, 6) : Math.max(tw, w * CUT.tip));
+    const tipW0 = tipCut({trimmed: 90, short: 62, medium: 34, long: 34, pointed: 6, forked: 20, full: 24}[st]);
+    const cutEnd = (tw: number, bt: number, P: (x: number, y: number) => string = (x, y) => `${x} ${y}`): string | null =>
+      cut === 'square' ? `${P(-tw, bt)} Q ${P(0, bt + 6)} ${P(tw, bt)} ` : cut === 'round' ? `${P(-tw, bt)} Q ${P(0, bt + 24)} ${P(tw, bt)} ` : null;
     const bottom = bottom0, tipW = tipW0;
-    const w = {trimmed: 118, short: 114, medium: 100, long: 90, pointed: 86, forked: 90, full: 108}[st];
     const mid = (-452 + bottom) / 2;
     // with short hair the sideburns start lower and lie on the cheek, so skin and ears show between hair and beard
     const sy = look.hairStyle === 'short' ? -500 : -528, sx = look.hairStyle === 'short' ? 116 : 120;
-    const left = `M -${sx} ${sy} C -128 -470, -${w} ${mid - 20}, -${w * 0.82} ${mid + 8} C -${w * 0.62} ${bottom - 24}, -${tipW + 10} ${bottom + 8}, `;
+    const left = `M -${sx} ${sy} C -128 -470, -${w} ${mid - 20}, -${w * CUT.mk} ${mid + 8} C -${w * CUT.lk} ${bottom + CUT.ly}, -${tipW + CUT.tx} ${bottom + CUT.ty}, `;
     const bottomPart = st === 'forked'
       ? `${-tipW} ${bottom} L ${-tipW * 0.2} ${bottom - 40} L ${tipW * 0.2} ${bottom - 40} L ${tipW} ${bottom} `
-      : st === 'full' ? `${-tipW} ${bottom} Q 0 ${bottom - 24} ${tipW} ${bottom} ` : `0 ${bottom} `;
-    const right = `C ${tipW + 10} ${bottom + 8}, ${w * 0.62} ${bottom - 24}, ${w * 0.82} ${mid + 8} C ${w} ${mid - 20}, 128 -470, ${sx} ${sy} C 96 -462, 50 -452, 0 -454 C -50 -452, -96 -462, -${sx} ${sy} Z`;
+      : cutEnd(tipW, bottom) ?? (st === 'full' ? `${-tipW} ${bottom} Q 0 ${bottom - 24} ${tipW} ${bottom} ` : `0 ${bottom} `);
+    const right = `C ${tipW + CUT.tx} ${bottom + CUT.ty}, ${w * CUT.lk} ${bottom + CUT.ly}, ${w * CUT.mk} ${mid + 8} C ${w} ${mid - 20}, 128 -470, ${sx} ${sy} C 96 -462, 50 -452, 0 -454 C -50 -452, -96 -462, -${sx} ${sy} Z`;
     const d = left + bottomPart + right;
     const strands = st === 'trimmed' ? [] : [-58, -28, 0, 28, 58];
     if (look.face?.clean) {
@@ -2378,10 +2465,10 @@ export const Person: React.FC<PersonProps> = ({
       const dip0 = st === 'trimmed' ? bottom - 22 : bottom < -410 ? Math.min(-430, bottom - 26) : -456;
       const dip = yf ? dip0 + (-463 - dip0) * yf.ex1 : dip0;   // in profile the chin window closes (the chin is behind the beard)
       const winW = yf ? Math.max(6.5, 48 * (1 - yf.ex1)) : 48;
-      const outer = `M ${P(-sx, sy)} C ${P(-128, -470)}, ${P(-w, mid - 20)}, ${P(-w * 0.82, mid + 8)} C ${P(-w * 0.62, bottom - 24)}, ${P(-(tipW + 10), bottom + 8)}, `
+      const outer = `M ${P(-sx, sy)} C ${P(-128, -470)}, ${P(-w, mid - 20)}, ${P(-w * CUT.mk, mid + 8)} C ${P(-w * CUT.lk, bottom + CUT.ly)}, ${P(-(tipW + CUT.tx), bottom + CUT.ty)}, `
         + (st === 'forked' ? `${P(-tipW, bottom)} L ${P(-tipW * 0.2, bottom - 40)} L ${P(tipW * 0.2, bottom - 40)} L ${P(tipW, bottom)} `
-          : st === 'full' ? `${P(-tipW, bottom)} Q ${P(0, bottom - 24)} ${P(tipW, bottom)} ` : `${P(0, bottom)} `)
-        + `C ${P(tipW + 10, bottom + 8)}, ${P(w * 0.62, bottom - 24)}, ${P(w * 0.82, mid + 8)} C ${P(w, mid - 20)}, ${P(128, -470)}, ${P(sx, sy)}`;
+          : cutEnd(tipW, bottom, P) ?? (st === 'full' ? `${P(-tipW, bottom)} Q ${P(0, bottom - 24)} ${P(tipW, bottom)} ` : `${P(0, bottom)} `))
+        + `C ${P(tipW + CUT.tx, bottom + CUT.ty)}, ${P(w * CUT.lk, bottom + CUT.ly)}, ${P(w * CUT.mk, mid + 8)} C ${P(w, mid - 20)}, ${P(128, -470)}, ${P(sx, sy)}`;
       const inner = ` C ${P(100, -476)}, ${P(76, -470)}, ${P(winW + 6, -466)} C ${P(winW - 6, -448)}, ${P(26, dip)}, ${P(0, dip)} C ${P(-26, dip)}, ${P(-(winW - 6), -448)}, ${P(-(winW + 6), -466)} C ${P(-76, -470)}, ${P(-100, -476)}, ${P(-sx, sy)} Z`;
       const dc = outer + inner;
       return (
@@ -2486,7 +2573,7 @@ export const Person: React.FC<PersonProps> = ({
     const hc = look.hair ?? '#2b1d14';
     if (look.hairStyle === 'womanLong' || look.hairStyle === 'braid' || look.hairStyle === 'bun') return <WomanHairFront hc={hc} ink={INK} style={look.hairStyle} under={look.head === 'mantle' || look.head === 'headcloth'} />;
     if (look.hairReal) {
-      if (look.hairStyle === 'short') return <RealShortFront hc={hc} ink={INK} out={OUT} />;
+      if (look.hairStyle === 'short') return <RealShortFront hc={hc} ink={INK} out={OUT} line={look.hairLine} />;
       if (look.hairStyle === 'bob') return <RealBobFront hc={hc} ink={INK} out={OUT} />;
       if (look.hairStyle === 'nazarene') return <RealNazareneFront hc={hc} ink={INK} />;
     }
@@ -3067,6 +3154,26 @@ export const Person: React.FC<PersonProps> = ({
       const e = Math.max(0, Math.min(1, (elevA - 35) / 55));
       return [S[0] - side * 2 * (1 - e) + (vx / vl) * ws * 0.6 * e, S[1] + 4 * (1 - e) + (vy / vl) * ws * 0.6 * e];
     })();
+    // SHOULDER JOINED (opt-in `shoulderLook: 'joined'`): no outline between the shoulder cap and the chest while the arm hangs.
+    // The ink under the arm is clipped by a hole on the chest side of the cap; the hole closes as the arm rises (25 to 50
+    // degrees), so a raised arm keeps its armpit line. Only where the sleeve and the chest beside it are the same cloth.
+    const joinD = (() => {
+      if (styleCtx.shoulderLook !== 'joined' || !roundShoulders || back || sleeve === 'bare' || look.armor || look.bishop || look.phelonion || look.chlamys || look.modern) return null;
+      const chest = look.himation && side < 0 ? look.himation : look.robe;
+      if (col.toLowerCase() !== chest.toLowerCase()) return null;
+      // a raised hand in front of the chest puts this arm ON TOP of the beard (`inFront` in the arm layering below): there the
+      // cap lies on hair, not on its own cloth, so it keeps its line (praying or embracing with a long beard: the blue sleeve
+      // had a hole in its outline against the white beard)
+      if (!!look.beard && look.beard !== 'none' && (beardOverArms === false || (beardOverArms !== true && hy < -290 && Math.abs(hx) < 200))) return null;
+      const vx = ex - S[0], vy = ey - S[1], vl = Math.hypot(vx, vy) || 1;
+      const elevA = (Math.acos(Math.max(-1, Math.min(1, vy / vl))) * 180) / Math.PI;
+      const k = Math.max(0, Math.min(1, (50 - elevA) / 25));
+      if (k < 0.03) return null;
+      // the ink FADES out toward the shoulder (a soft mask). A hard hole left the arm's inner line ending in mid-air.
+      const R = ws + 1;
+      return {cx: capC[0] - side * (R + 4), cy: capC[1] + 13, rx: 15 * k, ry: 34 * k};
+    })();
+    const inkWrap = (ink: React.ReactNode) => (joinD ? <g mask={`url(#${uid}sj${side < 0 ? 'l' : 'r'})`}>{ink}</g> : ink);
     const nx = -uy, ny = ux;
     const cuffW = sleeve === 'wide' ? ww * 1.75 : ww * 1.18;
     const cuffBack: Pt = [W[0] - ux * (sleeve === 'wide' ? 46 : 16), W[1] - uy * (sleeve === 'wide' ? 46 : 16)];
@@ -3101,11 +3208,20 @@ export const Person: React.FC<PersonProps> = ({
       <g key={side} {...pt(side < 0 ? 'armL' : 'armR')}>
         {/* the hand sits behind the sleeve cuff */}
         {!fleshBare && hand.back}
+        {joinD && <>
+          <radialGradient id={`${uid}sg${side < 0 ? 'l' : 'r'}`}><stop offset="0" stopColor="#000" /><stop offset="0.5" stopColor="#000" /><stop offset="1" stopColor="#fff" /></radialGradient>
+          <mask id={`${uid}sj${side < 0 ? 'l' : 'r'}`} maskUnits="userSpaceOnUse" x={-900} y={-1100} width={1800} height={1400}>
+            <rect x={-900} y={-1100} width={1800} height={1400} fill="#fff" />
+            <ellipse cx={joinD.cx} cy={joinD.cy} rx={joinD.rx} ry={joinD.ry} fill={`url(#${uid}sg${side < 0 ? 'l' : 'r'})`} />
+          </mask>
+        </>}
+        {inkWrap(<>
         {limbOne ? <path d={limbOne.d} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" /> : <>
         <path d={upper} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <path d={fore} fill={INK} stroke={INK} strokeWidth={OUT * 2} strokeLinejoin="round" />
         <circle cx={ex} cy={ey} r={we + OUT} fill={INK} /></>}
         {roundShoulders && <circle cx={capC[0]} cy={capC[1]} r={ws + 1 + OUT} fill={INK} />}
+        </>)}
         {limbOne ? <path d={limbOne.d} fill={col} /> : <>
         <path d={upper} fill={col} />
         <path d={fore} fill={col} /></>}

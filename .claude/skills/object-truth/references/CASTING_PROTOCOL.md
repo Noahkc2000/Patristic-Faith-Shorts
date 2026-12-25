@@ -76,3 +76,22 @@ is as visible as a wrong costume.
 - A disciple in the same robe as Jesus → every follower is distinct; Jesus keeps the red chiton + blue himation.
 - Galilean soldiers dressed as Roman legionaries → auxiliary or Herodian kit.
 - (2026-12-19) long pointed beards only on older men. A named figure keeps his own sheet (Basil and Paul have one).
+
+## 5. Telling people apart (look stage, 2026-12-25)
+Filled in black, every robed person of ours is nearly the same shape. Two reviewers who were not told which side was new
+both said so: only a child, a helmet, long hair and bare legs are certain. So on the casting card of every MAIN person
+write ONE thing that sets them apart in outline, and keep it in every shot:
+- a head covering or none; a hairline (`hairLine`); a beard outline (`beardCut`) and length;
+- a width (`build` 0.85 thin to 1.2 heavy) and a height (`heightK` 0.92 to 1.08): give two people who share a shot different ones;
+- a thing carried (a staff, a net, a jar, a scroll) and the way they stand (a held stance for one robed person).
+A HOLY figure is not changed for this: the icon design (hair, beard, clothes) already sets Him or the saint apart. Change the
+others.
+Check: comp `LookStage1Sheet` page 7 shows how to render people as black shapes. Two main people who cannot be told apart
+there need another mark.
+COLOUR. Plain people wear undyed and earth cloth with ONE small accent (a belt, a head cloth, a hem band). Strong colour is
+kept for the main person of the shot. Three bright robes with gold bands side by side read as a toy set (the furnace).
+Two men of one shot never wear the same outfit.
+AGE. A man with no beard is the hardest to make grown: give him the high hairline, never the full fringe.
+A man past 45 recedes or greys; age lines (`face.age`) from about 58; at most three marks of age on one face.
+WOMEN. No lashes. A veil or bound hair, a calm face, her smile and a little colour kept. Never a doll.
+CHILDREN. Drawn with `age`. A child keeps the big round head: on the grown body a child read as a shrunken adult.

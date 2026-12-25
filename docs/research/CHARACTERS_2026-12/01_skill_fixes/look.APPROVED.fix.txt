@@ -1,0 +1,147 @@
+LOOK STAGE (stage 1 of the character upgrade), 2026-12-25: skill text for the looks that are now ON for new videos.
+REVIEWED AND CORRECTED 2026-12-25 (what changed and why: docs/research/CHARACTERS_2026-12/01_verify.md).
+PREPARED, NOT APPLIED. The stage does not write under .claude/. The coordinator installs these:
+  python tools/apply_skill_fixes.py --check docs/research/CHARACTERS_2026-12/01_skill_fixes/look.APPROVED.fix.txt
+  python tools/apply_skill_fixes.py --apply docs/research/CHARACTERS_2026-12/01_skill_fixes/look.APPROVED.fix.txt
+Five blocks, all `append` (nothing existing is replaced, so nothing can fail to fit).
+KNOWN: `--check` reads the five blocks but refuses all five paths ("not a file this fix set may touch"): the tool's ALLOWED
+list holds only the script and hook skills. The stage did not widen that guard. Either add these five files to ALLOWED in
+tools/apply_skill_fixes.py, or paste each block by hand at the end of its file:
+  .claude/skills/apostolic-shorts/SKILL.md
+  .claude/skills/apostolic-shorts/LESSONS.md
+  .claude/skills/object-truth/references/CASTING_PROTOCOL.md
+  .claude/skills/frame-critic/references/OWNER_EYE_CHECKLIST.md
+  .claude/skills/real-hands/SKILL.md
+Proof sheets: comp `LookStage1Sheet` (pages 0 to 9), pictures in out/characters/stage1/sheets/. Report:
+docs/research/CHARACTERS_2026-12/01_LOOK_REPORT.md.
+
+
+### append | .claude/skills/apostolic-shorts/SKILL.md | LOOK-1 the one word
+<<<<<<< TEXT
+
+## The people of 2027 (look stage, 2026-12-25): ONE word on every new video
+Every NEW Christian video draws its people inside `<LampstandStyle people="2027">` (src/engine/Lampstand.tsx,
+`LAMPSTAND_PEOPLE_2027`; the list with one line each is `LAMPSTAND_2027`). Finished videos do not say the word and stay as
+they are. Put the word on ONE `<LampstandStyle>` round the WHOLE shot: every `<LampstandStyle>` inside takes it over, also the
+ones that the crowd kit (`crowdChars3`) opens by itself. A crowd outside it stands there with the old big heads and lashes.
+(Inside a 3D set each figure still needs its own `<LampstandStyle>`, as before.) The word turns on:
+- the GROWN BODY (2.8 heads in place of 2.44): a man reads as a man. Never `proportion="adult"` or `"tall"` (another style).
+- the GROWN FACE: brows nearer the eye, a slightly smaller eye, a drawn nose, a jaw, less blush. Brows stay LEVEL: a good
+  person's age comes from the build of the face, never from an angry brow. A woman keeps her smile and some colour.
+  Never also `adultFace(look)`: the grown face took its place.
+- a CHILD (drawn with `age`) keeps the big round storybook head and a child's face, so a child still reads as a child.
+- the CONTACT SHADE: the head's soft shadow on the chest, the belt's shadow, a hem that darkens toward the ground, folds
+  that widen from the belt. No robe folds over a mantle or over armour.
+- JOINED SHOULDERS: no outlined ball at the shoulder; the arm's inner line fades out toward the shoulder. Front view and one
+  cloth only: from behind, on a bare arm, on armour or vestments, and on an arm over a beard, the shoulder keeps its line.
+- arms that HANG like a person's, never as mirror twins (from behind they still hang alike: give that person a job). A hand at the belt (`rest={{attitude: 'gather'}}`) or in the mantle
+  (`'sling'`) is asked for on ONE person of a group, on purpose: when people only stand, a hand at the belt reads as stomach ache.
+- eyes that SHOW where they look, a formed arm, a formed shoe where the legs show, and NO lashes on anyone.
+With it, in the same video:
+- unnamed people are cast with `castPerson` / `castCrowd` and drawn with `castRig2027(p)` (never `castRig`): it gives each man
+  his own hairline, beard outline, width and height from his own seed, and age lines from 58. Plan his walk with the
+  `heightK` that `castRig2027` returns, not with `p.heightK`. A `planCrowd` crowd still draws its men with `castRig` (one
+  fringe): keep those men small, or cast the near ones by hand.
+- every NAMED man of the video's own gets, on his look, a `hairLine` ('high' | 'receding'; 'part' only for later periods and
+  today, it looks modern; none = the full fringe, which reads as a boy's cut, so keep it for the young) and a `beardCut`
+  ('square' | 'round' | 'wisp'; none = the tapered beard). No two men in one shot share both. Holy figures keep their icon
+  hair and beard.
+- a ROBED main person who stands still may take a held stance, shot by shot: `stance={[{at: 0, side: 'l'}]}`. Never on bare
+  legs (a soldier looked as if he was tipping over), never the swaying "idle".
+- frame every shot again: the figure stands as tall as before, but its head is about 13 % smaller and the body about 9 % longer.
+To take one look back on one video: `proportion="storybook"`, `face={false}`, `shade={false}`, `shoulders={false}`,
+`rest={false}`, `gaze={false}`, `limbs={false}`, `shoes={false}`, `lashes`. Still OFF and why:
+docs/decisions/PENDING_SWITCHES.md (top) and docs/RULES_CURRENT.md ("Added 2026-12-25").
+>>>>>>> END
+
+### append | .claude/skills/object-truth/references/CASTING_PROTOCOL.md | LOOK-2 tell people apart
+<<<<<<< TEXT
+
+## 5. Telling people apart (look stage, 2026-12-25)
+Filled in black, every robed person of ours is nearly the same shape. Two reviewers who were not told which side was new
+both said so: only a child, a helmet, long hair and bare legs are certain. So on the casting card of every MAIN person
+write ONE thing that sets them apart in outline, and keep it in every shot:
+- a head covering or none; a hairline (`hairLine`); a beard outline (`beardCut`) and length;
+- a width (`build` 0.85 thin to 1.2 heavy) and a height (`heightK` 0.92 to 1.08): give two people who share a shot different ones;
+- a thing carried (a staff, a net, a jar, a scroll) and the way they stand (a held stance for one robed person).
+A HOLY figure is not changed for this: the icon design (hair, beard, clothes) already sets Him or the saint apart. Change the
+others.
+Check: comp `LookStage1Sheet` page 7 shows how to render people as black shapes. Two main people who cannot be told apart
+there need another mark.
+COLOUR. Plain people wear undyed and earth cloth with ONE small accent (a belt, a head cloth, a hem band). Strong colour is
+kept for the main person of the shot. Three bright robes with gold bands side by side read as a toy set (the furnace).
+Two men of one shot never wear the same outfit.
+AGE. A man with no beard is the hardest to make grown: give him the high hairline, never the full fringe.
+A man past 45 recedes or greys; age lines (`face.age`) from about 58; at most three marks of age on one face.
+WOMEN. No lashes. A veil or bound hair, a calm face, her smile and a little colour kept. Never a doll.
+CHILDREN. Drawn with `age`. A child keeps the big round head: on the grown body a child read as a shrunken adult.
+>>>>>>> END
+
+### append | .claude/skills/frame-critic/references/OWNER_EYE_CHECKLIST.md | LOOK-3 by-eye rows
+<<<<<<< TEXT
+
+## 15. Do the people look grown, and can I tell them apart? (look stage, 2026-12-25)
+- [ ] Are ALL the video's people inside `<LampstandStyle people="2027">`, the crowd too? (outside it: big heads, small bodies)
+- [ ] Does any ADULT read as a child at phone size? Look at the men with no beard first.
+- [ ] Does any CHILD read as a small adult? (a child is drawn with `age` and keeps the big round head)
+- [ ] Do two men in one shot share the same hairline AND the same beard outline, or the same outfit?
+- [ ] Is any good person's brow tilted down toward the nose? Level brows only; lowered and level is grown, tilted is angry.
+- [ ] Does any woman have lashes, or read as a doll? Has any woman lost her warmth (no smile, no colour)?
+- [ ] Cover the faces: can the main people still be told apart by outline (head covering, hair, beard, width, height, a prop)?
+- [ ] Is a hand lying on a belly with no reason? (it reads as stomach ache; arms hang unless the shot asks)
+- [ ] Is there a fold line of the robe on top of a mantle or of armour? (red lines on a blue mantle)
+- [ ] Does a shadow on a pale robe read as dirt, or a shadow under a chin as a bib?
+- [ ] Three or more bright robes side by side? Earth cloth for plain people, one strong colour for the main person.
+>>>>>>> END
+
+### append | .claude/skills/apostolic-shorts/LESSONS.md | LOOK-4 lessons
+<<<<<<< TEXT
+
+## The look of the people (stage 1 of the character upgrade, 2026-12-25)
+What was wrong, found by looking at six finished videos at full size:
+1. Our adults were 2.44 heads tall. The lowest figure any studio says reads as an adult is 3 heads. A head wider than the
+   chest reads as a toddler whatever the beard says. (The grown body is 2.8, a step inside our own style, still under 3.)
+2. Every adult had a child's face: brows far above the eye, very large eyes, pink cheeks, a dot nose, no jaw.
+3. Every short-haired man had ONE fringe and every beard ONE outline. Only length and colour changed.
+4. The head was a ball on a box: nothing threw a shadow on anything. The robe's fold lines were drawn over the mantle.
+What was learned while fixing it:
+- A new look is a new WORD, never a changed default. The golden list holds sheets that draw with the defaults, so a changed
+  default fails the golden check and changes finished videos. Even a LIST can be in a golden picture: the sheet
+  LampstandSwitchTest prints how long LAMPSTAND_APPROVED is, so the new looks got a list of their own (LAMPSTAND_2027).
+- Judge a face change close AND at phone size. A change that is clear close can vanish small. The body change is the one
+  that shows small; the face change shows mostly on men with no beard.
+- Lowering the brows AND thickening them made Christ and the Pharisee look stern. Lower only; never thicken; lower less on
+  deep-set eyes.
+- A longer head on a bearded man showed as a sliver of outline past the beard's edge. Lengthen only a face with no beard.
+- A beard's outline must change along its whole side, not only at the tip, or two cuts look the same at phone size.
+- A crowd line-up in black is one black mass. Stand people apart to judge outlines.
+What two blind checks found that I had passed (a reviewer with none of my notes, sides shuffled and unlabelled):
+- A child on the grown body is a shrunken adult. A child keeps the big round head.
+- A hard-edged shadow under the chin is a bib or a stain. Small, soft, light.
+- A black shade on a pale robe is dirt. Pale cloth is shaded with a warm tone.
+- A hand resting at the belt, on a person who only stands, is stomach ache. Arms hang; the belt hand is asked for on purpose.
+- A flat shoe under a long robe is a bar. The formed shoe is for legs that show.
+- A hole cut in an outline leaves a line that stops in mid-air. Fade the line out.
+- A side parting is a modern haircut. Fine age lines at full-figure size are scratches.
+- With less blush AND less smile a woman lost her warmth. Keep the smile.
+What the independent review found after that:
+- A look carried by a style word must be handed DOWN. The crowd kit opens a plain `<LampstandStyle>` round every person, so the
+  crowd kept the old bodies beside a grown main cast. Test a new look on a full street, not only on a row of people.
+- Before a line is taken away, ask what lies under it. The faded shoulder line left a hole where a praying arm lay over a
+  white beard. Test a new look on the story poses (comp `StoryPoseSheet`), not only on people who stand.
+The honest result of the black-shape test: the grown body makes each shape a person, but two robed men standing still
+are still alike. Outline needs a pose, a prop and a height, which the look alone cannot give.
+>>>>>>> END
+
+### append | .claude/skills/real-hands/SKILL.md | LOOK-5 the limb and shoe looks are on
+<<<<<<< TEXT
+
+## 9. Since 2026-12-25: the formed arm, the joined shoulder and the formed shoe are ON for new videos
+`<LampstandStyle people="2027">` turns on `limbs="formed"` (an elbow point, a forearm that swells and tapers, a sleeve whose
+underside hangs), `shoulders="joined"` (no outlined ball at the shoulder: the arm's inner line fades out toward it while the
+arm hangs, and returns as the arm rises) and `shoes="legs"` (a flat sole and a rounded toe where the legs show; under a long
+robe the soft toe of today stays, because a flat sole under a hem read as a bar). A new video does not write them by hand.
+They are small at full-body size; check them on the close shots. Finished videos are not changed. This answers section 6b
+("waiting for the owner's yes") and the two SEE ALSO notes in section 7. The joined shoulder is NOT drawn from behind, on a
+bare arm, on armour, on vestments, beside a mantle of another colour, or on an arm that lies over a beard.
+>>>>>>> END

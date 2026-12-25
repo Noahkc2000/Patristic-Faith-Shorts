@@ -57,19 +57,35 @@ const Strands: React.FC<{hc: string; lines: string[]; lights: string[]}> = ({hc,
   );
 };
 
+/** WHERE THE HAIR STARTS (look stage 1, 2026-12-25, opt-in `look.hairLine`). The first short hair has ONE fringe, down to the
+ *  brows, on every man: it reads as a boy's cut and makes every head the same. Each of these is the same crown with another
+ *  front edge (points right to left, as the fringe below) and its own bows:
+ *  high = an even hairline well above the brows, the forehead showing (a grown man);
+ *  receding = gone back at both temples with a tuft left in the middle (past forty; an elder);
+ *  part = swept across the brow from a parting on the figure's left (it reads as a MODERN haircut: for the later periods and
+ *  today, never on a man of Bible times). */
+const HAIRLINES: Record<'high' | 'receding' | 'part', {pts: P[]; bow: number[]}> = {
+  high: {pts: [[100, -598], [96, -620], [80, -638], [56, -646], [30, -650], [4, -646], [-22, -651], [-50, -646], [-76, -637], [-94, -620], [-98, -604]], bow: [-2, -4, 2, -3, 2, -3, 2, -3, -4, -2]},
+  receding: {pts: [[100, -598], [98, -622], [86, -647], [64, -660], [44, -654], [22, -645], [-2, -643], [-26, -646], [-48, -655], [-68, -661], [-86, -648], [-97, -622], [-98, -604]], bow: [-2, -4, -5, 2, 2, -2, -2, 2, 2, -5, -4, -2]},
+  part: {pts: [[100, -598], [98, -622], [84, -646], [64, -654], [50, -640], [18, -634], [-18, -626], [-52, -616], [-80, -606], [-98, -604]], bow: [-2, -4, -3, 3, -4, -3, -3, -3, -2]},
+};
 /** short hair: lumpy crown, a fringe of uneven locks, side locks tapering to points above the ears */
-export const RealShortFront: React.FC<HairProps> = ({hc, ink, out}) => {
+export const RealShortFront: React.FC<HairProps & {line?: 'high' | 'receding' | 'part'}> = ({hc, ink, out, line}) => {
   const L: P = [-121, -552], R: P = [121, -552];
-  // fringe, right → left (a slight sweep to screen-left: the locks lean that way)
-  const fringe: P[] = [[100, -598], [92, -614], [80, -608], [62, -628], [44, -610], [26, -630], [6, -614], [-14, -634], [-34, -612], [-52, -630], [-70, -612], [-86, -626], [-98, -604]];
+  // fringe, right to left (a slight sweep to screen-left: the locks lean that way)
+  const fringe: P[] = line ? HAIRLINES[line].pts : [[100, -598], [92, -614], [80, -608], [62, -628], [44, -610], [26, -630], [6, -614], [-14, -634], [-34, -612], [-52, -630], [-70, -612], [-86, -626], [-98, -604]];
   const d = `M ${L[0]} ${L[1]}${lumpyArc(-104, 104, 9, HR + 9, 9, [0, 3, -2, 2, 0, -3, 2, 1])}`
-    + ` L ${R[0]} ${R[1]} Q 108 -566 104 -584 L 100 -598${chain(fringe, [-6, 2, -6, 2, -6, 2, -6, 2, -6, 2, -6, 2])}`
+    + ` L ${R[0]} ${R[1]} Q 108 -566 104 -584 L 100 -598${chain(fringe, line ? HAIRLINES[line].bow : [-6, 2, -6, 2, -6, 2, -6, 2, -6, 2, -6, 2])}`
     + ` Q -106 -582 ${L[0]} ${L[1]} Z`;
-  const lines = [
+  // with a higher hairline the strand lines stay on the crown (the first set would run down onto the forehead)
+  const lines = line ? [
+    'M -30 -676 Q -25 -667 -22 -660', 'M 18 -680 Q 22 -670 23 -661', 'M 56 -672 Q 60 -666 61 -660',
+    'M -62 -667 Q -58 -661 -56 -656', 'M 96 -640 Q 100 -620 101 -602', 'M -96 -638 Q -101 -618 -104 -592',
+  ] : [
     'M -30 -676 Q -22 -650 -14 -640', 'M 18 -680 Q 24 -654 26 -636', 'M 58 -670 Q 64 -648 62 -632',
     'M -64 -664 Q -58 -646 -52 -634', 'M 92 -646 Q 98 -620 100 -600', 'M -94 -640 Q -100 -616 -104 -590',
   ];
-  const lights = ['M -50 -660 Q -16 -672 20 -668', 'M 46 -662 Q 72 -652 88 -634'];
+  const lights = line ? ['M -34 -669 Q -8 -677 18 -673', 'M 62 -666 Q 86 -656 98 -638'] : ['M -50 -660 Q -16 -672 20 -668', 'M 46 -662 Q 72 -652 88 -634'];
   return (
     <g>
       <path d={d} fill={hc} stroke={ink} strokeWidth={out} strokeLinejoin="round" />

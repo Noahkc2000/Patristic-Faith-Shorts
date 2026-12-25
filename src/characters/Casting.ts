@@ -419,6 +419,36 @@ export function castRig(p: CastPerson): {look: Look; build: number; age: number;
   return {look: bearded ? withCleanBeard(look) : look, build: p.build, age: p.spec.age, heightK: p.heightK, headW: p.headW};
 }
 
+/** THE LOOK OF 2027 for a cast person (look stage 1, 2026-12-25, opt-in; NEW videos use this in place of `castRig`):
+ *  `<LampRig {...castRig2027(p)} ... />`. It is `castRig(p)` plus three things that stop a crowd of men sharing one head,
+ *  each drawn from the person's own seed so the same person is the same in every shot:
+ *  where the hair starts (`hairLine`: by age, a young man keeps the full fringe more often, a man past 45 recedes more
+ *  often; a side parting only in the later periods and today), the beard's outline (`beardCut`: broad, round or thin; a
+ *  heavy man more often round, a thin or poor man more often thin), age lines for anyone of 58 or more (`face.age`), a body
+ *  that is more clearly thin or heavy, short or tall.
+ *  Women get the age lines and the width only. A child is not touched.
+ *  `castPerson`, `castCrowd` and `castRig` are unchanged, so finished videos keep their people. */
+export function castRig2027(p: CastPerson): ReturnType<typeof castRig> {
+  const r0 = castRig(p), l = r0.look, age = p.spec.age;
+  if (age < ADULT_AGE) return r0;
+  // bodies differ more: as black shapes a crowd of robed people is one outline, so a thin man is thinner, a heavy man heavier,
+  // and men's heights spread a little wider (use the returned numbers for the walk plan: `figureFit({heightK})`)
+  const r = {...r0, build: round2(1 + (r0.build - 1) * 1.8), heightK: p.spec.sex === 'm' ? round2(1 + (r0.heightK - 1) * 1.5) : r0.heightK};
+  const u = (i: number) => h01(p.spec.seed, 140 + i);
+  // age lines only on the clearly old (58 and up): on a man of 45 to 55 at full-figure size they read as scratches
+  const face: FaceShape = age >= 58 && l.face?.age === undefined ? {...(l.face ?? {}), age} : l.face ?? {};
+  if (p.spec.sex === 'f') return {...r, look: {...l, face}};
+  const bearded = l.beard !== undefined && l.beard !== 'none', later = isCastPeriod(p.spec.era) || (p.spec.era as string) === 'today';
+  const hairLine: Look['hairLine'] = l.hairStyle !== 'short' ? undefined
+    // a side parting reads as a modern haircut: only for the later periods and today, never on a man of Bible times
+    : age < 26 ? pick(later ? ([undefined, 'part', undefined, 'high'] as const) : ([undefined, 'high', undefined, 'high'] as const), u(1))
+      : age < 45 ? pick(later ? (['high', 'part', undefined, 'high', 'receding'] as const) : (['high', undefined, 'high', 'receding', 'high'] as const), u(1))
+        : pick(later ? (['receding', 'high', 'receding', 'part'] as const) : (['receding', 'high', 'receding', 'high'] as const), u(1));
+  const cuts = p.build >= 1.06 ? (['round', 'square', 'round', undefined] as const) : p.build <= 0.94 ? (['wisp', undefined, 'wisp', 'square'] as const) : ([undefined, 'square', 'round', undefined, 'wisp'] as const);
+  const beardCut: Look['beardCut'] = bearded && l.beard !== 'trimmed' && l.beard !== 'forked' ? (age < 24 ? pick(['wisp', undefined] as const, u(2)) : pick(cuts, u(2))) : undefined;
+  return {...r, look: {...l, face, ...(hairLine ? {hairLine} : {}), ...(beardCut ? {beardCut} : {})}};
+}
+
 export type CrowdMix = {
   era: CastEra;
   /** the later periods only: the year (the card's phase) */

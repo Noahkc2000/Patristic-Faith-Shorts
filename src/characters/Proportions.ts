@@ -67,6 +67,36 @@ export function adultFace<L extends Look>(look: L, o: {k?: number; soft?: boolea
   }} as L;
 }
 
+/** GROWN FACE (look stage 1, 2026-12-25; opt-in through the style context: `faceLook: 'grown'`, which the rig applies to every
+ *  adult by itself, so a new video's cast needs no extra call). It is `adultFace` at a gentler strength plus two cues the
+ *  research names and the rig did not use: brows NEARER the eyes (a wide gap between eye and brow reads young) and eyes set a
+ *  little closer. Kept level and relaxed: maturity from the face's build, never from an angry brow.
+ *  WHO GETS WHAT: a bearded man = drawn nose, jaw shade behind the beard; a man with no beard = drawn nose and a clear jaw (a
+ *  beardless young man must not read as a child); a woman (long hair, a braid, a bun or a veil and no beard) = the soft
+ *  version: her small nose stays, a light jaw, some blush left. `face.mature` on a look says how much (default 1; 0 = none).
+ *  The eye STYLE never changes. Numbers were chosen on the sheet `LookStage1Sheet` (pages 2 and 5). */
+export const GROWN_FACE = {eyes: 0.09, eyesSoft: 0.06, browDrop: 7, browDropSoft: 4, eyeGap: 2.5, eyeGapSoft: 1.2, long: 0.045, longSoft: 0.025, blushSoft: 0.62} as const;
+const isWomanLook = (l: Look): boolean => (!l.beard || l.beard === 'none') && (l.hairStyle === 'womanLong' || l.hairStyle === 'braid' || l.hairStyle === 'bun' || l.head === 'mantle');
+export function grownFace<L extends Look>(look: L): L {
+  const f = look.face ?? {}, k = Math.max(0, Math.min(1, f.mature ?? 1));
+  if (k <= 0) return look;
+  const soft = isWomanLook(look), bearded = look.beard !== undefined && look.beard !== 'none', G = GROWN_FACE;
+  return {...look, face: {...f,
+    eyeScale: (f.eyeScale ?? 1) * (1 - (soft ? G.eyesSoft : G.eyes) * k),
+    eyeGap: (f.eyeGap ?? 50) - (soft ? G.eyeGapSoft : G.eyeGap) * k,
+    // deep-set eyes already carry a heavy lid: less drop, or the man looks stern
+    browY: (f.browY ?? 0) + (soft ? G.browDropSoft : f.eyeShape === 'deep' ? G.browDrop * 0.55 : G.browDrop) * k,
+    // a beard hides the chin, so a longer head would only show as a sliver of outline past the beard's edge
+    long: bearded ? f.long : (f.long ?? 1) * (1 + (soft ? G.longSoft : G.long) * k),
+    blush: (f.blush ?? 1) * (soft ? 1 - (1 - G.blushSoft) * k : 1 - k),
+    // a woman keeps her whole smile (a blind check: with less of it she lost her warmth)
+    smile: (f.smile ?? 1) * (soft ? 1 : 1 - 0.25 * k),
+    nose: soft || k < 0.5 ? f.nose : f.nose === undefined || f.nose === 'dot' || f.nose === 'button' ? 'long' : f.nose,
+    // (a man with no beard had 0.75: at that strength the shade under the cheek read as a smudge with a straight edge)
+    jaw: Math.max(f.jaw ?? 0, (soft ? 0.3 : 0.5) * k),
+  }} as L;
+}
+
 /* ===================== CHILDREN AND PER-PERSON SIZE (Ultra T08, 2026-12-19, opt-in) =====================
    A child is not a small adult: the head is bigger against the body, the face rounder, the neck shorter, the shoulders
    narrower. Real head-counts and heights by age (growth charts and figure-drawing canons, rounded):

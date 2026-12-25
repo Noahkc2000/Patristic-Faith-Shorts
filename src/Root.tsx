@@ -126,6 +126,7 @@ import {CastSheetLate} from './characters/CastSheet';
 import {DesignBible} from './characters/DesignBible';
 import {LocomotionTest} from './engine/motion/LocomotionTest';
 import {PeopleUpgradeSheet, PEOPLE_UPGRADE_PAGES} from './sheets/toptier/people/PeopleUpgradeSheet';
+import {LookStage1Sheet} from './sheets/stage1/LookStage1Sheet';
 import {PeopleDecisionShots, PEOPLE_DECISION_DURATION} from './sheets/toptier/people/PeopleDecisionShots';
 import {ProcessionWalkTest, PROCESSION_WALK_FRAMES} from './sheets/toptier/people/ProcessionWalkTest';
 import {DepthWalkTest, DEPTH_WALK_FRAMES} from './sheets/toptier/people/DepthWalkTest';
@@ -359,6 +360,7 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="DesignBible" component={DesignBible} durationInFrames={90} fps={FPS} width={W} height={H} defaultProps={{who: 'christ'}} />
       <Composition id="LocomotionTest" component={LocomotionTest} durationInFrames={360} fps={FPS} width={W} height={H} defaultProps={{page: 0}} />
       <Composition id="PeopleUpgradeSheet" component={PeopleUpgradeSheet} durationInFrames={PEOPLE_UPGRADE_PAGES * 100} fps={FPS} width={W} height={H} />
+      <Composition id="LookStage1Sheet" component={LookStage1Sheet} durationInFrames={30} fps={FPS} width={W} height={H} defaultProps={{page: 0, sil: false, blind: false, swap: 0}} />
       <Composition id="PeopleDecisionShots" component={PeopleDecisionShots} durationInFrames={PEOPLE_DECISION_DURATION} fps={FPS} width={W} height={H} />
       <Composition id="ProcessionWalkTest" component={ProcessionWalkTest} durationInFrames={PROCESSION_WALK_FRAMES} fps={FPS} width={W} height={H} />
       <Composition id="DepthWalkTest" component={DepthWalkTest} durationInFrames={DEPTH_WALK_FRAMES} fps={FPS} width={W} height={H} />

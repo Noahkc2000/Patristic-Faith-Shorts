@@ -54,8 +54,12 @@ A WARN is looked at, never only listed: fix the video, or say in one line why it
   2 to 3 frames after a phrase unless the phrase ends in M, P or B. (strong)
 - Twin arms, measured on our own videos: Goliath re-cut 6 %, Nicholas 36 %, Cana 55 %, the furnace 73 % of screen time.
 
-## 5. Waiting for the owner's yes: do NOT switch on
-Step length and robe opening · Pro Look shading · turned bodies (`yaw`, always with `yawStyle="clean"`) · bodies that bend (`stance`) · age lines and teeth ·
-women's hair, lashes and child bodies · proportions and the adult face · cloth · and the four of 2026-12-24: eyes that show
-where they look (`gaze`), rest attitudes (`rest`), the formed shoe (`shoes`), the formed limb (`limbs`).
-One picture, one sentence and a recommendation for each: `docs/decisions/PENDING_SWITCHES.md`.
+## 5. Which looks are on, and which wait (changed 2026-12-25, look stage 1)
+ON for a NEW video with ONE word, `<LampstandStyle people="2027">` (src/engine/Lampstand.tsx, list `LAMPSTAND_2027`): the grown body
+(2.8 heads) and grown face, the contact shade, joined shoulders, arms that hang like a person's (`rest`, calm form), eyes that show
+where they look (`gaze`), the formed limb (`limbs`), the formed shoe where legs show (`shoes`), the full cast with children and
+women's hair but NO lashes, age lines from 58. Unnamed people are drawn with `castRig2027`. Finished videos never say the word.
+Shot by shot, not by the word: a held `stance` on a ROBED main person who stands still (never on bare legs, never the sway).
+Still OFF, do NOT switch on: the longer step and robe opening, and cloth (both go to the movement stage and are judged on a clip) ·
+turned bodies (`yaw`) · Pro Look shading · teeth · lashes · `proportion="adult"` / `"tall"`.
+One picture, one sentence and the reason for each: `docs/decisions/PENDING_SWITCHES.md`. Sheets: `out/characters/stage1/sheets/`.

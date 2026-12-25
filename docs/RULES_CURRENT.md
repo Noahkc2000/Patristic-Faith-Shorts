@@ -71,7 +71,8 @@ figure in `<Lit plan at>` (T21, `src/engine/light`). This wins over every older 
 `rim` or `formLight` by hand (`paintedCharLight`, the fixed warm rim). Finished videos are not changed. Pro Look's own
 shading is still OFF.
 
-**Built but OFF until the owner says yes or picks** (do not use in a video): cloth
+**Built but OFF until the owner says yes or picks** (CHANGED 2026-12-25: grown body, women's hair, child bodies and age lines
+are now ON for new videos; read "Added 2026-12-25" at the end of this page, it wins over this list): cloth
 simulation (T12) · turned views `yaw` (T05) · bodies that bend (T06) · proportions `grown` / `adult` and the adult face
 (T07) · women's long hair, lashes, child bodies (T08) · face age lines and teeth (T11) · the longer step (T13) ·
 stepped bodies "on twos" (T14).
@@ -145,6 +146,9 @@ and must pass `python tools/qa_story.py <video>` (85 or more, no FAIL) before re
 | Posting hour, weekday, frequency, first-hour replies | a fixed plan | **No fixed plan.** YouTube says the hour does not matter in the long run; we have no data for the rest. Post when the video is ready |
 | The upload box for AI | "Altered or synthetic content" | **YouTube now calls it "AI use".** Tick yes for the score |
 
+> **CHANGED 2026-12-25 (look stage 1).** Most of the twelve looks below are now decided. Read the section
+> "Added 2026-12-25" at the end of this page FIRST: it wins over the list below. The list is kept as the record.
+
 **Switches still OFF until the owner's yes (2026-12-24)**, the twelve in `LAMPSTAND_PENDING` (`src/engine/Lampstand.tsx`); a picture of each:
 `docs/decisions/PENDING_SWITCHES.md`. Do not use them in a video.
 
@@ -186,10 +190,38 @@ Until a yes: keep `<Lit dim>` at 0.4 to 0.5 in an evenly bright ready set. These
 - Which idea list comes first: the Top 50 (January to June 2027), then the Questions 50. The growth list fills the days before January.
 - Which upload checklist: `docs/channel/UPLOAD_CHECKLIST.md` (written for him); the one in variation-engine holds the policy detail.
 - Blender: lens opening f/2.8 to 8 (wider only for a face close-up); 64 samples for tests, 128 to 256 for finals.
-- The casting helper is used for grown-up extras now. Children, women's long hair and lashes stay off (they are pending looks).
+- The casting helper is used for grown-up extras now. CHANGED 2026-12-25: children and women's long hair are ON with `people="2027"`; lashes stay off.
 - The icon card that introduced each saint is retired unless he asks for it: no later rule uses it and it stops the story.
 - The crucifixion is drawn in colour (his rules of 2026-12-10 and 2026-12-12), never as a silhouette except in a far view.
 
 **Still his own open questions (nothing changes until he answers):** a plain Greek cross or the three-bar cross on old church
 domes; whether the Red Sea crossing in any new video is at night and dawn (the account) or in sunshine (Episode 1 stays as it is).
 The reviewer's advice on each: `docs/proposals/short_claude/gap_fixes/REVIEW.md`, last table.
+
+## Added 2026-12-25 (look stage 1): the people of 2027, and which of the twelve looks are now ON
+
+The owner: "do whatever else you need without my permission i trust you are making the right enhancements and decisions".
+So the looks of the PEOPLE were decided. This section wins over "Switches still OFF until the owner's yes (2026-12-24)" above.
+One reason for each, and the undo: `docs/decisions/PENDING_SWITCHES.md` (top). Proof sheets: comp `LookStage1Sheet`,
+pictures in `out/characters/stage1/sheets/`. Report: `docs/research/CHARACTERS_2026-12/01_LOOK_REPORT.md`.
+
+| Topic | Before | **Now (wins)** |
+|---|---|---|
+| How a NEW Christian video draws its people | `<LampstandStyle>` | **`<LampstandStyle people="2027">`** (bundle `LAMPSTAND_PEOPLE_2027`, list `LAMPSTAND_2027`; checklist step D1L). Finished videos do not say the word and do not change |
+| T07 proportions | off, waiting for a pick | **"grown" (2.8 heads) is ON** through the word. Never "adult" or "tall" |
+| The adult face `adultFace(look)` | off | **Not used.** The grown face (`face: 'grown'`, `grownFace`) took its place and comes with the word. Never both |
+| P1 gaze, P4 limb | off | **ON** through the word |
+| P2 rest | off | **ON in its calm form** (`rest: 'calm'`): free arms hang, never as mirror twins. `rest={{attitude: 'gather' | 'sling'}}` only on purpose, on ONE person of a group (a hand at the belt read as stomach ache) |
+| P3 shoe | off | **ON where the legs show** (`shoes: 'legs'`). Under a long robe the soft toe of today stays |
+| New: the contact shade, joined shoulders | did not exist | **ON** through the word. The joined shoulder is for a front view and one cloth: from behind, on a bare arm, on armour, on a bishop's vestments, beside a mantle of another colour, and on an arm that lies over a beard, the shoulder keeps its line |
+| T08 the full cast | off | **ON, without lashes.** Unnamed people: `castPerson` / `castCrowd`, drawn with **`castRig2027(p)`**, not `castRig`. A ready-made crowd (`planCrowd` + `crowdChars3`) gets the grown body when the word stands on a `<LampstandStyle>` round the WHOLE shot, but its men still share today's one fringe (`Crowd3D.tsx` calls `castRig`). A child (`age`) keeps the storybook head |
+| T11 age lines / teeth | off | **Age lines ON** from about 58 years (`look.face.age`). **Teeth stay OFF** |
+| A named man's hair and beard | one fringe, one beard outline | Give each named man of a new video a **`hairLine`** and a **`beardCut`** on his look. `hairLine: 'part'` only for later periods and today. Holy figures keep their icon hair and beard |
+| T06 stance | off | **Per shot only:** a HELD stance (`stance={[{at: 0, side}]}`) for a ROBED main person who stands still. Never on bare legs, never the swaying "idle" |
+| T05 turned bodies | off | **Still OFF.** Try on one new video first, always `yawStyle="clean"`, 12 to 30 degrees |
+| T21 Pro Look | off | **Still OFF** (declined: our line is already heavy) |
+| T13 the longer step, T12 cloth | off | **Still OFF.** Passed to the motion stage: both must be judged on the grown body, in movement |
+
+Framing: the grown figure stands as tall as before, but its head is about 13 % smaller and the body under it about 9 %
+longer (the eyes sit a little higher, the shoulders are now wider than the head). Frame every shot of a new video for it;
+a camera copied from a finished video will sit differently.

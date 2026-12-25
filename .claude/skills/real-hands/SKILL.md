@@ -219,3 +219,12 @@ Two opt-in looks answer two lines of section 7. Both are OFF: no video uses them
 
 Code: `src/characters/HandModel.tsx` (`drawTrueHand`, `TrueHandStyle.flesh`), `src/characters/Person.tsx`
 (`handLook: 'flesh'`, the wrist bridge and the arm shadow in `arm()`), `src/engine/Lampstand.tsx` (`LAMPSTAND_FLESH`).
+
+## 9. Since 2026-12-25: the formed arm, the joined shoulder and the formed shoe are ON for new videos
+`<LampstandStyle people="2027">` turns on `limbs="formed"` (an elbow point, a forearm that swells and tapers, a sleeve whose
+underside hangs), `shoulders="joined"` (no outlined ball at the shoulder: the arm's inner line fades out toward it while the
+arm hangs, and returns as the arm rises) and `shoes="legs"` (a flat sole and a rounded toe where the legs show; under a long
+robe the soft toe of today stays, because a flat sole under a hem read as a bar). A new video does not write them by hand.
+They are small at full-body size; check them on the close shots. Finished videos are not changed. This answers section 6b
+("waiting for the owner's yes") and the two SEE ALSO notes in section 7. The joined shoulder is NOT drawn from behind, on a
+bare arm, on armour, on vestments, beside a mantle of another colour, or on an arm that lies over a beard.

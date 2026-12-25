@@ -20,7 +20,7 @@
 import React from 'react';
 import {CharacterRig} from './CharacterRig';
 import {CharacterStyleContext, withCleanBeard, type Look, type Proportion} from '../characters/Person';
-import {proportionOf, personProportion, type ProportionName} from '../characters/Proportions';
+import {proportionOf, personProportion, ADULT_AGE, type ProportionName} from '../characters/Proportions';
 import {makeFaceLife, type FaceLifePlan} from './face/FaceLife';
 import {makeBlinkTrack, modesFromCues} from './face/BlinkModel';
 import {mannerismAt, mannerismPlan, type MannerismPlan, type MannerismOpts} from './motion/Mannerisms';
@@ -61,6 +61,26 @@ export const lampStyleFor = (figurePx: number): LampstandStyleValue => (figurePx
  *  This is all four at once, as style-context fields (the sheets use it). */
 export const LAMPSTAND_PEOPLE2 = {gazeLook: 'read' as const, shoeLook: 'formed' as const, limbLook: 'formed' as const, restLook: 'natural' as const};
 
+/** THE PEOPLE OF 2027 (the look stage, 2026-12-25; the owner: "use your best judgment and do what's best"). The looks that
+ *  every NEW Christian video turns on with one word: `<LampstandStyle people="2027">`. Finished videos do not say the word
+ *  and stay as they are. ONE LINE = ONE LOOK: to take a look back for every new video, delete its line here.
+ *  With it, a new video also casts its unnamed people with `castRig2027(p)` (src/characters/Casting.ts) and gives each named
+ *  man of its own a `hairLine` and a `beardCut` on his look. Sheets: comp `LookStage1Sheet`; report
+ *  docs/research/CHARACTERS_2026-12/01_LOOK_REPORT.md. */
+export const LAMPSTAND_PEOPLE_2027 = {
+  proportion: 'grown' as const,   // T07: 2.8 heads in place of 2.44, so a man reads as a man (never 'adult' / 'tall': another style)
+  face: 'grown' as const,         // new: brows nearer the eye, a smaller eye, a drawn nose, a jaw; a child is left alone
+  shade: 'contact' as const,      // new: the head's shadow on the chest, the belt's shadow, a darker hem, folds as wedges
+  shoulders: 'joined' as const,   // new: no outlined ball at the shoulder: the cap joins the chest while the arm hangs
+  rest: 'calm' as const,          // P2, the calm form: free arms hang like a person's, never as mirror twins. A hand at the belt or
+                                  // in the mantle only when a shot asks (rest={{attitude: 'gather' | 'sling'}}): two blind checks
+                                  // read a hand at the belt as stomach ache when people simply stand
+  gaze: 'read' as const,          // P1: the eye shows where it looks
+  limbs: 'formed' as const,       // P4: an arm with an elbow point and a forearm that tapers
+  shoes: 'legs' as const,         // P3 where the legs show: a shoe with a flat sole. Under a long robe the soft toe of today stays
+  lashes: false as const,         // T08 without the lashes (women read as women, never as dolls)
+};
+
 /** PREVIEW (decision sheets only; never in a video). A sheet that wraps a FINISHED shot in this provider sees that shot with a
  *  waiting switch turned on, without one character of the finished video being edited: `style` is merged into the style
  *  context of every <LampstandStyle> inside, `proportion` replaces its proportion, `rig` may change the props of every
@@ -72,26 +92,49 @@ export type LampPreview = {
 };
 export const LampstandPreviewContext = React.createContext<LampPreview | null>(null);
 
+/** What `people="2027"` hands down to every <LampstandStyle> INSIDE it. Shared pieces open a plain <LampstandStyle> of their own
+ *  (the crowd kit Crowd3D does, round every person): without this they fell back to the old body and the lashes, so the crowd
+ *  stood beside the grown main people as toddlers (review of look stage 1, 2026-12-25). Null in every video that does not say
+ *  the word, so nothing changes there. */
+type PeopleSet = {proportion?: ProportionName | Proportion; gaze?: 'read' | false; shoes?: 'formed' | 'legs' | false; limbs?: 'formed' | false; rest?: 'natural' | 'calm' | false;
+  lashes?: boolean; shade?: 'contact' | false; face?: 'grown' | false; shoulders?: 'joined' | false};
+const LampstandPeopleContext = React.createContext<PeopleSet | null>(null);
+
 /** `proportion` (Ultra T07, opt-in, waiting for the owner's pick): 'grown' | 'adult' | 'tall' or your own bundle. It changes how
  *  grown-up every figure inside reads (head against body, neck, shoulders, arms, hands, feet); LampRig keeps the figure's height.
  *  `gaze` / `shoes` / `limbs` / `rest` (top-tier people 2026-12-24, opt-in, waiting for the owner's yes): eyes that show where
  *  they look, a shoe with a flat sole, an arm with an elbow, free arms that rest like a person's (see Person.tsx
  *  CharacterStyleContext and motion/RestAttitudes.ts).
  *  `lashes={false}` (2026-12-24, opt-in): nobody inside is drawn with lashes, whatever their look says (the cast pack gives
- *  women and girls lashes; this is for an owner's "yes to the full cast, no lashes"). */
+ *  women and girls lashes; this is for an owner's "yes to the full cast, no lashes").
+ *  `people="2027"` (the look stage, 2026-12-25): ONE word that turns on every look in LAMPSTAND_PEOPLE_2027 (below). Every
+ *  NEW video writes it. A video can still say otherwise for one look: `proportion="storybook"`, `gaze={false}`,
+ *  `shade={false}`, `face={false}`, `shoulders={false}`, `rest={false}`, `limbs={false}`, `shoes={false}`, `lashes` (= keep the lashes).
+ *  The word is handed down: put it on ONE <LampstandStyle> round the whole shot and every <LampstandStyle> inside (a crowd from
+ *  `crowdChars3`, a shared piece) draws the same people. A one-look answer on the outer one is handed down with it.
+ *  `shade="contact"` and `face="grown"` are the two looks that stage built (see Person.tsx CharacterStyleContext). */
 export const LampstandStyle: React.FC<{close?: boolean; figurePx?: number; proportion?: ProportionName | Proportion; hands?: 'flesh' | 'classic';
-  gaze?: 'read'; shoes?: 'formed'; limbs?: 'formed'; rest?: 'natural'; lashes?: false; children: React.ReactNode}> = ({close, figurePx, proportion, hands = 'flesh', gaze, shoes, limbs, rest, lashes, children}) => {
+  people?: '2027'; gaze?: 'read' | false; shoes?: 'formed' | 'legs' | false; limbs?: 'formed' | false; rest?: 'natural' | 'calm' | false; lashes?: boolean;
+  shade?: 'contact' | false; face?: 'grown' | false; shoulders?: 'joined' | false; children: React.ReactNode}> = ({close, figurePx, proportion: proportion0, hands = 'flesh', people, gaze: gaze0, shoes: shoes0, limbs: limbs0, rest: rest0, lashes: lashes0, shade: shade0, face: face0, shoulders: shoulders0, children}) => {
   const pv = React.useContext(LampstandPreviewContext);
   const base = figurePx !== undefined ? lampStyleFor(figurePx) : close ? LAMPSTAND_STYLE_CLOSE : LAMPSTAND_STYLE;
+  // the bundle fills in only what the video did not say itself
+  const handed = React.useContext(LampstandPeopleContext);
+  const B: PeopleSet | null = people === '2027' ? LAMPSTAND_PEOPLE_2027 : handed;
+  const proportion = proportion0 ?? B?.proportion, gaze = gaze0 ?? B?.gaze, shoes = shoes0 ?? B?.shoes, limbs = limbs0 ?? B?.limbs, rest = rest0 ?? B?.rest;
+  const lashes = lashes0 ?? B?.lashes, shade = shade0 ?? B?.shade, face = face0 ?? B?.face, shoulders = shoulders0 ?? B?.shoulders;
   const pp = proportionOf(pv?.proportion ?? proportion);
   const pvStyle = pv?.style;
   const value = React.useMemo(() => {
     const v = pp && pp.name !== 'storybook' ? {...base, proportion: pp} : base;
     const w = hands === 'flesh' ? {...v, ...LAMPSTAND_FLESH} : v;
-    if (!gaze && !shoes && !limbs && !rest && lashes !== false && !pvStyle) return w;
-    return {...w, ...(gaze ? {gazeLook: gaze} : {}), ...(shoes ? {shoeLook: shoes} : {}), ...(limbs ? {limbLook: limbs} : {}), ...(rest ? {restLook: rest} : {}), ...(lashes === false ? {noLashes: true} : {}), ...(pvStyle ?? {})};
-  }, [base, pp, hands, gaze, shoes, limbs, rest, lashes, pvStyle]);
-  return <CharacterStyleContext.Provider value={value}>{children}</CharacterStyleContext.Provider>;
+    if (!gaze && !shoes && !limbs && !rest && lashes !== false && !shade && !face && !shoulders && !pvStyle) return w;
+    return {...w, ...(gaze ? {gazeLook: gaze} : {}), ...(shoes ? {shoeLook: shoes} : {}), ...(limbs ? {limbLook: limbs} : {}), ...(rest ? {restLook: rest} : {}), ...(lashes === false ? {noLashes: true} : {}),
+      ...(shade ? {shadeLook: shade} : {}), ...(face ? {faceLook: face} : {}), ...(shoulders ? {shoulderLook: shoulders} : {}), ...(pvStyle ?? {})};
+  }, [base, pp, hands, gaze, shoes, limbs, rest, lashes, shade, face, shoulders, pvStyle]);
+  const styled = <CharacterStyleContext.Provider value={value}>{children}</CharacterStyleContext.Provider>;
+  if (!B) return styled;
+  return <LampstandPeopleContext.Provider value={{proportion, gaze, shoes, limbs, rest, lashes, shade, face, shoulders}}>{styled}</LampstandPeopleContext.Provider>;
 };
 
 /* ---------------- 2. the look ---------------- */
@@ -198,7 +241,10 @@ export const LampRig: React.FC<LampRigProps> = (propsIn) => {
   const pv = React.useContext(LampstandPreviewContext);
   const {age, heightK, headW, ...rest} = pv?.rig ? pv.rig(propsIn) : propsIn;
   const styleNow = React.useContext(CharacterStyleContext);
-  const own = React.useMemo(() => personProportion(styleNow.proportion, {age, heightK, headW}), [styleNow.proportion, age, heightK, headW]);
+  // With the grown look (faceLook 'grown' = the people of 2027) a CHILD is built on the storybook body, not on the grown one:
+  // a child's head is big and round, and a blind check read the child on the grown body as a shrunken adult.
+  const childStory = age !== undefined && age < ADULT_AGE && styleNow.faceLook === 'grown';
+  const own = React.useMemo(() => personProportion(childStory ? undefined : styleNow.proportion, {age, heightK, headW}), [styleNow.proportion, childStory, age, heightK, headW]);
   const value = React.useMemo(() => ({...styleNow, proportion: own}), [styleNow, own]);
   if (own === styleNow.proportion) return <LampRigInner {...rest} />;
   return <CharacterStyleContext.Provider value={value}><LampRigInner {...rest} /></CharacterStyleContext.Provider>;
@@ -209,7 +255,7 @@ const LampRigInner: React.FC<Omit<LampRigProps, 'age' | 'heightK' | 'headW'>> = 
   const {fps} = useVideoConfig();
   const styleNow = React.useContext(CharacterStyleContext);
   // REST ATTITUDES (opt-in): only when the scene has given the arms nothing to do
-  const restSpec: RestSpec | undefined = restIn === false ? undefined : restIn ?? (styleNow.restLook === 'natural' ? 'natural' : undefined);
+  const restSpec: RestSpec | undefined = restIn === false ? undefined : restIn ?? (styleNow.restLook === 'natural' ? 'natural' : styleNow.restLook === 'calm' ? {attitude: 'hang'} : undefined);
   const restFree = !!restSpec && !p0.hands && !p0.hold && !p0.elbows && !p0.trueHand && !p0.poses && (p0.pose === undefined || p0.pose === 'idle') && !p0.walking && !p0.life?.feet
     && !((p0.hang ?? 0) > 0) && (p0.layer === undefined || p0.layer === 'all') && !p0.back && !p0.armsBehind;
   const restO = restFree ? {seed: p0.seed ?? 0, holy: !!p0.holy, mantle: wearsMantle(p0.look), build: (p0.build ?? 1) * (styleNow.proportion?.build ?? 1), ...(typeof restSpec === 'object' ? restSpec : {})} : null;
@@ -306,25 +352,40 @@ export const LAMPSTAND_APPROVED: {what: string; where: string; since: string}[] 
   {what: 'hand detail by size: a held prop never cuts the wrist, small hands get thicker lines and fewer details (a fix under the defined-hands rule)', where: 'style handDetail', since: '2026-12-19'},
   {what: 'real hands (the flesh look): no wrist line on a bare arm, skin-tone finger lines, shaded finger bones and palm, slimmer fingers', where: 'LampstandStyle (hands="classic" pins a finished video)', since: '2026-12-21'},
 ];
+/** THE PEOPLE OF 2027 (look stage 1, decided 2026-12-25 under the owner's "do whatever else you need without my permission").
+ *  APPROVED for every NEW video, and switched on by ONE word: <LampstandStyle people="2027">. One line of
+ *  LAMPSTAND_PEOPLE_2027 = one look; delete that line to take the look back. Finished videos do not say the word.
+ *  Reasons, one each: docs/decisions/PENDING_SWITCHES.md. (A list of its own, because the golden sheet LampstandSwitchTest
+ *  prints how long LAMPSTAND_APPROVED is, and a finished sheet must not change.) */
+export const LAMPSTAND_2027: {what: string; where: string; since: string}[] = [
+  {what: 'T07 the grown body: 2.8 heads in place of 2.44, the same standing height (a man reads as a man). Only "grown"; "adult" and "tall" stay off', where: 'LampstandStyle people="2027" (proportion)', since: '2026-12-25'},
+  {what: 'the grown face: brows nearer the eye and level, a slightly smaller eye, a drawn nose, a jaw, less blush; a woman keeps her smile and some colour; a child keeps a child\'s face. It takes the place of adultFace(look): never use both', where: 'LampstandStyle people="2027" (face) -> grownFace in src/characters/Proportions.ts', since: '2026-12-25'},
+  {what: 'the contact shade: the head\'s soft shadow on the chest, the belt\'s shadow, a hem that darkens toward the ground, folds as wedges; no robe folds over a mantle or armour', where: 'LampstandStyle people="2027" (shade)', since: '2026-12-25'},
+  {what: 'joined shoulders: no outlined ball at the shoulder; the cap joins the chest while the arm hangs (same cloth only)', where: 'LampstandStyle people="2027" (shoulders)', since: '2026-12-25'},
+  {what: 'P2 in its calm form: free arms hang like a person\'s, never as mirror twins. The hand at the belt and the hand in the mantle are asked for shot by shot (LampRig rest={{attitude}}), never picked by themselves', where: 'LampstandStyle people="2027" (rest: calm)', since: '2026-12-25'},
+  {what: 'P1 eyes that show where they look', where: 'LampstandStyle people="2027" (gaze)', since: '2026-12-25'},
+  {what: 'P4 a formed limb (an elbow point, a forearm that swells and tapers) and P3 a formed shoe (a flat sole, a rounded toe) where the legs show; under a long robe the soft toe of today stays', where: 'LampstandStyle people="2027" (limbs, shoes: legs)', since: '2026-12-25'},
+  {what: 'T08 the full cast WITHOUT lashes: castPerson / castCrowd drawn with castRig2027(p) (each man his own hairline, beard outline, width and height), children by age (a child keeps the big round head), women\'s hair', where: 'castRig2027 in src/characters/Casting.ts + LampstandStyle people="2027" (lashes off)', since: '2026-12-25'},
+  {what: 'T11 age lines (look.face.age) from about 58 years, lighter at the eye corners. Teeth stay off', where: 'look.face.age; castRig2027 sets it', since: '2026-12-25'},
+  {what: 'a hairline (look.hairLine: high | receding | part; part only for later periods and today) and a beard outline (look.beardCut: square | round | wisp) on each named man of a new video; holy figures keep their icon hair and beard', where: 'the Look', since: '2026-12-25'},
+];
 /** APPROVED, but used PER SHOT, not inside the switch: it needs the shot's own camera and light, which a single figure
  *  does not know. Every NEW video wraps each figure in it. (Kept apart from LAMPSTAND_APPROVED, which lists rig switches.) */
 export const LAMPSTAND_PER_SHOT: {what: string; where: string; since: string}[] = [
   {what: 'one light plan for the set and every figure: light side, shadow side, rim, floor shadow and brightness from the shot\'s one light. Do NOT also pass light / rim / formLight by hand. Pro Look shading stays a separate, waiting switch',
     where: 'const plan = lightPlan({...}) | lightPlan3 / lampPlans3 -> <Lit plan at><LampRig ... /></Lit> (src/engine/light)', since: '2026-12-20'},
+  {what: 'T06, the HELD part only: the weight on one leg for a ROBED main person who stands still (never on bare legs: a soldier looked as if he was tipping over; never the swaying "idle")',
+    where: '<LampRig stance={[{at: 0, side: \'l\'}]}>', since: '2026-12-25'},
 ];
 /** built, but NOT in the switch until the owner has seen a sample sheet and said yes */
 export const LAMPSTAND_PENDING: {what: string; task: string}[] = [
-  {what: 'real step length (maxStep 172 or 186 instead of 150) + robe opening over the stride (life.feet, life.robeStride). Planned walks built 2026-12-19 (src/engine/motion/Locomotion.ts), sheet LocomotionTest page 9 = the pick', task: 'T13'},
-  {what: 'pro look shading on characters (ProLook)', task: 'T21'},
-  {what: 'true turnaround: one angle turns head and body from front to profile to back (yaw= on LampRig / Person). Built 2026-12-18, sheet TurnaroundTest; walking in profile and held props in turned views still to build', task: 'T05'},
-  {what: 'bodies that bend: weight on one leg, side bend, chest turn (LampRig stance= / spine=). Built 2026-12-18, sheet SpineBendTest; legs under clothes, seated and lying bodies still to build', task: 'T06'},
-  {what: 'age lines by age (look.face.age) and teeth per person (look.face.teeth). Built 2026-12-19, sheet FaceConversationTest page 3', task: 'T11'},
-  {what: 'the full cast: children by age (LampRig age=), women\'s and girls\' hair (womanLong / braid / bun), lashes, long shawl, bead collar, hem band, patterned cloth, and the casting helper castPerson / castCrowd / castRig (src/characters/Casting.ts). Built 2026-12-19, sheets CastSheet + DesignBible', task: 'T08'},
-  {what: 'proportion bundles (grown 2.8 / adult 3.2 / tall 3.7 heads) and the adult face (LampstandStyle proportion=, adultFace(look)). Built 2026-12-19, sheet ProportionTest', task: 'T07'},
-  {what: 'cloth that behaves: skirt, beard, locks, mantle ends, veil tails and wide sleeves arrive late and settle; fabrics; wet cloth (LampRig cloth=). Built 2026-12-19, sheet ClothTest', task: 'T12'},
-  // top-tier people upgrade, 2026-12-24. One page with a before-and-after picture of each: docs/decisions/PENDING_SWITCHES.md
-  {what: 'eyes that show where they look: the dark eye slides inside its outline and a sliver of eye-white opens on the other side; straight ahead it is the eye of today (LampstandStyle gaze="read"). Built 2026-12-24, sheet PeopleUpgradeSheet', task: 'P1'},
-  {what: 'rest attitudes: free arms rest like a person\'s and never as mirror twins: a hand in front of the thigh, a hand holding the robe, a hand in the fold of the mantle (LampRig rest="natural" / LampstandStyle rest="natural"). Built 2026-12-24, sheet PeopleUpgradeSheet', task: 'P2'},
-  {what: 'a formed shoe: flat sole and rounded toe in place of the dark oval (LampstandStyle shoes="formed"). Built 2026-12-24, sheet PeopleUpgradeSheet', task: 'P3'},
-  {what: 'a formed limb: the arm is one limb with an elbow point, an inner crease, a forearm that swells and tapers, a sleeve whose underside hangs (LampstandStyle limbs="formed"). Built 2026-12-24, sheet PeopleUpgradeSheet', task: 'P4'},
+  // What is still OFF after look stage 1 (2026-12-25), each with its reason. The page for the owner: docs/decisions/PENDING_SWITCHES.md
+  {what: 'PASSED TO THE MOTION STAGE: real step length (maxStep 172 or 186 instead of 150) + robe opening over the stride (life.feet, life.robeStride). It must be picked again on the grown body, whose legs are longer. Sheet LocomotionTest page 9', task: 'T13'},
+  {what: 'PASSED TO THE MOTION STAGE: cloth that behaves (LampRig cloth=). It is a look of movement and has to be judged on a clip. Sheet ClothTest', task: 'T12'},
+  {what: 'OFF: Pro Look. Only its heavier outer line is still offered, and our line is already heavy; its own shading was replaced by the light plan', task: 'T21'},
+  {what: 'OFF, try on ONE new video first: turned bodies (yaw= / bodyYaw= on LampRig), ALWAYS with yawStyle="clean" and only 12 to 30 degrees. It still has drawing faults, and the looks of 2027 are not tested on turned bodies. Sheet TurnaroundTest', task: 'T05'},
+  {what: 'OFF: the swaying "idle" stance, any stance on bare legs, and spine= by hand. (The HELD stance for a robed person is in LAMPSTAND_PER_SHOT.) Sheet SpineBendTest', task: 'T06'},
+  {what: 'OFF: teeth per person (look.face.teeth). Our people are never toothy', task: 'T11'},
+  {what: 'OFF: lashes (a woman with lashes read as a doll, and the lashes as scratches)', task: 'T08'},
+  {what: 'OFF: the "adult" (3.2) and "tall" (3.7 heads) bodies: another channel\'s people. And adultFace(look): the grown face took its place', task: 'T07'},
 ];

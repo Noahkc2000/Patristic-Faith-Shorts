@@ -465,3 +465,37 @@ Apply these four pillars to every animated scene to elevate 2D characters inside
 5. Visual prompts obey the reverence and safety rules (no halo; Christ serene and never comic; the crucifixion in silhouette (2026-12-24: the owner's later rules win, 2026-12-10 and 2026-12-12: the Crucified is drawn in colour, hanging, a rope at each wrist, never graphic; a silhouette only for a far view);
    no graphic violence, no violence against children, no slavery imagery, no mocking image of Christ).
 6. End every list with a top 5 and one line on why; log owner reactions in `docs/engagement_log.md` so later lists improve.
+
+## The people of 2027 (look stage, 2026-12-25): ONE word on every new video
+Every NEW Christian video draws its people inside `<LampstandStyle people="2027">` (src/engine/Lampstand.tsx,
+`LAMPSTAND_PEOPLE_2027`; the list with one line each is `LAMPSTAND_2027`). Finished videos do not say the word and stay as
+they are. Put the word on ONE `<LampstandStyle>` round the WHOLE shot: every `<LampstandStyle>` inside takes it over, also the
+ones that the crowd kit (`crowdChars3`) opens by itself. A crowd outside it stands there with the old big heads and lashes.
+(Inside a 3D set each figure still needs its own `<LampstandStyle>`, as before.) The word turns on:
+- the GROWN BODY (2.8 heads in place of 2.44): a man reads as a man. Never `proportion="adult"` or `"tall"` (another style).
+- the GROWN FACE: brows nearer the eye, a slightly smaller eye, a drawn nose, a jaw, less blush. Brows stay LEVEL: a good
+  person's age comes from the build of the face, never from an angry brow. A woman keeps her smile and some colour.
+  Never also `adultFace(look)`: the grown face took its place.
+- a CHILD (drawn with `age`) keeps the big round storybook head and a child's face, so a child still reads as a child.
+- the CONTACT SHADE: the head's soft shadow on the chest, the belt's shadow, a hem that darkens toward the ground, folds
+  that widen from the belt. No robe folds over a mantle or over armour.
+- JOINED SHOULDERS: no outlined ball at the shoulder; the arm's inner line fades out toward the shoulder. Front view and one
+  cloth only: from behind, on a bare arm, on armour or vestments, and on an arm over a beard, the shoulder keeps its line.
+- arms that HANG like a person's, never as mirror twins (from behind they still hang alike: give that person a job). A hand at the belt (`rest={{attitude: 'gather'}}`) or in the mantle
+  (`'sling'`) is asked for on ONE person of a group, on purpose: when people only stand, a hand at the belt reads as stomach ache.
+- eyes that SHOW where they look, a formed arm, a formed shoe where the legs show, and NO lashes on anyone.
+With it, in the same video:
+- unnamed people are cast with `castPerson` / `castCrowd` and drawn with `castRig2027(p)` (never `castRig`): it gives each man
+  his own hairline, beard outline, width and height from his own seed, and age lines from 58. Plan his walk with the
+  `heightK` that `castRig2027` returns, not with `p.heightK`. A `planCrowd` crowd still draws its men with `castRig` (one
+  fringe): keep those men small, or cast the near ones by hand.
+- every NAMED man of the video's own gets, on his look, a `hairLine` ('high' | 'receding'; 'part' only for later periods and
+  today, it looks modern; none = the full fringe, which reads as a boy's cut, so keep it for the young) and a `beardCut`
+  ('square' | 'round' | 'wisp'; none = the tapered beard). No two men in one shot share both. Holy figures keep their icon
+  hair and beard.
+- a ROBED main person who stands still may take a held stance, shot by shot: `stance={[{at: 0, side: 'l'}]}`. Never on bare
+  legs (a soldier looked as if he was tipping over), never the swaying "idle".
+- frame every shot again: the figure stands as tall as before, but its head is about 13 % smaller and the body about 9 % longer.
+To take one look back on one video: `proportion="storybook"`, `face={false}`, `shade={false}`, `shoulders={false}`,
+`rest={false}`, `gaze={false}`, `limbs={false}`, `shoes={false}`, `lashes`. Still OFF and why:
+docs/decisions/PENDING_SWITCHES.md (top) and docs/RULES_CURRENT.md ("Added 2026-12-25").

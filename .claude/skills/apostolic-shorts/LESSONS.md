@@ -1997,3 +1997,38 @@ and an independent check of each task are in `docs/research/TOPTIER_2026-12/`. T
 - **WHAT A CHAT MAY NOT CHANGE WITHOUT HIS OWN WORD:** hook settings and `CLAUDE.md`. Side sessions may also not write
   skill files. Prepare the text, check it, and put the exact change in front of him (`docs/proposals/`).
 - **NOT PROVEN:** nothing built today is shown to hold a viewer. Only an upload with its numbers can show that.
+
+## The look of the people (stage 1 of the character upgrade, 2026-12-25)
+What was wrong, found by looking at six finished videos at full size:
+1. Our adults were 2.44 heads tall. The lowest figure any studio says reads as an adult is 3 heads. A head wider than the
+   chest reads as a toddler whatever the beard says. (The grown body is 2.8, a step inside our own style, still under 3.)
+2. Every adult had a child's face: brows far above the eye, very large eyes, pink cheeks, a dot nose, no jaw.
+3. Every short-haired man had ONE fringe and every beard ONE outline. Only length and colour changed.
+4. The head was a ball on a box: nothing threw a shadow on anything. The robe's fold lines were drawn over the mantle.
+What was learned while fixing it:
+- A new look is a new WORD, never a changed default. The golden list holds sheets that draw with the defaults, so a changed
+  default fails the golden check and changes finished videos. Even a LIST can be in a golden picture: the sheet
+  LampstandSwitchTest prints how long LAMPSTAND_APPROVED is, so the new looks got a list of their own (LAMPSTAND_2027).
+- Judge a face change close AND at phone size. A change that is clear close can vanish small. The body change is the one
+  that shows small; the face change shows mostly on men with no beard.
+- Lowering the brows AND thickening them made Christ and the Pharisee look stern. Lower only; never thicken; lower less on
+  deep-set eyes.
+- A longer head on a bearded man showed as a sliver of outline past the beard's edge. Lengthen only a face with no beard.
+- A beard's outline must change along its whole side, not only at the tip, or two cuts look the same at phone size.
+- A crowd line-up in black is one black mass. Stand people apart to judge outlines.
+What two blind checks found that I had passed (a reviewer with none of my notes, sides shuffled and unlabelled):
+- A child on the grown body is a shrunken adult. A child keeps the big round head.
+- A hard-edged shadow under the chin is a bib or a stain. Small, soft, light.
+- A black shade on a pale robe is dirt. Pale cloth is shaded with a warm tone.
+- A hand resting at the belt, on a person who only stands, is stomach ache. Arms hang; the belt hand is asked for on purpose.
+- A flat shoe under a long robe is a bar. The formed shoe is for legs that show.
+- A hole cut in an outline leaves a line that stops in mid-air. Fade the line out.
+- A side parting is a modern haircut. Fine age lines at full-figure size are scratches.
+- With less blush AND less smile a woman lost her warmth. Keep the smile.
+What the independent review found after that:
+- A look carried by a style word must be handed DOWN. The crowd kit opens a plain `<LampstandStyle>` round every person, so the
+  crowd kept the old bodies beside a grown main cast. Test a new look on a full street, not only on a row of people.
+- Before a line is taken away, ask what lies under it. The faded shoulder line left a hole where a praying arm lay over a
+  white beard. Test a new look on the story poses (comp `StoryPoseSheet`), not only on people who stand.
+The honest result of the black-shape test: the grown body makes each shape a person, but two robed men standing still
+are still alike. Outline needs a pose, a prop and a height, which the look alone cannot give.
