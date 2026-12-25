@@ -40,6 +40,8 @@ AUX = set('is are was were be been am will would can could shall should may migh
 PREP = set('of to in at for with from by on into onto over under after before about against through out up down off as like than'.split())
 # an OUTCOME word: how it ended. A thumbnail asks; words that tell the end close the very question the picture opens.
 OUTCOME = set('alive survive survived survives lived saved safe unharmed unhurt untouched rescued healed cured risen rose freed escaped escapes won wins defeated beaten died dies dead killed fell fallen falls forgiven spared delivered'.split())
+WINNING = set('won wins defeated beaten'.split())          # who wins is the end of every fight, whoever wrote it
+FIRE_WORDS = set('fire flame flames burn burning burned burnt furnace blaze blazing'.split())
 MACHINE = ('SCREEN', 'SAID')          # words no person wrote FOR the thumbnail
 PICTURE_SMALL = set('close small behind other one two whole low front big little half near left right side top above below under beside dark light dim bright viewer picture shot eye eyes hand hands face man men'.split())
 
@@ -99,9 +101,41 @@ def pack_thumb_words(root, video):
     if not os.path.exists(p): return ''
     md = open(p, encoding='utf-8').read()
     m = re.search(r'^##\s*Thumbnail[^\n]*\n(.*?)(?=^##\s|\Z)', md, re.S | re.M | re.I)
-    if not m: return ''
+    if not m:
+        used = [same_words(w) for w in used_words(root, video)]
+        return next((w for w in pack_thumb_ideas(root, video) if same_words(w) not in used), '')
     c = re.search(r"\b([A-Z][A-Z'’]+(?:[ .,?!]+[A-Z0-9][A-Z0-9'’]*){0,4}[.?!]?)", m.group(1))
     return c.group(1).strip() if c else ''
+
+
+def same_words(w): return ' '.join(re.sub(r'[^A-Z0-9 ]', ' ', (w or '').upper().replace("'", '').replace('\u2019', '')).split())
+
+
+def thumb_paragraph(md):
+    """the pack's bold **Thumbnail:** paragraph, for a page that has no Thumbnail section"""
+    m = re.search(r'^\*\*Thumbnail[^*\n]*\*\*(.*?)(?=\n\s*\n|\Z)', md, re.S | re.M | re.I)
+    return re.sub(r'\s+', ' ', re.sub(r'`[^`]*`', ' ', m.group(1))) if m else ''
+
+
+def quoted_words(text):
+    """every "RUN OF CAPITALS" in quotation marks, one to four words; a slash is a line break on the picture (ONE / SPOT)"""
+    out = []
+    for q in re.findall(r'["\u201c]([^"\u201c\u201d]{3,40})["\u201d]', text):
+        w = ' '.join(q.replace('/', ' ').split())
+        if w == w.upper() and re.search(r'[A-Z]{3}', w) and len(tokens(w)) <= 4 and w not in out: out.append(w)
+    return out
+
+
+def used_words(root, video):
+    """the thumbnail words ALREADY ON THE CHANNEL for another upload of this story: the page says "the first upload's is ...
+    ("ONE / SPOT")". Two uploads with one thumbnail are twins on the channel page."""
+    p = os.path.join(root, 'docs', video or '', 'youtube.md')
+    if not video or not os.path.exists(p): return []
+    md = re.sub(r'\s+', ' ', open(p, encoding='utf-8').read()); out = []
+    for m in re.finditer(r"(?:first|earlier|other|published|last) upload(?:['\u2019]s|'s thumbnail)?(?: thumbnail)? (?:is|has|was|says)\b([^;]{0,160})", md, re.I):
+        for w in quoted_words(m.group(1))[:1]:
+            if w not in out: out.append(w)
+    return out
 
 
 def pack_thumb_ideas(root, video):
@@ -111,7 +145,7 @@ def pack_thumb_ideas(root, video):
     if not video or not os.path.exists(p): return []
     md = open(p, encoding='utf-8').read()
     m = re.search(r'^##\s*Thumbnail[^\n]*\n(.*?)(?=^##\s|\Z)', md, re.S | re.M | re.I)
-    if not m: return []
+    if not m: return quoted_words(thumb_paragraph(md))
     text = re.sub(r'`[^`]*`', ' ', m.group(1)); out = []
     for c in re.finditer(r"(?<![A-Za-z0-9=_/.])([A-Z][A-Z'’]+[.?!]?(?:[ ]+[A-Z0-9][A-Z0-9'’]*[.?!]?){0,3})(?![A-Za-z0-9=_/])", text):
         w = c.group(1).strip(); letters = re.sub(r'[^A-Z]', '', w)
@@ -220,7 +254,7 @@ PROOF_SHARE = 0.75       # ... and at least this share of the best proof it has 
 
 class Story:
     """everything the lab knows about the video apart from its pictures"""
-    def __init__(self, root, video=None, words_path=None, title=None, answer=None, known=None, duration=None):
+    def __init__(self, root, video=None, words_path=None, title=None, answer=None, known=None, duration=None, used=None):
         self.root, self.video = root, video
         self.title, self.title_src = find_title(root, video, title) if (video or title) else ('', 'none')
         self.lab = (read_json(os.path.join(root, 'docs', video, 'hook_lab.json')) or {}) if video else {}
@@ -235,10 +269,15 @@ class Story:
         self.clauses = clauses(self.words); self.sentences = sentences(self.words)
         base = self.lab.get('base_plan') or {}
         self.answer = answer or self.spine.get('answer') or base.get('answer') or self.question_plan.get('answer') or ''
+        self.answer, *also = [x.strip() for x in self.answer.split(';')] if answer else [self.answer]      # --answer "his forehead; between his eyes": the same answer in other words
+        self.answer_also = [x for x in also if x]
+        self.used = used_words(root, video) + [w for w in (used or []) if w]
         self.question = self.spine.get('question') or base.get('question') or self.question_plan.get('ask') or ''
         kn = known or base.get('familiar_named') or ''
         self.known = [k.strip().lower() for k in re.split(r'[,/]| and ', kn) if k.strip()] if isinstance(kn, str) else [str(k).lower() for k in kn]
         self.duration = duration or (self.words[-1]['end'] if self.words else (self.beats[-1]['t1'] if self.beats else 0.0))
+        inside = [w['word'] for a, w in zip(self.words, self.words[1:]) if not re.search(r'[.?!:]["\u201d\u2019\']?$', a['word'])]
+        self.names = {norm(w) for w in tokens(' '.join(inside)) if w[:1].isupper() and len(w) > 2} - SMALL | {norm(w) for w in tokens(base.get('familiar_named') or '') if w[:1].isupper()}      # who the story is about
         self.last_line = self.sentences[-1]['text'] if self.sentences else ''
         self.thumbs = self.lab.get('thumbs') or []
         self.pack_ideas = pack_thumb_ideas(root, video)
@@ -252,7 +291,8 @@ class Story:
             w = (th.get('words') or '').strip()
             if w and key(w) not in [key(o['words']) for o in out]:
                 out.append({'words': w, 'picture': th.get('picture', ''), 'proves': th.get('proves', ''), 'src': 'hook_lab.json', 'pick': False})
-        for n, w in enumerate(getattr(self, 'pack_ideas', []) or []):
+        taken = [same_words(w) for w in self.used]; pack = getattr(self, 'pack_ideas', []) or []
+        for n, w in enumerate(sorted(pack, key=lambda w: same_words(w) in taken)):               # the pick is never what the channel already has
             hit = next((o for o in out if key(o['words']) == key(w)), None)
             if hit is None: hit = {'words': w, 'picture': '', 'proves': '', 'src': 'youtube.md', 'pick': False}; out.append(hit)
             else: hit['src'] = 'hook_lab.json and youtube.md'
@@ -268,6 +308,12 @@ class Story:
         before = [s for s in self.sentences if s['end'] <= t]
         return before[-1]['text'] if before else (self.sentences[0]['text'] if self.sentences else '')
 
+    def speaks_of(self, t, words):
+        """does the story speak of one of these things at second t: in the beat's picture notes, else in what is said within 2.5 s?"""
+        b = beat_at(self.beats, t) or {}
+        text = ' '.join([str(b.get(k, '')) for k in ('seen', 'acting', 'frame0', 'name')] + [w['word'] for w in self.words if w['end'] >= t - PROOF_WINDOW and w['start'] <= t + PROOF_WINDOW])
+        return bool(set(norm(w) for w in tokens(text)) & set(words))
+
     def place(self, t):
         """-> (score 0..1, word, beat) : does a picture from this second ASK the video's question or give its answer away?"""
         b = beat_at(self.beats, t)
@@ -280,6 +326,8 @@ class Story:
             if b['clue']: return 0.85, 'plants a clue or the stake', b
             return 0.70, 'a middle beat', b
         if self.sentences and t >= self.sentences[-1]['start'] - 0.3: return 0.30, 'the last line: a picture from here can give the ending away', None
+        said = self.answer_said()
+        if said is not None and t >= said - 0.5: return 0.45, 'the answer has been said by now: a picture from here can give the ending away', None
         if t > 0.88 * dur: return 0.45, 'the last eighth of the video (the answer usually sits here)', None
         if t < 3.2: return 0.92, 'the hook', None
         return 0.72, 'the middle', None
@@ -303,7 +351,24 @@ class Story:
             late = [s for s in self.sentences if s['start'] >= 0.80 * max(1e-6, self.duration)]
             late += [{'text': b.get('vo', '')} for b in self.beats if b.get('is_answer')] + [{'text': str(self.question_plan.get('last', ''))}]
             if any(len(us & set(units(s['text']))) / len(us) >= 0.67 for s in late): return tell + ' (the video says it at its end)', ''
+        rest = [w for w in ws if w not in OUTCOME]
+        if hit in WINNING: return tell + ' (who wins is the end of the story)', ''
+        if rest and all(w in PRONOUN for w in rest) or any(w in self.names for w in rest): return tell + ' (of the very person the story is about)', ''
         return '', f'an outcome word ({hit.upper()}): check that it opens a question and does not close one'
+
+    def gives_answer(self, text):
+        """do these words hold half of the words that ARE the answer (or of one of the ways it was also written down)? A plain
+        word inside a longer answer word counts (HEAD in "forehead")."""
+        cw = set(content(text)); hold = lambda k: k in cw or any(len(w) >= 4 and k.endswith(w) for w in cw)
+        for a in [self.answer] + self.answer_also:
+            key = answer_key(a)
+            if key and cw and sum(1 for k in key if hold(k)) / len(key) >= 0.5: return True
+        return False
+
+    def answer_said(self):
+        """the second at which the narrator says the answer (first time after 60 % of the video), or None"""
+        key = answer_key(self.answer); dur = max(1e-6, self.duration)
+        return next((w['start'] for w in self.words if key and w['start'] >= 0.6 * dur and set(content(w['word'])) & set(key)), None) if len(key) <= 2 else None
 
     def check_words(self, text, src=None):
         """the standing rules on a thumbnail's words -> (faults, notes). src = where the words come from (GIVEN, PLAN,
@@ -321,8 +386,8 @@ class Story:
         bad = [b for b in BAIT if b in low]
         if bad: faults.append('bait: ' + ', '.join(bad))
         if text.count('!') > 1: faults.append('more than one exclamation mark')
-        key = answer_key(self.answer)
-        if key and cw and sum(1 for w in key if w in cw) / len(key) >= 0.5: faults.append(f'gives the answer away ("{self.answer}")')
+        if same_words(text) in [same_words(w) for w in self.used]: faults.append('already on the channel: another upload of this story has these words on its thumbnail')
+        if self.gives_answer(text): faults.append(f'gives the answer away ("{self.answer}")')
         of, on = self.outcome(text, src)
         if of: faults.append(of)
         if on: notes.append(on)

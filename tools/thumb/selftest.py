@@ -572,7 +572,7 @@ WORD_SETS = ('', 'TELL NO ONE', 'ONE SPOT', 'WHO IS FOURTH?', 'DID IT BURN?')
 @contextlib.contextmanager
 def quick_check(TL, hands=False):
     """the search for crosses and for hands takes most of a check's time: it runs only where crosses or hands are the question"""
-    with swapped(TL.MA, 'find_crosses', lambda *a, **k: []), swapped(TL.MA, 'hands_in', TL.MA.hands_in if hands else (lambda *a, **k: [])): yield
+    with swapped(TL.MA, 'find_crosses', lambda *a, **k: []), swapped(TL.MA, 'find_leaning', lambda *a, **k: []), swapped(TL.MA, 'hands_in', TL.MA.hands_in if hands else (lambda *a, **k: [])): yield
 
 
 def t_layout(T, root, tmp):
@@ -1080,6 +1080,142 @@ def t_with_probe(T, root, tmp):
 
 
 # =============================================================== run ======================================================
+def t_cover(T, root, tmp):
+    """the cover frame: one frame of the video, as it is, to choose in the phone app"""
+    import cv2, numpy as np
+    import thumb_lab as TL
+    from thumb import cover as CV, story as ST, report as RP
+    s = ST.Story(root, VIDEO_NAME); T.ok('cover: the weights add up to 100', sum(CV.WEIGHTS.values()) == 100, sum(CV.WEIGHTS.values()))
+    capt = lambda w: {'role': 'caption', 'text': w, 'box': (300, 1240, 480, 90)}; lab = lambda w, y=300: {'role': 'label', 'text': w, 'box': (300, y, 480, 90)}
+    def strip(*parts):
+        """samples 0.1 s apart. part = (kind of scene, how many, first second, what is different)"""
+        out = []
+        for shot, (kind, n, t0, more) in enumerate(parts):
+            more = dict(more); texts = more.pop('texts', []); luma = more.pop('luma', None); graphics = more.pop('graphics', []); sm, _ = moments(kind, **more)
+            for i in range(n):
+                x = dict(sm[1], t=round(t0 + 0.1 * i, 2), f=int(round((t0 + 0.1 * i) * 30)), shot=shot, people=[dict(q) for q in sm[1]['people']], texts=[dict(q) for q in texts], graphics=graphics); x.pop('_happen', None)
+                if luma: x['luma'] = luma
+                out.append(x)
+        for i, x in enumerate(out): x['q'] = TL.quick_score(x, i, 1080, s, False, None)
+        return out
+    why = lambda **k: CV.refuse(strip(('own', 1, k.pop('t', 2.6), k))[0], s)
+    T.ok('cover: a whole face with open eyes may be the cover', why() == '', why())
+    got = {'eyes shut': why(lid=[1.0, 0, 0]), 'words over the face': why(texts=[capt('X Y') | {'box': (400, 860, 300, 90)}]), 'a verse card': why(graphics=[(100, 100, 800, 800)]), 'the ending': why(t=10.0), 'a shock face': why(m=[18, 0, 16, 0]),
+           'too dark': why(luma=20), 'the head cut by the tiles': why(cy=230, top=80, bottom=380), 'covered': why(face_clear=0.5), 'from behind': why(back=True)}
+    T.ok('cover: each thing that spoils it is refused, by its own reason', all(got.values()) and len(set(got.values())) >= 8, got)
+    a = why(texts=[lab('feeding his enemy')]); b = why(texts=[lab('OUT ALIVE')]); T.ok('cover: words in the picture that hold the answer, or tell how it ends, refuse it', 'answer' in a and 'ends' in b and why(texts=[lab('COLD KITCHEN')]) == '', (a, b))
+    v = [why(cy=c, top=c - 150, bottom=c + 150, look={'head': 'santaCap'}) for c in (330, 420, 500)]; T.ok('cover: the tiles may take the tip of a tall hat, never more of it and never the bare head', v == ['the tiles cut the head', '', ''], v)
+    sm = strip(('rest', 8, 1.0, {}), ('own', 13, 4.2, {}), ('rest', 8, 7.6, {})); picks, ref = CV.pick(sm, s); p = picks[0] if picks else {}
+    T.ok('cover: a picture where something happens wins over a calm face', len(picks) > 1 and p['shot'] == 1 and p['score'] > max(q['score'] for q in picks[1:]), [(q['t'], round(q['score'])) for q in picks])
+    T.ok('cover: it stands in the middle of the stretch that is the same picture, and says from when to when', bool(picks) and near(p['t'], 4.8, 0.11) and near(p['from'], 4.2, 0.01) and near(p['to'], 5.4, 0.01), picks and (p['from'], p['t'], p['to']))
+    T.ok('cover: a reveal scene is never offered, not even as a spare', picks and all(q['shot'] != 2 for q in picks) and ref.get('a picture of the reveal or the ending') == 8, ref)
+    T.ok('cover: the spares come from other scenes, three seconds or more away', len(picks) >= 2 and all(q['shot'] != p['shot'] and abs(q['t'] - p['t']) >= CV.APART for q in picks[1:]), [q['t'] for q in picks])
+    sm = strip(('own', 6, 3.0, {'texts': [lab('COLD PLATE')]}), ('own', 1, 9.9, {})); more = strip(('own', 6, 3.6, {'texts': [lab('SNOW TONIGHT')]}))
+    for x in more: x['shot'] = 0
+    p = CV.pick(sm[:6] + more, s)[0][0]; T.ok('cover: when a label changes in the middle, only the part with one label is the same picture', near(p['to'] - p['from'], 0.5, 0.01) and p['from'] < p['t'] < p['to'], (p['from'], p['t'], p['to'], p['words']))
+    walk = strip(('own', 6, 0.6, {}), ('own', 6, 4.8, {'cx': 380}))
+    for x in walk: x['shot'] = 0
+    got = [[q['t'] for q in CV.pick(z, s)[0]] for z in (walk, strip(('own', 6, 2.4, {}), ('own', 6, 4.4, {'cx': 380})), strip(('own', 6, 0.6, {}), ('own', 6, 4.8, {'cx': 380})))]
+    T.ok('cover: neither a second place in the same shot nor a shot two seconds later is a spare; another shot four seconds away is', [len(z) for z in got] == [1, 1, 2], got)
+    two = strip(('own', 2, 0.0, {}), ('own', 2, 5.0, {})); q = CV.pick(two, s)[0]; pts = {x['t']: x['parts']['hold'] for x in q}
+    T.ok('cover: a short picture at the very start is easy to hit, the same one in the middle is not', q and q[0]['from'] == 0.0 and q[0]['parts']['hold'] == 1.0 and all(v < 0.2 for t, v in pts.items() if t > 1) and 'far left' in q[0]['why'], pts)
+    w = [CV.score(strip(('own', 13, 3.0, {'texts': t})), 6, s)['parts']['words'] for t in ([], [lab('COLD PLATE')], [capt('AND SO HE')], [capt('AND SO HE'), lab('COLD PLATE')], [capt('AND SO HE'), lab('COLD PLATE'), lab('ONE TWO', 420)])]
+    T.ok('cover: no lettering is best, a label next, then a caption, and three texts are worst', w == sorted(w, reverse=True) and len(set(w)) == 5 and w[0] == 1.0, w)
+    cut = [CV.cut_text({'texts': [lab('X', y)]}) for y in (100, 140, 300, 1720, 1800)]; T.ok('cover: a line the tiles cut through is noticed, one they hide or leave whole is not', cut == [True, False, False, True, False], cut)
+    f = lambda y: CV.lettering({'texts': [{'role': 'found', 'text': '', 'box': (300, y, 400, 80)}]}); T.ok('cover: lettering nobody listed is a caption in the caption band and a headline above it', f(1240) == (['...'], [], 0) and f(300) == ([], [], 1), (f(1240), f(300)))
+    none, ref = CV.pick(strip(('own', 5, 3.0, {'lid': [1.0, 0, 0]})), s); L = []; RP.cover_part(L.append, {'cover': {'picks': none, 'refused': ref, 'line': ''}, 'dur': 5, 'out': 'x'})
+    T.ok('cover: when no frame will do, none is named and the page says why', none == [] and sum(ref.values()) == 5 and 'None.' in ' '.join(L) and 'eyes' in ' '.join(L), ref)
+    # repaired after the independent check of 2026-12-24
+    import copy
+    un = {'role': 'found', 'text': '', 'box': (300, 1240, 400, 80)}; say = copy.copy(s); say.used = []
+    def spoken(text, t0=2.2): say.words = [{'word': w, 'start': t0 + 0.2 * i, 'end': t0 + 0.2 * i + 0.18} for i, w in enumerate(text.split())]
+    ask = lambda st, **k: CV.refuse(strip(('own', 1, k.pop('t', 2.6), k))[0], st)
+    spoken('feeding his enemy'); a = ask(say, texts=[un]); far = ask(say, texts=[un], t=5.0); bare = ask(say); spoken('the cold kitchen'); b = ask(say, texts=[un])
+    T.ok('cover: a caption nobody listed is judged by the words spoken there, only there, and only when a caption is seen', 'answer' in a and (far, bare, b) == ('', '', ''), (a, far, bare, b))
+    say.used = ['ONE SPOT']; got = [ask(say, texts=[lab(w)]) for w in ('ONE / SPOT BARE', 'ONE SPOTLESS PLATE', 'SPOT ONE')]
+    T.ok("cover: the words of another upload's thumbnail refuse it, a look-alike does not", 'another upload' in got[0] and got[1:] == ['', ''], got)
+    f = CV.lettering({'texts': [un | {'box': (180, 1327, 200, 30)}]})[0]; T.ok('cover: a row of short strokes in the caption band is not a caption', f == [], f)
+    sm = strip(('own', 6, 3.0, {'texts': [un | {'box': (300, 300, 400, 80)}]})); p = CV.pick(sm, s)[0][0]; T.ok('cover: an unread headline is named as unread', 'did not read' in p['weak'], p['weak'])
+    T.ok('cover: only the face is called whole when the hat was not measured', 'the face whole on every tile' in p['why'], p['why'])
+    sm = strip(('own', 6, 1.0, {}), ('own', 6, 5.0, {'cx': 500})); seen = []
+    q, ref = CV.pick(sm, s, look=lambda i, a, b: (seen.append(i), 'a three-bar cross is in the picture' if sm[i]['shot'] == 0 else '')[1])
+    T.ok('cover: a frame the full-size look refuses is never named, and its whole stretch is left alone', [x['shot'] for x in q] == [1] and sum(1 for i in seen if sm[i]['shot'] == 0) == 1 and ref.get('a three-bar cross is in the picture') == 1, ([x['shot'] for x in q], seen, ref))
+    old = TL.read_frames; pic = face(ground(), 540, 900, 150)
+    try:
+        def look_at(img, **more):
+            z = strip(('own', 6, 3.0, more)); TL.read_frames = lambda video, wanted: {f: img.copy() for f in wanted}; return TL.cover_frame('x', {'samples': z, 'dur': 5.0}, s), z
+        from thumb import marks as MA
+        clean, z = look_at(pic); T.ok('cover: a clean picture passes the full-size look', len(clean['picks']) == 1, clean['refused'])
+        got = [look_at(MA.draw_cross(pic, 60, 300, 260, bars))[0] for bars in (3, 1)]; T.ok('cover: a three-bar cross in the picture refuses it, a plain cross does not', got[0]['picks'] == [] and 'cross' in str(got[0]['refused']) and len(got[1]['picks']) == 1, [g['refused'] for g in got])
+        two, z = look_at(caption(pic.copy(), 'IS ', 1240)[0]); T.ok('cover: a caption of two letters is seen at full size', 'caption' in two['picks'][0]['weak'], two['picks'][0]['weak'])
+        hat = face(ground(), 540, 480, 150); cv2.fillPoly(hat, [np.array([[400, 370], [680, 370], [540, 120]])], (150, 40, 40), cv2.LINE_AA); cv2.ellipse(hat, (540, 400), (165, 90), 0, 180, 360, (150, 40, 40), -1)
+        tall, z = look_at(hat, cy=480, top=330, bottom=630); w = tall['picks'][0]['weak'] if tall['picks'] else str(tall['refused']); T.ok('cover: a hat the tiles cut is measured, and never called whole', 'hat' in w or 'cut the head' in w, w)
+        T.ok('cover: the look leaves the hat heights of the mocks as they were', all('hat_room' not in x['q']['person'] for x in z), [x['q']['person'].get('hat_room') for x in z])
+    finally: TL.read_frames = old
+    # through the command
+    mp4 = os.path.join(tmp, 'cover.mp4'); make_video(mp4); out = os.path.join(tmp, 'cover_out'); code, txt = call_main(TL, root, mp4, '--name', VIDEO_NAME, '--out', out, '--cover'); have = set(os.listdir(out)) if os.path.isdir(out) else set()
+    T.ok('cover: --cover names a frame and writes its picture and its data, no mocks', code == 0 and 'COVER FRAME' in txt and have == {'cover.jpg', 'cover.json'}, (code, sorted(have), txt[-160:] if code else ''))
+    js = json.load(open(os.path.join(out, 'cover.json'), encoding='utf-8')) if 'cover.json' in have else {'picks': []}; im = cv2.imread(os.path.join(out, 'cover.jpg'))
+    T.ok('cover: the frame it names lies inside the video and inside its own stretch', js['picks'] and all(0 <= p['from'] <= p['t'] <= p['to'] <= 6.0 and near(p['f'] / 10, p['t'], 0.06) for p in js['picks']) and im is not None and im.shape[0] > 600, [(p['t'], p['f']) for p in js['picks']])
+    code, txt = call_main(TL, root, mp4, '--name', VIDEO_NAME, '--out', out, '--top', '1'); body = open(os.path.join(root, 'docs', VIDEO_NAME, 'thumb_lab.md'), encoding='utf-8').read()
+    T.ok('cover: the page names it before the mocks, with the time, the steps in the app and the source', code == 0 and 0 < body.find('## THE COVER FRAME') < body.find('## 1 · ') and f"**Stop at {CV.clock(js['picks'][0]['t'])}**" in body and all(st in body for st in CV.STEPS) and CV.SOURCE in body, code or 'all there')
+
+
+def t_more(T, root, tmp):
+    """what the third round added: words already on the channel, who wins, the answer in other words, fire, twins in seats, a head under the words, a leaning cross"""
+    import cv2, numpy as np
+    import thumb_lab as TL
+    from thumb import story as ST, happen as HP, marks as MA
+    r = os.path.join(tmp, 'again'); d = os.path.join(r, 'docs', 'v'); os.makedirs(d)
+    with open(os.path.join(d, 'youtube.md'), 'w', encoding='utf-8') as f: f.write('# Upload\n\n**Title:** x\n\n**Thumbnail:** not a twin of the old one:\nthe first upload\'s is out/a.png ("ONE / SPOT"); this time take\nthe new frame with the words "125 LB. / MISSED." or no words.\n\nLater text "NEVER READ".\n')
+    with open(os.path.join(d, 'hook_lab.json'), 'w', encoding='utf-8') as f: json.dump({'thumbs': [{'words': 'ONE SPOT', 'picture': 'x', 'proves': 'y'}], 'base_plan': {'familiar_named': 'Goliath', 'answer': 'left one spot bare: his forehead'}}, f)
+    s = ST.Story(r, 'v'); ids = [(i['words'], i['pick']) for i in s.ideas()]; fl = lambda st, w, src='PLAN': ' '.join(st.check_words(w, src)[0])
+    T.ok("used: the page's own note says what the first upload's thumbnail says", s.used == ['ONE SPOT'], s.used)
+    T.ok('used: those words are refused, whoever asks for them', 'already on the channel' in fl(s, 'ONE SPOT') and 'already on the channel' in fl(s, 'One spot.', 'GIVEN') and 'already' not in fl(s, 'NO ARMOR'), fl(s, 'ONE SPOT'))
+    T.ok("used: the plan's pick moves to the words that are still free, read from the bold paragraph", ids[0] == ('125 LB. MISSED.', True) and [p for _, p in ids].count(True) == 1 and not any('NEVER' in w for w, _ in ids) and ST.pack_thumb_words(r, 'v') == '125 LB. MISSED.', ids)
+    T.ok('used: words can be named by hand too', 'already' in fl(ST.Story(r, 'v', used=['NO ARMOR']), 'NO ARMOR'))
+    v = {w: fl(s, w) for w in ('DAVID WINS', 'GOLIATH FELL', 'THEY SURVIVED', 'SOLDIERS DIED', 'GOLIATH FELL?', 'WHO WON?')}
+    T.ok('ending: who wins, and what became of the very person the story is about, fail; the fate of others and a question do not', [bool(v[w]) for w in v] == [True, True, True, False, False, False], v)
+    a = ST.Story(r, 'v', answer='left one spot bare: his forehead; between his eyes')
+    T.ok('answer: the same answer in other words is refused, and so is a plain word inside it', all('answer' in fl(a, w) for w in ('HIS FOREHEAD', 'BETWEEN HIS EYES', 'HIT HIS HEAD')) and 'answer' not in fl(s, 'BETWEEN HIS EYES') and not fl(a, 'NO ARMOR'), (fl(a, 'BETWEEN HIS EYES'), fl(a, 'HIT HIS HEAD')))
+    b = ST.Story(r, 'v'); b.words = [{'word': w, 'start': float(i), 'end': i + 0.5} for i, w in enumerate('One stone . . . . . hit his forehead . .'.split())]; b.duration = 12.0; b.sentences = []
+    v = [b.place(t)[0] for t in (5.0, 8.0, 9.2)]; T.ok('place: with no beat sheet, a picture from after the answer is spoken counts as the ending', v[0] > 0.6 and v[1] > 0.6 and v[2] < 0.5, v)
+    # fire
+    story = ST.Story(root, VIDEO_NAME); rng = np.random.default_rng(4)
+    def fire(hot=True, moves=True):
+        out = []; pt = rng.integers(0, 1000, (60, 2))
+        for i in range(5):
+            fr = np.zeros((1920, 1080, 3), np.uint8); fr[:] = (40, 150, 235) if hot else (150, 120, 70)
+            for n, (x, y) in enumerate(pt): cv2.circle(fr, (int(x * 1.08), int((y * 1.92 - (45 * i * (1 + n % 3) if moves else 0)) % 1920)), 46, (60, 205, 250) if hot else (190, 160, 110), -1, cv2.LINE_AA)
+            fr = face(fr, 540, 900, 200); sm = cv2.resize(fr, (270, 480), interpolation=cv2.INTER_AREA); g = cv2.cvtColor(sm, cv2.COLOR_BGR2GRAY)
+            out.append({'f': 3 * i, 't': 2.4 + 0.1 * i, 'small': sm, 'gray': g, 'people': [person_at(540, 900, 200)], 'texts': [], 'graphics': [], 'luma': float(g.mean()), 'range': 120.0, 'diff': 0.0, 'shot': 0})
+        return out
+    v = {k: round(HP.fire_round(fire(*k), 2, person_at(540, 900, 200))[0], 2) for k in ((True, True), (True, False), (False, True))}
+    T.ok('fire: flame-coloured ground that moves is fire; a still wall of that colour is not, nor is moving water', v[(True, True)] > 0.7 and v[(True, False)] == v[(False, True)] == 0, v)
+    sm = fire(); q = [TL.quick_score(sm[2], 2, 1080, story, False, sm)]; story.words = story.words + [{'word': 'fire', 'start': 2.5, 'end': 2.8}]; q.append(TL.quick_score(sm[2], 2, 1080, story, False, sm))
+    T.ok('fire: it counts as something that happens only where the story speaks of fire', TL.event_group(q[0]) == 'rest' and TL.event_group(q[1]) == 'fire' and q[1]['quick'] > q[0]['quick'] + 8, [(x['event_word'], round(x['quick'], 1)) for x in q])
+    # another head under the words
+    who = person_at(540, 1100, 200); king = lambda y: person_at(700, y, 150, rid='b'); line = [{'box': (300, 300, 480, 150)}]
+    under = lambda y: TL.head_under_words({'person': who, 'people': [who, king(y)], 'info': {'reframe': {'x0': 0, 'y0': 0, 'k': 1.0}, 'plan': {'lines': line}}})
+    T.ok("layout: another person's head under the words is noticed, one that stands clear is not", under(420) > 0.05 and under(900) == 0 and TL.head_under_words({'person': who, 'people': [who], 'info': {'reframe': {'x0': 0, 'y0': 0, 'k': 1.0}, 'plan': {'lines': line}}}) == 0, (round(under(420), 2), under(900)))
+    # two seats, one person doing one thing
+    bits = np.random.default_rng(9)
+    c = lambda n, score, t, robe, words: {'n': n, 'score': float(score), 't': float(t), 'shot': n, 'beat': None, 'hash': bits.integers(0, 2, 64).astype(bool), 'kind': 'thing', 'q': {'place': 1.0}, 'shown': [(words, 1.0, 'why')], 'red_mark': False, 'top_cut': False,
+                                          'graphic_share': 0.0, 'fill': 0.0, 'half': 0, 'person': {'id': None, 'look': {'robe': robe, 'beard': 'none', 'skin': 's'}}}
+    tb = {'NO ARMOR': {'faults': []}, 'WHO KNEW': {'faults': []}}; v = [[x['n'] for x in TL.pick_six(cs, 6, tb)] for cs in ([c(0, 90, 10, 'a', 'NO ARMOR'), c(1, 80, 40, 'a', 'WHO KNEW')], [c(0, 90, 10, 'a', 'NO ARMOR'), c(1, 80, 40, 'a', 'WHO KNEW'), c(2, 60, 70, 'b', 'WHO KNEW')])]
+    T.ok('pick: two ideas never seat one person doing one thing twice; the second idea takes another moment that shows it', v == [[0], [0, 2]], v)
+    air = lambda n, score, t, kind, ek, robe='a': dict(c(n, score, t, robe, 'x'), kind=kind, q={'place': 1.0, 'event_kind': ek}, shown=[])
+    v = [[x['n'] for x in TL.pick_six(cs, 6, {})] for cs in ([air(0, 90, 1, 'thing', 'thing'), air(1, 88, 9, 'gesture', 'thing')], [air(0, 90, 1, 'thing', 'thing'), air(1, 88, 9, 'gesture', 'own_hand')], [air(0, 90, 1, 'thing', 'thing'), air(1, 88, 9, 'gesture', 'thing', 'b')])]
+    T.ok('pick: a thing in the air beside one person twice is one idea, even when the second was weak; a real gesture, or another person, is not', v == [[0], [0, 1], [0, 1]], v)
+    # a cross that leans
+    base = cv2.imread(os.path.join(tmp, 'mid.png')); base = base if base is not None else ground()
+    def lean(deg, bars):
+        big = MA.draw_cross(base, 200, 500, 180, bars); m = np.zeros((1920, 1080), np.uint8); m[485:695, 185:325] = 255; M = cv2.getRotationMatrix2D((254, 590), deg, 1.0)
+        return np.where(cv2.warpAffine(m, M, (1080, 1920))[:, :, None] > 128, cv2.warpAffine(big, M, (1080, 1920)), base)
+    v = [MA.find_leaning(lean(7, 3)), MA.find_leaning(lean(-12, 3)), MA.find_leaning(lean(7, 1)), MA.find_leaning(base)]
+    T.ok('cross: a three-bar cross that leans is found, near its place; a plain leaning cross and an empty picture give nothing', all(len(x) == 1 and abs(x[0]['box'][0] - 200) < 60 and abs(x[0]['lean'] - want) <= 3 for x, want in zip(v, (7, -12))) and v[2] == v[3] == [], [[(q['lean'], round(q['box'][0])) for q in x] for x in v])
+
+
 def run():
     t0 = time.time(); T = Tally(); project = os.path.dirname(TOOLS)
     print('THUMBNAIL LAB SELF-TEST (own drawings only)')
@@ -1106,6 +1242,8 @@ def run():
         T.section('words for the chosen', t_give, root)
         T.section('watching a small video', t_watch, root, tmp)
         T.section('watching it with a probe', t_with_probe, root, tmp)
+        T.section('the cover frame', t_cover, root, tmp)
+        T.section('used words, endings, fire, seats, a leaning cross', t_more, root, tmp)
     T.ok('nothing was written into the project', not os.path.exists(os.path.join(project, 'docs', VIDEO_NAME)) and not os.path.exists(os.path.join(project, 'out', 'thumb', VIDEO_NAME)))
     bad = [n for n, c in T.rows if not c]
     if T.open:

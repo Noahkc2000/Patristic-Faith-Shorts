@@ -9,7 +9,13 @@ finished thumbnail. Skill: .claude/skills/thumbnail-lab/SKILL.md. Standard: .cla
       reads   the video; the probe (exact heads, lids, mouths, hands, camera, kit texts); the word timings; and from
               docs/<video>/: hook_lab.json (the thumbnail ideas, who is known, the answer), question.json (the guess, the
               last line), beats.md, youtube.md (the title and the pack's own thumbnail words)
-      writes  docs/<video>/thumb_lab.md and, in out/thumb/<video>/: contact.jpg, frames.jpg, grid.png, NN_mock.jpg, NN_surfaces.png
+      writes  docs/<video>/thumb_lab.md and, in out/thumb/<video>/: contact.jpg, frames.jpg, grid.png, cover.jpg, NN_mock.jpg, NN_surfaces.png
+      The page names THE COVER FRAME first: the one frame of the video, as it is, to choose in the YouTube phone app when no
+      thumbnail has been drawn (tools/thumb/cover.py): its time, how long the picture stays the same, the reason, two spares.
+      --cover                 only that: prints it and writes cover.jpg and cover.json, no mocks, no page
+      --used "ONE SPOT|..."   words already on the channel for another upload of this story: they are refused. Also read from
+                              youtube.md, where it says: the first upload's is ... ("ONE / SPOT")
+      --answer "his forehead; between his eyes"   after a semicolon: the same answer in other words, refused as well
   CHECK A FINISHED THUMBNAIL
     python tools/thumb_lab.py --check <thumb.png> --name <video> [--words "TELL NO ONE"] [--title "..."] [--sheet out.png] [--no-write]
                               [--keep "the gift:300,1180,160,200"] [--accept "K12=the cross is a plain one in the scene"]
@@ -44,13 +50,14 @@ try: sys.stdout.reconfigure(encoding='utf-8')
 except Exception: pass
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from thumb import probe as P, faces as F, letters as LT, measure as ME, story as ST, mock as MK, surfaces as SF, report as RP, layout as LY, happen as HP, marks as MA, evidence as EV   # noqa: E402
+from thumb import probe as P, faces as F, letters as LT, measure as ME, story as ST, mock as MK, surfaces as SF, report as RP, layout as LY, happen as HP, marks as MA, evidence as EV, cover as CV   # noqa: E402
 
 W, H = 1080, 1920
 WEIGHTS = {'event': 20, 'figure': 16, 'eyes': 12, 'ground': 10, 'story': 10, 'one': 6, 'clean': 6, 'surfaces': 6, 'clutter': 5, 'colour': 5, 'held': 4}
 REST = 0.30               # under this much 'event' the picture is a resting face with idle hands (our guess)
 LOOKS_AT = 0.85           # a three-quarter face whose eyes are on the thing that happens counts this much as 'eyes' (on the viewer = 1; our guess)
 HAPPENS_MIN = 0.6         # a thing found moving beside the head counts from here: on three videos 22 of 23 such finds were real, under it most were not
+IN_FIRE = 0.75             # a face with living fire all round it counts this much as 'something happens' (a hand at the face = 1; our guess)
 FILL_MAX = 0.30           # a mock whose visible middle is this much filled-in edge is not proposed while others remain (our guess)
 HEADWEAR_WORDS = {'santaCap': 'a red cap', 'crown': 'a crown', 'turban': 'a turban', 'phrygian': 'a soft cap', 'klobuk': 'a monk\'s hat'}
 
@@ -283,18 +290,22 @@ def event_group(q):
     if kind == 'face': return 'feeling'
     if kind == 'own_hand': return 'hand_at_face' if q.get('gest_k', 0) >= 1.0 else 'gesture'
     if kind == 'thing' and k < 0.8: return 'gesture'
-    return kind
+    return kind                                             # 'fire' too: a calm man inside a fire is a picture of its own
 
 
-def happening(samples, i, p, ppl):
+def happening(samples, i, p, ppl, story=None):
     """WHAT HAPPENS in the picture -> (k 0..1, word, kind, box in frame px or None). kind: 'own_hand' (the person's own
     hand at the face, raised, or holding), 'other_hand' (another person's hand at the head), 'thing' (a thing in the air,
-    or one that has just come beside the head), 'face' (lids or mouth doing something), 'rest' (a resting face, idle hands)"""
+    or one that has just come beside the head), 'fire' (living fire all round the head, at a moment where the story speaks
+    of fire), 'face' (lids or mouth doing something), 'rest' (a resting face, idle hands)"""
     gest_k, gest_word = P.gesture(p); feel_k, feel_word = P.feeling(p)
     best = (gest_k, gest_word, 'own_hand', None) if gest_k > 0 else (0.0, '', 'rest', None)
     if samples is not None and not p.get('nobody'):
         h = HP.what_happens(samples, i, p, ppl)
         if h['k'] >= HAPPENS_MIN and h['k'] > best[0]: best = (h['k'], h['word'], h['kind'], h['box'])
+    if story is not None and samples is not None and not p.get('nobody') and best[0] < IN_FIRE and story.speaks_of(samples[i]['t'], ST.FIRE_WORDS):
+        k = IN_FIRE * HP.fire_round(samples, i, p)[0]
+        if k > best[0]: best = (k, 'fire all round the head', 'fire', None)
     if 0.5 * feel_k > best[0]: best = (0.5 * feel_k, feel_word, 'face', None)
     if best[0] < REST: best = (best[0], 'a resting face, idle hands', 'rest', None)
     return best
@@ -326,7 +337,7 @@ def quick_score(s, i, W_, story, any_ids, samples=None):
     card = any(t['role'] == 'verse' for t in s['texts'])
     clean_s = 0.25 if over > 0.12 else 0.55 if (over > 0.02 or card or s['graphics']) else 1.0
     shock = P.shock_face(p)
-    ev_k, ev_word, ev_kind, ev_box = happening(samples, i, p, ppl)
+    ev_k, ev_word, ev_kind, ev_box = happening(samples, i, p, ppl, story)
     if shock: ev_k, ev_kind = 0.0, 'rest'
     if ev_box is not None and ev_kind in ('thing', 'other_hand') and ev_k >= HAPPENS_MIN and tw < LOOKS_AT and tw >= 0.35 and p.get('eye_dx') is not None:
         ex = ev_box[0] + ev_box[2] / 2 - p['cx']        # a three-quarter face that looks AT the thing that happens is not looking away
@@ -356,6 +367,18 @@ def describe(person, q):
     return ', '.join(bits) if bits else 'a figure the probe does not name'
 
 
+def head_under_words(cand):
+    """does ANOTHER person's head lie under the mock's words? -> the share of the words' box it fills. The layout only knows
+    the main head: the king's hat behind WHO IS FOURTH? was seen by a reader, not by the tool."""
+    rf, lines = cand['info']['reframe'], cand['info']['plan'].get('lines') or []; worst = 0.0
+    for q in cand['people']:
+        if q is cand['person'] or q['rx'] < 0.3 * cand['person']['rx']: continue
+        x0, x1 = [(q['cx'] + s * q['rx'] - rf['x0']) * rf['k'] for s in (-1, 1)]; y0, y1 = [(v - rf['y0']) * rf['k'] for v in (MK.head_top(q), q['cy'] + q['rx'])]
+        for L in lines:
+            x, y, w, h = L['box']; over = max(0.0, min(x + w, x1) - max(x, x0)) * max(0.0, min(y + h, y1) - max(y, y0)) / max(1.0, w * h); worst = max(worst, over)
+    return worst
+
+
 def full_score(cand, story, any_ids):
     """everything, after the mock is made. Fills cand['rows'], cand['score'], the reasons and the warnings."""
     q = cand['q']; p = cand['person']; info = cand['info']; pic0 = cand['plain']; hd = info['head']; PL = info['plan']
@@ -380,7 +403,8 @@ def full_score(cand, story, any_ids):
     clean *= 1 - ramp(gfx, 0.0, 0.35)
     fill, half = rf['fill'], rf['half']                       # the mock had to invent this share of what the tiles show; another head is cut in half by the edge
     clean *= (1 - 0.5 * ramp(fill, 0.03, FILL_MAX)) * (0.5 if half else 1.0)
-    cand['fill'] = fill; cand['half'] = half
+    cand['fill'] = fill; cand['half'] = half; cand['under_words'] = head_under_words(cand)
+    if cand['under_words'] > 0.05: clean *= 0.5
     cand['top_cut'] = MK.head_top(q['person']) < -0.06 * q['person']['rx']
     cand['red_mark'] = ME.red_ring_or_arrow(info['plain']) > ME.RED_MARK
     # the surfaces: the layout's own rows, from the very rules --check uses (layout.judge)
@@ -442,6 +466,7 @@ def full_score(cand, story, any_ids):
     if clutter < 0.35: watch.append('a busy picture: simplify')
     if q['others'] >= 2: watch.append(f"{q['others'] + 1} heads: one face is stronger")
     if half: watch.append('another head is cut in half by the edge of the picture: the builder leaves that person out or brings them in whole')
+    if cand['under_words'] > 0.05: watch.append("another person's head or hat lies under the words: the builder moves that person down, aside or out")
     if on_head > 0.02: watch.append('text is baked over the subject in the video frame (the builder draws without it)')
     if rf['zoom'] > 2.4: watch.append(f"the face is small in the video (the mock is blown up {rf['zoom']:.1f}x and soft): judge the idea, not the sharpness")
     if trouble_all: watch.append('surface trouble: ' + '; '.join(trouble_all))
@@ -654,7 +679,8 @@ ENDING = 0.35            # story.place at or under this = a picture of the endin
 
 def twins(c, d):
     """the same person doing the same kind of thing (two resting faces of one person are that). With no probe nobody can be told apart."""
-    return c['person'].get('by') != 'eyes' and same_person(c['person'], d['person']) and c['kind'] == d['kind']
+    air = all((x.get('q') or {}).get('event_kind') == 'thing' for x in (c, d))      # a stone beside the head twice is one idea, also when one of them was too weak to be called more than a gesture
+    return c['person'].get('by') != 'eyes' and same_person(c['person'], d['person']) and (c['kind'] == d['kind'] or air)
 
 
 def pick_six(cands, top=6, table=None):
@@ -688,7 +714,7 @@ def pick_six(cands, top=6, table=None):
         shows = [c for c in cands if not inn(c) and any(word_key(x) == word_key(w) for x, _, _ in c['shown'])]
         shows = [c for c in shows if c['q']['place'] > ENDING] or shows
         shows.sort(key=lambda c: (-max(m for x, m, _ in c['shown'] if word_key(x) == word_key(w)), -c['score']))
-        c = next((c for c in shows if not bad(c) and not same_scene(c)), None)
+        c = next((c for c in shows if not bad(c) and not same_scene(c) and not any(twins(c, d) for d in chosen)), None)      # two ideas never bring in one person doing one thing twice
         if c is not None: c['seat'] = w; chosen.append(c)
     for level in (0, 1, 2):                                  # B
         if level == 2 and len(chosen) >= 3: break            # the loosest limits only for a video that has almost nothing to offer
@@ -747,13 +773,52 @@ def assign_words(order, table):
     return taken
 
 
-def propose(video, story, pr=None, step=None, top=6, pool=18, log=print, try_words=None):
-    wd = watch(video, pr, step, log)
+def split_bar(text): return [w.strip() for w in (text or '').split('|') if w.strip()]
+
+
+def judge_samples(wd, story):
+    """who is who and the quick score of every sample, kept in the samples; -> does the probe name anybody?"""
     samples = wd['samples']
     any_ids = any(q.get('id') for s in samples for q in s['people'])
     wd['cast'] = cast_table(samples, story.known, wd['step'] / wd['fps'])
     wd['known_found'] = any(q.get('known') for s in samples for q in s['people']); wd['any_ids'] = any_ids
     for i, s in enumerate(samples): s['q'] = quick_score(s, i, W, story, any_ids, samples)
+    return any_ids
+
+
+def cover_look(video, samples):
+    """the full-size look at a frame about to be named as the cover (thumb/cover.py, pick) -> look(i, a, b)"""
+    def look(i, a, b):
+        some = sorted({i} | {a + round((b - a) * k / 4) for k in range(5)}); frames = read_frames(video, [samples[k]['f'] for k in some]); s = samples[i]; fr = frames.get(s['f'])
+        if fr is None: return 'the frame could not be read'
+        some = [k for k in some if samples[k]['f'] in frames]
+        if [c for c in MA.find_crosses(fr) if c['bars'] == 3] or MA.find_leaning(fr): return 'a three-bar cross is in the picture'
+        head = lambda n: samples[n]['q']['person']; near = lambda n: [tuple(t['box']) for t in samples[n].get('texts') or [] if t.get('box')] + [tuple(L['box']) for L in LT.find_lines(frames[samples[n]['f']])]
+        room = F.typical_room([F.hat_room(frames[samples[n]['f']], head(n), near(n)) for n in some])      # one stretch is one person, with or without a probe (hat_rooms needs clothes or an id)
+        if room is not None: s['q']['person']['hat_room'] = room
+        k = 1080.0 / fr.shape[1]
+        lines = [{'role': 'found', 'text': '', 'box': tuple(v * k for v in L['box'])} for L in LT.find_lines(fr)]
+        real = {tuple(v * k for v in L['box']) for L in real_lines(LT.find_lines(fr))}; mid = lambda b: abs(b[0] + b[2] / 2 - CV.CAPTION_X) < 70
+        s['texts'] = merge_texts(s.get('texts') or [], [t for t in lines if CV.in_caption_band(t['box']) and (t['box'] in real or mid(t['box']))])      # IS, two letters alone, is a caption too, where captions stand (two lion's eyes are not)
+        return ''
+    return look
+
+
+def cover_frame(video, wd, story, path=None):
+    """the cover frame and its spares (thumb/cover.py) -> {'picks', 'refused', 'line'}; draws cover.jpg when path is given"""
+    samples = wd['samples']; heads = [s['q']['person'] for s in samples if s['q'].get('person')]; kept = [(p, p.pop('hat_room', None)) for p in heads]      # measured afresh: --cover alone and the full run must name the same frame
+    picks, refused = CV.pick(samples, story, look=cover_look(video, samples))
+    for p, room in kept:
+        if room is not None: p['hat_room'] = room
+        else: p.pop('hat_room', None)
+    out = {'picks': picks, 'refused': refused, 'line': CV.one_line(picks[0], wd['dur']) if picks else ''}
+    if picks and path: CV.sheet(picks, read_frames(video, [p['f'] for p in picks]), story.title, path)
+    return out
+
+
+def propose(video, story, pr=None, step=None, top=6, pool=18, log=print, try_words=None):
+    wd = watch(video, pr, step, log)
+    samples = wd['samples']; any_ids = judge_samples(wd, story)
     # the best one or two samples of every shot, at least 1.2 s apart
     by_shot = {}
     for i, s in enumerate(samples):
@@ -917,12 +982,12 @@ def check_image(path, story, words=None, sheet=None, quiet=False, keep=(), accep
     red = ME.red_ring_or_arrow(full)
     if red > ME.RED_MARK: add('WARN', 'K11', f'thin strokes of pure red cover {red * 100:.1f} % of the picture: is that a ring or an arrow? (the standard forbids both)')
     # K12 the three-bar cross (the channel's rule since 2026-12-05: no Orthodox cross on a thumbnail)
-    three = [c for c in MA.find_crosses(full) if c['bars'] == 3]; facts['crosses'] = three
+    three = [c for c in MA.find_crosses(full) if c['bars'] == 3] or MA.find_leaning(full); facts['crosses'] = three
     if three:
         where = '; '.join(f"x {c['box'][0]:.0f}, y {c['box'][1]:.0f}, {c['box'][3]:.0f} px tall" for c in three[:3])
         if accept and accept.get('K12'): add('WARN', 'K12', f"a three-bar cross was found ({where}) and ACCEPTED by a person: {accept['K12']}")
         else: add('FAIL', 'K12', f"a three-bar cross is drawn in the picture ({where}): the channel's rule is no Orthodox cross on a thumbnail. If the finder is wrong, say why with --accept \"K12=...\"")
-    else: add('PASS', 'K12', 'no three-bar cross found (a cross that leans, is shaded or is under about 60 px tall can be missed: look)')
+    else: add('PASS', 'K12', 'no three-bar cross found (one that is shaded, half covered or under about 60 px tall can be missed: look)')
     if sheet:
         MK.surface_sheet(full, story.title, 2.0, header='CHECK · ' + os.path.basename(path)).save(sheet)
     return rows, facts
@@ -1050,6 +1115,20 @@ def calibrate(pairs):
 
 
 # =============================================================== 7. MAIN ====================================================
+def save_cover(cover, path, video):
+    keep = ('t', 'f', 'score', 'from', 'to', 'hold', 'why', 'weak', 'words', 'said')
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump({'video': os.path.basename(video), 'pick': cover['line'], 'picks': [{k: (round(p[k], 2) if isinstance(p[k], float) else p[k]) for k in keep} for p in cover['picks']], 'refused': cover['refused']}, f, indent=1)
+
+
+def print_cover(cover, out):
+    if not cover['picks']: print('  COVER FRAME: none. ' + (', '.join(f'{n} x {k}' for k, n in cover['refused'].items()) or 'no frames')); return
+    print('  COVER FRAME (for the phone app, when no thumbnail is drawn): ' + cover['line'])
+    if cover['picks'][0]['weak']: print('       weak: ' + cover['picks'][0]['weak'])
+    for p in cover['picks'][1:]: print(f"       spare: {CV.clock(p['t'])} (frame {p['f']}, score {p['score']:.0f} against {cover['picks'][0]['score']:.0f})" + (': ' + p['weak'] if p['weak'] else ''))
+    print(f'       look at it: {out}/cover.jpg')
+
+
 def run_watch(a):
     import cv2
     video = a.video
@@ -1063,12 +1142,17 @@ def run_watch(a):
             pr = None; probe_note = f'`{a.probe}` was given but does not match this file; the picture was used'
         else:
             probe_note = f"`{a.probe}`" + (f" (agrees with the picture at {agree * 100:.0f} % of {tries} checked faces)" if agree is not None else '') + ('' if P.has_cams(pr) else '; it records no 3D camera') + ('' if P.has_texts(pr) else '; it records no kit texts (text found by its outlined letters)')
-    story = ST.Story(ROOT, name, a.timings, a.title, a.answer, a.known)
+    story = ST.Story(ROOT, name, a.timings, a.title, a.answer, a.known, used=split_bar(a.used))
     out = a.out or os.path.join('out', 'thumb', name); os.makedirs(os.path.join(ROOT, out) if not os.path.isabs(out) else out, exist_ok=True)
     outp = os.path.join(ROOT, out) if not os.path.isabs(out) else out
-    try_words = [w.strip() for w in a.try_words.split('|') if w.strip()] if a.try_words else None
+    if a.cover:
+        wd = watch(video, pr, a.step); judge_samples(wd, story); cover = cover_frame(video, wd, story, os.path.join(outp, 'cover.jpg'))
+        save_cover(cover, os.path.join(outp, 'cover.json'), video); print(f"THUMB LAB: {name} · {wd['dur']:.1f} s · {len(wd['samples'])} frames looked at\n  probe: {probe_note}"); print_cover(cover, out)
+        return 0 if cover['picks'] else 1
+    try_words = split_bar(a.try_words) or None
     chosen, cands, wd = propose(video, story, pr, a.step, a.top, try_words=try_words)
     if not chosen: print('THUMB LAB: no usable moment found'); return 1
+    cover = cover_frame(video, wd, story, os.path.join(outp, 'cover.jpg')); save_cover(cover, os.path.join(outp, 'cover.json'), video)
     comp = pr.get('comp') if pr else None
     who = ', '.join(('the figure in robe ' + k.upper()) if k.startswith('#') else k for k in story.known)
     if wd['known_found']: known_note = f"The figure viewers know: {who}. A moment with that figure gets 8 points for it."
@@ -1088,7 +1172,7 @@ def run_watch(a):
         cv2.imwrite(os.path.join(outp, f'{i + 1:02d}_mock.jpg'), c['mock'], [cv2.IMWRITE_JPEG_QUALITY, 92])
         MK.surface_sheet(c['mock'], story.title, 2.0, header=f"{i + 1} · {c['t']:.1f} s · {c['words'] or 'no words'}").save(os.path.join(outp, f'{i + 1:02d}_surfaces.png'))
     meta = {'date': datetime.date.today().isoformat(), 'video': os.path.relpath(video, ROOT).replace('\\', '/') if os.path.isabs(video) else video.replace('\\', '/'), 'dur': wd['dur'], 'probe_note': probe_note, 'out': out.replace('\\', '/'),
-            'command': 'python tools/thumb_lab.py ' + ' '.join('"' + x + '"' if ' ' in x or '|' in x else x for x in sys.argv[1:]).replace('\\', '/'), 'known_note': known_note, 'cast': wd['cast'], 'ideas': wd['ideas'],
+            'command': 'python tools/thumb_lab.py ' + ' '.join('"' + x + '"' if ' ' in x or '|' in x or '#' in x else x for x in sys.argv[1:]).replace('\\', '/'), 'known_note': known_note, 'cast': wd['cast'], 'ideas': wd['ideas'], 'cover': cover,
             'fewer': (f"Only {len(chosen)} of the {len(cands)} scored moments are proposed, not {a.top}. The others were left out on purpose: the same person doing the same thing as a picture above, "
                       "the calm version of a picture above, a picture of the ending, a near copy, a frame with the video's own red ring or graphic, or (from the fourth on) a moment scoring under 85 % of the best one. Fewer is better than twins or fillers.") if len(chosen) < a.top else ''}
     if not a.no_md and story.video and os.path.isdir(os.path.join(ROOT, 'docs', story.video)):
@@ -1105,6 +1189,7 @@ def run_watch(a):
     print('  ' + known_note)
     for w, v in wd['ideas'].items():
         print(f"  idea \"{w}\" ({v['src']}{', the pick' if v['pick'] else ''}): shown best {v['best']:.2f}" + (f" at {v['at']:.1f} s" if v['at'] is not None else '') + (f"; drawn at {v['placed']}" if v['placed'] else '; drawn nowhere') + (' · FAILS the rules: ' + '; '.join(v['faults']) if v['faults'] else ''))
+    print_cover(cover, out)
     if len(chosen) < a.top: print(f"  {len(chosen)} moment(s) proposed, not {a.top}: the others were twins or calm copies of these, pictures of the ending, or scored under 85 % of the best")
     for i, c in enumerate(chosen):
         print(f"  {i + 1}. {c['t']:5.1f} s  score {c['score']:5.1f}  {c['words'] or '(no words)':18} head {c['info']['plan']['share'] * 100:.0f} %  {c['why']}")
@@ -1130,6 +1215,8 @@ def main():
     g.add_argument('--title', help='the YouTube title, when docs/<name>/youtube.md has none')
     g.add_argument('--answer', help='the video\'s answer: no words may give it away')
     g.add_argument('--try-words', help='your own word ideas to try, split by | ("TELL NO ONE|WHY?")')
+    g.add_argument('--used', help='words already on the channel for another upload of this story, split by |: they are refused')
+    g.add_argument('--cover', action='store_true', help='only name the cover frame: the one frame to choose in the YouTube phone app')
     g.add_argument('--top', type=int, default=6, help='how many moments to propose (6)')
     g.add_argument('--step', type=int, help='look at every Nth frame (3)')
     g.add_argument('--out', help='folder for the pictures (out/thumb/<name>)')
@@ -1181,7 +1268,7 @@ def main():
         try: pts = [tuple(float(v) for v in x.split(',')) for x in (a.points or '').split('|') if x.strip()]
         except Exception: return usage('--points "dx,dy|dx,dy" in head half-widths from the head\'s centre')
         if any(len(x) != 2 for x in pts): return usage('--points "dx,dy|dx,dy" in head half-widths from the head\'s centre')
-        fl, nt = (ST.Story(ROOT, a.name, a.timings, a.title, a.answer, a.known).check_words(a.layout, 'GIVEN') if a.layout.strip() else ([], []))
+        fl, nt = (ST.Story(ROOT, a.name, a.timings, a.title, a.answer, a.known, used=split_bar(a.used)).check_words(a.layout, 'GIVEN') if a.layout.strip() else ([], []))
         wide = (min([-1.0] + [x - LY.HAND / 2 for x, _ in pts]), max([1.0] + [x + LY.HAND / 2 for x, _ in pts]))
         PL = LY.plan(a.up, ' '.join(a.layout.upper().split()), pts, wide, None, (), a.from_tile)
         print(f"LAYOUT for \"{a.layout.upper()}\" above a head whose top is {a.up:.2f} half-widths over its centre" + (f", keeping {len(pts)} point(s) above the title" if pts else ''))
@@ -1195,7 +1282,7 @@ def main():
         print(f"  the plan's own check: {PL['fails']} FAIL, {PL['warns']} WARN (the finished still is measured with --check)")
         return 1 if (PL['fails'] or fl or not PL['fits']) else 0
     if a.check:
-        story = ST.Story(ROOT, a.name, a.timings, a.title, a.answer, a.known)
+        story = ST.Story(ROOT, a.name, a.timings, a.title, a.answer, a.known, used=split_bar(a.used))
         words = a.words if a.words is not None else (ST.pack_thumb_words(ROOT, a.name) if a.name else '')
         if picture_size(a.check) is None: return usage(f'cannot read the picture {a.check}')
         keep = parse_keep(a.keep)
@@ -1214,7 +1301,7 @@ def main():
             print('  evidence: ' + (os.path.relpath(ev, ROOT).replace('\\', '/') if ev else 'not written (give --name with a video that has a docs folder)'))
         return 1 if bad else 0
     if a.try_words and not a.video:
-        story = ST.Story(ROOT, a.name, a.timings, a.title, a.answer, a.known)
+        story = ST.Story(ROOT, a.name, a.timings, a.title, a.answer, a.known, used=split_bar(a.used))
         print(f"WORDS against the title \"{story.title}\" and the answer \"{story.answer}\":"); bad = 0
         for wtxt in [w.strip() for w in a.try_words.split('|') if w.strip()]:
             fl, nt = story.check_words(wtxt); bad += 1 if fl else 0

@@ -17,13 +17,20 @@ The command is `python`, never `python3`. Prefix `PYTHONUTF8=1`.
 4. CHECK `python tools/thumb_lab.py --check docs/<video>/<video>_thumbnail.png --name <video>` must print PASS.
    It leaves `docs/<video>/thumb_check.json`. Then the by-eye tests again, on the still. A PASS is not the end.
 
+## NOTHING DRAWN YET: THE COVER FRAME
+
+The page names one frame ("Stop at 0:03.5"), the reason, the weak point, two spares. Only that: add `--cover` to the command.
+Look at `out/thumb/<video>/cover.jpg` first. In the YouTube phone app: Edit on the thumbnail (last upload screen, or later: Your
+videos, three dots, Edit), slide to the second, Done. A drawn thumbnail, uploaded in Studio, is what we want; this is for a video that has none.
+
 ## THE WORDS
 
 - The tool does not write words. It never cuts them out of the narration.
 - They come from the plan (`hook_lab.json`, the Thumbnail section of `youtube.md`) or from you: `--try-words "A B|C D"`.
 - NO WORDS is better than weak words.
 - 3 words at most. A word the title lacks. Never the title again. No bait.
-- Never the answer, also not in other words (the tool only matches words). Never the outcome (WALKED OUT ALIVE). A question mark when the claim is only likely.
+- Never the answer, also not in other words: tell the tool the other wordings, `--answer "his forehead; between his eyes"`. Never the outcome (WALKED OUT ALIVE, DAVID WINS). A question mark when the claim is only likely.
+- Never the words of a thumbnail this story already has on the channel: `--used "ONE SPOT"`, or a note in the pack.
 - The picture shows them (the tool cannot see that: you look).
 - White lead, big yellow key, black outline, at the top. Never on a face. Never on the hat. Never yellow on gold.
 

@@ -1,6 +1,6 @@
 """BROKEN ON PURPOSE: this file tests the TEST of the thumbnail lab.
 
-    python tools/thumb/breaks.py              all breaks (4 to 7 minutes, the longer the busier the PC)
+    python tools/thumb/breaks.py              all breaks (10 to 15 minutes, the longer the busier the PC)
     python tools/thumb/breaks.py C17 R        only the breaks whose rule name starts with C17 or with R
     python tools/thumb/breaks.py --list       print the breaks, run nothing
 
@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); TOOLS = os.path.dirname(HERE)
 if TOOLS not in sys.path: sys.path.insert(0, TOOLS)
 
 import thumb_lab as TL
-from thumb import evidence as EV, faces as F, layout as LY, marks as MA, mock as MK, probe as P, selftest as SE, story as ST, surfaces as SF
+from thumb import cover as CV, evidence as EV, faces as F, happen as HP, layout as LY, marks as MA, mock as MK, probe as P, selftest as SE, story as ST, surfaces as SF
 
 # Breaks that are rightly not noticed, each with its reason. A miss that is not in here is a real hole in the self-test.
 EXPECTED_MISSED = {
@@ -39,7 +39,7 @@ CRASH_IS_RIGHT = {'A3 two values'}
 # The source of every module as it was when it was loaded. Asking for it later would read the file on disk again, and somebody may
 # have saved a change in the minutes this takes: the lines would no longer fit the code we are running.
 SOURCE = {}
-for _m in (TL, EV, F, LY, MA, MK, P, SE, ST, SF):
+for _m in (TL, CV, EV, F, HP, LY, MA, MK, P, SE, ST, SF):
     with open(_m.__file__, encoding='utf-8') as _f: SOURCE[_m.__name__] = _f.read().splitlines(keepends=True)
 
 TMP = None                                          # our folder in the system's temporary folder, set in main()
@@ -239,6 +239,42 @@ BREAKS = [
     ('S4 bowed head', 'a head is always taken where the probe has it', 't_faces', lambda: wrap(F, 'head_place', lambda old, bgr, person: None if old(bgr, person) is None else (person['cx'], person['top'], False))),
     ('S5 agreed height in the mock', 'head_top() ignores what the frames agreed on', 't_mock', lambda: cut(MK, 'head_top', ("seen = person.get('hat_room'); base", "seen = None; base"))),
     ('S6 hat_rooms', 'no frame is given the agreed height', 't_pick', lambda: value(TL, 'hat_rooms', lambda samples, shortlist, frames: None)),
+
+    # --- the cover frame (third round)
+    ('V1 refusals', 'any frame may be the cover', 't_cover', lambda: value(CV, 'refuse', lambda s, story: '')),
+    ('V2 answer', 'the answer may stand in the picture', 't_cover', lambda: value(CV, 'tells_answer', lambda s, story: False)),
+    ('V3 ending', 'the picture may say how it ends', 't_cover', lambda: value(CV, 'tells_ending', lambda s, story: False)),
+    ('V4 reveal', 'a reveal scene may be the cover', 't_cover', lambda: cut(CV, 'refuse', ("q.get('place', 1) <= 0.55", 'False'))),
+    ('V5 head', 'the tiles may cut any part of the head', 't_cover', lambda: cut(CV, 'refuse', ('view[0] < 1 - HAT_CUT or view[2] < 0.97', 'False'))),
+    ('V5 hat tip', 'not even the tip of a hat may be cut', 't_cover', lambda: value(CV, 'HAT_CUT', 0.0)),
+    ('V6 hold', 'only the frame itself counts as the same picture', 't_cover', lambda: value(CV, 'still', lambda samples, i, story: (i, i))),
+    ('V7 start', 'the start of the video is no easier to hit', 't_cover', lambda: value(CV, 'START', -1.0)),
+    ('V8 spares', 'a spare may be the same scene again', 't_cover', lambda: cut(CV, 'pick', ("o['shot'] == s['shot'] or abs(o['t'] - s['t']) < APART", "o['t'] == s['t']"))),
+    ('V9 label', 'a label that changes does not end the stretch', 't_cover', lambda: cut(CV, 'pick', ("lettering(samples[a - 1])[1] == kit", 'True'), ("lettering(samples[b + 1])[1] == kit", 'True'))),
+    ('V10 cut text', 'a line cut by the tiles is not noticed', 't_cover', lambda: value(CV, 'cut_text', lambda s: False)),
+    ('V11 caption band', 'unlisted lettering is always a headline', 't_cover', lambda: value(CV, 'CAPTION_BAND', (2.0, 3.0))),
+    ('V12 page', 'the page does not name the cover frame', 't_cover', lambda: value(sys.modules['thumb.report'], 'cover_part', lambda A, meta: None)),
+
+    ('V13 spoken', 'a caption nobody listed is never judged by what is said', 't_cover', lambda: value(CV, 'caption_words', lambda s, story: ' '.join(CV.lettering(s)[0]))),
+    ('V14 twin', "another upload's thumbnail words may stand in the picture", 't_cover', lambda: value(CV, 'twin_words', lambda s, story: False)),
+    ('V15 strokes', 'any small lettering in the band is a caption', 't_cover', lambda: value(CV, 'CAPTION_TALL', 0)),
+    ('V16 no look', 'the full-size picture is never opened', 't_cover', lambda: value(TL, 'cover_look', lambda video, samples: None)),
+    ('V17 cross', 'a three-bar cross may be in the picture', 't_cover', lambda: cut(TL, 'cover_look', ("return 'a three-bar cross is in the picture'", 'pass'))),
+    ('V18 hat', 'the hat of the cover frame is not measured', 't_cover', lambda: cut(TL, 'cover_look', ('if room is not None', 'if False'))),
+    ('V19 stretch', 'a refused look does not close the stretch', 't_cover', lambda: cut(CV, 'pick', ("bad.update(range(r['a'], r['b'] + 1)); ", ''))),
+
+    # --- the other things of the third round
+    ('W1 used words', 'words already on the channel are offered again', 't_more', lambda: value(ST, 'used_words', lambda root, video: [])),
+    ('W2 who wins', 'WINS is no ending', 't_more', lambda: value(ST, 'WINNING', set())),
+    ('W3 other words', 'only the first wording of the answer counts', 't_more', lambda: cut(ST.Story, 'gives_answer', ('[self.answer] + self.answer_also', '[self.answer]'))),
+    ('W4 after the answer', 'without a beat sheet no moment is the ending', 't_more', lambda: method(ST.Story, 'answer_said', lambda old, self: None)),
+    ('W5 living fire', 'a still wall of the same colour is fire', 't_more', lambda: value(HP, 'FLICKER', -1.0)),
+    ('W6 fire and the story', 'fire is never something that happens', 't_more', lambda: value(HP, 'fire_round', lambda samples, i, main: (0.0, 0.0, 0.0))),
+    ('W7 seats', 'two ideas may seat one person doing one thing twice', 't_more', lambda: cut(TL, 'pick_six', (' and not any(twins(c, d) for d in chosen)), None)', '), None)'))),
+    ('W7 the air', 'a weak thing in the air is never a twin', 't_more', lambda: cut(TL, 'twins', (' or air)', ')'))),
+    ('W8 head under the words', "another person's head under the words is not noticed", 't_more', lambda: value(TL, 'head_under_words', lambda cand: 0.0)),
+    ('W9 leaning cross', 'only a cross that leans 3 degrees is looked for', 't_more', lambda: value(MA, 'LEAN', (-3, 3))),
+    ('W9 bars', 'a plain leaning cross counts too', 't_more', lambda: cut(MA, 'find_leaning', ("if q['bars'] != 3: continue", 'pass'))),
 ]
 
 

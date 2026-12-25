@@ -12,8 +12,10 @@ find_crosses(bgr): how it works (no colour is assumed)
 
 hands_in(bgr, band, face): skin-coloured blobs in a band, with the face's own skin left out.
 
-Honest limits: a cross leaning 2 degrees or more, shaded in two tones, textured, half covered or blurred is missed; one from a
-strongly pressed JPEG may be missed or lose a bar (thumbnails are checked as PNG). A plus sign or a star's sparkle (arms as long up as down) is not reported. Skin colour is also the colour of
+find_leaning(bgr): the same search on the picture turned step by step, for a THREE-BAR cross that leans up to 16 degrees.
+
+Honest limits: a one- or two-bar cross leaning 2 degrees or more is missed (it is no fault anyway), and so is any cross that is
+shaded in two tones, textured, half covered or blurred; one from a strongly pressed JPEG may be missed or lose a bar (thumbnails are checked as PNG). A plus sign or a star's sparkle (arms as long up as down) is not reported. Skin colour is also the colour of
 wood, sand and warm walls: `kind` says what our simple rule makes of each blob, and it is only good enough for a WARN."""
 import math
 
@@ -138,6 +140,26 @@ def find_crosses(bgr, min_h=40):
     for q in hits:                                                # one cross is often read twice (alone and joined): keep the reading with most bars
         x, y, w, h = q['box']
         if not any(abs(x + w / 2 - o['box'][0] - o['box'][2] / 2) < 0.5 * o['box'][2] and abs(y + h / 2 - o['box'][1] - o['box'][3] / 2) < 0.6 * o['box'][3] for o in out): out.append(q)
+    return sorted(out, key=lambda q: -q['score'])
+
+
+LEAN = (-3, 3, -6, 6, -9, 9, -12, 12, -15, 15)      # degrees: the finder forgives about 1.5 either way
+
+
+def find_leaning(bgr, min_h=40):
+    """three-bar crosses that LEAN: the picture is turned by each angle of LEAN and read again (one fast pass each, about half a
+    second). Only the three-bar order is believed here: a turned picture makes chance shapes that read as one bar."""
+    import cv2, numpy as np
+    H0, W0 = bgr.shape[:2]; scale = 1080.0 / W0
+    img = bgr if W0 == 1080 else cv2.resize(bgr, (1080, int(round(H0 * scale))), interpolation=cv2.INTER_AREA if scale < 1 else cv2.INTER_LINEAR)
+    h, w = img.shape[:2]; k2 = np.ones((2, 2), np.uint8); out = []
+    for a in LEAN:
+        M = cv2.getRotationMatrix2D((w / 2, h / 2), a, 1.0); pic = cv2.warpAffine(img, M, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); back = cv2.invertAffineTransform(M)
+        step = (cv2.dilate(pic, k2) - cv2.erode(pic, k2)).max(axis=2)
+        for q in _crosses_of(pic, step <= FLAT, min_h * scale):
+            if q['bars'] != 3: continue
+            x, y, bw, bh = q['box']; cx, cy = back @ np.array([x + bw / 2, y + bh / 2, 1.0]); box = ((cx - bw / 2) / scale, (cy - bh / 2) / scale, bw / scale, bh / scale)
+            if not any(abs(o['box'][0] - box[0]) < 0.5 * box[2] and abs(o['box'][1] - box[1]) < 0.5 * box[3] for o in out): out.append(dict(q, box=box, lean=-a))
     return sorted(out, key=lambda q: -q['score'])
 
 

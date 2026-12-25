@@ -4,6 +4,8 @@
                   before and after) are laid over this sample (a slow camera drift is taken out) and only what differs from
                   BOTH is kept, which is the thing where it is NOW. A thing that flew in and then stops is followed for
                   0.8 s more, because a stone that hangs beside the head no longer changes.
+  fire_round()    living fire all round the head: flame-coloured ground that MOVES. thumb_lab counts it only when the story
+                  itself speaks of fire at that moment: a wall in lamplight has the colour too, but nobody calls it a fire.
 Samples are those of thumb_lab.watch(): 'gray' is 270 x 480; every box and head is in 1080 x 1920 pixels. Findings are kept
 in the sample under '_happen', so asking twice costs nothing. Every threshold is our guess, set on three finished videos
 (Nicholas v5, the furnace v4, Goliath hook 7)."""
@@ -18,6 +20,9 @@ SHIFT, ZOOM = 7.0, 0.025    # small pixels, scale, per 0.1 s: over either the ca
 ALL = 0.30                  # share of the free picture: when more than this changed, the camera is moving, whatever the follower says
 BUSY = (0.020, 0.080)       # share of the free picture that changes BESIDES the thing: up to the first it is alone, past the second it is fire, rain or a crowd
 STAYS = 8                   # samples a thing that has stopped is still followed
+FIRE = (0.06, 0.20)         # share of the ground round the head that is flame-coloured: nothing under the first, all from the second.
+                            # Measured: the man in the furnace door 0.24 to 0.29, every daylight scene 0.00 to 0.02, a wall in lamplight up to 0.31 (it does not move)
+FLICKER = 0.012             # share of that ground that changes in 0.1 s, the middle value of the samples near by: the furnace 0.02 to 0.06, the lamplit wall under a still camera 0.000 to 0.01
 
 
 def _dist(p, q): return math.hypot(p[0] - q[0], p[1] - q[1])
@@ -169,6 +174,29 @@ def moving_thing(samples, i, main):
     a = _now(samples, i, main)[0]
     b = _stays(samples, i, main) if a['k'] < 0.9 and main['rx'] >= HEAD_MIN else None
     return b if b and b['k'] > a['k'] else a
+
+
+def fire_round(samples, i, main):
+    """living fire round the main person's head -> (0..1, share of the ground that is flame-coloured, share that flickers)"""
+    import cv2, numpy as np
+    s = samples[i]; r = main['rx'] * S
+    if main['rx'] < HEAD_MIN or s.get('small') is None: return 0.0, 0.0, 0.0
+    yy, xx = np.mgrid[0:480, 0:270]; d = np.hypot(xx - main['cx'] * S, yy - main['cy'] * S) / r
+    def ground(j):
+        o = samples[j]; near = [samples[n] for n in (j - 1, j + 1) if 0 <= n < len(samples) and samples[n]['shot'] == s['shot']]
+        free = _free(samples, j, [o] + near, main); return (d > 1.25) & (d < 3) & (free > 0), free, near
+    ring, _, _ = ground(i)
+    if ring.sum() < 200: return 0.0, 0.0, 0.0
+    b, g, red = [s['small'][:, :, c].astype(np.int16) for c in range(3)]
+    hot = float(((red > 200) & (g > 90) & (red - b > 90))[ring].mean())
+    if hot <= FIRE[0]: return 0.0, hot, 0.0
+    moves = []
+    for j in range(max(0, i - 3), min(len(samples), i + 4)):
+        if samples[j]['shot'] != s['shot']: continue
+        ring, free, near = ground(j); ds = [q for q in (_over(n['gray'], samples[j]['gray'], free) for n in near) if q is not None]
+        if ds and ring.sum() >= 200: moves.append(float((np.minimum.reduce(ds)[ring] > CHANGED).mean()))
+    flick = sorted(moves)[len(moves) // 2] if moves else 0.0
+    return (_ramp(hot, *FIRE) if flick >= FLICKER else 0.0), hot, flick
 
 
 def what_happens(samples, i, main, people):

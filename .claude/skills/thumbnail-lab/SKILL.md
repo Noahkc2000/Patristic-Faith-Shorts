@@ -1,6 +1,6 @@
 ---
 name: thumbnail-lab
-description: Christian channel (and any channel whose Shorts are drawn in code) — THUMBNAILS proposed by our own tool that WATCHES the finished video. Load it whenever the owner asks for a thumbnail, thumbnail options, "which frame", a cover, the words on a thumbnail, an upload pack, or about thumbnail generators or analysers. `tools/thumb_lab.py` scores every moment of the final mp4, proposes up to six that differ with the plan's own words or none, works out head size and word place together (`--layout`), CHECKS a finished thumbnail (`--check`, PASS or FAIL) and writes a brief so the final is drawn sharp from scene code, never a blown-up frame. Also the honest size of the lever (the swipe feed shows no thumbnail) and the review of outside generators (none fits). Works with apostolic-shorts THUMBNAILS.md (the house look), channel-growth (packaging) and hook lab (the word ideas).
+description: Christian channel (and any channel whose Shorts are drawn in code) — THUMBNAILS proposed by our own tool that WATCHES the finished video. Load it whenever the owner asks for a thumbnail, thumbnail options, "which frame", a cover, the words on a thumbnail, an upload pack, or about thumbnail generators or analysers. `tools/thumb_lab.py` scores every moment of the final mp4, proposes up to six that differ with the plan's own words or none, works out head size and word place together (`--layout`), names the one frame to choose as the COVER FRAME in the phone app when nothing has been drawn (`--cover`), CHECKS a finished thumbnail (`--check`, PASS or FAIL) and writes a brief so the final is drawn sharp from scene code, never a blown-up frame. Also the honest size of the lever (the swipe feed shows no thumbnail) and the review of outside generators (none fits). Works with apostolic-shorts THUMBNAILS.md (the house look), channel-growth (packaging) and hook lab (the word ideas).
 ---
 
 # THUMBNAIL LAB
@@ -30,6 +30,30 @@ reverence for holy figures.
 10. Every time, say how big the lever is: the swipe feed shows NO thumbnail (section 2). Never say it raises views.
 
 One-page version: `references/CARD.md`. The command is `python`, never `python3`, on this PC.
+
+## 0b. NO THUMBNAIL DRAWN YET? THE COVER FRAME
+
+The page names ONE frame of the video (or says None) to choose in the YouTube phone app, with its second, the reason, what is weak
+about it, and two spares. Only that section, without the mocks: the watching command plus `--cover` (it writes `cover.jpg` and
+`cover.json`, and leaves the page alone).
+
+- HOW: before the upload, on the last upload screen, Edit on the thumbnail, slide to the frame, Done. After the upload: your
+  channel, Your videos, the three dots, Edit, slide, Done. (YouTube's help page 10343433, read 2026-12-24: the Android wording;
+  the iPhone page was not read. The page says a FRAME is chosen in the app, not in Studio.)
+- A drawn thumbnail is what we want (it is sharp and made for the small tile: our judgement, not a measured gain), and it is
+  uploaded in Studio. The cover frame is for a video that has none.
+- The frame is used AS IT IS: nothing painted out, whatever words the video has there. So this pick is scored differently from
+  the six moments (`WEIGHTS` in `tools/thumb/cover.py`): the face big and whole on the tiles 22, what happens 18, eyes 16, how
+  few words are baked in 14, the story 12, how long the picture stays the same (a finger must find it) 10, light 8.
+- NEVER the cover: shut eyes, a back, a head the tiles cut, words or a thing over the face, a shock face, a verse card, the
+  reveal or the ending, words that give the answer or tell how it ends, words another upload of this story has on its thumbnail,
+  a three-bar cross, a dark frame, a red ring. When every frame is refused the page says "None" and why.
+- WHAT IT CANNOT READ: the video's own headline when the probe does not list it. The page says so: see for yourself that it does
+  not repeat the title or give the answer. A caption the probe does not list is judged by the words spoken in that second.
+- THE SPARES ARE REAL CHOICES. The points do not know taste: on Daniel two very different frames were four points apart. Choose by
+  eye between the three.
+- LOOK at `cover.jpg` before you name it to the owner. Tell him the second and what he will see there ("0:03.5, Santa with a
+  finger at his lips"). Never say it brings views: nobody has measured it for us.
 
 ## 1. WHY WE HAVE OUR OWN TOOL
 
@@ -70,10 +94,11 @@ Reads:
   A probe from another cut is caught: the tool checks that skin is where the probe says a face is.
 - `src/data/<name>_words.json` (or `--timings <file>`): what is said when;
 - THE PLAN'S OWN THUMBNAIL IDEAS: `docs/<video>/hook_lab.json` (its `thumbs`), and every run of capitals in the section
-  Thumbnail of `docs/<video>/youtube.md`. The pack's own pick comes first. These, and `--try-words`, are the only
+  Thumbnail of `docs/<video>/youtube.md` (or in its bold paragraph `**Thumbnail:**`). The pack's own pick comes first. These, and `--try-words`, are the only
   words the tool treats as ideas;
 - `docs/<video>/question.json` (the guess the video starts from, the last line) and `docs/<video>/beats.md` (which
   beat asks, plants a clue, reveals, answers);
+- words ALREADY ON THE CHANNEL: a note in that section such as "the first upload's is ... ("ONE / SPOT")", and `--used "A B|C D"`;
 - the title: `--title`, else `docs/<video>/youtube.md`, else the hook lab.
 
 Writes:
@@ -82,7 +107,8 @@ Writes:
   brief, what the numbers can and cannot say, the command that made it);
 - `out/thumb/<video>/contact.jpg` (the mocks side by side), `grid.png` (the same as a channel Shorts tab, dark and
   light, at true size), `frames.jpg` (the raw frames, the thing that happens boxed), and per candidate a mock and a
-  surface sheet.
+  surface sheet;
+- `out/thumb/<video>/cover.jpg` and `cover.json`: the cover frame and its spares (section 0b).
 
 Nothing leaves the PC. It renders nothing, so it never needs the render lock.
 
@@ -92,7 +118,7 @@ Each moment gets 0 to 100 from rows. The live weights are `WEIGHTS` at the top o
 
 | Row | Points | Full points when | Loses points when |
 |---|---|---|---|
-| event | 20 | something HAPPENS: a hand at the face, another person's hand at the head, a thing in the air beside it | a resting face with idle hands (almost none); a wide open mouth (a shock face gets none) |
+| event | 20 | something HAPPENS: a hand at the face, another person's hand at the head, a thing in the air beside it, living fire all round it (75 % of the points) | a resting face with idle hands (almost none); a wide open mouth (a shock face gets none) |
 | figure | 16 | the main head is big and whole, and it is the figure the viewer already knows (`--known`) | small, cut by the frame, covered, a stranger |
 | eyes | 12 | open and on the viewer, and an eye pair is really seen in the picture; a three-quarter face whose eyes are ON the thing that happens counts 85 % | shut, turned away from both, hidden by a hand or a prop |
 | ground | 10 | the head stands off its background (light and colour) | head and ground alike |
@@ -107,6 +133,8 @@ Each moment gets 0 to 100 from rows. The live weights are `WEIGHTS` at the top o
 WHAT HAPPENS is found three ways: the probe's hands (a hand at the face, raised, holding); another person's hand at
 the head; and a thing that moves beside the head against the picture (`tools/thumb/happen.py`: on three videos 22 of 23
 such finds at strength 0.6 or more were real). The tool cannot NAME the thing. It says "a thing in the air".
+FIRE counts too: flame-coloured ground that MOVES round the head, and only while the story speaks of fire. (Before, a calm man
+inside the furnace was called "a resting face".) A lamplit wall is not fire. Sea and storm are not known to the tool.
 
 THE CHOICE (`pick_six`). Fewer than six is better than twins or fillers.
 - Each of the plan's ideas that passes the word rules gets a seat (three at most): the moment that shows it best.
@@ -114,6 +142,8 @@ THE CHOICE (`pick_six`). Fewer than six is better than twins or fillers.
   the same kind of thing twice (a twin); a resting face of a person who already has a picture; more than two resting
   faces (one, beside three pictures where something happens); a frame with the video's own red ring, arrow or a big
   graphic; a picture of the ending while others remain; from the fourth on, a moment under 85 % of the best score.
+- Two ideas never seat one person doing one thing twice: the second idea takes another moment that shows it, or none.
+- A thing in the air beside one person twice is one idea, even when the tool saw the second one only weakly.
 - A twin of a seat comes in only when it scores higher; it then takes the seat's words and the seat's frame goes.
 
 What the score is: how READY a moment is as a thumbnail (something happens, readable, clear, honest, inside the house
@@ -164,10 +194,13 @@ The rules (the tool checks them on every source):
 - NOT THE OUTCOME: an outcome word (alive, survived, saved, died, fell ...) with no question mark fails when the
   video confirms it: it is the guess in `question.json`, or it is said in the last fifth of the video. From the
   machine's own sources it always fails. (WALKED OUT ALIVE fails. SOLDIERS DIED is only marked: check it by eye.)
-- The answer rule matches WORDS, not meaning: BETWEEN HIS EYES passes when the answer is "his forehead". Ask yourself: do
+- NOT THE OUTCOME, part two: who WINS always fails, and so does an outcome word with the name of the person the story is about
+  (GOLIATH FELL, DAVID WINS, THEY SURVIVED). With a question mark it passes.
+- The answer rule matches WORDS, not meaning. Give the answer in every wording a person would use, split by a semicolon:
+  `--answer "his forehead; between his eyes"`. Then BETWEEN HIS EYES fails too. GIANT DEAD is still only marked: ask yourself, do
   these words tell the ending? (by eye)
-- A second upload of one story: not the words, nor the picture, of the thumbnail already on the channel. Read the pack's
-  Thumbnail note. (by eye)
+- A second upload of one story: words that are already on the channel's other thumbnail FAIL (section 3 says where the tool reads
+  them). The PICTURE of the old thumbnail the tool does not know: do not draw it again. (by eye)
 - Plain words a child knows. No Greek, no church word. (by eye)
 - As strong as the evidence: a question mark when the claim is only likely. (by eye)
 - White lead word, big yellow key word (`#FFD93B`), thick black outline, at the top. Never yellow over a yellow or gold
@@ -226,7 +259,8 @@ the hat or hair, the head, and the hand that carries the story. So the head's si
   where the probe has it: behind the bowed father the wall was taken for a hat). ONE HAT, ONE HEIGHT: every frame of
   a person gets the height that most of that person's frames agree on (`faces.typical_room`). One frame alone is
   wrong too often: the video's own headline lay over Goliath's helmet and hid its spike; a tree stood behind David's
-  hair. The plan leaves 26 px between the words and the hat
+  hair. ANOTHER person's head or hat under the words is marked on the page ("the builder moves that person"). The
+  plan leaves 26 px between the words and the hat
   (a thin spike is read about 14 px too low: on the Goliath mocks the gap was 11 to 13 px, so look).
 
 ## 8. BUILDING THE FINAL FROM THE BRIEF
@@ -296,8 +330,8 @@ the upload pack. `--sheet out.png` draws the picture on every surface.
 WARN (a hand under the title, the words on the hat). Use it to prove the check after any change to it.
 
 Upload (free, YouTube's own): Studio on a computer: Content, Shorts, edit, Thumbnail, Upload file, Save. Also the Studio
-phone app (the pencil on the Short). If the button is missing on the channel: the YouTube app's frame picker, at the
-second the page names (weaker: it is a raw frame). YouTube's A/B test does not take Shorts.
+phone app (the pencil on the Short). If the button is missing on the channel, or nothing has been drawn: the COVER FRAME the page
+names, chosen in the YouTube app (section 0b; weaker: it is a raw frame). YouTube's A/B test does not take Shorts.
 
 ## 10. REVERENCE (wins over every score)
 
@@ -312,7 +346,8 @@ second the page names (weaker: it is a raw frame). YouTube's A/B test does not t
 ```
 PYTHONUTF8=1 python tools/thumb_lab.py <final.mp4> --name <video> --probe out/qa/<Comp>_probe.json
         [--known <ids or "#robe colour">] [--timings <words.json>] [--title "..."] [--answer "..."] [--try-words "A B|C D"]
-        [--top 6] [--out <folder>] [--no-md]
+        [--used "A B|C D"] [--top 6] [--out <folder>] [--no-md]
+the same command with --cover        only the cover frame: cover.jpg and cover.json
 PYTHONUTF8=1 python tools/thumb_lab.py --check <png> --name <video> [--words "A B"] [--keep "name:x,y,w,h"]
         [--accept "K12=why"] [--no-write] [--sheet <out.png>]
 PYTHONUTF8=1 python tools/thumb_lab.py --fresh <video>
@@ -351,8 +386,9 @@ changed, so write the break again. A new rule gets a new break.
   head while the camera travels, and a falling body. Its limits were set on the same three videos they were tested on.
 - THE WORDS: the tool knows where words are SAID, and it reads the plan's picture description. It cannot see that a
   picture shows them. Inside one beat it cannot tell which frame is the one. A borrowed pick is a guess: by-eye test 10.
-- THE THREE-BAR CROSS finder needs an upright, plainly drawn cross about 60 px tall or more. A cross that leans 2
-  degrees or more, is shaded, textured, blurred or half covered is missed. A ring or disc behind a head is NOT looked for.
+- THE THREE-BAR CROSS finder needs a plainly drawn cross about 60 px tall or more. It may lean up to about 16 degrees (23 of 27
+  drawn leaning crosses were found in one trial, 20 of 27 in a second; 50 real pictures gave no false one). So LOOK for one yourself. One that is shaded, textured, blurred or half
+  covered is missed. A ring or disc behind a head is NOT looked for.
 - HANDS are found by skin colour and an ink outline. A face-coloured prop can be taken for one; a gloved hand is
   missed. So a hand under the title is only a WARN. Name what matters with `--keep`.
 - THE TOP OF A HAT is followed as one colour. A hat of two colours is measured to the end of the first; a hat the
@@ -371,6 +407,8 @@ changed, so write the break again. A new rule gets a new break.
 - The surfaces were measured on YouTube's website (2026-12-24). The phone APP and the TV cannot be measured from this
   PC: the app's three-across channel tab is our guess, the TV is not drawn. The weights that decide FAIL against WARN
   between surfaces, the computer's viewing distance (60 cm) and the face levels are our own guess.
+- THE COVER FRAME pick was tried on five videos; its rules were set on three of them and repaired on the other two. It is a frame
+  worth stopping at, not the best one in any proven sense. Its cross check has the same limits as the finder above. The app may show the frame a little to either side of the second the page names.
 - The mocks are rough: a reframed frame with baked lettering painted out, and blurred fill where the frame ends.
   They show the moment, not the final quality.
 - The check cannot see a wrong hand, a wrong feeling or a ring behind a head. That is what section 5 is for.

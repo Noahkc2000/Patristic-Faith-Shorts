@@ -7,7 +7,7 @@
   out/thumb/<video>/NN_surfaces.png  each candidate on every surface that shows a thumbnail
   out/thumb/<video>/NN_mock.jpg      each mock at 1080x1920 (a PLAN, not a deliverable)"""
 import os
-from . import mock as M, story as ST, surfaces as S
+from . import cover as CV, mock as M, story as ST, surfaces as S
 
 
 def _txt(d, xy, s, f, fill=(255, 255, 255), shadow=True):
@@ -87,6 +87,26 @@ def surface_rows(c):
     return out
 
 
+def cover_part(A, meta):
+    """the section that names one frame of the video to choose in the phone app"""
+    c = meta.get('cover')
+    if not c: return
+    A("## THE COVER FRAME: what to tap in the YouTube app when no thumbnail has been drawn"); A("")
+    if not c['picks']:
+        A('None. Every frame was refused: ' + (', '.join(f'{k} ({n})' for k, n in c['refused'].items()) or 'nothing to look at') + '.'); A(""); return
+    p = c['picks'][0]
+    A(f"**Stop at {CV.clock(p['t'])}** (frame {p['f']}, {p['t'] / max(1e-6, meta['dur']) * 100:.0f} % of the way along). Anywhere from {p['from']:.1f} to {p['to']:.1f} s is the same picture."); A("")
+    A(f"- **Why this one:** {p['why']}.")
+    A(f"- **Weak:** {p['weak'] or 'nothing the tool can see'}.")
+    A(f"- **Said here:** \"{p['said']}\"")
+    for n, q in enumerate(c['picks'][1:]): A(f"- **Spare {n + 1}:** {CV.clock(q['t'])} (frame {q['f']}, score {q['score']:.0f} against {p['score']:.0f}; the same picture from {q['from']:.1f} to {q['to']:.1f} s)" + (f": {q['weak']}" if q['weak'] else '') + '.')
+    A("")
+    for st in CV.STEPS: A(f"- {st}")
+    A(f"- Source: {CV.SOURCE}. YouTube says this cannot be done from Studio. A thumbnail you have drawn is uploaded there instead, and it wins over a cover frame.")
+    A("- The frame is used as it is, with whatever words the video has there. It helps only where a Short is a small tile; the swipe feed shows no thumbnail. Nobody has measured what it does for us.")
+    A(f"- Picture: `{meta['out']}/cover.jpg` (the frame, and the two tiles where it is seen). Only this section again: the command above with `--cover`."); A("")
+
+
 def write_md(path, video, story, cands, meta):
     L = []
     A = L.append
@@ -114,6 +134,7 @@ def write_md(path, video, story, cands, meta):
     A("")
     A(S.KEEP_BAND)
     A("")
+    cover_part(A, meta)
     A(f"## The {len(cands)} moment{'s' if len(cands) != 1 else ''}")
     A("")
     A("| # | Time | Score | What happens | Words on the mock | Why this moment | Watch out |")
